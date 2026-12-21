@@ -47,3 +47,6 @@
 .fd-task-options select { padding:5px; max-width:100%; border:1px solid #92a7bd80; border-radius:6px; }
 .fle-pick-group .fd-task-options .fd-quantity button { min-width:26px; padding:2px; }
 .fle-pick-group .fd-task-options .fd-quantity input { width:3.5rem; padding:4px; }
+
+.fd-script summary { cursor: pointer; font-weight: 600; }
+.fd-script p { white-space: pre-line; line-height: 1.55; user-select: text; }

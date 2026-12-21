@@ -1,5 +1,4 @@
 import { lexiconOrder } from './worksheet'
-import { comprehension } from '../vocabulaire/groupe'
 import { GroupDownload } from '../vocabulaire/AudioGroupe'
 import { Ecoute } from './Ecoute'
 import { libelleMot } from '../vocabulaire/articles'
@@ -17,7 +16,7 @@ import { SelectBox } from '@/components/generator/SelectBox'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { resizeWords, vocabulary, wordBank, wordsPerPage, type Options, type Word } from './parcours'
-import { listening, tracks } from './ecoutes'
+import { supportCO, supports } from '../co/banque'
 import type { GalleryImage } from '@/gallery/catalog'
 import './reglages.css'
 
@@ -222,6 +221,7 @@ export function Reglages({ lesson, unit, options, update }: {
   lesson: Course, unit: string, options: Options, update: (next: Options) => void
 }) {
   const { part, training } = options
+  const audio = part === 'CO' || part === 'all' ? supportCO(unit,options.track) : undefined
   const sequence = training?.sequence
   const id = training?.ids?.[0]
   const [warning, setWarning] = useState(false)
@@ -255,13 +255,21 @@ export function Reglages({ lesson, unit, options, update }: {
     </SelectBox>}
     {(part==='all' || part==='PO') && oralArt(unit) &&
       <CardOptions lesson={lesson} unit={unit} options={options}/>}
-    {part === 'CO' && <>
-      {tracks[unit].length > 1 && <SelectBox label="Écoute" value={String(options.track ?? 0)}
-        onChange={value => update({ ...options, track:Number(value), scenario:Number(value) })}>
-        {tracks[unit].map(([, src],i) => <option key={src} value={i}>{comprehension(src).title}</option>)}
+    {audio && <>
+      {supports[unit].length > 1 && <SelectBox label="Écoute" value={String(options.track ?? 0)}
+        onChange={value => update({ ...options, track:Number(value), questions:undefined, scenario:part === 'CO' ? Number(value) : undefined })}>
+        {supports[unit].map(({id,title,script},i) => <option key={id} value={i}>
+          {title}{script && !script.src ? ' · à enregistrer' : ''}
+        </option>)}
       </SelectBox>}
-      <GroupDownload unit={unit} source={listening(unit, options.track).src}/>
-      <audio aria-label="Préécoute" controls preload="none" style={{width:'100%'}} src={listening(unit, options.track).src}/>
+      {audio.src ? <>
+        <GroupDownload unit={unit} source={audio.src}/>
+        <audio aria-label="Préécoute" controls preload="none" style={{width:'100%'}} src={audio.src}/>
+      </> : <p className="fd-limit">{audio.script?.type} · Audio à enregistrer. Lire le texte deux fois.</p>}
+      <details className="fd-script">
+        <summary>Transcription · {audio.title}</summary>
+        <p>{audio.transcription}</p>
+      </details>
     </>}
     {options.lexiconGroup != null && options.view==='lexique' && <p className="fd-limit">
       La sélection met à jour les exercices de cette fiche. Les exercices sans mot compatible disparaissent.

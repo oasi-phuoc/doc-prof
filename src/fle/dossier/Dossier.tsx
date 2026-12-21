@@ -18,7 +18,7 @@ import { WordCards, SelectedPractice } from './WordCards'
 import { lexiconOrder, ordered } from './worksheet'
 import { rolePlay, PlaySituation, RoleCards } from './RoleCards'
 import { drawContent } from './draw'
-import { listening } from './ecoutes'
+import { supportCO } from '../co/banque'
 import { comprehension, groupUrl } from '../vocabulaire/groupe'
 import { GroupQr } from '../vocabulaire/AudioGroupe'
 import { Ecoute } from './Ecoute'
@@ -55,8 +55,8 @@ export function Dossier({ lesson, face, correction, exerciseNumbers }: { exercis
   const goal = first?.goal ?? lesson.goal
   const { exercises, reading, situation: scene, roles, model, transfer, picture, dialogue, speakers } = drawContent(lesson, face)
   const sheet = lesson.sheets[index] ?? lesson.sheets[0]
-  const track = listening(unit, options.track)
-  const oral = comprehension(track.src)
+  const track = supportCO(unit, options.track)
+  const oral = track.src ? comprehension(track.src) : undefined
   const grammar = first?.heading ?? sheet.titre
   const writingLevel = options.advanced ? 'Renforcé · fin ' + lesson.level : 'Standard · ' + lesson.level
   const writingCount = lesson.level === 'A1' ? options.advanced ? '5 à 7' : '2 à 3' : options.advanced ? '7 à 9' : '4 à 5'
@@ -69,7 +69,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers }: { exercis
         <h2>{name}</h2>
         <div className="fd-note"><h3>Objectif du sous-thème</h3><p>{goal}</p></div>
         <section><h3>Situation de départ</h3><p>{scene}</p></section>
-        <section><h3>Préparation</h3><p>Prévoir un exemplaire par personne, de quoi écrire et un appareil pour écouter la piste.{first?.material && ' ' + first.material} Garder cette page pour l’enseignant.</p></section>
+        <section><h3>Préparation</h3><p>Prévoir un exemplaire par personne, de quoi écrire et {oral ? 'un appareil pour écouter la piste.' : 'la transcription à lire deux fois, disponible dans les paramètres de la compréhension orale.'}{first?.material && ' ' + first.material} Garder cette page pour l’enseignant.</p></section>
         <div className="fd-table">{[
           ['5 min', 'Découvrir la situation. Faire nommer les objets ou les personnes déjà connus.'],
           ['15 min', 'Montrer les images, dire les mots, puis cacher les légendes. Faire les exercices en binômes.'],
@@ -78,7 +78,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers }: { exercis
           ['20 min', 'Lire le document, jouer les deux rôles puis écrire un message. Niveau ' + writingLevel.toLowerCase() + '.'],
           ['10 min', 'Reprendre les difficultés et compléter l’autoévaluation.'],
         ].map(([time, line]) => <p key={line}><b>{time}</b><span>{line}</span></p>)}</div>
-        <div className="fd-media"><Ecoute src={track.src} label="Support du sous-thème"/><div><h3>Critère de réussite</h3><p>{first?.check[2] ?? lesson.criteria}</p></div></div>
+        <div className="fd-media">{oral ? <Ecoute src={track.src} label="Support du sous-thème"/> : <p><b>{track.title}</b> · À lire deux fois</p>}<div><h3>Critère de réussite</h3><p>{first?.check[2] ?? lesson.criteria}</p></div></div>
       </>
       case 'objectifs': return <>
         <h2>Ce que je vais apprendre</h2>
@@ -166,13 +166,14 @@ export function Dossier({ lesson, face, correction, exerciseNumbers }: { exercis
       </>
       case 'CO': return <>
         <h2 className="fd-lexicon-title">J’écoute et je comprends
-          <Ecoute key={oral.code} src={groupUrl(oral.code)} selection={oral.code} label={oral.title}/>
+          {oral && <Ecoute key={oral.code} src={groupUrl(oral.code)} selection={oral.code} label={oral.title}/>}
         </h2>
         {options.scenario != null && <b className="fd-level">Situation {options.scenario+1}</b>}
-        <div className="fd-media" data-tcf-id={track.id}>
-          <p><b>{oral.title}</b> · {consignesCO.instruction} Deux écoutes, chacune après la sonnerie.</p></div>
+        <div className="fd-media" data-tcf-id={track.script ? undefined : track.id} data-co-id={track.id}>
+          <p><b>{track.title}</b> · {oral ? <>{consignesCO.instruction} Deux écoutes, chacune après la sonnerie.</>
+            : <>Audio à enregistrer. Lisez les questions. Écoutez deux fois le texte lu en classe, puis répondez.</>}</p></div>
         <FleQuestions pool={dossierPool(lesson,face)} selection={options.questions} correction={correction}/>
-        {correction && track.transcription && track.transcription.length < 410 && <p className="fd-note fd-transcript">{track.transcription}</p>}
+        {correction && !track.script && track.transcription && track.transcription.length < 410 && <p className="fd-note fd-transcript">{track.transcription}</p>}
       </>
       case 'CE': return <>
         <h2>Je lis et je comprends</h2><section><h3>{reading.genre}</h3><p className="fd-note fd-text">{reading.text}</p></section>

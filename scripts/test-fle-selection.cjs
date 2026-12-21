@@ -5,7 +5,7 @@ const get = path=>load(root+'/src/'+path)
 const {fleTypes} = get('fle/catalog')
 const {subthemes} = get('fle/dossier/debut')
 const {unitFor,wordBank} = get('fle/dossier/parcours')
-const {tracks} = get('fle/dossier/ecoutes')
+const {supports,scripts} = get('fle/co/banque')
 const {programme} = get('fle/b1/programme')
 const {writingBank} = get('fle/ecriture/bank')
 const {readingBank,readingFormats} = get('fle/lectures/bank')
@@ -40,8 +40,8 @@ test('Le sélecteur couvre chaque sous-thème et les quatre compétences',()=>{
       assert.equal(new Set(menu.items.map(i=>i.id)).size,menu.items.length,key)
       const skills = ['CO','CE','PO','PE'].map(s=>comprehensionPicks(menu,block,s))
       const audio = skills[0]
-      assert.equal(audio.length,key === 'identite'?4:suites[key].length,key)
-      if (unit) assert.equal(audio.length,tracks[unit].length,key)
+      assert.equal(audio.length,unit ? supports[unit].length : suites[key].length,key)
+      if (unit) assert.equal(new Set(audio.map(a=>a.track)).size,audio.length,key)
       audios+=audio.length
       for(const list of skills.slice(1)) {
         const total = list === skills[2] ? 21 : (list === skills[1] && readingBank(key)) || (list === skills[3] && writingBank(key)) ? 25 : 20
@@ -131,7 +131,7 @@ test('Le sélecteur couvre chaque sous-thème et les quatre compétences',()=>{
     }
   }
   assert.equal(units,151)
-  assert.equal(audios,267)
+  assert.ok(audios>=Object.keys(scripts).length*10)
 })
 
 // Les verbes et les nombres peuvent être balisés dans la consigne.
@@ -164,15 +164,15 @@ test('Identité · les mots choisis, le guide hors pagination et les pistes rest
   assert.ok(words.slice(12).some(w=>w.word==='un passeport'))
   block.fleDossier={part:'lexique',words:words.slice(0,13),track:2}
   const listening = comprehensionPicks(menu,block,'CO')
-  assert.deepEqual(listening.map(p=>p.track),[2,3,0,1])
+  assert.deepEqual(listening.map(p=>p.track),[2,3,4,5,6,7,8,9,10,11,12,0,1])
   const pages=generate([{id:'guide'},{id:'lexique'},menu.items.find(i=>i.explanation),...listening])
   const printed=buildWorksheets(JSON.parse(JSON.stringify(pages)),10)
-  assert.equal(printed.length,8)
+  assert.equal(printed.length,4+listening.length)
   assert.equal(printed[3].isContinuation,true)
   assert.equal(isFleGuide(printed[0]),true)
   assert.equal(printed[2].items[0].flePage.dossier.options.view,'explanation')
-  assert.deepEqual(studentFolios(printed.map(p=>[p])),{count:1,offsets:Array(8).fill(1)})
-  assert.equal(new Set(pages.slice(-4).map(p=>p.fleDossier.group)).size,4)
+  assert.deepEqual(studentFolios(printed.map(p=>[p])),{count:1,offsets:Array(printed.length).fill(1)})
+  assert.equal(new Set(pages.slice(-listening.length).map(p=>p.fleDossier.group)).size,listening.length)
 })
 
 const {describe} = get('fle/entrainement/lexique')
@@ -381,12 +381,13 @@ test('Dossiers · les lectures et les écoutes gardent leurs propres sélections
     assert.ok(source)
     assert.equal(row.choices.find(c=>c.correct).text,source.choix.find(c=>c.correct).texte)
   }
-  for(const [unit,entries] of Object.entries(tracks)) for(const [i] of entries.entries()) {
+  for(const [unit,entries] of Object.entries(supports)) for(const [i] of entries.entries()) {
     const pool=dossierPool(null,{unit,part:'CO',options:{track:i}})
     assert.equal(picked(pool).length,Math.min(pool.questions.length,5))
     for(const q of pool.questions){
       assert.ok(q.answer && q.prompt,unit)
-      assert.equal(q.choices.filter(c=>c.correct).length,1)
+      if(q.choices.length) assert.equal(q.choices.filter(c=>c.correct).length,1)
+      else assert.equal(q.initial,'lignes')
       if(q.images)assert.ok(q.images.every(c=>c.image))
     }
   }

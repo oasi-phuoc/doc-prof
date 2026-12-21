@@ -1,7 +1,7 @@
 import type { Course } from '@/grammaire/theory/fle/course'
 import type { Face } from '../dossier/parcours'
 import { ordered } from '../dossier/worksheet'
-import { listening } from '../dossier/ecoutes'
+import { supportCO } from '../co/banque'
 import { details } from './details'
 import { writing } from '../dossier/ecrits'
 import { drawContent } from '../dossier/draw'
@@ -12,7 +12,11 @@ import { complete, fromTcf, question, type Pool } from './questions'
 export function dossierPool(lesson:Course|'B1',face:Face):Pool {
   const {unit,options,part}=face
   if(part==='CO') {
-    const audio=listening(unit,options.track)
+    const audio=supportCO(unit,options.track)
+    if (audio.script) {
+      const questions=audio.script.questions.map(row=>question(row,audio.script.texte))
+      return { key:audio.id, questions, defaults:ordered(questions.map((_,i)=>i),options.draw).slice(0,5) }
+    }
     const questions=audio.questions.map((q,i)=>{
       const value=fromTcf({...q,type_reponse:'qcm_texte'})
       if(q.illustrated){

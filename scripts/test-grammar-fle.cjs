@@ -1655,8 +1655,14 @@ test('Générer en FLE respecte le sous-thème et la progression des 48 leçons'
           assert.deepEqual(speakers, dialogue.map((_, i) => 'AB'[i % 2]), unit)
         }
         if (face.part === 'CO') {
-          assert.match(sheet,/data-tcf-id=/)
-          assert.match(render(true),/☑/)
+          assert.match(sheet,/data-co-id=/)
+          if(sheet.includes('Audio à enregistrer')) {
+            assert.doesNotMatch(sheet,/fle-listen|data-tcf-id=/)
+            assert.match(render(true),/fq-write fd-key/)
+          } else {
+            assert.match(sheet,/data-tcf-id=/)
+            assert.match(render(true),/☑/)
+          }
         }
         if (face.part === 'bilan') assert.match(sheet,/Je m’évalue/)
         if (unit === 'nationalites' && face.part === 'lexique' && face.index === 1) assert.match(sheet,/identite\/suisse-voisins.webp/)

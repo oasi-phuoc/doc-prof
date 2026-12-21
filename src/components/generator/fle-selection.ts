@@ -3,7 +3,7 @@ import { fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activ
 import { readingBank, readingFormats, type formats } from '@/fle/lectures/bank'
 import { scenarioCount } from '@/fle/scenarios/count'
 import { fleResources } from '@/fle/generate'
-import { tracks } from '@/fle/dossier/ecoutes'
+import { supports } from '@/fle/co/banque'
 import { listeningTracks } from '@/grammaire/theory/fle/banks'
 import { fleTypeDefaults, lessonTopic } from '@/fle/curriculum'
 import { dossierSteps } from '@/fle/dossier/worksheet'
@@ -189,11 +189,11 @@ export function comprehensionPicks(menu:FleMenu, block:ExerciseBlock, skill:NonN
           else picks.push({id})
         }
       } else {
-        const available = tracks[menu.unit] ?? []
+        const available = supports[menu.unit] ?? []
         available.forEach((_,i)=>{
           const start = block.fleDossier?.scenario ?? block.fleDossier?.track ?? 0
           const track = ((start < available.length ? start : 0) + i) % available.length
-          add({id,track,scenario:track},available[track].slice(0,2))
+          add({id,track,scenario:track},[available[track].id])
         })
       }
       continue

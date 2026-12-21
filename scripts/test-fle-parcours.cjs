@@ -85,7 +85,7 @@ function verify(level, target) {
           if (w.clue) assert.ok(html.includes(w.clue),unit+' · '+w.word)
         }
       }
-      assert.match(render('CO'),/fle-listen/)
+      assert.match(render('CO'),/fle-listen|Audio à enregistrer/)
       for (const subject of ['vocabulaire','grammaire']) {
         const options = {part:subject,training:{subject}}
         const steps = plan(l,unit,options)

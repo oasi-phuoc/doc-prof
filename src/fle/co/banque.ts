@@ -1,0 +1,41 @@
+import { listening, tracks } from '../dossier/ecoutes'
+import { comprehension } from '../vocabulaire/groupe'
+import retraits from './retraits.json'
+import debut from './a1-01.json'
+
+export type ScriptCO = {
+  titre: string
+  type: string
+  texte: string
+  questions: string[][]
+  src?: string
+}
+export const scripts: Record<string, ScriptCO[]> = { ...debut }
+
+type Support = { id: string, title: string, source?: number, script?: ScriptCO }
+
+// Les numéros des anciens QR restent réservés dans titres-ecoutes.json.
+// Garder aussi la position de chaque enregistrement retenu dans les fiches sauvegardées.
+function catalogue(unit: string): Support[] {
+  const manuscripts = (scripts[unit] ?? []).map((script, index) => ({
+    id: 'fle-co-' + unit + '-' + String(index + 1).padStart(2,'0'), title: script.titre, script,
+  }))
+  const items: Support[] = []
+  for (const [source,[id,src]] of tracks[unit].entries()) {
+    const { code, title } = comprehension(src)
+    if (Object.hasOwn(retraits,code) && manuscripts.length) items.push(manuscripts.shift()!)
+    else items.push({ id, title, source })
+  }
+  return [...items, ...manuscripts]
+}
+export const supports: Record<string, Support[]> = Object.fromEntries(
+  Object.keys(tracks).map(unit => [unit, catalogue(unit)]))
+
+export function supportCO(unit: string, index = 0) {
+  const item = supports[unit][index] ?? supports[unit][0]
+  if (item.source != null) {
+    return { ...listening(unit,item.source), title: item.title, script: undefined }
+  }
+  const script = item.script!
+  return { id:item.id, title:script.titre, src:script.src, transcription:script.texte, script }
+}

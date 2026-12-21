@@ -1,5 +1,5 @@
 import { canDraw, redrawDossier, individualVocabulary } from '@/fle/dossier/worksheet'
-import { tracks } from '@/fle/dossier/ecoutes'
+import { supports } from '@/fle/co/banque'
 import { unitFor } from '@/fle/dossier/parcours'
 import { fleActivity } from '@/fle/catalog'
 import { lessonBank, exerciseOf } from '@/fle/enchante/bank'
@@ -375,7 +375,7 @@ export function useGenerateActions({
     const dossier = block.fleDossier ?? (fle && individualVocabulary(fle))
     if (fle && dossier) {
       if (half || hasLockedItems(block)) return page
-      const options = redrawDossier(dossier, drawSeed, tracks[unitFor(fle)]?.length ?? 0,
+      const options = redrawDossier(dossier, drawSeed, supports[unitFor(fle)]?.length ?? 0,
         typeof target === 'string' ? target : undefined, unitFor(fle))
       return options === dossier ? page : setPageBlock(page, targetBlock, { fleDossier: options, libreItems: undefined,
         ...((dossier.scenario!==options.scenario || dossier.track!==options.track) && { tcfFormModes:undefined }),

@@ -1,0 +1,59 @@
+const {test}=require('node:test')
+const assert=require('node:assert/strict')
+const {root,load}=require('./gattegno-loader.cjs')
+const get=name=>load(root+'/src/'+name)
+const {scripts,supports,supportCO}=get('fle/co/banque')
+const {tracks}=get('fle/dossier/ecoutes')
+const {comprehension}=get('fle/vocabulaire/groupe')
+const removed=require('../src/fle/co/retraits.json')
+const {dossierPool}=get('fle/comprehension/dossier')
+const {Dossier}=get('fle/dossier/Dossier')
+const {Reglages}=get('fle/dossier/Reglages')
+const {courses}=get('grammaire/theory/fle/course')
+const {createElement}=require('react')
+const {renderToStaticMarkup}=require('react-dom/server')
+const render=(component,props)=>renderToStaticMarkup(createElement(component,props))
+
+test('CO · dix textes par sous-thème préparé, avec cinq réponses et une référence stable',()=>{
+  const seen=new Set()
+  for(const [unit,bank] of Object.entries(scripts)) {
+    assert.equal(bank.length,10,unit)
+    assert.equal(new Set(bank.map(s=>s.titre)).size,10,unit)
+    assert.ok(bank.some(s=>s.type==='Dialogue')&&bank.some(s=>s.type!=='Dialogue'),unit)
+    const list=supports[unit]
+    assert.equal(list.filter(a=>a.script).length,10,unit)
+    for(const [i,item] of list.entries()){
+      const t=supportCO(unit,i)
+      if(!item.script){
+        assert.ok(!Object.hasOwn(removed,comprehension(t.src).code),unit)
+        assert.equal(t.src,tracks[unit][i][1])
+        continue
+      }
+      assert.ok(!seen.has(t.transcription),t.title)
+      seen.add(t.transcription)
+      assert.doesNotMatch(t.transcription,/undefined|\[object|\{\{|\.\.\. à compléter/)
+      if(t.script.type==='Dialogue'){
+        const lines=t.transcription.split('\n')
+        assert.ok(lines.length>=6&&lines.length<=12&&lines.every(l=>l.startsWith('— ')),t.title)
+      }
+      const pool=dossierPool(null,{unit,part:'CO',options:{track:i}})
+      assert.equal(pool.key,t.id)
+      assert.equal(new Set(pool.questions.map(q=>q.prompt)).size,5,t.title)
+      assert.ok(pool.questions.every(q=>q.answer.trim()),t.title)
+    }
+  }
+})
+
+test('CO · l’enseignant accède au texte, la fiche élève ne révèle ni le texte ni un faux lecteur',()=>{
+  const lesson=courses.find(c=>c.id==='a1-l01')
+  const unit='metiers',options={part:'CO',track:0},face={unit,part:'CO',index:0,options}
+  const support=supportCO(unit,0)
+  const sheet=render(Dossier,{lesson,face,correction:false})
+  assert.match(sheet,/Audio à enregistrer/)
+  assert.ok(sheet.includes(support.title))
+  assert.doesNotMatch(sheet,/audio-fle=|<audio|print-audio-qr|sonnerie|roue de mon vélo/)
+  const settings=render(Reglages,{lesson,unit,options,update:()=>{}})
+  assert.match(settings,/roue de mon vélo/)
+  assert.doesNotMatch(settings,/<audio|Télécharger le MP3/)
+  assert.match(render(Dossier,{lesson,face:{...face,unit:'identite'},correction:false}),/audio-fle=co\.001/)
+})

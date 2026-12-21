@@ -1,0 +1,818 @@
+{
+  "identite": [
+    {
+      "type": "Annonce",
+      "titre": "Un portefeuille au vestiaire",
+      "texte": "Votre attention, s’il vous plaît. Un portefeuille bleu a été trouvé dans le vestiaire de la piscine. Il contient une carte au nom de Nadia Perrin. Madame Perrin, présentez-vous à l’accueil. Demandez Paul, le responsable. Il vous attend jusqu’à dix-neuf heures. Pensez à nous donner votre date de naissance pour récupérer vos affaires.",
+      "questions": [
+        [
+          "Quel objet a été trouvé ?",
+          "Un portefeuille"
+        ],
+        [
+          "De quelle couleur est-il ?",
+          "Bleue"
+        ],
+        [
+          "Quel nom complet entend-on ?",
+          "Nadia Perrin"
+        ],
+        [
+          "Où doit-elle aller ?",
+          "À l’accueil"
+        ],
+        [
+          "Jusqu’à quelle heure Paul attend-il ?",
+          "Dix-neuf heures"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le badge de l’atelier",
+      "texte": "— Bonjour, je viens pour l’atelier de cuisine.\n— Vous avez un badge ?\n— Non, c’est mon premier jour.\n— Votre nom de famille, s’il vous plaît ?\n— Lopes, avec un S à la fin.\n— Et votre prénom ?\n— Rui. Sur le badge, je voudrais seulement mon prénom.\n— D’accord, Rui. Voici votre badge. Vous êtes à la table quatre.\n— Merci. Je garde le badge pour demain ?\n— Oui, l’atelier dure deux jours.",
+      "questions": [
+        [
+          "À quel atelier Rui participe-t-il ?",
+          "À un atelier de cuisine"
+        ],
+        [
+          "Comment s’appelle-t-il ?",
+          "Rui Lopes"
+        ],
+        [
+          "Quelle lettre termine son nom ?",
+          "S"
+        ],
+        [
+          "Que veut-il sur le badge ?",
+          "Seulement son prénom"
+        ],
+        [
+          "Quelle est sa table ?",
+          "La table quatre"
+        ]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Mon premier matin à Neuchâtel",
+      "texte": "Salut, moi, c’est Hawa Diallo. J’ai vingt-neuf ans. Avant, j’habitais à Bienne. Depuis samedi, je vis à Neuchâtel avec ma sœur. À la maison, on parle surtout le français. Le matin, je travaille à la boulangerie. Je viens dans votre classe pour apprendre à écrire des messages aux clients.",
+      "questions": [
+        [
+          "Quel est le nom de famille de Hawa ?",
+          "Diallo"
+        ],
+        [
+          "Quel âge a-t-elle ?",
+          "Vingt-neuf ans"
+        ],
+        [
+          "Où vit-elle maintenant ?",
+          "À Neuchâtel"
+        ],
+        [
+          "Avec qui habite-t-elle ?",
+          "Sa sœur"
+        ],
+        [
+          "Pourquoi suit-elle ce cours ?",
+          "Pour écrire des messages aux clients"
+        ]
+      ]
+    },
+    {
+      "type": "Portrait",
+      "titre": "Le nouveau gardien de but",
+      "texte": "Je vous présente mon camarade. Il s’appelle Ali Ben Salem. Ben Salem, c’est son nom de famille, en deux mots. Ali a dix-neuf ans. Il habite à Morges et il vient à vélo. Dans notre équipe, il est gardien de but. Après le match, il pourra vous parler en français ou en arabe.",
+      "questions": [
+        [
+          "Quel est le prénom du joueur ?",
+          "Ali"
+        ],
+        [
+          "Quel est son nom complet ?",
+          "Ali Ben Salem"
+        ],
+        [
+          "Où habite-t-il ?",
+          "À Morges"
+        ],
+        [
+          "Comment vient-il ?",
+          "À vélo"
+        ],
+        [
+          "Quelles langues parle-t-il ?",
+          "Le français et l’arabe"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Deux sœurs au cabinet",
+      "texte": "— Bonjour, j’ai rendez-vous à onze heures.\n— À quel nom ?\n— Maya Costa.\n— J’ai deux patientes au nom de Costa. C’est vous, Clara ?\n— Non, Clara, c’est ma sœur. Moi, c’est Maya.\n— Vous pouvez me donner votre date de naissance ?\n— Le douze mai deux mille un.\n— Merci, je vous ai trouvée. Votre sœur vient cet après-midi.",
+      "questions": [
+        [
+          "À quelle heure est le rendez-vous ?",
+          "Onze heures"
+        ],
+        [
+          "Qui arrive au cabinet ?",
+          "Maya Costa"
+        ],
+        [
+          "Qui est Clara ?",
+          "La sœur de Maya"
+        ],
+        [
+          "Quand Maya est-elle née ?",
+          "Le douze mai deux mille un"
+        ],
+        [
+          "Quand Clara doit-elle venir ?",
+          "Cet après-midi"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Le nom sur la boîte aux lettres",
+      "texte": "Bonjour Madame Robert, c’est votre nouveau voisin. Je m’appelle Nils Meyer. Pour la boîte aux lettres, mon nom s’écrit M, E, Y, E, R. Sur la porte, il y a encore le nom de monsieur Blanc. J’habite au deuxième étage, à gauche. Vous pouvez laisser l’étiquette chez la concierge. Merci beaucoup.",
+      "questions": [
+        [
+          "Qui laisse le message ?",
+          "Le nouveau voisin"
+        ],
+        [
+          "Quel est son nom de famille ?",
+          "Meyer"
+        ],
+        [
+          "Quel nom est encore sur la porte ?",
+          "Blanc"
+        ],
+        [
+          "À quel étage habite Nils ?",
+          "Au deuxième étage"
+        ],
+        [
+          "Où laisser l’étiquette ?",
+          "Chez la concierge"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "La photo du journal",
+      "texte": "— C’est vous sur la photo du marché ?\n— Oui, je suis à droite, avec le panier.\n— On peut mettre votre nom dans le journal ?\n— Mon prénom seulement, s’il vous plaît.\n— C’est Anna avec deux N ?\n— Non, Ana avec un seul N.\n— Et la personne à côté de vous ?\n— C’est mon père. Il préfère rester sur la photo sans son nom.",
+      "questions": [
+        [
+          "Où la photo a-t-elle été prise ?",
+          "Au marché"
+        ],
+        [
+          "Où se trouve Ana ?",
+          "À droite"
+        ],
+        [
+          "Que porte-t-elle ?",
+          "Un panier"
+        ],
+        [
+          "Combien de N y a-t-il dans son prénom ?",
+          "Un seul"
+        ],
+        [
+          "Qui est à côté d’elle ?",
+          "Son père"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Un voyageur attendu au guichet",
+      "texte": "Mesdames et messieurs, nous cherchons un voyageur. Son prénom est Louis et son nom est Marti. Monsieur Marti, votre groupe vous attend à la gare de Fribourg. Retrouvez votre guide au guichet trois. Elle porte un foulard vert. Le train pour Berne part dans quinze minutes.",
+      "questions": [
+        [
+          "Quel voyageur cherche-t-on ?",
+          "Louis Marti"
+        ],
+        [
+          "Dans quelle gare est le groupe ?",
+          "À Fribourg"
+        ],
+        [
+          "Où doit-il rejoindre la guide ?",
+          "Au guichet trois"
+        ],
+        [
+          "Comment reconnaître la guide ?",
+          "À son foulard vert"
+        ],
+        [
+          "Où va le train ?",
+          "À Berne"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le compte de la médiathèque",
+      "texte": "— Je n’arrive plus à ouvrir mon compte.\n— Vous avez votre carte de lecteur ?\n— Oui, voici mon numéro, le huit cent douze.\n— Merci. Vous êtes bien Hana Ali ?\n— Oui. J’ai changé d’adresse électronique hier.\n— Elle commence toujours par votre prénom ?\n— Non, maintenant, c’est mon nom, puis un point, puis mon prénom.\n— Je corrige ça. Vous allez recevoir un lien par courriel.",
+      "questions": [
+        [
+          "Quel compte pose problème ?",
+          "Le compte de la médiathèque"
+        ],
+        [
+          "Quel numéro porte la carte ?",
+          "Huit cent douze"
+        ],
+        [
+          "Quel est le nom complet de la lectrice ?",
+          "Hana Ali"
+        ],
+        [
+          "Que met-elle en premier dans son adresse ?",
+          "Son nom de famille"
+        ],
+        [
+          "Que va-t-elle recevoir ?",
+          "Un lien par courriel"
+        ]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Une voix pour la radio",
+      "texte": "Bonsoir, ici Radio Lac. Je m’appelle Gabriel Rey, mais mes amis m’appellent Gabi. J’ai trente-deux ans et je viens de Sion. Vous allez entendre ma voix chaque vendredi soir. Je vous présenterai les nouveaux habitants du quartier. Pour participer, laissez votre prénom à la radio.",
+      "questions": [
+        [
+          "Qui parle à la radio ?",
+          "Gabriel Rey"
+        ],
+        [
+          "Comment ses amis l’appellent-ils ?",
+          "Gabi"
+        ],
+        [
+          "De quelle ville vient-il ?",
+          "Sion"
+        ],
+        [
+          "Quand peut-on l’écouter ?",
+          "Le vendredi soir"
+        ],
+        [
+          "Qui va-t-il présenter ?",
+          "Les nouveaux habitants du quartier"
+        ]
+      ]
+    }
+  ],
+  "nationalites": [
+    {
+      "type": "Dialogue",
+      "titre": "Une place au café des langues",
+      "texte": "— Tu viens pour la table espagnole ?\n— Oui, je veux pratiquer mon espagnol.\n— Tu es espagnole ?\n— Non, je suis suisse. J’habite à Sion. Et toi ?\n— Moi, je suis argentin. Je viens de Córdoba.\n— Tu parles aussi français ?\n— Oui, je l’apprends ici le mardi.\n— Alors, aujourd’hui, on parle espagnol et mardi on parle français !",
+      "questions": [
+        [
+          "Quelle langue veut-elle pratiquer ?",
+          "L’espagnol"
+        ],
+        [
+          "Quelle est sa nationalité ?",
+          "Suisse"
+        ],
+        [
+          "Où habite-t-elle ?",
+          "À Sion"
+        ],
+        [
+          "Quelle est la nationalité de son camarade ?",
+          "Argentine"
+        ],
+        [
+          "Quel jour apprend-il le français ?",
+          "Le mardi"
+        ]
+      ]
+    },
+    {
+      "type": "Portrait",
+      "titre": "Notre voisine du troisième",
+      "texte": "Voici Nora, notre voisine du troisième étage. Elle est née à Lyon, en France. Ses parents viennent de Turin, en Italie. Nora est italienne. Elle vit maintenant à Genève. Avec ses parents, elle parle italien. Avec nous, dans l’immeuble, elle parle français.",
+      "questions": [
+        [
+          "Qui est Nora ?",
+          "Une voisine"
+        ],
+        [
+          "Où est-elle née ?",
+          "À Lyon"
+        ],
+        [
+          "D’où viennent ses parents ?",
+          "De Turin"
+        ],
+        [
+          "Quelle est sa nationalité ?",
+          "Italienne"
+        ],
+        [
+          "Quelle langue parle-t-elle aux voisins ?",
+          "Le français"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le défilé des équipes",
+      "texte": "Bienvenue au tournoi de Lausanne. Ce matin, trois équipes arrivent au stade. Les joueuses allemandes entrent en premier, en blanc. Les joueuses suisses portent du rouge. Les Françaises ferment la marche, en bleu. Chaque équipe s’arrête devant son drapeau. La photo de groupe est prévue à midi.",
+      "questions": [
+        [
+          "Où a lieu le tournoi ?",
+          "À Lausanne"
+        ],
+        [
+          "Combien d’équipes arrivent ?",
+          "Trois"
+        ],
+        [
+          "Qui entre en premier ?",
+          "Les Allemandes"
+        ],
+        [
+          "Qui porte du rouge ?",
+          "Les Suisses"
+        ],
+        [
+          "À quelle heure est la photo ?",
+          "À midi"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le pays sur le formulaire",
+      "texte": "— Vous avez écrit Bruxelles ici.\n— Oui, c’est ma ville.\n— Dans cette case, il faut mettre un pays.\n— Alors, j’écris Belgique ?\n— Oui. Et dans la case à droite, votre nationalité.\n— Je suis marocaine. Je mets Maroc ?\n— Écrivez plutôt « marocaine ». Vous avez votre passeport ?\n— Oui, le voici. Il est encore valable deux ans.",
+      "questions": [
+        [
+          "Quelle ville est déjà écrite ?",
+          "Bruxelles"
+        ],
+        [
+          "Quel pays faut-il inscrire ?",
+          "La Belgique"
+        ],
+        [
+          "Que demande la case de droite ?",
+          "La nationalité"
+        ],
+        [
+          "Quelle est la nationalité de la dame ?",
+          "Marocaine"
+        ],
+        [
+          "Quel document présente-t-elle ?",
+          "Son passeport"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Les élèves de l’échange",
+      "texte": "Bonjour Tom, c’est Léa. Les deux élèves de notre échange arrivent ce soir à la gare. Pablo est chilien et il vient de Santiago. Eva est portugaise et elle vit à Porto. Ils arrivent par le même train de Zurich. J’attends Pablo près de la sortie. Tu peux accueillir Eva avec une pancarte à son nom ?",
+      "questions": [
+        [
+          "Quand arrivent les élèves ?",
+          "Ce soir"
+        ],
+        [
+          "De quel pays vient Pablo ?",
+          "Du Chili"
+        ],
+        [
+          "Quelle est la nationalité d’Eva ?",
+          "Portugaise"
+        ],
+        [
+          "De quelle ville part leur train ?",
+          "De Zurich"
+        ],
+        [
+          "Qui doit accueillir Eva ?",
+          "Tom"
+        ]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Deux passeports dans mon sac",
+      "texte": "Je m’appelle Sofia. Ma mère est suisse et mon père est canadien. Moi, j’ai les deux nationalités. Je garde mes deux passeports dans une petite pochette. En été, je vais à Montréal chez mes cousins. Là-bas aussi, je parle français. Cette année, mon frère vient avec moi.",
+      "questions": [
+        [
+          "De quelle nationalité est la mère ?",
+          "Suisse"
+        ],
+        [
+          "De quelle nationalité est le père ?",
+          "Canadienne"
+        ],
+        [
+          "Combien de nationalités a Sofia ?",
+          "Deux"
+        ],
+        [
+          "Où va-t-elle en été ?",
+          "À Montréal"
+        ],
+        [
+          "Qui voyage avec elle cette année ?",
+          "Son frère"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le stand des saveurs",
+      "texte": "— Ces gâteaux viennent du Portugal ?\n— Oui, ce sont des petits gâteaux de Lisbonne.\n— C’est vous qui les faites ?\n— Non, c’est Bruno, le boulanger portugais du quartier.\n— Et vous, vous venez aussi du Portugal ?\n— Je viens du Brésil. Je suis brésilienne.\n— Mais vous parlez la même langue ?\n— Oui, tous les deux, nous parlons portugais.",
+      "questions": [
+        [
+          "De quelle ville viennent les gâteaux ?",
+          "Lisbonne"
+        ],
+        [
+          "Qui prépare les gâteaux ?",
+          "Bruno"
+        ],
+        [
+          "De quelle nationalité est le boulanger ?",
+          "Portugaise"
+        ],
+        [
+          "De quel pays vient la vendeuse ?",
+          "Du Brésil"
+        ],
+        [
+          "Quelle langue ont-ils en commun ?",
+          "Le portugais"
+        ]
+      ]
+    },
+    {
+      "type": "Portrait",
+      "titre": "Les artistes de la fresque",
+      "texte": "Regardez le mur de notre école. Une artiste japonaise a dessiné les montagnes. Elle s’appelle Yumi et elle vient de Kyoto. Karim, un peintre tunisien, a ajouté les oiseaux. Tous les deux habitent à Bâle. Ils reviennent vendredi pour peindre le lac avec notre classe.",
+      "questions": [
+        [
+          "Où est la fresque ?",
+          "Sur le mur de l’école"
+        ],
+        [
+          "Qui a dessiné les montagnes ?",
+          "Yumi"
+        ],
+        [
+          "De quelle nationalité est Karim ?",
+          "Tunisienne"
+        ],
+        [
+          "Qu’a-t-il ajouté ?",
+          "Des oiseaux"
+        ],
+        [
+          "Que va peindre la classe ?",
+          "Le lac"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le quiz du camping",
+      "texte": "— À toi de jouer. Je te donne une ville, tu trouves le pays.\n— D’accord, je suis prêt.\n— Athènes !\n— En Grèce. Les habitants sont grecs.\n— Très bien. Et Oslo ?\n— En Suède ?\n— Presque ! C’est en Norvège. Et une femme de Norvège, elle est…\n— Norvégienne !\n— Bravo, tu gagnes une carte du monde.",
+      "questions": [
+        [
+          "Que faut-il trouver après la ville ?",
+          "Le pays"
+        ],
+        [
+          "Dans quel pays est Athènes ?",
+          "En Grèce"
+        ],
+        [
+          "Quelle ville vient ensuite ?",
+          "Oslo"
+        ],
+        [
+          "Quelle est la bonne réponse pour Oslo ?",
+          "La Norvège"
+        ],
+        [
+          "Quel est le cadeau ?",
+          "Une carte du monde"
+        ]
+      ]
+    },
+    {
+      "type": "Reportage",
+      "titre": "Au micro de la patinoire",
+      "texte": "Ici Camille, à la patinoire de Neuchâtel. Aujourd’hui, je rencontre les nouveaux joueurs du club. Olek est polonais. Il arrive de Varsovie avec son frère. Milan, lui, est tchèque et vient de Prague. Sur la glace, les joueurs parlent anglais. Après le match, ils suivent ensemble un cours de français.",
+      "questions": [
+        [
+          "Où est Camille ?",
+          "À la patinoire"
+        ],
+        [
+          "Quelle est la nationalité d’Olek ?",
+          "Polonaise"
+        ],
+        [
+          "Avec qui arrive-t-il ?",
+          "Son frère"
+        ],
+        [
+          "De quelle ville vient Milan ?",
+          "De Prague"
+        ],
+        [
+          "Quelle langue parlent-ils sur la glace ?",
+          "L’anglais"
+        ]
+      ]
+    }
+  ],
+  "metiers": [
+    {
+      "type": "Dialogue",
+      "titre": "Qui répare le vélo ?",
+      "texte": "— Bonjour, la roue de mon vélo fait du bruit.\n— Vous voulez parler au mécanicien ?\n— Oui. C’est vous ?\n— Non, moi, je suis vendeur. La mécanicienne, c’est Inès.\n— Elle est là aujourd’hui ?\n— Oui, elle travaille dans l’atelier derrière le magasin.\n— Je peux y aller avec mon vélo ?\n— Oui, passez par la porte bleue.",
+      "questions": [
+        [
+          "Quel est le problème du vélo ?",
+          "La roue fait du bruit"
+        ],
+        [
+          "Quel métier exerce l’homme ?",
+          "Vendeur"
+        ],
+        [
+          "Comment s’appelle la mécanicienne ?",
+          "Inès"
+        ],
+        [
+          "Où est l’atelier ?",
+          "Derrière le magasin"
+        ],
+        [
+          "Quelle porte faut-il prendre ?",
+          "La porte bleue"
+        ]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Avant le lever du soleil",
+      "texte": "Je m’appelle Benoît. Mon réveil sonne à trois heures du matin. Je suis boulanger à Vevey. Je prépare d’abord le pain, puis les croissants. À sept heures, ma collègue ouvre la boutique. Elle est vendeuse. Moi, je rentre chez moi à midi.",
+      "questions": [
+        [
+          "Quel est le métier de Benoît ?",
+          "Boulanger"
+        ],
+        [
+          "À quelle heure se réveille-t-il ?",
+          "Trois heures"
+        ],
+        [
+          "Où travaille-t-il ?",
+          "À Vevey"
+        ],
+        [
+          "Que prépare-t-il en premier ?",
+          "Le pain"
+        ],
+        [
+          "Qui ouvre la boutique ?",
+          "La vendeuse"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Une équipe pour le festival",
+      "texte": "La fête du lac cherche deux personnes pour samedi. Nous avons besoin d’un cuisinier pour préparer le repas des artistes. Une conductrice ou un conducteur de bus doit aussi aller chercher les musiciens à la gare. Le bus part à neuf heures. Pour les deux postes, appelez le bureau du festival avant jeudi. Demandez Fatima.",
+      "questions": [
+        [
+          "Pour quel jour cherche-t-on du personnel ?",
+          "Samedi"
+        ],
+        [
+          "Qui prépare le repas ?",
+          "Un cuisinier"
+        ],
+        [
+          "Où faut-il chercher les musiciens ?",
+          "À la gare"
+        ],
+        [
+          "À quelle heure part le bus ?",
+          "Neuf heures"
+        ],
+        [
+          "Qui faut-il demander ?",
+          "Fatima"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le pantalon de mariage",
+      "texte": "— Tu sais où je peux faire raccourcir mon pantalon ?\n— Oui, ma tante est couturière.\n— Elle travaille dans une boutique ?\n— Non, elle travaille chez elle, près de la poste.\n— Je peux la voir quand ?\n— Mercredi après le déjeuner. C’est pour le mariage de Luc ?\n— Oui, il se marie samedi.\n— Alors, apporte aussi tes chaussures pour mesurer la longueur.",
+      "questions": [
+        [
+          "Que faut-il raccourcir ?",
+          "Un pantalon"
+        ],
+        [
+          "Quel métier fait la tante ?",
+          "Couturière"
+        ],
+        [
+          "Où travaille-t-elle ?",
+          "Chez elle"
+        ],
+        [
+          "Quand peut-on la voir ?",
+          "Mercredi après le déjeuner"
+        ],
+        [
+          "Que faut-il aussi apporter ?",
+          "Les chaussures"
+        ]
+      ]
+    },
+    {
+      "type": "Portrait",
+      "titre": "Mon frère change de travail",
+      "texte": "Mon frère Sami a trente ans. Avant, il était serveur dans un restaurant à Genève. Aujourd’hui, il est jardinier pour la ville. Il travaille dehors, dans un parc au bord du lac. Le matin, il arrose les fleurs. Il aime son nouveau métier parce qu’il adore les plantes.",
+      "questions": [
+        [
+          "Quel âge a Sami ?",
+          "Trente ans"
+        ],
+        [
+          "Quel était son métier avant ?",
+          "Serveur"
+        ],
+        [
+          "Que fait-il maintenant ?",
+          "Jardinier"
+        ],
+        [
+          "Où travaille-t-il ?",
+          "Dans un parc"
+        ],
+        [
+          "Pourquoi aime-t-il ce travail ?",
+          "Il adore les plantes"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Une visite en classe",
+      "texte": "— Bonjour, madame, vous êtes médecin ?\n— Non, je suis infirmière.\n— Vous travaillez à l’hôpital ?\n— Plus maintenant. Je vais chez les personnes âgées.\n— Vous faites quoi chez elles ?\n— Je change les pansements. Je vérifie aussi les médicaments.\n— Vous allez à pied chez tout le monde ?\n— Non, je prends mon vélo pour les visites dans le quartier.",
+      "questions": [
+        [
+          "Quel métier fait la visiteuse ?",
+          "Infirmière"
+        ],
+        [
+          "Où travaillait-elle avant ?",
+          "À l’hôpital"
+        ],
+        [
+          "À qui rend-elle visite ?",
+          "Aux personnes âgées"
+        ],
+        [
+          "Que change-t-elle ?",
+          "Les pansements"
+        ],
+        [
+          "Comment se déplace-t-elle ?",
+          "À vélo"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "La livraison de midi",
+      "texte": "Bonjour Nina, ici Mario, le livreur. Je suis devant la porte de votre salon de coiffure. J’apporte trois cartons de shampoing. Le salon est fermé. Le fleuriste d’à côté accepte de garder les cartons. Vous pouvez les prendre chez lui jusqu’à dix-huit heures. Je vous laisse le bon de livraison dans la boîte aux lettres.",
+      "questions": [
+        [
+          "Quel métier fait Mario ?",
+          "Livreur"
+        ],
+        [
+          "Où doit-il livrer les cartons ?",
+          "Au salon de coiffure"
+        ],
+        [
+          "Que contiennent les cartons ?",
+          "Du shampoing"
+        ],
+        [
+          "Qui garde les cartons ?",
+          "Le fleuriste"
+        ],
+        [
+          "Où est le bon de livraison ?",
+          "Dans la boîte aux lettres"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Sur le quai quatre",
+      "texte": "— Excusez-moi, vous conduisez ce train ?\n— Non, je suis contrôleur. La conductrice est déjà à l’avant.\n— Je dois vous montrer mon billet ?\n— Oui, et votre carte de réduction, si vous en avez une.\n— Voici les deux. Je vais à Sion.\n— Attention, ce train va à Bâle !\n— Alors, où est le train pour Sion ?\n— De l’autre côté, sur le quai six.",
+      "questions": [
+        [
+          "Quel métier fait l’homme ?",
+          "Contrôleur"
+        ],
+        [
+          "Où est la conductrice ?",
+          "À l’avant du train"
+        ],
+        [
+          "Combien de documents montre la personne ?",
+          "Deux"
+        ],
+        [
+          "Où va ce train ?",
+          "À Bâle"
+        ],
+        [
+          "Quel quai faut-il rejoindre pour Sion ?",
+          "Le quai six"
+        ]
+      ]
+    },
+    {
+      "type": "Reportage",
+      "titre": "Les coulisses du cirque",
+      "texte": "Notre micro est sous le grand chapiteau à Sierre. Le spectacle commence dans une heure. Dans un coin, Lise, la jongleuse, prépare ses cinq balles. En haut, sur un fil, on voit Hugo. Son métier, c’est funambule. En bas, le musicien essaie son accordéon. Il joue pendant le numéro de Lise.",
+      "questions": [
+        [
+          "Où se passe le reportage ?",
+          "Sous le chapiteau à Sierre"
+        ],
+        [
+          "Quand commence le spectacle ?",
+          "Dans une heure"
+        ],
+        [
+          "Combien de balles prépare Lise ?",
+          "Cinq"
+        ],
+        [
+          "Quel métier fait Hugo ?",
+          "Funambule"
+        ],
+        [
+          "De quel instrument joue le musicien ?",
+          "De l’accordéon"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le premier jour au supermarché",
+      "texte": "— C’est ici que je commence mon stage ?\n— Oui, je m’appelle Lucie. Je suis caissière.\n— Je vais travailler avec vous toute la journée ?\n— Ce matin seulement. Je vous montre comment rendre la monnaie.\n— Et cet après-midi ?\n— Vous allez aider Alain, le boucher.\n— Je dois mettre une blouse ?\n— Oui, prenez une blouse blanche dans le vestiaire avant de le rejoindre.",
+      "questions": [
+        [
+          "Où se déroule le stage ?",
+          "Au supermarché"
+        ],
+        [
+          "Quel métier fait Lucie ?",
+          "Caissière"
+        ],
+        [
+          "Que montre-t-elle le matin ?",
+          "Comment rendre la monnaie"
+        ],
+        [
+          "Qui est Alain ?",
+          "Le boucher"
+        ],
+        [
+          "Où prendre la blouse ?",
+          "Dans le vestiaire"
+        ]
+      ]
+    }
+  ]
+}

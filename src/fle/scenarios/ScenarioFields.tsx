@@ -4,7 +4,7 @@ import { writingBank } from '../ecriture/bank'
 import { plannedIllustrations } from '../lectures/a1/index'
 import { readingBank } from '../lectures/bank'
 import { scenarios } from './scenes'
-import { tracks } from '../dossier/ecoutes'
+import { supports } from '../co/banque'
 
 export function ScenarioFields({options,unit,level,update}:{
   options:Options,unit:string,level:string,update:(next:Options)=>void
@@ -23,7 +23,7 @@ export function ScenarioFields({options,unit,level,update}:{
     {bank.length > 0 && <SelectBox label="Situation" value={String(options.scenario ?? (oral ? 'original' : 0))}
       onChange={value=>{
         const scenario = value === 'original' ? undefined : Number(value)
-        update({...options,scenario,track:scenario!=null && tracks[unit]?.[scenario] ? scenario : undefined})
+        update({...options,scenario,track:scenario!=null && supports[unit]?.[scenario] ? scenario : undefined})
       }}>
       {oral && <option value="original">Jeu de rôles du sous-thème</option>}
       {bank.map(([title],i)=><option key={i} value={i}>{i+1}. {title}</option>)}

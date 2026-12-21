@@ -23,7 +23,7 @@ const { lessonActivities, fleTypeDefaults } = source('fle/curriculum')
 const { SOCIETE_EXERCISE_TYPES } = source('societe/catalog')
 const { unitFor, unitTitles } = source('fle/dossier/parcours')
 const { dossierPages } = source('fle/dossier/worksheet')
-const { tracks } = source('fle/dossier/ecoutes')
+const { supports } = source('fle/co/banque')
 const { formats, readingBank } = source('fle/lectures/bank')
 const { programme } = source('fle/b1/programme')
 const { lessonSupplements, supplementDefaults } = source('fle/grammar')
@@ -134,7 +134,7 @@ function* exercises(lesson) {
     const parts = (options, wanted) => dossierPages(page, lesson, unit, options)
       .filter(p => wanted.includes(p.fleDossier.step.part))
     yield [unit + '/renforce', parts({ advanced: true }, ['CE','PE'])]
-    for (let track = 1; track < tracks[unit].length; track++) {
+    for (let track = 1; track < supports[unit].length; track++) {
       yield [unit + '/ecoute/' + track, parts({ track }, ['CO'])]
     }
   }
