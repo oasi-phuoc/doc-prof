@@ -42,7 +42,9 @@ Le [tableau des 48 leçons](lectures-fle.md) distingue les banques dédiées des
 - [ ] **Images A1.9 · Les cours et les horaires** · 25 [descriptions individuelles](lectures-fle.md#illustrations-en-attente) dans les paramètres. Les illustrations restent à produire.
 - [x] **A1.9 · Se repérer dans l’école** · 25 situations, 50 textes et 175 questions corrigées. Les élèves cherchent la salle du cours d’italien et le bureau du professeur Martin, puis suivent des indications dans des écoles et des centres de formation. Contrôle de 300 pages A4 aux deux niveaux, fiches et corrigés compris.
 - [ ] **Images A1.9 · Se repérer dans l’école** · 25 [descriptions individuelles](lectures-fle.md#illustrations-en-attente) dans les paramètres. Les illustrations restent à produire.
-- [ ] **[A1](lectures-fle.md#a1)** · 56 sous-thèmes à reprendre sur 81. Continuer en A1.9 avec *Le matériel et les consignes*.
+- [x] **A1.9 · Le matériel et les consignes** · 25 situations, 50 textes et 175 questions corrigées. Les élèves retrouvent la page de mathématiques de l’écoute, empruntent des outils et vérifient les étapes d’un travail. Contrôle de 300 pages A4 aux deux niveaux, fiches et corrigés compris.
+- [ ] **Images A1.9 · Le matériel et les consignes** · 25 [descriptions individuelles](lectures-fle.md#illustrations-en-attente) dans les paramètres. Les illustrations restent à produire.
+- [ ] **[A1](lectures-fle.md#a1)** · 55 sous-thèmes à reprendre sur 81. Continuer en A1.9 avec *Les devoirs et les examens*.
 - [ ] **[A2](lectures-fle.md#a2)** · 40 sous-thèmes à reprendre sur 55. Les quinze banques d’A2.1 à A2.4 sont en place. Commencer en A2.5 par *Le reportage au marché* et *L’exposition déplacée*.
 
 Pour chaque sous-thème, rédiger 25 situations du quotidien en Suisse avec deux textes par situation. Varier les intentions, les interlocuteurs et les supports. Prévoir cinq questions en langage facile à lire et à comprendre (FALC), puis deux questions supplémentaires sur les informations de la version avancée. Vérifier le corrigé, les QCM texte et image, les réponses en phrase, le tirage et l’impression. [Charte des illustrations](charte-images-fle.md)
