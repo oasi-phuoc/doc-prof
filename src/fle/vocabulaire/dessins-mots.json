@@ -4,6 +4,10 @@
   "la personne": {"source": "vocabulaire/famille-personnes/homme", "dessin": "vocabulaire/personne"},
   "la trousse de soins": {"source": "vocabulaire/sante/trousse-de-soins", "dessin": "vocabulaire/trousse-soins"},
   "la trousse de toilette": {"source": "grammaire/fle/parcours/a2-mot-trousse", "dessin": "vocabulaire/trousse-toilette"},
+  "le berceau": {"source": "vocabulaire/maison/berceau", "dessin": "vocabulaire/berceau"},
+  "le biberon": {"source": "vocabulaire/objets/biberon", "dessin": "vocabulaire/biberon"},
+  "le bébé": {"source": "vocabulaire/famille-personnes/bébé", "dessin": "vocabulaire/bebe"},
   "le foyer": {"source": "vocabulaire/maison/foyer", "dessin": "vocabulaire/foyer"},
+  "le garçon": {"source": "vocabulaire/famille-personnes/garçon", "dessin": "vocabulaire/garcon"},
   "l’amour": {"source": "vocabulaire/corps/coeur", "dessin": "vocabulaire/amour"}
 }
