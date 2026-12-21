@@ -5,8 +5,8 @@ export const etatCivil: { description: string, lecture: Lecture }[] = [
     description: "À Verbier, Sonia en robe ivoire et son mari en costume bleu échangent un sourire derrière la vitre d’une cabine rouge. Montagnes au loin, bouquet corail au premier plan.",
     lecture: [
       "Merci pour la photo !",
-      "Merci pour la photo de Verbier, Marie ! Derrière la cabine, on voit les montagnes. Notre sœur Sonia et son mari sourient derrière la vitre. Et toi, Marie, tu es encore célibataire comme moi ! Ton frère Simon.",
-      "Marie, j’adore ta photo de Verbier ! Les montagnes sont belles derrière la cabine. Je reconnais notre sœur Sonia et son mari à la fenêtre. Sous la photo, tu as écrit « Marie et son mari ». Mais Marie, c’est toi, et tu es célibataire ! Change le prénom avant d’envoyer la photo à nos parents. Bisous, Simon, ton seul frère.",
+      "Merci pour la photo de Verbier, Marie ! Derrière la cabine, on voit les montagnes. Notre sœur Sonia et son mari Malik sourient derrière la vitre. Marie, toi qui es célibataire, tu as attrapé le bouquet ! Ton frère Simon.",
+      "Marie, j’adore ta photo de Verbier ! Les montagnes sont belles derrière la cabine. Je reconnais notre sœur Sonia et son mari Malik à la fenêtre. Sous la photo, tu as écrit « Marie et son mari ». Mais Marie, c’est toi, et tu es célibataire ! Change le prénom avant d’envoyer la photo à nos parents. Bisous, Simon, ton seul frère.",
       ["Comment voyagent les mariés sur la photo ?", "Ils voyagent en cabine.", "En cabine.", "En bateau.", "En voiture."],
       ["Qui est la mariée sur la photo ?", "C’est Sonia.", "Sonia.", "Marie.", "Sandra."],
       ["Qui est Simon pour Sonia ?", "Simon est le frère de Sonia.", "Son frère.", "Son mari.", "Son père."],
@@ -19,8 +19,8 @@ export const etatCivil: { description: string, lecture: Lecture }[] = [
   {
     description: "Au marché de Sion en fin de journée, Nathalie, brune, montre à Agnès le tablier resté accroché au stand voisin. Des cagettes vides signalent la fermeture.",
     lecture: [
-      "Le tablier oublié au marché",
-      "Agnès, mon beau-frère John a oublié son tablier au marché de Sion. Il est cuisinier. C’est le mari de ma sœur Nathalie. Elle passe le prendre à ton stand ce soir. Merci ! Léa",
+      "Après la fermeture du marché",
+      "Agnès, John a oublié son tablier au marché de Sion. Il est cuisinier. C’est le mari de ma sœur Nathalie. Elle passe le prendre à ton stand ce soir. Merci ! Léa",
       "Agnès, tu as trouvé un tablier au marché de Sion ? Il est à John, le cuisinier anglais qui travaille près de ton stand. Ma sœur Nathalie est mariée avec lui. Elle vient chercher le tablier ce soir. John commence son service à 17 h. Il va mettre son deuxième tablier. À demain, Léa.",
       ["Que cherche Léa au marché ?", "Elle cherche un tablier.", "Un tablier.", "Un chapeau.", "Une veste."],
       ["Avec qui Nathalie est-elle mariée ?", "Nathalie est mariée avec John.", "Avec John.", "Avec Marc.", "Avec Tom."],
@@ -64,7 +64,7 @@ export const etatCivil: { description: string, lecture: Lecture }[] = [
   {
     description: "Au café à Martigny, une serveuse apporte un bouquet à Inès. Un billet plié dépasse entre les fleurs. Joël attend sa réaction devant les deux assiettes à dessert.",
     lecture: [
-      "Le secret de la tarte",
+      "Une surprise au café",
       "Au café de Martigny, Joël commande une tarte aux pommes pour deux. « Je vais demander à Inès de m’épouser. Pouvez-vous apporter les fleurs après le dessert ? » Le soir, Inès dit oui. Ils sont fiancés.",
       "La serveuse raconte sa soirée au café de Martigny. « Joël a réservé une table pour deux. Il m’a donné des fleurs à cacher. Après la tarte aux pommes, j’ai apporté le bouquet. Inès a lu un petit mot entre les fleurs. Elle a dit oui ! Les deux fiancés vont se marier en juin. »",
       ["Quel dessert le couple partage-t-il ?", "Il partage une tarte aux pommes.", "Une tarte.", "Une glace.", "Un gâteau."],
@@ -124,7 +124,7 @@ export const etatCivil: { description: string, lecture: Lecture }[] = [
   {
     description: "Mme Favre affiche une demande d’aide dans l’entrée de son immeuble à Nyon. Un chat gris attend devant sa porte à côté d’une gamelle. Aucun signe extérieur de deuil imposé.",
     lecture: [
-      "Le chat de Madame Favre",
+      "Un service pour Madame Favre",
       "Annonce à Nyon. « Je suis veuve. Depuis la mort de mon mari, je vis avec mon chat Grisou. Je pars trois jours à l’hôpital. Qui peut donner à manger à Grisou le soir ? » Mme Favre",
       "Dans l’entrée de l’immeuble à Nyon, Mme Favre laisse une annonce. « Mon mari est mort. Je suis veuve et je vis avec Grisou, mon chat. Je dois rester trois jours à l’hôpital. Ma voisine donne déjà à manger au chat le matin. Il manque quelqu’un pour le soir. Si vous êtes libre, frappez à la porte du deuxième étage. »",
       ["Quel animal vit chez Mme Favre ?", "Elle vit avec un chat.", "Un chat.", "Un chien.", "Un lapin."],
@@ -139,7 +139,7 @@ export const etatCivil: { description: string, lecture: Lecture }[] = [
   {
     description: "À la réception d’un hôtel au bord du lac de Neuchâtel, une employée au téléphone rectifie une réservation. Une seule clé et une tasse reposent sur le comptoir.",
     lecture: [
-      "La chambre pour une personne",
+      "Un appel à l’hôtel",
       "Hôtel du Lac, Neuchâtel. « Bonjour, je suis mariée, mais je voyage seule pour le travail. Mon mari reste à Berne. Je voudrais une chambre simple pour lundi. » Eva",
       "L’hôtel de Neuchâtel confirme une chambre double pour lundi. Eva téléphone. « Mon mari et moi, nous venons souvent ensemble chez vous. Lundi, je viens seule pour une réunion. Mon mari reste à Berne. Une chambre simple suffit. » L’hôtel accepte et enlève aussi un petit-déjeuner de la facture.",
       ["Quel type de chambre Eva demande-t-elle ?", "Elle demande une chambre simple.", "Une chambre simple.", "Une chambre double.", "Une tente."],
@@ -154,7 +154,7 @@ export const etatCivil: { description: string, lecture: Lecture }[] = [
   {
     description: "Au bureau des objets trouvés de Genève, Karim montre un écrin vide. Une employée compare deux bagues argentées, dont une avec une étoile, sur un plateau sombre.",
     lecture: [
-      "À qui rendre la bague ?",
+      "Au bureau des objets trouvés",
       "Bureau des objets trouvés de Genève. Un homme présente une petite boîte vide. « Je suis Karim. Je suis fiancé. Dans le tram, ma fiancée a perdu sa bague. La bague est en argent. » L’employée cherche dans un tiroir.",
       "Au bureau des objets trouvés de Genève, Karim montre la boîte vide de la bague de sa fiancée. « Elle a perdu sa bague en argent dans le tram. » L’employée ouvre un tiroir. Deux bagues se ressemblent. « Sur la nôtre, il y a une petite étoile », précise Karim. La seconde a une étoile. Sa fiancée vient la chercher avec sa pièce d’identité.",
       ["Quel bijou manque dans la boîte ?", "Il manque une bague.", "Une bague.", "Un collier.", "Un bracelet."],
@@ -169,7 +169,7 @@ export const etatCivil: { description: string, lecture: Lecture }[] = [
   {
     description: "Devant une maison de Bienne, Hugo montre un vélo rouge à une acheteuse. Quelques cartons de déménagement près de la porte indiquent son départ prochain.",
     lecture: [
-      "Le vélo rouge reste à Bienne",
+      "À vendre avant le départ",
       "Petite annonce. « Je vends mon vélo rouge à Bienne. Mon mari et moi, nous avons divorcé. Je déménage à Zurich. Mon nouvel appartement est à côté de mon travail. Je vais y aller à pied. » Hugo",
       "Hugo répond à une acheteuse. « Oui, je vends toujours mon vélo rouge à Bienne. Je vais quitter Bienne pour Zurich. Je suis divorcé. Mon ancien mari garde sa voiture. Moi, je vais au travail à pied, juste à côté de mon nouvel appartement. Le vélo coûte 80 francs. Venez avant vendredi, le jour de mon départ. »",
       ["Que vend Hugo avant de déménager ?", "Hugo vend son vélo.", "Un vélo.", "Une voiture.", "Une moto."],
@@ -214,7 +214,7 @@ export const etatCivil: { description: string, lecture: Lecture }[] = [
   {
     description: "René en chaussures de marche retrouve Lucie et son mari à l’entrée d’un petit pont en bois à Delémont. La pluie a laissé quelques flaques au sol.",
     lecture: [
-      "Une annonce au club de marche",
+      "Une sortie à plusieurs",
       "Club de Delémont. « Je m’appelle René. Je suis veuf. J’aime marcher, mais pas tout seul. Qui vient avec moi samedi ? Rendez-vous sur le pont en bois à 9 h. » Lucie et son mari répondent oui.",
       "René a perdu sa femme l’an dernier. Au club de Delémont, il écrit « Je suis veuf. Je cherche des gens pour marcher samedi. Départ du pont en bois à 9 h. » Lucie lui répond pour elle et son mari. « Avec plaisir ! Il va pleuvoir le matin. On garde le lieu et on part à 14 h ? » René accepte.",
       ["Où le petit groupe va-t-il se retrouver ?", "Le groupe se retrouve sur le pont.", "Sur un pont.", "Sur un banc.", "Devant une fontaine."],
@@ -244,7 +244,7 @@ export const etatCivil: { description: string, lecture: Lecture }[] = [
   {
     description: "Au guichet de la poste de Sion, Mia glisse une enveloppe bleue fermée dans une enveloppe plus grande. Un timbre à motif floral est posé sur le comptoir.",
     lecture: [
-      "La mauvaise enveloppe",
+      "Une adresse à changer",
       "À la poste de Sion, Mia écrit à son ex-mari. « Nous sommes divorcés. Ton courrier arrive toujours chez moi. Je te renvoie ton enveloppe bleue. Donne ta nouvelle adresse à la banque, s’il te plaît. »",
       "« Bonjour Tom, la banque a encore envoyé une enveloppe bleue pour toi à mon adresse. Nous sommes divorcés depuis mars. Je viens de déposer ton courrier à la poste de Sion, sans ouvrir l’enveloppe. Appelle la banque pour changer ton adresse. Ma lettre pour toi porte un timbre avec une fleur. Mia »",
       ["Que renvoie Mia à son ex-mari ?", "Elle lui renvoie une enveloppe.", "Une enveloppe.", "Un colis.", "Une carte postale."],
@@ -259,7 +259,7 @@ export const etatCivil: { description: string, lecture: Lecture }[] = [
   {
     description: "Devant une salle de danse à Genève, Samir arrive seul avec une bouteille d’eau. Le professeur l’accueille et lui indique les danseurs qui changent de partenaire.",
     lecture: [
-      "Pas besoin de partenaire",
+      "Avant le premier cours de danse",
       "À l’entrée du cours de danse à Genève, Samir lit « Venez seul ou à deux ». Il envoie un message au professeur. « Je suis célibataire. Je n’ai pas de partenaire de danse. » Le professeur répond « Bienvenue ! Apporte une bouteille d’eau. »",
       "Samir écrit au professeur de danse à Genève. « Je suis célibataire. Sur l’affiche, je lis que je peux venir seul. Avec qui vais-je danser ? » Le professeur explique que chacun change de partenaire à chaque chanson. Il conseille une bouteille d’eau. La première leçon est gratuite. Samir paiera seulement s’il revient.",
       ["Que faut-il apporter au cours de danse ?", "Il faut apporter une bouteille d’eau.", "Une bouteille d’eau.", "Un ballon.", "Une serviette."],
@@ -274,7 +274,7 @@ export const etatCivil: { description: string, lecture: Lecture }[] = [
   {
     description: "À Renens, Elsa attend devant le portail fermé du jardin partagé. On distingue des carrés de légumes, un arrosoir et la petite cabane du gardien.",
     lecture: [
-      "La clé du jardin partagé",
+      "Rendez-vous au jardin partagé",
       "Au jardin partagé de Renens, le gardien écrit à Elsa. « Ton compagnon Hugo a déjà une clé. Pour votre jardin, vous avez droit à deux clés. » Elsa répond « Nous sommes en couple, mais nous avons deux adresses. Je viens chercher ma clé demain. »",
       "Hugo a la première clé du jardin partagé de Renens. Le gardien veut lui donner la seconde pour sa compagne Elsa. « Nous sommes en couple, mais on n’habite pas ensemble. Elsa vient demain. Gardez la clé pour elle. » Le lendemain, Elsa arrive après la fermeture. Nouveau rendez-vous samedi matin au portail.",
       ["Que doit recevoir Elsa pour entrer dans le jardin ?", "Elle doit recevoir une clé.", "Une clé.", "Un cadenas.", "Un badge."],
@@ -289,7 +289,7 @@ export const etatCivil: { description: string, lecture: Lecture }[] = [
   {
     description: "Au bord du lac à Morges, André découvre un billet plié sur un banc. À quelques mètres, un kiosque offre un abri en cas de pluie.",
     lecture: [
-      "Le banc de la promenade",
+      "Un mot au bord du lac",
       "À Morges, un petit mot est posé sur un banc près du lac. « Pour mon mari André. Nous nous sommes rencontrés ici. Aujourd’hui, nous sommes mariés depuis dix ans. Retrouve-moi à midi pour un pique-nique. Ta femme, Jeanne. »",
       "André revient sur la promenade de Morges. Sur le banc près du lac, il découvre un mot de Jeanne, sa femme. « Il y a douze ans, tu m’as donné une place sur ce banc. Depuis dix ans, nous sommes mariés. À midi, je reviens ici avec le pique-nique. S’il pleut, attends-moi sous le toit du kiosque. »",
       ["Sur quoi André trouve-t-il le mot de Jeanne ?", "Il le trouve sur un banc.", "Un banc.", "Une table.", "Une chaise."],
@@ -304,7 +304,7 @@ export const etatCivil: { description: string, lecture: Lecture }[] = [
   {
     description: "Chez un opticien à Sion, Enzo présente la photo d’un reçu sur son téléphone. La vendeuse tient un étui ouvert avec des lunettes de soleil.",
     lecture: [
-      "Des lunettes pour le voyage",
+      "Une commande avant le voyage",
       "Optique de Sion. « Votre commande est prête, madame Morel. » — « Merci ! Mon fiancé Enzo vient chercher mes lunettes de soleil. Nous partons demain en Italie. Je finis le travail trop tard pour venir. » Alice Morel",
       "À Sion, la boutique de l’opticien ferme à 18 h. Alice finit à 19 h. Elle appelle pour sa commande de lunettes de soleil. « Mon fiancé Enzo peut-il les retirer pour moi ? Nous partons demain en Italie. » Le vendeur accepte. « Envoyez-lui une photo du ticket. Il pourra la montrer sur son téléphone. »",
       ["Quel objet Enzo doit-il prendre à la boutique ?", "Il doit prendre les lunettes de soleil.", "Des lunettes de soleil.", "Un parapluie.", "Une montre."],
@@ -334,7 +334,7 @@ export const etatCivil: { description: string, lecture: Lecture }[] = [
   {
     description: "À Payerne, Jade et Luc préviennent leurs invités par téléphone devant une salle entourée d’échafaudages. Une invitation décorée de deux vélos dépasse d’une enveloppe.",
     lecture: [
-      "Pas de mariage en août",
+      "La date change",
       "Message aux invités de Luc et Jade à Payerne. « Nous sommes toujours fiancés. La salle est en travaux. Le mariage aura lieu en octobre et non en août. Gardez votre invitation avec les deux vélos ! »",
       "Le père de Jade téléphone à Luc après le message aux invités. « Vous êtes encore fiancés ? » Luc répond « Bien sûr ! À Payerne, la salle est en travaux jusqu’en septembre. On se marie en octobre au lieu du mois d’août. Le dessin des deux vélos sur l’invitation reste le même. Le lieu aussi. Seule la date change. »",
       ["Quel dessin figure sur l’invitation de Luc et Jade ?", "On voit des vélos.", "Des vélos.", "Des fleurs.", "Des bagues."],

@@ -11,7 +11,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 
 | Niveau | Leçons | Sous-thèmes | Banques dédiées | À reprendre | Situations dédiées | Textes des deux versions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A1 | 24 | 81 | 5 | 76 | 125 | 250 |
+| A1 | 24 | 81 | 6 | 75 | 150 | 300 |
 | A2 | 24 | 55 | 15 | 40 | 375 | 750 |
 
 ## A1
@@ -19,7 +19,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | Leçon | Banque dédiée | À reprendre |
 | --- | --- | --- |
 | A1.1 · Faire connaissance | L’identité<br>Les nationalités<br>Les métiers | — |
-| A1.2 · Parler de sa famille | La famille<br>La situation familiale (texte seul) | La famille élargie |
+| A1.2 · Parler de sa famille | La famille<br>La situation familiale (texte seul)<br>La famille élargie (texte seul) | — |
 | A1.3 · Décrire une personne | — | Le portrait physique |
 | A1.4 · Le temps | — | Les jours, les mois et les années<br>Les quatre saisons<br>Lire l’heure sur un cadran |
 | A1.5 · Les invitations | — | Les invitations<br>Le buffet |
@@ -81,30 +81,60 @@ Une image individuelle par situation, commune aux deux niveaux. Les descriptions
 | Situation | Description de l’image à créer |
 | --- | --- |
 | 1. Merci pour la photo ! | À Verbier, Sonia en robe ivoire et son mari en costume bleu échangent un sourire derrière la vitre d’une cabine rouge. Montagnes au loin, bouquet corail au premier plan. |
-| 2. Le tablier oublié au marché | Au marché de Sion en fin de journée, Nathalie, brune, montre à Agnès le tablier resté accroché au stand voisin. Des cagettes vides signalent la fermeture. |
+| 2. Après la fermeture du marché | Au marché de Sion en fin de journée, Nathalie, brune, montre à Agnès le tablier resté accroché au stand voisin. Des cagettes vides signalent la fermeture. |
 | 3. Une lettre à la fin du mot | Au guichet de Sierre, Paul indique à Lina une ligne de son formulaire. Une employée lui tend un stylo de rechange. Aucune croix ni mention lisible. |
 | 4. Deux noms pour le facteur | Dans l’entrée d’un immeuble à Vevey, Ana présente une seconde étiquette au concierge devant une boîte aux lettres qui en porte déjà une. Les deux étiquettes sont vierges. |
-| 5. Le secret de la tarte | Au café à Martigny, une serveuse apporte un bouquet à Inès. Un billet plié dépasse entre les fleurs. Joël attend sa réaction devant les deux assiettes à dessert. |
+| 5. Une surprise au café | Au café à Martigny, une serveuse apporte un bouquet à Inès. Un billet plié dépasse entre les fleurs. Joël attend sa réaction devant les deux assiettes à dessert. |
 | 6. Deux maisons pour Loris | Dans une chambre à Monthey, Loris ouvre son sac de sport et découvre le mot de son père. Un maillot est visible dans l’armoire entrouverte. Les chaussures manquent. |
 | 7. Une place à la table du jeudi | Lors d’un dîner de quartier à Lausanne, Kim arrive avec une soupière. Fatou lui indique une chaise libre. Son mari est assis près du landau. |
 | 8. Une carte après le concert | Dans une salle de concert à Fribourg, Léo, en tenue de scène, découvre une enveloppe posée sur le piano. La lumière de la porte ouverte révèle un couloir. |
-| 9. Le chat de Madame Favre | Mme Favre affiche une demande d’aide dans l’entrée de son immeuble à Nyon. Un chat gris attend devant sa porte à côté d’une gamelle. Aucun signe extérieur de deuil imposé. |
-| 10. La chambre pour une personne | À la réception d’un hôtel au bord du lac de Neuchâtel, une employée au téléphone rectifie une réservation. Une seule clé et une tasse reposent sur le comptoir. |
-| 11. À qui rendre la bague ? | Au bureau des objets trouvés de Genève, Karim montre un écrin vide. Une employée compare deux bagues argentées, dont une avec une étoile, sur un plateau sombre. |
-| 12. Le vélo rouge reste à Bienne | Devant une maison de Bienne, Hugo montre un vélo rouge à une acheteuse. Quelques cartons de déménagement près de la porte indiquent son départ prochain. |
+| 9. Un service pour Madame Favre | Mme Favre affiche une demande d’aide dans l’entrée de son immeuble à Nyon. Un chat gris attend devant sa porte à côté d’une gamelle. Aucun signe extérieur de deuil imposé. |
+| 10. Un appel à l’hôtel | À la réception d’un hôtel au bord du lac de Neuchâtel, une employée au téléphone rectifie une réservation. Une seule clé et une tasse reposent sur le comptoir. |
+| 11. Au bureau des objets trouvés | Au bureau des objets trouvés de Genève, Karim montre un écrin vide. Une employée compare deux bagues argentées, dont une avec une étoile, sur un plateau sombre. |
+| 12. À vendre avant le départ | Devant une maison de Bienne, Hugo montre un vélo rouge à une acheteuse. Quelques cartons de déménagement près de la porte indiquent son départ prochain. |
 | 13. Un numéro à garder | À Sion, une formatrice distribue des fiches dans une classe d’adultes. Rose consulte les contacts de son téléphone avant de remplir la ligne du numéro de secours. |
 | 14. Dimanche à l’antenne | Dans un verger à Saxon, deux adultes en pause écoutent un petit poste de radio. Des paniers d’abricots et une échelle appuyée à un arbre situent le travail. |
-| 15. Une annonce au club de marche | René en chaussures de marche retrouve Lucie et son mari à l’entrée d’un petit pont en bois à Delémont. La pluie a laissé quelques flaques au sol. |
+| 15. Une sortie à plusieurs | René en chaussures de marche retrouve Lucie et son mari à l’entrée d’un petit pont en bois à Delémont. La pluie a laissé quelques flaques au sol. |
 | 16. Le carton de la cuisine | Deux amies aident Sara et Leïla dans leur nouvelle cuisine à Bulle. Au sol, un carton ouvert laisse voir des assiettes et des verres emballés. La table manque encore. |
-| 17. La mauvaise enveloppe | Au guichet de la poste de Sion, Mia glisse une enveloppe bleue fermée dans une enveloppe plus grande. Un timbre à motif floral est posé sur le comptoir. |
-| 18. Pas besoin de partenaire | Devant une salle de danse à Genève, Samir arrive seul avec une bouteille d’eau. Le professeur l’accueille et lui indique les danseurs qui changent de partenaire. |
-| 19. La clé du jardin partagé | À Renens, Elsa attend devant le portail fermé du jardin partagé. On distingue des carrés de légumes, un arrosoir et la petite cabane du gardien. |
-| 20. Le banc de la promenade | Au bord du lac à Morges, André découvre un billet plié sur un banc. À quelques mètres, un kiosque offre un abri en cas de pluie. |
-| 21. Des lunettes pour le voyage | Chez un opticien à Sion, Enzo présente la photo d’un reçu sur son téléphone. La vendeuse tient un étui ouvert avec des lunettes de soleil. |
+| 17. Une adresse à changer | Au guichet de la poste de Sion, Mia glisse une enveloppe bleue fermée dans une enveloppe plus grande. Un timbre à motif floral est posé sur le comptoir. |
+| 18. Avant le premier cours de danse | Devant une salle de danse à Genève, Samir arrive seul avec une bouteille d’eau. Le professeur l’accueille et lui indique les danseurs qui changent de partenaire. |
+| 19. Rendez-vous au jardin partagé | À Renens, Elsa attend devant le portail fermé du jardin partagé. On distingue des carrés de légumes, un arrosoir et la petite cabane du gardien. |
+| 20. Un mot au bord du lac | Au bord du lac à Morges, André découvre un billet plié sur un banc. À quelques mètres, un kiosque offre un abri en cas de pluie. |
+| 21. Une commande avant le voyage | Chez un opticien à Sion, Enzo présente la photo d’un reçu sur son téléphone. La vendeuse tient un étui ouvert avec des lunettes de soleil. |
 | 22. La fiche de l’atelier | Dans une classe d’adultes à Martigny, Bilal joue un personnage avec un chapeau. Une camarade montre la fin d’un mot sur sa fiche. Foulard et veste restent sur la table. |
-| 23. Pas de mariage en août | À Payerne, Jade et Luc préviennent leurs invités par téléphone devant une salle entourée d’échafaudages. Une invitation décorée de deux vélos dépasse d’une enveloppe. |
+| 23. La date change | À Payerne, Jade et Luc préviennent leurs invités par téléphone devant une salle entourée d’échafaudages. Une invitation décorée de deux vélos dépasse d’une enveloppe. |
 | 24. Le sac de courses de papa | À la boulangerie de Fully, Léonie regarde avec surprise les deux pains qui dépassent du cabas de son père. Il lui montre l’épicerie voisine. |
 | 25. Une légende à changer | Portrait d’hiver de deux femmes adultes au musée de Lausanne. Mai porte une écharpe rouge, Anna porte des gants. Une photographe ajuste le cartel blanc sous le cadre. |
+
+### A1.2 · La famille élargie
+
+| Situation | Description de l’image à créer |
+| --- | --- |
+| 1. Les plans de Nina | À Sion, Nina et sa cousine choisissent un cadeau d’anniversaire en vitrine. Un sac de piscine avec une serviette attend sur l’épaule de Nina. Aucun prix lisible. |
+| 2. Les branches de l’arbre | À Sierre, Mila montre un arbre familial en papier à une élève. Deux photos de cousins vont sous la branche de leur mère. Une photo décollée et un bâton de colle sont sur la table. |
+| 3. Une écharpe pour trois | Aux Diablerets, Aïcha noue une écharpe verte au bonhomme de neige. Son cousin Sami pose le chapeau sur sa tête. Les deux jeunes adultes portent des moufles. Un chalet à l’arrière-plan suffit. |
+| 4. Une nuit à Salvan | À l’arrêt de Salvan, Lucas regarde le car jaune s’éloigner et écrit sur son téléphone. Son oncle Guy lui fait signe depuis le pas de sa porte, tout près. |
+| 5. Deux bocaux à partager | Dans la cuisine de sa grand-mère à Saxon, Yara distingue deux bocaux de confiture. Elle noue un ruban jaune autour du pot de prunes. Des fraises sont près du second. |
+| 6. Un adulte à la sortie | Devant une école de Bulle, Nora en manteau bleu attend à la grille. La maîtresse présente Nora à Elias qui reconnaît sa tante et lui sourit. Pas de nom sur les cartables. |
+| 7. Le stand de la brocante | À la brocante de Carouge, Inès tient la petite caisse tandis que Tom range des livres et Max ouvre un sac pour une cliente. Aucun titre ni prix lisible. |
+| 8. La recette au bout du fil | À Lausanne, Amel écoute les conseils de son oncle au téléphone en mode haut-parleur. Elle prend des notes près d’un bol de riz et d’une passoire. |
+| 9. Un billet pour Célia | À Fribourg, Idris attend Célia avec deux billets de hockey devant la patinoire, côté parking. Deux crosses croisées évoquent le match. Pas d’inscription. |
+| 10. Le bouton du costume | Dans un atelier à Monthey, Lila recoud un bouton noir sur la veste de pirate que Basile lui apporte. Deux bobines, noire et blanche, sont posées près d’une pelote à épingles. |
+| 11. Une vieille cassette à Martigny | À la médiathèque de Martigny, Liv écoute une cassette au casque et regarde une photo ancienne de son grand-père dans la neige. Son téléphone est posé à côté du lecteur. |
+| 12. Une livraison à la boulangerie | Dans une boulangerie de Vétroz, Inès dépose les pots de miel sur le comptoir. Le boulanger en ouvre un près de la plaque à biscuits. Des abeilles dessinées remplacent les étiquettes écrites. |
+| 13. Le plan de la salle | Dans une salle à Morat, Yan montre à ses grands-parents un fauteuil et une chaise près de la fenêtre. Bea est en face d’eux. Des bateaux sont visibles sur le lac. |
+| 14. Une erreur à la pâtisserie | À Yverdon, Sara et la pâtissière comparent l’étiquette de la boîte et la décoration en chocolat d’un gâteau pour des jumeaux. Montrer l’étiquette de dos, sans lettres ni chiffres. |
+| 15. Une histoire en deux langues | Dans un studio de radio du Chablais, Nora et son oncle Minh partagent un recueil de contes ouvert entre deux micros. Les casques, le livre et leurs regards indiquent la lecture à deux. |
+| 16. Le piège du même prénom | Clara trie deux cartes postales sur une table. La première montre le lac à Nyon avec un petit bateau dessiné, la seconde un pont sur le Rhin à Bâle. Aucune écriture. |
+| 17. Une annonce à Verbier | À la bourse aux skis de Verbier, Malik essaie les skis trop courts pour sa cousine. Sa tante Sara l’aide à vérifier ses chaussures. Un seul présentoir de matériel à l’arrière-plan. |
+| 18. La clé du poulailler | À la porte du poulailler, Louis remet la clé à son cousin Noé. Près des poules, le seau rouge contient des graines et le seau blanc est vide. Montrer les deux mains du bon côté de la clé. |
+| 19. Une seconde vie pour un souvenir | À Neuchâtel, Alma et son cousin Rémi regardent un bénévole tester une vieille lampe réparée sur son établi. La lampe allumée éclaire doucement les trois visages. |
+| 20. Deux messages pour Lara | À la maternité de Sion, Lara arrive avec un pull plié. Sa sœur Jade lui présente la petite Iris endormie et emmaillotée dans son berceau. Pas de prénom ni de logo. |
+| 21. Deux bateaux à Vevey | À Vevey, sur le ponton, un moniteur vérifie le gilet de sauvetage de Rose. Ana et Jade attendent près du bateau d’aviron. L’oncle se prépare dans le bateau des moniteurs. |
+| 22. Un uniforme à compléter | Dans la salle de répétition de Savièse, Jules rend un pantalon blanc plié à la présidente. Un nouveau musicien les rejoint près d’un pupitre et d’un cornet. |
+| 23. La vidéo du toit | À La Chaux-de-Fonds, Rania filme avec son téléphone la neige qui glisse d’un toit, depuis la fenêtre du logement d’en face. Une boule de neige repose sur le rebord extérieur. |
+| 24. Un bus bien rempli | Dans un bus valaisan, Luz se lève pour laisser sa place à son grand-père qui s’appuie sur une canne. Mina se tient à la barre près de sa cousine. Le siège est derrière le chauffeur. |
+| 25. Le carnet du jardin | À Porrentruy, Sami et Aya tendent un filet de protection sur une bande de terre contre le mur du jardin de l’école. Deux oiseaux sont perchés au-dessus, loin du filet. |
 
 ## Actualiser le suivi
 

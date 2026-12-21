@@ -1,7 +1,7 @@
 import { fleActivity } from '@/fle/catalog'
 import { fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
 import { pairedTasks } from '@/fle/entrainement/progression'
-import { readingBank, type formats } from '@/fle/lectures/bank'
+import { readingBank, readingFormats, type formats } from '@/fle/lectures/bank'
 import { scenarioCount } from '@/fle/scenarios/count'
 import { fleResources } from '@/fle/generate'
 import { tracks } from '@/fle/dossier/ecoutes'
@@ -123,7 +123,10 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     }
     if (id === 'CE' && scenario != null) {
       const lecture = readingBank(menu.unit)?.[scenario]
-      if (lecture) config.tcfFormModes = format ? Array(lecture.length-3).fill(format) : undefined
+      if (lecture) {
+        const mode = readingFormats(menu.unit).find(f=>f===format)
+        config.tcfFormModes = mode ? Array(lecture.length-3).fill(mode) : undefined
+      }
     }
     const activity = fleActivity(item.type.id)
     if (!patch.fleDossier || !activity || activity.lesson === 'B1') return [config]

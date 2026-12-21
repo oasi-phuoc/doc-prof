@@ -8,7 +8,7 @@ const {unitFor,wordBank} = get('fle/dossier/parcours')
 const {tracks} = get('fle/dossier/ecoutes')
 const {programme} = get('fle/b1/programme')
 const {writingBank} = get('fle/ecriture/bank')
-const {readingBank} = get('fle/lectures/bank')
+const {readingBank,readingFormats} = get('fle/lectures/bank')
 const {scenarios,sceneCount} = get('fle/scenarios/scenes')
 const {suites} = get('fle/scenarios/ecoutes')
 const {selectionFor,selectedFlePages,comprehensionPicks,fleExerciseChoices} = get('components/generator/fle-selection')
@@ -59,7 +59,11 @@ test('Le sélecteur couvre chaque sous-thème et les quatre compétences',()=>{
           assert.ok(html.includes(readingBank(key)[face.options.scenario][2]),key+' · '+face.options.scenario)
         }
         assert.deepEqual(pages.map(p=>p.fleDossier.scenario),skills[1].map(p=>p.scenario))
-        assert.ok(pages.every(p=>p.tcfFormModes?.length===7 && p.tcfFormModes.every(m=>m==='qcm_image')))
+        if (readingFormats(key).some(f=>f==='qcm_image')) {
+          assert.ok(pages.every(p=>p.tcfFormModes?.length===7 && p.tcfFormModes.every(m=>m==='qcm_image')))
+        } else {
+          assert.ok(pages.every(p=>p.tcfFormModes===undefined),key)
+        }
       }
       const stories = scenarios(key)
       assert.equal(stories.length,sceneCount,key)
@@ -380,7 +384,25 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
     assert.equal(bank.length,25,unit)
     assert.equal(new Set(bank.map(([title])=>title)).size,25,unit)
     const readings = readingBank(unit)
-    if (readings) assert.deepEqual(bank.map(w=>w.slice(0,3)),readings.map(r=>r.slice(0,3)),unit)
+    // Ces productions publiées avant les CE ont leur propre support. Vérifier les
+    // deux documents au même numéro pour ne pas écraser le travail de rédaction.
+    if (unit==='etatCivil' || unit==='parente') {
+      const originals = get('fle/ecriture/a1/'+unit)[unit]
+      assert.deepEqual(bank, originals)
+      for(const advanced of [false,true]) {
+        const pair = generate([{id:'CE',scenario:1,advanced},{id:'PE',scenario:1,advanced}])
+        const [read,write] = buildWorksheets(pair,37).map(page=>{
+          const face=page.items[0].flePage.dossier
+          return renderToStaticMarkup(createElement(ScenarioPage,{face,level:'A1',correction:true}))
+        })
+        const source = readings[1][advanced ? 2 : 1]
+        const target = originals[1][advanced ? 2 : 1]
+        assert.ok(read.includes(source) && !read.includes(target),unit)
+        assert.ok(write.includes(target) && !write.includes(source),unit)
+      }
+    } else if (readings) {
+      assert.deepEqual(bank.map(w=>w.slice(0,3)),readings.map(r=>r.slice(0,3)),unit)
+    }
     for (const advanced of [false,true]) {
       const pages = generate(picks.map(p=>({...p,advanced})))
       const sheets = buildWorksheets(JSON.parse(JSON.stringify(pages)),37)

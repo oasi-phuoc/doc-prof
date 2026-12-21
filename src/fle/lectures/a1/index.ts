@@ -3,12 +3,14 @@ import { nationalites } from './nationalites'
 import { metiers } from './metiers'
 import { famille } from './famille'
 import { etatCivil } from './etatCivil'
+import { parente } from './parente'
 
 export const illustratedReadings = { identite, nationalites, metiers, 'a1-l02': famille }
-const pending = { etatCivil }
+const pending = { etatCivil, parente }
 export const a1Readings = {
   ...illustratedReadings,
   etatCivil: etatCivil.map(item => item.lecture),
+  parente: parente.map(item => item.lecture),
 }
 
 // L’emplacement et la lecture restent associés quand on change de niveau ou de tirage.
