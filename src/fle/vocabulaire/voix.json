@@ -8246,6 +8246,174 @@
       "levels": [
         "A2"
       ]
+    },
+    "le karaté": {
+      "text": "le karaté",
+      "src": "/lib/audio/vocabulaire/fle/36e1d26412e08b02-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "gm9DS64dzlhpWXQue4fb",
+      "sha256": "36e1d26412e08b022348d744e1e3a24b50709bd6bf9d2b5db14e7b2df192e2d1",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "le basketball": {
+      "text": "le basketball",
+      "src": "/lib/audio/vocabulaire/fle/a99f8e8d1f1eede1-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Y9o7QS34QQLZw2mTivEF",
+      "sha256": "a99f8e8d1f1eede1b3ac785ec04973b99deaef2a7eed661cf44e726ac21d0cf4",
+      "credits": 13,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un brocoli": {
+      "text": "un brocoli",
+      "src": "/lib/audio/vocabulaire/fle/8ea319fbfaa39c16-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "V8uZ1IXCo1UuZWjKpkbQ",
+      "sha256": "8ea319fbfaa39c162b962ab099e4ed0fe172a00b4cd60ad107621469589ee8ea",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un kiwi": {
+      "text": "un kiwi",
+      "src": "/lib/audio/vocabulaire/fle/b404e72dc950b18e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "aVLTfHpbmP35TqKJvPck",
+      "sha256": "b404e72dc950b18e84ca5b82665db3d6a71d2e086e0273b63b5f58bbdcbe4376",
+      "credits": 7,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un melon": {
+      "text": "un melon",
+      "src": "/lib/audio/vocabulaire/fle/cab7f68094b32eed-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "KaZWMlaNGrygcZbSeXbD",
+      "sha256": "cab7f68094b32eedcfde6aa22edc08451970c618ccd917aa3b662a8f2ec7181f",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une cerise": {
+      "text": "une cerise",
+      "src": "/lib/audio/vocabulaire/fle/2a2d569e976263cb-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "4Zu6Q72mmNIktVqHOzfL",
+      "sha256": "2a2d569e976263cbc67eedbbe88b8b9e97bdfc9fd93944264d4fc6fc115db1a9",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un ananas": {
+      "text": "un ananas",
+      "src": "/lib/audio/vocabulaire/fle/78b523941c0d1dee-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "IY4hsEprQFXN3NYhwQ0f",
+      "sha256": "78b523941c0d1dee93c351047bf446c5fb526651283415f328a52febefe5d7b4",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un chou": {
+      "text": "un chou",
+      "src": "/lib/audio/vocabulaire/fle/dde5e377385f4f86-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "FSFtxYg7MlXxqkn6PiX9",
+      "sha256": "dde5e377385f4f864336dcb5687b99635fa0a5469ee4c32b078735b3cacd664a",
+      "credits": 7,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un radis": {
+      "text": "un radis",
+      "src": "/lib/audio/vocabulaire/fle/ef976a9f84dd82e9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "kyog1XE9VPSQ7qlXNXYu",
+      "sha256": "ef976a9f84dd82e958ca2960def7e0698209ac20772a66067f47dca0c3968aa1",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un champignon": {
+      "text": "un champignon",
+      "src": "/lib/audio/vocabulaire/fle/ee937178a733fb63-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "8wbxxSuHZbyAPiqmFb5B",
+      "sha256": "ee937178a733fb6365735f8b21c1d850b569e53f79df604ae631fe11040e1349",
+      "credits": 13,
+      "levels": [
+        "A2"
+      ]
+    },
+    "le raisin": {
+      "text": "le raisin",
+      "src": "/lib/audio/vocabulaire/fle/973df81ef8028adb-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "747lZjO3G1z6dF3UQBlr",
+      "sha256": "973df81ef8028adbb14f1002376fbd63a0c1150e7d11c9a67af67da1bf9d46f1",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une orange": {
+      "text": "une orange",
+      "src": "/lib/audio/vocabulaire/fle/d68ffdb8da112d8d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "N73jaw8dqpt6cohAiPLJ",
+      "sha256": "d68ffdb8da112d8d47ddfa0130625416266e9b90f509d8013fd3692e2f26bc54",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
     }
   },
   "archives": {
