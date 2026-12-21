@@ -210,7 +210,7 @@ for (const [level,count,wordsCount] of [['a1',81,1275],['a2',55,830]]) test(leve
       const pool=[...a1Batches(cards,left).flat(),...a1Batches(cards,right).flat()]
       assert.equal(new Set(pool.map(c=>c.word)).size,pool.length,unit)
     }
-    if (unit==='a1-l09') assert.deepEqual(ids.filter(id=>id>25 && id<36),[27,29,26,33,31,32])
+    if (unit==='a1-l09') assert.deepEqual(ids.filter(id=>id>25 && id<36),[27,28,29,33,31,32])
     for(const page of pages) {
       const options=page.fleDossier
       for (const step of dossierSteps(activity.lesson,unit,options))

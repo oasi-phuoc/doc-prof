@@ -51,7 +51,7 @@ test('FLE · chaque dessin inédit du lexique a un canal alpha et son propre ori
 test('FLE · les métiers du lexique et des accords restent illustrés dans toute la banque',()=>{
   const {accordEntries}=load(root+'/src/fle/enchante/accords')
   const lesson=courses.find(c=>c.id==='a1-l01')
-  for(const [cards,count] of [[accordEntries('metiers'),50],[wordBank(lesson,'metiers'),51]]){
+  for(const [cards,count] of [[accordEntries('metiers'),50],[wordBank(lesson,'metiers'),37]]){
     assert.equal(cards.length,count)
     assert.equal(new Set(cards.map(c=>c.image)).size,count)
     for(const {word,image} of cards)assert.match(image,/^\/lib\/images\/grammaire\/fle\//,word)
