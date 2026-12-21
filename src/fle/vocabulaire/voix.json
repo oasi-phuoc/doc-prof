@@ -6734,6 +6734,174 @@
       "levels": [
         "A2"
       ]
+    },
+    "une craie": {
+      "text": "une craie",
+      "src": "/lib/audio/vocabulaire/fle/2de6acecd00ad1d7-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "5kJKm4sZt6qCgjdBv3iG",
+      "sha256": "2de6acecd00ad1d7e9e1856e37707da8bd83e149254b2566969c8b6b3cb5aa97",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un banc": {
+      "text": "un banc",
+      "src": "/lib/audio/vocabulaire/fle/02acc3d3c3c64fca-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "p5ibEUyrKnQSMMQOcVAb",
+      "sha256": "02acc3d3c3c64fcaf0a33fdd09ade6f0f394ff0406713c380f9bd2b021d87388",
+      "credits": 7,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une tasse": {
+      "text": "une tasse",
+      "src": "/lib/audio/vocabulaire/fle/c04660bdebb6ce27-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "hgtO3e6UWy5DHT2z8ErL",
+      "sha256": "c04660bdebb6ce27b261c601b68324793e32a3b831c9f622eef1f4ad10c37dbb",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une bougie": {
+      "text": "une bougie",
+      "src": "/lib/audio/vocabulaire/fle/197c244c544a3f14-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "vouCcJk7LbDlEOH6SdMg",
+      "sha256": "197c244c544a3f14391e640cefd2b5360e759b8460d135ff3cac382e72a5391d",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un maillot de bain": {
+      "text": "un maillot de bain",
+      "src": "/lib/audio/vocabulaire/fle/ce76bc3d2a766b3e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "qkKBLQ6MmHljpyNwVoGD",
+      "sha256": "ce76bc3d2a766b3ed01a3e83b1b2a71a82de0352a30b970c8e63fb5d123acfb6",
+      "credits": 18,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un smoothie": {
+      "text": "un smoothie",
+      "src": "/lib/audio/vocabulaire/fle/2f957e53f25ab95c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ryrCE437P5mkynbra8Io",
+      "sha256": "2f957e53f25ab95c17895b72dcdd87392d76915b11eb90057064c5db5321f3f7",
+      "credits": 11,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un saladier": {
+      "text": "un saladier",
+      "src": "/lib/audio/vocabulaire/fle/8cc41ded366f87b4-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "vAndzg61E1RU7VBCvol2",
+      "sha256": "8cc41ded366f87b40b1498be05e5c26d9da4eb86d152833e6219622cecc98fd3",
+      "credits": 11,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une louche": {
+      "text": "une louche",
+      "src": "/lib/audio/vocabulaire/fle/f86def8736d52209-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "TYNnJKN7sCcOv2UZ5fbW",
+      "sha256": "f86def8736d52209e3c7c505d167a9efa6c0b2c715591e7efba27f9e293595b2",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un bol": {
+      "text": "un bol",
+      "src": "/lib/audio/vocabulaire/fle/6fd974e968f29cd3-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "oU7WWKHLE0jrWDP8XMG7",
+      "sha256": "6fd974e968f29cd31dc92485aedf320c14770bdf009a446a7c2a09bca4b46d14",
+      "credits": 6,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une poêle": {
+      "text": "une poêle",
+      "src": "/lib/audio/vocabulaire/fle/b5fa82d0578cc13f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "wBiPbL26hYs8CeXU57Ic",
+      "sha256": "b5fa82d0578cc13f459a0aa62490a9c14053ac4902b54a0b767e1aec0a4d90e9",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un yaourt": {
+      "text": "un yaourt",
+      "src": "/lib/audio/vocabulaire/fle/34238f03015e6243-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Bjiij9o5DbmHAYL1VqVF",
+      "sha256": "34238f03015e624382a0f80a90547b34b70034784ae4ecba78f6b5f1cc65f43b",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un panier": {
+      "text": "un panier",
+      "src": "/lib/audio/vocabulaire/fle/6d9f2898fb56da48-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "LCHfX428LpBNgdgs4uqy",
+      "sha256": "6d9f2898fb56da48b7044e16d3d08b10019d15e7360bf2c98a2cde3f796f0cb6",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
     }
   },
   "archives": {
