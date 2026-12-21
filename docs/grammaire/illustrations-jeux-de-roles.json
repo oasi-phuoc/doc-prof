@@ -1358,5 +1358,45 @@
     "src": "/lib/images/grammaire/fle/po/metiers/15.webp",
     "sha256Png": "d00ffdf9e0420d51686c4d4c6239644fbdb5efdab9cc84690f5a912f389630be",
     "sha256Webp": "a95feda0a5dbe4e3f54823ed90d5aa925143aada458e18c9816c9500e962ec5d"
+  },
+  "metiers/16": {
+    "lesson": "a1-l01",
+    "title": "Une réclamation",
+    "scene": "Carlos montre sa montre pour expliquer son attente. L’employée de l’accueil s’excuse et consulte l’agenda.",
+    "src": "/lib/images/grammaire/fle/po/metiers/16.webp",
+    "sha256Png": "33953c48876145ba28025ddc6dec9fe7b539708e1cdec762671663645d16c5b3",
+    "sha256Webp": "3d30b94d957dac86c3ff7f579576ca6344af05c1797f4fbfaa775a287892c003"
+  },
+  "metiers/17": {
+    "lesson": "a1-l01",
+    "title": "La boîte à questions",
+    "scene": "Le camarade lit une question tirée de la boîte. Mariam montre une fermeture éclair cousue sur un tissu fleuri.",
+    "src": "/lib/images/grammaire/fle/po/metiers/17.webp",
+    "sha256Png": "452d8e891d1313038d4581337b4e55854d072d9368246b43cb5f8d412289ac03",
+    "sha256Webp": "97d74fad52442eaf2be9d78b4d83692d6c55aef9808c1094d4abbf17302b2f40"
+  },
+  "metiers/18": {
+    "lesson": "a1-l01",
+    "title": "La relève",
+    "scene": "La collègue du matin apporte une photo de son atelier. Son collègue de l’après-midi montre la place libre sur le panneau.",
+    "src": "/lib/images/grammaire/fle/po/metiers/18.webp",
+    "sha256Png": "7a5ee0611423deb24750f0da59e87060a211ab126e56a0e36fef02fae9050594",
+    "sha256Webp": "beb7f2b9e111b2a50352fe6740f0fd5ad16e5ecc6c8a4c62fe968dcbe50f1564"
+  },
+  "metiers/19": {
+    "lesson": "a1-l01",
+    "title": "Un enregistrement pour la classe",
+    "scene": "Devant le micro, la présentatrice interroge le boulanger qui montre une miche de pain.",
+    "src": "/lib/images/grammaire/fle/po/metiers/19.webp",
+    "sha256Png": "80e695e39f84b9c8f0abe78a07fe74327c5123655e599253b1b5a0be27db5fd0",
+    "sha256Webp": "af4ef6ad66f2279e77cd4d615e2b5d25f697628415c695ede5128521aea10bdd"
+  },
+  "metiers/20": {
+    "lesson": "a1-l01",
+    "title": "Un bilan de fin de semaine",
+    "scene": "La débutante écoute les conseils de Léna qui lui présente la photo de son atelier de poterie dans son carnet de bord.",
+    "src": "/lib/images/grammaire/fle/po/metiers/20.webp",
+    "sha256Png": "d865673842a3f7630ee8fd272e49509484407249220b0eb5572e187b4ca4af51",
+    "sha256Webp": "608e90bb0c923204251125c90769f608922614651e7a2ca2cf86dbb332190025"
   }
 }
