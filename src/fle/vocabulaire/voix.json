@@ -9870,6 +9870,156 @@
         "A1",
         "A2"
       ]
+    },
+    "un sentier": {
+      "text": "un sentier",
+      "src": "/lib/audio/vocabulaire/fle/ddaf4d31f2fe09d8-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "1txzLYXwMr9wesYf7fd4",
+      "sha256": "ddaf4d31f2fe09d8696547bb3c84e41c470dda295c63ff9ceb1757b8f3e9cc06",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un bras": {
+      "text": "un bras",
+      "src": "/lib/audio/vocabulaire/fle/f87cd589b2e0d293-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "5e3Wn9BThMrais60oram",
+      "sha256": "f87cd589b2e0d293ccb3ee4aacb987de7919d339ad9ef7170a326393deb917bf",
+      "credits": 7,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un pied": {
+      "text": "un pied",
+      "src": "/lib/audio/vocabulaire/fle/621a26558fb7b31b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "jkGX5FUBLtxdHP2smqCL",
+      "sha256": "621a26558fb7b31b5d0af17fe829507e78c106618446dfc1a23a85643af97ab3",
+      "credits": 7,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un poignet": {
+      "text": "un poignet",
+      "src": "/lib/audio/vocabulaire/fle/1fd92fe6414b96d6-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "DzZaCGRFR2oIX2maYA6n",
+      "sha256": "1fd92fe6414b96d64029412e23d48f05d77e5482cabc5b0631c37d33c944fcca",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un pansement": {
+      "text": "un pansement",
+      "src": "/lib/audio/vocabulaire/fle/24de79a9f7288e27-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "eROCU0XGYMdKt533ni5T",
+      "sha256": "24de79a9f7288e27219ff04ba7bdcb63cdbcdd768ba21c966fe5e36fc3383558",
+      "credits": 12,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "des béquilles": {
+      "text": "des béquilles",
+      "src": "/lib/audio/vocabulaire/fle/bcf041cf2d655903-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "43TCNQhNyLqb6nGrekic",
+      "sha256": "bcf041cf2d65590310a86046c0d84914fe3d0f4920f52513a6050424e48d4b62",
+      "credits": 13,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un plâtre": {
+      "text": "un plâtre",
+      "src": "/lib/audio/vocabulaire/fle/2e374c41268eb07f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "RuIGV8moIuR0JtOnbDtt",
+      "sha256": "2e374c41268eb07f75341c788c851eedc484c94f6f3a298c5e2cba90008ab94e",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une main": {
+      "text": "une main",
+      "src": "/lib/audio/vocabulaire/fle/4e59e266183b49df-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "xD21XJRK5gviA8qFl41N",
+      "sha256": "4e59e266183b49df66d8a6e9412d22be4b30aca809026c17a50150efc792e6d0",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un dos": {
+      "text": "un dos",
+      "src": "/lib/audio/vocabulaire/fle/a1a1f32a968a0473-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Gj6xSLCYcXox4xYhCk7r",
+      "sha256": "a1a1f32a968a0473e8e0f0c5b8621bbb6e4fabd66f3cb68d5efb6c049139358f",
+      "credits": 6,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une jambe": {
+      "text": "une jambe",
+      "src": "/lib/audio/vocabulaire/fle/f2a2ef5ebf0f9260-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "R9iGhDpVhAtFk2SXtXDJ",
+      "sha256": "f2a2ef5ebf0f9260783497bcbe7e1f1369f6e62abb92172fc1702cf3bdb22225",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
