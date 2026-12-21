@@ -62,6 +62,7 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
       <p><b>Lisez</b> le document.{' '}
         {unit === 'a1-l03' && 'Repérez les personnes, le motif de l’invitation et la réponse. '}
         {unit === 'buffet' && 'Repérez les aliments et les tâches de chacun. '}
+        {unit === 'adresse' && 'Vérifiez les noms, les numéros et les lieux. '}
         <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
       <FleQuestions pool={scenePool(unit,index,!!advanced)} selection={options.questions} correction={correction}/>
     </> : <Production scene={scene!} advanced={!!advanced} correction={correction}/>}

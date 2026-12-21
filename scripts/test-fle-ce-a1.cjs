@@ -31,7 +31,8 @@ test('CE A1 · 25 lectures et passage à la même situation écrite quand elle e
     const sheets=buildWorksheets(JSON.parse(JSON.stringify(pages)),37)
     assert.equal(sheets.length,25)
     assert.equal(new Set(sheets.map(s=>s.items[0].flePage.dossier.options.scenario)).size,25)
-    assert.equal(generate([{id:'PO'}])[0].fleDossier.scenario,4)
+    assert.equal(generate([{id:'PO'}])[0].fleDossier.scenario,undefined,unit)
+    assert.equal(generate([{id:'PO',scenario:4}])[0].fleDossier.scenario,4,unit)
     const pe = generate([{id:'PE'}])[0].fleDossier
     assert.equal(pe.scenario,writingBank(unit) ? 24 : 4)
     assert.equal(pe.advanced,true)
@@ -152,13 +153,13 @@ test('CE A1 · les descriptions restent dans les réglages, même après un chan
   }
 })
 
-test('CE A1.5 · une illustration WebP individuelle par situation, commune aux deux niveaux et au corrigé',()=>{
+test('CE A1 · une illustration WebP individuelle par situation, commune aux deux niveaux et au corrigé',()=>{
   const {readingScene}=get('fle/lectures/a1/readingScene')
   const {ScenarioPage}=get('fle/scenarios/ScenarioPage')
   const {createElement:h}=require('react')
   const {renderToStaticMarkup:html}=require('react-dom/server')
   const hashes=new Set()
-  for(const unit of ['a1-l03','buffet']) {
+  for(const unit of ['a1-l03','buffet','adresse']) {
     for(const [scenario,[title,easy,advancedText]] of a1Readings[unit].entries()) {
       const [src,alt]=readingScene(title)
       assert.match(src,/^\/lib\/images\/.+\.webp$/)
