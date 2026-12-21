@@ -9270,6 +9270,156 @@
         "A1",
         "A2"
       ]
+    },
+    "le beurre": {
+      "text": "le beurre",
+      "src": "/lib/audio/vocabulaire/fle/15bcb6e5fd2e6d13-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "VLTMmMKx1TIWsWkzEvoO",
+      "sha256": "15bcb6e5fd2e6d13c28d485a2ad385ef62770a88dc3cb8b07d08c90a2ff326b4",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un verre": {
+      "text": "un verre",
+      "src": "/lib/audio/vocabulaire/fle/764e0c3e25af0e81-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "RcmW9GcnCRYphI4iLne3",
+      "sha256": "764e0c3e25af0e81ad154c9e188c78de41a053ab9229b6da83b9acb0e3ddd4cc",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une rivière": {
+      "text": "une rivière",
+      "src": "/lib/audio/vocabulaire/fle/17466473080e4a49-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "tes5HJ78byqo3JJ2e2jt",
+      "sha256": "17466473080e4a492ffeda4d5cea95dfdeeab4b91b02f1b9a6ba78c2d6db00e9",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "des chaussures": {
+      "text": "des chaussures",
+      "src": "/lib/audio/vocabulaire/fle/e7f7e92015957fda-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "fJQDcXYxhK4sWHgywzay",
+      "sha256": "e7f7e92015957fda32b90c8018789e10ce0bd2fddeaf63e9734f3b3ca51ef26d",
+      "credits": 14,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "le football": {
+      "text": "le football",
+      "src": "/lib/audio/vocabulaire/fle/c2a9e6e50ccd9df2-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "rXFiSSNSAXdJE7QsCMbi",
+      "sha256": "c2a9e6e50ccd9df21ab7e542ed5d5e439e7f712776e002ec18ba1266825abdca",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une scène": {
+      "text": "une scène",
+      "src": "/lib/audio/vocabulaire/fle/b07310c354f4bbe5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "KYVaLLhJrVhyrMNZQIx1",
+      "sha256": "b07310c354f4bbe58275edcc6dd74641b349b73eac66b7e73a686987d69cf1b2",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une guitare": {
+      "text": "une guitare",
+      "src": "/lib/audio/vocabulaire/fle/da9a934cfda7e95f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "TyjCYJK3LfKknIRDvQg1",
+      "sha256": "da9a934cfda7e95f9aff49f60df29d1269086acf353e269ea9b6d31a7ddf9848",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un dessin": {
+      "text": "un dessin",
+      "src": "/lib/audio/vocabulaire/fle/f5e5b74c85b3127d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "57Pcg5pRQ7SGeqLVF3PU",
+      "sha256": "f5e5b74c85b3127d44458239ea1c310262aa52ea25a142ae7e2a79ec195279b1",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "la peinture": {
+      "text": "la peinture",
+      "src": "/lib/audio/vocabulaire/fle/5aa8cad366a0253b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "tWDiigNR2HgX71TL6tyR",
+      "sha256": "5aa8cad366a0253b609dde0a905211158b630c50558e8adacae1869ec8ef693a",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une chanteuse": {
+      "text": "une chanteuse",
+      "src": "/lib/audio/vocabulaire/fle/bf376c14d1df36f5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "5hxbEM8dzXlGXlpeWeuq",
+      "sha256": "bf376c14d1df36f5b8e384415876ceb888dfee8bba524ef91574d8f988077d45",
+      "credits": 13,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
