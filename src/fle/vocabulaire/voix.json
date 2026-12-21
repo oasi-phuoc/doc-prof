@@ -6566,6 +6566,174 @@
       "levels": [
         "A2"
       ]
+    },
+    "un appareil photo": {
+      "text": "un appareil photo",
+      "src": "/lib/audio/vocabulaire/fle/a6d76a9f880492f2-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "OaMzGhxclcaSP0lxxFF4",
+      "sha256": "a6d76a9f880492f2384dbd9b2510a146c8c8f7cd260c467956d80a9b73a9bbd5",
+      "credits": 17,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une carte": {
+      "text": "une carte",
+      "src": "/lib/audio/vocabulaire/fle/69462a8f600b820f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "F2U2e4q0cMgB3MH1OHeV",
+      "sha256": "69462a8f600b820ff284921c9723e1f4164081de95c1ee359f593265eec0e32f",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un feutre": {
+      "text": "un feutre",
+      "src": "/lib/audio/vocabulaire/fle/6a19b305565fffe0-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "nGXA8d2HbleLeFgs0vxV",
+      "sha256": "6a19b305565fffe0d7b4faffd107c5b4b4dff92c6e47e578911387a886c00ee1",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une journaliste": {
+      "text": "une journaliste",
+      "src": "/lib/audio/vocabulaire/fle/4e6eb31ee719fd8a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "QcDG9vbOp74DJ0mBz9iS",
+      "sha256": "4e6eb31ee719fd8a1caa70576aa84b71e3b7ede425d23ac8f653936d48f35e2d",
+      "credits": 15,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une caméra": {
+      "text": "une caméra",
+      "src": "/lib/audio/vocabulaire/fle/e7be44a520865024-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "PK6qhpX2wjio8lGkP6f8",
+      "sha256": "e7be44a5208650243a3ef4a89b9578fe835f8c2c3d5f1a0061f35893fe534f04",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un journal": {
+      "text": "un journal",
+      "src": "/lib/audio/vocabulaire/fle/4c4c22f55943089b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "sk4uGDai6tFmN6P5J0sn",
+      "sha256": "4c4c22f55943089bca19be722dea8ee868a0730961dfd7cd197360636784fbd0",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une radio": {
+      "text": "une radio",
+      "src": "/lib/audio/vocabulaire/fle/dee3fc83be5f802b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "CKmrA2nut1okAsPbampP",
+      "sha256": "dee3fc83be5f802bebdb1d41b5491f357378adec2bbc1a8952186c0425641916",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un magazine": {
+      "text": "un magazine",
+      "src": "/lib/audio/vocabulaire/fle/96846edd5dd171db-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "x5I8aR2vySiQaWwX8FmM",
+      "sha256": "96846edd5dd171db028c1cc7c862a325ae2685b74a2122a822880f0a2860aee9",
+      "credits": 11,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un château": {
+      "text": "un château",
+      "src": "/lib/audio/vocabulaire/fle/eef21d4b772d1669-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "igeA6tWELVRe3lEROVG0",
+      "sha256": "eef21d4b772d166932f6ac75a67ed9f08407f2b4663d9317b96f389ac3048df7",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une imprimante": {
+      "text": "une imprimante",
+      "src": "/lib/audio/vocabulaire/fle/b65d3aff9801d0cc-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "6nL7xPIpSOSe66ysuqZQ",
+      "sha256": "b65d3aff9801d0ccefc098757fdba0918d60dc9ab083e176ec3cea042d0e2f8e",
+      "credits": 14,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un cartable": {
+      "text": "un cartable",
+      "src": "/lib/audio/vocabulaire/fle/f639ca556dac441f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "LZyfavQ5mb02oWJmLrDv",
+      "sha256": "f639ca556dac441fce348a355bd9ce3c2837f91161fbf197ec7ab3ce4181b5ec",
+      "credits": 11,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une calculatrice": {
+      "text": "une calculatrice",
+      "src": "/lib/audio/vocabulaire/fle/96bc7eed3e1e5cf3-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "lLG9fqyOey7esfELXJK9",
+      "sha256": "96bc7eed3e1e5cf39205ac8b0f4a6aa46c7886a6095cbbc2de09e17e96ebd5e9",
+      "credits": 16,
+      "levels": [
+        "A2"
+      ]
     }
   },
   "archives": {
