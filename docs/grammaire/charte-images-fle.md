@@ -47,7 +47,7 @@ Décrivez les deux scènes du dossier dans `src/fle/a2/dossier-images.json` et l
 
 ## QCM de lecture A1
 
-Les cinq banques *Identité*, *Nationalités*, *Métiers*, *Famille* et *Les invitations* proposent chacune 25 lectures. Chaque lecture comporte cinq questions dans la version facile et deux questions supplémentaires dans la version avancée. Les 875 questions proposent chacune trois choix en WebP.
+Les six banques *Identité*, *Nationalités*, *Métiers*, *Famille*, *Les invitations* et *Le buffet* proposent chacune 25 lectures. Chaque lecture comporte cinq questions dans la version facile et deux questions supplémentaires dans la version avancée. Les 1 050 questions proposent chacune trois choix en WebP.
 
 - Pour un objet, une personne ou un geste, préférez le dessin du lexique. Quand une seule caractéristique change, gardez les autres indices stables. Par exemple, la même violoniste joue assise, debout ou couchée. La télécommande se trouve sous le canapé, sur la table ou dans le sac.
 - Pour les heures et les quantités, utilisez un cadran, un afficheur ou des points. Un afficheur sur 24 heures permet de distinguer midi et minuit.

@@ -158,7 +158,7 @@ test('CE A1.5 · une illustration WebP individuelle par situation, commune aux d
   const {createElement:h}=require('react')
   const {renderToStaticMarkup:html}=require('react-dom/server')
   const hashes=new Set()
-  for(const unit of ['a1-l03']) {
+  for(const unit of ['a1-l03','buffet']) {
     for(const [scenario,[title,easy,advancedText]] of a1Readings[unit].entries()) {
       const [src,alt]=readingScene(title)
       assert.match(src,/^\/lib\/images\/.+\.webp$/)

@@ -85,6 +85,33 @@ const outings:Record<string,string> = {
   'elle chante':'metiers/chanteuse', 'elle danse':'metiers/danseuse', 'elle cuisine':'actions/cuisiner',
 }
 
+const buffet:Record<string,string> = {
+  'des chips':'aliments/chips', 'des biscuits':'desserts/biscuit', 'des croissants':'aliments/croissant',
+  'des pizzas':'aliments/pizza', 'des tartes':'desserts/tarte', 'des sandwichs':'aliments/sandwich',
+  'un verre':'cuisine/verre', 'une cuillère':'cuisine/cuillere', 'un bol':'cuisine/bol',
+  'une crêpe':'desserts/crêpe', 'des crêpes':'desserts/crêpe',
+  'une louche':'cuisine/louche', 'un couteau':'cuisine/couteau', 'une fourchette':'cuisine/fourchette',
+  'du thé':'boissons/thé', 'du café':'boissons/café', 'du sucre':'aliments/sucre', 'du chocolat':'desserts/chocolat',
+  'une pomme':'fruits/pomme', 'une orange':'/lib/images/grammaire/fle/parcours/a2-mot-orange', 'une poire':'fruits/poire', 'une fraise':'fruits/fraise',
+  'la recette':'cuisine/recette', 'la facture':'argent-administration/facture', 'le journal':'objets/journal',
+  'la menthe':'epices-herbes/menthe', 'la vanille':'epices-herbes/vanille', 'la cannelle':'epices-herbes/cannelle',
+  'un ruban':'objets/ruban', 'une clé':'objets/cle', 'un bouton':'vetements/bouton',
+  'les serviettes':'hygiene/serviette', 'des serviettes':'hygiene/serviette',
+  'les fourchettes':'cuisine/fourchette', 'les assiettes':'cuisine/assiette', 'des assiettes':'cuisine/assiette',
+  'les clés':'objets/cle', 'les crayons':'ecole-bureau/crayon', 'des gobelets':'cuisine/gobelet',
+  'de la confiture':'aliments/confiture', 'du fromage':'aliments/fromage', 'du miel':'aliments/miel',
+  'du poulet':'aliments/poulet', 'du poisson':'aliments/poisson', 'du fromage de chèvre':'aliments/fromage-de-chevre', 'les fruits':'fruits/fruit',
+  'les biscuits':'desserts/biscuit', 'au chocolat':'desserts/chocolat', 'au citron':'fruits/citron',
+  'au fromage':'aliments/fromage', 'une carafe':'boissons/carafe', 'une bouteille':'objets/bouteille',
+  'une casserole':'cuisine/casserole', 'les fraises':'fruits/fraise', 'les pommes':'fruits/pomme',
+  'le raisin':'fruits/raisin', 'le réfrigérateur':'electromenager/frigo',
+  'la machine à café':'electromenager/cafetiere', 'le grille-pain':'electromenager/grille-pain',
+  'un panier':'objets/panier', 'un plateau':'cuisine/plateau', 'le plateau':'cuisine/plateau',
+  'la tasse':'cuisine/tasse', 'une tasse':'cuisine/tasse', 'une petite assiette':'cuisine/assiette', 'l’assiette':'cuisine/assiette',
+  'un saladier':'cuisine/saladier', 'le jus de raisin':'fruits/raisin',
+  'le jus d’orange':'/lib/images/grammaire/fle/parcours/a2-mot-orange', 'la citronnade':'fruits/citron',
+}
+
 const drawings:Record<string,string> = {
   'les pépins':'pepins', 'les assiettes':'assiettes', 'les sacs':'sacs', 'une compote':'compote',
   'un parapluie jaune':'parapluie-jaune', 'un parapluie bleu':'parapluie-bleu', 'un parapluie vert':'parapluie-vert',
@@ -137,7 +164,7 @@ function extra(prompt:string,text:string) {
   }
   if (key==='sur la table' && prompt.includes('télécommande')) return folder+'telecommande-table.webp'
   if (drawings[key]) return folder+drawings[key]+'.webp'
-  const file=objects[key] ?? outings[key]
+  const file=objects[key] ?? outings[key] ?? buffet[key]
   if (file) return (file.startsWith('/') ? file : '/lib/images/vocabulaire/'+file)+'.webp'
   const bare=key.replace(/^(un|une|le|la) /,'')
   return visual(signs[key] ?? key) ?? picture(bare) ?? picture('le '+bare) ?? picture('la '+bare)
