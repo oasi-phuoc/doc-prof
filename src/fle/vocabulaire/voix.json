@@ -11515,6 +11515,174 @@
       "levels": [
         "A1"
       ]
+    },
+    "une gélule": {
+      "text": "une gélule",
+      "src": "/lib/audio/vocabulaire/fle/a0eba4b9c5a62398-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "AM2peWJKyamMkDaqNMK3",
+      "sha256": "a0eba4b9c5a6239871e7701d6a89e2a035129692afa870dd4c8bb4addacf4ff7",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la crème solaire": {
+      "text": "la crème solaire",
+      "src": "/lib/audio/vocabulaire/fle/70463668c64dba56-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "XcYh0VEfnyZTIpz6E898",
+      "sha256": "70463668c64dba5616b4a20d9d640fdb5ee44593985eec84b5b20347106b8b9c",
+      "credits": 16,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une place": {
+      "text": "une place",
+      "src": "/lib/audio/vocabulaire/fle/1285f9c46b0050b9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "T2bgT2wMj3ZxGlAc3Lj0",
+      "sha256": "1285f9c46b0050b943afd6fb3a420aff6bc0f3c5e41059c8ea1ecc69bfe4e24c",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un centre-ville": {
+      "text": "un centre-ville",
+      "src": "/lib/audio/vocabulaire/fle/07d3435be6c531e0-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "u74oInMTJKf02NFBCIk5",
+      "sha256": "07d3435be6c531e0ec01e91086d50b55f50783026b066880201b7fac4794679b",
+      "credits": 15,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un carrefour": {
+      "text": "un carrefour",
+      "src": "/lib/audio/vocabulaire/fle/34f45504920f4383-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "WYiZKxgyn2X70IjvOq7U",
+      "sha256": "34f45504920f43836665880824c17a0eef9a9ec75493ade0b95fb1b056236681",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un feu rouge": {
+      "text": "un feu rouge",
+      "src": "/lib/audio/vocabulaire/fle/d5604ba23fa6a156-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "uZ1AjGdEo1Hck8ar5wOc",
+      "sha256": "d5604ba23fa6a1568a7125a42d7eeee85f221b19b1167bcdeea340bfb2a4a04a",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un rond-point": {
+      "text": "un rond-point",
+      "src": "/lib/audio/vocabulaire/fle/c031e221816ebb37-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "thbUJt0QZXtsI2rkN0Nb",
+      "sha256": "c031e221816ebb37389c8f2a5c6bc89b147edae03b0ed0481aaec020b7393ffe",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une avenue": {
+      "text": "une avenue",
+      "src": "/lib/audio/vocabulaire/fle/2b6b290c2c99680c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "l4ge40hSZvof0lZbzf3J",
+      "sha256": "2b6b290c2c99680cfebb8802e376365e828d1856b12fda095e20df9b8f9407a5",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "à gauche": {
+      "text": "à gauche",
+      "src": "/lib/audio/vocabulaire/fle/aa094584c46432f5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ElYf1Nzz0BfwT2xNtUCs",
+      "sha256": "aa094584c46432f59f2b977112f2ae615ef0e8cc0c4cbf7badac68bf9317f9f0",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "à droite": {
+      "text": "à droite",
+      "src": "/lib/audio/vocabulaire/fle/e4f33fc82c7bec47-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "cAznoogY9dICqGRXSpKT",
+      "sha256": "e4f33fc82c7bec47237742a7b053dff780d485a6c5efa95c79ee62a4527dc466",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "tout droit": {
+      "text": "tout droit",
+      "src": "/lib/audio/vocabulaire/fle/2af7203eb0450c55-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "FSiuBUFaHxdTPRkMy653",
+      "sha256": "2af7203eb0450c55e201bc7fbed7c977f44e7739ab6c0d8231b7a22c0d0cca3f",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une arrivée": {
+      "text": "une arrivée",
+      "src": "/lib/audio/vocabulaire/fle/382479affb6861c4-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "UlStdVFWXMmPsyGcSuKK",
+      "sha256": "382479affb6861c4b098ea730fc5638a0ed642e78f7982911548efbd22021c8c",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
