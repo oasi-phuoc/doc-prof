@@ -9,6 +9,8 @@ import { portrait } from './a1/portrait'
 import { dateInvitation } from './a1/dateInvitation'
 import { saisons } from './a1/saisons'
 import { heureInvitation } from './a1/heureInvitation'
+import { invitations } from './a1/invitations'
+import { buffet } from './a1/buffet'
 
 // Le titre relie la tâche au bon document, même après un changement d’ordre.
 // Les deux consignes et les deux corrigés sont rédigés séparément.
@@ -34,6 +36,8 @@ const banks: Record<string, Ecrit[]> = {
   dateInvitation,
   saisons,
   heureInvitation,
+  'a1-l03': invitations,
+  buffet,
 }
 
 export function writingBank(unit: string): Ecrit[] | undefined {

@@ -21,6 +21,24 @@ Pour une lecture en attente d’illustration, ouvrez **Image à créer · Voir l
 
 Le nombre d’activités de la fenêtre **Générer** détermine combien de documents ou d’écoutes vous ajoutez. Le nombre de questions se règle ensuite pour chaque support. Un changement de document, de piste ou de niveau utilise les questions du nouveau support. Les exercices distincts de type *Vrai ou faux* conservent leur présentation.
 
+### Choisir une production écrite
+
+Dans **Communication → Production écrite**, sélectionnez la **Situation** et le **Niveau de l’écrit**. Dans **Générer**, choisissez le nombre de productions voulues. Pour n’imprimer que ces pages, décochez les autres activités et mettez les autres compétences à zéro.
+
+Les cinq premiers thèmes A1 proposent chacun 25 situations **par sous-thème**. En **facile**, l’élève rédige par exemple une étiquette ou un court message. En **avancé**, il doit prendre en compte plusieurs informations, justifier un choix ou proposer une solution. Le corrigé donne une réponse possible. Acceptez aussi une autre formulation si elle respecte le destinataire, l’intention et les informations demandées.
+
+| Thème | Sous-thèmes | Situations | Exemple de tâche avancée |
+| --- | --- | ---: | --- |
+| A1.1 · Faire connaissance | Identité, nationalités, métiers | 75 | Écrire au secrétariat pour faire corriger un badge. |
+| A1.2 · Parler de sa famille | Famille, situation familiale, famille élargie | 75 | Corriger la liste des invités à un mariage en explicitant le lien de parenté. |
+| A1.3 · Décrire une personne | Portrait physique | 25 | Aider un proche à reconnaître une personne parmi plusieurs voyageurs. |
+| A1.4 · Le temps | Dates, saisons, heure | 75 | Lire un cadran et prévoir son heure de départ pour arriver à temps. |
+| A1.5 · Les invitations | Invitations, buffet | 50 | Décliner une invitation et proposer un autre soir. |
+
+Pour enchaîner lecture et écriture sur un même document, choisissez **L’identité**, **Les nationalités**, **Les métiers** ou **La famille**. Le même numéro de situation reprend la lecture du niveau choisi. Dans les autres sous-thèmes du tableau, les productions disposent de leur propre contexte. Les numéros des pistes audio et des jeux de rôles restent indépendants.
+
+Une ancienne fiche enregistrée garde sa consigne à la réouverture. Pour changer de banque, ouvrez les paramètres de la production et cliquez sur **Utiliser les nouvelles productions écrites**. Le sélecteur revient à la première situation. Une régénération de l’exercice utilise également la nouvelle banque.
+
 ### Exemple pour l’identité
 
 Pour travailler les documents de voyage, décochez *la profession* puis cochez *un passeport*. Les cartes, les exercices de vocabulaire et les réponses utilisent cette sélection commune. Vous pouvez choisir uniquement la copie et la dictée en cliquant sur **Tout décocher**, puis en cochant ces deux activités. La liste des mots reste la même.

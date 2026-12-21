@@ -386,8 +386,10 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
     const readings = readingBank(unit)
     // Ces productions publiées avant les CE ont leur propre support. Vérifier les
     // deux documents au même numéro pour ne pas écraser le travail de rédaction.
-    if (unit==='etatCivil' || unit==='parente') {
-      const originals = get('fle/ecriture/a1/'+unit)[unit]
+    const linked = ['identite','nationalites','metiers','a1-l02'].includes(unit)
+    if (readings && !linked) {
+      const name = unit==='a1-l03' ? 'invitations' : unit
+      const originals = get('fle/ecriture/a1/'+name)[name]
       assert.deepEqual(bank, originals)
       for(const advanced of [false,true]) {
         const pair = generate([{id:'CE',scenario:1,advanced},{id:'PE',scenario:1,advanced}])
@@ -400,7 +402,7 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
         assert.ok(read.includes(source) && !read.includes(target),unit)
         assert.ok(write.includes(target) && !write.includes(source),unit)
       }
-    } else if (readings) {
+    } else if (linked) {
       assert.deepEqual(bank.map(w=>w.slice(0,3)),readings.map(r=>r.slice(0,3)),unit)
     }
     for (const advanced of [false,true]) {
@@ -448,7 +450,7 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
     assert.equal(new Set(draws).size,24,unit)
     assert.ok(!draws.includes(0) && draws.includes(24),unit)
   }
-  for (const unit of ['identite','nationalites','metiers','a1-l02','etatCivil','parente','portrait','dateInvitation','saisons','heureInvitation']) assert.ok(writingBank(unit),unit)
+  for (const unit of ['identite','nationalites','metiers','a1-l02','etatCivil','parente','portrait','dateInvitation','saisons','heureInvitation','a1-l03','buffet']) assert.ok(writingBank(unit),unit)
 })
 
 test('Productions écrites · repérer les doublons après retrait des prénoms et nombres',()=>{
