@@ -5545,6 +5545,207 @@
         "A1",
         "A2"
       ]
+    },
+    "le riz": {
+      "text": "le riz",
+      "src": "/lib/audio/vocabulaire/fle/99fca29a2618c48d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "6z28JihixzzT0VF6KF1m",
+      "sha256": "99fca29a2618c48d8752858b116883552d3a4b743d440dfefe6aa9f5c60df32c",
+      "credits": 6,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un miroir": {
+      "text": "un miroir",
+      "src": "/lib/audio/vocabulaire/fle/1229afd3b540db77-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "LjKHAkDG32u5ZLfU59Wc",
+      "sha256": "1229afd3b540db770735db4fad86632645a95a1dff33dc0083b26abac190fa01",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un gant de toilette": {
+      "text": "un gant de toilette",
+      "src": "/lib/audio/vocabulaire/fle/aa86943aa33b4803-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "M4Z6mq8HY7WZCvTK1tul",
+      "sha256": "aa86943aa33b4803702f876b00a522d6a74efc04508b842a2988500e59157669",
+      "credits": 19,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le lait": {
+      "text": "le lait",
+      "src": "/lib/audio/vocabulaire/fle/95b2d57c5b2fe82f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "OSOCrwqsuzpxGAu9dKmh",
+      "sha256": "95b2d57c5b2fe82fa3b0d22de64f1f0d84b5ffc5b73224793ce76136756400fd",
+      "credits": 7,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un peigne": {
+      "text": "un peigne",
+      "src": "/lib/audio/vocabulaire/fle/3db53b3ce7cb0789-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "WcYfhSWtRV6l6s3b2fPk",
+      "sha256": "3db53b3ce7cb0789d7cfc971de22d200b04f4c9036cd343e071aa605d6f3aac5",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un gel douche": {
+      "text": "un gel douche",
+      "src": "/lib/audio/vocabulaire/fle/b0ea46b5b8ed2910-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ZF6UUWZ6eEzKSOUzttgT",
+      "sha256": "b0ea46b5b8ed29108f7d60da262b201b39ad8bd79a81524d6e4b526d927bcedc",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une chemise": {
+      "text": "une chemise",
+      "src": "/lib/audio/vocabulaire/fle/f3f8e2e563717179-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "chTo64GESv7edt4S7Olx",
+      "sha256": "f3f8e2e56371717938de39520978ed2bfc10a12a35e4156786e0c0f9a727b30d",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une tartine": {
+      "text": "une tartine",
+      "src": "/lib/audio/vocabulaire/fle/6612a2c1074a980d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "rKgNEfXjAKmIiSY6bP1i",
+      "sha256": "6612a2c1074a980dd403659a9f42679a2faf4e4c53d53cfb97b0f2f06c993a0d",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une brosse à cheveux": {
+      "text": "une brosse à cheveux",
+      "src": "/lib/audio/vocabulaire/fle/da61939cc46ab00f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "sd9RE0Gi8YyL4EvHTypT",
+      "sha256": "da61939cc46ab00fc312a49150ae9cf0d8b6178353e7f02930939864efa8b7e6",
+      "credits": 20,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un pantalon": {
+      "text": "un pantalon",
+      "src": "/lib/audio/vocabulaire/fle/16bf6a762807e558-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "wWfs3Cexvd8jlnbOdm3k",
+      "sha256": "16bf6a762807e558c4f5dafd61016376f42985eddd72fbf3ed23297441468fca",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un prix": {
+      "text": "un prix",
+      "src": "/lib/audio/vocabulaire/fle/0b3b338f80bfff61-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "7ycQkbyST1bZXzSwsaqF",
+      "sha256": "0b3b338f80bfff61512e684b2ab10e19ebeeada924b7774d921f1d3c71c96db1",
+      "credits": 7,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un frigo": {
+      "text": "un frigo",
+      "src": "/lib/audio/vocabulaire/fle/0eb45cdd32617cf7-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "V2wpdUk43iYIFVkyrPjB",
+      "sha256": "0eb45cdd32617cf7b35b9d47d59383165f66bb6de8422af1ad49d5b475010fa9",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un four": {
+      "text": "un four",
+      "src": "/lib/audio/vocabulaire/fle/90cf7996be31392e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Z0af62D8RQ1q64iie6U5",
+      "sha256": "90cf7996be31392ef752eb6fa60627d43bcab61aa984b10163bce593fb5070fa",
+      "credits": 7,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une télévision": {
+      "text": "une télévision",
+      "src": "/lib/audio/vocabulaire/fle/9596910b2ae879ef-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "0PRETgSnp9RJ8oEVE4Xb",
+      "sha256": "9596910b2ae879effec53f530bc7ea2bd447983f63691760f0578053d675876a",
+      "credits": 14,
+      "levels": [
+        "A2"
+      ]
     }
   },
   "archives": {
