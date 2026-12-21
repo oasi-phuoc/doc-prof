@@ -43,12 +43,28 @@ test('FLE · un visuel partagé ne change que pour le mot prévu, y compris dans
     const expected='/lib/images/grammaire/fle/'+dessin+'.webp'
     const card={word,image,audio:'/voix.mp3',code:'M'}
     assert.deepEqual(illustratedCard(card),{...card,image:expected})
+    const current=illustratedCard(card)
+    assert.equal(illustratedCard(current),current)
+    assert.equal(fs.readFileSync(root+'/public'+expected).toString('ascii',8,12),'WEBP',word)
     assert.equal(illustratedCard({word:'autre terme',image}).image,flePicture(image))
     const custom={...card,image:'/mes-images/photo.webp'}
     assert.equal(illustratedCard(custom),custom)
     assert.ok(cards.some(c=>c.word===word&&c.image===expected),word)
   }
   assert.ok(cards.some(c=>c.word==='la trousse'&&c.image.endsWith('/a2-mot-trousse.webp')))
+})
+
+test('FLE A1.2 · chaque sous-thème garde ses quinze dessins détourés et distincts',()=>{
+  const lesson=courses.find(c=>c.id==='a1-l02')
+  for(const unit of ['a1-l02','etatCivil','parente']){
+    const cards=wordBank(lesson,unit)
+    assert.ok(cards.length>=15,unit)
+    assert.equal(new Set(cards.map(c=>c.image)).size,cards.length,unit)
+    for(const {word,image} of cards){
+      assert.match(image,/^\/lib\/images\/grammaire\/fle\//,word)
+      assert.ok(fs.readFileSync(root+'/public'+image).includes(Buffer.from('ALPH')),word)
+    }
+  }
 })
 
 test('FLE · chaque dessin inédit du lexique a un canal alpha et son propre original',()=>{
