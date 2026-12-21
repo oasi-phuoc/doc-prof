@@ -42,7 +42,7 @@
 .fd-group-download button:disabled { cursor:wait; opacity:.65; }
 .fd-group-download [role=alert] { color:var(--danger,#a33128); }
 
-.fd-task-options { display:grid; gap:6px; margin:.25rem 0 .6rem; font-size:.9em; }
+.fd-task-options { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; margin:.25rem 0 .6rem; font-size:.9em; }
 .fd-task-options label { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px; }
 .fd-task-options select { padding:5px; max-width:100%; border:1px solid #92a7bd80; border-radius:6px; }
 .fle-pick-group .fd-task-options .fd-quantity button { min-width:26px; padding:2px; }

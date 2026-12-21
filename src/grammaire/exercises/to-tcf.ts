@@ -245,9 +245,10 @@ export function grammarExerciseItems(
   exercise: TcfExercise,
   rng: Rng,
   formModes?: Array<TcfTypeReponse | undefined>,
+  keepOrder = false,
 ): MathItem[] {
   if (hasCoAudio(exercise)) {
-    return tcfExerciseItems(exercise, rng, formModes).map((item) => ({
+    return tcfExerciseItems(exercise, rng, formModes, keepOrder).map((item) => ({
       ...item,
       tcfExerciseId: exercise.id,
     }))

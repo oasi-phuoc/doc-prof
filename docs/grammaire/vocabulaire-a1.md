@@ -2,7 +2,7 @@
 
 Le parcours concerne les 24 leçons et leurs 81 sous-thèmes. La même numérotation et les mêmes verbes de consigne aident les élèves à retrouver leurs habitudes. Une étape peut comporter plusieurs fiches. Le nombre de formats disponibles dépend des mots choisis.
 
-[Les 50 consignes avec conditions et exemples corrigés](catalogue-exercices-a1.md#vocabulaire) · [Formats disponibles avec 12 mots et avec la banque entière](exercices-a1-par-sous-theme.md)
+[Les 49 consignes avec conditions et exemples corrigés](catalogue-exercices-a1.md#vocabulaire) · [Formats disponibles avec 12 mots et avec la banque entière](exercices-a1-par-sous-theme.md)
 
 ## Préparer une séance
 
@@ -19,10 +19,10 @@ En A1.2, les cartes de groupe reprennent les [personnages de l’album de Mila](
 | 1 · Je découvre | 01 Imagier à nommer · 02 Lecture à voix haute · 03 Syllabes à répéter · 04 Lettres à repérer · 05 Copie sous l’image |
 | 2 · Je reconnais | 06 Images à numéroter · 07 Mots et images à relier · 08 Choix du mot · 09 Image à choisir à l’écoute · 10 Vrai ou faux |
 | 3 · Je comprends | 11 Définitions · 12 Devinettes · 13 Intrus · 14 Classement · 15 Associations logiques |
-| 4 · Je construis | 16 Débuts et fins à relier · 17 Syllabes à remettre en ordre · 18 Syllabe manquante · 19 Lettres mélangées · 20 Mots attachés |
+| 4 · Je construis | 16 Débuts et fins à relier · 17 Syllabes à remettre en ordre · 19 Lettres mélangées · 20 Mots attachés |
 | 5 · J’écris | 21 Voyelles · 22 Consonnes · 23 Lettres manquantes · 24 Orthographe à choisir · 25 Copie cachée |
 | 6 · Je travaille les déterminants | 26 Articles définis · 27 Articles indéfinis · 28 Changement d’article · 29 Classement par genre · 30 Partitifs |
-| 7 · Je transforme | 31 Du masculin au féminin · 32 Du féminin au masculin · 33 Du singulier au pluriel · 34 Du pluriel au singulier · 35 Accords dans le groupe nominal |
+| 7 · Je transforme | 31 et 32 Six groupes au féminin puis six autres au masculin · 33 et 34 Six groupes au pluriel puis six autres au singulier · 35 Accords dans le groupe nominal |
 | 8 · J’utilise | 36 Phrases à trous · 37 Phrases illustrées · 38 Phrases à reconstruire · 39 Questions et réponses · 40 Production personnelle |
 | 9 · Je mémorise | 41 Dictée muette · 42 Dictée avec initiale · 43 Dictée avec déterminant · 44 Mémoire visuelle · 45 Rappel libre |
 | 10 · Je vérifie | 46 Images à numéroter à l’écoute · 47 Définitions sans aide · 48 Orthographe autonome · 49 Texte à compléter · 50 Autoévaluation |

@@ -8,15 +8,12 @@
       "gram-ex-a1-co-theme:A1:gram-co-presenter-piste014",
       "gram-ex-a1-co-theme:A1:gram-co-presenter-piste015",
       "gram-ex-a1-co-theme:A1:gram-co-bonjour-a11-045",
-      "gram-ex-a1-co-theme:A1:gram-co-bonjour-a11-056",
       "gram-ex-a1-co-theme:A1:gram-co-bonjour-a11-057",
       "gram-ex-co-rencontres-co-theme:A1:gram-co-bonjour-a11-020",
       "gram-ex-a1-co-theme:A1:tcf-edito-csc-016",
       "gram-ex-co-rencontres-co-theme:A1:gram-co-communication-progressive-a1-033",
       "gram-ex-co-rencontres-co-theme:A1:gram-co-communication-progressive-a1-complement-007",
       "gram-ex-co-rencontres-co-theme:A1:gram-co-communication-progressive-a1-complement-004",
-      "gram-ex-co-travail-co-theme:A1:gram-co-bonjour-a11-068",
-      "gram-ex-d3-co-theme:A1:gram-co-bonjour-a12-016",
       "gram-ex-co-loisirs-co-theme:A1:gram-co-communication-progressive-a1-complement-222"
     ],
     "CE": [
@@ -266,7 +263,6 @@
       "gram-ex-co-inviter-co-theme:A1:gram-co-communication-progressive-a1-041",
       "gram-ex-co-inviter-co-theme:A1:gram-co-communication-progressive-a1-043",
       "gram-ex-co-fetes-co-theme:A1:gram-co-communication-progressive-a1-061",
-      "gram-ex-co-inviter-co-theme:A1:gram-co-bonjour-a12-062",
       "gram-ex-co-inviter-co-theme:A1:tcf-edito-csc-069",
       "gram-ex-f7-co-theme:A1:gram-co-communication-progressive-a1-030",
       "gram-ex-co-exclamation-co-theme:A1:gram-co-communication-progressive-a1-050",
@@ -388,12 +384,7 @@
       "gram-ex-co-universite-ecole-co-theme:A1:gram-co-universite-ecole-piste082",
       "gram-ex-co-formation-co-theme:A1:gram-co-bonjour-a12-094",
       "gram-ex-co-universite-ecole-co-theme:A1:gram-co-bonjour-a11-029",
-      "gram-ex-c2-co-theme:A1:gram-co-bonjour-a12-102",
-      "gram-ex-co-opinion-co-theme:A1:gram-co-communication-progressive-a1-051",
-      "gram-ex-g1-co-theme:A1:gram-co-bonjour-a11-034",
-      "gram-ex-c1-co-theme:A1:gram-co-bonjour-a11-041",
-      "gram-ex-c1-co-theme:A1:gram-co-bonjour-a11-042",
-      "gram-ex-re-oir-co-theme:A1:gram-co-bonjour-a12-100"
+      "gram-ex-co-opinion-co-theme:A1:gram-co-communication-progressive-a1-051"
     ],
     "CE": [
       "gram-ex-c1-question-reading-ce:A1:gram-ex-c1-question-reading-ce-a1-01",
@@ -420,8 +411,6 @@
       "gram-ex-co-quotidien-co-theme:A1:gram-co-quotidien-piste089",
       "gram-ex-co-quotidien-co-theme:A1:gram-co-quotidien-piste090",
       "gram-ex-co-fetes-co-theme:A1:gram-co-fetes-piste229",
-      "gram-ex-co-quotidien-co-theme:A1:gram-co-bonjour-a12-010",
-      "gram-ex-futur-proche-co-theme:A1:gram-co-bonjour-a12-064",
       "gram-ex-co-opinion-co-theme:A1:gram-co-communication-progressive-a1-052"
     ],
     "CE": [
@@ -459,9 +448,7 @@
       "gram-ex-co-travail-co-theme:A1:gram-co-communication-progressive-a1-036",
       "gram-ex-co-travail-co-theme:A1:tcf-edito-csc-079",
       "gram-ex-co-entretien-embauche-co-theme:A1:gram-co-communication-progressive-a1-048",
-      "gram-ex-co-opinion-co-theme:A1:gram-co-communication-progressive-a1-049",
-      "gram-ex-re-oir-co-theme:A1:gram-co-bonjour-a12-116",
-      "gram-ex-f7-co-theme:A1:gram-co-bonjour-a12-121"
+      "gram-ex-co-opinion-co-theme:A1:gram-co-communication-progressive-a1-049"
     ],
     "CE": [
       "gram-ex-c2-question-reading-ce:A1:gram-ex-c2-question-reading-ce-a1-09",
@@ -648,8 +635,7 @@
       "gram-ex-co-horaires-co-theme:A1:gram-co-communication-progressive-a1-063",
       "gram-ex-co-medecin-co-theme:A1:gram-co-communication-progressive-a1-046",
       "gram-ex-co-sante-co-theme:A1:gram-co-communication-progressive-a1-045",
-      "gram-ex-co-sante-co-theme:A1:gram-co-communication-progressive-a1-064",
-      "gram-ex-co-medecin-co-theme:A1:gram-co-bonjour-a12-042"
+      "gram-ex-co-sante-co-theme:A1:gram-co-communication-progressive-a1-064"
     ],
     "CE": [
       "gram-ex-famille-fam-email:A1:famille-fam-email-medecin",
@@ -713,8 +699,7 @@
       "gram-ex-co-se-deplacer-co-theme:A1:tcf-edito-csc-027-1",
       "gram-ex-co-localisation-co-theme:A1:gram-co-communication-progressive-a1-026",
       "gram-ex-co-localisation-co-theme:A1:gram-co-communication-progressive-a1-complement-142",
-      "gram-ex-co-demarches-administratives-co-theme:A1:gram-co-communication-progressive-a1-065",
-      "gram-ex-co-se-deplacer-co-theme:A1:gram-co-bonjour-a12-082"
+      "gram-ex-co-demarches-administratives-co-theme:A1:gram-co-communication-progressive-a1-065"
     ],
     "CE": [
       "gram-ex-futur-proche-communication-ce:A1:gram-ex-futur-proche-communication-ce-a1-bus",
@@ -746,9 +731,7 @@
       "gram-ex-co-se-deplacer-co-theme:A1:gram-co-se-deplacer-piste232",
       "gram-ex-co-gare-co-theme:A1:gram-co-communication-progressive-a1-010",
       "gram-ex-co-se-deplacer-co-theme:A1:gram-co-bonjour-a12-076",
-      "gram-ex-co-vacances-co-theme:A1:tcf-edito-csc-100",
-      "gram-ex-f11-co-theme:A1:gram-co-bonjour-a12-077",
-      "gram-ex-aller-destination-co-theme:A1:gram-co-bonjour-a12-084"
+      "gram-ex-co-vacances-co-theme:A1:tcf-edito-csc-100"
     ],
     "CE": [
       "gram-ex-c3-question-reading-ce:A1:gram-ex-c3-question-reading-ce-a1-09",
@@ -875,9 +858,7 @@
       "gram-ex-co-lieux-culturels-co-theme:A1:gram-co-communication-progressive-a1-018",
       "gram-ex-co-loisirs-co-theme:A1:gram-co-communication-progressive-a1-047",
       "gram-ex-co-exclamation-co-theme:A1:gram-co-communication-progressive-a1-058",
-      "gram-ex-c2-co-theme:A1:gram-co-bonjour-a12-067",
-      "gram-ex-co-loisirs-co-theme:A1:tcf-edito-csc-027-3",
-      "gram-ex-co-inviter-co-theme:A1:gram-co-bonjour-a12-069"
+      "gram-ex-co-loisirs-co-theme:A1:tcf-edito-csc-027-3"
     ],
     "CE": [
       "gram-ex-c2-question-reading-ce:A1:gram-ex-c2-question-reading-ce-a1-07",

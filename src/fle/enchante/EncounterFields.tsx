@@ -173,9 +173,6 @@ export function EncounterFields({ draw, other = [], otherKey, onOther, onChange,
           <legend>{skill === 'CO' ? 'Questions d’écoute' : 'Questions de lecture'} · {picked.length}/{source.questions.length}</legend>
           <QuestionPicker pool={{key:skill,questions:source.questions}} value={{key:skill,ids:picked}}
             change={({ids})=>onChange({...selection,[skill]:ids})}/>
-          <button type="button" className="button secondary" onClick={() => onChange({
-            ...selection, [skill]: sample(source.questions.length, picked.length, randomSeed(), picked),
-          })}>Mélanger les questions {skill === 'CO' ? 'd’écoute' : 'de lecture'}</button>
         </fieldset>
       })}
     </>}

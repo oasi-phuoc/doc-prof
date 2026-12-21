@@ -23,7 +23,7 @@ try {
   page.setDefaultTimeout(15000)
   const verifyAudio = async (part, title) => {
     const oral = part === 'CO'
-    const link = sheet.locator('h2 .fle-listen a')
+    const link = sheet.locator('.fd-lexicon-title .fle-listen a')
     assert.equal(await sheet.locator('.print-audio-qr').count(),1)
     assert.equal(await sheet.locator('figure audio, figure .fle-listen').count(),0)
     const href = await link.getAttribute('href')
@@ -32,7 +32,7 @@ try {
     await link.click()
     await page.waitForFunction(()=>document.querySelector('.worksheet-sheet.is-fle-page .fd-lexicon-title audio')?.currentTime>0,undefined,{timeout:60000})
     await link.click()
-    const audio = sheet.locator('h2 audio')
+    const audio = sheet.locator('.fd-lexicon-title audio')
     const duration = await audio.evaluate(a=>a.duration)
     assert.ok(duration>(oral?10:31))
     const [download] = await Promise.all([
@@ -78,7 +78,10 @@ try {
   assert.equal(await dialog.locator('section').count(),3)
   const goals = dialog.getByRole('checkbox',{name:/Objectifs du cours/})
   assert.ok(await goals.isChecked())
-  assert.equal(await dialog.locator('section[aria-label="Grammaire"] input:checked').count(),19)
+  assert.equal(await dialog.locator('section[aria-label="Grammaire"] input:checked').count(),18)
+  assert.ok(!await dialog.getByRole('checkbox',{name:/Fais le point sur tes progrès/}).isChecked())
+  assert.ok(!await dialog.getByRole('checkbox',{name:'Autoévaluation de grammaire'}).isChecked())
+  assert.equal(await dialog.getByRole('combobox',{name:'Texte à compléter'}).locator('option').count(),21)
   assert.ok(await dialog.getByRole('checkbox',{name:'Théorie et expressions'}).isChecked())
   assert.equal(await dialog.getByText('Les mots de l’identité',{exact:true}).count(),0)
   assert.equal(await dialog.getByRole('checkbox',{name:/Jeu de rôles illustré/}).count(),0)
@@ -181,7 +184,7 @@ try {
   const questions=page.locator('.worksheet-sheet:visible [data-format="36"]')
   await questions.nth(1).waitFor()
   assert.equal(await questions.locator('.va-row').count(),13)
-  assert.deepEqual(await questions.locator('.fle-exercise-no').allTextContents(),['Exercice 2','Exercice 2'])
+  assert.deepEqual(await page.locator('.worksheet-sheet:visible:has([data-format="36"]) .fle-heading .fle-exercise-no').allTextContents(),['Exercice 2','Exercice 2'])
   await quantity.fill('6')
   await questions.nth(1).waitFor({state:'detached'})
   assert.equal(await questions.locator('.va-row').count(),6)

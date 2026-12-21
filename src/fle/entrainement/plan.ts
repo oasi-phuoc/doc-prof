@@ -13,7 +13,7 @@ const different = (cards: Card[], key: (c: Card) => string) =>
 function accepts(c: Card, id: number) {
   switch (id) {
     case 1: case 9: case 46: case 5: case 6: case 7: case 8: case 10: case 41: return c.image
-    case 3: case 16: case 18: return c.parts.length
+    case 3: case 16: return c.parts.length
     case 17: return new Set(c.parts).size > 1
     case 11: case 12: case 15: case 47: return c.gloss
     case 19: case 24: return /^[\p{L}]{3,}$/u.test(c.bare) && new Set(c.bare).size > 1
@@ -34,7 +34,6 @@ function accepts(c: Card, id: number) {
     default: return true
   }
 }
-export const grammarSizes = [3,3,3,3,3,3,3,3,3,2,1,1,3,1,3,3,1]
 
 export function minimumQuestions(id:number) {
   return [6,7,8,9,10,14,15,16,20,44,46,49].includes(id) ? 2 : 1
@@ -61,6 +60,10 @@ export function batches(all: Card[], id: number, quantity?:number) {
 }
 
 export function trainingPlan(words: Word[], training: Training): Step[] {
+  if (training.subject==='vocabulaire' && training.ids?.includes(18)) {
+    const ids = training.ids.filter(id=>id!==18)
+    training = {...training,ids:ids.length ? ids : [17]}
+  }
   if (training.sequence) return a1Plan(words, training)
   const part = training.subject
   const cards = part === 'vocabulaire' ? words.filter(w => w.word.trim()).map(describe) : []

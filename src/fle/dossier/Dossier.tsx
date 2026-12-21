@@ -4,7 +4,7 @@ import { libelleMot } from '../vocabulaire/articles'
 import { FleQuestions } from '../comprehension/QuestionList'
 import { dossierPool } from '../comprehension/dossier'
 import { objectives } from '../entrainement/plan'
-import { describe } from '../entrainement/lexique'
+import { definition, describe } from '../entrainement/lexique'
 import { TrainingPage } from '../entrainement/Fiche'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { isTask, tasks } from './pratique'
@@ -36,7 +36,7 @@ function Questions({ rows, correction }: { rows: string[][], correction: boolean
     {correction ? <p className="fd-key">{answer}</p> : <Lines/>}
   </section>)}</div>
 }
-export function Dossier({ lesson, face, correction, exerciseNo }: { exerciseNo?:number, lesson: Course, face: Face, correction: boolean }) {
+export function Dossier({ lesson, face, correction, exerciseNumbers }: { exerciseNumbers?:number[], lesson: Course, face: Face, correction: boolean }) {
   const { unit, options, part, index, count } = face
   const first = chapter(unit)
   if (face.cardSide) {
@@ -47,7 +47,7 @@ export function Dossier({ lesson, face, correction, exerciseNo }: { exerciseNo?:
   const { draw } = options
   const bank = options.grammarRevision && situationBanks.get(unit)
   const words = options.words?.length ? options.words.map(illustratedCard) : vocabulary(lesson, unit)
-  if (face.session && options.training && first) return <TrainingPage exerciseNo={exerciseNo} face={face} correction={correction} chapter={first} words={words}/>
+  if (face.session && options.training && first) return <TrainingPage exerciseNumbers={exerciseNumbers} face={face} correction={correction} chapter={first} words={words}/>
   const size = options.view==='explanation' && !options.step ? definitionsPerPage : wordsPerPage
   const list = words.slice(index * size, (index + 1) * size)
   const recap = words.map(w => libelleMot(w.word)).join('　·　')
@@ -94,10 +94,11 @@ export function Dossier({ lesson, face, correction, exerciseNo }: { exerciseNo?:
         </section>
       </>
       case 'lexique': return options.view === 'explanation' ? <>
+        <p><b>Apprends</b> la définition des mots.</p>
         <div className="fd-definitions">{ordered(list,draw).map(describe).map(card=><section key={card.word}>
           {card.image ? <img src={card.image} alt=""/> : <span/>}
           <h3>{libelleMot(card.word)}</h3>
-          <p>{(card.gloss ?? card.note ?? card.clue ?? '').split(/(?<=[.!?]) +/)[0].replace(/([^.!?])$/,'$1.')}</p>
+          <p>{definition(card)}</p>
         </section>)}</div>
       </> : face.map || !list.length ? <>
         <h2>La Suisse et ses cinq voisins</h2><CarteSuisse className="fd-map"/>
@@ -105,7 +106,13 @@ export function Dossier({ lesson, face, correction, exerciseNo }: { exerciseNo?:
           ['l’Italie','Je viens d’Italie.'],['l’Autriche','Je viens d’Autriche.'],['le Liechtenstein','Je viens du Liechtenstein.']].map(([country,ex]) =>
           <p key={country}><b>{country}</b><span>{ex}</span></p>)}</div>
         <p className="fd-note">On peut venir du même pays et parler des langues différentes.</p>
-      </> : <><h2 className="fd-lexicon-title">J’apprends les mots{index === 0 && <GroupQr unit={unit} words={lexiconOrder(words,options)}/>}</h2><WordCards list={list} words={words} draw={draw}/></>
+      </> : <>
+        <p className="fd-lexicon-title">
+          <span><b>Apprends</b> les mots.</span>
+          {index === 0 && <GroupQr unit={unit} words={lexiconOrder(words,options)}/>}
+        </p>
+        <WordCards list={list} words={words} draw={draw}/>
+      </>
       case 'vocabulaire':
         if (face.practice && (face.adapted || (draw && lesson.level !== 'A2'))) return <SelectedPractice words={words}
           quiz={face.practice === 'task'} draw={draw} correction={correction}/>
@@ -121,21 +128,21 @@ export function Dossier({ lesson, face, correction, exerciseNo }: { exerciseNo?:
           </>
         }
         return !face.practice && list.length ? <>
-          <h2>Je retrouve les mots</h2>
           <WordCards list={list} words={words} draw={draw} exercise correction={correction}/>
       </> : <>
-        <h2>Les mots en situation</h2><p><b>Lisez</b> chaque phrase et <b>écrivez</b> votre réponse.</p>
+        <p><b>Lisez</b> chaque phrase et <b>écrivez</b> votre réponse.</p>
         <Questions rows={ordered(first!.practice, draw)} correction={correction}/>
         <p className="fd-note">{first!.transfer}</p>
         {correction ? <p className="fd-key">{first!.model}</p> : <Lines count={3}/>}
       </>
       case 'theorie': return <>
+        <p><b>Lis</b> la règle et <b>observe</b> les exemples.</p>
         <h2>{grammar === 'Les expressions à retenir' ? objectives.get(unit)?.goal ?? grammar : grammar}</h2>
         <p className="fd-note">{bank?.rule ?? first?.rule ?? sheet.regle.replace(/[[\]]/g,'')}</p>
         {!first && <div className="fd-media"><img src={sheet.image} alt={sheet.alt}/><p>{sheet.situation}</p></div>}
         <h3>Les expressions à mémoriser</h3>
         <div className="fd-table">{phrases.map(([q, a],i) => <p key={i}><span>{q}</span><b>{a}</b></p>)}</div>
-        <section><h3>À deux</h3><p>Cache les réponses. Écoute une question et réponds. Change un détail à chaque tour.</p></section>
+        <section><h3>À deux</h3><p><b>Cache</b> les réponses. <b>Écoute</b> une question et <b>réponds</b>. <b>Change</b> un détail à chaque tour.</p></section>
         <p className="fd-note">{first?.example ?? sheet.bilan.replace(/[[\]]/g,'')}</p>
       </>
       case 'grammaire': return bank ? <>
@@ -143,7 +150,7 @@ export function Dossier({ lesson, face, correction, exerciseNo }: { exerciseNo?:
         <DossierScene lesson={lesson.id} unit={unit} kind="grammaire">
           <p><b>Choisis</b> la bonne forme. <b>Écris</b> la phrase.<br/>{bank.rule}</p>
         </DossierScene>
-        <Practice bank={bank} correction={correction} draw={draw ?? 0}/>
+        <Practice bank={bank} batch={face.grammarBatch} correction={correction} draw={draw ?? 0}/>
       </> : <>
         <h2>{first ? first.heading : sheet.titre}</h2>
         <DossierScene lesson={draw ? '' : lesson.id} unit={unit} kind="grammaire">
@@ -208,10 +215,9 @@ export function Dossier({ lesson, face, correction, exerciseNo }: { exerciseNo?:
     }
   }
   return <article className="fle-activity fle-dossier" lang="fr" data-unit={unit} data-step={part}>
-    {!['lexique','vocabulaire','grammaire'].includes(part) && <header><b>{lesson.level}.{lesson.n}　·　{name}</b>
+    {!['lexique','vocabulaire','theorie','grammaire'].includes(part) && <header><b>{lesson.level}.{lesson.n}　·　{name}</b>
       <span>{key ? 'Corrigé　·　' : ''}{part === 'guide' ? 'Guide pédagogique' : parts[part]}{count > 1 && '　'+(index+1)+'/'+count}</span></header>}
     {(part === 'CE' || part === 'PE') && <b className="fd-level">{writingLevel}</b>}
-    {exerciseNo && <b className="fle-exercise-no">Exercice {exerciseNo}</b>}
     {body()}
   </article>
 }

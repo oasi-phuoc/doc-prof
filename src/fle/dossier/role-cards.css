@@ -10,7 +10,7 @@
   overflow:hidden;
   color:var(--rc-ink);
   background:white;
-  font:normal 13pt/1.38 Arial, sans-serif;
+  font:normal 13pt/1.38 var(--lesson-font-family);
   text-align:left;
   print-color-adjust:exact;
   -webkit-print-color-adjust:exact;

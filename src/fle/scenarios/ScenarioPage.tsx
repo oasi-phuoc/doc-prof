@@ -33,7 +33,7 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
         <p>{play.questions.map(([question])=>question).join(' ')}</p>
         <Lines n={3}/>
       </section>}
-      <p className="fd-note"><b>Jouez la scène à deux.</b> Prenez chacun une carte, puis échangez les rôles.</p>
+      <p className="fd-note"><b>Jouez</b> la scène à deux. <b>Prenez</b> chacun une carte, puis <b>échangez</b> les rôles.</p>
     </article>
   }
   const index = options.scenario ?? 0

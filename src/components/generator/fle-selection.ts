@@ -23,12 +23,14 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
   const words = before?.words ?? saved?.words
   const fleDossier = initial && {
     ...initial, words, track:before?.track, advanced:before?.advanced,
+    ...(initial.part==='grammaire' && !initial.training && {practiceQuantity:before?.practiceQuantity}),
     questions: before?.part === initial.part ? before.questions : undefined,
     ...(initial.scenario != null && {scenario:initial.part === 'CO' ? before?.track ?? 0 :
       (before?.scenario ?? before?.track ?? 0) % scenarioCount(unit ? unitFor(unit) || unit.topic : item.type.topic, initial.part)}),
     ...(initial.training && {training:{...initial.training,
       ...(before?.training?.subject===initial.training.subject && before.training.ids?.includes(initial.training.ids![0]) &&
-        {help:before.training.help,textIndex:before.training.textIndex,quantity:before.training.quantity,reconstruction:before.training.reconstruction,proposals:before.training.proposals}),
+        {help:before.training.help,textIndex:before.training.textIndex,quantity:before.training.quantity,secondQuantity:before.training.secondQuantity,
+          reconstruction:before.training.reconstruction,proposals:before.training.proposals}),
     }}),
   }
   const native = fleActivity(item.id)
@@ -66,25 +68,26 @@ export function fleExerciseChoices(menu:FleMenu) {
   const items = objectives
     ? menu.items.filter(item=>item.options || item.category==='Communication')
     : menu.items
+  const review = items.find(item=>item.id==='vocabulaire-50')
   const vocabulary = items.filter(item=>item.options?.view==='lexique' || item.explanation ||
-    item.options?.training?.sequence)
+    (item.options?.training?.sequence && item!==review))
   const initial = new Set<string>()
   if (objectives) {
     initial.add(objectives.id)
     for (const item of vocabulary) initial.add(item.id)
     for (const item of items) {
-      if (item.options?.part==='theorie' || item.options?.part==='grammaire') initial.add(item.id)
+      if (item.options?.part==='theorie' || (item.options?.part==='grammaire' && item.id!=='grammaire-17')) initial.add(item.id)
     }
   }
   // Les quatre compteurs fournissent déjà les compétences à l’ouverture.
   // Les anciens supports de communication restent disponibles sur demande.
   const current = menu.current
-  if (!current.skill && items.includes(current) && fleActivity(current.id)?.kind!=='skill') {
+  if (!current.guide && current!==review && current.id!=='grammaire-17' && !current.skill && items.includes(current) && fleActivity(current.id)?.kind!=='skill') {
     const theory = theoryFor(items,current)
     if (theory) initial.add(theory.id)
     initial.add(current.id)
   }
-  return {items,objectives,vocabulary,initial}
+  return {items,objectives,vocabulary,review,initial}
 }
 
 // Un groupe par type. Seules les pages divisées en plusieurs lots de mots
@@ -99,7 +102,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
   const lexiconGroup = domain==='fle-a1' || domain==='fle-a2' ? randomSeed() : undefined
   // Toutes les présentations de la même banque se partagent un tirage sans remise.
   const grammarDraw = randomSeed()
-  return selected.flatMap(({id,key,track,advanced,scenario,aid,format,quantity,reconstruction,proposals})=>{
+  return selected.flatMap(({id,key,track,advanced,scenario,aid,format,quantity,secondQuantity,textIndex,reconstruction,proposals})=>{
     const item = byId.get(id)
     if (!item) return []
     const patch = selectFleOption(domain,{...block,topic:menu.topic},item)
@@ -110,7 +113,10 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     const training = patch.fleDossier?.training
     if (patch.fleDossier?.grammarRevision) patch.fleDossier.draw = grammarDraw
     if (training && quantity != null) training.quantity = quantity
+    if (!training && patch.fleDossier?.part==='grammaire' && quantity!=null) patch.fleDossier.practiceQuantity = quantity
     if (training?.sequence) {
+      if (id==='vocabulaire-49' && textIndex!==undefined) training.textIndex = textIndex ?? undefined
+      if (secondQuantity != null) training.secondQuantity = secondQuantity
       if (aid != null) training.help = aid ? 'guide' : 'autonome'
       if (proposals) training.proposals = proposals
       if (reconstruction) training.reconstruction = reconstruction
@@ -158,7 +164,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
   })
 }
 
-export type FlePick = {id:string, quantity?:number, proposals?:'colors'|'plain'|'none', reconstruction?:'puzzle'|'slashes', format?:typeof formats[number], aid?:boolean, key?:string, track?:number, advanced?:boolean, scenario?:number}
+export type FlePick = {id:string, quantity?:number, secondQuantity?:number, textIndex?:number|null, proposals?:'colors'|'plain'|'none', reconstruction?:'puzzle'|'slashes', format?:typeof formats[number], aid?:boolean, key?:string, track?:number, advanced?:boolean, scenario?:number}
 
 // Une seule quantité par compétence, même si plusieurs banques alimentent la leçon.
 // Commencer par le support affiché et ne jamais réutiliser une piste dans la fiche.

@@ -9,6 +9,7 @@ import {createServer} from 'vite'
 const vite=await createServer({cacheDir:'/tmp/clairfle-phrase-images-unit',server:{middlewareMode:true,hmr:false},appType:'custom'})
 try{
   const {tryGeneratePhraseBatch}=await vite.ssrLoadModule('/src/francais/phrase.ts')
+  const {PHRASE_COLORS}=await vite.ssrLoadModule('/src/francais/phrase-banks.ts')
   const {PHRASE_THEME_DEFS}=await vite.ssrLoadModule('/src/francais/phrase-themes.ts')
   const {phraseSelection}=await vite.ssrLoadModule('/src/francais/phrase-options.ts')
   const {typesForTopic,defaultPage}=await vite.ssrLoadModule('/src/math/catalog.ts')
@@ -55,7 +56,7 @@ try{
     assert.ok(example.phraseImages[0].imageSrc.endsWith('pronom-je.webp'));assert.ok(example.phraseImages[1].imageSrc==='/lib/images/tcf/catalogue/actions/manger.webp');assert.ok(example.phraseImages[2].imageSrc.includes('/tcf/'))
     const student=renderToStaticMarkup(createElement(PhraseImagesBlock,{item:{...example,phraseImageLabels:false},mode:'student'})),answers=renderToStaticMarkup(createElement(PhraseImagesBlock,{item:example,mode:'answers'}))
     assert.ok(!student.includes(example.answer));assert.ok(!student.includes('Exemple :'));assert.ok(answers.includes('Exemple : Je mange une pomme.'))
-    for(const color of ['#8b5a2b','#e67e22','#2e8b57'])assert.ok(student.includes(color))
+    for(const category of ['pronom','verbe','nom'])assert.ok(student.includes(PHRASE_COLORS[category]))
     assert.ok(!student.includes('<figcaption>Je</figcaption>'))
     const defaultLabels=renderToStaticMarkup(createElement(PhraseImagesBlock,{item:example,mode:'student'}))
     assert.ok(!defaultLabels.includes('<figcaption>'))
@@ -133,7 +134,7 @@ try{
   })
   await test('all individual generated pictures match the reviewed TCF-style manifest and every lexical reference resolves to real image bytes',async()=>{
     const manifest=JSON.parse(await readFile('docs/gattegno/illustrations-generation-20261114.json','utf8'))
-    assert.equal(manifest.referenceCommit,'48a753d8d6bd095e41968b39da88dbcb331fee11');assert.equal(manifest.images.length,214);assert.equal(GATTEGNO_PICTOGRAMS.length,250);assert.equal(manifest.generationMode,'individual');assert.equal(manifest.background,'contextual')
+    assert.equal(manifest.referenceCommit,'48a753d8d6bd095e41968b39da88dbcb331fee11');assert.equal(manifest.images.length,257);assert.equal(GATTEGNO_PICTOGRAMS.length,293);assert.equal(manifest.generationMode,'individual');assert.equal(manifest.background,'contextual')
     for(const image of GATTEGNO_PICTOGRAMS){const row=[...manifest.images,...manifest.reused].find(row=>row.path===image.src);assert.ok(row,image.src);const bytes=await readFile('public'+image.src);assert.equal(createHash('sha256').update(bytes).digest('hex'),row.sha256);if(row.sourceKind==='individual'){assert.equal(row.width*3,row.height*4);assert.ok(row.width>=1024)}assert.equal(bytes.subarray(8,12).toString(),'WEBP')}
     const pictures=JSON.parse(await readFile('src/francais/phrase-tcf-pictures.generated.json','utf8'))
     for(const src of new Set(pictures.map(image=>image.src))){assert.match(src,/^\/lib\/images\/tcf\//);const file=await open('public'+src);try{const buffer=Buffer.alloc(32);await file.read(buffer,0,32,0);assert.ok(!buffer.toString().startsWith('version https://git-lfs'))}finally{await file.close()}}

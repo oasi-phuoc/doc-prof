@@ -7,6 +7,7 @@ export type Training = {
   preset?: string
   ids?: number[]
   quantity?: number
+  secondQuantity?: number
   proposals?: 'colors' | 'plain' | 'none'
   reconstruction?: 'puzzle' | 'slashes'
 }
@@ -28,7 +29,7 @@ const vocabulary = [
   ['Je découvre', 'Observe chaque image et dis le mot.', 'Lis chaque mot à voix haute.', 'Répète les syllabes.', 'Entoure toutes les lettres demandées.', 'Recopie les mots sous les images.'],
   ['Je reconnais', 'Numérote les images à partir de la liste.', 'Relie chaque mot à son image.', 'Entoure le mot qui correspond à l’image.', 'Écoute le professeur et écris la lettre de la bonne image.', 'Le mot correspond-il à l’image ? Entoure vrai ou faux.'],
   ['Je comprends', 'Retrouve le mot à partir de sa définition.', 'Qui suis-je ? Lis les indices et écris le mot.', 'Barre le mot qui ne commence pas par la même lettre que les autres.', 'Classe les mots selon leur première lettre, voyelle ou consonne.', 'Associe chaque mot à son indice.'],
-  ['Je construis', 'Relie chaque début à la bonne fin.', 'Remets les syllabes ou les groupes dans l’ordre.', 'Retrouve la partie manquante.', 'Remets les lettres dans l’ordre.', 'Sépare les mots attachés.'],
+  ['Je construis', 'Relie chaque début à la bonne fin.', 'Remets les syllabes ou les groupes dans l’ordre.', '', 'Remets les lettres dans l’ordre.', 'Sépare les mots attachés.'],
   ['J’écris', 'Complète les voyelles.', 'Complète les consonnes.', 'Écris les lettres manquantes.', 'Entoure le mot bien écrit.', 'Lis, cache le modèle et écris le mot.'],
   ['Je travaille les déterminants', 'Ajoute le, la, l’ ou les.', 'Ajoute un, une ou des.', 'Remplace l’article indéfini par l’article défini.', 'Classe les noms au masculin ou au féminin.', 'Complète avec du, de la ou de l’ pour indiquer une quantité.'],
   ['Je transforme', 'Passe du masculin au féminin.', 'Passe du féminin au masculin.', 'Écris le groupe au pluriel.', 'Écris le groupe au singulier.', 'Accorde le mot entre parenthèses.'],
@@ -39,17 +40,18 @@ const vocabulary = [
 export function catalogue(subject: Subject) {
   let id = 0
   return (subject === 'grammaire' ? grammar : vocabulary).map(([name,...titles]) => ({
-    name, titles: titles.map(title => ({ id: ++id, title })),
+    // L’emplacement vide de V18 conserve les identifiants des fiches enregistrées.
+    name, titles: titles.map(title => ({ id: ++id, title })).filter(t=>t.title),
   }))
 }
 export const presets: Record<Subject, Record<string, number[]>> = {
   vocabulaire: {
-    '5 activités': [1,8,18,36,41],
+    '5 activités': [1,8,17,36,41],
     '10 activités': [1,6,11,17,23,26,33,36,42,50],
     '20 activités': [1,3,6,8,11,12,17,19,21,23,26,27,31,33,36,38,41,42,47,50],
     '30 activités': [1,2,3,6,8,10,11,12,15,16,17,19,21,23,25,26,27,29,31,32,33,36,38,40,41,42,45,47,48,50],
-    Orthographe: [3,4,5,16,17,18,19,20,21,22,23,24,25,41,42,43,48],
-    Révision: [8,12,18,23,28,30,31,34,35,37,39,41,43,45,50],
+    Orthographe: [3,4,5,16,17,19,20,21,22,23,24,25,41,42,43,48],
+    Révision: [8,12,17,23,28,30,31,34,35,37,39,41,43,45,50],
     Évaluation: [46,47,48,49,50],
   },
   grammaire: { 'Découverte': [1,2,3,4], 'Entraînement': [5,6,7,8,9,10], 'Révision': [4,7,11,13,14,15], 'Évaluation': [9,12,14,16,17] },

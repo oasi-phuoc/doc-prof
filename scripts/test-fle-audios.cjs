@@ -87,6 +87,8 @@ test('CO · titres et deux écoutes du support exact avec la sonnerie TCF', () =
   }
   assert.equal(codes.size,Object.keys(titles).length)
   assert.equal(audioGroup('co.000'),undefined)
+  // Un QR déjà imprimé ne doit jamais lancer une autre piste après le retrait d’une écoute.
+  assert.equal(audioGroup('co.007'),undefined)
 })
 
 test('Le QR suit le tirage de chaque page et omet les ajouts sans enregistrement', () => {

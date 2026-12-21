@@ -142,6 +142,14 @@ test('B1 · les 22 notions, une réponse guidée, une transformation et une prod
     const { dossier, variant } = generateFle({...page, fleDossier:options},11).items[0].flePage
     const bank = situationBanks.get(dossier.unit)
     assert.equal(bank.cases.length,50)
+    const extra=generateFle({...page,fleDossier:{...options,practiceQuantity:8}},11).items
+    const ids=extra.flatMap(({flePage})=>{
+      const batch=flePage.dossier.grammarBatch
+      const output=render(LessonPage,{activity,draw:variant,batch},false)
+      return [...output.matchAll(/data-case="([^"]+)"/g)].map(m=>m[1])
+    })
+    assert.equal(ids.length,10)
+    assert.equal(new Set(ids).size,10)
     const props = {activity, draw:variant}
     const student = render(LessonPage,props,false)
     const key = render(LessonPage,props,true)

@@ -169,9 +169,9 @@ try {
       }
       await step('lexique').first().getByText(word, {exact:true}).waitFor()
       await pick('Rubrique','Fiches')
-      await step('vocabulaire').first().getByText('Je retrouve les mots').waitFor()
+      await step('vocabulaire').first().getByText(/le numéro du mot sous chaque image/).waitFor()
       await pick('Rubrique','Exercices')
-      await step('vocabulaire').first().getByText('Je complète les mots').waitFor()
+      await step('vocabulaire').first().getByText(/les lettres manquantes/).waitFor()
       await click('Générer')
       await step('guide').first().waitFor()
       const application = level === 'A2' || [8, 9, 10, 12, 13, 14, 18, 19, 20, 21, 22, 23, 24].includes(parseInt(lesson, 10))
@@ -187,8 +187,8 @@ try {
       }
       for (let n=0; n<=sequence.indexOf('CO'); n++) {
         await show(n)
-        if (n===sequence.indexOf('lexique')) assert.equal(await step('lexique').locator('h2 .fle-listen a').count(),1)
-        if (level === 'A2' && n===sequence.indexOf('vocabulaire')+1) await step('vocabulaire').getByText('Les mots en situation').waitFor()
+        if (n===sequence.indexOf('lexique')) assert.equal(await step('lexique').locator('.fd-lexicon-title .fle-listen a').count(),1)
+        if (level === 'A2' && n===sequence.indexOf('vocabulaire')+1) await step('vocabulaire').getByText(/chaque phrase et/).waitFor()
       }
       const listen = step('CO').locator('.fle-listen a')
       assert.equal(await listen.getAttribute('href'),await listen.locator('svg').getAttribute('data-audio-url'))

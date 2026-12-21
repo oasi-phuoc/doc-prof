@@ -50,7 +50,6 @@ export function SelectedPractice({ words, draw, correction, quiz }: Pick<Props, 
   const cards = ordered(words, draw ?? (quiz ? 220 : 730)).slice(0, 5)
   const choose = quiz && words.length > 1
   return <>
-    <h2>{choose ? 'Je reconnais les mots' : 'Je complète les mots'}</h2>
     <p>{choose ? <><b>Cochez</b> le mot qui correspond à chaque image ou indice.</> :
       <><b>Retrouvez</b> les lettres manquantes et <b>écrivez</b> le mot en entier.</>}</p>
     {cards.map((w,i) => {

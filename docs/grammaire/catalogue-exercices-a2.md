@@ -1,4 +1,4 @@
-# Les 67 formats d’exercices du FLE A2
+# Les 66 formats d’exercices du FLE A2
 
 [Progression de vocabulaire](vocabulaire-a2.md) · [Plan de grammaire](exercices-fle-a2.md) · [Mots, disponibilités et corrigés par sous-thème](exercices-a2-par-sous-theme.md)
 
@@ -38,7 +38,6 @@ Le parcours reprend les neuf étapes du A1. Les groupes **En plus** proposent de
 | Code | Consigne élève | Condition | Exemple corrigé |
 | --- | --- | --- | --- |
 | V17 | Remets les syllabes ou les groupes de mots dans l’ordre. | Deux groupes différents | « tau / rant / le res » → le restaurant. |
-| V18 | Retrouve la partie manquante. | Deux groupes différents | « l’ad · … · tion » → di. |
 | V21 | Complète les voyelles. | Au moins une voyelle | « le c_f_ » → le café. Conserver l’accent. |
 | V22 | Complète les consonnes. | Au moins une consonne | « la _a_a_e » → la salade. |
 
@@ -57,6 +56,7 @@ Le parcours reprend les neuf étapes du A1. Les groupes **En plus** proposent de
 | V29 | Coche ou colorie la case M ou F pour chaque nom. | Genre connu | « addition » → cocher F. « verre » → cocher M. |
 | V26 | Ajoute le, la, les ou l’. | Article défini connu | « … assiette » → l’assiette. |
 | V33 | Écris le groupe au pluriel. | Singulier et pluriel connus | « le couteau » → les couteaux. |
+| V34 | Écris le groupe au singulier. | Singulier et pluriel connus | « les menus » → le menu. |
 
 ### 7 · Les accords
 
@@ -130,7 +130,6 @@ Le parcours reprend les neuf étapes du A1. Les groupes **En plus** proposent de
 
 | Code | Consigne élève | Condition | Exemple corrigé |
 | --- | --- | --- | --- |
-| V34 | Écris le groupe au singulier. | Singulier et pluriel connus | « les menus » → le menu. |
 | V35 | Accorde le mot entre parenthèses. | Genre connu ou paire disponible | « la (petit) salade » → la petite salade. |
 
 ### En plus · J’utilise

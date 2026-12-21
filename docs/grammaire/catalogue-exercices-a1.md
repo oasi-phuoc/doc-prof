@@ -1,4 +1,4 @@
-# Les 67 formats d’exercices du FLE A1
+# Les 66 formats d’exercices du FLE A1
 
 **[Vocabulaire](#vocabulaire)** · **[Grammaire](#grammaire)** · **[Séances proposées](#séances-proposées)** · **[Disponibilité dans les 81 sous-thèmes](exercices-a1-par-sous-theme.md)**
 
@@ -61,7 +61,6 @@ Les consignes reprennent celles du générateur. Les exemples illustrent une ré
 | --- | --- | --- | --- |
 | V16 | Relie chaque début à la bonne fin. | Deux débuts et deux fins distincts au minimum | Relier **ser** à **viette** et **mi** à **roir**. |
 | V17 | Remets les syllabes ou les groupes dans l’ordre. | Au moins deux parties différentes | « lon / pan / ta » → **pantalon**. Pour un groupe, « dos / sac / à » → **sac à dos**. |
-| V18 | Retrouve la partie manquante. | Au moins deux parties | « ser · … » → compléter par **viette**. |
 | V19 | Remets les lettres dans l’ordre. | Un mot d’au moins trois lettres, dont deux différentes | « l · o · v · é » → **vélo**. |
 | V20 | Sépare les mots attachés. | Au moins deux expressions de plusieurs mots, article compris | « laserviette » → **la serviette**. « lesacàdos » → **le sac à dos**. |
 
@@ -202,12 +201,12 @@ Les numéros indiquent les formats, indépendamment du nombre de fiches. Pour un
 
 | Parcours | Séance | Formats prévus avant adaptation |
 | --- | --- | --- |
-| Vocabulaire | 5 activités | V01 · V08 · V18 · V36 · V41 |
+| Vocabulaire | 5 activités | V01 · V08 · V17 · V36 · V41 |
 | Vocabulaire | 10 activités | V01 · V06 · V11 · V17 · V23 · V26 · V33 · V36 · V42 · V50 |
 | Vocabulaire | 20 activités | V01 · V03 · V06 · V08 · V11 · V12 · V17 · V19 · V21 · V23 · V26 · V27 · V31 · V33 · V36 · V38 · V41 · V42 · V47 · V50 |
 | Vocabulaire | 30 activités | V01 · V02 · V03 · V06 · V08 · V10 · V11 · V12 · V15 · V16 · V17 · V19 · V21 · V23 · V25 · V26 · V27 · V29 · V31 · V32 · V33 · V36 · V38 · V40 · V41 · V42 · V45 · V47 · V48 · V50 |
-| Vocabulaire | Orthographe | V03 · V04 · V05 · V16 · V17 · V18 · V19 · V20 · V21 · V22 · V23 · V24 · V25 · V41 · V42 · V43 · V48 |
-| Vocabulaire | Révision | V08 · V12 · V18 · V23 · V28 · V30 · V31 · V34 · V35 · V37 · V39 · V41 · V43 · V45 · V50 |
+| Vocabulaire | Orthographe | V03 · V04 · V05 · V16 · V17 · V19 · V20 · V21 · V22 · V23 · V24 · V25 · V41 · V42 · V43 · V48 |
+| Vocabulaire | Révision | V08 · V12 · V17 · V23 · V28 · V30 · V31 · V34 · V35 · V37 · V39 · V41 · V43 · V45 · V50 |
 | Vocabulaire | Évaluation | V46 · V47 · V48 · V49 · V50 |
 | Grammaire | Découverte | G01 · G02 · G03 · G04 |
 | Grammaire | Entraînement | G05 · G06 · G07 · G08 · G09 · G10 |
@@ -219,7 +218,7 @@ Les numéros indiquent les formats, indépendamment du nombre de fiches. Pour un
 Dans **La toilette et les vêtements**, l’élève apprend à nommer les objets puis à dire comment il se prépare. Pour cette séance, cocher les formats suivants dans chaque parcours.
 
 1. **V01 et V07**. Nommer le peigne et la serviette, puis relier les mots aux images.
-2. **V16 et V18**. Reconstituer « ser · viette », puis retrouver la partie cachée.
+2. **V17**. Remettre « viette · ser » dans l’ordre et écrire « serviette » sous les syllabes.
 3. **V36 et V41**. Compléter « Je me sèche avec une … », puis écrire le groupe « la serviette » devant l’image seule.
 4. **G01, G10 et G11**. Comparer « Je me lave » et « Je m’habille ». Faire repérer l’élision de « me » devant le h muet.
 5. **G14 et G17**. Décrire deux gestes et demander un objet. Une réponse possible est « Je me lave et je m’habille. Tu peux me prêter un peigne ? » Noter une phrase à reprendre au prochain cours.

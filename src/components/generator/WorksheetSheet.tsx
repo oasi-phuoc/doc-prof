@@ -476,10 +476,10 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
       data-worksheet-config={page.configIndex} data-worksheet-questions={1} data-worksheet-continuation={page.isContinuation || undefined}>
       {!guide && showHeader && <InstitutionalDocumentHeader config={institutional} evalMode={evalMode}
         totalPoints={evalMode ? documentTotalPoints : undefined} fallbackTitle={dossier ? page.items[0].prompt : activity.lesson === 'B1' ? page.title : undefined}/>}
-      {((dossier && !dossier.cardSide) || flePage.encounter) && <div className={number ? 'exercise-heading fle-heading' : 'no-print fle-toolbar'}>
+      {(number || (dossier && !dossier.cardSide) || flePage.encounter) && <div className={number ? 'exercise-heading fle-heading' : 'no-print fle-toolbar'}>
         <div className="exercise-heading-title-row">
-           {!!number && <><span className="fle-index">{number.group}</span>
-            <h3>{number.title}{mode==='answers' && ' · Corrigé'}</h3></>}
+          {number && <h3>{number.exercises ? <span className="fle-exercise-no">{number.title}</span> : number.title}
+            {number.exercises && mode==='answers' && ' · Corrigé'}</h3>}
           {(flePage.encounter || (dossier && canDraw({ ...dossier.options, part: dossier.part, step: dossier }))) && showExerciseRefresh && actions.onRegenerateBlock && !asHalf && <button
             type="button" className="no-print exercise-refresh-btn fle-refresh" title={refreshLabel} aria-label={refreshLabel}
             disabled={canRegenerateBlock?.(source, asHalf, page) === false}
@@ -489,7 +489,6 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
             title="Modifier cette page" onClick={event => actions.onOpenExerciseLayout?.(source, asHalf, event.currentTarget)}>
             <span aria-hidden="true">⚙</span>
           </button>}
-          {!!number && dossier && dossier.count>1 && <span>{dossier.index+1} / {dossier.count}</span>}
         </div>
       </div>}
       <FleForms.Provider value={{
@@ -501,9 +500,9 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
       {dossier?.options.scenario != null && ['CE','PO','PE'].includes(dossier.part)
         ? <ScenarioPage face={dossier} level={activity.lesson === 'B1' ? 'B1' : activity.lesson.level} correction={mode === 'answers'}/>
         : dossier?.part === 'PO' && activity.lesson === 'B1' ? <RolePlayPage face={dossier} correction={mode === 'answers'}/>
-        : activity.kind === 'b1' ? <LessonPage activity={activity} correction={mode === 'answers'}
+        : activity.kind === 'b1' ? <LessonPage activity={activity} batch={dossier?.grammarBatch} correction={mode === 'answers'}
             draw={dossier?.options.grammarRevision ? dossier.options.draw ?? flePage.variant : undefined}/>
-        : flePage.dossier && activity.lesson !== 'B1' ? <Dossier exerciseNo={number?.exercise} lesson={activity.lesson} face={flePage.dossier} correction={mode === 'answers'}/>
+        : flePage.dossier && activity.lesson !== 'B1' ? <Dossier exerciseNumbers={number?.exercises} lesson={activity.lesson} face={flePage.dossier} correction={mode === 'answers'}/>
         : flePage.encounter ? <EncounterPage draw={flePage.encounter} correction={mode === 'answers'}/>
         : activity.kind === 'page' && <FlePage lesson={activity.lesson} sheet={activity.sheet} page={activity.page}
           variant={flePage.variant} face={flePage.face} correction={mode === 'answers' && activity.page !== 'words'} />}

@@ -1,3 +1,4 @@
+import { grammarPages, grammarUnit } from './grammaire/questions'
 import { selectedPracticeBank } from '@/grammaire/curriculum/registry'
 import { audioItems, readingItems } from './comprehension/resources'
 import { lessonB1, routeB1, situationId } from './b1/programme'
@@ -72,19 +73,25 @@ export function generateFle(page: PageConfig, seed: number): {
     return {title:b1.title, instruction:'', items}
   }
   if (activity?.kind === 'b1') {
-    const point = activity.part === 'point' && settings?.part === 'grammaire' && settings.grammarRevision
-      ? { part: settings.part, unit:activity.topic.slice(4)+'-' + (activity.index + 1), options:settings, index:0, count:1 }
-      : undefined
-    return { title: activity.label, instruction: '', items: [{
+    const unit = grammarUnit(activity,'')
+    const faces = activity.part === 'point' && settings?.part === 'grammaire' && settings.grammarRevision
+      ? grammarPages({part:'grammaire',index:0,count:1},unit,settings.practiceQuantity)
+          .map(step=>({...step,unit,options:settings}))
+      : [undefined]
+    return { title: activity.label, instruction: '', items: faces.map(dossier=>({
       layout: 'theory', answer: '', noPoints: true, prompt: activity.label,
-      flePage: { typeId: activity.id, variant: seed, dossier:point },
-    }] }
+      flePage: { typeId: activity.id, variant: seed, dossier },
+    })) }
   }
   const options = page.fleDossier ?? (activity && individualVocabulary(activity))
   if (activity && activity.lesson !== 'B1' && options) {
     const unit = unitFor(activity)
     const title = chapter(unit)?.title ?? activity.lesson.title
-    const items = dossierSteps(activity.lesson, unit, options).map<MathItem>(step => ({
+    const steps = dossierSteps(activity.lesson,unit,options)
+    const sheets = options.grammarRevision
+      ? steps.flatMap(step=>grammarPages(step,unit,options.training?.quantity ?? options.practiceQuantity))
+      : steps
+    const items = sheets.map<MathItem>(step => ({
       layout: 'theory', noPoints: true, answer: '', prompt: title,
       flePage: { typeId: activity.id, variant: seed, dossier: {
         ...step, unit, options: options.training?.sequence || options.grammarRevision

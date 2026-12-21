@@ -4,8 +4,8 @@ Les deux manuels guident la progression. Les fiches DocProf utilisent des situat
 
 ## Exercices et écoutes
 
-- A1.1 couvre les huit leçons, de l’accueil aux achats. Les activités travaillent notamment les formes d’adresse, les articles, la présentation, le présent, les questions et la négation. Le lot comprend 16 pistes.
-- A1.2 couvre les huit leçons, de la routine du matin à l’entretien de travail. Les activités travaillent notamment les verbes pronominaux, l’accord des adjectifs, les déterminants, les consignes, le futur proche et le passé composé. Le lot comprend 24 pistes.
+- A1.1 couvre les huit leçons, de l’accueil aux achats. Les activités travaillent notamment les formes d’adresse, les articles, la présentation, le présent, les questions et la négation. Le lot comprend 10 pistes.
+- A1.2 couvre les huit leçons, de la routine du matin à l’entretien de travail. Les activités travaillent notamment les verbes pronominaux, l’accord des adjectifs, les déterminants, les consignes, le futur proche et le passé composé. Le lot comprend 9 pistes.
 - Dans **Grammaire**, choisir le thème, puis **Compréhension écrite** pour les activités illustrées ou **Compréhension orale** pour les pistes liées. Chaque titre et numéro de piste indique son niveau.
 - Les questions d’écoute s’appuient sur les transcriptions et corrigés numérotés des manuels. Le corrigé affiche un repère court. Les pistes retenues sont copiées à l’identique d’après les MP3 fournis. Les autres pistes restent dans les dossiers d’origine.
 

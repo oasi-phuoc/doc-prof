@@ -3,7 +3,7 @@
   min-height: 297mm;
   padding: 15mm;
   box-sizing: border-box;
-  font: 14pt/1.45 "ClairFLE Lecture", Arial, sans-serif;
+  font: 14pt/1.45 var(--lesson-font-family);
   color: #15191d;
   background: white;
   display: flex;
@@ -22,7 +22,7 @@
 .fle-activity section { break-inside: avoid; }
 .fle-activity .fle-options { display: grid; gap: 2mm; }
 .fle-activity .fle-options p { display: flex; gap: 3mm; align-items: baseline; }
-.fle-activity .fle-options span, .fle-activity.fle-images figcaption { font: bold 18pt/1.1 Arial,sans-serif; color: #492475; }
+.fle-activity .fle-options span, .fle-activity.fle-images figcaption { font: bold 18pt/1.1 var(--lesson-font-family); color: #492475; }
 .fle-activity .fle-pictures { display: grid; grid-template-columns: repeat(3,1fr); gap: 3mm; }
 .fle-activity figure { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2mm; }
 .fle-activity img { width: 100%; height: 39mm; object-fit: contain; }
@@ -31,7 +31,8 @@
 .fle-activity.fle-dossier .fle-dossier-scene img { height: 53mm; }
 .fle-activity:is(.fle-text, .fle-write):has(.fle-dossier-scene) { gap: 5mm; }
 .fle-activity.fle-words img { height: 48mm; }
-.fle-activity .fle-line { height: 11mm; border-bottom: 1px solid #63378b; }
+.fle-activity { --fle-writing-space:11mm; }
+.fle-activity .fle-line { height:var(--fle-writing-space); border-bottom: 1px solid #63378b; }
 .fle-activity .fle-document { padding: 2mm 4mm; border: 1px solid #243956; border-radius: 2mm; background: #f0f6fb; margin: 2mm 0; }
 .fle-activity:is(.fle-guide,.fle-task) { gap: 3mm; }
 .fle-activity:is(.fle-guide,.fle-task) h3 { color: #1d4e89; margin-bottom: 1mm; }
@@ -39,7 +40,7 @@
 .fle-activity.fle-dialogue { gap: 5mm; }
 .fle-activity:is(.fle-images,.fle-scenes) { gap: 4mm; }
 .fle-activity.fle-scenes img { height: 33mm; }
-.fle-activity.fle-scenes figcaption { font: bold 18pt/1.1 Arial, sans-serif; color: #492475; }
+.fle-activity.fle-scenes figcaption { font: bold 18pt/1.1 var(--lesson-font-family); color: #492475; }
 
 html.has-page-border .worksheet-sheet[data-worksheet-domain^="fle-"]::before {
   border-color:var(--purple); inset:6mm;
@@ -58,18 +59,17 @@ html.has-page-border .worksheet-sheet[data-worksheet-domain^="fle-"]::before {
   width:100%; align-items:center; border-color:var(--fle-ink); padding-bottom:2mm; flex-wrap:nowrap;
 }
 .is-fle-page .fle-heading h3 { color:var(--fle-ink); }
-.is-fle-page .fle-heading .exercise-heading-title-row > span:last-child { margin-left:auto; white-space:nowrap; }
-.is-fle-page .fle-index {
-  display:inline-grid; place-items:center; flex:none; border:2px solid; border-radius:1.5mm;
-  color:var(--fle-ink); font-size:16pt; font-weight:800; min-width:9mm; height:9mm; padding:0 1mm;
+.fle-activity .fle-instruction { font-size:14pt; font-weight:400; }
+.fle-activity section > h3.fle-exercise-no {
+  border-bottom:.5pt solid var(--fle-ink); padding-bottom:2mm; color:var(--fle-ink);
+  font-size:16pt; font-weight:800; margin:0 0 3mm;
 }
 .is-fle-page .fle-toolbar { position:relative; height:0; }
 .is-fle-page .fle-toolbar .exercise-heading-title-row { position:absolute; right:0; top:0; z-index:1; }
 .is-fle-page .fle-toolbar:has(button) ~ .fle-sheet-content header { padding-right:19mm; }
 .is-fle-page :is(.fle-refresh,.fle-edit) { flex:none; width:27px; height:27px; font-size:16px; color:var(--fle-ink); }
 .is-fle-page .fle-refresh svg { width:15px; height:15px; }
-.fle-activity :is(.fle-num,.fle-exercise-no) { color:var(--fle-ink); font-weight:800; }
-.fle-activity .fle-exercise-no { display:inline-block; margin-right:3mm; white-space:nowrap; }
+.fle-activity .fle-num { color:var(--fle-ink); font-weight:800; }
 .fle-activity figcaption .fle-blank { min-width:3em; }
 .fle-activity .fle-blank { display:inline-block; min-width:6em; vertical-align:baseline; border-bottom:1.4px solid var(--fle-ink); }
 .is-fle-page .fle-activity :is(.fle-line,.fd-write,.fq-write,.ft-line,.ft-grid .ft-key,.fle-label-line span,.reg-cloze strong,.health-gap span,.phrase-write-line) {

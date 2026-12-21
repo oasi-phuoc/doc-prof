@@ -2,13 +2,13 @@
 .fle-training[data-step="grammaire"] { --accent:#603884; }
 .fle-training :is(header,h3) { color:var(--accent); }
 .fle-training section { flex:1; overflow-wrap:anywhere; }
-.fle-training h3 { display:flex; gap:3mm; align-items:baseline; font-size:13pt; margin:0 0 3mm; }
+.fle-training .fle-instruction { margin-bottom:3mm; }
 .fle-training[data-step="grammaire"] section { counter-reset:question; }
 .fle-training[data-step="grammaire"] section:not([data-format="11"],[data-format="12"],[data-format="14"],[data-format="17"]) .ft-line::before {
   counter-increment:question; content:counter(question) "."; display:inline-block; font-weight:800;
   color:var(--fle-ink); min-width:7mm;
 }
-.fle-training .ft-goal { border-left:1mm solid var(--accent); padding-left:3mm; }
+.fle-training .ft-goal { border-left:1mm solid var(--accent); padding-left:3mm; margin-bottom:3mm; }
 .fle-training .ft-model,.fle-training .ft-pair { background:#eff5f9; border-radius:1.5mm; padding:2mm 3mm; margin-bottom:2mm; }
 .fle-training .ft-pair { padding:4mm; margin:5mm 0; display:grid; gap:3mm; }
 .fle-training .ft-line { min-height:13mm; display:flex; align-items:center; gap:2mm; border-bottom:.25mm solid #bfd1de; padding:1mm 0; }
@@ -16,7 +16,15 @@
 .fle-training .ft-key { color:#126052; font-weight:600; flex:1; min-width:19mm; overflow-wrap:normal; text-align:right; }
 .fle-training .ft-line:not(.ft-long) .ft-key { flex:1 0 auto; max-width:48%; }
 .fle-training .ft-long { display:block; }
-.fle-training .ft-long .ft-key { display:block; min-height:10mm; text-align:left; }
+.fle-training .ft-long .ft-key { display:block; min-height:var(--fle-writing-space); text-align:left; }
+.fle-training[data-step="grammaire"] section .ft-line {
+  display:block; min-height:0; padding:0; margin-top:3mm;
+}
+.fle-training[data-step="grammaire"] .ft-line .ft-key {
+  display:block; max-width:none; min-height:var(--fle-writing-space); text-align:left;
+}
+.fle-training[data-step="grammaire"] :is(.ft-production,.ft-transformation) + div { margin-top:5mm; }
+.fle-training[data-step="grammaire"] :is(.ft-production,.ft-transformation) .ft-line { margin-top:0; }
 .fle-training .ft-text { line-height:1.9; }
 .fle-training .ft-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3mm; }
 .fle-training .ft-grid figure { gap:1mm; font-size:11pt; }

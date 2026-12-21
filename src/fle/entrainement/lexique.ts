@@ -130,3 +130,9 @@ export function describe(w: Word) {
     singular, plural: several ? 'les ' + several : '' }
 }
 export type Card = ReturnType<typeof describe>
+
+// La fiche « Les mots en situation » et l’exercice donnent le même indice.
+export function definition(card:Card) {
+  const text = card.gloss ?? card.note ?? card.clue ?? ''
+  return text.trim().split(/(?<=[.!?])\s+|\s+·\s+/)[0].replace(/([^.!?])$/,'$1.')
+}

@@ -99,7 +99,7 @@ function verify(level, target) {
           const all = ids(plan(l,unit,{...options,words:bank}))
           full.push(all.length)
           for (const id of all) coverage.add(id)
-          assert.ok(formats.length >= (level === 'A2' ? 46 : 10),unit)
+          assert.ok(formats.length >= (level === 'A2' ? 45 : 9),unit)
         }
         for (const preset of Object.keys(presets[subject])) {
           const selected = ids(plan(l,unit,{...options,training:{subject,preset}}))
@@ -145,7 +145,8 @@ function verify(level, target) {
   assert.ok(checked.size)
   if (!target) {
     assert.equal(checked.size,level === 'A1' ? 81 : 55)
-    assert.equal(coverage.size,50)
+    assert.equal(coverage.size,49)
+    assert.ok(!coverage.has(18))
     assert.equal(objectives.size,136)
   }
   if (level === 'A2') {

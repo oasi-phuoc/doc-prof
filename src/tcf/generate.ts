@@ -313,7 +313,7 @@ function audioCadreItems(
 }
 
 /** Grouper les questions par n° d’audio (ordre d’apparition). */
-function groupQuestionsByAudio(questions: readonly TcfQuestion[]): Array<{
+function groupQuestionsByAudio(questions: readonly TcfQuestion[], keepOrder = false): Array<{
   audio: number
   questions: TcfQuestion[]
 }> {
@@ -321,7 +321,7 @@ function groupQuestionsByAudio(questions: readonly TcfQuestion[]): Array<{
   const indexByAudio = new Map<number, number>()
   for (const q of questions) {
     const audio = q.audio ?? groups.length + 1
-    const existing = indexByAudio.get(audio)
+    const existing = keepOrder && groups.at(-1)?.audio !== audio ? undefined : indexByAudio.get(audio)
     if (existing == null) {
       indexByAudio.set(audio, groups.length)
       groups.push({ audio, questions: [q] })
@@ -361,6 +361,7 @@ export function tcfExerciseItems(
   ex: TcfExercise,
   rng: Rng,
   formModes?: Array<TcfTypeReponse | undefined>,
+  keepOrder = false,
 ): MathItem[] {
   const support = (scored = false) => tcfItem({ kind: 'support', exercise: ex }, scored, '', ex.points)
   /** Item noté unique de l’exercice (barème `ex.points`). */
@@ -421,13 +422,13 @@ export function tcfExerciseItems(
       const audios = (ex.support.audios ?? []).map((src) => src.trim()).filter(Boolean)
       const groups =
         audios.length > 1
-          ? groupQuestionsByAudio(ex.questions)
+          ? groupQuestionsByAudio(ex.questions, keepOrder)
           : [{ audio: 1, questions: ex.questions }]
       return [support(), ...audioCadreItems(ex, groups, rng, formModes)]
     }
     case 'trois_moyens': {
       // Un cadre Audio N = 2 questions (3 cadres). formModes indexés sur les questions globales.
-      return [support(), ...audioCadreItems(ex, groupQuestionsByAudio(ex.questions), rng, formModes)]
+      return [support(), ...audioCadreItems(ex, groupQuestionsByAudio(ex.questions, keepOrder), rng, formModes)]
     }
     case 'images_a_reconnaitre': {
       const images = melangerChoix(ex.images, rng, ex.melanger !== false).map((img) => ({

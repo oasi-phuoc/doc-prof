@@ -15,11 +15,6 @@ function parsePhraseKind(typeId: string): 'colorier' | 'ordre' | 'construire' | 
   return null
 }
 
-function inkFor(category: PhraseCategory): string {
-  const color = PHRASE_COLORS[category]
-  return color === '#1a1a1a' || color === '#111' || color === '#111111' ? '#fff' : '#111'
-}
-
 function withFinalDot(sentence: string): string {
   const trimmed = sentence.trim()
   if (!trimmed) return ''
@@ -302,7 +297,7 @@ export function PhraseLibreEditor({
                         }}
                         style={{
                           backgroundColor: PHRASE_COLORS[cat],
-                          color: inkFor(cat),
+                          color: '#202839',
                           borderColor: '#111',
                         }}
                         aria-label={`Catégorie de la pastille ${pastilleIndex + 1}`}
@@ -401,7 +396,7 @@ export function PhraseLibreEditor({
                         }
                         style={item.plainPhraseOrder ? undefined : {
                           backgroundColor: PHRASE_COLORS[token.category],
-                          color: inkFor(token.category),
+                          color: '#202839',
                           borderColor: '#111',
                         }}
                         aria-label={`Mot ${tokenIndex + 1} de la phrase ${itemIndex + 1}`}

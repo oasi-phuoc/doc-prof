@@ -18,7 +18,8 @@ function Response({ correction, text, lines }: { correction: boolean, text: stri
     <div>{Array.from({ length: lines }, (_, i) => <div className="fle-line" key={i}/>)}</div>
 }
 
-export function LessonPage({ activity, correction, draw }: {
+export function LessonPage({ activity, correction, draw, batch }: {
+  batch?: import('../grammaire/questions').GrammarBatch
   activity: Extract<FleActivity, { kind: 'b1' }>, correction: boolean, draw?: number
 }) {
   const lesson = lessonB1(activity.topic)!
@@ -43,14 +44,13 @@ export function LessonPage({ activity, correction, draw }: {
         <section><h3>Bilan · 5 min</h3><p>{lesson.check} Si nécessaire, refaire la tâche avec les mots illustrés.</p></section>
       </>
       case 'words': return <>
-        <h2>Les mots pour agir</h2>
+        <p><b>Apprends</b> les mots.</p>
         <WordCards list={list} words={list}/>
         <h3>Deux expressions utiles</h3>
         {expressions.map(([term, meaning]) => <p className="fd-note" key={term}><b>{term}</b><br/>{meaning}</p>)}
         <p><b>Choisis</b> une image. <b>Utilise</b> une expression pour parler de cette image.</p>
       </>
       case 'practice': return <>
-        <h2>Je retrouve les mots</h2>
         <WordCards list={list} words={list} exercise correction={correction}/>
         <section><h3>Retrouve les deux expressions</h3>
           {expressions.slice().reverse().map(([term, meaning]) => <div key={term}>
@@ -61,19 +61,20 @@ export function LessonPage({ activity, correction, draw }: {
         const [name, rule, phrase, answer, example] = points[activity.index]
         const bank = draw != null && situationBanks.get(activity.topic.slice(4) + '-' + (activity.index + 1))
         return <>
+          {!batch?.offset && <p><b>Lis</b> la règle et <b>observe</b> l’exemple.</p>}
           <h2>{name}</h2>
-          <section><h3>Observe</h3>
+          {!batch?.offset && <section><h3>Observe</h3>
             <div className="fle-dossier-scene">
               <Scene topic={activity.topic} kind={`grammaire-${activity.index+1}`}/>
               <p className="fd-note">
                 {example.split(/\[([^\]]+)\]/).map((text,i) => i%2 ? <b key={i}>{text}</b> : text)}
               </p>
             </div>
-          </section>
+          </section>}
           <section><h3>À retenir</h3><p>{bank ? bank.rule : rule}</p></section>
           {bank ? <>
             <p><b>Lis</b> la question. <b>Choisis</b> la bonne forme pour la réponse.</p>
-            <Practice bank={bank} draw={draw!} correction={correction} story/>
+            <Practice bank={bank} batch={batch} draw={draw!} correction={correction} story/>
           </> : <>
           <section><h3>Complète la phrase</h3><p>{phrase}</p>
             <Response correction={correction} text={answer} lines={2}/></section>
@@ -103,9 +104,9 @@ export function LessonPage({ activity, correction, draw }: {
     }
   }
   return <article lang="fr" className="fle-activity fle-dossier fle-b1" data-step={part} data-unit={activity.topic}>
-    <header><b>B1.{Number(activity.topic.slice(-2))}　·　{lesson.title}</b>
-      <span>{correction && part !== 'guide' && part !== 'words' && 'Corrigé · '}{part === 'guide' ? '90 min' : activity.category}</span>
-    </header>
+    {(part==='guide' || part==='task') && <header><b>B1.{Number(activity.topic.slice(-2))}　·　{lesson.title}</b>
+      <span>{correction && part !== 'guide' && 'Corrigé · '}{part === 'guide' ? '90 min' : activity.category}</span>
+    </header>}
     {body()}
   </article>
 }

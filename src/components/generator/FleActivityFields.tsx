@@ -7,7 +7,8 @@ import { ScenarioFields } from '@/fle/scenarios/ScenarioFields'
 import { firstInUnit, fleMenu, type FleOption } from '@/fle/activity-menu'
 import { selectFleOption } from './fle-selection'
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
-import { Reglages } from '@/fle/dossier/Reglages'
+import { grammarUnit } from '@/fle/grammaire/questions'
+import { PracticeSettings, Reglages } from '@/fle/dossier/Reglages'
 import { CardOptions } from '@/fle/dossier/CardOptions'
 import { type Options } from '@/fle/dossier/parcours'
 import { EncounterFields, RowFields } from '@/fle/enchante/EncounterFields'
@@ -101,6 +102,9 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
     {settings && (settings.part==='PO' || settings.scenario!=null && ['CE','PE'].includes(settings.part)) &&
       <ScenarioFields unit={unit || activity.topic} options={settings} level={lesson === 'B1' ? 'B1' : lesson.level} update={configure}/>}
     {settings && lesson !== 'B1' && <Reglages key={unit+item.id} lesson={lesson} unit={unit} options={settings} update={configure}/>}
+    {settings && lesson === 'B1' && settings.part === 'grammaire' &&
+      <PracticeSettings unit={grammarUnit(activity,unit)} quantity={settings.practiceQuantity}
+        update={practiceQuantity=>configure({...settings,practiceQuantity})}/>}
     {settings && lesson === 'B1' && settings.part === 'PO' &&
       <CardOptions lesson={lesson} unit={activity.topic} options={settings}/>}
     {selectedActivity?.use === 'rappel' && <p>Rappel des mots utiles pour décrire une douleur.</p>}

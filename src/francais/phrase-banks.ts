@@ -3,18 +3,18 @@ import type { PhraseThemeId } from './phrase-themes'
 import { extraProductionPrompts } from './phrase-writing-prompts'
 export type { PhraseThemeId } from './phrase-themes'
 
-/** Couleurs Gattegno — grammaire en couleur (imprimables, contrastées). */
+/** Même teinte pastel pour les étiquettes, le tableau et les indices illustrés. */
 export const PHRASE_COLORS: Record<PhraseCategory, string> = {
-  pronom: '#8b5a2b',
-  verbe: '#e67e22',
-  nom: '#2e8b57',
-  determinant: '#d4a017',
-  adjectif: '#9b4dca',
-  adverbe: '#3d9bc9',
-  preposition: '#c0392b',
-  conjonction: '#1a1a1a',
-  negation: '#1a1a1a',
-  interjection: '#7a7a7a',
+  pronom: '#dec2b0',
+  verbe: '#facba2',
+  nom: '#acdcc6',
+  determinant: '#f7e398',
+  adjectif: '#dbc5ed',
+  adverbe: '#b6daf2',
+  preposition: '#f3b8bd',
+  conjonction: '#b8bfd2',
+  negation: '#b8bfd2',
+  interjection: '#d8dadd',
 }
 
 export const PHRASE_CATEGORY_LABELS: Record<PhraseCategory, string> = {

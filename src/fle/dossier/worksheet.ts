@@ -46,6 +46,11 @@ export function dossierSteps(lesson: Course, unit: string, options: Options) {
   // Les anciennes fiches conservaient la position du groupe et parfois une
   // seconde consigne supprimée depuis. Se fier aux identifiants restés stables.
   const saved = options.step?.session
+  if (options.step && saved && options.training?.subject==='vocabulaire' && saved.tasks.some(t=>t.id===18)) {
+    const rest = saved.tasks.filter(t=>t.id!==18)
+    const tasks = rest.length ? rest : saved.tasks.map(t=>({...t,id:17}))
+    return [{...options.step, session:{...saved,stage:options.training.sequence ? progression.findIndex(([,items])=>items.some(([id])=>id===tasks[0].id)) : saved.stage,tasks}}]
+  }
   if (options.training?.sequence && options.step && saved) {
     const tasks = saved.tasks.filter(t=>t.id!==16 && t.id!==25)
     const active = tasks.length ? tasks : saved.tasks

@@ -6,37 +6,49 @@
 2. Cliquez sur **Générer**. En A1 et A2, la première étape affiche les mots du sous-thème. Quinze mots sont proposés au départ. Le nombre reste modifiable. Cochez ou décochez des mots et utilisez le crayon pour modifier une entrée. Un mot décoché reste dans la banque.
 3. Cliquez sur **Choisir les exercices**. Les exercices proposés tiennent compte des mots retenus. En A1 et en A2, les objectifs, les cartes, les explications et les exercices du parcours sont déjà cochés. **Modifier les mots** permet de revenir à la première étape sans perdre les choix d’exercices compatibles.
 4. Ajustez les trois colonnes. Dans **Vocabulaire**, choisissez les activités et les aides. En A1 et A2, **Théorie et expressions** est cochée avant les exercices de grammaire. Après **Tout décocher**, le premier exercice de grammaire sélectionné rétablit la règle du sous-thème. Vous pouvez décocher cette page pour une révision. Dans **Communication**, chaque nouvelle fiche propose une compréhension orale, une compréhension écrite, une production orale et une production écrite. Modifiez les quantités ou saisissez zéro pour retirer une compétence. Le **niveau de l’écrit** règle à la fois la lecture et la production écrite.
-5. Cochez le **guide pédagogique** si vous voulez le joindre au début du corrigé enseignant. Il reste hors de la pagination élève. Cliquez sur **Générer la fiche** pour valider. **Annuler** conserve la fiche précédente.
+5. Cochez le **guide pédagogique** si vous voulez le joindre au début du corrigé enseignant. Il reste hors de la pagination élève. Cochez **Fais le point sur tes progrès** pour ajouter l’autoévaluation à la fin du vocabulaire. L’**Autoévaluation de grammaire** se coche dans la colonne Grammaire. Le guide et les deux autoévaluations sont désactivés par défaut. Cliquez sur **Générer la fiche** pour valider. **Annuler** conserve la fiche précédente.
 
 ### Ajuster les activités de vocabulaire et de grammaire
 
-Le numéro encadré identifie un groupe dans le sous-thème. Si l’on choisit uniquement deux activités « Je découvre » et une activité « Je construis », les deux premières affichent le groupe **1**, puis la troisième affiche le groupe **2**. Les consignes portent les numéros **Exercice 1**, **Exercice 2** et **Exercice 3**. La numérotation continue en grammaire. Une feuille de suite garde les deux numéros et s’affiche dans le même onglet. Les fiches de mots et de définitions ne consomment aucun numéro d’exercice.
+Les fiches **Vocabulaire**, **Les mots en situation** et **Notion de grammaire** ne sont pas numérotées. Chaque exercice porte un titre simple, par exemple **Exercice 1**. Le vocabulaire et la grammaire ont chacun leur numérotation à partir de 1. Deux exercices sur la même feuille ont deux numéros distincts. Un exercice qui se poursuit sur une autre feuille garde son numéro.
 
-Dans la fenêtre de génération ou dans les réglages de la page, ajustez le nombre de questions avec **−** et **+**. Chaque tirage respecte le nombre de mots compatibles. Les deux parties d’un exercice combiné utilisent des mots différents. Le corrigé reprend le tirage de la fiche élève.
+Sous le titre, seuls les verbes d’action de la consigne sont en gras. Pour la prononciation, l’élève lit les pièces du puzzle. Pour la remise en ordre, il écrit sur la ligne sous chaque puzzle. Les définitions sont celles de la fiche **Les mots en situation**. Le mode avec aide ajoute la première lettre sur une ligne séparée.
+
+Dans la fenêtre de génération ou dans les réglages de la page, ajustez le nombre de questions avec **−** et **+**. Chaque tirage respecte le nombre de mots compatibles. Le pluriel et le singulier partagent une feuille. Les deux exercices proposent chacun six noms différents par défaut. Ajustez séparément **Au pluriel** et **Au singulier**. Si moins de douze noms ont les deux formes, le générateur réduit les quantités pour ne pas réutiliser un nom. Le corrigé reprend le tirage de la fiche élève.
 
 | Activité | Quantité initiale | Présentation |
 | --- | ---: | --- |
-| J’apprends les mots | 15 | Images et mots seuls |
+| Vocabulaire | 15 | Images et mots seuls |
 | Les mots en situation | 15 | Image, mot et définition, huit lignes au maximum par feuille |
 | Copie et lecture | 15 chacune | Ligne de copie, puis syllabes en cartes |
 | Reconstruction | 15 | Cartes-puzzle ou barres obliques |
 | Reconnaissance | 10, 12, 10 | Association, écoute du professeur et définition |
-| Partie manquante | 10 | Compléter le mot |
 | Voyelles et consonnes | 6 + 6 | Une case par lettre |
 | Articles | 6 + 6 | Passage de l’article défini à l’indéfini puis sens inverse |
-| Genre, pluriel et accords | 15 au plus par activité | Selon les formes disponibles |
-| Dictée | 15 | Une colonne |
+| Genre | 15 au plus | Cocher M ou F |
+| Pluriel et singulier | 6 + 6 | Deux listes sans mot commun, réponses à partir du milieu de la ligne |
+| Masculin et féminin | 6 + 6 | Deux listes distinctes, réponses à partir du milieu de la ligne |
 | Phrases à compléter | 10 | Avec ou sans image |
-| Mots dans l’ordre | 5 | Couleurs de Gattegno, mots sans couleur ou dictée |
-| Phrases personnelles | 6 | Une ligne par proposition |
-| Texte à compléter | 8 | Cartes alignées et réponses directement dans le texte |
+| Mots dans l’ordre | 7 | Sept phrases par feuille, en couleurs pastel, sans couleur ou sous dictée |
+| Texte à compléter | 8 | Choix parmi 20 titres ou tirage au hasard, image devant chaque cadre de réponse |
+| Dictée et phrases personnelles | 10 + 3 | Deux colonnes de cinq mots, puis trois mots différents pour écrire ses propres phrases |
+
+Pour le texte à trous, choisissez le titre dans **Texte à compléter** à la génération ou dans les réglages de la page. **Mots à compléter** règle le nombre de blancs. Les indices suivent la sélection des mots. Pour la dictée, le générateur réserve jusqu’à trois mots aux phrases personnelles afin de garder les réponses cachées.
+
+### Augmenter le nombre de questions en grammaire
+
+Dans **Choisir les exercices** ou dans le panneau de la fiche, réglez **Nombre de questions**. Chaque format utilise les situations de la notion sélectionnée. Les 17 formats A1 et A2 donnent chacun accès à la banque entière, soit au moins 50 situations par sous-thème.
+
+Pour **Choisir et réécrire la phrase** et les notions B1, le compteur règle les questions à choix. Deux situations sont réservées à la transformation et à la production en fin d’exercice. Avec 50 situations, on peut donc proposer jusqu’à 48 questions à choix.
+
+Les questions supplémentaires passent sur les feuilles suivantes du même exercice. La numérotation se poursuit et le corrigé reprend le même tirage. L’espace sous une phrase à réécrire est de 11 mm avant adaptation au format d’impression.
 
 ### Choisir les questions d’une lecture ou d’une écoute
 
 Dans **Communication**, ouvrez **Compréhension écrite** ou **Compréhension orale**. Choisissez la situation ou la piste. Sur une fiche déjà générée, ouvrez les paramètres de la page à modifier.
 
 - Dans **Questions**, utilisez **−** et **+** ou saisissez le nombre de questions. La valeur de départ est cinq si le support le permet. Une piste de quelques mots peut proposer moins de questions.
-- **Cochez** les questions que vous souhaitez garder. Le numéro indique leur ordre sur la fiche. Pour déplacer une question à la fin, décochez-la puis cochez-la à nouveau. Gardez au moins une question.
+- **Cochez** les questions que vous souhaitez garder. Le numéro indique leur ordre sur la fiche. Utilisez **Mélanger les questions** pour varier cet ordre, ou déplacez une question avec sa poignée, par glisser-déposer ou avec les flèches haut et bas du clavier. Gardez au moins une question.
 - Dans la marge de la fiche élève, choisissez **Texte** pour un QCM écrit, **Image** pour un QCM illustré ou **Phrase** pour une réponse sur une ligne. Les boutons sont disponibles quand les réponses correspondantes sont prêtes. Le mode image nécessite une illustration pour chaque choix.
 - **Vérifiez** le corrigé. Il reprend la sélection et le format de chaque question. Les commandes de la marge ne sont pas imprimées.
 
@@ -187,7 +199,7 @@ Chaque scène est une illustration individuelle. Les portraits montrent les deux
 
 ## Parcours d’entraînement A2
 
-[Les 67 formats A2 avec exemples corrigés](catalogue-exercices-a2.md) · [Les 55 sous-thèmes et leurs corrigés](exercices-a2-par-sous-theme.md)
+[Les 66 formats A2 avec exemples corrigés](catalogue-exercices-a2.md) · [Les 55 sous-thèmes et leurs corrigés](exercices-a2-par-sous-theme.md)
 
 Dans **FLE A2**, choisissez une leçon et un sous-thème puis **Générer**. Sélectionnez les mots avant de cliquer sur **Choisir les exercices**. Les objectifs ouvrent la fiche élève. Pour préparer une séance courte, cliquez sur **Tout décocher** et sélectionnez les consignes utiles.
 

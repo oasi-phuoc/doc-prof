@@ -28,13 +28,15 @@ export const parts = {
 export type Part = keyof typeof parts
 export type Options = {
   grammarRevision?: 1
+  practiceQuantity?: number
+  grammarOffset?: number
   writingRevision?: 1
   questions?: import('../comprehension/questions').Picked
   part: Part | 'all', scenario?: number, advanced?: boolean, track?: number, words?: Word[],
   lexiconGroup?: number, group?: number, step?: Step, draw?: number, draws?: Record<string, number>,
   training?: Training, view?: 'explanation' | 'lexique' | 'match' | 'practice' | 'application' | 'map',
 }
-export type Step = { cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
+export type Step = { grammarBatch?: import('../grammaire/questions').GrammarBatch, cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
 export type Face = Step & { unit: string, options: Options }
 
 export function stepTitle(step: Step & {options?:Options}) {
@@ -45,7 +47,7 @@ export function stepTitle(step: Step & {options?:Options}) {
     : step.practice === 'words' ? step.adapted ? 'Je complète les mots' : 'Les mots en situation'
     : step.practice === 'task' ? step.adapted ? 'Je reconnais les mots' : 'Application'
     : step.part === 'vocabulaire' ? 'Je retrouve les mots'
-    : step.part === 'lexique' ? 'J’apprends les mots' : parts[step.part]
+    : step.part === 'lexique' ? 'Vocabulaire' : parts[step.part]
   return title + (step.count > 1 ? ' · ' + (step.index + 1) : '')
 }
 

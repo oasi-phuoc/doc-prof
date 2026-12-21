@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { IllustratedClue } from '../dossier/WordCards'
 import { ordered } from '../dossier/worksheet'
 import { initial } from './plan'
-import { vowel, type Card } from './lexique'
+import { definition, vowel, type Card } from './lexique'
 
 export type ExerciseProps = { id:number, correction:boolean, draw:number, hints:boolean }
 const letters = 'ABCDEF'
@@ -84,11 +84,10 @@ export function Vocabulary({id, cards, correction, hints, draw}: ExerciseProps &
     </div>
   })}</div>
   return <>
-    {hints && [11,12,17,18,21,22,23,36,37].includes(id) && models(other.map(c => c.bare))}
+    {hints && [11,12,17,21,22,23,36,37].includes(id) && models(other.map(c => c.bare))}
     {rows.map((c,i) => {
       const { bare, label, parts, pair } = c
       const salt = draw + i + id
-      const at = salt % (parts.length || 1)
       const text = c.phrase?.replace('~',bare) || ''
       let prompt: ReactNode
       let answer = bare
@@ -100,11 +99,10 @@ export function Vocabulary({id, cards, correction, hints, draw}: ExerciseProps &
           prompt = '« ' + letter + ' »　' + label
           answer = label.toLowerCase().split(letter.toLowerCase()).length-1 + ' fois'; break
         }
-        case 11: case 47: prompt = c.gloss; break
-        case 12: prompt = c.gloss + ' · Je commence par « ' + bare[0] + ' ».'; break
+        case 11: case 47: prompt = definition(c); break
+        case 12: prompt = <span>{definition(c)}<br/><small>Je commence par « {bare[0]} ».</small></span>; break
         case 14: prompt = label; answer = vowel.test(initial(c)) ? 'voyelle' : 'consonne'; break
         case 17: prompt = mix(parts,salt).join(' / '); break
-        case 18: prompt = parts.map((p,j) => j === at ? '____' : p).join(' · '); answer = parts[at]; break
         case 19: prompt = mix([...bare],salt).join(' · '); break
         case 21: case 22: case 23:
           prompt = [...bare].map((x,j) => /\p{L}/u.test(x) && (id === 23 ? (j+salt)%2 === 0 : vowel.test(x) === (id === 21)) ? '_ ' : x).join(''); break

@@ -23,13 +23,6 @@ export function example(c:Card,seed:number) {
   return pool[seed%pool.length] ?? ''
 }
 
-export function definition(c:Card,seed:number) {
-  const gloss = c.gloss ?? ''
-  const usage = example(c,Math.floor(seed/2))
-  if (!usage || seed%2===0) return gloss
-  return gloss+' · '+usage.replace('~','…')
-}
-
 // Une situation de classe par texte. Chaque support comporte deux prises de
 // parole qui utilisent les cartes du sous-thème, puis une action à réaliser.
 export const frames = [
@@ -72,13 +65,19 @@ function classroom(unit:string,cards:Card[],seed:number,variant:number,quantity:
   return {title,opening,transition,ending,lines}
 }
 
+// Lorsqu’une sélection personnalisée ne couvre pas un récit, le sélecteur
+// doit annoncer le titre du texte de remplacement réellement imprimé.
+export function clozeTitles(unit:string,cards:Card[]) {
+  return frames.map(([title],i)=>unit==='identite' ? identityStories(cards,i,0)?.title ?? title : title)
+}
+
 export function cloze(unit:string,cards:Card[],seed:number,choice?:number,quantity=8) {
-  const variant = choice ?? seed%frames.length
+  const variant = choice != null && frames[choice] ? choice : seed%frames.length
   const story = (unit==='identite' && identityStories(cards,variant,seed,quantity)) || classroom(unit,cards,seed,variant,quantity)
   const {title,opening,transition,ending,lines} = story
-  const gaps = lines.map(({phrase},index)=>{
+  const gaps = lines.map(({phrase,card},index)=>{
     const [before,after] = phrase.split('~')
-    return {before,after,index}
+    return {before,after,index,image:card.image}
   })
   const answers = lines.map(l=>l.answer)
   const bank = shuffle(createRng(seed+319),lines.map(l=>l.card.label))

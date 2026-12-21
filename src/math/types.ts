@@ -1685,7 +1685,7 @@ export type WorksheetBlock = {
 }
 
 export type WorksheetPage = PageConfig & {
-  fleNumbering?: { group:number, title:string, exercise?:number }
+  fleNumbering?: { title:string, exercises?:number[] }
   logistiqueCompactWording?: true
   title: string
   instruction: string

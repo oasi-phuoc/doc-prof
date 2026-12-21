@@ -54,14 +54,8 @@ export function audioItems(choice:CommunicationChoice, config:PageConfig,seed:nu
   const pool=audioPool(choice.key,all)
   const selected=picked(pool,config.fleQuestions)
   const questions=selected.map(i=>all[i])
-  // Le moteur TCF regroupe les questions par piste, même après un cochage dans le désordre.
-  const groups=[...new Set(questions.map(q=>q.audio))]
-  const order=groups.flatMap(audio=>questions.flatMap((q,i)=>q.audio===audio?[i]:[]))
-  const modes=[undefined,...order.map(i=>config.tcfFormModes?.[i+1])]
-  const items=grammarExerciseItems({...ex,questions},createRng(seed),modes)
-  for(const item of items) if(item.tcf?.kind==='audio_cadre'){
-    for(const q of item.tcf.questions) if(q.formModeIndex!=null)q.formModeIndex=order[q.formModeIndex-1]+1
-  }
+  // Seules les questions consécutives d’une même piste partagent un cadre.
+  const items=grammarExerciseItems({...ex,questions},createRng(seed),config.tcfFormModes,true)
   return {title:choice.source.type.label,instruction:ex.consigne ?? 'Écoutez et répondez aux questions.',items,bankQuestionCap:all.length}
 }
 export function readingItems(choice:CommunicationChoice, config:PageConfig, q:GrammarQuestion) {

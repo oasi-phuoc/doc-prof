@@ -135,7 +135,7 @@ export const suites:Record<keyof typeof contextes,Suite[]> = {
   lieuxCulturels:[['La séance de cinéma est à 20 h 30.','réserver deux places'],['Julie vient au théâtre.','fixer un rendez-vous à l’entrée']],
   artistes:[['Le concert de Calogero approche.','vérifier la date sur les billets'],['L’école des arts ouvre ses portes.','organiser une rencontre avec les artistes']],
   nationalites:[['Deux personnes présentent leur nationalité.','retrouver les noms des pays correspondants'],['La classe découvre l’Inde et la Mongolie.','préparer les cartes des nationalités']],
-  metiers:[['La classe écoute une liste de métiers.','choisir une profession à présenter'],['Un chirurgien présente son métier.','préparer une question sur son travail']],
+  metiers:[['Un chirurgien présente son métier.','préparer une question sur son travail']],
   'a1-l02':[['La sœur de Léa fête ses trente ans.','inviter sa famille'],['Louise et André sont sur la liste.','vérifier leur lien de famille'],['Une photo montre une jeune femme blonde.','écrire une légende pour l’album']],
   etatCivil:[['La famille prépare le mariage de Sonia.','vérifier la liste des invités'],['La sœur de Léa est mariée.','corriger son état civil sur la fiche']],
   parente:[['La rencontre avec la cousine est prévue à 14 h.','prévenir le frère de Nina']],

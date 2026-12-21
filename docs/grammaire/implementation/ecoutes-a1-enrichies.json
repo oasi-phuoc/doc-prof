@@ -2936,108 +2936,6 @@
       ]
     ]
   },
-  "/lib/audio/grammaire/co/bonjour/a11/piste-034-extrait-1.mp3": {
-    "duration": 40.777,
-    "length": "moyen",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Phrases de grammaire indépendantes sur les articles indéfinis.",
-    "existingImage": null,
-    "questions": [
-      [
-        "Quels objets sont dans le sac ?",
-        "Une trousse et un cahier",
-        "Une gomme et un stylo",
-        "Une chaise et un bureau",
-        "une trousse et un cahier",
-        "objet"
-      ],
-      [
-        "Quel petit objet est nommé avec le stylo ?",
-        "Une gomme",
-        "Une règle",
-        "Un crayon",
-        "un stylo et une gomme",
-        "objet"
-      ],
-      [
-        "Quel article entendez-vous devant « bureau » ?",
-        "Un",
-        "Une",
-        "Des",
-        "un bureau"
-      ],
-      [
-        "Qui est dans le groupe ?",
-        "Un étudiant et une étudiante",
-        "Deux professeures",
-        "Deux étudiants",
-        "un étudiant et une étudiante"
-      ]
-    ]
-  },
-  "/lib/audio/grammaire/co/bonjour/a11/piste-041-extrait-1.mp3": {
-    "duration": 32.183,
-    "length": "moyen",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Énoncés de prononciation indépendants. L’intonation est celle de la séquence transcrite.",
-    "existingImage": null,
-    "questions": [
-      [
-        "Quels mots sont prononcés dans la dernière phrase ?",
-        "Je comprends.",
-        "Vous comprenez ?",
-        "Ça va ?",
-        "Je comprends"
-      ],
-      [
-        "Quels mots entend-on dans la troisième phrase ?",
-        "Ça va ?",
-        "Vous pouvez répéter.",
-        "Je comprends.",
-        "Ça va ?"
-      ],
-      [
-        "Quelle phrase revient au début et à la fin sous deux intonations ?",
-        "Vous pouvez répéter.",
-        "Je comprends.",
-        "Madame.",
-        "Vous pouvez répéter ?"
-      ]
-    ]
-  },
-  "/lib/audio/grammaire/co/bonjour/a11/piste-042-extrait-1.mp3": {
-    "duration": 36.937,
-    "length": "moyen",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Série d’intonation et de mots isolés.",
-    "existingImage": null,
-    "questions": [
-      [
-        "Quel mot prononce la voix à la fin ?",
-        "Monsieur",
-        "Madame",
-        "Merci",
-        "Monsieur ?"
-      ],
-      [
-        "Que dit la troisième phrase ?",
-        "Je comprends.",
-        "Tu comprends ?",
-        "Vous comprenez ?",
-        "Je comprends"
-      ],
-      [
-        "Quels mots entendez-vous juste avant « Vous comprenez ? » ?",
-        "Vous pouvez répéter ?",
-        "Ça va.",
-        "Je comprends.",
-        "Vous pouvez répéter ? Vous comprenez ?"
-      ]
-    ]
-  },
   "/lib/audio/grammaire/co/bonjour/a11/piste-045-extrait-1.mp3": {
     "duration": 21.447,
     "length": "moyen",
@@ -3104,37 +3002,6 @@
         "21 ans",
         "24 ans",
         "Il a 25 ans"
-      ]
-    ]
-  },
-  "/lib/audio/grammaire/co/bonjour/a11/piste-056-extrait-1.mp3": {
-    "duration": 25.182,
-    "length": "moyen",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Phrases indépendantes sur l’âge et le prénom.",
-    "existingImage": null,
-    "questions": [
-      [
-        "Comment s’appelle la personne de la première phrase ?",
-        "Lisa",
-        "Lina",
-        "Julie",
-        "Elle s’appelle Lisa"
-      ],
-      [
-        "Quels sont les deux prénoms entendus ensemble ?",
-        "Axel et Rémi",
-        "Lisa et Lina",
-        "Axel et Tom",
-        "Ils s’appellent Axel et Rémi"
-      ],
-      [
-        "Quel âge est donné dans la dernière phrase ?",
-        "30 ans",
-        "23 ans",
-        "20 ans",
-        "J’ai trente ans"
       ]
     ]
   },
@@ -3221,44 +3088,6 @@
       ]
     ]
   },
-  "/lib/audio/grammaire/co/bonjour/a11/piste-068-extrait-1.mp3": {
-    "duration": 47.517,
-    "length": "long",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Liste de phrases sur des métiers sans scène commune.",
-    "existingImage": null,
-    "questions": [
-      [
-        "Quel métier vient juste après « employée » ?",
-        "Informaticien",
-        "Ingénieur",
-        "Musicien",
-        "Elle est employée. Il est informaticien"
-      ],
-      [
-        "Quel métier entend-on juste avant « Elle est journaliste » ?",
-        "Musicien",
-        "Directrice",
-        "Serveuse",
-        "Il est musicien. Elle est journaliste"
-      ],
-      [
-        "Quel métier entendez-vous dans la dernière phrase ?",
-        "Serveuse",
-        "Employée",
-        "Cuisinière",
-        "Elle est serveuse"
-      ],
-      [
-        "Quel métier est entendu juste après « Il est ingénieur » ?",
-        "Directrice",
-        "Directeur",
-        "Directeurs",
-        "Elle est directrice"
-      ]
-    ]
-  },
   "/lib/audio/grammaire/co/bonjour/a11/piste-071-extrait-1.mp3": {
     "duration": 68.859,
     "length": "long",
@@ -3303,38 +3132,6 @@
         "Il est tunisien.",
         "Il est indien.",
         "Je suis français"
-      ]
-    ]
-  },
-  "/lib/audio/grammaire/co/bonjour/a11/piste-074-extrait-1.mp3": {
-    "duration": 46.054,
-    "length": "long",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Liste de loisirs, sans situation de communication continue.",
-    "existingImage": null,
-    "questions": [
-      [
-        "Quel article entendez-vous avant « jeux vidéo » ?",
-        "Les",
-        "La",
-        "Le",
-        "Les jeux vidéo"
-      ],
-      [
-        "Quel article entendez-vous avant « musique » ?",
-        "La",
-        "Les",
-        "Le",
-        "La musique"
-      ],
-      [
-        "Quel loisir vient à la fin ?",
-        "Les randonnées",
-        "Les jeux vidéo",
-        "Le dessin",
-        "Les randonnées",
-        "scène"
       ]
     ]
   },
@@ -3820,76 +3617,6 @@
       "horloge"
     ]
   },
-  "/lib/audio/grammaire/co/bonjour/a12/piste-010-extrait-1.mp3": {
-    "duration": 48.353,
-    "length": "long",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Phrases de routine et questions sans dialogue commun.",
-    "existingImage": "horloge",
-    "questions": [
-      [
-        "Jusqu’à quelle heure les enfants dorment-ils le week-end ?",
-        "11 h",
-        "10 h",
-        "8 h",
-        "dorment jusqu’à onze heures",
-        "horloge"
-      ],
-      [
-        "Que fait la personne le dimanche après-midi ?",
-        "Elle se repose.",
-        "Elle sort.",
-        "Elle cuisine.",
-        "Le dimanche après-midi, je me repose"
-      ],
-      [
-        "Quand Tom sort-il ?",
-        "Après le petit-déjeuner",
-        "Avant le petit-déjeuner",
-        "Après le dîner",
-        "Tom sort après le petit-déjeuner"
-      ]
-    ]
-  },
-  "/lib/audio/grammaire/co/bonjour/a12/piste-016-extrait-1.mp3": {
-    "duration": 107.99,
-    "length": "long",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Exercice de transformation grammaticale avec consignes audibles.",
-    "existingImage": null,
-    "questions": [
-      [
-        "Quel pronom tonique commence les réponses transformées ?",
-        "Moi",
-        "Toi",
-        "Lui",
-        "Moi, je suis cuisinier"
-      ],
-      [
-        "Quel est le féminin entendu pour « infirmier » ?",
-        "Infirmière",
-        "Infirmier",
-        "Employée",
-        "je suis infirmière"
-      ],
-      [
-        "Quel est le féminin entendu pour « pâtissier » ?",
-        "Pâtissière",
-        "Pâtissier",
-        "Cuisinière",
-        "je suis pâtissière"
-      ],
-      [
-        "Quel est le dernier métier travaillé ?",
-        "Employé ou employée",
-        "Poissonnier ou poissonnière",
-        "Cuisinier ou cuisinière",
-        "Toi, tu es employé"
-      ]
-    ]
-  },
   "/lib/audio/grammaire/co/bonjour/a12/piste-017-extrait-1.mp3": {
     "duration": 83.54,
     "length": "long",
@@ -4001,38 +3728,6 @@
         "Pour acheter du pain",
         "Pour voir la pédiatre",
         "pour faire des analyses"
-      ]
-    ]
-  },
-  "/lib/audio/grammaire/co/bonjour/a12/piste-042-extrait-1.mp3": {
-    "duration": 25.574,
-    "length": "moyen",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Consignes isolées, sans situation commune.",
-    "existingImage": "scène",
-    "questions": [
-      [
-        "Quelle boisson est nommée en plus de l’eau ?",
-        "Du thé chaud",
-        "Du café froid",
-        "Du lait",
-        "Il faut boire du thé chaud",
-        "objet"
-      ],
-      [
-        "Quel document faut-il avoir à la fin ?",
-        "Une ordonnance",
-        "Un billet",
-        "Un passeport",
-        "Il faut avoir une ordonnance"
-      ],
-      [
-        "Quelle activité est mentionnée entre les deux boissons ?",
-        "Faire du sport",
-        "Courir vers l’hôpital",
-        "Écrire une lettre",
-        "Il faut faire du sport"
       ]
     ]
   },
@@ -4159,40 +3854,6 @@
       ]
     ]
   },
-  "/lib/audio/grammaire/co/bonjour/a12/piste-050-extrait-1.mp3": {
-    "duration": 24.007,
-    "length": "moyen",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Série de formes du verbe faire.",
-    "existingImage": null,
-    "questions": [
-      [
-        "Quel plat propose la première phrase ?",
-        "Une pizza",
-        "Un gâteau",
-        "Une soupe",
-        "Faisons une pizza",
-        "objet"
-      ],
-      [
-        "Quel instrument est nommé ?",
-        "La guitare",
-        "Le piano",
-        "Le violon",
-        "Fait de la guitare",
-        "objet"
-      ],
-      [
-        "Quel sport est nommé ?",
-        "Le ski",
-        "La natation",
-        "Le tennis",
-        "Faites du ski",
-        "scène"
-      ]
-    ]
-  },
   "/lib/audio/grammaire/co/bonjour/a12/piste-059-extrait-1.mp3": {
     "duration": 47.909,
     "length": "long",
@@ -4249,135 +3910,6 @@
         "Vendredi",
         "Dimanche",
         "C’est samedi soir"
-      ]
-    ]
-  },
-  "/lib/audio/grammaire/co/bonjour/a12/piste-062-extrait-1.mp3": {
-    "duration": 32.862,
-    "length": "moyen",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Catalogue de formules d’invitation, d’acceptation, de refus et de questions.",
-    "existingImage": null,
-    "questions": [
-      [
-        "Quelle réponse signifie un refus ?",
-        "Désolé, je ne peux pas.",
-        "Bonne idée.",
-        "Oui, avec plaisir.",
-        "Désolé, je ne peux pas"
-      ],
-      [
-        "Quelle question demande le lieu ?",
-        "C’est où ?",
-        "C’est quand ?",
-        "Tu veux venir ?",
-        "C’est où ?"
-      ],
-      [
-        "Quelle sortie est proposée avec « pourquoi pas » ?",
-        "Manger au restaurant",
-        "Voir un film",
-        "Aller danser",
-        "Pourquoi pas manger au restaurant",
-        "scène"
-      ]
-    ]
-  },
-  "/lib/audio/grammaire/co/bonjour/a12/piste-064-extrait-1.mp3": {
-    "duration": 29.623,
-    "length": "moyen",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Phrases d’exercice sur le futur proche et les sorties.",
-    "existingImage": null,
-    "questions": [
-      [
-        "Que prévoit la personne pour dimanche ?",
-        "Faire du sport",
-        "Aller danser",
-        "Faire des courses",
-        "Dimanche, je vais faire du sport",
-        "scène"
-      ],
-      [
-        "Où le groupe va-t-il manger cet après-midi ?",
-        "Au restaurant",
-        "À la maison",
-        "À l’école",
-        "nous allons manger au restaurant"
-      ],
-      [
-        "Que veulent-ils faire samedi soir ?",
-        "Danser en discothèque",
-        "Lire à la bibliothèque",
-        "Prendre le train",
-        "ils vont danser en discothèque",
-        "scène"
-      ]
-    ]
-  },
-  "/lib/audio/grammaire/co/bonjour/a12/piste-067-extrait-1.mp3": {
-    "duration": 32.34,
-    "length": "moyen",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Énumération de réponses sur l’heure et le lieu.",
-    "existingImage": null,
-    "questions": [
-      [
-        "À quelle heure est la sortie dans la première réponse ?",
-        "20 h 30",
-        "18 h 30",
-        "22 h 30",
-        "à vingt heures trente",
-        "horloge"
-      ],
-      [
-        "Dans quelle ville est le théâtre nommé ?",
-        "Montréal",
-        "Genève",
-        "Bruxelles",
-        "théâtre national de Montréal"
-      ],
-      [
-        "Quels sont les deux jours proposés ?",
-        "Samedi et dimanche",
-        "Lundi et mardi",
-        "Jeudi et vendredi",
-        "Samedi ou dimanche"
-      ]
-    ]
-  },
-  "/lib/audio/grammaire/co/bonjour/a12/piste-069-extrait-1.mp3": {
-    "duration": 37.616,
-    "length": "moyen",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Phrases indépendantes avec le verbe vouloir.",
-    "existingImage": "scène",
-    "questions": [
-      [
-        "À quel événement veulent-ils assister ?",
-        "Un match de foot",
-        "Un concert",
-        "Un cours de français",
-        "au match de foot",
-        "scène"
-      ],
-      [
-        "Quel musée la personne veut-elle visiter ?",
-        "Le musée de la bande dessinée",
-        "Le musée du train",
-        "Le musée de l’aviation",
-        "le musée de la bande dessinée"
-      ],
-      [
-        "Où le dernier groupe veut-il rester ce week-end ?",
-        "À la maison",
-        "Au bureau",
-        "Au restaurant",
-        "nous voulons rester à la maison"
       ]
     ]
   },
@@ -4509,103 +4041,6 @@
       ]
     ]
   },
-  "/lib/audio/grammaire/co/bonjour/a12/piste-077-extrait-1.mp3": {
-    "duration": 35.187,
-    "length": "moyen",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Montage de phrases issues de plusieurs annonces.",
-    "existingImage": "position",
-    "questions": [
-      [
-        "Que faut-il faire avec le titre de transport ?",
-        "Le valider",
-        "L’imprimer après le trajet",
-        "Le laisser sur le siège",
-        "validé votre titre de transport"
-      ],
-      [
-        "Où faut-il mettre les bagages à main ?",
-        "Dans les coffres",
-        "Sur les sièges",
-        "Dans le couloir",
-        "placer les bagages à main dans les coffres",
-        "position"
-      ],
-      [
-        "Quel temps est annoncé à la fin ?",
-        "Nuageux",
-        "Ensoleillé",
-        "Neigeux",
-        "En Belgique, le temps est nuageux",
-        "scène"
-      ]
-    ]
-  },
-  "/lib/audio/grammaire/co/bonjour/a12/piste-082-extrait-1.mp3": {
-    "duration": 31.922,
-    "length": "moyen",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Phrases d’exercice sur des consignes de plusieurs transports.",
-    "existingImage": "scène",
-    "questions": [
-      [
-        "Où faut-il ranger les bagages ?",
-        "Sous le siège",
-        "Sur le siège",
-        "Dans le passage",
-        "Rangez vos bagages sous votre siège",
-        "position"
-      ],
-      [
-        "Quelle action est interdite dans le wagon ?",
-        "Téléphoner",
-        "Lire",
-        "S’asseoir",
-        "ne devez pas téléphoner dans le wagon",
-        "scène"
-      ],
-      [
-        "À qui la dernière consigne interdit-elle de parler ?",
-        "Au conducteur du bus",
-        "À un voisin de siège",
-        "Au contrôleur du train",
-        "Ne parlez pas au conducteur du bus"
-      ]
-    ]
-  },
-  "/lib/audio/grammaire/co/bonjour/a12/piste-084-extrait-1.mp3": {
-    "duration": 25.574,
-    "length": "moyen",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Phrases d’exercice sur aller et venir avec des villes différentes.",
-    "existingImage": null,
-    "questions": [
-      [
-        "De quelle ville vient la personne dans la phrase avec « tu » ?",
-        "Rome",
-        "Porto",
-        "Londres",
-        "Tu viens de Rome"
-      ],
-      [
-        "Qui vient de Porto ?",
-        "Nous",
-        "Vous",
-        "Elles",
-        "Nous venons de Porto"
-      ],
-      [
-        "Dans quelle ville les personnes vont-elles à la fin ?",
-        "Amsterdam",
-        "Stuttgart",
-        "Bruges",
-        "Elles vont à Amsterdam"
-      ]
-    ]
-  },
   "/lib/audio/grammaire/co/bonjour/a12/piste-094-extrait-1.mp3": {
     "duration": 74.057,
     "length": "long",
@@ -4671,69 +4106,6 @@
       ]
     ]
   },
-  "/lib/audio/grammaire/co/bonjour/a12/piste-100-extrait-1.mp3": {
-    "duration": 27.847,
-    "length": "moyen",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Phrases indépendantes sur lire et écrire à la formation.",
-    "existingImage": "scène",
-    "questions": [
-      [
-        "Où la personne écrit-elle son adresse ?",
-        "Sur le formulaire d’inscription",
-        "Sur une carte postale",
-        "Sur le tableau",
-        "mon adresse sur le formulaire d’inscription"
-      ],
-      [
-        "Que lit la personne dans la quatrième phrase ?",
-        "Le catalogue de formation",
-        "Un journal",
-        "Un roman",
-        "Je lis le catalogue de formation"
-      ],
-      [
-        "De quelle couleur est le stylo de la dernière phrase ?",
-        "Noir",
-        "Bleu",
-        "Rouge",
-        "un stylo noir",
-        "couleur"
-      ]
-    ]
-  },
-  "/lib/audio/grammaire/co/bonjour/a12/piste-102-extrait-1.mp3": {
-    "duration": 22.021,
-    "length": "moyen",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Phrases indépendantes avec des mots interrogatifs.",
-    "existingImage": null,
-    "questions": [
-      [
-        "Dans la deuxième question, qu’est-ce qu’on veut compter ?",
-        "Les heures de cours",
-        "Les personnes",
-        "Les jours de congé",
-        "combien d’heures de cours"
-      ],
-      [
-        "Quel mot demande la raison d’étudier l’anglais ?",
-        "Pourquoi",
-        "Quand",
-        "Combien",
-        "Pourquoi tu étudies l’anglais"
-      ],
-      [
-        "Quel mot demande la date de début ?",
-        "Quand",
-        "Comment",
-        "Pourquoi",
-        "La formation commence quand"
-      ]
-    ]
-  },
   "/lib/audio/grammaire/co/bonjour/a12/piste-110-extrait-1.mp3": {
     "duration": 71.262,
     "length": "long",
@@ -4790,61 +4162,6 @@
         "Créative, bavarde et sportive",
         "Timide, rapide et souriante",
         "Je suis dynamique, calme et ponctuelle"
-      ]
-    ]
-  },
-  "/lib/audio/grammaire/co/bonjour/a12/piste-116-extrait-1.mp3": {
-    "duration": 26.227,
-    "length": "moyen",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Liste de phrases d’exercice sur savoir et connaître.",
-    "existingImage": null,
-    "questions": [
-      [
-        "Qu’est-ce que le groupe ne connaît pas au travail ?",
-        "Ses horaires",
-        "Son adresse",
-        "Son salaire",
-        "Nous ne connaissons pas nos horaires"
-      ],
-      [
-        "Quel type de travail mentionne la question ?",
-        "Le travail en équipe",
-        "Le travail de nuit",
-        "Le travail seul",
-        "Vous savez travailler en équipe"
-      ]
-    ]
-  },
-  "/lib/audio/grammaire/co/bonjour/a12/piste-121-extrait-1.mp3": {
-    "duration": 51.644,
-    "length": "long",
-    "tcfTheme": null,
-    "scene": null,
-    "note": "Consignes de transformation des adjectifs en séries.",
-    "existingImage": null,
-    "questions": [
-      [
-        "Quel est le féminin entendu pour « souriant » ?",
-        "Souriante",
-        "Souriant",
-        "Sourire",
-        "Elle est souriante"
-      ],
-      [
-        "Quel adjectif féminin suit « Il est intelligent » ?",
-        "Intelligente",
-        "Intelligent",
-        "Patiente",
-        "Elle est intelligente"
-      ],
-      [
-        "Quel est l’adjectif féminin entendu tout à la fin ?",
-        "Bavarde",
-        "Souriante",
-        "Patiente",
-        "Elle est bavarde"
       ]
     ]
   }

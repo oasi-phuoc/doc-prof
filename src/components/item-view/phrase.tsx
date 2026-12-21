@@ -5,10 +5,6 @@ import type { MathItem, PhraseCategory, PreviewMode } from '@/math/types'
 import { PHRASE_COLORS } from '@/francais/phrase-banks'
 import { highlightThemeLetters } from './highlights'
 
-function isDarkPhraseColor(color: string): boolean {
-  return color === '#1a1a1a' || color === '#111' || color === '#111111'
-}
-
 function PhrasePastille({ category, filled }: { category?: PhraseCategory; filled?: boolean }) {
   const color = category ? PHRASE_COLORS[category] : '#111'
   return (
@@ -89,15 +85,14 @@ export function PhraseOrderBlock({ item, mode, colorTokens=true, tokens=phraseOr
       <div className="phrase-bubble-row">
         {tokens.map((token, i) => {
           const fill = colorTokens ? PHRASE_COLORS[token.category] : '#f2f4f7'
-          const ink = isDarkPhraseColor(fill) ? '#fff' : '#111'
           return (
             <span
               className="phrase-bubble"
               key={`${token.text}-${i}`}
               style={{
                 backgroundColor: fill,
-                borderColor: '#111',
-                color: ink,
+                borderColor: 'color-mix(in srgb, '+fill+' 72%, #42516a)',
+                color: '#202839',
                 WebkitPrintColorAdjust: 'exact',
                 printColorAdjust: 'exact',
               }}

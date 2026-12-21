@@ -20,10 +20,8 @@ export function GattegnoChart({ mode = 'labels', cells }: {
             <Fragment key={cell.id}>
               {cell.id === 'preposition' && !settings?.hidden && !cells?.determinant?.hidden && (
                 <div className="gattegno-junction" aria-hidden style={{
-                  borderLeftColor: settings?.color ? color : undefined,
-                  borderRightColor: settings?.color ? color : undefined,
-                  borderBottomColor: settings?.color ? color : undefined,
-                  borderTopColor: cells?.determinant?.color,
+                  borderColor: color,
+                  borderTopColor: gattegnoCellColor({category:'determinant'},cells?.determinant),
                 }} />
               )}
               {!settings?.hidden && (

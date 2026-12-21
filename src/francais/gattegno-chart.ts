@@ -48,7 +48,7 @@ export function gattegnoCellText(cell: CellDefinition, mode: GattegnoChartMode):
   return gattegnoCellLabel(cell)
 }
 
-export function gattegnoCellColor(cell: CellDefinition, settings?: GattegnoCellSettings): string {
+export function gattegnoCellColor(cell: Pick<CellDefinition, 'category'>, settings?: GattegnoCellSettings): string {
   const color = settings?.color
   return color && /^#[a-f\d]{6}$/i.test(color) ? color : PHRASE_COLORS[cell.category]
 }

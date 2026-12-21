@@ -1,9 +1,10 @@
+import { Consigne } from './Consigne'
 import type { Face } from '../dossier/parcours'
 import { SentenceOrder } from './SentenceOrder'
 import { IllustratedClue } from '../dossier/WordCards'
 import { a1Batches, eligible, groups, progression, wordsPerPage } from './progression'
-import { type Card, vowel } from './lexique'
-import { cloze, example, definition } from './textes'
+import { definition, type Card, vowel } from './lexique'
+import { cloze, example } from './textes'
 import { mix } from './Exercices'
 import './vocabulaire-a1.css'
 
@@ -23,7 +24,7 @@ function Check({checked=false}:{checked?:boolean}) {
 
 function Review({cards}:{cards:Card[]}) {
   return <>
-    <p>Pour chaque ligne, coche une case.</p>
+    <p>Pour chaque ligne, <b>coche</b> une case.</p>
     <table><thead><tr><th>Je peux…</th><th>Seul</th><th>Avec de l’aide</th><th>À revoir</th></tr></thead>
       <tbody>{['dire les mots à voix haute','retrouver les images','comprendre les définitions',
         'écrire les mots sous la dictée',...(cards.some(c=>c.definite)?['choisir les articles']:[]),
@@ -46,12 +47,16 @@ function Exercise({id,cards,correction,draw,face,offset}:{id:number,offset:numbe
   if (id===49) {
     const {title,opening,transition,paragraphs,answers,ending,bank} = cloze(face.unit,cards,draw,textIndex,quantity && Math.min(quantity,cards.length,8))
     return <div className="va-story">
-      <p>Choisis les mots. Regarde les articles pour écrire le singulier ou le pluriel.</p>
+      <p><b>Choisis</b> les mots. <b>Regarde</b> les articles pour écrire le singulier ou le pluriel.</p>
       <div className="va-bank">{bank.map((word,i)=><b key={i}>{word}</b>)}</div>
       <h3>{title}</h3>
       <p>{opening}</p>
-      {paragraphs.map((lines,i)=><p key={i}>{i===1 && transition && <>{transition} </>}{lines.map(({before,after,index},j)=>
-        <span key={j}>{before}<span className="va-gap"><strong>({index+1})</strong> <span className="fle-blank" style={{width:Math.max(42,Math.min(92,answers[index].length*4.6))+'mm'}}>{key(answers[index])}</span></span>{after} </span>)}</p>)}
+      {paragraphs.map((lines,i)=><p key={i}>{i===1 && transition && <>{transition} </>}{lines.map(({before,after,index,image},j)=>
+        <span key={j}>{before}<span className="va-gap">
+          <strong>({index+1})</strong>
+          {image && <img src={image} alt=""/>}
+          <span className="fle-blank" style={{width:Math.max(42,Math.min(92,answers[index].length*4.6))+'mm'}}>{key(answers[index])}</span>
+        </span>{after} </span>)}</p>)}
       <p>{ending}</p>
     </div>
   }
@@ -65,7 +70,7 @@ function Exercise({id,cards,correction,draw,face,offset}:{id:number,offset:numbe
     </figure>)}</div>
   </>
   if (id===3) return <div className="va-voice">{rows.map((c,i)=><div key={i}>
-    {num(i)}<Pieces parts={groups(c)}/><b>{c.label}</b>
+    {num(i)}<Pieces parts={groups(c)}/>
   </div>)}</div>
   if (id===7) return <div className="va-match">{rows.map((c,i)=><div key={i}>
     <span>{num(i)} {c.label}</span>
@@ -87,17 +92,11 @@ function Exercise({id,cards,correction,draw,face,offset}:{id:number,offset:numbe
     const phrase = example(c,seed)
     const sentence = id===38 ? phrase.split(/(?<=[.!?]) +/).find(s=>s.includes('~')) ?? phrase : phrase
     const answer = sentence.replace('~',bare)
-    const at = seed % parts.length
     function line() {
       switch (id) {
-        case 11: return <><span>{definition(c,seed)}{help==='guide' && <small>Je commence par « {bare[0]} ».</small>}</span>
+        case 11: return <><span>{definition(c)}{help==='guide' && <small>Je commence par « {bare[0]} ».</small>}</span>
           <span className="va-write">{key(bare)}</span></>
         case 17: return <>{reconstruction==='slashes' ? <span>{mix(parts,seed).join(' / ')}</span> : <Pieces parts={mix(parts,seed)}/>}<span className="va-write">{key(label)}</span></>
-        case 18: if (!c.parts.length && bare.length>2 && !bare.includes('-')) {
-          const offset = 1+seed%(bare.length-1)
-          return <span>{c.prefix}{bare.slice(0,offset)}{key(bare.slice(offset)) ?? <span className="fle-blank"/>}</span>
-        }
-        return <span>{parts.map((p,j)=><span key={j}>{j>0 && ' · '}{j===at ? key(p) ?? <span className="fle-blank"/> : p}</span>)}</span>
         case 21: case 22: return <span className="va-mask">{c.prefix}{[...bare].map((x,j)=>
           /\p{L}/u.test(x) && vowel.test(x)===(id===21) ? <span key={j}>{key(x)}</span> : x)}</span>
         case 28: return <><span>{c.indefinite}{bare}</span><span className="va-write">{key(c.definite+bare)}</span></>
@@ -107,7 +106,10 @@ function Exercise({id,cards,correction,draw,face,offset}:{id:number,offset:numbe
           return <><span>{male?'Il est '+pair!.masculine:'Elle est '+pair!.feminine}.</span>
             <span className="va-write">{male?'Elle':'Il'} est {key(male?pair!.feminine:pair!.masculine)}</span></>
         }
-        case 33: return <><span>{c.singular}</span><span className="va-write">{key(c.plural)}</span></>
+        case 33: case 34: return <>
+          <span>{id===33 ? c.singular : c.plural}</span>
+          <span className="va-write">{key(id===33 ? c.plural : c.singular)}</span>
+        </>
         case 36: return <>{help!=='autonome' && c.image && <img src={c.image} alt=""/>}
           <span>{phrase.split('~')[0]}{key(bare) ?? <span className="fle-blank"/>}{phrase.split('~')[1]}</span></>
         case 38: return <SentenceOrder sentence={answer} card={c} seed={seed} correction={correction} proposals={proposals}/>
@@ -118,10 +120,10 @@ function Exercise({id,cards,correction,draw,face,offset}:{id:number,offset:numbe
   })}</div>
 }
 
-export function VocabulaireA1({face,correction,cards,exerciseNo}:{exerciseNo?:number,face:Face,correction:boolean,cards:Card[]}) {
+export function VocabulaireA1({face,correction,cards,exerciseNumbers}:{exerciseNumbers?:number[],face:Face,correction:boolean,cards:Card[]}) {
   const {tasks} = face.session!
   const training = face.options.training!
-  const saved = face.options.step && !training.quantity
+  const saved = face.options.step && !training.quantity && !tasks.some(t=>[32,34,38,40,48].includes(t.id))
   const draw = face.options.draw ?? 0
   return <article className="fle-activity fle-dossier va-sheet" data-unit={face.unit} data-step="vocabulaire">
     {tasks.map(({id,batch},i)=>{
@@ -130,8 +132,9 @@ export function VocabulaireA1({face,correction,cards,exerciseNo}:{exerciseNo?:nu
         : a1Batches(cards,id,training,draw)
       const offset = saved ? batch*wordsPerPage : batches.slice(0,batch).reduce((sum,b)=>sum+b.length,0)
       return <section key={id} data-format={id}>
-        <h3>{exerciseNo && <span className="fle-exercise-no">Exercice {exerciseNo+i}</span>}{id===38 && training.proposals==='none' ? 'Écris les phrases dictées par le professeur.'
-          : progression.flatMap(([,items])=>[...items]).find(t=>t[0]===id)?.[1]}</h3>
+        <Consigne number={i ? exerciseNumbers?.[i] : undefined} text={id===38 && training.proposals==='none'
+          ? 'Écris les phrases dictées par le professeur.'
+          : progression.flatMap(([,items])=>[...items]).find(t=>t[0]===id)?.[1] ?? ''}/>
         <Exercise id={id} face={face} draw={draw+id*111} correction={correction} cards={batches[saved?0:batch] ?? []} offset={offset}/>
       </section>
     })}
