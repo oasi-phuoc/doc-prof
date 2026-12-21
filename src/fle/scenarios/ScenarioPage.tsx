@@ -89,6 +89,7 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
         {unit === 'rituels' && 'Repérez les habitudes du matin et du soir. Qui fait quoi ? '}
         {unit === 'a1-l08' && 'Cherchez les objets et les vêtements. Dans quel ordre la personne se prépare-t-elle ? '}
         {unit === 'troisRepas' && 'Repérez le repas, son heure et les aliments. '}
+        {unit === 'quotidien' && 'Cherchez qui fait chaque activité. Est-ce tous les jours ou seulement parfois ? '}
         <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
       <FleQuestions pool={scenePool(unit,index,!!advanced)} selection={options.questions} correction={correction}/>
     </> : <Production scene={scene!} advanced={!!advanced} correction={correction}/>}
