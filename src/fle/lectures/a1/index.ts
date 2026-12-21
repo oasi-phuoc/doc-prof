@@ -1,3 +1,4 @@
+import { immeuble } from './immeuble'
 import { pannes } from './pannes'
 import { reparateurs } from './reparateurs'
 import { appareils } from './appareils'
@@ -17,7 +18,7 @@ import { dateInvitation } from './dateInvitation'
 import { saisons } from './saisons'
 import { heureInvitation } from './heureInvitation'
 
-export const illustratedReadings = { identite, nationalites, metiers, 'a1-l02': famille, 'a1-l03': invitations, buffet, adresse, logements, 'a1-l04': pieces, 'a1-l05': appareils, reparateurs, pannes }
+export const illustratedReadings = { identite, nationalites, metiers, 'a1-l02': famille, 'a1-l03': invitations, buffet, adresse, logements, 'a1-l04': pieces, 'a1-l05': appareils, reparateurs, pannes, 'a1-l06': immeuble }
 const pending = { etatCivil, parente, portrait, dateInvitation, saisons, heureInvitation }
 export const a1Readings = {
   ...illustratedReadings,

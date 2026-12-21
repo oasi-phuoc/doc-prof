@@ -88,10 +88,13 @@ export function objectQuestion(row:readonly string[],text:string,objects:string[
   return question([...row,...others],text)
 }
 
+// Le signe distingue les niveaux d’un ascenseur, même après normalisation.
+const choiceKey = (value: string) => clean(value.replace(/^[−-](?=\d)/, 'moins '))
+
 export function question(row:readonly string[], text:string, initial:TcfTypeReponse='lignes'):Question {
   const [prompt,answer,...alternatives]=row
   const distractors=alternatives.length ? alternatives : optionsFor(prompt,answer,text)
-  const values=[answer,...distractors].filter((v,i,all)=>v && all.findIndex(a=>clean(a)===clean(v))===i)
+  const values=[answer,...distractors].filter((v,i,all)=>v && all.findIndex(a=>choiceKey(a)===choiceKey(v))===i)
   const choices=values.length<2?[]:shuffle(createRng(seedOf(prompt+answer)),values.map((v,i)=>({
     text:v,correct:i===0,image:picture.get(noun(v)),
   })))

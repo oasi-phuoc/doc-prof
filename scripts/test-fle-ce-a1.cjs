@@ -159,7 +159,7 @@ test('CE A1 · une illustration WebP individuelle par situation, commune aux deu
   const {createElement:h}=require('react')
   const {renderToStaticMarkup:html}=require('react-dom/server')
   const hashes=new Set()
-  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes']) {
+  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06']) {
     for(const [scenario,[title,easy,advancedText]] of a1Readings[unit].entries()) {
       const [src,alt]=readingScene(title)
       assert.match(src,/^\/lib\/images\/.+\.webp$/)
@@ -180,9 +180,9 @@ test('CE A1 · une illustration WebP individuelle par situation, commune aux deu
   }
 })
 
-test('CE A1.6 et A1.7 · le premier QCM montre trois images, repères ou panneaux',()=>{
+test('CE A1.6 à A1.8 · le premier QCM montre trois images, repères ou panneaux',()=>{
   const {a1Visuals}=get('fle/lectures/a1/choices')
-  for(const unit of ['adresse','logements','a1-l04','a1-l05','reparateurs','pannes']) {
+  for(const unit of ['adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06']) {
     for(const [title,,,[prompt,,...values]] of illustratedReadings[unit]) {
       const {kind,images}=a1Visuals(prompt,values)
       assert.notEqual(kind,'bulle',title)
@@ -225,4 +225,13 @@ test('A1.1 · la même scène accompagne la lecture et l’écriture guidée, en
   }
   assert.equal(originals.size,units.length*25)
   assert.equal(files.size,units.length*25)
+})
+
+test('CE A1.8 · les boutons du sous-sol et du premier étage restent distincts',()=>{
+  const {question}=get('fle/comprehension/questions')
+  const {choices}=question(['Quel étage ?', '−1','0','1','-1'],'')
+  assert.deepEqual(choices.map(c=>c.text).sort(),['0','1','−1'])
+  const cards=a1Choices('Quel étage ?',choices)
+  assert.equal(new Set(cards.map(c=>c.image)).size,3)
+  assert.match(cards.find(c=>c.correct).image,/moins-1\.webp$/)
 })

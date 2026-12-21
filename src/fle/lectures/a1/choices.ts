@@ -115,6 +115,29 @@ const buffet:Record<string,string> = {
 }
 
 const home:Record<string,string> = {
+  'des clés':'/lib/images/grammaire/fle/parcours/a2-mot-cle',
+  'en ascenseur':'maison/ascenseur',
+  'par un ascenseur':'maison/ascenseur',
+  'un camion':'transports/camion',
+  'un bus':'transports/bus',
+  'aux cartes':'loisirs/jeu-de-cartes',
+  'au football':'sports/ballon-de-football',
+  'au tennis':'sports/tennis',
+  'par un escalier':'maison/escalier',
+  'par le jardin':'maison/jardin',
+  'sa moto':'transports/moto',
+  'en fauteuil roulant':'sante/fauteuil-roulant',
+  'sur la terrasse':'/lib/images/grammaire/fle/parcours/a2-mot-terrasse',
+  'dans la cave':'/lib/images/grammaire/fle/lexique/cave',
+  'au garage':'maison/garage',
+  'des chaussures':'vetements/chaussures',
+  'une veste':'vetements/veste',
+  'le concierge':'metiers/concierge',
+  'le médecin':'metiers/médecin',
+  'le facteur':'metiers/facteur',
+  'un crayon':'ecole-bureau/crayon',
+  'un pinceau':'ecole-bureau/pinceau',
+  'un stylo':'ecole-bureau/stylo',
   'des fraises':'fruits/fraise',
   'des livres':'ecole-bureau/livre',
   'des fruits':'/lib/images/tcf/qcm-audit/co834-fruits-dessines',
@@ -314,7 +337,7 @@ export function a1Visuals(prompt:string,values:string[]) {
   const labels=values.map(label)
   const kind=supportKind(prompt,labels)
   const images=labels.map(v=>{
-    const slug=v.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/œ/g,'oe')
+    const slug=v.replace(/^[−-]/,'moins-').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/œ/g,'oe')
       .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
     return folder+kind+'-'+slug+'.webp'
   })

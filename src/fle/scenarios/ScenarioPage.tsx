@@ -75,6 +75,7 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
         {unit === 'a1-l05' && 'Cherchez ce que chaque appareil peut faire et ce qui ne marche pas. '}
         {unit === 'reparateurs' && 'Repérez le métier, le travail demandé et le moment de la visite. '}
         {unit === 'pannes' && 'Repérez la panne, le lieu et les disponibilités pour un rendez-vous. '}
+        {unit === 'a1-l06' && 'Suivez les indications pour trouver les lieux et les objets dans l’immeuble. '}
         <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
       <FleQuestions pool={scenePool(unit,index,!!advanced)} selection={options.questions} correction={correction}/>
     </> : <Production scene={scene!} advanced={!!advanced} correction={correction}/>}
