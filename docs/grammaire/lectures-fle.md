@@ -11,7 +11,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 
 | Niveau | Leçons | Sous-thèmes | Banques dédiées | À reprendre | Situations dédiées | Textes des deux versions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A1 | 24 | 81 | 29 | 52 | 725 | 1450 |
+| A1 | 24 | 81 | 30 | 51 | 750 | 1500 |
 | A2 | 24 | 55 | 15 | 40 | 375 | 750 |
 
 ## A1
@@ -27,7 +27,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.7 · Ça ne marche pas ! | Les appareils de la maison<br>Les réparateurs<br>Les pannes et les problèmes domestiques | — |
 | A1.8 · Respectons notre immeuble ! | L’immeuble<br>Les qualités des voisins<br>Les règles de voisinage (texte seul)<br>Les animaux domestiques (texte seul)<br>Les règles de la classe (texte seul) | — |
 | A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires (texte seul)<br>Se repérer dans l’école (texte seul)<br>Le matériel et les consignes (texte seul)<br>Les devoirs et les examens (texte seul)<br>L’inscription et la carte d’étudiant (texte seul) | — |
-| A1.10 · Je me couche tôt. | Les moments de la journée (texte seul) | Les habitudes du matin et du soir<br>La toilette et les vêtements<br>Les trois repas<br>Les activités du quotidien |
+| A1.10 · Je me couche tôt. | Les moments de la journée (texte seul)<br>Les habitudes du matin et du soir (texte seul) | La toilette et les vêtements<br>Les trois repas<br>Les activités du quotidien |
 | A1.11 · C’est une collègue sérieuse. | — | Les outils du bureau<br>Les collègues<br>Dans l’entreprise |
 | A1.12 · Ça me plaît ! | — | Essayer un vêtement<br>Choisir un cadeau<br>Choisir une couleur<br>Les accessoires<br>Les matières<br>Les vêtements et les accessoires |
 | A1.13 · Je suis végétarien ! | — | Commander un plat sans viande<br>Choisir une boisson<br>Les fruits et les légumes |
@@ -465,6 +465,36 @@ Une image individuelle par situation, commune aux deux niveaux. Les descriptions
 | 23. L’émission des auditeurs | Dans la salle de pause d’un atelier valaisan, Diego écrit sur son téléphone à côté d’une petite radio et d’un gobelet de café. |
 | 24. Le chemin des écoliers | Dans une rue de Renens devant une école, des enfants traversent avec un adulte. Un livreur arrive à pied avec son colis. |
 | 25. Minuit au bord du lac | À Neuchâtel, des amis en manteaux se souhaitent la bonne année sur le quai éclairé près du lac, avec des musiciens derrière eux. |
+
+### A1.10 · Les habitudes du matin et du soir
+
+| Situation | Description de l’image à créer |
+| --- | --- |
+| 1. Sacha change de soirée | Dans une chambre à Sion, Sacha pose un réveil et un livre sur sa table de nuit. Sa mère lui souhaite une bonne nuit. |
+| 2. Quinze minutes pour le bus | Dina regarde un bus s’éloigner à Sierre, son sac à l’épaule et son téléphone à la main près du panneau de l’arrêt. |
+| 3. Le sac qui disparaît | Dans l’entrée d’un appartement de Martigny, Noé glisse un maillot dans son sac de sport pendant que son frère lui montre la place près de la porte. |
+| 4. Sans sonnerie dans le dortoir | Dans un dortoir de Lausanne à l’aube, Rita consulte son bracelet lumineux. Deux lits sont encore occupés et ses habits attendent sur une chaise. |
+| 5. Une voix avant de dormir | À Bulle, Nina en pyjama écoute un petit lecteur audio sur sa table de nuit en serrant une peluche en forme de lapin. |
+| 6. Un oreiller pour le train | Dans un compartiment de train de nuit à Zurich, Iris assise sur la couchette haute soulève son oreiller tandis qu’une voyageuse plie une couverture. |
+| 7. Le lit du salon | Dans un studio de Saxon, un chat dort sur la couverture d’un canapé-lit ouvert. Luis tient sa tasse devant un coffre en bois. |
+| 8. Le réveil du refuge | Dans un refuge au-dessus d’Arolla, le guide montre aux marcheurs où placer leurs chaussures et leurs sacs pour le départ du lendemain. |
+| 9. Les dents en musique | Devant le lavabo à Bienne, Jana tient une brosse à dents. Son fils observe un sablier près d’une petite radio posée sur une étagère sèche. |
+| 10. La première lumière | Pia ferme doucement les volets d’une chambre de bébé à Viège, un petit lit et une peluche visibles dans la lumière du soir. |
+| 11. Le téléphone reste en bas | Dans sa cuisine à Nyon, Karim branche son téléphone sur une prise et tient un petit réveil neuf dans l’autre main. |
+| 12. Le pain du dimanche | Le dimanche matin à Sion, Léo revient avec son vélo devant une boulangerie aux stores baissés, un panier fixé au guidon. |
+| 13. Le dernier tour du chien | Au crépuscule à Vevey, un chien attend devant la porte tandis que Mina décroche la laisse, le lac visible par la fenêtre. |
+| 14. Les chaussons de la nuit | Dans une chambre d’hôpital de Sion, Marcel assis au bord du lit range ses lunettes près d’une lampe de chevet et aligne ses chaussons. |
+| 15. La fenêtre ouverte dix minutes | À Neuchâtel, Anna aère sa chambre avec la couverture rabattue au pied du lit et la fenêtre ouverte sur un toit mouillé. |
+| 16. Le pyjama des deux maisons | À Pully, Tom en pyjama téléphone assis près d’un sac de voyage pendant que son père débarrasse la table. |
+| 17. Le réveil des pistes | À Crans-Montana, Elsa consulte la météo avant l’aube dans sa cuisine près de deux pulls et d’une bouteille pour le thé. |
+| 18. Sept jours sans écran | À Morges, Maya assemble un puzzle près de sa tablette éteinte avec un petit carnet ouvert sur des dessins de visages. |
+| 19. Premier café sur le balcon | Sur deux balcons voisins de Locarno, deux hommes se saluent d’un geste de la main, chacun avec une tasse de café. |
+| 20. Le dessin sous l’oreiller | Dans une chambre à Delémont, Zoé montre un dessin de pomme à sa grand-mère près de l’oreiller soulevé. |
+| 21. La radio avant les chaussures | Dans une cuisine de Brigue, Mona écoute un petit poste de radio en préparant des tartines. Ses chaussures attendent à l’entrée. |
+| 22. Une tresse avant la nuit | Devant un miroir à Genève, Fatou observe sa sœur qui termine une longue tresse. Un peigne est posé sur la coiffeuse. |
+| 23. La fermeture du magasin | Dans sa cuisine à Fully, Karim relit un petit bloc-notes en buvant du thé, les clés de son magasin sur la table. |
+| 24. Un autre rythme le mercredi | À Sion, deux sœurs jumelles préparent le repas du matin avec leur père autour d’un bol de fruits et d’une corbeille de pain. |
+| 25. La couverture du camping | Au camping de Loèche, Sami étend une couverture sur une corde près d’une tente ouverte et d’un sac de randonnée. |
 
 ## Actualiser le suivi
 

@@ -27,12 +27,13 @@ import { materiel } from './materiel'
 import { devoirs } from './devoirs'
 import { inscription } from './inscription'
 import { tempsJournee } from './tempsJournee'
+import { rituels } from './rituels'
 
 export const illustratedReadings = { identite, nationalites, metiers, 'a1-l02': famille, 'a1-l03': invitations, buffet, adresse, logements, 'a1-l04': pieces, 'a1-l05': appareils, reparateurs, pannes, 'a1-l06': immeuble, qualites,
   etatCivil: etatCivil.map(item => item.lecture),
   parente: parente.map(item => item.lecture),
 }
-const pending = { portrait, dateInvitation, saisons, heureInvitation, vieClasse, animaux, voisinage, 'a1-l07': horaires, campus, materiel, devoirs, inscription, tempsJournee }
+const pending = { portrait, dateInvitation, saisons, heureInvitation, vieClasse, animaux, voisinage, 'a1-l07': horaires, campus, materiel, devoirs, inscription, tempsJournee, rituels }
 export const a1Readings = {
   ...illustratedReadings,
   portrait: portrait.map(item => item.lecture),
@@ -48,6 +49,7 @@ export const a1Readings = {
   devoirs: devoirs.map(item => item.lecture),
   inscription: inscription.map(item => item.lecture),
   tempsJournee: tempsJournee.map(item => item.lecture),
+  rituels: rituels.map(item => item.lecture),
 }
 
 // L’emplacement et la lecture restent associés quand on change de niveau ou de tirage.
