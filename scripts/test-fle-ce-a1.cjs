@@ -204,7 +204,6 @@ test('A1.1 · la même scène accompagne la lecture et l’écriture guidée, en
   for(const [scenario,[title,,,task,,challenge]] of writingBank('identite').entries()){
     for(const instruction of [task,challenge])assert.ok(instruction.split('?').length>=3,title)
     const image=readingScene(title)
-    if(scenario>=10)continue
     assert.ok(image,title)
     const [src,alt]=image
     assert.ok(alt.length>15,title)
@@ -223,6 +222,6 @@ test('A1.1 · la même scène accompagne la lecture et l’écriture guidée, en
       assert.equal(page.includes('fd-key'),correction,title)
     }
   }
-  assert.equal(originals.size,10)
-  assert.equal(files.size,10)
+  assert.equal(originals.size,25)
+  assert.equal(files.size,25)
 })
