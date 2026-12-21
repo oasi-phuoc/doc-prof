@@ -9120,6 +9120,156 @@
         "A1",
         "A2"
       ]
+    },
+    "une boulangerie": {
+      "text": "une boulangerie",
+      "src": "/lib/audio/vocabulaire/fle/d1bc70a58dc711e2-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "KY0JtRwia8H24tiHoOBJ",
+      "sha256": "d1bc70a58dc711e2254b3062fedd905d100620fed1d9a5e60f92ec235a3a7821",
+      "credits": 15,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une fontaine": {
+      "text": "une fontaine",
+      "src": "/lib/audio/vocabulaire/fle/b5f64f0f742cc838-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "fgQvcWD4pT8PZpDOVNoi",
+      "sha256": "b5f64f0f742cc8388521c2d7a3940d4614dbe642dcf045e16aa7c138de8c3b39",
+      "credits": 12,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un musée": {
+      "text": "un musée",
+      "src": "/lib/audio/vocabulaire/fle/44dc7d53066c1c34-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Bq2Xql5GRRIUkg4WN7eL",
+      "sha256": "44dc7d53066c1c34431d107eda002d005661604aa1b71216c47e4358caefec58",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un cinéma": {
+      "text": "un cinéma",
+      "src": "/lib/audio/vocabulaire/fle/403d987d124e5f97-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Uo0SjdMAMNailmeaaAtT",
+      "sha256": "403d987d124e5f97ea249314aa693c00f1642f4c1d43ed626e4c81dee106f01b",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un menu": {
+      "text": "un menu",
+      "src": "/lib/audio/vocabulaire/fle/c9056847bf76ae20-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "L7YeP2UHOS6JY6NQit3M",
+      "sha256": "c9056847bf76ae20eb81e8f3c3dc1aa9525449c81af888a7d0b708736cfd8ea1",
+      "credits": 7,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un sirop": {
+      "text": "un sirop",
+      "src": "/lib/audio/vocabulaire/fle/3d17e7255a0d17ae-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "vCY7tzNhWLh36paZ9OjU",
+      "sha256": "3d17e7255a0d17ae28f069fd3ddd4d2e2757137e180d08ecf48c7b0c3636040d",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un thé": {
+      "text": "un thé",
+      "src": "/lib/audio/vocabulaire/fle/97349ac0512178bf-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "obEOuliBAjZ9JZXSEBxL",
+      "sha256": "97349ac0512178bf57a14c17aca0be78ffd9a0ee4774fe86b302f931c5cc4334",
+      "credits": 6,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un chocolat chaud": {
+      "text": "un chocolat chaud",
+      "src": "/lib/audio/vocabulaire/fle/40879225330ecb50-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "LMmqsUGZRnAySmGTgqJW",
+      "sha256": "40879225330ecb50449179ab3a89b05fb01083e5bd16f60f37d9e2a4bf3d643f",
+      "credits": 17,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une citronnade": {
+      "text": "une citronnade",
+      "src": "/lib/audio/vocabulaire/fle/57543df6be76fcec-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "fc3DL1bfoZZyfj7UVNQR",
+      "sha256": "57543df6be76fcecc465c4b74cae1b9f138fa7c7857f803957ddeb23cf00c9c2",
+      "credits": 14,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une limonade": {
+      "text": "une limonade",
+      "src": "/lib/audio/vocabulaire/fle/02852bc679dee417-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "7h4q9grNC2ZcdzMHGicY",
+      "sha256": "02852bc679dee4172c4d92b5f64c73b11fa11571585e088ce63a08662f6e258f",
+      "credits": 12,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
