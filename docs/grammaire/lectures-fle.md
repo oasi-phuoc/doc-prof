@@ -19,7 +19,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | Leçon | Banque dédiée | À reprendre |
 | --- | --- | --- |
 | A1.1 · Faire connaissance | L’identité<br>Les nationalités<br>Les métiers | — |
-| A1.2 · Parler de sa famille | La famille<br>La situation familiale<br>La famille élargie (texte seul) | — |
+| A1.2 · Parler de sa famille | La famille<br>La situation familiale<br>La famille élargie | — |
 | A1.3 · Décrire une personne | Le portrait physique (texte seul) | — |
 | A1.4 · Le temps | Les jours, les mois et les années (texte seul)<br>Les quatre saisons (texte seul)<br>Lire l’heure sur un cadran (texte seul) | — |
 | A1.5 · Les invitations | Les invitations<br>Le buffet | — |
@@ -75,36 +75,6 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 ## Illustrations en attente
 
 Une image individuelle par situation, commune aux deux niveaux. Les descriptions sont réservées aux paramètres de la fiche. Pour les choix illustrés, associer chaque proposition à la question et à sa scène avant de mélanger les réponses. Les fiches en texte seul proposent le QCM texte et la réponse en phrase.
-
-### A1.2 · La famille élargie
-
-| Situation | Description de l’image à créer |
-| --- | --- |
-| 1. Les plans de Nina | À Sion, Nina et sa cousine choisissent un cadeau d’anniversaire en vitrine. Un sac de piscine avec une serviette attend sur l’épaule de Nina. Aucun prix lisible. |
-| 2. Les branches de l’arbre | À Sierre, Mila montre un arbre familial en papier à une élève. Deux photos de cousins vont sous la branche de leur mère. Une photo décollée et un bâton de colle sont sur la table. |
-| 3. Une écharpe pour trois | Aux Diablerets, Aïcha noue une écharpe verte au bonhomme de neige. Son cousin Sami pose le chapeau sur sa tête. Les deux jeunes adultes portent des moufles. Un chalet à l’arrière-plan suffit. |
-| 4. Une nuit à Salvan | À l’arrêt de Salvan, Lucas regarde le car jaune s’éloigner et écrit sur son téléphone. Son oncle Guy lui fait signe depuis le pas de sa porte, tout près. |
-| 5. Deux bocaux à partager | Dans la cuisine de sa grand-mère à Saxon, Yara distingue deux bocaux de confiture. Elle noue un ruban jaune autour du pot de prunes. Des fraises sont près du second. |
-| 6. Un adulte à la sortie | Devant une école de Bulle, Nora en manteau bleu attend à la grille. La maîtresse présente Nora à Elias qui reconnaît sa tante et lui sourit. Pas de nom sur les cartables. |
-| 7. Le stand de la brocante | À la brocante de Carouge, Inès tient la petite caisse tandis que Tom range des livres et Max ouvre un sac pour une cliente. Aucun titre ni prix lisible. |
-| 8. La recette au bout du fil | À Lausanne, Amel écoute les conseils de son oncle au téléphone en mode haut-parleur. Elle prend des notes près d’un bol de riz et d’une passoire. |
-| 9. Un billet pour Célia | À Fribourg, Idris attend Célia avec deux billets de hockey devant la patinoire, côté parking. Deux crosses croisées évoquent le match. Pas d’inscription. |
-| 10. Le bouton du costume | Dans un atelier à Monthey, Lila recoud un bouton noir sur la veste de pirate que Basile lui apporte. Deux bobines, noire et blanche, sont posées près d’une pelote à épingles. |
-| 11. Une vieille cassette à Martigny | À la médiathèque de Martigny, Liv écoute une cassette au casque et regarde une photo ancienne de son grand-père dans la neige. Son téléphone est posé à côté du lecteur. |
-| 12. Une livraison à la boulangerie | Dans une boulangerie de Vétroz, Inès dépose les pots de miel sur le comptoir. Le boulanger en ouvre un près de la plaque à biscuits. Des abeilles dessinées remplacent les étiquettes écrites. |
-| 13. Le plan de la salle | Dans une salle à Morat, Yan montre à ses grands-parents un fauteuil et une chaise près de la fenêtre. Bea est en face d’eux. Des bateaux sont visibles sur le lac. |
-| 14. Une erreur à la pâtisserie | À Yverdon, Sara et la pâtissière comparent l’étiquette de la boîte et la décoration en chocolat d’un gâteau pour des jumeaux. Montrer l’étiquette de dos, sans lettres ni chiffres. |
-| 15. Une histoire en deux langues | Dans un studio de radio du Chablais, Nora et son oncle Minh partagent un recueil de contes ouvert entre deux micros. Les casques, le livre et leurs regards indiquent la lecture à deux. |
-| 16. Le piège du même prénom | Clara trie deux cartes postales sur une table. La première montre le lac à Nyon avec un petit bateau dessiné, la seconde un pont sur le Rhin à Bâle. Aucune écriture. |
-| 17. Une annonce à Verbier | À la bourse aux skis de Verbier, Malik essaie les skis trop courts pour sa cousine. Sa tante Sara l’aide à vérifier ses chaussures. Un seul présentoir de matériel à l’arrière-plan. |
-| 18. La clé du poulailler | À la porte du poulailler, Louis remet la clé à son cousin Noé. Près des poules, le seau rouge contient des graines et le seau blanc est vide. Montrer les deux mains du bon côté de la clé. |
-| 19. Une seconde vie pour un souvenir | À Neuchâtel, Alma et son cousin Rémi regardent un bénévole tester une vieille lampe réparée sur son établi. La lampe allumée éclaire doucement les trois visages. |
-| 20. Deux messages pour Lara | À la maternité de Sion, Lara arrive avec un pull plié. Sa sœur Jade lui présente la petite Iris endormie et emmaillotée dans son berceau. Pas de prénom ni de logo. |
-| 21. Deux bateaux à Vevey | À Vevey, sur le ponton, un moniteur vérifie le gilet de sauvetage de Rose. Ana et Jade attendent près du bateau d’aviron. L’oncle se prépare dans le bateau des moniteurs. |
-| 22. Un uniforme à compléter | Dans la salle de répétition de Savièse, Jules rend un pantalon blanc plié à la présidente. Un nouveau musicien les rejoint près d’un pupitre et d’un cornet. |
-| 23. La vidéo du toit | À La Chaux-de-Fonds, Rania filme avec son téléphone la neige qui glisse d’un toit, depuis la fenêtre du logement d’en face. Une boule de neige repose sur le rebord extérieur. |
-| 24. Un bus bien rempli | Dans un bus valaisan, Luz se lève pour laisser sa place à son grand-père qui s’appuie sur une canne. Mina se tient à la barre près de sa cousine. Le siège est derrière le chauffeur. |
-| 25. Le carnet du jardin | À Porrentruy, Sami et Aya tendent un filet de protection sur une bande de terre contre le mur du jardin de l’école. Deux oiseaux sont perchés au-dessus, loin du filet. |
 
 ### A1.3 · Le portrait physique
 

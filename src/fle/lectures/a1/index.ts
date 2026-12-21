@@ -24,11 +24,11 @@ import { voisinage } from './voisinage'
 
 export const illustratedReadings = { identite, nationalites, metiers, 'a1-l02': famille, 'a1-l03': invitations, buffet, adresse, logements, 'a1-l04': pieces, 'a1-l05': appareils, reparateurs, pannes, 'a1-l06': immeuble, qualites,
   etatCivil: etatCivil.map(item => item.lecture),
+  parente: parente.map(item => item.lecture),
 }
-const pending = { parente, portrait, dateInvitation, saisons, heureInvitation, vieClasse, animaux, voisinage }
+const pending = { portrait, dateInvitation, saisons, heureInvitation, vieClasse, animaux, voisinage }
 export const a1Readings = {
   ...illustratedReadings,
-  parente: parente.map(item => item.lecture),
   portrait: portrait.map(item => item.lecture),
   dateInvitation: dateInvitation.map(item => item.lecture),
   saisons: saisons.map(item => item.lecture),

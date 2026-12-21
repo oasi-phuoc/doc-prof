@@ -78,6 +78,8 @@ En A1.1, les 25 lectures de chacun des trois sous-thèmes (identité, nationalit
 
 En A1.2, les 25 lectures de « La famille » suivent la même règle. Montrez les liens entre les personnes par une action commune. Par exemple, pour le dessin de famille, montrez un enfant qui ajoute le chat sous le regard de l’autre.
 
+Pour « La situation familiale » et « La famille élargie », les 50 scènes accompagnent uniquement les lectures et leurs corrigés. Les productions écrites du même numéro racontent une autre histoire. Vérifiez en grand le raccord du poignet avec l’avant-bras, la position du pouce et le contact des doigts avec les objets. Pour Nina, une main ouverte vers le cadeau indique ce qu’elle regarde avec sa cousine.
+
 Avant publication, comparez le dessin aux deux textes et à leurs corrigés. Vérifiez les quantités, les couleurs, les positions, les accessoires, les regards et les mains. Par exemple, la jongleuse doit avoir cinq balles rouges. Si un détail change selon la version, illustrez un moment commun aux deux récits. Pour Nino, montrez la petite voiture et laissez le lecteur retrouver son âge dans le texte.
 
 À partir de la leçon A1.5, chaque nouvelle situation illustrée a aussi sa propre illustration WebP. Elle accompagne le texte facile, le texte avancé et les deux corrigés. Les correspondances et les descriptions accessibles figurent dans [readingScene.ts](../../src/fle/lectures/a1/readingScene.ts).
