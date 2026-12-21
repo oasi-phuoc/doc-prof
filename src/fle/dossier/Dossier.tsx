@@ -11,7 +11,7 @@ import { InvitationTask } from './InvitationTask'
 import { isInvitationUnit } from './invitations'
 import { HomeTask } from './HomeTask'
 import { CarteSuisse } from '../vocabulaire/CarteSuisse'
-import { chapter, parts, vocabulary, wordsPerPage, type Face } from './parcours'
+import { definitionsPerPage, chapter, parts, vocabulary, wordsPerPage, type Face } from './parcours'
 import { WordCards, SelectedPractice } from './WordCards'
 import { ordered } from './worksheet'
 import { rolePlay, RoleCards } from './RoleCards'
@@ -28,11 +28,11 @@ function Lines({ count = 1 }: { count?: number }) {
 }
 function Questions({ rows, correction }: { rows: string[][], correction: boolean }) {
   return <div className="fd-questions">{rows.map(([q, answer], i) => <section key={i}>
-    <h3>{i+1}. {q}</h3>
+    <h3><b className="fle-num">{i+1}.</b> {q}</h3>
     {correction ? <p className="fd-key">{answer}</p> : <Lines/>}
   </section>)}</div>
 }
-export function Dossier({ lesson, face, correction }: { lesson: Course, face: Face, correction: boolean }) {
+export function Dossier({ lesson, face, correction, exerciseNo }: { exerciseNo?:number, lesson: Course, face: Face, correction: boolean }) {
   const { unit, options, part, index, count } = face
   const first = chapter(unit)
   if (face.cardSide) {
@@ -42,8 +42,9 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
   const { draw } = options
   const bank = options.grammarRevision && situationBanks.get(unit)
   const words = options.words?.length ? options.words : vocabulary(lesson, unit)
-  if (face.session && options.training && first) return <TrainingPage level={lesson.level} face={face} correction={correction} chapter={first} words={words}/>
-  const list = words.slice(index * wordsPerPage, (index + 1) * wordsPerPage)
+  if (face.session && options.training && first) return <TrainingPage exerciseNo={exerciseNo} face={face} correction={correction} chapter={first} words={words}/>
+  const size = options.view==='explanation' && !options.step ? definitionsPerPage : wordsPerPage
+  const list = words.slice(index * size, (index + 1) * size)
   const recap = words.map(w => libelleMot(w.word)).join('　·　')
   const name = first?.title ?? lesson.title
   const goal = first?.goal ?? lesson.goal
@@ -87,13 +88,10 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
         </section>
       </>
       case 'lexique': return options.view === 'explanation' ? <>
-        <h2>Les mots en situation</h2>
         <div className="fd-definitions">{list.map(describe).map(card=><section key={card.word}>
-          {card.image && <img alt="" src={card.image}/>}
-          <div><h3>{libelleMot(card.word)}</h3>
-            <p>{card.gloss ?? card.note ?? card.clue}</p>
-            {card.phrase && <p>{card.phrase.replace('~',card.bare)}</p>}
-          </div>
+          {card.image ? <img src={card.image} alt=""/> : <span/>}
+          <h3>{libelleMot(card.word)}</h3>
+          <p>{(card.gloss ?? card.note ?? card.clue ?? '').split(/(?<=[.!?]) +/)[0].replace(/([^.!?])$/,'$1.')}</p>
         </section>)}</div>
       </> : face.map || !list.length ? <>
         <h2>La Suisse et ses cinq voisins</h2><CarteSuisse className="fd-map"/>
@@ -101,7 +99,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
           ['l’Italie','Je viens d’Italie.'],['l’Autriche','Je viens d’Autriche.'],['le Liechtenstein','Je viens du Liechtenstein.']].map(([country,ex]) =>
           <p key={country}><b>{country}</b><span>{ex}</span></p>)}</div>
         <p className="fd-note">On peut venir du même pays et parler des langues différentes.</p>
-      </> : <><h2>J’apprends les mots</h2><WordCards list={list} words={words} draw={draw}/></>
+      </> : <WordCards list={list} words={words} draw={draw}/>
       case 'vocabulaire':
         if (face.practice && (face.adapted || (draw && lesson.level !== 'A2'))) return <SelectedPractice words={words}
           quiz={face.practice === 'task'} draw={draw} correction={correction}/>
@@ -135,7 +133,7 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
         <p className="fd-note">{first?.example ?? sheet.bilan.replace(/[[\]]/g,'')}</p>
       </>
       case 'grammaire': return bank ? <>
-        <h2>{grammar}</h2>
+        <p className="ft-goal">{grammar}</p>
         <DossierScene lesson={lesson.id} unit={unit} kind="grammaire">
           <p><b>Choisis</b> la bonne forme. <b>Écris</b> la phrase.<br/>{bank.rule}</p>
         </DossierScene>
@@ -200,9 +198,10 @@ export function Dossier({ lesson, face, correction }: { lesson: Course, face: Fa
     }
   }
   return <article className="fle-activity fle-dossier" lang="fr" data-unit={unit} data-step={part}>
-    <header><b>{lesson.level}.{lesson.n}　·　{name}</b>
-      <span>{key ? 'Corrigé　·　' : ''}{part === 'guide' ? 'Guide pédagogique' : parts[part]}{count > 1 && '　'+(index+1)+'/'+count}</span></header>
+    {!['lexique','vocabulaire','grammaire'].includes(part) && <header><b>{lesson.level}.{lesson.n}　·　{name}</b>
+      <span>{key ? 'Corrigé　·　' : ''}{part === 'guide' ? 'Guide pédagogique' : parts[part]}{count > 1 && '　'+(index+1)+'/'+count}</span></header>}
     {(part === 'CE' || part === 'PE') && <b className="fd-level">{writingLevel}</b>}
+    {exerciseNo && <b className="fle-exercise-no">Exercice {exerciseNo}</b>}
     {body()}
   </article>
 }

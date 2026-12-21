@@ -92,7 +92,8 @@ function editGroup(pages: PageConfig[], index: number, next: Options) {
   const source = pages[index]
   const before = source.fleDossier!
   const activity = fleActivity(source.exerciseType)!
-  if (!before.step || before.group == null || !activity || activity.lesson === 'B1') return { pages, index }
+  if (!before.step) return {pages:pages.map((page,i)=>i===index ? {...page,fleDossier:next} : page),index}
+  if (before.group == null || !activity || activity.lesson === 'B1') return { pages, index }
   const lesson = activity.lesson
   const unit = unitFor(activity)
   const resized = next.words !== before.words
@@ -179,7 +180,7 @@ export function canDraw(options: Options) {
 // Revenir sur une page ou afficher le corrigé ne doit pas modifier les réponses.
 export function redrawDossier(options: Options, seed: number, trackCount: number, target?: string, unit = '') {
   if (!canDraw(options)) return options
-  const single = !options.step && target?.startsWith('fle:') ? target.slice(4) : undefined
+  const single = !options.training?.sequence && !options.step && target?.startsWith('fle:') ? target.slice(4) : undefined
   const previous = (single && options.draws?.[single]) || options.draw || 0
   const draw = Math.abs(seed) % 2147483646 + 1
   const track = options.track ?? 0

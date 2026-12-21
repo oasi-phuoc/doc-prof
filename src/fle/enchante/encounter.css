@@ -33,9 +33,6 @@
 .fle-encounter.fle-write { gap: 7mm; }
 .fle-encounter.fle-images img { height: 36mm; }
 .fle-encounter.fle-dialogue .fle-options { gap: 1.2mm; }
-.worksheet-sheet.is-fle-page:has(> .fle-refresh) { position: relative; }
-.is-fle-page > .fle-refresh { position: absolute; top: 3mm; right: 4mm; width: 32px; height: 32px; z-index: 1; }
-.is-fle-page > .fle-refresh svg { width: 16px; height: 16px; }
 .fle-activity.fle-encounter:is(.fle-PO,.fle-PE) { font-size: 12.5pt; gap: 3mm; }
 .fle-encounter .fle-document p + p { margin-top: 2mm; }
 

@@ -87,7 +87,7 @@ export function generateFle(page: PageConfig, seed: number): {
     const items = dossierSteps(activity.lesson, unit, options).map<MathItem>(step => ({
       layout: 'theory', noPoints: true, answer: '', prompt: title,
       flePage: { typeId: activity.id, variant: seed, dossier: {
-        ...step, unit, options: options.grammarRevision
+        ...step, unit, options: options.training?.sequence ? { ...options, draw: options.draw ?? options.group ?? seed } : options.grammarRevision
           ? { ...options, draw: options.draws?.[stepId(step)] ?? options.draw ?? options.group ?? seed }
           : options.draws ? { ...options, draw: options.draws[stepId(step)] ?? options.draw } : options,
       } },

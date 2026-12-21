@@ -9,7 +9,7 @@ const professions = new Map([
 
 // Matières, activités, météo et expressions qui gardent leur article usuel.
 const fixed = new Set([
-  'la neige', 'la pluie', 'le vent', 'le brouillard', 'la natation', 'la musique',
+  'le domicile', 'la neige', 'la pluie', 'le vent', 'le brouillard', 'la natation', 'la musique',
   'l’eau gazeuse', 'la grenadine', 'le chocolat', 'le fromage de chèvre', 'la lessive', 'le dentifrice',
   'le lait', 'le riz', 'la soupe', 'la confiture', 'le pain', 'le coton',
   'le cuir', 'la laine', 'la soie', 'le velours', 'le caoutchouc', 'le jambon',

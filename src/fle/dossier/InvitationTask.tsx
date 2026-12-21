@@ -31,7 +31,7 @@ export function InvitationTask({unit, correction}: {unit: InvitationUnit, correc
       <p>Écris l’heure et les minutes sous chaque cadran.</p>
       <div className="fd-clocks">{times.map(([hour,minute],index) =>
         <figure key={hour}><img src={`/lib/images/grammaire/fle/supports/horloge-${hour}h${minute}.webp`} alt={'Horloge ' + (index + 1)}/>
-          <figcaption>{index + 1}. {correction ? <b className="fd-key">{hour} h {minute}</b> : '_____ h _____'}</figcaption>
+          <figcaption><b className="fle-num">{index + 1}.</b> {correction ? <b className="fd-key">{hour} h {minute}</b> : <> <span className="fle-blank"/> h <span className="fle-blank"/></>}</figcaption>
         </figure>)}</div>
       <Answers correction={correction} rows={[
         ['Quelle horloge indique un quart d’heure avant 10 h ?', 'L’horloge 4. Il est 9 h 45.'],

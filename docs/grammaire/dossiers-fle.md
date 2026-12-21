@@ -8,6 +8,29 @@
 4. Ajustez les trois colonnes. Dans **Vocabulaire**, choisissez les activités et les aides. En A1 et A2, **Théorie et expressions** est cochée avant les exercices de grammaire. Après **Tout décocher**, le premier exercice de grammaire sélectionné rétablit la règle du sous-thème. Vous pouvez décocher cette page pour une révision. Dans **Communication**, chaque nouvelle fiche propose une compréhension orale, une compréhension écrite, une production orale et une production écrite. Modifiez les quantités ou saisissez zéro pour retirer une compétence. Le **niveau de l’écrit** règle à la fois la lecture et la production écrite.
 5. Cochez le **guide pédagogique** si vous voulez le joindre au début du corrigé enseignant. Il reste hors de la pagination élève. Cliquez sur **Générer la fiche** pour valider. **Annuler** conserve la fiche précédente.
 
+### Ajuster les activités de vocabulaire et de grammaire
+
+Le numéro encadré identifie un groupe dans le sous-thème. Si l’on choisit uniquement deux activités « Je découvre » et une activité « Je construis », les deux premières affichent le groupe **1**, puis la troisième affiche le groupe **2**. Les consignes portent les numéros **Exercice 1**, **Exercice 2** et **Exercice 3**. La numérotation continue en grammaire. Une feuille de suite garde les deux numéros et s’affiche dans le même onglet. Les fiches de mots et de définitions ne consomment aucun numéro d’exercice.
+
+Dans la fenêtre de génération ou dans les réglages de la page, ajustez le nombre de questions avec **−** et **+**. Chaque tirage respecte le nombre de mots compatibles. Les deux parties d’un exercice combiné utilisent des mots différents. Le corrigé reprend le tirage de la fiche élève.
+
+| Activité | Quantité initiale | Présentation |
+| --- | ---: | --- |
+| J’apprends les mots | 15 | Images et mots seuls |
+| Les mots en situation | 15 | Image, mot et définition, huit lignes au maximum par feuille |
+| Copie et lecture | 15 chacune | Ligne de copie, puis syllabes en cartes |
+| Reconstruction | 15 | Cartes-puzzle ou barres obliques |
+| Reconnaissance | 10, 12, 10 | Association, écoute du professeur et définition |
+| Partie manquante | 10 | Compléter le mot |
+| Voyelles et consonnes | 6 + 6 | Une case par lettre |
+| Articles | 6 + 6 | Passage de l’article défini à l’indéfini puis sens inverse |
+| Genre, pluriel et accords | 15 au plus par activité | Selon les formes disponibles |
+| Dictée | 15 | Une colonne |
+| Phrases à compléter | 10 | Avec ou sans image |
+| Mots dans l’ordre | 5 | Couleurs de Gattegno, mots sans couleur ou dictée |
+| Phrases personnelles | 6 | Une ligne par proposition |
+| Texte à compléter | 8 | Cartes alignées et réponses directement dans le texte |
+
 ### Choisir les questions d’une lecture ou d’une écoute
 
 Dans **Communication**, ouvrez **Compréhension écrite** ou **Compréhension orale**. Choisissez la situation ou la piste. Sur une fiche déjà générée, ouvrez les paramètres de la page à modifier.

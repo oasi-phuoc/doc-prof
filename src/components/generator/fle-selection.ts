@@ -1,6 +1,5 @@
 import { fleActivity } from '@/fle/catalog'
 import { fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
-import { pairedTasks } from '@/fle/entrainement/progression'
 import { readingBank, readingFormats, type formats } from '@/fle/lectures/bank'
 import { scenarioCount } from '@/fle/scenarios/count'
 import { fleResources } from '@/fle/generate'
@@ -32,7 +31,7 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
       (before?.scenario ?? before?.track ?? 0) % scenarioCount(unit ? unitFor(unit) || unit.topic : item.type.topic, initial.part)}),
     ...(initial.training && {training:{...initial.training,
       ...(before?.training?.ids?.includes(initial.training.ids![0]) &&
-        {help:before.training.help,textIndex:before.training.textIndex}),
+        {help:before.training.help,textIndex:before.training.textIndex,quantity:before.training.quantity,reconstruction:before.training.reconstruction,proposals:before.training.proposals}),
     }}),
   }
   const native = fleActivity(item.id)
@@ -103,8 +102,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
   const lexiconGroup = domain==='fle-a1' || domain==='fle-a2' ? randomSeed() : undefined
   // Toutes les présentations de la même banque se partagent un tirage sans remise.
   const grammarDraw = randomSeed()
-  const task = (i:number)=>byId.get(selected[i]?.id)?.options?.training
-  return selected.flatMap(({id,key,track,advanced,scenario,aid,format},index)=>{
+  return selected.flatMap(({id,key,track,advanced,scenario,aid,format,quantity,reconstruction,proposals})=>{
     const item = byId.get(id)
     if (!item) return []
     const patch = selectFleOption(domain,{...block,topic:menu.topic},item)
@@ -116,11 +114,9 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     if (patch.fleDossier?.grammarRevision) patch.fleDossier.draw = grammarDraw
     if (training?.sequence) {
       if (aid != null) training.help = aid ? 'guide' : 'autonome'
-      const current = training.ids![0]
-      const previous = task(index-1)?.ids?.[0]
-      if (previous && pairedTasks.get(previous) === current) return []
-      const next = task(index+1)?.ids?.[0]
-      if (next && pairedTasks.get(current) === next) training.ids = [current,next]
+      if (quantity != null) training.quantity = quantity
+      if (proposals) training.proposals = proposals
+      if (reconstruction) training.reconstruction = reconstruction
       patch.fleDossier!.draw = randomSeed() % 2147483646 + 1
     }
     if (patch.fleDossier && scenario != null) {
@@ -150,13 +146,16 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     if (!patch.fleDossier || !activity || activity.lesson === 'B1') return [config]
     const options:Options = {...patch.fleDossier, group:randomSeed(),
       track:track ?? patch.fleDossier.track, advanced:advanced ?? patch.fleDossier.advanced}
+    // Un onglet par activité, avec toutes ses feuilles et un tirage commun.
+    if (training?.sequence || options.view==='explanation' || options.view==='lexique')
+      return [{...config,fleDossier:options}]
     return dossierSteps(activity.lesson,unitFor(activity),options).filter(step=>!step.cardSide).map(step=>({
       ...config, fleDossier:{...options,step},
     }))
   })
 }
 
-export type FlePick = {id:string, format?:typeof formats[number], aid?:boolean, key?:string, track?:number, advanced?:boolean, scenario?:number}
+export type FlePick = {id:string, quantity?:number, proposals?:'colors'|'plain'|'none', reconstruction?:'puzzle'|'slashes', format?:typeof formats[number], aid?:boolean, key?:string, track?:number, advanced?:boolean, scenario?:number}
 
 // Une seule quantité par compétence, même si plusieurs banques alimentent la leçon.
 // Commencer par le support affiché et ne jamais réutiliser une piste dans la fiche.

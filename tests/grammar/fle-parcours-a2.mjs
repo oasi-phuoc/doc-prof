@@ -28,21 +28,23 @@ try {
   assert.deepEqual(await dialog.locator('.fle-pick-counts input').evaluateAll(inputs=>inputs.map(i=>Number(i.value))),[1,1,1,1])
   assert.equal(await dialog.locator('section[aria-label="Grammaire"] input:checked').count(),19)
   assert.ok(await dialog.getByRole('checkbox',{name:'Théorie et expressions'}).isChecked())
-  assert.ok(await dialog.getByRole('checkbox',{name:/Recopie chaque mot sous son image/}).isChecked())
+  assert.ok(await dialog.getByRole('checkbox',{name:/Recopie chaque mot à côté de son image/}).isChecked())
   await click('Tout décocher')
   await click('Parcours de grammaire')
   assert.equal(await dialog.locator('section[aria-label="Grammaire"] input:checked').count(),19)
   await click('Décocher la grammaire')
-  for (const name of [/Recopie chaque mot sous son image/,/Retrouve chaque mot à partir de sa définition/,
+  for (const name of [/Recopie chaque mot à côté de son image/,/Retrouve chaque mot à partir de sa définition/,
     /Réécris la phrase en faisant le changement indiqué/,/À toi de transformer cette deuxième phrase/]) {
     await dialog.getByRole('checkbox',{name}).check()
   }
   await dialog.getByRole('combobox',{name:'Aide pour les définitions'}).selectOption('yes')
   await click('Générer la fiche')
   await sheet.locator('[data-format="5"]').waitFor()
-  assert.equal(await sheet.locator('figure').count(),12)
+  const copies = page.locator('.worksheet-sheet:visible .va-copy')
+  assert.equal(await copies.count(),2)
+  assert.equal(await copies.locator('> div').count(),12)
   assert.equal(await sheet.locator('audio,.fle-listen,.fle-codes').count(),0)
-  assert.match(await sheet.innerText(),/A2 · Vocabulaire/)
+  assert.equal(await sheet.locator('.fle-heading h3').innerText(),'Je découvre')
   await click('Page 2')
   await sheet.locator('[data-format="11"] small').first().waitFor()
   await click('Page 3')
@@ -56,7 +58,9 @@ try {
   assert.ok((await sheet.locator('.ft-key').first().innerText()).length)
   await click('Page 5')
   await sheet.locator('[data-format="12"]').waitFor()
-  assert.match(await sheet.innerText(),/Ces deux grands frigos gris coûtent cher/)
+  assert.equal(await sheet.locator('.fle-exercise-no').innerText(),'Exercice 4')
+  assert.ok((await sheet.locator('.ft-key').first().innerText()).length)
+  assert.equal(await sheet.locator('.fle-index').innerText(),'3')
   assert.deepEqual(errors,[])
   console.log('A2 · sélection de 12 mots, aide, 17 exercices de grammaire et corrigés G11 et G12 vérifiés.')
 } finally {

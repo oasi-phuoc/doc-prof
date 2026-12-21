@@ -1,3 +1,4 @@
+import { trainingTitle } from '../entrainement/titles'
 import type { Training, Session } from '../entrainement/catalogue'
 import { wordsPerPage } from '../entrainement/progression'
 import { trainingPlan, objectives } from '../entrainement/plan'
@@ -36,8 +37,11 @@ export type Options = {
 export type Step = { cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
 export type Face = Step & { unit: string, options: Options }
 
-export function stepTitle(step: Step) {
-  const title = step.map ? 'La Suisse et ses voisins'
+export function stepTitle(step: Step & {options?:Options}) {
+  const title = step.session ? trainingTitle(step.session,step.options?.training)
+    : step.options?.view==='explanation' ? 'Les mots en situation'
+    : step.part==='grammaire' ? 'Choisir et réécrire la phrase'
+    : step.map ? 'La Suisse et ses voisins'
     : step.practice === 'words' ? step.adapted ? 'Je complète les mots' : 'Les mots en situation'
     : step.practice === 'task' ? step.adapted ? 'Je reconnais les mots' : 'Application'
     : step.part === 'vocabulaire' ? 'Je retrouve les mots'
@@ -178,18 +182,19 @@ function coreWords(lesson: Course, unit: string): Word[] {
 // pour conserver leurs images, leurs enregistrements et leurs indices.
 const profile = '/lib/images/grammaire/fle/identite/'
 const identityWords:Word[] = [
-  {word:'la carte d’identité',image:profile+'carte-sara.webp',note:'Voici ma carte.'},
-  {word:'le prénom',image:profile+'prenom-sara.webp',note:'Je m’appelle Sara.'},
-  {word:'le nom de famille',image:profile+'nom-sara.webp',note:'Mon nom est Ali.'},
+  {word:'la carte d’identité',image:profile+'id-sarah.webp',note:'Voici ma carte.'},
+  {word:'le prénom',image:profile+'prenom-sarah.webp',note:'Je m’appelle Sarah.'},
+  {word:'le nom de famille',image:profile+'nom-sarah.webp',note:'Mon nom est Ali.'},
   {word:'le pays d’origine',image:'/lib/images/vocabulaire/pays/italie.webp',note:'Je viens d’Italie.'},
   {word:'la nationalité',image:profile+'nationalite-sara.webp',note:'Je suis italienne.'},
   {word:'l’âge',image:profile+'portrait-sara.webp',note:'J’ai 24 ans.',clue:'24 ans',audio:'/lib/audio/vocabulaire/presenter/age.mp3'},
-  {word:'la ville de résidence',image:profile+'ville-residence.webp',note:'J’habite à Sion.'},
+  {word:'le domicile',image:profile+'ville-residence.webp',note:'J’habite à Sion.'},
   {word:'la langue parlée',image:'/lib/images/interactive/discussion.webp',note:'Je parle italien.',clue:'Je parle italien.'},
   {word:'la profession',image:profile+'sara.webp',note:'Je suis couturière.'},
   {word:'le courriel',image:'/lib/images/grammaire/fle/lexique/courriel.webp',note:'Mon e-mail est sara@example.org.',clue:'sara@example.org',audio:'/lib/audio/vocabulaire/technologie/courriel.mp3'},
   {word:'le numéro de téléphone',image:'/lib/images/grammaire/fle/lexique/telephone-portable.webp',note:'Mon numéro est le 077 000 00 00.',clue:'077 000 00 00'},
-  {word:'un permis de séjour',image:'/lib/images/grammaire/fle/parcours/a2-mot-permis-de-sejour.webp',note:'Je peux vivre en Suisse.'},
+  {word:'un permis de séjour',image:profile+'sejour-sarah.webp',note:'Je peux vivre en Suisse.'},
+  {word:'un badge',image:profile+'badge-sarah.webp'},
 ]
 
 function originalBank(lesson: Course, unit: string): Word[] {
@@ -232,6 +237,7 @@ function originalBank(lesson: Course, unit: string): Word[] {
 }
 
 export { wordsPerPage }
+export const definitionsPerPage = 8
 const reviewLists = new Map(Object.entries(revisions))
 let referenceCards: Map<string,Word> | undefined
 
@@ -283,7 +289,7 @@ export function plan(lesson: Course, unit: string, options: Options): Step[] {
   const defaults = vocabulary(lesson, unit)
   const words = options.words?.length ? options.words : defaults
   if (options.training && objectives.has(unit)) return trainingPlan(words, options.training)
-  const pages = Math.ceil(words.length / wordsPerPage)
+  const pages = Math.ceil(words.length / (options.view==='explanation' ? definitionsPerPage : wordsPerPage))
   const complete = coreWords(lesson,unit).every(item => words.some(w => w.word === item.word))
   const practice = !!chapter(unit)
   // Les anciens documents en situation sont aussi proposés séparément.

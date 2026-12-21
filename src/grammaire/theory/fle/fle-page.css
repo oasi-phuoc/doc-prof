@@ -51,3 +51,30 @@ html.has-page-border .worksheet-sheet[data-worksheet-domain^="fle-"]::before {
 .a5-half .fle-sheet-content > .fle-activity { zoom:.704; }
 .worksheet-sheet.is-fle-card { padding:0 !important; }
 .worksheet-sheet.is-fle-card::before { display:none; }
+
+.is-fle-page { --fle-ink:var(--theme-color,var(--purple,#63378b)); }
+.is-fle-page .fle-heading { margin:0 0 3mm; flex:none; }
+.is-fle-page .fle-heading .exercise-heading-title-row {
+  width:100%; align-items:center; border-color:var(--fle-ink); padding-bottom:2mm; flex-wrap:nowrap;
+}
+.is-fle-page .fle-heading h3 { color:var(--fle-ink); }
+.is-fle-page .fle-heading .exercise-heading-title-row > span:last-child { margin-left:auto; white-space:nowrap; }
+.is-fle-page .fle-index {
+  display:inline-grid; place-items:center; flex:none; border:2px solid; border-radius:1.5mm;
+  color:var(--fle-ink); font-size:16pt; font-weight:800; min-width:9mm; height:9mm; padding:0 1mm;
+}
+.is-fle-page .fle-toolbar { position:relative; height:0; }
+.is-fle-page .fle-toolbar .exercise-heading-title-row { position:absolute; right:0; top:0; z-index:1; }
+.is-fle-page .fle-toolbar:has(button) ~ .fle-sheet-content header { padding-right:19mm; }
+.is-fle-page :is(.fle-refresh,.fle-edit) { flex:none; width:27px; height:27px; font-size:16px; color:var(--fle-ink); }
+.is-fle-page .fle-refresh svg { width:15px; height:15px; }
+.fle-activity :is(.fle-num,.fle-exercise-no) { color:var(--fle-ink); font-weight:800; }
+.fle-activity .fle-exercise-no { display:inline-block; margin-right:3mm; white-space:nowrap; }
+.fle-activity figcaption .fle-blank { min-width:3em; }
+.fle-activity .fle-blank { display:inline-block; min-width:6em; vertical-align:baseline; border-bottom:1.4px solid var(--fle-ink); }
+.is-fle-page .fle-activity :is(.fle-line,.fd-write,.fq-write,.ft-line,.ft-grid .ft-key,.fle-label-line span,.reg-cloze strong,.health-gap span,.phrase-write-line) {
+  border-bottom-color:var(--fle-ink);
+}
+@media print {
+  .is-fle-page .fle-toolbar:has(button) ~ .fle-sheet-content header { padding-right:0; }
+}

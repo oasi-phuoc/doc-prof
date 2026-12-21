@@ -82,9 +82,9 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision}: 
           {good ? sentence : complete(item?.gap ?? q,b + space)}{q.match(cuePattern)?.[0]}</Line>
         case 6: return <Line key={i} long answer={key(sentence)}>{mix(sentence.split(' '),i+draw).join(' / ')}</Line>
         case 8: return <Line key={i} long answer={key(sentence)}>{q.split('…')[0]}<b>{b}</b>{space}{q.split('…')[1]}</Line>
-        case 9: return <Line key={i} long answer={key(sentence)}>{i+1}.</Line>
+        case 9: return <Line key={i} long answer={key(sentence)}/>
         case 15: return <Line key={i} long answer={key(sentence)}>{sentence}</Line>
-        default: return <Line key={i} answer={key(a)}>{q.replace('…','________')}</Line>
+        default: return <Line key={i} answer={key(a)}><span>{q.split('…')[0]}<span className="fle-blank"/>{q.split('…')[1]}</span></Line>
       }
     })}
   </>

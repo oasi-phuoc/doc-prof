@@ -6,7 +6,7 @@ import { lessonActivities } from './curriculum'
 import { lessonSupplements, type Supplement } from './grammar'
 import { chapter, dossierActivity, parts, plan, unitFor, unitTitles, vocabulary, type Options } from './dossier/parcours'
 import { individualVocabulary } from './dossier/worksheet'
-import { progression } from './entrainement/progression'
+import { progression, pairedWith } from './entrainement/progression'
 import { catalogue, type Subject } from './entrainement/catalogue'
 import { objectives, trainingPlan } from './entrainement/plan'
 import { grammarVersion } from './grammaire/banks'
@@ -97,7 +97,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   const views = new Set(items.map(i=>i.options?.view))
   if (!views.has('lexique')) add('lexique','J’apprends les mots','Vocabulaire',pages,{part:'lexique',view:'lexique'})
   else items.find(i=>i.options?.view === 'lexique')!.label = 'J’apprends les mots'
-  add('explanation','Fiche explicative des mots','Vocabulaire',pages,{part:'lexique',view:'explanation'})
+  add('explanation','Les mots en situation','Vocabulaire',pages,{part:'lexique',view:'explanation'})
   items[items.length-1].explanation = true
   if (!views.has('match')) add('match','Je retrouve les mots','Vocabulaire','Fiches',{part:'vocabulaire',view:'match'})
   if (!views.has('practice')) add('practice','Je complète les mots','Vocabulaire','Exercices',{part:'vocabulaire',view:'practice'})
@@ -112,15 +112,16 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   if (objectives.has(unit)) {
     for (const subject of ['vocabulaire','grammaire'] as Subject[]) {
       const grammar = subject === 'grammaire'
-      const core = new Set<number>()
+      const core = new Set<number>(grammar ? [] : [16,25,26])
       if (!grammar) {
         const training = {subject,sequence:lesson.level === 'A1' ? 'a1' : 'a2'} as const
         const available = new Set(trainingPlan(words,training).flatMap(s=>s.session!.tasks.map(t=>t.id)))
         for (const [stage,tasks] of progression) for (const [id,label] of tasks) {
           core.add(id)
-          if (!available.has(id)) continue
-          items.push({id:'vocabulaire-'+id,label,stage,category:'Vocabulaire',section:'Exercices',type:anchor,
-            options:{part:subject,training:{...training,ids:[id]}}})
+          if (!available.has(id) || id===22 || id===28) continue
+          const second = pairedWith(id)
+          items.push({id:'vocabulaire-'+id,label:id===21 ? 'Complète les voyelles puis les consonnes.' : id===27 ? 'Passe de l’article défini à l’indéfini et inversement.' : label,stage,category:'Vocabulaire',section:'Exercices',type:anchor,
+            options:{part:subject,training:{...training,ids:second ? [id,second] : [id]}}})
         }
         if (lesson.level === 'A1') continue
       }
@@ -149,7 +150,8 @@ function activeChoice(items:FleOption[], block:ExerciseBlock) {
   if (!d || (d.part === 'grammaire' && block.topic.startsWith('fle-b1-'))) return items.find(item=>item.id === block.exerciseType)
   if (d.part==='PO' && d.scenario==null) return items.find(item=>item.id==='roles')
   if (d.training) {
-    const id = d.step?.session?.tasks[0]?.id ?? d.training.ids?.[0]
+    const saved = d.step?.session?.tasks[0]?.id ?? d.training.ids?.[0]
+    const id = d.training.sequence && saved ? ({16:3,25:48,26:27,22:21,28:27} as Record<number,number>)[saved] ?? saved : saved
     return items.find(item=>item.id === d.training!.subject+'-'+id)
   }
   const view = d.view ?? (d.step?.map ? 'map' : d.part === 'lexique' ? 'lexique'

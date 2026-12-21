@@ -22,7 +22,7 @@ export function Practice({ bank, draw, correction, story = false }: {
     <div className="fd-questions">{questions.map((item, i) => {
       const choices = ordered([item.answer, item.wrong, item.other], draw+i+1)
       return <section key={item.id} data-case={item.id}>
-        <h3>{i+1}. {story && <>{item.cue}<br/></>}{item.prompt}</h3>
+        <h3><b className="fle-num">{i+1}.</b> {story && <>{item.cue}<br/></>}{item.prompt}</h3>
         <p>{choices.join('　/　')}</p>
         <Answer correction={correction} item={item}/>
       </section>

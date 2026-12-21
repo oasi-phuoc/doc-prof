@@ -2,7 +2,8 @@ import { libelleMot } from '@/fle/vocabulaire/articles'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { writingBank } from '@/fle/ecriture/bank'
 import { readingBank, formats, formatNames, readingFormats } from '@/fle/lectures/bank'
-import { WordEditor } from '@/fle/dossier/Reglages'
+import type { Training } from '@/fle/entrainement/catalogue'
+import { VocabularySettings, WordEditor } from '@/fle/dossier/Reglages'
 import { categories, fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
 import { parts, vocabulary as defaultWords, type Word } from '@/fle/dossier/parcours'
 import type { ExerciseBlock } from '@/math/types'
@@ -53,6 +54,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
     setWords(updated)
   }
   const [checked,setChecked] = useState(initial)
+  const [settings,setSettings] = useState<Record<string,Partial<Training>>>({})
   const [aids,setAids] = useState<Record<string,boolean>>({
     'vocabulaire-11': current.id==='vocabulaire-11' && block.fleDossier?.training?.help==='guide',
     'vocabulaire-36': current.id!=='vocabulaire-36' || block.fleDossier?.training?.help!=='autonome',
@@ -99,7 +101,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
       }
     }
     for (const [,group] of groups) for (const item of group) if (item.id!=='roles' && checked.has(item.id)) {
-      picks.push({id:item.id,aid:item.options?.training?.sequence ? aids[item.id] : undefined})
+      picks.push({id:item.id,...settings[item.id],aid:item.options?.training?.sequence ? aids[item.id] : undefined})
     }
   }
   function toggle(group:FleOption[],value:boolean) {
@@ -193,6 +195,10 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
                   <input type="checkbox" checked={checked.has(item.id)} onChange={e=>toggle([item],e.target.checked)}/>
                   {item.label}
                 </label>
+                {checked.has(item.id) && item.options?.training?.sequence &&
+                  <VocabularySettings words={words} label={item.label}
+                    training={{...item.options.training,...(current.id===item.id && block.fleDossier?.training),...settings[item.id]}}
+                    update={patch=>setSettings({...settings,[item.id]:{...settings[item.id],...patch}})}/>}
                 {item.id==='roles' && <small>Ce jeu remplace la première production orale. Chaque production orale inclut ses cartes recto verso.</small>}
                 {checked.has(item.id) && item.options?.training?.sequence && item.id in aids &&
                   <select className="fle-pick-aid" aria-label={item.id==='vocabulaire-11'?'Aide pour les définitions':'Aide pour les phrases'}

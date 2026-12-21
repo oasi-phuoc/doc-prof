@@ -274,7 +274,7 @@ export function usePageConfig({
         }
       }
     }
-    if (!safeBlockIndex && change.fleDossier?.step && activeBlock.fleDossier?.group != null &&
+    if (!safeBlockIndex && change.fleDossier && activeBlock.fleDossier?.group != null &&
         activeBlock.fleDossier.group === change.fleDossier.group) {
       const updated = editDossier(pages, pageIndex, change.fleDossier)
       setPages(updated.pages)

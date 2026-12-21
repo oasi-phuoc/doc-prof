@@ -1,3 +1,4 @@
+import { numberFleActivities } from '@/fle/folio'
 import { ALL_PROPERTIES_THEORY, MIXED_PROPERTIES, shapeStudies } from './shape-properties'
 import { illustratedPart, oneIllustratedPage } from './illustrated-theory'
 import { solidViewVariants } from './solid-view-models'
@@ -2354,9 +2355,10 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
     }
     yield index + 1
   }
-  const result = pages[0]?.customMathAssessment && isTpmFamilyConsignesType(pages[0].exerciseType)
+  const withTotals = pages[0]?.customMathAssessment && isTpmFamilyConsignesType(pages[0].exerciseType)
     ? withCustomMathAssessmentTotals(out, defaultPoints)
     : withTcfInformationTotals(out, defaultPoints, pages[0]?.customFrenchAssessment ? pages : undefined)
+  const result = withTotals.some(s=>s.items[0]?.flePage?.dossier) ? numberFleActivities(withTotals) : withTotals
   if (!cache) return result
   // Assessment totals can replace their information page even when the score is unchanged.
   const sheets = result.map((sheet, index) =>

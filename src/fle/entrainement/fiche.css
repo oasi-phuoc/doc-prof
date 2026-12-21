@@ -3,7 +3,11 @@
 .fle-training :is(header,h3) { color:var(--accent); }
 .fle-training section { flex:1; overflow-wrap:anywhere; }
 .fle-training h3 { display:flex; gap:3mm; align-items:baseline; font-size:13pt; margin:0 0 3mm; }
-.fle-training h3 b { color:white; background:var(--accent); border-radius:1mm; padding:1mm 2mm; }
+.fle-training[data-step="grammaire"] section { counter-reset:question; }
+.fle-training[data-step="grammaire"] section:not(:is([data-format="11"],[data-format="12"],[data-format="14"],[data-format="17"])) .ft-line::before {
+  counter-increment:question; content:counter(question) "."; display:inline-block; font-weight:800;
+  color:var(--fle-ink); min-width:7mm;
+}
 .fle-training .ft-goal { border-left:1mm solid var(--accent); padding-left:3mm; }
 .fle-training .ft-model,.fle-training .ft-pair { background:#eff5f9; border-radius:1.5mm; padding:2mm 3mm; margin-bottom:2mm; }
 .fle-training .ft-pair { padding:4mm; margin:5mm 0; display:grid; gap:3mm; }

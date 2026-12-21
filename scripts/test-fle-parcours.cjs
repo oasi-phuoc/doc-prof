@@ -115,8 +115,7 @@ function verify(level, target) {
           for (const correction of [false,true]) {
             const face = {...step,unit,options:{...options,draw:7}}
             const markup = renderToStaticMarkup(React.createElement(Dossier,{lesson:l,face,correction}))
-            assert.ok(markup.includes('<header><b>'+level+' · '),unit)
-            assert.equal(markup.includes('Corrigé ·'),correction)
+            assert.doesNotMatch(markup,/<header>/)
             if (subject==='grammaire') {
               for (const {id} of step.session.tasks) {
                 if (id === 5 || id === 9) {

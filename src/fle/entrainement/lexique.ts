@@ -7,19 +7,36 @@ import entriesA2 from './mots-a2.json'
 
 // Découpages contrôlés pour la lecture et la reconstruction écrite.
 const syllables = new Map((
+  'al-ler ap-pa-reil ar-rêt as-su-rance at-tente au-dio bi-blio-thèque bil-lets chauf-feur chaus-sée es-sa-yage ' +
+  'mail-lot pa-res-seux pas-sage ra-dio-gra-phie re-pas-ser tra-vail-leur vais-selle vio-let pa-ys U-S-B ' +
   'bal-lon mé-de-cin ta-xi mi-xeur sa-xo-phone ' +
   'na-tio-na-li-té pro-fes-sion passe-port pa-rents ju-meaux poi-gnet mon-naie té-lé-com-mande tic-ket bil-let fer-ry com-mode cuil-lère cas-se-role as-siette ya-ourt pro-me-nade ' +
   'bil-lard puz-zle bat-te-rie ac-cor-dé-on piz-za ad-di-tion ta-blier hoc-key trot-ti-nette bouil-lotte cous-sin pan-neau ' +
-  'col-line brouil-lard ten-nis ran-don-née des-sin al-ler-gie li-mo-nade ci-tron-nade vi-o-let mar-ron ma-riés sand-wich crois-sant son-nette vil-lage as-cen-seur im-meuble ap-par-te-ment pa-vil-lon ter-rasse bouil-loire ' +
+  'col-line brouil-lard ten-nis ran-don-née des-sin al-ler-gie li-mo-nade ci-tron-nade vio-let mar-ron ma-riés sand-wich crois-sant son-nette vil-lage as-cen-seur im-meuble ap-par-te-ment pa-vil-lon ter-rasse bouil-loire ' +
   'ser-ru-rier ser-rure in-ter-rup-teur tu-yau pous-sette chif-fon les-sive pois-son clas-seur dic-tion-naire cour-riel ' +
   'col-lègues col-lier chaus-sures al-liances bon-net des-sert brioche bat-teur or-don-nance pom-made bles-sure pis-cine ' +
   'car-re-four trot-toir ar-ri-vée cor-res-pon-dance tun-nel vo-ya-geur gym-nase dé-part ' +
   'dos-sier at-tes-ta-tion porte-feuille an-ni-ver-saire ca-len-drier an-née pâ-tis-sier cais-sier coif-feur ré-cep-tion-niste ' +
   'I-ta-lie Es-pagne Por-tu-gal Al-le-magne Bel-gique Ma-roc Tu-ni-sie Al-gé-rie Ca-na-da Ja-pon Bré-sil Sé-né-gal ' +
-  'Tur-quie U-kraine Li-ban Mex-ique Af-gha-nis-tan Al-ba-nie Au-triche Bang-la-desh Ca-me-roun Co-lom-bie Cro-a-tie ' +
+  'Tur-quie U-kraine Li-ban Me-xique Af-gha-nis-tan Al-ba-nie Au-triche Bang-la-desh Ca-me-roun Co-lom-bie Cro-a-tie ' +
   'Da-ne-mark É-ry-thrée I-rak I-ran Ir-lande Ko-so-vo Ma-li Ni-ge-ria Nor-vège Pa-kis-tan Phi-lip-pines Po-logne ' +
   'Rou-ma-nie So-ma-lie Sou-dan Sy-rie Viet-nam É-thio-pie'
 ).split(' ').map(s => [s.replaceAll('-',''),s.split('-')]))
+
+// Conserver l’orthographe dans chaque tuile, y compris les élisions et les traits d’union.
+export function oralParts(text:string) {
+  return text.split(' ').flatMap(word=>word.split(/(?<=-)/).flatMap(piece=>{
+    const [,elision,stem,hyphen] = piece.match(/^((?:[^’']+[’'])?)(.*?)(-?)$/)!
+    const parts = syllables.get(stem) ?? syllables.get(stem.toLowerCase()) ?? syllabifyFr(stem)
+    if (!parts.length || parts.join('').toLowerCase()!==stem.toLowerCase()) return [piece]
+    let offset = 0
+    return parts.map((part,i)=>{
+      const start = offset
+      offset += part.length
+      return (i===0 ? elision : '') + stem.slice(start,offset) + (i===parts.length-1 ? hyphen : '')
+    })
+  }))
+}
 
 const meanings = new Map(Object.entries({ ...entries, ...entriesA2 }))
 const countries = accordEntries('nationalites')
@@ -57,7 +74,7 @@ const irregular = new Map([
   ['casque audio','casques audio'],['appareil photo','appareils photo'],['piste cyclable','pistes cyclables'],
   ['pension complète','pensions complètes'],['automate à billets','automates à billets'],['œil','yeux'],['genou','genoux'],['travail','travaux'],['grand-père','grands-pères'],['grand-mère','grands-mères'],
   ['salle de bains','salles de bains'],['salle à manger','salles à manger'],['boîte aux lettres','boîtes aux lettres'],
-  ['ville de résidence','villes de résidence'],['langue parlée','langues parlées'],['pays d’origine','pays d’origine'],
+  ['langue parlée','langues parlées'],['pays d’origine','pays d’origine'],
   ['nom de famille','noms de famille'],['numéro de téléphone','numéros de téléphone'],
   ['carte d’identité','cartes d’identité'],['carte d’étudiant','cartes d’étudiant'],['permis de séjour','permis de séjour'],
   ['feuille de papier','feuilles de papier'],['salle de classe','salles de classe'],['chauffeur de bus','chauffeurs de bus'],
@@ -100,7 +117,7 @@ export function describe(w: Word) {
   const singular = several && one ? (elide(one) ? 'l’' : female ? 'la ' : 'le ') + one : ''
   const gloss = country ? 'Pays d’une personne de nationalité ' + country.feminine : entry?.[0] ?? w.clue
   const phrase = country ? 'Je suis ' + country.masculine + '. Mon pays, c’est ' + prefix + '~.' : entry?.[1]
-  const pieces = bare.includes(' ') ? bare.split(' ') : /^[a-zà-ÿœ]+$/i.test(bare) ? syllables.get(bare) ?? (country ? [] : syllabifyFr(bare)) : []
+  const pieces = oralParts(bare)
   const parts = pieces.length > 1 && pieces.join('') === bare.replaceAll(' ','') ? pieces : []
   return { ...w, label, bare, prefix, gloss, phrase, parts, gender, definite, indefinite, partitive, pair,
     singular, plural: several ? 'les ' + several : '' }
