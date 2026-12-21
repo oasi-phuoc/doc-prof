@@ -13,7 +13,9 @@ Les 48 leçons A1 et A2 ont déjà un dossier de base. Une case cochée dans les
 Le [tableau des 48 leçons](lectures-fle.md) distingue les banques dédiées des situations qui suivent encore des modèles communs. Les lectures de base des dossiers restent disponibles.
 
 - [x] Recenser les 136 sous-thèmes du générateur. Au moment de la clôture de la grammaire, 19 ont une banque dédiée, soit 475 situations et 950 textes en deux versions.
-- [ ] **[A1](lectures-fle.md#a1)** · 77 sous-thèmes à reprendre sur 81. Commencer en A1.2 par *La situation familiale* et *La famille élargie*. Les trois sous-thèmes d’A1.1 et *La famille* en A1.2 ont déjà leur banque.
+- [x] **A1.2 · La situation familiale** · 25 situations, 50 textes et 175 questions corrigées. Les trois premières situations prolongent les écoutes sur Sonia et Nathalie et le dialogue de Lina au guichet. Le contrôle A4 couvre 300 pages avec les deux niveaux, les trois présentations disponibles (mixte, QCM texte et phrase), les fiches élèves et les corrigés.
+- [ ] **Images A1.2** · [Descriptions des scènes à illustrer](lectures-fle.md#illustrations-en-attente). La génération des images est reportée. Les descriptions sont visibles dans les paramètres et restent hors des fiches.
+- [ ] **[A1](lectures-fle.md#a1)** · 76 sous-thèmes à reprendre sur 81. Continuer en A1.2 par *La famille élargie*.
 - [ ] **[A2](lectures-fle.md#a2)** · 40 sous-thèmes à reprendre sur 55. Les quinze banques d’A2.1 à A2.4 sont en place. Commencer en A2.5 par *Le reportage au marché* et *L’exposition déplacée*.
 
 Pour chaque sous-thème, rédiger 25 situations du quotidien en Suisse avec deux textes par situation. Varier les intentions, les interlocuteurs et les supports. Prévoir cinq questions en langage facile à lire et à comprendre (FALC), puis deux questions supplémentaires sur les informations de la version avancée. Vérifier le corrigé, les QCM texte et image, les réponses en phrase, le tirage et l’impression. [Charte des illustrations](charte-images-fle.md)

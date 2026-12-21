@@ -2,7 +2,7 @@ const {test} = require('node:test')
 const assert = require('node:assert/strict')
 const {load,root} = require('./gattegno-loader.cjs')
 const get = id => load(root+'/src/'+id)
-const {a1Readings} = get('fle/lectures/a1/index')
+const {a1Readings,illustratedReadings} = get('fle/lectures/a1/index')
 const {a1Choices} = get('fle/lectures/a1/choices')
 const {writingBank} = get('fle/ecriture/bank')
 const readings = Object.entries(a1Readings)
@@ -71,7 +71,7 @@ test('CE A1 · déceler les reprises de scénario même si les noms et les nombr
 })
 
 test('CE A1 · chaque image reste associée à son choix, quel que soit l’ordre des réponses',()=>{
-  for(const [,bank] of readings) for(const row of bank) {
+  for(const bank of Object.values(illustratedReadings)) for(const row of bank) {
     for(const [prompt,,...values] of row.slice(3)) {
       const choices=values.map((text,i)=>({text,correct:i===0}))
       const images=a1Choices(prompt,choices)
@@ -110,7 +110,7 @@ test('CE A1 · les scènes du récit restent distinctes des cartes de mots et de
     ['Comment est le parapluie retrouvé ?', 'parapluie-jaune'],
   ])
   const {lecturesA1}=require('../docs/grammaire/illustrations-fle.json')
-  for(const [,bank] of readings) for(const row of bank) {
+  for(const bank of Object.values(illustratedReadings)) for(const row of bank) {
     for(const [prompt,,...values] of row.slice(3)) {
       const file=situations.get(prompt)
       if(!file) continue
@@ -125,4 +125,29 @@ test('CE A1 · les scènes du récit restent distinctes des cartes de mots et de
     }
   }
   assert.deepEqual([...situations.keys()],[])
+})
+
+test('CE A1 · les descriptions restent dans les réglages, même après un changement de niveau',()=>{
+  const {plannedIllustrations}=get('fle/lectures/a1/index')
+  const {ScenarioFields}=get('fle/scenarios/ScenarioFields')
+  const {ScenarioPage}=get('fle/scenarios/ScenarioPage')
+  const {createElement:h}=require('react')
+  const {renderToStaticMarkup:html}=require('react-dom/server')
+  for(const [unit] of readings) {
+    const plans=plannedIllustrations(unit)
+    if(!plans) continue
+    for(const [scenario,plan] of plans.entries()) for(const advanced of [false,true]) {
+      const options={part:'CE',scenario,advanced}
+      const form=html(h(ScenarioFields,{unit,level:'A1',options,update:()=>{}}))
+      assert.ok(form.includes(plan.description),plan.lecture[0])
+      const face={unit,part:'CE',options}
+      for(const correction of [false,true]) {
+        const sheet=html(h(ScenarioPage,{face,level:'A1',correction}))
+        assert.ok(!sheet.includes(plan.description))
+        assert.doesNotMatch(sheet,/<img |qcm_image/)
+        assert.ok(sheet.includes(plan.lecture[0]))
+        assert.equal((sheet.match(/class="fq-question"/g)??[]).length,5)
+      }
+    }
+  }
 })

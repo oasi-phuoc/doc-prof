@@ -1,7 +1,7 @@
 import { libelleMot } from '@/fle/vocabulaire/articles'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { writingBank } from '@/fle/ecriture/bank'
-import { readingBank, formats, formatNames } from '@/fle/lectures/bank'
+import { readingBank, formats, formatNames, readingFormats } from '@/fle/lectures/bank'
 import { WordEditor } from '@/fle/dossier/Reglages'
 import { categories, fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
 import { parts, vocabulary as defaultWords, type Word } from '@/fle/dossier/parcours'
@@ -59,6 +59,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
   })
   const hasReadings = !!readingBank(unit)
   const hasLevels = hasReadings || !!writingBank(unit || menu.topic)
+  const availableFormats = readingFormats(unit)
   const [format,setFormat] = useState<typeof formats[number]>()
   const [advanced,setAdvanced] = useState(!!block.fleDossier?.advanced)
   const [banks] = useState(()=>({
@@ -153,9 +154,9 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
               </select>
             </label>}
             {hasReadings && numbers.includes('CE') && <label>Réponses en lecture
-              <select value={format ?? 'mixte'} onChange={e=>setFormat(formats.find(f=>f===e.target.value))}>
+              <select value={format ?? 'mixte'} onChange={e=>setFormat(availableFormats.find(f=>f===e.target.value))}>
                 <option value="mixte">Mixte</option>
-                {formats.map(f=><option key={f} value={f}>{formatNames[f]}</option>)}
+                {availableFormats.map(f=><option key={f} value={f}>{formatNames[f]}</option>)}
               </select>
             </label>}
             {numbers.map(skill=>{

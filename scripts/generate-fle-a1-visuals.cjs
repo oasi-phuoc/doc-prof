@@ -5,11 +5,11 @@ const path = require('node:path')
 const {chromium} = require('playwright')
 const {root,load} = require('./gattegno-loader.cjs')
 const {a1Visuals} = load(root+'/src/fle/lectures/a1/choices')
-const {a1Readings} = load(root+'/src/fle/lectures/a1/index')
+const {illustratedReadings} = load(root+'/src/fle/lectures/a1/index')
 
 function supports() {
   const jobs = new Map()
-  for(const bank of Object.values(a1Readings)) for(const row of bank) {
+  for(const bank of Object.values(illustratedReadings)) for(const row of bank) {
     for(const [prompt,,...choices] of row.slice(3)) {
       const {kind,labels,images}=a1Visuals(prompt,choices)
       if(!kind) continue

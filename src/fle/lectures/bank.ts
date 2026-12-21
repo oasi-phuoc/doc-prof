@@ -1,5 +1,5 @@
 import type { A2Unit } from '../dossier/a2'
-import { a1Readings } from './a1/index'
+import { a1Readings, plannedIllustrations } from './a1/index'
 import { logement } from './logement'
 import { visite } from './visite'
 import { demenagement } from './demenagement'
@@ -44,6 +44,9 @@ export function readingBank(unit:string) {
 }
 
 export const formats = ['qcm_texte','qcm_image','lignes'] as const
+export function readingFormats(unit:string) {
+  return plannedIllustrations(unit) ? formats.filter(mode => mode !== 'qcm_image') : formats
+}
 export const formatNames = {qcm_texte:'QCM texte',qcm_image:'QCM image',lignes:'Phrase'} as const
 
 export function questionsOf([,,, ...questions]:Lecture, advanced = false) {

@@ -1,5 +1,5 @@
 import { formats, questionsOf, readingBank } from '../lectures/bank'
-import { a1Readings } from '../lectures/a1/index'
+import { a1Readings, plannedIllustrations } from '../lectures/a1/index'
 import { a1Choices } from '../lectures/a1/choices'
 import { illustrateReading } from '../lectures/reperes'
 import { lessonB1 } from '../b1/programme'
@@ -45,8 +45,13 @@ const objects=Object.values(contextes).map(entry=>entry[2])
 export function scenePool(unit:string,index:number,advanced:boolean):Pool {
   const lecture = readingBank(unit)?.[index]
   if (lecture) {
+    const pending = plannedIllustrations(unit)
     const questions = questionsOf(lecture, advanced).map(([prompt,model,...choices],i) => {
       const q = question([prompt,...choices],lecture[advanced ? 2 : 1],formats[i%formats.length])
+      if (pending) return {
+        ...q, images: undefined, answer: model.replace('~', choices[0]),
+        initial: i % 2 ? 'lignes' as const : 'qcm_texte' as const,
+      }
       const a1 = Object.hasOwn(a1Readings,unit)
       if (a1) return {...q, answer:model.replace('~',choices[0]), images:a1Choices(prompt,q.choices),
         initial:i===0?'qcm_image' as const:i===1?'lignes' as const:'qcm_texte' as const}

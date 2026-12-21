@@ -1,6 +1,7 @@
 import { SelectBox } from '@/components/generator/SelectBox'
 import type { Options } from '../dossier/parcours'
 import { writingBank } from '../ecriture/bank'
+import { plannedIllustrations } from '../lectures/a1/index'
 import { readingBank } from '../lectures/bank'
 import { scenarios } from './scenes'
 import { tracks } from '../dossier/ecoutes'
@@ -12,6 +13,7 @@ export function ScenarioFields({options,unit,level,update}:{
   const writings = options.part === 'PE' ? writingBank(unit) : undefined
   const current = readings ?? (options.writingRevision ? writings : undefined)
   const bank = current ?? scenarios(unit)
+  const plan = readings && plannedIllustrations(unit)?.[options.scenario ?? 0]
   return <>
     {writings && !options.writingRevision && <button type="button"
       onClick={()=>update({...options, writingRevision:1, scenario:0, track:undefined})}>
@@ -26,5 +28,10 @@ export function ScenarioFields({options,unit,level,update}:{
       <option value="normal">{level} {current ? 'facile' : 'standard'}</option>
       <option value="plus">{level} {current ? 'avancé' : 'renforcé'}</option>
     </SelectBox>}
+    {plan && <details className="fq-illustration-plan">
+      <summary>Image à créer · Voir la description</summary>
+      <p>{plan.description}</p>
+      <small>Illustration individuelle sur fond transparent, sans texte. Cette description ne figure pas sur la fiche.</small>
+    </details>}
   </>
 }

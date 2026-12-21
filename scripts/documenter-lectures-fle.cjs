@@ -7,7 +7,9 @@ const { unitTitles } = load('src/fle/dossier/parcours')
 const { lectures, readingBank, questionsOf } = load('src/fle/lectures/bank')
 const { scenarios, sceneCount } = load('src/fle/scenarios/scenes')
 
+const { plannedIllustrations } = load('src/fle/lectures/a1/index')
 const units = new Set()
+const illustrations = []
 const summary = []
 const details = []
 for (const level of ['A1', 'A2']) {
@@ -36,7 +38,17 @@ for (const level of ['A1', 'A2']) {
         assert.equal(questionsOf(row, true).length, 7, unit)
       }
       situations += bank.length
-      ready.push(title)
+      const plans = plannedIllustrations(unit)
+      if (plans) {
+        assert.equal(plans.length, bank.length)
+        illustrations.push('### ' + level + '.' + lesson.n + ' · ' + title, '', '| Situation | Description de l’image à créer |', '| --- | --- |')
+        plans.forEach(({ description, lecture }, index) => {
+          assert.equal(lecture, bank[index])
+          illustrations.push('| ' + (index + 1) + '. ' + lecture[0] + ' | ' + description + ' |')
+        })
+        illustrations.push('')
+      }
+      ready.push(title + (plans ? ' (texte seul)' : ''))
     }
     dedicated += ready.length
     shared += pending.length
@@ -73,11 +85,18 @@ const report = [
   ...summary,
   '',
   ...details,
+  ...(illustrations.length ? [
+    '## Illustrations en attente',
+    '',
+    'Une image individuelle par situation, commune aux deux niveaux. Les descriptions sont réservées aux paramètres de la fiche. Pour les choix illustrés, associer chaque proposition à la question et à sa scène avant de mélanger les réponses. Les fiches en texte seul proposent le QCM texte et la réponse en phrase.',
+    '',
+    ...illustrations,
+  ] : []),
   '## Actualiser le suivi',
   '',
   'Après ajout d’une banque, lancer `node scripts/documenter-lectures-fle.cjs`. Avec `--check`, la commande vérifie que ce tableau correspond au générateur. Elle contrôle les effectifs et les rattachements. La diversité des situations et la pertinence des réponses demandent aussi une relecture.',
   '',
-  'Pour contrôler les textes, le tirage, les trois formats de réponse et les corrigés, lancer `node --test scripts/test-fle-lectures.cjs scripts/test-fle-ce-a1.cjs scripts/test-fle-ce-visuels.cjs`.',
+  'Pour contrôler les textes, le tirage, les formats de réponse disponibles et les corrigés, lancer `node --test scripts/test-fle-lectures.cjs scripts/test-fle-ce-a1.cjs scripts/test-fle-ce-visuels.cjs`.',
   '',
 ].join('\n')
 

@@ -17,6 +17,8 @@ Dans **Communication**, ouvrez **Compréhension écrite** ou **Compréhension or
 - Dans la marge de la fiche élève, choisissez **Texte** pour un QCM écrit, **Image** pour un QCM illustré ou **Phrase** pour une réponse sur une ligne. Les boutons sont disponibles quand les réponses correspondantes sont prêtes. Le mode image nécessite une illustration pour chaque choix.
 - **Vérifiez** le corrigé. Il reprend la sélection et le format de chaque question. Les commandes de la marge ne sont pas imprimées.
 
+Pour une lecture en attente d’illustration, ouvrez **Image à créer · Voir la description** sous la situation. Vous pouvez consulter la scène prévue sans la montrer aux élèves. Les réponses restent disponibles en texte et en phrase.
+
 Le nombre d’activités de la fenêtre **Générer** détermine combien de documents ou d’écoutes vous ajoutez. Le nombre de questions se règle ensuite pour chaque support. Un changement de document, de piste ou de niveau utilise les questions du nouveau support. Les exercices distincts de type *Vrai ou faux* conservent leur présentation.
 
 ### Exemple pour l’identité

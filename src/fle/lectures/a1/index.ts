@@ -2,5 +2,16 @@ import { identite } from './identite'
 import { nationalites } from './nationalites'
 import { metiers } from './metiers'
 import { famille } from './famille'
+import { etatCivil } from './etatCivil'
 
-export const a1Readings = { identite, nationalites, metiers, 'a1-l02':famille }
+export const illustratedReadings = { identite, nationalites, metiers, 'a1-l02': famille }
+const pending = { etatCivil }
+export const a1Readings = {
+  ...illustratedReadings,
+  etatCivil: etatCivil.map(item => item.lecture),
+}
+
+// L’emplacement et la lecture restent associés quand on change de niveau ou de tirage.
+export function plannedIllustrations(unit: string) {
+  return Object.hasOwn(pending, unit) ? pending[unit as keyof typeof pending] : undefined
+}

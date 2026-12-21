@@ -3,6 +3,15 @@
 .fq-picker .fq-picks label:has(:checked) { background:color-mix(in srgb,var(--purple) 6%,transparent); border-radius:5px; }
 .fq-picker .fq-picks input { width:17px; height:17px; flex:none; margin:1px 0 0; accent-color:var(--purple); }
 .fq-picker .fq-picks b { color:var(--purple); }
+.fq-illustration-plan {
+  grid-column: 1 / -1;
+  border: 1px dashed var(--purple);
+  border-radius: 10px;
+  padding: 12px 14px;
+  line-height: 1.45;
+}
+.fq-illustration-plan summary { font-weight: 600; cursor: pointer; }
+.fq-illustration-plan p { margin: 8px 0; }
 .fq-list { display:grid; gap:3mm; }
 .fq-question { position:relative; break-inside:avoid; text-align:left; min-width:0; min-height:18mm; }
 .fq-question h3 { font:inherit; font-weight:700; margin:0 0 1.3mm; }
