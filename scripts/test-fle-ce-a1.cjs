@@ -159,7 +159,7 @@ test('CE A1 · une illustration WebP individuelle par situation, commune aux deu
   const {createElement:h}=require('react')
   const {renderToStaticMarkup:html}=require('react-dom/server')
   const hashes=new Set()
-  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04']) {
+  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04','a1-l05']) {
     for(const [scenario,[title,easy,advancedText]] of a1Readings[unit].entries()) {
       const [src,alt]=readingScene(title)
       assert.match(src,/^\/lib\/images\/.+\.webp$/)
