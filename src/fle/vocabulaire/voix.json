@@ -5746,6 +5746,93 @@
       "levels": [
         "A2"
       ]
+    },
+    "un magasin": {
+      "text": "un magasin",
+      "src": "/lib/audio/vocabulaire/fle/12a440ce082e5673-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "gNglcTOsE4UVtlVSv15t",
+      "sha256": "12a440ce082e5673f277bf915c20baea2461e14098540cdf695e509c138b1ae2",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une veste": {
+      "text": "une veste",
+      "src": "/lib/audio/vocabulaire/fle/087d7f6b7e8fbe9e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "PcNkVmQZaqhYBdy7mfKA",
+      "sha256": "087d7f6b7e8fbe9eaddab91f9f112c2b465cc52829edbf7d6a78ada0a5bb2394",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un ticket de caisse": {
+      "text": "un ticket de caisse",
+      "src": "/lib/audio/vocabulaire/fle/65930c47aba036c5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "i1BMtElwurf3jbSTx5RL",
+      "sha256": "65930c47aba036c5aa4c47de72c7e1499af5dbad0dd46a40137c6730bf4834c5",
+      "credits": 19,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une lampe": {
+      "text": "une lampe",
+      "src": "/lib/audio/vocabulaire/fle/fdaf382408130fae-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "XE8oavRiYv8zx1MQAIR9",
+      "sha256": "fdaf382408130faee779f2805c42a70fac1a3146ffe0a1298c3f37bce3934ad1",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un sac de course": {
+      "text": "un sac de course",
+      "src": "/lib/audio/vocabulaire/fle/c5f1be59e2f55ad5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "hEgD7OWBFvjP9ZRkH2vm",
+      "sha256": "c5f1be59e2f55ad5e523405827d916c881fd7169b329eb4f674d2345f24df49c",
+      "credits": 16,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une caisse enregistreuse": {
+      "text": "une caisse enregistreuse",
+      "src": "/lib/audio/vocabulaire/fle/7f65db2617127a5a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Tp2yLsRVygZfLXzy9MrV",
+      "sha256": "7f65db2617127a5afac5a6b15322caf07af391df439dea75dff0fdf896218933",
+      "credits": 24,
+      "levels": [
+        "A2"
+      ]
     }
   },
   "archives": {
