@@ -6118,6 +6118,146 @@
       "levels": [
         "A2"
       ]
+    },
+    "une pièce de monnaie": {
+      "text": "une pièce de monnaie",
+      "src": "/lib/audio/vocabulaire/fle/65641957cf978740-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MOA3B5Kb0BDQrPGXG5xu",
+      "sha256": "65641957cf978740e24bf6186efeceaf2cfcac86ecb4fd84bad88ca858c4e40b",
+      "credits": 20,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un distributeur de billets": {
+      "text": "un distributeur de billets",
+      "src": "/lib/audio/vocabulaire/fle/7d23abd9e78b1e82-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "xMmPlWWUPPy1q4VfnLn0",
+      "sha256": "7d23abd9e78b1e82b0d5d1b70f26fe64ee595fbbc76f29442a53f80d63218481",
+      "credits": 26,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une carte de crédit": {
+      "text": "une carte de crédit",
+      "src": "/lib/audio/vocabulaire/fle/abb67f4a9352bf1d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "yGcNOUI7RlcD9CFFQwq3",
+      "sha256": "abb67f4a9352bf1d70610bbf632d89e000a4072827e7bd4b655dfa323b425bca",
+      "credits": 19,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un chargeur": {
+      "text": "un chargeur",
+      "src": "/lib/audio/vocabulaire/fle/66e335958c2e86cd-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "FODDmhKyJFpEHGbxegrP",
+      "sha256": "66e335958c2e86cd269ed5b6d04b80a5492a949e56e2372e9cc910bf438a6b76",
+      "credits": 11,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un câble": {
+      "text": "un câble",
+      "src": "/lib/audio/vocabulaire/fle/9f236bac5ae868d1-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "q9LgiqZ5H26L31dB7aVv",
+      "sha256": "9f236bac5ae868d149cfdc45faa85ffe92391e321beab7ca102d9d61bf3759e3",
+      "credits": 8,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un ordinateur": {
+      "text": "un ordinateur",
+      "src": "/lib/audio/vocabulaire/fle/d5906adda1c30d02-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "aCh8yko4AsADSwTl2uwK",
+      "sha256": "d5906adda1c30d02c4b6ce14161dcfffa3ab75ee61e059fa7aec9b78a11e33a6",
+      "credits": 13,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un clavier": {
+      "text": "un clavier",
+      "src": "/lib/audio/vocabulaire/fle/6f733cf318ad2eb6-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "o4R61OHo7ObVEhw7UjFg",
+      "sha256": "6f733cf318ad2eb6a093bfdd43ba91fd9012f1f5b7e9c69361e8c1155a58e861",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une télécommande": {
+      "text": "une télécommande",
+      "src": "/lib/audio/vocabulaire/fle/4670f43e740410fe-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "3kbsL6NENXe1pnPTqcXX",
+      "sha256": "4670f43e740410fecaae9adb86422448cdc3b67daf6bdb88edb092d83012d251",
+      "credits": 16,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un smartphone": {
+      "text": "un smartphone",
+      "src": "/lib/audio/vocabulaire/fle/8e59924eb065ba62-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "q5AHw3fEglBYsR2VmzTI",
+      "sha256": "8e59924eb065ba62f483eaa8ceb84ed1bcddac1bf9a80710ca7fd8bebb9fd928",
+      "credits": 13,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un ticket": {
+      "text": "un ticket",
+      "src": "/lib/audio/vocabulaire/fle/e90a456a27115c70-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "mcOWX6CG2niUh9GSBR3a",
+      "sha256": "e90a456a27115c70ea4f477e59402656322ba5b68095648fa886215d767e9b8e",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
     }
   },
   "archives": {
