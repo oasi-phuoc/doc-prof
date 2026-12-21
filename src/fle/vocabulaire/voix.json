@@ -5833,6 +5833,151 @@
       "levels": [
         "A2"
       ]
+    },
+    "la confiture": {
+      "text": "la confiture",
+      "src": "/lib/audio/vocabulaire/fle/09c4f44334d8166b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "5ebgUVqu1b5Ie7skAH6i",
+      "sha256": "09c4f44334d8166b70ed5291e63e3bf854dbcde6db3e3ef4cfc1441c44a84ea7",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "la soupe": {
+      "text": "la soupe",
+      "src": "/lib/audio/vocabulaire/fle/28fc0110bebf6487-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "KDz0LshtMvKCqDEUCCLZ",
+      "sha256": "28fc0110bebf6487be2f943542b16d429b30d5bad7b225ff96418376a273ac65",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "marcher": {
+      "text": "marcher",
+      "src": "/lib/audio/vocabulaire/fle/e0faf7349082bd65-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "SRS9xP8wbcz8NgYjl0IO",
+      "sha256": "e0faf7349082bd65a4b1dc0a95f08d6f6d5a5a48708c8f218b0c3f8149e810f7",
+      "credits": 7,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un café": {
+      "text": "un café",
+      "src": "/lib/audio/vocabulaire/fle/e79eee7ed58f4456-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "UrQljsQtYcgWEKdwWLLR",
+      "sha256": "e79eee7ed58f445659c6a4818939d135ef10f7eb9a53523dfcdc11e9595762eb",
+      "credits": 7,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un café au lait": {
+      "text": "un café au lait",
+      "src": "/lib/audio/vocabulaire/fle/f7fcf469e9e06c48-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "dd7VuCLtxNn69o5YEiAO",
+      "sha256": "f7fcf469e9e06c4881b5486a32d40213921582d3f129129f73fb05f6a8fab546",
+      "credits": 15,
+      "levels": [
+        "A1"
+      ]
+    },
+    "aller en cours": {
+      "text": "aller en cours",
+      "src": "/lib/audio/vocabulaire/fle/9547b4393bf9c82c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "l580pUnlnlQqvhV9QqMO",
+      "sha256": "9547b4393bf9c82cf4623805f0480e7f20126445dd232c3a4c5ad32904ee566d",
+      "credits": 14,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une pomme": {
+      "text": "une pomme",
+      "src": "/lib/audio/vocabulaire/fle/48104e59feba87bc-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "pHhCVG8IFz1pwakIvHK1",
+      "sha256": "48104e59feba87bc248340cac010366877b82faa81fb0d25dd3be4eedaf7e6cd",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une poire": {
+      "text": "une poire",
+      "src": "/lib/audio/vocabulaire/fle/5610427ee70db18f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "r3uRKNIVolr7OterK5Mo",
+      "sha256": "5610427ee70db18f7f4302573dd70d9f88ca5f7d3a5a8dce645ab947e1a8760f",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "le pain": {
+      "text": "le pain",
+      "src": "/lib/audio/vocabulaire/fle/fa8af4e9d0b19998-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "rgrBIZGPlbvZFp1lLF6K",
+      "sha256": "fa8af4e9d0b19998d42cffd815640586442b9c774d561978c84b6bdcd98643fc",
+      "credits": 7,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "faire ses devoirs": {
+      "text": "faire ses devoirs",
+      "src": "/lib/audio/vocabulaire/fle/c78c9c723987ee50-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "z8PKIlVcHo96oviXMUY0",
+      "sha256": "c78c9c723987ee50fee28b70a84ecdc64719ec845656d0de44cabefb98972f5f",
+      "credits": 17,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
