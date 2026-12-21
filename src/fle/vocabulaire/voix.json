@@ -9720,6 +9720,156 @@
         "A1",
         "A2"
       ]
+    },
+    "un orage": {
+      "text": "un orage",
+      "src": "/lib/audio/vocabulaire/fle/b09d6fab45da8c4f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ADJzxSENRM9oh4RCdb2O",
+      "sha256": "b09d6fab45da8c4f64df38621bb8d136e7901a58ebe71de9130c57f5909aa2fd",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un nuage": {
+      "text": "un nuage",
+      "src": "/lib/audio/vocabulaire/fle/d062a2cbd322bc40-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "wAhM7XIXYwXBlTaDCoU1",
+      "sha256": "d062a2cbd322bc40b66bc58a3cc1525da9068ef6bb553cc94aeb45360ebfffc3",
+      "credits": 8,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une tempête": {
+      "text": "une tempête",
+      "src": "/lib/audio/vocabulaire/fle/d222b7ff75308d0c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "dpn0ww3ar6srLWGuOFgE",
+      "sha256": "d222b7ff75308d0c050eeaff2b118d4d3df13ae25e348ddf553de25dec146430",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un arc-en-ciel": {
+      "text": "un arc-en-ciel",
+      "src": "/lib/audio/vocabulaire/fle/e2dc5a8f4f882720-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "lddkrLWg8qS7tjtPaLI8",
+      "sha256": "e2dc5a8f4f882720e743b0accb6a453fdb59e4a1897dee71cb922ca1f455802c",
+      "credits": 14,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un camping": {
+      "text": "un camping",
+      "src": "/lib/audio/vocabulaire/fle/f1a7fb5e75a5f705-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "HENurNdNLgq8KC1Tpuma",
+      "sha256": "f1a7fb5e75a5f705a2f0475597716df2add9372cae01029b6fca1c7a865ace7e",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une montagne": {
+      "text": "une montagne",
+      "src": "/lib/audio/vocabulaire/fle/08ba890be6f513a5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "uiV6vIFOwAopcqWTtFtW",
+      "sha256": "08ba890be6f513a52d3274b76ce13da9b16eab84cb73cc07c598d3c42ebb1645",
+      "credits": 12,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un lac": {
+      "text": "un lac",
+      "src": "/lib/audio/vocabulaire/fle/2deb0101c8eaf766-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "8L1K5wqAq8eOcJcQfi6n",
+      "sha256": "2deb0101c8eaf7662e10845672dc9ab9b079312b11feeb3c589c4c52dc36d8ec",
+      "credits": 6,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une forêt": {
+      "text": "une forêt",
+      "src": "/lib/audio/vocabulaire/fle/bb30838b8ee49f2d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "nIDppGdgnoBkJ0MYfh91",
+      "sha256": "bb30838b8ee49f2dbf380b90adf65a3785e9c7609912340271a09d196133e9cf",
+      "credits": 9,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "un glacier": {
+      "text": "un glacier",
+      "src": "/lib/audio/vocabulaire/fle/618747d8fa6e7cc5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "zgJTCz5GLFHmnYwuEGNe",
+      "sha256": "618747d8fa6e7cc528168694876408060f5b899b6b8676d10944a0acfb23d5b0",
+      "credits": 10,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "une colline": {
+      "text": "une colline",
+      "src": "/lib/audio/vocabulaire/fle/29dd6239a9470385-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Gg4RmWAdkX7yWpsbVRAS",
+      "sha256": "29dd6239a947038509d346e1459de222696ee465a1148b0d09302e7cd3ab872a",
+      "credits": 11,
+      "levels": [
+        "A1",
+        "A2"
+      ]
     }
   },
   "archives": {
