@@ -11,7 +11,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 
 | Niveau | Leçons | Sous-thèmes | Banques dédiées | À reprendre | Situations dédiées | Textes des deux versions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A1 | 24 | 81 | 36 | 45 | 900 | 1800 |
+| A1 | 24 | 81 | 37 | 44 | 925 | 1850 |
 | A2 | 24 | 55 | 15 | 40 | 375 | 750 |
 
 ## A1
@@ -29,7 +29,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires (texte seul)<br>Se repérer dans l’école (texte seul)<br>Le matériel et les consignes (texte seul)<br>Les devoirs et les examens (texte seul)<br>L’inscription et la carte d’étudiant (texte seul) | — |
 | A1.10 · Je me couche tôt. | Les moments de la journée (texte seul)<br>Les habitudes du matin et du soir (texte seul)<br>La toilette et les vêtements (texte seul)<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
 | A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul)<br>Dans l’entreprise (texte seul) | — |
-| A1.12 · Ça me plaît ! | — | Essayer un vêtement<br>Choisir un cadeau<br>Choisir une couleur<br>Les accessoires<br>Les matières<br>Les vêtements et les accessoires |
+| A1.12 · Ça me plaît ! | Essayer un vêtement (texte seul) | Choisir un cadeau<br>Choisir une couleur<br>Les accessoires<br>Les matières<br>Les vêtements et les accessoires |
 | A1.13 · Je suis végétarien ! | — | Commander un plat sans viande<br>Choisir une boisson<br>Les fruits et les légumes |
 | A1.14 · Une tarte pour combien ? | — | Le pain et les sandwichs<br>Les viennoiseries<br>Les pâtisseries<br>Les recettes et les quantités |
 | A1.15 · Mon corps | — | Les parties du corps<br>Les parties du visage |
@@ -675,6 +675,36 @@ Une image individuelle par situation, commune aux deux niveaux. Les descriptions
 | 23. Une idée dans la boîte | À la sortie d’un centre de tri à Lausanne, Lina glisse une proposition écrite dans une boîte à fente. Deux collègues en tenue de travail se tiennent près d’elle. |
 | 24. Une réunion entre deux sites | À Neuchâtel, Nadia règle le son dans une salle informatique. Une collègue de Genève apparaît à l’écran au bout de la table de réunion. |
 | 25. Le dernier jour de l’apprenti | Dans un bureau à Berne, la responsable présente un certificat à Karim assis face à elle. Une collègue passe discrètement dans le couloir avec une boîte à gâteau. |
+
+### A1.12 · Essayer un vêtement
+
+| Situation | Description de l’image à créer |
+| --- | --- |
+| 1. Un bouton qui tire | Nina boutonne sa chemise bleue devant un miroir de boutique. Une chemise blanche reste sur le cintre. |
+| 2. En selle devant la boutique | Un livreur en pantalon gris plie le genou sur son vélo devant la vitrine. Son sac de livraison est fixé derrière lui. |
+| 3. Les bottes du chalet | Assise sur un banc en bois, Inès enfile une botte de neige avec une chaussette épaisse. Une seconde paire attend à ses pieds. |
+| 4. La fermeture dans le dos | Devant un grand miroir, la sœur de Mariam l’aide à remonter la fermeture au dos d’une robe verte. |
+| 5. L’équipe des juniors | Tom montre le dos de son maillot de foot à Eva qui prend des notes près des casiers du vestiaire. |
+| 6. De la place pour le pull | Léon en pull épais peine à passer le bras dans un manteau au stand de vêtements d’une brocante. |
+| 7. Un colis à renvoyer | Chez elle, Lara place deux jupes unies dans un carton. Une jupe à fleurs pend devant le miroir. |
+| 8. Chez la couturière de Brigue | Rita pose une épingle au bas du pantalon de Sam debout en chaussures de ville devant une glace. |
+| 9. Pas de cabine au marché | Au marché, un vendeur tend un miroir à Lila qui porte une veste devant un portant sur roulettes. |
+| 10. De la pluie pour la randonnée | Éric tente de fermer son imperméable par-dessus un sac à dos bombé. Une vendeuse déplie une cape. |
+| 11. La cabine avec un siège | Rose pose sa canne contre le siège de la cabine du fond. Un jean est suspendu à un crochet. |
+| 12. Un tablier pour le fournil | Dans un fournil, le maître boulanger montre un tablier à boutons à João qui tient les liens d’un tablier blanc. |
+| 13. Le coin des costumes | Max en costume de roi soulève une trop grande couronne devant les rideaux d’une scène de théâtre. |
+| 14. Le pied gauche de Jade | Sur le banc de la patinoire, le père de Jade desserre les lacets du patin gauche de sa fille. |
+| 15. La veste de seconde main | Près du kiosque de la gare, une femme au bonnet violet tend une veste en cuir à Ali qui arrive. |
+| 16. Les vêtements de grossesse | Fatou enceinte ajuste les bretelles d’une grande salopette devant la glace. Un second modèle est posé sur le lit. |
+| 17. L’essai dans le noir | Un vendeur éclaire avec une lampe de poche les bandes réfléchissantes du gilet porté par Urs dans un magasin sombre. |
+| 18. L’échange au vestiaire | Dans le vestiaire de la piscine, Ana et Zoé échangent deux peignoirs de longueurs différentes, près de leurs sacs de natation. |
+| 19. Du tissu qui gratte | Ken indique le col de son pull en laine à une vendeuse qui tient un deuxième pull en coton plié. |
+| 20. Une taille pour deux | Deux frères en combinaison de ski se tiennent côte à côte. La vendeuse montre à Yan un modèle vert plus long. |
+| 21. La photo de la cabine | Lina en robe rayée se photographie dans le miroir de la cabine. Une robe à pois pend derrière elle. |
+| 22. La manche à ouvrir | David en habits de ville passe une cape par-dessus son bras plâtré en présence de sa fille à l’hôpital. |
+| 23. Les pointures du bowling | Lucie rend ses chaussures de bowling au comptoir. Derrière elle, des amis attendent près des boules de couleur. |
+| 24. La ceinture du kimono | Salma en kimono blanc tient les longs bouts de sa ceinture sur un tapis de judo. Son professeur ouvre un placard. |
+| 25. Le dernier train de Paul | Paul en costume devant un miroir regarde sa montre et rend la veste au vendeur qui prépare une housse. |
 
 ## Actualiser le suivi
 

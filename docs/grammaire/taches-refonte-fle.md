@@ -66,7 +66,9 @@ Le [tableau des 48 leçons](lectures-fle.md) distingue les banques dédiées des
 - [x] **A1.11 · Dans l’entreprise** · 25 situations, 50 textes et 175 questions corrigées. Les élèves suivent un programme d’accueil, repèrent les changements et identifient le service à contacter. Contrôle de 300 pages A4 aux deux niveaux, fiches et corrigés compris.
 - [ ] **Images A1.11 · Dans l’entreprise** · 25 [descriptions individuelles](lectures-fle.md#illustrations-en-attente) dans les paramètres. Les illustrations restent à produire.
 - [x] **Impression des CE A1.11** · 900 pages A4 vérifiées avec les cinq questions par défaut et 450 pages supplémentaires avec les sept questions avancées réordonnées. Les fiches et leurs corrigés gardent le même ordre en mode mixte, en QCM texte et en réponse écrite. Aucun débordement détecté.
-- [ ] **[A1](lectures-fle.md#a1)** · 45 sous-thèmes à reprendre sur 81. Continuer en A1.12 avec *Essayer un vêtement*.
+- [x] **A1.12 · Essayer un vêtement** · 25 situations, 50 textes et 175 questions corrigées. Les élèves comprennent une demande de taille, repèrent le problème à l’essayage et suivent la décision du client. Contrôle de 300 pages A4 aux deux niveaux, fiches et corrigés compris.
+- [ ] **Images A1.12 · Essayer un vêtement** · 25 [descriptions individuelles](lectures-fle.md#illustrations-en-attente) dans les paramètres. Les illustrations restent à produire.
+- [ ] **[A1](lectures-fle.md#a1)** · 44 sous-thèmes à reprendre sur 81. Continuer en A1.12 avec *Choisir un cadeau*.
 - [ ] **[A2](lectures-fle.md#a2)** · 40 sous-thèmes à reprendre sur 55. Les quinze banques d’A2.1 à A2.4 sont en place. Commencer en A2.5 par *Le reportage au marché* et *L’exposition déplacée*.
 
 Pour chaque sous-thème, rédiger 25 situations du quotidien en Suisse avec deux textes par situation. Varier les intentions, les interlocuteurs et les supports. Prévoir cinq questions en langage facile à lire et à comprendre (FALC), puis deux questions supplémentaires sur les informations de la version avancée. Vérifier le corrigé, les QCM texte et image, les réponses en phrase, le tirage et l’impression. [Charte des illustrations](charte-images-fle.md)
