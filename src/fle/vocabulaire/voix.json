@@ -11683,6 +11683,104 @@
       "levels": [
         "A1"
       ]
+    },
+    "un horaire": {
+      "text": "un horaire",
+      "src": "/lib/audio/vocabulaire/fle/c7713cbc4483dbec-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "HeSFY3PiDhrH0ezMfnIF",
+      "sha256": "c7713cbc4483dbec7cf8def6500244da58940a116b883faa7ccb8eb11150bb1f",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un retard": {
+      "text": "un retard",
+      "src": "/lib/audio/vocabulaire/fle/6bfb358a8d05e55f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "S6Q9VXw7w0ooiTizdjux",
+      "sha256": "6bfb358a8d05e55f23d452e60053bac721f17237c356429b339a39e3162fa876",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une correspondance": {
+      "text": "une correspondance",
+      "src": "/lib/audio/vocabulaire/fle/9db62c1464ead62e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "xYl3wgQnTrBxn45U9M1i",
+      "sha256": "9db62c1464ead62e7ec86c34476817a46e37bcfd7fbae533f8463ae04543900f",
+      "credits": 18,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une destination": {
+      "text": "une destination",
+      "src": "/lib/audio/vocabulaire/fle/cbf26de77c55f3ba-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "IMx30QYq6rYzfTsnSGIX",
+      "sha256": "cbf26de77c55f3bac4eb36cadd3e2d1710abec590a14ca06ca5c7e0c298d81fd",
+      "credits": 15,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un guichet de gare": {
+      "text": "un guichet de gare",
+      "src": "/lib/audio/vocabulaire/fle/8b4d42bf6977dd42-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "WdVa9A2eJp3NJD5pR2Dn",
+      "sha256": "8b4d42bf6977dd422f94872800ddb5497b5fdea798eef44b3d92eecc15406f14",
+      "credits": 18,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un aller-retour": {
+      "text": "un aller-retour",
+      "src": "/lib/audio/vocabulaire/fle/28bf2aaaa94d3046-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "3Fd3nCFFgeGLPF3H1KFj",
+      "sha256": "28bf2aaaa94d304665f984f75f05e658ae46d6300e0ab76b6d1d74644633b995",
+      "credits": 15,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un bureau d’information": {
+      "text": "un bureau d’information",
+      "src": "/lib/audio/vocabulaire/fle/b270a89dbdb72f2a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "YOUzGUJQ7SPPMeMrIWpB",
+      "sha256": "b270a89dbdb72f2a582db9229ecd67440eee0bb4ae6f2363e83477256e1959d0",
+      "credits": 23,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
