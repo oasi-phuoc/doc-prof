@@ -4,6 +4,7 @@ const {load,root} = require('./gattegno-loader.cjs')
 const get = id => load(root+'/src/'+id)
 const {a1Readings} = get('fle/lectures/a1/index')
 const {a1Choices} = get('fle/lectures/a1/choices')
+const {writingBank} = get('fle/ecriture/bank')
 const readings = Object.entries(a1Readings)
 const {redrawDossier} = get('fle/dossier/worksheet')
 const {selectionFor,comprehensionPicks,selectedFlePages}=get('components/generator/fle-selection')
@@ -13,7 +14,7 @@ const {defaultPage} = get('math/catalog')
 const {buildWorksheets} = get('math/generate')
 const {subthemes} = get('fle/dossier/debut')
 const domain = 'fle-a1'
-test('CE A1 · 25 lectures indépendantes, sans modifier les supports des autres compétences',()=>{
+test('CE A1 · 25 lectures et passage à la même situation écrite quand elle existe',()=>{
   for(const [unit] of readings){
     const topic = Object.keys(subthemes).find(t=>subthemes[t].includes(unit))
     const exerciseType = fleTypes.find(t=>t.topic===topic && unitFor(t)===unit).id
@@ -30,7 +31,10 @@ test('CE A1 · 25 lectures indépendantes, sans modifier les supports des autres
     const sheets=buildWorksheets(JSON.parse(JSON.stringify(pages)),37)
     assert.equal(sheets.length,25)
     assert.equal(new Set(sheets.map(s=>s.items[0].flePage.dossier.options.scenario)).size,25)
-    for(const id of ['PO','PE'])assert.ok(generate([{id}])[0].fleDossier.scenario<20)
+    assert.equal(generate([{id:'PO'}])[0].fleDossier.scenario,4)
+    const pe = generate([{id:'PE'}])[0].fleDossier
+    assert.equal(pe.scenario,writingBank(unit) ? 24 : 4)
+    assert.equal(pe.advanced,true)
     const seen = new Set()
     for(let seed=0;seed<60;seed++){
       const next=redrawDossier(pages[1].fleDossier,seed,2,undefined,unit)

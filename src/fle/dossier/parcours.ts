@@ -27,6 +27,7 @@ export const parts = {
 export type Part = keyof typeof parts
 export type Options = {
   grammarRevision?: 1
+  writingRevision?: 1
   questions?: import('../comprehension/questions').Picked
   part: Part | 'all', scenario?: number, advanced?: boolean, track?: number, words?: Word[],
   lexiconGroup?: number, group?: number, step?: Step, draw?: number, draws?: Record<string, number>,

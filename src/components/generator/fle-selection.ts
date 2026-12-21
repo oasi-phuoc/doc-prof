@@ -2,7 +2,7 @@ import { fleActivity } from '@/fle/catalog'
 import { fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
 import { pairedTasks } from '@/fle/entrainement/progression'
 import { readingBank, type formats } from '@/fle/lectures/bank'
-import { sceneCount } from '@/fle/scenarios/scenes'
+import { scenarioCount } from '@/fle/scenarios/count'
 import { fleResources } from '@/fle/generate'
 import { tracks } from '@/fle/dossier/ecoutes'
 import { listeningTracks } from '@/grammaire/theory/fle/banks'
@@ -28,7 +28,7 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
       {draw:before.draw, draws:before.draws}),
     questions: before?.part === initial.part ? before.questions : undefined,
     ...(initial.scenario != null && {scenario:initial.part === 'CO' ? before?.track ?? 0 :
-      (before?.scenario ?? before?.track ?? 0) % (initial.part === 'CE' && unit ? readingBank(unitFor(unit))?.length ?? sceneCount : sceneCount)}),
+      (before?.scenario ?? before?.track ?? 0) % scenarioCount(unit ? unitFor(unit) || unit.topic : item.type.topic, initial.part)}),
     ...(initial.training && {training:{...initial.training,
       ...(before?.training?.ids?.includes(initial.training.ids![0]) &&
         {help:before.training.help,textIndex:before.training.textIndex}),
@@ -153,7 +153,7 @@ export function comprehensionPicks(menu:FleMenu, block:ExerciseBlock, skill:NonN
     if (options) {
       if (skill !== 'CO') {
         const start = block.fleDossier?.scenario ?? block.fleDossier?.track ?? 0
-        const total = skill === 'CE' ? readingBank(menu.unit)?.length ?? sceneCount : sceneCount
+        const total = scenarioCount(menu.unit || menu.topic, skill)
         for (let i=0; i<total; i++) picks.push({id,scenario:(start+i)%total})
       } else {
         const available = tracks[menu.unit] ?? []

@@ -7,6 +7,7 @@ const {subthemes} = get('fle/dossier/debut')
 const {unitFor,wordBank} = get('fle/dossier/parcours')
 const {tracks} = get('fle/dossier/ecoutes')
 const {programme} = get('fle/b1/programme')
+const {writingBank} = get('fle/ecriture/bank')
 const {readingBank} = get('fle/lectures/bank')
 const {scenarios,sceneCount} = get('fle/scenarios/scenes')
 const {suites} = get('fle/scenarios/ecoutes')
@@ -41,7 +42,7 @@ test('Le sélecteur couvre chaque sous-thème et les quatre compétences',()=>{
       if (unit) assert.equal(audio.length,tracks[unit].length,key)
       audios+=audio.length
       for(const list of skills.slice(1)) {
-        const total = list === skills[1] && readingBank(key) ? 25 : 20
+        const total = (list === skills[1] && readingBank(key)) || (list === skills[3] && writingBank(key)) ? 25 : 20
         assert.equal(list.length,total,key)
         assert.equal(new Set(list.map(p=>p.scenario)).size,total,key)
       }
@@ -364,4 +365,60 @@ test('A1 et A2 · le dossier proposé commence par les objectifs puis 15 cartes 
     count++
   }
   assert.equal(count,136)
+})
+
+const {redrawDossier} = get('fle/dossier/worksheet')
+const {selectFleOption} = get('components/generator/fle-selection')
+
+test('Productions écrites A1 · situations distinctes, corrigés et changement de compétence',()=>{
+  const tasks = new Set(), answers = new Set()
+  for (const [topic,ids] of Object.entries(subthemes)) for (const unit of ids) {
+    const bank = writingBank(unit)
+    if (!bank) continue
+    const {menu,block,generate} = setup(topic,unit)
+    const picks = comprehensionPicks(menu,block,'PE')
+    assert.equal(bank.length,25,unit)
+    assert.equal(new Set(bank.map(([title])=>title)).size,25,unit)
+    const readings = readingBank(unit)
+    if (readings) assert.deepEqual(bank.map(w=>w.slice(0,3)),readings.map(r=>r.slice(0,3)),unit)
+    for (const advanced of [false,true]) {
+      const pages = generate(picks.map(p=>({...p,advanced})))
+      const sheets = buildWorksheets(JSON.parse(JSON.stringify(pages)),37)
+      assert.equal(sheets.length,25,unit)
+      for (const [i,sheet] of sheets.entries()) {
+        const face = sheet.items[0].flePage.dossier
+        assert.equal(face.options.writingRevision,1,unit)
+        assert.equal(face.options.scenario,i)
+        const render = correction=>renderToStaticMarkup(createElement(ScenarioPage,{face,level:'A1',correction}))
+        const student = render(false), key = render(true)
+        const [title,easy,plus,task,model,challenge,example] = bank[i]
+        const note = unit+' · '+title
+        const instruction = advanced ? challenge : task
+        const answer = advanced ? example : model
+        assert.notEqual(easy,plus,note)
+        assert.ok(!tasks.has(instruction) && !answers.has(answer),note)
+        tasks.add(instruction)
+        answers.add(answer)
+        assert.ok(student.includes(advanced ? 'Avancé' : 'Facile'),note)
+        assert.ok(student.includes(advanced ? plus : easy),note)
+        assert.ok(student.includes(instruction) && key.includes(instruction),note)
+        assert.doesNotMatch(student,/Exemple de réponse|fd-key|undefined/)
+        assert.ok(key.includes(answer),note)
+        assert.equal((student.match(/class="fle-line"/g)??[]).length,advanced ? 10 : 7,note)
+      }
+    }
+    const last = generate([{...picks[24],advanced:true}])[0]
+    assert.equal(comprehensionPicks(menu,last,'PE')[0].scenario,24)
+    for (const skill of ['CE','PO','PE']) {
+      const item = menu.items.find(i=>i.id===skill)
+      const next = selectFleOption(block.domain,last,item).fleDossier
+      const total = comprehensionPicks(menu,last,skill).length
+      assert.equal(next.scenario,24%total,unit+' '+skill)
+    }
+    const first = generate([picks[0]])[0].fleDossier
+    const draws = Array.from({length:24},(_,seed)=>redrawDossier(first,seed,0,undefined,unit).scenario)
+    assert.equal(new Set(draws).size,24,unit)
+    assert.ok(!draws.includes(0) && draws.includes(24),unit)
+  }
+  for (const unit of ['identite','nationalites','metiers']) assert.ok(writingBank(unit),unit)
 })

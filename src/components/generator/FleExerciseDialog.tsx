@@ -1,5 +1,6 @@
 import { libelleMot } from '@/fle/vocabulaire/articles'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { writingBank } from '@/fle/ecriture/bank'
 import { readingBank, formats, formatNames } from '@/fle/lectures/bank'
 import { WordEditor } from '@/fle/dossier/Reglages'
 import { categories, fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
@@ -57,6 +58,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
     'vocabulaire-36': current.id!=='vocabulaire-36' || block.fleDossier?.training?.help!=='autonome',
   })
   const hasReadings = !!readingBank(unit)
+  const hasLevels = hasReadings || !!writingBank(unit || menu.topic)
   const [format,setFormat] = useState<typeof formats[number]>()
   const [advanced,setAdvanced] = useState(!!block.fleDossier?.advanced)
   const [banks] = useState(()=>({
@@ -81,7 +83,11 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
   for (const {category,groups} of columns) {
     if (category === 'Communication') {
       const recorded = banks.CO.slice(0,counts.CO).map(p=>p.scenario)
-      const rank = (pick:FlePick)=>recorded.includes(pick.scenario) ? recorded.indexOf(pick.scenario) : recorded.length
+      const rank = (pick:FlePick)=>{
+        // Un écrit choisi explicitement reste en tête même sans piste du même numéro.
+        if ((current.skill==='PE' || current.skill==='CE') && pick.scenario===block.fleDossier?.scenario) return -1
+        return recorded.includes(pick.scenario) ? recorded.indexOf(pick.scenario) : recorded.length
+      }
       const ordered = skills.map(skill=>banks[skill].slice().sort((a,b)=>rank(a)-rank(b)))
       for (let i=0;i<Math.max(...Object.values(counts));i++) {
         skills.forEach((skill,index)=>{
@@ -143,7 +149,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
             <strong>Nombre sur la fiche</strong>
             {items.some(i=>i.options?.scenario != null) && <label>Niveau de l’écrit
               <select aria-label="Niveau de l’écrit" value={advanced?'plus':'normal'} onChange={e=>setAdvanced(e.target.value==='plus')}>
-                <option value="normal">{hasReadings ? 'Facile' : 'Standard'}</option><option value="plus">{hasReadings ? 'Avancé' : 'Renforcé'}</option>
+                <option value="normal">{hasLevels ? 'Facile' : 'Standard'}</option><option value="plus">{hasLevels ? 'Avancé' : 'Renforcé'}</option>
               </select>
             </label>}
             {hasReadings && numbers.includes('CE') && <label>Réponses en lecture

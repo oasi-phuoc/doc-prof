@@ -1,6 +1,6 @@
-import { readingBank } from '../lectures/bank'
+import { writingVersion } from '../ecriture/bank'
 import { grammarVersion } from '../grammaire/banks'
-import { sceneCount } from '../scenarios/scenes'
+import { scenarioCount } from '../scenarios/count'
 import type { PageConfig } from '@/math/types'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { createRng, randomSeed, shuffle } from '@/math/rng'
@@ -183,7 +183,7 @@ export function redrawDossier(options: Options, seed: number, trackCount: number
   const previous = (single && options.draws?.[single]) || options.draw || 0
   const draw = Math.abs(seed) % 2147483646 + 1
   const track = options.track ?? 0
-  const total = (options.part === 'CE' && readingBank(unit)?.length) || sceneCount
+  const total = scenarioCount(unit, options.part)
   // Alterner la parité garantit un autre ordre, même avec deux cartes.
   const renewed = draw % 2 === previous % 2 ? draw + 1 : draw
   const listening = single ? single.startsWith('CO-') : options.part === 'CO' || options.part === 'all'
@@ -191,6 +191,7 @@ export function redrawDossier(options: Options, seed: number, trackCount: number
     ...options, ...(options.part === 'grammaire' && grammarVersion(unit)),
     ...(single ? { draws: { ...options.draws, [single]: renewed } } : { draw: renewed, draws: undefined }),
     ...(options.scenario != null && !listening && {
+      ...(options.part === 'PE' && writingVersion(unit)),
       scenario:(options.scenario+1+draw%(total-1))%total,
     }),
     ...(listening && trackCount > 1 &&
