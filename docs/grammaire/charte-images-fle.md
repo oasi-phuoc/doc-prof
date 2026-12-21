@@ -68,6 +68,10 @@ Le [suivi des lectures](lectures-fle.md#a1) indique les banques qui proposent le
 - Pour les heures et les quantités, utilisez un cadran, un afficheur ou des points. Un afficheur sur 24 heures permet de distinguer midi et minuit.
 - Quand l’élève doit comparer l’orthographe de prénoms, choisir un accord ou reconnaître une phrase, conservez le texte sur un badge, une étiquette ou dans une bulle.
 
+En A1.1, les 25 lectures de chacun des trois sous-thèmes (identité, nationalités et métiers) ont chacune leur scène. La même scène accompagne la production écrite associée, les deux niveaux et leurs corrigés. Le titre du document relie le récit à son [dessin et à sa description](../../src/fle/lectures/a1/scenes.json). Les fichiers WebP se trouvent dans `public/lib/images/grammaire/fle/lectures/a1/scenes/`. Le champ `scenesA1` du [registre](illustrations-fle.json) conserve les empreintes des originaux générés séparément.
+
+Avant publication, comparez le dessin aux deux textes et à leurs corrigés. Vérifiez les quantités, les couleurs, les positions, les accessoires, les regards et les mains. Par exemple, la jongleuse doit avoir cinq balles rouges. Si un détail change selon la version, illustrez un moment commun aux deux récits. Pour Nino, montrez la petite voiture et laissez le lecteur retrouver son âge dans le texte.
+
 À partir de la leçon A1.5, chaque nouvelle situation illustrée a aussi sa propre illustration WebP. Elle accompagne le texte facile, le texte avancé et les deux corrigés. Les correspondances et les descriptions accessibles figurent dans [readingScene.ts](../../src/fle/lectures/a1/readingScene.ts).
 
 En A1.6 et A1.7, les 150 premières questions de lecture utilisent chacune trois illustrations, des repères visuels ou des panneaux de localité. Les autres questions peuvent aussi utiliser des supports écrits pour travailler la langue.

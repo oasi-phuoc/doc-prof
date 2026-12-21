@@ -201,7 +201,7 @@ test('A1.1 · la même scène accompagne la lecture et l’écriture guidée, en
   const {scenesA1}=require('../docs/grammaire/illustrations-fle.json')
   const originals=new Set()
   const files=new Set()
-  const units=['identite','nationalites']
+  const units=['identite','nationalites','metiers']
   for(const unit of units) for(const [scenario,[title,,,task,,challenge]] of writingBank(unit).entries()){
     for(const instruction of [task,challenge])assert.ok(instruction.split('?').length>=3,title)
     const image=readingScene(title)

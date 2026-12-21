@@ -125,7 +125,7 @@
   },
   "Les voix du dessin animé": {
     "file": "nationalites-07",
-    "alt": "Karim et Bia prêtent leur voix au chat du dessin animé."
+    "alt": "Bia enregistre la voix du chat avec son propre chat près du micro."
   },
   "Le vélo jaune à vendre": {
     "file": "nationalites-08",
@@ -177,7 +177,7 @@
   },
   "La finale du concours": {
     "file": "nationalites-20",
-    "alt": "Des danseuses et des chanteuses se présentent sur scène."
+    "alt": "Les cinq danseuses saluent le public après le vote."
   },
   "La promenade du chien": {
     "file": "nationalites-21",
@@ -198,5 +198,105 @@
   "La course sur le lac": {
     "file": "nationalites-25",
     "alt": "Deux bateaux arrivent ensemble à la fin de la course."
+  },
+  "Les visiteurs du vendredi": {
+    "file": "metiers-01",
+    "alt": "Deux parents présentent leur métier à la classe."
+  },
+  "Le bras de Jules": {
+    "file": "metiers-02",
+    "alt": "Jules rencontre le personnel de l’hôpital."
+  },
+  "Un mariage sans dessert ?": {
+    "file": "metiers-03",
+    "alt": "Un pâtissier et un livreur préparent la livraison du gâteau."
+  },
+  "La montre de grand-mère": {
+    "file": "metiers-04",
+    "alt": "Une cliente demande à la bijoutière où faire réparer sa montre."
+  },
+  "Un matin sur l’alpage": {
+    "file": "metiers-05",
+    "alt": "Le berger et le fromager commencent leur journée à l’alpage."
+  },
+  "Un piano dans l’escalier": {
+    "file": "metiers-06",
+    "alt": "Deux déménageurs transportent un piano dans un escalier."
+  },
+  "Le bus du marché": {
+    "file": "metiers-07",
+    "alt": "Un mécanicien examine la roue du bus."
+  },
+  "Deux urgences dans la cuisine": {
+    "file": "metiers-08",
+    "alt": "Monsieur Van découvre deux problèmes dans sa cuisine."
+  },
+  "Les consignes du cirque": {
+    "file": "metiers-09",
+    "alt": "Une jongleuse et un funambule présentent leurs numéros."
+  },
+  "Le chat sur le toit": {
+    "file": "metiers-10",
+    "alt": "Le pompier rapporte le petit chat à la vendeuse."
+  },
+  "Des pommes pour la cantine": {
+    "file": "metiers-11",
+    "alt": "Deux agriculteurs apportent des pommes au cuisinier de la cantine."
+  },
+  "Un hôtel pour le chien aussi": {
+    "file": "metiers-12",
+    "alt": "Le réceptionniste de l’hôtel répond au téléphone."
+  },
+  "Le sourire sur l’affiche": {
+    "file": "metiers-13",
+    "alt": "Un dentiste présente le brossage des dents aux élèves."
+  },
+  "Deux chiffres inversés": {
+    "file": "metiers-14",
+    "alt": "Le facteur remet une lettre au jardinier."
+  },
+  "Du raisin sur le site": {
+    "file": "metiers-15",
+    "alt": "Les deux frères regardent une photo de raisin à l’écran."
+  },
+  "Un banc pour le parc": {
+    "file": "metiers-16",
+    "alt": "Une enfant montre le dessin du banc au menuisier et au peintre."
+  },
+  "Concert sur le bateau": {
+    "file": "metiers-17",
+    "alt": "Une violoniste joue près d’un matelot sur le bateau."
+  },
+  "Le manteau oublié": {
+    "file": "metiers-18",
+    "alt": "Le caissier et la vendeuse retrouvent un manteau oublié."
+  },
+  "Annonce à la gare": {
+    "file": "metiers-19",
+    "alt": "Un contrôleur vérifie un billet dans le train à l’arrêt."
+  },
+  "Le mot de passe de la classe": {
+    "file": "metiers-20",
+    "alt": "Rania n’arrive pas à accéder à son ordinateur."
+  },
+  "Les gants du spectacle": {
+    "file": "metiers-21",
+    "alt": "Le gantier prend les mesures de la jongleuse."
+  },
+  "Un chemin sûr pour l’école": {
+    "file": "metiers-22",
+    "alt": "Un policier aide une classe à traverser la rue."
+  },
+  "Le prix des menus": {
+    "file": "metiers-23",
+    "alt": "Le serveur et le comptable vérifient les tickets du restaurant."
+  },
+  "Le carnet de voyage": {
+    "file": "metiers-24",
+    "alt": "Un explorateur montre ses dessins aux élèves."
+  },
+  "Mon premier salaire": {
+    "file": "metiers-25",
+    "alt": "Sofia offre une montre à son père."
   }
 }
