@@ -179,3 +179,16 @@ test('CE A1 · une illustration WebP individuelle par situation, commune aux deu
     }
   }
 })
+
+test('CE A1.6 et A1.7 · le premier QCM montre trois images, repères ou panneaux',()=>{
+  const {a1Visuals}=get('fle/lectures/a1/choices')
+  for(const unit of ['adresse','logements','a1-l04','a1-l05','reparateurs','pannes']) {
+    for(const [title,,,[prompt,,...values]] of illustratedReadings[unit]) {
+      const {kind,images}=a1Visuals(prompt,values)
+      assert.notEqual(kind,'bulle',title)
+      assert.notEqual(kind,'mot',title)
+      assert.equal(new Set(images).size,3,title)
+      for(const image of images) assert.match(image,/\.webp$/,title)
+    }
+  }
+})

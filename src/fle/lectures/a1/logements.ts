@@ -125,7 +125,7 @@ export const logements: Lecture[] = [
     "Tout dans une pièce ou presque",
     "Je m’appelle Leïla. À Genève, je vis seule dans un studio. Dans la pièce principale, je prépare mes repas, je mange et je dors. La douche est dans une petite salle de bains pour moi seule.",
     "Avant de signer à Genève, Leïla visite un foyer avec une chambre et une douche pour tout l’étage. Elle choisit finalement le studio de l’agence. « J’aime habiter seule. Je cuisine, je mange et je dors dans la même pièce. Une porte sépare cette pièce de ma salle de bains privée. Au foyer, je dois partager la douche. »",
-    ["Quel logement Leïla choisit-elle à Genève ?", "Elle choisit un studio.", "un studio", "un foyer", "un chalet"],
+    ["Quel logement Leïla choisit-elle à Genève ?", "Elle choisit un studio.", "un studio", "une ferme", "un chalet"],
     ["Avec combien de colocataires Leïla vit-elle ?", "Elle vit seule, sans colocataire.", "0", "1", "2"],
     ["Combien de pièces principales compte le studio de Leïla ?", "Il y a une seule pièce principale.", "1", "2", "3"],
     ["Où Leïla prépare-t-elle ses repas ?", "Elle cuisine dans la pièce principale.", "dans la pièce principale", "dans le couloir", "au foyer"],

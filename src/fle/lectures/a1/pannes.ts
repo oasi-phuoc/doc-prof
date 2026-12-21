@@ -137,7 +137,7 @@ export const pannes: Lecture[] = [
     "Le vélo de Clara est enfermé",
     "À Lucerne, Clara veut prendre son vélo pour aller au cours. La clé du local à vélos manque. Celle de l’appartement est dans son sac. Le concierge prête une autre clé ce matin.",
     "Lucerne, carnet de Clara\nCours à 9 h 30. J’y vais à vélo. Dans mon sac, je trouve la clé de l’appartement mais pas celle du local à vélos. Je demande une autre clé au concierge. Sa réponse est sur la porte de la loge. « Ce matin, prêt d’un double entre 8 h et 9 h. Rapportez la clé après avoir sorti le vélo. »",
-    ["Que veut sortir Clara du local ?", "Clara veut sortir son vélo.", "son vélo", "sa voiture", "sa valise"],
+    ["Que veut-elle sortir du local à vélos pour aller au cours ?", "Clara veut sortir son vélo.", "son vélo", "sa voiture", "sa valise"],
     ["Où Clara veut-elle se rendre avec son vélo ?", "Elle veut aller au cours.", "au cours", "au marché", "à la plage"],
     ["Quelle clé manque à Clara ce matin ?", "La clé du local à vélos manque.", "celle du local à vélos", "celle de l’appartement", "celle du bureau"],
     ["Où Clara trouve-t-elle la clé de son appartement ?", "Elle la trouve dans son sac.", "dans son sac", "dans le local", "à la loge"],
