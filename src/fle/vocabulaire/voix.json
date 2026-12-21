@@ -103,20 +103,6 @@
         "A2"
       ]
     },
-    "une ville de résidence": {
-      "text": "une ville de résidence",
-      "src": "/lib/audio/vocabulaire/fle/167466875e9bfa7e-v4.mp3",
-      "tag": "v4",
-      "speed": 0.7,
-      "modelId": "eleven_v4",
-      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
-      "generationId": "MDFlOS33ZHj3ypVsntqB",
-      "sha256": "167466875e9bfa7e54b4bbb28db2f357b54e242ef023b51605d3a20c23fd3800",
-      "credits": 21.999999999999996,
-      "levels": [
-        "A1"
-      ]
-    },
     "une profession": {
       "text": "une profession",
       "src": "/lib/audio/vocabulaire/fle/8801d8b8dd26d0d9-v4.mp3",
@@ -11781,6 +11767,62 @@
       "levels": [
         "A1"
       ]
+    },
+    "un voyageur": {
+      "text": "un voyageur",
+      "src": "/lib/audio/vocabulaire/fle/f2c7fbe7be861ddf-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "6pODdWGbEpfcPnR5Urhl",
+      "sha256": "f2c7fbe7be861ddfdd36a45f73e4ecde8ea8335512e2f643cb1803677e9fa266",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une carte journalière": {
+      "text": "une carte journalière",
+      "src": "/lib/audio/vocabulaire/fle/e5b626694933b1ad-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Q4HEjKFzvTaGlqtTNZ8k",
+      "sha256": "e5b626694933b1addb64f343f57cbdcb0911c280f7e160bdc6c1b990f73c8834",
+      "credits": 21,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un valideur": {
+      "text": "un valideur",
+      "src": "/lib/audio/vocabulaire/fle/c28ea9050ee9d8b9-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "HHctY0GdhO143xbLNI0H",
+      "sha256": "c28ea9050ee9d8b937ff4627e8c8b10533768e15b766ef1f009ea0d7f985f014",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le domicile": {
+      "text": "le domicile",
+      "src": "/lib/audio/vocabulaire/fle/56ce489fd8e6dbf1-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "CNT39QAOlU8fpLccqaOz",
+      "sha256": "56ce489fd8e6dbf1253a6025292bd86e788ed08ebe33dd87131fdb8e3aebb2d4",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
@@ -11890,6 +11932,20 @@
       "credits": 7,
       "levels": [
         "A2"
+      ]
+    },
+    "une ville de résidence": {
+      "text": "une ville de résidence",
+      "src": "/lib/audio/vocabulaire/fle/167466875e9bfa7e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MDFlOS33ZHj3ypVsntqB",
+      "sha256": "167466875e9bfa7e54b4bbb28db2f357b54e242ef023b51605d3a20c23fd3800",
+      "credits": 21.999999999999996,
+      "levels": [
+        "A1"
       ]
     }
   }
