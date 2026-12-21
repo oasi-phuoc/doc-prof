@@ -416,7 +416,10 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
     // deux documents au même numéro pour ne pas écraser le travail de rédaction.
     const linked = ['identite','nationalites','metiers','a1-l02'].includes(unit)
     if (readings && !linked) {
-      const name = {'a1-l03':'invitations','a1-l04':'pieces','a1-l05':'appareils','a1-l06':'immeuble','a1-l07':'cours','a1-l08':'toilette'}[unit] ?? unit
+      const name = {
+        'a1-l03':'invitations', 'a1-l04':'pieces', 'a1-l05':'appareils',
+        'a1-l06':'immeuble', 'a1-l07':'cours', 'a1-l08':'toilette', 'a1-l09':'collegues',
+      }[unit] ?? unit
       const originals = get('fle/ecriture/a1/'+name)[name]
       assert.deepEqual(bank, originals)
       for(const advanced of [false,true]) {
@@ -454,7 +457,9 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
         assert.ok(student.includes(advanced ? 'Avancé' : 'Facile'),note)
         assert.ok(student.includes(advanced ? plus : easy),note)
         const clock = bank[i][7]
-        if (clock) {
+        assert.ok(bank[i].slice(0,7).every(value=>value.trim().length>0), note)
+        if (clock !== undefined) {
+          assert.ok(['2h30','5h10','8h15','9h45'].includes(clock), note)
           const src = '/lib/images/grammaire/fle/supports/horloge-'+clock+'.webp'
           assert.ok(require('node:fs').existsSync(root+'/public'+src),note)
           assert.ok(student.includes(src) && key.includes(src),note)
@@ -478,7 +483,7 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
     assert.equal(new Set(draws).size,24,unit)
     assert.ok(!draws.includes(0) && draws.includes(24),unit)
   }
-  const lessons = ['01','02','21','22','03','04','05','06','07','08']
+  const lessons = ['01','02','21','22','03','04','05','06','07','08','09']
   for (const lesson of lessons) {
     for (const unit of subthemes['fle-a1-l'+lesson]) assert.ok(writingBank(unit),unit)
   }

@@ -32,6 +32,9 @@ import { rituels } from './a1/rituels'
 import { toilette } from './a1/toilette'
 import { troisRepas } from './a1/troisRepas'
 import { quotidien } from './a1/quotidien'
+import { outilsBureau } from './a1/outilsBureau'
+import { collegues } from './a1/collegues'
+import { entreprise } from './a1/entreprise'
 
 // Le titre relie la tâche au bon document, même après un changement d’ordre.
 // Les deux consignes et les deux corrigés sont rédigés séparément.
@@ -80,6 +83,9 @@ const banks: Record<string, Ecrit[]> = {
   'a1-l08': toilette,
   troisRepas,
   quotidien,
+  outilsBureau,
+  'a1-l09': collegues,
+  entreprise,
 }
 
 export function writingBank(unit: string): Ecrit[] | undefined {
