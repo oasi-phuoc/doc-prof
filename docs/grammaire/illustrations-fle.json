@@ -279,6 +279,9 @@
     }
   },
   "vocabulaireA1": {
+    "foyer": "c9d84a8b7b07dc1439d1ab3206411d2e207e692fe663513691aced188f9657e5",
+    "amour": "efbc151075a945eac4a9f017d86c0723eeed457f2225bd5a2e81861719de012c",
+    "personne": "5f00651cb0cb15324eb94fee6dfdba046a90d74a6f70c7c65bca0df8fab03799",
     "climatisation": "2f6685d1c8fff7dd180db2f7577209e3e2ceb32ba7177e34a93fb3b5b92698a9",
     "carte-visite": "b9ea076cd21f994052fe431baaa5ddd483095dfbf6ff3f5270bf75bcc689efa0",
     "trousse-soins": "ddb99b6bceed61c379efc7d06a747b4e5e2175d2df54c9e12e4638b26ff3e482",
