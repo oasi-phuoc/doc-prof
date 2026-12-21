@@ -5978,6 +5978,146 @@
       "levels": [
         "A1"
       ]
+    },
+    "une table": {
+      "text": "une table",
+      "src": "/lib/audio/vocabulaire/fle/7aab3154f77b417f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "KGdmPavsUAEROJXtzs6T",
+      "sha256": "7aab3154f77b417ff2925528eafc1ec55e82726daeeaa59cfe585c7071f0a6fc",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une carte bancaire": {
+      "text": "une carte bancaire",
+      "src": "/lib/audio/vocabulaire/fle/ea744cafa26a5e12-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MkIGsDSt8ZTi7EKaGUBf",
+      "sha256": "ea744cafa26a5e12d674a54bb2da864b8f11a600770a20da5ade11c8a202be8e",
+      "credits": 18,
+      "levels": [
+        "A2"
+      ]
+    },
+    "la monnaie": {
+      "text": "la monnaie",
+      "src": "/lib/audio/vocabulaire/fle/7116cbfb36221c02-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "t6Fd3qJZc7YCh9HA41Js",
+      "sha256": "7116cbfb36221c02005fd5e939f8e93466115f08356a9f93a33631f7df2a1674",
+      "credits": 10,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un reçu": {
+      "text": "un reçu",
+      "src": "/lib/audio/vocabulaire/fle/7bbeb8b0b4df7246-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MpHdpgUa3TRlx4NBEy7G",
+      "sha256": "7bbeb8b0b4df72464a961f6c0a112d1478c166697654e58a7060bc32d8de18b4",
+      "credits": 7,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un camion": {
+      "text": "un camion",
+      "src": "/lib/audio/vocabulaire/fle/62f8d111fce18c3c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "OtiUf3ncKbf9EBTj8vWT",
+      "sha256": "62f8d111fce18c3cea0e6aeb5477a22fc2e5cbbee17e85fd57c0ec090746341e",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un timbre": {
+      "text": "un timbre",
+      "src": "/lib/audio/vocabulaire/fle/dc7c7e33ea13998a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "WMpu9phplUCVY7u1vzkJ",
+      "sha256": "dc7c7e33ea13998a8eb2e4bba0355dfa2a121b7c806a8dabb481c2eb5d1074e7",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un carton": {
+      "text": "un carton",
+      "src": "/lib/audio/vocabulaire/fle/0713264fb2acb1ee-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ukf7necdUB2QgeD45vNX",
+      "sha256": "0713264fb2acb1eeacc16c93a3eafd829c911a006cefc02b8ad23d42efed53df",
+      "credits": 9,
+      "levels": [
+        "A2"
+      ]
+    },
+    "une camionnette": {
+      "text": "une camionnette",
+      "src": "/lib/audio/vocabulaire/fle/009c82296267822b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "r8kxGtxVL5qutNobedSW",
+      "sha256": "009c82296267822b01b11b42cc7d22dc0624c2635a93b100144bb5c30474835e",
+      "credits": 15,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un téléphone": {
+      "text": "un téléphone",
+      "src": "/lib/audio/vocabulaire/fle/03ff35caa6324114-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "1W619Lz2FtfsRZsjoutt",
+      "sha256": "03ff35caa6324114b414c6444e2139e942ef4f7a5dfd01a8cf828963a0656abe",
+      "credits": 12,
+      "levels": [
+        "A2"
+      ]
+    },
+    "un billet de banque": {
+      "text": "un billet de banque",
+      "src": "/lib/audio/vocabulaire/fle/36d78e4b5179b894-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "z774Cd2d2Bm30nuHLqF0",
+      "sha256": "36d78e4b5179b89468ce691fcf97caa4e7a02bc587d8d65c1265d7ae02f63461",
+      "credits": 19,
+      "levels": [
+        "A2"
+      ]
     }
   },
   "archives": {
