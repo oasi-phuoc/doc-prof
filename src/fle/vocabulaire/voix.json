@@ -10675,6 +10675,174 @@
       "levels": [
         "A1"
       ]
+    },
+    "un bracelet": {
+      "text": "un bracelet",
+      "src": "/lib/audio/vocabulaire/fle/812f82105301f9d8-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "FNKCjZr0hBpZg6reAzjB",
+      "sha256": "812f82105301f9d85804434420a654bde8f2996bc9da91b44d787f8ee3eb3660",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un collier": {
+      "text": "un collier",
+      "src": "/lib/audio/vocabulaire/fle/3bd886a4faa6bf2b-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "onYJrysaob3Ql29UsHSL",
+      "sha256": "3bd886a4faa6bf2bee59b07501c66ae714615e8a920047c527b350f1fe05c79f",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une bague": {
+      "text": "une bague",
+      "src": "/lib/audio/vocabulaire/fle/e870d1613890b0fa-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "gzQljuY5V9O5I3GwfvAh",
+      "sha256": "e870d1613890b0fa0810220e20f04138ae472731ad069420c0220df50c895cad",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "des boucles d’oreilles": {
+      "text": "des boucles d’oreilles",
+      "src": "/lib/audio/vocabulaire/fle/72875e97a1e203b5-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Y0OuYCGtftgcfvjHDyrg",
+      "sha256": "72875e97a1e203b588686a7e6644a4afe15975f1984ea398dce0ac148f53ea65",
+      "credits": 22,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un porte-monnaie": {
+      "text": "un porte-monnaie",
+      "src": "/lib/audio/vocabulaire/fle/dd37876b190cf71a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "1Enr5bE2knm8qwMEpcdN",
+      "sha256": "dd37876b190cf71a55ea7716ebd42286e9250343b8b500d8065fd8e190799bdb",
+      "credits": 16,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un sac à main": {
+      "text": "un sac à main",
+      "src": "/lib/audio/vocabulaire/fle/fd5cd07daddb57ed-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "d5JoyU7VQJbfXJM3PPQe",
+      "sha256": "fd5cd07daddb57edb14f9e25bf004c3f58566abe70f2b22744b59c343997f7c5",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "des lunettes de soleil": {
+      "text": "des lunettes de soleil",
+      "src": "/lib/audio/vocabulaire/fle/263462be6906f907-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "GrYd8e0BfURb7LhTeln7",
+      "sha256": "263462be6906f9075d87176e93673e5adb3c24c1e51429e9a1411e3cff78e4ac",
+      "credits": 22,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un foulard": {
+      "text": "un foulard",
+      "src": "/lib/audio/vocabulaire/fle/61b082965d46fa3a-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "UXHpjWuSM7NJlgeTWAxK",
+      "sha256": "61b082965d46fa3a99fc8ca4f2e4474957fe1e4fa05bcdbe2b9686266452dc5e",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un chapeau": {
+      "text": "un chapeau",
+      "src": "/lib/audio/vocabulaire/fle/b2572ce65e880dbe-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "JO1A4ezcgYcQflHyUKVT",
+      "sha256": "b2572ce65e880dbe822edfb62b8972ae9dd05c4ff2c2b015659f9ce9573dc4ff",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "rouge": {
+      "text": "rouge",
+      "src": "/lib/audio/vocabulaire/fle/22f4f0fa64fc3c45-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "hV52ngkVX5zc11ZZAx3y",
+      "sha256": "22f4f0fa64fc3c45b1cdbcdcaf0f0c871a9a57f5cb2dbe40bd8c471d47ff1143",
+      "credits": 5,
+      "levels": [
+        "A1"
+      ]
+    },
+    "bleu": {
+      "text": "bleu",
+      "src": "/lib/audio/vocabulaire/fle/435a8653d0be7192-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "7l2zUwOCBwKVi8O6ToiA",
+      "sha256": "435a8653d0be719236c52360b6965235a11915fb7014eaf65ff0a47154957c4d",
+      "credits": 4,
+      "levels": [
+        "A1"
+      ]
+    },
+    "jaune": {
+      "text": "jaune",
+      "src": "/lib/audio/vocabulaire/fle/01b45f328ac3d2b2-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "cGC9PSgC5uNlTVCoGio1",
+      "sha256": "01b45f328ac3d2b2fae83f473e80fda3f6c395dabef484337723e27faae3cc90",
+      "credits": 5,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
