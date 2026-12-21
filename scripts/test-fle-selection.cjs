@@ -497,7 +497,8 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
           assert.ok(require('node:fs').existsSync(root+'/public'+src),note)
           assert.ok(student.includes(src) && key.includes(src),note)
         }
-        assert.ok(student.includes(instruction) && key.includes(instruction),note)
+        // Les verbes et les nombres peuvent être balisés dans la consigne.
+        for (const page of [student,key]) assert.ok(page.replace(/<\/?strong>|<span class="worksheet-numeral">|<\/span>/g,'').includes(instruction),note)
         assert.doesNotMatch(student,/Exemple de réponse|fd-key|undefined/)
         assert.ok(key.includes(answer),note)
         assert.equal((student.match(/class="fle-line"/g)??[]).length,advanced ? 10 : 7,note)

@@ -192,3 +192,37 @@ test('CE A1.6 et A1.7 · le premier QCM montre trois images, repères ou panneau
     }
   }
 })
+
+test('A1.1 · la même scène accompagne la lecture et l’écriture guidée, en facile et en avancé',()=>{
+  const {readingScene}=get('fle/lectures/a1/readingScene')
+  const {ScenarioPage}=get('fle/scenarios/ScenarioPage')
+  const {createElement:h}=require('react')
+  const {renderToStaticMarkup:html}=require('react-dom/server')
+  const {scenesA1}=require('../docs/grammaire/illustrations-fle.json')
+  const originals=new Set()
+  const files=new Set()
+  for(const [scenario,[title,,,task,,challenge]] of writingBank('identite').entries()){
+    for(const instruction of [task,challenge])assert.ok(instruction.split('?').length>=3,title)
+    const image=readingScene(title)
+    if(scenario>=10)continue
+    assert.ok(image,title)
+    const [src,alt]=image
+    assert.ok(alt.length>15,title)
+    const name=require('node:path').basename(src,'.webp')
+    const data=require('node:fs').readFileSync(root+'/public'+src)
+    assert.equal(data.toString('ascii',8,12),'WEBP',title)
+    assert.ok(data.includes(Buffer.from('ALPH')),title)
+    assert.match(scenesA1[name],/^[a-f0-9]{64}$/,title)
+    originals.add(scenesA1[name])
+    files.add(require('node:crypto').createHash('sha256').update(data).digest('hex'))
+    for(const part of ['CE','PE']) for(const advanced of [false,true]) for(const correction of [false,true]){
+      const face={unit:'identite',part,options:{scenario,advanced,writingRevision:1}}
+      const page=html(h(ScenarioPage,{face,level:'A1',correction}))
+      assert.equal(page.split('class="fd-reading-scene"').length-1,1,title)
+      assert.ok(page.includes(src) && page.includes(alt),title)
+      assert.equal(page.includes('fd-key'),correction,title)
+    }
+  }
+  assert.equal(originals.size,10)
+  assert.equal(files.size,10)
+})

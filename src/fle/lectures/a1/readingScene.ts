@@ -1,3 +1,5 @@
+import originals from './scenes.json'
+
 // Chaque scène accompagne les deux versions de la même lecture, quel que soit le tirage.
 type Scene = [image: string, description: string]
 const scenes: Record<string, Scene> = {
@@ -203,6 +205,10 @@ const scenes: Record<string, Scene> = {
   "La dernière ligne du bilan": ["/lib/images/vocabulaire/maison/radiateur.webp", "Un radiateur blanc avec des panneaux verticaux."],
 }
 
-export function readingScene(title: string) {
+const drawings = new Map(Object.entries(originals))
+
+export function readingScene(title: string): Scene | undefined {
+  const drawing = drawings.get(title)
+  if (drawing) return ['/lib/images/grammaire/fle/lectures/a1/scenes/' + drawing.file + '.webp', drawing.alt]
   return Object.hasOwn(scenes, title) ? scenes[title] : undefined
 }
