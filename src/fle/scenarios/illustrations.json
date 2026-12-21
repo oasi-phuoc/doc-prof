@@ -48,5 +48,10 @@
   "metiers/07": {"title":"Un rendez-vous à deux","people":[["Daria",20,23,9,49],["L’invité",79,18,92,45]]},
   "metiers/08": {"title":"Le cahier de liaison","people":[["Zoé",21,20,10,48],["Léo",78,19,92,45]]},
   "metiers/09": {"title":"Une visite de groupe","people":[["Le visiteur",24,20,9,46],["La guide",69,19,72,42]]},
-  "metiers/10": {"title":"Un échange de services","people":[["Rui",25,20,10,46],["La partenaire",79,23,92,48]]}
+  "metiers/10": {"title":"Un échange de services","people":[["Rui",25,20,10,46],["La partenaire",79,23,92,48]]},
+  "metiers/11": {"title":"Une erreur sur le site","people":[["L’usager",26,22,9,47],["L’assistance",79,23,92,49]]},
+  "metiers/12": {"title":"Un conseil sur le forum","people":[["Le camarade",25,22,10,47],["La camarade",73,22,91,47]]},
+  "metiers/13": {"title":"Une question pour le journal","people":[["La journaliste",20,23,10,49],["Le témoin",74,19,92,44]]},
+  "metiers/14": {"title":"Le panneau des ateliers","people":[["La participante",20,21,9,47],["L’animateur",76,19,92,45]]},
+  "metiers/15": {"title":"Une boîte à idées","people":[["Le visiteur",22,20,9,45],["La responsable",84,23,94,49]]}
 }
