@@ -11,7 +11,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 
 | Niveau | Leçons | Sous-thèmes | Banques dédiées | À reprendre | Situations dédiées | Textes des deux versions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A1 | 24 | 81 | 23 | 58 | 575 | 1150 |
+| A1 | 24 | 81 | 24 | 57 | 600 | 1200 |
 | A2 | 24 | 55 | 15 | 40 | 375 | 750 |
 
 ## A1
@@ -26,7 +26,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.6 · J’habite dans un appartement. | L’adresse<br>Les types de logement<br>Les pièces et l’extérieur | — |
 | A1.7 · Ça ne marche pas ! | Les appareils de la maison<br>Les réparateurs<br>Les pannes et les problèmes domestiques | — |
 | A1.8 · Respectons notre immeuble ! | L’immeuble<br>Les qualités des voisins<br>Les règles de voisinage (texte seul)<br>Les animaux domestiques (texte seul)<br>Les règles de la classe (texte seul) | — |
-| A1.9 · Le cours commence à quelle heure ? | — | Les cours et les horaires<br>Se repérer dans l’école<br>Le matériel et les consignes<br>Les devoirs et les examens<br>L’inscription et la carte d’étudiant |
+| A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires (texte seul) | Se repérer dans l’école<br>Le matériel et les consignes<br>Les devoirs et les examens<br>L’inscription et la carte d’étudiant |
 | A1.10 · Je me couche tôt. | — | Les moments de la journée<br>Les habitudes du matin et du soir<br>La toilette et les vêtements<br>Les trois repas<br>Les activités du quotidien |
 | A1.11 · C’est une collègue sérieuse. | — | Les outils du bureau<br>Les collègues<br>Dans l’entreprise |
 | A1.12 · Ça me plaît ! | — | Essayer un vêtement<br>Choisir un cadeau<br>Choisir une couleur<br>Les accessoires<br>Les matières<br>Les vêtements et les accessoires |
@@ -285,6 +285,36 @@ Une image individuelle par situation, commune aux deux niveaux. Les descriptions
 | 23. La fenêtre du fond | Dans une salle à La Chaux-de-Fonds, une femme ouvre une fenêtre. Une autre personne tient une pile de feuilles près d’un gros dictionnaire. |
 | 24. Un repas à expliquer | Trois adultes animent une présentation de cuisine en classe. L’une lit une fiche, un autre désigne des légumes, le troisième se tient près du tableau. |
 | 25. Le cahier du vendredi | Un apprenant pose un cahier avec un signet sur un bureau. Une formatrice corrige une autre page à l’aide d’un crayon de couleur à Martigny. |
+
+### A1.9 · Les cours et les horaires
+
+| Situation | Description de l’image à créer |
+| --- | --- |
+| 1. Un matin sans maths | Dans une cuisine valaisanne, un frère et sa sœur comparent deux horaires devant leur père qui tient ses clés de voiture. |
+| 2. Le dessin après le repas | Une élève à la cantine de Bex consulte un programme à côté de son plateau et d’une pochette de dessin. Elle envoie un message. |
+| 3. Deux messages à la gare | Un adulte sur le quai de Sierre compare deux notifications sur son téléphone avec une note dans son agenda. Train régional à l’arrière-plan. |
+| 4. La semaine de nuit | À Viège, une femme en tenue de travail de nuit coche une case sur un formulaire de langue. Un sac de sport et un réveil sont près d’elle. |
+| 5. Le bassin réservé | Dans une piscine de Monthey, un nageur adulte rejoint sa fille et une dame âgée derrière la vitre de la cafétéria. Un employé nettoie le bord du bassin. |
+| 6. L’atelier du marché | Des adultes choisissent des légumes avec un cuisinier au marché de Sion. Des tabliers dépassent des paniers. |
+| 7. Un vendredi sur deux | Un lecteur inscrit trois rendez-vous sur une page de calendrier à Yverdon, avec un roman ouvert et un marque-page. |
+| 8. Le rendez-vous de Lise | À Nyon, une élève attend près d’une voiture d’auto-école devant la poste, son téléphone à la main. Le moniteur est côté passager. |
+| 9. La répétition en deux groupes | Un choriste ouvre une salle de répétition à Fribourg. Des partitions sont réparties sur deux rangées de pupitres. |
+| 10. Le car du village | Une étudiante avec son classeur quitte un centre de cours à Evolène. Au bout de la rue bordée de chalets, un car postal attend. |
+| 11. Les deux réveils | Deux sœurs se parlent par ordinateur depuis deux logements différents. Deux pendules en arrière-plan ont une heure d’écart. |
+| 12. Un créneau à la crèche | Une mère avec une pochette de couture retrouve sa petite fille à la halte-garderie de Renens. L’enfant lui tend un dessin. |
+| 13. Le samedi de secours | Un formateur examine la cour mouillée à Bienne, téléphone en main. Des vélos et des casques sont rangés sous un abri. |
+| 14. La coupure de midi | Des adultes préparent un CV sur ordinateur à Sion. Dans le fond de la salle, deux chaises se font face pour simuler un entretien. |
+| 15. Trois dates sur une carte | Une danseuse et la responsable d’un studio d’Aigle vérifient une carte à trois cases dont deux sont cochées, devant un miroir mural. |
+| 16. Un rendez-vous de dix minutes | Deux familles attendent devant une classe à Sierre. Une enseignante consulte une feuille de rendez-vous sur une planchette. |
+| 17. La batterie du téléphone | Un étudiant branche son téléphone près d’un appareil photo et d’un sac de cours. Une horloge murale marque deux heures de l’après-midi. |
+| 18. Les portes ouvertes | Une visiteuse tient un programme illustré par un pain et des ciseaux devant un stand d’information dans une école professionnelle de Delémont. |
+| 19. Une journée sur les pistes | À Zinal, un débutant assis sur un banc ferme ses chaussures de ski. Des moniteurs accueillent deux groupes près d’un magasin de location. |
+| 20. Un cours en deux langues | Une participante s’entraîne sur un mannequin de secourisme avec un formateur. Deux programmes de couleurs différentes sont posés près de la trousse de secours. |
+| 21. Une invitation à essayer | Une femme façonne un petit bol en terre pendant un atelier à Morges. Une employée présente le programme des cours. |
+| 22. Le cours dans le parc | Dans un parc de Vevey, une formatrice montre des feuilles à des adultes en manteau. Un élève arrive avec un petit plan papier. |
+| 23. Le cours à réécouter | Une apprenante et un camarade écoutent sur ordinateur un enseignant devant un tableau de calcul. Un carnet de questions est ouvert. |
+| 24. Un horaire de fête | Un adulte rectifie son agenda de cours au passage de juillet à août. De petits fanions suisses décorent la salle à Porrentruy. |
+| 25. Le dernier passage | Trois duos avec des rubans rouges, verts et bleus attendent près d’une petite scène de théâtre à Sierre. Une spectatrice arrive au fond. |
 
 ## Actualiser le suivi
 
