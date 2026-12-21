@@ -162,7 +162,7 @@ test('CE A1 · une illustration WebP individuelle par situation, commune aux deu
   const {createElement:h}=require('react')
   const {renderToStaticMarkup:html}=require('react-dom/server')
   const hashes=new Set()
-  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06']) {
+  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites']) {
     for(const [scenario,[title,easy,advancedText]] of a1Readings[unit].entries()) {
       const [src,alt]=readingScene(title)
       assert.match(src,/^\/lib\/images\/.+\.webp$/)
@@ -185,7 +185,7 @@ test('CE A1 · une illustration WebP individuelle par situation, commune aux deu
 
 test('CE A1.6 à A1.8 · le premier QCM montre trois images, repères ou panneaux',()=>{
   const {a1Visuals}=get('fle/lectures/a1/choices')
-  for(const unit of ['adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06']) {
+  for(const unit of ['adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites']) {
     for(const [title,,,[prompt,,...values]] of illustratedReadings[unit]) {
       const {kind,images}=a1Visuals(prompt,values)
       assert.notEqual(kind,'bulle',title)

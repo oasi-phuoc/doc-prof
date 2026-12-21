@@ -34,7 +34,7 @@ function picture(word:string) {
       if (lesson.level !== 'A1') continue
       for (const [unit] of unitTitles('fle-'+lesson.id) ?? []) {
         for (const card of wordBank(lesson,unit)) {
-          if (card.image && !pictures.has(card.word)) pictures.set(card.word,card.image)
+          if (card.image?.startsWith('/lib/images/') && !pictures.has(card.word)) pictures.set(card.word,card.image)
         }
       }
     }
@@ -131,6 +131,45 @@ const buffet:Record<string,string> = {
 }
 
 const home:Record<string,string> = {
+  'un portefeuille':'/lib/images/grammaire/fle/parcours/a2-mot-portefeuille',
+  'un agenda':'/lib/images/grammaire/fle/lexique/agenda',
+  'un diplôme':'/lib/images/grammaire/fle/parcours/a2-mot-diplome',
+  'un passeport':'/lib/images/grammaire/fle/lexique/passeport',
+  'un badge':'/lib/images/grammaire/fle/parcours/a2-mot-badge',
+  'les grands-parents':'/lib/images/grammaire/fle/famille/grands-parents',
+  'les jumeaux':'famille-personnes/jumeaux',
+  'les mariés':'/lib/images/grammaire/fle/famille/maries',
+  'une violoniste':'/lib/images/grammaire/fle/lexique/violoniste',
+  'une bijoutière':'/lib/images/grammaire/fle/vocabulaire/metier-bijoutiere',
+  'une aide-soignante':'/lib/images/grammaire/fle/vocabulaire/metier-aide-soignante',
+  'un pâtissier':'/lib/images/grammaire/fle/vocabulaire/metier-patissier',
+  'un déménageur':'/lib/images/grammaire/fle/vocabulaire/metier-demenageur',
+  'un électricien':'/lib/images/grammaire/fle/vocabulaire/metier-electricien',
+  'l’électricien':'/lib/images/grammaire/fle/vocabulaire/metier-electricien',
+  'un plombier':'/lib/images/grammaire/fle/lexique/plombier',
+  'le plombier':'/lib/images/grammaire/fle/lexique/plombier',
+  'au plombier':'/lib/images/grammaire/fle/lexique/plombier',
+  'plombier':'/lib/images/grammaire/fle/lexique/plombier',
+  'un matelot':'/lib/images/grammaire/fle/vocabulaire/metier-matelot',
+  'un horloger':'/lib/images/grammaire/fle/vocabulaire/metier-horloger',
+  'un cuisinier':'/lib/images/grammaire/fle/vocabulaire/metier-cuisinier',
+  'un berger':'/lib/images/grammaire/fle/vocabulaire/metier-berger',
+  'un serveur':'/lib/images/grammaire/fle/parcours/a2-mot-serveur',
+  'le peintre':'metiers/peintre',
+  'au peintre':'metiers/peintre',
+  'le menuisier':'metiers/menuisier',
+  'au menuisier':'metiers/menuisier',
+  'le serrurier':'/lib/images/tcf/catalogue/metiers/serrurier',
+  'serrurier':'/lib/images/tcf/catalogue/metiers/serrurier',
+  'à l’accueil':'/lib/images/maths/reperage/scenes/accueil',
+  'un cendrier':'maison/cendrier',
+  'un journal':'objets/journal',
+  'un cahier':'ecole-bureau/cahier',
+  'une enveloppe':'argent-administration/enveloppe',
+  'un arrosoir':'outils/arrosoir',
+  'un balai':'objets/balai',
+  'une pelle':'outils/pelle',
+  'une réunion':'/lib/images/grammaire/fle/parcours/a2-mot-reunion',
   'des clés':'/lib/images/grammaire/fle/parcours/a2-mot-cle',
   'en ascenseur':'maison/ascenseur',
   'par un ascenseur':'maison/ascenseur',
