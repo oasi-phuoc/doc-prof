@@ -11011,6 +11011,174 @@
       "levels": [
         "A1"
       ]
+    },
+    "la soie": {
+      "text": "la soie",
+      "src": "/lib/audio/vocabulaire/fle/a92cebd22c47d83e-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "97NbPbLlLxq8K3gryUWZ",
+      "sha256": "a92cebd22c47d83e7ffc4e3fc812bd6bacd2a5b9359811da71729928280d9fed",
+      "credits": 7,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le velours": {
+      "text": "le velours",
+      "src": "/lib/audio/vocabulaire/fle/0e94304e3c66fa83-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "QtEX91NZUaWMbpiM5ZvU",
+      "sha256": "0e94304e3c66fa833920c2d2ef2a5eb752105b99d1f77ac8f93e41ca2cc8dc76",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le caoutchouc": {
+      "text": "le caoutchouc",
+      "src": "/lib/audio/vocabulaire/fle/fe4b5da4e002dd50-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "iA9t4zQddOKXDFJeWor7",
+      "sha256": "fe4b5da4e002dd5042b85e38e05b142eaafdcd64e70b2b56ebe136d8572ddd7a",
+      "credits": 13,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un bandeau": {
+      "text": "un bandeau",
+      "src": "/lib/audio/vocabulaire/fle/a8d5c9035553c064-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "QWlQ2ibtIKGwY4SZIYd0",
+      "sha256": "a8d5c9035553c064f91b8bc1a91fac881abb84bc5e3065afd1229f066b7833d8",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un blouson": {
+      "text": "un blouson",
+      "src": "/lib/audio/vocabulaire/fle/9bb52dfab799be6c-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "aGX23qpbwvc5dnQIxk7G",
+      "sha256": "9bb52dfab799be6cf3fa29cc69da290caddc6b997a4030b355d01bbe5c24ef59",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le jambon": {
+      "text": "le jambon",
+      "src": "/lib/audio/vocabulaire/fle/18ffa014b3a1a442-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "7R7BizOe84NJaQOlHHbR",
+      "sha256": "18ffa014b3a1a4420d8fa3c386fc776ba849f53ace48a3269011d90b9c4596f9",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une omelette": {
+      "text": "une omelette",
+      "src": "/lib/audio/vocabulaire/fle/428742581c211538-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "ZKjCtkCD7ej3nW4TO9CY",
+      "sha256": "428742581c2115381137d0feb9f8febc2ef5bcb7739cb47a6a3a3f591d0870f1",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une saucisse": {
+      "text": "une saucisse",
+      "src": "/lib/audio/vocabulaire/fle/c7f2b5ffad3d2495-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "Coe9w7VKFKIVPe9LhGzZ",
+      "sha256": "c7f2b5ffad3d249513673f732af9cab6cb81cd2b170eb9b9cf40297561683bc6",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le sucre": {
+      "text": "le sucre",
+      "src": "/lib/audio/vocabulaire/fle/4fb1de9527cbf29f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MSZZYfFpmiSzyZl2K3Xl",
+      "sha256": "4fb1de9527cbf29f41a3b768a308c06273bc25168e4a0a7562ce4089432d5701",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "un thé glacé": {
+      "text": "un thé glacé",
+      "src": "/lib/audio/vocabulaire/fle/ee3e37679770ff02-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "4fvRMio4h2ayk8IybRiD",
+      "sha256": "ee3e37679770ff02dee055692c4bcbb522c28ad3dbdb3a47131f9a6edca2a517",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une balance de cuisine": {
+      "text": "une balance de cuisine",
+      "src": "/lib/audio/vocabulaire/fle/f1e14902f9ea7813-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "655ba2SGnuxEjT6T6gUv",
+      "sha256": "f1e14902f9ea7813c86773f0f6bdad760ec57348ffa31c032d456bac09f79253",
+      "credits": 22,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une brioche": {
+      "text": "une brioche",
+      "src": "/lib/audio/vocabulaire/fle/62ecb72459b73e35-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "lVj7AuhfOsvtmKW5KY2e",
+      "sha256": "62ecb72459b73e35a92727877022ef8af9c68eb7338efc37a57cfd8139d7a84d",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {
