@@ -63,6 +63,28 @@ const objects:Record<string,string> = {
   'leur mariage':'famille-personnes/mariés', 'une naissance':'famille-personnes/bébé',
   'un anniversaire':'/lib/images/grammaire/fle/lexique/gateau-danniversaire',
 }
+const outings:Record<string,string> = {
+  'une tarte':'desserts/tarte', 'la tarte':'desserts/tarte', 'une glace':'desserts/glace',
+  'la glace':'desserts/glace', 'un biscuit':'desserts/biscuit',
+  'la patinoire':'sports/patinage', 'la piscine':'ville/piscine', 'le cinéma':'ville/cinema',
+  'des patins':'sports/patinage', 'des skis':'sports/ski', 'un vélo':'transports/vélo',
+  'un anniversaire':'temps-calendrier/anniversaire', 'un mariage':'/lib/images/grammaire/fle/famille/maries',
+  'un départ':'voyage/depart', 'une naissance':'famille-personnes/bébé',
+  'une signature':'argent-administration/signature', 'une photo':'loisirs/photo', 'un dessin':'loisirs/dessin',
+  'des jeux de cartes':'loisirs/jeu-de-cartes', 'une promenade':'loisirs/promenade', 'un pique-nique':'loisirs/pique-nique',
+  'une plante':'/lib/images/tcf/catalogue/objets/reperage/plante', 'un livre':'ecole-bureau/livre',
+  'un sac':'/lib/images/grammaire/fle/lexique/sac',
+  'les lapins':'animaux-ferme-compagnie/lapin', 'les chevaux':'animaux-ferme-compagnie/cheval',
+  'les poules':'animaux-ferme-compagnie/poule', 'des vaches':'animaux-ferme-compagnie/vache',
+  'des chats':'animaux-ferme-compagnie/chat', 'des oiseaux':'oiseaux/oiseau', 'les oiseaux':'oiseaux/oiseau',
+  'la poussette':'transports/poussette', 'la valise':'voyage/valise',
+  'un gâteau':'/lib/images/maths/volumes/objets/gateau', 'le gâteau':'/lib/images/maths/volumes/objets/gateau',
+  'une chaise':'maison/chaise', 'un coussin':'maison/coussin', 'un banc':'ville/banc',
+  'des couvertures':'maison/couverture', 'des gants':'vetements/gants', 'des boissons':'boissons/boisson',
+  'le bowling':'sports/bowling', 'le ski':'sports/ski',
+  'elle chante':'metiers/chanteuse', 'elle danse':'metiers/danseuse', 'elle cuisine':'actions/cuisiner',
+}
+
 const drawings:Record<string,string> = {
   'les pépins':'pepins', 'les assiettes':'assiettes', 'les sacs':'sacs', 'une compote':'compote',
   'un parapluie jaune':'parapluie-jaune', 'un parapluie bleu':'parapluie-bleu', 'un parapluie vert':'parapluie-vert',
@@ -115,13 +137,16 @@ function extra(prompt:string,text:string) {
   }
   if (key==='sur la table' && prompt.includes('télécommande')) return folder+'telecommande-table.webp'
   if (drawings[key]) return folder+drawings[key]+'.webp'
-  const file=objects[key]
+  const file=objects[key] ?? outings[key]
   if (file) return (file.startsWith('/') ? file : '/lib/images/vocabulaire/'+file)+'.webp'
   const bare=key.replace(/^(un|une|le|la) /,'')
   return visual(signs[key] ?? key) ?? picture(bare) ?? picture('le '+bare) ?? picture('la '+bare)
 }
 
 function supportKind(prompt:string,values:string[]) {
+  if (values.every(v=>/^\d{1,2} h( \d{2})?$/.test(v))) return 'heure'
+  if (values.every(v=>/^\d+ francs?$/.test(v))) return 'prix'
+  if (values.every(v=>/^\d+ ans$/.test(v))) return 'annees'
   if (values.every(v=>/^(À gauche|À droite|En face)$/.test(v))) return 'direction'
   if (values.every(v=>/^(Au rez-de-chaussée|Au premier étage|Au troisième étage)$/.test(v))) return 'etage'
   if (values.every(v=>/^(À midi|À minuit|À neuf heures)$/.test(v))) return 'heure'

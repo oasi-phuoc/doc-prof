@@ -6,7 +6,8 @@
 .fle-dossier .fd-note { padding:4mm; background:#eff6fa; border-left:1.2mm solid #215783; white-space:pre-line; }
 .fle-dossier .fd-media { display:flex; align-items:center; gap:6mm; --fle-code:30mm; }
 .fle-dossier .fd-media img { width:54mm; height:46mm; }
-.fle-scenario .fd-note:has(.fd-writing-clock) { display:flex; align-items:center; gap:5mm; }
+.fle-scenario .fd-note:has(.fd-writing-clock, .fd-reading-scene) { display:flex; align-items:center; gap:5mm; }
+.fle-scenario img.fd-reading-scene { flex:none; width:35mm; height:29mm; object-fit:contain; }
 .fle-scenario img.fd-writing-clock { flex:none; width:33mm; height:33mm; }
 .fle-scenario[data-step="PE"] .fd-key { white-space:pre-line; }
 .fle-dossier .fd-key { font-weight:700; color:#116052; }

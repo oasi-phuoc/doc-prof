@@ -4,6 +4,7 @@ import type { Face } from '../dossier/parcours'
 import { chapter, parts } from '../dossier/parcours'
 import { lessonB1 } from '../b1/programme'
 import { writingBank } from '../ecriture/bank'
+import { readingScene } from '../lectures/a1/readingScene'
 import { readingBank } from '../lectures/bank'
 import { production, scenarios } from './scenes'
 
@@ -15,6 +16,7 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
   const {unit,part,options} = face
   const index = options.scenario ?? 0
   const document = part === 'CE' ? readingBank(unit)?.[index] : undefined
+  const illustration = document && readingScene(document[0])
   const writing = part === 'PE' && options.writingRevision ? writingBank(unit)?.[index] : undefined
   const source = document ?? writing
   const advanced = options.advanced
@@ -30,6 +32,7 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
     <h2>{title}</h2>
     <b className="fd-level">Situation {index+1}{!oral && ' · '+levelLabel}</b>
     <p className="fd-note fd-text">
+      {illustration && <img className="fd-reading-scene" src={illustration[0]} alt={illustration[1]}/>}
       {writing?.[7] && <img className="fd-writing-clock"
         src={`/lib/images/grammaire/fle/supports/horloge-${writing[7]}.webp`}
         alt="Lis la petite aiguille bleue pour les heures et la grande aiguille orange pour les minutes."/>}
@@ -37,7 +40,7 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
     </p>
     {writing ? <Writing task={writing[advanced ? 5 : 3]} response={writing[advanced ? 6 : 4]}
       advanced={!!advanced} correction={correction}/> : reading ? <>
-      <p><b>Lisez</b> le document. <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
+      <p><b>Lisez</b> le document. {unit === 'a1-l03' && 'Cherchez qui invite, pour quelle occasion et à quel moment. '}{unit === 'buffet' && 'Repérez qui apporte quoi et comment le groupe partage les tâches. '}<b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
       <FleQuestions pool={scenePool(unit,index,!!advanced)} selection={options.questions} correction={correction}/>
     </> : <Production scene={scene!} advanced={!!advanced} oral={oral} correction={correction}/>}
   </article>

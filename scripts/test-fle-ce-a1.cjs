@@ -151,3 +151,30 @@ test('CE A1 · les descriptions restent dans les réglages, même après un chan
     }
   }
 })
+
+test('CE A1.5 · une illustration WebP individuelle par situation, commune aux deux niveaux et au corrigé',()=>{
+  const {readingScene}=get('fle/lectures/a1/readingScene')
+  const {ScenarioPage}=get('fle/scenarios/ScenarioPage')
+  const {createElement:h}=require('react')
+  const {renderToStaticMarkup:html}=require('react-dom/server')
+  const hashes=new Set()
+  for(const unit of ['a1-l03']) {
+    for(const [scenario,[title,easy,advancedText]] of a1Readings[unit].entries()) {
+      const [src,alt]=readingScene(title)
+      assert.match(src,/^\/lib\/images\/.+\.webp$/)
+      assert.ok(alt.length>15,title)
+      const file=require('node:fs').readFileSync(root+'/public'+src)
+      assert.equal(file.toString('ascii',8,12),'WEBP',title)
+      const hash=require('node:crypto').createHash('sha256').update(file).digest('hex')
+      assert.ok(!hashes.has(hash),title)
+      hashes.add(hash)
+      for(const advanced of [false,true]) for(const correction of [false,true]) {
+        const face={unit,part:'CE',options:{scenario,advanced}}
+        const page=html(h(ScenarioPage,{face,level:'A1',correction}))
+        assert.equal(page.split('class="fd-reading-scene"').length-1,1,title)
+        assert.ok(page.includes(src) && page.includes(advanced ? advancedText : easy),title)
+        assert.equal(page.includes('fd-key'),correction,title)
+      }
+    }
+  }
+})
