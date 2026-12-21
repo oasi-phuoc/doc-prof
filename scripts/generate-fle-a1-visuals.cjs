@@ -15,6 +15,8 @@ function supports() {
       if(!kind) continue
       images.forEach((file,i)=>{
         const text=labels[i]
+        // Une réponse en début de phrase peut aussi apparaître en minuscules.
+        if(jobs.get(file)?.text.toLowerCase()===text.toLowerCase()) return
         if(jobs.has(file) && jobs.get(file).text!==text) throw Error('Deux textes pour '+file)
         jobs.set(file,{kind,text})
       })

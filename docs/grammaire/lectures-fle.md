@@ -19,7 +19,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | Leçon | Banque dédiée | À reprendre |
 | --- | --- | --- |
 | A1.1 · Faire connaissance | L’identité<br>Les nationalités<br>Les métiers | — |
-| A1.2 · Parler de sa famille | La famille<br>La situation familiale (texte seul)<br>La famille élargie (texte seul) | — |
+| A1.2 · Parler de sa famille | La famille<br>La situation familiale<br>La famille élargie (texte seul) | — |
 | A1.3 · Décrire une personne | Le portrait physique (texte seul) | — |
 | A1.4 · Le temps | Les jours, les mois et les années (texte seul)<br>Les quatre saisons (texte seul)<br>Lire l’heure sur un cadran (texte seul) | — |
 | A1.5 · Les invitations | Les invitations<br>Le buffet | — |
@@ -75,36 +75,6 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 ## Illustrations en attente
 
 Une image individuelle par situation, commune aux deux niveaux. Les descriptions sont réservées aux paramètres de la fiche. Pour les choix illustrés, associer chaque proposition à la question et à sa scène avant de mélanger les réponses. Les fiches en texte seul proposent le QCM texte et la réponse en phrase.
-
-### A1.2 · La situation familiale
-
-| Situation | Description de l’image à créer |
-| --- | --- |
-| 1. Merci pour la photo ! | À Verbier, Sonia en robe ivoire et son mari en costume bleu échangent un sourire derrière la vitre d’une cabine rouge. Montagnes au loin, bouquet corail au premier plan. |
-| 2. Après la fermeture du marché | Au marché de Sion en fin de journée, Nathalie, brune, montre à Agnès le tablier resté accroché au stand voisin. Des cagettes vides signalent la fermeture. |
-| 3. Une lettre à la fin du mot | Au guichet de Sierre, Paul indique à Lina une ligne de son formulaire. Une employée lui tend un stylo de rechange. Aucune croix ni mention lisible. |
-| 4. Deux noms pour le facteur | Dans l’entrée d’un immeuble à Vevey, Ana présente une seconde étiquette au concierge devant une boîte aux lettres qui en porte déjà une. Les deux étiquettes sont vierges. |
-| 5. Une surprise au café | Au café à Martigny, une serveuse apporte un bouquet à Inès. Un billet plié dépasse entre les fleurs. Joël attend sa réaction devant les deux assiettes à dessert. |
-| 6. Deux maisons pour Loris | Dans une chambre à Monthey, Loris ouvre son sac de sport et découvre le mot de son père. Un maillot est visible dans l’armoire entrouverte. Les chaussures manquent. |
-| 7. Une place à la table du jeudi | Lors d’un dîner de quartier à Lausanne, Kim arrive avec une soupière. Fatou lui indique une chaise libre. Son mari est assis près du landau. |
-| 8. Une carte après le concert | Dans une salle de concert à Fribourg, Léo, en tenue de scène, découvre une enveloppe posée sur le piano. La lumière de la porte ouverte révèle un couloir. |
-| 9. Un service pour Madame Favre | Mme Favre affiche une demande d’aide dans l’entrée de son immeuble à Nyon. Un chat gris attend devant sa porte à côté d’une gamelle. Aucun signe extérieur de deuil imposé. |
-| 10. Un appel à l’hôtel | À la réception d’un hôtel au bord du lac de Neuchâtel, une employée au téléphone rectifie une réservation. Une seule clé et une tasse reposent sur le comptoir. |
-| 11. Au bureau des objets trouvés | Au bureau des objets trouvés de Genève, Karim montre un écrin vide. Une employée compare deux bagues argentées, dont une avec une étoile, sur un plateau sombre. |
-| 12. À vendre avant le départ | Devant une maison de Bienne, Hugo montre un vélo rouge à une acheteuse. Quelques cartons de déménagement près de la porte indiquent son départ prochain. |
-| 13. Un numéro à garder | À Sion, une formatrice distribue des fiches dans une classe d’adultes. Rose consulte les contacts de son téléphone avant de remplir la ligne du numéro de secours. |
-| 14. Dimanche à l’antenne | Dans un verger à Saxon, deux adultes en pause écoutent un petit poste de radio. Des paniers d’abricots et une échelle appuyée à un arbre situent le travail. |
-| 15. Une sortie à plusieurs | René en chaussures de marche retrouve Lucie et son mari à l’entrée d’un petit pont en bois à Delémont. La pluie a laissé quelques flaques au sol. |
-| 16. Le carton de la cuisine | Deux amies aident Sara et Leïla dans leur nouvelle cuisine à Bulle. Au sol, un carton ouvert laisse voir des assiettes et des verres emballés. La table manque encore. |
-| 17. Une adresse à changer | Au guichet de la poste de Sion, Mia glisse une enveloppe bleue fermée dans une enveloppe plus grande. Un timbre à motif floral est posé sur le comptoir. |
-| 18. Avant le premier cours de danse | Devant une salle de danse à Genève, Samir arrive seul avec une bouteille d’eau. Le professeur l’accueille et lui indique les danseurs qui changent de partenaire. |
-| 19. Rendez-vous au jardin partagé | À Renens, Elsa attend devant le portail fermé du jardin partagé. On distingue des carrés de légumes, un arrosoir et la petite cabane du gardien. |
-| 20. Un mot au bord du lac | Au bord du lac à Morges, André découvre un billet plié sur un banc. À quelques mètres, un kiosque offre un abri en cas de pluie. |
-| 21. Une commande avant le voyage | Chez un opticien à Sion, Enzo présente la photo d’un reçu sur son téléphone. La vendeuse tient un étui ouvert avec des lunettes de soleil. |
-| 22. La fiche de l’atelier | Dans une classe d’adultes à Martigny, Bilal joue un personnage avec un chapeau. Une camarade montre la fin d’un mot sur sa fiche. Foulard et veste restent sur la table. |
-| 23. La date change | À Payerne, Jade et Luc préviennent leurs invités par téléphone devant une salle entourée d’échafaudages. Une invitation décorée de deux vélos dépasse d’une enveloppe. |
-| 24. Le sac de courses de papa | À la boulangerie de Fully, Léonie regarde avec surprise les deux pains qui dépassent du cabas de son père. Il lui montre l’épicerie voisine. |
-| 25. Une légende à changer | Portrait d’hiver de deux femmes adultes au musée de Lausanne. Mai porte une écharpe rouge, Anna porte des gants. Une photographe ajuste le cartel blanc sous le cadre. |
 
 ### A1.2 · La famille élargie
 
