@@ -1318,5 +1318,45 @@
     "src": "/lib/images/grammaire/fle/po/metiers/10.webp",
     "sha256Png": "2c3b7b8882b7f9c7f0b6abd6a341a4bdbf80f1cee0017736754fab62a431384d",
     "sha256Webp": "f54568401fbd50b3314faf871e7ca9abd7934582c86ae6ae67efeb1409d7469c"
+  },
+  "metiers/11": {
+    "lesson": "a1-l01",
+    "title": "Une erreur sur le site",
+    "scene": "L’artisan garde les mains sur son casque. La technicienne lui montre le bouton vert et l’enveloppe du formulaire sur sa tablette.",
+    "src": "/lib/images/grammaire/fle/po/metiers/11.webp",
+    "sha256Png": "19ab5b48d9aec12c8f42fdb4a4172abc3bf0baf906f70a8e3022dca415c7c2f5",
+    "sha256Webp": "1e48660a4cf2faf9aca2c2a313eec14352a345181aca92a9a3d4918830ade73a"
+  },
+  "metiers/12": {
+    "lesson": "a1-l01",
+    "title": "Un conseil sur le forum",
+    "scene": "Les deux camarades comparent les réponses du forum sur la tablette avec la photo d’un atelier pour conseiller Bilal.",
+    "src": "/lib/images/grammaire/fle/po/metiers/12.webp",
+    "sha256Png": "47414e835b08a38555df9c218647fefbb36081e7d1ae3261ceb73d9fe603c638",
+    "sha256Webp": "8c4f62dbe37f1cb34c4ab95fc7d580a04af1dddbb69b2f18db2270596b672485"
+  },
+  "metiers/13": {
+    "lesson": "a1-l01",
+    "title": "Une question pour le journal",
+    "scene": "La journaliste tend son micro au témoin qui lui montre le pneu de son vélo.",
+    "src": "/lib/images/grammaire/fle/po/metiers/13.webp",
+    "sha256Png": "1cc850ab081cba34a69438abea9b070aac64c00591b2f7ec81346891af05fa39",
+    "sha256Webp": "52f47a67b0c71aca58a6870d350ab9965345884835d96990929d7f4fcfde891a"
+  },
+  "metiers/14": {
+    "lesson": "a1-l01",
+    "title": "Le panneau des ateliers",
+    "scene": "La participante apporte sa blouse. L’animateur lui présente les deux options de l’atelier de poterie, observer ou essayer.",
+    "src": "/lib/images/grammaire/fle/po/metiers/14.webp",
+    "sha256Png": "feefa6d73a0ee17ebb7fa5d90a00f237f1f7f396d2a2a8b7600eb6cc292ddbfc",
+    "sha256Webp": "0dcdd0cf56ad59a8a3885759c5b56050949a43fbbe55ede74a436b0415520899"
+  },
+  "metiers/15": {
+    "lesson": "a1-l01",
+    "title": "Une boîte à idées",
+    "scene": "Un peintre dépose sa proposition dans la boîte à idées. La responsable lui montre une affiche pour guider les visiteurs vers l’accueil.",
+    "src": "/lib/images/grammaire/fle/po/metiers/15.webp",
+    "sha256Png": "d00ffdf9e0420d51686c4d4c6239644fbdb5efdab9cc84690f5a912f389630be",
+    "sha256Webp": "a95feda0a5dbe4e3f54823ed90d5aa925143aada458e18c9816c9500e962ec5d"
   }
 }
