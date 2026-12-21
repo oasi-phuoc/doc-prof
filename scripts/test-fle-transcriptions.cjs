@@ -14,7 +14,7 @@ const {createElement}=require('react')
 const {renderToStaticMarkup}=require('react-dom/server')
 const render=(component,props)=>renderToStaticMarkup(createElement(component,props))
 
-test('CO · dix textes par sous-thème préparé, avec cinq réponses et une référence stable',()=>{
+test('CO · dix textes par sous-thème préparé, avec réponses distinctes et une référence stable',()=>{
   const seen=new Set()
   const a1=new Set()
   for (const file of require('node:fs').readdirSync(root+'/src/fle/co').filter(f=>f.startsWith('a1-'))) {
@@ -29,6 +29,11 @@ test('CO · dix textes par sous-thème préparé, avec cinq réponses et une ré
     assert.equal(list.filter(a=>a.script).length,10,unit)
     for(const [i,item] of list.entries()){
       const t=supportCO(unit,i)
+      const pool=dossierPool(null,{unit,part:'CO',options:{track:i}})
+      const answers=pool.questions.map(q=>q.answer.toLowerCase().replace(/[^\p{L}0-9]+/gu,' ').trim()
+        .replace(/^(?:au |aux |du |de |sa |son |ses |le |la |les |des |un |une |l )/,''))
+      assert.equal(new Set(answers).size,answers.length,t.title+' · '+answers.join(' / '))
+      assert.equal(pool.defaults.length,pool.questions.length)
       if(!item.script){
         assert.ok(!Object.hasOwn(removed,comprehension(t.src).code),unit)
         assert.equal(t.src,tracks[unit][i][1])
@@ -44,9 +49,9 @@ test('CO · dix textes par sous-thème préparé, avec cinq réponses et une ré
         const lines=t.transcription.split('\n')
         assert.ok(lines.length>=6&&lines.length<=12&&lines.every(l=>l.startsWith('— ')),t.title)
       }
-      const pool=dossierPool(null,{unit,part:'CO',options:{track:i}})
       assert.equal(pool.key,t.id)
-      assert.equal(new Set(pool.questions.map(q=>q.prompt)).size,5,t.title)
+      assert.ok(pool.questions.length>=5,t.title)
+      assert.equal(new Set(pool.questions.map(q=>q.prompt)).size,pool.questions.length,t.title)
       assert.ok(pool.questions.every(q=>q.answer.trim()),t.title)
     }
   }

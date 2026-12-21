@@ -1,6 +1,8 @@
 import type { Course } from '@/grammaire/theory/fle/course'
 import type { Face } from '../dossier/parcours'
 import { ordered } from '../dossier/worksheet'
+import corrections from '../co/questions.json'
+import { comprehension } from '../vocabulaire/groupe'
 import { supportCO } from '../co/banque'
 import { details } from './details'
 import { writing } from '../dossier/ecrits'
@@ -9,15 +11,21 @@ import { illustrateReading } from '../lectures/reperes'
 import { scenePool } from './scenarios'
 import { complete, fromTcf, question, type Pool } from './questions'
 
+// Adapter la question à la piste FLE sans changer l’exercice TCF d’origine.
+// Les clés sont les énoncés sources, car leur ordre varie selon le sous-thème.
+const adaptations: Record<string, Record<string,string[]>> = corrections
+
 export function dossierPool(lesson:Course|'B1',face:Face):Pool {
   const {unit,options,part}=face
   if(part==='CO') {
     const audio=supportCO(unit,options.track)
     if (audio.script) {
       const questions=audio.script.questions.map(row=>question(row,audio.script.texte))
-      return { key:audio.id, questions, defaults:ordered(questions.map((_,i)=>i),options.draw).slice(0,5) }
+      return { key:audio.id, questions, defaults:ordered(questions.map((_,i)=>i),options.draw) }
     }
+    const edits=adaptations[comprehension(audio.src).code] ?? {}
     const questions=audio.questions.map((q,i)=>{
+      if(edits[q.enonce]) return question(edits[q.enonce],audio.transcription ?? '')
       const value=fromTcf({...q,type_reponse:'qcm_texte'})
       if(q.illustrated){
         value.images=q.choix.map(c=>({text:c.texte,image:c.image,correct:!!c.correct}))
@@ -29,7 +37,10 @@ export function dossierPool(lesson:Course|'B1',face:Face):Pool {
       }
       return value
     })
-    const defaults=ordered(questions.map((_,i)=>i),options.draw).slice(0,5)
+    for(const [key,row] of Object.entries(edits)){
+      if(key.startsWith('+')) questions.push(question(row,audio.transcription ?? ''))
+    }
+    const defaults=ordered(questions.map((_,i)=>i),options.draw)
     return {key:audio.id+'/'+audio.src,questions,defaults}
   }
   if(options.scenario!=null) return scenePool(unit,options.scenario,!!options.advanced)

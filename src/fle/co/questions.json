@@ -1,0 +1,266 @@
+{
+  "co.001": {
+    "Que demande la personne après avoir entendu le nom ?": [
+      "Que demande-t-on après le nom ?",
+      "Comment ça s’écrit"
+    ]
+  },
+  "co.004": {
+    "Quel type d’enregistrement est-ce qu’on entend ?": [
+      "Quel premier mot entend-on ?",
+      "Bonjour"
+    ]
+  },
+  "co.006": {
+    "Quelle est la nationalité de Tufan ?": [
+      "Quel mot donne la nationalité de Tufan ?",
+      "Indien"
+    ],
+    "Quelle est la nationalité d’Odval ?": [
+      "Quel mot donne la nationalité d’Odval ?",
+      "Mongole"
+    ],
+    "+5": [
+      "Quel métier fait Odval ?",
+      "Cuisinière"
+    ],
+    "+6": [
+      "Quel métier fait Tufan ?",
+      "Ingénieur"
+    ],
+    "+7": [
+      "Quel prénom donne l’homme ?",
+      "Tufan"
+    ]
+  },
+  "co.009": {
+    "Qui est Nathalie ?": [
+      "Comment Léa présente-t-elle Nathalie ?",
+      "Ma sœur"
+    ],
+    "Quelle est la nationalité de John ?": [
+      "Quel mot indique la nationalité de John ?",
+      "Anglais"
+    ],
+    "Quel lien est-ce que Megan a avec John ?": [
+      "Comment s’appelle la sœur de John ?",
+      "Megan"
+    ]
+  },
+  "co.011": {
+    "Quel lien unit le père de la narratrice à la personne qui regarde la photo ?": [
+      "Quel mot la personne utilise-t-elle juste après « papa » ?",
+      "Papi"
+    ],
+    "Quelle est la couleur des cheveux du frère décrit ?": [
+      "Quel mot décrit les cheveux de Thomas ?",
+      "Roux"
+    ]
+  },
+  "co.012": {
+    "De quel événement est-ce que les amis regardent une photo ?": [
+      "De qui est-ce le mariage ?",
+      "De Sonia"
+    ]
+  },
+  "co.014": {
+    "Pour qui acheter un cadeau ?": [
+      "Pour qui Nina achète-t-elle un cadeau ?",
+      "Frère"
+    ],
+    "+5": [
+      "Qui laisse le message ?",
+      "Nina"
+    ],
+    "+6": [
+      "Qui propose une activité après les courses ?",
+      "Pauline"
+    ],
+    "+7": [
+      "À quelle heure est prévue la piscine ?",
+      "16h30"
+    ],
+    "+8": [
+      "Pour quelle fête achète-t-elle ce cadeau ?",
+      "Anniversaire"
+    ],
+    "+9": [
+      "Qui propose le trajet en voiture ?",
+      "Mère"
+    ]
+  },
+  "co.017": {
+    "Combien coûte l’entrée ?": [
+      "Quel mot indique le prix de l’entrée ?",
+      "Gratuit"
+    ]
+  },
+  "co.023": {
+    "Où est-ce que l’apéro est organisé ?": [
+      "Qu’organise Maud ?",
+      "Un apéro"
+    ],
+    "Pourquoi est-ce que Marc ne peut pas venir jeudi ?": [
+      "Quels sont les prénoms des deux amies ?",
+      "Christelle et Laurane"
+    ]
+  },
+  "co.030": {
+    "À qui est-ce que la personne montre les photos ?": [
+      "Quel mot entend-on pour la personne qui regarde les photos ?",
+      "Mamie"
+    ]
+  },
+  "co.032": {
+    "Quel appareil est-ce qu’elle peut notamment réparer ?": [
+      "Quel appareil est cité après les télévisions ?",
+      "Frigos"
+    ]
+  },
+  "co.037": {
+    "Pourquoi est-ce que la cliente appelle ?": [
+      "Qu’est-ce qui manque dans le logement au début de l’appel ?",
+      "Lumière"
+    ],
+    "Quel appareil ne fonctionne plus ?": [
+      "Quel appareil est nommé juste après l’ordinateur ?",
+      "Frigo"
+    ],
+    "Pourquoi est-ce que la cliente refuse d'attendre ?": [
+      "Quel service répond au téléphone ?",
+      "SOS Dépannage"
+    ],
+    "Que fera le dépanneur avant d'établir un devis ?": [
+      "Que prépare le réparateur après sa visite ?",
+      "Un devis"
+    ]
+  },
+  "co.039": {
+    "Quelle habitude est-ce que les voisins n'ont pas ?": [
+      "Que dit la personne à propos du tabac ?",
+      "Ils ne fument pas"
+    ]
+  },
+  "co.042": {
+    "Quels animaux domestiques sont surtout cités ?": [
+      "Quel animal est cité en premier ?",
+      "Chiens"
+    ],
+    "Combien de types d’animaux sont cités ?": [
+      "Quel animal est cité juste après les chiens ?",
+      "Chats"
+    ],
+    "Quel animal est cité en dernier ?": [
+      "Quel animal est cité en dernier ?",
+      "Oiseaux"
+    ],
+    "Parmi ces passages, lequel vient en premier dans l’enregistrement ?": [
+      "Quelle question est posée à la fin ?",
+      "Quel animal avez-vous"
+    ]
+  },
+  "co.046": {
+    "Combien de temps sépare les deux débuts de cours ?": [
+      "À quelle heure la deuxième personne commence-t-elle ?",
+      "8 h"
+    ]
+  },
+  "co.051": {
+    "Quelle matière est-ce que les élèves étudient ?": [
+      "Quelle matière est annoncée ?",
+      "Maths"
+    ],
+    "Parmi ces passages, lequel vient en premier dans l’enregistrement ?": [
+      "Comment l’élève appelle-t-il son professeur ?",
+      "Monsieur"
+    ]
+  },
+  "co.068": {
+    "Que faut-il faire avec le numéro donné ?": [
+      "Quelle consigne suit le numéro ?",
+      "Notez cette information"
+    ]
+  },
+  "co.073": {
+    "Quel article est-ce qu’elle décide d’acheter après l’essayage ?": [
+      "Quel article ne convient pas ?",
+      "Chaussures"
+    ]
+  },
+  "co.086": {
+    "Que veut savoir l'homme ?": [
+      "Quel mot utilise-t-il pour s’adresser à la personne ?",
+      "Chérie"
+    ],
+    "Combien de croissants acheter ?": [
+      "Que demande-t-on juste après les baguettes ?",
+      "Croissants"
+    ]
+  },
+  "co.112": {
+    "Quelle est la spécialité des docteurs Blanc et Truc ?": [
+      "Quel mot décrit le métier des deux médecins ?",
+      "Pédiatres"
+    ]
+  },
+  "co.114": {
+    "Combien de fois par jour mettre la crème selon le dialogue ?": [
+      "Que demande-t-on contre la toux après les explications ?",
+      "Des pastilles"
+    ]
+  },
+  "co.118": {
+    "À qui est-ce que la jeune femme téléphone ?": [
+      "Qui est appelé au début ?",
+      "Papa"
+    ],
+    "Comment est-ce que la jeune femme décrit sa douleur ?": [
+      "Que propose le père après le retour ?",
+      "Un bon repas"
+    ]
+  },
+  "co.128": {
+    "Qu’est-ce qu’on propose à l'autre personne ?": [
+      "Quelle invitation entend-on ?",
+      "Tu veux venir avec nous"
+    ],
+    "Où la personne veut-elle aller ?": [
+      "Quel mot de politesse entend-on à la fin ?",
+      "Merci"
+    ]
+  },
+  "co.131": {
+    "Que doivent faire les passagers pendant les arrêts ?": [
+      "Qu’est-il interdit de faire pendant les arrêts ?",
+      "Rester à l’intérieur"
+    ]
+  },
+  "co.141": {
+    "Dans quelle pièce se trouve normalement le meuble cité ?": [
+      "Quel verbe indique l’activité du soir ?",
+      "Lire"
+    ]
+  },
+  "co.142": {
+    "Avec qui est-ce que la personne partage sa chambre ?": [
+      "Quels mots indiquent que la chambre est pour une seule personne ?",
+      "Pour moi toute seule"
+    ]
+  },
+  "co.143": {
+    "Qu’y a-t-il dans les Alpes ?": [
+      "Quels paysages entend-on pour les Alpes ?",
+      "Montagne et forêt"
+    ]
+  },
+  "co.145": {
+    "Quel temps est-ce qu’il fait à Bordeaux ?": [
+      "Quel temps fait-il à Bordeaux ?",
+      "Nuages et vent"
+    ],
+    "Quel ciel est annoncé à Lille ?": [
+      "Que voit-on dans le ciel à Lille ?",
+      "Des nuages"
+    ]
+  }
+}

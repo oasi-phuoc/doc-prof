@@ -4,7 +4,9 @@ Dans les paramètres de la compréhension orale, choisir une écoute et ouvrir *
 
 ## Écriture et enregistrement
 
-- Préparer dix textes par sous-thème. Alterner les dialogues de six à douze prises de parole, les messages, les présentations et les annonces. Ancrer chaque situation dans la vie quotidienne. Vérifier cinq informations distinctes et leurs réponses dans le texte.
+- Préparer dix textes par sous-thème. Alterner les dialogues de six à douze prises de parole, les messages, les présentations et les annonces. Ancrer chaque situation dans la vie quotidienne. Poser autant de questions que le texte contient d’informations utiles distinctes. Viser au moins cinq informations, sans plafond. Une réponse ne doit servir qu’une fois pour une même écoute. Le générateur propose toutes les questions du dossier. La personne qui enseigne peut ensuite en sélectionner une partie.
+- En A1, chaque réponse doit être directement audible. Le déterminant est facultatif. Par exemple, « Grand-père, je voudrais un cadeau pour Noël ! » permet de demander « À qui parle la petite fille ? ». Ne pas demander de déduire un lien de parenté.
+- Les adaptations des pistes existantes sont dans [les questions de CO](../../src/fle/co/questions.json). Une clé reprend la question TCF à adapter. Une clé commençant par + ajoute une question à cette piste.
 - Conserver les entrées dans le même ordre. La référence technique associe le sous-thème au numéro de la transcription. Le titre sert à retrouver la prise. Les deux rôles alternent à chaque tiret.
 - Au moment de l’enregistrement, ajouter le chemin réel dans le champ `src` de la transcription, inscrire le même titre et un code inédit dans `src/fle/dossier/titres-ecoutes.json`, puis vérifier les deux écoutes, la sonnerie et les pauses. La fiche n’affiche le QR et le lecteur que pour un enregistrement disponible.
 - Les codes de [retraits](../../src/fle/co/retraits.json) écartent les répliques isolées et les échanges trop courts de la sélection. Les sources restent dans leur banque pour les documents déjà imprimés. Ne jamais attribuer un ancien code à une nouvelle prise.

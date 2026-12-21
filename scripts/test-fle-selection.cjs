@@ -378,12 +378,16 @@ test('Dossiers · les lectures et les écoutes gardent leurs propres sélections
   const ex=tcfExerciseById(track('identite',0).id)
   for(const row of listening.questions){
     const source=ex.questions.find(q=>q.enonce===row.prompt)
+    if(row.prompt==="Que demande-t-on après le nom ?") {
+      assert.ok(track("identite",0).transcription.includes(row.answer))
+      continue
+    }
     assert.ok(source)
     assert.equal(row.choices.find(c=>c.correct).text,source.choix.find(c=>c.correct).texte)
   }
   for(const [unit,entries] of Object.entries(supports)) for(const [i] of entries.entries()) {
     const pool=dossierPool(null,{unit,part:'CO',options:{track:i}})
-    assert.equal(picked(pool).length,Math.min(pool.questions.length,5))
+    assert.equal(picked(pool).length,pool.questions.length)
     for(const q of pool.questions){
       assert.ok(q.answer && q.prompt,unit)
       if(q.choices.length) assert.equal(q.choices.filter(c=>c.correct).length,1)
