@@ -26,7 +26,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.6 · J’habite dans un appartement. | L’adresse<br>Les types de logement<br>Les pièces et l’extérieur | — |
 | A1.7 · Ça ne marche pas ! | Les appareils de la maison<br>Les réparateurs<br>Les pannes et les problèmes domestiques | — |
 | A1.8 · Respectons notre immeuble ! | L’immeuble<br>Les qualités des voisins<br>Les règles de voisinage<br>Les animaux domestiques<br>Les règles de la classe | — |
-| A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires<br>Se repérer dans l’école<br>Le matériel et les consignes<br>Les devoirs et les examens<br>L’inscription et la carte d’étudiant (texte seul) | — |
+| A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires<br>Se repérer dans l’école<br>Le matériel et les consignes<br>Les devoirs et les examens<br>L’inscription et la carte d’étudiant | — |
 | A1.10 · Je me couche tôt. | Les moments de la journée (texte seul)<br>Les habitudes du matin et du soir (texte seul)<br>La toilette et les vêtements (texte seul)<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
 | A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul)<br>Dans l’entreprise (texte seul) | — |
 | A1.12 · Ça me plaît ! | Essayer un vêtement (texte seul)<br>Choisir un cadeau (texte seul)<br>Choisir une couleur (texte seul)<br>Les accessoires (texte seul)<br>Les matières (texte seul)<br>Les vêtements et les accessoires (texte seul) | — |
@@ -75,36 +75,6 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 ## Illustrations en attente
 
 Une image individuelle par situation, commune aux deux niveaux. Les descriptions sont réservées aux paramètres de la fiche. Pour les choix illustrés, associer chaque proposition à la question et à sa scène avant de mélanger les réponses. Les fiches en texte seul proposent le QCM texte et la réponse en phrase.
-
-### A1.9 · L’inscription et la carte d’étudiant
-
-| Situation | Description de l’image à créer |
-| --- | --- |
-| 1. Le premier jour de Yoko à Fribourg | Au guichet de l’université de Fribourg, Yoko présente un formulaire. L’employé lui montre une carte d’étudiant sans texte lisible et indique le couloir des cours. |
-| 2. Deux cartes au guichet du sport | À Lausanne, Inès pose un passeport et une carte d’étudiant sur le comptoir du sport universitaire. Une raquette de tennis dépasse de son sac. |
-| 3. Le retrait après le cours | Dans le centre de Sion, Nabil remplit le formulaire au comptoir avec un stylo prêté. Deux portes différentes mènent au secrétariat et à une salle de cours. |
-| 4. Le portrait pour la carte | À Sierre, Mei pose devant un mur clair pour faire une photo avec son téléphone. Ses lunettes de soleil sont repliées sur une table. |
-| 5. La signature oubliée | À Monthey, Pablo vérifie deux feuilles de son dossier. Il s’apprête à signer en bas de la seconde page avec un stylo noir. |
-| 6. La carte restée dans le train | Sur le quai d’une gare valaisanne, Sara téléphone à son école en regardant le compartiment vide de son portefeuille. Un train vient de partir. |
-| 7. Une place qui se libère | Malik consulte son téléphone dans un atelier de Neuchâtel, un calendrier de travail sous les yeux et des crayons de dessin dans un pot. |
-| 8. Un nom avec un trait d’union | Ana-Luz et un employé de Vevey comparent la carte reçue et un passeport au comptoir. Un banc est visible près de la porte. |
-| 9. La date au dos de la carte | Au bureau de Martigny, Joël retourne sa carte pour regarder la date tandis qu’une employée tient une petite étiquette à côté de son téléphone. |
-| 10. Le paiement en deux fois | À Genève, Sofia vérifie un reçu de l’école de langues à côté de quelques billets en francs suisses et de sa carte d’étudiant. |
-| 11. Une réduction à la caisse | Dans le hall d’un cinéma à Sion, Ali présente sa carte à la caisse et sa sœur cherche la sienne dans son sac devant les affiches de films. |
-| 12. Pour ouvrir la porte du soir | À l’entrée d’un centre de formation de Bex en soirée, une étudiante approche une carte du lecteur lumineux fixé à gauche de la poignée. |
-| 13. Changer de groupe sans nouvelle carte | Tess compare deux horaires de cours à Bulle en préparant un courriel sur son ordinateur. Sa carte d’étudiant est posée à côté du clavier. |
-| 14. La carte du repas de midi | Au comptoir de la cantine de Sierre, Louis tient une carte d’étudiant devant un lecteur à côté de son plateau de midi. |
-| 15. Un formulaire par enfant | Au bureau d’une école de musique de Sion, un père tient deux dossiers près d’un piano et d’un étui de violon posé sur une chaise. |
-| 16. Le courrier après le déménagement | Devant les boîtes aux lettres de son nouveau logement à Moudon, Salma prépare une petite étiquette. Des cartons de déménagement sont encore empilés dans l’entrée. |
-| 17. Le bon de la commune | Dans un atelier de couture de Carouge, Nora présente un bon en papier à Lucie à côté de la liste des inscriptions. Une machine à coudre et des tissus situent la scène. |
-| 18. Une carte pour la journée | À l’accueil d’une école de Martigny, Tao signe un registre de prêt. Une carte provisoire attachée à un cordon l’attend sur le comptoir. |
-| 19. La demande en ligne de Rita | Chez elle à Nyon, Rita consulte sa messagerie devant un ordinateur portable. Un sac de piscine et une paire de lunettes de natation sont prêts sur une chaise. |
-| 20. Le casier de la bibliothèque | Dans une bibliothèque de Lausanne, Amel présente une carte d’étudiant au comptoir où une clé numérotée repose près d’une pièce de cinq francs et de casiers. |
-| 21. La visite en groupe à Berne | À l’entrée d’un musée à Berne, les élèves préparent leurs cartes pendant que deux guides organisent les groupes autour de la liste de classe. |
-| 22. Remplacer une carte cassée | Au bureau des élèves à Sion, Lina présente les deux morceaux de sa carte et un reçu de photocopies à une employée. |
-| 23. Un départ avant la fin du cours | À la sortie d’une salle de danse de Sierre, Simon discute avec son professeur en tenant sa carte du club. Une enveloppe est prête dans son sac. |
-| 24. De l’aide pour remplir les cases | À la Maison de quartier de Lausanne, Samira et une bénévole lisent ensemble une fiche d’inscription. La bénévole montre une case à compléter avec un stylo. |
-| 25. Le vélo dans le garage de l’école | Devant le garage à vélos d’une école d’Yverdon, un étudiant attache un vélo bleu à un support extérieur, près d’un lecteur de cartes. |
 
 ### A1.10 · Les moments de la journée
 

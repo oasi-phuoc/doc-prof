@@ -166,14 +166,14 @@ test('CE A1 · une illustration WebP individuelle par situation, commune aux deu
   const hashes=new Set()
   const originals=new Set()
   const {scenesA1}=require('../docs/grammaire/illustrations-fle.json')
-  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','etatCivil','parente','portrait','heureInvitation','saisons','dateInvitation','voisinage','animaux','vieClasse','a1-l07','campus','materiel','devoirs']) {
+  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','etatCivil','parente','portrait','heureInvitation','saisons','dateInvitation','voisinage','animaux','vieClasse','a1-l07','campus','materiel','devoirs','inscription']) {
     for(const [scenario,[title,easy,advancedText]] of a1Readings[unit].entries()) {
       const [src,alt]=readingScene(title)
       assert.match(src,/^\/lib\/images\/.+\.webp$/)
       assert.ok(alt.length>15,title)
       const file=require('node:fs').readFileSync(root+'/public'+src)
       assert.equal(file.toString('ascii',8,12),'WEBP',title)
-      if(['etatCivil','parente','portrait','heureInvitation','saisons','dateInvitation','voisinage','animaux','vieClasse','a1-l07','campus','materiel','devoirs'].includes(unit)) {
+      if(['etatCivil','parente','portrait','heureInvitation','saisons','dateInvitation','voisinage','animaux','vieClasse','a1-l07','campus','materiel','devoirs','inscription'].includes(unit)) {
         const id=require('node:path').basename(src,'.webp')
         assert.ok(file.includes(Buffer.from('ALPH')),title)
         assert.match(scenesA1[id],/^[a-f0-9]{64}$/,title)
@@ -196,7 +196,7 @@ test('CE A1 · une illustration WebP individuelle par situation, commune aux deu
 
 test('CE A1.6 à A1.9 · le premier QCM montre trois images, repères ou panneaux',()=>{
   const {a1Visuals}=get('fle/lectures/a1/choices')
-  for(const unit of ['adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','voisinage','animaux','vieClasse','a1-l07','campus','materiel','devoirs']) {
+  for(const unit of ['adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','voisinage','animaux','vieClasse','a1-l07','campus','materiel','devoirs','inscription']) {
     for(const [title,,,[prompt,,...values]] of illustratedReadings[unit]) {
       const {kind,images}=a1Visuals(prompt,values)
       assert.notEqual(kind,'bulle',title)
@@ -239,6 +239,20 @@ test('A1.1 et A1.2 · la même scène accompagne la lecture et l’écriture gui
   }
   assert.equal(originals.size,units.length*25)
   assert.equal(files.size,units.length*25)
+})
+
+test('CE A1.9 · les choix illustrés distinguent la carte d’étudiant, la cour et le matériel',()=>{
+  const checks=[
+    ['inscription','Le retrait après le cours','Une carte d’étudiant','carte-etudiant.webp'],
+    ['campus','Une salle pour voter','La cour','cour-ecole.webp'],
+    ['materiel','Les écouteurs du laboratoire','Des écouteurs','écouteurs.webp'],
+    ['devoirs','La panne avant l’envoi','Une clé USB','clé-usb.webp'],
+  ]
+  for(const [unit,title,word,file] of checks){
+    const [prompt,,...options]=illustratedReadings[unit].find(row=>row[0]===title)[3]
+    const choices=a1Choices(prompt,options.map((text,i)=>({text,correct:i===0})))
+    assert.equal(choices.find(c=>c.text===word)?.image.split('/').pop(),file,title)
+  }
 })
 
 test('CE A1.8 · les boutons du sous-sol et du premier étage restent distincts',()=>{

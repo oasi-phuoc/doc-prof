@@ -133,6 +133,8 @@ const buffet:Record<string,string> = {
 }
 
 const school:Record<string,string> = {
+  'dans la classe':'ecole-bureau/salle-de-classe',
+  'à la cantine':'ecole-bureau/cantine',
   'une clé usb':'technologie/clé-usb',
   'un téléphone portable':'technologie/telephone-portable',
   'une règle':'ecole-bureau/règle',
@@ -419,7 +421,7 @@ function supportKind(prompt:string,values:string[]) {
   if (values.every(v=>/^(Dix minutes|Une heure|Cinquante minutes)$/.test(v))) return 'duree'
   if (values.every(v=>/^(Un an|(Deux|Sept|Huit|Neuf|Dix) ans)$/.test(v))) return 'annees'
   if (values.every(v=>/^(À Sierre|À Berne|À Nyon|À Verbier|À Zermatt|À Locarno|À Leysin)$/.test(v))) return 'ville'
-  if (values.every(v=>/^(De )?(Sion|Sierre|Nyon|Lausanne|Genève|Neuchâtel|Zurich|Vevey|Leysin|Martigny)$/.test(v))) return 'ville'
+  if (values.every(v=>/^(De )?(Sion|Sierre|Nyon|Lausanne|Genève|Neuchâtel|Zurich|Vevey|Leysin|Martigny|Berne)$/.test(v))) return 'ville'
   if (values.every(v=>/^(En )?(janvier|mars|avril|mai|juin|juillet)$/i.test(v))) return 'mois'
   if (values.every(v=>/^\d+$/.test(v))) return 'nombre'
   if (values.every(v=>/^[A-Z]$/.test(v))) return 'lettre'
