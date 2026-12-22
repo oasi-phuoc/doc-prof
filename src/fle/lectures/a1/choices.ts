@@ -28,6 +28,7 @@ function picture(word:string) {
       ['le ballon de football','/lib/images/vocabulaire/sports/ballon-de-football.webp'],
       ['le casque','/lib/images/maths/collections/problemes-illustres/objets/casque-velo.webp'],
       ['le bateau','/lib/images/vocabulaire/transports/bateau.webp'],
+      ['la cour','/lib/images/tcf/co/bg/cour-ecole.webp'],
       ['le piano','/lib/images/vocabulaire/musique/piano.webp'],
       ['le violon','/lib/images/vocabulaire/musique/violon.webp'],
     ])
@@ -129,6 +130,10 @@ const buffet:Record<string,string> = {
   'la tasse':'cuisine/tasse', 'une tasse':'cuisine/tasse', 'une petite assiette':'cuisine/assiette', 'l’assiette':'cuisine/assiette',
   'un saladier':'cuisine/saladier', 'le jus de raisin':'fruits/raisin',
   'le jus d’orange':'/lib/images/grammaire/fle/parcours/a2-mot-orange', 'la citronnade':'fruits/citron',
+}
+
+const school:Record<string,string> = {
+  'le cabinet dentaire':'/lib/images/sante/cabinet/specialistes/cabinet-dentaire',
 }
 
 const home:Record<string,string> = {
@@ -384,7 +389,7 @@ function extra(prompt:string,text:string) {
   }
   if (key==='sur la table' && prompt.includes('télécommande')) return folder+'telecommande-table.webp'
   if (drawings[key]) return folder+drawings[key]+'.webp'
-  const file=objects[key] ?? outings[key] ?? buffet[key] ?? home[key]
+  const file=objects[key] ?? outings[key] ?? buffet[key] ?? home[key] ?? school[key]
   if (file) return flePicture((file.startsWith('/') ? file : '/lib/images/vocabulaire/'+file)+'.webp')
   const bare=key.replace(/^(un|une|le|la) /,'')
   return visual(signs[key] ?? key) ?? picture(bare) ?? picture('le '+bare) ?? picture('la '+bare)

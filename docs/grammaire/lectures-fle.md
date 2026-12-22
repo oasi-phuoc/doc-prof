@@ -26,7 +26,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.6 · J’habite dans un appartement. | L’adresse<br>Les types de logement<br>Les pièces et l’extérieur | — |
 | A1.7 · Ça ne marche pas ! | Les appareils de la maison<br>Les réparateurs<br>Les pannes et les problèmes domestiques | — |
 | A1.8 · Respectons notre immeuble ! | L’immeuble<br>Les qualités des voisins<br>Les règles de voisinage<br>Les animaux domestiques<br>Les règles de la classe | — |
-| A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires<br>Se repérer dans l’école (texte seul)<br>Le matériel et les consignes (texte seul)<br>Les devoirs et les examens (texte seul)<br>L’inscription et la carte d’étudiant (texte seul) | — |
+| A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires<br>Se repérer dans l’école<br>Le matériel et les consignes (texte seul)<br>Les devoirs et les examens (texte seul)<br>L’inscription et la carte d’étudiant (texte seul) | — |
 | A1.10 · Je me couche tôt. | Les moments de la journée (texte seul)<br>Les habitudes du matin et du soir (texte seul)<br>La toilette et les vêtements (texte seul)<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
 | A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul)<br>Dans l’entreprise (texte seul) | — |
 | A1.12 · Ça me plaît ! | Essayer un vêtement (texte seul)<br>Choisir un cadeau (texte seul)<br>Choisir une couleur (texte seul)<br>Les accessoires (texte seul)<br>Les matières (texte seul)<br>Les vêtements et les accessoires (texte seul) | — |
@@ -75,36 +75,6 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 ## Illustrations en attente
 
 Une image individuelle par situation, commune aux deux niveaux. Les descriptions sont réservées aux paramètres de la fiche. Pour les choix illustrés, associer chaque proposition à la question et à sa scène avant de mélanger les réponses. Les fiches en texte seul proposent le QCM texte et la réponse en phrase.
-
-### A1.9 · Se repérer dans l’école
-
-| Situation | Description de l’image à créer |
-| --- | --- |
-| 1. Dix minutes pour l’italien | Sur le campus de Lausanne, un étudiant devant la bibliothèque repère une cantine jaune et une entrée ouverte après celle-ci. Une autre entrée est barrée. |
-| 2. Un professeur à retrouver | Une étudiante avec un dossier échange avec un nouvel étudiant dans le hall d’une faculté à Fribourg. On distingue un guichet dans le fond. |
-| 3. Les marches de l’entrée | À Sion, une adulte en fauteuil roulant rejoint une rampe latérale menant au centre de formation. L’entrée principale a plusieurs marches. |
-| 4. Le sac après le sport | Une femme en tenue de sport se présente à la loge du concierge face à la porte du gymnase. Un sac bleu fermé est derrière le comptoir. |
-| 5. Suivre les pas au sol | Un père porte un livre dans un hall d’école à Vevey. Sa fille montre deux chemins de traces de pas vertes et orange qui se séparent. |
-| 6. Deux portes pour la cantine | Dans une cantine scolaire de Bulle, un étudiant dépose un plateau sur un chariot à côté d’une porte donnant sur le préau. |
-| 7. Le bruit des travaux | Une étudiante porte une maquette en carton sous un passage couvert. De l’autre côté de la cour se trouve un bâtiment blanc près d’un chantier. |
-| 8. Un café sans escalier | Une femme avec deux cahiers descend vers un café donnant sur un jardin. À une table près de la fenêtre, une amie lui fait signe. |
-| 9. Les visiteurs du spectacle | Devant l’école de Nyon, une mère salue sa fille en costume de théâtre au portail du jardin. Des familles attendent de l’autre côté sur la place. |
-| 10. La machine à copies | Dans un couloir d’école à Martigny, une adulte utilise une photocopieuse placée entre deux portes. Une pochette rouge repose sur le côté. |
-| 11. La visite des petits | Des enfants de deux âges marchent par deux sur un chemin de pierres entre un préau et une salle où l’on distingue un piano. |
-| 12. Les deux salles 10 | Une étudiante relit son billet dans une cour de Renens entre deux bâtiments scolaires similaires, l’un donnant sur la rue. |
-| 13. Un livre après la fermeture | Une lectrice glisse un roman dans une boîte sous la fenêtre d’une bibliothèque fermée. Elle tient une boîte de jeu sous le bras. |
-| 14. Le point de rencontre | Dans une cour de Brigue, une infirmière accompagne un élève vers sa classe réunie près d’un panier de basket. La professeure tient une liste. |
-| 15. Un ascenseur en panne | Dans un hall de Payerne, un étudiant choisit entre deux escaliers à rampes bleue et grise. Une barrière est posée devant l’ascenseur. |
-| 16. Une dent qui fait mal | Une élève se tient la joue sur un banc sous une horloge. Sur la porte voisine, une dent dessinée indique un cabinet scolaire. |
-| 17. Le repas livré | Un boulanger pousse des caisses de pains devant une porte grise au dos d’une cantine, près d’un long mur de gymnase. |
-| 18. Un coin pour réviser | Une bibliothèque sur deux niveaux à Neuchâtel. Deux étudiants travaillent ensemble en bas, des dictionnaires sont rangés près de l’escalier et des lecteurs sont installés en haut. |
-| 19. La flèche du vestiaire | Une enseignante tend une serviette pliée à une élève habillée devant les casiers d’une piscine scolaire. Une flèche bleue indique le trajet. |
-| 20. Une salle pour voter | Un électeur entre dans une salle de gymnastique transformée en bureau de vote. Deux tables sont alignées sur sa gauche et une urne est visible au fond. |
-| 21. La marche pour les parents | Un guide accompagne des adultes dans une menuiserie scolaire. On voit un escalier extérieur rejoignant un jardin avec une table de boissons. |
-| 22. La couleur de la clé | Une étudiante compare une clé à pastille jaune avec les casiers devant elle. Une secrétaire lui montre l’escalier qui continue vers le haut. |
-| 23. La pause au sec | Par temps de pluie, un groupe d’élèves attend sous un préau. Un chemin pavé longe les fenêtres d’une école lausannoise à côté d’une pelouse. |
-| 24. Les vélos du soir | Une cycliste à la sortie d’un cours du soir pousse son vélo sur une pente près d’un garage éclairé. Une grille est fermée côté rue. |
-| 25. Un colis pour le théâtre | Un livreur porte une boîte de chapeaux au pied d’un escalier de théâtre. À gauche on distingue des costumes, à droite des décors peints. |
 
 ### A1.9 · Le matériel et les consignes
 
