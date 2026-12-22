@@ -46,11 +46,11 @@ import { boissons } from './boissons'
 export const illustratedReadings = { identite, nationalites, metiers, 'a1-l02': famille, 'a1-l03': invitations, buffet, adresse, logements, 'a1-l04': pieces, 'a1-l05': appareils, reparateurs, pannes, 'a1-l06': immeuble, qualites,
   etatCivil: etatCivil.map(item => item.lecture),
   parente: parente.map(item => item.lecture),
+  portrait: portrait.map(item => item.lecture),
 }
-const pending = { portrait, dateInvitation, saisons, heureInvitation, vieClasse, animaux, voisinage, 'a1-l07': horaires, campus, materiel, devoirs, inscription, tempsJournee, rituels, 'a1-l08': toilette, troisRepas, quotidien, outilsBureau, 'a1-l09': collegues, entreprise, 'a1-l10': essayage, cadeaux, couleurs, accessoires, matieres, tenue, 'a1-l11': vegetarien, boissons }
+const pending = { dateInvitation, saisons, heureInvitation, vieClasse, animaux, voisinage, 'a1-l07': horaires, campus, materiel, devoirs, inscription, tempsJournee, rituels, 'a1-l08': toilette, troisRepas, quotidien, outilsBureau, 'a1-l09': collegues, entreprise, 'a1-l10': essayage, cadeaux, couleurs, accessoires, matieres, tenue, 'a1-l11': vegetarien, boissons }
 export const a1Readings = {
   ...illustratedReadings,
-  portrait: portrait.map(item => item.lecture),
   dateInvitation: dateInvitation.map(item => item.lecture),
   saisons: saisons.map(item => item.lecture),
   heureInvitation: heureInvitation.map(item => item.lecture),

@@ -164,14 +164,14 @@ test('CE A1 · une illustration WebP individuelle par situation, commune aux deu
   const hashes=new Set()
   const originals=new Set()
   const {scenesA1}=require('../docs/grammaire/illustrations-fle.json')
-  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','etatCivil','parente']) {
+  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','etatCivil','parente','portrait']) {
     for(const [scenario,[title,easy,advancedText]] of a1Readings[unit].entries()) {
       const [src,alt]=readingScene(title)
       assert.match(src,/^\/lib\/images\/.+\.webp$/)
       assert.ok(alt.length>15,title)
       const file=require('node:fs').readFileSync(root+'/public'+src)
       assert.equal(file.toString('ascii',8,12),'WEBP',title)
-      if(unit==='etatCivil' || unit==='parente') {
+      if(['etatCivil','parente','portrait'].includes(unit)) {
         const id=require('node:path').basename(src,'.webp')
         assert.ok(file.includes(Buffer.from('ALPH')),title)
         assert.match(scenesA1[id],/^[a-f0-9]{64}$/,title)
@@ -246,4 +246,28 @@ test('CE A1.8 · les boutons du sous-sol et du premier étage restent distincts'
   const cards=a1Choices('Quel étage ?',choices)
   assert.equal(new Set(cards.map(c=>c.image)).size,3)
   assert.match(cards.find(c=>c.correct).image,/moins-1\.webp$/)
+})
+
+test('CE A1.3 · 16 coiffures pour 10 questions, selon le sens de chaque choix',()=>{
+  const {coiffuresA1}=require('../docs/grammaire/illustrations-fle.json')
+  const hashes=new Set()
+  let count=0
+  for(const row of illustratedReadings.portrait) for(const [prompt,,...values] of row.slice(3)){
+    const choices=a1Choices(prompt,values.map((text,i)=>({text,correct:i===0})))
+    const photos=choices.filter(c=>c.image.includes('/coiffure-'))
+    if(!photos.length) continue
+    assert.equal(photos.length,3,prompt)
+    assert.match(prompt,/cheveux|coiff|longueur/,prompt)
+    count++
+    for(const {image} of photos){
+      const name=require('node:path').basename(image,'.webp')
+      assert.match(coiffuresA1[name],/^[a-f0-9]{64}$/,name)
+      hashes.add(coiffuresA1[name])
+    }
+  }
+  assert.equal(count,10)
+  assert.equal(hashes.size,16)
+  for(const [title,,,easy,,advanced] of writingBank('portrait')){
+    for(const task of [easy,advanced]) assert.ok(task.split('?').length>=3,title)
+  }
 })

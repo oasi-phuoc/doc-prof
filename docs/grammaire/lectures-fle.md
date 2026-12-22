@@ -20,7 +20,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | --- | --- | --- |
 | A1.1 · Faire connaissance | L’identité<br>Les nationalités<br>Les métiers | — |
 | A1.2 · Parler de sa famille | La famille<br>La situation familiale<br>La famille élargie | — |
-| A1.3 · Décrire une personne | Le portrait physique (texte seul) | — |
+| A1.3 · Décrire une personne | Le portrait physique | — |
 | A1.4 · Le temps | Les jours, les mois et les années (texte seul)<br>Les quatre saisons (texte seul)<br>Lire l’heure sur un cadran (texte seul) | — |
 | A1.5 · Les invitations | Les invitations<br>Le buffet | — |
 | A1.6 · J’habite dans un appartement. | L’adresse<br>Les types de logement<br>Les pièces et l’extérieur | — |
@@ -75,36 +75,6 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 ## Illustrations en attente
 
 Une image individuelle par situation, commune aux deux niveaux. Les descriptions sont réservées aux paramètres de la fiche. Pour les choix illustrés, associer chaque proposition à la question et à sa scène avant de mélanger les réponses. Les fiches en texte seul proposent le QCM texte et la réponse en phrase.
-
-### A1.3 · Le portrait physique
-
-| Situation | Description de l’image à créer |
-| --- | --- |
-| 1. La sortie du lycée | Devant le lycée, deux jeunes en veste jaune, une blonde et une brune aux longs cheveux. Léna range un livre dans le sac de la brune qui tient des classeurs. |
-| 2. Sous la grande horloge | Hall de la gare de Martigny, deux hommes grands aux cheveux courts sous une horloge. Le premier a une moustache, l’autre des épaules larges et le visage rasé. |
-| 3. Juste les pointes | Dans un salon à Fribourg, Aya aux longues boucles noires montre son ancien portrait aux cheveux courts. La coiffeuse tient une mèche par la pointe. |
-| 4. Le portrait du marché | Sur un marché à Vevey, un père aux cheveux blancs et à la barbe grise compare son visage rond à un croquis sans barbe. L’artiste reprend son crayon. |
-| 5. Un maillot pour chaque joueuse | Dans le vestiaire de basket, Kim tient un maillot vert trop long devant elle. Inès, grande et mince, tend la main. Un second maillot vert est posé sur un banc. |
-| 6. Une photo pour le passeport | Studio photo à Bulle. Lila dégage une mèche de ses yeux verts en la passant derrière l’oreille. Fond clair et appareil sur pied. |
-| 7. Les coulisses de la fête | Léo, jeune comédien roux, soulève sa perruque blanche après le spectacle. Il porte encore de grosses lunettes et son costume de grand-père. |
-| 8. Le colis du deuxième | Dans le hall d’un immeuble lausannois, Rosa, petite femme à longue tresse noire, présente un colis à Yassin. Une femme plus grande sort de l’immeuble. |
-| 9. La bonne paire | Chez un opticien, Émile au visage fin et aux yeux bleus compare une paire ronde qui glisse et une monture carrée bleue que son fils lui indique. |
-| 10. À la recherche du propriétaire | Dans une piscine à Monthey, la surveillante rapporte un sac au guichet tandis qu’un garçon blond aux cheveux courts en short orange revient avec sa mère. |
-| 11. Quand papa était petit | Iris et sa grand-mère feuillettent un album. Sur deux photos, le même garçon puis adulte moustachu porte des taches de rousseur sur le nez. |
-| 12. Un nouveau visage à la ferme | Salim, grand vendeur à barbe courte et peau brune, accueille un client devant des cageots de pommes. Sa collègue prépare des paniers dans la grange. |
-| 13. La place dans le bus | Dans un bus valaisan, Pablo se lève et montre son siège à une voyageuse aux cheveux blancs appuyée sur une canne. La barre reste accessible. |
-| 14. L’équipe sur l’affiche | Photo d’équipe féminine de football à Yverdon. Au centre, une grande gardienne aux cheveux frisés. À sa gauche, donc à droite pour nous, sa capitaine à lunettes. |
-| 15. La veste de travail | Bruno essaie une veste de travail à Bienne. Une couturière mesure la distance entre le bout de la manche et le poignet de son bras tendu. |
-| 16. Le miroir de la danse | Devant le miroir d’un studio de danse, Hana rassemble ses longs cheveux lisses en chignon. Son amie présente deux pinces dans la paume de sa main. |
-| 17. Le souvenir de la course | Sur un écran sans texte, une coureuse à deux tresses et bandeau rouge passe la ligne avec son père chauve. Une autre coureuse porte le même bandeau. |
-| 18. À la boulangerie du village | Boulangerie à Evolène. Luc, fine moustache, roule la pâte à croissants. Marc, barbe noire, donne une miche à une cliente au comptoir. |
-| 19. L’appel en vidéo | Eva sourit devant la tablette à côté d’une fenêtre. Une dent de lait manque devant. À l’écran, sa grand-mère souriante lui envoie un baiser. |
-| 20. Le témoin du vélo | À Lausanne, un témoin aide un grand cycliste en casque blanc et lunettes noires à se relever. Une pompe est restée au sol près du vélo. |
-| 21. Le choix de la poupée | Chez un marchand de jouets, Sami compare deux poupées à la peau brune et aux yeux marron. Une seule a les cheveux noirs. Un rouleau de papier cadeau est posé à côté. |
-| 22. Le défi du miroir | Deux adultes dos à dos en classe. Yao regarde ses sourcils épais dans un miroir de poche. Anna trace de fins sourcils sur un portrait au feutre. |
-| 23. Avant le départ en montagne | Devant la poste de Zinal, deux guides en bonnet bleu avec des sacs de randonnée. Max, mince et barbu, indique un sentier vers une cabane. |
-| 24. Le badge du premier jour | À l’accueil de l’hôpital, Mélanie, brune aux yeux verts, présente un badge avec le portrait d’une femme blonde aux yeux bleus. Aucune donnée lisible. |
-| 25. La silhouette derrière le rideau | Théâtre d’ombres à Montreux. Sur un rideau blanc, trois silhouettes dont une avec une queue de cheval bien visible de profil. Un jeune spectateur la reconnaît. |
 
 ### A1.4 · Les jours, les mois et les années
 
