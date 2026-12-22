@@ -1,38 +1,1844 @@
 {
   "outilsBureau": [
-    {"type": "Dialogue", "titre": "Imprimer un document avec Gilles", "texte": "— Allô, Gilles ? C’est Pablo. Tu peux me donner un conseil ?\n— Oui, tu es où ?\n— Je suis au bureau. Je voudrais imprimer un document.\n— Quel est le problème ?\n— L’imprimante manque de papier.\n— Personne ne peut t’aider sur place ?\n— Oui, justement. Je pourrais prendre une ramette dans l’armoire.\n— On le fait ensemble ?\n— Ce serait gentil ! Tu peux venir vite ?\n— Dans une demi-heure. Je viens en train.", "questions": [["Qui reçoit l’appel ?", "Gilles"], ["Qui téléphone ?", "Pablo"], ["Où se trouve la personne qui appelle ?", "au bureau"], ["Que voudrait-elle faire ?", "imprimer un document"], ["Quel est le problème ?", "L’imprimante manque de papier"], ["Quelle solution propose-t-on sur place ?", "prendre une ramette dans l’armoire"], ["Dans combien de temps arrive l’autre personne ?", "une demi-heure"], ["Comment vient-elle ?", "en train"]]},
-    {"type": "Chronique", "titre": "Une feuille pour deux pages", "texte": "Vous écoutez la chronique de Lily. Lina doit préparer les programmes pour vingt familles de la crèche de Morges. Chaque programme a deux pages. Pour donner une seule feuille à chaque famille, elle sélectionne. « recto verso » sur l’imprimante. Elle imprime d’abord un exemplaire. Elle retourne la feuille pour vérifier le dos, puis lance les dix-neuf autres.", "questions": [["Qui présente cette histoire ?", "Lily"], ["Combien de programmes Lina imprime-t-elle en tout ?", "vingt"], ["À qui sont destinés les programmes de la crèche ?", "familles"], ["Combien de pages contient le programme de Morges ?", "deux"], ["Combien de feuilles reçoit chaque famille de la crèche ?", "une"], ["Quelle option Lina choisit-elle pour imprimer des deux côtés ?", "recto verso"], ["Pourquoi Lina retourne-t-elle la première feuille ?", "pour vérifier le dos"], ["Combien de programmes reste-t-il à imprimer après le premier ?", "dix-neuf"]]},
-    {"type": "Chronique", "titre": "Le carton des objets trouvés", "texte": "Bonjour à tous ! C’est Paola, pour les nouvelles du quartier. « J’ai perdu ma clé USB dans le train pour Neuchâtel. » Au guichet de la gare, l’employée sort le carton des objets trouvés et demande une description au voyageur. « Elle est noire avec un cordon orange. » Deux clés sont noires. Une seule porte un cordon. Il reconnaît aussi ses initiales sur le côté.", "questions": [["Qui présente cette histoire ?", "Paola"], ["Quel objet le voyageur veut-il retrouver ?", "clé USB"], ["Où le voyageur demande-t-il sa clé USB à Neuchâtel ?", "la gare"], ["Que demande l’employée au voyageur de Neuchâtel ?", "une description"], ["Quelle est la couleur de la clé USB perdue ?", "noire"], ["Quel détail orange porte la clé du voyageur ?", "un cordon"], ["Combien de clés noires l’employée compare-t-elle ?", "Deux"], ["Que reconnaît le voyageur sur le côté de la clé ?", "ses initiales"]]},
-    {"type": "Dialogue", "titre": "La réserve de papier à Martigny", "texte": "— Excusez-moi, je suis bien au bureau ?\n— Oui. C’est votre première visite à Martigny ?\n— Oui, je cherche la réserve de papier. C’est loin à pied ?\n— Non, encore deux minutes. Vous voyez une grande horloge ?\n— Oui, après, je vais où ?\n— Allez tout droit. Vous pouvez aussi suivre ma collègue.\n— Quel est son prénom ?\n— Tania. Elle porte une casquette noire. Elle va vous montrer le chemin.", "questions": [["Où commence la conversation ?", "au bureau"], ["De quelle ville parle-t-on ?", "Martigny"], ["Que cherche la personne ?", "la réserve de papier"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "une grande horloge"], ["Dans quelle direction faut-il aller ?", "tout droit"], ["Comment s’appelle la collègue ?", "Tania"], ["À quoi peut-on la reconnaître ?", "une casquette noire"]]},
-    {"type": "Chronique", "titre": "Un câble pour la grande salle de Sierre", "texte": "Au programme de Radio Midi, une histoire racontée par Fabrice. « À l’accueil de Sierre, vous avez un câble pour relier mon ordinateur portable au grand écran ? Je dois montrer un plan dans la salle. » L’employée propose deux longueurs. Le bureau est à trois mètres de l’écran. Amal laisse le câble de deux mètres et emprunte celui de cinq mètres.", "questions": [["Quelle radio entend-on ?", "Radio Midi"], ["Qui présente cette histoire ?", "Fabrice"], ["Où Amal demande-t-elle le matériel à Sierre ?", "À l’accueil"], ["Quel objet manque à Amal pour relier les appareils ?", "un câble"], ["Quel appareil Amal apporte-t-elle dans la salle ?", "ordinateur portable"], ["Sur quel support Amal veut-elle afficher le plan ?", "grand écran"], ["Que veut montrer Amal aux participants ?", "un plan"], ["Quelle distance sépare le bureau de l’écran ?", "trois mètres"]]},
-    {"type": "Message", "titre": "Un coup de main pour relier mon dossier", "texte": "Coucou Léo, c’est Manon. J’ai promis de venir lundi pour relier mon dossier. Est-ce que tu peux me prêter une agrafeuse ? J’ai cherché sur la table du salon, sans succès. Je passe chez toi à treize heures. Si tu dois sortir, laisse tout chez Léa, au premier étage. Préviens-moi par téléphone. Merci beaucoup !", "questions": [["Qui demande de l’aide ?", "Manon"], ["À qui s’adresse le message ?", "Léo"], ["Quel jour faut-il venir ?", "lundi"], ["Que faut-il faire ?", "relier mon dossier"], ["Que demande la personne ?", "une agrafeuse"], ["Où a-t-elle déjà cherché ?", "sur la table du salon"], ["À quelle heure passe-t-elle ?", "treize heures"], ["Chez qui peut-on laisser les affaires ?", "Léa"], ["À quel étage ?", "Au premier étage"], ["Comment faut-il la prévenir ?", "par téléphone"]]},
-    {"type": "Chronique", "titre": "Une signature à la livraison", "texte": "Voici Théo pour notre rendez-vous du matin. Un livreur arrive à la réception de Vevey avec trois cartons. Avant de signer sur l’écran de la tablette du livreur, Eva vérifie les cartons. Un coin est mouillé. Le livreur écrit une remarque sur l’appareil. Eva signe avec le petit stylet, puis rend la tablette. Une copie du reçu arrive ensuite par courriel.", "questions": [["Qui présente cette histoire ?", "Théo"], ["Combien de cartons arrivent à la réception de Vevey ?", "trois"], ["Que doit faire Eva sur l’écran ?", "signer"], ["Quel appareil le livreur présente-t-il à Eva ?", "tablette"], ["Qui garde la tablette après la livraison ?", "Le livreur"], ["Avec quoi Eva signe-t-elle la livraison ?", "stylet"], ["Comment Eva reçoit-elle la copie du reçu ?", "par courriel"]]},
-    {"type": "Chronique", "titre": "L’étiquette du pot de miel", "texte": "À vous le micro, Liv ! À Saxon, Zoé lit la première étiquette qui sort de l’imprimante pour les pots de miel. Elle voit le mois de mars à la place de mai. Elle arrête la machine, ouvre le document sur son ordinateur et change la date. Avant d’imprimer les cent étiquettes, elle fait lire un essai à son collègue.", "questions": [["Qui présente cette histoire ?", "Liv"], ["Quelle machine Zoé arrête-t-elle en voyant l’erreur ?", "l’imprimante"], ["Pour quels pots Zoé imprime-t-elle des étiquettes ?", "pots de miel"], ["Quel mois Zoé doit-elle mettre à la place de mars ?", "mai"], ["Quelle information est fausse sur l’étiquette de Saxon ?", "la date"], ["Qui vérifie le nouvel essai de Zoé ?", "son collègue"]]},
-    {"type": "Dialogue", "titre": "La demande de Michel Rossi", "texte": "— Bonjour, je viens de recevoir un message sur le site. Il y a une erreur.\n— Vous pouvez me rappeler votre nom ?\n— Michel Rossi. J’ai fait ma demande vendredi.\n— Je vois votre demande. Il est écrit ici une imprimante couleur.\n— Non, moi, je voudrais un scanner.\n— D’accord, je fais le changement. Il vous faut une copie ?\n— Oui, je peux la prendre maintenant ?\n— L’imprimante est en panne. Je vous envoie la copie par courriel avant dix-sept heures.\n— À qui ai-je parlé ?\n— Oui, c’est Léo.", "questions": [["Qu’est-ce que la personne a reçu ?", "un message sur le site"], ["Quel est son nom complet ?", "Michel Rossi"], ["Quel jour a-t-elle fait sa demande ?", "vendredi"], ["Qu’a-t-on noté par erreur ?", "une imprimante couleur"], ["Que souhaite cette personne ?", "un scanner"], ["Pourquoi ne peut-on pas imprimer la copie ?", "L’imprimante est en panne"], ["Comment la copie va-t-elle arriver ?", "Par courriel"], ["Avant quelle heure ?", "dix-sept heures"], ["Qui corrige le dossier ?", "Léo"]]},
-    {"type": "Chronique", "titre": "Une panne avant onze heures", "texte": "Bonsoir, c’est Lily. Écoutez ce témoignage. « Ariane, tu as cinq minutes ? Mon ordinateur ne démarre pas et je dois finir ma présentation. On a réunion à onze heures à Sion. Mon assistante est en télétravail chez elle et Charles prépare la visioconférence de demain. » Ariane prête son ordinateur portable à Mina. Elle lui montre comment ouvrir le dossier de la réunion.", "questions": [["Qui présente cette histoire ?", "Lily"], ["À qui Mina demande-t-elle de l’aide pour sa présentation de 11 h ?", "Ariane"], ["Quel travail Mina doit-elle finir ?", "présentation"], ["Où travaille l’assistante de Mina aujourd’hui ?", "chez elle"], ["Que prépare Charles pour demain ?", "visioconférence"], ["Quel appareil de Mina est en panne ?", "son ordinateur"]]}
+    {
+      "type": "Dialogue",
+      "titre": "Imprimer un document avec Gilles",
+      "texte": "— Gilles, tu peux m’aider à imprimer le programme de la réunion ?\n— Oui. Il te faut combien de copies ?\n— Douze. J’appuie sur le bouton vert et rien ne sort.\n— Regarde, il manque du papier.\n— On en a encore ?\n— Oui, dans l’armoire, à côté des enveloppes.\n— Ah, ça marche ! Merci. Comment je fais pour imprimer en couleur ?\n— Sur l’écran, choisis la petite fleur.",
+      "questions": [
+        [
+          "Qui vient aider ?",
+          "Gilles",
+          "Marc",
+          "André"
+        ],
+        [
+          "Quel document faut-il imprimer ?",
+          "Le programme",
+          "La facture",
+          "Le contrat"
+        ],
+        [
+          "Combien de copies faut-il ?",
+          "Douze",
+          "Deux",
+          "Dix"
+        ],
+        [
+          "De quelle couleur est le bouton ?",
+          "Vert",
+          "Rouge",
+          "Bleu"
+        ],
+        [
+          "Que manque-t-il dans l’imprimante ?",
+          "Du papier",
+          "De l’encre",
+          "Une cartouche"
+        ],
+        [
+          "Dans quel meuble est la réserve ?",
+          "L’armoire",
+          "Le tiroir",
+          "Le carton"
+        ],
+        [
+          "À côté de quoi ?",
+          "Des enveloppes",
+          "Des classeurs",
+          "Des stylos"
+        ],
+        [
+          "Comment la personne veut-elle imprimer ?",
+          "Couleur",
+          "Noir et blanc",
+          "Grand"
+        ],
+        [
+          "Où faut-il choisir la petite fleur ?",
+          "L’écran",
+          "La machine",
+          "La souris"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Une feuille pour deux pages",
+      "texte": "Lily, prépare les programmes pour vingt familles de la crèche de Morges. Le programme a deux pages. Sur l’imprimante, choisis recto verso pour utiliser une seule feuille par famille. Imprime d’abord un programme pour vérifier le dos. Si tout va bien, imprime les dix-neuf autres. Pose-les ensuite sur mon bureau.",
+      "questions": [
+        [
+          "À qui donne-t-on les consignes ?",
+          "Lily",
+          "Lou",
+          "Zoé"
+        ],
+        [
+          "Pour combien de familles ?",
+          "Vingt",
+          "Douze",
+          "Trente"
+        ],
+        [
+          "Pour quel établissement ?",
+          "Crèche",
+          "Bibliothèque",
+          "Clinique"
+        ],
+        [
+          "Dans quelle ville ?",
+          "Morges",
+          "Bulle",
+          "Sierre"
+        ],
+        [
+          "Combien de pages a le programme ?",
+          "Deux",
+          "Trois",
+          "Quatre"
+        ],
+        [
+          "Quelle option faut-il choisir ?",
+          "Recto verso",
+          "Couleur",
+          "Grand format"
+        ],
+        [
+          "Que faut-il vérifier ?",
+          "Le dos",
+          "La date",
+          "Le prix"
+        ],
+        [
+          "Combien de programmes restent à imprimer après le premier ?",
+          "Dix-neuf",
+          "Seize",
+          "Quatorze"
+        ],
+        [
+          "Où faut-il les déposer ?",
+          "Mon bureau",
+          "La chaise",
+          "Le banc"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le carton des objets trouvés",
+      "texte": "— Bonjour, j’ai perdu une clé USB dans le train pour Neuchâtel.\n— On en a deux dans ce carton. Elle est de quelle couleur ?\n— Noire, avec un cordon jaune.\n— Il y a des lettres dessus ?\n— Oui, mes initiales. M et R.\n— C’est celle-ci ?\n— Oui, merci ! Je dois signer quelque chose ?\n— Juste ce formulaire. Vous avez un stylo sur le comptoir.",
+      "questions": [
+        [
+          "Quel objet la personne a-t-elle perdu ?",
+          "Une clé USB",
+          "Un chargeur",
+          "Un téléphone"
+        ],
+        [
+          "Dans quel transport ?",
+          "Le train",
+          "Le tram",
+          "Le bus"
+        ],
+        [
+          "Quelle était la destination ?",
+          "Neuchâtel",
+          "Genève",
+          "Berne"
+        ],
+        [
+          "Combien d’objets de ce type sont dans le carton ?",
+          "Deux",
+          "Trois",
+          "Quatre"
+        ],
+        [
+          "De quelle couleur est l’objet perdu ?",
+          "Noire",
+          "Blanche",
+          "Grise"
+        ],
+        [
+          "De quelle couleur est son cordon ?",
+          "Jaune",
+          "Bleu",
+          "Rouge"
+        ],
+        [
+          "Quelles lettres sont dessus ?",
+          "M et R",
+          "A et D",
+          "F et L"
+        ],
+        [
+          "Que faut-il signer ?",
+          "Ce formulaire",
+          "Une enveloppe",
+          "Un carnet"
+        ],
+        [
+          "Où est le stylo ?",
+          "Sur le comptoir",
+          "Sous la table",
+          "Près de la fenêtre"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "La réserve de papier à Martigny",
+      "texte": "— Tania, il me faut du papier pour les affiches du magasin de Martigny.\n— Tu veux du papier blanc ?\n— Non, du papier jaune. Tu sais où il est ?\n— Dans la réserve, au sous-sol. Tu as la clé ?\n— Non. Qui l’a ?\n— Le gardien. Demande-lui aussi un chariot.\n— Pourquoi ?\n— Les paquets sont lourds. Il faut en monter trois.",
+      "questions": [
+        [
+          "À qui demande-t-on du papier ?",
+          "Tania",
+          "Lina",
+          "Sonia"
+        ],
+        [
+          "Pour quoi faire ?",
+          "Les affiches",
+          "Les cartes",
+          "Les lettres"
+        ],
+        [
+          "Où est le magasin ?",
+          "Martigny",
+          "Sion",
+          "Vevey"
+        ],
+        [
+          "Quel papier faut-il ?",
+          "Du papier jaune",
+          "Du papier bleu",
+          "Du papier vert"
+        ],
+        [
+          "À quel niveau se trouve la réserve ?",
+          "Sous-sol",
+          "Premier étage",
+          "Dernier étage"
+        ],
+        [
+          "Qui a la clé ?",
+          "Le gardien",
+          "La directrice",
+          "Le vendeur"
+        ],
+        [
+          "Que peut-on demander avec la clé ?",
+          "Un chariot",
+          "Un sac",
+          "Un panier"
+        ],
+        [
+          "Comment sont les paquets ?",
+          "Lourds",
+          "Ouverts",
+          "Petits"
+        ],
+        [
+          "Combien faut-il en monter ?",
+          "Trois",
+          "Deux",
+          "Cinq"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un câble pour la grande salle de Sierre",
+      "texte": "Une réunion dans la grande salle de Sierre ? Pour montrer vos photos sur le grand écran, il vous faut un câble pour votre ordinateur. Chez Fabrice, nous avons deux longueurs, deux mètres pour les petits bureaux et cinq mètres pour les grandes salles. La location coûte quatre francs par jour. Retrait au magasin dès huit heures.",
+      "questions": [
+        [
+          "Dans quelle ville est la salle ?",
+          "Sierre",
+          "Sion",
+          "Lausanne"
+        ],
+        [
+          "Sur quoi peut-on montrer les photos ?",
+          "Le grand écran",
+          "Le mur",
+          "Le tableau"
+        ],
+        [
+          "Quel objet peut-on louer ?",
+          "Un câble",
+          "Une clé",
+          "Un chargeur"
+        ],
+        [
+          "Quel prénom entend-on dans la publicité ?",
+          "Fabrice",
+          "Yann",
+          "Rui"
+        ],
+        [
+          "Quelle longueur est proposée pour un petit bureau ?",
+          "Deux mètres",
+          "Un mètre",
+          "Trois mètres"
+        ],
+        [
+          "Et pour une grande salle ?",
+          "Cinq mètres",
+          "Six mètres",
+          "Dix mètres"
+        ],
+        [
+          "Combien coûte une journée de location ?",
+          "Quatre francs",
+          "Huit francs",
+          "Douze francs"
+        ],
+        [
+          "Où peut-on prendre le matériel ?",
+          "Au magasin",
+          "À la gare",
+          "À la mairie"
+        ],
+        [
+          "À partir de quelle heure ?",
+          "Huit heures",
+          "Neuf heures",
+          "Dix heures"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Un coup de main pour relier mon dossier",
+      "texte": "Salut Léo, ici Manon. Je dois rendre mon dossier de français lundi. J’ai quinze pages à relier et mon agrafeuse est cassée. Tu peux me prêter la tienne ? Je passe chez toi à treize heures. Si tu sors, laisse-la chez Léa, au premier étage. Envoie-moi un SMS pour me dire si c’est possible.",
+      "questions": [
+        [
+          "Qui reçoit ce message ?",
+          "Léo",
+          "Noé",
+          "Max"
+        ],
+        [
+          "Qui appelle ?",
+          "Manon",
+          "Marion",
+          "Julie"
+        ],
+        [
+          "Pour quel cours est le dossier ?",
+          "Français",
+          "Dessin",
+          "Maths"
+        ],
+        [
+          "Quel jour faut-il le rendre ?",
+          "Lundi",
+          "Jeudi",
+          "Samedi"
+        ],
+        [
+          "Combien de pages faut-il relier ?",
+          "Quinze",
+          "Dix",
+          "Trente"
+        ],
+        [
+          "Quel est le problème avec l’agrafeuse ?",
+          "Cassée",
+          "Vide",
+          "Perdue"
+        ],
+        [
+          "À quelle heure Manon passe-t-elle ?",
+          "Treize heures",
+          "Midi",
+          "Neuf heures"
+        ],
+        [
+          "Chez qui peut-on laisser l’agrafeuse ?",
+          "Léa",
+          "Éva",
+          "Ana"
+        ],
+        [
+          "À quel étage ?",
+          "Premier",
+          "Troisième",
+          "Deuxième"
+        ],
+        [
+          "Quelle réponse Manon attend-elle sur son téléphone ?",
+          "Un SMS",
+          "Un message vocal",
+          "Un courriel"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Une signature à la livraison",
+      "texte": "— Bonjour, j’ai trois cartons pour Éva à la réception.\n— C’est moi. Un instant, je vérifie le nom. Oui, c’est bien pour nous.\n— Ils sont lourds. Je les laisse où ?\n— Sous l’escalier, merci. Je signe sur la tablette ?\n— Oui, dans le cadre bleu. Tenez, prenez le stylet.\n— Comme ça ?\n— Très bien. Je vous envoie une copie par courriel.\n— Merci, bonne journée !",
+      "questions": [
+        [
+          "Que livre la personne ?",
+          "Trois cartons",
+          "Deux paquets",
+          "Quatre caisses"
+        ],
+        [
+          "À qui ?",
+          "Éva",
+          "Nina",
+          "Léa"
+        ],
+        [
+          "Que vérifie la personne à la réception ?",
+          "Le nom",
+          "Le prix",
+          "La date"
+        ],
+        [
+          "Où faut-il laisser la livraison ?",
+          "Sous l’escalier",
+          "Dans le couloir",
+          "Devant la porte"
+        ],
+        [
+          "Sur quoi faut-il signer ?",
+          "La tablette",
+          "Le téléphone",
+          "Le papier"
+        ],
+        [
+          "De quelle couleur est le cadre ?",
+          "Bleu",
+          "Vert",
+          "Noir"
+        ],
+        [
+          "Avec quoi faut-il signer ?",
+          "Le stylet",
+          "Le crayon",
+          "Le feutre"
+        ],
+        [
+          "Comment la copie sera-t-elle envoyée ?",
+          "Par courriel",
+          "Par la poste",
+          "Par SMS"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "L’étiquette du pot de miel",
+      "texte": "Je m’appelle Liv. Je travaille chez un vendeur de miel. Chaque vendredi, j’imprime les étiquettes pour les pots. Ce matin, sur la première étiquette, j’ai vu mars. Mais nous sommes en mai ! J’ai arrêté l’imprimante. Mon collègue a changé la date sur l’ordinateur. On a perdu seulement une étiquette.",
+      "questions": [
+        [
+          "Qui parle ?",
+          "Liv",
+          "Léa",
+          "Lina"
+        ],
+        [
+          "Quel produit vend son patron ?",
+          "Miel",
+          "Fromage",
+          "Chocolat"
+        ],
+        [
+          "Quel jour imprime-t-elle les étiquettes ?",
+          "Vendredi",
+          "Mercredi",
+          "Mardi"
+        ],
+        [
+          "Quel mois était écrit par erreur ?",
+          "Mars",
+          "Avril",
+          "Juin"
+        ],
+        [
+          "Quel est le bon mois ?",
+          "Mai",
+          "Août",
+          "Juillet"
+        ],
+        [
+          "Quel appareil Liv a-t-elle arrêté ?",
+          "L’imprimante",
+          "La radio",
+          "La machine à café"
+        ],
+        [
+          "Qui a changé la date ?",
+          "Collègue",
+          "Père",
+          "Voisin"
+        ],
+        [
+          "Qu’est-ce qui a été perdu ?",
+          "Une étiquette",
+          "Une feuille",
+          "Un rouleau"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "La demande de Michel Rossi",
+      "texte": "— Bonjour, Michel Rossi à l’appareil. J’ai réservé un scanner pour vendredi.\n— Un instant… Sur ma liste, je vois une imprimante couleur.\n— C’est une erreur. Je veux mettre mes dessins sur une clé USB.\n— D’accord, je change la réservation. Il reste une place à quinze heures.\n— Très bien. Je viens où ?\n— À la bibliothèque, en salle six.\n— Je dois apporter quelque chose ?\n— Oui, votre carte de lecteur.",
+      "questions": [
+        [
+          "Qui téléphone ?",
+          "Michel Rossi",
+          "Marcel Rossi",
+          "Michel Robert"
+        ],
+        [
+          "Quel appareil veut-il réserver ?",
+          "Un scanner",
+          "Un ordinateur",
+          "Un appareil photo"
+        ],
+        [
+          "Pour quel jour ?",
+          "Vendredi",
+          "Jeudi",
+          "Mardi"
+        ],
+        [
+          "Quel appareil est sur la liste ?",
+          "Une imprimante couleur",
+          "Un écran",
+          "Une photocopieuse"
+        ],
+        [
+          "Que veut-il copier ?",
+          "Mes dessins",
+          "Mes photos",
+          "Mes factures"
+        ],
+        [
+          "Sur quel support ?",
+          "Une clé USB",
+          "Un disque",
+          "Un site"
+        ],
+        [
+          "À quelle heure a-t-il rendez-vous ?",
+          "Quinze heures",
+          "Midi",
+          "Neuf heures"
+        ],
+        [
+          "Dans quel lieu ?",
+          "À la bibliothèque",
+          "Au musée",
+          "À la gare"
+        ],
+        [
+          "Quel est le numéro de la salle ?",
+          "Six",
+          "Cinq",
+          "Deux"
+        ],
+        [
+          "Quel document doit-il apporter ?",
+          "Votre carte de lecteur",
+          "Votre passeport",
+          "Votre permis"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Une panne avant onze heures",
+      "texte": "Votre attention, s’il vous plaît. Dans nos bureaux de Sion, tous les ordinateurs du quatrième étage sont en panne. Ariane vous prête des ordinateurs portables à l’accueil. Apportez votre badge. La réunion de onze heures est maintenue en salle huit. Merci de rendre le matériel avant seize heures.",
+      "questions": [
+        [
+          "Dans quelle ville y a-t-il une panne ?",
+          "Sion",
+          "Lausanne",
+          "Renens"
+        ],
+        [
+          "Quel étage est touché ?",
+          "Quatrième",
+          "Premier",
+          "Troisième"
+        ],
+        [
+          "Qui prête le matériel ?",
+          "Ariane",
+          "Claire",
+          "Jeanne"
+        ],
+        [
+          "Quels ordinateurs peut-on emprunter ?",
+          "Portables",
+          "Fixes",
+          "Neufs"
+        ],
+        [
+          "Où faut-il aller ?",
+          "L’accueil",
+          "La cafétéria",
+          "La bibliothèque"
+        ],
+        [
+          "Que faut-il apporter ?",
+          "Votre badge",
+          "Votre passeport",
+          "Votre contrat"
+        ],
+        [
+          "À quelle heure a lieu la réunion ?",
+          "Onze heures",
+          "Neuf heures",
+          "Dix heures"
+        ],
+        [
+          "Dans quelle salle ?",
+          "Huit",
+          "Deux",
+          "Six"
+        ],
+        [
+          "Avant quelle heure doit-on rendre le matériel ?",
+          "Seize heures",
+          "Midi",
+          "Quinze heures"
+        ]
+      ]
+    }
   ],
   "a1-l09": [
-    {"type": "Dialogue", "titre": "Faire visiter les bureaux en équipe", "texte": "— Kate, tu peux venir samedi à dix heures ?\n— Oui. C’est moi qui vais faire visiter les bureaux ?\n— Exactement. Et moi, je vais préparer le café de bienvenue.\n— Tu sais combien de temps on a pour ça ?\n— Une heure. Après, on retrouve Camille pour la pause.\n— Qui s’occupe de la pause ?\n— C’est Michel. Cette fois, on aura des fruits !\n— Très bien, je prends les gobelets et les serviettes.", "questions": [["Qui doit venir aider ?", "Kate"], ["Quel jour ?", "samedi"], ["À quelle heure ?", "dix heures"], ["Que doit faire Kate ?", "faire visiter les bureaux"], ["Que va faire l’autre personne ?", "préparer le café de bienvenue"], ["De combien de temps disposent-ils ?", "Une heure"], ["Qui va les retrouver pendant la pause ?", "Camille"], ["Qui organise la pause ?", "Michel"], ["Qu’y aura-t-il à la pause ?", "des fruits"], ["Que va prendre Kate ?", "Les gobelets et les serviettes"]]},
-    {"type": "Chronique", "titre": "Un changement pour le match", "texte": "Bonjour à tous ! C’est Paola, pour les nouvelles du quartier. Message à l’équipe de Monthey. « Samedi matin, je vais voir ma fille jouer un match. Merci à Inès de prendre ma place à l’usine ! Dimanche, je fais son travail à mon tour. Ben. » La responsable accepte l’échange. Elle affiche le nouvel horaire sur la porte du vestiaire pour que toute l’équipe soit au courant.", "questions": [["Qui présente cette histoire ?", "Paola"], ["Quel était le jour de travail de Ben avant l’échange ?", "Samedi"], ["Qui Ben veut-il voir jouer ?", "fille"], ["Quelle collègue accepte de travailler à la place de Ben ?", "Inès"], ["Où Inès remplace-t-elle Ben samedi matin ?", "à l’usine"], ["Quand Ben rend-il ce service à Inès ?", "Dimanche"], ["Qui donne son accord pour le changement à Monthey ?", "La responsable"], ["Où les collègues peuvent-ils vérifier le nouvel horaire ?", "sur la porte du vestiaire"]]},
-    {"type": "Chronique", "titre": "Les noms sur les casiers", "texte": "Au programme de Radio Midi, une histoire racontée par Alex. Un nouveau collègue arrive au dépôt de Bex avec un paquet pour Ali. « Lequel ? Le matin, c’est Ali Rey. Le soir, c’est Ali Costa. » Le chef a marqué les deux casiers avec les noms de famille pour ne plus les confondre. Le paquet porte le nom Costa. Il attendra donc l’équipe du soir.", "questions": [["Quelle radio entend-on ?", "Radio Midi"], ["Qui présente cette histoire ?", "Alex"], ["Que transporte le nouveau collègue du dépôt ?", "un paquet"], ["Quel prénom les deux salariés du dépôt partagent-ils ?", "Ali"], ["Quel Ali travaille le matin au dépôt ?", "Ali Rey"], ["Quand travaille Ali Costa à Bex ?", "Le soir"], ["Sur quels objets le chef écrit-il les noms ?", "casiers"], ["Pour quelle équipe faut-il garder le paquet de Bex ?", "l’équipe du soir"]]},
-    {"type": "Dialogue", "titre": "Le carnet de Gilles · Les collègues", "texte": "— Gilles, tu as bien noté ma demande ?\n— Oui, sur la page de dimanche. Attends, je prends mon carnet.\n— Tu peux me répéter ça lentement ?\n— J’ai mis la responsable des ventes. C’est juste ?\n— Ce n’est pas ça. Moi, je veux la responsable du personnel !\n— Excuse-moi, c’est la demande de Lucas. Je prends une nouvelle page.\n— Merci. Tu peux prévenir Milo aussi ?\n— Oui, je passe chez Milo à treize heures, en sortant du travail.", "questions": [["Qui a le carnet ?", "Gilles"], ["Sur la page de quel jour est la note ?", "dimanche"], ["Qu’est-ce qui est écrit au début ?", "la responsable des ventes"], ["Quelle est la bonne demande ?", "la responsable du personnel"], ["À qui correspond la première demande ?", "Lucas"], ["Qui faut-il aussi prévenir ?", "Milo"], ["À quelle heure est prévue la visite ?", "treize heures"], ["Après quelle activité ?", "En sortant du travail"]]},
-    {"type": "Chronique", "titre": "Un mot pour la fleuriste", "texte": "Voici Fabrice pour notre rendez-vous du matin. Hana arrive chez la fleuriste à Vevey. Sur le comptoir, Léa a laissé un petit mot. « Hier, après tes bouquets, tu as encore pris le temps de ranger les pots avec moi. Merci, c’est très gentil. Demain, je viens plus tôt pour ouvrir la boutique. Tu pourras accompagner ton fils à l’école. »", "questions": [["Qui présente cette histoire ?", "Fabrice"], ["Qui reçoit un message de remerciement à Vevey ?", "Hana"], ["Quelle collègue a écrit le mot à la fleuriste ?", "Léa"], ["Quel travail Hana a-t-elle terminé en premier ?", "bouquets"], ["Pour quelle tâche Hana a-t-elle aidé Léa ?", "ranger les pots"], ["Que va faire Léa demain pour aider Hana ?", "ouvrir la boutique"], ["Où Hana pourra-t-elle aller demain matin avec son fils ?", "à l’école"]]},
-    {"type": "Dialogue", "titre": "Le bureau de mon collègue Paul à Yverdon", "texte": "— Excusez-moi, je suis bien au siège de l’entreprise ?\n— Oui. C’est votre première visite à Yverdon ?\n— Oui, je cherche le bureau de mon collègue Paul. C’est encore loin ?\n— Non, encore deux minutes. Vous voyez un mur rouge ?\n— Oui, après, je vais où ?\n— Allez tout droit. Regardez, voilà ma collègue.\n— Comment s’appelle votre collègue ?\n— Clara. Elle porte une veste rouge. Elle connaît bien les lieux.", "questions": [["Où commence la conversation ?", "au siège de l’entreprise"], ["De quelle ville parle-t-on ?", "Yverdon"], ["Que cherche la personne ?", "le bureau de mon collègue Paul"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "un mur rouge"], ["Dans quelle direction faut-il aller ?", "tout droit"], ["Comment s’appelle la collègue ?", "Clara"], ["À quoi peut-on la reconnaître ?", "une veste rouge"]]},
-    {"type": "Chronique", "titre": "La montre retrouvée", "texte": "À vous le micro, Jonas ! David travaille à la réception d’un hôtel de Zermatt. « Ma collègue Ana est très honnête. Elle vient de trouver une montre sous un lit. Elle me l’a apportée tout de suite. Je l’ai remerciée. » David appelle le dernier client de la chambre. Le client décrit une montre avec un bracelet brun. C’est bien la sienne.", "questions": [["Qui présente cette histoire ?", "Jonas"], ["Quel collègue remercie Ana à Zermatt ?", "David"], ["Où Ana apporte-t-elle l’objet trouvé ?", "à la réception"], ["Quel objet Ana retrouve-t-elle à Zermatt ?", "une montre"], ["Où Ana fait-elle cette découverte ?", "sous un lit"], ["Qui David contacte-t-il après la découverte ?", "le dernier client de la chambre"], ["Quel détail le client donne-t-il sur sa montre ?", "un bracelet brun"]]},
-    {"type": "Chronique", "titre": "Un parapluie pour deux", "texte": "Bonsoir, c’est Anaïs. Écoutez ce témoignage. « Léna, on va ensemble au métro ? » Devant la clinique de Lausanne, la pluie tombe fort. Léna a oublié son parapluie. Son collègue Oscar lui fait une place sous le sien. Elle accepte. Oscar prend normalement le bus devant la clinique. Ce soir, il marche jusqu’au métro pour que Léna arrive au sec.", "questions": [["Qui présente cette histoire ?", "Anaïs"], ["D’où sortent Léna et Oscar à Lausanne ?", "la clinique"], ["Quel objet manque à Léna sous la pluie ?", "parapluie"], ["Quelle personne propose de protéger Léna de la pluie ?", "Son collègue Oscar"], ["Que répond Léna à la proposition d’Oscar ?", "Elle accepte"], ["Quel transport Oscar prend-il d’habitude devant la clinique ?", "le bus"], ["Jusqu’où Oscar propose-t-il de marcher avec Léna ?", "jusqu’au métro"]]},
-    {"type": "Message", "titre": "Accueillir une collègue à Yverdon", "texte": "Salut Coralie, c’est Elisa. Je suis bien à Yverdon. Je suis dans la salle de pause pour accueillir une collègue. La responsable est absente. Mais mon amie est là. On va présenter la nouvelle collègue à mon équipe. Je vais rester encore une demi-heure ici. Inutile de venir, je rentre en tram. À tout à l’heure !", "questions": [["Qui laisse un message ?", "Elisa"], ["À qui s’adresse le message ?", "Coralie"], ["Dans quelle ville se trouve la personne ?", "Yverdon"], ["Où est-elle maintenant ?", "dans la salle de pause"], ["Pourquoi est-elle là ?", "accueillir une collègue"], ["Quelle difficulté rencontre-t-elle ?", "La responsable est absente"], ["Qui est avec elle ?", "mon amie"], ["Que vont-ils faire ?", "présenter la nouvelle collègue à mon équipe"], ["Combien de temps reste-t-elle encore ?", "une demi-heure"], ["Comment rentre-t-elle ?", "en tram"]]},
-    {"type": "Chronique", "titre": "Le tour des langues", "texte": "Bonjour, je suis Paola. Aujourd’hui, je vous raconte une scène de la vie de tous les jours. « Au centre de quartier de Renens, ma collègue Ada et moi, nous parlons français. Elle parle aussi italien et moi portugais. » Ada appelle Jo pour aider une famille de Lisbonne qui préfère le portugais. La famille cherche le cours de dessin. Jo accompagne les parents en salle 6 et Ada reste à l’accueil.", "questions": [["Qui Ada appelle-t-elle pour parler avec la famille ?", "Jo"], ["Qui présente cette histoire ?", "Paola"], ["Quelle langue Jo et Ada ont-ils en commun ?", "français"], ["Quelle autre langue Ada parle-t-elle au centre de Renens ?", "italien"], ["De quelle ville vient la famille qui demande de l’aide ?", "Lisbonne"], ["Quelle langue la famille de Lisbonne préfère-t-elle ?", "le portugais"], ["Quel cours la famille de Lisbonne cherche-t-elle ?", "dessin"]]}
+    {
+      "type": "Dialogue",
+      "titre": "Faire visiter les bureaux en équipe",
+      "texte": "— Kate, les nouveaux arrivent lundi. Tu fais la visite avec moi ?\n— Oui. Ils sont combien ?\n— Quatre. Je les attends à neuf heures à la réception.\n— Et moi, je leur montre quoi ?\n— Les bureaux du premier étage. Tu peux aussi leur présenter Camille ?\n— La responsable des ventes ?\n— Oui. Après, je vous retrouve pour le café.\n— Bonne idée ! On se donne rendez-vous dans le jardin.",
+      "questions": [
+        [
+          "Qui va aider à faire la visite ?",
+          "Kate",
+          "Jade",
+          "Lucie"
+        ],
+        [
+          "Quand arrivent les nouveaux ?",
+          "Lundi",
+          "Mardi",
+          "Jeudi"
+        ],
+        [
+          "Combien sont-ils ?",
+          "Quatre",
+          "Deux",
+          "Trois"
+        ],
+        [
+          "À quelle heure sont-ils attendus ?",
+          "Neuf heures",
+          "Huit heures",
+          "Dix heures"
+        ],
+        [
+          "Où va-t-on les attendre ?",
+          "La réception",
+          "La gare",
+          "La cafétéria"
+        ],
+        [
+          "Que va montrer Kate ?",
+          "Les bureaux",
+          "Les ateliers",
+          "Les magasins"
+        ],
+        [
+          "Qui va-t-elle présenter ?",
+          "Camille",
+          "Louise",
+          "Pauline"
+        ],
+        [
+          "De quel service cette personne est-elle responsable ?",
+          "Des ventes",
+          "Du personnel",
+          "De la cuisine"
+        ],
+        [
+          "Pour quel moment le groupe se retrouve-t-il ensuite ?",
+          "Le café",
+          "Le repas de midi",
+          "La photo"
+        ],
+        [
+          "Où le groupe se donne-t-il rendez-vous ?",
+          "Dans le jardin",
+          "Sur le parking",
+          "Devant la poste"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Un changement pour le match",
+      "texte": "— Inès, tu peux me remplacer samedi matin à l’usine ?\n— Tu as un problème ?\n— Non, ma fille joue un match de basket à Monthey. Je voudrais la voir.\n— D’accord. Tu prends ma place dimanche soir ?\n— Oui. Je préviens qui ?\n— La responsable. Elle change les horaires.\n— Et après, on peut voir les horaires où ?\n— Sur la porte du vestiaire.",
+      "questions": [
+        [
+          "À qui demande-t-on de travailler à sa place ?",
+          "Inès",
+          "Zoé",
+          "Lina"
+        ],
+        [
+          "Pour quel moment ?",
+          "Samedi matin",
+          "Vendredi matin",
+          "Lundi après-midi"
+        ],
+        [
+          "Où travaillent les deux collègues ?",
+          "L’usine",
+          "La clinique",
+          "La poste"
+        ],
+        [
+          "Qui joue un match ?",
+          "Ma fille",
+          "Ma sœur",
+          "Ma cousine"
+        ],
+        [
+          "De quel sport s’agit-il ?",
+          "Basket",
+          "Foot",
+          "Tennis"
+        ],
+        [
+          "Où a lieu le match ?",
+          "Monthey",
+          "Morges",
+          "Lausanne"
+        ],
+        [
+          "Quand faut-il remplacer Inès en échange ?",
+          "Dimanche soir",
+          "Mardi soir",
+          "Jeudi soir"
+        ],
+        [
+          "Qui faut-il prévenir ?",
+          "La responsable",
+          "Le directeur",
+          "Le gardien"
+        ],
+        [
+          "Où peut-on lire les nouveaux horaires ?",
+          "Sur la porte du vestiaire",
+          "À la caisse",
+          "Dans l’ascenseur"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les noms sur les casiers",
+      "texte": "Bienvenue au dépôt de Bex. Avant de distribuer les paquets, lisez bien les noms sur les casiers. Nous avons deux collègues qui s’appellent Ali. Ali Rey travaille le matin. Ali Costa travaille le soir. Si vous avez seulement le prénom, laissez le paquet sur la table grise. Alex va vérifier le nom après la pause.",
+      "questions": [
+        [
+          "Dans quelle ville est le dépôt ?",
+          "Bex",
+          "Renens",
+          "Morges"
+        ],
+        [
+          "Que doit-on distribuer ?",
+          "Les paquets",
+          "Les cartes",
+          "Les clés"
+        ],
+        [
+          "Combien de collègues s’appellent Ali ?",
+          "Deux",
+          "Trois",
+          "Quatre"
+        ],
+        [
+          "Qui travaille le matin ?",
+          "Ali Rey",
+          "Ali Blanc",
+          "Ali Martin"
+        ],
+        [
+          "Qui travaille le soir ?",
+          "Ali Costa",
+          "Ali Lopes",
+          "Ali Dubois"
+        ],
+        [
+          "Où laisser un paquet si le nom de famille manque ?",
+          "La table grise",
+          "Le bureau vert",
+          "La chaise noire"
+        ],
+        [
+          "Qui va vérifier les noms ?",
+          "Alex",
+          "Marc",
+          "Noé"
+        ],
+        [
+          "Quand va-t-il le faire ?",
+          "Après la pause",
+          "Demain matin",
+          "À midi"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le carnet de Gilles · Les collègues",
+      "texte": "— Gilles, tu as le numéro de la nouvelle collègue ?\n— J’ai deux numéros dans mon carnet. Tu cherches qui ?\n— La responsable du personnel. Je dois lui donner mon adresse.\n— Alors c’est Anna Rossi. Son bureau est au deuxième.\n— Elle est là cet après-midi ?\n— Oui, mais elle est en réunion jusqu’à quatorze heures.\n— Alors je passe après la réunion. Elle est comment ?\n— Elle est très sympathique. Tu verras !",
+      "questions": [
+        [
+          "Qui regarde dans son carnet ?",
+          "Gilles",
+          "Simon",
+          "Luc"
+        ],
+        [
+          "Combien de numéros a-t-il notés ?",
+          "Deux",
+          "Trois",
+          "Quatre"
+        ],
+        [
+          "Quel service cherche son collègue ?",
+          "Personnel",
+          "Service des ventes",
+          "Restaurant"
+        ],
+        [
+          "Quelle information veut-il donner ?",
+          "Mon adresse",
+          "Mes horaires",
+          "Ma photo"
+        ],
+        [
+          "Comment s’appelle la responsable ?",
+          "Anna Rossi",
+          "Anne Morel",
+          "Ana Martin"
+        ],
+        [
+          "À quel étage travaille-t-elle ?",
+          "Deuxième",
+          "Premier",
+          "Troisième"
+        ],
+        [
+          "Quand sera-t-elle là ?",
+          "Cet après-midi",
+          "Demain",
+          "Ce soir"
+        ],
+        [
+          "À quelle heure finit la réunion ?",
+          "Quatorze heures",
+          "Seize heures",
+          "Dix heures"
+        ],
+        [
+          "Comment Gilles trouve-t-il sa collègue ?",
+          "Sympathique",
+          "Timide",
+          "Sérieuse"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Un mot pour la fleuriste",
+      "texte": "Hana, c’est Léa. Je viens de trouver ton mot sur le comptoir de la boutique de Vevey. Merci pour ton aide ! Hier, après les bouquets, tu as encore pris le temps de ranger les pots. Tu es vraiment gentille. Demain, je viens à sept heures pour ouvrir la boutique. Tu peux accompagner ton fils à l’école. À demain !",
+      "questions": [
+        [
+          "Qui reçoit le message ?",
+          "Hana",
+          "Nadia",
+          "Sara"
+        ],
+        [
+          "Qui a trouvé le mot ?",
+          "Léa",
+          "Zoé",
+          "Lou"
+        ],
+        [
+          "Sur quoi était le mot ?",
+          "Le comptoir",
+          "La caisse",
+          "Le banc"
+        ],
+        [
+          "Dans quelle ville se trouve la boutique ?",
+          "Vevey",
+          "Bienne",
+          "Yverdon"
+        ],
+        [
+          "Qu’est-ce que Hana a rangé ?",
+          "Les pots",
+          "Les outils",
+          "Les clés"
+        ],
+        [
+          "Quel mot Léa utilise-t-elle pour décrire Hana ?",
+          "Gentille",
+          "Drôle",
+          "Discrète"
+        ],
+        [
+          "À quelle heure Léa viendra-t-elle demain ?",
+          "Sept heures",
+          "Huit heures",
+          "Dix heures"
+        ],
+        [
+          "Qui Hana peut-elle accompagner ?",
+          "Ton fils",
+          "Ta fille",
+          "Ton frère"
+        ],
+        [
+          "Où peut-elle l’accompagner ?",
+          "L’école",
+          "La gare",
+          "La piscine"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le bureau de mon collègue Paul à Yverdon",
+      "texte": "— Bonjour, je viens de Lausanne. Je cherche mon collègue Paul.\n— Il travaille ici à Yverdon depuis un mois. Il a changé de bureau.\n— Ah ! Il n’est plus avec Clara ?\n— Non, maintenant, il travaille avec Nicolas.\n— Je dois monter ?\n— Non, restez au rez-de-chaussée. Le bureau est en face de la cuisine.\n— Il y a un numéro sur la porte ?\n— Oui, le douze. Vous pouvez entrer.",
+      "questions": [
+        [
+          "D’où vient la personne ?",
+          "Lausanne",
+          "Sion",
+          "Berne"
+        ],
+        [
+          "Qui cherche-t-elle ?",
+          "Paul",
+          "Alain",
+          "David"
+        ],
+        [
+          "Dans quelle ville travaille son collègue ?",
+          "Yverdon",
+          "Morges",
+          "Vevey"
+        ],
+        [
+          "Depuis combien de temps ?",
+          "Un mois",
+          "Un an",
+          "Deux semaines"
+        ],
+        [
+          "Avec qui travaillait-il avant ?",
+          "Clara",
+          "Léa",
+          "Rose"
+        ],
+        [
+          "Avec qui travaille-t-il maintenant ?",
+          "Nicolas",
+          "Maxime",
+          "Simon"
+        ],
+        [
+          "À quel niveau est le bureau ?",
+          "Au rez-de-chaussée",
+          "Au sous-sol",
+          "Au premier étage"
+        ],
+        [
+          "En face de quelle pièce ?",
+          "La cuisine",
+          "La réception",
+          "La salle de réunion"
+        ],
+        [
+          "Quel est le numéro du bureau ?",
+          "Douze",
+          "Dix",
+          "Quinze"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "La montre retrouvée",
+      "texte": "Moi, c’est David. Je travaille à la réception d’un hôtel à Zermatt. Ma collègue Ana est très honnête. Ce matin, elle a trouvé une montre sous un lit, dans la chambre quinze. Elle me l’a donnée. Le client a reconnu le bracelet brun. Il est venu remercier ma collègue.",
+      "questions": [
+        [
+          "Qui raconte cette histoire ?",
+          "David",
+          "Sami",
+          "Paul"
+        ],
+        [
+          "Dans quel service travaille-t-il ?",
+          "La réception",
+          "La cuisine",
+          "La direction"
+        ],
+        [
+          "Dans quelle ville est l’hôtel ?",
+          "Zermatt",
+          "Sion",
+          "Vevey"
+        ],
+        [
+          "Quel est le prénom de sa collègue ?",
+          "Ana",
+          "Emma",
+          "Clara"
+        ],
+        [
+          "Quelle qualité a sa collègue ?",
+          "Honnête",
+          "Patiente",
+          "Calme"
+        ],
+        [
+          "Qu’a-t-elle trouvé ?",
+          "Une montre",
+          "Une bague",
+          "Une chaîne"
+        ],
+        [
+          "Sous quel meuble ?",
+          "Un lit",
+          "Une chaise",
+          "Un bureau"
+        ],
+        [
+          "Dans quelle chambre ?",
+          "Quinze",
+          "Douze",
+          "Vingt"
+        ],
+        [
+          "De quelle couleur est le bracelet ?",
+          "Brun",
+          "Noir",
+          "Vert"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Un parapluie pour deux",
+      "texte": "— Léna, tu rentres déjà ?\n— Oui, j’ai fini à cinq heures. Mais regarde, il pleut !\n— Tu as ton parapluie ?\n— Non, il est resté à la maison.\n— Viens sous le mien ! Je vais jusqu’au métro.\n— Merci, Oscar. Il est grand, ton parapluie !\n— C’est celui de ma femme. Tu prends quelle ligne ?\n— La ligne deux. On peut faire le chemin ensemble.",
+      "questions": [
+        [
+          "À qui le collègue propose-t-il de rentrer ?",
+          "Léna",
+          "Julie",
+          "Linda"
+        ],
+        [
+          "À quelle heure a-t-elle fini ?",
+          "Cinq heures",
+          "Quatre heures",
+          "Six heures"
+        ],
+        [
+          "Quel temps fait-il ?",
+          "Pleut",
+          "Neige",
+          "Fait froid"
+        ],
+        [
+          "Où a-t-elle oublié son parapluie ?",
+          "À la maison",
+          "À la clinique",
+          "Dans le train"
+        ],
+        [
+          "Jusqu’à quel transport vont-ils marcher ?",
+          "Métro",
+          "Bus",
+          "Tram"
+        ],
+        [
+          "Comment s’appelle son collègue ?",
+          "Oscar",
+          "Mathieu",
+          "Félix"
+        ],
+        [
+          "À qui appartient le parapluie ?",
+          "Ma femme",
+          "Mon voisin",
+          "Ma fille"
+        ],
+        [
+          "Quel est le numéro de la ligne ?",
+          "Deux",
+          "Trois",
+          "Quatre"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Accueillir une collègue à Yverdon",
+      "texte": "Bonjour à toute l’équipe d’Yverdon ! Notre nouvelle collègue Coralie arrive mardi à huit heures. Elle va travailler au service des achats avec Elisa. Pour lui dire bonjour, rendez-vous dans la salle de pause à dix heures et demie. La responsable apporte les croissants. Qui peut préparer le café ?",
+      "questions": [
+        [
+          "Quelle équipe reçoit cette annonce ?",
+          "Yverdon",
+          "Orbe",
+          "Aigle"
+        ],
+        [
+          "Comment s’appelle la nouvelle collègue ?",
+          "Coralie",
+          "Clémence",
+          "Camille"
+        ],
+        [
+          "Quel jour arrive-t-elle ?",
+          "Mardi",
+          "Mercredi",
+          "Jeudi"
+        ],
+        [
+          "À quelle heure arrive-t-elle ?",
+          "Huit heures",
+          "Neuf heures",
+          "Sept heures"
+        ],
+        [
+          "Dans quel service va-t-elle travailler ?",
+          "Des achats",
+          "Des ventes",
+          "Du personnel"
+        ],
+        [
+          "Avec qui va-t-elle travailler ?",
+          "Elisa",
+          "Sonia",
+          "Mia"
+        ],
+        [
+          "Où l’équipe a-t-elle rendez-vous ?",
+          "La salle de pause",
+          "La cour",
+          "Le hall"
+        ],
+        [
+          "À quelle heure est le rendez-vous ?",
+          "Dix heures et demie",
+          "Onze heures",
+          "Midi"
+        ],
+        [
+          "Qu’apporte la responsable ?",
+          "Les croissants",
+          "Les fruits",
+          "Les biscuits"
+        ],
+        [
+          "Quelle boisson faut-il préparer ?",
+          "Le café",
+          "Le thé",
+          "Le jus"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le tour des langues",
+      "texte": "Envie de parler une autre langue avec vos collègues ? Venez au centre de quartier de Renens tous les mardis à midi. Apportez votre repas ! À la table de Jo, on parle portugais. Avec Ada, on parle italien. Pour le français, rendez-vous en salle six. La première rencontre est gratuite. Inscrivez-vous à l’accueil.",
+      "questions": [
+        [
+          "Où se trouve le centre ?",
+          "Renens",
+          "Nyon",
+          "Vevey"
+        ],
+        [
+          "Quels jours ont lieu les rencontres ?",
+          "Mardis",
+          "Jeudis",
+          "Lundis"
+        ],
+        [
+          "À quelle heure ?",
+          "Midi",
+          "Dix heures",
+          "Seize heures"
+        ],
+        [
+          "Que doit-on apporter ?",
+          "Votre repas",
+          "Un livre",
+          "Un dictionnaire"
+        ],
+        [
+          "Avec qui peut-on parler portugais ?",
+          "Jo",
+          "Max",
+          "Sam"
+        ],
+        [
+          "Avec qui peut-on parler italien ?",
+          "Ada",
+          "Éva",
+          "Inès"
+        ],
+        [
+          "Dans quelle salle parle-t-on français ?",
+          "Six",
+          "Trois",
+          "Neuf"
+        ],
+        [
+          "Que dit-on de la première rencontre ?",
+          "Gratuite",
+          "Payante",
+          "Complète"
+        ],
+        [
+          "Où peut-on s’inscrire ?",
+          "À l’accueil",
+          "Par téléphone",
+          "Par courriel"
+        ]
+      ]
+    }
   ],
   "entreprise": [
-    {"type": "Dialogue", "titre": "Le bureau des salaires à Montreux", "texte": "— Excusez-moi, je suis bien à l’usine ?\n— Oui. Vous venez pour la première fois à Montreux ?\n— Oui, je cherche le bureau des salaires. Il reste beaucoup de chemin ?\n— Non, encore deux minutes. Vous voyez une affiche jaune ?\n— Oui. Je vais de quel côté après ?\n— Allez à gauche. Tenez, ma collègue peut vous accompagner.\n— Et son prénom, c’est quoi ?\n— Yara. Elle porte une casquette noire. Elle va vous montrer le chemin.", "questions": [["Où commence la conversation ?", "à l’usine"], ["De quelle ville parle-t-on ?", "Montreux"], ["Que cherche la personne ?", "le bureau des salaires"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "une affiche jaune"], ["Dans quelle direction faut-il aller ?", "à gauche"], ["Comment s’appelle la collègue ?", "Yara"], ["À quoi peut-on la reconnaître ?", "une casquette noire"]]},
-    {"type": "Chronique", "titre": "Les souliers du premier jour", "texte": "Au programme de Radio Midi, une histoire racontée par Gabriel. Au téléphone, Ana note les conseils du responsable de la scierie à Bulle. « Lundi, vous commencez chez nous. Allez d’abord au magasin de l’entreprise avec votre numéro d’employée. Paul vous donnera vos chaussures de sécurité. Essayez-les sur place. Si elles sont trop petites, Paul vous proposera une autre paire avant la visite de l’atelier. »", "questions": [["Quelle radio entend-on ?", "Radio Midi"], ["Qui présente cette histoire ?", "Gabriel"], ["Dans quelle entreprise Ana commence-t-elle lundi ?", "scierie"], ["Quel jour Ana commence-t-elle son travail à la scierie ?", "Lundi"], ["Où Ana va-t-elle chercher son équipement ?", "au magasin de l’entreprise"], ["Quelle information Ana doit-elle apporter au magasin ?", "numéro d’employée"], ["Quel équipement Paul va-t-il remettre à Ana ?", "chaussures de sécurité"], ["Que va visiter Ana après avoir reçu ses chaussures ?", "l’atelier"]]},
-    {"type": "Chronique", "titre": "Le stand de la foire", "texte": "Voici Mario pour notre rendez-vous du matin. « Samedi à la foire de Martigny, nous allons montrer les vélos de notre entreprise de Loèche. Pour un essai, David vous attend à l’extérieur. Pour les prix, allez voir Mia au stand 12. » Une cliente veut connaître le prix d’un vélo avant de l’essayer. Mia lui donne la liste puis l’accompagne dehors.", "questions": [["Qui présente cette histoire ?", "Mario"], ["Quel jour David et Mia travaillent-ils à la foire ?", "Samedi"], ["Dans quelle ville l’équipe va-t-elle exposer ses vélos ?", "Martigny"], ["D’où vient l’entreprise de vélos présente à la foire ?", "de Loèche"], ["Qui va organiser les essais de vélos à l’extérieur ?", "David"], ["Qui la cliente va-t-elle voir en premier pour connaître le prix ?", "Mia"], ["À quel stand peut-on demander les prix des vélos ?", "au stand 12"]]},
-    {"type": "Dialogue", "titre": "Ouvrir le dépôt en équipe", "texte": "— Eva, tu peux venir samedi à midi ?\n— Oui. C’est moi qui vais ouvrir le dépôt ?\n— Exactement. Et moi, je vais accueillir les livreurs.\n— On a combien de temps pour tout faire ?\n— Une heure. Après, on retrouve Sonia pour la pause.\n— Qui prépare la pause ?\n— C’est Mina. Cette fois, on aura du jus de pomme !\n— Parfait. Je prends les gobelets et les serviettes.", "questions": [["Qui doit venir aider ?", "Eva"], ["Quel jour ?", "samedi"], ["À quelle heure ?", "midi"], ["Que doit faire Eva ?", "ouvrir le dépôt"], ["Que va faire l’autre personne ?", "accueillir les livreurs"], ["De combien de temps disposent-ils ?", "Une heure"], ["Qui va les retrouver pendant la pause ?", "Sonia"], ["Qui organise la pause ?", "Mina"], ["Qu’y aura-t-il à la pause ?", "du jus de pomme"], ["Que va prendre Eva ?", "Les gobelets et les serviettes"]]},
-    {"type": "Chronique", "titre": "Le téléphone de Yann au bureau", "texte": "À vous le micro, Gabriel ! À Genève, Yann garde le mot de bienvenue destiné aux nouveaux employés de son entreprise. « En cas de panne, le service informatique répond au 6806 depuis le téléphone de votre bureau. Pour le contrat, passez au service du personnel. Nous sommes fermés en décembre. » Son écran reste noir lundi matin. Il téléphone avant d’aller chercher son contrat.", "questions": [["Qui présente cette histoire ?", "Gabriel"], ["À qui est destinée la note de bienvenue à Genève ?", "aux nouveaux employés"], ["Quel numéro appeler pour une panne d’ordinateur à Genève ?", "6806"], ["Quel service donne le contrat de travail à Genève ?", "service du personnel"], ["Quel mois l’entreprise de Genève est-elle fermée ?", "décembre"], ["Pourquoi Yann téléphone-t-il lundi matin ?", "Son écran reste noir"], ["Que va faire Yann après son appel ?", "chercher son contrat"]]},
-    {"type": "Dialogue", "titre": "Trouver le service des livraisons · le conseil d’Elisa", "texte": "— Elisa, tu as un moment ?\n— Je t’écoute. Je suis dans le bus. Il reste un quart d’heure avant mon arrêt.\n— Je suis à l’accueil de l’entreprise pour trouver le service des livraisons. Le livreur attend devant le bureau.\n— Il y a quelqu’un avec toi ?\n— Avec mon fils. Tu as une idée ?\n— Attends, je réfléchis… Tu peux montrer l’entrée du dépôt.\n— Merci, je vais essayer. On se retrouve toujours à quatorze heures ?\n— Oui, à la boulangerie. On en parle tout à l’heure.", "questions": [["Qui donne un conseil ?", "Elisa"], ["Où se trouve cette personne ?", "Dans le bus"], ["Combien de temps lui reste-t-il avant son arrêt ?", "un quart d’heure"], ["Où est la personne qui demande de l’aide ?", "à l’accueil de l’entreprise"], ["Quel est son but ?", "trouver le service des livraisons"], ["Quelle difficulté explique-t-elle ?", "Le livreur attend devant le bureau"], ["Qui l’accompagne ?", "mon fils"], ["Quelle solution entend-on ?", "montrer l’entrée du dépôt"], ["À quelle heure vont-ils se retrouver ?", "quatorze heures"], ["Où est leur rendez-vous ?", "à la boulangerie"]]},
-    {"type": "Chronique", "titre": "Un accueil en deux langues", "texte": "Bonsoir, c’est Liv. Écoutez ce témoignage. Message à l’équipe de Bienne. « Nos visiteurs arrivent de Zurich à dix heures pour voir l’usine. Nora va les attendre à l’entrée principale et faire la visite en allemand. Léo prépare les badges. Deux personnes de plus vont venir. Il faut donc dix badges au lieu de huit. Merci de prévenir Léo avant 9 h. »", "questions": [["Qui présente cette histoire ?", "Liv"], ["De quelle ville viennent les visiteurs de l’usine de Bienne ?", "Zurich"], ["Combien de badges Léo doit-il préparer après le changement ?", "dix"], ["Qui va accueillir le groupe de Zurich ?", "Nora"], ["Où Nora va-t-elle attendre les visiteurs ?", "à l’entrée principale"], ["Quelle langue est prévue pour la visite de l’usine ?", "allemand"], ["Avant quelle heure faut-il avertir Léo du changement ?", "9 h"]]},
-    {"type": "Chronique", "titre": "Une idée dans la boîte", "texte": "Bonjour, je suis Marie. Aujourd’hui, je vous raconte une scène de la vie de tous les jours. Vendredi, la directrice du centre de tri de Lausanne va ouvrir la boîte à idées près de la sortie. Les employés peuvent encore y mettre leurs propositions sur papier. Lina écrit. « Un banc au vestiaire, s’il vous plaît. » Elle aimerait s’asseoir pour changer de chaussures. Elle demande à deux collègues de signer avec elle.", "questions": [["Qui présente cette histoire ?", "Marie"], ["Quand la boîte du centre de tri sera-t-elle ouverte ?", "Vendredi"], ["Où se trouve la boîte à idées de Lausanne ?", "près de la sortie"], ["Qui peut proposer des idées au centre de tri ?", "Les employés"], ["Sur quel support les employés écrivent-ils leurs propositions ?", "papier"], ["Que souhaite Lina pour le vestiaire ?", "Un banc"], ["Pourquoi Lina aimerait-elle pouvoir s’asseoir au vestiaire ?", "pour changer de chaussures"]]},
-    {"type": "Message", "titre": "Un coup de main pour organiser la réunion de direction", "texte": "Coucou Inès, c’est Issa. J’ai promis de venir lundi pour organiser la réunion de direction. Est-ce que tu as un écran ? J’ai déjà cherché sur la table du salon, sans succès. Je passe à la maison à quinze heures. Si tu dois sortir, laisse tout chez Kate, au premier étage. Préviens-moi par un message vocal. Merci beaucoup !", "questions": [["Qui demande de l’aide ?", "Issa"], ["À qui s’adresse le message ?", "Inès"], ["Quel jour faut-il venir ?", "lundi"], ["Que faut-il faire ?", "organiser la réunion de direction"], ["Que demande la personne ?", "un écran"], ["Où a-t-elle déjà cherché ?", "sur la table du salon"], ["À quelle heure passe-t-elle ?", "quinze heures"], ["Chez qui peut-on laisser les affaires ?", "Kate"], ["À quel étage ?", "Au premier étage"], ["Comment faut-il la prévenir ?", "par un message vocal"]]},
-    {"type": "Chronique", "titre": "Le repas du personnel", "texte": "Bonjour, c’est Gabriel. Écoutez cette histoire. Le chef de réception de l’hôtel de Montreux écrit à la nouvelle réceptionniste. « Votre pause commence à midi et demi. Pour manger, descendez au restaurant du personnel au sous-sol. Le dîner coûte six francs avec votre badge à la caisse. Sans badge, vous payez douze francs. Je vais prendre votre place à l’accueil jusqu’à 13 h. »", "questions": [["Qui présente cette histoire ?", "Gabriel"], ["Qui va tenir l’accueil pendant le repas de la réceptionniste ?", "Le chef de réception"], ["Quel poste la nouvelle employée occupe-t-elle à Montreux ?", "réceptionniste"], ["À quel niveau se trouve le restaurant du personnel de l’hôtel ?", "au sous-sol"], ["Quel prix paie la réceptionniste avec son badge ?", "six francs"], ["Que doit présenter la réceptionniste à la caisse ?", "badge"], ["Combien coûte le repas de l’hôtel sans badge ?", "douze francs"]]}
+    {
+      "type": "Dialogue",
+      "titre": "Le bureau des salaires à Montreux",
+      "texte": "— Bonjour, je travaille à l’usine de Montreux. Je voudrais parler à quelqu’un du bureau des salaires.\n— C’est pour votre fiche de paie ?\n— Non, j’ai changé de banque.\n— Alors, il faut voir madame Blanc.\n— Je peux venir ce matin ?\n— Elle reçoit seulement l’après-midi, de deux heures à quatre heures.\n— Je dois apporter un document ?\n— Oui, prenez le nouveau numéro de compte. Son bureau est au premier étage.",
+      "questions": [
+        [
+          "Dans quelle ville est l’usine ?",
+          "Montreux",
+          "Vevey",
+          "Sierre"
+        ],
+        [
+          "De quel document parle-t-on au début ?",
+          "Votre fiche de paie",
+          "Votre contrat",
+          "Votre horaire"
+        ],
+        [
+          "Qu’est-ce qui a changé pour la personne ?",
+          "Banque",
+          "Nom",
+          "Domicile"
+        ],
+        [
+          "Qui doit-elle rencontrer ?",
+          "Madame Blanc",
+          "Madame Martin",
+          "Madame Rey"
+        ],
+        [
+          "À quel moment cette responsable reçoit-elle ?",
+          "L’après-midi",
+          "Le soir",
+          "Le samedi matin"
+        ],
+        [
+          "À partir de quelle heure ?",
+          "Deux heures",
+          "Une heure",
+          "Trois heures"
+        ],
+        [
+          "Jusqu’à quelle heure ?",
+          "Quatre heures",
+          "Six heures",
+          "Cinq heures"
+        ],
+        [
+          "Quel numéro faut-il apporter ?",
+          "Numéro de compte",
+          "Numéro de téléphone",
+          "Numéro de bureau"
+        ],
+        [
+          "À quel étage est le bureau ?",
+          "Premier étage",
+          "Deuxième étage",
+          "Troisième étage"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Les souliers du premier jour",
+      "texte": "— Bonjour, c’est Ana. Je commence lundi à la scierie de Bulle.\n— Bienvenue ! Vous avez déjà vos chaussures de sécurité ?\n— Non, je dois les acheter ?\n— Non, elles sont gratuites. Allez au magasin de l’entreprise.\n— Il ouvre à quelle heure ?\n— À sept heures. Donnez votre numéro d’employée et votre pointure.\n— Je fais du trente-neuf. Et après ?\n— Venez directement à l’atelier.",
+      "questions": [
+        [
+          "Qui appelle ?",
+          "Ana",
+          "Lou",
+          "Sara"
+        ],
+        [
+          "Quel jour commence-t-elle ?",
+          "Lundi",
+          "Mardi",
+          "Mercredi"
+        ],
+        [
+          "Dans quelle ville est la scierie ?",
+          "Bulle",
+          "Nyon",
+          "Genève"
+        ],
+        [
+          "Quel équipement doit-elle prendre ?",
+          "Chaussures de sécurité",
+          "Lunettes de protection",
+          "Gants de travail"
+        ],
+        [
+          "Que dit-on du prix des chaussures ?",
+          "Gratuites",
+          "Payantes",
+          "En location"
+        ],
+        [
+          "Où faut-il aller les chercher ?",
+          "Magasin de l’entreprise",
+          "Bureau du chef",
+          "Dépôt"
+        ],
+        [
+          "À quelle heure ouvre cet endroit ?",
+          "Sept heures",
+          "Six heures",
+          "Huit heures"
+        ],
+        [
+          "Que doit-elle donner avec sa pointure ?",
+          "Numéro d’employée",
+          "Adresse électronique",
+          "Nom de famille"
+        ],
+        [
+          "Quelle est sa pointure ?",
+          "Trente-neuf",
+          "Trente-six",
+          "Quarante"
+        ],
+        [
+          "Où va-t-elle ensuite ?",
+          "L’atelier",
+          "La cantine",
+          "La caisse"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le stand de la foire",
+      "texte": "Envie de changer de vélo ? Samedi, venez à la foire de Martigny ! Notre entreprise de Loèche présente ses vélos au stand douze. Pour un essai, demandez David. Il vous prête un casque. Pour connaître les prix, Mia vous attend près de la caisse. Le stand ferme à dix-sept heures.",
+      "questions": [
+        [
+          "Quel jour peut-on venir à la foire ?",
+          "Samedi",
+          "Dimanche",
+          "Mardi"
+        ],
+        [
+          "Où a lieu la foire ?",
+          "Martigny",
+          "Lausanne",
+          "Genève"
+        ],
+        [
+          "D’où vient l’entreprise ?",
+          "Loèche",
+          "Vevey",
+          "Berne"
+        ],
+        [
+          "Quel est le numéro du stand ?",
+          "Douze",
+          "Quinze",
+          "Vingt"
+        ],
+        [
+          "Qui organise les essais ?",
+          "David",
+          "Luc",
+          "Marc"
+        ],
+        [
+          "Quel équipement peut-on emprunter ?",
+          "Un casque",
+          "Des gants",
+          "Un sac"
+        ],
+        [
+          "Qui donne les prix ?",
+          "Mia",
+          "Noa",
+          "Léa"
+        ],
+        [
+          "À quelle heure ferme le stand ?",
+          "Dix-sept heures",
+          "Seize heures",
+          "Dix-huit heures"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Ouvrir le dépôt en équipe",
+      "texte": "— Éva, on ouvre le dépôt à quelle heure samedi ?\n— À sept heures. Le premier camion arrive à sept heures et quart.\n— Qui a les clés ?\n— Sonia. Elle les laisse ce soir chez le gardien.\n— D’accord. Je m’occupe de la grande porte. Et toi ?\n— Je vais accueillir les livreurs. Tu peux allumer la lumière ?\n— Oui. Je la laisse allumée toute la journée ?\n— Non, juste le matin. On ferme à midi.",
+      "questions": [
+        [
+          "Qui connaît l’heure d’ouverture ?",
+          "Éva",
+          "Lina",
+          "Sacha"
+        ],
+        [
+          "Quel jour doit-on ouvrir le dépôt ?",
+          "Samedi",
+          "Mardi",
+          "Vendredi"
+        ],
+        [
+          "À quelle heure ouvre-t-il ?",
+          "Sept heures",
+          "Huit heures",
+          "Dix heures"
+        ],
+        [
+          "Quand arrive le premier camion ?",
+          "Sept heures et quart",
+          "Neuf heures et demie",
+          "Six heures et demie"
+        ],
+        [
+          "Que cherche la première personne ?",
+          "Les clés",
+          "Les papiers",
+          "Les téléphones"
+        ],
+        [
+          "Qui a les clés ?",
+          "Sonia",
+          "Marie",
+          "Carla"
+        ],
+        [
+          "Chez qui va-t-elle les laisser ?",
+          "Le gardien",
+          "Le directeur",
+          "Le comptable"
+        ],
+        [
+          "Que va ouvrir la première personne ?",
+          "La grande porte",
+          "La petite fenêtre",
+          "La caisse"
+        ],
+        [
+          "Qui Éva va-t-elle accueillir ?",
+          "Les livreurs",
+          "Les visiteurs",
+          "Les clients"
+        ],
+        [
+          "Quand ferme le dépôt ?",
+          "Midi",
+          "Seize heures",
+          "Dix-huit heures"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "Le téléphone de Yann au bureau",
+      "texte": "Je suis Yann. Je travaille à Genève depuis lundi. Mon premier jour, l’écran de mon ordinateur est resté noir. Sur le téléphone de mon bureau, une étiquette indique le numéro du service informatique. J’ai appelé le six huit zéro six. Une technicienne est venue. En cinq minutes, tout marchait !",
+      "questions": [
+        [
+          "Qui parle ?",
+          "Yann",
+          "Marc",
+          "Paul"
+        ],
+        [
+          "Dans quelle ville travaille-t-il ?",
+          "Genève",
+          "Bulle",
+          "Vevey"
+        ],
+        [
+          "Quel jour a-t-il commencé ?",
+          "Lundi",
+          "Mardi",
+          "Vendredi"
+        ],
+        [
+          "De quelle couleur était l’écran ?",
+          "Noir",
+          "Blanc",
+          "Bleu"
+        ],
+        [
+          "Quel service a-t-il appelé ?",
+          "Informatique",
+          "Des ventes",
+          "Des salaires"
+        ],
+        [
+          "Quel numéro a-t-il composé ?",
+          "Six huit zéro six",
+          "Six zéro huit six",
+          "Huit six zéro six"
+        ],
+        [
+          "Qui est venu l’aider ?",
+          "Une technicienne",
+          "Une secrétaire",
+          "Une vendeuse"
+        ],
+        [
+          "Combien de temps a pris la réparation ?",
+          "Cinq minutes",
+          "Dix minutes",
+          "Une heure"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Trouver le service des livraisons · le conseil d’Elisa",
+      "texte": "— Elisa, je suis à l’accueil. Un livreur cherche l’entrée du dépôt.\n— Il vient pour les meubles ?\n— Oui, il apporte six chaises. Je l’envoie où ?\n— Il doit passer derrière le bâtiment, par la rue du Parc.\n— Il y a deux portes. Laquelle est la bonne ?\n— La porte grise, avec un grand camion dessiné dessus.\n— Quelqu’un peut l’aider à décharger ?\n— Oui, appelle Mario au douze. Il travaille au dépôt.",
+      "questions": [
+        [
+          "À qui demande-t-on conseil ?",
+          "Elisa",
+          "Nina",
+          "Rita"
+        ],
+        [
+          "Où se trouve la personne qui appelle ?",
+          "L’accueil",
+          "La cantine",
+          "La gare"
+        ],
+        [
+          "Quel type de marchandise attend Elisa ?",
+          "Les meubles",
+          "Les boissons",
+          "Les outils"
+        ],
+        [
+          "Que livre le chauffeur ?",
+          "Six chaises",
+          "Trois armoires",
+          "Huit tables"
+        ],
+        [
+          "Où doit-il passer ?",
+          "Derrière le bâtiment",
+          "Devant le magasin",
+          "Sous le pont"
+        ],
+        [
+          "Par quelle rue ?",
+          "La rue du Parc",
+          "La rue du Lac",
+          "La rue du Port"
+        ],
+        [
+          "Combien de portes y a-t-il ?",
+          "Deux",
+          "Trois",
+          "Quatre"
+        ],
+        [
+          "De quelle couleur est la bonne porte ?",
+          "Grise",
+          "Verte",
+          "Bleue"
+        ],
+        [
+          "Qu’est-ce qui est dessiné dessus ?",
+          "Camion",
+          "Vélo",
+          "Bateau"
+        ],
+        [
+          "Qui peut aider le livreur ?",
+          "Mario",
+          "Jules",
+          "Vincent"
+        ],
+        [
+          "Quel numéro faut-il appeler ?",
+          "Douze",
+          "Quinze",
+          "Vingt"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Un accueil en deux langues",
+      "texte": "Attention, message pour notre équipe de Bienne. Nos visiteurs arrivent de Zurich à dix heures pour visiter l’usine. Nora les attend à l’entrée principale. Elle parle français et allemand. Pour la visite, prenez un casque blanc. Les photos sont interdites.",
+      "questions": [
+        [
+          "Dans quelle ville travaille l’équipe ?",
+          "Bienne",
+          "Nyon",
+          "Bulle"
+        ],
+        [
+          "D’où viennent les visiteurs ?",
+          "Zurich",
+          "Lucerne",
+          "Lausanne"
+        ],
+        [
+          "À quelle heure arrivent-ils ?",
+          "Dix heures",
+          "Onze heures",
+          "Midi"
+        ],
+        [
+          "Que vont-ils visiter ?",
+          "L’usine",
+          "Le magasin",
+          "Le garage"
+        ],
+        [
+          "Qui les attend ?",
+          "Nora",
+          "Alice",
+          "Marie"
+        ],
+        [
+          "À quel endroit ?",
+          "L’entrée principale",
+          "La gare",
+          "La réception"
+        ],
+        [
+          "Quelles langues parle cette personne ?",
+          "Français et allemand",
+          "Français et anglais",
+          "Allemand et italien"
+        ],
+        [
+          "De quelle couleur est le casque ?",
+          "Blanc",
+          "Bleu",
+          "Jaune"
+        ],
+        [
+          "Que dit-on des photos ?",
+          "Interdites",
+          "Autorisées",
+          "Obligatoires"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Une idée dans la boîte",
+      "texte": "Au centre de tri de Lausanne, chaque employé peut proposer une idée. Prenez un papier près de la sortie. Écrivez votre idée en une phrase. Par exemple, il nous faut un banc pour changer de chaussures. Déposez le papier dans la boîte rouge. La directrice ouvre la boîte chaque vendredi.",
+      "questions": [
+        [
+          "Dans quelle ville est le centre ?",
+          "Lausanne",
+          "Sion",
+          "Morges"
+        ],
+        [
+          "Que faut-il prendre ?",
+          "Un papier",
+          "Un cahier",
+          "Une enveloppe"
+        ],
+        [
+          "Près de quel endroit ?",
+          "La sortie",
+          "La cantine",
+          "La fenêtre"
+        ],
+        [
+          "Combien de phrases faut-il écrire ?",
+          "Une phrase",
+          "Deux phrases",
+          "Trois phrases"
+        ],
+        [
+          "Quel meuble est proposé dans l’exemple ?",
+          "Un banc",
+          "Une table",
+          "Une armoire"
+        ],
+        [
+          "De quelle couleur est la boîte ?",
+          "Rouge",
+          "Bleue",
+          "Verte"
+        ],
+        [
+          "Qui ouvre la boîte ?",
+          "La directrice",
+          "Le gardien",
+          "La secrétaire"
+        ],
+        [
+          "Quel jour ?",
+          "Vendredi",
+          "Mercredi",
+          "Lundi"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Un coup de main pour organiser la réunion de direction",
+      "texte": "Bonjour Inès, c’est Issa. Pour la réunion de direction de lundi, j’ai réservé la salle trois à quinze heures. Il y a huit personnes. Tu peux installer le grand écran avant la réunion ? Le câble est dans le tiroir de Kate. Moi, je prépare les dossiers. Rappelle-moi si tu as un problème. Merci !",
+      "questions": [
+        [
+          "Qui reçoit le message ?",
+          "Inès",
+          "Lise",
+          "Nina"
+        ],
+        [
+          "Qui organise la réunion ?",
+          "Issa",
+          "Jean",
+          "Luc"
+        ],
+        [
+          "Quel jour est la réunion ?",
+          "Lundi",
+          "Mardi",
+          "Jeudi"
+        ],
+        [
+          "Quel est le numéro de la salle ?",
+          "Trois",
+          "Deux",
+          "Quatre"
+        ],
+        [
+          "À quelle heure est-elle réservée ?",
+          "Quinze heures",
+          "Midi",
+          "Seize heures"
+        ],
+        [
+          "Combien de personnes sont attendues ?",
+          "Huit",
+          "Six",
+          "Dix"
+        ],
+        [
+          "Quel appareil faut-il installer ?",
+          "Le grand écran",
+          "Le micro",
+          "La caméra"
+        ],
+        [
+          "Où est le câble ?",
+          "Le tiroir",
+          "La boîte",
+          "Le sac"
+        ],
+        [
+          "À qui appartient le tiroir ?",
+          "Kate",
+          "Lou",
+          "Marie"
+        ],
+        [
+          "Que va préparer la personne qui appelle ?",
+          "Les dossiers",
+          "Les boissons",
+          "Les badges"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le repas du personnel",
+      "texte": "— Bonjour, je suis la nouvelle réceptionniste. On mange où à midi ?\n— Bienvenue à l’hôtel ! La salle du personnel est au sous-sol. Tu as ta carte ?\n— Non, j’ai juste mon badge.\n— Ça suffit. Montre-le à la caisse.\n— Ça coûte combien ?\n— Cinq francs, avec la boisson.\n— Tu manges avec moi ?\n— Oui. Ma pause commence à midi et demi. Je t’attends devant l’ascenseur.",
+      "questions": [
+        [
+          "Quel est le métier de la nouvelle employée ?",
+          "Réceptionniste",
+          "Cuisinière",
+          "Comptable"
+        ],
+        [
+          "Pour quel moment cherche-t-elle une salle ?",
+          "Midi",
+          "Dix heures",
+          "Une heure"
+        ],
+        [
+          "À quel niveau se trouve la salle du personnel ?",
+          "Au sous-sol",
+          "Au dernier étage",
+          "À la réception"
+        ],
+        [
+          "Où faut-il montrer son badge ?",
+          "À la caisse",
+          "À l’entrée du parking",
+          "Au bureau du chef"
+        ],
+        [
+          "Combien coûte le repas ?",
+          "Cinq francs",
+          "Dix francs",
+          "Huit francs"
+        ],
+        [
+          "Qu’est-ce qui est compris dans le prix ?",
+          "La boisson",
+          "Le dessert",
+          "Le café"
+        ],
+        [
+          "À quelle heure commence la pause du collègue ?",
+          "Midi et demi",
+          "Treize heures",
+          "Treize heures et demie"
+        ],
+        [
+          "Où propose-t-il de se retrouver ?",
+          "Devant l’ascenseur",
+          "Sur la terrasse",
+          "Dans le jardin"
+        ]
+      ]
+    }
   ]
 }

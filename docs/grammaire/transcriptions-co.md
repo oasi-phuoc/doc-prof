@@ -6,7 +6,7 @@ Dans les paramètres de la compréhension orale, choisir une écoute et ouvrir *
 
 | Niveau | Sous-thèmes | Textes à enregistrer | Questions corrigées | Pistes enregistrées proposées |
 | --- | ---: | ---: | ---: | ---: |
-| A1 | 81 | 810 | 7 057 | 113 |
+| A1 | 81 | 810 | 7 089 | 113 |
 | A2 | 55 | 550 | 5 027 | 61 |
 
 Les colonnes comptent les propositions dans les fiches. Une même piste existante peut servir dans plusieurs sous-thèmes. Les dialogues, annonces, messages et chroniques à enregistrer complètent les anciennes pistes retenues. Certaines situations reprennent les lectures et les dialogues du parcours pour une reprise orale.
@@ -35,6 +35,16 @@ Les deux pistes déjà enregistrées de chaque sous-thème restent en tête de l
 | La toilette et les vêtements | Identifier les affaires à préparer, à ranger ou à retrouver. | 87 | `fle-co-a1-l08-01` à `10` |
 | Les trois repas | Comprendre une commande, choisir un plat et vérifier une addition. | 88 | `fle-co-troisRepas-01` à `10` |
 | Les activités du quotidien | Repérer qui fait chaque tâche, avec quel matériel et à quel moment. | 85 | `fle-co-quotidien-01` à `10` |
+
+## A1.11 · C’est une collègue sérieuse.
+
+[Les 30 textes à enregistrer](../../src/fle/co/a1-11.json) mettent en scène des échanges au travail. Chacun des trois sous-thèmes comprend cinq dialogues et cinq écoutes à une voix (annonce, consigne, message, monologue et publicité). Les 271 questions proposent une réponse courte à écrire ou trois choix dont un seul figure dans le texte.
+
+| Sous-thème | Objectif d’écoute | Questions | Références |
+| --- | --- | ---: | --- |
+| Les outils du bureau | Identifier le matériel demandé et comprendre une consigne d’impression ou de rangement. | 90 | `fle-co-outilsBureau-01` à `10` |
+| Les collègues | Reconnaître une personne, son service et ses horaires, repérer une qualité ou un geste d’entraide. | 90 | `fle-co-a1-l09-01` à `10` |
+| Dans l’entreprise | Savoir à qui s’adresser, où aller et quoi apporter pour une visite ou une réunion. | 91 | `fle-co-entreprise-01` à `10` |
 
 ## Écriture et enregistrement
 
