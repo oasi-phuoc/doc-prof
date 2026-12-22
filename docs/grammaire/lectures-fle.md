@@ -11,7 +11,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 
 | Niveau | Leçons | Sous-thèmes | Banques dédiées | À reprendre | Situations dédiées | Textes des deux versions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A1 | 24 | 81 | 43 | 38 | 1075 | 2150 |
+| A1 | 24 | 81 | 44 | 37 | 1100 | 2200 |
 | A2 | 24 | 55 | 15 | 40 | 375 | 750 |
 
 ## A1
@@ -30,7 +30,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.10 · Je me couche tôt. | Les moments de la journée (texte seul)<br>Les habitudes du matin et du soir (texte seul)<br>La toilette et les vêtements (texte seul)<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
 | A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul)<br>Dans l’entreprise (texte seul) | — |
 | A1.12 · Ça me plaît ! | Essayer un vêtement (texte seul)<br>Choisir un cadeau (texte seul)<br>Choisir une couleur (texte seul)<br>Les accessoires (texte seul)<br>Les matières (texte seul)<br>Les vêtements et les accessoires (texte seul) | — |
-| A1.13 · Je suis végétarien ! | Commander un plat sans viande (texte seul) | Choisir une boisson<br>Les fruits et les légumes |
+| A1.13 · Je suis végétarien ! | Commander un plat sans viande (texte seul)<br>Choisir une boisson (texte seul) | Les fruits et les légumes |
 | A1.14 · Une tarte pour combien ? | — | Le pain et les sandwichs<br>Les viennoiseries<br>Les pâtisseries<br>Les recettes et les quantités |
 | A1.15 · Mon corps | — | Les parties du corps<br>Les parties du visage |
 | A1.16 · Chez le médecin | — | Dire où on a mal<br>Déplacer un rendez-vous médical<br>Les symptômes<br>Les professionnels de santé<br>Les centres de soins |
@@ -885,6 +885,36 @@ Une image individuelle par situation, commune aux deux niveaux. Les descriptions
 | 23. Le repas de la course d’école | Dans une classe, la déléguée compare deux colonnes de jetons devant des photos d’omelette et de poisson. Des élèves terminent leur vote. |
 | 24. Le traiteur se trompe de date | Lina compare son calendrier au bon du traiteur et l’appelle. Une grande photo de couscous aux légumes figure sur le dépliant de commande. |
 | 25. La dernière part de quiche à Bienne | Sur une petite table de restaurant en gare de Bienne, Marc reçoit la dernière part de quiche aux légumes et Julie une assiette de poulet. Deux poires sont posées près de la corbeille de pain. |
+
+### A1.13 · Choisir une boisson
+
+| Situation | Description de l’image à créer |
+| --- | --- |
+| 1. Le troisième verre de la terrasse | En terrasse à Sion, Rita montre au serveur deux tasses à café sur le plateau. Son fils assis à côté d’elle attend encore son verre. |
+| 2. Les gourdes du réfectoire | Au réfectoire scolaire, Malik remplit une gourde au robinet. Plusieurs gourdes de couleurs différentes sont alignées sur l’égouttoir. |
+| 3. Un choix au distributeur | À la gare, Noé tient une carte bancaire près d’un distributeur. Une tasse réutilisable reçoit un café au lait sous le bec de la machine. |
+| 4. Deux bouteilles au refuge | Au comptoir du refuge, le gardien tend à Fatima deux petites bouteilles d’eau. Des bulles sont visibles dans une seule bouteille. |
+| 5. Le sirop de la buvette | Derrière le comptoir d’une buvette, une vendeuse verse de l’eau dans deux verres de sirop, un rouge et un vert. Jules attend avec sa sœur. |
+| 6. Le ticket du brunch | Dans un café genevois, Elsa montre une ligne sur le ticket au serveur. Sur la table, un seul verre de jus d’orange et une tasse de café vide. |
+| 7. La machine en panne | Dans une salle de pause, Valérie remplit trois tasses de thé noir près d’une machine à café débranchée. Deux collègues se partagent une bouteille de lait. |
+| 8. Les verres du mariage | Paco place une carafe transparente sur une table de mariage. Des pichets rouges et de petits gobelets attendent près du buffet. |
+| 9. La halte des skieurs | Dans un chalet, Lou réchauffe ses mains autour d’un chocolat chaud garni de crème. Ses gants sont à côté de la tasse de thé de son père. |
+| 10. Deux francs pour le verre de Léo | À la buvette d’un festival en plein air, Léo rend un gobelet réutilisable vide et reçoit deux pièces. Une scène éclairée apparaît au loin. |
+| 11. La dégustation du verger | Au milieu du verger, un producteur présente deux petits verres à Alba. Un panier de pommes est près du premier et des poires près du second. |
+| 12. Le petit-déjeuner de la chambre huit | Dans le couloir d’un hôtel, Rami accroche une fiche illustrée à la poignée de sa porte. Un chariot de petit-déjeuner arrive au bout du couloir. |
+| 13. Le match sans bouteilles | Au bord d’un terrain de football, Clara arrive avec deux carafes d’eau devant des joueurs qui tendent leurs gobelets. |
+| 14. Du thé pour la fête des langues | Lors d’une fête de quartier, Sara verse du thé à travers une passoire au-dessus d’un verre. Des feuilles de menthe fraîche et un sucrier sont sur la table. |
+| 15. Le café du soir de José | Après le souper, Anne montre une boîte de verveine ouverte à José. À côté de sa tasse, on distingue un sachet et un pot de miel fermé. |
+| 16. Les bouchons du stand de ski | Amira et sa collègue se tiennent derrière un stand enneigé. La collègue sert le thé depuis une bouteille isotherme à bouchon bleu près d’une autre à bouchon rouge. |
+| 17. Un carton pour la kermesse | À la caisse d’un magasin, un père montre l’étiquette d’un carton de nectar de pêche fermé et pose un carton de jus de pomme à côté du ticket. |
+| 18. Le café suspendu | Au comptoir d’un café, une cliente paie son café. Derrière elle, un étudiant reçoit une seconde tasse. Le serveur efface une petite tasse dessinée à la craie. |
+| 19. La tournée du facteur | Devant l’entrée d’un immeuble, Fatou rend sa gourde pleine à un facteur en tenue de travail à côté de son vélo chargé de courrier. |
+| 20. Au comptoir de la laiterie | La vendeuse arrête le lait au trait central d’une bouteille transparente tenue sous le robinet de la laiterie. Alain a un sac isotherme ouvert. |
+| 21. La bouteille du quai | Iris tient une bouteille sous le jet d’une fontaine de gare près d’un pictogramme de verre. Le kiosque derrière elle a son rideau baissé. |
+| 22. Le grand pichet du goûter | Dans une cuisine, Lina verse de l’eau dans un pichet de citronnade. Quatre petits verres, des citrons coupés et du miel sont prêts sur la table. |
+| 23. Les deux gobelets du cinéma | Dans le hall d’un cinéma, un vendeur trace un rond sur le couvercle de l’un des deux gobelets de thé glacé pendant qu’Adam regarde. |
+| 24. Le goût du café de Lise | Le fils de Lise verse un filet d’eau chaude dans sa tasse de café à la table de la cuisine. Un sucrier fermé se trouve entre eux. |
+| 25. La livraison de la réunion | Un livreur ouvre l’arrière de sa camionnette et retrouve deux briques de lait derrière un carton de tasses près de l’entrée d’une association. |
 
 ## Actualiser le suivi
 
