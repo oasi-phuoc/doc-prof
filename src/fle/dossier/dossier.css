@@ -112,5 +112,13 @@
 .fle-dossier[data-step="vocabulaire"] .fd-cards:has(> figure:nth-child(13)) { row-gap: 2mm; }
 .fle-dossier[data-step="vocabulaire"] .fd-cards:has(> figure:nth-child(13)) :is(img,.fd-clue) { height: 21mm; }
 .fle-dossier .fd-lexicon-title { display:flex; align-items:center; justify-content:space-between; gap:3mm; --fle-code:20mm; }
+.fle-dossier[data-step="lexique"] .fd-lexicon-title {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1.5mm 0; align-items:start;
+}
+.fle-dossier .fd-lexicon-title .fle-heading { margin:0; }
+.fle-dossier .fd-lexicon-title > p { grid-column:1; margin:0; }
+.fle-dossier[data-step="lexique"] .fd-lexicon-title .fle-listen {
+  grid-area:1/2/3/3; margin-left:3mm; align-self:start;
+}
 .fle-dossier .fd-lexicon-title .fle-listen a[aria-busy=true] > span::before { content:'…'; }
 .fle-dossier .fd-lexicon-title [role=alert] { font-size:10pt; }

@@ -31,9 +31,9 @@ export const progression = [
     [32,'Passe du féminin au masculin.'],
   ]],
   ['J’utilise les mots', [
+    [49,'Complète le texte avec les mots manquants.'],
     [36,'Complète chaque phrase avec le bon mot.'],
     [38,'Remets les mots dans l’ordre pour faire une phrase.'],
-    [49,'Complète le texte avec les mots manquants.'],
   ]],
   ['Je mémorise', [
     [48,'Écris les mots que le professeur prononce.'],
@@ -66,9 +66,9 @@ export function eligible(c:Card,id:number) {
 }
 
 export const questionDefaults:Record<number,number> = {
-  3:15,5:15,7:10,9:12,11:10,17:15,21:6,22:6,27:6,28:6,29:15,31:6,32:6,33:6,34:6,36:10,38:7,40:3,48:10,49:8,
+  3:15,5:15,7:10,9:12,11:10,17:6,21:6,22:6,27:6,28:6,29:15,31:6,32:6,33:6,34:6,36:10,38:7,40:3,48:10,49:8,
 }
-const capacities:Record<number,number> = {3:8,5:8,7:12,9:15,11:12,17:8,21:6,22:6,27:6,28:6,36:10,38:7,40:3}
+const capacities:Record<number,number> = {3:8,5:8,7:12,9:15,11:12,17:6,21:6,22:6,27:6,28:6,36:10,38:7,40:3}
 const pairs = [[21,22],[27,28],[31,32],[33,34],[48,40]]
 export function pairedWith(id:number) {
   return pairs.find(pair=>pair[0]===id)?.[1]
@@ -99,7 +99,7 @@ function poolFor(cards:Card[],id:number,training:Training) {
       ? {min,max:unique.length-second,value:first,pool:unique,pair,start:0}
       : {min,max:unique.length-first,value:second,pool:unique,pair,start:first}
   }
-  const max = id===49 ? Math.min(8,pool.length) : pair ? Math.floor(pool.length/2) : pool.length
+  const max = id===49 ? Math.min(8,pool.length) : id===17 ? Math.min(wordsPerPage,pool.length) : pair ? Math.floor(pool.length/2) : pool.length
   const value = Math.min(max,Math.max(min,Math.round(training.quantity || questionDefaults[id] || max)))
   return {min,max,value,pool,pair,start:pair?.[1]===id ? value : 0}
 }
@@ -118,7 +118,7 @@ export function a1Batches(cards:Card[],id:number,training:Training={subject:'voc
   const size = capacities[id] ?? wordsPerPage
   const count = Math.ceil(value/size)
   // Garder les lignes de lecture et de copie équilibrées sur les deux feuilles.
-  const split = (i:number)=>[3,5,7,9,17].includes(id) ? Math.ceil(i*value/count) : i*size
+  const split = (i:number)=>[3,5,7,9].includes(id) ? Math.ceil(i*value/count) : i*size
   return Array.from({length:count},(_,i)=>selected.slice(split(i),split(i+1)))
 }
 

@@ -1,22 +1,22 @@
 {
   "identite": [
-    {"code": "A", "word": "la carte d’identité", "image": "/lib/images/grammaire/fle/identite/id-sarah.webp", "note": "Voici ma carte."},
-    {"code": "B", "word": "le prénom", "image": "/lib/images/grammaire/fle/identite/prenom-sarah.webp", "note": "Je m’appelle Sarah."},
+    {"code": "P", "word": "la personne", "image": "/lib/images/vocabulaire/famille-personnes/homme.webp", "audio": "/lib/audio/vocabulaire/objets/personne.mp3"},
     {"code": "C", "word": "le nom de famille", "image": "/lib/images/grammaire/fle/identite/nom-sarah.webp", "note": "Mon nom est Ali."},
+    {"code": "B", "word": "le prénom", "image": "/lib/images/grammaire/fle/identite/prenom-sarah.webp", "note": "Je m’appelle Sarah."},
+    {"code": "A", "word": "la carte d’identité", "image": "/lib/images/grammaire/fle/identite/id-sarah.webp", "note": "Voici ma carte."},
+    {"code": "L", "word": "un permis de séjour", "image": "/lib/images/grammaire/fle/identite/sejour-sarah.webp", "note": "Je peux vivre en Suisse."},
+    {"code": "M", "word": "un passeport", "image": "/lib/images/grammaire/fle/parcours/a2-mot-passeport.webp"},
+    {"code": "O", "word": "un drapeau", "image": "/lib/images/vocabulaire/pays/drapeau.webp"},
     {"code": "D", "word": "le pays d’origine", "image": "/lib/images/vocabulaire/pays/italie.webp", "note": "Je viens d’Italie."},
     {"code": "E", "word": "la nationalité", "image": "/lib/images/grammaire/fle/identite/nationalite-sara.webp", "note": "Je suis italienne."},
-    {"code": "F", "word": "l’âge", "image": "/lib/images/grammaire/fle/identite/portrait-sara.webp", "note": "J’ai 24 ans.", "clue": "24 ans"},
     {"code": "G", "word": "le domicile", "image": "/lib/images/grammaire/fle/identite/ville-residence.webp", "note": "J’habite à Sion."},
-    {"code": "H", "word": "la langue parlée", "image": "/lib/images/interactive/discussion.webp", "note": "Je parle italien.", "clue": "Je parle italien."},
-    {"code": "I", "word": "la profession", "image": "/lib/images/grammaire/fle/identite/sara.webp", "note": "Je suis couturière."},
     {"code": "J", "word": "le courriel", "image": "/lib/images/grammaire/fle/lexique/courriel.webp", "note": "Mon e-mail est sara@example.org.", "clue": "sara@example.org"},
     {"code": "K", "word": "le numéro de téléphone", "image": "/lib/images/grammaire/fle/lexique/telephone-portable.webp", "note": "Mon numéro est le 077 000 00 00.", "clue": "077 000 00 00"},
-    {"code": "L", "word": "un permis de séjour", "image": "/lib/images/grammaire/fle/identite/sejour-sarah.webp", "note": "Je peux vivre en Suisse."},
+    {"code": "F", "word": "l’âge", "image": "/lib/images/grammaire/fle/identite/gateau-24.webp", "note": "J’ai 24 ans."},
+    {"code": "I", "word": "la profession", "image": "/lib/images/grammaire/fle/identite/sara.webp", "note": "Je suis couturière."},
+    {"code": "H", "word": "la langue parlée", "image": "/lib/images/interactive/discussion.webp", "note": "Je parle italien.", "clue": "Je parle italien."},
     {"code": "N", "word": "l’alphabet", "image": "/lib/images/vocabulaire/ecole-bureau/alphabet.webp"},
-    {"code": "O", "word": "un drapeau", "image": "/lib/images/vocabulaire/pays/drapeau.webp"},
-    {"code": "P", "word": "la personne", "image": "/lib/images/vocabulaire/famille-personnes/homme.webp", "audio": "/lib/audio/vocabulaire/objets/personne.mp3"},
-    {"code": "Q", "word": "la carte de visite", "image": "/lib/images/societe/ce-documents/societe-cantons-ce-lucerne-toponyme.webp"},
-    {"code": "M", "word": "un passeport", "image": "/lib/images/grammaire/fle/parcours/a2-mot-passeport.webp"}
+    {"code": "Q", "word": "la carte de visite", "image": "/lib/images/societe/ce-documents/societe-cantons-ce-lucerne-toponyme.webp"}
   ],
   "nationalites": [
     {"code": "A", "word": "la Suisse", "image": "/lib/images/vocabulaire/pays/suisse.webp", "note": "suisse"},

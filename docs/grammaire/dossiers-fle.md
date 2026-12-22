@@ -21,17 +21,19 @@ Dans la fenêtre de génération ou dans les réglages de la page, ajustez le no
 | Vocabulaire | 15 | Images et mots seuls |
 | Les mots en situation | 15 | Image, mot et définition, huit lignes au maximum par feuille |
 | Copie et lecture | 15 chacune | Ligne de copie, puis syllabes en cartes |
-| Reconstruction | 15 | Cartes-puzzle ou barres obliques |
-| Reconnaissance | 10, 12, 10 | Association, écoute du professeur et définition |
-| Voyelles et consonnes | 6 + 6 | Une case par lettre |
+| Reconstruction | 6 | Tirage au hasard, de 1 à 15 mots, avec six questions au maximum par feuille |
+| Reconnaissance | 10, 12, 10 | Association et écoute du professeur avec images sans indice écrit, puis définition |
+| Voyelles et consonnes | 6 + 6 | Une case par lettre et un espace élargi entre les mots |
 | Articles | 6 + 6 | Passage de l’article défini à l’indéfini puis sens inverse |
 | Genre | 15 au plus | Cocher M ou F |
 | Pluriel et singulier | 6 + 6 | Deux listes sans mot commun, réponses à partir du milieu de la ligne |
 | Masculin et féminin | 6 + 6 | Deux listes distinctes, réponses à partir du milieu de la ligne |
+| Texte à compléter | 8 | Choix parmi 20 titres ou tirage au hasard, image devant chaque cadre de même taille |
 | Phrases à compléter | 10 | Avec ou sans image |
 | Mots dans l’ordre | 7 | Sept phrases par feuille, en couleurs pastel, sans couleur ou sous dictée |
-| Texte à compléter | 8 | Choix parmi 20 titres ou tirage au hasard, image devant chaque cadre de réponse |
 | Dictée et phrases personnelles | 10 + 3 | Deux colonnes de cinq mots, puis trois mots différents pour écrire ses propres phrases |
+
+Le lecteur et le QR code du vocabulaire se trouvent à droite du titre. Le QR code suit l’ordre des cartes sur les différentes feuilles. Pour régler la longueur des traits de réponse, ouvrez **Dimensions et position**, puis déplacez **Longueur des traits de réponse**. Chaque trait reste dans sa colonne. Le bouton de réinitialisation restaure la largeur prévue pour l’exercice.
 
 Pour le texte à trous, choisissez le titre dans **Texte à compléter** à la génération ou dans les réglages de la page. **Mots à compléter** règle le nombre de blancs. Les indices suivent la sélection des mots. Pour la dictée, le générateur réserve jusqu’à trois mots aux phrases personnelles afin de garder les réponses cachées.
 
@@ -83,7 +85,7 @@ Une ancienne fiche enregistrée garde sa consigne à la réouverture. Pour chang
 
 ### Exemple pour l’identité
 
-Pour travailler les documents de voyage, décochez *la profession* puis cochez *un passeport*. Les cartes, les exercices de vocabulaire et les réponses utilisent cette sélection commune. Vous pouvez choisir uniquement la copie et la dictée en cliquant sur **Tout décocher**, puis en cochant ces deux activités. La liste des mots reste la même.
+La deuxième rangée regroupe la carte d’identité, le permis de séjour et le passeport. Pour travailler l’épellation, décochez *une profession* puis cochez *un alphabet*. Les cartes, les exercices de vocabulaire et les réponses utilisent cette sélection commune. Vous pouvez choisir uniquement la copie et la dictée en cliquant sur **Tout décocher**, puis en cochant ces deux activités. La liste des mots reste la même.
 
 Pour consulter les formats de référence, voir le [catalogue avec exemples corrigés](catalogue-exercices-a1.md) et les [exercices par sous-thème](exercices-a1-par-sous-theme.md). Les fiches enregistrées avant cette évolution peuvent contenir des activités absentes de la nouvelle sélection.
 

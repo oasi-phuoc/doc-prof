@@ -36,7 +36,7 @@ function Questions({ rows, correction }: { rows: string[][], correction: boolean
     {correction ? <p className="fd-key">{answer}</p> : <Lines/>}
   </section>)}</div>
 }
-export function Dossier({ lesson, face, correction, exerciseNumbers }: { exerciseNumbers?:number[], lesson: Course, face: Face, correction: boolean }) {
+export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHeading }: { lexiconHeading?:React.ReactNode, exerciseNumbers?:number[], lesson: Course, face: Face, correction: boolean }) {
   const { unit, options, part, index, count } = face
   const first = chapter(unit)
   if (face.cardSide) {
@@ -107,10 +107,11 @@ export function Dossier({ lesson, face, correction, exerciseNumbers }: { exercis
           <p key={country}><b>{country}</b><span>{ex}</span></p>)}</div>
         <p className="fd-note">On peut venir du même pays et parler des langues différentes.</p>
       </> : <>
-        <p className="fd-lexicon-title">
-          <span><b>Apprends</b> les mots.</span>
+        <div className="fd-lexicon-title">
+          {lexiconHeading}
+          <p><b>Apprends</b> les mots.</p>
           {index === 0 && <GroupQr unit={unit} words={lexiconOrder(words,options)}/>}
-        </p>
+        </div>
         <WordCards list={list} words={words} draw={draw}/>
       </>
       case 'vocabulaire':

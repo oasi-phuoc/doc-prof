@@ -1,4 +1,4 @@
-import { fleSourceDomain } from '@/fle/domains'
+import { fleSourceDomain, isFleDomain } from '@/fle/domains'
 import { ActivityResetButton } from './ActivityResetButton'
 import { useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
 import { worksheetColumnCapacity } from '@/math/worksheet-columns'
@@ -39,7 +39,10 @@ function measureBlock(stage: Element, pageIndex: number, blockIndex: number) {
   const title = find(':scope > .exercise-heading')
   const heading = title && getComputedStyle(title).display !== 'none' ? title : undefined
   const line = find('.tcf-lignes > .tcf-ligne, .tcf-lignes > li > .tcf-ligne, .grammar-production-lines > .answer-line-field')
-  const answer = find(answerSelector)
+  const fle = stage.querySelector(`${scope}.fle-sheet-content`)
+  const answer = find(answerSelector) ?? fle?.querySelector<HTMLElement>(
+    '.va-write, .fle-line, .fle-blank, .fd-write, .ft-line .ft-key, .phrase-write-line, .fq-write, .fv-blank, .reg-line strong, .reg-cloze strong, .fle-label-line span, .health-gap span, .va-review div'
+  )
   const blank = find('.inline-answer-line:not(.is-attached)')
   const grid = find('.exercise-grid:has(> .exercise-item)') ?? find('.exercise-grid')
   const style = grid && getComputedStyle(grid)
@@ -83,7 +86,8 @@ function useBlockMetrics(visible: boolean, previewFrameRef: SettingsPanelProps['
   return metrics
 }
 
-function ActivitySize({ block, update, metrics, allowWidth }: {
+function ActivitySize({ block, update, metrics, allowWidth, children }: {
+  children?: ReactNode
   block: ExerciseBlock
   update: SettingsPanelProps['updatePage']
   metrics?: ReturnType<typeof measureBlock>
@@ -123,6 +127,7 @@ function ActivitySize({ block, update, metrics, allowWidth }: {
           value={layout.before ?? metrics?.before ?? 15} onChange={before => change({ before })}
           onReset={layout.before == null ? undefined : () => change({ before: undefined })} />
       </div>
+      {children}
       {(metrics?.afterHeading != null || layout.afterHeading != null) && <div className="settings-section">
         <RangeSetting label="Espace après la consigne" min={0} max={ACTIVITY_MAX_SPACE}
           value={layout.afterHeading ?? metrics?.afterHeading ?? 15} onChange={afterHeading => change({ afterHeading })}
@@ -167,9 +172,15 @@ export function ActivityLayoutSettings({ settings: p, showInstructionColors, vis
   const hasRowSpacing = metrics?.multipleRows || metrics?.grid && blocks.some(block => block.items.length > worksheetBlockColumns({ ...block, compactColumns }))
   const hasColumnSpacing = metrics?.multipleColumns && blocks.some(block => worksheetBlockColumns({ ...block, compactColumns }) > 1 && worksheetColumnCapacity(block) > 1)
   const allowPadding = hasRowSpacing || metrics?.table
-  const allowLines = metrics?.answer != null
+  const fle = isFleDomain(p.activePage.domain)
+  const allowLines = !fle && metrics?.answer != null
   const answerLineWidth = metrics?.answer == null ? undefined : Math.min(ANSWER_LINE_WIDTH_PX_MAX, Math.max(ANSWER_LINE_WIDTH_PX_MIN, metrics.answer))
-  const inlineBlankWidth = metrics?.blank
+  const answerWidthControl = <RangeSetting label="Longueur des traits de réponse"
+    min={ANSWER_LINE_WIDTH_PX_MIN} max={ANSWER_LINE_WIDTH_PX_MAX}
+    value={activeBlock.answerLineWidthPx ?? answerLineWidth ?? ANSWER_LINE_WIDTH_PX_DEFAULT}
+    onChange={answerLineWidthPx => updatePage({ answerLineWidthPx, answerLineAutoWidth:undefined })}
+    onReset={activeBlock.answerLineWidthPx == null && !activeBlock.answerLineAutoWidth ? undefined : () => updatePage({ answerLineWidthPx:undefined, answerLineAutoWidth:undefined })} />
+  const inlineBlankWidth = !fle ? metrics?.blank : undefined
   const answerLineHeight = !standard ? metrics?.line : undefined
   const columnGapDefault = metrics?.columnGap
   const fullItems = visible ? blockItemsForConfig(p.worksheets, p.pageIndex, p.safeBlockIndex)?.items ?? [] : []
@@ -198,7 +209,9 @@ export function ActivityLayoutSettings({ settings: p, showInstructionColors, vis
         {targets.document && <option value="document">Toute la fiche · exercices du même type</option>}
       </select>
     </label>}
-    <ActivitySize block={activeBlock} update={updatePage} metrics={metrics} allowWidth={!fixedWidth} />
+    <ActivitySize block={activeBlock} update={updatePage} metrics={metrics} allowWidth={!fixedWidth}>
+      {fle && <div className="settings-section">{answerWidthControl}</div>}
+    </ActivitySize>
     {movement}
     {p.questionsOverflow && <p role="status" className="questions-overflow-hint">
       Le contenu dépasse de la page. Réduisez les espaces ou le nombre de questions.
@@ -243,11 +256,7 @@ export function ActivityLayoutSettings({ settings: p, showInstructionColors, vis
                 onChange={event => updatePage({ answerLineAutoWidth: event.currentTarget.checked || undefined })} />
               <span>Traits de réponse sur la largeur disponible</span>
             </label>
-            {!activeBlock.answerLineAutoWidth && <RangeSetting label="Longueur des traits de réponse"
-              min={ANSWER_LINE_WIDTH_PX_MIN} max={ANSWER_LINE_WIDTH_PX_MAX}
-              value={activeBlock.answerLineWidthPx ?? answerLineWidth ?? ANSWER_LINE_WIDTH_PX_DEFAULT}
-              onChange={answerLineWidthPx => updatePage({ answerLineWidthPx })}
-              onReset={activeBlock.answerLineWidthPx == null ? undefined : () => updatePage({ answerLineWidthPx: undefined })} />}
+            {!activeBlock.answerLineAutoWidth && answerWidthControl}
           </div>}
           {!activeBlock.answerLineAutoWidth && activeBlock.answerLineWidthPx == null && inlineBlankWidth != null && <div className="settings-section">
             <RangeSetting label="Longueur du trait dans le texte" min={INLINE_BLANK_PX_MIN} max={INLINE_BLANK_PX_MAX}

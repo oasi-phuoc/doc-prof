@@ -97,7 +97,8 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
   for (const [file,label] of Object.entries({
     'carte-sara':'La carte d’identité de Sara', 'nom-sara':'Le nom de famille de Sara',
     'prenom-sara':'Le prénom de Sara', 'nationalite-sara':'La nationalité italienne',
-    'portrait-sara':'L’âge de Sara', 'ville-residence':'La ville de résidence',
+    'portrait-sara':'Portrait de Sara', 'gateau-24':'L’âge · gâteau avec bougies 24',
+    'ville-residence':'La ville de résidence',
   })) add('/lib/images/grammaire/fle/identite/'+file+'.webp', {
     labels:[label], types:['Vocabulaire'], themes:['FLE A1','Identité'], keywords:['Se présenter','Faire connaissance'],
   })

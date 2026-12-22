@@ -75,6 +75,27 @@ html.has-page-border .worksheet-sheet[data-worksheet-domain^="fle-"]::before {
 .is-fle-page .fle-activity :is(.fle-line,.fd-write,.fq-write,.ft-line,.ft-grid .ft-key,.fle-label-line span,.reg-cloze strong,.health-gap span,.phrase-write-line) {
   border-bottom-color:var(--fle-ink);
 }
+/* Les traits restent dans la colonne de réponse, même à la largeur maximale.
+   En grammaire, seul le trait sous la question doit raccourcir. */
+.is-fle-page[data-answer-line-sizing] .fle-activity :is(
+  .va-write,.va-review div,.fle-line,.fle-blank,.fd-write,.fq-write,.ft-line .ft-key,
+  .ft-grid .ft-key,.fv-blank,.fle-label-line span,.reg-line strong,.reg-cloze strong,.health-gap span,.phrase-write-line
+),
+[data-worksheet-domain^="fle-"] .exercise-block[data-answer-line-sizing] .tcf-ligne {
+  inline-size:var(--worksheet-answer-line-width) !important;
+  min-inline-size:0 !important;
+  max-inline-size:100% !important;
+  box-sizing:border-box;
+  flex:0 1 auto;
+  overflow-wrap:anywhere;
+}
+.is-fle-page[data-answer-line-sizing] .fle-training .ft-line { border-bottom:0; }
+.is-fle-page[data-answer-line-sizing] .fle-training .ft-line .ft-key {
+  border-bottom:.25mm solid var(--fle-ink); min-height:var(--fle-writing-space);
+}
+.is-fle-page[data-answer-line-sizing] .va-sheet .va-write { margin-left:0; }
+.is-fle-page[data-answer-line-sizing] .va-sheet .va-gap { max-width:98%; }
+.is-fle-page[data-answer-line-sizing] .va-gap img { flex:none; }
 @media print {
   .is-fle-page .fle-toolbar:has(button) ~ .fle-sheet-content header { padding-right:0; }
 }

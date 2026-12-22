@@ -161,8 +161,20 @@ test('Identité · les mots choisis, le guide hors pagination et les pistes rest
   const {menu,block,activity,generate}=setup('fle-a1-l01','identite')
   const words=wordBank(activity.lesson,'identite')
   assert.ok(words.length>=17)
-  assert.deepEqual(words.slice(0,12).map(w=>w.word),['la carte d’identité','le prénom','le nom de famille','le pays d’origine','la nationalité','l’âge','le domicile','la langue parlée','la profession','le courriel','le numéro de téléphone','un permis de séjour'])
-  assert.ok(words.slice(12).some(w=>w.word==='un passeport'))
+  const {libelleMot}=get('fle/vocabulaire/articles')
+  const selected=vocabulary(activity.lesson,'identite')
+  assert.deepEqual(selected.map(w=>libelleMot(w.word)),[
+    'une personne','un nom de famille','un prénom',
+    'une carte d’identité','un permis de séjour','un passeport',
+    'un drapeau','un pays d’origine','une nationalité',
+    'le domicile','un courriel','un numéro de téléphone',
+    'un âge','une profession','une langue parlée',
+  ])
+  assert.match(selected[12].image,/gateau-24\.webp$/)
+  assert.ok(words.slice(15).some(w=>w.word==='l’alphabet'))
+  const {audioGroup,audioSelection}=get('fle/vocabulaire/groupe')
+  assert.deepEqual(audioGroup(audioSelection('identite',selected)).labels,selected.map(w=>libelleMot(w.word)))
+  assert.equal(audioGroup('identite.ABC').labels[0],'une carte d’identité')
   block.fleDossier={part:'lexique',words:words.slice(0,13),track:2}
   const listening = comprehensionPicks(menu,block,'CO')
   assert.deepEqual(listening.map(p=>p.track),[2,3,4,5,6,7,8,9,10,11,12,0,1])
@@ -209,9 +221,9 @@ for (const [level,count,wordsCount] of [['a1',81,1275],['a2',55,830]]) test(leve
     assert.ok(sequence.every(item=>initial.has(item.id)===(item!==review)),unit)
     const pages=generate(sequence)
     const ids=pages.flatMap(p=>p.fleDossier.training.ids)
-    assert.deepEqual(ids,[5,3,17,7,9,11,21,22,27,28,29,33,34,31,32,36,38,49,48,40,50]
+    assert.deepEqual(ids,[5,3,17,7,9,11,21,22,27,28,29,33,34,31,32,49,36,38,48,40,50]
       .filter(id=>a1Batches(cards,id).length),unit)
-    for(const [id,amount] of [[5,15],[3,15],[7,10],[9,12],[11,10],[21,6],[22,6],[48,10],[36,10],[38,7],[40,3]]) {
+    for(const [id,amount] of [[5,15],[3,15],[17,6],[7,10],[9,12],[11,10],[21,6],[22,6],[48,10],[36,10],[38,7],[40,3]]) {
       assert.equal(a1Batches(cards,id).flat().length,amount,unit+' · '+id)
     }
     for (const [left,right] of [[21,22],[27,28],[31,32],[33,34],[48,40]]) {
@@ -225,6 +237,7 @@ for (const [level,count,wordsCount] of [['a1',81,1275],['a2',55,830]]) test(leve
       for (const correction of [false,true]) {
         const html=renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,correction,face:{...step,unit,options}}))
         assert.doesNotMatch(html,/<header>/)
+        if ([7,9].includes(options.training.ids[0])) assert.doesNotMatch(html,/fd-illustrated-clue/)
         assert.doesNotMatch(html,/<audio|fle-listen|fle-codes/)
         if (!correction && [11,36].includes(options.training.ids[0])) {
           const assistance = options.training.ids[0]===11?'guide':'autonome'
@@ -276,7 +289,7 @@ for (const [level,count,wordsCount] of [['a1',81,1275],['a2',55,830]]) test(leve
 test('A1 · deux variantes, choix personnel et corrigé au pluriel',()=>{
   const {menu,block,generate,activity}=setup('fle-a1-l01','identite')
   const all=wordBank(activity.lesson,'identite')
-  const list=all.slice(0,11).concat(all.find(w=>w.word==='un passeport'))
+  const list=all.filter(w=>w.word!=='un permis de séjour').slice(0,12)
   block.fleDossier={part:'lexique',view:'lexique',words:list}
   const pages=generate([{id:'lexique'},menu.items.find(i=>i.explanation),...[11,17,36,49].map(i=>({id:'vocabulaire-'+i}))])
   for (const page of pages.slice(2)) {
@@ -298,7 +311,7 @@ test('A1 · deux variantes, choix personnel et corrigé au pluriel',()=>{
     if (id===17) assert.equal(assisted,without)
     assert.ok(!normal.includes('permis de séjour'))
   }
-  const story=cloze('identite',all.slice(0,12).map(describe),9,15)
+  const story=cloze('identite',vocabulary(activity.lesson,'identite').map(describe),9,15)
   assert.ok(story.answers.includes('noms de famille') && story.answers.includes('domiciles'))
   const update=editDossier(pages,2,{...pages[2].fleDossier,training:{...pages[2].fleDossier.training,help:'guide'}})
   assert.equal(update.pages[2].fleDossier.training.help,'guide')
@@ -673,6 +686,19 @@ test('FLE · les fiches de référence et les consignes correspondent aux exerci
     if(id===11) clues.push(...[...html.matchAll(/<span>([^<>]+)<\/span><span class="va-write"/g)].map(m=>m[1]))
   }
   assert.deepEqual(clues.sort(),definitions.sort())
+})
+
+test('Syllabes · tirage de six mots, quinze sur trois feuilles du même exercice',()=>{
+  const {activity,generate}=setup('fle-a1-l01','identite')
+  const cards=vocabulary(activity.lesson,'identite').map(describe)
+  const draw=(seed,quantity)=>a1Batches(cards,17,{subject:'vocabulaire',quantity},seed).map(batch=>batch.map(c=>c.word))
+  assert.deepEqual(draw(20).map(b=>b.length),[6])
+  assert.notDeepEqual(draw(20),draw(21))
+  assert.deepEqual(draw(20,15).map(b=>b.length),[6,6,3])
+  assert.equal(new Set(draw(20,15).flat()).size,15)
+  assert.deepEqual(draw(20,15)[0],draw(20)[0])
+  const sheets=buildWorksheets(generate([{id:'vocabulaire-17',quantity:15}]),20)
+  assert.deepEqual(sheets.map(s=>s.fleNumbering.title),Array(3).fill('Exercice 1'))
 })
 
 test('FLE · sept phrases par page, suite numérotée, dictée puis bilan sur demande',()=>{

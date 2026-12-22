@@ -472,11 +472,8 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
     const guide = isFleGuide(page)
     const number = page.fleNumbering
     const refreshLabel = dossier ? 'Actualiser · ' + dossierParts[dossier.part] : flePage.encounter?.exercise === 'task' ? 'Renouveler les quatre pages de la situation' : 'Renouveler la fiche'
-    return <Root style={customStyles as CSSProperties} className={rootClass + ' is-fle-page' + (guide ? ' is-fle-guide' : '')} data-worksheet-domain={page.domain}
-      data-worksheet-config={page.configIndex} data-worksheet-questions={1} data-worksheet-continuation={page.isContinuation || undefined}>
-      {!guide && showHeader && <InstitutionalDocumentHeader config={institutional} evalMode={evalMode}
-        totalPoints={evalMode ? documentTotalPoints : undefined} fallbackTitle={dossier ? page.items[0].prompt : activity.lesson === 'B1' ? page.title : undefined}/>}
-      {(number || (dossier && !dossier.cardSide) || flePage.encounter) && <div className={number ? 'exercise-heading fle-heading' : 'no-print fle-toolbar'}>
+    const vocabularyTitle = dossier?.part==='lexique' && !dossier.map && dossier.options.view!=='explanation'
+    const heading = (number || (dossier && !dossier.cardSide) || flePage.encounter) && <div className={number ? 'exercise-heading fle-heading' : 'no-print fle-toolbar'}>
         <div className="exercise-heading-title-row">
           {number && <h3>{number.exercises ? <span className="fle-exercise-no">{number.title}</span> : number.title}
             {number.exercises && mode==='answers' && ' · Corrigé'}</h3>}
@@ -490,7 +487,15 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
             <span aria-hidden="true">⚙</span>
           </button>}
         </div>
-      </div>}
+      </div>
+    const lineWidth = blocks[0]?.answerLineAutoWidth ? '100%'
+      : blocks[0]?.answerLineWidthPx != null ? `${blocks[0].answerLineWidthPx}px` : undefined
+    return <Root style={{...customStyles,'--worksheet-answer-line-width':lineWidth} as CSSProperties}
+      data-answer-line-sizing={lineWidth ? 'fixed' : undefined} className={rootClass + ' is-fle-page' + (guide ? ' is-fle-guide' : '')} data-worksheet-domain={page.domain}
+      data-worksheet-config={page.configIndex} data-worksheet-questions={1} data-worksheet-continuation={page.isContinuation || undefined}>
+      {!guide && showHeader && <InstitutionalDocumentHeader config={institutional} evalMode={evalMode}
+        totalPoints={evalMode ? documentTotalPoints : undefined} fallbackTitle={dossier ? page.items[0].prompt : activity.lesson === 'B1' ? page.title : undefined}/>}
+      {!vocabularyTitle && heading}
       <FleForms.Provider value={{
         modes:blocks[0]?.tcfFormModes ?? page.tcfFormModes, start:formStart,
         change:interactiveTcfOptions && actions.onSelectTcfForm
@@ -502,7 +507,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
         : dossier?.part === 'PO' && activity.lesson === 'B1' ? <RolePlayPage face={dossier} correction={mode === 'answers'}/>
         : activity.kind === 'b1' ? <LessonPage activity={activity} batch={dossier?.grammarBatch} correction={mode === 'answers'}
             draw={dossier?.options.grammarRevision ? dossier.options.draw ?? flePage.variant : undefined}/>
-        : flePage.dossier && activity.lesson !== 'B1' ? <Dossier exerciseNumbers={number?.exercises} lesson={activity.lesson} face={flePage.dossier} correction={mode === 'answers'}/>
+        : flePage.dossier && activity.lesson !== 'B1' ? <Dossier lexiconHeading={vocabularyTitle ? heading : undefined} exerciseNumbers={number?.exercises} lesson={activity.lesson} face={flePage.dossier} correction={mode === 'answers'}/>
         : flePage.encounter ? <EncounterPage draw={flePage.encounter} correction={mode === 'answers'}/>
         : activity.kind === 'page' && <FlePage lesson={activity.lesson} sheet={activity.sheet} page={activity.page}
           variant={flePage.variant} face={flePage.face} correction={mode === 'answers' && activity.page !== 'words'} />}
