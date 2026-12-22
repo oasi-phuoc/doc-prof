@@ -133,6 +133,10 @@ const buffet:Record<string,string> = {
 }
 
 const routine:Record<string,string> = {
+  'au supermarché':'ville/supermarche',
+  'des jumelles':'objets/jumelles',
+  'les trains':'transports/train',
+  'les avions':'transports/avion',
   'les mains':'corps/main',
   'les pieds':'corps/pied',
   'le visage':'corps/visage',

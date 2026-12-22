@@ -27,7 +27,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.7 · Ça ne marche pas ! | Les appareils de la maison<br>Les réparateurs<br>Les pannes et les problèmes domestiques | — |
 | A1.8 · Respectons notre immeuble ! | L’immeuble<br>Les qualités des voisins<br>Les règles de voisinage<br>Les animaux domestiques<br>Les règles de la classe | — |
 | A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires<br>Se repérer dans l’école<br>Le matériel et les consignes<br>Les devoirs et les examens<br>L’inscription et la carte d’étudiant | — |
-| A1.10 · Je me couche tôt. | Les moments de la journée<br>Les habitudes du matin et du soir<br>La toilette et les vêtements<br>Les trois repas<br>Les activités du quotidien (texte seul) | — |
+| A1.10 · Je me couche tôt. | Les moments de la journée<br>Les habitudes du matin et du soir<br>La toilette et les vêtements<br>Les trois repas<br>Les activités du quotidien | — |
 | A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul)<br>Dans l’entreprise (texte seul) | — |
 | A1.12 · Ça me plaît ! | Essayer un vêtement (texte seul)<br>Choisir un cadeau (texte seul)<br>Choisir une couleur (texte seul)<br>Les accessoires (texte seul)<br>Les matières (texte seul)<br>Les vêtements et les accessoires (texte seul) | — |
 | A1.13 · Je suis végétarien ! | Commander un plat sans viande (texte seul)<br>Choisir une boisson (texte seul) | Les fruits et les légumes |
@@ -75,36 +75,6 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 ## Illustrations en attente
 
 Une image individuelle par situation, commune aux deux niveaux. Les descriptions sont réservées aux paramètres de la fiche. Pour les choix illustrés, associer chaque proposition à la question et à sa scène avant de mélanger les réponses. Les fiches en texte seul proposent le QCM texte et la réponse en phrase.
-
-### A1.10 · Les activités du quotidien
-
-| Situation | Description de l’image à créer |
-| --- | --- |
-| 1. Deux heures avant les invités | Dans un salon à Sion, Marc passe l’aspirateur près du canapé. Sa mère place les verres et Élodie emporte ses affaires dans sa chambre. |
-| 2. Le dimanche de Charlotte | À Neuchâtel, Charlotte accueille deux amis à la table du déjeuner. Des chaussures de marche attendent près de la porte donnant sur le lac. |
-| 3. Un appel pendant la cuisine | Dans un appartement à Sierre, Lina prépare le repas pendant que Tom téléphone dans le salon près d’un aspirateur rangé. |
-| 4. Un trajet à pied | Ivo marche avec son sac de cours à Martigny en passant devant un arrêt de bus, deux livres sous le bras. |
-| 5. Chacun son étage | Dans un immeuble lausannois, une voisine lave les marches avec une brosse et un seau. Le concierge s’occupe de l’entrée en bas. |
-| 6. La buanderie du vendredi | Dans la buanderie d’un immeuble à Bulle, Salomé modifie le planning accroché au mur, un panier de linge posé près du lave-linge. |
-| 7. Le panier à roulettes | Sur le marché de Vevey, Léa téléphone devant un stand de fruits avec un panier à roulettes ouvert à ses pieds. |
-| 8. Les plantes du salon | Dans une colocation bernoise, Jules ouvre les rideaux près de grandes plantes vertes et d’une petite plante artificielle dans un pot rouge. |
-| 9. Le vélo des journaux | Sur un trottoir de Morges, Tom regarde le pneu plat de son vélo tandis que son frère l’aide à partager les journaux en deux piles. |
-| 10. La lumière de l’aquarium | Dans un salon à Bex, Nina donne une petite pincée de nourriture aux poissons d’un aquarium éclairé pendant que son frère regarde. |
-| 11. Le pédibus de la rue du Rhône | À Sion, Sara en gilet jaune attend un petit groupe d’enfants avec leurs cartables devant une fontaine près d’un passage piéton. |
-| 12. Les légumes du quartier | Au centre de quartier de Genève, une femme tient deux paniers de légumes remplis de carottes et de poireaux près de la table de distribution. |
-| 13. Un coup de fil à la pause | Pendant sa pause dans un atelier de Sierre, Hana photographie une chaise en bois terminée avec son téléphone près d’un établi rangé. |
-| 14. La boîte à livres de la place | Sur une place de Porrentruy, Adam choisit un roman dans une petite armoire de rue ouverte, une bande dessinée sous le bras. |
-| 15. Le carton du jeudi | Dans la réserve d’un magasin de Fribourg, Sara place des produits sur une étagère et son collègue plie les cartons vides. |
-| 16. Le cahier de la grand-maman | À Monthey, Rose montre au père de son petit-fils un cahier ouvert. Un petit chat est assis derrière la fenêtre du salon. |
-| 17. Du linge pour le club | Dans le local d’un club de tennis à Sion, Éric plie une pile de serviettes propres près d’une armoire ouverte et de raquettes. |
-| 18. Dix minutes au piano | Dans un appartement à Vevey, Jules lit une partition près du piano fermé avec ses cahiers d’école sur le bureau. |
-| 19. Le marché aux puces | Sur un marché aux puces de Lausanne, Malik et sa sœur déplient une table près de petits objets anciens et d’une lampe verte. |
-| 20. Une pause sur le banc | Sur un banc près du Rhône à Sierre, Jo et sa voisine observent un héron au bord de l’eau. La voisine tient son téléphone pour une photo. |
-| 21. La radio de l’association | Dans un petit studio associatif de Bienne, Sami règle le micro devant une fleuriste près d’un bouquet tandis qu’Elsa tient ses notes. |
-| 22. La boîte de retour | Dans l’entrée d’une maison à Yverdon, Tao ajoute une bouteille en verre propre à une caisse près de la porte ouverte. |
-| 23. Le cahier de recettes de Mamie | Dans une cuisine à Sion, Mariam pétrit une pâte aux côtés de sa grand-mère. Son frère les filme près du cahier de recettes ouvert. |
-| 24. Le petit jardin du toit | Sur un toit aménagé à Genève, Rose remplit un arrosoir près de quatre grands bacs de tomates et d’une porte d’escalier. |
-| 25. Le tableau des tâches de la semaine | Dans la cuisine d’un appartement à Sion, Emma lave la vaisselle pendant que Nils ferme un sac de déchets. Un tableau de tâches est accroché au mur. |
 
 ### A1.11 · Les outils du bureau
 

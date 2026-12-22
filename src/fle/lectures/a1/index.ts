@@ -62,11 +62,11 @@ export const illustratedReadings = { identite, nationalites, metiers, 'a1-l02': 
   rituels: rituels.map(item => item.lecture),
   'a1-l08': toilette.map(item => item.lecture),
   troisRepas: troisRepas.map(item => item.lecture),
+  quotidien: quotidien.map(item => item.lecture),
 }
-const pending = { quotidien, outilsBureau, 'a1-l09': collegues, entreprise, 'a1-l10': essayage, cadeaux, couleurs, accessoires, matieres, tenue, 'a1-l11': vegetarien, boissons }
+const pending = { outilsBureau, 'a1-l09': collegues, entreprise, 'a1-l10': essayage, cadeaux, couleurs, accessoires, matieres, tenue, 'a1-l11': vegetarien, boissons }
 export const a1Readings = {
   ...illustratedReadings,
-  quotidien: quotidien.map(item => item.lecture),
   outilsBureau: outilsBureau.map(item => item.lecture),
   'a1-l09': collegues.map(item => item.lecture),
   entreprise: entreprise.map(item => item.lecture),
