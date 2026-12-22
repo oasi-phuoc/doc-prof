@@ -166,14 +166,14 @@ test('CE A1 · une illustration WebP individuelle par situation, commune aux deu
   const hashes=new Set()
   const originals=new Set()
   const {scenesA1}=require('../docs/grammaire/illustrations-fle.json')
-  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','etatCivil','parente','portrait','heureInvitation','saisons','dateInvitation','voisinage','animaux','vieClasse','a1-l07','campus','materiel','devoirs','inscription','tempsJournee']) {
+  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','etatCivil','parente','portrait','heureInvitation','saisons','dateInvitation','voisinage','animaux','vieClasse','a1-l07','campus','materiel','devoirs','inscription','tempsJournee','rituels']) {
     for(const [scenario,[title,easy,advancedText]] of a1Readings[unit].entries()) {
       const [src,alt]=readingScene(title)
       assert.match(src,/^\/lib\/images\/.+\.webp$/)
       assert.ok(alt.length>15,title)
       const file=require('node:fs').readFileSync(root+'/public'+src)
       assert.equal(file.toString('ascii',8,12),'WEBP',title)
-      if(['etatCivil','parente','portrait','heureInvitation','saisons','dateInvitation','voisinage','animaux','vieClasse','a1-l07','campus','materiel','devoirs','inscription','tempsJournee'].includes(unit)) {
+      if(['etatCivil','parente','portrait','heureInvitation','saisons','dateInvitation','voisinage','animaux','vieClasse','a1-l07','campus','materiel','devoirs','inscription','tempsJournee','rituels'].includes(unit)) {
         const id=require('node:path').basename(src,'.webp')
         assert.ok(file.includes(Buffer.from('ALPH')),title)
         assert.match(scenesA1[id],/^[a-f0-9]{64}$/,title)
@@ -196,7 +196,7 @@ test('CE A1 · une illustration WebP individuelle par situation, commune aux deu
 
 test('CE A1.6 à A1.10 · le premier QCM montre trois images, repères ou panneaux',()=>{
   const {a1Visuals}=get('fle/lectures/a1/choices')
-  for(const unit of ['adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','voisinage','animaux','vieClasse','a1-l07','campus','materiel','devoirs','inscription','tempsJournee']) {
+  for(const unit of ['adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','voisinage','animaux','vieClasse','a1-l07','campus','materiel','devoirs','inscription','tempsJournee','rituels']) {
     for(const [title,,,[prompt,,...values]] of illustratedReadings[unit]) {
       const {kind,images}=a1Visuals(prompt,values)
       assert.notEqual(kind,'bulle',title)

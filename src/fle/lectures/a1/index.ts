@@ -59,11 +59,11 @@ export const illustratedReadings = { identite, nationalites, metiers, 'a1-l02': 
   devoirs: devoirs.map(item => item.lecture),
   inscription: inscription.map(item => item.lecture),
   tempsJournee: tempsJournee.map(item => item.lecture),
+  rituels: rituels.map(item => item.lecture),
 }
-const pending = { rituels, 'a1-l08': toilette, troisRepas, quotidien, outilsBureau, 'a1-l09': collegues, entreprise, 'a1-l10': essayage, cadeaux, couleurs, accessoires, matieres, tenue, 'a1-l11': vegetarien, boissons }
+const pending = { 'a1-l08': toilette, troisRepas, quotidien, outilsBureau, 'a1-l09': collegues, entreprise, 'a1-l10': essayage, cadeaux, couleurs, accessoires, matieres, tenue, 'a1-l11': vegetarien, boissons }
 export const a1Readings = {
   ...illustratedReadings,
-  rituels: rituels.map(item => item.lecture),
   'a1-l08': toilette.map(item => item.lecture),
   troisRepas: troisRepas.map(item => item.lecture),
   quotidien: quotidien.map(item => item.lecture),
