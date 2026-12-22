@@ -1,9 +1,9 @@
 import { illustratedCard } from '../vocabulaire/dessins'
-import { complete, question, type Skill } from '../comprehension/questions'
+import { complete, question, type QuestionEdits, type Skill } from '../comprehension/questions'
 import { isVocabularyPage, hasVocabulary } from '../vocabulaire'
 import { registrationImage } from '../vocabulaire/identite'
 import { healthUnits, isHealthPage } from '../health-units'
-import { isPilotPage, people, personFor, registration, type PilotPage } from './inscription'
+import { isPilotPage, nextPerson, people, personFor, portrait, portraitPrompt, registration, type PilotPage } from './inscription'
 import { a2Content } from '../a2/practice'
 import { lessonSituations } from '../grammaire/banks'
 import { parcours } from '../parcours'
@@ -34,6 +34,7 @@ export type Selection = {
   id?: string
   rows?: number[]
   drill?: string[]
+  edits?: Partial<Record<Skill,QuestionEdits>>
   CO?: number[]
   CE?: number[]
 }
@@ -116,7 +117,19 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
   function comprehension(skill:Skill, id?:string) {
     const source=skill==='CO'?message(id):reading(id)
     const rows=source.questions.map(row=>question(row,source.text))
-    return complete(source.text,skill,rows)
+    const questions=complete(source.text,skill,rows)
+    const person=personFor(id)
+    if(!person || skill!=='CE')return questions
+    // La liste, l’éditeur et le corrigé utilisent la même question de portrait.
+    return questions.map(q=>{
+      if(q.prompt!==portraitPrompt)return q
+      const list=[person,nextPerson(person),nextPerson(person,2)]
+      const offset=person.age%list.length
+      const choices=[...list.slice(offset),...list.slice(0,offset)].map(p=>({
+        text:portrait(p),correct:portrait(p)===q.answer,
+      }))
+      return {...q,initial:'qcm_texte' as const,prompt:'Quelle phrase correspond à la fiche ?',choices}
+    })
   }
 
   function supports(exercise: Exercise) {
@@ -210,6 +223,7 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
     const options = sources.filter(row => row.id !== previous.id && (!keepRegistration || personFor(row.id)))
     const id = sources.find(row => row.id === saved.id)?.id ?? options[Math.abs(seed) % options.length]!.id
     const result: Selection = { id }
+    if (saved.id === id && saved.edits) result.edits = saved.edits
     for (const skill of ['CO', 'CE'] as const) {
       if (exercise !== 'task' && exercise !== skill) continue
       const length = comprehension(skill,id).length

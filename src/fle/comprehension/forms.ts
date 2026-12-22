@@ -7,3 +7,10 @@ type Forms = {
   start:number
 }
 export const FleForms = createContext<Forms | undefined>(undefined)
+
+export const QuestionEditorPanel = createContext<{
+  target: HTMLDivElement | null
+  current: boolean
+  scope: string
+  show: (section: 'exercise' | 'content') => void
+} | null>(null)

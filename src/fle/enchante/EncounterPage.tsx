@@ -170,7 +170,7 @@ function SkillPage({ draw, correction }: { draw: Draw; correction: boolean }) {
         : <Part title={reading(id).genre}><p className="fle-document">{source.text}</p></Part>}
       {!listening && <p><b>Lisez</b> le document. <b>Répondez</b> avec les informations du texte.</p>}
       <FleQuestions pool={{key:source.text,questions:bankOf(draw).comprehension(skill,id)}}
-        order={selection[skill]} correction={correction}/>
+        selection={{key:source.text,ids:selection[skill]??[],edits:selection.edits?.[skill]}} correction={correction}/>
     </>
   }
   const roles = <div className="fle-roles">

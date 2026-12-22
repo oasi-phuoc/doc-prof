@@ -1,11 +1,11 @@
 .fq-picker .fq-picks { display:grid; gap:3px; max-height:20rem; overflow:auto; }
 .fd-editor.fq-picker .fq-picks label { display:flex; flex-direction:row; gap:8px; align-items:flex-start; padding:7px; font-size:.9rem; line-height:1.35; cursor:pointer; }
 .fq-picker .fq-selected { display:flex; align-items:center; background:color-mix(in srgb,var(--purple) 6%,transparent); border-radius:6px; }
-.fq-picker .fq-selected label { flex:1; min-width:0; overflow-wrap:anywhere; }
+.fq-picker .fq-selected label { flex:1; min-width:0; overflow-wrap:anywhere; text-wrap:balance; }
 .fq-picker .fq-selected[data-dragging] { opacity:.55; }
 .fq-picker .fq-selected[data-drop=above] { box-shadow:inset 0 3px var(--purple); }
 .fq-picker .fq-selected[data-drop=below] { box-shadow:inset 0 -3px var(--purple); }
-.fd-editor.fq-picker .fq-grip { display:grid; place-items:center; align-self:stretch; touch-action:none; user-select:none; border:0; color:var(--purple); cursor:grab; }
+.fd-editor.fq-picker .fq-grip { touch-action:none; user-select:none; cursor:grab; }
 .fd-editor.fq-picker .fq-grip:active { cursor:grabbing; }
 .fd-editor.fq-picker .fq-shuffle { display:inline-flex; align-items:center; gap:5px; margin-left:12px; padding:4px 8px; font-size:.85rem; color:var(--purple); }
 .fq-picker .fq-picks input { width:17px; height:17px; flex:none; margin:1px 0 0; accent-color:var(--purple); }
@@ -43,3 +43,49 @@
   width: 65%;
   height: 14mm;
 }
+
+.fd-editor.fq-picker .fq-edit,
+.fd-editor.fq-picker .fq-grip {
+  flex:0 0 36px;
+  min-height:40px;
+  display:grid;
+  place-items:center;
+  align-self:stretch;
+  padding:0;
+  border:0;
+  border-radius:6px;
+  color:var(--purple);
+  background:transparent;
+}
+.fd-editor.fq-picker .fq-edit { cursor:pointer; }
+.fd-editor.fq-picker .fq-edit:is(:hover,:focus-visible),
+.fd-editor.fq-picker .fq-grip:is(:hover,:focus-visible) {
+  background:color-mix(in srgb,var(--purple) 12%,transparent);
+}
+.fq-editor-target:empty { display:none; }
+.fq-editor {
+  display:grid;
+  gap:12px;
+  padding:14px;
+  border:1px solid color-mix(in srgb,var(--purple) 26%,transparent);
+  border-radius:12px;
+  background:color-mix(in srgb,var(--purple) 4%,transparent);
+}
+.fq-editor h4, .fq-editor p { margin:0; }
+.fq-editor label { display:grid; gap:6px; font-size:.9rem; font-weight:600; }
+.fq-editor textarea {
+  box-sizing:border-box;
+  min-width:0;
+  width:100%;
+  border:1px solid #b4bbca;
+  border-radius:8px;
+  padding:10px;
+  font-family:inherit;
+  font-size:1rem;
+  font-weight:400;
+  line-height:1.4;
+  resize:vertical;
+}
+.fq-editor textarea:focus-visible { outline:2px solid var(--purple); outline-offset:1px; }
+.fq-editor-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.fq-editor .fq-reset { border:0; padding:4px 0; color:var(--purple); cursor:pointer; background:transparent; text-align:left; }

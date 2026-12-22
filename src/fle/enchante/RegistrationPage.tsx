@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import { fleSkills } from '../catalog'
 import { FleQuestions } from '../comprehension/QuestionList'
 import { bankOf, type Draw } from './bank'
-import { nextPerson, portrait, portraitPrompt, registration, spell, spellingScript, type Person, type PilotPage } from './inscription'
+import { nextPerson, registration, spell, spellingScript, type Person, type PilotPage } from './inscription'
 import { Dialogue } from './Dialogue'
 import './registration.css'
 
@@ -212,12 +212,6 @@ export function PilotPageView({ page, person, correction: key }: Props & { page:
   }
 }
 
-function peopleWithJobs(p: Person) {
-  const list = [p, nextPerson(p), nextPerson(p, 2)]
-  const offset = p.age % list.length
-  return [...list.slice(offset), ...list.slice(0, offset)]
-}
-
 export function RegistrationPage({ draw, person: p, correction: key }: Props & { draw: Draw }) {
   const { message, reading, situation } = registration(p)
   const skill = draw.skill!
@@ -240,11 +234,8 @@ export function RegistrationPage({ draw, person: p, correction: key }: Props & {
           {reading.text.split('\n').map(line => <p key={line}>{line}</p>)}
         </Card>
       </>}
-      <FleQuestions pool={{key:source.text,questions:bankOf(draw).comprehension(skill,p.id).map(q=>{
-        if(q.prompt!==portraitPrompt)return q
-        return {...q,initial:'qcm_texte',prompt:'Quelle phrase correspond à la fiche ?',
-          choices:peopleWithJobs(p).map(a=>({text:portrait(a),correct:portrait(a)===q.answer}))}
-      })}} order={picked} correction={key}/>
+      <FleQuestions pool={{key:source.text,questions:bankOf(draw).comprehension(skill,p.id)}}
+        selection={{key:source.text,ids:picked,edits:draw.selection.edits?.[skill]}} correction={key}/>
     </Sheet>
   }
   if (skill === 'PO') {

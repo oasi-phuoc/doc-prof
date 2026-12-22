@@ -4,7 +4,8 @@ import { grammarReadingSupport } from '@/grammaire/curriculum/items'
 import type { GrammarQuestion, GrammarReadingQuestion, GrammarUnit } from '@/grammaire/curriculum/types'
 import type { PageConfig, MathItem } from '@/math/types'
 import { createRng } from '@/math/rng'
-import { listeningPool, complete, fromTcf, picked, question, type Pool } from './questions'
+import type { TcfQuestion } from '@/tcf/types'
+import { listeningPool, complete, editedQuestion, fromTcf, picked, question, type Pool, type Question, type QuestionEdit } from './questions'
 
 type Reading = Extract<GrammarUnit,{kind:'reading'}>
 export function readingQuestion(child:GrammarReadingQuestion,text:string) {
@@ -41,10 +42,41 @@ function audioPool(key:string, all:ReturnType<typeof listeningPool>):Pool {
   const starts=all.flatMap((q,i)=>i===0 || q.audio!==all[i-1].audio ? [i] : [])
   const rest=all.map((_,i)=>i).filter(i=>!starts.includes(i))
   const defaults=[...starts,...rest].slice(0,5).sort((a,b)=>a-b)
-  return {key,defaults,questions:all.map(q=>{
-    const row=q.type_reponse==='qcm_texte'?fromTcf(q):question([q.enonce,''],'')
-    return q.audio?{...row,prompt:'Piste '+q.audio+' · '+q.enonce}:row
-  })}
+  return {key,defaults,questions:all.map(q=>({...audioRow(q),track:q.audio}))}
+}
+
+function audioRow(q:TcfQuestion):Question {
+  if(q.type_reponse==='qcm_texte')return fromTcf(q)
+  const images=q.type_reponse==='qcm_image'?q.choix:q.formes?.qcm_image?.choix
+  const answer=(q.type_reponse==='lignes'?q.reponse_modele:q.formes?.lignes?.reponse_modele)
+    || images?.find(c=>c.correct)?.alt || ''
+  return {
+    prompt:q.enonce,answer,initial:q.type_reponse,
+    choices:q.formes?.qcm_texte?.choix.map(c=>({text:c.texte,correct:!!c.correct}))??[],
+    images:images?.map(c=>({text:c.alt??'',correct:!!c.correct,image:c.image})),
+  }
+}
+
+function editAudio(source:TcfQuestion, row:Question, edit?:QuestionEdit):TcfQuestion {
+  if(!edit)return source
+  const q=editedQuestion(row,edit)
+  const enonce=q.prompt
+  if(q.answer===row.answer)return {...source,enonce}
+  const text=source.type_reponse==='qcm_texte'?source:source.formes?.qcm_texte
+  const image=source.type_reponse==='qcm_image'?source:source.formes?.qcm_image
+  const qcm_texte=text && {melanger:text.melanger,choix:text.choix.map((c,i)=>({
+    ...c,texte:q.choices[i].text,correct:q.choices[i].correct,
+  }))}
+  const images=q.images
+  const qcm_image=image && images && {melanger:image.melanger,choix:image.choix.map((c,i)=>({
+    ...c,alt:images[i].text,correct:images[i].correct,
+  }))}
+  const lignes={...source.formes?.lignes,reponse_modele:q.answer}
+  if(source.type_reponse==='lignes')return {...source,enonce,reponse_modele:q.answer,formes:{qcm_texte,qcm_image}}
+  if(source.type_reponse==='qcm_image' && qcm_image)
+    return {...source,enonce,...qcm_image,formes:{qcm_texte,lignes}}
+  if(qcm_texte)return {...source,enonce,type_reponse:'qcm_texte',...qcm_texte,formes:{qcm_image,lignes}}
+  return {...source,enonce,type_reponse:'lignes',...lignes,formes:undefined}
 }
 
 export function audioItems(choice:CommunicationChoice, config:PageConfig,seed:number) {
@@ -53,7 +85,8 @@ export function audioItems(choice:CommunicationChoice, config:PageConfig,seed:nu
   const all=listeningPool(ex)
   const pool=audioPool(choice.key,all)
   const selected=picked(pool,config.fleQuestions)
-  const questions=selected.map(i=>all[i])
+  const edits=config.fleQuestions?.key===pool.key ? config.fleQuestions.edits : undefined
+  const questions=selected.map(i=>editAudio(all[i],pool.questions[i],edits?.[i]))
   // Seules les questions consécutives d’une même piste partagent un cadre.
   const items=grammarExerciseItems({...ex,questions},createRng(seed),config.tcfFormModes,true)
   return {title:choice.source.type.label,instruction:ex.consigne ?? 'Écoutez et répondez aux questions.',items,bankQuestionCap:all.length}
@@ -62,7 +95,19 @@ export function readingItems(choice:CommunicationChoice, config:PageConfig, q:Gr
   if(q.unit.kind!=='reading'||choice.skill!=='CE')return
   const {rows,children}=expandedReading(q.unit)
   const selected=picked({key:choice.key,questions:rows},config.fleQuestions)
-  const questions=selected.map(i=>children[i])
+  const edits=config.fleQuestions?.key===choice.key ? config.fleQuestions.edits : undefined
+  const questions=selected.map(i=>{
+    const child=children[i]
+    const edit=edits?.[i]
+    if(!edit)return child
+    const prompt=edit.prompt??child.prompt
+    const answer=edit.answer
+    if(!answer || answer===rows[i].answer)return {...child,prompt}
+    const existing=child.options?.find(c=>c.text.trim().toLowerCase()===answer.trim().toLowerCase())
+    const options=child.options?.map(c=>
+      (existing ? c===existing : c.text===child.answers[0]) ? {...c,text:answer} : c)
+    return {...child,prompt,answers:[answer],options}
+  })
   const reading={...q,unit:{...q.unit,questions}}
   const items=questions.map((child,i):MathItem=>({
     layout:'grammar',prompt:child.prompt,answer:child.answers[0],

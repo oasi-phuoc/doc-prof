@@ -9,8 +9,31 @@ export type Choice = { text: string, correct: boolean, image?: string }
 export type Question = {
   prompt: string, answer: string, choices: Choice[], initial: TcfTypeReponse
   images?: Choice[]
+  track?: number
 }
-export type Picked = { key: string, ids: number[] }
+export type QuestionEdit = Partial<Pick<Question,'prompt'|'answer'>>
+export type QuestionEdits = Record<number, QuestionEdit>
+export type Picked = { key: string, ids: number[], edits?: QuestionEdits }
+
+// Une modification appartient au support et au numéro dans sa banque, même
+// après une permutation ou une désélection temporaire de la question.
+export function editedQuestion(q:Question, edit?:QuestionEdit):Question {
+  if (!edit) return q
+  const prompt=edit.prompt ?? q.prompt
+  if (!edit.answer || edit.answer===q.answer) return {...q,prompt}
+  const answer=edit.answer
+  const matches=(choice:Choice)=>choice.text.trim().toLowerCase()===answer.trim().toLowerCase()
+  const existing=q.choices.find(matches)
+  const choices=q.choices.map(c=>existing
+    ? {...c,text:c===existing?answer:c.text,correct:c===existing}
+    : c.correct ? {text:answer,correct:true} : c)
+  // Ne jamais conserver le dessin d’une ancienne réponse. Si l’enseignant
+  // choisit un autre libellé déjà illustré, déplacer aussi la coche du corrigé.
+  const illustrated=q.images?.find(matches)
+  const images=illustrated ? q.images?.map(c=>({...c,text:c===illustrated?answer:c.text,correct:c===illustrated})) : undefined
+  const initial=!images && q.initial==='qcm_image' ? 'qcm_texte' : q.initial
+  return {...q,prompt,answer,choices,images,initial}
+}
 export type Pool = { key: string, questions: Question[], defaults?: number[] }
 export function picked(pool: Pool, saved?: Picked) {
   const ids = saved?.key === pool.key ? [...new Set(saved.ids)].filter(i => Number.isInteger(i) && pool.questions[i]) : []

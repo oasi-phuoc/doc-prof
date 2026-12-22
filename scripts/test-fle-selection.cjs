@@ -375,13 +375,83 @@ test('CE · cocher dans un ordre différent conserve la forme de chaque question
   assert.doesNotMatch(answers,/<button/)
 })
 
+test('CO · le crayon accompagne la poignée et la fiche Identité garde la réponse dans le corrigé',()=>{
+  const {QuestionPicker}=get('fle/comprehension/QuestionList')
+  const {QuestionEditorPanel}=get('fle/comprehension/forms')
+  const {Dossier}=get('fle/dossier/Dossier')
+  const {activity}=setup('fle-a1-l01','identite')
+  const lesson=activity.lesson
+  const face={unit:'identite',part:'CO',index:0,options:{part:'CO',track:0}}
+  const pool=dossierPool(lesson,face)
+  const panel={current:false,scope:'fiche',target:null,show:()=>{}}
+  const picker=renderToStaticMarkup(createElement(QuestionEditorPanel.Provider,{value:panel},
+    createElement(QuestionPicker,{pool,change:()=>{}})))
+  assert.equal((picker.match(/class="fq-edit"/g)??[]).length,5)
+  assert.match(picker,/Modifier la question 2 et sa réponse.*Déplacer la question 2/)
+  const index=pool.questions.findIndex(q=>q.answer==='Lina')
+  assert.ok(index>=0)
+  face.options.questions={key:pool.key,ids:[index],edits:{[index]:{
+    prompt:'Quel est son prénom ?',answer:'Elle se prénomme Lina.',
+  }}}
+  const render=correction=>renderToStaticMarkup(createElement(FleForms.Provider,{value:{
+    start:0,modes:pool.questions.map(()=>'lignes'),
+  }},createElement(Dossier,{lesson,face:JSON.parse(JSON.stringify(face)),correction})))
+  const student=render(false)
+  assert.ok(student.includes('1. Quel est son prénom ?'))
+  assert.match(student,/audio-fle=co\.001/)
+  assert.doesNotMatch(student,/Elle se prénomme Lina|fq-edit/)
+  assert.ok(render(true).includes('Elle se prénomme Lina.'))
+  assert.equal(dossierPool(lesson,face).questions[index].answer,'Lina')
+})
+
+test('FLE · une édition suit la question, reste sur sa fiche et corrige le bon choix',()=>{
+  const {editedQuestion}=get('fle/comprehension/questions')
+  const pool=scenePool('identite',6,false)
+  const original=pool.questions[0]
+  const before=JSON.stringify(pool)
+  const other=original.images.find(c=>!c.correct)
+  const moved=editedQuestion(original,{answer:other.text})
+  for(const choices of [moved.images,moved.choices]){
+    assert.deepEqual(choices.filter(c=>c.correct).map(c=>c.text),[other.text])
+  }
+  const modes=['qcm_image','lignes']
+  const selection={key:pool.key,ids:[1,0],edits:{
+    0:{prompt:'Quel est son métier ?',answer:'Dentiste'},
+    1:{prompt:'Où habite-t-elle ?',answer:'Yverdon'},
+  }}
+  const render=(correction,key=pool.key)=>renderToStaticMarkup(createElement(FleForms.Provider,{value:{start:0,modes}},
+    createElement(FleQuestions,{pool,selection:{...selection,key},correction})))
+  assert.match(render(true),/1\. Où habite-t-elle \?.*Yverdon.*data-format="qcm_texte".*2\. Quel est son métier \?.*☑.*Dentiste/)
+  assert.doesNotMatch(render(false),/Yverdon|☑|<img /)
+  assert.doesNotMatch(render(true,'autre'),/Dentiste|Yverdon/)
+  assert.equal(JSON.stringify(pool),before)
+})
+
+test('CE · une nouvelle réponse remplace le choix corrigé sans changer le document de référence',()=>{
+  const {readingItems}=get('fle/comprehension/resources')
+  const child={id:'1',prompt:'Où ?',answers:['Sion'],response:'choice',
+    options:['Sion','Genève','Bâle'].map((text,id)=>({text,id:String(id)}))}
+  const q={unit:{kind:'reading',text:'Rendez-vous demain à Sion.',questions:[child]}}
+  const generate=answer=>readingItems({key:'ce',skill:'CE'},
+    {fleQuestions:{key:'ce',ids:[0],edits:{0:{answer,prompt:'Dans quelle ville ?'}}}},q)[1]
+  const fresh=generate('Lausanne')
+  assert.equal(fresh.prompt,'Dans quelle ville ?')
+  assert.equal(fresh.answer,'Lausanne')
+  assert.deepEqual(fresh.grammar.unit.questions[0].options.map(c=>c.text),['Lausanne','Genève','Bâle'])
+  const other=generate('Genève').grammar.unit.questions[0]
+  assert.deepEqual(other.answers,['Genève'])
+  assert.deepEqual(other.options,child.options)
+  assert.deepEqual(child.answers,['Sion'])
+})
+
 test('Dossiers · les lectures et les écoutes gardent leurs propres sélections après génération et sauvegarde',()=>{
   const {menu,block,generate,activity}=setup('fle-a1-l01','identite')
   const [reading]=comprehensionPicks(menu,block,'CE')
   const pool=scenePool('identite',0,false)
-  block.fleDossier={part:'CE',scenario:0,questions:{key:pool.key,ids:[3,1]}}
+  block.fleDossier={part:'CE',scenario:0,questions:{key:pool.key,ids:[3,1],edits:{3:{prompt:'Où ?',answer:'Ici'}}}}
   const pages=JSON.parse(JSON.stringify(generate([reading,{...reading,scenario:1}])))
   const [first,second]=pages.map(p=>generateFle(p,7).items[0].flePage.dossier)
+  assert.deepEqual(first.options.questions.edits,block.fleDossier.questions.edits)
   assert.deepEqual(picked(dossierPool(activity.lesson,first),first.options.questions),[3,1])
   assert.equal(picked(dossierPool(activity.lesson,second),second.options.questions).length,5)
   const listening=dossierPool(activity.lesson,{unit:'identite',part:'CO',options:{track:0}})
@@ -443,6 +513,11 @@ test('FLE · un retour à la première piste conserve l’ordre des questions et
   assert.deepEqual(frames.map(f=>f.questions[0].formModeIndex),[1,2,3])
   const answers=frames.flatMap(f=>f.questions.map(q=>q.choix.find(c=>c.lettre===q.answer).texte))
   assert.deepEqual(answers,['Réponse 0','Réponse 2','Réponse 1'])
+  config.fleQuestions.edits={[ids[1]]:{prompt:'À quelle heure ?',answer:'Midi'}}
+  const updated=audioItems(choice,config,42).items.flatMap(item=>item.tcf?.questions??[])
+  assert.deepEqual(updated.map(q=>q.enonce),['Question 0','À quelle heure ?','Question 1'])
+  assert.equal(updated[1].choix.find(c=>c.lettre===updated[1].answer).texte,'Midi')
+  assert.equal(exercise.questions[2].choix[0].texte,'Réponse 2')
 })
 
 test('A1 et A2 · le dossier proposé commence par les objectifs puis 15 cartes et cible la grammaire du sous-thème',()=>{

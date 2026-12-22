@@ -51,6 +51,8 @@ Dans **Communication**, ouvrez **Compréhension écrite** ou **Compréhension or
 
 - Dans **Questions**, utilisez **−** et **+** ou saisissez le nombre de questions. La valeur de départ est cinq si le support le permet. Une piste de quelques mots peut proposer moins de questions.
 - **Cochez** les questions que vous souhaitez garder. Le numéro indique leur ordre sur la fiche. Utilisez **Mélanger les questions** pour varier cet ordre, ou déplacez une question avec sa poignée, par glisser-déposer ou avec les flèches haut et bas du clavier. Gardez au moins une question.
+- Dans **Exercice**, touchez le **crayon** à gauche des six points de la question. L’onglet **Contenu** s’ouvre avec l’énoncé et la réponse attendue. Modifiez l’un ou les deux, puis choisissez **Enregistrer** pour revenir à la liste. **Annuler** abandonne la saisie. Pour retrouver les valeurs initiales, rouvrez le crayon puis choisissez **Rétablir la question et la réponse d’origine**.
+- La modification reste liée à la question sur cette fiche, même si vous la déplacez ou la décochez puis la recochez. La banque reste intacte. Si vous saisissez un autre choix existant comme réponse, la coche du corrigé se déplace. Si la nouvelle réponse n’a pas d’illustration, le QCM illustré passe en texte.
 - Dans la marge de la fiche élève, choisissez **Texte** pour un QCM écrit, **Image** pour un QCM illustré ou **Phrase** pour une réponse sur une ligne. Les boutons sont disponibles quand les réponses correspondantes sont prêtes. Le mode image nécessite une illustration pour chaque choix.
 - **Vérifiez** le corrigé. Il reprend la sélection et le format de chaque question. Les commandes de la marge ne sont pas imprimées.
 

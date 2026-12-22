@@ -1,21 +1,34 @@
 import { useContext, useState, type PointerEvent } from 'react'
 import { createRng, randomSeed, shuffle } from '@/math/rng'
-import { FleForms } from './forms'
+import { FleForms, QuestionEditorPanel } from './forms'
 import { TcfFormMarginIcons } from '@/components/tcf/TcfFormIcons'
 import type { TcfTypeReponse } from '@/tcf/types'
 import { tcfImageSrc } from '@/tcf/media'
-import { picked, type Picked, type Pool, type Question } from './questions'
+import { QuestionEditor } from './QuestionEditor'
+import { editedQuestion, picked, type Picked, type Pool, type Question } from './questions'
 import './questions.css'
 
 export function QuestionPicker({pool,value,change}:{
   pool:Pool, value?:Picked, change:(value:Picked)=>void
 }) {
   const [drag,setDrag]=useState<{from:number,to:number} | null>(null)
+  const panel=useContext(QuestionEditorPanel)
+  const [editing,setEditing]=useState<{id:number,scope:string,key:string,button:HTMLButtonElement}>()
+  const edits=value?.key===pool.key ? value.edits : undefined
   const ids=picked(pool,value)
+  const active=editing && panel?.current && editing.scope===panel.scope && editing.key===pool.key
+    && ids.includes(editing.id) ? editing : undefined
+  // Un changement manuel d’onglet, de page ou de support ferme le brouillon.
+  if(editing && !active)setEditing(undefined)
+  function closeEditor() {
+    setEditing(undefined)
+    panel?.show('exercise')
+    requestAnimationFrame(()=>editing?.button.focus())
+  }
   const count=pool.questions.length
   if(!count)return null
   function set(next:number[]) {
-    if(next.length) change({key:pool.key,ids:next})
+    if(next.length) change({key:pool.key,ids:next,...(edits && {edits})})
   }
   function resize(n:number) {
     if(!Number.isInteger(n) || n<1 || n>count)return
@@ -44,6 +57,15 @@ export function QuestionPicker({pool,value,change}:{
   }
   const remaining=pool.questions.map((_,i)=>i).filter(i=>!ids.includes(i))
   return <details className="fd-editor fq-picker" open>
+    {active && panel?.target && <QuestionEditor target={panel.target} number={ids.indexOf(active.id)+1}
+      original={pool.questions[active.id]} edit={edits?.[active.id]} close={closeEditor}
+      save={patch=>{
+        const next={...edits}
+        if(patch) next[active.id]=patch
+        else delete next[active.id]
+        change({key:pool.key,ids,...(Object.keys(next).length ? {edits:next} : {})})
+        closeEditor()
+      }}/>}
     <summary>Questions · {ids.length} sur {count}
       <button type="button" className="fq-shuffle" aria-label="Mélanger les questions" title="Mélanger les questions"
         disabled={ids.length<2} onClick={e=>{e.preventDefault();mix()}}>
@@ -68,8 +90,23 @@ export function QuestionPicker({pool,value,change}:{
           <label>
             <input type="checkbox" checked={n>=0} disabled={n===0 && ids.length===1}
               onChange={()=>set(n<0?[...ids,i]:ids.filter(k=>k!==i))}/>
-            <span>{n>=0 && <b>{n+1}. </b>}{pool.questions[i].prompt}</span>
+            <span>
+              {n>=0 && <b>{n+1}. </b>}
+              {pool.questions[i].track && 'Piste '+pool.questions[i].track+' · '}
+              {edits?.[i]?.prompt ?? pool.questions[i].prompt}
+            </span>
           </label>
+          {n>=0 && panel && <button type="button" className="fq-edit" aria-controls="activity-content"
+            title="Modifier la question et la réponse" aria-label={'Modifier la question '+(n+1)+' et sa réponse'}
+            onClick={event=>{
+              setEditing({id:i,scope:panel.scope,key:pool.key,button:event.currentTarget})
+              panel.show('content')
+            }}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"
+              stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M14 5l5 5M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z"/>
+            </svg>
+          </button>}
           {n>=0 && <button type="button" disabled={ids.length<2} className="fq-grip"
             aria-label={'Déplacer la question '+(n+1)} title="Glisser ou utiliser les flèches ↑ et ↓"
             onKeyDown={e=>{
@@ -105,7 +142,9 @@ export function FleQuestion({q,slot,number,correction}:{q:Question,slot:number,n
   if(q.choices.length>1)filled.push('qcm_texte')
   if(q.images?.length)filled.push('qcm_image')
   const saved=controls?.modes?.[index]
-  const active=saved&&filled.includes(saved)?saved:filled.includes(q.initial)?q.initial:'lignes'
+  const active=saved && filled.includes(saved) ? saved
+    : saved==='qcm_image' && filled.includes('qcm_texte') ? 'qcm_texte'
+    : filled.includes(q.initial) ? q.initial : 'lignes'
   const image=active==='qcm_image'
   const choices=image?q.images!:q.choices
   const stacked=choices.some(c=>c.text.length>32) && !image
@@ -127,6 +166,7 @@ export function FleQuestions({pool,selection,correction,order}:{
   pool:Pool,selection?:Picked,correction:boolean,order?:number[]
 }) {
   const ids=order??picked(pool,selection)
+  const edits=selection?.key===pool.key ? selection.edits : undefined
   return <div className="fq-list">{ids.map((i,n)=><FleQuestion key={i} slot={i} number={n+1}
-    correction={correction} q={pool.questions[i]}/>)}</div>
+    correction={correction} q={editedQuestion(pool.questions[i],edits?.[i])}/>)}</div>
 }

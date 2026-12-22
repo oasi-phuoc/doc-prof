@@ -1,3 +1,4 @@
+import { QuestionEditorPanel } from '@/fle/comprehension/forms'
 import { CorrectionSettings } from './CorrectionSettings'
 import { ActivityResetButton } from './ActivityResetButton'
 import { logistiquePqStandaloneDocuments } from '@/logistique-pq/catalog'
@@ -211,6 +212,7 @@ export function SettingsPanel({
   children?: ReactNode
 }) {
   const body = useRef<HTMLDivElement>(null)
+  const [questionEditor, setQuestionEditor] = useState<HTMLDivElement | null>(null)
   const [fieldsTarget, setFieldsTarget] = useState<HTMLDivElement | null>(null)
   const [instructionTarget, setInstructionTarget] = useState<HTMLDivElement | null>(null)
   const [target, setTarget] = useState<HTMLDivElement | null>(null)
@@ -327,7 +329,12 @@ export function SettingsPanel({
           <LayoutFieldsProvider target={fieldsTarget}>
             <div {...panelProps('exercise')} className="activity-pane">
               <div className="activity-settings">
-                <ActivitySettings {...settings} actions={activityActions} />
+                <QuestionEditorPanel.Provider value={{
+                  target:questionEditor, current:section==='content', scope:questionScope,
+                  show: next => { if (menu) onOptionsMenu(null); onSection(next) },
+                }}>
+                  <ActivitySettings {...settings} actions={activityActions} />
+                </QuestionEditorPanel.Provider>
               </div>
               {valueKind && <MathValuesSettings
                 key={activeBlock.exerciseType === ILLUSTRATED_DIVISION ? `${questionScope}:${activeBlock.numeracyVariant ?? ''}` : questionScope}
@@ -339,6 +346,7 @@ export function SettingsPanel({
             <div {...panelProps('content')} className="activity-pane">
               <section className="activity-sheet-content" aria-label="Contenu de la fiche">
                 {logistics?.kind === 'atelier' ? <WorkshopEditor type={logistics} block={activeBlock} update={updatePage} /> : <>
+                <div ref={setQuestionEditor} className="fq-editor-target" />
                 <ActivityContentSettings settings={settings} />
                 <ActivityQuestionsContext.Provider value={{ target, instructionTarget, selected, toggle: toggleQuestion, open: openQuestion, keepQuestions, block: mathAudioBlock }}>
                   <ContentTools {...settings} presentation={presentation} />
