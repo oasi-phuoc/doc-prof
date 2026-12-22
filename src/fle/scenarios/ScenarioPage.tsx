@@ -99,6 +99,7 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
         {unit === 'accessoires' && 'Quel accessoire cherchez-vous ? Repérez les détails et les lieux. '}
         {unit === 'matieres' && 'Cherchez le nom de la matière. Quel vêtement est concerné ? '}
         {unit === 'tenue' && 'Qui porte quoi ? Cherchez les vêtements et les accessoires utiles. '}
+        {unit === 'a1-l11' && 'Que veut manger la personne ? Vérifiez les ingrédients du plat. '}
         <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
       <FleQuestions pool={scenePool(unit,index,!!advanced)} selection={options.questions} correction={correction}/>
     </> : <Production scene={scene!} advanced={!!advanced} correction={correction}/>}

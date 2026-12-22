@@ -11,7 +11,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 
 | Niveau | Leçons | Sous-thèmes | Banques dédiées | À reprendre | Situations dédiées | Textes des deux versions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A1 | 24 | 81 | 42 | 39 | 1050 | 2100 |
+| A1 | 24 | 81 | 43 | 38 | 1075 | 2150 |
 | A2 | 24 | 55 | 15 | 40 | 375 | 750 |
 
 ## A1
@@ -30,7 +30,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.10 · Je me couche tôt. | Les moments de la journée (texte seul)<br>Les habitudes du matin et du soir (texte seul)<br>La toilette et les vêtements (texte seul)<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
 | A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul)<br>Dans l’entreprise (texte seul) | — |
 | A1.12 · Ça me plaît ! | Essayer un vêtement (texte seul)<br>Choisir un cadeau (texte seul)<br>Choisir une couleur (texte seul)<br>Les accessoires (texte seul)<br>Les matières (texte seul)<br>Les vêtements et les accessoires (texte seul) | — |
-| A1.13 · Je suis végétarien ! | — | Commander un plat sans viande<br>Choisir une boisson<br>Les fruits et les légumes |
+| A1.13 · Je suis végétarien ! | Commander un plat sans viande (texte seul) | Choisir une boisson<br>Les fruits et les légumes |
 | A1.14 · Une tarte pour combien ? | — | Le pain et les sandwichs<br>Les viennoiseries<br>Les pâtisseries<br>Les recettes et les quantités |
 | A1.15 · Mon corps | — | Les parties du corps<br>Les parties du visage |
 | A1.16 · Chez le médecin | — | Dire où on a mal<br>Déplacer un rendez-vous médical<br>Les symptômes<br>Les professionnels de santé<br>Les centres de soins |
@@ -855,6 +855,36 @@ Une image individuelle par situation, commune aux deux niveaux. Les descriptions
 | 23. Après la course de l’Escalade | À l’arrivée d’une course en ville, Malo en pull sec et veste reçoit un bonnet de sa mère près de la barrière du public. |
 | 24. Le tournage à la gare | Nora en manteau long et lunettes rondes, sac à gauche, regarde une photo avec un membre de l’équipe de tournage sur le quai. |
 | 25. Le pique-nique des voisins | Dina présente un homme âgé en chemise à carreaux et bretelles qui tient une boule près d’une table de pique-nique avec son chapeau. |
+
+### A1.13 · Commander un plat sans viande
+
+| Situation | Description de l’image à créer |
+| --- | --- |
+| 1. Des lardons dans les rösti | À une table de la gare de Sion, Mina regarde une assiette de rösti dorés surmontés d’un œuf au plat. Un train est visible à travers la vitre. |
+| 2. Sur le bon de réservation | Près d’une piscine couverte à Bulle, une longue table attend les nageurs. Deux assiettes de quiche aux poireaux côtoient les assiettes de poulet. |
+| 3. Le bouillon du chalet | Devant le comptoir en bois d’un chalet de montagne, le gardien soulève le couvercle de la marmite. Nour reçoit une planche de pain et de fromage. |
+| 4. Une erreur dans la boîte | Au bureau, Diego compare le contenu d’une boîte à sandwich avec son bon de commande et appelle la boulangerie. Une tranche de jambon dépasse du pain. |
+| 5. Un pique-nique au bord du Doubs | Dans une cuisine de Saint-Ursanne, Lou met de la salade de riz dans une boîte ronde à côté d’un saladier et d’une boîte de thon encore fermée. |
+| 6. La case du lundi | À la table familiale, le père de Léa coche une case sur un formulaire de cantine pendant que Léa montre la photo de pâtes à la tomate. |
+| 7. Deux caquelons pour la fondue | Sur une table fribourgeoise, deux petits caquelons de fondue sont posés sur leurs réchauds. Un seul contient des lardons. Un panier de pommes de terre est au centre. |
+| 8. Un secret dans la sauce | Sur une terrasse au bord du Léman, Tao presse un demi-citron au-dessus de sa salade. Une petite bouteille d’huile est posée à côté. |
+| 9. Le plat de secours de nuit | Dans la salle de pause d’un hôpital la nuit, Mireille en tenue de travail sort une barquette de curry de légumes du réfrigérateur près du micro-ondes. |
+| 10. Le pain du four communal | Devant le four communal en pierre de Grimentz, la boulangère montre à Simon une tranche de pain où l’on voit des morceaux de noix. |
+| 11. Le panier du train de nuit | Awa montre l’écran de son téléphone à une employée du train de nuit qui lui présente un panier vert avec une pomme et une salade de pâtes. |
+| 12. Du jambon sous le fromage | Noé observe une part de pizza aux champignons dans une vitrine. Une vendeuse soulève le bord du fromage pour lui montrer une tranche de jambon. |
+| 13. Trois assiettes pour la table six | Jade vérifie trois plats alignés au comptoir de la cuisine. Un risotto aux asperges porte une petite feuille verte, les deux autres assiettes contiennent du poisson. |
+| 14. La pause des ouvriers à Martigny | Près du portail du chantier, Ken remet une barquette de lasagnes aux légumes à Nina. Les deux portent leur casque et un gilet de sécurité. |
+| 15. La carte de la crêperie | Sofia présente une carte de fidélité à une crêpière qui dépose des épinards et du fromage sur une crêpe ouverte. |
+| 16. Le cours de cuisine de l’association | Dans une cuisine collective de Renens, Paul garnit des carrés de pâte avec de la courge écrasée. Une boîte vide est ouverte à côté de la planche. |
+| 17. Le buffet au poids | Dans un buffet en libre-service, Mia pose son assiette de riz et de haricots sur la balance de la caisse, un ticket sort de l’imprimante. |
+| 18. Le dîner de la sortie en bateau | Luc montre le menu à un serveur sur le pont couvert d’un bateau. Au premier plan, une part de tarte aux légumes côtoie une assiette de poisson. |
+| 19. La pizza de la mi-temps | Au comptoir d’une pizzeria de Lugano, une grande pizza coupée en quatre a du salami sur une moitié. Le pizzaiolo prépare deux boîtes séparées. |
+| 20. La carte du taboulé | Au buffet dans une cour d’immeuble, Adam installe une petite carte pliée devant un grand saladier de taboulé et un bol de persil frais. |
+| 21. La première soirée en famille d’accueil | Dans la cuisine d’une famille d’accueil à Morges, Aya lave les feuilles de salade pendant que son hôte mélange une sauce tomate près d’une casserole de pâtes. |
+| 22. Les brochettes du camping | Sous un auvent de camping, Hugo dispose deux brochettes de courgettes et de poivrons sur un plateau blanc, avec une pince en bois à côté. |
+| 23. Le repas de la course d’école | Dans une classe, la déléguée compare deux colonnes de jetons devant des photos d’omelette et de poisson. Des élèves terminent leur vote. |
+| 24. Le traiteur se trompe de date | Lina compare son calendrier au bon du traiteur et l’appelle. Une grande photo de couscous aux légumes figure sur le dépliant de commande. |
+| 25. La dernière part de quiche à Bienne | Sur une petite table de restaurant en gare de Bienne, Marc reçoit la dernière part de quiche aux légumes et Julie une assiette de poulet. Deux poires sont posées près de la corbeille de pain. |
 
 ## Actualiser le suivi
 
