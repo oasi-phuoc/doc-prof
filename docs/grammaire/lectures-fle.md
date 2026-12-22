@@ -21,7 +21,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.1 · Faire connaissance | L’identité<br>Les nationalités<br>Les métiers | — |
 | A1.2 · Parler de sa famille | La famille<br>La situation familiale<br>La famille élargie | — |
 | A1.3 · Décrire une personne | Le portrait physique | — |
-| A1.4 · Le temps | Les jours, les mois et les années<br>Les quatre saisons (texte seul)<br>Lire l’heure sur un cadran (texte seul) | — |
+| A1.4 · Le temps | Les jours, les mois et les années<br>Les quatre saisons<br>Lire l’heure sur un cadran (texte seul) | — |
 | A1.5 · Les invitations | Les invitations<br>Le buffet | — |
 | A1.6 · J’habite dans un appartement. | L’adresse<br>Les types de logement<br>Les pièces et l’extérieur | — |
 | A1.7 · Ça ne marche pas ! | Les appareils de la maison<br>Les réparateurs<br>Les pannes et les problèmes domestiques | — |
@@ -75,36 +75,6 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 ## Illustrations en attente
 
 Une image individuelle par situation, commune aux deux niveaux. Les descriptions sont réservées aux paramètres de la fiche. Pour les choix illustrés, associer chaque proposition à la question et à sa scène avant de mélanger les réponses. Les fiches en texte seul proposent le QCM texte et la réponse en phrase.
-
-### A1.4 · Les quatre saisons
-
-| Situation | Description de l’image à créer |
-| --- | --- |
-| 1. Un message pour Camille | Aux abords de Porrentruy, trois adultes préparent des VTT près d’un pré en fleurs. Une cycliste glisse un sandwich dans sa sacoche. |
-| 2. Une place dans le train | Deux amies sur un quai de la gare de Sion avec des sacs de voyage et des bottes chaudes. Des sommets enneigés se détachent à l’arrière-plan. |
-| 3. Une idée pour Ovronnaz | Devant un chalet d’Ovronnaz, une amie montre deux chemins sur un plan à un père et à sa petite fille. Chaussures de marche et sac à dos au premier plan. |
-| 4. Des caisses à remplir | Dans les vignes en terrasses de Fully aux couleurs d’automne, une femme coupe une grappe avec un sécateur, sa tante la pose dans une caisse. |
-| 5. Le casier de la piscine | À l’entrée d’une piscine découverte, une nageuse retire une serviette d’un casier. Derrière la clôture, les bassins sont protégés par une bâche. |
-| 6. Des vêtements à donner | Une mère trie des habits avec son fils dans une chambre. Sur le lit, un manteau plié, un pull léger et un pantalon usé au genou. |
-| 7. Le chemin des grenouilles | Au crépuscule, des bénévoles en gilet jaune transportent des grenouilles dans des seaux au bord d’une route, face à un étang entouré de roseaux. |
-| 8. Un coin au frais | Deux voisins âgés lisent les journaux dans une salle ombragée de Genève. Une carafe d’eau et des verres sont posés sur une table près de stores baissés. |
-| 9. Le bateau de l’école | Des élèves en gilets de sauvetage au port de Neuchâtel. Une monitrice montre un nœud avec une corde, les drapeaux flottent au vent près des voiliers. |
-| 10. Le retour des vaches | Au village de Charmey, un fils et sa mère filment un troupeau de vaches ornées de fleurs et de grandes cloches qui descend entre les chalets. |
-| 11. Les deux paires de patins | Deux cousines devant un placard à chaussures. Une paire blanche avec des lames et une paire rouge à roulettes occupent deux étagères. Neige visible à la fenêtre. |
-| 12. Les cerisiers du village | Deux adultes devant un cerisier en fleurs près de Bâle. La sœur tient un appareil photo et un panier vide est posé devant la maison. |
-| 13. Le premier entraînement | Une joueuse de football accueille une voisine et son enfant à l’entrée du stade de Martigny. L’enfant porte un petit drapeau aux couleurs de l’équipe. |
-| 14. Un stand au bord du lac | Un jeune homme téléphone devant un kiosque à glaces au bord du lac de Morat. Une vendeuse prépare un cornet sous un grand parasol. |
-| 15. La piste de luge | Un père et sa fille posent une luge contre un chalet de Zinal. Quelques plaques de neige couvrent la pente et le chemin du village reste dégagé. |
-| 16. Le balcon de Rosa | Un citronnier en pot près d’une fenêtre donnant sur un balcon à Montreux. Un voisin vérifie la terre du bout du doigt, un petit arrosoir à côté de lui. |
-| 17. Une raquette dans le train | Dans un train valaisan, une femme avec une raquette de tennis lit un message sur son téléphone. Des vignes rousses sont visibles par la fenêtre. |
-| 18. Des lumières au village | À la tombée de la nuit, des familles marchent vers une place de village valaisan. Les enfants portent des lanternes en papier coloré éclairées par des lampes à piles. |
-| 19. Du vent sur le Rhône | Dans un pré près du Rhône, un frère et une sœur font voler un cerf-volant coloré. Deux raquettes de badminton et un volant reposent sur l’herbe. |
-| 20. Des pneus pour le col | Dans un garage de Viège, une mécanicienne fixe une roue sur une voiture. Quatre pneus sont rangés sur un support, des montagnes apparaissent par la porte ouverte. |
-| 21. La soupe des voisins | Dans une cuisine collective de Moutier, plusieurs adultes coupent une grosse courge orange autour d’une marmite. Un petit bol reçoit les graines. |
-| 22. Un cours sur la pelouse | Sous le pavillon ouvert d’un parc lausannois, une professeure déroule son tapis de yoga. Il pleut sur la pelouse, une fontaine se trouve près du chemin. |
-| 23. Les premières hirondelles | Dans une cour d’école à Estavayer, un élève dessine une hirondelle à la queue fourchue, posée sous l’avant-toit. Sa classe observe en silence. |
-| 24. Le bureau du camping | Au bureau d’un camping de montagne, un couple examine une carte de promenade près d’un présentoir de raquettes à neige et de bâtons. Caravane enneigée dehors. |
-| 25. Quatre photos pour une vitrine | Une photographe et un apprenti composent une vitrine à Sion avec des tirages du même arbre en fleurs, en feuilles vertes, en feuilles jaunes et sans feuilles. |
 
 ### A1.4 · Lire l’heure sur un cadran
 

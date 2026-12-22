@@ -51,11 +51,11 @@ export const illustratedReadings = { identite, nationalites, metiers, 'a1-l02': 
   voisinage: voisinage.map(item => item.lecture),
   portrait: portrait.map(item => item.lecture),
   dateInvitation: dateInvitation.map(item => item.lecture),
+  saisons: saisons.map(item => item.lecture),
 }
-const pending = { saisons, heureInvitation, 'a1-l07': horaires, campus, materiel, devoirs, inscription, tempsJournee, rituels, 'a1-l08': toilette, troisRepas, quotidien, outilsBureau, 'a1-l09': collegues, entreprise, 'a1-l10': essayage, cadeaux, couleurs, accessoires, matieres, tenue, 'a1-l11': vegetarien, boissons }
+const pending = { heureInvitation, 'a1-l07': horaires, campus, materiel, devoirs, inscription, tempsJournee, rituels, 'a1-l08': toilette, troisRepas, quotidien, outilsBureau, 'a1-l09': collegues, entreprise, 'a1-l10': essayage, cadeaux, couleurs, accessoires, matieres, tenue, 'a1-l11': vegetarien, boissons }
 export const a1Readings = {
   ...illustratedReadings,
-  saisons: saisons.map(item => item.lecture),
   heureInvitation: heureInvitation.map(item => item.lecture),
   'a1-l07': horaires.map(item => item.lecture),
   campus: campus.map(item => item.lecture),
