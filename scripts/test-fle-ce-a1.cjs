@@ -166,14 +166,14 @@ test('CE A1 · une illustration WebP individuelle par situation, commune aux deu
   const hashes=new Set()
   const originals=new Set()
   const {scenesA1}=require('../docs/grammaire/illustrations-fle.json')
-  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','etatCivil','parente','portrait','saisons','dateInvitation','voisinage','animaux','vieClasse']) {
+  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','etatCivil','parente','portrait','heureInvitation','saisons','dateInvitation','voisinage','animaux','vieClasse']) {
     for(const [scenario,[title,easy,advancedText]] of a1Readings[unit].entries()) {
       const [src,alt]=readingScene(title)
       assert.match(src,/^\/lib\/images\/.+\.webp$/)
       assert.ok(alt.length>15,title)
       const file=require('node:fs').readFileSync(root+'/public'+src)
       assert.equal(file.toString('ascii',8,12),'WEBP',title)
-      if(['etatCivil','parente','portrait','saisons','dateInvitation','voisinage','animaux','vieClasse'].includes(unit)) {
+      if(['etatCivil','parente','portrait','heureInvitation','saisons','dateInvitation','voisinage','animaux','vieClasse'].includes(unit)) {
         const id=require('node:path').basename(src,'.webp')
         assert.ok(file.includes(Buffer.from('ALPH')),title)
         assert.match(scenesA1[id],/^[a-f0-9]{64}$/,title)
@@ -272,4 +272,18 @@ test('CE A1.3 · 16 coiffures pour 10 questions, selon le sens de chaque choix',
   for(const [title,,,easy,,advanced] of writingBank('portrait')){
     for(const task of [easy,advanced]) assert.ok(task.split('?').length>=3,title)
   }
+})
+
+test('CE A1.4 · cadrans précis et affichages numériques',()=>{
+  const {ScenarioPage}=get('fle/scenarios/ScenarioPage')
+  const {createElement:h}=require('react')
+  const {renderToStaticMarkup:html}=require('react-dom/server')
+  const page=scenario=>html(h(ScenarioPage,{level:'A1',face:{part:'CE',unit:'heureInvitation',options:{scenario}}}))
+  for(const [scenario,hours,minutes] of [[2,292.5,270],[3,217.5,90],[8,0,0],[10,0,0]]) {
+    const svg=page(scenario).split('class="fd-reading-clock"')[1].split('</svg>')[0]
+    assert.ok(svg.includes('stroke-width="7" transform="rotate('+hours+' 60 60)"'))
+    assert.ok(svg.includes('stroke-width="3" transform="rotate('+minutes+' 60 60)"'))
+  }
+  for(const [scenario,time] of [[15,'12:30'],[16,'20:30'],[19,'05:10'],[23,'17:55']])
+    assert.ok(page(scenario).includes('>'+time+'</time>'))
 })

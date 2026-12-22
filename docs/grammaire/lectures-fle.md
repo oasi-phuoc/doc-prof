@@ -21,7 +21,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.1 · Faire connaissance | L’identité<br>Les nationalités<br>Les métiers | — |
 | A1.2 · Parler de sa famille | La famille<br>La situation familiale<br>La famille élargie | — |
 | A1.3 · Décrire une personne | Le portrait physique | — |
-| A1.4 · Le temps | Les jours, les mois et les années<br>Les quatre saisons<br>Lire l’heure sur un cadran (texte seul) | — |
+| A1.4 · Le temps | Les jours, les mois et les années<br>Les quatre saisons<br>Lire l’heure sur un cadran | — |
 | A1.5 · Les invitations | Les invitations<br>Le buffet | — |
 | A1.6 · J’habite dans un appartement. | L’adresse<br>Les types de logement<br>Les pièces et l’extérieur | — |
 | A1.7 · Ça ne marche pas ! | Les appareils de la maison<br>Les réparateurs<br>Les pannes et les problèmes domestiques | — |
@@ -75,36 +75,6 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 ## Illustrations en attente
 
 Une image individuelle par situation, commune aux deux niveaux. Les descriptions sont réservées aux paramètres de la fiche. Pour les choix illustrés, associer chaque proposition à la question et à sa scène avant de mélanger les réponses. Les fiches en texte seul proposent le QCM texte et la réponse en phrase.
-
-### A1.4 · Lire l’heure sur un cadran
-
-| Situation | Description de l’image à créer |
-| --- | --- |
-| 1. Le message d’Alexia | Quatre amis préparent un pique-nique devant une maison de Sion. Un sac de boissons, une boîte de salade et des sandwichs sont visibles. Horloge à 11 h, grande aiguille sur le 12 et petite sur le 11. |
-| 2. L’agenda du bureau | Un employé lausannois consulte son agenda près d’une pendule à 10 h 30, grande aiguille sur le 6 et petite à mi-chemin entre 10 et 11. Un paquet cadeau attend sur un meuble. |
-| 3. Avant le lever du rideau | Deux amis retirent des billets de concert à un guichet de théâtre. Une horloge à 9 h 45 montre la grande aiguille sur le 9 et la petite juste avant le 10. |
-| 4. Le cadran de la cuisine | Mère et fils au petit-déjeuner dans une cuisine. Gros cadran lisible à 7 h 15, grande aiguille horizontale orientée vers la droite sur le 3, petite un quart du chemin entre le 7 et le 8. |
-| 5. Deux départs sur le quai | Deux sœurs devant un panneau ferroviaire sur un quai de Martigny. Une horloge de gare marque 14 h 10, grande aiguille sur le 2 et petite légèrement après le 2. |
-| 6. La sonnette de Karim | Une livreuse avec un carton attend à l’entrée d’un immeuble de Fribourg. Sur sa montre à 9 h 25, grande aiguille sur le 5 et petite légèrement avant le milieu entre 9 et 10. |
-| 7. Le pain du matin | Une boulangère sort des pains dorés du four avec des gants. Horloge murale à 5 h 45, grande aiguille sur le 9 et petite juste avant le 6. |
-| 8. Un appel à la grand-mère | Une jeune femme à Genève regarde sa grand-mère en appel vidéo. À côté du téléphone, une horloge indique 19 h, petite aiguille sur le 7 et grande sur le 12. |
-| 9. Une montre arrêtée | Un horloger de Neuchâtel examine une montre arrêtée à midi avec ses deux aiguilles superposées sur le 12. Une petite pile et une loupe reposent sur l’établi. |
-| 10. La répétition du chœur | Des adultes avec des partitions font une pause dans une salle de chant. Une choriste boit de l’eau sous une pendule à 19 h, grande aiguille sur le 12 et petite sur le 7. |
-| 11. Une nuit à l’hôtel | Une réceptionniste derrière le comptoir d’un hôtel de Zermatt accueille deux voyageurs de nuit. Horloge à minuit avec les deux aiguilles superposées sur le 12, clés sur un panneau. |
-| 12. Le petit bassin | Un enfant avec un bonnet de bain rejoint son groupe dans un petit bassin. Un père regarde depuis la cafétéria vitrée. Pendule à 16 h 15, grande aiguille sur le 3 et petite juste après le 4. |
-| 13. L’atelier de couture | Une couturière place une manche sur une robe dans un atelier de Vevey. Cadran rond à 8 h 30 avec la grande aiguille sur le 6 et la petite à mi-chemin entre 8 et 9. |
-| 14. Une place pour les courses | Un client règle un disque de stationnement sur 13 h 30 derrière le pare-brise d’une voiture garée près d’un magasin, chariots alignés au fond. |
-| 15. Un gâteau au four | Dans une cuisine, une femme regarde un gâteau à travers la vitre du four. Pendule à 15 h 20, grande aiguille sur le 4 et petite au tiers du trajet entre 3 et 4. |
-| 16. La croix verte | Devant une pharmacie de Conthey à la croix verte, une cliente consulte les horaires sur la porte fermée. Sa montre numérique indique 12 h 30. |
-| 17. L’écran du salon | Dans un salon, un père et son fils se préparent à regarder un match de hockey enregistré. Sur le meuble, un réveil numérique marque 20 h 30. Le téléphone est retourné. |
-| 18. Une cloche dans la ville | Un marché en plein jour à Bellinzone avec un clocher à midi, les deux aiguilles sur le 12. Une cliente choisit des poires devant une caisse de fruits. |
-| 19. L’horloge en carton | Dans un cours de français pour adultes, un élève tient un cadran en carton à 16 h 45, grande aiguille sur le 9, petite juste avant le 5. Ciseaux posés sur la table. |
-| 20. Le réveil de voyage | Une ouvrière prépare ses habits de travail sur une chaise et règle un petit réveil de voyage. L’affichage numérique final indique 05 h 10 près du lit. |
-| 21. Les clés de la salle | Dans une salle de quartier, deux amis empilent des chaises et un homme ferme les fenêtres. L’horloge indique 21 h 20, la grande aiguille sur le 4 et la petite entre le 9 et le 10. |
-| 22. Une visite à deux | Au seuil d’une chambre d’hôpital, une sœur avec un sac de cours salue son frère qui entre. Le père est assis dans un fauteuil. Cadran à 15 h 15, grande aiguille sur le 3 et petite légèrement après le 3. |
-| 23. Un bateau pour le musée | Au débarcadère de Lucerne, une passagère monte à bord. L’horloge de quai indique 9 h 50, la grande aiguille sur le 10 et la petite juste avant le 10. |
-| 24. Le terrain à partager | Sur un terrain de basket de quartier, un groupe joue tandis que des adultes attendent derrière la grille. Un panneau numérique de sport affiche 17 h 55. |
-| 25. La dernière levée | Une femme poste une enveloppe dans une boîte jaune suisse à Martigny. Sa montre marque 16 h 30, grande aiguille sur le 6 et petite à mi-chemin entre le 4 et le 5. |
 
 ### A1.9 · Les cours et les horaires
 

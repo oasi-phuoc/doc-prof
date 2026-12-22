@@ -8,6 +8,9 @@
 .fle-dossier .fd-media img { width:54mm; height:46mm; }
 .fle-scenario .fd-note:has(.fd-writing-clock, .fd-reading-scene) { display:flex; align-items:center; gap:5mm; }
 .fle-scenario img.fd-reading-scene { flex:none; width:35mm; height:29mm; object-fit:contain; }
+.fle-scenario .fd-note:has(.fd-reading-clock) { gap:3mm; }
+.fle-scenario .fd-reading-clock { flex:none; width:26mm; height:26mm; }
+.fle-scenario time.fd-reading-clock { height:auto; background:#182838; color:white; font:bold 16pt monospace; padding:1mm 0; text-align:center; print-color-adjust:exact; }
 .fle-scenario img.fd-writing-clock { flex:none; width:33mm; height:33mm; }
 .fle-scenario[data-step="PE"] .fd-key { white-space:pre-line; }
 .fle-dossier .fd-key { font-weight:700; color:#116052; }
