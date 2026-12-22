@@ -1,50 +1,2510 @@
 {
   "a1-l12": [
-    {"type": "Message", "titre": "Le casse-croûte du chantier", "texte": "Salut, c’est Toni. On est cinq sur le chantier de Morges aujourd’hui. Pour midi, prends trois sandwichs au fromage et deux au thon. Pour moi, du pain complet, s’il te plaît. Le boulanger coupe les sandwichs en deux si tu demandes. Garde le ticket pour la caisse. Je t’attends près de la grue.", "questions": [["Qui appelle ?", "Toni"], ["Combien sont-ils sur le chantier ?", "Cinq"], ["Dans quelle ville travaillent-ils ?", "Morges"], ["Pour quand est la commande ?", "Midi"], ["Combien de sandwichs au fromage faut-il ?", "Trois"], ["Quelle est l’autre garniture ?", "Thon"], ["Quel pain veut Toni ?", "Pain complet"], ["Que faut-il garder ?", "Le ticket"], ["Où attend Toni ?", "Près de la grue"]]},
-    {"type": "Annonce", "titre": "Faire un sandwich chaud", "texte": "À la maison de quartier de Neuchâtel, on apprend à faire un sandwich chaud. Mathilde vous montre comment faire mercredi à neuf heures. Rendez-vous dans la salle deux, en face du secrétariat. Pour participer, apportez du fromage à fondre. La séance coûte douze francs. Attention, il reste seulement neuf places. Inscrivez-vous auprès de Jean.", "questions": [["Dans quelle ville a lieu cette activité ?", "Neuchâtel"], ["Que va-t-on apprendre ?", "faire un sandwich chaud"], ["Qui va faire la démonstration ?", "Mathilde"], ["Quel jour ?", "mercredi"], ["À quelle heure ?", "neuf heures"], ["Dans quelle salle ?", "deux"], ["Où se trouve la salle ?", "en face du secrétariat"], ["Que faut-il apporter ?", "du fromage à fondre"], ["Quel est le prix ?", "douze francs"], ["Combien de places reste-t-il ?", "neuf"], ["Qui prend les inscriptions ?", "Jean"]]},
-    {"type": "Dialogue", "titre": "Deux possibilités · le pain et les sandwichs", "texte": "— Bonjour Émilie, bienvenue sur Radio Cité.\n— Bonjour, merci pour l’invitation.\n— Ça fait longtemps que vous habitez ici ?\n— Depuis le mois de janvier. Avant, je vivais à Neuchâtel.\n— Je voudrais connaître vos goûts. Vous aimez prendre un sandwich au thon ?\n— Ça dépend. En général, je préfère commander un pain au fromage.\n— Et vous faites ça avec qui ?\n— Avec Victor. On se retrouve le dimanche vers dix heures et quart.", "questions": [["Qui est à l’antenne avec la personne qui présente l’émission ?", "Émilie"], ["Quelle radio entend-on ?", "Radio Cité"], ["Depuis quel mois cette personne habite-t-elle ici ?", "janvier"], ["Où habitait-elle avant ?", "Neuchâtel"], ["Quelle activité propose la personne au micro ?", "prendre un sandwich au thon"], ["Que préfère faire la personne invitée ?", "commander un pain au fromage"], ["Avec qui ?", "Victor"], ["Quel jour se retrouvent-ils ?", "dimanche"], ["Vers quelle heure ?", "dix heures et quart"]]},
-    {"type": "Dialogue", "titre": "La demande de Yara Petit", "texte": "— Bonjour, je viens de recevoir un courriel. Il y a une erreur.\n— Vous pouvez me rappeler votre nom ?\n— Yara Petit. J’ai fait ma demande mercredi.\n— Je vois votre demande. Il est écrit ici du pain blanc.\n— Non, moi, je voudrais du pain complet.\n— D’accord, je fais le changement. Il vous faut une copie ?\n— Oui, merci. Vous pouvez me l’imprimer ?\n— L’imprimante est en panne. Je vous envoie la copie par courriel avant midi.\n— Merci. Votre prénom, s’il vous plaît ?\n— Oui, c’est Eva.", "questions": [["Qu’est-ce que la personne a reçu ?", "un courriel"], ["Quel est son nom complet ?", "Yara Petit"], ["Quel jour a-t-elle fait sa demande ?", "mercredi"], ["Qu’a-t-on noté par erreur ?", "du pain blanc"], ["Que souhaite cette personne ?", "du pain complet"], ["Pourquoi ne peut-on pas imprimer la copie ?", "L’imprimante est en panne"], ["Comment la copie va-t-elle arriver ?", "Par courriel"], ["Avant quelle heure ?", "midi"], ["Qui corrige le dossier ?", "Eva"]]},
-    {"type": "Message", "titre": "Le pain aux noix est épuisé", "texte": "Allô Pierre, ici Ella. Le pain aux noix est épuisé. Tu peux prévenir les personnes inscrites ? Je propose une solution. On peut proposer du pain aux graines. Pour le moment, Thomas est avec moi. On attend ta réponse avant huit heures. Tu peux nous laisser un SMS. Merci, à tout à l’heure !", "questions": [["À qui s’adresse le message ?", "Pierre"], ["Qui appelle ?", "Ella"], ["Quelle est la nouvelle ?", "Le pain aux noix est épuisé"], ["Qui faut-il prévenir ?", "les personnes inscrites"], ["Que propose la personne qui appelle ?", "proposer du pain aux graines"], ["Qui est avec elle ?", "Thomas"], ["Avant quelle heure faut-il répondre ?", "huit heures"], ["Que peut-on laisser comme réponse ?", "un SMS"]]},
-    {"type": "Dialogue", "titre": "Commander un sandwich avec Lise", "texte": "— Allô, Lise ? C’est Julia. Tu as deux minutes pour moi ?\n— D’abord, tu es où ?\n— Je suis à la boulangerie. Je voudrais commander un sandwich.\n— Et ça ne va pas ?\n— Il ne reste plus de baguettes.\n— Tu as déjà parlé à quelqu’un ?\n— Oui, on me conseille une chose. Je peux demander un petit pain rond.\n— Je ne suis pas loin. Je passe te voir ?\n— Ce serait gentil ! Tu peux venir vite ?\n— Dans une demi-heure. Je viens en tram.", "questions": [["Qui reçoit l’appel ?", "Lise"], ["Qui téléphone ?", "Julia"], ["Où se trouve la personne qui appelle ?", "à la boulangerie"], ["Que voudrait-elle faire ?", "commander un sandwich"], ["Quel est le problème ?", "Il ne reste plus de baguettes"], ["Quelle solution propose-t-on sur place ?", "demander un petit pain rond"], ["Dans combien de temps arrive l’autre personne ?", "une demi-heure"], ["Comment vient-elle ?", "en tram"]]},
-    {"type": "Message", "titre": "Un coup de main pour préparer des tartines", "texte": "Coucou Eva, c’est Pablo. J’ai promis de venir lundi pour préparer des tartines. Tu peux me trouver un couteau à pain ? J’ai regardé dans le coffre de la voiture, sans succès. Je sonne chez toi à dix heures. Si tu dois sortir, laisse tout chez Alice, au premier étage. Préviens-moi par un message vocal. Merci beaucoup !", "questions": [["Qui demande de l’aide ?", "Pablo"], ["À qui s’adresse le message ?", "Eva"], ["Quel jour faut-il venir ?", "lundi"], ["Que faut-il faire ?", "préparer des tartines"], ["Que demande la personne ?", "un couteau à pain"], ["Où a-t-elle déjà cherché ?", "dans le coffre de la voiture"], ["À quelle heure passe-t-elle ?", "dix heures"], ["Chez qui peut-on laisser les affaires ?", "Alice"], ["À quel étage ?", "Au premier étage"], ["Comment faut-il la prévenir ?", "par un message vocal"]]},
-    {"type": "Dialogue", "titre": "Le stand de sandwichs à Delémont", "texte": "— Excusez-moi, je suis bien à la gare ?\n— Oui. C’est votre première visite à Delémont ?\n— Oui, je cherche le stand de sandwichs. C’est loin à pied ?\n— Non, encore deux minutes. Vous voyez une statue ?\n— Oui. Je vais de quel côté après ?\n— Allez à gauche. Tenez, ma collègue peut vous accompagner.\n— Et son prénom, c’est quoi ?\n— Léa. Elle porte une casquette noire. Elle va au même endroit.", "questions": [["Où commence la conversation ?", "à la gare"], ["De quelle ville parle-t-on ?", "Delémont"], ["Que cherche la personne ?", "le stand de sandwichs"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "une statue"], ["Dans quelle direction faut-il aller ?", "à gauche"], ["Comment s’appelle la collègue ?", "Léa"], ["À quoi peut-on la reconnaître ?", "une casquette noire"]]},
-    {"type": "Dialogue", "titre": "Avant de commander cinq baguettes", "texte": "— Tu as enregistré la date sur ton téléphone ?\n— Oui, on se voit samedi à dix-huit heures.\n— Exact. Et avant ça ?\n— Je dois vérifier le prix du pain avant de commander cinq baguettes.\n— Tu veux que je te laisse un mot ?\n— Oui, s’il te plaît. Envoie-moi un message huit minutes avant.\n— Je contacte qui si je n’ai pas de nouvelles ?\n— Appelle Eric. On sera ensemble à Neuchâtel.", "questions": [["Quel appareil utilisent les deux personnes ?", "Téléphone"], ["Quel jour est prévu le rendez-vous ?", "samedi"], ["À quelle heure ?", "dix-huit heures"], ["Que faut-il vérifier ?", "le prix du pain"], ["Avant quelle action ?", "commander cinq baguettes"], ["Combien de minutes avant faut-il écrire ?", "huit"], ["Qui faut-il appeler sans réponse ?", "Eric"], ["Dans quelle ville seront les deux personnes ?", "Neuchâtel"]]},
-    {"type": "Annonce", "titre": "Préparer les petits pains avec le groupe", "texte": "Écoutez bien, on commence à dix-sept heures. Je vous donne le programme de dimanche. Le premier groupe, avec Mina, va préparer les petits pains. Le deuxième groupe va emballer les sandwichs avec Elisa. Vous avez une heure. Après, rendez-vous devant la bibliothèque pour la pause. Merci à Idris qui apporte du café.", "questions": [["À quelle heure commence le travail ?", "dix-sept heures"], ["Pour quel jour est ce programme ?", "dimanche"], ["Qui est avec le premier groupe ?", "Mina"], ["Quelle est la première tâche ?", "préparer les petits pains"], ["Que va faire le deuxième groupe ?", "emballer les sandwichs"], ["Avec qui travaille le deuxième groupe ?", "Elisa"], ["Combien de temps dure le travail ?", "Une heure"], ["Où a lieu la pause ?", "devant la bibliothèque"], ["Qui apporte quelque chose pour la pause ?", "Idris"], ["Qu’apporte cette personne ?", "du café"]]}
+    {
+      "type": "Message",
+      "titre": "Le casse-croûte du chantier",
+      "texte": "Salut, c’est Toni. On est cinq sur le chantier de Morges aujourd’hui. Pour midi, prends trois sandwichs au fromage et deux au thon. Pour moi, du pain complet, s’il te plaît. Le boulanger coupe les sandwichs en deux si tu demandes. Garde le ticket pour la caisse. Je t’attends près de la grue.",
+      "questions": [
+        [
+          "Qui téléphone ?",
+          "Toni",
+          "Alain",
+          "Marco"
+        ],
+        [
+          "Combien de personnes travaillent sur le chantier ?",
+          "Cinq",
+          "Six",
+          "Quatre"
+        ],
+        [
+          "Dans quelle ville ?",
+          "Morges",
+          "Vevey",
+          "Nyon"
+        ],
+        [
+          "Pour quand faut-il acheter le repas ?",
+          "Midi",
+          "Ce soir",
+          "Demain matin"
+        ],
+        [
+          "Combien de sandwichs au fromage faut-il prendre ?",
+          "Trois",
+          "Huit",
+          "Sept"
+        ],
+        [
+          "Quelle est la garniture des autres sandwichs ?",
+          "Thon",
+          "Poulet",
+          "Saumon"
+        ],
+        [
+          "Quel pain veut Toni ?",
+          "Pain complet",
+          "Pain blanc",
+          "Pain aux noix"
+        ],
+        [
+          "Que faut-il garder pour la caisse ?",
+          "Le ticket",
+          "La boîte",
+          "Les serviettes"
+        ],
+        [
+          "Où attend Toni ?",
+          "Près de la grue",
+          "Devant le magasin",
+          "Derrière le camion"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Faire un sandwich chaud",
+      "texte": "Vous habitez Neuchâtel ? Apprenez à faire un sandwich chaud avec Mathilde, notre boulangère. Venez mercredi à neuf heures en salle deux, en face du secrétariat. Apportez du fromage à fondre. Nous fournissons le pain. L’atelier coûte douze francs. Il reste cinq places. Réservez aujourd’hui auprès de Jean !",
+      "questions": [
+        [
+          "Dans quelle ville a lieu l’atelier ?",
+          "Neuchâtel",
+          "Berne",
+          "Bâle"
+        ],
+        [
+          "Que peut-on apprendre à faire ?",
+          "Un sandwich chaud",
+          "Une pizza",
+          "Une salade"
+        ],
+        [
+          "Qui anime l’atelier ?",
+          "Mathilde",
+          "Pauline",
+          "Léa"
+        ],
+        [
+          "Quel jour a-t-il lieu ?",
+          "Mercredi",
+          "Lundi",
+          "Vendredi"
+        ],
+        [
+          "À quelle heure commence-t-il ?",
+          "Neuf heures",
+          "Seize heures",
+          "Midi"
+        ],
+        [
+          "Dans quelle salle ?",
+          "Deux",
+          "Trois",
+          "Six"
+        ],
+        [
+          "En face de quel endroit ?",
+          "Du secrétariat",
+          "De la gare",
+          "De la poste"
+        ],
+        [
+          "Quel aliment faut-il apporter ?",
+          "Du fromage à fondre",
+          "Du jambon",
+          "Des olives"
+        ],
+        [
+          "Combien coûte le cours ?",
+          "Douze francs",
+          "Quinze francs",
+          "Vingt francs"
+        ],
+        [
+          "Combien de places reste-t-il ?",
+          "Cinq",
+          "Sept",
+          "Quatre"
+        ],
+        [
+          "Qui s’occupe des réservations ?",
+          "Jean",
+          "Paul",
+          "Hugo"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Deux possibilités · le pain et les sandwichs",
+      "texte": "— Bonjour Émilie, vous êtes sur Radio Cité. Où travaillez-vous ?\n— Dans une boulangerie à Neuchâtel, depuis janvier.\n— Pour le repas de midi, que proposez-vous à nos auditeurs ?\n— Deux possibilités. Un sandwich au thon avec des tomates ou un petit pain au fromage.\n— Votre collègue Victor préfère lequel ?\n— Le premier. Il aime beaucoup le poisson !\n— Vous ouvrez aussi le dimanche ?\n— Oui, mais seulement jusqu’à dix heures et quart.",
+      "questions": [
+        [
+          "Qui répond aux questions ?",
+          "Émilie",
+          "Sofia",
+          "Nathalie"
+        ],
+        [
+          "Quelle station écoute-t-on ?",
+          "Radio Cité",
+          "Radio Sud",
+          "Radio Lac"
+        ],
+        [
+          "Dans quelle ville est la boulangerie ?",
+          "Neuchâtel",
+          "Payerne",
+          "Sion"
+        ],
+        [
+          "Depuis quel mois y travaille-t-elle ?",
+          "Janvier",
+          "Mai",
+          "Juillet"
+        ],
+        [
+          "Quel poisson contient le sandwich ?",
+          "Thon",
+          "Saumon",
+          "Poulet"
+        ],
+        [
+          "Qu’y a-t-il avec le poisson ?",
+          "Tomates",
+          "Olives",
+          "Carottes"
+        ],
+        [
+          "À quoi est le petit pain ?",
+          "Fromage",
+          "Beurre",
+          "Chocolat"
+        ],
+        [
+          "Quel collègue aime le sandwich ?",
+          "Victor",
+          "Laurent",
+          "Henri"
+        ],
+        [
+          "Pour quel jour demande-t-on les horaires ?",
+          "Dimanche",
+          "Mardi",
+          "Samedi"
+        ],
+        [
+          "À quelle heure la boulangerie ferme-t-elle ce jour-là ?",
+          "Dix heures et quart",
+          "Onze heures",
+          "Neuf heures"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "La demande de Yara Petit",
+      "texte": "— Bonjour, c’est Yara Petit. Merci pour le courriel de confirmation. Je dois changer un détail pour mercredi.\n— Vous voulez toujours deux grands pains ?\n— Oui. Mais sur la commande, je vois du pain blanc. Est-ce que je peux avoir du pain complet à la place ?\n— Bien sûr. Vous le voulez comment ?\n— En tranches fines, pour les enfants.\n— Très bien. C’est vous qui passez à midi ?\n— Non, c’est Eva, ma voisine. Merci !",
+      "questions": [
+        [
+          "Qui appelle la boulangerie ?",
+          "Yara Petit",
+          "Yara Martin",
+          "Yasmine Petit"
+        ],
+        [
+          "Quelle confirmation a-t-elle reçue ?",
+          "Le courriel",
+          "Le SMS",
+          "La lettre"
+        ],
+        [
+          "Pour quel jour a-t-elle commandé ?",
+          "Mercredi",
+          "Mardi",
+          "Samedi"
+        ],
+        [
+          "Combien de pains veut-elle ?",
+          "Deux",
+          "Trois",
+          "Cinq"
+        ],
+        [
+          "Qu’y a-t-il sur la commande au départ ?",
+          "Du pain blanc",
+          "Du pain aux noix",
+          "Du pain aux graines"
+        ],
+        [
+          "Que veut la cliente à la place ?",
+          "Du pain complet",
+          "Du pain de mie",
+          "Du pain de seigle"
+        ],
+        [
+          "Comment faut-il couper les pains ?",
+          "Tranches fines",
+          "Gros morceaux",
+          "Tranches épaisses"
+        ],
+        [
+          "À quelle heure seront-ils retirés ?",
+          "Midi",
+          "Huit heures",
+          "Quinze heures"
+        ],
+        [
+          "Qui vient les chercher ?",
+          "Eva",
+          "Maëlle",
+          "Marine"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le pain aux noix est épuisé",
+      "texte": "Ici Pierre, de la boulangerie du Pont. Nous avons un changement pour les paniers du samedi. Il n’y a plus de pain aux noix. Nous proposons du pain aux graines au même prix. Si vous souhaitez changer votre panier, envoyez un SMS à Thomas avant huit heures. Précisez bien votre nom.",
+      "questions": [
+        [
+          "Qui fait l’annonce ?",
+          "Pierre",
+          "Michel",
+          "Paul"
+        ],
+        [
+          "Quel est le nom de la boulangerie ?",
+          "Pont",
+          "Parc",
+          "Lac"
+        ],
+        [
+          "Pour quel jour les paniers sont-ils prévus ?",
+          "Samedi",
+          "Vendredi",
+          "Jeudi"
+        ],
+        [
+          "Quel ingrédient est dans le pain épuisé ?",
+          "Noix",
+          "Olives",
+          "Raisins"
+        ],
+        [
+          "Que contient le pain proposé à la place ?",
+          "Graines",
+          "Figues",
+          "Amandes"
+        ],
+        [
+          "Que faut-il envoyer pour changer le panier ?",
+          "Un SMS",
+          "Un courriel",
+          "Une lettre"
+        ],
+        [
+          "À qui faut-il écrire ?",
+          "Thomas",
+          "Victor",
+          "Daniel"
+        ],
+        [
+          "Avant quelle heure ?",
+          "Huit heures",
+          "Midi",
+          "Dix heures"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Commander un sandwich avec Lise",
+      "texte": "— Lise, c’est Julia. Je suis à la boulangerie. Tu veux toujours un sandwich pour le voyage ?\n— Oui, une baguette au poulet, s’il te plaît.\n— Il ne reste plus de baguettes. Ils peuvent te faire un sandwich avec un petit pain rond.\n— Ça me va. Sans mayonnaise, si possible.\n— D’accord. On part dans une demi-heure. Tu es bientôt là ?\n— Oui, je suis déjà en tram.",
+      "questions": [
+        [
+          "Qui reçoit l’appel ?",
+          "Lise",
+          "Emma",
+          "Aïcha"
+        ],
+        [
+          "Qui appelle ?",
+          "Julia",
+          "Lara",
+          "Manon"
+        ],
+        [
+          "D’où appelle-t-elle ?",
+          "À la boulangerie",
+          "Au café",
+          "À la gare"
+        ],
+        [
+          "Quelle garniture veut Lise ?",
+          "Poulet",
+          "Jambon",
+          "Thon"
+        ],
+        [
+          "Quel produit est épuisé ?",
+          "Baguettes",
+          "Croissants",
+          "Tartines"
+        ],
+        [
+          "Que peut-on utiliser à la place ?",
+          "Un petit pain rond",
+          "Du pain de mie",
+          "Une brioche"
+        ],
+        [
+          "Que faut-il éviter dans le sandwich ?",
+          "Mayonnaise",
+          "Salade",
+          "Moutarde"
+        ],
+        [
+          "Dans combien de temps est le départ ?",
+          "Une demi-heure",
+          "Dix minutes",
+          "Une heure"
+        ],
+        [
+          "Comment vient Lise ?",
+          "En tram",
+          "En bus",
+          "En taxi"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "Un coup de main pour préparer des tartines",
+      "texte": "Je m’appelle Pablo. Tous les lundis, je prépare des tartines avec Eva pour les voisins. Ce matin, impossible de trouver le couteau à pain ! Il était resté dans le coffre de la voiture après notre pique-nique. À dix heures, Alice, ma voisine du premier étage, m’a apporté le sien. Je lui ai dit merci avec un pot de confiture.",
+      "questions": [
+        [
+          "Qui raconte cette histoire ?",
+          "Pablo",
+          "Diego",
+          "Mario"
+        ],
+        [
+          "Quel jour prépare-t-il le repas des voisins ?",
+          "Lundis",
+          "Mardis",
+          "Jeudis"
+        ],
+        [
+          "Que prépare-t-il ?",
+          "Tartines",
+          "Sandwichs",
+          "Crêpes"
+        ],
+        [
+          "Avec qui ?",
+          "Eva",
+          "Lisa",
+          "Marine"
+        ],
+        [
+          "Quel objet manquait ce matin ?",
+          "Le couteau à pain",
+          "La planche",
+          "Le grille-pain"
+        ],
+        [
+          "Où était cet objet ?",
+          "Le coffre de la voiture",
+          "Le tiroir de la cuisine",
+          "Le lave-vaisselle"
+        ],
+        [
+          "À quelle heure la voisine est-elle arrivée ?",
+          "Dix heures",
+          "Midi",
+          "Sept heures"
+        ],
+        [
+          "Comment s’appelle la voisine ?",
+          "Alice",
+          "Lucie",
+          "Zoé"
+        ],
+        [
+          "À quel étage habite-t-elle ?",
+          "Premier étage",
+          "Troisième étage",
+          "Rez-de-chaussée"
+        ],
+        [
+          "Que contient le pot offert à la voisine ?",
+          "Confiture",
+          "Miel",
+          "Crème"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le stand de sandwichs à Delémont",
+      "texte": "— Pardon, on peut acheter à manger ici, à la gare de Delémont ?\n— Oui. Le stand de sandwichs est encore ouvert.\n— Mon train part dans dix minutes. C’est loin ?\n— Non, vous y êtes en deux minutes. Passez devant la statue puis allez à gauche.\n— C’est le stand de Léa ?\n— Oui, c’est elle avec la casquette noire.\n— Merci, je la vois !",
+      "questions": [
+        [
+          "Dans quel lieu se passe la scène ?",
+          "Gare",
+          "Poste",
+          "Bibliothèque"
+        ],
+        [
+          "Dans quelle ville ?",
+          "Delémont",
+          "Bienne",
+          "Payerne"
+        ],
+        [
+          "Que vend le stand ?",
+          "Sandwichs",
+          "Glaces",
+          "Gâteaux"
+        ],
+        [
+          "Dans combien de temps part le train ?",
+          "Dix minutes",
+          "Cinq minutes",
+          "Une heure"
+        ],
+        [
+          "Combien de temps faut-il pour aller au stand ?",
+          "Deux minutes",
+          "Un quart d’heure",
+          "Trente secondes"
+        ],
+        [
+          "Devant quoi faut-il passer ?",
+          "La statue",
+          "La pharmacie",
+          "La fontaine"
+        ],
+        [
+          "Dans quelle direction faut-il aller ensuite ?",
+          "À gauche",
+          "À droite",
+          "Tout droit"
+        ],
+        [
+          "Comment s’appelle la vendeuse ?",
+          "Léa",
+          "Clara",
+          "Laure"
+        ],
+        [
+          "Que porte la vendeuse ?",
+          "La casquette noire",
+          "Le chapeau beige",
+          "Le tablier bleu"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Avant de commander cinq baguettes",
+      "texte": "— Éric, avant de commander les baguettes pour samedi, tu peux vérifier le prix ?\n— Oui. Sur mon téléphone, je vois deux francs la baguette.\n— On sera huit à table. Tu en commandes combien ?\n— Cinq, ça te va ?\n— Oui. On peut les prendre à dix-huit heures ?\n— La boutique de Neuchâtel ferme avant. Je passe à dix-sept heures.\n— Merci, je te donne l’argent ce soir.",
+      "questions": [
+        [
+          "Qui doit vérifier le prix ?",
+          "Éric",
+          "Arnaud",
+          "Alain"
+        ],
+        [
+          "Pour quel jour faut-il le pain ?",
+          "Samedi",
+          "Mardi",
+          "Jeudi"
+        ],
+        [
+          "Où trouve-t-il le prix ?",
+          "Mon téléphone",
+          "Le journal",
+          "La carte"
+        ],
+        [
+          "Combien coûte une baguette ?",
+          "Deux francs",
+          "Quatre francs",
+          "Trois francs"
+        ],
+        [
+          "Combien de personnes viennent manger ?",
+          "Huit",
+          "Six",
+          "Douze"
+        ],
+        [
+          "Combien de baguettes propose Éric ?",
+          "Cinq",
+          "Treize",
+          "Neuf"
+        ],
+        [
+          "Quelle heure est proposée au début ?",
+          "Dix-huit heures",
+          "Midi",
+          "Seize heures"
+        ],
+        [
+          "Dans quelle ville est la boutique ?",
+          "Neuchâtel",
+          "Sierre",
+          "Montreux"
+        ],
+        [
+          "À quelle heure Éric ira-t-il finalement ?",
+          "Dix-sept heures",
+          "Quinze heures",
+          "Treize heures"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Préparer les petits pains avec le groupe",
+      "texte": "Pour la vente de dimanche, venez à dix-sept heures devant la bibliothèque. Mina, commence par ouvrir les petits pains et mets du fromage dedans. Elisa, emballe chaque sandwich dans du papier. On a une heure pour tout préparer. Idris apporte du café pour la pause.",
+      "questions": [
+        [
+          "Quel jour a lieu la vente ?",
+          "Dimanche",
+          "Samedi",
+          "Mardi"
+        ],
+        [
+          "À quelle heure commence la préparation ?",
+          "Dix-sept heures",
+          "Midi",
+          "Huit heures"
+        ],
+        [
+          "Où se retrouve le groupe ?",
+          "La bibliothèque",
+          "La mairie",
+          "Le musée"
+        ],
+        [
+          "Qui doit préparer les sandwichs ?",
+          "Mina",
+          "Lucie",
+          "Nora"
+        ],
+        [
+          "Que doit-elle ouvrir ?",
+          "Petits pains",
+          "Croissants",
+          "Brioches"
+        ],
+        [
+          "Que met-elle à l’intérieur ?",
+          "Du fromage",
+          "De la salade",
+          "Du jambon"
+        ],
+        [
+          "Qui s’occupe de l’emballage ?",
+          "Elisa",
+          "Lou",
+          "Jade"
+        ],
+        [
+          "Quel emballage faut-il utiliser ?",
+          "Du papier",
+          "Une boîte",
+          "Un sac en tissu"
+        ],
+        [
+          "Combien de temps a-t-on ?",
+          "Une heure",
+          "Vingt minutes",
+          "Deux heures"
+        ],
+        [
+          "Qui apporte le café ?",
+          "Idris",
+          "Yvan",
+          "Lucas"
+        ]
+      ]
+    }
   ],
   "viennoiseries": [
-    {"type": "Dialogue", "titre": "Une odeur de beurre", "texte": "— Ça sent bon dans l’escalier ! Tu as fait des croissants ?\n— Oui, pour le départ de ma collègue Nadia.\n— Tu en as préparé combien ?\n— Douze. Six au beurre et les autres au chocolat.\n— Tu les transportes comment ?\n— Dans cette boîte en métal. J’ai mis du papier au fond.\n— Tu pars déjà ?\n— Oui, le petit-déjeuner au bureau commence à huit heures.", "questions": [["Où sent-on la bonne odeur ?", "Dans l’escalier"], ["Quelle viennoiserie est prête ?", "Croissants"], ["Pour qui est la fête ?", "Nadia"], ["Combien de croissants en tout ?", "Douze"], ["Combien sont au beurre ?", "Six"], ["Quel autre parfum est proposé ?", "Chocolat"], ["Dans quoi voyagent les croissants ?", "Boîte en métal"], ["Quand commence le petit-déjeuner ?", "À huit heures"]]},
-    {"type": "Dialogue", "titre": "Les brioches au sucre à Yverdon", "texte": "— Excusez-moi, je suis bien à la boulangerie ?\n— Oui. C’est la première fois que vous venez à Yverdon ?\n— Oui, je cherche les brioches au sucre. C’est encore loin ?\n— Non, encore deux minutes. Vous voyez une rangée de vélos ?\n— Oui. Je vais de quel côté après ?\n— Allez à gauche. Vous voyez ma collègue là-bas ?\n— Vous pouvez me donner son prénom ?\n— Mika. Elle porte un manteau gris. Elle va vous montrer le chemin.", "questions": [["Où commence la conversation ?", "à la boulangerie"], ["De quelle ville parle-t-on ?", "Yverdon"], ["Que cherche la personne ?", "les brioches au sucre"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "une rangée de vélos"], ["Dans quelle direction faut-il aller ?", "à gauche"], ["Comment s’appelle la collègue ?", "Mika"], ["À quoi peut-on la reconnaître ?", "un manteau gris"]]},
-    {"type": "Dialogue", "titre": "Faire une tresse au beurre", "texte": "— Bonjour, c’est bien ici pour apprendre à faire une tresse au beurre ?\n— Oui, c’est le cours de Laurie. Il a lieu mardi à neuf heures.\n— Pour les débutants aussi ?\n— Bien sûr ! Nous avons encore deux places. La séance coûte vingt francs.\n— Je dois apporter du matériel ?\n— Il vous faut de la farine.\n— La salle est facile à trouver ?\n— Oui, c’est la salle trois, derrière la cafétéria.", "questions": [["Que veut apprendre la personne ?", "faire une tresse au beurre"], ["Qui donne le cours ?", "Laurie"], ["Quel jour a lieu le cours ?", "mardi"], ["À quelle heure ?", "neuf heures"], ["Combien reste-t-il de places ?", "deux"], ["Quel est le prix ?", "vingt francs"], ["Que faut-il apporter ?", "de la farine"], ["Quel est le numéro de la salle ?", "trois"], ["Où est la salle ?", "derrière la cafétéria"]]},
-    {"type": "Dialogue", "titre": "Servir le petit-déjeuner", "texte": "— Tu es libre samedi ?\n— Peut-être, tu veux faire quoi ?\n— Je dois servir le petit-déjeuner. Tu peux venir à quatorze heures ?\n— D’accord. Je viens les mains vides ? Il faut du matériel ?\n— Oui, il nous faut un plateau. Regarde dans la grande armoire.\n— Je vais voir. Je viens avec Odile, ça va ?\n— Bien sûr ! Je vous retrouve près de la fontaine. Vous venez comment ?\n— On arrive en tram.", "questions": [["Quel jour demande-t-on de l’aide ?", "samedi"], ["Quelle est la tâche prévue ?", "servir le petit-déjeuner"], ["À quelle heure faut-il venir ?", "quatorze heures"], ["Que faut-il apporter ?", "un plateau"], ["Où faut-il chercher ?", "dans la grande armoire"], ["Qui vient aussi ?", "Odile"], ["Où est le rendez-vous ?", "près de la fontaine"], ["Comment arrivent les deux personnes ?", "en tram"]]},
-    {"type": "Portrait", "titre": "Deux possibilités · les viennoiseries", "texte": "Je m’appelle Manon, j’ai trente et un ans et je vis à Bulle. Avec Eric, on se voit le vendredi. On hésite encore pour cette semaine. Eric veut goûter un chausson aux pommes. Moi, j’aimerais mieux prendre un pain aux raisins. On va écouter la proposition d’Ahmed. On se retrouve à quatorze heures pour décider ensemble.", "questions": [["Qui parle ?", "Manon"], ["Quel âge a cette personne ?", "trente et un ans"], ["Où habite-t-elle ?", "Bulle"], ["Quel est le prénom de la personne qu’elle voit chaque semaine ?", "Eric"], ["Quel jour se voient-elles ?", "vendredi"], ["Que veut faire Eric ?", "goûter un chausson aux pommes"], ["Quelle est l’autre proposition ?", "prendre un pain aux raisins"], ["À qui vont-elles demander un avis ?", "Ahmed"], ["À quelle heure vont-elles se retrouver ?", "quatorze heures"]]},
-    {"type": "Annonce", "titre": "Le four est en panne", "texte": "Bonjour à tous. Ici Martin, responsable du groupe de Bulle. Un changement pour mercredi ! Le four est en panne. Avec Luc, on a décidé une chose. Nous allons aller chercher les viennoiseries chez un autre boulanger. Il est maintenant vingt heures. Vous avez encore cinq minutes pour poser vos questions à Laurie. Ensuite, on passe au groupe suivant.", "questions": [["Qui parle ?", "Martin"], ["De quelle ville vient le groupe ?", "Bulle"], ["Quel jour est concerné ?", "mercredi"], ["Qu’est-ce qui change ?", "Le four est en panne"], ["Avec qui la décision est-elle prise ?", "Luc"], ["Qu’est-ce qui est prévu ?", "aller chercher les viennoiseries chez un autre boulanger"], ["Quelle heure est-il maintenant ?", "vingt heures"], ["Combien de temps reste-t-il pour les questions ?", "cinq minutes"], ["À qui faut-il poser les questions ?", "Laurie"]]},
-    {"type": "Dialogue", "titre": "Compter les pains au chocolat en équipe", "texte": "— Pablo, tu peux venir jeudi à dix-sept heures ?\n— Oui. C’est moi qui vais compter les pains au chocolat ?\n— Exactement. Et moi, je vais remplir la vitrine.\n— On a combien de temps pour tout faire ?\n— Une heure. Après, on retrouve Gilles pour la pause.\n— Qui prépare la pause cette fois ?\n— C’est Issa. Cette fois, on aura des croissants !\n— Dans ce cas, je prends les gobelets et les serviettes.", "questions": [["Qui doit venir aider ?", "Pablo"], ["Quel jour ?", "jeudi"], ["À quelle heure ?", "dix-sept heures"], ["Que doit faire Pablo ?", "compter les pains au chocolat"], ["Que va faire l’autre personne ?", "remplir la vitrine"], ["De combien de temps disposent-ils ?", "Une heure"], ["Qui va les retrouver pendant la pause ?", "Gilles"], ["Qui organise la pause ?", "Issa"], ["Qu’y aura-t-il à la pause ?", "des croissants"], ["Que va prendre Pablo ?", "Les gobelets et les serviettes"]]},
-    {"type": "Message", "titre": "Réserver des croissants à Yverdon", "texte": "Salut Arthur, c’est Rachid. Je suis bien à Yverdon. Je suis maintenant au comptoir pour réserver des croissants. Les croissants sont tous vendus. Par chance, ma tante est là. On va commander des pains au chocolat. Je vais rester encore un quart d’heure ici. Ne viens pas me chercher, je rentre en tram. À tout à l’heure !", "questions": [["Qui laisse un message ?", "Rachid"], ["À qui s’adresse le message ?", "Arthur"], ["Dans quelle ville se trouve la personne ?", "Yverdon"], ["Où est-elle maintenant ?", "au comptoir"], ["Pourquoi est-elle là ?", "réserver des croissants"], ["Quelle difficulté rencontre-t-elle ?", "Les croissants sont tous vendus"], ["Qui est avec elle ?", "ma tante"], ["Que vont-ils faire ?", "commander des pains au chocolat"], ["Combien de temps reste-t-elle encore ?", "un quart d’heure"], ["Comment rentre-t-elle ?", "en tram"]]},
-    {"type": "Conseil", "titre": "Le nombre de croissants à vérifier", "texte": "Vous écoutez Radio Jura. Au micro, Léon. Voici le conseil de Noor, qui habite à Bulle. « Avant de fermer la boîte, je pense à vérifier le nombre de croissants. J’ai appris ça avec mon amie. » Merci pour votre témoignage. Pour proposer votre conseil, téléphonez avant dimanche. Laissez un message de neuf secondes avec votre prénom.", "questions": [["Quelle radio entend-on ?", "Radio Jura"], ["Qui est au micro ?", "Léon"], ["Qui donne le conseil ?", "Noor"], ["Où habite cette personne ?", "Bulle"], ["Que conseille-t-elle de vérifier ?", "le nombre de croissants"], ["Avant de faire quoi ?", "fermer la boîte"], ["Avec qui a-t-elle appris cela ?", "mon amie"], ["Jusqu’à quel jour peut-on participer ?", "dimanche"], ["Quelle est la durée du message demandé ?", "neuf secondes"], ["Quelle information personnelle faut-il donner ?", "Prénom"]]},
-    {"type": "Dialogue", "titre": "Le carnet d’Emma · Les viennoiseries", "texte": "— Emma, tu as bien noté ma demande ?\n— Oui, sur la page de mardi. Attends, je prends mon carnet.\n— Tu te souviens de ce que je voulais ?\n— J’ai mis deux croissants nature. C’est juste ?\n— Tu confonds avec quelqu’un d’autre. J’ai demandé deux croissants aux amandes !\n— Excuse-moi, c’est la demande d’Aïcha. Je prends une nouvelle page.\n— Merci. Tu peux prévenir Odile aussi ?\n— Oui, je passe chez Odile à onze heures, en sortant du travail.", "questions": [["Qui a le carnet ?", "Emma"], ["Sur la page de quel jour est la note ?", "mardi"], ["Qu’est-ce qui est écrit au début ?", "deux croissants nature"], ["Quelle est la bonne demande ?", "deux croissants aux amandes"], ["À qui correspond la première demande ?", "Aïcha"], ["Qui faut-il aussi prévenir ?", "Odile"], ["À quelle heure est prévue la visite ?", "onze heures"], ["Après quelle activité ?", "En sortant du travail"]]}
+    {
+      "type": "Dialogue",
+      "titre": "Une odeur de beurre",
+      "texte": "— Ça sent bon dans l’escalier ! Tu as fait des croissants ?\n— Oui, pour le départ de ma collègue Nadia.\n— Tu en as préparé combien ?\n— Douze. Six au beurre et les autres au chocolat.\n— Tu les transportes comment ?\n— Dans cette boîte en métal. J’ai mis du papier au fond.\n— Tu pars déjà ?\n— Oui, le petit-déjeuner au bureau commence à huit heures.",
+      "questions": [
+        [
+          "Où sent-on une bonne odeur ?",
+          "Dans l’escalier",
+          "Dans la cour",
+          "Dans l’ascenseur"
+        ],
+        [
+          "Que vient de préparer la personne ?",
+          "Croissants",
+          "Petits pains",
+          "Biscuits"
+        ],
+        [
+          "Pour le départ de quelle collègue ?",
+          "Nadia",
+          "Camille",
+          "Rose"
+        ],
+        [
+          "Combien de croissants y a-t-il en tout ?",
+          "Douze",
+          "Quinze",
+          "Vingt"
+        ],
+        [
+          "Combien sont au beurre ?",
+          "Six",
+          "Trois",
+          "Cinq"
+        ],
+        [
+          "À quoi sont les autres ?",
+          "Chocolat",
+          "Sucre",
+          "Citron"
+        ],
+        [
+          "Dans quoi va-t-on les transporter ?",
+          "Boîte en métal",
+          "Corbeille en bois",
+          "Boîte en carton"
+        ],
+        [
+          "Quand commence le petit-déjeuner ?",
+          "À huit heures",
+          "À midi",
+          "À neuf heures"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Les brioches au sucre à Yverdon",
+      "texte": "— Vous cherchez quelque chose ?\n— Oui, la boulangerie d’Yverdon qui fait des brioches au sucre.\n— Vous êtes tout près, à deux minutes ! Vous voyez la rangée de vélos ?\n— Oui. Je traverse la rue ?\n— Non, restez de ce côté. L’entrée est à gauche, après la poste.\n— Ah, je reconnais Mika, le boulanger. Il sort avec un grand panier.\n— Oui, dépêchez-vous, les brioches partent vite !",
+      "questions": [
+        [
+          "Dans quelle ville se trouve la boulangerie ?",
+          "Yverdon",
+          "Orbe",
+          "Aigle"
+        ],
+        [
+          "Quel produit cherche la personne ?",
+          "Brioches",
+          "Croissants",
+          "Chouquettes"
+        ],
+        [
+          "À quoi sont les brioches ?",
+          "Sucre",
+          "Chocolat",
+          "Beurre"
+        ],
+        [
+          "Combien de temps reste-t-il à marcher ?",
+          "Deux minutes",
+          "Dix minutes",
+          "Un quart d’heure"
+        ],
+        [
+          "Quelle rangée sert de repère ?",
+          "Vélos",
+          "Voitures",
+          "Motos"
+        ],
+        [
+          "De quel côté est l’entrée ?",
+          "À gauche",
+          "À droite",
+          "En face"
+        ],
+        [
+          "Après quel bâtiment ?",
+          "La poste",
+          "La piscine",
+          "La librairie"
+        ],
+        [
+          "Comment s’appelle le boulanger ?",
+          "Mika",
+          "Sam",
+          "Nicolas"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Faire une tresse au beurre",
+      "texte": "Une belle tresse au beurre pour le petit-déjeuner ? Laurie vous montre comment la préparer. Rendez-vous mardi à neuf heures dans notre cuisine, derrière la cafétéria. Apportez de la farine et un tablier. Vous travaillez par groupes de trois. Pour vingt francs, vous suivez le cours et vous repartez avec votre tresse !",
+      "questions": [
+        [
+          "Que va-t-on apprendre à faire ?",
+          "Tresse",
+          "Brioche",
+          "Galette"
+        ],
+        [
+          "Quel ingrédient donne son nom à cette spécialité ?",
+          "Beurre",
+          "Lait",
+          "Chocolat"
+        ],
+        [
+          "Qui donne le cours ?",
+          "Laurie",
+          "Chloé",
+          "Sara"
+        ],
+        [
+          "Quel jour a-t-il lieu ?",
+          "Mardi",
+          "Jeudi",
+          "Vendredi"
+        ],
+        [
+          "À quelle heure ?",
+          "Neuf heures",
+          "Midi",
+          "Onze heures"
+        ],
+        [
+          "Derrière quel lieu est la cuisine ?",
+          "La cafétéria",
+          "La pharmacie",
+          "La gare"
+        ],
+        [
+          "Quel ingrédient faut-il apporter ?",
+          "De la farine",
+          "Du sucre",
+          "Du sel"
+        ],
+        [
+          "Combien de personnes y a-t-il par groupe ?",
+          "Trois",
+          "Cinq",
+          "Six"
+        ],
+        [
+          "Quel est le prix du cours ?",
+          "Vingt francs",
+          "Trente francs",
+          "Douze francs"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Servir le petit-déjeuner",
+      "texte": "— Odile, tu peux servir le petit-déjeuner samedi à sept heures ?\n— Oui. Combien de clients ont demandé à manger dans leur chambre ?\n— Deux. Ils sont dans la chambre douze.\n— Je vais prendre un plateau. Tu sais où il y en a ?\n— Dans la grande armoire. N’oublie pas les pains aux raisins !\n— Bien sûr. Avec du café ?\n— Non, ils ont commandé du thé.\n— C’est noté, merci.",
+      "questions": [
+        [
+          "Qui va servir le petit-déjeuner ?",
+          "Odile",
+          "Adèle",
+          "Paule"
+        ],
+        [
+          "Quel jour ?",
+          "Samedi",
+          "Mardi",
+          "Jeudi"
+        ],
+        [
+          "À quelle heure ?",
+          "Sept heures",
+          "Neuf heures",
+          "Midi"
+        ],
+        [
+          "Combien de clients veulent manger dans leur chambre ?",
+          "Deux",
+          "Trois",
+          "Cinq"
+        ],
+        [
+          "Quel est le numéro de la chambre ?",
+          "Douze",
+          "Vingt",
+          "Quinze"
+        ],
+        [
+          "Quel objet Odile va-t-elle utiliser ?",
+          "Un plateau",
+          "Un panier",
+          "Une boîte"
+        ],
+        [
+          "Où le trouve-t-elle ?",
+          "La grande armoire",
+          "Le tiroir du bas",
+          "Le placard de gauche"
+        ],
+        [
+          "Quelles viennoiseries faut-il apporter ?",
+          "Pains aux raisins",
+          "Croissants aux amandes",
+          "Brioches au sucre"
+        ],
+        [
+          "Quelle boisson les clients ont-ils choisie ?",
+          "Du thé",
+          "Du lait",
+          "Du jus"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "Deux possibilités · les viennoiseries",
+      "texte": "Moi, c’est Manon, j’ai trente et un ans. Je travaille à Bulle avec Éric. Chaque vendredi, on achète le goûter à la boulangerie du coin. Aujourd’hui, j’ai envie d’un chausson aux pommes. Éric préfère un pain aux raisins. Alors Ahmed, le boulanger, coupe les deux en deux. On partage tout à la pause de quatorze heures !",
+      "questions": [
+        [
+          "Qui raconte sa pause ?",
+          "Manon",
+          "Lison",
+          "Nadine"
+        ],
+        [
+          "Quel âge a-t-elle ?",
+          "Trente et un ans",
+          "Vingt ans",
+          "Quarante ans"
+        ],
+        [
+          "Dans quelle ville travaille-t-elle ?",
+          "Bulle",
+          "Nyon",
+          "Vernier"
+        ],
+        [
+          "Avec quel collègue ?",
+          "Éric",
+          "Noé",
+          "Léo"
+        ],
+        [
+          "Quel jour achètent-ils le goûter ?",
+          "Vendredi",
+          "Mercredi",
+          "Lundi"
+        ],
+        [
+          "Quelle viennoiserie veut Manon ?",
+          "Chausson aux pommes",
+          "Croissant nature",
+          "Pain au chocolat"
+        ],
+        [
+          "Que préfère Éric ?",
+          "Pain aux raisins",
+          "Sandwich au poulet",
+          "Croissant au beurre"
+        ],
+        [
+          "Qui coupe les viennoiseries ?",
+          "Ahmed",
+          "Yanis",
+          "Ali"
+        ],
+        [
+          "À quelle heure vont-ils les manger ?",
+          "Quatorze heures",
+          "Dix heures",
+          "Seize heures"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le four est en panne",
+      "texte": "Bonjour, ici Martin, le boulanger de Bulle. Ce mercredi, le four est en panne. Luc va chercher les viennoiseries chez un autre boulanger du village. Les croissants sont disponibles dès huit heures et demie. Pour les commandes, demandez Laurie au comptoir. Merci pour votre patience.",
+      "questions": [
+        [
+          "Qui fait l’annonce ?",
+          "Martin",
+          "Marc",
+          "Rémi"
+        ],
+        [
+          "Dans quelle ville se trouve la boutique ?",
+          "Bulle",
+          "Morges",
+          "Vevey"
+        ],
+        [
+          "Quel jour y a-t-il un problème ?",
+          "Mercredi",
+          "Jeudi",
+          "Dimanche"
+        ],
+        [
+          "Quel appareil est en panne ?",
+          "Le four",
+          "La caisse",
+          "Le réfrigérateur"
+        ],
+        [
+          "Qui va chercher les viennoiseries ?",
+          "Luc",
+          "Rachid",
+          "Max"
+        ],
+        [
+          "Chez qui va-t-il ?",
+          "Un autre boulanger",
+          "Un voisin",
+          "Un pâtissier"
+        ],
+        [
+          "Quel produit sera disponible ce matin ?",
+          "Croissants",
+          "Brioches",
+          "Chaussons aux pommes"
+        ],
+        [
+          "À partir de quelle heure ?",
+          "Huit heures et demie",
+          "Midi",
+          "Dix heures"
+        ],
+        [
+          "À qui faut-il parler pour les commandes ?",
+          "Laurie",
+          "Juliette",
+          "Nina"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Compter les pains au chocolat en équipe",
+      "texte": "— Pablo, jeudi à dix-sept heures, tu peux compter les pains au chocolat ?\n— Oui, je compte seulement ceux de la vitrine ?\n— Non, regarde aussi dans le panier rouge.\n— J’écris le total où ?\n— Sur le cahier bleu, à côté de la caisse. Gilles passe le prendre.\n— Et si un client en achète après ?\n— Préviens Issa. Il s’occupe des ventes jusqu’à dix-huit heures.\n— D’accord, je lui dirai.",
+      "questions": [
+        [
+          "Qui doit compter les viennoiseries ?",
+          "Pablo",
+          "Joël",
+          "Carlos"
+        ],
+        [
+          "Quel jour ?",
+          "Jeudi",
+          "Lundi",
+          "Mardi"
+        ],
+        [
+          "À quelle heure faut-il les compter ?",
+          "Dix-sept heures",
+          "Midi",
+          "Seize heures"
+        ],
+        [
+          "Quelles viennoiseries faut-il compter ?",
+          "Pains au chocolat",
+          "Pains aux raisins",
+          "Chaussons aux pommes"
+        ],
+        [
+          "Où Pablo regarde-t-il en premier ?",
+          "La vitrine",
+          "La réserve",
+          "La cuisine"
+        ],
+        [
+          "Où faut-il regarder aussi ?",
+          "Le panier rouge",
+          "La caisse noire",
+          "La boîte blanche"
+        ],
+        [
+          "Où faut-il écrire le nombre ?",
+          "Le cahier bleu",
+          "Le tableau blanc",
+          "La feuille jaune"
+        ],
+        [
+          "Qui va chercher le résultat ?",
+          "Gilles",
+          "Paul",
+          "Tom"
+        ],
+        [
+          "Qui faut-il prévenir si le nombre change ?",
+          "Issa",
+          "Léo",
+          "Louis"
+        ],
+        [
+          "Jusqu’à quelle heure cette personne travaille-t-elle ?",
+          "Dix-huit heures",
+          "Quinze heures",
+          "Vingt heures"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Réserver des croissants à Yverdon",
+      "texte": "Salut Arthur, c’est Rachid. Je suis à Yverdon, au comptoir de la boulangerie. Les croissants sont tous vendus. Pour ma tante, je peux commander des pains au chocolat à la place. Il en reste six. Je dois prendre le bus dans un quart d’heure. Tu peux me rappeler avant mon départ ?",
+      "questions": [
+        [
+          "À qui s’adresse le message ?",
+          "Arthur",
+          "Victor",
+          "Léo"
+        ],
+        [
+          "Qui téléphone ?",
+          "Rachid",
+          "Pablo",
+          "Fabio"
+        ],
+        [
+          "Dans quelle ville est-il ?",
+          "Yverdon",
+          "Aigle",
+          "Orbe"
+        ],
+        [
+          "À quel endroit de la boutique se trouve-t-il ?",
+          "Comptoir",
+          "Portillon",
+          "Vestiaire"
+        ],
+        [
+          "Quels produits sont épuisés ?",
+          "Croissants",
+          "Brioches",
+          "Chaussons"
+        ],
+        [
+          "Pour qui fait-il les achats ?",
+          "Ma tante",
+          "Ma voisine",
+          "Ma sœur"
+        ],
+        [
+          "Que propose-t-il à la place ?",
+          "Pains au chocolat",
+          "Pains aux raisins",
+          "Sandwichs"
+        ],
+        [
+          "Combien en reste-t-il ?",
+          "Six",
+          "Huit",
+          "Douze"
+        ],
+        [
+          "Quel moyen de transport doit-il prendre ?",
+          "Bus",
+          "Train",
+          "Métro"
+        ],
+        [
+          "Dans combien de temps part-il ?",
+          "Un quart d’heure",
+          "Une demi-heure",
+          "Cinq minutes"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le nombre de croissants à vérifier",
+      "texte": "Noor, pour la livraison de dimanche à Bulle, regarde d’abord le bon de commande sur la table. Vérifie le nombre de croissants. Il en faut vingt. Fais quatre rangées de cinq dans la boîte. Ferme la boîte et écris le prénom du client dessus. Donne le paquet à Léon, il part dans dix minutes.",
+      "questions": [
+        [
+          "Qui prépare la commande ?",
+          "Noor",
+          "Mia",
+          "Jade"
+        ],
+        [
+          "Quel jour a lieu la livraison ?",
+          "Dimanche",
+          "Mardi",
+          "Lundi"
+        ],
+        [
+          "Dans quelle ville ?",
+          "Bulle",
+          "Genève",
+          "Sion"
+        ],
+        [
+          "Où se trouve le bon de commande ?",
+          "La table",
+          "Le bureau",
+          "Le mur"
+        ],
+        [
+          "Que faut-il compter ?",
+          "Croissants",
+          "Brioches",
+          "Petits pains"
+        ],
+        [
+          "Combien en faut-il au total ?",
+          "Vingt",
+          "Douze",
+          "Trente"
+        ],
+        [
+          "Combien de rangées doit-on faire ?",
+          "Quatre",
+          "Trois",
+          "Six"
+        ],
+        [
+          "Combien faut-il en mettre dans chaque rangée ?",
+          "Cinq",
+          "Sept",
+          "Huit"
+        ],
+        [
+          "Que faut-il écrire sur la boîte ?",
+          "Le prénom",
+          "Le prix",
+          "Le poids"
+        ],
+        [
+          "À qui faut-il remettre le paquet ?",
+          "Léon",
+          "Arthur",
+          "Louis"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le carnet d’Emma · Les viennoiseries",
+      "texte": "— Emma, tu peux ouvrir ton carnet de commandes à la page de mardi ?\n— Voilà. Tu cherches quelle commande ?\n— Celle d’Aïcha. J’ai préparé deux croissants nature.\n— Attends, elle a changé hier. Elle en veut aux amandes.\n— Ah, merci ! Il reste assez de temps ?\n— Oui, c’est Odile qui passe les prendre à onze heures.\n— Très bien, je fais la bonne commande tout de suite.",
+      "questions": [
+        [
+          "Qui a le carnet ?",
+          "Emma",
+          "Lina",
+          "Sofia"
+        ],
+        [
+          "Quel jour faut-il regarder ?",
+          "Mardi",
+          "Jeudi",
+          "Lundi"
+        ],
+        [
+          "Pour qui est la commande ?",
+          "Aïcha",
+          "Inès",
+          "Eva"
+        ],
+        [
+          "Combien de croissants sont déjà prêts ?",
+          "Deux",
+          "Six",
+          "Trois"
+        ],
+        [
+          "Comment sont les croissants préparés par erreur ?",
+          "Nature",
+          "Aux pommes",
+          "Au chocolat"
+        ],
+        [
+          "À quoi doivent être les croissants ?",
+          "Amandes",
+          "Noisettes",
+          "Raisins"
+        ],
+        [
+          "Qui vient les chercher ?",
+          "Odile",
+          "Caroline",
+          "Manon"
+        ],
+        [
+          "À quelle heure ?",
+          "Onze heures",
+          "Midi",
+          "Seize heures"
+        ]
+      ]
+    }
   ],
   "patisseries": [
-    {"type": "Dialogue", "titre": "Le prénom sur le gâteau", "texte": "— Bonjour, je viens pour le gâteau de Lucie.\n— Le gâteau au chocolat avec les fraises ?\n— Oui, je peux regarder ? Il manque une lettre !\n— J’ai écrit Lucy, avec un Y.\n— Ma fille s’appelle Lucie, avec un I et un E.\n— Je vais changer la petite plaque. Il me faut cinq minutes.\n— Merci ! Vous avez des bougies roses ?\n— Oui, en sachet de dix.", "questions": [["Pour qui est le gâteau ?", "Lucie"], ["Quel est le parfum du gâteau ?", "Chocolat"], ["Quels fruits le décorent ?", "Fraises"], ["Quelle lettre le pâtissier a-t-il mise à la fin ?", "Y"], ["Que va-t-il remplacer ?", "La petite plaque"], ["Combien de temps faut-il attendre ?", "Cinq minutes"], ["Quelle couleur de bougies est demandée ?", "Roses"], ["Combien y en a-t-il dans un sachet ?", "Dix"]]},
-    {"type": "Dialogue", "titre": "Choisir un gâteau · le conseil de Clara", "texte": "— Clara, tu as un moment ?\n— Oui, je suis dans le bus. J’ai encore un quart d’heure avant mon arrêt.\n— Je suis à la pâtisserie pour choisir un gâteau. La tarte est trop petite pour huit.\n— Tu es sur place avec qui ?\n— Avec ma cousine. Tu as une idée ?\n— Ça m’est déjà arrivé. Essaie une chose. Tu peux prendre deux tartes.\n— Merci, je vais essayer. On se retrouve toujours à onze heures ?\n— Oui, près de l’arrêt de bus. On en parle tout à l’heure.", "questions": [["Qui donne un conseil ?", "Clara"], ["Où se trouve cette personne ?", "Dans le bus"], ["Combien de temps lui reste-t-il avant son arrêt ?", "un quart d’heure"], ["Où est la personne qui demande de l’aide ?", "à la pâtisserie"], ["Quel est son but ?", "choisir un gâteau"], ["Quelle difficulté explique-t-elle ?", "La tarte est trop petite pour huit"], ["Qui l’accompagne ?", "ma cousine"], ["Quelle solution entend-on ?", "prendre deux tartes"], ["À quelle heure vont-ils se retrouver ?", "onze heures"], ["Où est leur rendez-vous ?", "près de l’arrêt de bus"]]},
-    {"type": "Dialogue", "titre": "Deux avis sur les pâtisseries", "texte": "— Bonjour Victor, bienvenue sur Radio Montagne.\n— Bonjour, merci pour l’invitation.\n— Vous connaissez bien la ville ? Depuis quand habitez-vous ici ?\n— Depuis le mois de juin. Avant, je vivais à Bienne.\n— J’ai une question sur vos habitudes. Vous aimez acheter une tartelette ?\n— Ça dépend. En général, je préfère partager un millefeuille.\n— Et vous faites ça avec qui ?\n— Avec Fabio. On se retrouve le mercredi vers neuf heures.", "questions": [["Qui est à l’antenne avec la personne qui présente l’émission ?", "Victor"], ["Quelle radio entend-on ?", "Radio Montagne"], ["Depuis quel mois cette personne habite-t-elle ici ?", "juin"], ["Où habitait-elle avant ?", "Bienne"], ["Quelle activité propose la personne au micro ?", "acheter une tartelette"], ["Que préfère faire la personne invitée ?", "partager un millefeuille"], ["Avec qui ?", "Fabio"], ["Quel jour se retrouvent-ils ?", "mercredi"], ["Vers quelle heure ?", "neuf heures"]]},
-    {"type": "Annonce", "titre": "Réussir une crème au citron", "texte": "À la maison de quartier de Bienne, on apprend à réussir une crème au citron. Léon vous montre comment faire jeudi à treize heures. Rendez-vous dans la salle douze, au fond du couloir. Pour participer, apportez des citrons frais. C’est gratuit. Attention, il reste seulement cinq places. Inscrivez-vous auprès d’Eva.", "questions": [["Dans quelle ville a lieu cette activité ?", "Bienne"], ["Que va-t-on apprendre ?", "réussir une crème au citron"], ["Qui va faire la démonstration ?", "Léon"], ["Quel jour ?", "jeudi"], ["À quelle heure ?", "treize heures"], ["Dans quelle salle ?", "douze"], ["Où se trouve la salle ?", "au fond du couloir"], ["Que faut-il apporter ?", "des citrons frais"], ["Quel est le prix ?", "gratuit"], ["Combien de places reste-t-il ?", "cinq"], ["Qui prend les inscriptions ?", "Eva"]]},
-    {"type": "Message", "titre": "Un coup de main pour décorer un gâteau de fête", "texte": "Coucou Rachid, c’est Yara. J’ai promis de venir vendredi pour décorer un gâteau de fête. Est-ce que tu peux me prêter des bougies ? J’ai même regardé au fond du garage, mais il n’y a rien. Je sonne chez toi à huit heures. Si tu dois sortir, laisse tout chez Milo, au premier étage. Préviens-moi par courriel. Merci beaucoup !", "questions": [["Qui demande de l’aide ?", "Yara"], ["À qui s’adresse le message ?", "Rachid"], ["Quel jour faut-il venir ?", "vendredi"], ["Que faut-il faire ?", "décorer un gâteau de fête"], ["Que demande la personne ?", "des bougies"], ["Où a-t-elle déjà cherché ?", "au fond du garage"], ["À quelle heure passe-t-elle ?", "huit heures"], ["Chez qui peut-on laisser les affaires ?", "Milo"], ["À quel étage ?", "Au premier étage"], ["Comment faut-il la prévenir ?", "par courriel"]]},
-    {"type": "Dialogue", "titre": "Avant d’emporter le gâteau", "texte": "— Tu as bien reçu la confirmation sur ton téléphone ?\n— Oui, on se voit dimanche à dix heures et quart.\n— Exact. Et avant ça ?\n— Je dois vérifier le nom sur la boîte avant d’emporter le gâteau.\n— Je peux te faire penser à tout ça ?\n— Oui, s’il te plaît. Envoie-moi un message deux minutes avant.\n— Je contacte qui si je n’ai pas de nouvelles ?\n— Appelle Thomas. On sera ensemble à Bienne.", "questions": [["Quel appareil utilisent les deux personnes ?", "Téléphone"], ["Quel jour est prévu le rendez-vous ?", "dimanche"], ["À quelle heure ?", "dix heures et quart"], ["Que faut-il vérifier ?", "le nom sur la boîte"], ["Avant quelle action ?", "emporter le gâteau"], ["Combien de minutes avant faut-il écrire ?", "deux"], ["Qui faut-il appeler sans réponse ?", "Thomas"], ["Dans quelle ville seront les deux personnes ?", "Bienne"]]},
-    {"type": "Dialogue", "titre": "Couper la tarte en équipe", "texte": "— Rose, tu peux venir jeudi à treize heures ?\n— Oui. C’est moi qui vais couper la tarte ?\n— Exactement. Et moi, je vais servir les éclairs.\n— Tu sais combien de temps on a pour ça ?\n— Une heure. Après, on retrouve Luc pour la pause.\n— Qui s’occupe de la pause ?\n— C’est Julia. Cette fois, on aura du chocolat !\n— Très bien, je prends les gobelets et les serviettes.", "questions": [["Qui doit venir aider ?", "Rose"], ["Quel jour ?", "jeudi"], ["À quelle heure ?", "treize heures"], ["Que doit faire Rose ?", "couper la tarte"], ["Que va faire l’autre personne ?", "servir les éclairs"], ["De combien de temps disposent-ils ?", "Une heure"], ["Qui va les retrouver pendant la pause ?", "Luc"], ["Qui organise la pause ?", "Julia"], ["Qu’y aura-t-il à la pause ?", "du chocolat"], ["Que va prendre Rose ?", "Les gobelets et les serviettes"]]},
-    {"type": "Dialogue", "titre": "Le concours de pâtisserie à Sion", "texte": "— Excusez-moi, je suis bien à la foire ?\n— Oui. C’est la première fois que vous venez à Sion ?\n— Oui, je cherche le concours de pâtisserie. C’est encore loin ?\n— Non, encore deux minutes. Vous voyez une grande horloge ?\n— Oui. Et après, par où je passe ?\n— Allez à droite. Regardez, voilà ma collègue.\n— Vous pouvez me donner son prénom ?\n— Noé. Elle porte un manteau gris. Je vais l’appeler pour vous.", "questions": [["Où commence la conversation ?", "à la foire"], ["De quelle ville parle-t-on ?", "Sion"], ["Que cherche la personne ?", "le concours de pâtisserie"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "une grande horloge"], ["Dans quelle direction faut-il aller ?", "à droite"], ["Comment s’appelle la collègue ?", "Noé"], ["À quoi peut-on la reconnaître ?", "un manteau gris"]]},
-    {"type": "Dialogue", "titre": "La demande de Marc Costa", "texte": "— Bonjour, je viens de recevoir un courriel. Il y a une erreur.\n— Comment vous appelez-vous ?\n— Marc Costa. J’ai fait ma demande lundi.\n— Je vois ici une tarte aux pommes.\n— Non, moi, je voudrais une tarte aux abricots.\n— C’est corrigé. Je vous fais une copie ?\n— Oui, merci. Vous pouvez me l’imprimer ?\n— L’imprimante est en panne. Je vous envoie la copie par courriel avant dix-huit heures.\n— Je note votre prénom pour la prochaine fois. C’est… ?\n— Oui, c’est Rachid.", "questions": [["Qu’est-ce que la personne a reçu ?", "un courriel"], ["Quel est son nom complet ?", "Marc Costa"], ["Quel jour a-t-elle fait sa demande ?", "lundi"], ["Qu’a-t-on noté par erreur ?", "une tarte aux pommes"], ["Que souhaite cette personne ?", "une tarte aux abricots"], ["Pourquoi ne peut-on pas imprimer la copie ?", "L’imprimante est en panne"], ["Comment la copie va-t-elle arriver ?", "Par courriel"], ["Avant quelle heure ?", "dix-huit heures"], ["Qui corrige le dossier ?", "Rachid"]]},
-    {"type": "Dialogue", "titre": "Le chocolat a fondu", "texte": "— Tu as des nouvelles pour mardi ?\n— Oui, Oscar vient de me prévenir. Le chocolat a fondu.\n— On peut faire autrement ?\n— On pourrait peut-être préparer un nouveau glaçage.\n— C’est une bonne idée. Qui va prévenir les personnes inscrites ?\n— Je m’en occupe. Tu peux appeler Inès, toi ?\n— D’accord. Je préfère appeler à seize heures. Avant, Inès travaille.\n— Très bien. Après ça, laisse-moi un mot sur la porte pour me dire si tout va bien.", "questions": [["De quel jour parle-t-on ?", "mardi"], ["Qui vient de donner des nouvelles ?", "Oscar"], ["Qu’apprend-on ?", "Le chocolat a fondu"], ["Quelle solution est proposée ?", "préparer un nouveau glaçage"], ["Qui faut-il prévenir ?", "les personnes inscrites"], ["Quelle personne faut-il appeler ?", "Inès"], ["À quelle heure est prévu l’appel ?", "seize heures"], ["Pourquoi attendre cette heure ?", "Inès travaille"], ["Que faut-il laisser après l’appel ?", "un mot sur la porte"]]}
+    {
+      "type": "Dialogue",
+      "titre": "Le prénom sur le gâteau",
+      "texte": "— Bonjour, je viens pour le gâteau de Lucie.\n— Le gâteau au chocolat avec les fraises ?\n— Oui, je peux regarder ? Il manque une lettre !\n— J’ai écrit Lucy, avec un Y.\n— Ma fille s’appelle Lucie, avec un I et un E.\n— Je vais changer la petite plaque. Il me faut cinq minutes.\n— Merci ! Vous avez des bougies roses ?\n— Oui, en sachet de dix.",
+      "questions": [
+        [
+          "Pour qui est le gâteau ?",
+          "Lucie",
+          "Léa",
+          "Louise"
+        ],
+        [
+          "Quel est le parfum du gâteau ?",
+          "Chocolat",
+          "Citron",
+          "Café"
+        ],
+        [
+          "Quels fruits y a-t-il sur le gâteau ?",
+          "Fraises",
+          "Framboises",
+          "Cerises"
+        ],
+        [
+          "Quelle lettre le pâtissier a-t-il mise à la fin par erreur ?",
+          "Y",
+          "A",
+          "O"
+        ],
+        [
+          "Que va-t-il changer ?",
+          "La petite plaque",
+          "La boîte",
+          "La recette"
+        ],
+        [
+          "Combien de temps lui faut-il ?",
+          "Cinq minutes",
+          "Un quart d’heure",
+          "Une heure"
+        ],
+        [
+          "Quelle couleur de bougies veut la personne ?",
+          "Roses",
+          "Bleues",
+          "Jaunes"
+        ],
+        [
+          "Combien y a-t-il de bougies dans un sachet ?",
+          "Dix",
+          "Huit",
+          "Douze"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Choisir un gâteau · le conseil de Clara",
+      "texte": "— Clara, tu peux me conseiller ?\n— Oui, je suis dans le bus. J’ai encore un quart d’heure de trajet.\n— Je suis à la pâtisserie. Je cherche un gâteau pour ma cousine.\n— Vous êtes combien pour la fête ?\n— Huit. J’aime beaucoup la tarte aux abricots, mais elle est trop petite.\n— Alors prends deux tartes. Je peux t’aider à les porter.\n— Merci ! Tu me retrouves à onze heures ?\n— Oui, près de l’arrêt de bus.",
+      "questions": [
+        [
+          "Qui donne un conseil ?",
+          "Clara",
+          "Jade",
+          "Alice"
+        ],
+        [
+          "Où est-elle ?",
+          "Dans le bus",
+          "Dans le train",
+          "Au bureau"
+        ],
+        [
+          "Combien de temps lui reste-t-il avant d’arriver ?",
+          "Un quart d’heure",
+          "Une heure",
+          "Cinq minutes"
+        ],
+        [
+          "Où est la personne qui appelle ?",
+          "À la pâtisserie",
+          "Au supermarché",
+          "Au restaurant"
+        ],
+        [
+          "Pour qui cherche-t-elle un gâteau ?",
+          "Ma cousine",
+          "Ma mère",
+          "Ma tante"
+        ],
+        [
+          "Combien de personnes seront à la fête ?",
+          "Huit",
+          "Six",
+          "Douze"
+        ],
+        [
+          "À quoi est la tarte ?",
+          "Abricots",
+          "Fraises",
+          "Noix"
+        ],
+        [
+          "Que propose Clara ?",
+          "Deux tartes",
+          "Un grand gâteau",
+          "Des biscuits"
+        ],
+        [
+          "À quelle heure vont-elles se retrouver ?",
+          "Onze heures",
+          "Midi",
+          "Neuf heures"
+        ],
+        [
+          "Quel est le lieu de rendez-vous ?",
+          "Près de l’arrêt de bus",
+          "Devant la poste",
+          "Sur la place"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "Deux avis sur les pâtisseries",
+      "texte": "Je suis Victor. Pour Radio Montagne, je visite les pâtisseries de Bienne pendant le mois de juin. Ce mercredi à neuf heures, j’ai rendez-vous avec Fabio. Moi, j’aime acheter une tartelette pour chaque personne. Lui, il préfère partager un millefeuille. Aujourd’hui, il apporte deux petites fourchettes. Vous devinez ce qu’on va manger ?",
+      "questions": [
+        [
+          "Qui raconte ses visites ?",
+          "Victor",
+          "Antoine",
+          "Luc"
+        ],
+        [
+          "Pour quelle radio travaille-t-il ?",
+          "Radio Montagne",
+          "Radio Lac",
+          "Radio Cité"
+        ],
+        [
+          "Dans quelle ville fait-il ses visites ?",
+          "Bienne",
+          "Bulle",
+          "Bâle"
+        ],
+        [
+          "Pendant quel mois ?",
+          "Juin",
+          "Mars",
+          "Mai"
+        ],
+        [
+          "Quel jour a-t-il rendez-vous ?",
+          "Mercredi",
+          "Samedi",
+          "Lundi"
+        ],
+        [
+          "À quelle heure ?",
+          "Neuf heures",
+          "Midi",
+          "Onze heures"
+        ],
+        [
+          "Avec qui ?",
+          "Fabio",
+          "Pierre",
+          "Olivier"
+        ],
+        [
+          "Que préfère acheter Victor pour chaque personne ?",
+          "Une tartelette",
+          "Un éclair",
+          "Une part de flan"
+        ],
+        [
+          "Quel gâteau son invité aime-t-il partager ?",
+          "Un millefeuille",
+          "Une tarte aux pommes",
+          "Un gâteau au chocolat"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Réussir une crème au citron",
+      "texte": "Envie de réussir une crème au citron ? À Bienne, Léon vous attend jeudi à treize heures. L’atelier a lieu en salle douze, au fond du couloir. Prenez des citrons frais. Tout le reste est fourni. Le cours est gratuit et il reste cinq places. Pour venir, appelez Eva aujourd’hui.",
+      "questions": [
+        [
+          "Quel dessert peut-on apprendre à préparer ?",
+          "Crème",
+          "Tarte",
+          "Glace"
+        ],
+        [
+          "Quel parfum est proposé ?",
+          "Citron",
+          "Chocolat",
+          "Café"
+        ],
+        [
+          "Dans quelle ville ?",
+          "Bienne",
+          "Vevey",
+          "Sierre"
+        ],
+        [
+          "Qui anime l’atelier ?",
+          "Léon",
+          "Julien",
+          "Hugo"
+        ],
+        [
+          "Quel jour ?",
+          "Jeudi",
+          "Mardi",
+          "Lundi"
+        ],
+        [
+          "À quelle heure ?",
+          "Treize heures",
+          "Midi",
+          "Neuf heures"
+        ],
+        [
+          "Quel est le numéro de la salle ?",
+          "Douze",
+          "Quatre",
+          "Six"
+        ],
+        [
+          "Où se trouve la salle ?",
+          "Au fond du couloir",
+          "Près du jardin",
+          "À côté de la sortie"
+        ],
+        [
+          "Que faut-il apporter ?",
+          "Des citrons frais",
+          "Du jus en bouteille",
+          "Du chocolat noir"
+        ],
+        [
+          "Combien coûte le cours ?",
+          "Gratuit",
+          "À dix francs",
+          "À vingt francs"
+        ],
+        [
+          "Combien de personnes peuvent encore s’inscrire ?",
+          "Cinq",
+          "Huit",
+          "Trois"
+        ],
+        [
+          "Qui faut-il appeler ?",
+          "Eva",
+          "Mia",
+          "Anna"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Un coup de main pour décorer un gâteau de fête",
+      "texte": "Coucou Yara, c’est Rachid. Pour la fête de vendredi, je dois décorer un gâteau. Tu peux m’apporter les bougies de couleur ? Elles sont dans la boîte verte, au fond du garage. Je commence demain à huit heures. Si tu viens ce soir, laisse la boîte chez Milo au premier étage. Merci beaucoup !",
+      "questions": [
+        [
+          "À qui parle-t-on ?",
+          "Yara",
+          "Julie",
+          "Lina"
+        ],
+        [
+          "Qui laisse le message ?",
+          "Rachid",
+          "Arthur",
+          "Malik"
+        ],
+        [
+          "Quand la fête a-t-elle lieu ?",
+          "Vendredi",
+          "Lundi",
+          "Mardi"
+        ],
+        [
+          "Que doit-il décorer ?",
+          "Un gâteau",
+          "Une salle",
+          "Une table"
+        ],
+        [
+          "Que demande-t-il à Yara ?",
+          "Bougies",
+          "Ballons",
+          "Rubans"
+        ],
+        [
+          "Dans quoi se trouvent les objets ?",
+          "La boîte verte",
+          "Le sac bleu",
+          "Le carton rouge"
+        ],
+        [
+          "Dans quelle partie de la maison ?",
+          "Garage",
+          "Couloir",
+          "Jardin"
+        ],
+        [
+          "À quelle heure va-t-il commencer ?",
+          "Huit heures",
+          "Midi",
+          "Seize heures"
+        ],
+        [
+          "Chez qui peut-elle déposer la boîte ?",
+          "Milo",
+          "Malo",
+          "Marc"
+        ],
+        [
+          "À quel étage faut-il aller ?",
+          "Premier étage",
+          "Rez-de-chaussée",
+          "Deuxième étage"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Avant d’emporter le gâteau",
+      "texte": "— Thomas, tu vas à Bienne chercher le gâteau dimanche ?\n— Oui, j’ai rendez-vous à dix heures et quart.\n— Avant de partir avec le gâteau, regarde le nom sur la boîte.\n— Pourquoi ?\n— Il y a deux commandes très proches. L’autre gâteau est pour la famille Morel.\n— D’accord. Tu m’envoies une photo de notre commande sur mon téléphone ?\n— Oui, tout de suite !",
+      "questions": [
+        [
+          "Qui va chercher le gâteau ?",
+          "Thomas",
+          "Théo",
+          "Toni"
+        ],
+        [
+          "Dans quelle ville ?",
+          "Bienne",
+          "Sion",
+          "Nyon"
+        ],
+        [
+          "Quel jour ?",
+          "Dimanche",
+          "Jeudi",
+          "Lundi"
+        ],
+        [
+          "À quelle heure ?",
+          "Dix heures et quart",
+          "Onze heures",
+          "Midi"
+        ],
+        [
+          "Que faut-il vérifier ?",
+          "Le nom",
+          "Le prix",
+          "La date"
+        ],
+        [
+          "Sur quoi se trouve cette information ?",
+          "La boîte",
+          "Le ticket",
+          "Le sac"
+        ],
+        [
+          "Combien de commandes se ressemblent ?",
+          "Deux",
+          "Trois",
+          "Six"
+        ],
+        [
+          "Quel est le nom de l’autre famille ?",
+          "Morel",
+          "Blanc",
+          "Fabre"
+        ],
+        [
+          "Sur quel appareil Thomas veut-il recevoir la photo ?",
+          "Téléphone",
+          "Ordinateur",
+          "Téléviseur"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Couper la tarte en équipe",
+      "texte": "Jeudi à treize heures, préparez le buffet. Rose, coupe la tarte en huit parts égales. Luc, sers les éclairs sur le grand plat. Garde les petits gâteaux au chocolat pour Julia, elle les apporte aux enfants. Vous avez une heure pour tout installer. Merci !",
+      "questions": [
+        [
+          "Quel jour prépare-t-on le buffet ?",
+          "Jeudi",
+          "Samedi",
+          "Mardi"
+        ],
+        [
+          "À quelle heure faut-il commencer ?",
+          "Treize heures",
+          "Midi",
+          "Dix heures"
+        ],
+        [
+          "Qui doit couper le dessert ?",
+          "Rose",
+          "Lisa",
+          "Julie"
+        ],
+        [
+          "Quel dessert faut-il couper ?",
+          "Tarte",
+          "Brioche",
+          "Pizza"
+        ],
+        [
+          "Combien de parts faut-il faire ?",
+          "Huit",
+          "Six",
+          "Douze"
+        ],
+        [
+          "Qui doit préparer le grand plat ?",
+          "Luc",
+          "Jean",
+          "Alain"
+        ],
+        [
+          "Que faut-il mettre sur le grand plat ?",
+          "Éclairs",
+          "Croissants",
+          "Biscuits"
+        ],
+        [
+          "Quel est le parfum des petits gâteaux ?",
+          "Chocolat",
+          "Citron",
+          "Café"
+        ],
+        [
+          "Qui va servir les enfants ?",
+          "Julia",
+          "Nina",
+          "Mina"
+        ],
+        [
+          "Combien de temps dure la préparation ?",
+          "Une heure",
+          "Deux heures",
+          "Trente minutes"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le concours de pâtisserie à Sion",
+      "texte": "À la foire de Sion, le concours de pâtisserie commence dans deux minutes. Les participants sont attendus sous la grande horloge, à droite de la scène. Donnez vos gâteaux à Noé. Vous le reconnaîtrez à son tablier gris. Bonne chance à toutes et à tous !",
+      "questions": [
+        [
+          "Où se déroule le concours ?",
+          "Foire",
+          "Fête",
+          "Maison de quartier"
+        ],
+        [
+          "Dans quelle ville ?",
+          "Sion",
+          "Brigue",
+          "Lausanne"
+        ],
+        [
+          "Quel concours va commencer ?",
+          "Pâtisserie",
+          "Dessin",
+          "Cuisine italienne"
+        ],
+        [
+          "Dans combien de temps ?",
+          "Deux minutes",
+          "Dix minutes",
+          "Une heure"
+        ],
+        [
+          "Sous quel repère se retrouvent les participants ?",
+          "La grande horloge",
+          "Le drapeau",
+          "Le toit bleu"
+        ],
+        [
+          "De quel côté de la scène ?",
+          "Droite",
+          "Gauche",
+          "L’entrée"
+        ],
+        [
+          "À qui faut-il donner les gâteaux ?",
+          "Noé",
+          "Hugo",
+          "Théo"
+        ],
+        [
+          "Que porte cette personne ?",
+          "Tablier gris",
+          "Chapeau blanc",
+          "Pull bleu"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "La demande de Marc Costa",
+      "texte": "— Pâtisserie des Lilas, bonjour !\n— Bonjour, c’est Marc Costa. J’ai envoyé un courriel pour ma commande de lundi.\n— Oui, une tarte aux pommes pour quatre personnes.\n— Justement, je préfère les abricots. Vous pouvez changer les fruits ?\n— Oui. Vous avez une autre demande ?\n— Sans amandes, s’il vous plaît. Est-ce qu’elle sera prête à dix-huit heures ?\n— Oui. Vous passez vous-même ?\n— Non, c’est Rachid qui viendra, merci !",
+      "questions": [
+        [
+          "Qui appelle ?",
+          "Marc Costa",
+          "Marc Blanc",
+          "Alain Costa"
+        ],
+        [
+          "Qu’a-t-il envoyé à la pâtisserie ?",
+          "Un courriel",
+          "Un SMS",
+          "Une lettre"
+        ],
+        [
+          "Quel jour est prévu le retrait ?",
+          "Lundi",
+          "Samedi",
+          "Jeudi"
+        ],
+        [
+          "Quels fruits sont prévus au début ?",
+          "Pommes",
+          "Poires",
+          "Fraises"
+        ],
+        [
+          "Pour combien de personnes ?",
+          "Quatre",
+          "Six",
+          "Trois"
+        ],
+        [
+          "Quels fruits demande le client à la place ?",
+          "Abricots",
+          "Framboises",
+          "Cerises"
+        ],
+        [
+          "Quelle précision donne-t-il pour la garniture ?",
+          "Sans amandes",
+          "Avec des noisettes",
+          "Avec des noix"
+        ],
+        [
+          "À quelle heure veut-il la tarte ?",
+          "Dix-huit heures",
+          "Midi",
+          "Quinze heures"
+        ],
+        [
+          "Qui ira la chercher ?",
+          "Rachid",
+          "Pablo",
+          "Luis"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le chocolat a fondu",
+      "texte": "— Oscar, tu as vu le gâteau pour mardi ?\n— Oui. Le chocolat a fondu. Il fait trop chaud dans la voiture.\n— On fait quoi ? Les invités arrivent à seize heures.\n— On va préparer un nouveau glaçage. Il reste une tablette dans le placard.\n— Je demande à Inès de venir nous aider ?\n— Non, elle travaille. Mets plutôt un mot sur la porte pour dire aux autres de nous attendre.\n— D’accord. Je vais chercher de quoi écrire.",
+      "questions": [
+        [
+          "À qui pose-t-on la première question ?",
+          "Oscar",
+          "Rémi",
+          "Jean"
+        ],
+        [
+          "Pour quel jour est prévu le gâteau ?",
+          "Mardi",
+          "Lundi",
+          "Vendredi"
+        ],
+        [
+          "Qu’est-ce qui a fondu ?",
+          "Le chocolat",
+          "Le beurre",
+          "Le sucre"
+        ],
+        [
+          "Où fait-il trop chaud ?",
+          "La voiture",
+          "La cuisine",
+          "La salle"
+        ],
+        [
+          "À quelle heure arrivent les invités ?",
+          "Seize heures",
+          "Midi",
+          "Treize heures"
+        ],
+        [
+          "Quelle solution propose Oscar ?",
+          "Un nouveau glaçage",
+          "Une autre pâte",
+          "Une salade de fruits"
+        ],
+        [
+          "Qui pourrait les aider ?",
+          "Inès",
+          "Ana",
+          "Lise"
+        ],
+        [
+          "Que fait-elle en ce moment ?",
+          "Travaille",
+          "Dort",
+          "Voyage"
+        ],
+        [
+          "Où faut-il mettre le mot ?",
+          "La porte",
+          "Le frigo",
+          "La table"
+        ]
+      ]
+    }
   ],
   "recette": [
-    {"type": "Consigne", "titre": "La pâte de mon père", "texte": "Pour faire les crêpes de mon père, prends un grand bol. Verse deux cents grammes de farine dans le bol. Ajoute trois œufs et un demi-litre de lait. Mélange avec un fouet. Laisse la pâte sur la table pendant vingt minutes. Mon père ajoute un peu de vanille à la fin. Et moi, j’aime les crêpes avec du miel !", "questions": [["Que prépare-t-on ?", "Crêpes"], ["Dans quel récipient ?", "Un grand bol"], ["Quelle quantité de farine faut-il ?", "Deux cents grammes"], ["Combien d’œufs ?", "Trois"], ["Quelle quantité de lait ?", "Un demi-litre"], ["Avec quel ustensile mélange-t-on ?", "Un fouet"], ["Combien de temps faut-il attendre ?", "Vingt minutes"], ["Qu’ajoute le père ?", "Vanille"], ["Avec quoi la personne aime-t-elle ses crêpes ?", "Du miel"]]},
-    {"type": "Conseil", "titre": "La température du four à vérifier", "texte": "Vous écoutez Radio Cité. Au micro, Alexandre. Voici le conseil d’Emir, qui habite à Lausanne. « Avant d’enfourner le gâteau, je préfère vérifier la température du four. J’ai appris ça avec mon cousin. » Merci pour cette idée ! Pour proposer votre conseil, téléphonez avant samedi. Laissez un message de neuf secondes avec votre prénom.", "questions": [["Quelle radio entend-on ?", "Radio Cité"], ["Qui est au micro ?", "Alexandre"], ["Qui donne le conseil ?", "Emir"], ["Où habite cette personne ?", "Lausanne"], ["Que conseille-t-elle de vérifier ?", "la température du four"], ["Avant de faire quoi ?", "enfourner le gâteau"], ["Avec qui a-t-elle appris cela ?", "mon cousin"], ["Jusqu’à quel jour peut-on participer ?", "samedi"], ["Quelle est la durée du message demandé ?", "neuf secondes"], ["Quelle information personnelle faut-il donner ?", "Prénom"]]},
-    {"type": "Dialogue", "titre": "Doubler les quantités de la recette avec Clara", "texte": "— Allô, Clara ? C’est Line. Tu peux me donner un conseil ?\n— Oui, tu es où ?\n— Je suis dans la cuisine. Je voudrais doubler les quantités de la recette.\n— Et ça ne va pas ?\n— Il reste seulement deux œufs sur quatre.\n— Personne ne peut t’aider sur place ?\n— Oui, on me conseille une chose. Je peux préparer une demi-portion.\n— Si tu veux, je te rejoins.\n— Ce serait gentil ! Tu peux venir vite ?\n— Dans vingt minutes. Je viens en tram.", "questions": [["Qui reçoit l’appel ?", "Clara"], ["Qui téléphone ?", "Line"], ["Où se trouve la personne qui appelle ?", "dans la cuisine"], ["Que voudrait-elle faire ?", "doubler les quantités de la recette"], ["Quel est le problème ?", "Il reste seulement deux œufs sur quatre"], ["Quelle solution propose-t-on sur place ?", "préparer une demi-portion"], ["Dans combien de temps arrive l’autre personne ?", "vingt minutes"], ["Comment vient-elle ?", "en tram"]]},
-    {"type": "Dialogue", "titre": "Le cours de cuisine à Payerne", "texte": "— Excusez-moi, je suis bien au centre de loisirs ?\n— Oui. Vous venez pour la première fois à Payerne ?\n— Oui, je cherche le cours de cuisine. C’est encore loin ?\n— Non, encore deux minutes. Vous voyez un petit kiosque ?\n— D’accord. Je prends quelle direction après ?\n— Allez à gauche. Vous voyez ma collègue là-bas ?\n— Quel est son prénom ?\n— Yara. Elle porte une casquette noire. Je vais l’appeler pour vous.", "questions": [["Où commence la conversation ?", "au centre de loisirs"], ["De quelle ville parle-t-on ?", "Payerne"], ["Que cherche la personne ?", "le cours de cuisine"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "un petit kiosque"], ["Dans quelle direction faut-il aller ?", "à gauche"], ["Comment s’appelle la collègue ?", "Yara"], ["À quoi peut-on la reconnaître ?", "une casquette noire"]]},
-    {"type": "Dialogue", "titre": "Peser la farine", "texte": "— Tu es libre samedi ?\n— Avec plaisir. Tu as besoin de quoi ?\n— Je dois peser la farine. Tu peux venir à seize heures et demie ?\n— D’accord. Je viens les mains vides ? Il faut du matériel ?\n— Oui, il nous faut une balance. Regarde à côté de la porte.\n— Je vais voir. Je viens avec Sara, ça va ?\n— Bien sûr ! Je vous retrouve à côté de la pharmacie. Vous venez comment ?\n— On arrive en tram.", "questions": [["Quel jour demande-t-on de l’aide ?", "samedi"], ["Quelle est la tâche prévue ?", "peser la farine"], ["À quelle heure faut-il venir ?", "seize heures et demie"], ["Que faut-il apporter ?", "une balance"], ["Où faut-il chercher ?", "à côté de la porte"], ["Qui vient aussi ?", "Sara"], ["Où est le rendez-vous ?", "à côté de la pharmacie"], ["Comment arrivent les deux personnes ?", "en tram"]]},
-    {"type": "Annonce", "titre": "Mesurer le lait", "texte": "À la maison de quartier de Lausanne, on apprend à mesurer le lait. Aline vous montre comment faire mardi à dix heures et quart. Rendez-vous dans la salle trois, au premier étage. Pour participer, apportez un verre gradué. La séance coûte quinze francs. Attention, il reste seulement quatre places. Inscrivez-vous auprès de Léon.", "questions": [["Dans quelle ville a lieu cette activité ?", "Lausanne"], ["Que va-t-on apprendre ?", "mesurer le lait"], ["Qui va faire la démonstration ?", "Aline"], ["Quel jour ?", "mardi"], ["À quelle heure ?", "dix heures et quart"], ["Dans quelle salle ?", "trois"], ["Où se trouve la salle ?", "au premier étage"], ["Que faut-il apporter ?", "un verre gradué"], ["Quel est le prix ?", "quinze francs"], ["Combien de places reste-t-il ?", "quatre"], ["Qui prend les inscriptions ?", "Léon"]]},
-    {"type": "Annonce", "titre": "Casser les œufs avec le groupe", "texte": "Écoutez bien, on commence à neuf heures et demie. Je vous donne le programme de lundi. Le premier groupe, avec Sonia, va casser les œufs. Le deuxième groupe va mélanger la pâte avec Issa. Vous avez une heure. Après, rendez-vous à côté de la pharmacie pour la pause. Merci à Kate qui apporte des croissants.", "questions": [["À quelle heure commence le travail ?", "neuf heures et demie"], ["Pour quel jour est ce programme ?", "lundi"], ["Qui est avec le premier groupe ?", "Sonia"], ["Quelle est la première tâche ?", "casser les œufs"], ["Que va faire le deuxième groupe ?", "mélanger la pâte"], ["Avec qui travaille le deuxième groupe ?", "Issa"], ["Combien de temps dure le travail ?", "Une heure"], ["Où a lieu la pause ?", "à côté de la pharmacie"], ["Qui apporte quelque chose pour la pause ?", "Kate"], ["Qu’apporte cette personne ?", "des croissants"]]},
-    {"type": "Dialogue", "titre": "Le carnet d’Eva · Les recettes et les quantités", "texte": "— Eva, tu as bien noté ma demande ?\n— Oui, sur la page de vendredi. Attends, je prends mon carnet.\n— Je peux vérifier avec toi ?\n— J’ai mis cent grammes de sucre. C’est juste ?\n— Ce n’est pas ça. Moi, je veux cinquante grammes de sucre !\n— Excuse-moi, c’est la demande de Jean. Je prends une nouvelle page.\n— Merci. Tu peux prévenir Sara aussi ?\n— Oui, je passe chez Sara à dix heures, en sortant du travail.", "questions": [["Qui a le carnet ?", "Eva"], ["Sur la page de quel jour est la note ?", "vendredi"], ["Qu’est-ce qui est écrit au début ?", "cent grammes de sucre"], ["Quelle est la bonne demande ?", "cinquante grammes de sucre"], ["À qui correspond la première demande ?", "Jean"], ["Qui faut-il aussi prévenir ?", "Sara"], ["À quelle heure est prévue la visite ?", "dix heures"], ["Après quelle activité ?", "En sortant du travail"]]},
-    {"type": "Message", "titre": "Il manque deux œufs", "texte": "Allô Pierre, ici Raphaël. Il manque deux œufs. Tu peux prévenir les nouveaux membres ? Je propose une solution. On peut faire la moitié de la recette. Pour le moment, Jonas est avec moi. On attend ta réponse avant quatorze heures. Tu peux nous laisser un SMS. Merci, à tout à l’heure !", "questions": [["À qui s’adresse le message ?", "Pierre"], ["Qui appelle ?", "Raphaël"], ["Quelle est la nouvelle ?", "Il manque deux œufs"], ["Qui faut-il prévenir ?", "les nouveaux membres"], ["Que propose la personne qui appelle ?", "faire la moitié de la recette"], ["Qui est avec elle ?", "Jonas"], ["Avant quelle heure faut-il répondre ?", "quatorze heures"], ["Que peut-on laisser comme réponse ?", "un SMS"]]},
-    {"type": "Portrait", "titre": "Deux avis sur les recettes et les quantités", "texte": "Je m’appelle Rose, j’ai quarante ans et je vis à Lausanne. Avec Loris, on se voit le mercredi. On n’a pas encore décidé pour cette fois. Loris veut utiliser du beurre. Moi, j’aimerais mieux mettre deux cuillères d’huile. On va demander l’avis de Sonia. On se retrouve à onze heures et demie pour décider ensemble.", "questions": [["Qui parle ?", "Rose"], ["Quel âge a cette personne ?", "quarante ans"], ["Où habite-t-elle ?", "Lausanne"], ["Quel est le prénom de la personne qu’elle voit chaque semaine ?", "Loris"], ["Quel jour se voient-elles ?", "mercredi"], ["Que veut faire Loris ?", "utiliser du beurre"], ["Quelle est l’autre proposition ?", "mettre deux cuillères d’huile"], ["À qui vont-elles demander un avis ?", "Sonia"], ["À quelle heure vont-elles se retrouver ?", "onze heures et demie"]]}
+    {
+      "type": "Monologue",
+      "titre": "La pâte de mon père",
+      "texte": "Pour faire les crêpes de mon père, je prends un grand bol. Je verse deux cents grammes de farine dans le bol. J’ajoute trois œufs et un demi-litre de lait. Je mélange avec un fouet. Je laisse la pâte sur la table pendant vingt minutes. Mon père ajoute un peu de vanille à la fin. Et moi, j’aime les crêpes avec du miel !",
+      "questions": [
+        [
+          "Quelle spécialité fait le père ?",
+          "Crêpes",
+          "Gaufres",
+          "Galettes"
+        ],
+        [
+          "Quel récipient faut-il prendre ?",
+          "Un grand bol",
+          "Une petite tasse",
+          "Une casserole"
+        ],
+        [
+          "Quelle quantité de farine faut-il ?",
+          "Deux cents grammes",
+          "Cent cinquante grammes",
+          "Cinquante grammes"
+        ],
+        [
+          "Combien d’œufs faut-il ajouter ?",
+          "Trois",
+          "Quatre",
+          "Six"
+        ],
+        [
+          "Quelle quantité de lait faut-il ?",
+          "Un demi-litre",
+          "Un litre",
+          "Un verre"
+        ],
+        [
+          "Avec quel ustensile faut-il mélanger ?",
+          "Un fouet",
+          "Une cuillère",
+          "Une fourchette"
+        ],
+        [
+          "Combien de temps faut-il laisser reposer la pâte ?",
+          "Vingt minutes",
+          "Une heure",
+          "Dix minutes"
+        ],
+        [
+          "Qu’ajoute le père à la fin ?",
+          "Vanille",
+          "Cannelle",
+          "Confiture"
+        ],
+        [
+          "Avec quoi la personne aime-t-elle manger ses crêpes ?",
+          "Du miel",
+          "Du chocolat",
+          "Du sucre"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "La température du four à vérifier",
+      "texte": "— Émir, ça sent le brûlé ! Tu as mis le gâteau au four ?\n— Pas encore, Alexandre. Il y a un bout de papier au fond.\n— Éteins le four. On va attendre qu’il soit froid pour le nettoyer.\n— D’accord. Tu peux relire la recette de mon cousin ? Pour le gâteau aux pommes, c’est quelle température ?\n— Cent quatre-vingts degrés. Tu as mis plus ?\n— Oui, j’ai tourné le bouton à deux cent vingt degrés.\n— Et quand le four sera propre, on met le gâteau combien de temps ?\n— Trente minutes. C’est écrit en bas de la page.",
+      "questions": [
+        [
+          "Qui a réglé le four ?",
+          "Émir",
+          "Idris",
+          "Carlos"
+        ],
+        [
+          "Comment s’appelle la personne qui parle à Émir ?",
+          "Alexandre",
+          "Simon",
+          "Didier"
+        ],
+        [
+          "Qu’y a-t-il au fond du four ?",
+          "Papier",
+          "Fromage",
+          "Pain"
+        ],
+        [
+          "Comment doit être le four avant le nettoyage ?",
+          "Froid",
+          "Chaud",
+          "Tiède"
+        ],
+        [
+          "De qui vient la recette ?",
+          "Mon cousin",
+          "Ma tante",
+          "Mon frère"
+        ],
+        [
+          "Quel fruit y a-t-il dans le gâteau ?",
+          "Pommes",
+          "Poires",
+          "Noix"
+        ],
+        [
+          "Quelle température indique la recette ?",
+          "Cent quatre-vingts degrés",
+          "Deux cents degrés",
+          "Cent cinquante degrés"
+        ],
+        [
+          "Quelle température Émir a-t-il choisie par erreur ?",
+          "Deux cent vingt degrés",
+          "Cent quarante degrés",
+          "Cent soixante degrés"
+        ],
+        [
+          "Combien de temps doit cuire le gâteau ?",
+          "Trente minutes",
+          "Une heure",
+          "Vingt minutes"
+        ],
+        [
+          "En bas de quoi est indiqué le temps de cuisson ?",
+          "La page",
+          "La boîte",
+          "La photo"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Doubler les quantités de la recette avec Clara",
+      "texte": "— Clara, c’est Line. Je suis dans la cuisine. Pour le goûter, je veux doubler la recette.\n— Pour combien de personnes ?\n— Pour huit. Il me faut quatre œufs, mais il en reste seulement deux.\n— Alors prépare la moitié de ce que tu voulais faire. Je m’occupe du reste.\n— Tu peux passer acheter des œufs ?\n— Oui. J’arrive dans vingt minutes, en tram.\n— Super, je commence la première pâte maintenant.",
+      "questions": [
+        [
+          "Qui reçoit l’appel ?",
+          "Clara",
+          "Sonia",
+          "Lise"
+        ],
+        [
+          "Qui téléphone ?",
+          "Line",
+          "Maëlle",
+          "Manon"
+        ],
+        [
+          "Où se trouve Line ?",
+          "Dans la cuisine",
+          "Au magasin",
+          "Au bureau"
+        ],
+        [
+          "Pour combien de personnes veut-elle cuisiner ?",
+          "Huit",
+          "Dix",
+          "Douze"
+        ],
+        [
+          "Combien d’œufs lui faut-il en tout ?",
+          "Quatre",
+          "Six",
+          "Trois"
+        ],
+        [
+          "Combien lui en reste-t-il ?",
+          "Deux",
+          "Cinq",
+          "Sept"
+        ],
+        [
+          "Quelle partie de la quantité prévue peut-elle préparer tout de suite ?",
+          "La moitié",
+          "Un quart",
+          "Le tiers"
+        ],
+        [
+          "Dans combien de temps Clara arrive-t-elle ?",
+          "Vingt minutes",
+          "Une heure",
+          "Cinq minutes"
+        ],
+        [
+          "Comment se déplace Clara ?",
+          "En tram",
+          "À pied",
+          "En voiture"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le cours de cuisine à Payerne",
+      "texte": "— Bonjour ! Je suis bien au centre de loisirs de Payerne ?\n— Oui. Vous venez pour le cours de cuisine ?\n— Oui. Je dois apporter un tablier ou vous en avez ici ?\n— On vous prête tout. Vous voyez le petit kiosque dans la cour ?\n— Oui. C’est par là ?\n— Exactement. Prenez la porte à gauche. Yara vous attend avec son groupe.\n— Comment je la reconnais ?\n— Elle porte une casquette noire et elle tient le livre de recettes.",
+      "questions": [
+        [
+          "Dans quel établissement se passe le cours ?",
+          "Centre de loisirs",
+          "Collège",
+          "Marché"
+        ],
+        [
+          "Dans quelle ville ?",
+          "Payerne",
+          "Lausanne",
+          "Morges"
+        ],
+        [
+          "Quel cours vient suivre la personne ?",
+          "Cuisine",
+          "Dessin",
+          "Français"
+        ],
+        [
+          "Quel objet la personne pense-t-elle devoir apporter ?",
+          "Un tablier",
+          "Un bol",
+          "Une balance"
+        ],
+        [
+          "Quel repère se trouve dans la cour ?",
+          "Le petit kiosque",
+          "Le banc rouge",
+          "Le panneau bleu"
+        ],
+        [
+          "Quelle porte doit-elle prendre ?",
+          "À gauche",
+          "À droite",
+          "En face"
+        ],
+        [
+          "Qui attend le groupe ?",
+          "Yara",
+          "Mina",
+          "Fatou"
+        ],
+        [
+          "Que porte cette personne ?",
+          "Une casquette noire",
+          "Une blouse rouge",
+          "Un foulard bleu"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Peser la farine",
+      "texte": "— Sara, tu fais le pain pour samedi ?\n— Oui, je commence à seize heures et demie. Tu peux m’aider à peser la farine ?\n— Bien sûr. Où est la balance ?\n— Sur l’étagère, à côté de la porte.\n— J’ai posé le bol. Je verse tout le paquet ?\n— Non ! Appuie d’abord sur le bouton pour revenir à zéro. Ensuite, verse doucement jusqu’à cinq cents grammes.\n— Ça y est. Je garde le reste pour demain.",
+      "questions": [
+        [
+          "Qui fait le pain ?",
+          "Sara",
+          "Ève",
+          "Clara"
+        ],
+        [
+          "Pour quel jour ?",
+          "Samedi",
+          "Dimanche",
+          "Mardi"
+        ],
+        [
+          "À quelle heure va-t-elle commencer ?",
+          "Seize heures et demie",
+          "Midi",
+          "Dix heures"
+        ],
+        [
+          "Quel ingrédient faut-il peser ?",
+          "La farine",
+          "Le sucre",
+          "Le beurre"
+        ],
+        [
+          "Quel instrument va servir ?",
+          "La balance",
+          "Le saladier",
+          "Le verre gradué"
+        ],
+        [
+          "À côté de quoi se trouve-t-il ?",
+          "La porte",
+          "La fenêtre",
+          "La cuisinière"
+        ],
+        [
+          "Quel nombre faut-il voir avant de verser ?",
+          "Zéro",
+          "Dix",
+          "Vingt"
+        ],
+        [
+          "Combien de farine faut-il verser ?",
+          "Cinq cents grammes",
+          "Deux cents grammes",
+          "Cent grammes"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Mesurer le lait",
+      "texte": "Vous cuisinez à Lausanne ? Venez apprendre à mesurer le lait avec Aline. On se retrouve mardi à dix heures et quart, en salle trois, au premier étage. Apportez un verre gradué. Pour quinze francs, vous préparez la pâte et vous repartez avec quatre crêpes. Appelez Léon pour vous inscrire !",
+      "questions": [
+        [
+          "Où a lieu l’atelier ?",
+          "Lausanne",
+          "Nyon",
+          "Sion"
+        ],
+        [
+          "Qu’apprend-on à mesurer ?",
+          "Le lait",
+          "La farine",
+          "Le beurre"
+        ],
+        [
+          "Qui va montrer comment faire ?",
+          "Aline",
+          "Marie",
+          "Pauline"
+        ],
+        [
+          "Quel jour ?",
+          "Mardi",
+          "Jeudi",
+          "Samedi"
+        ],
+        [
+          "À quelle heure ?",
+          "Dix heures et quart",
+          "Midi",
+          "Neuf heures"
+        ],
+        [
+          "Quel est le numéro de la salle ?",
+          "Trois",
+          "Deux",
+          "Six"
+        ],
+        [
+          "À quel étage ?",
+          "Premier étage",
+          "Deuxième étage",
+          "Rez-de-chaussée"
+        ],
+        [
+          "Quel objet faut-il apporter ?",
+          "Un verre gradué",
+          "Une bouteille vide",
+          "Une balance"
+        ],
+        [
+          "Quel est le prix de l’atelier ?",
+          "Quinze francs",
+          "Vingt francs",
+          "Trente francs"
+        ],
+        [
+          "Combien de crêpes peut-on rapporter ?",
+          "Quatre",
+          "Cinq",
+          "Huit"
+        ],
+        [
+          "Qui s’occupe des inscriptions ?",
+          "Léon",
+          "Simon",
+          "André"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Casser les œufs avec le groupe",
+      "texte": "Lundi, la cuisine ouvre à neuf heures et demie. Sonia, commence par casser trois œufs, un par un, dans une tasse. Vérifie qu’il ne reste pas de coquille. Verse ensuite les œufs dans le saladier. Issa, mélange la pâte avec une cuillère en bois. Le groupe a une heure avant l’arrivée de Kate.",
+      "questions": [
+        [
+          "Quel jour le groupe va-t-il cuisiner ?",
+          "Lundi",
+          "Mardi",
+          "Samedi"
+        ],
+        [
+          "À quelle heure ouvre la cuisine ?",
+          "Neuf heures et demie",
+          "Midi",
+          "Huit heures"
+        ],
+        [
+          "Qui doit casser les œufs ?",
+          "Sonia",
+          "Julie",
+          "Nora"
+        ],
+        [
+          "Combien d’œufs faut-il casser ?",
+          "Trois",
+          "Six",
+          "Quatre"
+        ],
+        [
+          "Dans quoi faut-il les casser un par un ?",
+          "Une tasse",
+          "Une casserole",
+          "Une assiette"
+        ],
+        [
+          "Que faut-il éviter de laisser dans les œufs ?",
+          "Coquille",
+          "Farine",
+          "Beurre"
+        ],
+        [
+          "Où faut-il les verser ensuite ?",
+          "Le saladier",
+          "Le moule",
+          "Le verre"
+        ],
+        [
+          "Qui mélange la pâte ?",
+          "Issa",
+          "Yanis",
+          "Julien"
+        ],
+        [
+          "Quel ustensile faut-il utiliser ?",
+          "Une cuillère en bois",
+          "Un fouet",
+          "Une fourchette"
+        ],
+        [
+          "Combien de temps reste-t-il avant l’arrivée de Kate ?",
+          "Une heure",
+          "Vingt minutes",
+          "Deux heures"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le carnet d’Eva · Les recettes et les quantités",
+      "texte": "— Eva, je voudrais refaire ton gâteau de vendredi. Tu as la recette ?\n— Oui, dans mon carnet. C’est la recette de Jean.\n— Je vois cent grammes de sucre. Tu as mis tout ça ?\n— Non. Pour Sara, je fais un gâteau moins sucré. Je mets seulement cinquante grammes.\n— Je peux copier ta recette demain à dix heures ?\n— Je ne suis pas là le matin. Je t’apporte le carnet en sortant du travail.\n— Merci, je note déjà la quantité de sucre !",
+      "questions": [
+        [
+          "Qui a préparé le gâteau ?",
+          "Eva",
+          "Anna",
+          "Lucy"
+        ],
+        [
+          "Quel jour a-t-elle fait le gâteau ?",
+          "Vendredi",
+          "Mercredi",
+          "Lundi"
+        ],
+        [
+          "Où est la recette ?",
+          "Mon carnet",
+          "Mon téléphone",
+          "Ma boîte"
+        ],
+        [
+          "De qui vient la recette ?",
+          "Jean",
+          "Paul",
+          "Luc"
+        ],
+        [
+          "Quelle quantité de sucre indique la recette ?",
+          "Cent grammes",
+          "Vingt grammes",
+          "Trente grammes"
+        ],
+        [
+          "Pour qui Eva met-elle moins de sucre ?",
+          "Sara",
+          "Julie",
+          "Ana"
+        ],
+        [
+          "Combien de sucre Eva utilise-t-elle ?",
+          "Cinquante grammes",
+          "Quarante grammes",
+          "Soixante grammes"
+        ],
+        [
+          "Quelle heure propose la personne pour copier la recette ?",
+          "Dix heures",
+          "Midi",
+          "Quinze heures"
+        ],
+        [
+          "Quand Eva va-t-elle finalement apporter le carnet ?",
+          "En sortant du travail",
+          "Avant le repas de midi",
+          "Au réveil"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Il manque deux œufs",
+      "texte": "Bonjour Raphaël, c’est Pierre. Pour l’atelier des nouveaux membres, il manque deux œufs. J’ai de quoi faire la moitié de la recette. Est-ce que Jonas peut apporter les œufs qui manquent avant quatorze heures ? Envoie-moi un SMS pour me dire si je dois en acheter. Merci !",
+      "questions": [
+        [
+          "Qui reçoit le message ?",
+          "Raphaël",
+          "Luc",
+          "Éric"
+        ],
+        [
+          "Qui appelle ?",
+          "Pierre",
+          "André",
+          "Jean"
+        ],
+        [
+          "Pour qui est l’atelier ?",
+          "Nouveaux membres",
+          "Étudiants",
+          "Parents"
+        ],
+        [
+          "Combien d’œufs manque-t-il ?",
+          "Deux",
+          "Trois",
+          "Cinq"
+        ],
+        [
+          "Quelle partie de la recette peut-on déjà faire ?",
+          "La moitié",
+          "Le quart",
+          "Le tiers"
+        ],
+        [
+          "Qui peut apporter les œufs ?",
+          "Jonas",
+          "Laurent",
+          "Marc"
+        ],
+        [
+          "Avant quelle heure ?",
+          "Quatorze heures",
+          "Midi",
+          "Seize heures"
+        ],
+        [
+          "Comment faut-il répondre ?",
+          "Un SMS",
+          "Un courriel",
+          "Une photo"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Deux avis sur les recettes et les quantités",
+      "texte": "Un message pour le cours de cuisine de Lausanne. Ce mercredi, on compare deux recettes de gâteau au yaourt. Rose utilise du beurre. Loris préfère mettre deux cuillères d’huile. Vous pouvez goûter les deux gâteaux à onze heures et demie. Donnez votre avis à Sonia avant de partir.",
+      "questions": [
+        [
+          "Dans quelle ville a lieu le cours ?",
+          "Lausanne",
+          "Fribourg",
+          "Bienne"
+        ],
+        [
+          "Quel jour va-t-on comparer les recettes ?",
+          "Mercredi",
+          "Lundi",
+          "Vendredi"
+        ],
+        [
+          "Quel dessert prépare le groupe ?",
+          "Gâteau au yaourt",
+          "Pain aux noix",
+          "Tarte aux pommes"
+        ],
+        [
+          "Qui fait la première recette ?",
+          "Rose",
+          "Jeanne",
+          "Alice"
+        ],
+        [
+          "Quel ingrédient utilise cette personne ?",
+          "Du beurre",
+          "Du lait",
+          "De la crème"
+        ],
+        [
+          "Qui fait la seconde recette ?",
+          "Loris",
+          "Luc",
+          "Samuel"
+        ],
+        [
+          "Combien de cuillères ajoute-t-il ?",
+          "Deux",
+          "Trois",
+          "Cinq"
+        ],
+        [
+          "Que contiennent ces cuillères ?",
+          "Huile",
+          "Eau",
+          "Extrait de vanille"
+        ],
+        [
+          "À quelle heure a lieu la dégustation ?",
+          "Onze heures et demie",
+          "Neuf heures",
+          "Midi"
+        ],
+        [
+          "À qui peut-on donner son avis ?",
+          "Sonia",
+          "Nadia",
+          "Manon"
+        ]
+      ]
+    }
   ]
 }

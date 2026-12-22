@@ -6,7 +6,7 @@ Dans les paramètres de la compréhension orale, choisir une écoute et ouvrir *
 
 | Niveau | Sous-thèmes | Textes à enregistrer | Questions corrigées | Pistes enregistrées proposées |
 | --- | ---: | ---: | ---: | ---: |
-| A1 | 81 | 810 | 7 212 | 113 |
+| A1 | 81 | 810 | 7 222 | 113 |
 | A2 | 55 | 550 | 5 027 | 61 |
 
 Les colonnes comptent les propositions dans les fiches. Une même piste existante peut servir dans plusieurs sous-thèmes. Les dialogues, annonces, messages et chroniques à enregistrer complètent les anciennes pistes retenues. Certaines situations reprennent les lectures et les dialogues du parcours pour une reprise orale.
@@ -80,6 +80,17 @@ Chaque question permet une réponse écrite ou un QCM à trois choix. Seule la r
 | Commander un plat sans viande | Vérifier les ingrédients et comprendre quelle solution convient à la personne qui commande. | 88 | `fle-co-a1-l11-01` à `10` |
 | Choisir une boisson | Repérer la boisson, sa préparation, le prix ou la quantité à servir. | 93 | `fle-co-boissons-01` à `10` |
 | Les fruits et les légumes | Identifier les produits choisis, comprendre un prix et suivre les consignes de pesée. | 94 | `fle-co-marche-01` à `10` |
+
+## A1.14 · Une tarte pour combien ?
+
+[Les 40 textes à enregistrer](../../src/fle/co/a1-14.json) portent sur les achats en boulangerie et les recettes. Chaque sous-thème comprend cinq dialogues, une annonce, une consigne, un message, un monologue et une publicité. Les 370 questions ont une réponse courte et deux autres choix pour le QCM. L’élève retrouve la bonne réponse dans l’écoute sans avoir à faire de calcul.
+
+| Sous-thème | Objectif d’écoute | Questions | Références |
+| --- | --- | ---: | --- |
+| Le pain et les sandwichs | Identifier la garniture, la quantité et l’heure retenue pour retirer une commande. | 94 | `fle-co-a1-l12-01` à `10` |
+| Les viennoiseries | Distinguer le nombre total de pièces et le nombre demandé pour chaque variété. | 90 | `fle-co-viennoiseries-01` à `10` |
+| Les pâtisseries | Vérifier un prénom, une décoration ou la garniture d’un gâteau de fête. | 94 | `fle-co-patisseries-01` à `10` |
+| Les recettes et les quantités | Relever une mesure, une température et un temps de cuisson, ou comparer deux versions d’une recette. | 92 | `fle-co-recette-01` à `10` |
 
 ## Écriture et enregistrement
 
