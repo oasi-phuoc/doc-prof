@@ -6,7 +6,7 @@ Dans les paramètres de la compréhension orale, choisir une écoute et ouvrir *
 
 | Niveau | Sous-thèmes | Textes à enregistrer | Questions corrigées | Pistes enregistrées proposées |
 | --- | ---: | ---: | ---: | ---: |
-| A1 | 81 | 810 | 7 179 | 113 |
+| A1 | 81 | 810 | 7 205 | 113 |
 | A2 | 55 | 550 | 5 027 | 61 |
 
 Les colonnes comptent les propositions dans les fiches. Une même piste existante peut servir dans plusieurs sous-thèmes. Les dialogues, annonces, messages et chroniques à enregistrer complètent les anciennes pistes retenues. Certaines situations reprennent les lectures et les dialogues du parcours pour une reprise orale.
@@ -57,6 +57,19 @@ Chaque question permet une réponse écrite ou un QCM à trois choix. Seule la r
 | Les outils du bureau | Identifier le matériel demandé et comprendre une consigne d’impression ou de rangement. | 90 | `fle-co-outilsBureau-01` à `10` |
 | Les collègues | Reconnaître une personne, son service et ses horaires, repérer une qualité ou un geste d’entraide. | 90 | `fle-co-a1-l09-01` à `10` |
 | Dans l’entreprise | Savoir à qui s’adresser, où aller et quoi apporter pour une visite ou une réunion. | 91 | `fle-co-entreprise-01` à `10` |
+
+## A1.12 · Ça me plaît !
+
+[Les 60 textes à enregistrer](../../src/fle/co/a1-12.json) font travailler les achats et le choix d’une tenue. Chaque sous-thème propose cinq dialogues à deux voix, une annonce, une consigne, un message, un monologue et une publicité. Pour les 526 questions, la réponse peut être écrite ou choisie parmi trois propositions. Une seule est prononcée dans l’écoute.
+
+| Sous-thème | Objectif d’écoute | Questions | Références |
+| --- | --- | ---: | --- |
+| Essayer un vêtement | Retrouver une taille, une mesure ou une retouche à demander après un essayage. | 86 | `fle-co-a1-l10-01` à `10` |
+| Choisir un cadeau | Distinguer les souhaits du destinataire, le prix et le cadeau finalement retenu. | 88 | `fle-co-cadeaux-01` à `10` |
+| Choisir une couleur | Utiliser une couleur ou une nuance pour reconnaître un objet ou corriger une commande. | 88 | `fle-co-couleurs-01` à `10` |
+| Les accessoires | Repérer les détails qui permettent de choisir, de retrouver ou d’échanger un accessoire. | 87 | `fle-co-accessoires-01` à `10` |
+| Les matières | Associer un tissu à un vêtement, à une sensation ou à un usage. | 87 | `fle-co-matieres-01` à `10` |
+| Les vêtements et les accessoires | Identifier la tenue adaptée au travail, à la météo, à une visite ou à une activité sportive. | 90 | `fle-co-tenue-01` à `10` |
 
 ## Écriture et enregistrement
 

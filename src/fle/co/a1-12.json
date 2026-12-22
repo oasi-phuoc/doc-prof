@@ -1,74 +1,3590 @@
 {
   "a1-l10": [
-    {"type": "Dialogue", "titre": "Essayer un pantalon avec Kate", "texte": "— Allô, Kate ? C’est Joël. Tu peux me rendre un service ?\n— Tu m’appelles d’où ?\n— Je suis dans la boutique. Je voudrais essayer un pantalon.\n— Et alors ?\n— La taille 40 est trop grande.\n— Tu as déjà parlé à quelqu’un ?\n— Oui, on m’a donné une idée. Je vais demander la taille 38.\n— Tu veux que je vienne avec toi ?\n— Ce serait gentil ! Tu peux venir vite ?\n— Dans dix minutes. Je viens en taxi.", "questions": [["Qui reçoit l’appel ?", "Kate"], ["Qui téléphone ?", "Joël"], ["Où se trouve la personne qui appelle ?", "dans la boutique"], ["Que voudrait-elle faire ?", "essayer un pantalon"], ["Quel est le problème ?", "La taille 40 est trop grande"], ["Quelle solution propose-t-on sur place ?", "demander la taille 38"], ["Dans combien de temps arrive l’autre personne ?", "dix minutes"], ["Comment vient-elle ?", "en taxi"]]},
-    {"type": "Chronique", "titre": "En selle devant la boutique", "texte": "Voici Paola pour notre rendez-vous du matin. Marc écrit au magasin de Lausanne. « Merci de me laisser essayer le pantalon gris dehors sur mon vélo. Je livre des repas. Assis sur la selle, je sens que le pantalon serre aux genoux. Je vous le rends. En attendant votre modèle large de jeudi, je travaille en short. »", "questions": [["Qui présente cette histoire ?", "Paola"], ["À qui le livreur écrit-il ?", "au magasin"], ["Quel vêtement gris teste le livreur ?", "pantalon"], ["Où Marc fait-il son essai ?", "dehors"], ["Que livre Marc à Lausanne ?", "des repas"], ["Où le pantalon gêne-t-il Marc ?", "aux genoux"], ["Quand arrive le pantalon large ?", "jeudi"], ["Que porte Marc pour ses livraisons après le test ?", "short"]]},
-    {"type": "Chronique", "titre": "Le coin des costumes", "texte": "À vous le micro, Marie ! « On a bien ri à Nyon ! Je joue le roi dans la pièce de notre troupe. La première couronne du costume descend sur mes yeux. Avec la petite, je vois enfin la scène. Il reste à trouver une cape rouge pour la répétition de demain soir. » Max.", "questions": [["Qui présente cette histoire ?", "Marie"], ["Dans quelle ville joue la troupe de Max ?", "Nyon"], ["Quel rôle Max joue-t-il ?", "le roi"], ["Quelle partie du costume tombe sur ses yeux ?", "couronne"], ["Quelle couronne va mieux à Max ?", "la petite"], ["Que peut enfin voir Max ?", "la scène"], ["Que manque-t-il au costume du roi ?", "une cape rouge"], ["Quand la troupe répète-t-elle ?", "demain soir"]]},
-    {"type": "Dialogue", "titre": "Choisir la bonne taille", "texte": "— Tu travailles ou tu es libre jeudi ?\n— Oui, qu’est-ce qu’on fait ?\n— Je dois choisir la bonne taille. Tu peux venir à dix-neuf heures ?\n— D’accord. Je viens les mains vides ? Il faut du matériel ?\n— Oui, il nous faut un mètre ruban. Regarde dans la grande armoire.\n— Je vais voir. Je viens avec Sara, ça va ?\n— Bien sûr ! Je vous retrouve devant la bibliothèque. Vous venez comment ?\n— On arrive en taxi.", "questions": [["Quel jour demande-t-on de l’aide ?", "jeudi"], ["Quelle est la tâche prévue ?", "choisir la bonne taille"], ["À quelle heure faut-il venir ?", "dix-neuf heures"], ["Que faut-il apporter ?", "un mètre ruban"], ["Où faut-il chercher ?", "dans la grande armoire"], ["Qui vient aussi ?", "Sara"], ["Où est le rendez-vous ?", "devant la bibliothèque"], ["Comment arrivent les deux personnes ?", "en taxi"]]},
-    {"type": "Chronique", "titre": "Une cape pour sortir de l’hôpital", "texte": "Bonsoir, c’est Jonas. Écoutez ce témoignage. « Papa, j’arrive à l’hôpital de Sion avec ma cape. Tu m’as dit que ton bras dans le plâtre ne passe pas dans la manche du sweat. Mets la cape pour rentrer. Je t’attends à la sortie avec la voiture bleue. » David suit le conseil de sa fille.", "questions": [["Qui présente cette histoire ?", "Jonas"], ["D’où David va-t-il sortir ?", "l’hôpital"], ["Avec quel vêtement David rentre-t-il ?", "cape"], ["Que porte David au bras ?", "plâtre"], ["Quelle partie du sweat bloque le bras ?", "la manche"], ["Où sa fille attend-elle David ?", "à la sortie"], ["Comment repartent-ils de Sion ?", "voiture"], ["Qui apporte un vêtement à David ?", "sa fille"]]},
-    {"type": "Dialogue", "titre": "La cabine d’essayage à Payerne", "texte": "— Excusez-moi, je suis bien au magasin ?\n— Oui. C’est votre première visite à Payerne ?\n— Oui, je cherche la cabine d’essayage. C’est loin d’ici ?\n— Non, encore deux minutes. Vous voyez une statue ?\n— D’accord. Je prends quelle direction après ?\n— Allez à gauche. Vous pouvez aussi suivre ma collègue.\n— Vous pouvez me donner son prénom ?\n— Sonia. Elle porte des lunettes bleues. Je vais l’appeler pour vous.", "questions": [["Où commence la conversation ?", "au magasin"], ["De quelle ville parle-t-on ?", "Payerne"], ["Que cherche la personne ?", "la cabine d’essayage"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "une statue"], ["Dans quelle direction faut-il aller ?", "à gauche"], ["Comment s’appelle la collègue ?", "Sonia"], ["À quoi peut-on la reconnaître ?", "des lunettes bleues"]]},
-    {"type": "Chronique", "titre": "Les vêtements de grossesse", "texte": "Bonjour, je suis Alba. Aujourd’hui, je vous raconte une scène de la vie de tous les jours. Fatou remercie son amie de Lausanne. « Avec le bébé qui grandit, mon pantalon me serre à la taille. J’ai essayé tes deux salopettes de grossesse. Je garde la plus large. Je te rapporte l’autre au cours de français de mardi. Tu veux aussi récupérer tes livres ? »", "questions": [["Qui présente cette histoire ?", "Alba"], ["Qui prête des habits à Fatou ?", "amie"], ["Qu’attend Fatou à Lausanne ?", "bébé"], ["Quel vêtement serre Fatou ?", "pantalon"], ["Combien de salopettes Fatou essaie-t-elle ?", "deux"], ["Quel modèle convient à Fatou ?", "plus large"], ["Où Fatou va-t-elle rendre une salopette ?", "au cours de français"], ["Que propose Fatou de rendre aussi ?", "livres"]]},
-    {"type": "Chronique", "titre": "Chez la couturière de Brigue", "texte": "Bonjour, c’est Marie. Écoutez cette histoire. « Sam, apportez vos chaussures de fête au premier essayage à Brigue. Votre pantalon touche le sol. Avec les chaussures, je peux marquer la longueur avec des épingles. Je coupe le tissu lundi. Revenez le lendemain dès 14 h pour un dernier essai. » Rita, couturière.", "questions": [["Qui présente cette histoire ?", "Marie"], ["Que doit mettre Sam pour mesurer la longueur ?", "chaussures de fête"], ["Dans quelle ville travaille la couturière de Sam ?", "Brigue"], ["Quel vêtement de Sam touche le sol ?", "pantalon"], ["Avec quoi la couturière marque-t-elle le tissu ?", "des épingles"], ["Quand Rita coupe-t-elle le pantalon ?", "lundi"], ["À partir de quelle heure Sam peut-il revenir ?", "14 h"]]},
-    {"type": "Annonce", "titre": "Trier les pantalons par taille avec le groupe", "texte": "Écoutez bien, on commence à dix-huit heures. Je vous donne le programme de dimanche. Le premier groupe, avec Luisa, va trier les pantalons par taille. Le deuxième groupe va ranger les robes avec Nina. Vous avez une heure. Après, rendez-vous devant la bibliothèque pour la pause. Merci à Coralie qui apporte des croissants.", "questions": [["À quelle heure commence le travail ?", "dix-huit heures"], ["Pour quel jour est ce programme ?", "dimanche"], ["Qui est avec le premier groupe ?", "Luisa"], ["Quelle est la première tâche ?", "trier les pantalons par taille"], ["Que va faire le deuxième groupe ?", "ranger les robes"], ["Avec qui travaille le deuxième groupe ?", "Nina"], ["Combien de temps dure le travail ?", "Une heure"], ["Où a lieu la pause ?", "devant la bibliothèque"], ["Qui apporte quelque chose pour la pause ?", "Coralie"], ["Qu’apporte cette personne ?", "des croissants"]]},
-    {"type": "Chronique", "titre": "De la place pour le pull", "texte": "Au micro de Radio Lac, Alex. Voici notre histoire du jour. Bonne affaire à la brocante de Neuchâtel ? Pour 15 francs, Léon peut avoir un manteau en laine. Il veut le mettre en hiver sur son gros pull. Impossible de passer les bras dans les manches étroites ! Il repose le manteau et repart avec un livre de cuisine.", "questions": [["Quelle radio entend-on ?", "Radio Lac"], ["Qui présente cette histoire ?", "Alex"], ["Où Léon découvre-t-il le manteau ?", "à la brocante"], ["Quel prix est affiché pour le manteau de Léon ?", "15 francs"], ["En quelle saison Léon veut-il porter le manteau ?", "en hiver"], ["Que porte Léon sous le manteau ?", "gros pull"], ["Quelle partie est trop étroite pour ses bras ?", "les manches"], ["Quel achat Léon fait-il à la brocante ?", "un livre"]]}
+    {
+      "type": "Dialogue",
+      "titre": "Essayer un pantalon avec Kate",
+      "texte": "— Allô, Kate ? C’est Joël. Tu es toujours dans la boutique ?\n— Oui, je suis devant les chaussures. Tu as pu essayer le pantalon gris ?\n— Oui. Le quarante est trop grand. Je le perds quand je marche !\n— Attends, je regarde sur la table. Je vois un trente-huit.\n— Super ! Tu peux me l’apporter ?\n— Tu es dans quelle cabine ?\n— La troisième, juste après le miroir.\n— J’arrive, ne bouge pas !",
+      "questions": [
+        [
+          "Qui reçoit l’appel ?",
+          "Kate",
+          "Jane",
+          "Alice"
+        ],
+        [
+          "Qui téléphone ?",
+          "Joël",
+          "Michel",
+          "Théo"
+        ],
+        [
+          "Où est Kate ?",
+          "Dans la boutique",
+          "Au café",
+          "Dans la voiture"
+        ],
+        [
+          "Qu’est-ce que Joël vient d’essayer ?",
+          "Le pantalon gris",
+          "Le manteau bleu",
+          "Le pull noir"
+        ],
+        [
+          "Quelle taille a-t-il essayée ?",
+          "Quarante",
+          "Quarante-deux",
+          "Trente-six"
+        ],
+        [
+          "Comment est le vêtement ?",
+          "Trop grand",
+          "Trop court",
+          "Trop serré"
+        ],
+        [
+          "Quelle taille Kate va-t-elle apporter ?",
+          "Trente-huit",
+          "Trente-quatre",
+          "Quarante-quatre"
+        ],
+        [
+          "Dans quelle cabine se trouve Joël ?",
+          "Troisième",
+          "Première",
+          "Deuxième"
+        ],
+        [
+          "Après quoi se trouve la cabine ?",
+          "Le miroir",
+          "La caisse",
+          "La fenêtre"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "En selle devant la boutique",
+      "texte": "Je m’appelle Marc. À Lausanne, je livre des repas à vélo. Hier, j’ai essayé un pantalon dans un magasin. Debout, ça allait. La vendeuse m’a laissé sortir avec le vêtement. Sur la selle, ça serrait aux genoux ! J’ai rendu le pantalon. Je retourne au magasin jeudi pour essayer un modèle plus large.",
+      "questions": [
+        [
+          "Qui raconte son expérience ?",
+          "Marc",
+          "Luc",
+          "Paul"
+        ],
+        [
+          "Dans quelle ville travaille-t-il ?",
+          "Lausanne",
+          "Sion",
+          "Bâle"
+        ],
+        [
+          "Que livre-t-il ?",
+          "Des repas",
+          "Des fleurs",
+          "Des journaux"
+        ],
+        [
+          "Quel vêtement a-t-il essayé ?",
+          "Un pantalon",
+          "Une veste",
+          "Un short"
+        ],
+        [
+          "Où était-il assis quand il a senti le problème ?",
+          "La selle",
+          "Le trottoir",
+          "Le banc"
+        ],
+        [
+          "Où le vêtement serrait-il ?",
+          "Aux genoux",
+          "Au ventre",
+          "Aux chevilles"
+        ],
+        [
+          "Quel jour compte-t-il revenir ?",
+          "Jeudi",
+          "Mardi",
+          "Samedi"
+        ],
+        [
+          "Quel modèle va-t-il essayer ?",
+          "Plus large",
+          "Plus long",
+          "Plus chaud"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le coin des costumes",
+      "texte": "— Marie, tu peux m’aider ? Pour la pièce à Nyon, je joue le roi.\n— Tu cherches ta couronne ? Il y a plusieurs tailles ici.\n— Oui. J’essaie la petite… Regarde, elle tient bien !\n— Fais quelques pas sur la scène.\n— Ça va. Il me manque encore une cape rouge.\n— Elle est chez moi. Je te l’apporte à la répétition demain soir.\n— Merci. Tu peux aussi prendre mes bottes ?\n— Bien sûr, elles sont dans la même boîte.",
+      "questions": [
+        [
+          "Qui aide à choisir le costume ?",
+          "Marie",
+          "Julie",
+          "Nina"
+        ],
+        [
+          "Dans quelle ville joue le groupe ?",
+          "Nyon",
+          "Morges",
+          "Vevey"
+        ],
+        [
+          "Quel personnage joue le comédien ?",
+          "Le roi",
+          "Le prince",
+          "Le jardinier"
+        ],
+        [
+          "Qu’est-ce qu’il essaie en premier ?",
+          "Couronne",
+          "Chemise",
+          "Perruque"
+        ],
+        [
+          "Quelle taille lui va bien ?",
+          "La petite",
+          "La grande",
+          "La moyenne"
+        ],
+        [
+          "Où doit-il marcher ?",
+          "La scène",
+          "Le tapis",
+          "Le banc"
+        ],
+        [
+          "Que va apporter Marie pour le costume ?",
+          "Une cape rouge",
+          "Un chapeau noir",
+          "Une veste bleue"
+        ],
+        [
+          "Quand a lieu la répétition ?",
+          "Demain soir",
+          "Ce midi",
+          "Dimanche matin"
+        ],
+        [
+          "Que demande encore le comédien ?",
+          "Mes bottes",
+          "Mes gants",
+          "Mes lunettes"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Choisir la bonne taille",
+      "texte": "— Sara, tu peux m’aider à choisir ma taille pour la blouse du cours de cuisine ?\n— Oui. Tu as un mètre ruban ?\n— Regarde dans la grande armoire.\n— Je l’ai ! Lève un peu les bras… Ça fait cent centimètres de tour de poitrine.\n— Dans le tableau, ça correspond à quelle taille ?\n— À la taille quarante. Tu la veux en quelle couleur ?\n— En blanc. Je passe la commande jeudi.\n— D’accord, commande aussi un tablier pour moi.",
+      "questions": [
+        [
+          "Qui prend les mesures ?",
+          "Sara",
+          "Lola",
+          "Ana"
+        ],
+        [
+          "Quel vêtement faut-il commander pour le cours ?",
+          "La blouse",
+          "La jupe",
+          "La robe"
+        ],
+        [
+          "Quel objet sert à mesurer ?",
+          "Un mètre ruban",
+          "Une règle",
+          "Une ficelle"
+        ],
+        [
+          "Où se trouve cet objet ?",
+          "La grande armoire",
+          "La boîte verte",
+          "Le panier"
+        ],
+        [
+          "Combien de centimètres mesure le tour de poitrine ?",
+          "Cent",
+          "Quatre-vingts",
+          "Cent vingt"
+        ],
+        [
+          "Quelle taille indique le tableau ?",
+          "Quarante",
+          "Trente-huit",
+          "Quarante-deux"
+        ],
+        [
+          "Quelle couleur est choisie ?",
+          "Blanc",
+          "Noir",
+          "Bleu"
+        ],
+        [
+          "Quel jour la commande est-elle prévue ?",
+          "Jeudi",
+          "Vendredi",
+          "Dimanche"
+        ],
+        [
+          "Que veut aussi Sara ?",
+          "Un tablier",
+          "Un bonnet",
+          "Un torchon"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Une cape pour sortir de l’hôpital",
+      "texte": "Bonjour Jonas, c’est ta fille. Je viens te chercher à l’hôpital à quinze heures. Avec ton plâtre, ton bras ne passe plus dans la manche de ta veste. J’ai trouvé une cape chez moi. On l’essaie ensemble dans ta chambre. Ma voiture est juste devant la sortie. À tout à l’heure !",
+      "questions": [
+        [
+          "À qui s’adresse le message ?",
+          "Jonas",
+          "Léo",
+          "Martin"
+        ],
+        [
+          "Qui laisse le message ?",
+          "Ta fille",
+          "Ta sœur",
+          "Ta voisine"
+        ],
+        [
+          "Où se trouve Jonas ?",
+          "L’hôpital",
+          "La gare",
+          "La mairie"
+        ],
+        [
+          "À quelle heure vient-on le chercher ?",
+          "Quinze heures",
+          "Midi",
+          "Dix heures"
+        ],
+        [
+          "Qu’est-ce qui empêche Jonas de mettre sa veste ?",
+          "Plâtre",
+          "Pansement",
+          "Sac"
+        ],
+        [
+          "Quel vêtement va-t-il essayer ?",
+          "Une cape",
+          "Un pull",
+          "Un gilet"
+        ],
+        [
+          "Où va-t-il l’essayer ?",
+          "Ta chambre",
+          "Le jardin",
+          "Le couloir"
+        ],
+        [
+          "Quel véhicule attend devant la sortie ?",
+          "Voiture",
+          "Moto",
+          "Camionnette"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "La cabine d’essayage à Payerne",
+      "texte": "— Bienvenue dans notre magasin de Payerne ! Je peux vous aider ?\n— Je voudrais essayer ces deux robes. Où est la cabine d’essayage ?\n— Vous voyez la statue au fond ? C’est juste à gauche.\n— Ah, il y a quelqu’un…\n— Oui. Il faut attendre deux minutes.\n— Et si je veux une autre taille ?\n— Demandez à Sonia. C’est la vendeuse avec des lunettes bleues.\n— Très bien. Merci !",
+      "questions": [
+        [
+          "Dans quelle ville est le magasin ?",
+          "Payerne",
+          "Genève",
+          "Fribourg"
+        ],
+        [
+          "Que veut essayer la cliente ?",
+          "Ces deux robes",
+          "Ces trois pulls",
+          "Ces deux jupes"
+        ],
+        [
+          "Quel endroit cherche-t-elle ?",
+          "La cabine d’essayage",
+          "La caisse",
+          "Le rayon des sacs"
+        ],
+        [
+          "Quel objet lui sert de repère ?",
+          "La statue",
+          "Le tableau",
+          "Le canapé"
+        ],
+        [
+          "De quel côté faut-il aller ?",
+          "À gauche",
+          "À droite",
+          "En face"
+        ],
+        [
+          "Combien de temps doit-elle attendre ?",
+          "Deux minutes",
+          "Un quart d’heure",
+          "Une demi-heure"
+        ],
+        [
+          "À qui peut-elle demander une autre taille ?",
+          "Sonia",
+          "Mia",
+          "Léa"
+        ],
+        [
+          "Comment reconnaître la vendeuse ?",
+          "Des lunettes bleues",
+          "Un foulard jaune",
+          "Des boucles rouges"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les vêtements de grossesse",
+      "texte": "Vous attendez un bébé ? Chez Alba, essayez nos vêtements de grossesse à Bulle. Notre pantalon s’adapte à votre ventre. Vous ouvrez deux boutons et il devient plus large. Cette semaine, il coûte trente francs. Venez avec une amie ! Notre boutique est en face de la poste.",
+      "questions": [
+        [
+          "Qu’attendent les clientes de ce magasin ?",
+          "Un bébé",
+          "Un taxi",
+          "Un bus"
+        ],
+        [
+          "Quel est le nom de la boutique ?",
+          "Alba",
+          "Zoé",
+          "Océane"
+        ],
+        [
+          "Dans quelle ville se trouve-t-elle ?",
+          "Bulle",
+          "Sion",
+          "Nyon"
+        ],
+        [
+          "Quel vêtement présente la publicité ?",
+          "Pantalon",
+          "Manteau",
+          "Pyjama"
+        ],
+        [
+          "Combien de boutons peut-on ouvrir ?",
+          "Deux",
+          "Quatre",
+          "Six"
+        ],
+        [
+          "Comment devient le vêtement ?",
+          "Plus large",
+          "Plus court",
+          "Plus léger"
+        ],
+        [
+          "Quel est le prix cette semaine ?",
+          "Trente francs",
+          "Cinquante francs",
+          "Vingt francs"
+        ],
+        [
+          "Où est la boutique ?",
+          "En face de la poste",
+          "Derrière la gare",
+          "Près de la mairie"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Chez la couturière de Brigue",
+      "texte": "— Bonjour Marie, vous avez apporté vos chaussures de fête ?\n— Oui. J’ai traversé tout Brigue avec le sac !\n— Enfilez-les avec le pantalon. Je voudrais voir la longueur.\n— Ça touche encore le sol, là, derrière.\n— Je vais enlever trois centimètres. Je mets des épingles pour marquer la longueur.\n— Je peux passer le prendre lundi ?\n— Oui, dès quatorze heures.\n— Parfait, merci !",
+      "questions": [
+        [
+          "Comment s’appelle la cliente ?",
+          "Marie",
+          "Mélanie",
+          "Mélissa"
+        ],
+        [
+          "Qu’a-t-elle apporté ?",
+          "Chaussures de fête",
+          "Baskets blanches",
+          "Bottes de pluie"
+        ],
+        [
+          "Dans quelle ville est la couturière ?",
+          "Brigue",
+          "Sierre",
+          "Lausanne"
+        ],
+        [
+          "Quel vêtement faut-il raccourcir ?",
+          "Pantalon",
+          "Short",
+          "Costume"
+        ],
+        [
+          "Combien faut-il enlever ?",
+          "Trois centimètres",
+          "Cinq centimètres",
+          "Dix centimètres"
+        ],
+        [
+          "Qu’utilise la couturière pour marquer la longueur ?",
+          "Des épingles",
+          "Du ruban",
+          "Des boutons"
+        ],
+        [
+          "Quel jour la cliente reviendra-t-elle ?",
+          "Lundi",
+          "Mercredi",
+          "Samedi"
+        ],
+        [
+          "À partir de quelle heure ?",
+          "Quatorze heures",
+          "Dix heures",
+          "Seize heures"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Trier les pantalons par taille avec le groupe",
+      "texte": "Dimanche, venez à dix-huit heures devant la bibliothèque. Luisa, tu vas trier les pantalons par taille. Regarde bien les étiquettes. Nina, range les robes sur les cintres. On a une heure pour tout préparer. Après, Coralie apporte des croissants pour le groupe.",
+      "questions": [
+        [
+          "Quel jour le groupe travaille-t-il ?",
+          "Dimanche",
+          "Jeudi",
+          "Samedi"
+        ],
+        [
+          "À quelle heure commence le travail ?",
+          "Dix-huit heures",
+          "Midi",
+          "Seize heures"
+        ],
+        [
+          "Devant quel bâtiment se retrouve le groupe ?",
+          "La bibliothèque",
+          "Le stade",
+          "Le cinéma"
+        ],
+        [
+          "Qui s’occupe du tri ?",
+          "Luisa",
+          "Manon",
+          "Adèle"
+        ],
+        [
+          "Que doit-elle trier ?",
+          "Les pantalons",
+          "Les manteaux",
+          "Les chaussures"
+        ],
+        [
+          "Quel est le critère de tri ?",
+          "Taille",
+          "Couleur",
+          "Prix"
+        ],
+        [
+          "Qui range les robes ?",
+          "Nina",
+          "Camille",
+          "Florence"
+        ],
+        [
+          "Où faut-il mettre les robes ?",
+          "Les cintres",
+          "Les tables",
+          "Les étagères"
+        ],
+        [
+          "De combien de temps dispose le groupe ?",
+          "Une heure",
+          "Deux heures",
+          "Trois heures"
+        ],
+        [
+          "Qu’apporte Coralie ?",
+          "Des croissants",
+          "Des fruits",
+          "Des tartines"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "De la place pour le pull",
+      "texte": "Un message pour les visiteurs de la brocante. Au stand douze, Alex vous aide à essayer les manteaux pour l’hiver. Pensez à mettre un gros pull avant l’essayage. Levez les bras pour vérifier les manches. Tous les modèles sont à quinze francs jusqu’à midi.",
+      "questions": [
+        [
+          "À quels visiteurs s’adresse cette annonce ?",
+          "La brocante",
+          "La piscine",
+          "La bibliothèque"
+        ],
+        [
+          "Quel est le numéro du stand ?",
+          "Douze",
+          "Huit",
+          "Sept"
+        ],
+        [
+          "Qui aide les clients ?",
+          "Alex",
+          "Malo",
+          "Yves"
+        ],
+        [
+          "Quels vêtements propose le stand ?",
+          "Manteaux",
+          "Jeans",
+          "Chapeaux"
+        ],
+        [
+          "Pour quelle saison ?",
+          "L’hiver",
+          "Le printemps",
+          "L’été"
+        ],
+        [
+          "Que faut-il porter pour faire l’essayage ?",
+          "Un gros pull",
+          "Un tee-shirt",
+          "Un gilet fin"
+        ],
+        [
+          "Quelle partie du vêtement faut-il vérifier ?",
+          "Les manches",
+          "Le col",
+          "Les poches"
+        ],
+        [
+          "Combien coûte chaque modèle ?",
+          "Quinze francs",
+          "Vingt francs",
+          "Trente francs"
+        ],
+        [
+          "Jusqu’à quelle heure ?",
+          "Midi",
+          "Dix heures",
+          "Seize heures"
+        ]
+      ]
+    }
   ],
   "cadeaux": [
-    {"type": "Dialogue", "titre": "La demande de Gilles Garcia", "texte": "— Bonjour, je viens de recevoir un courriel. Il y a une erreur.\n— À quel nom, s’il vous plaît ?\n— Gilles Garcia. J’ai fait ma demande samedi.\n— Sur ma liste, j’ai un bouquet de roses.\n— Non, moi, je voudrais une plante en pot.\n— Je modifie la demande. Voulez-vous une copie ?\n— Oui, si possible tout de suite.\n— L’imprimante est en panne. Je vous envoie la copie par courriel avant dix-huit heures.\n— À qui ai-je parlé ?\n— Oui, c’est Emma.", "questions": [["Qu’est-ce que la personne a reçu ?", "un courriel"], ["Quel est son nom complet ?", "Gilles Garcia"], ["Quel jour a-t-elle fait sa demande ?", "samedi"], ["Qu’a-t-on noté par erreur ?", "un bouquet de roses"], ["Que souhaite cette personne ?", "une plante en pot"], ["Pourquoi ne peut-on pas imprimer la copie ?", "L’imprimante est en panne"], ["Comment la copie va-t-elle arriver ?", "Par courriel"], ["Avant quelle heure ?", "dix-huit heures"], ["Qui corrige le dossier ?", "Emma"]]},
-    {"type": "Chronique", "titre": "La bague surprise", "texte": "À vous le micro, Victor ! Comment garder la surprise à Vevey ? Jo ignore la taille du doigt d’Iris. La bijoutière sort une bague à 28 francs. Elle est ouverte. On peut l’agrandir. Jo la prend et demande une boîte sans prix. Il veut offrir la bague à Iris au bord du lac.", "questions": [["Qui présente cette histoire ?", "Victor"], ["Quelle information manque à Jo ?", "la taille du doigt"], ["Pour qui Jo prépare-t-il cette surprise ?", "Iris"], ["Quelle surprise Jo prépare-t-il ?", "une bague"], ["Combien Jo paie-t-il à Vevey ?", "28 francs"], ["Que peut-on faire avec la bague choisie ?", "l’agrandir"], ["Que faut-il enlever de la boîte ?", "prix"], ["Où Jo veut-il donner son cadeau ?", "au bord du lac"]]},
-    {"type": "Chronique", "titre": "Un nom sur le cuir", "texte": "Bonsoir, c’est Yanis. Écoutez ce témoignage. Commande de Nora, atelier de Martigny. Porte-monnaie en cuir à 22 francs pour Samir. Prénom à écrire sur le devant, sans frais. Commande passée lundi. Comptez trois jours de travail. Retrait possible dès jeudi, à l’atelier uniquement.", "questions": [["Qui présente cette histoire ?", "Yanis"], ["Que commande Nora à Martigny ?", "Porte-monnaie"], ["Combien coûte le cadeau de Samir ?", "22 francs"], ["À qui est destiné l’objet en cuir ?", "Samir"], ["Que veut Nora sur le cuir ?", "Prénom"], ["Combien de jours faut-il pour cette commande ?", "trois"], ["Quel est le premier jour possible pour le retrait ?", "jeudi"], ["Où Nora doit-elle prendre son cadeau ?", "à l’atelier"]]},
-    {"type": "Dialogue", "titre": "Le stand des cadeaux à Lausanne", "texte": "— Excusez-moi, je suis bien au marché de Noël ?\n— Oui. C’est votre première visite à Lausanne ?\n— Oui, je cherche le stand des cadeaux. Il reste beaucoup de chemin ?\n— Non, encore deux minutes. Vous voyez une porte verte ?\n— D’accord. Je prends quelle direction après ?\n— Allez à droite. Vous voyez ma collègue là-bas ?\n— Comment s’appelle-t-elle ?\n— Sonia. Elle porte un manteau gris. Elle va au même endroit.", "questions": [["Où commence la conversation ?", "au marché de Noël"], ["De quelle ville parle-t-on ?", "Lausanne"], ["Que cherche la personne ?", "le stand des cadeaux"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "une porte verte"], ["Dans quelle direction faut-il aller ?", "à droite"], ["Comment s’appelle la collègue ?", "Sonia"], ["À quoi peut-on la reconnaître ?", "un manteau gris"]]},
-    {"type": "Chronique", "titre": "La liste en double", "texte": "Bonjour, je suis Annette. Aujourd’hui, je vous raconte une scène de la vie de tous les jours. Groupe de famille à Bex. « Attention, pour les dix ans de Malo, j’ai pris le ballon de sa liste », écrit sa tante. Son oncle répond que la casquette à 19 francs est réservée. Malo veut la porter à son tournoi. Le magasin la garde jusqu’à samedi midi.", "questions": [["Qui présente cette histoire ?", "Annette"], ["Quel âge va avoir Malo ?", "dix ans"], ["Quel cadeau la tante de Malo achète-t-elle ?", "le ballon"], ["Qui réserve le second cadeau de Malo ?", "Son oncle"], ["Que veut Malo en plus du ballon ?", "casquette"], ["Quel est le prix de la casquette de Malo ?", "19 francs"], ["Pour quelle activité Malo veut-il la casquette ?", "tournoi"], ["Quand la réservation de l’oncle prend-elle fin ?", "samedi midi"]]},
-    {"type": "Dialogue", "titre": "Choisir le cadeau de maman en équipe", "texte": "— Mina, tu peux venir jeudi à seize heures et demie ?\n— Oui. C’est moi qui vais choisir le cadeau de maman ?\n— Exactement. Et moi, je vais faire signer la carte.\n— Tu sais combien de temps on a pour ça ?\n— Une heure. Après, on retrouve Arthur pour la pause.\n— Qui prépare la pause ?\n— C’est Rachid. Cette fois, on aura des sandwichs !\n— Dans ce cas, je prends les gobelets et les serviettes.", "questions": [["Qui doit venir aider ?", "Mina"], ["Quel jour ?", "jeudi"], ["À quelle heure ?", "seize heures et demie"], ["Que doit faire Mina ?", "choisir le cadeau de maman"], ["Que va faire l’autre personne ?", "faire signer la carte"], ["De combien de temps disposent-ils ?", "Une heure"], ["Qui va les retrouver pendant la pause ?", "Arthur"], ["Qui organise la pause ?", "Rachid"], ["Qu’y aura-t-il à la pause ?", "des sandwichs"], ["Que va prendre Mina ?", "Les gobelets et les serviettes"]]},
-    {"type": "Chronique", "titre": "Le parapluie du guide", "texte": "Bonjour, c’est Marie. Écoutez cette histoire. Bilan de la visite de Lucerne. « Notre guide partage son petit parapluie avec un élève quand il pleut. Ça arrive souvent ! Pour le remercier, la classe choisit le grand modèle noir à 32 francs. Deux personnes peuvent rester au sec. Le musée nous offre le papier cadeau. »", "questions": [["Qui présente cette histoire ?", "Marie"], ["Quelle ville la classe visite-t-elle avec le guide ?", "Lucerne"], ["Qui reçoit le parapluie noir ?", "guide"], ["Avec qui le guide partage-t-il son petit parapluie ?", "un élève"], ["Quel temps fait-il souvent pendant les visites ?", "il pleut"], ["Quel prix la classe paie-t-elle ?", "32 francs"], ["Combien de personnes doivent tenir dessous ?", "Deux"], ["Que donne le musée pour le cadeau ?", "papier cadeau"]]},
-    {"type": "Chronique", "titre": "Le cadeau du tirage au sort", "texte": "Au micro de Radio Lac, Jeanne. Voici notre histoire du jour. « Cette année, on tire au sort au cours de français de Genève. Pour 10 francs maximum, je dois trouver une surprise à Sara. Elle dévore les romans. Un marque-page à 6 francs fera l’affaire ! Je vais le cacher dans le dictionnaire de Sara avant la pause. » Tao.", "questions": [["Quelle radio entend-on ?", "Radio Lac"], ["Qui présente cette histoire ?", "Jeanne"], ["Où se fait le tirage de Tao ?", "au cours de français"], ["Quelle somme ne faut-il pas dépasser en classe ?", "10 francs"], ["Quel nom Tao tire-t-il ?", "Sara"], ["Quelle surprise Tao achète-t-il ?", "Un marque-page"], ["Dans quoi Tao cache-t-il la surprise ?", "dictionnaire"], ["À quel moment Tao prépare-t-il sa cachette ?", "avant la pause"]]},
-    {"type": "Message", "titre": "Choisir un cadeau à Lausanne", "texte": "Salut Cécile, c’est Yara. Je suis bien à Lausanne. Je viens d’arriver au marché de Noël pour choisir un cadeau. Le livre coûte trop cher. Ça va aller, mon père est là. On va acheter un carnet. Je vais rester encore un quart d’heure ici. Ne m’attends pas, je rentre à vélo. À tout à l’heure !", "questions": [["Qui laisse un message ?", "Yara"], ["À qui s’adresse le message ?", "Cécile"], ["Dans quelle ville se trouve la personne ?", "Lausanne"], ["Où est-elle maintenant ?", "au marché de Noël"], ["Pourquoi est-elle là ?", "choisir un cadeau"], ["Quelle difficulté rencontre-t-elle ?", "Le livre coûte trop cher"], ["Qui est avec elle ?", "mon père"], ["Que vont-ils faire ?", "acheter un carnet"], ["Combien de temps reste-t-elle encore ?", "un quart d’heure"], ["Comment rentre-t-elle ?", "à vélo"]]},
-    {"type": "Chronique", "titre": "Un cadeau avant le train", "texte": "Bonjour, ici Marie. Voici ce qui se passe dans la région. « Je viens de trouver ton souvenir au kiosque de Berne. C’était le dernier porte-clés avec un ours ! Il coûte 7 francs. Je monte dans le train de 15 h, voie 4. Je te retrouve à Fribourg devant la boulangerie. » Sana écrit à son amie.", "questions": [["Qui présente cette histoire ?", "Marie"], ["De quelle ville part le train de Sana ?", "Berne"], ["Quel objet Sana trouve-t-elle au kiosque ?", "porte-clés"], ["Quel animal figure sur le souvenir ?", "un ours"], ["Combien Sana paie-t-elle le souvenir ?", "7 francs"], ["Devant quel commerce a lieu le rendez-vous ?", "boulangerie"], ["Qui attend un souvenir de Sana ?", "son amie"]]}
+    {
+      "type": "Dialogue",
+      "titre": "La demande de Gilles Garcia",
+      "texte": "— Bonjour, je viens de recevoir un courriel. Il y a une erreur dans ma commande.\n— À quel nom, s’il vous plaît ?\n— Gilles Garcia. J’ai passé la commande samedi.\n— Je vois un bouquet de roses pour Emma.\n— Oui, c’est bien pour elle, mais je voudrais une plante en pot.\n— C’est corrigé. Vous voulez une copie sur papier ?\n— Oui, merci.\n— Ah, l’imprimante est en panne. Je vous envoie la copie par courriel ?\n— Ça me va. Je passe prendre mon cadeau à dix-huit heures.",
+      "questions": [
+        [
+          "Que vient de recevoir le client ?",
+          "Un courriel",
+          "Un colis",
+          "Un message vocal"
+        ],
+        [
+          "Comment s’appelle le client ?",
+          "Gilles Garcia",
+          "Gilles Martin",
+          "Guy Garnier"
+        ],
+        [
+          "Quand a-t-il fait sa commande ?",
+          "Samedi",
+          "Lundi",
+          "Jeudi"
+        ],
+        [
+          "Quel cadeau figure sur la commande au début ?",
+          "Un bouquet de roses",
+          "Un panier de fruits",
+          "Un vase bleu"
+        ],
+        [
+          "À qui est destiné le cadeau ?",
+          "Emma",
+          "Laura",
+          "Maryse"
+        ],
+        [
+          "Que veut finalement le client ?",
+          "Une plante en pot",
+          "Une boîte de chocolats",
+          "Une carte cadeau"
+        ],
+        [
+          "Quel appareil est en panne ?",
+          "L’imprimante",
+          "Le téléphone",
+          "La caisse"
+        ],
+        [
+          "Comment va-t-il recevoir la copie ?",
+          "Par courriel",
+          "Par la poste",
+          "Par taxi"
+        ],
+        [
+          "À quelle heure va-t-il chercher le cadeau ?",
+          "Dix-huit heures",
+          "Midi",
+          "Quinze heures"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "La bague surprise",
+      "texte": "— Vous cherchez un bijou ?\n— Oui, c’est une surprise pour Iris. J’aimerais lui offrir une bague, mais je ne connais pas la taille de son doigt.\n— Regardez celle-ci. Elle est ouverte derrière. On peut l’agrandir.\n— Ah, bien ! Elle coûte combien ?\n— Vingt-huit francs. Je vous prépare une boîte ?\n— Oui, sans le prix, s’il vous plaît. Je vais lui donner le cadeau au bord du lac.",
+      "questions": [
+        [
+          "À qui est destiné le bijou ?",
+          "Iris",
+          "Inès",
+          "Louise"
+        ],
+        [
+          "Quel bijou veut acheter le client ?",
+          "Une bague",
+          "Un collier",
+          "Une montre"
+        ],
+        [
+          "Quelle information lui manque ?",
+          "La taille de son doigt",
+          "Sa couleur préférée",
+          "Son adresse"
+        ],
+        [
+          "Comment est la bague derrière ?",
+          "Ouverte",
+          "Ronde",
+          "Fermée"
+        ],
+        [
+          "Que peut-on faire pour adapter la taille ?",
+          "L’agrandir",
+          "La couper",
+          "La plier"
+        ],
+        [
+          "Combien coûte le bijou ?",
+          "Vingt-huit francs",
+          "Quarante francs",
+          "Cinquante francs"
+        ],
+        [
+          "Quel emballage propose la vendeuse ?",
+          "Une boîte",
+          "Une enveloppe",
+          "Un sac"
+        ],
+        [
+          "Qu’est-ce que le client veut faire enlever ?",
+          "Le prix",
+          "Le ruban",
+          "La carte"
+        ],
+        [
+          "Où va-t-il offrir le cadeau ?",
+          "Au bord du lac",
+          "À la maison",
+          "Dans le train"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un nom sur le cuir",
+      "texte": "Cette semaine, chez Yanis, choisissez un porte-monnaie en cuir pour vingt-deux francs. Vous voulez un cadeau unique ? Nous écrivons un prénom dessus, par exemple Samir. Vous avez le choix entre trois couleurs. Commandez avant jeudi et passez chercher votre cadeau directement à l’atelier.",
+      "questions": [
+        [
+          "Quel nom porte la boutique ?",
+          "Yanis",
+          "Manon",
+          "Elsa"
+        ],
+        [
+          "Quel objet est en vente ?",
+          "Un porte-monnaie",
+          "Une ceinture",
+          "Un sac"
+        ],
+        [
+          "En quelle matière est-il ?",
+          "Cuir",
+          "Coton",
+          "Tissu"
+        ],
+        [
+          "Quel est son prix ?",
+          "Vingt-deux francs",
+          "Trente francs",
+          "Seize francs"
+        ],
+        [
+          "Que peut-on écrire sur le cadeau ?",
+          "Un prénom",
+          "Un numéro",
+          "Une date"
+        ],
+        [
+          "Quel exemple entend-on ?",
+          "Samir",
+          "Ali",
+          "Sami"
+        ],
+        [
+          "Combien de couleurs sont disponibles ?",
+          "Trois",
+          "Six",
+          "Quatre"
+        ],
+        [
+          "Avant quel jour faut-il commander ?",
+          "Jeudi",
+          "Lundi",
+          "Samedi"
+        ],
+        [
+          "Où peut-on retirer le cadeau ?",
+          "À l’atelier",
+          "Au marché",
+          "À la gare"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le stand des cadeaux à Lausanne",
+      "texte": "— Pardon, c’est ma première visite au marché de Noël de Lausanne. Où est le stand des cadeaux ?\n— Vous voyez la porte verte ?\n— Oui, derrière le sapin.\n— C’est ça. Passez la porte et tournez à droite. C’est à deux minutes d’ici.\n— C’est là qu’on peut faire un paquet ?\n— Oui. Demandez Sonia, elle porte un manteau gris.\n— Merci ! Le papier est payant ?\n— Non, c’est gratuit aujourd’hui !",
+      "questions": [
+        [
+          "Quel marché visite la personne ?",
+          "Marché de Noël",
+          "Marché aux fleurs",
+          "Marché couvert"
+        ],
+        [
+          "Dans quelle ville ?",
+          "Lausanne",
+          "Berne",
+          "Nyon"
+        ],
+        [
+          "Que doit-elle chercher en premier ?",
+          "La porte verte",
+          "Le mur bleu",
+          "La grande horloge"
+        ],
+        [
+          "Derrière quoi se trouve la porte ?",
+          "Le sapin",
+          "La fontaine",
+          "La buvette"
+        ],
+        [
+          "De quel côté doit-elle tourner ?",
+          "À droite",
+          "À gauche",
+          "Au coin de la rue"
+        ],
+        [
+          "Combien de temps faut-il pour y aller ?",
+          "Deux minutes",
+          "Cinq minutes",
+          "Dix minutes"
+        ],
+        [
+          "Qui peut préparer le paquet ?",
+          "Sonia",
+          "Élodie",
+          "Anna"
+        ],
+        [
+          "Que porte cette personne ?",
+          "Un manteau gris",
+          "Un bonnet rose",
+          "Un pull blanc"
+        ],
+        [
+          "Combien coûte l’emballage aujourd’hui ?",
+          "Gratuit",
+          "Deux francs",
+          "Cinq francs"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "La liste en double",
+      "texte": "Bonjour Annette, c’est papa. Pour les dix ans de Lucas, tu as mis le ballon sur nos deux listes ! Son oncle vient de l’acheter. J’ai une autre idée pour nous. À la boutique du club, il y a une casquette à dix-neuf francs. Lucas peut la porter pour le tournoi. Appelle-moi avant samedi midi pour me dire si tu es d’accord.",
+      "questions": [
+        [
+          "À qui parle le père ?",
+          "Annette",
+          "Marie",
+          "Rita"
+        ],
+        [
+          "Quel âge va avoir Lucas ?",
+          "Dix ans",
+          "Huit ans",
+          "Douze ans"
+        ],
+        [
+          "Quel cadeau est sur les deux listes ?",
+          "Le ballon",
+          "Le vélo",
+          "Le livre"
+        ],
+        [
+          "Qui a déjà acheté ce cadeau ?",
+          "Son oncle",
+          "Sa voisine",
+          "Son frère"
+        ],
+        [
+          "Que propose le père à la place ?",
+          "Casquette",
+          "Montre",
+          "Écharpe"
+        ],
+        [
+          "Quel est le prix de ce nouveau cadeau ?",
+          "Dix-neuf francs",
+          "Quinze francs",
+          "Vingt francs"
+        ],
+        [
+          "Pour quelle occasion Lucas peut-il le porter ?",
+          "Tournoi",
+          "Voyage",
+          "Spectacle"
+        ],
+        [
+          "Avant quand faut-il rappeler ?",
+          "Samedi midi",
+          "Mercredi soir",
+          "Dimanche matin"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Choisir le cadeau de maman en équipe",
+      "texte": "— Mina, on se voit jeudi à seize heures et demie pour le cadeau de maman ?\n— Oui. J’ai regardé les photos avec Arthur. Elle adore les oiseaux.\n— Alors on lui prend des jumelles pour les observer depuis le balcon ?\n— Bonne idée ! On trouve ça au magasin de sport. J’ai une heure avant mon train.\n— Ça suffit. Tu peux aussi faire signer la carte à tout le monde ?\n— Oui, je la donne à Rachid ce soir. Il voit la famille demain.",
+      "questions": [
+        [
+          "À qui demande-t-on de venir ?",
+          "Mina",
+          "Inès",
+          "Lina"
+        ],
+        [
+          "Quel jour vont-ils se voir ?",
+          "Jeudi",
+          "Mardi",
+          "Vendredi"
+        ],
+        [
+          "À quelle heure ?",
+          "Seize heures et demie",
+          "Midi",
+          "Dix heures"
+        ],
+        [
+          "Pour qui cherchent-ils un cadeau ?",
+          "Maman",
+          "Papa",
+          "Mamie"
+        ],
+        [
+          "Avec qui Mina a-t-elle regardé les photos ?",
+          "Arthur",
+          "Simon",
+          "Victor"
+        ],
+        [
+          "Qu’est-ce que leur mère aime ?",
+          "Les oiseaux",
+          "Les fleurs",
+          "Les bateaux"
+        ],
+        [
+          "Quel cadeau choisissent-ils ?",
+          "Des jumelles",
+          "Des gants",
+          "Des crayons"
+        ],
+        [
+          "De combien de temps dispose Mina ?",
+          "Une heure",
+          "Un quart d’heure",
+          "Deux heures"
+        ],
+        [
+          "Que doit-elle faire signer ?",
+          "La carte",
+          "Le livre",
+          "Le dessin"
+        ],
+        [
+          "À qui va-t-elle donner la carte ce soir ?",
+          "Rachid",
+          "Louis",
+          "Igor"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le parapluie du guide",
+      "texte": "Votre attention, les élèves de Lucerne ! Pour remercier notre guide, un élève propose un parapluie. Ici, il pleut souvent. Le grand modèle de la boutique coûte trente-deux francs. Cela fait deux francs par personne. Donnez l’argent à Marie dans le bus. La boutique offre le papier cadeau.",
+      "questions": [
+        [
+          "De quelle ville viennent les élèves ?",
+          "Lucerne",
+          "Soleure",
+          "Bâle"
+        ],
+        [
+          "Qui le groupe veut-il remercier ?",
+          "Guide",
+          "Chauffeur",
+          "Professeur"
+        ],
+        [
+          "Quel cadeau propose un élève ?",
+          "Un parapluie",
+          "Un agenda",
+          "Un bonnet"
+        ],
+        [
+          "Quel temps fait-il souvent ici ?",
+          "Il pleut",
+          "Il neige",
+          "Il fait chaud"
+        ],
+        [
+          "Combien coûte le cadeau en tout ?",
+          "Trente-deux francs",
+          "Quarante francs",
+          "Quinze francs"
+        ],
+        [
+          "Combien chacun doit-il donner ?",
+          "Deux francs par personne",
+          "Cinq francs par personne",
+          "Trois francs par personne"
+        ],
+        [
+          "À qui faut-il remettre l’argent ?",
+          "Marie",
+          "Sara",
+          "Zoé"
+        ],
+        [
+          "Qu’offre la boutique ?",
+          "Le papier cadeau",
+          "La livraison",
+          "La carte"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le cadeau du tirage au sort",
+      "texte": "Au cours de français, nous allons faire un tirage au sort. Écrivez votre prénom sur un papier et mettez-le dans le chapeau. Prenez un autre prénom. Achetez un petit cadeau pour cette personne, sans dépasser dix francs. Par exemple, pour Sara, vous pouvez choisir un marque-page pour son dictionnaire. Déposez les cadeaux sur mon bureau avant la pause.",
+      "questions": [
+        [
+          "Dans quel groupe fait-on le tirage ?",
+          "Cours de français",
+          "Club de sport",
+          "Repas de famille"
+        ],
+        [
+          "Sur quoi faut-il écrire son prénom ?",
+          "Un papier",
+          "Une enveloppe",
+          "Une carte"
+        ],
+        [
+          "Où faut-il le mettre ?",
+          "Le chapeau",
+          "Le vase",
+          "Le panier"
+        ],
+        [
+          "Quel est le prix maximum du cadeau ?",
+          "Dix francs",
+          "Quinze francs",
+          "Vingt francs"
+        ],
+        [
+          "Qui est pris comme exemple ?",
+          "Sara",
+          "Ana",
+          "Léa"
+        ],
+        [
+          "Quel cadeau peut-on lui offrir ?",
+          "Un marque-page",
+          "Un stylo",
+          "Une trousse"
+        ],
+        [
+          "Dans quel objet va-t-elle le mettre ?",
+          "Dictionnaire",
+          "Cahier",
+          "Agenda"
+        ],
+        [
+          "Quand faut-il déposer les cadeaux ?",
+          "Avant la pause",
+          "Après le repas",
+          "À la fin du cours"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "Choisir un cadeau à Lausanne",
+      "texte": "Moi, c’est Yara. Ce matin, je suis partie à vélo avec Cécile au marché de Noël de Lausanne. Je cherchais un cadeau pour mon père. J’ai vu un très beau livre sur les voyages. Mais il était trop cher. Alors j’ai acheté un carnet pour ses prochaines vacances. On a trouvé mon cadeau en un quart d’heure !",
+      "questions": [
+        [
+          "Qui raconte sa sortie ?",
+          "Yara",
+          "Maya",
+          "Nora"
+        ],
+        [
+          "Comment s’est-elle déplacée ?",
+          "À vélo",
+          "À pied",
+          "En train"
+        ],
+        [
+          "Avec qui est-elle partie ?",
+          "Cécile",
+          "Christine",
+          "Clara"
+        ],
+        [
+          "À quel endroit sont-elles allées ?",
+          "Marché de Noël",
+          "Marché aux puces",
+          "Magasin de sport"
+        ],
+        [
+          "Dans quelle ville ?",
+          "Lausanne",
+          "Sierre",
+          "Berne"
+        ],
+        [
+          "Pour qui était le cadeau ?",
+          "Mon père",
+          "Mon voisin",
+          "Mon fils"
+        ],
+        [
+          "Quel objet a attiré son attention au début ?",
+          "Livre",
+          "Jeu",
+          "Sac"
+        ],
+        [
+          "Pourquoi l’a-t-elle laissé ?",
+          "Trop cher",
+          "Trop lourd",
+          "Trop petit"
+        ],
+        [
+          "Qu’a-t-elle acheté à la place ?",
+          "Un carnet",
+          "Un calendrier",
+          "Un guide"
+        ],
+        [
+          "Combien de temps a duré la recherche ?",
+          "Un quart d’heure",
+          "Une heure",
+          "Deux heures"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Un cadeau avant le train",
+      "texte": "— Bonjour, j’ai cinq minutes avant mon train. Vous avez un souvenir de Berne pour mon amie ?\n— Oui, ce porte-clés avec un ours est très demandé.\n— Il coûte combien ?\n— Sept francs. Je vous fais un paquet ?\n— Non merci, je dois encore passer à la boulangerie. C’est loin ?\n— Juste en face. Vous voyez le store rouge ? C’est là.",
+      "questions": [
+        [
+          "Combien de temps reste-t-il avant le train ?",
+          "Cinq minutes",
+          "Dix minutes",
+          "Une demi-heure"
+        ],
+        [
+          "De quelle ville vient le souvenir ?",
+          "Berne",
+          "Bâle",
+          "Nyon"
+        ],
+        [
+          "À qui est-il destiné ?",
+          "Mon amie",
+          "Mon frère",
+          "Ma tante"
+        ],
+        [
+          "Quel objet est proposé ?",
+          "Porte-clés",
+          "Bracelet",
+          "Stylo"
+        ],
+        [
+          "Que voit-on dessus ?",
+          "Un ours",
+          "Un lac",
+          "Un château"
+        ],
+        [
+          "Combien coûte l’objet ?",
+          "Sept francs",
+          "Onze francs",
+          "Vingt francs"
+        ],
+        [
+          "Où veut encore passer la personne ?",
+          "La boulangerie",
+          "La pharmacie",
+          "La poste"
+        ],
+        [
+          "Quel repère indique le vendeur ?",
+          "Le store rouge",
+          "Le panneau bleu",
+          "La porte jaune"
+        ]
+      ]
+    }
   ],
   "couleurs": [
-    {"type": "Dialogue", "titre": "Repeindre le salon", "texte": "— Tu es libre samedi ?\n— Oui, qu’est-ce qu’on fait ?\n— Je dois repeindre le salon. Tu peux venir à seize heures et demie ?\n— D’accord. Je viens les mains vides ? Il faut du matériel ?\n— Oui, il nous faut un nuancier. Regarde au fond du garage.\n— Je vais voir. Je viens avec Inès, ça va ?\n— Bien sûr ! Je vous retrouve devant la bibliothèque. Vous venez comment ?\n— On arrive en bus.", "questions": [["Quel jour demande-t-on de l’aide ?", "samedi"], ["Quelle est la tâche prévue ?", "repeindre le salon"], ["À quelle heure faut-il venir ?", "seize heures et demie"], ["Que faut-il apporter ?", "un nuancier"], ["Où faut-il chercher ?", "au fond du garage"], ["Qui vient aussi ?", "Inès"], ["Où est le rendez-vous ?", "devant la bibliothèque"], ["Comment arrivent les deux personnes ?", "en bus"]]},
-    {"type": "Chronique", "titre": "Le fil de la brodeuse", "texte": "Bonsoir, c’est Mario. Écoutez ce témoignage. Dans l’atelier de Gruyères, Ana prépare un sac brodé pour une exposition. Les rochers gris et la neige blanche de sa montagne sont terminés. Il reste les sapins. Le fil vert clair ressemble trop à l’herbe. Ana demande une bobine vert foncé à la responsable.", "questions": [["Qui présente cette histoire ?", "Mario"], ["Dans quel village Ana travaille-t-elle ?", "Gruyères"], ["Sur quoi Ana brode-t-elle une montagne ?", "un sac"], ["Pour quel événement prépare-t-elle le sac ?", "une exposition"], ["Quelle couleur Ana utilise-t-elle pour les rochers ?", "gris"], ["Que représente le fil blanc sur le sac ?", "la neige"], ["À quoi ressemble le premier vert ?", "à l’herbe"], ["Quelle nuance Ana demande-t-elle pour les sapins ?", "vert foncé"]]},
-    {"type": "Chronique", "titre": "Le portrait du chat", "texte": "Bonjour, je suis Lily. Aujourd’hui, je vous raconte une scène de la vie de tous les jours. « Merci pour le dessin de mon chat à Savièse. Les yeux verts sont parfaits. Il faut garder le dos noir et le ventre blanc. Pour le fond, je préfère du jaune au gris de votre premier dessin. Je viens chercher le portrait mardi. » Joëlle à l’artiste.", "questions": [["Qui présente cette histoire ?", "Lily"], ["Quel animal l’artiste dessine-t-elle pour Joëlle ?", "chat"], ["De quelle couleur sont les yeux du chat ?", "verts"], ["Quelle partie du chat est noire ?", "le dos"], ["Comment est le ventre du chat de Joëlle ?", "blanc"], ["Quel fond Joëlle veut-elle pour le portrait ?", "jaune"], ["De quelle couleur était le fond du premier dessin ?", "gris"], ["Quand Joëlle récupère-t-elle le dessin ?", "mardi"]]},
-    {"type": "Dialogue", "titre": "Choisir la couleur du mur · le conseil de Carlos", "texte": "— Carlos, tu as un moment ?\n— Je t’écoute. Je suis dans le bus. Il reste un quart d’heure avant mon arrêt.\n— Je suis au rayon peinture pour choisir la couleur du mur. Le bleu foncé est trop sombre.\n— Et qui est là avec toi ?\n— Avec ma fille. Tu as une idée ?\n— Attends, je réfléchis… Tu peux essayer un bleu clair.\n— Merci, je vais essayer. On se retrouve toujours à treize heures ?\n— Oui, devant la bibliothèque. Tu me raconteras !", "questions": [["Qui donne un conseil ?", "Carlos"], ["Où se trouve cette personne ?", "Dans le bus"], ["Combien de temps lui reste-t-il avant son arrêt ?", "un quart d’heure"], ["Où est la personne qui demande de l’aide ?", "au rayon peinture"], ["Quel est son but ?", "choisir la couleur du mur"], ["Quelle difficulté explique-t-elle ?", "Le bleu foncé est trop sombre"], ["Qui l’accompagne ?", "ma fille"], ["Quelle solution entend-on ?", "essayer un bleu clair"], ["À quelle heure vont-ils se retrouver ?", "treize heures"], ["Où est leur rendez-vous ?", "devant la bibliothèque"]]},
-    {"type": "Chronique", "titre": "Le remplacement du car", "texte": "Bonjour, c’est Clémence. Écoutez cette histoire. « Léo, pour Saas-Fee, ne cherche pas le car jaune habituel. Il est en panne. Monte dans le bus blanc à bande verte devant la gare de Viège. Le bus tout blanc va ailleurs. » Léo suit le conseil et montre son abonnement au chauffeur.", "questions": [["Qui présente cette histoire ?", "Clémence"], ["Vers quelle station part Léo ?", "Saas-Fee"], ["Quel véhicule est en panne à Viège ?", "le car jaune"], ["Quelle est la couleur principale du bus de Léo ?", "blanc"], ["De quelle couleur est la bande du bus de Léo ?", "verte"], ["Où Léo monte-t-il dans le bus ?", "devant la gare"], ["Quel autre bus faut-il éviter ?", "Le bus tout blanc"], ["Que montre Léo au chauffeur ?", "son abonnement"]]},
-    {"type": "Dialogue", "titre": "Mettre des nappes blanches en équipe", "texte": "— Sonia, tu peux venir lundi à quinze heures ?\n— Oui. C’est moi qui vais mettre des nappes blanches ?\n— Exactement. Et moi, je vais accrocher les ballons rouges.\n— Et on a combien de temps avant la pause ?\n— Une heure. Après, on retrouve Kim pour la pause.\n— Qui prépare la pause ?\n— C’est Mina. Cette fois, on aura du thé à la menthe !\n— Dans ce cas, je prends les gobelets et les serviettes.", "questions": [["Qui doit venir aider ?", "Sonia"], ["Quel jour ?", "lundi"], ["À quelle heure ?", "quinze heures"], ["Que doit faire Sonia ?", "mettre des nappes blanches"], ["Que va faire l’autre personne ?", "accrocher les ballons rouges"], ["De combien de temps disposent-ils ?", "Une heure"], ["Qui va les retrouver pendant la pause ?", "Kim"], ["Qui organise la pause ?", "Mina"], ["Qu’y aura-t-il à la pause ?", "du thé à la menthe"], ["Que va prendre Sonia ?", "Les gobelets et les serviettes"]]},
-    {"type": "Chronique", "titre": "Même bleu que la porte", "texte": "Au micro de Radio Lac, Anaïs. Voici notre histoire du jour. « J’habite à Lutry. Je voudrais le même bleu foncé pour mes volets et ma porte. Regardez la photo ! » Le vendeur compare les pots avec Farid. Le premier bleu paraît trop clair au soleil. Farid achète le second et un petit pinceau pour les coins.", "questions": [["Quelle radio entend-on ?", "Radio Lac"], ["Qui présente cette histoire ?", "Anaïs"], ["Quel bleu Farid cherche-t-il ?", "bleu foncé"], ["Que veut repeindre Farid ?", "volets"], ["Quel objet sert de modèle à Farid ?", "porte"], ["Que montre Farid au vendeur ?", "photo"], ["Où le premier bleu paraît-il trop clair ?", "au soleil"], ["Quel pot de peinture Farid prend-il ?", "le second"], ["Pourquoi Farid achète-t-il un petit pinceau ?", "pour les coins"]]},
-    {"type": "Chronique", "titre": "Le bouquet de la mariée", "texte": "Bonjour, ici Anaïs. Voici ce qui se passe dans la région. Commande pour Gaëlle, mariage civil à Nyon. Préparer douze roses blanches avec des feuilles vertes. Aucune fleur rouge. Pour le ruban, choisir le bleu des chaussures de la mariée. Le frère de Gaëlle passera prendre le bouquet samedi matin.", "questions": [["Qui présente cette histoire ?", "Anaïs"], ["Quelle fête Gaëlle prépare-t-elle ?", "mariage"], ["Combien de roses faut-il pour Gaëlle ?", "douze"], ["De quelle couleur Gaëlle veut-elle les roses ?", "blanches"], ["De quelle couleur sont les feuilles du bouquet ?", "vertes"], ["Quel élément doit être bleu comme les chaussures ?", "le ruban"], ["Qui vient chercher les fleurs à Nyon ?", "Le frère de Gaëlle"]]},
-    {"type": "Dialogue", "titre": "Le carnet de Julia · Choisir une couleur", "texte": "— Julia, tu as bien noté ma demande ?\n— Oui, sur la page de mardi. Attends, je prends mon carnet.\n— Tu te souviens de ce que je voulais ?\n— J’ai mis du bleu clair. C’est juste ?\n— Ah, il y a une erreur. J’ai demandé du bleu foncé !\n— Excuse-moi, c’est la demande de Simone. Je suis sur la mauvaise ligne !\n— Merci. Tu peux prévenir Inès aussi ?\n— Oui, je passe chez Inès à midi, en sortant du travail.", "questions": [["Qui a le carnet ?", "Julia"], ["Sur la page de quel jour est la note ?", "mardi"], ["Qu’est-ce qui est écrit au début ?", "du bleu clair"], ["Quelle est la bonne demande ?", "du bleu foncé"], ["À qui correspond la première demande ?", "Simone"], ["Qui faut-il aussi prévenir ?", "Inès"], ["À quelle heure est prévue la visite ?", "midi"], ["Après quelle activité ?", "En sortant du travail"]]},
-    {"type": "Chronique", "titre": "Les deux portes de la crèche", "texte": "Vous écoutez la chronique de Théo. Avis de la crèche de Porrentruy envoyé à Tom. « Pour venir chercher votre fille, entrez par la porte verte sous le toit blanc. L’entrée rouge est réservée aux livraisons. Dès lundi, le petit portail bleu du jardin sera fermé pour travaux. Sonnez une fois à l’entrée des familles. »", "questions": [["Qui présente cette histoire ?", "Théo"], ["Dans quel lieu Tom vient-il la chercher ?", "crèche"], ["Qui Tom va-t-il chercher à Porrentruy ?", "fille"], ["Quelle porte Tom doit-il utiliser ?", "verte"], ["De quelle couleur est le toit de l’entrée des familles ?", "blanc"], ["À quoi sert l’entrée rouge ?", "aux livraisons"], ["Combien de fois Tom doit-il sonner ?", "une fois"]]}
+    {
+      "type": "Dialogue",
+      "titre": "Repeindre le salon",
+      "texte": "— Tu es libre samedi pour repeindre le salon ?\n— Oui, à partir de seize heures et demie. Tu as choisi la couleur ?\n— J’hésite. Tu peux apporter un nuancier ?\n— Je crois qu’il est au fond du garage. Tu voudrais une couleur claire ?\n— Oui. Avec le canapé marron, je pense à du beige.\n— Ça me plaît ! Je viens avec Inès. Elle a déjà peint son salon de cette couleur.\n— Ah, elle peut me montrer une photo ?\n— Oui, je lui demande.",
+      "questions": [
+        [
+          "Quel jour vont-ils peindre ?",
+          "Samedi",
+          "Jeudi",
+          "Dimanche"
+        ],
+        [
+          "Quelle pièce veulent-ils repeindre ?",
+          "Le salon",
+          "La cuisine",
+          "La chambre"
+        ],
+        [
+          "À partir de quelle heure la personne est-elle libre ?",
+          "Seize heures et demie",
+          "Midi",
+          "Neuf heures"
+        ],
+        [
+          "Quel objet doit-elle apporter pour comparer les couleurs ?",
+          "Un nuancier",
+          "Un pinceau",
+          "Un rideau"
+        ],
+        [
+          "Où se trouve cet objet ?",
+          "Au fond du garage",
+          "Dans mon bureau",
+          "Dans la cave"
+        ],
+        [
+          "De quelle couleur est le canapé ?",
+          "Marron",
+          "Rouge",
+          "Bleu"
+        ],
+        [
+          "Quelle couleur est proposée pour les murs ?",
+          "Beige",
+          "Violet",
+          "Noir"
+        ],
+        [
+          "Qui vient aider aussi ?",
+          "Inès",
+          "Mona",
+          "Claudine"
+        ],
+        [
+          "Que peut-elle montrer ?",
+          "Une photo",
+          "Un dessin",
+          "Une affiche"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Le fil de la brodeuse",
+      "texte": "Luisa, c’est Ana de l’atelier de Gruyères. Je termine un sac pour une exposition. J’ai déjà fait les rochers gris et la neige blanche. Il me manque les sapins. Le fil vert clair ressemble trop à l’herbe ! Tu peux m’apporter une bobine vert foncé cet après-midi ? Merci !",
+      "questions": [
+        [
+          "À qui est destiné le message ?",
+          "Luisa",
+          "Olga",
+          "Jade"
+        ],
+        [
+          "Qui demande de l’aide ?",
+          "Ana",
+          "Lou",
+          "Maria"
+        ],
+        [
+          "Dans quelle ville se situe l’atelier ?",
+          "Gruyères",
+          "Leysin",
+          "Martigny"
+        ],
+        [
+          "Quel objet est presque terminé ?",
+          "Un sac",
+          "Un tablier",
+          "Un coussin"
+        ],
+        [
+          "Pour quel événement ?",
+          "Une exposition",
+          "Un anniversaire",
+          "Un mariage"
+        ],
+        [
+          "De quelle couleur sont les rochers ?",
+          "Gris",
+          "Roses",
+          "Orange"
+        ],
+        [
+          "Que reste-t-il à broder ?",
+          "Sapins",
+          "Oiseaux",
+          "Nuages"
+        ],
+        [
+          "De quelle couleur doit être le fil à apporter ?",
+          "Vert foncé",
+          "Bleu clair",
+          "Jaune pâle"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "Le portrait du chat",
+      "texte": "Moi, c’est Lily. Je fais le portrait de mon chat pour l’école. Je commence par ses yeux verts. Pour le dos, j’utilise deux crayons, un noir et un gris. Son ventre est blanc comme le papier. Alors je dessine un tapis jaune autour de lui. On voit bien son ventre maintenant ! Je montre le dessin à ma classe mardi.",
+      "questions": [
+        [
+          "Qui fait le dessin ?",
+          "Lily",
+          "Vera",
+          "Maëlle"
+        ],
+        [
+          "Quel animal sert de modèle ?",
+          "Mon chat",
+          "Mon chien",
+          "Mon lapin"
+        ],
+        [
+          "De quelle couleur sont les yeux de l’animal ?",
+          "Verts",
+          "Bleus",
+          "Bruns"
+        ],
+        [
+          "Pour quelle partie du corps faut-il deux crayons ?",
+          "Le dos",
+          "La queue",
+          "Le cou"
+        ],
+        [
+          "Quelle couleur est utilisée avec le noir ?",
+          "Gris",
+          "Rouge",
+          "Marron"
+        ],
+        [
+          "De quelle couleur est le ventre ?",
+          "Blanc",
+          "Rose",
+          "Beige"
+        ],
+        [
+          "De quelle couleur est le tapis ?",
+          "Jaune",
+          "Violet",
+          "Bleu"
+        ],
+        [
+          "Quand la classe va-t-elle voir le dessin ?",
+          "Mardi",
+          "Jeudi",
+          "Lundi"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Choisir la couleur du mur · le conseil de Carlos",
+      "texte": "— Allô, Carlos ? Tu es encore dans le bus ?\n— Oui, j’arrive dans un quart d’heure. Tu m’attends où ?\n— Au rayon peinture. Je dois choisir la couleur du mur de la chambre de ma fille.\n— Et le bleu foncé que tu aimais bien ?\n— J’ai fait un essai. C’est trop sombre. Il y a une seule fenêtre.\n— Pourquoi ne pas essayer un bleu clair ?\n— Bonne idée. Je prends un petit pot ?\n— Oui, pour faire un essai. Mais attends-moi, le magasin ferme à treize heures. On a le temps.",
+      "questions": [
+        [
+          "Comment s’appelle la personne qui arrive ?",
+          "Carlos",
+          "Diego",
+          "Lucas"
+        ],
+        [
+          "Où est-elle maintenant ?",
+          "Dans le bus",
+          "À la maison",
+          "Au bureau"
+        ],
+        [
+          "Dans combien de temps arrive-t-elle ?",
+          "Un quart d’heure",
+          "Une heure",
+          "Cinq minutes"
+        ],
+        [
+          "Dans quel rayon a lieu le rendez-vous ?",
+          "Peinture",
+          "Cuisine",
+          "Jardin"
+        ],
+        [
+          "À qui appartient la chambre ?",
+          "Ma fille",
+          "Ma mère",
+          "Ma sœur"
+        ],
+        [
+          "Quelle couleur a déjà été essayée ?",
+          "Bleu foncé",
+          "Vert clair",
+          "Jaune vif"
+        ],
+        [
+          "Quel est le problème avec cette couleur ?",
+          "Trop sombre",
+          "Trop brillant",
+          "Trop cher"
+        ],
+        [
+          "Que propose Carlos ?",
+          "Un bleu clair",
+          "Un vert foncé",
+          "Un rouge vif"
+        ],
+        [
+          "Quel format est proposé pour le nouvel essai ?",
+          "Un petit pot",
+          "Un grand seau",
+          "Deux bouteilles"
+        ],
+        [
+          "À quelle heure ferme le magasin ?",
+          "Treize heures",
+          "Midi",
+          "Dix-huit heures"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le remplacement du car",
+      "texte": "Votre attention, s’il vous plaît ! Pour aller à Saas-Fee ce matin, le car jaune est en panne. Prenez le car blanc avec une bande verte sur les portes. Il attend devant la gare. Le départ est à neuf heures. Montrez votre abonnement au chauffeur en montant.",
+      "questions": [
+        [
+          "Quelle est la destination du car ?",
+          "Saas-Fee",
+          "Sion",
+          "Bienne"
+        ],
+        [
+          "À quel moment de la journée y a-t-il un changement ?",
+          "Matin",
+          "Soir",
+          "Midi"
+        ],
+        [
+          "De quelle couleur est le car en panne ?",
+          "Jaune",
+          "Orange",
+          "Rouge"
+        ],
+        [
+          "Quelle est la couleur du car de remplacement ?",
+          "Blanc",
+          "Noir",
+          "Gris"
+        ],
+        [
+          "De quelle couleur est la bande sur les portes ?",
+          "Verte",
+          "Bleue",
+          "Rose"
+        ],
+        [
+          "Où attend le car ?",
+          "Devant la gare",
+          "Derrière la poste",
+          "Près de l’école"
+        ],
+        [
+          "À quelle heure part-il ?",
+          "Neuf heures",
+          "Dix heures",
+          "Onze heures"
+        ],
+        [
+          "Que faut-il montrer au chauffeur ?",
+          "Votre abonnement",
+          "Votre passeport",
+          "Votre clé"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Mettre des nappes blanches en équipe",
+      "texte": "— Sonia, pour la fête de lundi, on prépare la salle à quelle heure ?\n— À quinze heures. Tu veux bien installer les nappes blanches ?\n— Oui. Sur toutes les tables ?\n— Seulement sur les quatre grandes. Sur la petite, je mets une nappe à fleurs.\n— Et les ballons rouges, on les accroche où ?\n— Au-dessus de la porte. Kim va t’aider.\n— Qui apporte les boissons ?\n— Mina prépare du thé à la menthe. Tu as bien les gobelets ?\n— Oui, et j’ai aussi les serviettes.",
+      "questions": [
+        [
+          "À qui demande-t-on l’heure ?",
+          "Sonia",
+          "Nora",
+          "Gabrielle"
+        ],
+        [
+          "Quel jour a lieu la fête ?",
+          "Lundi",
+          "Jeudi",
+          "Vendredi"
+        ],
+        [
+          "À quelle heure commence la préparation ?",
+          "Quinze heures",
+          "Dix heures",
+          "Midi"
+        ],
+        [
+          "De quelle couleur sont les nappes des grandes tables ?",
+          "Blanches",
+          "Jaunes",
+          "Bleues"
+        ],
+        [
+          "Combien y a-t-il de grandes tables ?",
+          "Quatre",
+          "Deux",
+          "Huit"
+        ],
+        [
+          "De quelle couleur sont les ballons ?",
+          "Rouges",
+          "Verts",
+          "Dorés"
+        ],
+        [
+          "Au-dessus de quoi faut-il les accrocher ?",
+          "La porte",
+          "La scène",
+          "La fenêtre"
+        ],
+        [
+          "Qui aide à les installer ?",
+          "Kim",
+          "Zohra",
+          "Lou"
+        ],
+        [
+          "Qui apporte la boisson ?",
+          "Mina",
+          "Anna",
+          "Jo"
+        ],
+        [
+          "Quelle boisson est prévue ?",
+          "Du thé à la menthe",
+          "Du jus de pomme",
+          "De la citronnade"
+        ],
+        [
+          "Qu’y a-t-il en plus des gobelets ?",
+          "Les serviettes",
+          "Les assiettes",
+          "Les couverts"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Même bleu que la porte",
+      "texte": "Avec Couleur Maison, retrouvez la bonne couleur pour vos travaux ! Comme Anaïs, vous voulez des volets du même bleu foncé que votre porte ? Prenez une photo au soleil. Montrez-la au vendeur. Il prépare deux pots pour faire un essai. Cette semaine, le second est gratuit. Nous offrons aussi un petit pinceau pour les coins.",
+      "questions": [
+        [
+          "Quel magasin fait cette publicité ?",
+          "Couleur Maison",
+          "Peinture Express",
+          "Atelier Jardin"
+        ],
+        [
+          "Quelle cliente sert d’exemple ?",
+          "Anaïs",
+          "Sofia",
+          "Paule"
+        ],
+        [
+          "Que veut-elle peindre ?",
+          "Volets",
+          "Murs",
+          "Meubles"
+        ],
+        [
+          "Quelle couleur cherche-t-elle ?",
+          "Bleu foncé",
+          "Vert pâle",
+          "Gris clair"
+        ],
+        [
+          "Quel élément de la maison a déjà cette couleur ?",
+          "Porte",
+          "Fenêtre",
+          "Clôture"
+        ],
+        [
+          "Que doit-elle prendre au soleil ?",
+          "Photo",
+          "Mesure",
+          "Feuille"
+        ],
+        [
+          "À qui doit-elle montrer le résultat ?",
+          "Vendeur",
+          "Voisin",
+          "Gardien"
+        ],
+        [
+          "Combien de pots sont proposés pour l’essai ?",
+          "Deux",
+          "Trois",
+          "Cinq"
+        ],
+        [
+          "Quel outil est offert pour les coins ?",
+          "Un petit pinceau",
+          "Un gant",
+          "Un chiffon"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le bouquet de la mariée",
+      "texte": "— Bonjour Anaïs, je viens chercher le bouquet pour le mariage de Gaëlle.\n— Bonjour ! Vous êtes le frère de la mariée ?\n— Oui. Elle m’a demandé de vérifier les couleurs.\n— Alors, voilà douze roses blanches et des feuilles vertes.\n— C’est bien ça. Mais le ruban devait être bleu comme la cravate du marié.\n— Ah, merci ! Je change ça tout de suite.",
+      "questions": [
+        [
+          "Comment s’appelle la fleuriste ?",
+          "Anaïs",
+          "Amélie",
+          "Sandra"
+        ],
+        [
+          "Qui se marie ?",
+          "Gaëlle",
+          "Lise",
+          "Samira"
+        ],
+        [
+          "Qui vient chercher le bouquet ?",
+          "Le frère",
+          "Le père",
+          "Le voisin"
+        ],
+        [
+          "Combien de roses y a-t-il ?",
+          "Douze",
+          "Six",
+          "Vingt"
+        ],
+        [
+          "De quelle couleur sont les roses ?",
+          "Blanches",
+          "Orange",
+          "Rouges"
+        ],
+        [
+          "De quelle couleur sont les feuilles ?",
+          "Vertes",
+          "Dorées",
+          "Argentées"
+        ],
+        [
+          "Que faut-il changer ?",
+          "Le ruban",
+          "Le papier",
+          "Le vase"
+        ],
+        [
+          "Quelle couleur demande le client ?",
+          "Bleu",
+          "Jaune",
+          "Gris"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le carnet de Julia · Choisir une couleur",
+      "texte": "— Julia, tu as ton carnet ? C’est pour l’atelier de mardi.\n— Oui, j’ai noté toutes les couleurs. Pour le ciel, il faut du bleu clair.\n— Et pour la mer ?\n— Du bleu foncé. C’est Simone qui apporte les pots.\n— Et Inès, elle apporte quoi ?\n— Les pinceaux. On se retrouve à midi.\n— Tu peux me prêter ton carnet pour copier la liste ?\n— Bien sûr, je te le donne en sortant du travail.",
+      "questions": [
+        [
+          "À qui appartient le carnet ?",
+          "Julia",
+          "Julie",
+          "Juliette"
+        ],
+        [
+          "Quel jour a lieu l’atelier ?",
+          "Mardi",
+          "Samedi",
+          "Jeudi"
+        ],
+        [
+          "Quelle couleur faut-il pour le ciel ?",
+          "Du bleu clair",
+          "Du gris foncé",
+          "Du rose"
+        ],
+        [
+          "Et pour la mer ?",
+          "Du bleu foncé",
+          "Du vert clair",
+          "Du noir"
+        ],
+        [
+          "Qui apporte les pots ?",
+          "Simone",
+          "Clara",
+          "Aline"
+        ],
+        [
+          "De quelle autre personne parle-t-on ?",
+          "Inès",
+          "Béatrice",
+          "Josée"
+        ],
+        [
+          "Quel matériel apporte cette personne ?",
+          "Pinceaux",
+          "Feutres",
+          "Crayons"
+        ],
+        [
+          "À quelle heure est le rendez-vous ?",
+          "Midi",
+          "Huit heures",
+          "Dix-huit heures"
+        ],
+        [
+          "Quand Julia peut-elle prêter son carnet ?",
+          "En sortant du travail",
+          "Avant le cours",
+          "Demain matin"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les deux portes de la crèche",
+      "texte": "Théo, pour aller chercher ta fille à la crèche, passe par le jardin. Prends la porte verte avec un petit chat blanc dessus. Appuie une fois sur la sonnette. L’autre porte, la grise, sert seulement aux livraisons.",
+      "questions": [
+        [
+          "Qui reçoit ces indications ?",
+          "Théo",
+          "Marc",
+          "Simon"
+        ],
+        [
+          "Qui doit-il aller chercher ?",
+          "Ta fille",
+          "Ton neveu",
+          "Ta sœur"
+        ],
+        [
+          "À quel endroit ?",
+          "La crèche",
+          "La piscine",
+          "La bibliothèque"
+        ],
+        [
+          "Par où faut-il passer ?",
+          "Le jardin",
+          "Le parking",
+          "La cour"
+        ],
+        [
+          "Quelle porte doit-il prendre ?",
+          "Verte",
+          "Rouge",
+          "Orange"
+        ],
+        [
+          "De quelle couleur est le chat ?",
+          "Blanc",
+          "Bleu",
+          "Marron"
+        ],
+        [
+          "Combien de fois doit-il sonner ?",
+          "Une fois",
+          "Deux fois",
+          "Trois fois"
+        ],
+        [
+          "À quoi sert la porte grise ?",
+          "Aux livraisons",
+          "Aux visiteurs",
+          "Aux parents"
+        ]
+      ]
+    }
   ],
   "accessoires": [
-    {"type": "Dialogue", "titre": "Assortir mes accessoires avec Marc", "texte": "— Allô, Marc ? C’est Odile. J’ai besoin de toi.\n— Dis-moi, où es-tu en ce moment ?\n— Je suis au vestiaire. Je voudrais assortir mes accessoires.\n— Quel est le problème ?\n— Mon sac est trop petit.\n— Tu as demandé à quelqu’un sur place ?\n— Oui, et j’ai une idée. Je vais emprunter un grand sac.\n— On le fait ensemble ?\n— Ce serait gentil ! Tu peux venir vite ?\n— Dans cinq minutes. Je viens en voiture.", "questions": [["Qui reçoit l’appel ?", "Marc"], ["Qui téléphone ?", "Odile"], ["Où se trouve la personne qui appelle ?", "au vestiaire"], ["Que voudrait-elle faire ?", "assortir mes accessoires"], ["Quel est le problème ?", "Mon sac est trop petit"], ["Quelle solution propose-t-on sur place ?", "emprunter un grand sac"], ["Dans combien de temps arrive l’autre personne ?", "cinq minutes"], ["Comment vient-elle ?", "en voiture"]]},
-    {"type": "Chronique", "titre": "La casquette au large", "texte": "Bonjour, je suis Yanis. Aujourd’hui, je vous raconte une scène de la vie de tous les jours. En route de Nyon à Yvoire, Tim perd sa casquette bleue dans le Léman à cause du vent. Il reste sur le bateau et le dit à une employée. Elle lui prête un chapeau de paille pour le protéger du soleil jusqu’à l’arrivée. Tim doit le lui rendre avant de descendre.", "questions": [["Qui présente cette histoire ?", "Yanis"], ["D’où part le bateau de Tim ?", "de Nyon"], ["Quel accessoire tombe dans le lac ?", "casquette bleue"], ["Qu’est-ce qui emporte la casquette de Tim ?", "vent"], ["Où reste Tim après la perte ?", "sur le bateau"], ["Qui Tim prévient-il sur le bateau ?", "une employée"], ["Que prête l’employée pour le soleil ?", "un chapeau de paille"], ["Quand Tim doit-il rendre le chapeau ?", "avant de descendre"]]},
-    {"type": "Chronique", "titre": "Le collier du chien", "texte": "Bonjour, c’est Zoé. Écoutez cette histoire. « J’ai retrouvé votre chien au terrain de jeux d’Yverdon. Il était seul. J’ai vu son collier rouge et votre numéro au dos de la médaille ronde. Je suis Daniel, près des balançoires. Apportez une laisse pour le retour. » Message à la propriétaire.", "questions": [["Qui présente cette histoire ?", "Zoé"], ["Quel animal Daniel trouve-t-il seul ?", "chien"], ["Où est l’animal à Yverdon ?", "au terrain de jeux"], ["De quelle couleur est le collier du chien ?", "rouge"], ["Où Daniel lit-il le numéro ?", "la médaille"], ["Près de quels jeux attend Daniel ?", "des balançoires"], ["Que doit apporter la propriétaire ?", "une laisse"], ["Qui Daniel appelle-t-il à Yverdon ?", "la propriétaire"]]},
-    {"type": "Dialogue", "titre": "Les lunettes de soleil à Sierre", "texte": "— Excusez-moi, je suis bien à la boutique de sport ?\n— Oui. C’est la première fois que vous venez à Sierre ?\n— Oui, je cherche les lunettes de soleil. C’est encore loin ?\n— Non, encore deux minutes. Vous voyez un panneau bleu ?\n— D’accord. Je prends quelle direction après ?\n— Allez à droite. Vous voyez ma collègue là-bas ?\n— Et son prénom, c’est quoi ?\n— Issa. Elle porte des lunettes bleues. Elle connaît bien les lieux.", "questions": [["Où commence la conversation ?", "à la boutique de sport"], ["De quelle ville parle-t-on ?", "Sierre"], ["Que cherche la personne ?", "les lunettes de soleil"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "un panneau bleu"], ["Dans quelle direction faut-il aller ?", "à droite"], ["Comment s’appelle la collègue ?", "Issa"], ["À quoi peut-on la reconnaître ?", "des lunettes bleues"]]},
-    {"type": "Chronique", "titre": "Le foulard dans la roue", "texte": "Au micro de Radio Lac, Mario. Voici notre histoire du jour. « Je suis sur le chemin du Rhône à Sion. Mon vélo est bloqué. Le bout de mon long foulard vert est pris dans la roue arrière. Je suis descendu. Tu peux venir avec tes outils ? Je t’attends à côté du pont. » Anas téléphone à un ami mécanicien.", "questions": [["Quelle radio entend-on ?", "Radio Lac"], ["Qui présente cette histoire ?", "Mario"], ["Le long de quel fleuve roule Anas ?", "Rhône"], ["Quel véhicule d’Anas est bloqué ?", "vélo"], ["Quel accessoire bloque la roue ?", "foulard vert"], ["Quelle roue pose problème à Anas ?", "la roue arrière"], ["Que doit apporter l’ami d’Anas ?", "outils"], ["Où Anas attend-il son ami ?", "pont"], ["Quel métier fait l’ami d’Anas ?", "mécanicien"]]},
-    {"type": "Message", "titre": "Un coup de main pour ajuster la ceinture", "texte": "Coucou Milo, c’est Cécile. J’ai promis de venir dimanche pour ajuster la ceinture. Tu peux me trouver un petit outil ? J’ai déjà cherché dans le placard du couloir, mais il n’y a rien. Je sonne chez toi à dix heures. Si tu dois sortir, laisse tout chez Lise, au premier étage. Préviens-moi par téléphone. Merci beaucoup !", "questions": [["Qui demande de l’aide ?", "Cécile"], ["À qui s’adresse le message ?", "Milo"], ["Quel jour faut-il venir ?", "dimanche"], ["Que faut-il faire ?", "ajuster la ceinture"], ["Que demande la personne ?", "un petit outil"], ["Où a-t-elle déjà cherché ?", "dans le placard du couloir"], ["À quelle heure passe-t-elle ?", "dix heures"], ["Chez qui peut-on laisser les affaires ?", "Lise"], ["À quel étage ?", "Au premier étage"], ["Comment faut-il la prévenir ?", "par téléphone"]]},
-    {"type": "Chronique", "titre": "Un mousqueton ouvert", "texte": "Bonjour, ici Jonas. Voici ce qui se passe dans la région. Paco raconte sa marche au-dessus de Leysin. « Au refuge, mon sac est plus léger. Le mousqueton est ouvert et ma gourde en métal a disparu. Mon amie repart sur le sentier. Près de la fontaine, elle reconnaît ma gourde à son autocollant de vache. Je ferme bien le mousqueton cette fois ! »", "questions": [["Qui présente cette histoire ?", "Jonas"], ["Au-dessus de quel village Paco marche-t-il ?", "Leysin"], ["Où Paco remarque-t-il la perte ?", "Au refuge"], ["Quelle pièce du sac est ouverte ?", "Le mousqueton"], ["Qu’a perdu Paco en randonnée ?", "gourde"], ["Qui retourne sur le sentier ?", "amie"], ["Près de quoi l’amie retrouve-t-elle la gourde ?", "fontaine"], ["Quel animal voit-on sur la gourde ?", "vache"]]},
-    {"type": "Chronique", "titre": "La montre de piscine", "texte": "Vous écoutez la chronique de Lily. Rapport de la maîtresse de natation à Pully. « Elsa m’a donné une montre trouvée dans le vestiaire des filles, sur le banc. Elle est ronde avec un bracelet orange en plastique. Son propriétaire peut me la demander au bord du bassin jusqu’à 17 h. »", "questions": [["Qui présente cette histoire ?", "Lily"], ["À qui Elsa confie-t-elle la montre ?", "la maîtresse"], ["Qui découvre une montre à Pully ?", "Elsa"], ["Dans quelle partie de la piscine est la montre ?", "vestiaire"], ["Sur quoi Elsa trouve-t-elle la montre ?", "banc"], ["Quelle forme a la montre trouvée ?", "ronde"], ["Quelle matière est orange sur la montre ?", "plastique"], ["Jusqu’à quelle heure peut-on réclamer la montre ?", "à 17 h"]]},
-    {"type": "Dialogue", "titre": "La demande de Fatou Martin", "texte": "— Bonjour, je viens de recevoir un message sur le site. Il y a une erreur.\n— Vous pouvez me rappeler votre nom ?\n— Fatou Martin. J’ai fait ma demande lundi.\n— Sur ma liste, j’ai une écharpe à pois.\n— Non, moi, je voudrais un foulard rayé.\n— C’est corrigé. Je vous fais une copie ?\n— Oui, vous me la donnez ici ?\n— L’imprimante est en panne. Je vous envoie la copie par courriel avant quatorze heures.\n— Je note votre prénom pour la prochaine fois. C’est… ?\n— Oui, c’est Milo.", "questions": [["Qu’est-ce que la personne a reçu ?", "un message sur le site"], ["Quel est son nom complet ?", "Fatou Martin"], ["Quel jour a-t-elle fait sa demande ?", "lundi"], ["Qu’a-t-on noté par erreur ?", "une écharpe à pois"], ["Que souhaite cette personne ?", "un foulard rayé"], ["Pourquoi ne peut-on pas imprimer la copie ?", "L’imprimante est en panne"], ["Comment la copie va-t-elle arriver ?", "Par courriel"], ["Avant quelle heure ?", "quatorze heures"], ["Qui corrige le dossier ?", "Milo"]]},
-    {"type": "Chronique", "titre": "Le retour du taxi", "texte": "Bonjour à tous ! C’est Jeanne, pour les nouvelles du quartier. « Vous avez bien fait de revenir à mon hôtel de Neuchâtel ! C’est mon écharpe, je reconnais les franges vertes. » Lucie remercie la conductrice du taxi. Le passager suivant a vu l’écharpe en cherchant son reçu. La conductrice l’a ramassée sur la banquette arrière.", "questions": [["Qui présente cette histoire ?", "Jeanne"], ["Devant quel bâtiment la conductrice s’arrête-t-elle ?", "hôtel"], ["Quel objet revient à Lucie ?", "écharpe"], ["À quoi Lucie reconnaît-elle l’écharpe ?", "franges vertes"], ["Quel véhicule revient pour Lucie ?", "taxi"], ["Qui aperçoit l’écharpe avant la conductrice ?", "Le passager suivant"], ["Que cherchait le passager du taxi ?", "son reçu"], ["Où la conductrice ramasse-t-elle l’écharpe ?", "sur la banquette arrière"]]}
+    {
+      "type": "Dialogue",
+      "titre": "Assortir mes accessoires avec Marc",
+      "texte": "— Allô, Marc ? C’est Odile. Je suis au vestiaire.\n— Tu es déjà prête pour la soirée ?\n— Presque. Mon sac est trop petit. Je n’arrive pas à mettre mes chaussures dedans.\n— Tu veux emprunter mon grand sac ?\n— Oui ! Il est bien rouge comme ma ceinture ?\n— Oui. J’arrive dans cinq minutes. Je passe en voiture.\n— Merci, je t’attends dehors.",
+      "questions": [
+        [
+          "À qui téléphone-t-on ?",
+          "Marc",
+          "Joël",
+          "Rémi"
+        ],
+        [
+          "Qui appelle ?",
+          "Odile",
+          "Laure",
+          "Camille"
+        ],
+        [
+          "Où est-elle ?",
+          "Au vestiaire",
+          "À la gare",
+          "Dans le train"
+        ],
+        [
+          "Quel est le problème du sac ?",
+          "Trop petit",
+          "Trop lourd",
+          "Trop vieux"
+        ],
+        [
+          "Que veut-elle mettre dedans ?",
+          "Mes chaussures",
+          "Mes clés",
+          "Mon téléphone"
+        ],
+        [
+          "Que propose Marc ?",
+          "Mon grand sac",
+          "Mon panier",
+          "Ma valise"
+        ],
+        [
+          "Quelle est la couleur de la ceinture et du sac de Marc ?",
+          "Rouge",
+          "Noir",
+          "Blanc"
+        ],
+        [
+          "Dans combien de temps arrive-t-il ?",
+          "Cinq minutes",
+          "Dix minutes",
+          "Une heure"
+        ],
+        [
+          "Comment vient-il ?",
+          "En voiture",
+          "À pied",
+          "En bus"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La casquette au large",
+      "texte": "Mesdames et messieurs, bienvenue à bord ! Nous quittons Nyon pour Yvoire. Il y a beaucoup de vent sur le lac. Un jeune voyageur vient de perdre sa casquette bleue dans l’eau. Restez bien sur le bateau. En cas de problème, appelez une employée. Nous pouvons vous prêter un chapeau de paille. Merci de le rendre avant de descendre.",
+      "questions": [
+        [
+          "Quelle ville le bateau quitte-t-il ?",
+          "Nyon",
+          "Ouchy",
+          "Morges"
+        ],
+        [
+          "Où va le bateau ?",
+          "Yvoire",
+          "Genève",
+          "Lausanne"
+        ],
+        [
+          "Quel temps fait-il sur le lac ?",
+          "Vent",
+          "Soleil",
+          "Brouillard"
+        ],
+        [
+          "Quel accessoire est tombé dans l’eau ?",
+          "Sa casquette bleue",
+          "Son écharpe verte",
+          "Son bonnet gris"
+        ],
+        [
+          "Où faut-il rester ?",
+          "Sur le bateau",
+          "Dans la voiture",
+          "Sur le quai"
+        ],
+        [
+          "Qui peut aider les voyageurs ?",
+          "Une employée",
+          "Un médecin",
+          "Un pêcheur"
+        ],
+        [
+          "Que peut-on emprunter ?",
+          "Un chapeau de paille",
+          "Un parapluie",
+          "Un foulard"
+        ],
+        [
+          "Quand faut-il le rendre ?",
+          "Avant de descendre",
+          "Demain matin",
+          "À la fin de la semaine"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le collier du chien",
+      "texte": "— Zoé, c’est ton chien que je vois là ?\n— Non, je l’ai trouvé au terrain de jeux, près des balançoires.\n— Il a un collier rouge. Il y a un nom dessus ?\n— Sur la médaille, je lis Paco et un numéro de téléphone.\n— Je vais appeler la propriétaire. Tu peux rester avec lui ?\n— Oui, j’ai de l’eau pour lui dans ma gourde.",
+      "questions": [
+        [
+          "À qui pose-t-on la première question ?",
+          "Zoé",
+          "Emma",
+          "Lou"
+        ],
+        [
+          "Quel animal a été trouvé ?",
+          "Chien",
+          "Chat",
+          "Lapin"
+        ],
+        [
+          "À quel endroit était-il ?",
+          "Au terrain de jeux",
+          "À la gare",
+          "Au marché"
+        ],
+        [
+          "Près de quoi exactement ?",
+          "Des balançoires",
+          "Des vélos",
+          "Des bancs"
+        ],
+        [
+          "De quelle couleur est son collier ?",
+          "Rouge",
+          "Bleu",
+          "Jaune"
+        ],
+        [
+          "Où est écrit le nom ?",
+          "La médaille",
+          "La laisse",
+          "La veste"
+        ],
+        [
+          "Comment s’appelle l’animal ?",
+          "Paco",
+          "Milo",
+          "Boby"
+        ],
+        [
+          "Qui va-t-on appeler ?",
+          "La propriétaire",
+          "La police",
+          "La vétérinaire"
+        ],
+        [
+          "Où Zoé a-t-elle de l’eau ?",
+          "Ma gourde",
+          "Mon bol",
+          "Ma bouteille"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Les lunettes de soleil à Sierre",
+      "texte": "— C’est bien la boutique de sport de Sierre ?\n— Oui. Que cherchez-vous ?\n— Des lunettes de soleil pour la montagne.\n— Suivez le panneau bleu, puis tournez à droite. Issa va vous conseiller.\n— Comment je le reconnais ?\n— Il porte un polo orange avec son prénom dessus.\n— Je peux essayer les modèles avec mon casque ?\n— Bien sûr, c’est même une bonne idée !",
+      "questions": [
+        [
+          "Dans quelle ville est la boutique ?",
+          "Sierre",
+          "Soleure",
+          "Sion"
+        ],
+        [
+          "Quel accessoire cherche le client ?",
+          "Lunettes de soleil",
+          "Gants de ski",
+          "Chaussures de marche"
+        ],
+        [
+          "Pour quel endroit ?",
+          "La montagne",
+          "La plage",
+          "La ville"
+        ],
+        [
+          "Quelle est la couleur du panneau ?",
+          "Bleu",
+          "Jaune",
+          "Noir"
+        ],
+        [
+          "De quel côté doit-il tourner ?",
+          "À droite",
+          "À gauche",
+          "Derrière la caisse"
+        ],
+        [
+          "Qui peut le conseiller ?",
+          "Issa",
+          "Paul",
+          "Samuel"
+        ],
+        [
+          "Quel vêtement porte le vendeur ?",
+          "Un polo orange",
+          "Une veste verte",
+          "Un pull gris"
+        ],
+        [
+          "Avec quel autre accessoire le client veut-il faire un essai ?",
+          "Mon casque",
+          "Mon bonnet",
+          "Ma casquette"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "Le foulard dans la roue",
+      "texte": "Je m’appelle Mario. Hier, je roulais le long du Rhône à vélo. J’avais un long foulard vert autour du cou. Le bout du foulard est passé dans la roue arrière. J’ai freiné tout de suite. J’étais à côté du pont, sans outils. Heureusement, un mécanicien est venu m’aider. Maintenant, pour rouler, je mets mon foulard dans mon sac.",
+      "questions": [
+        [
+          "Qui raconte son histoire ?",
+          "Mario",
+          "Alain",
+          "Michel"
+        ],
+        [
+          "Quel fleuve longeait-il ?",
+          "Rhône",
+          "Rhin",
+          "Doubs"
+        ],
+        [
+          "Comment se déplaçait-il ?",
+          "Vélo",
+          "Pied",
+          "Cheval"
+        ],
+        [
+          "Que portait-il autour du cou ?",
+          "Foulard vert",
+          "Manteau bleu",
+          "Gilet rouge"
+        ],
+        [
+          "Où le bout du foulard est-il passé ?",
+          "La roue arrière",
+          "Le panier",
+          "La chaîne"
+        ],
+        [
+          "Près de quoi s’est-il arrêté ?",
+          "Pont",
+          "Parc",
+          "Musée"
+        ],
+        [
+          "Que lui manquait-il pour se dépanner ?",
+          "Outils",
+          "Gants",
+          "Argent"
+        ],
+        [
+          "Qui l’a aidé ?",
+          "Mécanicien",
+          "Boulanger",
+          "Facteur"
+        ],
+        [
+          "Où range-t-il son foulard maintenant ?",
+          "Mon sac",
+          "Ma poche",
+          "Ma boîte"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Un coup de main pour ajuster la ceinture",
+      "texte": "Bonjour Cécile, c’est Milo. Je vais à un mariage dimanche. Je voudrais ajuster ma ceinture en cuir. Il me manque un trou. Tu as toujours le petit outil pour ça, dans le placard du couloir ? Je peux passer demain à dix heures. Si tu sors, laisse-le chez Lise, au premier étage. Rappelle-moi, merci !",
+      "questions": [
+        [
+          "Qui reçoit le message ?",
+          "Cécile",
+          "Marine",
+          "Léa"
+        ],
+        [
+          "Qui appelle ?",
+          "Milo",
+          "Hugo",
+          "Julien"
+        ],
+        [
+          "Quel jour a lieu le mariage ?",
+          "Dimanche",
+          "Jeudi",
+          "Samedi"
+        ],
+        [
+          "Quel accessoire veut-il ajuster ?",
+          "Ma ceinture",
+          "Ma bague",
+          "Ma montre"
+        ],
+        [
+          "Que manque-t-il sur cet accessoire ?",
+          "Un trou",
+          "Une boucle",
+          "Un bouton"
+        ],
+        [
+          "Que veut-il emprunter ?",
+          "Le petit outil",
+          "Le grand couteau",
+          "Le marteau"
+        ],
+        [
+          "Où est normalement cet objet ?",
+          "Le placard du couloir",
+          "La boîte du garage",
+          "Le tiroir du bureau"
+        ],
+        [
+          "À quelle heure veut-il passer ?",
+          "Dix heures",
+          "Midi",
+          "Quinze heures"
+        ],
+        [
+          "Chez qui peut-on laisser l’objet ?",
+          "Lise",
+          "Claire",
+          "Mona"
+        ],
+        [
+          "À quel étage habite cette personne ?",
+          "Premier étage",
+          "Troisième étage",
+          "Rez-de-chaussée"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Un mousqueton ouvert",
+      "texte": "Jonas, avant de quitter le refuge de Leysin, vérifie le mousqueton de ton sac. Il est ouvert ! Décroche ta gourde et remplis-la à la fontaine. Puis mets-la dans le sac. Attends ton amie près du panneau avec une vache avant de partir.",
+      "questions": [
+        [
+          "À qui parle-t-on ?",
+          "Jonas",
+          "Rémi",
+          "Lou"
+        ],
+        [
+          "Quel lieu va-t-il quitter ?",
+          "Le refuge",
+          "La maison",
+          "Le camping"
+        ],
+        [
+          "Dans quelle localité ?",
+          "Leysin",
+          "Bulle",
+          "Grimentz"
+        ],
+        [
+          "Que doit-il vérifier ?",
+          "Le mousqueton",
+          "La fermeture",
+          "La poche"
+        ],
+        [
+          "Que doit-il décrocher ?",
+          "Ta gourde",
+          "Ta lampe",
+          "Ta clé"
+        ],
+        [
+          "Où doit-il aller chercher de l’eau ?",
+          "La fontaine",
+          "La rivière",
+          "La cuisine"
+        ],
+        [
+          "Où doit-il ranger l’objet rempli ?",
+          "Dans le sac",
+          "Sur le banc",
+          "Dans la tente"
+        ],
+        [
+          "Qui doit-il attendre ?",
+          "Ton amie",
+          "Ton oncle",
+          "Ton frère"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "La montre de piscine",
+      "texte": "Vous aimez la natation ? À la boutique de la piscine, découvrez la montre Lily. Elle est ronde et son bracelet est en plastique. Gardez-la dans l’eau ! Elle existe en cinq couleurs, même en rose. Aujourd’hui, elle coûte seize francs. Venez l’essayer avant dix-sept heures.",
+      "questions": [
+        [
+          "Quel sport est cité ?",
+          "La natation",
+          "Le tennis",
+          "Le football"
+        ],
+        [
+          "Où se trouve la boutique ?",
+          "Piscine",
+          "Gare",
+          "Plage"
+        ],
+        [
+          "Quel est le nom de la montre ?",
+          "Lily",
+          "Lune",
+          "Lucia"
+        ],
+        [
+          "Quelle est sa forme ?",
+          "Ronde",
+          "Carrée",
+          "Ovale"
+        ],
+        [
+          "En quelle matière est son bracelet ?",
+          "Plastique",
+          "Cuir",
+          "Coton"
+        ],
+        [
+          "Combien de couleurs existe-t-il ?",
+          "Cinq",
+          "Deux",
+          "Trois"
+        ],
+        [
+          "Quel est le prix du jour ?",
+          "Seize francs",
+          "Trente francs",
+          "Dix francs"
+        ],
+        [
+          "Avant quelle heure peut-on l’essayer ?",
+          "Dix-sept heures",
+          "Midi",
+          "Seize heures"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "La demande de Fatou Martin",
+      "texte": "— Bonjour, j’ai laissé un message sur le site pour un échange.\n— Votre nom, s’il vous plaît ?\n— Fatou Martin. J’ai acheté une écharpe à pois lundi.\n— Elle ne vous plaît pas ?\n— Si, mais pour ma sœur, je préfère un foulard rayé.\n— D’accord. Vous avez le ticket ?\n— Oui, il est sur mon téléphone. Je peux passer à quatorze heures ?\n— Oui. Mon collègue Milo va préparer l’échange.",
+      "questions": [
+        [
+          "Qu’a laissé la cliente avant de téléphoner ?",
+          "Un message sur le site",
+          "Un mot à la caisse",
+          "Un message vocal"
+        ],
+        [
+          "Quel est son nom ?",
+          "Fatou Martin",
+          "Fatou Morel",
+          "Fanny Martin"
+        ],
+        [
+          "Qu’a-t-elle acheté ?",
+          "Une écharpe à pois",
+          "Une ceinture en cuir",
+          "Une montre en argent"
+        ],
+        [
+          "Quel jour ?",
+          "Lundi",
+          "Jeudi",
+          "Mardi"
+        ],
+        [
+          "Pour qui est le cadeau ?",
+          "Ma sœur",
+          "Ma mère",
+          "Ma tante"
+        ],
+        [
+          "Quel accessoire préfère-t-elle finalement ?",
+          "Un foulard rayé",
+          "Un bonnet uni",
+          "Un bracelet doré"
+        ],
+        [
+          "Que faut-il montrer pour faire l’échange ?",
+          "Le ticket",
+          "La carte du magasin",
+          "La facture"
+        ],
+        [
+          "À quelle heure va-t-elle passer ?",
+          "Quatorze heures",
+          "Midi",
+          "Dix heures"
+        ],
+        [
+          "Qui va préparer l’échange ?",
+          "Milo",
+          "Éric",
+          "Joël"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le retour du taxi",
+      "texte": "— Bonjour, je suis Jeanne, de l’hôtel du Lac. Une cliente a oublié son écharpe dans votre taxi.\n— Avec des franges vertes au bout ?\n— Oui ! Vous l’avez retrouvée ?\n— C’est le passager suivant qui l’a vue sur la banquette arrière.\n— Vous pouvez revenir à l’hôtel ? La cliente a encore son reçu.\n— Oui, je passe dans dix minutes.\n— Parfait, on vous attend à la réception !",
+      "questions": [
+        [
+          "Qui téléphone ?",
+          "Jeanne",
+          "Anne",
+          "Marie"
+        ],
+        [
+          "Quel est le nom de l’hôtel ?",
+          "Du Lac",
+          "Des Alpes",
+          "Du Parc"
+        ],
+        [
+          "Quel accessoire la cliente cherche-t-elle ?",
+          "Son écharpe",
+          "Son sac",
+          "Sa veste"
+        ],
+        [
+          "Dans quel véhicule l’a-t-elle oublié ?",
+          "Taxi",
+          "Bus",
+          "Car"
+        ],
+        [
+          "Quel détail permet de reconnaître l’accessoire ?",
+          "Franges vertes",
+          "Rayures bleues",
+          "Fleurs rouges"
+        ],
+        [
+          "Qui l’a trouvé ?",
+          "Le passager suivant",
+          "Mon collègue",
+          "La réceptionniste"
+        ],
+        [
+          "Où était-il exactement ?",
+          "Sur la banquette arrière",
+          "Sous le siège avant",
+          "Dans le coffre"
+        ],
+        [
+          "Quel document la cliente a-t-elle gardé ?",
+          "Son reçu",
+          "Sa réservation",
+          "Sa clé"
+        ],
+        [
+          "Quand le chauffeur va-t-il revenir ?",
+          "Dix minutes",
+          "Une heure",
+          "Vingt minutes"
+        ]
+      ]
+    }
   ],
   "matieres": [
-    {"type": "Dialogue", "titre": "Trier les pulls en laine en équipe", "texte": "— Jean, tu peux venir dimanche à huit heures ?\n— Oui. C’est moi qui vais trier les pulls en laine ?\n— Exactement. Et moi, je vais plier les chemises en soie.\n— Tu sais combien de temps on a pour ça ?\n— Une heure. Après, on retrouve Kate pour la pause.\n— Qui prépare la pause cette fois ?\n— C’est Aïcha. Cette fois, on aura du chocolat !\n— Très bien, je prends les gobelets et les serviettes.", "questions": [["Qui doit venir aider ?", "Jean"], ["Quel jour ?", "dimanche"], ["À quelle heure ?", "huit heures"], ["Que doit faire Jean ?", "trier les pulls en laine"], ["Que va faire l’autre personne ?", "plier les chemises en soie"], ["De combien de temps disposent-ils ?", "Une heure"], ["Qui va les retrouver pendant la pause ?", "Kate"], ["Qui organise la pause ?", "Aïcha"], ["Qu’y aura-t-il à la pause ?", "du chocolat"], ["Que va prendre Jean ?", "Les gobelets et les serviettes"]]},
-    {"type": "Chronique", "titre": "Des gants pour le rosier", "texte": "Bonjour, c’est Fabrice. Écoutez cette histoire. Mario remercie sa voisine de Nyon. « Tes gants en cuir épais protègent bien mes mains quand je taille les rosiers. Avec mes gants en coton, les épines passent à travers. Je termine le jardin demain et je te rapporte les gants dimanche dans leur sac. »", "questions": [["Qui présente cette histoire ?", "Fabrice"], ["Qui aide Mario avec des gants ?", "sa voisine"], ["Quelle matière protège mieux les mains de Mario ?", "cuir épais"], ["Quelle partie du corps Mario protège-t-il ?", "mains"], ["Que taille Mario à Nyon ?", "rosiers"], ["Que laissent passer les gants en coton ?", "les épines"], ["Quel jour Mario rend-il les gants ?", "dimanche"], ["Dans quoi Mario va-t-il rapporter les gants ?", "leur sac"]]},
-    {"type": "Chronique", "titre": "La boîte à toucher", "texte": "Au micro de Radio Lac, Lily. Voici notre histoire du jour. « Sans regarder, dites le nom de la matière. » Au cours de français à Sion, Omar ferme les yeux et touche un tissu très doux dans la boîte. Il propose le velours. La professeure ouvre la boîte et confirme sa réponse. Omar gagne un point pour son équipe. C’est maintenant au tour de Rose.", "questions": [["Quelle radio entend-on ?", "Radio Lac"], ["Qui présente cette histoire ?", "Lily"], ["Quel cours Omar suit-il à Sion ?", "français"], ["Que ferme Omar pour jouer ?", "les yeux"], ["Comment Omar trouve-t-il le tissu ?", "doux"], ["Quelle matière Omar reconnaît-il ?", "le velours"], ["Qui ouvre la boîte pour vérifier ?", "La professeure"], ["Que gagne le groupe d’Omar ?", "un point"], ["Qui joue après Omar ?", "Rose"]]},
-    {"type": "Dialogue", "titre": "Le carnet de Rose · Les matières", "texte": "— Rose, tu as bien noté ma demande ?\n— Oui, sur la page de vendredi. Attends, je prends mon carnet.\n— Tu peux me répéter ça lentement ?\n— J’ai mis de la laine. C’est juste ?\n— Tu confonds avec quelqu’un d’autre. J’ai demandé du coton !\n— Excuse-moi, c’est la demande de Mina. Je suis sur la mauvaise ligne !\n— Merci. Tu peux prévenir Léo aussi ?\n— Oui, je passe chez Léo à neuf heures et demie, en sortant du travail.", "questions": [["Qui a le carnet ?", "Rose"], ["Sur la page de quel jour est la note ?", "vendredi"], ["Qu’est-ce qui est écrit au début ?", "de la laine"], ["Quelle est la bonne demande ?", "du coton"], ["À qui correspond la première demande ?", "Mina"], ["Qui faut-il aussi prévenir ?", "Léo"], ["À quelle heure est prévue la visite ?", "neuf heures et demie"], ["Après quelle activité ?", "En sortant du travail"]]},
-    {"type": "Chronique", "titre": "Le bonnet des moutons du village", "texte": "Bonjour, ici Yanis. Voici ce qui se passe dans la région. Annonce du marché d’Evolène. « Je tricote à la main avec la laine des moutons de mon frère Abel. Retrouvez mes bonnets au marché du dimanche à 25 francs pièce. Pour mercredi, je prends aussi des commandes de moufles avec la même laine. » La sœur d’Abel.", "questions": [["Qui présente cette histoire ?", "Yanis"], ["Où peut-on acheter un bonnet de la sœur d’Abel ?", "marché d’Evolène"], ["Quels animaux Abel élève-t-il ?", "des moutons"], ["Quels vêtements la sœur tricote-t-elle pour le marché ?", "bonnets"], ["Quel jour le marché d’Evolène a-t-il lieu dans l’annonce ?", "dimanche"], ["Combien coûte un bonnet en laine du village ?", "25 francs"], ["Que peut-on commander pour mercredi ?", "moufles"], ["Qui tricote avec la laine d’Abel ?", "sœur"]]},
-    {"type": "Dialogue", "titre": "Les tissus en lin à Lausanne", "texte": "— Excusez-moi, je suis bien au marché ?\n— Oui. C’est la première fois que vous venez à Lausanne ?\n— Oui, je cherche les tissus en lin. C’est loin d’ici ?\n— Non, encore deux minutes. Vous voyez une grande horloge ?\n— Oui, après, je vais où ?\n— Allez à droite. Tenez, ma collègue peut vous accompagner.\n— Comment s’appelle-t-elle ?\n— Eva. Elle porte un manteau gris. Elle va au même endroit.", "questions": [["Où commence la conversation ?", "au marché"], ["De quelle ville parle-t-on ?", "Lausanne"], ["Que cherche la personne ?", "les tissus en lin"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "une grande horloge"], ["Dans quelle direction faut-il aller ?", "à droite"], ["Comment s’appelle la collègue ?", "Eva"], ["À quoi peut-on la reconnaître ?", "un manteau gris"]]},
-    {"type": "Chronique", "titre": "Le linge de la maternité", "texte": "Vous écoutez la chronique de Liv. Léa vérifie la liste des habits du bébé pour la maternité de Fribourg. « Deux bodies en coton, ouverture devant. » Sur ses deux bodies, un seul est en coton. Elle laisse celui en laine à la maison et glisse un autre body en coton dans la valise, avec trois paires de chaussettes.", "questions": [["Qui présente cette histoire ?", "Liv"], ["Pour qui sont les bodies de Léa ?", "bébé"], ["Où Léa va-t-elle avec sa valise ?", "la maternité"], ["Quelle matière demande la maternité ?", "coton"], ["Où les bodies doivent-ils s’ouvrir ?", "devant"], ["Combien de bodies conviennent à Léa au départ ?", "un"], ["Quel body Léa ajoute-t-elle ?", "body en coton"], ["Combien de paires de chaussettes Léa prépare-t-elle ?", "trois"]]},
-    {"type": "Chronique", "titre": "Le rideau de la scène", "texte": "Bonjour à tous ! C’est Clémence, pour les nouvelles du quartier. Au théâtre de Sion, on allume les lumières. On voit les acteurs derrière le nouveau rideau rouge. Il est trop fin. Les techniciens préfèrent le velours rouge épais pour cacher les acteurs avant la pièce. Ils gardent le tissu fin pour fabriquer des drapeaux avec les élèves.", "questions": [["Qui présente cette histoire ?", "Clémence"], ["Qui doit rester caché avant la pièce ?", "les acteurs"], ["Quel élément du théâtre de Sion va changer ?", "rideau"], ["Quelle couleur le théâtre garde-t-il ?", "rouge"], ["Quelle matière les techniciens préfèrent-ils ?", "velours"], ["Que vont devenir les morceaux de tissu fin ?", "des drapeaux"], ["Qui va aider à transformer le tissu ?", "élèves"]]},
-    {"type": "Message", "titre": "Choisir un tissu à Lausanne", "texte": "Salut Camille, c’est Luc. Je suis bien à Lausanne. Je suis au magasin de tissus pour choisir un tissu. La laine me gratte. Mais ma voisine est là. On va chercher du coton. Je vais rester encore dix minutes ici. Ne m’attends pas, je rentre en voiture. À tout à l’heure !", "questions": [["Qui laisse un message ?", "Luc"], ["À qui s’adresse le message ?", "Camille"], ["Dans quelle ville se trouve la personne ?", "Lausanne"], ["Où est-elle maintenant ?", "au magasin de tissus"], ["Pourquoi est-elle là ?", "choisir un tissu"], ["Quelle difficulté rencontre-t-elle ?", "La laine me gratte"], ["Qui est avec elle ?", "ma voisine"], ["Que vont-ils faire ?", "chercher du coton"], ["Combien de temps reste-t-elle encore ?", "dix minutes"], ["Comment rentre-t-elle ?", "en voiture"]]},
-    {"type": "Chronique", "titre": "Une veste sans plumes", "texte": "Au programme de Radio Midi, une histoire racontée par Anaïs. « Je voudrais une veste chaude sans plumes pour les trajets à pied à Berne. » Sofia compare les deux étiquettes. Dans la veste noire, il y a des plumes de canard. La bleue est chaude grâce au polyester. Sofia la choisit même si elle est plus lourde.", "questions": [["Quelle radio entend-on ?", "Radio Midi"], ["Qui présente cette histoire ?", "Anaïs"], ["Que cherche Sofia à Berne ?", "une veste chaude"], ["Quelle matière Sofia veut-elle éviter ?", "plumes"], ["Comment Sofia se déplace-t-elle à Berne ?", "à pied"], ["Combien d’étiquettes Sofia compare-t-elle ?", "deux"], ["Quelle veste Sofia laisse-t-elle ?", "noire"], ["Quel défaut a la veste choisie par Sofia ?", "elle est plus lourde"]]}
+    {
+      "type": "Dialogue",
+      "titre": "Trier les pulls en laine en équipe",
+      "texte": "— Jean, tu viens dimanche à huit heures pour le tri des vêtements ?\n— Oui. Je m’occupe des pulls en laine, c’est ça ?\n— Oui. Moi, je plie les chemises en soie.\n— Et si je ne vois pas la matière sur l’étiquette ?\n— Pose le vêtement dans la caisse bleue. Kate va regarder.\n— On a combien de temps avant l’ouverture ?\n— Une heure. Et après, Aïcha nous apporte du chocolat chaud.\n— Alors je viens avec ma tasse !",
+      "questions": [
+        [
+          "Qui va aider à faire le tri ?",
+          "Jean",
+          "Marc",
+          "Luc"
+        ],
+        [
+          "Quel jour ?",
+          "Dimanche",
+          "Mercredi",
+          "Jeudi"
+        ],
+        [
+          "À quelle heure commence le travail ?",
+          "Huit heures",
+          "Dix heures",
+          "Midi"
+        ],
+        [
+          "Quels vêtements doit-il trier ?",
+          "Pulls",
+          "Vestes",
+          "Pantalons"
+        ],
+        [
+          "Dans quelle matière ?",
+          "Laine",
+          "Coton",
+          "Lin"
+        ],
+        [
+          "Quels vêtements va plier l’autre personne ?",
+          "Chemises",
+          "Jupes",
+          "Robes"
+        ],
+        [
+          "De quelle matière sont-ils faits ?",
+          "Soie",
+          "Toile",
+          "Dentelle"
+        ],
+        [
+          "Où faut-il mettre les vêtements sans indication de matière ?",
+          "La caisse bleue",
+          "Le panier rouge",
+          "Le sac noir"
+        ],
+        [
+          "Qui va les vérifier ?",
+          "Kate",
+          "Marie",
+          "Alba"
+        ],
+        [
+          "Combien de temps dure le tri ?",
+          "Une heure",
+          "Deux heures",
+          "Trente minutes"
+        ],
+        [
+          "Qui vient avec une boisson chaude ?",
+          "Aïcha",
+          "Elsa",
+          "Mila"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Des gants pour le rosier",
+      "texte": "Bonjour Diane, c’est Fabrice, votre voisin de Nyon. Merci pour vos gants en cuir épais ! Ils protègent bien mes mains quand je coupe les rosiers. Avec mes vieux gants en coton, les épines passent à travers. Je vous rapporte les gants dimanche, dans leur sac. Bonne soirée !",
+      "questions": [
+        [
+          "À qui s’adresse le message ?",
+          "Diane",
+          "Marie",
+          "Camille"
+        ],
+        [
+          "Qui le laisse ?",
+          "Fabrice",
+          "Rémi",
+          "François"
+        ],
+        [
+          "Dans quelle ville habite le voisin ?",
+          "Nyon",
+          "Sion",
+          "Bulle"
+        ],
+        [
+          "En quelle matière sont les gants prêtés ?",
+          "Cuir épais",
+          "Caoutchouc",
+          "Laine"
+        ],
+        [
+          "Que protègent les gants ?",
+          "Mains",
+          "Bras",
+          "Genoux"
+        ],
+        [
+          "Quelles plantes le voisin coupe-t-il ?",
+          "Rosiers",
+          "Tulipes",
+          "Herbes"
+        ],
+        [
+          "Qu’est-ce qui traverse les anciens gants ?",
+          "Épines",
+          "Feuilles",
+          "Branches"
+        ],
+        [
+          "Quel jour va-t-il rendre les gants ?",
+          "Dimanche",
+          "Jeudi",
+          "Samedi"
+        ],
+        [
+          "Dans quoi va-t-il les rapporter ?",
+          "Leur sac",
+          "Une boîte",
+          "Un panier"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La boîte à toucher",
+      "texte": "Pour le jeu de la boîte à toucher, faites des groupes de trois. Lily, tu commences. Ferme les yeux. Passe la main dans le trou de la boîte et touche le tissu. Décris-le en français. Par exemple, dis « c’est doux » si tu touches du velours. La professeure donne un point au groupe qui trouve la matière.",
+      "questions": [
+        [
+          "Combien de personnes faut-il par groupe ?",
+          "Trois",
+          "Quatre",
+          "Six"
+        ],
+        [
+          "Qui commence le jeu ?",
+          "Lily",
+          "Alma",
+          "Rosa"
+        ],
+        [
+          "Que doit-elle fermer ?",
+          "Les yeux",
+          "La porte",
+          "La fenêtre"
+        ],
+        [
+          "Que doit-elle passer dans le trou ?",
+          "La main",
+          "Le pied",
+          "Le bras entier"
+        ],
+        [
+          "En quelle langue faut-il décrire le tissu ?",
+          "Français",
+          "Allemand",
+          "Italien"
+        ],
+        [
+          "Quel adjectif entend-on dans l’exemple ?",
+          "Doux",
+          "Froid",
+          "Dur"
+        ],
+        [
+          "Quelle matière sert d’exemple ?",
+          "Du velours",
+          "Du métal",
+          "Du bois"
+        ],
+        [
+          "Qui compte les points ?",
+          "La professeure",
+          "La directrice",
+          "La voisine"
+        ],
+        [
+          "Combien gagne le groupe pour une bonne réponse ?",
+          "Un point",
+          "Deux points",
+          "Cinq points"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le carnet de Rose · Les matières",
+      "texte": "— Rose, tu peux ouvrir ton carnet à la page de vendredi ?\n— Oui. Tu veux le nom des tissus ?\n— Oui. Pour le pull de Mina, tu as écrit quoi ?\n— De la laine. J’ai collé un petit morceau à côté du mot.\n— Et pour le tee-shirt de Léo ?\n— Du coton. Tu vois, le tissu est plus fin.\n— Tu peux me montrer comment faire mon carnet ?\n— Bien sûr. On se retrouve à neuf heures et demie devant la bibliothèque.",
+      "questions": [
+        [
+          "À qui appartient le carnet ?",
+          "Rose",
+          "Lucie",
+          "Rita"
+        ],
+        [
+          "Quelle page faut-il ouvrir ?",
+          "Vendredi",
+          "Lundi",
+          "Mercredi"
+        ],
+        [
+          "À qui est le pull ?",
+          "Mina",
+          "Léa",
+          "Anna"
+        ],
+        [
+          "Quelle est la matière du pull ?",
+          "De la laine",
+          "Du lin",
+          "De la soie"
+        ],
+        [
+          "À qui est le tee-shirt ?",
+          "Léo",
+          "Jean",
+          "Luc"
+        ],
+        [
+          "De quelle matière est le tee-shirt ?",
+          "Du coton",
+          "Du cuir",
+          "Du velours"
+        ],
+        [
+          "À quelle heure est le rendez-vous ?",
+          "Neuf heures et demie",
+          "Midi",
+          "Seize heures"
+        ],
+        [
+          "Devant quel bâtiment ?",
+          "La bibliothèque",
+          "Le musée",
+          "La salle de sport"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le bonnet des moutons du village",
+      "texte": "Au marché d’Evolène, venez voir Yanis ce dimanche ! Il utilise la laine des moutons du village pour faire des bonnets. Un bonnet coûte vingt-cinq francs. Vous voulez aussi des moufles de la même couleur ? C’est sa sœur qui les prépare, sur commande. Essayez nos modèles au stand près de la fontaine !",
+      "questions": [
+        [
+          "Où trouver les articles en laine ?",
+          "Marché d’Evolène",
+          "Marché de Vevey",
+          "Salon de Genève"
+        ],
+        [
+          "Quel vendeur peut-on rencontrer ?",
+          "Yanis",
+          "Émile",
+          "François"
+        ],
+        [
+          "Quel jour vient-il ?",
+          "Dimanche",
+          "Samedi",
+          "Jeudi"
+        ],
+        [
+          "Quels animaux donnent la laine ?",
+          "Moutons",
+          "Chèvres",
+          "Lamas"
+        ],
+        [
+          "Que fabrique le vendeur ?",
+          "Bonnets",
+          "Pulls",
+          "Tapis"
+        ],
+        [
+          "Quel est le prix d’un bonnet ?",
+          "Vingt-cinq francs",
+          "Trente francs",
+          "Quarante francs"
+        ],
+        [
+          "Que peut-on commander dans la même couleur ?",
+          "Moufles",
+          "Chaussettes",
+          "Écharpes"
+        ],
+        [
+          "Qui prépare la commande ?",
+          "Sa sœur",
+          "Son amie",
+          "Sa mère"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Les tissus en lin à Lausanne",
+      "texte": "— Excusez-moi, vous vendez des tissus en lin au marché de Lausanne ?\n— Moi, je vends seulement des boutons. Allez voir Eva sous la grande horloge.\n— C’est la dame avec un manteau gris ?\n— Oui ! Vous voulez faire des vêtements ?\n— Non, des rideaux pour ma cuisine.\n— Alors, demandez le tissu en grande largeur. Vous avez les mesures ?\n— Oui, il me faut quatre mètres.\n— Elle en a, je viens de l’aider à sortir les rouleaux.",
+      "questions": [
+        [
+          "Quelle matière cherche la personne ?",
+          "Lin",
+          "Coton",
+          "Soie"
+        ],
+        [
+          "Dans quelle ville se trouve le marché ?",
+          "Lausanne",
+          "Berne",
+          "Fribourg"
+        ],
+        [
+          "Chez quelle vendeuse faut-il aller ?",
+          "Eva",
+          "Anna",
+          "Elsa"
+        ],
+        [
+          "Sous quel repère se trouve-t-elle ?",
+          "La grande horloge",
+          "Le toit rouge",
+          "Le parasol"
+        ],
+        [
+          "Que porte la vendeuse ?",
+          "Un manteau gris",
+          "Un pull jaune",
+          "Une jupe noire"
+        ],
+        [
+          "Que veut faire la personne avec le tissu ?",
+          "Des rideaux",
+          "Des nappes",
+          "Des draps"
+        ],
+        [
+          "Pour quelle pièce ?",
+          "Ma cuisine",
+          "Ma chambre",
+          "Mon salon"
+        ],
+        [
+          "Quelle longueur de tissu faut-il ?",
+          "Quatre mètres",
+          "Six mètres",
+          "Trois mètres"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le linge de la maternité",
+      "texte": "Un message de Liv, infirmière à la maternité de Morges. Pour le premier jour de votre bébé, apportez un body en coton. Prenez un modèle qui s’ouvre devant. C’est plus facile à mettre. Pour trois jours, prévoyez quatre bodies. Rangez le premier tout en haut de votre sac.",
+      "questions": [
+        [
+          "Qui fait l’annonce ?",
+          "Liv",
+          "Lara",
+          "Lou"
+        ],
+        [
+          "Dans quel service travaille-t-elle ?",
+          "Maternité",
+          "Pharmacie",
+          "Crèche"
+        ],
+        [
+          "Dans quelle ville ?",
+          "Morges",
+          "Brigue",
+          "Yverdon"
+        ],
+        [
+          "Pour qui faut-il préparer les vêtements ?",
+          "Bébé",
+          "Mari",
+          "Frère"
+        ],
+        [
+          "Quelle matière est conseillée ?",
+          "Coton",
+          "Laine",
+          "Lin"
+        ],
+        [
+          "Où doit être l’ouverture du vêtement ?",
+          "Devant",
+          "Derrière",
+          "Sur le côté"
+        ],
+        [
+          "Pour combien de jours prépare-t-on le sac ?",
+          "Trois",
+          "Cinq",
+          "Sept"
+        ],
+        [
+          "Combien de bodies faut-il apporter ?",
+          "Quatre bodies",
+          "Deux bodies",
+          "Six bodies"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le rideau de la scène",
+      "texte": "— Clémence, la salle est prête pour les acteurs ?\n— Presque. Il manque encore le rideau de la scène.\n— Le grand rouge en velours ?\n— Oui. Il est très lourd. Tu peux m’aider à le porter ?\n— D’accord. Et avec les morceaux de tissu, on fait quoi ?\n— Des drapeaux pour la fête. Les élèves vont les préparer demain matin.\n— Alors je pose les morceaux sur la table.",
+      "questions": [
+        [
+          "À qui demande-t-on si la salle est prête ?",
+          "Clémence",
+          "Joëlle",
+          "Alice"
+        ],
+        [
+          "Pour qui prépare-t-on la salle ?",
+          "Les acteurs",
+          "Les musiciens",
+          "Les danseurs"
+        ],
+        [
+          "Que manque-t-il sur la scène ?",
+          "Le rideau",
+          "Le tapis",
+          "Le panneau"
+        ],
+        [
+          "De quelle couleur est cet objet ?",
+          "Rouge",
+          "Jaune",
+          "Vert"
+        ],
+        [
+          "En quelle matière est-il ?",
+          "Velours",
+          "Coton",
+          "Lin"
+        ],
+        [
+          "Que veut-on faire avec les morceaux de tissu ?",
+          "Des drapeaux",
+          "Des sacs",
+          "Des coussins"
+        ],
+        [
+          "Qui va s’en occuper ?",
+          "Les élèves",
+          "Les parents",
+          "Les voisins"
+        ],
+        [
+          "Quand aura lieu cette activité ?",
+          "Demain matin",
+          "Ce soir",
+          "Dimanche"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "Choisir un tissu à Lausanne",
+      "texte": "Je suis Luc. Hier, Camille et moi, on est allés à Lausanne en voiture. On a trouvé un magasin de tissus près de la gare. Je voulais faire une écharpe pour ma voisine. Elle dit toujours que la laine la gratte. Alors on a choisi du coton. En dix minutes, on avait tout pour commencer !",
+      "questions": [
+        [
+          "Qui raconte la sortie ?",
+          "Luc",
+          "Marc",
+          "Paul"
+        ],
+        [
+          "Qui l’accompagne ?",
+          "Camille",
+          "Jade",
+          "Victoire"
+        ],
+        [
+          "Dans quelle ville sont-ils allés ?",
+          "Lausanne",
+          "Neuchâtel",
+          "Morges"
+        ],
+        [
+          "Comment ont-ils voyagé ?",
+          "En voiture",
+          "En bus",
+          "En train"
+        ],
+        [
+          "Quel commerce ont-ils trouvé ?",
+          "Un magasin de tissus",
+          "Un marché couvert",
+          "Une boutique de sport"
+        ],
+        [
+          "Que veut faire Luc ?",
+          "Une écharpe",
+          "Une veste",
+          "Une chemise"
+        ],
+        [
+          "À qui est destiné ce vêtement ?",
+          "Ma voisine",
+          "Ma sœur",
+          "Ma fille"
+        ],
+        [
+          "Quelle matière est désagréable pour elle ?",
+          "La laine",
+          "La soie",
+          "Le lin"
+        ],
+        [
+          "Quel tissu ont-ils choisi ?",
+          "Du coton",
+          "Du velours",
+          "Du cuir"
+        ],
+        [
+          "Combien de temps a pris l’achat ?",
+          "Dix minutes",
+          "Une heure",
+          "Vingt minutes"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Une veste sans plumes",
+      "texte": "— Bonjour, je cherche une veste chaude sans plumes.\n— Vous allez la porter pour faire du sport ?\n— Non, je vais au travail à pied tous les matins.\n— J’ai deux modèles, un gris et un noir. Vous voulez essayer lequel ?\n— Le noir, s’il vous plaît. Qu’est-ce qu’il y a à l’intérieur ?\n— Des fibres de coton. Cette veste est plus lourde que l’autre.\n— Ce n’est pas grave, j’aime bien les grandes poches. Je la prends.",
+      "questions": [
+        [
+          "Que cherche la cliente ?",
+          "Une veste chaude",
+          "Un pull léger",
+          "Une cape de pluie"
+        ],
+        [
+          "Que veut-elle éviter dans la veste ?",
+          "Plumes",
+          "Manches",
+          "Boutons"
+        ],
+        [
+          "Comment va-t-elle au travail ?",
+          "À pied",
+          "En voiture",
+          "À vélo"
+        ],
+        [
+          "Combien de modèles propose le vendeur ?",
+          "Deux",
+          "Trois",
+          "Quatre"
+        ],
+        [
+          "Quelle couleur choisit-elle ?",
+          "Noir",
+          "Bleu",
+          "Marron"
+        ],
+        [
+          "En quelle matière sont les fibres à l’intérieur ?",
+          "Coton",
+          "Soie",
+          "Lin"
+        ],
+        [
+          "Comment est la veste par rapport à l’autre ?",
+          "Plus lourde",
+          "Plus longue",
+          "Plus chère"
+        ],
+        [
+          "Qu’est-ce qui plaît à la cliente ?",
+          "Poches",
+          "Rayures",
+          "Capuches"
+        ]
+      ]
+    }
   ],
   "tenue": [
-    {"type": "Dialogue", "titre": "Les vêtements de pluie à Neuchâtel", "texte": "— Excusez-moi, je suis bien au magasin de sport ?\n— Oui. Vous venez pour la première fois à Neuchâtel ?\n— Oui, je cherche les vêtements de pluie. C’est loin d’ici ?\n— Non, encore deux minutes. Vous voyez une affiche jaune ?\n— Oui, après, je vais où ?\n— Allez à droite. Vous voyez ma collègue là-bas ?\n— Quel est son prénom ?\n— Cécile. Elle porte des lunettes bleues. Elle va au même endroit.", "questions": [["Où commence la conversation ?", "au magasin de sport"], ["De quelle ville parle-t-on ?", "Neuchâtel"], ["Que cherche la personne ?", "les vêtements de pluie"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "une affiche jaune"], ["Dans quelle direction faut-il aller ?", "à droite"], ["Comment s’appelle la collègue ?", "Cécile"], ["À quoi peut-on la reconnaître ?", "des lunettes bleues"]]},
-    {"type": "Chronique", "titre": "Le jardin des petits", "texte": "Au micro de Radio Lac, Paola. Voici notre histoire du jour. Message de Yasmin aux familles de Delémont. « Pour planter nos salades, habillez les enfants avec de vieux pantalons et des bottes. Je fournis les gants de jardin. Les vestes propres restent en classe. Mettez aussi des chaussettes de rechange dans le sac pour le retour. »", "questions": [["Quelle radio entend-on ?", "Radio Lac"], ["Qui présente cette histoire ?", "Paola"], ["Qui prête les gants de jardin ?", "Yasmin"], ["Qui reçoit le message de Yasmin ?", "familles"], ["Que vont planter les enfants de Delémont ?", "salades"], ["Quels pantalons conseille Yasmin ?", "de vieux pantalons"], ["Que mettent les enfants aux pieds au jardin ?", "des bottes"], ["Où les enfants laissent-ils les vestes propres ?", "en classe"], ["Que faut-il ajouter pour le retour ?", "des chaussettes"]]},
-    {"type": "Chronique", "titre": "Le visage caché du carnaval", "texte": "Bonjour, ici Théo. Voici ce qui se passe dans la région. Nora raconte le carnaval de Lucerne. « Mon frère a un masque de renard et une cape noire comme ses amis. Comment le retrouver dans la foule ? Lui seul porte des bottes jaunes. Quand je vois ces bottes devant la fontaine, je sais que c’est lui ! Je le rejoins pour danser. »", "questions": [["Qui présente cette histoire ?", "Théo"], ["Dans quelle ville Nora fête-t-elle le carnaval ?", "Lucerne"], ["Qui Nora cherche-t-elle au carnaval ?", "frère"], ["Quel animal représente le masque de son frère ?", "renard"], ["Que porte le frère de Nora en noir ?", "une cape"], ["À quel détail Nora reconnaît-elle son frère ?", "bottes jaunes"], ["Où Nora voit-elle les bottes jaunes ?", "devant la fontaine"], ["Que vont faire Nora et son frère ensemble ?", "danser"]]},
-    {"type": "Dialogue", "titre": "Distribuer les maillots en équipe", "texte": "— Emma, tu peux venir jeudi à quatorze heures ?\n— Oui. C’est moi qui vais distribuer les maillots ?\n— Exactement. Et moi, je vais faire essayer les shorts.\n— On a combien de temps pour tout faire ?\n— Une heure. Après, on retrouve Malik pour la pause.\n— Et pour la pause, qui a tout prévu ?\n— C’est Lise. Cette fois, on aura du café !\n— Dans ce cas, je prends les gobelets et les serviettes.", "questions": [["Qui doit venir aider ?", "Emma"], ["Quel jour ?", "jeudi"], ["À quelle heure ?", "quatorze heures"], ["Que doit faire Emma ?", "distribuer les maillots"], ["Que va faire l’autre personne ?", "faire essayer les shorts"], ["De combien de temps disposent-ils ?", "Une heure"], ["Qui va les retrouver pendant la pause ?", "Malik"], ["Qui organise la pause ?", "Lise"], ["Qu’y aura-t-il à la pause ?", "du café"], ["Que va prendre Emma ?", "Les gobelets et les serviettes"]]},
-    {"type": "Chronique", "titre": "Le départ dans le brouillard", "texte": "Vous écoutez la chronique de Zoé. Mot du père de Sami à Fribourg. « Ce matin, avec le brouillard sur le chemin de l’école, tu dois être visible à vélo. Passe le gilet jaune sur la veste bleue et attache le casque blanc. Allume tes lampes avant de quitter la cour. » Sami suit les conseils.", "questions": [["Qui présente cette histoire ?", "Zoé"], ["Qui écrit les conseils pour Sami ?", "père"], ["Quel temps accompagne le départ de Sami ?", "brouillard"], ["Où Sami va-t-il le matin ?", "l’école"], ["Comment Sami fait-il le trajet ?", "à vélo"], ["Que porte Sami sur sa veste ?", "gilet jaune"], ["De quelle couleur est le casque de Sami ?", "blanc"]]},
-    {"type": "Dialogue", "titre": "Choisir ma tenue · le conseil d’Emma", "texte": "— Emma, tu as un moment ?\n— Oui, je suis dans le bus. Il me reste cinq minutes avant mon arrêt.\n— Je suis au vestiaire du travail pour choisir ma tenue. Mes chaussures sont ouvertes.\n— Tu es sur place avec qui ?\n— Avec mon oncle. Tu as une idée ?\n— Oui. Le plus simple, c’est ça. Tu vas mettre des chaussures fermées.\n— Merci, je vais essayer. On se retrouve toujours à huit heures ?\n— Oui, devant la poste. On en parle tout à l’heure.", "questions": [["Qui donne un conseil ?", "Emma"], ["Où se trouve cette personne ?", "Dans le bus"], ["Combien de temps lui reste-t-il avant son arrêt ?", "cinq minutes"], ["Où est la personne qui demande de l’aide ?", "au vestiaire du travail"], ["Quel est son but ?", "choisir ma tenue"], ["Quelle difficulté explique-t-elle ?", "Mes chaussures sont ouvertes"], ["Qui l’accompagne ?", "mon oncle"], ["Quelle solution entend-on ?", "mettre des chaussures fermées"], ["À quelle heure vont-ils se retrouver ?", "huit heures"], ["Où est leur rendez-vous ?", "devant la poste"]]},
-    {"type": "Chronique", "titre": "Pour entrer sur le tatami", "texte": "Bonjour à tous ! C’est Alex, pour les nouvelles du quartier. Basma reçoit les consignes pour le premier cours de karaté de sa fille à Neuchâtel. « Pas de kimono cette semaine. Un tee-shirt et un pantalon de sport suffisent. Sur le tapis, les enfants sont pieds nus. Mettez chaussures et chaussettes dans un casier. Attachez les cheveux longs. »", "questions": [["Qui présente cette histoire ?", "Alex"], ["Quel sport commence la fille de Basma ?", "karaté"], ["Dans quelle ville commence-t-elle le karaté ?", "Neuchâtel"], ["Que porte-t-elle en haut pour ce cours ?", "Un tee-shirt"], ["Quel pantalon porte la fille de Basma ?", "un pantalon de sport"], ["Comment sont ses pieds sur le tapis ?", "nus"], ["Où ranger les chaussures au karaté ?", "dans un casier"]]},
-    {"type": "Chronique", "titre": "Les visiteurs de la fromagerie", "texte": "Au programme de Radio Midi, une histoire racontée par Paola. Règles de la fromagerie de Gruyères suivies par Inès. « Au vestiaire, enlevez votre manteau et rangez vos bijoux dans votre sac. Enfilez une blouse propre et couvrez vos cheveux avec la charlotte. Lavez-vous les mains avant d’entrer dans l’atelier. Déposez la blouse dans le panier en sortant. »", "questions": [["Quelle radio entend-on ?", "Radio Midi"], ["Qui présente cette histoire ?", "Paola"], ["Quel atelier Inès visite-t-elle à Gruyères ?", "fromagerie"], ["Où Inès laisse-t-elle son manteau ?", "Au vestiaire"], ["Que met Inès sur ses vêtements pour entrer ?", "une blouse"], ["Qu’est-ce qui couvre ses cheveux à la fromagerie ?", "charlotte"], ["Que faut-il laver avant d’entrer dans l’atelier ?", "les mains"], ["Où déposer la blouse après la visite ?", "dans le panier"]]},
-    {"type": "Message", "titre": "Un coup de main pour préparer la tenue de spectacle", "texte": "Coucou Rose, c’est Nina. J’ai promis de venir mercredi pour préparer la tenue de spectacle. Est-ce que tu as un cintre ? J’ai déjà cherché au fond du garage, mais il n’y a rien. Je viens te voir à treize heures. Si tu dois sortir, laisse tout chez Idris, au premier étage. Préviens-moi sur mon portable. Merci beaucoup !", "questions": [["Qui demande de l’aide ?", "Nina"], ["À qui s’adresse le message ?", "Rose"], ["Quel jour faut-il venir ?", "mercredi"], ["Que faut-il faire ?", "préparer la tenue de spectacle"], ["Que demande la personne ?", "un cintre"], ["Où a-t-elle déjà cherché ?", "au fond du garage"], ["À quelle heure passe-t-elle ?", "treize heures"], ["Chez qui peut-on laisser les affaires ?", "Idris"], ["À quel étage ?", "Au premier étage"], ["Comment faut-il la prévenir ?", "sur mon portable"]]},
-    {"type": "Chronique", "titre": "À la sortie de la maternité", "texte": "Voici Clémence pour notre rendez-vous du matin. Le père du bébé écrit aux grands-parents. « Nous quittons la maternité de Sion sous la neige. Mélanie habille le petit. D’abord le body, puis le pyjama et le bonnet. J’apporte la couverture pour la poussette. On rentre à pied, la maison est à cinq minutes. »", "questions": [["Qui présente cette histoire ?", "Clémence"], ["Qui apporte la couverture du bébé ?", "Le père du bébé"], ["À qui le père annonce-t-il la sortie ?", "aux grands-parents"], ["Qui habille le bébé à Sion ?", "Mélanie"], ["Que porte le bébé sous le pyjama ?", "body"], ["Que met Mélanie sur la tête du bébé ?", "bonnet"], ["Comment la famille rejoint-elle sa maison ?", "à pied"]]}
+    {
+      "type": "Dialogue",
+      "titre": "Les vêtements de pluie à Neuchâtel",
+      "texte": "— Bonjour, c’est ici le rayon des vêtements de pluie ?\n— Oui. Vous voulez quelque chose pour les promenades au bord du lac de Neuchâtel ?\n— Oui. J’ai déjà des bottes. Il me manque une veste.\n— Regardez sous l’affiche jaune, à droite.\n— Vous avez des modèles avec une capuche ?\n— Oui, ma collègue Cécile va vous les montrer.\n— C’est la dame avec des lunettes bleues ?\n— Oui, c’est elle !",
+      "questions": [
+        [
+          "Contre quoi la personne veut-elle se protéger ?",
+          "Pluie",
+          "Ski",
+          "Course"
+        ],
+        [
+          "Près de quel lac va-t-elle se promener ?",
+          "Neuchâtel",
+          "Zurich",
+          "Genève"
+        ],
+        [
+          "Qu’a-t-elle déjà ?",
+          "Des bottes",
+          "Des gants",
+          "Des baskets"
+        ],
+        [
+          "Que cherche-t-elle encore ?",
+          "Une veste",
+          "Un pantalon",
+          "Un chapeau"
+        ],
+        [
+          "Sous quoi se trouvent les vêtements ?",
+          "L’affiche jaune",
+          "La lampe rouge",
+          "Le panneau bleu"
+        ],
+        [
+          "De quel côté ?",
+          "Droite",
+          "Gauche",
+          "L’entrée"
+        ],
+        [
+          "Que veut-elle sur le vêtement ?",
+          "Une capuche",
+          "Des rayures",
+          "Une ceinture"
+        ],
+        [
+          "Quelle vendeuse peut la conseiller ?",
+          "Cécile",
+          "Nadine",
+          "Jade"
+        ],
+        [
+          "Comment reconnaître cette vendeuse ?",
+          "Des lunettes bleues",
+          "Un bonnet noir",
+          "Un foulard mauve"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Le jardin des petits",
+      "texte": "Bonjour, c’est Yasmin de l’école de Delémont. Un petit message pour les familles. Demain, on va planter des salades avec les enfants. Mettez-leur de vieux pantalons et des bottes. Je fournis les gants. Les vestes propres restent en classe. Pensez aussi à glisser des chaussettes de rechange dans le sac. Merci !",
+      "questions": [
+        [
+          "Qui laisse le message ?",
+          "Yasmin",
+          "Ana",
+          "Lucie"
+        ],
+        [
+          "Dans quelle ville est l’école ?",
+          "Delémont",
+          "Sion",
+          "Montreux"
+        ],
+        [
+          "À qui est destiné le message ?",
+          "Les familles",
+          "Les voisins",
+          "Les collègues"
+        ],
+        [
+          "Quand les enfants vont-ils au jardin ?",
+          "Demain",
+          "Dimanche",
+          "Ce soir"
+        ],
+        [
+          "Que vont-ils planter ?",
+          "Des salades",
+          "Des fleurs",
+          "Des tomates"
+        ],
+        [
+          "Quel vêtement doivent-ils porter pour jardiner ?",
+          "De vieux pantalons",
+          "Des shorts",
+          "Des robes"
+        ],
+        [
+          "Que doivent-ils mettre aux pieds ?",
+          "Des bottes",
+          "Des sandales",
+          "Des baskets"
+        ],
+        [
+          "Où restent les vestes propres ?",
+          "En classe",
+          "À la maison",
+          "Dans le bus"
+        ],
+        [
+          "Que faut-il ajouter dans le sac ?",
+          "Des chaussettes",
+          "Un pull",
+          "Un bonnet"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le visage caché du carnaval",
+      "texte": "— Théo, tu viens au carnaval de Lucerne avec ton frère ?\n— Oui, mais tu ne vas pas me reconnaître ! J’ai un masque de renard.\n— Il cache tout ton visage ?\n— Oui. Je porte aussi une cape et des bottes jaunes.\n— Bon, je cherche les bottes ! On se retrouve devant la fontaine ?\n— Oui, à seize heures. Et après, on va danser ensemble !",
+      "questions": [
+        [
+          "À qui parle-t-on au début ?",
+          "Théo",
+          "Julien",
+          "Jonas"
+        ],
+        [
+          "Dans quelle ville se passe le carnaval ?",
+          "Lucerne",
+          "Sierre",
+          "Bâle"
+        ],
+        [
+          "Avec qui vient Théo ?",
+          "Ton frère",
+          "Ta sœur",
+          "Ton ami"
+        ],
+        [
+          "Quel animal représente le masque ?",
+          "Renard",
+          "Chat",
+          "Loup"
+        ],
+        [
+          "Quel vêtement porte-t-il avec le masque ?",
+          "Une cape",
+          "Un pantalon",
+          "Une veste"
+        ],
+        [
+          "Que porte-t-il aux pieds ?",
+          "Bottes jaunes",
+          "Chaussures noires",
+          "Baskets vertes"
+        ],
+        [
+          "Où se retrouvent-ils ?",
+          "Devant la fontaine",
+          "Derrière la gare",
+          "Près du pont"
+        ],
+        [
+          "À quelle heure ?",
+          "Seize heures",
+          "Midi",
+          "Neuf heures"
+        ],
+        [
+          "Que vont-ils faire après le rendez-vous ?",
+          "Danser",
+          "Manger",
+          "Chanter"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Distribuer les maillots en équipe",
+      "texte": "— Emma, les tenues arrivent jeudi à quatorze heures. Tu peux distribuer les maillots ?\n— Oui. On donne quelle couleur aux adultes ?\n— Les verts. Les enfants ont les jaunes.\n— Et qui fait essayer les shorts aux enfants ?\n— Malik. Il sera dans le petit vestiaire.\n— Il a combien de temps avant le match ?\n— Une heure. Si ça prend trop de temps, Lise peut l’aider.\n— D’accord, je prépare aussi une liste pour noter les tailles.",
+      "questions": [
+        [
+          "Qui doit faire la distribution ?",
+          "Emma",
+          "Mina",
+          "Mila"
+        ],
+        [
+          "Quel jour arrivent les tenues ?",
+          "Jeudi",
+          "Lundi",
+          "Vendredi"
+        ],
+        [
+          "À quelle heure ?",
+          "Quatorze heures",
+          "Dix heures",
+          "Midi"
+        ],
+        [
+          "Que doit distribuer Emma ?",
+          "Les maillots",
+          "Les bonnets",
+          "Les gants"
+        ],
+        [
+          "Quelle est la couleur des maillots des adultes ?",
+          "Verts",
+          "Rouges",
+          "Blancs"
+        ],
+        [
+          "Que vont essayer les enfants ?",
+          "Les shorts",
+          "Les chaussures",
+          "Les chaussettes"
+        ],
+        [
+          "Qui s’occupe des essayages ?",
+          "Malik",
+          "Marc",
+          "Marco"
+        ],
+        [
+          "Où auront-ils lieu ?",
+          "Le petit vestiaire",
+          "La grande salle",
+          "La cour"
+        ],
+        [
+          "Combien de temps y a-t-il avant le match ?",
+          "Une heure",
+          "Deux heures",
+          "Un quart d’heure"
+        ],
+        [
+          "Qui peut aider Malik ?",
+          "Lise",
+          "Nina",
+          "Sonia"
+        ],
+        [
+          "Que prépare Emma pour noter les tailles ?",
+          "Une liste",
+          "Un dessin",
+          "Une affiche"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "Le départ dans le brouillard",
+      "texte": "Je m’appelle Zoé. Chaque matin, mon père m’accompagne à l’école à vélo. Ce matin, il y avait du brouillard. Avant de partir, j’ai mis un gilet jaune par-dessus mon pull. J’ai aussi mon casque blanc. Comme ça, les voitures me voient mieux.",
+      "questions": [
+        [
+          "Qui raconte le trajet ?",
+          "Zoé",
+          "Anna",
+          "Laura"
+        ],
+        [
+          "Qui l’accompagne ?",
+          "Mon père",
+          "Ma mère",
+          "Mon frère"
+        ],
+        [
+          "Où va-t-elle le matin ?",
+          "L’école",
+          "La piscine",
+          "La gare"
+        ],
+        [
+          "Comment y va-t-elle ?",
+          "Vélo",
+          "Pied",
+          "Moto"
+        ],
+        [
+          "Quel temps faisait-il ce matin ?",
+          "Brouillard",
+          "Soleil",
+          "Vent"
+        ],
+        [
+          "Qu’a-t-elle mis sur son pull ?",
+          "Un gilet",
+          "Une veste",
+          "Un manteau"
+        ],
+        [
+          "De quelle couleur est ce vêtement ?",
+          "Jaune",
+          "Bleu",
+          "Rouge"
+        ],
+        [
+          "De quelle couleur est son casque ?",
+          "Blanc",
+          "Vert",
+          "Gris"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Choisir ma tenue · le conseil d’Emma",
+      "texte": "— Emma, tu es déjà au travail ?\n— Non, je suis dans le bus. J’arrive dans cinq minutes. Pourquoi ?\n— Je suis au vestiaire. Je commence mon premier jour à la cantine et je ne sais pas quoi mettre.\n— Tu as pris tes chaussures pour le travail ?\n— Oui, mais elles sont ouvertes.\n— Ici, il faut des chaussures fermées. Il y en a dans l’armoire pour les nouveaux.\n— Ah oui, je les vois. Et par-dessus ma chemise ?\n— Mets un tablier propre. On commence le service à huit heures.\n— Merci, à tout de suite !",
+      "questions": [
+        [
+          "Qui donne les conseils ?",
+          "Emma",
+          "Océane",
+          "Claire"
+        ],
+        [
+          "Où se trouve Emma ?",
+          "Dans le bus",
+          "À la poste",
+          "À la maison"
+        ],
+        [
+          "Dans combien de temps arrive-t-elle ?",
+          "Cinq minutes",
+          "Une heure",
+          "Dix minutes"
+        ],
+        [
+          "Où se trouve la personne qui appelle ?",
+          "Au vestiaire",
+          "Dans la cuisine",
+          "Dans le couloir"
+        ],
+        [
+          "Où commence-t-elle à travailler ?",
+          "La cantine",
+          "La mairie",
+          "La piscine"
+        ],
+        [
+          "Comment sont ses chaussures ?",
+          "Ouvertes",
+          "Trop petites",
+          "Mouillées"
+        ],
+        [
+          "Quel type de chaussures faut-il porter ?",
+          "Fermées",
+          "Noires",
+          "Neuves"
+        ],
+        [
+          "Où peut-elle en trouver ?",
+          "L’armoire",
+          "Le panier",
+          "La valise"
+        ],
+        [
+          "Que faut-il porter sur la chemise ?",
+          "Un tablier",
+          "Une veste",
+          "Un pull"
+        ],
+        [
+          "À quelle heure commence le service ?",
+          "Huit heures",
+          "Midi",
+          "Neuf heures"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Pour entrer sur le tatami",
+      "texte": "Envie de faire du karaté ? Le club de Neuchâtel vous invite à un premier cours gratuit ce samedi. Pas besoin d’acheter un kimono ! Pour essayer, un tee-shirt et un pantalon de sport suffisent. Sur le tatami, les pieds sont nus. Laissez vos chaussures dans un casier. À bientôt avec notre professeur Alex !",
+      "questions": [
+        [
+          "Quel sport propose le club ?",
+          "Karaté",
+          "Tennis",
+          "Vélo"
+        ],
+        [
+          "Dans quelle ville ?",
+          "Neuchâtel",
+          "Fribourg",
+          "Martigny"
+        ],
+        [
+          "Combien coûte le premier cours ?",
+          "Gratuit",
+          "À dix francs",
+          "À cinq francs"
+        ],
+        [
+          "Quel jour a-t-il lieu ?",
+          "Samedi",
+          "Mardi",
+          "Mercredi"
+        ],
+        [
+          "Quel vêtement est conseillé pour le haut du corps ?",
+          "Un tee-shirt",
+          "Un pull",
+          "Une chemise"
+        ],
+        [
+          "Et pour le bas du corps ?",
+          "Un pantalon de sport",
+          "Un jean",
+          "Une jupe"
+        ],
+        [
+          "Comment doivent être les pieds sur le tatami ?",
+          "Nus",
+          "En chaussettes",
+          "En baskets"
+        ],
+        [
+          "Où laisser ses chaussures ?",
+          "Dans un casier",
+          "Sur un banc",
+          "À la maison"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les visiteurs de la fromagerie",
+      "texte": "Bonjour, je suis Paola. Bienvenue à la fromagerie ! Avant la visite, passez au vestiaire. Enlevez vos manteaux et mettez une blouse blanche. Couvrez vos cheveux avec une charlotte. Lavez-vous les mains et attendez-moi près de la porte. À la sortie, déposez les blouses dans le panier à gauche. Merci !",
+      "questions": [
+        [
+          "Qui accueille les visiteurs ?",
+          "Paola",
+          "Lina",
+          "Olivia"
+        ],
+        [
+          "Quelle entreprise visitent-ils ?",
+          "Fromagerie",
+          "Ferme",
+          "Boulangerie"
+        ],
+        [
+          "Où doivent-ils aller en premier ?",
+          "Au vestiaire",
+          "Au bureau",
+          "À la caisse"
+        ],
+        [
+          "Que faut-il enlever ?",
+          "Vos manteaux",
+          "Vos pulls",
+          "Vos chaussures"
+        ],
+        [
+          "Quel vêtement blanc faut-il mettre ?",
+          "Une blouse",
+          "Une veste",
+          "Un gilet"
+        ],
+        [
+          "Que faut-il mettre sur les cheveux ?",
+          "Une charlotte",
+          "Un chapeau",
+          "Un bonnet"
+        ],
+        [
+          "Que faut-il laver ?",
+          "Les mains",
+          "Le visage",
+          "Les bras"
+        ],
+        [
+          "Où faut-il laisser les blouses à la fin ?",
+          "Le panier",
+          "La poubelle",
+          "Le carton"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Un coup de main pour préparer la tenue de spectacle",
+      "texte": "— Nina, c’est Rose. Tu peux m’aider mercredi à préparer ma tenue de spectacle ?\n— Oui. Il te manque encore quelque chose ?\n— Un cintre pour ma robe. Tu sais où il y en a ?\n— Au fond du garage. Je t’en apporte un à treize heures.\n— Merci ! Tu as des nouvelles d’Idris ? Il a mes chaussures.\n— Oui, il t’attend au premier étage, près de la loge. Il a ton numéro ?\n— Non, dis-lui de m’appeler sur mon portable si je suis en retard.\n— D’accord. Je lui envoie un message.",
+      "questions": [
+        [
+          "Qui reçoit l’appel ?",
+          "Nina",
+          "Marie",
+          "Lucie"
+        ],
+        [
+          "Qui appelle ?",
+          "Rose",
+          "Jade",
+          "Mila"
+        ],
+        [
+          "Quel jour faut-il préparer la tenue ?",
+          "Mercredi",
+          "Vendredi",
+          "Lundi"
+        ],
+        [
+          "Quel objet manque-t-il ?",
+          "Un cintre",
+          "Un miroir",
+          "Un sac"
+        ],
+        [
+          "Pour quel vêtement ?",
+          "Robe",
+          "Jupe",
+          "Chemise"
+        ],
+        [
+          "Où Nina peut-elle trouver cet objet ?",
+          "Au fond du garage",
+          "Dans mon bureau",
+          "Près de la fenêtre"
+        ],
+        [
+          "À quelle heure peut-elle l’apporter ?",
+          "Treize heures",
+          "Midi",
+          "Dix heures"
+        ],
+        [
+          "Qui a les chaussures ?",
+          "Idris",
+          "Ali",
+          "Olivier"
+        ],
+        [
+          "À quel étage attend-il ?",
+          "Au premier étage",
+          "Au rez-de-chaussée",
+          "Au troisième étage"
+        ],
+        [
+          "Où faut-il joindre Rose en cas de retard ?",
+          "Sur mon portable",
+          "Au travail",
+          "Chez mes parents"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "À la sortie de la maternité",
+      "texte": "À la maternité de Brigue, Clémence, notre infirmière, propose un atelier pour les grands-parents. Rendez-vous mardi en salle six. Avec une poupée, vous allez apprendre à mettre un body, puis un bonnet au bébé. On verra aussi comment habiller le bébé pour rentrer à pied quand il fait froid.",
+      "questions": [
+        [
+          "Dans quelle ville a lieu l’atelier ?",
+          "Brigue",
+          "Genève",
+          "Sion"
+        ],
+        [
+          "Qui anime cette rencontre ?",
+          "Clémence",
+          "Lara",
+          "Emma"
+        ],
+        [
+          "À qui s’adresse l’atelier ?",
+          "Les grands-parents",
+          "Les voisins",
+          "Les professeurs"
+        ],
+        [
+          "Quel jour est-il proposé ?",
+          "Mardi",
+          "Jeudi",
+          "Lundi"
+        ],
+        [
+          "Dans quelle salle ?",
+          "Six",
+          "Neuf",
+          "Huit"
+        ],
+        [
+          "Quel vêtement va-t-on mettre en premier ?",
+          "Un body",
+          "Un pyjama",
+          "Un pull"
+        ],
+        [
+          "Que met-on ensuite sur la tête ?",
+          "Un bonnet",
+          "Une écharpe",
+          "Une cape"
+        ],
+        [
+          "Pour quel trajet apprend-on à habiller le bébé ?",
+          "À pied",
+          "En voiture",
+          "En bus"
+        ]
+      ]
+    }
   ]
 }
