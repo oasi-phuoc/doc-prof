@@ -118,9 +118,13 @@ test('CO A1.5 · les deux dossiers proposent les six formats et un QCM corrigé 
   assert.ok(types.has('Consigne'))
 })
 
-test('CO A1.10 et A1.11 · cinq dialogues et cinq écoutes à une voix par sous-thème, avec des QCM sans ambiguïté',()=>{
+test('CO A1.6, A1.10 et A1.11 · cinq dialogues et cinq écoutes à une voix par sous-thème, avec des QCM sans ambiguïté',()=>{
   const normalize = s=>' '+s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' '
-  for (const unit of ['tempsJournee','rituels','a1-l08','troisRepas','quotidien','outilsBureau','a1-l09','entreprise']) {
+  for (const unit of [
+    'adresse','logements','a1-l04',
+    'tempsJournee','rituels','a1-l08','troisRepas','quotidien',
+    'outilsBureau','a1-l09','entreprise',
+  ]) {
     const types=scripts[unit].map(s=>s.type)
     assert.equal(types.filter(type=>type==='Dialogue').length,5,unit)
     for(const type of ['Monologue','Consigne','Message','Publicité','Annonce'])assert.ok(types.includes(type),unit+' · '+type)

@@ -6,7 +6,7 @@ Dans les paramètres de la compréhension orale, choisir une écoute et ouvrir *
 
 | Niveau | Sous-thèmes | Textes à enregistrer | Questions corrigées | Pistes enregistrées proposées |
 | --- | ---: | ---: | ---: | ---: |
-| A1 | 81 | 810 | 7 089 | 113 |
+| A1 | 81 | 810 | 7 179 | 113 |
 | A2 | 55 | 550 | 5 027 | 61 |
 
 Les colonnes comptent les propositions dans les fiches. Une même piste existante peut servir dans plusieurs sous-thèmes. Les dialogues, annonces, messages et chroniques à enregistrer complètent les anciennes pistes retenues. Certaines situations reprennent les lectures et les dialogues du parcours pour une reprise orale.
@@ -23,6 +23,18 @@ Les fichiers de [la banque](../../src/fle/co) suivent le numéro de leçon du pa
 | Le buffet | Répartir les tâches, proposer une boisson et vérifier un ingrédient. | 111 | `fle-co-buffet-01` à `fle-co-buffet-10` |
 
 Les deux pistes déjà enregistrées de chaque sous-thème restent en tête de liste. Pour les textes à enregistrer, chaque question propose une réponse sur une ligne ou un QCM à trois choix. Chaque ligne de la banque contient la question, la réponse entendue et deux autres choix. Le générateur mélange les choix. Lorsque les trois dessins existent, le QCM en images est aussi proposé.
+
+## A1.6 · J’habite dans un appartement.
+
+[Les 30 textes à enregistrer](../../src/fle/co/a1-06.json) conservent leurs titres et leurs numéros. Chaque sous-thème propose cinq dialogues, un message, une annonce, une consigne, un monologue et une publicité. Les six pistes déjà enregistrées restent disponibles, deux par sous-thème.
+
+| Sous-thème | Objectif d’écoute | Questions | Références |
+| --- | --- | ---: | --- |
+| L’adresse | Distinguer deux numéros proches et corriger une adresse avant une livraison. | 105 | `fle-co-adresse-01` à `10` |
+| Les types de logement | Comparer deux loyers, vérifier les accès et fixer une visite. | 109 | `fle-co-logements-01` à `10` |
+| Les pièces et l’extérieur | Situer les pièces sur un plan et suivre des indications dans la maison ou le jardin. | 108 | `fle-co-a1-l04-01` à `10` |
+
+Chaque question permet une réponse écrite ou un QCM à trois choix. Seule la réponse correcte figure dans la transcription. Pour travailler les nombres, faire écouter « Le carnet de Coralie · L’adresse » une première fois pour identifier le problème, puis une deuxième fois pour relever les deux numéros et le nom sur la sonnette.
 
 ## A1.10 · Je me couche tôt.
 
