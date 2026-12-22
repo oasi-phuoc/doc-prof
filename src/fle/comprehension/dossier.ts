@@ -5,6 +5,7 @@ import corrections from '../co/questions.json'
 import { comprehension } from '../vocabulaire/groupe'
 import { supportCO } from '../co/banque'
 import { portraitChoices } from '../co/portrait'
+import { timeChoices } from '../co/temps'
 import { details } from './details'
 import { writing } from '../dossier/ecrits'
 import { drawContent } from '../dossier/draw'
@@ -22,7 +23,9 @@ export function dossierPool(lesson:Course|'B1',face:Face):Pool {
     const audio=supportCO(unit,options.track)
     const makeQuestion=(row:string[])=>{
       const q=question(row,audio.transcription ?? '')
-      return unit==='portrait' ? portraitChoices(q) : q
+      if (unit==='portrait') return portraitChoices(q)
+      if (unit==='dateInvitation' || unit==='saisons' || unit==='heureInvitation') return timeChoices(q)
+      return q
     }
     if (audio.script) {
       const questions=audio.script.questions.map(makeQuestion)

@@ -133,10 +133,382 @@
       "À l’université"
     ]
   },
+  "co.016": {
+    "Quel jour de la semaine a lieu la sortie ?": [
+      "Quel jour de la semaine a lieu la sortie ?",
+      "Lundi",
+      "Mardi",
+      "Jeudi"
+    ],
+    "À quelle date a lieu la sortie ?": [
+      "Quelle date entend-on ?",
+      "25 juin",
+      "24 juin",
+      "26 juin"
+    ],
+    "Que visitent les élèves le matin ?": [
+      "Que visite le groupe le matin ?",
+      "Un musée de peinture",
+      "Un château",
+      "Un musée des sciences"
+    ],
+    "Après quelle heure rappeler Ismail ?": [
+      "Après quelle heure faut-il rappeler ?",
+      "Après 18 h 30",
+      "Après 17 h 30",
+      "Après 19 h 30"
+    ],
+    "Dans quelle ville se passe la sortie scolaire ?": [
+      "Avec qui le groupe fait-il cette sortie ?",
+      "Avec l’école",
+      "Avec le club",
+      "Avec la famille"
+    ],
+    "Quel spectacle est-ce qu’ils vont voir l’après-midi ?": [
+      "Quel spectacle va voir le groupe l’après-midi ?",
+      "Une pièce de théâtre",
+      "Un film",
+      "Un concert"
+    ],
+    "Près de quel monument est-ce qu’ils feront un pique-nique ?": [
+      "Près de quel monument le groupe va-t-il manger ?",
+      "La tour Eiffel",
+      "Le Louvre",
+      "L’Arc de triomphe"
+    ],
+    "Combien coûte la participation ?": [
+      "Combien coûte la sortie ?",
+      "20 euros",
+      "10 euros",
+      "30 euros"
+    ],
+    "+8": [
+      "Qui laisse le message ?",
+      "Ismaïl",
+      "Ibrahim",
+      "Isaac"
+    ],
+    "+9": [
+      "Quel repas est prévu à midi ?",
+      "Un pique-nique",
+      "Un buffet",
+      "Un barbecue"
+    ]
+  },
   "co.017": {
+    "Quel événement est organisé à l’école ?": [
+      "Qui est invité ?",
+      "Tout le monde",
+      "Les élèves de la classe",
+      "Les parents des élèves"
+    ],
+    "Quel jour a lieu l’événement ?": [
+      "Quel jour a lieu le spectacle ?",
+      "Samedi",
+      "Mercredi",
+      "Dimanche"
+    ],
+    "À quelle heure est-ce qu’il commence ?": [
+      "À quelle heure commence-t-il ?",
+      "À 11 h",
+      "À 10 h",
+      "À 9 h"
+    ],
+    "Qui laisse le message ?": [
+      "Qui laisse le message ?",
+      "Léa",
+      "Lisa",
+      "Laura"
+    ],
+    "De quel instrument est-ce que Léa va jouer ?": [
+      "De quel instrument joue la personne qui téléphone ?",
+      "La guitare",
+      "La flûte",
+      "La trompette"
+    ],
+    "De quel instrument est-ce que son frère va jouer ?": [
+      "De quel instrument joue l’autre personne de la famille ?",
+      "Piano",
+      "Violon",
+      "Saxophone"
+    ],
     "Combien coûte l’entrée ?": [
       "Quel mot indique le prix de l’entrée ?",
-      "Gratuit"
+      "Gratuit",
+      "Payant",
+      "Cher"
+    ],
+    "Qu’est-ce qu’on peut acheter à la cantine pour le midi ?": [
+      "Que peut-on acheter pour le repas de midi ?",
+      "Des sandwichs",
+      "Des pizzas",
+      "Des salades"
+    ],
+    "Quand rappeler Léa ?": [
+      "Quel jour faut-il rappeler ?",
+      "Vendredi",
+      "Mardi",
+      "Jeudi"
+    ],
+    "+9": [
+      "Qui va aussi jouer dans la famille ?",
+      "Mon frère",
+      "Ma sœur",
+      "Mon père"
+    ],
+    "+10": [
+      "Où peut-on acheter à manger ?",
+      "Dans la cantine",
+      "Dans la cour",
+      "Dans la rue"
+    ]
+  },
+  "co.018": {
+    "Quel jour la sortie est-elle proposée ?": [
+      "Quel jour la personne propose-t-elle de sortir ?",
+      "Dimanche",
+      "Samedi",
+      "Mercredi"
+    ],
+    "Où les amis veulent-ils aller ?": [
+      "Quelle saison commence ?",
+      "Printemps",
+      "Automne",
+      "Hiver"
+    ],
+    "Quel moyen de transport envisagent-ils ?": [
+      "Quel moyen de transport propose-t-elle ?",
+      "VTT",
+      "Bus",
+      "Train"
+    ],
+    "À quelle heure veulent-ils partir ?": [
+      "Vers quelle heure veut-elle partir ?",
+      "Vers 9 h 00",
+      "Vers 8 h 00",
+      "Vers 10 h 00"
+    ],
+    "Quel repas emportent-ils ?": [
+      "Qu’apporte-t-on en premier dans la liste du déjeuner ?",
+      "Des sandwichs",
+      "Des œufs",
+      "Des pizzas"
+    ],
+    "+5": [
+      "Quand prévoit-on de rentrer ?",
+      "Dans l’après-midi",
+      "Le soir",
+      "Le lendemain"
+    ],
+    "+6": [
+      "Qu’apporte-t-on aussi pour le déjeuner ?",
+      "Une tablette de chocolat",
+      "Une tarte aux pommes",
+      "Une salade de fruits"
+    ],
+    "+7": [
+      "Qui va-t-on appeler ?",
+      "Camille",
+      "Lucie",
+      "Clara"
+    ]
+  },
+  "co.019": {
+    "Chez qui est-ce qu’Alicia part ce week-end ?": [
+      "Qui laisse le message ?",
+      "Alicia",
+      "Amélie",
+      "Aline"
+    ],
+    "Où se trouve leur maison ?": [
+      "Où va la personne qui parle ?",
+      "À la montagne",
+      "À la mer",
+      "En ville"
+    ],
+    "Qui conduit Alicia à la gare ?": [
+      "Qui l’accompagne au départ ?",
+      "Mes parents",
+      "Ma tante",
+      "Mon frère"
+    ],
+    "Quel moyen de transport est-ce qu’elle prend ensuite ?": [
+      "Quel transport prend-elle ensuite ?",
+      "Le train",
+      "Le bus",
+      "Le tram"
+    ],
+    "À quelle heure part son train ?": [
+      "À quelle heure part ce transport ?",
+      "10 heures",
+      "9 heures",
+      "11 heures"
+    ],
+    "Quelle activité est prévue dans la neige ?": [
+      "Quelle activité est prévue dehors ?",
+      "Des promenades",
+      "Du ski",
+      "De la luge"
+    ],
+    "Qu’est-ce qu’ils feront le soir ?": [
+      "Que veut-on faire le soir ?",
+      "Regarder la télé",
+      "Jouer aux cartes",
+      "Lire un livre"
+    ],
+    "+7": [
+      "Comment se passe le premier trajet ?",
+      "En voiture",
+      "À vélo",
+      "À pied"
+    ],
+    "+8": [
+      "Où la dépose-t-on ?",
+      "À la gare",
+      "À l’arrêt de bus",
+      "À l’aéroport"
+    ],
+    "+9": [
+      "Que faut-il prendre pour les pieds ?",
+      "Des bottes",
+      "Des sandales",
+      "Des baskets"
+    ],
+    "+10": [
+      "Dans quoi va-t-on marcher ?",
+      "La neige",
+      "Le sable",
+      "Les feuilles"
+    ]
+  },
+  "co.020": {
+    "Quel jour a lieu le pique-nique ?": [
+      "Quel jour a lieu le repas ?",
+      "Dimanche prochain",
+      "Samedi prochain",
+      "Mercredi prochain"
+    ],
+    "Où a lieu le pique-nique ?": [
+      "Où a lieu le repas ?",
+      "Au parc",
+      "À la plage",
+      "À la montagne"
+    ],
+    "À quelle heure est le rendez-vous ?": [
+      "À quelle heure propose-t-on de se retrouver ?",
+      "À 11 h",
+      "À 10 h",
+      "À 12 h"
+    ],
+    "Où est-ce qu’Alexia propose le rendez-vous ?": [
+      "Quels mots donnent le lieu du rendez-vous ?",
+      "Devant chez toi",
+      "Devant la gare",
+      "Devant chez moi"
+    ],
+    "Qui propose le pique-nique ?": [
+      "Quel est le premier mot du message ?",
+      "Bonsoir",
+      "Bonjour",
+      "Salut"
+    ],
+    "Quel plat est-ce qu’Alexia apporte ?": [
+      "Quel plat apporte la personne qui appelle ?",
+      "La salade",
+      "La soupe",
+      "La tarte"
+    ],
+    "Qui prépare les sandwichs ?": [
+      "Qui prépare les sandwichs ?",
+      "Quentin et Océane",
+      "Lucas et Oriane",
+      "Hugo et Anna"
+    ],
+    "Que doit apporter la personne appelée ?": [
+      "Que doit apporter la personne qui reçoit le message ?",
+      "Les boissons",
+      "Les fruits",
+      "Le pain"
+    ],
+    "+8": [
+      "Que demande la personne après la liste des choses à apporter ?",
+      "Rappelle-moi",
+      "Écris-moi",
+      "Attends-moi"
+    ],
+    "+9": [
+      "Quels sont les deux derniers mots du message ?",
+      "À plus",
+      "À demain",
+      "À bientôt"
+    ]
+  },
+  "co.021": {
+    "À quelle heure a lieu le rendez-vous au bureau ?": [
+      "À quelle heure est le premier rendez-vous ?",
+      "À 10 heures 30",
+      "À 9 heures 30",
+      "À 11 heures 30"
+    ],
+    "Avec qui a lieu le rendez-vous du matin ?": [
+      "Quel nom entend-on pour le rendez-vous du matin ?",
+      "Martin",
+      "Marin",
+      "Masson"
+    ],
+    "À quelle heure est prévu le déjeuner ?": [
+      "À quelle heure est prévu le déjeuner ?",
+      "À 12 heures 30",
+      "À 12 heures 15",
+      "À 13 heures 30"
+    ],
+    "Avec qui est-ce que la personne qui reçoit le message doit déjeuner ?": [
+      "Quel nom entend-on pour le déjeuner ?",
+      "Dubois",
+      "Dupont",
+      "Durand"
+    ],
+    "Où a lieu le déjeuner ?": [
+      "Où a lieu le déjeuner ?",
+      "Au restaurant",
+      "À la maison",
+      "Au café"
+    ],
+    "Quel rendez-vous est annulé ?": [
+      "Quelle est l’heure du rendez-vous annulé ?",
+      "17 heures",
+      "16 heures",
+      "18 heures"
+    ],
+    "Pourquoi est-ce que le comptable annule ?": [
+      "Où se trouve la personne qui a annulé ?",
+      "À l’hôpital",
+      "À la banque",
+      "À l’école"
+    ],
+    "Qui passera chercher la personne qui reçoit le message ce soir ?": [
+      "Qui passera chercher la personne ce soir ?",
+      "Votre fille",
+      "Votre fils",
+      "Votre sœur"
+    ],
+    "+8": [
+      "Quel est le métier de la personne qui a annulé ?",
+      "Comptable",
+      "Médecin",
+      "Avocat"
+    ],
+    "+9": [
+      "Quelle fête ne faut-il pas oublier ?",
+      "L’anniversaire",
+      "Le mariage",
+      "Le départ"
+    ],
+    "+10": [
+      "Pour qui est la fête ?",
+      "Votre femme",
+      "Votre mère",
+      "Votre tante"
     ]
   },
   "co.023": {

@@ -126,6 +126,42 @@ test('CO A1.3 · le portrait se travaille en réponse libre, en QCM et avec les 
   assert.ok(seen.size>=10,'Comparer des coiffures sur des portraits différents')
 })
 
+test('CO A1.4 · six pistes TCF, réponses entendues et images associées au libellé',()=>{
+  const normalize=s=>' '+s.toLowerCase().replace(/(\d)\s*h(?=\d|\b)/g,'$1 h ').replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' '
+  const codes=[]
+  for(const unit of ['dateInvitation','saisons','heureInvitation']) {
+    for(const [track,item] of supports[unit].entries()){
+      const audio=supportCO(unit,track)
+      if(!item.script) codes.push(comprehension(audio.src).code)
+      const heard=normalize(audio.transcription)
+      const pool=dossierPool(null,{unit,part:'CO',options:{track}})
+      assert.ok(pool.questions.some(q=>q.images),audio.title)
+      for(const q of pool.questions) {
+        assert.equal(q.choices.length,3,q.prompt)
+        assert.deepEqual(q.choices.filter(c=>c.correct).map(c=>c.text),[q.answer],q.prompt)
+        assert.deepEqual(q.choices.filter(c=>heard.includes(normalize(c.text))).map(c=>c.text),[q.answer],q.prompt)
+        if(!q.images)continue
+        assert.equal(new Set(q.images.map(c=>c.image)).size,3,q.prompt)
+        assert.deepEqual(q.images.map(c=>[c.text,c.correct]),q.choices.map(c=>[c.text,c.correct]))
+        for(const c of q.images) assert.ok(require('node:fs').existsSync(root+'/public'+c.image),c.image)
+      }
+    }
+  }
+  assert.deepEqual(codes,['co.016','co.017','co.018','co.019','co.020','co.021'])
+})
+
+test('CO A1.4 · les aiguilles indiquent les quarts et les demies, sans confondre heure et durée',()=>{
+  const {timeChoices}=get('fle/co/temps')
+  const {question}=get('fle/comprehension/questions')
+  const quiz=(...labels)=>timeChoices(question(['Quelle heure est-il ?',...labels],''))
+  const labels=['Sept heures moins le quart','Midi et demi','Trois heures moins dix']
+  const q=quiz(...labels)
+  assert.deepEqual(labels.map(label=>q.images.find(c=>c.text===label).image.split('/').pop()),
+    ['six-heures-quarante-cinq.webp','midi-trente.webp','deux-heures-cinquante.webp'])
+  assert.equal(quiz('Six heures quarante-cinq','18 h 45','Sept heures').images,undefined)
+  assert.equal(timeChoices(question(['Combien de temps dure le trajet ?','Deux heures','Trois heures','Quatre heures'],'')).images,undefined)
+})
+
 test('CO A1.5 · les deux dossiers proposent les six formats et un QCM corrigé pour chaque question',()=>{
   const types=new Set()
   for(const unit of ['a1-l03','buffet']){
@@ -148,9 +184,10 @@ test('CO A1.5 · les deux dossiers proposent les six formats et un QCM corrigé 
   assert.ok(types.has('Consigne'))
 })
 
-test('CO A1.6, A1.10 à A1.14 · cinq dialogues et cinq écoutes à une voix par sous-thème, avec des QCM sans ambiguïté',()=>{
+test('CO A1.4, A1.6, A1.10 à A1.14 · cinq dialogues et cinq écoutes à une voix par sous-thème, avec des QCM sans ambiguïté',()=>{
   const normalize = s=>' '+s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' '
   for (const unit of [
+    'dateInvitation','saisons','heureInvitation',
     'adresse','logements','a1-l04',
     'tempsJournee','rituels','a1-l08','troisRepas','quotidien',
     'outilsBureau','a1-l09','entreprise',

@@ -6,7 +6,7 @@ Dans les paramètres de la compréhension orale, choisir une écoute et ouvrir *
 
 | Niveau | Sous-thèmes | Textes à enregistrer | Questions corrigées | Pistes enregistrées proposées |
 | --- | ---: | ---: | ---: | ---: |
-| A1 | 81 | 810 | 7 255 | 113 |
+| A1 | 81 | 810 | 7 381 | 113 |
 | A2 | 55 | 550 | 5 027 | 61 |
 
 Les colonnes comptent les propositions dans les fiches. Une même piste existante peut servir dans plusieurs sous-thèmes. Les dialogues, annonces, messages et chroniques à enregistrer complètent les anciennes pistes retenues. Certaines situations reprennent les lectures et les dialogues du parcours pour une reprise orale.
@@ -18,6 +18,18 @@ Les fichiers de [la banque](../../src/fle/co) suivent le numéro de leçon du pa
 [Les dix textes à enregistrer](../../src/fle/co/a1-03.json) font travailler la description physique dans des situations du quotidien. On reconnaît un voyageur à la gare, on choisit des lunettes, on décrit une personne à la police ou on dessine un personnage à partir de consignes. Cinq dialogues de dix à douze répliques alternent avec une annonce, un message, un monologue, une consigne et une publicité. Les références vont de `fle-co-portrait-01` à `fle-co-portrait-10`.
 
 Les 140 questions suivent l’ordre des informations entendues. Chaque texte en propose 12 à 16. La piste TCF « Le portrait d’une amie de Nathan » (`co.015`) reste disponible avec son QR et sept questions adaptées. Les 147 questions acceptent une réponse écrite ou un QCM à trois choix. Pour 17 d’entre elles, on peut aussi choisir un QCM illustré. Les portraits de la lecture servent à comparer les coiffures sans dévoiler le reste de la scène.
+
+## A1.4 · Le temps
+
+[Les 30 textes à enregistrer](../../src/fle/co/a1-04.json) comprennent, pour chaque sous-thème, cinq dialogues de dix à douze répliques, une annonce, un message, une consigne, un monologue et une publicité. Chaque texte propose de 10 à 14 questions dans l’ordre de l’écoute. Les références vont de `01` à `10` pour chaque sous-thème.
+
+| Sous-thème | Objectif d’écoute | Questions des textes | Questions des pistes TCF | QCM avec images |
+| --- | --- | ---: | ---: | ---: |
+| Les jours, les mois et les années (`dateInvitation`) | Noter un jour, distinguer deux dates et corriger une année. | 120 | 21 | 15 |
+| Les quatre saisons (`saisons`) | Repérer la saison nommée et comprendre comment la météo change une activité. | 131 | 19 | 30 |
+| Lire l’heure sur un cadran (`heureInvitation`) | Distinguer le départ de l’arrivée, repérer un nouvel horaire et reconnaître les quarts et les demies. | 124 | 21 | 46 |
+
+Les six pistes TCF (`co.016` à `co.021`) gardent leur audio et leur QR. Leurs 61 questions adaptées s’ajoutent aux 375 questions des nouveaux textes. Les 436 questions sont utilisables en réponse écrite ou en QCM à trois choix. Parmi elles, 91 disposent aussi de trois images. Pour les heures, vérifier que les trois cadrans sont différents et que l’élève entend l’heure demandée. Garder une réponse écrite ou un QCM texte pour les durées.
 
 ## A1.5 · Les invitations et le buffet
 
