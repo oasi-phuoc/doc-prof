@@ -25,7 +25,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.5 · Les invitations | Les invitations<br>Le buffet | — |
 | A1.6 · J’habite dans un appartement. | L’adresse<br>Les types de logement<br>Les pièces et l’extérieur | — |
 | A1.7 · Ça ne marche pas ! | Les appareils de la maison<br>Les réparateurs<br>Les pannes et les problèmes domestiques | — |
-| A1.8 · Respectons notre immeuble ! | L’immeuble<br>Les qualités des voisins<br>Les règles de voisinage<br>Les animaux domestiques (texte seul)<br>Les règles de la classe (texte seul) | — |
+| A1.8 · Respectons notre immeuble ! | L’immeuble<br>Les qualités des voisins<br>Les règles de voisinage<br>Les animaux domestiques<br>Les règles de la classe (texte seul) | — |
 | A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires (texte seul)<br>Se repérer dans l’école (texte seul)<br>Le matériel et les consignes (texte seul)<br>Les devoirs et les examens (texte seul)<br>L’inscription et la carte d’étudiant (texte seul) | — |
 | A1.10 · Je me couche tôt. | Les moments de la journée (texte seul)<br>Les habitudes du matin et du soir (texte seul)<br>La toilette et les vêtements (texte seul)<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
 | A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul)<br>Dans l’entreprise (texte seul) | — |
@@ -165,36 +165,6 @@ Une image individuelle par situation, commune aux deux niveaux. Les descriptions
 | 23. Un bateau pour le musée | Au débarcadère de Lucerne, une passagère monte à bord. L’horloge de quai indique 9 h 50, la grande aiguille sur le 10 et la petite juste avant le 10. |
 | 24. Le terrain à partager | Sur un terrain de basket de quartier, un groupe joue tandis que des adultes attendent derrière la grille. Un panneau numérique de sport affiche 17 h 55. |
 | 25. La dernière levée | Une femme poste une enveloppe dans une boîte jaune suisse à Martigny. Sa montre marque 16 h 30, grande aiguille sur le 6 et petite à mi-chemin entre le 4 et le 5. |
-
-### A1.8 · Les animaux domestiques
-
-| Situation | Description de l’image à créer |
-| --- | --- |
-| 1. Le sondage du quartier | Une classe d’adultes à Sion prépare une affiche avec des dessins de chats, de chiens et d’oiseaux. Une petite radio est posée près des crayons, sans chiffres ni noms lisibles. |
-| 2. Le portail fermé | Un homme tient son chien en laisse dans une cour de Monthey. Au fond, des enfants jouent au ballon et un panneau avec un chien barré marque le jardin. |
-| 3. Un samedi à Brigue | Une voisine garde les animaux d’un appartement de Brigue. Un chat mange dans la cuisine et un lapin attend dans son enclos au salon. Une porte sépare les pièces. |
-| 4. Un chaton dans la cave | À Sierre, un concierge veille sur un chaton roux à une patte blanche installé sur une couverture. Une habitante arrive avec une photo sur son téléphone. |
-| 5. Le voyage du chat | À bord d’un car valaisan, une voyageuse place une caisse de transport fermée devant ses pieds. Un enfant regarde le chat à travers la grille, le passage est dégagé. |
-| 6. La case du dimanche | Une femme observe un aquarium dans un salon de Vevey. Près d’un petit pot rouge, une feuille présente deux cases dont une est cochée. |
-| 7. Un animal dans la vitrine | Un enfant fait signe à sa mère devant une librairie de Pully. Un chat noir dort sur un coussin entre les livres de la vitrine, sans titres lisibles. |
-| 8. La visite de Pipo | Deux enfants assis sur un tapis observent un hamster dans une grande roue adaptée à sa taille. Un abri en bois se trouve dans son habitat à Neuchâtel. |
-| 9. L’entrée de la terrasse | Un client avec son chien sous la table d’une terrasse à Fully. La serveuse ouvre un parasol contre la pluie. Une gamelle d’eau est posée près de l’entrée. |
-| 10. La visite au cabinet | À Bulle, une jeune femme photographie l’enclos extérieur d’une tortue sous la lumière du matin. Son père vérifie un petit carnet de santé. |
-| 11. Un bruit dans le couloir | Un résident tient une cage ouverte près d’une lampe murale sur laquelle une petite perruche s’est posée. Une voisine ferme la fenêtre du palier. |
-| 12. Le coin des lecteurs | Un enfant lit un album à proximité d’une chienne couchée sur un tapis dans une bibliothèque de Martigny. Une éducatrice est assise près de la chienne. |
-| 13. Le nom sur le collier | Devant un bureau de poste d’Aigle, une femme téléphone à côté d’un chien calme. Son collier rouge porte une médaille ronde sans coordonnées lisibles. |
-| 14. Les vacances de Plume | Une voyageuse compare deux offres d’hôtel à Verbier devant une valise ouverte. Une chatte se repose dans un panier de transport posé au sol. |
-| 15. Une visite au refuge | Dans l’enclos d’un refuge à Nyon, un visiteur assis par terre observe un lapin qui s’approche de sa chaussure. Une bénévole reste près d’un tunnel en bois. |
-| 16. Un jardin pour deux chats | Un locataire regarde à l’intérieur d’une remise de jardin avant de fermer la porte à clé. Deux chats dépassent de cartons rangés sur le sol. |
-| 17. Le dernier rang | Deux spectatrices avec un chien en laisse devant une rangée de chaises au fond d’un cinéma en plein air à Sion. Écran éclairé sans texte. |
-| 18. Le colis du balcon | Un livreur téléphone devant une porte d’appartement à Renens. À travers la fenêtre, un perroquet est visible dans une volière aménagée sur le balcon. |
-| 19. Les deux médailles | Devant une maison à Fribourg, deux chiens blancs portent chacun une médaille bien visible, l’une ronde et l’autre carrée. Un jouet bleu et un rouge sont sous le banc. |
-| 20. La porte du poulailler | Dans une ferme de Saxon, une fermière et trois adultes ramassent des œufs près des poules. Des camarades avec des boîtes en carton attendent derrière une petite porte. |
-| 21. Un compagnon pour les promenades | À Sion, une dame avec des béquilles accueille un voisin venu chercher son chien. Une laisse est suspendue à un crochet près de la porte. |
-| 22. Une chambre à préparer | Dans une chambre d’amis à Bex, un jeune homme change les draps. Un chat se repose sur un fauteuil au salon, de l’autre côté du couloir. |
-| 23. Le bassin du jardin | Dans un jardin partagé à Aigle, deux amis restent sur le chemin au bord d’un petit bassin. L’un dessine les poissons rouges et l’autre montre une pancarte avec un pain barré. |
-| 24. Une boîte de dons | À l’entrée d’un magasin de Martigny, une cliente place une couverture pliée dans une grande boîte bleue décorée d’une silhouette de chien. |
-| 25. Une clôture sur le chemin | Une promeneuse avec un chien en laisse prend un sentier à gauche d’un pré clôturé à Savièse. Un troupeau de vaches est visible plus loin derrière la clôture. |
 
 ### A1.8 · Les règles de la classe
 

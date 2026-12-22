@@ -131,6 +131,21 @@ const buffet:Record<string,string> = {
 }
 
 const home:Record<string,string> = {
+  'un trajet en voiture':'transports/voiture',
+  'avec des béquilles':'/lib/images/grammaire/fle/lexique/bequilles',
+  'avec un vélo':'/lib/images/grammaire/fle/parcours/a2-mot-velo',
+  'avec une poussette':'transports/poussette',
+  'en car':'/lib/images/grammaire/fle/lexique/autocar',
+  'en train':'/lib/images/grammaire/fle/lexique/train',
+  'une chatte':'/lib/images/grammaire/fle/lexique/chat',
+  'son chat':'/lib/images/grammaire/fle/lexique/chat',
+  'une chienne':'/lib/images/grammaire/fle/lexique/chien',
+  'son chien':'/lib/images/grammaire/fle/lexique/chien',
+  'son cheval':'animaux-ferme-compagnie/cheval',
+  'son hamster':'animaux-ferme-compagnie/hamster',
+  'un perroquet':'/lib/images/grammaire/fle/lexique/perroquet',
+  'une poule':'animaux-ferme-compagnie/poule',
+  'un canard':'animaux-ferme-compagnie/canard',
   'un ascenseur':'/lib/images/grammaire/fle/lexique/ascenseur',
   'des cartons':'/lib/images/grammaire/fle/parcours/a2-mot-carton',
   'sur son balcon':'/lib/images/grammaire/fle/lexique/balcon',
@@ -396,6 +411,7 @@ function supportKind(prompt:string,values:string[]) {
   if (values.every(v=>/^(À midi|À minuit|À neuf heures)$/.test(v))) return 'heure'
   if (values.every(v=>/^(Dix minutes|Une heure|Cinquante minutes)$/.test(v))) return 'duree'
   if (values.every(v=>/^(Un an|(Deux|Sept|Huit|Neuf|Dix) ans)$/.test(v))) return 'annees'
+  if (values.every(v=>/^(À Sierre|À Berne|À Nyon|À Verbier|À Zermatt|À Leysin)$/.test(v))) return 'ville'
   if (values.every(v=>/^(De )?(Sion|Sierre|Nyon|Lausanne|Genève|Neuchâtel|Zurich|Vevey|Leysin|Martigny)$/.test(v))) return 'ville'
   if (values.every(v=>/^(En )?(janvier|mars|avril|mai|juin|juillet)$/i.test(v))) return 'mois'
   if (values.every(v=>/^\d+$/.test(v))) return 'nombre'
