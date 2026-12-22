@@ -6,7 +6,7 @@ Dans les paramètres de la compréhension orale, choisir une écoute et ouvrir *
 
 | Niveau | Sous-thèmes | Textes à enregistrer | Questions corrigées | Pistes enregistrées proposées |
 | --- | ---: | ---: | ---: | ---: |
-| A1 | 81 | 810 | 7 381 | 113 |
+| A1 | 81 | 810 | 7 475 | 113 |
 | A2 | 55 | 550 | 5 027 | 61 |
 
 Les colonnes comptent les propositions dans les fiches. Une même piste existante peut servir dans plusieurs sous-thèmes. Les dialogues, annonces, messages et chroniques à enregistrer complètent les anciennes pistes retenues. Certaines situations reprennent les lectures et les dialogues du parcours pour une reprise orale.
@@ -53,6 +53,18 @@ Les deux pistes déjà enregistrées de chaque sous-thème restent en tête de l
 | Les pièces et l’extérieur | Situer les pièces sur un plan et suivre des indications dans la maison ou le jardin. | 108 | `fle-co-a1-l04-01` à `10` |
 
 Chaque question permet une réponse écrite ou un QCM à trois choix. Seule la réponse correcte figure dans la transcription. Pour travailler les nombres, faire écouter « Le carnet de Coralie · L’adresse » une première fois pour identifier le problème, puis une deuxième fois pour relever les deux numéros et le nom sur la sonnette.
+
+## A1.7 · Ça ne marche pas !
+
+[Les 30 textes à enregistrer](../../src/fle/co/a1-07.json) gardent leurs titres et leurs numéros. Chaque sous-thème contient cinq dialogues à deux voix, un message, une annonce, une consigne, un monologue et une publicité. Cinq pistes déjà enregistrées restent disponibles.
+
+| Sous-thème | Objectif d’écoute | Questions | Dont QCM illustrés | Références |
+| --- | --- | ---: | ---: | --- |
+| Les appareils de la maison | Nommer un appareil et décrire ce qui ne fonctionne plus. | 106 | 25 | `fle-co-a1-l05-01` à `10` |
+| Les réparateurs | Choisir la personne à appeler, comprendre le tarif et organiser sa venue. | 114 | 33 | `fle-co-reparateurs-01` à `10` |
+| Les pannes et les problèmes domestiques | Localiser une panne et distinguer une heure proposée du rendez-vous confirmé. | 110 | 22 | `fle-co-pannes-01` à `10` |
+
+Les 330 questions permettent une réponse écrite ou un QCM à trois choix. Pour 80 questions, on peut aussi choisir les images, dont 31 séries de cadrans. Dans « Un bruit régulier la nuit », faire repérer le problème à la première écoute. À la deuxième écoute, demander aux élèves de montrer l’heure du rendez-vous retenu.
 
 ## A1.10 · Je me couche tôt.
 

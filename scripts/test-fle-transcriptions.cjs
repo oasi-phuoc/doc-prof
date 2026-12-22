@@ -184,11 +184,12 @@ test('CO A1.5 · les deux dossiers proposent les six formats et un QCM corrigé 
   assert.ok(types.has('Consigne'))
 })
 
-test('CO A1.4, A1.6, A1.10 à A1.14 · cinq dialogues et cinq écoutes à une voix par sous-thème, avec des QCM sans ambiguïté',()=>{
+test('CO A1.4, A1.6, A1.7, A1.10 à A1.14 · cinq dialogues et cinq écoutes à une voix par sous-thème, avec des QCM sans ambiguïté',()=>{
   const normalize = s=>' '+s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' '
   for (const unit of [
     'dateInvitation','saisons','heureInvitation',
     'adresse','logements','a1-l04',
+    'a1-l05','reparateurs','pannes',
     'tempsJournee','rituels','a1-l08','troisRepas','quotidien',
     'outilsBureau','a1-l09','entreprise',
     'a1-l10','cadeaux','couleurs','accessoires','matieres','tenue',
@@ -206,6 +207,31 @@ test('CO A1.4, A1.6, A1.10 à A1.14 · cinq dialogues et cinq écoutes à une vo
         assert.equal(choices.length,3,prompt)
         assert.deepEqual(choices.filter(c=>c.correct).map(c=>c.text),[answer],prompt)
         assert.deepEqual(choices.filter(c=>heard.includes(normalize(c.text))).map(c=>c.text),[answer],script.titre+' · '+prompt)
+      }
+    }
+  }
+})
+
+test('CO A1.7 · les images suivent les trois propositions et les cadrans montrent des heures distinctes',()=>{
+  const {householdChoices}=get('fle/co/maison')
+  const {question}=get('fle/comprehension/questions')
+  const appareils=question(['Quel appareil ?','Un aspirateur','Le four','La bouilloire'],'')
+  assert.equal(householdChoices('adresse',appareils),appareils)
+  const trio=householdChoices('a1-l05',appareils)
+  assert.match(trio.images.find(c=>c.correct).image,/aspirateur\.webp$/)
+  const heure=(prompt,choices)=>householdChoices('pannes',question([prompt,...choices],'')).images
+  assert.equal(heure('À quelle heure ?', ['Huit heures','Vingt heures','Midi']),undefined)
+  assert.equal(heure('Combien de temps ?', ['Une heure','Deux heures','Trois heures']),undefined)
+  assert.equal(heure('À quelle heure ?', ['Huit heures','Dix heures','Midi']).length,3)
+  for(const unit of ['a1-l05','reparateurs','pannes']){
+    for(const [track,{script}] of supports[unit].entries()){
+      if(!script)continue
+      const {questions}=dossierPool(null,{unit,part:'CO',options:{track}})
+      for(const q of questions){
+        if(!q.images)continue
+        assert.equal(new Set(q.images.map(c=>c.image)).size,3,q.prompt)
+        assert.deepEqual(q.images.map(c=>[c.text,c.correct]),q.choices.map(c=>[c.text,c.correct]))
+        for(const c of q.images)assert.ok(require('node:fs').existsSync(root+'/public'+c.image),c.image)
       }
     }
   }

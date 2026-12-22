@@ -1,38 +1,2198 @@
 {
   "a1-l05": [
-    {"type": "Dialogue", "titre": "Choisir une machine à laver avec Idris", "texte": "— Allô, Idris ? C’est Gilles. Je ne sais plus quoi faire, tu peux m’aider ?\n— Tu es où, exactement ?\n— Je suis au magasin. Je voudrais choisir une machine à laver.\n— Tu as un souci ?\n— La machine est trop large.\n— Personne ne peut t’aider sur place ?\n— Oui, on me conseille une chose. Je peux mesurer la place dans la salle de bains.\n— Si tu veux, je te rejoins.\n— Ce serait gentil ! Tu peux venir vite ?\n— Dans une demi-heure. Je viens en bus.", "questions": [["Qui reçoit l’appel ?", "Idris"], ["Qui téléphone ?", "Gilles"], ["Où se trouve la personne qui appelle ?", "au magasin"], ["Que voudrait-elle faire ?", "choisir une machine à laver"], ["Quel est le problème ?", "La machine est trop large"], ["Quelle solution propose-t-on sur place ?", "mesurer la place dans la salle de bains"], ["Dans combien de temps arrive l’autre personne ?", "une demi-heure"], ["Comment vient-elle ?", "en bus"]]},
-    {"type": "Chronique", "titre": "La pause change de salle", "texte": "Au programme de Radio Midi, une histoire racontée par Anaïs. Nyon, message de Luc aux collègues de la crèche. Ce matin, un électricien répare la prise de la cuisine. J’ai déplacé la cafetière pour notre pause. Vous pouvez faire le café dans la salle de réunion. Prenez votre tasse dans la cuisine, tournez à droite en sortant et ouvrez la deuxième porte. La première donne sur le bureau.", "questions": [["Quelle radio entend-on ?", "Radio Midi"], ["Qui présente cette histoire ?", "Anaïs"], ["Que répare l’électricien de la crèche ?", "prise"], ["Quel appareil a changé de place à la crèche ?", "la cafetière"], ["Que peuvent préparer les collègues à la pause ?", "café"], ["Dans quelle pièce prépare-t-on cette boisson ?", "la salle de réunion"], ["Où faut-il prendre sa tasse ?", "dans la cuisine"], ["De quel côté de la cuisine se trouve la cafetière ?", "à droite"]]},
-    {"type": "Chronique", "titre": "Des assiettes pour dix-huit heures", "texte": "Voici Mario pour notre rendez-vous du matin. Cuisine du foyer de Nyon. Iryna doit mettre les assiettes propres sur la table à 18 h. Il est déjà 17 h. Le lave-vaisselle propose deux programmes. Le rapide dure 40 minutes. Le programme éco dure trois heures et utilise moins d’eau. Iryna peut commencer maintenant. Demain matin, elle aura quatre heures pour laver la vaisselle et elle voudra économiser l’eau.", "questions": [["Qui présente cette histoire ?", "Mario"], ["Que doit laver Iryna pour le repas ?", "les assiettes"], ["À quelle heure la vaisselle doit-elle être prête ?", "18 h"], ["Quelle machine Iryna peut-elle lancer ?", "Le lave-vaisselle"], ["Combien de minutes dure le programme rapide ?", "40 minutes"], ["Quel programme dure trois heures ?", "éco"], ["Que veut économiser Iryna demain ?", "l’eau"]]},
-    {"type": "Dialogue", "titre": "Le rayon des aspirateurs à Fribourg", "texte": "— Excusez-moi, je suis bien au grand magasin ?\n— Oui. Vous venez pour la première fois à Fribourg ?\n— Oui, je cherche le rayon des aspirateurs. C’est loin d’ici ?\n— Non, encore deux minutes. Vous voyez un mur rouge ?\n— Oui, après, je vais où ?\n— Allez tout droit. Vous pouvez aussi suivre ma collègue.\n— Elle s’appelle comment ?\n— Lise. Elle porte une casquette noire. Allez avec elle !", "questions": [["Où commence la conversation ?", "au grand magasin"], ["De quelle ville parle-t-on ?", "Fribourg"], ["Que cherche la personne ?", "le rayon des aspirateurs"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "un mur rouge"], ["Dans quelle direction faut-il aller ?", "tout droit"], ["Comment s’appelle la collègue ?", "Lise"], ["À quoi peut-on la reconnaître ?", "une casquette noire"]]},
-    {"type": "Chronique", "titre": "Deux hublots à la buanderie", "texte": "À vous le micro, Théo ! Journal du concierge à Vevey. Ilya signale une panne à gauche dans la buanderie. Je fais un essai. À gauche, on peut laver les habits, ils sortent propres. À droite, le sèche-linge tourne une heure. Les habits restent mouillés. Je laisse un mot pour demander aux voisins de mettre leur linge sur le fil et je corrige le numéro de la machine sur la fiche.", "questions": [["Qui présente cette histoire ?", "Théo"], ["Qui a vérifié les deux machines ?", "concierge"], ["Où Ilya trouve-t-il les deux machines ?", "la buanderie"], ["Quel appareil tourne sans faire son travail ?", "le sèche-linge"], ["Comment sont les habits à la sortie du sèche-linge ?", "mouillés"], ["Où les habitants doivent-ils mettre leurs habits ?", "sur le fil"]]},
-    {"type": "Message", "titre": "Un coup de main pour nettoyer le réfrigérateur", "texte": "Coucou Léo, c’est Eva. J’ai promis de venir vendredi pour nettoyer le réfrigérateur. Tu peux me trouver une éponge ? J’ai déjà cherché dans le coffre de la voiture, et je n’ai rien vu. Je viens te voir à seize heures et demie. Si tu dois sortir, laisse tout chez Issa, au premier étage. Préviens-moi par SMS. Merci beaucoup !", "questions": [["Qui demande de l’aide ?", "Eva"], ["À qui s’adresse le message ?", "Léo"], ["Quel jour faut-il venir ?", "vendredi"], ["Que faut-il faire ?", "nettoyer le réfrigérateur"], ["Que demande la personne ?", "une éponge"], ["Où a-t-elle déjà cherché ?", "dans le coffre de la voiture"], ["À quelle heure passe-t-elle ?", "seize heures et demie"], ["Chez qui peut-on laisser les affaires ?", "Issa"], ["À quel étage ?", "Au premier étage"], ["Comment faut-il la prévenir ?", "par SMS"]]},
-    {"type": "Chronique", "titre": "Les cartons sans nom", "texte": "Bonsoir, c’est Alex. Écoutez ce témoignage. Lugano, consignes pour Nina. Les cartons n’ont plus de nom. Dans le blanc, il y a le ventilateur pour la chambre. Dans le gris, on trouve l’aspirateur à ranger dans le placard. Tu peux écrire les noms sur les cartons. Pour vérifier, cherche une grille dans le premier et un sac à poussière dans le second. Les déménageurs arrivent à midi.", "questions": [["Qui présente cette histoire ?", "Alex"], ["Que transporte le carton blanc de Nina ?", "ventilateur"], ["Où va le ventilateur après le déménagement ?", "la chambre"], ["De quelle couleur est le carton de l’aspirateur ?", "gris"], ["Où doit-on ranger l’aspirateur à Lugano ?", "dans le placard"], ["À quel moment les déménageurs arrivent-ils à Lugano ?", "à midi"]]},
-    {"type": "Chronique", "titre": "Le dessin barré", "texte": "Bonjour, je suis Anaïs. Aujourd’hui, je vous raconte une scène de la vie de tous les jours. « Denis, sur ton pull, je connais le dessin de la machine à laver. Il y a aussi un dessin barré. Je fais quoi ? » « Merci de m’aider, petite sœur. Ici à Zoug, tu peux utiliser le lave-linge à 30 degrés. Le dessin barré interdit le sèche-linge. Pose une serviette sur la table et laisse mon pull sécher à plat dessus. »", "questions": [["Qui présente cette histoire ?", "Anaïs"], ["Quel habit Denis confie-t-il à sa sœur ?", "pull"], ["Comment peut-on laver le pull de Denis ?", "machine"], ["Quelle température Denis recommande-t-il pour le lavage ?", "30 degrés"], ["Quel appareil le dessin barré interdit-il ?", "le sèche-linge"], ["Que faut-il placer entre la table et le pull ?", "une serviette"], ["Dans quelle position doit sécher le pull ?", "à plat"]]},
-    {"type": "Annonce", "titre": "Brancher la cuisinière avec le groupe", "texte": "Écoutez bien, on commence à neuf heures et demie. Je vous donne le programme de lundi. Le premier groupe, avec Pablo, va brancher la cuisinière. Le deuxième groupe va tester le lave-vaisselle avec Alice. Vous avez une heure. Après, rendez-vous à la boulangerie pour la pause. Merci à Joël qui apporte du thé à la menthe.", "questions": [["À quelle heure commence le travail ?", "neuf heures et demie"], ["Pour quel jour est ce programme ?", "lundi"], ["Qui est avec le premier groupe ?", "Pablo"], ["Quelle est la première tâche ?", "brancher la cuisinière"], ["Que va faire le deuxième groupe ?", "tester le lave-vaisselle"], ["Avec qui travaille le deuxième groupe ?", "Alice"], ["Combien de temps dure le travail ?", "Une heure"], ["Où a lieu la pause ?", "à la boulangerie"], ["Qui apporte quelque chose pour la pause ?", "Joël"], ["Qu’apporte cette personne ?", "du thé à la menthe"]]},
-    {"type": "Chronique", "titre": "Du calme pour la nuit", "texte": "Bonjour, c’est Yanis. Écoutez cette histoire. Petit mot pour ma voisine, à Neuchâtel. Merci de garder le bébé ce soir. Dans la chambre, le ventilateur fait du bruit à la vitesse 3 et le petit ne peut pas dormir. À la vitesse 1, il tourne doucement et sans bruit. Pour avoir plus d’air en silence, tu peux prendre le ventilateur du salon. Il est silencieux à toutes les vitesses.", "questions": [["Qui présente cette histoire ?", "Yanis"], ["Qui s’occupe du petit ce soir ?", "voisine"], ["Où se trouve le ventilateur bruyant ?", "Dans la chambre"], ["Quel appareil gêne le bébé ?", "le ventilateur"], ["Que ne peut pas faire le bébé avec ce bruit ?", "dormir"], ["Dans quelle pièce peut-on chercher un autre ventilateur ?", "salon"]]}
+    {
+      "type": "Dialogue",
+      "titre": "Choisir une machine à laver avec Idris",
+      "texte": "— Allô, Idris ? C’est Gilles. Je suis au magasin. Tu es à la maison ?\n— Oui. Tu as trouvé un lave-linge ?\n— Oui, mais il est large. Tu peux mesurer la place dans la salle de bains ?\n— Entre le lavabo et le mur ?\n— Oui, c’est ça. Le mètre est dans le tiroir de la cuisine.\n— Attends… Voilà, il y a cinquante-cinq centimètres.\n— Ah, la machine fait soixante centimètres ! Elle est trop grande.\n— Et le petit modèle rouge, il est encore là ?\n— Oui, il fait quarante-cinq centimètres. Je vais prendre celui-là.",
+      "questions": [
+        [
+          "Qui téléphone à Idris ?",
+          "Gilles",
+          "Louis",
+          "Marc"
+        ],
+        [
+          "Où est Gilles ?",
+          "Au magasin",
+          "Au bureau",
+          "À la gare"
+        ],
+        [
+          "Dans quelle pièce faut-il mettre la machine ?",
+          "Dans la salle de bains",
+          "Dans la cave",
+          "Dans le garage"
+        ],
+        [
+          "Quel objet est près du mur dans la salle de bains ?",
+          "Le lavabo",
+          "La porte",
+          "La douche"
+        ],
+        [
+          "Où est le mètre ?",
+          "Dans le tiroir de la cuisine",
+          "Dans la boîte à outils",
+          "Sur la table du salon"
+        ],
+        [
+          "Quelle largeur est disponible pour la machine ?",
+          "Cinquante-cinq centimètres",
+          "Cinquante centimètres",
+          "Quatre-vingts centimètres"
+        ],
+        [
+          "Quelle est la largeur de la première machine ?",
+          "Soixante centimètres",
+          "Septante centimètres",
+          "Quarante centimètres"
+        ],
+        [
+          "De quelle couleur est le petit modèle ?",
+          "Rouge",
+          "Bleu",
+          "Vert"
+        ],
+        [
+          "Quelle est la largeur du modèle choisi ?",
+          "Quarante-cinq centimètres",
+          "Trente-cinq centimètres",
+          "Soixante-cinq centimètres"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La pause change de salle",
+      "texte": "Bonjour à toute l’équipe de la crèche ! Ce matin, un électricien répare la prise de la cuisine. Pour la pause de dix heures, j’ai installé la cafetière dans la salle de réunion. Prenez votre tasse et tournez à droite en sortant de la cuisine. C’est la deuxième porte. Pour le thé, la bouilloire est sur la petite table, près de la fenêtre.",
+      "questions": [
+        [
+          "À quelle équipe s’adresse cette annonce ?",
+          "L’équipe de la crèche",
+          "L’équipe du magasin",
+          "L’équipe de la gare"
+        ],
+        [
+          "Qui vient faire la réparation ?",
+          "Un électricien",
+          "Un menuisier",
+          "Un peintre"
+        ],
+        [
+          "Que faut-il réparer dans la cuisine ?",
+          "La prise",
+          "La poignée",
+          "La serrure"
+        ],
+        [
+          "À quelle heure est la pause ?",
+          "Dix heures",
+          "Onze heures",
+          "Neuf heures"
+        ],
+        [
+          "Quel appareil a été déplacé pour la pause ?",
+          "La cafetière",
+          "Le grille-pain",
+          "Le mixeur"
+        ],
+        [
+          "Dans quelle salle a lieu la pause ?",
+          "La salle de réunion",
+          "La salle de jeux",
+          "La salle de sport"
+        ],
+        [
+          "Que faut-il prendre pour la pause ?",
+          "Votre tasse",
+          "Votre assiette",
+          "Votre cuillère"
+        ],
+        [
+          "De quel côté faut-il tourner ?",
+          "À droite",
+          "À gauche",
+          "Vers la cour"
+        ],
+        [
+          "Quelle porte faut-il ouvrir ?",
+          "La deuxième porte",
+          "La première porte",
+          "La troisième porte"
+        ],
+        [
+          "Quel appareil sert à préparer le thé ?",
+          "La bouilloire",
+          "Le micro-ondes",
+          "Le four"
+        ],
+        [
+          "Où est cet appareil ?",
+          "Sur la petite table",
+          "Dans le placard",
+          "Sur le frigo"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Des assiettes pour dix-huit heures",
+      "texte": "— Iryna, les assiettes sont propres pour le repas du soir ?\n— Non, elles sont encore sales. Le lave-vaisselle a fini, mais la pastille est restée dans la boîte. Elle ne s’ouvre pas.\n— Regarde, une grande casserole bloque la boîte !\n— Ah oui ! Je vais la laver à la main. Il est quelle heure ?\n— Dix-sept heures. On mange dans une heure.\n— Le programme rapide, il dure combien de temps ?\n— Trente minutes. Tu peux le lancer maintenant.\n— D’accord. Et demain, on essaie le programme économique ?\n— Oui, il dure trois heures, mais il utilise moins d’eau.",
+      "questions": [
+        [
+          "Pour quel repas prépare-t-on les assiettes ?",
+          "Le repas du soir",
+          "Le repas de midi",
+          "Le petit-déjeuner"
+        ],
+        [
+          "Comment sont les assiettes après le lavage ?",
+          "Encore sales",
+          "Toutes cassées",
+          "Bien propres"
+        ],
+        [
+          "Quel appareil a fini son programme ?",
+          "Le lave-vaisselle",
+          "Le lave-linge",
+          "Le sèche-linge"
+        ],
+        [
+          "Qu’est-ce qui est resté dans la boîte ?",
+          "La pastille",
+          "Le sel",
+          "Le liquide"
+        ],
+        [
+          "Qu’est-ce qui empêche la boîte de s’ouvrir ?",
+          "Une grande casserole",
+          "Un petit bol",
+          "Une fourchette"
+        ],
+        [
+          "Comment Iryna va-t-elle laver la casserole ?",
+          "À la main",
+          "À la machine",
+          "À la vapeur"
+        ],
+        [
+          "Quelle heure est-il pendant la conversation ?",
+          "Dix-sept heures",
+          "Quatorze heures",
+          "Seize heures"
+        ],
+        [
+          "Combien de temps dure le programme rapide ?",
+          "Trente minutes",
+          "Dix minutes",
+          "Vingt minutes"
+        ],
+        [
+          "Quel programme veulent-ils essayer demain ?",
+          "Le programme économique",
+          "Le programme du soir",
+          "Le programme normal"
+        ],
+        [
+          "Combien de temps dure ce programme ?",
+          "Trois heures",
+          "Deux heures",
+          "Quatre heures"
+        ],
+        [
+          "Quel est son avantage ?",
+          "Il utilise moins d’eau",
+          "Il fait moins de bruit",
+          "Il va plus vite"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le rayon des aspirateurs à Fribourg",
+      "texte": "Vous avez un chat ? Vous trouvez des poils partout sur le tapis ? Ce samedi, venez essayer notre nouvel aspirateur sans sac au magasin du Centre, à Fribourg. Il est léger et il passe sous le canapé. Cette semaine, il coûte nonante francs. Pour ce prix, on vous offre une brosse pour les fauteuils. Retrouvez Lise au premier étage dès neuf heures.",
+      "questions": [
+        [
+          "Quel animal est cité dans la publicité ?",
+          "Un chat",
+          "Un chien",
+          "Un oiseau"
+        ],
+        [
+          "Où trouve-t-on des poils ?",
+          "Sur le tapis",
+          "Sur le lit",
+          "Sur la table"
+        ],
+        [
+          "Quel jour peut-on essayer l’appareil ?",
+          "Samedi",
+          "Jeudi",
+          "Lundi"
+        ],
+        [
+          "Comment s’appelle le magasin ?",
+          "Magasin du Centre",
+          "Magasin du Lac",
+          "Magasin du Parc"
+        ],
+        [
+          "Quel modèle est proposé ?",
+          "Sans sac",
+          "Sans fil",
+          "Avec un grand sac"
+        ],
+        [
+          "Sous quel meuble passe l’appareil ?",
+          "Le canapé",
+          "Le bureau",
+          "Le lit"
+        ],
+        [
+          "Quel est le prix cette semaine ?",
+          "Nonante francs",
+          "Soixante francs",
+          "Cent francs"
+        ],
+        [
+          "Quel cadeau est offert ?",
+          "Une brosse",
+          "Un filtre",
+          "Un panier"
+        ],
+        [
+          "Qui présente l’appareil ?",
+          "Lise",
+          "Aline",
+          "Maya"
+        ],
+        [
+          "À quel étage faut-il aller ?",
+          "Au premier étage",
+          "Au deuxième étage",
+          "Au troisième étage"
+        ],
+        [
+          "À partir de quelle heure peut-on venir ?",
+          "Neuf heures",
+          "Dix heures",
+          "Midi"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Deux hublots à la buanderie",
+      "texte": "— Bonjour, ici Ilya, du bâtiment B. Une machine est en panne à la buanderie.\n— C’est le lave-linge, à gauche ?\n— Non, il lave très bien. C’est la machine à droite, le sèche-linge.\n— Qu’est-ce qui se passe quand vous appuyez sur le bouton ?\n— Il tourne, mais il ne chauffe plus. Après une heure, mes habits sont encore mouillés.\n— Je note. Le technicien vient demain matin.\n— Et pour mon linge, je fais comment ?\n— Vous pouvez le mettre sur le fil, dans la cour.",
+      "questions": [
+        [
+          "Qui signale le problème ?",
+          "Ilya",
+          "Omar",
+          "Hugo"
+        ],
+        [
+          "Dans quel bâtiment habite cette personne ?",
+          "Bâtiment B",
+          "Bâtiment A",
+          "Bâtiment C"
+        ],
+        [
+          "Dans quelle pièce sont les deux machines ?",
+          "À la buanderie",
+          "Au garage",
+          "À la cuisine"
+        ],
+        [
+          "Quel appareil fonctionne bien ?",
+          "Le lave-linge",
+          "Le lave-vaisselle",
+          "Le réfrigérateur"
+        ],
+        [
+          "Où est la machine en panne ?",
+          "À droite",
+          "Au milieu",
+          "Au fond"
+        ],
+        [
+          "Quel appareil est en panne ?",
+          "Le sèche-linge",
+          "Le chauffe-eau",
+          "Le ventilateur"
+        ],
+        [
+          "Que fait l’appareil quand on appuie sur le bouton ?",
+          "Il tourne",
+          "Il sonne",
+          "Il s’arrête"
+        ],
+        [
+          "Que dit Ilya pour expliquer la panne ?",
+          "Il ne chauffe plus",
+          "Il ne ferme plus",
+          "Il ne démarre plus"
+        ],
+        [
+          "Après combien de temps les habits sont-ils encore mouillés ?",
+          "Une heure",
+          "Deux heures",
+          "Dix minutes"
+        ],
+        [
+          "Quand vient le technicien ?",
+          "Demain matin",
+          "Ce soir",
+          "Lundi après-midi"
+        ],
+        [
+          "Où se trouve le fil pour le linge ?",
+          "Dans la cour",
+          "Sur le balcon",
+          "Dans la cave"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Un coup de main pour nettoyer le réfrigérateur",
+      "texte": "Salut Léo, c’est Eva. Pour le nettoyage de vendredi, je viens à seize heures et demie. Tu peux vider le réfrigérateur avant mon arrivée ? Mets le lait et le fromage dans la glacière bleue. Je m’occupe des étagères. J’apporte une éponge neuve. Il nous manque juste un torchon propre. Tu peux en demander un à Issa, au premier étage ? Merci !",
+      "questions": [
+        [
+          "Qui laisse ce message ?",
+          "Eva",
+          "Lina",
+          "Zoé"
+        ],
+        [
+          "À qui s’adresse le message ?",
+          "Léo",
+          "Tom",
+          "Rui"
+        ],
+        [
+          "Quel jour est prévu le nettoyage ?",
+          "Vendredi",
+          "Mardi",
+          "Samedi"
+        ],
+        [
+          "À quelle heure Eva arrive-t-elle ?",
+          "À seize heures et demie",
+          "À quinze heures",
+          "À dix-sept heures"
+        ],
+        [
+          "Que demande Eva avant son arrivée ?",
+          "Vider le réfrigérateur",
+          "Nettoyer le sol",
+          "Ranger la vaisselle"
+        ],
+        [
+          "Que faut-il mettre avec le lait ?",
+          "Le fromage",
+          "Le pain",
+          "Le chocolat"
+        ],
+        [
+          "Où faut-il garder les aliments ?",
+          "Dans la glacière bleue",
+          "Dans le panier rouge",
+          "Dans le sac vert"
+        ],
+        [
+          "De quoi Eva va-t-elle s’occuper ?",
+          "Des étagères",
+          "Des fenêtres",
+          "Des tiroirs"
+        ],
+        [
+          "Qu’apporte Eva ?",
+          "Une éponge neuve",
+          "Une brosse",
+          "Une bassine"
+        ],
+        [
+          "Que manque-t-il pour le nettoyage ?",
+          "Un torchon propre",
+          "Un sac vide",
+          "Un seau"
+        ],
+        [
+          "À qui Léo peut-il demander cet objet ?",
+          "Issa",
+          "Ahmed",
+          "Samir"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les cartons sans nom",
+      "texte": "Nina, avant le déménagement, regarde dans les deux cartons près de la porte. Dans le blanc, tu vas trouver un ventilateur avec une grande grille. Il va dans la chambre. Dans le gris, il y a un aspirateur avec un sac à poussière. Il va dans le placard du couloir. Écris le nom de chaque pièce sur le carton avec le feutre noir. Le camion arrive à midi.",
+      "questions": [
+        [
+          "Qui doit préparer les cartons ?",
+          "Nina",
+          "Sara",
+          "Olga"
+        ],
+        [
+          "Combien de cartons faut-il ouvrir ?",
+          "Deux",
+          "Trois",
+          "Cinq"
+        ],
+        [
+          "Où se trouvent les cartons ?",
+          "Près de la porte",
+          "Sous la fenêtre",
+          "Sur la terrasse"
+        ],
+        [
+          "De quelle couleur est le premier carton ?",
+          "Blanc",
+          "Bleu",
+          "Vert"
+        ],
+        [
+          "Quel appareil est dans le premier carton ?",
+          "Un ventilateur",
+          "Un mixeur",
+          "Un fer à repasser"
+        ],
+        [
+          "Que voit-on sur cet appareil ?",
+          "Une grande grille",
+          "Un petit écran",
+          "Une poignée rouge"
+        ],
+        [
+          "Dans quelle pièce va le premier appareil ?",
+          "Dans la chambre",
+          "Dans la cuisine",
+          "Dans le salon"
+        ],
+        [
+          "Quel appareil est dans le carton gris ?",
+          "Un aspirateur",
+          "Un grille-pain",
+          "Un micro-ondes"
+        ],
+        [
+          "Où faut-il ranger le deuxième appareil ?",
+          "Dans le placard du couloir",
+          "Dans le garage",
+          "Dans le grenier"
+        ],
+        [
+          "Que faut-il écrire sur les cartons ?",
+          "Le nom de chaque pièce",
+          "Le nom de la rue",
+          "Le numéro de la maison"
+        ],
+        [
+          "Avec quoi Nina va-t-elle écrire ?",
+          "Le feutre noir",
+          "Le stylo bleu",
+          "Le crayon rouge"
+        ],
+        [
+          "À quelle heure arrive le camion ?",
+          "À midi",
+          "À huit heures",
+          "À treize heures"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le dessin barré",
+      "texte": "— Denis, tu as lu l’étiquette de ton nouveau pull ?\n— Non, pourquoi ? Je peux le laver à la machine ?\n— Oui, dans le lave-linge, à trente degrés.\n— Et après, je peux utiliser le sèche-linge ?\n— Non, regarde le carré avec un cercle. Il est barré.\n— Alors je mets le pull sur un cintre ?\n— Non, il est en laine. Pose une serviette sur la table et laisse ton pull sécher à plat dessus.\n— D’accord. Je prends la grande serviette jaune.",
+      "questions": [
+        [
+          "À qui appartient le pull ?",
+          "Denis",
+          "Jules",
+          "Yves"
+        ],
+        [
+          "Où sont les dessins pour le lavage ?",
+          "L’étiquette",
+          "Le ticket de caisse",
+          "Une enveloppe"
+        ],
+        [
+          "Quel appareil Denis peut-il utiliser pour laver le pull ?",
+          "Le lave-linge",
+          "Le lave-vaisselle",
+          "Le fer à repasser"
+        ],
+        [
+          "À quelle température faut-il laver le pull ?",
+          "Trente degrés",
+          "Vingt degrés",
+          "Quarante degrés"
+        ],
+        [
+          "Quel appareil est interdit pour ce pull ?",
+          "Le sèche-linge",
+          "Le ventilateur",
+          "Le radiateur"
+        ],
+        [
+          "Quel dessin est barré ?",
+          "Le carré avec un cercle",
+          "Le triangle",
+          "Le carré avec deux traits"
+        ],
+        [
+          "En quelle matière est le pull ?",
+          "En laine",
+          "En coton",
+          "En soie"
+        ],
+        [
+          "Où faut-il poser la serviette ?",
+          "Sur la table",
+          "Sur le lit",
+          "Sur la chaise"
+        ],
+        [
+          "Comment doit-on poser le pull pour le faire sécher ?",
+          "À plat",
+          "Sur un fil",
+          "Sur un radiateur"
+        ],
+        [
+          "Quelle serviette Denis choisit-il ?",
+          "La grande serviette jaune",
+          "La petite serviette verte",
+          "La serviette blanche"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Brancher la cuisinière avec le groupe",
+      "texte": "— Pablo, tu viens à l’atelier de cuisine lundi ?\n— Oui, à neuf heures et demie. La nouvelle cuisinière est là ?\n— Oui, mais on ne peut pas encore l’utiliser.\n— Qui va la brancher ?\n— L’électricienne. Elle arrive à dix heures. En attendant, tu peux aider Alice ?\n— Oui, elle fait quoi ?\n— Elle teste le lave-vaisselle. Moi, je prépare les légumes pour la soupe.\n— Et si la cuisinière ne marche pas à midi ?\n— On peut faire une salade. On a des tomates et du fromage.",
+      "questions": [
+        [
+          "Quel jour a lieu l’atelier ?",
+          "Lundi",
+          "Mardi",
+          "Jeudi"
+        ],
+        [
+          "À quelle heure arrive Pablo ?",
+          "À neuf heures et demie",
+          "À huit heures",
+          "À onze heures"
+        ],
+        [
+          "Qui va brancher la cuisinière ?",
+          "L’électricienne",
+          "La plombière",
+          "Le menuisier"
+        ],
+        [
+          "À quelle heure cette personne est-elle attendue ?",
+          "À dix heures",
+          "À sept heures",
+          "À treize heures"
+        ],
+        [
+          "Qui a besoin d’aide pour un essai ?",
+          "Alice",
+          "Rose",
+          "Lucie"
+        ],
+        [
+          "Quel appareil faut-il tester ?",
+          "Le lave-vaisselle",
+          "Le four",
+          "La bouilloire"
+        ],
+        [
+          "Quel plat est prévu au départ ?",
+          "La soupe",
+          "La pizza",
+          "Le gratin"
+        ],
+        [
+          "Quand veut-on utiliser la cuisinière pour le repas ?",
+          "À midi",
+          "Ce soir",
+          "Demain matin"
+        ],
+        [
+          "Quel plat peut-on faire sans la cuisinière ?",
+          "Une salade",
+          "Une omelette",
+          "Une tarte"
+        ],
+        [
+          "Que peut-on mettre avec les tomates ?",
+          "Du fromage",
+          "Du poisson",
+          "Du pain"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "Du calme pour la nuit",
+      "texte": "Chez moi, à Neuchâtel, il fait très chaud en été. J’ai un ventilateur dans la chambre et un autre au salon. Celui de la chambre fait du bruit à la vitesse trois. Mon bébé se réveille et il pleure. À la vitesse un, il tourne doucement, mais j’ai encore chaud. Depuis hier, je mets le ventilateur du salon dans la chambre. Il est silencieux, même quand il tourne vite. Cette nuit, mon bébé a bien dormi !",
+      "questions": [
+        [
+          "Dans quelle ville habite la personne ?",
+          "À Neuchâtel",
+          "À Lausanne",
+          "À Sion"
+        ],
+        [
+          "En quelle saison fait-il très chaud ?",
+          "En été",
+          "En hiver",
+          "Au printemps"
+        ],
+        [
+          "Quel appareil utilise la personne pour avoir moins chaud ?",
+          "Un ventilateur",
+          "Un sèche-linge",
+          "Un aspirateur"
+        ],
+        [
+          "Quel appareil fait du bruit ?",
+          "Celui de la chambre",
+          "Celui du bureau",
+          "Celui de la cuisine"
+        ],
+        [
+          "À quelle vitesse fait-il du bruit ?",
+          "À la vitesse trois",
+          "À la vitesse quatre",
+          "À la vitesse cinq"
+        ],
+        [
+          "Complétez « Mon… se réveille ».",
+          "Bébé",
+          "Frère",
+          "Voisin"
+        ],
+        [
+          "Comment tourne le premier appareil à la vitesse un ?",
+          "Doucement",
+          "Très vite",
+          "Avec du bruit"
+        ],
+        [
+          "Depuis quand y a-t-il un autre appareil dans la chambre ?",
+          "Depuis hier",
+          "Depuis lundi",
+          "Depuis une semaine"
+        ],
+        [
+          "D’où vient le deuxième appareil ?",
+          "Du salon",
+          "Du garage",
+          "De la cave"
+        ],
+        [
+          "Quel est l’avantage du deuxième appareil ?",
+          "Il est silencieux",
+          "Il est plus petit",
+          "Il coûte moins cher"
+        ]
+      ]
+    }
   ],
   "reparateurs": [
-    {"type": "Message", "titre": "Trouver un électricien à Montreux", "texte": "Salut Aïcha, c’est Lise. Je suis bien à Montreux. Je viens d’arriver à l’atelier pour trouver un électricien. Le plombier ne répare pas les prises. Ça va aller, mon père est là. On va appeler le service électrique. Je vais rester encore une demi-heure ici. Inutile de venir, je rentre en bus. À tout à l’heure !", "questions": [["Qui laisse un message ?", "Lise"], ["À qui s’adresse le message ?", "Aïcha"], ["Dans quelle ville se trouve la personne ?", "Montreux"], ["Où est-elle maintenant ?", "à l’atelier"], ["Pourquoi est-elle là ?", "trouver un électricien"], ["Quelle difficulté rencontre-t-elle ?", "Le plombier ne répare pas les prises"], ["Qui est avec elle ?", "mon père"], ["Que vont-ils faire ?", "appeler le service électrique"], ["Combien de temps reste-t-elle encore ?", "une demi-heure"], ["Comment rentre-t-elle ?", "en bus"]]},
-    {"type": "Chronique", "titre": "Deux matins au vestiaire", "texte": "Voici Marie pour notre rendez-vous du matin. Planning du club de sport de Gland pour le personnel. Lundi matin, l’électricien vient changer la lampe au sous-sol. Mardi matin, le plombier vient réparer la douche du vestiaire. Ce jour-là, la douche reste fermée jusqu’à midi. La salle de sport reste ouverte pendant les deux visites. Pensez à informer toute l’équipe.", "questions": [["Qui présente cette histoire ?", "Marie"], ["À quel moment de la journée ont lieu les deux visites ?", "matin"], ["Qui doit être informé au club de Gland ?", "le personnel"], ["Quel objet l’électricien vient-il changer au club ?", "lampe"], ["Où se trouve la lampe du club de sport ?", "au sous-sol"], ["Qui vient le mardi au vestiaire ?", "le plombier"], ["À partir de quelle heure la douche est-elle accessible mardi ?", "midi"], ["Où peut-on encore aller pendant les deux visites ?", "La salle de sport"]]},
-    {"type": "Chronique", "titre": "Deux métiers sur les cartes d’Andrii", "texte": "À vous le micro, Victor ! À l’atelier de français de Berne, Andrii mélange deux cartes. Sur la première, une serrure. Sur la seconde, un tuyau. La formatrice lui donne deux exemples. « Le plombier vient pour le tuyau. Le serrurier vient pour la serrure. » Andrii écrit le métier sous chaque dessin. Puis il cache les mots avec sa main pour se tester.", "questions": [["Qui présente cette histoire ?", "Victor"], ["Quelle langue Andrii travaille-t-il à Berne ?", "français"], ["Combien de cartes de métiers Andrii prépare-t-il ?", "deux"], ["Que voit-on sur la première carte d’Andrii ?", "une serrure"], ["Qui aide Andrii avec des exemples de phrases ?", "La formatrice"], ["Quel métier va avec le dessin du tuyau ?", "plombier"], ["Comment Andrii vérifie-t-il sa mémoire ?", "il cache les mots"]]},
-    {"type": "Dialogue", "titre": "Le réparateur de vélos à Montreux", "texte": "— Excusez-moi, je suis bien à la foire ?\n— Oui. C’est la première fois que vous venez à Montreux ?\n— Oui, je cherche le réparateur de vélos. Je dois encore marcher longtemps ?\n— Non, encore deux minutes. Vous voyez un panneau bleu ?\n— Oui. Et après, par où je passe ?\n— Allez à droite. Vous pouvez aussi suivre ma collègue.\n— Comment s’appelle votre collègue ?\n— Rachid. Elle porte un pull vert. Elle va vous montrer le chemin.", "questions": [["Où commence la conversation ?", "à la foire"], ["De quelle ville parle-t-on ?", "Montreux"], ["Que cherche la personne ?", "le réparateur de vélos"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "un panneau bleu"], ["Dans quelle direction faut-il aller ?", "à droite"], ["Comment s’appelle la collègue ?", "Rachid"], ["À quoi peut-on la reconnaître ?", "un pull vert"]]},
-    {"type": "Chronique", "titre": "Le prix du déplacement", "texte": "Bonsoir, c’est Mario. Écoutez ce témoignage. Luca compare deux offres pour la même porte à Sion. Les deux entreprises viennent jeudi. La première demande 40 francs pour le déplacement et 60 francs pour le travail. La seconde demande 85 francs en tout, déplacement compris. Luca veut choisir l’offre la moins chère. Il note les montants sur une feuille.", "questions": [["Qui présente cette histoire ?", "Mario"], ["Pour quel objet Luca demande-t-il un prix ?", "porte"], ["Où le réparateur doit-il venir pour Luca ?", "à Sion"], ["Quel jour Luca veut-il faire réparer sa porte ?", "jeudi"], ["Combien le premier réparateur prend-il pour venir ?", "40 francs"], ["Combien coûte son travail sans le trajet ?", "60 francs"], ["Quelle offre Luca doit-il choisir pour payer moins ?", "La seconde"]]},
-    {"type": "Dialogue", "titre": "Prendre rendez-vous avec le vitrier", "texte": "— Tu as un moment mardi ?\n— Pour faire quoi ?\n— Je dois prendre rendez-vous avec le vitrier. Tu peux venir à seize heures et demie ?\n— C’est bon pour moi. Je prends quelque chose ?\n— Oui, il nous faut le numéro de son atelier. Regarde sur la table du salon.\n— Je vais voir. Je viens avec Elisa, ça va ?\n— Bien sûr ! Je vous retrouve près de la fontaine. Vous venez comment ?\n— On arrive en bus.", "questions": [["Quel jour demande-t-on de l’aide ?", "mardi"], ["Quelle est la tâche prévue ?", "prendre rendez-vous avec le vitrier"], ["À quelle heure faut-il venir ?", "seize heures et demie"], ["Que faut-il apporter ?", "le numéro de son atelier"], ["Où faut-il chercher ?", "sur la table du salon"], ["Qui vient aussi ?", "Elisa"], ["Où est le rendez-vous ?", "près de la fontaine"], ["Comment arrivent les deux personnes ?", "en bus"]]},
-    {"type": "Chronique", "titre": "Une clé pour rentrer seul", "texte": "Bonjour, je suis Zoé. Aujourd’hui, je vous raconte une scène de la vie de tous les jours. « Bonjour, je suis Nadia, à Yverdon. Mon fils veut pouvoir rentrer seul. Vous pouvez faire une copie de la clé de mon appartement ? Je voudrais connaître le prix avant la copie. Je suis libre jeudi à 9 h. » « Venez jeudi matin à mon atelier. Je suis serrurier et je travaille ici le matin. Après midi, je vais chez les clients. »", "questions": [["Qui présente cette histoire ?", "Zoé"], ["Pour qui Nadia demande-t-elle une copie ?", "fils"], ["Que pourra faire son fils avec cette copie ?", "rentrer seul"], ["Que veut faire copier Nadia ?", "clé"], ["Que veut savoir Nadia avant de faire la copie ?", "le prix"], ["À quelle heure Nadia est-elle disponible jeudi ?", "9 h"], ["Chez quel professionnel Nadia va-t-elle jeudi matin ?", "serrurier"]]},
-    {"type": "Chronique", "titre": "Une bonne adresse pour le voisin", "texte": "Bonjour, c’est Yanis. Écoutez cette histoire. « Nora, tu connais quelqu’un à Bex pour changer mon robinet ? » « Oui, cher voisin. Léonie Roy, la plombière, a réparé ma douche lundi. Elle est arrivée à l’heure et elle a expliqué le prix avant le travail. Je suis contente. Je vais lui demander si je peux te donner son numéro. Je te réponds après. »", "questions": [["Qui présente cette histoire ?", "Yanis"], ["Qui donne le nom de Léonie Roy ?", "Nora"], ["Que faut-il changer chez le voisin de Nora ?", "robinet"], ["Quel est le métier de Léonie Roy ?", "plombière"], ["Qu’a réparé Léonie chez Nora ?", "douche"], ["Quel jour Léonie a-t-elle travaillé chez Nora ?", "lundi"], ["À quel moment Nora a-t-elle connu le prix ?", "avant le travail"]]},
-    {"type": "Dialogue", "titre": "Accueillir le peintre en équipe", "texte": "— Léa, tu peux venir mercredi à midi ?\n— Oui. C’est moi qui vais accueillir le peintre ?\n— Exactement. Et moi, je vais montrer la porte au menuisier.\n— On a combien de temps pour tout faire ?\n— Une heure. Après, on retrouve Rita pour la pause.\n— Qui prépare la pause cette fois ?\n— C’est Marc. Cette fois, on aura des sandwichs !\n— Très bien, je prends les gobelets et les serviettes.", "questions": [["Qui doit venir aider ?", "Léa"], ["Quel jour ?", "mercredi"], ["À quelle heure ?", "midi"], ["Que doit faire Léa ?", "accueillir le peintre"], ["Que va faire l’autre personne ?", "montrer la porte au menuisier"], ["De combien de temps disposent-ils ?", "Une heure"], ["Qui va les retrouver pendant la pause ?", "Rita"], ["Qui organise la pause ?", "Marc"], ["Qu’y aura-t-il à la pause ?", "des sandwichs"], ["Que va prendre Léa ?", "Les gobelets et les serviettes"]]},
-    {"type": "Chronique", "titre": "Le passage doit rester libre", "texte": "Au micro de Radio Lac, Jonas. Voici notre histoire du jour. Vernier, rappel de visite. Nous venons lundi à 13 h pour le lave-linge de la buanderie. Notre technicien a besoin de place devant la machine et de la facture d’achat. Mot de Farah à son fils. Le panier est encore devant le lave-linge. La facture est dans le tiroir de mon bureau. Tu peux préparer la visite pendant ma pause ?", "questions": [["Quelle radio entend-on ?", "Radio Lac"], ["Qui présente cette histoire ?", "Jonas"], ["Quel jour la visite à la buanderie est-elle prévue ?", "lundi"], ["À quelle heure doit-on être prêt à Vernier ?", "13 h"], ["Que vient voir le technicien de Vernier ?", "le lave-linge"], ["Où faut-il laisser un espace libre ?", "devant la machine"], ["Quel papier le technicien demande-t-il pour le lave-linge ?", "la facture d’achat"], ["Que doit déplacer le fils de Farah ?", "Le panier"], ["Dans quel meuble peut-il prendre le papier demandé ?", "bureau"]]}
+    {
+      "type": "Message",
+      "titre": "Trouver un électricien à Montreux",
+      "texte": "Salut Aïcha, c’est Lise. Je suis à l’atelier avec papa. La prise près de la fenêtre ne marche plus. On ne peut pas brancher la machine à coudre. Tu as encore la carte de l’électricienne de Montreux ? Envoie-moi son numéro par SMS, s’il te plaît. On ferme à dix-sept heures aujourd’hui. Demain, je peux lui ouvrir dès huit heures.",
+      "questions": [
+        [
+          "À qui s’adresse le message ?",
+          "Aïcha",
+          "Leïla",
+          "Nadia"
+        ],
+        [
+          "Qui laisse le message ?",
+          "Lise",
+          "Alice",
+          "Rose"
+        ],
+        [
+          "Où est Lise ?",
+          "À l’atelier",
+          "Au magasin",
+          "Au bureau"
+        ],
+        [
+          "Qui est avec Lise ?",
+          "Papa",
+          "Maman",
+          "Lucas"
+        ],
+        [
+          "Qu’est-ce qui ne marche plus ?",
+          "La prise",
+          "La poignée",
+          "La serrure"
+        ],
+        [
+          "Où est le problème ?",
+          "Près de la fenêtre",
+          "Sous la table",
+          "Derrière la porte"
+        ],
+        [
+          "Quelle machine ne peut-on pas brancher ?",
+          "La machine à coudre",
+          "La machine à café",
+          "La machine à laver"
+        ],
+        [
+          "Que demande Lise à propos de l’électricienne ?",
+          "Son numéro",
+          "Son adresse",
+          "Son nom"
+        ],
+        [
+          "Comment faut-il envoyer ce renseignement ?",
+          "Par SMS",
+          "Par courriel",
+          "Par courrier"
+        ],
+        [
+          "À quelle heure l’atelier ferme-t-il aujourd’hui ?",
+          "À dix-sept heures",
+          "À dix-neuf heures",
+          "À seize heures"
+        ],
+        [
+          "Dès quelle heure Lise peut-elle ouvrir demain ?",
+          "Huit heures",
+          "Neuf heures",
+          "Onze heures"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Deux matins au vestiaire",
+      "texte": "Un instant, s’il vous plaît ! Voici les travaux prévus au club de sport de Gland. Lundi matin, l’électricienne vient remplacer une lampe au sous-sol. Prenez l’escalier de droite. Mardi matin, la plombière vient réparer la douche du vestiaire. La douche sera fermée jusqu’à midi. Vous pouvez faire du sport les deux jours. La salle de sport reste ouverte.",
+      "questions": [
+        [
+          "Quel club est concerné ?",
+          "Club de sport",
+          "Club de lecture",
+          "Club de musique"
+        ],
+        [
+          "Dans quelle ville est le club ?",
+          "Gland",
+          "Nyon",
+          "Rolle"
+        ],
+        [
+          "Quand a lieu la première visite ?",
+          "Lundi matin",
+          "Mercredi matin",
+          "Vendredi matin"
+        ],
+        [
+          "Qui vient en premier ?",
+          "L’électricienne",
+          "Le serrurier",
+          "Le menuisier"
+        ],
+        [
+          "Que faut-il remplacer ?",
+          "Une lampe",
+          "Un miroir",
+          "Une fenêtre"
+        ],
+        [
+          "À quel niveau sont les premiers travaux ?",
+          "Au sous-sol",
+          "Au rez-de-chaussée",
+          "Au deuxième étage"
+        ],
+        [
+          "Quel escalier faut-il prendre ?",
+          "L’escalier de droite",
+          "L’escalier de gauche",
+          "L’escalier du fond"
+        ],
+        [
+          "Quand a lieu la deuxième visite ?",
+          "Mardi matin",
+          "Jeudi matin",
+          "Samedi matin"
+        ],
+        [
+          "Qui vient pour la deuxième visite ?",
+          "La plombière",
+          "Le peintre",
+          "Le technicien"
+        ],
+        [
+          "Que faut-il réparer dans le vestiaire ?",
+          "La douche",
+          "Le lavabo",
+          "Le chauffage"
+        ],
+        [
+          "Jusqu’à quelle heure la douche est-elle fermée ?",
+          "Midi",
+          "Onze heures",
+          "Treize heures"
+        ],
+        [
+          "Quelle salle reste ouverte ?",
+          "La salle de sport",
+          "La salle de repos",
+          "La salle de réunion"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Deux métiers sur les cartes d’Andrii",
+      "texte": "— Andrii, tu peux me montrer tes cartes de français ?\n— Oui. D’un côté, je dessine un objet. De l’autre, j’écris le métier.\n— Je vois une serrure sur la carte bleue. Qui vient quand la clé ne tourne plus ?\n— Le serrurier. Et sur la carte verte, tu vois quoi ?\n— Un tuyau. Tu as écrit quel métier au dos ?\n— La plombière. Elle vient quand il y a une fuite.\n— Tu fais comment pour apprendre les mots ?\n— Je regarde le dessin, je dis le métier et je retourne la carte pour vérifier.\n— Bonne idée ! Je vais essayer à la maison.",
+      "questions": [
+        [
+          "Quelle langue Andrii apprend-il ?",
+          "Français",
+          "Allemand",
+          "Italien"
+        ],
+        [
+          "Que dessine Andrii sur un côté de la carte ?",
+          "Un objet",
+          "Une personne",
+          "Un animal"
+        ],
+        [
+          "Qu’écrit-il de l’autre côté ?",
+          "Le métier",
+          "Le prix",
+          "Le numéro"
+        ],
+        [
+          "De quelle couleur est la première carte ?",
+          "Bleue",
+          "Jaune",
+          "Rouge"
+        ],
+        [
+          "Quel objet voit-on sur cette carte ?",
+          "Une serrure",
+          "Une prise",
+          "Une poignée"
+        ],
+        [
+          "Quel objet ne tourne plus dans le premier exemple ?",
+          "La clé",
+          "Le robinet",
+          "Le ventilateur"
+        ],
+        [
+          "Qui vient dans le premier exemple ?",
+          "Le serrurier",
+          "Le menuisier",
+          "Le peintre"
+        ],
+        [
+          "Quel objet est sur la carte verte ?",
+          "Un tuyau",
+          "Un marteau",
+          "Un tournevis"
+        ],
+        [
+          "Quel métier est écrit au dos de la carte verte ?",
+          "La plombière",
+          "L’électricienne",
+          "Le technicien"
+        ],
+        [
+          "Pour quel problème appelle-t-on la plombière ?",
+          "Une fuite",
+          "Une panne de courant",
+          "Une vitre cassée"
+        ],
+        [
+          "Que dit Andrii pour expliquer comment il vérifie sa réponse ?",
+          "Je retourne la carte",
+          "Je regarde mon livre",
+          "Je demande à un ami"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le réparateur de vélos à Montreux",
+      "texte": "Votre vélo a un pneu à plat ? Passez chez Rachid, à Montreux, juste en face de la gare. Cette semaine, nous réparons votre pneu pour quinze francs. Pas besoin de rendez-vous ! Déposez votre vélo avant midi et revenez le chercher à seize heures. Vous rentrez en bus ? Nous gardons votre vélo gratuitement jusqu’au lendemain. L’atelier est fermé le dimanche.",
+      "questions": [
+        [
+          "Quel problème est cité au début ?",
+          "Un pneu à plat",
+          "Une roue cassée",
+          "Une selle trop haute"
+        ],
+        [
+          "Comment s’appelle le réparateur ?",
+          "Rachid",
+          "Malik",
+          "Farid"
+        ],
+        [
+          "En face de quel bâtiment est l’atelier ?",
+          "La gare",
+          "La poste",
+          "La banque"
+        ],
+        [
+          "Quel est le prix annoncé cette semaine ?",
+          "Quinze francs",
+          "Trente francs",
+          "Dix francs"
+        ],
+        [
+          "Que dit la publicité pour le rendez-vous ?",
+          "Pas besoin de rendez-vous",
+          "Il faut téléphoner",
+          "Réservez sur Internet"
+        ],
+        [
+          "Quand faut-il déposer le vélo ?",
+          "Avant midi",
+          "Après le repas",
+          "Avant huit heures"
+        ],
+        [
+          "À quelle heure peut-on reprendre le vélo ?",
+          "À seize heures",
+          "À dix-huit heures",
+          "À quatorze heures"
+        ],
+        [
+          "Quel moyen de transport est cité pour rentrer ?",
+          "En bus",
+          "En tram",
+          "En train"
+        ],
+        [
+          "Jusqu’à quand peut-on laisser le vélo gratuitement ?",
+          "Jusqu’au lendemain",
+          "Jusqu’à vendredi",
+          "Jusqu’au soir"
+        ],
+        [
+          "Quel jour l’atelier est-il fermé ?",
+          "Le dimanche",
+          "Le lundi",
+          "Le jeudi"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le prix du déplacement",
+      "texte": "— Luca, tu as trouvé quelqu’un pour réparer la porte ?\n— Oui, il faut un menuisier. J’en ai appelé deux à Sion.\n— Ils demandent le même prix ?\n— Non. Le premier demande quarante francs pour venir et soixante francs pour le travail.\n— Ça fait cent francs en tout. Et le deuxième ?\n— Il demande huitante-cinq francs, déplacement compris.\n— Alors, lequel tu choisis ?\n— Le deuxième. Il est moins cher et il peut venir jeudi matin.\n— Très bien. Tu veux que je lui ouvre ?\n— Oui, merci ! J’ai un rendez-vous chez le dentiste.",
+      "questions": [
+        [
+          "Que faut-il réparer chez Luca ?",
+          "La porte",
+          "La poignée",
+          "La serrure"
+        ],
+        [
+          "Combien de professionnels Luca a-t-il appelés ?",
+          "Deux",
+          "Trois",
+          "Quatre"
+        ],
+        [
+          "Quel professionnel faut-il appeler ?",
+          "Un menuisier",
+          "Un peintre",
+          "Un serrurier"
+        ],
+        [
+          "Dans quelle ville travaillent-ils ?",
+          "À Sion",
+          "À Sierre",
+          "À Genève"
+        ],
+        [
+          "Combien demande le premier pour venir ?",
+          "Quarante francs",
+          "Vingt francs",
+          "Cinquante francs"
+        ],
+        [
+          "Combien demande le premier pour le travail seul ?",
+          "Soixante francs",
+          "Trente francs",
+          "Dix francs"
+        ],
+        [
+          "Quel est le prix total de la première offre ?",
+          "Cent francs",
+          "Cent dix francs",
+          "Cent vingt francs"
+        ],
+        [
+          "Quel est le prix total de la deuxième offre ?",
+          "Huitante-cinq francs",
+          "Septante-cinq francs",
+          "Nonante-cinq francs"
+        ],
+        [
+          "Quel professionnel Luca choisit-il ?",
+          "Le deuxième",
+          "Un autre menuisier",
+          "Un ami"
+        ],
+        [
+          "Quand le professionnel choisi peut-il venir ?",
+          "Jeudi matin",
+          "Mardi soir",
+          "Lundi après-midi"
+        ],
+        [
+          "Où Luca a-t-il rendez-vous ?",
+          "Chez le dentiste",
+          "Chez le médecin",
+          "Chez le coiffeur"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Prendre rendez-vous avec le vitrier",
+      "texte": "— Atelier du Lac, bonjour, ici Éric.\n— Bonjour, j’ai une vitre cassée dans le salon. Vous pouvez venir aujourd’hui ?\n— Je suis en déplacement. Je peux passer demain à neuf heures.\n— Demain matin, je travaille. Vous avez une place l’après-midi ?\n— Oui, à seize heures et demie. Pour la vitre, c’est une fenêtre ou une porte ?\n— Une fenêtre. Vous voulez une photo ?\n— Oui, envoyez-la sur mon portable. Et votre adresse ?\n— Rue des Alpes, numéro onze, à Bulle. Je m’appelle Elisa Rey.\n— Très bien, Madame Rey. À demain après-midi.",
+      "questions": [
+        [
+          "Comment s’appelle la personne de l’atelier ?",
+          "Éric",
+          "Marc",
+          "Luc"
+        ],
+        [
+          "Qu’est-ce qui est cassé ?",
+          "Une vitre",
+          "Une poignée",
+          "Une serrure"
+        ],
+        [
+          "Dans quelle pièce est le problème ?",
+          "Dans le salon",
+          "Dans la cuisine",
+          "Dans la salle de bains"
+        ],
+        [
+          "Quelle heure Éric propose-t-il en premier ?",
+          "Neuf heures",
+          "Huit heures",
+          "Onze heures"
+        ],
+        [
+          "Pourquoi la cliente refuse-t-elle le matin ?",
+          "Je travaille",
+          "Je suis en vacances",
+          "Je vais à un cours"
+        ],
+        [
+          "À quelle heure est le rendez-vous final ?",
+          "À seize heures et demie",
+          "À quinze heures",
+          "À dix-sept heures et quart"
+        ],
+        [
+          "Où se trouve la vitre cassée ?",
+          "Une fenêtre",
+          "Un miroir",
+          "Une table"
+        ],
+        [
+          "Que doit envoyer la cliente ?",
+          "Une photo",
+          "Une facture",
+          "Un plan"
+        ],
+        [
+          "Quel est le nom de la rue ?",
+          "Rue des Alpes",
+          "Rue du Parc",
+          "Rue des Champs"
+        ],
+        [
+          "Quel est le numéro de la maison ?",
+          "Onze",
+          "Douze",
+          "Quatorze"
+        ],
+        [
+          "Dans quelle ville est le rendez-vous ?",
+          "À Bulle",
+          "À Nyon",
+          "À Vevey"
+        ],
+        [
+          "Quel est le nom complet de la cliente ?",
+          "Elisa Rey",
+          "Élise Roy",
+          "Lisa Blanc"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Une clé pour rentrer seul",
+      "texte": "— Bonjour, je voudrais une deuxième clé pour mon fils.\n— Bien sûr, madame. C’est pour la porte de l’immeuble ?\n— Non, pour la porte de notre appartement. Mon fils rentre seul après l’école.\n— Vous avez la clé avec vous ?\n— Non, mon mari a la clé. Je peux revenir jeudi ?\n— Oui, je suis à l’atelier de huit heures à midi. Après, je vais chez les clients.\n— Alors je passe à neuf heures. Ça prend combien de temps ?\n— Dix minutes. Vous pouvez attendre ici.\n— Parfait. Et combien ça coûte ?\n— Douze francs pour une copie.",
+      "questions": [
+        [
+          "Pour qui la cliente demande-t-elle une deuxième clé ?",
+          "Fils",
+          "Fille",
+          "Mère"
+        ],
+        [
+          "Quelle porte la clé doit-elle ouvrir ?",
+          "La porte de notre appartement",
+          "La porte du garage",
+          "La porte de la cave"
+        ],
+        [
+          "Quand l’enfant rentre-t-il seul ?",
+          "Après l’école",
+          "Avant le repas",
+          "Après le sport"
+        ],
+        [
+          "Complétez « Mon… a la clé ».",
+          "Mari",
+          "Père",
+          "Frère"
+        ],
+        [
+          "Quel jour la cliente peut-elle revenir ?",
+          "Jeudi",
+          "Mardi",
+          "Samedi"
+        ],
+        [
+          "À quelle heure le serrurier commence-t-il à l’atelier ?",
+          "Huit heures",
+          "Sept heures",
+          "Dix heures"
+        ],
+        [
+          "Jusqu’à quelle heure reste-t-il à l’atelier ?",
+          "Midi",
+          "Onze heures",
+          "Quatorze heures"
+        ],
+        [
+          "Où va-t-il après son travail à l’atelier ?",
+          "Chez les clients",
+          "Au magasin",
+          "À la poste"
+        ],
+        [
+          "À quelle heure la cliente veut-elle revenir ?",
+          "À neuf heures",
+          "À dix heures et demie",
+          "À onze heures et quart"
+        ],
+        [
+          "Combien de temps faut-il pour faire une copie ?",
+          "Dix minutes",
+          "Vingt minutes",
+          "Trente minutes"
+        ],
+        [
+          "Quel est le prix de la copie ?",
+          "Douze francs",
+          "Quinze francs",
+          "Neuf francs"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "Une bonne adresse pour le voisin",
+      "texte": "Moi, c’est Nora. J’habite à Bex, au deuxième étage. Lundi, Léonie Roy, la plombière, est venue chez moi. Elle a réparé la douche en une heure. Avant de commencer, elle m’a expliqué le prix. J’ai payé par carte. Ce matin, mon voisin m’a demandé son numéro pour changer un robinet. J’ai appelé Léonie. Elle est d’accord. Je vais donner son numéro à mon voisin ce soir.",
+      "questions": [
+        [
+          "Qui raconte cette histoire ?",
+          "Nora",
+          "Laura",
+          "Dina"
+        ],
+        [
+          "Dans quelle ville habite cette personne ?",
+          "À Bex",
+          "À Aigle",
+          "À Lausanne"
+        ],
+        [
+          "À quel étage habite Nora ?",
+          "Au deuxième étage",
+          "Au premier étage",
+          "Au troisième étage"
+        ],
+        [
+          "Quel jour a eu lieu la réparation ?",
+          "Lundi",
+          "Mardi",
+          "Jeudi"
+        ],
+        [
+          "Quel est le nom de la professionnelle ?",
+          "Léonie Roy",
+          "Mélanie Roux",
+          "Lucie Blanc"
+        ],
+        [
+          "Quel est son métier ?",
+          "La plombière",
+          "L’électricienne",
+          "Le menuisier"
+        ],
+        [
+          "Qu’a-t-elle réparé chez Nora ?",
+          "La douche",
+          "La baignoire",
+          "La chaudière"
+        ],
+        [
+          "Combien de temps a duré le travail ?",
+          "Une heure",
+          "Deux heures",
+          "Trente minutes"
+        ],
+        [
+          "Qu’a expliqué Léonie avant de commencer ?",
+          "Le prix",
+          "Les horaires",
+          "Le plan"
+        ],
+        [
+          "Comment Nora a-t-elle payé ?",
+          "Par carte",
+          "En espèces",
+          "Par virement"
+        ],
+        [
+          "Quel objet le voisin veut-il changer ?",
+          "Un robinet",
+          "Un tuyau",
+          "Un radiateur"
+        ],
+        [
+          "Quand Nora va-t-elle donner le numéro ?",
+          "Ce soir",
+          "Demain matin",
+          "Vendredi"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Accueillir le peintre en équipe",
+      "texte": "— Léa, tu peux venir mercredi à midi ? On attend deux personnes pour les travaux.\n— D’accord. Qui vient en premier ?\n— Le menuisier, pour la porte du bureau. Je reste avec lui.\n— Et moi, j’attends le peintre ?\n— Oui. Il arrive à treize heures avec son échelle.\n— Je lui montre quelle pièce ?\n— La chambre du fond. On veut un mur bleu, celui près de la fenêtre.\n— Et pour les autres murs ?\n— Ils restent blancs. Tu peux déplacer la table avant son arrivée ?\n— Oui. Je la mets dans le couloir.",
+      "questions": [
+        [
+          "Qui vient aider pour les travaux ?",
+          "Léa",
+          "Lina",
+          "Lou"
+        ],
+        [
+          "Quel jour les travaux sont-ils prévus ?",
+          "Mercredi",
+          "Samedi",
+          "Lundi"
+        ],
+        [
+          "À quelle heure Léa doit-elle arriver ?",
+          "À midi",
+          "À neuf heures",
+          "À dix heures"
+        ],
+        [
+          "Quel professionnel vient en premier ?",
+          "Le menuisier",
+          "Le serrurier",
+          "Le technicien"
+        ],
+        [
+          "Sur quoi va-t-il travailler ?",
+          "La porte du bureau",
+          "La fenêtre du salon",
+          "Le sol de la cuisine"
+        ],
+        [
+          "À quelle heure arrive le peintre ?",
+          "À treize heures",
+          "À quinze heures",
+          "À seize heures"
+        ],
+        [
+          "Quel matériel le peintre apporte-t-il ?",
+          "Échelle",
+          "Perceuse",
+          "Scie"
+        ],
+        [
+          "Dans quelle pièce va-t-il travailler ?",
+          "La chambre du fond",
+          "La salle de bains",
+          "La cuisine"
+        ],
+        [
+          "Quelle couleur est prévue pour un seul mur ?",
+          "Bleu",
+          "Vert",
+          "Jaune"
+        ],
+        [
+          "Quel mur va changer de couleur ?",
+          "Celui près de la fenêtre",
+          "Celui derrière le lit",
+          "Celui près du placard"
+        ],
+        [
+          "Quel meuble Léa doit-elle déplacer ?",
+          "La table",
+          "La chaise",
+          "Le fauteuil"
+        ],
+        [
+          "Où va-t-elle mettre le meuble ?",
+          "Dans le couloir",
+          "Dans le salon",
+          "Dans le garage"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le passage doit rester libre",
+      "texte": "Pour la visite de lundi à treize heures, préparez la buanderie. Le technicien doit pouvoir ouvrir le lave-linge. Enlevez le panier devant la machine. Mettez-le sur la table. Laissez la facture sur une chaise. Si vous partez, donnez la clé à la concierge. Elle attendra le technicien devant l’entrée du bâtiment C. Après la réparation, elle vous appellera.",
+      "questions": [
+        [
+          "Quel jour a lieu la visite ?",
+          "Lundi",
+          "Jeudi",
+          "Samedi"
+        ],
+        [
+          "À quelle heure est la visite ?",
+          "À treize heures",
+          "À seize heures",
+          "À onze heures"
+        ],
+        [
+          "Quelle pièce faut-il préparer ?",
+          "La buanderie",
+          "La cuisine",
+          "La cave"
+        ],
+        [
+          "Qui vient pour la réparation ?",
+          "Le technicien",
+          "Le serrurier",
+          "Le peintre"
+        ],
+        [
+          "Quel appareil faut-il pouvoir ouvrir ?",
+          "Le lave-linge",
+          "Le réfrigérateur",
+          "Le lave-vaisselle"
+        ],
+        [
+          "Que faut-il enlever devant la machine ?",
+          "Le panier",
+          "Le carton",
+          "Le sac à dos"
+        ],
+        [
+          "Où faut-il poser cet objet ?",
+          "Sur la table",
+          "Sur le lit",
+          "Sur le tapis"
+        ],
+        [
+          "Quel document faut-il laisser sur une chaise ?",
+          "La facture",
+          "Le ticket de caisse",
+          "Le billet"
+        ],
+        [
+          "Quel objet faut-il donner en cas d’absence ?",
+          "La clé",
+          "Le téléphone",
+          "Le portefeuille"
+        ],
+        [
+          "À qui faut-il donner cet objet ?",
+          "À la concierge",
+          "À la voisine",
+          "Au gardien"
+        ],
+        [
+          "Devant quel bâtiment la personne attendra-t-elle ?",
+          "Bâtiment C",
+          "Bâtiment A",
+          "Bâtiment B"
+        ],
+        [
+          "Quand la concierge va-t-elle téléphoner ?",
+          "Après la réparation",
+          "Avant la visite",
+          "Pendant les travaux"
+        ]
+      ]
+    }
   ],
   "pannes": [
-    {"type": "Dialogue", "titre": "Signaler une fuite · le conseil de Léo", "texte": "— Léo, tu as un moment ?\n— Je t’écoute. Je suis dans le bus. Il reste vingt minutes avant mon arrêt.\n— Je suis à la buanderie pour signaler une fuite. Il y a de l’eau sous la machine.\n— Il y a quelqu’un avec toi ?\n— Avec ma tante. Tu as une idée ?\n— Ça m’est déjà arrivé. Essaie une chose. Tu peux prévenir la concierge.\n— Merci, je vais essayer. On se retrouve toujours à dix-huit heures ?\n— Oui, à côté de la pharmacie. À plus tard !", "questions": [["Qui donne un conseil ?", "Léo"], ["Où se trouve cette personne ?", "Dans le bus"], ["Combien de temps lui reste-t-il avant son arrêt ?", "vingt minutes"], ["Où est la personne qui demande de l’aide ?", "à la buanderie"], ["Quel est son but ?", "signaler une fuite"], ["Quelle difficulté explique-t-elle ?", "Il y a de l’eau sous la machine"], ["Qui l’accompagne ?", "ma tante"], ["Quelle solution entend-on ?", "prévenir la concierge"], ["À quelle heure vont-ils se retrouver ?", "dix-huit heures"], ["Où est leur rendez-vous ?", "à côté de la pharmacie"]]},
-    {"type": "Chronique", "titre": "Un bruit régulier la nuit", "texte": "À vous le micro, Victor ! « Bonjour, ici Liv à Delémont. Chaque nuit, dans la cuisine, une goutte tombe chaque seconde du robinet fermé. Il y a aussi de l’eau sous l’évier. Je suis libre mardi après 15 h ou jeudi matin. » « Bonjour Liv, pour la fuite, je peux passer mardi à 10 h ou jeudi à 9 h. Quel rendez-vous prenez-vous ? »", "questions": [["Qui présente cette histoire ?", "Victor"], ["Dans quelle pièce Liv entend-elle un bruit la nuit ?", "la cuisine"], ["Combien de temps passe entre deux gouttes ?", "seconde"], ["D’où tombe la goutte chez Liv ?", "du robinet"], ["Comment est le robinet quand Liv entend le bruit ?", "fermé"], ["Où Liv voit-elle aussi de l’eau ?", "sous l’évier"], ["Quel créneau la personne qui répare propose-t-elle le mardi ?", "10 h"], ["Quel rendez-vous convient aux deux personnes pour la fuite ?", "jeudi à 9 h"]]},
-    {"type": "Chronique", "titre": "Un tir dans la cour", "texte": "Bonsoir, c’est Victor. Écoutez ce témoignage. La Chaux-de-Fonds, déclaration pour le concierge. À 17 h, pendant le match de football dans la cour, le ballon a cassé la petite vitre du garage. La grande vitre est en bon état. Les enfants ont quitté la cour. Le concierge nous demande si quelqu’un est blessé. Nous avons vérifié, tout le monde va bien.", "questions": [["Qui présente cette histoire ?", "Victor"], ["À qui la déclaration sur le match est-elle destinée ?", "concierge"], ["À quelle heure a lieu l’accident dans la cour ?", "17 h"], ["Où les enfants jouent-ils au football ?", "dans la cour"], ["Qu’est-ce qui casse la vitre pendant le jeu ?", "ballon"], ["Quelle vitre du garage est cassée ?", "la petite"]]},
-    {"type": "Dialogue", "titre": "Le service de dépannage à Neuchâtel", "texte": "— Excusez-moi, je suis bien à la régie ?\n— Oui. C’est la première fois que vous venez à Neuchâtel ?\n— Oui, je cherche le service de dépannage. Il reste beaucoup de chemin ?\n— Non, encore deux minutes. Vous voyez une rangée de vélos ?\n— Oui. Et après, par où je passe ?\n— Allez tout droit. Tenez, ma collègue peut vous accompagner.\n— Quel est son prénom ?\n— Joël. Elle porte une écharpe jaune. Je vais l’appeler pour vous.", "questions": [["Où commence la conversation ?", "à la régie"], ["De quelle ville parle-t-on ?", "Neuchâtel"], ["Que cherche la personne ?", "le service de dépannage"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "une rangée de vélos"], ["Dans quelle direction faut-il aller ?", "tout droit"], ["Comment s’appelle la collègue ?", "Joël"], ["À quoi peut-on la reconnaître ?", "une écharpe jaune"]]},
-    {"type": "Chronique", "titre": "Le courant rue du Jura", "texte": "Bonjour, je suis Victor. Aujourd’hui, je vous raconte une scène de la vie de tous les jours. Fribourg, avis de coupure aux numéros 10 à 16 de la rue du Jura. Les lampes ne fonctionnent plus. Un technicien vient pour le courant à 16 h au numéro 12. Il doit entrer au sous-sol. La porte est fermée et la concierge a la clé. Milan note la visite et prévient les voisins. Il doit aussi contacter la personne qui peut ouvrir.", "questions": [["Qui présente cette histoire ?", "Victor"], ["Quel effet Milan voit-il dans son logement ?", "Les lampes ne fonctionnent plus"], ["Quel service manque chez Milan ?", "le courant"], ["À quelle heure le technicien est-il attendu rue du Jura ?", "16 h"], ["À quel numéro de la rue du Jura le technicien va-t-il ?", "12"], ["Qui Milan prévient-il de la visite dans la rue ?", "les voisins"]]},
-    {"type": "Message", "titre": "Un coup de main pour réparer une chaise de cuisine", "texte": "Coucou Alice, c’est Kim. J’ai promis de venir jeudi pour réparer une chaise de cuisine. Tu as encore de la colle à bois ? J’ai déjà cherché dans le coffre de la voiture, mais je n’ai rien trouvé. Je sonne chez toi à neuf heures et demie. Si tu dois sortir, laisse tout chez Luisa, au premier étage. Préviens-moi par SMS. Merci beaucoup !", "questions": [["Qui demande de l’aide ?", "Kim"], ["À qui s’adresse le message ?", "Alice"], ["Quel jour faut-il venir ?", "jeudi"], ["Que faut-il faire ?", "réparer une chaise de cuisine"], ["Que demande la personne ?", "de la colle à bois"], ["Où a-t-elle déjà cherché ?", "dans le coffre de la voiture"], ["À quelle heure passe-t-elle ?", "neuf heures et demie"], ["Chez qui peut-on laisser les affaires ?", "Luisa"], ["À quel étage ?", "Au premier étage"], ["Comment faut-il la prévenir ?", "par SMS"]]},
-    {"type": "Chronique", "titre": "Un filet d’eau le matin", "texte": "Bonjour, c’est Yanis. Écoutez cette histoire. « Bonjour, Salma à Chiasso. Depuis trois jours, entre 7 h et 8 h du matin, très peu d’eau sort de la douche. À midi, elle coule bien. Dans la cuisine, l’eau coule normalement tout le temps. » « Je peux venir demain à 7 h 30 ou à midi. Je préfère voir le problème moi-même. Quelle heure choisissez-vous ? »", "questions": [["Qui présente cette histoire ?", "Yanis"], ["Depuis combien de jours Salma observe-t-elle le problème ?", "trois"], ["À quelle heure le problème commence-t-il le matin ?", "7 h"], ["Quelle installation donne peu d’eau à Salma ?", "la douche"], ["Dans quelle pièce l’eau coule-t-elle bien toute la journée ?", "la cuisine"], ["Quelle visite permettra de voir le problème de la douche ?", "7 h 30"], ["Combien de temps dure la période avec peu d’eau chaque matin ?", "heure"]]},
-    {"type": "Chronique", "titre": "La lumière revient dans le quartier", "texte": "Au micro de Radio Lac, Paola. Voici notre histoire du jour. « Nadim, la coupure de ce matin est finie ! Il est 15 h. Nous avons vérifié les lampes dans les trois bâtiments du quartier à Neuchâtel. Tout fonctionne. » « Merci, chers voisins. Je préviens la régie maintenant. Il reste un rendez-vous à 16 h pour cette panne. Seule la régie peut annuler la visite. »", "questions": [["Quelle radio entend-on ?", "Radio Lac"], ["Qui présente cette histoire ?", "Paola"], ["Quand le quartier a-t-il subi la coupure ?", "ce matin"], ["À quelle heure le courant revient-il dans le quartier ?", "15 h"], ["Dans combien de bâtiments les voisins ont-ils fait le contrôle ?", "trois"], ["Qui vérifie les lampes après la coupure ?", "voisins"], ["Qui Nadim prévient-il avant la visite ?", "la régie"]]},
-    {"type": "Dialogue", "titre": "Fermer le robinet en équipe", "texte": "— Gilles, tu peux venir samedi à dix-neuf heures ?\n— Oui. C’est moi qui vais fermer le robinet ?\n— Exactement. Et moi, je vais éponger le sol de la cuisine.\n— Combien de temps on a ?\n— Une heure. Après, on retrouve Odile pour la pause.\n— Qui s’occupe de la pause ?\n— C’est Rose. Cette fois, on aura du café !\n— Dans ce cas, je prends les gobelets et les serviettes.", "questions": [["Qui doit venir aider ?", "Gilles"], ["Quel jour ?", "samedi"], ["À quelle heure ?", "dix-neuf heures"], ["Que doit faire Gilles ?", "fermer le robinet"], ["Que va faire l’autre personne ?", "éponger le sol de la cuisine"], ["De combien de temps disposent-ils ?", "Une heure"], ["Qui va les retrouver pendant la pause ?", "Odile"], ["Qui organise la pause ?", "Rose"], ["Qu’y aura-t-il à la pause ?", "du café"], ["Que va prendre Gilles ?", "Les gobelets et les serviettes"]]},
-    {"type": "Chronique", "titre": "Le bruit après chaque passage", "texte": "Bonjour, ici Yanis. Voici ce qui se passe dans la région. Vevey, demande de rendez-vous. « Ici Mei. Lundi et mardi, j’ai entendu l’eau couler longtemps après chaque passage aux toilettes. Le bruit dure vingt minutes, s’arrête et revient au passage suivant. Je travaille le matin. » Le service des réparations rappelle Mei. Il peut venir mercredi à 8 h ou le même jour à 14 h.", "questions": [["Qui présente cette histoire ?", "Yanis"], ["Quels jours Mei a-t-elle entendu le problème ?", "Lundi et mardi"], ["Quand le bruit revient-il chez Mei ?", "après chaque passage"], ["Où l’eau coule-t-elle longtemps chez Mei ?", "aux toilettes"], ["Combien de temps dure le bruit à chaque passage ?", "vingt minutes"], ["Quel service Mei contacte-t-elle à Vevey ?", "réparations"], ["Quelle heure Mei peut-elle retenir sans quitter son travail ?", "14 h"]]}
+    {
+      "type": "Dialogue",
+      "titre": "Signaler une fuite · le conseil de Léo",
+      "texte": "— Léo, c’est Inès. Tu peux m’aider ? Il y a de l’eau dans la buanderie.\n— Tu vois d’où elle vient ?\n— Oui, du tuyau derrière le lave-linge. Le sol est déjà tout mouillé.\n— Reste à l’entrée. Tu peux appeler la concierge ?\n— Je n’ai pas son numéro.\n— Je te l’envoie par SMS. Dis-lui aussi le numéro du bâtiment.\n— C’est le douze, c’est bien ça ?\n— Oui. Moi, je suis dans le bus. J’arrive dans dix minutes.",
+      "questions": [
+        [
+          "Qui appelle Léo ?",
+          "Inès",
+          "Iris",
+          "Lina"
+        ],
+        [
+          "Dans quelle pièce y a-t-il de l’eau ?",
+          "Dans la buanderie",
+          "Dans la chambre",
+          "Dans la cuisine"
+        ],
+        [
+          "D’où vient l’eau ?",
+          "Du tuyau",
+          "Du robinet",
+          "Du radiateur"
+        ],
+        [
+          "Derrière quel appareil est la fuite ?",
+          "Le lave-linge",
+          "Le réfrigérateur",
+          "Le lave-vaisselle"
+        ],
+        [
+          "Qu’est-ce qui est déjà mouillé ?",
+          "Le sol",
+          "Le mur",
+          "Le plafond"
+        ],
+        [
+          "Où Léo conseille-t-il de rester ?",
+          "À l’entrée",
+          "Sur le balcon",
+          "Dans le jardin"
+        ],
+        [
+          "Qui faut-il appeler ?",
+          "La concierge",
+          "Le propriétaire",
+          "La voisine"
+        ],
+        [
+          "Comment Léo envoie-t-il le numéro ?",
+          "Par SMS",
+          "Par courriel",
+          "Par courrier"
+        ],
+        [
+          "Quel est le numéro du bâtiment ?",
+          "Douze",
+          "Deux",
+          "Vingt"
+        ],
+        [
+          "Dans quel transport est Léo ?",
+          "Le bus",
+          "Le train",
+          "Le tram"
+        ],
+        [
+          "Dans combien de temps arrive-t-il ?",
+          "Dix minutes",
+          "Cinq minutes",
+          "Vingt minutes"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Un bruit régulier la nuit",
+      "texte": "— Plomberie du Centre, bonjour !\n— Bonjour, ici Liv, à Delémont. La nuit, j’entends des gouttes dans la cuisine.\n— Le robinet est bien fermé ?\n— Oui, mais il coule toujours. Il y a aussi de l’eau sous l’évier.\n— Je peux venir mardi à dix heures. Vous êtes là ?\n— Mardi, je travaille jusqu’à quinze heures. Vous avez une place jeudi ?\n— Oui, jeudi à neuf heures.\n— Je prends ce rendez-vous. Vous avez mon adresse ?\n— Oui, rue des Alpes, numéro six.\n— C’est bien ça. Merci, à jeudi !",
+      "questions": [
+        [
+          "Comment s’appelle la personne qui téléphone ?",
+          "Liv",
+          "Rose",
+          "Léa"
+        ],
+        [
+          "Dans quelle ville habite cette personne ?",
+          "À Delémont",
+          "À Genève",
+          "À Fribourg"
+        ],
+        [
+          "Quand Liv entend-elle le bruit ?",
+          "La nuit",
+          "À midi",
+          "Le matin"
+        ],
+        [
+          "Dans quelle pièce entend-elle les gouttes ?",
+          "Dans la cuisine",
+          "Dans la salle de bains",
+          "Dans le salon"
+        ],
+        [
+          "Quel objet laisse passer l’eau ?",
+          "Le robinet",
+          "Le tuyau",
+          "Le radiateur"
+        ],
+        [
+          "Où y a-t-il aussi de l’eau ?",
+          "Sous l’évier",
+          "Devant le four",
+          "Derrière le frigo"
+        ],
+        [
+          "Quel est le premier jour proposé ?",
+          "Mardi",
+          "Lundi",
+          "Samedi"
+        ],
+        [
+          "À quelle heure Liv finit-elle son travail mardi ?",
+          "Quinze heures",
+          "Treize heures",
+          "Seize heures"
+        ],
+        [
+          "Quel jour Liv confirme-t-elle pour la visite ?",
+          "Jeudi",
+          "Mercredi",
+          "Vendredi"
+        ],
+        [
+          "À quelle heure aura lieu la visite ?",
+          "À neuf heures",
+          "À huit heures",
+          "À onze heures"
+        ],
+        [
+          "Dans quelle rue habite Liv ?",
+          "Rue des Alpes",
+          "Rue du Parc",
+          "Rue du Marché"
+        ],
+        [
+          "À quel numéro faut-il aller ?",
+          "Six",
+          "Huit",
+          "Douze"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "Un tir dans la cour",
+      "texte": "Je m’appelle Hugo. Hier, vers dix-sept heures, je regardais les enfants jouer au football dans la cour. Le ballon a frappé la fenêtre du garage. La petite vitre du bas est cassée. Heureusement, personne n’est blessé. J’ai appelé le concierge. Il a fermé la cour et il a pris une photo pour l’assurance. Les enfants jouent maintenant au parc.",
+      "questions": [
+        [
+          "Qui raconte l’histoire ?",
+          "Hugo",
+          "Léo",
+          "Adam"
+        ],
+        [
+          "Quand le problème est-il arrivé ?",
+          "Hier",
+          "Dimanche",
+          "Ce matin"
+        ],
+        [
+          "Vers quelle heure ?",
+          "Dix-sept heures",
+          "Seize heures",
+          "Dix-neuf heures"
+        ],
+        [
+          "À quel sport jouaient les enfants ?",
+          "Au football",
+          "Au tennis",
+          "Au basket"
+        ],
+        [
+          "Quel objet a frappé la fenêtre ?",
+          "Le ballon",
+          "Le vélo",
+          "Le bâton"
+        ],
+        [
+          "De quelle fenêtre s’agit-il ?",
+          "La fenêtre du garage",
+          "La fenêtre du salon",
+          "La fenêtre de la cave"
+        ],
+        [
+          "Quelle partie est cassée ?",
+          "La petite vitre du bas",
+          "La grande vitre du haut",
+          "La poignée"
+        ],
+        [
+          "Que dit Hugo sur les personnes présentes ?",
+          "Personne n’est blessé",
+          "Un enfant est blessé",
+          "Un adulte est blessé"
+        ],
+        [
+          "Qui Hugo a-t-il appelé ?",
+          "Le concierge",
+          "Le directeur",
+          "Le voisin"
+        ],
+        [
+          "Qu’a pris cette personne pour l’assurance ?",
+          "Une photo",
+          "Une facture",
+          "Un billet"
+        ],
+        [
+          "Où jouent les enfants maintenant ?",
+          "Au parc",
+          "À l’école",
+          "Au stade"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le service de dépannage à Neuchâtel",
+      "texte": "La clé ne tourne plus ? Vous restez devant la porte ? À Neuchâtel, appelez Serrure Express ! Notre serrurier se déplace chez vous tous les jours, même le dimanche. De huit heures à dix-huit heures, le déplacement coûte trente francs. Le travail est en plus. Avant de commencer, nous vous annonçons le prix total. Pour une visite, donnez votre adresse et le nom sur la sonnette.",
+      "questions": [
+        [
+          "Quel objet ne tourne plus ?",
+          "La clé",
+          "La poignée",
+          "Le robinet"
+        ],
+        [
+          "Devant quoi attend la personne ?",
+          "La porte",
+          "La table",
+          "La poubelle"
+        ],
+        [
+          "Comment s’appelle l’entreprise ?",
+          "Serrure Express",
+          "Clé Minute",
+          "Porte Service"
+        ],
+        [
+          "Quel professionnel se déplace ?",
+          "Serrurier",
+          "Plombière",
+          "Technicien"
+        ],
+        [
+          "Quel jour est cité après « tous les jours » ?",
+          "Le dimanche",
+          "Le vendredi",
+          "Le mardi"
+        ],
+        [
+          "À quelle heure commence le tarif annoncé ?",
+          "Huit heures",
+          "Neuf heures",
+          "Dix heures"
+        ],
+        [
+          "À quelle heure se termine ce tarif ?",
+          "Dix-huit heures",
+          "Vingt heures",
+          "Seize heures"
+        ],
+        [
+          "Combien coûte le déplacement à ce tarif ?",
+          "Trente francs",
+          "Vingt francs",
+          "Cinquante francs"
+        ],
+        [
+          "Que faut-il payer en plus ?",
+          "Le travail",
+          "Le téléphone",
+          "Le rendez-vous"
+        ],
+        [
+          "Quand connaît-on le prix total ?",
+          "Avant de commencer",
+          "Après la réparation",
+          "Le lendemain"
+        ],
+        [
+          "Quelle information faut-il donner avec l’adresse ?",
+          "Le nom sur la sonnette",
+          "Le code du garage",
+          "La couleur de la clé"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le courant rue du Jura",
+      "texte": "Avis aux habitants de la rue du Jura, à Fribourg. Mercredi, nous allons couper le courant entre neuf heures et onze heures. Les travaux concernent les numéros dix à seize. Pendant la coupure, prenez les escaliers. L’ascenseur ne fonctionnera pas. Les techniciens vont travailler au sous-sol. Madame Costa, la concierge, viendra leur ouvrir la porte. Merci de votre compréhension.",
+      "questions": [
+        [
+          "Dans quelle ville ont lieu les travaux ?",
+          "À Fribourg",
+          "À Berne",
+          "À Bulle"
+        ],
+        [
+          "Quel jour le courant sera-t-il coupé ?",
+          "Mercredi",
+          "Jeudi",
+          "Vendredi"
+        ],
+        [
+          "À quelle heure commence la coupure ?",
+          "Neuf heures",
+          "Huit heures",
+          "Dix heures"
+        ],
+        [
+          "À quelle heure la coupure doit-elle se terminer ?",
+          "Onze heures",
+          "Midi",
+          "Treize heures"
+        ],
+        [
+          "Quels numéros de rue sont concernés ?",
+          "Dix à seize",
+          "Deux à huit",
+          "Vingt à trente"
+        ],
+        [
+          "Que faut-il prendre pendant la coupure ?",
+          "Les escaliers",
+          "Le passage du jardin",
+          "La sortie du garage"
+        ],
+        [
+          "Qu’est-ce qui ne fonctionnera pas ?",
+          "L’ascenseur",
+          "Le portail",
+          "La sonnette"
+        ],
+        [
+          "Où les techniciens vont-ils travailler ?",
+          "Au sous-sol",
+          "Au dernier étage",
+          "Dans la cour"
+        ],
+        [
+          "Comment s’appelle la personne qui va ouvrir ?",
+          "Madame Costa",
+          "Madame Rey",
+          "Madame Martin"
+        ],
+        [
+          "Quel est son métier ?",
+          "La concierge",
+          "La factrice",
+          "La directrice"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Un coup de main pour réparer une chaise de cuisine",
+      "texte": "Coucou Alice, c’est Kim ! Je viens jeudi pour la chaise de la cuisine. Sur ta photo, je vois bien le problème. Un pied bouge. J’apporte mon tournevis et des vis. Tu as encore la colle à bois ? Si tu dois partir, laisse-la chez Luisa, au premier étage. Je passe à neuf heures et demie. Envoie-moi un message pour me dire si tu es là.",
+      "questions": [
+        [
+          "Qui reçoit le message ?",
+          "Alice",
+          "Emma",
+          "Mila"
+        ],
+        [
+          "Qui va venir aider ?",
+          "Kim",
+          "Linh",
+          "Zoé"
+        ],
+        [
+          "Quel jour la visite est-elle prévue ?",
+          "Jeudi",
+          "Samedi",
+          "Lundi"
+        ],
+        [
+          "Sur quel support voit-on le problème ?",
+          "Photo",
+          "Plan",
+          "Dessin"
+        ],
+        [
+          "Quelle partie de la chaise bouge ?",
+          "Un pied",
+          "Le dossier",
+          "Le siège"
+        ],
+        [
+          "Quel outil doit apporter Kim ?",
+          "Tournevis",
+          "Marteau",
+          "Perceuse"
+        ],
+        [
+          "Qu’apporte aussi Kim ?",
+          "Des vis",
+          "Des clous",
+          "Des gants"
+        ],
+        [
+          "Quel produit Alice doit-elle trouver ?",
+          "La colle à bois",
+          "La peinture",
+          "Le savon"
+        ],
+        [
+          "Chez qui Alice peut-elle laisser le produit ?",
+          "Chez Luisa",
+          "Chez Anna",
+          "Chez Lina"
+        ],
+        [
+          "À quel étage habite cette personne ?",
+          "Au premier étage",
+          "Au deuxième étage",
+          "Au troisième étage"
+        ],
+        [
+          "À quelle heure passe Kim ?",
+          "À neuf heures et demie",
+          "À dix heures et quart",
+          "À huit heures"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Un filet d’eau le matin",
+      "texte": "— Allô, ici Salma. Depuis trois jours, j’ai un problème avec la douche.\n— Vous n’avez plus d’eau chaude ?\n— Si, l’eau est chaude, mais elle coule très peu entre sept heures et huit heures.\n— Et à midi ?\n— À midi, ça va. Dans la cuisine, tout marche bien, même le matin.\n— Je peux venir demain à sept heures et demie pour voir le problème ?\n— Oui, je vous attends. C’est au troisième étage.\n— Quel nom est écrit sur la sonnette ?\n— Mansour. La porte est à gauche en sortant de l’ascenseur.",
+      "questions": [
+        [
+          "Qui signale le problème ?",
+          "Salma",
+          "Malika",
+          "Nora"
+        ],
+        [
+          "Depuis combien de temps y a-t-il un problème ?",
+          "Trois jours",
+          "Une semaine",
+          "Deux mois"
+        ],
+        [
+          "Quel équipement fonctionne mal ?",
+          "La douche",
+          "Le four",
+          "La machine à laver"
+        ],
+        [
+          "Que dit Salma de la température de l’eau ?",
+          "L’eau est chaude",
+          "L’eau est froide",
+          "L’eau est tiède"
+        ],
+        [
+          "Que dit Salma sur la quantité d’eau ?",
+          "Elle coule très peu",
+          "Elle coule trop fort",
+          "Elle ne coule plus"
+        ],
+        [
+          "À quel moment la douche marche-t-elle bien ?",
+          "À midi",
+          "Le soir",
+          "La nuit"
+        ],
+        [
+          "Dans quelle pièce tout fonctionne bien ?",
+          "Dans la cuisine",
+          "Dans la cave",
+          "Dans le salon"
+        ],
+        [
+          "Quand la personne va-t-elle passer ?",
+          "Demain",
+          "Lundi",
+          "Samedi"
+        ],
+        [
+          "À quelle heure est le rendez-vous ?",
+          "À sept heures et demie",
+          "À six heures",
+          "À neuf heures et quart"
+        ],
+        [
+          "À quel étage habite Salma ?",
+          "Au troisième étage",
+          "Au premier étage",
+          "Au deuxième étage"
+        ],
+        [
+          "Quel nom faut-il chercher sur la sonnette ?",
+          "Mansour",
+          "Masson",
+          "Martin"
+        ],
+        [
+          "De quel côté est la porte en sortant de l’ascenseur ?",
+          "À gauche",
+          "À droite",
+          "En face"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "La lumière revient dans le quartier",
+      "texte": "— Nadim, tu peux allumer la lampe du couloir ?\n— Oui, attends… Ça marche ! Le courant est revenu.\n— Et dans les autres bâtiments ?\n— J’ai appelé les voisins. Les trois bâtiments ont de nouveau de la lumière.\n— Il est déjà quinze heures. Le technicien vient à seize heures. On fait quoi ?\n— Appelle la régie maintenant. Seule la régie peut annuler la visite.\n— Tu as le numéro ?\n— Oui, il est sur l’affiche, à côté de l’ascenseur.\n— Merci. Tu peux prévenir les voisins pendant que je téléphone ?\n— D’accord, je leur envoie un message.",
+      "questions": [
+        [
+          "Qui fait le premier essai ?",
+          "Nadim",
+          "Idris",
+          "Lucas"
+        ],
+        [
+          "Quelle lampe faut-il allumer ?",
+          "La lampe du couloir",
+          "La lampe du salon",
+          "La lampe de la cave"
+        ],
+        [
+          "Qui Nadim a-t-il appelé ?",
+          "Les voisins",
+          "Les pompiers",
+          "Les propriétaires"
+        ],
+        [
+          "Combien de bâtiments ont de nouveau de la lumière ?",
+          "Trois bâtiments",
+          "Deux bâtiments",
+          "Quatre bâtiments"
+        ],
+        [
+          "Quelle heure est-il pendant la conversation ?",
+          "Quinze heures",
+          "Quatorze heures",
+          "Dix-sept heures"
+        ],
+        [
+          "À quelle heure le technicien doit-il venir ?",
+          "À seize heures",
+          "À onze heures",
+          "À dix-huit heures"
+        ],
+        [
+          "Qui peut annuler la visite ?",
+          "La régie",
+          "Le gardien",
+          "La commune"
+        ],
+        [
+          "Sur quoi est écrit le numéro de téléphone ?",
+          "Sur l’affiche",
+          "Sur la facture",
+          "Sur une enveloppe"
+        ],
+        [
+          "Où faut-il chercher le numéro ?",
+          "À côté de l’ascenseur",
+          "Dans le garage",
+          "Près de la boîte aux lettres"
+        ],
+        [
+          "Que va envoyer Nadim aux voisins ?",
+          "Un message",
+          "Une lettre",
+          "Une photo"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Fermer le robinet en équipe",
+      "texte": "Gilles et Odile, il y a de l’eau près de l’évier. Gilles, ferme le robinet de la cuisine, s’il te plaît. Odile, prends les serviettes dans le placard. Pose-les par terre, devant l’évier. Moi, je vais téléphoner à la plombière. En attendant, gardez le chat dans le salon. Fermez bien la porte de la cuisine pour qu’il ne marche pas dans l’eau.",
+      "questions": [
+        [
+          "Où y a-t-il de l’eau ?",
+          "Près de l’évier",
+          "Sous le lit",
+          "Près du canapé"
+        ],
+        [
+          "Qui doit fermer le robinet ?",
+          "Gilles",
+          "Jules",
+          "Marc"
+        ],
+        [
+          "Dans quelle pièce est le robinet ?",
+          "La cuisine",
+          "La salle de bains",
+          "La buanderie"
+        ],
+        [
+          "Qui va chercher les serviettes ?",
+          "Odile",
+          "Louise",
+          "Julie"
+        ],
+        [
+          "Où sont rangées les serviettes ?",
+          "Dans le placard",
+          "Sur la chaise",
+          "Dans le tiroir"
+        ],
+        [
+          "Où faut-il poser les serviettes ?",
+          "Par terre",
+          "Sur la table",
+          "Sur le balcon"
+        ],
+        [
+          "Qui va recevoir un appel ?",
+          "La plombière",
+          "L’électricienne",
+          "Le technicien"
+        ],
+        [
+          "Quel animal faut-il garder à l’écart ?",
+          "Le chat",
+          "Le chien",
+          "L’oiseau"
+        ],
+        [
+          "Dans quelle pièce doit-il rester ?",
+          "Dans le salon",
+          "Dans le bureau",
+          "Dans la chambre"
+        ],
+        [
+          "Que faut-il fermer pour protéger l’animal ?",
+          "La porte",
+          "La fenêtre",
+          "Le tiroir"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le bruit après chaque passage",
+      "texte": "— Service des réparations, bonjour.\n— Bonjour, c’est Mei, à Vevey. Après chaque passage aux toilettes, j’entends l’eau couler longtemps.\n— Depuis quand ?\n— Depuis lundi. L’eau coule pendant dix minutes, puis elle s’arrête.\n— Il y a de l’eau par terre ?\n— Non, le sol est sec. Vous pouvez venir cette semaine ?\n— Oui, mercredi, à huit heures ou à quatorze heures.\n— Le matin, je travaille. Je prends le rendez-vous de quatorze heures.\n— C’est noté. Vous habitez toujours rue du Lac ?\n— Oui, au numéro sept. Merci, à mercredi !",
+      "questions": [
+        [
+          "Quel service répond au téléphone ?",
+          "Service des réparations",
+          "Service des ventes",
+          "Service des livraisons"
+        ],
+        [
+          "Qui signale le bruit ?",
+          "Mei",
+          "Lucie",
+          "Sofia"
+        ],
+        [
+          "Dans quelle ville se trouve le logement ?",
+          "À Vevey",
+          "À Lausanne",
+          "À Sierre"
+        ],
+        [
+          "Dans quelle pièce entend-on l’eau couler ?",
+          "Aux toilettes",
+          "Dans la cuisine",
+          "Dans la salle de bains"
+        ],
+        [
+          "Depuis quel jour l’eau coule-t-elle trop longtemps ?",
+          "Lundi",
+          "Vendredi",
+          "Samedi"
+        ],
+        [
+          "Combien de temps l’eau coule-t-elle à chaque fois ?",
+          "Dix minutes",
+          "Cinq minutes",
+          "Vingt minutes"
+        ],
+        [
+          "Comment est le sol ?",
+          "Sec",
+          "Mouillé",
+          "Sale"
+        ],
+        [
+          "Quel jour la visite est-elle prévue ?",
+          "Mercredi",
+          "Mardi",
+          "Jeudi"
+        ],
+        [
+          "Pourquoi Mei refuse-t-elle le matin ?",
+          "Je travaille",
+          "Je suis en cours",
+          "Je vais chez le médecin"
+        ],
+        [
+          "Quelle heure Mei choisit-elle ?",
+          "Quatorze heures",
+          "Treize heures",
+          "Seize heures"
+        ],
+        [
+          "Dans quelle rue habite Mei ?",
+          "Rue du Lac",
+          "Rue du Parc",
+          "Rue du Midi"
+        ],
+        [
+          "Quel est son numéro de rue ?",
+          "Sept",
+          "Neuf",
+          "Quatre"
+        ]
+      ]
+    }
   ]
 }

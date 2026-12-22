@@ -4,6 +4,7 @@ import { ordered } from '../dossier/worksheet'
 import corrections from '../co/questions.json'
 import { comprehension } from '../vocabulaire/groupe'
 import { supportCO } from '../co/banque'
+import { householdChoices } from '../co/maison'
 import { portraitChoices } from '../co/portrait'
 import { timeChoices } from '../co/temps'
 import { details } from './details'
@@ -28,7 +29,7 @@ export function dossierPool(lesson:Course|'B1',face:Face):Pool {
       return q
     }
     if (audio.script) {
-      const questions=audio.script.questions.map(makeQuestion)
+      const questions=audio.script.questions.map(row=>householdChoices(unit,makeQuestion(row)))
       return { key:audio.id, questions, defaults:ordered(questions.map((_,i)=>i),options.draw) }
     }
     const edits=adaptations[comprehension(audio.src).code] ?? {}
