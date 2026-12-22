@@ -2098,5 +2098,105 @@
   "Le dimanche à la laverie": {
     "file": "toilette-25",
     "alt": "Moussa tient une carte et son pantalon devant la machine de la laverie."
+  },
+  "Le samedi de Catherine et Chantal": {
+    "file": "troisRepas-01",
+    "alt": "Catherine et Chantal mangent en terrasse, un sac de sport près de la table."
+  },
+  "Le dîner de jeudi à Sierre": {
+    "file": "troisRepas-02",
+    "alt": "Deux collègues se retrouvent à l’entrée de la cantine."
+  },
+  "Le choix de Luc au frigo": {
+    "file": "troisRepas-03",
+    "alt": "Luc fait cuire une omelette pendant que sa femme coupe les tomates."
+  },
+  "Trois mots sur la porte": {
+    "file": "troisRepas-04",
+    "alt": "Claire consulte le panneau des repas à l’entrée de la salle à manger."
+  },
+  "La tartine du premier train": {
+    "file": "troisRepas-05",
+    "alt": "Aya prend une tartine à la confiture et du lait sur un banc du quai."
+  },
+  "Deux menus à la cantine": {
+    "file": "troisRepas-06",
+    "alt": "À la cantine, Inès choisit une soupe et du pain."
+  },
+  "Le souper des voisins": {
+    "file": "troisRepas-07",
+    "alt": "Jan apporte un saladier de riz aux voisins qui préparent la table."
+  },
+  "Un panier sans noix": {
+    "file": "troisRepas-08",
+    "alt": "Tom repère le panier au ruban rouge près des sacs de randonnée."
+  },
+  "La soupe du mercredi": {
+    "file": "troisRepas-09",
+    "alt": "Un bénévole sert un bol de soupe chaude à une visiteuse."
+  },
+  "Un repas après minuit": {
+    "file": "troisRepas-10",
+    "alt": "Près de son taxi, le chauffeur fait une pause avec une pomme et de l’eau."
+  },
+  "La place près de la fenêtre": {
+    "file": "troisRepas-11",
+    "alt": "Une serveuse apporte une chaise haute à la table près de la fenêtre."
+  },
+  "Le repas dans le sac vert": {
+    "file": "troisRepas-12",
+    "alt": "Sali retrouve ses deux sacs de repas dans la salle de pause."
+  },
+  "Les fraises de la ferme": {
+    "file": "troisRepas-13",
+    "alt": "Une famille déjeune à la ferme devant les champs de fraises."
+  },
+  "Une erreur sur le ticket": {
+    "file": "troisRepas-14",
+    "alt": "Jo montre son addition à la serveuse, à côté d’un bol et d’un verre d’eau."
+  },
+  "Le riz de la veille": {
+    "file": "troisRepas-15",
+    "alt": "Leïla prépare une salade de riz dans sa boîte à repas."
+  },
+  "La table du Ramadan": {
+    "file": "troisRepas-16",
+    "alt": "Une famille accueille sa voisine à sa table au coucher du soleil."
+  },
+  "Trois cafés au kiosque": {
+    "file": "troisRepas-17",
+    "alt": "Maria prend trois cafés au kiosque de la gare."
+  },
+  "Le souper dans le train": {
+    "file": "troisRepas-18",
+    "alt": "Jules déplie son sandwich près de la fenêtre du train."
+  },
+  "Le petit déjeuner dans la chambre": {
+    "file": "troisRepas-19",
+    "alt": "Diane accroche sa fiche de commande à la poignée de sa chambre."
+  },
+  "La tartine du retour": {
+    "file": "troisRepas-20",
+    "alt": "Hugo mange sa tartine près de son cartable et des assiettes."
+  },
+  "Le repas du premier août": {
+    "file": "troisRepas-21",
+    "alt": "Des voisins se servent du lait à la grande table de la ferme."
+  },
+  "La pause du chantier": {
+    "file": "troisRepas-22",
+    "alt": "Des maçons terminent leur repas dans la salle de pause du chantier."
+  },
+  "Un souper sur le balcon": {
+    "file": "troisRepas-23",
+    "alt": "Nina mange sa soupe avec du pain sur le balcon."
+  },
+  "Le cours de cuisine des familles": {
+    "file": "troisRepas-24",
+    "alt": "Un adulte découpe une courge et les enfants lavent les légumes."
+  },
+  "Le pain perdu du dimanche": {
+    "file": "troisRepas-25",
+    "alt": "Sofia fait dorer des tranches de pain perdu à la poêle."
   }
 }

@@ -27,7 +27,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.7 · Ça ne marche pas ! | Les appareils de la maison<br>Les réparateurs<br>Les pannes et les problèmes domestiques | — |
 | A1.8 · Respectons notre immeuble ! | L’immeuble<br>Les qualités des voisins<br>Les règles de voisinage<br>Les animaux domestiques<br>Les règles de la classe | — |
 | A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires<br>Se repérer dans l’école<br>Le matériel et les consignes<br>Les devoirs et les examens<br>L’inscription et la carte d’étudiant | — |
-| A1.10 · Je me couche tôt. | Les moments de la journée<br>Les habitudes du matin et du soir<br>La toilette et les vêtements<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
+| A1.10 · Je me couche tôt. | Les moments de la journée<br>Les habitudes du matin et du soir<br>La toilette et les vêtements<br>Les trois repas<br>Les activités du quotidien (texte seul) | — |
 | A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul)<br>Dans l’entreprise (texte seul) | — |
 | A1.12 · Ça me plaît ! | Essayer un vêtement (texte seul)<br>Choisir un cadeau (texte seul)<br>Choisir une couleur (texte seul)<br>Les accessoires (texte seul)<br>Les matières (texte seul)<br>Les vêtements et les accessoires (texte seul) | — |
 | A1.13 · Je suis végétarien ! | Commander un plat sans viande (texte seul)<br>Choisir une boisson (texte seul) | Les fruits et les légumes |
@@ -75,36 +75,6 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 ## Illustrations en attente
 
 Une image individuelle par situation, commune aux deux niveaux. Les descriptions sont réservées aux paramètres de la fiche. Pour les choix illustrés, associer chaque proposition à la question et à sa scène avant de mélanger les réponses. Les fiches en texte seul proposent le QCM texte et la réponse en phrase.
-
-### A1.10 · Les trois repas
-
-| Situation | Description de l’image à créer |
-| --- | --- |
-| 1. Le samedi de Catherine et Chantal | Sur une terrasse à Lausanne, Catherine et Chantal se retrouvent pour le repas de midi. Le sac de sport de Chantal est posé près de sa chaise. |
-| 2. Le dîner de jeudi à Sierre | À Sierre, deux collègues se saluent devant l’entrée de la cantine à midi. Derrière eux, un plateau porte du poisson et du riz. |
-| 3. Le choix de Luc au frigo | Dans une cuisine à Martigny, Luc fait cuire une omelette au fromage tandis que sa femme coupe des tomates sur une planche. |
-| 4. Trois mots sur la porte | À l’entrée de la salle à manger d’une auberge de Sion, Claire consulte un panneau des repas, son téléphone à la main devant une table de déjeuner. |
-| 5. La tartine du premier train | Sur le quai de Viège, Aya prend son petit déjeuner sur un banc avec une tartine à la confiture et un verre de lait près de son sac. |
-| 6. Deux menus à la cantine | À la cantine de Pully, Inès prend un bol de soupe et du pain. Un second plateau contient du poulet avec du riz. |
-| 7. Le souper des voisins | À Nyon, des voisins mettent la table sous le préau d’un immeuble. Jan apporte un grand saladier de riz coloré. |
-| 8. Un panier sans noix | Dans une pension d’Arolla, Tom repère un panier fermé par un ruban rouge parmi des paniers de randonnée près des sacs à dos. |
-| 9. La soupe du mercredi | À Fribourg, un bénévole sert une soupe chaude dans le bol d’une visiteuse devant une grande marmite sur la place. |
-| 10. Un repas après minuit | Un chauffeur de taxi garé près de la gare de Genève la nuit fait une pause, une pomme et une bouteille d’eau en main. |
-| 11. La place près de la fenêtre | Dans un restaurant à Montreux, une serveuse installe une chaise haute près de trois chaises ordinaires à une table devant la fenêtre. |
-| 12. Le repas dans le sac vert | Dans une salle de pause à Vernier, Sali regarde deux sacs de couleurs différentes, avec une boîte de riz et un récipient à soupe. |
-| 13. Les fraises de la ferme | À Saxon, une famille déjeune sur la terrasse d’une ferme devant des champs de fraises, du pain et un pot de confiture rouge sur la table. |
-| 14. Une erreur sur le ticket | À Bâle, Jo montre son addition à la serveuse. Un seul bol à soupe et un verre d’eau se trouvent devant lui au café. |
-| 15. Le riz de la veille | Dans une cuisine à Aigle, Leïla prépare une salade de riz avec du thon et des tomates dans une boîte pour le travail. |
-| 16. La table du Ramadan | À Monthey, une voisine est accueillie à une table familiale dressée avec des dattes, des verres d’eau et une soupière au coucher du soleil. |
-| 17. Trois cafés au kiosque | Au kiosque de la gare de Sion, Maria prend un plateau de trois gobelets. Le vendeur trace un rond sur un couvercle. |
-| 18. Le souper dans le train | Jules est assis près de la fenêtre du train pour Zurich, un sandwich déballé et une bouteille d’eau sur la tablette. |
-| 19. Le petit déjeuner dans la chambre | À Loèche, Diane passe une fiche de commande autour de la poignée de sa chambre d’hôtel, une petite valise à ses pieds. |
-| 20. La tartine du retour | À Bienne, Hugo mange une tartine devant son cartable en regardant une pile de cinq assiettes sur la table de la cuisine. |
-| 21. Le repas du premier août | Lors d’un déjeuner du premier août à Nendaz, des voisins se servent du lait à une longue table décorée de petits drapeaux suisses. |
-| 22. La pause du chantier | Dans une salle de pause à Sion, les maçons terminent leur repas à une table de six places. Des casques sont suspendus au mur. |
-| 23. Un souper sur le balcon | Sur un balcon de Delémont, Nina est assise avec un bol de soupe et un morceau de pain, une deuxième portion attend en cuisine. |
-| 24. Le cours de cuisine des familles | À Renens, un adulte découpe une courge sur une planche tandis que des enfants lavent des légumes à un évier séparé. |
-| 25. Le pain perdu du dimanche | Dans une cuisine à Saint-Maurice, Sofia fait dorer des tranches de pain à la poêle près d’un bol de lait battu avec un œuf. |
 
 ### A1.10 · Les activités du quotidien
 
