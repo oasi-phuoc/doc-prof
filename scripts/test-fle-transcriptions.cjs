@@ -95,3 +95,25 @@ test('CO · l’enseignant accède au texte, la fiche élève ne révèle ni le 
   assert.doesNotMatch(settings,/<audio|Télécharger le MP3/)
   assert.match(render(Dossier,{lesson,face:{...face,unit:'identite'},correction:false}),/audio-fle=co\.001/)
 })
+
+test('CO A1.5 · les deux dossiers proposent les six formats et un QCM corrigé pour chaque question',()=>{
+  const types=new Set()
+  for(const unit of ['a1-l03','buffet']){
+    const formats=new Set()
+    for(const [track,item] of supports[unit].entries()){
+      if(!item.script) continue
+      const {type,questions}=item.script
+      types.add(type)
+      formats.add(type)
+      const pool=dossierPool(null,{unit,part:'CO',options:{track}})
+      for(const [i,q] of pool.questions.entries()){
+        const [prompt,answer,...others]=questions[i]
+        assert.equal(q.choices.length,3,prompt)
+        assert.deepEqual(q.choices.filter(c=>c.correct).map(c=>c.text),[answer],prompt)
+        assert.deepEqual(q.choices.filter(c=>!c.correct).map(c=>c.text).sort(),others.sort(),prompt)
+      }
+    }
+    for(const type of ['Dialogue','Monologue','Annonce','Message','Publicité']) assert.ok(formats.has(type),unit+' · '+type)
+  }
+  assert.ok(types.has('Consigne'))
+})

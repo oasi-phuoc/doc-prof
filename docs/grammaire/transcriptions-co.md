@@ -6,12 +6,23 @@ Dans les paramètres de la compréhension orale, choisir une écoute et ouvrir *
 
 | Niveau | Sous-thèmes | Textes à enregistrer | Questions corrigées | Pistes enregistrées proposées |
 | --- | ---: | ---: | ---: | ---: |
-| A1 | 81 | 810 | 6 959 | 113 |
+| A1 | 81 | 810 | 7 014 | 113 |
 | A2 | 55 | 550 | 5 027 | 61 |
 
 Les colonnes comptent les propositions dans les fiches. Une même piste existante peut servir dans plusieurs sous-thèmes. Les dialogues, annonces, messages et chroniques à enregistrer complètent les anciennes pistes retenues. Certaines situations reprennent les lectures et les dialogues du parcours pour une reprise orale.
 
 Les fichiers de [la banque](../../src/fle/co) suivent le numéro de leçon du parcours, par exemple `a1-02.json`. Chaque sous-thème appartient à un seul fichier. Pour préparer une prise, relever le titre, le texte et la référence `fle-co-<sous-thème>-<numéro sur deux chiffres>`. Les titres sont uniques entre A1 et A2. Une fiche enregistrée conserve le choix des questions et leur ordre.
+
+## A1.5 · Les invitations et le buffet
+
+[Les 20 textes de la leçon](../../src/fle/co/a1-05.json) proposent dix dialogues à deux voix et dix écoutes à une voix. Chaque sous-thème comprend un message, un monologue, une publicité et cinq dialogues. Deux annonces complètent les invitations. Une annonce et une consigne collective complètent le buffet.
+
+| Sous-thème | Objectif d’écoute | Questions | Références |
+| --- | --- | ---: | --- |
+| Les invitations | Repérer qui invite, accepter, refuser ou convenir d’une autre date. | 105 | `fle-co-a1-l03-01` à `fle-co-a1-l03-10` |
+| Le buffet | Répartir les tâches, proposer une boisson et vérifier un ingrédient. | 111 | `fle-co-buffet-01` à `fle-co-buffet-10` |
+
+Les deux pistes déjà enregistrées de chaque sous-thème restent en tête de liste. Pour les textes à enregistrer, chaque question propose une réponse sur une ligne ou un QCM à trois choix. Chaque ligne de la banque contient la question, la réponse entendue et deux autres choix. Le générateur mélange les choix. Lorsque les trois dessins existent, le QCM en images est aussi proposé.
 
 ## Écriture et enregistrement
 
