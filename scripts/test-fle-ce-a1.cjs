@@ -94,6 +94,8 @@ test('CE A1 · le contexte et les contrastes visuels déterminent le support',()
   assert.deepEqual(files('Où Jason trouve-t-il la télécommande ?',['Sous le canapé.','Sur la table.','Dans le sac.']),
     ['telecommande-canape','telecommande-table','telecommande-sac'])
   assert.ok(!files('Où est le ticket ?',['Dans sa poche.','Sur la table.','Dans la caisse.']).includes('telecommande-table'))
+  assert.equal(files('Que faut-il couper pendant l’écoute en ligne ?',['Le micro','L’écran','Le casque audio'])[2], 'a2-mot-casque-audio')
+  assert.equal(files('Quel objet Jo prend-il pour le tableau ?',['La brosse du tableau','Le balai','La règle'])[0], 'effaceur-de-tableau')
   assert.deepEqual(files('Comment joue-t-elle ?',['Debout.','Couchée.','Assise.']),['debout','couchee','assise'])
   assert.deepEqual(files('À quelle heure ?',['À midi.','À neuf heures.','À minuit.']),
     ['heure-a-midi','heure-a-neuf-heures','heure-a-minuit'])
@@ -164,14 +166,14 @@ test('CE A1 · une illustration WebP individuelle par situation, commune aux deu
   const hashes=new Set()
   const originals=new Set()
   const {scenesA1}=require('../docs/grammaire/illustrations-fle.json')
-  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','etatCivil','parente','portrait','voisinage','animaux']) {
+  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','etatCivil','parente','portrait','voisinage','animaux','vieClasse']) {
     for(const [scenario,[title,easy,advancedText]] of a1Readings[unit].entries()) {
       const [src,alt]=readingScene(title)
       assert.match(src,/^\/lib\/images\/.+\.webp$/)
       assert.ok(alt.length>15,title)
       const file=require('node:fs').readFileSync(root+'/public'+src)
       assert.equal(file.toString('ascii',8,12),'WEBP',title)
-      if(['etatCivil','parente','portrait','voisinage','animaux'].includes(unit)) {
+      if(['etatCivil','parente','portrait','voisinage','animaux','vieClasse'].includes(unit)) {
         const id=require('node:path').basename(src,'.webp')
         assert.ok(file.includes(Buffer.from('ALPH')),title)
         assert.match(scenesA1[id],/^[a-f0-9]{64}$/,title)
@@ -194,7 +196,7 @@ test('CE A1 · une illustration WebP individuelle par situation, commune aux deu
 
 test('CE A1.6 à A1.8 · le premier QCM montre trois images, repères ou panneaux',()=>{
   const {a1Visuals}=get('fle/lectures/a1/choices')
-  for(const unit of ['adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','voisinage','animaux']) {
+  for(const unit of ['adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','voisinage','animaux','vieClasse']) {
     for(const [title,,,[prompt,,...values]] of illustratedReadings[unit]) {
       const {kind,images}=a1Visuals(prompt,values)
       assert.notEqual(kind,'bulle',title)

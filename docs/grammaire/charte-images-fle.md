@@ -86,7 +86,9 @@ Avant publication, comparez le dessin aux deux textes et à leurs corrigés. Vé
 
 À partir de la leçon A1.5, chaque nouvelle situation illustrée a aussi sa propre illustration WebP. Elle accompagne le texte facile, le texte avancé et les deux corrigés. Les correspondances et les descriptions accessibles figurent dans [readingScene.ts](../../src/fle/lectures/a1/readingScene.ts).
 
-En A1.6 et A1.7, les 150 premières questions de lecture utilisent chacune trois illustrations, des repères visuels ou des panneaux de localité. Les autres questions peuvent aussi utiliser des supports écrits pour travailler la langue.
+Pour chacune des 275 lectures des leçons A1.6 à A1.8, la première question propose trois illustrations, des repères visuels ou des panneaux de localité. Les autres questions peuvent aussi utiliser des supports écrits pour travailler la langue.
+
+Pour les règles de voisinage, les animaux domestiques et les règles de la classe en A1.8, les 75 scènes sont répertoriées dans [scenes.json](../../src/fle/lectures/a1/scenes.json). Comparez chaque scène au texte et au corrigé. Par exemple, le hamster dort dans sa maison et le casque de Mina lui permet d’écouter le cours en ligne.
 
 Les associations se trouvent dans [choices.ts](../../src/fle/lectures/a1/choices.ts). Gardez le même type de support pour les trois choix. L’ordre des réponses change lors de la composition de la fiche. Le champ `lecturesA1` du [registre des originaux](illustrations-fle.json) répertorie les dessins créés pour ces lectures. Chaque clé correspond au nom du WebP dans `public/lib/images/grammaire/fle/lectures/a1/`.
 

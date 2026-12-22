@@ -131,6 +131,14 @@ const buffet:Record<string,string> = {
 }
 
 const home:Record<string,string> = {
+  'le tableau blanc':'/lib/images/grammaire/fle/lexique/tableau-blanc',
+  'la brosse du tableau':'/lib/images/tcf/catalogue/objets/ecole/effaceur-de-tableau',
+  'le casque audio':'/lib/images/grammaire/fle/parcours/a2-mot-casque-audio',
+  'un casque audio':'/lib/images/grammaire/fle/parcours/a2-mot-casque-audio',
+  'une boîte':'objets/boîte',
+  'un sablier':'heure-horloge/sablier',
+  'un hôpital':'/lib/images/grammaire/fle/lexique/hopital',
+  'une gare':'/lib/images/grammaire/fle/lexique/gare',
   'un trajet en voiture':'transports/voiture',
   'avec des béquilles':'/lib/images/grammaire/fle/lexique/bequilles',
   'avec un vélo':'/lib/images/grammaire/fle/parcours/a2-mot-velo',
@@ -380,7 +388,7 @@ const scenes:Record<string,Record<string,string>> = {
 }
 
 const signs:Record<string,string> = {
-  'le jaune':'jaune', 'le vert':'vert', 'le bleu':'bleu',
+  'le jaune':'jaune', 'le vert':'vert', 'le bleu':'bleu', 'le rouge':'rouge',
   'deux':'2', 'un':'1', 'trois':'3', 'quatre':'4', 'cinq':'5',
   'rien':'0 chf', 'cinq francs':'5 chf', 'dix francs':'10 chf',
   'à midi':'12 h', 'à dix heures':'10 h', 'à quatorze heures':'14 h',

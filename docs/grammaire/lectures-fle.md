@@ -25,7 +25,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.5 · Les invitations | Les invitations<br>Le buffet | — |
 | A1.6 · J’habite dans un appartement. | L’adresse<br>Les types de logement<br>Les pièces et l’extérieur | — |
 | A1.7 · Ça ne marche pas ! | Les appareils de la maison<br>Les réparateurs<br>Les pannes et les problèmes domestiques | — |
-| A1.8 · Respectons notre immeuble ! | L’immeuble<br>Les qualités des voisins<br>Les règles de voisinage<br>Les animaux domestiques<br>Les règles de la classe (texte seul) | — |
+| A1.8 · Respectons notre immeuble ! | L’immeuble<br>Les qualités des voisins<br>Les règles de voisinage<br>Les animaux domestiques<br>Les règles de la classe | — |
 | A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires (texte seul)<br>Se repérer dans l’école (texte seul)<br>Le matériel et les consignes (texte seul)<br>Les devoirs et les examens (texte seul)<br>L’inscription et la carte d’étudiant (texte seul) | — |
 | A1.10 · Je me couche tôt. | Les moments de la journée (texte seul)<br>Les habitudes du matin et du soir (texte seul)<br>La toilette et les vêtements (texte seul)<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
 | A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul)<br>Dans l’entreprise (texte seul) | — |
@@ -165,36 +165,6 @@ Une image individuelle par situation, commune aux deux niveaux. Les descriptions
 | 23. Un bateau pour le musée | Au débarcadère de Lucerne, une passagère monte à bord. L’horloge de quai indique 9 h 50, la grande aiguille sur le 10 et la petite juste avant le 10. |
 | 24. Le terrain à partager | Sur un terrain de basket de quartier, un groupe joue tandis que des adultes attendent derrière la grille. Un panneau numérique de sport affiche 17 h 55. |
 | 25. La dernière levée | Une femme poste une enveloppe dans une boîte jaune suisse à Martigny. Sa montre marque 16 h 30, grande aiguille sur le 6 et petite à mi-chemin entre le 4 et le 5. |
-
-### A1.8 · Les règles de la classe
-
-| Situation | Description de l’image à créer |
-| --- | --- |
-| 1. Le générique de fin | Dans une classe de français à Sion, un adulte se prépare à parler près d’un écran où défile un générique flou. Une élève prend une note dans son cahier. |
-| 2. Une page pour deux | Deux apprenantes adultes rapprochent leurs tables à Lausanne et partagent un manuel ouvert. L’une suit la première ligne du doigt, l’autre commence à lire. |
-| 3. Une place près de la fenêtre | Près d’une fenêtre à Martigny, un élève indique une chaise vide à une nouvelle apprenante. Un téléphone dans sa main, des casiers et une rangée de livres situent la scène. |
-| 4. La boîte des prénoms | Au cours du soir à Bex, une formatrice sort une carte pliée d’une boîte. Un participant tient une photographie d’un village sous la neige. |
-| 5. Un appel pendant le cours | Une apprenante donne un petit mot à son enseignant devant une salle de cours de Sierre. Une chaise près de la porte donne accès à un couloir libre. |
-| 6. Les trois couleurs | Un adulte à son bureau à Yverdon choisit entre trois cartes unies, verte, jaune et rouge. La formatrice observe la classe pendant une dictée. |
-| 7. Le micro ouvert | Une participante suit un cours en ligne avec un casque et un ordinateur. Une petite icône de main apparaît à l’écran. Un chien se trouve de l’autre côté de la porte. |
-| 8. Un stylo de secours | Un participant à Fribourg signe une feuille sur une table près d’un pot de stylos de plusieurs couleurs. Son sac ouvert montre une trousse vide. |
-| 9. Avant la photo | Un groupe d’adultes se tient à côté d’une affiche illustrée de métiers. L’écran du téléphone cadre uniquement l’affiche, sans visage ni inscription lisible. |
-| 10. Le mot du jour | Un homme écrit au tableau près d’un petit dessin de gare avec un train. Des adultes prennent des notes dans une salle claire à Morges. |
-| 11. Les chaises du cercle | Des adultes disposent des chaises en cercle dans une salle à Bienne. Un espace accessible est laissé à une participante en fauteuil roulant près d’un camarade. |
-| 12. Une erreur sur le prix | Dans une classe de Sion, une élève joue la cliente face à un camarade derrière un comptoir improvisé. Un autre élève montre une étiquette sur une veste. |
-| 13. Les écouteurs du mardi | Une apprenante à Payerne montre ses écouteurs à un formateur. Une boîte verte de matériel, un chiffon et un plateau occupent la table. |
-| 14. Des mots à garder | Un apprenant tient une brosse devant un tableau blanc à Aigle. Des lignes noires et cinq petits groupes de traits bleus, sans texte lisible, sont bien séparés. |
-| 15. Le banc des téléphones | Des adultes passent un examen de français à Genève. Plusieurs portables éteints sont posés sur un banc près de la porte. Une candidate lève la main. |
-| 16. Un bruit dans l’escalier | Un groupe d’adultes suit sa formatrice dans un escalier éclairé à Monthey. La sortie donne sur une cour où attend le responsable de l’exercice. |
-| 17. Une minute chacun | Deux adultes discutent de leur métier face à face dans une classe à Nyon. Un petit sablier se trouve entre eux sur la table. |
-| 18. Le café près des claviers | Un élève pose un gobelet sur une table éloignée des claviers. Son sac ouvert contient un sachet de boulangerie. Salle informatique à Delémont. |
-| 19. Une aide sans réponse | Dans une classe à Vevey, un homme montre une question sur une feuille et lit doucement. Sa voisine écrit sur une autre feuille, son propre stylo à la main. |
-| 20. La clé du casier | Une étudiante en pull devant des casiers dans un centre de Brigue. Elle tient une petite clé avec une pastille et glisse son manteau dans un casier. |
-| 21. Le journal de l’école | Deux adultes relisent ensemble la maquette du journal dans une classe à Bulle. Une photo de scène musicale et un crayon de correction sont visibles. |
-| 22. Les deux côtés de la feuille | Un adulte dessine deux petits sapins au crayon au dos d’une feuille. Sur la table, une carte neuve pliée attend près de quelques enveloppes. |
-| 23. La fenêtre du fond | Dans une salle à La Chaux-de-Fonds, une femme ouvre une fenêtre. Une autre personne tient une pile de feuilles près d’un gros dictionnaire. |
-| 24. Un repas à expliquer | Trois adultes animent une présentation de cuisine en classe. L’une lit une fiche, un autre désigne des légumes, le troisième se tient près du tableau. |
-| 25. Le cahier du vendredi | Un apprenant pose un cahier avec un signet sur un bureau. Une formatrice corrige une autre page à l’aide d’un crayon de couleur à Martigny. |
 
 ### A1.9 · Les cours et les horaires
 
