@@ -6,7 +6,7 @@ Dans les paramètres de la compréhension orale, choisir une écoute et ouvrir *
 
 | Niveau | Sous-thèmes | Textes à enregistrer | Questions corrigées | Pistes enregistrées proposées |
 | --- | ---: | ---: | ---: | ---: |
-| A1 | 81 | 810 | 7 205 | 113 |
+| A1 | 81 | 810 | 7 212 | 113 |
 | A2 | 55 | 550 | 5 027 | 61 |
 
 Les colonnes comptent les propositions dans les fiches. Une même piste existante peut servir dans plusieurs sous-thèmes. Les dialogues, annonces, messages et chroniques à enregistrer complètent les anciennes pistes retenues. Certaines situations reprennent les lectures et les dialogues du parcours pour une reprise orale.
@@ -70,6 +70,16 @@ Chaque question permet une réponse écrite ou un QCM à trois choix. Seule la r
 | Les accessoires | Repérer les détails qui permettent de choisir, de retrouver ou d’échanger un accessoire. | 87 | `fle-co-accessoires-01` à `10` |
 | Les matières | Associer un tissu à un vêtement, à une sensation ou à un usage. | 87 | `fle-co-matieres-01` à `10` |
 | Les vêtements et les accessoires | Identifier la tenue adaptée au travail, à la météo, à une visite ou à une activité sportive. | 90 | `fle-co-tenue-01` à `10` |
+
+## A1.13 · Je suis végétarien !
+
+[Les 30 textes à enregistrer](../../src/fle/co/a1-13.json) abordent les repas et les courses. Dans chaque sous-thème, cinq dialogues alternent avec une annonce, une consigne, un message, un monologue et une publicité. Les 275 questions permettent de travailler en réponse courte ou en QCM. Chaque QCM comporte deux autres propositions absentes de l’écoute.
+
+| Sous-thème | Objectif d’écoute | Questions | Références |
+| --- | --- | ---: | --- |
+| Commander un plat sans viande | Vérifier les ingrédients et comprendre quelle solution convient à la personne qui commande. | 88 | `fle-co-a1-l11-01` à `10` |
+| Choisir une boisson | Repérer la boisson, sa préparation, le prix ou la quantité à servir. | 93 | `fle-co-boissons-01` à `10` |
+| Les fruits et les légumes | Identifier les produits choisis, comprendre un prix et suivre les consignes de pesée. | 94 | `fle-co-marche-01` à `10` |
 
 ## Écriture et enregistrement
 

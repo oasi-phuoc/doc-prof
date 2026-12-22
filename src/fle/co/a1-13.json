@@ -1,38 +1,1868 @@
 {
   "a1-l11": [
-    {"type": "Dialogue", "titre": "Au menu de la cantine", "texte": "— Bonjour, la soupe est sans viande ?\n— Oui, c’est une soupe de courge.\n— Et le plat du jour ?\n— Du poulet avec du riz.\n— Je ne mange pas de viande. Vous avez autre chose ?\n— Je peux vous faire une omelette aux herbes avec une salade.\n— Très bien ! Je vous dois combien ?\n— Onze francs, avec le dessert. Il reste des poires.", "questions": [["Quel légume y a-t-il dans la soupe ?", "Courge"], ["Quelle viande est au menu ?", "Poulet"], ["Avec quoi est-elle servie ?", "Du riz"], ["Que propose-t-on à la place ?", "Une omelette aux herbes"], ["Avec quel accompagnement ?", "Une salade"], ["Quel est le prix ?", "Onze francs"], ["Quel fruit reste-t-il ?", "Des poires"]]},
-    {"type": "Dialogue", "titre": "Le stand végétarien à Delémont", "texte": "— Excusez-moi, je suis bien au festival ?\n— Oui. Vous venez pour la première fois à Delémont ?\n— Oui, je cherche le stand végétarien. C’est loin d’ici ?\n— Non, encore deux minutes. Vous voyez une porte verte ?\n— Oui. Et après, par où je passe ?\n— Allez à droite. Tenez, ma collègue peut vous accompagner.\n— Elle s’appelle comment ?\n— Clara. Elle porte un manteau gris. Allez avec elle !", "questions": [["Où commence la conversation ?", "au festival"], ["De quelle ville parle-t-on ?", "Delémont"], ["Que cherche la personne ?", "le stand végétarien"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "une porte verte"], ["Dans quelle direction faut-il aller ?", "à droite"], ["Comment s’appelle la collègue ?", "Clara"], ["À quoi peut-on la reconnaître ?", "un manteau gris"]]},
-    {"type": "Conseil", "titre": "La liste des ingrédients à vérifier", "texte": "Vous écoutez Radio Cité. Au micro, Alain. Voici le conseil de Sofia, qui habite à Martigny. « Avant de commander une soupe, je vérifie la liste des ingrédients. J’ai appris ça avec mon frère. » Un conseil à retenir ! Vous pouvez nous écrire jusqu’à jeudi. Laissez un message de huit secondes avec votre prénom.", "questions": [["Quelle radio entend-on ?", "Radio Cité"], ["Qui est au micro ?", "Alain"], ["Qui donne le conseil ?", "Sofia"], ["Où habite cette personne ?", "Martigny"], ["Que conseille-t-elle de vérifier ?", "la liste des ingrédients"], ["Avant de faire quoi ?", "commander une soupe"], ["Avec qui a-t-elle appris cela ?", "mon frère"], ["Jusqu’à quel jour peut-on participer ?", "jeudi"], ["Quelle est la durée du message demandé ?", "huit secondes"], ["Quelle information personnelle faut-il donner ?", "Prénom"]]},
-    {"type": "Annonce", "titre": "Faire un curry de légumes", "texte": "À la maison de quartier de Martigny, on apprend à faire un curry de légumes. Fabio vous montre comment faire samedi à onze heures et demie. Rendez-vous dans la salle trois, derrière la cafétéria. Pour participer, apportez des pois chiches. La séance coûte quinze francs. Attention, il reste seulement douze places. Inscrivez-vous auprès de Jonas.", "questions": [["Dans quelle ville a lieu cette activité ?", "Martigny"], ["Que va-t-on apprendre ?", "faire un curry de légumes"], ["Qui va faire la démonstration ?", "Fabio"], ["Quel jour ?", "samedi"], ["À quelle heure ?", "onze heures et demie"], ["Dans quelle salle ?", "trois"], ["Où se trouve la salle ?", "derrière la cafétéria"], ["Que faut-il apporter ?", "des pois chiches"], ["Quel est le prix ?", "quinze francs"], ["Combien de places reste-t-il ?", "douze"], ["Qui prend les inscriptions ?", "Jonas"]]},
-    {"type": "Annonce", "titre": "Laver les légumes avec le groupe", "texte": "Écoutez bien, on commence à treize heures. Je vous donne le programme de mercredi. Le premier groupe, avec Nadia, va laver les légumes. Le deuxième groupe va couper le tofu avec Léa. Vous avez une heure. Après, rendez-vous sur la place du village pour la pause. Merci à Pablo qui apporte du café.", "questions": [["À quelle heure commence le travail ?", "treize heures"], ["Pour quel jour est ce programme ?", "mercredi"], ["Qui est avec le premier groupe ?", "Nadia"], ["Quelle est la première tâche ?", "laver les légumes"], ["Que va faire le deuxième groupe ?", "couper le tofu"], ["Avec qui travaille le deuxième groupe ?", "Léa"], ["Combien de temps dure le travail ?", "Une heure"], ["Où a lieu la pause ?", "sur la place du village"], ["Qui apporte quelque chose pour la pause ?", "Pablo"], ["Qu’apporte cette personne ?", "du café"]]},
-    {"type": "Portrait", "titre": "Deux avis · Commander un plat sans viande", "texte": "Je m’appelle Irène, j’ai cinquante ans et je vis à Martigny. Avec Malika, on se voit le mardi. On n’est pas toujours du même avis. Malika veut prendre la pizza aux champignons. Moi, j’aimerais mieux manger une salade de lentilles. Je vais quand même demander l’avis d’Amina. On se retrouve à seize heures pour décider ensemble.", "questions": [["Qui parle ?", "Irène"], ["Quel âge a cette personne ?", "cinquante ans"], ["Où habite-t-elle ?", "Martigny"], ["Quel est le prénom de la personne qu’elle voit chaque semaine ?", "Malika"], ["Quel jour se voient-elles ?", "mardi"], ["Que veut faire Malika ?", "prendre la pizza aux champignons"], ["Quelle est l’autre proposition ?", "manger une salade de lentilles"], ["À qui vont-elles demander un avis ?", "Amina"], ["À quelle heure vont-elles se retrouver ?", "seize heures"]]},
-    {"type": "Dialogue", "titre": "Préparer une omelette", "texte": "— Tu travailles ou tu es libre samedi ?\n— Oui, qu’est-ce qu’on fait ?\n— Je dois préparer une omelette. Tu peux venir à quinze heures ?\n— Ça marche ! Qu’est-ce que je prends ?\n— Oui, il nous faut des œufs. Regarde dans le coffre de la voiture.\n— Je vais voir. Je viens avec Nina, ça va ?\n— Bien sûr ! Je vous retrouve sur la place du village. Vous venez comment ?\n— On arrive en taxi.", "questions": [["Quel jour demande-t-on de l’aide ?", "samedi"], ["Quelle est la tâche prévue ?", "préparer une omelette"], ["À quelle heure faut-il venir ?", "quinze heures"], ["Que faut-il apporter ?", "des œufs"], ["Où faut-il chercher ?", "dans le coffre de la voiture"], ["Qui vient aussi ?", "Nina"], ["Où est le rendez-vous ?", "sur la place du village"], ["Comment arrivent les deux personnes ?", "en taxi"]]},
-    {"type": "Message", "titre": "La viande est dans toutes les sauces", "texte": "Allô Carla, ici Pierre. La viande est dans toutes les sauces. Tu peux prévenir les personnes inscrites ? Je propose une solution. On peut proposer des pâtes à la tomate. Pour le moment, Emir est avec moi. On attend ta réponse avant dix heures et quart. Tu peux nous laisser un courriel. Merci, à tout à l’heure !", "questions": [["À qui s’adresse le message ?", "Carla"], ["Qui appelle ?", "Pierre"], ["Quelle est la nouvelle ?", "La viande est dans toutes les sauces"], ["Qui faut-il prévenir ?", "les personnes inscrites"], ["Que propose la personne qui appelle ?", "proposer des pâtes à la tomate"], ["Qui est avec elle ?", "Emir"], ["Avant quelle heure faut-il répondre ?", "dix heures et quart"], ["Que peut-on laisser comme réponse ?", "un courriel"]]},
-    {"type": "Dialogue", "titre": "Commander un plat sans viande avec Arthur", "texte": "— Allô, Arthur ? C’est Rose. Tu as deux minutes pour moi ?\n— Oui, tu es où ?\n— Je suis au restaurant. Je voudrais commander un plat sans viande.\n— Tu as un souci ?\n— La salade contient du jambon.\n— Tu as demandé à quelqu’un sur place ?\n— Oui, on m’a donné une idée. Je vais demander une omelette nature.\n— Je ne suis pas loin. Je passe te voir ?\n— Ce serait gentil ! Tu peux venir vite ?\n— Dans cinq minutes. Je viens en taxi.", "questions": [["Qui reçoit l’appel ?", "Arthur"], ["Qui téléphone ?", "Rose"], ["Où se trouve la personne qui appelle ?", "au restaurant"], ["Que voudrait-elle faire ?", "commander un plat sans viande"], ["Quel est le problème ?", "La salade contient du jambon"], ["Quelle solution propose-t-on sur place ?", "demander une omelette nature"], ["Dans combien de temps arrive l’autre personne ?", "cinq minutes"], ["Comment vient-elle ?", "en taxi"]]},
-    {"type": "Dialogue", "titre": "Le carnet de Kate · Commander un plat sans viande", "texte": "— Kate, tu as bien noté ma demande ?\n— Oui, sur la page de mardi. Attends, je prends mon carnet.\n— Tu peux me répéter ça lentement ?\n— J’ai mis un sandwich au poulet. C’est juste ?\n— Tu confonds avec quelqu’un d’autre. J’ai demandé un sandwich au fromage !\n— Excuse-moi, c’est la demande de Carlos. Je vais changer ma note.\n— Merci. Tu peux prévenir Nina aussi ?\n— Oui, je passe chez Nina à huit heures, en sortant du travail.", "questions": [["Qui a le carnet ?", "Kate"], ["Sur la page de quel jour est la note ?", "mardi"], ["Qu’est-ce qui est écrit au début ?", "un sandwich au poulet"], ["Quelle est la bonne demande ?", "un sandwich au fromage"], ["À qui correspond la première demande ?", "Carlos"], ["Qui faut-il aussi prévenir ?", "Nina"], ["À quelle heure est prévue la visite ?", "huit heures"], ["Après quelle activité ?", "En sortant du travail"]]}
+    {
+      "type": "Dialogue",
+      "titre": "Au menu de la cantine",
+      "texte": "— Bonjour, la soupe est sans viande ?\n— Oui, c’est une soupe de courge.\n— Et le plat du jour ?\n— Du poulet avec du riz.\n— Je ne mange pas de viande. Vous avez autre chose ?\n— Je peux vous faire une omelette aux herbes avec une salade.\n— Très bien ! Je vous dois combien ?\n— Onze francs, avec le dessert. Il reste des poires.",
+      "questions": [
+        [
+          "Avec quel légume est faite la soupe ?",
+          "Courge",
+          "Tomates",
+          "Poisson"
+        ],
+        [
+          "Quelle viande y a-t-il dans le plat du jour ?",
+          "Poulet",
+          "Veau",
+          "Bœuf"
+        ],
+        [
+          "Qu’est-ce qui accompagne cette viande ?",
+          "Du riz",
+          "Des frites",
+          "Des pâtes"
+        ],
+        [
+          "Que propose la personne pour remplacer la viande ?",
+          "Une omelette aux herbes",
+          "Une tarte aux poireaux",
+          "Une pizza aux légumes"
+        ],
+        [
+          "Qu’est-ce qui accompagne l’omelette ?",
+          "Une salade",
+          "Une purée",
+          "Une sauce"
+        ],
+        [
+          "Quel est le prix avec le dessert ?",
+          "Onze francs",
+          "Treize francs",
+          "Neuf francs"
+        ],
+        [
+          "Que reste-t-il comme dessert ?",
+          "Des poires",
+          "Des pommes",
+          "Des prunes"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le stand végétarien à Delémont",
+      "texte": "— Ça sent bon ! C’est le stand végétarien du festival de Delémont ?\n— Oui. Vous voulez goûter nos galettes ?\n— Volontiers. Il y a quoi dedans ?\n— Des carottes, du fromage et un peu de persil.\n— C’est délicieux. Je vous en prends trois pour mes amis.\n— À manger ici ou à emporter ?\n— On va les manger devant la scène. Vous avez une boîte ?\n— Bien sûr. Je mets la sauce à part.",
+      "questions": [
+        [
+          "Quel type de stand propose cette dégustation ?",
+          "Végétarien",
+          "Italien",
+          "Mexicain"
+        ],
+        [
+          "Dans quelle ville a lieu le festival ?",
+          "Delémont",
+          "Genève",
+          "Bulle"
+        ],
+        [
+          "Quel plat peut-on goûter ?",
+          "Galettes",
+          "Crêpes",
+          "Brochettes"
+        ],
+        [
+          "Quel légume contient-il ?",
+          "Carottes",
+          "Lentilles",
+          "Pommes de terre"
+        ],
+        [
+          "Qu’ajoute-t-on en petite quantité ?",
+          "Persil",
+          "Curry",
+          "Sel"
+        ],
+        [
+          "Combien de galettes la personne commande-t-elle ?",
+          "Trois",
+          "Cinq",
+          "Six"
+        ],
+        [
+          "Quelle option est proposée pour les manger ailleurs ?",
+          "À emporter",
+          "À livrer",
+          "À réchauffer"
+        ],
+        [
+          "Devant quoi les amis vont-ils manger ?",
+          "La scène",
+          "Le lac",
+          "La gare"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "La liste des ingrédients à vérifier",
+      "texte": "Je suis Sofia. Avec mon frère, on déjeune chaque jeudi à Martigny. Aujourd’hui, j’ai envie d’une soupe aux poireaux. Je demande au serveur la liste des ingrédients. Il y a du bouillon de poulet ! Mon frère prend la soupe. Moi, je choisis une assiette de légumes avec du pain. C’est bon et c’est sans viande.",
+      "questions": [
+        [
+          "Qui raconte ce repas ?",
+          "Sofia",
+          "Maëlle",
+          "Josée"
+        ],
+        [
+          "Avec qui mange-t-elle ?",
+          "Mon frère",
+          "Mon mari",
+          "Mon fils"
+        ],
+        [
+          "Quel jour déjeunent-ils ensemble ?",
+          "Jeudi",
+          "Lundi",
+          "Samedi"
+        ],
+        [
+          "Dans quelle ville ?",
+          "Martigny",
+          "Lausanne",
+          "Fribourg"
+        ],
+        [
+          "De quel plat a-t-elle envie au début ?",
+          "Soupe",
+          "Salade",
+          "Pizza"
+        ],
+        [
+          "Quel légume est dans ce plat ?",
+          "Poireaux",
+          "Épinards",
+          "Petits pois"
+        ],
+        [
+          "Quelle liste demande-t-elle ?",
+          "Ingrédients",
+          "Prix",
+          "Desserts"
+        ],
+        [
+          "De quelle viande vient le bouillon ?",
+          "Poulet",
+          "Veau",
+          "Bœuf"
+        ],
+        [
+          "Que commande finalement Sofia ?",
+          "Une assiette de légumes",
+          "Un sandwich au fromage",
+          "Un bol de riz"
+        ],
+        [
+          "Quel accompagnement choisit-elle ?",
+          "Du pain",
+          "Des frites",
+          "Des pommes de terre"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Faire un curry de légumes",
+      "texte": "Vous aimez la cuisine sans viande ? À Martigny, venez faire un curry de légumes avec Fabio. Rendez-vous samedi à onze heures et demie dans la cuisine numéro trois, derrière la cafétéria. Au menu, du riz, des légumes et des pois chiches. Le cours et le repas coûtent quinze francs. Il reste douze places. Appelez Jonas pour réserver !",
+      "questions": [
+        [
+          "Dans quelle ville se passe le cours ?",
+          "Martigny",
+          "Sierre",
+          "Berne"
+        ],
+        [
+          "Quel plat va-t-on préparer ?",
+          "Un curry",
+          "Une tarte",
+          "Un gratin"
+        ],
+        [
+          "Qui donne le cours ?",
+          "Fabio",
+          "Mario",
+          "Paolo"
+        ],
+        [
+          "Quel jour a lieu le rendez-vous ?",
+          "Samedi",
+          "Vendredi",
+          "Dimanche"
+        ],
+        [
+          "À quelle heure ?",
+          "Onze heures et demie",
+          "Midi",
+          "Quatorze heures"
+        ],
+        [
+          "Quel est le numéro de la cuisine ?",
+          "Trois",
+          "Six",
+          "Huit"
+        ],
+        [
+          "Derrière quel bâtiment se trouve la cuisine ?",
+          "La cafétéria",
+          "Le théâtre",
+          "Le garage"
+        ],
+        [
+          "Que va-t-on manger avec le riz et les légumes ?",
+          "Des pois chiches",
+          "Des haricots blancs",
+          "Des œufs"
+        ],
+        [
+          "Quel est le prix avec le repas ?",
+          "Quinze francs",
+          "Trente francs",
+          "Vingt francs"
+        ],
+        [
+          "Combien de places reste-t-il ?",
+          "Douze",
+          "Quatre",
+          "Dix"
+        ],
+        [
+          "Qui prend les réservations ?",
+          "Jonas",
+          "Luc",
+          "Milan"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Laver les légumes avec le groupe",
+      "texte": "Pour le repas de mercredi, on se retrouve à treize heures sur la place du village. Nadia, lave les légumes à l’eau froide. Léa, coupe le tofu en petits cubes. Mets-les dans le bol bleu. On a une heure avant l’arrivée des invités. Pablo va préparer le café, il n’a pas besoin d’aide.",
+      "questions": [
+        [
+          "Quel jour a lieu le repas ?",
+          "Mercredi",
+          "Lundi",
+          "Dimanche"
+        ],
+        [
+          "À quelle heure commence la préparation ?",
+          "Treize heures",
+          "Dix heures",
+          "Midi"
+        ],
+        [
+          "Où le groupe se retrouve-t-il ?",
+          "La place du village",
+          "Le parking de l’école",
+          "Le quai"
+        ],
+        [
+          "Qui s’occupe du lavage ?",
+          "Nadia",
+          "Carole",
+          "Irène"
+        ],
+        [
+          "Que faut-il laver ?",
+          "Légumes",
+          "Fruits",
+          "Couteaux"
+        ],
+        [
+          "Qui doit faire des petits cubes ?",
+          "Léa",
+          "Mia",
+          "Sara"
+        ],
+        [
+          "Quel aliment faut-il couper ?",
+          "Tofu",
+          "Pain",
+          "Fromage"
+        ],
+        [
+          "Où faut-il mettre les cubes ?",
+          "Le bol bleu",
+          "Le plat rond",
+          "La boîte grise"
+        ],
+        [
+          "De combien de temps dispose le groupe ?",
+          "Une heure",
+          "Trente minutes",
+          "Deux heures"
+        ],
+        [
+          "Qui prépare le café ?",
+          "Pablo",
+          "Julien",
+          "Ali"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Deux avis · Commander un plat sans viande",
+      "texte": "Une annonce pour le groupe de Martigny. Pour notre sortie de mardi, vous avez le choix entre deux repas sans viande. Irène recommande la pizza aux champignons. On la sert chaude avec une salade verte. Malika préfère la salade de lentilles. C’est le plat froid. Dites à Amina ce que vous prenez avant seize heures. Elle passe la commande pour le groupe.",
+      "questions": [
+        [
+          "De quelle ville vient le groupe ?",
+          "Martigny",
+          "Sion",
+          "Morges"
+        ],
+        [
+          "Quel jour a lieu la sortie ?",
+          "Mardi",
+          "Jeudi",
+          "Vendredi"
+        ],
+        [
+          "Qui conseille la pizza ?",
+          "Irène",
+          "Miriam",
+          "Diane"
+        ],
+        [
+          "Quelle est la garniture de la pizza ?",
+          "Champignons",
+          "Oignons",
+          "Olives"
+        ],
+        [
+          "Avec quoi sert-on la pizza ?",
+          "Une salade verte",
+          "Une soupe",
+          "Un jus"
+        ],
+        [
+          "Qui préfère le plat froid ?",
+          "Malika",
+          "Rose",
+          "Julia"
+        ],
+        [
+          "Quel est l’ingrédient de la salade froide ?",
+          "Lentilles",
+          "Tomates",
+          "Pâtes"
+        ],
+        [
+          "À qui faut-il donner son choix ?",
+          "Amina",
+          "Isabelle",
+          "Zoé"
+        ],
+        [
+          "Avant quelle heure faut-il répondre ?",
+          "Seize heures",
+          "Midi",
+          "Neuf heures"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Préparer une omelette",
+      "texte": "— Nina, on est combien à manger samedi ?\n— Quatre, avec les enfants. Tu veux faire quoi ?\n— Une omelette aux courgettes. J’ai tout sauf les œufs.\n— Tu en veux combien ?\n— Six, merci. Tu peux en acheter au marché ?\n— Oui. Et le jambon qui reste, je le mets dedans ?\n— Non, tout le monde mange sans viande ce jour-là.\n— Alors on le garde pour demain.",
+      "questions": [
+        [
+          "À qui demande-t-on le nombre de personnes ?",
+          "Nina",
+          "Anna",
+          "Alma"
+        ],
+        [
+          "Quel jour est prévu le repas ?",
+          "Samedi",
+          "Jeudi",
+          "Dimanche"
+        ],
+        [
+          "Combien de personnes mangent ensemble ?",
+          "Quatre",
+          "Trois",
+          "Huit"
+        ],
+        [
+          "Quel plat est prévu ?",
+          "Omelette",
+          "Tarte",
+          "Quiche"
+        ],
+        [
+          "Avec quels légumes ?",
+          "Courgettes",
+          "Carottes",
+          "Aubergines"
+        ],
+        [
+          "Combien d’œufs faut-il ?",
+          "Six",
+          "Dix",
+          "Douze"
+        ],
+        [
+          "Où Nina va-t-elle les acheter ?",
+          "Au marché",
+          "À la ferme",
+          "À la gare"
+        ],
+        [
+          "Quel aliment garde-t-on pour le lendemain ?",
+          "Jambon",
+          "Fromage",
+          "Poulet"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "La viande est dans toutes les sauces",
+      "texte": "Allô Carla, ici Pierre. Je viens de parler au cuisinier. Il y a de la viande dans toutes les sauces du jour. Pour les personnes inscrites, on peut proposer des pâtes à la tomate, préparées à part. Préviens Emir avant dix heures et quart pour qu’il achète les tomates. Tu peux m’envoyer un courriel quand c’est fait ? Merci !",
+      "questions": [
+        [
+          "Qui reçoit ce message ?",
+          "Carla",
+          "Sonia",
+          "Lina"
+        ],
+        [
+          "Qui appelle ?",
+          "Pierre",
+          "Jean",
+          "Marc"
+        ],
+        [
+          "À qui vient-il de parler ?",
+          "Cuisinier",
+          "Directeur",
+          "Livreur"
+        ],
+        [
+          "Qu’est-ce qui contient de la viande ?",
+          "Sauces",
+          "Entrées",
+          "Soupes"
+        ],
+        [
+          "Pour qui faut-il prévoir un autre plat ?",
+          "Les personnes inscrites",
+          "Les serveurs",
+          "Les enfants"
+        ],
+        [
+          "Avec quoi va-t-on préparer les pâtes ?",
+          "La tomate",
+          "La crème",
+          "La courge"
+        ],
+        [
+          "Qui fait les achats ?",
+          "Emir",
+          "Samuel",
+          "Ivan"
+        ],
+        [
+          "Avant quelle heure faut-il le prévenir ?",
+          "Dix heures et quart",
+          "Neuf heures",
+          "Midi"
+        ],
+        [
+          "Que demande Pierre comme confirmation ?",
+          "Un courriel",
+          "Une photo",
+          "Un SMS"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Commander un plat sans viande avec Arthur",
+      "texte": "— Arthur, tu as déjà choisi ?\n— Oui, Rose, je prends le plat du jour. Et toi ?\n— Je voudrais la salade mais je ne mange pas de viande.\n— Attends, je lis la carte. Il y a du jambon dedans.\n— Ah ! Tu crois qu’on peut l’enlever ?\n— Le serveur dit que tout est déjà mélangé. Tu aimes les œufs ?\n— Oui, je vais demander une omelette nature.\n— Et pour boire ?\n— De l’eau, merci.",
+      "questions": [
+        [
+          "Qui a déjà choisi ?",
+          "Arthur",
+          "Ali",
+          "André"
+        ],
+        [
+          "Comment s’appelle la personne qui hésite ?",
+          "Rose",
+          "Jade",
+          "Maëlle"
+        ],
+        [
+          "Que prend Arthur ?",
+          "Le plat du jour",
+          "Le menu enfant",
+          "La soupe"
+        ],
+        [
+          "Que voudrait Rose au début ?",
+          "La salade",
+          "Les pâtes",
+          "La pizza"
+        ],
+        [
+          "Quel ingrédient pose problème ?",
+          "Du jambon",
+          "Du poulet",
+          "Du poisson"
+        ],
+        [
+          "Quel aliment Arthur propose-t-il ensuite ?",
+          "Œufs",
+          "Haricots",
+          "Épinards"
+        ],
+        [
+          "Quel plat Rose va-t-elle demander ?",
+          "Une omelette nature",
+          "Une tarte au fromage",
+          "Une purée"
+        ],
+        [
+          "Quelle boisson veut-elle ?",
+          "De l’eau",
+          "Du thé",
+          "Un jus"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le carnet de Kate · Commander un plat sans viande",
+      "texte": "— Kate, tu as le carnet des commandes pour mardi ?\n— Oui. Je compte cinq sandwichs. Pourquoi ?\n— Qu’est-ce que tu as écrit à côté du nom de Carlos ?\n— Un sandwich au poulet, comme la semaine dernière.\n— Il ne mange plus de viande. Tu peux le remplacer par un sandwich au fromage ?\n— Voilà, c’est corrigé. Qui va chercher la commande ?\n— Nina, à huit heures.\n— D’accord, je lui donne la nouvelle liste.",
+      "questions": [
+        [
+          "Qui tient le carnet ?",
+          "Kate",
+          "Nelly",
+          "Hélène"
+        ],
+        [
+          "Pour quel jour est la commande ?",
+          "Mardi",
+          "Lundi",
+          "Vendredi"
+        ],
+        [
+          "Combien de sandwichs sont notés ?",
+          "Cinq",
+          "Sept",
+          "Quatre"
+        ],
+        [
+          "Pour qui faut-il changer la commande ?",
+          "Carlos",
+          "Luc",
+          "Milo"
+        ],
+        [
+          "Qu’est-ce qui est noté au départ ?",
+          "Poulet",
+          "Thon",
+          "Jambon"
+        ],
+        [
+          "Quelle garniture faut-il mettre à la place ?",
+          "Fromage",
+          "Saumon",
+          "Beurre"
+        ],
+        [
+          "Qui récupère les sandwichs ?",
+          "Nina",
+          "Jo",
+          "Emma"
+        ],
+        [
+          "À quelle heure ?",
+          "Huit heures",
+          "Midi",
+          "Dix heures"
+        ]
+      ]
+    }
   ],
   "boissons": [
-    {"type": "Dialogue", "titre": "Le café de la terrasse", "texte": "— Qu’est-ce que je vous sers ?\n— Pour moi, un jus d’orange pressé, sans glace.\n— Et pour votre amie ?\n— Elle veut du thé noir avec du lait.\n— Une tasse ou une théière ?\n— Une théière. Et une bouteille d’eau pour nous deux.\n— Plate ou gazeuse ?\n— Plate, merci. On est à la table six, en terrasse.", "questions": [["Quel jus est demandé ?", "Jus d’orange pressé"], ["Que faut-il éviter dans le jus ?", "Glace"], ["Quel thé veut l’amie ?", "Thé noir"], ["Que prend-elle avec le thé ?", "Du lait"], ["Dans quoi faut-il servir le thé ?", "Une théière"], ["Quelle eau veulent les deux personnes ?", "Plate"], ["Quel est le numéro de la table ?", "Six"], ["Où est la table ?", "En terrasse"]]},
-    {"type": "Dialogue", "titre": "Avant d’acheter une limonade", "texte": "— Tu as vu mon message sur ton téléphone ?\n— Oui, on se voit samedi à vingt heures.\n— Exact. Et avant ça ?\n— Je dois vérifier le prix des boissons avant d’acheter une limonade.\n— Tu veux que je te prévienne un peu avant ?\n— Oui, s’il te plaît. Envoie-moi un message douze minutes avant.\n— Je contacte qui si je n’ai pas de nouvelles ?\n— Appelle Carla. On sera ensemble à Nyon.", "questions": [["Quel appareil utilisent les deux personnes ?", "Téléphone"], ["Quel jour est prévu le rendez-vous ?", "samedi"], ["À quelle heure ?", "vingt heures"], ["Que faut-il vérifier ?", "le prix des boissons"], ["Avant quelle action ?", "acheter une limonade"], ["Combien de minutes avant faut-il écrire ?", "douze"], ["Qui faut-il appeler sans réponse ?", "Carla"], ["Dans quelle ville seront les deux personnes ?", "Nyon"]]},
-    {"type": "Dialogue", "titre": "Deux possibilités · choisir une boisson", "texte": "— Bonjour Sonia, bienvenue sur Radio Sud.\n— Bonjour, merci pour l’invitation.\n— Vous connaissez bien la ville ? Depuis quand habitez-vous ici ?\n— Depuis le mois de juillet. Avant, je vivais à Nyon.\n— Je voudrais connaître vos goûts. Vous aimez boire du lait chaud ?\n— Ça dépend. En général, je préfère goûter le chocolat froid.\n— Et vous faites ça avec qui ?\n— Avec Irène. On se retrouve le vendredi vers dix-sept heures et demie.", "questions": [["Qui est à l’antenne avec la personne qui présente l’émission ?", "Sonia"], ["Quelle radio entend-on ?", "Radio Sud"], ["Depuis quel mois cette personne habite-t-elle ici ?", "juillet"], ["Où habitait-elle avant ?", "Nyon"], ["Quelle activité propose la personne au micro ?", "boire du lait chaud"], ["Que préfère faire la personne invitée ?", "goûter le chocolat froid"], ["Avec qui ?", "Irène"], ["Quel jour se retrouvent-ils ?", "vendredi"], ["Vers quelle heure ?", "dix-sept heures et demie"]]},
-    {"type": "Dialogue", "titre": "Faire un jus de pomme", "texte": "— Bonjour, c’est bien ici pour apprendre à faire un jus de pomme ?\n— Oui, c’est le cours de Gaspard. Il a lieu jeudi à huit heures.\n— Pour les débutants aussi ?\n— Bien sûr ! Nous avons encore huit places. La séance coûte quinze francs.\n— Je dois apporter du matériel ?\n— Il vous faut des pommes du verger.\n— La salle est facile à trouver ?\n— Oui, c’est la salle quatre, au deuxième étage.", "questions": [["Que veut apprendre la personne ?", "faire un jus de pomme"], ["Qui donne le cours ?", "Gaspard"], ["Quel jour a lieu le cours ?", "jeudi"], ["À quelle heure ?", "huit heures"], ["Combien reste-t-il de places ?", "huit"], ["Quel est le prix ?", "quinze francs"], ["Que faut-il apporter ?", "des pommes du verger"], ["Quel est le numéro de la salle ?", "quatre"], ["Où est la salle ?", "au deuxième étage"]]},
-    {"type": "Message", "titre": "Un coup de main pour préparer du thé à la menthe", "texte": "Coucou Tania, c’est Odile. J’ai promis de venir lundi pour préparer du thé à la menthe. Est-ce que tu peux me prêter une théière ? J’ai déjà cherché sur le bureau de papa, mais je n’ai rien trouvé. Je sonne chez toi à quatorze heures. Si tu dois sortir, laisse tout chez Michel, au premier étage. Préviens-moi par courriel. Merci beaucoup !", "questions": [["Qui demande de l’aide ?", "Odile"], ["À qui s’adresse le message ?", "Tania"], ["Quel jour faut-il venir ?", "lundi"], ["Que faut-il faire ?", "préparer du thé à la menthe"], ["Que demande la personne ?", "une théière"], ["Où a-t-elle déjà cherché ?", "sur le bureau de papa"], ["À quelle heure passe-t-elle ?", "quatorze heures"], ["Chez qui peut-on laisser les affaires ?", "Michel"], ["À quel étage ?", "Au premier étage"], ["Comment faut-il la prévenir ?", "par courriel"]]},
-    {"type": "Dialogue", "titre": "Le bar à jus à Morges", "texte": "— Excusez-moi, je suis bien au marché ?\n— Oui. Vous venez pour la première fois à Morges ?\n— Oui, je cherche le bar à jus. Je dois encore marcher longtemps ?\n— Non, encore deux minutes. Vous voyez un mur rouge ?\n— Oui, après, je vais où ?\n— Allez tout droit. Regardez, voilà ma collègue.\n— Vous pouvez me donner son prénom ?\n— Gilles. Elle porte une veste rouge. Je vais l’appeler pour vous.", "questions": [["Où commence la conversation ?", "au marché"], ["De quelle ville parle-t-on ?", "Morges"], ["Que cherche la personne ?", "le bar à jus"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "un mur rouge"], ["Dans quelle direction faut-il aller ?", "tout droit"], ["Comment s’appelle la collègue ?", "Gilles"], ["À quoi peut-on la reconnaître ?", "une veste rouge"]]},
-    {"type": "Dialogue", "titre": "La demande d’Emma Dupont", "texte": "— Bonjour, je viens de recevoir un SMS. Il y a une erreur.\n— Je vais vérifier. Votre nom, s’il vous plaît ?\n— Emma Dupont. J’ai fait ma demande jeudi.\n— J’ai votre dossier. On a noté une eau gazeuse.\n— Non, moi, je voudrais une eau plate.\n— Je modifie la demande. Voulez-vous une copie ?\n— Oui, si possible tout de suite.\n— L’imprimante est en panne. Je vous envoie la copie par courriel avant dix-sept heures.\n— À qui ai-je parlé ?\n— Oui, c’est Tania.", "questions": [["Qu’est-ce que la personne a reçu ?", "un SMS"], ["Quel est son nom complet ?", "Emma Dupont"], ["Quel jour a-t-elle fait sa demande ?", "jeudi"], ["Qu’a-t-on noté par erreur ?", "une eau gazeuse"], ["Que souhaite cette personne ?", "une eau plate"], ["Pourquoi ne peut-on pas imprimer la copie ?", "L’imprimante est en panne"], ["Comment la copie va-t-elle arriver ?", "Par courriel"], ["Avant quelle heure ?", "dix-sept heures"], ["Qui corrige le dossier ?", "Tania"]]},
-    {"type": "Annonce", "titre": "Il fait très chaud", "texte": "Bonjour à tous. Ici Emma, responsable du groupe de Nyon. Un changement pour mardi ! Il fait très chaud. Avec Emir, on a décidé une chose. Nous allons offrir de l’eau fraîche. Il est maintenant treize heures. Vous avez encore dix minutes pour poser vos questions à Gaspard. Ensuite, on passe au groupe suivant.", "questions": [["Qui parle ?", "Emma"], ["De quelle ville vient le groupe ?", "Nyon"], ["Quel jour est concerné ?", "mardi"], ["Qu’est-ce qui change ?", "Il fait très chaud"], ["Avec qui la décision est-elle prise ?", "Emir"], ["Qu’est-ce qui est prévu ?", "offrir de l’eau fraîche"], ["Quelle heure est-il maintenant ?", "treize heures"], ["Combien de temps reste-t-il pour les questions ?", "dix minutes"], ["À qui faut-il poser les questions ?", "Gaspard"]]},
-    {"type": "Dialogue", "titre": "Remplir les carafes en équipe", "texte": "— Rachid, tu peux venir mercredi à midi ?\n— Oui. C’est moi qui vais remplir les carafes ?\n— Exactement. Et moi, je vais distribuer les verres.\n— Et on a combien de temps avant la pause ?\n— Une heure. Après, on retrouve Fatou pour la pause.\n— Et pour la pause, qui a tout prévu ?\n— C’est Sonia. Cette fois, on aura des biscuits !\n— Dans ce cas, je prends les gobelets et les serviettes.", "questions": [["Qui doit venir aider ?", "Rachid"], ["Quel jour ?", "mercredi"], ["À quelle heure ?", "midi"], ["Que doit faire Rachid ?", "remplir les carafes"], ["Que va faire l’autre personne ?", "distribuer les verres"], ["De combien de temps disposent-ils ?", "Une heure"], ["Qui va les retrouver pendant la pause ?", "Fatou"], ["Qui organise la pause ?", "Sonia"], ["Qu’y aura-t-il à la pause ?", "des biscuits"], ["Que va prendre Rachid ?", "Les gobelets et les serviettes"]]},
-    {"type": "Message", "titre": "Commander une boisson froide à Morges", "texte": "Salut Inès, c’est Camille. Je suis bien à Morges. Je suis au café pour commander une boisson froide. Le jus contient du sucre ajouté. Heureusement, mon cousin est là. On va choisir de l’eau plate. Je vais rester encore vingt minutes ici. On se verra à la maison, je rentre en bus. À tout à l’heure !", "questions": [["Qui laisse un message ?", "Camille"], ["À qui s’adresse le message ?", "Inès"], ["Dans quelle ville se trouve la personne ?", "Morges"], ["Où est-elle maintenant ?", "au café"], ["Pourquoi est-elle là ?", "commander une boisson froide"], ["Quelle difficulté rencontre-t-elle ?", "Le jus contient du sucre ajouté"], ["Qui est avec elle ?", "mon cousin"], ["Que vont-ils faire ?", "choisir de l’eau plate"], ["Combien de temps reste-t-elle encore ?", "vingt minutes"], ["Comment rentre-t-elle ?", "en bus"]]}
+    {
+      "type": "Dialogue",
+      "titre": "Le café de la terrasse",
+      "texte": "— Qu’est-ce que je vous sers ?\n— Pour moi, un jus d’orange pressé, sans glace.\n— Et pour votre amie ?\n— Elle veut du thé noir avec du lait.\n— Une tasse ou une théière ?\n— Une théière. Et une bouteille d’eau pour nous deux.\n— Vous la voulez comment ?\n— Plate, merci. On est à la table six, en terrasse.",
+      "questions": [
+        [
+          "Quelle est la première boisson commandée ?",
+          "Jus d’orange pressé",
+          "Jus de pomme",
+          "Café au lait"
+        ],
+        [
+          "Que faut-il éviter de mettre dans cette boisson ?",
+          "Glace",
+          "Sucre",
+          "Citron"
+        ],
+        [
+          "Que veut boire l’amie ?",
+          "Thé noir",
+          "Chocolat chaud",
+          "Thé vert"
+        ],
+        [
+          "Qu’ajoute-t-elle à sa boisson ?",
+          "Du lait",
+          "Du miel",
+          "De la menthe"
+        ],
+        [
+          "Dans quel récipient le serveur doit-il apporter le thé ?",
+          "Une théière",
+          "Un bol",
+          "Un verre"
+        ],
+        [
+          "Quelle eau est commandée ?",
+          "Plate",
+          "Gazeuse",
+          "Aromatisée"
+        ],
+        [
+          "Quel est le numéro de leur table ?",
+          "Six",
+          "Huit",
+          "Dix"
+        ],
+        [
+          "Où sont-elles installées ?",
+          "En terrasse",
+          "Près du bar",
+          "À l’intérieur"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Avant d’acheter une limonade",
+      "texte": "— Carla, il nous faut de la limonade pour la fête de samedi.\n— On sera combien à Nyon ?\n— Douze. J’ai vu de grandes bouteilles à trois francs.\n— Regarde sur ton téléphone. Je t’ai envoyé une offre moins chère.\n— Ah oui ! Deux francs la bouteille si on prend une caisse. Tu sais si le magasin est ouvert ce soir ?\n— Oui, jusqu’à vingt heures.\n— Alors je passe en sortant du travail.",
+      "questions": [
+        [
+          "À qui parle-t-on de la fête ?",
+          "Carla",
+          "Anna",
+          "Mona"
+        ],
+        [
+          "Quelle boisson faut-il acheter ?",
+          "Limonade",
+          "Citronnade",
+          "Menthe"
+        ],
+        [
+          "Quel jour a lieu la fête ?",
+          "Samedi",
+          "Dimanche",
+          "Lundi"
+        ],
+        [
+          "Dans quelle ville ?",
+          "Nyon",
+          "Rolle",
+          "Morges"
+        ],
+        [
+          "Combien de personnes sont attendues ?",
+          "Douze",
+          "Treize",
+          "Quinze"
+        ],
+        [
+          "Quel est le premier prix annoncé ?",
+          "Trois francs",
+          "Cinq francs",
+          "Six francs"
+        ],
+        [
+          "Où peut-on voir l’offre de Carla ?",
+          "Ton téléphone",
+          "Le journal",
+          "La porte"
+        ],
+        [
+          "Combien coûte une bouteille par caisse ?",
+          "Deux francs",
+          "Huit francs",
+          "Quatre francs"
+        ],
+        [
+          "À quelle heure ferme le magasin ?",
+          "Vingt heures",
+          "Midi",
+          "Dix-sept heures"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "Deux possibilités · choisir une boisson",
+      "texte": "Bonjour, c’est Sonia sur Radio Sud. En juillet, je travaille dans un café à Nyon. Les clients demandent parfois une boisson au chocolat sans café. Je propose deux possibilités. Le matin, je mets du chocolat dans du lait chaud. L’après-midi, je sers le chocolat froid avec une boule de glace. Ma collègue Irène vous invite à goûter les deux boissons vendredi à dix-sept heures et demie.",
+      "questions": [
+        [
+          "Qui parle à la radio ?",
+          "Sonia",
+          "Michèle",
+          "Elsa"
+        ],
+        [
+          "Quelle station entend-on ?",
+          "Radio Sud",
+          "Radio Lac",
+          "Radio Midi"
+        ],
+        [
+          "Quel mois travaille-t-elle au café ?",
+          "Juillet",
+          "Août",
+          "Mai"
+        ],
+        [
+          "Dans quelle ville ?",
+          "Nyon",
+          "Sion",
+          "Vevey"
+        ],
+        [
+          "Dans quoi met-elle le chocolat le matin ?",
+          "Du lait chaud",
+          "De l’eau chaude",
+          "De la crème"
+        ],
+        [
+          "Avec quoi sert-elle le chocolat froid ?",
+          "Une boule de glace",
+          "Des fraises",
+          "De la cannelle"
+        ],
+        [
+          "Qui invite les clients ?",
+          "Irène",
+          "Cécile",
+          "Marie"
+        ],
+        [
+          "Quel jour a lieu la dégustation ?",
+          "Vendredi",
+          "Jeudi",
+          "Lundi"
+        ],
+        [
+          "À quelle heure peut-on venir ?",
+          "Dix-sept heures et demie",
+          "Treize heures",
+          "Neuf heures"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Faire un jus de pomme",
+      "texte": "Gaspard, pour le jus de pomme de jeudi, viens à huit heures au verger. Prends quatre kilos de fruits. Lave-les à l’eau froide. Coupe chaque fruit en deux. Mets les morceaux dans la machine. Verse le jus dans des bouteilles en verre. Enfin, colle la date sur chaque bouteille.",
+      "questions": [
+        [
+          "Qui va préparer le jus ?",
+          "Gaspard",
+          "Yanis",
+          "Alain"
+        ],
+        [
+          "De quel fruit s’agit-il ?",
+          "Pomme",
+          "Poire",
+          "Raisin"
+        ],
+        [
+          "Pour quel jour est prévu le jus ?",
+          "Jeudi",
+          "Mardi",
+          "Vendredi"
+        ],
+        [
+          "À quelle heure faut-il venir ?",
+          "Huit heures",
+          "Midi",
+          "Seize heures"
+        ],
+        [
+          "Où faut-il se rendre ?",
+          "Verger",
+          "Marché",
+          "Magasin"
+        ],
+        [
+          "Combien de kilos faut-il prendre ?",
+          "Quatre",
+          "Trois",
+          "Cinq"
+        ],
+        [
+          "Avec quoi faut-il laver les fruits ?",
+          "L’eau froide",
+          "L’eau chaude",
+          "L’eau salée"
+        ],
+        [
+          "Où faut-il mettre les morceaux ?",
+          "La machine",
+          "La casserole",
+          "Le panier"
+        ],
+        [
+          "En quelle matière sont les bouteilles ?",
+          "Verre",
+          "Plastique",
+          "Métal"
+        ],
+        [
+          "Que faut-il coller sur les bouteilles ?",
+          "La date",
+          "Le prix",
+          "Le prénom"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Un coup de main pour préparer du thé à la menthe",
+      "texte": "Bonjour Tania, c’est Odile. Lundi, je prépare le thé à la menthe pour le groupe. Tu peux m’apporter une théière ? La grande, sur le bureau de papa. J’en ai besoin à quatorze heures. Si je suis en retard, Michel peut t’ouvrir. Il est au premier étage. Dis-moi par courriel si tu peux venir.",
+      "questions": [
+        [
+          "À qui s’adresse le message ?",
+          "Tania",
+          "Camille",
+          "Clara"
+        ],
+        [
+          "Qui laisse le message ?",
+          "Odile",
+          "Maëlle",
+          "Julie"
+        ],
+        [
+          "Quel jour va-t-elle faire du thé ?",
+          "Lundi",
+          "Vendredi",
+          "Samedi"
+        ],
+        [
+          "À quoi sera le thé ?",
+          "La menthe",
+          "La bergamote",
+          "La pomme"
+        ],
+        [
+          "Que demande-t-elle à Tania ?",
+          "Une théière",
+          "Une tasse",
+          "Une carafe"
+        ],
+        [
+          "Où est cet objet ?",
+          "Le bureau de papa",
+          "La table du salon",
+          "Le buffet"
+        ],
+        [
+          "À quelle heure en a-t-elle besoin ?",
+          "Quatorze heures",
+          "Midi",
+          "Dix heures"
+        ],
+        [
+          "Qui peut ouvrir à Tania ?",
+          "Michel",
+          "André",
+          "Lucas"
+        ],
+        [
+          "À quel étage est cette personne ?",
+          "Premier étage",
+          "Deuxième étage",
+          "Rez-de-chaussée"
+        ],
+        [
+          "Comment Tania doit-elle répondre ?",
+          "Par courriel",
+          "Par téléphone",
+          "Par SMS"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le bar à jus à Morges",
+      "texte": "Au marché de Morges, suivez le mur rouge pour trouver notre bar à jus ! Gilles presse les fruits devant vous. Cette semaine, essayez le mélange orange et carotte. Le petit verre coûte trois francs. Pour chaque grand verre acheté, on vous offre une pomme. Ouvert tous les matins sauf le lundi.",
+      "questions": [
+        [
+          "Où est installé le bar à jus ?",
+          "Marché",
+          "Port",
+          "Stade"
+        ],
+        [
+          "Dans quelle ville ?",
+          "Morges",
+          "Nyon",
+          "Lausanne"
+        ],
+        [
+          "Quelle est la couleur du mur ?",
+          "Rouge",
+          "Bleu",
+          "Jaune"
+        ],
+        [
+          "Qui prépare les jus ?",
+          "Gilles",
+          "Mathieu",
+          "Luc"
+        ],
+        [
+          "Quel mélange est proposé cette semaine ?",
+          "Orange et carotte",
+          "Pomme et poire",
+          "Fraise et banane"
+        ],
+        [
+          "Combien coûte le petit verre ?",
+          "Trois francs",
+          "Cinq francs",
+          "Deux francs"
+        ],
+        [
+          "Que reçoit-on avec un grand verre ?",
+          "Une pomme",
+          "Un biscuit",
+          "Un croissant"
+        ],
+        [
+          "Quel jour le bar est-il fermé ?",
+          "Le lundi",
+          "Le dimanche",
+          "Le jeudi"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "La demande d’Emma Dupont",
+      "texte": "— Bonjour, j’ai reçu un SMS pour ma livraison de jeudi.\n— Vous êtes bien Emma Dupont ?\n— Oui. J’ai lu « eau gazeuse », mais je voulais de l’eau plate.\n— Je corrige. Vous gardez la caisse de douze bouteilles ?\n— Oui, en verre, s’il vous plaît. La livraison, c’est toujours à dix-sept heures ?\n— Oui. C’est vous qui ouvrez ?\n— Non, c’est Tania, la gardienne. Merci beaucoup !",
+      "questions": [
+        [
+          "Qu’a reçu la cliente ?",
+          "Un SMS",
+          "Un courriel",
+          "Une lettre"
+        ],
+        [
+          "Quel est le jour de livraison ?",
+          "Jeudi",
+          "Vendredi",
+          "Lundi"
+        ],
+        [
+          "Comment s’appelle la cliente ?",
+          "Emma Dupont",
+          "Elsa Dupuis",
+          "Emma Duval"
+        ],
+        [
+          "Quelle eau est indiquée dans le message ?",
+          "Eau gazeuse",
+          "Eau aromatisée",
+          "Eau de source"
+        ],
+        [
+          "Que voulait la cliente ?",
+          "L’eau plate",
+          "La limonade",
+          "La citronnade"
+        ],
+        [
+          "Combien y a-t-il de bouteilles ?",
+          "Douze",
+          "Huit",
+          "Six"
+        ],
+        [
+          "En quelle matière sont-elles ?",
+          "Verre",
+          "Plastique",
+          "Carton"
+        ],
+        [
+          "À quelle heure arrive la commande ?",
+          "Dix-sept heures",
+          "Midi",
+          "Seize heures"
+        ],
+        [
+          "Qui va ouvrir la porte ?",
+          "Tania",
+          "Mina",
+          "Célia"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Il fait très chaud",
+      "texte": "Bonjour à tous, c’est Emma, responsable du groupe de Nyon. Ce mardi, il fait très chaud. Pour la marche, prenez une gourde par personne. Emir vous donne de l’eau fraîche à treize heures près de la fontaine. La pause dure dix minutes. N’oubliez pas de boire !",
+      "questions": [
+        [
+          "Qui fait l’annonce ?",
+          "Emma",
+          "Paula",
+          "Josée"
+        ],
+        [
+          "De quelle ville vient le groupe ?",
+          "Nyon",
+          "Berne",
+          "Sion"
+        ],
+        [
+          "Quel jour a lieu la marche ?",
+          "Mardi",
+          "Dimanche",
+          "Lundi"
+        ],
+        [
+          "Quel temps fait-il ?",
+          "Très chaud",
+          "Très froid",
+          "Très humide"
+        ],
+        [
+          "Que doit prendre chaque personne ?",
+          "Une gourde",
+          "Un gobelet",
+          "Un bol"
+        ],
+        [
+          "Qui distribue la boisson ?",
+          "Emir",
+          "Malik",
+          "Lou"
+        ],
+        [
+          "Que va-t-on boire ?",
+          "L’eau fraîche",
+          "La tisane",
+          "La limonade"
+        ],
+        [
+          "À quelle heure ?",
+          "Treize heures",
+          "Midi",
+          "Quinze heures"
+        ],
+        [
+          "Où a lieu la pause ?",
+          "La fontaine",
+          "La gare",
+          "La forêt"
+        ],
+        [
+          "Combien de temps dure la pause ?",
+          "Dix minutes",
+          "Une demi-heure",
+          "Vingt minutes"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Remplir les carafes en équipe",
+      "texte": "— Rachid, tu es là mercredi à midi pour le repas ?\n— Oui, tu veux que je remplisse les carafes ?\n— Oui, avec de l’eau du robinet. On en met une par table.\n— Il y a combien de tables ?\n— Huit. Fatou distribue les verres.\n— Et pour les enfants, on a du jus ?\n— Oui, Sonia apporte du jus de pomme avec des biscuits.\n— Parfait. Je mets le jus au frais dès qu’elle arrive.",
+      "questions": [
+        [
+          "À qui demande-t-on de l’aide ?",
+          "Rachid",
+          "Émile",
+          "Jean"
+        ],
+        [
+          "Quel jour est le repas ?",
+          "Mercredi",
+          "Vendredi",
+          "Mardi"
+        ],
+        [
+          "À quelle heure Rachid est-il attendu ?",
+          "Midi",
+          "Dix heures",
+          "Dix-huit heures"
+        ],
+        [
+          "Que doit-il remplir ?",
+          "Les carafes",
+          "Les bouteilles",
+          "Les tasses"
+        ],
+        [
+          "Avec quelle boisson ?",
+          "L’eau du robinet",
+          "La limonade",
+          "La tisane"
+        ],
+        [
+          "Combien de tables faut-il préparer ?",
+          "Huit",
+          "Trois",
+          "Dix"
+        ],
+        [
+          "Qui distribue les verres ?",
+          "Fatou",
+          "Léa",
+          "Éva"
+        ],
+        [
+          "Qui apporte le jus ?",
+          "Sonia",
+          "Julie",
+          "Natacha"
+        ],
+        [
+          "À quel fruit est le jus ?",
+          "Pomme",
+          "Raisin",
+          "Poire"
+        ],
+        [
+          "Que va-t-on manger avec le jus ?",
+          "Des biscuits",
+          "Des bonbons",
+          "Des fruits"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Commander une boisson froide à Morges",
+      "texte": "— Allô Inès, c’est Camille. Je suis à Morges, au café de la gare. Tu arrives bientôt ?\n— Dans vingt minutes. Je suis encore en bus.\n— Je te commande une boisson froide ?\n— Oui, un jus sans sucre ajouté, comme mon cousin.\n— Ici, ils ajoutent toujours du sucre dans les jus.\n— Alors prends-moi de l’eau plate, s’il te plaît.\n— Ça marche, à tout à l’heure !",
+      "questions": [
+        [
+          "Qui reçoit l’appel ?",
+          "Inès",
+          "Marie",
+          "Justine"
+        ],
+        [
+          "Qui téléphone ?",
+          "Camille",
+          "Christine",
+          "Laurence"
+        ],
+        [
+          "Dans quelle ville attend Camille ?",
+          "Morges",
+          "Bulle",
+          "Payerne"
+        ],
+        [
+          "Dans quel commerce est-elle ?",
+          "Café",
+          "Kiosque",
+          "Restaurant"
+        ],
+        [
+          "Dans combien de temps Inès va-t-elle arriver ?",
+          "Vingt minutes",
+          "Une heure",
+          "Cinq minutes"
+        ],
+        [
+          "Comment voyage-t-elle ?",
+          "En bus",
+          "En train",
+          "En voiture"
+        ],
+        [
+          "Quelle température de boisson propose Camille ?",
+          "Froide",
+          "Chaude",
+          "Tiède"
+        ],
+        [
+          "De qui Inès parle-t-elle en donnant sa préférence ?",
+          "Mon cousin",
+          "Ma sœur",
+          "Mon voisin"
+        ],
+        [
+          "Qu’ajoute-t-on dans les jus ?",
+          "Sucre",
+          "Lait",
+          "Sirop"
+        ],
+        [
+          "Quelle boisson Inès choisit-elle finalement ?",
+          "De l’eau plate",
+          "Du thé glacé",
+          "Du café noir"
+        ]
+      ]
+    }
   ],
   "marche": [
-    {"type": "Dialogue", "titre": "Le dernier panier du marché", "texte": "— Il vous reste des fraises ?\n— Oui, deux barquettes, mais elles sont très mûres.\n— Parfait, c’est pour de la confiture. Elles coûtent combien ?\n— Six francs pour les deux. Je vous donne aussi ces pommes.\n— Merci ! Et les carottes, c’est de la région ?\n— Oui, de ma ferme à Saxon.\n— Je vais en prendre un kilo.\n— Voilà. Le marché ferme à midi, vous êtes ma dernière cliente !", "questions": [["Que demande la cliente en premier ?", "Des fraises"], ["Combien reste-t-il de barquettes ?", "Deux"], ["Que va préparer la cliente ?", "De la confiture"], ["Quel est le prix des fruits rouges ?", "Six francs"], ["Quel fruit est offert ?", "Pommes"], ["Où est la ferme ?", "À Saxon"], ["Quelle quantité de carottes veut la cliente ?", "Un kilo"], ["À quelle heure ferme le marché ?", "À midi"]]},
-    {"type": "Dialogue", "titre": "Laver les carottes en équipe", "texte": "— Léo, tu peux venir vendredi à neuf heures et demie ?\n— Oui. C’est moi qui vais laver les carottes ?\n— Exactement. Et moi, je vais couper les concombres.\n— Tu sais combien de temps on a pour ça ?\n— Une heure. Après, on retrouve Coralie pour la pause.\n— Et pour la pause, qui a tout prévu ?\n— C’est Marc. Cette fois, on aura du thé à la menthe !\n— Parfait. Je prends les gobelets et les serviettes.", "questions": [["Qui doit venir aider ?", "Léo"], ["Quel jour ?", "vendredi"], ["À quelle heure ?", "neuf heures et demie"], ["Que doit faire Léo ?", "laver les carottes"], ["Que va faire l’autre personne ?", "couper les concombres"], ["De combien de temps disposent-ils ?", "Une heure"], ["Qui va les retrouver pendant la pause ?", "Coralie"], ["Qui organise la pause ?", "Marc"], ["Qu’y aura-t-il à la pause ?", "du thé à la menthe"], ["Que va prendre Léo ?", "Les gobelets et les serviettes"]]},
-    {"type": "Dialogue", "titre": "La récolte est très bonne", "texte": "— Tu as des nouvelles pour jeudi ?\n— Oui, Mathilde vient de me prévenir. La récolte est très bonne.\n— Tu as pensé à une solution ?\n— On pourrait peut-être partager les courgettes avec les voisins.\n— C’est une bonne idée. Qui va prévenir les personnes inscrites ?\n— Je m’en occupe. Tu peux appeler Laurie, toi ?\n— D’accord. Je préfère appeler à quatorze heures. Avant, Laurie travaille.\n— Très bien. Après ça, laisse-moi un courriel pour me dire si tout va bien.", "questions": [["De quel jour parle-t-on ?", "jeudi"], ["Qui vient de donner des nouvelles ?", "Mathilde"], ["Qu’apprend-on ?", "La récolte est très bonne"], ["Quelle solution est proposée ?", "partager les courgettes avec les voisins"], ["Qui faut-il prévenir ?", "les personnes inscrites"], ["Quelle personne faut-il appeler ?", "Laurie"], ["À quelle heure est prévu l’appel ?", "quatorze heures"], ["Pourquoi attendre cette heure ?", "Laurie travaille"], ["Que faut-il laisser après l’appel ?", "un courriel"]]},
-    {"type": "Dialogue", "titre": "Acheter des fruits mûrs · le conseil de Mika", "texte": "— Mika, tu as un moment ?\n— Oui, je suis dans le bus. J’ai encore dix minutes avant mon arrêt.\n— Je suis au marché pour acheter des fruits mûrs. Les poires sont trop dures.\n— Il y a quelqu’un avec toi ?\n— Avec ma sœur. Tu as une idée ?\n— J’ai une idée. Tu pourrais choisir des pêches.\n— Merci, je vais essayer. On se retrouve toujours à onze heures ?\n— Oui, sous le grand arbre. Tu me raconteras !", "questions": [["Qui donne un conseil ?", "Mika"], ["Où se trouve cette personne ?", "Dans le bus"], ["Combien de temps lui reste-t-il avant son arrêt ?", "dix minutes"], ["Où est la personne qui demande de l’aide ?", "au marché"], ["Quel est son but ?", "acheter des fruits mûrs"], ["Quelle difficulté explique-t-elle ?", "Les poires sont trop dures"], ["Qui l’accompagne ?", "ma sœur"], ["Quelle solution entend-on ?", "choisir des pêches"], ["À quelle heure vont-ils se retrouver ?", "onze heures"], ["Où est leur rendez-vous ?", "sous le grand arbre"]]},
-    {"type": "Dialogue", "titre": "Ramasser les fraises", "texte": "— Tu travailles ou tu es libre mercredi ?\n— Peut-être, tu veux faire quoi ?\n— Je dois ramasser les fraises. Tu peux venir à dix-sept heures ?\n— Ça marche ! Qu’est-ce que je prends ?\n— Oui, il nous faut un petit panier. Regarde au fond du garage.\n— Je vais voir. Je viens avec Pablo, ça va ?\n— Bien sûr ! Je vous retrouve sous le grand arbre. Vous venez comment ?\n— On arrive en tram.", "questions": [["Quel jour demande-t-on de l’aide ?", "mercredi"], ["Quelle est la tâche prévue ?", "ramasser les fraises"], ["À quelle heure faut-il venir ?", "dix-sept heures"], ["Que faut-il apporter ?", "un petit panier"], ["Où faut-il chercher ?", "au fond du garage"], ["Qui vient aussi ?", "Pablo"], ["Où est le rendez-vous ?", "sous le grand arbre"], ["Comment arrivent les deux personnes ?", "en tram"]]},
-    {"type": "Portrait", "titre": "Deux possibilités · les fruits et les légumes", "texte": "Je m’appelle Pierre, j’ai vingt-cinq ans et je vis à Martigny. Avec Sofia, on se voit le vendredi. On n’est pas toujours du même avis. Sofia veut acheter des haricots. Moi, j’aimerais mieux prendre des petits pois. Pour choisir, on a besoin de l’avis d’Aline. On se retrouve à vingt heures pour décider ensemble.", "questions": [["Qui parle ?", "Pierre"], ["Quel âge a cette personne ?", "vingt-cinq ans"], ["Où habite-t-elle ?", "Martigny"], ["Quel est le prénom de la personne qu’elle voit chaque semaine ?", "Sofia"], ["Quel jour se voient-elles ?", "vendredi"], ["Que veut faire Sofia ?", "acheter des haricots"], ["Quelle est l’autre proposition ?", "prendre des petits pois"], ["À qui vont-elles demander un avis ?", "Aline"], ["À quelle heure vont-elles se retrouver ?", "vingt heures"]]},
-    {"type": "Dialogue", "titre": "Le vendeur de légumes à Fribourg", "texte": "— Excusez-moi, je suis bien au marché couvert ?\n— Oui. C’est la première fois que vous venez à Fribourg ?\n— Oui, je cherche le vendeur de légumes. C’est loin à pied ?\n— Non, encore deux minutes. Vous voyez une affiche jaune ?\n— Très bien, et ensuite ?\n— Allez à droite. Tenez, ma collègue peut vous accompagner.\n— Son prénom, s’il vous plaît ?\n— André. Elle porte des lunettes bleues. Elle connaît bien les lieux.", "questions": [["Où commence la conversation ?", "au marché couvert"], ["De quelle ville parle-t-on ?", "Fribourg"], ["Que cherche la personne ?", "le vendeur de légumes"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "une affiche jaune"], ["Dans quelle direction faut-il aller ?", "à droite"], ["Comment s’appelle la collègue ?", "André"], ["À quoi peut-on la reconnaître ?", "des lunettes bleues"]]},
-    {"type": "Annonce", "titre": "Choisir un melon mûr", "texte": "À la maison de quartier de Martigny, on apprend à choisir un melon mûr. Julia vous montre comment faire mardi à dix-huit heures. Rendez-vous dans la salle deux, derrière la cafétéria. Pour participer, apportez un melon jaune. La séance coûte sept francs. Attention, il reste seulement douze places. Inscrivez-vous auprès d’Iris.", "questions": [["Dans quelle ville a lieu cette activité ?", "Martigny"], ["Que va-t-on apprendre ?", "choisir un melon mûr"], ["Qui va faire la démonstration ?", "Julia"], ["Quel jour ?", "mardi"], ["À quelle heure ?", "dix-huit heures"], ["Dans quelle salle ?", "deux"], ["Où se trouve la salle ?", "derrière la cafétéria"], ["Que faut-il apporter ?", "un melon jaune"], ["Quel est le prix ?", "sept francs"], ["Combien de places reste-t-il ?", "douze"], ["Qui prend les inscriptions ?", "Iris"]]},
-    {"type": "Dialogue", "titre": "Le carnet de Sonia · Les fruits et les légumes", "texte": "— Sonia, tu as bien noté ma demande ?\n— Oui, sur la page de lundi. Attends, je prends mon carnet.\n— Tu peux me répéter ça lentement ?\n— J’ai mis des poires. C’est juste ?\n— Tu confonds avec quelqu’un d’autre. J’ai demandé des pommes rouges !\n— Excuse-moi, c’est la demande de Sam. Je change ça tout de suite.\n— Merci. Tu peux prévenir Pablo aussi ?\n— Oui, je passe chez Pablo à treize heures, en sortant du travail.", "questions": [["Qui a le carnet ?", "Sonia"], ["Sur la page de quel jour est la note ?", "lundi"], ["Qu’est-ce qui est écrit au début ?", "des poires"], ["Quelle est la bonne demande ?", "des pommes rouges"], ["À qui correspond la première demande ?", "Sam"], ["Qui faut-il aussi prévenir ?", "Pablo"], ["À quelle heure est prévue la visite ?", "treize heures"], ["Après quelle activité ?", "En sortant du travail"]]},
-    {"type": "Conseil", "titre": "Le poids des légumes à vérifier", "texte": "Vous écoutez Radio Cité. Au micro, Jean. Voici le conseil de Laurent, qui habite à Martigny. « Avant de payer à la caisse, je préfère vérifier le poids des légumes. J’ai appris ça avec mon amie. » Un conseil à retenir ! Appelez la radio avant dimanche. Laissez un message de trente secondes avec votre prénom.", "questions": [["Quelle radio entend-on ?", "Radio Cité"], ["Qui est au micro ?", "Jean"], ["Qui donne le conseil ?", "Laurent"], ["Où habite cette personne ?", "Martigny"], ["Que conseille-t-elle de vérifier ?", "le poids des légumes"], ["Avant de faire quoi ?", "payer à la caisse"], ["Avec qui a-t-elle appris cela ?", "mon amie"], ["Jusqu’à quel jour peut-on participer ?", "dimanche"], ["Quelle est la durée du message demandé ?", "trente secondes"], ["Quelle information personnelle faut-il donner ?", "Prénom"]]}
+    {
+      "type": "Dialogue",
+      "titre": "Le dernier panier du marché",
+      "texte": "— Il vous reste des fraises ?\n— Oui, deux barquettes, mais elles sont très mûres.\n— Parfait, c’est pour de la confiture. Elles coûtent combien ?\n— Six francs pour les deux. Je vous donne aussi ces pommes.\n— Merci ! Et les carottes, c’est de la région ?\n— Oui, de ma ferme à Saxon.\n— Je vais en prendre un kilo.\n— Voilà. Le marché ferme à midi, vous êtes ma dernière cliente !",
+      "questions": [
+        [
+          "Que demande la cliente en premier ?",
+          "Des fraises",
+          "Des framboises",
+          "Des cerises"
+        ],
+        [
+          "Combien reste-t-il de barquettes ?",
+          "Deux",
+          "Trois",
+          "Cinq"
+        ],
+        [
+          "Que va préparer la cliente ?",
+          "De la confiture",
+          "Une tarte",
+          "Un jus"
+        ],
+        [
+          "Quel est le prix des fruits rouges ?",
+          "Six francs",
+          "Quatre francs",
+          "Dix francs"
+        ],
+        [
+          "Quel fruit est offert ?",
+          "Pommes",
+          "Abricots",
+          "Prunes"
+        ],
+        [
+          "Où est la ferme ?",
+          "À Saxon",
+          "À Martigny",
+          "À Sion"
+        ],
+        [
+          "Quelle quantité de carottes veut la cliente ?",
+          "Un kilo",
+          "Trois kilos",
+          "Cinq cents grammes"
+        ],
+        [
+          "À quelle heure ferme le marché ?",
+          "À midi",
+          "À seize heures",
+          "À dix heures"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Laver les carottes en équipe",
+      "texte": "— Léo, tu viens aider à préparer les crudités vendredi ?\n— Oui, je peux être là à neuf heures et demie. Qu’est-ce que je fais ?\n— Lave les carottes et mets-les dans le saladier blanc.\n— Je les coupe aussi ?\n— Non, Coralie va les râper. Pendant ce temps, coupe les concombres en rondelles.\n— Il reste combien de temps avant le départ ?\n— Une heure. Marc apporte les boîtes pour le pique-nique.\n— D’accord. Je prends mon grand couteau.",
+      "questions": [
+        [
+          "Qui vient aider ?",
+          "Léo",
+          "Jean",
+          "Loïc"
+        ],
+        [
+          "Quel jour vont-ils cuisiner ?",
+          "Vendredi",
+          "Mardi",
+          "Jeudi"
+        ],
+        [
+          "À quelle heure peut-il arriver ?",
+          "Neuf heures et demie",
+          "Midi",
+          "Onze heures"
+        ],
+        [
+          "Que doit-il laver ?",
+          "Les carottes",
+          "Les radis",
+          "Les tomates"
+        ],
+        [
+          "Où doit-il mettre les légumes lavés ?",
+          "Le saladier blanc",
+          "Le plat bleu",
+          "Le panier"
+        ],
+        [
+          "Qui va les râper ?",
+          "Coralie",
+          "Margot",
+          "Alice"
+        ],
+        [
+          "Quels légumes faut-il couper en rondelles ?",
+          "Les concombres",
+          "Les poivrons",
+          "Les oignons"
+        ],
+        [
+          "De combien de temps disposent-ils ?",
+          "Une heure",
+          "Deux heures",
+          "Un quart d’heure"
+        ],
+        [
+          "Qui apporte les boîtes ?",
+          "Marc",
+          "Joël",
+          "Pierre"
+        ],
+        [
+          "Pour quelle occasion préparent-ils ces légumes ?",
+          "Pique-nique",
+          "Buffet",
+          "Marché"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La récolte est très bonne",
+      "texte": "Aux habitants du quartier, une bonne nouvelle ! Mathilde a beaucoup de courgettes dans son jardin. La récolte est très bonne. Elle propose de la partager avec les voisins. Pour recevoir un panier, écrivez à Laurie par courriel. Les personnes inscrites peuvent venir jeudi à quatorze heures, devant le jardin.",
+      "questions": [
+        [
+          "Qui offre une partie de sa récolte ?",
+          "Mathilde",
+          "Irène",
+          "Mona"
+        ],
+        [
+          "Quel légume peut-on recevoir ?",
+          "Courgettes",
+          "Carottes",
+          "Fraises"
+        ],
+        [
+          "Où pousse-t-il ?",
+          "Jardin",
+          "Verger",
+          "Champ"
+        ],
+        [
+          "Comment est la récolte cette année ?",
+          "Très bonne",
+          "En retard",
+          "Très petite"
+        ],
+        [
+          "À qui s’adresse cette offre ?",
+          "Les voisins",
+          "Les restaurants",
+          "Les écoles"
+        ],
+        [
+          "À qui faut-il écrire ?",
+          "Laurie",
+          "Jade",
+          "Amina"
+        ],
+        [
+          "Comment faut-il s’inscrire ?",
+          "Courriel",
+          "SMS",
+          "Courrier"
+        ],
+        [
+          "Quel jour faut-il venir ?",
+          "Jeudi",
+          "Mardi",
+          "Lundi"
+        ],
+        [
+          "À quelle heure commence la distribution ?",
+          "Quatorze heures",
+          "Midi",
+          "Dix heures"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Acheter des fruits mûrs · le conseil de Mika",
+      "texte": "— Mika, tu peux me conseiller ?\n— Je suis dans le bus. J’ai dix minutes avant mon arrêt. Dis-moi.\n— Je suis au marché. Je veux des fruits pour la salade de fruits de ma sœur.\n— Tu as vu les poires du premier stand ?\n— Oui, elles sont trop dures. On les mange ce midi !\n— Alors choisis des pêches. Prends celles qui sentent bon.\n— Bonne idée ! Tu me rejoins à onze heures ?\n— Oui, sous le grand arbre. Garde-moi une pêche !",
+      "questions": [
+        [
+          "À qui demande-t-on un conseil ?",
+          "Mika",
+          "Albert",
+          "Paul"
+        ],
+        [
+          "Où est Mika ?",
+          "Dans le bus",
+          "À la maison",
+          "Au bureau"
+        ],
+        [
+          "Combien de temps peut-il parler ?",
+          "Dix minutes",
+          "Une heure",
+          "Une demi-heure"
+        ],
+        [
+          "Où est la personne qui appelle ?",
+          "Au marché",
+          "Au supermarché",
+          "À la ferme"
+        ],
+        [
+          "Pour qui prépare-t-elle la salade de fruits ?",
+          "Ma sœur",
+          "Ma fille",
+          "Ma tante"
+        ],
+        [
+          "Quels fruits voit-on au premier stand ?",
+          "Poires",
+          "Prunes",
+          "Cerises"
+        ],
+        [
+          "Pourquoi ces fruits ne conviennent-ils pas ?",
+          "Trop dures",
+          "Trop petites",
+          "Trop chères"
+        ],
+        [
+          "Quels fruits conseille Mika ?",
+          "Des pêches",
+          "Des pommes",
+          "Des figues"
+        ],
+        [
+          "À quelle heure est le rendez-vous ?",
+          "Onze heures",
+          "Neuf heures",
+          "Treize heures"
+        ],
+        [
+          "Où vont-ils se retrouver ?",
+          "Sous le grand arbre",
+          "Devant la mairie",
+          "Près du pont"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Ramasser les fraises",
+      "texte": "Bonjour Pablo, c’est Sara. Pour ramasser les fraises mercredi, pense à prendre un petit panier. Il est au fond du garage. Je viens en tram et je t’attends sous le grand arbre à dix-sept heures. On va faire une belle tarte ensemble !",
+      "questions": [
+        [
+          "Qui reçoit le message ?",
+          "Pablo",
+          "Paul",
+          "Victor"
+        ],
+        [
+          "Qui téléphone ?",
+          "Sara",
+          "Marie",
+          "Lisa"
+        ],
+        [
+          "Quels fruits vont-ils ramasser ?",
+          "Fraises",
+          "Pommes",
+          "Poires"
+        ],
+        [
+          "Quel jour est prévue la cueillette ?",
+          "Mercredi",
+          "Samedi",
+          "Vendredi"
+        ],
+        [
+          "Quel objet faut-il apporter ?",
+          "Un petit panier",
+          "Une boîte en fer",
+          "Un sac à dos"
+        ],
+        [
+          "Où faut-il chercher cet objet ?",
+          "Au fond du garage",
+          "Dans la cuisine",
+          "À la cave"
+        ],
+        [
+          "Comment vient Sara ?",
+          "En tram",
+          "En train",
+          "À pied"
+        ],
+        [
+          "Où va-t-elle attendre Pablo ?",
+          "Sous le grand arbre",
+          "Près de la poste",
+          "Devant le magasin"
+        ],
+        [
+          "À quelle heure ?",
+          "Dix-sept heures",
+          "Midi",
+          "Seize heures"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "Deux possibilités · les fruits et les légumes",
+      "texte": "Je m’appelle Pierre, j’ai vingt-cinq ans. Le vendredi, je vais au marché de Martigny avec Sofia. On prend toujours un légume vert pour le repas du soir. Aujourd’hui, j’ai envie de haricots. Sofia préfère les petits pois. On prend les deux ! Ce soir, c’est Aline qui cuisine. On mange à vingt heures.",
+      "questions": [
+        [
+          "Qui raconte sa sortie ?",
+          "Pierre",
+          "Luc",
+          "Marc"
+        ],
+        [
+          "Quel âge a-t-il ?",
+          "Vingt-cinq ans",
+          "Trente ans",
+          "Quarante ans"
+        ],
+        [
+          "Quel jour va-t-il au marché ?",
+          "Vendredi",
+          "Mardi",
+          "Dimanche"
+        ],
+        [
+          "Dans quelle ville ?",
+          "Martigny",
+          "Rolle",
+          "Sion"
+        ],
+        [
+          "Avec qui va-t-il au marché ?",
+          "Sofia",
+          "Emma",
+          "Julie"
+        ],
+        [
+          "Que veut manger Pierre ?",
+          "Haricots",
+          "Poireaux",
+          "Choux"
+        ],
+        [
+          "Que préfère Sofia ?",
+          "Petits pois",
+          "Épinards",
+          "Brocolis"
+        ],
+        [
+          "Qui prépare le repas ?",
+          "Aline",
+          "Nelly",
+          "Sophie"
+        ],
+        [
+          "À quelle heure mangent-ils ?",
+          "Vingt heures",
+          "Dix-neuf heures",
+          "Midi"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le vendeur de légumes à Fribourg",
+      "texte": "— Bonjour, je cherche le vendeur de légumes du marché couvert de Fribourg.\n— André ? Avec des lunettes bleues ?\n— Oui ! Je lui ai réservé deux kilos de pommes de terre.\n— Son stand a changé de place. Regardez l’affiche jaune à l’entrée.\n— Il est juste en dessous ?\n— Non. Tournez à droite et avancez jusqu’au stand de fromage. Il est à côté.\n— Merci, je le vois maintenant !",
+      "questions": [
+        [
+          "Que vend la personne recherchée ?",
+          "Légumes",
+          "Fruits",
+          "Fleurs"
+        ],
+        [
+          "Dans quelle ville est le marché ?",
+          "Fribourg",
+          "Berne",
+          "Montreux"
+        ],
+        [
+          "Quel est le prénom du vendeur ?",
+          "André",
+          "Arthur",
+          "Hugo"
+        ],
+        [
+          "À quoi le reconnaît-on ?",
+          "Lunettes bleues",
+          "Bottes jaunes",
+          "Gants blancs"
+        ],
+        [
+          "Quelle quantité est réservée ?",
+          "Deux kilos",
+          "Un kilo",
+          "Cinq kilos"
+        ],
+        [
+          "Quel produit la personne a-t-elle réservé ?",
+          "Pommes de terre",
+          "Petits pois",
+          "Champignons"
+        ],
+        [
+          "Quel repère faut-il chercher à l’entrée ?",
+          "L’affiche jaune",
+          "Le banc gris",
+          "Le panneau bleu"
+        ],
+        [
+          "De quel côté faut-il tourner ?",
+          "À droite",
+          "À gauche",
+          "Vers la sortie"
+        ],
+        [
+          "À côté de quel stand se trouve le vendeur ?",
+          "Fromage",
+          "Pain",
+          "Miel"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Choisir un melon mûr",
+      "texte": "À Martigny, apprenez à choisir un melon bien mûr avec Julia ! Venez mardi à dix-huit heures à la maison de quartier. L’atelier a lieu en salle deux, derrière la cafétéria. Vous allez sentir, toucher et goûter un melon jaune. Le prix est de sept francs par personne. Le groupe est limité à douze personnes. Réservez votre place auprès d’Iris !",
+      "questions": [
+        [
+          "Dans quelle ville a lieu l’atelier ?",
+          "Martigny",
+          "Sion",
+          "Bâle"
+        ],
+        [
+          "Quel fruit va-t-on apprendre à choisir ?",
+          "Melon",
+          "Ananas",
+          "Citron"
+        ],
+        [
+          "Qui anime l’atelier ?",
+          "Julia",
+          "Lisa",
+          "Anna"
+        ],
+        [
+          "Quel jour va-t-il avoir lieu ?",
+          "Mardi",
+          "Vendredi",
+          "Lundi"
+        ],
+        [
+          "À quelle heure ?",
+          "Dix-huit heures",
+          "Midi",
+          "Seize heures"
+        ],
+        [
+          "Quel est le numéro de salle ?",
+          "Deux",
+          "Trois",
+          "Cinq"
+        ],
+        [
+          "Derrière quel endroit est la salle ?",
+          "La cafétéria",
+          "La bibliothèque",
+          "La poste"
+        ],
+        [
+          "De quelle couleur est le fruit à goûter ?",
+          "Jaune",
+          "Vert",
+          "Orange"
+        ],
+        [
+          "Quel est le prix de l’atelier ?",
+          "Sept francs",
+          "Quinze francs",
+          "Vingt francs"
+        ],
+        [
+          "Combien de personnes peuvent participer au maximum ?",
+          "Douze",
+          "Six",
+          "Quatre"
+        ],
+        [
+          "Qui prend les inscriptions ?",
+          "Iris",
+          "Ana",
+          "Ève"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le carnet de Sonia · Les fruits et les légumes",
+      "texte": "— Sonia, dans ton carnet, qu’est-ce qu’on doit acheter pour lundi ?\n— J’ai écrit des poires et du raisin. C’est pour le goûter de Sam ?\n— Oui, mais finalement, il préfère des pommes rouges.\n— D’accord, je remplace les poires. On garde le raisin ?\n— Oui. Pablo passe prendre les fruits à treize heures.\n— Oh, moi je travaille ce jour-là !\n— On peut tout acheter ce soir, en sortant du travail.\n— Bonne idée, je prends mon panier.",
+      "questions": [
+        [
+          "À qui appartient le carnet ?",
+          "Sonia",
+          "Emma",
+          "Clara"
+        ],
+        [
+          "Pour quel jour faut-il des fruits ?",
+          "Lundi",
+          "Mardi",
+          "Samedi"
+        ],
+        [
+          "Quels fruits sont notés avec le raisin ?",
+          "Des poires",
+          "Des oranges",
+          "Des bananes"
+        ],
+        [
+          "Pour qui est le goûter ?",
+          "Sam",
+          "Lou",
+          "Jo"
+        ],
+        [
+          "Que préfère finalement cette personne ?",
+          "Des pommes rouges",
+          "Des prunes jaunes",
+          "Des cerises noires"
+        ],
+        [
+          "Qui va passer prendre les fruits ?",
+          "Pablo",
+          "Tom",
+          "Noé"
+        ],
+        [
+          "À quelle heure va-t-il passer ?",
+          "Treize heures",
+          "Dix heures",
+          "Seize heures"
+        ],
+        [
+          "Quand vont-ils faire les achats ce soir ?",
+          "En sortant du travail",
+          "Avant le déjeuner",
+          "À la pause de midi"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le poids des légumes à vérifier",
+      "texte": "Au magasin de Martigny, Laurent vous explique comment peser les légumes. Prenez un sac en papier. Mettez seulement les tomates dedans. Posez le sac sur la balance. Sur l’écran, appuyez sur la photo du bon légume. Vérifiez le poids. Pour cet exemple, on lit cinq cents grammes. L’étiquette sort à gauche. Collez-la sur le sac et allez payer à la caisse.",
+      "questions": [
+        [
+          "Dans quelle ville se trouve le magasin ?",
+          "Martigny",
+          "Morges",
+          "Sierre"
+        ],
+        [
+          "Qui explique les étapes ?",
+          "Laurent",
+          "Paul",
+          "Mario"
+        ],
+        [
+          "En quelle matière est le sac ?",
+          "Papier",
+          "Plastique",
+          "Tissu"
+        ],
+        [
+          "Que faut-il y mettre dans cet exemple ?",
+          "Les tomates",
+          "Les oignons",
+          "Les pommes"
+        ],
+        [
+          "Où faut-il poser le sac ?",
+          "La balance",
+          "Le comptoir",
+          "Le tapis"
+        ],
+        [
+          "Sur quoi faut-il appuyer à l’écran ?",
+          "Photo",
+          "Flèche",
+          "Croix"
+        ],
+        [
+          "Que faut-il vérifier ?",
+          "Poids",
+          "Nom",
+          "Numéro"
+        ],
+        [
+          "Quel résultat voit-on dans l’exemple ?",
+          "Cinq cents grammes",
+          "Un kilo",
+          "Deux kilos"
+        ],
+        [
+          "De quel côté sort l’étiquette ?",
+          "À gauche",
+          "À droite",
+          "En haut"
+        ],
+        [
+          "Sur quoi faut-il la coller ?",
+          "Le sac",
+          "Le panier",
+          "La carte"
+        ],
+        [
+          "Où faut-il aller payer ?",
+          "À la caisse",
+          "Au bureau",
+          "À l’entrée"
+        ]
+      ]
+    }
   ]
 }
