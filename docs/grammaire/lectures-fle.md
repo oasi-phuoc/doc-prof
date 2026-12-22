@@ -21,7 +21,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.1 · Faire connaissance | L’identité<br>Les nationalités<br>Les métiers | — |
 | A1.2 · Parler de sa famille | La famille<br>La situation familiale<br>La famille élargie | — |
 | A1.3 · Décrire une personne | Le portrait physique | — |
-| A1.4 · Le temps | Les jours, les mois et les années (texte seul)<br>Les quatre saisons (texte seul)<br>Lire l’heure sur un cadran (texte seul) | — |
+| A1.4 · Le temps | Les jours, les mois et les années<br>Les quatre saisons (texte seul)<br>Lire l’heure sur un cadran (texte seul) | — |
 | A1.5 · Les invitations | Les invitations<br>Le buffet | — |
 | A1.6 · J’habite dans un appartement. | L’adresse<br>Les types de logement<br>Les pièces et l’extérieur | — |
 | A1.7 · Ça ne marche pas ! | Les appareils de la maison<br>Les réparateurs<br>Les pannes et les problèmes domestiques | — |
@@ -75,36 +75,6 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 ## Illustrations en attente
 
 Une image individuelle par situation, commune aux deux niveaux. Les descriptions sont réservées aux paramètres de la fiche. Pour les choix illustrés, associer chaque proposition à la question et à sa scène avant de mélanger les réponses. Les fiches en texte seul proposent le QCM texte et la réponse en phrase.
-
-### A1.4 · Les jours, les mois et les années
-
-| Situation | Description de l’image à créer |
-| --- | --- |
-| 1. Avant le départ de Genève | Ismaïl prépare son sac de voyage à Genève avec un sandwich et le programme de la classe illustré par une palette et un rideau de théâtre, sans mots. |
-| 2. La chaise de la première rangée | À Sion, Léa à la guitare et son frère au piano répètent sur une petite scène. Au premier rang une chaise libre attend un invité. |
-| 3. Une date à entourer | Mme Leal, passeport posé à côté d’un agenda ouvert, barre une case et regarde le téléphone dans sa main. Vue sur une rue de Martigny. |
-| 4. Les deux agendas | Les deux sœurs comparent des agendas sur la table d’un café de Neuchâtel. Deux samedis libres sur le premier, une seule case libre sur l’autre. |
-| 5. Le sac de la bibliothèque | Noé glisse deux livres dans un sac ouvert. Un ticket de prêt et un calendrier mural dont la dernière case du mois est entourée se trouvent près de lui. |
-| 6. La carte de la patinoire | Une jeune fille avec des patins sur l’épaule compare deux documents au guichet de la patinoire, près d’une petite imprimante. Masquer les données personnelles. |
-| 7. Le dernier pot du frigo | Dans une cuisine de crèche, une employée range deux pots de yaourt marqués par une fraise et une poire. Deux petites cuillères attendent près du frigo. |
-| 8. La tournée de minuit | Un chauffeur souriant au volant d’un bus lausannois à l’arrêt, des passagers en tenue de fête et des lumières de ville dans la nuit. |
-| 9. Le coin des objets trouvés | À la caisse d’une piscine, une nageuse parle avec une employée. Un sac de sport fermé repose sur une étagère derrière le comptoir. |
-| 10. La tournée du pain | Une boulangère tend un pain à un habitant devant une camionnette ouverte, avec quelques chalets valaisans en arrière-plan. |
-| 11. Un samedi pour le jardin | Deux voisins devant un tableau de jardin collectif, l’une inscrit son nom, l’autre tient deux seaux. Planches de légumes et outils en arrière-plan. |
-| 12. Une photo pour papi | Un jeune homme assemble deux photos de baignade prises au même endroit sur les rives du Léman, l’une sur papier un peu passé et l’autre récente. |
-| 13. La machine du sous-sol | Dans la buanderie d’un immeuble, une habitante avec une corbeille de linge consulte le planning au mur près du lave-linge fermé. |
-| 14. Un papier sous la porte | Une voisine glisse une feuille sous une porte, des cartons de déménagement sont empilés sur le palier et un trousseau pend à son sac. |
-| 15. La petite annonce de Nora | Dans un appartement fribourgeois, un chat attend près d’un bol et d’une fenêtre. Une femme remet des clés à deux voisins. |
-| 16. Un mois très court | Un père et sa fille préparent des cartes de naissance près d’un berceau. La fillette dessine un ourson. Un calendrier est posé sur la table. |
-| 17. Le bon de la librairie | Sur une table, une lectrice vérifie un bon en papier et sort une pièce de sa poche près d’une bande dessinée aux couleurs vives. |
-| 18. Les sacs verts | Un concierge accroche une feuille dans un hall d’immeuble. Dehors, un habitant remplit un sac vert de feuilles mortes à côté d’une allée dégagée. |
-| 19. Un message pour la fanfare | Un musicien range sa trompette dans un étui devant un agenda ouvert sur deux mois. Des chaises et des pupitres entourent la salle de répétition. |
-| 20. La boîte du facteur | Une habitante ouvre sa boîte aux lettres et examine un avis postal. Dans son portefeuille entrouvert, on distingue une carte sans données lisibles. |
-| 21. Une partie de la rue fermée | Une rue en travaux dans une petite ville valaisanne, barrières sur la chaussée et trottoir libre devant une boulangerie. Un livreur décharge des sacs de farine. |
-| 22. D’un billet à l’autre | Au comptoir d’un cinéma, un frère et une sœur vérifient deux billets devant une affiche de film sans titre, un téléphone à la main. |
-| 23. Un calendrier en papier | Des enfants autour d’une table de bricolage fabriquent un calendrier collectif avec du papier rouge et blanc, de la colle et des crayons à Genève. |
-| 24. La clé du refuge | Trois amis avec des sacs de randonnée devant un refuge de montagne. Une gardienne leur remet une grosse clé en bois près de la porte. |
-| 25. Les trois lignes du carnet | Un jardinier sur un balcon valaisan consulte un carnet avec trois petits dessins successifs, des graines, deux feuilles et une tomate mûre. Un saladier est posé près du pot. |
 
 ### A1.4 · Les quatre saisons
 

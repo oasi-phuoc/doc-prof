@@ -166,14 +166,14 @@ test('CE A1 · une illustration WebP individuelle par situation, commune aux deu
   const hashes=new Set()
   const originals=new Set()
   const {scenesA1}=require('../docs/grammaire/illustrations-fle.json')
-  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','etatCivil','parente','portrait','voisinage','animaux','vieClasse']) {
+  for(const unit of ['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','etatCivil','parente','portrait','dateInvitation','voisinage','animaux','vieClasse']) {
     for(const [scenario,[title,easy,advancedText]] of a1Readings[unit].entries()) {
       const [src,alt]=readingScene(title)
       assert.match(src,/^\/lib\/images\/.+\.webp$/)
       assert.ok(alt.length>15,title)
       const file=require('node:fs').readFileSync(root+'/public'+src)
       assert.equal(file.toString('ascii',8,12),'WEBP',title)
-      if(['etatCivil','parente','portrait','voisinage','animaux','vieClasse'].includes(unit)) {
+      if(['etatCivil','parente','portrait','dateInvitation','voisinage','animaux','vieClasse'].includes(unit)) {
         const id=require('node:path').basename(src,'.webp')
         assert.ok(file.includes(Buffer.from('ALPH')),title)
         assert.match(scenesA1[id],/^[a-f0-9]{64}$/,title)
