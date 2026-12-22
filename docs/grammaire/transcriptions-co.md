@@ -2,6 +2,17 @@
 
 Dans les paramètres de la compréhension orale, choisir une écoute et ouvrir **Transcription**. La mention **À enregistrer** indique qu’il faut lire le texte deux fois. L’élève voit le titre et les questions. Le texte reste réservé à la personne qui donne le cours. Le corrigé présente les réponses.
 
+## État des dossiers
+
+| Niveau | Sous-thèmes | Textes à enregistrer | Questions corrigées | Pistes enregistrées proposées |
+| --- | ---: | ---: | ---: | ---: |
+| A1 | 81 | 810 | 6 959 | 113 |
+| A2 | 55 | 550 | 5 027 | 61 |
+
+Les colonnes comptent les propositions dans les fiches. Une même piste existante peut servir dans plusieurs sous-thèmes. Les dialogues, annonces, messages et chroniques à enregistrer complètent les anciennes pistes retenues. Certaines situations reprennent les lectures et les dialogues du parcours pour une reprise orale.
+
+Les fichiers de [la banque](../../src/fle/co) suivent le numéro de leçon du parcours, par exemple `a1-02.json`. Chaque sous-thème appartient à un seul fichier. Pour préparer une prise, relever le titre, le texte et la référence `fle-co-<sous-thème>-<numéro sur deux chiffres>`. Les titres sont uniques entre A1 et A2. Une fiche enregistrée conserve le choix des questions et leur ordre.
+
 ## Écriture et enregistrement
 
 - Préparer dix textes par sous-thème. Alterner les dialogues de six à douze prises de parole, les messages, les présentations et les annonces. Ancrer chaque situation dans la vie quotidienne. Poser autant de questions que le texte contient d’informations utiles distinctes. Viser au moins cinq informations, sans plafond. Une réponse ne doit servir qu’une fois pour une même écoute. Le générateur propose toutes les questions du dossier. La personne qui enseigne peut ensuite en sélectionner une partie.

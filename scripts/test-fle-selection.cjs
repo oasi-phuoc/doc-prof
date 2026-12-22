@@ -5,7 +5,7 @@ const get = path=>load(root+'/src/'+path)
 const {fleTypes} = get('fle/catalog')
 const {subthemes} = get('fle/dossier/debut')
 const {unitFor,wordBank} = get('fle/dossier/parcours')
-const {supports,scripts} = get('fle/co/banque')
+const {supports} = get('fle/co/banque')
 const {programme} = get('fle/b1/programme')
 const {writingBank} = get('fle/ecriture/bank')
 const {readingBank,readingFormats} = get('fle/lectures/bank')
@@ -131,7 +131,8 @@ test('Le sélecteur couvre chaque sous-thème et les quatre compétences',()=>{
     }
   }
   assert.equal(units,151)
-  assert.ok(audios>=Object.keys(scripts).length*10)
+  const total=bank=>Object.values(bank).reduce((n,items)=>n+items.length,0)
+  assert.equal(audios,total(supports)+Object.keys(programme).reduce((n,key)=>n+suites[key].length,0))
 })
 
 // Les verbes et les nombres peuvent être balisés dans la consigne.

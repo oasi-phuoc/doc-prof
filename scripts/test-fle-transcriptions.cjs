@@ -14,7 +14,10 @@ const {createElement}=require('react')
 const {renderToStaticMarkup}=require('react-dom/server')
 const render=(component,props)=>renderToStaticMarkup(createElement(component,props))
 
-test('CO · dix textes par sous-thème préparé, avec réponses distinctes et une référence stable',()=>{
+test('CO · chaque sous-thème A1 et A2 a dix textes aux titres uniques et aux réponses distinctes',()=>{
+  assert.deepEqual(Object.keys(scripts).sort(),Object.keys(tracks).sort())
+  const titles=new Set()
+  const identifiers=new Set()
   const seen=new Set()
   const a1=new Set()
   for (const file of require('node:fs').readdirSync(root+'/src/fle/co').filter(f=>f.startsWith('a1-'))) {
@@ -30,8 +33,9 @@ test('CO · dix textes par sous-thème préparé, avec réponses distinctes et u
     for(const [i,item] of list.entries()){
       const t=supportCO(unit,i)
       const pool=dossierPool(null,{unit,part:'CO',options:{track:i}})
-      const answers=pool.questions.map(q=>q.answer.toLowerCase().replace(/[^\p{L}0-9]+/gu,' ').trim()
-        .replace(/^(?:au |aux |du |de |sa |son |ses |le |la |les |des |un |une |l )/,''))
+      assert.equal(new Set(pool.questions.map(q=>q.prompt)).size,pool.questions.length,t.title)
+      const answers=pool.questions.map(q=>words(q.answer).trim()
+        .replace(/^(?:(?:à|au|aux|du|de|dans|sur|avec|en|sa|son|ses|mon|ma|mes|le|la|les|des|un|une|l) )+/,''))
       assert.equal(new Set(answers).size,answers.length,t.title+' · '+answers.join(' / '))
       assert.equal(pool.defaults.length,pool.questions.length)
       if(!item.script){
@@ -39,6 +43,10 @@ test('CO · dix textes par sous-thème préparé, avec réponses distinctes et u
         assert.equal(t.src,tracks[unit][i][1])
         continue
       }
+      assert.ok(!titles.has(words(t.title)),t.title)
+      titles.add(words(t.title))
+      assert.ok(!identifiers.has(t.id),t.id)
+      identifiers.add(t.id)
       assert.ok(!seen.has(t.transcription),t.title)
       seen.add(t.transcription)
       assert.doesNotMatch(t.transcription,/undefined|\[object|\{\{|\.\.\. à compléter/)
@@ -51,10 +59,27 @@ test('CO · dix textes par sous-thème préparé, avec réponses distinctes et u
       }
       assert.equal(pool.key,t.id)
       assert.ok(pool.questions.length>=5,t.title)
-      assert.equal(new Set(pool.questions.map(q=>q.prompt)).size,pool.questions.length,t.title)
       assert.ok(pool.questions.every(q=>q.answer.trim()),t.title)
     }
   }
+})
+
+test('CO · le dialogue de Noël donne les liens de parenté et conserve les questions après la cinquième',()=>{
+  const unit='a1-l02'
+  const track=supports[unit].findIndex(t=>t.title==='Un cadeau pour Noël')
+  assert.ok(track>=0)
+  const face={unit,part:'CO',index:0,options:{part:'CO',track}}
+  const pool=dossierPool(null,face)
+  const {picked}=get('fle/comprehension/questions')
+  assert.equal(picked(pool).length,10)
+  assert.deepEqual(picked(pool,{key:pool.key,ids:[8,1,9]}),[8,1,9])
+  assert.equal(pool.questions[0].answer,'Grand-père')
+  assert.match(supportCO(unit,track).transcription,/^— Grand-père, je voudrais un cadeau pour Noël/)
+  const lesson=courses.find(c=>c.id==='a1-l02')
+  const html=render(Dossier,{lesson,face,correction:false})
+  assert.ok(html.includes(pool.questions[9].prompt))
+  assert.ok(!html.includes('Les gobelets'))
+  assert.match(render(Dossier,{lesson,face,correction:true}),/Les gobelets/)
 })
 
 test('CO · l’enseignant accède au texte, la fiche élève ne révèle ni le texte ni un faux lecteur',()=>{

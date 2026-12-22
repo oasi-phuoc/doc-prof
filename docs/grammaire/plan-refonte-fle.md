@@ -14,6 +14,8 @@
 
 [Progression de vocabulaire A2](vocabulaire-a2.md) · [Plan de grammaire A2](exercices-fle-a2.md)
 
+[Banque de compréhension orale A1 et A2, transcriptions et enregistrement](transcriptions-co.md)
+
 ## Ordre actuel du générateur
 
 Les 24 leçons [A1](#fle-a1--24-thèmes) et les 24 leçons [A2](#fle-a2--24-thèmes) suivent l’ordre du menu. Les clés des banques restent stables. Pour retrouver une leçon, utiliser son titre et son numéro dans le [suivi](taches-refonte-fle.md) ou le [sommaire interactif](programme-fle-guides.pdf).
