@@ -698,5 +698,105 @@
   "La silhouette derrière le rideau": {
     "file": "portrait-25",
     "alt": "Un garçon reconnaît sa sœur parmi trois silhouettes sur le rideau."
+  },
+  "La réponse de Mme Signoret": {
+    "file": "voisinage-01",
+    "alt": "Mme Signoret revient du local à poubelles avec un seau et une serpillière."
+  },
+  "Un passage pour la poussette": {
+    "file": "voisinage-02",
+    "alt": "M. Garant accroche un avis. Une poussette attend devant les vélos."
+  },
+  "Un retard à la buanderie": {
+    "file": "voisinage-03",
+    "alt": "Une voisine tient un chiffon près du lave-linge. L’autre range le linge dans un panier."
+  },
+  "Le piano du troisième": {
+    "file": "voisinage-04",
+    "alt": "Yan lit le mot de ses voisins devant son piano."
+  },
+  "Un dîner sur le balcon": {
+    "file": "voisinage-05",
+    "alt": "Ana prépare les légumes sur le balcon. Son voisin apporte un gril électrique."
+  },
+  "Une clé pour arroser": {
+    "file": "voisinage-06",
+    "alt": "Rémi vérifie son agenda devant la loge de la concierge avec son arrosoir."
+  },
+  "Des traces dans l’entrée": {
+    "file": "voisinage-07",
+    "alt": "Une skieuse range ses skis près du tapis de l’entrée."
+  },
+  "Trois romans dans le hall": {
+    "file": "voisinage-08",
+    "alt": "Un homme dépose un livre sur la table et garde son pull dans son sac."
+  },
+  "La nouvelle étiquette": {
+    "file": "voisinage-09",
+    "alt": "Une habitante fixe son étiquette près des boîtes aux lettres. Un livreur attend."
+  },
+  "Une fuite au plafond": {
+    "file": "voisinage-10",
+    "alt": "Line téléphone près du seau qui recueille l’eau du plafond."
+  },
+  "Le mot de Diego": {
+    "file": "voisinage-11",
+    "alt": "Diego règle le son près des ballons de la fête. Une voisine est à la porte."
+  },
+  "Les cartons du mercredi": {
+    "file": "voisinage-12",
+    "alt": "Une habitante attache les cartons pendant que son voisin enlève le plastique."
+  },
+  "Une place avec un fauteuil": {
+    "file": "voisinage-13",
+    "alt": "Mona indique au visiteur où se garer près de la place réservée."
+  },
+  "La machine à partager": {
+    "file": "voisinage-14",
+    "alt": "Une habitante avec deux couvertures consulte les réservations de la buanderie."
+  },
+  "Un coup de balai": {
+    "file": "voisinage-15",
+    "alt": "Malik tient une balayette et sa voisine lui présente un grand balai."
+  },
+  "Une étagère en hauteur": {
+    "file": "voisinage-16",
+    "alt": "Un habitant montre une bouteille près de l’étagère des produits de nettoyage."
+  },
+  "Une envie de tomates": {
+    "file": "voisinage-17",
+    "alt": "Deux voisins discutent près des bacs du jardin et d’un panier de tomates."
+  },
+  "Le tapis à la fenêtre": {
+    "file": "voisinage-18",
+    "alt": "Paula tient son tapis sur la barre de la cour près du linge qui sèche."
+  },
+  "La salle du dimanche": {
+    "file": "voisinage-19",
+    "alt": "Deux voisins rangent la salle commune après la fête."
+  },
+  "Une ampoule à changer": {
+    "file": "voisinage-20",
+    "alt": "Une habitante téléphone près de la lampe du palier."
+  },
+  "Le jour du déménagement": {
+    "file": "voisinage-21",
+    "alt": "Deux personnes préparent une armoire près du grand ascenseur."
+  },
+  "Le cahier de la cabane": {
+    "file": "voisinage-22",
+    "alt": "Une habitante nettoie la pelle devant la cabane à outils."
+  },
+  "La neige du matin": {
+    "file": "voisinage-23",
+    "alt": "Deux voisins consultent le tableau près de la pelle à neige."
+  },
+  "Un paquet à la mauvaise porte": {
+    "file": "voisinage-24",
+    "alt": "Benoît téléphone devant sa porte avec le colis fermé."
+  },
+  "Une partie dans la cour": {
+    "file": "voisinage-25",
+    "alt": "Un père montre sa montre aux enfants qui jouent dans la cour."
   }
 }

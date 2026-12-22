@@ -25,7 +25,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.5 · Les invitations | Les invitations<br>Le buffet | — |
 | A1.6 · J’habite dans un appartement. | L’adresse<br>Les types de logement<br>Les pièces et l’extérieur | — |
 | A1.7 · Ça ne marche pas ! | Les appareils de la maison<br>Les réparateurs<br>Les pannes et les problèmes domestiques | — |
-| A1.8 · Respectons notre immeuble ! | L’immeuble<br>Les qualités des voisins<br>Les règles de voisinage (texte seul)<br>Les animaux domestiques (texte seul)<br>Les règles de la classe (texte seul) | — |
+| A1.8 · Respectons notre immeuble ! | L’immeuble<br>Les qualités des voisins<br>Les règles de voisinage<br>Les animaux domestiques (texte seul)<br>Les règles de la classe (texte seul) | — |
 | A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires (texte seul)<br>Se repérer dans l’école (texte seul)<br>Le matériel et les consignes (texte seul)<br>Les devoirs et les examens (texte seul)<br>L’inscription et la carte d’étudiant (texte seul) | — |
 | A1.10 · Je me couche tôt. | Les moments de la journée (texte seul)<br>Les habitudes du matin et du soir (texte seul)<br>La toilette et les vêtements (texte seul)<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
 | A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul)<br>Dans l’entreprise (texte seul) | — |
@@ -165,36 +165,6 @@ Une image individuelle par situation, commune aux deux niveaux. Les descriptions
 | 23. Un bateau pour le musée | Au débarcadère de Lucerne, une passagère monte à bord. L’horloge de quai indique 9 h 50, la grande aiguille sur le 10 et la petite juste avant le 10. |
 | 24. Le terrain à partager | Sur un terrain de basket de quartier, un groupe joue tandis que des adultes attendent derrière la grille. Un panneau numérique de sport affiche 17 h 55. |
 | 25. La dernière levée | Une femme poste une enveloppe dans une boîte jaune suisse à Martigny. Sa montre marque 16 h 30, grande aiguille sur le 6 et petite à mi-chemin entre le 4 et le 5. |
-
-### A1.8 · Les règles de voisinage
-
-| Situation | Description de l’image à créer |
-| --- | --- |
-| 1. La réponse de Mme Signoret | Une habitante de Sierre revient du local à poubelles avec une serpillière et un seau. Quelques traces sur le sol du couloir montrent le problème. |
-| 2. Un passage pour la poussette | Un homme fixe un avis près de boîtes aux lettres. Une voisine avec une poussette attend devant des vélos dans le hall, deux bouteilles sont sur une marche. |
-| 3. Un retard à la buanderie | Dans une buanderie de Martigny, une locataire tient un chiffon près d’une machine en marche et sa voisine range du linge dans un panier, un balai contre le mur. |
-| 4. Le piano du troisième | Un jeune pianiste lit un petit mot près d’un piano droit dans un appartement de Fribourg. Une partition et un sac de sport sont posés près du banc. |
-| 5. Un dîner sur le balcon | Sur un balcon à Vevey, une résidente dispose des légumes sur une assiette. Un voisin lui apporte un petit gril électrique débranché avec un cordon visible. |
-| 6. Une clé pour arroser | Un locataire devant la loge de la concierge à Bulle tient un arrosoir et consulte un agenda. Un trousseau de clés est accroché au mur. |
-| 7. Des traces dans l’entrée | Une skieuse pose ses skis dans un local près de l’entrée d’un chalet. Un tapis épais et une petite flaque sont visibles sur le carrelage. |
-| 8. Trois romans dans le hall | Un voisin trie des romans sur une table commune à Genève. Il tient un sac avec un pull plié à l’intérieur et un livre sous le bras. |
-| 9. La nouvelle étiquette | Une nouvelle locataire à Sion change la petite étiquette d’une sonnette près de boîtes aux lettres. Un livreur attend avec un carton sans adresse lisible. |
-| 10. Une fuite au plafond | Dans une cuisine à Porrentruy, une habitante passe un appel près d’un seau placé sous des gouttes venant du plafond, loin des prises électriques. |
-| 11. Le mot de Diego | Dans un salon de Lausanne, un musicien règle le volume d’une enceinte près de quelques ballons. Une voisine en tenue de travail parle à la porte. |
-| 12. Les cartons du mercredi | Une résidente de Morges attache des cartons plats avec de la ficelle devant une entrée couverte. Un voisin retire du plastique d’un carton. |
-| 13. Une place avec un fauteuil | Dans une cour privée à Neuchâtel, une habitante indique des places blanches à un visiteur. Un emplacement réservé porte le pictogramme d’un fauteuil roulant. |
-| 14. La machine à partager | Une personne avec deux couvertures pliées consulte le tableau de réservation d’une buanderie. Des cases occupées et libres sont distinguées par des traits discrets. |
-| 15. Un coup de balai | Un homme tient une balayette près du mur d’un palier à Bex. Une voisine lui apporte un grand balai tandis qu’un manche cassé repose près du placard. |
-| 16. Une étagère en hauteur | Dans un local de ménage à Lausanne, des bouteilles étiquetées sont alignées en hauteur. Un homme montre au responsable un flacon sans étiquette. |
-| 17. Une envie de tomates | Un habitant du jardin de Sion tient un panier de tomates devant des bacs verts. Il demande à une voisine s’il peut prendre du basilic dans un bac en bois. |
-| 18. Le tapis à la fenêtre | Dans une cour à Martigny, une habitante tient un tapis roulé et une brosse près d’une barre métallique. Un voisin décroche des draps blancs tout proches. |
-| 19. La salle du dimanche | Dans une salle commune à Vevey, une femme range une table contre le mur pendant qu’un homme lave des assiettes. Quelques ballons restent après la fête. |
-| 20. Une ampoule à changer | Une locataire téléphone sur un palier de Bienne, près d’une lampe murale éteinte. Une autre lampe éclaire les marches et la porte d’entrée. |
-| 21. Le jour du déménagement | Deux adultes préparent une armoire pour un déménagement à Nyon. Un tapis gris recouvre le sol du grand ascenseur, les pieds dévissés sont dans une boîte. |
-| 22. Le cahier de la cabane | Une habitante de Savièse nettoie une pelle avec un seau d’eau devant une petite cabane à outils. Un cahier est ouvert sur une étagère à l’intérieur. |
-| 23. La neige du matin | Deux voisins en manteau consultent un tableau de service dans une entrée enneigée à La Chaux-de-Fonds. Une pelle à neige repose près de la porte du garage. |
-| 24. Un paquet à la mauvaise porte | Un résident de Sion tient un colis fermé et téléphone devant sa porte. Au fond du hall, une loge de concierge est ouverte. Les données de l’étiquette sont masquées. |
-| 25. Une partie dans la cour | Dans une cour de Martigny, un père montre sa montre à deux enfants avec un ballon souple. Un coffre de rangement est ouvert près du mur, loin des fenêtres. |
 
 ### A1.8 · Les animaux domestiques
 

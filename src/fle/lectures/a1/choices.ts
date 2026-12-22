@@ -131,6 +131,16 @@ const buffet:Record<string,string> = {
 }
 
 const home:Record<string,string> = {
+  'un ascenseur':'/lib/images/grammaire/fle/lexique/ascenseur',
+  'des cartons':'/lib/images/grammaire/fle/parcours/a2-mot-carton',
+  'sur son balcon':'/lib/images/grammaire/fle/lexique/balcon',
+  'dans la rue':'/lib/images/grammaire/fle/lexique/rue',
+  'en hiver':'temps-calendrier/hiver',
+  'en été':'temps-calendrier/été',
+  'au printemps':'temps-calendrier/printemps',
+  'une machine à laver':'/lib/images/grammaire/fle/parcours/a2-mot-lave-linge',
+  'une étiquette':'objets/étiquette',
+  'un paquet':'objets/paquet',
   'un portefeuille':'/lib/images/grammaire/fle/parcours/a2-mot-portefeuille',
   'un agenda':'/lib/images/grammaire/fle/lexique/agenda',
   'un diplôme':'/lib/images/grammaire/fle/parcours/a2-mot-diplome',
@@ -356,7 +366,7 @@ const scenes:Record<string,Record<string,string>> = {
 
 const signs:Record<string,string> = {
   'le jaune':'jaune', 'le vert':'vert', 'le bleu':'bleu',
-  'deux':'2', 'un':'1', 'trois':'3', 'cinq':'5',
+  'deux':'2', 'un':'1', 'trois':'3', 'quatre':'4', 'cinq':'5',
   'rien':'0 chf', 'cinq francs':'5 chf', 'dix francs':'10 chf',
   'à midi':'12 h', 'à dix heures':'10 h', 'à quatorze heures':'14 h',
 }
