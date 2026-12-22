@@ -1,62 +1,2996 @@
 {
   "tempsJournee": [
-    {"type": "Dialogue", "titre": "Préparer le repas du soir en équipe", "texte": "— Emma, tu peux venir mardi à onze heures ?\n— Oui. C’est moi qui vais préparer le repas du soir ?\n— Exactement. Et moi, je vais promener le chien avant la nuit.\n— Et on a combien de temps avant la pause ?\n— Une heure. Après, on retrouve Rachid pour la pause.\n— Qui prépare la pause ?\n— C’est Dina. Cette fois, on aura du café !\n— Parfait. Je prends les gobelets et les serviettes.", "questions": [["Qui doit venir aider ?", "Emma"], ["Quel jour ?", "mardi"], ["À quelle heure ?", "onze heures"], ["Que doit faire Emma ?", "préparer le repas du soir"], ["Que va faire l’autre personne ?", "promener le chien avant la nuit"], ["De combien de temps disposent-ils ?", "Une heure"], ["Qui va les retrouver pendant la pause ?", "Rachid"], ["Qui organise la pause ?", "Dina"], ["Qu’y aura-t-il à la pause ?", "du café"], ["Que va prendre Emma ?", "Les gobelets et les serviettes"]]},
-    {"type": "Chronique", "titre": "Le jour du verre", "texte": "Bonsoir, c’est Anaïs. Écoutez ce témoignage. Dimanche à Carouge, Jules veut jeter des bouteilles. Il lit le panneau. « Point de collecte fermé le dimanche. Pas de verre la nuit pour laisser dormir les voisins. » Dans son immeuble, on y va ensemble le samedi matin. Jules range ses bouteilles à la cave. Il partira avec les voisins le week-end prochain.", "questions": [["Qui présente cette histoire ?", "Anaïs"], ["Quel jour le site de Carouge ferme-t-il toute la journée ?", "Dimanche"], ["Que déposent les voisins de Carouge ?", "verre"], ["Quand faut-il éviter de jeter le verre pour le bruit ?", "la nuit"], ["Qui veut-on laisser dormir à Carouge ?", "les voisins"], ["Quel matin le groupe de Carouge apporte-t-il les bouteilles ?", "le samedi matin"], ["Où Jules garde-t-il les bouteilles en attendant ?", "à la cave"]]},
-    {"type": "Chronique", "titre": "Au rythme des vaches", "texte": "Bonjour, je suis Gabriel. Aujourd’hui, je vous raconte une scène de la vie de tous les jours. « Mon père et moi, on mange ensemble à midi à la ferme de Bagnes. Je m’occupe des vaches deux fois, au début de la matinée et le soir. Entre les deux, je vends du fromage l’après-midi. Ce samedi, mon père tient le magasin. Je vais voir une amie à Verbier. » Maud.", "questions": [["Qui présente cette histoire ?", "Gabriel"], ["Avec qui Maud mange-t-elle à midi ?", "père"], ["De quels animaux Maud s’occupe-t-elle à Bagnes ?", "des vaches"], ["Combien de fois par jour Maud va-t-elle voir les animaux ?", "deux fois"], ["Quel produit Maud vend-elle à la ferme ?", "du fromage"], ["Quand Maud travaille-t-elle normalement à la vente ?", "l’après-midi"], ["Que va faire Maud à Verbier ?", "voir une amie"]]},
-    {"type": "Dialogue", "titre": "Le carnet de Mika · Les moments de la journée", "texte": "— Mika, tu as bien noté ma demande ?\n— Oui, sur la page de mercredi. Attends, je prends mon carnet.\n— Tu peux me répéter ça lentement ?\n— J’ai mis une visite le matin. C’est juste ?\n— Ah non, je t’ai demandé une visite en fin de journée !\n— Excuse-moi, c’est la demande de Rose. Je vais changer ma note.\n— Merci. Tu peux prévenir Coralie aussi ?\n— Oui, je passe chez Coralie à neuf heures et demie, en sortant du travail.", "questions": [["Qui a le carnet ?", "Mika"], ["Sur la page de quel jour est la note ?", "mercredi"], ["Qu’est-ce qui est écrit au début ?", "une visite le matin"], ["Quelle est la bonne demande ?", "une visite en fin de journée"], ["À qui correspond la première demande ?", "Rose"], ["Qui faut-il aussi prévenir ?", "Coralie"], ["À quelle heure est prévue la visite ?", "neuf heures et demie"], ["Après quelle activité ?", "En sortant du travail"]]},
-    {"type": "Chronique", "titre": "Une journée au moulin", "texte": "Bonjour, c’est Yanis. Écoutez cette histoire. « Nous ouvrons le moulin de Grimentz le matin. La visite commence par le blé que je vous montre. Puis vous voyez la farine tomber dans un sac. À midi, pour finir, nous goûtons le pain. » Le groupe de Pia arrive juste avant midi. Il manque les deux premières étapes. Le guide propose une nouvelle visite demain matin.", "questions": [["Qui présente cette histoire ?", "Yanis"], ["Quel bâtiment visite-t-on à Grimentz ?", "moulin"], ["Quand ouvre le moulin de Grimentz ?", "le matin"], ["Que présente le guide de Grimentz en premier ?", "le blé"], ["Où tombe la farine pendant la visite ?", "dans un sac"], ["Quand le guide invite-t-il Pia à revenir ?", "demain matin"]]},
-    {"type": "Dialogue", "titre": "Les activités de l’après-midi à Montreux", "texte": "— Excusez-moi, je suis bien au centre de loisirs ?\n— Oui. C’est la première fois que vous venez à Montreux ?\n— Oui, je cherche les activités de l’après-midi. C’est loin à pied ?\n— Non, encore deux minutes. Vous voyez un panneau bleu ?\n— Oui. Je vais de quel côté après ?\n— Allez à gauche. Tenez, ma collègue peut vous accompagner.\n— Vous pouvez me donner son prénom ?\n— Ivan. Elle porte des lunettes bleues. Elle va au même endroit.", "questions": [["Où commence la conversation ?", "au centre de loisirs"], ["De quelle ville parle-t-on ?", "Montreux"], ["Que cherche la personne ?", "les activités de l’après-midi"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "un panneau bleu"], ["Dans quelle direction faut-il aller ?", "à gauche"], ["Comment s’appelle la collègue ?", "Ivan"], ["À quoi peut-on la reconnaître ?", "des lunettes bleues"]]},
-    {"type": "Chronique", "titre": "Le chat de la voisine", "texte": "Au micro de Radio Lac, Lily. Voici notre histoire du jour. Cléo envoie les habitudes de son chat à son voisin de Fully pour le week-end. « Chaque matin, ouvre la fenêtre de la cuisine. Le chat mange à midi. Le soir, avant ton départ, referme la fenêtre. Dimanche, je rentre à 17 h. Je m’occupe donc moi-même de la fenêtre le dernier soir. »", "questions": [["Quelle radio entend-on ?", "Radio Lac"], ["Qui présente cette histoire ?", "Lily"], ["Quel animal de Cléo faut-il garder ?", "chat"], ["Pour quelle période Cléo demande-t-elle de l’aide ?", "le week-end"], ["Dans quelle pièce faut-il ouvrir la fenêtre le matin ?", "la cuisine"], ["Quand le chat de Cléo mange-t-il ?", "à midi"], ["Quel soir le voisin est-il libre ?", "Dimanche"]]},
-    {"type": "Chronique", "titre": "La tournée des repas", "texte": "Bonjour, ici Mario. Voici ce qui se passe dans la région. Nadia raconte son bénévolat à Savièse. « Je commence par préparer les sacs dans la matinée. À midi, je porte les repas aux personnes âgées. Je termine par un passage à la cuisine avec les sacs vides. Mes soirées sont libres. Ce soir, je vais au cinéma avec une dame de ma tournée. »", "questions": [["Qui présente cette histoire ?", "Mario"], ["Quand Nadia livre-t-elle les repas ?", "À midi"], ["À qui Nadia apporte-t-elle les repas ?", "aux personnes âgées"], ["Où Nadia rapporte-t-elle les sacs vides ?", "à la cuisine"], ["Quelle partie de la journée Nadia a-t-elle de libre ?", "soir"], ["Quelle sortie Nadia a-t-elle prévue ce soir ?", "cinéma"]]},
-    {"type": "Message", "titre": "Organiser ma journée à Montreux", "texte": "Salut Eva, c’est Fatou. Je suis bien à Montreux. Je suis maintenant au foyer pour organiser ma journée. Je travaille le matin. Mais ma cousine est là. On va réserver le cours de l’après-midi. Je vais rester encore une demi-heure ici. On se verra à la maison, je rentre en tram. À tout à l’heure !", "questions": [["Qui laisse un message ?", "Fatou"], ["À qui s’adresse le message ?", "Eva"], ["Dans quelle ville se trouve la personne ?", "Montreux"], ["Où est-elle maintenant ?", "au foyer"], ["Pourquoi est-elle là ?", "organiser ma journée"], ["Quelle difficulté rencontre-t-elle ?", "Je travaille le matin"], ["Qui est avec elle ?", "ma cousine"], ["Que vont-ils faire ?", "réserver le cours de l’après-midi"], ["Combien de temps reste-t-elle encore ?", "une demi-heure"], ["Comment rentre-t-elle ?", "en tram"]]},
-    {"type": "Chronique", "titre": "Les volets du chalet", "texte": "Vous écoutez la chronique de Jonas. « Bienvenue dans notre chalet à Evolène ! Le matin, le soleil arrive dans la chambre. Avant midi, pensez à fermer les volets. Vous aurez moins chaud. Le soir, ouvrez-les. Laissez la clé dans la cuisine. Vendredi, je passe en début d’après-midi pour changer les draps. Gardez le lit libre. » Rose.", "questions": [["Qui présente cette histoire ?", "Jonas"], ["Quand le soleil arrive-t-il dans la chambre à Evolène ?", "Le matin"], ["Que faut-il fermer avant midi au chalet ?", "les volets"], ["Quand rouvrir les volets du chalet ?", "Le soir"], ["Où laisser la clé du chalet ?", "dans la cuisine"], ["Quand Rose vient-elle au chalet vendredi ?", "en début d’après-midi"]]}
+    {
+      "type": "Dialogue",
+      "titre": "Préparer le repas du soir en équipe",
+      "texte": "— Emma, tu es libre mardi après le travail ?\n— Oui, je finis à cinq heures. Pourquoi ?\n— On prépare le repas du soir ensemble ? Mes parents arrivent à sept heures.\n— D’accord ! On fait quoi ?\n— Une soupe pour commencer. Tu peux couper les légumes ?\n— Oui. Et toi ?\n— Je mets le poulet au four. Il faut une heure pour le cuire.\n— Alors je passe à la boulangerie en sortant du travail. Il nous faut du pain !",
+      "questions": [
+        [
+          "Qui va aider à cuisiner ?",
+          "Emma",
+          "Mila",
+          "Lucie"
+        ],
+        [
+          "Quel jour ?",
+          "Mardi",
+          "Lundi",
+          "Jeudi"
+        ],
+        [
+          "À quelle heure Emma finit-elle le travail ?",
+          "Cinq heures",
+          "Six heures",
+          "Quatre heures"
+        ],
+        [
+          "Quel repas va-t-on préparer ?",
+          "Le repas du soir",
+          "Le repas de midi",
+          "Le petit-déjeuner"
+        ],
+        [
+          "À quelle heure les parents arrivent-ils ?",
+          "Sept heures",
+          "Huit heures",
+          "Neuf heures"
+        ],
+        [
+          "Quel est le premier plat ?",
+          "Une soupe",
+          "Une salade",
+          "Une quiche"
+        ],
+        [
+          "Que va couper Emma ?",
+          "Les légumes",
+          "Les fruits",
+          "Le pain"
+        ],
+        [
+          "Que va-t-on mettre au four ?",
+          "Le poulet",
+          "Le poisson",
+          "Le rôti"
+        ],
+        [
+          "Combien de temps dure la cuisson ?",
+          "Une heure",
+          "Une demi-heure",
+          "Deux heures"
+        ],
+        [
+          "Où Emma va-t-elle passer ?",
+          "La boulangerie",
+          "À la pharmacie",
+          "À la boucherie"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le jour du verre",
+      "texte": "Avis aux habitants de Carouge. Le point de collecte de la rue du Lac est ouvert du lundi au samedi, de huit heures à dix-huit heures. Pour les bouteilles en verre, venez avant midi. Le bruit gêne les voisins pendant la sieste. Le dimanche, le point de collecte est fermé.",
+      "questions": [
+        [
+          "Quelle ville fait cette annonce ?",
+          "Carouge",
+          "Nyon",
+          "Morges"
+        ],
+        [
+          "Dans quelle rue est le point de collecte ?",
+          "La rue du Lac",
+          "La rue du Port",
+          "La rue des Alpes"
+        ],
+        [
+          "Quel est le premier jour d’ouverture de la semaine ?",
+          "Lundi",
+          "Mardi",
+          "Mercredi"
+        ],
+        [
+          "Quel est le dernier jour d’ouverture ?",
+          "Samedi",
+          "Jeudi",
+          "Vendredi"
+        ],
+        [
+          "À quelle heure ouvre le point de collecte ?",
+          "Huit heures",
+          "Six heures",
+          "Neuf heures"
+        ],
+        [
+          "À quelle heure ferme-t-il ?",
+          "Dix-huit heures",
+          "Dix-sept heures",
+          "Vingt heures"
+        ],
+        [
+          "Pour quelles bouteilles y a-t-il un horaire spécial ?",
+          "Verre",
+          "Plastique",
+          "Métal"
+        ],
+        [
+          "Avant quelle heure faut-il les apporter ?",
+          "Midi",
+          "Quinze heures",
+          "Seize heures"
+        ],
+        [
+          "Qui est gêné par le bruit ?",
+          "Les voisins",
+          "Les clients",
+          "Les élèves"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "Au rythme des vaches",
+      "texte": "Je m’appelle Maud. J’habite à Bagnes. Je travaille à la ferme avec mon père. Je m’occupe des vaches deux fois par jour, le matin et le soir. À midi, on mange ensemble. L’après-midi, je vends du fromage. Mais ce samedi, je vais voir une amie à Verbier. Papa va tenir le magasin.",
+      "questions": [
+        [
+          "Comment s’appelle la personne qui parle ?",
+          "Maud",
+          "Laure",
+          "Julie"
+        ],
+        [
+          "Où habite-t-elle ?",
+          "Bagnes",
+          "Sion",
+          "Sierre"
+        ],
+        [
+          "Où travaille-t-elle ?",
+          "La ferme",
+          "La poste",
+          "La banque"
+        ],
+        [
+          "Avec qui travaille-t-elle ?",
+          "Mon père",
+          "Mon frère",
+          "Mon oncle"
+        ],
+        [
+          "Combien de fois par jour s’occupe-t-elle des vaches ?",
+          "Deux fois",
+          "Une fois",
+          "Trois fois"
+        ],
+        [
+          "À quelle heure mangent-ils ?",
+          "Midi",
+          "Onze heures",
+          "Une heure"
+        ],
+        [
+          "Que vend-elle l’après-midi ?",
+          "Du fromage",
+          "Des fruits",
+          "Des fleurs"
+        ],
+        [
+          "Quel jour son père tient-il le magasin à sa place ?",
+          "Samedi",
+          "Jeudi",
+          "Dimanche"
+        ],
+        [
+          "Où va-t-elle voir son amie ?",
+          "Verbier",
+          "Nyon",
+          "Genève"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le carnet de Mika · Les moments de la journée",
+      "texte": "— Mika, tu peux regarder dans ton carnet ? Je viens quel jour ?\n— Mercredi, pour une visite à neuf heures du matin.\n— Le matin ? Mais je travaille jusqu’à midi !\n— Ah, pardon ! C’est Rose qui vient le matin.\n— Et moi, je peux passer en fin de journée ?\n— Oui. À dix-huit heures, ça te va ?\n— Très bien. Tu peux prévenir Coralie ? Elle vient avec moi.\n— Bien sûr. Je lui téléphone maintenant.",
+      "questions": [
+        [
+          "Qui consulte son carnet ?",
+          "Mika",
+          "Léo",
+          "Noé"
+        ],
+        [
+          "Quel jour a lieu le rendez-vous ?",
+          "Mercredi",
+          "Vendredi",
+          "Samedi"
+        ],
+        [
+          "Pourquoi la personne vient-elle ?",
+          "Une visite",
+          "Un cours",
+          "Un repas"
+        ],
+        [
+          "Quelle heure Mika propose-t-il au début ?",
+          "Neuf heures",
+          "Sept heures",
+          "Dix heures"
+        ],
+        [
+          "Jusqu’à quand la personne travaille-t-elle ?",
+          "Midi",
+          "Quatre heures",
+          "Le soir"
+        ],
+        [
+          "Qui vient le matin ?",
+          "Rose",
+          "Lina",
+          "Sara"
+        ],
+        [
+          "Quel moment de la journée la personne préfère-t-elle ?",
+          "Fin de journée",
+          "Début de matinée",
+          "Milieu de journée"
+        ],
+        [
+          "Quelle heure choisissent-ils finalement ?",
+          "Dix-huit heures",
+          "Seize heures",
+          "Dix-sept heures"
+        ],
+        [
+          "Qui faut-il prévenir ?",
+          "Coralie",
+          "Marie",
+          "Nora"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une journée au moulin",
+      "texte": "D’où vient la farine ? Venez au moulin de Grimentz ! Chaque dimanche à dix heures, notre guide Pia vous montre le blé. Puis la farine tombe devant vous dans un sac. À midi, goûtez notre pain tout chaud ! La visite coûte six francs par adulte. Pour les enfants, c’est gratuit. Réservez par téléphone !",
+      "questions": [
+        [
+          "Dans quel village se trouve le moulin ?",
+          "Grimentz",
+          "Martigny",
+          "Lausanne"
+        ],
+        [
+          "Quel jour a lieu la visite ?",
+          "Dimanche",
+          "Samedi",
+          "Mardi"
+        ],
+        [
+          "À quelle heure commence-t-elle ?",
+          "Dix heures",
+          "Onze heures",
+          "Neuf heures"
+        ],
+        [
+          "Comment s’appelle la guide ?",
+          "Pia",
+          "Léa",
+          "Elena"
+        ],
+        [
+          "Dans quoi tombe la farine ?",
+          "Un sac",
+          "Un panier",
+          "Une boîte"
+        ],
+        [
+          "Quand a lieu la dégustation ?",
+          "Midi",
+          "Treize heures",
+          "Quatorze heures"
+        ],
+        [
+          "Que peut-on goûter ?",
+          "Pain",
+          "Gâteau",
+          "Chocolat"
+        ],
+        [
+          "Combien paie un adulte ?",
+          "Six francs",
+          "Dix francs",
+          "Huit francs"
+        ],
+        [
+          "Comment faut-il réserver ?",
+          "Par téléphone",
+          "Sur Internet",
+          "À la gare"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Les activités de l’après-midi à Montreux",
+      "texte": "— Bonjour, je cherche une activité à Montreux pour cet après-midi.\n— Vous aimez la musique ? On a un cours de chant.\n— À quelle heure ? Je dois chercher ma fille à quatre heures.\n— Le cours commence à deux heures et finit à trois heures.\n— Parfait. C’est ici, au centre ?\n— Oui, dans la salle bleue, au premier étage.\n— Je dois apporter quelque chose ?\n— Juste une bouteille d’eau. On chante beaucoup !",
+      "questions": [
+        [
+          "Dans quelle ville cherche-t-on une activité ?",
+          "À Montreux",
+          "À Vevey",
+          "À Lausanne"
+        ],
+        [
+          "Pour quel moment de la journée ?",
+          "Cet après-midi",
+          "Ce matin",
+          "Ce soir"
+        ],
+        [
+          "Qu’est-ce que le centre propose comme activité ?",
+          "Un cours de chant",
+          "Un cours de peinture",
+          "Un cours de sport"
+        ],
+        [
+          "À quelle heure faut-il aller chercher la petite fille ?",
+          "Quatre heures",
+          "Cinq heures",
+          "Six heures"
+        ],
+        [
+          "À quelle heure commence le cours ?",
+          "Deux heures",
+          "Dix heures",
+          "Onze heures"
+        ],
+        [
+          "À quelle heure finit-il ?",
+          "Trois heures",
+          "Onze heures et demie",
+          "Deux heures et demie"
+        ],
+        [
+          "Dans quelle salle a-t-il lieu ?",
+          "La salle bleue",
+          "La salle verte",
+          "La salle rouge"
+        ],
+        [
+          "À quel étage ?",
+          "Premier étage",
+          "Deuxième étage",
+          "Troisième étage"
+        ],
+        [
+          "Que faut-il apporter ?",
+          "Une bouteille d’eau",
+          "Un cahier",
+          "Une guitare"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le chat de la voisine",
+      "texte": "— Cléo, je peux passer chez toi ce week-end pour ton chat. Je dois faire quoi ?\n— Le matin, ouvre la fenêtre de la cuisine, s’il te plaît.\n— Et pour manger ?\n— Je lui donne son repas à midi. Sa boîte est sous l’évier.\n— D’accord. Et je laisse la fenêtre ouverte ?\n— Non, ferme-la le soir avant de partir.\n— Même dimanche ?\n— Non, dimanche, je rentre à cinq heures. Je ferme la fenêtre moi-même.",
+      "questions": [
+        [
+          "Comment s’appelle la propriétaire du chat ?",
+          "Cléo",
+          "Alice",
+          "Lola"
+        ],
+        [
+          "Quand son voisin va-t-il venir ?",
+          "Ce week-end",
+          "La semaine prochaine",
+          "Ce soir seulement"
+        ],
+        [
+          "Quand faut-il ouvrir la fenêtre ?",
+          "Le matin",
+          "À midi et demi",
+          "À minuit"
+        ],
+        [
+          "Dans quelle pièce ?",
+          "La cuisine",
+          "La chambre",
+          "Le salon"
+        ],
+        [
+          "Quand le chat mange-t-il ?",
+          "À midi",
+          "À onze heures",
+          "À quatre heures"
+        ],
+        [
+          "Où est sa boîte ?",
+          "Sous l’évier",
+          "Sur le frigo",
+          "Près de la porte"
+        ],
+        [
+          "Quand faut-il refermer la fenêtre ?",
+          "Le soir",
+          "Au lever du soleil",
+          "Avant le repas de midi"
+        ],
+        [
+          "Quel jour Cléo rentre-t-elle ?",
+          "Dimanche",
+          "Samedi",
+          "Lundi"
+        ],
+        [
+          "À quelle heure rentre-t-elle ?",
+          "Cinq heures",
+          "Huit heures",
+          "Six heures"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "La tournée des repas",
+      "texte": "Bonjour Luc, c’est Nadia. Tu me remplaces jeudi à Savièse pour la tournée des repas. Le matin, prépare les sacs à la cuisine. À midi, apporte les repas aux personnes âgées. L’après-midi, rapporte les sacs vides. Après, tu es libre. Je t’invite au cinéma le soir pour te remercier !",
+      "questions": [
+        [
+          "À qui s’adresse ce message ?",
+          "Luc",
+          "Marc",
+          "Tom"
+        ],
+        [
+          "Qui parle ?",
+          "Nadia",
+          "Lisa",
+          "Alice"
+        ],
+        [
+          "Quel jour faut-il remplacer Nadia ?",
+          "Jeudi",
+          "Lundi",
+          "Mardi"
+        ],
+        [
+          "Dans quelle ville a lieu la tournée ?",
+          "Savièse",
+          "Bulle",
+          "Lausanne"
+        ],
+        [
+          "Où faut-il préparer les sacs ?",
+          "La cuisine",
+          "La cave",
+          "La réception"
+        ],
+        [
+          "Quand faut-il livrer les repas ?",
+          "À midi",
+          "À neuf heures",
+          "À deux heures"
+        ],
+        [
+          "À qui sont destinés les repas ?",
+          "Aux personnes âgées",
+          "Aux enfants",
+          "Aux employés"
+        ],
+        [
+          "Que faut-il rapporter ?",
+          "Les sacs vides",
+          "Les assiettes",
+          "Les courses"
+        ],
+        [
+          "Où Nadia propose-t-elle d’aller le soir ?",
+          "Au cinéma",
+          "Au café",
+          "Au théâtre"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Organiser ma journée à Montreux",
+      "texte": "— Allô, Eva ? C’est Fatou. Tu es encore au foyer ?\n— Oui, je suis à l’accueil du foyer de Montreux. Tu veux t’inscrire à un cours ?\n— Oui. Je travaille le matin. Il y a un cours de français après le repas ?\n— Il en reste un l’après-midi, de treize heures à quinze heures.\n— Ça me va. Quel jour ?\n— Le jeudi. Il reste deux places.\n— Super ! Ma cousine veut venir aussi. Tu peux nous inscrire ?\n— Oui, apportez vos cartes demain.",
+      "questions": [
+        [
+          "Qui reçoit l’appel ?",
+          "Eva",
+          "Lise",
+          "Mia"
+        ],
+        [
+          "Qui appelle ?",
+          "Fatou",
+          "Ana",
+          "Sara"
+        ],
+        [
+          "Dans quelle ville est le foyer ?",
+          "Montreux",
+          "Vevey",
+          "Genève"
+        ],
+        [
+          "Quand Fatou travaille-t-elle ?",
+          "Le matin",
+          "Le soir",
+          "La nuit"
+        ],
+        [
+          "Quelle langue veut-elle apprendre ?",
+          "Français",
+          "Allemand",
+          "Italien"
+        ],
+        [
+          "À quel moment de la journée a lieu le cours ?",
+          "L’après-midi",
+          "En soirée",
+          "À midi"
+        ],
+        [
+          "À quelle heure commence-t-il ?",
+          "Treize heures",
+          "Douze heures",
+          "Quatorze heures"
+        ],
+        [
+          "À quelle heure finit-il ?",
+          "Quinze heures",
+          "Seize heures",
+          "Dix-sept heures"
+        ],
+        [
+          "Quel jour a lieu le cours ?",
+          "Le jeudi",
+          "Le mardi",
+          "Le lundi"
+        ],
+        [
+          "Combien de places reste-t-il ?",
+          "Deux places",
+          "Trois places",
+          "Quatre places"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les volets du chalet",
+      "texte": "Bienvenue dans notre chalet à Evolène. Le soleil arrive dans la chambre le matin. Pour garder la chambre fraîche, fermez les volets avant midi. Ouvrez-les de nouveau le soir. Vendredi, je passe en début d’après-midi pour changer les draps. Laissez la clé dans la boîte verte.",
+      "questions": [
+        [
+          "Où se trouve le chalet ?",
+          "Evolène",
+          "Verbier",
+          "Sion"
+        ],
+        [
+          "Dans quelle pièce arrive le soleil ?",
+          "La chambre",
+          "Le salon",
+          "La cuisine"
+        ],
+        [
+          "À quel moment de la journée ?",
+          "Le matin",
+          "L’après-midi",
+          "Le soir après huit heures"
+        ],
+        [
+          "Quand faut-il fermer les volets ?",
+          "Avant midi",
+          "Après le dîner",
+          "À seize heures"
+        ],
+        [
+          "Quand faut-il les ouvrir ?",
+          "Le soir",
+          "À midi",
+          "À quinze heures"
+        ],
+        [
+          "Quel jour la personne va-t-elle passer ?",
+          "Vendredi",
+          "Mardi",
+          "Dimanche"
+        ],
+        [
+          "Que va-t-elle changer ?",
+          "Les draps",
+          "Les rideaux",
+          "Les serviettes"
+        ],
+        [
+          "Où faut-il laisser la clé ?",
+          "La boîte verte",
+          "La boîte grise",
+          "Le panier"
+        ]
+      ]
+    }
   ],
   "rituels": [
-    {"type": "Dialogue", "titre": "Le groupe de marche du matin à Bienne", "texte": "— Excusez-moi, je suis bien au parc ?\n— Oui. C’est votre première visite à Bienne ?\n— Oui, je cherche le groupe de marche du matin. C’est encore loin ?\n— Non, encore deux minutes. Vous voyez une statue ?\n— Oui. Je vais de quel côté après ?\n— Allez tout droit. Regardez, voilà ma collègue.\n— Et son prénom, c’est quoi ?\n— Rose. Elle porte une veste rouge. Elle va au même endroit.", "questions": [["Où commence la conversation ?", "au parc"], ["De quelle ville parle-t-on ?", "Bienne"], ["Que cherche la personne ?", "le groupe de marche du matin"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "une statue"], ["Dans quelle direction faut-il aller ?", "tout droit"], ["Comment s’appelle la collègue ?", "Rose"], ["À quoi peut-on la reconnaître ?", "une veste rouge"]]},
-    {"type": "Chronique", "titre": "Un oreiller pour le train", "texte": "Bonjour, je suis Mario. Aujourd’hui, je vous raconte une scène de la vie de tous les jours. Iris écrit depuis le train de nuit parti de Zurich. « Le soir, je monte dans le lit du haut. Je range mes lunettes sous l’oreiller, puis je dors. Ce matin, je ne les trouve plus. La voyageuse du bas m’aide. En pliant la couverture, elle retrouve mes lunettes dans un coin. »", "questions": [["Qui présente cette histoire ?", "Mario"], ["D’où part le train de nuit d’Iris ?", "de Zurich"], ["Quelle place Iris occupe-t-elle dans le train ?", "le lit du haut"], ["Quel objet Iris enlève-t-elle le soir ?", "lunettes"], ["Où Iris range-t-elle ses lunettes avant de dormir ?", "sous l’oreiller"], ["Quand Iris ne trouve-t-elle plus ses lunettes ?", "matin"], ["Qui aide Iris dans le train de nuit ?", "La voyageuse du bas"], ["Dans quoi les lunettes sont-elles finalement cachées ?", "la couverture"]]},
-    {"type": "Chronique", "titre": "Les chaussons de la nuit", "texte": "Bonjour, c’est Yanis. Écoutez cette histoire. Marcel explique ses habitudes à l’infirmière de Sion. « Ici à l’hôpital, avant de me coucher, je mets mes chaussons près du lit. Mes lunettes vont sur la table. Merci de laisser la petite lampe allumée cette nuit. Je me lève parfois pour boire et je veux voir où je marche. »", "questions": [["Qui présente cette histoire ?", "Yanis"], ["À qui Marcel explique-t-il ses habitudes ?", "à l’infirmière"], ["Où Marcel passe-t-il la nuit à Sion ?", "à l’hôpital"], ["À quel endroit Marcel laisse-t-il ses chaussons ?", "près du lit"], ["Que pose Marcel sur la table de nuit ?", "lunettes"], ["Qu’est-ce qui reste allumé près de Marcel ?", "petite lampe"], ["Pourquoi Marcel se lève-t-il parfois la nuit ?", "pour boire"]]},
-    {"type": "Dialogue", "titre": "Préparer les vêtements du lendemain en équipe", "texte": "— Michel, tu peux venir dimanche à quinze heures ?\n— Oui. C’est moi qui vais préparer les vêtements du lendemain ?\n— Exactement. Et moi, je vais fermer les volets avant de dormir.\n— Et on a combien de temps avant la pause ?\n— Une heure. Après, on retrouve Yara pour la pause.\n— Qui prépare la pause cette fois ?\n— C’est Lise. Cette fois, on aura des sandwichs !\n— Parfait. Je prends les gobelets et les serviettes.", "questions": [["Qui doit venir aider ?", "Michel"], ["Quel jour ?", "dimanche"], ["À quelle heure ?", "quinze heures"], ["Que doit faire Michel ?", "préparer les vêtements du lendemain"], ["Que va faire l’autre personne ?", "fermer les volets avant de dormir"], ["De combien de temps disposent-ils ?", "Une heure"], ["Qui va les retrouver pendant la pause ?", "Yara"], ["Qui organise la pause ?", "Lise"], ["Qu’y aura-t-il à la pause ?", "des sandwichs"], ["Que va prendre Michel ?", "Les gobelets et les serviettes"]]},
-    {"type": "Chronique", "titre": "La fermeture du magasin", "texte": "Au micro de Radio Lac, Marie. Voici notre histoire du jour. Karim explique son habitude à Fully. « À sept heures du soir, je ferme le magasin. Avant le coucher, je fais une liste de trois tâches pour demain. Je la relis le matin avec mon thé. Aujourd’hui, je commence par appeler le vendeur de fruits. Il manque des poires sur l’étal. »", "questions": [["Quelle radio entend-on ?", "Radio Lac"], ["Qui présente cette histoire ?", "Marie"], ["Quand Karim prépare-t-il sa liste du lendemain ?", "Avant le coucher"], ["Combien de tâches Karim note-t-il le soir ?", "trois"], ["À quel moment Karim consulte-t-il ses notes ?", "le matin"], ["Que boit Karim en lisant sa liste ?", "thé"], ["Quelle tâche Karim fait-il en premier aujourd’hui ?", "appeler le vendeur de fruits"], ["Quel fruit manque à Fully ce matin ?", "poires"]]},
-    {"type": "Dialogue", "titre": "Préparer mon départ du matin · le conseil d’Emma", "texte": "— Emma, tu as un moment ?\n— Je t’écoute. Je suis dans le bus. Il reste dix minutes avant mon arrêt.\n— Je suis chez moi pour préparer mon départ du matin. Je perds du temps le matin.\n— Tu es avec qui ?\n— Avec ma sœur. Tu as une idée ?\n— Oui. Le plus simple, c’est ça. Tu vas préparer ton sac le soir.\n— Merci, je vais essayer. On se retrouve toujours à dix-sept heures ?\n— Oui, au café de la gare. À plus tard !", "questions": [["Qui donne un conseil ?", "Emma"], ["Où se trouve cette personne ?", "Dans le bus"], ["Combien de temps lui reste-t-il avant son arrêt ?", "dix minutes"], ["Où est la personne qui demande de l’aide ?", "chez moi"], ["Quel est son but ?", "préparer mon départ du matin"], ["Quelle difficulté explique-t-elle ?", "Je perds du temps le matin"], ["Qui l’accompagne ?", "ma sœur"], ["Quelle solution entend-on ?", "préparer ton sac le soir"], ["À quelle heure vont-ils se retrouver ?", "dix-sept heures"], ["Où est leur rendez-vous ?", "au café de la gare"]]},
-    {"type": "Chronique", "titre": "Une tresse avant la nuit", "texte": "Bonjour, ici Zoé. Voici ce qui se passe dans la région. « Le soir à Genève, je passe le peigne dans mes cheveux devant le miroir. Ma sœur me fait ensuite une tresse. Avant de sortir le matin, je défais la tresse avec mes doigts. » Cette semaine, la sœur de Fatou est en voyage. Fatou apprend à faire sa tresse seule avec une vidéo.", "questions": [["Qui présente cette histoire ?", "Zoé"], ["Quel objet Fatou passe-t-elle dans ses cheveux le soir ?", "peigne"], ["Où Fatou se coiffe-t-elle à Genève ?", "devant le miroir"], ["Qui aide normalement Fatou pour sa tresse ?", "sœur"], ["Quand Fatou défait-elle sa tresse ?", "le matin"], ["Avec quoi Fatou défait-elle sa coiffure ?", "doigts"], ["Comment Fatou apprend-elle à faire sa tresse ?", "avec une vidéo"]]},
-    {"type": "Chronique", "titre": "Quinze minutes pour le bus", "texte": "Vous écoutez la chronique de Yanis. Dina raconte à une amie de Sierre. « Je me couche à minuit après mes séries. À huit heures, le bus part souvent sans moi. Je me lève à sept heures quarante-cinq et il me faut trente minutes pour me préparer. » Son amie propose un essai. Ce soir, au lit à 22 h. Demain, debout à 7 h 15.", "questions": [["Qui présente cette histoire ?", "Yanis"], ["À quelle heure Dina se couche-t-elle habituellement ?", "à minuit"], ["Que regarde Dina tard le soir ?", "séries"], ["Quel transport Dina manque-t-elle souvent ?", "le bus"], ["De combien de temps Dina a-t-elle besoin pour se préparer ?", "trente minutes"], ["À quelle heure son amie conseille-t-elle à Dina de se coucher ?", "à 22 h"], ["Quelle heure de réveil Dina va-t-elle essayer ?", "7 h 15"]]},
-    {"type": "Message", "titre": "Un coup de main pour préparer le petit-déjeuner", "texte": "Coucou Coralie, c’est Julia. J’ai promis de venir samedi pour préparer le petit-déjeuner. Tu as encore du pain frais ? J’ai déjà cherché à côté de la porte, et je n’ai rien vu. Je viens te voir à dix heures. Si tu dois sortir, laisse tout chez Simone, au premier étage. Préviens-moi sur mon portable. Merci beaucoup !", "questions": [["Qui demande de l’aide ?", "Julia"], ["À qui s’adresse le message ?", "Coralie"], ["Quel jour faut-il venir ?", "samedi"], ["Que faut-il faire ?", "préparer le petit-déjeuner"], ["Que demande la personne ?", "du pain frais"], ["Où a-t-elle déjà cherché ?", "à côté de la porte"], ["À quelle heure passe-t-elle ?", "dix heures"], ["Chez qui peut-on laisser les affaires ?", "Simone"], ["À quel étage ?", "Au premier étage"], ["Comment faut-il la prévenir ?", "sur mon portable"]]},
-    {"type": "Chronique", "titre": "Sacha change de soirée", "texte": "Bonjour à tous ! C’est Liv, pour les nouvelles du quartier. « Sacha, on est encore en retard ! » À Sion, sa mère lui propose un livre pour remplacer la télé le soir. Sacha se réveille mal parce qu’il se couche tard. Aujourd’hui, il veut dormir tôt. Il règle son réveil sur six heures et demie et laisse la télécommande au salon pour ne pas allumer la télé au lit.", "questions": [["Qui présente cette histoire ?", "Liv"], ["Qui donne un conseil à Sacha ?", "sa mère"], ["Que propose la mère de Sacha à la place de la télé ?", "un livre"], ["Quel moment est difficile pour Sacha ?", "réveil"], ["Pourquoi Sacha se réveille-t-il mal ?", "il se couche tard"], ["Quand Sacha veut-il se coucher ce soir ?", "tôt"], ["Où Sacha laisse-t-il la télécommande ?", "au salon"]]}
+    {
+      "type": "Dialogue",
+      "titre": "Le groupe de marche du matin à Bienne",
+      "texte": "— Bonjour, c’est ici le groupe de marche de Bienne ?\n— Oui ! Moi, c’est Rose. Tu viens pour la première fois ?\n— Oui. Vous partez tous les jours ?\n— Non, le mardi et le jeudi. On se retrouve à huit heures devant la fontaine.\n— Et vous marchez longtemps ?\n— Une demi-heure. On fait le tour du parc.\n— Je peux venir avec mon chien ?\n— Oui, mais garde-le en laisse. Après la marche, on va boire un café.",
+      "questions": [
+        [
+          "Dans quelle ville est le groupe ?",
+          "Bienne",
+          "Sion",
+          "Fribourg"
+        ],
+        [
+          "Comment s’appelle la personne qui accueille ?",
+          "Rose",
+          "Lou",
+          "Anne"
+        ],
+        [
+          "Quels jours le groupe marche-t-il ?",
+          "Le mardi et le jeudi",
+          "Le lundi et le vendredi",
+          "Le mercredi et le samedi"
+        ],
+        [
+          "À quelle heure est le rendez-vous ?",
+          "Huit heures",
+          "Neuf heures",
+          "Dix heures"
+        ],
+        [
+          "Devant quoi se retrouve le groupe ?",
+          "La fontaine",
+          "La pharmacie",
+          "La gare"
+        ],
+        [
+          "Combien de temps dure la marche ?",
+          "Une demi-heure",
+          "Une heure",
+          "Deux heures"
+        ],
+        [
+          "De quel endroit fait-on le tour ?",
+          "Du parc",
+          "Du lac",
+          "Du stade"
+        ],
+        [
+          "Que boit-on après la marche ?",
+          "Un café",
+          "Un thé",
+          "Un jus"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "Un oreiller pour le train",
+      "texte": "Moi, c’est Iris. Hier soir, j’ai pris le train de nuit à Zurich. J’ai dormi dans le lit du haut. Avant de dormir, j’ai mis mes lunettes sous l’oreiller. Ce matin, impossible de les trouver ! La voyageuse du bas m’a aidée. Elle a plié la couverture et là, dans un coin, mes lunettes !",
+      "questions": [
+        [
+          "Qui raconte son voyage ?",
+          "Iris",
+          "Chloé",
+          "Julie"
+        ],
+        [
+          "Quel transport a-t-elle pris ?",
+          "Le train de nuit",
+          "Le bus de nuit",
+          "Le dernier avion"
+        ],
+        [
+          "Dans quelle ville est-elle partie ?",
+          "Zurich",
+          "Bâle",
+          "Lucerne"
+        ],
+        [
+          "Où a-t-elle dormi ?",
+          "Le lit du haut",
+          "Le lit du bas",
+          "Un fauteuil"
+        ],
+        [
+          "Que cherche-t-elle le matin ?",
+          "Mes lunettes",
+          "Mes clés",
+          "Mon téléphone"
+        ],
+        [
+          "Sous quoi a-t-elle mis ses affaires le soir ?",
+          "L’oreiller",
+          "Le siège",
+          "Le sac"
+        ],
+        [
+          "Qui l’aide ?",
+          "La voyageuse du bas",
+          "La contrôleuse",
+          "Ma sœur"
+        ],
+        [
+          "Qu’est-ce que cette personne a plié ?",
+          "La couverture",
+          "La serviette",
+          "La veste"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Les chaussons de la nuit",
+      "texte": "— Vous avez besoin de quelque chose avant de dormir, monsieur Blanc ?\n— Oui, je cherche mes chaussons.\n— Ils sont sous le fauteuil. Je les mets où ?\n— Près du lit, s’il vous plaît. Je me lève souvent la nuit.\n— Pour aller aux toilettes ?\n— Non, pour boire. Et mes lunettes ?\n— Elles sont sur la table. Je peux éteindre la lumière ?\n— Oui, mais laissez la petite lampe allumée. Merci !",
+      "questions": [
+        [
+          "Quel est le nom du monsieur ?",
+          "Blanc",
+          "Martin",
+          "Favre"
+        ],
+        [
+          "Que cherche-t-il ?",
+          "Mes chaussons",
+          "Mes lunettes de soleil",
+          "Mes clés"
+        ],
+        [
+          "Où sont ses chaussons au début ?",
+          "Sous le fauteuil",
+          "Sous la table",
+          "Dans le couloir"
+        ],
+        [
+          "Où veut-il les mettre ?",
+          "Près du lit",
+          "Dans l’armoire",
+          "Près de la fenêtre"
+        ],
+        [
+          "Quand se lève-t-il souvent ?",
+          "La nuit",
+          "L’après-midi",
+          "Le soir"
+        ],
+        [
+          "Pour quoi faire ?",
+          "Boire",
+          "Manger",
+          "Lire"
+        ],
+        [
+          "Où sont ses lunettes ?",
+          "Sur la table",
+          "Sur le lit",
+          "Dans le tiroir"
+        ],
+        [
+          "Que faut-il laisser allumé ?",
+          "La petite lampe",
+          "La grande lampe",
+          "La lumière du couloir"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Préparer les vêtements du lendemain en équipe",
+      "texte": "— Michel, tu prépares les habits de Lina pour demain ?\n— Oui. Elle a du sport à l’école ?\n— Non, demain, c’est la sortie à la ferme.\n— Alors, je sors son pantalon et son pull rouge.\n— Regarde dehors, il pleut !\n— Tu as raison. Je mets ses bottes devant la porte.\n— Et son manteau, il est où ?\n— Dans l’entrée. Je pose tout sur la chaise pour demain matin.",
+      "questions": [
+        [
+          "Qui prépare les vêtements ?",
+          "Michel",
+          "Martin",
+          "Mathieu"
+        ],
+        [
+          "Pour qui ?",
+          "Lina",
+          "Léa",
+          "Louise"
+        ],
+        [
+          "De quel cours parle Michel au début ?",
+          "Du sport",
+          "Du dessin",
+          "De la musique"
+        ],
+        [
+          "Quelle activité est prévue demain ?",
+          "La sortie",
+          "La fête",
+          "La visite médicale"
+        ],
+        [
+          "Où vont les élèves ?",
+          "La ferme",
+          "La piscine",
+          "La bibliothèque"
+        ],
+        [
+          "Quel vêtement Michel sort-il avec le pull ?",
+          "Pantalon",
+          "Short",
+          "Pyjama"
+        ],
+        [
+          "De quelle couleur est le pull ?",
+          "Rouge",
+          "Jaune",
+          "Bleu"
+        ],
+        [
+          "Que met Michel devant la porte ?",
+          "Ses bottes",
+          "Ses baskets",
+          "Ses chaussons"
+        ],
+        [
+          "Où est le manteau ?",
+          "Dans l’entrée",
+          "Dans la cuisine",
+          "Dans la chambre"
+        ],
+        [
+          "Sur quoi Michel pose-t-il les vêtements ?",
+          "La chaise",
+          "Le canapé",
+          "Le lit"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La fermeture du magasin",
+      "texte": "Karim, ce soir, c’est toi qui fermes le magasin. À sept heures, commence par rentrer les fruits. Ferme ensuite la porte à clé. Avant de partir, note les produits qui manquent dans le cahier rouge. Il nous faut déjà des poires. Demain matin, je lis ta liste et j’appelle le vendeur.",
+      "questions": [
+        [
+          "Qui doit fermer ce soir ?",
+          "Karim",
+          "Sam",
+          "Noé"
+        ],
+        [
+          "Que doit-il fermer ?",
+          "Le magasin",
+          "Le garage",
+          "Le restaurant"
+        ],
+        [
+          "À quelle heure commence-t-il ?",
+          "Sept heures",
+          "Six heures",
+          "Huit heures"
+        ],
+        [
+          "Que rentre-t-il en premier ?",
+          "Les fruits",
+          "Les fleurs",
+          "Les vélos"
+        ],
+        [
+          "Que doit-il fermer à clé ?",
+          "La porte",
+          "Les volets",
+          "Le portail"
+        ],
+        [
+          "Où écrit-il sa liste ?",
+          "Le cahier rouge",
+          "Le carnet bleu",
+          "Le classeur vert"
+        ],
+        [
+          "Quels fruits manquent déjà ?",
+          "Des poires",
+          "Des pommes",
+          "Des bananes"
+        ],
+        [
+          "Qui va-t-on appeler demain matin ?",
+          "Le vendeur",
+          "Le gardien",
+          "Le comptable"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Préparer mon départ du matin · le conseil d’Emma",
+      "texte": "— Emma, comment tu fais pour être à l’heure le matin ?\n— Je prépare tout le soir. Et toi ?\n— Ce matin, j’ai cherché mes clés pendant dix minutes. J’ai raté le bus !\n— Moi, je laisse mes clés dans un bol, près de la porte.\n— Bonne idée. Et ton sac ?\n— Je le prépare après le dîner. Je mets mon repas au frigo.\n— Et tu penses à le prendre ?\n— Oui ! Je colle un petit mot sur la porte.",
+      "questions": [
+        [
+          "À qui demande-t-on conseil ?",
+          "Emma",
+          "Julie",
+          "Léa"
+        ],
+        [
+          "Quand la personne veut-elle être à l’heure ?",
+          "Le matin",
+          "Le soir après le travail",
+          "Le dimanche à midi"
+        ],
+        [
+          "Quand Emma prépare-t-elle ses affaires ?",
+          "Le soir",
+          "L’après-midi",
+          "À midi"
+        ],
+        [
+          "Qu’est-ce que la personne a cherché ce matin ?",
+          "Mes clés",
+          "Mon portable",
+          "Mon sac de sport"
+        ],
+        [
+          "Pendant combien de temps ?",
+          "Dix minutes",
+          "Vingt minutes",
+          "Cinq minutes"
+        ],
+        [
+          "Quel transport la personne a-t-elle raté ?",
+          "Le bus",
+          "Le tram",
+          "Le train"
+        ],
+        [
+          "Dans quoi Emma laisse-t-elle ses clés ?",
+          "Un bol",
+          "Un tiroir",
+          "Une boîte"
+        ],
+        [
+          "Quand prépare-t-elle son sac ?",
+          "Après le dîner",
+          "Avant le petit-déjeuner",
+          "Pendant la pause"
+        ],
+        [
+          "Que met-elle au frigo ?",
+          "Mon repas",
+          "Mon lait",
+          "Ma bouteille"
+        ],
+        [
+          "Que colle-t-elle sur la porte ?",
+          "Un petit mot",
+          "Un calendrier",
+          "Une photo"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une tresse avant la nuit",
+      "texte": "Vous voulez apprendre à vous coiffer ? Venez au salon de Zoé, à Genève. Mercredi soir, à dix-huit heures, apprenez à faire une tresse devant le miroir. Apportez un peigne. Nous offrons les élastiques. Le cours dure une heure. Pour vous entraîner chez vous, vous recevez une vidéo.",
+      "questions": [
+        [
+          "À qui appartient le salon ?",
+          "Zoé",
+          "Nora",
+          "Lucie"
+        ],
+        [
+          "Dans quelle ville est-il ?",
+          "Genève",
+          "Vevey",
+          "Renens"
+        ],
+        [
+          "Quel jour a lieu le cours ?",
+          "Mercredi",
+          "Vendredi",
+          "Samedi"
+        ],
+        [
+          "À quelle heure ?",
+          "Dix-huit heures",
+          "Seize heures",
+          "Dix-sept heures"
+        ],
+        [
+          "Quelle coiffure va-t-on apprendre ?",
+          "Une tresse",
+          "Un chignon",
+          "Une queue de cheval"
+        ],
+        [
+          "Que faut-il apporter ?",
+          "Un peigne",
+          "Une brosse",
+          "Un sèche-cheveux"
+        ],
+        [
+          "Quels accessoires sont offerts ?",
+          "Les élastiques",
+          "Les rubans",
+          "Les barrettes"
+        ],
+        [
+          "Combien de temps dure le cours ?",
+          "Une heure",
+          "Deux heures",
+          "Trente minutes"
+        ],
+        [
+          "Que reçoit-on pour travailler à la maison ?",
+          "Une vidéo",
+          "Un livre",
+          "Un dessin"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Quinze minutes pour le bus",
+      "texte": "— Dina, tu prends le bus de huit heures demain ?\n— J’espère ! Ce matin, je suis arrivée trop tard.\n— Tu te lèves à quelle heure ?\n— À sept heures quarante-cinq. Et il me faut trente minutes pour me préparer.\n— Tu te couches tard ?\n— Oui, vers minuit. Je regarde des séries.\n— Ce soir, essaie de te coucher à dix heures.\n— D’accord. Et je mets le réveil à sept heures et quart !",
+      "questions": [
+        [
+          "Qui a raté le bus ?",
+          "Dina",
+          "Dalia",
+          "Nadia"
+        ],
+        [
+          "À quelle heure part le bus ?",
+          "Huit heures",
+          "Neuf heures",
+          "Sept heures et demie"
+        ],
+        [
+          "À quelle heure Dina se lève-t-elle d’habitude ?",
+          "Sept heures quarante-cinq",
+          "Six heures et demie",
+          "Huit heures et quart"
+        ],
+        [
+          "Combien de temps lui faut-il pour se préparer ?",
+          "Trente minutes",
+          "Dix minutes",
+          "Quarante minutes"
+        ],
+        [
+          "À quelle heure se couche-t-elle d’habitude ?",
+          "Minuit",
+          "Onze heures",
+          "Neuf heures"
+        ],
+        [
+          "Que regarde-t-elle le soir ?",
+          "Des séries",
+          "Des films",
+          "Le journal"
+        ],
+        [
+          "Quelle heure propose son amie pour se coucher ?",
+          "Dix heures",
+          "Onze heures et demie",
+          "Neuf heures et demie"
+        ],
+        [
+          "À quelle heure va sonner le réveil demain ?",
+          "Sept heures et quart",
+          "Six heures et quart",
+          "Sept heures et demie"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Un coup de main pour préparer le petit-déjeuner",
+      "texte": "Coucou Coralie, c’est Julia. Pour notre petit-déjeuner de samedi, je passe à la boulangerie à sept heures. Je prends du pain frais et six croissants. Tu peux préparer le café ? Simone apporte le jus de pomme. Si tu as besoin d’autre chose, envoie-moi un SMS. À demain !",
+      "questions": [
+        [
+          "Qui reçoit ce message ?",
+          "Coralie",
+          "Sophie",
+          "Ana"
+        ],
+        [
+          "Qui appelle ?",
+          "Julia",
+          "Jeanne",
+          "Lina"
+        ],
+        [
+          "Quel jour est prévu le petit-déjeuner ?",
+          "Samedi",
+          "Dimanche",
+          "Lundi"
+        ],
+        [
+          "Où Julia va-t-elle passer ?",
+          "La boulangerie",
+          "La gare",
+          "La poste"
+        ],
+        [
+          "À quelle heure ?",
+          "Sept heures",
+          "Huit heures",
+          "Neuf heures"
+        ],
+        [
+          "Que va-t-elle acheter avec les croissants ?",
+          "Du pain frais",
+          "Des céréales",
+          "Des biscuits"
+        ],
+        [
+          "Combien de croissants va-t-elle acheter ?",
+          "Six croissants",
+          "Quatre croissants",
+          "Trois croissants"
+        ],
+        [
+          "Quelle boisson Coralie doit-elle préparer ?",
+          "Le café",
+          "Le thé",
+          "Le chocolat"
+        ],
+        [
+          "Qui apporte le jus de pomme ?",
+          "Simone",
+          "Alice",
+          "Lise"
+        ],
+        [
+          "Quel message peut-on envoyer à Julia ?",
+          "Un SMS",
+          "Un courriel",
+          "Une lettre"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Sacha change de soirée",
+      "texte": "Changement de programme ce soir à la colonie de Sion ! À la place de la télé, Sacha va lire une histoire. Rendez-vous à vingt heures dans le salon. Venez déjà en pyjama. On éteint les lampes à vingt et une heures. Demain, tout le monde debout à six heures et demie.",
+      "questions": [
+        [
+          "Dans quelle ville est la colonie ?",
+          "Sion",
+          "Nyon",
+          "Sierre"
+        ],
+        [
+          "Quelle activité est remplacée ?",
+          "La télé",
+          "La promenade",
+          "La musique"
+        ],
+        [
+          "Qui va lire ?",
+          "Sacha",
+          "Milo",
+          "Éric"
+        ],
+        [
+          "Que va-t-il lire ?",
+          "Une histoire",
+          "Un poème",
+          "Une lettre"
+        ],
+        [
+          "À quelle heure a lieu le rendez-vous ?",
+          "Vingt heures",
+          "Dix-huit heures",
+          "Dix-neuf heures"
+        ],
+        [
+          "Dans quelle pièce ?",
+          "Le salon",
+          "La cuisine",
+          "Le jardin"
+        ],
+        [
+          "Quelle tenue faut-il mettre ?",
+          "Pyjama",
+          "Tenue de sport",
+          "Maillot de bain"
+        ],
+        [
+          "À quelle heure éteint-on les lampes ?",
+          "Vingt et une heures",
+          "Vingt-deux heures",
+          "Vingt-trois heures"
+        ],
+        [
+          "À quelle heure faut-il se lever demain ?",
+          "Six heures et demie",
+          "Sept heures",
+          "Huit heures"
+        ]
+      ]
+    }
   ],
   "a1-l08": [
-    {"type": "Dialogue", "titre": "Préparer mes affaires de toilette avec Idris", "texte": "— Allô, Idris ? C’est Mika. Tu peux me rendre un service ?\n— Dis-moi, où es-tu en ce moment ?\n— Je suis à la piscine. Je voudrais préparer mes affaires de toilette.\n— Qu’est-ce qui se passe ?\n— Mes vêtements sont mouillés.\n— Personne ne peut t’aider sur place ?\n— Oui, justement. Je pourrais prendre une tenue de rechange.\n— On le fait ensemble ?\n— D’accord, je reste ici. Tu arrives bientôt ?\n— Dans un quart d’heure. Je viens en tram.", "questions": [["Qui reçoit l’appel ?", "Idris"], ["Qui téléphone ?", "Mika"], ["Où se trouve la personne qui appelle ?", "à la piscine"], ["Que voudrait-elle faire ?", "préparer mes affaires de toilette"], ["Quel est le problème ?", "Mes vêtements sont mouillés"], ["Quelle solution propose-t-on sur place ?", "prendre une tenue de rechange"], ["Dans combien de temps arrive l’autre personne ?", "un quart d’heure"], ["Comment vient-elle ?", "en tram"]]},
-    {"type": "Chronique", "titre": "La valise de maternité", "texte": "Bonjour, c’est Fabrice. Écoutez cette histoire. « Sam, tu peux chercher ma trousse de toilette ? Je prépare mon sac pour la maternité de Sion. J’ai déjà ma chemise de nuit et deux pyjamas pour le bébé. La trousse est sous le miroir. Ajoute ma brosse à cheveux. Je viens de la poser sur le bord du lavabo. » Nora.", "questions": [["Qui présente cette histoire ?", "Fabrice"], ["À qui Nora demande-t-elle de l’aide pour ses affaires ?", "Sam"], ["Que demande Nora à Sam de chercher ?", "trousse de toilette"], ["Pour quel lieu Nora prépare-t-elle ses affaires ?", "la maternité"], ["Quel vêtement de nuit Nora prend-elle pour elle ?", "chemise de nuit"], ["Combien de pyjamas Nora prend-elle pour le bébé ?", "deux"], ["Où Sam peut-il trouver la trousse de Nora ?", "sous le miroir"], ["Quel objet Sam doit-il encore prendre au lavabo ?", "brosse à cheveux"]]},
-    {"type": "Chronique", "titre": "Le panier bleu de la piscine", "texte": "Au micro de Radio Lac, Théo. Voici notre histoire du jour. « J’ai mon peigne et mon gel douche, mais pas de serviette. Vous en prêtez ? » À l’accueil de la piscine de Sierre, on propose deux tailles à Lila. Elle choisit la grande pour se sécher après la douche. Avant de sortir, elle doit la mettre dans le panier bleu de l’accueil.", "questions": [["Quelle radio entend-on ?", "Radio Lac"], ["Qui présente cette histoire ?", "Théo"], ["Quel objet Lila a-t-elle avec son gel douche ?", "peigne"], ["Que manque-t-il à Lila pour se sécher ?", "serviette"], ["Où Lila peut-elle emprunter du linge ?", "À l’accueil"], ["Dans quel lieu de Sierre Lila demande-t-elle une serviette ?", "la piscine"], ["Combien de tailles propose la piscine de Sierre ?", "deux"], ["Quelle taille de serviette Lila choisit-elle ?", "grande"], ["Où déposer la serviette de Lila après la douche ?", "dans le panier bleu"]]},
-    {"type": "Dialogue", "titre": "Préparer mon sac de douche", "texte": "— Tu travailles ou tu es libre samedi ?\n— Oui, qu’est-ce qu’on fait ?\n— Je dois préparer mon sac de douche. Tu peux venir à dix-neuf heures ?\n— Oui. Il faut apporter quelque chose ?\n— Oui, il nous faut une trousse étanche. Regarde sur le bureau de papa.\n— Je vais voir. Je viens avec Yara, ça va ?\n— Bien sûr ! Je vous retrouve devant la poste. Vous venez comment ?\n— On arrive en tram.", "questions": [["Quel jour demande-t-on de l’aide ?", "samedi"], ["Quelle est la tâche prévue ?", "préparer mon sac de douche"], ["À quelle heure faut-il venir ?", "dix-neuf heures"], ["Que faut-il apporter ?", "une trousse étanche"], ["Où faut-il chercher ?", "sur le bureau de papa"], ["Qui vient aussi ?", "Yara"], ["Où est le rendez-vous ?", "devant la poste"], ["Comment arrivent les deux personnes ?", "en tram"]]},
-    {"type": "Chronique", "titre": "Le porte-manteau du café", "texte": "Bonjour, ici Clémence. Voici ce qui se passe dans la région. « Excusez-moi, j’ai pris votre veste en quittant le café à Berne. Elle est trop grande pour moi. » Eva regarde les deux vestes noires sur le porte-manteau. Sur sa poche, elle a cousu une étoile jaune. Elle reprend sa veste et vérifie la poche. Ses clés de vélo sont bien là.", "questions": [["Qui présente cette histoire ?", "Clémence"], ["Quel endroit Eva quitte-t-elle à Berne ?", "café"], ["Comment est la première veste pour Eva ?", "trop grande"], ["Qui a cousu le signe sur la veste d’Eva ?", "Eva"], ["Quel dessin distingue la veste d’Eva ?", "une étoile"], ["Où se trouve l’étoile jaune d’Eva ?", "la poche"], ["Que retrouve Eva dans sa poche ?", "Ses clés de vélo"]]},
-    {"type": "Dialogue", "titre": "Les vestiaires des femmes à Neuchâtel", "texte": "— Excusez-moi, je suis bien à la piscine ?\n— Oui. C’est la première fois que vous venez à Neuchâtel ?\n— Oui, je cherche les vestiaires des femmes. Il reste beaucoup de chemin ?\n— Non, encore deux minutes. Vous voyez une affiche jaune ?\n— Oui, après, je vais où ?\n— Allez à droite. Regardez, voilà ma collègue.\n— Et son prénom, c’est quoi ?\n— Lara. Elle porte une casquette noire. Elle va vous montrer le chemin.", "questions": [["Où commence la conversation ?", "à la piscine"], ["De quelle ville parle-t-on ?", "Neuchâtel"], ["Que cherche la personne ?", "les vestiaires des femmes"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "une affiche jaune"], ["Dans quelle direction faut-il aller ?", "à droite"], ["Comment s’appelle la collègue ?", "Lara"], ["À quoi peut-on la reconnaître ?", "une casquette noire"]]},
-    {"type": "Chronique", "titre": "Le dernier savon du foyer", "texte": "Vous écoutez la chronique de Paola. « Madame, je suis Salim du foyer de Bienne. On ne peut plus se laver les mains avec du savon au deuxième étage. Le distributeur de la salle de bains est vide. Pouvez-vous le remplir ? » La concierge répond que le savon arrive demain. En attendant, Salim descend se laver les mains au rez-de-chaussée.", "questions": [["Qui présente cette histoire ?", "Paola"], ["Qui signale le problème de savon à Bienne ?", "Salim"], ["Que va faire Salim au rez-de-chaussée ?", "se laver les mains"], ["Quel étage du foyer a un distributeur vide ?", "deuxième"], ["Dans quelle pièce du foyer manque-t-il du savon ?", "la salle de bains"], ["À qui Salim demande-t-il du savon ?", "La concierge"], ["Quand le foyer reçoit-il le savon ?", "demain"]]},
-    {"type": "Chronique", "titre": "Le pull qui gratte", "texte": "Bonjour à tous ! C’est Jeanne, pour les nouvelles du quartier. « Ce pull en laine me gratte le cou ! » Dans le magasin de Delémont, la vendeuse donne à Ana un tee-shirt en coton à mettre dessous. Ana se regarde dans le miroir avec les deux vêtements. Elle a trop chaud. Elle repose le pull et achète seulement le tee-shirt.", "questions": [["Qui présente cette histoire ?", "Jeanne"], ["Quel vêtement Ana essaie-t-elle en premier ?", "pull"], ["En quelle matière est le pull d’Ana ?", "en laine"], ["Où Ana sent-elle que le pull gratte ?", "cou"], ["Que propose la vendeuse de Delémont sous le pull ?", "un tee-shirt en coton"], ["Devant quoi Ana essaie-t-elle les deux habits ?", "miroir"], ["Pourquoi Ana repose-t-elle le pull après le deuxième essai ?", "Elle a trop chaud"]]},
-    {"type": "Annonce", "titre": "Laver les serviettes avec le groupe", "texte": "Écoutez bien, on commence à onze heures. Je vous donne le programme de dimanche. Le premier groupe, avec Nadia, va laver les serviettes. Le deuxième groupe va plier les habits propres avec Fatou. Vous avez une heure. Après, rendez-vous devant la poste pour la pause. Merci à Carlos qui apporte des fruits.", "questions": [["À quelle heure commence le travail ?", "onze heures"], ["Pour quel jour est ce programme ?", "dimanche"], ["Qui est avec le premier groupe ?", "Nadia"], ["Quelle est la première tâche ?", "laver les serviettes"], ["Que va faire le deuxième groupe ?", "plier les habits propres"], ["Avec qui travaille le deuxième groupe ?", "Fatou"], ["Combien de temps dure le travail ?", "Une heure"], ["Où a lieu la pause ?", "devant la poste"], ["Qui apporte quelque chose pour la pause ?", "Carlos"], ["Qu’apporte cette personne ?", "des fruits"]]},
-    {"type": "Chronique", "titre": "Le pantalon de la chorale", "texte": "Au programme de Radio Midi, une histoire racontée par Marie. Paul reçoit ce message. « Tu peux me prêter une chemise blanche pour le concert de la chorale de Sierre ce soir ? J’ai déjà le pantalon noir demandé. Rémi. » Paul en a deux, une petite et une grande. Rémi essaie les deux et prend la grande. Il la rendra demain après le lavage.", "questions": [["Quelle radio entend-on ?", "Radio Midi"], ["Qui présente cette histoire ?", "Marie"], ["À qui Rémi demande-t-il un vêtement ?", "Paul"], ["Quelle pièce manque à la tenue de Rémi ?", "une chemise blanche"], ["Pour quel événement Rémi s’habille-t-il ?", "concert"], ["Quand la chorale de Sierre chante-t-elle ?", "ce soir"], ["Quel pantalon Rémi a-t-il déjà ?", "noir"], ["Quelle chemise Rémi choisit-il après l’essayage ?", "la grande"]]}
+    {
+      "type": "Dialogue",
+      "titre": "Préparer mes affaires de toilette avec Idris",
+      "texte": "— Allô, Idris ? C’est Mika. Je suis encore à la piscine.\n— Tu as oublié quelque chose ?\n— Oui, ma trousse de toilette. Tu peux me l’apporter ?\n— La petite trousse verte ?\n— Oui. Regarde si ma brosse est dedans.\n— Je vois un peigne et du savon. C’est tout.\n— Ma brosse est peut-être sur le lavabo.\n— Ah oui, la voilà ! J’arrive dans un quart d’heure.",
+      "questions": [
+        [
+          "Qui reçoit l’appel ?",
+          "Idris",
+          "Yanis",
+          "Tom"
+        ],
+        [
+          "Qui appelle ?",
+          "Mika",
+          "Lou",
+          "Sam"
+        ],
+        [
+          "Où est Mika ?",
+          "À la piscine",
+          "Au stade",
+          "À la gare"
+        ],
+        [
+          "Qu’est-ce que Mika a oublié ?",
+          "Ma trousse de toilette",
+          "Ma serviette",
+          "Ma casquette"
+        ],
+        [
+          "De quelle couleur est la trousse ?",
+          "Verte",
+          "Jaune",
+          "Rouge"
+        ],
+        [
+          "Quel objet est dans la trousse avec le savon ?",
+          "Un peigne",
+          "Un rasoir",
+          "Un gant"
+        ],
+        [
+          "Où est la brosse ?",
+          "Sur le lavabo",
+          "Sur la table",
+          "Dans le placard"
+        ],
+        [
+          "Dans combien de temps Idris arrive-t-il ?",
+          "Un quart d’heure",
+          "Cinq minutes",
+          "Une demi-heure"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "La valise de maternité",
+      "texte": "— Sam, tu m’aides à finir ma valise ?\n— Oui, Nora. Tu pars quand pour la maternité de Sion ?\n— Demain matin. J’ai déjà mis ma chemise de nuit.\n— Et pour le bébé ?\n— J’ai pris deux pyjamas. Tu vois ma trousse de toilette ?\n— Oui, elle est sous le miroir. Je la mets dans ta valise ?\n— Oui, avec ma brosse à cheveux, s’il te plaît.\n— Celle qui est au bord du lavabo ? Je la prends.",
+      "questions": [
+        [
+          "Qui aide à faire la valise ?",
+          "Sam",
+          "Paul",
+          "Idris"
+        ],
+        [
+          "Qui prépare sa valise ?",
+          "Nora",
+          "Marie",
+          "Léa"
+        ],
+        [
+          "Dans quelle ville est la maternité ?",
+          "Sion",
+          "Genève",
+          "Nyon"
+        ],
+        [
+          "Quand Nora part-elle ?",
+          "Demain matin",
+          "Demain soir",
+          "Ce soir"
+        ],
+        [
+          "Quel vêtement a-t-elle déjà mis dans la valise ?",
+          "Ma chemise de nuit",
+          "Ma jupe",
+          "Mon pull"
+        ],
+        [
+          "Qu’a-t-elle pris pour le bébé ?",
+          "Deux pyjamas",
+          "Trois bonnets",
+          "Deux couvertures"
+        ],
+        [
+          "Où est la trousse ?",
+          "Sous le miroir",
+          "Sur le lit",
+          "Derrière la porte"
+        ],
+        [
+          "Que faut-il ajouter à la trousse ?",
+          "Ma brosse à cheveux",
+          "Ma brosse à dents",
+          "Ma crème"
+        ],
+        [
+          "Où se trouve la brosse ?",
+          "Au bord du lavabo",
+          "Sur le canapé",
+          "Dans la douche"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le panier bleu de la piscine",
+      "texte": "— Bonjour, vous prêtez des serviettes ici, à la piscine de Sierre ?\n— Oui, vous voulez quelle taille ?\n— La grande, pour me sécher après la douche.\n— D’accord. Votre prénom pour la liste ?\n— Lila. Je dois payer ?\n— Non, c’est gratuit. Vous avez besoin de savon ?\n— Non merci, j’ai mon gel douche. Je vous rends la serviette ici ?\n— Oui, dans le panier bleu, à l’accueil.",
+      "questions": [
+        [
+          "Que demande la personne ?",
+          "Serviettes",
+          "Bonnets",
+          "Savons"
+        ],
+        [
+          "Dans quelle ville est la piscine ?",
+          "Sierre",
+          "Bulle",
+          "Lausanne"
+        ],
+        [
+          "Quelle taille choisit-elle ?",
+          "La grande",
+          "La petite",
+          "La moyenne"
+        ],
+        [
+          "Après quoi veut-elle se sécher ?",
+          "La douche",
+          "Le travail",
+          "Le repas"
+        ],
+        [
+          "Quel est son prénom ?",
+          "Lila",
+          "Lola",
+          "Lucie"
+        ],
+        [
+          "Que dit-on du prix du prêt ?",
+          "Gratuit",
+          "Payant",
+          "Cher"
+        ],
+        [
+          "Quel produit a-t-elle déjà ?",
+          "Mon gel douche",
+          "Mon shampoing",
+          "Ma crème"
+        ],
+        [
+          "Dans quoi faut-il mettre la serviette ?",
+          "Le panier bleu",
+          "La caisse rouge",
+          "Le sac blanc"
+        ],
+        [
+          "Où se trouve ce panier ?",
+          "L’accueil",
+          "Au vestiaire",
+          "À la sortie"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Préparer mon sac de douche",
+      "texte": "— Je vais à la salle de sport après le travail. Je prends quoi pour la douche ?\n— Tu as une serviette ?\n— Oui, dans la poche du bas. Je mets le savon avec ?\n— Non, prends une boîte pour le savon. Sinon, ta serviette sera mouillée.\n— Et mes chaussures ?\n— Prends plutôt tes sandales. Le sol est glissant.\n— Ah, j’oublie toujours le shampoing !\n— Il y a un petit flacon dans le placard, derrière les draps.",
+      "questions": [
+        [
+          "Où va la personne après le travail ?",
+          "La salle de sport",
+          "La plage",
+          "La patinoire"
+        ],
+        [
+          "Où a-t-elle rangé sa serviette ?",
+          "La poche du bas",
+          "La poche de devant",
+          "La poche du haut"
+        ],
+        [
+          "Que faut-il prendre pour le savon ?",
+          "Une boîte",
+          "Une bouteille",
+          "Un flacon"
+        ],
+        [
+          "Quelles chaussures sont conseillées ?",
+          "Tes sandales",
+          "Tes baskets",
+          "Tes bottes"
+        ],
+        [
+          "Comment est le sol ?",
+          "Glissant",
+          "Chaud",
+          "Sale"
+        ],
+        [
+          "Quel produit la personne oublie-t-elle souvent ?",
+          "Le shampoing",
+          "Le dentifrice",
+          "Le gel douche"
+        ],
+        [
+          "Dans quel meuble est le flacon ?",
+          "Dans le placard",
+          "Sous le lit",
+          "Dans le tiroir"
+        ],
+        [
+          "Derrière quoi ?",
+          "Les draps",
+          "Les serviettes",
+          "Les chemises"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le porte-manteau du café",
+      "texte": "Un instant, s’il vous plaît ! Ici Éva, la serveuse du café de Berne. Nous avons deux vestes noires au porte-manteau. Une cliente a pris une veste trop grande. Sa veste a une étoile jaune sur la poche. Dans cette veste, il y a ses clés de vélo. Merci de vérifier votre veste avant de partir !",
+      "questions": [
+        [
+          "Comment s’appelle la serveuse ?",
+          "Éva",
+          "Marie",
+          "Jeanne"
+        ],
+        [
+          "Dans quelle ville est le café ?",
+          "Berne",
+          "Bâle",
+          "Sion"
+        ],
+        [
+          "Combien de vestes sont au porte-manteau ?",
+          "Deux",
+          "Trois",
+          "Quatre"
+        ],
+        [
+          "De quelle couleur sont-elles ?",
+          "Noires",
+          "Bleues",
+          "Grises"
+        ],
+        [
+          "Comment est la veste que la cliente a prise ?",
+          "Grande",
+          "Petite",
+          "Chaude"
+        ],
+        [
+          "Quel dessin permet de reconnaître sa veste ?",
+          "Une étoile",
+          "Un cœur",
+          "Une fleur"
+        ],
+        [
+          "De quelle couleur est le dessin ?",
+          "Jaune",
+          "Rouge",
+          "Verte"
+        ],
+        [
+          "Où est le dessin ?",
+          "La poche",
+          "La manche",
+          "Le col"
+        ],
+        [
+          "Quel objet cherche aussi la cliente ?",
+          "Clés de vélo",
+          "Lunettes de soleil",
+          "Clés de voiture"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Les vestiaires des femmes à Neuchâtel",
+      "texte": "— Excusez-moi, c’est ma première fois à la piscine de Neuchâtel. Je cherche les vestiaires des femmes.\n— Prenez le couloir à droite, après les douches.\n— Je peux laisser mes affaires là-bas ?\n— Oui, il y a des casiers. Prenez une pièce de deux francs.\n— Je la récupère après ?\n— Oui, quand vous ouvrez le casier. Gardez la clé au poignet.\n— Et ma fille ? Elle a quatre ans.\n— Elle peut venir avec vous. La grande cabine est libre.",
+      "questions": [
+        [
+          "Dans quelle ville est la piscine ?",
+          "Neuchâtel",
+          "Fribourg",
+          "Morges"
+        ],
+        [
+          "Quel passage faut-il prendre ?",
+          "Le couloir",
+          "L’escalier",
+          "Le passage extérieur"
+        ],
+        [
+          "De quel côté ?",
+          "Droite",
+          "Gauche",
+          "En face"
+        ],
+        [
+          "Où peut-on ranger ses affaires ?",
+          "Des casiers",
+          "Des paniers",
+          "Des sacs"
+        ],
+        [
+          "Quelle pièce faut-il ?",
+          "Deux francs",
+          "Un franc",
+          "Cinq francs"
+        ],
+        [
+          "Que doit-on garder au poignet ?",
+          "La clé",
+          "Le bracelet rouge",
+          "La montre"
+        ],
+        [
+          "Quel âge a la fille ?",
+          "Quatre ans",
+          "Trois ans",
+          "Six ans"
+        ],
+        [
+          "Quelle cabine est libre ?",
+          "La grande cabine",
+          "La petite cabine",
+          "La cabine du fond"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Le dernier savon du foyer",
+      "texte": "Bonjour madame, ici Salim, du foyer de Bienne. Je vous appelle pour la salle de bains du deuxième étage. Le distributeur de savon est vide. Pour se laver les mains, il faut descendre au rez-de-chaussée. Vous pouvez apporter du savon ce matin ? Je suis là jusqu’à onze heures. Merci !",
+      "questions": [
+        [
+          "Qui laisse le message ?",
+          "Salim",
+          "Yanis",
+          "Thomas"
+        ],
+        [
+          "Dans quelle ville est le foyer ?",
+          "Bienne",
+          "Bulle",
+          "Neuchâtel"
+        ],
+        [
+          "Pour quelle pièce appelle-t-il ?",
+          "La salle de bains",
+          "La cuisine",
+          "La buanderie"
+        ],
+        [
+          "À quel étage est cette pièce ?",
+          "Deuxième",
+          "Premier",
+          "Troisième"
+        ],
+        [
+          "Comment est le distributeur ?",
+          "Vide",
+          "Cassé",
+          "Fermé"
+        ],
+        [
+          "Pourquoi faut-il descendre ?",
+          "Se laver les mains",
+          "Se laver les cheveux",
+          "Laver le linge"
+        ],
+        [
+          "Où faut-il aller ?",
+          "Au rez-de-chaussée",
+          "Au sous-sol",
+          "À la cave"
+        ],
+        [
+          "Quand Salim demande-t-il du savon ?",
+          "Ce matin",
+          "Cet après-midi",
+          "Demain soir"
+        ],
+        [
+          "Jusqu’à quelle heure est-il là ?",
+          "Onze heures",
+          "Midi",
+          "Dix heures"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le pull qui gratte",
+      "texte": "Votre pull en laine vous gratte le cou ? Essayez notre nouveau tee-shirt en coton ! Il est tout doux. Portez-le sous votre pull. Vous avez le choix entre le blanc et le gris. Cette semaine, il coûte huit francs. Venez le voir dans notre boutique de Delémont. Le samedi, nous ouvrons à neuf heures.",
+      "questions": [
+        [
+          "En quelle matière est le pull ?",
+          "Laine",
+          "Lin",
+          "Soie"
+        ],
+        [
+          "Quelle partie du corps gratte ?",
+          "Le cou",
+          "Le dos",
+          "Les bras"
+        ],
+        [
+          "En quoi est le tee-shirt ?",
+          "Coton",
+          "Cuir",
+          "Jean"
+        ],
+        [
+          "Comment peut-on le porter ?",
+          "Sous votre pull",
+          "Sur votre chemise",
+          "Sous votre veste"
+        ],
+        [
+          "Quelles couleurs sont proposées ?",
+          "Le blanc et le gris",
+          "Le noir et le bleu",
+          "Le vert et le jaune"
+        ],
+        [
+          "Quel est le prix cette semaine ?",
+          "Huit francs",
+          "Douze francs",
+          "Seize francs"
+        ],
+        [
+          "Où est la boutique ?",
+          "Delémont",
+          "Morges",
+          "Fribourg"
+        ],
+        [
+          "À quelle heure ouvre-t-elle le samedi ?",
+          "Neuf heures",
+          "Dix heures",
+          "Huit heures"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Laver les serviettes avec le groupe",
+      "texte": "Dimanche, rendez-vous à onze heures dans la buanderie. Avec Nadia, le premier groupe va laver les serviettes. Prenez le savon sur l’étagère. Le deuxième groupe va plier les habits propres avec Fatou. Vous avez une heure. Pour la pause, Carlos apporte des fruits.",
+      "questions": [
+        [
+          "Quel jour a lieu le rendez-vous ?",
+          "Dimanche",
+          "Lundi",
+          "Samedi"
+        ],
+        [
+          "À quelle heure ?",
+          "Onze heures",
+          "Dix heures",
+          "Neuf heures"
+        ],
+        [
+          "Dans quelle pièce ?",
+          "La buanderie",
+          "La cuisine",
+          "La cour"
+        ],
+        [
+          "Qui s’occupe du premier groupe ?",
+          "Nadia",
+          "Lou",
+          "Élise"
+        ],
+        [
+          "Quelle est la tâche du premier groupe ?",
+          "Laver les serviettes",
+          "Laver les pantalons",
+          "Plier les draps"
+        ],
+        [
+          "Sur quoi est posé le savon ?",
+          "L’étagère",
+          "La table",
+          "Le banc"
+        ],
+        [
+          "Que doit faire le deuxième groupe ?",
+          "Plier les habits propres",
+          "Ranger les chaussures",
+          "Repasser les chemises"
+        ],
+        [
+          "Avec qui travaille le deuxième groupe ?",
+          "Fatou",
+          "Lina",
+          "Mina"
+        ],
+        [
+          "Combien de temps dure le travail ?",
+          "Une heure",
+          "Une demi-heure",
+          "Deux heures"
+        ],
+        [
+          "Qu’apporte Carlos ?",
+          "Des fruits",
+          "Des biscuits",
+          "Des boissons"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "Le pantalon de la chorale",
+      "texte": "Je m’appelle Rémi. Ce soir, je chante avec la chorale de Sierre. Pour le concert, on porte un pantalon noir et une chemise blanche. J’ai mon pantalon, mais ma chemise est sale. Mon ami Paul me prête une chemise. Il en a deux. Il y a deux tailles. Je prends la grande. Demain, je la lave avant de la rendre.",
+      "questions": [
+        [
+          "Qui parle ?",
+          "Rémi",
+          "Noé",
+          "Max"
+        ],
+        [
+          "Dans quelle ville est la chorale ?",
+          "Sierre",
+          "Genève",
+          "Lausanne"
+        ],
+        [
+          "De quelle couleur est le pantalon ?",
+          "Noir",
+          "Gris",
+          "Marron"
+        ],
+        [
+          "Et la chemise ?",
+          "Blanche",
+          "Bleue",
+          "Verte"
+        ],
+        [
+          "Comment est la chemise de Rémi ?",
+          "Sale",
+          "Trop petite",
+          "Déchirée"
+        ],
+        [
+          "Qui lui prête une chemise ?",
+          "Paul",
+          "Jacques",
+          "Louis"
+        ],
+        [
+          "Combien de chemises son ami a-t-il ?",
+          "Deux",
+          "Trois",
+          "Cinq"
+        ],
+        [
+          "Laquelle choisit Rémi ?",
+          "La grande",
+          "La petite",
+          "Les deux"
+        ],
+        [
+          "Que fait Rémi avant de la rendre ?",
+          "Lave",
+          "Repasse",
+          "Répare"
+        ]
+      ]
+    }
   ],
   "troisRepas": [
-    {"type": "Dialogue", "titre": "La demande de Mina Novak", "texte": "— Bonjour, je viens de recevoir un message vocal. Il y a une erreur.\n— Comment vous appelez-vous ?\n— Mina Novak. J’ai fait ma demande mercredi.\n— J’ai votre dossier. On a noté un petit-déjeuner complet.\n— Non, moi, je voudrais un café avec une tartine.\n— C’est corrigé. Je vous fais une copie ?\n— Oui, merci. Vous pouvez me l’imprimer ?\n— L’imprimante est en panne. Je vous envoie la copie par courriel avant dix heures.\n— À qui ai-je parlé ?\n— Oui, c’est Michel.", "questions": [["Qu’est-ce que la personne a reçu ?", "un message vocal"], ["Quel est son nom complet ?", "Mina Novak"], ["Quel jour a-t-elle fait sa demande ?", "mercredi"], ["Qu’a-t-on noté par erreur ?", "un petit-déjeuner complet"], ["Que souhaite cette personne ?", "un café avec une tartine"], ["Pourquoi ne peut-on pas imprimer la copie ?", "L’imprimante est en panne"], ["Comment la copie va-t-elle arriver ?", "Par courriel"], ["Avant quelle heure ?", "dix heures"], ["Qui corrige le dossier ?", "Michel"]]},
-    {"type": "Chronique", "titre": "Le choix de Luc au frigo", "texte": "Au micro de Radio Lac, Paola. Voici notre histoire du jour. « On soupe au restaurant ce soir à Martigny ? » « Restons à la maison. J’ai des œufs et du fromage. Tu préfères une quiche ou une omelette ? » La femme de Luc choisit l’omelette. Luc la prépare. Pour la salade, sa femme coupe des tomates car il n’y a plus de salade verte. Ils gardent la crème pour demain.", "questions": [["Quelle radio entend-on ?", "Radio Lac"], ["Qui présente cette histoire ?", "Paola"], ["Où le couple de Martigny prend-il le repas du soir ?", "à la maison"], ["Qu’ajoute Luc aux œufs ?", "du fromage"], ["Quel autre plat Luc propose-t-il avant le choix de sa femme ?", "une quiche"], ["Qui prépare l’omelette à Martigny ?", "Luc"], ["Que coupe la femme de Luc ?", "des tomates"], ["Quel produit manque pour la salade du couple ?", "salade verte"], ["Que garde le couple de Martigny pour demain ?", "la crème"]]},
-    {"type": "Chronique", "titre": "Le repas du premier août", "texte": "Bonjour, ici Théo. Voici ce qui se passe dans la région. Le 1er août à Nendaz, les voisins organisent le repas du matin dans une ferme. Rendez-vous à neuf heures avec votre tasse. Le lait et le fromage sont offerts par les fermiers. Les voisins apportent du pain. Si vous venez en voiture, garez-vous près de l’école. Les enfants jouent dans la cour de la ferme.", "questions": [["Qui présente cette histoire ?", "Théo"], ["À quelle date les voisins de Nendaz déjeunent-ils ensemble ?", "Le 1er août"], ["Qui apporte le pain pour le premier août ?", "les voisins"], ["Quel objet chaque personne prend-elle pour le déjeuner de Nendaz ?", "tasse"], ["Quels produits les fermiers de Nendaz offrent-ils ?", "Le lait et le fromage"], ["Pourquoi les voitures restent-elles près de l’école ?", "Les enfants jouent dans la cour de la ferme"], ["Où a lieu le grand déjeuner de Nendaz ?", "la ferme"]]},
-    {"type": "Dialogue", "titre": "Le service du déjeuner à Neuchâtel", "texte": "— Excusez-moi, je suis bien au restaurant scolaire ?\n— Oui. Vous venez pour la première fois à Neuchâtel ?\n— Oui, je cherche le service du déjeuner. C’est loin à pied ?\n— Non, encore deux minutes. Vous voyez un petit kiosque ?\n— Oui. Je vais de quel côté après ?\n— Allez tout droit. Vous pouvez aussi suivre ma collègue.\n— Comment s’appelle votre collègue ?\n— Coralie. Elle porte des lunettes bleues. Elle connaît bien les lieux.", "questions": [["Où commence la conversation ?", "au restaurant scolaire"], ["De quelle ville parle-t-on ?", "Neuchâtel"], ["Que cherche la personne ?", "le service du déjeuner"], ["Combien de temps faut-il encore marcher ?", "Deux minutes"], ["Quel repère faut-il regarder ?", "un petit kiosque"], ["Dans quelle direction faut-il aller ?", "tout droit"], ["Comment s’appelle la collègue ?", "Coralie"], ["À quoi peut-on la reconnaître ?", "des lunettes bleues"]]},
-    {"type": "Chronique", "titre": "Le petit déjeuner dans la chambre", "texte": "Vous écoutez la chronique de Romain. Le soir à Loèche, Diane remplit la fiche de l’hôtel pour prendre son petit déjeuner dans la chambre. Elle choisit sa boisson, du lait chaud, puis l’heure. Le service va de 7 h à 9 h. Elle coche 7 h 30 car son car part à 8 h 30. Elle accroche la fiche à la porte.", "questions": [["Qui présente cette histoire ?", "Romain"], ["Quand faut-il remplir la fiche de Loèche ?", "Le soir"], ["Quel repas la fiche de l’hôtel de Loèche permet-elle de commander ?", "petit déjeuner"], ["Que faut-il choisir en plus de l’heure de service ?", "boisson"], ["Quelle boisson Diane choisit-elle pour le matin ?", "du lait chaud"], ["Combien de temps sépare le déjeuner de Diane du départ du car ?", "heure"], ["Quelle est la dernière heure du service en chambre à Loèche ?", "9 h"], ["Où mettre la fiche de l’hôtel après la commande ?", "à la porte"]]},
-    {"type": "Dialogue", "titre": "Couper les fruits du petit-déjeuner en équipe", "texte": "— Joël, tu peux venir samedi à seize heures et demie ?\n— Oui. C’est moi qui vais couper les fruits du petit-déjeuner ?\n— Exactement. Et moi, je vais préparer la soupe pour midi.\n— On a combien de temps pour tout faire ?\n— Une heure. Après, on retrouve Issa pour la pause.\n— Et pour la pause, qui a tout prévu ?\n— C’est Kim. Cette fois, on aura du jus de pomme !\n— Dans ce cas, je prends les gobelets et les serviettes.", "questions": [["Qui doit venir aider ?", "Joël"], ["Quel jour ?", "samedi"], ["À quelle heure ?", "seize heures et demie"], ["Que doit faire Joël ?", "couper les fruits du petit-déjeuner"], ["Que va faire l’autre personne ?", "préparer la soupe pour midi"], ["De combien de temps disposent-ils ?", "Une heure"], ["Qui va les retrouver pendant la pause ?", "Issa"], ["Qui organise la pause ?", "Kim"], ["Qu’y aura-t-il à la pause ?", "du jus de pomme"], ["Que va prendre Joël ?", "Les gobelets et les serviettes"]]},
-    {"type": "Chronique", "titre": "Deux menus à la cantine", "texte": "Bonjour à tous ! C’est Romain, pour les nouvelles du quartier. À Pully, Inès réserve son repas de lundi midi sur le site de l’école. Le menu A propose du poulet avec du riz. Inès ne mange pas de viande. Elle coche donc le menu B avec sa soupe de légumes et son pain. Le dessert est le même pour tous, une poire.", "questions": [["Qui présente cette histoire ?", "Romain"], ["Quel jour la cantine de Pully propose-t-elle ces menus ?", "lundi"], ["Quand Inès mange-t-elle à l’école de Pully ?", "midi"], ["Comment Inès réserve-t-elle son repas de lundi ?", "sur le site de l’école"], ["Qu’est-ce qui accompagne le poulet du menu A ?", "du riz"], ["Que reçoit Inès avec sa soupe ?", "pain"], ["Quel dessert ont les deux menus de Pully ?", "une poire"]]},
-    {"type": "Chronique", "titre": "Une erreur sur le ticket", "texte": "Au programme de Radio Midi, une histoire racontée par Théo. Jo vérifie l’addition après son repas de midi à Bâle. Il a pris une soupe à 7 francs et un verre d’eau gratuit. Le ticket du café indique deux soupes à 7 francs. Jo le montre à la serveuse avant de payer. Elle enlève la deuxième soupe et imprime un nouveau ticket.", "questions": [["Quelle radio entend-on ?", "Radio Midi"], ["Combien de soupes Jo a-t-il prises ?", "une"], ["Qui présente cette histoire ?", "Théo"], ["Quel repas Jo prend-il dans un café de Bâle ?", "repas de midi"], ["Combien Jo doit-il payer après la correction ?", "7 francs"], ["Que voit Jo par erreur sur son ticket ?", "deux soupes"], ["À qui Jo montre-t-il l’addition ?", "à la serveuse"], ["Que donne la serveuse après avoir corrigé le prix ?", "un nouveau ticket"]]},
-    {"type": "Message", "titre": "Choisir mon repas de midi à Neuchâtel", "texte": "Salut Camille, c’est Luisa. Je suis bien à Neuchâtel. Je suis à la cantine pour choisir mon repas de midi. Le petit-déjeuner est terminé. Par chance, ma tante est là. On va regarder le menu du déjeuner. Je vais rester encore cinq minutes ici. Inutile de venir, je rentre en bus. À tout à l’heure !", "questions": [["Qui laisse un message ?", "Luisa"], ["À qui s’adresse le message ?", "Camille"], ["Dans quelle ville se trouve la personne ?", "Neuchâtel"], ["Où est-elle maintenant ?", "à la cantine"], ["Pourquoi est-elle là ?", "choisir mon repas de midi"], ["Quelle difficulté rencontre-t-elle ?", "Le petit-déjeuner est terminé"], ["Qui est avec elle ?", "ma tante"], ["Que vont-ils faire ?", "regarder le menu du déjeuner"], ["Combien de temps reste-t-elle encore ?", "cinq minutes"], ["Comment rentre-t-elle ?", "en bus"]]},
-    {"type": "Chronique", "titre": "Les fraises de la ferme", "texte": "Voici Jonas pour notre rendez-vous du matin. La ferme de Saxon ouvre sa terrasse dimanche matin à huit heures. Le déjeuner se termine à onze heures. Sur le pain, on met du beurre et de la confiture de fraises faite ici. Ensuite, les enfants peuvent cueillir des fraises. La ferme donne un panier à chaque famille. Les fruits se paient au poids.", "questions": [["Qui présente cette histoire ?", "Jonas"], ["Quel matin peut-on déjeuner à la ferme de Saxon ?", "dimanche"], ["Que met-on avec la confiture sur le pain de Saxon ?", "du beurre"], ["Que peuvent faire les enfants après le déjeuner à la ferme ?", "cueillir des fraises"], ["Quel objet la ferme donne-t-elle à chaque famille ?", "un panier"], ["Qu’est-ce qui détermine le prix des fruits cueillis ?", "poids"]]}
+    {
+      "type": "Dialogue",
+      "titre": "La demande de Mina Novak",
+      "texte": "— Bonjour, ici Mina Novak, chambre douze. Je viens d’écouter votre message vocal.\n— Bonjour madame. C’est pour votre petit-déjeuner de mercredi ?\n— Oui. Dans le message, vous parlez d’un petit-déjeuner complet.\n— C’est bien ce que j’ai sur ma liste. Vous voulez changer ?\n— Oui, juste un café avec une tartine, s’il vous plaît.\n— Bien sûr. On vous apporte ça à quelle heure ?\n— À huit heures et demie. Je peux avoir une confirmation ?\n— Oui, je vous l’envoie par courriel. Vous pouvez demander Michel si besoin.",
+      "questions": [
+        [
+          "Qui appelle l’hôtel ?",
+          "Mina Novak",
+          "Mina Weber",
+          "Mila Novak"
+        ],
+        [
+          "Quel est le numéro de sa chambre ?",
+          "Douze",
+          "Deux",
+          "Vingt"
+        ],
+        [
+          "Qu’est-ce que Mina vient d’écouter ?",
+          "Message vocal",
+          "Annonce à la radio",
+          "Appel en direct"
+        ],
+        [
+          "Pour quel jour a-t-elle commandé ?",
+          "Mercredi",
+          "Jeudi",
+          "Mardi"
+        ],
+        [
+          "Quelle formule figure sur la liste ?",
+          "Petit-déjeuner complet",
+          "Repas du soir",
+          "Menu du jour"
+        ],
+        [
+          "Quelle boisson demande-t-elle ?",
+          "Un café",
+          "Un thé",
+          "Un jus"
+        ],
+        [
+          "Que veut-elle manger ?",
+          "Une tartine",
+          "Un croissant",
+          "Une pomme"
+        ],
+        [
+          "À quelle heure veut-elle être servie ?",
+          "Huit heures et demie",
+          "Sept heures et demie",
+          "Neuf heures"
+        ],
+        [
+          "Comment va-t-elle recevoir la confirmation ?",
+          "Par courriel",
+          "Par SMS",
+          "Par la poste"
+        ],
+        [
+          "Quel prénom donne la personne de l’hôtel ?",
+          "Michel",
+          "Marc",
+          "Alain"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le choix de Luc au frigo",
+      "texte": "— Luc, on soupe au restaurant ce soir ?\n— Je préfère rester à la maison. Voyons ce qu’il y a dans le frigo.\n— Il y a des œufs et du fromage.\n— Je peux faire une quiche ou une omelette. Tu préfères quoi ?\n— Une omelette, s’il te plaît. Je prépare la salade ?\n— On n’a plus de salade verte.\n— Alors je coupe des tomates. Tu veux de la crème dans l’omelette ?\n— Non, on garde la crème pour demain.",
+      "questions": [
+        [
+          "À qui parle la femme ?",
+          "Luc",
+          "Louis",
+          "Paul"
+        ],
+        [
+          "Où propose-t-elle de souper ?",
+          "Au restaurant",
+          "Chez des amis",
+          "Au café"
+        ],
+        [
+          "Où Luc préfère-t-il manger ?",
+          "À la maison",
+          "Au bureau",
+          "Chez ses parents"
+        ],
+        [
+          "Quel aliment est cité en premier ?",
+          "Des œufs",
+          "Des pommes",
+          "Du beurre"
+        ],
+        [
+          "Quel aliment est cité juste après ?",
+          "Du fromage",
+          "Du lait",
+          "Du jambon"
+        ],
+        [
+          "Quel plat choisit la femme ?",
+          "Une omelette",
+          "Une pizza",
+          "Une soupe"
+        ],
+        [
+          "Qu’est-ce qui manque pour la salade ?",
+          "Salade verte",
+          "Pain",
+          "Huile"
+        ],
+        [
+          "Que va couper la femme ?",
+          "Des tomates",
+          "Des carottes",
+          "Des oignons"
+        ],
+        [
+          "Pour quand gardent-ils la crème ?",
+          "Demain",
+          "Ce soir à minuit",
+          "Dimanche"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le repas du premier août",
+      "texte": "Chers voisins de Nendaz, le premier août, venez prendre le repas du matin à la ferme. On se retrouve à neuf heures. Apportez votre tasse et du pain. Les fermiers offrent le lait et le fromage. Garez votre voiture près de l’école. Les enfants peuvent jouer dans la cour.",
+      "questions": [
+        [
+          "À quels voisins s’adresse cette annonce ?",
+          "Nendaz",
+          "Sion",
+          "Montreux"
+        ],
+        [
+          "Quelle est la date de la fête ?",
+          "Premier août",
+          "Premier mai",
+          "Premier juin"
+        ],
+        [
+          "Où prend-on le repas ?",
+          "La ferme",
+          "La salle des fêtes",
+          "La piscine"
+        ],
+        [
+          "À quelle heure ?",
+          "Neuf heures",
+          "Huit heures",
+          "Dix heures"
+        ],
+        [
+          "Quel objet faut-il apporter pour boire ?",
+          "Tasse",
+          "Bol",
+          "Assiette"
+        ],
+        [
+          "Quel aliment faut-il apporter ?",
+          "Du pain",
+          "Du beurre",
+          "Des œufs"
+        ],
+        [
+          "Qu’offrent les fermiers ?",
+          "Le lait et le fromage",
+          "Le café et le sucre",
+          "Le thé et les fruits"
+        ],
+        [
+          "Où peut-on se garer ?",
+          "Près de l’école",
+          "Devant la gare",
+          "Derrière le café"
+        ],
+        [
+          "Où peuvent jouer les enfants ?",
+          "Dans la cour",
+          "Dans le jardin",
+          "Au parc"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le service du déjeuner à Neuchâtel",
+      "texte": "— Bonjour, je viens pour le service du déjeuner à l’école de Neuchâtel.\n— Bienvenue ! Vous servez les petits à onze heures et demie.\n— Et les grands ?\n— Ils arrivent à midi. Vous pouvez préparer les tables maintenant ?\n— Oui. Combien d’enfants par table ?\n— Six. Mettez aussi une carafe d’eau au milieu.\n— Où sont les verres ?\n— Dans le buffet, à côté des assiettes.",
+      "questions": [
+        [
+          "Pour quel service la personne arrive-t-elle ?",
+          "Le service du déjeuner",
+          "Le service du soir",
+          "La livraison du pain"
+        ],
+        [
+          "Dans quelle ville est l’école ?",
+          "Neuchâtel",
+          "Sierre",
+          "Zurich"
+        ],
+        [
+          "À quelle heure mangent les petits ?",
+          "Onze heures et demie",
+          "Dix heures et demie",
+          "Treize heures et demie"
+        ],
+        [
+          "Quand arrivent les grands ?",
+          "À midi",
+          "À treize heures",
+          "À midi et demi"
+        ],
+        [
+          "Que faut-il préparer maintenant ?",
+          "Les tables",
+          "Les salades",
+          "Les menus"
+        ],
+        [
+          "Combien d’enfants mangent à chaque table ?",
+          "Six",
+          "Quatre",
+          "Huit"
+        ],
+        [
+          "Que met-on au milieu de la table ?",
+          "Une carafe d’eau",
+          "Un vase",
+          "Une corbeille de pain"
+        ],
+        [
+          "Où sont les verres ?",
+          "Dans le buffet",
+          "Dans la réserve",
+          "Sur le chariot"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le petit déjeuner dans la chambre",
+      "texte": "Pour recevoir votre petit-déjeuner dans votre chambre, prenez la fiche sur le bureau. Écrivez d’abord le numéro de votre chambre. Choisissez une boisson chaude, du thé ou du café. Le service commence à sept heures et se termine à neuf heures. Accrochez la fiche à la porte avant vingt-deux heures ce soir.",
+      "questions": [
+        [
+          "Que faut-il remplir ?",
+          "La fiche",
+          "La carte bleue",
+          "Le journal"
+        ],
+        [
+          "Sur quel meuble est le document ?",
+          "Le bureau",
+          "Le lit",
+          "Le fauteuil"
+        ],
+        [
+          "Quel numéro faut-il donner ?",
+          "Chambre",
+          "Train",
+          "Table"
+        ],
+        [
+          "Quelles boissons peut-on choisir ?",
+          "Du thé ou du café",
+          "Du lait ou du cacao",
+          "Du café ou du lait"
+        ],
+        [
+          "À quelle heure commence le service ?",
+          "Sept heures",
+          "Six heures",
+          "Huit heures"
+        ],
+        [
+          "À quelle heure finit-il ?",
+          "Neuf heures",
+          "Dix heures",
+          "Midi"
+        ],
+        [
+          "Où doit-on accrocher la fiche ?",
+          "La porte",
+          "La fenêtre",
+          "La poignée du placard"
+        ],
+        [
+          "Avant quelle heure ?",
+          "Vingt-deux heures",
+          "Dix-huit heures",
+          "Vingt heures"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Couper les fruits du petit-déjeuner en équipe",
+      "texte": "— Joël, les enfants arrivent à huit heures. La salade de fruits est prête ?\n— Pas encore ! Tu peux laver les pommes ?\n— Oui. Je garde la peau ?\n— Oui, coupe-les en petits morceaux. Moi, je coupe les bananes.\n— On ajoute du sucre ?\n— Non, les fruits sont déjà bien sucrés. Presse plutôt une orange.\n— Bonne idée ! Je verse le jus dans le saladier ?\n— Oui. Et après, on remplit les bols.\n— Il en faut combien ?\n— Douze. Un pour chaque enfant.",
+      "questions": [
+        [
+          "À qui demande-t-on si la salade est prête ?",
+          "Joël",
+          "Alain",
+          "Jules"
+        ],
+        [
+          "À quelle heure arrivent les enfants ?",
+          "Huit heures",
+          "Sept heures",
+          "Neuf heures"
+        ],
+        [
+          "Quels fruits faut-il laver ?",
+          "Les pommes",
+          "Les fraises",
+          "Les poires"
+        ],
+        [
+          "Comment faut-il couper les pommes ?",
+          "Petits morceaux",
+          "Grosses tranches",
+          "Longues bandes"
+        ],
+        [
+          "Quels fruits Joël va-t-il couper ?",
+          "Les bananes",
+          "Les kiwis",
+          "Les pêches"
+        ],
+        [
+          "Que propose-t-on d’ajouter avant de parler du jus ?",
+          "Du sucre",
+          "Du lait",
+          "Du miel"
+        ],
+        [
+          "Quel fruit faut-il presser ?",
+          "Une orange",
+          "Un citron",
+          "Un pamplemousse"
+        ],
+        [
+          "Où va le jus ?",
+          "Le saladier",
+          "La bouteille",
+          "Le verre"
+        ],
+        [
+          "Que va-t-on remplir ensuite ?",
+          "Les bols",
+          "Les assiettes",
+          "Les boîtes"
+        ],
+        [
+          "Combien de bols faut-il ?",
+          "Douze",
+          "Quinze",
+          "Dix"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "Deux menus à la cantine",
+      "texte": "Moi, c’est Inès. À Pully, je mange à la cantine le lundi et le jeudi. Je réserve sur le site de l’école. Demain midi, il y a du poulet avec du riz. Je ne mange pas de viande. Je choisis le menu B, avec une soupe de légumes et du pain. Pour le dessert, tout le monde a une poire.",
+      "questions": [
+        [
+          "Comment s’appelle l’élève ?",
+          "Inès",
+          "Louise",
+          "Léa"
+        ],
+        [
+          "Dans quelle ville mange-t-elle ?",
+          "Pully",
+          "Renens",
+          "Vevey"
+        ],
+        [
+          "Quels jours mange-t-elle à la cantine ?",
+          "Le lundi et le jeudi",
+          "Le mardi et le vendredi",
+          "Le mercredi et le samedi"
+        ],
+        [
+          "Sur quel site réserve-t-elle ?",
+          "Le site de l’école",
+          "Le site de la ville",
+          "Le site de la gare"
+        ],
+        [
+          "Avec quoi sert-on le poulet ?",
+          "Du riz",
+          "Des pâtes",
+          "Des pommes de terre"
+        ],
+        [
+          "Quel menu choisit-elle ?",
+          "Menu B",
+          "Menu A",
+          "Menu C"
+        ],
+        [
+          "Que va-t-elle manger avec le pain ?",
+          "Une soupe de légumes",
+          "Une salade de fruits",
+          "Une omelette"
+        ],
+        [
+          "Quel est le dessert ?",
+          "Une poire",
+          "Une pomme",
+          "Une banane"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Une erreur sur le ticket",
+      "texte": "— Excusez-moi, je crois qu’il y a une erreur sur mon ticket.\n— Vous êtes à quelle table ?\n— La table cinq, près de la fenêtre. J’ai pris une soupe et un verre d’eau.\n— Ah, je vois deux soupes sur le ticket. Vous êtes seul ?\n— Oui. Le verre d’eau, c’est combien ?\n— Il est gratuit. Vous devez juste sept francs pour la soupe.\n— D’accord. Je peux avoir un nouveau ticket ?\n— Oui, je vous l’imprime tout de suite.",
+      "questions": [
+        [
+          "Sur quoi y a-t-il une erreur ?",
+          "Mon ticket",
+          "Mon menu",
+          "Ma réservation"
+        ],
+        [
+          "À quelle table est le client ?",
+          "La table cinq",
+          "La table trois",
+          "La table huit"
+        ],
+        [
+          "Près de quoi est-il assis ?",
+          "La fenêtre",
+          "La porte",
+          "La cuisine"
+        ],
+        [
+          "Qu’a-t-il mangé ?",
+          "Une soupe",
+          "Une salade",
+          "Un sandwich"
+        ],
+        [
+          "Que voit la serveuse sur le ticket ?",
+          "Deux soupes",
+          "Trois soupes",
+          "Deux pizzas"
+        ],
+        [
+          "Que dit la serveuse du verre d’eau ?",
+          "Gratuit",
+          "Payant",
+          "Cher"
+        ],
+        [
+          "Combien doit payer le client ?",
+          "Sept francs",
+          "Cinq francs",
+          "Neuf francs"
+        ],
+        [
+          "Quand la serveuse imprime-t-elle le ticket ?",
+          "Tout de suite",
+          "Ce soir",
+          "Demain"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Choisir mon repas de midi à Neuchâtel",
+      "texte": "Salut Camille, c’est Luisa. Je suis à la cantine de Neuchâtel, avec ma tante. Le petit-déjeuner est terminé. À midi, il y a du poisson avec des carottes. Moi, je prends plutôt le sandwich au fromage. Tu veux le même ? Il coûte cinq francs. Appelle-moi avant onze heures. Je t’attends près de la caisse.",
+      "questions": [
+        [
+          "À qui est destiné le message ?",
+          "Camille",
+          "Coralie",
+          "Nora"
+        ],
+        [
+          "Qui parle ?",
+          "Luisa",
+          "Sophie",
+          "Léna"
+        ],
+        [
+          "Dans quelle ville est la cantine ?",
+          "Neuchâtel",
+          "Vevey",
+          "Fribourg"
+        ],
+        [
+          "Avec qui se trouve Luisa ?",
+          "Ma tante",
+          "Ma sœur",
+          "Ma mère"
+        ],
+        [
+          "Quel est le plat chaud du jour ?",
+          "Du poisson",
+          "Du poulet",
+          "Du bœuf"
+        ],
+        [
+          "Quels légumes vont avec ce plat ?",
+          "Carottes",
+          "Tomates",
+          "Haricots"
+        ],
+        [
+          "Que choisit Luisa ?",
+          "Le sandwich au fromage",
+          "La pizza",
+          "La quiche"
+        ],
+        [
+          "Combien coûte son repas ?",
+          "Cinq francs",
+          "Trois francs",
+          "Six francs"
+        ],
+        [
+          "Avant quelle heure faut-il appeler ?",
+          "Onze heures",
+          "Dix heures",
+          "Neuf heures"
+        ],
+        [
+          "Près de quoi Luisa va-t-elle attendre ?",
+          "La caisse",
+          "La sortie",
+          "La fenêtre"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les fraises de la ferme",
+      "texte": "Ce dimanche, prenez le petit-déjeuner à la ferme de Saxon ! Notre terrasse ouvre à huit heures. Goûtez notre pain avec du beurre et de la confiture de fraises. Le petit-déjeuner finit à onze heures. Ensuite, les enfants peuvent cueillir des fruits. Chaque famille reçoit un panier. Vous payez les fruits au poids. Appelez Lucie pour réserver votre table !",
+      "questions": [
+        [
+          "Quel jour peut-on venir ?",
+          "Dimanche",
+          "Samedi",
+          "Jeudi"
+        ],
+        [
+          "Dans quelle ville est la ferme ?",
+          "Saxon",
+          "Sierre",
+          "Fully"
+        ],
+        [
+          "À quelle heure ouvre la terrasse ?",
+          "Huit heures",
+          "Neuf heures",
+          "Sept heures"
+        ],
+        [
+          "De quels fruits est faite la confiture ?",
+          "Fraises",
+          "Framboises",
+          "Cerises"
+        ],
+        [
+          "À quelle heure finit le repas ?",
+          "Onze heures",
+          "Midi",
+          "Dix heures"
+        ],
+        [
+          "Que reçoit chaque famille ?",
+          "Un panier",
+          "Une boîte",
+          "Un sac"
+        ],
+        [
+          "Comment paie-t-on les fruits ?",
+          "Poids",
+          "Nombre",
+          "Litre"
+        ],
+        [
+          "Qui faut-il appeler ?",
+          "Lucie",
+          "Anna",
+          "Lou"
+        ]
+      ]
+    }
   ],
   "quotidien": [
-    {"type": "Dialogue", "titre": "Faire le ménage dans la cuisine", "texte": "— Tu as un moment mercredi ?\n— Peut-être, tu veux faire quoi ?\n— Je dois faire le ménage dans la cuisine. Tu peux venir à huit heures ?\n— C’est bon pour moi. Je prends quelque chose ?\n— Oui, il nous faut un balai. Regarde dans le coffre de la voiture.\n— Je vais voir. Je viens avec Joël, ça va ?\n— Bien sûr ! Je vous retrouve devant la poste. Vous venez comment ?\n— On arrive à pied.", "questions": [["Quel jour demande-t-on de l’aide ?", "mercredi"], ["Quelle est la tâche prévue ?", "faire le ménage dans la cuisine"], ["À quelle heure faut-il venir ?", "huit heures"], ["Que faut-il apporter ?", "un balai"], ["Où faut-il chercher ?", "dans le coffre de la voiture"], ["Qui vient aussi ?", "Joël"], ["Où est le rendez-vous ?", "devant la poste"], ["Comment arrivent les deux personnes ?", "à pied"]]},
-    {"type": "Chronique", "titre": "Le pédibus de la rue du Rhône", "texte": "Bonjour, ici Zoé. Voici ce qui se passe dans la région. Les familles de la rue du Rhône à Sion vont à l’école à pied avec un parent. Rendez-vous devant la fontaine pour le départ à 7 h 40. Sara accompagne le groupe le lundi avec son gilet jaune. Un enfant manque ce matin. Sa mère a prévenu Sara. Il est malade. Le groupe part à l’heure.", "questions": [["Qui présente cette histoire ?", "Zoé"], ["Comment les enfants de la rue du Rhône vont-ils à l’école ?", "à pied"], ["Quel lieu sert de départ au pédibus ?", "la fontaine"], ["Quand le groupe de la rue du Rhône part-il ?", "à 7 h 40"], ["Quel jour Sara accompagne-t-elle les écoliers ?", "lundi"], ["À quoi reconnaît-on Sara dans le groupe ?", "son gilet jaune"], ["Pourquoi Sara peut-elle partir sans attendre cet enfant ?", "Sa mère a prévenu Sara"], ["Pourquoi un enfant manque-t-il ce matin ?", "Il est malade"]]},
-    {"type": "Chronique", "titre": "Deux heures avant les invités", "texte": "Vous écoutez la chronique de Paola. Il est 15 h à Sion. « Les invités viennent dans deux heures. Il reste du ménage. Marc, tu passes l’aspirateur dans le salon ? Élodie, range ta chambre, s’il te plaît. Je mets la table. » Leur mère demande aussi à Marc d’ouvrir la fenêtre après le ménage. Il fait chaud dans le salon.", "questions": [["Qui présente cette histoire ?", "Paola"], ["Qui la famille de Sion attend-elle ?", "invités"], ["Combien de temps reste-t-il avant la visite à Sion ?", "deux heures"], ["Qui passe l’aspirateur dans le salon de Sion ?", "Marc"], ["Que range Élodie avant la visite ?", "chambre"], ["Que prépare la mère de Marc et d’Élodie ?", "la table"], ["Pourquoi Marc doit-il ouvrir la fenêtre du salon ?", "Il fait chaud"]]},
-    {"type": "Dialogue", "titre": "Partager les tâches du soir · le conseil de Julia", "texte": "— Julia, tu as un moment ?\n— Oui, je suis dans le bus. Il me reste cinq minutes avant mon arrêt.\n— Je suis à la maison pour partager les tâches du soir. Je rentre après la fermeture du magasin.\n— Il y a quelqu’un avec toi ?\n— Avec mon père. Tu as une idée ?\n— Ça m’est déjà arrivé. Essaie une chose. Tu peux faire les courses à midi.\n— Merci, je vais essayer. On se retrouve toujours à dix-neuf heures ?\n— Oui, devant la poste. Je t’attends là-bas !", "questions": [["Qui donne un conseil ?", "Julia"], ["Où se trouve cette personne ?", "Dans le bus"], ["Combien de temps lui reste-t-il avant son arrêt ?", "cinq minutes"], ["Où est la personne qui demande de l’aide ?", "à la maison"], ["Quel est son but ?", "partager les tâches du soir"], ["Quelle difficulté explique-t-elle ?", "Je rentre après la fermeture du magasin"], ["Qui l’accompagne ?", "mon père"], ["Quelle solution entend-on ?", "faire les courses à midi"], ["À quelle heure vont-ils se retrouver ?", "dix-neuf heures"], ["Où est leur rendez-vous ?", "devant la poste"]]},
-    {"type": "Chronique", "titre": "Les légumes du quartier", "texte": "Bonjour à tous ! C’est Alex, pour les nouvelles du quartier. « Le jeudi après le travail, au centre de quartier de Genève, je récupère mes légumes et ceux de ma voisine. Elle me rend son panier vide le jour suivant. » Cette semaine, Léon travaille tard. Il demande à sa voisine de prendre les deux paniers. Il passera chez elle à 20 h.", "questions": [["Qui présente cette histoire ?", "Alex"], ["Quel jour Léon prend-il les légumes du quartier ?", "jeudi"], ["Quand Léon passe-t-il habituellement chercher ses légumes ?", "après le travail"], ["Où se fait la distribution des paniers à Genève ?", "au centre de quartier"], ["Qui va chercher les légumes cette semaine à la place de Léon ?", "sa voisine"], ["Combien de paniers Léon prend-il normalement ?", "deux"], ["Quand Léon passera-t-il prendre son panier chez sa voisine ?", "à 20 h"]]},
-    {"type": "Dialogue", "titre": "Faire les courses en équipe", "texte": "— Léa, tu peux venir dimanche à dix-sept heures ?\n— Oui. C’est moi qui vais faire les courses ?\n— Exactement. Et moi, je vais passer prendre les enfants.\n— On a combien de temps pour tout faire ?\n— Une heure. Après, on retrouve Tania pour la pause.\n— Qui s’occupe de la pause ?\n— C’est Léo. Cette fois, on aura du chocolat !\n— Très bien, je prends les gobelets et les serviettes.", "questions": [["Qui doit venir aider ?", "Léa"], ["Quel jour ?", "dimanche"], ["À quelle heure ?", "dix-sept heures"], ["Que doit faire Léa ?", "faire les courses"], ["Que va faire l’autre personne ?", "passer prendre les enfants"], ["De combien de temps disposent-ils ?", "Une heure"], ["Qui va les retrouver pendant la pause ?", "Tania"], ["Qui organise la pause ?", "Léo"], ["Qu’y aura-t-il à la pause ?", "du chocolat"], ["Que va prendre Léa ?", "Les gobelets et les serviettes"]]},
-    {"type": "Chronique", "titre": "Le vélo des journaux", "texte": "Au programme de Radio Midi, une histoire racontée par Victor. « Je livre les journaux à Morges avant d’aller en classe. Avec mon vélo, je prends toujours la rue du Port. Le dimanche, pas de livraison pour moi. Je retrouve mes amis au basket. » Ce matin, le pneu de Tom est à plat. Il fait la tournée à pied et son frère porte la moitié des journaux.", "questions": [["Quelle radio entend-on ?", "Radio Midi"], ["Qui présente cette histoire ?", "Victor"], ["Quand Tom fait-il sa tournée par rapport aux cours ?", "avant"], ["Quelle rue Tom prend-il pour sa tournée ?", "la rue du Port"], ["Quel jour Tom ne livre-t-il jamais de journaux ?", "dimanche"], ["Quel sport Tom pratique-t-il avec ses amis ?", "basket"], ["Que livre Tom dans les rues de Morges ?", "des journaux"]]},
-    {"type": "Chronique", "titre": "La radio de l’association", "texte": "Voici Alba pour notre rendez-vous du matin. « Chaque jeudi soir à Bienne, Elsa écrit les nouvelles du quartier. Je les lis à la radio. Une fois par mois, nous recevons quelqu’un du quartier pour parler de ce qu’il fait. » Cette fois, Sami laisse son micro à une fleuriste. Elle explique comment elle prépare les bouquets du marché.", "questions": [["Qui présente cette histoire ?", "Alba"], ["Quel soir l’équipe de Bienne prépare-t-elle les nouvelles ?", "jeudi"], ["Quel sujet Elsa prépare-t-elle pour la radio ?", "les nouvelles du quartier"], ["À quel rythme l’équipe de radio invite-t-elle un habitant ?", "Une fois par mois"], ["Quel métier exerce la personne invitée cette fois ?", "fleuriste"], ["Que prépare cette femme pour le marché ?", "bouquets"]]},
-    {"type": "Dialogue", "titre": "Le carnet d’Emma · Les activités du quotidien", "texte": "— Emma, tu as bien noté ma demande ?\n— Oui, sur la page de mardi. Attends, je prends mon carnet.\n— Qu’est-ce qui est écrit ?\n— J’ai mis une lessive le lundi. C’est juste ?\n— Ce n’est pas ça. Moi, je veux un repassage le mardi !\n— Excuse-moi, c’est la demande de Fatou. Je vais changer ma note.\n— Merci. Tu peux prévenir Joël aussi ?\n— Oui, je passe chez Joël à seize heures et demie, en sortant du travail.", "questions": [["Qui a le carnet ?", "Emma"], ["Sur la page de quel jour est la note ?", "mardi"], ["Qu’est-ce qui est écrit au début ?", "une lessive le lundi"], ["Quelle est la bonne demande ?", "un repassage le mardi"], ["À qui correspond la première demande ?", "Fatou"], ["Qui faut-il aussi prévenir ?", "Joël"], ["À quelle heure est prévue la visite ?", "seize heures et demie"], ["Après quelle activité ?", "En sortant du travail"]]},
-    {"type": "Chronique", "titre": "La lumière de l’aquarium", "texte": "À vous le micro, Clémence ! Le père de Nina affiche les tâches à Bex. « Nina, chaque matin, allume la lumière de l’aquarium et donne à manger aux poissons. Ton frère coupe la lumière le soir. Samedi, on nettoie l’aquarium tous les trois. » Nina part vendredi soir chez sa tante. Son père s’occupe des poissons le lendemain matin.", "questions": [["Qui présente cette histoire ?", "Clémence"], ["Quand la famille de Bex nettoie-t-elle l’aquarium ?", "Samedi"], ["Combien de personnes participent au nettoyage habituel de l’aquarium ?", "trois"], ["Où Nina va-t-elle vendredi soir ?", "chez sa tante"], ["Qui nourrit les poissons pendant l’absence de Nina ?", "Son père"], ["Quels animaux Nina nourrit-elle à Bex ?", "des poissons"]]}
+    {
+      "type": "Dialogue",
+      "titre": "Faire le ménage dans la cuisine",
+      "texte": "— On nettoie la cuisine ensemble mercredi ?\n— Oui. On commence à quelle heure ?\n— À huit heures. Je lave le frigo pendant que tu fais le sol.\n— D’accord. Je passe le balai avant de laver ?\n— Oui. Il est derrière la porte.\n— Et je mets quoi dans l’eau ?\n— Un peu de savon noir. La bouteille est sous l’évier.\n— Très bien. Je laisse la fenêtre ouverte pour sécher.",
+      "questions": [
+        [
+          "Quelle pièce va-t-on nettoyer ?",
+          "La cuisine",
+          "La chambre",
+          "La salle de bains"
+        ],
+        [
+          "Quel jour ?",
+          "Mercredi",
+          "Jeudi",
+          "Samedi"
+        ],
+        [
+          "À quelle heure ?",
+          "Huit heures",
+          "Sept heures",
+          "Dix heures"
+        ],
+        [
+          "Que lave la première personne ?",
+          "Le frigo",
+          "Le four",
+          "La table"
+        ],
+        [
+          "Quel objet sert à nettoyer le sol avant le lavage ?",
+          "Le balai",
+          "Le chiffon",
+          "La brosse"
+        ],
+        [
+          "Où est cet objet ?",
+          "Derrière la porte",
+          "Sous la table",
+          "Dans le garage"
+        ],
+        [
+          "Quel produit faut-il ajouter à l’eau ?",
+          "Savon noir",
+          "Liquide vaisselle",
+          "Vinaigre"
+        ],
+        [
+          "Où est la bouteille ?",
+          "Sous l’évier",
+          "Sur le meuble",
+          "Dans la cave"
+        ]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le pédibus de la rue du Rhône",
+      "texte": "Avis aux familles de la rue du Rhône, à Sion. Dès lundi, les enfants vont à l’école à pied avec Sara. Rendez-vous devant la fontaine. Départ à sept heures quarante. Sara porte un gilet jaune. Si votre enfant est malade, envoyez un message à Sara avant le départ.",
+      "questions": [
+        [
+          "Dans quelle ville vivent ces familles ?",
+          "Sion",
+          "Morges",
+          "Lausanne"
+        ],
+        [
+          "Quel jour commence le pédibus ?",
+          "Lundi",
+          "Mercredi",
+          "Jeudi"
+        ],
+        [
+          "Comment les enfants vont-ils à l’école ?",
+          "À pied",
+          "En bus",
+          "À vélo"
+        ],
+        [
+          "Qui les accompagne ?",
+          "Sara",
+          "Ana",
+          "Mila"
+        ],
+        [
+          "Devant quoi se retrouvent-ils ?",
+          "La fontaine",
+          "La pharmacie",
+          "La bibliothèque"
+        ],
+        [
+          "À quelle heure partent-ils ?",
+          "Sept heures quarante",
+          "Sept heures trente",
+          "Huit heures"
+        ],
+        [
+          "Que porte la personne qui accompagne les enfants ?",
+          "Un gilet jaune",
+          "Une veste verte",
+          "Un manteau bleu"
+        ],
+        [
+          "Que faut-il envoyer si un enfant est malade ?",
+          "Un message",
+          "Une lettre",
+          "Un courriel"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Deux heures avant les invités",
+      "texte": "— Marc, tu m’aides ? Il est trois heures et nos invités arrivent dans deux heures !\n— Oui, maman. Qu’est-ce que je fais ?\n— Passe l’aspirateur dans le salon, s’il te plaît.\n— Et Élodie, elle fait quoi ?\n— Elle range sa chambre. Moi, je mets la table.\n— Tu veux que j’ouvre la fenêtre ?\n— Oui, après le ménage. Il fait chaud ici.\n— D’accord, je commence tout de suite.",
+      "questions": [
+        [
+          "À qui la mère demande-t-elle de l’aide ?",
+          "Marc",
+          "Max",
+          "Noé"
+        ],
+        [
+          "Quelle heure est-il ?",
+          "Trois heures",
+          "Deux heures et demie",
+          "Quatre heures"
+        ],
+        [
+          "Dans combien de temps arrivent les invités ?",
+          "Deux heures",
+          "Une heure",
+          "Quatre heures et demie"
+        ],
+        [
+          "Quel appareil Marc doit-il utiliser ?",
+          "L’aspirateur",
+          "Le lave-vaisselle",
+          "Le four"
+        ],
+        [
+          "Dans quelle pièce ?",
+          "Le salon",
+          "Le couloir",
+          "Le bureau"
+        ],
+        [
+          "De qui Marc parle-t-il ensuite ?",
+          "Élodie",
+          "Anne",
+          "Marie"
+        ],
+        [
+          "Que range la fille ?",
+          "Sa chambre",
+          "Son bureau",
+          "Sa valise"
+        ],
+        [
+          "Que propose Marc d’ouvrir ?",
+          "La fenêtre",
+          "La porte",
+          "Le placard"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Partager les tâches du soir · le conseil de Julia",
+      "texte": "— Julia, chez toi, qui fait le repas le soir ?\n— On change tous les jours. Ce soir, c’est mon tour. Pourquoi ?\n— Chez moi, mon père fait tout. Je rentre du magasin à vingt heures.\n— Et tu as une pause à midi ?\n— Oui, une heure.\n— Tu peux faire les courses pendant ta pause. Ton père prépare le dîner et toi, tu fais la vaisselle après.\n— Bonne idée ! Je lui en parle demain.\n— Tu verras, ça lui fera plaisir.",
+      "questions": [
+        [
+          "À qui demande-t-on conseil ?",
+          "Julia",
+          "Inès",
+          "Anna"
+        ],
+        [
+          "Que prépare-t-on le soir ?",
+          "Le repas",
+          "Le goûter",
+          "Le petit-déjeuner"
+        ],
+        [
+          "Quand est-ce le tour de Julia ?",
+          "Ce soir",
+          "Demain soir",
+          "Samedi soir"
+        ],
+        [
+          "Qui fait tout chez l’autre personne ?",
+          "Mon père",
+          "Mon frère",
+          "Ma mère"
+        ],
+        [
+          "À quelle heure rentre-t-elle du magasin ?",
+          "Vingt heures",
+          "Dix-huit heures",
+          "Vingt-deux heures"
+        ],
+        [
+          "Quand a-t-elle sa pause ?",
+          "À midi",
+          "Le matin",
+          "À quinze heures"
+        ],
+        [
+          "Combien de temps dure sa pause ?",
+          "Une heure",
+          "Une demi-heure",
+          "Dix minutes"
+        ],
+        [
+          "Que peut-elle faire pendant sa pause ?",
+          "Les courses",
+          "Le ménage",
+          "Le repassage"
+        ],
+        [
+          "Que peut-elle faire après le repas ?",
+          "La vaisselle",
+          "La lessive",
+          "Le lit"
+        ],
+        [
+          "Quand va-t-elle en parler ?",
+          "Demain",
+          "Samedi",
+          "Lundi"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Les légumes du quartier",
+      "texte": "Bonjour Rose, c’est Léon, votre voisin du troisième. Ce jeudi, je travaille jusqu’à dix-neuf heures. Vous pouvez prendre nos deux paniers de légumes au centre de quartier ? Je passe chez vous à vingt heures. Et la semaine prochaine, c’est moi qui vais chercher les légumes. Merci beaucoup !",
+      "questions": [
+        [
+          "Qui reçoit ce message ?",
+          "Rose",
+          "Léa",
+          "Julie"
+        ],
+        [
+          "Qui appelle ?",
+          "Léon",
+          "Luc",
+          "Marc"
+        ],
+        [
+          "À quel étage habite le voisin ?",
+          "Troisième",
+          "Premier",
+          "Deuxième"
+        ],
+        [
+          "Quel jour travaille-t-il tard ?",
+          "Jeudi",
+          "Mercredi",
+          "Samedi"
+        ],
+        [
+          "Jusqu’à quelle heure ?",
+          "Dix-neuf heures",
+          "Dix-huit heures",
+          "Dix-sept heures"
+        ],
+        [
+          "Que faut-il prendre pour les deux voisins ?",
+          "Deux paniers",
+          "Trois sacs",
+          "Quatre boîtes"
+        ],
+        [
+          "Où faut-il aller ?",
+          "Centre de quartier",
+          "Marché",
+          "Magasin"
+        ],
+        [
+          "À quelle heure le voisin passera-t-il ?",
+          "Vingt heures",
+          "Quinze heures",
+          "Midi"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Faire les courses en équipe",
+      "texte": "— Léa, tu as la liste des courses ?\n— Oui. On se retrouve à la caisse dans dix minutes ?\n— D’accord. Je vais au rayon des fruits. Il faut quoi ?\n— Des pommes et deux citrons. Moi, je vais chercher le lait.\n— Tu peux prendre aussi du beurre ?\n— Oui. Et le pain, on le prend ici ?\n— Non, je passe chez le boulanger en rentrant.\n— Alors je t’attends avec le chariot.",
+      "questions": [
+        [
+          "Qui a la liste ?",
+          "Léa",
+          "Ana",
+          "Lise"
+        ],
+        [
+          "Où vont-ils se retrouver ?",
+          "La caisse",
+          "La sortie",
+          "La porte"
+        ],
+        [
+          "Dans combien de temps ?",
+          "Dix minutes",
+          "Vingt minutes",
+          "Cinq minutes"
+        ],
+        [
+          "À quel rayon va la première personne ?",
+          "Des fruits",
+          "Des boissons",
+          "Des légumes"
+        ],
+        [
+          "Quels fruits faut-il avec les citrons ?",
+          "Des pommes",
+          "Des poires",
+          "Des fraises"
+        ],
+        [
+          "Combien de citrons faut-il ?",
+          "Deux citrons",
+          "Trois citrons",
+          "Quatre citrons"
+        ],
+        [
+          "Que va chercher Léa en premier ?",
+          "Le lait",
+          "Le jus de pomme",
+          "Le fromage"
+        ],
+        [
+          "Que lui demande-t-on d’ajouter ?",
+          "Du beurre",
+          "Du café",
+          "Du thé"
+        ],
+        [
+          "Chez qui va-t-on acheter le pain ?",
+          "Le boulanger",
+          "Le boucher",
+          "Le voisin"
+        ],
+        [
+          "Avec quoi Léa va-t-elle attendre ?",
+          "Le chariot",
+          "Le panier",
+          "Le sac à dos"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "Le vélo des journaux",
+      "texte": "Je suis Tom. J’habite à Morges. Chaque matin, avant les cours, je livre les journaux à vélo. Je commence toujours par la rue du Port. Ce matin, mon pneu est à plat. Je fais la tournée à pied. Heureusement, mon frère porte la moitié des journaux !",
+      "questions": [
+        [
+          "Comment s’appelle le livreur ?",
+          "Tom",
+          "Sam",
+          "Jo"
+        ],
+        [
+          "Où habite-t-il ?",
+          "Morges",
+          "Bienne",
+          "Genève"
+        ],
+        [
+          "Quand fait-il sa tournée ?",
+          "Avant les cours",
+          "Après les cours",
+          "Avant le repas de midi"
+        ],
+        [
+          "Que livre-t-il ?",
+          "Les journaux",
+          "Les fleurs",
+          "Les repas"
+        ],
+        [
+          "Par quelle rue commence-t-il ?",
+          "La rue du Port",
+          "La rue du Lac",
+          "La place du Marché"
+        ],
+        [
+          "Quel est le problème avec son pneu ?",
+          "À plat",
+          "Déchiré",
+          "Trop gros"
+        ],
+        [
+          "Comment se déplace-t-il ce matin ?",
+          "À pied",
+          "En voiture",
+          "En bus"
+        ],
+        [
+          "Qui l’aide ?",
+          "Mon frère",
+          "Mon copain",
+          "Mon père"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "La radio de l’association",
+      "texte": "Vous habitez à Bienne ? Écoutez la radio de notre association tous les jeudis à dix-huit heures. Elsa écrit les nouvelles du quartier et Sami les lit au micro. Cette semaine, notre invitée est fleuriste. Elle prépare ses bouquets pour le marché. Pour lui poser une question, appelez-nous pendant l’émission !",
+      "questions": [
+        [
+          "Dans quelle ville est la radio ?",
+          "Bienne",
+          "Bâle",
+          "Zurich"
+        ],
+        [
+          "Quels jours passe l’émission ?",
+          "Jeudis",
+          "Mardis",
+          "Samedis"
+        ],
+        [
+          "À quelle heure ?",
+          "Dix-huit heures",
+          "Midi",
+          "Seize heures"
+        ],
+        [
+          "Qui écrit les nouvelles ?",
+          "Elsa",
+          "Mia",
+          "Éva"
+        ],
+        [
+          "Qui les lit ?",
+          "Sami",
+          "Jules",
+          "Rui"
+        ],
+        [
+          "Quel est le métier de l’invitée ?",
+          "Fleuriste",
+          "Boulangère",
+          "Vendeuse de fruits"
+        ],
+        [
+          "Pour quel endroit prépare-t-elle ses bouquets ?",
+          "Le marché",
+          "Le théâtre",
+          "La mairie"
+        ],
+        [
+          "Quand peut-on appeler ?",
+          "Pendant l’émission",
+          "Demain matin",
+          "La semaine prochaine"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le carnet d’Emma · Les activités du quotidien",
+      "texte": "— Emma, tu as noté les jours de lessive dans ton carnet ?\n— Oui. Lundi, c’est toi.\n— Non, lundi c’est Fatou. Moi, je travaille ce jour-là.\n— Ah, pardon ! Je te mets mardi matin ?\n— Oui, de huit heures à dix heures. Et après moi ?\n— C’est Joël. Tu peux lui laisser la clé ?\n— Oui. Je la mets dans sa boîte aux lettres ?\n— Non, donne la clé à Joël. Il sera à la buanderie.",
+      "questions": [
+        [
+          "Qui tient le carnet ?",
+          "Emma",
+          "Anna",
+          "Inès"
+        ],
+        [
+          "Quel jour est proposé en premier ?",
+          "Lundi",
+          "Jeudi",
+          "Mercredi"
+        ],
+        [
+          "Qui fait la lessive ce jour-là ?",
+          "Fatou",
+          "Lise",
+          "Noémie"
+        ],
+        [
+          "Quand la personne peut-elle faire sa lessive ?",
+          "Mardi matin",
+          "Mardi soir",
+          "Vendredi matin"
+        ],
+        [
+          "À quelle heure commence-t-elle ?",
+          "Huit heures",
+          "Neuf heures",
+          "Sept heures"
+        ],
+        [
+          "À quelle heure finit-elle ?",
+          "Dix heures",
+          "Onze heures",
+          "Midi"
+        ],
+        [
+          "Qui passe après elle ?",
+          "Joël",
+          "Rui",
+          "Paul"
+        ],
+        [
+          "Où propose-t-elle de mettre la clé ?",
+          "Sa boîte aux lettres",
+          "Sa poche",
+          "Son sac"
+        ],
+        [
+          "Où Joël sera-t-il ?",
+          "À la buanderie",
+          "À la cave",
+          "À la cuisine"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La lumière de l’aquarium",
+      "texte": "Nina, chaque matin, allume la lumière de l’aquarium. Donne une cuillère de nourriture aux poissons. La boîte est sur l’étagère. Ton frère éteint la lumière le soir. Tu dors chez ta tante vendredi soir, alors samedi matin je m’occupe de l’aquarium. Nous allons le nettoyer ensemble dimanche.",
+      "questions": [
+        [
+          "À qui parle le père ?",
+          "Nina",
+          "Zoé",
+          "Lily"
+        ],
+        [
+          "Que faut-il allumer ?",
+          "La lumière",
+          "La radio",
+          "Le chauffage"
+        ],
+        [
+          "Quelle quantité de nourriture faut-il donner ?",
+          "Une cuillère",
+          "Deux cuillères",
+          "Trois cuillères"
+        ],
+        [
+          "À quels animaux ?",
+          "Poissons",
+          "Chats",
+          "Oiseaux"
+        ],
+        [
+          "Où est la boîte ?",
+          "L’étagère",
+          "La chaise",
+          "La table"
+        ],
+        [
+          "Qui éteint la lumière ?",
+          "Ton frère",
+          "Ta sœur",
+          "Ton cousin"
+        ],
+        [
+          "Chez qui Nina dort-elle vendredi ?",
+          "Ta tante",
+          "Ta voisine",
+          "Ta grand-mère"
+        ],
+        [
+          "Quel jour la famille va-t-elle nettoyer l’aquarium ?",
+          "Dimanche",
+          "Lundi",
+          "Mardi"
+        ]
+      ]
+    }
   ]
 }

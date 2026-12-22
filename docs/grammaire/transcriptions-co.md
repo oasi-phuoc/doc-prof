@@ -6,7 +6,7 @@ Dans les paramètres de la compréhension orale, choisir une écoute et ouvrir *
 
 | Niveau | Sous-thèmes | Textes à enregistrer | Questions corrigées | Pistes enregistrées proposées |
 | --- | ---: | ---: | ---: | ---: |
-| A1 | 81 | 810 | 7 014 | 113 |
+| A1 | 81 | 810 | 7 057 | 113 |
 | A2 | 55 | 550 | 5 027 | 61 |
 
 Les colonnes comptent les propositions dans les fiches. Une même piste existante peut servir dans plusieurs sous-thèmes. Les dialogues, annonces, messages et chroniques à enregistrer complètent les anciennes pistes retenues. Certaines situations reprennent les lectures et les dialogues du parcours pour une reprise orale.
@@ -23,6 +23,18 @@ Les fichiers de [la banque](../../src/fle/co) suivent le numéro de leçon du pa
 | Le buffet | Répartir les tâches, proposer une boisson et vérifier un ingrédient. | 111 | `fle-co-buffet-01` à `fle-co-buffet-10` |
 
 Les deux pistes déjà enregistrées de chaque sous-thème restent en tête de liste. Pour les textes à enregistrer, chaque question propose une réponse sur une ligne ou un QCM à trois choix. Chaque ligne de la banque contient la question, la réponse entendue et deux autres choix. Le générateur mélange les choix. Lorsque les trois dessins existent, le QCM en images est aussi proposé.
+
+## A1.10 · Je me couche tôt.
+
+[Les 50 textes à enregistrer](../../src/fle/co/a1-10.json) proposent, pour chaque sous-thème, cinq dialogues à deux voix, un message, une annonce, une consigne, un monologue et une publicité. Les titres et les numéros restent stables. Les 439 questions sont utilisables en réponse écrite ou en QCM. Seule la bonne réponse est prononcée parmi les trois choix.
+
+| Sous-thème | Objectif d’écoute | Questions | Références |
+| --- | --- | ---: | --- |
+| Les moments de la journée | Distinguer un horaire proposé de l’heure retenue et situer une activité dans la journée. | 91 | `fle-co-tempsJournee-01` à `10` |
+| Les habitudes du matin et du soir | Repérer une habitude, un oubli ou un changement d’horaire. | 88 | `fle-co-rituels-01` à `10` |
+| La toilette et les vêtements | Identifier les affaires à préparer, à ranger ou à retrouver. | 87 | `fle-co-a1-l08-01` à `10` |
+| Les trois repas | Comprendre une commande, choisir un plat et vérifier une addition. | 88 | `fle-co-troisRepas-01` à `10` |
+| Les activités du quotidien | Repérer qui fait chaque tâche, avec quel matériel et à quel moment. | 85 | `fle-co-quotidien-01` à `10` |
 
 ## Écriture et enregistrement
 

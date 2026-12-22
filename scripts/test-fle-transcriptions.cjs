@@ -117,3 +117,22 @@ test('CO A1.5 · les deux dossiers proposent les six formats et un QCM corrigé 
   }
   assert.ok(types.has('Consigne'))
 })
+
+test('CO A1.10 · cinq dialogues et cinq écoutes à une voix par sous-thème, avec des QCM sans ambiguïté',()=>{
+  const normalize = s=>' '+s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' '
+  for (const unit of ['tempsJournee','rituels','a1-l08','troisRepas','quotidien']) {
+    const types=scripts[unit].map(s=>s.type)
+    assert.equal(types.filter(type=>type==='Dialogue').length,5,unit)
+    for(const type of ['Monologue','Consigne','Message','Publicité','Annonce'])assert.ok(types.includes(type),unit+' · '+type)
+    for (const [track,{script}] of supports[unit].entries()) {
+      if(!script)continue
+      const pool=dossierPool(null,{unit,part:'CO',options:{track}})
+      const heard=normalize(script.texte)
+      for(const {prompt,answer,choices} of pool.questions){
+        assert.equal(choices.length,3,prompt)
+        assert.deepEqual(choices.filter(c=>c.correct).map(c=>c.text),[answer],prompt)
+        assert.deepEqual(choices.filter(c=>heard.includes(normalize(c.text))).map(c=>c.text),[answer],script.titre+' · '+prompt)
+      }
+    }
+  }
+})
