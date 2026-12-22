@@ -1798,5 +1798,105 @@
   "Le vélo dans le garage de l’école": {
     "file": "inscription-25",
     "alt": "Un étudiant présente sa carte au lecteur près du garage de l’école, à côté de son vélo bleu."
+  },
+  "Une heure en commun": {
+    "file": "tempsJournee-01",
+    "alt": "Deux adultes consultent leur agenda avec leurs livres de français devant la bibliothèque."
+  },
+  "En avance à l’atelier": {
+    "file": "tempsJournee-02",
+    "alt": "Christian regarde sa montre près du kiosque ouvert de bon matin."
+  },
+  "Une étudiante de passage": {
+    "file": "tempsJournee-03",
+    "alt": "Amélie écrit à ses parents près de ses bottes et de son casque d’équitation."
+  },
+  "Quand les vitrines sont vides": {
+    "file": "tempsJournee-04",
+    "alt": "Une boulangère met une baguette de côté devant des rayons presque vides."
+  },
+  "Le calme après la garde": {
+    "file": "tempsJournee-05",
+    "alt": "Sana fixe un mot à sa porte pendant qu’un voisin tient une perceuse."
+  },
+  "Le bateau du mercredi": {
+    "file": "tempsJournee-06",
+    "alt": "Zoé et sa famille attendent le bateau avec leur panier de pique-nique."
+  },
+  "Les volets du chalet": {
+    "file": "tempsJournee-07",
+    "alt": "Une visiteuse ferme les volets en bois du chalet pour arrêter le soleil."
+  },
+  "Un avis dans la boîte de Léon": {
+    "file": "tempsJournee-08",
+    "alt": "Léon lit son avis de passage devant les boîtes aux lettres."
+  },
+  "Au rythme des vaches": {
+    "file": "tempsJournee-09",
+    "alt": "Maud dispose les fromages de la ferme sur le comptoir, près du pré des vaches."
+  },
+  "L’horloge de la place": {
+    "file": "tempsJournee-10",
+    "alt": "Jo compare sa montre avec l’horloge de la place."
+  },
+  "Le jour du verre": {
+    "file": "tempsJournee-11",
+    "alt": "Jules arrive avec des bouteilles devant le point de collecte fermé."
+  },
+  "Un appel entre deux trains": {
+    "file": "tempsJournee-12",
+    "alt": "Un voyageur téléphone près de son sac sur le quai de la gare."
+  },
+  "Le courrier du refuge": {
+    "file": "tempsJournee-13",
+    "alt": "Une bénévole du refuge confie la laisse d’un chien à un visiteur."
+  },
+  "La salle de sieste": {
+    "file": "tempsJournee-14",
+    "alt": "Un père lit le journal près des petites bottes rangées dans le hall de la crèche."
+  },
+  "La couleur du ciel": {
+    "file": "tempsJournee-15",
+    "alt": "Camille photographie le lac au lever du jour depuis les vignes."
+  },
+  "La tournée des repas": {
+    "file": "tempsJournee-16",
+    "alt": "Nadia apporte un repas à une femme âgée sur le pas de sa porte."
+  },
+  "Un bain sous les étoiles": {
+    "file": "tempsJournee-17",
+    "alt": "Une mère et son enfant en peignoir apportent leurs serviettes près du bassin."
+  },
+  "Deux clés pour le stand": {
+    "file": "tempsJournee-18",
+    "alt": "Béa prend le relais de Rami au stand de fleurs du marché."
+  },
+  "L’eau revient à midi": {
+    "file": "tempsJournee-19",
+    "alt": "Ivan remplit des bouteilles dans la cuisine près du panier de linge."
+  },
+  "Une journée au moulin": {
+    "file": "tempsJournee-20",
+    "alt": "Le guide montre des épis de blé près de la roue du moulin."
+  },
+  "Lire le week-end": {
+    "file": "tempsJournee-21",
+    "alt": "Lou lit les horaires affichés à l’entrée de la bibliothèque."
+  },
+  "Le chat de la voisine": {
+    "file": "tempsJournee-22",
+    "alt": "Un voisin donne à manger au chat près de la fenêtre protégée par un filet."
+  },
+  "L’émission des auditeurs": {
+    "file": "tempsJournee-23",
+    "alt": "Diego utilise son téléphone près de la radio et de son café."
+  },
+  "Le chemin des écoliers": {
+    "file": "tempsJournee-24",
+    "alt": "Les enfants traversent près de l’école et un livreur arrive avec un colis."
+  },
+  "Minuit au bord du lac": {
+    "file": "tempsJournee-25",
+    "alt": "Des amis fêtent la nouvelle année près du lac avec des musiciens."
   }
 }

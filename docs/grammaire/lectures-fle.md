@@ -27,7 +27,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.7 · Ça ne marche pas ! | Les appareils de la maison<br>Les réparateurs<br>Les pannes et les problèmes domestiques | — |
 | A1.8 · Respectons notre immeuble ! | L’immeuble<br>Les qualités des voisins<br>Les règles de voisinage<br>Les animaux domestiques<br>Les règles de la classe | — |
 | A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires<br>Se repérer dans l’école<br>Le matériel et les consignes<br>Les devoirs et les examens<br>L’inscription et la carte d’étudiant | — |
-| A1.10 · Je me couche tôt. | Les moments de la journée (texte seul)<br>Les habitudes du matin et du soir (texte seul)<br>La toilette et les vêtements (texte seul)<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
+| A1.10 · Je me couche tôt. | Les moments de la journée<br>Les habitudes du matin et du soir (texte seul)<br>La toilette et les vêtements (texte seul)<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
 | A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul)<br>Dans l’entreprise (texte seul) | — |
 | A1.12 · Ça me plaît ! | Essayer un vêtement (texte seul)<br>Choisir un cadeau (texte seul)<br>Choisir une couleur (texte seul)<br>Les accessoires (texte seul)<br>Les matières (texte seul)<br>Les vêtements et les accessoires (texte seul) | — |
 | A1.13 · Je suis végétarien ! | Commander un plat sans viande (texte seul)<br>Choisir une boisson (texte seul) | Les fruits et les légumes |
@@ -75,36 +75,6 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 ## Illustrations en attente
 
 Une image individuelle par situation, commune aux deux niveaux. Les descriptions sont réservées aux paramètres de la fiche. Pour les choix illustrés, associer chaque proposition à la question et à sa scène avant de mélanger les réponses. Les fiches en texte seul proposent le QCM texte et la réponse en phrase.
-
-### A1.10 · Les moments de la journée
-
-| Situation | Description de l’image à créer |
-| --- | --- |
-| 1. Une heure en commun | À Sion, deux adultes se retrouvent à l’entrée de la bibliothèque avec leurs livres de français et un agenda ouvert. |
-| 2. En avance à l’atelier | Devant un atelier à Bex, Christian regarde sa montre en traversant vers un kiosque déjà ouvert aux premières heures du jour. |
-| 3. Une étudiante de passage | Dans sa chambre d’étudiante à Fribourg, Amélie écrit un message à ses parents. Une bombe et des bottes d’équitation attendent sur une chaise. |
-| 4. Quand les vitrines sont vides | Dans une boulangerie de Sierre, une vendeuse met de côté une baguette dans un sachet devant des rayons presque vides. |
-| 5. Le calme après la garde | Dans un couloir d’immeuble à Monthey, Sana en tenue de ville accroche un mot à sa porte près d’un voisin qui tient une perceuse. |
-| 6. Le bateau du mercredi | Au débarcadère d’Ouchy, Zoé et sa famille attendent le bateau avec un panier de pique-nique et les montagnes en arrière-plan. |
-| 7. Les volets du chalet | Dans un chalet à Evolène, une visiteuse ferme les volets en bois d’une chambre ensoleillée avec vue sur le village. |
-| 8. Un avis dans la boîte de Léon | À Morges, Léon lit un avis de passage devant sa boîte aux lettres pendant que le soleil éclaire le hall de son immeuble. |
-| 9. Au rythme des vaches | À Bagnes, Maud dispose des meules de fromage sur le comptoir d’une ferme devant une prairie où paissent les vaches. |
-| 10. L’horloge de la place | Sur une place de Delémont, Jo lève les yeux vers une grande horloge qui marque midi et compare avec sa montre. |
-| 11. Le jour du verre | À Carouge, Jules tient un cabas rempli de bouteilles devant un point de collecte fermé près des immeubles. |
-| 12. Un appel entre deux trains | Un voyageur à Lausanne pose son sac de voyage sur un banc du quai et téléphone près d’une horloge de gare. |
-| 13. Le courrier du refuge | À Martigny, une bénévole du refuge tend la laisse d’un chien à un visiteur devant un jardin couvert de neige. |
-| 14. La salle de sieste | Dans le hall lumineux d’une crèche de Nyon, un père lit un journal près d’une porte fermée et de petites bottes alignées. |
-| 15. La couleur du ciel | Dans les vignes de Lavaux, Camille photographie le lac au lever du jour à côté d’une pierre plate et d’un sac rouge. |
-| 16. La tournée des repas | À Savièse, Nadia en manteau de ville livre un repas dans un sac isotherme à une femme âgée sur le seuil de sa maison. |
-| 17. Un bain sous les étoiles | Aux bains de Saillon, une mère et son enfant en tenue de bain emportent leurs serviettes au bord du bassin au crépuscule. |
-| 18. Deux clés pour le stand | Sur le marché de Bulle, Béa remplace Rami derrière un stand de bouquets colorés, une petite clé accrochée à sa ceinture. |
-| 19. L’eau revient à midi | Dans une cuisine à Vevey, Ivan remplit des bouteilles au robinet sous la lumière du soir, un panier de linge près du lave-linge. |
-| 20. Une journée au moulin | Dans un moulin de Grimentz, le guide montre des épis de blé à des visiteurs près d’un sac de farine et d’une roue en bois. |
-| 21. Lire le week-end | Lou consulte les horaires sur la porte vitrée d’une bibliothèque de Genève, avec des tables de lecture éclairées derrière elle. |
-| 22. Le chat de la voisine | Dans une cuisine à Fully, un voisin sert à manger à un chat près d’une fenêtre ouverte protégée par un filet. |
-| 23. L’émission des auditeurs | Dans la salle de pause d’un atelier valaisan, Diego écrit sur son téléphone à côté d’une petite radio et d’un gobelet de café. |
-| 24. Le chemin des écoliers | Dans une rue de Renens devant une école, des enfants traversent avec un adulte. Un livreur arrive à pied avec son colis. |
-| 25. Minuit au bord du lac | À Neuchâtel, des amis en manteaux se souhaitent la bonne année sur le quai éclairé près du lac, avec des musiciens derrière eux. |
 
 ### A1.10 · Les habitudes du matin et du soir
 

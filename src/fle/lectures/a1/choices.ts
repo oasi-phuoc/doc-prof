@@ -132,6 +132,36 @@ const buffet:Record<string,string> = {
   'le jus d’orange':'/lib/images/grammaire/fle/parcours/a2-mot-orange', 'la citronnade':'fruits/citron',
 }
 
+const routine:Record<string,string> = {
+  'une boulangerie':'ville/boulangerie',
+  'une épicerie':'ville/épicerie',
+  'à l’hôpital':'ville/hopital',
+  'chez elle':'maison/maison',
+  'sur le bateau':'transports/bateau',
+  'd’un bateau':'transports/bateau',
+  'en bateau':'transports/bateau',
+  'dans le train':'transports/train',
+  'd’un train':'transports/train',
+  'au château':'ville/château',
+  'les voitures':'transports/voiture',
+  'les volets':'maison/volet',
+  'la cuisine':'maison/cuisine',
+  'le garage':'maison/garage',
+  'des œufs':'aliments/œuf',
+  'sa montre':'accessoires/montre',
+  'son téléphone':'technologie/telephone-portable',
+  'sa radio':'technologie/radio',
+  'les vélos':'transports/vélo',
+  'les trottinettes':'transports/trottinette',
+  'un moulin':'nature/moulin',
+  'un château':'ville/château',
+  'des chèvres':'animaux-ferme-compagnie/chèvre',
+  'des moutons':'animaux-ferme-compagnie/mouton',
+  'une école':'ville/école',
+  'une usine':'ville/usine',
+  'un cinéma':'ville/cinema',
+}
+
 const school:Record<string,string> = {
   'dans la classe':'ecole-bureau/salle-de-classe',
   'à la cantine':'ecole-bureau/cantine',
@@ -405,7 +435,7 @@ function extra(prompt:string,text:string) {
   }
   if (key==='sur la table' && prompt.includes('télécommande')) return folder+'telecommande-table.webp'
   if (drawings[key]) return folder+drawings[key]+'.webp'
-  const file=objects[key] ?? outings[key] ?? buffet[key] ?? home[key] ?? school[key]
+  const file=objects[key] ?? outings[key] ?? buffet[key] ?? home[key] ?? school[key] ?? routine[key]
   if (file) return flePicture((file.startsWith('/') ? file : '/lib/images/vocabulaire/'+file)+'.webp')
   const bare=key.replace(/^(un|une|le|la) /,'')
   return visual(signs[key] ?? key) ?? picture(bare) ?? picture('le '+bare) ?? picture('la '+bare)
