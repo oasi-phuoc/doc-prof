@@ -98,7 +98,7 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
     'carte-sara':'La carte d’identité de Sara', 'nom-sara':'Le nom de famille de Sara',
     'prenom-sara':'Le prénom de Sara', 'nationalite-sara':'La nationalité italienne',
     'portrait-sara':'Portrait de Sara', 'gateau-24':'L’âge · gâteau avec bougies 24',
-    'ville-residence':'La ville de résidence',
+    'ville-residence':'La ville de résidence', 'langue-parlee':'La langue parlée · Sara parle italien',
   })) add('/lib/images/grammaire/fle/identite/'+file+'.webp', {
     labels:[label], types:['Vocabulaire'], themes:['FLE A1','Identité'], keywords:['Se présenter','Faire connaissance'],
   })

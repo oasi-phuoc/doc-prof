@@ -1,6 +1,7 @@
 import type { PageConfig } from '@/math/types'
 import type { FleActivity } from '../catalog'
 import type { Step } from '../dossier/parcours'
+import { identityQuestions, identityVerbs } from './expressions-identite'
 import { situationBanks } from './banks'
 
 // Le format 0 est la fiche courte. Elle se termine par deux tâches distinctes,
@@ -14,6 +15,10 @@ export function grammarUnit(activity:FleActivity,unit:string) {
 }
 
 export function grammarRange(unit:string,id:number,requested?:number) {
+  if (unit==='identite' && (id===0 || id===1)) {
+    const max = id===0 ? identityVerbs.length : identityQuestions.length
+    return {min:1,max,value:Math.max(1,Math.min(max,Math.round(requested || (id===0 ? 6 : max))))}
+  }
   const bank = situationBanks.get(unit)
   const initial = id===0 && unit.startsWith('b1-') ? 1 : defaults[id]
   const max = bank ? bank.cases.length-(id===0 ? 2 : 0) : initial
@@ -34,7 +39,7 @@ export function grammarPages(step:Step,unit:string,requested?:number):Step[] {
   const pages:Step[] = []
   for (let offset=0;offset<total;) {
     const first = !id && !offset
-    const limit = first ? (unit.startsWith('b1-') ? 1 : 3) : capacities[id]
+    const limit = !id && unit==='identite' ? 6 : first ? (unit.startsWith('b1-') ? 1 : 3) : capacities[id]
     const length = Math.min(limit,total-offset)
     pages.push({...step,grammarBatch:{offset,length,total}})
     offset += length

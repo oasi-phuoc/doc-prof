@@ -1,3 +1,4 @@
+import { vocabularyDraws, vocabularySheets } from '@/fle/entrainement/blocs'
 import { distributeGrammar } from '@/fle/grammaire/questions'
 import { numberFleActivities } from '@/fle/folio'
 import { ALL_PROPERTIES_THEORY, MIXED_PROPERTIES, shapeStudies } from './shape-properties'
@@ -204,7 +205,8 @@ type ActivityPart = { block: ExerciseBlock; sourceIndex: number; documentIndex?:
 
 /** Each reading document keeps the source exercise and its draw independent of preceding documents. */
 function pageActivityParts(page: PageConfig, seed: number, cache?: ActivityPageCache): ActivityPart[] {
-  const blocks = pageBlocks(page)
+  const source = pageBlocks(page)
+  const blocks = source.length>1 && isFleDomain(page.domain) ? vocabularyDraws(source) : source
   return blocks.flatMap((block, sourceIndex): ActivityPart[] => {
     const original = { block, sourceIndex }
     if (page.domain === 'santé') return [{ ...original, block: normalizeLegacySanteBlock(block) }]
@@ -1889,6 +1891,12 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
           isContinuation: continuation,
           measureMathRows,
         }
+        // Les séances de vocabulaire sont déjà paginées, y compris les feuilles à deux exercices.
+        if (blocks.every(block=>block.items[0]?.flePage?.dossier?.options.training?.sequence)) {
+          out.push(sheet)
+          continuation = true
+          return
+        }
         if (isFleDomain(page.domain) || (page.domain === 'soutien-fr' && blocks.some(b => fleSourceDomain(page.domain, b.exerciseType) === 'grammaire'))) {
           out.push(...(splitGradedGrammarPages(sheet) ?? [sheet]).flatMap(paginateCommunicationQuestions))
           continuation = true
@@ -1941,9 +1949,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
           return
         }
         if (block.items[0]?.flePage) {
-          block.items.forEach((item, itemOffset) => {
-            append([{ ...block, sourceBlockIndex, itemOffset, items: [item] }])
-          })
+          for (const sheet of vocabularySheets(worksheet.blocks,index)) append(sheet)
           return
         }
         if (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) {

@@ -14,7 +14,7 @@
     {"code": "K", "word": "le numéro de téléphone", "image": "/lib/images/grammaire/fle/lexique/telephone-portable.webp", "note": "Mon numéro est le 077 000 00 00.", "clue": "077 000 00 00"},
     {"code": "F", "word": "l’âge", "image": "/lib/images/grammaire/fle/identite/gateau-24.webp", "note": "J’ai 24 ans."},
     {"code": "I", "word": "la profession", "image": "/lib/images/grammaire/fle/identite/sara.webp", "note": "Je suis couturière."},
-    {"code": "H", "word": "la langue parlée", "image": "/lib/images/interactive/discussion.webp", "note": "Je parle italien.", "clue": "Je parle italien."},
+    {"code": "H", "word": "la langue parlée", "image": "/lib/images/grammaire/fle/identite/langue-parlee.webp", "note": "Je parle italien."},
     {"code": "N", "word": "l’alphabet", "image": "/lib/images/vocabulaire/ecole-bureau/alphabet.webp"},
     {"code": "Q", "word": "la carte de visite", "image": "/lib/images/societe/ce-documents/societe-cantons-ce-lucerne-toponyme.webp"}
   ],
@@ -1783,7 +1783,7 @@
     {"code": "C", "word": "le jeu de cartes", "image": "/lib/images/grammaire/fle/parcours/a2-mot-jeu-de-cartes.webp", "audio": "/lib/audio/vocabulaire/loisirs/jeu-de-cartes.mp3"},
     {"code": "D", "word": "la lecture", "image": "/lib/images/grammaire/fle/parcours/a2-mot-lecture.webp", "audio": "/lib/audio/vocabulaire/loisirs/lecture.mp3"},
     {"code": "E", "word": "la guitare", "image": "/lib/images/grammaire/fle/parcours/a2-mot-guitare.webp", "audio": "/lib/audio/vocabulaire/loisirs/guitare.mp3"},
-    {"code": "F", "word": "la langue parlée", "image": "/lib/images/interactive/discussion.webp", "note": "Je parle italien.", "clue": "Je parle italien."},
+    {"code": "F", "word": "la langue parlée", "image": "/lib/images/grammaire/fle/identite/langue-parlee.webp", "note": "Je parle italien."},
     {"code": "G", "word": "la discussion", "image": "/lib/images/vocabulaire/actions/discuter-entre-amies.webp"},
     {"code": "H", "word": "le dictionnaire", "image": "/lib/images/vocabulaire/ecole-bureau/dictionnaire.webp", "audio": "/lib/audio/vocabulaire/ecole/dictionnaire.mp3"},
     {"code": "I", "word": "le thé", "image": "/lib/images/grammaire/fle/parcours/a2-mot-the.webp", "audio": "/lib/audio/vocabulaire/nourriture/thé.mp3"},

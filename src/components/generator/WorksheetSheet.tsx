@@ -473,23 +473,27 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
     const number = page.fleNumbering
     const refreshLabel = dossier ? 'Actualiser · ' + dossierParts[dossier.part] : flePage.encounter?.exercise === 'task' ? 'Renouveler les quatre pages de la situation' : 'Renouveler la fiche'
     const vocabularyTitle = dossier?.part==='lexique' && !dossier.map && dossier.options.view!=='explanation'
-    const heading = (number || (dossier && !dossier.cardSide) || flePage.encounter) && <div className={number ? 'exercise-heading fle-heading' : 'no-print fle-toolbar'}>
+    const second = blocks[1]?.items[0]?.flePage?.dossier
+    const pairedLesson = second && dossier?.options.training?.sequence && activity.lesson!=='B1' ? activity.lesson : undefined
+    const renderHeading = (source:number, title=number?.title) => (number || (dossier && !dossier.cardSide) || flePage.encounter) && <div className={number ? 'exercise-heading fle-heading' : 'no-print fle-toolbar'}>
         <div className="exercise-heading-title-row">
-          {number && <h3>{number.exercises ? <span className="fle-exercise-no">{number.title}</span> : number.title}
+          {number && <h3>{number.exercises ? <span className="fle-exercise-no">{title}</span> : title}
             {number.exercises && mode==='answers' && ' · Corrigé'}</h3>}
           {(flePage.encounter || (dossier && canDraw({ ...dossier.options, part: dossier.part, step: dossier }))) && showExerciseRefresh && actions.onRegenerateBlock && !asHalf && <button
             type="button" className="no-print exercise-refresh-btn fle-refresh" title={refreshLabel} aria-label={refreshLabel}
             disabled={canRegenerateBlock?.(source, asHalf, page) === false}
             onClick={() => actions.onRegenerateBlock?.(source, asHalf)}><RefreshIcon /></button>}
           {dossier && !(activity.kind === 'b1' && activity.part === 'point') && actions.onOpenExerciseLayout && !asHalf && <button type="button"
-            className="no-print exercise-refresh-btn fle-edit" aria-label={'Modifier · ' + dossierParts[dossier.part]}
-            title="Modifier cette page" onClick={event => actions.onOpenExerciseLayout?.(source, asHalf, event.currentTarget)}>
+            className="no-print exercise-refresh-btn fle-edit" aria-label={'Modifier · ' + (pairedLesson ? title : dossierParts[dossier.part])}
+            title="Modifier cet exercice" onClick={event => actions.onOpenExerciseLayout?.(source, asHalf, event.currentTarget)}>
             <span aria-hidden="true">⚙</span>
           </button>}
         </div>
       </div>
-    const lineWidth = blocks[0]?.answerLineAutoWidth ? '100%'
-      : blocks[0]?.answerLineWidthPx != null ? `${blocks[0].answerLineWidthPx}px` : undefined
+    const heading = renderHeading(source)
+    const widthFor = (block:WorksheetBlock) => block.answerLineAutoWidth ? '100%'
+      : block.answerLineWidthPx != null ? String(block.answerLineWidthPx)+'px' : undefined
+    const lineWidth = !pairedLesson ? widthFor(blocks[0]) : undefined
     return <Root style={{...customStyles,'--worksheet-answer-line-width':lineWidth} as CSSProperties}
       data-answer-line-sizing={lineWidth ? 'fixed' : undefined} className={rootClass + ' is-fle-page' + (guide ? ' is-fle-guide' : '')} data-worksheet-domain={page.domain}
       data-worksheet-config={page.configIndex} data-worksheet-questions={1} data-worksheet-continuation={page.isContinuation || undefined}>
@@ -502,7 +506,17 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
           ? (i,form)=>actions.onSelectTcfForm!(i-offset,form,source) : undefined,
       }}>
       <FleContent>
-      {dossier?.options.scenario != null && ['CE','PO','PE'].includes(dossier.part)
+      {pairedLesson && dossier && second ? <article className="fle-paired">
+        {[dossier,second].map((face,index)=>{
+          const block=blocks[index]
+          const width=widthFor(block)
+          return <div key={index} style={{'--worksheet-answer-line-width':width} as CSSProperties}
+            data-answer-line-sizing={width ? 'fixed' : undefined}>
+            {index===1 && renderHeading(block.sourceBlockIndex ?? 1,'Exercice '+number?.exercises?.[1])}
+            <Dossier lesson={pairedLesson} face={face} correction={mode==='answers'}/>
+          </div>
+        })}
+      </article> : dossier?.options.scenario != null && ['CE','PO','PE'].includes(dossier.part)
         ? <ScenarioPage face={dossier} level={activity.lesson === 'B1' ? 'B1' : activity.lesson.level} correction={mode === 'answers'}/>
         : dossier?.part === 'PO' && activity.lesson === 'B1' ? <RolePlayPage face={dossier} correction={mode === 'answers'}/>
         : activity.kind === 'b1' ? <LessonPage activity={activity} batch={dossier?.grammarBatch} correction={mode === 'answers'}

@@ -1,3 +1,4 @@
+import { splitVocabularyBlock } from '@/fle/entrainement/blocs'
 import { BLOCK_SEED_STEP, PAGE_SEED_STEP } from './rng'
 import { countingTypes } from './counting'
 import { CHOCOLATE_PORTION_MAX, normalizeLegacyDessertBlock, pictureMathTypes } from './arithmetic-pictures'
@@ -302,6 +303,7 @@ export function pageBlocks(page: PageConfig): readonly ExerciseBlock[] {
 
 function normalizePageBlocks(page: PageConfig): ExerciseBlock[] {
   const blocks = [blockFromPage(page), ...(page.extraBlocks ?? [])]
+  if (page.fleDossier?.training?.sequence) return blocks.flatMap(splitVocabularyBlock)
   if (isLogistiqueDomain(page.domain)) return blocks.map(normalizeLogistiqueTheory)
   if (page.domain === LOGISTIQUE_PQ_DOMAIN) return blocks.map(normalizeLogistiquePqBlock)
   if (page.domain === 'géométrie') return blocks.map(block => {
@@ -359,6 +361,8 @@ export function pageAsConfig(page: PageConfig, block: ExerciseBlock): PageConfig
 }
 
 export function setPageBlock(page: PageConfig, blockIndex: number, patch: Partial<ExerciseBlock>): PageConfig {
+  if (page.fleDossier?.training?.sequence && pageBlocks(page).length>1+(page.extraBlocks?.length ?? 0))
+    page=replacePageBlocks(page,[...pageBlocks(page)])
   if (blockIndex <= 0) {
     const current = page.domain === 'algèbre' && page.exerciseType === countingTypes.dots
       ? { ...page, ...restoreNumberDrawing(blockFromPage(page)) } : page

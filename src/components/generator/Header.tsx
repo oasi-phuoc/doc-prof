@@ -1,5 +1,5 @@
 import {lazy,Suspense,type ReactNode} from 'react'
-import { navigateTo } from './routing'
+import { ClassPlayLink } from './ClassPlayLink'
 const CatalogPageTools=lazy(()=>import('./CatalogNavigation').then(module=>({default:module.CatalogPageTools})))
 
 export function Header({
@@ -33,7 +33,7 @@ export function Header({
           </span>
           Clair<span className="brand-accent">FLE</span>
         </a>
-        {afterBrand??<a className="button small topbar-play" href="/interactif" onClick={event=>{if(event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();navigateTo('/interactif');window.dispatchEvent(new PopStateEvent('popstate'))}}>Jouer en classe</a>}
+        {afterBrand??<ClassPlayLink/>}
         {createVisible ? (
           <button className="button small" type="button" onClick={onCreate}>
             Créer une fiche

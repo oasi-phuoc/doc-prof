@@ -39,11 +39,14 @@ export function numberFleActivities(sheets:WorksheetPage[]) {
 
     // Chaque consigne a son numéro, même sur une feuille à deux exercices.
     // Le lot de mots change sur les feuilles de suite, pas la consigne.
-    const ids = face?.session?.tasks.map(task=>task.id) ?? [face?.practice ?? 'standard']
-    const numbers = ids.map(id=>{
-      const key = [part,sheet.configIndex ?? i,sheet.blocks[0]?.sourceBlockIndex,id].join('/')
-      if (!exercises.has(key)) exercises.set(key,next[part]++)
-      return exercises.get(key)!
+    const numbers = sheet.blocks.flatMap(block=>{
+      const dossier=block.items[0]?.flePage?.dossier
+      const ids = dossier?.session?.tasks.map(task=>task.id) ?? [dossier?.practice ?? 'standard']
+      return ids.map(id=>{
+        const key = [part,sheet.configIndex ?? i,block.sourceBlockIndex,id].join('/')
+        if (!exercises.has(key)) exercises.set(key,next[part]++)
+        return exercises.get(key)!
+      })
     })
     return {...sheet,fleNumbering:{title:'Exercice '+numbers[0], exercises:numbers}}
   })

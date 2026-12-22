@@ -1,3 +1,4 @@
+import { pairs, pairedWith } from './blocs'
 import { createRng, shuffle } from '@/math/rng'
 import type { Step, Word } from '../dossier/parcours'
 import type { Training } from './catalogue'
@@ -66,42 +67,36 @@ export function eligible(c:Card,id:number) {
 }
 
 export const questionDefaults:Record<number,number> = {
-  3:15,5:15,7:10,9:12,11:10,17:6,21:6,22:6,27:6,28:6,29:15,31:6,32:6,33:6,34:6,36:10,38:7,40:3,48:10,49:8,
+  3:15,5:15,7:10,9:12,11:10,17:6,21:6,22:6,27:6,28:6,29:15,31:6,32:6,33:6,34:6,36:10,38:7,40:4,48:10,49:8,
 }
-const capacities:Record<number,number> = {3:8,5:8,7:12,9:15,11:12,17:6,21:6,22:6,27:6,28:6,36:10,38:7,40:3}
-const pairs = [[21,22],[27,28],[31,32],[33,34],[48,40]]
-export function pairedWith(id:number) {
-  return pairs.find(pair=>pair[0]===id)?.[1]
-}
+const capacities:Record<number,number> = {3:8,5:8,7:12,9:15,11:12,17:6,21:6,22:6,27:6,28:6,36:10,38:7,40:4}
 function poolFor(cards:Card[],id:number,training:Training) {
-  const pair = pairs.find(p=>p.includes(id) && p.every(n=>!training.ids || training.ids.includes(n)))
-  const pool = cards.filter(c=>pair ? pair.every(n=>eligible(c,n)) : eligible(c,id))
+  const {peer,ids} = training
+  const pair = pairs.find(p=>p.includes(id) && p.every(n=>!ids || ids.includes(n) || peer?.id===n))
+  let pool = cards.filter(c=>pair ? pair.every(n=>eligible(c,n)) : eligible(c,id))
   const min = id===7 || id===9 ? 2 : 1
-  if (pair?.[0]===48) {
-    // Les mots visibles sous la dictée ne doivent pas en révéler les réponses.
-    const prompts = Math.max(0,Math.min(questionDefaults[40],pool.length-1))
-    const max = Math.min(12,pool.length-prompts)
-    const count = Math.min(max,Math.max(min,Math.round(training.quantity ?? questionDefaults[48])))
-    return id===48
-      ? {min,max,value:count,pool,pair,start:0}
-      : {min,max:prompts,value:prompts,pool,pair,start:count}
+  // Ne compter qu’une fois les deux formes d’un même groupe.
+  if ([31,32,33,34].includes(id)) {
+    const key = (c:Card)=>id===31 || id===32 ? c.pair!.masculine : c.singular
+    pool = [...new Map(pool.map(c=>[key(c),c])).values()]
   }
-  if (pair && (pair[0]===31 || pair[0]===33)) {
-    // Une seule entrée par paire de formes, quel que soit le sens du mot de départ.
-    const key = (c:Card)=>pair[0]===31 ? c.pair!.masculine : c.singular
-    const unique = [...new Map(pool.map(c=>[key(c),c])).values()]
-    const half = Math.floor(unique.length/2)
-    if (!half) return {min,max:0,value:0,pool:unique,pair,start:0}
-    const amount = (id:number,n?:number)=>Math.max(min,Math.round(n ?? Math.min(questionDefaults[id],half)))
-    const first = Math.min(unique.length-1,amount(pair[0],training.quantity))
-    const second = Math.min(unique.length-first,amount(pair[1],training.secondQuantity))
-    return id===pair[0]
-      ? {min,max:unique.length-second,value:first,pool:unique,pair,start:0}
-      : {min,max:unique.length-first,value:second,pool:unique,pair,start:first}
+  if (pair && pool.length>=2) {
+    const [left,right]=pair
+    const firstQty = peer?.id===left ? peer.quantity : training.quantity
+    const secondQty = peer?.id===right ? peer.quantity : peer ? training.quantity : training.secondQuantity
+    const half = Math.floor(pool.length/2)
+    const reserve = Math.min(questionDefaults[right],half)
+    const initial = left===48 ? Math.min(10,pool.length-reserve) : Math.min(questionDefaults[left],half)
+    const first = Math.max(1,Math.min(pool.length-1,Math.round(firstQty ?? initial)))
+    const second = Math.max(1,Math.min(pool.length-first,Math.round(secondQty ?? reserve)))
+    return id===left
+      ? {min,max:pool.length-second,value:first,pool,pair,start:0}
+      : {min,max:pool.length-first,value:second,pool,pair,start:pool.length-second}
   }
-  const max = id===49 ? Math.min(8,pool.length) : id===17 ? Math.min(wordsPerPage,pool.length) : pair ? Math.floor(pool.length/2) : pool.length
+  if (pair && id===pair[1]) return {min,max:0,value:0,pool,pair,start:0}
+  const max = id===49 ? Math.min(8,pool.length) : id===17 ? Math.min(wordsPerPage,pool.length) : pool.length
   const value = Math.min(max,Math.max(min,Math.round(training.quantity || questionDefaults[id] || max)))
-  return {min,max,value,pool,pair,start:pair?.[1]===id ? value : 0}
+  return {min,max,value,pool,pair,start:0}
 }
 
 export function limits(cards:Card[], id:number, training:Training) {
@@ -114,7 +109,10 @@ export function a1Batches(cards:Card[],id:number,training:Training={subject:'voc
   const {pool,pair,value,min,start} = poolFor(cards,id,training)
   if (value<min) return []
   if (id===50 || id===49) return [pool]
-  const selected = shuffle(createRng(draw+(pair?.[0] ?? id)*111),pool).slice(start,start+value)
+  // Les deux exercices partagent une répartition stable, chacun mélange ensuite ses propres mots.
+  const seed = training.peer?.seed ?? draw
+  const lot = shuffle(createRng(seed+(pair?.[0] ?? id)*111),pool).slice(start,start+value)
+  const selected = training.peer ? shuffle(createRng(draw),lot) : lot
   const size = capacities[id] ?? wordsPerPage
   const count = Math.ceil(value/size)
   // Garder les lignes de lecture et de copie équilibrées sur les deux feuilles.
@@ -129,8 +127,8 @@ export function a1Plan(words:Word[],training:Training):Step[] {
     return active.flatMap(({id,count})=>{
       if (active.some(t=>pairedWith(t.id)===id)) return []
       const second = active.find(t=>t.id===pairedWith(id))
-      return Array.from({length:count},(_,batch)=>({
-        stage,tasks:second ? [{id,batch},{id:second.id,batch}] : [{id,batch}],
+      return Array.from({length:Math.max(count,second?.count ?? 0)},(_,batch)=>({
+        stage,tasks:[{id,count},...(second ? [second] : [])].filter(t=>batch<t.count).map(t=>({id:t.id,batch})),
       }))
     })
   })

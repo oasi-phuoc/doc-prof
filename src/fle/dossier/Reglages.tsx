@@ -180,15 +180,12 @@ export function TrainingSettings({training,words,update,label,unit,draw}:{
     return {min,max,value:Math.min(max,training.quantity ?? max)}
   }
   const titles = training.sequence && id===49 ? clozeTitles(unit,words.map(describe)) : undefined
-  const transformations = training.sequence && (id===31 || id===33) && training.ids?.includes(id+1)
-  const quantityLabel = transformations ? (id===31 ? 'Au féminin' : 'Au pluriel')
-    : id===38 ? 'Nombre de phrases' : id===48 ? 'Mots à dicter' : titles ? 'Mots à compléter' : 'Nombre de questions'
-  const paired = training.sequence && (id===21 || id===27)
-  function counter(task:number, name:string, field:'quantity'|'secondQuantity') {
-    const {min,max,value} = range(task)
+  const quantityLabel = id===38 || id===40 ? 'Nombre de phrases' : id===48 ? 'Mots à dicter' : titles ? 'Mots à compléter' : 'Nombre de questions'
+  function counter(name:string) {
+    const {min,max,value} = range(id!)
     if (max<min || (!training.sequence && max===min)) return null
-    const set = (n:number)=>Number.isFinite(n) && update({[field]:Math.min(max,Math.max(min,Math.round(n)))})
-    const suffix = (transformations ? ' · '+name : '') + (label ? ' · '+label : '')
+    const set = (n:number)=>Number.isFinite(n) && update({quantity:Math.min(max,Math.max(min,Math.round(n)))})
+    const suffix = label ? ' · '+label : ''
     return <div className="fd-quantity">
       <span>{name}</span>
       <button type="button" aria-label={'Retirer une question'+suffix} disabled={value<=min} onClick={()=>set(value-1)}>−</button>
@@ -198,8 +195,7 @@ export function TrainingSettings({training,words,update,label,unit,draw}:{
     </div>
   }
   return <div className="fd-editor fd-task-options">
-    {counter(id,paired ? 'Questions par partie' : quantityLabel,'quantity')}
-    {transformations && counter(id+1,id===31 ? 'Au masculin' : 'Au singulier','secondQuantity')}
+    {counter(quantityLabel)}
     {titles && <label>Texte à compléter
       <select value={training.textIndex ?? ''} onChange={e=>update({textIndex:e.target.value==='' ? undefined : Number(e.target.value)})}>
         <option value="">Au hasard{draw!=null && ' · '+titles[(draw+id*111)%titles.length]}</option>
@@ -217,8 +213,8 @@ export function TrainingSettings({training,words,update,label,unit,draw}:{
   </div>
 }
 
-export function Reglages({ lesson, unit, options, update }: {
-  lesson: Course, unit: string, options: Options, update: (next: Options) => void
+export function Reglages({ lesson, unit, options, update, peer }: {
+  peer?: Training['peer'], lesson: Course, unit: string, options: Options, update: (next: Options) => void
 }) {
   const { part, training } = options
   const audio = part === 'CO' || part === 'all' ? supportCO(unit,options.track) : undefined
@@ -240,7 +236,7 @@ export function Reglages({ lesson, unit, options, update }: {
   return <>
     {!training && part==='grammaire' && <PracticeSettings unit={unit} quantity={options.practiceQuantity}
       update={practiceQuantity=>update({...options,practiceQuantity,grammarRevision:1})}/>}
-    {training && <TrainingSettings unit={unit} draw={options.draw} training={training} words={options.words ?? vocabulary(lesson,unit)}
+    {training && <TrainingSettings unit={unit} draw={options.draw} training={{...training,peer}} words={options.words ?? vocabulary(lesson,unit)}
       update={patch=>update({...options,...(training.subject==='grammaire' && {grammarRevision:1}),training:{...training,...patch}})}/>}
     {sequence && (id===11 || id===36) && <SelectBox label="Aide" value={training.help ?? (id===36?'guide':'autonome')}
       onChange={value=>update({...options,training:{...training,help:value==='guide'?'guide':'autonome'}})}>

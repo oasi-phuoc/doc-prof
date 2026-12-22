@@ -1,3 +1,4 @@
+import { identityAnswerInstruction, identityVerbInstruction } from './grammaire/expressions-identite'
 import { writingVersion } from './ecriture/bank'
 import { lessonB1 } from './b1/programme'
 import type { ExerciseBlock, ExerciseType } from '@/math/types'
@@ -6,7 +7,7 @@ import { lessonActivities } from './curriculum'
 import { lessonSupplements, type Supplement } from './grammar'
 import { chapter, dossierActivity, parts, plan, unitFor, unitTitles, vocabulary, type Options } from './dossier/parcours'
 import { individualVocabulary } from './dossier/worksheet'
-import { progression, pairedWith } from './entrainement/progression'
+import { progression } from './entrainement/progression'
 import { catalogue, type Subject } from './entrainement/catalogue'
 import { objectives, trainingPlan } from './entrainement/plan'
 import { grammarVersion } from './grammaire/banks'
@@ -107,7 +108,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     add('application','Application en situation','Vocabulaire','Exercices',{part:'vocabulaire',view:'application'})
   }
   add('theorie',parts.theorie,'Grammaire',heading,{part:'theorie',...grammarVersion(unit)})
-  add('grammaire','Choisir et réécrire la phrase','Grammaire',heading,{part:'grammaire',...grammarVersion(unit)})
+  add('grammaire',unit==='identite' ? identityVerbInstruction : 'Choisir et réécrire la phrase','Grammaire',heading,{part:'grammaire',...grammarVersion(unit)})
   if (objectives.has(unit)) {
     for (const subject of ['vocabulaire','grammaire'] as Subject[]) {
       const grammar = subject === 'grammaire'
@@ -117,11 +118,9 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
         const available = new Set(trainingPlan(words,training).flatMap(s=>s.session!.tasks.map(t=>t.id)))
         for (const [stage,tasks] of progression) for (const [id,label] of tasks) {
           core.add(id)
-          if (!available.has(id) || [22,28,32,34,40].includes(id)) continue
-          const second = pairedWith(id)
-          const combined = second && available.has(second)
-          items.push({id:'vocabulaire-'+id,label:combined ? pairedLabels[id] : label,stage,category:'Vocabulaire',section:'Exercices',type:anchor,
-            options:{part:subject,training:{...training,ids:combined ? [id,second] : [id]}}})
+          if (!available.has(id)) continue
+          items.push({id:'vocabulaire-'+id,label,stage,category:'Vocabulaire',section:'Exercices',type:anchor,
+            options:{part:subject,training:{...training,ids:[id]}}})
         }
         if (lesson.level === 'A1') continue
       }
@@ -130,7 +129,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
       for (const stage of catalogue(subject)) for (const { id,title } of stage.titles) {
         if (core.has(id) || !available.has(id)) continue
         items.push({
-          id:subject+'-'+id, label:grammar && id===17 ? 'Autoévaluation de grammaire' : title, stage:grammar ? stage.name : 'En plus · '+stage.name, type:anchor,
+          id:subject+'-'+id, label:grammar && id===1 && unit==='identite' ? identityAnswerInstruction : grammar && id===17 ? 'Autoévaluation de grammaire' : title, stage:grammar ? stage.name : 'En plus · '+stage.name, type:anchor,
           category:grammar?'Grammaire':'Vocabulaire', section:grammar?heading:'Exercices',
           options:{part:subject,training:{subject,ids:[id]},...(grammar && grammarVersion(unit))},
         })
@@ -145,20 +144,12 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     i.section === pages || i.options?.training?.sequence === 'a1').sort((a,b) => rank(a)-rank(b))
 }
 
-const pairedLabels:Record<number,string> = {
-  21:'Complète les voyelles puis les consonnes.',
-  27:'Passe de l’article défini à l’indéfini et inversement.',
-  31:'Passe du masculin au féminin, puis du féminin au masculin.',
-  33:'Écris le groupe au pluriel, puis au singulier.',
-  48:'Dictée et phrases personnelles.',
-}
-
 function activeChoice(items:FleOption[], block:ExerciseBlock) {
   const d = block.fleDossier
   if (!d || (d.part === 'grammaire' && block.topic.startsWith('fle-b1-'))) return items.find(item=>item.id === block.exerciseType)
   if (d.training) {
     const saved = d.step?.session?.tasks[0]?.id ?? d.training.ids?.[0]
-    const id = d.training.sequence && saved ? ({16:3,18:17,25:48,26:27,22:21,28:27,32:31,34:33,40:48} as Record<number,number>)[saved] ?? saved : saved
+    const id = d.training.sequence && saved ? ({16:3,18:17,25:48,26:27} as Record<number,number>)[saved] ?? saved : saved
     return items.find(item=>item.id === d.training!.subject+'-'+id)
   }
   const view = d.view ?? (d.step?.map ? 'map' : d.part === 'lexique' ? 'lexique'

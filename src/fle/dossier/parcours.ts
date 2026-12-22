@@ -39,8 +39,11 @@ export type Options = {
 export type Step = { grammarBatch?: import('../grammaire/questions').GrammarBatch, cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
 export type Face = Step & { unit: string, options: Options }
 
-export function stepTitle(step: Step & {options?:Options}) {
-  const title = step.session ? trainingTitle(step.session,step.options?.training)
+export function stepTitle(step: Step & {options?:Options,unit?:string}) {
+  const identity=step.unit==='identite' && step.part==='grammaire'
+  const title = identity && !step.session ? 'Souligner le verbe et réécrire la phrase'
+    : identity && step.session?.tasks[0]?.id===1 ? 'Répondre aux questions'
+    : step.session ? trainingTitle(step.session,step.options?.training)
     : step.options?.view==='explanation' ? 'Les mots en situation'
     : step.part==='grammaire' ? 'Choisir et réécrire la phrase'
     : step.map ? 'La Suisse et ses voisins'

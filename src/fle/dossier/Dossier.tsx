@@ -24,6 +24,7 @@ import { GroupQr } from '../vocabulaire/AudioGroupe'
 import { Ecoute } from './Ecoute'
 import { DossierScene } from '../a2/DossierScene'
 import { situationBanks } from '../grammaire/banks'
+import { IdentityVerbs } from '../grammaire/ExercicesIdentite'
 import { Practice } from '../grammaire/Practice'
 import './dossier.css'
 
@@ -146,7 +147,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
         <section><h3>À deux</h3><p><b>Cache</b> les réponses. <b>Écoute</b> une question et <b>réponds</b>. <b>Change</b> un détail à chaque tour.</p></section>
         <p className="fd-note">{first?.example ?? sheet.bilan.replace(/[[\]]/g,'')}</p>
       </>
-      case 'grammaire': return bank ? <>
+      case 'grammaire': return unit==='identite' ? <IdentityVerbs draw={draw ?? 0} correction={correction} batch={face.grammarBatch}/> : bank ? <>
         <p className="ft-goal">{grammar}</p>
         <DossierScene lesson={lesson.id} unit={unit} kind="grammaire">
           <p><b>Choisis</b> la bonne forme. <b>Écris</b> la phrase.<br/>{bank.rule}</p>

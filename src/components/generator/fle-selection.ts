@@ -1,3 +1,5 @@
+import { shareVocabularyPage } from '@/fle/entrainement/blocs'
+import { blockFromPage } from '@/math/page-model'
 import { fleActivity } from '@/fle/catalog'
 import { fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
 import { readingBank, readingFormats, type formats } from '@/fle/lectures/bank'
@@ -102,7 +104,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
   const lexiconGroup = domain==='fle-a1' || domain==='fle-a2' ? randomSeed() : undefined
   // Toutes les présentations de la même banque se partagent un tirage sans remise.
   const grammarDraw = randomSeed()
-  return selected.flatMap(({id,key,track,advanced,scenario,aid,format,quantity,secondQuantity,textIndex,reconstruction,proposals})=>{
+  const activities = selected.flatMap<PageConfig>(({id,key,track,advanced,scenario,aid,format,quantity,secondQuantity,textIndex,reconstruction,proposals})=>{
     const item = byId.get(id)
     if (!item) return []
     const patch = selectFleOption(domain,{...block,topic:menu.topic},item)
@@ -162,6 +164,14 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
       ...config, fleDossier:{...options,step},
     }))
   })
+  const pages: PageConfig[] = []
+  for (const page of activities) {
+    const previous=pages.at(-1)
+    if (previous && !previous.extraBlocks?.length && shareVocabularyPage(previous,page)) {
+      previous.extraBlocks=[blockFromPage(page)]
+    } else pages.push(page)
+  }
+  return pages
 }
 
 export type FlePick = {id:string, quantity?:number, secondQuantity?:number, textIndex?:number|null, proposals?:'colors'|'plain'|'none', reconstruction?:'puzzle'|'slashes', format?:typeof formats[number], aid?:boolean, key?:string, track?:number, advanced?:boolean, scenario?:number}

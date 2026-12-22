@@ -213,17 +213,17 @@ for (const [level,count,wordsCount] of [['a1',81,1275],['a2',55,830]]) test(leve
     assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),Array.from({length:17},(_,i)=>i+1),unit)
     const formats=menu.items.filter(i=>i.options?.training?.subject==='vocabulaire')
     assert.equal(new Set(formats.map(i=>i.id)).size,formats.length,unit)
-    if (level==='a2') assert.ok(formats.length>=36 && formats.length<=41,unit+" · "+formats.length)
+    if (level==='a2') assert.ok(formats.length>=40 && formats.length<=46,unit+" · "+formats.length)
     assert.ok(!formats.some(item=>item.id==='vocabulaire-18'),unit)
     const {initial,review,vocabulary:defaults}=fleExerciseChoices(menu)
     assert.equal(review.id,'vocabulaire-50',unit)
     assert.ok(!defaults.includes(review) && !initial.has(review.id),unit)
     assert.ok(sequence.every(item=>initial.has(item.id)===(item!==review)),unit)
     const pages=generate(sequence)
-    const ids=pages.flatMap(p=>p.fleDossier.training.ids)
+    const ids=pages.flatMap(p=>[p,...p.extraBlocks??[]]).flatMap(p=>p.fleDossier.training.ids)
     assert.deepEqual(ids,[5,3,17,7,9,11,21,22,27,28,29,33,34,31,32,49,36,38,48,40,50]
       .filter(id=>a1Batches(cards,id).length),unit)
-    for(const [id,amount] of [[5,15],[3,15],[17,6],[7,10],[9,12],[11,10],[21,6],[22,6],[48,10],[36,10],[38,7],[40,3]]) {
+    for(const [id,amount] of [[5,15],[3,15],[17,6],[7,10],[9,12],[11,10],[21,6],[22,6],[48,10],[36,10],[38,7],[40,4]]) {
       assert.equal(a1Batches(cards,id).flat().length,amount,unit+' · '+id)
     }
     for (const [left,right] of [[21,22],[27,28],[31,32],[33,34],[48,40]]) {
@@ -231,7 +231,7 @@ for (const [level,count,wordsCount] of [['a1',81,1275],['a2',55,830]]) test(leve
       assert.equal(new Set(pool.map(c=>c.word)).size,pool.length,unit)
     }
     if (unit==='a1-l09') assert.deepEqual(ids.filter(id=>id>25 && id<36),[27,28,29,33,34,31,32])
-    for(const page of pages) {
+    for(const page of pages.flatMap(p=>[p,...p.extraBlocks??[]])) {
       const options=page.fleDossier
       for (const step of dossierSteps(activity.lesson,unit,options))
       for (const correction of [false,true]) {
@@ -247,11 +247,10 @@ for (const [level,count,wordsCount] of [['a1',81,1275],['a2',55,830]]) test(leve
           else assert.doesNotMatch(variant,/<img/)
         }
         assert.doesNotMatch(html,/undefined|\[object Object\]|NaN|>\s*~\s*</)
+        if (!correction && html.includes('data-format="40"')) assert.equal((html.match(/class="va-write"/g) ?? []).length,4,unit)
         if (!correction && html.includes('data-format="48"')) {
           const dictation=html.split('data-format="48"')[1].split('</section>')[0]
           assert.equal((dictation.match(/class="va-write"/g) ?? []).length,10,unit)
-          const prompts=html.split('data-format="40"')[1]
-          assert.equal((prompts.match(/class="va-write"/g) ?? []).length,3,unit)
           for(const c of cards) assert.ok(!dictation.includes('>'+c.label+'<'),unit)
           assert.doesNotMatch(dictation,/fd-key/)
         }
@@ -603,16 +602,15 @@ test('Pluriel et singulier · deux lots distincts sur la même feuille et quanti
   const cards=vocabulary(activity.lesson,'identite').map(describe)
   const orders=new Set()
   for (const [quantity,secondQuantity,plural,singular] of [[undefined,undefined,6,6],[4,7,4,7],[8,2,8,2]]) {
-    const pages=generate([{id:'vocabulaire-33',quantity,secondQuantity}])
+    const pages=generate([{id:'vocabulaire-33',quantity},{id:'vocabulaire-34',quantity:secondQuantity}])
     const [sheet,...rest]=buildWorksheets(pages,42)
     assert.equal(rest.length,0)
     assert.deepEqual(sheet.fleNumbering.exercises,[1,2])
-    const face=sheet.items[0].flePage.dossier
-    const {training,draw}=face.options
-    const lots=[33,34].map(id=>a1Batches(cards,id,training,draw).flat())
+    const faces=sheet.items.map(item=>item.flePage.dossier)
+    const lots=faces.map(({options:{training,draw}})=>a1Batches(cards,training.ids[0],training,draw).flat())
     assert.deepEqual(lots.map(l=>l.length),[plural,singular])
     assert.equal(new Set(lots.flat().map(c=>c.singular)).size,plural+singular)
-    const answers=renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face,correction:true}))
+    const answers=faces.map(face=>renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face,correction:true}))).join('')
     for (const [i,lot] of lots.entries()) for (const c of lot) {
       const given=i ? c.plural : c.singular
       const key=i ? c.singular : c.plural
@@ -633,15 +631,14 @@ test('Accords · deux sens sur une page, tirage sans remise et corrigé',()=>{
   const {activity,generate}=setup('fle-a1-l01','nationalites')
   const cards=vocabulary(activity.lesson,'nationalites').map(describe)
   for (const [quantity,secondQuantity,a,b] of [[undefined,undefined,6,6],[5,7,5,7],[8,4,8,4]]) {
-    const sheets=buildWorksheets(generate([{id:'vocabulaire-31',quantity,secondQuantity}]),89)
+    const sheets=buildWorksheets(generate([{id:'vocabulaire-31',quantity},{id:'vocabulaire-32',quantity:secondQuantity}]),89)
     assert.equal(sheets.length,1)
     assert.deepEqual(sheets[0].fleNumbering.exercises,[1,2])
-    const face=sheets[0].items[0].flePage.dossier
-    const {training,draw}=face.options
-    const lots=[31,32].map(id=>a1Batches(cards,id,training,draw).flat())
+    const faces=sheets[0].items.map(item=>item.flePage.dossier)
+    const lots=faces.map(({options:{training,draw}})=>a1Batches(cards,training.ids[0],training,draw).flat())
     assert.deepEqual(lots.map(l=>l.length),[a,b])
     assert.equal(new Set(lots.flat().map(c=>c.pair.masculine)).size,a+b)
-    const answers=renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face,correction:true}))
+    const answers=faces.map(face=>renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face,correction:true}))).join('')
     for (const [i,lot] of lots.entries()) for (const {pair} of lot) {
       const given=i ? 'Elle est '+pair.feminine : 'Il est '+pair.masculine
       const key=i ? 'Il est <b class="fd-key">'+pair.masculine : 'Elle est <b class="fd-key">'+pair.feminine
@@ -704,12 +701,12 @@ test('Syllabes · tirage de six mots, quinze sur trois feuilles du même exercic
 test('FLE · sept phrases par page, suite numérotée, dictée puis bilan sur demande',()=>{
   const {generate,activity,menu}=setup('fle-a1-l01','identite')
   const {initial,review}=fleExerciseChoices(menu)
-  assert.equal([...initial].filter(id=>id.startsWith('vocabulaire-')).at(-1),'vocabulaire-48')
+  assert.equal([...initial].filter(id=>id.startsWith('vocabulaire-')).at(-1),'vocabulaire-40')
   assert.ok(!fleExerciseChoices({...menu,current:review}).initial.has(review.id))
-  const pages=generate([{id:'vocabulaire-38',quantity:15},{id:'vocabulaire-48'},review])
+  const pages=generate([{id:'vocabulaire-38',quantity:15},{id:'vocabulaire-48'},{id:'vocabulaire-40'},review])
   const sheets=buildWorksheets(pages,45)
   assert.deepEqual(sheets.map(p=>p.fleNumbering.exercises),[[1],[1],[1],[2,3],[4]])
-  const html = sheets.map(p=>renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face:p.items[0].flePage.dossier,correction:false})))
+  const html = sheets.map(p=>p.items.map(item=>renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face:item.flePage.dossier,correction:false}))).join(''))
   assert.deepEqual(html.slice(0,3).map(s=>s.match(/class="phrase-order-block"/g).length),[7,7,1])
   assert.match(html[1],/class="fle-num">8\./)
   assert.match(html[2],/class="fle-num">15\./)
@@ -752,6 +749,7 @@ test('Grammaire · les 17 formats dépassent leur quantité initiale et gardent 
   const units=Object.values(subthemes).flat()
   for(const unit of units) for(let id=1;id<=17;id++) {
     const {max,value}=grammarRange(unit,id)
+    if (unit==='identite' && id===1) { assert.equal(value,max); continue }
     assert.ok(max>=50 && max>value,unit+' '+id)
     assert.equal(new Set(trainingCases(situationBanks.get(unit),13,id,max).map(c=>c.id)).size,max)
   }
@@ -793,7 +791,7 @@ test('Grammaire · les 17 formats dépassent leur quantité initiale et gardent 
 
 test('FLE · numérotation indépendante en vocabulaire et en grammaire',()=>{
   const {generate}=setup('fle-a1-l01','identite')
-  const picks=[5,7,9,11,21,27,36,38,48].map(id=>({id:'vocabulaire-'+id,quantity:id===36?13:undefined}))
+  const picks=[5,7,9,11,21,22,27,28,36,38,48,40].map(id=>({id:'vocabulaire-'+id,quantity:id===36?13:undefined}))
   const pages=generate([...picks,{id:'grammaire-1'},{id:'grammaire-2'},{id:'grammaire-3'}])
   const sheets=buildWorksheets(JSON.parse(JSON.stringify(pages)),42)
   assert.deepEqual(sheets.map(p=>p.fleNumbering.exercises),[
@@ -828,4 +826,52 @@ test('La bordure est désactivée par défaut et reste réglable par famille',()
     if (saved===undefined) delete global.window
     else global.window=saved
   }
+})
+
+test('FLE · les cinq paires sont sélectionnables et réglables séparément',()=>{
+  const {setPageBlock,removePageBlock,pageBlocks}=get('math/page-model')
+  for (const [a,b] of [[21,22],[27,28],[33,34],[31,32],[48,40]]) {
+    const {generate,menu}=setup('fle-a1-l01',a===31?'nationalites':'identite')
+    const pick=id=>({id:'vocabulaire-'+id})
+    for(const id of [a,b]){
+      assert.deepEqual(menu.items.find(i=>i.id===pick(id).id).options.training.ids,[id])
+      const [alone]=buildWorksheets(generate([pick(id)]),34)
+      assert.deepEqual(alone.fleNumbering.exercises,[1])
+      assert.equal(alone.items[0].flePage.dossier.session.tasks[0].id,id)
+    }
+    const [page]=generate([pick(a),pick(b)])
+    const [first,second]=pageBlocks(page)
+    assert.deepEqual([first,second].map(x=>x.fleDossier.training.ids),[[a],[b]])
+    const resized=setPageBlock(page,1,{fleDossier:{...second.fleDossier,training:{...second.fleDossier.training,quantity:2}}})
+    const [sheet]=buildWorksheets([resized],42)
+    assert.deepEqual(sheet.blocks.map(b=>b.sourceBlockIndex),[0,1])
+    assert.deepEqual(sheet.items.map(i=>i.flePage.dossier.options.training.quantity),[undefined,2])
+    assert.deepEqual(pageBlocks(removePageBlock(page,0))[0].fleDossier.training.ids,[b])
+    const legacy={...page,extraBlocks:undefined,fleDossier:{...first.fleDossier,training:{...first.fleDossier.training,ids:[a,b]}}}
+    const restored=JSON.parse(JSON.stringify(legacy))
+    assert.deepEqual(pageBlocks(restored).map(x=>x.fleDossier.training.ids),[[a],[b]])
+    const edited=editDossier([restored],0,{...first.fleDossier,training:{...first.fleDossier.training,quantity:3}}).pages[0]
+    const both=setPageBlock(edited,1,{fleDossier:{...second.fleDossier,training:{...second.fleDossier.training,quantity:2}}})
+    const [result]=buildWorksheets([JSON.parse(JSON.stringify(both))],41)
+    assert.deepEqual(result.fleNumbering.exercises,[1,2])
+    assert.deepEqual(result.items.map(item=>item.flePage.dossier.options.training.quantity),[3,2])
+  }
+})
+
+test('Identité · six verbes encadrés et toutes les questions de la théorie',()=>{
+  const {identityQuestions,identityExpressions}=get('fle/grammaire/expressions-identite')
+  const {generate,activity}=setup('fle-a1-l01','identite')
+  const sheets=buildWorksheets(generate([{id:'theorie'},{id:'grammaire'},{id:'grammaire-1'}]),17)
+  const render=(p,correction=false)=>renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face:p.items[0].flePage.dossier,correction}))
+  const [memo,verbs,questions]=sheets.map(p=>render(p))
+  for (const [a,b] of identityExpressions) {assert.ok(memo.includes(a));assert.ok(memo.includes(b))}
+  for (const [q,a] of identityQuestions) {assert.ok(questions.includes(q));assert.ok(render(sheets[2],true).includes(a))}
+  assert.equal(questions.match(/class="fle-line"/g).length,identityQuestions.length)
+  assert.equal(verbs.match(/class="fd-verb-choices"/g).length,6)
+  assert.equal(verbs.match(/class="fle-line"/g).length,6)
+  assert.equal(verbs.match(/ \/ /g).length,12)
+  assert.doesNotMatch(verbs+questions,/Transforme la phrase|À toi|Regarde de qui|à voix haute|…/)
+  assert.equal(render(sheets[1],true).match(/<u>/g).length,6)
+  const more=buildWorksheets(generate([{id:'grammaire',quantity:13}]),17)
+  assert.deepEqual(more.map(p=>render(p).match(/class="fd-verb-choices"/g).length),[6,6,1])
 })

@@ -8624,3 +8624,5 @@ svg[data-diagram-source='ready'] { display: none !important; }
   & .coord-axes-wrap { min-height: 0; }
   & .coord-axes-wrap .coord-grid.scene-axes { flex-shrink: 1; min-height: 0; object-fit: contain; }
 }
+
+.topbar-play:disabled, .generator-mobile-site-links button:disabled { opacity:.5; cursor:not-allowed; }

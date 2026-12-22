@@ -125,3 +125,9 @@
 }
 .fle-dossier .fd-lexicon-title .fle-listen a[aria-busy=true] > span::before { content:'…'; }
 .fle-dossier .fd-lexicon-title [role=alert] { font-size:10pt; }
+
+.fle-dossier .fd-identity-lines { display:grid; gap:10mm; font-size:13.5pt; }
+.fd-identity-lines > div { display:grid; grid-template-columns:8mm 1fr; align-items:baseline; }
+.fd-identity-lines .fle-line { min-height:var(--fle-writing-space,10mm); }
+.fd-verb-choices { display:inline-block; white-space:nowrap; border:.35mm solid var(--fle-ink); border-radius:1.5mm; padding:1mm 2.5mm; margin-inline:1mm; }
+.fd-verb-choices u { color:#116052; text-underline-offset:1mm; text-decoration-thickness:.5mm; }

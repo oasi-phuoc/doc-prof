@@ -1,3 +1,4 @@
+import { splitVocabularyBlock } from '../entrainement/blocs'
 import { progression } from '../entrainement/progression'
 import { writingVersion } from '../ecriture/bank'
 import { grammarVersion } from '../grammaire/banks'
@@ -76,6 +77,16 @@ export function dossierSteps(lesson: Course, unit: string, options: Options) {
 // Les cartes de départ pilotent les activités de cette génération. Adapter
 // une activité seule lui donne sa propre sélection, sans modifier les autres.
 export function editDossier(pages: PageConfig[], index: number, next: Options) {
+  const previous=pages[index]
+  if (previous.fleDossier?.training?.sequence && previous.fleDossier.training.ids?.length===2) {
+    const {domain,extraBlocks,...original}=previous
+    const [first,second]=splitVocabularyBlock(original)
+    if (second) {
+      pages=pages.slice()
+      pages[index]={...first,domain,extraBlocks:[second,...extraBlocks ?? []]}
+      if (next.training?.ids?.length===2) next={...next,training:first.fleDossier?.training,step:undefined}
+    }
+  }
   const before = pages[index].fleDossier!
   if (before.lexiconGroup == null || before.words === next.words) return editGroup(pages,index,next)
   if (before.view !== 'lexique') return editGroup(pages,index,{...next,lexiconGroup:undefined})
@@ -86,6 +97,10 @@ export function editDossier(pages: PageConfig[], index: number, next: Options) {
     const options = page.fleDossier
     if (options?.lexiconGroup === lexiconGroup && options.group != null && options.group !== before.group)
       linked.add(options.group)
+    if (page.extraBlocks?.some(block=>block.fleDossier?.lexiconGroup===lexiconGroup)) {
+      page={...page,extraBlocks:page.extraBlocks.map(block=>block.fleDossier?.lexiconGroup===lexiconGroup
+        ? {...block,fleDossier:{...block.fleDossier,words:next.words}} : block)}
+    }
     if (page.fleVocabulary?.lexiconGroup === lexiconGroup)
       return {...page,fleVocabulary:{...page.fleVocabulary,words:next.words}}
     return page

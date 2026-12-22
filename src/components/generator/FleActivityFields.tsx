@@ -75,6 +75,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   }
   const tracks = selected?.kind === 'communication' ? listeningTracks(selected.support) : []
   function configure(options:Options) {
+    if (settings?.training?.sequence && options.words!==settings.words) options={...options,lexiconGroup:undefined}
     const different=options.scenario!==settings?.scenario || options.track!==settings?.track ||
       options.advanced!==settings?.advanced
     if (canReplaceActivitySupport(block)) update({ ...clearLibreContentFreeze(), fleDossier:options,
@@ -101,7 +102,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
     </SelectBox>
     {settings && (settings.part==='PO' || settings.scenario!=null && ['CE','PE'].includes(settings.part)) &&
       <ScenarioFields unit={unit || activity.topic} options={settings} level={lesson === 'B1' ? 'B1' : lesson.level} update={configure}/>}
-    {settings && lesson !== 'B1' && <Reglages key={unit+item.id} lesson={lesson} unit={unit} options={settings} update={configure}/>}
+    {settings && lesson !== 'B1' && <Reglages key={unit+item.id} lesson={lesson} unit={unit} options={settings} peer={items[0]?.flePage?.dossier?.options.training?.peer} update={configure}/>}
     {settings && lesson === 'B1' && settings.part === 'grammaire' &&
       <PracticeSettings unit={grammarUnit(activity,unit)} quantity={settings.practiceQuantity}
         update={practiceQuantity=>configure({...settings,practiceQuantity})}/>}

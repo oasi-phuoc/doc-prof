@@ -1,3 +1,4 @@
+import { identityExpressions } from '../grammaire/expressions-identite'
 import { relatives } from './famille'
 import { familyTopics } from '../vocabulaire/famille'
 import { units } from './a1'
@@ -41,9 +42,7 @@ export const intro: Record<Intro, Lesson> = {
     situation: 'Au secrétariat, deux personnes ont le même nom. Il faut préparer le bon badge.',
     heading: 'Les expressions à retenir',
     rule: 'Apprends chaque réponse en entier. Change ensuite le prénom, le nom ou l’âge.',
-    phrases: [['Comment vous appelez-vous ?', 'Je m’appelle Lina Wang.'], ['Votre nom de famille ?', 'C’est Wang.'],
-      ['Comment ça s’écrit ?', 'Ça s’écrit W, A, N, G.'], ['Quel âge avez-vous ?', 'J’ai vingt-six ans.'],
-      ['Vous pouvez répéter ?', 'Oui, bien sûr.']],
+    phrases: identityExpressions,
     exercises: [['Je … Noé.', 'm’appelle', 'appelle'], ['… vingt ans.', 'J’ai', 'Je suis'],
       ['Comment … s’écrit ?', 'ça', 'je'], ['… nom de famille est Ali.', 'Mon', 'Ma'],
       ['Vous pouvez … ?', 'répéter', 'répétez']],

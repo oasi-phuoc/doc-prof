@@ -1,3 +1,5 @@
+import { IdentityAnswers } from '../grammaire/ExercicesIdentite'
+import { identityAnswerInstruction } from '../grammaire/expressions-identite'
 import { Consigne } from './Consigne'
 import type { Face, Word } from '../dossier/parcours'
 import type { Lesson } from '../dossier/debut'
@@ -18,6 +20,10 @@ export function TrainingPage({face, correction, chapter, words, exerciseNumbers}
   const { titles } = catalogue(subject)[stage]
   return <article className="fle-activity fle-dossier fle-training" data-unit={face.unit} data-step={subject}>
     {tasks.map(({id,batch},i) => {
+      if (grammar && id===1 && face.unit==='identite') return <section key={id} data-format={id}>
+        <Consigne number={i ? exerciseNumbers?.[i] : undefined} text={identityAnswerInstruction}/>
+        <IdentityAnswers correction={correction} quantity={quantity}/>
+      </section>
       const hints = stage < 8 && (help === 'guide' || (help !== 'autonome' && stage < 5))
       const props = {id, correction, draw:face.options.draw ?? 0, hints}
       return <section key={id} data-format={id} style={face.grammarBatch ? {counterReset:'question '+face.grammarBatch.offset} : undefined}>

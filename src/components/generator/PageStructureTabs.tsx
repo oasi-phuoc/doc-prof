@@ -57,7 +57,10 @@ export function worksheetPageEntries(worksheets: readonly WorksheetPage[]): read
       index, config, isJeux,
       label: isJeux && cue ? cue : `Page ${config + 1}`,
       short: isJeux ? cue ?? String(index + 1) : String(config + 1),
-      title: dossier ? stepTitle(dossier.options.step ? dossier : {...dossier,count:1})
+      title: dossier ? sheet.items.flatMap(item=>{
+        const face=item.flePage?.dossier
+        return face ? [stepTitle(face.options.step ? face : {...face,count:1})] : []
+      }).join(' · ')
         : sheet.domain === LOGISTIQUE_PQ_DOMAIN ? sheet.blocks[0]?.title : undefined,
     }]
   })

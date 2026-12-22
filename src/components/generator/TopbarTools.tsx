@@ -1,3 +1,4 @@
+import { ClassPlayLink } from './ClassPlayLink'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { CatalogMenu, CatalogNavigationLinks, SettingsIcon } from './CatalogNavigation'
@@ -583,7 +584,7 @@ export function WorksheetCorrectionButton({ mode, onToggle }: {
 export function TopbarTools({ onLogout, compact = false }: { onLogout: () => void; compact?: boolean }) {
   if (compact) return (
     <nav className="generator-mobile-site-links" aria-label="Navigation ClairFLE">
-      <a href="/interactif">Jouer en classe</a>
+      <ClassPlayLink compact/>
       <CatalogNavigationLinks />
       <button type="button" onClick={onLogout}>Se déconnecter</button>
     </nav>
