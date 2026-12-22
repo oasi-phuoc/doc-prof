@@ -1498,5 +1498,105 @@
   "Un colis pour le théâtre": {
     "file": "campus-25",
     "alt": "Un livreur apporte une boîte de chapeaux près de l’escalier du théâtre."
+  },
+  "Un livre pour deux en maths": {
+    "file": "materiel-01",
+    "alt": "Deux élèves partagent un manuel de maths et l’un écrit dans son propre cahier."
+  },
+  "La dernière page du cahier": {
+    "file": "materiel-02",
+    "alt": "À la bibliothèque, une élève montre son cahier rempli et son camarade lui tend du papier."
+  },
+  "Le stylo bleu de Dina": {
+    "file": "materiel-03",
+    "alt": "Une élève prête un stylo bleu à sa camarade devant une trousse ouverte."
+  },
+  "Le plan de la ligne de bus": {
+    "file": "materiel-04",
+    "alt": "Un élève place sa règle sur un plan de bus à côté d’un crayon rouge."
+  },
+  "Une affiche pour le marché": {
+    "file": "materiel-05",
+    "alt": "Deux élèves préparent une affiche avec des images de fruits sur une grande feuille."
+  },
+  "Les écouteurs du laboratoire": {
+    "file": "materiel-06",
+    "alt": "Une élève vérifie les petits écouteurs de son ordinateur avant de compléter sa fiche."
+  },
+  "La recette sous plastique": {
+    "file": "materiel-07",
+    "alt": "Une élève en tablier lit une recette dans une pochette près du saladier."
+  },
+  "La gomme en forme de chat": {
+    "file": "materiel-08",
+    "alt": "Une élève ramasse une gomme en forme de chat sous sa table de dessin."
+  },
+  "Mesurer la fenêtre de l’atelier": {
+    "file": "materiel-09",
+    "alt": "Une couturière mesure la largeur d’une fenêtre au-dessus des rouleaux de tissu."
+  },
+  "Le prêt de calculatrices": {
+    "file": "materiel-10",
+    "alt": "À l’accueil, un élève présente son badge près du plateau des calculatrices."
+  },
+  "La boîte des mots difficiles": {
+    "file": "materiel-11",
+    "alt": "Une élève dépose des cartes jaunes dans la boîte de la classe."
+  },
+  "Une photo pour le journal": {
+    "file": "materiel-12",
+    "alt": "Un élève tient sa tablette dans le sens de la largeur pour photographier la cour."
+  },
+  "Des traces au tableau": {
+    "file": "materiel-13",
+    "alt": "Un élève essaie d’effacer une trace sur le tableau blanc avec un chiffon."
+  },
+  "Le classeur de stage": {
+    "file": "materiel-14",
+    "alt": "Un stagiaire classe des documents dans un garage, avec une perforatrice et un classeur."
+  },
+  "Des crayons pour le musée": {
+    "file": "materiel-15",
+    "alt": "Au musée, le guide propose des crayons aux visiteurs munis de carnets."
+  },
+  "Des graines sur le balcon": {
+    "file": "materiel-16",
+    "alt": "Des élèves préparent un pot et des graines sur le balcon de l’école."
+  },
+  "Un dé pour quatre": {
+    "file": "materiel-17",
+    "alt": "La professeure propose des cartes à quatre adultes réunis autour d’un jeu."
+  },
+  "La liste du magasin de sport": {
+    "file": "materiel-18",
+    "alt": "Dans le magasin de sport, une élève essaie des chaussures de ski."
+  },
+  "Le livre qui se déchire": {
+    "file": "materiel-19",
+    "alt": "Une élève montre la page déchirée d’un livre à la bibliothèque."
+  },
+  "La commande de la classe": {
+    "file": "materiel-20",
+    "alt": "À l’imprimerie, un client présente une clé USB pour faire copier le menu de la classe."
+  },
+  "Le son de la radio de classe": {
+    "file": "materiel-21",
+    "alt": "Un élève s’installe devant un micro près de la fenêtre de la classe."
+  },
+  "Une écharpe pour la pièce": {
+    "file": "materiel-22",
+    "alt": "Au théâtre, une élève essaie une écharpe rouge avec la costumière."
+  },
+  "La table des objets à partager": {
+    "file": "materiel-23",
+    "alt": "Une adulte et un enfant vérifient le contenu des trousses à partager."
+  },
+  "Le dossier à envoyer": {
+    "file": "materiel-24",
+    "alt": "Une élève regarde des photos sur son écran avant d’envoyer un message."
+  },
+  "Les bols de l’atelier": {
+    "file": "materiel-25",
+    "alt": "Un élève marque le dessous de son bol en argile à l’atelier de poterie."
   }
 }

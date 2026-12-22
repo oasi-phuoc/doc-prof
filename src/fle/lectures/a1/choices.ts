@@ -133,6 +133,19 @@ const buffet:Record<string,string> = {
 }
 
 const school:Record<string,string> = {
+  'un téléphone portable':'technologie/telephone-portable',
+  'une règle':'ecole-bureau/règle',
+  'des écouteurs':'technologie/écouteurs',
+  'une caméra':'technologie/camera',
+  'un appareil photo':'technologie/appareil-photo',
+  'une tablette':'technologie/tablette',
+  'un carré':'formes/carré',
+  'un cercle':'formes/cercle',
+  'un triangle':'formes/triangle',
+  'une assiette':'cuisine/assiette',
+  'un vase':'objets/vase',
+  'une calculatrice':'ecole-bureau/calculatrice',
+  'un ordinateur':'technologie/ordinateur',
   'le cabinet dentaire':'/lib/images/sante/cabinet/specialistes/cabinet-dentaire',
 }
 

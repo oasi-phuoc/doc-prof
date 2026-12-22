@@ -26,7 +26,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.6 · J’habite dans un appartement. | L’adresse<br>Les types de logement<br>Les pièces et l’extérieur | — |
 | A1.7 · Ça ne marche pas ! | Les appareils de la maison<br>Les réparateurs<br>Les pannes et les problèmes domestiques | — |
 | A1.8 · Respectons notre immeuble ! | L’immeuble<br>Les qualités des voisins<br>Les règles de voisinage<br>Les animaux domestiques<br>Les règles de la classe | — |
-| A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires<br>Se repérer dans l’école<br>Le matériel et les consignes (texte seul)<br>Les devoirs et les examens (texte seul)<br>L’inscription et la carte d’étudiant (texte seul) | — |
+| A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires<br>Se repérer dans l’école<br>Le matériel et les consignes<br>Les devoirs et les examens (texte seul)<br>L’inscription et la carte d’étudiant (texte seul) | — |
 | A1.10 · Je me couche tôt. | Les moments de la journée (texte seul)<br>Les habitudes du matin et du soir (texte seul)<br>La toilette et les vêtements (texte seul)<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
 | A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul)<br>Dans l’entreprise (texte seul) | — |
 | A1.12 · Ça me plaît ! | Essayer un vêtement (texte seul)<br>Choisir un cadeau (texte seul)<br>Choisir une couleur (texte seul)<br>Les accessoires (texte seul)<br>Les matières (texte seul)<br>Les vêtements et les accessoires (texte seul) | — |
@@ -75,36 +75,6 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 ## Illustrations en attente
 
 Une image individuelle par situation, commune aux deux niveaux. Les descriptions sont réservées aux paramètres de la fiche. Pour les choix illustrés, associer chaque proposition à la question et à sa scène avant de mélanger les réponses. Les fiches en texte seul proposent le QCM texte et la réponse en phrase.
-
-### A1.9 · Le matériel et les consignes
-
-| Situation | Description de l’image à créer |
-| --- | --- |
-| 1. Un livre pour deux en maths | Deux voisins de classe à Martigny regardent ensemble un manuel de mathématiques ouvert entre eux. Sami écrit dans son propre cahier. |
-| 2. La dernière page du cahier | Inès assise à la bibliothèque de Bulle montre la dernière page remplie de son cahier à Paul, qui lui tend du papier blanc. |
-| 3. Le stylo bleu de Dina | Une trousse ouverte à Sion contient un crayon et un stylo usé. Dina propose un stylo bleu à Léa devant les feuilles verte et blanche. |
-| 4. Le plan de la ligne de bus | À Lausanne, un apprenant aligne une règle sur deux arrêts dessinés sur un plan de transport. Une gomme et un crayon rouge sont à portée de main. |
-| 5. Une affiche pour le marché | Sur une table à Saxon, Lila découpe une image d’abricots. Yan dispose les photos des fruits au bas d’une grande feuille près de la fenêtre. |
-| 6. Les écouteurs du laboratoire | Une apprenante à Vevey vérifie le câble de ses écouteurs devant un ordinateur. Une fiche à cases et un tiroir ouvert complètent la scène. |
-| 7. La recette sous plastique | À Sierre, une élève en tablier lit une recette protégée de la farine par une pochette transparente. Une feuille et un saladier sont posés séparément. |
-| 8. La gomme en forme de chat | Mia se penche sous une table de dessin à Fribourg pour ramasser une gomme en forme de chat, avec des crayons rangés au-dessus. |
-| 9. Mesurer la fenêtre de l’atelier | Dans un atelier de Monthey, Nora tend un mètre souple entre les deux bords d’une fenêtre. Deux rouleaux de tissu attendent sur la table. |
-| 10. Le prêt de calculatrices | À l’accueil d’un centre de formation de Nyon, Noam montre son badge devant un registre et un plateau de calculatrices identiques. |
-| 11. La boîte des mots difficiles | À Neuchâtel, une élève glisse deux cartes jaunes dans une boîte ouverte sous le tableau pendant que ses camarades écrivent. |
-| 12. Une photo pour le journal | À Genève, un élève tient une tablette horizontalement face à la cour de récréation pendant que deux camarades rejoignent la porte. |
-| 13. Des traces au tableau | Dans la salle de cours de Brigue, un adulte tient un chiffon devant une trace sur le tableau blanc. Deux feutres et du carton sont posés à côté. |
-| 14. Le classeur de stage | Nino travaille au bureau d’un garage de Delémont. Un classeur à deux anneaux, une perforatrice et une pochette transparente sont ouverts devant lui. |
-| 15. Des crayons pour le musée | Au vestiaire d’un musée de Bâle, un guide présente un pot de crayons gris à des visiteurs munis de petits carnets devant une vitrine de céramiques. |
-| 16. Des graines sur le balcon | Sur le balcon d’une école de Fully, des élèves disposent trois graines de haricot près d’un pot en terre cuite et d’une étiquette sur un bâtonnet. |
-| 17. Un dé pour quatre | À Renens, quatre adultes autour d’un plateau de jeu ont chacun un pion. La professeure leur propose un petit paquet de cartes de remplacement. |
-| 18. La liste du magasin de sport | Dans un magasin de Verbier, une élève essaie des chaussures de ski sur un banc. Des gants et des lunettes dépassent du sac posé à ses pieds. |
-| 19. Le livre qui se déchire | À Payerne, Zoé tient un livre dont une page se détache. La bibliothécaire lui indique un chariot rouge à côté du bureau de prêt. |
-| 20. La commande de la classe | Au comptoir d’une imprimerie à Sion, Éric présente une petite clé USB tandis que la première copie illustrée d’un menu sort de la machine. |
-| 21. Le son de la radio de classe | Dans le petit studio d’une école de Bienne, une élève lit un bulletin devant un micro de table près d’une fenêtre ouverte sur la rue. |
-| 22. Une écharpe pour la pièce | Dans les coulisses d’un atelier de théâtre de Morges, Emma essaie une écharpe rouge auprès de la costumière. Un panier, un crochet et un fauteuil sont visibles. |
-| 23. La table des objets à partager | Dans la salle de rentrée de Savièse, un enfant compare deux trousses ouvertes sur une table. Une adulte retire les derniers crayons de la sienne. |
-| 24. Le dossier à envoyer | Devant un écran à Berne, une apprenante compare la miniature d’un lac à celle d’un sommet enneigé et prépare un message électronique. |
-| 25. Les bols de l’atelier | Dans un atelier de poterie à Carouge, un élève grave une marque sous un bol en argile près d’une planche et d’une éponge humide. |
 
 ### A1.9 · Les devoirs et les examens
 
