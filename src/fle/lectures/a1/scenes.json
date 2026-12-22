@@ -1298,5 +1298,105 @@
   "La dernière levée": {
     "file": "heureInvitation-25",
     "alt": "Une femme glisse une enveloppe dans une boîte aux lettres."
+  },
+  "Un matin sans maths": {
+    "file": "horaires-01",
+    "alt": "Un frère et sa sœur comparent leurs horaires avec leur père, qui tient les clés de la voiture."
+  },
+  "Le dessin après le repas": {
+    "file": "horaires-02",
+    "alt": "À la cantine, une élève consulte son téléphone près de son plateau et de ses affaires de dessin."
+  },
+  "Deux messages à la gare": {
+    "file": "horaires-03",
+    "alt": "Sur le quai de la gare, un voyageur vérifie son agenda et ses messages."
+  },
+  "La semaine de nuit": {
+    "file": "horaires-04",
+    "alt": "Une femme qui travaille la nuit remplit une fiche près de son réveil."
+  },
+  "Le bassin réservé": {
+    "file": "horaires-05",
+    "alt": "Un nageur salue une enfant et sa grand-mère derrière la vitre de la cafétéria."
+  },
+  "L’atelier du marché": {
+    "file": "horaires-06",
+    "alt": "Des participants à un cours de cuisine choisissent des légumes avec un cuisinier au marché."
+  },
+  "Un vendredi sur deux": {
+    "file": "horaires-07",
+    "alt": "Un lecteur note ses prochains rendez-vous près de son livre ouvert."
+  },
+  "Le rendez-vous de Lise": {
+    "file": "horaires-08",
+    "alt": "Une élève attend près de la voiture de son moniteur de conduite."
+  },
+  "La répétition en deux groupes": {
+    "file": "horaires-09",
+    "alt": "Un choriste ouvre la salle où sont installés les pupitres de musique."
+  },
+  "Le car du village": {
+    "file": "horaires-10",
+    "alt": "Une étudiante sort du cours avec son classeur et rejoint le car du village."
+  },
+  "Les deux réveils": {
+    "file": "horaires-11",
+    "alt": "Deux sœurs discutent par appel vidéo et comparent leurs horaires."
+  },
+  "Un créneau à la crèche": {
+    "file": "horaires-12",
+    "alt": "Une petite fille présente son dessin à sa mère qui revient du cours de couture."
+  },
+  "Le samedi de secours": {
+    "file": "horaires-13",
+    "alt": "Un formateur regarde son téléphone près des vélos et des casques à l’abri de la pluie."
+  },
+  "La coupure de midi": {
+    "file": "horaires-14",
+    "alt": "Des adultes préparent leur CV devant un ordinateur dans une salle de cours."
+  },
+  "Trois dates sur une carte": {
+    "file": "horaires-15",
+    "alt": "Une danseuse et la responsable du studio vérifient la carte des séances."
+  },
+  "Un rendez-vous de dix minutes": {
+    "file": "horaires-16",
+    "alt": "Une enseignante vérifie les rendez-vous des familles qui attendent devant la classe."
+  },
+  "La batterie du téléphone": {
+    "file": "horaires-17",
+    "alt": "Un étudiant branche son téléphone près d’un appareil photo et d’une horloge."
+  },
+  "Les portes ouvertes": {
+    "file": "horaires-18",
+    "alt": "Une visiteuse consulte le programme des ateliers devant le stand de l’école professionnelle."
+  },
+  "Une journée sur les pistes": {
+    "file": "horaires-19",
+    "alt": "Un skieur ferme ses chaussures sur un banc pendant que les moniteurs accueillent les groupes."
+  },
+  "Un cours en deux langues": {
+    "file": "horaires-20",
+    "alt": "Une participante s’exerce sur un mannequin avec son formateur de premiers secours."
+  },
+  "Une invitation à essayer": {
+    "file": "horaires-21",
+    "alt": "Une femme façonne un bol en terre pendant qu’une employée lui présente les cours."
+  },
+  "Le cours dans le parc": {
+    "file": "horaires-22",
+    "alt": "Dans le parc, une formatrice montre des feuilles aux élèves et un participant les rejoint avec son plan."
+  },
+  "Le cours à réécouter": {
+    "file": "horaires-23",
+    "alt": "Deux élèves regardent un cours de calcul sur leur ordinateur."
+  },
+  "Un horaire de fête": {
+    "file": "horaires-24",
+    "alt": "Un élève vérifie son agenda à l’approche de la fête nationale suisse."
+  },
+  "Le dernier passage": {
+    "file": "horaires-25",
+    "alt": "Des duos portant des rubans de couleurs différentes attendent leur tour près de la scène."
   }
 }
