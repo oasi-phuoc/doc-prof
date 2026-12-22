@@ -4,6 +4,7 @@ import { ordered } from '../dossier/worksheet'
 import corrections from '../co/questions.json'
 import { comprehension } from '../vocabulaire/groupe'
 import { supportCO } from '../co/banque'
+import { portraitChoices } from '../co/portrait'
 import { details } from './details'
 import { writing } from '../dossier/ecrits'
 import { drawContent } from '../dossier/draw'
@@ -19,13 +20,17 @@ export function dossierPool(lesson:Course|'B1',face:Face):Pool {
   const {unit,options,part}=face
   if(part==='CO') {
     const audio=supportCO(unit,options.track)
+    const makeQuestion=(row:string[])=>{
+      const q=question(row,audio.transcription ?? '')
+      return unit==='portrait' ? portraitChoices(q) : q
+    }
     if (audio.script) {
-      const questions=audio.script.questions.map(row=>question(row,audio.script.texte))
+      const questions=audio.script.questions.map(makeQuestion)
       return { key:audio.id, questions, defaults:ordered(questions.map((_,i)=>i),options.draw) }
     }
     const edits=adaptations[comprehension(audio.src).code] ?? {}
     const questions=audio.questions.map((q,i)=>{
-      if(edits[q.enonce]) return question(edits[q.enonce],audio.transcription ?? '')
+      if(edits[q.enonce]) return makeQuestion(edits[q.enonce])
       const value=fromTcf({...q,type_reponse:'qcm_texte'})
       if(q.illustrated){
         value.images=q.choix.map(c=>({text:c.texte,image:c.image,correct:!!c.correct}))
@@ -38,7 +43,7 @@ export function dossierPool(lesson:Course|'B1',face:Face):Pool {
       return value
     })
     for(const [key,row] of Object.entries(edits)){
-      if(key.startsWith('+')) questions.push(question(row,audio.transcription ?? ''))
+      if(key.startsWith('+')) questions.push(makeQuestion(row))
     }
     const defaults=ordered(questions.map((_,i)=>i),options.draw)
     return {key:audio.id+'/'+audio.src,questions,defaults}

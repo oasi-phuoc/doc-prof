@@ -96,6 +96,36 @@ test('CO · l’enseignant accède au texte, la fiche élève ne révèle ni le 
   assert.match(render(Dossier,{lesson,face:{...face,unit:'identite'},correction:false}),/audio-fle=co\.001/)
 })
 
+test('CO A1.3 · le portrait se travaille en réponse libre, en QCM et avec les images du parcours',()=>{
+  const unit='portrait'
+  const forms=scripts[unit].map(s=>s.type)
+  assert.equal(forms.filter(form=>form==='Dialogue').length,5)
+  for(const form of ['Annonce','Message','Monologue','Consigne','Publicité']) assert.ok(forms.includes(form),form)
+  const normalize=s=>' '+s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' '
+  const seen=new Set()
+  for(const [track,item] of supports[unit].entries()){
+    const audio=supportCO(unit,track)
+    const text=normalize(audio.transcription)
+    const pool=dossierPool(null,{unit,part:'CO',options:{track}})
+    if(track===0) assert.equal(comprehension(audio.src).code,'co.015')
+    if(item.script && !item.script.src) assert.equal(audio.src,undefined)
+    assert.ok(pool.questions.some(q=>q.images),audio.title)
+    for (const q of pool.questions) {
+      assert.equal(q.choices.length,3,q.prompt)
+      assert.deepEqual(q.choices.filter(c=>c.correct).map(c=>c.text),[q.answer],q.prompt)
+      assert.deepEqual(q.choices.filter(c=>text.includes(normalize(c.text))).map(c=>c.text),[q.answer],audio.title+' · '+q.prompt)
+      if(!q.images)continue
+      assert.equal(new Set(q.images.map(c=>c.image)).size,3,q.prompt)
+      assert.deepEqual(q.images.map(c=>[c.text,c.correct]),q.choices.map(c=>[c.text,c.correct]))
+      for(const choice of q.images) {
+        assert.ok(require('node:fs').existsSync(root+'/public'+choice.image),choice.image)
+        if(choice.image.includes('/coiffure-'))seen.add(choice.image)
+      }
+    }
+  }
+  assert.ok(seen.size>=10,'Comparer des coiffures sur des portraits différents')
+})
+
 test('CO A1.5 · les deux dossiers proposent les six formats et un QCM corrigé pour chaque question',()=>{
   const types=new Set()
   for(const unit of ['a1-l03','buffet']){

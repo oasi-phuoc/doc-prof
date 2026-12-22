@@ -1,14 +1,914 @@
 {
   "portrait": [
-    {"type": "Annonce", "titre": "Un enfant au parc des animaux", "texte": "Votre attention, s’il vous plaît. Au parc des animaux, nous cherchons un garçon de six ans. Il s’appelle Jules. Il est petit, avec des cheveux blonds et bouclés. Il a des lunettes rondes, une veste orange et un pantalon bleu. Sa maman l’a vu près des singes à trois heures. Si vous voyez Jules, appelez un gardien. Sa maman attend à l’entrée du parc.", "questions": [["Qui cherche-t-on ?", "Un garçon"], ["Quel âge a-t-il ?", "Six ans"], ["Quel est son prénom ?", "Jules"], ["De quelle couleur sont ses cheveux ?", "Blonds"], ["Comment sont ses cheveux ?", "Bouclés"], ["Quelle forme ont ses lunettes ?", "Rondes"], ["Quelle est la couleur de sa veste ?", "Orange"], ["Où sa maman l’a-t-elle vu ?", "Près des singes"], ["À quelle heure ?", "À trois heures"], ["Qui faut-il appeler ?", "Un gardien"], ["Où attend sa maman ?", "À l’entrée du parc"]]},
-    {"type": "Dialogue", "titre": "La nouvelle gardienne de but", "texte": "— Tu vois ma sœur sur le terrain ?\n— La grande avec la queue de cheval ?\n— Non, ma sœur est petite. Elle a les cheveux très courts.\n— Elle porte le numéro huit ?\n— Le huit, c’est son amie Emma. Ma sœur a le numéro un.\n— Ah oui, la fille avec les gants verts !\n— C’est ça. Elle est gardienne de but depuis septembre.\n— Elle s’appelle comment ?\n— Sofia. Regarde, elle arrête le ballon !", "questions": [["Qui faut-il trouver sur le terrain ?", "Sœur"], ["Quelle est sa taille ?", "Petite"], ["Comment sont ses cheveux ?", "Très courts"], ["Qui porte le numéro huit ?", "Emma"], ["Quel numéro porte la sœur ?", "Un"], ["De quelle couleur sont ses gants ?", "Verts"], ["Quel est son rôle ?", "Gardienne de but"], ["Depuis quel mois joue-t-elle à ce poste ?", "Septembre"], ["Quel est son prénom ?", "Sofia"]]},
-    {"type": "Message", "titre": "Mon père arrive à la gare", "texte": "Allô Nora, c’est Amir. Merci d’aller chercher mon père à la gare de Bienne. Son train arrive à onze heures, voie quatre. Pour le reconnaître, c’est facile. Il est grand et mince, avec une petite moustache grise. Il porte un chapeau noir et il a une valise rouge. Il s’appelle Farid. Moi, je vous retrouve au café à midi.", "questions": [["Qui appelle ?", "Amir"], ["Qui doit aller à la gare ?", "Nora"], ["Qui arrive en train ?", "Père"], ["Dans quelle ville arrive-t-il ?", "Bienne"], ["À quelle heure arrive le train ?", "Onze heures"], ["Sur quelle voie ?", "Quatre"], ["Comment est le voyageur ?", "Grand et mince"], ["Quelle est la couleur de sa moustache ?", "Grise"], ["Que porte-t-il sur la tête ?", "Un chapeau noir"], ["De quelle couleur est sa valise ?", "Rouge"], ["Comment s’appelle-t-il ?", "Farid"], ["Où Amir retrouve-t-il le groupe ?", "Au café"], ["À quelle heure est le rendez-vous avec Amir ?", "À midi"]]},
-    {"type": "Dialogue", "titre": "Des lunettes pour mon visage", "texte": "— Bonjour, je cherche de nouvelles lunettes.\n— Vous avez un visage fin. Essayez cette monture ronde.\n— Elle est jolie, mais elle cache mes sourcils.\n— Et ces lunettes carrées ? Elles sont plus petites.\n— Je préfère cette forme. Vous avez une autre couleur ?\n— Avec vos yeux verts et vos cheveux roux, essayez le brun.\n— D’accord. Elles coûtent combien ?\n— Quarante francs. Vous pouvez les prendre vendredi.", "questions": [["Que cherche la personne ?", "De nouvelles lunettes"], ["Comment est son visage ?", "Fin"], ["Quelle est la première forme proposée ?", "Ronde"], ["Que cache cette monture ?", "Sourcils"], ["Quelle forme la personne préfère-t-elle ?", "Carrées"], ["De quelle couleur sont ses yeux ?", "Verts"], ["De quelle couleur sont ses cheveux ?", "Roux"], ["Quelle couleur essaie-t-elle à la fin ?", "Le brun"], ["Quel est le prix ?", "Quarante francs"], ["Quel jour peut-elle les prendre ?", "Vendredi"]]},
-    {"type": "Présentation", "titre": "Deux amis sur scène", "texte": "Je vous présente mes deux amis du cours de théâtre. À gauche, c’est Hugo. Il a vingt ans, des cheveux noirs et une barbe courte. Il joue le roi. À droite, c’est Max. Il est chauve et il a de grandes oreilles. Ce soir, il joue un médecin. Il porte une blouse blanche. La pièce commence à huit heures.", "questions": [["De quel cours viennent les amis ?", "Théâtre"], ["Qui est à gauche ?", "Hugo"], ["Quel âge a Hugo ?", "Vingt ans"], ["Comment sont ses cheveux ?", "Noirs"], ["Comment est sa barbe ?", "Courte"], ["Quel rôle joue Hugo ?", "Le roi"], ["Qui est à droite ?", "Max"], ["Quel mot indique que Max n’a pas de cheveux ?", "Chauve"], ["Quel métier joue Max ?", "Médecin"], ["Que porte Max ?", "Une blouse blanche"], ["Quand commence la pièce ?", "À huit heures"]]},
-    {"type": "Dialogue", "titre": "Le portrait pour la police", "texte": "— Vous avez vu la personne qui a pris votre sac ?\n— Oui, un homme jeune, à vélo.\n— Il était grand ?\n— Non, plutôt petit, avec des épaules larges.\n— Vous avez vu ses cheveux ?\n— Non, il avait un casque jaune. Mais il avait une longue barbe noire.\n— Autre chose ?\n— Oui, un tatouage sur le bras droit. Une étoile.\n— Et il est parti dans quelle direction ?\n— Vers le lac, par la rue du Port.", "questions": [["Quel objet a disparu ?", "Sac"], ["Qui a pris le sac ?", "Un homme jeune"], ["Comment se déplaçait-il ?", "À vélo"], ["Quelle est sa taille ?", "Petit"], ["Comment sont ses épaules ?", "Larges"], ["Que portait-il sur la tête ?", "Un casque jaune"], ["Comment est sa barbe ?", "Longue barbe noire"], ["Où est le tatouage ?", "Sur le bras droit"], ["Que représente-t-il ?", "Une étoile"], ["Dans quelle direction est-il parti ?", "Vers le lac"], ["Par quelle rue ?", "La rue du Port"]]},
-    {"type": "Consigne", "titre": "Dessine mon monstre", "texte": "Prenez une feuille et un crayon noir. On va dessiner un monstre. Faites une tête carrée et trois yeux au milieu. Sous les yeux, dessinez un tout petit nez. Le monstre a une grande bouche avec deux dents. Ajoutez quatre oreilles et des cheveux très longs. Maintenant, prenez un crayon vert pour les cheveux. Et pour les yeux, choisissez le violet.", "questions": [["Quelle est la couleur du premier crayon ?", "Noir"], ["Que va-t-on dessiner ?", "Un monstre"], ["Quelle forme a la tête ?", "Carrée"], ["Combien d’yeux faut-il dessiner ?", "Trois"], ["Où se trouve le nez ?", "Sous les yeux"], ["Comment est la bouche ?", "Grande"], ["Combien de dents faut-il ?", "Deux"], ["Combien d’oreilles ?", "Quatre"], ["Comment sont les cheveux ?", "Très longs"], ["Quelle couleur faut-il pour les cheveux ?", "Vert"], ["Et pour les yeux ?", "Le violet"]]},
-    {"type": "Dialogue", "titre": "Avant et après la coupe", "texte": "— C’est toi sur cette photo de classe ?\n— Oui, au fond, avec la frange. J’ai douze ans sur cette photo.\n— Tes cheveux sont vraiment longs !\n— Oui, ils arrivent jusqu’au milieu du dos.\n— Pourquoi tu as les cheveux courts maintenant ?\n— Pour la natation. Je vais à la piscine tous les matins.\n— C’est ta mère qui te coupe les cheveux ?\n— Non, c’est ma tante. Elle est coiffeuse à Sion.", "questions": [["De quelle photo s’agit-il ?", "Photo de classe"], ["Où se trouve la personne sur la photo ?", "Au fond"], ["Que porte-t-elle sur le front ?", "La frange"], ["Quel âge a-t-elle sur la photo ?", "Douze ans"], ["Où arrivent ses cheveux à cette époque ?", "Jusqu’au milieu du dos"], ["Comment sont ses cheveux aujourd’hui ?", "Courts"], ["Pour quel sport a-t-elle changé de coupe ?", "La natation"], ["Quand va-t-elle à la piscine ?", "Tous les matins"], ["Qui lui coupe les cheveux ?", "Tante"], ["Quel métier fait cette personne ?", "Coiffeuse"], ["Dans quelle ville travaille-t-elle ?", "Sion"]]},
-    {"type": "Témoignage", "titre": "La photo du passeport", "texte": "Hier matin, je suis allé chez le photographe avec ma fille Lina. Elle a besoin d’une photo pour son passeport. Sur la première photo, ses cheveux cachent son œil gauche. Lina attache ses cheveux avec une pince. Sur la deuxième photo, elle ferme les yeux ! La troisième photo est parfaite. On repart avec quatre photos dans une enveloppe.", "questions": [["Quand a lieu la visite ?", "Hier matin"], ["Où va la famille ?", "Chez le photographe"], ["Comment s’appelle la fille ?", "Lina"], ["Pour quel document veut-elle une photo ?", "Passeport"], ["Quel œil est caché au début ?", "Gauche"], ["Avec quoi attache-t-elle ses cheveux ?", "Une pince"], ["Que fait-elle sur la deuxième photo ?", "Elle ferme les yeux"], ["Quelle photo est parfaite ?", "La troisième"], ["Combien de photos emportent-ils ?", "Quatre"], ["Où sont les photos à la fin ?", "Dans une enveloppe"]]},
-    {"type": "Dialogue", "titre": "Le sosie de mon frère", "texte": "— Je viens de voir ton frère à la boulangerie !\n— Impossible, il est à Paris cette semaine.\n— Mais j’ai vu un garçon avec les mêmes cheveux bruns et les mêmes yeux bleus !\n— Il avait une petite cicatrice sur le menton ?\n— Oui, et un grand sourire.\n— Alors, c’est mon cousin Adam. Il travaille à la boulangerie le samedi.\n— Vous vous ressemblez tous dans la famille !\n— Un peu, mais moi, j’ai les yeux marron.", "questions": [["Où se passe la rencontre ?", "À la boulangerie"], ["Qui la personne pense-t-elle avoir vu ?", "Frère"], ["Où est le frère cette semaine ?", "À Paris"], ["Quelle est la couleur des cheveux du garçon ?", "Bruns"], ["De quelle couleur sont ses yeux ?", "Bleus"], ["Où se trouve sa cicatrice ?", "Sur le menton"], ["Comment est son sourire ?", "Grand"], ["Qui est le garçon en réalité ?", "Cousin Adam"], ["Quel jour travaille-t-il là ?", "Le samedi"], ["De quelle couleur sont les yeux de la personne qui répond ?", "Marron"]]}
+    {
+      "type": "Annonce",
+      "titre": "Un enfant au parc des animaux",
+      "texte": "Votre attention, s’il vous plaît. Un garçon cherche sa maman au parc des animaux de Servion. Il s’appelle Jules et il a six ans. Il est petit pour son âge. Il a les cheveux courts et blonds et des lunettes rondes. Il porte une veste orange, un pantalon bleu et un sac en forme de lion. Il a vu sa maman pour la dernière fois à trois heures, près des singes. Madame, votre fils vous attend avec un gardien à l’entrée du parc, devant le plan.",
+      "questions": [
+        [
+          "Qui cherche sa maman ?",
+          "Un garçon",
+          "Une fille",
+          "Un bébé"
+        ],
+        [
+          "Dans quelle ville se trouve le parc ?",
+          "Servion",
+          "Montreux",
+          "Vernier"
+        ],
+        [
+          "Comment s’appelle-t-il ?",
+          "Jules",
+          "Hugo",
+          "Jérôme"
+        ],
+        [
+          "Quel âge a l’enfant ?",
+          "Six ans",
+          "Sept ans",
+          "Dix ans"
+        ],
+        [
+          "Comment est-il pour son âge ?",
+          "Petit",
+          "Grand",
+          "De taille moyenne"
+        ],
+        [
+          "Comment sont ses cheveux ?",
+          "Courts et blonds",
+          "Longs et blonds",
+          "Courts et bruns"
+        ],
+        [
+          "Quelle est la forme de ses lunettes ?",
+          "Rondes",
+          "Carrées",
+          "Ovales"
+        ],
+        [
+          "De quelle couleur est sa veste ?",
+          "Orange",
+          "Verte",
+          "Violette"
+        ],
+        [
+          "De quelle couleur est son pantalon ?",
+          "Bleu",
+          "Gris",
+          "Vert"
+        ],
+        [
+          "Son sac a la forme de quel animal ?",
+          "Lion",
+          "Chat",
+          "Lapin"
+        ],
+        [
+          "À quelle heure a-t-il vu sa maman ?",
+          "À trois heures",
+          "À deux heures",
+          "À cinq heures"
+        ],
+        [
+          "Où a-t-il vu sa maman pour la dernière fois ?",
+          "Près des singes",
+          "Près des ours",
+          "Près des éléphants"
+        ],
+        [
+          "Avec qui attend-il ?",
+          "Un gardien",
+          "Un vendeur",
+          "Un jardinier"
+        ],
+        [
+          "À quel endroit du parc attend-il ?",
+          "À l’entrée du parc",
+          "À la sortie du parc",
+          "Au restaurant du parc"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Dans les tribunes avec Léa",
+      "texte": "— Le match commence, Léa ! Ta sœur est déjà sur le terrain ?\n— Oui. Tu vois les filles en jaune, à gauche ?\n— Oui, il y en a une qui fait signe. C’est ta sœur ?\n— Non, c’est son amie Emma, le numéro huit. Ma sœur est plus petite.\n— Elle a les cheveux attachés ?\n— Oui, elle a deux tresses. Regarde près du but !\n— Ah, celle qui porte le numéro un ?\n— Oui ! Elle met ses gants verts. Depuis septembre, elle est gardienne de but.\n— Rappelle-moi son prénom. Je veux l’encourager !\n— Sofia ! Tu peux crier son nom, elle va t’entendre.\n— Allez, Sofia ! Oh, tu as vu ?\n— Oui, elle a arrêté le ballon avec le pied !",
+      "questions": [
+        [
+          "Qui Léa montre-t-elle sur le terrain ?",
+          "Sœur",
+          "Cousine",
+          "Fille"
+        ],
+        [
+          "Quelle couleur porte son équipe ?",
+          "Jaune",
+          "Noir",
+          "Blanc"
+        ],
+        [
+          "De quel côté sont les joueuses au début ?",
+          "À gauche",
+          "À droite",
+          "En face"
+        ],
+        [
+          "Qui porte le numéro huit ?",
+          "Emma",
+          "Elsa",
+          "Nora"
+        ],
+        [
+          "Par rapport à son amie, la joueuse que Léa montre est…",
+          "Plus petite",
+          "Plus grande",
+          "De la même taille"
+        ],
+        [
+          "Quelle est la coiffure de la joueuse que Léa montre ?",
+          "Deux tresses",
+          "Un chignon",
+          "Une queue de cheval"
+        ],
+        [
+          "Où Léa demande-t-elle de regarder sur le terrain ?",
+          "Près du but",
+          "Près du banc",
+          "Près de la ligne"
+        ],
+        [
+          "Quel numéro porte la joueuse que Léa montre ?",
+          "Un",
+          "Trois",
+          "Neuf"
+        ],
+        [
+          "De quelle couleur sont ses gants ?",
+          "Verts",
+          "Rouges",
+          "Bleus"
+        ],
+        [
+          "Depuis quand joue-t-elle à ce poste ?",
+          "Depuis septembre",
+          "Depuis janvier",
+          "Depuis avril"
+        ],
+        [
+          "Quel est son rôle dans l’équipe ?",
+          "Gardienne de but",
+          "Entraîneuse",
+          "Arbitre"
+        ],
+        [
+          "Quel prénom crie-t-on pour encourager la joueuse ?",
+          "Sofia",
+          "Sonia",
+          "Soraya"
+        ],
+        [
+          "Avec quelle partie du corps arrête-t-elle le ballon ?",
+          "Le pied",
+          "Le genou",
+          "La main"
+        ]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Un voyageur à reconnaître",
+      "texte": "Nora, c’est Amir. Merci d’aller chercher mon père à la gare de Bienne. Je suis encore au travail. Son train arrive à onze heures, voie quatre. Papa s’appelle Farid. Il est grand et mince. Sur la photo que je t’ai envoyée, il a une barbe. Maintenant, il a seulement une moustache grise. Il porte un chapeau noir et il tire une valise rouge. Il va t’attendre sous l’horloge. Je vous retrouve au café de la gare à midi. À tout à l’heure !",
+      "questions": [
+        [
+          "À qui s’adresse le message ?",
+          "Nora",
+          "Lara",
+          "Lola"
+        ],
+        [
+          "Qui laisse le message ?",
+          "Amir",
+          "Samir",
+          "Amine"
+        ],
+        [
+          "Quel membre de la famille faut-il accueillir ?",
+          "Père",
+          "Oncle",
+          "Frère"
+        ],
+        [
+          "Dans quelle ville arrive le voyageur ?",
+          "Bienne",
+          "Berne",
+          "Bâle"
+        ],
+        [
+          "Où est la personne qui laisse le message ?",
+          "Au travail",
+          "À la maison",
+          "À l’hôpital"
+        ],
+        [
+          "À quelle heure arrive le train ?",
+          "À onze heures",
+          "À dix heures",
+          "À huit heures"
+        ],
+        [
+          "Sur quelle voie arrive-t-il ?",
+          "Quatre",
+          "Cinq",
+          "Trois"
+        ],
+        [
+          "Comment s’appelle le voyageur ?",
+          "Farid",
+          "Faris",
+          "Fabrice"
+        ],
+        [
+          "Comment est le voyageur ?",
+          "Grand et mince",
+          "Petit et mince",
+          "Grand et fort"
+        ],
+        [
+          "Que porte le voyageur sur le visage maintenant ?",
+          "Une moustache grise",
+          "Une moustache brune",
+          "Une barbe blanche"
+        ],
+        [
+          "Que porte-t-il sur la tête ?",
+          "Un chapeau noir",
+          "Un bonnet gris",
+          "Une casquette verte"
+        ],
+        [
+          "De quelle couleur est sa valise ?",
+          "Rouge",
+          "Bleue",
+          "Jaune"
+        ],
+        [
+          "Où le voyageur va-t-il attendre ?",
+          "Sous l’horloge",
+          "Devant la poste",
+          "Près de la fontaine"
+        ],
+        [
+          "Où les trois personnes vont-elles se retrouver ?",
+          "Au café de la gare",
+          "Au guichet",
+          "À la boulangerie"
+        ],
+        [
+          "À quelle heure les trois personnes se retrouvent-elles ?",
+          "À midi",
+          "À neuf heures",
+          "À treize heures"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Des lunettes pour mon visage",
+      "texte": "— Bonjour, je viens choisir mes premières lunettes.\n— Bonjour ! Pour votre visage fin, je vous propose cette monture ronde.\n— Je peux me regarder dans un miroir ?\n— Bien sûr. Tournez un peu la tête vers la fenêtre.\n— Oh, on ne voit plus mes sourcils !\n— Alors essayez ces lunettes carrées. Elles sont plus petites.\n— Celles-ci me plaisent. Vous les avez dans une autre couleur ?\n— Avec vos yeux verts et vos cheveux roux, je vous conseille le brun.\n— Je prends les lunettes carrées en brun. Quel est le prix de la monture ?\n— Quarante francs. Vous pouvez passer vendredi pour les chercher.",
+      "questions": [
+        [
+          "Que dit la personne en entrant dans le magasin ?",
+          "Je viens choisir mes premières lunettes",
+          "Je viens réparer mes lunettes",
+          "Je viens chercher mes lunettes"
+        ],
+        [
+          "Comment est son visage ?",
+          "Fin",
+          "Large",
+          "Carré"
+        ],
+        [
+          "Quelle est la première forme proposée ?",
+          "Ronde",
+          "Ovale",
+          "Rectangulaire"
+        ],
+        [
+          "Dans quoi la personne veut-elle se regarder ?",
+          "Un miroir",
+          "Une vitre",
+          "Un écran"
+        ],
+        [
+          "Vers quoi doit-elle tourner la tête ?",
+          "La fenêtre",
+          "La porte",
+          "La caisse"
+        ],
+        [
+          "Que cachent les premières lunettes ?",
+          "Sourcils",
+          "Joues",
+          "Oreilles"
+        ],
+        [
+          "Comment sont les lunettes choisies ?",
+          "Carrées",
+          "Ovales",
+          "En forme de cœur"
+        ],
+        [
+          "Comment sont les deuxièmes lunettes par rapport aux premières ?",
+          "Plus petites",
+          "Plus grandes",
+          "Plus larges"
+        ],
+        [
+          "De quelle couleur sont ses yeux ?",
+          "Verts",
+          "Bleus",
+          "Noirs"
+        ],
+        [
+          "De quelle couleur sont ses cheveux ?",
+          "Roux",
+          "Blonds",
+          "Noirs"
+        ],
+        [
+          "Quelle couleur conseille-t-on pour la monture ?",
+          "Le brun",
+          "Le violet",
+          "Le bleu"
+        ],
+        [
+          "Combien coûte la monture choisie ?",
+          "Quarante francs",
+          "Quatorze francs",
+          "Cinquante francs"
+        ],
+        [
+          "Quel jour peut-on venir chercher les lunettes ?",
+          "Vendredi",
+          "Mercredi",
+          "Jeudi"
+        ]
+      ]
+    },
+    {
+      "type": "Monologue",
+      "titre": "Deux amis sur scène",
+      "texte": "Je m’appelle Yasmine. Ce soir, je vous présente deux amis de mon cours de théâtre à Vevey. À gauche sur la scène, c’est Hugo. Il a vingt ans. D’habitude, il a les cheveux courts et bruns. Pour son rôle de roi, il porte une perruque blanche et une barbe courte. À droite, c’est Max. Il est chauve. Dans la pièce, c’est lui le géant ! Ce sont ses chaussures qui le rendent si grand ! Quand il marche, les enfants rient. Le spectacle commence à huit heures.",
+      "questions": [
+        [
+          "Qui présente les deux amis ?",
+          "Yasmine",
+          "Justine",
+          "Océane"
+        ],
+        [
+          "De quel cours viennent les deux amis ?",
+          "Théâtre",
+          "Danse",
+          "Musique"
+        ],
+        [
+          "Dans quelle ville a lieu le cours ?",
+          "Vevey",
+          "Sion",
+          "Lausanne"
+        ],
+        [
+          "Qui est à gauche sur la scène ?",
+          "Hugo",
+          "Bruno",
+          "Léo"
+        ],
+        [
+          "Quel âge a le premier ami ?",
+          "Vingt ans",
+          "Seize ans",
+          "Trente ans"
+        ],
+        [
+          "Comment sont ses cheveux d’habitude ?",
+          "Courts et bruns",
+          "Longs et bruns",
+          "Longs et blonds"
+        ],
+        [
+          "Quel rôle joue-t-il ?",
+          "Roi",
+          "Prince",
+          "Chevalier"
+        ],
+        [
+          "Que porte le premier ami sur la tête pour le spectacle ?",
+          "Une perruque blanche",
+          "Une couronne dorée",
+          "Un bonnet rouge"
+        ],
+        [
+          "Comment est sa barbe sur scène ?",
+          "Courte",
+          "Longue",
+          "Pointue"
+        ],
+        [
+          "Qui est à droite sur la scène ?",
+          "Max",
+          "Marc",
+          "Luc"
+        ],
+        [
+          "Quel mot décrit la tête du deuxième ami ?",
+          "Chauve",
+          "Coiffé",
+          "Frisé"
+        ],
+        [
+          "Quel personnage joue le deuxième ami ?",
+          "Le géant",
+          "Le magicien",
+          "Le pirate"
+        ],
+        [
+          "Qu’est-ce qui le rend si grand ?",
+          "Ses chaussures",
+          "Son chapeau",
+          "Son pantalon"
+        ],
+        [
+          "Qui rit quand le deuxième ami marche ?",
+          "Les enfants",
+          "Les parents",
+          "Les acteurs"
+        ],
+        [
+          "À quelle heure commence le spectacle ?",
+          "À huit heures",
+          "À six heures",
+          "À neuf heures"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Le portrait pour la police",
+      "texte": "— Police de la ville, bonjour. Que se passe-t-il ?\n— On vient de me prendre mon sac à dos, devant la piscine !\n— Vous avez vu la personne ?\n— Oui, un jeune homme à vélo. Il est plutôt petit, avec des épaules larges.\n— Vous pouvez me décrire son visage ?\n— Il a une longue barbe noire. Pour les cheveux, je ne sais pas. Il porte un casque jaune.\n— Vous avez remarqué autre chose ?\n— Oui, il a un tatouage sur le bras droit. C’est une étoile.\n— Il est parti de quel côté ?\n— Vers le lac. Il a pris la rue du Port.\n— D’accord. Où peut-on vous retrouver ?\n— Je vous attends sur le banc, juste à côté de la caisse.",
+      "questions": [
+        [
+          "Quel objet a disparu ?",
+          "Sac à dos",
+          "Téléphone",
+          "Portefeuille"
+        ],
+        [
+          "Où a eu lieu le vol ?",
+          "Devant la piscine",
+          "Devant la banque",
+          "Devant la gare"
+        ],
+        [
+          "Qui a pris cet objet ?",
+          "Un jeune homme",
+          "Une jeune femme",
+          "Un homme âgé"
+        ],
+        [
+          "Comment se déplace cette personne ?",
+          "À vélo",
+          "À pied",
+          "En voiture"
+        ],
+        [
+          "Quelle est sa taille ?",
+          "Plutôt petit",
+          "Très grand",
+          "De taille moyenne"
+        ],
+        [
+          "Comment sont ses épaules ?",
+          "Larges",
+          "Étroites",
+          "Tombantes"
+        ],
+        [
+          "Comment est sa barbe ?",
+          "Une longue barbe noire",
+          "Une courte barbe grise",
+          "Une longue barbe rousse"
+        ],
+        [
+          "Que porte-t-il sur la tête ?",
+          "Un casque jaune",
+          "Un chapeau brun",
+          "Un bonnet bleu"
+        ],
+        [
+          "Où a-t-il un tatouage ?",
+          "Sur le bras droit",
+          "Sur la jambe droite",
+          "Sur le bras gauche"
+        ],
+        [
+          "Que représente son tatouage ?",
+          "Une étoile",
+          "Une fleur",
+          "Un cœur"
+        ],
+        [
+          "Dans quelle direction est-il parti ?",
+          "Vers le lac",
+          "Vers le parc",
+          "Vers le stade"
+        ],
+        [
+          "Quelle rue a-t-il prise ?",
+          "La rue du Port",
+          "La rue du Pont",
+          "La rue de la Gare"
+        ],
+        [
+          "Sur quoi attend la personne qui téléphone ?",
+          "Sur le banc",
+          "Sur un mur",
+          "Sur une chaise"
+        ],
+        [
+          "À côté de quoi se trouve le banc ?",
+          "La caisse",
+          "La porte",
+          "La douche"
+        ]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le dessin mystère",
+      "texte": "On va dessiner un monstre. Prenez une feuille et un crayon noir. Au milieu de la feuille, dessinez une tête carrée. Tout en haut, faites trois yeux violets. Sous les yeux, ajoutez un petit nez rond. Maintenant, dessinez une grande bouche avec deux dents. Pour les oreilles, attention, il en faut quatre ! Notre monstre a les cheveux très longs. Coloriez-les en vert. Et pour finir, donnez-lui un nom. Écrivez ce nom sous le dessin.",
+      "questions": [
+        [
+          "Que va-t-on dessiner ?",
+          "Un monstre",
+          "Un robot",
+          "Un clown"
+        ],
+        [
+          "Quelle est la couleur du crayon à prendre au début ?",
+          "Noir",
+          "Bleu",
+          "Rouge"
+        ],
+        [
+          "Où faut-il dessiner la tête ?",
+          "Au milieu de la feuille",
+          "En bas de la feuille",
+          "À gauche de la feuille"
+        ],
+        [
+          "Quelle forme a la tête ?",
+          "Carrée",
+          "Ovale",
+          "Pointue"
+        ],
+        [
+          "Combien d’yeux faut-il dessiner ?",
+          "Trois",
+          "Cinq",
+          "Six"
+        ],
+        [
+          "De quelle couleur sont les yeux ?",
+          "Violets",
+          "Bleus",
+          "Marron"
+        ],
+        [
+          "Où faut-il placer le nez ?",
+          "Sous les yeux",
+          "Au-dessus des yeux",
+          "Entre les yeux"
+        ],
+        [
+          "Quelle forme a le nez ?",
+          "Rond",
+          "Plat",
+          "Pointu"
+        ],
+        [
+          "Comment est la bouche ?",
+          "Grande",
+          "Minuscule",
+          "Fine"
+        ],
+        [
+          "Combien de dents a le personnage ?",
+          "Deux",
+          "Huit",
+          "Dix"
+        ],
+        [
+          "Combien d’oreilles faut-il dessiner ?",
+          "Quatre",
+          "Sept",
+          "Neuf"
+        ],
+        [
+          "Comment sont ses cheveux ?",
+          "Très longs",
+          "Très courts",
+          "Mi-longs"
+        ],
+        [
+          "Quelle couleur faut-il pour les cheveux ?",
+          "Vert",
+          "Jaune",
+          "Bleu"
+        ],
+        [
+          "Où faut-il écrire le nom du personnage ?",
+          "Sous le dessin",
+          "Dans la bouche",
+          "Sur le front"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Avant et après la coupe",
+      "texte": "— Tu as retrouvé ta photo de classe ?\n— Oui, regarde, je suis au fond, juste derrière le maître.\n— Avec la frange ?\n— Oui, c’est moi. Sur cette photo, j’ai douze ans.\n— Tes cheveux arrivent jusqu’au milieu du dos ! Tu les attachais pour le sport ?\n— Oui, je faisais une tresse. Aujourd’hui, j’ai les cheveux courts.\n— Pourquoi tu les as coupés ?\n— Pour la natation. Je vais à la piscine tous les matins. C’est plus facile comme ça.\n— Tu vas souvent chez le coiffeur ?\n— Ma tante est coiffeuse à Sion. C’est elle qui me coupe les cheveux.\n— Et elle te fait toujours la même coupe ?\n— Non, la prochaine fois, je veux les garder mi-longs, juste au-dessus des épaules.",
+      "questions": [
+        [
+          "Quelle photo regardent les deux personnes ?",
+          "Photo de classe",
+          "Photo de mariage",
+          "Photo de vacances"
+        ],
+        [
+          "Où se trouve la personne sur la photo ?",
+          "Au fond",
+          "Au premier rang",
+          "Au centre"
+        ],
+        [
+          "Derrière qui se trouve la personne sur la photo ?",
+          "Le maître",
+          "La directrice",
+          "Un élève"
+        ],
+        [
+          "Quel détail voit-on sur son front ?",
+          "La frange",
+          "Une cicatrice",
+          "Un bandeau"
+        ],
+        [
+          "Quel âge a-t-elle sur la photo ?",
+          "Douze ans",
+          "Onze ans",
+          "Quatorze ans"
+        ],
+        [
+          "Jusqu’où descendent ses cheveux sur la photo ?",
+          "Jusqu’au milieu du dos",
+          "Jusqu’au menton",
+          "Jusqu’à la taille"
+        ],
+        [
+          "Quelle coiffure faisait-elle pour le sport ?",
+          "Une tresse",
+          "Un chignon",
+          "Deux couettes"
+        ],
+        [
+          "Quelle est la longueur de ses cheveux aujourd’hui ?",
+          "Cheveux courts",
+          "Cheveux longs",
+          "Cheveux rasés"
+        ],
+        [
+          "Pour quel sport les a-t-elle coupés ?",
+          "La natation",
+          "La danse",
+          "Le tennis"
+        ],
+        [
+          "Quand va-t-elle à la piscine ?",
+          "Tous les matins",
+          "Tous les soirs",
+          "Le dimanche"
+        ],
+        [
+          "Qui lui coupe les cheveux ?",
+          "Tante",
+          "Mère",
+          "Sœur"
+        ],
+        [
+          "Quel est le métier de la personne qui lui coupe les cheveux ?",
+          "Coiffeuse",
+          "Fleuriste",
+          "Couturière"
+        ],
+        [
+          "Dans quelle ville travaille-t-elle ?",
+          "Sion",
+          "Bienne",
+          "Genève"
+        ],
+        [
+          "Quelle longueur veut-elle la prochaine fois ?",
+          "Mi-longs",
+          "Très courts",
+          "Très longs"
+        ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une photo officielle",
+      "texte": "Besoin d’une photo pour votre passeport ? À Nyon, le studio Déclic vous accueille même le samedi, sans rendez-vous. Notre photographe Lina vous aide à vous préparer. Regardez l’objectif. Gardez les yeux ouverts et le visage neutre. Une mèche cache votre œil gauche ? Lina vous prête une pince. Les cheveux longs ? Vous pouvez faire une queue de cheval. En dix minutes, vous repartez avec quatre photos dans une enveloppe. Le prix ? Douze francs. Retrouvez-nous en face de la poste !",
+      "questions": [
+        [
+          "Pour quel document propose-t-on une photo ?",
+          "Passeport",
+          "Carte d’identité",
+          "Carte d’étudiant"
+        ],
+        [
+          "Dans quelle ville se trouve le studio ?",
+          "Nyon",
+          "Lausanne",
+          "Morges"
+        ],
+        [
+          "Quel est le nom du studio ?",
+          "Déclic",
+          "Flash",
+          "Sourire"
+        ],
+        [
+          "Quel jour le studio ouvre-t-il aussi ?",
+          "Le samedi",
+          "Le dimanche",
+          "Le lundi"
+        ],
+        [
+          "Comment peut-on venir au studio ?",
+          "Sans rendez-vous",
+          "Sur invitation",
+          "Sur réservation"
+        ],
+        [
+          "Comment s’appelle la photographe ?",
+          "Lina",
+          "Lise",
+          "Lisa"
+        ],
+        [
+          "Comment faut-il garder les yeux ?",
+          "Ouverts",
+          "Fermés",
+          "À moitié fermés"
+        ],
+        [
+          "Quelle expression doit avoir le visage ?",
+          "Neutre",
+          "Souriante",
+          "Triste"
+        ],
+        [
+          "Que cache la mèche dans l’exemple ?",
+          "Œil gauche",
+          "Œil droit",
+          "Les deux yeux"
+        ],
+        [
+          "Que prête la photographe ?",
+          "Une pince",
+          "Une brosse",
+          "Un élastique"
+        ],
+        [
+          "Quelle coiffure propose-t-on pour les cheveux longs ?",
+          "Une queue de cheval",
+          "Un chignon",
+          "Deux tresses"
+        ],
+        [
+          "Combien de temps faut-il attendre ?",
+          "Dix minutes",
+          "Cinq minutes",
+          "Vingt minutes"
+        ],
+        [
+          "Combien de photos reçoit-on ?",
+          "Quatre",
+          "Deux",
+          "Six"
+        ],
+        [
+          "Dans quoi sont les photos ?",
+          "Une enveloppe",
+          "Une pochette",
+          "Une boîte"
+        ],
+        [
+          "Quel est le prix ?",
+          "Douze francs",
+          "Dix francs",
+          "Vingt francs"
+        ],
+        [
+          "Où se trouve le studio ?",
+          "En face de la poste",
+          "À côté du musée",
+          "Près de la mairie"
+        ]
+      ]
+    },
+    {
+      "type": "Dialogue",
+      "titre": "Un air de famille au comptoir",
+      "texte": "— J’ai vu ton frère ce matin à la boulangerie !\n— Mon frère ? Il est à Paris cette semaine.\n— Pourtant, c’était bien lui. Les cheveux bruns, les yeux bleus, le même sourire !\n— Tu as vu une petite cicatrice sur son menton ?\n— Oui. Et quand je lui ai dit bonjour, il m’a fait un grand sourire.\n— Alors je sais qui tu as vu ! C’est mon cousin Adam. Il travaille là le samedi.\n— Ah, c’est lui qui m’a servi le pain ! Vous êtes tous pareils dans ta famille ?\n— Regarde mes yeux. Ils sont de quelle couleur ?\n— Marron. Et tes cheveux sont bouclés.\n— Voilà ! Moi, on me reconnaît tout de suite.",
+      "questions": [
+        [
+          "Qui la personne pense-t-elle avoir vu le matin ?",
+          "Frère",
+          "Père",
+          "Oncle"
+        ],
+        [
+          "Où a lieu la rencontre du matin ?",
+          "À la boulangerie",
+          "À la pharmacie",
+          "À la librairie"
+        ],
+        [
+          "Quelle ville entend-on au début du dialogue ?",
+          "À Paris",
+          "À Lyon",
+          "À Nice"
+        ],
+        [
+          "De quelle couleur sont les cheveux du garçon rencontré ?",
+          "Bruns",
+          "Blonds",
+          "Roux"
+        ],
+        [
+          "De quelle couleur sont ses yeux ?",
+          "Bleus",
+          "Verts",
+          "Noirs"
+        ],
+        [
+          "Où a-t-il une cicatrice ?",
+          "Sur son menton",
+          "Sur son front",
+          "Sur sa joue"
+        ],
+        [
+          "Comment est son sourire quand on lui dit bonjour ?",
+          "Grand",
+          "Timide",
+          "Discret"
+        ],
+        [
+          "Comment la personne présente-t-elle le garçon à la fin ?",
+          "Mon cousin Adam",
+          "Mon voisin Alain",
+          "Mon ami Adrien"
+        ],
+        [
+          "Quel jour travaille-t-il là ?",
+          "Le samedi",
+          "Le mardi",
+          "Le vendredi"
+        ],
+        [
+          "Qu’est-ce que le garçon a servi ?",
+          "Le pain",
+          "Le café",
+          "Le gâteau"
+        ],
+        [
+          "De quelle couleur sont les yeux de la personne qui parle de sa famille ?",
+          "Marron",
+          "Noirs",
+          "Gris-vert"
+        ],
+        [
+          "Comment sont les cheveux de la personne qui parle de sa famille ?",
+          "Bouclés",
+          "Raides",
+          "Rasés"
+        ]
+      ]
+    }
   ]
 }

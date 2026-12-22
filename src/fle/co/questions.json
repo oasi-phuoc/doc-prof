@@ -89,6 +89,50 @@
       "Mère"
     ]
   },
+  "co.015": {
+    "De qui parlent-ils ?": [
+      "De qui parlent les deux personnes ?",
+      "La copine de Nathan",
+      "La cousine de Noah",
+      "La voisine de Nicolas"
+    ],
+    "Comment sont ses cheveux ?": [
+      "Quelle est la longueur de ses cheveux ?",
+      "Longs",
+      "Courts",
+      "Mi-longs"
+    ],
+    "Quel âge a-t-elle ?": [
+      "Quel âge lui donne la personne qui répond ?",
+      "17 ou 18 ans",
+      "15 ou 16 ans",
+      "19 ou 20 ans"
+    ],
+    "Avec qui est-elle au lycée ?": [
+      "Avec qui étudie la jeune fille ?",
+      "Avec ma sœur",
+      "Avec ma cousine",
+      "Avec mon frère"
+    ],
+    "Comment son apparence générale est-elle jugée ?": [
+      "Comment la personne trouve-t-elle la jeune fille ?",
+      "Très jolie",
+      "Très sportive",
+      "Très grande"
+    ],
+    "+5": [
+      "Quel mot décrit la couleur de ses cheveux après le « non » ?",
+      "Brune",
+      "Rousse",
+      "Châtain"
+    ],
+    "+6": [
+      "Où étudie la jeune fille ?",
+      "Au lycée",
+      "Au collège",
+      "À l’université"
+    ]
+  },
   "co.017": {
     "Combien coûte l’entrée ?": [
       "Quel mot indique le prix de l’entrée ?",
