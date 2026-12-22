@@ -2,5 +2,63 @@
   "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
   "voiceName": "Caroline",
   "modelId": "eleven_v4",
-  "clips": {}
+  "clips": {
+    "Compréhension orale": {
+      "text": "Compréhension orale",
+      "src": "/lib/audio/vocabulaire/fle/7cecfe595742a81d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MzkKVaTSyAv5Ti6bKycD",
+      "sha256": "7cecfe595742a81d18817a2c45f35d57472495bc7c248ec250f4596e8b47dfec",
+      "credits": 118,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "Lisez les questions. Écoutez le document, puis répondez.": {
+      "text": "Lisez les questions. Écoutez le document, puis répondez.",
+      "src": "/lib/audio/vocabulaire/fle/ca7c8a7f82cf07b6-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MzkKVaTSyAv5Ti6bKycD",
+      "sha256": "ca7c8a7f82cf07b687a2c84054d205c4314a9b9921d16d7ad68ae382ac0cdbc9",
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "Écoute numéro un": {
+      "text": "Écoute numéro un",
+      "src": "/lib/audio/vocabulaire/fle/3bc21757dbcc993d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MzkKVaTSyAv5Ti6bKycD",
+      "sha256": "3bc21757dbcc993d57a8c29d53769a97201f92c480da4807279f4dd4b5c42e2c",
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "Écoute numéro deux": {
+      "text": "Écoute numéro deux",
+      "src": "/lib/audio/vocabulaire/fle/d4fe9882b5d62165-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MzkKVaTSyAv5Ti6bKycD",
+      "sha256": "d4fe9882b5d621650b769fbf53177268415a1db9d978a623151c5b4ccc1c228e",
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    }
+  }
 }

@@ -10,10 +10,11 @@ const { libelleMot } = load(root + '/src/fle/vocabulaire/articles')
 const { audioSelection, groupUrl, audioGroup, comprehension } = load(root + '/src/fle/vocabulaire/groupe')
 const { consignesCO, annonce } = load(root + '/src/fle/vocabulaire/annonces')
 const voices = require('../src/fle/vocabulaire/voix.json')
+const announcements = require('../src/fle/vocabulaire/annonces.json')
 const temporary = require('../src/fle/vocabulaire/provisoires.json')
 const titles = require('../src/fle/dossier/titres-ecoutes.json')
 const catalog = new Map(require('../src/audio-catalog/catalog.generated.json').entries.map(e => [e.src,e]))
-const current = new Set([...Object.values(voices.clips),...Object.values(require('../src/fle/vocabulaire/annonces.json').clips)].map(clip => clip.src))
+const current = new Set([...Object.values(voices.clips),...Object.values(announcements.clips)].map(clip => clip.src))
 const publicFile = src => root + '/public' + src
 
 for (const level of ['A1','A2']) test(level+' · unicité des mots, des pistes et lecture du QR dans l’ordre de la sélection', () => {
@@ -65,6 +66,23 @@ test('Les prises Jessica restent identifiées et seules les prises actives sont 
   }
 })
 
+test('CO · les quatre consignes communes utilisent Caroline V4 à 70 % en A1 et A2', () => {
+  assert.equal(announcements.voiceId,'kwhMCf63M8O3rCfnQ3oQ')
+  const sources = new Set()
+  for (const text of Object.values(consignesCO)) {
+    const src = annonce(text)
+    assert.ok(src,text)
+    const hash = createHash('sha256').update(readFileSync(publicFile(src))).digest('hex')
+    assert.equal(hash,announcements.clips[text].sha256,text)
+    const entry = catalog.get(src)
+    assert.equal(entry.label,text)
+    assert.ok(entry.types.includes('Annonce') && entry.types.includes('v4 Caroline lent'),text)
+    assert.ok(entry.levels.includes('A1') && entry.levels.includes('A2'),text)
+    sources.add(src)
+  }
+  assert.equal(sources.size,4)
+})
+
 test('CO · titres et deux écoutes du support exact avec la sonnerie TCF', () => {
   const codes = new Set()
   for (const [unit,items] of Object.entries(tracks)) {
@@ -77,9 +95,9 @@ test('CO · titres et deux écoutes du support exact avec la sonnerie TCF', () =
       const bell = '/lib/audio/tcf/consignes/bip-d-annonce.mp3'
       assert.deepEqual(group.tracks,[
         annonce(consignesCO.intro),annonce(title),
-        annonce(consignesCO.instruction,'/lib/audio/tcf/consignes/ex3-lisez.mp3'),
-        annonce(consignesCO.first,'/lib/audio/tcm-csc/denise/ecoute-1.mp3'),bell,src,
-        annonce(consignesCO.second,'/lib/audio/tcm-csc/denise/ecoute-2.mp3'),bell,src,
+        annonce(consignesCO.instruction),
+        annonce(consignesCO.first),bell,src,
+        annonce(consignesCO.second),bell,src,
       ].filter(Boolean))
       assert.ok(group.tracks.every(s => existsSync(publicFile(s))))
       codes.add(code)
