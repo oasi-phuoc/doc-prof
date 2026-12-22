@@ -26,10 +26,10 @@ export function dossierPool(lesson:Course|'B1',face:Face):Pool {
       const q=question(row,audio.transcription ?? '')
       if (unit==='portrait') return portraitChoices(q)
       if (unit==='dateInvitation' || unit==='saisons' || unit==='heureInvitation') return timeChoices(q)
-      return q
+      return householdChoices(unit,q)
     }
     if (audio.script) {
-      const questions=audio.script.questions.map(row=>householdChoices(unit,makeQuestion(row)))
+      const questions=audio.script.questions.map(makeQuestion)
       return { key:audio.id, questions, defaults:ordered(questions.map((_,i)=>i),options.draw) }
     }
     const edits=adaptations[comprehension(audio.src).code] ?? {}

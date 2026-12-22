@@ -528,27 +528,271 @@
     ]
   },
   "co.032": {
+    "Comment est-ce que la société de dépannage s’appelle ?": [
+      "Comment s’appelle la société ?",
+      "Allô Paul",
+      "Allô Pierre",
+      "Allô Jean"
+    ],
+    "Quel service est-ce que cette société propose ?": [
+      "Que répare cette société ?",
+      "Les appareils électriques",
+      "Les meubles",
+      "Les vélos"
+    ],
+    "Dans quel délai est-ce qu’elle annonce les réparations ?": [
+      "Quel délai annonce-t-elle ?",
+      "48 heures",
+      "24 heures",
+      "72 heures"
+    ],
     "Quel appareil est-ce qu’elle peut notamment réparer ?": [
-      "Quel appareil est cité en dernier ?",
-      "Radiateurs"
+      "Quels appareils entend-on en premier dans la liste ?",
+      "Les télévisions",
+      "Les ordinateurs",
+      "Les téléphones"
+    ],
+    "Quel mot vient après « appareils électriques : les télévisions, les » ?": [
+      "Quels appareils entend-on en deuxième ?",
+      "Les frigos",
+      "Les lave-linge",
+      "Les aspirateurs"
+    ],
+    "+5": [
+      "Quels appareils sont à la fin de la liste ?",
+      "Les radiateurs",
+      "Les ventilateurs",
+      "Les chauffe-eau"
+    ],
+    "+6": [
+      "Quand a-t-on besoin de cette société ?",
+      "Quand vous avez une panne",
+      "Quand vous déménagez",
+      "Quand vous partez en vacances"
+    ]
+  },
+  "co.033": {
+    "Quel appareil est-ce que l’homme vient réparer ?": [
+      "Quel appareil faut-il réparer ?",
+      "Machine à café",
+      "Machine à laver",
+      "Lave-vaisselle"
+    ],
+    "Dans quel espace se trouve cet appareil ?": [
+      "Dans quel espace se trouve l’appareil ?",
+      "Dans le couloir",
+      "Dans la cuisine",
+      "Dans le bureau"
+    ],
+    "Après quelle salle passer pour le trouver ?": [
+      "Après quelle salle passe-t-on pour le trouver ?",
+      "La grande salle de réunion",
+      "La petite salle de sport",
+      "La salle de pause"
+    ],
+    "À quel étage se trouve la machine à café ?": [
+      "À quel étage est l’appareil ?",
+      "Au premier étage",
+      "Au deuxième étage",
+      "Au troisième étage"
+    ],
+    "À quel étage se trouve l’accueil ?": [
+      "À quel niveau est l’accueil ?",
+      "Au rez-de-chaussée",
+      "Au sous-sol",
+      "Au quatrième étage"
+    ]
+  },
+  "co.034": {
+    "Quel problème est-ce que le client signale ?": [
+      "Quel objet ne marche plus ?",
+      "La serrure",
+      "Le robinet",
+      "La prise"
+    ],
+    "À quelle heure est-ce que le serrurier peut venir ?": [
+      "À quelle heure le professionnel peut-il venir ?",
+      "À 14 heures",
+      "À 13 heures",
+      "À 15 heures"
+    ],
+    "Comment est-ce que le serrurier contactera le client avant de venir ?": [
+      "Que va faire le professionnel avant de venir ?",
+      "Vous appeler",
+      "Vous écrire",
+      "Vous envoyer le devis"
+    ],
+    "Qu’est-ce que le client ne peut plus faire ?": [
+      "Qu’est-ce que le client ne peut plus faire ?",
+      "Ouvrir ma porte",
+      "Fermer ma fenêtre",
+      "Ouvrir mon garage"
+    ],
+    "Dans quelle ville est-ce que le client se trouve ?": [
+      "Dans quelle ville est le client ?",
+      "Marseille",
+      "Paris",
+      "Lyon"
+    ],
+    "Quel est son numéro dans l’avenue des Chartreux ?": [
+      "Quel est le numéro de son immeuble ?",
+      "20",
+      "12",
+      "30"
+    ],
+    "Quelle heure est-ce qu’il est pendant l’appel ?": [
+      "Quelle heure est-il pendant l’appel ?",
+      "9 heures",
+      "8 heures",
+      "10 heures"
+    ],
+    "Combien coûte le dépannage ?": [
+      "Combien coûte le dépannage ?",
+      "150 €",
+      "100 €",
+      "180 €"
+    ],
+    "+8": [
+      "Quel est le nom de l’avenue ?",
+      "Avenue des Chartreux",
+      "Avenue des Alpes",
+      "Avenue du Port"
+    ],
+    "+9": [
+      "Quel professionnel va venir ?",
+      "Un serrurier",
+      "Un menuisier",
+      "Un plombier"
+    ],
+    "+10": [
+      "Quel numéro de téléphone donne le client ?",
+      "07 03 04 05 06",
+      "07 03 04 06 05",
+      "07 04 03 05 06"
+    ]
+  },
+  "co.036": {
+    "Quel équipement est en panne ?": [
+      "Qu’est-ce qui est en panne ?",
+      "Chauffage",
+      "Téléphone",
+      "Réfrigérateur"
+    ],
+    "Quel problème touche les toilettes ?": [
+      "Comment sont les toilettes ?",
+      "Bouchées",
+      "Cassées",
+      "Fermées"
+    ],
+    "Dans quelle pièce est-ce qu’il y a une fuite d’eau ?": [
+      "Dans quelle pièce y a-t-il un autre problème ?",
+      "La cuisine",
+      "La chambre",
+      "Le salon"
+    ],
+    "Qui laisse le message ?": [
+      "Quel est le nom de la personne qui appelle ?",
+      "Dupré",
+      "Dupont",
+      "Dubois"
+    ],
+    "Qui doit recevoir le message ?": [
+      "À qui s’adresse le message ?",
+      "Duchaud",
+      "Dumont",
+      "Dumas"
+    ],
+    "Que demande l’auteur du message ?": [
+      "Que demande la personne à la fin ?",
+      "Venir vite",
+      "Rappeler demain",
+      "Envoyer un devis"
+    ],
+    "+6": [
+      "Quel autre problème signale-t-elle ?",
+      "Une fuite d’eau",
+      "Une vitre cassée",
+      "Une serrure bloquée"
     ]
   },
   "co.037": {
     "Pourquoi est-ce que la cliente appelle ?": [
-      "Qu’est-ce qui manque dans le logement au début de l’appel ?",
-      "Lumière"
+      "Qu’est-ce que la cliente n’a plus chez elle ?",
+      "Électricité",
+      "Eau chaude",
+      "Téléphone"
+    ],
+    "À quelle heure est-ce que le dépanneur peut venir aujourd'hui ?": [
+      "À quelle heure le professionnel peut-il venir ?",
+      "À 16 heures",
+      "À 15 heures",
+      "À 17 heures"
+    ],
+    "À quelle adresse est-ce que la cliente habite ?": [
+      "Quelle adresse donne la cliente ?",
+      "8, rue du Jura",
+      "18, rue du Jura",
+      "8, rue du Lac"
     ],
     "Quel appareil ne fonctionne plus ?": [
-      "Quel appareil est nommé juste après l’ordinateur ?",
-      "Frigo"
+      "Quel appareil est cité juste après les lampes ?",
+      "La télé",
+      "La radio",
+      "La cafetière"
+    ],
+    "Comment fonctionne le chauffage ?": [
+      "Comment fonctionne le chauffage ?",
+      "Au gaz",
+      "Au bois",
+      "Au mazout"
+    ],
+    "Comment sont les radiateurs ?": [
+      "Comment sont les radiateurs ?",
+      "Chauds",
+      "Froids",
+      "Tièdes"
+    ],
+    "Quand est-ce que le dépanneur propose d'abord de venir ?": [
+      "Quel jour le professionnel propose-t-il au début ?",
+      "Demain",
+      "Samedi",
+      "Lundi"
     ],
     "Pourquoi est-ce que la cliente refuse d'attendre ?": [
-      "Quel service répond au téléphone ?",
-      "SOS Dépannage"
+      "Quel mot utilise la cliente pour dire qu’elle ne peut pas attendre ?",
+      "Urgent",
+      "Dangereux",
+      "Difficile"
     ],
     "Que fera le dépanneur avant d'établir un devis ?": [
-      "Que prépare le réparateur après sa visite ?",
-      "Un devis"
+      "Que dit le professionnel avant de parler du prix ?",
+      "Je viens, je regarde",
+      "Je vous rappelle",
+      "Je vous écris"
+    ],
+    "+9": [
+      "Quel service répond au téléphone ?",
+      "SOS Dépannage",
+      "SOS Maison",
+      "SOS Travaux"
+    ],
+    "+10": [
+      "Quel appareil est cité à la fin de la liste ?",
+      "Le frigo",
+      "Le four",
+      "Le micro-ondes"
+    ],
+    "+11": [
+      "Quel jour va-t-il finalement venir ?",
+      "Aujourd’hui",
+      "Vendredi",
+      "Dimanche"
+    ],
+    "+12": [
+      "Que va-t-il préparer pour le prix ?",
+      "Un devis",
+      "Une facture",
+      "Un contrat"
     ]
   },
   "co.039": {

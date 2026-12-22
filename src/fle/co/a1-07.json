@@ -12,7 +12,7 @@
           "Marc"
         ],
         [
-          "Où est Gilles ?",
+          "Où est la personne qui téléphone ?",
           "Au magasin",
           "Au bureau",
           "À la gare"
@@ -24,13 +24,13 @@
           "Dans le garage"
         ],
         [
-          "Quel objet est près du mur dans la salle de bains ?",
+          "Quel objet est près du mur dans cette pièce ?",
           "Le lavabo",
           "La porte",
           "La douche"
         ],
         [
-          "Où est le mètre ?",
+          "Où est l’outil pour mesurer ?",
           "Dans le tiroir de la cuisine",
           "Dans la boîte à outils",
           "Sur la table du salon"
@@ -58,6 +58,24 @@
           "Quarante-cinq centimètres",
           "Trente-cinq centimètres",
           "Soixante-cinq centimètres"
+        ],
+        [
+          "Où se trouve la personne qui mesure ?",
+          "À la maison",
+          "À l’école",
+          "Au bureau"
+        ],
+        [
+          "Pourquoi le premier modèle ne convient-il pas ?",
+          "Elle est trop grande",
+          "Elle est trop chère",
+          "Elle est trop lourde"
+        ],
+        [
+          "Quel outil faut-il prendre pour mesurer la place ?",
+          "Le mètre",
+          "La règle",
+          "Le crayon"
         ]
       ]
     },
@@ -131,6 +149,18 @@
           "Sur la petite table",
           "Dans le placard",
           "Sur le frigo"
+        ],
+        [
+          "Quand a lieu la réparation ?",
+          "Ce matin",
+          "Cet après-midi",
+          "Ce soir"
+        ],
+        [
+          "Près de quoi est l’appareil pour le thé ?",
+          "Près de la fenêtre",
+          "Près du lavabo",
+          "Près du frigo"
         ]
       ]
     },
@@ -170,7 +200,7 @@
           "Une fourchette"
         ],
         [
-          "Comment Iryna va-t-elle laver la casserole ?",
+          "Comment la personne va-t-elle laver le grand objet ?",
           "À la main",
           "À la machine",
           "À la vapeur"
@@ -204,6 +234,18 @@
           "Il utilise moins d’eau",
           "Il fait moins de bruit",
           "Il va plus vite"
+        ],
+        [
+          "Dans combien de temps commence le repas ?",
+          "Dans une heure",
+          "Dans deux heures",
+          "Dans dix minutes"
+        ],
+        [
+          "Quand peut-on lancer le programme rapide ?",
+          "Maintenant",
+          "Après le repas",
+          "Ce soir"
         ]
       ]
     },
@@ -249,7 +291,7 @@
           "Le lit"
         ],
         [
-          "Quel est le prix cette semaine ?",
+          "Quel est le prix annoncé ?",
           "Nonante francs",
           "Soixante francs",
           "Cent francs"
@@ -277,6 +319,24 @@
           "Neuf heures",
           "Dix heures",
           "Midi"
+        ],
+        [
+          "Quel mot décrit le poids de l’appareil ?",
+          "Léger",
+          "Lourd",
+          "Très lourd"
+        ],
+        [
+          "Quand le prix annoncé est-il valable ?",
+          "Cette semaine",
+          "Le mois prochain",
+          "Toute l’année"
+        ],
+        [
+          "Que peut-on nettoyer avec le cadeau ?",
+          "Les fauteuils",
+          "Les rideaux",
+          "Les vitres"
         ]
       ]
     },
@@ -328,7 +388,7 @@
           "Il s’arrête"
         ],
         [
-          "Que dit Ilya pour expliquer la panne ?",
+          "Que dit la personne pour expliquer la panne ?",
           "Il ne chauffe plus",
           "Il ne ferme plus",
           "Il ne démarre plus"
@@ -340,16 +400,28 @@
           "Dix minutes"
         ],
         [
-          "Quand vient le technicien ?",
+          "Quand la visite est-elle prévue ?",
           "Demain matin",
           "Ce soir",
           "Lundi après-midi"
         ],
         [
-          "Où se trouve le fil pour le linge ?",
+          "Où peut-on faire sécher le linge ?",
           "Dans la cour",
           "Sur le balcon",
           "Dans la cave"
+        ],
+        [
+          "De quel côté est la machine qui fonctionne bien ?",
+          "À gauche",
+          "Au milieu",
+          "En face"
+        ],
+        [
+          "Qui va venir voir la machine ?",
+          "Le technicien",
+          "Le serrurier",
+          "Le menuisier"
         ]
       ]
     },
@@ -377,13 +449,13 @@
           "Samedi"
         ],
         [
-          "À quelle heure Eva arrive-t-elle ?",
+          "À quelle heure arrive la personne qui appelle ?",
           "À seize heures et demie",
           "À quinze heures",
           "À dix-sept heures"
         ],
         [
-          "Que demande Eva avant son arrivée ?",
+          "Que demande-t-elle avant son arrivée ?",
           "Vider le réfrigérateur",
           "Nettoyer le sol",
           "Ranger la vaisselle"
@@ -401,13 +473,13 @@
           "Dans le sac vert"
         ],
         [
-          "De quoi Eva va-t-elle s’occuper ?",
+          "De quoi va-t-elle s’occuper ?",
           "Des étagères",
           "Des fenêtres",
           "Des tiroirs"
         ],
         [
-          "Qu’apporte Eva ?",
+          "Que va-t-elle apporter ?",
           "Une éponge neuve",
           "Une brosse",
           "Une bassine"
@@ -419,10 +491,16 @@
           "Un seau"
         ],
         [
-          "À qui Léo peut-il demander cet objet ?",
+          "À qui peut-on demander cet objet ?",
           "Issa",
           "Ahmed",
           "Samir"
+        ],
+        [
+          "À quel étage faut-il aller pour demander ce qui manque ?",
+          "Au premier étage",
+          "Au deuxième étage",
+          "Au troisième étage"
         ]
       ]
     },
@@ -474,7 +552,7 @@
           "Dans le salon"
         ],
         [
-          "Quel appareil est dans le carton gris ?",
+          "Quel appareil est dans le deuxième carton ?",
           "Un aspirateur",
           "Un grille-pain",
           "Un micro-ondes"
@@ -492,7 +570,7 @@
           "Le numéro de la maison"
         ],
         [
-          "Avec quoi Nina va-t-elle écrire ?",
+          "Avec quoi faut-il écrire ?",
           "Le feutre noir",
           "Le stylo bleu",
           "Le crayon rouge"
@@ -502,6 +580,18 @@
           "À midi",
           "À huit heures",
           "À treize heures"
+        ],
+        [
+          "De quelle couleur est le deuxième carton ?",
+          "Gris",
+          "Bleu",
+          "Vert"
+        ],
+        [
+          "Qu’est-ce que le deuxième appareil a pour la poussière ?",
+          "Un sac à poussière",
+          "Un bac à eau",
+          "Un filtre en tissu"
         ]
       ]
     },
@@ -523,7 +613,7 @@
           "Une enveloppe"
         ],
         [
-          "Quel appareil Denis peut-il utiliser pour laver le pull ?",
+          "Quel appareil peut-on utiliser pour laver le pull ?",
           "Le lave-linge",
           "Le lave-vaisselle",
           "Le fer à repasser"
@@ -565,10 +655,16 @@
           "Sur un radiateur"
         ],
         [
-          "Quelle serviette Denis choisit-il ?",
+          "Quelle serviette est choisie à la fin ?",
           "La grande serviette jaune",
           "La petite serviette verte",
           "La serviette blanche"
+        ],
+        [
+          "Quel objet propose-t-on avant de parler de la serviette ?",
+          "Un cintre",
+          "Un panier",
+          "Un sac"
         ]
       ]
     },
@@ -584,7 +680,7 @@
           "Jeudi"
         ],
         [
-          "À quelle heure arrive Pablo ?",
+          "À quelle heure arrive la personne invitée à l’atelier ?",
           "À neuf heures et demie",
           "À huit heures",
           "À onze heures"
@@ -632,10 +728,22 @@
           "Une tarte"
         ],
         [
-          "Que peut-on mettre avec les tomates ?",
+          "Quel est le dernier aliment nommé ?",
           "Du fromage",
           "Du poisson",
           "Du pain"
+        ],
+        [
+          "Qui doit venir à l’atelier de cuisine ?",
+          "Pablo",
+          "Paolo",
+          "Bruno"
+        ],
+        [
+          "Quel est le premier aliment proposé à la fin pour le deuxième plat ?",
+          "Des tomates",
+          "Des carottes",
+          "Des pommes de terre"
         ]
       ]
     },
@@ -703,6 +811,18 @@
           "Il est silencieux",
           "Il est plus petit",
           "Il coûte moins cher"
+        ],
+        [
+          "Que fait l’enfant après son réveil ?",
+          "Il pleure",
+          "Il joue",
+          "Il rit"
+        ],
+        [
+          "Comment l’enfant a-t-il dormi cette nuit ?",
+          "Bien dormi",
+          "Mal dormi",
+          "Peu dormi"
         ]
       ]
     }
@@ -726,13 +846,13 @@
           "Rose"
         ],
         [
-          "Où est Lise ?",
+          "Où est la personne qui téléphone ?",
           "À l’atelier",
           "Au magasin",
           "Au bureau"
         ],
         [
-          "Qui est avec Lise ?",
+          "Qui est avec elle ?",
           "Papa",
           "Maman",
           "Lucas"
@@ -756,7 +876,7 @@
           "La machine à laver"
         ],
         [
-          "Que demande Lise à propos de l’électricienne ?",
+          "Quel renseignement faut-il envoyer ?",
           "Son numéro",
           "Son adresse",
           "Son nom"
@@ -768,16 +888,22 @@
           "Par courrier"
         ],
         [
-          "À quelle heure l’atelier ferme-t-il aujourd’hui ?",
+          "À quelle heure ferme-t-on aujourd’hui ?",
           "À dix-sept heures",
           "À dix-neuf heures",
           "À seize heures"
         ],
         [
-          "Dès quelle heure Lise peut-elle ouvrir demain ?",
+          "Dès quelle heure la personne peut-elle ouvrir demain ?",
           "Huit heures",
           "Neuf heures",
           "Onze heures"
+        ],
+        [
+          "Quel document la personne cherche-t-elle ?",
+          "La carte",
+          "La facture",
+          "Le devis"
         ]
       ]
     },
@@ -847,7 +973,7 @@
           "Le chauffage"
         ],
         [
-          "Jusqu’à quelle heure la douche est-elle fermée ?",
+          "Jusqu’à quelle heure cet équipement est-il fermé ?",
           "Midi",
           "Onze heures",
           "Treize heures"
@@ -857,6 +983,12 @@
           "La salle de sport",
           "La salle de repos",
           "La salle de réunion"
+        ],
+        [
+          "Quand peut-on faire du sport pendant les travaux ?",
+          "Les deux jours",
+          "Seulement le soir",
+          "Le week-end"
         ]
       ]
     },
@@ -890,13 +1022,13 @@
           "Rouge"
         ],
         [
-          "Quel objet voit-on sur cette carte ?",
+          "Que voit-on sur la première carte ?",
           "Une serrure",
           "Une prise",
           "Une poignée"
         ],
         [
-          "Quel objet ne tourne plus dans le premier exemple ?",
+          "Qu’est-ce qui ne tourne plus dans le premier exemple ?",
           "La clé",
           "Le robinet",
           "Le ventilateur"
@@ -908,19 +1040,19 @@
           "Le peintre"
         ],
         [
-          "Quel objet est sur la carte verte ?",
+          "Que voit-on sur la deuxième carte ?",
           "Un tuyau",
           "Un marteau",
           "Un tournevis"
         ],
         [
-          "Quel métier est écrit au dos de la carte verte ?",
+          "Quelle professionnelle est au dos de cette carte ?",
           "La plombière",
           "L’électricienne",
           "Le technicien"
         ],
         [
-          "Pour quel problème appelle-t-on la plombière ?",
+          "Pour quel problème appelle-t-on cette personne ?",
           "Une fuite",
           "Une panne de courant",
           "Une vitre cassée"
@@ -930,6 +1062,18 @@
           "Je retourne la carte",
           "Je regarde mon livre",
           "Je demande à un ami"
+        ],
+        [
+          "De quelle couleur est la deuxième carte ?",
+          "Verte",
+          "Rouge",
+          "Jaune"
+        ],
+        [
+          "Où l’autre personne veut-elle essayer cette méthode ?",
+          "À la maison",
+          "En classe",
+          "Dans le bus"
         ]
       ]
     },
@@ -957,7 +1101,7 @@
           "La banque"
         ],
         [
-          "Quel est le prix annoncé cette semaine ?",
+          "Quel est le prix annoncé ?",
           "Quinze francs",
           "Trente francs",
           "Dix francs"
@@ -987,7 +1131,7 @@
           "En train"
         ],
         [
-          "Jusqu’à quand peut-on laisser le vélo gratuitement ?",
+          "Jusqu’à quand peut-on laisser le vélo à l’atelier ?",
           "Jusqu’au lendemain",
           "Jusqu’à vendredi",
           "Jusqu’au soir"
@@ -997,6 +1141,18 @@
           "Le dimanche",
           "Le lundi",
           "Le jeudi"
+        ],
+        [
+          "Quand le tarif annoncé est-il valable ?",
+          "Cette semaine",
+          "Ce mois-ci",
+          "Demain matin"
+        ],
+        [
+          "Quel mot indique le prix pour garder le vélo ?",
+          "Gratuitement",
+          "Cinq francs",
+          "Dix francs"
         ]
       ]
     },
@@ -1048,7 +1204,7 @@
           "Cent vingt francs"
         ],
         [
-          "Quel est le prix total de la deuxième offre ?",
+          "Quel est le prix total de l’autre offre ?",
           "Huitante-cinq francs",
           "Septante-cinq francs",
           "Nonante-cinq francs"
@@ -1070,6 +1226,18 @@
           "Chez le dentiste",
           "Chez le médecin",
           "Chez le coiffeur"
+        ],
+        [
+          "Qu’est-ce qui est compris dans le prix de la dernière offre ?",
+          "Déplacement",
+          "Matériel",
+          "Livraison"
+        ],
+        [
+          "Pourquoi la personne préfère-t-elle cette offre ?",
+          "Il est moins cher",
+          "Il habite plus près",
+          "Il peut venir demain"
         ]
       ]
     },
@@ -1097,7 +1265,7 @@
           "Dans la salle de bains"
         ],
         [
-          "Quelle heure Éric propose-t-il en premier ?",
+          "Quelle heure propose-t-on en premier ?",
           "Neuf heures",
           "Huit heures",
           "Onze heures"
@@ -1115,7 +1283,7 @@
           "À dix-sept heures et quart"
         ],
         [
-          "Où se trouve la vitre cassée ?",
+          "Sur quoi se trouve le verre cassé ?",
           "Une fenêtre",
           "Un miroir",
           "Une table"
@@ -1149,6 +1317,18 @@
           "Elisa Rey",
           "Élise Roy",
           "Lisa Blanc"
+        ],
+        [
+          "Quel est le nom de l’entreprise ?",
+          "Atelier du Lac",
+          "Atelier du Port",
+          "Atelier du Parc"
+        ],
+        [
+          "Où faut-il envoyer le document demandé ?",
+          "Sur mon portable",
+          "À mon bureau",
+          "À mon domicile"
         ]
       ]
     },
@@ -1188,19 +1368,19 @@
           "Samedi"
         ],
         [
-          "À quelle heure le serrurier commence-t-il à l’atelier ?",
+          "À quelle heure le professionnel commence-t-il le matin ?",
           "Huit heures",
           "Sept heures",
           "Dix heures"
         ],
         [
-          "Jusqu’à quelle heure reste-t-il à l’atelier ?",
+          "Jusqu’à quelle heure reste-t-il sur place ?",
           "Midi",
           "Onze heures",
           "Quatorze heures"
         ],
         [
-          "Où va-t-il après son travail à l’atelier ?",
+          "Où va-t-il ensuite ?",
           "Chez les clients",
           "Au magasin",
           "À la poste"
@@ -1222,6 +1402,18 @@
           "Douze francs",
           "Quinze francs",
           "Neuf francs"
+        ],
+        [
+          "Où le professionnel sera-t-il le matin ?",
+          "À l’atelier",
+          "À la maison",
+          "Au marché"
+        ],
+        [
+          "Où la personne peut-elle attendre pendant le travail ?",
+          "Ici",
+          "Dehors",
+          "Au café"
         ]
       ]
     },
@@ -1243,7 +1435,7 @@
           "À Lausanne"
         ],
         [
-          "À quel étage habite Nora ?",
+          "À quel étage habite-t-elle ?",
           "Au deuxième étage",
           "Au premier étage",
           "Au troisième étage"
@@ -1267,7 +1459,7 @@
           "Le menuisier"
         ],
         [
-          "Qu’a-t-elle réparé chez Nora ?",
+          "Qu’est-ce que la professionnelle a réparé ?",
           "La douche",
           "La baignoire",
           "La chaudière"
@@ -1279,13 +1471,13 @@
           "Trente minutes"
         ],
         [
-          "Qu’a expliqué Léonie avant de commencer ?",
+          "Qu’a-t-elle expliqué avant de commencer ?",
           "Le prix",
           "Les horaires",
           "Le plan"
         ],
         [
-          "Comment Nora a-t-elle payé ?",
+          "Comment la cliente a-t-elle payé ?",
           "Par carte",
           "En espèces",
           "Par virement"
@@ -1297,10 +1489,16 @@
           "Un radiateur"
         ],
         [
-          "Quand Nora va-t-elle donner le numéro ?",
+          "Quand la cliente va-t-elle donner le numéro ?",
           "Ce soir",
           "Demain matin",
           "Vendredi"
+        ],
+        [
+          "Quand son voisin lui demande-t-il le numéro ?",
+          "Ce matin",
+          "Hier soir",
+          "À midi"
         ]
       ]
     },
@@ -1322,7 +1520,7 @@
           "Lundi"
         ],
         [
-          "À quelle heure Léa doit-elle arriver ?",
+          "À quelle heure doit arriver la personne qui vient aider ?",
           "À midi",
           "À neuf heures",
           "À dix heures"
@@ -1370,7 +1568,7 @@
           "Celui près du placard"
         ],
         [
-          "Quel meuble Léa doit-elle déplacer ?",
+          "Quel meuble cette personne doit-elle déplacer ?",
           "La table",
           "La chaise",
           "Le fauteuil"
@@ -1380,6 +1578,18 @@
           "Dans le couloir",
           "Dans le salon",
           "Dans le garage"
+        ],
+        [
+          "Combien de personnes sont attendues pour les travaux ?",
+          "Deux personnes",
+          "Trois personnes",
+          "Cinq personnes"
+        ],
+        [
+          "Comment restent les autres murs ?",
+          "Blancs",
+          "Gris",
+          "Verts"
         ]
       ]
     },
@@ -1419,7 +1629,7 @@
           "Le lave-vaisselle"
         ],
         [
-          "Que faut-il enlever devant la machine ?",
+          "Quel objet faut-il enlever pour ouvrir l’appareil ?",
           "Le panier",
           "Le carton",
           "Le sac à dos"
@@ -1431,7 +1641,7 @@
           "Sur le tapis"
         ],
         [
-          "Quel document faut-il laisser sur une chaise ?",
+          "Quel document faut-il préparer ?",
           "La facture",
           "Le ticket de caisse",
           "Le billet"
@@ -1455,10 +1665,22 @@
           "Bâtiment B"
         ],
         [
-          "Quand la concierge va-t-elle téléphoner ?",
+          "Quand va-t-on recevoir un appel ?",
           "Après la réparation",
           "Avant la visite",
           "Pendant les travaux"
+        ],
+        [
+          "Où est l’objet à déplacer au début ?",
+          "Devant la machine",
+          "Sous le lavabo",
+          "Dans le couloir"
+        ],
+        [
+          "Sur quoi faut-il laisser le document ?",
+          "Sur une chaise",
+          "Sur le banc",
+          "Sur une étagère"
         ]
       ]
     }
@@ -1534,6 +1756,12 @@
           "Dix minutes",
           "Cinq minutes",
           "Vingt minutes"
+        ],
+        [
+          "Pourquoi la personne ne peut-elle pas appeler tout de suite ?",
+          "Je n’ai pas son numéro",
+          "Je n’ai pas mon téléphone",
+          "Je n’ai pas le temps"
         ]
       ]
     },
@@ -1555,7 +1783,7 @@
           "À Fribourg"
         ],
         [
-          "Quand Liv entend-elle le bruit ?",
+          "Quand la personne entend-elle le bruit ?",
           "La nuit",
           "À midi",
           "Le matin"
@@ -1585,13 +1813,13 @@
           "Samedi"
         ],
         [
-          "À quelle heure Liv finit-elle son travail mardi ?",
+          "À quelle heure finit-elle son travail le premier jour proposé ?",
           "Quinze heures",
           "Treize heures",
           "Seize heures"
         ],
         [
-          "Quel jour Liv confirme-t-elle pour la visite ?",
+          "Quel jour choisit-elle pour la visite ?",
           "Jeudi",
           "Mercredi",
           "Vendredi"
@@ -1603,7 +1831,7 @@
           "À onze heures"
         ],
         [
-          "Dans quelle rue habite Liv ?",
+          "Dans quelle rue habite-t-elle ?",
           "Rue des Alpes",
           "Rue du Parc",
           "Rue du Marché"
@@ -1613,6 +1841,18 @@
           "Six",
           "Huit",
           "Douze"
+        ],
+        [
+          "Quel est le nom de l’entreprise ?",
+          "Plomberie du Centre",
+          "Plomberie du Lac",
+          "Plomberie du Parc"
+        ],
+        [
+          "À quelle heure est la première visite proposée ?",
+          "À dix heures",
+          "À onze heures",
+          "À midi"
         ]
       ]
     },
@@ -1664,19 +1904,19 @@
           "La poignée"
         ],
         [
-          "Que dit Hugo sur les personnes présentes ?",
+          "Que dit la personne sur les gens présents ?",
           "Personne n’est blessé",
           "Un enfant est blessé",
           "Un adulte est blessé"
         ],
         [
-          "Qui Hugo a-t-il appelé ?",
+          "Qui a reçu l’appel après l’accident ?",
           "Le concierge",
           "Le directeur",
           "Le voisin"
         ],
         [
-          "Qu’a pris cette personne pour l’assurance ?",
+          "Qu’a pris cette personne ?",
           "Une photo",
           "Une facture",
           "Un billet"
@@ -1686,6 +1926,12 @@
           "Au parc",
           "À l’école",
           "Au stade"
+        ],
+        [
+          "Qu’est-ce que la personne appelée a fermé ?",
+          "La cour",
+          "Le portail",
+          "Le garage"
         ]
       ]
     },
@@ -1749,7 +1995,7 @@
           "Le rendez-vous"
         ],
         [
-          "Quand connaît-on le prix total ?",
+          "Quand connaît-on le montant à payer ?",
           "Avant de commencer",
           "Après la réparation",
           "Le lendemain"
@@ -1759,6 +2005,12 @@
           "Le nom sur la sonnette",
           "Le code du garage",
           "La couleur de la clé"
+        ],
+        [
+          "Quel prix l’entreprise annonce-t-elle au client ?",
+          "Le prix total",
+          "Le prix des pièces",
+          "Le prix par heure"
         ]
       ]
     },
@@ -1810,7 +2062,7 @@
           "La sonnette"
         ],
         [
-          "Où les techniciens vont-ils travailler ?",
+          "Où vont se faire les travaux ?",
           "Au sous-sol",
           "Au dernier étage",
           "Dans la cour"
@@ -1826,6 +2078,12 @@
           "La concierge",
           "La factrice",
           "La directrice"
+        ],
+        [
+          "Qui va travailler dans l’immeuble ?",
+          "Les techniciens",
+          "Les peintres",
+          "Les menuisiers"
         ]
       ]
     },
@@ -1865,25 +2123,25 @@
           "Le siège"
         ],
         [
-          "Quel outil doit apporter Kim ?",
+          "Quel outil apporte la personne qui vient aider ?",
           "Tournevis",
           "Marteau",
           "Perceuse"
         ],
         [
-          "Qu’apporte aussi Kim ?",
+          "Qu’apporte-t-elle aussi ?",
           "Des vis",
           "Des clous",
           "Des gants"
         ],
         [
-          "Quel produit Alice doit-elle trouver ?",
+          "Quel produit faut-il trouver ?",
           "La colle à bois",
           "La peinture",
           "Le savon"
         ],
         [
-          "Chez qui Alice peut-elle laisser le produit ?",
+          "Chez qui peut-on laisser le produit ?",
           "Chez Luisa",
           "Chez Anna",
           "Chez Lina"
@@ -1895,10 +2153,16 @@
           "Au troisième étage"
         ],
         [
-          "À quelle heure passe Kim ?",
+          "À quelle heure la visite est-elle prévue ?",
           "À neuf heures et demie",
           "À dix heures et quart",
           "À huit heures"
+        ],
+        [
+          "Que faut-il envoyer pour confirmer sa présence ?",
+          "Un message",
+          "Une lettre",
+          "Une carte"
         ]
       ]
     },
@@ -1926,19 +2190,19 @@
           "La machine à laver"
         ],
         [
-          "Que dit Salma de la température de l’eau ?",
+          "Que dit la personne sur la température de l’eau ?",
           "L’eau est chaude",
           "L’eau est froide",
           "L’eau est tiède"
         ],
         [
-          "Que dit Salma sur la quantité d’eau ?",
+          "Que dit-elle sur la quantité d’eau ?",
           "Elle coule très peu",
           "Elle coule trop fort",
           "Elle ne coule plus"
         ],
         [
-          "À quel moment la douche marche-t-elle bien ?",
+          "À quel moment tout marche-t-il bien dans la première pièce ?",
           "À midi",
           "Le soir",
           "La nuit"
@@ -1962,7 +2226,7 @@
           "À neuf heures et quart"
         ],
         [
-          "À quel étage habite Salma ?",
+          "À quel étage habite la personne ?",
           "Au troisième étage",
           "Au premier étage",
           "Au deuxième étage"
@@ -1974,10 +2238,22 @@
           "Martin"
         ],
         [
-          "De quel côté est la porte en sortant de l’ascenseur ?",
+          "De quel côté est la porte ?",
           "À gauche",
           "À droite",
           "En face"
+        ],
+        [
+          "Entre quelles heures y a-t-il un problème ?",
+          "Entre sept heures et huit heures",
+          "Entre six heures et sept heures",
+          "Entre huit heures et neuf heures"
+        ],
+        [
+          "D’où sort-on pour trouver la porte ?",
+          "L’ascenseur",
+          "Le garage",
+          "La cour"
         ]
       ]
     },
@@ -1999,7 +2275,7 @@
           "La lampe de la cave"
         ],
         [
-          "Qui Nadim a-t-il appelé ?",
+          "Qui la personne a-t-elle appelé pour les autres bâtiments ?",
           "Les voisins",
           "Les pompiers",
           "Les propriétaires"
@@ -2017,7 +2293,7 @@
           "Dix-sept heures"
         ],
         [
-          "À quelle heure le technicien doit-il venir ?",
+          "À quelle heure la visite est-elle prévue ?",
           "À seize heures",
           "À onze heures",
           "À dix-huit heures"
@@ -2041,10 +2317,22 @@
           "Près de la boîte aux lettres"
         ],
         [
-          "Que va envoyer Nadim aux voisins ?",
+          "Que va envoyer la personne qui a fait le premier essai ?",
           "Un message",
           "Une lettre",
           "Une photo"
+        ],
+        [
+          "Quelle personne doit venir pour la réparation ?",
+          "Le technicien",
+          "Le peintre",
+          "Le plombier"
+        ],
+        [
+          "Quand faut-il appeler pour annuler ?",
+          "Maintenant",
+          "Ce soir",
+          "Demain matin"
         ]
       ]
     },
@@ -2072,19 +2360,19 @@
           "La buanderie"
         ],
         [
-          "Qui va chercher les serviettes ?",
+          "Qui doit aller chercher le linge ?",
           "Odile",
           "Louise",
           "Julie"
         ],
         [
-          "Où sont rangées les serviettes ?",
+          "Où ce linge est-il rangé ?",
           "Dans le placard",
           "Sur la chaise",
           "Dans le tiroir"
         ],
         [
-          "Où faut-il poser les serviettes ?",
+          "Où faut-il le poser ?",
           "Par terre",
           "Sur la table",
           "Sur le balcon"
@@ -2112,6 +2400,12 @@
           "La porte",
           "La fenêtre",
           "Le tiroir"
+        ],
+        [
+          "Quel linge faut-il prendre ?",
+          "Les serviettes",
+          "Les draps",
+          "Les éponges"
         ]
       ]
     },
@@ -2169,19 +2463,19 @@
           "Jeudi"
         ],
         [
-          "Pourquoi Mei refuse-t-elle le matin ?",
+          "Pourquoi la personne refuse-t-elle le matin ?",
           "Je travaille",
           "Je suis en cours",
           "Je vais chez le médecin"
         ],
         [
-          "Quelle heure Mei choisit-elle ?",
+          "Quelle heure choisit-elle ?",
           "Quatorze heures",
           "Treize heures",
           "Seize heures"
         ],
         [
-          "Dans quelle rue habite Mei ?",
+          "Dans quelle rue habite-t-elle ?",
           "Rue du Lac",
           "Rue du Parc",
           "Rue du Midi"
@@ -2191,6 +2485,12 @@
           "Sept",
           "Neuf",
           "Quatre"
+        ],
+        [
+          "Quelle heure du matin a été proposée ?",
+          "À huit heures",
+          "À sept heures",
+          "À neuf heures"
         ]
       ]
     }

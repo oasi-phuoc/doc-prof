@@ -126,10 +126,10 @@ test('CO A1.3 · le portrait se travaille en réponse libre, en QCM et avec les 
   assert.ok(seen.size>=10,'Comparer des coiffures sur des portraits différents')
 })
 
-test('CO A1.4 · six pistes TCF, réponses entendues et images associées au libellé',()=>{
+function checkListeningQuestions(units,expected) {
   const normalize=s=>' '+s.toLowerCase().replace(/(\d)\s*h(?=\d|\b)/g,'$1 h ').replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' '
   const codes=[]
-  for(const unit of ['dateInvitation','saisons','heureInvitation']) {
+  for(const unit of units) {
     for(const [track,item] of supports[unit].entries()){
       const audio=supportCO(unit,track)
       if(!item.script) codes.push(comprehension(audio.src).code)
@@ -147,7 +147,11 @@ test('CO A1.4 · six pistes TCF, réponses entendues et images associées au lib
       }
     }
   }
-  assert.deepEqual(codes,['co.016','co.017','co.018','co.019','co.020','co.021'])
+  assert.deepEqual(codes,expected)
+}
+
+test('CO A1.4 · six pistes TCF, réponses entendues et images associées au libellé',()=>{
+  checkListeningQuestions(['dateInvitation','saisons','heureInvitation'],['co.016','co.017','co.018','co.019','co.020','co.021'])
 })
 
 test('CO A1.4 · les aiguilles indiquent les quarts et les demies, sans confondre heure et durée',()=>{
@@ -223,16 +227,5 @@ test('CO A1.7 · les images suivent les trois propositions et les cadrans montre
   assert.equal(heure('À quelle heure ?', ['Huit heures','Vingt heures','Midi']),undefined)
   assert.equal(heure('Combien de temps ?', ['Une heure','Deux heures','Trois heures']),undefined)
   assert.equal(heure('À quelle heure ?', ['Huit heures','Dix heures','Midi']).length,3)
-  for(const unit of ['a1-l05','reparateurs','pannes']){
-    for(const [track,{script}] of supports[unit].entries()){
-      if(!script)continue
-      const {questions}=dossierPool(null,{unit,part:'CO',options:{track}})
-      for(const q of questions){
-        if(!q.images)continue
-        assert.equal(new Set(q.images.map(c=>c.image)).size,3,q.prompt)
-        assert.deepEqual(q.images.map(c=>[c.text,c.correct]),q.choices.map(c=>[c.text,c.correct]))
-        for(const c of q.images)assert.ok(require('node:fs').existsSync(root+'/public'+c.image),c.image)
-      }
-    }
-  }
+  checkListeningQuestions(['a1-l05','reparateurs','pannes'],['co.032','co.033','co.034','co.036','co.037'])
 })

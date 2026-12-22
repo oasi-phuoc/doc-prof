@@ -6,7 +6,7 @@ Dans les paramètres de la compréhension orale, choisir une écoute et ouvrir *
 
 | Niveau | Sous-thèmes | Textes à enregistrer | Questions corrigées | Pistes enregistrées proposées |
 | --- | ---: | ---: | ---: | ---: |
-| A1 | 81 | 810 | 7 475 | 113 |
+| A1 | 81 | 810 | 7 525 | 113 |
 | A2 | 55 | 550 | 5 027 | 61 |
 
 Les colonnes comptent les propositions dans les fiches. Une même piste existante peut servir dans plusieurs sous-thèmes. Les dialogues, annonces, messages et chroniques à enregistrer complètent les anciennes pistes retenues. Certaines situations reprennent les lectures et les dialogues du parcours pour une reprise orale.
@@ -58,13 +58,15 @@ Chaque question permet une réponse écrite ou un QCM à trois choix. Seule la r
 
 [Les 30 textes à enregistrer](../../src/fle/co/a1-07.json) gardent leurs titres et leurs numéros. Chaque sous-thème contient cinq dialogues à deux voix, un message, une annonce, une consigne, un monologue et une publicité. Cinq pistes déjà enregistrées restent disponibles.
 
-| Sous-thème | Objectif d’écoute | Questions | Dont QCM illustrés | Références |
-| --- | --- | ---: | ---: | --- |
-| Les appareils de la maison | Nommer un appareil et décrire ce qui ne fonctionne plus. | 106 | 25 | `fle-co-a1-l05-01` à `10` |
-| Les réparateurs | Choisir la personne à appeler, comprendre le tarif et organiser sa venue. | 114 | 33 | `fle-co-reparateurs-01` à `10` |
-| Les pannes et les problèmes domestiques | Localiser une panne et distinguer une heure proposée du rendez-vous confirmé. | 110 | 22 | `fle-co-pannes-01` à `10` |
+| Sous-thème | Objectif d’écoute | Questions des textes | Questions TCF | QCM illustrés au total | Références des textes |
+| --- | --- | ---: | ---: | ---: | --- |
+| Les appareils de la maison | Nommer un appareil et décrire ce qui ne fonctionne plus. | 126 | 12 | 44 | `fle-co-a1-l05-01` à `10` |
+| Les réparateurs | Choisir la personne à appeler, comprendre le tarif et organiser sa venue. | 131 | 11 | 50 | `fle-co-reparateurs-01` à `10` |
+| Les pannes et les problèmes domestiques | Localiser une panne et distinguer une heure proposée du rendez-vous confirmé. | 123 | 20 | 45 | `fle-co-pannes-01` à `10` |
 
-Les 330 questions permettent une réponse écrite ou un QCM à trois choix. Pour 80 questions, on peut aussi choisir les images, dont 31 séries de cadrans. Dans « Un bruit régulier la nuit », faire repérer le problème à la première écoute. À la deuxième écoute, demander aux élèves de montrer l’heure du rendez-vous retenu.
+Les 35 supports proposent 423 questions, dont 380 sur les textes à enregistrer et 43 sur les pistes TCF `co.032`, `co.033`, `co.034`, `co.036` et `co.037`. Chaque question permet une réponse écrite ou un QCM à trois choix. Les élèves entendent la bonne réponse et aucun des deux autres choix. Les 139 QCM illustrés comprennent 36 séries de cadrans.
+
+Dans « Un bruit régulier la nuit », faire repérer le problème à la première écoute. À la deuxième écoute, demander aux élèves de montrer l’heure du rendez-vous retenu.
 
 ## A1.10 · Je me couche tôt.
 
