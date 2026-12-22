@@ -27,7 +27,7 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 | A1.7 · Ça ne marche pas ! | Les appareils de la maison<br>Les réparateurs<br>Les pannes et les problèmes domestiques | — |
 | A1.8 · Respectons notre immeuble ! | L’immeuble<br>Les qualités des voisins<br>Les règles de voisinage<br>Les animaux domestiques<br>Les règles de la classe | — |
 | A1.9 · Le cours commence à quelle heure ? | Les cours et les horaires<br>Se repérer dans l’école<br>Le matériel et les consignes<br>Les devoirs et les examens<br>L’inscription et la carte d’étudiant | — |
-| A1.10 · Je me couche tôt. | Les moments de la journée<br>Les habitudes du matin et du soir<br>La toilette et les vêtements (texte seul)<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
+| A1.10 · Je me couche tôt. | Les moments de la journée<br>Les habitudes du matin et du soir<br>La toilette et les vêtements<br>Les trois repas (texte seul)<br>Les activités du quotidien (texte seul) | — |
 | A1.11 · C’est une collègue sérieuse. | Les outils du bureau (texte seul)<br>Les collègues (texte seul)<br>Dans l’entreprise (texte seul) | — |
 | A1.12 · Ça me plaît ! | Essayer un vêtement (texte seul)<br>Choisir un cadeau (texte seul)<br>Choisir une couleur (texte seul)<br>Les accessoires (texte seul)<br>Les matières (texte seul)<br>Les vêtements et les accessoires (texte seul) | — |
 | A1.13 · Je suis végétarien ! | Commander un plat sans viande (texte seul)<br>Choisir une boisson (texte seul) | Les fruits et les légumes |
@@ -75,36 +75,6 @@ Les deux dernières colonnes comptent uniquement les [banques dédiées](../../s
 ## Illustrations en attente
 
 Une image individuelle par situation, commune aux deux niveaux. Les descriptions sont réservées aux paramètres de la fiche. Pour les choix illustrés, associer chaque proposition à la question et à sa scène avant de mélanger les réponses. Les fiches en texte seul proposent le QCM texte et la réponse en phrase.
-
-### A1.10 · La toilette et les vêtements
-
-| Situation | Description de l’image à créer |
-| --- | --- |
-| 1. Le panier bleu de la piscine | À l’accueil de la piscine de Sierre, Lila en tenue de sport reçoit une grande serviette pliée. Un panier bleu se trouve près du comptoir. |
-| 2. La devinette du lavabo | Dans une classe à Bex, Adam mime le brossage des dents. Des cartes illustrées avec une brosse à dents, un peigne et un savon sont étalées sur la table. |
-| 3. Le lundi sans courir | Mina dépose une chemise sur un pantalon plié au dossier d’une chaise dans sa chambre de Monthey, sous la lumière du soir. |
-| 4. Une chemise pour la photo | Dans une entrée à Fribourg, Idris remonte les manches d’une chemise bleue devant un miroir. Une chemise blanche tachée repose dans une bassine. |
-| 5. Du savon au jardin | Au jardin partagé de Lausanne, Jo se lave les mains à un point d’eau extérieur avec une boîte à savon ouverte sous le robinet et des outils à côté. |
-| 6. Le bonnet sous le casque | À Verbier, un moniteur regarde Sami ajuster son casque de ski. Un bonnet en laine dépasse de la poche du garçon. |
-| 7. Deux gants de toilette | Dans une salle de bains à Payerne, Ève en pull accroche un gant jaune près d’une serviette de même couleur, loin du gant vert. |
-| 8. Les bottes à la porte | Sur le seuil d’une ferme à Fully, Luca enlève une botte couverte de boue près d’une paire de chaussons propres. |
-| 9. Le peigne de la coiffeuse | À Sion, une coiffeuse démêle avec un grand peigne les longs cheveux de Clara, assise sous une cape devant un miroir. |
-| 10. Le sac des joueurs | Dans le vestiaire de Nyon, Max en habits de ville place un maillot rouge dans le sac commun, ses chaussures de foot à la main. |
-| 11. Le tablier du fournil | À Bulle, Inès porte une toque blanche et un tablier propre devant le lave-mains du fournil. Un bol de pâte est posé au loin. |
-| 12. Le pantalon de la chorale | Dans les coulisses à Sierre, Rémi en pantalon noir compare deux chemises blanches sur cintres à côté de Paul et d’un pupitre. |
-| 13. Un robinet pour deux | Dans le bâtiment sanitaire du camping de Vidy, Jo en tee-shirt se rase devant le miroir. Luc passe la porte avec deux gourdes. |
-| 14. Le pull qui gratte | Dans une boutique à Delémont, Ana examine le col d’un pull en laine devant une glace. La vendeuse tient un tee-shirt en coton. |
-| 15. Le gel de la valise | Dans une chambre d’hôtel de Martigny, Bao sort un pantalon taché de sa valise ouverte. Un flacon de gel est couché sur le côté. |
-| 16. Le dossard sur la veste | Avant une course à Morat sous une pluie fine, Yara fixe son dossard à l’extérieur d’une veste colorée sous une tente de départ. |
-| 17. La valise de maternité | Dans une chambre à Sion, Nora plie deux petits pyjamas de bébé à côté d’une chemise de nuit et d’un sac de voyage ouvert. |
-| 18. La sortie sous la neige | Dans une entrée à La Chaux-de-Fonds, un parent met des chaussettes dans un sac près d’un enfant en veste chaude, bottes et gants. |
-| 19. Le dernier savon du foyer | Dans un foyer de Bienne, Salim montre le distributeur vide au-dessus du lavabo à une autre personne en tenue de ville. |
-| 20. La blouse de la visite | À l’entrée d’une fromagerie de Gruyères, un guide présente une blouse blanche à des visiteurs près d’un portant et de protections bleues pour chaussures. |
-| 21. La manche du manteau | Sur le seuil d’un bâtiment à Yverdon, Luc porte un plâtre au bras droit. Zoé l’aide à boutonner un manteau ample. |
-| 22. La tache du carnaval | À Sion, Mia en costume de carnaval tient un gant humide devant un miroir. Une petite marque rouge reste sur son nez. |
-| 23. Le porte-manteau du café | Dans un café bernois, Eva compare deux vestes noires au porte-manteau. Une étoile jaune en tissu est cousue sur la poche de l’une. |
-| 24. Les chaussons avant la scène | Dans les coulisses à Martigny, Sara déjà en robe de scène cherche son second chausson. Sa partenaire lui indique le dessous d’un banc. |
-| 25. Le dimanche à la laverie | Moussa se tient devant une machine à la laverie de Vevey, son pantalon plié sur le bras et une carte de bus à la main. |
 
 ### A1.10 · Les trois repas
 
