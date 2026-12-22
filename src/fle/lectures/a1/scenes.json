@@ -1598,5 +1598,105 @@
   "Les bols de l’atelier": {
     "file": "materiel-25",
     "alt": "Un élève marque le dessous de son bol en argile à l’atelier de poterie."
+  },
+  "Un match après le français": {
+    "file": "devoirs-01",
+    "alt": "Deux amis lisent leur exercice à table pendant que les manettes de jeu les attendent."
+  },
+  "Le cahier au rendez-vous": {
+    "file": "devoirs-02",
+    "alt": "Julie ouvre son cahier devant sa mère et son professeur d’histoire."
+  },
+  "Deux dates à Monthey": {
+    "file": "devoirs-03",
+    "alt": "À la bibliothèque, Fatou montre à Yanis une page du cours près de l’agenda ouvert."
+  },
+  "La remarque au dos du dessin": {
+    "file": "devoirs-04",
+    "alt": "Lola retourne son dessin de vélo sous une lampe pour montrer le dos de la feuille."
+  },
+  "Les dernières minutes avant l’anglais": {
+    "file": "devoirs-05",
+    "alt": "Clémence montre des photos de fruits et de légumes à Gauthier à la bibliothèque."
+  },
+  "Le carnet de météo de Luc": {
+    "file": "devoirs-06",
+    "alt": "Luc observe le ciel depuis sa fenêtre et note la météo dans son carnet."
+  },
+  "Un entretien dans le village": {
+    "file": "devoirs-07",
+    "alt": "Nina interroge le boulanger devant son magasin, son carnet à la main."
+  },
+  "La photo du devoir": {
+    "file": "devoirs-08",
+    "alt": "Omar place son téléphone au-dessus de la feuille pour photographier son devoir."
+  },
+  "Les points du test de lecture": {
+    "file": "devoirs-09",
+    "alt": "Jade compare les remarques sur son test de lecture avec ses notes dans le cahier."
+  },
+  "Le test pendant le rendez-vous": {
+    "file": "devoirs-10",
+    "alt": "Éva compare les pages de son livre d’allemand et la date de son rendez-vous."
+  },
+  "Une chanson à deux voix": {
+    "file": "devoirs-11",
+    "alt": "Sara suit la partition du doigt en chantant devant son téléphone."
+  },
+  "Une carte postale sans voyage": {
+    "file": "devoirs-12",
+    "alt": "Luis rédige une carte postale illustrée du Cervin avec une carte de la Suisse."
+  },
+  "La dictée dans le bus": {
+    "file": "devoirs-13",
+    "alt": "Dans le bus, Mae écoute la dictée et vérifie ce qu’elle a écrit sur son téléphone."
+  },
+  "Les rôles de la présentation": {
+    "file": "devoirs-14",
+    "alt": "Trois élèves préparent leur présentation avec un plan et des photos du quartier."
+  },
+  "Un test sans livre": {
+    "file": "devoirs-15",
+    "alt": "Une élève prépare une carte et un stylo pour son test de géographie."
+  },
+  "Le passage du groupe vert": {
+    "file": "devoirs-16",
+    "alt": "Salim attend devant la salle d’examen avec sa convocation et une photo de famille."
+  },
+  "Les courses pour douze francs": {
+    "file": "devoirs-17",
+    "alt": "Rose observe les prix du pain et des pommes et les note dans un carnet."
+  },
+  "Le cahier resté à l’école": {
+    "file": "devoirs-18",
+    "alt": "Adam lit un message sur son téléphone devant un livre ouvert et son sac vide."
+  },
+  "L’essai de freinage": {
+    "file": "devoirs-19",
+    "alt": "Sous le regard du moniteur, Lucie freine à vélo près de la ligne blanche."
+  },
+  "Le message au répondeur": {
+    "file": "devoirs-20",
+    "alt": "Amir prépare un message vocal en surveillant sa montre."
+  },
+  "Le devoir en pièces détachées": {
+    "file": "devoirs-21",
+    "alt": "Lina remet des bandes de papier en ordre près de l’enveloppe et de la recette."
+  },
+  "Deux épreuves à la piscine": {
+    "file": "devoirs-22",
+    "alt": "Hugo flotte sur le dos pendant que son moniteur le chronomètre au bord de la piscine."
+  },
+  "La révision au café des langues": {
+    "file": "devoirs-23",
+    "alt": "Au café, Farah présente une carte illustrée à Tom pour le faire deviner."
+  },
+  "La panne avant l’envoi": {
+    "file": "devoirs-24",
+    "alt": "Une élève tient une clé USB près de l’ordinateur et de l’imprimante."
+  },
+  "Quatre pains pour l’examen": {
+    "file": "devoirs-25",
+    "alt": "À la boulangerie, Irina regarde son formateur peser un des petits pains."
   }
 }

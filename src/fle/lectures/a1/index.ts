@@ -56,11 +56,11 @@ export const illustratedReadings = { identite, nationalites, metiers, 'a1-l02': 
   'a1-l07': horaires.map(item => item.lecture),
   campus: campus.map(item => item.lecture),
   materiel: materiel.map(item => item.lecture),
+  devoirs: devoirs.map(item => item.lecture),
 }
-const pending = { devoirs, inscription, tempsJournee, rituels, 'a1-l08': toilette, troisRepas, quotidien, outilsBureau, 'a1-l09': collegues, entreprise, 'a1-l10': essayage, cadeaux, couleurs, accessoires, matieres, tenue, 'a1-l11': vegetarien, boissons }
+const pending = { inscription, tempsJournee, rituels, 'a1-l08': toilette, troisRepas, quotidien, outilsBureau, 'a1-l09': collegues, entreprise, 'a1-l10': essayage, cadeaux, couleurs, accessoires, matieres, tenue, 'a1-l11': vegetarien, boissons }
 export const a1Readings = {
   ...illustratedReadings,
-  devoirs: devoirs.map(item => item.lecture),
   inscription: inscription.map(item => item.lecture),
   tempsJournee: tempsJournee.map(item => item.lecture),
   rituels: rituels.map(item => item.lecture),
