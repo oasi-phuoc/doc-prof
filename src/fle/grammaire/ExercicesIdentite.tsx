@@ -35,9 +35,10 @@ export function IdentityAnswers({correction, quantity}:{correction:boolean, quan
   </div>
 }
 
-export function IdentityQuestionWriting({correction, quantity}:{correction:boolean, quantity?:number}) {
-  const count = Math.max(1,Math.min(identityQuestions.length-3,Math.round(quantity ?? 3)))
-  const rows = identityQuestions.slice(count,count+3)
+export function IdentityQuestionWriting({correction, quantity, start}:{correction:boolean, quantity?:number, start?:number}) {
+  const begin = Math.max(0, Math.min(identityQuestions.length - 1, Math.round(start ?? 3)))
+  const count = Math.max(1, Math.min(identityQuestions.length - begin, Math.round(quantity ?? 3)))
+  const rows = identityQuestions.slice(begin, begin + count)
   if (!rows.length) return null
   return <div className="fd-identity-lines">
     {rows.map(([question,answer],i)=><div key={question}>

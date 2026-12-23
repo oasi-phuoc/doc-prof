@@ -16,8 +16,8 @@ export type Training = {
 export type Session = { stage: number, tasks: { id: number, batch: number }[] }
 
 const grammar = [
-  ['Je découvre', 'Lis la règle et les exemples à voix haute.', 'Entoure dans les phrases les formes de la liste.'],
-  ['Je reconnais', 'Entoure la bonne forme.', 'Associe chaque phrase à une forme de la liste.'],
+  ['Je découvre', 'Lis la règle et les exemples à voix haute.', 'Entoure le verbe et souligne le sujet.'],
+  ['Je reconnais', 'Associe chaque phrase à une forme de la liste.'],
   ['Je comprends', 'La phrase convient-elle ? Écris oui ou non et explique ton choix.'],
   ['Je construis', 'Remets les groupes dans l’ordre.', 'Complète chaque phrase.'],
   ['J’écris', 'Corrige la partie en gras et réécris la phrase.', 'Écris les phrases dictées par ton professeur.'],
