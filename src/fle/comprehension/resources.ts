@@ -12,7 +12,17 @@ export function readingQuestion(child:GrammarReadingQuestion,text:string) {
   const answer=child.answers[0]
   const others=child.options?.filter(o=>!child.answers.includes(o.text)).map(o=>o.text)??[]
   const q=question([child.prompt,answer,...others],text,child.response==='choice'?'qcm_texte':'lignes')
-  return {...q,answer:child.answers.join(' / ')}
+  const images=child.imageOptions?.map(option=>({
+    text:option.alt??'',image:option.image,correct:child.answers.includes(option.alt??''),
+  }))
+  return {
+    ...q,
+    image:child.image,
+    choices:child.options?.map(option=>({text:option.text,correct:child.answers.includes(option.text)}))??q.choices,
+    ...(images?.length ? {images} : {}),
+    initial:child.response==='short'?'lignes':images?.length?'qcm_image':'qcm_texte',
+    answer:child.answers.join(' / '),
+  }
 }
 
 function expandedReading(unit:Reading) {
@@ -48,10 +58,11 @@ function audioPool(key:string, all:ReturnType<typeof listeningPool>):Pool {
 function audioRow(q:TcfQuestion):Question {
   if(q.type_reponse==='qcm_texte')return fromTcf(q)
   const images=q.type_reponse==='qcm_image'?q.choix:q.formes?.qcm_image?.choix
-  const answer=(q.type_reponse==='lignes'?q.reponse_modele:q.formes?.lignes?.reponse_modele)
-    || images?.find(c=>c.correct)?.alt || ''
+  const activeAnswer=q.type_reponse==='lignes'?q.reponse_modele
+    :images?.find(c=>c.correct)?.alt
+  const answer=activeAnswer || q.formes?.lignes?.reponse_modele || ''
   return {
-    prompt:q.enonce,answer,initial:q.type_reponse,
+    prompt:q.enonce,answer,initial:q.type_reponse,image:q.image,
     choices:q.formes?.qcm_texte?.choix.map(c=>({text:c.texte,correct:!!c.correct}))??[],
     images:images?.map(c=>({text:c.alt??'',correct:!!c.correct,image:c.image})),
   }
@@ -59,6 +70,7 @@ function audioRow(q:TcfQuestion):Question {
 
 function editAudio(source:TcfQuestion, row:Question, edit?:QuestionEdit):TcfQuestion {
   if(!edit)return source
+  if(edit.tcf)return {...source,...edit.tcf,audio:source.audio}
   const q=editedQuestion(row,edit)
   const enonce=q.prompt
   if(q.answer===row.answer)return {...source,enonce}
@@ -100,6 +112,26 @@ export function readingItems(choice:CommunicationChoice, config:PageConfig, q:Gr
     const child=children[i]
     const edit=edits?.[i]
     if(!edit)return child
+    if(edit.tcf) {
+      const source=edit.tcf
+      const textChoices=source.type_reponse==='qcm_texte'?source.choix:source.formes?.qcm_texte?.choix
+      const imageChoices=source.type_reponse==='qcm_image'?source.choix:source.formes?.qcm_image?.choix
+      const choices=textChoices?.map(option=>({id:option.id,text:option.texte})) ??
+        imageChoices?.map(option=>({id:option.id,text:option.alt??''}))
+      const activeAnswer=source.type_reponse==='lignes'?source.reponse_modele
+        :source.type_reponse==='qcm_image'?imageChoices?.find(option=>option.correct)?.alt
+          :textChoices?.find(option=>option.correct)?.texte
+      const answer=activeAnswer ?? source.formes?.lignes?.reponse_modele
+      return {
+        ...child,
+        prompt:source.enonce,
+        image:source.image,
+        answers:[answer??child.answers[0]??''],
+        response:source.type_reponse==='lignes'?'short' as const:'choice' as const,
+        options:choices,
+        imageOptions:imageChoices?.map(option=>({id:option.id,image:option.image,alt:option.alt})),
+      }
+    }
     const prompt=edit.prompt??child.prompt
     const answer=edit.answer
     if(!answer || answer===rows[i].answer)return {...child,prompt}

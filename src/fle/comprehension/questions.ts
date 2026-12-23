@@ -9,9 +9,10 @@ export type Choice = { text: string, correct: boolean, image?: string }
 export type Question = {
   prompt: string, answer: string, choices: Choice[], initial: TcfTypeReponse
   images?: Choice[]
+  image?: string
   track?: number
 }
-export type QuestionEdit = Partial<Pick<Question,'prompt'|'answer'>>
+export type QuestionEdit = Partial<Pick<Question,'prompt'|'answer'>> & { tcf?: TcfQuestion }
 export type QuestionEdits = Record<number, QuestionEdit>
 export type Picked = { key: string, ids: number[], edits?: QuestionEdits }
 
@@ -19,6 +20,32 @@ export type Picked = { key: string, ids: number[], edits?: QuestionEdits }
 // après une permutation ou une désélection temporaire de la question.
 export function editedQuestion(q:Question, edit?:QuestionEdit):Question {
   if (!edit) return q
+  if (edit.tcf) {
+    const source = edit.tcf
+    const textChoices = source.type_reponse === 'qcm_texte' ? source.choix : source.formes?.qcm_texte?.choix
+    const imageChoices = source.type_reponse === 'qcm_image' ? source.choix : source.formes?.qcm_image?.choix
+    const choices = textChoices?.map(choice => {
+      const previous = q.choices.find(item => item.text.trim().toLowerCase() === choice.texte.trim().toLowerCase())
+      return { text: choice.texte, correct: Boolean(choice.correct), ...(previous?.image && { image: previous.image }) }
+    })
+    const images = imageChoices?.map(choice => {
+      const previous = q.images?.find(item => item.image === choice.image)
+      return { text: choice.alt ?? previous?.text ?? '', image: choice.image, correct: Boolean(choice.correct) }
+    })
+    const answer = source.type_reponse === 'lignes' ? source.reponse_modele
+      : source.type_reponse === 'qcm_image' ? imageChoices?.find(choice => choice.correct)?.alt
+        : textChoices?.find(choice => choice.correct)?.texte
+    const responseAnswer = answer ?? source.formes?.lignes?.reponse_modele
+    return {
+      ...q,
+      prompt: source.enonce,
+      answer: responseAnswer ?? q.answer,
+      choices: choices ?? q.choices,
+      images: images?.length ? images : undefined,
+      image: source.image,
+      initial: source.type_reponse,
+    }
+  }
   const prompt=edit.prompt ?? q.prompt
   if (!edit.answer || edit.answer===q.answer) return {...q,prompt}
   const answer=edit.answer
@@ -170,12 +197,12 @@ export function fromTcf(q:TcfQuestionQcmTexte, illustrated=false):Question {
   const images=stock?.length && stock.every(c=>c.image) && stock.filter(c=>c.correct).length===1
     ? stock.map(c=>({text:c.alt??'',image:c.image,correct:!!c.correct}))
     : imageChoices(choices)
-  return {prompt:q.enonce,choices,images,initial:illustrated && images?'qcm_image':'qcm_texte',
-    answer:q.formes?.lignes?.reponse_modele || choices.find(c=>c.correct)?.text || ''}
+  return {prompt:q.enonce,choices,images,image:q.image,initial:illustrated && images?'qcm_image':'qcm_texte',
+    answer:choices.find(c=>c.correct)?.text || q.formes?.lignes?.reponse_modele || ''}
 }
 
 export function asTcf(q:Question):TcfQuestionQcmTexte {
-  return { enonce:q.prompt,type_reponse:'qcm_texte',
+  return { enonce:q.prompt,image:q.image,type_reponse:'qcm_texte',
     choix:q.choices.map((c,i)=>({id:String(i+1),texte:c.text,correct:c.correct})),
     formes:{lignes:{nb_lignes:1,reponse_modele:q.answer},
       ...(q.images && {qcm_image:{choix:q.images.map((c,i)=>({id:String(i+1),image:c.image!,alt:c.text,correct:c.correct}))}}),

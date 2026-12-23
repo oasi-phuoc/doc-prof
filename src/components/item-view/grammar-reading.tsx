@@ -1,5 +1,3 @@
-import { useContext } from 'react'
-import { FleForms } from '@/fle/comprehension/forms'
 import { FleQuestion } from '@/fle/comprehension/QuestionList'
 import { readingQuestion } from '@/fle/comprehension/resources'
 import type {PreviewMode} from '@/math/types'
@@ -10,7 +8,6 @@ import { GrammarSentence } from './grammar-fields'
 import { renderActivityPrompt } from '@/components/sheet-copy'
 
 export function GrammarReadingView({question:q,mode}:{question:GrammarQuestion;mode:PreviewMode}) {
-  const forms=useContext(FleForms)
   const u=q.unit,corrected=mode==='answers'
   if (u.kind!=='reading') return null
   const illustrated = u.source.partition === 'daily-illustrated'
@@ -22,7 +19,7 @@ export function GrammarReadingView({question:q,mode}:{question:GrammarQuestion;m
       <div className="grammar-reading-text">{u.text}</div><GrammarImageSupports supports={u.imageSupports}/>
     </>}
   </div>
-  if(forms && !child.writingTask)return <div className="grammar-question grammar-reading-question" data-reading-question-id={child.id}>
+  if(!child.writingTask)return <div className="grammar-question grammar-reading-question" data-reading-question-id={child.id}>
     <FleQuestion q={readingQuestion(child,u.text)} slot={0} correction={corrected}/>
     {corrected && <p className="grammar-explanation">{child.explanation}</p>}
   </div>

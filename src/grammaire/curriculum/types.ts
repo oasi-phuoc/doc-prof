@@ -39,6 +39,8 @@ export type GrammarReadingQuestion = {
   id: string; prompt: string; answers: string[]; explanation: string; evidence: string[]
   writingTask?: {information:string;form:'closed'|'open'|'quel';rubric:GrammarCriterion[]}
   response: 'choice' | 'short'; options?: GrammarChoice[]
+  image?: string
+  imageOptions?: Array<{id:string;image:string;alt?:string}>
 }
 export type GrammarUnit = BaseUnit & (
   | { kind: 'completion'; options: GrammarChoice[] }

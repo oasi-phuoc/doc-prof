@@ -1,11 +1,13 @@
-import { ActivityInstruction, ActivityQuestions, type QuestionActions } from '@/components/generator/ActivityQuestions'
+import { ActivityInstruction, ActivityQuestions, QuestionLockIcon, type QuestionActions } from '@/components/generator/ActivityQuestions'
+import { ActivityRecordings } from '@/components/generator/ActivityRecordings'
 import { tcfExerciseAudioRefs } from './download-audios'
-import { createRng, randomSeed } from '@/math/rng'
+import { createRng, randomSeed, shuffle } from '@/math/rng'
+import { createPortal } from 'react-dom'
 import { drawTpfPlacementExercise, tpfPlacementExercises } from './tpf-content'
 import { tpfPlacementTask } from './tpf-placement'
 import { refreshThreeThemeQuestions } from './three-themes-questions'
 import { markMotATrouver, resetMotsATrouver } from './texte-images-editing'
-import { useMemo, useRef, useState } from 'react'
+import { useContext, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { SelectBox } from '@/components/generator/SelectBox'
 import { RefreshIcon } from '@/components/generator/WorksheetSheet'
 import type { ExerciseBlock } from '@/math/types'
@@ -14,6 +16,7 @@ import { tcfCoConsigneForExercise, tcfCoConsigneForType } from './consignes'
 import { isAssociationAnnonce } from './association-documents'
 import { tcfCoQuestionBank } from './co-questions'
 import { canRerollTcfExercise, isGroupedTcfAudio } from './co-regeneration'
+import { QuestionEditorPanel } from '@/fle/comprehension/forms'
 import {
   applyAssociationDialogueSlot,
   applyAudioSlotFromEntry,
@@ -34,12 +37,9 @@ import {
 import { AudioField, ImageField, LinesField, NumberField, TextField } from './fields'
 import {
   limitTcfCeQuestions,
-  tcfCeQuestionGroups,
   tcfCeDefaultQuestionCount,
-  tcfFreeQuestions,
+  tcfBankQuestionKey,
   tcfQuestionKey,
-  tcfSelectedBankQuestions,
-  toggleTcfBankQuestion,
 } from './ce-questions'
 import { drawTcfSeries } from './draw-series'
 import { limitCfrReadingPair } from './cfr-ce-documents'
@@ -60,6 +60,7 @@ import type {
   TcfPoTheme,
   TcfReplique,
   TcfTypeExercice,
+  TcfTypeReponse,
 } from './types'
 
 function tcfQuestionActions<T extends TcfQuestion>(questions: T[], index: number, save: (questions: T[]) => void, canRemove: boolean): QuestionActions {
@@ -76,6 +77,228 @@ function tcfQuestionActions<T extends TcfQuestion>(questions: T[], index: number
     })),
     remove: canRemove && !question.libreLocked && questions.length > 1 ? () => save(questions.toSpliced(index, 1)) : undefined,
   }
+}
+
+function TcfBankQuestionPicker({ exercise, bank, reponses, audioCount, live, scored, onChange }: {
+  exercise: TcfExercise
+  bank: TcfExercise
+  reponses: readonly TcfTypeReponse[]
+  audioCount?: number
+  live: boolean
+  scored: boolean
+  onChange: (questions: TcfQuestion[]) => void
+}) {
+  const panel = useContext(QuestionEditorPanel)
+  const [editing, setEditing] = useState<string>()
+  const [drag, setDrag] = useState<{ from: number; to: number } | null>(null)
+  const bankKeys = new Set(bank.questions.map(tcfQuestionKey))
+  const isBankQuestion = (question: TcfQuestion) =>
+    (!question.libreId || Boolean(question.libreSourceKey || question.sourceKey)) &&
+    bankKeys.has(tcfQuestionKey(question))
+  const selectedKeys = new Set(exercise.questions.filter(isBankQuestion).map(tcfQuestionKey))
+  const selectedBankCount = selectedKeys.size
+  const audioSources = tcfExerciseAudioRefs(exercise)
+  const selected = exercise.questions.map((question, index) => ({
+    question, index, key: question.libreId ?? `${tcfQuestionKey(question)}-${index}`,
+    bankKey: tcfQuestionKey(question), bank: isBankQuestion(question),
+  }))
+  const available = bank.questions.flatMap(question => {
+    const bankKey = tcfQuestionKey(question)
+    return selectedKeys.has(bankKey) ? [] : [{ question, index: -1, key: bankKey, bankKey, bank: true }]
+  })
+
+  function update(questions: TcfQuestion[]) {
+    onChange(questions)
+  }
+
+  function move(from: number, to: number) {
+    if (from === to || to < 0 || to >= exercise.questions.length) return
+    const next = exercise.questions.slice()
+    next.splice(to, 0, ...next.splice(from, 1))
+    update(next)
+  }
+
+  function target(event: PointerEvent<HTMLButtonElement>) {
+    const list = event.currentTarget.closest('.fq-picks')!
+    const { top, bottom } = list.getBoundingClientRect()
+    if (event.clientY < top + 18) list.scrollTop -= 12
+    if (event.clientY > bottom - 18) list.scrollTop += 12
+    const rows = Array.from(list.querySelectorAll<HTMLElement>('.fq-selected'))
+    const position = rows.findIndex(row => row.getBoundingClientRect().bottom > event.clientY)
+    return position < 0 ? exercise.questions.length - 1 : position
+  }
+
+  function removeQuestion(index: number) {
+    const question = exercise.questions[index]!
+    const sameTrack = exercise.questions.some((other, otherIndex) =>
+      otherIndex !== index && (other.audio ?? 1) === (question.audio ?? 1))
+    if (question.libreLocked || !sameTrack) return
+    update(exercise.questions.filter((_, position) => position !== index))
+  }
+
+  function toggleBankQuestion(question: TcfQuestion, checked: boolean, selectedIndex: number) {
+    if (checked) {
+      removeQuestion(selectedIndex)
+      return
+    }
+    if (!selectedKeys.has(tcfQuestionKey(question))) update([...exercise.questions, question])
+  }
+
+  function resize(count: number) {
+    if (!Number.isInteger(count) || count < 0 || count > bank.questions.length) return
+    if (count > selectedBankCount) {
+      const additions = available.slice(0, count - selectedBankCount).map(row => row.question)
+      update([...exercise.questions, ...additions])
+    } else if (count < selectedBankCount) {
+      const questions = exercise.questions.slice()
+      let remove = selectedBankCount - count
+      for (let index = questions.length - 1; index >= 0 && remove > 0; index--) {
+        const question = questions[index]!
+        if (!isBankQuestion(question)) continue
+        const sameTrack = questions.some((other, position) =>
+          position !== index && (other.audio ?? 1) === (question.audio ?? 1))
+        if (question.libreLocked || !sameTrack) continue
+        questions.splice(index, 1)
+        remove--
+      }
+      update(questions)
+    }
+  }
+
+  function mix() {
+    const current = exercise.questions.filter(isBankQuestion)
+    const mixed = shuffle(createRng(randomSeed()), current)
+    if (mixed.every((question, index) => question === current[index])) mixed.push(mixed.shift()!)
+    let position = 0
+    update(exercise.questions.map(question => isBankQuestion(question) ? mixed[position++]! : question))
+  }
+
+  const editingIndex = exercise.questions.findIndex(question =>
+    (question.libreId ?? tcfQuestionKey(question)) === editing)
+  const editingQuestion = editingIndex >= 0 ? exercise.questions[editingIndex] : undefined
+  const content = <div className="tcf-bank-question-picker">
+    {editingQuestion && <section className="fq-rich-editor" aria-label={`Modifier la question ${editingIndex + 1}`}>
+      <div className="fq-rich-editor-actions">
+        <b>Question {editingIndex + 1}</b>
+        <button type="button" className="button secondary" onClick={() => setEditing(undefined)}>Fermer</button>
+      </div>
+      <QuestionEditor index={editingIndex} question={editingQuestion} reponses={reponses}
+        audioCount={audioCount} live={live} scored={scored} hideQuestionRemove
+        onChange={next => update(exercise.questions.map((question, index) => index === editingIndex ? next : question))}
+        onRemove={() => { removeQuestion(editingIndex); setEditing(undefined) }} />
+    </section>}
+    <details className="fd-editor fq-picker" open>
+      <summary>Questions · {exercise.questions.length} sélectionnées · {selectedBankCount} sur {bank.questions.length} de la banque
+        <button type="button" className="fq-shuffle" aria-label="Mélanger les questions" title="Mélanger les questions"
+          disabled={selectedBankCount < 2} onClick={event => { event.preventDefault(); mix() }}>
+          Mélanger
+        </button>
+      </summary>
+      <div className="fd-quantity">
+        <button type="button" aria-label="Retirer une question" disabled={selectedBankCount === 0}
+          onClick={() => resize(selectedBankCount - 1)}>−</button>
+        <input className="pill-input" aria-label="Nombre de questions" type="number" min={0} max={bank.questions.length}
+          value={selectedBankCount} onChange={event => resize(event.target.valueAsNumber)} />
+        <button type="button" aria-label="Ajouter une question" disabled={selectedBankCount === bank.questions.length}
+          onClick={() => resize(selectedBankCount + 1)}>+</button>
+      </div>
+      <p className="fd-limit">Cochez les questions à conserver. Faites glisser la poignée ou utilisez les flèches ↑ et ↓ pour les déplacer.</p>
+      <div className="fq-picks">
+        {[...selected, ...available].map(row => {
+          const checked = row.index >= 0
+          const number = checked ? row.index + 1 : undefined
+          const lastInTrack = checked && !exercise.questions.some((other, index) =>
+            index !== row.index && (other.audio ?? 1) === (row.question.audio ?? 1))
+          const drop = drag && number !== undefined && number - 1 === drag.to && drag.from !== drag.to
+            ? drag.to < drag.from ? 'above' : 'below' : undefined
+          return <div key={row.key} className={checked ? 'fq-selected' : undefined} data-drop={drop}
+            data-dragging={drag?.from === row.index || undefined}>
+            <label>
+              <input type="checkbox" checked={checked} disabled={checked &&
+                (Boolean(row.question.libreLocked) || Boolean(lastInTrack))}
+                onChange={() => toggleBankQuestion(row.question, checked, row.index)} />
+              <span>
+                {number !== undefined && <b>{number}. </b>}
+                {row.question.audio && (audioCount ?? 0) > 1 ? `Audio ${row.question.audio} · ` : ''}
+                {row.question.enonce.trim() || `Question ${row.index + 1}`}
+              </span>
+            </label>
+            {checked && audioSources[(row.question.audio ?? 1) - 1] &&
+              <ActivityRecordings sources={[audioSources[(row.question.audio ?? 1) - 1]!]} />}
+            {checked && live && <button type="button" className="activity-question-lock"
+              aria-label={row.question.libreLocked ? `Déverrouiller la question ${number}` : `Verrouiller la question ${number}`}
+              aria-pressed={Boolean(row.question.libreLocked)} title={row.question.libreLocked ? 'Déverrouiller' : 'Verrouiller'}
+              onClick={() => update(exercise.questions.with(row.index, {
+                ...row.question, libreLocked: !row.question.libreLocked,
+              }))}>
+              <QuestionLockIcon locked={Boolean(row.question.libreLocked)} />
+            </button>}
+            {checked && <button type="button" className="fq-edit" aria-label={`Modifier la question ${number}`}
+              title={`Modifier la question ${number}`} onClick={() => {
+                const needsStableSource = row.bank && !row.question.libreSourceKey
+                const question = row.question.libreId && !needsStableSource ? row.question : {
+                  ...row.question,
+                  libreId: row.question.libreId ?? crypto.randomUUID(),
+                  ...(needsStableSource ? { libreSourceKey: tcfBankQuestionKey(row.question) } : {}),
+                }
+                if (question !== row.question) update(exercise.questions.with(row.index, question))
+                setEditing(question.libreId ?? tcfQuestionKey(question))
+                panel?.show('content')
+              }}>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none"
+                stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M14 5l5 5M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z" />
+              </svg>
+            </button>}
+            {checked && <button type="button" className="fq-edit" aria-label={`Dupliquer la question ${number}`}
+              title={`Dupliquer la question ${number}`} onClick={() => update(exercise.questions.toSpliced(row.index + 1, 0, {
+                ...row.question, libreId: crypto.randomUUID(), libreLocked: undefined,
+                libreSourceKey: undefined, sourceKey: undefined,
+              }))}>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none"
+                stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M8 8h12v12H8zM4 16V4h12" />
+              </svg>
+            </button>}
+            {checked && <button type="button" className="fq-grip" disabled={exercise.questions.length < 2}
+              aria-label={`Déplacer la question ${number}`} title="Glisser ou utiliser les flèches ↑ et ↓"
+              onKeyDown={event => {
+                if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return
+                event.preventDefault()
+                move(row.index, row.index + (event.key === 'ArrowUp' ? -1 : 1))
+              }}
+              onPointerDown={event => {
+                if (!event.isPrimary || event.button !== 0) return
+                event.currentTarget.setPointerCapture(event.pointerId)
+                setDrag({ from: row.index, to: row.index })
+              }}
+              onPointerMove={event => {
+                if (drag && event.currentTarget.hasPointerCapture(event.pointerId))
+                  setDrag({ ...drag, to: target(event) })
+              }}
+              onPointerUp={event => {
+                if (drag && event.currentTarget.hasPointerCapture(event.pointerId)) move(drag.from, target(event))
+                setDrag(null)
+              }}
+              onLostPointerCapture={() => setDrag(null)} onPointerCancel={() => setDrag(null)}>
+              <svg viewBox="0 0 16 24" width="16" height="24" aria-hidden="true" fill="currentColor">
+                {[5, 12, 19].map(y => <g key={y}><circle cx="5" cy={y} r="1.7" /><circle cx="11" cy={y} r="1.7" /></g>)}
+              </svg>
+            </button>}
+          </div>
+        })}
+      </div>
+      <button type="button" className="tcf-btn" onClick={() => {
+        const last = exercise.questions[exercise.questions.length - 1]
+        update([...exercise.questions, {
+          ...emptyTcfQuestion(last?.type_reponse ?? reponses[0] ?? 'qcm_texte'),
+          libreId: crypto.randomUUID(),
+          ...(audioCount ? { audio: last?.audio ?? 1 } : {}),
+        }])
+      }}>+ ajouter une question libre</button>
+    </details>
+  </div>
+  return panel?.target ? createPortal(content, panel.target) : content
 }
 
 type EditorPatch = Pick<ExerciseBlock, 'tcfExercise' | 'tcfBankId' | 'tcfScenario' | 'tcfAudioPickMode' | 'tcfFormModes' |
@@ -1219,7 +1442,7 @@ export function TcfExerciseEditor({
   const bankSource = useMemo(() => {
     if (!selected || fixedStructure || (selected.competence !== 'CE' && selected.competence !== 'CO')) return undefined
     if (hasNativeSource) {
-      const source = questionBank ?? fallbackExercise
+      const source = questionBank ?? (selected.competence === 'CO' ? tcfCoQuestionBank(selected, coAudioEntries) : undefined) ?? fallbackExercise
       return source?.id === selected.id && source.type_exercice === selected.type_exercice ? source : undefined
     }
     if (selected.competence === 'CO') return tcfCoQuestionBank(selected, coAudioEntries) ?? bank.find(({ id }) => id === selected.id)
@@ -1230,7 +1453,6 @@ export function TcfExerciseEditor({
     () => live && selected ? identifyTcfQuestions(selected, bankSource) : selected,
     [selected, live, bankSource],
   )
-  const isCeBankPicker = !live && !assessment && !isGrammaire && !placement && competence === 'CE' && Boolean(bankSource)
   const scenarioAudioPaths = useMemo(
     () =>
       new Set(
@@ -1337,6 +1559,8 @@ export function TcfExerciseEditor({
   const scoresAssociation = assessment === 'custom' && exercise.type_exercice === 'annonce' && isAssociationAnnonce(exercise)
   const isSixCourts = exercise.type_exercice === 'six_courts'
   const isImageChoice = exercise.type_exercice === 'images_a_reconnaitre'
+  const isBankQuestionPicker = !assessment && !fixedStructure && !isGrammaire && !placement && !isSixCourts &&
+    !isImageChoice && !scoresAssociation && usesQuestions && Boolean(bankSource?.questions.length)
   const canDrawTracks = live && !hasNativeSource && !placement && !fixedStructure && isGroupedTcfAudio(exercise)
   const audioCount =
     exercise.type_exercice === 'six_courts' || exercise.type_exercice === 'trois_moyens'
@@ -1478,95 +1702,12 @@ export function TcfExerciseEditor({
             />
           ) : null}
 
-          {usesQuestions && !hideQuestions && (live || isCeBankPicker) && bankSource && bankSource.questions.length > 0 && !scoresAssociation ? (
-            <>
-              <details className="libre-theory-block">
-                <summary>
-                  Questions de la banque ({tcfSelectedBankQuestions(exercise, bankSource).length} / {bankSource.questions.length})
-                </summary>
-                {tcfCeQuestionGroups(bankSource.questions).map(({ label, questions }) => (
-                  <div key={label} className="tcf-bank-question-group">
-                    {label && <b>{label} ({questions.length})</b>}
-                    <ul className="tcf-bank-question-list" aria-label={label || 'Questions de la banque'}>
-                      {questions.map((q, i) => {
-                        const key = tcfQuestionKey(q)
-                        const selected = exercise.questions.find((eq) => tcfQuestionKey(eq) === key)
-                        const checked = selected != null
-                        const lastInTrack = checked && !exercise.questions.some((eq) => eq !== selected && eq.audio === selected.audio)
-                        const preview = q.enonce.trim() || `Question ${i + 1}`
-                        return (
-                          <li key={`${key}-${i}`}>
-                            <label className="tcf-bank-question-toggle">
-                              <input
-                                type="checkbox"
-                                checked={checked}
-                                disabled={checked && (Boolean(selected.libreLocked) || lastInTrack)}
-                                onChange={() => set({
-                                  ...exercise,
-                                  questions: toggleTcfBankQuestion(exercise, bankSource, q, !checked),
-                                })}
-                              />
-                              <span>
-                                {q.audio && (audioCount ?? 0) > 1 ? `Audio ${q.audio} · ` : ''}{preview}
-                                {q.lecture?.illustration && <small className="tcf-bank-image-note">
-                                  {q.formes?.qcm_image ? 'QCM image disponible'
-                                    : q.image || q.images?.length ? 'Image de contexte'
-                                    : `Illustration possible — ${q.lecture.illustration}`}
-                                </small>}
-                              </span>
-                            </label>
-                          </li>
-                        )
-                      })}
-                    </ul>
-                  </div>
-                ))}
-              </details>
-              {!live && <>
-              <b>Questions libres ({tcfFreeQuestions(exercise, bankSource).length})</b>
-              {tcfFreeQuestions(exercise, bankSource).map((q, freeIndex) => {
-                const absoluteIndex = exercise.questions.findIndex(
-                  (eq) => eq === q || tcfQuestionKey(eq) === tcfQuestionKey(q),
-                )
-                const index = absoluteIndex >= 0 ? absoluteIndex : freeIndex
-                return (
-                  <QuestionEditor
-                    key={`free-${index}-${tcfQuestionKey(q)}`}
-                    index={index}
-                    question={q}
-                    reponses={meta?.reponses ?? []}
-                    audioCount={audioCount}
-                    onChange={(next) =>
-                      set({
-                        ...exercise,
-                        questions: exercise.questions.map((x, k) => (k === index ? next : x)),
-                      })
-                    }
-                    onRemove={() =>
-                      set({
-                        ...exercise,
-                        questions: exercise.questions.filter((_, k) => k !== index),
-                      })
-                    }
-                  />
-                )
-              })}
-              <button
-                type="button"
-                className="tcf-btn"
-                onClick={() => {
-                  const next = emptyTcfQuestion(
-                    meta ? tcfDefaultTypeReponse(meta.competence) : 'qcm_texte',
-                  )
-                  set({ ...exercise, questions: [...exercise.questions, next] })
-                }}
-              >
-                + ajouter une question libre
-              </button>
-              </>}
-            </>
+          {!hideQuestions && isBankQuestionPicker && bankSource ? (
+            <TcfBankQuestionPicker exercise={exercise} bank={bankSource} reponses={questionReponses}
+              audioCount={audioCount} live={live} scored={scored && !scoresAssociation}
+              onChange={questions => set({ ...exercise, questions })} />
           ) : null}
-          {!hideQuestions && usesQuestions && (live || !isCeBankPicker) && !isSixCourts ? (
+          {!hideQuestions && usesQuestions && !isBankQuestionPicker && !isSixCourts ? (
             <>
               <ActivityQuestions as="div" items={exercise.questions}
                 audio={(q) => {

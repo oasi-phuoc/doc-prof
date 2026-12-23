@@ -22,6 +22,7 @@ export function QuestionEditor({
   hideQuestionImage = false,
   hideFormsHint = false,
   hideQuestionRemove = false,
+  hidePoints = false,
   fixedStructure = false,
   exactPoints = false,
   live = false,
@@ -40,6 +41,7 @@ export function QuestionEditor({
   hideFormsHint?: boolean
   /** Pour garder une question obligatoire par audio. */
   hideQuestionRemove?: boolean
+  hidePoints?: boolean
   fixedStructure?: boolean
   exactPoints?: boolean
   live?: boolean
@@ -122,7 +124,7 @@ export function QuestionEditor({
       ) : null}
       <TextField label="Énoncé" value={q.enonce} multiline rows={2} onChange={(enonce) => onChange({ ...q, enonce })} />
       <div className="tcf-row">
-        {(!live || scored) && !fixedStructure && <NumberField
+        {!hidePoints && (!live || scored) && !fixedStructure && <NumberField
           label={exactPoints ? 'Points de la question' : 'Points (0 = page)'}
           value={q.points ?? 0}
           min={0}
