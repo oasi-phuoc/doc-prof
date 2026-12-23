@@ -122,7 +122,7 @@ export function describe(w: Word) {
   const partitive = known && mass.has(bare) ? (elide(bare) ? 'de l’' : female ? 'de la ' : 'du ') : ''
   const several = noun && one && !mass.has(bare) && !noNumber.has(bare) && !country ? many ? bare : plural(one) : undefined
   const singular = several && one ? (elide(one) ? 'l’' : female ? 'la ' : 'le ') + one : ''
-  const gloss = country ? 'Pays d’une personne de nationalité ' + country.feminine : entry?.[0] ?? w.clue
+  const gloss = w.question?.trim() || (country ? 'Pays d’une personne de nationalité ' + country.feminine : entry?.[0] ?? w.clue)
   const phrase = country ? 'Je suis ' + country.masculine + '. Mon pays, c’est ' + prefix + '~.' : entry?.[1]
   const pieces = oralParts(bare)
   const parts = pieces.length > 1 && pieces.join('') === bare.replaceAll(' ','') ? pieces : []

@@ -12,7 +12,7 @@ function prompt(word: string) {
 export function IllustratedClue({ card, alt = '' }: { card: Word, alt?: string }) {
   return <span className="fd-illustrated-clue">
     {card.image && <img src={card.image} alt={alt}/>}
-    {card.clue}
+    {card.question ?? card.clue}
   </span>
 }
 
@@ -32,7 +32,7 @@ export function WordCards({ list, words, exercise, draw, correction }: Props) {
     <div className={'fd-cards' + (compact ? ' fd-compact' : '')}>{cards.map((w,i) => {
       const ambiguous = choices.some(c => c !== w && c.image === w.image)
       return <figure key={i}>
-        {exercise && w.clue ? <IllustratedClue card={w}/> : w.image ?
+        {exercise && (w.question || w.clue) ? <IllustratedClue card={w}/> : w.image ?
           <img src={w.image} alt={exercise ? '' : libelleMot(w.word)}/> : <p className="fd-clue">{exercise ? prompt(libelleMot(w.word)) : libelleMot(w.word)}</p>}
         {exercise && ambiguous && w.image && <small>{prompt(libelleMot(w.word))}</small>}
         {exercise ? <figcaption>{String.fromCharCode(65+i)}　{correction ?
@@ -57,9 +57,9 @@ export function SelectedPractice({ words, draw, correction, quiz }: Pick<Props, 
       const others = ordered(words.filter(other => other !== w), seed).slice(0, 2)
       const sameImage = others.some(other => w.image && other.image === w.image)
       return <section className="fd-practice" key={i}>
-        {w.clue ? <IllustratedClue card={w}/> : w.image ? <img src={w.image} alt=""/> : <p className="fle-num">{i+1}.</p>}
+        {w.question || w.clue ? <IllustratedClue card={w}/> : w.image ? <img src={w.image} alt=""/> : <p className="fle-num">{i+1}.</p>}
         <div>
-          {choose && (!w.image || sameImage) && !w.clue && <p>{prompt(libelleMot(w.word))}</p>}
+          {choose && (!w.image || sameImage) && !w.question && !w.clue && <p>{prompt(libelleMot(w.word))}</p>}
           {choose ? ordered([w,...others],seed+57).map(option =>
             <p className={correction && w === option ? 'fd-key' : undefined} key={option.word}>
               {correction && w === option ? '☑' : '☐'}　{libelleMot(option.word)}</p>)

@@ -11,7 +11,9 @@ import { limits } from '../entrainement/progression'
 import { grammarRange } from '../grammaire/questions'
 import { batches, minimumQuestions, trainingPlan } from '../entrainement/plan'
 import type { Training } from '../entrainement/catalogue'
-import { useRef, useState } from 'react'
+import { useContext, useRef, useState, type PointerEvent } from 'react'
+import { createPortal } from 'react-dom'
+import { QuestionEditorPanel } from '../comprehension/forms'
 import { SelectBox } from '@/components/generator/SelectBox'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { NumberEntry } from '@/components/generator/NumberEntry'
@@ -49,21 +51,25 @@ function Gallery({ select }: { select: (image: string) => void }) {
   </>
 }
 
-export function WordEditor({ lesson, unit, words, change, onEdit, options }: {
+export function WordEditor({ lesson, unit, words, change, onEdit, options, content }: {
   options?: Options
-  lesson: Course, unit: string, words: Word[], change: (words?: Word[]) => void, onEdit?:(editing:boolean)=>void
+  lesson: Course, unit: string, words: Word[], change: (words?: Word[]) => void, onEdit?:(editing:boolean)=>void,
+  content?: boolean
 }) {
+  const panel = useContext(QuestionEditorPanel)
   const [editing, setEditing] = useState<number>()
   function edit(i?:number) { setEditing(i); onEdit?.(i!=null) }
   const [draft, setDraft] = useState<Word>({word:''})
   const [gallery, openGallery] = useState(false)
   const [filter, search] = useState('')
+  const [drag, setDrag] = useState<{from:number,to:number} | null>(null)
   const bank = wordBank(lesson, unit)
   const key = (w:Word) => w.word.toLocaleLowerCase('fr')
   const selected = new Map(words.map((w,i) => [key(w),i]))
   const pool = [...new Map([...bank,...words].map(w => [key(w),w])).values()]
   const normalize = (value: string) => value.toLocaleLowerCase('fr').normalize('NFD').replace(/\p{M}/gu, '')
   const matches = pool.filter(item => normalize(item.word + " " + libelleMot(item.word)).includes(normalize(filter.trim())))
+  const available = matches.filter(item => !selected.has(key(item)))
   // Saisir « 13 » passe d’abord par « 1 ». Garder les choix faits avant la saisie.
   const beforeInput = useRef<Word[]>(words)
   // Pour agrandir la liste, proposer les mots encore inutilisés avant ceux que l’on a décochés.
@@ -72,49 +78,119 @@ export function WordEditor({ lesson, unit, words, change, onEdit, options }: {
     const priority = (item: Word) => Number(removed.current.has(key(item)))
     change(resizeWords(from, [...pool].sort((a,b) => priority(a)-priority(b)), n))
   }
+  function move(from:number,to:number) {
+    if(from===to || to<0 || to>=words.length)return
+    const next=words.slice()
+    next.splice(to,0,...next.splice(from,1))
+    change(next)
+  }
+  function target(event:PointerEvent<HTMLButtonElement>) {
+    const list=event.currentTarget.closest('.fd-selected-list')!
+    const rows=Array.from(list.querySelectorAll<HTMLElement>('.fd-selected-word'))
+    const position=rows.findIndex(row=>row.getBoundingClientRect().bottom>event.clientY)
+    return position<0 ? words.length-1 : Number(rows[position].dataset.index)
+  }
+  function mix() {
+    if(words.length<2)return
+    const next=shuffle(createRng(randomSeed()),words)
+    if(next.every((word,index)=>word===words[index]))next.push(next.shift()!)
+    change(next)
+  }
   const full = words.length >= pool.length
   const start = (i: number) => { edit(i); setDraft(words[i] ?? { word:'' }); openGallery(false) }
   const duplicate = words.some((w,i) => i !== editing && libelleMot(w.word).toLowerCase() === libelleMot(draft.word).toLowerCase())
-  return <details className="fd-editor" open>
-    <summary>Mots à apprendre ({words.length})</summary>
+  const editor = <details className="fd-editor" open>
+    <summary>Questions · {words.length} sur {pool.length}
+      <button type="button" className="fd-shuffle" aria-label="Mélanger les questions" title="Mélanger les questions"
+        disabled={words.length<2} onClick={event=>{event.preventDefault();mix()}}>Mélanger</button>
+    </summary>
     {editing == null ? <>
       <div className="fd-quantity">
-        <span>Nombre de mots</span>
-        <button type="button" aria-label="Retirer un mot" disabled={words.length <= 1} onClick={() => resize(words.length - 1)}>−</button>
-        <NumberEntry className="pill-input" aria-label="Nombre de mots" min={1} max={pool.length} step={1}
+        <span>Nombre de questions</span>
+        <button type="button" aria-label="Retirer une question" disabled={words.length <= 1} onClick={() => resize(words.length - 1)}>−</button>
+        <NumberEntry className="pill-input" aria-label="Nombre de questions" min={1} max={pool.length} step={1}
           value={words.length} onFocus={() => { beforeInput.current = words }}
           onChange={e => resize(e.currentTarget.valueAsNumber, beforeInput.current)}/>
-        <button type="button" aria-label="Ajouter un mot de la banque" disabled={full} onClick={() => resize(words.length + 1)}>+</button>
+        <button type="button" aria-label="Ajouter une question de la banque" disabled={full} onClick={() => resize(words.length + 1)}>+</button>
       </div>
       <p className="fd-limit">{pool.length} mots dans la banque · {Math.ceil(words.length / wordsPerPage)} {words.length > wordsPerPage ? 'pages' : 'page'} · {wordsPerPage} mots par page au maximum</p>
       <GroupDownload unit={unit} words={options ? lexiconOrder(words,options) : words}/>
+      <p className="fd-limit">Questions de l’exercice · faites glisser la poignée ou utilisez ↑ et ↓ pour les déplacer.</p>
+      <div className="fd-choices fd-selected-list">
+        {words.map((item,index)=>{
+          const drop=drag && index===drag.to && drag.from!==index ? (index<drag.from ? 'above':'below') : undefined
+          return <div key={key(item)} className="fd-selected-word" data-index={index}
+            data-drop={drop} data-dragging={drag?.from===index || undefined}>
+            <label>
+              <input type="checkbox" checked disabled={words.length===1}
+                onChange={()=>{
+                  removed.current.add(key(item))
+                  change(words.filter(w=>key(w)!==key(item)))
+                }}/>
+              {item.image ? <img src={item.image} alt="" loading="lazy"/> : <span className="fd-empty-image"/>}
+              <span><b>{index+1}. </b>{libelleMot(item.word)}
+                {item.question && <small>{item.question}</small>}
+              </span>
+            </label>
+            <Ecoute compact label={libelleMot(item.word)} src={item.audio}/>
+            <button type="button" aria-label={'Modifier la question '+(index+1)}
+              title="Modifier la question, le mot ou l’image"
+              onClick={()=>{start(index);setDraft(item)}}>
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+                <path d="m4 16 12-12a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1zM14 6l4 4"/>
+              </svg>
+            </button>
+            <button type="button" className="fd-word-grip" disabled={words.length<2}
+              aria-label={'Déplacer la question '+(index+1)} title="Glisser ou utiliser les flèches ↑ et ↓"
+              onKeyDown={event=>{
+                if(event.key!=='ArrowUp' && event.key!=='ArrowDown')return
+                event.preventDefault()
+                move(index,index+(event.key==='ArrowUp'?-1:1))
+              }}
+              onPointerDown={event=>{
+                if(!event.isPrimary || event.button!==0)return
+                event.currentTarget.setPointerCapture(event.pointerId)
+                setDrag({from:index,to:index})
+              }}
+              onPointerMove={event=>{if(drag && event.currentTarget.hasPointerCapture(event.pointerId))setDrag({...drag,to:target(event)})}}
+              onPointerUp={event=>{
+                if(drag && event.currentTarget.hasPointerCapture(event.pointerId))move(drag.from,target(event))
+                setDrag(null)
+              }}
+              onLostPointerCapture={()=>setDrag(null)} onPointerCancel={()=>setDrag(null)}>
+              <svg viewBox="0 0 16 24" width="16" height="24" aria-hidden="true" fill="currentColor">
+                {[5,12,19].map(y=><g key={y}><circle cx="5" cy={y} r="1.7"/><circle cx="11" cy={y} r="1.7"/></g>)}
+              </svg>
+            </button>
+          </div>
+        })}
+      </div>
       <div className="fd-pool">
+        <p className="fd-limit">Banque de mots</p>
         <input type="search" placeholder="Rechercher un mot" aria-label="Rechercher un mot" value={filter}
           onChange={event => search(event.currentTarget.value)}/>
         <div className="fd-choices">
-          {matches.map(item => {
-            const index = selected.get(key(item))
-            const checked = index != null
+          {available.map(item => {
             return <div key={key(item)}><label>
-              <input type="checkbox" checked={checked} disabled={checked && words.length === 1}
+              <input type="checkbox" checked={false}
                 onChange={() => {
-                  if (checked) removed.current.add(key(item))
-                  else removed.current.delete(key(item))
-                  change(checked ? words.filter(w => key(w) !== key(item)) : [...words, item])
+                  removed.current.delete(key(item))
+                  change([...words,item])
                 }}/>
               {item.image ? <img src={item.image} alt="" loading="lazy"/> : <span className="fd-empty-image"/>}
               <span>{libelleMot(item.word)}</span>
             </label>
             <Ecoute compact label={libelleMot(item.word)} src={item.audio}/>
-            <button type="button" aria-label={checked ? 'Modifier le mot ' + (index+1) : 'Modifier et ajouter ' + libelleMot(item.word)}
-              title={checked ? 'Modifier le mot et son image' : 'Modifier et ajouter ce mot'}
-              onClick={() => { start(index ?? words.length); setDraft(item) }}>
+            <button type="button" aria-label={'Modifier et ajouter '+libelleMot(item.word)}
+              title="Modifier et ajouter ce mot"
+              onClick={() => { start(words.length); setDraft(item) }}>
               <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
                 <path d="m4 16 12-12a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1zM14 6l4 4"/>
               </svg>
-            </button></div>
+            </button>
+            </div>
           })}
-          {!matches.length && <p>Aucun mot trouvé.</p>}
+          {!available.length && <p>{matches.length ? 'Tous les mots trouvés sont déjà dans l’exercice.' : 'Aucun mot trouvé.'}</p>}
         </div>
       </div>
       <div className="fd-search">
@@ -138,8 +214,12 @@ export function WordEditor({ lesson, unit, words, change, onEdit, options }: {
         <input value={pool.some(w => w.word === draft.word) ? libelleMot(draft.word) : draft.word} maxLength={54} onChange={e => {
           const word = e.target.value
           const exact = pool.find(w => w.word === word.trim() || libelleMot(w.word) === word.trim())
-          setDraft(exact ?? { word, image: draft.image })
+          setDraft(exact ?? { ...draft, word })
         }}/>
+      </label>
+      <label>Question ou indice
+        <textarea value={draft.question ?? ''} maxLength={240}
+          onChange={event=>setDraft({...draft,question:event.currentTarget.value || undefined})}/>
       </label>
       {draft.image && <img className="fd-preview" src={draft.image} alt="Illustration choisie"/>}
       <button type="button" onClick={() => openGallery(!gallery)}>{gallery ? 'Fermer la galerie' : 'Changer l’image'}</button>
@@ -156,6 +236,7 @@ export function WordEditor({ lesson, unit, words, change, onEdit, options }: {
       </div>
     </>}
   </details>
+  return content && panel?.target ? createPortal(editor,panel.target) : editor
 }
 
 export function PracticeSettings({unit,quantity,update,label}:{
@@ -273,6 +354,7 @@ export function Reglages({ lesson, unit, options, update, peer }: {
     {sequence && options.lexiconGroup != null && <p className="fd-limit">Ici, modifier les mots adapte seulement cet exercice.</p>}
     {warning && <p role="alert">Choix conservé. Il faut davantage de mots compatibles pour cet exercice.</p>}
     {(part === 'lexique' && options.view !== 'map' || part === 'vocabulaire') &&
-      <WordEditor lesson={lesson} unit={unit} options={part === 'lexique' ? options : undefined} words={options.words ?? vocabulary(lesson,unit)} change={change}/>}
+      <WordEditor lesson={lesson} unit={unit} options={part === 'lexique' ? options : undefined}
+        content={part === 'vocabulaire'} words={options.words ?? vocabulary(lesson,unit)} change={change}/>}
   </>
 }

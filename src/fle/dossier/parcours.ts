@@ -18,7 +18,7 @@ import { isInvitationUnit, type InvitationUnit } from './invitations'
 import { homeLessons, type HomeUnit } from './logement'
 import { intro, subthemes, type Intro } from './debut'
 
-export type Word = { word: string, image?: string, audio?: string, note?: string, clue?: string }
+export type Word = { word: string, image?: string, audio?: string, note?: string, clue?: string, question?: string }
 export const parts = {
   guide: 'Guide pédagogique', objectifs: 'Objectifs du cours',
   lexique: 'Les mots à apprendre', vocabulaire: 'Exercices de vocabulaire',
