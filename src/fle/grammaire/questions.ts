@@ -17,7 +17,7 @@ export function grammarUnit(activity:FleActivity,unit:string) {
 export function grammarRange(unit:string,id:number,requested?:number) {
   if (unit==='identite' && (id===0 || id===1)) {
     const max = id===0 ? identityVerbs.length : identityQuestions.length
-    return {min:1,max,value:Math.max(1,Math.min(max,Math.round(requested || (id===0 ? 6 : max))))}
+    return {min:1,max,value:Math.max(1,Math.min(max,Math.round(requested || (id===0 ? 8 : max))))}
   }
   const bank = situationBanks.get(unit)
   const initial = id===0 && unit.startsWith('b1-') ? 1 : defaults[id]
@@ -33,7 +33,8 @@ export function grammarStart(id:number) {
 // Le découpage intervient après la sélection des exercices. Les feuilles
 // supplémentaires conservent le même onglet, le même tirage et le même corrigé.
 export function grammarPages(step:Step,unit:string,requested?:number):Step[] {
-  if (step.part!=='grammaire' || !requested || step.session && step.session.tasks.length!==1) return [step]
+  const identityDefault=step.part==='grammaire' && unit==='identite' && !step.session
+  if (step.part!=='grammaire' || !requested && !identityDefault || step.session && step.session.tasks.length!==1) return [step]
   const id = step.session?.tasks[0].id ?? 0
   const total = grammarRange(unit,id,requested).value
   const pages:Step[] = []

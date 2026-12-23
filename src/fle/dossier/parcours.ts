@@ -41,7 +41,7 @@ export type Face = Step & { unit: string, options: Options }
 
 export function stepTitle(step: Step & {options?:Options,unit?:string}) {
   const identity=step.unit==='identite' && step.part==='grammaire'
-  const title = identity && !step.session ? 'Souligner le verbe et réécrire la phrase'
+  const title = identity && !step.session ? 'La bonne forme'
     : identity && step.session?.tasks[0]?.id===1 ? 'Répondre aux questions'
     : step.session ? trainingTitle(step.session,step.options?.training)
     : step.options?.view==='explanation' ? 'Les mots en situation'

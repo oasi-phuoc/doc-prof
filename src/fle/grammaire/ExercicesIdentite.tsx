@@ -6,10 +6,10 @@ import type { GrammarBatch } from './questions'
 export function IdentityVerbs({draw, correction, batch}:{
   draw:number, correction:boolean, batch?:GrammarBatch
 }) {
-  const {offset,length} = batch ?? {offset:0,length:6}
+  const {offset,length} = batch ?? {offset:0,length:8}
   const rows = [...ordered(identityVerbs.slice(0,6),draw), ...ordered(identityVerbs.slice(6),draw)]
   return <>
-    <Consigne text={identityVerbInstruction}/>
+    {offset===0 && <Consigne text={identityVerbInstruction}/>}
     <div className="fd-identity-lines">{rows.slice(offset,offset+length).map(([phrase,verb,a,b],i)=>{
       const [before,after] = phrase.split(verb)
       const choices = ordered([verb,a,b],draw+offset+i+1)

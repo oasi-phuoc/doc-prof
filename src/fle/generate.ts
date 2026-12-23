@@ -88,7 +88,7 @@ export function generateFle(page: PageConfig, seed: number): {
     const unit = unitFor(activity)
     const title = chapter(unit)?.title ?? activity.lesson.title
     const steps = dossierSteps(activity.lesson,unit,options)
-    const sheets = options.grammarRevision
+    const sheets = options.grammarRevision || unit==='identite'
       ? steps.flatMap(step=>grammarPages(step,unit,options.training?.quantity ?? options.practiceQuantity))
       : steps
     const items = sheets.map<MathItem>(step => ({

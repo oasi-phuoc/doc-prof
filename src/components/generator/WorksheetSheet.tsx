@@ -490,7 +490,8 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
           </button>}
         </div>
       </div>
-    const heading = renderHeading(source)
+    const identityContinuation = dossier?.unit==='identite' && dossier.part==='grammaire' && (dossier.grammarBatch?.offset ?? 0)>0
+    const heading = identityContinuation ? undefined : renderHeading(source)
     const widthFor = (block:WorksheetBlock) => block.answerLineAutoWidth ? '100%'
       : block.answerLineWidthPx != null ? String(block.answerLineWidthPx)+'px' : undefined
     const lineWidth = !pairedLesson ? widthFor(blocks[0]) : undefined
