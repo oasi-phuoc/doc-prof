@@ -208,7 +208,7 @@ export function resizeWords(words: Word[], pool: Word[], count: number) {
 export function plan(lesson: Course, unit: string, options: Options): Step[] {
   const defaults = vocabulary(lesson, unit)
   const words = options.words?.length ? options.words : defaults
-  if (options.training && objectives.has(unit)) return trainingPlan(words, options.training)
+  if (options.training && objectives.has(unit)) return trainingPlan(words, options.training, unit)
   const pages = Math.ceil(words.length / (options.view==='explanation' ? definitionsPerPage : wordsPerPage))
   const complete = coreWords(lesson,unit).every(item => words.some(w => w.word === item.word))
   const practice = !!chapter(unit)

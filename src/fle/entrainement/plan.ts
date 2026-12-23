@@ -59,7 +59,7 @@ export function batches(all: Card[], id: number, quantity?:number) {
   return groups
 }
 
-export function trainingPlan(words: Word[], training: Training): Step[] {
+export function trainingPlan(words: Word[], training: Training, unit?:string): Step[] {
   if (training.subject==='vocabulaire' && training.ids?.includes(18)) {
     const ids = training.ids.filter(id=>id!==18)
     training = {...training,ids:ids.length ? ids : [17]}
@@ -67,7 +67,8 @@ export function trainingPlan(words: Word[], training: Training): Step[] {
   if (training.sequence) return a1Plan(words, training)
   const part = training.subject
   const cards = part === 'vocabulaire' ? words.filter(w => w.word.trim()).map(describe) : []
-  const stages = catalogue(part).map(({titles}) => titles.map(({id}) => ({
+  const stages = catalogue(part).map(({titles}) => titles.filter(({id}) =>
+    !(part==='grammaire' && unit==='identite' && id===3)).map(({id}) => ({
     id, count: part === 'grammaire' ? 1 : batches(cards,id,training.quantity).length,
   })).filter(t => t.count))
   const ids = selection(training, stages.flat().map(t => t.id))
@@ -79,7 +80,8 @@ export function trainingPlan(words: Word[], training: Training): Step[] {
       for (let i = 0; i < tasks.length;) {
         // Ne pas mettre sur la même page les deux sens d’une transformation,
         // ni une dictée et sa liste de mots.
-        const separate = part === 'vocabulaire' && [31,32,33,34,43,44,45,48].includes(tasks[i].id)
+        const separate = (part==='grammaire' && unit==='identite' && tasks[i].id===1) ||
+          (part === 'vocabulaire' && [31,32,33,34,43,44,45,48].includes(tasks[i].id))
         const length = separate ? 1 : 2
         sessions.push({stage, tasks:tasks.slice(i,i+length)})
         i += length

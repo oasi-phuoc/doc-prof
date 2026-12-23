@@ -7,7 +7,14 @@ export const identityExpressions: [string,string][] = [
   ['Vous pouvez répéter ?', 'Oui, bien sûr.'],
   ['Enchanté !', 'Ravi de vous connaître !'],
 ]
-export const identityQuestions = identityExpressions.filter(([question])=>question.endsWith('?'))
+
+export const identityQuestions: [string,string][] = [
+  ...identityExpressions.filter(([question])=>question.endsWith('?')),
+  ['Quelle est votre nationalité ?', 'Je suis suisse.'],
+  ['Quel est votre prénom ?', 'Mon prénom est Lina.'],
+  ['Quelle langue parlez-vous ?', 'Je parle français.'],
+  ['Où habitez-vous ?', 'J’habite à Lausanne.'],
+]
 
 // Une forme verbale par ligne du tableau, puis d’autres personnes et formulations.
 type VerbChoice = [sentence:string, verb:string, distractor:string, other:string]
@@ -33,3 +40,5 @@ export const identityVerbs: VerbChoice[] = [
 ]
 export const identityVerbInstruction = 'Souligne la bonne forme du verbe et réécris la phrase.'
 export const identityAnswerInstruction = 'Réponds aux questions.'
+export const identityQuestionInstruction = 'Écris une question qui correspond à chaque réponse.'
+export const identityAnswerTypeLabel = 'Réponds aux questions et trouve la question adaptée.'

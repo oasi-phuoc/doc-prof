@@ -304,7 +304,7 @@ export function Reglages({ lesson, unit, options, update, peer }: {
   const [warning, setWarning] = useState(false)
   function change(words?:Word[]) {
     if (training?.ids?.length) {
-      const steps = trainingPlan(words ?? vocabulary(lesson,unit), {subject:training.subject,sequence:training.sequence})
+      const steps = trainingPlan(words ?? vocabulary(lesson,unit), {subject:training.subject,sequence:training.sequence}, unit)
       const possible = new Set(steps.flatMap(s => s.session!.tasks.map(t => t.id)))
       if (!training.ids.some(id=>possible.has(id))) {
         setWarning(true)

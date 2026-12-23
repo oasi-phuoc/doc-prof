@@ -1,5 +1,5 @@
-import { IdentityAnswers } from '../grammaire/ExercicesIdentite'
-import { identityAnswerInstruction } from '../grammaire/expressions-identite'
+import { IdentityAnswers, IdentityQuestionWriting } from '../grammaire/ExercicesIdentite'
+import { identityAnswerInstruction, identityQuestionInstruction } from '../grammaire/expressions-identite'
 import { Consigne } from './Consigne'
 import type { Face, Word } from '../dossier/parcours'
 import type { Lesson } from '../dossier/debut'
@@ -23,6 +23,8 @@ export function TrainingPage({face, correction, chapter, words, exerciseNumbers}
       if (grammar && id===1 && face.unit==='identite') return <section key={id} data-format={id}>
         <Consigne number={i ? exerciseNumbers?.[i] : undefined} text={identityAnswerInstruction}/>
         <IdentityAnswers correction={correction} quantity={quantity}/>
+        <Consigne text={identityQuestionInstruction}/>
+        <IdentityQuestionWriting correction={correction} quantity={quantity}/>
       </section>
       const hints = stage < 8 && (help === 'guide' || (help !== 'autonome' && stage < 5))
       const props = {id, correction, draw:face.options.draw ?? 0, hints}

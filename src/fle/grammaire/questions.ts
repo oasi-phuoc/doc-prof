@@ -16,8 +16,8 @@ export function grammarUnit(activity:FleActivity,unit:string) {
 
 export function grammarRange(unit:string,id:number,requested?:number) {
   if (unit==='identite' && (id===0 || id===1)) {
-    const max = id===0 ? identityVerbs.length : identityQuestions.length
-    return {min:1,max,value:Math.max(1,Math.min(max,Math.round(requested || (id===0 ? 8 : max))))}
+    const max = id===0 ? identityVerbs.length : identityQuestions.length-3
+    return {min:1,max,value:Math.max(1,Math.min(max,Math.round(requested || (id===0 ? 8 : 3))))}
   }
   const bank = situationBanks.get(unit)
   const initial = id===0 && unit.startsWith('b1-') ? 1 : defaults[id]

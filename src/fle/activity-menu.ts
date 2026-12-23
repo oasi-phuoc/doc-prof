@@ -1,4 +1,4 @@
-import { identityAnswerInstruction, identityVerbInstruction } from './grammaire/expressions-identite'
+import { identityAnswerTypeLabel } from './grammaire/expressions-identite'
 import { writingVersion } from './ecriture/bank'
 import { lessonB1 } from './b1/programme'
 import type { ExerciseBlock, ExerciseType } from '@/math/types'
@@ -108,14 +108,14 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     add('application','Application en situation','Vocabulaire','Exercices',{part:'vocabulaire',view:'application'})
   }
   add('theorie',parts.theorie,'Grammaire',heading,{part:'theorie',...grammarVersion(unit)})
-  add('grammaire',unit==='identite' ? identityVerbInstruction : 'Choisir et réécrire la phrase','Grammaire',heading,{part:'grammaire',...grammarVersion(unit)})
+  add('grammaire',unit==='identite' ? 'La bonne forme' : 'Choisir et réécrire la phrase','Grammaire',heading,{part:'grammaire',...grammarVersion(unit)})
   if (objectives.has(unit)) {
     for (const subject of ['vocabulaire','grammaire'] as Subject[]) {
       const grammar = subject === 'grammaire'
       const core = new Set<number>(grammar ? [] : [16,25,26])
       if (!grammar) {
         const training = {subject,sequence:lesson.level === 'A1' ? 'a1' : 'a2'} as const
-        const available = new Set(trainingPlan(words,training).flatMap(s=>s.session!.tasks.map(t=>t.id)))
+        const available = new Set(trainingPlan(words,training,unit).flatMap(s=>s.session!.tasks.map(t=>t.id)))
         for (const [stage,tasks] of progression) for (const [id,label] of tasks) {
           core.add(id)
           if (!available.has(id)) continue
@@ -125,11 +125,11 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
         if (lesson.level === 'A1') continue
       }
       // Conserver les exercices A2 supplémentaires après le parcours commun, sans doublons.
-      const available = new Set(trainingPlan(words,{subject}).flatMap(s => s.session!.tasks.map(t=>t.id)))
+      const available = new Set(trainingPlan(words,{subject},unit).flatMap(s => s.session!.tasks.map(t=>t.id)))
       for (const stage of catalogue(subject)) for (const { id,title } of stage.titles) {
         if (core.has(id) || !available.has(id)) continue
         items.push({
-          id:subject+'-'+id, label:grammar && id===1 && unit==='identite' ? identityAnswerInstruction : grammar && id===17 ? 'Autoévaluation de grammaire' : title, stage:grammar ? stage.name : 'En plus · '+stage.name, type:anchor,
+          id:subject+'-'+id, label:grammar && id===1 && unit==='identite' ? identityAnswerTypeLabel : grammar && id===17 ? 'Autoévaluation de grammaire' : title, stage:grammar ? stage.name : 'En plus · '+stage.name, type:anchor,
           category:grammar?'Grammaire':'Vocabulaire', section:grammar?heading:'Exercices',
           options:{part:subject,training:{subject,ids:[id]},...(grammar && grammarVersion(unit))},
         })

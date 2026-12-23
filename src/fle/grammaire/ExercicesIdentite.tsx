@@ -26,10 +26,23 @@ export function IdentityVerbs({draw, correction, batch}:{
 }
 
 export function IdentityAnswers({correction, quantity}:{correction:boolean, quantity?:number}) {
+  const count = Math.max(1,Math.min(identityQuestions.length-3,Math.round(quantity ?? 3)))
   return <div className="fd-identity-lines">
-    {identityQuestions.slice(0,quantity).map(([question,answer],i)=><div key={question}>
+    {identityQuestions.slice(0,count).map(([question,answer],i)=><div key={question}>
       <b className="fle-num">{i+1}.</b>
       <div>{question}<div className="fle-line">{correction && <span className="fd-key">{answer}</span>}</div></div>
+    </div>)}
+  </div>
+}
+
+export function IdentityQuestionWriting({correction, quantity}:{correction:boolean, quantity?:number}) {
+  const count = Math.max(1,Math.min(identityQuestions.length-3,Math.round(quantity ?? 3)))
+  const rows = identityQuestions.slice(count,count+3)
+  if (!rows.length) return null
+  return <div className="fd-identity-lines">
+    {rows.map(([question,answer],i)=><div key={question}>
+      <b className="fle-num">{i+1}.</b>
+      <div>{answer}<div className="fle-line">{correction && <span className="fd-key">{question}</span>}</div></div>
     </div>)}
   </div>
 }
