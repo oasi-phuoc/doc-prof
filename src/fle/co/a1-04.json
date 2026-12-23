@@ -3,6 +3,7 @@
     {
       "type": "Message",
       "titre": "Une fête à déplacer",
+"src": "/lib/audio/fle/a1/co/dateInvitation/fle-co-dateInvitation-01.mp3",
       "texte": "Salut Emma, c’est Idris. Je suis au centre de loisirs de Martigny. Pour la fête du quartier, la salle est déjà prise le dimanche 10 mai. Bonne nouvelle, elle est libre la veille, le samedi 9 mai. Mon frère peut venir ce jour-là avec sa guitare. J’ai réservé la salle pour le soir. Tu peux changer la date sur les affiches ? Appelle-moi avant mardi, je vais les imprimer mercredi. Merci !",
       "questions": [
         [
@@ -155,6 +156,7 @@
     {
       "type": "Consigne",
       "titre": "La page de notre sortie",
+"src": "/lib/audio/fle/a1/co/dateInvitation/fle-co-dateInvitation-03.mp3",
       "texte": "Ouvrez votre agenda au mois de septembre. Trouvez la deuxième semaine. Notre classe va visiter la ferme le jeudi 10 septembre. Entourez le 10 en vert. Écrivez « départ » à côté de huit heures. Maintenant, revenez au lundi de la même semaine. Ce jour-là, vous devez me rendre le papier signé. Dessinez une étoile en rouge pour ne pas oublier. Enfin, montrez les deux dates à votre voisin.",
       "questions": [
         [
@@ -319,6 +321,7 @@
     {
       "type": "Annonce",
       "titre": "Un changement pour la fanfare",
+"src": "/lib/audio/fle/a1/co/dateInvitation/fle-co-dateInvitation-05.mp3",
       "texte": "Un instant, s’il vous plaît ! La mairie change la date du défilé. Cette année, nous allons jouer le dimanche 12 octobre et non le 5 octobre. Le rendez-vous est à dix heures devant la poste. Prenez votre veste bleue. Attention, la répétition reste le jeudi soir, comme chaque semaine. Pour les nouveaux, elle a lieu dans la salle de musique au premier étage. En cas de problème, parlez à Louise après la pause.",
       "questions": [
         [
@@ -483,6 +486,7 @@
     {
       "type": "Monologue",
       "titre": "Mon tour dans l’immeuble",
+"src": "/lib/audio/fle/a1/co/dateInvitation/fle-co-dateInvitation-07.mp3",
       "texte": "Dans notre immeuble, on partage un jardin. Je m’appelle Rosa et je m’occupe du calendrier. On commence en avril et on finit en octobre. Chaque famille vient un samedi par mois. Mon tour, c’est le deuxième samedi. Je viens le matin avec ma fille. Elle arrose les fleurs et moi, je coupe l’herbe. Pour changer de jour, on écrit son nom sur le tableau près des boîtes aux lettres.",
       "questions": [
         [
@@ -562,6 +566,7 @@
     {
       "type": "Publicité",
       "titre": "Vos souvenirs toute l’année",
+"src": "/lib/audio/fle/a1/co/dateInvitation/fle-co-dateInvitation-08.mp3",
       "texte": "Et si vos photos de famille décoraient votre cuisine ? Chez Papier Plus, créez votre calendrier pour l’année 2027. Choisissez douze photos, une pour chaque mois, de janvier à décembre. Ajoutez les anniversaires en couleur. Pour recevoir votre calendrier avant Noël, passez votre commande avant le 15 novembre. Le grand modèle coûte vingt francs. La livraison est gratuite dans toute la Suisse. Venez voir nos modèles au magasin de Nyon !",
       "questions": [
         [
@@ -880,6 +885,7 @@
     {
       "type": "Annonce",
       "titre": "Un bol pour les voisins",
+"src": "/lib/audio/fle/a1/co/saisons/fle-co-saisons-02.mp3",
       "texte": "Bonjour à tous ! Pour fêter le début de l’automne, les voisins de la rue du Rhône préparent une soupe à la courge. Venez samedi à midi dans la cour de l’immeuble. Il y a du vent, alors prenez un pull. Chaque personne apporte un bol et une cuillère. Le boulanger offre le pain. La soupe coûte deux francs. Avec cet argent, nous allons acheter des fleurs pour le jardin.",
       "questions": [
         [

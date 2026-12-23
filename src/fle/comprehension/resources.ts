@@ -8,7 +8,7 @@ import type { TcfQuestion } from '@/tcf/types'
 import { listeningPool, complete, editedQuestion, fromTcf, picked, question, type Pool, type Question, type QuestionEdit } from './questions'
 
 type Reading = Extract<GrammarUnit,{kind:'reading'}>
-export function readingQuestion(child:GrammarReadingQuestion,text:string) {
+export function readingQuestion(child:GrammarReadingQuestion,text:string):Question {
   const answer=child.answers[0]
   const others=child.options?.filter(o=>!child.answers.includes(o.text)).map(o=>o.text)??[]
   const q=question([child.prompt,answer,...others],text,child.response==='choice'?'qcm_texte':'lignes')

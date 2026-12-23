@@ -3,6 +3,7 @@
     {
       "type": "Annonce",
       "titre": "Un portefeuille au vestiaire",
+      "src": "/lib/audio/fle/a1/co/identite/fle-co-identite-01.mp3",
       "texte": "Votre attention, s’il vous plaît. Un portefeuille bleu a été trouvé dans le vestiaire de la piscine. Il contient une carte au nom de Nadia Perrin. Madame Perrin, présentez-vous à l’accueil. Demandez Paul, le responsable. Il vous attend jusqu’à dix-neuf heures. Pensez à nous donner votre date de naissance pour récupérer vos affaires.",
       "questions": [
         [
@@ -81,6 +82,7 @@
     {
       "type": "Présentation",
       "titre": "Mon premier matin à Neuchâtel",
+      "src": "/lib/audio/fle/a1/co/identite/fle-co-identite-03.mp3",
       "texte": "Salut, moi, c’est Hawa Diallo. J’ai vingt-neuf ans. Avant, j’habitais à Bienne. Depuis samedi, je vis à Neuchâtel avec ma sœur. À la maison, on parle surtout le français. Le matin, je travaille à la boulangerie. Je viens dans votre classe pour apprendre à écrire des messages aux clients.",
       "questions": [
         [
@@ -128,6 +130,7 @@
     {
       "type": "Portrait",
       "titre": "Le nouveau gardien de but",
+      "src": "/lib/audio/fle/a1/co/identite/fle-co-identite-04.mp3",
       "texte": "Je vous présente mon camarade. Il s’appelle Ali Ben Salem. Ben Salem, c’est son nom de famille, en deux mots. Ali a dix-neuf ans. Il habite à Morges et il vient à vélo. Dans notre équipe, il est gardien de but. Après le match, il pourra vous parler en français ou en arabe.",
       "questions": [
         [
@@ -206,6 +209,7 @@
     {
       "type": "Message",
       "titre": "Le nom sur la boîte aux lettres",
+      "src": "/lib/audio/fle/a1/co/identite/fle-co-identite-06.mp3",
       "texte": "Bonjour Madame Robert, c’est votre nouveau voisin. Je m’appelle Nils Meyer. Pour la boîte aux lettres, mon nom s’écrit M, E, Y, E, R. Sur la porte, il y a encore le nom de monsieur Blanc. J’habite au deuxième étage, à gauche. Vous pouvez laisser l’étiquette chez la concierge. Merci beaucoup.",
       "questions": [
         [
@@ -284,6 +288,7 @@
     {
       "type": "Annonce",
       "titre": "Un voyageur attendu au guichet",
+      "src": "/lib/audio/fle/a1/co/identite/fle-co-identite-08.mp3",
       "texte": "Mesdames et messieurs, nous cherchons un voyageur, Louis Marti. Son prénom est Louis et son nom est Marti. Monsieur Marti, votre groupe vous attend à la gare de Fribourg. Retrouvez votre guide au guichet trois. Elle porte un foulard vert. Le train pour Berne part dans quinze minutes.",
       "questions": [
         [
@@ -358,6 +363,7 @@
     {
       "type": "Présentation",
       "titre": "Une voix pour la radio",
+      "src": "/lib/audio/fle/a1/co/identite/fle-co-identite-10.mp3",
       "texte": "Bonsoir, ici Radio Lac. Je m’appelle Gabriel Rey, mais mes amis m’appellent Gabi. J’ai trente-deux ans et je viens de Sion. Vous allez entendre ma voix chaque vendredi soir. Je vous présenterai les nouveaux habitants du quartier. Pour participer, laissez votre prénom à la radio.",
       "questions": [
         [
@@ -434,6 +440,7 @@
     {
       "type": "Portrait",
       "titre": "Notre voisine du troisième",
+      "src": "/lib/audio/fle/a1/co/nationalites/fle-co-nationalites-02.mp3",
       "texte": "Voici Nora, notre voisine du troisième étage. Elle est née à Lyon, en France. Ses parents viennent de Turin, en Italie. Nora est italienne. Elle vit maintenant à Genève. Avec ses parents, elle parle italien. Avec nous, dans l’immeuble, elle parle français.",
       "questions": [
         [
@@ -551,6 +558,7 @@
     {
       "type": "Message",
       "titre": "Les élèves de l’échange",
+      "src": "/lib/audio/fle/a1/co/nationalites/fle-co-nationalites-05.mp3",
       "texte": "Bonjour Tom, c’est Léa. Les deux élèves de notre échange arrivent ce soir à la gare. Pablo est chilien et il vient de Santiago, au Chili. Eva est portugaise et elle vit à Porto. Ils arrivent par le même train de Zurich. J’attends Pablo près de la sortie. Tu peux accueillir Eva avec une pancarte à son nom ?",
       "questions": [
         [
@@ -602,6 +610,7 @@
     {
       "type": "Présentation",
       "titre": "Deux passeports dans mon sac",
+      "src": "/lib/audio/fle/a1/co/nationalites/fle-co-nationalites-06.mp3",
       "texte": "Je m’appelle Sofia. Ma mère est suisse et mon père est canadien. Moi, j’ai les deux nationalités. Je garde mes deux passeports dans une petite pochette. En été, je vais à Montréal chez mes cousins. Là-bas aussi, je parle français. Cette année, mon frère vient avec moi.",
       "questions": [
         [
@@ -684,6 +693,7 @@
     {
       "type": "Portrait",
       "titre": "Les artistes de la fresque",
+      "src": "/lib/audio/fle/a1/co/nationalites/fle-co-nationalites-08.mp3",
       "texte": "Regardez la fresque sur le mur de notre école. Une artiste japonaise a dessiné les montagnes. Elle s’appelle Yumi et elle vient de Kyoto. Karim, un peintre tunisien, a ajouté les oiseaux. Tous les deux habitent à Bâle. Ils reviennent vendredi pour peindre le lac avec notre classe.",
       "questions": [
         [
@@ -766,6 +776,7 @@
     {
       "type": "Reportage",
       "titre": "Au micro de la patinoire",
+      "src": "/lib/audio/fle/a1/co/nationalites/fle-co-nationalites-10.mp3",
       "texte": "Ici Camille, à la patinoire de Neuchâtel. Aujourd’hui, je rencontre les nouveaux joueurs du club. Olek est polonais. Il arrive de Varsovie avec son frère. Milan, lui, est tchèque et vient de Prague. Sur la glace, les joueurs parlent anglais. Après le match, ils suivent ensemble un cours de français.",
       "questions": [
         [
@@ -854,6 +865,7 @@
     {
       "type": "Présentation",
       "titre": "Avant le lever du soleil",
+      "src": "/lib/audio/fle/a1/co/metiers/fle-co-metiers-02.mp3",
       "texte": "Je m’appelle Benoît. Mon réveil sonne à trois heures du matin. Je suis boulanger à Vevey. Je prépare d’abord le pain, puis les croissants. À sept heures, ma collègue ouvre la boutique. Elle est vendeuse. Moi, je rentre chez moi à midi.",
       "questions": [
         [
@@ -897,6 +909,7 @@
     {
       "type": "Annonce",
       "titre": "Une équipe pour le festival",
+      "src": "/lib/audio/fle/a1/co/metiers/fle-co-metiers-03.mp3",
       "texte": "La fête du lac cherche deux personnes pour samedi. Nous avons besoin d’un cuisinier pour préparer le repas des artistes. Une conductrice ou un conducteur de bus doit aussi aller chercher les musiciens à la gare. Le bus part à neuf heures. Pour les deux postes, appelez le bureau du festival avant jeudi. Demandez Fatima.",
       "questions": [
         [
@@ -983,6 +996,7 @@
     {
       "type": "Portrait",
       "titre": "Mon frère change de travail",
+      "src": "/lib/audio/fle/a1/co/metiers/fle-co-metiers-05.mp3",
       "texte": "Mon frère Sami a trente ans. Avant, il était serveur dans un restaurant à Genève. Aujourd’hui, il est jardinier pour la ville. Il travaille dehors, dans un parc au bord du lac. Le matin, il arrose les fleurs. Il aime son nouveau métier parce qu’il adore les plantes.",
       "questions": [
         [
@@ -1061,6 +1075,7 @@
     {
       "type": "Message",
       "titre": "La livraison de midi",
+      "src": "/lib/audio/fle/a1/co/metiers/fle-co-metiers-07.mp3",
       "texte": "Bonjour Nina, ici Mario, le livreur. Je suis devant la porte de votre salon de coiffure. J’apporte trois cartons de shampoing. Le salon est fermé. Le fleuriste d’à côté accepte de garder les cartons. Vous pouvez les prendre chez lui jusqu’à dix-huit heures. Je vous laisse le bon de livraison dans la boîte aux lettres.",
       "questions": [
         [
@@ -1143,6 +1158,7 @@
     {
       "type": "Reportage",
       "titre": "Les coulisses du cirque",
+      "src": "/lib/audio/fle/a1/co/metiers/fle-co-metiers-09.mp3",
       "texte": "Notre micro est sous le grand chapiteau à Sierre. Le spectacle commence dans une heure. Dans un coin, Lise, la jongleuse, prépare ses cinq balles. En haut, sur un fil, on voit Hugo. Son métier, c’est funambule. En bas, le musicien essaie son accordéon. Il joue pendant le numéro de Lise.",
       "questions": [
         [

@@ -361,6 +361,7 @@
     {
       "type": "Monologue",
       "titre": "Deux amis sur scène",
+"src": "/lib/audio/fle/a1/co/portrait/fle-co-portrait-05.mp3",
       "texte": "Je m’appelle Yasmine. Ce soir, je vous présente deux amis de mon cours de théâtre à Vevey. À gauche sur la scène, c’est Hugo. Il a vingt ans. D’habitude, il a les cheveux courts et bruns. Pour son rôle de roi, il porte une perruque blanche et une barbe courte. À droite, c’est Max. Il est chauve. Dans la pièce, c’est lui le géant ! Ce sont ses chaussures qui le rendent si grand ! Quand il marche, les enfants rient. Le spectacle commence à huit heures.",
       "questions": [
         [
@@ -549,6 +550,7 @@
     {
       "type": "Consigne",
       "titre": "Le dessin mystère",
+"src": "/lib/audio/fle/a1/co/portrait/fle-co-portrait-07.mp3",
       "texte": "On va dessiner un monstre. Prenez une feuille et un crayon noir. Au milieu de la feuille, dessinez une tête carrée. Tout en haut, faites trois yeux violets. Sous les yeux, ajoutez un petit nez rond. Maintenant, dessinez une grande bouche avec deux dents. Pour les oreilles, attention, il en faut quatre ! Notre monstre a les cheveux très longs. Coloriez-les en vert. Et pour finir, donnez-lui un nom. Écrivez ce nom sous le dessin.",
       "questions": [
         [
