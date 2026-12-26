@@ -1,3 +1,4 @@
+import { editedQuestion } from '@/fle/comprehension/questions'
 import { FleQuestion } from '@/fle/comprehension/QuestionList'
 import { readingQuestion } from '@/fle/comprehension/resources'
 import type {PreviewMode} from '@/math/types'
@@ -20,8 +21,8 @@ export function GrammarReadingView({question:q,mode}:{question:GrammarQuestion;m
     </>}
   </div>
   if(!child.writingTask)return <div className="grammar-question grammar-reading-question" data-reading-question-id={child.id}>
-    <FleQuestion q={readingQuestion(child,u.text)} slot={0} correction={corrected}/>
-    {corrected && <p className="grammar-explanation">{child.explanation}</p>}
+    <FleQuestion q={editedQuestion(readingQuestion(child,u.text),q.readingEdits?.[child.id])} slot={0} correction={corrected}/>
+    {corrected && !q.readingEdits?.[child.id] && <p className="grammar-explanation">{child.explanation}</p>}
   </div>
   const options=q.readingOptions?.[child.id]
   return <div className={`grammar-question grammar-reading-question${u.responseLines===1?'':' grammar-two-lines'}${child.writingTask?' grammar-reading-writing':''}`} data-reading-question-id={child.id}>

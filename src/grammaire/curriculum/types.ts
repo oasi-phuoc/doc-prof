@@ -79,6 +79,7 @@ export type GrammarQuestion = {
   options?: GrammarChoice[]
   tokens?: Array<{ id: string; text: string; category: PhraseCategory }>
   rightOptions?: GrammarChoice[]
+  readingEdits?: Record<string, import('@/fle/comprehension/questions').QuestionEdit>
   readingOptions?: Record<string, GrammarChoice[]>
   readingPart?: { kind: 'support'; documentNumber: number; continued?: boolean } | { kind: 'question'; questionId: string; number: number }
   scenarioOptions?: Record<string, GrammarChoice[]>

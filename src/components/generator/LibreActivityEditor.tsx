@@ -948,7 +948,7 @@ export function LibreActivityEditor({
             : activeBlock.libreItems ? () => updatePage({ libreItems: undefined, libreInstruction: undefined }) : undefined} />
       )}
       {grammarSelection ? (
-        <GrammarEditor key={arithmeticId} selection={grammarSelection} activityId={arithmeticId} maxQuestions={maxQuestions}
+        <GrammarEditor fle={activeBlock.topic.startsWith('fle-')} key={arithmeticId} selection={grammarSelection} activityId={arithmeticId} maxQuestions={maxQuestions}
           fields={transientFields} writeField={onTransientField}
           onRegenerate={grammarCanRegenerate ? (id) => onRegenerateBlock?.(safeBlockIndex, undefined, id) : undefined}
           onChange={(grammarSnapshot) => {
@@ -963,6 +963,7 @@ export function LibreActivityEditor({
             const amount = keepSupport ? quantity : { ...quantity, grammarSupportId: undefined }
             const cutIds = grammarCutIds(grammarSnapshot)
             updatePage({ ...amount,
+              ...(reading && { tcfFormModes: undefined }),
               grammarSnapshot: { ...grammarSnapshot, requestKey: grammarRequestKey({ ...activeBlock, ...amount }) },
               grammarPageBreakAfterQuestionIds: activeBlock.grammarPageBreakAfterQuestionIds?.filter((id) => cutIds.has(id)),
               libreItems: undefined, libreInstruction: undefined,

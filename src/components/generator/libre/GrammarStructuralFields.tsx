@@ -41,7 +41,7 @@ function childFields<Q extends GrammarReadingQuestion | GrammarDialogueQuestion>
   </>
 }
 
-export function GrammarStructuralFields({ question, edit }: { question: GrammarQuestion; edit: GrammarField }) {
+export function GrammarStructuralFields({ question, edit, separateReading }: { question: GrammarQuestion; edit: GrammarField; separateReading?: boolean }) {
   const unit = question.unit
   const replace = (next: GrammarUnit): GrammarQuestion => ({ ...question, unit: next })
   const prompt = () => edit('Énoncé', unit.prompt, (value) => replace({ ...unit, prompt: value }), longReview)
@@ -132,7 +132,7 @@ export function GrammarStructuralFields({ question, edit }: { question: GrammarQ
       {edit('Texte du document', unit.text, (text) => replace({ ...unit, text }), {
         ...longReview, error: 'Le document doit encore contenir les extraits cités dans le corrigé.',
       })}
-      {unit.questions.map((child, index) => <fieldset key={child.id} className="libre-grid-fields">
+      {!separateReading && unit.questions.map((child, index) => <fieldset key={child.id} className="libre-grid-fields">
         <legend>Question du document {index + 1}</legend>
         {edit(`Énoncé ${index + 1}`, child.prompt, (value) =>
           replace({ ...unit, questions: replaceAt(unit.questions, index, { ...child, prompt: value }) }), longReview)}

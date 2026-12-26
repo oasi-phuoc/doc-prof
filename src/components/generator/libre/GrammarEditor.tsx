@@ -1,3 +1,5 @@
+import { QuestionPicker } from '@/fle/comprehension/QuestionList'
+import { readingQuestion } from '@/fle/comprehension/resources'
 import { ActivityInstruction, ActivityQuestions, UnlockedQuestionsRefresh } from '../ActivityQuestions'
 import { isGrammarSnapshot } from '@/grammaire/curriculum/validation'
 import type { GrammarChoice, GrammarQuestion, GrammarSnapshot, GrammarUnit } from '@/grammaire/curriculum/types'
@@ -25,6 +27,7 @@ function changeChoice(question: GrammarQuestion, changed: GrammarChoice): Gramma
 
 export type GrammarEditorProps = {
   selection: GrammarSnapshot
+  fle?: boolean
   onChange: (selection: GrammarSnapshot) => void
   activityId: string
   fields: Record<string, string>
@@ -33,7 +36,7 @@ export type GrammarEditorProps = {
   maxQuestions?: number
 }
 
-export function GrammarEditor({ selection, onChange, activityId, fields, writeField, onRegenerate, maxQuestions }: GrammarEditorProps) {
+export function GrammarEditor({ fle, selection, onChange, activityId, fields, writeField, onRegenerate, maxQuestions }: GrammarEditorProps) {
   const pending = selection.libreCorrectionsPending ?? []
   const locked = selection.libreLockedQuestionIds ?? []
   const sourceUnits = grammarBankFor(selection.activityId, selection.level, selection.bankRevision)?.units ?? []
@@ -124,6 +127,28 @@ export function GrammarEditor({ selection, onChange, activityId, fields, writeFi
           })}
         </ul>
       </details>}
+      {fle && selection.questions.map((question, index) => {
+        const unit = question.unit
+        const bank = readingDocuments.find(doc => doc.id === unit.id)
+        if (unit.kind !== 'reading' || !bank || bank.questions.some(child => child.writingTask)) return null
+        const current = new Map(unit.questions.map(child => [child.id, child]))
+        const children = bank.questions.map(child => current.get(child.id) ?? child)
+        const key = selection.activityId + ':' + unit.id
+        const ids = unit.questions.map(child => children.findIndex(row => row.id === child.id))
+        const edits = Object.fromEntries(children.flatMap((child,i) => {
+          const edit = question.readingEdits?.[child.id]
+          return edit ? [[i, edit]] : []
+        }))
+        return <QuestionPicker key={key} title={selection.questions.length > 1 ? 'Texte ' + (index + 1) : 'Questions de lecture'}
+          pool={{key, questions:children.map(child => readingQuestion(child,unit.text))}}
+          value={{key,ids,edits}} change={next => {
+            const rows = next.ids.map(i => children[i]!)
+            const readingOptions = Object.fromEntries(rows.flatMap(row => row.response === 'choice'
+              ? [[row.id, question.readingOptions?.[row.id] ?? row.options!]] : []))
+            const readingEdits = Object.fromEntries(Object.entries(next.edits ?? {}).map(([i, edit]) => [children[Number(i)]!.id, edit]))
+            changeQuestions(questions.with(index, {...question, readingOptions, readingEdits, unit:{...unit, questions:rows}}))
+          }}/>
+      })}
       <ActivityQuestions items={selection.questions} className="libre-item-list"
         question={({ id, unit, ...question }, index) => ({
           id,
@@ -145,6 +170,7 @@ export function GrammarEditor({ selection, onChange, activityId, fields, writeFi
           const unit = question.unit
           const protectedUnit = locked.includes(question.id)
           const originalDocument = readingDocuments.find(({ id }) => id === unit.id)
+          const separateReading = fle && originalDocument && !originalDocument.questions.some(child => child.writingTask)
           const edit: GrammarField = (name, value, update, options) => field(question, name, value,
             (text, change) => change(update(text), options?.review), options)
           const correct = unit.kind === 'completion'
@@ -184,7 +210,7 @@ export function GrammarEditor({ selection, onChange, activityId, fields, writeFi
                   {edit('Exemple de réponse', unit.answers[0] ?? '', (answer) =>
                     ({ ...question, unit: { ...unit, answers: [answer, ...unit.answers.slice(1)] } }))}
                 </>}
-                {unit.kind === 'reading' && originalDocument && originalDocument.questions.length > 1 &&
+                {!separateReading && unit.kind === 'reading' && originalDocument && originalDocument.questions.length > 1 &&
                   <details className="libre-theory-block">
                     <summary>Questions du texte</summary>
                     <ul className="tcf-bank-question-list" aria-label="Questions du texte">
@@ -219,7 +245,7 @@ export function GrammarEditor({ selection, onChange, activityId, fields, writeFi
                       })}
                     </ul>
                   </details>}
-                <GrammarStructuralFields question={question} edit={edit} />
+                <GrammarStructuralFields separateReading={separateReading} question={question} edit={edit} />
                 {field(question, 'Explication du corrigé', unit.explanation, (explanation, change) => change({ ...question, unit: { ...unit, explanation } }))}
                 {pending.includes(question.id) && (
                   <div className="libre-unit-actions">

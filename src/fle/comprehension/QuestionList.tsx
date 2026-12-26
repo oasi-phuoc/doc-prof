@@ -1,4 +1,4 @@
-import { QuestionControls } from './QuestionControls'
+import { QuestionControls, revealQuestionEditor } from './QuestionControls'
 import { useContext, useState, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { createRng, randomSeed, shuffle } from '@/math/rng'
@@ -126,7 +126,7 @@ export function QuestionPicker({pool,value,change,title}:{
     </div>
   </details>
   const content = <>
-    {active && editorQuestion && <section className="fq-rich-editor" aria-label={'Modifier la question '+(ids.indexOf(active.id)+1)}>
+    {active && editorQuestion && <section key={active.id} ref={revealQuestionEditor} className="fq-rich-editor" aria-label={'Modifier la question '+(ids.indexOf(active.id)+1)}>
       <div className="fq-rich-editor-actions">
         <b>Question {ids.indexOf(active.id)+1}</b>
         <button type="button" className="button primary" onClick={()=>{

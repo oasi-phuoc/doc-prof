@@ -8,7 +8,11 @@ export function QuestionControls({ title = 'Questions', shown, selected, count, 
   resize: (count: number) => void
 }) {
   return <>
-    <summary>{title} · {shown} sur la fiche · {selected} sur {count} de la banque
+    <summary>{title}
+      <span className="fq-counts">
+        <span>Sur la fiche <b>{shown}</b></span>
+        <span>Banque <b>{selected} / {count}</b></span>
+      </span>
       <button type="button" className="fq-shuffle" aria-label="Mélanger les questions" title="Mélanger les questions"
         disabled={selected<2} onClick={e=>{e.preventDefault();mix()}}>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -25,4 +29,8 @@ export function QuestionControls({ title = 'Questions', shown, selected, count, 
     </div>
     <p className="fd-limit">Cochez les questions à conserver. Faites glisser la poignée ou utilisez les flèches ↑ et ↓ pour les déplacer.</p>
   </>
+}
+
+export function revealQuestionEditor(node: HTMLElement | null) {
+  node?.scrollIntoView({ block: 'nearest' })
 }

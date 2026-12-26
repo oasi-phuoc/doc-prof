@@ -79,7 +79,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
     const different=options.scenario!==settings?.scenario || options.track!==settings?.track ||
       options.advanced!==settings?.advanced
     if (canReplaceActivitySupport(block)) update({ ...clearLibreContentFreeze(), fleDossier:options,
-      ...(different && {tcfFormModes:undefined}) })
+      ...((different || options.questions !== settings?.questions) && {tcfFormModes:undefined}) })
   }
   const pool=settings && (settings.part==='CE'||settings.part==='CO') && !settings.training
     ? dossierPool(lesson,{part:settings.part,index:0,count:1,unit:unit||activity.topic,
@@ -145,7 +145,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
       // Le support occupe la première position en lecture comme en écoute.
       const modes=next.ids.map(id=>{
         const index=previous.indexOf(id)
-        return index<0?undefined:block.tcfFormModes?.[index+1]
+        return index<0 || next.edits?.[id] !== block.fleQuestions?.edits?.[id] ? undefined : block.tcfFormModes?.[index+1]
       })
       update({...clearLibreContentFreeze(),fleQuestions:next,tcfFormModes:[undefined,...modes],
         tcfQuestionPageBreakBefore:undefined,grammarPageBreakAfterQuestionIds:undefined})

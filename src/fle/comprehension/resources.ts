@@ -140,7 +140,12 @@ export function readingItems(choice:CommunicationChoice, config:PageConfig, q:Gr
       (existing ? c===existing : c.text===child.answers[0]) ? {...c,text:answer} : c)
     return {...child,prompt,answers:[answer],options}
   })
-  const reading={...q,unit:{...q.unit,questions}}
+  // Garder les trois formes et la bonne réponse, même pour une image sans légende.
+  const readingEdits = Object.fromEntries(selected.flatMap(i => {
+    const edit = edits?.[i]
+    return edit?.tcf ? [[children[i].id, edit]] : []
+  }))
+  const reading={...q,readingEdits,unit:{...q.unit,questions}}
   const items=questions.map((child,i):MathItem=>({
     layout:'grammar',prompt:child.prompt,answer:child.answers[0],
     grammar:{...reading,readingPart:{kind:'question',questionId:child.id,number:i+1}},

@@ -1,4 +1,4 @@
-import { QuestionControls } from '@/fle/comprehension/QuestionControls'
+import { QuestionControls, revealQuestionEditor } from '@/fle/comprehension/QuestionControls'
 import { ActivityInstruction, ActivityQuestions, QuestionLockIcon, type QuestionActions } from '@/components/generator/ActivityQuestions'
 import { ActivityRecordings } from '@/components/generator/ActivityRecordings'
 import { tcfExerciseAudioRefs } from './download-audios'
@@ -98,6 +98,16 @@ function TcfBankQuestionPicker({ exercise, bank, reponses, audioCount, live, sco
     bankKeys.has(tcfQuestionKey(question))
   const selectedKeys = new Set(exercise.questions.filter(isBankQuestion).map(tcfQuestionKey))
   const selectedBankCount = selectedKeys.size
+  // Chaque piste garde au moins une question, même après réduction du nombre.
+  const requiredTracks = new Set(exercise.questions.map(q => q.audio ?? 1))
+  let minimum = 0
+  for (const q of exercise.questions) {
+    if (q.libreLocked || !isBankQuestion(q)) {
+      requiredTracks.delete(q.audio ?? 1)
+      if (isBankQuestion(q)) minimum++
+    }
+  }
+  minimum += requiredTracks.size
   const audioSources = tcfExerciseAudioRefs(exercise)
   const selected = exercise.questions.map((question, index) => ({
     question, index, key: question.libreId ?? `${tcfQuestionKey(question)}-${index}`,
@@ -146,7 +156,7 @@ function TcfBankQuestionPicker({ exercise, bank, reponses, audioCount, live, sco
   }
 
   function resize(count: number) {
-    if (!Number.isInteger(count) || count < 0 || count > bank.questions.length) return
+    if (!Number.isInteger(count) || count < minimum || count > bank.questions.length) return
     if (count > selectedBankCount) {
       const additions = available.slice(0, count - selectedBankCount).map(row => row.question)
       update([...exercise.questions, ...additions])
@@ -178,7 +188,7 @@ function TcfBankQuestionPicker({ exercise, bank, reponses, audioCount, live, sco
     (question.libreId ?? tcfQuestionKey(question)) === editing)
   const editingQuestion = editingIndex >= 0 ? exercise.questions[editingIndex] : undefined
   const content = <div className="tcf-bank-question-picker">
-    {editingQuestion && <section className="fq-rich-editor" aria-label={`Modifier la question ${editingIndex + 1}`}>
+    {editingQuestion && <section key={editing} ref={revealQuestionEditor} className="fq-rich-editor" aria-label={`Modifier la question ${editingIndex + 1}`}>
       <div className="fq-rich-editor-actions">
         <b>Question {editingIndex + 1}</b>
         <button type="button" className="button secondary" onClick={() => setEditing(undefined)}>Fermer</button>
@@ -190,7 +200,7 @@ function TcfBankQuestionPicker({ exercise, bank, reponses, audioCount, live, sco
     </section>}
     <details className="fd-editor fq-picker" open>
       <QuestionControls shown={exercise.questions.length} selected={selectedBankCount}
-        count={bank.questions.length} minimum={0} mix={mix} resize={resize}/>
+        count={bank.questions.length} minimum={minimum} mix={mix} resize={resize}/>
       <div className="fq-picks">
         {[...selected, ...available].map(row => {
           const checked = row.index >= 0
@@ -483,6 +493,7 @@ function SupportEditor({
   ex,
   set,
   audioEntries,
+  separateQuestions,
   live = false,
   scored = true,
   assessment,
@@ -492,6 +503,7 @@ function SupportEditor({
   live?: boolean
   scored?: boolean
   assessment?: 'standard' | 'custom'
+  separateQuestions?: boolean
   /** Audios CO de la banque : choix → recharge questions + transcription. */
   audioEntries?: readonly TcfAudioEntry[]
 }) {
@@ -648,7 +660,7 @@ function SupportEditor({
 
       return (
         <div className="tcf-six-courts-audios">
-          <ActivityQuestions as="div" items={questions}
+          {!separateQuestions && <ActivityQuestions as="div" items={questions}
             audio={(question, index) => {
               const source = ex.support.audios[(question.audio ?? index + 1) - 1]
               return source ? [source] : []
@@ -669,7 +681,7 @@ function SupportEditor({
                 onRemove={() => setQuestions(questions.filter((_, position) => position !== index))}
               />
             )}
-          </ActivityQuestions>
+          </ActivityQuestions>}
           {ex.support.audios.map((audio, audioIndex) => {
             const audioNumber = audioIndex + 1
             return (
@@ -1547,7 +1559,7 @@ export function TcfExerciseEditor({
   const scoresAssociation = assessment === 'custom' && exercise.type_exercice === 'annonce' && isAssociationAnnonce(exercise)
   const isSixCourts = exercise.type_exercice === 'six_courts'
   const isImageChoice = exercise.type_exercice === 'images_a_reconnaitre'
-  const isBankQuestionPicker = !assessment && !fixedStructure && !isGrammaire && !placement && !isSixCourts &&
+  const isBankQuestionPicker = !assessment && !fixedStructure && !placement &&
     !isImageChoice && !scoresAssociation && usesQuestions && Boolean(bankSource?.questions.length)
   const canDrawTracks = live && !hasNativeSource && !placement && !fixedStructure && isGroupedTcfAudio(exercise)
   const audioCount =
@@ -1670,7 +1682,7 @@ export function TcfExerciseEditor({
             />
           ) : null}
 
-          <SupportEditor ex={exercise} set={set} audioEntries={coAudioEntries} live={live} scored={scored && !fixedStructure} assessment={assessment} />
+          <SupportEditor separateQuestions={isBankQuestionPicker && !hideQuestions} ex={exercise} set={set} audioEntries={coAudioEntries} live={live} scored={scored && !fixedStructure} assessment={assessment} />
           {live && exercise.libreSupportReview && (
             <div className="libre-unit-actions">
               <span>Corrigé du support à vérifier</span>
@@ -1691,7 +1703,7 @@ export function TcfExerciseEditor({
           ) : null}
 
           {!hideQuestions && isBankQuestionPicker && bankSource ? (
-            <TcfBankQuestionPicker exercise={exercise} bank={bankSource} reponses={questionReponses}
+            <TcfBankQuestionPicker key={exercise.id} exercise={exercise} bank={bankSource} reponses={questionReponses}
               audioCount={audioCount} live={live} scored={scored && !scoresAssociation}
               onChange={questions => set({ ...exercise, questions })} />
           ) : null}
