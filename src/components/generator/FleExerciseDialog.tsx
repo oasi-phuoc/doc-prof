@@ -44,7 +44,6 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
   },[source,unit,words,lesson])
   const menu = useMemo(()=>activity && lesson ? fleMenu(activity,block) : original,[original,activity,block,lesson])
   const {items,objectives,vocabulary,review,initial} = fleExerciseChoices(menu)
-  const grammar = objectives ? items.filter(i=>i.options?.part==='theorie' || (i.options?.part==='grammaire' && i.id!=='grammaire-17')) : []
   function changeWords(next?:Word[]) {
     if (!lesson || !activity) return
     const updated = next ?? defaultWords(lesson,unit)
@@ -113,8 +112,8 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
       const options = settings[item.id]
       picks.push({id:item.id,...options,...(options && 'textIndex' in options && {textIndex:options.textIndex ?? null}),aid:item.options?.training?.sequence ? aids[item.id] : undefined})
     }
-    if (category==='Vocabulaire' && review && checked.has(review.id)) picks.push({id:review.id})
   }
+  if (review && checked.has(review.id)) picks.push({id:review.id})
   function toggle(group:FleOption[],value:boolean) {
     const next = new Set(checked)
     for (const item of group) {
@@ -149,7 +148,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
     </> : <>
     {lesson && <div className="fle-chosen">
       <button type="button" onClick={()=>setChoosing(true)}>Modifier les mots ({words.length})</button>
-      <span title={words.map(w=>libelleMot(w.word)).join(' · ')}>{words.map(w=>libelleMot(w.word)).join(' · ')}</span>
+      <span title={words.map(w=>w.literal ? w.word : libelleMot(w.word)).join(' · ')}>{words.map(w=>w.literal ? w.word : libelleMot(w.word)).join(' · ')}</span>
     </div>}
     {objectives && <label className="fle-pick-guide">
       <input type="checkbox" checked={checked.has(objectives.id)} onChange={e=>toggle([objectives],e.target.checked)}/>
@@ -159,10 +158,6 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
       <input type="checkbox" checked={checked.has(guide.id)} onChange={e=>toggle([guide],e.target.checked)}/>
       <b>Guide pédagogique</b> <span>En tête du corrigé enseignant uniquement, sans en-tête ni pied de page</span>
     </label>}
-    {review && <label className="fle-pick-guide">
-      <input type="checkbox" checked={checked.has(review.id)} onChange={e=>toggle([review],e.target.checked)}/>
-      <b>{review.label}</b> <span>Autoévaluation en fin de vocabulaire</span>
-    </label>}
     <div ref={ref} className="fle-pick-columns">
       {columns.map(({category,groups})=>{
         const visible = groups.map(([name,group])=>({name,group:group.filter(i=>
@@ -170,8 +165,21 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
         const numbers = category === 'Communication' ? skills.filter(s=>banks[s].length && normalize(parts[s]).includes(filter)) : []
         const total = groups.flatMap(([,g])=>g).filter(i=>checked.has(i.id)).length +
           (category === 'Communication' ? counts.CO+counts.CE+counts.PO+counts.PE : 0)
+        const categoryItems = groups.flatMap(([,group])=>group)
+        const hasBanks = category === 'Communication' && skills.some(skill=>banks[skill].length)
+        function selectCategory(value:boolean) {
+          toggle(categoryItems,value)
+          if (hasBanks) setCounts(value ? {
+            CO:banks.CO.length, CE:banks.CE.length, PO:banks.PO.length, PE:banks.PE.length,
+          } : {CO:0,CE:0,PO:0,PE:0})
+        }
         return <section key={category} aria-label={category}>
-          <h3>{category}<span>{total}</span></h3>
+          <h3>{category}<span>{total}</span>
+            <button type="button" aria-label={'Tout sélectionner · '+category}
+              disabled={!categoryItems.length && !hasBanks} onClick={()=>selectCategory(true)}>Tout</button>
+            <button type="button" aria-label={'Tout désélectionner · '+category}
+              disabled={!total} onClick={()=>selectCategory(false)}>Aucun</button>
+          </h3>
           {!!numbers.length && <div className="fle-pick-counts">
             <strong>Nombre sur la fiche</strong>
             {items.some(i=>i.options?.scenario != null) && <label>Niveau de l’écrit
@@ -196,10 +204,8 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
             })}
           </div>}
           {visible.map(({name,group})=>{
-            const all = group.every(i=>checked.has(i.id))
             return <div className="fle-pick-group" key={name}>
-              <div><strong>{name}</strong>{group.length > 1 && <button type="button" aria-label={(all?'Désélectionner ':'Sélectionner ')+name}
-                onClick={()=>toggle(group,!all)}>{all?'Aucun':'Tout'}</button>}</div>
+              <strong>{name}</strong>
               {group.map(item=><Fragment key={item.id}>
                 <label>
                   <input type="checkbox" checked={checked.has(item.id)} onChange={e=>toggle([item],e.target.checked)}/>
@@ -226,13 +232,11 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
         </section>
       })}
     </div>
+    {review && <label className="fle-pick-guide">
+      <input type="checkbox" checked={checked.has(review.id)} onChange={e=>toggle([review],e.target.checked)}/>
+      <b>{review.label}</b> <span>Dernière page · vocabulaire, grammaire et communication</span>
+    </label>}
     <div className="exercise-picker-actions">
-      {vocabulary.some(item=>item.options?.training?.sequence) && <button type="button" onClick={()=>toggle(vocabulary,!vocabulary.every(i=>checked.has(i.id)))}>
-        {vocabulary.every(i=>checked.has(i.id))?'Décocher le vocabulaire':lesson?.level==='A2'?'Parcours de vocabulaire':'Tout le vocabulaire'}
-      </button>}
-      {!!grammar.length && <button type="button" onClick={()=>toggle(grammar,!grammar.every(i=>checked.has(i.id)))}>
-        {grammar.every(i=>checked.has(i.id))?'Décocher la grammaire':'Parcours de grammaire'}
-      </button>}
       {!!vocabulary.length && <button type="button" onClick={()=>{
         const suggested = new Set(initial)
         for (const item of items) {

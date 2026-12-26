@@ -64,11 +64,12 @@ export function WordEditor({ lesson, unit, words, change, onEdit, options, conte
   const [filter, search] = useState('')
   const [drag, setDrag] = useState<{from:number,to:number} | null>(null)
   const bank = wordBank(lesson, unit)
+  const label = (item:Word) => item.literal ? item.word : libelleMot(item.word)
   const key = (w:Word) => w.word.toLocaleLowerCase('fr')
   const selected = new Map(words.map((w,i) => [key(w),i]))
   const pool = [...new Map([...bank,...words].map(w => [key(w),w])).values()]
   const normalize = (value: string) => value.toLocaleLowerCase('fr').normalize('NFD').replace(/\p{M}/gu, '')
-  const matches = pool.filter(item => normalize(item.word + " " + libelleMot(item.word)).includes(normalize(filter.trim())))
+  const matches = pool.filter(item => normalize(item.word + " " + label(item)).includes(normalize(filter.trim())))
   const available = matches.filter(item => !selected.has(key(item)))
   // Saisir « 13 » passe d’abord par « 1 ». Garder les choix faits avant la saisie.
   const beforeInput = useRef<Word[]>(words)
@@ -98,7 +99,7 @@ export function WordEditor({ lesson, unit, words, change, onEdit, options, conte
   }
   const full = words.length >= pool.length
   const start = (i: number) => { edit(i); setDraft(words[i] ?? { word:'' }); openGallery(false) }
-  const duplicate = words.some((w,i) => i !== editing && libelleMot(w.word).toLowerCase() === libelleMot(draft.word).toLowerCase())
+  const duplicate = words.some((w,i) => i !== editing && label(w).toLowerCase() === label(draft).toLowerCase())
   const editor = <details className="fd-editor" open>
     <summary>Questions · {words.length} sur {pool.length}
       <button type="button" className="fd-shuffle" aria-label="Mélanger les questions" title="Mélanger les questions"
@@ -106,16 +107,16 @@ export function WordEditor({ lesson, unit, words, change, onEdit, options, conte
     </summary>
     {editing == null ? <>
       <div className="fd-quantity">
-        <span>Nombre de questions</span>
+        <span>Nombre de mots</span>
         <button type="button" aria-label="Retirer une question" disabled={words.length <= 1} onClick={() => resize(words.length - 1)}>−</button>
-        <NumberEntry className="pill-input" aria-label="Nombre de questions" min={1} max={pool.length} step={1}
+        <NumberEntry className="pill-input" aria-label="Nombre de mots" min={1} max={pool.length} step={1}
           value={words.length} onFocus={() => { beforeInput.current = words }}
           onChange={e => resize(e.currentTarget.valueAsNumber, beforeInput.current)}/>
         <button type="button" aria-label="Ajouter une question de la banque" disabled={full} onClick={() => resize(words.length + 1)}>+</button>
       </div>
       <p className="fd-limit">{pool.length} mots dans la banque · {Math.ceil(words.length / wordsPerPage)} {words.length > wordsPerPage ? 'pages' : 'page'} · {wordsPerPage} mots par page au maximum</p>
       <GroupDownload unit={unit} words={options ? lexiconOrder(words,options) : words}/>
-      <p className="fd-limit">Questions de l’exercice · faites glisser la poignée ou utilisez ↑ et ↓ pour les déplacer.</p>
+      <p className="fd-limit">Mots sélectionnés · faites glisser la poignée ou utilisez ↑ et ↓ pour les déplacer.</p>
       <div className="fd-choices fd-selected-list">
         {words.map((item,index)=>{
           const drop=drag && index===drag.to && drag.from!==index ? (index<drag.from ? 'above':'below') : undefined
@@ -128,11 +129,11 @@ export function WordEditor({ lesson, unit, words, change, onEdit, options, conte
                   change(words.filter(w=>key(w)!==key(item)))
                 }}/>
               {item.image ? <img src={item.image} alt="" loading="lazy"/> : <span className="fd-empty-image"/>}
-              <span><b>{index+1}. </b>{libelleMot(item.word)}
+              <span><b>{index+1}. </b>{label(item)}
                 {item.question && <small>{item.question}</small>}
               </span>
             </label>
-            <Ecoute compact label={libelleMot(item.word)} src={item.audio}/>
+            <Ecoute compact label={label(item)} src={item.audio}/>
             <button type="button" aria-label={'Modifier la question '+(index+1)}
               title="Modifier la question, le mot ou l’image"
               onClick={()=>{start(index);setDraft(item)}}>
@@ -178,10 +179,10 @@ export function WordEditor({ lesson, unit, words, change, onEdit, options, conte
                   change([...words,item])
                 }}/>
               {item.image ? <img src={item.image} alt="" loading="lazy"/> : <span className="fd-empty-image"/>}
-              <span>{libelleMot(item.word)}</span>
+              <span>{label(item)}</span>
             </label>
-            <Ecoute compact label={libelleMot(item.word)} src={item.audio}/>
-            <button type="button" aria-label={'Modifier et ajouter '+libelleMot(item.word)}
+            <Ecoute compact label={label(item)} src={item.audio}/>
+            <button type="button" aria-label={'Modifier et ajouter '+label(item)}
               title="Modifier et ajouter ce mot"
               onClick={() => { start(words.length); setDraft(item) }}>
               <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
@@ -207,13 +208,13 @@ export function WordEditor({ lesson, unit, words, change, onEdit, options, conte
           if (item) setDraft(item)
         }}>
           <option value="">Choisir un mot</option>
-          {pool.map(item => <option key={item.word} value={item.word}>{libelleMot(item.word)}</option>)}
+          {pool.map(item => <option key={item.word} value={item.word}>{label(item)}</option>)}
         </select>
       </label>
       <label>Mot ou expression
-        <input value={pool.some(w => w.word === draft.word) ? libelleMot(draft.word) : draft.word} maxLength={54} onChange={e => {
+        <input value={pool.some(w => w.word === draft.word) ? label(draft) : draft.word} maxLength={54} onChange={e => {
           const word = e.target.value
-          const exact = pool.find(w => w.word === word.trim() || libelleMot(w.word) === word.trim())
+          const exact = pool.find(w => w.word === word.trim() || label(w) === word.trim())
           setDraft(exact ?? { ...draft, word })
         }}/>
       </label>

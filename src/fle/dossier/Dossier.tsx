@@ -13,6 +13,8 @@ import { InvitationTask } from './InvitationTask'
 import { isInvitationUnit } from './invitations'
 import { HomeTask } from './HomeTask'
 import { CarteSuisse } from '../vocabulaire/CarteSuisse'
+import { GreetingSheet } from '../Salutations'
+import { VocabulaireA1 } from '../entrainement/VocabulaireA1'
 import { definitionsPerPage, chapter, parts, vocabulary, wordsPerPage, type Face } from './parcours'
 import { WordCards, SelectedPractice } from './WordCards'
 import { lexiconOrder, ordered } from './worksheet'
@@ -48,6 +50,10 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   const { draw } = options
   const bank = options.grammarRevision && situationBanks.get(unit)
   const words = options.words?.length ? options.words.map(illustratedCard) : vocabulary(lesson, unit)
+  if (unit === 'salutations') {
+    if (face.session) return <VocabulaireA1 face={face} cards={words.map(describe)} correction={correction} exerciseNumbers={exerciseNumbers}/>
+    return <GreetingSheet face={face} words={words}/>
+  }
   if (face.session && options.training && first) return <TrainingPage exerciseNumbers={exerciseNumbers} face={face} correction={correction} chapter={first} words={words}/>
   const size = options.view==='explanation' && !options.step ? definitionsPerPage : wordsPerPage
   const list = words.slice(index * size, (index + 1) * size)

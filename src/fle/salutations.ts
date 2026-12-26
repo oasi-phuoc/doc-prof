@@ -3,6 +3,10 @@ export const greetingUnit = 'salutations'
 export const greetingPages = [
   ['lexique', 'Dire bonjour et au revoir', 'Vocabulaire'],
   ['politesse', 'La politesse · Tu ou vous ?', 'Grammaire'],
+  ['observer', 'Comparer deux dialogues', 'Grammaire'],
+  ['relier', 'Relier les expressions aux personnes', 'Grammaire'],
+  ['ordre', 'Remettre les mots dans l’ordre', 'Grammaire'],
+  ['completer', 'Compléter deux dialogues', 'Grammaire'],
 ] as const
 export type GreetingPage = typeof greetingPages[number][0]
 
@@ -21,4 +25,26 @@ export const greetingExercises = {
 } as const
 export function greetingExercise(id: string) {
   return Object.hasOwn(greetingExercises, id) ? greetingExercises[id as keyof typeof greetingExercises] : undefined
+}
+
+export const greetingWords = [
+  ['bonjour', 'Je salue une personne dans la journée.', 'bonjour'],
+  ['bonsoir', 'Je salue une personne le soir.', 'bonsoir'],
+  ['salut', 'Je dis bonjour ou au revoir à un ami.', 'salut'],
+  ['au revoir', 'Je pars. Je peux le dire à tout le monde.', 'revoir'],
+  ['monsieur', 'Je parle poliment à un homme.', 'monsieur'],
+  ['madame', 'Je parle poliment à une femme.', 'madame'],
+  ['merci', 'Je le dis quand une personne m’aide.', 'merci'],
+  ['bien', 'Je vais très … !', 'bien'],
+  ['oui', 'Je suis d’accord.', 'oui'],
+  ['non', 'Je ne suis pas d’accord.', 'non'],
+  ['le matin', 'C’est le début de la journée.', 'matin'],
+  ['le soir', 'C’est la fin de la journée.', 'soir'],
+].map(([word, clue, id]) => ({word, clue, literal:true, image:'/lib/images/grammaire/fle/salutations/'+id+'.webp'}))
+
+export const greetingExamples: Record<string,string> = {
+  bonjour:'Bonjour, Madame !', bonsoir:'Bonsoir, Monsieur !', salut:'Salut, Lina !',
+  'au revoir':'Au revoir, à demain !', monsieur:'Bonjour, Monsieur !', madame:'Bonsoir, Madame !',
+  merci:'Merci pour votre aide.', bien:'Je vais bien, merci.', oui:'Oui, ça va.', non:'Non, merci.',
+  'le matin':'Le matin, je dis bonjour.', 'le soir':'Le soir, je dis bonsoir.',
 }

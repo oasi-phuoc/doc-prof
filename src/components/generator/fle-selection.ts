@@ -70,7 +70,7 @@ export function theoryFor(items:FleOption[], exercise:FleOption) {
 // Pour composer un dossier, ne proposer que le lexique et la grammaire du chapitre.
 export function fleExerciseChoices(menu:FleMenu) {
   const objectives = menu.items.find(item=>item.options?.part==='objectifs')
-  const items = objectives
+  const items = objectives && menu.unit !== 'salutations'
     ? menu.items.filter(item=>item.options || item.category==='Communication' || item.category==='Mise en situation')
     : menu.items
   const review = items.find(item=>item.id==='vocabulaire-50')
@@ -79,6 +79,10 @@ export function fleExerciseChoices(menu:FleMenu) {
   const initial = new Set<string>()
   if (objectives) {
     initial.add(objectives.id)
+    if (review) initial.add(review.id)
+    if (menu.unit === 'salutations') {
+      for (const item of items) if (item.category === 'Grammaire' || item.category === 'Communication') initial.add(item.id)
+    }
     for (const item of vocabulary) initial.add(item.id)
     for (const item of items) {
       if (item.options?.part==='theorie' || (item.options?.part==='grammaire' && item.id!=='grammaire-17')) initial.add(item.id)

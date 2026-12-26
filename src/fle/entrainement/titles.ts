@@ -13,7 +13,7 @@ const vocabulary:Record<number,string> = {
   21:'Les voyelles', 22:'Les consonnes', 26:'Les articles définis', 27:'Les articles indéfinis', 28:'Les articles définis',
   29:'Le genre des noms', 31:'Du masculin au féminin', 32:'Du féminin au masculin', 33:'Le pluriel des noms', 34:'Le singulier des noms',
   36:'Les phrases à compléter', 38:'Les mots dans l’ordre', 40:'Mes propres phrases',
-  48:'Dictée de mots', 49:'Le texte à compléter', 50:'Bilan de vocabulaire',
+  48:'Dictée de mots', 49:'Le texte à compléter', 50:'Bilan du cours',
 }
 
 export function trainingTitle({tasks}:Session,training?:Training) {

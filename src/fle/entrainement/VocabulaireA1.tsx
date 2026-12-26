@@ -1,3 +1,4 @@
+import { greetingExamples } from '../salutations'
 import { Consigne } from './Consigne'
 import type { Face } from '../dossier/parcours'
 import { SentenceOrder } from './SentenceOrder'
@@ -21,17 +22,23 @@ function Check({checked=false}:{checked?:boolean}) {
   return <span className="va-check">{checked?'✓':''}</span>
 }
 
-function Review({cards}:{cards:Card[]}) {
+function Review({greetings}:{greetings:boolean}) {
+  const skills = [
+    ['Vocabulaire', greetings ? 'Je salue une personne et je dis au revoir.' : 'Je comprends et je réutilise les mots du cours.'],
+    ['Grammaire', greetings ? 'Je choisis « tu » ou « vous ».' : 'Je construis une phrase avec la règle du cours.'],
+    ['Écouter', greetings ? 'Je reconnais les salutations dans un dialogue.' : 'Je comprends un message oral.'],
+    ['Lire', greetings ? 'Je repère qui se salue dans le texte.' : 'Je trouve une information dans le texte.'],
+    ['Parler', greetings ? 'Je demande des nouvelles et je réponds.' : 'Je pose une question et je réponds.'],
+    ['Écrire', greetings ? 'Je salue un ami ou une personne inconnue par écrit.' : 'J’écris un message adapté à la situation.'],
+    ['En situation', greetings ? 'Je parle à un ami, puis à la réception.' : 'Je joue un dialogue avec une autre personne.'],
+  ]
   return <>
     <p>Pour chaque ligne, <b>coche</b> une case.</p>
-    <table><thead><tr><th>Je peux…</th><th>Seul</th><th>Avec de l’aide</th><th>À revoir</th></tr></thead>
-      <tbody>{['dire les mots à voix haute','retrouver les images','comprendre les définitions',
-        'écrire les mots sous la dictée',...(cards.some(c=>c.definite)?['choisir les articles']:[]),
-        ...(cards.some(c=>c.plural)?['mettre les noms au pluriel']:[]),
-        ...(cards.some(c=>c.pair)?['faire les accords']:[]),'utiliser les mots dans une phrase'].map(skill=>
-        <tr key={skill}><td>{skill}</td><td><Check/></td><td><Check/></td><td><Check/></td></tr>)}</tbody>
+    <table><thead><tr><th>Je fais le point</th><th>Seul</th><th>Avec de l’aide</th><th>À revoir</th></tr></thead>
+      <tbody>{skills.map(([title,skill])=>
+        <tr key={title}><td><b>{title}</b><br/>{skill}</td><td><Check/></td><td><Check/></td><td><Check/></td></tr>)}</tbody>
     </table>
-    {['Deux mots que je sais écrire','Deux mots que je veux revoir','Une phrase que je peux dire dans la vie de tous les jours'].map(p=>
+    {['Une phrase que je sais dire','Ce que je veux encore travailler'].map(p=>
       <div className="va-review" key={p}><b>{p}</b><div/><div/></div>)}
   </>
 }
@@ -42,7 +49,7 @@ function Exercise({id,cards,correction,draw,face,offset}:{id:number,offset:numbe
   const num = (i:number)=><b className="fle-num">{offset+i+1}.</b>
   const other = mix(rows,draw+171)
   const key = (s:string)=>correction ? <b className="fd-key">{s}</b> : null
-  if (id===50) return <Review cards={rows}/>
+  if (id===50) return <Review greetings={face.unit==="salutations"}/>
   if (id===49) {
     const {title,opening,transition,paragraphs,answers,ending,bank} = cloze(face.unit,cards,draw,textIndex,quantity && Math.min(quantity,cards.length,8))
     return <div className="va-story">
@@ -90,7 +97,7 @@ function Exercise({id,cards,correction,draw,face,offset}:{id:number,offset:numbe
     const parts = groups(c)
     const phrase = example(c,seed)
     const sentence = id===38 ? phrase.split(/(?<=[.!?]) +/).find(s=>s.includes('~')) ?? phrase : phrase
-    const answer = sentence.replace('~',bare)
+    const answer = face.unit === 'salutations' && id === 40 ? greetingExamples[c.word] : sentence.replace('~',bare)
     function line() {
       switch (id) {
         case 11: return <><span>{definition(c)}{help==='guide' && <small>Je commence par « {bare[0]} ».</small>}</span>

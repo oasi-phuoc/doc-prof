@@ -18,7 +18,7 @@ export function WorksheetExerciseDialog({ plan, onGenerate, onClose }: {
   const count = total - omitted.size
   const filter = normalizeSearch(search.trim())
   const visible = groups.map(({ title, choices }) => ({
-    title, choices: choices.filter(choice => normalizeSearch(title + ' ' + choice.label).includes(filter)),
+    title, category:choices, choices: choices.filter(choice => normalizeSearch(title + ' ' + choice.label).includes(filter)),
   })).filter(group => group.choices.length)
   const results = visible.flatMap(group => group.choices)
   const anyChecked = results.some(item => !omitted.has(item.id))
@@ -49,13 +49,13 @@ export function WorksheetExerciseDialog({ plan, onGenerate, onClose }: {
     </div>
     <div className="worksheet-picker-list">
       {!results.length && <p>{total ? 'Aucun résultat pour cette recherche.' : 'Aucun exercice disponible pour cette sélection.'}</p>}
-      {visible.map(({ title, choices }) => {
-        const all = choices.every(item => !omitted.has(item.id))
+      {visible.map(({ title, choices, category }) => {
+        const all = category.every(item => !omitted.has(item.id))
         return <section key={choices[0]!.id} aria-label={title || 'Activités'}>
           {title && <div className="worksheet-picker-group">
             <h3>{title}</h3>
-            {choices.length > 1 && <button type="button" aria-label={(all ? 'Désélectionner ' : 'Sélectionner ') + title}
-              onClick={() => toggle(choices, !all)}>{all ? 'Aucun' : 'Tout'}</button>}
+            {category.length > 1 && <button type="button" aria-label={(all ? 'Désélectionner ' : 'Sélectionner ') + title}
+              onClick={() => toggle(category, !all)}>{all ? 'Aucun' : 'Tout'}</button>}
           </div>}
           <div className="worksheet-picker-items">
             {choices.map(item => <label key={item.id}>

@@ -76,3 +76,39 @@
 .fle-pick-aid { display:block; width:calc(100% - 32px); margin:5px 0 8px 32px; }
 .fd-editor select { width:100%; margin:6px 0; }
 .fd-editor .fd-search { flex-wrap:wrap; }
+
+dialog.exercise-picker {
+  box-sizing:border-box;
+  width:96vw;
+  max-width:96vw;
+  max-height:96dvh;
+  padding:clamp(8px,1.2vw,24px);
+  overflow:auto;
+}
+.exercise-picker.fle-pick[open] { height:94dvh; }
+.fle-pick-columns { flex:1; grid-template-columns:repeat(4,minmax(0,1fr)); }
+.fle-pick-columns section { min-width:0; }
+.fle-pick-columns h3, .worksheet-picker .worksheet-picker-group {
+  background:color-mix(in srgb,var(--purple) 14%,white);
+  padding:10px 12px;
+  flex-wrap:wrap;
+  gap:5px;
+  border-radius:10px 10px 0 0;
+}
+.fle-pick-columns section:nth-child(2) h3 { background:#dceefc; }
+.fle-pick-columns section:nth-child(3) h3 { background:#d8f4e6; }
+.fle-pick-columns section:nth-child(4) h3 { background:#ffebcf; }
+.fle-pick-columns h3 span { margin-right:auto; background:white; color:#302941; }
+.fle-pick-columns h3 button { color:#302941; background:#ffffffd9; padding:4px 7px; font-size:.84rem; }
+.fle-pick-columns h3 button:disabled { opacity:.55; cursor:default; }
+.fle-pick-columns label { overflow-wrap:anywhere; }
+.fle-pick-guide { padding-block:6px; }
+@media(max-width:1080px) {
+  .fle-pick-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); overflow:auto; }
+  .fle-pick-columns section { overflow:visible; }
+}
+@media(max-width:680px), (max-height:600px) {
+  .fle-pick-columns { display:block; flex:none; overflow:visible; }
+  .fle-pick-columns section { margin-bottom:12px; overflow:visible; }
+  .fle-pick-guide, .fle-chosen, .exercise-picker-actions { flex-wrap:wrap; }
+}

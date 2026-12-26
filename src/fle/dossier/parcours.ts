@@ -1,4 +1,4 @@
-import { greetingExercise, greetingTopic, greetingUnit } from '../salutations'
+import { greetingExercise, greetingTopic, greetingUnit, greetingWords } from '../salutations'
 import { trainingTitle } from '../entrainement/titles'
 import { illustratedCard } from '../vocabulaire/dessins'
 import type { Training, Session } from '../entrainement/catalogue'
@@ -19,7 +19,7 @@ import { isInvitationUnit, type InvitationUnit } from './invitations'
 import { homeLessons, type HomeUnit } from './logement'
 import { intro, subthemes, type Intro } from './debut'
 
-export type Word = { word: string, image?: string, audio?: string, note?: string, clue?: string, question?: string }
+export type Word = { word: string, literal?: boolean, image?: string, audio?: string, note?: string, clue?: string, question?: string }
 export const parts = {
   guide: 'Guide pédagogique', objectifs: 'Objectifs du cours',
   lexique: 'Les mots à apprendre', vocabulaire: 'Exercices de vocabulaire',
@@ -140,6 +140,7 @@ export function chapter(unit: string) {
 }
 
 function coreWords(lesson: Course, unit: string): Word[] {
+  if (unit === greetingUnit) return greetingWords
   const theme = themeFor(unit)
   if (theme) return theme.cards.slice(0, 6)
   const bank = lessonBank('fle-' + lesson.id, unit === 'nationalites' || unit === 'metiers' ? unit : undefined)!
@@ -212,7 +213,7 @@ export function resizeWords(words: Word[], pool: Word[], count: number) {
 export function plan(lesson: Course, unit: string, options: Options): Step[] {
   const defaults = vocabulary(lesson, unit)
   const words = options.words?.length ? options.words : defaults
-  if (options.training && objectives.has(unit)) return trainingPlan(words, options.training, unit)
+  if (options.training && (unit === greetingUnit || objectives.has(unit))) return trainingPlan(words, options.training, unit)
   const pages = Math.ceil(words.length / (options.view==='explanation' ? definitionsPerPage : wordsPerPage))
   const complete = coreWords(lesson,unit).every(item => words.some(w => w.word === item.word))
   const practice = !!chapter(unit)

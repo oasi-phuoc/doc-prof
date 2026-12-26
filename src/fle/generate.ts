@@ -3,7 +3,7 @@ import { selectedPracticeBank } from '@/grammaire/curriculum/registry'
 import { audioItems, readingItems } from './comprehension/resources'
 import { lessonB1, routeB1, situationId } from './b1/programme'
 import { dossierSteps, individualVocabulary, stepId, withRoleCards } from './dossier/worksheet'
-import { chapter, unitFor } from './dossier/parcours'
+import { chapter, unitFor, type Options } from './dossier/parcours'
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
 import type { MathItem, PageConfig } from '@/math/types'
 import { tryGenerateGrammaireBlock } from '@/grammaire/generate'
@@ -58,7 +58,7 @@ export function generateFle(page: PageConfig, seed: number): {
   title: string; instruction: string; items: MathItem[]; bankQuestionCap?: number
 } {
   const activity = fleActivity(page.exerciseType)
-  if (activity?.kind === 'page' && activity.greeting) {
+  if (activity?.kind === 'page' && activity.greeting && activity.greeting !== 'lexique') {
     return { title: activity.label, instruction: '', items: [{
       layout: 'theory', answer: '', noPoints: true, prompt: activity.label,
       flePage: { typeId: activity.id, variant: 0 },
@@ -89,10 +89,11 @@ export function generateFle(page: PageConfig, seed: number): {
       flePage: { typeId: activity.id, variant: seed, dossier },
     })) }
   }
-  const options = page.fleDossier ?? (activity && individualVocabulary(activity))
+  const options: Options | undefined = page.fleDossier ?? (activity?.kind === 'page' && activity.greeting === 'lexique'
+    ? {part:'lexique',view:'lexique'} : activity && individualVocabulary(activity))
   if (activity && activity.lesson !== 'B1' && options) {
     const unit = unitFor(activity)
-    const title = chapter(unit)?.title ?? activity.lesson.title
+    const title = unit === 'salutations' ? 'Les salutations' : chapter(unit)?.title ?? activity.lesson.title
     const steps = dossierSteps(activity.lesson,unit,options)
     const sheets = options.grammarRevision || unit==='identite'
       ? steps.flatMap(step=>grammarPages(step,unit,options.training?.quantity ?? options.practiceQuantity))

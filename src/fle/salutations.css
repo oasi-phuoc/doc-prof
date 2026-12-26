@@ -1,0 +1,12 @@
+.greeting-cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5mm 3mm; }
+.fle-activity .greeting-cards img { height:35mm; object-fit:contain; }
+.fle-activity .greeting-cards figcaption { font:inherit; font-size:15pt; color:inherit; }
+.greeting-dialogues,.greeting-match { display:grid; grid-template-columns:1fr 1fr; gap:5mm; }
+.greeting-dialogues section { padding:3mm; border:1px solid; border-radius:3mm; }
+.fle-activity .greeting-dialogues img { height:32mm; }
+.fle-salutations b,.greeting-line { color:var(--theme-color,#63378b); }
+.fle-salutations table { border-collapse:collapse; width:100%; }
+.fle-salutations :is(td,th) { border:1px solid #333; padding:3mm; text-align:left; }
+.greeting-line { display:inline-block; min-width:55mm; border-bottom:1px solid; padding-top:3mm; }
+.greeting-match > div { display:grid; align-items:center; gap:8mm; }
+.fle-activity .greeting-match img { height:55mm; }

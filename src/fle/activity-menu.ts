@@ -55,11 +55,25 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   const { topic, lesson } = base
   const types = fleTypes.filter(t => t.topic === topic && unitFor(t) === unit)
   const anchor = types[0]!
-  if (unit === greetingUnit) {
+  if (unit === greetingUnit && lesson !== 'B1') {
     const items: FleOption[] = types.map(type => ({
       id: type.id, type, label: type.label, category: type.category,
-      section: type.category === 'Vocabulaire' ? 'Les salutations' : 'Tu et vous',
+      section: type.category === 'Vocabulaire' ? pages : 'Tu et vous',
+      ...(type.category === 'Vocabulaire' && {label:'J’apprends les mots',options:{part:'lexique' as const,view:'lexique' as const}}),
     }))
+    for (const part of ['objectifs','guide'] as const) {
+      items.push({id:part, type:anchor, category:'Vocabulaire', section:pages, label:parts[part], guide:part==='guide', options:{part}})
+    }
+    items.push({id:'explanation',type:anchor,category:'Vocabulaire',section:pages,label:'Les mots en situation',
+      explanation:true,options:{part:'lexique',view:'explanation'}})
+    const words = block.fleDossier?.words ?? (block.fleVocabulary?.unit === unit ? block.fleVocabulary.words : undefined) ?? vocabulary(lesson,unit)
+    const training = {subject:'vocabulaire',sequence:'a1'} as const
+    const available = new Set(trainingPlan(words,training,unit).flatMap(s=>s.session!.tasks.map(t=>t.id)))
+    for (const [stage,tasks] of progression) for (const [id,label] of tasks) {
+      if (![5,7,9,11,17,21,22,48,40,50].includes(id) || !available.has(id)) continue
+      items.push({id:'vocabulaire-'+id,label,stage,category:'Vocabulaire',section:'Exercices',type:anchor,
+        options:{part:'vocabulaire',training:{...training,ids:[id]}}})
+    }
     const supplements = lessonSupplements(topic)
     for (const [id, [category, label]] of Object.entries(greetingExercises)) {
       const supplement = supplements.find(entry => entry.type.id === id)!
