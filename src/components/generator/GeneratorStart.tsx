@@ -24,11 +24,11 @@ async function openEditor() {
     .filter(link => !previous.has(link))
   const controller = new AbortController()
   let done = 0
-  const completed = () => report(Math.round(95 * ++done / (links.length + 1)))
+  const completed = () => report(Math.round(60 * ++done / (links.length + 1)))
   for (const link of links) link.addEventListener('load', completed, { once: true, signal: controller.signal })
   try {
     editor = (await module).GeneratorPage
-    report(95)
+    report(60)
   } finally {
     controller.abort()
   }
@@ -37,16 +37,23 @@ async function openEditor() {
 export function GeneratorStart({ onLogout }: { onLogout: () => void }) {
   const [percent, setPercent] = useState(progress)
   const [failed, setFailed] = useState(false)
-  const allowed = domainsForAccount(readAccessAccount())
-  const initial = allowed.includes('algèbre') ? 'algèbre' : allowed[0] ?? 'algèbre'
+  // App remonte ce composant si les droits de la session changent.
+  const [allowed] = useState(() => domainsForAccount(readAccessAccount()))
   const [ready, setReady] = useState(false)
   useEffect(() => {
     if (ready) return
     let active = true
     let frame = 0
-    subscribers.add(setPercent)
+    let banksProgress = 0
+    const update = () => {
+      if (active) setPercent(progress + banksProgress)
+    }
+    subscribers.add(update)
     pending ??= openEditor()
-    Promise.all([pending, prepareDomains([initial]),
+    Promise.all([pending, prepareDomains(allowed, fraction => {
+      banksProgress = Math.round(39 * fraction)
+      update()
+    }),
       prepareRecipe(history.state?.clairfleFiche?.recipe)]).then(() => {
       if (active) setPercent(100)
       if (active) frame = requestAnimationFrame(() => {
@@ -61,9 +68,9 @@ export function GeneratorStart({ onLogout }: { onLogout: () => void }) {
     return () => {
       active = false
       cancelAnimationFrame(frame)
-      subscribers.delete(setPercent)
+      subscribers.delete(update)
     }
-  }, [ready, initial])
+  }, [ready, allowed])
 
   const Page = editor
   if (ready && Page) return <Page onLogout={onLogout}/>
@@ -72,5 +79,5 @@ export function GeneratorStart({ onLogout }: { onLogout: () => void }) {
     <button className="button" onClick={() => window.location.reload()}>Réessayer</button>
   </section></main>
   return <LoadingScreen title="Ouverture du créateur de fiches" progress={percent}
-    description={percent === 100 ? 'Le créateur est prêt.' : 'Préparation des outils de création…'} />
+    description={percent === 100 ? 'Le créateur est prêt.' : 'Préparation du créateur et de vos domaines…'} />
 }

@@ -18,8 +18,8 @@ body:has(>#root>.cfl-loading--page){margin:0}
 .cfl-loading-brand>span{color:#7132c9}
 .cfl-loading h1,.cfl-loading h2{margin:8px 0 0;font-size:clamp(21px,4.8vw,28px);font-weight:750;line-height:1.3;letter-spacing:-.5px;text-wrap:balance}
 .cfl-loading p{margin:0;color:#615a70;font-size:16px;line-height:1.5;text-wrap:balance}
-.cfl-loading-track{width:min(220px,70%);height:5px;overflow:hidden;margin-top:17px;border-radius:10px;background:#e9dff7}
-.cfl-loading-track>span{display:block;width:50%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#c49bf7,#7838d5);animation:cfl-loading-progress 1.5s ease-in-out infinite}
+.cfl-loading-track{width:min(220px,70%);height:5px;overflow:hidden;margin-top:17px;border-radius:999px;background:color-mix(in srgb,var(--purple,#7c3aed) 15%,white)}
+.cfl-loading-track>span{display:block;width:50%;height:100%;border-radius:inherit;background:var(--purple,#7c3aed);animation:cfl-loading-progress 1.5s ease-in-out infinite}
 .cfl-loading-inline{display:flex;align-items:center;justify-content:center;gap:10px;min-height:30px;margin:10px 0;color:inherit;font:inherit;line-height:1.4}
 .cfl-loading-mini{flex:0 0 auto;width:18px;height:18px;border:2px solid #ddd0f6;border-top-color:#7132c9;border-radius:50%;animation:cfl-loading-spin 1s linear infinite}
 .ci-high-contrast .cfl-loading{background:#fff;color:#111;border-color:#111}
@@ -31,4 +31,24 @@ body:has(>#root>.cfl-loading--page){margin:0}
 @keyframes cfl-loading-progress{0%{transform:translateX(-110%)}100%{transform:translateX(220%)}}
 @media(max-width:400px){.cfl-loading--panel{min-height:290px;padding:24px 16px}.cfl-loading-scene{width:146px;height:146px}.cfl-loading-logo{width:90px;height:90px;border-radius:28px}}
 @media print{.cfl-loading,.cfl-loading-inline{display:none!important}}
-.cfl-loading-body progress{width:min(260px,85%);height:10px;accent-color:#7132c9}
+.cfl-loading-body progress{width:min(260px,85%);height:10px;accent-color:var(--purple,#7c3aed)}
+:is(.cfl-loading-body,.operation-progress-dialog) progress[value]{
+  --bar-color:var(--purple,#7c3aed);
+  appearance:none;
+  border:0;
+  border-radius:999px;
+  overflow:hidden;
+  background:color-mix(in srgb,var(--bar-color) 15%,white);
+}
+:is(.cfl-loading-body,.operation-progress-dialog) progress[value]::-webkit-progress-bar{
+  background:transparent;
+  border-radius:999px;
+}
+:is(.cfl-loading-body,.operation-progress-dialog) progress[value]::-webkit-progress-value{
+  background:var(--bar-color);
+  border-radius:999px;
+}
+:is(.cfl-loading-body,.operation-progress-dialog) progress[value]::-moz-progress-bar{
+  background:var(--bar-color);
+  border-radius:999px;
+}

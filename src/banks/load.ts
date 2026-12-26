@@ -40,14 +40,22 @@ export function banksFor(domain: Domain): { prepare(): Promise<void>; ready(): b
     case 'logistique-eva': case 'logistique-cfc': case 'logistique-afp': return [logistics]
     case 'santé': case 'société':
     case 'tcf-csc': case 'tcf-cfr': case 'tcf-b1': case 'tpf': return [tcf]
-    case 'soutien-fr': case 'alphabetisation': return [soutien]
+    // Les thèmes HarmoS de Soutien FR utilisent les banques de grammaire.
+    case 'soutien-fr': return [soutien, grammar, tcf]
+    case 'alphabetisation': return [soutien]
     case 'acm': return [acm]
     default: return []
   }
 }
 
-export async function prepareDomains(domains: readonly Domain[]) {
-  await Promise.all([...new Set(domains.flatMap(banksFor))].map(bank => bank.prepare()))
+export async function prepareDomains(domains: readonly Domain[], onProgress?: (fraction: number) => void) {
+  const banks = new Set(domains.flatMap(banksFor))
+  let done = 0
+  if (!banks.size) onProgress?.(1)
+  await Promise.all([...banks].map(async bank => {
+    await bank.prepare()
+    onProgress?.(++done / banks.size)
+  }))
 }
 
 export function prepareRecipe(value: unknown) {

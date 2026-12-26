@@ -145,7 +145,7 @@ export default function App() {
         </section>
       </main>
     }
-    return <GeneratorStart key={navigationRevision} onLogout={logout} />
+    return <GeneratorStart key={[navigationRevision, user?.account, ...(user?.domains ?? [])].join(':')} onLogout={logout} />
   }
   if (route === 'access') return <AccessPage onSuccess={openAuthenticatedRoute} />
   return <Landing onCreate={goAccess} />
