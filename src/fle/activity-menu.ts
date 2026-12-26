@@ -1,3 +1,4 @@
+import { greetingExercises, greetingUnit } from './salutations'
 import { identityAnswerTypeLabel } from './grammaire/expressions-identite'
 import { writingVersion } from './ecriture/bank'
 import { lessonB1 } from './b1/programme'
@@ -54,6 +55,20 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   const { topic, lesson } = base
   const types = fleTypes.filter(t => t.topic === topic && unitFor(t) === unit)
   const anchor = types[0]!
+  if (unit === greetingUnit) {
+    const items: FleOption[] = types.map(type => ({
+      id: type.id, type, label: type.label, category: type.category,
+      section: type.category === 'Vocabulaire' ? 'Les salutations' : 'Tu et vous',
+    }))
+    const supplements = lessonSupplements(topic)
+    for (const [id, [category, label]] of Object.entries(greetingExercises)) {
+      const supplement = supplements.find(entry => entry.type.id === id)!
+      const section = category === 'Vocabulaire' ? 'Les salutations' : category === 'Grammaire'
+        ? 'Tu et vous' : category === 'Communication' ? skills : situations
+      items.push({id, type:supplement.type, category, label, section, supplement})
+    }
+    return items
+  }
   const first = chapter(unit)
   const heading = first?.heading === 'Les expressions à retenir' ? objectives.get(unit)?.goal ?? first.heading : first?.heading ?? 'Grammaire'
   const courseB1 = lessonB1(topic)

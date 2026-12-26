@@ -1,3 +1,4 @@
+import { greetingExercise } from './salutations'
 import { lessonB1 } from './b1/programme'
 import { GRAMMAIRE_EXERCISE_TYPES } from '@/grammaire/catalog'
 import { defaultGrammarPilot, grammarBankFor } from '@/grammaire/curriculum/registry'
@@ -64,6 +65,9 @@ export function lessonSupplements(topic: string) {
 export type Supplement = ReturnType<typeof lessonSupplements>[number]
 
 export function supplementDefaults({ type, bank }: Supplement) {
+  if (type.id === 'gram-ex-co-rencontres-co-theme') return { grammarCoLevel: 'A1' as const, grammarCoAudioId: 'gram-co-bonjour-a11-020' }
   if (!bank) return {}
-  return { ...defaultGrammarPilot(type.id, bank.level), count: Math.min(type.preferredCount ?? 6, bank.units.length), columns: 1 as const }
+  const greeting = bank.level === 'A1' && greetingExercise(type.id)
+  const count = greeting ? (greeting[0] === 'Mise en situation' ? 1 : 2) : (type.preferredCount ?? 6)
+  return { ...defaultGrammarPilot(type.id, bank.level), count: Math.min(count, bank.units.length), columns: 1 as const }
 }

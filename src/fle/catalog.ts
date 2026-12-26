@@ -1,3 +1,4 @@
+import { greetingPages, greetingTopic, type GreetingPage } from './salutations'
 import { programme } from './b1/programme'
 import { accordPages, accordTopics, accordViews, type Accord } from './enchante/accords'
 import { courses, pages, partsFor, sequence, type Course, type Page, type Sheet } from '@/grammaire/theory/fle/course'
@@ -13,7 +14,7 @@ export const fleSkills = {
 
 type Category = 'Vocabulaire' | 'Grammaire' | 'Communication'
 type FleContent =
-  | { kind: 'page'; lesson: Course; sheet: Sheet; page: Page }
+  | { kind: 'page'; lesson: Course; sheet: Sheet; page: Page; greeting?: GreetingPage }
   | { kind: 'drill'; lesson: Course; sheet: Sheet }
   | { kind: 'b1'; lesson: 'B1'; part: 'guide' | 'words' | 'practice' | 'task' }
   | { kind: 'b1'; lesson: 'B1'; part: 'point'; index: number; notion: string }
@@ -41,6 +42,12 @@ for (const lesson of courses) {
   const id = 'fle-' + lesson.id
   const domain: FleDomain = lesson.level === 'A1' ? 'fle-a1' : 'fle-a2'
   fleTopics.push({ id, domain, label: lesson.n + '. ' + lesson.title })
+  if (id === greetingTopic) {
+    for (const [greeting,label,category] of greetingPages) {
+      addActivity(id, 'salutations-' + greeting, label, category,
+        { kind: 'page', lesson, sheet: lesson.sheets[0]!, page: 'theory', greeting })
+    }
+  }
   const parts = partsFor(lesson)
   for (const { page, sheet } of sequence(lesson)) {
     // Le guide et son script ne font jamais partie d'une fiche élève.

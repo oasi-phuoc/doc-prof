@@ -58,6 +58,12 @@ export function generateFle(page: PageConfig, seed: number): {
   title: string; instruction: string; items: MathItem[]; bankQuestionCap?: number
 } {
   const activity = fleActivity(page.exerciseType)
+  if (activity?.kind === 'page' && activity.greeting) {
+    return { title: activity.label, instruction: '', items: [{
+      layout: 'theory', answer: '', noPoints: true, prompt: activity.label,
+      flePage: { typeId: activity.id, variant: 0 },
+    }] }
+  }
   const settings = page.fleDossier
   const b1 = activity?.lesson === 'B1' && lessonB1(activity.topic)
   if (b1 && settings && (settings.part === 'PO' ||

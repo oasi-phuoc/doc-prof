@@ -1,3 +1,4 @@
+import { Salutations } from '@/fle/Salutations'
 import { FleForms } from '@/fle/comprehension/forms'
 import { fitFleContent } from '@/fle/fit-content'
 import { ScenarioPage } from '@/fle/scenarios/ScenarioPage'
@@ -524,6 +525,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
             draw={dossier?.options.grammarRevision ? dossier.options.draw ?? flePage.variant : undefined}/>
         : flePage.dossier && activity.lesson !== 'B1' ? <Dossier lexiconHeading={vocabularyTitle ? heading : undefined} exerciseNumbers={number?.exercises} lesson={activity.lesson} face={flePage.dossier} correction={mode === 'answers'}/>
         : flePage.encounter ? <EncounterPage draw={flePage.encounter} correction={mode === 'answers'}/>
+        : activity.kind === 'page' && activity.greeting ? <Salutations page={activity.greeting}/>
         : activity.kind === 'page' && <FlePage lesson={activity.lesson} sheet={activity.sheet} page={activity.page}
           variant={flePage.variant} face={flePage.face} correction={mode === 'answers' && activity.page !== 'words'} />}
       </FleContent>

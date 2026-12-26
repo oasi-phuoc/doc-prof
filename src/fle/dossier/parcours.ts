@@ -1,3 +1,4 @@
+import { greetingExercise, greetingTopic, greetingUnit } from '../salutations'
 import { trainingTitle } from '../entrainement/titles'
 import { illustratedCard } from '../vocabulaire/dessins'
 import type { Training, Session } from '../entrainement/catalogue'
@@ -55,10 +56,12 @@ export function stepTitle(step: Step & {options?:Options,unit?:string}) {
 }
 
 export function unitTitles(topic: string) {
-  return subthemes[topic as keyof typeof subthemes]?.map(key => [key, intro[key].title] as const)
+  const titles = subthemes[topic as keyof typeof subthemes]?.map(key => [key, intro[key].title] as const)
+  return topic === greetingTopic ? [[greetingUnit, 'Les salutations'] as const, ...titles] : titles
 }
 
 export function unitFor(activity: FleActivity) {
+  if (activity.kind === 'page' && activity.greeting) return greetingUnit
   if (activity.lesson === 'B1') return ''
   if (activity.kind === 'page' && isThemePage(activity.page)) return themeActivity(activity.page).unit
   if (activity.lesson.id === 'a2-l01' && activity.category !== 'Vocabulaire') return 'savA2'
@@ -92,6 +95,7 @@ export function unitFor(activity: FleActivity) {
 export function dossierActivity(topic: string, id: string) {
   const native = fleActivity(id)
   if (native || !id.startsWith('gram-') || !topic.startsWith('fle-')) return native
+  if (topic === greetingTopic && greetingExercise(id)) return fleActivity(topic + '-salutations-lexique')
   if (topic === 'fle-a2-l01') {
     if (id === 'gram-parcours-retour-smartphone-a2') return fleActivity(topic + '-savA2Words')
     if (id === 'gram-ex-co-faire-achats-vocab-illustre') return fleActivity(topic + '-achatA2Words')
@@ -128,7 +132,7 @@ export function dossierActivity(topic: string, id: string) {
   if (topic === 'fle-a1-l20') {
     if (id === 'gram-ex-co-lieux-culturels-vocab-illustre') return fleActivity(topic + '-lieuxCulturelsWords')
   }
-  return fleTypes.find(type => type.topic === topic)
+  return fleTypes.find(type => type.topic === topic && unitFor(type) !== greetingUnit)
 }
 
 export function chapter(unit: string) {

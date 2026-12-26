@@ -7,9 +7,9 @@
       "Pronoms sujet": ["gram-a2-theorie", "gram-ex-a2-curriculum-a", "gram-ex-a2-curriculum-t"]
     },
     "Communication": {
-      "Les salutations": ["gram-ex-b2-curriculum-o", "gram-ex-b2-curriculum-a"],
+      "Les salutations": ["gram-ex-b2-curriculum-o", "gram-ex-b2-curriculum-a", "gram-ex-co-rencontres-co-theme", "gram-ex-b2-curriculum-pdf-rencontre", "gram-ex-b2-curriculum-p", "gram-ex-b2-ecrire", "gram-ex-b2-curriculum-s", "gram-ex-b1-curriculum-s"],
       "Qui suis-je ?": ["gram-ex-a1-ecrire-question"],
-      "Tu et vous": ["gram-ex-b1-curriculum-a"]
+      "Tu et vous": ["gram-ex-b1-curriculum-a", "gram-ex-b1-curriculum-quotidien"]
     }
   },
   "fle-a1-l02": {

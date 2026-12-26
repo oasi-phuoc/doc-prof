@@ -59,7 +59,10 @@ export function selectionFor(domain:Domain,block:ExerciseBlock) {
 export function theoryFor(items:FleOption[], exercise:FleOption) {
   if (exercise.options?.part==='grammaire') return items.find(i=>i.options?.part==='theorie')
   if (exercise.category==='Grammaire' && exercise.supplement) {
-    return items.find(i=>i.section===exercise.section && fleActivity(i.id)?.kind==='b1')
+    return items.find(i => {
+      const type = fleActivity(i.id)
+      return i.section === exercise.section && (type?.kind === 'b1' || (type?.kind === 'page' && type.greeting === 'politesse'))
+    })
   }
 }
 
