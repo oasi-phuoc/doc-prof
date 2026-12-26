@@ -1,7 +1,6 @@
 import { prepareDomains, prepareRecipe } from '@/banks/load'
 import { useEffect, useState } from 'react'
-import { ACTIVE_DOMAIN_OPTIONS, domainsForAccount, readAccessAccount } from '@/access'
-import type { Domain } from '@/math/types'
+import { domainsForAccount, readAccessAccount } from '@/access'
 import { LoadingScreen } from '../LoadingScreen'
 
 type Editor = typeof import('./GeneratorPage')['GeneratorPage']
@@ -38,7 +37,6 @@ async function openEditor() {
 export function GeneratorStart({ onLogout }: { onLogout: () => void }) {
   const [percent, setPercent] = useState(progress)
   const [failed, setFailed] = useState(false)
-  const [domain, setDomain] = useState<Domain>()
   const allowed = domainsForAccount(readAccessAccount())
   const initial = allowed.includes('algèbre') ? 'algèbre' : allowed[0] ?? 'algèbre'
   const [ready, setReady] = useState(false)
@@ -48,7 +46,7 @@ export function GeneratorStart({ onLogout }: { onLogout: () => void }) {
     let frame = 0
     subscribers.add(setPercent)
     pending ??= openEditor()
-    Promise.all([pending, prepareDomains([initial, domain ?? initial]),
+    Promise.all([pending, prepareDomains([initial]),
       prepareRecipe(history.state?.clairfleFiche?.recipe)]).then(() => {
       if (active) setPercent(100)
       if (active) frame = requestAnimationFrame(() => {
@@ -65,23 +63,14 @@ export function GeneratorStart({ onLogout }: { onLogout: () => void }) {
       cancelAnimationFrame(frame)
       subscribers.delete(setPercent)
     }
-  }, [ready, domain, initial])
+  }, [ready, initial])
 
   const Page = editor
-  if (ready && Page) return <Page initialChoice={domain} onLogout={onLogout}/>
+  if (ready && Page) return <Page onLogout={onLogout}/>
   if (failed) return <main className="access-main"><section className="access-card">
     <h1>Le créateur de fiches n’a pas pu s’ouvrir.</h1>
     <button className="button" onClick={() => window.location.reload()}>Réessayer</button>
   </section></main>
-  const options = ACTIVE_DOMAIN_OPTIONS.filter(option => allowed.includes(option.id))
   return <LoadingScreen title="Ouverture du créateur de fiches" progress={percent}
-    description={percent === 100 ? 'Le créateur est prêt.' : 'Préparation des outils de création…'}>
-    {!history.state?.clairfleFiche && options.length > 1 && <label className="cfl-start-domain">
-      Domaine
-      <select disabled={percent === 100} value={domain ?? initial}
-        onChange={event => setDomain(event.target.value as Domain)}>
-        {options.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
-      </select>
-    </label>}
-  </LoadingScreen>
+    description={percent === 100 ? 'Le créateur est prêt.' : 'Préparation des outils de création…'} />
 }

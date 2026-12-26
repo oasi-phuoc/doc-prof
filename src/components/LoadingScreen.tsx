@@ -1,7 +1,7 @@
-type Props = { progress?: number; children?: React.ReactNode; title?: string; description?: string; variant?: 'page' | 'panel' | 'inline' }
+type Props = { progressLabel?: string; progress?: number; children?: React.ReactNode; title?: string; description?: string; variant?: 'page' | 'panel' | 'inline' }
 
 /** Shared route and data loading UI; no worksheet banks, images or timers to load. */
-export function LoadingScreen({ title = 'Ouverture de ClairFLE', description = 'Votre espace arrive…', variant = 'page', progress, children }: Props) {
+export function LoadingScreen({ title = 'Ouverture de ClairFLE', description = 'Votre espace arrive…', variant = 'page', progress, progressLabel = 'Ouverture du créateur', children }: Props) {
   if (variant === 'inline') return <div className="cfl-loading-inline" role="status" aria-live="polite" aria-label={title}><span data-ci-motion aria-hidden="true" className="cfl-loading-mini" /><span>{title}</span></div>
   const Root = variant === 'page' ? 'main' : 'section'
   const Heading = variant === 'page' ? 'h1' : 'h2'
@@ -17,7 +17,7 @@ export function LoadingScreen({ title = 'Ouverture de ClairFLE', description = '
       <p>{description}</p>
       {progress === undefined ? <div className="cfl-loading-track" aria-hidden="true"><span data-ci-motion /></div> : <>
         <strong>{progress} %</strong>
-        <progress aria-label="Ouverture du créateur" max={100} value={progress} />
+        <progress aria-label={progressLabel} max={100} value={progress} />
       </>}
       {children}
     </div>

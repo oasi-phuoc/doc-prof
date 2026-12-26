@@ -39,6 +39,7 @@ export type WorksheetPrintRevision = {
   chromeProps: WorksheetPrintChrome
   imageSources: Record<string, string>
   fontScale: number
+  correctionsOnly?: boolean
   withCorrections: boolean
   seed: number
   issue?: string
@@ -141,7 +142,7 @@ export const WorksheetPrintDocument = memo(function WorksheetPrintDocument({
   })
   return (
     <WorksheetPrintImages sources={imageSources}>
-      {pairs
+      {revision.correctionsOnly ? null : pairs
         ? pairs.map(({ left, right }, index) => (
             <DualA5Sheet
               key={`print-student-a5-${seed}-${index}`}

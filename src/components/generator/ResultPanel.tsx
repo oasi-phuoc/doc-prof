@@ -74,7 +74,7 @@ export type ResultPanelProps = {
   downloadActiveSoutienEcouterAudio: () => void | Promise<void>
   downloadActiveSoutienMotsAudio: () => void | Promise<void>
   downloadActiveSoutienPhrases: () => void
-  preparePrint: (includesCorrections: boolean) => boolean | null
+  preparePrint: (includesCorrections: boolean, correctionsOnly: boolean) => boolean | null
   printName?: string
   pageOverflow?: boolean
   printCorrections: boolean
@@ -293,7 +293,8 @@ export function ResultPanel({
     }
   }, [])
 
-  const printLabel = includeCorrections ? 'Imprimer la fiche et le corrigé' : 'Imprimer la fiche'
+  const exportDialog = useRef<HTMLDialogElement>(null)
+  const canChoosePdf = hasCorrections && !correctionsToReview && !printIssue && printWorksheets.some(page => !isFleGuide(page))
   const activePreview = previewWorksheets[activePreviewIndex]
   const activeConfig = activePreview?.configIndex ?? activePreviewIndex
   /** Feuilles physiques du bouton de page (principale, puis sauts de page). */
@@ -397,10 +398,22 @@ export function ResultPanel({
     ))
   }
 
-  async function printCurrentRevision() {
+  function requestPdf() {
+    if (!canChoosePdf) {
+      void printCurrentRevision(includeCorrections ? 'both' : 'student')
+      return
+    }
+    const dialog = exportDialog.current!
+    dialog.querySelector('form')?.reset()
+    dialog.showModal()
+    dialog.querySelector<HTMLInputElement>('input:checked')?.focus()
+  }
+
+  async function printCurrentRevision(selection: 'student' | 'answers' | 'both') {
     if (printTask.current) return
-    const withCorrections = preparePrint(includeCorrections)
-    if (withCorrections === null) return
+    const correctionsOnly = selection === 'answers'
+    const withCorrections = preparePrint(selection !== 'student', correctionsOnly)
+    if (withCorrections === null || (correctionsOnly && !withCorrections)) return
     const task = new AbortController()
     printTask.current = task
     const hasThematicStudy = printWorksheets.some(({ domain, items }) =>
@@ -421,7 +434,7 @@ export function ResultPanel({
       const capture = () => {
         flushSync(() => setPrintCapture({
           style,
-          revision: { ...printRevision, worksheets, pairs, withCorrections, issue: undefined },
+          revision: { ...printRevision, worksheets, pairs, withCorrections, correctionsOnly, issue: undefined },
         }))
         const root = printRoot.current
         if (!root) throw new Error('Les pages de la fiche sont indisponibles.')
@@ -450,7 +463,7 @@ export function ResultPanel({
         const root = capture()
         try {
           const students = pairs?.length ?? worksheets.filter(p=>!isFleGuide(p)).length
-          files = await createWorksheetPdfs(root, students || worksheets.length, students ? name : name + '_GUIDE', task.signal, (page, total) =>
+          files = await createWorksheetPdfs(root, correctionsOnly ? 0 : students || worksheets.length, students ? name : name + '_GUIDE', task.signal, (page, total) =>
             setPdfProgress({ page, total }))
           break
         } catch (error) {
@@ -488,7 +501,32 @@ export function ResultPanel({
   return (
           <section className="result-panel" id="activity-preview" aria-labelledby="activity-preview-title" tabIndex={-1}>
             {createPortal(
-              <OperationProgressDialog title="Export PDF" progressLabel="Progression de l’export PDF"
+              <dialog ref={exportDialog} className="operation-progress-dialog export-choice no-print" aria-label="Exporter en PDF">
+                <form onSubmit={event => {
+                  event.preventDefault()
+                  const selection = new FormData(event.currentTarget).get('document')
+                  if (selection === 'student' || selection === 'answers' || selection === 'both') {
+                    exportDialog.current?.close()
+                    void printCurrentRevision(selection)
+                  }
+                }}>
+                  <h2>Exporter en PDF</h2>
+                  <fieldset>
+                    <legend>Quels documents veux-tu télécharger ?</legend>
+                    <label><input type="radio" name="document" value="student" defaultChecked={!includeCorrections}/>Fiche élève seule</label>
+                    <label><input type="radio" name="document" value="answers"/>Corrigé seul</label>
+                    <label><input type="radio" name="document" value="both" defaultChecked={includeCorrections}/>Les deux (2 PDF séparés)</label>
+                  </fieldset>
+                  <div className="export-actions">
+                    <button type="button" className="button" onClick={() => exportDialog.current?.close()}>Annuler</button>
+                    <button type="submit" className="button primary">Exporter</button>
+                  </div>
+                </form>
+              </dialog>,
+              document.body,
+            )}
+            {createPortal(
+              <OperationProgressDialog animated title="Export PDF" progressLabel="Progression de l’export PDF"
                 progress={typeof pdfProgress === 'object' && pdfProgress ? {
                   label: `Préparation des PDF… ${pdfProgress.page} sur ${pdfProgress.total} pages`,
                   value: pdfProgress.page, max: pdfProgress.total,
@@ -518,12 +556,13 @@ export function ResultPanel({
                 <button
                   className="print-chip is-icon is-generate"
                   type="button"
-                  onClick={printCurrentRevision}
+                  onClick={requestPdf}
+                  aria-haspopup={canChoosePdf ? 'dialog' : undefined}
                   disabled={unavailableDocument || pdfProgress !== null}
                   aria-busy={pdfProgress !== null}
-                  aria-label={printLabel}
-                  data-mobile-label={includeCorrections ? 'PDF fiche et corrigé' : 'PDF de la fiche'}
-                  title={printLabel}
+                  aria-label="Exporter en PDF"
+                  data-mobile-label="Exporter en PDF"
+                  title="Exporter en PDF"
                 >
                   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
                     <path

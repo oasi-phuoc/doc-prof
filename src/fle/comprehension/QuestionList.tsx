@@ -1,3 +1,4 @@
+import { QuestionControls } from './QuestionControls'
 import { useContext, useState, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { createRng, randomSeed, shuffle } from '@/math/rng'
@@ -10,8 +11,8 @@ import { tcfImageSrc } from '@/tcf/media'
 import { asTcf, editedQuestion, picked, type Picked, type Pool, type Question } from './questions'
 import './questions.css'
 
-export function QuestionPicker({pool,value,change}:{
-  pool:Pool, value?:Picked, change:(value:Picked)=>void
+export function QuestionPicker({pool,value,change,title}:{
+  title?:string, pool:Pool, value?:Picked, change:(value:Picked)=>void
 }) {
   const [drag,setDrag]=useState<{from:number,to:number} | null>(null)
   const panel=useContext(QuestionEditorPanel)
@@ -67,27 +68,12 @@ export function QuestionPicker({pool,value,change}:{
   const editorQuestion = initialQuestion && original && initialQuestion.type_reponse !== original.initial
     ? switchQuestionForm(initialQuestion,original.initial) : initialQuestion
   const picker = <details className="fd-editor fq-picker" open>
-    <summary>Questions · {ids.length} sur {count}
-      <button type="button" className="fq-shuffle" aria-label="Mélanger les questions" title="Mélanger les questions"
-        disabled={ids.length<2} onClick={e=>{e.preventDefault();mix()}}>
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M3 6h2c5 0 9 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3m4-6c2-2 3-3 5-3h2m-3-3 3 3-3 3"/>
-        </svg>
-        Mélanger
-      </button>
-    </summary>
-    <div className="fd-quantity">
-      <button type="button" aria-label="Retirer une question" disabled={ids.length===1} onClick={()=>resize(ids.length-1)}>−</button>
-      <input className="pill-input" aria-label="Nombre de questions" type="number" min={1} max={count} value={ids.length}
-        onChange={e=>resize(e.target.valueAsNumber)}/>
-      <button type="button" aria-label="Ajouter une question" disabled={ids.length===count} onClick={()=>resize(ids.length+1)}>+</button>
-    </div>
-    <p className="fd-limit">Cochez les questions à conserver. Faites glisser la poignée ou utilisez les flèches ↑ et ↓ pour les déplacer.</p>
+    <QuestionControls title={title} shown={ids.length} selected={ids.length} count={count} minimum={1} mix={mix} resize={resize}/>
     <div className="fq-picks">
       {[...ids,...remaining].map(i=>{
         const n=ids.indexOf(i)
         const drop=drag && n===drag.to && drag.from!==n ? (n<drag.from ? 'above':'below') : undefined
-        return <div key={i} className={n>=0 ? 'fq-selected' : undefined} data-drop={drop} data-dragging={drag?.from===n || undefined}>
+        return <div key={i} data-bank-start={i===remaining[0] || undefined} className={n>=0 ? 'fq-selected' : undefined} data-drop={drop} data-dragging={drag?.from===n || undefined}>
           <label>
             <input type="checkbox" checked={n>=0} disabled={n===0 && ids.length===1}
               onChange={()=>set(n<0?[...ids,i]:ids.filter(k=>k!==i))}/>
@@ -101,9 +87,10 @@ export function QuestionPicker({pool,value,change}:{
             title="Modifier la question et la réponse" aria-label={'Modifier la question '+(n+1)+' et sa réponse'}
             onClick={event=>{
               setEditing({id:i,scope:panel.scope,key:pool.key,button:event.currentTarget})
-              let question: TcfQuestion = asTcf(editedQuestion(pool.questions[i],edits?.[i]))
-              if(question.type_reponse!==pool.questions[i].initial)
-                question=switchQuestionForm(question,pool.questions[i].initial)
+              const saved = editedQuestion(pool.questions[i],edits?.[i])
+              let question = edits?.[i]?.tcf ?? asTcf(saved)
+              if(question.type_reponse!==saved.initial)
+                question=switchQuestionForm(question,saved.initial)
               setDraft(question)
               panel.show('content')
             }}>

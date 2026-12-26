@@ -1,4 +1,4 @@
-import { observeWorksheetPdfDownload } from '../generator-controls.mjs'
+import { exportDefaultPdf, observeWorksheetPdfDownload } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
@@ -122,7 +122,7 @@ async function qcmPilot(page) {
   assert.equal(await question.locator('input[type=radio]:checked').count(), 0)
   assert(await button(question, 'Confirmer le corrigé').isDisabled())
   await observeWorksheetPdfDownload(page)
-  const print = button(page, 'Imprimer la fiche et le corrigé')
+  const print = button(page, 'Exporter en PDF')
   page.once('dialog', async (dialog) => {
     assert.match(dialog.message(), /fiche élève seule/)
     await dialog.accept()
@@ -660,7 +660,7 @@ async function alphaEditableQuestions(context) {
   assert.equal(await other.getAttribute('aria-invalid'), 'false')
   assert.deepEqual(await sorted.allTextContents(), ['a', 'b', 'z'])
   await observeWorksheetPdfDownload(order.page)
-  await button(order.page, 'Imprimer la fiche et le corrigé').click()
+  await exportDefaultPdf(order.page)
   await order.page.locator('html[data-print-called=true]').waitFor({ state: 'attached' })
   await button(order.page, 'Annuler').click()
   assert.equal(await other.inputValue(), before)

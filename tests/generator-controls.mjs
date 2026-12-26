@@ -38,3 +38,10 @@ export function seedAdditionSheet(page) {
     } }, '')
   })
 }
+
+export async function exportDefaultPdf(page) {
+  const trigger = generatorButton(page, 'Exporter en PDF')
+  const choose = await trigger.getAttribute('aria-haspopup') === 'dialog'
+  await trigger.click()
+  if (choose) await page.getByRole('dialog', { name: 'Exporter en PDF' }).getByRole('button', { name: 'Exporter', exact: true }).click()
+}

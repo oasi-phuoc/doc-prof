@@ -1,4 +1,4 @@
-import { observeWorksheetPdfDownload } from '../generator-controls.mjs'
+import { exportDefaultPdf, observeWorksheetPdfDownload } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {mkdirSync,writeFileSync} from 'node:fs'
@@ -117,7 +117,7 @@ try {
   assert((await page.locator('.a4-frame .grammar-media-error').innerText()).includes(failure==='changed'?'ne correspond plus':'indisponible'))
   await observeWorksheetPdfDownload(page)
   const notice=page.waitForEvent('dialog').then(async d=>{const message=d.message();await d.accept();return message})
-  await page.getByRole('button',{name:'Imprimer la fiche et le corrigé',exact:true}).click()
+  await exportDefaultPdf(page)
   assert((await notice).includes(failure==='changed'?'ne correspond plus':'indisponible'))
   assert.equal(await page.evaluate(()=>window.__worksheetPdfExports),0)
   results.push({imageFailure:failure,status:'diagnostic shown; no replacement image'})
@@ -130,7 +130,7 @@ try {
  await openRecipe(pending,recipe)
  await pending.locator('.a4-frame .grammar-media-status').waitFor()
  await observeWorksheetPdfDownload(pending)
- await pending.getByRole('button',{name:'Imprimer la fiche et le corrigé',exact:true}).click()
+ await exportDefaultPdf(pending)
  assert.equal(await pending.evaluate(()=>window.__worksheetPdfExports),0)
  release()
  await pending.waitForFunction(()=>window.__worksheetPdfExports===1)

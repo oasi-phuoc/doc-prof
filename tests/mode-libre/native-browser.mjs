@@ -535,7 +535,7 @@ try {
           document.documentElement.dataset.emittedTitle = document.querySelector('.print-only-sheets .theory-heading').textContent
         }
       })
-      await button(course, 'Imprimer la fiche').click()
+      await button(course, 'Exporter en PDF').click()
       await course.locator('html[data-print-preparing="yes"]').waitFor({ state: 'attached' })
       await heading.fill('Référence modifiée pendant le chargement')
       assert.match(await pages.first().textContent(), /Référence demandée pour impression/)

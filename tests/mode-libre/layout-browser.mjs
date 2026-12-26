@@ -1,4 +1,4 @@
-import { generatorButton, seedAdditionSheet, observeWorksheetPdfDownload } from '../generator-controls.mjs'
+import { exportDefaultPdf, generatorButton, seedAdditionSheet, observeWorksheetPdfDownload } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { mkdtemp, rm } from 'node:fs/promises'
@@ -78,7 +78,7 @@ async function checkDesktopEditor(page) {
   const groups = [
     ['Historique', ['Annuler', 'Rétablir']],
     ['Tirage', ['Générer', 'Actualiser']],
-    ['Fichiers', ['Enregistrer', 'Imprimer la fiche et le corrigé']],
+    ['Fichiers', ['Enregistrer', 'Exporter en PDF']],
     ['Affichage', ['Fiche élève (cliquer pour corrigé)']],
     ['Réglages', ['Mise en page de la fiche', 'En-tête et pied de page']],
   ]
@@ -157,9 +157,9 @@ async function checkLayout(page, width) {
   assert.deepEqual(printed.size, [594.96, 841.92])
   const layout = await openOptions(page, 'Mise en page de la fiche')
   await layout.getByRole('radio', { name: /Sans correction/ }).click()
-  await button(page, 'Imprimer la fiche').waitFor()
+  assert(await layout.getByRole('radio', { name: /Sans correction/ }).isChecked())
   await button(panel, 'Annuler').click()
-  await button(page, 'Imprimer la fiche et le corrigé').waitFor()
+  assert(await layout.getByRole('radio', { name: /Avec correction/ }).isChecked())
   const footer = await openOptions(page, 'En-tête et pied de page')
   const number = footer.getByRole('textbox', { name: 'Numéro de la fiche', exact: true })
   await number.fill('3')
@@ -299,19 +299,18 @@ async function checkAddition(page) {
   assert.equal(number(await correction.textContent()), 29 + right)
 
   await observeWorksheetPdfDownload(page)
-  const print = button(page, 'Imprimer la fiche et le corrigé')
   let confirmation = ''
   page.once('dialog', async (dialog) => {
     confirmation = dialog.message()
     await dialog.dismiss()
   })
-  await print.click()
+  await exportDefaultPdf(page)
   assert.match(confirmation, /Calcul 1.*imprimer.*29/)
   await page.locator('#activity-options-panel input[aria-invalid=true]:focus').waitFor()
   assert.equal(await page.locator('html').getAttribute('data-print-called'), null)
 
   page.once('dialog', (dialog) => dialog.accept())
-  await print.click()
+  await exportDefaultPdf(page)
   await page.locator('html[data-print-called=true]').waitFor({ state: 'attached' })
   assert.equal(await operand.inputValue(), '-')
 

@@ -326,59 +326,59 @@ export function SettingsPanel({
               mobileStructureTarget={mobileStructureTarget}
             />
           </div>
-          <LayoutFieldsProvider target={fieldsTarget}>
-            <div {...panelProps('exercise')} className="activity-pane">
-              <div className="activity-settings">
-                <QuestionEditorPanel.Provider value={{
-                  target:questionEditor, current:section==='content', scope:questionScope,
-                  show: next => { if (menu) onOptionsMenu(null); onSection(next) },
-                }}>
+          <QuestionEditorPanel.Provider value={{
+            target: questionEditor, current: section === 'content', scope: questionScope,
+            show: next => { if (menu) onOptionsMenu(null); onSection(next) },
+          }}>
+            <LayoutFieldsProvider target={fieldsTarget}>
+              <div {...panelProps('exercise')} className="activity-pane">
+                <div className="activity-settings">
                   <ActivitySettings {...settings} actions={activityActions} />
-                </QuestionEditorPanel.Provider>
-              </div>
-              {valueKind && <MathValuesSettings
-                key={activeBlock.exerciseType === ILLUSTRATED_DIVISION ? `${questionScope}:${activeBlock.numeracyVariant ?? ''}` : questionScope}
-                block={activeBlock} onApply={settings.applyMathValues}
-                onGridColumnsChange={additionColumnDigits => updatePage({ additionColumnDigits })} />}
-              <p className="activity-tip">Dans l’aperçu, cliquez sur un titre, une consigne ou une question pour accéder à son contenu.</p>
-              {settings.recovery}
-            </div>
-            <div {...panelProps('content')} className="activity-pane">
-              <section className="activity-sheet-content" aria-label="Contenu de la fiche">
-                {logistics?.kind === 'atelier' ? <WorkshopEditor type={logistics} block={activeBlock} update={updatePage} /> : <>
-                <div ref={setQuestionEditor} className="fq-editor-target" />
-                <ActivityContentSettings settings={settings} />
-                <ActivityQuestionsContext.Provider value={{ target, instructionTarget, selected, toggle: toggleQuestion, open: openQuestion, keepQuestions, block: mathAudioBlock }}>
-                  <ContentTools {...settings} presentation={presentation} />
-                  {children}
-                </ActivityQuestionsContext.Provider>
-                </>}
-                <div className="activity-instructions" ref={setInstructionTarget} />
-                {settings.evalMode && currentBlock && !settings.isJeuxDomain && (
-                  <CorrectionSettings block={currentBlock} points={settings.pointsPerQuestion} update={updatePage} />
-                )}
-              </section>
-              {mathAudioBlock ? <details className="activity-recordings">
-                <summary>Audio de l’exercice complet</summary>
-                <MathExerciseAudio block={mathAudioBlock} fullOnly />
-              </details> : <ActivityRecordings sources={activityRecordings} label="Audios de l’activité" />}
-            </div>
-            <div {...panelProps('layout')} className="activity-pane">
-              <ActivityLayoutSettings settings={settings} movement={movement}
-                visible={section === 'layout'} fieldsTarget={setFieldsTarget}
-                showInstructionColors={math && !/(?:theorie|glossaire)/.test(activeBlock.exerciseType)} />
-              <section className="activity-sheet-shortcuts">
-                <h4>Toute la fiche</h4>
-                <div className="activity-move-controls">
-                  {activityOptionsIcons.map(({ menu: key }) => <button type="button" className="button small secondary"
-                    key={key} aria-expanded={menu === key} aria-controls="activity-options-panel"
-                    onClick={() => onOptionsMenu(menu === key ? null : key)}>
-                    {key === 'layout' ? 'Format, marges, police et couleurs' : 'Modifier l’en-tête et le pied de page'}
-                  </button>)}
                 </div>
-              </section>
-            </div>
-          </LayoutFieldsProvider>
+                {valueKind && <MathValuesSettings
+                  key={activeBlock.exerciseType === ILLUSTRATED_DIVISION ? `${questionScope}:${activeBlock.numeracyVariant ?? ''}` : questionScope}
+                  block={activeBlock} onApply={settings.applyMathValues}
+                  onGridColumnsChange={additionColumnDigits => updatePage({ additionColumnDigits })} />}
+                <p className="activity-tip">Dans l’aperçu, cliquez sur un titre, une consigne ou une question pour accéder à son contenu.</p>
+                {settings.recovery}
+              </div>
+              <div {...panelProps('content')} className="activity-pane">
+                <section className="activity-sheet-content" aria-label="Contenu de la fiche">
+                  {logistics?.kind === 'atelier' ? <WorkshopEditor type={logistics} block={activeBlock} update={updatePage} /> : <>
+                  <div ref={setQuestionEditor} className="fq-editor-target" />
+                  <ActivityContentSettings settings={settings} />
+                  <ActivityQuestionsContext.Provider value={{ target, instructionTarget, selected, toggle: toggleQuestion, open: openQuestion, keepQuestions, block: mathAudioBlock }}>
+                    <ContentTools {...settings} presentation={presentation} />
+                    {children}
+                  </ActivityQuestionsContext.Provider>
+                  </>}
+                  <div className="activity-instructions" ref={setInstructionTarget} />
+                  {settings.evalMode && currentBlock && !settings.isJeuxDomain && (
+                    <CorrectionSettings block={currentBlock} points={settings.pointsPerQuestion} update={updatePage} />
+                  )}
+                </section>
+                {mathAudioBlock ? <details className="activity-recordings">
+                  <summary>Audio de l’exercice complet</summary>
+                  <MathExerciseAudio block={mathAudioBlock} fullOnly />
+                </details> : <ActivityRecordings sources={activityRecordings} label="Audios de l’activité" />}
+              </div>
+              <div {...panelProps('layout')} className="activity-pane">
+                <ActivityLayoutSettings settings={settings} movement={movement}
+                  visible={section === 'layout'} fieldsTarget={setFieldsTarget}
+                  showInstructionColors={math && !/(?:theorie|glossaire)/.test(activeBlock.exerciseType)} />
+                <section className="activity-sheet-shortcuts">
+                  <h4>Toute la fiche</h4>
+                  <div className="activity-move-controls">
+                    {activityOptionsIcons.map(({ menu: key }) => <button type="button" className="button small secondary"
+                      key={key} aria-expanded={menu === key} aria-controls="activity-options-panel"
+                      onClick={() => onOptionsMenu(menu === key ? null : key)}>
+                      {key === 'layout' ? 'Format, marges, police et couleurs' : 'Modifier l’en-tête et le pied de page'}
+                    </button>)}
+                  </div>
+                </section>
+              </div>
+            </LayoutFieldsProvider>
+          </QuestionEditorPanel.Provider>
         </div>
       </aside>
       {menu && optionsSeparator}

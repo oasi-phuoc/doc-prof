@@ -131,7 +131,7 @@ export function TcfActivityPicker({ typeId, niveau, sameLevel, placement, bankId
       {!selected && <option value="" disabled>Choisir dans la banque</option>}
       {normalSettings && <option value="random">Tirer {multipleTracks ? 'une série' : 'un support'} au hasard</option>}
     </SupportBankSelect>
-    {normalSettings && !placement && !hideQuestionCount && maxCount > 1 && <div className="select-shell" data-control-help>
+    {normalSettings && !placement && !hideQuestionCount && maxCount > 1 && <div className="select-shell tcf-support-count" data-control-help>
       <div className="help-field-heading"><span>Nombre de questions</span>
         <FieldHelp label="le nombre de questions">Choisis combien de questions du support apparaissent sur la fiche.</FieldHelp>
       </div>

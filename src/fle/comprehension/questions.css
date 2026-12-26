@@ -93,3 +93,13 @@
 .fq-rich-editor { display:grid; gap:10px; margin-bottom:12px; }
 .fq-rich-editor-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
 .fq-rich-editor-actions b { margin-right:auto; }
+
+.fq-picks > [data-bank-start]::before {
+  content: 'Autres questions de la banque';
+  display: block;
+  padding: 10px 7px 4px;
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+
+#activity-editor:has(#activity-content .fq-picker) .tcf-support-count { display:none; }

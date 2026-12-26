@@ -52,7 +52,7 @@ export async function createWorksheetPdfs(
   ]), signal)
   signal.throwIfAborted()
   const pages = Array.from(root.querySelectorAll<HTMLElement>(':scope > .worksheet-sheet'))
-  if (studentPageCount < 1 || pages.length < studentPageCount) throw new Error('Les pages de la fiche sont indisponibles.')
+  if (!pages.length || studentPageCount < 0 || pages.length < studentPageCount) throw new Error('Les pages de la fiche sont indisponibles.')
   onProgress(0, pages.length)
   const documents = [
     { name: title, sheets: pages.slice(0, studentPageCount) },

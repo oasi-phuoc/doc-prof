@@ -1,4 +1,4 @@
-import { generatorButton, observeWorksheetPdfDownload } from '../generator-controls.mjs'
+import { exportDefaultPdf, generatorButton, observeWorksheetPdfDownload } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 
@@ -52,7 +52,7 @@ try {
       await panel.getByText('Exercice valide.', { exact: true }).waitFor()
       await observeWorksheetPdfDownload(page)
       const sheets = await print.locator('.worksheet-sheet').count()
-      await button(page, 'Imprimer la fiche et le corrigé').click()
+      await exportDefaultPdf(page)
       await page.locator(`html[data-printed-sheets="${sheets}"]`).waitFor({ state: 'attached' })
     }
     await button(page, 'Annuler').click()

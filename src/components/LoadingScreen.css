@@ -32,5 +32,3 @@ body:has(>#root>.cfl-loading--page){margin:0}
 @media(max-width:400px){.cfl-loading--panel{min-height:290px;padding:24px 16px}.cfl-loading-scene{width:146px;height:146px}.cfl-loading-logo{width:90px;height:90px;border-radius:28px}}
 @media print{.cfl-loading,.cfl-loading-inline{display:none!important}}
 .cfl-loading-body progress{width:min(260px,85%);height:10px;accent-color:#7132c9}
-.cfl-start-domain{display:grid;gap:6px;margin-top:12px;width:min(300px,100%);text-align:left;font-weight:600}
-.cfl-start-domain select{min-width:0;width:100%;font:inherit;padding:10px;border:1px solid #9686ad;border-radius:10px;color:#28252f;background:white}

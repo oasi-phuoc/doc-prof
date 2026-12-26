@@ -1,4 +1,4 @@
-import { observeWorksheetPdfDownload } from '../generator-controls.mjs'
+import { exportDefaultPdf, observeWorksheetPdfDownload } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import AxeBuilder from '@axe-core/playwright'
@@ -70,7 +70,7 @@ async function verifyPendingCorrection(page) {
   assert.match(pending[0], /Écoutez la question 2/)
 
   await observeWorksheetPdfDownload(page)
-  const print = button(page, 'Imprimer la fiche et le corrigé')
+  const print = button(page, 'Exporter en PDF')
   for (const accept of [false, true]) {
     const pendingDialog = page.waitForEvent('dialog')
     const click = print.click()
@@ -91,7 +91,7 @@ async function verifyPendingCorrection(page) {
   const printSheets = page.locator('.print-only-sheets .worksheet-sheet')
   assert.equal(await printSheets.first().locator('.tcf-qcm-images li.is-correct').count(), 0)
   assert.equal(await printSheets.last().locator('.tcf-qcm-images li.is-correct').count(), 2)
-  await print.click()
+  await exportDefaultPdf(page)
   await page.locator('html[data-printed-sheets="2"]').waitFor({ state: 'attached' })
 }
 
@@ -112,7 +112,7 @@ async function verifyIncompleteSubject(page) {
   await page.setViewportSize({ width: 390, height: 740 })
   await button(page.getByRole('group', { name: 'Vue du générateur' }), 'Aperçu').click()
   const alertReady = page.waitForEvent('dialog')
-  const click = button(page, 'Imprimer la fiche et le corrigé').click()
+  const click = exportDefaultPdf(page)
   const alert = await alertReady
   const message = alert.message()
   await alert.dismiss()

@@ -143,7 +143,7 @@ async function verifyInvalidMultilineOutput(context) {
   assert.equal(await text.isVisible(), false)
 
   await observeWorksheetPdfDownload(page)
-  const print = generatorButton(page, 'Imprimer la fiche et le corrigé')
+  const print = generatorButton(page, 'Exporter en PDF')
   async function confirm(button, accept, action) {
     const asked = page.waitForEvent('dialog')
     const click = button.click()

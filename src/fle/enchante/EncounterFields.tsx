@@ -169,11 +169,8 @@ export function EncounterFields({ draw, other = [], otherKey, onOther, onChange,
         const picked = selection[skill]
         if (!picked) return null
         const source = { key:skill+'-'+id, questions:comprehension(skill,id) }
-        return <fieldset key={skill}>
-          <legend>{skill === 'CO' ? 'Questions d’écoute' : 'Questions de lecture'} · {picked.length}/{source.questions.length}</legend>
-          <QuestionPicker pool={source} value={{key:source.key,ids:picked,edits:selection.edits?.[skill]}}
+        return <QuestionPicker key={skill} title={skill === 'CO' ? 'Questions d’écoute' : 'Questions de lecture'} pool={source} value={{key:source.key,ids:picked,edits:selection.edits?.[skill]}}
             change={({ids,edits})=>onChange({...selection,[skill]:ids,edits:{...selection.edits,[skill]:edits}})}/>
-        </fieldset>
       })}
     </>}
   </div>

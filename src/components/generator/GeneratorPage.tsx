@@ -135,9 +135,8 @@ const WorksheetExerciseDialog = lazy(() => import('./WorksheetExerciseDialog').t
 const SaveFicheDialog = lazy(() => import('@/components/generator/SaveFicheDialog').then(m => ({ default: m.SaveFicheDialog })))
 
 export function GeneratorPage({
-  onLogout, initialChoice,
+  onLogout,
 }: {
-  initialChoice?: PageConfig['domain']
   onLogout: () => void
 }) {
   const accessAccount = readAccessAccount()
@@ -709,14 +708,6 @@ export function GeneratorPage({
     generate: generation.generate,
   })
 
-  // Reuse the normal domain switch, including assessment and reading presets.
-  const startupChoice = useRef(stagedFiche ? undefined : initialChoice)
-  useLayoutEffect(() => {
-    const choice = startupChoice.current
-    startupChoice.current = undefined
-    if (choice && choice !== initialDomain) changeDomain(choice)
-  }, [changeDomain, initialDomain])
-
   const audio = useGeneratorAudio({
     activeBlock,
     activeSheet,
@@ -790,7 +781,7 @@ export function GeneratorPage({
     updatePage({ calliText: joinCalliLines(ctx.calliFields.filter((_, i) => i !== index)) })
   }
 
-  function confirmAppliedOutput(action: 'imprimer' | 'enregistrer' | 'copier', includesCorrections = true) {
+  function confirmAppliedOutput(action: 'imprimer' | 'enregistrer' | 'copier', includesCorrections = true, correctionsOnly = false) {
     const fields = Array.from(document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
       ':is(#activity-editor, #activity-options-panel:not([hidden])) :is(input, textarea)[data-applied-value][aria-invalid="true"]',
     ))
@@ -806,7 +797,7 @@ export function GeneratorPage({
       : hasInvalidInput ? 'Une activité contient une saisie invalide. ' : ''
     const correction = correctionsToReview ? 'Un corrigé est à vérifier. ' : ''
     const output = action !== 'imprimer' ? 'la fiche'
-      : includesCorrections && !correctionsToReview ? 'la fiche et le corrigé' : 'la fiche élève seule'
+      : correctionsOnly ? 'le corrigé seul' : includesCorrections && !correctionsToReview ? 'la fiche et le corrigé' : 'la fiche élève seule'
     const applied = field?.dataset.appliedValue?.replace(/\s+/g, ' ').trim() ?? ''
     const excerpt = applied.length > 120 ? `${applied.slice(0, 120)}…` : applied || 'champ vide'
     const value = field ? ` avec la dernière valeur valide (${excerpt})`
@@ -831,7 +822,7 @@ export function GeneratorPage({
     [pages, worksheets, doubleA5],
   )
 
-  function preparePrint(includesCorrections: boolean): boolean | null {
+  function preparePrint(includesCorrections: boolean, correctionsOnly = false): boolean | null {
     if (incompletePrint) {
       window.alert(incompletePrint.message)
       const firstSheet = worksheets.findIndex((sheet, index) => (sheet.configIndex ?? index) === incompletePrint.configIndex)
@@ -845,7 +836,7 @@ export function GeneratorPage({
       requestAnimationFrame(() => document.getElementById('activity-editor')?.focus())
       return null
     }
-    if (!confirmAppliedOutput('imprimer', includesCorrections)) return null
+    if (!confirmAppliedOutput('imprimer', includesCorrections, correctionsOnly)) return null
     return includesCorrections && !correctionsToReview
   }
 

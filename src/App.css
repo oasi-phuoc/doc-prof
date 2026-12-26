@@ -6006,11 +6006,21 @@ textarea.pill-input,
 .result-panel-meta:not(:has(p,h3,button)),.worksheet-pdf-feedback:empty{display:none}
 .result-panel-status{min-width:0}
 .result-panel-status :is(p,h3),.worksheet-pdf-feedback p{margin:0;overflow-wrap:anywhere}
-.operation-progress-dialog{border:1px solid var(--line);border-radius:20px;padding:24px;width:min(420px,90vw);color:var(--ink);box-shadow:0 16px 80px #0003}
+.operation-progress-dialog{position:fixed;inset:0;margin:auto;max-height:92dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;padding:24px;width:min(420px,90vw);color:var(--ink);box-shadow:0 16px 80px #0003}
 .operation-progress-dialog::backdrop{background:#1b173b55}
 .operation-progress-dialog h2{margin:0;font-size:1.4rem}
 .operation-progress-dialog progress{display:block;width:100%;accent-color:var(--purple)}
 .operation-progress-dialog .button{margin-top:20px}
+.operation-progress-dialog.export-loading{padding:0;border:0;background:transparent}
+.export-loading .cfl-loading--panel{margin:0;border:0}
+.export-loading .button{margin-top:8px}
+.export-choice fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
+.export-choice legend{padding:0;margin-bottom:6px}
+.export-choice label{display:flex;align-items:center;gap:12px;padding:12px;margin-top:8px;cursor:pointer;border:1px solid var(--line);border-radius:12px;font-weight:600}
+.export-choice label:has(:checked){background:#f5efff;border-color:#7132c9;color:#54269b}
+.export-choice input{accent-color:#7132c9;width:18px;height:18px;flex:none}
+.export-actions{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.export-actions .primary{background:#7132c9;color:white}
 .result-panel-status h3{font-size:1em}
 .result-panel-status :is(h3,p) + p{margin-top:4px}
 .generator-workspace .activity-options-panel[hidden]{display:none}

@@ -48,7 +48,7 @@ try {
     const downloads = []
     page.on('download', download => downloads.push(download))
     await page.goto('/generateur')
-    const print = page.getByRole('button', { name: 'Imprimer la fiche et le corrigé', exact: true })
+    const print = page.getByRole('button', { name: 'Exporter en PDF', exact: true })
     if (!landscape && expected) {
       await page.waitForFunction(() => document.documentElement.dataset.initialPrintSheets !== undefined, undefined, { timeout: 120000 })
       assert.equal(await page.locator('html').getAttribute('data-initial-print-sheets'), '0')
@@ -59,7 +59,19 @@ try {
       assert.equal(Number(info.match(/^Pages:\s+(\d+)/m)?.[1]), expected[0] + expected[1])
       await page.emulateMedia({ media: 'screen' })
     }
+    const choice = page.getByRole('dialog', { name: 'Exporter en PDF' })
+    const progress = page.getByRole('dialog', { name: 'Export PDF' })
+    async function centered(dialog) {
+      const box = await dialog.boundingBox()
+      const { width, height } = page.viewportSize()
+      assert(box && Math.abs(box.x * 2 + box.width - width) < 3 && Math.abs(box.y * 2 + box.height - height) < 3)
+    }
     await print.click({ timeout: 120000 })
+    await centered(choice)
+    assert(await choice.getByRole('radio', { name: /Les deux/ }).isChecked())
+    await choice.getByRole('button', { name: 'Exporter' }).click()
+    await progress.locator('.cfl-loading-scene').waitFor()
+    await centered(progress)
     const names = [`${name}.pdf`, `${name}_CORRIGE.pdf`]
     for (const [index, filename] of names.entries()) {
       const link = page.getByRole('link', { name: filename, exact: true })
@@ -76,6 +88,27 @@ try {
       const dimensions = info.match(/^Page size:\s+([\d.]+) x ([\d.]+) pts/m)?.slice(1).map(Number)
       assert(dimensions, filename)
       assert.equal(dimensions[0] > dimensions[1], landscape, filename)
+    }
+    if (!landscape && expected) {
+      await page.setViewportSize({ width: 390, height: 760 })
+      for (const [index, label] of ['Fiche élève seule', 'Corrigé seul'].entries()) {
+        downloads.length = 0
+        await page.getByRole('button', { name: 'Actions', exact: true }).click()
+        await print.click()
+        await centered(choice)
+        await choice.getByRole('radio', { name: label }).check()
+        await choice.getByRole('button', { name: 'Exporter' }).click()
+        await progress.locator('.cfl-loading-scene').waitFor()
+        await centered(progress)
+        await progress.waitFor({ state: 'hidden', timeout: 120000 })
+        await page.getByRole('link', { name: names[index], exact: true }).waitFor()
+        assert.equal(await page.getByRole('link', { name: names[1-index], exact: true }).count(), 0)
+        assert.deepEqual(downloads.map(file => file.suggestedFilename()), [names[index]])
+        const path = join(directory, 'single.pdf')
+        await downloads[0].saveAs(path)
+        const info = execFileSync('pdfinfo', [path], { encoding: 'utf8' })
+        assert.equal(Number(info.match(/^Pages:\s+(\d+)/m)?.[1]), expected[index])
+      }
     }
     await page.close()
     console.log(`${name} — deux PDF vérifiés`)

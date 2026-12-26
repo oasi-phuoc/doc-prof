@@ -1,3 +1,4 @@
+import { QuestionControls } from '@/fle/comprehension/QuestionControls'
 import { ActivityInstruction, ActivityQuestions, QuestionLockIcon, type QuestionActions } from '@/components/generator/ActivityQuestions'
 import { ActivityRecordings } from '@/components/generator/ActivityRecordings'
 import { tcfExerciseAudioRefs } from './download-audios'
@@ -188,21 +189,8 @@ function TcfBankQuestionPicker({ exercise, bank, reponses, audioCount, live, sco
         onRemove={() => { removeQuestion(editingIndex); setEditing(undefined) }} />
     </section>}
     <details className="fd-editor fq-picker" open>
-      <summary>Questions · {exercise.questions.length} sélectionnées · {selectedBankCount} sur {bank.questions.length} de la banque
-        <button type="button" className="fq-shuffle" aria-label="Mélanger les questions" title="Mélanger les questions"
-          disabled={selectedBankCount < 2} onClick={event => { event.preventDefault(); mix() }}>
-          Mélanger
-        </button>
-      </summary>
-      <div className="fd-quantity">
-        <button type="button" aria-label="Retirer une question" disabled={selectedBankCount === 0}
-          onClick={() => resize(selectedBankCount - 1)}>−</button>
-        <input className="pill-input" aria-label="Nombre de questions" type="number" min={0} max={bank.questions.length}
-          value={selectedBankCount} onChange={event => resize(event.target.valueAsNumber)} />
-        <button type="button" aria-label="Ajouter une question" disabled={selectedBankCount === bank.questions.length}
-          onClick={() => resize(selectedBankCount + 1)}>+</button>
-      </div>
-      <p className="fd-limit">Cochez les questions à conserver. Faites glisser la poignée ou utilisez les flèches ↑ et ↓ pour les déplacer.</p>
+      <QuestionControls shown={exercise.questions.length} selected={selectedBankCount}
+        count={bank.questions.length} minimum={0} mix={mix} resize={resize}/>
       <div className="fq-picks">
         {[...selected, ...available].map(row => {
           const checked = row.index >= 0
@@ -211,7 +199,7 @@ function TcfBankQuestionPicker({ exercise, bank, reponses, audioCount, live, sco
             index !== row.index && (other.audio ?? 1) === (row.question.audio ?? 1))
           const drop = drag && number !== undefined && number - 1 === drag.to && drag.from !== drag.to
             ? drag.to < drag.from ? 'above' : 'below' : undefined
-          return <div key={row.key} className={checked ? 'fq-selected' : undefined} data-drop={drop}
+          return <div key={row.key} data-bank-start={row===available[0] || undefined} className={checked ? 'fq-selected' : undefined} data-drop={drop}
             data-dragging={drag?.from === row.index || undefined}>
             <label>
               <input type="checkbox" checked={checked} disabled={checked &&
