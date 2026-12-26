@@ -68,7 +68,7 @@ export function theoryFor(items:FleOption[], exercise:FleOption) {
 export function fleExerciseChoices(menu:FleMenu) {
   const objectives = menu.items.find(item=>item.options?.part==='objectifs')
   const items = objectives
-    ? menu.items.filter(item=>item.options || item.category==='Communication')
+    ? menu.items.filter(item=>item.options || item.category==='Communication' || item.category==='Mise en situation')
     : menu.items
   const review = items.find(item=>item.id==='vocabulaire-50')
   const vocabulary = items.filter(item=>item.options?.view==='lexique' || item.explanation ||

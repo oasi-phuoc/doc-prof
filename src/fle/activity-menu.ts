@@ -14,11 +14,13 @@ import { grammarVersion } from './grammaire/banks'
 import { isVocabularyPage, vocabularySection } from './vocabulaire'
 import type { LessonActivity } from './lesson-activity'
 
-export type Category = FleActivity['category']
-export const categories: Category[] = ['Vocabulaire', 'Grammaire', 'Communication']
+// Garder la catégorie source pour le rattachement aux leçons et aux sous-thèmes.
+const situationCategory = 'Mise en situation'
+export type Category = FleActivity['category'] | typeof situationCategory
+export const categories: Category[] = ['Vocabulaire', 'Grammaire', 'Communication', situationCategory]
 const pages = 'Pages de vocabulaire'
 const skills = 'Les quatre compétences'
-const situations = 'Mises en situation'
+const situations = 'Exercices en situation'
 const sections = { Vocabulaire: pages, Fiche: 'Fiches', Exercice: 'Exercices' }
 
 export type FleOption = {
@@ -105,7 +107,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   add('objectifs',parts.objectifs,'Vocabulaire',pages,{part:'objectifs'})
   if (unit === 'nationalites' && plan(lesson,unit,{part:'lexique',words}).some(s=>s.map)) add('map','La Suisse et ses voisins','Vocabulaire',pages,{part:'lexique',view:'map'})
   if (plan(lesson,unit,{part:'vocabulaire'}).some(s => s.application)) {
-    add('application','Application en situation','Vocabulaire','Exercices',{part:'vocabulaire',view:'application'})
+    add('application','Application en situation',situationCategory,'Application du vocabulaire',{part:'vocabulaire',view:'application'})
   }
   add('theorie',parts.theorie,'Grammaire',heading,{part:'theorie',...grammarVersion(unit)})
   add('grammaire',unit==='identite' ? 'La bonne forme' : 'Choisir et réécrire la phrase','Grammaire',heading,{part:'grammaire',...grammarVersion(unit)})
@@ -170,6 +172,14 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
     id:i.type.id, label:i.label, type:i.type, category:i.category, linked:i,
     section:i.category === 'Grammaire' ? i.group : i.category === 'Vocabulaire' ? 'Exercices' : 'Communication',
   })) : mainChoices(activity,unit,block)
+  for (const item of items) {
+    if (item.section === situations || item.supplement?.notion === situationCategory ||
+        /^Mises? en situation\b/i.test(item.label)) {
+      item.category = situationCategory
+      item.section = situations
+      item.label = item.label.replace(/^Mises? en situation · /i, '')
+    }
+  }
   const current = activeChoice(items,block) ?? items[0]!
   const groups = categories.filter(name=>items.some(i=>i.category === name))
   const group = items.filter(i=>i.category === current.category)

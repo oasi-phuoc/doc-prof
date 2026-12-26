@@ -17,7 +17,7 @@
 .exercise-picker input[type=checkbox] { width:17px; height:17px; accent-color:var(--purple); margin:1px 0; flex-shrink:0; }
 .exercise-picker label { cursor:pointer; }
 .fle-pick-guide { border-top:1px solid #eeedf3; padding-block:12px; font-size:.94em; }
-.fle-pick-columns { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; background:#f5f4f8; padding:14px; min-height:0; }
+.fle-pick-columns { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:12px; background:#f5f4f8; padding:14px; min-height:0; }
 .fle-pick-columns section { overflow:auto; overscroll-behavior:contain; border:1px solid #e5e2ec; border-radius:13px; background:white; }
 .fle-pick-columns h3 { position:sticky; top:0; z-index:1; background:white; border-bottom:1px solid #e7e4ef; font-size:1.08em; display:flex; align-items:center; gap:8px; padding:12px 15px; }
 .fle-pick-columns h3 span { font-size:.84em; color:var(--purple); border-radius:20px; padding:2px 9px; background:var(--lavender); }
