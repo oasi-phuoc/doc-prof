@@ -31,6 +31,18 @@ for (const name of UNPREFIXED_ACCESS_KEYS) {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: "grammar-data", test: /grammaire\/curriculum\/data\/.*\.json$/, maxSize: 3000000 },
+            { name: "tcf-data", test: /tcf\/content\/.*\.json$/, maxSize: 3000000 },
+          ],
+        },
+      },
+    },
+  },
   resolve: {
     alias: {
       '@': path.resolve(root, 'src'),

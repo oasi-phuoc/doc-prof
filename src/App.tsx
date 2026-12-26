@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import './App.css'
+import { GeneratorStart } from './components/generator/GeneratorStart'
 import {
   clearAccessAccount,
   domainsForAccount,
@@ -16,7 +17,7 @@ import { navigateTo, resolveRoute } from '@/components/generator/routing'
 import { LoadingScreen } from '@/components/LoadingScreen'
 
 const InteractiveApp = lazy(() => import('@/interactive/InteractiveApp'))
-const GeneratorPage = lazy(() => import('@/components/generator/GeneratorPage').then((module) => ({ default: module.GeneratorPage })))
+
 const AccountsPage = lazy(() => import('@/components/generator/AccountsPage').then(module => ({ default: module.AccountsPage })))
 const SavedFichesPage = lazy(() => import('@/components/generator/SavedFichesPage').then((module) => ({ default: module.SavedFichesPage })))
 const ImageGalleryPage = lazy(() => import('@/gallery/ImageGalleryPage').then(module => ({ default: module.ImageGalleryPage })))
@@ -140,7 +141,7 @@ export default function App() {
         </section>
       </main>
     }
-    return <Suspense fallback={<LoadingScreen title="Ouverture du créateur de fiches" description="Votre espace de création arrive…" />}><GeneratorPage key={navigationRevision} onLogout={logout} /></Suspense>
+    return <GeneratorStart key={navigationRevision} onLogout={logout} />
   }
   if (route === 'access') return <AccessPage onSuccess={openAuthenticatedRoute} />
   return <Landing onCreate={goAccess} />

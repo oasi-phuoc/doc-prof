@@ -1,3 +1,4 @@
+import { LoadingScreen } from '@/components/LoadingScreen'
 import { CFR_PLAN_TYPE } from '@/math/swiss-routes'
 import { ActivityInstruction } from '@/components/generator/ActivityQuestions'
 import { mathInstructionLines, removePrintScaleInstruction } from '@/math/instructions'
@@ -16,7 +17,7 @@ import { isSingleMeasurementScene } from '@/math/measurement-pictures'
 import { CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP } from '@/math/geometry-workshop'
 import { TOWN_MAP } from '@/math/town-map'
 import { REAL_MAP_TYPE } from '@/math/guided-practice'
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import type { ExerciseBlock, MathItem, WorksheetPage } from '@/math/types'
 import type { GameTemplate } from '@/jeux/templates'
 import { PhraseLibreEditor, isPhraseLibreEditable } from '@/francais/PhraseLibreEditor'
@@ -30,9 +31,7 @@ import {
   SOUTIEN_COMPLETER_MAX,
   SoutienCompleterLibreEditor,
 } from '@/francais/soutien/SoutienCompleterLibreEditor'
-import { GameContentPanel } from '@/jeux/GameContentPanel'
 import { DEFAULT_GAME_FONT_SIZE } from '@/jeux/font-size'
-import { TcfExerciseEditor } from '@/tcf/TcfExerciseEditor'
 import { REGLEMENT_IMAGE_CHOICES, TCF_REGLEMENT_INSTRUCTION, TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
 import { cfrMatchingFor } from '@/tcf/cfr-ce-documents'
 import type { TcfExercise, TcfNiveau } from '@/tcf/types'
@@ -43,7 +42,6 @@ import { logistiqueWordingMode } from '@/logistique/wording'
 import { randomSeed } from '@/math/rng'
 import { isLogistiqueStoryQuestion, logistiqueStoryQuestionChoices, originalLogistiqueStoryQuestion } from '@/logistique/evaluation'
 import { LogistiqueLibreBank } from './LogistiqueLibreBank'
-import { LogistiqueEvaluationEditor } from './LogistiqueEvaluationEditor'
 
 function tcfSupportExercise(items: MathItem[] | undefined): TcfExercise | undefined {
   const tcf = items?.find((item) => item.tcf?.kind === 'support')?.tcf
@@ -53,12 +51,6 @@ import { MIXED_PROPERTIES } from '@/math/shape-properties'
 import { GenericLibreEditor } from '@/components/generator/GenericLibreEditor'
 import { identifyItems } from '@/components/generator/libre/flat-items'
 import { TheoryEditor } from '@/components/generator/libre/TheoryEditor'
-import { FigureMeasureEditor } from '@/components/generator/libre/FigureMeasureEditor'
-import { LetterGridEditor } from '@/components/generator/libre/LetterGridEditor'
-import { LogicEditor } from '@/components/generator/libre/LogicEditor'
-import { AlphaQuestionsEditor } from '@/components/generator/libre/AlphaQuestionsEditor'
-import { GattegnoLibreEditor } from '@/components/generator/libre/GattegnoLibreEditor'
-import { AcmLibreEditor } from '@/acm/AcmLibreEditor'
 import { getAcmActivity } from '@/acm/catalog'
 import { santeExerciseForType } from '@/sante/generate'
 import { santeReadingBank } from '@/sante/reading'
@@ -72,22 +64,13 @@ import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
 import { grammarCutIds, grammarRequestKey } from '@/grammaire/curriculum/generate'
 import { illustratedVocabCandidates } from './libre/illustrated-vocab'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
-import { GrammarWordVocabEditor } from './libre/GrammarWordVocabEditor'
 import { SelectBox } from './SelectBox'
 import { tcfInformationParts } from '@/components/tcf/TcfInformations'
-import { SyllableEditor } from '@/components/generator/libre/SyllableEditor'
-import { ListenCheckEditor } from '@/components/generator/libre/ListenCheckEditor'
-import { SyllableMatchEditor } from '@/components/generator/libre/SyllableMatchEditor'
-import { WordSearchEditor } from '@/components/generator/libre/WordSearchEditor'
-import { SoutienPhraseRowsEditor } from '@/components/generator/libre/SoutienPhraseRowsEditor'
-import { AudioOrderEditor } from '@/components/generator/libre/AudioOrderEditor'
 import { audioOrderKind } from '@/francais/soutien/audio-order'
-import { GrammarEditor } from '@/components/generator/libre/GrammarEditor'
 import type { GrammarSnapshot } from '@/grammaire/curriculum/types'
 import type { SheetBlockItems } from '@/components/generator/sheet-items'
 import { RealMapQuestionSettings } from './RealMapQuestionSettings'
 import { TownMapQuestionSettings } from './TownMapFields'
-import { TpmLibreEditor } from '@/components/generator/TpmLibreEditor'
 import { VocabAddWordRow } from '@/components/generator/VocabAddWordRow'
 import type { VocabWordEntry } from '@/francais/vocab-learn'
 
@@ -169,6 +152,25 @@ type LibreActivityEditorProps = {
   /** Régénère l’exercice actif (autres nombres / autre tirage banque). */
   onRegenerateBlock?: (blockIndex: number, half?: 'left' | 'right', target?: string | readonly string[]) => void
 }
+
+const GameContentPanel = lazy(() => import('@/jeux/GameContentPanel').then(m => ({ default: m.GameContentPanel })))
+const TcfExerciseEditor = lazy(() => import('@/tcf/TcfExerciseEditor').then(m => ({ default: m.TcfExerciseEditor })))
+const LogistiqueEvaluationEditor = lazy(() => import('./LogistiqueEvaluationEditor').then(m => ({ default: m.LogistiqueEvaluationEditor })))
+const AcmLibreEditor = lazy(() => import('@/acm/AcmLibreEditor').then(m => ({ default: m.AcmLibreEditor })))
+const GrammarEditor = lazy(() => import('@/components/generator/libre/GrammarEditor').then(m => ({ default: m.GrammarEditor })))
+const TpmLibreEditor = lazy(() => import('@/components/generator/TpmLibreEditor').then(m => ({ default: m.TpmLibreEditor })))
+const GattegnoLibreEditor = lazy(() => import('@/components/generator/libre/GattegnoLibreEditor').then(m => ({ default: m.GattegnoLibreEditor })))
+const FigureMeasureEditor = lazy(() => import('@/components/generator/libre/FigureMeasureEditor').then(m => ({ default: m.FigureMeasureEditor })))
+const LogicEditor = lazy(() => import('@/components/generator/libre/LogicEditor').then(m => ({ default: m.LogicEditor })))
+const AlphaQuestionsEditor = lazy(() => import('@/components/generator/libre/AlphaQuestionsEditor').then(m => ({ default: m.AlphaQuestionsEditor })))
+const GrammarWordVocabEditor = lazy(() => import('./libre/GrammarWordVocabEditor').then(m => ({ default: m.GrammarWordVocabEditor })))
+const SyllableEditor = lazy(() => import('@/components/generator/libre/SyllableEditor').then(m => ({ default: m.SyllableEditor })))
+const ListenCheckEditor = lazy(() => import('@/components/generator/libre/ListenCheckEditor').then(m => ({ default: m.ListenCheckEditor })))
+const SyllableMatchEditor = lazy(() => import('@/components/generator/libre/SyllableMatchEditor').then(m => ({ default: m.SyllableMatchEditor })))
+const WordSearchEditor = lazy(() => import('@/components/generator/libre/WordSearchEditor').then(m => ({ default: m.WordSearchEditor })))
+const SoutienPhraseRowsEditor = lazy(() => import('@/components/generator/libre/SoutienPhraseRowsEditor').then(m => ({ default: m.SoutienPhraseRowsEditor })))
+const AudioOrderEditor = lazy(() => import('@/components/generator/libre/AudioOrderEditor').then(m => ({ default: m.AudioOrderEditor })))
+const LetterGridEditor = lazy(() => import('@/components/generator/libre/LetterGridEditor').then(m => ({ default: m.LetterGridEditor })))
 
 export function LibreActivityEditor({
   activeBlock,
@@ -449,7 +451,7 @@ export function LibreActivityEditor({
       id: `soutien-comp-occurrence-${index}`, article, word, before, blank, after, imageSrc,
     })) : undefined
   return (
-    <>
+    <Suspense fallback={<LoadingScreen variant="inline" title="Ouverture des réglages" />}>
       {santeMatch?.kind === 'match' && !textExercise && (
         <div className="quad-libre-block" aria-label="Paires à relier">
           <ActivityInstruction><TextField label="Consigne" value={activeBlock.libreInstruction ?? renderedBlock?.instruction ?? ''} multiline rows={2}
@@ -1053,6 +1055,6 @@ export function LibreActivityEditor({
               activeBlock.libreInstruction ?? genericContent?.instruction ?? activeSheet?.blocks[safeBlockIndex]?.instruction ?? '')}
           />
       ) : null}
-    </>
+    </Suspense>
   )
 }

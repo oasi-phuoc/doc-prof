@@ -1,6 +1,5 @@
+import { LoadingScreen } from '@/components/LoadingScreen'
 import { isFleGuide } from '@/fle/folio'
-import { FleExerciseDialog } from './FleExerciseDialog'
-import { WorksheetExerciseDialog } from './WorksheetExerciseDialog'
 import { selectionFor } from './fle-selection'
 import { stepId } from '@/fle/dossier/worksheet'
 import { fleSourceDomain, isFleDomain } from '@/fle/domains'
@@ -24,6 +23,7 @@ import { linkedGrammarTheoryIds } from '@/grammaire/exercises/catalog-exercises'
 import { isGrammaireTheoryType } from '@/grammaire/types'
 import { WorksheetImageProvider } from '@/components/WorksheetImage'
 import {
+  lazy, Suspense,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -38,7 +38,6 @@ import {
   domainsForAccount,
   readAccessAccount,
 } from '@/access'
-import { SaveFicheDialog } from '@/components/generator/SaveFicheDialog'
 import { SheetChromeSettings, SheetSettings, TopbarTools, WorksheetCorrectionButton, type SheetSettingsProps } from '@/components/generator/TopbarTools'
 import { FooterFields } from '@/components/generator/FooterSidePanel'
 import { Header } from '@/components/generator/Header'
@@ -108,7 +107,7 @@ import { buildFicheRecipe, readStagedFiche, rememberFicheOnHistory, stageFicheNa
 import { markMathAssessmentCopy, mathAssessmentBlockGroups, mathAssessmentFormat, moveAssessmentPages, moveMathAssessmentBlock, moveMathAssessmentPage } from '@/tpm/assessment'
 import { frenchAssessmentFormat, markFrenchAssessmentCopy } from '@/tcf/assessment'
 import { resolveTcfExercise, withEditableTcfPoints } from '@/tcf/generate'
-import { BookStudio, type BookRequest } from '@/livres/BookStudio'
+import type { BookRequest } from '@/livres/BookStudio'
 import { worksheetActivityCanContinue, buildWorksheets } from '@/math/generate'
 import { sameActivityInput, sameMathPaginationInputs, sameWorksheetData, worksheetBuildCache } from '@/math/worksheet-build-cache'
 import { usesMathAutoPagination, type AlgebraPageMetrics } from '@/math/worksheet-math-pagination'
@@ -130,9 +129,15 @@ import type {
   PreviewMode,
 } from '@/math/types'
 
+const BookStudio = lazy(() => import('@/livres/BookStudio').then(m => ({ default: m.BookStudio })))
+const FleExerciseDialog = lazy(() => import('./FleExerciseDialog').then(m => ({ default: m.FleExerciseDialog })))
+const WorksheetExerciseDialog = lazy(() => import('./WorksheetExerciseDialog').then(m => ({ default: m.WorksheetExerciseDialog })))
+const SaveFicheDialog = lazy(() => import('@/components/generator/SaveFicheDialog').then(m => ({ default: m.SaveFicheDialog })))
+
 export function GeneratorPage({
-  onLogout,
+  onLogout, initialChoice,
 }: {
+  initialChoice?: PageConfig['domain']
   onLogout: () => void
 }) {
   const accessAccount = readAccessAccount()
@@ -704,6 +709,14 @@ export function GeneratorPage({
     generate: generation.generate,
   })
 
+  // Reuse the normal domain switch, including assessment and reading presets.
+  const startupChoice = useRef(stagedFiche ? undefined : initialChoice)
+  useLayoutEffect(() => {
+    const choice = startupChoice.current
+    startupChoice.current = undefined
+    if (choice && choice !== initialDomain) changeDomain(choice)
+  }, [changeDomain, initialDomain])
+
   const audio = useGeneratorAudio({
     activeBlock,
     activeSheet,
@@ -1266,11 +1279,13 @@ export function GeneratorPage({
     >
       <OperationProgressDialog title="Préparation audio" progressLabel="Progression audio"
         progress={audio.audioProgress} onCancel={audio.cancelAudio} />
+      <Suspense fallback={<LoadingScreen variant="inline" title="Ouverture des exercices" />} >
       {choice?.kind === 'fle'
         ? <FleExerciseDialog menu={choice.menu} block={activeBlock} onClose={() => setChoice(undefined)}
             onGenerate={(picks, block) => { if (generateSheet({ kind: 'fle', picks, block })) setChoice(undefined) }}/>
         : choice && <WorksheetExerciseDialog plan={choice} onClose={() => setChoice(undefined)}
             onGenerate={plan => { if (generateSheet(plan)) setChoice(undefined) }}/>}
+      </Suspense>
       {generation.dialog}
       <Header
         onCreate={() => undefined}
@@ -1517,6 +1532,7 @@ export function GeneratorPage({
         </GeneratorWorkspace>
         </WorksheetImageProvider>
       </main>
+      <Suspense fallback={<LoadingScreen variant="inline" title="Ouverture des outils" />}>
       {saveOpen ? (
         <SaveFicheDialog
           initialName={ficheRef?.name ?? openedFiche?.name ?? ''}
@@ -1526,7 +1542,8 @@ export function GeneratorPage({
           onReconnect={(href) => { void libreDraft.flush().finally(() => window.location.assign(href)) }}
         />
       ) : null}
-      <BookStudio request={bookRequest} onClose={() => setBookRequest(null)} />
+      {bookRequest && <BookStudio request={bookRequest} onClose={() => setBookRequest(null)} />}
+      </Suspense>
     </div>
   )
 }

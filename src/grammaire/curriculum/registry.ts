@@ -175,7 +175,21 @@ const beforeSituations = [
   ...harmosBanks,
 ]
 export const GRAMMAR_ACTIVE_BANKS = beforeSituations.map(contextualA1).map(contextualA2).map(contextualB1)
-GRAMMAR_ACTIVE_BANKS.forEach(assertGrammarBank)
+// Les contrôles hors navigateur valident tout le catalogue. Dans l’éditeur,
+// valider une banque à sa première utilisation, une seule fois par session.
+const byActivity = new Map<string, GrammarBank[]>()
+const validated = new WeakSet<GrammarBank>()
+function validateOnce(bank: GrammarBank) {
+  if (validated.has(bank)) return
+  assertGrammarBank(bank)
+  validated.add(bank)
+}
+for (const bank of GRAMMAR_ACTIVE_BANKS) {
+  if (typeof window === 'undefined') validateOnce(bank)
+  const group = byActivity.get(bank.activityId) ?? []
+  group.push(bank)
+  byActivity.set(bank.activityId, group)
+}
 
 // Les premiers tirages FLE ne conservaient que les identifiants.
 export function selectedPracticeBank(bank: GrammarBank, pinned?: string[]) {
@@ -187,7 +201,9 @@ export function selectedPracticeBank(bank: GrammarBank, pinned?: string[]) {
 
 export function grammarBanksForType(typeId: string): GrammarBank[] {
   if (isProtectedGrammarCo(typeId)) return []
-  return GRAMMAR_ACTIVE_BANKS.filter(bank=>bank.activityId===typeId)
+  const group = byActivity.get(typeId) ?? []
+  group.forEach(validateOnce)
+  return group.slice()
 }
 export function grammarBankFor(typeId: string, level: GrammarLevel, revision?: string): GrammarBank | undefined {
   const current = grammarBanksForType(typeId).find((bank) => bank.level === level)
@@ -214,8 +230,8 @@ export const isNewGrammarPilotType = (typeId: string): boolean => typeId.include
  * rejects their former level-less recipes instead of using an old generator. */
 export const grammarUsesGradedDefault = (typeId:string):boolean => grammarBanksForType(typeId).length>0
 
-export const GRAMMAR_NEW_PILOT_TYPES: ExerciseType[] = GRAMMAR_ACTIVE_BANKS.filter((bank,index,banks)=>
-  isNewGrammarPilotType(bank.activityId) && banks.findIndex(b=>b.activityId===bank.activityId)===index).map(bank=>({
+export const GRAMMAR_NEW_PILOT_TYPES: ExerciseType[] = GRAMMAR_ACTIVE_BANKS.filter(bank=>
+  isNewGrammarPilotType(bank.activityId) && byActivity.get(bank.activityId)?.[0] === bank).map(bank=>({
   id:bank.activityId,topic:bank.topic??'gram-present',label:bank.label,description:bank.objective,
   instruction:bank.instructions[bank.presentations[0]!]!,visual:'texte' as const,preferredColumns:1,
 }))

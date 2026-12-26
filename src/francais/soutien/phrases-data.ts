@@ -152,22 +152,35 @@ function expandFile(son: string, raw: { phrases?: unknown[] } | undefined): Sout
   return rows
 }
 
-const BY_SON = new Map<string, SoutienLevelWordPhrase[]>()
+const filesBySound = new Map<string, (typeof FILES)[string][]>()
 for (const [filePath, raw] of Object.entries(FILES)) {
   const fromName = filePath.replace(/^.*\//, '').replace(/\.json$/, '')
   const son =
     typeof raw?.son === 'string' && raw.son.trim() ? raw.son.trim() : fromName
   if (!son) continue
+  const sources = filesBySound.get(son) ?? []
+  sources.push(raw)
+  filesBySound.set(son, sources)
+}
+
+// La préparation linguistique coûteuse ne concerne que le son sélectionné.
+const prepared = new Map<string, SoutienLevelWordPhrase[]>()
+function rowsFor(son: string) {
+  const cached = prepared.get(son)
+  if (cached) return cached
+  const files = filesBySound.get(son)
+  if (!files) return []
   const lesson = findSoutienByBankId(son)?.sound
-  const rows = expandFile(son, raw)
+  const rows = files.flatMap(raw => expandFile(son, raw))
   const retained = new Map<string, boolean>()
   if (lesson) {
     for (const { word } of rows) {
       if (!retained.has(word)) retained.set(word, hasLessonSpelling(word, { sound: lesson.phoneme, graphemes: lesson.graphemes }))
     }
   }
-  const prev = BY_SON.get(son) ?? []
-  BY_SON.set(son, prev.concat(rows.filter(row => retained.get(row.word) !== false)))
+  const filtered = rows.filter(row => retained.get(row.word) !== false)
+  prepared.set(son, filtered)
+  return filtered
 }
 
 let commonCache: SoutienLevelWordPhrase[] | null = null
@@ -175,8 +188,8 @@ function allFlat(): SoutienLevelWordPhrase[] {
   if (commonCache) return commonCache
   const rows: SoutienLevelWordPhrase[] = []
   const seen = new Set<string>()
-  for (const list of BY_SON.values()) {
-    for (const row of list) {
+  for (const son of filesBySound.keys()) {
+    for (const row of rowsFor(son)) {
       const key = `${row.son}|${row.level}|${row.word.toLowerCase()}|${row.sentence}`
       if (seen.has(key)) continue
       seen.add(key)
@@ -189,7 +202,7 @@ function allFlat(): SoutienLevelWordPhrase[] {
 
 /** Phrases d’un seul son (fichier `phrases/<son>.json` uniquement). */
 export function soutienPhrasesFor(bankId: string): SoutienBankPhrases | null {
-  const rows = BY_SON.get(bankId)
+  const rows = rowsFor(bankId)
   if (!rows || rows.length === 0) return null
   return bankBundle(rows)
 }
@@ -204,10 +217,8 @@ export function soutienPhrasesForSonOrAll(
   son: string | undefined,
   level: SoutienLevelFilter | undefined,
 ): SoutienLevelWordPhrase[] {
-  const base =
-    son && BY_SON.has(son) && (BY_SON.get(son)?.length ?? 0) > 0
-      ? [...(BY_SON.get(son) ?? [])]
-      : allFlat()
+  const local = son ? rowsFor(son) : []
+  const base = local.length ? [...local] : allFlat()
   return filterSoutienLevel(base, level)
 }
 
@@ -227,7 +238,7 @@ export function soutienPhrasesType9And12(
 
 /** Entrées groupées d’un son (édition / export d’un fichier). */
 export function soutienPhrasesGrouped(son?: string): SoutienWordPhrases[] {
-  const rows = son && BY_SON.has(son) ? (BY_SON.get(son) ?? []) : allFlat()
+  const rows = son && filesBySound.has(son) ? rowsFor(son) : allFlat()
   const byWord = new Map<string, SoutienWordPhrases>()
   for (const row of rows) {
     if (son && row.son !== son) continue
@@ -273,7 +284,7 @@ export function filterSoutienSon<T extends { son: string }>(
 
 /** Ids de sons (fichiers présents). */
 export function soutienPhraseBankIds(): string[] {
-  return [...BY_SON.keys()].sort()
+  return [...filesBySound.keys()].sort()
 }
 
 /** Sérialise un son au format fichier `phrases/<son>.json`. */
