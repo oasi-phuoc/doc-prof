@@ -1,3 +1,4 @@
+import { bankMenus } from './scripts/bank-menus.ts'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
@@ -30,7 +31,7 @@ for (const name of UNPREFIXED_ACCESS_KEYS) {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [bankMenus(root), react(), tailwindcss()],
   build: {
     rolldownOptions: {
       output: {

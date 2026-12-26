@@ -1,3 +1,4 @@
+import { prepareRecipe } from '@/banks/load'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Domain } from '@/math/types'
 import { inspectFicheRecipe, UNAVAILABLE_GRAMMAR_NOTICE } from '@/fiches/recipe'
@@ -124,13 +125,17 @@ export function useLibreDraft({
     const initial = last.current
     let cancelled = false
     rememberWorksheet(owner, worksheet)
-    void listLibreDrafts(owner).then((drafts) => {
+    void listLibreDrafts(owner).then(async (drafts) => {
       if (cancelled || readSessionUser()?.id !== owner) return
       setAvailable(drafts)
       const matches = drafts.filter((draft) => draft.worksheet === worksheet)
       if (matches.length === 1 && last.current === initial) {
         if (openedSavedEvaluation) setMessage('Un brouillon de cette évaluation est disponible.')
-        else applyDraft(matches[0]!)
+        else {
+          await prepareRecipe(matches[0]!.snapshot.revision)
+          if (cancelled) return
+          if (last.current === initial) applyDraft(matches[0]!)
+        }
       }
       if (matches.length > 1) setMessage('Plusieurs révisions de cette fiche sont disponibles.')
       setHydrated(true)
@@ -242,6 +247,12 @@ export function useLibreDraft({
   }, [owner])
 
   async function choose(draft: LibreDraft) {
+    try {
+      await prepareRecipe(draft.snapshot.revision)
+    } catch {
+      setError('Les exercices du brouillon sont indisponibles.')
+      return
+    }
     await flush()
     if (started.current && applied.current !== last.current) return
     applyDraft(draft)

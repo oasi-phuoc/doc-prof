@@ -54,19 +54,23 @@ function localTracksForLesson(lesson: SchoolLesson): SchoolListeningTrack[] {
   }))
 }
 
-const listeningBanks = new Map(SCHOOL_LESSONS.map((lesson) => {
+const listeningBanks = new Map<string, SchoolListeningTrack[]>()
+function tracksFor(typeId: string) {
+  const cached = listeningBanks.get(typeId)
+  if (cached) return cached
+  const lesson = SCHOOL_LESSONS.find(item => `vie-scolaire-${item.id}-co` === typeId)
+  if (!lesson) return []
   const sources = schoolLessonSources(lesson)
-  return [
-    `vie-scolaire-${lesson.id}-co`,
-    [
-      ...sources.flatMap(localTracksForLesson),
-      ...sources.flatMap(source => (references[source.id] ?? []).flatMap(reference => reusedTrack(source, reference))),
-    ],
+  const tracks = [
+    ...sources.flatMap(localTracksForLesson),
+    ...sources.flatMap(source => (references[source.id] ?? []).flatMap(reference => reusedTrack(source, reference))),
   ]
-}))
+  listeningBanks.set(typeId, tracks)
+  return tracks
+}
 
 export function vieScolaireAudiosForType(typeId: string, level?: SchoolLevel, retainedId?: string): readonly SchoolListeningTrack[] {
-  const bank = isSchoolKind(typeId, 'co') ? listeningBanks.get(typeId) ?? [] : []
+  const bank = isSchoolKind(typeId, 'co') ? tracksFor(typeId) : []
   if (!level) return bank
   const native = bank.filter(track => track.level === level || track.id === retainedId)
   if (level !== 'A2') return native

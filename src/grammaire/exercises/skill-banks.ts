@@ -55,7 +55,7 @@ function gradedSkill(bank: GrammarBank): GrammarSkill | undefined {
   if (bank.presentations.includes('document-set')) return 'CE'
   if (bank.presentations.includes('open-written')) return 'PE'
   if (bank.presentations.includes('open-oral') ||
-    bank.presentations.includes('scenario-set') && bank.units.every(unit => unit.kind === 'scenario' && unit.contract === 'open')) return 'PO'
+    bank.presentations.includes('scenario-set') && ('openScenario' in bank ? bank.openScenario : bank.units.every(unit => unit.kind === 'scenario' && unit.contract === 'open'))) return 'PO'
   return undefined
 }
 

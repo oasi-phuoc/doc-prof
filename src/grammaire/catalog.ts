@@ -75,7 +75,7 @@ export function assertGrammaireCatalog(): void {
       type.id===grammarCoTypeId(sub.id)&&type.topic===sub.topic)
     const hasVocab = GRAMMAIRE_EXERCISE_TYPES.some(type=>type.id===wordVocabTypeId(sub.id)&&type.topic===sub.topic)
     const hasPractice = 'practiceOnly' in sub && sub.practiceOnly && GRAMMAR_ACTIVE_BANKS.some(bank =>
-      bank.subthemeId === sub.id && bank.topic === sub.topic && bank.units.length > 0 &&
+      bank.subthemeId === sub.id && bank.topic === sub.topic && (('count' in bank ? Number(bank.count) : bank.units.length) > 0) &&
       GRAMMAIRE_EXERCISE_TYPES.some(type => type.id === bank.activityId && type.topic === sub.topic))
     if (sub.theoryTypeIds.length === 0 && !hasLinkedAudio && !hasVocab && !hasPractice) {
       throw new Error(`Sous-thème sans fiche théorie: ${sub.id}`)

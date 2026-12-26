@@ -677,7 +677,7 @@ export function GeneratorPage({
     removeExerciseOnPage,
     addExerciseOnPage,
     addTheoryBeforeExercise,
-    changeDomain,
+    changeDomain, domainLoading, domainError,
     changeTopic,
     changeSoutienLetter,
     changeSoutienSound,
@@ -1306,6 +1306,8 @@ export function GeneratorPage({
           </h1>
           <p className="hero-text">Chaque génération crée une nouvelle série d’exercices aléatoires.</p>
         </div>
+        {domainLoading && <p role="status" className="no-print">Chargement des exercices…</p>}
+        {domainError && <p role="alert" className="no-print access-error">Chargement impossible. Sélectionnez à nouveau le domaine.</p>}
         {stagedFiche === 'unavailable-grammar' && <p role="alert" className="no-print access-error">{UNAVAILABLE_GRAMMAR_NOTICE}</p>}
         {openedFiche?.notice && <p role="status" className="no-print">{openedFiche.notice}</p>}
         {isLogistiqueDomain(activePage.domain) && logistiqueDrawUnavailable &&

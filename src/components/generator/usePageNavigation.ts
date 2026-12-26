@@ -1,3 +1,4 @@
+import { banksFor, prepareDomains } from '@/banks/load'
 import { selectedFlePages, selectionFor, selectFleOption, type FlePick } from './fle-selection'
 import { dossierB1 } from '@/fle/b1/dossier'
 import { lessonB1 } from '@/fle/b1/programme'
@@ -19,7 +20,7 @@ import { linkedGrammarTheoryIds } from '@/grammaire/exercises/catalog-exercises'
 import { isGrammaireTheoryType } from '@/grammaire/types'
 import { grammarSkillGroupForType, grammarTypeForMenu } from '@/grammaire/exercises/skill-banks'
 import type { Dispatch, SetStateAction } from 'react'
-import { useEffect } from 'react'
+import { useEffect, useEffectEvent, useState } from 'react'
 import {
   accountCanAccessDomain,
 } from '@/access'
@@ -551,7 +552,38 @@ export function usePageNavigation({
     setBlockIndex(blockIndex)
   }
 
+  const [requested, setRequested] = useState<{ next: Domain; diploma?: LogistiqueDiploma; schoolTopic?: string }>()
+  const [domainError, setDomainError] = useState(false)
+
   function changeDomain(next: Domain, diploma?: LogistiqueDiploma) {
+    if (!accountCanAccessDomain(accessAccount, next)) return
+    setDomainError(false)
+    if (banksFor(next).every(bank => bank.ready())) {
+      setRequested(undefined)
+      applyDomain(next, diploma)
+    } else setRequested({ next, diploma })
+  }
+
+  const finishDomainChange = useEffectEvent((request: NonNullable<typeof requested>) => {
+    if (!request.schoolTopic) applyDomain(request.next, request.diploma)
+    else if (activePage.domain === 'soutien-fr') changeTopic(request.schoolTopic)
+  })
+  useEffect(() => {
+    if (!requested) return
+    let active = true
+    prepareDomains([requested.next]).then(() => {
+      if (!active) return
+      setRequested(undefined)
+      finishDomainChange(requested)
+    }, () => {
+      if (!active) return
+      setRequested(undefined)
+      setDomainError(true)
+    })
+    return () => { active = false }
+  }, [requested])
+
+  function applyDomain(next: Domain, diploma?: LogistiqueDiploma) {
     if (!accountCanAccessDomain(accessAccount, next)) return
     const reading = readingSeries(next)
     if (reading && next === activePage.domain) return
@@ -665,6 +697,13 @@ export function usePageNavigation({
   }, [activePage.domain, activeBlock.topic, activeBlock.exerciseType])
 
   function changeTopic(topic: string, typeId?: string) {
+    setDomainError(false)
+    if (activePage.domain === 'soutien-fr' && isSchoolGrammar(topic) &&
+        banksFor('grammaire').some(bank => !bank.ready())) {
+      setRequested({ next: 'grammaire', schoolTopic: topic })
+      return
+    }
+    setRequested(undefined)
     if (accessAccount === 'full' && isAdditionActivity({ topic })) return
     if (activePage.domain === 'tpf' && worksheets.some((sheet) => sheet.domain === 'tpf' && tpfPlacementTask(sheet.exerciseType))) {
       const index = worksheets.findIndex((sheet) => sheet.domain === 'tpf' && sheet.topic === topic &&
@@ -786,7 +825,7 @@ export function usePageNavigation({
     removeExerciseOnPage,
     addExerciseOnPage,
     addTheoryBeforeExercise,
-    changeDomain,
+    changeDomain, domainLoading: Boolean(requested), domainError,
     changeTopic,
     changeSoutienLetter,
     changeSoutienSound,

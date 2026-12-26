@@ -1,3 +1,4 @@
+import { prepareDomains } from '@/banks/load'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import './App.css'
 import { GeneratorStart } from './components/generator/GeneratorStart'
@@ -16,13 +17,16 @@ import { Landing } from '@/components/generator/Landing'
 import { navigateTo, resolveRoute } from '@/components/generator/routing'
 import { LoadingScreen } from '@/components/LoadingScreen'
 
-const InteractiveApp = lazy(() => import('@/interactive/InteractiveApp'))
+// An interactive worksheet can combine several domains.
+const InteractiveApp = lazy(() => Promise.all([
+  import('@/interactive/InteractiveApp'), prepareDomains(['soutien-fr', 'français', 'logistique-eva', 'acm']),
+]).then(([module]) => module))
 
 const AccountsPage = lazy(() => import('@/components/generator/AccountsPage').then(module => ({ default: module.AccountsPage })))
 const SavedFichesPage = lazy(() => import('@/components/generator/SavedFichesPage').then((module) => ({ default: module.SavedFichesPage })))
 const ImageGalleryPage = lazy(() => import('@/gallery/ImageGalleryPage').then(module => ({ default: module.ImageGalleryPage })))
 const AudioCatalogPage = lazy(() => import('@/audio-catalog/AudioCatalogPage').then(module => ({ default: module.AudioCatalogPage })))
-const ResultsPage = lazy(() => import('@/results/ResultsPage').then(module => ({ default: module.ResultsPage })))
+const ResultsPage = lazy(() => Promise.all([import('@/results/ResultsPage'), prepareDomains(['tcf-csc'])]).then(([module]) => ({ default: module.ResultsPage })))
 const OnlineTeacherPage = lazy(() => import('@/logistique-online/TeacherPage'))
 const OnlineStudentPage = lazy(() => import('@/logistique-online/StudentPage'))
 

@@ -1,3 +1,4 @@
+import { prepareRecipe } from '@/banks/load'
 import { FICHE_BODY_MAX_CHARS } from '@/fiches/libre-metadata'
 import { clearAccessPassword, readAccessPassword, rememberAccessPassword } from '@/fiches/password'
 import { inspectFicheRecipe, migrateDomainToken, type FicheRecipe, type SavedFiche } from '@/fiches/recipe'
@@ -160,6 +161,8 @@ export async function listLibraryFiches(): Promise<LibraryFiche[]> {
   const personal = Boolean(readSessionUser())
   const body = await request('/fiches')
   if (!isRecord(body) || !Array.isArray(body.fiches)) return []
+  // Validation resolves stored revisions, including archived logistics exercises.
+  await Promise.all(body.fiches.map(fiche => prepareRecipe(fiche?.recipe)))
   return body.fiches.map(parseLibraryFiche)
     // Les anciennes versions de l’API peuvent ajouter les fiches en lecture partagée à un compte individuel Full.
     .filter((fiche): fiche is LibraryFiche => fiche !== null && (!personal || !fiche.readOnly))

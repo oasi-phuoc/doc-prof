@@ -153,44 +153,48 @@ const extraB1Oral: Readonly<Partial<Record<string, typeof caisseOral>>> = {
   pouvoirs: pouvoirsOral,
   salaire: salaireOral,
 }
-const banks = new Map<string, readonly SocieteBankSupport[]>()
-for (const unit of SOCIETE_UNITS) {
-  const lecon = theoriesIllustrees[unit.id]
-  const image = lecon.contexte[0] ?? unit.image ?? lecon.exemple[0]
-  const extra = societyTasks(unit)
-  const documents = extraDocuments[unit.id]?.(unit.titre)
-  const oral = extraB1Oral[unit.id]?.(unit.titre)
-  const tracks = [additionalListening[unit.id]!, ...(extraListening[unit.id] ?? [])]
-  const listening = tracks.map<SocieteBankSupport>(({ id, title, transcript, questions, statements }) => ({
-    level: unit.niveau,
-    exercise: {
-      id: `societe-${unit.id}-co-${id}`, competence: 'CO', type_exercice: 'complet',
-      niveau: societeTcfLevels[unit.niveau], scene: title, theme: unit.titre,
-      support: { audio: `/lib/audio/societe/${unit.id}-${id}.mp3`, transcription: transcript },
-      questions: questions.map((question) => ficheQuestion({ ...question, shuffleChoices: true })),
-    },
-    statements,
-  }))
-  for (const kind of ['ce', 'co', 'pe', 'po'] as const satisfies SocieteCompetence[]) {
-    const exercise = societeCommunicationExercise(unit, kind, image, unit.document.image ?? lecon.exemple[0],
-      contexteEcoute.has(unit.id) ? image : undefined)
-    if (kind === 'po' && unit.niveau !== 'B1') {
-      const illustrated = [...societeIllustratedOral(unit), ...extra.po.filter(ex => ex.type_exercice === 'image_interaction')]
-      banks.set(exercise.id, illustrated.map(exercise => ({ exercise, level: unit.niveau })))
-      continue
+let cachedBanks: ReturnType<typeof buildBanks> | undefined
+function buildBanks() {
+  const banks = new Map<string, readonly SocieteBankSupport[]>()
+  for (const unit of SOCIETE_UNITS) {
+    const lecon = theoriesIllustrees[unit.id]
+    const image = lecon.contexte[0] ?? unit.image ?? lecon.exemple[0]
+    const extra = societyTasks(unit)
+    const documents = extraDocuments[unit.id]?.(unit.titre)
+    const oral = extraB1Oral[unit.id]?.(unit.titre)
+    const tracks = [additionalListening[unit.id]!, ...(extraListening[unit.id] ?? [])]
+    const listening = tracks.map<SocieteBankSupport>(({ id, title, transcript, questions, statements }) => ({
+      level: unit.niveau,
+      exercise: {
+        id: `societe-${unit.id}-co-${id}`, competence: 'CO', type_exercice: 'complet',
+        niveau: societeTcfLevels[unit.niveau], scene: title, theme: unit.titre,
+        support: { audio: `/lib/audio/societe/${unit.id}-${id}.mp3`, transcription: transcript },
+        questions: questions.map((question) => ficheQuestion({ ...question, shuffleChoices: true })),
+      },
+      statements,
+    }))
+    for (const kind of ['ce', 'co', 'pe', 'po'] as const satisfies SocieteCompetence[]) {
+      const exercise = societeCommunicationExercise(unit, kind, image, unit.document.image ?? lecon.exemple[0],
+        contexteEcoute.has(unit.id) ? image : undefined)
+      if (kind === 'po' && unit.niveau !== 'B1') {
+        const illustrated = [...societeIllustratedOral(unit), ...extra.po.filter(ex => ex.type_exercice === 'image_interaction')]
+        banks.set(exercise.id, illustrated.map(exercise => ({ exercise, level: unit.niveau })))
+        continue
+      }
+      const alternatives = kind === 'co' ? [...listening, ...(audioReferences[unit.id] ?? []).flatMap((ref) => importedListening(unit, ref))]
+        : [...extra[kind], ...(kind === 'po' ? oral ?? [] : documents?.[kind] ?? [])]
+          .map((exercise) => ({ exercise, level: unit.niveau }))
+      const imported = kind === 'ce' ? societeImportedReadings(unit) : kind === 'pe' ? societeImportedWriting(unit) : []
+      banks.set(exercise.id, [{
+        exercise, level: unit.niveau, statements: kind === 'co' ? listeningStatements(unit.id) : undefined,
+      }, ...alternatives, ...imported.map(exercise => ({ exercise, level: levels[exercise.niveau], bank: 'tcf' as const }))])
     }
-    const alternatives = kind === 'co' ? [...listening, ...(audioReferences[unit.id] ?? []).flatMap((ref) => importedListening(unit, ref))]
-      : [...extra[kind], ...(kind === 'po' ? oral ?? [] : documents?.[kind] ?? [])]
-        .map((exercise) => ({ exercise, level: unit.niveau }))
-    const imported = kind === 'ce' ? societeImportedReadings(unit) : kind === 'pe' ? societeImportedWriting(unit) : []
-    banks.set(exercise.id, [{
-      exercise, level: unit.niveau, statements: kind === 'co' ? listeningStatements(unit.id) : undefined,
-    }, ...alternatives, ...imported.map(exercise => ({ exercise, level: levels[exercise.niveau], bank: 'tcf' as const }))])
   }
+  return banks
 }
 
 export function societeSupportBank(exerciseType: string): readonly SocieteBankSupport[] {
-  return banks.get(exerciseType) ?? []
+  return (cachedBanks ??= buildBanks()).get(exerciseType) ?? []
 }
 
 export function societeSelectedSupport(exerciseType: string, supportId?: string): SocieteBankSupport | undefined {
