@@ -9,7 +9,7 @@
 | Corriger les nationalités sur les portraits de la classe | Marc ignore la nationalité de Sofia et ses deux langues. | Sofia relit et autorise la version corrigée. | Disponible · 4b128166c |
 | Présenter son pays et ses langues au café des langues | La personne qui accueille ignore ce que le participant souhaite partager. | Une carte de présentation que le partenaire peut redire. | [Disponible](../../src/fle/fide/nationalites/cafe.ts) |
 | Former des binômes qui parlent une langue commune | Chaque partenaire ne connaît que sa liste de langues. | Deux binômes confirmés, une langue choisie pour chacun. | [Disponible](../../src/fle/fide/nationalites/binomes.ts) |
-| Trouver un interprète pour un visiteur | L’accueil connaît les disponibilités. La personne en visite connaît son besoin. | Un rendez-vous d’interprétariat confirmé. | À concevoir |
+| Trouver un interprète pour un visiteur | L’accueil connaît les disponibilités. La personne en visite connaît son besoin. | Un rendez-vous d’interprétariat confirmé. | [Disponible](../../src/fle/fide/nationalites/interprete.ts) |
 | Créer une carte des pays représentés dans le groupe | Chaque personne décide des informations à afficher. | Une carte collective anonyme validée par le groupe. | À concevoir |
 
 Chaque activité repose sur des personnages fictifs. Une langue, un prénom, un drapeau ou un visage ne permettent jamais de déduire la nationalité. On peut refuser de montrer sa photo, de nommer un pays ou de donner son nom.
@@ -51,16 +51,16 @@ Les lignes marquées « Disponible » dans le tableau indiquent les missions dé
 ### Binômes de conversation
 
 - **But et rôles** · A possède les cartes de Mia et de Jo. B possède celles de Sam et de Kim. C doit pouvoir redire quelle langue chaque duo a choisie.
-- **F3 à F7** · Écouter deux présentations, lire deux autres cartes, utiliser « elle parle » et « ils parlent », croiser les langues, écrire les duos. Mia parle italien et français, Jo parle français, Sam parle italien et Kim parle français. Pour réussir, Mia rejoint Sam et Jo rejoint Kim.
+- **F3 à F7** · Écouter deux présentations, lire les quatre cartes, utiliser « elle parle » et « ils parlent », croiser les langues, écrire les duos. Mia parle italien et français, Jo parle français, Sam parle italien et Kim parle français. Pour réussir, Mia rejoint Sam et Jo rejoint Kim. En F9, les choix changent. Mia et Sam veulent parler français, Jo peut parler français ou italien, Kim choisit l’italien. Chaque partenaire doit découvrir les nouvelles préférences de l’autre.
 - **Imprévus** · Une carte manque, une langue a été mal entendue, une personne préfère écouter avant de parler. **Transfert** · Trouver un partenaire pour expliquer une consigne.
-- **Images individuelles** · Quatre adultes attendent, deux d’entre eux échangent leurs cartes, ils répartissent les chaises, les deux duos discutent. Trois portraits de rôle. Un adulte explique une consigne dans un atelier.
+- **Images individuelles** · Mia et Sam prennent les cartes dans le panier, les comparent, ils répartissent les chaises, les deux duos discutent. Trois portraits de rôle. Un adulte explique une consigne dans un atelier.
 
 ### Interprète pour une visite
 
 - **But et rôles** · A cherche une aide en italien pour une visite du centre. A est libre jeudi après 14 h. B connaît les permanences. C vérifie le lieu, la langue et l’heure.
 - **F3 à F7** · Lire les permanences fictives, écouter la demande, distinguer langue et nationalité, croiser les horaires, écrire une confirmation. Le jeudi, italien à 10 h et à 15 h, espagnol à 16 h. Seul 15 h convient.
-- **Imprévus** · Confusion entre 10 h et 15 h, salle déplacée, permanence remplacée par un appel à 15 h. **Transfert** · Demander une aide linguistique pour une visite de bibliothèque.
-- **Images à produire séparément** · Visiteur au comptoir, demande adressée à l’accueil, consultation du planning, rencontre avec l’interprète. Trois portraits. Un accueil de bibliothèque pour le transfert.
+- **Imprévus** · Confusion entre 10 h et 15 h, rendez-vous déplacé devant la salle 4, interprète au téléphone à 15 h. **Transfert** · Demander une aide linguistique pour une visite de bibliothèque.
+- **Images individuelles** · Visiteur devant le centre, demande adressée à l’accueil, consultation du planning, rencontre avec l’interprète. Trois portraits. Un accueil de bibliothèque pour le transfert.
 
 ### Carte collective
 

@@ -34,11 +34,11 @@ Dans les paramètres de l’activité, choisissez l’un des trois imprévus ou 
 
 ## Suivi de la refonte
 
-15 parcours distincts sont prêts à utiliser. Certains se retrouvent dans plusieurs sous-thèmes. Le catalogue compte donc 18 entrées disponibles. [Suivi des cinq missions des Nationalités](grammaire/mises-en-situation-nationalites.md).
+16 parcours distincts sont prêts à utiliser. Certains se retrouvent dans plusieurs sous-thèmes. Le catalogue compte donc 19 entrées disponibles. [Suivi des cinq missions des Nationalités](grammaire/mises-en-situation-nationalites.md).
 
 - **Salutations** — Cinq missions. Vérifier le choix entre « tu » et « vous », la personne à qui l’on parle et la suite donnée à l’échange.
 - **Identité** — Cinq missions. Le partenaire vérifie une donnée utile, par exemple le numéro de badge en cas d’homonymie. Les coordonnées utilisées sont fictives.
-- **Nationalités** — 3 missions sur 5. Sofia fait rectifier son portrait. Leïla choisit les informations à partager au café des langues. Mia et Sam cherchent une langue commune pour chaque duo. Les dialogues se lisent à deux voix avec le guide. Les enregistrements restent à intégrer.
+- **Nationalités** — 4 missions sur 5. Sofia fait rectifier son portrait. Leïla choisit les informations à partager au café des langues. Mia et Sam cherchent une langue commune pour chaque duo. Luca demande un interprète et vérifie le rendez-vous. Les dialogues se lisent à deux voix avec le guide. Les enregistrements restent à intégrer.
 - **Achats et Transport** — Un parcours chacun. Distinguer le prix payé du prix affiché. Faire préciser un rendez-vous et séparer la dictée de l’heure confirmée.
 
 Pour la suite, conserver les identifiants et les situations distinctes. Tester en classe l’autonomie du groupe et noter les aides réellement utiles. Le choix du support sonore et la sélection des feuilles restent à développer.
@@ -58,6 +58,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 - **Les nationalités** — Corriger les nationalités sur les portraits de la classe (2 × 90 min)
 - **Les nationalités** — Présenter son pays et ses langues au café des langues (2 × 90 min)
 - **Les nationalités** — Former des binômes qui parlent une langue commune (2 × 90 min)
+- **Les nationalités** — Trouver un interprète pour un visiteur (2 × 90 min)
 - **Achats** — Rapporter un article défectueux au magasin (4 × 90 min)
 - **Transport** — Passer le test de vue pour le permis de conduire (2 × 90 min)
 
@@ -78,7 +79,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | 3. Les nationalités | Accorder être et la nationalité | Corriger les nationalités sur les portraits de la classe | Disponible |
 | | | Présenter son pays et ses langues au café des langues | Disponible |
 | | | Former des binômes qui parlent une langue commune | Disponible |
-| | | Trouver un interprète pour un visiteur | À concevoir |
+| | | Trouver un interprète pour un visiteur | Disponible |
 | | | Créer une carte des pays représentés dans le groupe | À concevoir |
 | 4. Les métiers | Accorder le métier avec la personne | Demander à découvrir un métier pendant une journée | À concevoir |
 | | | Orienter un client vers le bon professionnel | À concevoir |

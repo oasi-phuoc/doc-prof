@@ -12,7 +12,7 @@ export function WorkshopActivity({lesson,readPage,activity,correction}:Props) {
         <h3>{document.title}</h3>
         {document.table && <table className="fd-schedule">
           <thead><tr>{document.table.head.map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead>
-          <tbody>{document.table.rows.map(([label,...values])=><tr key={label}>
+          <tbody>{document.table.rows.map(([label,...values],row)=><tr key={row}>
             <th scope="row">{label}</th>
             {values.map((value,i)=><td key={i}>{value}</td>)}
           </tr>)}</tbody>

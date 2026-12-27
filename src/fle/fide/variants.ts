@@ -9,6 +9,7 @@ const initial:Record<Parcours,string> = {
   agesport:'Groupe complet', attestation:'Erreur de code postal', portraits:'Une langue oubliée',
   cafe:'Une seule ligne',
   binomes:'Une carte manque',
+  interprete:'Une heure mal comprise',
   vue:'Créneau déjà pris', retour:'Pointure indisponible',
 }
 

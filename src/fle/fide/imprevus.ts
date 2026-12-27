@@ -164,6 +164,18 @@ export const alternatives:Partial<Record<Parcours,[Twist,Twist]>> = {
       outcome:'Jo peut commencer en italien. Kim écoute, puis elle répond. Nous deux, on parle français.',
     },
   ],
+  interprete:[
+    {
+      label:'Changement de salle', twistFor:'B',
+      twist:'La salle 2 est fermée. La visite commence à la même heure devant la salle 4. Prévenez Luca et vérifiez son rendez-vous.',
+      outcome:'Jeudi à 15 h, devant la salle 4. Je corrige mon agenda.',
+    },
+    {
+      label:'Interprète au téléphone', twistFor:'B',
+      twist:'L’interprète est disponible seulement par téléphone. Le centre prépare un téléphone dans la salle 2. Proposez cette solution à Luca. Demandez son accord.',
+      outcome:'D’accord. Je viens jeudi à 15 h dans la salle 2. On appelle l’interprète ensemble ?',
+    },
+  ],
   retour:[
     {
       label:'Deux tickets', twistFor:'A',
