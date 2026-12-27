@@ -4,7 +4,7 @@ import { libelleMot } from '../vocabulaire/articles'
 import { FleQuestions } from '../comprehension/QuestionList'
 import { dossierPool } from '../comprehension/dossier'
 import { objectives } from '../entrainement/plan'
-import { definition, describe } from '../entrainement/lexique'
+import { describe } from '../entrainement/lexique'
 import { TrainingPage } from '../entrainement/Fiche'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { isTask, tasks } from './pratique'
@@ -12,17 +12,16 @@ import { Support } from './Support'
 import { InvitationTask } from './InvitationTask'
 import { isInvitationUnit } from './invitations'
 import { HomeTask } from './HomeTask'
-import { CarteSuisse } from '../vocabulaire/CarteSuisse'
+import { Lexicon } from './Lexicon'
 import { GreetingSheet } from '../Salutations'
 import { VocabulaireA1 } from '../entrainement/VocabulaireA1'
 import { definitionsPerPage, chapter, parts, vocabulary, wordsPerPage, type Face } from './parcours'
 import { WordCards, SelectedPractice } from './WordCards'
-import { lexiconOrder, ordered } from './worksheet'
+import { ordered } from './worksheet'
 import { rolePlay, PlaySituation, RoleCards } from './RoleCards'
 import { drawContent } from './draw'
 import { supportCO } from '../co/banque'
 import { comprehension, groupUrl } from '../vocabulaire/groupe'
-import { GroupQr } from '../vocabulaire/AudioGroupe'
 import { Ecoute } from './Ecoute'
 import { DossierScene } from '../a2/DossierScene'
 import { situationBanks } from '../grammaire/banks'
@@ -52,7 +51,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   const words = options.words?.length ? options.words.map(illustratedCard) : vocabulary(lesson, unit)
   if (unit === 'salutations') {
     if (face.session) return <VocabulaireA1 face={face} cards={words.map(describe)} correction={correction} exerciseNumbers={exerciseNumbers}/>
-    return <GreetingSheet face={face} words={words}/>
+    return <GreetingSheet face={face} words={words} lexiconHeading={lexiconHeading}/>
   }
   if (face.session && options.training && first) return <TrainingPage exerciseNumbers={exerciseNumbers} face={face} correction={correction} chapter={first} words={words}/>
   const size = options.view==='explanation' && !options.step ? definitionsPerPage : wordsPerPage
@@ -100,27 +99,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
             <p key={i}><span>{q}</span><b>{a}</b></p>)}</div>
         </section>
       </>
-      case 'lexique': return options.view === 'explanation' ? <>
-        <p><b>Apprends</b> la définition des mots.</p>
-        <div className="fd-definitions">{ordered(list,draw).map(describe).map(card=><section key={card.word}>
-          {card.image ? <img src={card.image} alt=""/> : <span/>}
-          <h3>{libelleMot(card.word)}</h3>
-          <p>{definition(card)}</p>
-        </section>)}</div>
-      </> : face.map || !list.length ? <>
-        <h2>La Suisse et ses cinq voisins</h2><CarteSuisse className="fd-map"/>
-        <div className="fd-table">{[['la Suisse','Je viens de Suisse.'],['la France','Je viens de France.'],['l’Allemagne','Je viens d’Allemagne.'],
-          ['l’Italie','Je viens d’Italie.'],['l’Autriche','Je viens d’Autriche.'],['le Liechtenstein','Je viens du Liechtenstein.']].map(([country,ex]) =>
-          <p key={country}><b>{country}</b><span>{ex}</span></p>)}</div>
-        <p className="fd-note">On peut venir du même pays et parler des langues différentes.</p>
-      </> : <>
-        <div className="fd-lexicon-title">
-          {lexiconHeading}
-          <p><b>Apprends</b> les mots.</p>
-          {index === 0 && <GroupQr unit={unit} words={lexiconOrder(words,options)}/>}
-        </div>
-        <WordCards list={list} words={words} draw={draw}/>
-      </>
+      case 'lexique': return <Lexicon face={face} words={words} lexiconHeading={lexiconHeading}/>
       case 'vocabulaire':
         if (face.practice && (face.adapted || (draw && lesson.level !== 'A2'))) return <SelectedPractice words={words}
           quiz={face.practice === 'task'} draw={draw} correction={correction}/>

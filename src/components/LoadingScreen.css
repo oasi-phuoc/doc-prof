@@ -52,3 +52,9 @@ body:has(>#root>.cfl-loading--page){margin:0}
   background:var(--bar-color);
   border-radius:999px;
 }
+
+.cfl-loading-ring{position:absolute;inset:-14%;width:128%;height:128%}
+.cfl-loading-ring circle:last-child{transition:stroke-dashoffset .2s ease-out}
+.cfl-loading-scene:has(.cfl-loading-ring){margin-block:24px}
+.cfl-loading--page .cfl-loading-body:has(.cfl-loading-ring) p{min-height:3em;margin:0;text-wrap:balance}
+.cfl-loading--page [role="progressbar"]{color:#7132c9;font-variant-numeric:tabular-nums}

@@ -30,14 +30,15 @@ export function WordCards({ list, words, exercise, draw, correction }: Props) {
         <span key={i}><b className="fle-num">{i+1}.</b> {libelleMot(w.word)}</span>)}</div>
     </>}
     <div className={'fd-cards' + (compact ? ' fd-compact' : '')}>{cards.map((w,i) => {
+      const label = w.literal ? w.word : libelleMot(w.word)
       const ambiguous = choices.some(c => c !== w && c.image === w.image)
       return <figure key={i}>
         {exercise && (w.question || w.clue) ? <IllustratedClue card={w}/> : w.image ?
-          <img src={w.image} alt={exercise ? '' : libelleMot(w.word)}/> : <p className="fd-clue">{exercise ? prompt(libelleMot(w.word)) : libelleMot(w.word)}</p>}
+          <img src={w.image} alt={exercise ? '' : label}/> : <p className="fd-clue">{exercise ? prompt(libelleMot(w.word)) : label}</p>}
         {exercise && ambiguous && w.image && <small>{prompt(libelleMot(w.word))}</small>}
         {exercise ? <figcaption>{String.fromCharCode(65+i)}　{correction ?
           <b className="fd-key">{choices.indexOf(w)+1}. {libelleMot(w.word)}</b> : <span className="fle-blank"/>}</figcaption>
-          : <figcaption><div><b>{libelleMot(w.word)}</b></div></figcaption>}
+          : <figcaption><div><b>{label}</b></div></figcaption>}
       </figure>
     })}</div>
     {exercise && !compact && <section><h3>À deux</h3><p><b>Montrez</b> une image ou un indice. Votre partenaire dit le mot et l’emploie dans une phrase. <b>Changez</b> de rôle.</p></section>}

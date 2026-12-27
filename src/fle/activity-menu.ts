@@ -34,6 +34,7 @@ export type FleOption = {
   supplement?: Supplement
   linked?: LessonActivity
   stage?: string
+  lessonSupport?: boolean
   guide?: boolean
   explanation?: boolean
   skill?: 'CO' | 'CE' | 'PO' | 'PE'
@@ -109,7 +110,9 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   if (first || courseB1) {
     for (const item of items) {
       if (!item.skill || courseB1 && item.skill === 'CO') continue
-      item.section = 'Autres supports de la leçon'
+      item.category = situationCategory
+      item.section = 'Supports complémentaires'
+      item.lessonSupport = true
       item.skill = undefined
     }
     for (const skill of ['CO','CE','PO','PE'] as const) {

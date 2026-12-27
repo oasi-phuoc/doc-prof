@@ -34,6 +34,31 @@ async function openEditor() {
   }
 }
 
+const messages = [
+  'Le participe hésite encore…',
+  'Le sujet cherche son verbe.',
+  'On réveille les accents.',
+  'Le futur arrive bientôt.',
+  'Le passé est déjà parti.',
+  'Le H reste muet.',
+  'La virgule reprend son souffle.',
+  'Le pluriel vient à deux.',
+  'Le verbe sèche le cours.',
+  'Le point final attend son tour.',
+]
+
+function LoadingMessage() {
+  const [index, setIndex] = useState(() => Math.floor(Math.random() * messages.length))
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      const step = 1 + Math.floor(Math.random() * (messages.length - 1))
+      setIndex(previous => (previous + step) % messages.length)
+    }, 1000)
+    return () => window.clearInterval(timer)
+  }, [])
+  return <span aria-hidden="true">{messages[index]}</span>
+}
+
 export function GeneratorStart({ onLogout }: { onLogout: () => void }) {
   const [percent, setPercent] = useState(progress)
   const [failed, setFailed] = useState(false)
@@ -79,5 +104,5 @@ export function GeneratorStart({ onLogout }: { onLogout: () => void }) {
     <button className="button" onClick={() => window.location.reload()}>Réessayer</button>
   </section></main>
   return <LoadingScreen title="Ouverture du créateur de fiches" progress={percent}
-    description={percent === 100 ? 'Le créateur est prêt.' : 'Préparation du créateur et de vos domaines…'} />
+    description={<LoadingMessage/>} />
 }

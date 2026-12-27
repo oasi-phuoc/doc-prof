@@ -1,12 +1,9 @@
-import { partnerId } from '@/fle/entrainement/blocs'
 import { libelleMot } from '@/fle/vocabulaire/articles'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { writingBank } from '@/fle/ecriture/bank'
 import { readingBank, formats, formatNames, readingFormats } from '@/fle/lectures/bank'
 import type { Training } from '@/fle/entrainement/catalogue'
-import { grammarUnit } from '@/fle/grammaire/questions'
-import { fleActivity } from '@/fle/catalog'
-import { PracticeSettings, TrainingSettings, WordEditor } from '@/fle/dossier/Reglages'
+import { TrainingSettings, WordEditor } from '@/fle/dossier/Reglages'
 import { categories, fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
 import { parts, vocabulary as defaultWords, type Word } from '@/fle/dossier/parcours'
 import type { ExerciseBlock } from '@/math/types'
@@ -57,13 +54,6 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
   }
   const [checked,setChecked] = useState(initial)
   const [settings,setSettings] = useState<Record<string,Partial<Training>>>({})
-  function partner(training:Training) {
-    const id = training.sequence && partnerId(training.ids![0])
-    const key = 'vocabulaire-'+id
-    if (id && checked.has(key) && items.some(item=>item.id===key)) {
-      return {id,quantity:settings[key]?.quantity ?? (current.id===key ? block.fleDossier?.training?.quantity : undefined)}
-    }
-  }
   const [aids,setAids] = useState<Record<string,boolean>>({
     'vocabulaire-11': current.id==='vocabulaire-11' && block.fleDossier?.training?.help==='guide',
     'vocabulaire-36': current.id!=='vocabulaire-36' || block.fleDossier?.training?.help!=='autonome',
@@ -211,13 +201,9 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
                   <input type="checkbox" checked={checked.has(item.id)} onChange={e=>toggle([item],e.target.checked)}/>
                   {item.label}
                 </label>
-                {checked.has(item.id) && item.options?.part==='grammaire' && !item.options.training &&
-                  <PracticeSettings unit={grammarUnit(fleActivity(item.type.id)!,unit)} label={item.label}
-                    quantity={settings[item.id]?.quantity ?? (current.id===item.id ? block.fleDossier?.practiceQuantity : undefined)}
-                    update={quantity=>setSettings({...settings,[item.id]:{quantity}})}/>}
                 {checked.has(item.id) && item.options?.training &&
-                  <TrainingSettings unit={unit} words={words} label={item.label}
-                    training={{...item.options.training,...(current.id===item.id && block.fleDossier?.training),...settings[item.id],peer:partner(item.options.training)}}
+                  <TrainingSettings showQuantity={false} unit={unit} words={words} label={item.label}
+                    training={{...item.options.training,...(current.id===item.id && block.fleDossier?.training),...settings[item.id]}}
                     update={patch=>setSettings({...settings,[item.id]:{...settings[item.id],...patch}})}/>}
                 {checked.has(item.id) && item.options?.training?.sequence && item.id in aids &&
                   <select className="fle-pick-aid" aria-label={item.id==='vocabulaire-11'?'Aide pour les définitions':'Aide pour les phrases'}

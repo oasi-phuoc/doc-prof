@@ -1,15 +1,12 @@
 import { greetingWords, type GreetingPage } from './salutations'
 import './salutations.css'
-import { ordered } from './dossier/worksheet'
+import { Lexicon } from './dossier/Lexicon'
 import type { Face, Word } from './dossier/parcours'
-import { definitionsPerPage, wordsPerPage } from './dossier/parcours'
 
-export function GreetingSheet({face,words}:{face:Face;words:Word[]}) {
-  const explain = face.options.view === 'explanation'
-  const size = explain ? definitionsPerPage : wordsPerPage
-  const cards = ordered(words.slice(face.index*size,(face.index+1)*size),face.options.draw)
+export function GreetingSheet({face,words,lexiconHeading}:{face:Face;words:Word[];lexiconHeading?:React.ReactNode}) {
   return <article className="fle-activity fle-dossier" data-unit="salutations" data-step={face.part}>
-    {face.part === 'guide' ? <>
+    {face.part === 'lexique' ? <Lexicon face={face} words={words} lexiconHeading={lexiconHeading}/>
+    : face.part === 'guide' ? <>
       <h2>Guide pédagogique · Les salutations</h2>
       <section className="fd-note"><h3>Objectif</h3><p>Saluer, demander des nouvelles et prendre congé. Adapter les mots et le pronom à la personne.</p></section>
       <section><h3>Deux rencontres</h3>
@@ -25,7 +22,7 @@ export function GreetingSheet({face,words}:{face:Face;words:Word[]}) {
         ['5 min','Faire le bilan. Rejouer une situation à revoir.'],
       ].map(([time,text])=><p key={time}><b>{time}</b><span>{text}</span></p>)}</div>
       <section><h3>Critères de réussite</h3><p>La formule convient au moment et à la personne. Le verbe correspond au pronom. Accepter toute réponse adaptée à la situation.</p></section>
-    </> : face.part === 'objectifs' ? <>
+    </> : <>
       <h2>Les salutations</h2>
       <p className="fd-note">Je peux commencer et finir une conversation.</p>
       <section><h3>À l’accueil</h3><p>Bonjour, Madame. Comment allez-vous ?</p><p>Très bien, merci. Et vous ?</p></section>
@@ -33,11 +30,6 @@ export function GreetingSheet({face,words}:{face:Face;words:Word[]}) {
       <section><h3>À la fin du cours</h3><ul className="fd-goals">
         {['Je choisis les mots pour saluer et partir.','Je choisis entre « tu » et « vous ».','Je reconnais une salutation à l’oral.','Je comprends un petit dialogue écrit.','Je demande des nouvelles et je réponds.','J’écris un message à un ami ou au secrétariat.'].map(s=><li key={s}>{s}</li>)}
       </ul></section>
-    </> : <>
-      {explain && <h2>Les mots en situation</h2>}
-      {explain ? <div className="fd-table">{cards.map((w,i)=><p key={i}><b>{w.word}</b><span>{w.question || w.clue || w.note}</span></p>)}</div>
-        : <div className="greeting-cards">
-          {cards.map((w,i)=><figure key={i}>{w.image && <img src={w.image} alt=""/>}<figcaption>{w.word}</figcaption></figure>)}</div>}
     </>}
   </article>
 }
