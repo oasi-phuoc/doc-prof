@@ -4,6 +4,7 @@ export const titles = {
   ecole: 'Saluer son professeur puis retrouver un ami devant l’école',
   visiteur: 'Accueillir un visiteur inconnu et l’accompagner à l’accueil',
   nouvelles: 'Prendre des nouvelles d’une camarade malade puis proposer de l’aide',
+  fermeture: 'Dire au revoir aux visiteurs à la fermeture du centre',
   retour: 'Rapporter un article défectueux au magasin',
   vue: 'Passer le test de vue pour le permis de conduire',
 }
@@ -14,7 +15,7 @@ export function pageCounts(id:Parcours) {
 }
 
 export const ready: Partial<Record<string,Parcours[]>> = {
-  salutations:['ecole','visiteur','nouvelles'],
+  salutations:['ecole','visiteur','nouvelles','fermeture'],
   'a1-l10':['retour'], tenue:['retour'], voiture:['vue'],
   savA2:['retour'], autoA2:['vue'],
 }

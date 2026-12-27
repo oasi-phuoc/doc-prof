@@ -21,6 +21,7 @@ Choisir une tâche et répartir les rôles. Chaque partenaire dispose d’une in
 - **Les salutations** — Saluer son professeur puis retrouver un ami devant l’école (2 × 90 min)
 - **Les salutations** — Accueillir un visiteur inconnu et l’accompagner à l’accueil (2 × 90 min)
 - **Les salutations** — Prendre des nouvelles d’une camarade malade puis proposer de l’aide (2 × 90 min)
+- **Les salutations** — Dire au revoir aux visiteurs à la fermeture du centre (2 × 90 min)
 - **Achats** — Rapporter un article défectueux au magasin (4 × 90 min)
 - **Transport** — Passer le test de vue pour le permis de conduire (2 × 90 min)
 
@@ -31,7 +32,7 @@ Choisir une tâche et répartir les rôles. Chaque partenaire dispose d’une in
 | 1. Les salutations | Choisir tu ou vous selon la personne | Saluer son professeur puis retrouver un ami devant l’école | Disponible |
 | | | Accueillir un visiteur inconnu et l’accompagner à l’accueil | Disponible |
 | | | Prendre des nouvelles d’une camarade malade puis proposer de l’aide | Disponible |
-| | | Dire au revoir aux visiteurs à la fermeture du centre | À concevoir |
+| | | Dire au revoir aux visiteurs à la fermeture du centre | Disponible |
 | | | Présenter deux amis à son professeur en passant de tu à vous | À concevoir |
 | 2. L’identité | Dire son nom et son âge | Faire corriger son nom sur une carte de cours | À concevoir |
 | | | Épeler son nom pour retirer un colis | À concevoir |

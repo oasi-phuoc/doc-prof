@@ -18,10 +18,12 @@
 .fle-activity.fle-dossier.gs-plan { font-size:11.5pt; line-height:1.3; gap:3.8mm; }
 .gs-plan table { font-size:10.5pt; }
 .gs-plan table :is(td,th) { vertical-align:top; text-align:left; }
-.gs-plan table tbody th { width:18%; color:#215783; }
-.gs-plan table:has(tbody th) thead th:first-child { width:18%; }
-.gs-plan table:has(tbody th) tr > :last-child { width:19%; }
+.gs-plan table tbody th { color:#215783; }
 .gs .gs-card + section:not(.gs-card) { border-bottom:.35mm dashed #577381; padding:1mm 0 4mm; }
 .gs .gs-card img + img { margin-top:1mm; }
 .gs .gs-card:nth-of-type(3) h3 { color:#215783; }
 .gs.fle-dossier h3 { color:#215783; }
+/* Les colonnes Enseignant et Élèves partagent la place restante. */
+.gs-plan.fle-dossier table:has(tbody th) { table-layout:fixed; }
+.gs-plan.fle-dossier table:has(tbody th) tr > th:first-child { width:18%; }
+.gs-plan.fle-dossier table:has(tbody th) tr > :last-child { width:19%; }
