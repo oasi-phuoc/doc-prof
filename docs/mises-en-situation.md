@@ -1,6 +1,6 @@
 # Mises en situation du quotidien
 
-Les deux premiers parcours sont conçus pour le niveau A1 et peuvent être repris en A2. Chaque parcours réunit six feuilles élève dans un seul onglet. Les deux pages du plan de cours terminent la version avec corrigé.
+Les parcours Achats et Transport sont conçus pour le niveau A1 et peuvent être repris en A2. Chaque parcours réunit six feuilles élève dans un seul onglet. Les deux pages du plan de cours terminent la version avec corrigé.
 
 Le fil rouge part de quatre illustrations à remettre en ordre. Les élèves choisissent un objectif, cherchent les informations utiles à l’oral et à l’écrit, préparent leurs mots, jouent la scène avec un imprévu et transfèrent leurs acquis à une nouvelle situation. Le bilan reprend les objectifs choisis.
 
@@ -18,6 +18,7 @@ Choisir une tâche et répartir les rôles. Chaque partenaire dispose d’une in
 
 ## Parcours disponibles
 
+- **Les salutations** — Saluer son professeur puis retrouver un ami devant l’école (2 × 90 min)
 - **Achats** — Rapporter un article défectueux au magasin (4 × 90 min)
 - **Transport** — Passer le test de vue pour le permis de conduire (2 × 90 min)
 
@@ -25,7 +26,7 @@ Choisir une tâche et répartir les rôles. Chaque partenaire dispose d’une in
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Les salutations | Choisir tu ou vous selon la personne | Saluer son professeur puis retrouver un ami devant l’école | À concevoir |
+| 1. Les salutations | Choisir tu ou vous selon la personne | Saluer son professeur puis retrouver un ami devant l’école | Disponible |
 | | | Accueillir un visiteur inconnu et l’accompagner à l’accueil | À concevoir |
 | | | Prendre des nouvelles d’un camarade malade puis proposer de l’aide | À concevoir |
 | | | Dire au revoir aux visiteurs à la fermeture du centre | À concevoir |

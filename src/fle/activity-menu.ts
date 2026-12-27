@@ -214,10 +214,10 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
   }
   const legacy = activeChoice(original,block)
   const items = original.filter(i=>i.category!==situationCategory)
-  const fide = ready[unit]
+  const published = ready[unit || topic] ?? []
   const ideas = situationsFor(unit || topic,units.get(unit) ?? topic)
-  const pending = fide ? undefined : ideas.planned[0]
-  if (fide) items.push({id:'fide-'+fide, label:fideTitles[fide], category:situationCategory,
+  const pending = ideas.planned[0]
+  for (const fide of published) items.push({id:'fide-'+fide, label:fideTitles[fide], category:situationCategory,
     section:'Parcours du quotidien', type:original[0].type, options:{part:'bilan',fide}})
   // Les anciens dossiers restent consultables sans proposer leurs activités à la création.
   if (legacy?.category===situationCategory) items.push(legacy)

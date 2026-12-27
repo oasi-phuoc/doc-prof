@@ -1,6 +1,6 @@
 {
   "source": "ImageGen · une génération indépendante par illustration",
-  "format": "PNG original transparent, export WebP sans découpe",
+  "format": "PNG original transparent ou avec décor pour les mises en situation, export WebP sans découpe",
   "empreinte": "SHA-256 du fichier PNG original",
   "originaux": {
     "a1-l01-1-decouverte": "a9f84bf2020ec8c0c8c9160a5110f6aa31b6b395b73d24495ef31cd59087e8cf",
@@ -979,5 +979,11 @@
     "coiffure-14": "db5aa0d282536bdf6050c469030f4810fdd14fcbaf04a22d983b5ab822a76185",
     "coiffure-15": "028064c4f78f0d38df0955cca22d22253c49acc31c289eecd76c5b667206d196",
     "coiffure-16": "446bd8d1df6966fb70da933c5212b66ce9c112f2da08616eb43b19ae4a452a27"
+  },
+  "situationsA1": {
+    "ecole-1": "e729678e3c3ba80f75a9123417bef1c06d1ed7588c8d81ddfac500fea2509f9d",
+    "ecole-2": "f4ecc5b828ca2dde71a8b5e9386e28fdfe017e100e05a7dcff2d0e2bd2d1dce4",
+    "ecole-3": "ae73637dc3e804dc91a85fe4f5d691919eb5dc58284dc3e24ac8449f3ef9301d",
+    "ecole-4": "2f83964ea4c110eabb70dc3fc4d7e5c710cf499cb194b037804301589ad7fb16"
   }
 }

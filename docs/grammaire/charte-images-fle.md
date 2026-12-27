@@ -38,6 +38,12 @@ Dans le [registre des originaux](illustrations-fle.json), classez le dessin sous
 - Privilégiez une lumière naturelle et chaude, avec de l’ocre, de la terre cuite, du beige, du bleu et du vert sourd. Gardez des carnations naturelles. Variez les personnes, les âges, les tenues et les rôles.
 - Détourez les objets et les scènes sur un fond réellement transparent, y compris entre les bras et dans les ouvertures. Gardez uniquement les parties du décor nécessaires. Écartez les emblèmes nationaux, marques, textes intégrés et bordures.
 
+## Mises en situation
+
+Pour les parcours de la rubrique **Mise en situation**, gardez un décor complet comme dans Achats et Transport. Les autres illustrations conservent la règle de transparence. Montrez les gestes, les interlocuteurs et des indices de lieu qui permettent de remettre les étapes dans l’ordre. Le décor reste secondaire.
+
+Générez quatre scènes paysage 4:3 séparément. Conservez personnages, tenues et accessoires d’une scène à l’autre. Excluez le texte intégré, les bulles et les numéros. Réutilisez la même scène pour l’écoute et les corrigés correspondants. Conservez l’empreinte du PNG original sous `situationsA1` et exportez chaque scène en WebP dans `public/lib/images/fle/fide/`.
+
 ## Selon l’exercice
 
 - **Vocabulaire** — Illustrez un mot concret par un objet entier ou un geste facile à nommer. Donnez aux trois choix un cadrage et une importance comparables. Pour un métier, montrez la personne en train de travailler.

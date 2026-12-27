@@ -11,8 +11,7 @@ const { selectedFlePages, fleExerciseChoices } = load(root + '/src/components/ge
 const { defaultPage } = load(root + '/src/math/catalog')
 const { buildWorksheets } = load(root + '/src/math/generate')
 const { isFleGuide } = load(root + '/src/fle/folio')
-const { titles } = load(root + '/src/fle/fide/catalogue')
-const ready = { 'a1-l10':'retour', tenue:'retour', voiture:'vue', savA2:'retour', autoA2:'vue' }
+const { titles, ready } = load(root + '/src/fle/fide/catalogue')
 const checked = new Set()
 const { WorksheetPrintDocument } = load(root + '/src/components/generator/WorksheetPrintDocument')
 const { DEFAULT_INSTITUTIONAL } = load(root + '/src/components/math/PrintDocumentChrome')
@@ -27,18 +26,17 @@ for (const type of fleTypes) {
   const menu = fleMenu(type, block)
   levels.add(type.topic.slice(4, 6))
   assert.ok(menu.situations.grammar,key)
-  assert.equal(menu.situations.available, titles[ready[menu.unit]], key)
-  assert.ok(menu.situations.planned.length + Number(!!menu.situations.available) >= 4,key)
+  const unit = menu.unit || menu.topic
+  const ids = ready[unit] ?? []
+  assert.deepEqual(menu.situations.available,ids.map(id=>titles[id]),key)
+  assert.ok(menu.situations.planned.length + ids.length >= 4,key)
   const choices = fleExerciseChoices(menu).items.filter(item=>item.category==='Mise en situation')
-  const id = ready[menu.unit]
-  if (!id) {
-    assert.ok(menu.pending,key)
-    assert.deepEqual(choices,[],key)
-  } else {
-    checked.add(menu.unit)
-    assert.deepEqual(choices.map(i=>i.label),[titles[id]])
+  assert.deepEqual(choices.map(i=>i.label),ids.map(id=>titles[id]),key)
+  if (!ids.length) assert.ok(menu.pending,key)
+  for (const [position,id] of ids.entries()) {
+    checked.add(unit)
     const domain = type.topic.slice(0,6)
-    const pages = selectedFlePages(domain,{...defaultPage(domain),...block},[{id:choices[0].id}],()=>({}))
+    const pages = selectedFlePages(domain,{...defaultPage(domain),...block},[{id:choices[position].id}],()=>({}))
     assert.equal(pages.length,1)
     const sheets = buildWorksheets(JSON.parse(JSON.stringify(pages)),42)
     assert.equal(sheets.length,8)
@@ -95,15 +93,30 @@ assert.equal(Object.keys(additions).length,153)
 for (const unit of Object.keys(additions)) {
   const { grammar, planned, available } = situationsFor(unit,'')
   assert.ok(grammar,unit)
-  const count = planned.length + Number(!!available)
+  const count = planned.length + available.length
   assert.ok(count >= 4 && count <= 5,unit)
-  if (available) expected.push([grammar,available,'Disponible'])
+  available.forEach((title,index)=>expected.push([index ? '' : grammar,title,'Disponible']))
   planned.forEach((task,index)=>{
     assert.ok(task && !unique.has(task) && !Object.values(titles).includes(task),task)
     unique.add(task)
-    expected.push([available || index ? '' : grammar,task,'À concevoir'])
+    expected.push([available.length || index ? '' : grammar,task,'À concevoir'])
   })
 }
 assert.equal(catalogueRows.length,expected.length)
 catalogueRows.forEach((row,index)=>assert.deepEqual(row.split('|').slice(2,5).map(s=>s.trim()),expected[index]))
 console.log(expected.length,'situations vérifiées, dont',unique.size,'à concevoir')
+
+const { lessons } = load(root + '/src/fle/fide/salutations')
+const { situationsA1 } = require('../docs/grammaire/illustrations-fle.json')
+const originals = new Set()
+for (const [id,lesson] of Object.entries(lessons)) {
+  assert.ok(ready.salutations.includes(id))
+  assert.deepEqual([...lesson.order].sort(),[1,2,3,4])
+  assert.ok(lesson.order.includes(lesson.listenImage))
+  for (const n of lesson.order) {
+    const hash = situationsA1[id+'-'+n]
+    assert.match(hash,/^[0-9a-f]{64}$/)
+    assert.ok(!originals.has(hash),id)
+    originals.add(hash)
+  }
+}

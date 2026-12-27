@@ -257,12 +257,12 @@ function SituationIdeas({situations,name,filter}:{
   const matches = (task:string)=>normalize([name,grammar,task].join(' ')).includes(filter)
   const tasks = planned.filter(matches)
   // Le parcours actif a déjà sa case à cocher dans la liste des exercices.
-  const existing = name && available && matches(available) ? available : undefined
-  if (!tasks.length && !existing) return null
+  const existing = name ? available.filter(matches) : []
+  if (!tasks.length && !existing.length) return null
   return <div className="fide-ideas">
     {name && <b>{name}</b>}
     {grammar && <div>Grammaire · {grammar}</div>}
-    {existing && <div>{existing} · Disponible</div>}
+    {existing.map(title=><div key={title}>{title} · Disponible</div>)}
     {!!tasks.length && <><strong>À concevoir</strong>
       <ul>{tasks.map(task=><li key={task}>{task}</li>)}</ul>
     </>}

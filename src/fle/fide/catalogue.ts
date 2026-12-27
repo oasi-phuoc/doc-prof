@@ -1,19 +1,20 @@
 import additions from './propositions.json'
 
 export const titles = {
+  ecole: 'Saluer son professeur puis retrouver un ami devant l’école',
   retour: 'Rapporter un article défectueux au magasin',
   vue: 'Passer le test de vue pour le permis de conduire',
 }
 export type Parcours = keyof typeof titles
 
-export const ready: Partial<Record<string,Parcours>> = {
-  'a1-l10':'retour', tenue:'retour', voiture:'vue',
-  savA2:'retour', autoA2:'vue',
+export const ready: Partial<Record<string,Parcours[]>> = {
+  salutations:['ecole'],
+  'a1-l10':['retour'], tenue:['retour'], voiture:['vue'],
+  savA2:['retour'], autoA2:['vue'],
 }
 
 // Projet initial de chaque sous-thème. Les projets ne créent aucune page vide.
 const projects: Record<string,string> = {
-  salutations:'Saluer son professeur puis retrouver un ami devant l’école',
   identite:'Faire corriger son nom sur une carte de cours',
   nationalites:'Présenter son pays et ses langues au café des langues',
   metiers:'Demander à découvrir un métier pendant une journée',
@@ -169,12 +170,12 @@ export function proposal(unit:string,label:string) {
 const extensions: Partial<Record<string,{ grammar:string, tasks:string[] }>> = additions
 
 export function situationsFor(unit:string,label:string) {
-  const available = ready[unit]
+  const available = (ready[unit] ?? []).map(id=>titles[id])
   const extra = extensions[unit]
   const tasks = extra?.tasks ?? []
   return {
     grammar: extra?.grammar,
-    available: available && titles[available],
-    planned: available ? tasks : [proposal(unit,label), ...tasks],
+    available,
+    planned: available.length ? tasks : [proposal(unit,label), ...tasks],
   }
 }
