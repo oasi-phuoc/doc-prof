@@ -1,3 +1,5 @@
+import { identity, isIdentity } from './identite'
+import { WorkshopActivity } from './WorkshopActivity'
 import { GreetingActivity } from './GreetingActivity'
 import { Progress } from './Progress'
 import { titles } from './catalogue'
@@ -130,8 +132,11 @@ function StudentActivity({id,index,correction}:Props) {
         <Lines answer={correction && 'Réponse personnelle en lien avec l’objectif choisi.'}/>
       </Task>
     </>
+    case 'read': case 'language': case 'writing': case 'dialogue':
+      if (isIdentity(id)) return <WorkshopActivity lesson={identity[id]} activity={activity} correction={correction}/>
+      break
     case 'document': case 'register': case 'message': case 'exchange':
-      if (id!=='retour' && id!=='vue') return <GreetingActivity id={id} activity={activity} correction={correction}/>
+      if (id!=='retour' && id!=='vue' && !isIdentity(id)) return <GreetingActivity id={id} activity={activity} correction={correction}/>
       break
     case 'receipt': case 'conditions': case 'defects': case 'returnForm':
       return <ShopActivity activity={activity} correction={correction}/>

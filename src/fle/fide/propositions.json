@@ -5,12 +5,7 @@
   },
   "identite": {
     "grammar": "Dire son nom et son âge",
-    "tasks": [
-      "Épeler son nom pour retirer un colis",
-      "Retrouver son badge parmi des homonymes",
-      "Vérifier son âge pour rejoindre un groupe sportif",
-      "Dicter ses coordonnées pour recevoir une attestation"
-    ]
+    "tasks": []
   },
   "nationalites": {
     "grammar": "Accorder être et la nationalité",

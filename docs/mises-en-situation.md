@@ -2,7 +2,7 @@
 
 Chaque mise en situation réunit dix feuilles élève dans un seul onglet. La feuille 9 propose trois cartes illustrées à découper et un imprévu séparé. La feuille 10 présente une nouvelle scène pour réutiliser les acquis.
 
-Le corrigé comprend aussi le plan de cours, avec une page par séance de 90 minutes et une dernière page pour le dialogue et l’observation. Les parcours des salutations et du test de vue ont deux séances. Le retour en magasin en a quatre. Les deux [modèles Achats et Transport](trame-achats-transport.md) sont conçus pour le niveau A1 et peuvent être repris en A2.
+Le corrigé comprend aussi le plan de cours, avec une page par séance de 90 minutes et une dernière page pour le dialogue et l’observation. Les parcours des salutations, de l’identité et du test de vue ont deux séances. Le retour en magasin en a quatre. Les deux [modèles Achats et Transport](trame-achats-transport.md) sont conçus pour le niveau A1 et peuvent être repris en A2.
 
 Le fil rouge part de quatre illustrations à remettre en ordre. Les élèves choisissent un objectif, cherchent les informations utiles à l’oral et à l’écrit, préparent leurs mots, jouent la scène avec un imprévu et transfèrent leurs acquis à une nouvelle situation. Le bilan reprend les objectifs choisis.
 
@@ -25,6 +25,11 @@ Choisir une tâche et répartir les rôles. Chaque partenaire dispose d’une in
 - **Les salutations** — Prendre des nouvelles d’une camarade malade puis proposer de l’aide (2 × 90 min)
 - **Les salutations** — Dire au revoir aux visiteurs à la fermeture du centre (2 × 90 min)
 - **Les salutations** — Présenter deux amis à son professeur en passant de tu à vous (2 × 90 min)
+- **L’identité** — Faire corriger son nom sur une carte de cours (2 × 90 min)
+- **L’identité** — Épeler son nom pour retirer un colis (2 × 90 min)
+- **L’identité** — Retrouver son badge parmi des homonymes (2 × 90 min)
+- **L’identité** — Vérifier son âge pour rejoindre un groupe sportif (2 × 90 min)
+- **L’identité** — Dicter ses coordonnées pour recevoir une attestation (2 × 90 min)
 - **Achats** — Rapporter un article défectueux au magasin (4 × 90 min)
 - **Transport** — Passer le test de vue pour le permis de conduire (2 × 90 min)
 
@@ -37,11 +42,11 @@ Choisir une tâche et répartir les rôles. Chaque partenaire dispose d’une in
 | | | Prendre des nouvelles d’une camarade malade puis proposer de l’aide | Disponible |
 | | | Dire au revoir aux visiteurs à la fermeture du centre | Disponible |
 | | | Présenter deux amis à son professeur en passant de tu à vous | Disponible |
-| 2. L’identité | Dire son nom et son âge | Faire corriger son nom sur une carte de cours | À concevoir |
-| | | Épeler son nom pour retirer un colis | À concevoir |
-| | | Retrouver son badge parmi des homonymes | À concevoir |
-| | | Vérifier son âge pour rejoindre un groupe sportif | À concevoir |
-| | | Dicter ses coordonnées pour recevoir une attestation | À concevoir |
+| 2. L’identité | Dire son nom et son âge | Faire corriger son nom sur une carte de cours | Disponible |
+| | | Épeler son nom pour retirer un colis | Disponible |
+| | | Retrouver son badge parmi des homonymes | Disponible |
+| | | Vérifier son âge pour rejoindre un groupe sportif | Disponible |
+| | | Dicter ses coordonnées pour recevoir une attestation | Disponible |
 | 3. Les nationalités | Accorder être et la nationalité | Présenter son pays et ses langues au café des langues | À concevoir |
 | | | Former des binômes qui parlent une langue commune | À concevoir |
 | | | Corriger les nationalités sur les portraits de la classe | À concevoir |

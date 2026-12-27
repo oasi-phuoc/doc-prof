@@ -12,6 +12,7 @@ const { defaultPage } = load(root + '/src/math/catalog')
 const { buildWorksheets } = load(root + '/src/math/generate')
 const { isFleGuide } = load(root + '/src/fle/folio')
 const { titles, ready } = load(root + '/src/fle/fide/catalogue')
+const { identity } = load(root + '/src/fle/fide/identite')
 const checked = new Set()
 const { WorksheetPrintDocument } = load(root + '/src/components/generator/WorksheetPrintDocument')
 const { DEFAULT_INSTITUTIONAL } = load(root + '/src/components/math/PrintDocumentChrome')
@@ -32,7 +33,7 @@ for (const type of fleTypes) {
   assert.ok(menu.situations.planned.length + ids.length >= 4,key)
   const choices = fleExerciseChoices(menu).items.filter(item=>item.category==='Mise en situation')
   assert.deepEqual(choices.map(i=>i.label),ids.map(id=>titles[id]),key)
-  if (unit==='salutations') {
+  if (unit==='salutations' || unit==='identite') {
     assert.equal(choices.length,5)
     assert.equal(menu.situations.planned.length,0)
     const domain = type.topic.slice(0,6)
@@ -82,7 +83,23 @@ for (const type of fleTypes) {
         assert.ok(printed.slice(10,20).every(s=>s.includes('Corrigé') && s.includes('fd-key')))
         assert.ok(printed.slice(20,-1).every(s=>s.includes('90 min') && s.includes('Différenciation') && s.includes('fide-steps')))
         assert.ok(printed.at(-1).includes('Observation individuelle'))
-        assert.ok(printed.at(-1).includes('Support d’écoute · feuille '+(id==='retour'?6:3)))
+        const listeningPage = id==='retour' ? 6 : identity[id]?.readFirst ? 4 : 3
+        assert.ok(printed.at(-1).includes('Support d’écoute · feuille '+listeningPage))
+      }
+      if (unit==='identite') {
+        const lesson=identity[id]
+        const readPage=lesson.readFirst ? 3 : 4
+        assert.ok(printed[readPage-1].includes(lesson.document.title))
+        assert.ok(printed[6-readPage].includes('Les mots à l’oreille'))
+        assert.ok(printed[4].includes('Notion de grammaire · '+lesson.language.title))
+        assert.ok(printed[5].includes('document de la feuille '+readPage))
+        assert.ok(printed[6].includes('Numérotez les quatre répliques'))
+        assert.ok(printed[9].includes('/lib/images/fle/fide/'+id+'-transfert.webp'))
+        if (withCorrections) {
+          assert.ok(printed[15].includes(lesson.writing.draft[1]))
+          assert.ok(printed[18].includes(lesson.outcome))
+          assert.ok(printed[22].includes(lesson.follow))
+        }
       }
       if (unit==='salutations') {
         const url='/lib/images/fle/fide/'+id+'-transfert.webp'
@@ -179,6 +196,20 @@ for (const [id,lesson] of Object.entries(lessons)) {
     const hash = situationsA1[id+'-'+n]
     assert.match(hash,/^[0-9a-f]{64}$/)
     assert.ok(!originals.has(hash),id)
+    originals.add(hash)
+  }
+}
+
+assert.deepEqual(ready.identite,Object.keys(identity))
+for (const [id,lesson] of Object.entries(identity)) {
+  for (const order of [lesson.order, lesson.dialogue.order]) {
+    assert.deepEqual([...order].sort(),[1,2,3,4])
+  }
+  for (const [options,answer] of lesson.listen.sounds) assert.ok(options.split(' / ').includes(answer))
+  for (const n of [1,2,3,4,'a','b','c','transfert']) {
+    const hash=situationsA1[id+'-'+n]
+    assert.match(hash,/^[0-9a-f]{64}$/)
+    assert.ok(!originals.has(hash),id+'-'+n)
     originals.add(hash)
   }
 }
