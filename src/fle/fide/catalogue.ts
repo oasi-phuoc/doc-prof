@@ -2,13 +2,14 @@ import additions from './propositions.json'
 
 export const titles = {
   ecole: 'Saluer son professeur puis retrouver un ami devant l’école',
+  visiteur: 'Accueillir un visiteur inconnu et l’accompagner à l’accueil',
   retour: 'Rapporter un article défectueux au magasin',
   vue: 'Passer le test de vue pour le permis de conduire',
 }
 export type Parcours = keyof typeof titles
 
 export const ready: Partial<Record<string,Parcours[]>> = {
-  salutations:['ecole'],
+  salutations:['ecole','visiteur'],
   'a1-l10':['retour'], tenue:['retour'], voiture:['vue'],
   savA2:['retour'], autoA2:['vue'],
 }

@@ -19,6 +19,7 @@ Choisir une tâche et répartir les rôles. Chaque partenaire dispose d’une in
 ## Parcours disponibles
 
 - **Les salutations** — Saluer son professeur puis retrouver un ami devant l’école (2 × 90 min)
+- **Les salutations** — Accueillir un visiteur inconnu et l’accompagner à l’accueil (2 × 90 min)
 - **Achats** — Rapporter un article défectueux au magasin (4 × 90 min)
 - **Transport** — Passer le test de vue pour le permis de conduire (2 × 90 min)
 
@@ -27,7 +28,7 @@ Choisir une tâche et répartir les rôles. Chaque partenaire dispose d’une in
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
 | 1. Les salutations | Choisir tu ou vous selon la personne | Saluer son professeur puis retrouver un ami devant l’école | Disponible |
-| | | Accueillir un visiteur inconnu et l’accompagner à l’accueil | À concevoir |
+| | | Accueillir un visiteur inconnu et l’accompagner à l’accueil | Disponible |
 | | | Prendre des nouvelles d’un camarade malade puis proposer de l’aide | À concevoir |
 | | | Dire au revoir aux visiteurs à la fermeture du centre | À concevoir |
 | | | Présenter deux amis à son professeur en passant de tu à vous | À concevoir |
