@@ -3,28 +3,31 @@ import { GreetingActivity } from './GreetingActivity'
 import { selectedTwist } from './variants'
 import { Progress } from './Progress'
 import { titles } from './catalogue'
-import { activities, activityTitle, isWorkshop, scenarios, sheetCounts, workshops, type Situation } from './parcours'
+import { activities, activityTitle, isWorkshop, scenarios, sheetCounts, workshops, type Situation, type Accompagnement } from './parcours'
 import { CoursePlan } from './Plan'
 import { Lines, Prompts, Task } from './Exercises'
 import { ShopActivity } from './ShopActivity'
 import { TravelActivity } from './TravelActivity'
 import './fide.css'
 
-type Props = {id:Situation,index:number,correction:boolean,twistIndex?:number}
+type Props = {id:Situation,index:number,correction:boolean,twistIndex?:number,support?:Accompagnement}
 
-export function FideSheet({id,index,correction,hasTitle,twistIndex}:Props & {hasTitle?:boolean}) {
+export function FideSheet({id,index,correction,hasTitle,twistIndex,support='standard'}:Props & {hasTitle?:boolean}) {
   const {student}=sheetCounts(id)
-  if (index>=student) return <CoursePlan id={id} index={index-student} variant={twistIndex ? selectedTwist(id,twistIndex) : undefined}/>
+  if (index>=student) return <CoursePlan id={id} index={index-student} support={support}
+    variant={twistIndex ? selectedTwist(id,twistIndex) : undefined}/>
   const activity=activities[id][index]
   return <article className="fle-activity fle-dossier fide" lang="fr" data-fide={activity}>
     <header><b>{hasTitle ? 'Mise en situation · '+scenarios[id].theme : titles[id]}</b>
       <span>{correction && 'Corrigé · '}Exercice {index+1} / {student}</span></header>
     <h2>{activityTitle(activity,id)}</h2>
-    <StudentActivity id={id} index={index} correction={correction} twistIndex={twistIndex}/>
+    <StudentActivity id={id} index={index} correction={correction} twistIndex={twistIndex} support={support}/>
   </article>
 }
 
-function StudentActivity({id,index,correction,twistIndex}:Props) {
+function StudentActivity({id,index,correction,twistIndex,support}:Props) {
+  const guided=support==='guided'
+  const independent=support==='independent'
   const scenario=scenarios[id]
   const event=selectedTwist(id,twistIndex)
   const {scenes,goals,words,listening,transfer}=scenario
@@ -38,7 +41,7 @@ function StudentActivity({id,index,correction,twistIndex}:Props) {
         <figcaption>{correction ? <b className="fd-key">{n} · {scenes[n-1]}</b> : 'N° ……'}</figcaption>
       </figure>)}</div>
       <Task n={2} title="À deux, que dites-vous ?">
-        <p>Essayez une phrase sans aide. Racontez ensuite les quatre étapes. Quel détail indique le début ?</p>
+        <p>Essayez une phrase sans aide. Racontez les étapes. Quel détail indique le début ?</p>
         <Lines answer={correction && 'Exemple · '+scenario.firstClue}/>
       </Task>
     </>
@@ -52,22 +55,22 @@ function StudentActivity({id,index,correction,twistIndex}:Props) {
         <Lines answer={correction && 'Exemple · '+scenario.priority}/>
       </Task>
       <Task n={3} title="Les mots utiles">
-        <p>Écrivez sous chaque image le mot qui convient.</p>
-        <p className="fd-note">{[3,2,0,1].map(i=>words[i][0]).join('　·　')}</p>
+        <p>{guided ? 'Écoutez chaque mot. Montrez son image. Répétez le mot.' : 'Écrivez sous chaque image le mot qui convient.'}</p>
+        {!independent && <p className="fd-note">{[3,2,0,1].map(i=>words[i][0]).join('　·　')}</p>}
         <div className="fide-objects">{words.map(([word,image],i)=><figure key={word}>
           <img src={image} alt={correction?word:'Illustration '+'ABCD'[i]}/>
           <figcaption>{'ABCD'[i]}　{correction ? <b className="fd-key">{word}</b> : <span className="fide-word-line"/>}</figcaption>
         </figure>)}</div>
       </Task>
       <Task n={4} title="De quel mot s’agit-il ?">
-        <p>Écrivez la lettre de l’image. Faites ensuite deviner un mot à votre partenaire.</p>
+        <p>{guided ? 'Montrez la bonne image.' : 'Écrivez la lettre de l’image.'} Faites ensuite deviner un mot à votre partenaire.</p>
         {[1,3,2,0].map(i=><p className="fide-match" key={i}><b className={correction?'fd-key':undefined}>{correction?'ABCD'[i]:'…'}</b>{words[i][2]}</p>)}
       </Task>
     </>
     case 'listening': return <>
       <div className="fd-media">{scene(listening.scene)}
-        <p><b>Première écoute.</b> Écoutez le dialogue lu en classe. Répondez aux questions 1 et 2.<br/>
-          <b>Deuxième écoute.</b> Notez les détails pour les questions 3 à 5.</p>
+        <p><b>Première écoute.</b> Écoutez le dialogue. Répondez aux questions 1 et 2.<br/>
+          <b>Deuxième écoute.</b> {guided ? 'Écoutez avec des pauses. Répondez à voix haute aux questions 3 à 5.' : independent ? 'Répondez aux questions 3 à 5. Résumez la demande en une phrase.' : 'Notez les détails pour les questions 3 à 5.'}</p>
       </div>
       <Prompts rows={listening.questions} correction={correction}/>
       <Task n={6} title={listening.expressions?'Les mots à l’oreille':'Les nombres à l’oreille'}>
@@ -80,21 +83,25 @@ function StudentActivity({id,index,correction,twistIndex}:Props) {
       </Task>
     </>
     case 'rehearsal': return <>
-      <p className="fd-note">{scenario.help ?? 'Pour demander poliment, commencez par « Je voudrais… » ou « Est-ce que je peux… ? ». Pensez à remercier.'}</p>
-      <p><b>Que dites-vous ?</b> Écrivez une phrase pour chaque situation.</p>
+      {!independent && <p className="fd-note">{scenario.help ?? 'Pour demander poliment, commencez par « Je voudrais… » ou « Est-ce que je peux… ? ». Pensez à remercier.'}
+        {guided && <><br/><b>Pour commencer</b> · {scenario.forms[0][1]}</>}
+      </p>}
+      <p><b>Que dites-vous ?</b> {guided ? 'Dites vos phrases. Notez un mot pour chacune.' : 'Écrivez une phrase pour chaque situation.'}</p>
       <Prompts rows={scenario.forms.map(([q,a])=>[q,'Exemple · '+a])} correction={correction}/>
       <Task n={5} title="Vérifiez une information.">
         <p>{scenario.partner}</p>
         <Lines count={2} answer={correction && 'Exemple · '+scenario.reply}/>
       </Task>
       <Task n={6} title="Entraînez-vous à deux.">
-        <p>{scenario.focus ?? 'Saluez et expliquez votre demande.'} Utilisez vos phrases, puis les images seules. Rejouez sans aide.</p>
+        <p>{scenario.focus ?? 'Saluez et expliquez votre demande.'} {independent ? 'Cachez vos phrases. Changez un détail et rejouez.' : guided ? 'Regardez les images de la feuille 1. Rejouez sans les images.' : 'Utilisez vos phrases, puis les images seules. Rejouez sans aide.'}</p>
         <p>Notez une expression utile entendue chez votre partenaire.</p>
         <Lines answer={correction && 'Exemple · '+scenario.success}/>
       </Task>
     </>
     case 'roles': return <>
-      <p>Découpez les cartes. Lisez votre rôle en secret. C garde l’imprévu pour le deuxième tour.</p>
+      <p>Découpez les cartes. Lisez votre rôle en secret. C garde l’imprévu pour le deuxième tour.
+        {guided && ' Au premier tour, gardez la feuille 8.'}
+        {independent && ' Jouez de mémoire dès le premier tour.'}</p>
       <div className="fide-cut">
         {scenario.cards.map((name,i)=><section key={name} className="fide-role">
           <div className="fide-portraits">

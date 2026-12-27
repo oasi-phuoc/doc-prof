@@ -1,10 +1,12 @@
 import { identity } from './identite'
 import { portraits } from './nationalites/portraits'
+import { cafe } from './nationalites/cafe'
 import { workshopScenario, workshopActivities, type Workshop } from './workshop'
 import { greetingScenario } from './greetings'
 import { achats } from './achats'
 import { transport } from './transport'
 
+export type Accompagnement = 'guided' | 'standard' | 'independent'
 export type Questions = [consigne:string, réponse:string][]
 type Step = [minutes:number, étape:string, enseignant:string, élèves:string, organisation:string, imprévu?:boolean]
 export type Session = {
@@ -61,6 +63,7 @@ export const workshops = {
     ...lesson, theme:'L’identité', languageTitle:'Je parle de mon identité',
   })),
   portraits:{...portraits, theme:'Les nationalités', languageTitle:'Je présente une personne'},
+  cafe:{...cafe, theme:'Les nationalités', languageTitle:'Je présente une personne au groupe'},
 } satisfies Record<string,Workshop & {theme:string, languageTitle:string}>
 
 export function isWorkshop(id:string):id is keyof typeof workshops {

@@ -513,6 +513,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
       }}>
       <FleContent>
       {dossier?.options.fide ? <FideSheet id={dossier.options.fide} index={dossier.index} twistIndex={dossier.options.fideTwist}
+        support={dossier.options.fideSupport}
         hasTitle={showHeader && (!institutional.documentTitle.trim() || institutional.documentTitle.trim()===lessonTitle)}
         correction={mode==='answers'}/>
       : pairedLesson && dossier && second ? <article className="fle-paired">

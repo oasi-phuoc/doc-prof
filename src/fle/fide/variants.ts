@@ -7,6 +7,7 @@ const initial:Record<Parcours,string> = {
   fermeture:'Visite après la fermeture', amis:'Une seule place devant',
   cartecours:'Imprimante en panne', retrait:'Mauvaise étiquette', homonymes:'Changement de salle',
   agesport:'Groupe complet', attestation:'Erreur de code postal', portraits:'Une langue oubliée',
+  cafe:'Une seule ligne',
   vue:'Créneau déjà pris', retour:'Pointure indisponible',
 }
 

@@ -20,17 +20,25 @@ Choisir une tâche et répartir les rôles. Chaque partenaire dispose d’une in
 
 **Exemple A1 · Les salutations.** À l’école, un élève accueille un visiteur puis retrouve une amie. Il choisit « Bonjour, vous cherchez le secrétariat ? » puis « Salut, tu viens ? ». Le visiteur sait où aller et l’amie répond à l’invitation.
 
+## Choisir les aides
+
+Le réglage **Accompagnement** est indépendant du niveau de langue. Il se conserve avec la fiche. Les deux partenaires réalisent la même tâche finale.
+
+- **Guidé** — Montrer les images en écoutant les mots. Répondre à voix haute avec des pauses. Essayer la première phrase de la feuille 8. Garder les aides au premier tour, puis les retirer.
+- **Standard** — Associer les mots aux images. Préparer ses phrases à partir des expressions proposées. C’est le réglage par défaut.
+- **Autonome** — Nommer les images sans liste, résumer la demande après l’écoute et préparer l’échange sans modèle. Jouer de mémoire dès le premier tour.
+
 ## Imprévu du deuxième tour
 
 Dans les paramètres de l’activité, choisissez l’un des trois imprévus ou « Tirer au sort ». Le tirage se fait une fois. La fiche mémorise la variante choisie. Les anciennes fiches gardent leur imprévu d’origine. Une seule consigne est imprimée sur le volet de la feuille 9. C la remet à la personne indiquée. La proposition de réponse figure dans le corrigé et le déroulement de la séance suit le même choix.
 
 ## Suivi de la refonte
 
-Treize parcours distincts sont prêts à utiliser. Certains se retrouvent dans plusieurs sous-thèmes. Le catalogue compte donc 16 entrées disponibles. Les [quatre autres projets des Nationalités](grammaire/mises-en-situation-nationalites.md) restent à concevoir.
+14 parcours distincts sont prêts à utiliser. Certains se retrouvent dans plusieurs sous-thèmes. Le catalogue compte donc 17 entrées disponibles. [Suivi des cinq missions des Nationalités](grammaire/mises-en-situation-nationalites.md).
 
 - **Salutations** — Cinq missions. Vérifier le choix entre « tu » et « vous », la personne à qui l’on parle et la suite donnée à l’échange.
 - **Identité** — Cinq missions. Le partenaire vérifie une donnée utile, par exemple le numéro de badge en cas d’homonymie. Les coordonnées utilisées sont fictives.
-- **Nationalités** — Une mission. Sofia fait rectifier son portrait et autorise sa diffusion. Marc doit distinguer nationalité et langues parlées. Trois imprévus permettent de travailler une langue oubliée, le retrait du prénom ou deux fiches mélangées. Le dernier défi porte sur une inscription dans un club de sport. Le dialogue se lit à deux voix avec le guide. L’enregistrement reste à intégrer.
+- **Nationalités** — 2 missions sur 5. Sofia fait rectifier son portrait. Leïla choisit les informations à partager au café des langues. Les dialogues se lisent à deux voix avec le guide. Les enregistrements restent à intégrer.
 - **Achats et Transport** — Un parcours chacun. Distinguer le prix payé du prix affiché. Faire préciser un rendez-vous et séparer la dictée de l’heure confirmée.
 
 Pour la suite, conserver les identifiants et les situations distinctes. Tester en classe l’autonomie du groupe et noter les aides réellement utiles. Le choix du support sonore et la sélection des feuilles restent à développer.
@@ -48,6 +56,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 - **L’identité** — Vérifier son âge pour rejoindre un groupe sportif (2 × 90 min)
 - **L’identité** — Dicter ses coordonnées pour recevoir une attestation (2 × 90 min)
 - **Les nationalités** — Corriger les nationalités sur les portraits de la classe (2 × 90 min)
+- **Les nationalités** — Présenter son pays et ses langues au café des langues (2 × 90 min)
 - **Achats** — Rapporter un article défectueux au magasin (4 × 90 min)
 - **Transport** — Passer le test de vue pour le permis de conduire (2 × 90 min)
 
@@ -66,7 +75,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Vérifier son âge pour rejoindre un groupe sportif | Disponible |
 | | | Dicter ses coordonnées pour recevoir une attestation | Disponible |
 | 3. Les nationalités | Accorder être et la nationalité | Corriger les nationalités sur les portraits de la classe | Disponible |
-| | | Présenter son pays et ses langues au café des langues | À concevoir |
+| | | Présenter son pays et ses langues au café des langues | Disponible |
 | | | Former des binômes qui parlent une langue commune | À concevoir |
 | | | Trouver un interprète pour un visiteur | À concevoir |
 | | | Créer une carte des pays représentés dans le groupe | À concevoir |

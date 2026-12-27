@@ -1,8 +1,8 @@
 import type { Twist } from './imprevus'
 import { titles } from './catalogue'
-import { activities, scenarios, sheetCounts, type Situation } from './parcours'
+import { activities, scenarios, sheetCounts, type Situation, type Accompagnement } from './parcours'
 
-export function CoursePlan({id,index,variant}:{id:Situation,index:number,variant?:Twist}) {
+export function CoursePlan({id,index,variant,support}:{id:Situation,index:number,variant?:Twist,support?:Accompagnement}) {
   const {sessions,listening,criteria,follow,theme,level='A1'}=scenarios[id]
   const session=sessions[index]
   return <article className="fle-activity fle-dossier fide fide-plan" lang="fr">
@@ -22,14 +22,16 @@ export function CoursePlan({id,index,variant}:{id:Situation,index:number,variant
           <td>{unexpected && variant ? <>Donner à C le volet « {variant.label} » pour {variant.twistFor}. Observer la réaction.</> : teacher}</td>
           <td>{unexpected && variant ? 'Réagir, vérifier la solution et changer de rôle.' : students}</td>
           <td>{group}</td></tr>)}</tbody></table>
-      <section><h3>Différenciation</h3>
+      <section><h3>Différenciation{support==='guided' ? ' · Guidé' : support==='independent' ? ' · Autonome' : ''}</h3>
         <p><b>Avec aide</b> · {session.support}</p>
         <p><b>Pour aller plus loin</b> · {session.challenge}</p>
       </section>
       <section><h3>Critère de réussite et retour en groupe</h3><p>{session.check}</p></section>
     </> : <>
       <section><h3>Support d’écoute · feuille {activities[id].indexOf('listening')+1}</h3>
-        <p>Lire le dialogue sans annoncer les noms ni les indications entre crochets. Laisser comparer les réponses, puis relire avec des pauses.</p>
+        <p>Lire sans annoncer les noms ni les indications entre crochets. {support==='guided'
+          ? 'Relire avec des pauses. Accepter le pointage et les réponses orales. Répéter les mots utiles de la feuille 2.'
+          : support==='independent' ? 'Relire puis faire résumer la demande, sans phrase modèle.' : 'Laisser comparer les réponses, puis relire avec des pauses.'}</p>
       </section>
       <p className="fd-note">{listening.script}</p>
       <p><b>Exercice 6</b> · Dicter séparément, hors dialogue, puis faire répéter.<br/>

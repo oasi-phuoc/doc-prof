@@ -7,7 +7,7 @@
 | Situation | Information manquante | Résultat vérifiable | État |
 |---|---|---|---|
 | Corriger les nationalités sur les portraits de la classe | Marc ignore la nationalité de Sofia et ses deux langues. | Sofia relit et autorise la version corrigée. | Disponible · 4b128166c |
-| Présenter son pays et ses langues au café des langues | La personne qui accueille ignore ce que le participant souhaite partager. | Une carte de présentation que le partenaire peut redire. | À concevoir |
+| Présenter son pays et ses langues au café des langues | La personne qui accueille ignore ce que le participant souhaite partager. | Une carte de présentation que le partenaire peut redire. | [Disponible](../../src/fle/fide/nationalites/cafe.ts) |
 | Former des binômes qui parlent une langue commune | Chaque partenaire ne connaît que sa liste de langues. | Deux binômes confirmés, une langue choisie pour chacun. | À concevoir |
 | Trouver un interprète pour un visiteur | L’accueil connaît les disponibilités. La personne en visite connaît son besoin. | Un rendez-vous d’interprétariat confirmé. | À concevoir |
 | Créer une carte des pays représentés dans le groupe | Chaque personne décide des informations à afficher. | Une carte collective anonyme validée par le groupe. | À concevoir |
@@ -37,16 +37,16 @@ L’enseignant sélectionne **FLE A1 → Faire connaissance → Les nationalité
 
 **Points d’entrée** · Le contenu, les deux séances et le script se trouvent dans [portraits.ts](../../src/fle/fide/nationalites/portraits.ts). L’ordre des feuilles et les références du guide sont calculés dans [workshop.ts](../../src/fle/fide/workshop.ts). Déclarer les parcours dans [parcours.ts](../../src/fle/fide/parcours.ts) et [catalogue.ts](../../src/fle/fide/catalogue.ts). Ajouter les variantes dans [imprevus.ts](../../src/fle/fide/imprevus.ts) et leur intitulé initial dans [variants.ts](../../src/fle/fide/variants.ts). Retirer uniquement la tâche publiée des propositions. Vérifier la ligne correspondante dans le catalogue.
 
-## Préparation des quatre missions suivantes
+## Conception des quatre autres missions
 
-Les propositions ci-dessous guident la rédaction. Elles ne figurent pas encore dans le générateur.
+Les lignes marquées « Disponible » dans le tableau indiquent les missions déjà accessibles dans le générateur. Les autres restent à concevoir.
 
 ### Café des langues
 
 - **But et rôles** · A joue Leïla, qui souhaite se présenter sans photo. B accueille les participants et prépare la carte. C compare ce que Leïla a dit avec ce que B annonce.
 - **F3 à F7** · Lire l’invitation, écouter l’accueil, distinguer « Je suis marocaine » et « Je parle arabe et français », remplir une carte, présenter sa partenaire avec son accord.
 - **Imprévus** · Une seule ligne pour les langues, prénom mal entendu, refus de la photo. **Transfert** · Se présenter à un atelier de quartier.
-- **Images à produire séparément** · Leïla arrive au café, parle à la personne de l’accueil, choisit les données sur sa carte, puis se présente au groupe. Trois portraits de rôle cohérents. Un atelier de quartier pour le transfert.
+- **Images individuelles** · Leïla arrive au café, parle à la personne de l’accueil, choisit les données sur sa carte, puis se présente au groupe. Trois portraits de rôle cohérents. Un atelier de quartier pour le transfert.
 
 ### Binômes de conversation
 

@@ -189,6 +189,8 @@ for (const type of fleTypes) {
     for (const [twistIndex,event] of twistsFor(id).entries()) {
       const copy=JSON.parse(JSON.stringify(saved))
       copy[0].fleDossier.fideTwist=twistIndex
+      const support=['standard','guided','independent'][twistIndex]
+      copy[0].fleDossier.fideSupport=support
       const revision = { worksheets:buildWorksheets(copy,71), pairs:null, withCorrections:true, seed:71, imageSources:{}, fontScale:1,
         chromeProps:{ institutional:DEFAULT_INSTITUTIONAL, evalMode:false, documentTotalPoints:0, pointsPerQuestion:1 } }
       const print=renderToStaticMarkup(createElement(WorksheetPrintDocument,{revision,exporting:true}))
@@ -198,6 +200,18 @@ for (const type of fleTypes) {
       assert.ok(parts[8].includes(expected) && parts[8].includes('Imprévu à donner à '+event.twistFor),id)
       assert.ok(!parts[8].includes(answer) && parts[18].includes(answer),id)
       assert.ok(!print.includes('Exemple · Exemple · '),id)
+      const wordBank=scenarios[id].words[3][0]+'　·　'+scenarios[id].words[2][0]
+      assert.equal(parts[1].includes(renderToStaticMarkup(wordBank)),support!=='independent',id)
+      assert.equal(parts[7].includes('Pour commencer</b>'),support==='guided',id)
+      assert.equal(parts[8].includes('Jouez de mémoire'),support==='independent',id)
+      assert.ok(parts[9].includes('Jouez sans modèle.'),id)
+      for (const goal of scenarios[id].goals) {
+        for (const page of [1,9]) assert.ok(parts[page].includes(renderToStaticMarkup(goal)),id)
+      }
+      if (support!=='standard') {
+        const label=support==='guided'?'Guidé':'Autonome'
+        assert.ok(parts[20].includes('Différenciation · '+label),id)
+      }
       if (twistIndex) {
         assert.ok(!parts[8].includes(renderToStaticMarkup(scenarios[id].twist)),id)
         assert.ok(parts.slice(20).join('').includes(renderToStaticMarkup(event.label)),id)

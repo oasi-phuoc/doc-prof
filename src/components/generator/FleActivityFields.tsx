@@ -103,6 +103,13 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
     <SelectBox label="Type d’exercice" value={item.id} onChange={id=>change(types.find(o=>o.id === id))}>
       {types.map(o=><option key={o.id} value={o.id}>{o.label}</option>)}
     </SelectBox>
+    {settings?.fide &&
+      <SelectBox label="Accompagnement" value={settings.fideSupport ?? 'standard'}
+        onChange={value=>configure({...settings,fideSupport:value==='guided' || value==='independent' ? value : 'standard'})}>
+        <option value="guided">Guidé</option>
+        <option value="standard">Standard</option>
+        <option value="independent">Autonome</option>
+      </SelectBox>}
     {settings?.fide && twists.length>1 &&
       <SelectBox label="Imprévu du deuxième tour" value={String(settings.fideTwist ?? 0)}
         onChange={value=>configure({...settings,fideTwist:value==='draw' ? randomSeed()%twists.length : Number(value)})}>

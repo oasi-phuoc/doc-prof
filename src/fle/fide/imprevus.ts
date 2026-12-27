@@ -140,6 +140,18 @@ export const alternatives:Partial<Record<Parcours,[Twist,Twist]>> = {
       outcome:'Je parle les mêmes langues que Nino. Mais je suis italienne. C’est cette fiche. Tu peux vérifier mon prénom ?',
     },
   ],
+  cafe:[
+    {
+      label:'Prénom mal entendu', twistFor:'B',
+      twist:'Vous avez compris « Lina ». Relisez le prénom à voix haute. Demandez à la personne de l’épeler avant de la présenter.',
+      outcome:'Mon prénom, c’est Leïla. L, E, I avec deux points, L, A. Vous pouvez relire ?',
+    },
+    {
+      label:'Photo proposée au groupe', twistFor:'B',
+      twist:'Vous proposez une photo de groupe. Une personne refuse. Demandez-lui comment elle souhaite participer à la rencontre.',
+      outcome:'Non merci pour la photo. Je peux me présenter au groupe et rester pour discuter ?',
+    },
+  ],
   retour:[
     {
       label:'Deux tickets', twistFor:'A',

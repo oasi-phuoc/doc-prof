@@ -31,6 +31,7 @@ export type Part = keyof typeof parts
 export type Options = {
   fide?: import('../fide/catalogue').Parcours
   fideTwist?:number
+  fideSupport?:import('../fide/parcours').Accompagnement
   grammarRevision?: 1
   practiceQuantity?: number
   grammarOffset?: number
