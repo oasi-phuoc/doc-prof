@@ -30,6 +30,7 @@ export const parts = {
 export type Part = keyof typeof parts
 export type Options = {
   fide?: import('../fide/catalogue').Parcours
+  fideTwist?:number
   grammarRevision?: 1
   practiceQuantity?: number
   grammarOffset?: number

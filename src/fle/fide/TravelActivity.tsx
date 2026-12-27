@@ -17,13 +17,13 @@ export function TravelActivity({activity,correction}:{
       <small>Annonces fictives. Les tarifs et conditions peuvent varier.</small>
       <Prompts rows={transport.reading} correction={correction}/>
       <Task n={5} title="À deux, comparez les sources.">
-        <p>Quelle information utile pour Sami figure dans l’annonce mais manque dans l’appel de la feuille 3 ?</p>
-        <Lines answer={correction && 'L’opticienne ne dit pas de prendre ses lunettes.'}/>
+        <p>Relisez vos réponses de la feuille 3. Quel objet est indiqué dans l’annonce, mais pas dans l’appel ?</p>
+        <Lines answer={correction && 'Les lunettes. L’annonce précise de les prendre.'}/>
       </Task>
     </>
     case 'appointment': return <>
       <Task n={1} title="Notion de grammaire · Chez ou au ?">
-        <p className="fd-note">Je vais <b>chez</b> l’opticien. Je vais <b>au</b> magasin.<br/>« Chez » introduit ici une personne. « Au » remplace « à le » devant un lieu masculin.</p>
+        <p className="fd-note">Je vais <b>chez</b> l’opticien. Je vais <b>au</b> magasin.<br/>Ici, « chez » va avec une personne. « Au » remplace « à le ».</p>
         <p>Réécrivez avec « chez » ou « au ».</p>
         <Prompts letters rows={[
           ['Je vais … cabinet.','Je vais au cabinet.'],
@@ -31,16 +31,16 @@ export function TravelActivity({activity,correction}:{
           ['Sami va … l’opticienne.','Sami va chez l’opticienne.'],
         ]} correction={correction}/>
       </Task>
-      <Task n={2} title="Quand Sami est-il libre ?">
+      <Task n={2} title="Quel horaire convient pour le test ?">
         <p>Comparez son agenda aux horaires de la feuille 4.</p>
         <div className="fd-note">Mardi · Cours toute la journée<br/>Jeudi · Stage de 8 h à 16 h, à côté du magasin<br/>Vendredi · Journée libre</div>
-        <p>Entourez une proposition et expliquez pourquoi.</p>
+        <p>Entourez le seul horaire possible. Expliquez votre choix.</p>
         <p>Mardi à 9 h　 /　 {correction?<u className="fd-key">Jeudi à 16 h 30</u>:'Jeudi à 16 h 30'}　 /　 Vendredi à 10 h</p>
-        <Lines count={2} answer={correction && 'Jeudi, le stage est fini et le magasin propose le test.'}/>
+        <Lines count={2} answer={correction && 'Exemple · Jeudi à 16 h 30, le stage est fini. Le magasin propose le test.'}/>
       </Task>
       <Task n={3} title="Refusez et proposez un autre moment.">
         <p>« Mardi à neuf heures, ça vous va ? » Répondez sans lire le dialogue.</p>
-        <Lines count={2} answer={correction && 'Mardi, je suis en cours. Vous avez une place jeudi après 16 h ?'}/>
+        <Lines count={2} answer={correction && 'Exemple · Mardi, je suis en cours. Vous avez une place jeudi après 16 h ?'}/>
       </Task>
     </>
     case 'agenda': return <>
@@ -59,7 +59,7 @@ export function TravelActivity({activity,correction}:{
       </Task>
       <Task n={3} title="Confirmez par écrit.">
         <p>Écrivez un court message à l’opticienne. Confirmez le jour et l’heure. Posez une question sur ce qu’il faut apporter.</p>
-        <Lines count={4} answer={correction && 'Bonjour, je confirme le rendez-vous de jeudi à 16 h 30. Dois-je aussi prendre mes lunettes ? Merci, Sami.'}/>
+        <Lines count={4} answer={correction && 'Exemple · Bonjour, je confirme le rendez-vous de jeudi à 16 h 30. Je dois aussi prendre mes lunettes ? Merci, Sami.'}/>
       </Task>
       <Task n={4} title="À deux">
         <p>Lisez la note de votre partenaire. Pouvez-vous dire où aller, à quelle heure et quoi prendre ?</p>
@@ -68,7 +68,7 @@ export function TravelActivity({activity,correction}:{
     case 'directions': return <>
       <p className="fd-note">En classe, nous jouons une visite chez l’opticien. Nous travaillons le français. Ce jeu ne mesure pas la vue.</p>
       <Task n={1} title="Notion de grammaire · Donner une consigne">
-        <p>« Vous regardez à droite » devient « Regardez à droite ! » À l’impératif, on enlève « vous ». Transformez les phrases.</p>
+        <p>« Vous regardez à droite » devient « Regardez à droite ! » Dans ces phrases, enlevez « vous ». Donnez les consignes.</p>
         <Prompts letters rows={[
           ['Vous cachez un œil.','Cachez un œil.'],
           ['Vous montrez le triangle.','Montrez le triangle.'],
@@ -88,7 +88,7 @@ export function TravelActivity({activity,correction}:{
       <Task n={3} title="À deux, donnez deux consignes à la suite.">
         <p>Utilisez « à gauche », « au milieu » ou « à droite ». Votre partenaire montre les formes, puis donne les consignes à son tour.</p>
         <p>Si besoin, dites « Je vois flou » ou « Pouvez-vous répéter ? ».</p>
-        <Lines count={2} answer={correction && 'Regardez la deuxième ligne. Montrez la forme à gauche.'}/>
+        <Lines count={2} answer={correction && 'Exemple · Regardez la deuxième ligne. Montrez la forme à gauche.'}/>
       </Task>
     </>
   }

@@ -12,6 +12,7 @@ export const titles = {
   homonymes: 'Retrouver son badge parmi des homonymes',
   agesport: 'Vérifier son âge pour rejoindre un groupe sportif',
   attestation: 'Dicter ses coordonnées pour recevoir une attestation',
+  portraits: 'Corriger les nationalités sur les portraits de la classe',
   retour: 'Rapporter un article défectueux au magasin',
   vue: 'Passer le test de vue pour le permis de conduire',
 }
@@ -20,13 +21,13 @@ export type Parcours = keyof typeof titles
 export const ready: Partial<Record<string,Parcours[]>> = {
   salutations:['ecole','visiteur','nouvelles','fermeture','amis'],
   identite:['cartecours','retrait','homonymes','agesport','attestation'],
+  nationalites:['portraits'],
   'a1-l10':['retour'], tenue:['retour'], voiture:['vue'],
   savA2:['retour'], autoA2:['vue'],
 }
 
 // Projet initial de chaque sous-thème. Les projets ne créent aucune page vide.
 const projects: Record<string,string> = {
-  nationalites:'Présenter son pays et ses langues au café des langues',
   metiers:'Demander à découvrir un métier pendant une journée',
   'a1-l02':'Présenter sa famille à un nouveau voisin',
   etatCivil:'Remplir une fiche de renseignements à la commune',

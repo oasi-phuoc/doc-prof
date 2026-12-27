@@ -5,16 +5,22 @@ type Four<T> = [T,T,T,T]
 export type Workshop = Omit<Scenario,'words'|'theme'|'sessions'|'transfer'|'reading'|'listening'> & {
   lexicon:Four<[word:string,path:string,clue:string]>
   readFirst?:boolean
+  dialogueFirst?:boolean
   listen:{
     scene:1|2|3|4, script:string, questions:[Pair,Pair,Pair,Pair,Pair],
     sounds:[Pair,Pair,Pair]
   }
   document:{title:string, table?:{head:string[], rows:string[][]}, text:string, questions:Four<Pair>, decision:Pair}
   language:{title:string, rule:string, practice:Four<Pair>, change:Pair, speak:Pair, tip:string}
-  writing:{draft:Pair, fields:Questions, task:Pair}
+  writing:{
+    draft:Pair, fields:Questions, task:Pair,
+    instruction?:string, title?:string, taskTitle?:string, review?:string,
+  }
   dialogue:{lines:Four<string>, order:Four<number>, speakers:Pair, change:Pair}
   reuse:[alt:string,task:string,model:string]
-  guide:{
+  // Deux séances générées, ou un plan personnalisé de deux à quatre séances.
+  guide:[Session,Session] | [Session,Session,Session] | [Session,Session,Session,Session] | {
+    material?:string
     first:string, second:string, spot:string, hear:string, read:string, teach:string, check:string,
     props:string, support:string, game:string, challenge:string, result:string
   }
@@ -22,25 +28,31 @@ export type Workshop = Omit<Scenario,'words'|'theme'|'sessions'|'transfer'|'read
 
 export function workshopActivities(w:Workshop):Activity[] {
   const input:Activity[] = w.readFirst ? ['read','listening'] : ['listening','read']
-  return ['story','words',...input,'language','writing','dialogue','rehearsal','roles','review']
+  const output:Activity[] = w.dialogueFirst ? ['dialogue','writing'] : ['writing','dialogue']
+  return ['story','words',...input,'language',...output,'rehearsal','roles','review']
 }
 
 function course(w:Workshop):Session[] {
   const g=w.guide
-  const reading:Session['steps'][number]=[15,'Lire',g.read,'Souligner les indices, puis justifier la décision à deux.','Duos · lecture · F'+(w.readFirst?3:4)]
+  if (Array.isArray(g)) return g
+  const activities=workshopActivities(w)
+  const page=(name:Activity)=>'F'+(activities.indexOf(name)+1)
+  const reading:Session['steps'][number]=[15,'Lire',g.read,'Souligner les indices, puis justifier la décision à deux.','Duos · lecture · '+page('read')]
   const listening:Session['steps']=[
-    [15,'Écouter',g.hear,'Identifier la demande. À la seconde écoute, noter les détails et comparer.','Seul puis duos · F'+(w.readFirst?4:3)],
-    [10,'Distinguer','Dicter les trois éléments du guide en laissant une pause.','Entourer les mots entendus. Vérifier un doute à voix haute.','Duos · écoute · F'+(w.readFirst?4:3)],
+    [15,'Écouter',g.hear,'Identifier la demande. À la seconde écoute, noter les détails et comparer.','Seul puis duos · '+page('listening')],
+    [10,'Distinguer','Dicter les trois éléments du guide en laissant une pause.','Entourer les mots entendus. Vérifier un doute à voix haute.','Duos · écoute · '+page('listening')],
   ]
+  const writing:Session['steps'][number]=[15,'Écrire','Faire relire le document avant de corriger le brouillon.','Rectifier les erreurs, compléter les champs puis écrire le texte.','Seul puis duos · '+page('writing')]
+  const dialogue:Session['steps'][number]=[10,'Enchaîner','Faire relier les questions aux réponses.','Ordonner les répliques et jouer une variante.','Duos · lecture · '+page('dialogue')]
   return [
     {
       title:'Comprendre la demande',goal:g.first,
-      material:'Feuilles 1 à 5, dialogue du guide et crayons. Utiliser uniquement des identités fictives.',
+      material:g.material ?? 'Feuilles 1 à 5, dialogue du guide et crayons. Utiliser uniquement des personnages fictifs.',
       steps:[
         [10,'Observer',g.spot,'Montrer un détail et mimer le geste du personnage.','Groupe · oral · F1'],
         [10,'Raconter','Accepter plusieurs hypothèses. Demander un indice pour la fin.','Ordonner les images et raconter à tour de rôle.','Trios · oral · F1'],
         [10,'Choisir','Écrire au tableau les demandes du groupe.','Choisir un objectif et le dire à un partenaire.','Duos · oral · F2'],
-        [10,'Nommer','Faire décrire un objet sans le nommer.','Associer les mots aux images puis vérifier avec les indices.','Duos · écrit · F2'],
+        [10,'Nommer','Faire deviner un mot à partir de son image.','Associer les mots aux images puis vérifier avec les indices.','Duos · écrit · F2'],
         ...(w.readFirst ? [reading,...listening] : [...listening,reading]),
         [10,'Reformuler',g.teach,'Compléter les phrases et poser une question sans lire.','Duos · F5'],
       ],
@@ -53,11 +65,10 @@ function course(w:Workshop):Session[] {
       material:'Feuilles 1 à 10 et cartes à découper. '+g.props,
       steps:[
         [10,'Rappeler','Montrer la deuxième image et cacher les autres.','Rejouer la rencontre et rappeler le problème.','Duos · oral · F1'],
-        [15,'Écrire','Faire relire le document avant de corriger le brouillon.','Rectifier les erreurs, compléter les champs puis écrire le message.','Seul puis duos · F6'],
-        [10,'Enchaîner','Faire relier les questions aux réponses.','Ordonner les répliques et jouer une variante.','Duos · lecture · F7'],
+        ...(w.dialogueFirst ? [dialogue,writing] : [writing,dialogue]),
         [10,'Vérifier','Lire la phrase erronée. Attendre une correction précise.','Préparer quatre phrases. Corriger le détail puis cacher la feuille.','Duos · écrit et oral · F8'],
         [15,'Jouer','Donner une seule carte à chacun. Confier l’imprévu à C.','Jouer la scène. C note une réussite sans interrompre.','Trios · oral · F9'],
-        [10,'Réagir',g.game,'Rejouer avec l’imprévu. Tourner les rôles pour que chacun joue A.','Trios · oral · F9'],
+        [10,'Réagir',g.game,'Rejouer avec l’imprévu. Tourner les rôles pour que chacun joue A.','Trios · oral · F9',true],
         [10,'Transférer','Retirer les cartes. Montrer la nouvelle scène.','Jouer sans modèle et noter sa propre réponse.','Duos · oral · F10'],
         [10,'Évaluer','Reprendre les objectifs. Demander un exemple de progrès.','Comparer les bilans et choisir une phrase à réutiliser.','Seul · F2 et 10'],
       ],
@@ -71,7 +82,7 @@ export function workshopScenario(id:string,theme:string,w:Workshop):Scenario {
   const {lexicon,listen,document,reuse,...scenario}=w
   const [alt,task,model]=reuse
   return {
-    ...scenario,theme, sessions:course(w), reading:document.questions,
+    ...scenario,theme,level:w.level ?? 'A1', sessions:course(w), reading:document.questions,
     words:lexicon.map(([word,path,clue])=>[word,'/lib/images/'+path+'.webp',clue]),
     listening:{
       scene:listen.scene,script:listen.script,questions:listen.questions,expressions:true,

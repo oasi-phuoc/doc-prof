@@ -1,11 +1,12 @@
+import type { Twist } from './imprevus'
 import { titles } from './catalogue'
 import { activities, scenarios, sheetCounts, type Situation } from './parcours'
 
-export function CoursePlan({id,index}:{id:Situation,index:number}) {
-  const {sessions,listening,criteria,follow,theme}=scenarios[id]
+export function CoursePlan({id,index,variant}:{id:Situation,index:number,variant?:Twist}) {
+  const {sessions,listening,criteria,follow,theme,level='A1'}=scenarios[id]
   const session=sessions[index]
   return <article className="fle-activity fle-dossier fide fide-plan" lang="fr">
-    <header><b>Plan de cours · A1 · {theme} · Démarche inspirée de fide</b>
+    <header><b>Plan de cours · {level} · {theme} · Démarche inspirée de fide</b>
       <span>{index+1} / {sheetCounts(id).guides}</span></header>
     <h2>{titles[id]}</h2>
     {session ? <>
@@ -16,9 +17,11 @@ export function CoursePlan({id,index}:{id:Situation,index:number}) {
       <p><b>Matériel</b> · {session.material}</p>
       <table className="fide-steps"><thead><tr>
         <th>Étape</th><th>Enseignant</th><th>Élèves</th><th>Organisation</th>
-      </tr></thead><tbody>{session.steps.map(([minutes,name,teacher,students,group])=>
+      </tr></thead><tbody>{session.steps.map(([minutes,name,teacher,students,group,unexpected])=>
         <tr key={name}><th scope="row">{name}<br/>{minutes} min</th>
-          <td>{teacher}</td><td>{students}</td><td>{group}</td></tr>)}</tbody></table>
+          <td>{unexpected && variant ? <>Donner à C le volet « {variant.label} » pour {variant.twistFor}. Observer la réaction.</> : teacher}</td>
+          <td>{unexpected && variant ? 'Réagir, vérifier la solution et changer de rôle.' : students}</td>
+          <td>{group}</td></tr>)}</tbody></table>
       <section><h3>Différenciation</h3>
         <p><b>Avec aide</b> · {session.support}</p>
         <p><b>Pour aller plus loin</b> · {session.challenge}</p>

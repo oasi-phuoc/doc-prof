@@ -1,11 +1,10 @@
 import { Lines, Prompts, Task } from './Exercises'
 import type { Workshop } from './workshop'
 
-type Props = { lesson:Workshop, activity:'read'|'language'|'writing'|'dialogue', correction:boolean }
+type Props = { lesson:Workshop, readPage:number, activity:'read'|'language'|'writing'|'dialogue', correction:boolean }
 
-export function WorkshopActivity({lesson,activity,correction}:Props) {
+export function WorkshopActivity({lesson,readPage,activity,correction}:Props) {
   const {document,language,writing,dialogue}=lesson
-  const readPage=lesson.readFirst ? 3 : 4
   switch (activity) {
     case 'read': return <>
       <p>Lisez le document. Soulignez les informations qui vous aident à répondre.</p>
@@ -38,27 +37,27 @@ export function WorkshopActivity({lesson,activity,correction}:Props) {
       </Task>
       <Task n={3} title="À deux, posez les questions.">
         <p>{language.speak[0]}</p>
-        <Lines count={3} answer={correction && language.speak[1]}/>
+        <Lines count={3} answer={correction && 'Exemple · '+language.speak[1]}/>
       </Task>
       <p><b>À retenir.</b> {language.tip}</p>
     </>
     case 'writing': return <>
       <Task n={1} title="Je vérifie un brouillon">
-        <p>Comparez le brouillon au document de la feuille {readPage}. Corrigez deux erreurs.</p>
+        <p>Comparez le brouillon au document de la feuille {readPage}. {writing.instruction ?? 'Corrigez deux erreurs.'}</p>
         <p className="fd-note">{writing.draft[0]}</p>
         <Lines count={2} answer={correction && writing.draft[1]}/>
       </Task>
-      <Task n={2} title="Je complète la fiche">
+      <Task n={2} title={writing.title ?? 'Je complète la fiche'}>
         <p>Utilisez les informations du personnage.</p>
         <div className="fide-fields">{writing.fields.map(([label,value])=>
           <div key={label}><b>{label}</b><Lines answer={correction && value}/></div>)}</div>
       </Task>
-      <Task n={3} title="J’écris un message">
+      <Task n={3} title={writing.taskTitle ?? 'J’écris un message'}>
         <p>{writing.task[0]}</p>
         <Lines count={4} answer={correction && 'Exemple · '+writing.task[1]}/>
       </Task>
       <Task n={4} title="Relisez à deux.">
-        <p>Échangez vos messages. Vérifiez les noms et les nombres, puis dites ce que vous avez compris.</p>
+        <p>{writing.review ?? 'Échangez vos messages. Vérifiez les noms et les nombres, puis dites ce que vous avez compris.'}</p>
       </Task>
     </>
     case 'dialogue': return <>

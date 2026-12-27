@@ -3,6 +3,7 @@ import { QuestionPicker } from '@/fle/comprehension/QuestionList'
 import { dossierPool } from '@/fle/comprehension/dossier'
 import { bankPool } from '@/fle/comprehension/resources'
 import { picked } from '@/fle/comprehension/questions'
+import { twistsFor } from '@/fle/fide/variants'
 import { ScenarioFields } from '@/fle/scenarios/ScenarioFields'
 import { firstInUnit, fleMenu, type FleOption } from '@/fle/activity-menu'
 import { selectFleOption } from './fle-selection'
@@ -33,6 +34,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   const { unit, current:item, items:all, types, groups, sections, units } = menu
   const { linked:selectedActivity, supplement:source, category, section } = item
   const settings = block.fleDossier ?? item.options
+  const twists = settings?.fide ? twistsFor(settings.fide) : []
   const sheet = activity.kind === 'page' || activity.kind === 'drill' ? activity.sheet : undefined
   function change(target?:FleOption, sameUnit = true) {
     if (!target || (sameUnit && target.id === item.id) || !canReplaceActivitySupport(block)) return
@@ -101,6 +103,12 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
     <SelectBox label="Type d’exercice" value={item.id} onChange={id=>change(types.find(o=>o.id === id))}>
       {types.map(o=><option key={o.id} value={o.id}>{o.label}</option>)}
     </SelectBox>
+    {settings?.fide && twists.length>1 &&
+      <SelectBox label="Imprévu du deuxième tour" value={String(settings.fideTwist ?? 0)}
+        onChange={value=>configure({...settings,fideTwist:value==='draw' ? randomSeed()%twists.length : Number(value)})}>
+        {twists.map(({label},i)=><option key={i} value={i}>{label}</option>)}
+        <option value="draw">Tirer au sort</option>
+      </SelectBox>}
     {settings && (settings.part==='PO' || settings.scenario!=null && ['CE','PE'].includes(settings.part)) &&
       <ScenarioFields unit={unit || activity.topic} options={settings} level={lesson === 'B1' ? 'B1' : lesson.level} update={configure}/>}
     {settings && !settings.fide && lesson !== 'B1' && <Reglages key={unit+item.id} lesson={lesson} unit={unit} options={settings} peer={items[0]?.flePage?.dossier?.options.training?.peer} update={configure}/>}

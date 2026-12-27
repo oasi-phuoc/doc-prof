@@ -15,6 +15,7 @@
   min-height:var(--fle-writing-space);
   border-bottom:.25mm solid var(--fle-ink);
 }
+.fle-activity.fle-dossier.fide[data-fide="story"] { gap:3mm; }
 .fide .fide-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3mm 5mm; }
 .fide .fide-grid img { width:100%; height:46mm; object-fit:contain; }
 .fide .fide-grid figcaption { font-size:11pt; }
@@ -24,9 +25,12 @@
 .fide .fide-objects figcaption { font-size:11pt; width:100%; }
 .fide .fide-word-line { display:inline-block; width:76%; border-bottom:.25mm solid var(--fle-ink); }
 .fide .fide-match { display:grid; grid-template-columns:10mm 1fr; margin-top:1mm; }
-.fide .fide-cut { display:grid; gap:4mm; }
-.fide .fide-cut section { padding:0 0 4mm 3mm; border-bottom:.3mm dashed #43526b; }
-.fide .fide-role { display:grid; grid-template-columns:34mm 1fr; align-items:center; gap:5mm; min-height:44mm; }
+/* Un volet à détacher après les trois cartes. */
+.fle-activity.fle-dossier.fide[data-fide="roles"] { gap:3mm; }
+.fide .fide-cut { display:grid; gap:3mm; }
+.fide .fide-cut section { padding:0 0 3mm 3mm; border-bottom:.3mm dashed #43526b; }
+.fide .fide-role { display:grid; grid-template-columns:34mm 1fr; align-items:center; gap:5mm; min-height:39mm; }
+.fide .fide-observe { font-size:11pt; margin-block:1mm; }
 .fide .fide-portraits { display:grid; gap:1mm; }
 .fide .fide-portraits img { height:32mm; }
 .fide .fide-portraits img:not(:only-child) { height:23mm; }
@@ -45,7 +49,7 @@
 .fide .fide-shapes span:nth-child(4n+1) { font-size:12pt; font-weight:700; }
 .fide table :is(td,th) { padding:2mm; }
 .fide table thead { background:#eaf3f9; color:#215783; }
-.fle-activity.fle-dossier.fide-plan { font-size:11.5pt; line-height:1.33; gap:4.5mm; }
+.fle-activity.fle-dossier.fide-plan { font-size:11.5pt; line-height:1.33; gap:3.5mm; }
 .fide-plan table { font-size:11pt; }
 .fide-plan table :is(td,th) { padding:2.5mm 2mm; }
 .fide-plan table.fide-steps { table-layout:fixed; font-size:10.5pt; }

@@ -4,7 +4,7 @@
 
 Chaque mise en situation réunit dix feuilles élève dans un seul onglet. La feuille 9 propose trois cartes illustrées à découper et un imprévu séparé. La feuille 10 présente une nouvelle scène pour réutiliser les acquis.
 
-Le corrigé comprend aussi le plan de cours, avec une page par séance de 90 minutes et une dernière page pour le dialogue et l’observation. Les parcours des salutations, de l’identité et du test de vue ont deux séances. Le retour en magasin en a quatre. Les deux [modèles Achats et Transport](trame-achats-transport.md) sont conçus pour le niveau A1 et peuvent être repris en A2.
+Le corrigé comprend aussi le plan de cours, avec une page par séance de 90 minutes et une dernière page pour le dialogue et l’observation. Les parcours des salutations, de l’identité, des nationalités et du test de vue ont deux séances. Le retour en magasin en a quatre. Les deux [modèles Achats et Transport](trame-achats-transport.md) sont conçus pour le niveau A1 et peuvent être repris en A2.
 
 Le fil rouge part de quatre illustrations à remettre en ordre. Les élèves choisissent un objectif, cherchent les informations utiles à l’oral et à l’écrit, préparent leurs mots, jouent la scène avec un imprévu et transfèrent leurs acquis à une nouvelle situation. Le bilan reprend les objectifs choisis.
 
@@ -20,6 +20,21 @@ Choisir une tâche et répartir les rôles. Chaque partenaire dispose d’une in
 
 **Exemple A1 · Les salutations.** À l’école, un élève accueille un visiteur puis retrouve une amie. Il choisit « Bonjour, vous cherchez le secrétariat ? » puis « Salut, tu viens ? ». Le visiteur sait où aller et l’amie répond à l’invitation.
 
+## Imprévu du deuxième tour
+
+Dans les paramètres de l’activité, choisissez l’un des trois imprévus ou « Tirer au sort ». Le tirage se fait une fois. La fiche mémorise la variante choisie. Les anciennes fiches gardent leur imprévu d’origine. Une seule consigne est imprimée sur le volet de la feuille 9. C la remet à la personne indiquée. La proposition de réponse figure dans le corrigé et le déroulement de la séance suit le même choix.
+
+## Suivi de la refonte
+
+Treize parcours distincts sont prêts à utiliser. Certains se retrouvent dans plusieurs sous-thèmes. Le catalogue compte donc 16 entrées disponibles. Les quatre autres projets des Nationalités restent à concevoir.
+
+- **Salutations** — Cinq missions. Vérifier le choix entre « tu » et « vous », la personne à qui l’on parle et la suite donnée à l’échange.
+- **Identité** — Cinq missions. Le partenaire vérifie une donnée utile, par exemple le numéro de badge en cas d’homonymie. Les coordonnées utilisées sont fictives.
+- **Nationalités** — Une mission. Sofia fait rectifier son portrait et autorise sa diffusion. Marc doit distinguer nationalité et langues parlées. Trois imprévus permettent de travailler une langue oubliée, le retrait du prénom ou deux fiches mélangées. Le dernier défi porte sur une inscription dans un club de sport. Le dialogue se lit à deux voix avec le guide. L’enregistrement reste à intégrer.
+- **Achats et Transport** — Un parcours chacun. Distinguer le prix payé du prix affiché. Faire préciser un rendez-vous et séparer la dictée de l’heure confirmée.
+
+Pour la suite, conserver les identifiants et les situations distinctes. Tester en classe l’autonomie du groupe et noter les aides réellement utiles. Le choix du support sonore et la sélection des feuilles restent à développer.
+
 ## Parcours disponibles
 
 - **Les salutations** — Saluer son professeur puis retrouver un ami devant l’école (2 × 90 min)
@@ -32,6 +47,7 @@ Choisir une tâche et répartir les rôles. Chaque partenaire dispose d’une in
 - **L’identité** — Retrouver son badge parmi des homonymes (2 × 90 min)
 - **L’identité** — Vérifier son âge pour rejoindre un groupe sportif (2 × 90 min)
 - **L’identité** — Dicter ses coordonnées pour recevoir une attestation (2 × 90 min)
+- **Les nationalités** — Corriger les nationalités sur les portraits de la classe (2 × 90 min)
 - **Achats** — Rapporter un article défectueux au magasin (4 × 90 min)
 - **Transport** — Passer le test de vue pour le permis de conduire (2 × 90 min)
 
@@ -49,9 +65,9 @@ Choisir une tâche et répartir les rôles. Chaque partenaire dispose d’une in
 | | | Retrouver son badge parmi des homonymes | Disponible |
 | | | Vérifier son âge pour rejoindre un groupe sportif | Disponible |
 | | | Dicter ses coordonnées pour recevoir une attestation | Disponible |
-| 3. Les nationalités | Accorder être et la nationalité | Présenter son pays et ses langues au café des langues | À concevoir |
+| 3. Les nationalités | Accorder être et la nationalité | Corriger les nationalités sur les portraits de la classe | Disponible |
+| | | Présenter son pays et ses langues au café des langues | À concevoir |
 | | | Former des binômes qui parlent une langue commune | À concevoir |
-| | | Corriger les nationalités sur les portraits de la classe | À concevoir |
 | | | Trouver un interprète pour un visiteur | À concevoir |
 | | | Créer une carte des pays représentés dans le groupe | À concevoir |
 | 4. Les métiers | Accorder le métier avec la personne | Demander à découvrir un métier pendant une journée | À concevoir |

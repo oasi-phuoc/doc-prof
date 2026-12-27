@@ -1,31 +1,32 @@
-import { identity, isIdentity } from './identite'
 import { WorkshopActivity } from './WorkshopActivity'
 import { GreetingActivity } from './GreetingActivity'
+import { selectedTwist } from './variants'
 import { Progress } from './Progress'
 import { titles } from './catalogue'
-import { activities, activityTitle, scenarios, sheetCounts, type Situation } from './parcours'
+import { activities, activityTitle, isWorkshop, scenarios, sheetCounts, workshops, type Situation } from './parcours'
 import { CoursePlan } from './Plan'
 import { Lines, Prompts, Task } from './Exercises'
 import { ShopActivity } from './ShopActivity'
 import { TravelActivity } from './TravelActivity'
 import './fide.css'
 
-type Props = {id:Situation,index:number,correction:boolean}
+type Props = {id:Situation,index:number,correction:boolean,twistIndex?:number}
 
-export function FideSheet({id,index,correction,hasTitle}:Props & {hasTitle?:boolean}) {
+export function FideSheet({id,index,correction,hasTitle,twistIndex}:Props & {hasTitle?:boolean}) {
   const {student}=sheetCounts(id)
-  if (index>=student) return <CoursePlan id={id} index={index-student}/>
+  if (index>=student) return <CoursePlan id={id} index={index-student} variant={twistIndex ? selectedTwist(id,twistIndex) : undefined}/>
   const activity=activities[id][index]
   return <article className="fle-activity fle-dossier fide" lang="fr" data-fide={activity}>
     <header><b>{hasTitle ? 'Mise en situation · '+scenarios[id].theme : titles[id]}</b>
       <span>{correction && 'Corrigé · '}Exercice {index+1} / {student}</span></header>
-    <h2>{activityTitle(activity)}</h2>
-    <StudentActivity id={id} index={index} correction={correction}/>
+    <h2>{activityTitle(activity,id)}</h2>
+    <StudentActivity id={id} index={index} correction={correction} twistIndex={twistIndex}/>
   </article>
 }
 
-function StudentActivity({id,index,correction}:Props) {
+function StudentActivity({id,index,correction,twistIndex}:Props) {
   const scenario=scenarios[id]
+  const event=selectedTwist(id,twistIndex)
   const {scenes,goals,words,listening,transfer}=scenario
   const scene=(n:number)=><img src={'/lib/images/fle/fide/'+id+'-'+n+'.webp'} alt={scenes[n-1]}/>
   const activity=activities[id][index]
@@ -36,9 +37,9 @@ function StudentActivity({id,index,correction}:Props) {
       <div className="fide-grid">{(scenario.order ?? [3,1,4,2]).map(n=><figure key={n}>{scene(n)}
         <figcaption>{correction ? <b className="fd-key">{n} · {scenes[n-1]}</b> : 'N° ……'}</figcaption>
       </figure>)}</div>
-      <Task n={2} title="À trois, racontez l’histoire.">
-        <p>Utilisez « d’abord », « puis », « ensuite » et « enfin ». Quel détail vous aide à trouver la première image ?</p>
-        <Lines answer={correction && scenario.firstClue}/>
+      <Task n={2} title="À deux, que dites-vous ?">
+        <p>Essayez une phrase sans aide. Racontez ensuite les quatre étapes. Quel détail indique le début ?</p>
+        <Lines answer={correction && 'Exemple · '+scenario.firstClue}/>
       </Task>
     </>
     case 'words': return <>
@@ -48,7 +49,7 @@ function StudentActivity({id,index,correction}:Props) {
       </Task>
       <Task n={2} title="Notre objectif">
         <p>Comparez vos choix à deux. Complétez « Je veux apprendre à… ».</p>
-        <Lines answer={correction && scenario.priority}/>
+        <Lines answer={correction && 'Exemple · '+scenario.priority}/>
       </Task>
       <Task n={3} title="Les mots utiles">
         <p>Écrivez sous chaque image le mot qui convient.</p>
@@ -81,19 +82,19 @@ function StudentActivity({id,index,correction}:Props) {
     case 'rehearsal': return <>
       <p className="fd-note">{scenario.help ?? 'Pour demander poliment, commencez par « Je voudrais… » ou « Est-ce que je peux… ? ». Pensez à remercier.'}</p>
       <p><b>Que dites-vous ?</b> Écrivez une phrase pour chaque situation.</p>
-      <Prompts rows={scenario.forms} correction={correction}/>
+      <Prompts rows={scenario.forms.map(([q,a])=>[q,'Exemple · '+a])} correction={correction}/>
       <Task n={5} title="Vérifiez une information.">
         <p>{scenario.partner}</p>
-        <Lines count={2} answer={correction && scenario.reply}/>
+        <Lines count={2} answer={correction && 'Exemple · '+scenario.reply}/>
       </Task>
       <Task n={6} title="Entraînez-vous à deux.">
-        <p>Cachez les phrases. {scenario.focus ?? 'Saluez, expliquez votre demande et écoutez la réponse.'} Changez un détail, puis inversez les rôles.</p>
+        <p>{scenario.focus ?? 'Saluez et expliquez votre demande.'} Utilisez vos phrases, puis les images seules. Rejouez sans aide.</p>
         <p>Notez une expression utile entendue chez votre partenaire.</p>
-        <Lines answer={correction && 'Exemple possible · Vous pouvez répéter, s’il vous plaît ?'}/>
+        <Lines answer={correction && 'Exemple · '+scenario.success}/>
       </Task>
     </>
     case 'roles': return <>
-      <p>Découpez les cartes. Lisez seulement votre rôle. La personne qui observe garde l’imprévu pour le deuxième tour.</p>
+      <p>Découpez les cartes. Lisez votre rôle en secret. C garde l’imprévu pour le deuxième tour.</p>
       <div className="fide-cut">
         {scenario.cards.map((name,i)=><section key={name} className="fide-role">
           <div className="fide-portraits">
@@ -102,45 +103,49 @@ function StudentActivity({id,index,correction}:Props) {
           </div>
           <div><h3>Carte {'ABC'[i]} · {name}</h3>
             {i<2 ? <p>{scenario.roles[i]}</p> : <>
-              <p>Écoutez sans interrompre. {scenario.observation ?? 'Faites redire la décision aux deux partenaires.'} Notez une phrase réussie.</p>
-              <Lines answer={correction && scenario.success}/>
+              <p>{scenario.observation ?? 'Faites redire la décision aux deux partenaires.'}</p>
+              <p className="fide-observe">☐ Salutation　☐ Demande　☐ Vérification　☐ Accord</p>
+              <p>Notez une phrase réussie. Donnez un conseil.</p>
+              <Lines count={2} answer={correction && 'Exemple · '+scenario.success}/>
             </>}
           </div>
         </section>)}
-        <section><h3>Deuxième tour · Imprévu à donner à {scenario.twistFor ?? 'B'}</h3>
-          <p>{scenario.twist}</p>
-          {correction && <p className="fd-key">Réponse possible · {scenario.outcome}</p>}
+        <section><h3>Deuxième tour · Imprévu à donner à {event.twistFor}</h3>
+          <p>{event.twist}</p>
+          {correction && <p className="fd-key">Réponse possible · {event.outcome}</p>}
         </section>
       </div>
-      <p><b>Changez de rôle.</b> Rejouez sans aide. À la fin, chacun doit avoir joué le rôle A.</p>
+      <p><b>Rejouez sans aide.</b> Vérifiez votre accord. Changez de rôle pour que chacun joue A.</p>
     </>
     case 'review': return <>
       <div className="fd-media"><img src={'/lib/images/'+transfer.image+'.webp'} alt={transfer.alt}/>
         <p>{transfer.task}</p></div>
       <Task n={1} title="Une nouvelle situation">
         <p>Jouez sans modèle. Écrivez ensuite ce que vous avez dit.</p>
-        <Lines count={3} answer={correction && transfer.model}/>
+        <Lines count={3} answer={correction && 'Exemple · '+transfer.model}/>
       </Task>
       <Task n={2} title="Mes progrès">
         <p>Reprenez vos choix de la feuille 2. Cochez une case par ligne.</p>
         <Progress goals={goals}/>
       </Task>
-      <Task n={3} title="Dans mon quartier">
+      <Task n={3} title="Dans mon quartier ou en classe">
         <p>{scenario.field}</p>
-        <Lines count={2} answer={correction && scenario.fieldQuestion}/>
+        <Lines count={2} answer={correction && 'Exemple · '+scenario.fieldQuestion}/>
         <p>La prochaine fois, je vais…</p>
         <Lines answer={correction && 'Réponse personnelle en lien avec l’objectif choisi.'}/>
       </Task>
     </>
     case 'read': case 'language': case 'writing': case 'dialogue':
-      if (isIdentity(id)) return <WorkshopActivity lesson={identity[id]} activity={activity} correction={correction}/>
+      if (isWorkshop(id)) return <WorkshopActivity lesson={workshops[id]} activity={activity}
+        readPage={activities[id].indexOf('read')+1} correction={correction}/>
       break
     case 'document': case 'register': case 'message': case 'exchange':
-      if (id!=='retour' && id!=='vue' && !isIdentity(id)) return <GreetingActivity id={id} activity={activity} correction={correction}/>
+      if (id!=='retour' && id!=='vue' && !isWorkshop(id)) return <GreetingActivity id={id} activity={activity} correction={correction}/>
       break
     case 'receipt': case 'conditions': case 'defects': case 'returnForm':
       return <ShopActivity activity={activity} correction={correction}/>
     case 'ads': case 'appointment': case 'agenda': case 'directions':
       return <TravelActivity activity={activity} correction={correction}/>
   }
+  throw new Error(`Activité « ${activity} » incompatible avec le parcours « ${id} »`)
 }

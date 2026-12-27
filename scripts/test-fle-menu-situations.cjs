@@ -7,18 +7,63 @@ const { categories, fleMenu } = load(root + '/src/fle/activity-menu')
 assert.deepEqual(categories, ['Vocabulaire', 'Grammaire', 'Communication', 'Mise en situation'])
 const seen = new Set()
 const levels = new Set()
-const { selectedFlePages, fleExerciseChoices } = load(root + '/src/components/generator/fle-selection')
+const { selectedFlePages, fleExerciseChoices, selectionFor } = load(root + '/src/components/generator/fle-selection')
 const { defaultPage } = load(root + '/src/math/catalog')
 const { buildWorksheets } = load(root + '/src/math/generate')
 const { isFleGuide } = load(root + '/src/fle/folio')
 const { titles, ready } = load(root + '/src/fle/fide/catalogue')
 const { identity } = load(root + '/src/fle/fide/identite')
+const { activities, scenarios, sheetCounts, workshops } = load(root + '/src/fle/fide/parcours')
+const { twistsFor, selectedTwist } = load(root + '/src/fle/fide/variants')
 const checked = new Set()
 const { WorksheetPrintDocument } = load(root + '/src/components/generator/WorksheetPrintDocument')
 const { DEFAULT_INSTITUTIONAL } = load(root + '/src/components/math/PrintDocumentChrome')
 const { createElement } = require('react')
 const { renderToStaticMarkup } = require('react-dom/server')
 const { existsSync } = require('node:fs')
+
+// Un parcours publié doit avoir un titre, une trame et un accès dans un sous-thème.
+const published = new Set(Object.values(ready).flat())
+for (const table of [titles,scenarios,activities]) assert.deepEqual(new Set(Object.keys(table)),published)
+for (const id of published) {
+  const sequence = activities[id]
+  const { sessions, listening } = scenarios[id]
+  const variants = twistsFor(id)
+  assert.equal(variants.length,3,id)
+  assert.equal(new Set(variants.map(v=>v.twist)).size,variants.length,id)
+  assert.equal(selectedTwist(id,999).twist,scenarios[id].twist,id)
+  assert.equal(scenarios[id].goals.length,4,id)
+  assert.equal(scenarios[id].criteria.length,4,id)
+  assert.equal(sequence.length,10,id)
+  assert.deepEqual(sequence.slice(0,2),['story','words'],id)
+  assert.deepEqual(sequence.slice(-3),['rehearsal','roles','review'],id)
+  assert.equal(sequence.filter(step=>step==='listening').length,1,id)
+  assert.equal(listening.questions.length,5,id)
+  assert.ok(scenarios[id].scenes[listening.scene-1]?.trim(),id)
+  assert.ok(listening.script.trim(),id)
+  assert.ok(sessions.length>=2 && sessions.length<=4,id)
+  assert.deepEqual(sheetCounts(id),{student:10,guides:sessions.length+1,total:11+sessions.length},id)
+  for (const session of sessions) {
+    assert.equal(session.steps.reduce((sum,[minutes])=>sum+minutes,0),90,id+' · '+session.title)
+    for (const [,,,,group] of session.steps) {
+      for (const [,refs] of group.matchAll(/\bF(\d+(?:\s*(?:et|à|–|,|-)\s*F?\d+)*)/g)) {
+        for (const n of refs.match(/\d+/g)) assert.ok(sequence[Number(n)-1],id+' · '+group)
+      }
+    }
+  }
+}
+assert.ok(ready.nationalites.includes('portraits'))
+assert.equal(activities.portraits[2],'listening')
+assert.equal(scenarios.portraits.sessions.length,2)
+
+function checkContent(page,id,index) {
+  // Le titre et l’en-tête seuls sont rendus même quand une activité n’est pas branchée.
+  const article = page.match(/<article [^>]*data-fide="([^"]+)"[^>]*>[\s\S]*?<\/h2>([\s\S]*?)<\/article>/)
+  const label = id+' · F'+(index+1)
+  assert.equal(article?.[1],activities[id][index],label)
+  assert.ok(article[2].replace(/<[^>]+>/g,'').trim(),label+' vide')
+}
+
 for (const type of fleTypes) {
   const key = type.topic + ':' + unitFor(type)
   if (seen.has(key)) continue
@@ -36,17 +81,28 @@ for (const type of fleTypes) {
   if (unit==='salutations' || unit==='identite') {
     assert.equal(choices.length,5)
     assert.equal(menu.situations.planned.length,0)
+  }
+  if (unit==='nationalites') {
+    assert.equal(ids.length+menu.situations.planned.length,5)
+    assert.ok([...menu.situations.available,...menu.situations.planned].includes('Présenter son pays et ses langues au café des langues'))
+  }
+  if (ids.length>1) {
     const domain = type.topic.slice(0,6)
     const pages = selectedFlePages(domain,{...defaultPage(domain),...block},choices.map(({id})=>({id})),()=>({}))
     assert.deepEqual(pages.map(page=>page.fleDossier.fide),ids)
     const sheets = buildWorksheets(JSON.parse(JSON.stringify(pages)),42)
-    assert.equal(sheets.length,65)
-    for (const [i,sheet] of sheets.entries()) {
-      const dossier = sheet.items[0].flePage.dossier
-      assert.equal(dossier.options.fide,ids[Math.floor(i/13)])
-      assert.equal(dossier.index,i%13)
-      assert.equal(isFleGuide(sheet),i%13>=10)
+    let offset = 0
+    for (const id of ids) {
+      const { student,total } = sheetCounts(id)
+      for (let index=0;index<total;index++) {
+        const sheet = sheets[offset++]
+        const dossier = sheet.items[0].flePage.dossier
+        assert.equal(dossier.options.fide,id)
+        assert.equal(dossier.index,index)
+        assert.equal(isFleGuide(sheet),index>=student)
+      }
     }
+    assert.equal(sheets.length,offset)
   }
   if (!ids.length) assert.ok(menu.pending,key)
   for (const [position,id] of ids.entries()) {
@@ -54,9 +110,14 @@ for (const type of fleTypes) {
     const domain = type.topic.slice(0,6)
     const pages = selectedFlePages(domain,{...defaultPage(domain),...block},[{id:choices[position].id}],()=>({}))
     assert.equal(pages.length,1)
-    const sheets = buildWorksheets(JSON.parse(JSON.stringify(pages)),42)
-    const student = 10
-    const total = id==='retour' ? 15 : 13
+    const saved = JSON.parse(JSON.stringify(pages))
+    const reopened = selectionFor(domain,saved[0])
+    assert.equal(reopened.unit,menu.unit,id)
+    assert.equal(reopened.current.id,choices[position].id,id)
+    const sheets = buildWorksheets(saved,42)
+    const {student,total} = sheetCounts(id)
+    const sequence = activities[id]
+    const listeningPage = sequence.indexOf('listening')+1
     assert.equal(sheets.length,total)
     for (const withCorrections of [false,true]) {
       const revision = { worksheets:sheets, pairs:null, withCorrections, seed:42, imageSources:{}, fontScale:1,
@@ -65,6 +126,11 @@ for (const type of fleTypes) {
       const printed = html.split('class="worksheet-sheet').slice(1)
       assert.equal(printed.length,withCorrections ? student+total : student)
       assert.equal(html.includes('Plan de cours'),withCorrections)
+      for (let i=0;i<student;i++) {
+        checkContent(printed[i],id,i)
+        if (withCorrections) checkContent(printed[i+student],id,i)
+      }
+      assert.ok(printed[listeningPage-1].includes('/lib/images/fle/fide/'+id+'-'+scenarios[id].listening.scene+'.webp'),id)
       for (const suffix of ['a','b','c']) {
         const url='/lib/images/fle/fide/'+id+'-'+suffix+'.webp'
         assert.ok(printed[8].includes(url) && existsSync(root+'/public'+url),url)
@@ -83,22 +149,25 @@ for (const type of fleTypes) {
         assert.ok(printed.slice(10,20).every(s=>s.includes('Corrigé') && s.includes('fd-key')))
         assert.ok(printed.slice(20,-1).every(s=>s.includes('90 min') && s.includes('Différenciation') && s.includes('fide-steps')))
         assert.ok(printed.at(-1).includes('Observation individuelle'))
-        const listeningPage = id==='retour' ? 6 : identity[id]?.readFirst ? 4 : 3
         assert.ok(printed.at(-1).includes('Support d’écoute · feuille '+listeningPage))
+        assert.ok(printed.at(-1).includes(renderToStaticMarkup(scenarios[id].listening.script)),id)
       }
-      if (unit==='identite') {
-        const lesson=identity[id]
-        const readPage=lesson.readFirst ? 3 : 4
-        assert.ok(printed[readPage-1].includes(lesson.document.title))
-        assert.ok(printed[6-readPage].includes('Les mots à l’oreille'))
-        assert.ok(printed[4].includes('Notion de grammaire · '+lesson.language.title))
-        assert.ok(printed[5].includes('document de la feuille '+readPage))
-        assert.ok(printed[6].includes('Numérotez les quatre répliques'))
+      if (workshops[id]) {
+        const lesson=workshops[id]
+        const readPage=sequence.indexOf('read')+1
+        const writing=sequence.indexOf('writing')
+        const language=printed[sequence.indexOf('language')]
+        assert.ok(printed[readPage-1].includes(renderToStaticMarkup(lesson.document.title)),id)
+        assert.ok(printed[listeningPage-1].includes('Les mots à l’oreille'),id)
+        assert.ok(language.includes(renderToStaticMarkup(lesson.languageTitle)),id)
+        assert.ok(language.includes(renderToStaticMarkup('Notion de grammaire · '+lesson.language.title)),id)
+        assert.ok(printed[writing].includes('document de la feuille '+readPage),id)
+        assert.ok(printed[sequence.indexOf('dialogue')].includes('Numérotez les quatre répliques'),id)
         assert.ok(printed[9].includes('/lib/images/fle/fide/'+id+'-transfert.webp'))
         if (withCorrections) {
-          assert.ok(printed[15].includes(lesson.writing.draft[1]))
-          assert.ok(printed[18].includes(lesson.outcome))
-          assert.ok(printed[22].includes(lesson.follow))
+          assert.ok(printed[student+writing].includes(renderToStaticMarkup(lesson.writing.draft[1])),id)
+          assert.ok(printed[student+8].includes(renderToStaticMarkup(lesson.outcome)),id)
+          assert.ok(printed.at(-1).includes(renderToStaticMarkup(lesson.follow)),id)
         }
       }
       if (unit==='salutations') {
@@ -108,7 +177,7 @@ for (const type of fleTypes) {
         assert.ok(printed[4].includes('Notion de grammaire · Tu ou vous ?'))
         assert.ok(printed[8].includes('Imprévu à donner à '+(id==='fermeture'||id==='amis'?'B':'A')))
         if (id==='ecole') assert.ok(printed[8].includes('ecole-sam.webp'))
-        if (withCorrections) assert.ok(printed[22].includes('Indicateurs'))
+        if (withCorrections) assert.ok(printed.at(-1).includes('Indicateurs'))
       }
       for (let n=1;n<=4;n++) {
         const path = '/lib/images/fle/fide/'+id+'-'+n+'.webp'
@@ -116,6 +185,24 @@ for (const type of fleTypes) {
       }
     }
     assert.deepEqual(sheets.map(isFleGuide),Array.from({length:total},(_,i)=>i>=student))
+    // Le choix de l’enseignant doit survivre à l’enregistrement et au changement de graine.
+    for (const [twistIndex,event] of twistsFor(id).entries()) {
+      const copy=JSON.parse(JSON.stringify(saved))
+      copy[0].fleDossier.fideTwist=twistIndex
+      const revision = { worksheets:buildWorksheets(copy,71), pairs:null, withCorrections:true, seed:71, imageSources:{}, fontScale:1,
+        chromeProps:{ institutional:DEFAULT_INSTITUTIONAL, evalMode:false, documentTotalPoints:0, pointsPerQuestion:1 } }
+      const print=renderToStaticMarkup(createElement(WorksheetPrintDocument,{revision,exporting:true}))
+      const parts=print.split('class="worksheet-sheet').slice(1)
+      const expected=renderToStaticMarkup(event.twist)
+      const answer=renderToStaticMarkup(event.outcome)
+      assert.ok(parts[8].includes(expected) && parts[8].includes('Imprévu à donner à '+event.twistFor),id)
+      assert.ok(!parts[8].includes(answer) && parts[18].includes(answer),id)
+      assert.ok(!print.includes('Exemple · Exemple · '),id)
+      if (twistIndex) {
+        assert.ok(!parts[8].includes(renderToStaticMarkup(scenarios[id].twist)),id)
+        assert.ok(parts.slice(20).join('').includes(renderToStaticMarkup(event.label)),id)
+      }
+    }
     sheets.forEach((sheet,index)=>{
       assert.equal(sheet.configIndex,0)
       assert.equal(sheet.isContinuation,index>0)
@@ -201,8 +288,9 @@ for (const [id,lesson] of Object.entries(lessons)) {
 }
 
 assert.deepEqual(ready.identite,Object.keys(identity))
-for (const [id,lesson] of Object.entries(identity)) {
-  for (const order of [lesson.order, lesson.dialogue.order]) {
+assert.ok(workshops.portraits)
+for (const [id,lesson] of Object.entries(workshops)) {
+  for (const order of [lesson.order ?? [3,1,4,2], lesson.dialogue.order]) {
     assert.deepEqual([...order].sort(),[1,2,3,4])
   }
   for (const [options,answer] of lesson.listen.sounds) assert.ok(options.split(' / ').includes(answer))

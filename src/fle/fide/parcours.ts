@@ -1,11 +1,12 @@
 import { identity } from './identite'
-import { workshopScenario, workshopActivities } from './workshop'
+import { portraits } from './nationalites/portraits'
+import { workshopScenario, workshopActivities, type Workshop } from './workshop'
 import { greetingScenario } from './greetings'
 import { achats } from './achats'
 import { transport } from './transport'
 
 export type Questions = [consigne:string, réponse:string][]
-type Step = [minutes:number, étape:string, enseignant:string, élèves:string, organisation:string]
+type Step = [minutes:number, étape:string, enseignant:string, élèves:string, organisation:string, imprévu?:boolean]
 export type Session = {
   title:string
   goal:string
@@ -17,6 +18,7 @@ export type Session = {
 }
 export type Scenario = {
   theme:string
+  level?:'A1'|'A2'|'B1'
   start:string
   scenes:[string,string,string,string]
   order?:[number,number,number,number]
@@ -46,12 +48,27 @@ export type Scenario = {
   follow:string
 }
 
+// Un atelier enregistré ici fournit son contenu, ses titres et son ordre de feuilles.
+// Les clés littérales restent les identifiants utilisés dans les fiches sauvegardées.
+function mapEntries<K extends string,T,R>(items:Record<K,T>, make:(item:T,id:K)=>R):Record<K,R> {
+  const result={} as Record<K,R>
+  for (const id in items) result[id]=make(items[id],id)
+  return result
+}
+
+export const workshops = {
+  ...mapEntries(identity, lesson=>({
+    ...lesson, theme:'L’identité', languageTitle:'Je parle de mon identité',
+  })),
+  portraits:{...portraits, theme:'Les nationalités', languageTitle:'Je présente une personne'},
+} satisfies Record<string,Workshop & {theme:string, languageTitle:string}>
+
+export function isWorkshop(id:string):id is keyof typeof workshops {
+  return Object.hasOwn(workshops,id)
+}
+
 export const scenarios = {
-  cartecours:workshopScenario('cartecours','L’identité',identity.cartecours),
-  retrait:workshopScenario('retrait','L’identité',identity.retrait),
-  homonymes:workshopScenario('homonymes','L’identité',identity.homonymes),
-  agesport:workshopScenario('agesport','L’identité',identity.agesport),
-  attestation:workshopScenario('attestation','L’identité',identity.attestation),
+  ...mapEntries(workshops,(lesson,id)=>workshopScenario(id,lesson.theme,lesson)),
   retour:achats, vue:transport,
   ecole:greetingScenario('ecole'), visiteur:greetingScenario('visiteur'),
   nouvelles:greetingScenario('nouvelles'), fermeture:greetingScenario('fermeture'),
@@ -69,7 +86,7 @@ const labels = {
   agenda:'Je note le rendez-vous', rehearsal:'Je prépare le dialogue',
   document:'Je lis le document', register:'Je choisis entre tu et vous',
   message:'Je prépare mon message', exchange:'Je retrouve le dialogue',
-  read:'Je lis le document', language:'Je parle de mon identité',
+  read:'Je lis le document', language:'Je choisis les mots utiles',
   writing:'Je vérifie et j’écris', dialogue:'Je reconstruis le dialogue',
   roles:'Je joue la situation', review:'Je me débrouille seul',
 }
@@ -78,17 +95,14 @@ const greetingActivities:Activity[] = [
   'story','words','listening','document','register','message','exchange','rehearsal','roles','review',
 ]
 export const activities:Record<Situation,Activity[]> = {
-  cartecours:workshopActivities(identity.cartecours),
-  retrait:workshopActivities(identity.retrait),
-  homonymes:workshopActivities(identity.homonymes),
-  agesport:workshopActivities(identity.agesport),
-  attestation:workshopActivities(identity.attestation),
+  ...mapEntries(workshops,workshopActivities),
   ecole:greetingActivities, visiteur:greetingActivities, nouvelles:greetingActivities,
   fermeture:greetingActivities, amis:greetingActivities,
   retour:['story','words','defects','receipt','conditions','listening','returnForm','rehearsal','roles','review'],
   vue:['story','words','listening','ads','appointment','agenda','directions','rehearsal','roles','review'],
 }
-export function activityTitle(activity:Activity) {
+export function activityTitle(activity:Activity,id?:Situation) {
+  if (activity==='language' && id && isWorkshop(id)) return workshops[id].languageTitle
   return labels[activity]
 }
 export function sheetCounts(id:Situation) {

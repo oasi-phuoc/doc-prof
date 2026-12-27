@@ -21,7 +21,7 @@ const targets:Record<GreetingId,{
     first:'Comprendre ce que cherche Joseph et retrouver le guichet et les horaires sur l’avis.',
     second:'Guider Joseph et proposer une solution si le guichet est encore fermé.',
     verify:'Le visiteur sait où déposer son enveloppe et peut citer un horaire possible.',
-    field:'Exemple · L’accueil ouvre à 9 h. Est-ce que je peux venir sans rendez-vous ?',
+    field:'L’accueil ouvre à 9 h. Est-ce que je peux venir sans rendez-vous ?',
   },
   nouvelles:{
     clue:'Lucas regarde la chaise vide avant d’appeler Elena.',
@@ -35,7 +35,7 @@ const targets:Record<GreetingId,{
     first:'Comprendre les heures de fermeture et distinguer le soir du départ du jour du retour.',
     second:'Annoncer la fermeture à deux visiteurs et fixer un retour compatible avec les horaires.',
     verify:'Les élèves distinguent la fermeture du jeudi à 18 h de celle du vendredi à 16 h.',
-    field:'Exemple · La bibliothèque ferme à 18 h. Excusez-moi, nous allons fermer.',
+    field:'La bibliothèque ferme à 18 h. Excusez-moi, nous allons fermer.',
   },
   amis:{
     clue:'Jo retrouve Lin et Ali à la porte. Ils ne sont pas encore assis.',
@@ -77,7 +77,7 @@ function sessions(id:GreetingId):Session[] {
         [10,'Ordonner','Faire justifier la première réplique. Masquer la suite.','Rétablir le dialogue puis modifier la réponse.','Duos · lecture · F7'],
         [10,'Préparer','Faire repérer une erreur et demander une confirmation.','Préparer les répliques, rectifier un détail puis cacher les aides.','Duos · écrit · F8'],
         [15,'Jouer','Distribuer les cartes. Confier l’imprévu à la personne C.','Jouer sans lire. C relève une phrase réussie.','Trios · oral · F9'],
-        [10,'Réagir',s.game,'Changer de rôle. Réagir à l’imprévu et vérifier la décision.','Trios · oral · F9'],
+        [10,'Réagir',s.game,'Changer de rôle. Réagir à l’imprévu et vérifier la décision.','Trios · oral · F9',true],
         [10,'Transférer','Changer de partenaire et retirer les cartes.','Jouer la nouvelle scène et noter une phrase utile.','Duos · oral · F10'],
         [10,'Évaluer','Faire reprendre l’objectif initial. Demander un exemple.','Comparer les deux bilans et choisir le prochain défi.','Seul · F2 et 10'],
       ],
@@ -107,7 +107,7 @@ export function greetingScenario(id:GreetingId):Scenario {
     partner:a.mistake[0], reply:a.mistake[1], success:s.forms[0][1],
     cards:a.cards, roles:s.roles, observation:s.check,
     twist:s.twist, twistFor:a.twistFor, outcome:s.outcome,
-    transfer:{image:'fle/fide/'+id+'-transfert',alt:s.transfer,task:s.transfer,model:s.example},
+    transfer:{image:'fle/fide/'+id+'-transfert',alt:s.transferAlt,task:s.transfer,model:s.example},
     field:s.field,fieldQuestion:targets[id].field,
     sessions:sessions(id), criteria:s.criteria, follow:s.follow,
   }

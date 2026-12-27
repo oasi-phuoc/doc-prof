@@ -16,15 +16,16 @@ export function ShopActivity({activity,correction}:{
           <img src={'/lib/images/vocabulaire/'+src+'.webp'} alt={name}/>
           <figcaption>{name}　<b className={correction?'fd-key':undefined}>{correction?key:'…'}</b></figcaption>
         </figure>)}</div>
-        <p>A　Je n’entends rien. Le son ne marche plus.</p>
+        <p>A　Je le mets sur mes oreilles. Je n’entends rien.</p>
         <p>B　La semelle se décolle. Elle ne tient plus.</p>
         <p>C　La fermeture est cassée. Le sac reste ouvert.</p>
       </Task>
       <Task n={2} title="Notion de grammaire · Décrire avec « être »">
         <p className="fd-note">Le bouton est cassé. La fermeture est cassée.<br/>
           Les boutons sont cassés. Les fermetures sont cassées.</p>
-        <p>Réécrivez avec « il », « elle », « ils » ou « elles ». Accordez « cassé ».</p>
+        <p>Utilisez « il », « elle », « ils » ou « elles » avec le verbe « être ». Accordez « cassé ».</p>
         <Prompts letters correction={correction} rows={[
+          ['Le casque est en deux morceaux.','Il est cassé.'],
           ['La fermeture ne tient plus.','Elle est cassée.'],
           ['Les écouteurs ne fonctionnent plus.','Ils sont cassés.'],
           ['Les lunettes sont en deux morceaux.','Elles sont cassées.'],
@@ -32,7 +33,7 @@ export function ShopActivity({activity,correction}:{
       </Task>
       <Task n={3} title="Faites deviner l’objet.">
         <p>Décrivez une panne sans nommer l’objet. Votre partenaire montre l’image. Puis changez de rôle.</p>
-        <Lines answer={correction && 'Je n’entends plus la musique quand je le mets sur mes oreilles.'}/>
+        <Lines answer={correction && 'Exemple · Je ne peux plus le fermer. Mes affaires tombent.'}/>
       </Task>
     </>
     case 'receipt': return <>
@@ -70,9 +71,9 @@ export function ShopActivity({activity,correction}:{
       </Task>
       <Task n={2} title="Posez les questions qui manquent.">
         <Prompts letters rows={[
-          ['Vous voulez connaître le délai.','Jusqu’à quand puis-je revenir ?'],
-          ['Vous avez perdu le ticket. Vous avez une facture.','Est-ce que la facture suffit ?'],
-          ['Vous voulez savoir ce que le magasin peut faire.','Que pouvez-vous me proposer ?'],
+          ['Vous voulez connaître le délai.','Exemple · J’ai combien de jours pour revenir ?'],
+          ['Vous avez perdu le ticket. Vous avez une facture.','Exemple · Est-ce que la facture suffit ?'],
+          ['Vous voulez savoir ce que le magasin peut faire.','Exemple · Que pouvez-vous me proposer ?'],
         ]} correction={correction}/>
       </Task>
       <p><b>À deux.</b> Posez une question. Si l’avis ne donne pas la réponse, dites « Je vais vérifier ». Inversez les rôles.</p>
@@ -94,7 +95,7 @@ export function ShopActivity({activity,correction}:{
       </Task>
       <Task n={3} title="Votre message au magasin">
         <p>Saluez, rappelez l’achat, décrivez le défaut et demandez une solution. Terminez par une formule de politesse.</p>
-        <Lines count={5} answer={correction && 'Bonjour, j’ai acheté ces baskets le 12 mai. La semelle se décolle. Est-ce que je peux les échanger ? Merci, Aya.'}/>
+        <Lines count={5} answer={correction && 'Exemple · Bonjour, j’ai acheté ces baskets le 12 mai. La semelle se décolle. Je voudrais une autre paire en 38. Merci, Aya.'}/>
       </Task>
       <Task n={4} title="Relisez à deux.">
         <p>Retrouvez l’article, la date, le défaut et la solution. Demandez à votre partenaire de préciser ce qui manque.</p>
