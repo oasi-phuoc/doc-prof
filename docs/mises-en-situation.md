@@ -39,6 +39,7 @@ Dans les paramètres de l’activité, choisissez l’un des trois imprévus ou 
 - **Salutations** — Cinq missions. Vérifier le choix entre « tu » et « vous », la personne à qui l’on parle et la suite donnée à l’échange.
 - **Identité** — Cinq missions. Le partenaire vérifie une donnée utile, par exemple le numéro de badge en cas d’homonymie. Les coordonnées utilisées sont fictives.
 - **Nationalités** — 5 missions sur 5. Sofia fait rectifier son portrait. Leïla choisit les informations à partager au café des langues. Mia et Sam cherchent une langue commune pour chaque duo. Luca demande un interprète et vérifie le rendez-vous. Inès et Farid préparent une carte anonyme avec les accords du groupe. Les dialogues se lisent à deux voix avec le guide. Les enregistrements restent à intégrer.
+- **Métiers** — [Cinq missions préparées](grammaire/mises-en-situation-metiers.md). Les fiches, les images de scène et les cartes de rôle restent à produire.
 - **Achats et Transport** — Un parcours chacun. Distinguer le prix payé du prix affiché. Faire préciser un rendez-vous et séparer la dictée de l’heure confirmée.
 
 Pour la suite, conserver les identifiants et les situations distinctes. Tester en classe l’autonomie du groupe et noter les aides réellement utiles. Le choix du support sonore et la sélection des feuilles restent à développer.
