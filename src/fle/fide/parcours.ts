@@ -3,6 +3,7 @@ import { portraits } from './nationalites/portraits'
 import { cafe } from './nationalites/cafe'
 import { binomes } from './nationalites/binomes'
 import { interprete } from './nationalites/interprete'
+import { carte } from './nationalites/carte'
 import { workshopScenario, workshopActivities, type Workshop } from './workshop'
 import { greetingScenario } from './greetings'
 import { achats } from './achats'
@@ -68,6 +69,7 @@ export const workshops = {
   cafe:{...cafe, theme:'Les nationalités', languageTitle:'Je présente une personne au groupe'},
   binomes:{...binomes, theme:'Les nationalités', languageTitle:'Je cherche une langue commune'},
   interprete:{...interprete, theme:'Les nationalités', languageTitle:'Je demande un interprète'},
+  carte:{...carte, theme:'Les nationalités', languageTitle:'Je présente notre carte'},
 } satisfies Record<string,Workshop & {theme:string, languageTitle:string}>
 
 export function isWorkshop(id:string):id is keyof typeof workshops {

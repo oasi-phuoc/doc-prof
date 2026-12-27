@@ -16,6 +16,7 @@ export type Workshop = Omit<Scenario,'words'|'theme'|'sessions'|'transfer'|'read
   writing:{
     draft:Pair, fields:Questions, task:Pair,
     instruction?:string, title?:string, taskTitle?:string, review?:string,
+    map?:{image:string,alt:string,markers:[label:string,xPercent:number,yPercent:number][]}
   }
   dialogue:{lines:Four<string>, order:Four<number>, speakers:Pair, change:Pair}
   reuse:[alt:string,task:string,model:string]

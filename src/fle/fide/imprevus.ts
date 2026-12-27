@@ -176,6 +176,18 @@ export const alternatives:Partial<Record<Parcours,[Twist,Twist]>> = {
       outcome:'D’accord. Je viens jeudi à 15 h dans la salle 2. On appelle l’interprète ensemble ?',
     },
   ],
+  carte:[
+    {
+      label:'Accord retiré', twistFor:'A',
+      twist:'Une des deux personnes qui ont choisi la Suisse retire son accord. Prévenez Farid. Demandez de modifier le nombre sur la carte.',
+      outcome:'On retire une fiche pour la Suisse. Il reste une fiche pour la Suisse et une pour l’Italie.',
+    },
+    {
+      label:'Participer sans donner son pays', twistFor:'A',
+      twist:'La personne qui refuse de donner son pays veut participer. Demandez à Farid de proposer une tâche sans demander le pays.',
+      outcome:'Elle peut compter les fiches ou présenter le résultat avec nous.',
+    },
+  ],
   retour:[
     {
       label:'Deux tickets', twistFor:'A',

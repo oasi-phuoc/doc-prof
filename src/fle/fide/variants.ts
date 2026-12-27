@@ -10,6 +10,7 @@ const initial:Record<Parcours,string> = {
   cafe:'Une seule ligne',
   binomes:'Une carte manque',
   interprete:'Une heure mal comprise',
+  carte:'Un pays en double',
   vue:'Créneau déjà pris', retour:'Pointure indisponible',
 }
 

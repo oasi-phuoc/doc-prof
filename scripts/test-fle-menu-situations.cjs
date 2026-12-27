@@ -52,7 +52,10 @@ for (const id of published) {
     }
   }
 }
-assert.ok(ready.nationalites.includes('portraits'))
+assert.deepEqual(ready.nationalites,['portraits','cafe','binomes','interprete','carte'])
+assert.equal(activities.interprete[2],'read')
+assert.equal(activities.interprete[6],'writing')
+assert.deepEqual(workshops.carte.writing.map.markers.map(([label])=>label),['A','B'])
 assert.equal(activities.portraits[2],'listening')
 assert.equal(scenarios.portraits.sessions.length,2)
 
@@ -78,13 +81,9 @@ for (const type of fleTypes) {
   assert.ok(menu.situations.planned.length + ids.length >= 4,key)
   const choices = fleExerciseChoices(menu).items.filter(item=>item.category==='Mise en situation')
   assert.deepEqual(choices.map(i=>i.label),ids.map(id=>titles[id]),key)
-  if (unit==='salutations' || unit==='identite') {
+  if (['salutations','identite','nationalites'].includes(unit)) {
     assert.equal(choices.length,5)
     assert.equal(menu.situations.planned.length,0)
-  }
-  if (unit==='nationalites') {
-    assert.equal(ids.length+menu.situations.planned.length,5)
-    assert.ok([...menu.situations.available,...menu.situations.planned].includes('Présenter son pays et ses langues au café des langues'))
   }
   if (ids.length>1) {
     const domain = type.topic.slice(0,6)
@@ -160,6 +159,17 @@ for (const type of fleTypes) {
         }
         const readPage=sequence.indexOf('read')+1
         const writing=sequence.indexOf('writing')
+        const map=lesson.writing.map
+        if (map) {
+          assert.ok(printed[writing].includes('/lib/images/'+map.image+'.webp'),id)
+          assert.ok(printed[writing].includes(renderToStaticMarkup(map.alt)),id)
+          assert.equal(new Set(map.markers.map(([label])=>label)).size,map.markers.length,id)
+          for (const [label,x,y] of map.markers) {
+            assert.ok(x>0 && x<100 && y>0 && y<100,id)
+            assert.ok(printed[writing].includes('>'+renderToStaticMarkup(label)+'</b>'),id)
+            assert.ok(lesson.writing.fields.some(([name])=>name.startsWith(label+' · ')),id)
+          }
+        }
         const language=printed[sequence.indexOf('language')]
         assert.ok(printed[readPage-1].includes(renderToStaticMarkup(lesson.document.title)),id)
         assert.ok(printed[listeningPage-1].includes('Les mots à l’oreille'),id)

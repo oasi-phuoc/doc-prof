@@ -58,3 +58,13 @@
 .fide-plan .fide-steps th:last-child { width:20%; }
 .fide-plan .fide-steps tbody th { color:#215783; }
 .fide-plan table:not(.fide-steps) tbody td+td { border-left:.25mm solid #acc7d5; }
+
+.fide .fide-map-task { display:grid; grid-template-columns:62mm 1fr; align-items:center; gap:6mm; margin-top:2mm; }
+.fide .fide-map { position:relative; }
+.fide .fide-map img { display:block; width:100%; height:auto; }
+.fide .fide-map b {
+  position:absolute; transform:translate(-50%,-50%);
+  display:grid; place-items:center; width:6.5mm; height:6.5mm;
+  border:.4mm solid currentColor; border-radius:50%; color:#14283c; background:white; line-height:1;
+}
+.fide .fide-map-task .fide-fields > div { grid-template-columns:43mm 1fr; }
