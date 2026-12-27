@@ -91,6 +91,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
       {Array.from(units,([id,label])=><option key={id} value={id}>{label}</option>)}
     </SelectBox>
     <SelectBox label="Thématique" value={category} onChange={name=>change(all.find(o=>o.category === name))}>
+      {menu.pending && <option disabled>Mise en situation · {menu.pending} — à concevoir</option>}
       {groups.map(name=><option key={name} value={name}>{name}</option>)}
     </SelectBox>
     <SelectBox label={category === 'Grammaire' ? 'Notion' : 'Rubrique'} value={section}
@@ -102,7 +103,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
     </SelectBox>
     {settings && (settings.part==='PO' || settings.scenario!=null && ['CE','PE'].includes(settings.part)) &&
       <ScenarioFields unit={unit || activity.topic} options={settings} level={lesson === 'B1' ? 'B1' : lesson.level} update={configure}/>}
-    {settings && lesson !== 'B1' && <Reglages key={unit+item.id} lesson={lesson} unit={unit} options={settings} peer={items[0]?.flePage?.dossier?.options.training?.peer} update={configure}/>}
+    {settings && !settings.fide && lesson !== 'B1' && <Reglages key={unit+item.id} lesson={lesson} unit={unit} options={settings} peer={items[0]?.flePage?.dossier?.options.training?.peer} update={configure}/>}
     {settings && lesson === 'B1' && settings.part === 'grammaire' &&
       <PracticeSettings unit={grammarUnit(activity,unit)} quantity={settings.practiceQuantity}
         update={practiceQuantity=>configure({...settings,practiceQuantity})}/>}

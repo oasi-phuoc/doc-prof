@@ -1,3 +1,4 @@
+import { ready, titles as fideTitles, proposal } from './fide/catalogue'
 import { greetingExercises, greetingUnit } from './salutations'
 import { identityAnswerTypeLabel } from './grammaire/expressions-identite'
 import { writingVersion } from './ecriture/bank'
@@ -34,7 +35,6 @@ export type FleOption = {
   supplement?: Supplement
   linked?: LessonActivity
   stage?: string
-  lessonSupport?: boolean
   guide?: boolean
   explanation?: boolean
   skill?: 'CO' | 'CE' | 'PO' | 'PE'
@@ -112,7 +112,6 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
       if (!item.skill || courseB1 && item.skill === 'CO') continue
       item.category = situationCategory
       item.section = 'Supports complémentaires'
-      item.lessonSupport = true
       item.skill = undefined
     }
     for (const skill of ['CO','CE','PO','PE'] as const) {
@@ -180,6 +179,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
 
 function activeChoice(items:FleOption[], block:ExerciseBlock) {
   const d = block.fleDossier
+  if (d?.fide) return items.find(item=>item.options?.fide===d.fide)
   if (!d || (d.part === 'grammaire' && block.topic.startsWith('fle-b1-'))) return items.find(item=>item.id === block.exerciseType)
   if (d.training) {
     const saved = d.step?.session?.tasks[0]?.id ?? d.training.ids?.[0]
@@ -200,11 +200,11 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
   const units = new Map<string,string>(titles?.map(([id,title],i)=>[id, (i+1)+'. '+title]) ??
     [['',lessonB1(topic)?.title ?? 'Bibliothèque B1']])
   for (const item of linked) units.set(item.source,item.group)
-  const items = specific ? linked.filter(i=>i.source === unit).map<FleOption>(i=>({
+  const original = specific ? linked.filter(i=>i.source === unit).map<FleOption>(i=>({
     id:i.type.id, label:i.label, type:i.type, category:i.category, linked:i,
     section:i.category === 'Grammaire' ? i.group : i.category === 'Vocabulaire' ? 'Exercices' : 'Communication',
   })) : mainChoices(activity,unit,block)
-  for (const item of items) {
+  for (const item of original) {
     if (item.section === situations || item.supplement?.notion === situationCategory ||
         /^Mises? en situation\b/i.test(item.label)) {
       item.category = situationCategory
@@ -212,11 +212,19 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
       item.label = item.label.replace(/^Mises? en situation · /i, '')
     }
   }
+  const legacy = activeChoice(original,block)
+  const items = original.filter(i=>i.category!==situationCategory)
+  const fide = ready[unit]
+  const pending = fide ? undefined : proposal(unit || topic,units.get(unit) ?? topic)
+  if (fide) items.push({id:'fide-'+fide, label:fideTitles[fide], category:situationCategory,
+    section:'Parcours du quotidien', type:original[0].type, options:{part:'bilan',fide}})
+  // Les anciens dossiers restent consultables sans proposer leurs activités à la création.
+  if (legacy?.category===situationCategory) items.push(legacy)
   const current = activeChoice(items,block) ?? items[0]!
   const groups = categories.filter(name=>items.some(i=>i.category === name))
   const group = items.filter(i=>i.category === current.category)
   const sections = [...new Set(group.map(i=>i.section))]
-  return {topic,units,unit,items,current,groups,sections,types:group.filter(i=>i.section === current.section)}
+  return {topic,units,unit,items,pending,current,groups,sections,types:group.filter(i=>i.section === current.section)}
 }
 
 export type FleMenu = ReturnType<typeof fleMenu>

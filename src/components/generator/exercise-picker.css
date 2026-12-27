@@ -112,3 +112,7 @@ dialog.exercise-picker {
   .fle-pick-columns section { margin-bottom:12px; overflow:visible; }
   .fle-pick-guide, .fle-chosen, .exercise-picker-actions { flex-wrap:wrap; }
 }
+
+.fle-pick-columns .fide-hint { display:block; margin-top:5px; color:#514567; }
+.fle-pick-columns .fide-list summary { cursor:pointer; color:#504967; font-weight:600; padding:8px 0; }
+.fle-pick-columns .fide-list p { padding-inline:0; font-size:.92em; line-height:1.45; }

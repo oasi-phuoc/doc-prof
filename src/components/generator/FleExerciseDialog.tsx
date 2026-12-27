@@ -1,3 +1,4 @@
+import { proposal, ready, titles } from '@/fle/fide/catalogue'
 import { libelleMot } from '@/fle/vocabulaire/articles'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { writingBank } from '@/fle/ecriture/bank'
@@ -199,7 +200,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
               {group.map(item=><Fragment key={item.id}>
                 <label>
                   <input type="checkbox" checked={checked.has(item.id)} onChange={e=>toggle([item],e.target.checked)}/>
-                  {item.label}
+                  <span>{item.label}{item.options?.fide && <small className="fide-hint">6 feuilles élève · Plan de cours avec le corrigé</small>}</span>
                 </label>
                 {checked.has(item.id) && item.options?.training &&
                   <TrainingSettings showQuantity={false} unit={unit} words={words} label={item.label}
@@ -214,7 +215,16 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
               </Fragment>)}
             </div>
           })}
-          {!visible.length && !numbers.length && <p>{filter?'Aucun résultat.':'Aucun exercice pour ce sous-thème.'}</p>}
+          {category==='Mise en situation' && <div className="fle-pick-group">
+            {menu.pending && <p>{menu.pending} · À concevoir</p>}
+            <details className="fide-list"><summary>Situations du thème</summary>
+              {Array.from(menu.units,([id,name])=>{
+                const key = ready[id]
+                return <p key={id}><b>{name}</b><br/>{key ? titles[key] : proposal(id || menu.topic,name)+' · À concevoir'}</p>
+              })}
+            </details>
+          </div>}
+          {!visible.length && !numbers.length && category!=='Mise en situation' && <p>{filter?'Aucun résultat.':'Aucun exercice pour ce sous-thème.'}</p>}
         </section>
       })}
     </div>

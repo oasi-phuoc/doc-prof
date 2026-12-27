@@ -114,6 +114,7 @@ export const WorksheetPrintDocument = memo(function WorksheetPrintDocument({
 }: { revision: WorksheetPrintRevision; exporting: boolean }) {
   const { pairs, withCorrections, fontScale, chromeProps, imageSources, seed, issue } = revision
   const guides = revision.worksheets.filter(isFleGuide)
+  const plans = guides.filter(page=>page.items[0]?.flePage?.dossier?.options.fide)
   const worksheets = guides.length ? revision.worksheets.filter(p=>!isFleGuide(p)) : revision.worksheets
   if (issue) return <section className="worksheet-sheet sheet-odd"><p>{issue}</p></section>
   const total = pairs?.length ?? worksheets.length
@@ -166,7 +167,7 @@ export const WorksheetPrintDocument = memo(function WorksheetPrintDocument({
               mode="student"
             />
           ))}
-      {(withCorrections || !worksheets.length) && guides.map((page,index)=>(
+      {(withCorrections || !worksheets.length) && guides.filter(page=>!page.items[0]?.flePage?.dossier?.options.fide).map((page,index)=>(
         <WorksheetSheet key={'print-guide-'+index} page={page} pageNumber={0} total={0}
           sheetIndex={index+1} {...chromeProps} mode="student"/>
       ))}
@@ -209,6 +210,10 @@ export const WorksheetPrintDocument = memo(function WorksheetPrintDocument({
           ))}
         </>
       ) : null}
+      {withCorrections && plans.map((page,index)=>(
+        <WorksheetSheet key={'print-plan-'+index} page={page} pageNumber={0} total={0}
+          sheetIndex={index+1} {...chromeProps} mode="student"/>
+      ))}
     </WorksheetPrintImages>
   )
 })

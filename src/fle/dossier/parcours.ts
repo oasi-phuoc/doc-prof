@@ -1,3 +1,4 @@
+import { titles } from '../fide/catalogue'
 import { greetingExercise, greetingTopic, greetingUnit, greetingWords } from '../salutations'
 import { trainingTitle } from '../entrainement/titles'
 import { illustratedCard } from '../vocabulaire/dessins'
@@ -28,6 +29,7 @@ export const parts = {
 }
 export type Part = keyof typeof parts
 export type Options = {
+  fide?: import('../fide/catalogue').Parcours
   grammarRevision?: 1
   practiceQuantity?: number
   grammarOffset?: number
@@ -41,6 +43,7 @@ export type Step = { grammarBatch?: import('../grammaire/questions').GrammarBatc
 export type Face = Step & { unit: string, options: Options }
 
 export function stepTitle(step: Step & {options?:Options,unit?:string}) {
+  if (step.options?.fide) return titles[step.options.fide]
   const identity=step.unit==='identite' && step.part==='grammaire'
   const title = identity && !step.session ? 'La bonne forme'
     : identity && step.session?.tasks[0]?.id===1 ? 'Répondre aux questions'

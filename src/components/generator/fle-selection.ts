@@ -73,11 +73,7 @@ export function fleExerciseChoices(menu:FleMenu) {
   const available = objectives && menu.unit !== 'salutations'
     ? menu.items.filter(item=>item.options || item.category==='Communication' || item.category==='Mise en situation')
     : menu.items
-  const supports = available.filter(item=>item.lessonSupport)
-  const items = available.filter(item=>!item.lessonSupport)
-  if (supports.length) items.push({
-    ...supports[0], id:'lesson-supports', label:'Autres supports de la leçon · '+supports.map(i=>i.label).join(', '),
-  })
+  const items = available.filter(item=>item.category!=='Mise en situation' || item.options?.fide)
   const review = items.find(item=>item.id==='vocabulaire-50')
   const vocabulary = items.filter(item=>item.options?.view==='lexique' || item.explanation ||
     (item.options?.training?.sequence && item!==review))
@@ -117,14 +113,6 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
   // Toutes les présentations de la même banque se partagent un tirage sans remise.
   const grammarDraw = randomSeed()
   const activities = selected.flatMap<PageConfig>(({id,key,track,advanced,scenario,aid,format,quantity,secondQuantity,textIndex,reconstruction,proposals})=>{
-    if (id === 'lesson-supports') {
-      const supports = menu.items.filter(i=>i.lessonSupport)
-      const [first,...others] = supports.map(item=>({
-        ...base, ...selectFleOption(domain,{...block,topic:menu.topic},item),
-        ...spacing(item.type.id,domain), difficulty:block.difficulty,
-      }))
-      return first ? [{...first, extraBlocks:others.map(page=>blockFromPage(page))}] : []
-    }
     const item = byId.get(id)
     if (!item) return []
     const patch = selectFleOption(domain,{...block,topic:menu.topic},item)
@@ -178,7 +166,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     const options:Options = {...patch.fleDossier, group:randomSeed(),
       track:track ?? patch.fleDossier.track, advanced:advanced ?? patch.fleDossier.advanced}
     // Un onglet par activité, avec toutes ses feuilles et un tirage commun.
-    if (training?.subject==='vocabulaire' || options.view==='explanation' || options.view==='lexique')
+    if (options.fide || training?.subject==='vocabulaire' || options.view==='explanation' || options.view==='lexique')
       return [{...config,fleDossier:options}]
     return dossierSteps(activity.lesson,unitFor(activity),options).filter(step=>!step.cardSide).map(step=>({
       ...config, fleDossier:{...options,step},

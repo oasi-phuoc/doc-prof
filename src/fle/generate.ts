@@ -1,3 +1,4 @@
+import { titles } from './fide/catalogue'
 import { grammarPages, grammarUnit } from './grammaire/questions'
 import { selectedPracticeBank } from '@/grammaire/curriculum/registry'
 import { audioItems, readingItems } from './comprehension/resources'
@@ -58,6 +59,17 @@ export function generateFle(page: PageConfig, seed: number): {
   title: string; instruction: string; items: MathItem[]; bankQuestionCap?: number
 } {
   const activity = fleActivity(page.exerciseType)
+  const optionsFide = page.fleDossier
+  if (activity && optionsFide?.fide && titles[optionsFide.fide]) {
+    const title = titles[optionsFide.fide]
+    const items = Array.from({length:8},(_,index):MathItem=>({
+      layout:'theory', noPoints:true, answer:'', prompt:title,
+      flePage:{typeId:activity.id,variant:0,dossier:{
+        unit:unitFor(activity),options:optionsFide,part:index>=6?'guide':'bilan',index,count:8,
+      }},
+    }))
+    return {title,instruction:'',items}
+  }
   if (activity?.kind === 'page' && activity.greeting && activity.greeting !== 'lexique') {
     return { title: activity.label, instruction: '', items: [{
       layout: 'theory', answer: '', noPoints: true, prompt: activity.label,

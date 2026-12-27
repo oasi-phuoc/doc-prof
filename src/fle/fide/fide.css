@@ -1,0 +1,11 @@
+.fle-activity.fide { gap:4mm; font-size:13pt; }
+.fide .fide-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3mm 5mm; }
+.fide .fide-grid img { width:100%; height:48mm; object-fit:contain; }
+.fide .fide-grid figcaption { font-size:11pt; }
+.fide .fide-shapes { font:22pt/2 sans-serif; text-align:center; }
+.fle-activity.fide-plan { font-size:11.5pt; line-height:1.32; }
+.fide-plan table { font-size:10.5pt; }
+.fide-plan table :is(td,th) { vertical-align:top; text-align:left; padding:2.5mm 2mm; }
+.fide-plan table :is(td,th):first-child { width:auto; }
+.fide-plan thead { background:#eaf3f9; color:#215783; }
+.fide-plan tbody th { width:20%; }

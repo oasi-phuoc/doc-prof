@@ -1,3 +1,4 @@
+import { FideSheet } from '@/fle/fide/FideSheet'
 import { Salutations } from '@/fle/Salutations'
 import { FleForms } from '@/fle/comprehension/forms'
 import { fitFleContent } from '@/fle/fit-content'
@@ -495,7 +496,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
         </div>
       </div>
     const identityContinuation = dossier?.unit==='identite' && dossier.part==='grammaire' && (dossier.grammarBatch?.offset ?? 0)>0
-    const heading = identityContinuation ? undefined : renderHeading(source)
+    const heading = identityContinuation || dossier?.options.fide ? undefined : renderHeading(source)
     const widthFor = (block:WorksheetBlock) => block.answerLineAutoWidth ? '100%'
       : block.answerLineWidthPx != null ? String(block.answerLineWidthPx)+'px' : undefined
     const lineWidth = !pairedLesson ? widthFor(blocks[0]) : undefined
@@ -511,7 +512,8 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
           ? (i,form)=>actions.onSelectTcfForm!(i-offset,form,source) : undefined,
       }}>
       <FleContent>
-      {pairedLesson && dossier && second ? <article className="fle-paired">
+      {dossier?.options.fide ? <FideSheet id={dossier.options.fide} index={dossier.index} correction={mode==='answers'}/>
+      : pairedLesson && dossier && second ? <article className="fle-paired">
         {[dossier,second].map((face,index)=>{
           const block=blocks[index]
           const width=widthFor(block)
