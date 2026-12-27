@@ -126,3 +126,10 @@ node --test scripts/test-fle-ce-visuels.cjs scripts/test-fle-ce-a1.cjs scripts/t
 3. Vérifiez les bras, les mains, le sens du geste, les regards et les points de contact. Refaites individuellement une scène incorrecte.
 4. Exportez un WebP avec transparence. Contrôlez le détourage sur fond clair et foncé, puis la lisibilité à la taille des trois choix sur la fiche et en niveaux de gris.
 5. Associez le fichier à la notion, au mot ou au parcours. Vérifiez la légende, le son, les autres choix et le corrigé. Une correction dans la banque FLE doit rester locale aux exercices concernés.
+
+### Cartes de rôle à découper
+
+Chaque carte a son propre portrait, généré individuellement dans le décor de la situation. Le fichier `{parcours}-a.webp` représente la personne qui engage la démarche, `-b.webp` son interlocuteur et `-c.webp` la personne qui observe et note une phrase. Imprimer le portrait sur la carte correspondante, à côté de la consigne. Garder le haut du corps et les mains utiles au geste. L’imprévu reste sur une bande séparée.
+
+- Achats (`retour`) · Aya avec la basket, le vendeur et l’observatrice.
+- Transport (`vue`) · Sami, l’opticienne et l’observateur.
