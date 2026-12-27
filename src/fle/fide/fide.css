@@ -27,7 +27,10 @@
 .fide .fide-cut { display:grid; gap:4mm; }
 .fide .fide-cut section { padding:0 0 4mm 3mm; border-bottom:.3mm dashed #43526b; }
 .fide .fide-role { display:grid; grid-template-columns:34mm 1fr; align-items:center; gap:5mm; min-height:44mm; }
-.fide .fide-role img { height:32mm; }
+.fide .fide-portraits { display:grid; gap:1mm; }
+.fide .fide-portraits img { height:32mm; }
+.fide .fide-portraits img:not(:only-child) { height:23mm; }
+.fide .fide-role:nth-child(3) h3 { color:#215783; }
 .fide .fide-role:first-child h3 { color:#116052; }
 .fide .fide-role:nth-child(2) h3 { color:#994213; }
 .fide .fide-receipt {

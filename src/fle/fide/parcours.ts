@@ -1,3 +1,4 @@
+import { greetingScenario } from './greetings'
 import { achats } from './achats'
 import { transport } from './transport'
 
@@ -16,18 +17,23 @@ export type Scenario = {
   theme:string
   start:string
   scenes:[string,string,string,string]
+  order?:[number,number,number,number]
   firstClue:string
   goals:string[]
   priority:string
   words:[nom:string,image:string,définition:string][]
-  listening: { scene:number, script:string, questions:Questions, numbers:string[], dictation:string[] }
+  listening: { scene:number, script:string, questions:Questions, expressions?:boolean, choices:string[], dictation:string[] }
   reading:Questions
   forms:Questions
+  help?:string
+  focus?:string
   partner:string
   reply:string
   success:string
   cards:[string,string,string]
   roles:[string,string]
+  observation?:string
+  twistFor?:'A'|'B'
   twist:string
   outcome:string
   transfer:{ image:string, alt:string, task:string, model:string }
@@ -38,7 +44,12 @@ export type Scenario = {
   follow:string
 }
 
-export const scenarios = {retour:achats, vue:transport}
+export const scenarios = {
+  retour:achats, vue:transport,
+  ecole:greetingScenario('ecole'), visiteur:greetingScenario('visiteur'),
+  nouvelles:greetingScenario('nouvelles'), fermeture:greetingScenario('fermeture'),
+  amis:greetingScenario('amis'),
+}
 export type Situation = keyof typeof scenarios
 
 // Les références des plans renvoient aux feuilles du parcours, même dans un dossier mixte.
@@ -49,10 +60,17 @@ const labels = {
   ads:'Je choisis un opticien', appointment:'Je fixe un rendez-vous',
   directions:'Je comprends les consignes', returnForm:'Je remplis le formulaire de retour',
   agenda:'Je note le rendez-vous', rehearsal:'Je prépare le dialogue',
+  document:'Je lis le document', register:'Je choisis entre tu et vous',
+  message:'Je prépare mon message', exchange:'Je retrouve le dialogue',
   roles:'Je joue la situation', review:'Je me débrouille seul',
 }
 export type Activity = keyof typeof labels
+const greetingActivities:Activity[] = [
+  'story','words','listening','document','register','message','exchange','rehearsal','roles','review',
+]
 export const activities:Record<Situation,Activity[]> = {
+  ecole:greetingActivities, visiteur:greetingActivities, nouvelles:greetingActivities,
+  fermeture:greetingActivities, amis:greetingActivities,
   retour:['story','words','defects','receipt','conditions','listening','returnForm','rehearsal','roles','review'],
   vue:['story','words','listening','ads','appointment','agenda','directions','rehearsal','roles','review'],
 }

@@ -26,7 +26,7 @@ export function CoursePlan({id,index}:{id:Situation,index:number}) {
       <section><h3>Critère de réussite et retour en groupe</h3><p>{session.check}</p></section>
     </> : <>
       <section><h3>Support d’écoute · feuille {activities[id].indexOf('listening')+1}</h3>
-        <p>Lire à deux voix sans montrer le texte. Laisser comparer les premières réponses. Relire avec une pause après chaque réplique.</p>
+        <p>Lire le dialogue sans annoncer les noms ni les indications entre crochets. Laisser comparer les réponses, puis relire avec des pauses.</p>
       </section>
       <p className="fd-note">{listening.script}</p>
       <p><b>Exercice 6</b> · Dicter séparément, hors dialogue, puis faire répéter.<br/>

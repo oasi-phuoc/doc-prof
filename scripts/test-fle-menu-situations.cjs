@@ -68,29 +68,31 @@ for (const type of fleTypes) {
         const url='/lib/images/fle/fide/'+id+'-'+suffix+'.webp'
         assert.ok(printed[8].includes(url) && existsSync(root+'/public'+url),url)
       }
-      for (let page=0;page<student;page++) assert.ok(printed[page].includes((page+1)+' / 10'))
-      if (id==='retour' || id==='vue') {
-        const learner=printed.slice(0,student).join('')
-        assert.ok(!learner.includes('fd-key'))
-        assert.ok(!learner.includes('Corrigé'))
-        assert.ok(printed.slice(0,10).every((s,i)=>s.includes('Exercice '+(i+1)+' / 10')))
-        assert.ok(!learner.includes('Observation individuelle'))
-        assert.ok(printed[8].includes('Carte C · Observation'))
-        assert.ok(learner.includes('Mes progrès'))
-        for (const [,path] of learner.matchAll(/src="(\/lib\/images\/[^"]+)"/g)) {
-          assert.ok(existsSync(root+'/public'+path),path)
-        }
-        if (withCorrections) {
-          assert.ok(printed.slice(10,20).every(s=>s.includes('Corrigé') && s.includes('fd-key')))
-          assert.ok(printed.slice(20,-1).every(s=>s.includes('90 min') && s.includes('Différenciation')))
-          assert.ok(printed.at(-1).includes('Observation individuelle'))
-          assert.ok(printed.at(-1).includes('Support d’écoute · feuille '+(id==='retour'?6:3)))
-        }
-      } else {
+      const learner=printed.slice(0,student).join('')
+      assert.ok(!learner.includes('fd-key'))
+      assert.ok(!learner.includes('Corrigé'))
+      assert.ok(printed.slice(0,10).every((s,i)=>s.includes('Exercice '+(i+1)+' / 10')))
+      assert.ok(!learner.includes('Observation individuelle'))
+      assert.ok(printed[8].includes('Carte C · Observation'))
+      assert.ok(learner.includes('Mes progrès'))
+      for (const [,path] of learner.matchAll(/src="(\/lib\/images\/[^"]+)"/g)) {
+        assert.ok(existsSync(root+'/public'+path),path)
+      }
+      if (withCorrections) {
+        assert.ok(printed.slice(10,20).every(s=>s.includes('Corrigé') && s.includes('fd-key')))
+        assert.ok(printed.slice(20,-1).every(s=>s.includes('90 min') && s.includes('Différenciation') && s.includes('fide-steps')))
+        assert.ok(printed.at(-1).includes('Observation individuelle'))
+        assert.ok(printed.at(-1).includes('Support d’écoute · feuille '+(id==='retour'?6:3)))
+      }
+      if (unit==='salutations') {
         const url='/lib/images/fle/fide/'+id+'-transfert.webp'
         assert.ok(printed[9].includes(url) && existsSync(root+'/public'+url),url)
+        assert.ok(printed[2].includes('Les mots à l’oreille'))
+        assert.ok(printed[4].includes('Notion de grammaire · Tu ou vous ?'))
+        assert.ok(printed[8].includes('Imprévu à donner à '+(id==='fermeture'||id==='amis'?'B':'A')))
+        if (id==='ecole') assert.ok(printed[8].includes('ecole-sam.webp'))
+        if (withCorrections) assert.ok(printed[22].includes('Indicateurs'))
       }
-      if (withCorrections) assert.ok(printed.at(-1).includes('Observation individuelle'))
       for (let n=1;n<=4;n++) {
         const path = '/lib/images/fle/fide/'+id+'-'+n+'.webp'
         assert.ok(printed[0].includes(path) && existsSync(root+'/public'+path),path)

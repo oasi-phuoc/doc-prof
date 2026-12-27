@@ -8,10 +8,10 @@ export const transport:Scenario = {
   firstClue:'Sami cherche le lieu avant de téléphoner.',
   priority:'Je veux apprendre à proposer un autre jour au téléphone.',
   words:[
-    ['les lunettes','tcf/qcm-audit/co306-lunettes-vue-dessine','Je les porte pour mieux voir.'],
-    ['le formulaire','vocabulaire/argent-administration/formulaire','Je le remplis et je le fais compléter.'],
-    ['un œil','vocabulaire/corps/œil','Je peux le fermer pour regarder avec l’autre.'],
-    ['un agenda','vocabulaire/ecole-bureau/agenda','J’y note mes rendez-vous.'],
+    ['les lunettes','/lib/images/tcf/qcm-audit/co306-lunettes-vue-dessine.webp','Je les porte pour mieux voir.'],
+    ['le formulaire','/lib/images/vocabulaire/argent-administration/formulaire.webp','Je le remplis et je le fais compléter.'],
+    ['un œil','/lib/images/vocabulaire/corps/œil.webp','Je peux le fermer pour regarder avec l’autre.'],
+    ['un agenda','/lib/images/vocabulaire/ecole-bureau/agenda.webp','J’y note mes rendez-vous.'],
   ],
   listening:{
     scene:2,
@@ -23,7 +23,7 @@ export const transport:Scenario = {
       ['Quel jour et quelle heure confirme-t-il ?','Jeudi à 16 h 30.'],
       ['Combien coûte le test ? Que faut-il apporter selon l’appel ?','20 francs. Le formulaire et une pièce d’identité.'],
     ],
-    numbers:['9 h ou 19 h','16 h 13 ou 16 h 30','12 ou 20 francs'],
+    choices:['9 h ou 19 h','16 h 13 ou 16 h 30','12 ou 20 francs'],
     dictation:['neuf heures','seize heures treize','vingt francs'],
   },
   reading:[
@@ -38,7 +38,7 @@ export const transport:Scenario = {
     ['Vous voulez connaître le prix.','Combien coûte le test, s’il vous plaît ?'],
     ['Vous ne comprenez pas une consigne.','Pouvez-vous répéter plus lentement ?'],
   ],
-  partner:'Vous venez bien mardi à neuf heures ?',
+  partner:'Votre partenaire demande « Vous venez bien mardi à neuf heures ? »',
   reply:'Non, je viens jeudi à 16 h 30. Vous pouvez vérifier ?',
   success:'Jeudi à 16 h 30, c’est bien ça ?',
   cards:['Sami, client','Opticienne','Observation'],

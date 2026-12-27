@@ -8,10 +8,10 @@ export const achats:Scenario = {
   firstClue:'Aya voit que la semelle se décolle avant de retourner au magasin.',
   priority:'Je veux apprendre à demander un échange en français.',
   words:[
-    ['les baskets','vocabulaire/vetements/baskets','On les porte aux pieds pour faire du sport.'],
-    ['le ticket de caisse','vocabulaire/argent-administration/ticket-de-caisse','Il indique ce que j’ai payé.'],
-    ['la semelle','vocabulaire/vetements/semelle','Elle se trouve sous la chaussure.'],
-    ['la fermeture éclair','vocabulaire/vetements/zipper','Elle sert à ouvrir et à fermer un sac.'],
+    ['les baskets','/lib/images/vocabulaire/vetements/baskets.webp','On les porte aux pieds pour faire du sport.'],
+    ['le ticket de caisse','/lib/images/vocabulaire/argent-administration/ticket-de-caisse.webp','Il indique ce que j’ai payé.'],
+    ['la semelle','/lib/images/vocabulaire/vetements/semelle.webp','Elle se trouve sous la chaussure.'],
+    ['la fermeture éclair','/lib/images/vocabulaire/vetements/zipper.webp','Elle sert à ouvrir et à fermer un sac.'],
   ],
   reading:[
     ['Quand Aya a-t-elle acheté ses baskets ?','Le 12 mai à 14 h 30.'],
@@ -29,7 +29,7 @@ export const achats:Scenario = {
       ['Quelles sont les deux solutions proposées ?','Un échange ou un remboursement.'],
       ['Que choisit Aya ? Précisez la pointure.','Elle choisit un échange en pointure 38.'],
     ],
-    numbers:['38 ou 39','15 ou 50 francs','le 2 ou le 12 mai'],
+    choices:['38 ou 39','15 ou 50 francs','le 2 ou le 12 mai'],
     dictation:['trente-neuf','cinquante francs','le deux mai'],
   },
   forms:[
@@ -38,7 +38,7 @@ export const achats:Scenario = {
     ['Vous demandez une autre paire.','Je voudrais les échanger, s’il vous plaît.'],
     ['Le vendeur parle trop vite.','Pouvez-vous répéter plus lentement ?'],
   ],
-  partner:'Vous avez dit du 39, c’est bien ça ?',
+  partner:'Votre partenaire demande « Vous avez dit du 39, c’est bien ça ? »',
   reply:'Non, je fais du 38. Avez-vous cette pointure ?',
   success:'Je voudrais les échanger, s’il vous plaît.',
   cards:['Aya, cliente','Vendeur','Observation'],

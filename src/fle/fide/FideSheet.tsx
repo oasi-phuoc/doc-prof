@@ -1,6 +1,6 @@
-import { GreetingSheet } from './GreetingSheet'
+import { GreetingActivity } from './GreetingActivity'
 import { Progress } from './Progress'
-import { titles, type Parcours } from './catalogue'
+import { titles } from './catalogue'
 import { activities, activityTitle, scenarios, sheetCounts, type Situation } from './parcours'
 import { CoursePlan } from './Plan'
 import { Lines, Prompts, Task } from './Exercises'
@@ -8,10 +8,9 @@ import { ShopActivity } from './ShopActivity'
 import { TravelActivity } from './TravelActivity'
 import './fide.css'
 
-type Props = {id:Parcours,index:number,correction:boolean}
+type Props = {id:Situation,index:number,correction:boolean}
 
 export function FideSheet({id,index,correction,hasTitle}:Props & {hasTitle?:boolean}) {
-  if (id!=='retour' && id!=='vue') return <GreetingSheet id={id} index={index} correction={correction}/>
   const {student}=sheetCounts(id)
   if (index>=student) return <CoursePlan id={id} index={index-student}/>
   const activity=activities[id][index]
@@ -23,7 +22,7 @@ export function FideSheet({id,index,correction,hasTitle}:Props & {hasTitle?:bool
   </article>
 }
 
-function StudentActivity({id,index,correction}:Props & {id:Situation}) {
+function StudentActivity({id,index,correction}:Props) {
   const scenario=scenarios[id]
   const {scenes,goals,words,listening,transfer}=scenario
   const scene=(n:number)=><img src={'/lib/images/fle/fide/'+id+'-'+n+'.webp'} alt={scenes[n-1]}/>
@@ -32,7 +31,7 @@ function StudentActivity({id,index,correction}:Props & {id:Situation}) {
     case 'story': return <>
       <p className="fd-note">{scenario.start}</p>
       <p><b className="fle-num">1.</b> Observez les quatre images. Numérotez-les de 1 à 4.</p>
-      <div className="fide-grid">{[3,1,4,2].map(n=><figure key={n}>{scene(n)}
+      <div className="fide-grid">{(scenario.order ?? [3,1,4,2]).map(n=><figure key={n}>{scene(n)}
         <figcaption>{correction ? <b className="fd-key">{n} · {scenes[n-1]}</b> : 'N° ……'}</figcaption>
       </figure>)}</div>
       <Task n={2} title="À trois, racontez l’histoire.">
@@ -53,7 +52,7 @@ function StudentActivity({id,index,correction}:Props & {id:Situation}) {
         <p>Écrivez sous chaque image le mot qui convient.</p>
         <p className="fd-note">{[3,2,0,1].map(i=>words[i][0]).join('　·　')}</p>
         <div className="fide-objects">{words.map(([word,image],i)=><figure key={word}>
-          <img src={'/lib/images/'+image+'.webp'} alt={correction?word:'Illustration '+'ABCD'[i]}/>
+          <img src={image} alt={correction?word:'Illustration '+'ABCD'[i]}/>
           <figcaption>{'ABCD'[i]}　{correction ? <b className="fd-key">{word}</b> : <span className="fide-word-line"/>}</figcaption>
         </figure>)}</div>
       </Task>
@@ -68,25 +67,25 @@ function StudentActivity({id,index,correction}:Props & {id:Situation}) {
           <b>Deuxième écoute.</b> Notez les détails pour les questions 3 à 5.</p>
       </div>
       <Prompts rows={listening.questions} correction={correction}/>
-      <Task n={6} title="Les nombres à l’oreille">
-        <p>Écoutez trois nouveaux nombres. Entourez ce que vous entendez.</p>
-        <div className="fd-note">{listening.numbers.join('　 /　 ')}</div>
+      <Task n={6} title={listening.expressions?'Les mots à l’oreille':'Les nombres à l’oreille'}>
+        <p>Écoutez trois {listening.expressions?'expressions':'nouveaux nombres'}. Entourez ce que vous entendez.</p>
+        <div className="fd-note">{listening.choices.join('　·　')}</div>
         {correction && <p className="fd-key">{listening.dictation.join('　·　')}</p>}
       </Task>
       <Task n={7} title="Un doute ?">
-        <p>À deux, changez un nombre. Vérifiez avec « Vous avez dit… ? ».</p>
+        <p>À deux, changez un {listening.expressions?'mot':'nombre'}. Vérifiez avec « Vous avez dit… ? ».</p>
       </Task>
     </>
     case 'rehearsal': return <>
-      <p className="fd-note">Pour demander poliment, commencez par « Je voudrais… » ou « Est-ce que je peux… ? ». Pensez à remercier.</p>
+      <p className="fd-note">{scenario.help ?? 'Pour demander poliment, commencez par « Je voudrais… » ou « Est-ce que je peux… ? ». Pensez à remercier.'}</p>
       <p><b>Que dites-vous ?</b> Écrivez une phrase pour chaque situation.</p>
       <Prompts rows={scenario.forms} correction={correction}/>
-      <Task n={5} title="Corrigez une erreur.">
-        <p>Votre partenaire demande « {scenario.partner} »</p>
+      <Task n={5} title="Vérifiez une information.">
+        <p>{scenario.partner}</p>
         <Lines count={2} answer={correction && scenario.reply}/>
       </Task>
       <Task n={6} title="Entraînez-vous à deux.">
-        <p>Cachez les phrases. Saluez, expliquez votre demande et écoutez la réponse. Changez un détail, puis inversez les rôles.</p>
+        <p>Cachez les phrases. {scenario.focus ?? 'Saluez, expliquez votre demande et écoutez la réponse.'} Changez un détail, puis inversez les rôles.</p>
         <p>Notez une expression utile entendue chez votre partenaire.</p>
         <Lines answer={correction && 'Exemple possible · Vous pouvez répéter, s’il vous plaît ?'}/>
       </Task>
@@ -95,20 +94,23 @@ function StudentActivity({id,index,correction}:Props & {id:Situation}) {
       <p>Découpez les cartes. Lisez seulement votre rôle. La personne qui observe garde l’imprévu pour le deuxième tour.</p>
       <div className="fide-cut">
         {scenario.cards.map((name,i)=><section key={name} className="fide-role">
-          <img src={'/lib/images/fle/fide/'+id+'-'+'abc'[i]+'.webp'} alt={name}/>
+          <div className="fide-portraits">
+            <img src={'/lib/images/fle/fide/'+id+'-'+'abc'[i]+'.webp'} alt={name}/>
+            {id==='ecole' && i===1 && <img src="/lib/images/fle/fide/ecole-sam.webp" alt="Sam"/>}
+          </div>
           <div><h3>Carte {'ABC'[i]} · {name}</h3>
             {i<2 ? <p>{scenario.roles[i]}</p> : <>
-              <p>Écoutez sans interrompre. Faites redire la décision aux deux partenaires. Notez une phrase réussie.</p>
+              <p>Écoutez sans interrompre. {scenario.observation ?? 'Faites redire la décision aux deux partenaires.'} Notez une phrase réussie.</p>
               <Lines answer={correction && scenario.success}/>
             </>}
           </div>
         </section>)}
-        <section><h3>Deuxième tour · Imprévu à donner à B</h3>
+        <section><h3>Deuxième tour · Imprévu à donner à {scenario.twistFor ?? 'B'}</h3>
           <p>{scenario.twist}</p>
           {correction && <p className="fd-key">Réponse possible · {scenario.outcome}</p>}
         </section>
       </div>
-      <p><b>Changez de rôle.</b> Rejouez sans aide. À la fin, chacun doit avoir joué le rôle du client.</p>
+      <p><b>Changez de rôle.</b> Rejouez sans aide. À la fin, chacun doit avoir joué le rôle A.</p>
     </>
     case 'review': return <>
       <div className="fd-media"><img src={'/lib/images/'+transfer.image+'.webp'} alt={transfer.alt}/>
@@ -128,6 +130,9 @@ function StudentActivity({id,index,correction}:Props & {id:Situation}) {
         <Lines answer={correction && 'Réponse personnelle en lien avec l’objectif choisi.'}/>
       </Task>
     </>
+    case 'document': case 'register': case 'message': case 'exchange':
+      if (id!=='retour' && id!=='vue') return <GreetingActivity id={id} activity={activity} correction={correction}/>
+      break
     case 'receipt': case 'conditions': case 'defects': case 'returnForm':
       return <ShopActivity activity={activity} correction={correction}/>
     case 'ads': case 'appointment': case 'agenda': case 'directions':

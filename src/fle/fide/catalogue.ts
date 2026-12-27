@@ -1,4 +1,4 @@
-import { sheetCounts } from './parcours'
+export { sheetCounts as pageCounts } from './parcours'
 import additions from './propositions.json'
 
 export const titles = {
@@ -11,10 +11,6 @@ export const titles = {
   vue: 'Passer le test de vue pour le permis de conduire',
 }
 export type Parcours = keyof typeof titles
-
-export function pageCounts(id:Parcours) {
-  return id==='vue' || id==='retour' ? sheetCounts(id) : {student:10, total:13}
-}
 
 export const ready: Partial<Record<string,Parcours[]>> = {
   salutations:['ecole','visiteur','nouvelles','fermeture','amis'],
