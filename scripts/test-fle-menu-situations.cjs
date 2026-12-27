@@ -32,6 +32,21 @@ for (const type of fleTypes) {
   assert.ok(menu.situations.planned.length + ids.length >= 4,key)
   const choices = fleExerciseChoices(menu).items.filter(item=>item.category==='Mise en situation')
   assert.deepEqual(choices.map(i=>i.label),ids.map(id=>titles[id]),key)
+  if (unit==='salutations') {
+    assert.equal(choices.length,5)
+    assert.equal(menu.situations.planned.length,0)
+    const domain = type.topic.slice(0,6)
+    const pages = selectedFlePages(domain,{...defaultPage(domain),...block},choices.map(({id})=>({id})),()=>({}))
+    assert.deepEqual(pages.map(page=>page.fleDossier.fide),ids)
+    const sheets = buildWorksheets(JSON.parse(JSON.stringify(pages)),42)
+    assert.equal(sheets.length,65)
+    for (const [i,sheet] of sheets.entries()) {
+      const dossier = sheet.items[0].flePage.dossier
+      assert.equal(dossier.options.fide,ids[Math.floor(i/13)])
+      assert.equal(dossier.index,i%13)
+      assert.equal(isFleGuide(sheet),i%13>=10)
+    }
+  }
   if (!ids.length) assert.ok(menu.pending,key)
   for (const [position,id] of ids.entries()) {
     checked.add(unit)
@@ -118,12 +133,29 @@ console.log(expected.length,'situations vérifiées, dont',unique.size,'à conce
 
 const { lessons } = load(root + '/src/fle/fide/salutations')
 const { situationsA1 } = require('../docs/grammaire/illustrations-fle.json')
+const { ateliers } = load(root + '/src/fle/fide/atelier')
+const { greetingWords } = load(root + '/src/fle/salutations')
 const originals = new Set()
+for (const id of ['vue','retour']) for (const role of 'abc') {
+  const name = id+'-'+role
+  assert.ok(existsSync(root+'/public/lib/images/fle/fide/'+name+'.webp'))
+  assert.match(situationsA1[name],/^[0-9a-f]{64}$/)
+  originals.add(situationsA1[name])
+}
+assert.equal(originals.size,6)
 for (const [id,lesson] of Object.entries(lessons)) {
   assert.ok(ready.salutations.includes(id))
+  const atelier = ateliers[id]
+  assert.deepEqual([...atelier.order].sort(),[1,2,3])
+  for (const [options,word] of atelier.sounds) assert.ok(options.split(' / ').includes(word))
+  for (const word of atelier.lexicon) {
+    const entry = greetingWords.find(item=>item.word===word)
+    assert.ok(entry && existsSync(root+'/public'+entry.image),word)
+  }
   assert.deepEqual([...lesson.order].sort(),[1,2,3,4])
   assert.ok(lesson.order.includes(lesson.listenImage))
   for (const n of [...lesson.order,'a','b','c','transfert',...(id==='ecole'?['sam']:[])]) {
+    assert.ok(existsSync(root+'/public/lib/images/fle/fide/'+id+'-'+n+'.webp'))
     const hash = situationsA1[id+'-'+n]
     assert.match(hash,/^[0-9a-f]{64}$/)
     assert.ok(!originals.has(hash),id)
