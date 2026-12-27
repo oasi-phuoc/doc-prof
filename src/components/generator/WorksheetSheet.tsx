@@ -512,7 +512,9 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
           ? (i,form)=>actions.onSelectTcfForm!(i-offset,form,source) : undefined,
       }}>
       <FleContent>
-      {dossier?.options.fide ? <FideSheet id={dossier.options.fide} index={dossier.index} correction={mode==='answers'}/>
+      {dossier?.options.fide ? <FideSheet id={dossier.options.fide} index={dossier.index}
+        hasTitle={showHeader && (!institutional.documentTitle.trim() || institutional.documentTitle.trim()===lessonTitle)}
+        correction={mode==='answers'}/>
       : pairedLesson && dossier && second ? <article className="fle-paired">
         {[dossier,second].map((face,index)=>{
           const block=blocks[index]

@@ -1,11 +1,53 @@
-.fle-activity.fide { gap:4mm; font-size:13pt; }
+.fle-activity.fle-dossier.fide {
+  gap:4mm;
+  font-size:13pt;
+  line-height:1.35;
+  --fle-writing-space:10mm;
+}
+.fide header { color:var(--fle-ink); }
+.fide header > span { white-space:nowrap; }
+.fide .fd-note { padding:3mm 4mm; }
+.fide .fd-questions { gap:3mm; }
+.fide section > .fd-questions, .fide section > .fd-note { margin-top:2mm; }
+.fide section > .fd-note + p { margin-top:2mm; }
+.fide .fide-answer {
+  padding:1mm 0;
+  min-height:var(--fle-writing-space);
+  border-bottom:.25mm solid var(--fle-ink);
+}
 .fide .fide-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3mm 5mm; }
-.fide .fide-grid img { width:100%; height:48mm; object-fit:contain; }
+.fide .fide-grid img { width:100%; height:46mm; object-fit:contain; }
 .fide .fide-grid figcaption { font-size:11pt; }
-.fide .fide-shapes { font:22pt/2 sans-serif; text-align:center; }
-.fle-activity.fide-plan { font-size:11.5pt; line-height:1.32; }
-.fide-plan table { font-size:10.5pt; }
-.fide-plan table :is(td,th) { vertical-align:top; text-align:left; padding:2.5mm 2mm; }
-.fide-plan table :is(td,th):first-child { width:auto; }
-.fide-plan thead { background:#eaf3f9; color:#215783; }
-.fide-plan tbody th { width:20%; }
+.fide .fide-checklist { margin-top:2mm; display:grid; gap:1mm; }
+.fide .fide-objects { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin-block:2mm; }
+.fide .fide-objects img { height:28mm; }
+.fide .fide-objects figcaption { font-size:11pt; width:100%; }
+.fide .fide-word-line { display:inline-block; width:76%; border-bottom:.25mm solid var(--fle-ink); }
+.fide .fide-match { display:grid; grid-template-columns:10mm 1fr; margin-top:1mm; }
+.fide .fide-cut { display:grid; gap:4mm; }
+.fide .fide-cut section { padding:0 0 4mm 3mm; border-bottom:.3mm dashed #43526b; }
+.fide .fide-role { display:grid; grid-template-columns:34mm 1fr; align-items:center; gap:5mm; min-height:44mm; }
+.fide .fide-role img { height:32mm; }
+.fide .fide-role:first-child h3 { color:#116052; }
+.fide .fide-role:nth-child(2) h3 { color:#994213; }
+.fide .fide-receipt {
+  width:110mm; margin:0 auto; padding:2.5mm 5mm; text-align:center;
+  border-block:.4mm dashed currentColor; font-size:12pt; font-variant-numeric:tabular-nums;
+}
+.fide .fide-receipt div { display:flex; justify-content:space-between; }
+.fide .fide-receipt div:last-child { border-top:.25mm solid; margin-top:1mm; }
+.fide .fide-fields { margin-block:2mm; }
+.fide .fide-fields > div { display:grid; grid-template-columns:48mm 1fr; align-items:end; }
+.fide .fide-shapes { display:grid; grid-template-columns:12mm repeat(3,1fr); align-items:center; font:26pt/1.3 sans-serif; text-align:center; }
+.fide .fide-shapes span:nth-child(4n+1) { font-size:12pt; font-weight:700; }
+.fide table :is(td,th) { padding:2mm; }
+.fide table thead { background:#eaf3f9; color:#215783; }
+.fle-activity.fle-dossier.fide-plan { font-size:11.5pt; line-height:1.33; gap:4.5mm; }
+.fide-plan table { font-size:11pt; }
+.fide-plan table :is(td,th) { padding:2.5mm 2mm; }
+.fide-plan table.fide-steps { table-layout:fixed; font-size:10.5pt; }
+.fide-plan .fide-steps :is(td,th) { vertical-align:top; text-align:left; padding:2.5mm 1.6mm; }
+.fide-plan .fide-steps :is(td,th):first-child { width:19%; }
+.fide-plan .fide-steps th:last-child { width:20%; }
+.fide-plan .fide-steps tbody th { color:#215783; }
+.fide-plan table:not(.fide-steps) tbody td+td { border-left:.25mm solid #acc7d5; }

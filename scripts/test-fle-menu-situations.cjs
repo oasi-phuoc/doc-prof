@@ -54,9 +54,8 @@ for (const type of fleTypes) {
     const pages = selectedFlePages(domain,{...defaultPage(domain),...block},[{id:choices[position].id}],()=>({}))
     assert.equal(pages.length,1)
     const sheets = buildWorksheets(JSON.parse(JSON.stringify(pages)),42)
-    const legacy = id==='retour' || id==='vue'
-    const student = legacy ? 6 : 10
-    const total = legacy ? 8 : 13
+    const student = 10
+    const total = id==='retour' ? 15 : 13
     assert.equal(sheets.length,total)
     for (const withCorrections of [false,true]) {
       const revision = { worksheets:sheets, pairs:null, withCorrections, seed:42, imageSources:{}, fontScale:1,
@@ -65,12 +64,31 @@ for (const type of fleTypes) {
       const printed = html.split('class="worksheet-sheet').slice(1)
       assert.equal(printed.length,withCorrections ? student+total : student)
       assert.equal(html.includes('Plan de cours'),withCorrections)
-      if (!legacy) {
-        for(const suffix of ['a','b','c','transfert']) {
-          const url='/lib/images/fle/fide/'+id+'-'+suffix+'.webp'
-          assert.ok(printed[suffix==='transfert'?9:8].includes(url) && existsSync(root+'/public'+url),url)
+      for (const suffix of ['a','b','c']) {
+        const url='/lib/images/fle/fide/'+id+'-'+suffix+'.webp'
+        assert.ok(printed[8].includes(url) && existsSync(root+'/public'+url),url)
+      }
+      for (let page=0;page<student;page++) assert.ok(printed[page].includes((page+1)+' / 10'))
+      if (id==='retour' || id==='vue') {
+        const learner=printed.slice(0,student).join('')
+        assert.ok(!learner.includes('fd-key'))
+        assert.ok(!learner.includes('Corrigé'))
+        assert.ok(printed.slice(0,10).every((s,i)=>s.includes('Exercice '+(i+1)+' / 10')))
+        assert.ok(!learner.includes('Observation individuelle'))
+        assert.ok(printed[8].includes('Carte C · Observation'))
+        assert.ok(learner.includes('Mes progrès'))
+        for (const [,path] of learner.matchAll(/src="(\/lib\/images\/[^"]+)"/g)) {
+          assert.ok(existsSync(root+'/public'+path),path)
         }
-        for (let page=0;page<student;page++) assert.ok(printed[page].includes((page+1)+' / 10'))
+        if (withCorrections) {
+          assert.ok(printed.slice(10,20).every(s=>s.includes('Corrigé') && s.includes('fd-key')))
+          assert.ok(printed.slice(20,-1).every(s=>s.includes('90 min') && s.includes('Différenciation')))
+          assert.ok(printed.at(-1).includes('Observation individuelle'))
+          assert.ok(printed.at(-1).includes('Support d’écoute · feuille '+(id==='retour'?6:3)))
+        }
+      } else {
+        const url='/lib/images/fle/fide/'+id+'-transfert.webp'
+        assert.ok(printed[9].includes(url) && existsSync(root+'/public'+url),url)
       }
       if (withCorrections) assert.ok(printed.at(-1).includes('Observation individuelle'))
       for (let n=1;n<=4;n++) {
