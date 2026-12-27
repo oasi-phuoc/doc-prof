@@ -1,3 +1,5 @@
+import additions from './propositions.json'
+
 export const titles = {
   retour: 'Rapporter un article défectueux au magasin',
   vue: 'Passer le test de vue pour le permis de conduire',
@@ -9,7 +11,7 @@ export const ready: Partial<Record<string,Parcours>> = {
   savA2:'retour', autoA2:'vue',
 }
 
-// Une intention concrète par sous-thème. Les projets ne créent aucune page vide.
+// Projet initial de chaque sous-thème. Les projets ne créent aucune page vide.
 const projects: Record<string,string> = {
   salutations:'Saluer son professeur puis retrouver un ami devant l’école',
   identite:'Faire corriger son nom sur une carte de cours',
@@ -162,4 +164,17 @@ const projects: Record<string,string> = {
 }
 export function proposal(unit:string,label:string) {
   return projects[unit] ?? label.replace(/^\d+\. /,'')
+}
+
+const extensions: Partial<Record<string,{ grammar:string, tasks:string[] }>> = additions
+
+export function situationsFor(unit:string,label:string) {
+  const available = ready[unit]
+  const extra = extensions[unit]
+  const tasks = extra?.tasks ?? []
+  return {
+    grammar: extra?.grammar,
+    available: available && titles[available],
+    planned: available ? tasks : [proposal(unit,label), ...tasks],
+  }
 }

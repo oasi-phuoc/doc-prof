@@ -1,4 +1,4 @@
-import { proposal, ready, titles } from '@/fle/fide/catalogue'
+import { situationsFor } from '@/fle/fide/catalogue'
 import { libelleMot } from '@/fle/vocabulaire/articles'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { writingBank } from '@/fle/ecriture/bank'
@@ -216,13 +216,12 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
             </div>
           })}
           {category==='Mise en situation' && <div className="fle-pick-group">
-            {menu.pending && <p>{menu.pending} · À concevoir</p>}
-            <details className="fide-list"><summary>Situations du thème</summary>
-              {Array.from(menu.units,([id,name])=>{
-                const key = ready[id]
-                return <p key={id}><b>{name}</b><br/>{key ? titles[key] : proposal(id || menu.topic,name)+' · À concevoir'}</p>
-              })}
-            </details>
+            <SituationIdeas situations={menu.situations} filter={filter}/>
+            {menu.units.size>1 && <details className="fide-list" open={filter ? true : undefined}>
+              <summary>Autres situations du thème</summary>
+              {Array.from(menu.units,([id,name])=>id===menu.unit ? null :
+                <SituationIdeas key={id} name={name} filter={filter} situations={situationsFor(id || menu.topic,name)}/>)}
+            </details>}
           </div>}
           {!visible.length && !numbers.length && category!=='Mise en situation' && <p>{filter?'Aucun résultat.':'Aucun exercice pour ce sous-thème.'}</p>}
         </section>
@@ -249,4 +248,23 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
     </div>
     </>}
   </ExercisePicker>
+}
+
+function SituationIdeas({situations,name,filter}:{
+  situations:FleMenu['situations'], name?:string, filter:string
+}) {
+  const {grammar,available,planned} = situations
+  const matches = (task:string)=>normalize([name,grammar,task].join(' ')).includes(filter)
+  const tasks = planned.filter(matches)
+  // Le parcours actif a déjà sa case à cocher dans la liste des exercices.
+  const existing = name && available && matches(available) ? available : undefined
+  if (!tasks.length && !existing) return null
+  return <div className="fide-ideas">
+    {name && <b>{name}</b>}
+    {grammar && <div>Grammaire · {grammar}</div>}
+    {existing && <div>{existing} · Disponible</div>}
+    {!!tasks.length && <><strong>À concevoir</strong>
+      <ul>{tasks.map(task=><li key={task}>{task}</li>)}</ul>
+    </>}
+  </div>
 }

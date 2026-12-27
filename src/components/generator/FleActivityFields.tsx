@@ -91,8 +91,8 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
       {Array.from(units,([id,label])=><option key={id} value={id}>{label}</option>)}
     </SelectBox>
     <SelectBox label="Thématique" value={category} onChange={name=>change(all.find(o=>o.category === name))}>
-      {menu.pending && <option disabled>Mise en situation · {menu.pending} — à concevoir</option>}
       {groups.map(name=><option key={name} value={name}>{name}</option>)}
+      {menu.situations.planned.map(task=><option disabled key={task} value={task}>Mise en situation · {task} — à concevoir</option>)}
     </SelectBox>
     <SelectBox label={category === 'Grammaire' ? 'Notion' : 'Rubrique'} value={section}
       onChange={name=>change(all.find(o=>o.category === category && o.section === name))}>

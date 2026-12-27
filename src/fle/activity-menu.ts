@@ -1,4 +1,4 @@
-import { ready, titles as fideTitles, proposal } from './fide/catalogue'
+import { ready, titles as fideTitles, situationsFor } from './fide/catalogue'
 import { greetingExercises, greetingUnit } from './salutations'
 import { identityAnswerTypeLabel } from './grammaire/expressions-identite'
 import { writingVersion } from './ecriture/bank'
@@ -215,7 +215,8 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
   const legacy = activeChoice(original,block)
   const items = original.filter(i=>i.category!==situationCategory)
   const fide = ready[unit]
-  const pending = fide ? undefined : proposal(unit || topic,units.get(unit) ?? topic)
+  const ideas = situationsFor(unit || topic,units.get(unit) ?? topic)
+  const pending = fide ? undefined : ideas.planned[0]
   if (fide) items.push({id:'fide-'+fide, label:fideTitles[fide], category:situationCategory,
     section:'Parcours du quotidien', type:original[0].type, options:{part:'bilan',fide}})
   // Les anciens dossiers restent consultables sans proposer leurs activités à la création.
@@ -224,7 +225,7 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
   const groups = categories.filter(name=>items.some(i=>i.category === name))
   const group = items.filter(i=>i.category === current.category)
   const sections = [...new Set(group.map(i=>i.section))]
-  return {topic,units,unit,items,pending,current,groups,sections,types:group.filter(i=>i.section === current.section)}
+  return {topic,units,unit,items,pending,situations:ideas,current,groups,sections,types:group.filter(i=>i.section === current.section)}
 }
 
 export type FleMenu = ReturnType<typeof fleMenu>

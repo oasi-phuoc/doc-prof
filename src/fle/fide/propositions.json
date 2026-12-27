@@ -1,0 +1,1371 @@
+{
+  "salutations": {
+    "grammar": "Choisir tu ou vous selon la personne",
+    "tasks": [
+      "Accueillir un visiteur inconnu et l’accompagner à l’accueil",
+      "Prendre des nouvelles d’un camarade malade puis proposer de l’aide",
+      "Dire au revoir aux visiteurs à la fermeture du centre",
+      "Présenter deux amis à son professeur en passant de tu à vous"
+    ]
+  },
+  "identite": {
+    "grammar": "Dire son nom et son âge",
+    "tasks": [
+      "Épeler son nom pour retirer un colis",
+      "Retrouver son badge parmi des homonymes",
+      "Vérifier son âge pour rejoindre un groupe sportif",
+      "Dicter ses coordonnées pour recevoir une attestation"
+    ]
+  },
+  "nationalites": {
+    "grammar": "Accorder être et la nationalité",
+    "tasks": [
+      "Former des binômes qui parlent une langue commune",
+      "Corriger les nationalités sur les portraits de la classe",
+      "Trouver un interprète pour un visiteur",
+      "Créer une carte des pays représentés dans le groupe"
+    ]
+  },
+  "metiers": {
+    "grammar": "Accorder le métier avec la personne",
+    "tasks": [
+      "Orienter un client vers le bon professionnel",
+      "Associer chaque intervenante à son métier sur une affiche",
+      "Interroger un artisan pour présenter son travail",
+      "Choisir un atelier de découverte selon ses goûts"
+    ]
+  },
+  "a1-l02": {
+    "grammar": "Choisir le possessif selon le nom",
+    "tasks": [
+      "Indiquer qui vient chercher son enfant",
+      "Légender une photo pour un album familial",
+      "Retrouver les propriétaires des affaires de la famille",
+      "Présenter son frère à une famille d’accueil"
+    ]
+  },
+  "etatCivil": {
+    "grammar": "Accorder être et l’état civil",
+    "tasks": [
+      "Signaler un changement d’état civil à son assurance",
+      "Vérifier le profil familial de deux personnages avant une inscription",
+      "Expliquer à une association qui vit dans son foyer"
+    ]
+  },
+  "parente": {
+    "grammar": "Employer mon devant une voyelle et mes au pluriel",
+    "tasks": [
+      "Reconstituer un arbre familial avec un cousin",
+      "Présenter les invités à un mariage",
+      "Identifier la personne à prévenir pour chaque enfant",
+      "Enregistrer une légende pour une ancienne photo de famille"
+    ]
+  },
+  "portrait": {
+    "grammar": "Choisir être ou avoir pour décrire",
+    "tasks": [
+      "Décrire un enfant perdu au poste d’accueil",
+      "Guider un portraitiste pour dessiner un visage",
+      "Identifier le témoin d’un incident sur une photo de groupe",
+      "Choisir un modèle de coupe et le décrire au coiffeur"
+    ]
+  },
+  "dateInvitation": {
+    "grammar": "Distinguer le jour du mois et de l’année",
+    "tasks": [
+      "Inscrire les anniversaires sur le calendrier commun",
+      "Repérer la date limite pour rendre un livre",
+      "Corriger une année de naissance sur un formulaire",
+      "Trouver deux jours de congé communs"
+    ]
+  },
+  "saisons": {
+    "grammar": "Choisir la préposition de la saison",
+    "tasks": [
+      "Choisir la saison pour visiter un verger",
+      "Classer les vêtements à donner selon la saison",
+      "Placer quatre fêtes sur une roue des saisons",
+      "Préparer un calendrier de jardinage avec un voisin"
+    ]
+  },
+  "heureInvitation": {
+    "grammar": "Accorder heure et annoncer un rendez-vous",
+    "tasks": [
+      "Régler le réveil pour le premier bus",
+      "Faire corriger une horloge arrêtée à l’accueil",
+      "Lire deux cadrans pour choisir une permanence ouverte",
+      "Dicter les heures de relève à un collègue"
+    ]
+  },
+  "a1-l03": {
+    "grammar": "Mettre une invitation à la forme négative",
+    "tasks": [
+      "Refuser une sortie et proposer une autre date",
+      "Vérifier si un accompagnant peut venir",
+      "Écrire une invitation avec un lieu et une heure",
+      "Annuler une fête et prévenir les invités"
+    ]
+  },
+  "buffet": {
+    "grammar": "Conjuguer apporter et partager au présent",
+    "tasks": [
+      "Établir la liste des courses à partir des plats promis",
+      "Organiser une table sans viande",
+      "Accueillir deux invités de plus en partageant les portions",
+      "Étiqueter les plats avec le nom des personnes qui les apportent"
+    ]
+  },
+  "adresse": {
+    "grammar": "Reprendre un nom déjà présenté",
+    "tasks": [
+      "Faire suivre son courrier après un déménagement",
+      "Remettre une lettre au bon voisin",
+      "Compléter une enveloppe à partir d’un message vocal",
+      "Identifier l’entrée correcte parmi deux bâtiments"
+    ]
+  },
+  "logements": {
+    "grammar": "Présenter un logement avec un article indéfini",
+    "tasks": [
+      "Choisir un logement pour une famille de quatre personnes",
+      "Déposer une annonce de colocation",
+      "Trouver un hébergement accessible sans escalier",
+      "Demander une solution provisoire après un dégât des eaux"
+    ]
+  },
+  "a1-l04": {
+    "grammar": "Accorder l’article défini et élider",
+    "tasks": [
+      "Dessiner le plan du logement décrit au téléphone",
+      "Choisir où installer le bureau partagé",
+      "Indiquer les pièces à nettoyer avant la remise des clés",
+      "Vérifier sur une annonce la présence d’un balcon et d’une cave"
+    ]
+  },
+  "a1-l05": {
+    "grammar": "Conjuguer pouvoir et garder l’infinitif",
+    "tasks": [
+      "Demander à utiliser le four du foyer",
+      "Montrer comment démarrer le lave-vaisselle",
+      "Vérifier quels appareils fonctionnent pendant une coupure de gaz",
+      "Trouver un appareil à emprunter pour préparer un repas"
+    ]
+  },
+  "reparateurs": {
+    "grammar": "Conjuguer venir au présent",
+    "tasks": [
+      "Choisir qui appeler pour une serrure bloquée",
+      "Préparer un avis de passage pour les voisins",
+      "Organiser la remise des clés au réparateur",
+      "Vérifier qui vient terminer un chantier"
+    ]
+  },
+  "pannes": {
+    "grammar": "Conjuguer prendre au présent",
+    "tasks": [
+      "Décider qui prend en charge une vitre cassée",
+      "Signaler au concierge les pièces sans chauffage",
+      "Faire une liste des défauts lors de l’entrée dans le logement",
+      "Prendre une photo utile et la décrire au dépanneur"
+    ]
+  },
+  "a1-l06": {
+    "grammar": "Donner une consigne avec vous",
+    "tasks": [
+      "Indiquer le local à vélos à un locataire",
+      "Rédiger les consignes pour sortir les poubelles",
+      "Organiser le nettoyage de l’escalier",
+      "Expliquer comment ouvrir la porte avec l’interphone"
+    ]
+  },
+  "qualites": {
+    "grammar": "Accorder une qualité et donner un conseil",
+    "tasks": [
+      "Recommander une personne fiable pour garder les clés",
+      "Trouver un voisin patient pour aider un débutant",
+      "Composer un mot de remerciement pour une voisine serviable"
+    ]
+  },
+  "voisinage": {
+    "grammar": "Passer de la consigne à l’interdiction",
+    "tasks": [
+      "Libérer une sortie encombrée de vélos",
+      "Établir les règles du jardin commun",
+      "Expliquer les horaires autorisés pour les travaux",
+      "Faire respecter le tri des déchets sans créer de conflit"
+    ]
+  },
+  "animaux": {
+    "grammar": "Adapter une consigne au destinataire",
+    "tasks": [
+      "Préparer une fiche de promenade pour un chien",
+      "Faire une annonce pour retrouver un animal perdu",
+      "Demander l’autorisation d’adopter un lapin",
+      "Montrer à deux enfants comment nourrir les poissons"
+    ]
+  },
+  "vieClasse": {
+    "grammar": "Passer de tu à vous à l’impératif",
+    "tasks": [
+      "Rédiger la charte des téléphones en classe",
+      "Organiser le rangement en fin de cours",
+      "Expliquer à un binôme comment travailler en silence",
+      "Faire entrer un retardataire sans interrompre le cours"
+    ]
+  },
+  "a1-l07": {
+    "grammar": "Interroger sur le moment",
+    "tasks": [
+      "Choisir un cours compatible avec son travail",
+      "Demander quand rattraper une leçon annulée",
+      "Prévenir le groupe d’une pause déplacée",
+      "Compléter un horaire incomplet avec un camarade"
+    ]
+  },
+  "campus": {
+    "grammar": "Interroger sur une salle ou un étage",
+    "tasks": [
+      "Orienter un visiteur vers la salle de réunion",
+      "Placer les services sur le plan de l’école",
+      "Trouver un ascenseur pour rejoindre la bibliothèque",
+      "Organiser un point de rencontre à la sortie"
+    ]
+  },
+  "materiel": {
+    "grammar": "Demander un objet ou une personne",
+    "tasks": [
+      "Distribuer le matériel demandé pour un atelier",
+      "Demander de répéter une consigne avant de commencer",
+      "Signaler le matériel manquant dans une trousse",
+      "Identifier la personne qui prête les tablettes"
+    ]
+  },
+  "devoirs": {
+    "grammar": "Demander une date ou une quantité",
+    "tasks": [
+      "Préparer un calendrier de révisions",
+      "Vérifier combien de pages rendre",
+      "Demander une autre date d’examen",
+      "Expliquer à un camarade quelles questions refaire"
+    ]
+  },
+  "inscription": {
+    "grammar": "Choisir le mot interrogatif",
+    "tasks": [
+      "S’inscrire à un cours du soir",
+      "Vérifier les justificatifs à apporter au guichet",
+      "Demander un tarif étudiant à la piscine",
+      "Activer l’accès à la bibliothèque avec sa carte"
+    ]
+  },
+  "tempsJournee": {
+    "grammar": "Ordonner les actions avec un connecteur",
+    "tasks": [
+      "Établir le programme d’une journée d’accueil",
+      "Laisser un message indiquant ses disponibilités",
+      "Remettre les étapes d’une journée de stage dans le bon ordre"
+    ]
+  },
+  "rituels": {
+    "grammar": "Accorder le pronom et le verbe",
+    "tasks": [
+      "Partager la salle de bains sans se retarder",
+      "Comparer deux routines pour choisir un horaire de réveil",
+      "Préparer la veille les affaires du lendemain",
+      "Expliquer sa routine du soir à une famille d’accueil"
+    ]
+  },
+  "a1-l08": {
+    "grammar": "Élider le pronom devant une voyelle ou un h muet",
+    "tasks": [
+      "Demander les produits oubliés à la réception",
+      "Choisir une tenue avant de s’habiller pour un stage",
+      "Préparer une affiche des gestes avant la piscine",
+      "Indiquer ce qui manque pour se laver au vestiaire"
+    ]
+  },
+  "troisRepas": {
+    "grammar": "Conjuguer se mettre à table",
+    "tasks": [
+      "Fixer les heures des repas dans une famille d’accueil",
+      "Préparer une journée de menus équilibrés",
+      "Prévenir qu’on rentre trop tard pour dîner",
+      "Réserver une place au petit-déjeuner du foyer"
+    ]
+  },
+  "quotidien": {
+    "grammar": "Passer de toujours à ne… jamais",
+    "tasks": [
+      "Trouver une activité régulière à faire ensemble",
+      "Identifier les tâches oubliées dans un planning",
+      "Préparer une journée sans écran",
+      "Choisir une aide pour une tâche qu’on ne fait jamais"
+    ]
+  },
+  "outilsBureau": {
+    "grammar": "Dire avoir besoin de et élider",
+    "tasks": [
+      "Commander les fournitures manquantes",
+      "Scanner et envoyer un contrat",
+      "Équiper le bureau d’un stagiaire",
+      "Trouver un adaptateur pour une présentation"
+    ]
+  },
+  "a1-l09": {
+    "grammar": "Accorder l’adjectif avec le sujet",
+    "tasks": [
+      "Choisir un collègue pour accompagner un stagiaire",
+      "Présenter l’équipe à un client",
+      "Écrire un mot de départ pour une collègue",
+      "Former des binômes aux qualités complémentaires"
+    ]
+  },
+  "entreprise": {
+    "grammar": "Former le futur proche",
+    "tasks": [
+      "Annoncer les étapes d’une visite de l’entreprise",
+      "Orienter un colis vers le bon service",
+      "Préparer sa première journée avec le responsable",
+      "Informer l’équipe d’un changement de poste"
+    ]
+  },
+  "a1-l10": {
+    "grammar": "Demander poliment avec vouloir",
+    "tasks": [
+      "Demander deux tailles à essayer en cabine",
+      "Obtenir une retouche pour un pantalon trop long",
+      "Vérifier devant le miroir si la veste convient",
+      "Faire réserver une taille indisponible"
+    ]
+  },
+  "cadeaux": {
+    "grammar": "Accorder coûter avec le cadeau",
+    "tasks": [
+      "Réunir les contributions pour un cadeau commun",
+      "Choisir entre un objet et une sortie",
+      "Demander un emballage cadeau et son prix",
+      "Vérifier le total de deux cadeaux sur le ticket"
+    ]
+  },
+  "couleurs": {
+    "grammar": "Accorder une couleur",
+    "tasks": [
+      "Identifier sa valise grâce à ses couleurs",
+      "Convenir des couleurs d’une équipe",
+      "Corriger une commande de peinture",
+      "Assortir une chemise à une veste"
+    ]
+  },
+  "accessoires": {
+    "grammar": "Choisir le démonstratif de l’accessoire",
+    "tasks": [
+      "Choisir des accessoires pour la pluie",
+      "Rendre des lunettes à leur propriétaire",
+      "Demander à essayer une ceinture avec un pantalon",
+      "Préparer une vitrine à partir de consignes"
+    ]
+  },
+  "matieres": {
+    "grammar": "Employer être en avec une matière",
+    "tasks": [
+      "Écarter la laine pour une peau sensible",
+      "Choisir une matière pour un sac solide",
+      "Lire les étiquettes pour trier les textiles",
+      "Décrire la matière souhaitée à une couturière"
+    ]
+  },
+  "tenue": {
+    "grammar": "Conjuguer porter et accorder la couleur",
+    "tasks": [
+      "Préparer une tenue pour un entretien",
+      "Décrire les vêtements portés par un enfant à retrouver",
+      "Répartir les tenues d’un défilé solidaire",
+      "Vérifier la tenue exigée pour une visite d’usine"
+    ]
+  },
+  "a1-l11": {
+    "grammar": "Remplacer le partitif après une négation",
+    "tasks": [
+      "Vérifier si une soupe contient du poulet",
+      "Faire remplacer les lardons dans une salade",
+      "Choisir un menu commun entre amis végétariens",
+      "Expliquer une erreur sur un plateau-repas"
+    ]
+  },
+  "boissons": {
+    "grammar": "Passer de avec à sans",
+    "tasks": [
+      "Proposer des boissons chaudes aux visiteurs",
+      "Demander un café sans lait",
+      "Préparer les boissons d’une réunion selon les préférences",
+      "Comparer deux recettes pour éviter le sucre ajouté"
+    ]
+  },
+  "marche": {
+    "grammar": "Exprimer la quantité avec de",
+    "tasks": [
+      "Faire peser les légumes pour une soupe",
+      "Compléter une commande de paniers de saison",
+      "Vérifier les quantités livrées par le maraîcher",
+      "Partager une caisse de fruits entre trois familles"
+    ]
+  },
+  "a1-l12": {
+    "grammar": "Choisir au, à la ou aux",
+    "tasks": [
+      "Indiquer la garniture à retirer du sandwich",
+      "Identifier le pain aux noix sur une étiquette",
+      "Préparer les commandes de trois collègues",
+      "Choisir un pain pour accompagner le fromage"
+    ]
+  },
+  "viennoiseries": {
+    "grammar": "Remplacer un nom par en et garder la quantité",
+    "tasks": [
+      "Réserver les dernières viennoiseries pour la pause",
+      "Vérifier le nombre de pièces dans deux sachets",
+      "Partager les croissants restants sans gaspiller"
+    ]
+  },
+  "patisseries": {
+    "grammar": "Conjuguer préférer",
+    "tasks": [
+      "Choisir un dessert à partager selon les goûts",
+      "Demander les ingrédients d’une tarte",
+      "Faire composer une boîte de petits desserts",
+      "Trouver une alternative au gâteau épuisé"
+    ]
+  },
+  "recette": {
+    "grammar": "Élider de après une quantité",
+    "tasks": [
+      "Dicter la liste des ingrédients manquants",
+      "Convertir les quantités avec un verre doseur",
+      "Guider un camarade pour préparer la pâte",
+      "Vérifier si le placard contient assez de farine"
+    ]
+  },
+  "monCorps": {
+    "grammar": "Mettre la partie du corps au pluriel",
+    "tasks": [
+      "Guider un camarade pendant un échauffement",
+      "Indiquer où placer les protections de sport",
+      "Montrer au kiné les mouvements difficiles",
+      "Faire dessiner une silhouette en nommant les parties du corps"
+    ]
+  },
+  "monVisage": {
+    "grammar": "Passer de l’œil aux yeux",
+    "tasks": [
+      "Guider un partenaire pour dessiner un visage",
+      "Préciser à l’opticien où les lunettes serrent",
+      "Expliquer au médecin si un œil ou les deux font mal"
+    ]
+  },
+  "a1-l13": {
+    "grammar": "Choisir au, à la, à l’ ou aux",
+    "tasks": [
+      "Localiser une douleur sur une silhouette à l’accueil",
+      "Dire au coach quel mouvement fait mal",
+      "Expliquer au travail pourquoi changer de tâche",
+      "Corriger une erreur de côté sur une fiche de soins"
+    ]
+  },
+  "consultation": {
+    "grammar": "Distinguer la personne et l’heure du rendez-vous",
+    "tasks": [
+      "Proposer deux horaires après un changement de travail",
+      "Confirmer par message le nouveau créneau",
+      "Faire corriger un rendez-vous au mauvais nom",
+      "Prévenir la personne qui accompagne le patient"
+    ]
+  },
+  "symptomes": {
+    "grammar": "Choisir être ou avoir",
+    "tasks": [
+      "Décrire son état à l’infirmière de garde",
+      "Signaler une absence au travail",
+      "Dire au médecin ce qui va mieux",
+      "Transmettre les symptômes d’un enfant au pédiatre"
+    ]
+  },
+  "soignants": {
+    "grammar": "Choisir chez ou à selon la destination",
+    "tasks": [
+      "Diriger un ami vers le bon cabinet",
+      "Prendre rendez-vous chez le dentiste",
+      "Noter qui doit aller chez quel professionnel",
+      "Expliquer à un proche où venir après la consultation"
+    ]
+  },
+  "centres": {
+    "grammar": "Employer les prépositions de lieu",
+    "tasks": [
+      "Indiquer le chemin du laboratoire depuis l’entrée",
+      "Localiser les urgences sur le plan du quartier",
+      "Donner rendez-vous à un proche devant la clinique",
+      "Repérer l’entrée accessible avec un fauteuil"
+    ]
+  },
+  "a1-l14": {
+    "grammar": "Reformuler avec devoir ou il faut",
+    "tasks": [
+      "Demander les papiers nécessaires pour un remboursement",
+      "Expliquer quoi apporter pour retirer une commande",
+      "Obtenir une copie du ticket perdu",
+      "Vérifier avec le pharmacien le nom sur le document"
+    ]
+  },
+  "medicaments": {
+    "grammar": "Accorder quel avec le produit",
+    "tasks": [
+      "Faire identifier la boîte à renouveler",
+      "Demander quel sirop est disponible",
+      "Retrouver le nom du médicament sur une ordonnance",
+      "Vérifier avec le pharmacien quels produits rapporter"
+    ]
+  },
+  "soins": {
+    "grammar": "Dire ce qui est présent ou absent",
+    "tasks": [
+      "Compléter une trousse de toilette pour un voyage",
+      "Vérifier la présence de parfum sur une étiquette",
+      "Trouver un savon de remplacement en rayon",
+      "Signaler les produits manquants dans les sanitaires"
+    ]
+  },
+  "blessures": {
+    "grammar": "Accorder tombé avec le sujet",
+    "tasks": [
+      "Raconter une chute au travail",
+      "Indiquer aux secours qui est tombé et où",
+      "Compléter une déclaration d’accident avec un témoin",
+      "Prévenir la famille après une chute à vélo"
+    ]
+  },
+  "garde": {
+    "grammar": "Conjuguer devoir suivi de l’infinitif",
+    "tasks": [
+      "Expliquer à un voisin quel numéro appeler la nuit",
+      "Vérifier par téléphone où aller après la fermeture",
+      "Organiser le trajet de garde avec un proche"
+    ]
+  },
+  "a1-l15": {
+    "grammar": "Conjuguer aller au présent",
+    "tasks": [
+      "Vérifier la direction auprès du chauffeur",
+      "Indiquer à un ami où changer de ligne",
+      "Trouver un bus de remplacement",
+      "Aider un voyageur à choisir son arrêt"
+    ]
+  },
+  "itineraire": {
+    "grammar": "Adapter l’impératif pour guider",
+    "tasks": [
+      "Envoyer un itinéraire vocal à un ami",
+      "Préparer les indications pour rejoindre une fête à pied en groupe",
+      "Indiquer un détour sans escaliers",
+      "Remettre un passant sur le bon chemin"
+    ]
+  },
+  "lieuxVille": {
+    "grammar": "Choisir au ou à la",
+    "tasks": [
+      "Choisir où faire une démarche en ville",
+      "Tracer une tournée de courses sur un plan",
+      "Fixer un lieu de rencontre près du marché",
+      "Aider un nouvel habitant à repérer les services"
+    ]
+  },
+  "a1-l16": {
+    "grammar": "Accorder quel avec le nom du trajet",
+    "tasks": [
+      "Choisir un train pour arriver avant un entretien",
+      "Demander la voie au guichet",
+      "Envoyer l’heure d’arrivée à la personne qui attend",
+      "Repérer le dernier train pour rentrer"
+    ]
+  },
+  "billets": {
+    "grammar": "Accorder quel dans une demande",
+    "tasks": [
+      "Demander le prix d’un billet de groupe",
+      "Choisir entre deux abonnements",
+      "Vérifier les zones couvertes avant de monter",
+      "Faire corriger la date du billet"
+    ]
+  },
+  "voiture": {
+    "grammar": "Interroger sur le véhicule ou la place",
+    "tasks": [
+      "Demander une place pour aller au travail",
+      "Retrouver la voiture du conducteur au parking",
+      "Vérifier la place pour une poussette",
+      "Organiser le partage des voitures entre voisins"
+    ]
+  },
+  "autocar": {
+    "grammar": "Accorder quel au pluriel",
+    "tasks": [
+      "Demander les arrêts prévus sur le trajet",
+      "Vérifier les bagages autorisés",
+      "Choisir les places pour voyager ensemble",
+      "Informer le groupe des horaires de retour"
+    ]
+  },
+  "a1-l17": {
+    "grammar": "Choisir la préposition de destination",
+    "tasks": [
+      "Repérer le vol vers le bon pays",
+      "Confirmer une destination à l’enregistrement",
+      "Prévenir un proche du retard à l’arrivée",
+      "Trouver un autre vol après une annulation"
+    ]
+  },
+  "bagages": {
+    "grammar": "Dire la provenance avec de, d’, du ou des",
+    "tasks": [
+      "Faire étiqueter une valise au départ",
+      "Identifier son sac parmi les bagages trouvés",
+      "Demander sur quel tapis arrive le vol",
+      "Signaler une valise abîmée à l’arrivée"
+    ]
+  },
+  "formalites": {
+    "grammar": "Distinguer provenance et destination",
+    "tasks": [
+      "Remplir les cases départ et arrivée",
+      "Demander les papiers nécessaires pour traverser un pays",
+      "Faire rectifier le trajet sur une réservation",
+      "Signaler la perte du passeport pendant le voyage"
+    ]
+  },
+  "a1-l18": {
+    "grammar": "Poser une question de lieu au pluriel",
+    "tasks": [
+      "Demander où se trouvent les chambres libres",
+      "Réserver deux chambres voisines pour une famille",
+      "Retrouver la réception pour retirer les clés",
+      "Vérifier l’accès aux chambres en fauteuil"
+    ]
+  },
+  "pension": {
+    "grammar": "Demander le lieu ou le moment",
+    "tasks": [
+      "Comparer deux offres de demi-pension",
+      "Demander où et quand manger le soir",
+      "Organiser le départ selon les horaires de l’hôtel",
+      "Choisir une formule avec une activité sur place"
+    ]
+  },
+  "chambre": {
+    "grammar": "Situer un objet par rapport à un autre",
+    "tasks": [
+      "Aider un proche à retrouver un objet oublié",
+      "Indiquer où installer un lit supplémentaire",
+      "Signaler une lampe cassée près du lit",
+      "Vérifier la disposition des meubles avant de réserver"
+    ]
+  },
+  "paysages": {
+    "grammar": "Employer près de et au bord de",
+    "tasks": [
+      "Situer un village sur une carte postale",
+      "Proposer une promenade près d’une forêt",
+      "Signaler au camping le lieu d’un objet perdu au bord de la rivière",
+      "Guider un ami vers un point de vue"
+    ]
+  },
+  "meteo": {
+    "grammar": "Distinguer il fait et il y a",
+    "tasks": [
+      "Envoyer la météo du matin à un proche",
+      "Choisir une tenue pour la journée",
+      "Prévenir un conducteur du brouillard",
+      "Choisir le meilleur jour pour une sortie"
+    ]
+  },
+  "a1-l19": {
+    "grammar": "Choisir du, de la ou de l’ après faire",
+    "tasks": [
+      "Trouver un partenaire pour faire du sport",
+      "Proposer une activité en salle quand il pleut",
+      "Choisir un sport gratuit avec un ami",
+      "Préparer le programme sportif du week-end"
+    ]
+  },
+  "a1-l20": {
+    "grammar": "Accorder le démonstratif",
+    "tasks": [
+      "Choisir un concert avec un voisin",
+      "Refuser une invitation et proposer une autre date",
+      "Partager une affiche avec un message d’invitation",
+      "Confirmer le spectacle et les places à réserver"
+    ]
+  },
+  "musees": {
+    "grammar": "Distinguer ce, cet et cette",
+    "tasks": [
+      "Choisir une exposition pour la classe",
+      "Demander le tarif de cet atelier",
+      "Préparer le parcours de visite sur le plan",
+      "Prévenir le groupe de la fermeture d’une salle"
+    ]
+  },
+  "lieuxCulturels": {
+    "grammar": "Employer cet devant une voyelle",
+    "tasks": [
+      "Identifier la bonne entrée sur une photo",
+      "Envoyer un repère à une personne perdue",
+      "Déplacer le rendez-vous près d’un arrêt de bus"
+    ]
+  },
+  "artistes": {
+    "grammar": "Accorder le démonstratif avec la personne",
+    "tasks": [
+      "Présenter une artiste avant son passage",
+      "Retrouver un artiste grâce au programme",
+      "Inviter un artiste à rencontrer la classe",
+      "Remercier une troupe après la représentation"
+    ]
+  },
+  "a2-l01": {
+    "grammar": "Placer et accorder la taille et la couleur",
+    "tasks": [
+      "Vérifier quel canapé passe par la porte",
+      "Choisir une armoire assortie aux murs",
+      "Demander les dimensions manquantes dans deux annonces",
+      "Conseiller un voisin entre deux vélos selon sa taille"
+    ]
+  },
+  "achatA2": {
+    "grammar": "Décrire un article au singulier et au pluriel",
+    "tasks": [
+      "Faire retrouver un article vu en vitrine",
+      "Demander des chaises identiques au modèle exposé",
+      "Vérifier le contenu d’un lot avant de payer",
+      "Commander la couleur absente du rayon"
+    ]
+  },
+  "paiementA2": {
+    "grammar": "Accorder les adjectifs pour parler d’argent",
+    "tasks": [
+      "Partager une facture avec deux moyens de paiement",
+      "Faire vérifier la monnaie rendue",
+      "Demander les conditions du paiement en plusieurs fois",
+      "Utiliser le solde d’une carte cadeau"
+    ]
+  },
+  "livraisonA2": {
+    "grammar": "Accorder les adjectifs avec le nom du colis",
+    "tasks": [
+      "Autoriser un voisin à retirer un paquet",
+      "Faire constater un emballage déchiré",
+      "Identifier deux envois au point de retrait",
+      "Convenir d’un dépôt pour un colis volumineux"
+    ]
+  },
+  "savA2": {
+    "grammar": "Choisir entre nouveau, nouvel et nouvelle",
+    "tasks": [
+      "Demander un nouvel appareil pendant la réparation",
+      "Choisir entre une réparation et un nouvel achat",
+      "Obtenir une nouvelle facture après un échange",
+      "Fixer une nouvelle date de passage du réparateur"
+    ]
+  },
+  "autoA2": {
+    "grammar": "Raconter un incident qui vient de se produire",
+    "tasks": [
+      "Appeler le dépannage après une panne",
+      "Avertir les passagers d’une route fermée",
+      "Raconter un accrochage pour remplir le constat",
+      "Signaler au garage un voyant qui vient de s’allumer"
+    ]
+  },
+  "a2-l02": {
+    "grammar": "Utiliser venir de avec plusieurs personnes",
+    "tasks": [
+      "Prévenir un collègue qu’on vient de rater le train",
+      "Rapporter un objet trouvé en descendant du tram",
+      "Demander de l’aide après un achat de billet en double",
+      "Guider des visiteurs qui viennent d’arriver en gare"
+    ]
+  },
+  "locationAutoA2": {
+    "grammar": "Distinguer une action toute récente d’un projet",
+    "tasks": [
+      "Choisir une voiture selon les bagages à transporter",
+      "Faire modifier une réservation juste confirmée",
+      "Ajouter un conducteur avant le départ",
+      "Prévenir l’agence d’une panne et convenir de la suite"
+    ]
+  },
+  "a2-l03": {
+    "grammar": "Annoncer ses démarches au futur proche",
+    "tasks": [
+      "Préparer un calendrier de visites en colocation",
+      "Informer un garant des documents à préparer",
+      "Relancer une régie avant de déposer un autre dossier",
+      "Annoncer à son colocataire le choix du logement"
+    ]
+  },
+  "visiteA2": {
+    "grammar": "Poser une question au futur proche",
+    "tasks": [
+      "Vérifier quels travaux sont prévus avant l’entrée",
+      "Demander quand les locataires vont libérer les lieux",
+      "Organiser une seconde visite avec un proche",
+      "Faire préciser les équipements qui vont rester"
+    ]
+  },
+  "demenagementA2": {
+    "grammar": "Dire ce qu’on va faire ou éviter",
+    "tasks": [
+      "Répartir les cartons entre les véhicules",
+      "Organiser le transport des objets fragiles",
+      "Avertir les voisins des accès à laisser libres",
+      "Réviser le planning après un désistement"
+    ]
+  },
+  "a2-l04": {
+    "grammar": "Raconter ses démarches avec avoir au passé composé",
+    "tasks": [
+      "Faire vérifier les pièces déjà remises au guichet",
+      "Réclamer une attestation après l’inscription",
+      "Expliquer une erreur de date sur le formulaire",
+      "Raconter ses démarches pour aider un nouvel arrivant"
+    ]
+  },
+  "sejourA2": {
+    "grammar": "Employer reçu, fait et envoyé au passé composé",
+    "tasks": [
+      "Vérifier la réception des documents envoyés",
+      "Demander un duplicata du courrier de renouvellement",
+      "Présenter une preuve de paiement au guichet",
+      "Faire le point sur le dossier avec une permanence"
+    ]
+  },
+  "banqueA2": {
+    "grammar": "Nier une action au passé composé",
+    "tasks": [
+      "Signaler un virement jamais reçu",
+      "Contester un retrait sur le relevé",
+      "Faire compléter un dossier d’ouverture incomplet",
+      "Demander un nouveau code après un envoi perdu"
+    ]
+  },
+  "forfaitA2": {
+    "grammar": "Raconter dans l’ordre le choix d’un abonnement",
+    "tasks": [
+      "Raconter son changement d’opérateur à un proche",
+      "Faire corriger une option ajoutée à la souscription",
+      "Reconstituer les étapes d’une activation qui a échoué",
+      "Justifier son choix de forfait après un mois d’essai"
+    ]
+  },
+  "reportageA2": {
+    "grammar": "Accorder le participe passé avec la personne qui se déplace",
+    "tasks": [
+      "Enregistrer le parcours d’une productrice jusqu’au marché",
+      "Reconstituer la tournée des reporters",
+      "Présenter les nouveaux commerçants dans une chronique",
+      "Légender les photos de la visite pour le journal"
+    ]
+  },
+  "a2-l05": {
+    "grammar": "Raconter un déplacement avec être au passé composé",
+    "tasks": [
+      "Retrouver des visiteurs partis à l’ancienne adresse",
+      "Raconter le trajet suivi pour localiser un sac oublié",
+      "Signaler les difficultés d’accès au nouveau lieu",
+      "Faire le bilan des arrivées avant la visite"
+    ]
+  },
+  "piqueNiqueA2": {
+    "grammar": "Adapter une question à la personne invitée",
+    "tasks": [
+      "Demander aux invités ce qu’ils peuvent apporter",
+      "Trouver un lieu accessible à tous",
+      "Organiser les trajets des invités sans voiture",
+      "Consulter le groupe sur les aliments à éviter"
+    ]
+  },
+  "a2-l06": {
+    "grammar": "Poser une question polie au comité",
+    "tasks": [
+      "Demander un emplacement pour un stand",
+      "Proposer son aide sur un créneau libre",
+      "Faire préciser les conditions d’accès pour les enfants",
+      "Demander l’autorisation de diffuser des photos"
+    ]
+  },
+  "salsaA2": {
+    "grammar": "Remplacer un lieu par y dans une phrase simple",
+    "tasks": [
+      "Convaincre un ami de venir au cours d’essai",
+      "Vérifier si on peut venir sans partenaire",
+      "Trouver une salle pour répéter après le cours",
+      "Expliquer à un nouveau comment rejoindre le groupe"
+    ]
+  },
+  "a2-l07": {
+    "grammar": "Placer y pour éviter de répéter le lieu de rencontre",
+    "tasks": [
+      "Accueillir un habitué dans un nouveau café",
+      "Organiser une table pour débutants",
+      "Inviter un voisin à la prochaine rencontre",
+      "Demander à la bibliothèque d’y accueillir le groupe"
+    ]
+  },
+  "preparatifsA2": {
+    "grammar": "Répartir les préparatifs au futur simple",
+    "tasks": [
+      "Annoncer le déroulement de la soirée",
+      "Prévoir une solution si le traiteur annule",
+      "Organiser une surprise avec les invités",
+      "Planifier le rangement avant de rendre les clés"
+    ]
+  },
+  "a2-l08": {
+    "grammar": "Annoncer une réservation au futur simple",
+    "tasks": [
+      "Confirmer par écrit le matériel à réserver",
+      "Annoncer aux invités les conditions d’accès",
+      "Convenir du versement de la caution",
+      "Trouver une autre salle si la première est complète"
+    ]
+  },
+  "venteLivresA2": {
+    "grammar": "Relier deux phrases avec qui ou que",
+    "tasks": [
+      "Rédiger une annonce pour des livres à vendre",
+      "Recommander un roman selon les goûts du client",
+      "Identifier le livre réservé par téléphone",
+      "Sélectionner les invendus à donner à la bibliothèque"
+    ]
+  },
+  "a2-l09": {
+    "grammar": "Distinguer le sujet qui du complément que",
+    "tasks": [
+      "Chercher un bénévole qui maîtrise la matière",
+      "Expliquer les consignes qui posent problème",
+      "Choisir les exercices à reprendre ensemble",
+      "Laisser au prochain bénévole un bilan du travail"
+    ]
+  },
+  "collecteA2": {
+    "grammar": "Conjuguer se renseigner au passé composé",
+    "tasks": [
+      "Vérifier les textiles acceptés avant le tri",
+      "Orienter les habits abîmés vers la bonne filière",
+      "Préparer des étiquettes selon les consignes reçues",
+      "Expliquer au groupe pourquoi certains sacs sont refusés"
+    ]
+  },
+  "a2-l10": {
+    "grammar": "Demander si quelqu’un s’est renseigné sur un don",
+    "tasks": [
+      "Vérifier qui a contacté les associations",
+      "Proposer du matériel scolaire selon les besoins recensés",
+      "Organiser le dépôt après vérification des horaires",
+      "Trouver un autre bénéficiaire après un refus"
+    ]
+  },
+  "menuVegetarienA2": {
+    "grammar": "Distinguer une durée terminée d’une durée en cours",
+    "tasks": [
+      "Choisir un plat selon le temps de préparation",
+      "Expliquer au serveur ses habitudes alimentaires depuis un changement de régime",
+      "Comparer un ancien menu et les options disponibles aujourd’hui",
+      "Demander depuis quand le buffet végétarien est ouvert"
+    ]
+  },
+  "a2-l11": {
+    "grammar": "Situer la commande et le service dans le temps",
+    "tasks": [
+      "Choisir une formule selon le temps de pause",
+      "Signaler une longue attente depuis la commande",
+      "Demander le plat à emporter pour reprendre le travail",
+      "Organiser le service de deux groupes successifs"
+    ]
+  },
+  "poterieA2": {
+    "grammar": "Remplacer l’objet fabriqué par un pronom",
+    "tasks": [
+      "Guider un partenaire pour façonner un bol",
+      "Faire réparer une tasse avant la cuisson",
+      "Identifier les pièces à émailler",
+      "Organiser le retrait des créations après séchage"
+    ]
+  },
+  "a2-l12": {
+    "grammar": "Placer la, l’ ou les devant le verbe",
+    "tasks": [
+      "Expliquer comment mélanger deux couleurs",
+      "Retrouver les toiles exposées au mauvais endroit",
+      "Répartir les pinceaux avant l’atelier",
+      "Guider un partenaire pour nettoyer le matériel"
+    ]
+  },
+  "saladeA2": {
+    "grammar": "Remplacer la personne à qui on donne quelque chose",
+    "tasks": [
+      "Distribuer les portions selon les besoins des invités",
+      "Transmettre une recette à un ami absent",
+      "Demander à un voisin un ustensile et le lui rendre",
+      "Préparer une liste de courses pour chaque invité"
+    ]
+  },
+  "a2-l13": {
+    "grammar": "Choisir lui ou leur pour proposer une activité",
+    "tasks": [
+      "Recommander un jardin à une amie qui cherche du calme",
+      "Transmettre aux participants les règles du lieu",
+      "Négocier avec les voisins un horaire de visite tranquille",
+      "Envoyer aux absents une invitation pour une autre date"
+    ]
+  },
+  "sentierA2": {
+    "grammar": "Exprimer une condition avec si et une conséquence au futur",
+    "tasks": [
+      "Prévoir un retour à pied si le bateau est complet",
+      "Choisir un sentier selon l’heure d’arrivée",
+      "Fixer un lieu de secours si le groupe se sépare",
+      "Avertir le guide si un embarcadère ferme"
+    ]
+  },
+  "a2-l14": {
+    "grammar": "Prévoir une autre activité selon la météo",
+    "tasks": [
+      "Préparer un programme couvert en cas d’orage",
+      "Décider du matériel à emporter selon les prévisions",
+      "Organiser le séchage des affaires au camping",
+      "Prévenir les proches si le retour est retardé"
+    ]
+  },
+  "gardeA2": {
+    "grammar": "Donner une consigne médicale avec il faut que",
+    "tasks": [
+      "Transmettre à un proche les consignes du cabinet",
+      "Vérifier ce qu’il faut apporter à la consultation",
+      "Demander comment accéder au cabinet la nuit",
+      "Organiser un accompagnement selon les indications reçues"
+    ]
+  },
+  "a2-l15": {
+    "grammar": "Employer le subjonctif pour préparer une visite",
+    "tasks": [
+      "Demander comment préparer la première visite d’un enfant",
+      "Vérifier quels documents transmettre avant les soins",
+      "Organiser le retour avec un accompagnant",
+      "Faire préciser les consignes avant un contrôle"
+    ]
+  },
+  "parcoursSanteA2": {
+    "grammar": "Décrire une habitude sportive à l’imparfait",
+    "tasks": [
+      "Décrire son ancien parcours pour le retrouver",
+      "Former des groupes selon le rythme habituel",
+      "Expliquer au club pourquoi un sentier est moins fréquenté",
+      "Raconter ses débuts pour rassurer un nouveau coureur"
+    ]
+  },
+  "a2-l16": {
+    "grammar": "Raconter un ancien rythme d’entraînement",
+    "tasks": [
+      "Comparer deux programmes avec son ancien entraîneur",
+      "Adapter ses séances après un changement d’horaires",
+      "Préparer une reprise progressive avec le club",
+      "Expliquer au groupe pourquoi abandonner une ancienne routine"
+    ]
+  },
+  "coursesA2": {
+    "grammar": "Exprimer le but et la conséquence en faisant les courses",
+    "tasks": [
+      "Remplacer un produit cher pour tenir le budget",
+      "Ajuster les quantités pour éviter le gaspillage",
+      "Répartir les achats pour gagner du temps",
+      "Choisir des conditionnements faciles à transporter"
+    ]
+  },
+  "a2-l17": {
+    "grammar": "Expliquer une précaution ou une décision au restaurant",
+    "tasks": [
+      "Faire confirmer les ingrédients d’une sauce par la cuisine",
+      "Choisir un dessert adapté après lecture des étiquettes",
+      "Rédiger une fiche des ingrédients pour un buffet",
+      "Demander une substitution et en expliquer la raison"
+    ]
+  },
+  "loyersA2": {
+    "grammar": "Comparer les loyers et les logements",
+    "tasks": [
+      "Négocier une réduction en citant un logement comparable",
+      "Calculer l’effet des charges sur le classement des offres",
+      "Conseiller un couple entre surface et prix",
+      "Contester une différence de loyer entre deux chambres"
+    ]
+  },
+  "a2-l18": {
+    "grammar": "Comparer deux temps de trajet",
+    "tasks": [
+      "Comparer vélo et bus pour arriver à un cours",
+      "Fixer un rendez-vous à temps de trajet égal",
+      "Choisir un itinéraire accessible malgré un détour",
+      "Justifier un changement d’horaire après des travaux"
+    ]
+  },
+  "pauseA2": {
+    "grammar": "Choisir à ou de pour parler de ses efforts",
+    "tasks": [
+      "Convenir d’un signal pour interrompre une dispute",
+      "Proposer de reprendre un échange par écrit",
+      "Préparer une reprise de dialogue avec un médiateur"
+    ]
+  },
+  "a2-l19": {
+    "grammar": "Demander du calme avec un verbe suivi de à ou de",
+    "tasks": [
+      "Demander au personnel de réserver un espace silencieux pour un examen",
+      "Réserver un bureau pour un appel confidentiel",
+      "Convenir de plages silencieuses en colocation",
+      "Proposer de déplacer une répétition dans une autre salle"
+    ]
+  },
+  "orientationA2": {
+    "grammar": "Reprendre une quantité avec en dans un projet professionnel",
+    "tasks": [
+      "Faire le bilan des candidatures avec un conseiller",
+      "Sélectionner deux métiers parmi les pistes proposées",
+      "Demander des journées d’observation à plusieurs entreprises",
+      "Recenser les compétences réutilisables dans le nouveau métier"
+    ]
+  },
+  "a2-l20": {
+    "grammar": "Garder le nombre après avoir remplacé le nom par en",
+    "tasks": [
+      "Vérifier le nombre de places encore libres",
+      "Prévoir un rattrapage pour les séances manquées",
+      "Choisir le nombre de modules selon son budget",
+      "Organiser le partage des trajets après les cours"
+    ]
+  },
+  "boulangerieA2": {
+    "grammar": "Parler de son expérience avec ne… jamais et ne… plus",
+    "tasks": [
+      "Distinguer les machines déjà utilisées de celles à découvrir",
+      "Demander une démonstration avant une première tâche",
+      "Expliquer au tuteur les gestes qui ne posent plus problème",
+      "Choisir les tâches à pratiquer en fin de stage"
+    ]
+  },
+  "a2-l21": {
+    "grammar": "Préciser ses disponibilités avec la négation",
+    "tasks": [
+      "Répondre à une offre malgré une expérience limitée",
+      "Décliner un poste dont les horaires ne conviennent plus",
+      "Rectifier ses disponibilités sur une plateforme",
+      "Proposer une autre date pour une journée d’essai"
+    ]
+  },
+  "candidatureA2": {
+    "grammar": "Expliquer un problème lors de l’envoi du CV",
+    "tasks": [
+      "Demander un autre canal après un refus du fichier",
+      "Faire remplacer une ancienne version du CV",
+      "Signaler une erreur de destinataire et demander la suppression",
+      "Confirmer la réception après une panne de messagerie"
+    ]
+  },
+  "a2-l22": {
+    "grammar": "Donner la raison d’une candidature ou d’un retard",
+    "tasks": [
+      "Justifier son intérêt pour le poste d’accueil",
+      "Prévenir le recruteur d’un retard de train",
+      "Demander à déplacer l’entretien et expliquer pourquoi",
+      "Expliquer une interruption de parcours au recruteur"
+    ]
+  },
+  "creationA2": {
+    "grammar": "Présenter les étapes de fabrication dans l’ordre",
+    "tasks": [
+      "Réaliser un tutoriel pour un nouvel apprenti",
+      "Légender les étapes d’une création pour une exposition",
+      "Expliquer à un client le délai de fabrication",
+      "Reconstituer avec un collègue l’étape oubliée"
+    ]
+  },
+  "a2-l23": {
+    "grammar": "Organiser les étapes d’un entretien sur le salaire",
+    "tasks": [
+      "Vérifier le premier bulletin avec la comptabilité",
+      "Préparer une demande de hausse après la période d’essai",
+      "Faire rectifier des heures supplémentaires oubliées",
+      "Comparer deux propositions avant de donner sa réponse"
+    ]
+  },
+  "depotA2": {
+    "grammar": "Opposer deux consignes au dépôt",
+    "tasks": [
+      "Expliquer les zones autorisées et interdites à un collègue",
+      "Signaler deux consignes de stockage incompatibles",
+      "Orienter les livraisons selon le type de marchandise",
+      "Clarifier les tâches du matin et celles du soir"
+    ]
+  },
+  "a2-l24": {
+    "grammar": "Exprimer une réserve lors d’un échange d’horaires",
+    "tasks": [
+      "Accepter un remplacement sous condition",
+      "Refuser un horaire et proposer une solution au responsable",
+      "Faire rectifier le planning après un échange mal enregistré",
+      "Organiser une rotation en tenant compte des contraintes de chacun"
+    ]
+  },
+  "fle-b1-l01": {
+    "grammar": "Plus-que-parfait",
+    "tasks": [
+      "Reconstituer une fête à partir de deux témoignages contradictoires",
+      "Enregistrer le récit d’un objet de famille pour une exposition",
+      "Rétablir la chronologie d’un incident pour une assurance",
+      "Préparer un parcours sonore sur le quartier d’autrefois"
+    ]
+  },
+  "fle-b1-l02": {
+    "grammar": "Verbes avec préposition",
+    "tasks": [
+      "Constituer un dossier de validation de compétences",
+      "Défendre une demande de dispense de module",
+      "Accompagner un adulte dans le choix d’une passerelle",
+      "Présenter son parcours à un jury de bourse"
+    ]
+  },
+  "fle-b1-l03": {
+    "grammar": "Futur antérieur",
+    "tasks": [
+      "Prévoir un hébergement si le dernier train est parti",
+      "Négocier une prolongation de séjour après la perte du passeport",
+      "Convenir d’un remboursement après vérification des justificatifs",
+      "Réorganiser un circuit dès la réouverture d’une route"
+    ]
+  },
+  "fle-b1-l04": {
+    "grammar": "Le pronom relatif dont",
+    "tasks": [
+      "Créer un audioguide sur un monument méconnu",
+      "Argumenter le choix d’un lieu à restaurer",
+      "Concevoir une visite accessible avec une association",
+      "Faire rectifier une notice historique à partir de témoignages"
+    ]
+  },
+  "fle-b1-l05": {
+    "grammar": "Le conditionnel (emploi)",
+    "tasks": [
+      "Négocier un prêt de matériel pendant une réparation",
+      "Rédiger une réclamation pour un achat non conforme",
+      "Arbitrer entre deux devis de remise en état",
+      "Proposer un compromis lors d’une vente entre particuliers"
+    ]
+  },
+  "fle-b1-l06": {
+    "grammar": "Exprimer le but",
+    "tasks": [
+      "Adapter une candidature à un poste sans diplôme exigé",
+      "Négocier une période d’essai pour démontrer ses compétences",
+      "Convaincre son responsable de financer une formation",
+      "Préparer un salon de recrutement pour attirer des apprentis"
+    ]
+  },
+  "fle-b1-l07": {
+    "grammar": "Exprimer l’opposition",
+    "tasks": [
+      "Rédiger une charte sur les visites et le bruit",
+      "Négocier le partage des pièces communes pour le télétravail",
+      "Concilier deux avis sur le choix d’un colocataire",
+      "Faire préciser les responsabilités après un dégât des eaux"
+    ]
+  },
+  "fle-b1-l08": {
+    "grammar": "Le subjonctif (emplois principaux)",
+    "tasks": [
+      "Convenir des conditions de lancement d’un projet",
+      "Défendre les dépenses prioritaires devant un comité",
+      "Trouver un accord sur les critères de réussite",
+      "Renégocier un délai avec un partenaire extérieur"
+    ]
+  },
+  "fle-b1-l09": {
+    "grammar": "Discours direct et indirect",
+    "tasks": [
+      "Relayer les consignes reçues lors d’une consultation",
+      "Reformuler les besoins d’un patient auprès d’un interprète",
+      "Signaler un malentendu entre le cabinet et la famille",
+      "Coordonner les passages des bénévoles à partir des messages reçus"
+    ]
+  },
+  "fle-b1-l10": {
+    "grammar": "Le gérondif",
+    "tasks": [
+      "Concevoir un trajet actif en allant travailler",
+      "Proposer des pauses en tenant compte des contraintes du service",
+      "Organiser une semaine sans écrans le soir en famille",
+      "Évaluer une nouvelle routine en tenant un journal du sommeil"
+    ]
+  },
+  "fle-b1-l11": {
+    "grammar": "Les connecteurs",
+    "tasks": [
+      "Justifier le choix d’un fournisseur pour une cantine",
+      "Élaborer un plan contre le gaspillage après un repas collectif",
+      "Négocier un budget pour des produits locaux",
+      "Rédiger un avis argumenté sur une offre de restauration"
+    ]
+  },
+  "fle-b1-l12": {
+    "grammar": "La forme passive",
+    "tasks": [
+      "Rédiger une notice de montage à partir d’une démonstration",
+      "Présenter une invention à un jury d’usagers",
+      "Documenter les étapes du recyclage d’un appareil",
+      "Établir les responsabilités après une installation défectueuse"
+    ]
+  },
+  "fle-b1-l13": {
+    "grammar": "Subjonctif ou indicatif ?",
+    "tasks": [
+      "Demander une rectification en distinguant faits et hypothèses",
+      "Évaluer la fiabilité de deux sources pour un exposé",
+      "Préparer une interview sur une affirmation contestée",
+      "Modérer une discussion en signalant les faits incertains"
+    ]
+  },
+  "fle-b1-l14": {
+    "grammar": "Le subjonctif passé",
+    "tasks": [
+      "Réagir en conseil communal à l’abattage d’arbres",
+      "Présenter le bilan critique d’une collecte de déchets",
+      "Remercier les habitants pour la restauration d’un sentier",
+      "Demander des explications après l’abandon d’un projet écologique"
+    ]
+  },
+  "fle-b1-l15": {
+    "grammar": "Exprimer la concession",
+    "tasks": [
+      "Négocier une rue sans voitures malgré les besoins de livraison",
+      "Défendre le maintien d’un arrêt peu fréquenté",
+      "Concilier accès aux commerces et création d’une piste cyclable",
+      "Répondre aux objections sur un projet de stationnement"
+    ]
+  },
+  "fle-b1-communication": {
+    "grammar": "Reformuler et relier les idées selon la situation",
+    "tasks": [
+      "Rédiger une synthèse de deux témoignages pour une association",
+      "Conduire une médiation entre usagers d’un lieu partagé",
+      "Préparer une intervention publique à partir d’un reportage",
+      "Transmettre par écrit les décisions d’une réunion aux absents"
+    ]
+  }
+}

@@ -26,6 +26,9 @@ for (const type of fleTypes) {
   const block = { topic: type.topic, exerciseType: type.id }
   const menu = fleMenu(type, block)
   levels.add(type.topic.slice(4, 6))
+  assert.ok(menu.situations.grammar,key)
+  assert.equal(menu.situations.available, titles[ready[menu.unit]], key)
+  assert.ok(menu.situations.planned.length + Number(!!menu.situations.available) >= 4,key)
   const choices = fleExerciseChoices(menu).items.filter(item=>item.category==='Mise en situation')
   const id = ready[menu.unit]
   if (!id) {
@@ -80,3 +83,27 @@ for (const type of fleTypes) {
 assert.deepEqual(checked,new Set(Object.keys(ready)))
 assert.deepEqual(levels, new Set(['a1', 'a2', 'b1']))
 console.log(seen.size, 'menus FLE vérifiés')
+
+// Les projets sont consultables sans devenir des exercices sélectionnables.
+const additions = require('../src/fle/fide/propositions.json')
+const { situationsFor } = load(root + '/src/fle/fide/catalogue')
+const catalogueRows = require('node:fs').readFileSync(root + '/docs/mises-en-situation.md','utf8')
+  .split('\n').filter(line=>line.startsWith('| ') && !line.startsWith('| Sous-thème'))
+const expected = []
+const unique = new Set()
+assert.equal(Object.keys(additions).length,153)
+for (const unit of Object.keys(additions)) {
+  const { grammar, planned, available } = situationsFor(unit,'')
+  assert.ok(grammar,unit)
+  const count = planned.length + Number(!!available)
+  assert.ok(count >= 4 && count <= 5,unit)
+  if (available) expected.push([grammar,available,'Disponible'])
+  planned.forEach((task,index)=>{
+    assert.ok(task && !unique.has(task) && !Object.values(titles).includes(task),task)
+    unique.add(task)
+    expected.push([available || index ? '' : grammar,task,'À concevoir'])
+  })
+}
+assert.equal(catalogueRows.length,expected.length)
+catalogueRows.forEach((row,index)=>assert.deepEqual(row.split('|').slice(2,5).map(s=>s.trim()),expected[index]))
+console.log(expected.length,'situations vérifiées, dont',unique.size,'à concevoir')
