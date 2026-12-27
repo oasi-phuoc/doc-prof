@@ -1,9 +1,7 @@
 {
   "salutations": {
     "grammar": "Choisir tu ou vous selon la personne",
-    "tasks": [
-      "Présenter deux amis à son professeur en passant de tu à vous"
-    ]
+    "tasks": []
   },
   "identite": {
     "grammar": "Dire son nom et son âge",
