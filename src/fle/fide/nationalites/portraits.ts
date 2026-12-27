@@ -1,6 +1,12 @@
 import type { Workshop } from '../workshop'
 
 export const portraits:Workshop = {
+  titles:{
+    listening:'J’écoute la demande de Sofia',
+    read:'Je vérifie les portraits',
+    writing:'Je corrige le portrait de Sofia',
+    dialogue:'Je fais relire le portrait',
+  },
   start:'La classe prépare une affiche. Sofia voit une erreur sur sa fiche. Que dit-elle à Marc ?',
   scenes:['Sofia repère une erreur.','Elle montre sa fiche à Marc.','Marc corrige le texte à l’écran.','Sofia vérifie la nouvelle fiche.'],
   order:[3,1,4,2],

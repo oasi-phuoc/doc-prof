@@ -154,6 +154,10 @@ for (const type of fleTypes) {
       }
       if (workshops[id]) {
         const lesson=workshops[id]
+        for (const [activity,title] of Object.entries(lesson.titles??{})) {
+          const page=sequence.indexOf(activity)
+          assert.ok(page>=0 && printed[page].includes('<h2>'+renderToStaticMarkup(title)+'</h2>'),id+' '+activity)
+        }
         const readPage=sequence.indexOf('read')+1
         const writing=sequence.indexOf('writing')
         const language=printed[sequence.indexOf('language')]

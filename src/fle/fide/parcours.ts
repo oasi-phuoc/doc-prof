@@ -1,6 +1,7 @@
 import { identity } from './identite'
 import { portraits } from './nationalites/portraits'
 import { cafe } from './nationalites/cafe'
+import { binomes } from './nationalites/binomes'
 import { workshopScenario, workshopActivities, type Workshop } from './workshop'
 import { greetingScenario } from './greetings'
 import { achats } from './achats'
@@ -64,6 +65,7 @@ export const workshops = {
   })),
   portraits:{...portraits, theme:'Les nationalités', languageTitle:'Je présente une personne'},
   cafe:{...cafe, theme:'Les nationalités', languageTitle:'Je présente une personne au groupe'},
+  binomes:{...binomes, theme:'Les nationalités', languageTitle:'Je cherche une langue commune'},
 } satisfies Record<string,Workshop & {theme:string, languageTitle:string}>
 
 export function isWorkshop(id:string):id is keyof typeof workshops {
@@ -105,7 +107,13 @@ export const activities:Record<Situation,Activity[]> = {
   vue:['story','words','listening','ads','appointment','agenda','directions','rehearsal','roles','review'],
 }
 export function activityTitle(activity:Activity,id?:Situation) {
-  if (activity==='language' && id && isWorkshop(id)) return workshops[id].languageTitle
+  if (id && isWorkshop(id)) {
+    const lesson=workshops[id]
+    if (activity==='language') return lesson.languageTitle
+    if (activity==='listening' || activity==='read' || activity==='writing' || activity==='dialogue') {
+      return lesson.titles?.[activity] ?? labels[activity]
+    }
+  }
   return labels[activity]
 }
 export function sheetCounts(id:Situation) {

@@ -152,6 +152,18 @@ export const alternatives:Partial<Record<Parcours,[Twist,Twist]>> = {
       outcome:'Non merci pour la photo. Je peux me présenter au groupe et rester pour discuter ?',
     },
   ],
+  binomes:[
+    {
+      label:'Deux langues proposées', twistFor:'A',
+      twist:'Vous avez compris que Sam souhaite parler italien. Dites ce que vous avez compris et vérifiez son choix avant de former les duos.',
+      outcome:'Sam, tu veux parler italien ? — Non, aujourd’hui je veux parler français avec toi.',
+    },
+    {
+      label:'Écouter avant de parler', twistFor:'B',
+      twist:'Kim veut écouter avant de parler italien. Demandez qui peut commencer. Confirmez ensuite les deux duos.',
+      outcome:'Jo peut commencer en italien. Kim écoute, puis elle répond. Nous deux, on parle français.',
+    },
+  ],
   retour:[
     {
       label:'Deux tickets', twistFor:'A',

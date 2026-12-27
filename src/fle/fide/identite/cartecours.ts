@@ -1,6 +1,12 @@
 import type { Workshop } from '../workshop'
 
 export const cartecours:Workshop = {
+  titles:{
+    listening:'J’écoute la demande de Sara',
+    read:'Je cherche une erreur sur la carte',
+    writing:'Je corrige la carte de cours',
+    dialogue:'Je vérifie le nom et le prénom',
+  },
   start:'Sara reçoit sa carte de cours. Une lettre manque dans son nom. Comment faire corriger la carte ?',
   scenes:['Sara lit sa carte en classe.','Elle montre l’erreur au secrétaire.','Il corrige le nom à l’ordinateur.','Sara vérifie sa nouvelle carte.'],
   order:[3,1,4,2],firstClue:'Sara découvre le problème en classe, avant de parler au secrétaire.',

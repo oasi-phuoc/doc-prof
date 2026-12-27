@@ -8,7 +8,7 @@
 |---|---|---|---|
 | Corriger les nationalités sur les portraits de la classe | Marc ignore la nationalité de Sofia et ses deux langues. | Sofia relit et autorise la version corrigée. | Disponible · 4b128166c |
 | Présenter son pays et ses langues au café des langues | La personne qui accueille ignore ce que le participant souhaite partager. | Une carte de présentation que le partenaire peut redire. | [Disponible](../../src/fle/fide/nationalites/cafe.ts) |
-| Former des binômes qui parlent une langue commune | Chaque partenaire ne connaît que sa liste de langues. | Deux binômes confirmés, une langue choisie pour chacun. | À concevoir |
+| Former des binômes qui parlent une langue commune | Chaque partenaire ne connaît que sa liste de langues. | Deux binômes confirmés, une langue choisie pour chacun. | [Disponible](../../src/fle/fide/nationalites/binomes.ts) |
 | Trouver un interprète pour un visiteur | L’accueil connaît les disponibilités. La personne en visite connaît son besoin. | Un rendez-vous d’interprétariat confirmé. | À concevoir |
 | Créer une carte des pays représentés dans le groupe | Chaque personne décide des informations à afficher. | Une carte collective anonyme validée par le groupe. | À concevoir |
 
@@ -53,7 +53,7 @@ Les lignes marquées « Disponible » dans le tableau indiquent les missions dé
 - **But et rôles** · A possède les cartes de Mia et de Jo. B possède celles de Sam et de Kim. C doit pouvoir redire quelle langue chaque duo a choisie.
 - **F3 à F7** · Écouter deux présentations, lire deux autres cartes, utiliser « elle parle » et « ils parlent », croiser les langues, écrire les duos. Mia parle italien et français, Jo parle français, Sam parle italien et Kim parle français. Pour réussir, Mia rejoint Sam et Jo rejoint Kim.
 - **Imprévus** · Une carte manque, une langue a été mal entendue, une personne préfère écouter avant de parler. **Transfert** · Trouver un partenaire pour expliquer une consigne.
-- **Images à produire séparément** · Quatre adultes attendent, deux d’entre eux échangent leurs cartes, ils répartissent les chaises, les deux duos discutent. Trois portraits de rôle. Un adulte explique une consigne dans un atelier.
+- **Images individuelles** · Quatre adultes attendent, deux d’entre eux échangent leurs cartes, ils répartissent les chaises, les deux duos discutent. Trois portraits de rôle. Un adulte explique une consigne dans un atelier.
 
 ### Interprète pour une visite
 

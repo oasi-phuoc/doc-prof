@@ -4,6 +4,7 @@ type Pair = [string,string]
 type Four<T> = [T,T,T,T]
 export type Workshop = Omit<Scenario,'words'|'theme'|'sessions'|'transfer'|'reading'|'listening'> & {
   lexicon:Four<[word:string,path:string,clue:string]>
+  titles?:Partial<Record<'listening'|'read'|'writing'|'dialogue',string>>
   readFirst?:boolean
   dialogueFirst?:boolean
   listen:{

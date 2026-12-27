@@ -1,6 +1,12 @@
 import type { Workshop } from '../workshop'
 
 export const retrait:Workshop = {
+  titles:{
+    listening:'J’écoute Malik au guichet',
+    read:'Je vérifie le nom et le numéro',
+    writing:'Je note les informations du colis',
+    dialogue:'Je demande mon colis',
+  },
   start:'Malik trouve un avis dans sa boîte aux lettres. Un colis l’attend à la poste. Comment le retirer ?',
   scenes:['Malik lit l’avis de retrait.','Il présente l’avis au guichet.','L’employée vérifie son identité.','Malik repart avec le colis.'],
   order:[2,4,1,3], firstClue:'Malik est encore dans son immeuble avec l’avis vert.',

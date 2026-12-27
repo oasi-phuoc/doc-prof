@@ -1,6 +1,12 @@
 import type { Workshop } from '../workshop'
 
 export const attestation:Workshop = {
+  titles:{
+    listening:'J’écoute la demande de Dina',
+    read:'Je vérifie les coordonnées',
+    writing:'Je prépare l’adresse pour l’envoi',
+    dialogue:'Je fais répéter une adresse',
+  },
   start:'Après son déménagement, Dina ne trouve plus son attestation de cours. Comment en recevoir une copie chez elle ?',
   scenes:['Dina ouvre son dossier vide.','Elle demande une copie au secrétariat.','Elle dicte sa nouvelle adresse.','Elle reçoit son attestation chez elle.'],
   order:[3,4,2,1],firstClue:'Dina cherche le document chez elle, au milieu des cartons.',

@@ -8,6 +8,7 @@ const initial:Record<Parcours,string> = {
   cartecours:'Imprimante en panne', retrait:'Mauvaise étiquette', homonymes:'Changement de salle',
   agesport:'Groupe complet', attestation:'Erreur de code postal', portraits:'Une langue oubliée',
   cafe:'Une seule ligne',
+  binomes:'Une carte manque',
   vue:'Créneau déjà pris', retour:'Pointure indisponible',
 }
 

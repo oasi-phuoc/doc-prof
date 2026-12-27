@@ -1,6 +1,12 @@
 import type { Workshop } from '../workshop'
 
 export const agesport:Workshop = {
+  titles:{
+    listening:'J’écoute la demande de Léo',
+    read:'Je vérifie les groupes et les âges',
+    writing:'Je note mon groupe et mon horaire',
+    dialogue:'Je demande à rejoindre le groupe',
+  },
   start:'Léo veut essayer le basket. Le club a plusieurs groupes. Lequel peut-il rejoindre à son âge ?',
   scenes:['Léo arrive à la salle.','Il parle à l’entraîneuse.','Elle vérifie son âge et l’inscrit.','Il joue avec son groupe.'],
   order:[2,3,4,1],firstClue:'Léo a encore son sac sur l’épaule, à l’entrée de la salle.',

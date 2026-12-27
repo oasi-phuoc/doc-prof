@@ -1,6 +1,12 @@
 import type { Workshop } from '../workshop'
 
 export const cafe:Workshop = {
+  titles:{
+    listening:'J’écoute Leïla à l’accueil',
+    read:'Je lis l’invitation',
+    writing:'Je prépare la carte de Leïla',
+    dialogue:'Je choisis une carte avec ou sans photo',
+  },
   start:'Leïla arrive au café des langues. Elle ne connaît personne. Comment rejoindre le groupe ?',
   scenes:['Leïla entre dans le café.','Elle se présente à Paul.','Elle remplit sa carte.','Elle parle au groupe.'],
   order:[4,2,1,3],

@@ -1,6 +1,12 @@
 import type { Workshop } from '../workshop'
 
 export const homonymes:Workshop = {
+  titles:{
+    listening:'J’écoute la demande d’Inès',
+    read:'Je cherche le bon badge',
+    writing:'Je note mon atelier et ma salle',
+    dialogue:'Je vérifie mon numéro de badge',
+  },
   start:'À l’accueil, deux badges portent le nom « Inès Li ». Comment retrouver celui d’Inès ?',
   scenes:['Inès arrive à l’accueil.','Elle compare les deux badges.','La bénévole consulte la liste.','Inès porte son badge à l’atelier.'],
   order:[4,1,3,2], firstClue:'À la porte, Inès n’a pas encore de badge.',

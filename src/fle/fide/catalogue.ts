@@ -14,6 +14,7 @@ export const titles = {
   attestation: 'Dicter ses coordonnées pour recevoir une attestation',
   portraits: 'Corriger les nationalités sur les portraits de la classe',
   cafe: 'Présenter son pays et ses langues au café des langues',
+  binomes: 'Former des binômes qui parlent une langue commune',
   retour: 'Rapporter un article défectueux au magasin',
   vue: 'Passer le test de vue pour le permis de conduire',
 }
@@ -22,7 +23,7 @@ export type Parcours = keyof typeof titles
 export const ready: Partial<Record<string,Parcours[]>> = {
   salutations:['ecole','visiteur','nouvelles','fermeture','amis'],
   identite:['cartecours','retrait','homonymes','agesport','attestation'],
-  nationalites:['portraits','cafe'],
+  nationalites:['portraits','cafe','binomes'],
   'a1-l10':['retour'], tenue:['retour'], voiture:['vue'],
   savA2:['retour'], autoA2:['vue'],
 }
