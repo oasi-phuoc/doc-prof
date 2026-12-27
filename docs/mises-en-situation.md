@@ -1,5 +1,7 @@
 # Mises en situation du quotidien
 
+[Cahier des charges des mises en situation](grammaire/cahier-des-charges-mises-en-situation.md) · [Modèle à reproduire](grammaire/modele-mise-en-situation.md)
+
 Chaque mise en situation réunit dix feuilles élève dans un seul onglet. La feuille 9 propose trois cartes illustrées à découper et un imprévu séparé. La feuille 10 présente une nouvelle scène pour réutiliser les acquis.
 
 Le corrigé comprend aussi le plan de cours, avec une page par séance de 90 minutes et une dernière page pour le dialogue et l’observation. Les parcours des salutations, de l’identité et du test de vue ont deux séances. Le retour en magasin en a quatre. Les deux [modèles Achats et Transport](trame-achats-transport.md) sont conçus pour le niveau A1 et peuvent être repris en A2.

@@ -1,5 +1,7 @@
 # Plan de refonte des domaines FLE
 
+[Mises en situation · Cahier des charges](cahier-des-charges-mises-en-situation.md) · [Fiche de conception](modele-mise-en-situation.md)
+
 [Plan de refonte des exercices de grammaire A1, A2 et B1](plan-refonte-exercices-grammaire-fle.md)
 
 [Liste des tâches restantes et avancement par leçon](taches-refonte-fle.md)
