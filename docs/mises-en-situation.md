@@ -1,6 +1,6 @@
 # Mises en situation du quotidien
 
-Les parcours Achats et Transport sont conçus pour le niveau A1 et peuvent être repris en A2. Chaque parcours réunit six feuilles élève dans un seul onglet. Les deux pages du plan de cours terminent la version avec corrigé.
+Les parcours Achats et Transport sont conçus pour le niveau A1 et peuvent être repris en A2. Les parcours des salutations réunissent dix feuilles élève dans un seul onglet. Le corrigé inclut trois pages de guide, une par séance de 90 minutes et une pour le dialogue et l’observation. La feuille 9 propose trois cartes illustrées à découper et un imprévu séparé. La feuille 10 présente une nouvelle scène pour réutiliser les acquis.
 
 Le fil rouge part de quatre illustrations à remettre en ordre. Les élèves choisissent un objectif, cherchent les informations utiles à l’oral et à l’écrit, préparent leurs mots, jouent la scène avec un imprévu et transfèrent leurs acquis à une nouvelle situation. Le bilan reprend les objectifs choisis.
 

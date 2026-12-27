@@ -1,4 +1,4 @@
-import { situationsFor } from '@/fle/fide/catalogue'
+import { pageCounts, situationsFor } from '@/fle/fide/catalogue'
 import { libelleMot } from '@/fle/vocabulaire/articles'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { writingBank } from '@/fle/ecriture/bank'
@@ -200,7 +200,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
               {group.map(item=><Fragment key={item.id}>
                 <label>
                   <input type="checkbox" checked={checked.has(item.id)} onChange={e=>toggle([item],e.target.checked)}/>
-                  <span>{item.label}{item.options?.fide && <small className="fide-hint">6 feuilles élève · Plan de cours avec le corrigé</small>}</span>
+                  <span>{item.label}{item.options?.fide && <small className="fide-hint">{pageCounts(item.options.fide).student} feuilles élève · Plan de cours avec le corrigé</small>}</span>
                 </label>
                 {checked.has(item.id) && item.options?.training &&
                   <TrainingSettings showQuantity={false} unit={unit} words={words} label={item.label}

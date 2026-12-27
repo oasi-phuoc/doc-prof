@@ -1,10 +1,9 @@
-import './fide.css'
+import { GreetingSheet } from './GreetingSheet'
 import { titles, type Parcours } from './catalogue'
 import { CoursePlan } from './Plan'
-import { lessons } from './salutations'
+import './fide.css'
 
 const stories = {
-  ...lessons,
   retour: {
     start:'Aya a acheté des baskets neuves. Après deux jours, elle a un problème. Que peut-elle faire ?',
     scenes:['La semelle se décolle.','Aya retrouve le ticket de caisse.','Elle montre le défaut au vendeur.','Elle reçoit une nouvelle paire.'],
@@ -42,9 +41,9 @@ const stories = {
 }
 
 export function FideSheet({id,index,correction}:{id:Parcours,index:number,correction:boolean}) {
+  if (id!=='vue' && id!=='retour') return <GreetingSheet id={id} index={index} correction={correction}/>
   const s = stories[id]
   const shop = id==='retour'
-  const lesson = id==='vue' || shop ? undefined : lessons[id]
   const reading = index===(shop ? 1 : 2)
   const image = (n:number)=><img src={'/lib/images/fle/fide/'+id+'-'+n+'.webp'} alt={s.scenes[n-1]}/>
   const line = (answer='')=><div className="fle-line">{correction && <span className="fd-key">{answer}</span>}</div>
@@ -53,23 +52,23 @@ export function FideSheet({id,index,correction}:{id:Parcours,index:number,correc
   if (index>=6) return <CoursePlan id={id} last={index===7}/>
   const steps=['Je découvre la situation',shop?'Je lis et je repère':'J’écoute et je vérifie',shop?'J’écoute et je vérifie':'Je lis et je repère','Je prépare mes mots','Je joue la situation','Je me débrouille seul']
   return <article className="fle-activity fle-dossier fide" lang="fr">
-    <header><b>{lesson && !index ? 'Les salutations · Mise en situation' : titles[id]}</b><span>{correction && 'Corrigé · '}{index+1} / 6</span></header>
+    <header><b>{titles[id]}</b><span>{correction && 'Corrigé · '}{index+1} / 6</span></header>
     <h2>{steps[index]}</h2>
     {index===0 && <>
       <p className="fd-note">{s.start}</p>
       <p><b>Observe</b> les images. Numérote-les de 1 à 4. Raconte l’histoire à deux.</p>
-      <div className="fide-grid">{(lesson?.order ?? [3,1,4,2]).map(n=><figure key={n}>{image(n)}
+      <div className="fide-grid">{[3,1,4,2].map(n=><figure key={n}>{image(n)}
         <figcaption>{correction ? n+' · '+s.scenes[n-1] : 'N° ……'}</figcaption></figure>)}</div>
       <p><b>Discutez.</b> Qu’est-ce que tu sais déjà faire ? Choisissez un objectif ensemble.</p>
-      <div>Je veux apprendre à…{line(lesson?.objective)}</div>
+      <div>Je veux apprendre à…{line()}</div>
     </>}
     {(index===1 || index===2) && <>
       {reading ? <>
         <p><b>Lis</b> le document. Souligne les informations utiles.</p>
         <div className="fd-note">{s.reading}</div>
-        <small>{lesson ? 'Document créé pour le cours.' : 'Exemple fictif pour le cours. Les conditions dépendent de l’établissement.'}</small>
+        <small>Exemple fictif pour le cours. Les conditions dépendent de l’établissement.</small>
       </> : <>
-        <div className="fd-media">{image(lesson?.listenImage ?? (shop?3:2))}<p><b>Écoute</b> le dialogue lu en classe. Qui parle ? Écoute encore une fois et note les détails.</p></div>
+        <div className="fd-media">{image(shop?3:2)}<p><b>Écoute</b> le dialogue lu en classe. Qui parle ? Écoute encore une fois et note les détails.</p></div>
         <p className="fd-note">Si tu hésites, demande « Vous pouvez répéter, s’il vous plaît ? »</p>
       </>}
       {questions(reading?s.read:s.listen)}
@@ -77,8 +76,7 @@ export function FideSheet({id,index,correction}:{id:Parcours,index:number,correc
     </>}
     {index===3 && <>
       <p className="fd-note">{s.words.join('　·　')}</p>
-      {lesson ? <p><b>Dis</b> ces mots à deux. {lesson.focus}</p> : <p><b>Montre</b> ou mime chaque mot. Que dis-tu dans ces trois situations ?</p>}
-      {correction && <strong>Exemples de réponses</strong>}
+      <p><b>Montre</b> ou mime chaque mot. Que dis-tu dans ces trois situations ?</p>
       {questions(s.forms)}
       <section><h3>À toi d’écrire</h3><p>{s.write}</p></section>
       {shop && <div className="fd-note"><b>Service clientèle · Retour</b><br/>
@@ -90,18 +88,18 @@ export function FideSheet({id,index,correction}:{id:Parcours,index:number,correc
     {index===4 && <>
       <p>À deux, choisissez un rôle. Lisez seulement votre carte. Puis cachez les aides et inversez les rôles.</p>
       {s.roles.map((role,i)=><section className="fd-note" key={role}><h3>Rôle {i?'B':'A'}</h3>{role}</section>)}
-      {lesson ? <section><h3>Pour commencer</h3>{lesson.help}</section> : shop ? <p>Utilise le ticket de la feuille 2. Pour commencer, dis « Bonjour, j’ai un problème avec… »</p> :
+      {shop ? <p>Utilise le ticket de la feuille 2. Pour commencer, dis « Bonjour, j’ai un problème avec… »</p> :
         <section><h3>Jeu de consignes · simulation</h3>
           <p className="fide-shapes">○　□　△　　／　　△　○　□</p>
           <p>« Cachez un œil. Regardez à droite. Montrez le triangle. » Réponds ou dis « Je vois flou ». Ce jeu ne mesure pas ta vue.</p></section>}
       <section><h3>Un imprévu</h3>{s.twist}</section>
-      <div>{correction ? 'Exemple de réponse' : 'Ma réponse'}{line(s.outcome)}</div>
-      <p>{lesson?.check ?? 'Ton partenaire reformule la décision. Est-ce bien ce que tu voulais ?'}</p>
+      <div>Ma réponse{line(s.outcome)}</div>
+      <p>Ton partenaire reformule la décision. Est-ce bien ce que tu voulais ?</p>
     </>}
     {index===5 && <>
       <p className="fd-note">{s.transfer}</p>
       <p><b>Joue</b> cette nouvelle scène sans modèle. Ton partenaire note une phrase réussie.</p>
-      <div>La phrase utile{line(lesson?.example)}{line()}</div>
+      <div>La phrase qui m’a aidé{line()}{line()}</div>
       <table><thead><tr><th>Je fais le point</th><th>Seul</th><th>Avec aide</th><th>À revoir</th></tr></thead>
         <tbody>{s.goals.map(g=><tr key={g}><td>{g}</td><td>☐</td><td>☐</td><td>☐</td></tr>)}</tbody></table>
       <section><h3>Dans mon quartier</h3>{s.field}</section>

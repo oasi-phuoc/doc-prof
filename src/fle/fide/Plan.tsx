@@ -1,5 +1,4 @@
 import { titles, type Parcours } from './catalogue'
-import { greetingPlan, lessons } from './salutations'
 
 const plans = {
   retour: {
@@ -34,8 +33,8 @@ const plans = {
   },
 }
 
-export function CoursePlan({id,last}:{id:Parcours,last:boolean}) {
-  const p=id==='retour' || id==='vue' ? plans[id] : greetingPlan(lessons[id])
+export function CoursePlan({id,last}:{id:Extract<Parcours,'vue'|'retour'>,last:boolean}) {
+  const p=plans[id]
   return <article className="fle-activity fle-dossier fide fide-plan" lang="fr">
     <header><b>Plan de cours · A1 · Démarche inspirée de fide</b><span>{last?2:1} / 2</span></header>
     <h2>{titles[id]}</h2>

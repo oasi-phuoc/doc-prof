@@ -1,0 +1,50 @@
+import type { lessons } from './salutations'
+
+type Pair = [string,string]
+type Trio<T> = [T,T,T]
+type Atelier = {
+  cards:Trio<string>, lexicon:[string,string,string,string]
+  detail:Pair, sounds:Trio<Pair>, readingTask:Pair
+  rule:string, practice:Trio<Pair>, switch:Pair
+  draft:Pair, notes:Trio<Pair>
+  exchange:Trio<Pair>, order:Trio<number>
+  more:Pair, mistake:Pair, alternative:string, twistFor:'A'|'B', challenge:string, success:string
+}
+export const ateliers = {
+  ecole:{
+    cards:['Nora','Madame Roy, puis Sam','Observation'],
+    lexicon:['bonjour','madame','salut','le matin'],
+    detail:['Où Sam propose-t-il d’aller ?','Au café.'],
+    sounds:[['bonjour / bonsoir','bonsoir'],['tu vas / vous allez','vous allez'],['à demain / à lundi','à demain']],
+    readingTask:['Sam écrit « Tu viens ? ». Que dit Nora pour inviter Madame Roy ?','Vous venez ?'],
+    rule:'Avec Madame Roy, Nora dit « Vous allez bien ? ».\nAvec Sam, elle dit « Tu vas bien ? ». Le verbe change aussi.',
+    practice:[['Madame Roy, … allez bien ?','Madame Roy, vous allez bien ?'],['Sam, … viens au café ?','Sam, tu viens au café ?'],['Madame Roy, … venez demain ?','Madame Roy, vous venez demain ?']],
+    switch:['Nora dit à Sam « Tu as le temps ? ». Elle pose la même question à Madame Roy.','Vous avez le temps ?'],
+    draft:['Bonjour Madame Roy, je te retrouve avant le cours à la gare.','Salut Sam, je te retrouve après le cours devant l’école.'],
+    notes:[['À qui écrire ?','À Sam.'],['Quand ?','Après le cours.'],['Où ?','Près du banc, devant l’école.']],
+    exchange:[['Nora','Salut Sam ! Tu viens au café ?'],['Sam','Oui. On se retrouve où ?'],['Nora','Devant l’école, près du banc.']],
+    order:[2,3,1], more:['Proposez à Sam de venir au café.','Tu viens au café avec moi ?'],
+    mistake:['Sam dit « À la gare, alors ? ».','Non, devant l’école, près du banc.'],
+    alternative:'Exemple · Sam — Pas maintenant. Nora — Alors, à demain !', twistFor:'A',
+    challenge:'Remplacer le café par une promenade et fixer un autre lieu.',
+    success:'Le partenaire peut répéter où et quand retrouver Nora.',
+  },
+  visiteur:{
+    cards:['Inès','Joseph','Observation'],
+    lexicon:['monsieur','bonjour','merci','oui'],
+    detail:['Que répond Joseph quand Inès propose son aide ?','Oui, merci beaucoup !'],
+    sounds:[['bonjour / bonsoir','bonjour'],['madame / monsieur','monsieur'],['je vous aide / je vous accompagne','je vous aide']],
+    readingTask:['Joseph revient vendredi à 11 h. Peut-il déposer un document ? Expliquez.','Oui, l’accueil est ouvert de 9 h à 12 h.'],
+    rule:'Inès dit « Vous cherchez l’accueil ? » à un inconnu.\nÀ un ami, elle dit « Tu cherches l’accueil ? ».',
+    practice:[['Monsieur, … cherchez le centre ?','Monsieur, vous cherchez le centre ?'],['Léo, mon ami, … cherches la sortie ?','Léo, mon ami, tu cherches la sortie ?'],['Monsieur, … avez une enveloppe ?','Monsieur, vous avez une enveloppe ?']],
+    switch:['À votre ami, vous dites « Je t’accompagne ? ». Dites-le à Joseph.','Je vous accompagne ?'],
+    draft:['Salut ! Viens samedi à 14 h. L’accueil est près de la porte.','Salut ! Viens lundi à 10 h. L’accueil est au fond du couloir.'],
+    notes:[['Un jour ouvert','Lundi.'],['Une heure possible','10 h.'],['Lieu dans le centre','Au fond du couloir.']],
+    exchange:[['Inès','Bonjour Monsieur. Je peux vous aider ?'],['Joseph','Oui, merci. Je cherche l’accueil.'],['Inès','C’est au fond du couloir. Venez avec moi.']],
+    order:[3,1,2], more:['Vous arrivez au guichet. Prenez congé.','Voilà, c’est ici. Bonne journée !'],
+    mistake:['Joseph demande « C’est ouvert le samedi ? ».','Non, venez du lundi au vendredi.'],
+    alternative:'Exemple · Joseph — Je cherche la sortie. Inès — C’est à gauche.', twistFor:'A',
+    challenge:'Demander comment faire quand on arrive à midi et quart.',
+    success:'Le visiteur rejoint le bon guichet pendant les heures d’ouverture.',
+  },
+} satisfies Record<keyof typeof lessons,Atelier>

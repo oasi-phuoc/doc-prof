@@ -1,4 +1,4 @@
-import { titles } from './fide/catalogue'
+import { pageCounts, titles } from './fide/catalogue'
 import { grammarPages, grammarUnit } from './grammaire/questions'
 import { selectedPracticeBank } from '@/grammaire/curriculum/registry'
 import { audioItems, readingItems } from './comprehension/resources'
@@ -62,10 +62,11 @@ export function generateFle(page: PageConfig, seed: number): {
   const optionsFide = page.fleDossier
   if (activity && optionsFide?.fide && titles[optionsFide.fide]) {
     const title = titles[optionsFide.fide]
-    const items = Array.from({length:8},(_,index):MathItem=>({
+    const {student,total} = pageCounts(optionsFide.fide)
+    const items = Array.from({length:total},(_,index):MathItem=>({
       layout:'theory', noPoints:true, answer:'', prompt:title,
       flePage:{typeId:activity.id,variant:0,dossier:{
-        unit:unitFor(activity),options:optionsFide,part:index>=6?'guide':'bilan',index,count:8,
+        unit:unitFor(activity),options:optionsFide,part:index>=student?'guide':'bilan',index,count:total,
       }},
     }))
     return {title,instruction:'',items}

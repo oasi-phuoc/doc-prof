@@ -39,21 +39,31 @@ for (const type of fleTypes) {
     const pages = selectedFlePages(domain,{...defaultPage(domain),...block},[{id:choices[position].id}],()=>({}))
     assert.equal(pages.length,1)
     const sheets = buildWorksheets(JSON.parse(JSON.stringify(pages)),42)
-    assert.equal(sheets.length,8)
+    const legacy = id==='retour' || id==='vue'
+    const student = legacy ? 6 : 10
+    const total = legacy ? 8 : 13
+    assert.equal(sheets.length,total)
     for (const withCorrections of [false,true]) {
       const revision = { worksheets:sheets, pairs:null, withCorrections, seed:42, imageSources:{}, fontScale:1,
         chromeProps:{ institutional:DEFAULT_INSTITUTIONAL, evalMode:false, documentTotalPoints:0, pointsPerQuestion:1 } }
       const html = renderToStaticMarkup(createElement(WorksheetPrintDocument,{revision,exporting:true}))
       const printed = html.split('class="worksheet-sheet').slice(1)
-      assert.equal(printed.length,withCorrections ? 14 : 6)
+      assert.equal(printed.length,withCorrections ? student+total : student)
       assert.equal(html.includes('Plan de cours'),withCorrections)
+      if (!legacy) {
+        for(const suffix of ['a','b','c','transfert']) {
+          const url='/lib/images/fle/fide/'+id+'-'+suffix+'.webp'
+          assert.ok(printed[suffix==='transfert'?9:8].includes(url) && existsSync(root+'/public'+url),url)
+        }
+        for (let page=0;page<student;page++) assert.ok(printed[page].includes((page+1)+' / 10'))
+      }
       if (withCorrections) assert.ok(printed.at(-1).includes('Observation individuelle'))
       for (let n=1;n<=4;n++) {
         const path = '/lib/images/fle/fide/'+id+'-'+n+'.webp'
         assert.ok(printed[0].includes(path) && existsSync(root+'/public'+path),path)
       }
     }
-    assert.deepEqual(sheets.map(isFleGuide),[false,false,false,false,false,false,true,true])
+    assert.deepEqual(sheets.map(isFleGuide),Array.from({length:total},(_,i)=>i>=student))
     sheets.forEach((sheet,index)=>{
       assert.equal(sheet.configIndex,0)
       assert.equal(sheet.isContinuation,index>0)
@@ -113,7 +123,7 @@ for (const [id,lesson] of Object.entries(lessons)) {
   assert.ok(ready.salutations.includes(id))
   assert.deepEqual([...lesson.order].sort(),[1,2,3,4])
   assert.ok(lesson.order.includes(lesson.listenImage))
-  for (const n of lesson.order) {
+  for (const n of [...lesson.order,'a','b','c','transfert',...(id==='ecole'?['sam']:[])]) {
     const hash = situationsA1[id+'-'+n]
     assert.match(hash,/^[0-9a-f]{64}$/)
     assert.ok(!originals.has(hash),id)

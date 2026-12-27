@@ -8,6 +8,10 @@ export const titles = {
 }
 export type Parcours = keyof typeof titles
 
+export function pageCounts(id:Parcours) {
+  return id==='vue' || id==='retour' ? {student:6, total:8} : {student:10, total:13}
+}
+
 export const ready: Partial<Record<string,Parcours[]>> = {
   salutations:['ecole','visiteur'],
   'a1-l10':['retour'], tenue:['retour'], voiture:['vue'],
