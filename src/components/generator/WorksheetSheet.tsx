@@ -461,6 +461,9 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
   if (flePage && activity && (activity.kind === 'page' || activity.kind === 'b1' || flePage.encounter || flePage.dossier)) {
     const source = blocks[0]?.sourceBlockIndex ?? 0
     const dossier = flePage.dossier
+    const lessonTitle = dossier ? page.items[0].prompt
+      : activity.kind === 'page' && activity.greeting ? 'Les salutations'
+      : activity.lesson === 'B1' ? page.title : undefined
     if (dossier?.cardSide) return <Root className={rootClass+' is-fle-page is-fle-card'}
       data-worksheet-domain={page.domain} data-worksheet-config={page.configIndex} data-worksheet-questions={1}>
       {activity.lesson === 'B1' ? <RolePlayPage face={dossier} correction={mode==='answers'}/>
@@ -500,7 +503,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
       data-answer-line-sizing={lineWidth ? 'fixed' : undefined} className={rootClass + ' is-fle-page' + (guide ? ' is-fle-guide' : '')} data-worksheet-domain={page.domain}
       data-worksheet-config={page.configIndex} data-worksheet-questions={1} data-worksheet-continuation={page.isContinuation || undefined}>
       {!guide && showHeader && <InstitutionalDocumentHeader config={institutional} evalMode={evalMode}
-        totalPoints={evalMode ? documentTotalPoints : undefined} fallbackTitle={dossier ? page.items[0].prompt : activity.lesson === 'B1' ? page.title : undefined}/>}
+        totalPoints={evalMode ? documentTotalPoints : undefined} fallbackTitle={lessonTitle}/>}
       {!vocabularyTitle && heading}
       <FleForms.Provider value={{
         modes:blocks[0]?.tcfFormModes ?? page.tcfFormModes, start:formStart,

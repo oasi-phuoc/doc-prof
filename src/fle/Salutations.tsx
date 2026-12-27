@@ -1,104 +1,101 @@
 import { greetingWords, type GreetingPage } from './salutations'
 import './salutations.css'
+import { GrammarTheory, LessonObjectives } from './dossier/LessonSections'
+import { WordCards } from './dossier/WordCards'
+import { Consigne } from './entrainement/Consigne'
 import { Lexicon } from './dossier/Lexicon'
 import type { Face, Word } from './dossier/parcours'
 
 export function GreetingSheet({face,words,lexiconHeading}:{face:Face;words:Word[];lexiconHeading?:React.ReactNode}) {
-  return <article className="fle-activity fle-dossier" data-unit="salutations" data-step={face.part}>
-    {face.part === 'lexique' ? <Lexicon face={face} words={words} lexiconHeading={lexiconHeading}/>
-    : face.part === 'guide' ? <>
-      <h2>Guide pédagogique · Les salutations</h2>
-      <section className="fd-note"><h3>Objectif</h3><p>Saluer, demander des nouvelles et prendre congé. Adapter les mots et le pronom à la personne.</p></section>
-      <section><h3>Deux rencontres</h3>
-        <p>À l’accueil, dites « Bonjour, Madame. Comment allez-vous ? »</p>
-        <p>Dans la cour, dites « Salut, Léa ! Comment vas-tu ? »</p>
-        <p>Faites repérer les mots qui changent.</p></section>
-      <div className="fd-table">{[
-        ['10 min','Lire les expressions choisies. Repérer les formules d’arrivée et de départ. Accepter « Salut » dans les deux groupes.'],
-        ['10 min','Montrer une amie, une personne inconnue, puis deux amis. Faire choisir « tu » ou « vous ».'],
-        ['10 min','Écouter deux fois les extraits. Repérer les salutations, puis les personnes qui parlent.'],
-        ['10 min','Lire le dialogue. Souligner la formule d’accueil et entourer la formule de départ.'],
-        ['15 min','Jouer les deux rencontres, puis inverser les rôles. Écrire un message à un ami et un autre au secrétariat.'],
-        ['5 min','Faire le bilan. Rejouer une situation à revoir.'],
-      ].map(([time,text])=><p key={time}><b>{time}</b><span>{text}</span></p>)}</div>
-      <section><h3>Critères de réussite</h3><p>La formule convient au moment et à la personne. Le verbe correspond au pronom. Accepter toute réponse adaptée à la situation.</p></section>
-    </> : <>
-      <h2>Les salutations</h2>
-      <p className="fd-note">Je peux commencer et finir une conversation.</p>
-      <section><h3>À l’accueil</h3><p>Bonjour, Madame. Comment allez-vous ?</p><p>Très bien, merci. Et vous ?</p></section>
-      <section><h3>Avec une amie</h3><p>Salut, Léa ! Comment vas-tu ?</p><p>Très bien, merci. Et toi ?</p></section>
-      <section><h3>À la fin du cours</h3><ul className="fd-goals">
-        {['Je choisis les mots pour saluer et partir.','Je choisis entre « tu » et « vous ».','Je reconnais une salutation à l’oral.','Je comprends un petit dialogue écrit.','Je demande des nouvelles et je réponds.','J’écris un message à un ami ou au secrétariat.'].map(s=><li key={s}>{s}</li>)}
-      </ul></section>
-    </>}
-  </article>
+  if (face.part === 'lexique') return <Lexicon face={face} words={words} lexiconHeading={lexiconHeading}/>
+  if (face.part === 'guide') return <>
+    <h2>Les salutations</h2>
+    <div className="fd-note"><h3>Objectif du sous-thème</h3><p>Saluer, demander des nouvelles et prendre congé. Adapter les mots et le pronom à la personne.</p></div>
+    <section><h3>Situation de départ</h3>
+      {conversations.map(c=><p key={c.title}>{c.title} ({c.register.toLowerCase()}) · « {c.hello} {c.question} »</p>)}
+    </section>
+    <section><h3>Préparation</h3><p>Prévoir les fiches, les images et les extraits audio. Garder cette page pour l’enseignant.</p></section>
+    <div className="fd-table">{[
+      ['10 min','Lire les expressions choisies. Repérer les formules d’arrivée et de départ. Accepter « Salut » dans les deux groupes.'],
+      ['10 min','Montrer un professeur, un ami, puis deux amis. Faire choisir « tu » ou « vous ».'],
+      ['10 min','Écouter deux fois les extraits. Repérer les salutations, puis les personnes qui parlent.'],
+      ['10 min','Lire les dialogues. Souligner la première salutation et entourer la formule de départ.'],
+      ['15 min','Jouer les deux rencontres, puis inverser les rôles. Écrire un message à un ami et un autre au professeur.'],
+      ['5 min','Faire le bilan. Rejouer une situation à revoir.'],
+    ].map(([time,text])=><p key={time}><b>{time}</b><span>{text}</span></p>)}</div>
+    <section><h3>Critères de réussite</h3><p>La formule convient au moment et à la personne. Le verbe correspond au pronom. Accepter toute réponse adaptée à la situation.</p></section>
+  </>
+  return <LessonObjectives goal="Je peux saluer une personne, demander de ses nouvelles et prendre congé."
+    scene="Avant le cours, je rencontre mon professeur, puis mon ami Sami. Comment les saluer ?"
+    check={['Je choisis les mots pour saluer et partir.', 'Je choisis entre « tu » et « vous ».',
+      'Je reconnais une salutation à l’oral.', 'Je comprends un petit dialogue écrit.',
+      'Je demande des nouvelles et je réponds.', 'J’écris un message à un ami ou à mon professeur.']}
+    grammar="Tu ou vous ?" phrases={conversations.map(c=>[c.title+' · '+c.register.toLowerCase(), c.hello+' '+c.question])}/>
 }
 
-
 const conversations = [
-  ['À l’accueil', 'bonjour', 'Bonjour, Madame. Comment allez-vous ?', 'Bien, merci. Et vous ?', 'Très bien, merci.'],
-  ['Avec un ami', 'salut', 'Salut, Sami ! Ça va ?', 'Oui, merci. Et toi ?', 'Non, je suis malade.'],
+  {title:'Avec un professeur', register:'Formel', image:'bonjour', hello:'Bonjour, Monsieur !',
+    question:'Comment allez-vous ?', answer:'Bien, merci.', reply:'Et vous ?', goodbye:'Au revoir, Monsieur !'},
+  {title:'Avec un ami', register:'Informel', image:'salut', hello:'Salut, Sami !',
+    question:'Comment vas-tu ?', answer:'Très bien, merci.', reply:'Et toi ?', goodbye:'À bientôt, Sami !'},
 ]
-const forms = [
-  ['Comment allez-vous ?', 'Et vous ?', 'vous'],
-  ['Ça va ?', 'Et toi ?', 'tu'],
-]
+
 export function Salutations({page, correction}:{page:GreetingPage;correction:boolean}) {
-  const answer = (text:string) => <span className="greeting-line">{correction ? text : ' '}</span>
-  const scenes = <div className="greeting-dialogues">{conversations.map(([title,image,...lines]) =>
-    <section key={title}><h3>{title}</h3>
-      <img src={'/lib/images/grammaire/fle/salutations/'+image+'.webp'} alt={title}/>
-      {lines.map(line=><p key={line}>– {line}</p>)}
-    </section>)}</div>
-  return <article className="fle-activity fle-salutations">
-    {page==='politesse' && <>
-      <h2>Tu ou vous ?</h2>
-      {scenes}
-      <div className="greeting-dialogues">
-        <section><h3>Relation formelle</h3><p>Je parle à une personne inconnue.</p><p>Je dis <b>vous</b>.</p><p>Comment allez-<b>vous</b> ?</p></section>
-        <section><h3>Relation informelle</h3><p>Je parle à un ami.</p><p>Je dis <b>tu</b>.</p><p>Comment vas-<b>tu</b> ?</p></section>
-      </div>
-      <section className="fle-document"><h3>Je retiens</h3>
-        <p>Je réponds. Puis je pose la même question.</p>
-        <p>À l’accueil, je dis « <b>Et vous ?</b> »</p>
-        <p>Avec un ami, je dis « <b>Et toi ?</b> »</p>
-        <p>À plusieurs personnes, je dis toujours <b>vous</b>.</p>
-      </section>
-    </>}
+  const answer = (text:string) => <span className="fle-blank greeting-line">{correction && <b className="fd-key">{text}</b>}</span>
+  const [formal, informal] = conversations
+  const step = page==='politesse' ? 'theorie' : page==='lexique' ? 'lexique' : 'grammaire'
+  return <article className="fle-activity fle-dossier" lang="fr" data-unit="salutations" data-step={step}>
+    {page==='politesse' && <GrammarTheory title="Tu ou vous ?"
+      rule={<>Avec un professeur, je dis <b>vous</b>. C’est le registre <b>formel</b>.<br/>
+        Avec un ami, je dis <b>tu</b>. C’est le registre <b>informel</b>.</>}
+      phrases={conversations.flatMap(c=>[
+        [c.title+' · '+c.register.toLowerCase(), c.hello],
+        [c.question, c.answer+' '+c.reply],
+        [c.goodbye, c===formal ? 'Au revoir !' : 'À bientôt !'],
+      ])}
+      example={<>À plusieurs personnes, je dis <b>vous</b>, même à mes amis. « Salut, Léa et Sami ! Comment allez-vous ? »</>}/>}
     {page==='observer' && <>
-      <h2>Deux façons de se saluer</h2>
-      <p><b>Lis</b> les deux dialogues.</p>{scenes}
-      <p><b>Recopie</b> la première question et sa réponse.</p>
-      <table><thead><tr><th>Relation</th><th>Question</th><th>Réponse</th></tr></thead>
-        <tbody>{['Formelle','Informelle'].map((name,i)=><tr key={name}><th>{name}</th>
-          <td>{answer(forms[i][0])}</td><td>{answer(i?'Oui, merci.':'Bien, merci.')}</td></tr>)}</tbody></table>
-      <p><b>Coche</b> la relation dans ces dialogues.</p>
-      {['Et vous ?','Et toi ?'].map((q,i)=><p key={q}><b>{q}</b>　{correction&&!i?'☑':'☐'} formelle　{correction&&i?'☑':'☐'} informelle</p>)}
+      <Consigne text="Lis les deux dialogues. Compare les salutations."/>
+      <div className="greeting-dialogues">{conversations.map(c =>
+        <section key={c.title}><h3>{c.title}</h3>
+          <img src={'/lib/images/grammaire/fle/salutations/'+c.image+'.webp'} alt=""/>
+          <p>– {c.hello} {c.question}</p><p>– {c.answer} {c.reply}</p><p>– Bien, merci !</p>
+          <p>– {c.goodbye}</p>
+        </section>)}</div>
+      <Consigne text="Recopie la première question et sa réponse pour chaque dialogue."/>
+      <table className="greeting-table"><thead><tr><th>Registre</th><th>Question</th><th>Réponse</th></tr></thead>
+        <tbody>{conversations.map(c=><tr key={c.title}><th>{c.register}</th>
+          <td>{answer(c.question)}</td><td>{answer(c.answer)}</td></tr>)}</tbody></table>
+      <Consigne text="Coche le registre de chaque réplique."/>
+      {conversations.map((c,i)=><p key={c.title}><b className="fle-num">{i+1}.</b> {c.reply}　{correction&&!i?'☑':'☐'} formel　{correction&&i?'☑':'☐'} informel</p>)}
     </>}
     {page==='relier' && <>
-      <h2>À qui je parle ?</h2><p><b>Relie</b> chaque expression à la bonne image.</p>
+      <Consigne text="Relie chaque expression à la bonne image."/>
       <div className="greeting-match">
-        <div>{conversations.map(([title,id],i)=><figure key={id}>
-          <img src={'/lib/images/grammaire/fle/salutations/'+id+'.webp'} alt={title}/>
-          <figcaption>{i?'B · Un ami':'A · Une personne inconnue'} ●</figcaption></figure>)}</div>
-        <div>{[0,1,0,1,0,1].map((id,i)=><p key={i}>●　{[forms[0][0],forms[1][0],'vous','Et toi ?','Et vous ?','tu'][i]} {correction && <b>{id?'B':'A'}</b>}</p>)}</div>
+        <div>{conversations.map((c,i)=><figure key={c.title}>
+          <img src={'/lib/images/grammaire/fle/salutations/'+c.image+'.webp'} alt={c.title}/>
+          <figcaption><b className="fle-num">{i?'B':'A'}.</b> {c.title} ●</figcaption></figure>)}</div>
+        <div>{[[formal.question,'A'],[informal.reply,'B'],['tu','B'],[formal.reply,'A'],[informal.question,'B'],['vous','A']].map(([text,key])=>
+          <p key={text}>●　{text} {correction && <b className="fd-key">{key}</b>}</p>)}</div>
       </div>
     </>}
     {page==='ordre' && <>
-      <h2>Les mots dans l’ordre</h2><p><b>Remets</b> les mots dans l’ordre.</p>
-      {[
-        ['Madame / Bonjour / !','Bonjour Madame !'],['allez-vous / Comment / ?','Comment allez-vous ?'],
-        ['merci. / Très / bien,','Très bien, merci.'],['vous / Et / ?','Et vous ?'],
-        ['va / Ça / ?','Ça va ?'],['toi / Et / ?','Et toi ?'],['Monsieur / Au revoir / !','Au revoir Monsieur !'],
-      ].map(([cue,key],i)=><section key={cue}><p><b>{i+1}.</b> {cue}</p><p>{answer(key)}</p></section>)}
+      <Consigne text="Remets les mots dans l’ordre. Écris chaque phrase."/>
+      <div className="fd-identity-lines">{[
+        ['Monsieur / Bonjour, / !',formal.hello],['allez-vous / Comment / ?',formal.question],
+        ['merci. / Très / bien,',informal.answer],['vous / Et / ?',formal.reply],
+        ['vas-tu / Comment / ?',informal.question],['toi / Et / ?',informal.reply],['Monsieur / Au revoir, / !',formal.goodbye],
+      ].map(([cue,key],i)=><div key={cue}><b className="fle-num">{i+1}.</b>
+        <div>{cue}<div className="fle-line">{correction && <span className="fd-key">{key}</span>}</div></div></div>)}</div>
     </>}
     {page==='completer' && <>
-      <h2>Je demande des nouvelles</h2>
-      <p><b>Complète</b> les dialogues avec ces expressions.</p>
-      <p className="fle-document">comment allez-vous ?　·　Et toi ?　·　Et vous ?　·　ça va ?</p>
-      <section><h3>Avec un ami</h3><p>– Salut, {answer('ça va ?')}</p><p>– Oui ! {answer('Et toi ?')}</p><p>– Oui, très bien !</p></section>
-      <section><h3>À l’accueil</h3><p>– Bonjour Monsieur, {answer('comment allez-vous ?')}</p><p>– Très bien, merci. {answer('Et vous ?')}</p><p>– Très bien !</p></section>
+      <Consigne text="Complète les dialogues avec ces expressions."/>
+      <p className="fd-note">{[formal.question,informal.reply,formal.reply,informal.question].join('　·　')}</p>
+      {conversations.map((c,i)=><section key={c.title} className="fd-questions">
+        <h3><b className="fle-num">{i+1}.</b> {c.title} · {c.register.toLowerCase()}</h3>
+        <p>– {c.hello} {answer(c.question)}</p><p>– {c.answer} {answer(c.reply)}</p><p>– Bien, merci !</p>
+      </section>)}
     </>}
-    {page==='lexique' && <div className="greeting-cards">{greetingWords.map(w=><figure key={w.word}><img src={w.image} alt=""/><figcaption>{w.word}</figcaption></figure>)}</div>}
+    {page==='lexique' && <WordCards words={greetingWords} list={greetingWords}/>}
   </article>
 }

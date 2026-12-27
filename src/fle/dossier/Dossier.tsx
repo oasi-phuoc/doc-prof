@@ -12,6 +12,7 @@ import { Support } from './Support'
 import { InvitationTask } from './InvitationTask'
 import { isInvitationUnit } from './invitations'
 import { HomeTask } from './HomeTask'
+import { GrammarTheory, LessonObjectives } from './LessonSections'
 import { Lexicon } from './Lexicon'
 import { GreetingSheet } from '../Salutations'
 import { VocabulaireA1 } from '../entrainement/VocabulaireA1'
@@ -49,15 +50,23 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   const { draw } = options
   const bank = options.grammarRevision && situationBanks.get(unit)
   const words = options.words?.length ? options.words.map(illustratedCard) : vocabulary(lesson, unit)
+  const name = unit === 'salutations' ? 'Les salutations' : first?.title ?? lesson.title
+  const key = correction && ['vocabulaire','grammaire','CO','CE','PO','PE'].includes(part)
+  function frame(content: React.ReactNode) {
+    return <article className="fle-activity fle-dossier" lang="fr" data-unit={unit} data-step={part}>
+      {!['lexique','vocabulaire','theorie','grammaire'].includes(part) && <header><b>{lesson.level}.{lesson.n}　·　{name}</b>
+        <span>{key ? 'Corrigé　·　' : ''}{parts[part]}{count > 1 && '　'+(index+1)+'/'+count}</span></header>}
+      {content}
+    </article>
+  }
   if (unit === 'salutations') {
     if (face.session) return <VocabulaireA1 face={face} cards={words.map(describe)} correction={correction} exerciseNumbers={exerciseNumbers}/>
-    return <GreetingSheet face={face} words={words} lexiconHeading={lexiconHeading}/>
+    return frame(<GreetingSheet face={face} words={words} lexiconHeading={lexiconHeading}/>)
   }
   if (face.session && options.training && first) return <TrainingPage exerciseNumbers={exerciseNumbers} face={face} correction={correction} chapter={first} words={words}/>
   const size = options.view==='explanation' && !options.step ? definitionsPerPage : wordsPerPage
   const list = words.slice(index * size, (index + 1) * size)
   const recap = words.map(w => libelleMot(w.word)).join('　·　')
-  const name = first?.title ?? lesson.title
   const goal = first?.goal ?? lesson.goal
   const { exercises, reading, situation: scene, roles, model, transfer, picture, dialogue, speakers } = drawContent(lesson, face)
   const sheet = lesson.sheets[index] ?? lesson.sheets[0]
@@ -66,7 +75,6 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   const grammar = first?.heading ?? sheet.titre
   const writingLevel = options.advanced ? 'Renforcé · fin ' + lesson.level : 'Standard · ' + lesson.level
   const writingCount = lesson.level === 'A1' ? options.advanced ? '5 à 7' : '2 à 3' : options.advanced ? '7 à 9' : '4 à 5'
-  const key = correction && ['vocabulaire','grammaire','CO','CE','PO','PE'].includes(part)
   const phrases = first?.phrases ?? sheet.exemples.map(e => [e.question, e.reponse.replace(/[[\]]/g,'')])
   const check = first?.check ?? [goal, 'Je réutilise les mots de la leçon dans une phrase.', 'Je comprends un message et je peux y répondre.']
   function body() {
@@ -86,19 +94,8 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
         ].map(([time, line]) => <p key={line}><b>{time}</b><span>{line}</span></p>)}</div>
         <div className="fd-media">{oral ? <Ecoute src={track.src} label="Support du sous-thème"/> : <p><b>{track.title}</b> · À lire deux fois</p>}<div><h3>Critère de réussite</h3><p>{first?.check[2] ?? lesson.criteria}</p></div></div>
       </>
-      case 'objectifs': return <>
-        <h2>Ce que je vais apprendre</h2>
-        <p className="fd-note">{goal}</p>
-        <section><h3>La situation</h3><p>{scene}</p></section>
-        <section><h3>À la fin du cours</h3>
-          <ul className="fd-goals">{check.filter(point=>point!==goal).map(point => <li key={point}>{point}</li>)}</ul>
-        </section>
-        <section><h3>Les mots et la grammaire</h3>
-          <p>{objectives.get(unit)?.goal ?? grammar}</p>
-          <div className="fd-table">{phrases.slice(0,2).map(([q,a],i) =>
-            <p key={i}><span>{q}</span><b>{a}</b></p>)}</div>
-        </section>
-      </>
+      case 'objectifs': return <LessonObjectives goal={goal} scene={scene} check={check}
+        grammar={objectives.get(unit)?.goal ?? grammar} phrases={phrases}/>
       case 'lexique': return <Lexicon face={face} words={words} lexiconHeading={lexiconHeading}/>
       case 'vocabulaire':
         if (face.practice && (face.adapted || (draw && lesson.level !== 'A2'))) return <SelectedPractice words={words}
@@ -122,16 +119,12 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
         <p className="fd-note">{first!.transfer}</p>
         {correction ? <p className="fd-key">{first!.model}</p> : <Lines count={3}/>}
       </>
-      case 'theorie': return <>
-        <p><b>Lis</b> la règle et <b>observe</b> les exemples.</p>
-        <h2>{grammar === 'Les expressions à retenir' ? objectives.get(unit)?.goal ?? grammar : grammar}</h2>
-        <p className="fd-note">{bank?.rule ?? first?.rule ?? sheet.regle.replace(/[[\]]/g,'')}</p>
+      case 'theorie': return <GrammarTheory
+        title={grammar === 'Les expressions à retenir' ? objectives.get(unit)?.goal ?? grammar : grammar}
+        rule={bank?.rule ?? first?.rule ?? sheet.regle.replace(/[[\]]/g,'')}
+        phrases={phrases} example={first?.example ?? sheet.bilan.replace(/[[\]]/g,'')}>
         {!first && <div className="fd-media"><img src={sheet.image} alt={sheet.alt}/><p>{sheet.situation}</p></div>}
-        <h3>Les expressions à mémoriser</h3>
-        <div className="fd-table">{phrases.map(([q, a],i) => <p key={i}><span>{q}</span><b>{a}</b></p>)}</div>
-        <section><h3>À deux</h3><p><b>Cache</b> les réponses. <b>Écoute</b> une question et <b>réponds</b>. <b>Change</b> un détail à chaque tour.</p></section>
-        <p className="fd-note">{first?.example ?? sheet.bilan.replace(/[[\]]/g,'')}</p>
-      </>
+      </GrammarTheory>
       case 'grammaire': return unit==='identite' ? <IdentityVerbs draw={draw ?? 0} correction={correction} batch={face.grammarBatch}/> : bank ? <>
         <p className="ft-goal">{grammar}</p>
         <DossierScene lesson={lesson.id} unit={unit} kind="grammaire">
@@ -202,10 +195,8 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
       </>
     }
   }
-  return <article className="fle-activity fle-dossier" lang="fr" data-unit={unit} data-step={part}>
-    {!['lexique','vocabulaire','theorie','grammaire'].includes(part) && <header><b>{lesson.level}.{lesson.n}　·　{name}</b>
-      <span>{key ? 'Corrigé　·　' : ''}{part === 'guide' ? 'Guide pédagogique' : parts[part]}{count > 1 && '　'+(index+1)+'/'+count}</span></header>}
+  return frame(<>
     {(part === 'CE' || part === 'PE') && <b className="fd-level">{writingLevel}</b>}
     {body()}
-  </article>
+  </>)
 }

@@ -29,8 +29,8 @@ function Review({greetings}:{greetings:boolean}) {
     ['Écouter', greetings ? 'Je reconnais les salutations dans un dialogue.' : 'Je comprends un message oral.'],
     ['Lire', greetings ? 'Je repère qui se salue dans le texte.' : 'Je trouve une information dans le texte.'],
     ['Parler', greetings ? 'Je demande des nouvelles et je réponds.' : 'Je pose une question et je réponds.'],
-    ['Écrire', greetings ? 'Je salue un ami ou une personne inconnue par écrit.' : 'J’écris un message adapté à la situation.'],
-    ['En situation', greetings ? 'Je parle à un ami, puis à la réception.' : 'Je joue un dialogue avec une autre personne.'],
+    ['Écrire', greetings ? 'Je salue un ami ou mon professeur par écrit.' : 'J’écris un message adapté à la situation.'],
+    ['En situation', greetings ? 'Je parle à un ami, puis à mon professeur.' : 'Je joue un dialogue avec une autre personne.'],
   ]
   return <>
     <p>Pour chaque ligne, <b>coche</b> une case.</p>

@@ -1,0 +1,40 @@
+import type { ReactNode } from 'react'
+
+type Expressions = readonly (readonly string[])[]
+
+function ExpressionTable({rows}: {rows:Expressions}) {
+  return <div className="fd-table">{rows.map(([question,answer],i) =>
+    <p key={i}><span>{question}</span><b>{answer}</b></p>)}</div>
+}
+
+export function LessonObjectives({goal,scene,check,grammar,phrases}: {
+  goal:string, scene:string, check:string[], grammar:string, phrases:Expressions
+}) {
+  return <>
+    <h2>Ce que je vais apprendre</h2>
+    <p className="fd-note">{goal}</p>
+    <section><h3>La situation</h3><p>{scene}</p></section>
+    <section><h3>À la fin du cours</h3>
+      <ul className="fd-goals">{check.filter(point=>point!==goal).map(point => <li key={point}>{point}</li>)}</ul>
+    </section>
+    <section><h3>Les mots et la grammaire</h3>
+      <p>{grammar}</p>
+      <ExpressionTable rows={phrases.slice(0,2)}/>
+    </section>
+  </>
+}
+
+export function GrammarTheory({title,rule,phrases,example,children}: {
+  title:string, rule:ReactNode, phrases:Expressions, example:ReactNode, children?:ReactNode
+}) {
+  return <>
+    <p><b>Lis</b> la règle et <b>observe</b> les exemples.</p>
+    <h2>{title}</h2>
+    <p className="fd-note">{rule}</p>
+    {children}
+    <h3>Les expressions à mémoriser</h3>
+    <ExpressionTable rows={phrases}/>
+    <section><h3>À deux</h3><p><b>Cache</b> les réponses. <b>Écoute</b> une question et <b>réponds</b>. <b>Change</b> un détail à chaque tour.</p></section>
+    <p className="fd-note">{example}</p>
+  </>
+}

@@ -1,6 +1,7 @@
 import { vocabularyDraws, vocabularySheets } from '@/fle/entrainement/blocs'
 import { distributeGrammar } from '@/fle/grammaire/questions'
 import { numberFleActivities } from '@/fle/folio'
+import { greetingTopic } from '@/fle/salutations'
 import { ALL_PROPERTIES_THEORY, MIXED_PROPERTIES, shapeStudies } from './shape-properties'
 import { illustratedPart, oneIllustratedPage } from './illustrated-theory'
 import { solidViewVariants } from './solid-view-models'
@@ -2366,7 +2367,8 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
   const withTotals = pages[0]?.customMathAssessment && isTpmFamilyConsignesType(pages[0].exerciseType)
     ? withCustomMathAssessmentTotals(out, defaultPoints)
     : withTcfInformationTotals(out, defaultPoints, pages[0]?.customFrenchAssessment ? pages : undefined)
-  const result = withTotals.some(s=>s.items[0]?.flePage) ? numberFleActivities(withTotals) : withTotals
+  const result = withTotals.some(s=>s.items[0]?.flePage || (s.domain==='fle-a1' && s.topic===greetingTopic))
+    ? numberFleActivities(withTotals) : withTotals
   if (!cache) return result
   // Assessment totals can replace their information page even when the score is unchanged.
   const sheets = result.map((sheet, index) =>

@@ -1,6 +1,7 @@
 import { stepTitle } from './dossier/parcours'
 import type { WorksheetPage } from '@/math/types'
 import { fleActivity } from './catalog'
+import { greetingExercise, greetingTopic } from './salutations'
 
 export function isFleGuide(page?:WorksheetPage) {
   const face = page?.items[0]?.flePage
@@ -27,14 +28,29 @@ export function numberFleActivities(sheets:WorksheetPage[]) {
   const exercises = new Map<string,number>()
   return sheets.map((sheet,i)=>{
     const page = sheet.items[0]?.flePage
-    if (!page) return sheet
+    if (!page) {
+      // Les compléments de Salutations viennent de la banque de grammaire.
+      // Conserver les titres personnalisés et les feuilles de suite sans titre.
+      if (sheet.domain !== 'fle-a1' || sheet.topic !== greetingTopic) return sheet
+      const blocks = sheet.blocks.map(block=>{
+        const supplement = greetingExercise(block.exerciseType)
+        if (!supplement || block.title !== 'Exercice '+block.exerciseIndex) return block
+        const [category,label] = supplement
+        if (category !== 'Vocabulaire' && category !== 'Grammaire') return {...block,title:label}
+        const part = category === 'Vocabulaire' ? 'vocabulaire' : 'grammaire'
+        const exerciseIndex = next[part]++
+        return {...block,exerciseIndex,title:'Exercice '+exerciseIndex}
+      })
+      return {...sheet,blocks}
+    }
     const face = page.dossier
-    const activity = sheet.domain==='fle-b1' && fleActivity(page.typeId)
-    const b1 = activity && activity.kind==='b1' ? activity.part : undefined
-    if (b1==='words') return {...sheet,fleNumbering:{title:'Vocabulaire'}}
-    if (b1==='point' || face?.part==='theorie') return {...sheet,fleNumbering:{title:'Notion de grammaire'}}
+    const activity = fleActivity(page.typeId)
+    const greeting = !face && activity?.kind==='page' ? activity.greeting : undefined
+    const b1 = activity?.kind==='b1' ? activity.part : undefined
+    if (b1==='words' || greeting==='lexique') return {...sheet,fleNumbering:{title:'Vocabulaire'}}
+    if (b1==='point' || greeting==='politesse' || face?.part==='theorie') return {...sheet,fleNumbering:{title:'Notion de grammaire'}}
     if (face?.part==='lexique') return {...sheet,fleNumbering:{title:stepTitle({...face,count:1})}}
-    const part = b1==='practice' ? 'vocabulaire' : face?.part
+    const part = b1==='practice' ? 'vocabulaire' : greeting ? 'grammaire' : face?.part
     if (part!=='vocabulaire' && part!=='grammaire') return sheet
 
     // Chaque consigne a son numéro, même sur une feuille à deux exercices.

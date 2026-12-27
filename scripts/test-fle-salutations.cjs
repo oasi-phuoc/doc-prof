@@ -53,3 +53,33 @@ for (const page of ['observer','relier','ordre','completer']) {
   const render = correction => renderToStaticMarkup(createElement(Salutations,{page,correction}))
   assert.notEqual(render(false),render(true),page)
 }
+
+const { Dossier } = load(root + '/src/fle/dossier/Dossier')
+const { buildWorksheets } = load(root + '/src/math/generate')
+const { defaultPage } = load(root + '/src/math/catalog')
+const renderFace = (lesson, face) => renderToStaticMarkup(createElement(Dossier,{lesson,face,correction:false}))
+const renderGreeting = page => renderToStaticMarkup(createElement(Salutations,{page,correction:false}))
+const theory = renderGreeting('politesse')
+for (const html of [renderFace(first.lesson,faces[0]),renderFace(first.lesson,faces[1]),theory,renderGreeting('observer'),renderGreeting('completer')]) {
+  assert.match(html,/Avec un professeur/)
+  assert.doesNotMatch(html,/À l’accueil/)
+}
+assert.match(theory,/registre <b>formel/)
+assert.match(theory,/registre <b>informel/)
+assert.match(renderFace(first.lesson,faces[1]),/Ce que je vais apprendre/)
+const identityTheory = renderFace(identity.lesson, {unit:'identite',part:'theorie',options:{part:'theorie'},index:0,count:1})
+const layout = html => html.match(/<h[23]>.*?<\/h[23]>|class="fd-(?:note|table)"/g).map(tag=>tag.replace(/<h2>.*<\/h2>/,'<h2>'))
+assert.deepEqual(layout(theory),layout(identityTheory))
+
+const grammar = menu.items.filter(item=>item.category==='Grammaire')
+const configs = selectedFlePages('fle-a1',{...defaultPage('fle-a1'),...block},grammar.map(({id})=>({id})),()=>({}))
+const sheets = buildWorksheets(configs,52)
+const headings = sheets.filter(s=>!s.isContinuation).map(s=>s.fleNumbering?.title ?? s.blocks[0].title)
+assert.deepEqual(headings,['Notion de grammaire', ...grammar.slice(1).map((_,i)=>'Exercice '+(i+1))])
+assert.equal(buildWorksheets([configs[3]],52)[0].fleNumbering.title,'Exercice 1')
+
+// Une sélection limitée aux banques garde les mêmes titres que le dossier complet.
+const supplements = menu.items.filter(item=>item.supplement)
+const extra = selectedFlePages('fle-a1',{...defaultPage('fle-a1'),...block},supplements.map(({id})=>({id})),()=>({}))
+const extraTitles = buildWorksheets(extra,52).filter(s=>!s.isContinuation).map(s=>s.blocks[0].title)
+assert.deepEqual(extraTitles,['Exercice 1','Exercice 2','Exercice 1','Exercice 2', ...supplements.slice(4).map(s=>s.label)])
