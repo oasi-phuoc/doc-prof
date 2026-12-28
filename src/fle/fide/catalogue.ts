@@ -18,6 +18,10 @@ export const titles = {
   interprete: 'Demander un interprète',
   carte: 'La carte du groupe',
   boulangerie: 'Une journée en boulangerie',
+  horlogere: 'Le bon service de réparation',
+  affichepro: 'L’affiche des métiers',
+  menuisier: 'Le portrait du menuisier',
+  jardinage: 'Un atelier pour deux',
   retour: 'Retourner un article',
   vue: 'Passer le test de vue',
 }
@@ -27,7 +31,7 @@ export const ready: Partial<Record<string,Parcours[]>> = {
   salutations:['ecole','visiteur','nouvelles','fermeture','amis'],
   identite:['cartecours','retrait','homonymes','agesport','attestation'],
   nationalites:['portraits','cafe','binomes','interprete','carte'],
-  metiers:['boulangerie'],
+  metiers:['boulangerie','horlogere','affichepro','menuisier','jardinage'],
   'a1-l10':['retour'], tenue:['retour'], voiture:['vue'],
   savA2:['retour'], autoA2:['vue'],
 }

@@ -4,7 +4,7 @@
 
 Chaque mise en situation réunit dix feuilles élève dans un seul onglet. La feuille 9 propose trois cartes illustrées à découper et un imprévu séparé. La feuille 10 présente une nouvelle scène pour réutiliser les acquis.
 
-Le corrigé comprend aussi le plan de cours, avec une page par séance de 90 minutes et une dernière page pour le dialogue et l’observation. Les parcours des salutations, de l’identité, des nationalités et du test de vue ont deux séances. Le retour en magasin en a quatre. Les deux [modèles Achats et Transport](trame-achats-transport.md) sont conçus pour le niveau A1 et peuvent être repris en A2.
+Le corrigé comprend aussi le plan de cours, avec une page par séance de 90 minutes et une dernière page pour le dialogue et l’observation. Les parcours des salutations, de l’identité, des nationalités, des métiers et du test de vue ont deux séances. Le retour en magasin en a quatre. Les deux [modèles Achats et Transport](trame-achats-transport.md) sont conçus pour le niveau A1 et peuvent être repris en A2.
 
 Le fil rouge part de quatre illustrations à remettre en ordre. Les élèves choisissent un objectif, cherchent les informations utiles à l’oral et à l’écrit, préparent leurs mots, jouent la scène avec un imprévu et transfèrent leurs acquis à une nouvelle situation. Le bilan reprend les objectifs choisis.
 
@@ -34,12 +34,12 @@ Dans les paramètres de l’activité, choisissez l’un des trois imprévus ou 
 
 ## Suivi de la refonte
 
-18 parcours distincts sont prêts à utiliser. Certains se retrouvent dans plusieurs sous-thèmes. Le catalogue compte donc 21 entrées disponibles. [Suivi des cinq missions des Nationalités](grammaire/mises-en-situation-nationalites.md).
+22 parcours distincts sont prêts à utiliser. Certains se retrouvent dans plusieurs sous-thèmes. Le catalogue compte donc 25 entrées disponibles. [Suivi des cinq missions des Nationalités](grammaire/mises-en-situation-nationalites.md).
 
 - **Salutations** — Cinq missions. Vérifier le choix entre « tu » et « vous », la personne à qui l’on parle et la suite donnée à l’échange.
 - **Identité** — Cinq missions. Le partenaire vérifie une donnée utile, par exemple le numéro de badge en cas d’homonymie. Les coordonnées utilisées sont fictives.
 - **Nationalités** — 5 missions sur 5. Sofia fait rectifier son portrait. Leïla choisit les informations à partager au café des langues. Mia et Sam cherchent une langue commune pour chaque duo. Luca demande un interprète et vérifie le rendez-vous. Inès et Farid préparent une carte anonyme avec les accords du groupe. Les dialogues se lisent à deux voix avec le guide. Les enregistrements restent à intégrer.
-- **Métiers** — [Cinq missions préparées](grammaire/mises-en-situation-metiers.md). Nora demande à découvrir le travail d’Idriss. Le guide fournit un dialogue à lire à deux voix. Quatre missions restent à produire.
+- **Métiers** — [Cinq missions préparées](grammaire/mises-en-situation-metiers.md). Les cinq parcours sont disponibles. Chaque guide fournit un dialogue à lire à voix haute.
 - **Achats et Transport** — Un parcours chacun. Distinguer le prix payé du prix affiché. Faire préciser un rendez-vous et séparer la dictée de l’heure confirmée.
 
 Pour la suite, conserver les identifiants et les situations distinctes. Tester en classe l’autonomie du groupe et noter les aides réellement utiles. Le choix du support sonore et la sélection des feuilles restent à développer.
@@ -62,6 +62,10 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 - **Les nationalités** — Demander un interprète (2 × 90 min)
 - **Les nationalités** — La carte du groupe (2 × 90 min)
 - **Les métiers** — Une journée en boulangerie (2 × 90 min)
+- **Les métiers** — Le bon service de réparation (2 × 90 min)
+- **Les métiers** — L’affiche des métiers (2 × 90 min)
+- **Les métiers** — Le portrait du menuisier (2 × 90 min)
+- **Les métiers** — Un atelier pour deux (2 × 90 min)
 - **Achats** — Retourner un article (4 × 90 min)
 - **Transport** — Passer le test de vue (2 × 90 min)
 
@@ -85,10 +89,10 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Demander un interprète | Disponible |
 | | | La carte du groupe | Disponible |
 | 4. Les métiers | Accorder le métier avec la personne | Une journée en boulangerie | Disponible |
-| | | Orienter un client vers le bon professionnel | À concevoir |
-| | | Associer chaque intervenante à son métier sur une affiche | À concevoir |
-| | | Interroger un artisan pour présenter son travail | À concevoir |
-| | | Choisir un atelier de découverte selon ses goûts | À concevoir |
+| | | Le bon service de réparation | Disponible |
+| | | L’affiche des métiers | Disponible |
+| | | Le portrait du menuisier | Disponible |
+| | | Un atelier pour deux | Disponible |
 
 ## A1 · Les liens et la situation familiale
 

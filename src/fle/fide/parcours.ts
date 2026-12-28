@@ -1,3 +1,7 @@
+import { horlogere } from './metiers/horlogere'
+import { affichepro } from './metiers/affichepro'
+import { menuisier } from './metiers/menuisier'
+import { jardinage } from './metiers/jardinage'
 import { boulangerie } from './boulangerie'
 import { identity } from './identite'
 import { portraits } from './nationalites/portraits'
@@ -67,6 +71,10 @@ export const workshops = {
     ...lesson, theme:'L’identité', languageTitle:'Je parle de mon identité',
   })),
   boulangerie:{...boulangerie, theme:'Les métiers', languageTitle:'Je présente un métier'},
+  horlogere:{...horlogere, theme:'Les métiers', languageTitle:'Je précise le métier'},
+  affichepro:{...affichepro, theme:'Les métiers', languageTitle:'Je présente les intervenantes'},
+  menuisier:{...menuisier, theme:'Les métiers', languageTitle:'Je présente un artisan'},
+  jardinage:{...jardinage, theme:'Les métiers', languageTitle:'Je réserve pour deux'},
   portraits:{...portraits, theme:'Les nationalités', languageTitle:'Je présente une personne'},
   cafe:{...cafe, theme:'Les nationalités', languageTitle:'Je présente une personne au groupe'},
   binomes:{...binomes, theme:'Les nationalités', languageTitle:'Je cherche une langue commune'},

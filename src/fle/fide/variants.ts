@@ -12,6 +12,10 @@ const initial:Record<Parcours,string> = {
   interprete:'Une heure mal comprise',
   carte:'Un pays en double',
   boulangerie:'Entrée par la cour',
+  horlogere:'Un numéro mal entendu',
+  affichepro:'Une photo à retirer',
+  menuisier:'Un portrait sans prénom',
+  jardinage:'Une seule place',
   vue:'Créneau déjà pris', retour:'Pointure indisponible',
 }
 

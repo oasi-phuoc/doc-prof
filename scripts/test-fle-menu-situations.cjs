@@ -53,6 +53,9 @@ for (const id of published) {
   }
 }
 assert.deepEqual(ready.nationalites,['portraits','cafe','binomes','interprete','carte'])
+assert.deepEqual(ready.metiers,['boulangerie','horlogere','affichepro','menuisier','jardinage'])
+assert.equal(activities.menuisier[2],'read')
+assert.equal(activities.menuisier[5],'dialogue')
 assert.equal(activities.interprete[2],'read')
 assert.equal(activities.interprete[6],'writing')
 assert.deepEqual(workshops.carte.writing.map.markers.map(([label])=>label),['A','B'])
@@ -81,7 +84,7 @@ for (const type of fleTypes) {
   assert.ok(menu.situations.planned.length + ids.length >= 4,key)
   const choices = fleExerciseChoices(menu).items.filter(item=>item.category==='Mise en situation')
   assert.deepEqual(choices.map(i=>i.label),ids.map(id=>titles[id]),key)
-  if (['salutations','identite','nationalites'].includes(unit)) {
+  if (['salutations','identite','nationalites','metiers'].includes(unit)) {
     assert.equal(choices.length,5)
     assert.equal(menu.situations.planned.length,0)
   }

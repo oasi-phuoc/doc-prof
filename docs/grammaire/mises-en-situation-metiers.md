@@ -4,7 +4,7 @@
 
 ## Cinq actions à distinguer
 
-Le parcours « Une journée en boulangerie » est disponible avec son dialogue à lire à deux voix. Les quatre autres projets restent à produire. Les données des établissements sont fictives. Réemployer les [métiers du lexique](../../src/fle/enchante/accords.ts), la [grammaire A1](../../src/fle/grammaire/a1/personnes.ts) et les gestes déjà travaillés dans les [lectures](../../src/fle/lectures/a1/metiers.ts). Faire dire le métier par la personne ou le lire dans un document. Un habit, un outil ou un visage ne suffit pas à l’identifier.
+Les cinq parcours sont disponibles. Chaque guide contient le dialogue à lire à voix haute. Les enregistrements restent à produire. Les données des établissements sont fictives. Réemployer les [métiers du lexique](../../src/fle/enchante/accords.ts), la [grammaire A1](../../src/fle/grammaire/a1/personnes.ts) et les gestes déjà travaillés dans les [lectures](../../src/fle/lectures/a1/metiers.ts). Faire dire le métier par la personne ou le lire dans un document. Un habit, un outil ou un visage ne suffit pas à l’identifier.
 
 Pour les mots de la feuille 2, consulter aussi les [six scènes de travail de l’identité](implementation/metiers-identite-a1.json). Garder une illustration seulement si la personne réalise le geste demandé. Les images des métiers servent à nommer une action. Les scènes du récit et les portraits représentent les personnages de chaque mission.
 
@@ -36,7 +36,7 @@ Pour les mots de la feuille 2, consulter aussi les [six scènes de travail de l�
 
 **Images individuelles** · Karim regarde la montre à son poignet, montre le cadran à l’accueil, suit l’indication de la personne qui le renseigne, retrouve l’horlogère à son établi. Trois portraits. Un comptoir d’accueil avec une photo de robinet qui fuit.
 
-## 3 · L’affiche de la rencontre
+## 3 · L’affiche des métiers
 
 **A** connaît les prénoms et les gestes annoncés. **B** a les étiquettes des métiers et une affiche où deux étiquettes ont été inversées. **C** vérifie chaque attribution en demandant quel indice la justifie.
 

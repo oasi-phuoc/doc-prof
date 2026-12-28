@@ -20,6 +20,54 @@ export const alternatives:Partial<Record<Parcours,[Twist,Twist]>> = {
       outcome:'Oui, je peux venir mercredi prochain à 7 h. Je vous attends à la porte.',
     },
   ],
+  horlogere:[
+    {
+      label:'Bracelet cassé', twistFor:'A',
+      twist:'Vous vérifiez la montre. Les aiguilles tournent bien. Seul le bracelet est cassé. Demandez la bonne adresse.',
+      outcome:'Dans ce cas, allez chez Inès, la bijoutière, au 8, rue du Parc.',
+    },
+    {
+      label:'Retour demain', twistFor:'B',
+      twist:'Rita est absente aujourd’hui. Elle revient demain à 9 h. Prévenez Karim et vérifiez quand il peut venir.',
+      outcome:'Merci. Je viens demain à 9 h au 18, rue du Parc.',
+    },
+  ],
+  affichepro:[
+    {
+      label:'Étiquette perdue', twistFor:'B',
+      twist:'Vous avez perdu l’étiquette de Zoé. Demandez à Noa son métier et son geste, puis dictez la nouvelle ligne.',
+      outcome:'Zoé est pâtissière. Elle décore un gâteau. Je peux coller cette ligne ?',
+    },
+    {
+      label:'Un stand en plus', twistFor:'A',
+      twist:'Une autre personne arrive. Elle dit « Je suis Jade, je suis peintre ». Demandez à Ana de préparer une étiquette et de la faire vérifier.',
+      outcome:'J’ajoute « Jade, peintre ». Jade, vous êtes d’accord ?',
+    },
+  ],
+  menuisier:[
+    {
+      label:'Un mot mal compris', twistFor:'A',
+      twist:'Vous hésitez entre « bois » et « poids ». Demandez à Léo de répéter et de montrer la matière.',
+      outcome:'Vous avez dit « bois » ? — Oui, regardez cette planche. — Merci, je note « en bois ».',
+    },
+    {
+      label:'Une nouvelle commande', twistFor:'B',
+      twist:'Cette semaine, vous fabriquez des bancs en bois pour une école. Dites-le à Emma et faites corriger la dernière phrase.',
+      outcome:'Cette semaine, il fabrique des bancs en bois pour une école. C’est juste ?',
+    },
+  ],
+  jardinage:[
+    {
+      label:'Il pleut', twistFor:'B',
+      twist:'Il pleut. La plantation se fait en salle à la même heure. Vérifiez si Max veut toujours participer.',
+      outcome:'Oui, je veux bien planter en salle avec toi. On garde nos deux places à 10 h.',
+    },
+    {
+      label:'Libres le lendemain', twistFor:'A',
+      twist:'Finalement, vous êtes tous les deux libres dimanche seulement. Demandez à Yara de vérifier les possibilités avant de réserver.',
+      outcome:'On ne réserve pas pour samedi. Demandons à l’accueil s’il y a deux places dimanche matin.',
+    },
+  ],
   ecole:[
     {
       label:'Café fermé', twistFor:'B',

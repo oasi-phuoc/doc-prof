@@ -13,12 +13,7 @@
   },
   "metiers": {
     "grammar": "Accorder le métier avec la personne",
-    "tasks": [
-      "Orienter un client vers le bon professionnel",
-      "Associer chaque intervenante à son métier sur une affiche",
-      "Interroger un artisan pour présenter son travail",
-      "Choisir un atelier de découverte selon ses goûts"
-    ]
+    "tasks": []
   },
   "a1-l02": {
     "grammar": "Choisir le possessif selon le nom",
