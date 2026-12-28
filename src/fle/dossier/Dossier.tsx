@@ -14,7 +14,8 @@ import { Support } from './Support'
 import { InvitationTask } from './InvitationTask'
 import { isInvitationUnit } from './invitations'
 import { HomeTask } from './HomeTask'
-import { Choices } from '../grammaire/Choices'
+import { GoodForm } from '../grammaire/GoodForm'
+import { Consigne } from '../entrainement/Consigne'
 import { GrammarTheory, LessonObjectives } from './LessonSections'
 import { Lexicon } from './Lexicon'
 import { GreetingSheet, Salutations } from '../Salutations'
@@ -37,7 +38,7 @@ import './dossier.css'
 function Lines({ count = 1 }: { count?: number }) {
   return <div aria-hidden>{Array.from({length: count}, (_, i) => <div className="fle-line" key={i}/>)}</div>
 }
-function Questions({ rows, correction }: { rows: React.ReactNode[][], correction: boolean }) {
+function Questions({ rows, correction }: { rows: string[][], correction: boolean }) {
   return <div className="fd-questions">{rows.map(([q, answer], i) => <section key={i}>
     <h3><b className="fle-num">{i+1}.</b> {q}</h3>
     {correction ? <p className="fd-key">{answer}</p> : <Lines/>}
@@ -66,7 +67,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
       {content}
     </article>
   }
-  if (options.etre) return frame(<EtreExercise format={options.etre} correction={correction}
+  if (options.etre) return frame(<EtreExercise batch={face.grammarBatch} format={options.etre} correction={correction}
     seed={draw ?? 0} quantity={options.practiceQuantity} index={index}/>)
   if (part === 'theorie' && (unit === 'nationalites' || unit === 'metiers')) {
     return frame(<PersonalGrammar jobs={unit === 'metiers'} verb={face.verb}/>)
@@ -140,22 +141,17 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
         phrases={phrases} example={first?.example ?? sheet.bilan.replace(/[[\]]/g,'')}>
         {!first && <div className="fd-media"><img src={sheet.image} alt={sheet.alt}/><p>{sheet.situation}</p></div>}
       </GrammarTheory>
-      case 'grammaire': return unit==='identite' ? <IdentityVerbs draw={draw ?? 0} correction={correction} batch={face.grammarBatch}/> : bank ? <>
-        <DossierScene lesson={lesson.id} unit={unit} kind="grammaire">
-          <p><b>Choisissez</b> la bonne forme. <b>Écrivez</b> la phrase.</p>
-        </DossierScene>
-        <Practice bank={bank} batch={face.grammarBatch} correction={correction} draw={draw ?? 0}/>
-      </> : <>
-        <DossierScene lesson={draw ? '' : lesson.id} unit={unit} kind="grammaire">
-          <p><b>Choisissez</b> la bonne forme et <b>réécrivez</b> la phrase.</p>
-        </DossierScene>
-        <Questions correction={correction} rows={exercises.map(([prompt, answer, ...rest], i) => {
+      case 'grammaire': return unit==='identite' ? <IdentityVerbs draw={draw ?? 0} correction={correction} batch={face.grammarBatch}/> : <>
+        {!face.grammarBatch?.offset && <Consigne text="Choisissez la bonne forme et réécrivez la phrase."/>}
+        {bank ? <Practice bank={bank} batch={face.grammarBatch} correction={correction} draw={draw ?? 0}/> : <>
+        <div className="fd-good-forms">{exercises.map(([prompt,answer,...rest],i)=>{
           const choices = [...rest]
-          choices.splice((i + 1 + (draw ?? 0)) % (rest.length+1), 0, answer)
-          return [<>{prompt}<Choices words={choices}/></>, prompt.replace('…', answer).replace(/’ /g, '’')]
-        })}/>
+          choices.splice((i+1+(draw ?? 0))%(rest.length+1),0,answer)
+          return <GoodForm key={i} number={i+1} prompt={prompt} words={choices} answer={answer} correction={correction}/>
+        })}</div>
         <section><h3>À vous</h3><p>{first?.transfer ?? sheet.objectif}</p>
           {correction ? <p className="fd-key">{first?.model ?? sheet.exemples[0].reponse.replace(/[[\]]/g,'')}</p> : <Lines count={2}/>}</section>
+        </>}
       </>
       case 'CO': return track && <>
         <h2 className="fd-lexicon-title">J’écoute et je comprends

@@ -86,7 +86,7 @@ export const lesson11 = {
           ["Que faut-il ajouter au repas ?", "Une boisson."],
           ["Quel aliment est présent dans les deux sacs ?", "Le pain."],
         ],
-        "Répondez pour vous et un ami qui aime le poisson. Indiquez les deux choix, justifiez le tien et précisez votre boisson.",
+        "Répondez pour vous et un ami qui aime le poisson. Indiquez les deux choix, justifiez le vôtre et précisez votre boisson.",
         "Bonjour, je réserve un sac vert pour jeudi. Je ne mange pas de poisson. La salade au fromage me convient. Pour Yanis, je voudrais un sac jaune parce qu’il aime le thon. Nous apportons de l’eau.",
       ],
     ],

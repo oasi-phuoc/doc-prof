@@ -35,14 +35,13 @@ export function grammarStart(id:number) {
 // Le découpage intervient après la sélection des exercices. Les feuilles
 // supplémentaires conservent le même onglet, le même tirage et le même corrigé.
 export function grammarPages(step:Step,unit:string,requested?:number):Step[] {
-  const identityDefault=unit==='identite'
-  if (step.part!=='grammaire' || !requested && !identityDefault || step.session && step.session.tasks.length!==1) return [step]
+  if (step.grammarBatch || step.part!=='grammaire' || step.session && step.session.tasks.length!==1) return [step]
   const id = step.session?.tasks[0].id ?? 0
   const total = grammarRange(unit,id,requested).value
   const pages:Step[] = []
   // Estimation hors navigateur. La prévisualisation mesure ensuite chaque série.
   const identityRows:Record<number,[number,number]> = {
-    0:[8,11],1:[8,9],2:[11,17],3:[8,9],4:[6,9],5:[11,17],7:[7,10],12:[4,5],17:[14,21],
+    0:[7,11],1:[9,9],2:[11,17],3:[9,9],4:[6,9],5:[11,17],7:[7,10],12:[4,5],17:[14,21],
   }
   for (let offset=0;offset<total;) {
     const first = !id && !offset

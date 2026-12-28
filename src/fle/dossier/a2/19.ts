@@ -14,7 +14,7 @@ export const lesson19 = {
     situation: "Karim veut préparer sa première phrase mais il y a du bruit dans la rue.",
     material: "Préparer une phrase à lire et un minuteur. Comparer deux manières de se préparer à parler.",
     heading: "À ou de avant un infinitif",
-    rule: "Apprends la préposition avec le verbe. On apprend à faire une chose, on essaie de la faire et on a besoin de la faire.",
+    rule: "Apprenez la préposition avec le verbe. On apprend à faire une chose, on essaie de la faire et on a besoin de la faire.",
     example: "J’essaie de respirer calmement.",
     phrases: [
       ["De quoi as-tu besoin ?", "J’ai besoin de calme."],
@@ -92,7 +92,7 @@ export const lesson19 = {
           ["Où Karim peut-il aller ?", "À la bibliothèque."],
           ["Pourquoi la bibliothèque convient-elle ce matin ?", "Elle est vide et loin du bruit du camion."],
         ],
-        "Un camion gêne Karim. Adapte tes conseils au problème du bruit et propose un lieu pour répéter.",
+        "Un camion gêne Karim. Adaptez vos conseils au problème du bruit et proposez un lieu pour répéter.",
         "Karim, le camion devant la salle fait beaucoup de bruit. Tu as besoin de calme. Essaie de t’installer à la bibliothèque. Elle est vide ce matin. Laisse ton téléphone dans ton sac. Prends trois minutes pour respirer lentement. Puis entraîne-toi à lire ta première phrase à voix haute.",
       ],
     ],
@@ -112,7 +112,7 @@ export const lesson19 = {
     situation: "Ton exposé est à 14 h. Tu cherches une salle calme pour répéter.",
     material: "Présenter les horaires du point d’écoute. Faire choisir une plage permettant de répéter avant un exposé.",
     heading: "À ou de avant un infinitif",
-    rule: "Apprends la préposition avec le verbe. On apprend à faire une chose, on essaie de la faire et on a besoin de la faire.",
+    rule: "Apprenez la préposition avec le verbe. On apprend à faire une chose, on essaie de la faire et on a besoin de la faire.",
     example: "J’ai besoin de relire mes notes.",
     phrases: [
       ["Qu’aimerais-tu faire ?", "J’aimerais m’entraîner à parler."],

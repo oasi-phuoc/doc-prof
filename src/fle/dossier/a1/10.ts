@@ -177,7 +177,7 @@ export const lesson10 = {
           ["Que peut faire la boutique gratuitement ?", "Un paquet cadeau."],
           ["Jusqu’à quand le magasin garde-t-il le modèle vert ?", "Jusqu’à vendredi soir."],
         ],
-        "Tu as 25 francs et la fête est dimanche. Réponds à la boutique, explique ton choix et organise le retrait avec emballage.",
+        "Vous avez 25 francs et la fête est dimanche. Répondez à la boutique, expliquez votre choix et organisez le retrait avec emballage.",
         "Bonjour, je prends le bracelet vert. Il coûte 24 francs et j’ai 25 francs. Je ne peux pas attendre lundi parce que la fête est dimanche. Je passe vendredi à midi. Pouvez-vous faire un paquet cadeau ?",
       ],
     ],

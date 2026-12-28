@@ -192,7 +192,7 @@ export const lesson11 = {
           ["Depuis quand le plat est-il proposé ? Combien de temps faut-il attendre ?", "Depuis lundi. À midi, il faut attendre 20 minutes."],
           ["Combien de temps restera-t-il pour manger à partir de 12 h 20 ?", "Quarante minutes."],
         ],
-        "Le serveur annonce une attente. Explique au groupe le temps qui reste et propose une organisation pour repartir à l’heure.",
+        "Le serveur annonce une attente. Expliquez au groupe le temps qui reste et proposez une organisation pour repartir à l’heure.",
         "Je propose le Café du Parc. Nous devons repartir à 13 h. À l’Auberge, le buffet commence à cette heure-là. Le café propose un plat végétarien depuis lundi. Si nous commandons à midi, il sera prêt vingt minutes plus tard. Il restera quarante minutes pour manger. Demandons l’addition avec les plats pour gagner du temps.",
       ],
     ],

@@ -82,7 +82,7 @@ export const lesson13 = {
           ["Quel jour cuisinent-ils ?", "Le dimanche."],
           ["Qui lave les légumes ?", "Alex."],
         ],
-        "Invite des amis dimanche. Présente le menu, les préparatifs et l’heure du repas.",
+        "Invitez des amis dimanche. Présentez le menu, les préparatifs et l’heure du repas.",
         "Venez manger dimanche à 13 h. Alex va laver les légumes. Je lui montrerai comment faire la salade. Nous la servirons avec du pain chaud.",
       ],
       [

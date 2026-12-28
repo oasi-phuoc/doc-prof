@@ -225,7 +225,7 @@ export const lesson9 = {
           ["Qui doit attendre ?", "Malik, car son formateur arrive plus tard."],
           ["Où envoyer Ana ?", "Au deuxième étage pour son entretien."],
         ],
-        "Transmets les consignes à la personne qui te remplace à l’accueil.",
+        "Transmettez les consignes à la personne qui vous remplace à l’accueil.",
         "Deux visiteurs arrivent à neuf heures. Ana va au deuxième étage. Son entretien commence tout de suite. Malik doit attendre à l’accueil. Son formateur arrive à neuf heures trente.",
       ],
     ],

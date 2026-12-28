@@ -206,9 +206,6 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
               </Fragment>)}
             </div>
           })}
-          {category==='Mise en situation' && <div className="fle-pick-group">
-            <SituationIdeas situations={menu.situations} filter={filter}/>
-          </div>}
           {!visible.length && !numbers.length && category!=='Mise en situation' && <p>{filter?'Aucun résultat.':'Aucun exercice pour ce sous-thème.'}</p>}
         </section>
       })}
@@ -234,15 +231,4 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
     </div>
     </>}
   </ExercisePicker>
-}
-
-function SituationIdeas({situations,filter}:{situations:FleMenu['situations'], filter:string}) {
-  const {grammar,planned} = situations
-  const tasks = planned.filter(task=>normalize([grammar,task].join(' ')).includes(filter))
-  if (!tasks.length) return null
-  return <div className="fide-ideas">
-    {grammar && <div>Grammaire · {grammar}</div>}
-    <strong>À concevoir</strong>
-    <ul>{tasks.map(task=><li key={task}>{task}</li>)}</ul>
-  </div>
 }

@@ -176,7 +176,7 @@ export const lesson13 = {
           ["Par où entrer et pourquoi ?", "Par le jardin, car la porte principale est fermée."],
           ["Quand faut-il répondre au plus tard ?", "Avant lundi soir."],
         ],
-        "Tu travailles le matin. Réponds au secrétariat, confirme ton choix et vérifie l’heure d’arrivée et l’entrée.",
+        "Vous travaillez le matin. Répondez au secrétariat, confirmez votre choix et vérifiez l’heure d’arrivée et l’entrée.",
         "Bonjour, je travaille le matin. Je ne peux pas venir mardi. Je choisis mercredi à 17 h. J’arrive à 16 h 45 pour le formulaire. Je dois bien passer par le jardin ?",
       ],
     ],

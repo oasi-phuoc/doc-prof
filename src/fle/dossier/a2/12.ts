@@ -93,7 +93,7 @@ export const lesson12 = {
           ["Quelle information manque ?", "Le numéro de téléphone."],
           ["Comment et quand compléter le formulaire ?", "Envoyer le numéro par courriel ce soir."],
         ],
-        "Tu as finalement déjà remis le formulaire. Réponds au message, complète l’information oubliée et choisis une couleur. Demande une précision pour le retrait.",
+        "Vous avez finalement déjà remis le formulaire. Répondez au message, complétez l’information oubliée et choisissez une couleur. Demandez une précision pour le retrait.",
         "Bonjour, merci pour votre message. Je vous ai remis le formulaire hier. J’ai oublié mon numéro. Le voici, 079 000 00 00. Pour le vase, je préfère le vert. Je viendrai le chercher mercredi après la cuisson. À quelle heure puis-je passer ?",
       ],
     ],

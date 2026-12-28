@@ -41,7 +41,7 @@ export const intro: Record<Intro, Lesson> = {
     goal: 'Je peux donner mon nom, épeler mon prénom et dire mon âge.',
     situation: 'Au secrétariat, deux personnes ont le même nom. Il faut préparer le bon badge.',
     heading: 'Les expressions à retenir',
-    rule: 'Apprends chaque réponse en entier. Changez ensuite le prénom, le nom ou l’âge.',
+    rule: 'Apprenez chaque réponse en entier. Changez ensuite le prénom, le nom ou l’âge.',
     phrases: identityExpressions,
     exercises: [['Je … Noé.', 'm’appelle', 'appelle'], ['… vingt ans.', 'J’ai', 'Je suis'],
       ['Comment … s’écrit ?', 'ça', 'je'], ['… nom de famille est Ali.', 'Mon', 'Ma'],

@@ -1,3 +1,4 @@
+import { GoodForm } from './GoodForm'
 import { PHRASE_COLORS } from '@/francais/phrase-banks'
 import type { PhraseCategory } from '@/math/types'
 import { mix } from '../entrainement/Exercices'
@@ -18,17 +19,9 @@ export function IdentityVerbs({draw, correction, batch}:{
   const rows = [...ordered(identityVerbs.slice(0,6),draw), ...ordered(identityVerbs.slice(6),draw)]
   return <>
     {offset===0 && <Consigne text={identityVerbInstruction}/>}
-    <div className="fd-identity-lines">{rows.slice(offset,offset+length).map(([phrase,verb,a,b],i)=>{
-      const [before,after] = phrase.split(verb)
-      const choices = ordered([verb,a,b],draw+offset+i+1)
-      return <div key={phrase}>
-        <b className="fle-num">{offset+i+1}.</b>
-        <div>
-          <p>{before}<Choices words={choices} answer={correction ? verb : undefined}/>{after}</p>
-          <div className="fle-line">{correction && <span className="fd-key">{phrase}</span>}</div>
-        </div>
-      </div>
-    })}</div>
+    <div className="fd-good-forms">{rows.slice(offset,offset+length).map(([phrase,verb,a,b],i)=>
+      <GoodForm key={phrase} number={offset+i+1} prompt={phrase.replace(verb,'…')} full={phrase}
+        words={ordered([verb,a,b],draw+offset+i+1)} answer={verb} correction={correction}/>)}</div>
   </>
 }
 

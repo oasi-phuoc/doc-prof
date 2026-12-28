@@ -77,7 +77,8 @@ export function fitFlePages(sheets:WorksheetPage[]) {
         sheets[last+1]?.items[0]?.flePage?.dossier?.[field]?.offset) last++
       for (const [j,slice] of batches.entries()) {
         const template=sheets[Math.min(i+j,last)]
-        const items=[{...item,flePage:{...page,dossier:{...face,[field]:slice}}}]
+        const dossier={...face,[field]:slice,...(face.options.etre && {index:j,count:batches.length})}
+        const items=[{...item,flePage:{...page,dossier}}]
         output.push({...template,items,isContinuation:sheet.isContinuation || j>0,
           blocks:[{...template.blocks[0],items,itemOffset:(sheet.blocks[0].itemOffset ?? 0)+j}]})
       }

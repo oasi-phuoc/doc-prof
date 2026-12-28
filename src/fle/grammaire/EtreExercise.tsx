@@ -1,23 +1,29 @@
+import { GoodForm } from './GoodForm'
+import { Consigne } from '../entrainement/Consigne'
+import { identityVerbInstruction } from './expressions-identite'
+import type { GrammarBatch } from './questions'
 import { etreRange, etreRows, type EtreFormat } from './etre'
 import './etre.css'
 
 const instructions = {
-  choix:<><b>Souligne</b> la bonne forme du verbe être. <b>Réécris</b> la phrase.</>,
-  trou:<><b>Complète</b> chaque phrase avec le verbe être au présent.</>,
-  images:<><b>Lis</b> chaque phrase. <b>Coche</b> l’image qui correspond.</>,
-  phrase:<><b>Écris</b> une phrase avec chaque mot. <b>Utilise</b> le verbe être au présent.</>,
+  choix:<Consigne text={identityVerbInstruction}/>,
+  trou:<><b>Complétez</b> chaque phrase avec le verbe être au présent.</>,
+  images:<><b>Lisez</b> chaque phrase. <b>Cochez</b> l’image qui correspond.</>,
+  phrase:<><b>Écrivez</b> une phrase avec chaque mot. <b>Utilisez</b> le verbe être au présent.</>,
 }
 
-export function EtreExercise({format,seed,quantity,index,correction}:{
-  format:EtreFormat,seed:number,quantity?:number,index:number,correction:boolean
+export function EtreExercise({format,seed,quantity,index,batch,correction}:{
+  format:EtreFormat,seed:number,quantity?:number,index:number,batch?:GrammarBatch,correction:boolean
 }) {
   const {value,capacity}=etreRange(format,quantity)
-  const offset=index*capacity
-  const rows=etreRows(format,seed).slice(offset,Math.min(value,offset+capacity))
+  const offset=batch?.offset ?? index*capacity
+  const rows=etreRows(format,seed).slice(offset,Math.min(value,offset+(batch?.length ?? capacity)))
   return <>
-    <p>{instructions[format]}</p>
+    {format==='choix' ? !offset && instructions.choix : <p>{instructions[format]}</p>}
     {correction && format==='phrase' && <p className="fd-note">Exemples de réponses. D’autres phrases sont possibles.</p>}
-    <div className="fd-etre" data-format={format}>{rows.map((row,i)=>
+    <div className={format==='choix'?'fd-good-forms':'fd-etre'} data-format={format}>{rows.map((row,i)=>
+      row.kind==='choix' ? <GoodForm key={i} number={offset+i+1} prompt={row.subject+' … '+row.end}
+        words={row.choices} answer={row.verb} correction={correction}/> :
       <section key={i}>
         <b className="fle-num">{offset+i+1}.</b>
         {row.kind==='images' ? <div>
@@ -30,12 +36,8 @@ export function EtreExercise({format,seed,quantity,index,correction}:{
         </div> : row.kind==='phrase' ? <div>
           <b>{row.word}</b>
           <div className="fle-line">{correction && <span className="fd-key">{row.model}</span>}</div>
-        </div> : row.kind==='trou' ? <p>{row.subject} <span className="fle-blank">{correction &&
-          <b className="fd-key">{row.verb}</b>}</span> {row.end}</p> : <div>
-          <p>{row.subject} <span className="fd-verb-choices">{row.choices.map((word,j)=>
-            <span key={word}>{j>0 && ' / '}{correction && row.verb===word?<u>{word}</u>:word}</span>)}</span> {row.end}</p>
-          <div className="fle-line">{correction && <span className="fd-key">{row.subject} {row.verb} {row.end}</span>}</div>
-        </div>}
+        </div> : <p>{row.subject} <span className="fle-blank">{correction &&
+          <b className="fd-key">{row.verb}</b>}</span> {row.end}</p>}
       </section>)}</div>
   </>
 }

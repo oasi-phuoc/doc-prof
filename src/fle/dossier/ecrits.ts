@@ -27,17 +27,17 @@ const first: Record<Intro, [Text, Text]> = {
   identite: [
     ['Message à l’accueil', 'Bonjour, je m’appelle Nora Ali. J’ai dix-neuf ans. Sur mon badge, il y a un H à la fin de mon prénom. Pouvez-vous corriger mon badge ?',
       [['Quel est le nom de famille ?', 'Ali.'], ['Quel âge a Nora ?', '19 ans.'], ['Quelle lettre faut-il enlever ?', 'Le H.']],
-      'Sur ton badge, on lit « Lila Rey ». Tu es Lina Rey. Écris à l’accueil pour faire corriger le prénom.',
+      'Sur votre badge, on lit « Lila Rey ». Vous êtes Lina Rey. Écrivez à l’accueil pour faire corriger le prénom.',
       'Bonjour, je m’appelle Lina Rey. Mon prénom s’écrit L, I, N, A. Merci de corriger mon badge.'],
     ['Courriel du centre de langues', 'Deux personnes portent le nom de Martin dans notre groupe. Léa Martin a vingt ans et suit le cours du matin. Léo Martin a trente ans et vient le soir. Les deux cartes sont au bureau 4. Le bureau ferme jeudi à midi. Si vous venez vendredi, prenez une pièce d’identité. Les cartes seront alors à la bibliothèque.',
       [['Qui vient le soir ?', 'Léo Martin.'], ['Quelle différence entends-tu entre les deux prénoms ?', 'La dernière voyelle du prénom.'], ['Où aller jeudi à 10 h ?', 'Au bureau 4.'], ['Où aller vendredi et avec quoi ?', 'À la bibliothèque avec une pièce d’identité.']],
-      'Tu es Léa. Explique au centre quelle carte est la tienne, précise quand tu peux venir vendredi et demande les horaires de la bibliothèque.',
+      'Vous êtes Léa. Expliquez au centre quelle carte est la vôtre, précisez quand vous pouvez venir vendredi et demandez les horaires de la bibliothèque.',
       'Bonjour, je suis Léa Martin. J’ai vingt ans et je viens le matin. Je ne peux pas passer jeudi. Vendredi, je peux venir à 14 h avec ma pièce d’identité. La bibliothèque est-elle ouverte ? Merci.'],
   ],
   nationalites: [
     ['Portrait sur le mur de la classe', 'Je viens du Portugal. Je suis portugaise et je parle portugais. À la maison, je parle aussi français. Au cours, je commence à apprendre l’allemand.',
       [['De quel pays vient cette personne ?', 'Du Portugal.'], ['Quelle est sa nationalité ?', 'Portugaise.'], ['Quelle langue apprend-elle ?', 'L’allemand.']],
-      'Crée une petite affiche pour un personnage italien. Indique son pays, sa nationalité et deux langues.',
+      'Créez une petite affiche pour un personnage italien. Indiquez son pays, sa nationalité et deux langues.',
       'Je viens d’Italie. Je suis italien. Je parle italien et français.'],
     ['Programme du café des langues', 'Jeudi, la bibliothèque propose trois tables de conversation. À la table verte, Anna, une Suissesse de Lugano, parle italien. Hugo vient de France et anime la table bleue en allemand. La table rouge est réservée aux débutants en français. Lina est suisse et parle déjà français et italien. Elle voudrait apprendre l’allemand. Elle hésite entre la table verte et la table bleue.',
       [['Quelle est la nationalité d’Anna ?', 'Elle est suisse.'], ['Quelle langue parle Hugo à sa table ?', 'L’allemand.'], ['Quelle table convient à Lina ? Pourquoi ?', 'La bleue, pour apprendre l’allemand.'], ['Où va une personne qui commence le français ?', 'À la table rouge.']],
@@ -47,7 +47,7 @@ const first: Record<Intro, [Text, Text]> = {
   metiers: [
     ['Affiche de l’atelier', 'Je suis couturière. Je répare des vêtements. Le matin, je travaille dans mon atelier. Le samedi, je vends mes créations au marché.',
       [['Quel est le métier de la personne ?', 'Couturière.'], ['Que répare-t-elle ?', 'Des vêtements.'], ['Où travaille-t-elle le samedi ?', 'Au marché.']],
-      'Pour le journal de classe, présente une personne qui fait du pain. Écris son métier, son lieu de travail et une action.',
+      'Pour le journal de classe, présentez une personne qui fait du pain. Écrivez son métier, son lieu de travail et une action.',
       'Sami est boulanger. Il travaille dans une boulangerie. Il prépare le pain.'],
     ['Annonce de la journée des métiers', 'Vendredi, trois ateliers ouvrent leurs portes. À neuf heures, un jardinier montre comment planter des fleurs. À la même heure, une infirmière explique son travail à l’hôpital. Un mécanicien reçoit ensuite le groupe au garage à onze heures. Il montre comment changer une roue. Les visiteurs choisissent un seul atelier le matin avant la visite du garage. Pour le jardin, il faut apporter des gants.',
       [['Quels ateliers commencent en même temps ?', 'Le jardin et les soins.'], ['Qui explique son travail à l’hôpital ?', 'Une infirmière.'], ['Quelle action verras-tu au garage ?', 'Changer une roue.'], ['Que faut-il apporter pour planter les fleurs ?', 'Des gants.']],
@@ -67,7 +67,7 @@ const first: Record<Intro, [Text, Text]> = {
   portrait: [
     ['Message à l’accueil du centre', 'Votre guide s’appelle Alice. Elle a les cheveux bruns. Elle est grande. Elle vous attend près de la porte.',
       [['Comment s’appelle la guide ?', 'Alice.'], ['Elle est grande ou petite ?', 'Grande.'], ['Où faut-il la retrouver ?', 'Près de la porte.']],
-      'Un ami ne te connaît pas encore et vient te chercher. Décris tes cheveux et un autre détail de ton visage. Tu peux inventer.',
+      'Un ami ne vous connaît pas encore et vient vous chercher. Décrivez vos cheveux et un autre détail de votre visage. Vous pouvez inventer.',
       'J’ai les cheveux courts. J’ai les yeux bleus. J’ai aussi une petite barbe.'],
     ['Consignes pour une exposition de portraits', 'Trois dessins attendent une étiquette. Sur le premier, un homme a une barbe et les cheveux courts. Sur le deuxième, un homme a une moustache et les cheveux longs. Le dernier montre une femme avec un chignon. Le portrait de Nora va près de la fenêtre. Malik a les cheveux courts et une barbe. Le dessin de Paul doit rester à côté de celui de Malik.',
       [['Sur quel dessin voit-on un chignon ?', 'Sur le dernier.'], ['Quel dessin représente Malik ? Donne deux indices.', 'Le premier. Il a une barbe et les cheveux courts.'], ['Qui a les cheveux longs ?', 'Paul.'], ['Quel dessin va près de la fenêtre ?', 'Le dernier, celui de Nora.']],
@@ -77,11 +77,11 @@ const first: Record<Intro, [Text, Text]> = {
   tenue: [
     ['Annonce des objets trouvés', 'Nous avons trouvé une casquette verte dans le bus. Il y a aussi un sac à dos noir. Dans le sac, il y a des gants blancs. Les objets sont à la gare.',
       [['De quelle couleur est la casquette ?', 'Verte.'], ['Que contient le sac ?', 'Des gants blancs.'], ['Où peut-on récupérer les objets ?', 'À la gare.']],
-      'Tu as oublié un sac à dos. Écris au bureau des objets trouvés. Précise sa couleur et nomme deux vêtements dans le sac.',
+      'Vous avez oublié un sac à dos. Écrivez au bureau des objets trouvés. Précisez sa couleur et nommez deux vêtements dans le sac.',
       'Je cherche mon sac à dos bleu. Il contient un pull et une chemise. Est-il chez vous ?'],
     ['Courriel avant la fête du quartier', 'Samedi, les bénévoles portent une chemise blanche et des chaussures noires. Le matin, l’équipe de l’entrée reçoit une casquette verte. À midi, les bénévoles de la cuisine prennent une casquette bleue. Le centre prête les casquettes. Chacun apporte ses chaussures. Si tu n’as pas de chemise blanche, appelle Lina avant jeudi. Rends ta casquette en partant.',
       [['Quelles chaussures faut-il apporter ?', 'Des chaussures noires.'], ['À quelle équipe appartient une personne avec une casquette verte ?', 'À l’équipe de l’entrée.'], ['Que faire sans chemise blanche ?', 'Appeler Lina avant jeudi.'], ['Pourquoi rendre la casquette ?', 'Elle est prêtée par le centre.']],
-      'Tu aides à la cuisine et tu n’as pas toute la tenue. Écris à Lina. Indique ton équipe, l’heure, ce que tu as, ce qui te manque et demande une solution.',
+      'Vous aidez à la cuisine et vous n’avez pas toute la tenue. Écrivez à Lina. Indiquez votre équipe, l’heure, ce que vous avez, ce qui vous manque et demandez une solution.',
       'Bonjour Lina, je travaille à la cuisine samedi. Je commence à midi. J’ai des chaussures noires mais je n’ai pas de chemise blanche. Peux-tu me prêter une chemise ? Je prendrai une casquette bleue sur place.'],
   ],
 }

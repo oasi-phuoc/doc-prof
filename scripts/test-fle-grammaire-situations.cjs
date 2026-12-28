@@ -102,9 +102,9 @@ test('Les fiches et les 17 activités ne se donnent pas les réponses', () => {
       assert.deepEqual(choices.map(t=>t.options.training?.ids[0] ?? 0),[0,1,2,3,4,5,7,12,17])
       continue
     }
-    assert.equal(choices.filter(t=>!t.options.step?.verb).length,18,unit)
-    assert.ok(choices.every(t => t.options.grammarRevision === 1))
-    const compact = choices.find(t => !t.options.training && !t.options.step?.verb)
+    assert.equal(choices.filter(t=>!t.options.step?.verb && !t.options.etre).length,18,unit)
+    assert.ok(choices.every(t => t.options.etre || t.options.grammarRevision === 1))
+    const compact = choices.find(t => !t.options.training && !t.options.step?.verb && !t.options.etre)
     const page = { exerciseType:compact.type.id, fleDossier:compact.options }
     const face = generateFle(page, 42).items[0].flePage.dossier
     const changed = redrawDossier(face.options,57,0,undefined,unit)

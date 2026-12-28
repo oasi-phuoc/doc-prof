@@ -187,7 +187,7 @@ export const lesson8 = {
           ["À partir de quelle heure la salle B est-elle libre ? Que faut-il faire après la fête ?", "Dès 18 h. Il faut ranger les tables."],
           ["Combien restera-t-il après la réservation ?", "Cinq francs."],
         ],
-        "La salle ouvre plus tard que prévu. Préviens le groupe, confirme le budget et organise le rangement.",
+        "La salle ouvre plus tard que prévu. Prévenez le groupe, confirmez le budget et organisez le rangement.",
         "Nous réserverons la salle B pour vendredi. Ses 30 places suffiront pour nos 24 invités. Elle coûte 75 francs. Il nous restera donc cinq francs. La salle sera libre à 18 h et non à 17 h. Prévenez les invités du changement. Après la fête, nous rangerons ensemble les tables.",
       ],
     ],

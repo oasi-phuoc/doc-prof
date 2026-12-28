@@ -131,12 +131,20 @@
 .fd-identity-lines .fle-line { min-height:var(--fle-writing-space,10mm); }
 .fd-identity-lines.gs-order > div { padding-top:0; }
 .fd-identity-lines.gs-order .fle-line { margin-top:0; }
-.fd-verb-choices { display:inline-flex; flex-wrap:wrap; gap:2mm; margin-inline:1mm; vertical-align:middle; }
-.fd-verb-choices > span { background:var(--fd-soft,color-mix(in srgb,var(--fle-ink) 10%,white)); white-space:nowrap; border:.35mm solid var(--fle-ink); border-radius:1.5mm; padding:.5mm 2mm; line-height:1.25; }
-.fle-activity :is(section,article) > .fd-verb-choices { display:flex; margin:2mm 0 5mm; }
+.fd-word-choices { display:inline-flex; flex-wrap:wrap; gap:2mm; margin-inline:1mm; vertical-align:middle; }
+.fd-word-choices > span { background:var(--fd-soft,color-mix(in srgb,var(--fle-ink) 10%,white)); white-space:nowrap; border:.35mm solid var(--fle-ink); border-radius:1.5mm; padding:.5mm 2mm; line-height:1.25; }
+.fle-activity :is(section,article) > .fd-word-choices { display:flex; margin:2mm 0 5mm; }
 .fd-circled { outline:.4mm solid var(--fle-ink); border-radius:50%; padding:.6mm; }
 .fle-training :is([data-format="2"],[data-format="5"],[data-format="17"]) .fd-identity-lines { gap:5mm; }
-.fd-verb-choices u { color:#116052; text-underline-offset:1mm; text-decoration-thickness:.5mm; }
+:is(.fd-verb-choices,.fd-word-choices) u { color:#116052; text-underline-offset:1mm; text-decoration-thickness:.5mm; }
 .fle-dossier .fd-table p.fd-register { grid-template-columns:24% 16% 60%; align-items:center; gap:0; }
-.fle-dossier[data-unit="identite"][data-step="grammaire"]:not(.fle-training) { gap:3mm; --fle-writing-space:9mm; }
-.fd-identity-lines .fd-verb-choices { font-size:12pt; }
+/* La bonne forme · le même cadre dans chaque phrase, du A1 au B1. */
+.fle-activity .fd-good-forms { display:grid; gap:4mm; font-size:13.5pt; line-height:1.4; }
+.fle-activity .fd-good-form { display:grid; grid-template-columns:8mm minmax(0,1fr); align-items:baseline; break-inside:avoid; }
+.fd-good-form .fd-verb-choices {
+  display:inline-block; max-width:100%; margin-inline:1mm; padding:1mm 2.5mm;
+  border:.35mm solid var(--fle-ink); border-radius:1.5mm; background:white;
+}
+.fle-activity .fd-good-form .fle-line { height:auto; min-height:9mm; }
+.fd-good-form .fle-line + p { font-size:12pt; }
+.fle-training[data-unit="identite"] :is([data-format="1"],[data-format="3"]) { --fle-writing-space:9mm; }

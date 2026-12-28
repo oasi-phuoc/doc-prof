@@ -239,7 +239,7 @@ export const lesson19 = {
           ['À quelle saison ferme la patinoire ?', 'Au printemps.'],
           ['Quel sport commence en avril ?', 'Le vélo.'],
         ],
-        'Invite une amie à une activité du printemps et précise le mois.',
+        'Invitez une amie à une activité du printemps et précisez le mois.',
         'Tu viens faire du vélo avec moi ? Les cours commencent en avril.',
       ],
       [
@@ -251,7 +251,7 @@ export const lesson19 = {
           ['Qui peut y aller en octobre ?', 'Les adultes.'],
           ['Quand inscrire une famille avec un enfant et pour quelle sortie ?', 'Avant le 15 avril, pour la marche de mai.'],
         ],
-        'Tu viens avec tes deux enfants. Écris au club pour choisir une sortie. Justifie ton choix, indique le nombre de participants et demande le lieu de départ.',
+        'Vous venez avec vos deux enfants. Écrivez au club pour choisir une sortie. Justifiez votre choix, indiquez le nombre de participants et demandez le lieu de départ.',
         'Je souhaite faire la marche de mai. Je viens avec mes deux enfants. La sortie d’octobre est réservée aux adultes. Nous sommes trois marcheurs. Où est le départ de la promenade ?',
       ],
     ],

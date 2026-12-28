@@ -77,7 +77,7 @@ export const lesson7 = {
           ["Où a lieu la soirée ?", "Au centre du quartier."],
           ["Quel jour a-t-elle lieu ?", "Vendredi."],
         ],
-        "Invite un ami à la soirée. Explique quand venir et ce qui est compris dans le prix.",
+        "Invitez un ami à la soirée. Expliquez quand venir et ce qui est compris dans le prix.",
         "Viens au centre du quartier vendredi. On y apprend la salsa à 18 h. L’entrée coûte cinq francs. Une boisson est comprise.",
       ],
       [

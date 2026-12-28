@@ -181,7 +181,7 @@ export const lesson22 = {
           ["À quel poste souhaite-t-elle travailler ?", "À l’accueil du centre."],
           ["Quelles sont les deux tâches ? Quel document faut-il envoyer ?", "Orienter les visiteurs et classer les dossiers. Envoyer un CV."],
         ],
-        "Accompagne ton CV d’un message. Présente ton expérience et montre le lien avec les deux tâches du poste.",
+        "Accompagnez votre CV d’un message. Présentez votre expérience et montrez le lien avec les deux tâches du poste.",
         "Bonjour, je vous envoie mon CV pour le poste à l’accueil. J’ai aidé les lecteurs à trouver leur chemin à la bibliothèque. J’ai aussi classé leurs dossiers. Je peux donc orienter vos visiteurs et ranger les documents.",
       ],
       [

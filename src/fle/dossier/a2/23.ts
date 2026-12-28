@@ -90,7 +90,7 @@ export const lesson23 = {
           ["Que doit prendre Sara en premier ?", "Le dessin original."],
           ["Où faut-il aller le jour de l’entretien ?", "Au premier étage, au-dessus de la boutique."],
         ],
-        "La photo de Sara est inutilisable. Explique-lui quoi emporter, où aller et dans quel ordre présenter sa création.",
+        "La photo de Sara est inutilisable. Expliquez-lui quoi emporter, où aller et dans quel ordre présenter sa création.",
         "Sara, ta photo est trop floue. Prends le dessin original et un morceau du tissu. Range-les dans ton dossier. L’entretien a lieu au premier étage au-dessus de la boutique. D’abord, montre le dessin. Ensuite, explique ton choix de tissu avec le morceau. Enfin, présente la robe terminée et demande les horaires.",
       ],
     ],

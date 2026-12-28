@@ -90,7 +90,7 @@ export const identity: ExerciseCase[] = [
   entry('Quel est ton lien avec ce bébé ?', 'Je [suis] sa tante.', 'es', 'ai', 'Elle est sa tante.', 'Présentez-vous avec Je.',
     'Vous indiquez votre lien de famille. Écrivez « je suis ».'),
   entry('Tu attends une élève à l’arrêt. Que lui demandes-tu ?', 'Tu [es] bien Sofia du cours de français ?', 'as', 'est', 'Vous êtes bien Sofia du cours de français ?', 'Posez la question avec Tu.',
-    'Tu vérifies une identité. Avec tu, le verbe être devient es.'),
+    'Vous vérifiez une identité. Avec tu, le verbe être devient es.'),
   entry('Sur tes papiers, comment écris-tu ton nom composé ?', 'Je [mets] un trait entre mes deux noms.', 'met', 'mettez', 'Elle met un trait entre ses deux noms.', 'Parlez de vous avec Je.',
     'Avec je, le verbe mettre se termine par -s.'),
   entry('Qui sont les adultes à la sortie de l’école ?', 'Ce sont les parents [de] Tom.', 'du', 'des', 'C’est le père de Tom.', 'Présentez les deux parents avec Ce sont.',

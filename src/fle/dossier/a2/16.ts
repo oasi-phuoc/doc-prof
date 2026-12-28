@@ -93,7 +93,7 @@ export const lesson16 = {
           ["Depuis quand le sentier est-il fermé ?", "Depuis hier."],
           ["À quelle heure et à quel endroit le groupe se retrouvera-t-il ?", "À 18 h à la fontaine."],
         ],
-        "Le parcours est modifié. Préviens le groupe en comparant l’ancien trajet au nouveau et rappelle les préparatifs.",
+        "Le parcours est modifié. Prévenez le groupe en comparant l’ancien trajet au nouveau et rappelez les préparatifs.",
         "Avant, nous entrions dans le parc par le nord. Nous suivions toujours le même sentier. Il est fermé depuis hier. Mercredi, nous courrons donc près du lac. Rendez-vous à la fontaine à 18 h. Pensez à prendre de l’eau. Nous terminerons comme d’habitude par dix minutes de marche.",
       ],
     ],

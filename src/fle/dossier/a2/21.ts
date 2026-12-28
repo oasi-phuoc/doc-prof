@@ -191,7 +191,7 @@ export const lesson21 = {
           ["Qu’est-ce qui change ? Quelle offre choisir ? Quand écrire ?", "Le stage B passe au matin. Il convient au candidat. Écrire avant jeudi."],
           ["Proposez une phrase pour expliquer votre choix au responsable.", "Je débute et je suis libre le matin, donc le stage B me convient."],
         ],
-        "L’offre B vient de changer. Écris ta candidature avant la date limite en expliquant pourquoi le nouvel horaire te convient.",
+        "L’offre B vient de changer. Écrivez votre candidature avant la date limite en expliquant pourquoi le nouvel horaire vous convient.",
         "Bonjour, je vous écris ce mardi pour le stage B. Je n’ai jamais fait de stage. Votre offre accepte les débutants. Au départ, je ne pouvais pas venir l’après-midi. La place est maintenant proposée le matin. Je suis libre tous les matins. Pouvez-vous me dire quels documents vous souhaitez recevoir ?",
       ],
     ],

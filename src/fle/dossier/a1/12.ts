@@ -139,7 +139,7 @@ export const lesson12 = {
           ["Quel appareil faut-il utiliser ?", "Le batteur."],
           ["Que faut-il faire en premier ?", "Peser le sucre."],
         ],
-        "Note pour ton binôme les ingrédients à préparer et leurs quantités.",
+        "Notez pour votre binôme les ingrédients à préparer et leurs quantités.",
         "Préparez cent grammes de sucre et deux œufs. Il faut aussi un verre de lait.",
       ],
       [

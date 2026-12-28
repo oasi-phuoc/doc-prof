@@ -1,3 +1,5 @@
+import { GoodForm } from '../grammaire/GoodForm'
+import { Consigne } from '../entrainement/Consigne'
 import { Choices } from '../grammaire/Choices'
 import { libelleMot } from '../vocabulaire/articles'
 import { FleQuestions } from '../comprehension/QuestionList'
@@ -126,6 +128,14 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
       </figure>)}</div>
     </Part>)}
   </>
+  if (exercise==='text' && (pairs || !shopping && !other)) return <>
+    <Consigne text="Choisissez la bonne forme et réécrivez la phrase."/>
+    <div className="fd-good-forms">{rows.map((i,n)=>{
+      const {prompt,options,answer}=choices(questionRow(draw,i),Math.abs(seed)+n)
+      return <GoodForm key={i} number={n+1} prompt={prompt!} words={options} answer={answer!}
+        correction={correction} reason={cases?.[i].reason}/>
+    })}</div>
+  </>
   const write = exercise === 'write'
   const dialogue = exercise === 'dialogue'
   return <>
@@ -145,7 +155,7 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
         {correction && cases && <p className="fle-solution">{cases[i].reason}</p>}
       </Part>
     })}
-    {dialogue && <Part title="À deux"><p>Choisissez un échange. Jouez les deux rôles avec votre partenaire. {other ? 'Change un détail et recommence.' : shopping ? 'Change un détail de la demande.' : 'Change les informations pour te présenter.'}</p></Part>}
+    {dialogue && <Part title="À deux"><p>Choisissez un échange. Jouez les deux rôles avec votre partenaire. {other ? 'Changez un détail et recommencez.' : shopping ? 'Changez un détail de la demande.' : 'Changez les informations pour vous présenter.'}</p></Part>}
   </>
 }
 
@@ -237,7 +247,7 @@ export function EncounterPage({ draw, correction }: { draw: Draw; correction: bo
     <header><b>{label}</b>
       <b>{correction && 'Corrigé '}{!health && skill && exercise === 'task' && `${skills.indexOf(skill) + 1} / 4`}</b>
     </header>
-    <h2>{heading}</h2>
+    {(skill || !['text','write'].includes(exercise)) && <h2>{heading}</h2>}
     {skill ? <SkillPage draw={draw} correction={correction}/> : <ShortExercises draw={draw} correction={correction}/>}
   </article>
 }

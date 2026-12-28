@@ -178,7 +178,7 @@ export const lesson5 = {
           ["Où la visite était-elle prévue ?", "À l’ancienne gare."],
           ["Quelles dates concernent les photos ? Quand est la visite ?", "Les photos datent de 1900 et de 1950. La visite était prévue samedi à 10 h."],
         ],
-        "À partir de la première annonce, présente la sortie à un camarade.",
+        "À partir de la première annonce, présentez la sortie à un camarade.",
         "Nous allons voir une exposition sur la ville autrefois. Elle a lieu à l’ancienne gare. Le rendez-vous est samedi à 10 h. On verra des photos de 1900 et de 1950.",
       ],
       [
@@ -190,7 +190,7 @@ export const lesson5 = {
           ["Où et à quelle heure faut-il se retrouver maintenant ?", "À la bibliothèque, samedi dès 11 h."],
           ["Combien de temps plus tard commence la visite ?", "Une heure plus tard."],
         ],
-        "Une nouvelle annonce est arrivée. Corrige le premier message et explique ce qui change et ce qui reste prévu.",
+        "Une nouvelle annonce est arrivée. Corrigez le premier message et expliquez ce qui change et ce qui reste prévu.",
         "Attention, le programme a changé. L’exposition est partie de l’ancienne gare. Elle est arrivée à la bibliothèque. La visite reste prévue samedi. On se retrouve à 11 h au lieu de 10 h. Les photos de la gare sont toujours là. Prévenez les personnes qui ont lu la première annonce.",
       ],
     ],

@@ -1,4 +1,4 @@
-import { Choices } from './Choices'
+import { GoodForm } from './GoodForm'
 import type { GrammarBatch } from './questions'
 import { reuse } from './b1/reemploi'
 import { ordered } from '../dossier/worksheet'
@@ -23,14 +23,10 @@ export function Practice({ bank, draw, correction, story = false, batch }: {
   const production = cases[Math.max(3,total)+1]
   const brief = story ? reuse(production) : undefined
   return <>
-    <div className="fd-questions">{questions.map((item, i) => {
-      const choices = ordered([item.answer, item.wrong, item.other], draw+i+1)
-      return <section key={item.id} data-case={item.id}>
-        <h3><b className="fle-num">{offset+i+1}.</b> {story && <>{item.cue}<br/></>}{item.prompt}</h3>
-        <Choices words={choices}/>
-        <Answer correction={correction} item={item}/>
-      </section>
-    })}</div>
+    <div className="fd-good-forms">{questions.map((item,i)=>
+      <GoodForm key={item.id} caseId={item.id} number={offset+i+1} prompt={item.prompt} full={item.full}
+        words={ordered([item.answer,item.wrong,item.other],draw+offset+i+1)} answer={item.answer}
+        correction={correction} reason={item.reason} cue={story ? item.cue : undefined}/>)}</div>
     {offset+length===total && <>
     <section data-case={transform.id}>
       <h3>Transformez la phrase</h3>

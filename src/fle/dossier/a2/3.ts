@@ -279,7 +279,7 @@ export const lesson3 = {
           ["Quand arrive le camion ?", "À 8 h 30."],
           ["Que faire si on doit prendre l’ascenseur à 9 h 30 ?", "Prévenir les voisins."],
         ],
-        "Tu dois sortir avec une poussette à 9 h 30. Écris aux voisins et propose un arrangement.",
+        "Vous devez sortir avec une poussette à 9 h 30. Écrivez aux voisins et proposez un arrangement.",
         "Je viens de lire votre message. Je vais sortir avec ma poussette samedi. Je ne peux pas prendre l’escalier. Pouvez-vous libérer l’ascenseur à 9 h 30 pour cinq minutes ?",
       ],
       [
@@ -291,7 +291,7 @@ export const lesson3 = {
           ["Quel meuble faut-il monter à ce moment ?", "Le canapé."],
           ["Quand partir au plus tard pour rendre le camion ?", "À 12 h 40."],
         ],
-        "Tu es Yara. Préviens tes amis. Explique le retard, donne les nouveaux horaires et répartis le travail.",
+        "Vous êtes Yara. Prévenez vos amis. Expliquez le retard, donnez les nouveaux horaires et répartissez le travail.",
         "Le camion va arriver à 10 h au lieu de 8 h. Le concierge va nous laisser l’ascenseur de 10 h 30 à 11 h 30. Mélanie, peux-tu rester jusqu’à 11 h ? David, viens à 10 h 30. Vous allez monter le canapé ensemble. Je vais préparer les cartons. Je partirai à 12 h 40 au plus tard pour rendre le camion.",
       ],
     ],

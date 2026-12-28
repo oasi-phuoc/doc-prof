@@ -1,3 +1,4 @@
+import { GoodForm } from '../grammaire/GoodForm'
 import { Choices } from '../grammaire/Choices'
 import type { Lesson } from '../dossier/debut'
 import { ordered } from '../dossier/worksheet'
@@ -42,6 +43,12 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   const list = rowsForExercise.slice(0,quantity)
   if (id === 1) return <>
     {list.map(([q,a],i) => <div className="ft-line" key={i}>{cases?.[i].full ?? complete(q,a)}</div>)}</>
+  if (id === 3) return <div className="fd-good-forms">{list.map(([q,a,b],i)=>{
+    const item=cases?.[i]
+    const choices=item ? [a,b,item.other] : [a,b]
+    return <GoodForm key={i} number={offset+i+1} prompt={q} answer={a} full={item?.full ?? complete(q,a)}
+      words={ordered(choices,draw+offset+i)} correction={correction}/>
+  })}</div>
   if (id === 10) return <>
     {changes.map(([a,,b],i) => <div className="ft-pair" key={i}>
       <p>{compare(a,b,correction)}</p><p>{compare(b,a,correction)}</p>
@@ -83,12 +90,10 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
       const item = cases?.[i]
       const sentence = item?.full ?? complete(q,a)
       const good = (draw+offset+i)%2 === 0
-      const options = ordered([a,b],draw+offset+i)
       // Garder un espace après un distracteur non élidé devant une voyelle.
       const space = a.endsWith('’') && !b.endsWith('’') ? ' ' : ''
       switch (id) {
         case 2: return <div className="ft-line" key={i}>{correction ? <b>{sentence} · {a}</b> : sentence}</div>
-        case 3: return <Line key={i} answer={key(a)}>{q.split('…')[0]}<Choices words={options}/>{q.split('…')[1]}</Line>
         case 5: return <Line key={i} long answer={key((good ? 'Oui' : 'Non · ' + sentence) + (item ? ' · '+item.reason : ''))}>
           {item?.hint && item.hint + ' → '}
           {good ? sentence : complete(item?.gap ?? q,b + space)}{q.match(cuePattern)?.[0]}</Line>
