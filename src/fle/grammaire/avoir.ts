@@ -35,7 +35,7 @@ export const avoirScenes:[string,string][][] = [
   [['artistes','Il a une guitare.'],['reportageA2','Il a une caméra.'],['adresse','Il a un colis.']],
   [['a1-l19','Elle a un casque de vélo.'],['a1-l02','Elle a une photo.'],['rituels','Elle a un réveil.']],
   [['couleurs','Le vendeur a deux tee-shirts.'],['viennoiseries','La boulangère a des croissants.'],['medicaments','La pharmacienne a un flacon.']],
-  [['a1-l10','Le client a une veste bleue.'],['a2-l10','La cliente a un vélo.'],['a2-l14','Le client a une brochure ouverte.']],
+  [['a1-l10','Le vendeur a une veste sur un cintre.'],['a2-l10','La cliente a un vélo.'],['a2-l14','Le client a une brochure ouverte.']],
   [['a1-l08','Elle a une serviette jaune.'],['voisinage','Elle a un panier de linge.'],['demenagementA2','Elle a un carton.']],
   [['a1-l06','Ils ont des boîtes aux lettres.'],['saladeA2','Ils ont des légumes.'],['logements','Ils ont un plan sur la table.']],
   [['soins','Elle a une trousse de secours.'],['symptomes','Il a un mouchoir.'],['patisseries','Ils ont deux gâteaux.']],
