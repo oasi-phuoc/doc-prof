@@ -1,0 +1,34 @@
+.fle-dossier .fg-lesson {
+  display:flex; flex-direction:column; gap:5mm;
+  color:#141b21; font-size:14pt; line-height:1.42;
+}
+.fg-lesson b { color:var(--fle-ink); font-weight:700; }
+.fg-lesson .fg-scene { display:grid; grid-template-columns:32% 1fr; align-items:center; gap:5mm; padding:2.5mm 4mm; }
+.fg-lesson .fg-scene img { height:35mm; }
+.fg-lesson .fg-scene p + p { margin-top:1mm; }
+.fle-dossier .fg-lesson .fg-forms { font-size:inherit; table-layout:fixed; }
+.fle-dossier .fg-lesson .fg-forms :is(td,th) { text-align:left; width:50%; padding:2.4mm 3mm; }
+.fg-lesson .fg-forms thead { background:var(--fd-soft); color:var(--fle-ink); }
+.fg-lesson .fg-forms tbody th { font-weight:400; }
+.fg-lesson .fg-forms td { border-left:.3mm solid #c8ced4; }
+.fg-lesson .fg-remember h3 { color:#16533e; margin:0 0 1mm; }
+.fg-lesson .fg-change h3 { margin:0 0 1mm; }
+.fg-change > p { margin-bottom:1.5mm; }
+.fg-change > div { display:grid; grid-template-columns:43% 8% 49%; align-items:baseline; padding:1mm 2mm; }
+.fg-change > div:nth-child(odd) { background:var(--fd-soft); }
+.fg-change > div > span:nth-child(2) { color:var(--fle-ink); font-weight:700; }
+.fg-uses { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3mm; }
+.fg-uses.fg-pair { grid-template-columns:1fr 1fr; }
+.fg-lesson .fg-uses img { height:33mm; }
+.fg-lesson .fg-uses figure + figure { border-left:.3mm solid #c8ced4; }
+
+/* L’en-tête de l’établissement prend la place du premier quart de la feuille.
+   Récupérer cette hauteur dans les blancs du tableau, sans réduire le corps. */
+.is-fle-page:has(.doc-header) .fg-lesson[data-page="1"] { gap:2.5mm; }
+.is-fle-page:has(.doc-header) .fg-lesson .fg-forms :is(th,td) { padding-block:1.3mm; }
+.is-fle-page:has(.doc-header) .fg-lesson .fg-scene img { height:27mm; }
+.is-fle-page:has(.doc-header) .fg-lesson .fd-note { padding-block:2mm; }
+.is-fle-page:has(.doc-header) .fg-lesson .fg-scene p + p { margin-top:0; }
+.is-fle-page:has(.doc-header) .fg-lesson h3 { margin-bottom:1mm; }
+.is-fle-page:has(.doc-header) [data-greeting="sujets"] .fg-forms :is(th,td) { padding-block:.5mm; }
+.fle-dossier .fg-lesson .fg-remember { background:#e7f5ef; border-left-color:#19634c; }

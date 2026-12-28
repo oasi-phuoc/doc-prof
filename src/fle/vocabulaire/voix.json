@@ -11893,6 +11893,20 @@
       "levels": [
         "A1"
       ]
+    },
+    "le Liechtenstein": {
+      "text": "le Liechtenstein",
+      "src": "/lib/audio/vocabulaire/fle/4ce4d5b6f606f48d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "BWxplPDCGElEuyltO8s7",
+      "sha256": "4ce4d5b6f606f48d7743fc3566a98913f3307f51c1912c79979eb337f73eb693",
+      "credits": 16,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {

@@ -70,7 +70,7 @@
     {"code": "w", "word": "le Vietnam", "image": "/lib/images/vocabulaire/pays/vietnam.webp", "note": "vietnamien / vietnamienne"},
     {"code": "x", "word": "l’Éthiopie", "image": "/lib/images/vocabulaire/pays/éthiopie.webp", "note": "éthiopien / éthiopienne"},
     {"code": "y", "word": "le Liechtenstein", "image": "/lib/images/vocabulaire/pays/liechtenstein.webp", "note": "liechtensteinois / liechtensteinoise"},
-    {"code": "z", "word": "la Russie", "image": "/lib/images/vocabulaire/pays/russie.webp", "note": "russe", "audio": "/lib/audio/vocabulaire/presenter/russie.mp3"}
+    {"code": "z", "word": "la Russie", "image": "/lib/images/vocabulaire/pays/russie.webp", "note": "russe", "audio": "/lib/audio/vocabulaire/pays/russie.mp3"}
   ],
   "metiers": [
     {"code": "A", "word": "couturière", "image": "/lib/images/grammaire/fle/identite/sara.webp", "note": "Elle coud des vêtements."},

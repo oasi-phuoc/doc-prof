@@ -22,7 +22,7 @@ export const oralPauses = 2
 export function audioSelection(unit: string, words: { word: string }[]) {
   const entries = lists.get(unit)
   if (!entries) return
-  const codes = new Map(entries.filter(w => audioMot(w.word,w.audio)).map(w => [w.word, w.code]))
+  const codes = new Map(entries.map(w => [w.word, w.code]))
   const selected = words.flatMap(w => codes.get(w.word) ?? [])
   if (!selected.length) return
   return unit + '.' + selected.join('')

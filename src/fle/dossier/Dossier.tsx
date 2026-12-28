@@ -70,7 +70,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   if (options.etre) return frame(<EtreExercise batch={face.grammarBatch} format={options.etre} correction={correction}
     seed={draw ?? 0} quantity={options.practiceQuantity} index={index}/>)
   if (part === 'theorie' && (unit === 'nationalites' || unit === 'metiers')) {
-    return frame(<PersonalGrammar jobs={unit === 'metiers'} verb={face.verb}/>)
+    return frame(<PersonalGrammar jobs={unit === 'metiers'} verb={face.verb} index={index}/>)
   }
   if (unit === 'salutations') {
     if (part==='CO') return frame(<GreetingListening seed={options.draw} correction={correction}/>)

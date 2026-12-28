@@ -66,7 +66,12 @@ export function dossierSteps(lesson: Course, unit: string, options: Options) {
     const stage = progression.findIndex(([,items])=>items.some(([id])=>id===current[0].id))
     return [{...options.step,session:{stage,tasks:current}}]
   }
-  const steps = options.step ? [options.step] : plan(lesson, unit, options)
+  const source = options.step ? [options.step] : plan(lesson, unit, options)
+  // Un seul onglet et une seule sélection pour les deux feuilles de théorie,
+  // y compris quand l’ancienne fiche mémorise seulement l’étape de départ.
+  const steps = unit==='nationalites' || unit==='metiers'
+    ? source.flatMap(step=>step.part==='theorie' ? [0,1].map(index=>({...step,index,count:2})) : [step])
+    : source
   // La fiche et les deux faces partagent la même configuration de PO.
   if (options.training || options.view && options.step) return steps
   if (!options.view) return (unit==='salutations' || oralArt(unit)) ? withRoleCards(steps) : steps

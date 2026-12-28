@@ -170,6 +170,8 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     const options:Options = {...patch.fleDossier, group:randomSeed(),
       track:track ?? patch.fleDossier.track, advanced:advanced ?? patch.fleDossier.advanced}
     // Un onglet par activité, avec toutes ses feuilles et un tirage commun.
+    if (options.part==='theorie' && (menu.unit==='nationalites' || menu.unit==='metiers'))
+      return [{...config,fleDossier:options}]
     if (options.etre || options.greeting || options.fide || training?.subject==='vocabulaire' || options.view==='explanation' || options.view==='lexique')
       return [{...config,fleDossier:options}]
     return dossierSteps(activity.lesson,unitFor(activity),options).filter(step=>!step.cardSide).map(step=>({

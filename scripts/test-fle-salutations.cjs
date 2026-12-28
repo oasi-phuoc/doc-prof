@@ -98,9 +98,12 @@ assert.deepEqual(grammar.slice(7).map(g=>g.section),Array(3).fill('Les pronoms s
 assert.ok(!other.items.some(i=>/Pronoms sujet/i.test(i.section)))
 const subjects=generateFle(configs[7],42).items.map(i=>renderFace(first.lesson,i.flePage.dossier))
 assert.equal(subjects.length,2)
-assert.match(subjects[0],/au singulier/)
-assert.match(subjects[1],/au pluriel/)
-for(const html of subjects) assert.deepEqual(layout(html),layout(identityTheory))
+assert.match(subjects[0],/Les expressions à mémoriser/)
+assert.equal(subjects[0].match(/scope="row"/g).length,9)
+assert.match(subjects[1],/Je choisis le pronom sujet/)
+assert.match(subjects[1],/Par politesse/)
+assert.match(subjects[1],/Devant une voyelle/)
+for(const html of subjects) assert.match(html,/Je retiens/)
 for(const page of ['choisirSujet','remplacerSujet']) assert.notEqual(renderGreeting(page),renderGreeting(page,true))
 assert.deepEqual(sheets.map(s=>stepTitle(s.items[0].flePage.dossier)),grammar.flatMap((g,i)=>i===7?[g.label,g.label]:[g.label]))
 assert.equal((renderFace(first.lesson,faces[1]).match(/class="fd-register"/g)||[]).length,2)
@@ -239,8 +242,8 @@ for (const pick of skills[2]) {
 }
 
 for (const [unit,verb,agreement,example] of [
-  ['nationalites','être','Les adjectifs de nationalité','Une Italienne'],
-  ['metiers','avoir','Les noms de métiers','Une mécanicienne'],
+  ['nationalites','être','Les adjectifs de nationalité','italienne'],
+  ['metiers','avoir','Les noms de métiers','mécanicienne'],
 ]) {
   const anchor=fleTypes.find(t=>t.topic===topic && unitFor(t)===unit)
   const base={...defaultPage('fle-a1'),topic,exerciseType:anchor.id}
@@ -254,10 +257,12 @@ for (const [unit,verb,agreement,example] of [
   const configs=selectedFlePages('fle-a1',base,selected.slice(0,4),()=>({}))
   assert.equal(configs.length,4)
   const output=buildWorksheets(JSON.parse(JSON.stringify(configs)),52)
-  assert.equal(output.length,4)
+  assert.equal(output.length,6)
+  assert.deepEqual(output.map(s=>s.items[0].flePage.dossier.index),[0,1,0,0,1,0])
   for(const [index,config] of configs.entries()) {
     assert.equal(selectionFor('fle-a1',config).current.id,selected[index].id)
-    const face=output[index].items[0].flePage.dossier
+    const start=[0,2,3,5][index]
+    const face=output[start].items[0].flePage.dossier
     assert.equal(face.unit,unit)
     const html=renderFace(anchor.lesson,face)
     if (index===1 && unit==='nationalites') {
@@ -265,7 +270,18 @@ for (const [unit,verb,agreement,example] of [
       continue
     }
     assert.equal(html.includes(index<2?title:agreement),index%2===0,html.slice(0,250))
-    if(index===2) assert.ok(html.includes(example))
+    if(index%2===0) {
+      const next=output[start+1].items[0].flePage.dossier
+      const details=renderFace(anchor.lesson,next)
+      assert.equal(next.count,2)
+      assert.equal(next.verb,face.verb)
+      assert.match(html,/Les expressions à mémoriser/)
+      assert.match(details,/Je retiens/)
+      assert.equal(details.match(/class="fg-change"/g).length>=2,true)
+      assert.doesNotMatch(details,/Les expressions à mémoriser/)
+      for (const [,src] of (html+details).matchAll(/<img src="([^"]+)"/g)) assert.ok(existsSync(root+'/public'+src),src)
+      if(index===2) assert.ok(html.replace(/<[^>]+>/g,'').includes(example))
+    }
     if(index%2) {
       assert.equal((html.match(/data-case=/g)||[]).length,5)
       const key=renderToStaticMarkup(createElement(Dossier,{lesson:anchor.lesson,face,correction:true}))

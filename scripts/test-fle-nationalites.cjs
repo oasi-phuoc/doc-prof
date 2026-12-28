@@ -31,6 +31,11 @@ for (const word of words) {
   assert.ok(existsSync(root+'/public'+word.image),word.image)
   assert.ok(describe(word).pair && describe(word).phrase.includes('~'),word.word)
 }
+const {audioGroup,audioSelection}=load(root+'/src/fle/vocabulaire/groupe')
+const group=audioGroup(audioSelection(menu.unit,words))
+assert.deepEqual(group.labels,words.map(w=>w.word))
+assert.deepEqual(group.tracks.slice(2),words.map(w=>w.audio))
+assert.ok(group.tracks.every(t=>existsSync(root+'/public'+t)))
 const choices=fleExerciseChoices(menu)
 assert.deepEqual(choices.vocabulary.slice(0,2).map(i=>i.id),['map','lexique'])
 assert.ok(choices.initial.has('map'))
