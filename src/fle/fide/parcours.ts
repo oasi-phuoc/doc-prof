@@ -1,3 +1,4 @@
+import { boulangerie } from './boulangerie'
 import { identity } from './identite'
 import { portraits } from './nationalites/portraits'
 import { cafe } from './nationalites/cafe'
@@ -65,6 +66,7 @@ export const workshops = {
   ...mapEntries(identity, lesson=>({
     ...lesson, theme:'L’identité', languageTitle:'Je parle de mon identité',
   })),
+  boulangerie:{...boulangerie, theme:'Les métiers', languageTitle:'Je présente un métier'},
   portraits:{...portraits, theme:'Les nationalités', languageTitle:'Je présente une personne'},
   cafe:{...cafe, theme:'Les nationalités', languageTitle:'Je présente une personne au groupe'},
   binomes:{...binomes, theme:'Les nationalités', languageTitle:'Je cherche une langue commune'},

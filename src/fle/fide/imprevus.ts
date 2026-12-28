@@ -8,6 +8,18 @@ export type Twist = {
 }
 
 export const alternatives:Partial<Record<Parcours,[Twist,Twist]>> = {
+  boulangerie:[
+    {
+      label:'Une heure mal entendue', twistFor:'A',
+      twist:'Vous avez entendu huit heures. Dites cette heure à Idriss. Écoutez sa réponse et répétez le bon horaire.',
+      outcome:'Non, à sept heures. — Ah, merci ! Mercredi à sept heures, à la porte.',
+    },
+    {
+      label:'Visite reportée', twistFor:'B',
+      twist:'Vous êtes absent ce mercredi. Proposez le mercredi suivant, à la même heure. Vérifiez que Nora est libre.',
+      outcome:'Oui, je peux venir mercredi prochain à 7 h. Je vous attends à la porte.',
+    },
+  ],
   ecole:[
     {
       label:'Café fermé', twistFor:'B',

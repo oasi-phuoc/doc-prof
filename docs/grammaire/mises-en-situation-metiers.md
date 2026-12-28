@@ -4,7 +4,7 @@
 
 ## Cinq actions à distinguer
 
-Les cinq projets ci-dessous restent à produire. Les données des établissements sont fictives. Réemployer les [métiers du lexique](../../src/fle/enchante/accords.ts), la [grammaire A1](../../src/fle/grammaire/a1/personnes.ts) et les gestes déjà travaillés dans les [lectures](../../src/fle/lectures/a1/metiers.ts). Faire dire le métier par la personne ou le lire dans un document. Un habit, un outil ou un visage ne suffit pas à l’identifier.
+Le parcours « Une journée en boulangerie » est disponible avec son dialogue à lire à deux voix. Les quatre autres projets restent à produire. Les données des établissements sont fictives. Réemployer les [métiers du lexique](../../src/fle/enchante/accords.ts), la [grammaire A1](../../src/fle/grammaire/a1/personnes.ts) et les gestes déjà travaillés dans les [lectures](../../src/fle/lectures/a1/metiers.ts). Faire dire le métier par la personne ou le lire dans un document. Un habit, un outil ou un visage ne suffit pas à l’identifier.
 
 Pour les mots de la feuille 2, consulter aussi les [six scènes de travail de l’identité](implementation/metiers-identite-a1.json). Garder une illustration seulement si la personne réalise le geste demandé. Les images des métiers servent à nommer une action. Les scènes du récit et les portraits représentent les personnages de chaque mission.
 

@@ -18,6 +18,7 @@
 .fle-activity.fle-dossier.fide[data-fide="story"] { gap:3mm; }
 .fide .fide-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3mm 5mm; }
 .fide .fide-grid img { width:100%; height:46mm; object-fit:contain; }
+.doc-header ~ .fle-sheet-content .fide .fide-grid img { height:38mm; }
 .fide .fide-grid figcaption { font-size:11pt; }
 .fide .fide-checklist { margin-top:2mm; display:grid; gap:1mm; }
 .fide .fide-objects { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin-block:2mm; }

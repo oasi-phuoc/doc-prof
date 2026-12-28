@@ -17,6 +17,7 @@ export const titles = {
   binomes: 'Former des binômes',
   interprete: 'Demander un interprète',
   carte: 'La carte du groupe',
+  boulangerie: 'Une journée en boulangerie',
   retour: 'Retourner un article',
   vue: 'Passer le test de vue',
 }
@@ -26,13 +27,13 @@ export const ready: Partial<Record<string,Parcours[]>> = {
   salutations:['ecole','visiteur','nouvelles','fermeture','amis'],
   identite:['cartecours','retrait','homonymes','agesport','attestation'],
   nationalites:['portraits','cafe','binomes','interprete','carte'],
+  metiers:['boulangerie'],
   'a1-l10':['retour'], tenue:['retour'], voiture:['vue'],
   savA2:['retour'], autoA2:['vue'],
 }
 
 // Projet initial de chaque sous-thème. Les projets ne créent aucune page vide.
 const projects: Record<string,string> = {
-  metiers:'Demander à découvrir un métier pendant une journée',
   'a1-l02':'Présenter sa famille à un nouveau voisin',
   etatCivil:'Remplir une fiche de renseignements à la commune',
   parente:'Organiser une visite chez ses grands-parents',

@@ -11,6 +11,7 @@ const initial:Record<Parcours,string> = {
   binomes:'Une carte manque',
   interprete:'Une heure mal comprise',
   carte:'Un pays en double',
+  boulangerie:'Entrée par la cour',
   vue:'Créneau déjà pris', retour:'Pointure indisponible',
 }
 
