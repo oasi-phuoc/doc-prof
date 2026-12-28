@@ -45,11 +45,11 @@ export const lesson15 = {
       ["Où envoies-tu un colis ?", "À la poste."],
       ["Où peux-tu faire une promenade sous les arbres ?", "Au parc."],
     ],
-    transfer: "Demande quel bus prendre et où descendre.",
+    transfer: "Demandez quel bus prendre et où descendre.",
     model: "Quel bus va au parc ? Je descends à quel arrêt ?",
     roles: [
-      "Tu es à la gare. Demande comment aller à la mairie. Répète le numéro et le nom de l’arrêt.",
-      "Le 3 va vers le marché et s’arrête au parc, en face de la mairie. Le 8 va à la poste. Guide la personne.",
+      "Vous êtes à la gare. Demandez comment aller à la mairie. Répétez le numéro et le nom de l’arrêt.",
+      "Le 3 va vers le marché et s’arrête au parc, en face de la mairie. Le 8 va à la poste. Guidez la personne.",
     ],
     dialogue: [
       "Excusez-moi, le huit va à la mairie ?",
@@ -71,13 +71,13 @@ export const lesson15 = {
     readings: [
       [
         "Plan du trajet",
-        "Prends le bus trois devant la poste. Descends au parc. La mairie est juste derrière le parc.",
+        "Prenez le bus trois devant la poste. Descends au parc. La mairie est juste derrière le parc.",
         [
           ["Où monte-t-on ?", "Devant la poste."],
           ["Où descend-on ?", "Au parc."],
           ["Où se trouve la mairie par rapport au parc ?", "Juste derrière le parc."],
         ],
-        "Explique le trajet à un ami.",
+        "Expliquez le trajet à un ami.",
         "Va à la poste. Prends le bus trois. Descends au parc.",
       ],
       [
@@ -89,7 +89,7 @@ export const lesson15 = {
           ["Comment terminer le trajet ?", "À pied, en cinq minutes."],
           ["À quelle heure le marché ferme-t-il ?", "À midi."],
         ],
-        "Préviens un ami qui veut aller au marché samedi matin. Explique le problème et donne les étapes depuis la gare.",
+        "Prévenez un ami qui veut aller au marché samedi matin. Expliquez le problème et donnez les étapes depuis la gare.",
         "Samedi matin, le bus 4 ne passe pas à la gare. Il revient à 13 h, mais le marché ferme à midi. Prends le 6. Descends à la poste. Marche encore cinq minutes.",
       ],
     ],
@@ -115,7 +115,7 @@ export const lesson15 = {
     situation: "Une nouvelle élève cherche la bibliothèque depuis la fontaine.",
     material: "Tracer une rue avec un feu, un passage piéton et une bibliothèque.",
     heading: "Pour guider quelqu’un",
-    rule: "À une personne que tu connais, dis « va », « tourne », « traverse ». Pour vouvoyer, dis « allez », « tournez », « traversez ».",
+    rule: "À une personne que tu connais, dites « va », « tourne », « traverse ». Pour vouvoyer, dites « allez », « tournez », « traversez ».",
     example: "Va tout droit. Au feu, tourne à gauche.",
     phrases: [
       ["Où est la bibliothèque ?", "En face de la fontaine."],
@@ -135,11 +135,11 @@ export const lesson15 = {
       ["Où peux-tu emprunter un livre ?", "À la bibliothèque."],
       ["Quel repère de la place fait couler de l’eau ?", "Une fontaine."],
     ],
-    transfer: "Indique deux étapes avec un repère pour chacune.",
+    transfer: "Indiquez deux étapes avec un repère pour chacune.",
     model: "Va jusqu’au feu. Traverse au passage piéton.",
     roles: [
-      "Tu es à la fontaine. Demande le chemin de la bibliothèque. Vérifie de quel côté tourner.",
-      "Guide ton amie jusqu’au feu. Elle doit traverser au passage piéton et prendre à droite. La bibliothèque est à gauche.",
+      "Vous êtes à la fontaine. Demandez le chemin de la bibliothèque. Vérifiez de quel côté tourner.",
+      "Guidez votre amie jusqu’au feu. Elle doit traverser au passage piéton et prendre à droite. La bibliothèque est à gauche.",
     ],
     dialogue: [
       "Tu sais où est la bibliothèque ?",
@@ -167,7 +167,7 @@ export const lesson15 = {
           ["De quel côté du distributeur est la porte ?", "À droite."],
           ["Par où traverser la rue ?", "Au passage piéton."],
         ],
-        "Écris à une amie comment rejoindre la poste depuis la fontaine.",
+        "Écrivez à une amie comment rejoindre la poste depuis la fontaine.",
         "Traverse au passage piéton. La poste est en face de toi. Entre à droite du distributeur.",
       ],
       [
@@ -199,7 +199,7 @@ export const lesson15 = {
     situation: 'À Martigny, tu dois déposer un document à la commune et retrouver un ami près du parc.',
     material: 'Des étiquettes de lieux et une enveloppe.',
     heading: 'Je vais au parc ou à la poste ?',
-    rule: 'Devant un nom masculin, à et le donnent au. Dis à la devant un nom féminin, à l’ devant une voyelle et aux devant un pluriel.',
+    rule: 'Devant un nom masculin, à et le donnent au. Dites à la devant un nom féminin, à l’ devant une voyelle et aux devant un pluriel.',
     phrases: [
       ['Tu vas au parc ?', 'Oui, je vais au parc.'],
       ['Elle va où ?', 'Elle va à la poste.'],
@@ -219,7 +219,7 @@ export const lesson15 = {
       ['Où présenter une ordonnance ?', 'À la pharmacie.'],
       ['Où demander une attestation à la commune ?', 'À la mairie.'],
     ],
-    roles: ['Tu dois poster une lettre puis retrouver ton ami à midi. Propose un endroit calme.', 'La poste est près de la banque. Le parc est fermé. Propose la bibliothèque en face de la banque.'],
+    roles: ['Vous devez poster une lettre puis retrouver votre ami à midi. Proposez un endroit calme.', 'La poste est près de la banque. Le parc est fermé. Proposez la bibliothèque en face de la banque.'],
     example: 'Oui, je vais au parc.',
     dialogue: [
       'Tu es où ?',
@@ -234,7 +234,7 @@ export const lesson15 = {
       'Ça marche.',
     ],
     check: ['Je nomme trois lieux.', 'Je dis où je vais.', 'Je fixe une heure et un endroit précis.'],
-    transfer: 'Ton ami veut emprunter un livre et envoyer un paquet. Nomme les deux lieux.',
+    transfer: 'Votre ami veut emprunter un livre et envoyer un paquet. Nommez les deux lieux.',
     model: 'Va à la bibliothèque pour le livre et à la poste pour le paquet.',
     readings: [
       [
@@ -245,7 +245,7 @@ export const lesson15 = {
           ['Que peut-on déposer ?', 'Des formulaires.'],
           ['Où est la boîte ?', 'Derrière la mairie.'],
         ],
-        'Explique à une voisine où déposer son formulaire ce jeudi.',
+        'Expliquez à une voisine où déposer son formulaire ce jeudi.',
         'Les guichets sont fermés. Mets le formulaire dans la boîte jaune derrière la mairie.',
       ],
       [
@@ -267,7 +267,7 @@ export const lesson15 = {
 export const tasks15 = {
   'a1-l15': {
     title: 'Je lis le panneau de la gare',
-    instruction: 'Il est 8 h 05. Tu dois arriver à Hôtel de Ville avant 8 h 30. Choisis ton départ.',
+    instruction: 'Il est 8 h 05. Vous devez arriver à Hôtel de Ville avant 8 h 30. Choisissez votre départ.',
     document: [
       ['Ligne', 'Départ', 'Arrêt demandé', 'Arrivée'],
       ['4', '8 h 08', 'Hôpital', '8 h 17'],
@@ -283,7 +283,7 @@ export const tasks15 = {
   },
   'itineraire': {
     title: 'Je guide un cycliste',
-    instruction: 'Pars du pont. Lis les panneaux de haut en bas. Les flèches indiquent le chemin à suivre.',
+    instruction: 'Partez du pont. Lisez les panneaux de haut en bas. Les flèches indiquent le chemin à suivre.',
     document: [
       ['Repère', '← À gauche', '↑ Tout droit', '→ À droite'],
       ['Pont', 'Gare', 'Marché', 'École'],
@@ -294,12 +294,12 @@ export const tasks15 = {
       ['Depuis le pont, comment aller à la gare ?', 'À gauche.'],
       ['Quelle direction prendre pour le marché ?', 'Tout droit.'],
       ['Au marché, comment rejoindre la piscine ?', 'À gauche.'],
-      ['Donne les trois directions du pont au port.', 'Tout droit, tout droit, puis à droite.'],
+      ['Donnez les trois directions du pont au port.', 'Tout droit, tout droit, puis à droite.'],
     ],
   },
   'lieuxVille': {
     title: 'Je lis un plan de quartier',
-    instruction: 'Chaque case représente un lieu. La rue du milieu passe devant la mairie. Observe les voisins de chaque lieu.',
+    instruction: 'Chaque case représente un lieu. La rue du milieu passe devant la mairie. Observez les voisins de chaque lieu.',
     document: [
       ['Quartier', 'Ouest', 'Centre', 'Est'],
       ['Rue du haut', 'École', 'Parc', 'Poste'],

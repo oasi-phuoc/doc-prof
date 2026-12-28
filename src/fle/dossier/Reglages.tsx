@@ -46,7 +46,7 @@ function Gallery({ select }: { select: (image: string) => void }) {
         }}/>
       <button type="button" disabled={busy} onClick={() => { setSearched(true); void search() }}>Chercher</button>
     </div>
-    {busy ? <p>Recherche…</p> : error ? <p role="alert">Galerie indisponible. Réessaie.</p> :
+    {busy ? <p>Recherche…</p> : error ? <p role="alert">Galerie indisponible. Réessayez.</p> :
       searched && !results.length ? <p>Aucune image trouvée.</p> :
       <div className="fd-gallery">{results.map(r => <button type="button" title={r.label} key={r.id}
         onClick={() => select(r.src)}><img loading="lazy" src={r.src} alt={r.label}/></button>)}</div>}
@@ -319,7 +319,6 @@ export function Reglages({ lesson, unit, options, update, peer }: {
   const { part, training } = options
   const audio = unit!=='salutations' && (part === 'CO' || part === 'all') ? supportCO(unit,options.track) : undefined
   const sequence = training?.sequence
-  const id = training?.ids?.[0]
   const [warning, setWarning] = useState(false)
   function change(words?:Word[]) {
     if (training?.ids?.length) {
@@ -360,17 +359,6 @@ export function Reglages({ lesson, unit, options, update, peer }: {
       update={practiceQuantity=>update({...options,practiceQuantity,grammarRevision:1})}/>}
     {training && <TrainingSettings unit={unit} draw={options.draw} training={{...training,peer}} words={options.words ?? vocabulary(lesson,unit)}
       update={patch=>update({...options,...(training.subject==='grammaire' && {grammarRevision:1}),training:{...training,...patch}})}/>}
-    {sequence && (id===11 || id===36) && <SelectBox label="Aide" value={training.help ?? (id===36?'guide':'autonome')}
-      onChange={value=>update({...options,training:{...training,help:value==='guide'?'guide':'autonome'}})}>
-      <option value="autonome">Sans aide</option>
-      <option value="guide">{id===11?'Avec la première lettre':'Avec l’image'}</option>
-    </SelectBox>}
-    {training && !sequence && <SelectBox label="Aides" value={training.help ?? 'progressif'}
-      onChange={help => update({...options,training:{...training,help:help as Training['help']}})}>
-      <option value="guide">Découverte guidée</option>
-      <option value="progressif">Retrait progressif</option>
-      <option value="autonome">Autonomie</option>
-    </SelectBox>}
     {(part==='all' || part==='PO') && (unit==='salutations' || oralArt(unit)) &&
       <CardOptions lesson={lesson} unit={unit} options={options}/>}
     {audio && <>

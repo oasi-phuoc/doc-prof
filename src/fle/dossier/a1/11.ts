@@ -22,7 +22,7 @@ export const lesson11 = {
     situation: "À la cantine, deux plats sont proposés. Tu ne manges ni viande ni poisson.",
     material: "Afficher les deux plats et leurs ingrédients.",
     heading: "Du, de la, de l’ ou de",
-    rule: "Pour une quantité non précisée, dis « du », « de la » ou « de l’ ». Après « pas », on dit « de » ou « d’ ».",
+    rule: "Pour une quantité non précisée, dites « du », « de la » ou « de l’ ». Après « pas », on dit « de » ou « d’ ».",
     example: "Je mange du fromage mais je ne mange pas de jambon.",
     phrases: [
       ["Il y a quoi dans la salade ?", "Du thon et de la tomate."],
@@ -42,11 +42,11 @@ export const lesson11 = {
       ["Quel plat fait-on avec des œufs battus ?", "Une omelette."],
       ["Que peux-tu commander avec des crudités et plusieurs ingrédients mélangés ?", "Une salade composée."],
     ],
-    transfer: "Demande si un plat contient un aliment que tu ne manges pas.",
+    transfer: "Demandez si un plat contient un aliment que vous ne mangez pas.",
     model: "Il y a du jambon dans la salade ? Je ne mange pas de viande.",
     roles: [
-      "Demande la composition de la salade. Si elle ne te convient pas, demande une autre idée et commande.",
-      "La salade contient du jambon. Propose une omelette au fromage et vérifie le choix.",
+      "Demandez la composition de la salade. Si elle ne vous convient pas, demandez une autre idée et commandez.",
+      "La salade contient du jambon. Proposez une omelette au fromage et vérifiez le choix.",
     ],
     dialogue: [
       "Bonjour, quel est le menu ?",
@@ -74,7 +74,7 @@ export const lesson11 = {
           ["Quel fruit est proposé ?", "Une pomme."],
           ["Quel ingrédient du premier plat est de la viande ?", "Le poulet."],
         ],
-        "Passe une commande végétarienne.",
+        "Passez une commande végétarienne.",
         "Je voudrais la salade. Je ne mange pas de viande. Je prends une pomme.",
       ],
       [
@@ -86,7 +86,7 @@ export const lesson11 = {
           ["Que faut-il ajouter au repas ?", "Une boisson."],
           ["Quel aliment est présent dans les deux sacs ?", "Le pain."],
         ],
-        "Réponds pour toi et un ami qui aime le poisson. Indique les deux choix, justifie le tien et précise votre boisson.",
+        "Répondez pour vous et un ami qui aime le poisson. Indiquez les deux choix, justifiez le tien et précisez votre boisson.",
         "Bonjour, je réserve un sac vert pour jeudi. Je ne mange pas de poisson. La salade au fromage me convient. Pour Yanis, je voudrais un sac jaune parce qu’il aime le thon. Nous apportons de l’eau.",
       ],
     ],
@@ -109,7 +109,7 @@ export const lesson11 = {
     situation: "À la terrasse, il manque une boisson sur votre plateau.",
     material: "Préparer deux cartes de commande.",
     heading: "Avec ou sans",
-    rule: "Après « avec », indique ce que tu ajoutes. Après « sans », le nom de l’ingrédient vient directement.",
+    rule: "Après « avec », indiquez ce que tu ajoutes. Après « sans », le nom de l’ingrédient vient directement.",
     example: "Un café avec du lait mais sans sucre, s’il vous plaît.",
     phrases: [
       ["Vous buvez quoi ?", "De l’eau gazeuse."],
@@ -129,11 +129,11 @@ export const lesson11 = {
       ["Quel café contient du lait ?", "Le café au lait."],
       ["Que verses-tu dans ton café pour obtenir un café au lait ?", "Du lait."],
     ],
-    transfer: "Commande deux boissons et précise un ingrédient à retirer.",
+    transfer: "Commandez deux boissons et précisez un ingrédient à retirer.",
     model: "Un café sans sucre et un jus d’orange, merci.",
     roles: [
-      "Tu as commandé un café sans lait et un jus. Regarde le plateau, signale le problème et confirme ta demande.",
-      "Tu apportes seulement un café au lait. Vérifie les deux boissons et propose de corriger la commande.",
+      "Vous avez commandé un café sans lait et un jus. Regardez le plateau, signalez le problème et confirmez votre demande.",
+      "Vous apportez seulement un café au lait. Vérifiez les deux boissons et proposez de corriger la commande.",
     ],
     dialogue: [
       "Voici votre café au lait.",
@@ -161,7 +161,7 @@ export const lesson11 = {
           ["Comment servir le café ?", "Sans lait."],
           ["Que trouve-t-on déjà sur la table ?", "La carafe d’eau."],
         ],
-        "Écris au serveur pour ajouter une boisson et préciser comment la servir.",
+        "Écrivez au serveur pour ajouter une boisson et préciser comment la servir.",
         "Je voudrais aussi un thé glacé. Sans sucre, s’il vous plaît.",
       ],
       [
@@ -173,7 +173,7 @@ export const lesson11 = {
           ["Que paie-t-on en plus pour un jus à dix heures ?", "Quatre francs."],
           ["À midi, la boisson chaude est-elle encore comprise ?", "Non, les boissons sont payantes après onze heures."],
         ],
-        "Propose une heure à un ami et explique ce qui est compris. Dis ce que tu bois et pourquoi tu renonces au café et au jus.",
+        "Proposez une heure à un ami et expliquez ce qui est compris. Dites ce que vous buvez et pourquoi vous renoncez au café et au jus.",
         "On se retrouve à dix heures ? La boisson chaude est comprise le matin. Je prends du thé sans lait. La machine à café est en panne. Je laisse le jus parce qu’il coûte quatre francs de plus.",
       ],
     ],
@@ -193,7 +193,7 @@ export const lesson11 = {
     situation: "Au marché de Sion, tu achètes les fruits et les légumes pour la soupe et le dessert de la classe.",
     material: "Préparer un panier et des étiquettes avec les prix au kilo.",
     heading: "Acheter au marché",
-    rule: "Après un kilo, une barquette ou un panier, utilise « de ».",
+    rule: "Après un kilo, une barquette ou un panier, utilisez « de ».",
     phrases: [
       ["Vous voulez combien de carottes ?", "Un kilo, merci."],
       ["Et pour les pommes ?", "Un panier de pommes rouges."],
@@ -212,9 +212,9 @@ export const lesson11 = {
       ["Un fruit jaune et courbé.", "la banane"],
       ["Un fruit plus étroit en haut qu’en bas, souvent vert ou jaune.", "la poire"],
     ],
-    roles: ["Achète deux produits en précisant les quantités.", "Propose un autre fruit et confirme les quantités."],
+    roles: ["Achetez deux produits en précisant les quantités.", "Proposez un autre fruit et confirmez les quantités."],
     example: "– Bonjour, vous avez des tomates ? – Oui, des rouges et des jaunes.",
-    transfer: "Demande deux produits avec leur quantité.",
+    transfer: "Demandez deux produits avec leur quantité.",
     model: "Je voudrais un kilo de tomates. Et deux barquettes de fraises, merci.",
     check: ["Je reconnais et je nomme la carotte et la fraise.", "Je sais répondre à la demande « Vous voulez combien de carottes ? »", "Je peux acheter au marché."],
     readings: [
@@ -226,7 +226,7 @@ export const lesson11 = {
           ["Comment sont vendues les fraises ?", "En barquettes."],
           ["À quelle heure ferme le marché ?", "À midi."],
         ],
-        "Demande deux produits avec leur quantité.",
+        "Demandez deux produits avec leur quantité.",
         "Je voudrais un kilo de tomates. Et deux barquettes de fraises, merci.",
       ],
       [
@@ -238,7 +238,7 @@ export const lesson11 = {
           ["Quels fruits sont déjà en quantité suffisante ?", "Les poires."],
           ["Que faut-il acheter ?", "Deux pommes et deux bananes."],
         ],
-        "Écris à la personne qui fait les courses pour expliquer les quantités et l’horaire.",
+        "Écrivez à la personne qui fait les courses pour expliquer les quantités et l’horaire.",
         "Il reste trois poires. Nous avons aussi deux pommes. Achète deux autres pommes et deux bananes. Passe ce matin. Le marché ferme à midi.",
       ],
     ],
@@ -262,7 +262,7 @@ export const lesson11 = {
 export const tasks11 = {
   'marche': {
     title: "Je complète mon panier",
-    instruction: "La classe prépare une salade et un dessert pour quatre personnes. Regarde le panier avant de faire les achats.",
+    instruction: "La classe prépare une salade et un dessert pour quatre personnes. Regardez le panier avant de faire les achats.",
     document: [
       ["Produit", "Il faut", "Dans le panier"],
       ["Tomates", "6", "2"],
@@ -274,12 +274,12 @@ export const tasks11 = {
       ["Quels légumes sont déjà en quantité suffisante ?", "Les carottes."],
       ["Combien de tomates faut-il encore acheter ?", "Quatre."],
       ["Combien de poires manque-t-il ?", "Trois."],
-      ["Demande les deux fruits au marché.", "Trois poires et deux pommes, s’il vous plaît."],
+      ["Demandez les deux fruits au marché.", "Trois poires et deux pommes, s’il vous plaît."],
     ],
   },
   'a1-l11': {
     title: "Je vérifie les ingrédients",
-    instruction: "À la cantine, tu ne manges ni viande ni poisson. Tu as 12 francs et tu veux un plat et un fruit.",
+    instruction: "À la cantine, vous ne mangez ni viande ni poisson. Vous avez 12 francs et vous voulez un plat et un fruit.",
     document: [
       ["Plat", "Ingrédients", "Prix"],
       ["Salade", "Tomate et jambon", "8 francs"],
@@ -296,7 +296,7 @@ export const tasks11 = {
   },
   'boissons': {
     title: "Je choisis pour la table",
-    instruction: "Omar préfère une boisson chaude sans lait. Mei veut une boisson froide sans bulles. Tu commandes les deux boissons avec 6 francs.",
+    instruction: "Omar préfère une boisson chaude sans lait. Mei veut une boisson froide sans bulles. Vous commandez les deux boissons avec 6 francs.",
     document: [
       ["Boisson", "Service", "Prix"],
       ["Café au lait", "Chaud", "4 francs"],

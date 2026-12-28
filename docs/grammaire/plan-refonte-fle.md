@@ -1,5 +1,7 @@
 # Plan de refonte des domaines FLE
 
+**Consignes FLE** — Dans toutes les fiches et tous les exercices, adressez-vous aux élèves avec « vous ». Employez l’impératif pluriel (« Choisissez », « Écrivez », « Entourez »). Gardez le registre naturel des dialogues, des transcriptions et des phrases à étudier. Le titre du type d’exercice reste court et la consigne complète figure sur la fiche.
+
 [Mises en situation · Cahier des charges](cahier-des-charges-mises-en-situation.md) · [Fiche de conception](modele-mise-en-situation.md)
 
 [Plan de refonte des exercices de grammaire A1, A2 et B1](plan-refonte-exercices-grammaire-fle.md)

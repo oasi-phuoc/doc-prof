@@ -57,8 +57,8 @@ const minutes = lines(`
 function compare(unit: string, items: string[]) {
   return series(
     unit,
-    'Compare les mesures. Plus grand • 8 > 5. Moins grand • 5 < 8. Aussi grand • 5 = 5.',
-    'Compare les deux éléments dans cet ordre. Utilise que.',
+    'Comparez les mesures. Plus grand • 8 > 5. Moins grand • 5 < 8. Aussi grand • 5 = 5.',
+    'Comparez les deux éléments dans cet ordre. Utilisez que.',
     items,
     (row, i) => {
       const [a, b, adj, measure, left, right] = (unit === 'a2-l18' ? row + '/min/' + minutes[i] : row).split(
@@ -85,7 +85,7 @@ function compare(unit: string, items: string[]) {
         a + ' est [' + word + '] ' + adj + ' que ' + b + '.',
         ['plus', 'moins', 'aussi'].filter((w) => w !== word),
         data,
-        'Compare avec « ' + adj + ' ».',
+        'Comparez avec « ' + adj + ' ».',
         data + ' Que dis-tu avec « ' + adj + ' » ?',
         hint,
         left +

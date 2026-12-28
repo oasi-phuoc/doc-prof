@@ -1,3 +1,4 @@
+import { Choices } from '../grammaire/Choices'
 import { libelleMot } from '../vocabulaire/articles'
 import { FleQuestions } from '../comprehension/QuestionList'
 import recordings from './recordings.json'
@@ -53,19 +54,19 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
     const questions = rows.map(i => questionRow(draw, i))
     const hints = [...new Set(questions.map(row => row[1]!))].sort((a,b) => a.localeCompare(b, 'fr'))
     return <div className="fle-workshop">
-      <Part title={cases && draw.topic === 'fle-a2-l23' ? '1. Complète les deux textes.' : '1. Complète les deux phrases.'}>
-        <p className="fle-help">{hints.length === 1 ? 'Utilise le même mot deux fois.' : 'Aide · ' + hints.join(' / ')}</p>
+      <Part title={cases && draw.topic === 'fle-a2-l23' ? '1. Complétez les deux textes.' : '1. Complétez les deux phrases.'}>
+        {hints.length === 1 ? <p>Utilisez le même mot deux fois.</p> : <Choices words={hints}/>}
         {questions.map(([prompt, answer], i) => <div className="fle-try" key={i}>
           {correction ? <Correction text={cases?.[rows[i]].marked ?? prompt!.replace('…', '[' + answer! + ']')}/> :
             <><p>{prompt}</p><Lines count={1}/></>}
         </div>)}
       </Part>
       <div className="fle-document"><b>La situation</b><p>{atelier.situation}</p></div>
-      <Part title="2. Utilise la règle.">
+      <Part title="2. Utilisez la règle.">
         <p>{atelier.consigne}</p>
         {correction ? <Correction text={atelier.reponse}/> : <Lines count={2}/>}
       </Part>
-      <Part title="3. À toi de répondre.">
+      <Part title="3. À vous de répondre.">
         <p>{atelier.action}</p>
         {correction ? <><p><b>Exemple de réponse</b></p><Correction text={atelier.exemple}/></> : <Lines count={3}/>}
       </Part>
@@ -73,7 +74,7 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
   }
   const countries = draw.accord === 'nationalites'
   if (pairs && exercise === 'words') return <>
-    <Part title="Observe les images. Lis les deux phrases de chaque ligne.">
+    <Part title="Observez les images. Lisez les deux phrases de chaque ligne.">
       <table className="fle-accords">
         <thead><tr><th>{countries ? 'Pays' : 'Métier'}</th><th>Masculin</th><th>Féminin</th></tr></thead>
         <tbody>{rows.map(i => {
@@ -97,26 +98,26 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
       </>}
     </Part>
     <Part title="À deux"><p>Cache la colonne de droite. Ton partenaire lit la phrase avec « il ».
-      Dis la phrase avec « elle ». Puis changez de rôle.</p></Part>
+      Dites la phrase avec « elle ». Puis changez de rôle.</p></Part>
   </>
   if (exercise === 'words') return <>
-    <Part title="Regarde les images. Lis les mots à voix haute.">
+    <Part title="Regardez les images. Lisez les mots à voix haute.">
       <div className="fle-pictures">{rows.map(i => {
         const entry = images[i]!
         return <figure key={i}>{illustration(entry)}<figcaption>{libelleMot(entry.word)}</figcaption></figure>
       })}</div>
     </Part>
-    <Part title="Lis les phrases. Retrouve le mot de chaque image.">
+    <Part title="Lisez les phrases. Retrouvez le mot de chaque image.">
       {rows.map((i, n) => <p key={i}>{n + 1}. {images[i]!.sentence}</p>)}
     </Part>
-    <Part title="Cache les mots. Écris le mot de chaque image.">
+    <Part title="Cachez les mots. Écrivez le mot de chaque image.">
       {rows.map((i, n) => <p className="fle-label-line" key={i}>{n + 1}. {correction ? libelleMot(images[i]!.word) : <span />}</p>)}
     </Part>
-    <Part title="À deux"><p>Choisis une image. {other ? 'Décris ce que tu vois.' : shopping ? 'Fais une demande avec « Je voudrais » ou « Pourriez-vous ».' : 'Fais une phrase avec « être » ou « avoir ».'} Ton partenaire montre l’image.</p></Part>
+    <Part title="À deux"><p>Choisissez une image. {other ? 'Décrivez ce que vous voyez.' : shopping ? 'Faites une demande avec « Je voudrais » ou « Pourriez-vous ».' : 'Faites une phrase avec « être » ou « avoir ».'} Votre partenaire montre l’image.</p></Part>
   </>
   if (exercise === 'scenes' || exercise === 'images') return <>
-    {draw.topic === 'fle-a1-l02' && rows.some(i => i < 20) && <p>Pour les liens de famille, utilise l’album de Mila.</p>}
-    <p><b>Coche</b> l’image qui correspond {exercise === 'images' ? 'au mot.' : 'à la phrase.'}</p>
+    {draw.topic === 'fle-a1-l02' && rows.some(i => i < 20) && <p>Pour les liens de famille, utilisez l’album de Mila.</p>}
+    <p><b>Cochez</b> l’image qui correspond {exercise === 'images' ? 'au mot.' : 'à la phrase.'}</p>
     {rows.map((i, n) => <Part key={i} title={`${n + 1}. ${prompts[i]}` +
       (draw.topic === 'fle-a1-l02' && familyContext[prompts[i]] ? ' ' + familyContext[prompts[i]] : '')}>
       <div className="fle-pictures">{pictureOptions(draw, i).map(option => <figure key={option.word}>
@@ -132,8 +133,8 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
       <p>{countries ? 'Les deux personnes ont la même nationalité.' : 'Les deux personnes font le même métier.'}</p>
       <p><b>Exemple</b> · {countries ? 'Il est australien. Elle est australienne.' : 'Elle est musicienne. Il est musicien.'}</p>
     </div>}
-    <p>{write ? <><b>Complète</b> puis <b>écris</b> chaque phrase en entier.</>
-      : <><b>Coche</b> {dialogue ? 'la réponse adaptée.' : pairs ? 'le mot qui convient.' : shopping || other ? 'la bonne réponse.' : 'la bonne forme du verbe.'}</>}</p>
+    <p>{write ? <><b>Complétez</b> puis <b>écrivez</b> chaque phrase en entier.</>
+      : <><b>Cochez</b> {dialogue ? 'la réponse adaptée.' : pairs ? 'le mot qui convient.' : shopping || other ? 'la bonne réponse.' : 'la bonne forme du verbe.'}</>}</p>
     {rows.map((i, n) => {
       const { prompt, options, answer } = choices(questionRow(draw, i), Math.abs(seed) + n)
       return <Part key={i} title={`${n + 1}. ${prompt}`}>
@@ -144,7 +145,7 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
         {correction && cases && <p className="fle-solution">{cases[i].reason}</p>}
       </Part>
     })}
-    {dialogue && <Part title="À deux"><p>Choisis un échange. Joue les deux rôles avec ton partenaire. {other ? 'Change un détail et recommence.' : shopping ? 'Change un détail de la demande.' : 'Change les informations pour te présenter.'}</p></Part>}
+    {dialogue && <Part title="À deux"><p>Choisissez un échange. Jouez les deux rôles avec votre partenaire. {other ? 'Change un détail et recommence.' : shopping ? 'Change un détail de la demande.' : 'Change les informations pour te présenter.'}</p></Part>}
   </>
 }
 

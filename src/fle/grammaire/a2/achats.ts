@@ -82,21 +82,21 @@ function offer(row: string, i: number) {
     lead + ' ' + (f ? 'une' : 'un') + ' [' + phrase(f ? 'e' : '') + '] ' + why + '.',
     [phrase(f ? '' : 'e'), size + 's ' + name + ' ' + colour + 's'],
     source,
-    'Ajoute « ' + size + ' » et « ' + colour + ' ».',
+    'Ajoutez « ' + size + ' » et « ' + colour + ' ».',
     source + ' Taille • ' + size + '. Couleur • ' + colour + '. Quel est ton choix ?',
     name + ' • ' + size + ' • ' + colour,
     '« ' +
       name +
       ' » est ' +
       (f ? 'féminin' : 'masculin') +
-      '. Place la taille avant le nom et la couleur après.',
+      '. Placez la taille avant le nom et la couleur après.',
   )
 }
 function agreement(unit: string, items: string[]) {
   return series(
     unit,
-    'Regarde le nom. Accorde le mot qui le décrit. Un sac noir. Des vestes noires.',
-    'Décris ton choix. Accorde le dernier mot.',
+    'Regardez le nom. Accordez le mot qui le décrit. Un sac noir. Des vestes noires.',
+    'Décrivez votre choix. Accordez le dernier mot.',
     items,
     (row) => {
       const [who, name, word] = row.split('/')
@@ -109,10 +109,10 @@ function agreement(unit: string, items: string[]) {
         who + ' ' + name + ' [' + word + '].',
         [other, wrong],
         source,
-        'Ajoute « ' + other + ' ». Vérifie la fin du mot.',
+        'Ajoutez « ' + other + ' ». Vérifie la fin du mot.',
         source + ' Mot à adapter • ' + other + '. Comment préciser ?',
         other,
-        '« ' + name + ' » est au ' + (plural ? 'pluriel' : 'singulier') + '. Écris « ' + word + ' ».',
+        '« ' + name + ' » est au ' + (plural ? 'pluriel' : 'singulier') + '. Écrivez « ' + word + ' ».',
       )
     },
   )
@@ -126,21 +126,21 @@ function replace(row: string) {
     source + ' Je demande ' + article + ' [' + word + '] ' + name + '.',
     ['nouveau', 'nouvel', 'nouvelle'].filter((w) => w !== word),
     source,
-    'Demande le même objet avec « nouveau ».',
+    'Demandez le même objet avec « nouveau ».',
     source + ' Que demandes-tu en échange ?',
     undefined,
     word === 'nouvelle'
-      ? 'Le nom est féminin. Utilise nouvelle.'
+      ? 'Le nom est féminin. Utilisez nouvelle.'
       : word === 'nouvel'
-        ? 'Le nom masculin commence par une voyelle. Utilise nouvel.'
-        : 'Le nom masculin commence par une consonne. Utilise nouveau.',
+        ? 'Le nom masculin commence par une voyelle. Utilisez nouvel.'
+        : 'Le nom masculin commence par une consonne. Utilisez nouveau.',
   )
 }
 export const shopping = [
   series(
     'a2-l01',
     'La taille vient avant le nom. La couleur vient après. Une petite table verte.',
-    'Décris l’objet avec sa taille et sa couleur.',
+    'Décrivez l’objet avec sa taille et sa couleur.',
     offers,
     offer,
   ),
@@ -150,7 +150,7 @@ export const shopping = [
   series(
     'savA2',
     'Un nouveau sac. Un nouvel écran. Une nouvelle lampe.',
-    'Utilise nouveau, nouvel ou nouvelle.',
+    'Utilisez nouveau, nouvel ou nouvelle.',
     service,
     replace,
   ),

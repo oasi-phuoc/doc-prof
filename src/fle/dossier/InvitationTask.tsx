@@ -8,7 +8,7 @@ export function InvitationTask({unit, correction}: {unit: InvitationUnit, correc
   switch (unit) {
     case 'dateInvitation': return <>
       <h2>Je complète le calendrier</h2>
-      <p>Les dates sont déjà inscrites. Écris les jours manquants dans la première ligne du calendrier.</p>
+      <p>Les dates sont déjà inscrites. Écrivez les jours manquants dans la première ligne du calendrier.</p>
       <div className="fd-note">dimanche　·　mercredi　·　samedi　·　mardi　·　vendredi</div>
       <table className="fd-week">
         <caption>Juin 2026</caption>
@@ -21,14 +21,14 @@ export function InvitationTask({unit, correction}: {unit: InvitationUnit, correc
       <Answers correction={correction} rows={[
         ['À quelle date dois-tu répondre ?', 'Le jeudi 11 juin.'],
         ['La fête aura lieu le lendemain du 13. Quel jour sera-t-on ?', 'Le dimanche 14 juin.'],
-        ['Écris la date complète de la fête après le changement.', 'Dimanche 14 juin 2026.'],
+        ['Écrivez la date complète de la fête après le changement.', 'Dimanche 14 juin 2026.'],
       ]}/>
     </>
     case 'heureInvitation': return <>
       <h2>Je lis les aiguilles</h2>
-      <div className="fd-note"><p><b>Petite aiguille bleue</b> · Lis la dernière heure passée.</p>
-        <p><b className="fd-minute">Grande aiguille orange</b> · Pars de 12 et compte de 5 en 5. Sur le 12, il y a zéro minute.</p></div>
-      <p>Écris l’heure et les minutes sous chaque cadran.</p>
+      <div className="fd-note"><p><b>Petite aiguille bleue</b> · Lisez la dernière heure passée.</p>
+        <p><b className="fd-minute">Grande aiguille orange</b> · Partez de 12 et comptez de 5 en 5. Sur le 12, il y a zéro minute.</p></div>
+      <p>Écrivez l’heure et les minutes sous chaque cadran.</p>
       <div className="fd-clocks">{times.map(([hour,minute],index) =>
         <figure key={hour}><img src={`/lib/images/grammaire/fle/supports/horloge-${hour}h${minute}.webp`} alt={'Horloge ' + (index + 1)}/>
           <figcaption><b className="fle-num">{index + 1}.</b> {correction ? <b className="fd-key">{hour} h {minute}</b> : <> <span className="fle-blank"/> h <span className="fle-blank"/></>}</figcaption>
@@ -48,8 +48,8 @@ export function InvitationTask({unit, correction}: {unit: InvitationUnit, correc
       <p>La salade, les sandwichs, la tarte et les biscuits sont sur la table. Il faut encore deux produits.</p>
       <Answers correction={correction} rows={[
         ['Que manque-t-il ?', 'Le jus d’orange et l’eau gazeuse.'],
-        ['Propose d’apporter un de ces produits.', 'J’apporte le jus d’orange.'],
-        ['Demande à ton ami d’apporter l’autre.', 'Tu apportes l’eau gazeuse ?'],
+        ['Proposez d’apporter un de ces produits.', 'J’apporte le jus d’orange.'],
+        ['Demandez à votre ami d’apporter l’autre.', 'Tu apportes l’eau gazeuse ?'],
       ]}/>
     </>
     case 'a1-l03': return <>
@@ -59,14 +59,14 @@ export function InvitationTask({unit, correction}: {unit: InvitationUnit, correc
         <p>Je fête mon anniversaire. On se retrouve à midi près de la fontaine. Apporte une boisson. Merci de me répondre avant jeudi.</p>
         <p>Kateryna</p>
       </div>
-      <p>Pour chaque réponse, écris « oui », « non » ou « à confirmer ».</p>
+      <p>Pour chaque réponse, écrivez « oui », « non » ou « à confirmer ».</p>
       <Answers correction={correction} rows={[
         ['Milan — Merci, je viens avec plaisir. J’apporte de l’eau.', 'Oui. Milan accepte.'],
         ['Léna — Je dois vérifier mon horaire. Je te redis demain.', 'À confirmer. Léna ne sait pas encore.'],
         ['Youssef — Merci, je ne suis pas libre ce samedi. Bon anniversaire !', 'Non. Youssef refuse poliment.'],
         ['Qui va apporter une boisson ?', 'Milan apporte de l’eau.'],
       ]}/>
-      <p>À deux, invite ton partenaire à une autre fête. Ton partenaire accepte ou propose un autre jour.</p>
+      <p>À deux, invitez votre partenaire à une autre fête. Votre partenaire accepte ou propose un autre jour.</p>
     </>
   }
 }

@@ -15,7 +15,7 @@ export const lesson13 = {
     situation: "Karim et Alex préparent une salade pour des amis. Leur couteau coupe mal.",
     material: "Montrer une recette et deux cartes de rôle. Faire expliquer à qui emprunter un ustensile.",
     heading: "À qui ? Lui ou leur",
-    rule: "Pour dire à qui tu parles ou proposes une activité, utilise lui pour une personne et leur pour plusieurs, avant le verbe.",
+    rule: "Pour dire à qui tu parles ou proposes une activité, utilisez lui pour une personne et leur pour plusieurs, avant le verbe.",
     example: "Je leur propose de goûter la salade.",
     phrases: [
       ["Qui va demander le couteau à la voisine ?", "Je vais lui téléphoner."],
@@ -36,7 +36,7 @@ export const lesson13 = {
       ["Quel mot de la fiche correspond à « servir une entrée froide de légumes » ?", "la salade"],
       ["Quel mot de la fiche correspond à « servir des tranches chaudes avec le repas » ?", "le pain"],
     ],
-    roles: ["Vérifie le matériel et le menu pour les invités.", "Explique comment obtenir un couteau et demande de l’aide pour les tomates."],
+    roles: ["Vérifiez le matériel et le menu pour les invités.", "Expliquez comment obtenir un couteau et demandez de l’aide pour les tomates."],
     dialogue: [
       "Alex, nos amis arrivent à 13 h. Tu as lavé les légumes ?",
       "Oui, sauf les tomates. Le couteau coupe mal.",
@@ -49,7 +49,7 @@ export const lesson13 = {
       "Oui, et on leur servira du pain chaud avec.",
       "Parfait. Je vais mettre la table.",
     ],
-    transfer: "Dis ce que tu proposes à tes invités avec « leur ».",
+    transfer: "Dites ce que vous proposez à vos invités avec « leur ».",
     model: "Je leur propose de goûter la salade.",
     check: [
       "Je répartis les tâches pour préparer un repas.",
@@ -58,7 +58,7 @@ export const lesson13 = {
     ],
     task: {
       title: "Déjeuner à quatre",
-      instruction: "Les invités arrivent à 13 h. Utilise la liste pour finir la préparation.",
+      instruction: "Les invités arrivent à 13 h. Utilisez la liste pour finir la préparation.",
       document: [
         ["Heure", "Personne", "Tâche"],
         ["12 h", "Alex", "Emprunter un couteau"],
@@ -94,7 +94,7 @@ export const lesson13 = {
           ["Quel est le problème ?", "Le couteau coupe mal."],
           ["Pourquoi Alex demande-t-il à Karim de laver les tomates ?", "Il va chercher un couteau chez la voisine."],
         ],
-        "Écris à Karim au nom d’Alex. Explique le problème, le service demandé à la voisine et le nouveau partage des tâches.",
+        "Écrivez à Karim au nom d’Alex. Expliquez le problème, le service demandé à la voisine et le nouveau partage des tâches.",
         "Karim, notre couteau coupe mal. J’ai appelé la voisine. Je lui ai demandé son couteau et elle accepte de nous le prêter. Je le chercherai à midi. Peux-tu laver les tomates en attendant ? Je les couperai dès mon retour. Nos amis arriveront à 13 h. Nous leur servirons la salade avec du pain chaud.",
       ],
     ],
@@ -114,7 +114,7 @@ export const lesson13 = {
     situation: "Ton frère préfère les petits groupes et les activités calmes.",
     material: "Donner à chaque personne un loisir et une préférence. Faire reformuler la proposition avec lui ou leur.",
     heading: "À qui ? Lui ou leur",
-    rule: "Pour dire à qui tu parles ou proposes une activité, utilise lui pour une personne et leur pour plusieurs, avant le verbe.",
+    rule: "Pour dire à qui tu parles ou proposes une activité, utilisez lui pour une personne et leur pour plusieurs, avant le verbe.",
     example: "Je leur propose un atelier de dessin.",
     phrases: [
       ["Tu lui conseilles quelle activité ?", "Je lui conseille le dessin."],
@@ -135,7 +135,7 @@ export const lesson13 = {
       ["Quel mot de la fiche correspond à « tracer un trait que l’on peut gommer » ?", "le crayon"],
       ["Quel mot de la fiche correspond à « dessiner sur un support blanc » ?", "la feuille de papier"],
     ],
-    roles: ["Raconte tes deux sorties et donne ton avis.", "Explique pourquoi tu préfères une activité à l’autre."],
+    roles: ["Racontez vos deux sorties et donnez votre avis.", "Expliquez pourquoi vous préférez une activité à l’autre."],
     dialogue: [
       "J’ai essayé le cinéma et l’atelier de dessin ce week-end.",
       "Quelle activité me conseilles-tu ?",
@@ -148,7 +148,7 @@ export const lesson13 = {
       "Oui, je vais leur envoyer un message ce soir.",
       "Merci, je viendrai aussi.",
     ],
-    transfer: "Propose une sortie à deux amis avec « leur ».",
+    transfer: "Proposez une sortie à deux amis avec « leur ».",
     model: "Je leur propose un atelier de dessin.",
     check: [
       "Je conseille une activité en tenant compte des goûts de quelqu’un.",
@@ -180,7 +180,7 @@ export const lesson13 = {
           ["Le dessin a-t-il lieu en grand groupe ?", "Non, en petit groupe."],
           ["Que fait la personne samedi puis dimanche ?", "Samedi soir, elle va au cinéma. Dimanche matin, elle dessine."],
         ],
-        "Raconte tes deux sorties et conseille une activité à un ami qui aime le calme.",
+        "Racontez vos deux sorties et conseillez une activité à un ami qui aime le calme.",
         "Samedi soir, je suis allé au cinéma. La salle était bruyante. Dimanche matin, j’ai fait du dessin dans un petit groupe. Je te conseille cet atelier si tu aimes le calme.",
       ],
       [
@@ -190,9 +190,9 @@ export const lesson13 = {
           ["Quand a lieu le film ?", "Samedi soir."],
           ["À quel moment se réunit le petit groupe ?", "Le dimanche matin."],
           ["Quelle activité convient au frère ? Pourquoi ?", "L’atelier de dessin, car le frère aime le calme et peut aller à son rythme."],
-          ["Propose une phrase pour inviter ton frère.", "Veux-tu venir dessiner avec moi dimanche matin ?"],
+          ["Proposez une phrase pour inviter votre frère.", "Veux-tu venir dessiner avec moi dimanche matin ?"],
         ],
-        "Écris aux organisateurs pour proposer une sortie à ton frère et à ses amis. Compare les deux activités et vérifie les places.",
+        "Écrivez aux organisateurs pour proposer une sortie à votre frère et à ses amis. Comparez les deux activités et vérifiez les places.",
         "Bonjour, j’ai essayé vos deux activités. Le film du samedi m’a plu mais la salle était bruyante. Mon frère préfère le calme. Je lui ai donc recommandé le dessin du dimanche matin. On peut y travailler à son rythme. Ses amis veulent venir aussi. Je leur ai promis de vous écrire. Reste-t-il trois places ?",
       ],
     ],

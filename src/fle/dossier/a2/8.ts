@@ -14,7 +14,7 @@ export const lesson8 = {
     situation: "La salle est libre dès 15 h. La fenêtre est trop haute pour les guirlandes.",
     material: "Donner à chaque binôme une liste de tâches et faire remplacer un organisateur absent.",
     heading: "Le futur simple",
-    rule: "Pour annoncer une action future, garde le r du futur et ajoute la terminaison du sujet. Je préparerai, nous préparerons, ils prépareront.",
+    rule: "Pour annoncer une action future, gardez le r du futur et ajoutez la terminaison du sujet. Je préparerai, nous préparerons, ils prépareront.",
     example: "Je décorerai la salle et Paul installera les tables.",
     phrases: [
       ["Qui apportera les guirlandes ?", "Sara les apportera."],
@@ -35,7 +35,7 @@ export const lesson8 = {
       ["Quel mot de la fiche correspond à « regarder dehors à travers une vitre » ?", "la fenêtre"],
       ["Quel mot de la fiche correspond à « entrer dans la salle » ?", "la porte"],
     ],
-    roles: ["Propose un autre endroit pour les guirlandes.", "Répartis les tâches avant le dîner de 18 h."],
+    roles: ["Proposez un autre endroit pour les guirlandes.", "Répartissez les tâches avant le dîner de 18 h."],
     dialogue: [
       "Samedi, nous décorerons la salle dès 15 h.",
       "Sara apportera les guirlandes ?",
@@ -48,12 +48,12 @@ export const lesson8 = {
       "Et si la pluie arrive ?",
       "Nous resterons dans la salle au lieu de manger au jardin.",
     ],
-    transfer: "Annonce deux tâches au futur simple.",
+    transfer: "Annoncez deux tâches au futur simple.",
     model: "Je décorerai la salle et Paul installera les tables.",
     check: ["Je répartis les préparatifs d’une fête.", "Je sais demander « Qui apportera les guirlandes ? »", "Je sais répondre à « Où mangerons-nous ? »"],
     task: {
       title: "Le planning de la fête",
-      instruction: "Paul arrivera à 16 h. Trouve une solution pour tenir le planning.",
+      instruction: "Paul arrivera à 16 h. Trouvez une solution pour tenir le planning.",
       document: [
         ["Heure", "Tâche", "Responsable"],
         ["15 h", "Accrocher les guirlandes", "Sara"],
@@ -65,7 +65,7 @@ export const lesson8 = {
         ["Qui s’occupe des guirlandes ?", "Sara."],
         ["À quelle heure faut-il préparer les boissons ?", "À 16 h."],
         ["Quelle tâche risque de prendre du retard ?", "Installer les tables."],
-        ["Propose un échange pour garder les horaires.", "Alex installera les tables et Paul préparera les boissons."],
+        ["Proposez un échange pour garder les horaires.", "Alex installera les tables et Paul préparera les boissons."],
       ],
     },
     readings: [
@@ -77,7 +77,7 @@ export const lesson8 = {
           ["Quand commencera la décoration ?", "À 15 h."],
           ["Qui apportera les guirlandes ?", "Sara."],
         ],
-        "Envoie à ton équipe le programme de samedi et la solution en cas de pluie.",
+        "Envoyez à votre équipe le programme de samedi et la solution en cas de pluie.",
         "Nous décorerons la salle samedi à 15 h. Sara apportera les guirlandes. Paul installera les tables. Nous mangerons à 18 h dans le jardin. En cas de pluie, nous resterons dans la salle.",
       ],
       [
@@ -89,7 +89,7 @@ export const lesson8 = {
           ["Où seront les guirlandes ?", "Autour de la porte."],
           ["Combien de temps reste-t-il au moins entre la fin de la décoration et le repas ?", "Une heure."],
         ],
-        "Explique le problème de la fenêtre et adapte la répartition des tâches. Fixe une heure de fin.",
+        "Expliquez le problème de la fenêtre et adaptez la répartition des tâches. Fixez une heure de fin.",
         "Samedi, nous commencerons à 15 h. La fenêtre est trop haute. Nous accrocherons donc les guirlandes autour de la porte. Sara apportera les guirlandes. Paul prendra du ruban et installera les tables. J’apporterai des ballons jaunes. Nous finirons la décoration avant 17 h. Le dîner commencera à 18 h.",
       ],
     ],
@@ -109,7 +109,7 @@ export const lesson8 = {
     situation: "Il faut réunir 24 personnes vendredi pour 80 francs au maximum.",
     material: "Préparer trois devis et une enveloppe de 80 francs fictifs. Faire expliquer les critères du choix.",
     heading: "Le futur simple",
-    rule: "Pour annoncer une action future, garde le r du futur et ajoute la terminaison du sujet. Je préparerai, nous préparerons, ils prépareront.",
+    rule: "Pour annoncer une action future, gardez le r du futur et ajoutez la terminaison du sujet. Je préparerai, nous préparerons, ils prépareront.",
     example: "Nous réserverons la salle B vendredi.",
     phrases: [
       ["Combien de places y aura-t-il ?", "La salle B aura trente places."],
@@ -130,7 +130,7 @@ export const lesson8 = {
       ["Quel mot de la fiche correspond à « célébrer un événement » ?", "la fête"],
       ["Quel mot de la fiche correspond à « comparer le coût des salles » ?", "le prix"],
     ],
-    roles: ["Compare les deux offres et vérifie l’heure d’arrivée.", "Annonce une disponibilité plus tardive et rappelle le rangement."],
+    roles: ["Comparez les deux offres et vérifiez l’heure d’arrivée.", "Annoncez une disponibilité plus tardive et rappelez le rangement."],
     dialogue: [
       "Bonjour, nous cherchons une salle pour 24 personnes.",
       "La salle A coûte 50 francs mais elle a seulement 20 places.",
@@ -143,7 +143,7 @@ export const lesson8 = {
       "Oui, je préviendrai les invités. Faut-il ranger après ?",
       "Oui, vous rangerez les tables avant de partir.",
     ],
-    transfer: "Annonce une décision au futur simple.",
+    transfer: "Annoncez une décision au futur simple.",
     model: "Nous réserverons la salle B vendredi.",
     check: [
       "Je choisis une salle adaptée au groupe et au budget.",
@@ -152,7 +152,7 @@ export const lesson8 = {
     ],
     task: {
       title: "Une salle pour 24 personnes",
-      instruction: "Tu disposes de 80 francs et les invités arriveront à 18 h.",
+      instruction: "Vous disposez de 80 francs et les invités arriveront à 18 h.",
       document: [
         ["Salle", "Places", "Prix", "Ouverture"],
         ["A", "20", "50 francs", "17 h"],
@@ -175,7 +175,7 @@ export const lesson8 = {
           ["Combien de places manque-t-il en salle A ?", "Quatre places."],
           ["Quelle salle convient au groupe et au budget ?", "La salle B accueille 30 personnes pour 75 francs."],
         ],
-        "Informe la classe de ton choix de salle. Justifie-le par la capacité et le prix.",
+        "Informez la classe de votre choix de salle. Justifiez-le par la capacité et le prix.",
         "Je choisirai la salle B. La salle A est trop petite pour nos 24 invités. La salle B a 30 places. Elle coûte 75 francs et il nous restera cinq francs.",
       ],
       [

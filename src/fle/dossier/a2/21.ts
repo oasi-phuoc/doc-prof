@@ -36,7 +36,7 @@ export const lesson21 = {
       ["Quel mot de la fiche correspond à « préparer des tartines » ?", "le pain"],
       ["Quel mot de la fiche correspond à « choisir une viennoiserie en forme de lune » ?", "le croissant"],
     ],
-    roles: ["Demande les horaires et explique que tu débutes.", "Indique quand joindre le responsable et où déposer le dossier."],
+    roles: ["Demandez les horaires et expliquez que vous débutez.", "Indiquez quand joindre le responsable et où déposer le dossier."],
     dialogue: [
       "Bonjour, cherchez-vous encore quelqu’un le samedi ?",
       "Non, nous n’avons plus de place ce jour-là.",
@@ -49,7 +49,7 @@ export const lesson21 = {
       "Et s’il ne répond pas ?",
       "Laissez votre nom et votre numéro.",
     ],
-    transfer: "Dis ce que tu n’as encore jamais fait au travail.",
+    transfer: "Dites ce que vous n’avez encore jamais fait au travail.",
     model: "Je n’ai jamais travaillé en boulangerie.",
     check: [
       "Je postule à un premier stage sans expérience.",
@@ -58,7 +58,7 @@ export const lesson21 = {
     ],
     task: {
       title: "Appeler au bon moment",
-      instruction: "Le responsable accepte les appels pendant sa présence et avant 11 h. Tu peux appeler à partir de 10 h.",
+      instruction: "Le responsable accepte les appels pendant sa présence et avant 11 h. Vous pouvez appeler à partir de 10 h.",
       document: [
         ["Jour", "Présence du responsable", "Stage"],
         ["Lundi", "Absent", "Non"],
@@ -81,7 +81,7 @@ export const lesson21 = {
           ["Quel est le premier jour du stage ?", "Le mardi."],
           ["À quelle heure commence le travail ?", "À 7 h."],
         ],
-        "Présente ta candidature à la boulangerie du Pont et précise tes disponibilités et ton expérience.",
+        "Présentez votre candidature à la boulangerie du Pont et précisez vos disponibilités et votre expérience.",
         "Bonjour, je souhaite faire un stage chez vous. Je n’ai jamais travaillé en boulangerie. Je peux venir du mardi au vendredi de 7 h à midi. Je déposerai mon dossier au magasin.",
       ],
       [
@@ -93,7 +93,7 @@ export const lesson21 = {
           ["Qui faut-il appeler ?", "Le responsable des stages."],
           ["Lundi à 10 h, peut-on joindre le responsable ?", "Non, il ne travaille jamais le lundi."],
         ],
-        "Explique à Lina pourquoi le calendrier ne suffit plus. Donne un plan pour joindre le responsable et déposer son dossier.",
+        "Expliquez à Lina pourquoi le calendrier ne suffit plus. Donnez un plan pour joindre le responsable et déposer son dossier.",
         "Lina, le calendrier ne montre plus les places libres. Le responsable ne travaille jamais le lundi. Appelle-le mardi avant 11 h. S’il ne répond pas, laisse ton nom et ton numéro. Précise que tu peux venir de 7 h à midi du mardi au vendredi. Tu n’as jamais travaillé en boulangerie mais les débutants sont acceptés. Dépose ensuite ton dossier au magasin.",
       ],
     ],
@@ -134,7 +134,7 @@ export const lesson21 = {
       ["Quel mot de la fiche correspond à « regrouper ses documents » ?", "le dossier"],
       ["Quel mot de la fiche correspond à « remplir des cases avec ses coordonnées » ?", "le formulaire"],
     ],
-    roles: ["Explique pourquoi aucune des offres initiales ne convient.", "Annonce la modification et rappelle la date limite."],
+    roles: ["Expliquez pourquoi aucune des offres initiales ne convient.", "Annoncez la modification et rappelez la date limite."],
     dialogue: [
       "Je n’ai jamais fait de stage et je suis libre le matin.",
       "Le stage A a lieu le matin mais demande de l’expérience.",
@@ -147,7 +147,7 @@ export const lesson21 = {
       "Je vais envoyer ma candidature mercredi. C’est assez tôt ?",
       "Oui, indiquez bien que vous êtes libre le matin.",
     ],
-    transfer: "Explique une indisponibilité avec « ne… pas ».",
+    transfer: "Expliquez une indisponibilité avec « ne… pas ».",
     model: "Je ne peux pas travailler l’après-midi.",
     check: [
       "Je vérifie si mon profil correspond à une offre de stage.",
@@ -156,7 +156,7 @@ export const lesson21 = {
     ],
     task: {
       title: "Les dernières places",
-      instruction: "Tu débutes et tu ne peux travailler que le matin. Lis la dernière liste publiée.",
+      instruction: "Vous débutez et vous ne pouvez travailler que le matin. Lisez la dernière liste publiée.",
       document: [
         ["Stage", "Horaire", "Expérience exigée"],
         ["A", "Matin", "Oui"],
@@ -179,7 +179,7 @@ export const lesson21 = {
           ["Quelle offre exige de l’expérience ?", "Le stage A."],
           ["Quels horaires et quelle expérience demande chaque stage ?", "A le matin avec expérience. B l’après-midi pour les débutants."],
         ],
-        "Explique à une conseillère pourquoi les offres initiales ne te conviennent pas. Demande à être prévenu si un horaire change.",
+        "Expliquez à une conseillère pourquoi les offres initiales ne vous conviennent pas. Demandez à être prévenu si un horaire change.",
         "Je n’ai jamais fait de stage. Le stage A demande de l’expérience. Le stage B accepte les débutants mais je ne suis pas libre l’après-midi. Pouvez-vous me prévenir si les horaires changent ?",
       ],
       [
@@ -189,7 +189,7 @@ export const lesson21 = {
           ["Quand le candidat est-il libre ?", "Le matin."],
           ["Quelle offre exige de l’expérience ?", "Le stage A."],
           ["Qu’est-ce qui change ? Quelle offre choisir ? Quand écrire ?", "Le stage B passe au matin. Il convient au candidat. Écrire avant jeudi."],
-          ["Propose une phrase pour expliquer ton choix au responsable.", "Je débute et je suis libre le matin, donc le stage B me convient."],
+          ["Proposez une phrase pour expliquer votre choix au responsable.", "Je débute et je suis libre le matin, donc le stage B me convient."],
         ],
         "L’offre B vient de changer. Écris ta candidature avant la date limite en expliquant pourquoi le nouvel horaire te convient.",
         "Bonjour, je vous écris ce mardi pour le stage B. Je n’ai jamais fait de stage. Votre offre accepte les débutants. Au départ, je ne pouvais pas venir l’après-midi. La place est maintenant proposée le matin. Je suis libre tous les matins. Pouvez-vous me dire quels documents vous souhaitez recevoir ?",

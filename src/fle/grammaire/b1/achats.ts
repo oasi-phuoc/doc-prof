@@ -9,7 +9,7 @@ const tones = [
 export const shop = series(
   'b1-l05-1',
   'Le conditionnel permet de demander poliment ou de donner un conseil. Prends la base du futur et la fin de l’imparfait.',
-  'Choisis le ton demandé. Utilise le conditionnel présent.',
+  'Choisissez le votre demandé. Utilisez le conditionnel présent.',
   lines(`
 me montrer le fermoir|emballer ce vase|expliquer les frais de port|vérifier le numéro de série|resserrer cette branche de lunettes
 déduire le bon d’achat|livrer le canapé à l’étage|mettre les bottes de côté|tester la pile|reprendre le vieux frigo
@@ -29,7 +29,7 @@ débrancher la machine|assurer le colis fragile|contrôler la facture|sortir la 
       '[' + a + '] ' + row + end,
       [b, c],
       b + ' ' + row + end,
-      'Passe au conditionnel pour ' + tone + '.',
+      'Passez au conditionnel pour ' + tone + '.',
       cap(row) + '. Comment ' + tone + ' au conditionnel ?',
       v,
       '« ' + a + ' » permet de ' + tone + '. « ' + b + ' » est au présent. « ' + c + ' » est au futur.',
@@ -51,8 +51,8 @@ avant de payer|par SMS|au salon|pour le transport des arbres|sans l’ouvrir
 `)
 export const doubles = series(
   'b1-l05-2',
-  'Remplace la chose par le, la ou les. Remplace la personne par lui ou leur. Ici, la chose vient avant la personne.',
-  'Évite de répéter la chose et le destinataire. Place les deux pronoms avant le verbe.',
+  'Remplacez la chose par le, la ou les. Remplacez la personne par lui ou leur. Ici, la chose vient avant la personne.',
+  'Évitez de répéter la chose et le destinataire. Placez les deux pronoms avant le verbe.',
   lines(`
 Je/montre/le défaut/au vendeur|On/rend/la perceuse/aux voisins|Tu/envoies/les dimensions/au menuisier|Le client/confie/sa montre/à l’horlogère|Nous/prêtons/le diable/aux livreurs
 La caissière/remet/les bons/à ma mère|Vous/proposez/le contrat/aux acheteuses|Je/décris/la panne/au technicien|Ils/rapportent/les caisses/au brasseur|Elle/demande/le code/à son frère
@@ -75,7 +75,7 @@ Je/demande/le total/à la caissière|Le site/confirme/la commande/aux clients|On
       s + ' [' + p + ' ' + q + '] ' + v + detail + '.',
       [q + ' ' + p, p + ' ' + (q === 'lui' ? 'leur' : 'lui')],
       src,
-      'Remplace les deux compléments par des pronoms.',
+      'Remplacez les deux compléments par des pronoms.',
       '« ' + src + ' » Comment éviter les répétitions ?',
       o + ' / ' + d,
       '« ' +

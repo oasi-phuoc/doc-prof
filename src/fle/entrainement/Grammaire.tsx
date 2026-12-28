@@ -1,3 +1,4 @@
+import { Choices } from '../grammaire/Choices'
 import type { Lesson } from '../dossier/debut'
 import { ordered } from '../dossier/worksheet'
 import { situationBanks } from '../grammaire/banks'
@@ -27,22 +28,20 @@ export function trainingCases(bank: SituationBank, draw: number, id: number, qua
 }
 
 export function Grammar({id, correction, draw, hints, chapter, unit, revision,quantity,batch,start}: ExerciseProps & {chapter:Lesson,unit:string,revision?:1,quantity?:number,batch?:GrammarBatch,start?:number}) {
-  const { goal, changes: models } = objectives.get(unit)!
+  const { changes: models } = objectives.get(unit)!
   const bank = revision && situationBanks.get(unit)
   const offset = batch?.offset ?? 0
   const cases = bank && trainingCases(bank,draw,id,quantity,start).slice(offset,batch && offset+batch.length)
   const changes = cases ? cases.map(c => [c.source, c.change, c.full]) : ordered(models,draw).slice(0,id===10 ? quantity : undefined)
   const key = (text:string) => correction ? text : undefined
   const rows = ordered(chapter.exercises,draw)
-  const forms = (list:typeof rows) => <div className="ft-model">
-    {mix([...new Set(list.map(r => r[1]))],draw+id).join('　·　')}
-  </div>
+  const forms = (list:typeof rows) => <Choices words={mix([...new Set(list.map(r => r[1]))],draw+id)}/>
   const half = Math.floor(rows.length/2)
   const rowsForExercise: typeof rows = cases ? cases.map(c => [c.prompt,c.answer,c.wrong])
     : [1,3,6,8].includes(id) ? rows.slice(0,half) : [2,4,7,9].includes(id) ? rows.slice(half) : rows
   const list = rowsForExercise.slice(0,quantity)
-  if (id === 1) return <><div className="ft-model">{bank ? bank.rule : chapter.rule}</div>
-    {list.map(([q,a],i) => <Line key={i}>{cases?.[i].full ?? complete(q,a)}</Line>)}</>
+  if (id === 1) return <>
+    {list.map(([q,a],i) => <div className="ft-line" key={i}>{cases?.[i].full ?? complete(q,a)}</div>)}</>
   if (id === 10) return <>
     {changes.map(([a,,b],i) => <div className="ft-pair" key={i}>
       <p>{compare(a,b,correction)}</p><p>{compare(b,a,correction)}</p>
@@ -56,7 +55,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   if (id === 11 || id === 12) {
     const [a,change,b] = changes[id-11]
     return <><div className="ft-model">{a}　→　<b>{change}</b></div>
-      {hints && id === 11 && <p>Commence par « {b.split(' ')[0]}… »</p>}
+      {hints && id === 11 && <p>Commencez par « {b.split(' ')[0]}… »</p>}
       <Line long answer={key(b)}/><Line>Autre exemple</Line></>
   }
   if (id === 13 && cases && bank) return <>
@@ -72,8 +71,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
         : <><Line/><Line/>{(!batch || batch.length===1) && <><Line/><Line/></>}</>}
     </div>)}</>
   if (id === 17) return <>
-    <p>{goal}</p>
-    <Line>□ seul　□ avec aide　□ à revoir</Line>
+    <p>□ seul　□ avec aide　□ à revoir</p>
     {cases ? cases.map((c,i)=><Line key={c.id} long answer={key('Exemple · '+c.full)}>
       <b className="fle-num">{offset+i+1}.</b> {batch && batch.total>1 ? c.cue : 'Une phrase que je sais faire'}
     </Line>) : <Line long answer={key(complete(rows[0][0],rows[0][1]))}>Une phrase que je sais faire</Line>}
@@ -89,8 +87,8 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
       // Garder un espace après un distracteur non élidé devant une voyelle.
       const space = a.endsWith('’') && !b.endsWith('’') ? ' ' : ''
       switch (id) {
-        case 2: return <Line key={i} answer={key(a)}>{sentence}</Line>
-        case 3: return <Line key={i} answer={key(a)}>{q.replace('…','(' + options.join(' / ') + ')')}</Line>
+        case 2: return <div className="ft-line" key={i}>{correction ? <b>{sentence} · {a}</b> : sentence}</div>
+        case 3: return <Line key={i} answer={key(a)}>{q.split('…')[0]}<Choices words={options}/>{q.split('…')[1]}</Line>
         case 5: return <Line key={i} long answer={key((good ? 'Oui' : 'Non · ' + sentence) + (item ? ' · '+item.reason : ''))}>
           {item?.hint && item.hint + ' → '}
           {good ? sentence : complete(item?.gap ?? q,b + space)}{q.match(cuePattern)?.[0]}</Line>

@@ -17,7 +17,7 @@ export function RolePlayPage({ face, correction }: { face: Face, correction: boo
     {correction ? <section className="fd-dialogue"><h3>Exemple d’échange</h3>
       {dialogue.map((line,i) => <p key={i}><b>{speakers[i%2]}　</b>{line}</p>)}
     </section> : <section><h3>Préparation</h3>
-      <p>Note trois mots utiles et une question. Puis joue la scène sans lire tes notes.</p>
+      <p>Notez trois mots utiles et une question. Puis joue la scène sans lire vos notes.</p>
       {Array.from({length:4}, (_,i) => <div className="fle-line" key={i}/>)}
     </section>}
     <p className="fd-note"><b>Échangez les rôles.</b> {challenge}</p>

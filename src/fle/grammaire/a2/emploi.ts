@@ -30,7 +30,7 @@ function negative(unit: string, items: string[]) {
   return series(
     unit,
     'Pas • une action. Plus • c’est fini. Jamais • à aucun moment. Je ne travaille plus ici.',
-    'Dis le contraire. Utilise la négation qui convient.',
+    'Dites le contraire. Utilisez la négation qui convient.',
     items,
     (row) => {
       const word = row.includes(' encore ') ? 'plus' : row.includes(' parfois ') ? 'jamais' : 'pas'
@@ -47,14 +47,14 @@ function negative(unit: string, items: string[]) {
         who + ' ' + ne + verb + ' [' + word + '] ' + rest + '.',
         choices,
         source,
-        'Dis le contraire. ' + hint + '.',
+        'Dites le contraire. ' + hint + '.',
         source + ' ' + hint + '. Que réponds-tu ?',
         hint,
         word === 'plus'
-          ? 'L’action a cessé. Utilise ne … plus.'
+          ? 'L’action a cessé. Utilisez ne … plus.'
           : word === 'jamais'
-            ? 'Cela n’arrive à aucun moment. Utilise ne … jamais.'
-            : 'Tu refuses ou tu corriges ce fait. Utilise ne … pas.',
+            ? 'Cela n’arrive à aucun moment. Utilisez ne … jamais.'
+            : 'Vous refusez ou vous corrigez ce fait. Utilisez ne … pas.',
       )
     },
   )
@@ -88,7 +88,7 @@ function cause(unit: string, items: string[]) {
   return series(
     unit,
     'Parce que introduit une phrase. À cause de introduit un nom. Je suis en retard à cause du bus.',
-    'Explique la raison.',
+    'Expliquez la raison.',
     items,
     (row, i) => {
       const [fact, why] = row.split('/')
@@ -102,12 +102,12 @@ function cause(unit: string, items: string[]) {
         fact + ' [' + link + ']' + (link.endsWith('’') ? '' : ' ') + rest + '.',
         [phrase ? 'à cause de' : 'parce que', 'malgré que'],
         source,
-        'Relie les deux idées avec parce que ou à cause de.',
+        'Reliez les deux idées avec parce que ou à cause de.',
         fact + '. ' + (phrase ? cap(why) : cap(noun)) + '. Pourquoi ?',
         undefined,
         phrase
-          ? 'La raison contient un verbe. Écris « ' + link + ' ».'
-          : 'La raison est un nom. Utilise « ' + link + ' ».',
+          ? 'La raison contient un verbe. Écrivez « ' + link + ' ».'
+          : 'La raison est un nom. Utilisez « ' + link + ' ».',
       )
     },
   )

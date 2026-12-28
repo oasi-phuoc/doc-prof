@@ -33,7 +33,7 @@ function Preview({ item }: { item: FleChoice }) {
     const { questions } = support.entry.exercise
     return <>
       {tracks.map((src, i) => <div key={src}>
-        {tracks.length > 1 && <strong>Écoute {i + 1}</strong>}
+        {tracks.length > 1 && <strong>Écoutez {i + 1}</strong>}
         <audio controls preload="none" src={src} aria-label={`Écoute ${i + 1}`}
           onPlay={e => {
             const current = e.currentTarget
@@ -42,7 +42,7 @@ function Preview({ item }: { item: FleChoice }) {
             })
           }} />
       </div>)}
-      {questions.length ? <ol>{questions.map((q, i) => <li key={i}>{q.enonce}</li>)}</ol> : <p>Écoute libre, sans questions.</p>}
+      {questions.length ? <ol>{questions.map((q, i) => <li key={i}>{q.enonce}</li>)}</ol> : <p>Écoutez libre, sans questions.</p>}
     </>
   }
   if (support.kind !== 'graded') return null
@@ -99,7 +99,7 @@ export function FleBank({ lesson, sheet, skill, onSkill, onUse, initialSelection
       </label>
       <div className="fle-bank-action">
         <button type="button" onClick={() => onUse(current, all)}>Utiliser dans la fiche</button>
-        <span>Remplace l’activité sélectionnée dans le générateur.</span>
+        <span>Remplacez l’activité sélectionnée dans le générateur.</span>
       </div>
       <hr />
       <strong>{level} · {current.kind === 'grammar' ? current.bank.label : current.source.label}</strong>

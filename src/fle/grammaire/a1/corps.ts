@@ -55,7 +55,7 @@ export const anatomy = [
   series(
     'monCorps',
     'Une main, les mains. Un genou, les genoux. Un bras, les bras.',
-    'Décris un geste avec les deux côtés du corps.',
+    'Décrivez un geste avec les deux côtés du corps.',
     body,
     (s) => {
       const [one, many, v, end] = s.split('*')
@@ -65,7 +65,7 @@ export const anatomy = [
         start + '[les ' + many + '] ' + end + '.',
         ['le ' + many, 'la ' + many],
         start + object + ' ' + end + '.',
-        'Mets « ' + object + ' » au pluriel.',
+        'Mettez « ' + object + ' » au pluriel.',
         undefined,
         'Pluriel',
         'Le pluriel de « ' + object + ' » est « les ' + many + ' ».',
@@ -75,7 +75,7 @@ export const anatomy = [
   series(
     'monVisage',
     'Un œil devient les yeux. À l’œil devient aux yeux.',
-    'Parle des deux yeux.',
+    'Parlez des deux yeux.',
     eyes,
     (s, i) => {
       const prep = s.endsWith(' à') ? 'à' : s.endsWith(' de') ? 'de' : ''
@@ -86,7 +86,7 @@ export const anatomy = [
         start + '[' + a + ' yeux]' + end,
         [a + ' œil', a + ' œils'],
         s + ' l’œil' + end,
-        'Parle des deux yeux.',
+        'Parlez des deux yeux.',
         undefined,
         'Pluriel',
       )
@@ -95,7 +95,7 @@ export const anatomy = [
   series(
     'a1-l13',
     'J’ai mal au dos, à la tête, à l’oreille ou aux pieds.',
-    'Après cette chute, dis où tu as mal.',
+    'Après cette chute, dites où vous avez mal.',
     pain,
     (s, i) => {
       const { name, d } = noun(s)
@@ -105,7 +105,7 @@ export const anatomy = [
         start + '[' + place[d] + ']' + (d === 3 ? '' : ' ') + name + '.',
         place.filter((w) => w !== place[d]),
         start + '• ' + name,
-        'Complète avec au, à la, à l’ ou aux.',
+        'Complétez avec au, à la, à l’ ou aux.',
         event + '. Douleur • ' + name + '. Où as-tu mal ?',
         undefined,
         'On dit « mal ' + join(place[d], name) + ' ».',
@@ -115,7 +115,7 @@ export const anatomy = [
   series(
     'blessures',
     'Il est tombé. Elle est tombée. Ils sont tombés. Elles sont tombées.',
-    'Raconte cette chute.',
+    'Racontez cette chute.',
     accidents,
     (s, i) => {
       const n = i % 4
@@ -143,7 +143,7 @@ export const anatomy = [
         start + '[' + a[n] + '] ' + s + '.',
         a.filter((w) => w !== a[n]),
         who + ' tombe' + (n > 1 ? 'nt' : '') + ' ' + s + '.',
-        'Raconte la chute au passé.',
+        'Racontez la chute au passé.',
         who + ' • chute ' + s + '. Que s’est-il passé ?',
       )
     },

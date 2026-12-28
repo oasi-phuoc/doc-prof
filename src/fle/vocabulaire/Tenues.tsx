@@ -29,7 +29,7 @@ export function OutfitSheet({ correction }: Answers) {
     <div className="fv-wardrobe">
       <Photo id="ines"/><Wearing items={['la robe', 'le collier', 'les chaussures']}/>
     </div>
-    <section className="fv-list"><h3>Et Inès ? Complète avec « un », « une » et « des ».</h3>
+    <section className="fv-list"><h3>Et Inès ? Complétez avec « un », « une » et « des ».</h3>
       <p>Elle porte <Blank answer="une" correction={correction}/> robe à fleurs.</p>
       <p>Elle porte <Blank answer="un" correction={correction}/> collier.</p>
       <p>Elle porte <Blank answer="des" correction={correction}/> chaussures à lacets.</p>
@@ -65,8 +65,8 @@ const uses: Partial<Record<ObjectWord, string>> = {
 export function OutfitQuiz({ group, correction }: Answers & { group: Outfit }) {
   const order = Object.keys(outfits[group])
   const intro = {
-    clothing: 'Écris la lettre de chaque vêtement à côté de son nom.',
-    outside: 'Lis les phrases. Quel accessoire convient ? Écris sa lettre.',
+    clothing: 'Écrivez la lettre de chaque vêtement à côté de son nom.',
+    outside: 'Lisez les phrases. Quel accessoire convient ? Écrivez sa lettre.',
     details: 'Au vestiaire, les invités cherchent leurs affaires. Note la lettre de chaque objet.',
   }
   return <>
@@ -78,8 +78,8 @@ export function OutfitQuiz({ group, correction }: Answers & { group: Outfit }) {
         <Blank answer={letters[order.indexOf(word)]} correction={correction}/>
       </p>)}
     </div>
-    {group === 'clothing' && <section><h3>Et toi ?</h3>
-      <p>Nomme deux vêtements que tu portes aujourd’hui.</p>
+    {group === 'clothing' && <section><h3>Et vous ?</h3>
+      <p>Nommez deux vêtements que vous portez aujourd’hui.</p>
       {correction && <p>Exemple possible · Je porte un pull et une jupe.</p>}</section>}
   </>
 }
@@ -92,7 +92,7 @@ export function FindOutfit({ correction }: Answers) {
     ['Paul', ['la chemise', 'le blouson', 'la montre']],
   ] as const
   return <>
-    <p>Observe les quatre tenues. Lis les messages, puis écris chaque prénom une fois.</p>
+    <p>Observez les quatre tenues. Lisez les messages, puis écrivez chaque prénom une fois.</p>
     <div className="fv-list">
       {people.map(([name, items]) => <div className="fv-wardrobe" key={name}>
         <b>{name}</b><Wearing items={items}/>
@@ -107,18 +107,18 @@ export function FindOutfit({ correction }: Answers) {
       ].map(([clue, answer], i) => <p key={answer}>
         {i+1}. « {clue} » <Blank answer={answer} correction={correction}/></p>)}
     </div>
-    <section><h3>À deux</h3><p>Choisis une tenue en secret. Ton partenaire pose des questions. Réponds par oui ou par non.</p></section>
+    <section><h3>À deux</h3><p>Choisissez une tenue en secret. Votre partenaire pose des questions. Répondez par oui ou par non.</p></section>
   </>
 }
 
 export function DescribeGuest({ correction }: Answers) {
   return <>
-    <p>Mila cherche sa tante Emma et son oncle Paul à la fête. Aide-la à les reconnaître.</p>
+    <p>Mila cherche sa tante Emma et son oncle Paul à la fête. Aidez-la à les reconnaître.</p>
     <div className="fv-wardrobe"><Photo id="emma"/><Wearing items={['la robe', 'le foulard', 'les boucles d’oreilles']}/></div>
     <div className="fv-wardrobe"><Photo id="paul"/><Wearing items={['la chemise', 'le blouson', 'la montre']}/></div>
     <section className="fv-list">
-      <h3>1. Présente Emma par écrit.</h3>
-      <p>Complète les trois phrases. Plusieurs réponses sont possibles.</p>
+      <h3>1. Présentez Emma par écrit.</h3>
+      <p>Complétez les trois phrases. Plusieurs réponses sont possibles.</p>
       {[
         ['Emma est', 'la tante de Mila.'],
         ['Elle a', 'les cheveux courts.'],
@@ -126,8 +126,8 @@ export function DescribeGuest({ correction }: Answers) {
       ].map(([start, answer]) => <p className="fv-complete" key={start}>{start} <Blank answer={answer} correction={correction}/></p>)}
     </section>
     <section className="fv-list">
-      <h3>2. Présente Paul à l’oral.</h3>
-      <p>Ton partenaire demande qui est Paul et comment il est habillé. Décris aussi son visage. Puis échangez les rôles.</p>
+      <h3>2. Présentez Paul à l’oral.</h3>
+      <p>Votre partenaire demande qui est Paul et comment il est habillé. Décrivez aussi son visage. Puis échangez les rôles.</p>
       {correction && <p className="fv-help">Exemple possible · Paul est l’oncle de Mila. Il a une barbe et des lunettes. Il porte une chemise et un blouson.</p>}
     </section>
   </>

@@ -22,7 +22,7 @@ export const lesson19 = {
     situation: "Ton amie veut reprendre le sport. Vous cherchez une activité possible samedi matin.",
     material: "Préparer deux horaires de clubs et une liste de matériel.",
     heading: "Faire du, de la ou de l’",
-    rule: "Dis « du » avec un nom masculin, « de la » avec un nom féminin et « de l’ » devant une voyelle.",
+    rule: "Dites « du » avec un nom masculin, « de la » avec un nom féminin et « de l’ » devant une voyelle.",
     example: "Je fais du vélo. Ma sœur fait de l’escalade.",
     phrases: [
       ["Tu fais quoi le samedi ?", "Je fais de la natation."],
@@ -42,11 +42,11 @@ export const lesson19 = {
       ["Pour quelle activité grimpe-t-on sur une paroi ?", "L’escalade."],
       ["Quel sport pratiques-tu sur une paroi avec une corde ?", "L’escalade."],
     ],
-    transfer: "Propose deux sports et dis lequel tu préfères.",
+    transfer: "Proposez deux sports et dites lequel vous préférez.",
     model: "On fait du vélo ou de la natation ? Je préfère la natation.",
     roles: [
-      "Propose du vélo ou de la natation samedi matin. Demande à ton amie de choisir et fixe un lieu.",
-      "Tu n’as pas de vélo. Tu es libre après dix heures. Propose la piscine et rappelle le matériel.",
+      "Proposez du vélo ou de la natation samedi matin. Demandez à votre amie de choisir et fixez un lieu.",
+      "Vous n’avez pas de vélo. Vous êtes libre après dix heures. Proposez la piscine et rappelez le matériel.",
     ],
     dialogue: [
       "Samedi, on fait du vélo ?",
@@ -74,7 +74,7 @@ export const lesson19 = {
           ["Que faut-il apporter ?", "Un tapis et une bouteille d’eau."],
           ["À quelle heure commence la séance ?", "À 18 h."],
         ],
-        "Propose à un ami de venir au cours avec toi. Rappelle l’heure et le matériel.",
+        "Proposez à un ami de venir au cours avec vous. Rappelez l’heure et le matériel.",
         "Tu viens faire du yoga avec moi jeudi à 18 h ? Prends ton tapis et de l’eau.",
       ],
       [
@@ -86,7 +86,7 @@ export const lesson19 = {
           ["Quel cours convient et pourquoi ?", "Le yoga accepte les débutants et fournit les tapis."],
           ["Combien de temps Zoé doit-elle attendre pour le yoga ?", "Une heure et demie."],
         ],
-        "Réponds à Zoé. Explique pourquoi tu écartes deux activités et propose un lieu et une heure pour la troisième.",
+        "Répondez à Zoé. Expliquez pourquoi vous écartez deux activités et proposez un lieu et une heure pour la troisième.",
         "Le tennis commence avant ton arrivée. Pour l’escalade, il faut déjà connaître ce sport. Faisons du yoga à 11 h. Le club accepte les débutants et prête des tapis. On se retrouve devant la salle à 10 h 45 ?",
       ],
     ],
@@ -109,7 +109,7 @@ export const lesson19 = {
     situation: "Vous prévoyez une promenade, mais le temps change entre le matin et l’après-midi.",
     material: "Afficher deux bulletins pour la même journée.",
     heading: "Dire le temps qu’il fait",
-    rule: "Pour le temps, dis « il fait beau », « il y a du vent », « il pleut » ou « il neige ». Pour une activité, dis « on fait ».",
+    rule: "Pour le temps, dites « il fait beau », « il y a du vent », « il pleut » ou « il neige ». Pour une activité, dites « on fait ».",
     example: "Il fait beau ce matin. On fait une promenade ?",
     phrases: [
       ["Quel temps fait-il ?", "Il fait froid."],
@@ -129,11 +129,11 @@ export const lesson19 = {
       ["Quel phénomène empêche de voir au loin ?", "Le brouillard."],
       ["Quel phénomène accompagne souvent le tonnerre et les éclairs ?", "Un orage."],
     ],
-    transfer: "Décris le temps et propose une activité adaptée.",
+    transfer: "Décrivez le temps et proposez une activité adaptée.",
     model: "Il pleut. On va au cinéma ?",
     roles: [
-      "Propose une promenade à 15 h et demande la météo. Accepte ou propose une autre heure.",
-      "Du soleil est annoncé le matin et un orage vers 15 h. Préviens ton ami et propose un rendez-vous plus tôt.",
+      "Proposez une promenade à 15 h et demandez la météo. Acceptez ou proposez une autre heure.",
+      "Du soleil est annoncé le matin et un orage vers 15 h. Prévenez votre ami et proposez un rendez-vous plus tôt.",
     ],
     dialogue: [
       "On se promène à quinze heures ?",
@@ -161,7 +161,7 @@ export const lesson19 = {
           ["À quelle heure ouvre la piscine ?", "À midi."],
           ["Quel temps fait-il ce matin ?", "Il neige."],
         ],
-        "Propose une autre activité à ton groupe.",
+        "Proposez une autre activité à votre groupe.",
         "Il neige. On laisse les vélos à la maison. Allons à la piscine à midi.",
       ],
       [
@@ -173,7 +173,7 @@ export const lesson19 = {
           ["Pourquoi le bateau de 14 h ne part-il pas ?", "Le vent empêche les bateaux de sortir."],
           ["À quelle heure revient le soleil ?", "À dix heures."],
         ],
-        "Écris à ton groupe pour choisir un départ. Explique les deux contraintes et propose une heure de rendez-vous avant le départ.",
+        "Écrivez à votre groupe pour choisir un départ. Expliquez les deux contraintes et proposez une heure de rendez-vous avant le départ.",
         "Retrouvons-nous au port à 10 h 45. Prenons le bateau de 11 h. À 9 h, il y a encore du brouillard. Après 13 h, les bateaux restent au port parce qu’il y a du vent. À midi, nous serons déjà de retour.",
       ],
     ],
@@ -193,7 +193,7 @@ export const lesson19 = {
     situation: 'Un ami veut skier à Ovronnaz en juillet. Tu consultes le programme de la station et tu lui proposes une autre sortie.',
     material: 'Quatre cartes de saison et les douze mois de l’année.',
     heading: 'Au printemps, en été',
-    rule: 'On dit au printemps, en été, en automne et en hiver. Pour parler du sport, dis faire du ski, de la randonnée ou de l’escalade.',
+    rule: 'On dit au printemps, en été, en automne et en hiver. Pour parler du sport, dites faire du ski, de la randonnée ou de l’escalade.',
     phrases: [
       ['Tu fais quoi au printemps ?', 'Je fais du vélo.'],
       ['Et en été ?', 'On fait de la natation.'],
@@ -213,7 +213,7 @@ export const lesson19 = {
       ['Les feuilles tombent en octobre. Quelle est la saison ?', 'L’automne.'],
       ['Que faut-il sur la piste pour skier ?', 'De la neige.'],
     ],
-    roles: ['Tu passes une semaine à Ovronnaz en juillet. Tu aimerais skier. Demande une autre idée si les pistes sont fermées.', 'Le ski est possible en hiver. En juillet, propose une randonnée le matin et une baignade aux bains après le repas.'],
+    roles: ['Vous passez une semaine à Ovronnaz en juillet. Vous aimeriez skier. Demandez une autre idée si les pistes sont fermées.', 'Le ski est possible en hiver. En juillet, proposez une randonnée le matin et une baignade aux bains après le repas.'],
     example: 'Je fais du vélo.',
     dialogue: [
       'Je prends mes skis pour juillet ?',
@@ -228,7 +228,7 @@ export const lesson19 = {
       'Et tes chaussures de marche !',
     ],
     check: ['Je nomme les quatre saisons.', 'Je dis quel sport je pratique.', 'Je propose une autre activité et un moment précis.'],
-    transfer: 'Ton voisin veut nager dans le lac en janvier. Propose une solution en hiver et une en été.',
+    transfer: 'Votre voisin veut nager dans le lac en janvier. Proposez une solution en hiver et une en été.',
     model: 'En hiver, allons à la piscine couverte. En été, on peut nager dans le lac.',
     readings: [
       [
@@ -261,7 +261,7 @@ export const lesson19 = {
 export const tasks19 = {
   'a1-l19': {
     title: 'Je trouve une activité à deux',
-    instruction: 'Tu es libre mercredi dès 15 h avec une amie. Vous voulez essayer un sport ensemble. Il vous faut deux places dans le même groupe.',
+    instruction: 'Vous êtes libre mercredi dès 15 h avec une amie. Vous voulez essayer un sport ensemble. Il vous faut deux places dans le même groupe.',
     document: [
       ['Sport', 'Jour', 'Début', 'Places'],
       ['Natation', 'Mercredi', '14 h', '4'],
@@ -295,7 +295,7 @@ export const tasks19 = {
   },
   'saisons': {
     title: 'Je prépare mon année de sport',
-    instruction: 'À Sion, le club prête du matériel pendant les périodes indiquées. Tu cherches une activité pour les vacances.',
+    instruction: 'À Sion, le club prête du matériel pendant les périodes indiquées. Vous cherchez une activité pour les vacances.',
     document: [
       ['Saison', 'Mois du stage', 'Activité', 'Prêt'],
       ['Printemps', 'Avril', 'Vélo', 'Casque'],

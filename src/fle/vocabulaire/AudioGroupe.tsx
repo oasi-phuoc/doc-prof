@@ -46,6 +46,6 @@ export function GroupDownload({ unit, words = [], source }: { unit: string, word
     {source && group && <p className="fd-limit">{group.title} · 2 écoutes · 1 piste</p>}
     {!source && group && <p className="fd-limit">{group.labels.length} {group.labels.length === 1 ? 'mot' : 'mots'} · 1 piste · 2 secondes entre les mots</p>}
     {!!skipped.length && <p role="status">Sans enregistrement pour cette sélection — {skipped.map(w => w.word).join(', ')}</p>}
-    {failed && <p role="alert">Téléchargement impossible. Vérifie ta connexion et réessaie.</p>}
+    {failed && <p role="alert">Téléchargement impossible. Vérifiez votre connexion et réessayez.</p>}
   </div>
 }

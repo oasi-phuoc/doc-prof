@@ -56,7 +56,7 @@ f carte*donne une réduction|p invités*attendent la navette|m opéra*parle d’
 m animateur*distribue les rôles|q photos*montrent le vieux Sion|f robe*brille sous les lampes|m disque*tourne encore|f chorale*cherche des voix
 m horaire*convient aux écoles|p casiers*ferment à clé|m conte*se passe en hiver|f histoire*finit bien|m artiste*signe des autographes`)
 export const culture = [
-  series('a1-l19', 'Dis je fais du ski, de la danse ou de l’escalade.', 'Parle d’un sport.', sports, (s, i) => {
+  series('a1-l19', 'Dites je fais du ski, de la danse ou de l’escalade.', 'Parlez d’un sport.', sports, (s, i) => {
     const [tag, end] = s.split('*')
     const { d, name } = noun(tag)
     const start = people[i % 6] + ' ' + ['fais', 'fais', 'fait', 'faisons', 'faites', 'font'][i % 6] + ' '
@@ -64,7 +64,7 @@ export const culture = [
       start + '[' + part[d] + ']' + (d === 3 ? '' : ' ') + name + ' ' + end + '.',
       ['du', 'de la', 'de l’'].filter((w) => w !== part[d]),
       start + '• ' + name + ' ' + end + '.',
-      'Ajoute du, de la ou de l’.',
+      'Ajoutez du, de la ou de l’.',
       undefined,
       undefined,
       'On dit « faire ' + join(part[d], name) + ' ».',
@@ -80,8 +80,8 @@ export const culture = [
   ).map(([unit, items, topic]) =>
     series(
       unit,
-      'Dis ce livre, cet artiste, cette salle ou ces photos. Cet va devant un nom masculin qui commence par une voyelle ou un h muet.',
-      'Montre ' + topic + '.',
+      'Dites ce livre, cet artiste, cette salle ou ces photos. Cet va devant un nom masculin qui commence par une voyelle ou un h muet.',
+      'Montrez ' + topic + '.',
       items,
       (s) => {
         const [tag, end] = s.split('*')
@@ -89,7 +89,7 @@ export const culture = [
           unit === 'musees' ? s : '*' + tag + '* ' + end + '.',
           demo,
           definite,
-          'Remplace l’article par ce, cet, cette ou ces.',
+          'Remplacez l’article par ce, cet, cette ou ces.',
         )
       },
     ),

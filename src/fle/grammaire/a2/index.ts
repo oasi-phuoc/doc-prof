@@ -21,31 +21,31 @@ import { timelines } from './etapes'
 import { contrasts } from './contraste'
 
 const directRule =
-  'Remplace le nom par le, la ou les. Devant une voyelle ou un h muet, le et la deviennent l’. Je prends la tasse → Je la prends.'
-const reuse = 'Réponds avec le, la, l’ ou les. Ne répète pas le nom.'
-const past = 'Raconte ce qui s’est passé. Utilise le passé composé avec avoir.'
+  'Remplacez le nom par le, la ou les. Devant une voyelle ou un h muet, le et la deviennent l’. Je prends la tasse → Je la prends.'
+const reuse = 'Répondez avec le, la, l’ ou les. Ne répète pas le nom.'
+const past = 'Racontez ce qui s’est passé. Utilisez le passé composé avec avoir.'
 export const a2Banks = [
   makeBank(
     'a2-l04',
-    'Mets avoir au présent. Ajoute le participe passé du verbe. Je signe → J’ai signé.',
+    'Mettez avoir au présent. Ajoutez le participe passé du verbe. Je signe → J’ai signé.',
     past,
     commune,
   ),
   makeBank(
     'sejourA2',
-    'Utilise avoir au présent et le participe passé. Par exemple, recevoir devient « j’ai reçu ».',
+    'Utilisez avoir au présent et le participe passé. Par exemple, recevoir devient « j’ai reçu ».',
     past,
     stay,
   ),
   makeBank(
     'banqueA2',
     'Au passé composé, place ne et pas autour de l’auxiliaire. Exemple · Je n’ai pas payé.',
-    'Dis non. Utilise le passé composé avec ne … pas.',
+    'Dites non. Utilisez le passé composé avec ne … pas.',
     banking,
   ),
   makeBank(
     'forfaitA2',
-    'Raconte les étapes au passé composé avec avoir. D’abord, j’ai lu le contrat. Puis, j’ai signé.',
+    'Racontez les étapes au passé composé avec avoir. D’abord, j’ai lu le contrat. Puis, j’ai signé.',
     past,
     phone,
   ),

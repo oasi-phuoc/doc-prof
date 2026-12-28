@@ -44,7 +44,7 @@ export function GreetingSheet({face,words,lexiconHeading}:{face:Face;words:Word[
 function Order({seed,correction}:{seed:number,correction:boolean}) {
   const rng=createRng(seed)
   return <>
-    <Consigne text="Remets les mots et les signes dans l’ordre. Écris chaque phrase."/>
+    <Consigne text="Remettez les mots et les signes dans l’ordre. Écrivez chaque phrase."/>
     <div className="gs-order">{shuffle(rng,sentences).map(([answer,words],i)=>{
       const tokens=words.map(([text,category,joinBefore])=>({text,category,joinBefore}))
       const shuffled=shuffle(rng,tokens)
@@ -65,7 +65,7 @@ function Order({seed,correction}:{seed:number,correction:boolean}) {
 
 function Compare({seed,correction}:{seed:number,correction:boolean}) {
   return <>
-    <Consigne text="Lis les deux dialogues. Compare les salutations."/>
+    <Consigne text="Lisez les deux dialogues. Comparez les salutations."/>
     <div className="gs-pair">{conversations.map(c =>
       <section className="gs-panel" key={c.title}>
         <h3>{c.title}</h3>
@@ -73,13 +73,13 @@ function Compare({seed,correction}:{seed:number,correction:boolean}) {
         <Turn>{c.hello}<br/>{c.question}</Turn><Turn>{c.answer} {c.reply}</Turn>
         <Turn>Bien, merci !</Turn><Turn>{c.goodbye}</Turn>
       </section>)}</div>
-    <Consigne text="Recopie la première question et sa réponse."/>
+    <Consigne text="Recopiez la première question et sa réponse."/>
     <div className="gs-copy">{conversations.map(c=>
       <section className="gs-panel" key={c.register}><h3>{c.register}</h3>
         <p>Question : <span>{correction && <b className="fd-key">{c.question}</b>}</span></p>
         <p>Réponse : <span>{correction && <b className="fd-key">{c.answer}</b>}</span></p>
       </section>)}</div>
-    <Consigne text="Coche une ou deux cases par expression."/>
+    <Consigne text="Cochez une ou deux cases par expression."/>
     <table className="gs-check"><thead><tr><th>Expression</th><th>Formel</th><th>Informel</th></tr></thead>
       <tbody>{expressions(seed).map(({line,key},i)=><tr key={line}>
         <td><b className="fle-num">{i+1}.</b> {line}</td>
@@ -91,7 +91,7 @@ function Compare({seed,correction}:{seed:number,correction:boolean}) {
 function Complete({seed,correction}:{seed:number,correction:boolean}) {
   const pair=completionPair(seed)
   return <>
-    <Consigne text="Complète les deux dialogues. Utilise chaque expression une fois."/>
+    <Consigne text="Complétez les deux dialogues. Utilisez chaque expression une fois."/>
     <div className="gs-choices">{shuffle(createRng(seed),pair.flatMap(([,,,answers])=>answers)).map(a=><span key={a}>{a}</span>)}</div>
     {pair.map(([title,image,lines,answers],i)=>{
       let gap=0
@@ -132,7 +132,7 @@ export function Salutations({page,correction,seed=0,quantity,index=0,selection}:
       example={<>À plusieurs personnes, je dis <b>vous</b>, même à mes amis.<br/>« Salut, Léa et Sami ! Comment allez-vous ? »</>}/>}
     {page==='observer' && <Compare seed={seed} correction={correction}/>}
     {page==='relier' && <>
-      <Consigne text="Relie chaque expression à une image ou aux deux."/>
+      <Consigne text="Reliez chaque expression à une image ou aux deux."/>
       <div className="gs-match">
         <div>{conversations.map((c,i)=><figure className="gs-panel" key={c.title}>
           <figcaption><b>{i?'B':'A'}.</b> {c.title}</figcaption>

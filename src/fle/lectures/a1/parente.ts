@@ -311,7 +311,7 @@ export const parente: { description: string, lecture: Lecture }[] = [
       ["Qui monte avec Ana dans le premier bateau ?", "Elle monte avec ses cousines.", "Ses cousines.", "Ses tantes.", "Ses sœurs."],
       ["Combien de cousines accompagnent Ana ?", "Deux cousines l’accompagnent.", "2", "1", "3"],
       ["Qui conduit le bateau des moniteurs ?", "C’est l’oncle des filles.", "Leur oncle.", "Leur père.", "Leur cousin."],
-      ["Tu parles à Ana. Complète « Monte avec … cousines. »", "On dit « Monte avec tes cousines. »", "tes", "ta", "ton"],
+      ["Vous parlez à Ana. Complétez « Monte avec … cousines. »", "On dit « Monte avec tes cousines. »", "tes", "ta", "ton"],
       ["Laquelle des trois filles ne sait pas nager ?", "Rose ne sait pas nager.", "Rose.", "Ana.", "Jade."],
       ["Que vérifie le moniteur avant le départ ?", "Il vérifie le gilet de Rose.", "Le gilet de Rose.", "Le nom d’Ana.", "Le moteur."],
     ],

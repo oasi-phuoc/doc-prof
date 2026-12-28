@@ -35,7 +35,7 @@ export const lesson19 = {
       ["Quel mot de la fiche correspond à « transporter ses affaires sur les épaules » ?", "le sac à dos"],
       ["Quel mot de la fiche correspond à « s’isoler au milieu des livres » ?", "la bibliothèque"],
     ],
-    roles: ["Explique ton rituel avant de parler et ce qui te dérange.", "Propose un endroit calme et un petit exercice."],
+    roles: ["Expliquez votre rituel avant de parler et ce qui vous dérange.", "Proposez un endroit calme et un petit exercice."],
     dialogue: [
       "Avant mon exposé, j’essaie de respirer lentement.",
       "Tu as besoin de calme pour te préparer ?",
@@ -48,7 +48,7 @@ export const lesson19 = {
       "Tu veux bien m’écouter quand je la lirai ?",
       "Oui, je vais te rejoindre là-bas.",
     ],
-    transfer: "Complète l’idée « J’essaie de » avec une action apaisante.",
+    transfer: "Complétez l’idée « J’essaie de » avec une action apaisante.",
     model: "J’essaie de respirer calmement.",
     check: [
       "Je donne des conseils pour me concentrer avant de parler.",
@@ -57,7 +57,7 @@ export const lesson19 = {
     ],
     task: {
       title: "Se préparer à parler",
-      instruction: "Ton exposé commence à 10 h. Organise les dernières minutes avec ce programme.",
+      instruction: "Votre exposé commence à 10 h. Organisez les dernières minutes avec ce programme.",
       document: [
         ["Début", "Fin", "Activité"],
         ["9 h 50", "9 h 53", "Respirer calmement"],
@@ -80,8 +80,8 @@ export const lesson19 = {
           ["Combien de temps dure la pause ?", "Trois minutes."],
           ["Où pose-t-il une main ?", "Sur le ventre."],
         ],
-        "Propose à un camarade les étapes de la pause de Karim avant son exposé.",
-        "Prends trois minutes pour toi. Pose une main sur ton ventre et essaie de respirer calmement. Relis ensuite ta première phrase. Laisse ton téléphone dans ton sac.",
+        "Proposez à un camarade les étapes de la pause de Karim avant son exposé.",
+        "Prenez trois minutes pour vous. Posez une main sur votre ventre et essayez de respirer calmement. Relisez ensuite votre première phrase. Laissez votre téléphone dans votre sac.",
       ],
       [
         "Fiche de préparation et message reçu",
@@ -133,7 +133,7 @@ export const lesson19 = {
       ["Quel mot de la fiche correspond à « vérifier le temps sur un cadran » ?", "l’horloge"],
       ["Quel mot de la fiche correspond à « s’asseoir pendant la préparation » ?", "la chaise"],
     ],
-    roles: ["Explique ton besoin et choisis un horaire.", "Propose deux rendez-vous au bureau 5 et explique l’aide possible."],
+    roles: ["Expliquez votre besoin et choisissez un horaire.", "Proposez deux rendez-vous au bureau 5 et expliquez l’aide possible."],
     dialogue: [
       "Bonjour, je cherche le point d’écoute.",
       "Vous êtes au bon endroit, au bureau 5.",
@@ -146,12 +146,12 @@ export const lesson19 = {
       "Je choisis 13 h 15 pour avoir le temps avant mon exposé.",
       "C’est réservé, passez me voir au bureau 5.",
     ],
-    transfer: "Dis ce que tu as besoin de faire avant l’exposé.",
+    transfer: "Dites ce que vous avez besoin de faire avant l’exposé.",
     model: "J’ai besoin de relire mes notes.",
     check: ["Je demande un rendez-vous avant un exposé.", "Je sais demander « Qu’aimerais-tu faire ? »", "Je sais répondre à « De quoi as-tu besoin ? »"],
     task: {
       title: "Les salles de répétition",
-      instruction: "Tu veux répéter trente minutes au calme avant 14 h.",
+      instruction: "Vous voulez répéter trente minutes au calme avant 14 h.",
       document: [
         ["Salle", "Horaire", "Bruit"],
         ["A", "13 h à 13 h 45", "Travaux"],
@@ -174,7 +174,7 @@ export const lesson19 = {
           ["Que conseille le point d’écoute avant la visite ?", "Prendre rendez-vous."],
           ["Pourquoi aller au point d’écoute ? Où se trouve-t-il ?", "Pour demander de l’aide avant l’exposé, au bureau 5."],
         ],
-        "Écris au point d’écoute pour dire ce qui te préoccupe et demander un rendez-vous avant ton exposé.",
+        "Écrivez au point d’écoute pour dire ce qui vous préoccupe et demander un rendez-vous avant votre exposé.",
         "Bonjour, je dois faire un exposé à 14 h. J’ai du mal à me concentrer. J’ai besoin de répéter au calme. Puis-je vous rencontrer au bureau 5 avant mon exposé ?",
       ],
       [
@@ -186,7 +186,7 @@ export const lesson19 = {
           ["Quelle heure convient avant l’exposé ? Quelle aide est proposée ?", "À 13 h 15. Une salle calme est disponible pour répéter."],
           ["Combien de minutes séparent 13 h 15 de 14 h ?", "Quarante-cinq minutes."],
         ],
-        "Choisis entre les deux créneaux proposés et explique comment tu utiliseras le temps disponible.",
+        "Choisissez entre les deux créneaux proposés et expliquez comment vous utiliserez le temps disponible.",
         "Bonjour, merci pour vos propositions. Je choisis le rendez-vous de 13 h 15. À 15 h, mon exposé sera déjà passé. Je viendrai au bureau 5. J’aimerais utiliser la salle calme pour répéter. Je vais commencer par relire mon plan. Puis j’essaierai de parler sans mes notes. Je quitterai la salle avant 14 h.",
       ],
     ],

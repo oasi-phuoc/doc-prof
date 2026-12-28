@@ -1,3 +1,4 @@
+import { fitFlePages } from './entrainement/pagination'
 import { stepTitle } from './dossier/parcours'
 import type { WorksheetPage } from '@/math/types'
 import { fleActivity } from './catalog'
@@ -26,7 +27,7 @@ export function studentFolios(sheets:ReadonlyArray<ReadonlyArray<WorksheetPage |
 export function numberFleActivities(sheets:WorksheetPage[]) {
   const next = {vocabulaire:1, grammaire:1}
   const exercises = new Map<string,number>()
-  return sheets.map((sheet,i)=>{
+  return fitFlePages(sheets).map((sheet,i)=>{
     const page = sheet.items[0]?.flePage
     if (!page) {
       // Les compléments de Salutations viennent de la banque de grammaire.

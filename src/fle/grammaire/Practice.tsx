@@ -1,3 +1,4 @@
+import { Choices } from './Choices'
 import type { GrammarBatch } from './questions'
 import { reuse } from './b1/reemploi'
 import { ordered } from '../dossier/worksheet'
@@ -26,19 +27,19 @@ export function Practice({ bank, draw, correction, story = false, batch }: {
       const choices = ordered([item.answer, item.wrong, item.other], draw+i+1)
       return <section key={item.id} data-case={item.id}>
         <h3><b className="fle-num">{offset+i+1}.</b> {story && <>{item.cue}<br/></>}{item.prompt}</h3>
-        <p>{choices.join('　/　')}</p>
+        <Choices words={choices}/>
         <Answer correction={correction} item={item}/>
       </section>
     })}</div>
     {offset+length===total && <>
     <section data-case={transform.id}>
-      <h3>Transforme la phrase</h3>
+      <h3>Transformez la phrase</h3>
       {story && bank.unit === 'b1-l01-1' && <p>{transform.cue}</p>}
       <p>{transform.source}　<b>{transform.change}</b></p>
       <Answer correction={correction} item={transform} lines={2}/>
     </section>
     <section data-case={production.id}>
-      <h3>À toi{brief && ' · '+brief.support}</h3>
+      <h3>À vous{brief && ' · '+brief.support}</h3>
       <p>{production.production}</p>
       <Answer correction={correction} item={production} lines={2} example/>
       {correction && brief && <p className="fd-key">Accepter aussi toute réponse qui garde le sens. {brief.criterion}</p>}

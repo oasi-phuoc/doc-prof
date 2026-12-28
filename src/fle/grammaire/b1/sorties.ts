@@ -19,8 +19,8 @@ function article(n: string) {
 }
 export const dont = series(
   'b1-l04-1',
-  'Cherche le groupe avec « de ». Remplace tout ce groupe par « dont ». Ne répète pas « de ».',
-  'Présente le lieu ou l’objet avec dont. Ajoute une précision.',
+  'Cherchez le groupe avec « de ». Remplacez tout ce groupe par « dont ». Ne répète pas « de ».',
+  'Présentez le lieu ou l’objet avec dont. Ajoutez une précision.',
   lines(`
 le festival de rue|la restauration du retable|les fouilles près du Rhône|la sortie en raquettes|le nouveau parcours tactile
 l’odeur du vieux moulin|la danse des masques|le chant du batelier|les marches du clocher|la première projection en plein air
@@ -40,7 +40,7 @@ le trésor des ruines|la nuit au fort|les ateliers de poterie|la descente aux fl
       'Voici ' + n + ' [dont] ' + head + '.',
       ['qui', 'que'],
       'Voici ' + n + '. ' + cap(head) + ' ' + article(n) + '.',
-      'Évite la répétition avec « dont ».',
+      'Évitez la répétition avec « dont ».',
       'Visite · ' + n + '. Que préciser avec « ' + head + ' » ?',
       undefined,
       'On dit « ' +
@@ -59,8 +59,8 @@ const places = ['sur', 'dans', 'près de', 'sous', 'avec', 'devant', 'pour', 'co
 const relative = ['lequel', 'laquelle', 'lesquels', 'lesquelles']
 export const compound = series(
   'b1-l04-2',
-  'Après une préposition, accorde lequel avec le nom repris. Avec de, dis duquel, de laquelle, desquels ou desquelles.',
-  'Décris un élément de la visite. Utilise la préposition et une forme de lequel.',
+  'Après une préposition, accordez lequel avec le nom repris. Avec de, dites duquel, de laquelle, desquels ou desquelles.',
+  'Décrivez un élément de la visite. Utilisez la préposition et une forme de lequel.',
   lines(`
 le mur/on projette des films|la scène/la troupe danse|les bancs/on lit les contes|les dalles/des dates sont gravées|le rocher/un aigle est sculpté
 la crypte/on entend un écho|le coffre/dormait une lettre|les salles/des enfants peignent|les jardins/les guides déjeunent|la calèche/le roi voyageait
@@ -97,7 +97,7 @@ la cascade/part un tunnel|les statues/on cache les câbles|le décor/les comédi
         ', ' +
         clause +
         '.',
-      'Relie avec une forme de « lequel ».',
+      'Reliez avec une forme de « lequel ».',
       'Guide · ' + n + '. Quel détail donner avec « ' + prep + ' » ?',
       prep,
       '« ' +

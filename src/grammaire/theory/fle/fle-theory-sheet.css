@@ -1,9 +1,9 @@
 /* La fiche garde les cadres, le caractère de lecture et les accents des maths. */
 .addition-theory.study-theory.fle-theory-sheet[data-math-model] {
   --study-size: calc(14pt * var(--app-font-scale, 1));
-  --study-words-fill: var(--theory-table-blue, #e0eefb);
+  --study-words-fill: color-mix(in srgb,var(--addition-theme) 10%,white);
   --fle-key: color-mix(in srgb, var(--addition-theme) 78%, black);
-  --fle-hint: #184979;
+  --fle-hint: var(--fle-key);
   --fle-rule: #99a4b0;
   display: flex;
   flex-direction: column;
@@ -27,7 +27,7 @@
   gap: 4mm;
 }
 .fle-theory-sheet * { box-sizing: border-box; }
-.fle-theory-sheet .addition-theory-step.is-summary { --addition-fill: #f5e4ee; }
+.fle-theory-sheet .addition-theory-step.is-summary { --addition-fill: var(--study-words-fill); }
 .fle-theory-sheet .addition-theory-step.is-summary p { font-weight: 700; }
 .fle-theory-sheet.study-theory .addition-theory-frame {
   align-content: center;

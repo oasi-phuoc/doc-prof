@@ -12,7 +12,7 @@ export const lesson3 = {
     situation: "Tu cherches un logement près de la gare de Sierre. Tu travailles le matin. Tu peux consacrer 1 100 francs par mois au loyer et aux charges.",
     material: "Donner deux annonces à comparer. Expliquer que la régie gère les logements et que certaines charges s’ajoutent au loyer.",
     heading: "Le futur proche pour annoncer ses démarches",
-    rule: "Conjugue aller au présent et ajoute le verbe à l’infinitif. Je vais, tu vas, il va, nous allons, vous allez, ils vont.",
+    rule: "Conjugue aller au présent et ajoutez le verbe à l’infinitif. Je vais, tu vas, il va, nous allons, vous allez, ils vont.",
     example: "Je vais appeler la régie. Nous allons visiter le studio.",
     phrases: [
       ["Qui va appeler ?", "Je vais appeler la régie."],
@@ -34,8 +34,8 @@ export const lesson3 = {
       ["Que reçoit-on pour ouvrir la porte ?", "La clé."],
     ],
     roles: [
-      "Tu peux visiter après 13 h. Vérifie le coût total et propose une visite pour jeudi.",
-      "Le studio coûte 940 francs plus 110 francs de charges. Propose jeudi à 10 h, puis à 15 h si nécessaire. Demande une pièce d’identité.",
+      "Vous pouvez visiter après 13 h. Vérifiez le coût total et proposez une visite pour jeudi.",
+      "Le studio coûte 940 francs plus 110 francs de charges. Proposez jeudi à 10 h, puis à 15 h si nécessaire. Demandez une pièce d’identité.",
     ],
     dialogue: [
       "Bonjour, je vous appelle pour le studio près de la gare.",
@@ -49,7 +49,7 @@ export const lesson3 = {
       "Très bien. Je vais venir jeudi à 15 h avec ma carte.",
       "Je note votre visite. Rendez-vous devant l’immeuble.",
     ],
-    transfer: "Annonce deux démarches que tu vas faire pour obtenir une visite.",
+    transfer: "Annoncez deux démarches que vous allez faire pour obtenir une visite.",
     model: "Je vais vérifier le loyer. Ensuite, je vais appeler la régie.",
     check: [
       "Je distingue le loyer et les charges.",
@@ -58,7 +58,7 @@ export const lesson3 = {
     ],
     task: {
       title: "Je compare les annonces",
-      instruction: "Ton budget est de 1 100 francs par mois, charges comprises. Tu peux visiter seulement après 13 h.",
+      instruction: "Votre budget est de 1 100 francs par mois, charges comprises. Vous pouvez visiter seulement après 13 h.",
       document: [
         ["Logement", "Loyer", "Charges", "Visite"],
         ["Gare", "940 francs", "110 francs", "Jeudi à 15 h"],
@@ -81,7 +81,7 @@ export const lesson3 = {
           ["Combien paie-t-on avec les charges ?", "970 francs."],
           ["Comment et quand faut-il s’inscrire ?", "Par téléphone avant mardi à midi."],
         ],
-        "Laisse un message à la régie. Nomme le logement, confirme la visite et demande une précision.",
+        "Laissez un message à la régie. Nommez le logement, confirmez la visite et demandez une précision.",
         "Je vous appelle pour le studio de Sierre. Je voudrais le visiter mercredi à 16 h. Je vais apporter ma carte d’identité. Pouvez-vous me donner le numéro de l’immeuble ?",
       ],
       [
@@ -93,7 +93,7 @@ export const lesson3 = {
           ["Que faut-il faire avant mercredi soir ?", "Répondre pour réserver la visite."],
           ["À quel moment faut-il remettre le formulaire signé ?", "Après la visite si on souhaite louer."],
         ],
-        "Réponds à la régie. Justifie ton horaire. Indique ce que tu vas préparer si le logement te convient et demande une confirmation.",
+        "Répondez à la régie. Justifiez votre horaire. Indiquez ce que vous allez préparer si le logement vous convient et demandez une confirmation.",
         "Je vous remercie pour les deux horaires. Je travaille jusqu’à 15 h. Je vais donc venir vendredi à 17 h. Le deux-pièces des Cèdres m’intéresse. Après la visite, je vais compléter le formulaire si le logement me convient. Je vais le signer et joindre une copie de ma carte. Pouvez-vous confirmer la visite ?",
       ],
     ],
@@ -110,7 +110,7 @@ export const lesson3 = {
     situation: "Tu visites un logement à Monthey. Tu as besoin d’un endroit calme pour étudier et d’une pièce pour ranger ton vélo.",
     material: "Dessiner un plan avec une cour et une rue. Placer les pièces, puis cacher le plan à un partenaire.",
     heading: "Poser une question au futur proche",
-    rule: "Pour demander une information, place « est-ce que » avant le sujet. Pour demander une date ou un lieu, commence par « quand » ou « où ».",
+    rule: "Pour demander une information, place « est-ce que » avant le sujet. Pour demander une date ou un lieu, commencez par « quand » ou « où ».",
     example: "Quand est-ce que vous allez réparer la fenêtre ?",
     phrases: [
       ["Le salon donne sur quoi ?", "Il donne sur la rue."],
@@ -132,7 +132,7 @@ export const lesson3 = {
       ["Quel appareil chauffe une pièce ?", "Le radiateur."],
     ],
     roles: [
-      "Tu visites le logement. Demande quelle pièce est calme, où mettre ton vélo et quand la fenêtre sera réparée.",
+      "Vous visitez le logement. Demandez quelle pièce est calme, où mettre votre vélo et quand la fenêtre sera réparée.",
       "Le salon donne sur la rue. La chambre donne sur la cour. La cave est libre. Un artisan va venir lundi.",
     ],
     dialogue: [
@@ -147,7 +147,7 @@ export const lesson3 = {
       "Je peux la voir avant de partir ?",
       "Bien sûr, nous allons y descendre ensemble.",
     ],
-    transfer: "Pose une question sur les travaux prévus dans une pièce.",
+    transfer: "Posez une question sur les travaux prévus dans une pièce.",
     model: "Quand est-ce que vous allez remplacer le radiateur du salon ?",
     check: [
       "Je nomme les pièces du logement.",
@@ -156,7 +156,7 @@ export const lesson3 = {
     ],
     task: {
       title: "Je prépare la visite",
-      instruction: "Tu travailles à la maison. Tu cherches une pièce calme et un rangement pour ton vélo.",
+      instruction: "Vous travaillez à la maison. Vous cherchez une pièce calme et un rangement pour votre vélo.",
       document: [
         ["Espace", "Emplacement", "Observation"],
         ["Salon", "Côté rue", "Grand balcon"],
@@ -180,7 +180,7 @@ export const lesson3 = {
           ["Quel appareil va partir ?", "Le frigo."],
           ["Quel rangement est compris dans le loyer ?", "La cave."],
         ],
-        "Résume la visite à ton colocataire. Signale un achat possible et demande son avis.",
+        "Résumez la visite à votre colocataire. Signalez un achat possible et demandez son avis.",
         "Le salon a un balcon. La chambre donne sur le jardin. Nous allons peut-être acheter un frigo car le locataire reprend le sien. Qu’en penses-tu ?",
       ],
       [
@@ -192,7 +192,7 @@ export const lesson3 = {
           ["Que peut-on installer mardi dans une autre pièce ?", "Par exemple, le canapé dans le salon."],
           ["Comment obtenir l’accès à la cave jeudi ?", "Demander la clé au concierge entre 16 h et 18 h."],
         ],
-        "Écris à ton colocataire. Propose un ordre pour les meubles et les clés. Explique pourquoi le lit doit attendre.",
+        "Écrivez à votre colocataire. Proposez un ordre pour les meubles et les clés. Expliquez pourquoi le lit doit attendre.",
         "La régie va changer la fenêtre lundi. Le peintre va venir mardi. La chambre doit ensuite sécher deux jours. Nous allons installer le canapé dans le salon mardi. Je vais chercher la clé de la cave jeudi à 17 h. Vendredi, nous pourrons monter le lit. Peux-tu venir m’aider ?",
       ],
     ],
@@ -231,8 +231,8 @@ export const lesson3 = {
       ["Quel véhicule transporte les meubles ?", "Le camion."],
     ],
     roles: [
-      "Tu as réservé l’ascenseur de 9 h à 10 h. Tu as besoin de deux personnes pour le canapé. Demande de l’aide.",
-      "Tu peux venir de 9 h 15 à 10 h. Propose un ordre pour les cartons et le canapé. Refuse de porter l’armoire dans l’escalier.",
+      "Vous avez réservé l’ascenseur de 9 h à 10 h. Vous avez besoin de deux personnes pour le canapé. Demandez de l’aide.",
+      "Vous pouvez venir de 9 h 15 à 10 h. Proposez un ordre pour les cartons et le canapé. Refusez de porter l’armoire dans l’escalier.",
     ],
     dialogue: [
       "Tu peux m’aider à déménager samedi à 9 h ?",
@@ -246,7 +246,7 @@ export const lesson3 = {
       "Bonne idée. Je vais préparer les cartons avant ton arrivée.",
       "Parfait. Je vais t’aider de 9 h 15 à 10 h.",
     ],
-    transfer: "Annonce une tâche prévue et une autre que tu ne vas pas faire.",
+    transfer: "Annoncez une tâche prévue et une autre que vous ne allez pas faire.",
     model: "Je vais fermer les cartons. Je ne vais pas porter le canapé seul.",
     check: [
       "Je distingue les meubles et les accès.",

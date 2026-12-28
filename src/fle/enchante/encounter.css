@@ -11,7 +11,7 @@
 .fle-encounter .fle-document { white-space: pre-line; padding: 3mm 4mm; }
 .fle-encounter .fle-opening { align-items: stretch; gap: 4mm; }
 .fle-encounter .fle-opening img { height: 65mm; }
-.fle-encounter .fle-opening figcaption { text-align: left; padding: 2.5mm 4mm; background: #f4f0fa; border-left: 3pt solid #63378b; }
+.fle-encounter .fle-opening figcaption { text-align: left; padding: 2.5mm 4mm; background: color-mix(in srgb,var(--fle-ink) 9%,white); border-left: 3pt solid var(--fle-ink); }
 /* Les scènes d’écoute laissent la place au message complet du corrigé. */
 .fle-task > header b + b { white-space: nowrap; margin-left: 3mm; }
 .fle-task .fq-list { gap: 2mm; }
@@ -28,7 +28,7 @@
 .fle-encounter .fle-roles section + section { border-color: #80b3a2; }
 .fle-encounter .fle-roles section + section h3 { color: #065b47; }
 .fle-encounter .fle-label-line { display: flex; gap: 3mm; padding-top: 5mm; }
-.fle-encounter .fle-label-line span { border-bottom: 1px solid #63378b; flex: 1; }
+.fle-encounter .fle-label-line span { border-bottom: 1px solid var(--fle-ink); flex: 1; }
 .fle-encounter.fle-words { gap: 9mm; }
 .fle-encounter.fle-write { gap: 7mm; }
 .fle-encounter.fle-images img { height: 36mm; }
@@ -37,7 +37,7 @@
 .fle-encounter .fle-document p + p { margin-top: 2mm; }
 
 .fle-encounter .fle-workshop { display: flex; flex-direction: column; gap: 5mm; line-height: 1.32; }
-.fle-workshop .fle-help { display: inline-block; color: #42255a; background: #f2ecf9; border-radius: 2mm; padding: 1mm 3mm; }
+.fle-workshop .fle-help { display: inline-block; color: #42255a; background: color-mix(in srgb,var(--fle-ink) 9%,white); border-radius: 2mm; padding: 1mm 3mm; }
 .fle-workshop .fle-try, .fle-workshop .fle-solution { margin-top: 2mm; }
 .fle-workshop .fle-document { margin: 0; border-left: 1.5mm solid #184e77; }
 .fle-workshop section:last-child h3 { color: #065b47; }

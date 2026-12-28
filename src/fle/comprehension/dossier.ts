@@ -13,7 +13,7 @@ import { writing } from '../dossier/ecrits'
 import { drawContent } from '../dossier/draw'
 import { illustrateReading } from '../lectures/reperes'
 import { scenePool } from './scenarios'
-import { complete, fromTcf, question, type Pool } from './questions'
+import { complete, listeningOrder, fromTcf, question, type Pool } from './questions'
 
 // Adapter la question à la piste FLE sans changer l’exercice TCF d’origine.
 // Les clés sont les énoncés sources, car leur ordre varie selon le sous-thème.
@@ -32,7 +32,7 @@ export function dossierPool(lesson:Course|'B1',face:Face):Pool {
     }
     if (audio.script) {
       const questions=audio.script.questions.map(makeQuestion)
-      return { key:audio.id, questions, defaults:ordered(questions.map((_,i)=>i),options.draw) }
+      return { key:audio.id, questions, defaults:listeningOrder(audio.transcription ?? '',questions) }
     }
     const edits=adaptations[comprehension(audio.src).code] ?? {}
     const questions=audio.questions.map((q,i)=>{
@@ -51,7 +51,7 @@ export function dossierPool(lesson:Course|'B1',face:Face):Pool {
     for(const [key,row] of Object.entries(edits)){
       if(key.startsWith('+')) questions.push(makeQuestion(row))
     }
-    const defaults=ordered(questions.map((_,i)=>i),options.draw)
+    const defaults=listeningOrder(audio.transcription ?? '',questions)
     return {key:audio.id+'/'+audio.src,questions,defaults}
   }
   if(options.scenario!=null) return scenePool(unit,options.scenario,!!options.advanced)

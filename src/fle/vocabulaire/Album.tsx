@@ -93,7 +93,7 @@ export function KinSheet({ correction }: Answers) {
     </div>
     <section className="fv-list">
       <h3>Maintenant, c’est Nina qui parle.</h3>
-      <p>Complète avec « nièce », « neveu » et « sœur ».</p>
+      <p>Complétez avec « nièce », « neveu » et « sœur ».</p>
       <p>Emma est ma <Blank answer="sœur" correction={correction}/>.</p>
       <p>Eva est ma <Blank answer="nièce" correction={correction}/>.</p>
       <p>Ali est mon <Blank answer="neveu" correction={correction}/>.</p>
@@ -117,7 +117,7 @@ export function AskSheet({ correction }: Answers) {
       <p><b>Il a des enfants ?</b>　Oui, il a une fille et un fils.</p>
     </section>
     <section className="fv-list">
-      <h3>Complète les questions avec « qui », « comment » ou « combien ».</h3>
+      <h3>Complétez les questions avec « qui », « comment » ou « combien ».</h3>
       <p>C’est <Blank answer="qui" correction={correction}/> ?　C’est ma tante.</p>
       <p>Elle s’appelle <Blank answer="comment" correction={correction}/> ?　Emma.</p>
       <p>Elle a <Blank answer="combien" correction={correction}/> d’enfants ?　Deux.</p>
@@ -134,11 +134,11 @@ export function KinLinks({ correction }: Answers) {
     ['Paul', 'Eva est ma', 'fille'], ['Ali', 'Léo est mon', 'cousin'],
   ]
   return <>
-    <p>Lis le message de Mila. Ensuite, regarde qui parle à chaque ligne.</p>
+    <p>Lisez le message de Mila. Ensuite, regardez qui parle à chaque ligne.</p>
     <div className="fv-voice"><Photo id="mila"/>
       <p>« Léo est mon frère. Notre mère Nina a une sœur, Emma. Emma et son mari Paul ont deux enfants, Eva et Ali. »</p>
     </div>
-    <h3>Complète chaque phrase. Utilise chaque mot une fois.</h3>
+    <h3>Complétez chaque phrase. Utilisez chaque mot une fois.</h3>
     <div className="fv-help">fille · neveu · cousin · tante · fils · nièce · oncle · cousine</div>
     <div className="fv-list">{lines.map(([name, text, answer], i) =>
       <p key={i} className="fv-quote"><b>{i+1}. {name}</b><span>« {text} <Blank answer={answer} correction={correction}/>. »</span></p>)}</div>
@@ -156,7 +156,7 @@ export function CircleClues({ correction }: Answers) {
     ['Les deux frères sont nés le même jour.', 'C'],
   ]
   return <>
-    <p>Lis les phrases. Écris la lettre de chaque portrait.</p>
+    <p>Lisez les phrases. Écrivez la lettre de chaque portrait.</p>
     <div className="fv-lineup">{guests.map((id, i) =>
       <figure key={id}><Photo id={id}/><figcaption>{'ABCDEF'[i]}</figcaption></figure>)}</div>
     <div className="fv-list">{clues.map(([text, answer], i) =>
@@ -171,14 +171,14 @@ export function LifeClues({ correction }: Answers) {
     ['Paul', 'Avec Emma, nous avons une fille et un fils.', 'père', 'le', 'de deux enfants'],
   ] as const
   return <>
-    <p>Lis les trois messages. Complète avec « femme », « compagne » ou « père ».</p>
+    <p>Lisez les trois messages. Complétez avec « femme », « compagne » ou « père ».</p>
     {cases.map(([name, text, answer, article, end], i) =>
       <div className="fv-voice" key={name}>
         <Photo id={(['ana', 'emma', 'paul'] as const)[i]}/>
         <div><p><b>{name}</b>　« {text} »</p><p>{name} est {article} <Blank answer={answer} correction={correction}/> {end}.</p></div>
       </div>)}
     <section className="fv-list"><h3>Quel mot correspond à chaque message ?</h3>
-      <p>Choisis entre « veuve », « séparé », « veuf » et « divorcée ».</p>
+      <p>Choisissez entre « veuve », « séparé », « veuf » et « divorcée ».</p>
       {[
         ['Noëlle', 'Mon mari est décédé.', 'veuve'],
         ['Luis', 'Nous ne sommes plus ensemble. Le divorce est prévu en juin.', 'séparé'],

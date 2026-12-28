@@ -22,7 +22,7 @@ export const lesson20 = {
     situation: "Vous avez deux invitations pour le festival. Il faut choisir un spectacle et un lieu de rendez-vous.",
     material: "Afficher un programme avec deux représentations.",
     heading: "Montrer avec ce, cet, cette et ces",
-    rule: "Devant un nom masculin, utilise « ce » ou « cet » devant une voyelle. Pour le féminin, utilise « cette ». Au pluriel, emploie « ces ».",
+    rule: "Devant un nom masculin, utilisez « ce » ou « cet » devant une voyelle. Pour le féminin, utilisez « cette ». Au pluriel, emploie « ces ».",
     example: "Tu connais cet artiste ? On va voir ce spectacle ?",
     phrases: [
       ["Tu aimes ce groupe ?", "Oui, j’adore sa musique."],
@@ -42,11 +42,11 @@ export const lesson20 = {
       ["Comment appelle-t-on une fête avec plusieurs spectacles ?", "Un festival."],
       ["Quel événement permet d’écouter de la musique en direct ?", "Un concert."],
     ],
-    transfer: "Propose un spectacle et un lieu de rendez-vous.",
+    transfer: "Proposez un spectacle et un lieu de rendez-vous.",
     model: "On va voir ce concert ? Retrouvons-nous devant le théâtre.",
     roles: [
-      "Propose le spectacle de danse à 18 h ou le concert à 20 h. Tu as les billets. Demande une confirmation.",
-      "Tu travailles jusqu’à 19 h. Choisis une sortie possible et propose un rendez-vous devant le théâtre.",
+      "Proposez le spectacle de danse à 18 h ou le concert à 20 h. Vous avez les billets. Demandez une confirmation.",
+      "Vous travaillez jusqu’à 19 h. Choisissez une sortie possible et proposez un rendez-vous devant le théâtre.",
     ],
     dialogue: [
       "Tu viens au festival avec moi ?",
@@ -86,7 +86,7 @@ export const lesson20 = {
           ["Quel spectacle respecte le budget ?", "Le concert gratuit de midi."],
           ["Combien manque-t-il pour aller voir la danse ?", "5 francs."],
         ],
-        "Propose une sortie à la famille. Compare les prix, explique ton choix et indique où et quand vous retrouver.",
+        "Proposez une sortie à la famille. Comparez les prix, expliquez votre choix et indiquez où et quand vous retrouver.",
         "Cette séance de danse coûte 30 francs pour nous trois. Nous avons seulement 25 francs. Le théâtre est complet. Je propose le concert gratuit dans le parc. Retrouvons-nous à l’entrée du parc à 11 h 50.",
       ],
     ],
@@ -109,7 +109,7 @@ export const lesson20 = {
     situation: "Deux expositions sont ouvertes. Tu cherches une visite guidée pour un petit groupe.",
     material: "Présenter deux affiches, l’une avec un portrait, l’autre avec une mosaïque.",
     heading: "Désigner une œuvre ou une visite",
-    rule: "Rappelle-toi « ce musée », « cet atelier », « cette exposition » et « ces portraits ». Le choix dépend du nom qui suit.",
+    rule: "Rappelez-toi « ce musée », « cet atelier », « cette exposition » et « ces portraits ». Le choix dépend du nom qui suit.",
     example: "Cette visite passe par la salle des mosaïques.",
     phrases: [
       ["Que présente ce musée ?", "Des portraits."],
@@ -117,7 +117,7 @@ export const lesson20 = {
       ["Et cet atelier ?", "On peint une aquarelle."],
     ],
     exercises: [
-      ["Regarde … portrait.", "ce", "cet"],
+      ["Regardez … portrait.", "ce", "cet"],
       ["… atelier est libre.", "Cet", "Ce"],
       ["J’aime … aquarelle.", "cette", "cet"],
       ["Tu connais … mosaïques ?", "ces", "cette"],
@@ -129,11 +129,11 @@ export const lesson20 = {
       ["Quelle œuvre assemble de petits morceaux colorés ?", "Une mosaïque."],
       ["Comment s’appelle la visite avec une personne qui explique les œuvres ?", "Une visite guidée."],
     ],
-    transfer: "Demande l’horaire d’une visite et indique ce que tu veux voir.",
+    transfer: "Demandez l’horaire d’une visite et indiquez ce que vous voulez voir.",
     model: "À quelle heure commence cette visite ? Je veux voir les portraits.",
     roles: [
-      "Tu viens avec deux amis. Demande une visite des portraits en français et vérifie le nombre de places.",
-      "La visite de 14 h concerne les mosaïques. À 15 h, il reste trois places pour les portraits en français. Donne le point de départ.",
+      "Vous venez avec deux amis. Demandez une visite des portraits en français et vérifiez le nombre de places.",
+      "La visite de 14 h concerne les mosaïques. À 15 h, il reste trois places pour les portraits en français. Donnez le point de départ.",
     ],
     dialogue: [
       "Bonjour, je voudrais réserver cette visite.",
@@ -161,7 +161,7 @@ export const lesson20 = {
           ["Que faut-il garder ?", "Le billet."],
           ["Où se retrouve le groupe ?", "Dans le hall."],
         ],
-        "Préviens une amie du point de départ et rappelle ce qu’il faut garder.",
+        "Prévenez une amie du point de départ et rappelez ce qu’il faut garder.",
         "La visite commence à onze heures dans le hall. Garde ton billet pour les portraits.",
       ],
       [
@@ -193,7 +193,7 @@ export const lesson20 = {
     situation: 'À Sion, le cinéma et le théâtre donnent sur la même place. Ton ami attend devant le mauvais bâtiment. Aide-le à te rejoindre.',
     material: 'Une affiche de film, une affiche de théâtre et deux billets fictifs.',
     heading: 'Ce cinéma ou cette salle ?',
-    rule: 'Pour montrer un lieu, dis ce devant un nom masculin et cette devant un nom féminin. Devant une voyelle au masculin, dis cet. Au pluriel, dis ces.',
+    rule: 'Pour montrer un lieu, dites ce devant un nom masculin et cette devant un nom féminin. Devant une voyelle au masculin, dites cet. Au pluriel, dites ces.',
     phrases: [
       ['C’est ce cinéma ?', 'Oui, celui de la place.'],
       ['Tu vois cet escalier ?', 'Oui, près du guichet.'],
@@ -202,7 +202,7 @@ export const lesson20 = {
     ],
     exercises: [
       ['… théâtre est fermé.', 'Ce', 'Cette'],
-      ['Prends … escalier.', 'cet', 'ce'],
+      ['Prenez … escalier.', 'cet', 'ce'],
       ['Je connais … bibliothèque.', 'cette', 'cet'],
       ['… portes sont ouvertes.', 'Ces', 'Cette'],
       ['Tu vois … musée ?', 'ce', 'cette'],
@@ -213,7 +213,7 @@ export const lesson20 = {
       ['Où sont les comédiens pendant la pièce ?', 'Sur la scène.'],
       ['À quel endroit acheter le billet sur place ?', 'Au guichet.'],
     ],
-    roles: ['Tu attends à la porte bleue du cinéma. Ton ami a les billets. Téléphone-lui pour vérifier le lieu et l’entrée.', 'Tu es devant le théâtre, en face du cinéma. L’entrée est à droite du guichet. Le spectacle commence dans dix minutes.'],
+    roles: ['Vous attendez à la porte bleue du cinéma. Votre ami a les billets. Téléphonez-lui pour vérifier le lieu et l’entrée.', 'Vous êtes devant le théâtre, en face du cinéma. L’entrée est à droite du guichet. Le spectacle commence dans dix minutes.'],
     example: 'Oui, celui de la place.',
     dialogue: [
       'Tu es déjà dans la salle ?',
@@ -228,7 +228,7 @@ export const lesson20 = {
       'Oui, il reste dix minutes.',
     ],
     check: ['Je reconnais trois lieux culturels.', 'Je demande où entrer.', 'Je corrige une erreur de lieu et donne un repère.'],
-    transfer: 'La séance quitte la place pour la salle du cinéma. Indique ce changement au groupe.',
+    transfer: 'La séance quitte la place pour la salle du cinéma. Indiquez ce changement au groupe.',
     model: 'Ce soir, le film passe au cinéma. Ne restez pas sur la place.',
     readings: [
       [
@@ -239,7 +239,7 @@ export const lesson20 = {
           ['À quelle heure commence le film ?', 'À 20 h.'],
           ['Faut-il acheter un autre billet ?', 'Non, on garde le billet.'],
         ],
-        'Préviens ton amie du nouveau lieu et rappelle-lui ce qu’il faut prendre.',
+        'Prévenez votre amie du nouveau lieu et rappelez-lui ce qu’il faut prendre.',
         'Le film passe au cinéma du Rhône à 20 h. Prends ton billet.',
       ],
       [
@@ -273,7 +273,7 @@ export const lesson20 = {
     situation: 'À la fête de la musique à Monthey, des artistes rencontrent le public. Tu veux essayer un instrument avec une amie.',
     material: 'Cartes des artistes et grille des ateliers avec les places libres.',
     heading: 'Cet artiste ou cette artiste ?',
-    rule: 'Le mot artiste peut désigner un homme ou une femme. Dis cet artiste pour un homme et cette artiste pour une femme. Au pluriel, dis ces artistes dans les deux cas.',
+    rule: 'Le mot artiste peut désigner un homme ou une femme. Dites cet artiste pour un homme et cette artiste pour une femme. Au pluriel, dites ces artistes dans les deux cas.',
     phrases: [
       ['Qui est cette artiste ?', 'Elle chante.'],
       ['Et cet artiste ?', 'Il prend des photos.'],
@@ -293,7 +293,7 @@ export const lesson20 = {
       ['Qui fait rire le public avec son nez rouge ?', 'Le clown.'],
       ['Qui utilise un appareil photo ?', 'Le photographe.'],
     ],
-    roles: ['Tu veux essayer le piano avec une amie après 15 h. Demande deux places. Accepte un autre instrument si nécessaire.', 'Tu tiens le stand. Le cours de piano est complet. Il reste deux places pour le violon à 16 h. Le matériel est prêté.'],
+    roles: ['Vous voulez essayer le piano avec une amie après 15 h. Demandez deux places. Acceptez un autre instrument si nécessaire.', 'Vous tenez le stand. Le cours de piano est complet. Il reste deux places pour le violon à 16 h. Le matériel est prêté.'],
     example: 'Elle chante.',
     dialogue: [
       'Bonjour, on peut essayer le piano ?',
@@ -308,7 +308,7 @@ export const lesson20 = {
       'Vos prénoms, s’il vous plaît ?',
     ],
     check: ['Je reconnais deux artistes.', 'Je nomme leur activité.', 'Je demande une place et accepte une autre proposition.'],
-    transfer: 'Une amie hésite entre la danse et le piano. Présente les deux artistes en une phrase chacun.',
+    transfer: 'Une amie hésite entre la danse et le piano. Présentez les deux artistes en une phrase chacun.',
     model: 'Cette danseuse donne un cours. Cette pianiste joue sur scène.',
     readings: [
       [
@@ -341,7 +341,7 @@ export const lesson20 = {
 export const tasks20 = {
   'a1-l20': {
     title: 'Je réserve deux places pour samedi',
-    instruction: 'Tu viens avec un ami. Il travaille jusqu’à 16 h. Vous aimez la danse et vous avez 20 francs en tout. Inscription au centre de loisirs.',
+    instruction: 'Vous venez avec un ami. Il travaille jusqu’à 16 h. Vous aimez la danse et vous avez 20 francs en tout. Inscription au centre de loisirs.',
     document: [
       ['Séance', 'Activité', 'Prix par personne', 'Places'],
       ['15 h', 'Danse', '8 francs', '4'],
@@ -357,7 +357,7 @@ export const tasks20 = {
   },
   'musees': {
     title: 'Je prépare une visite de classe',
-    instruction: 'Tu accompagnes huit élèves ce jeudi à la fondation. La classe veut créer quelque chose. Les places indiquées sont pour les élèves.',
+    instruction: 'Vous accompagnez huit élèves ce jeudi à la fondation. La classe veut créer quelque chose. Les places indiquées sont pour les élèves.',
     document: [
       ['Atelier', 'Heure', 'Places', 'Activité'],
       ['Portrait', '10 h', '6', 'Dessiner'],
@@ -373,7 +373,7 @@ export const tasks20 = {
   },
   'lieuxCulturels': {
     title: 'Je retrouve la bonne adresse',
-    instruction: 'Tu as promis à ta nièce une lecture de contes. Son frère veut voir un film ensuite. Organise les deux rendez-vous.',
+    instruction: 'Vous avez promis à votre nièce une lecture de contes. Son frère veut voir un film ensuite. Organisez les deux rendez-vous.',
     document: [
       ['Lieu', 'Adresse', 'Programme', 'Début'],
       ['Musée', 'Rue du Lac 5', 'Photos', '13 h'],
@@ -389,7 +389,7 @@ export const tasks20 = {
   },
   'artistes': {
     title: 'Je rencontre les artistes du festival',
-    instruction: 'Tu viens avec deux amis. Vous êtes libres après 14 h et vous voulez jouer de la musique ensemble. Chaque personne doit avoir une place.',
+    instruction: 'Vous venez avec deux amis. Vous êtes libres après 14 h et vous voulez jouer de la musique ensemble. Chaque personne doit avoir une place.',
     document: [
       ['Artiste', 'Atelier', 'Heure', 'Places'],
       ['Pianiste', 'Piano', '13 h', '4'],
@@ -400,7 +400,7 @@ export const tasks20 = {
       ['Quelle artiste propose un atelier avant 14 h ?', 'La pianiste.'],
       ['Qui peut recevoir six personnes ?', 'La danseuse.'],
       ['Quel atelier convient à votre groupe ?', 'Le violon à 16 h.'],
-      ['Demande à réserver pour tout le groupe.', 'Bonjour, pouvons-nous réserver trois places pour le violon ?'],
+      ['Demandez à réserver pour tout le groupe.', 'Bonjour, pouvons-nous réserver trois places pour le violon ?'],
     ],
   },
 } satisfies Record<keyof typeof lesson20, Task>

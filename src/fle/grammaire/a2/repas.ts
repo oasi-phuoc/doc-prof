@@ -29,7 +29,7 @@ function logic(unit: string, rows: string[]) {
   return series(
     unit,
     'Pour annonce le but. Je sors pour courir. Donc annonce une conséquence. Il pleut, donc je rentre.',
-    'Relie les deux idées avec pour ou donc.',
+    'Reliez les deux idées avec pour ou donc.',
     rows,
     (row) => {
       const goal = row.includes('+')
@@ -40,12 +40,12 @@ function logic(unit: string, rows: string[]) {
         a + (goal ? ' [pour]' : ', [donc]') + ' ' + b + '.',
         [goal ? 'donc' : 'pour', 'malgré'],
         source,
-        'Relie les idées. Utilise pour ou donc.',
+        'Reliez les idées. Utilisez pour ou donc.',
         source + (goal ? ' Quel est le but ?' : ' Que se passe-t-il alors ?'),
         hint,
         goal
           ? '« ' + b.split(' ')[0] + ' » est un verbe à l’infinitif. Pour indique le but.'
-          : 'La deuxième partie donne le résultat. Utilise donc.',
+          : 'La deuxième partie donne le résultat. Utilisez donc.',
       )
     },
   )

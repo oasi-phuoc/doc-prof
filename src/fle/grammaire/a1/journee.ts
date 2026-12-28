@@ -60,10 +60,10 @@ function reflexive(s: string, i: number, elision: boolean) {
     subject + ' ' + action.replace(answer, '[' + answer + ']') + '.',
     errors,
     source,
-    'Commence par « ' + subject + ' ».',
+    'Commencez par « ' + subject + ' ».',
     '« ' + source + ' » Comment le dis-tu avec « ' + subject + ' » ?',
     undefined,
-    'Avec « ' + subject.toLowerCase() + ' », écris « ' + join(pronoun, word) + ' ».',
+    'Avec « ' + subject.toLowerCase() + ' », écrivez « ' + join(pronoun, word) + ' ».',
   )
 }
 const actions = lines(`
@@ -92,21 +92,21 @@ export const daily = [
   series(
     'rituels',
     'Je me lève. Tu te lèves. Elle se lève. Le petit mot change avec la personne.',
-    'Raconte une habitude.',
+    'Racontez une habitude.',
     routines,
     (s, i) => reflexive(s, i, false),
   ),
   series(
     'a1-l08',
-    'Écris je m’habille, tu t’habilles ou il s’habille. Le e disparaît devant la voyelle ou le h muet.',
-    'Raconte ta préparation.',
+    'Écrivez je m’habille, tu t’habilles ou il s’habille. Le e disparaît devant la voyelle ou le h muet.',
+    'Racontez votre préparation.',
     dressing,
     (s, i) => reflexive(s, i, true),
   ),
   series(
     'tempsJournee',
-    'Dis d’abord pour le début, puis pour la suite et enfin pour la fin.',
-    'Raconte une étape du repas.',
+    'Dites d’abord pour le début, puis pour la suite et enfin pour la fin.',
+    'Racontez une étape du repas.',
     actions,
     (s, i) => {
       const n = i % 3
@@ -116,7 +116,7 @@ export const daily = [
         '[' + terms[n] + '], ' + s + '.',
         terms.filter((w) => w !== terms[n]),
         label + ' • ' + cap(s) + '.',
-        'Ajoute le mot qui indique cette étape.',
+        'Ajoutez le mot qui indique cette étape.',
         cap(s) + '. Comment indiquer cette étape • ' + label.toLowerCase() + ' ?',
         label,
       )
@@ -124,8 +124,8 @@ export const daily = [
   ),
   series(
     'quotidien',
-    'Je mange toujours ici. Je ne mange jamais ici. Mets ne avant le verbe et jamais après.',
-    'Dis ce que tu ne fais jamais.',
+    'Je mange toujours ici. Je ne mange jamais ici. Mettez ne avant le verbe et jamais après.',
+    'Dites ce que vous ne faites jamais.',
     actions,
     (s) => {
       const [, v, ...rest] = s.split(' ')
@@ -135,7 +135,7 @@ export const daily = [
         'Je [ne ' + v + ' jamais] ' + tail + '.',
         ['jamais ' + v, 'ne jamais ' + v],
         'Je ' + v + ' toujours ' + original + '.',
-        'Remplace toujours par ne … jamais.',
+        'Remplacez toujours par ne … jamais.',
         'Une personne dit « ' + s + '. » Et toi, jamais ?',
       )
     },
@@ -143,7 +143,7 @@ export const daily = [
   series(
     'troisRepas',
     'Je me mets à table. Nous nous mettons à table. Le petit mot change aussi.',
-    'Dis qui commence le repas.',
+    'Dites qui commence le repas.',
     phases,
     (s, i) => {
       const n = i % 6
@@ -154,7 +154,7 @@ export const daily = [
           cap(s) + '. ' + people[n] + ' [' + all[n] + '] à table.',
           [all[(n + 1) % 6], all[(n + 2) % 6]],
           cap(s) + '. ' + people[n] + ' • se mettre à table.',
-          'Conjugue se mettre au présent.',
+          'Conjuguez se mettre au présent.',
           cap(s) + '. Qui se met à table ?',
         ),
       )

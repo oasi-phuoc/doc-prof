@@ -14,6 +14,7 @@ import { Support } from './Support'
 import { InvitationTask } from './InvitationTask'
 import { isInvitationUnit } from './invitations'
 import { HomeTask } from './HomeTask'
+import { Choices } from '../grammaire/Choices'
 import { GrammarTheory, LessonObjectives } from './LessonSections'
 import { Lexicon } from './Lexicon'
 import { GreetingSheet, Salutations } from '../Salutations'
@@ -36,7 +37,7 @@ import './dossier.css'
 function Lines({ count = 1 }: { count?: number }) {
   return <div aria-hidden>{Array.from({length: count}, (_, i) => <div className="fle-line" key={i}/>)}</div>
 }
-function Questions({ rows, correction }: { rows: string[][], correction: boolean }) {
+function Questions({ rows, correction }: { rows: React.ReactNode[][], correction: boolean }) {
   return <div className="fd-questions">{rows.map(([q, answer], i) => <section key={i}>
     <h3><b className="fle-num">{i+1}.</b> {q}</h3>
     {correction ? <p className="fd-key">{answer}</p> : <Lines/>}
@@ -84,8 +85,8 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   const goal = first?.goal ?? lesson.goal
   const { exercises, reading, situation: scene, roles, model, transfer, picture, dialogue, speakers } = drawContent(lesson, face)
   const sheet = lesson.sheets[index] ?? lesson.sheets[0]
-  const track = supportCO(unit, options.track)
-  const oral = track.src ? comprehension(track.src) : undefined
+  const track = part==='CO' || part==='guide' ? supportCO(unit, options.track) : undefined
+  const oral = track?.src ? comprehension(track.src) : undefined
   const grammar = face.verb ? (unit === 'nationalites' ? 'Le verbe être au présent' : 'Le verbe avoir au présent') : first?.heading ?? sheet.titre
   const writingLevel = options.advanced ? 'Renforcé · fin ' + lesson.level : 'Standard · ' + lesson.level
   const writingCount = lesson.level === 'A1' ? options.advanced ? '5 à 7' : '2 à 3' : options.advanced ? '7 à 9' : '4 à 5'
@@ -106,7 +107,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
           ['20 min', 'Lire le document, jouer les deux rôles puis écrire un message. Niveau ' + writingLevel.toLowerCase() + '.'],
           ['10 min', 'Reprendre les difficultés et compléter l’autoévaluation.'],
         ].map(([time, line]) => <p key={line}><b>{time}</b><span>{line}</span></p>)}</div>
-        <div className="fd-media">{oral ? <Ecoute src={track.src} label="Support du sous-thème"/> : <p><b>{track.title}</b> · À lire deux fois</p>}<div><h3>Critère de réussite</h3><p>{first?.check[2] ?? lesson.criteria}</p></div></div>
+        <div className="fd-media">{oral ? <Ecoute src={track!.src} label="Support du sous-thème"/> : <p><b>{track!.title}</b> · À lire deux fois</p>}<div><h3>Critère de réussite</h3><p>{first?.check[2] ?? lesson.criteria}</p></div></div>
       </>
       case 'objectifs': return <LessonObjectives goal={goal} scene={scene} check={check}
         grammar={objectives.get(unit)?.goal ?? grammar} phrases={phrases}/>
@@ -140,31 +141,29 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
         {!first && <div className="fd-media"><img src={sheet.image} alt={sheet.alt}/><p>{sheet.situation}</p></div>}
       </GrammarTheory>
       case 'grammaire': return unit==='identite' ? <IdentityVerbs draw={draw ?? 0} correction={correction} batch={face.grammarBatch}/> : bank ? <>
-        <p className="ft-goal">{grammar}</p>
         <DossierScene lesson={lesson.id} unit={unit} kind="grammaire">
-          <p><b>Choisis</b> la bonne forme. <b>Écris</b> la phrase.<br/>{bank.rule}</p>
+          <p><b>Choisissez</b> la bonne forme. <b>Écrivez</b> la phrase.</p>
         </DossierScene>
         <Practice bank={bank} batch={face.grammarBatch} correction={correction} draw={draw ?? 0}/>
       </> : <>
-        <h2>{first ? first.heading : sheet.titre}</h2>
         <DossierScene lesson={draw ? '' : lesson.id} unit={unit} kind="grammaire">
           <p><b>Choisissez</b> la bonne forme et <b>réécrivez</b> la phrase.</p>
         </DossierScene>
         <Questions correction={correction} rows={exercises.map(([prompt, answer, ...rest], i) => {
           const choices = [...rest]
           choices.splice((i + 1 + (draw ?? 0)) % (rest.length+1), 0, answer)
-          return [prompt + '　(' + choices.join(' / ') + ')', prompt.replace('…', answer).replace(/’ /g, '’')]
+          return [<>{prompt}<Choices words={choices}/></>, prompt.replace('…', answer).replace(/’ /g, '’')]
         })}/>
-        <section><h3>À toi</h3><p>{first?.transfer ?? sheet.objectif}</p>
+        <section><h3>À vous</h3><p>{first?.transfer ?? sheet.objectif}</p>
           {correction ? <p className="fd-key">{first?.model ?? sheet.exemples[0].reponse.replace(/[[\]]/g,'')}</p> : <Lines count={2}/>}</section>
       </>
-      case 'CO': return <>
+      case 'CO': return track && <>
         <h2 className="fd-lexicon-title">J’écoute et je comprends
           {oral && <Ecoute key={oral.code} src={groupUrl(oral.code)} selection={oral.code} label={oral.title}/>}
         </h2>
         {options.scenario != null && <b className="fd-level">Situation {options.scenario+1}</b>}
         <div className="fd-media" data-tcf-id={track.script ? undefined : track.id} data-co-id={track.id}>
-          <p><b>{track.title}</b> · {oral ? <>{consignesCO.instruction} Deux écoutes, chacune après la sonnerie.</>
+          <p><b>{track!.title}</b> · {oral ? <>{consignesCO.instruction} Deux écoutes, chacune après la sonnerie.</>
             : <>Audio à enregistrer. Lisez les questions. Écoutez deux fois le texte lu en classe, puis répondez.</>}</p></div>
         <FleQuestions pool={dossierPool(lesson,face)} selection={options.questions} correction={correction}/>
         {correction && !track.script && track.transcription && track.transcription.length < 410 && <p className="fd-note fd-transcript">{track.transcription}</p>}
@@ -182,7 +181,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
         {roles ? roles.map((role, i) => <section key={i}><h3>Rôle {'AB'[i]}</h3><p>{role}</p></section>)
           : <section><h3>À deux</h3><p>{lesson.roles}</p></section>}
         </>}
-        <section><h3>Préparation</h3><p>Note trois mots utiles et une question. Joue la scène sans lire tes notes. Puis inversez les rôles.</p>{!(correction && dialogue) && <Lines count={4}/>}</section>
+        <section><h3>Préparation</h3><p>Notez trois mots utiles et une question. Jouez la scène sans lire vos notes. Puis inversez les rôles.</p>{!(correction && dialogue) && <Lines count={4}/>}</section>
         {correction && (dialogue ? <section className="fd-dialogue"><h3>Exemple d’échange</h3>
           {dialogue.map((line,i) => <p key={i}><b>{speakers[i%2]}　</b>{line}</p>)}
         </section> : <p className="fd-key">{model}</p>)}
@@ -190,8 +189,8 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
       </>
       case 'PE': return <>
         <h2>Je passe à l’écrit</h2><p className="fd-note">{reading.task}</p>
-        <section><h3>Écris {writingCount} phrases.</h3>
-          {options.advanced && <p>Ajoute une précision utile et relie tes idées avec « et », « mais » ou « parce que ».</p>}</section>
+        <section><h3>Écrivez {writingCount} phrases.</h3>
+          {options.advanced && <p>Ajoutez une précision utile et reliez vos idées avec « et », « mais » ou « parce que ».</p>}</section>
         {correction ? <section><h3>{reading.model.split(/[.!?]+/).filter(s => s.trim()).length < Number(writingCount[0])
             ? 'Début de réponse possible' : 'Exemple possible'}</h3><p className="fd-key">{reading.model}</p>
           <p>D’autres formulations sont possibles. Vérifier les informations demandées, la clarté et la forme des phrases.</p></section>
@@ -200,7 +199,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
       </>
       case 'bilan': return <>
         <h2>Ce que j’ai appris</h2><div className="fd-note"><h3>{name}</h3><p>{goal}</p></div>
-        <section><h3>Mes mots utiles</h3><p>{recap.length <= 180 ? recap : 'Relis les pages de vocabulaire.'}</p>
+        <section><h3>Mes mots utiles</h3><p>{recap.length <= 180 ? recap : 'Relisez les pages de vocabulaire.'}</p>
           <p>{words.length < 3 ? 'Je recopie les mots à retenir.' : 'J’écris les trois mots que je veux retenir.'}</p><Lines count={2}/></section>
         <section><h3>Mon rappel</h3><p>{first?.phrases[0].join('　—　') ?? sheet.bilan.replace(/[[\]]/g,'')}</p></section>
         <section><h3>Je m’évalue</h3><table><thead><tr><th>Je sais faire</th><th>Seul</th><th>Avec aide</th><th>À revoir</th></tr></thead>

@@ -1,7 +1,7 @@
 .fle-activity.fle-registration {
   --ink: #173a5e;
   --action: #08685e;
-  --notion: #63378b;
+  --notion: var(--fle-ink);
   --rule: #aabed0;
   gap: 6mm;
   line-height: 1.38;
@@ -10,10 +10,10 @@
 .fle-registration h2 { color: var(--ink); }
 .fle-registration h3 { color: var(--action); }
 .fle-registration .reg-card, .fle-registration .reg-scene figcaption, .fle-registration .fle-opening figcaption {
-  background: #f3f6fa;
+  background: color-mix(in srgb,var(--fle-ink) 9%,white);
   padding: 3.5mm 4mm;
   border-radius: 2mm;
-  border-left: 1mm solid var(--ink);
+  border-left: 1mm solid var(--fle-ink);
   text-align: left;
 }
 .fle-registration .reg-card b, .fle-registration .reg-scene b { color: var(--notion); }

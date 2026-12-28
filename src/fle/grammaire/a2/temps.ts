@@ -76,13 +76,13 @@ vérifier le dernier placard|monter le buffet par la fenêtre|demander un congé
 function event(unit: string, actions: string[], recent: boolean) {
   const rule =
     unit === 'demenagementA2'
-      ? 'Je vais faire les cartons. Pour dire non, écris « Je ne vais pas faire les cartons ».'
+      ? 'Je vais faire les cartons. Pour dire non, écrivez « Je ne vais pas faire les cartons ».'
       : unit === 'locationAutoA2'
         ? 'C’est fait ? Je viens de payer. C’est prévu ? Je vais payer.'
         : recent
-          ? 'Le fait est tout récent. Utilise venir de et le verbe. Je viens de partir.'
-          : 'Pour un projet, utilise aller au présent et le verbe. Je vais partir.'
-  return series(unit, rule, 'Écris une phrase. Respecte le moment indiqué.', actions, (action, i) => {
+          ? 'Le fait est tout récent. Utilisez venir de et le verbe. Je viens de partir.'
+          : 'Pour un projet, utilisez aller au présent et le verbe. Je vais partir.'
+  return series(unit, rule, 'Écrivez une phrase. Respectez le moment indiqué.', actions, (action, i) => {
     const past = recent && (unit !== 'locationAutoA2' || i % 2 === 0)
     const no = unit === 'demenagementA2' && [1, 3].includes(i % 5)
     const question = unit === 'visiteA2' || (unit !== 'autoA2' && !no && i % 6 !== 0 && i % 7 === 1)
@@ -102,10 +102,10 @@ function event(unit: string, actions: string[], recent: boolean) {
     const marked = before + ' [' + answer + ']' + (answer.endsWith('’') ? '' : ' ') + end
     const hint = past ? 'Il y a un instant' : no ? 'À éviter' : 'Projet'
     const change = past
-      ? 'Utilise « venir de ».'
+      ? 'Utilisez « venir de ».'
       : no
-        ? 'Utilise le futur proche avec « ne … pas ».'
-        : 'Utilise le futur proche.'
+        ? 'Utilisez le futur proche avec « ne … pas ».'
+        : 'Utilisez le futur proche.'
     const wrong = (v: string) => phrase(v) + (past ? de.trimEnd() : '')
     const alternative =
       unit === 'locationAutoA2'
@@ -128,7 +128,7 @@ function event(unit: string, actions: string[], recent: boolean) {
       hint,
       'Avec « ' +
         subject.toLowerCase() +
-        ' », écris « ' +
+        ' », écrivez « ' +
         answer +
         ' ». ' +
         (past ? 'C’est tout récent.' : no ? 'On évite cette action.' : 'C’est prévu.'),

@@ -3,8 +3,8 @@ import type { Ecrit } from '../bank'
 export const heureInvitation: Ecrit[] = [
   [
     "L’alarme du parc",
-    "Ce matin, regarde le cadran. Le groupe se retrouve au parc à 11 h. Tu veux une alarme à 10 h 30.",
-    "Ce matin, tu regardes le cadran. Le rendez-vous au parc est à 11 h. Le trajet prend vingt minutes. Tu veux arriver dix minutes avant tes amis. Règle ton alarme à l’heure du départ.",
+    "Ce matin, regardez le cadran. Le groupe se retrouve au parc à 11 h. Vous voulez une alarme à 10 h 30.",
+    "Ce matin, vous regardez le cadran. Le rendez-vous au parc est à 11 h. Le trajet prend vingt minutes. Vous voulez arriver dix minutes avant vos amis. Règle votre alarme à l’heure du départ.",
     "Notez deux heures avec « il est » et « à ». Quelle heure est-il ? À quelle heure sonne votre alarme ?",
     "Il est 9 h 45. Mon alarme sonne à 10 h 30.",
     "Expliquez votre trajet au groupe. Quelle heure est-il ? À quelle heure partez-vous ? Quand arrivez-vous avant le rendez-vous ?",

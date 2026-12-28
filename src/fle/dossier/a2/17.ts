@@ -35,7 +35,7 @@ export const lesson17 = {
       ["Quel mot de la fiche correspond à « servir un plat liquide chaud » ?", "la soupe"],
       ["Quel mot de la fiche correspond à « prendre un fruit rond pour le dessert » ?", "la pomme"],
     ],
-    roles: ["Vérifie les provisions et indique les légumes à acheter.", "Propose une heure au marché et précise ton budget."],
+    roles: ["Vérifiez les provisions et indiquez les légumes à acheter.", "Proposez une heure au marché et précisez votre budget."],
     dialogue: [
       "On mange à quatre ce soir. J’aimerais préparer une soupe.",
       "Je n’ai trouvé que des biscuits pour le goûter.",
@@ -48,7 +48,7 @@ export const lesson17 = {
       "Il reste assez de pain, donc ce n’est pas nécessaire.",
       "Très bien, à tout à l’heure au marché.",
     ],
-    transfer: "Explique pourquoi un achat est inutile avec « donc ».",
+    transfer: "Expliquez pourquoi un achat est inutile avec « donc ».",
     model: "Il reste assez de pain, donc je n’en achète pas.",
     check: [
       "Je prépare une liste de courses selon les besoins du repas.",
@@ -57,7 +57,7 @@ export const lesson17 = {
     ],
     task: {
       title: "Les achats au marché",
-      instruction: "Tu as quinze francs. Il reste du pain chez toi. Achète les légumes et les fruits indiqués.",
+      instruction: "Vous avez quinze francs. Il reste du pain chez vous. Achetez les légumes et les fruits indiqués.",
       document: [
         ["Produit", "Quantité", "Prix du lot"],
         ["Carottes", "1 kg", "3 francs"],
@@ -81,7 +81,7 @@ export const lesson17 = {
           ["Quel plat veut-elle préparer ?", "Une soupe."],
           ["Quels légumes achète-t-elle ?", "Des carottes et des poireaux."],
         ],
-        "Indique à un ami les achats à faire et ceux à éviter pour le repas.",
+        "Indiquez à un ami les achats à faire et ceux à éviter pour le repas.",
         "Nous serons quatre à table. Achète des carottes et des poireaux pour la soupe. Il reste du pain, donc inutile d’en acheter. Prends quatre pommes pour le dessert.",
       ],
       [
@@ -94,7 +94,7 @@ export const lesson17 = {
           ["Où et quand Sara doit-elle apporter son panier ?", "Au marché à 11 h."],
         ],
         "Ton ami a seulement trouvé des biscuits. Réponds à son message et répartis les courses en tenant compte de son budget.",
-        "Garde les biscuits pour le goûter. Je te rejoins au marché à 11 h. Je prendrai un grand panier pour les courses. Tu as quinze francs, donc achète d’abord les carottes et les poireaux. Je prendrai les quatre pommes pour le dessert. Ne rachète pas de pain. Il en reste assez à la maison.",
+        "Gardez les biscuits pour le goûter. Je vous rejoins au marché à 11 h. Je prendrai un grand panier pour les courses. Vous avez quinze francs, donc achète d’abord les carottes et les poireaux. Je prendrai les quatre pommes pour le dessert. Ne rachète pas de pain. Il en reste assez à la maison.",
       ],
     ],
     cue: "Repérer le sujet de la discussion et les habitudes alimentaires évoquées.",
@@ -134,7 +134,7 @@ export const lesson17 = {
       ["Quel mot de la fiche correspond à « nommer la céréale du menu B » ?", "le riz"],
       ["Quel mot de la fiche correspond à « nommer ce qui accompagne la salade » ?", "le pain"],
     ],
-    roles: ["Explique ta contrainte et vérifie les deux menus.", "Indique la modification et propose de vérifier la fiche du menu B."],
+    roles: ["Expliquez votre contrainte et vérifiez les deux menus.", "Indiquez la modification et proposez de vérifier la fiche du menu B."],
     dialogue: [
       "Bonjour, je dois éviter les noix. Puis-je consulter les ingrédients ?",
       "Oui, la recette de la salade a changé.",
@@ -147,7 +147,7 @@ export const lesson17 = {
       "Merci, je préfère attendre pour choisir.",
       "Je reviens dès que j’ai la réponse.",
     ],
-    transfer: "Indique le but d’une demande à la cantine.",
+    transfer: "Indiquez le but d’une demande à la cantine.",
     model: "Je demande la fiche pour connaître les ingrédients.",
     check: [
       "Je demande la liste des ingrédients avant de choisir un plat.",
@@ -156,7 +156,7 @@ export const lesson17 = {
     ],
     task: {
       title: "La recette a changé",
-      instruction: "Tu dois éviter les noix. Utilise la dernière fiche de cuisine sans deviner ce qui manque.",
+      instruction: "Vous devez éviter les noix. Utilisez la dernière fiche de cuisine sans deviner ce qui manque.",
       document: [
         ["Plat", "Ancienne recette", "Nouvelle recette"],
         ["Salade", "Tomates", "Tomates et noix"],
@@ -179,7 +179,7 @@ export const lesson17 = {
           ["Qu’est-ce qui accompagne le riz ?", "Des légumes."],
           ["Quels plats sont proposés ? Où trouver les informations ?", "Salade et pain ou riz et légumes. Demander la liste au comptoir."],
         ],
-        "Écris à la cantine pour expliquer ta contrainte et demander des précisions sur les deux menus.",
+        "Écrivez à la cantine pour expliquer votre contrainte et demander des précisions sur les deux menus.",
         "Bonjour, je dois éviter les noix. Vous proposez une salade avec du pain ou du riz avec des légumes. Je voudrais vérifier les deux recettes. Puis-je consulter la liste des ingrédients au comptoir ?",
       ],
       [

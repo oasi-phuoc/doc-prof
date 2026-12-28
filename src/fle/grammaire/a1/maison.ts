@@ -62,23 +62,23 @@ le technicien|le site de réservation|le metteur en scène|un pot|le moniteur`)
 export const home = [
   series(
     'logements',
-    'Présente une chose avec un ou une. Pour plusieurs choses, dis des.',
-    'Présente un logement ou une démarche.',
+    'Présentez une chose avec un ou une. Pour plusieurs choses, dites des.',
+    'Présentez un logement ou une démarche.',
     homes,
     (s) =>
-      determiner(s, indefinite, definite, 'Présente cette chose pour la première fois. Utilise un, une ou des.'),
+      determiner(s, indefinite, definite, 'Présentez cette chose pour la première fois. Utilisez un, une ou des.'),
   ),
   series(
     'a1-l04',
-    'Dis le salon, la chambre ou les fenêtres. Devant une voyelle au singulier, dis l’entrée.',
-    'Nomme une partie du logement.',
+    'Dites le salon, la chambre ou les fenêtres. Devant une voyelle au singulier, dites l’entrée.',
+    'Nommez une partie du logement.',
     rooms,
-    (s) => determiner(s, definite, indefinite, 'On connaît déjà cet objet ou ce lieu. Utilise le, la, l’ ou les.'),
+    (s) => determiner(s, definite, indefinite, 'On connaît déjà cet objet ou ce lieu. Utilisez le, la, l’ ou les.'),
   ),
   series(
     'adresse',
-    'Je vois une maison. La maison est verte. La deuxième fois, utilise le, la, l’ ou les.',
-    'Décris ce que tu vois en arrivant.',
+    'Je vois une maison. La maison est verte. La deuxième fois, utilisez le, la, l’ ou les.',
+    'Décrivez ce que vous voyez en arrivant.',
     rooms,
     (s) => {
       const slot = s.split('*')[1],
@@ -89,15 +89,15 @@ export const home = [
         notice + marked,
         [wrong, other],
         notice + from,
-        'Change le petit mot devant le nom dans la deuxième phrase.',
+        'Changez le petit mot devant le nom dans la deuxième phrase.',
         notice + 'Que fais-tu ensuite ?',
       )
     },
   ),
   series(
     'outilsBureau',
-    'Dis « besoin de papier » ou « besoin d’un stylo ». Avant une voyelle, de devient d’.',
-    'Dis ce qu’il te faut au travail.',
+    'Dites « besoin de papier » ou « besoin d’un stylo ». Avant une voyelle, de devient d’.',
+    'Dites ce qu’il vous faut au travail.',
     office,
     (row, i) => {
       const { n, name } = noun(row)
@@ -123,7 +123,7 @@ export const home = [
         start + ' besoin [' + a + '] ' + name + '.',
         errors,
         start + ' ' + object + '.',
-        'Ajoute « besoin » après le verbe.',
+        'Ajoutez « besoin » après le verbe.',
         'Matériel • ' + object + '. De quoi as-tu besoin ?',
       )
     },
@@ -131,18 +131,18 @@ export const home = [
   series(
     'entreprise',
     'Je vais travailler. Nous allons travailler. Après aller, garde le verbe à l’infinitif.',
-    'Annonce ta prochaine tâche.',
+    'Annoncez votre prochaine tâche.',
     work,
     (s, i) => {
       const row = conjugate('vais vas va allons allez vont', 'aller', s, i)
-      row[5] = 'Annonce le projet. Utilise aller au présent.'
+      row[5] = 'Annoncez le projet. Utilisez aller au présent.'
       return row
     },
   ),
   series(
     'materiel',
     'Pour une personne, demande « Qui ? ». Pour un objet, demande « Quoi ? ».',
-    'Pose une question à un autre élève.',
+    'Posez une question à un autre élève.',
     classTasks,
     (s, i) => {
       const human = i % 2 !== 0
@@ -152,7 +152,7 @@ export const home = [
         start + '[' + (human ? 'qui' : 'quoi') + '] ?',
         [human ? 'quoi' : 'qui', 'quel'],
         start + item + '.',
-        'Demande ce qui remplace « ' + item + ' ».',
+        'Demandez ce qui remplace « ' + item + ' ».',
         'Tu dois ' + s + '. Comment demander ' + (human ? 'le nom de la personne' : 'le nom de l’objet') + ' ?',
         human ? 'Une personne' : 'Un objet',
       )

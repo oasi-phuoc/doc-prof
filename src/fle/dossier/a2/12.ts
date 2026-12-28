@@ -15,7 +15,7 @@ export const lesson12 = {
     situation: "Il manque une information sur ton formulaire de poterie.",
     material: "Montrer un tablier et un vase. Faire expliquer ce qu’on prête, ce qu’on apporte et ce qu’on retire.",
     heading: "Remplacer un nom par le, la, l’ ou les",
-    rule: "Remplace la chose par le, la ou les avant le verbe. Devant une voyelle, le et la deviennent l’.",
+    rule: "Remplacez la chose par le, la ou les avant le verbe. Devant une voyelle, le et la deviennent l’.",
     example: "Je le récupère mercredi.",
     phrases: [
       ["Le tablier, vous le prêtez ?", "Non, il faut l’apporter."],
@@ -36,7 +36,7 @@ export const lesson12 = {
       ["Quel mot de la fiche correspond à « inscrire ses coordonnées sur un document » ?", "le formulaire"],
       ["Quel mot de la fiche correspond à « appeler l’atelier » ?", "le téléphone"],
     ],
-    roles: ["Propose d’envoyer ton numéro et choisis la couleur du vase.", "Rappelle la tenue nécessaire et la date de retrait du vase."],
+    roles: ["Proposez d’envoyer votre numéro et choisissez la couleur du vase.", "Rappelez la tenue nécessaire et la date de retrait du vase."],
     dialogue: [
       "Bonjour, je suis inscrite au cours de poterie de samedi.",
       "Oui, Lina. Votre formulaire, je l’ai reçu.",
@@ -49,7 +49,7 @@ export const lesson12 = {
       "Je le voudrais vert. Quand pourrai-je le prendre ?",
       "Mercredi prochain, après la cuisson.",
     ],
-    transfer: "Réponds sans répéter « le vase ». Quand récupères-tu le vase ?",
+    transfer: "Répondez sans répéter « le vase ». Quand récupérez-vous le vase ?",
     model: "Je le récupère mercredi.",
     check: [
       "Je complète une inscription et je choisis la finition d’un objet.",
@@ -58,7 +58,7 @@ export const lesson12 = {
     ],
     task: {
       title: "Les objets de l’atelier",
-      instruction: "Lis la fiche de prêt avant de partir au cours.",
+      instruction: "Lisez la fiche de prêt avant de partir au cours.",
       document: [
         ["Objet", "Qui le fournit ?", "Quand le rendre ou le retirer ?"],
         ["Tablier", "Élève", "À emporter après le cours"],
@@ -81,7 +81,7 @@ export const lesson12 = {
           ["Quand commence la séance ?", "Samedi à 10 h."],
           ["Où peut-elle remplir le formulaire ?", "Sur place."],
         ],
-        "Confirme ta venue à l’atelier. Parle du formulaire, des outils et du tablier.",
+        "Confirmez votre venue à l’atelier. Parlez du formulaire, des outils et du tablier.",
         "Je confirme ma place samedi à 10 h. Je remplirai le formulaire sur place. Merci de me prêter les outils. J’apporterai mon tablier.",
       ],
       [
@@ -113,7 +113,7 @@ export const lesson12 = {
     situation: "Tu veux faire une activité après les cours avec du matériel prêté.",
     material: "Présenter des cartes de matériel et faire distinguer les objets prêtés des objets personnels.",
     heading: "Remplacer un nom par le, la, l’ ou les",
-    rule: "Remplace la chose par le, la ou les avant le verbe. Devant une voyelle, le et la deviennent l’.",
+    rule: "Remplacez la chose par le, la ou les avant le verbe. Devant une voyelle, le et la deviennent l’.",
     example: "Oui, je les prends.",
     phrases: [
       ["Les pinceaux sont fournis ?", "Oui, on les prête."],
@@ -134,7 +134,7 @@ export const lesson12 = {
       ["Quel mot de la fiche correspond à « prendre un cliché avec un appareil » ?", "l’appareil photo"],
       ["Quel mot de la fiche correspond à « pratiquer l’art de faire des photos » ?", "la photographie"],
     ],
-    roles: ["Compare les ateliers et réserve le nécessaire.", "Indique le nombre de places et la date limite."],
+    roles: ["Comparez les ateliers et réservez le nécessaire.", "Indiquez le nombre de places et la date limite."],
     dialogue: [
       "Je voudrais essayer une activité après les cours.",
       "Vous préférez la peinture ou la photo ?",
@@ -147,7 +147,7 @@ export const lesson12 = {
       "Je peux les réserver maintenant ?",
       "Oui, je les mets de côté pour mercredi.",
     ],
-    transfer: "Remplace « les pinceaux » dans ta réponse. Tu prends les pinceaux ?",
+    transfer: "Remplacez « les pinceaux » dans votre réponse. Vous prenez les pinceaux ?",
     model: "Oui, je les prends.",
     check: [
       "Je réserve un essai sans acheter de matériel.",
@@ -156,7 +156,7 @@ export const lesson12 = {
     ],
     task: {
       title: "Quel essai réserver ?",
-      instruction: "Tu es libre mercredi et jeudi à partir de 16 h. Tu n’as pas d’appareil photo.",
+      instruction: "Vous êtes libre mercredi et jeudi à partir de 16 h. Vous n’avez pas d’appareil photo.",
       document: [
         ["Atelier", "Horaire", "Matériel"],
         ["Peinture", "Mercredi 16 h", "Prêt gratuit"],
@@ -179,7 +179,7 @@ export const lesson12 = {
           ["Que faut-il pour la photo ?", "Un appareil personnel."],
           ["Quelle activité permet de ne pas acheter de matériel ?", "L’atelier de peinture prête le matériel."],
         ],
-        "Compare les deux ateliers à une amie qui ne possède pas d’appareil photo.",
+        "Comparez les deux ateliers à une amie qui ne possède pas d’appareil photo.",
         "La peinture a lieu mercredi à 16 h. On te prête le matériel. La photo a lieu jeudi à 17 h. Il faut son propre appareil, alors je te conseille la peinture.",
       ],
       [
@@ -191,7 +191,7 @@ export const lesson12 = {
           ["Où réserver le matériel et avant quel jour ?", "Au secrétariat avant mardi."],
           ["Ton amie veut venir avec toi. Pouvez-vous encore vous inscrire à deux ?", "Non, il ne reste qu’une place."],
         ],
-        "Demande la dernière place au secrétariat avant la date limite. Explique ton choix et demande comment rendre le matériel.",
+        "Demandez la dernière place au secrétariat avant la date limite. Expliquez votre choix et demandez comment rendre le matériel.",
         "Bonjour, je vous écris ce lundi pour le cours d’essai. Je souhaite venir mercredi à 16 h. Je ne peux pas choisir la photo car je n’ai pas d’appareil. Il reste une place en peinture. Pouvez-vous me la réserver ? Je voudrais aussi emprunter des pinceaux. Quand dois-je les rendre ?",
       ],
     ],

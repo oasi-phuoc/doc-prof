@@ -38,7 +38,6 @@ export const identityVerbs: VerbChoice[] = [
   ['Mon prénom s’écrit avec un accent.', 's’écrit', 's’écrivent', 's’écrire'],
   ['Vous êtes enchantée de faire sa connaissance.', 'êtes', 'est', 'sont'],
 ]
-export const identityVerbInstruction = 'Choisis la bonne forme du verbe et réécris la phrase.'
-export const identityAnswerInstruction = 'Réponds aux questions.'
-export const identityQuestionInstruction = 'Trouve la question adaptée à chaque réponse.'
-export const identityAnswerTypeLabel = 'Répondre aux questions / Trouver la question'
+export const identityVerbInstruction = 'Choisissez la bonne forme du verbe et réécrivez la phrase.'
+export const identityAnswerInstruction = 'Répondez aux questions.'
+export const identityQuestionInstruction = 'Trouvez la question adaptée à chaque réponse.'

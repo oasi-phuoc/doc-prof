@@ -87,7 +87,7 @@ export const healthUnits: Record<string, HealthUnit | undefined> = {
     dialogue: ['Bonjour. Je viens chercher ma commande.', 'Voici votre ticket. Vous avez le numéro seize.', 'Vous pouvez répéter le numéro ?', 'Seize. Je vous écris 16.'],
     roles: ['Tu joues Léa. Demande ton numéro et le lieu où attendre. Fais répéter le numéro.',
       'Tu travailles à la pharmacie. Donne le numéro 16. Demande à Léa d’attendre près de la porte.'],
-    trace: ['Écris le numéro et le lieu.', 'Numéro 16. Près de la porte.'],
+    trace: ['Écrivez le numéro et le lieu.', 'Numéro 16. Près de la porte.'],
     transfer: 'Changer le numéro. Faire reformuler la consigne sans montrer le ticket.',
     criteria: 'La personne identifie les documents demandés et vérifie une information.',
   },

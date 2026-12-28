@@ -26,8 +26,8 @@ préparer le discours|soutenir notre équipe|partager les frais|indiquer la sort
 function question(unit: string, items: string[]) {
   return series(
     unit,
-    'À un ami, dis « tu ». À la présidente, dis « vous ». Tu peux venir ? Pouvez-vous venir ?',
-    'Pose la question à la bonne personne.',
+    'À un ami, dites « tu ». À la présidente, dites « vous ». Tu peux venir ? Pouvez-vous venir ?',
+    'Posez la question à la bonne personne.',
     items,
     (action, i) => {
       const formal = unit === 'a2-l06' ? i % 5 !== 1 : i % 4 === 3
@@ -58,13 +58,13 @@ function question(unit: string, items: string[]) {
         ],
         source,
         formal
-          ? 'Pose la question avec « vous ». Mets le verbe avant « vous ».'
-          : 'Pose la question avec « tu » au début.',
+          ? 'Posez la question avec « vous ». Mettez le verbe avant « vous ».'
+          : 'Posez la question avec « tu » au début.',
         hint + ' • ' + action + '. Quelle question poses-tu ?',
         hint,
         formal
-          ? 'Tu dis « vous ». Mets un trait entre le verbe et « vous ».'
-          : 'Tu dis « tu ». Le verbe vient après.',
+          ? 'Vous dites « vous ». Mettez un trait entre le verbe et « vous ».'
+          : 'Vous dites « tu ». Le verbe vient après.',
       )
     },
   )
@@ -98,7 +98,7 @@ function place(unit: string, items: string[]) {
   return series(
     unit,
     'Le mot y remplace un lieu. Il va au cours. Il y va. Je vais au cours. J’y vais.',
-    'Réponds avec y. Ne répète pas le lieu.',
+    'Répondez avec y. Ne répète pas le lieu.',
     items,
     (row) => {
       const [where, phrase] = row.split('/')
@@ -111,10 +111,10 @@ function place(unit: string, items: string[]) {
         start + ' ' + verb + '.',
         first ? ['J’en', 'Je lui'] : ['en', 'lui'],
         source,
-        'Remplace « ' + where + ' » par y.',
+        'Remplacez « ' + where + ' » par y.',
         source + ' Comment éviter de répéter le lieu ?',
         where,
-        '« y » remplace « ' + where + ' ». Place y avant « ' + rest[0] + ' ».',
+        '« y » remplace « ' + where + ' ». Placez y avant « ' + rest[0] + ' ».',
       )
     },
   )

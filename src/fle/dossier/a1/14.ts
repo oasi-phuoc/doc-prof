@@ -39,11 +39,11 @@ export const lesson14 = {
       ["Après avoir payé, quel papier prends-tu à la caisse ?", "Le ticket de caisse."],
       ["Quelle carte peut-on te demander au comptoir ?", "La carte d’assurance."],
     ],
-    transfer: "Demande ce qu’il faut présenter et quand revenir.",
+    transfer: "Demandez ce qu’il faut présenter et quand revenir.",
     model: "Il faut montrer ma carte ? Je dois revenir quand ?",
     roles: [
-      "À la pharmacie, demande les deux boîtes commandées. Vérifie ce que tu peux emporter et ce qu’il faut garder.",
-      "Demande l’ordonnance. Une seule boîte est prête. L’autre arrive demain à midi. Il faudra le ticket.",
+      "À la pharmacie, demandez les deux boîtes commandées. Vérifiez ce que vous pouvez emporter et ce qu’il faut garder.",
+      "Demandez l’ordonnance. Une seule boîte est prête. L’autre arrive demain à midi. Il faudra le ticket.",
     ],
     dialogue: [
       "Bonjour, je viens chercher deux boîtes.",
@@ -71,7 +71,7 @@ export const lesson14 = {
           ["Que montrer ?", "Ce message."],
           ["À quelle heure ferme la pharmacie ?", "À dix-huit heures."],
         ],
-        "Demande à une amie de retirer un paquet.",
+        "Demandez à une amie de retirer un paquet.",
         "Ma commande est prête. Peux-tu passer à la pharmacie ? Elle ferme à dix-huit heures.",
       ],
       [
@@ -106,7 +106,7 @@ export const lesson14 = {
     situation: "Dimanche soir, la pharmacie du quartier est fermée. Tu cherches une pharmacie ouverte pour acheter un thermomètre.",
     material: "Afficher deux horaires et deux adresses fictives.",
     heading: "Devoir pour demander son chemin",
-    rule: "Le verbe change avec la personne. Dis « je dois », « nous devons » et « vous devez », puis un infinitif.",
+    rule: "Le verbe change avec la personne. Dites « je dois », « nous devons » et « vous devez », puis un infinitif.",
     example: "Où devons-nous aller ? Vous devez aller rue du Lac.",
     phrases: [
       ["Où dois-je aller ?", "À la pharmacie de garde."],
@@ -126,10 +126,10 @@ export const lesson14 = {
       ["Où ranger les pansements en voyage ?", "Dans la trousse de secours."],
       ["Qui prépare les médicaments derrière le comptoir ?", "La pharmacienne."],
     ],
-    transfer: "Demande l’adresse et comment entrer le soir.",
+    transfer: "Demandez l’adresse et comment entrer le soir.",
     model: "Où est la pharmacie de garde ? Je dois sonner ?",
     roles: [
-      "Tu cherches un thermomètre ce soir. Téléphone pour vérifier l’adresse, l’heure et l’accès.",
+      "Vous cherchez un thermomètre ce soir. Téléphonez pour vérifier l’adresse, l’heure et l’accès.",
       "La pharmacie est ouverte toute la nuit au 12, rue du Lac. Après 20 h, il faut sonner à gauche.",
     ],
     dialogue: [
@@ -158,7 +158,7 @@ export const lesson14 = {
           ["À quel numéro ?", "Au numéro 5."],
           ["Quelle rue faut-il chercher ?", "La rue Haute."],
         ],
-        "Indique à ton voisin où aller dimanche et donne l’adresse.",
+        "Indiquez à votre voisin où aller dimanche et donnez l’adresse.",
         "Dimanche, va à la pharmacie du Lac. Elle est au 5, rue Haute.",
       ],
       [
@@ -190,7 +190,7 @@ export const lesson14 = {
     situation: "Au comptoir à Sierre, tu vérifies les produits d’une commande avec la pharmacienne.",
     material: "Préparer les images des produits et une liste de retrait fictive sans dosage.",
     heading: "Quel, quelle, quels ou quelles",
-    rule: "Au singulier, dis « quel sirop » ou « quelle boîte ». Au pluriel, écris « quels sirops » ou « quelles boîtes ».",
+    rule: "Au singulier, dites « quel sirop » ou « quelle boîte ». Au pluriel, écrivez « quels sirops » ou « quelles boîtes ».",
     phrases: [
       ["Quel médicament cherchez-vous ?", "Le sirop sur la liste."],
       ["Quelle forme préférez-vous ?", "Des comprimés."],
@@ -209,9 +209,9 @@ export const lesson14 = {
       ["On y range les médicaments par jour.", "le pilulier"],
       ["Il est rond et dur, sans enveloppe.", "le comprimé"],
     ],
-    roles: ["Demande à voir la forme du produit indiqué sur une liste.", "Montre deux produits et fais confirmer le bon."],
+    roles: ["Demandez à voir la forme du produit indiqué sur une liste.", "Montrez deux produits et faites confirmer le bon."],
     example: "– Quelle boîte cherchez-vous ? – La boîte de comprimés.",
-    transfer: "Indique à ton ami où se trouvent deux objets.",
+    transfer: "Indiquez à votre ami où se trouvent deux objets.",
     model: "La boîte de comprimés est dans la trousse. Le pilulier est sur la table.",
     check: ["Je reconnais et je nomme le sirop et la pommade.", "Je sais répondre à la demande « Quel médicament cherchez-vous ? »", "Je peux vérifier les médicaments de ma commande."],
     readings: [
@@ -223,7 +223,7 @@ export const lesson14 = {
           ["Où sont les comprimés ?", "Dans la trousse."],
           ["Que faut-il bien fermer ?", "Le flacon de sirop."],
         ],
-        "Indique à ton ami où se trouvent deux objets.",
+        "Indiquez à votre ami où se trouvent deux objets.",
         "La boîte de comprimés est dans la trousse. Le pilulier est sur la table.",
       ],
       [
@@ -235,7 +235,7 @@ export const lesson14 = {
           ["Que manque-t-il dans le sac ?", "La boîte de gélules."],
           ["Quel produit présent ne figure pas sur la liste ?", "Le sirop."],
         ],
-        "Demande à un proche de terminer le sac et précise ce qui est déjà prêt.",
+        "Demandez à un proche de terminer le sac et précisez ce qui est déjà prêt.",
         "Le départ est dans dix minutes. La pommade est prête. Le pilulier est dans la poche. Il manque la boîte de gélules. Peux-tu la prendre dans le tiroir ?",
       ],
     ],
@@ -270,7 +270,7 @@ export const lesson14 = {
     situation: "Demain, le groupe va au lac. Tu vérifies la trousse commune et les affaires de toilette.",
     material: "Préparer deux sacs et les cartes des produits. Glisser un produit dans le mauvais sac.",
     heading: "Il y a ou il manque",
-    rule: "Pour dire ce que tu as, utilise « il y a ». Pour dire ce que tu dois encore trouver, utilise « il manque ».",
+    rule: "Pour dire ce que vous avez, utilisez « il y a ». Pour dire ce que vous devez encore trouver, utilisez « il manque ».",
     example: "Dans la trousse, il y a du savon. Il manque la crème solaire.",
     phrases: [
       ["Qu’est-ce qu’il y a dans le sac ?", "Il y a deux brosses à dents."],
@@ -290,7 +290,7 @@ export const lesson14 = {
       ["On met ce produit sur la brosse à dents.", "Le dentifrice."],
       ["Ce produit protège la peau du soleil.", "La crème solaire."],
     ],
-    roles: ["Prépare les affaires de toilette et demande ce qui manque.", "Vérifie le contenu du sac et propose de faire un achat."],
+    roles: ["Préparez les affaires de toilette et demandez ce qui manque.", "Vérifiez le contenu du sac et proposez de faire un achat."],
     dialogue: [
       "Tu as préparé les sacs pour demain ?",
       "Oui, mais je veux vérifier avec toi.",
@@ -305,7 +305,7 @@ export const lesson14 = {
       "Je passe à la pharmacie cet après-midi.",
       "Merci, je t’attends à la maison.",
     ],
-    transfer: "Dis à un ami ce que tu as et ce qui manque.",
+    transfer: "Dites à un ami ce que vous avez et ce qui manque.",
     model: "J’ai la crème solaire. Il manque les pansements.",
     check: ["Je nomme les produits de toilette.", "Je demande ce qui manque.", "Je vérifie le contenu d’un sac avant une sortie."],
     readings: [
@@ -317,7 +317,7 @@ export const lesson14 = {
           ["Où sont les brosses à dents ?", "Sur la table."],
           ["Quel produit manque ?", "Le dentifrice."],
         ],
-        "Écris à Farah pour lui dire ce que tu vas prendre et acheter.",
+        "Écrivez à Farah pour lui dire ce que vous allez prendre et acheter.",
         "Je prends les brosses à dents sur la table. J’achète le dentifrice.",
       ],
       [
@@ -329,7 +329,7 @@ export const lesson14 = {
           ["Que manque-t-il à Ali ?", "Sa crème solaire."],
           ["Pourquoi faut-il faire l’achat vendredi ?", "Samedi, la pharmacie ouvre après le départ."],
         ],
-        "Rappelle à Ali le rendez-vous, l’achat à faire et les horaires de la pharmacie.",
+        "Rappelez à Ali le rendez-vous, l’achat à faire et les horaires de la pharmacie.",
         "On se retrouve samedi à huit heures devant l’école. Il te manque la crème solaire. Va à la pharmacie vendredi. Elle ferme à dix-huit heures. Samedi, elle ouvre trop tard.",
       ],
     ],
@@ -349,7 +349,7 @@ export const lesson14 = {
     situation: "À la sortie du centre sportif de Sion, tu aides un ami qui s’est blessé à retrouver son matériel.",
     material: "Préparer les cartes des blessures et une étiquette de vestiaire.",
     heading: "Expliquer une blessure",
-    rule: "Pour raconter une chute, dis « je suis tombé » ou « je suis tombée ».",
+    rule: "Pour raconter une chute, dites « je suis tombé » ou « je suis tombée ».",
     phrases: [
       ["Quand êtes-vous tombé ?", "Je suis tombé ce matin."],
       ["Et votre amie ?", "Elle est tombée hier."],
@@ -368,9 +368,9 @@ export const lesson14 = {
       ["On le met pour garder un bras cassé immobile.", "le plâtre"],
       ["Une petite plaie faite par une lame.", "la coupure"],
     ],
-    roles: ["Raconte une chute et dis ce qui te fait mal.", "Demande où et quand la chute a eu lieu."],
+    roles: ["Racontez une chute et dites ce qui vous fait mal.", "Demandez où et quand la chute a eu lieu."],
     example: "– Salut Inès, pourquoi tu as des béquilles ? – Je suis tombée hier à vélo.",
-    transfer: "Annonce ta chute et demande de l’aide pour ton sac.",
+    transfer: "Annoncez votre chute et demandez de l’aide pour votre sac.",
     model: "Je suis tombée ce matin. Peux-tu porter mon sac ?",
     check: ["Je reconnais et je nomme le pansement et les béquilles.", "Je sais répondre à la demande « Quand êtes-vous tombé ? »", "Je peux expliquer une blessure."],
     readings: [
@@ -382,7 +382,7 @@ export const lesson14 = {
           ["Quel bras est dans le plâtre ?", "Le bras droit."],
           ["Où se trouve le vélo ?", "Chez Paul."],
         ],
-        "Annonce ta chute et demande de l’aide pour ton sac.",
+        "Annoncez votre chute et demandez de l’aide pour votre sac.",
         "Je suis tombée ce matin. Peux-tu porter mon sac ?",
       ],
       [
@@ -394,8 +394,8 @@ export const lesson14 = {
           ["Quelle entrée est plus facile pour Lina ?", "La deuxième, sans escalier."],
           ["Où le groupe peut-il la retrouver ?", "Sur le quai avant onze heures."],
         ],
-        "Écris à Lina pour proposer un trajet facile et un point de rencontre précis.",
-        "Prends le bus jusqu’à la deuxième entrée. Il n’y a pas de marches. Ce sera plus facile avec tes béquilles. On t’attend sur le quai. Viens à dix heures quarante.",
+        "Écrivez à Lina pour proposer un trajet facile et un point de rencontre précis.",
+        "Prenez le bus jusqu’à la deuxième entrée. Il n’y a pas de marches. Ce sera plus facile avec vos béquilles. On vous attend sur le quai. Viens à dix heures quarante.",
       ],
     ],
     dialogue: [
@@ -418,7 +418,7 @@ export const lesson14 = {
 export const tasks14 = {
   'medicaments': {
     title: "Je contrôle le sac",
-    instruction: "Une commande comprend trois produits. Le sac contient un flacon de sirop, un tube de pommade et un pilulier. Compare le sac au reçu.",
+    instruction: "Une commande comprend trois produits. Le sac contient un flacon de sirop, un tube de pommade et un pilulier. Comparez le sac au reçu.",
     document: [
       ["Ligne", "Reçu", "Quantité"],
       ["1", "Sirop", "1 flacon"],
@@ -434,7 +434,7 @@ export const tasks14 = {
   },
   'soins': {
     title: "Je prépare deux sacs",
-    instruction: "Tu pars deux jours avec un ami. Compare la liste avec les sacs. Chaque produit doit être dans le bon sac.",
+    instruction: "Vous partez deux jours avec un ami. Comparez la liste avec les sacs. Chaque produit doit être dans le bon sac.",
     document: [
       ["Sac", "À prendre", "Déjà dans le sac"],
       ["Toilette", "2 brosses à dents, 1 savon", "1 brosse à dents, 1 savon"],
@@ -450,7 +450,7 @@ export const tasks14 = {
   },
   'blessures': {
     title: "Je choisis une aide",
-    instruction: "Après une sortie, trois personnes demandent de l’aide pour rentrer. Lis les messages et choisis une aide qui convient.",
+    instruction: "Après une sortie, trois personnes demandent de l’aide pour rentrer. Lisez les messages et choisissez une aide qui convient.",
     document: [
       ["Personne", "Situation", "Demande"],
       ["Clara", "Bras dans le plâtre", "Porter son sac"],
@@ -466,7 +466,7 @@ export const tasks14 = {
   },
   'a1-l14': {
     title: "Je prépare les documents",
-    instruction: "Tu retires ta commande sur ordonnance à 15 h. Vérifie la liste du comptoir et le contenu de ton portefeuille.",
+    instruction: "Vous retirez votre commande sur ordonnance à 15 h. Vérifiez la liste du comptoir et le contenu de votre portefeuille.",
     document: [
       ["Document", "Demandé", "Dans le portefeuille"],
       ["Ordonnance", "Oui", "Oui"],
@@ -483,7 +483,7 @@ export const tasks14 = {
   },
   'garde': {
     title: "Je cherche une pharmacie ouverte",
-    instruction: "Il est dimanche à 18 h. Tu es à pied à la gare et tu dois retirer une commande avant 19 h. Compare les horaires du dimanche.",
+    instruction: "Il est dimanche à 18 h. Vous êtes à pied à la gare et vous devez retirer une commande avant 19 h. Comparez les horaires du dimanche.",
     document: [
       ["Pharmacie", "Dimanche", "Marche"],
       ["Gare", "8 h à 17 h", "2 minutes"],

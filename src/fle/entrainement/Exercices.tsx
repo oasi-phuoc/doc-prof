@@ -1,3 +1,4 @@
+import { Choices } from '../grammaire/Choices'
 import { libelleMot } from '../vocabulaire/articles'
 import type { ReactNode } from 'react'
 import { IllustratedClue } from '../dossier/WordCards'
@@ -37,7 +38,7 @@ export function Vocabulary({id, cards, correction, hints, draw}: ExerciseProps &
   const rows = ordered(cards,draw)
   const other = mix(rows, draw + id)
   const key = (text:string) => correction ? text : undefined
-  const models = (list:string[]) => <div className="ft-model">{list.join('　·　')}</div>
+  const models = (list:string[]) => <Choices words={list}/>
   const names = rows.map(c => c.label)
   const numbered = (c:Card,i:number) => (i+1) + '. ' + c.label
   if (id === 13) {
@@ -68,9 +69,8 @@ export function Vocabulary({id, cards, correction, hints, draw}: ExerciseProps &
         {imageOf(c,i)}
       </div>
       {(id === 1 || id === 5) && <b>{libelleMot(c.word)}</b>}
-      {id === 8 && <span>{ordered([c.label,distractor.label],i+draw).map((label,j) =>
-        <span key={j} className={correction && label === c.label ? 'ft-correct' : ''}>{j ? ' / ' : ''}{label}</span>)}</span>}
-      {id === 10 && <span>{exact ? c.label : distractor.label}<br/>{key(exact ? 'Vrai' : 'Faux') || 'Vrai / Faux'}</span>}
+      {id === 8 && <Choices words={ordered([c.label,distractor.label],i+draw)} answer={key(c.label)}/>}
+      {id === 10 && <span>{exact ? c.label : distractor.label}<br/><Choices words={['Vrai','Faux']} answer={key(exact ? 'Vrai' : 'Faux')}/></span>}
       {![1,8,10].includes(id) && <div className="ft-key">{key(id === 6 || id === 46 ? String(other.indexOf(c)+1) : c.label)}</div>}
       </figure>
     })}</div>
@@ -106,7 +106,7 @@ export function Vocabulary({id, cards, correction, hints, draw}: ExerciseProps &
         case 19: prompt = mix([...bare],salt).join(' · '); break
         case 21: case 22: case 23:
           prompt = [...bare].map((x,j) => /\p{L}/u.test(x) && (id === 23 ? (j+salt)%2 === 0 : vowel.test(x) === (id === 21)) ? '_ ' : x).join(''); break
-        case 24: prompt = ordered([bare,wrong(bare)],salt).join(' / '); break
+        case 24: prompt = <Choices words={ordered([bare,wrong(bare)],salt)}/>; break
         case 25: prompt = label; answer = label; break
         case 26: case 27: prompt = '_____ ' + bare; answer = (id === 26 ? c.definite : c.indefinite) + bare; break
         case 28: prompt = c.indefinite + bare; answer = c.definite + bare; break

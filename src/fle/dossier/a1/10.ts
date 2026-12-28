@@ -23,7 +23,7 @@ export const lesson10 = {
     situation: "Dans une boutique, la veste bleue en taille S est trop petite. Ton budget est de 40 francs.",
     material: "Préparer des étiquettes de tailles et de prix.",
     heading: "Demander poliment",
-    rule: "Pour demander un objet, dis « je voudrais » et le nom. Pour une action, ajoute un verbe à l’infinitif après « je pourrais ».",
+    rule: "Pour demander un objet, dites « je voudrais » et le nom. Pour une action, ajoutez un verbe à l’infinitif après « je pourrais ».",
     example: "Je voudrais la veste bleue. Je pourrais l’essayer ?",
     phrases: [
       ["Quelle taille faites-vous ?", "Du M, en général."],
@@ -44,11 +44,11 @@ export const lesson10 = {
       ["Que demandes-tu si la veste est trop petite ?", "Une taille plus grande."],
       ["Quel vêtement à col peux-tu porter sous une veste ?", "Une chemise."],
     ],
-    transfer: "Demande une autre taille et vérifie le prix.",
+    transfer: "Demandez une autre taille et vérifiez le prix.",
     model: "Je voudrais du M. Ça coûte combien ?",
     roles: [
-      "Tu essaies la veste. Explique le problème et demande une autre taille. Vérifie ton budget.",
-      "Tu travailles à la boutique. Il reste une veste bleue en M à 35 francs. Propose un essayage et confirme le prix.",
+      "Vous essayez la veste. Expliquez le problème et demandez une autre taille. Vérifiez votre budget.",
+      "Vous travaillez à la boutique. Il reste une veste bleue en M à 35 francs. Proposez un essayage et confirmez le prix.",
     ],
     dialogue: [
       "Bonjour, je pourrais essayer cette veste ?",
@@ -76,7 +76,7 @@ export const lesson10 = {
           ["Que faut-il pour échanger ?", "Le ticket."],
           ["Combien de tailles reste-t-il ?", "Deux."],
         ],
-        "Demande à changer ton manteau.",
+        "Demandez à changer votre manteau.",
         "Mon manteau est petit. Je voudrais la taille L. Voici mon ticket.",
       ],
       [
@@ -88,7 +88,7 @@ export const lesson10 = {
           ["Peut-on la changer le lundi ?", "Non, les échanges sont exclus."],
           ["À quelle heure la boutique ferme-t-elle samedi ?", "À 13 h, une heure après les cabines."],
         ],
-        "Propose à un ami de venir choisir une veste. Précise ta taille, ton budget et l’heure. Explique pourquoi il faut venir tôt.",
+        "Proposez à un ami de venir choisir une veste. Précisez votre taille, votre budget et l’heure. Expliquez pourquoi il faut venir tôt.",
         "Samedi, tu viens à la boutique avec moi ? Je cherche une veste en M. J’ai seulement 40 francs, mais la bleue coûte 35 francs. On se retrouve à onze heures ? Je veux l’essayer avant midi parce que je ne peux pas la changer.",
       ],
     ],
@@ -112,7 +112,7 @@ export const lesson10 = {
     situation: "Pour un anniversaire, tu cherches un cadeau noir à moins de 30 francs.",
     material: "Donner deux étiquettes de prix à la personne qui vend.",
     heading: "Demander le prix et la couleur",
-    rule: "Pour une chose, demande « Combien coûte… ? ». Pour plusieurs, demande « Combien coûtent… ? ».",
+    rule: "Pour une chose, demandez « Combien coûte… ? ». Pour plusieurs, demandez « Combien coûtent… ? ».",
     example: "Je voudrais voir la montre noire, s’il vous plaît.",
     phrases: [
       ["C’est pour qui ?", "Pour ma sœur."],
@@ -133,11 +133,11 @@ export const lesson10 = {
       ["Où peux-tu ranger tes pièces ?", "Dans un porte-monnaie."],
       ["Quel bijou porte-t-on au poignet ?", "Un bracelet."],
     ],
-    transfer: "Demande le prix de deux accessoires et annonce ton choix.",
+    transfer: "Demandez le prix de deux accessoires et annoncez votre choix.",
     model: "Combien coûtent les boucles d’oreilles ? Et le bracelet ? Je prends le bracelet.",
     roles: [
-      "Explique pour qui tu cherches un cadeau. Demande les deux prix et choisis.",
-      "Propose une montre noire à 38 francs et un bracelet noir à 22 francs. Vérifie la couleur et propose un emballage.",
+      "Expliquez pour qui vous cherchez un cadeau. Demandez les deux prix et choisissez.",
+      "Proposez une montre noire à 38 francs et un bracelet noir à 22 francs. Vérifiez la couleur et proposez un emballage.",
     ],
     dialogue: [
       "Bonjour, je cherche un cadeau.",
@@ -165,7 +165,7 @@ export const lesson10 = {
           ["Combien a Lila ?", "Vingt francs."],
           ["Pour qui est le cadeau ?", "Pour la mère de Lila."],
         ],
-        "Écris au magasin pour demander un collier et son prix.",
+        "Écrivez au magasin pour demander un collier et son prix.",
         "Bonjour, je cherche un collier bleu pour ma mère. Vous en avez un ? Combien coûte-t-il ?",
       ],
       [
@@ -216,9 +216,9 @@ export const lesson10 = {
       ["La couleur de la neige fraîche.", "blanc"],
       ["La couleur d’une tomate mûre.", "rouge"],
     ],
-    roles: ["Demande un vêtement dans une couleur précise.", "Propose deux autres couleurs et confirme le choix."],
+    roles: ["Demandez un vêtement dans une couleur précise.", "Proposez deux autres couleurs et confirmez le choix."],
     example: "– Bonjour, je cherche une chemise blanche. – Quelle taille faites-vous ?",
-    transfer: "Réserve la veste noire.",
+    transfer: "Réservez la veste noire.",
     model: "Je prends la veste noire en taille 40. Je passe mardi.",
     check: ["Je sais nommer les couleurs de mes vêtements.", "Je sais répondre à la demande « Quel modèle voulez-vous ? »", "Je peux préciser une couleur."],
     readings: [
@@ -230,7 +230,7 @@ export const lesson10 = {
           ["Quand arrive la veste noire ?", "Mardi."],
           ["Quelle couleur cherche la personne ?", "Le noir."],
         ],
-        "Réserve la veste noire.",
+        "Réservez la veste noire.",
         "Je prends la veste noire en taille 40. Je passe mardi.",
       ],
       [
@@ -242,7 +242,7 @@ export const lesson10 = {
           ["Quelle pièce doit emprunter Mina ?", "Un pantalon noir."],
           ["Doit-elle changer de chaussures ?", "Non, le rouge est accepté."],
         ],
-        "Écris au groupe pour expliquer ce que tu as et demander la pièce manquante.",
+        "Écrivez au groupe pour expliquer ce que vous avez et demander la pièce manquante.",
         "J’ai une chemise blanche. Mes chaussures sont rouges. Mon pantalon est bleu. Il me faut un pantalon noir. Pouvez-vous m’en prêter un ?",
       ],
     ],
@@ -276,7 +276,7 @@ export const lesson10 = {
     situation: "À la gare de Lausanne, tu cherches un accessoire oublié dans un train.",
     material: "Préparer les cartes des accessoires et trois tickets numérotés.",
     heading: "Décrire un accessoire perdu",
-    rule: "Utilise ce ou cette au singulier et ces au pluriel pour montrer un objet.",
+    rule: "Utilisez ce ou cette au singulier et ces au pluriel pour montrer un objet.",
     phrases: [
       ["Quel objet avez-vous perdu ?", "Cette bague en argent."],
       ["Et le sac ?", "Ce sac est à ma sœur."],
@@ -295,9 +295,9 @@ export const lesson10 = {
       ["On la porte au doigt.", "la bague"],
       ["On la regarde au poignet pour lire l’heure.", "la montre"],
     ],
-    roles: ["Décris ton accessoire et indique où tu l’as perdu.", "Montre un objet et demande un détail pour le vérifier."],
+    roles: ["Décrivez votre accessoire et indiquez où vous l’avez perdu.", "Montrez un objet et demandez un détail pour le vérifier."],
     example: "– Bonjour, j’ai perdu mon sac à main. – Vous venez de quel train ?",
-    transfer: "Décris un objet oublié dans le bus.",
+    transfer: "Décrivez un objet oublié dans le bus.",
     model: "J’ai oublié mon parapluie. Il est bleu avec une poignée noire.",
     check: [
       "Je reconnais et je nomme le parapluie et les lunettes de soleil.",
@@ -313,7 +313,7 @@ export const lesson10 = {
           ["À quelle heure ferme le guichet ?", "À dix-sept heures."],
           ["De quelle couleur est le sac ?", "Gris."],
         ],
-        "Décris un objet oublié dans le bus.",
+        "Décrivez un objet oublié dans le bus.",
         "J’ai oublié mon parapluie. Il est bleu avec une poignée noire.",
       ],
       [
@@ -325,7 +325,7 @@ export const lesson10 = {
           ["Quelle montre demander et pourquoi ?", "La seconde, car elle vient de la piscine."],
           ["Quel détail permet de prouver que la montre est à toi ?", "La date au dos."],
         ],
-        "Réponds au service en donnant trois détails et propose une heure de passage.",
+        "Répondez au service en donnant trois détails et proposez une heure de passage.",
         "J’ai oublié ma montre à la piscine. Le bracelet est vert. Au dos, on lit le 12 mai. Je peux passer demain à dix heures. Êtes-vous ouverts ?",
       ],
     ],
@@ -359,7 +359,7 @@ export const lesson10 = {
     situation: "Au magasin de Sierre, tu vérifies la matière d’un pull avant de choisir un cadeau.",
     material: "Apporter si possible un échantillon de laine, du coton et une ceinture.",
     heading: "Demander la matière d’un vêtement",
-    rule: "Dis « en » suivi du nom de la matière, sans article.",
+    rule: "Dites « en » suivi du nom de la matière, sans article.",
     phrases: [
       ["C’est quelle matière ?", "C’est du coton."],
       ["La ceinture est en quoi ?", "Elle est en cuir."],
@@ -378,7 +378,7 @@ export const lesson10 = {
       ["Il vient d’une plante aux boules blanches.", "le coton"],
       ["On en fait des bottes de pluie imperméables.", "le caoutchouc"],
     ],
-    roles: ["Demande un pull sans laine et vérifie l’étiquette.", "Propose deux modèles et explique leur composition."],
+    roles: ["Demandez un pull sans laine et vérifiez l’étiquette.", "Proposez deux modèles et expliquez leur composition."],
     dialogue: [
       "Bonjour, ce pull est en laine ?",
       "Oui, c’est de la laine.",
@@ -394,7 +394,7 @@ export const lesson10 = {
       "Oui, gardez le ticket de caisse.",
     ],
     example: "C’est du coton.",
-    transfer: "Demande le même pull dans une autre couleur en précisant la matière.",
+    transfer: "Demandez le même pull dans une autre couleur en précisant la matière.",
     model: "Je cherche ce pull en coton. Vous l’avez en rouge ?",
     check: ["Je reconnais les mots sur les images.", "Je pose la question « C’est quelle matière ? »", "Je peux demander la matière d’un vêtement."],
     readings: [
@@ -406,7 +406,7 @@ export const lesson10 = {
           ["En quoi est-il fait ?", "En coton."],
           ["Quel est son prix ?", "Trente francs."],
         ],
-        "Demande le même pull dans une autre couleur en précisant la matière.",
+        "Demandez le même pull dans une autre couleur en précisant la matière.",
         "Je cherche ce pull en coton. Vous l’avez en rouge ?",
       ],
       [
@@ -418,7 +418,7 @@ export const lesson10 = {
           ["Quelle écharpe convient et pourquoi ?", "La verte, en coton à vingt francs."],
           ["Jusqu’à quand peut-on la réserver ?", "Jusqu’à vendredi."],
         ],
-        "Réserve une écharpe et explique les deux contraintes de ton choix.",
+        "Réservez une écharpe et expliquez les deux contraintes de votre choix.",
         "Je préfère éviter la laine. Mon budget est de vingt-cinq francs. L’écharpe verte en coton me convient. Pouvez-vous la réserver ? Je passe jeudi.",
       ],
     ],
@@ -428,7 +428,7 @@ export const lesson10 = {
 export const tasks10 = {
   'couleurs': {
     title: "Je prépare les tenues",
-    instruction: "La fête commence dans une heure. Chaque équipe a deux couleurs. Prépare les vêtements demandés.",
+    instruction: "La fête commence dans une heure. Chaque équipe a deux couleurs. Préparez les vêtements demandés.",
     document: [
       ["Équipe", "Haut", "Pantalon"],
       ["Accueil", "Blanc", "Noir"],
@@ -444,7 +444,7 @@ export const tasks10 = {
   },
   'accessoires': {
     title: "Je retrouve mon sac",
-    instruction: "Un voyageur décrit un sac noir avec des lunettes mais sans parapluie. Lis les fiches du guichet.",
+    instruction: "Un voyageur décrit un sac noir avec des lunettes mais sans parapluie. Lisez les fiches du guichet.",
     document: [
       ["Numéro", "Couleur", "Contenu"],
       ["21", "Noir", "Lunettes et montre"],
@@ -494,7 +494,7 @@ export const tasks10 = {
   },
   'cadeaux': {
     title: "Je respecte le budget",
-    instruction: "Une amie veut un bijou à porter au poignet. Tu as 25 francs. Elle possède déjà une montre.",
+    instruction: "Une amie veut un bijou à porter au poignet. Vous avez 25 francs. Elle possède déjà une montre.",
     document: [
       ["Objet", "Où le porter", "Prix"],
       ["Montre", "Poignet", "23 francs"],

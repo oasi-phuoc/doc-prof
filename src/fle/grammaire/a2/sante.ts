@@ -28,8 +28,8 @@ vous/être/soyez/près de la fenêtre|elles/donner/donnent/leur numéro de tél�
 function care(unit: string, items: string[]) {
   return series(
     unit,
-    'Après « il faut que », mets le verbe au subjonctif. Il faut que tu viennes.',
-    'Dis ce qui est nécessaire. Commence par « Il faut ».',
+    'Après « il faut que », mettez le verbe au subjonctif. Il faut que tu viennes.',
+    'Dites ce qui est nécessaire. Commencez par « Il faut ».',
     items,
     (row) => {
       const [who, inf, answer, end] = row.split('/')
@@ -41,10 +41,10 @@ function care(unit: string, items: string[]) {
         start + '[' + answer + '] ' + end + '.',
         [inf, error],
         source,
-        'Commence par « Il faut que ».',
+        'Commencez par « Il faut que ».',
         source + '. Quelle est la consigne ?',
         inf,
-        'Après « il faut que », avec « ' + who + ' », écris « ' + answer + ' ».',
+        'Après « il faut que », avec « ' + who + ' », écrivez « ' + answer + ' ».',
       )
     },
   )
@@ -90,8 +90,8 @@ function preposition(unit: string, items: string[]) {
   ]
   return series(
     unit,
-    'Regarde le premier verbe. Je pense à venir. Je décide de rester. Devant une voyelle, de devient d’.',
-    'Forme la phrase. Relie les deux verbes.',
+    'Regardez le premier verbe. Je pense à venir. Je décide de rester. Devant une voyelle, de devient d’.',
+    'Formez la phrase. Reliez les deux verbes.',
     items,
     (action, i) => {
       const lead = starts[i % starts.length]
@@ -101,7 +101,7 @@ function preposition(unit: string, items: string[]) {
         lead + ' [' + prep + ']' + (prep === 'd’' ? '' : ' ') + action + '.',
         [i % 2 ? 'à' : vowel(action) ? 'd’' : 'de', 'pour'],
         source,
-        'Relie les verbes avec à ou de.',
+        'Reliez les verbes avec à ou de.',
         source + '. Comment relier les deux parties ?',
         undefined,
         'On dit « ' +

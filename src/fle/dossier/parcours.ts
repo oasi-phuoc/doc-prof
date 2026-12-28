@@ -44,7 +44,7 @@ export type Options = {
   lexiconGroup?: number, group?: number, step?: Step, draw?: number, draws?: Record<string, number>,
   training?: Training, view?: 'explanation' | 'lexique' | 'match' | 'practice' | 'application' | 'map',
 }
-export type Step = { verb?: boolean, grammarBatch?: import('../grammaire/questions').GrammarBatch, cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
+export type Step = { vocabularyBatch?: import('../grammaire/questions').GrammarBatch, verb?: boolean, grammarBatch?: import('../grammaire/questions').GrammarBatch, cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
 export type Face = Step & { unit: string, options: Options }
 
 export function stepTitle(step: Step & {options?:Options,unit?:string}) {
@@ -58,8 +58,7 @@ export function stepTitle(step: Step & {options?:Options,unit?:string}) {
   if (step.part === 'theorie' && (step.unit === 'metiers' || step.unit === 'nationalites')) return intro[step.unit].heading
   const identity=step.unit==='identite' && step.part==='grammaire'
   const title = identity && !step.session ? 'La bonne forme'
-    : identity && step.session?.tasks[0]?.id===1 ? 'Répondre aux questions'
-    : step.session ? trainingTitle(step.session,step.options?.training)
+    : step.session ? trainingTitle(step.session,step.options?.training,step.unit)
     : step.options?.view==='explanation' ? 'Les mots en situation'
     : step.part==='grammaire' ? 'Choisir et réécrire la phrase'
     : step.map ? 'La Suisse et ses cinq voisins'

@@ -14,7 +14,7 @@ export const lesson24 = {
     situation: "Lina arrive au dépôt à 8 h avec son nouveau badge.",
     material: "Utiliser un badge fictif et un plan du dépôt. Faire distinguer les zones accessibles et les zones accompagnées.",
     heading: "Mais et en revanche",
-    rule: "Pour opposer deux idées, relie-les avec mais ou commence une nouvelle phrase par en revanche.",
+    rule: "Pour opposer deux idées, reliez-les avec mais ou commencez une nouvelle phrase par en revanche.",
     example: "Je peux entrer au vestiaire mais je dois attendre pour aller au quai.",
     phrases: [
       ["Mon badge ouvre-t-il le vestiaire ?", "Oui, mais il n’ouvre pas le quai."],
@@ -35,7 +35,7 @@ export const lesson24 = {
       ["Quel mot de la fiche correspond à « poser les cartons sur une planche de rangement » ?", "l’étagère"],
       ["Quel mot de la fiche correspond à « attendre le responsable près de son espace de travail » ?", "le bureau"],
     ],
-    roles: ["Demande où prendre ton gilet et si tu peux aller seule au quai.", "Explique les limites du badge et propose un rendez-vous."],
+    roles: ["Demandez où prendre votre gilet et si vous pouvez aller seule au quai.", "Expliquez les limites du badge et proposez un rendez-vous."],
     dialogue: [
       "Bonjour, c’est mon premier jour. Où puis-je prendre mon gilet ?",
       "À l’accueil. Portez-le dans tout le dépôt.",
@@ -48,7 +48,7 @@ export const lesson24 = {
       "D’accord, et quelle est ma première tâche ?",
       "Nous rangerons les petits cartons sur les étagères du bas.",
     ],
-    transfer: "Oppose deux règles avec « mais ».",
+    transfer: "Opposez deux règles avec « mais ».",
     model: "Je peux entrer au vestiaire mais je dois attendre pour aller au quai.",
     check: [
       "Je vérifie les règles de sécurité et les accès au dépôt.",
@@ -57,7 +57,7 @@ export const lesson24 = {
     ],
     task: {
       title: "Les accès du dépôt",
-      instruction: "Tu portes ton gilet et tu as ton badge. Ton responsable arrive à 8 h 15.",
+      instruction: "Vous portez votre gilet et vous avez votre badge. Votre responsable arrive à 8 h 15.",
       document: [
         ["Zone", "Accès", "Ouverture"],
         ["Accueil", "Libre", "8 h"],
@@ -80,7 +80,7 @@ export const lesson24 = {
           ["Où faut-il prendre le gilet ?", "À l’accueil."],
           ["Où faut-il le porter ?", "Dans tout le dépôt."],
         ],
-        "Rappelle à Lina sa première heure de travail, sa tenue et les limites de son badge.",
+        "Rappelez à Lina sa première heure de travail, sa tenue et les limites de son badge.",
         "Lina, tu commences à 8 h au dépôt. Prends ton gilet à l’accueil. Porte-le dans tout le dépôt. Ton badge ouvre le vestiaire mais tu dois attendre ton responsable pour le quai.",
       ],
       [
@@ -112,7 +112,7 @@ export const lesson24 = {
     situation: "Alex souhaite travailler vendredi soir à la place de Lou.",
     material: "Présenter les horaires de deux collègues. Faire écrire la nouvelle répartition et demander un accord.",
     heading: "Mais et en revanche",
-    rule: "Pour opposer deux idées, relie-les avec mais ou commence une nouvelle phrase par en revanche.",
+    rule: "Pour opposer deux idées, reliez-les avec mais ou commencez une nouvelle phrase par en revanche.",
     example: "Lou est d’accord mais la responsable doit encore confirmer.",
     phrases: [
       ["Lou, tu peux prendre le matin ?", "Oui, mais il faut prévenir la responsable."],
@@ -133,20 +133,20 @@ export const lesson24 = {
       ["Quel mot de la fiche correspond à « vérifier l’heure de prise de poste » ?", "l’horloge"],
       ["Quel mot de la fiche correspond à « valider un document en écrivant son nom » ?", "la signature"],
     ],
-    roles: ["Demande à ta collègue de prendre ton service et vérifie son accord.", "Accepte l’échange mais rappelle la procédure et le délai."],
+    roles: ["Demandez à votre collègue de prendre votre service et vérifiez son accord.", "Acceptez l’échange mais rappelle la procédure et le délai."],
     dialogue: [
       "Lou, tu peux échanger ton horaire avec moi vendredi ?",
       "Je travaille le soir. Tu voudrais prendre ma place ?",
       "Oui, je ne suis pas libre le matin. Ça t’irait ?",
       "Oui, mais il faut l’accord de la responsable.",
       "Je vais lui écrire. Qu’est-ce que je dois préciser ?",
-      "Écris que je travaillerai le matin et toi le soir.",
+      "Écrivez que je travaillerai le matin et vous le soir.",
       "Un accord oral suffit-il ?",
       "Non, elle doit confirmer par écrit avant mercredi.",
       "Je lui envoie le message aujourd’hui.",
       "Très bien, préviens-moi quand tu auras sa réponse.",
     ],
-    transfer: "Explique ce qui est accepté et ce qui manque.",
+    transfer: "Expliquez ce qui est accepté et ce qui manque.",
     model: "Lou est d’accord mais la responsable doit encore confirmer.",
     check: [
       "Je demande une autorisation écrite pour échanger deux horaires.",
@@ -177,7 +177,7 @@ export const lesson24 = {
           ["Qui travaille le soir au départ ?", "Lou."],
           ["Qui doit donner son accord ? Avant quel jour ?", "La responsable doit donner son accord avant mercredi."],
         ],
-        "Écris à Lou pour lui demander un échange et rappeler la règle du service.",
+        "Écrivez à Lou pour lui demander un échange et rappeler la règle du service.",
         "Salut Lou, je travaille vendredi matin. Tu es prévue le soir. Peux-tu prendre le matin à ma place ? Il faudra demander un accord écrit à la responsable avant mercredi.",
       ],
       [

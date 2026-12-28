@@ -33,7 +33,7 @@ function Review({greetings}:{greetings:boolean}) {
     ['En situation', greetings ? 'Je parle à un ami, puis à mon professeur.' : 'Je joue un dialogue avec une autre personne.'],
   ]
   return <>
-    <p>Pour chaque ligne, <b>coche</b> une case.</p>
+    <p>Pour chaque ligne, <b>cochez</b> une case.</p>
     <table><thead><tr><th>Je fais le point</th><th>Seul</th><th>Avec de l’aide</th><th>À revoir</th></tr></thead>
       <tbody>{skills.map(([title,skill])=>
         <tr key={title}><td><b>{title}</b><br/>{skill}</td><td><Check/></td><td><Check/></td><td><Check/></td></tr>)}</tbody>
@@ -53,7 +53,7 @@ function Exercise({id,cards,correction,draw,face,offset}:{id:number,offset:numbe
   if (id===49) {
     const {title,opening,transition,paragraphs,answers,ending,bank} = cloze(face.unit,cards,draw,textIndex,quantity && Math.min(quantity,cards.length,8))
     return <div className="va-story">
-      <p><b>Choisis</b> les mots. <b>Regarde</b> les articles pour écrire le singulier ou le pluriel.</p>
+      <p><b>Choisissez</b> les mots. <b>Regardez</b> les articles pour écrire le singulier ou le pluriel.</p>
       <div className="va-bank">{bank.map((word,i)=><b key={i}>{word}</b>)}</div>
       <h3>{title}</h3>
       <p>{opening}</p>
@@ -139,12 +139,14 @@ export function VocabulaireA1({face,correction,cards,exerciseNumbers}:{exerciseN
       const batches = saved
         ? [cards.slice(batch*wordsPerPage,(batch+1)*wordsPerPage).filter(card=>eligible(card,id))]
         : a1Batches(cards,id,training,draw)
-      const offset = saved ? batch*wordsPerPage : batches.slice(0,batch).reduce((sum,b)=>sum+b.length,0)
+      const slice=face.vocabularyBatch
+      const offset = slice?.offset ?? (saved ? batch*wordsPerPage : batches.slice(0,batch).reduce((sum,b)=>sum+b.length,0))
+      const rows=slice ? batches.flat().slice(offset,offset+slice.length) : batches[saved?0:batch] ?? []
       return <section key={id} data-format={id}>
         <Consigne number={i ? exerciseNumbers?.[i] : undefined} text={id===38 && training.proposals==='none'
-          ? 'Écris les phrases dictées par le professeur.'
+          ? 'Écrivez les phrases dictées par le professeur.'
           : progression.flatMap(([,items])=>[...items]).find(t=>t[0]===id)?.[1] ?? ''}/>
-        <Exercise id={id} face={face} draw={draw+id*111} correction={correction} cards={batches[saved?0:batch] ?? []} offset={offset}/>
+        <Exercise id={id} face={face} draw={draw+id*111} correction={correction} cards={rows} offset={offset}/>
       </section>
     })}
   </article>

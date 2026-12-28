@@ -14,7 +14,7 @@ export const lesson18 = {
     situation: "Tu hésites entre une maison au village et un appartement en ville.",
     material: "Présenter deux annonces de location. Faire classer le prix, la durée du trajet et le calme par ordre de priorité.",
     heading: "Plus, moins ou aussi",
-    rule: "Place plus, moins ou aussi devant l’adjectif, puis que devant le deuxième élément de la comparaison.",
+    rule: "Placez plus, moins ou aussi devant l’adjectif, puis que devant le deuxième élément de la comparaison.",
     example: "L’appartement est moins cher que la maison.",
     phrases: [
       ["La maison est-elle plus grande ?", "Non, les deux logements ont la même taille."],
@@ -35,7 +35,7 @@ export const lesson18 = {
       ["Quel mot de la fiche correspond à « cultiver des fleurs à côté de la maison » ?", "le jardin"],
       ["Quel mot de la fiche correspond à « prendre l’air à l’étage sans sortir de chez soi » ?", "le balcon"],
     ],
-    roles: ["Compare le loyer et les espaces extérieurs.", "Rapporte ce que tu as entendu pendant la visite et propose une deuxième visite."],
+    roles: ["Comparez le loyer et les espaces extérieurs.", "Rapportez ce que vous avez entendu pendant la visite et proposez une deuxième visite."],
     dialogue: [
       "Tu as visité l’appartement en ville ?",
       "Oui, il est aussi grand que la maison.",
@@ -48,7 +48,7 @@ export const lesson18 = {
       "Tu viens me chercher à la gare ?",
       "Oui, nous irons ensemble.",
     ],
-    transfer: "Compare deux loyers en utilisant « moins ».",
+    transfer: "Comparez deux loyers en utilisant « moins ».",
     model: "L’appartement est moins cher que la maison.",
     check: [
       "Je compare le prix, la taille et le calme de deux logements.",
@@ -57,7 +57,7 @@ export const lesson18 = {
     ],
     task: {
       title: "Deux logements à comparer",
-      instruction: "Ton budget est de 1 350 francs par mois. Compare les deux offres.",
+      instruction: "Votre budget est de 1 350 francs par mois. Comparez les deux offres.",
       document: [
         ["Lieu", "Loyer", "Surface", "Extérieur"],
         ["Village", "1 400 francs", "70 m²", "Jardin"],
@@ -79,7 +79,7 @@ export const lesson18 = {
           ["Combien coûte la maison par mois ?", "1 400 francs."],
           ["Où se trouve le jardin ?", "Au village."],
         ],
-        "Compare les deux offres et dis laquelle tu préfères en fonction du prix et du trajet.",
+        "Comparez les deux offres et dites laquelle vous préférez en fonction du prix et du trajet.",
         "La maison coûte 1 400 francs par mois. L’appartement coûte 1 250 francs. Il est aussi grand que la maison et le trajet est plus court. Je préfère donc l’appartement.",
       ],
       [
@@ -111,7 +111,7 @@ export const lesson18 = {
     situation: "Tu recherches un lieu calme à moins de 25 minutes du centre.",
     material: "Tracer les deux trajets sur un plan. Ajouter un bus direct et demander si le choix change.",
     heading: "Plus, moins ou aussi",
-    rule: "Place plus, moins ou aussi devant l’adjectif, puis que devant le deuxième élément de la comparaison.",
+    rule: "Placez plus, moins ou aussi devant l’adjectif, puis que devant le deuxième élément de la comparaison.",
     example: "Avec le bus direct, le trajet sera moins long.",
     phrases: [
       ["Quel trajet est le plus court ?", "Celui du centre, dix minutes."],
@@ -132,7 +132,7 @@ export const lesson18 = {
       ["Quel mot de la fiche correspond à « nommer la voie bruyante du centre » ?", "la rue"],
       ["Quel mot de la fiche correspond à « lire l’heure de départ sur un cadran » ?", "l’horloge"],
     ],
-    roles: ["Explique tes deux critères et compare les trajets actuels.", "Présente la nouvelle liaison et compare les durées."],
+    roles: ["Expliquez vos deux critères et comparez les trajets actuels.", "Présentez la nouvelle liaison et comparez les durées."],
     dialogue: [
       "Je cherche un endroit calme à moins de 25 minutes du centre.",
       "Le village est plus calme, mais le trajet dure 35 minutes.",
@@ -145,7 +145,7 @@ export const lesson18 = {
       "Je gagnerai quinze minutes. Le village me convient donc mieux.",
       "Tu veux qu’on vérifie l’horaire du premier bus ?",
     ],
-    transfer: "Compare vingt et trente-cinq minutes avec « moins ».",
+    transfer: "Comparez vingt et trente-cinq minutes avec « moins ».",
     model: "Avec le bus direct, le trajet sera moins long.",
     check: [
       "Je compare deux trajets avant et après un changement.",
@@ -154,7 +154,7 @@ export const lesson18 = {
     ],
     task: {
       title: "L’effet du bus direct",
-      instruction: "Compare les durées en minutes. Tu cherches un trajet de moins de 25 minutes dans un lieu calme.",
+      instruction: "Comparez les durées en minutes. Vous cherchez un trajet de moins de 25 minutes dans un lieu calme.",
       document: [
         ["Lieu", "Avant", "Dès lundi", "Bruit"],
         ["Centre", "10 min", "10 min", "Fort"],
@@ -180,7 +180,7 @@ export const lesson18 = {
             "Le village est calme. Le trajet le plus court est celui du centre, 10 minutes.",
           ],
         ],
-        "Compare les trajets actuels et explique pourquoi aucun des deux lieux ne convient tout à fait.",
+        "Comparez les trajets actuels et expliquez pourquoi aucun des deux lieux ne convient tout à fait.",
         "Je cherche un lieu calme à moins de 25 minutes du centre. En ville, le trajet dure dix minutes mais la rue est bruyante. Le village est plus calme. Le trajet de 35 minutes est trop long pour moi.",
       ],
       [

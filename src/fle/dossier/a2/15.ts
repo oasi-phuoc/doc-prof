@@ -15,7 +15,7 @@ export const lesson15 = {
     situation: "Lina a mal à la gorge et son médecin est absent.",
     material: "Tracer une ligne de bus avec trois arrêts. Faire répéter l’adresse, l’arrêt et l’heure du rendez-vous.",
     heading: "Il faut que et le subjonctif",
-    rule: "Après il faut que, emploie le subjonctif. Compare « Vous venez » et « Il faut que vous veniez ».",
+    rule: "Après il faut que, emploie le subjonctif. Comparez « Vous venez » et « Il faut que vous veniez ».",
     example: "Il faut que tu apportes ta carte d’assurance.",
     phrases: [
       ["Faut-il que je change d’heure ?", "Non, venez à 15 h."],
@@ -36,7 +36,7 @@ export const lesson15 = {
       ["Quel mot de la fiche correspond à « rejoindre le cabinet par la route sans voiture » ?", "le bus"],
       ["Quel mot de la fiche correspond à « repérer où descendre du bus » ?", "l’arrêt de bus"],
     ],
-    roles: ["Vérifie si le rendez-vous de 15 h est maintenu.", "Indique la nouvelle adresse et le bus à prendre."],
+    roles: ["Vérifiez si le rendez-vous de 15 h est maintenu.", "Indiquez la nouvelle adresse et le bus à prendre."],
     dialogue: [
       "Bonjour, c’est Lina. J’ai rendez-vous à 15 h pour un mal de gorge.",
       "Votre médecin est absent. Il faut que vous alliez au cabinet de garde.",
@@ -49,7 +49,7 @@ export const lesson15 = {
       "Et si je ne peux pas venir ?",
       "Il faut que vous nous appeliez avant midi.",
     ],
-    transfer: "Rappelle une obligation avec « il faut que ».",
+    transfer: "Rappelez une obligation avec « il faut que ».",
     model: "Il faut que tu apportes ta carte d’assurance.",
     check: [
       "Je vérifie un changement de cabinet médical.",
@@ -58,7 +58,7 @@ export const lesson15 = {
     ],
     task: {
       title: "Arriver au cabinet",
-      instruction: "Depuis l’arrêt du Pont, compte dix minutes à pied. Le rendez-vous est à 15 h.",
+      instruction: "Depuis l’arrêt du Pont, comptez dix minutes à pied. Le rendez-vous est à 15 h.",
       document: [
         ["Bus", "Départ", "Arrivée au Pont"],
         ["6", "14 h 10", "14 h 30"],
@@ -81,7 +81,7 @@ export const lesson15 = {
           ["À quelle heure a-t-elle rendez-vous ?", "À 15 h."],
           ["Quel document doit-elle apporter ?", "Sa carte d’assurance."],
         ],
-        "Rappelle à Lina l’heure de la consultation, le document à prendre et la démarche si elle ne peut pas venir.",
+        "Rappelez à Lina l’heure de la consultation, le document à prendre et la démarche si elle ne peut pas venir.",
         "Lina, ton rendez-vous est à 15 h. Il faut que tu prennes ta carte d’assurance. Signale ton arrivée au premier étage. Si tu ne peux pas venir, appelle avant midi.",
       ],
       [
@@ -112,7 +112,7 @@ export const lesson15 = {
     situation: "Nora a mal à une dent. Elle ne peut venir que le matin.",
     material: "Faire jouer un appel avec deux agendas. Répéter le créneau choisi et le document à apporter.",
     heading: "Il faut que et le subjonctif",
-    rule: "Après il faut que, emploie le subjonctif. Compare « Vous venez » et « Il faut que vous veniez ».",
+    rule: "Après il faut que, emploie le subjonctif. Comparez « Vous venez » et « Il faut que vous veniez ».",
     example: "Il faut que tu confirmes le rendez-vous.",
     phrases: [
       ["Faut-il que je rappelle ?", "Oui, confirmez votre choix."],
@@ -133,7 +133,7 @@ export const lesson15 = {
       ["Quel mot de la fiche correspond à « montrer que les soins sont assurés » ?", "la carte d’assurance"],
       ["Quel mot de la fiche correspond à « envoyer un SMS » ?", "le téléphone"],
     ],
-    roles: ["Explique le problème et propose un créneau.", "Annonce les deux disponibilités et demande une confirmation."],
+    roles: ["Expliquez le problème et proposez un créneau.", "Annoncez les deux disponibilités et demandez une confirmation."],
     dialogue: [
       "Bonjour, je suis Nora. J’ai mal à une dent depuis hier.",
       "Votre rendez-vous de 15 h 30 vient d’être annulé.",
@@ -146,7 +146,7 @@ export const lesson15 = {
       "Comment vous prévenir si la ligne est occupée ?",
       "Envoyez un SMS au cabinet.",
     ],
-    transfer: "Rappelle à Nora de confirmer sa venue.",
+    transfer: "Rappelez à Nora de confirmer sa venue.",
     model: "Il faut que tu confirmes le rendez-vous.",
     check: ["Je remplace un rendez-vous annulé.", "Je sais demander « Faut-il que je rappelle ? »", "Je sais répondre à « Et si la ligne est occupée ? »"],
     task: {

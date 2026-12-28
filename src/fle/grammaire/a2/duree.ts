@@ -31,7 +31,7 @@ function duration(unit: string, rows: string[]) {
   return series(
     unit,
     'Depuis • ça continue. Pendant • durée terminée. Il y a • moment passé. Dans • moment à venir. Je pars dans une heure.',
-    'Fais une phrase avec le bon repère de temps.',
+    'Faites une phrase avec le bon repère de temps.',
     rows,
     (row, i) => {
       const [fact, time] = row.split('/')
@@ -43,10 +43,10 @@ function duration(unit: string, rows: string[]) {
         fact + ' [' + word + '] ' + time + '.',
         words.filter((w) => w !== word),
         source,
-        'Ajoute le repère de temps à la phrase.',
+        'Ajoutez le repère de temps à la phrase.',
         source + ' Comment préciser le temps ?',
         hint,
-        cap(hint) + '. Écris « ' + word + ' ' + time + ' ».',
+        cap(hint) + '. Écrivez « ' + word + ' ' + time + ' ».',
       )
     },
   )

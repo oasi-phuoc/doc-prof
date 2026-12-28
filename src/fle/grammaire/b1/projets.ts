@@ -1,8 +1,8 @@
 import { cap, lines, series, task, vowel } from '../a1/support'
 export const goal = series(
   'b1-l06-1',
-  'Même personne pour les deux actions ? Utilise pour et un infinitif. Si la personne change, utilise pour que et le subjonctif.',
-  'Précise le but avec pour ou pour que. Indique qui doit agir.',
+  'Même personne pour les deux actions ? Utilisez pour et un infinitif. Si la personne change, utilisez pour que et le subjonctif.',
+  'Précisez le but avec pour ou pour que. Indiquez qui doit agir.',
   lines(`
 Je consulte les offres/trouver un stage|Tu choisis une photo récente/actualiser ton profil|La candidate téléphone/connaître le salaire|Vous relisez le contrat/éviter une erreur|Il suit des cours de nuit/changer de métier
 On note les horaires/calculer le temps de trajet|Ma sœur prend congé/passer un entretien|Le chef ferme la cuisine/faire un inventaire|Nous demandons un certificat/prouver notre expérience|La patronne visite le salon/recruter des apprentis
@@ -23,12 +23,12 @@ Le comité vote un budget/chaque équipe ait du matériel|Il prête son casque/l
       a + ' [' + (same ? 'pour' : 'pour que') + '] ' + b + '.',
       [same ? 'pour que' : 'pour', same ? 'afin que' : 'afin de'],
       a + '. But · ' + objective + '.',
-      'Fais une phrase avec « pour » ou « pour que ».',
+      'Faites une phrase avec « pour » ou « pour que ».',
       a + '. Dans quel but ?',
       undefined,
       same
         ? 'Le sujet fait les deux actions. Après « pour », garde l’infinitif.'
-        : 'Le sujet change. Après « pour que », mets le second verbe au subjonctif.',
+        : 'Le sujet change. Après « pour que », mettez le second verbe au subjonctif.',
     )
   },
 )
@@ -36,7 +36,7 @@ Le comité vote un budget/chaque équipe ait du matériel|Il prête son casque/l
 export const housing = series(
   'b1-l07-1',
   'Pour opposer deux faits, relie deux phrases avec alors que ou tandis que. Avec contrairement à, indique qui ou quoi sert de comparaison.',
-  'Oppose les deux éléments du logement. Utilise un lien d’opposition.',
+  'Opposez les deux éléments du logement. Utilisez un lien d’opposition.',
   lines(`
 La cuisine donne au sud/le séjour reste sombre|Je préfère le centre/mon frère veut du calme|L’ancien bail incluait le chauffage/le nouveau le facture à part|Les locataires réclament une douche/la régie propose une baignoire|Le balcon sèche vite/la cave reste humide
 Nous partageons les repas/chacun lave son linge|Les murs sont épais/le plafond laisse passer le bruit|Ma chambre est meublée/la tienne est vide|Tu travailles la nuit/je me lève tôt|Les chiens sont admis/les chats sont interdits
@@ -56,7 +56,7 @@ Les voisins du haut louent/ceux du bas sont propriétaires|On peut fumer sur le 
       a + ' [' + link + ']' + (vowel(b) ? '' : ' ') + b + '.',
       ['malgré', 'contrairement à'],
       a + '. ' + cap(b) + '.',
-      'Relie avec « ' + (i % 2 ? 'tandis que' : 'alors que') + ' ».',
+      'Reliez avec « ' + (i % 2 ? 'tandis que' : 'alors que') + ' ».',
       a + '. Quel contraste avec « ' + b + ' » ?',
       undefined,
       'Deux faits sont mis en contraste. Le deuxième contient un sujet et un verbe. « Malgré » demanderait un nom.',
@@ -122,8 +122,8 @@ const request = [
 ]
 export const project = series(
   'b1-l08-1',
-  'Après un souhait ou une obligation avec que, utilise le subjonctif. Cherche le sujet du deuxième verbe.',
-  'Exprime le souhait ou la règle. Mets le deuxième verbe au subjonctif.',
+  'Après un souhait ou une obligation avec que, utilisez le subjonctif. Cherchez le sujet du deuxième verbe.',
+  'Exprimez le souhait ou la règle. Mettez le deuxième verbe au subjonctif.',
   lines(`
 tu/fasses/fais/le plan|on/ait/a/un budget clair|les groupes/soient/sont/prêts lundi|le public/puisse/peut/voter|nous/sachions/savons/qui dirige
 je/prenne/prends/la parole|les jeunes/aillent/vont/au conseil|le local/soit/est/libre|tu/viennes/viens/avec les plans|nous/finissions/finissons/les affiches
@@ -144,10 +144,10 @@ la porte/soit/est/ouverte|tu/attendes/attends/le signal|les enfants/puissent/peu
       prefix + ' [' + a + '] ' + tail + '.',
       [b, verbs[b]],
       cap(s) + ' ' + b + ' ' + tail + '.',
-      'Commence par « ' + start + ' que ».',
+      'Commencez par « ' + start + ' que ».',
       'Projet · ' + s + ' / ' + verbs[b] + ' ' + tail + '. Comment poursuivre « ' + start + ' » ?',
       undefined,
-      '« ' + start + ' » demande le subjonctif. Avec « ' + s + ' », écris « ' + a + ' ».',
+      '« ' + start + ' » demande le subjonctif. Avec « ' + s + ' », écrivez « ' + a + ' ».',
     )
   },
 )

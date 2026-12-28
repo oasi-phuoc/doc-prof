@@ -17,28 +17,28 @@ export type Training = {
 export type Session = { stage: number, tasks: { id: number, batch: number }[] }
 
 const grammar = [
-  ['Je découvre', 'Lis la règle et les exemples à voix haute.', 'Entoure le verbe et souligne le sujet.'],
-  ['Je reconnais', 'Associe chaque phrase à une forme de la liste.'],
-  ['Je comprends', 'La phrase convient-elle ? Écris oui ou non et explique ton choix.'],
-  ['Je construis', 'Remets les groupes dans l’ordre.', 'Complète chaque phrase.'],
-  ['J’écris', 'Corrige la partie en gras et réécris la phrase.', 'Écris les phrases dictées par ton professeur.'],
-  ['Je repère ce qui change', 'Compare chaque paire. Souligne les mots qui changent.'],
-  ['Je transforme', 'Réécris la phrase en faisant le changement indiqué.', 'À toi de transformer cette deuxième phrase.'],
-  ['J’utilise', 'Joue le dialogue et écris tes réponses.', 'Écris à ton tour. Utilise la règle de la leçon.'],
-  ['Je mémorise', 'Lis, cache puis réécris les phrases de mémoire.'],
-  ['Je vérifie', 'Complète de mémoire. Plusieurs réponses sont parfois possibles.', 'Fais le point sur tes progrès.'],
+  ['Je découvre', 'Lisez les exemples à voix haute.', 'Entourez le verbe et soulignez le sujet.'],
+  ['Je reconnais', 'Choisissez la bonne forme.', 'Associez chaque phrase à une forme de la liste.'],
+  ['Je comprends', 'La phrase convient-elle ? Écrivez oui ou non et expliquez votre choix.'],
+  ['Je construis', 'Remettez les groupes dans l’ordre.', 'Complétez chaque phrase.'],
+  ['J’écris', 'Corrigez la partie en gras et réécrivez la phrase.', 'Écrivez les phrases dictées par votre professeur.'],
+  ['Je repère ce qui change', 'Comparez chaque paire. Soulignez les mots qui changent.'],
+  ['Je transforme', 'Réécrivez la phrase en faisant le changement indiqué.', 'Transformez la phrase selon l’indication.'],
+  ['J’utilise', 'Jouez le dialogue et écrivez vos réponses.', 'Écrivez à votre tour. Utilisez la règle de la leçon.'],
+  ['Je mémorise', 'Lisez, cachez puis réécrivez les phrases de mémoire.'],
+  ['Je vérifie', 'Complétez de mémoire. Plusieurs réponses sont parfois possibles.', 'Faites le point sur vos progrès.'],
 ]
 const vocabulary = [
-  ['Je découvre', 'Observe chaque image et dis le mot.', 'Lis chaque mot à voix haute.', 'Répète les syllabes.', 'Entoure toutes les lettres demandées.', 'Recopie les mots sous les images.'],
-  ['Je reconnais', 'Numérote les images à partir de la liste.', 'Relie chaque mot à son image.', 'Entoure le mot qui correspond à l’image.', 'Écoute le professeur et écris la lettre de la bonne image.', 'Le mot correspond-il à l’image ? Entoure vrai ou faux.'],
-  ['Je comprends', 'Retrouve le mot à partir de sa définition.', 'Qui suis-je ? Lis les indices et écris le mot.', 'Barre le mot qui ne commence pas par la même lettre que les autres.', 'Classe les mots selon leur première lettre, voyelle ou consonne.', 'Associe chaque mot à son indice.'],
-  ['Je construis', 'Relie chaque début à la bonne fin.', 'Remets les syllabes ou les groupes dans l’ordre.', '', 'Remets les lettres dans l’ordre.', 'Sépare les mots attachés.'],
-  ['J’écris', 'Complète les voyelles.', 'Complète les consonnes.', 'Écris les lettres manquantes.', 'Entoure le mot bien écrit.', 'Lis, cache le modèle et écris le mot.'],
-  ['Je travaille les déterminants', 'Ajoute le, la, l’ ou les.', 'Ajoute un, une ou des.', 'Remplace l’article indéfini par l’article défini.', 'Classe les noms au masculin ou au féminin.', 'Complète avec du, de la ou de l’ pour indiquer une quantité.'],
-  ['Je transforme', 'Passe du masculin au féminin.', 'Passe du féminin au masculin.', 'Écris le groupe au pluriel.', 'Écris le groupe au singulier.', 'Accorde le mot entre parenthèses.'],
-  ['J’utilise', 'Complète la phrase avec le bon mot.', 'Complète la phrase avec l’aide de l’image.', 'Remets les mots en ordre pour faire une phrase.', 'Réponds à la question par une phrase.', 'Écris ta propre phrase avec le mot proposé.'],
-  ['Je mémorise', 'Regarde l’image et écris le mot de mémoire.', 'Écris le mot dicté par le professeur. La première lettre est donnée.', 'Écris le groupe dicté par ton professeur, avec son article.', 'Observe les mots, cache-les puis écris-les dans l’ordre.', 'Cache les autres fiches. Retrouve les mots du thème.'],
-  ['Je vérifie', 'Numérote les images dans l’ordre lu par le professeur.', 'Retrouve les mots à partir des définitions, sans aide.', 'Écris les mots dictés, sans modèle.', 'Complète le texte avec les mots manquants.', 'Fais le point sur tes progrès.'],
+  ['Je découvre', 'Observez chaque image et dites le mot.', 'Lisez chaque mot à voix haute.', 'Répétez les syllabes.', 'Entourez toutes les lettres demandées.', 'Recopiez les mots sous les images.'],
+  ['Je reconnais', 'Numérotez les images à partir de la liste.', 'Reliez chaque mot à son image.', 'Entourez le mot qui correspond à l’image.', 'Écoutez le professeur et écrivez la lettre de la bonne image.', 'Le mot correspond-il à l’image ? Entourez vrai ou faux.'],
+  ['Je comprends', 'Retrouvez le mot à partir de sa définition.', 'Qui suis-je ? Lisez les indices et écrivez le mot.', 'Barrez le mot qui ne commence pas par la même lettre que les autres.', 'Classez les mots selon leur première lettre, voyelle ou consonne.', 'Associez chaque mot à son indice.'],
+  ['Je construis', 'Reliez chaque début à la bonne fin.', 'Remettez les syllabes ou les groupes dans l’ordre.', '', 'Remettez les lettres dans l’ordre.', 'Séparez les mots attachés.'],
+  ['J’écris', 'Complétez les voyelles.', 'Complétez les consonnes.', 'Écrivez les lettres manquantes.', 'Entourez le mot bien écrit.', 'Lisez, cachez le modèle et écrivez le mot.'],
+  ['Je travaille les déterminants', 'Ajoutez le, la, l’ ou les.', 'Ajoutez un, une ou des.', 'Remplacez l’article indéfini par l’article défini.', 'Classez les noms au masculin ou au féminin.', 'Complétez avec du, de la ou de l’ pour indiquer une quantité.'],
+  ['Je transforme', 'Passez du masculin au féminin.', 'Passez du féminin au masculin.', 'Écrivez le groupe au pluriel.', 'Écrivez le groupe au singulier.', 'Accordez le mot entre parenthèses.'],
+  ['J’utilise', 'Complétez la phrase avec le bon mot.', 'Complétez la phrase avec l’aide de l’image.', 'Remettez les mots en ordre pour faire une phrase.', 'Répondez à la question par une phrase.', 'Écrivez votre propre phrase avec le mot proposé.'],
+  ['Je mémorise', 'Regardez l’image et écrivez le mot de mémoire.', 'Écrivez le mot dicté par le professeur. La première lettre est donnée.', 'Écrivez le groupe dicté par votre professeur, avec son article.', 'Observez les mots, cachez-les puis écrivez-les dans l’ordre.', 'Cachez les autres fiches. Retrouvez les mots du thème.'],
+  ['Je vérifie', 'Numérotez les images dans l’ordre lu par le professeur.', 'Retrouvez les mots à partir des définitions, sans aide.', 'Écrivez les mots dictés, sans modèle.', 'Complétez le texte avec les mots manquants.', 'Faites le point sur vos progrès.'],
 ]
 export function catalogue(subject: Subject) {
   let id = 0

@@ -13,8 +13,8 @@ const feelings = [
 ]
 export const nature = series(
   'b1-l14-1',
-  'La réaction vient après le fait. Pour ce fait terminé, utilise avoir ou être au subjonctif présent puis le participe passé.',
-  'Réagis à un fait terminé. Utilise le subjonctif passé pour le fait.',
+  'La réaction vient après le fait. Pour ce fait terminé, utilisez avoir ou être au subjonctif présent puis le participe passé.',
+  'Réagissez à un fait terminé. Utilisez le subjonctif passé pour le fait.',
   lines(`
 le couple/a/planté une haie|les élèves/ont/nettoyé la rive|vous/avez/financé un potager|la ville/a/ouvert le sentier|tu/as/recueilli un hérisson
 le gel/a/détruit les fleurs|les campeurs/ont/laissé des déchets|le vent/a/cassé la clôture|les machines/ont/abîmé le chemin|la sécheresse/a/vidé le bassin
@@ -68,7 +68,7 @@ on/a/trié le verre|les chevreuils/sont/rentrés dans le bois|la commune/a/limit
           pp,
       ],
       fact,
-      'Commence par « ' + h + ' que ».',
+      'Commencez par « ' + h + ' que ».',
       fact + ' Comment poursuivre « ' + h + ' » ?',
       undefined,
       'Le fait est terminé. Après cette réaction, « ' +
@@ -84,8 +84,8 @@ on/a/trié le verre|les chevreuils/sont/rentrés dans le bois|la commune/a/limit
 
 export const concession = series(
   'b1-l15-1',
-  'Après bien que, utilise le subjonctif. Après même si, utilise l’indicatif. Après malgré, place un nom.',
-  'Exprime un obstacle et un résultat inattendu. Vérifie la forme après le lien.',
+  'Après bien que, utilisez le subjonctif. Après même si, utilisez l’indicatif. Après malgré, place un nom.',
+  'Exprimez un obstacle et un résultat inattendu. Vérifiez la forme après le lien.',
   lines(`
 le passage soit étroit/le fauteuil passe|le bus ait du retard/je suis à l’heure|la pente soit raide/elle monte à vélo|les quais soient loin/on entend le train|le moteur fasse du bruit/le bébé dort
 la rue soit piétonne/des voitures passent|le chantier prenne deux mois/le magasin reste ouvert|le trajet soit long/les enfants marchent|les voisins aient peur/ils aident le chien|le tunnel soit fermé/la file avance
@@ -108,10 +108,10 @@ la pluie/le défilé continue|le poids des sacs/il monte à pied|la boue/les cha
       '[' + opts[n] + '] ' + a + ', ' + b + '.',
       opts.filter((_, k) => k !== n),
       'Obstacle · ' + a + '. Résultat · ' + b + '.',
-      'Relie les deux éléments. Garde les mots donnés.',
+      'Reliez les deux éléments. Gardez les mots donnés.',
       cap(b) + '. Comment ajouter l’obstacle « ' + a + ' » ?',
       undefined,
-      'Dans « ' + a + ' », on reconnaît ' + mode + '. Commence avec « ' + opts[n] + ' ».',
+      'Dans « ' + a + ' », on reconnaît ' + mode + '. Commencez avec « ' + opts[n] + ' ».',
     )
   },
 )

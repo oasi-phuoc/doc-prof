@@ -14,14 +14,14 @@ import { nature, concession } from './quartier'
 export const b1Banks = [
   makeBank(
     'b1-l01-1',
-    'Une action a eu lieu avant un autre fait passé. Mets avoir ou être à l’imparfait. Ajoute le participe passé.',
-    'Réponds au plus-que-parfait. Raconte un fait plus ancien.',
+    'Une action a eu lieu avant un autre fait passé. Mettez avoir ou être à l’imparfait. Ajoutez le participe passé.',
+    'Répondez au plus-que-parfait. Racontez un fait plus ancien.',
     memories,
   ),
   makeBank(
     'b1-l01-2',
     'Avec avoir, cherche le complément direct. Pose la question « qui ? » ou « quoi ? ». Accorde le participe si le complément est placé avant le verbe.',
-    'Réponds au passé composé avec avoir. Vérifie l’accord du participe.',
+    'Répondez au passé composé avec avoir. Vérifiez l’accord du participe.',
     agreements,
   ),
   parcours,

@@ -36,7 +36,7 @@ export const lesson9 = {
       ["Quel mot de la fiche correspond à « installer le stand sur un meuble » ?", "la table"],
       ["Quel mot de la fiche correspond à « retrouver les élèves en classe » ?", "l’école"],
     ],
-    roles: ["Explique comment donner des livres et annonce le prix.", "Propose une grande table et demande de l’aide pour la porter."],
+    roles: ["Expliquez comment donner des livres et annoncez le prix.", "Proposez une grande table et demandez de l’aide pour la porter."],
     dialogue: [
       "La fête de l’école aura lieu en juin. Vous avez des livres à donner ?",
       "Oui, où puis-je les apporter ?",
@@ -49,7 +49,7 @@ export const lesson9 = {
       "Vous pouvez m’aider à la porter ?",
       "Oui, elle est lourde. Nous irons à deux.",
     ],
-    transfer: "Présente une personne qui aide à la vente.",
+    transfer: "Présentez une personne qui aide à la vente.",
     model: "Lina est la personne qui prépare le stand.",
     check: [
       "Je présente une vente solidaire à des familles.",
@@ -58,7 +58,7 @@ export const lesson9 = {
     ],
     task: {
       title: "Les ventes de la fête",
-      instruction: "Chaque livre coûte deux francs. Calcule ce que la classe peut financer.",
+      instruction: "Chaque livre coûte deux francs. Calculez ce que la classe peut financer.",
       document: [
         ["Heure", "Livres vendus", "Responsable"],
         ["10 h", "6", "Lina"],
@@ -134,7 +134,7 @@ export const lesson9 = {
       ["Quel mot de la fiche correspond à « porter les affaires d’école sur le dos » ?", "le cartable"],
       ["Quel mot de la fiche correspond à « suivre les cours avec les autres élèves » ?", "l’école"],
     ],
-    roles: ["Demande où s’inscrire et quoi apporter.", "Explique le changement de salle et présente la personne qui organise les révisions."],
+    roles: ["Demandez où s’inscrire et quoi apporter.", "Expliquez le changement de salle et présentez la personne qui organise les révisions."],
     dialogue: [
       "Mon fils a besoin d’aide pour ses devoirs.",
       "La rencontre de mardi est ouverte à toutes les familles.",
@@ -147,12 +147,12 @@ export const lesson9 = {
       "Est-ce que je pourrai inscrire mon fils sur place ?",
       "Oui, après la présentation.",
     ],
-    transfer: "Présente un objet à apporter avec « que ».",
+    transfer: "Présentez un objet à apporter avec « que ».",
     model: "Voici le cahier que tu dois apporter.",
     check: ["Je m’informe sur une inscription à l’école.", "Je sais demander « Où se tient la réunion ? »", "Je sais répondre à « Qui pourra me renseigner ? »"],
     task: {
       title: "Les groupes de révision",
-      instruction: "L’élève est disponible après 16 h et cherche de l’aide en français.",
+      instruction: "L’élève est disponible après 16 h et cherchez de l’aide en français.",
       document: [
         ["Jour", "Heure", "Matière"],
         ["Lundi", "15 h", "Français"],
@@ -175,7 +175,7 @@ export const lesson9 = {
           ["Quelle heure est prévue ?", "17 h."],
           ["À quoi sert la rencontre ? À quoi peut-on s’inscrire ?", "C’est une rencontre de familles. On peut s’inscrire à l’aide aux devoirs."],
         ],
-        "Informe une famille de la date, de la salle prévue et de l’inscription possible.",
+        "Informez une famille de la date, de la salle prévue et de l’inscription possible.",
         "La rencontre des familles a lieu mardi. Elle commence à 17 h. L’école annonce la salle 6. Vous pourrez inscrire votre enfant à l’aide aux devoirs sur place.",
       ],
       [

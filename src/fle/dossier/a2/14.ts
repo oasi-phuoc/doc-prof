@@ -15,7 +15,7 @@ export const lesson14 = {
     situation: "Vous souhaitez rejoindre une île mais les places sont limitées.",
     material: "Tracer un lac et une île. Faire décrire le trajet de secours si le bateau est complet.",
     heading: "Si je change de programme",
-    rule: "Pour présenter une possibilité, utilise si et le présent. Pour annoncer ce que tu feras dans ce cas, utilise le futur simple.",
+    rule: "Pour présenter une possibilité, utilisez si et le présent. Pour annoncer ce que tu feras dans ce cas, utilisez le futur simple.",
     example: "Si le bateau est complet, nous marcherons au bord du lac.",
     phrases: [
       ["Si le bateau est complet, que fera-t-on ?", "On prendra le sentier du lac."],
@@ -36,7 +36,7 @@ export const lesson14 = {
       ["Quel mot de la fiche correspond à « suivre un petit chemin à pied » ?", "le sentier"],
       ["Quel mot de la fiche correspond à « longer une grande étendue d’eau douce » ?", "le lac"],
     ],
-    roles: ["Demande si le bateau est complet et propose une promenade.", "Précise le lieu de pause et le repas possible selon la météo."],
+    roles: ["Demandez si le bateau est complet et proposez une promenade.", "Précisez le lieu de pause et le repas possible selon la météo."],
     dialogue: [
       "Il reste des places pour le bateau de 9 h ?",
       "Non, il est complet.",
@@ -49,7 +49,7 @@ export const lesson14 = {
       "On rentrera toujours à 16 h ?",
       "Oui, nous rentrerons à pied comme prévu.",
     ],
-    transfer: "Propose une solution avec « si ».",
+    transfer: "Proposez une solution avec « si ».",
     model: "Si le bateau est complet, nous marcherons au bord du lac.",
     check: [
       "Je prépare un itinéraire de remplacement.",
@@ -58,7 +58,7 @@ export const lesson14 = {
     ],
     task: {
       title: "Deux trajets au bord du lac",
-      instruction: "Tu veux partir avant 10 h et revenir au plus tard à 16 h.",
+      instruction: "Vous voulez partir avant 10 h et revenir au plus tard à 16 h.",
       document: [
         ["Trajet", "Départ", "Retour", "Accès"],
         ["Bateau pour l’île", "9 h", "15 h", "Complet"],
@@ -81,7 +81,7 @@ export const lesson14 = {
           ["Où va le bateau ?", "Sur l’île."],
           ["À quelle heure part-il ?", "À 9 h."],
         ],
-        "Résume les deux trajets possibles. Indique les affaires à prendre et le retour.",
+        "Résumez les deux trajets possibles. Indiquez les affaires à prendre et le retour.",
         "Si le bateau a des places, nous partirons à 9 h pour l’île. Sinon, nous suivrons le sentier du lac. Prenez de l’eau et un chapeau. Nous rentrerons à pied à 16 h.",
       ],
       [
@@ -112,7 +112,7 @@ export const lesson14 = {
     situation: "Une famille de quatre personnes hésite entre la plage et le musée.",
     material: "Distribuer un bulletin météo et quatre billets fictifs. Faire prévoir deux activités selon le temps.",
     heading: "Si je change de programme",
-    rule: "Pour présenter une possibilité, utilise si et le présent. Pour annoncer ce que tu feras dans ce cas, utilise le futur simple.",
+    rule: "Pour présenter une possibilité, utilisez si et le présent. Pour annoncer ce que tu feras dans ce cas, utilisez le futur simple.",
     example: "S’il fait beau, nous irons à la plage.",
     phrases: [
       ["S’il pleut, où irons-nous ?", "Nous irons au musée."],
@@ -133,7 +133,7 @@ export const lesson14 = {
       ["Quel mot de la fiche correspond à « nommer l’eau qui tombe du ciel » ?", "la pluie"],
       ["Quel mot de la fiche correspond à « nommer ce qui réchauffe une journée sans nuages » ?", "le soleil"],
     ],
-    roles: ["Propose les deux activités et vérifie les horaires.", "Annonce la pluie et rappelle la limite de réservation."],
+    roles: ["Proposez les deux activités et vérifiez les horaires.", "Annoncez la pluie et rappelez la limite de réservation."],
     dialogue: [
       "Si le temps le permet, on va à la plage à 10 h ?",
       "Il va pleuvoir toute la matinée.",
@@ -146,7 +146,7 @@ export const lesson14 = {
       "Je vais réserver tout de suite pour être tranquille.",
       "D’accord, je préviens les enfants du changement.",
     ],
-    transfer: "Donne une condition pour aller à la plage.",
+    transfer: "Donnez une condition pour aller à la plage.",
     model: "S’il fait beau, nous irons à la plage.",
     check: [
       "Je modifie une réservation en fonction de la météo.",
@@ -178,7 +178,7 @@ export const lesson14 = {
           ["À quelle heure est le départ pour le musée ?", "À 11 h."],
           ["Quel est le programme ? Quand faut-il réserver le musée ?", "La plage à 10 h ou le musée à 11 h. Il faut réserver avant 9 h."],
         ],
-        "Présente les deux programmes possibles à ta famille et rappelle l’heure limite.",
+        "Présentez les deux programmes possibles à votre famille et rappelez l’heure limite.",
         "Si le soleil revient, nous irons à la plage à 10 h. Sinon, nous visiterons le musée. Le départ est à 11 h. Il faut réserver avant 9 h.",
       ],
       [

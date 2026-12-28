@@ -5,7 +5,7 @@ import type { GrammarQuestion, GrammarReadingQuestion, GrammarUnit } from '@/gra
 import type { PageConfig, MathItem } from '@/math/types'
 import { createRng } from '@/math/rng'
 import type { TcfQuestion } from '@/tcf/types'
-import { listeningPool, complete, editedQuestion, fromTcf, picked, question, type Pool, type Question, type QuestionEdit } from './questions'
+import { listeningPool, listeningOrder, complete, editedQuestion, fromTcf, picked, question, type Pool, type Question, type QuestionEdit } from './questions'
 
 type Reading = Extract<GrammarUnit,{kind:'reading'}>
 export function readingQuestion(child:GrammarReadingQuestion,text:string):Question {
@@ -43,16 +43,22 @@ export function bankPool(choice:CommunicationChoice):Pool|undefined {
     if(unit?.kind==='reading')return {key,questions:expandedReading(unit).rows}
   }
   if(skill==='CO' && support.kind==='audio'){
-    return audioPool(key,listeningPool(support.entry.exercise))
+    return audioPool(key,listeningPool(support.entry.exercise),support.entry.exercise.support.transcription)
   }
 }
 
-function audioPool(key:string, all:ReturnType<typeof listeningPool>):Pool {
+function audioPool(key:string, all:ReturnType<typeof listeningPool>,text?:string|string[]):Pool {
   // Garder au moins une question par piste dans les supports à plusieurs dialogues.
   const starts=all.flatMap((q,i)=>i===0 || q.audio!==all[i-1].audio ? [i] : [])
   const rest=all.map((_,i)=>i).filter(i=>!starts.includes(i))
-  const defaults=[...starts,...rest].slice(0,5).sort((a,b)=>a-b)
-  return {key,defaults,questions:all.map(q=>({...audioRow(q),track:q.audio}))}
+  const selected=[...starts,...rest].slice(0,5).sort((a,b)=>a-b)
+  const questions=all.map(q=>({...audioRow(q),track:q.audio}))
+  const defaults=starts.flatMap((start,i)=>{
+    const ids=selected.filter(id=>id>=start && id<(starts[i+1] ?? all.length))
+    const script=Array.isArray(text) ? text[(all[start].audio ?? i+1)-1] : text
+    return script ? listeningOrder(script,questions,ids) : ids
+  })
+  return {key,defaults,questions}
 }
 
 function audioRow(q:TcfQuestion):Question {
@@ -95,7 +101,7 @@ export function audioItems(choice:CommunicationChoice, config:PageConfig,seed:nu
   if(choice.skill!=='CO'||choice.support.kind!=='audio'||config.grammarCoFormat==='true-false'||config.tcfExercise)return
   const ex=choice.support.entry.exercise
   const all=listeningPool(ex)
-  const pool=audioPool(choice.key,all)
+  const pool=audioPool(choice.key,all,ex.support.transcription)
   const selected=picked(pool,config.fleQuestions)
   const edits=config.fleQuestions?.key===pool.key ? config.fleQuestions.edits : undefined
   const questions=selected.map(i=>editAudio(all[i],pool.questions[i],edits?.[i]))

@@ -30,7 +30,7 @@ function relative(unit: string, items: string[]) {
   return series(
     unit,
     'Qui fait l’action. Après que, on trouve un autre sujet. Voici le livre que tu lis.',
-    'Relie les phrases avec qui, que ou qu’.',
+    'Reliez les phrases avec qui, que ou qu’.',
     items,
     (row, i) => {
       const [name, rest] = row.split(/[+~]/)
@@ -39,7 +39,7 @@ function relative(unit: string, items: string[]) {
       const pronoun = subject ? 'qui' : vowel(rest) ? 'qu’' : 'que'
       const opening = [
         'Voici ',
-        'Regarde ',
+        'Regardez ',
         'Je vois ',
         'Voilà ',
         'Tu connais ',
@@ -55,16 +55,16 @@ function relative(unit: string, items: string[]) {
         : cap(who) + ' ' + v + ' ' + name + (after.length ? ' ' + after.join(' ') : '')
       const source = first + end + ' ' + second + '.'
       const reason = subject
-        ? '« ' + name + ' » fait l’action. Utilise qui.'
+        ? '« ' + name + ' » fait l’action. Utilisez qui.'
         : 'Le sujet est « ' +
           who +
           ' ». ' +
-          (pronoun === 'qu’' ? 'Que devient qu’ devant une voyelle.' : 'Utilise que.')
+          (pronoun === 'qu’' ? 'Que devient qu’ devant une voyelle.' : 'Utilisez que.')
       return task(
         first + ' [' + pronoun + ']' + (pronoun === 'qu’' ? '' : ' ') + rest + end,
         [subject ? 'que' : 'qui', 'où'],
         source,
-        'Relie les deux phrases. Ne répète pas « ' + name + ' ».',
+        'Reliez les deux phrases. Ne répète pas « ' + name + ' ».',
         source + ' Comment éviter la répétition ?',
         undefined,
         reason,
@@ -99,8 +99,8 @@ Une famille arrive sans meubles/le soutien aux familles|Un commerce souhaite off
 function inquiries(unit: string, items: string[], question: boolean) {
   return series(
     unit,
-    'Au passé composé, utilise être. Elle s’est renseignée. Ils se sont renseignés.',
-    question ? 'Pose la question au passé composé.' : 'Dis ce qui a été fait. Utilise le passé composé.',
+    'Au passé composé, utilisez être. Elle s’est renseignée. Ils se sont renseignés.',
+    question ? 'Posez la question au passé composé.' : 'Dites ce qui a été fait. Utilisez le passé composé.',
     items,
     (line, i) => {
       const [situation, topic] = line.split('/')
@@ -147,7 +147,7 @@ function inquiries(unit: string, items: string[], question: boolean) {
         intro + ' [' + verb + ']' + end,
         [a, b],
         source,
-        'Mets « se renseigner » au passé composé.' + group,
+        'Mettez « se renseigner » au passé composé.' + group,
         context +
           who +
           group +
@@ -160,7 +160,7 @@ function inquiries(unit: string, items: string[], question: boolean) {
           who +
           ' »' +
           group +
-          ', utilise « ' +
+          ', utilisez « ' +
           verb +
           ' ». Le dernier mot s’accorde avec le sujet.',
       )

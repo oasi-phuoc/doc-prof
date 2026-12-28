@@ -28,8 +28,8 @@ p/Les adultes/retourné/voir le film|f/La peintre/rentré/en Suisse|m/Le public/
 function motion(unit: string, rows: string[]) {
   return series(
     unit,
-    'Avec être, regarde le sujet. Elle est partie. Ils sont partis. Elles sont parties.',
-    'Raconte cet événement au passé composé.',
+    'Avec être, regardez le sujet. Elle est partie. Ils sont partis. Elles sont parties.',
+    'Racontez cet événement au passé composé.',
     rows,
     (row) => {
       const [gender, who, verb, rest] = row.split('/')
@@ -44,14 +44,14 @@ function motion(unit: string, rows: string[]) {
         marked,
         endings.map((e) => verb + e).filter((x) => x !== target),
         source,
-        'Écris au passé composé avec être.',
+        'Écrivez au passé composé avec être.',
         source + '. Que racontes-tu ?',
         verb,
         '« ' +
           who +
           ' » est ' +
           ['masculin singulier', 'féminin singulier', 'masculin pluriel', 'féminin pluriel'][g] +
-          '. Écris « ' +
+          '. Écrivez « ' +
           target +
           ' ».',
       )
@@ -115,12 +115,12 @@ const stems: Record<string, string> = {
 }
 function tense(unit: string, rows: string[], past = false) {
   const rule = past
-    ? 'Pour une habitude passée, utilise l’imparfait. Avant, je jouais souvent.'
-    : 'Pour une action à venir, utilise le futur simple. Demain, nous sortirons.'
+    ? 'Pour une habitude passée, utilisez l’imparfait. Avant, je jouais souvent.'
+    : 'Pour une action à venir, utilisez le futur simple. Demain, nous sortirons.'
   return series(
     unit,
     rule,
-    past ? 'Raconte une ancienne habitude.' : 'Annonce le projet au futur simple.',
+    past ? 'Racontez une ancienne habitude.' : 'Annoncez le projet au futur simple.',
     rows,
     (row, i) => {
       const [v, ...words] = row.split(' ')
@@ -142,7 +142,7 @@ function tense(unit: string, rows: string[], past = false) {
         start + '[' + answer + '] ' + words.join(' ') + '.',
         [stem + b, stem + c],
         source,
-        past ? 'Écris à l’imparfait.' : 'Écris au futur simple.',
+        past ? 'Écrivez à l’imparfait.' : 'Écrivez au futur simple.',
         source + '. ' + (past ? 'Quelle était la routine ?' : 'Qui fera quoi ?'),
         inf,
         'Avec « ' +

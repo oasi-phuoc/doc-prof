@@ -27,7 +27,7 @@ const openings: Record<string, [string, string]> = {
   boissons: ['Pardon, je voulais un café sans lait.', 'Voici votre café au lait.'],
   recette: ['J’ai la recette. Est-ce qu’on a assez de farine ?', 'Oui, mais il reste très peu de beurre.'],
   symptomes: ['Bonjour, je suis malade depuis hier.', 'Cabinet du Parc, bonjour. Qu’est-ce qui ne va pas ?'],
-  centres: ['Je cherche le centre de santé. À quel arrêt dois-je descendre ?', 'Montre-moi l’adresse sur ta lettre.'],
+  centres: ['Je cherche le centre de santé. À quel arrêt dois-je descendre ?', 'Montrez-moi l’adresse sur votre lettre.'],
   blessures: ['J’ai fait une chute hier à vélo.', 'Où es-tu tombée ?'],
   lieuxVille: ['Je dois poster une lettre avant midi. Où est la poste ?', 'Tu vois la banque ? La poste est juste à côté.'],
   chambre: ['Bonjour, j’ai oublié mes lunettes.', 'Hôtel des Bains, bonjour. Quel était votre numéro de chambre ?'],
@@ -75,8 +75,8 @@ export function scenarioPlay(face: Face) {
     const [role,task,cue] = missions[i]
     const name = image ? role : actor.name
     const steps = i===0
-      ? [...questions.map(([question])=>question),task,...(questions.length===2 ? ['Vérifie la réponse avec ton partenaire.'] : [])]
-      : [task,'Utilise un détail de la situation.', 'Pose une question à ton partenaire.', 'Assure-toi que vous êtes d’accord.']
+      ? [...questions.map(([question])=>question),task,...(questions.length===2 ? ['Vérifiez la réponse avec votre partenaire.'] : [])]
+      : [task,'Utilisez un détail de la situation.', 'Posez une question à votre partenaire.', 'Assurez-vous que vous êtes d’accord.']
     return {...actor,name,task,cue,steps}
   })
   return {unit,title,scenario,situation:content,goal,src:scene.src,actors,questions,speakers}

@@ -66,10 +66,10 @@ function order(text: string, plural: boolean) {
     '[' + cap(a) + '] ' + tail + ' !',
     [cap(b), cap(inf)],
     cap(b) + ' ' + tail + ' !',
-    'Donne la consigne ' + who + '.',
+    'Donnez la consigne ' + who + '.',
     'Il faut ' + text + '. Que dis-tu ' + who + ' ?',
     (plural ? 'Vous' : 'Tu') + ' • ' + inf,
-    'Pour parler ' + who + ', dis « ' + a + ' ».',
+    'Pour parler ' + who + ', dites « ' + a + ' ».',
   )
 }
 
@@ -138,10 +138,10 @@ export function conjugate(form: string, inf: string, tail: string, i: number, cu
     target,
     [b, c],
     subject + ' • ' + inf + ' ' + tail,
-    'Mets « ' + inf + ' » au présent.',
+    'Mettez « ' + inf + ' » au présent.',
     cue ?? 'Action • ' + inf + ' ' + tail + '. Que dis-tu avec « ' + subject.toLowerCase() + ' » ?',
     inf,
-    'Avec « ' + subject.toLowerCase() + ' », écris « ' + a + ' ».',
+    'Avec « ' + subject.toLowerCase() + ' », écrivez « ' + a + ' ».',
   )
 }
 const repairs = lines(`
@@ -170,36 +170,36 @@ un balai pour les débris|la pièce cassée comme exemple|un radiateur de secour
 export const instructions = [
   series(
     'a1-l06',
-    'Tu dis « Entre ». Avec vous, dis « Entrez ». Ne mets pas le mot vous.',
-    'Donne une consigne aux habitants.',
+    'Vous dites « Entre ». Avec vous, dites « Entrez ». Ne mettez pas le mot vous.',
+    'Donnez une consigne aux habitants.',
     building,
     (s) => order(s, true),
   ),
   series(
     'animaux',
-    'À un ami, dis « Donne ». Au groupe, dis « Donnez ».',
-    'Donne une consigne pour un animal.',
+    'À un ami, dites « Donne ». Au groupe, dites « Donnez ».',
+    'Donnez une consigne pour un animal.',
     pets,
     (s, i) => order(s, !!(i % 2)),
   ),
   series(
     'vieClasse',
-    'À un élève, dis « Lis ». À la classe, dis « Lisez ».',
-    'Donne une consigne à la classe.',
+    'À un élève, dites « Lis ». À la classe, dites « Lisez ».',
+    'Donnez une consigne à la classe.',
     classroom,
     (s) => order(s, true),
   ),
   series(
     'itineraire',
-    'Dis « Tourne » à un ami. Dis « Tournez » à plusieurs personnes.',
-    'Explique le chemin.',
+    'Dites « Tourne » à un ami. Dites « Tournez » à plusieurs personnes.',
+    'Expliquez le chemin.',
     roads,
     (s, i) => order(s, i % 2 === 0),
   ),
   series(
     'voisinage',
-    'Pour interdire, mets ne ou n’ avant le verbe. Mets pas après. Exemple • Ne criez pas !',
-    'Dis ce qui est interdit.',
+    'Pour interdire, mettez ne ou n’ avant le verbe. Mettez pas après. Exemple • Ne criez pas !',
+    'Dites ce qui est interdit.',
     banned,
     (s) => {
       const { vous, tail, inf } = verbs(s)
@@ -208,7 +208,7 @@ export const instructions = [
         '[' + ne + vous + ' pas] ' + tail + ' !',
         [cap(vous) + ' ne pas', 'Ne pas ' + vous],
         cap(vous) + ' ' + tail + ' !',
-        'Dis le contraire avec ne et pas.',
+        'Dites le contraire avec ne et pas.',
         'Règlement • ' + inf + ' ' + tail + ' est interdit. Que dis-tu au groupe ?',
       )
     },
@@ -216,21 +216,21 @@ export const instructions = [
   series(
     'a1-l05',
     'Je peux ouvrir. Nous pouvons ouvrir. Après pouvoir, garde le deuxième verbe à l’infinitif.',
-    'Explique ce que tu peux faire à la maison.',
+    'Expliquez ce que vous pouvez faire à la maison.',
     repairs,
     (s, i) => conjugate('peux peux peut pouvons pouvez peuvent', 'pouvoir', s, i),
   ),
   series(
     'reparateurs',
     'Il vient changer une prise. Ils viennent changer une prise.',
-    'Dis qui vient pour la réparation.',
+    'Dites qui vient pour la réparation.',
     repairs,
     (s, i) => conjugate('viens viens vient venons venez viennent', 'venir', s, i + 2),
   ),
   series(
     'pannes',
     'Je prends une photo. Nous prenons des notes.',
-    'Dis ce que tu prends quand il y a un problème.',
+    'Dites ce que vous prenez quand il y a un problème.',
     incident,
     (s, i) => conjugate('prends prends prend prenons prenez prennent', 'prendre', s, i),
   ),

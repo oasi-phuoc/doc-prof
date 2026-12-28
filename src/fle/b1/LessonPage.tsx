@@ -48,11 +48,11 @@ export function LessonPage({ activity, correction, draw, batch }: {
         <WordCards list={list} words={list}/>
         <h3>Deux expressions utiles</h3>
         {expressions.map(([term, meaning]) => <p className="fd-note" key={term}><b>{term}</b><br/>{meaning}</p>)}
-        <p><b>Choisis</b> une image. <b>Utilise</b> une expression pour parler de cette image.</p>
+        <p><b>Choisissez</b> une image. <b>Utilisez</b> une expression pour parler de cette image.</p>
       </>
       case 'practice': return <>
         <WordCards list={list} words={list} exercise correction={correction}/>
-        <section><h3>Retrouve les deux expressions</h3>
+        <section><h3>Retrouvez les deux expressions</h3>
           {expressions.slice().reverse().map(([term, meaning]) => <div key={term}>
             <p>{meaning}</p><Response text={term} lines={1} correction={correction}/>
           </div>)}</section>
@@ -61,9 +61,9 @@ export function LessonPage({ activity, correction, draw, batch }: {
         const [name, rule, phrase, answer, example] = points[activity.index]
         const bank = draw != null && situationBanks.get(activity.topic.slice(4) + '-' + (activity.index + 1))
         return <>
-          {!batch?.offset && <p><b>Lis</b> la règle et <b>observe</b> l’exemple.</p>}
+          {!batch?.offset && <p><b>Lisez</b> la règle et <b>observez</b> l’exemple.</p>}
           <h2>{name}</h2>
-          {!batch?.offset && <section><h3>Observe</h3>
+          {!batch?.offset && <section><h3>Observez</h3>
             <div className="fle-dossier-scene">
               <Scene topic={activity.topic} kind={`grammaire-${activity.index+1}`}/>
               <p className="fd-note">
@@ -73,13 +73,13 @@ export function LessonPage({ activity, correction, draw, batch }: {
           </section>}
           <section><h3>À retenir</h3><p>{bank ? bank.rule : rule}</p></section>
           {bank ? <>
-            <p><b>Lis</b> la question. <b>Choisis</b> la bonne forme pour la réponse.</p>
+            <p><b>Lisez</b> la question. <b>Choisissez</b> la bonne forme pour la réponse.</p>
             <Practice bank={bank} batch={batch} draw={draw!} correction={correction} story/>
           </> : <>
-          <section><h3>Complète la phrase</h3><p>{phrase}</p>
+          <section><h3>Complétez la phrase</h3><p>{phrase}</p>
             <Response correction={correction} text={answer} lines={2}/></section>
-          <section><h3>À toi</h3>
-            <p><b>Reprends</b> la phrase. <b>Change</b> un détail. <b>Explique</b> ton choix à une autre personne.</p>
+          <section><h3>À vous</h3>
+            <p><b>Reprenez</b> la phrase. <b>Changez</b> un détail. <b>Expliquez</b> votre choix à une autre personne.</p>
             <Response correction={correction} text="Accepter une autre phrase qui respecte la règle et garde un sens." lines={4}/></section>
           </>}
           <p className="b1-check">□ Je peux expliquer la règle avec mes mots.</p>
@@ -88,7 +88,7 @@ export function LessonPage({ activity, correction, draw, batch }: {
       case 'task': return <>
         <h2>Je passe à l’action</h2>
         <p><b>Mon objectif</b>　{lesson.goal}</p>
-        <section><h3>Lis le document</h3><p className="fd-note">{lesson.document}</p></section>
+        <section><h3>Lisez le document</h3><p className="fd-note">{lesson.document}</p></section>
         <section><p>{lesson.question}</p>
           <Response correction={correction} text={lesson.answer} lines={2}/></section>
         <section><h3>Jouez la scène à deux. Changez de rôle.</h3>

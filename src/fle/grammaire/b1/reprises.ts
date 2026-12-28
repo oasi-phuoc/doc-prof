@@ -26,7 +26,7 @@ Nous rêvons/d’un espace de lecture/depuis longtemps|On tient/aux cours du soi
       group +
       ' » commence par une forme de « ' +
       (pronoun === 'y' ? 'à' : 'de') +
-      ' ». Place « ' +
+      ' ». Placez « ' +
       pronoun +
       ' » avant le verbe.',
   }

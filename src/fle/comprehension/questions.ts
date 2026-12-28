@@ -278,3 +278,30 @@ function addSequenceQuestions(text:string,spoken:boolean,rows:Question[],add:(ro
     break
   }
 }
+
+// Seul l’ordre proposé change. Les identifiants des questions et les corrections
+// enregistrées restent attachés à la banque, même après un mélange manuel.
+export function listeningOrder(text:string,questions:Question[],ids=questions.map((_,i)=>i)) {
+  const script=' '+clean(text)+' '
+  function position(answer:string) {
+    for (const phrase of [clean(answer),noun(answer)]) {
+      if (!phrase) continue
+      const match=' '+phrase+' '
+      const index=script.indexOf(match)
+      if (index>=0 && index===script.lastIndexOf(match)) return index
+    }
+    const words=noun(answer).split(' ').filter(w=>w.length>=4 && !/^(avec|dans|pour|elle|nous|vous|sans|leur|cette|sont|fait|plus|être)$/.test(w))
+    for (const word of words) {
+      const match=' '+word+' '
+      const index=script.indexOf(match)
+      if (index>=0 && index===script.lastIndexOf(match)) return index
+    }
+  }
+  // Conserver la place des inférences et des réponses sans repère univoque.
+  const positions=ids.map(i=>position(questions[i].answer))
+  const found=ids.filter((_,i)=>positions[i]!=null)
+  const rank=new Map(ids.map((id,i)=>[id,positions[i]]))
+  found.sort((a,b)=>rank.get(a)!-rank.get(b)!)
+  let next=0
+  return ids.map((id,i)=>positions[i]==null?id:found[next++])
+}

@@ -59,25 +59,25 @@ function Tasks({ lesson: l, sheet, page, correction, variant, focus }: PageProps
           <p><b>4.</b> {l.transfer}</p>
         </Box>
         <Box title="Message à lire à voix haute"><p>{l.audio}</p></Box>
-        <Box title="Aide"><p>{l.help}</p></Box>
+        <Box title="Aidez"><p>{l.help}</p></Box>
         <Box title="Réussite"><p>{l.criteria}</p><p>□ Seul　 □ Avec aide　 □ À reprendre</p></Box>
       </>
     case 'words':
       return <>
         <p>{l.goal}</p>
-        <Box title="Regarde les images. Lis les mots.">
+        <Box title="Regardez les images. Lisez les mots.">
           <div className="fle-pictures">{l.words.map(([word, image]) => <figure key={word}>
             <img src={image} alt={libelleMot(word)} /><figcaption>{libelleMot(word)}</figcaption>
           </figure>)}</div>
         </Box>
         <Box title="Les mots de la situation"><p>{l.lexicon}</p></Box>
         <Box title="Un exemple"><p>{l.example}</p></Box>
-        <Box title="Cache les mots. Nomme les images."><WritingLines count={3}/></Box>
+        <Box title="Cachez les mots. Nommez les images."><WritingLines count={3}/></Box>
       </>
     case 'scenes':
     case 'images':
       return <>
-        <p><b>Coche</b> l’image {page === 'images' ? 'qui correspond au mot.' : 'qui va avec la phrase.'}</p>
+        <p><b>Cochez</b> l’image {page === 'images' ? 'qui correspond au mot.' : 'qui va avec la phrase.'}</p>
         {l.words.map(([word], i) => {
           const prompt = page === 'scenes' ? sheet.contextes[i] : libelleMot(word)
           const options = choices([word, ...l.words.map(([, path]) => path)], offset + (page === 'scenes' ? 1 : 0) + 2 * i).options
@@ -94,12 +94,12 @@ function Tasks({ lesson: l, sheet, page, correction, variant, focus }: PageProps
       </>
     case 'text':
       return <>
-        <DossierScene lesson={l.id} kind="grammaire"><p><b>Coche</b> la bonne réponse.</p></DossierScene>
+        <DossierScene lesson={l.id} kind="grammaire"><p><b>Cochez</b> la bonne réponse.</p></DossierScene>
         {sheet.qcm.map((row, i) => <Question key={i} n={i + 1} row={row} variant={offset} correction={correction} />)}
       </>
     case 'write':
       return <>
-        <DossierScene lesson={l.id} kind="grammaire"><p><b>Écris</b> chaque phrase en entier.</p></DossierScene>
+        <DossierScene lesson={l.id} kind="grammaire"><p><b>Écrivez</b> chaque phrase en entier.</p></DossierScene>
         {sheet.qcm.map(([prompt, answer], i) => <Box key={i} title={`${i + 1}. ${prompt}`}>
           {correction ? <p>Exemple possible · {prompt.replace('…', answer)}</p> : <WritingLines count={2} />}
         </Box>)}
@@ -109,7 +109,7 @@ function Tasks({ lesson: l, sheet, page, correction, variant, focus }: PageProps
       </>
     case 'dialogue':
       return <>
-        <p><b>Choisis</b> la réponse adaptée.</p>
+        <p><b>Choisissez</b> la réponse adaptée.</p>
         {l.sheets.map((item, i) => <Question key={item.id} row={item.phrases} n={i + 1} variant={offset} correction={correction} />)}
         <Box title="À deux"><DossierScene lesson={l.id} kind="oral"><p>{l.roles}</p></DossierScene></Box>
       </>
@@ -119,7 +119,7 @@ function Tasks({ lesson: l, sheet, page, correction, variant, focus }: PageProps
         {focus && ['PE', 'PO'].includes(focus) && <p>{l.audio}</p>}
         {focus && focus !== 'CE' && <p className="fle-document">{l.document}</p>}
         {(!focus || focus === 'CO') && <Box title="1. Compréhension orale">
-          <p><b>Écoute.</b> {l.listening}</p>
+          <p><b>Écoutez.</b> {l.listening}</p>
           {correction ? <p>{l.coAnswer}</p> : <WritingLines count={2} />}
         </Box>}
         {(!focus || focus === 'CE') && <Box title="2. Compréhension écrite">

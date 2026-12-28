@@ -33,7 +33,7 @@
 .fle-activity.fle-words img { height: 48mm; }
 .fle-activity { --fle-writing-space:11mm; }
 .fle-activity .fle-line { height:var(--fle-writing-space); border-bottom: 1px solid #63378b; }
-.fle-activity .fle-document { padding: 2mm 4mm; border: 1px solid #243956; border-radius: 2mm; background: #f0f6fb; margin: 2mm 0; }
+.fle-activity .fle-document { padding: 2mm 4mm; border: 1px solid var(--fle-ink); border-radius: 2mm; background: color-mix(in srgb,var(--fle-ink) 9%,white); margin: 2mm 0; }
 .fle-activity:is(.fle-guide,.fle-task) { gap: 3mm; }
 .fle-activity:is(.fle-guide,.fle-task) h3 { color: #1d4e89; margin-bottom: 1mm; }
 .fle-activity.fle-text, .fle-activity.fle-write { gap: 10mm; }
@@ -72,7 +72,7 @@ html.has-page-border .worksheet-sheet[data-worksheet-domain^="fle-"]::before {
 .fle-activity .fle-num { color:var(--fle-ink); font-weight:800; }
 .fle-activity figcaption .fle-blank { min-width:3em; }
 .fle-activity .fle-blank { display:inline-block; min-width:6em; vertical-align:baseline; border-bottom:1.4px solid var(--fle-ink); }
-.is-fle-page .fle-activity :is(.fle-line,.fd-write,.fq-write,.ft-line,.ft-grid .ft-key,.fle-label-line span,.reg-cloze strong,.health-gap span,.phrase-write-line) {
+.is-fle-page .fle-activity :is(.fle-line,.fd-write,.fq-write,.ft-grid .ft-key,.fle-label-line span,.reg-cloze strong,.health-gap span,.phrase-write-line) {
   border-bottom-color:var(--fle-ink);
 }
 /* Les traits restent dans la colonne de réponse, même à la largeur maximale.

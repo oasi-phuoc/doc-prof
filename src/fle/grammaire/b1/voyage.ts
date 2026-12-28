@@ -16,8 +16,8 @@ passer|monter|tomber|rentrer|parvenir
 `)
 export const future = series(
   'b1-l03-1',
-  'Une étape sera déjà terminée avant la suivante. Pour la première, mets avoir ou être au futur. Ajoute le participe passé.',
-  'Indique les deux étapes. Mets la première au futur antérieur.',
+  'Une étape sera déjà terminée avant la suivante. Pour la première, mettez avoir ou être au futur. Ajoutez le participe passé.',
+  'Indiquez les deux étapes. Mettez la première au futur antérieur.',
   lines(`
 nous/acheté les billets/on choisira les places|tu/reçu ton visa/tu réserveras le vol|le taxi/franchi le col/je te rappellerai|vous/posé vos sacs/le guide viendra|la neige/cessé/on dégagera la piste
 le train/quitté Sion/le café ouvrira|nous/trouvé un abri/je sortirai la carte|les douaniers/vérifié le coffre/on repartira|le bateau/accosté/les vélos débarqueront|tu/bouclé ta valise/je la pèserai
@@ -61,7 +61,7 @@ les valises/*passées au contrôle/prenez un chariot|la cheffe/*montée à bord/
         '.',
       [past + ' ' + pp, (n === 4 ? aux.slice(0, -1) + 'ont' : aux) + ' ' + pp],
       first + '. Puis ' + b + '.',
-      'Commence par « ' + prefix + ' ». Utilise le futur antérieur.',
+      'Commencez par « ' + prefix + ' ». Utilisez le futur antérieur.',
       first + '. Et après ?',
       infinitives[i],
       'Avec « ' +
@@ -77,8 +77,8 @@ les valises/*passées au contrôle/prenez un chariot|la cheffe/*montée à bord/
 
 export const condition = series(
   'b1-l03-2',
-  'Pour imaginer une autre situation, mets l’imparfait après si. Mets le résultat au conditionnel présent.',
-  'Imagine une autre issue avec si. Garde la condition et ajoute un résultat.',
+  'Pour imaginer une autre situation, mettez l’imparfait après si. Mettez le résultat au conditionnel présent.',
+  'Imaginez une autre issue avec si. Gardez la condition et ajoutez un résultat.',
   lines(`
 le bus/avait du retard/je prendrais le tram|tu/savais nager/on louerait un canoë|la route/était libre/ils passeraient par le col|nous/perdions le billet/il faudrait repayer|vous/restiez ce soir/je préparerais le canapé
 la pluie/cessait/on camperait ici|on/trouvait un guide/je tenterais ce sommet|tu/pouvais conduire/je me reposerais|les prix/baissaient/elle voyagerait en juin|le quai/changeait/le panneau clignoterait
@@ -120,7 +120,7 @@ on/mangeait avant le départ/le trajet serait plus agréable|tu/réservais une c
       'Si ' + s + ' [' + v + ']' + tail + ', ' + b + '.',
       [v.replace(/(aient|iez|ions|ais|ait)$/, (x) => (x === 'ait' ? 'aient' : 'ait')), inf],
       cap(s) + ' / ' + inf + tail + '. ' + cap(b) + '.',
-      'Relie avec « si » et garde le résultat.',
+      'Reliez avec « si » et gardez le résultat.',
       'Hypothèse · ' + s + ' / ' + inf + tail + '. Quelle conséquence ?',
       inf,
       'Après « si », « ' + v + ' » est à l’imparfait. Le résultat est au conditionnel.',

@@ -12,7 +12,7 @@ export const lesson1 = {
     situation: "À Sion, ton lave-linge est en panne. Tu as 200 francs et tu ne peux pas transporter la machine.",
     material: "Dessiner deux étiquettes de prix. Cacher les frais de livraison, puis les révéler. Demander si le choix change.",
     heading: "La taille et la couleur",
-    rule: "Petit et grand se placent souvent avant le nom. La couleur vient après. Accorde l’adjectif avec le nom.",
+    rule: "Petit et grand se placent souvent avant le nom. La couleur vient après. Accordez l’adjectif avec le nom.",
     example: "Un petit four noir. Une petite cafetière noire.",
     phrases: [
       ["Quel appareil cherches-tu ?", "Un grand frigo blanc."],
@@ -34,7 +34,7 @@ export const lesson1 = {
       ["Quelle information permet de comparer deux offres en francs ?", "Le prix."],
     ],
     roles: [
-      "Tu as 200 francs. Demande le prix des deux machines et la livraison à Sion.",
+      "Vous avez 200 francs. Demandez le prix des deux machines et la livraison à Sion.",
       "La petite coûte 150 francs plus 60 de livraison. La grande coûte 190 francs, livraison comprise.",
     ],
     dialogue: [
@@ -49,7 +49,7 @@ export const lesson1 = {
       "Je préfère la grande. Elle entre dans mon budget.",
       "D’accord. Vérifions ses dimensions avant la commande.",
     ],
-    transfer: "Décris deux appareils et dis lequel tu préfères.",
+    transfer: "Décrivez deux appareils et dites lequel vous préférez.",
     model: "Je préfère le petit four noir à la grande cuisinière blanche.",
     check: [
       "Je distingue neuf et d’occasion.",
@@ -58,7 +58,7 @@ export const lesson1 = {
     ],
     task: {
       title: "Je compare deux offres",
-      instruction: "Tu as 200 francs. Tu as besoin d’une livraison. Compare les offres de ce magasin.",
+      instruction: "Vous avez 200 francs. Vous avez besoin d’une livraison. Comparez les offres de ce magasin.",
       document: [
         ["Lave-linge", "Prix", "Livraison", "Garantie"],
         ["Petit blanc", "150 francs", "60 francs", "3 mois"],
@@ -80,7 +80,7 @@ export const lesson1 = {
           ["Quand peux-tu le tester ?", "Samedi matin."],
           ["Que dois-tu organiser ?", "Le transport."],
         ],
-        "Écris au vendeur. Décris le four, propose une heure et explique comment tu le transporteras.",
+        "Écrivez au vendeur. Décrivez le four, proposez une heure et expliquez comment vous le transporterez.",
         "Votre petit four gris m’intéresse. Je peux venir samedi à 10 h. Je voudrais le tester. Mon frère viendra avec sa voiture.",
       ],
       [
@@ -92,7 +92,7 @@ export const lesson1 = {
           ["Pourquoi le bruit compte-t-il dans ce studio ?", "On dort dans la même pièce."],
           ["Quel sera le prix total du blanc livré ?", "195 francs."],
         ],
-        "Conseille un modèle à ton colocataire. Compare les délais, le bruit et les prix. Demande son accord.",
+        "Conseillez un modèle à votre colocataire. Comparez les délais, le bruit et les prix. Demandez son accord.",
         "Les deux frigos coûtent 170 francs. Le gris est livré gratuitement. Il arrive trop tard pour nous. Un client le trouve aussi bruyant. Le blanc est silencieux et peut arriver vendredi. Avec la livraison, il coûte 195 francs. Tu es d’accord pour choisir le blanc ?",
       ],
     ],
@@ -131,8 +131,8 @@ export const lesson1 = {
       ["Quel objet sert à porter tes achats ?", "Un sac de course."],
     ],
     roles: [
-      "Tu rapportes une lampe noire. Tu avais demandé une lampe verte. Tu as le ticket.",
-      "Il reste une lampe verte en vitrine. Vérifie le ticket et propose de tester la lampe avant l’échange.",
+      "Vous rapportez une lampe noire. Vous aviez demandé une lampe verte. Vous avez le ticket.",
+      "Il reste une lampe verte en vitrine. Vérifiez le ticket et proposez de tester la lampe avant l’échange.",
     ],
     dialogue: [
       "Bonjour, je voudrais échanger cette lampe.",
@@ -146,7 +146,7 @@ export const lesson1 = {
       "Oui, merci. Elle fonctionne. Je prends celle-ci.",
       "Très bien. Je vous donne un nouveau ticket.",
     ],
-    transfer: "Décris l’objet reçu et celui que tu avais demandé.",
+    transfer: "Décrivez l’objet reçu et celui que vous aviez demandé.",
     model: "J’ai reçu deux lampes noires. Je voulais deux lampes vertes.",
     check: [
       "Je reconnais les objets de la caisse.",
@@ -155,7 +155,7 @@ export const lesson1 = {
     ],
     task: {
       title: "Je vérifie mon ticket",
-      instruction: "Tu as pris une lampe verte, une ampoule et un sac. Tu lis le ticket avant de quitter le magasin.",
+      instruction: "Vous avez pris une lampe verte, une ampoule et un sac. Vous lisez le ticket avant de quitter le magasin.",
       document: [
         ["Article", "Quantité facturée", "Total"],
         ["Lampe verte", "1", "30 francs"],
@@ -178,7 +178,7 @@ export const lesson1 = {
           ["Où aller ?", "Au premier étage."],
           ["Que faut-il montrer ?", "Le ticket."],
         ],
-        "Indique à un ami comment échanger une lampe achetée hier. Précise le document, le lieu et l’heure limite du samedi.",
+        "Indiquez à un ami comment échanger une lampe achetée hier. Précisez le document, le lieu et l’heure limite du samedi.",
         "Tu peux encore échanger ta lampe. Prends le ticket et la lampe complète. Monte au premier étage. Samedi, arrive avant 16 h.",
       ],
       [
@@ -229,8 +229,8 @@ export const lesson1 = {
       ["Quel papier confirme le paiement ?", "Le reçu."],
     ],
     roles: [
-      "Ton achat coûte 38 francs. Ta carte ne fonctionne pas. Tu proposes un billet de 50 francs.",
-      "Accepte le billet. Rends d’abord 10 francs. Vérifie le montant si la personne le demande.",
+      "Votre achat coûte 38 francs. Votre carte ne fonctionne pas. Vous proposez un billet de 50 francs.",
+      "Acceptez le billet. Rends d’abord 10 francs. Vérifiez le montant si la personne le demande.",
     ],
     dialogue: [
       "Je peux payer par carte ?",
@@ -244,7 +244,7 @@ export const lesson1 = {
       "Merci. J’ai bien mes 12 francs maintenant.",
       "Je vous en prie. Bonne journée !",
     ],
-    transfer: "Décris deux moyens de paiement que tu as sur toi.",
+    transfer: "Décrivez deux moyens de paiement que vous avez sur vous.",
     model: "J’ai une carte bancaire et un petit billet.",
     check: [
       "Je distingue les billets et les pièces.",
@@ -253,7 +253,7 @@ export const lesson1 = {
     ],
     task: {
       title: "Je choisis ma caisse",
-      instruction: "Tu as huit articles et un billet de 50 francs. Ta carte ne fonctionne pas.",
+      instruction: "Vous avez huit articles et un billet de 50 francs. Votre carte ne fonctionne pas.",
       document: [
         ["Caisse", "Paiement", "Limite"],
         ["1", "Carte uniquement", "Sans limite"],
@@ -276,7 +276,7 @@ export const lesson1 = {
           ["Combien manque-t-il ?", "3 francs."],
           ["Où retirer de l’argent ?", "À côté de la banque."],
         ],
-        "Demande à un ami de te prêter la somme manquante. Explique pourquoi et propose un remboursement.",
+        "Demandez à un ami de vous prêter la somme manquante. Expliquez pourquoi et proposez un remboursement.",
         "Le vendeur accepte seulement les espèces. J’ai 5 francs pour un achat de 8 francs. Peux-tu me prêter 3 francs ? Je te rembourse ce soir.",
       ],
       [
@@ -305,7 +305,7 @@ export const lesson1 = {
     situation: "Tu n’étais pas chez toi à la livraison. Tu dois retrouver le colis avant la fin du délai.",
     material: "Donner un avis de passage fictif. Faire entourer le lieu, la date limite et les documents demandés.",
     heading: "Décrire un objet reçu",
-    rule: "Place petit et grand avant le nom. Un mot comme fermé ou abîmé vient après le nom et s’accorde avec lui.",
+    rule: "Placez petit et grand avant le nom. Un mot comme fermé ou abîmé vient après le nom et s’accorde avec lui.",
     example: "Un petit colis fermé. Deux grandes boîtes abîmées.",
     phrases: [
       ["Où est le colis ?", "Au guichet de la poste."],
@@ -327,8 +327,8 @@ export const lesson1 = {
       ["Que laisses-tu pour confirmer la réception ?", "Ta signature."],
     ],
     roles: [
-      "Tu attends un colis à Sion. Tu as l’avis et ta carte. Un coin du carton est abîmé.",
-      "Au guichet, demande les documents. Propose de noter le dommage avant de recueillir la signature.",
+      "Vous attendez un colis à Sion. Vous avez l’avis et votre carte. Un coin du carton est abîmé.",
+      "Au guichet, demandez les documents. Proposez de noter le dommage avant de recueillir la signature.",
     ],
     dialogue: [
       "Bonjour, je viens chercher un colis.",
@@ -342,7 +342,7 @@ export const lesson1 = {
       "Merci. Je signe maintenant ?",
       "Oui, ici. Je vous donne une copie.",
     ],
-    transfer: "Décris la taille et l’état de deux paquets.",
+    transfer: "Décrivez la taille et l’état de deux paquets.",
     model: "Le petit carton est ouvert. La grande enveloppe est fermée.",
     check: [
       "Je lis un avis de passage.",
@@ -351,7 +351,7 @@ export const lesson1 = {
     ],
     task: {
       title: "Je lis mon avis de passage",
-      instruction: "Nous sommes vendredi. Tu finis à 18 h et tu peux passer samedi matin.",
+      instruction: "Nous sommes vendredi. Vous finissez à 18 h et vous pouvez passer samedi matin.",
       document: [
         ["Retrait", "Horaire", "À présenter"],
         ["Poste du Centre, vendredi", "14 h à 17 h", "Avis et pièce d’identité"],
@@ -374,7 +374,7 @@ export const lesson1 = {
           ["Quelle entrée faut-il prendre ?", "Celle du côté des bus."],
           ["Quels documents faut-il montrer ?", "Le message et une pièce d’identité."],
         ],
-        "Demande à une amie de venir avec toi. Explique où, quand et pourquoi tu as besoin d’aide.",
+        "Demandez à une amie de venir avec vous. Expliquez où, quand et pourquoi vous avez besoin d’aide.",
         "Je dois retirer une commande au magasin de la gare. Le colis mesure un mètre. Peux-tu m’aider à le porter ? Retrouvons-nous à 17 h du côté des bus.",
       ],
       [
@@ -386,7 +386,7 @@ export const lesson1 = {
           ["Combien en reste-t-il au point de retrait ?", "Une."],
           ["Quelle plage horaire reste-t-il samedi ?", "De 8 h à midi."],
         ],
-        "Explique à ton colocataire où se trouvent les lampes et propose de partager les deux retraits. Demande une réponse.",
+        "Expliquez à votre colocataire où se trouvent les lampes et proposez de partager les deux retraits. Demandez une réponse.",
         "Nos trois lampes sont arrivées en deux colis. La réception a reçu le premier. Il contient deux lampes. Peux-tu le prendre vendredi avant 16 h ? La dernière lampe est au point de retrait. Je vais la chercher samedi matin avant midi. Est-ce que cela te convient ?",
       ],
     ],
@@ -425,8 +425,8 @@ export const lesson1 = {
       ["Quel document avec des cases faut-il compléter ?", "Le formulaire."],
     ],
     roles: [
-      "Tu appelles pour un téléphone noir en panne. Ta référence est VF3367Y. Tu as déjà changé de câble.",
-      "Vérifie la référence. Demande quel test a été fait. Propose un bon de retour par courriel.",
+      "Vous appelez pour un téléphone noir en panne. Votre référence est VF3367Y. Vous avez déjà changé de câble.",
+      "Vérifiez la référence. Demandez quel test a été fait. Proposez un bon de retour par courriel.",
     ],
     dialogue: [
       "Bonjour, mon nouveau téléphone ne s’allume plus.",
@@ -440,7 +440,7 @@ export const lesson1 = {
       "Merci. Dois-je joindre la facture ?",
       "Oui, mettez une copie dans le colis.",
     ],
-    transfer: "Nomme un appareil neuf et décris sa panne.",
+    transfer: "Nommez un appareil neuf et décrivez sa panne.",
     model: "Mon nouvel ordinateur gris ne démarre plus.",
     check: [
       "Je décris la panne.",
@@ -449,7 +449,7 @@ export const lesson1 = {
     ],
     task: {
       title: "Je choisis le bon service",
-      instruction: "Ton appareil a été livré hier. Il ne fonctionne pas. Tu as déjà essayé un autre câble.",
+      instruction: "Votre appareil a été livré hier. Il ne fonctionne pas. Vous avez déjà essayé un autre câble.",
       document: [
         ["Service", "Situation", "À préparer"],
         ["Livraison", "Colis absent", "Numéro de suivi"],
@@ -472,7 +472,7 @@ export const lesson1 = {
           ["Quand aura lieu la réparation ?", "Jeudi."],
           ["Quand et avec quel document peut-on venir ?", "Vendredi après 14 h avec la facture."],
         ],
-        "Réponds pour accepter la réparation, confirmer le jour du retrait et demander le prix.",
+        "Répondez pour accepter la réparation, confirmer le jour du retrait et demander le prix.",
         "Merci pour le test. Je suis d’accord pour changer l’écran. Je passerai vendredi à 15 h avec la facture. Combien coûtera la réparation ?",
       ],
       [

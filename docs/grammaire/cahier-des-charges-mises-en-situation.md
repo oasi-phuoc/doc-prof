@@ -1,5 +1,7 @@
 # Cahier des charges validé · Mises en situation FLE
 
+**Consignes FLE** — Dans toutes les fiches et tous les exercices, adressez-vous aux élèves avec « vous ». Employez l’impératif pluriel (« Choisissez », « Écrivez », « Entourez »). Gardez le registre naturel des dialogues, des transcriptions et des phrases à étudier. Le titre du type d’exercice reste court et la consigne complète figure sur la fiche.
+
 [Catalogue et suivi](../mises-en-situation.md) · [Achats et Transport](../trame-achats-transport.md) · [Charte des images](charte-images-fle.md) · [Fiche de conception à copier](modele-mise-en-situation.md)
 
 Ce document définit la cible pour A1, A2 et B1. Le catalogue indique les parcours réellement disponibles. Une fonctionnalité décrite ici peut rester à développer. Conserver les fiches publiées et leurs identifiants lors de chaque évolution.

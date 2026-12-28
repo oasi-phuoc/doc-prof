@@ -153,7 +153,7 @@ export const nextPerson = (p: Person, offset = 1) => people[(people.indexOf(p) +
 export const spell = (p: Person) => [...p.first.toUpperCase()].join(', ')
 export const spellingScript = (p: Person) => `Voici mon prénom. ${spell(p)}. Je répète. ${spell(p)}.`
 
-export const portraitPrompt = 'Quelle phrase correspond à la fiche ? Entoure-la.'
+export const portraitPrompt = 'Quelle phrase correspond à la fiche ? Entourez-la.'
 export const portrait = (p: Person) => 'Je suis ' + p.job + '. Je parle ' + p.language + '.'
 
 export function registration(p: Person) {
@@ -179,11 +179,11 @@ export function registration(p: Person) {
     ] }
   const situation = { id, image: '/lib/images/grammaire/fle/a1-l01-2-usage-2.webp',
     alt: 'Deux personnes montrent leurs badges en classe.',
-    intro: `Au cours de français à ${town}, un prénom manque sur un badge. Écoute la personne à l’accueil.`,
+    intro: `Au cours de français à ${town}, un prénom manque sur un badge. Écoutez la personne à l’accueil.`,
     roleA: p.roleA,
     roleB: p.roleB,
     oralModel: p.dialogue.join(' — '),
-    writing: 'Complète la fiche et le badge du cours de français.',
+    writing: 'Complétez la fiche et le badge du cours de français.',
     writtenModel: `Je m’appelle ${first} ${last}. J’ai ${age} ans. Je suis ${job}.`,
   }
   return { message, reading, situation }

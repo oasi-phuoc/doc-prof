@@ -15,7 +15,7 @@ export const lesson11 = {
     situation: "Un client ne peut pas lire les petits caractères de la carte.",
     material: "Afficher un menu avec ses suppléments. Donner un budget différent à chaque table.",
     heading: "Depuis, pendant, il y a et dans",
-    rule: "Depuis indique un début et une action qui continue. Pendant donne une durée. Il y a situe un moment passé et dans annonce un moment futur.",
+    rule: "Depuis indiquez un début et une action qui continue. Pendant donne une durée. Il y a situe un moment passé et dans annonce un moment futur.",
     example: "La soupe est au menu depuis lundi.",
     phrases: [
       ["Depuis quand proposez-vous ce menu ?", "Depuis lundi."],
@@ -36,7 +36,7 @@ export const lesson11 = {
       ["Quel mot de la fiche correspond à « finir le repas avec un fruit » ?", "la pomme"],
       ["Quel mot de la fiche correspond à « prendre la commande des clients » ?", "le serveur"],
     ],
-    roles: ["Réserve pour deux et demande une carte facile à lire.", "Propose une place et explique le prix du menu."],
+    roles: ["Réservez pour deux et demandez une carte facile à lire.", "Proposez une place et expliquez le prix du menu."],
     dialogue: [
       "Bonjour, je voudrais réserver une table pour ma fille et moi.",
       "Vous arrivez dans combien de temps ?",
@@ -49,7 +49,7 @@ export const lesson11 = {
       "J’ai oublié mes lunettes. Avez-vous une carte en gros caractères ?",
       "Oui, je vous en apporterai une à table.",
     ],
-    transfer: "Dis depuis quand un plat est proposé.",
+    transfer: "Dites depuis quand un plat est proposé.",
     model: "La soupe est au menu depuis lundi.",
     check: [
       "Je demande ce que comprend un menu et je réserve une table.",
@@ -58,7 +58,7 @@ export const lesson11 = {
     ],
     task: {
       title: "Commander sans viande",
-      instruction: "Tu ne manges pas de viande et tu as 20 francs pour un menu et une boisson.",
+      instruction: "Vous ne mangez pas de viande et vous avez 20 francs pour un menu et une boisson.",
       document: [
         ["Produit", "Contenu", "Prix"],
         ["Menu du jour", "Poulet et riz", "16 francs"],
@@ -82,7 +82,7 @@ export const lesson11 = {
           ["Quel est son prix ?", "18 francs."],
           ["Quel est le dessert ?", "Un fruit."],
         ],
-        "Présente le menu à une amie végétarienne. Précise le prix, les plats et les horaires.",
+        "Présentez le menu à une amie végétarienne. Précisez le prix, les plats et les horaires.",
         "Depuis lundi, le restaurant propose un menu à 18 francs. On sert une soupe, un plat de légumes et un fruit. Les boissons sont en supplément. Le service dure de midi à 14 h.",
       ],
       [
@@ -94,7 +94,7 @@ export const lesson11 = {
           ["Quelle carte demande-t-il ?", "Une carte en gros caractères."],
           ["Combien coûtent deux menus sans boisson ?", "36 francs."],
         ],
-        "Confirme au client sa réservation. Prévois une solution pour lire la carte et indique le coût du repas à deux sans boissons.",
+        "Confirmez au client sa réservation. Prévois une solution pour lire la carte et indiquez le coût du repas à deux sans boissons.",
         "Bonjour, votre table pour deux est réservée près de la fenêtre. Nous vous attendons dans vingt minutes. Nous avons une carte en gros caractères. Le menu végétarien coûte 18 francs par personne. Il comprend une soupe, des légumes et un fruit. Pour vous et votre fille, cela fera 36 francs. Les boissons seront en supplément.",
       ],
     ],
@@ -114,7 +114,7 @@ export const lesson11 = {
     situation: "Ton groupe est libre de midi à 13 h et une personne ne mange pas de viande.",
     material: "Tracer une ligne entre midi et 13 h. Faire y placer la commande, le service et le départ.",
     heading: "Depuis, pendant, il y a et dans",
-    rule: "Depuis indique un début et une action qui continue. Pendant donne une durée. Il y a situe un moment passé et dans annonce un moment futur.",
+    rule: "Depuis indiquez un début et une action qui continue. Pendant donne une durée. Il y a situe un moment passé et dans annonce un moment futur.",
     example: "Le repas sera prêt dans vingt minutes.",
     phrases: [
       ["Dans combien de temps le plat sera-t-il prêt ?", "Dans vingt minutes."],
@@ -135,7 +135,7 @@ export const lesson11 = {
       ["Quel mot de la fiche correspond à « vérifier le temps qui reste » ?", "l’horloge"],
       ["Quel mot de la fiche correspond à « choisir un plat froid de feuilles vertes » ?", "la salade"],
     ],
-    roles: ["Propose une adresse et demande le temps d’attente.", "Compare le café et le buffet et vérifie le plat végétarien."],
+    roles: ["Proposez une adresse et demandez le temps d’attente.", "Comparez le café et le buffet et vérifiez le plat végétarien."],
     dialogue: [
       "On a une heure pour manger. Où allons-nous ?",
       "L’Auberge propose un buffet à 13 h.",
@@ -148,7 +148,7 @@ export const lesson11 = {
       "Il nous restera quarante minutes pour manger.",
       "Ça nous suffit. Je réserve une table.",
     ],
-    transfer: "Annonce le temps d’attente pour le repas.",
+    transfer: "Annoncez le temps d’attente pour le repas.",
     model: "Le repas sera prêt dans vingt minutes.",
     check: [
       "Je choisis où déjeuner selon le temps disponible.",
@@ -157,7 +157,7 @@ export const lesson11 = {
     ],
     task: {
       title: "Déjeuner avant de repartir",
-      instruction: "Tu commandes à midi et tu dois partir à 13 h. Il te faut au moins 30 minutes pour manger.",
+      instruction: "Vous commandez à midi et vous devez partir à 13 h. Il vous faut au moins 30 minutes pour manger.",
       document: [
         ["Plat", "Attente", "Viande"],
         ["Salade", "10 minutes", "Oui"],
@@ -180,7 +180,7 @@ export const lesson11 = {
           ["Quand ouvre le buffet de l’Auberge ?", "À 13 h."],
           ["Quel restaurant semble convenir au groupe ? Pourquoi ?", "Le Café du Parc sert un plat végétarien dès midi."],
         ],
-        "Propose une adresse au groupe et justifie ton choix par les horaires et le menu.",
+        "Proposez une adresse au groupe et justifiez votre choix par les horaires et le menu.",
         "Allons au Café du Parc à midi. Il sert un plat sans viande. Le buffet de l’Auberge ne commence qu’à 13 h. Ce sera trop tard pour nous.",
       ],
       [

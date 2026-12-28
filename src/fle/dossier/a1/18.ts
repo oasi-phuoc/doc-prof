@@ -21,7 +21,7 @@ export const lesson18 = {
     situation: "À l’hôtel, vous êtes deux pour deux nuits. Une personne ne peut pas monter les escaliers.",
     material: "Préparer deux fiches avec étage, prix et nombre de lits.",
     heading: "Demander où",
-    rule: "La question « où » porte sur un lieu. Pour répondre, indique le bâtiment, l’étage ou un repère proche.",
+    rule: "La question « où » porte sur un lieu. Pour répondre, indiquez le bâtiment, l’étage ou un repère proche.",
     example: "Où est la chambre ? Au premier étage, près de l’ascenseur.",
     phrases: [
       ["Où voulez-vous dormir ?", "À l’hôtel."],
@@ -41,11 +41,11 @@ export const lesson18 = {
       ["Comment monter sans prendre l’escalier ?", "En ascenseur."],
       ["Que fais-tu à l’avance pour être sûr d’avoir une chambre ?", "Une réservation."],
     ],
-    transfer: "Demande une chambre et vérifie où elle se trouve.",
+    transfer: "Demandez une chambre et vérifiez où elle se trouve.",
     model: "Je voudrais une chambre double. Elle est à quel étage ?",
     roles: [
-      "Tu voyages à deux du vendredi au dimanche. Demande une chambre accessible sans escalier et vérifie le prix total.",
-      "Propose une double au deuxième étage à 100 francs la nuit. L’ascenseur fonctionne. Vérifie les dates et le tarif.",
+      "Vous voyagez à deux du vendredi au dimanche. Demandez une chambre accessible sans escalier et vérifiez le prix total.",
+      "Proposez une double au deuxième étage à 100 francs la nuit. L’ascenseur fonctionne. Vérifiez les dates et le tarif.",
     ],
     dialogue: [
       "Bonjour, je voudrais une chambre pour deux.",
@@ -73,7 +73,7 @@ export const lesson18 = {
           ["Où mange-t-on le matin ?", "Au jardin."],
           ["Jusqu’à quelle heure le petit déjeuner est-il servi ?", "Jusqu’à neuf heures."],
         ],
-        "Demande une chambre pour deux nuits.",
+        "Demandez une chambre pour deux nuits.",
         "Bonjour, je cherche une chambre. Je reste deux nuits. Quel est le prix ?",
       ],
       [
@@ -85,7 +85,7 @@ export const lesson18 = {
           ["Quel est leur prix total pour deux nuits ?", "220 francs."],
           ["Avant quel moment faut-il confirmer les chambres ?", "Avant ce soir."],
         ],
-        "Réponds à l’hôtel pour toi et ta mère. Justifie ton choix et vérifie le coût du séjour et l’étage.",
+        "Répondez à l’hôtel pour vous et votre mère. Justifiez votre choix et vérifiez le coût du séjour et l’étage.",
         "Bonjour, nous restons deux nuits. Ma mère ne peut pas monter les escaliers. Comme l’ascenseur est en panne, je réserve les deux chambres simples. Elles sont bien au rez-de-chaussée ? Le total est de 220 francs pour nous deux ?",
       ],
     ],
@@ -108,7 +108,7 @@ export const lesson18 = {
     situation: "Au camping, tu réserves un chalet. Vous partez en randonnée chaque midi.",
     material: "Préparer trois cartes représentant les repas de la journée.",
     heading: "Où et quand prendre les repas",
-    rule: "Demande « où » pour le lieu et « quand » pour le moment. La demi-pension comprend deux repas, la pension complète en comprend trois.",
+    rule: "Demandez « où » pour le lieu et « quand » pour le moment. La demi-pension comprend deux repas, la pension complète en comprend trois.",
     example: "Où prend-on le petit déjeuner ? Au restaurant du camping.",
     phrases: [
       ["Quand mange-t-on ?", "À sept heures."],
@@ -128,11 +128,11 @@ export const lesson18 = {
       ["Quelle formule comprend trois repas ?", "La pension complète."],
       ["Quelle formule comprend deux repas par jour ?", "La demi-pension."],
     ],
-    transfer: "Demande le lieu et l’heure du petit déjeuner.",
+    transfer: "Demandez le lieu et l’heure du petit déjeuner.",
     model: "Où sert-on le petit déjeuner et à quelle heure ?",
     roles: [
-      "Tu dors dans un chalet et tu manges dehors à midi. Demande une formule adaptée ainsi que le lieu et l’heure des repas.",
-      "Propose deux ou trois repas. En demi-pension, on mange à 7 h et à 19 h au restaurant du camping.",
+      "Vous dormez dans un chalet et vous mangez dehors à midi. Demandez une formule adaptée ainsi que le lieu et l’heure des repas.",
+      "Proposez deux ou trois repas. En demi-pension, on mange à 7 h et à 19 h au restaurant du camping.",
     ],
     dialogue: [
       "Bonjour, les repas sont compris ?",
@@ -172,7 +172,7 @@ export const lesson18 = {
           ["Combien économise-t-on par rapport à la pension complète ?", "12 francs par personne."],
           ["De combien de temps dispose-t-on entre le retour et le repas du soir ?", "D’une heure."],
         ],
-        "Recommande une formule au groupe. Explique les horaires, le prix et ce qu’il faut prévoir pour midi.",
+        "Recommandez une formule au groupe. Expliquez les horaires, le prix et ce qu’il faut prévoir pour midi.",
         "Prenons la demi-pension à 68 francs. Elle comprend le matin et le soir. À midi, nous sommes loin du refuge et il ne donne pas de panier. Apportez un sandwich. Nous rentrons à 18 h, une heure avant le repas.",
       ],
     ],
@@ -192,7 +192,7 @@ export const lesson18 = {
     situation: 'Tu as quitté ton hôtel à Loèche-les-Bains. Dans le car, tu ne trouves plus tes lunettes. Appelle la réception.',
     material: 'Six cartes de meubles et une paire de lunettes.',
     heading: 'Où est l’objet ?',
-    rule: 'Pour situer un objet, nomme un repère. Dis devant ou derrière le lit, à côté de la lampe, à droite du miroir ou entre deux meubles.',
+    rule: 'Pour situer un objet, nommez un repère. Dites devant ou derrière le lit, à côté de la lampe, à droite du miroir ou entre deux meubles.',
     phrases: [
       ['Où est la lampe ?', 'À gauche du lit.'],
       ['Et le miroir ?', 'À droite de la porte.'],
@@ -212,7 +212,7 @@ export const lesson18 = {
       ['Que faut-il allumer pour lire le soir ?', 'La lampe.'],
       ['Dans quoi peut-on voir son visage ?', 'Dans le miroir.'],
     ],
-    roles: ['Tu étais dans la chambre 14. Tu as laissé tes lunettes rouges près de la lampe. Demande où les récupérer.', 'Tu trouves deux paires près de la lampe. Demande la couleur. Garde la bonne paire à la réception jusqu’à 18 h.'],
+    roles: ['Vous étiez dans la chambre 14. Vous avez laissé vos lunettes rouges près de la lampe. Demandez où les récupérer.', 'Vous trouvez deux paires près de la lampe. Demandez la couleur. Gardez la bonne paire à la réception jusqu’à 18 h.'],
     example: 'À gauche du lit.',
     dialogue: [
       'Hôtel des Bains, bonjour.',
@@ -227,7 +227,7 @@ export const lesson18 = {
       'Merci, à tout à l’heure.',
     ],
     check: ['Je nomme trois meubles.', 'Je situe un objet.', 'Je donne le numéro de chambre et deux indices.'],
-    transfer: 'Ta montre est derrière la lampe à droite du lit. Aide la personne qui la cherche.',
+    transfer: 'Votre montre est derrière la lampe à droite du lit. Aidez la personne qui la cherche.',
     model: 'Regardez à droite du lit. La montre est derrière la lampe.',
     readings: [
       [
@@ -238,8 +238,8 @@ export const lesson18 = {
           ['Où est la couverture ?', 'Sur le fauteuil.'],
           ['Où est le bouton ?', 'Derrière le lit.'],
         ],
-        'Indique à ton ami où prendre un oreiller et comment allumer la lumière.',
-        'Prends un oreiller dans l’armoire. Appuie sur le bouton derrière le lit.',
+        'Indiquez à votre ami où prendre un oreiller et comment allumer la lumière.',
+        'Prenez un oreiller dans l’armoire. Appuie sur le bouton derrière le lit.',
       ],
       [
         'Réponse du service des objets trouvés',
@@ -270,7 +270,7 @@ export const lesson18 = {
     situation: 'À l’office du tourisme de Champex-Lac, tu cherches une balade courte près de l’eau. Tu voyages avec une personne qui marche peu.',
     material: 'Une carte de Suisse et deux idées de promenade.',
     heading: 'Près du lac ou au bord de la forêt ?',
-    rule: 'Pour situer un lieu, dis près du lac, près de la rivière ou près de l’eau. Entre demande deux repères. Le chemin passe entre la forêt et le village.',
+    rule: 'Pour situer un lieu, dites près du lac, près de la rivière ou près de l’eau. Entre demande deux repères. Le chemin passe entre la forêt et le village.',
     phrases: [
       ['Où est le chalet ?', 'Entre la forêt et le village.'],
       ['Où passe le chemin ?', 'Au bord du lac.'],
@@ -290,7 +290,7 @@ export const lesson18 = {
       ['Quelle grande masse de glace voit-on dans les Alpes ?', 'Le glacier.'],
       ['Quel relief est plus bas que la montagne ?', 'La colline.'],
     ],
-    roles: ['Tu veux marcher trente minutes au maximum près de l’eau. Demande le chemin et répète le lieu de départ.', 'Propose un tour en forêt de cinquante minutes ou une balade de vingt minutes au bord du lac. Le départ est devant le kiosque.'],
+    roles: ['Vous voulez marcher trente minutes au maximum près de l’eau. Demandez le chemin et répétez le lieu de départ.', 'Proposez un tour en forêt de cinquante minutes ou une balade de vingt minutes au bord du lac. Le départ est devant le kiosque.'],
     example: 'Entre la forêt et le village.',
     dialogue: [
       'Bonjour, on aimerait marcher un peu.',
@@ -305,7 +305,7 @@ export const lesson18 = {
       'Oui, juste là.',
     ],
     check: ['Je distingue un lac et une rivière.', 'Je demande une durée.', 'Je choisis un trajet et confirme son départ.'],
-    transfer: 'Décris un camping situé entre la rivière et le village, près du pont.',
+    transfer: 'Décrivez un camping situé entre la rivière et le village, près du pont.',
     model: 'Le camping est entre la rivière et le village. Il est près du pont.',
     readings: [
       [
@@ -316,7 +316,7 @@ export const lesson18 = {
           ['Quand a lieu la promenade ?', 'Le matin.'],
           ['Que voit-on du sommet ?', 'Un petit lac.'],
         ],
-        'Décris à un ami la vue depuis ton logement et propose une promenade.',
+        'Décrivez à un ami la vue depuis votre logement et proposez une promenade.',
         'De ma fenêtre, je vois la forêt. On monte sur la colline demain ?',
       ],
       [
@@ -338,7 +338,7 @@ export const lesson18 = {
 export const tasks18 = {
   'a1-l18': {
     title: 'Je choisis une chambre pour deux nuits',
-    instruction: 'Deux amis arrivent à Brigue le 12 juin et repartent le 14. Ils veulent deux lits séparés. Regarde les nuits disponibles.',
+    instruction: 'Deux amis arrivent à Brigue le 12 juin et repartent le 14. Ils veulent deux lits séparés. Regardez les nuits disponibles.',
     document: [
       ['Chambre', 'Lits', '12 juin', '13 juin'],
       ['11', 'Deux lits simples', 'Libre', 'Occupée'],
@@ -354,7 +354,7 @@ export const tasks18 = {
   },
   'pension': {
     title: 'Je choisis une formule au camping',
-    instruction: 'Tu dors au camping. Tu prends le petit déjeuner et le repas du soir sur place. À midi, tu manges chez des amis. Choisis la formule la moins chère qui convient.',
+    instruction: 'Vous dormez au camping. Vous prenez le petit déjeuner et le repas du soir sur place. À midi, vous mangez chez des amis. Choisissez la formule la moins chère qui convient.',
     document: [
       ['Formule', 'Matin', 'Midi', 'Soir', 'Prix'],
       ['Nuit seule', 'Non', 'Non', 'Non', '25 fr.'],
@@ -370,7 +370,7 @@ export const tasks18 = {
   },
   'chambre': {
     title: 'Je vérifie la chambre à la réception',
-    instruction: 'Tu veux lire au lit et ranger ta veste dans une armoire. Il te faut une lampe près du lit et une armoire.',
+    instruction: 'Vous voulez lire au lit et ranger votre veste dans une armoire. Il vous faut une lampe près du lit et une armoire.',
     document: [
       ['Chambre', 'Lampe', 'Armoire', 'Fauteuil'],
       ['21', 'Près du lit', 'Non', 'Oui'],
@@ -386,7 +386,7 @@ export const tasks18 = {
   },
   'paysages': {
     title: 'Je choisis un paysage pour la classe',
-    instruction: 'La classe veut voir un lac et marcher moins d’une heure. Compare ces trois sorties proposées en Suisse.',
+    instruction: 'La classe veut voir un lac et marcher moins d’une heure. Comparez ces trois sorties proposées en Suisse.',
     document: [
       ['Région', 'Lieu', 'Paysage', 'Marche'],
       ['Alpes', 'Aletsch', 'Glacier', '50 min'],

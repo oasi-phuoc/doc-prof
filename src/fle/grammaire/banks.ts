@@ -7,8 +7,8 @@ import { invitations } from './invitations'
 
 const banks = [
   ...a1Banks,
-  makeBank('identite', 'Regarde de qui on parle. Pour le nom, tu peux dire « je m’appelle ». Pour l’âge, dis « j’ai ».', 'Écris une phrase. Tu peux inventer.', identity),
-  makeBank('a1-l03', 'Place ne avant le verbe et pas après. Devant une voyelle, ne devient n’. Je viens → Je ne viens pas.', 'Réponds par une phrase avec ne … pas.', invitations),
+  makeBank('identite', 'Regardez de qui on parle. Pour le nom, vous pouvez dire « je m’appelle ». Pour l’âge, dites « j’ai ».', 'Écrivez une phrase. Vous pouvez inventer.', identity),
+  makeBank('a1-l03', 'Placez ne avant le verbe et pas après. Devant une voyelle, ne devient n’. Je viens → Je ne viens pas.', 'Répondez par une phrase avec ne … pas.', invitations),
   ...a2Banks,
   ...b1Banks,
 ]

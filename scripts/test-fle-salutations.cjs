@@ -264,7 +264,7 @@ for (const [unit,verb,agreement,example] of [
       assert.equal(html.match(/class="fd-verb-choices"/g).length,6)
       continue
     }
-    assert.ok(html.includes(index<2?title:agreement),html.slice(0,250))
+    assert.equal(html.includes(index<2?title:agreement),index%2===0,html.slice(0,250))
     if(index===2) assert.ok(html.includes(example))
     if(index%2) {
       assert.equal((html.match(/data-case=/g)||[]).length,5)

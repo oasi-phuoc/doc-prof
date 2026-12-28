@@ -1,4 +1,3 @@
-import { pageCounts } from '@/fle/fide/catalogue'
 import { libelleMot } from '@/fle/vocabulaire/articles'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { writingBank } from '@/fle/ecriture/bank'
@@ -55,10 +54,6 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
   }
   const [checked,setChecked] = useState(initial)
   const [settings,setSettings] = useState<Record<string,Partial<Training>>>({})
-  const [aids,setAids] = useState<Record<string,boolean>>({
-    'vocabulaire-11': current.id==='vocabulaire-11' && block.fleDossier?.training?.help==='guide',
-    'vocabulaire-36': current.id!=='vocabulaire-36' || block.fleDossier?.training?.help!=='autonome',
-  })
   const hasReadings = !!readingBank(unit)
   const hasLevels = hasReadings || !!writingBank(unit || menu.topic)
   const availableFormats = readingFormats(unit)
@@ -101,7 +96,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
     }
     for (const [,group] of groups) for (const item of group) if (checked.has(item.id)) {
       const options = settings[item.id]
-      picks.push({id:item.id,...options,...(options && 'textIndex' in options && {textIndex:options.textIndex ?? null}),aid:item.options?.training?.sequence ? aids[item.id] : undefined})
+      picks.push({id:item.id,...options,...(options && 'textIndex' in options && {textIndex:options.textIndex ?? null})})
     }
   }
   if (review && checked.has(review.id)) picks.push({id:review.id})
@@ -187,8 +182,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
             {numbers.map(skill=>{
               const max = banks[skill].length
               return <label key={skill}>
-                <span>{parts[skill]}<small>{max} support{max>1?'s':''} disponible{max>1?'s':''}</small>
-                  {skill==='PO' && <small>Situation illustrée, rôles A et B et cartes à découper</small>}</span>
+                <span>{parts[skill]}</span>
                 <input type="number" min={0} max={max} step={1} aria-label={parts[skill]} value={counts[skill] || ''}
                   placeholder="0" onChange={e=>changeCount(skill,e.target.valueAsNumber)}/>
               </label>
@@ -200,7 +194,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
               {group.map(item=><Fragment key={item.id}>
                 <label>
                   <input type="checkbox" checked={checked.has(item.id)} onChange={e=>toggle([item],e.target.checked)}/>
-                  <span>{item.label}{item.options?.fide && <small className="fide-hint">{pageCounts(item.options.fide).student} feuilles élève · Plan de cours avec le corrigé</small>}</span>
+                  <span>{item.label}</span>
                 </label>
                 {checked.has(item.id) && item.options?.etre && <EtreSettings format={item.options.etre} label={item.label}
                   quantity={settings[item.id]?.quantity ?? (current.id===item.id ? block.fleDossier?.practiceQuantity : undefined)}
@@ -209,12 +203,6 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
                   <TrainingSettings showQuantity={false} unit={unit} words={words} label={item.label}
                     training={{...item.options.training,...(current.id===item.id && block.fleDossier?.training),...settings[item.id]}}
                     update={patch=>setSettings({...settings,[item.id]:{...settings[item.id],...patch}})}/>}
-                {checked.has(item.id) && item.options?.training?.sequence && item.id in aids &&
-                  <select className="fle-pick-aid" aria-label={item.id==='vocabulaire-11'?'Aide pour les définitions':'Aide pour les phrases'}
-                    value={aids[item.id]?'yes':'no'} onChange={e=>setAids({...aids,[item.id]:e.target.value==='yes'})}>
-                    <option value="no">Sans aide</option>
-                    <option value="yes">{item.id==='vocabulaire-11'?'Avec la première lettre':'Avec l’image'}</option>
-                  </select>}
               </Fragment>)}
             </div>
           })}

@@ -1,5 +1,7 @@
 # Cahier des charges — théorie de grammaire en FALC
 
+**Consignes FLE** — Dans toutes les fiches et tous les exercices, adressez-vous aux élèves avec « vous ». Employez l’impératif pluriel (« Choisissez », « Écrivez », « Entourez »). Gardez le registre naturel des dialogues, des transcriptions et des phrases à étudier. Le titre du type d’exercice reste court et la consigne complète figure sur la fiche.
+
 ## Mise en page de référence
 
 La version actuelle part des règles, exemples et tableaux du commit [51fee5444](https://github.com/oasi-phuoc/doc-prof/commit/51fee5444). Les fiches partagent la police Andika, le titre centré et les cadres d’Additions. L’en-tête rassemble l’objectif et les mots essentiels. Le texte courant est noir. Les cadres sont noirs et les termes à repérer reprennent la couleur du thème. « Je retiens » synthétise la leçon dans un cadre transparent.
@@ -64,7 +66,7 @@ Le titre est centré et l’en-tête apparaît sur la première page. Chaque cad
 | Expliquer les mots de grammaire | Introduire le mot au moment où l’élève en a besoin. Donner une définition ou une question de repérage, suivie d’un exemple. Garder ensuite le même terme. Inclure les notions utiles à l’exercice associé, comme « complément d’objet direct », avec la forme longue avant le sigle. |
 | Garder une règle exacte | Préciser le cas traité. Donner un exemple à chaque exception importante et indiquer le lien avec les règles voisines lorsque nécessaire. L’exemple résolu indique aussi comment trouver la forme. |
 | Montrer l’usage | Lorsqu’une fiche enseigne l’oral familier, la politesse ou la différence entre oral et écrit, signaler le contexte avec des mots simples et montrer une phrase pour chaque usage existant. |
-| S’adresser directement à l’élève | Utiliser « tu » pour les consignes ou « je » pour le but que l’élève se donne. Choisir des interlocuteurs et des référents explicites. Préférer une mise en situation brève que le public peut comprendre sans connaître les habitudes locales. |
+| S’adresser directement à l’élève | Utiliser « vous » pour les consignes ou « je » pour le but que l’élève se donne. Choisir des interlocuteurs et des référents explicites. Préférer une mise en situation brève que le public peut comprendre sans connaître les habitudes locales. |
 | Adapter la charge de lecture | Au pré-A1/A1, donner un modèle très court, nommer les objets et espacer les étapes. En A2/B1, garder les raisonnements complets et les construire en plusieurs étapes courtes. Conserver les niveaux associés aux fiches à plusieurs publics. |
 
 Le titre, l’exemple et la règle forment le socle de chaque notion. L’auteur choisit la suite selon le besoin. Une conjugaison peut se lire dans un petit tableau. Un placement de pronom peut se voir dans deux phrases successives. Un accord peut demander des étapes numérotées et un encadré « Attention ». Un essai bref avec réponse peut aider l’élève à vérifier sa lecture. Les intitulés « Je regarde », « Je retiens » et « J’explique » sont facultatifs et leur ordre est libre. Les fiches qui les utilisent déjà restent lisibles dans les versions enregistrées. [Cadre FALC du projet](../../.claude/skills/falc/SKILL.md) · [Les règles du FALC](https://falc.unapei.org/quest-ce-que-le-falc/les-regles-du-falc/)

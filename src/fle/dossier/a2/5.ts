@@ -14,7 +14,7 @@ export const lesson5 = {
     situation: "Une équipe doit filmer deux producteurs avant la fin du marché.",
     material: "Préparer une carte de presse et une grille des programmes. Faire noter les deux diffusions.",
     heading: "Le passé composé avec être",
-    rule: "Avec aller, venir, arriver et partir, utilise être au présent. Accorde le participe passé avec le sujet.",
+    rule: "Avec aller, venir, arriver et partir, utilisez être au présent. Accordez le participe passé avec le sujet.",
     example: "Les producteurs sont arrivés au marché.",
     phrases: [
       ["Où sont passés les producteurs ?", "Ils sont allés près de la fontaine."],
@@ -35,7 +35,7 @@ export const lesson5 = {
       ["Quel mot de la fiche correspond à « filmer une interview » ?", "la caméra"],
       ["Quel mot de la fiche correspond à « montrer le fruit des producteurs » ?", "la pomme"],
     ],
-    roles: ["Retrouve les producteurs et annonce l’heure du reportage.", "Explique la panne et propose de filmer autrement."],
+    roles: ["Retrouvez les producteurs et annoncez l’heure du reportage.", "Expliquez la panne et proposez de filmer autrement."],
     dialogue: [
       "Tu es passé au marché ce matin ?",
       "Oui, les producteurs sont déjà arrivés.",
@@ -48,7 +48,7 @@ export const lesson5 = {
       "Parfait, le reportage passe ce soir à 19 h.",
       "Alors rejoignons-les tout de suite.",
     ],
-    transfer: "Raconte l’arrivée de deux personnes.",
+    transfer: "Racontez l’arrivée de deux personnes.",
     model: "Les producteurs sont arrivés au marché.",
     check: [
       "Je raconte les étapes d’un reportage.",
@@ -57,7 +57,7 @@ export const lesson5 = {
     ],
     task: {
       title: "Le tournage de Sara",
-      instruction: "Prépare la suite du reportage à partir de la feuille de route.",
+      instruction: "Préparez la suite du reportage à partir de la feuille de route.",
       document: [
         ["Moment", "Action", "Lieu"],
         ["Mercredi matin", "Filmer les producteurs", "Marché"],
@@ -81,7 +81,7 @@ export const lesson5 = {
           ["Combien de personnes a-t-elle rencontrées ?", "Deux."],
           ["Quels fruits vendent ces personnes ?", "Des pommes."],
         ],
-        "Annonce à tes voisins le sujet du reportage, son lieu et ses deux diffusions.",
+        "Annoncez à vos voisins le sujet du reportage, son lieu et ses deux diffusions.",
         "Sara est allée au marché. Elle a rencontré deux producteurs de pommes. Son reportage passe ce soir à 19 h. Vous pourrez aussi le regarder dimanche matin.",
       ],
       [
@@ -93,7 +93,7 @@ export const lesson5 = {
           ["Où la personne est-elle retournée ?", "Au bureau."],
           ["Où Sara doit-elle rejoindre les producteurs ?", "Près de la fontaine."],
         ],
-        "Raconte la journée de tournage, la panne et la solution. Indique comment voir le reportage.",
+        "Racontez la journée de tournage, la panne et la solution. Indiquez comment voir le reportage.",
         "Ce matin, Sara est allée au marché. Deux producteurs sont venus avec leurs pommes. La caméra est tombée en panne. Un collègue est retourné au bureau chercher un téléphone. Il a retrouvé les producteurs près de la fontaine. Ils ont pu finir le reportage. Regardez-le ce soir à 19 h ou dimanche matin.",
       ],
     ],
@@ -112,7 +112,7 @@ export const lesson5 = {
     situation: "Deux élèves ont des annonces différentes pour la même exposition.",
     material: "Afficher deux annonces de visite. Barrer le premier lieu quand le groupe repère le changement.",
     heading: "Le passé composé avec être",
-    rule: "Avec aller, venir, arriver et partir, utilise être au présent. Accorde le participe passé avec le sujet.",
+    rule: "Avec aller, venir, arriver et partir, utilisez être au présent. Accordez le participe passé avec le sujet.",
     example: "Les photos sont arrivées à la bibliothèque.",
     phrases: [
       ["L’exposition est restée à la gare ?", "Non, elle a été déplacée à la bibliothèque."],
@@ -133,7 +133,7 @@ export const lesson5 = {
       ["Quel mot de la fiche correspond à « prendre le train » ?", "la gare"],
       ["Quel mot de la fiche correspond à « emprunter des livres » ?", "la bibliothèque"],
     ],
-    roles: ["Lis l’ancienne annonce et vérifie la date des photos.", "Annonce le changement de lieu et d’heure."],
+    roles: ["Lisez l’ancienne annonce et vérifiez la date des photos.", "Annoncez le changement de lieu et d’heure."],
     dialogue: [
       "J’ai trouvé l’annonce de la visite de samedi.",
       "Attention, l’exposition a changé de lieu.",
@@ -146,7 +146,7 @@ export const lesson5 = {
       "Je vais prévenir la classe du changement.",
       "Merci, je suis déjà passé devant la nouvelle entrée.",
     ],
-    transfer: "Annonce le déplacement d’une exposition.",
+    transfer: "Annoncez le déplacement d’une exposition.",
     model: "Les photos sont arrivées à la bibliothèque.",
     check: [
       "Je corrige les informations d’une ancienne annonce.",
@@ -155,7 +155,7 @@ export const lesson5 = {
     ],
     task: {
       title: "Le programme mis à jour",
-      instruction: "Prépare la sortie de ta classe. L’ancienne gare est fermée.",
+      instruction: "Préparez la sortie de votre classe. L’ancienne gare est fermée.",
       document: [
         ["Activité", "Lieu", "Heure"],
         ["Photos de la ville", "Bibliothèque", "11 h"],

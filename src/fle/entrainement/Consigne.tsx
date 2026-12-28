@@ -1,9 +1,8 @@
-// Les consignes du catalogue tutoient l’élève. Garder leur formulation,
-// y compris quand une consigne contient deux actions ou commence par une question.
+// Mettre en évidence chaque action de la consigne, y compris après « et ».
 const actions = new Set((
-  'accorde ajoute associe barre cache choisis classe coche compare complète corrige dis écoute écris ' +
-  'entoure explique fais joue lis numérote observe passe recopie réécris regarde relie remets remplace ' +
-  'répète réponds retrouve sépare souligne transformer utilise'
+  'accordez ajoutez associez barrez cachez choisissez classez cochez comparez complétez corrigez dites écoutez écrivez ' +
+  'entourez expliquez faites jouez lisez numérotez observez passez recopiez réécrivez regardez reliez remettez remplacez ' +
+  'répétez répondez retrouvez séparez soulignez transformez trouvez utilisez'
 ).split(' '))
 
 export function Consigne({text, number}: {text:string, number?:number}) {

@@ -67,8 +67,8 @@ function treatment(s: string, i: number) {
 export const health = [
   series(
     'consultation',
-    'Demande la personne avec qui. Pour l’heure, demande à quelle heure.',
-    'Demande une précision pour le rendez-vous.',
+    'Demandez la personne avec qui. Pour l’heure, demandez à quelle heure.',
+    'Demandez une précision pour le rendez-vous.',
     visits,
     (s, i) => {
       const action = s.split('*')[0]
@@ -85,8 +85,8 @@ export const health = [
   ),
   series(
     'symptomes',
-    'Je suis malade. J’ai mal. Utilise être pour un état et avoir devant mal.',
-    'Explique ce qui se passe.',
+    'Je suis malade. J’ai mal. Utilisez être pour un état et avoir devant mal.',
+    'Expliquez ce qui se passe.',
     symptoms,
     (s, i) => {
       const state = withEtre.has(i)
@@ -98,7 +98,7 @@ export const health = [
         start + '[' + (p ? verb : person(p, verb)) + '] ' + s + '.',
         [p ? other : person(p, other), p ? 'suis' : 'Je êtes'],
         people[p] + ' • ' + s,
-        'Ajoute être ou avoir au présent.',
+        'Ajoutez être ou avoir au présent.',
         cap(s) + '. Que dis-tu avec « ' + people[p] + ' » ?',
         undefined,
         'On dit « ' + person(p, verb) + ' ' + s + ' ».',
@@ -108,8 +108,8 @@ export const health = [
   ...['soignants', 'centres'].map((unit, k) =>
     series(
       unit,
-      'Dis chez devant une personne. Pour un lieu, dis au, à la, à l’ ou aux.',
-      'Explique où tu vas pour ce soin.',
+      'Dites chez devant une personne. Pour un lieu, dites au, à la, à l’ ou aux.',
+      'Expliquez où vous allez pour ce soin.',
       visits,
       (s, i) => {
         const [action, to] = s.split('*')
@@ -144,7 +144,7 @@ export const health = [
           start + '[' + a + ']' + (a === 'à l’' ? '' : ' ') + rest + end,
           ['chez', 'au', 'à la', 'aux', 'à l’'].filter((w) => w !== a),
           cap(action) + ' • ' + where,
-          'Indique la destination. Utilise aller.',
+          'Indiquez la destination. Utilisez aller.',
           'Tu dois ' + action + '. Destination • ' + where + '. Où vas-tu ?',
           undefined,
           'On dit « ' + join(a, rest) + ' ».',
@@ -155,7 +155,7 @@ export const health = [
   series(
     'a1-l14',
     'Je dois appeler. On peut aussi dire « Il faut appeler ».',
-    'Donne une règle avec il faut ou devoir.',
+    'Donnez une règle avec il faut ou devoir.',
     visits,
     (s, i) => {
       const action = s.split('*')[0]
@@ -167,7 +167,7 @@ export const health = [
             '[Il faut] ' + action + '.',
             ['Il fallent', 'Il dois'],
             start + action + '.',
-            'Commence par « Il ». Utilise falloir.',
+            'Commencez par « Il ». Utilisez falloir.',
             undefined,
             'Falloir',
           )
@@ -178,7 +178,7 @@ export const health = [
               .filter((w) => w !== v)
               .filter((w, j, a) => a.indexOf(w) === j),
             impersonal + action + '.',
-            'Utilise devoir avec « ' + people[p] + ' ».',
+            'Utilisez devoir avec « ' + people[p] + ' ».',
             undefined,
             'Devoir',
           )
@@ -186,8 +186,8 @@ export const health = [
   ),
   series(
     'medicaments',
-    'Dis quel produit, quelle crème, quels produits et quelles crèmes.',
-    'Demande le bon produit à la pharmacie.',
+    'Dites quel produit, quelle crème, quels produits et quelles crèmes.',
+    'Demandez le bon produit à la pharmacie.',
     pharmacy,
     (s) => {
       const [tag, action] = s.split('*')
@@ -196,7 +196,7 @@ export const health = [
         '[' + cap(quel[g]) + '] ' + name + ' choisir pour ' + action + ' ?',
         quel.filter((w) => w !== quel[g]).map(cap),
         cap(name) + ' • ' + action,
-        'Pose la question avec choisir et quel.',
+        'Posez la question avec choisir et quel.',
         undefined,
         undefined,
         'On demande « ' + quel[g] + ' ' + name + ' ».',
@@ -205,8 +205,8 @@ export const health = [
   ),
   series(
     'soins',
-    'Il y a une bande. Il n’y a pas de bande. Devant une voyelle, utilise d’.',
-    'Dis ce qui manque ou ce qui est disponible.',
+    'Il y a une bande. Il n’y a pas de bande. Devant une voyelle, utilisez d’.',
+    'Dites ce qui manque ou ce qui est disponible.',
     pharmacy,
     (s, i) => {
       const [tag, action] = s.split('*')
@@ -221,7 +221,7 @@ export const health = [
           '[' + a.trim() + ']' + (a.endsWith(' ') ? ' ' : '') + tail,
           i % 2 ? ['Il y as', 'Il a y'] : ['Il y a pas des', 'Il ne a pas'],
           (i % 2 ? negative : positive) + tail,
-          'Dis le contraire.',
+          'Dites le contraire.',
           undefined,
           i % 2 ? 'Disponible' : 'Absent',
         ),
@@ -231,7 +231,7 @@ export const health = [
   series(
     'garde',
     'Je dois appeler. Vous devez appeler. Après devoir, garde le verbe à l’infinitif.',
-    'Explique ce que tu dois faire.',
+    'Expliquez ce que vous devez faire.',
     pharmacy,
     (s, i) => conjugate(obligation, 'devoir', treatment(s, i), i),
   ),

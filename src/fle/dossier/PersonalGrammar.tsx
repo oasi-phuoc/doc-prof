@@ -8,7 +8,7 @@ export function PersonalGrammar({jobs,verb}:{jobs:boolean,verb?:boolean}) {
       ['Il / Elle / On a','Elle a vingt ans.'],['Nous avons','Nous avons un atelier.'],
       ['Vous avez','Vous avez rendez-vous ?'],['Ils / Elles ont','Ils ont besoin d’aide.'],
     ]}
-    task="Demande à ton partenaire ce qu’il a dans son sac. Il répond avec « j’ai » ou « je n’ai pas de ». Puis changez de rôle."
+    task="Demandez à votre partenaire ce qu’il a dans son sac. Il répond avec « j’ai » ou « je n’ai pas de ». Puis changez de rôle."
     example={<>Tu as un outil ? — Oui, <b>j’ai</b> un marteau.<br/>Et une scie ? — Non, <b>je n’ai pas</b> de scie.</>}/>
   if (verb) return <GrammarTheory title="Le verbe être au présent"
     rule={<>Avec <b>être</b>, je dis qui je suis, comment je vais ou où je suis. Le verbe change avec le sujet. On dit <b>je suis</b> et <b>nous sommes</b>.</>}
@@ -17,7 +17,7 @@ export function PersonalGrammar({jobs,verb}:{jobs:boolean,verb?:boolean}) {
       ['Il / Elle / On est','Elle est suisse.'],['Nous sommes','Nous sommes à Genève.'],
       ['Vous êtes','Vous êtes en vacances ?'],['Ils / Elles sont','Elles sont contentes.'],
     ]}
-    task="Demande à ton partenaire où il est. Il répond avec « je suis ». Puis posez la question à deux personnes avec « vous êtes »."
+    task="Demandez à votre partenaire où il est. Il répond avec « je suis ». Puis posez la question à deux personnes avec « vous êtes »."
     example={<>Tu es italien ? — Oui, <b>je suis</b> italien.<br/>Et Léa ? — Elle <b>n’est pas</b> italienne. Elle est suisse.</>}/>
   if (jobs) return <GrammarTheory title="Les noms de métiers"
     rule={<>Pour dire mon métier, je dis <b>je suis</b> sans article. Pour présenter une personne, je dis <b>c’est un</b> ou <b>c’est une</b>. Au féminin, <b>-ien</b> devient <b>-ienne</b> et <b>-ier</b> devient <b>-ière</b>.</>}
@@ -27,7 +27,7 @@ export function PersonalGrammar({jobs,verb}:{jobs:boolean,verb?:boolean}) {
       ['Un employé','Une employée'],['Un dentiste','Une dentiste'],
     ]}
     example={<>Quel est ton métier ? — Je suis <b>mécanicien</b>. Et toi ?<br/>— Je suis <b>mécanicienne</b>. Je répare des vélos.</>}
-    tableTitle="Du masculin au féminin" task="Dis un métier au masculin. Ton partenaire le dit au féminin dans une phrase avec « je suis ». Inversez les rôles."/>
+    tableTitle="Du masculin au féminin" task="Dites un métier au masculin. Votre partenaire le dit au féminin dans une phrase avec « je suis ». Inversez les rôles."/>
   return <GrammarTheory title="Les adjectifs de nationalité"
     rule={<>Après <b>être</b>, l’adjectif s’accorde avec la personne. Il prend une minuscule. Le nom de la personne prend une majuscule. <b>Elle est italienne.</b> C’est <b>une Italienne</b>. Au féminin, on ajoute souvent un <b>e</b>. Pour <b>-ien</b>, on écrit <b>-ienne</b>.</>}
     phrases={[
@@ -36,7 +36,7 @@ export function PersonalGrammar({jobs,verb}:{jobs:boolean,verb?:boolean}) {
       ['Un Marocain','Une Marocaine'],['Un Belge','Une Belge'],
     ]}
     example={<>Il est <b>suisse</b>. Elle est <b>suisse</b>. Le mot ne change pas.<br/>Il est <b>italien</b>. Elle est <b>italienne</b>. Elles sont <b>italiennes</b>.</>}
-    tableTitle="Du masculin au féminin" task="Lis un nom de la colonne de gauche. Ton partenaire dit la phrase avec « elle est ». Puis changez de rôle."/>
+    tableTitle="Du masculin au féminin" task="Lisez un nom de la colonne de gauche. Votre partenaire dit la phrase avec « elle est ». Puis changez de rôle."/>
 }
 
 export function SubjectTheory({index}:{index:number}) {
@@ -48,7 +48,7 @@ export function SubjectTheory({index}:{index:number}) {
       ['Léa et moi, à l’oral','On va en classe.'],['Une personne inconnue','On frappe à la porte.'],
     ]}
     example={<>Devant une voyelle ou un h muet, <b>« je »</b> devient <b>j’</b>.<br/><b>J’</b>arrive à huit heures. <b>J’</b>habite à Sion.</>}
-    task="Dis le prénom d’une personne et ce qu’elle fait. Ton partenaire reprend la phrase avec « il » ou « elle »."/>
+    task="Dites le prénom d’une personne et ce qu’elle fait. Votre partenaire reprend la phrase avec « il » ou « elle »."/>
   return <GrammarTheory title="Les pronoms sujets au pluriel"
     rule={<>Pour parler d’un groupe, je choisis <b>nous</b> si je suis dans le groupe, <b>vous</b> si je parle au groupe, <b>ils</b> ou <b>elles</b> si je parle du groupe. Pour un groupe de filles ou de femmes, je dis <b>elles</b>. Pour un groupe mixte, je dis <b>ils</b>.</>}
     phrases={[
@@ -57,5 +57,5 @@ export function SubjectTheory({index}:{index:number}) {
       ['Lina et Zoé','Elles parlent français.'],['Je parle à Madame Martin.','Vous êtes libre ?'],
     ]}
     example={<>À l’oral, <b>on</b> peut remplacer <b>nous</b>. Le verbe reste au singulier.<br/>Nous <b>sommes</b> ici. → On <b>est</b> ici.</>}
-    task="Nomme deux personnes. Ton partenaire les présente avec « ils » ou « elles ». Puis ajoute ton prénom et utilise « nous »."/>
+    task="Nommez deux personnes. Votre partenaire les présente avec « ils » ou « elles ». Puis ajoutez votre prénom et utilisez « nous »."/>
 }

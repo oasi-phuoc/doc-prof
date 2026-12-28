@@ -27,8 +27,8 @@ La salle est libre à neuf heures/le bureau est occupé|Elle veut changer de jou
 function oppose(unit: string, items: string[]) {
   return series(
     unit,
-    'Je peux venir, mais je partirai tôt. En deux phrases, écris « Je peux venir. En revanche, je partirai tôt. »',
-    'Montre la différence. Respecte le nombre de phrases.',
+    'Je peux venir, mais je partirai tôt. En deux phrases, écrivez « Je peux venir. En revanche, je partirai tôt. »',
+    'Montrez la différence. Respectez le nombre de phrases.',
     items,
     (row, i) => {
       const [a, b] = row.split('/')
@@ -39,12 +39,12 @@ function oppose(unit: string, items: string[]) {
         a + (two ? '. [En revanche], ' : ', [mais] ') + b + '.',
         two ? ['Donc', 'Ainsi'] : ['donc', 'car'],
         source,
-        two ? 'Écris deux phrases avec « en revanche ».' : 'Relie avec « mais » dans une phrase.',
+        two ? 'Écrivez deux phrases avec « en revanche ».' : 'Reliez avec « mais » dans une phrase.',
         hint + ' • ' + source + '. Quelle différence vois-tu ?',
         hint,
         two
           ? 'Après le point, « En revanche » annonce le contraste.'
-          : 'Les idées s’opposent. Utilise « mais » après la virgule.',
+          : 'Les idées s’opposent. Utilisez « mais » après la virgule.',
       )
     },
   )

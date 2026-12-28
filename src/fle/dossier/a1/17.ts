@@ -21,7 +21,7 @@ export const lesson17 = {
     situation: "À l’aéroport, deux vols vont à Bruxelles. Tu cherches le vol direct du matin.",
     material: "Prévoir deux cartes de vol avec une destination commune.",
     heading: "À, en, au ou aux",
-    rule: "Devant une ville, utilise « à ». Pour un pays, dis « en » au féminin ou devant une voyelle, « au » au masculin devant une consonne et « aux » au pluriel.",
+    rule: "Devant une ville, utilisez « à ». Pour un pays, dites « en » au féminin ou devant une voyelle, « au » au masculin devant une consonne et « aux » au pluriel.",
     example: "Je vais à Bruxelles, en Belgique.",
     phrases: [
       ["Vous partez où ?", "Au Canada."],
@@ -41,11 +41,11 @@ export const lesson17 = {
       ["Quel document de voyage porte ta photo ?", "Le passeport."],
       ["Dans quel bâtiment de l’aéroport attends-tu le départ ?", "Le terminal."],
     ],
-    transfer: "Annonce une ville et son pays puis demande si le vol est direct.",
+    transfer: "Annoncez une ville et son pays puis demandez si le vol est direct.",
     model: "Je vais à Montréal, au Canada. Le vol est direct ?",
     roles: [
-      "Tu vas en Belgique ce matin. Demande le vol direct, l’heure et le terminal. Vérifie le document à montrer.",
-      "Le vol de 8 h passe par Paris. Celui de 9 h est direct et part du terminal 2. Demande le passeport pour la réservation.",
+      "Vous allez en Belgique ce matin. Demandez le vol direct, l’heure et le terminal. Vérifiez le document à montrer.",
+      "Le vol de 8 h passe par Paris. Celui de 9 h est direct et part du terminal 2. Demandez le passeport pour la réservation.",
     ],
     dialogue: [
       "Bonjour, je vais en Belgique.",
@@ -73,7 +73,7 @@ export const lesson17 = {
           ["Quelle est la nouvelle porte ?", "La porte 8."],
           ["Quel document faut-il préparer ?", "Le passeport."],
         ],
-        "Préviens la personne qui voyage avec toi.",
+        "Prévenez la personne qui voyage avec vous.",
         "La porte a changé. Viens à la porte huit. Prends ton passeport.",
       ],
       [
@@ -85,7 +85,7 @@ export const lesson17 = {
           ["Quel bus choisir ?", "Celui de 7 h pour arriver à temps."],
           ["Dans quel pays se trouve Lisbonne ?", "Au Portugal."],
         ],
-        "Préviens la personne qui part avec toi. Rappelle la destination et le nouvel horaire, explique le risque et propose un bus.",
+        "Prévenez la personne qui part avec vous. Rappelez la destination et le nouvel horaire, expliquez le risque et proposez un bus.",
         "Notre vol pour Lisbonne au Portugal a changé. Nous partons à 10 h. La porte ferme à 9 h 30. Avec le bus de 8 h, on arrive trop tard parce qu’il faut encore marcher vingt minutes. Prenons le bus de 7 h.",
       ],
     ],
@@ -108,7 +108,7 @@ export const lesson17 = {
     situation: "À l’arrivée, ton sac est là, mais ta valise manque sur le tapis.",
     material: "Préparer deux dessins de valises de couleurs différentes.",
     heading: "Dire d’où l’on vient",
-    rule: "Pour indiquer le départ, dis « de » devant une ville ou un pays féminin, « d’ » devant une voyelle, « du » ou « des » pour les autres pays.",
+    rule: "Pour indiquer le départ, dites « de » devant une ville ou un pays féminin, « d’ » devant une voyelle, « du » ou « des » pour les autres pays.",
     example: "Je viens du Maroc. Mon vol arrive de Casablanca.",
     phrases: [
       ["Vous arrivez d’où ?", "D’Amsterdam."],
@@ -128,11 +128,11 @@ export const lesson17 = {
       ["À quelle étape déposes-tu une valise avant le vol ?", "À l’enregistrement."],
       ["Quel document montres-tu pour monter dans l’avion ?", "La carte d’embarquement."],
     ],
-    transfer: "Précise ta provenance et décris ton bagage.",
+    transfer: "Précisez votre provenance et décrivez votre bagage.",
     model: "Je viens de Rome. Ma valise est grande et bleue.",
     roles: [
-      "Tu viens de Rome et tu as encore ton sac à dos. Décris la valise qui manque et demande le bon service.",
-      "Demande la ville de départ, le nombre de bagages manquants et la couleur. Indique le service bagages près de la douane.",
+      "Vous venez de Rome et vous avez encore votre sac à dos. Décrivez la valise qui manque et demandez le bon service.",
+      "Demandez la ville de départ, le nombre de bagages manquants et la couleur. Indiquez le service bagages près de la douane.",
     ],
     dialogue: [
       "Bonjour, ma valise n’est pas là.",
@@ -160,7 +160,7 @@ export const lesson17 = {
           ["Quel bagage garder ?", "Le sac à dos."],
           ["Que faut-il préparer pour monter à bord ?", "La carte d’embarquement."],
         ],
-        "Explique à un ami ce qu’il doit faire au comptoir.",
+        "Expliquez à un ami ce qu’il doit faire au comptoir.",
         "Va au comptoir 6 avec ta valise. Garde ton sac à dos et prépare ta carte d’embarquement.",
       ],
       [
@@ -192,7 +192,7 @@ export const lesson17 = {
     situation: 'À Genève, ton nom est mal écrit sur la réservation. Au guichet, on te demande ton pays de départ et ta destination.',
     material: 'Une réservation fictive et une fiche avec le nom correct. Ne pas utiliser de vrais papiers.',
     heading: 'D’où viens-tu et où vas-tu ?',
-    rule: 'Pour une ville, dis de et à. Pour un pays, apprends les deux formes ensemble. Je viens de Suisse et je vais en Suisse. Du Canada, au Canada. Des États-Unis, aux États-Unis.',
+    rule: 'Pour une ville, dites de et à. Pour un pays, apprends les deux formes ensemble. Je viens de Suisse et je vais en Suisse. Du Canada, au Canada. Des États-Unis, aux États-Unis.',
     phrases: [
       ['Vous venez de quelle ville ?', 'Je viens de Sion.'],
       ['Vous partez où ?', 'Je vais en Belgique.'],
@@ -212,7 +212,7 @@ export const lesson17 = {
       ['Quel document comporte des cases à remplir ?', 'Le formulaire.'],
       ['Que mets-tu en bas pour signer ?', 'Ma signature.'],
     ],
-    roles: ['Tu pars à Bruxelles. Ton billet indique Peret, ton passeport indique Perret. Montre le bon nom et épelle-le.', 'Au guichet, vérifie la destination et le passeport. Demande au voyageur de répéter son nom. Redonne la bonne orthographe.'],
+    roles: ['Vous partez à Bruxelles. Votre billet indique Peret, votre passeport indique Perret. Montrez le bon nom et épelez-le.', 'Au guichet, vérifiez la destination et le passeport. Demandez au voyageur de répéter son nom. Redonne la bonne orthographe.'],
     example: 'Je viens de Sion.',
     dialogue: [
       'Bonjour, il manque une lettre sur mon billet.',
@@ -227,7 +227,7 @@ export const lesson17 = {
       'Je vérifie votre dossier.',
     ],
     check: ['Je précise le pays de destination.', 'Je distingue deux documents.', 'Je fais corriger un nom en l’épelant.'],
-    transfer: 'Tu arrives du Maroc et tu vas en Belgique. Indique ton trajet au guichet.',
+    transfer: 'Vous arrivez du Maroc et vous allez en Belgique. Indiquez votre trajet au guichet.',
     model: 'Je viens du Maroc et je vais en Belgique.',
     readings: [
       [
@@ -238,7 +238,7 @@ export const lesson17 = {
           ['À quel guichet aller ?', 'Au guichet 2.'],
           ['Où signer ?', 'Sur place.'],
         ],
-        'Rappelle à ton frère le jour, l’heure et le document à prendre.',
+        'Rappelez à votre frère le jour, l’heure et le document à prendre.',
         'Tu as rendez-vous mardi à 9 h. Prends ton ancien passeport.',
       ],
       [
@@ -260,7 +260,7 @@ export const lesson17 = {
 export const tasks17 = {
   'a1-l17': {
     title: 'Je retrouve mon vol à Genève',
-    instruction: 'Le billet indique le vol GX 42 pour Bruxelles. Un message annonce un changement. Lis le panneau le plus récent.',
+    instruction: 'Le billet indique le vol GX 42 pour Bruxelles. Un message annonce un changement. Lisez le panneau le plus récent.',
     document: [
       ['Vol', 'Destination', 'Heure', 'Porte'],
       ['GX 24', 'Bruxelles', '8 h 15', 'A2'],
@@ -276,7 +276,7 @@ export const tasks17 = {
   },
   'bagages': {
     title: 'Je réclame ma valise',
-    instruction: 'Ton reçu indique le numéro 481. Ta valise bleue a deux roues. Compare les objets trouvés au guichet.',
+    instruction: 'Votre reçu indique le numéro 481. Votre valise bleue a deux roues. Comparez les objets trouvés au guichet.',
     document: [
       ['Numéro', 'Objet', 'Couleur', 'Roues'],
       ['418', 'Valise', 'Bleue', '4'],
@@ -292,7 +292,7 @@ export const tasks17 = {
   },
   'formalites': {
     title: 'Je vérifie les informations au guichet',
-    instruction: 'Lis les deux lignes. Le billet doit reprendre le prénom et le nom du passeport.',
+    instruction: 'Lisez les deux lignes. Le billet doit reprendre le prénom et le nom du passeport.',
     document: [
       ['Document', 'Prénom', 'Nom', 'Destination'],
       ['Passeport', 'Sara', 'Morel', '—'],
@@ -302,7 +302,7 @@ export const tasks17 = {
       ['Quel prénom lis-tu deux fois ?', 'Sara.'],
       ['Quelle ville indique le billet ?', 'Porto.'],
       ['Quelle information est différente ?', 'Le nom de famille.'],
-      ['Épelle le nom correct pour l’agent.', 'M, O, R, E, L.'],
+      ['Épelez le nom correct pour l’agent.', 'M, O, R, E, L.'],
     ],
   },
 } satisfies Record<keyof typeof lesson17, Task>

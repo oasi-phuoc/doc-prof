@@ -56,8 +56,8 @@ const forecasts = new Set([
 export const times = [
   series(
     'dateInvitation',
-    'Dis le 3 juin pour une date. Dis en juin ou en 2027 pour un mois ou une année.',
-    'Annonce la date. Précise le jour ou le mois.',
+    'Dites le 3 juin pour une date. Dites en juin ou en 2027 pour un mois ou une année.',
+    'Annoncez la date. Précisez le jour ou le mois.',
     agenda,
     (event, i) => {
       const day = i % 3 === 0
@@ -80,7 +80,7 @@ export const times = [
           '.',
         [day ? 'en' : 'le', 'à'],
         verbs[i] + '. ' + from,
-        'Annonce la date avec « est prévu » ou « est prévue ».',
+        'Annoncez la date avec « est prévu » ou « est prévue ».',
         from + '. Quand est-ce ?',
       )
     },
@@ -88,7 +88,7 @@ export const times = [
   series(
     'saisons',
     'On dit au printemps. Pour les autres saisons, on dit en été, en automne et en hiver.',
-    'Dis ce qui se passe à cette saison.',
+    'Dites ce qui se passe à cette saison.',
     outdoors,
     (event, i) => {
       const season = seasons[[0, 3, 3, 0, 2, 3, 1, 2, 0, 1, 3][i] ?? (i - 11) % 4]
@@ -97,15 +97,15 @@ export const times = [
         event + ' [' + a + '] ' + b + '.',
         [a === 'au' ? 'en' : 'au', 'à la'],
         event + '. Saison • ' + b + '.',
-        'Ajoute la saison à la fin.',
+        'Ajoutez la saison à la fin.',
         event + '. À quelle saison ?',
       )
     },
   ),
   series(
     'heureInvitation',
-    'Dis à une heure. À partir de deux, ajoute un s à heures. Exemple • à trois heures.',
-    'Annonce une heure pour cette activité.',
+    'Dites à une heure. À partir de deux, ajoutez un s à heures. Exemple • à trois heures.',
+    'Annoncez une heure pour cette activité.',
     verbs,
     (event, i) => {
       const n = [1, 8, 3, 12, 2, 10, 1, 7, 6, 9, 11, 4, 5][i % 13]
@@ -114,17 +114,17 @@ export const times = [
         event + ' à ' + clocks[n - 1] + ' [' + (n === 1 ? 'heure' : 'heures') + '].',
         [n === 1 ? 'heures' : 'heure', 'heurs'],
         event + ' à ' + n + ' h.',
-        'Écris l’heure en lettres.',
+        'Écrivez l’heure en lettres.',
         event + '. À quelle heure ?',
         undefined,
-        'Écris « ' + time + ' ». ' + (n === 1 ? 'Une seule heure.' : 'Il y a plusieurs heures.'),
+        'Écrivez « ' + time + ' ». ' + (n === 1 ? 'Une seule heure.' : 'Il y a plusieurs heures.'),
       )
     },
   ),
   series(
     'meteo',
-    'Dis « il fait froid » pour une température. Dis « il y a du vent » pour ce que tu vois ou sens.',
-    'Donne le bulletin météo.',
+    'Dites « il fait froid » pour une température. Dites « il y a du vent » pour ce que vous voyez ou sens.',
+    'Donnez le bulletin météo.',
     weather,
     (s, i) => {
       const fait = forecasts.has(i)
@@ -132,7 +132,7 @@ export const times = [
         'Il [' + (fait ? 'fait' : 'y a') + '] ' + s + '.',
         [fait ? 'y a' : 'fait', 'font'],
         'Météo • ' + s + '.',
-        'Fais une phrase avec « Il fait » ou « Il y a ».',
+        'Faites une phrase avec « Il fait » ou « Il y a ».',
         'Bulletin • ' + s + '. Que dit la radio ?',
       )
     },
@@ -189,7 +189,7 @@ export function ask(action: string, word: string, info: string, reply: string, e
     '[' + word + '] faut-il ' + action + ' ?',
     errors,
     'Il faut ' + action + ' ' + reply + '.',
-    'Pose une question sur ' + info + '. Utilise « faut-il ».',
+    'Posez une question sur ' + info + '. Utilisez « faut-il ».',
     'Tu dois ' + action + '. Comment demander ' + info + ' ?',
     cap(info),
   )
@@ -198,8 +198,8 @@ export function ask(action: string, word: string, info: string, reply: string, e
 export const school = [
   series(
     'a1-l07',
-    'Demande le jour avec « Quel jour ». Pour une heure, demande « À quelle heure ».',
-    'Demande le moment de l’activité.',
+    'Demandez le jour avec « Quel jour ». Pour une heure, demandez « À quelle heure ».',
+    'Demandez le moment de l’activité.',
     classTasks,
     (s, i) =>
       context(
@@ -212,7 +212,7 @@ export const school = [
   series(
     'campus',
     'On dit dans quelle salle et à quel étage. Salle est féminin. Étage est masculin.',
-    'Demande le lieu de cette activité.',
+    'Demandez le lieu de cette activité.',
     campus,
     (s, i) =>
       context(
@@ -227,8 +227,8 @@ export const school = [
   ),
   series(
     'devoirs',
-    'Dis « Pour quand » pour une date limite. Dis « Combien de temps » pour une durée.',
-    'Demande la date ou la durée du travail.',
+    'Dites « Pour quand » pour une date limite. Dites « Combien de temps » pour une durée.',
+    'Demandez la date ou la durée du travail.',
     homework,
     (s, i) =>
       context(
@@ -239,7 +239,7 @@ export const school = [
               '[Combien de temps] faut-il pour ' + s + ' ?',
               ['Combien des temps', 'Quel durée'],
               'Il faut vingt minutes pour ' + s + '.',
-              'Demande la durée avec « combien ».',
+              'Demandez la durée avec « combien ».',
               'Tu dois ' + s + '. Comment demander la durée ?',
               'Durée',
             ),
@@ -248,7 +248,7 @@ export const school = [
   series(
     'inscription',
     'Où demande un lieu. Quand demande un moment. Comment demande la façon de faire.',
-    'Pose ta question au secrétariat.',
+    'Posez votre question au secrétariat.',
     registration,
     (s, i) => {
       const n = i % 3

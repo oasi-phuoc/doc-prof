@@ -750,11 +750,11 @@ test('FLE · les fiches de référence et les consignes correspondent aux exerci
     if(face.part==='grammaire') assert.equal(title,'Exercice 1')
     const id=face.session?.tasks[0].id
     if(id===3) {
-      assert.match(html,/<b>Répète<\/b> les syllabes\./)
+      assert.match(html,/<b>Répétez<\/b> les syllabes\./)
       assert.match(html,/class="va-puzzle"/)
       assert.doesNotMatch(html,/<\/span><b>/)
     }
-    if(id===17) assert.match(html,/<b>Remets<\/b> les syllabes dans l’ordre et <b>écris<\/b> le mot\./)
+    if(id===17) assert.match(html,/<b>Remettez<\/b> les syllabes dans l’ordre et <b>écrivez<\/b> le mot\./)
     if(id===11) clues.push(...[...html.matchAll(/<span>([^<>]+)<\/span><span class="va-write"/g)].map(m=>m[1]))
   }
   assert.deepEqual(clues.sort(),definitions.sort())
@@ -824,7 +824,10 @@ test('Grammaire · les 17 formats dépassent leur quantité initiale et gardent 
   const units=Object.values(subthemes).flat()
   for(const unit of units) for(let id=1;id<=17;id++) {
     const {max,value}=grammarRange(unit,id)
-    if (unit==='identite' && id===1) { assert.equal(value,max); continue }
+    if (unit==='identite' && [1,2,3,7,17].includes(id)) {
+      assert.equal(max,id===17 ? 100 : id===1 || id===3 ? 9 : 20)
+      continue
+    }
     assert.ok(max>=50 && max>value,unit+' '+id)
     assert.equal(new Set(trainingCases(situationBanks.get(unit),13,id,max).map(c=>c.id)).size,max)
   }
@@ -933,20 +936,42 @@ test('FLE · les cinq paires sont sélectionnables et réglables séparément',(
   }
 })
 
-test('Identité · six verbes encadrés et toutes les questions de la théorie',()=>{
-  const {identityQuestions,identityExpressions}=get('fle/grammaire/expressions-identite')
-  const {generate,activity}=setup('fle-a1-l01','identite')
-  const sheets=buildWorksheets(generate([{id:'theorie'},{id:'grammaire'},{id:'grammaire-1'}]),17)
+test('Identité · choix séparés, questions dans les deux sens et phrases sans indice',()=>{
+  const {identityQuestions}=get('fle/grammaire/expressions-identite')
+  const {identityCloze}=get('fle/grammaire/identite-pratique')
+  const {generate,activity,menu}=setup('fle-a1-l01','identite')
+  const formats=menu.items.filter(i=>i.options?.training?.subject==='grammaire')
+  assert.deepEqual(formats.map(i=>i.options.training.ids[0]),[1,2,3,4,5,7,12,17])
+  assert.ok(formats.every(i=>i.label.length<32))
   const render=(p,correction=false)=>renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face:p.items[0].flePage.dossier,correction}))
-  const [memo,verbs,questions]=sheets.map(p=>render(p))
-  for (const [a,b] of identityExpressions) {assert.ok(memo.includes(a));assert.ok(memo.includes(b))}
-  for (const [q,a] of identityQuestions) {assert.ok(questions.includes(q));assert.ok(render(sheets[2],true).includes(a))}
-  assert.equal(questions.match(/class="fle-line"/g).length,identityQuestions.length)
-  assert.equal(verbs.match(/class="fd-verb-choices"/g).length,6)
-  assert.equal(verbs.match(/class="fle-line"/g).length,6)
-  assert.equal(verbs.match(/ \/ /g).length,12)
-  assert.doesNotMatch(verbs+questions,/Transforme la phrase|À toi|Regarde de qui|à voix haute|…/)
-  assert.equal(render(sheets[1],true).match(/<u>/g).length,6)
-  const more=buildWorksheets(generate([{id:'grammaire',quantity:13}]),17)
-  assert.deepEqual(more.map(p=>render(p).match(/class="fd-verb-choices"/g).length),[6,6,1])
+  const pages=(id,quantity)=>buildWorksheets(generate([{id,quantity}]),17)
+  const html=(id,n,correction=false)=>pages('grammaire-'+id,n).map(p=>render(p,correction)).join('')
+  const forms=pages('grammaire',13)
+  assert.ok(forms[0].items[0].flePage.dossier.grammarBatch.length>6)
+  assert.equal(forms.map(p=>render(p,true)).join('').match(/<u>/g).length,13)
+  assert.equal(forms.map(p=>render(p)).join('').match(/class="fd-verb-choices"><span>/g).length,13)
+  const direct=html(1,9),inverse=html(3,9)
+  for (const [q,a] of identityQuestions) {
+    assert.ok(direct.includes(q) && !direct.includes(a))
+    assert.ok(inverse.includes(a) && !inverse.includes(q))
+  }
+  assert.match(html(2,3,true),/fd-circled/)
+  assert.doesNotMatch(html(2,3),/ft-key|fle-line|ft-goal/)
+  assert.match(html(5,4),/fd-verb-choices/)
+  assert.match(html(7,3),/phrase-bubble/)
+  assert.equal(new Set(identityCloze.map(s=>s.replace(/\[.+?\]/,'…'))).size,100)
+  const cloze=html(17,100)
+  assert.equal(cloze.match(/class="fle-blank"/g).length,100)
+  assert.doesNotMatch(cloze,/fd-verb-choices|ft-goal|fd-key|progrès/)
+  assert.equal(html(17,100,true).match(/class="fd-key"/g).length,100)
+})
+
+test('Écoute · le texte détermine l’ordre initial et la sélection manuelle reste prioritaire',()=>{
+  const {listeningOrder,picked}=get('fle/comprehension/questions')
+  const questions=['Sara','Michel','Jeudi'].map(answer=>({answer}))
+  const defaults=listeningOrder('Salut Michel, ici Sara. On se voit jeudi.',questions)
+  assert.deepEqual(defaults,[1,0,2])
+  const pool={questions,defaults,key:'audio'}
+  assert.deepEqual(picked(pool),defaults)
+  assert.deepEqual(picked(pool,{key:'audio',ids:[2,0,1]}),[2,0,1])
 })

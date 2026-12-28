@@ -44,7 +44,7 @@ function indirect(unit: string, items: string[]) {
   return series(
     unit,
     'À qui ? Un nom au singulier • lui. Un nom au pluriel • leur. Je parle à mes amis. Je leur parle.',
-    'Réponds avec lui ou leur.',
+    'Répondez avec lui ou leur.',
     items,
     (row, i) => {
       const [who, rest] = row.split('/')
@@ -55,14 +55,14 @@ function indirect(unit: string, items: string[]) {
         who + ' [' + pr + '] ' + rest + '.',
         [pr === 'lui' ? 'leur' : 'lui', 'les'],
         source,
-        'Remplace « ' + person + ' » par un pronom.',
+        'Remplacez « ' + person + ' » par un pronom.',
         source + ' Comment reprendre le destinataire ?',
         person,
         '« ' +
           person +
           ' » est au ' +
           (pr === 'lui' ? 'singulier' : 'pluriel') +
-          '. Place « ' +
+          '. Placez « ' +
           pr +
           ' » avant le verbe.',
       )
@@ -97,7 +97,7 @@ function quantity(unit: string, items: string[]) {
   return series(
     unit,
     'En remplace le nom. Le nombre reste après le verbe. Je lis deux livres. J’en lis deux.',
-    'Réponds avec en. Garde le nombre.',
+    'Répondez avec en. Gardez le nombre.',
     items,
     (row, i) => {
       const [name, phrase, detail] = row.split('/')
@@ -121,7 +121,7 @@ function quantity(unit: string, items: string[]) {
         start + ' ' + verb + ' ' + number + ' ' + detail + '.',
         first ? ['J’y', 'Je les'] : ['y', 'les'],
         source,
-        'Remplace le nom. Garde la quantité.',
+        'Remplacez le nom. Gardez la quantité.',
         source + ' Comment éviter de répéter « ' + name + ' » ?',
         cap(name),
         'En reprend « ' + name + ' ». Garde « ' + number + ' » après « ' + verb + ' ».',

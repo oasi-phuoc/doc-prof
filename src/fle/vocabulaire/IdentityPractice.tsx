@@ -1,3 +1,4 @@
+import { Choices } from '../grammaire/Choices'
 import { Turn } from '../enchante/Dialogue'
 import { libelleMot } from './articles'
 import { classList, objectPath } from './identite'
@@ -27,9 +28,9 @@ export function SpellSheet({ correction }: Answers) {
       <p><b>Sara</b>　S · A · R · A　　Sans H à la fin.</p>
       <p><b>Lina</b>　L · I · N · A　　Avec un N.</p>
       <p><b>Alex</b>　A · L · E · X　　Avec un X à la fin.</p></section>
-    <h3>Écris les lettres une par une.</h3>
+    <h3>Écrivez les lettres une par une.</h3>
     <Lines correction={correction} rows={classList.slice(3).map(p=>[p.first,[...p.first.toUpperCase()].join(' · ')])}/>
-    <section><h3>À deux</h3><p>Épelle un prénom de ton choix. Ton partenaire l’écrit. Comparez les deux prénoms.</p></section>
+    <section><h3>À deux</h3><p>Épelez un prénom de votre choix. Votre partenaire l’écrit. Comparez les deux prénoms.</p></section>
   </>
 }
 
@@ -40,7 +41,7 @@ export function PhoneSheet({ correction }: Answers) {
     <div className="iv-intro"><img src={objectPath('telephone')} alt=""/>
       <div><h3>Quel est votre numéro ?</h3><p>« 079 000 12 34. »</p>
         <p>Je lis les premiers chiffres un à un. Je dis les deux derniers groupes par deux.</p></div></div>
-    <h3>Écris les nombres en chiffres.</h3>
+    <h3>Écrivez les nombres en chiffres.</h3>
     <Lines correction={correction} rows={[['vingt-huit','28'],['quarante et un','41'],['zéro sept neuf','079'],['douze · trente-quatre','12 34']]}/>
     <p className="iv-note">Un numéro peut commencer par zéro. Il faut l’écrire aussi.</p>
   </>
@@ -54,7 +55,7 @@ export function RegisterSheet({ correction }: Answers) {
       <p><b>NOM</b><span>ALI</span></p><p><b>Prénom</b><span>Sara</span></p>
       <p><b>Profession</b><span>couturière</span></p><p><b>Ville du cours</b><span>Sion</span></p>
     </div>
-    <h3>À toi de remplir le formulaire de Sami.</h3>
+    <h3>À vous de remplir le formulaire de Sami.</h3>
     <p>« Bonjour, je m’appelle Sami Mansour. Je suis boulanger. Je suis le cours de français à Lausanne. »</p>
     <Lines correction={correction} rows={[['NOM','MANSOUR'],['Prénom','Sami'],['Profession','boulanger'],['Ville du cours','Lausanne']]}/>
   </>
@@ -67,7 +68,7 @@ export function OriginSheet({ correction }: Answers) {
       <p><b>D’où venez-vous ?</b>　Je viens de Tunisie.</p>
       <p><b>Quelle est votre nationalité ?</b>　Je suis tunisien.</p>
       <p><b>Quelle langue parlez-vous ?</b>　Je parle arabe.</p></section>
-    <h3>Maintenant, réponds à la place de Mila.</h3>
+    <h3>Maintenant, répondez à la place de Mila.</h3>
     <Profile index={4}/>
     <Lines correction={correction} rows={[['Je viens','d’Autriche.'],['Je suis','autrichienne.'],['Je parle','allemand.']]}/>
   </>
@@ -84,7 +85,7 @@ export function JobSheet({ correction }: Answers) {
           <span>{p.verb}</span><span>{p.masculine}</span><span>{p.feminine}</span>
         </p>)}
       </div></section>
-    <h3>Complète avec le métier.</h3>
+    <h3>Complétez avec le métier.</h3>
     <Lines correction={correction} rows={[['Sara coud. Elle est','couturière.'],['Sami fait du pain. Il est','boulanger.'],['Mila soigne. Elle est','infirmière.']]}/>
   </>
 }
@@ -93,14 +94,14 @@ export function BadgeQuiz({ correction }: Answers) {
   return <>
     <div className="iv-intro"><img src={objectPath('badge')} alt=""/>
       <div><h3>Les badges sont prêts.</h3>
-        <p>Il y a une erreur sur chaque badge. Lis les lettres, puis écris le prénom correct.</p></div></div>
+        <p>Il y a une erreur sur chaque badge. Lisez les lettres, puis écrivez le prénom correct.</p></div></div>
     <div className="iv-table">
       <p><b>Badge</b><b>Lettres</b><b>Correction</b></p>
       {['Sarah','Noel','Lila','Samy','Mia','Axel'].map((error,i) => <p key={error}><span>{error}</span>
         <span>{[...classList[i].first.toUpperCase()].join(' · ')}</span>
         <Blank correction={correction} answer={classList[i].first}/></p>)}
     </div>
-    <h3>Écris le nom de famille en majuscules.</h3>
+    <h3>Écrivez le nom de famille en majuscules.</h3>
     <Lines correction={correction} rows={[['Sara Ali','ALI'],['Lina Dias','DIAS'],['Noé Rey','REY']]}/>
   </>
 }
@@ -108,14 +109,14 @@ export function BadgeQuiz({ correction }: Answers) {
 export function DigitQuiz({ correction }: Answers) {
   return <>
     <div className="iv-intro"><img src={objectPath('telephone')} alt=""/>
-      <div><h3>Le secrétariat du cours</h3><p>Trois personnes donnent un numéro fictif. Écris chaque numéro en chiffres.</p></div></div>
+      <div><h3>Le secrétariat du cours</h3><p>Trois personnes donnent un numéro fictif. Écrivez chaque numéro en chiffres.</p></div></div>
     {[
       ['Sara','zéro sept neuf · zéro zéro zéro · vingt et un · quarante-six','079 000 21 46'],
       ['Sami','zéro sept huit · zéro zéro zéro · septante-deux · quinze','078 000 72 15'],
       ['Alex','zéro sept six · zéro zéro zéro · huitante-quatre · nonante-trois','076 000 84 93'],
     ].map(([name, spoken, digits]) => <section key={name}><h3>{name}</h3><p>« {spoken} »</p>
       <Lines correction={correction} rows={[['Numéro', digits]]}/></section>)}
-    <h3>Écris ces deux nombres en lettres.</h3>
+    <h3>Écrivez ces deux nombres en lettres.</h3>
     <Lines correction={correction} rows={[['21','vingt et un'],['93','nonante-trois']]}/>
   </>
 }
@@ -124,7 +125,7 @@ export function RegistrationQuiz({ correction }: Answers) {
   return <>
     <div className="iv-intro"><img src={classList[2].picture} alt="Lina au travail"/>
       <p>« Je suis Lina Dias. J’ai 28 ans. Je suis vendeuse. Je viens du Portugal. Je parle portugais. J’habite rue des Lilas 8, à Martigny. Le code postal est 1920. »</p></div>
-    <h3>Inscris Lina au cours de français. Utilise le message.</h3>
+    <h3>Inscrivez Lina au cours de français. Utilisez le message.</h3>
     <Lines correction={correction} rows={[
       ['Nom de famille','Dias'],['Prénom','Lina'],['Âge','28 ans'],['Profession','vendeuse'],['Pays d’origine','Portugal'],
       ['Langue parlée','portugais'],['Rue et numéro','Rue des Lilas 8'],['Code postal','1920'],['Localité','Martigny'],
@@ -138,7 +139,7 @@ export function DocumentQuiz({ correction }: Answers) {
     ['stylo','le stylo'], ['passeport','le passeport'], ['formulaire','le formulaire'],
   ]
   return <>
-    <p>Nomme les six objets. Utilise chaque mot une fois et garde son article.</p>
+    <p>Nommez les six objets. Utilisez chaque mot une fois et gardez son article.</p>
     <p className="iv-note">un badge · un formulaire · un dossier · un passeport · une enveloppe · un stylo</p>
     <div className="iv-quiz">{cards.map(([file,label]) => <figure key={file}>
       <img src={objectPath(file)} alt=""/><figcaption><Blank correction={correction} answer={libelleMot(label)}/></figcaption></figure>)}</div>
@@ -150,7 +151,7 @@ export function DocumentQuiz({ correction }: Answers) {
 export function CalendarQuiz({ correction }: Answers) {
   return <>
     <div className="iv-intro"><img src={objectPath('calendrier')} alt=""/>
-      <div><h3>Les cours de mars 2026</h3><p>Lis les trois rendez-vous et note les dates en chiffres. Exemple　5 mars 2026 → 05.03.2026</p></div></div>
+      <div><h3>Les cours de mars 2026</h3><p>Lisez les trois rendez-vous et note les dates en chiffres. Exemple　5 mars 2026 → 05.03.2026</p></div></div>
     <div className="iv-table"><p><b>Ville</b><b>Date</b><b>Heure</b></p>
       <p><span>Sion</span><span>lundi 9 mars</span><span>9 h</span></p>
       <p><span>Sierre</span><span>mardi 10 mars</span><span>14 h</span></p>
@@ -164,7 +165,7 @@ export function CalendarQuiz({ correction }: Answers) {
 
 export function LanguageQuiz({ correction }: Answers) {
   return <>
-    <p>Lis les messages. Pour chaque personne, écris les trois informations demandées.</p>
+    <p>Lisez les messages. Pour chaque personne, écrivez les trois informations demandées.</p>
     {[1,3,5].map(i => {
       const p = classList[i]
       return <section key={p.id}>
@@ -179,10 +180,10 @@ export function LanguageQuiz({ correction }: Answers) {
 export function JobQuiz({ correction }: Answers) {
   const order = [4,3,2,5,0,1]
   return <>
-    <p>Écris la lettre de la scène qui correspond à la phrase. Complète avec le métier.</p>
+    <p>Écrivez la lettre de la scène qui correspond à la phrase. Complétez avec le métier.</p>
     <div className="iv-quiz">{order.map((n,i) => <figure key={n}>
       <img src={classList[n].picture} alt=""/><figcaption><b>{'ABCDEF'[i]}</b></figcaption></figure>)}</div>
-    <p className="iv-note">{order.map(n => libelleMot(classList[n].job)).join(' · ')}</p>
+    <Choices words={order.map(n => libelleMot(classList[n].job))}/>
     <div className="iv-list">{classList.map((p,i) => <p className="iv-matching" key={p.id}>
       <Blank correction={correction} answer={'ABCDEF'[order.indexOf(i)]}/><span>{p.action}</span>
       <Blank correction={correction} answer={libelleMot(p.job)}/></p>)}</div>
@@ -191,9 +192,9 @@ export function JobQuiz({ correction }: Answers) {
 
 export function IntroduceQuiz({ correction }: Answers) {
   return <>
-    <p>Tu présentes un camarade au groupe. Lis sa fiche.</p>
+    <p>Vous présentez un camarade au groupe. Lisez sa fiche.</p>
     <Profile index={5}/>
-    <h3>1. Complète sa présentation.</h3>
+    <h3>1. Complétez sa présentation.</h3>
     <Lines correction={correction} rows={[
       ['Il s’appelle','Alex Ruiz.'], ['Il a','19 ans.'], ['Il vient','d’Espagne.'],
       ['Il est de nationalité','espagnole.'], ['Il parle','espagnol.'], ['Il travaille comme','jardinier.'],

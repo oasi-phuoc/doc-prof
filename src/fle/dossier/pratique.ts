@@ -53,7 +53,7 @@ export const tasks: Record<PracticeUnit, Task> = {
   ...tasks20,
   'a1-l06': {
     title: 'Je trouve la bonne entrée',
-    instruction: 'Au 8, rue des Alpes, deux portes donnent sur la cour. Lis le panneau. Les numéros sont ceux des appartements.',
+    instruction: 'Au 8, rue des Alpes, deux portes donnent sur la cour. Lisez le panneau. Les numéros sont ceux des appartements.',
     document: [
       ['Repère', 'Entrée A', 'Entrée B'],
       ['Appartements', '1 à 8', '9 à 16'],
@@ -70,7 +70,7 @@ export const tasks: Record<PracticeUnit, Task> = {
   },
   qualites: {
     title: 'Je choisis une réponse polie',
-    instruction: 'Lis chaque échange dans le hall. Pour chaque situation, choisis la réponse A ou B qui respecte le voisin.',
+    instruction: 'Lisez chaque échange dans le hall. Pour chaque situation, choisissez la réponse A ou B qui respecte le voisin.',
     document: [
       ['Situation', 'Réponse A', 'Réponse B'],
       ['Je cherche le garage.', 'Venez, je vous montre.', 'Cherchez vous-même !'],
@@ -86,7 +86,7 @@ export const tasks: Record<PracticeUnit, Task> = {
   },
   voisinage: {
     title: 'Je réserve la buanderie',
-    instruction: 'Tu es libre jeudi après 14 h. Il te faut deux heures de suite pour laver et sécher le linge. Une ligne correspond à une heure.',
+    instruction: 'Vous êtes libre jeudi après 14 h. Il vous faut deux heures de suite pour laver et sécher le linge. Une ligne correspond à une heure.',
     document: [
       ['Jeudi', 'Machine à laver', 'Sèche-linge'],
       ['14 h – 15 h', 'Occupée', 'Libre'],
@@ -98,12 +98,12 @@ export const tasks: Record<PracticeUnit, Task> = {
       ['À quelle heure peux-tu commencer le lavage et sécher le linge juste après ?', 'À 15 h.'],
       ['À quelle heure le linge sera-t-il sec ?', 'À 17 h.'],
       ['Pourquoi ne peux-tu pas commencer le lavage à 16 h ?', 'Le sèche-linge est en panne à 17 h.'],
-      ['Écris un mot pour réserver les deux machines.', 'Je réserve la machine à laver à 15 h et le sèche-linge à 16 h.'],
+      ['Écrivez un mot pour réserver les deux machines.', 'Je réserve la machine à laver à 15 h et le sèche-linge à 16 h.'],
     ],
   },
   animaux: {
     title: 'Je lis les panneaux de la résidence',
-    instruction: 'Un animal dans un cercle barré ne peut pas entrer. Regarde chaque panneau et le lieu indiqué dessous.',
+    instruction: 'Un animal dans un cercle barré ne peut pas entrer. Regardez chaque panneau et le lieu indiqué dessous.',
     signs: [
       { word:'le chien', place:'Jardin', forbidden:true },
       { word:'le chat', place:'Buanderie', forbidden:true },
@@ -118,7 +118,7 @@ export const tasks: Record<PracticeUnit, Task> = {
   },
   vieClasse: {
     title: 'Je transforme un panneau en consigne',
-    instruction: 'Observe les trois images affichées dans la salle. Le cercle barré indique une interdiction. Donne une consigne pour chaque moment.',
+    instruction: 'Observez les trois images affichées dans la salle. Le cercle barré indique une interdiction. Donnez une consigne pour chaque moment.',
     signs: [
       { word:'le téléphone portable', place:'Pendant le cours', forbidden:true },
       { word:'le livre', place:'Pour lire' },
@@ -126,14 +126,14 @@ export const tasks: Record<PracticeUnit, Task> = {
     ],
     questions: [
       ['Quelle règle donner au groupe pour le téléphone ?', 'N’utilisez pas vos téléphones pendant le cours.'],
-      ['Dis à ton voisin de préparer la lecture de la page 6.', 'Ouvre ton livre à la page 6.'],
+      ['Dites à votre voisin de préparer la lecture de la page 6.', 'Ouvre ton livre à la page 6.'],
       ['Une camarade veut répondre. Que doit-elle faire ?', 'Elle doit lever la main.'],
-      ['Donne la même consigne à toute la classe.', 'Levez la main avant de parler.'],
+      ['Donnez la même consigne à toute la classe.', 'Levez la main avant de parler.'],
     ],
   },
   'a1-l07': {
     title: 'Je lis mon emploi du temps',
-    instruction: 'Les lettres indiquent les bâtiments. Les chiffres indiquent les salles. Cherche la bonne case pour chaque question.',
+    instruction: 'Les lettres indiquent les bâtiments. Les chiffres indiquent les salles. Cherchez la bonne case pour chaque question.',
     document: [
       ['Heure', 'Lundi', 'Mardi', 'Mercredi'],
       ['8 h – 9 h', 'Français · A2', 'Sport · B1', 'Libre'],
@@ -150,7 +150,7 @@ export const tasks: Record<PracticeUnit, Task> = {
   },
   campus: {
     title: 'Je complète le plan du campus',
-    instruction: 'Tu entres par le bas du plan. Observe les images. Note le nom des lieux A, B et C, puis indique le chemin à un camarade.',
+    instruction: 'Vous entrez par le bas du plan. Observez les images. Notez le nom des lieux A, B et C, puis indiquez le chemin à un camarade.',
     plan: ['la cantine', 'la bibliothèque', 'la salle de classe', 'le gymnase'],
     questions: [
       ['Quel est le lieu A ? Que peux-tu y faire à midi ?', 'La cantine. Je peux y manger.'],
@@ -161,23 +161,23 @@ export const tasks: Record<PracticeUnit, Task> = {
   },
   materiel: {
     title: 'Je prépare ma trousse',
-    instruction: 'Tu as un crayon et une gomme dans ta trousse et un classeur dans ton sac. Lis les trois consignes. Compare ce que tu as avec ce qu’il faut.',
+    instruction: 'Vous avez un crayon et une gomme dans votre trousse et un classeur dans votre sac. Lisez les trois consignes. Comparez ce que vous avez avec ce qu’il faut.',
     document: [
       ['Étape', 'Consigne', 'Matériel à utiliser'],
-      ['1', 'Dessine une carte.', 'Un crayon et une feuille'],
-      ['2', 'Écris ton nom.', 'Un stylo noir'],
-      ['3', 'Range la carte.', 'Un classeur'],
+      ['1', 'Dessinez une carte.', 'Un crayon et une feuille'],
+      ['2', 'Écrivez votre nom.', 'Un stylo noir'],
+      ['3', 'Rangez la carte.', 'Un classeur'],
     ],
     questions: [
       ['Quel objet te manque pour commencer ?', 'Une feuille.'],
       ['Que faut-il emprunter pour écrire ton nom ?', 'Un stylo noir.'],
       ['Quel objet de ta trousse ne figure pas dans les consignes ?', 'La gomme.'],
-      ['Demande à un camarade les deux objets qui te manquent.', 'Tu peux me donner une feuille et me prêter un stylo noir ?'],
+      ['Demandez à un camarade les deux objets qui vous manquent.', 'Tu peux me donner une feuille et me prêter un stylo noir ?'],
     ],
   },
   devoirs: {
     title: 'Je vérifie ce qui reste à faire',
-    instruction: 'Nous sommes mardi soir. Compare les consignes du professeur et les notes de Jo. Le devoir de français est à rendre en premier.',
+    instruction: 'Nous sommes mardi soir. Comparez les consignes du professeur et les notes de Jo. Le devoir de français est à rendre en premier.',
     document: [
       ['Pour', 'Travail demandé', 'Notes de Jo'],
       ['Mercredi', 'Lire les pages 6 et 7', 'Page 6 lue'],
@@ -193,7 +193,7 @@ export const tasks: Record<PracticeUnit, Task> = {
   },
   inscription: {
     title: 'Je complète une demande de carte',
-    instruction: 'Lis le message et complète la demande pour cette personne. Utilise uniquement les informations du message.',
+    instruction: 'Lisez le message et complétez la demande pour cette personne. Utilisez uniquement les informations du message.',
     message: 'Bonjour, je m’appelle Hana Alves. Je suis inscrite au cours de français du soir à Sion. Mon adresse est hana.alves@example.org. Je peux venir retirer ma carte jeudi à 14 h ou vendredi à 10 h.',
     notice: 'Retrait des cartes uniquement le matin, de 9 h à 11 h.',
     questions: [
@@ -205,7 +205,7 @@ export const tasks: Record<PracticeUnit, Task> = {
   },
   tempsJournee: {
     title: 'Je trouve une heure en commun',
-    instruction: 'Linh et Adam veulent étudier ensemble pendant une heure. Ils restent à l’école. Compare leurs journées.',
+    instruction: 'Linh et Adam veulent étudier ensemble pendant une heure. Ils restent à l’école. Comparez leurs journées.',
     document: [
       ['Heure', 'Linh', 'Adam'],
       ['9 h à 10 h', 'Cours', 'Libre'],
@@ -217,12 +217,12 @@ export const tasks: Record<PracticeUnit, Task> = {
       ['Qui est libre le matin à 9 h ?', 'Adam.'],
       ['Pourquoi midi ne convient-il pas ?', 'Linh mange en famille et Adam a cours.'],
       ['À quel moment de la journée sont-ils libres ensemble ?', 'L’après-midi, de 14 h à 15 h.'],
-      ['Écris un message pour proposer le rendez-vous.', 'On se voit à l’école de 14 h à 15 h ?'],
+      ['Écrivez un message pour proposer le rendez-vous.', 'On se voit à l’école de 14 h à 15 h ?'],
     ],
   },
   rituels: {
     title: 'Je remets les gestes dans l’ordre',
-    instruction: 'Lis les notes de Jo. Les lignes sont mélangées. Commence par le premier geste du matin.',
+    instruction: 'Lisez les notes de Jo. Les lignes sont mélangées. Commencez par le premier geste du matin.',
     document: [
       ['Lettre', 'Heure', 'Activité'],
       ['A', '21 h 30', 'Je me couche.'],
@@ -232,7 +232,7 @@ export const tasks: Record<PracticeUnit, Task> = {
       ['E', '7 h', 'Je prends mon petit déjeuner.'],
     ],
     questions: [
-      ['Écris les cinq lettres dans l’ordre de la journée.', 'C → E → B → D → A.'],
+      ['Écrivez les cinq lettres dans l’ordre de la journée.', 'C → E → B → D → A.'],
       ['Que fait Jo juste après le petit déjeuner ?', 'Jo se brosse les dents.'],
       ['Quels gestes fait Jo le soir ?', 'Jo met son pyjama et se couche.'],
       ['Demain, Jo doit partir à 7 h. Quel conseil peux-tu donner ?', 'Tu peux te lever plus tôt, par exemple à 6 h 15.'],
@@ -240,7 +240,7 @@ export const tasks: Record<PracticeUnit, Task> = {
   },
   'a1-l08': {
     title: 'Je vérifie mon sac de sport',
-    instruction: 'Lis la liste de Lina. Compare ce qu’elle doit faire et les objets déjà dans son sac.',
+    instruction: 'Lisez la liste de Lina. Comparez ce qu’elle doit faire et les objets déjà dans son sac.',
     message: 'Après le sport, je me douche, je me sèche et je me coiffe. Puis je mets une chemise propre. Dans mon sac, il y a déjà du gel douche et une chemise.',
     notice: 'Le vestiaire a des douches et des miroirs. Il ne prête aucun objet.',
     questions: [
@@ -252,7 +252,7 @@ export const tasks: Record<PracticeUnit, Task> = {
   },
   troisRepas: {
     title: 'Je lis deux menus',
-    instruction: 'Un restaurant à Sion et un autre à Lyon proposent le même menu. Observe les heures et les noms des repas.',
+    instruction: 'Un restaurant à Sion et un autre à Lyon proposent le même menu. Observez les heures et les noms des repas.',
     document: [
       ['Heure', 'À Sion', 'À Lyon', 'Menu'],
       ['7 h', 'Déjeuner', 'Petit déjeuner', 'Tartines et lait'],
@@ -268,7 +268,7 @@ export const tasks: Record<PracticeUnit, Task> = {
   },
   quotidien: {
     title: 'Nous partageons les tâches',
-    instruction: 'Les invités arrivent à 19 h. Les trois tâches doivent être terminées avant leur arrivée. Utilise les disponibilités indiquées.',
+    instruction: 'Les invités arrivent à 19 h. Les trois tâches doivent être terminées avant leur arrivée. Utilisez les disponibilités indiquées.',
     message: 'Marta rentre à 17 h et repart à 18 h. Otis rentre à 18 h. Il prépare le repas. Le linge est prêt à plier à 17 h. Le sol est sec à 17 h 30.',
     notice: 'Plier le linge, passer l’aspirateur et cuisiner, dans cet ordre.',
     questions: [

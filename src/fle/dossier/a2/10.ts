@@ -15,7 +15,7 @@ export const lesson10 = {
     situation: "L’association cherche des bénévoles pour préparer des cartons.",
     material: "Préparer des étiquettes de taille et trois boîtes. Faire trier des cartes de vêtements.",
     heading: "Se renseigner au passé composé",
-    rule: "Au passé composé de se renseigner, place me, te, se, nous ou vous devant être. Accorde renseigné avec le sujet.",
+    rule: "Au passé composé de se renseigner, place me, te, se, nous ou vous devant être. Accordez renseigné avec le sujet.",
     example: "Lina s’est renseignée sur les horaires de la collecte.",
     phrases: [
       ["Sur quoi vous êtes-vous renseigné ?", "Sur le tri des vêtements."],
@@ -36,7 +36,7 @@ export const lesson10 = {
       ["Quel mot de la fiche correspond à « emballer les habits dans une boîte » ?", "le carton"],
       ["Quel mot de la fiche correspond à « transporter les dons sur la route » ?", "le camion"],
     ],
-    roles: ["Vérifie quand venir et où placer les vêtements abîmés.", "Explique comment marquer et déplacer les cartons."],
+    roles: ["Vérifiez quand venir et où placer les vêtements abîmés.", "Expliquez comment marquer et déplacer les cartons."],
     dialogue: [
       "Je me suis renseignée sur la collecte de samedi.",
       "Très bien, nous cherchons trois personnes pour le matin.",
@@ -49,7 +49,7 @@ export const lesson10 = {
       "Je les mets où après le tri ?",
       "Près du camion bleu, merci.",
     ],
-    transfer: "Rapporte la question de Lina au passé composé avec « se renseigner ».",
+    transfer: "Rapportez la question de Lina au passé composé avec « se renseigner ».",
     model: "Lina s’est renseignée sur les horaires de la collecte.",
     check: [
       "Je suis les étapes d’une collecte de vêtements.",
@@ -81,7 +81,7 @@ export const lesson10 = {
           ["Qui faut-il retrouver ?", "Karim."],
           ["Où faut-il aller ?", "Au dépôt."],
         ],
-        "Écris aux bénévoles. Donne le lieu, les horaires et les règles de tri.",
+        "Écrivez aux bénévoles. Donnez le lieu, les horaires et les règles de tri.",
         "Retrouvez Karim samedi à 9 h au dépôt. Séparez les pulls des pantalons. Mettez les vêtements abîmés dans le sac rouge. La collecte finit à midi.",
       ],
       [
@@ -113,7 +113,7 @@ export const lesson10 = {
     situation: "Une famille veut donner son vélo, ses livres et deux chaises.",
     material: "Montrer trois objets, dont un à réparer. Demander quelles informations communiquer à une association.",
     heading: "Se renseigner au passé composé",
-    rule: "Au passé composé de se renseigner, place me, te, se, nous ou vous devant être. Accorde renseigné avec le sujet.",
+    rule: "Au passé composé de se renseigner, place me, te, se, nous ou vous devant être. Accordez renseigné avec le sujet.",
     example: "Elles se sont renseignées sur les dons de meubles.",
     phrases: [
       ["Vous prenez les vélos abîmés ?", "Oui, signalez la réparation à faire."],
@@ -134,7 +134,7 @@ export const lesson10 = {
       ["Quel mot de la fiche correspond à « lire un récit » ?", "le livre"],
       ["Quel mot de la fiche correspond à « s’asseoir à table » ?", "la chaise"],
     ],
-    roles: ["Décris l’état du vélo et demande ce qui est accepté.", "Accepte le vélo à réparer et explique le refus des meubles."],
+    roles: ["Décrivez l’état du vélo et demandez ce qui est accepté.", "Acceptez le vélo à réparer et expliquez le refus des meubles."],
     dialogue: [
       "Bonjour, je me suis renseigné sur votre collecte de samedi.",
       "Nous serons à l’atelier du quartier de 10 h à midi.",
@@ -147,12 +147,12 @@ export const lesson10 = {
       "Alors je viendrai avec le vélo et les livres à 10 h.",
       "Très bien, merci pour vos dons.",
     ],
-    transfer: "Dis sur quoi deux voisines ont demandé des informations.",
+    transfer: "Dites sur quoi deux voisines ont demandé des informations.",
     model: "Elles se sont renseignées sur les dons de meubles.",
     check: ["Je vérifie quels dons une association accepte.", "Je sais demander « Vous prenez les vélos abîmés ? »", "Je sais répondre à « Et les chaises ? »"],
     task: {
       title: "Quel don pour quel lieu ?",
-      instruction: "Tu dois répartir un vélo avec un pneu crevé, des livres et deux chaises en bon état.",
+      instruction: "Vous devez répartir un vélo avec un pneu crevé, des livres et deux chaises en bon état.",
       document: [
         ["Lieu", "Dons acceptés", "Horaire"],
         ["Atelier", "Vélos à réparer", "Samedi matin"],
@@ -175,7 +175,7 @@ export const lesson10 = {
           ["Combien de chaises la famille propose-t-elle ?", "Deux."],
           ["Où et quand peux-tu déposer les objets ?", "À l’atelier du quartier, samedi de 10 h à midi."],
         ],
-        "Écris à l’association. Présente les dons, signale le défaut et demande si tu peux venir samedi.",
+        "Écrivez à l’association. Présentez les dons, signalez le défaut et demandez si vous pouvez venir samedi.",
         "Bonjour, notre famille voudrait donner un vélo et des livres. Nous avons aussi deux chaises. Le vélo a un pneu à changer. Acceptez-vous ces objets samedi matin ?",
       ],
       [

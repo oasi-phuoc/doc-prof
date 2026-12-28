@@ -36,7 +36,7 @@ export const lesson23 = {
       ["Quel mot de la fiche correspond à « assembler les morceaux de tissu » ?", "la couture"],
       ["Quel mot de la fiche correspond à « ranger les documents de présentation » ?", "le dossier"],
     ],
-    roles: ["Explique comment tu vas présenter ton travail.", "Conseille des documents de remplacement et indique la salle."],
+    roles: ["Expliquez comment vous allez présenter votre travail.", "Conseillez des documents de remplacement et indiquez la salle."],
     dialogue: [
       "J’ai un entretien pour présenter ma robe. Par quoi commencer ?",
       "D’abord, prends ton dessin original. La photo est floue.",
@@ -49,12 +49,12 @@ export const lesson23 = {
       "Merci. Je demanderai aussi les horaires à la fin.",
       "Parfait, ton dossier est prêt.",
     ],
-    transfer: "Présente deux étapes de ta préparation.",
+    transfer: "Présentez deux étapes de votre préparation.",
     model: "D’abord, je choisis le dessin. Ensuite, je prépare le tissu.",
     check: ["Je présente un projet en suivant l’ordre des étapes.", "Je sais demander « Que montreras-tu d’abord ? »", "Je sais répondre à « Et pour finir ? »"],
     task: {
       title: "Les pièces du dossier",
-      instruction: "L’entretien a lieu demain. Repère ce qui est déjà prêt et ce que tu dois encore préparer.",
+      instruction: "L’entretien a lieu demain. Repérez ce qui est déjà prêt et ce que vous devez encore préparer.",
       document: [
         ["Pièce", "État", "Emplacement"],
         ["Dessin original", "Prêt", "Dossier"],
@@ -78,7 +78,7 @@ export const lesson23 = {
           ["Combien d’exemples Sara a-t-elle préparés ?", "Trois."],
           ["Que montrera-t-elle en premier ?", "Le dessin de la robe."],
         ],
-        "Présente à la boutique les trois étapes de ton travail puis pose une question sur le poste.",
+        "Présentez à la boutique les trois étapes de votre travail puis posez une question sur le poste.",
         "D’abord, voici le dessin de ma robe. Ensuite, j’ai choisi un tissu léger pour l’été. Enfin, voici la robe terminée. Quels sont les horaires de travail ?",
       ],
       [
@@ -131,7 +131,7 @@ export const lesson23 = {
       ["Quel mot de la fiche correspond à « payer avec une carte reliée à son compte » ?", "la carte bancaire"],
       ["Quel mot de la fiche correspond à « ouvrir un compte pour recevoir son salaire » ?", "la banque"],
     ],
-    roles: ["Présente tes deux expériences dans l’ordre et demande le montant net.", "Précise le brut et les retenues à partir de la fiche d’exemple."],
+    roles: ["Présentez vos deux expériences dans l’ordre et demandez le montant net.", "Précisez le brut et les retenues à partir de la fiche d’exemple."],
     dialogue: [
       "D’abord, j’ai fait un stage en boutique.",
       "Quelles tâches faisiez-vous ?",
@@ -144,7 +144,7 @@ export const lesson23 = {
       "Donc je recevrais 3 700 francs nets avec ces retenues ?",
       "Exactement. Le net est le montant versé sur votre compte.",
     ],
-    transfer: "Termine un entretien en posant une question sur le salaire.",
+    transfer: "Terminez un entretien en posant une question sur le salaire.",
     model: "Enfin, pouvez-vous me préciser le salaire net ?",
     check: [
       "Je distingue le salaire brut du montant versé.",
@@ -153,7 +153,7 @@ export const lesson23 = {
     ],
     task: {
       title: "Lire deux fiches de salaire",
-      instruction: "Les montants sont fictifs. Calcule le net en retirant les retenues du brut.",
+      instruction: "Les montants sont fictifs. Calculez le net en retirant les retenues du brut.",
       document: [
         ["Mois", "Brut", "Retenues"],
         ["Avril", "4 200 francs", "500 francs"],
@@ -175,7 +175,7 @@ export const lesson23 = {
           ["Quels montants la personne confond-elle ?", "Le salaire annoncé et la somme versée."],
           ["Quel est le salaire brut ? Quel est le net ? Quel montant est retenu ?", "4 200 francs brut, 3 700 francs net et 500 francs de retenues."],
         ],
-        "Explique les trois montants de la fiche à un ami. Précise la différence entre le brut et le net.",
+        "Expliquez les trois montants de la fiche à un ami. Précisez la différence entre le brut et le net.",
         "Le salaire brut est de 4 200 francs. On retire 500 francs. Il reste 3 700 francs nets. C’est le montant versé sur le compte.",
       ],
       [
@@ -187,7 +187,7 @@ export const lesson23 = {
           ["Comment présenter tes expériences ? À quoi correspond le salaire annoncé ?", "Présenter 2 expériences dans l’ordre. Le salaire annoncé est le brut."],
           ["Comment vérifier le montant net ?", "Soustraire 500 francs de 4 200 francs."],
         ],
-        "Prépare ton intervention en entretien. Présente deux expériences dans l’ordre, puis vérifie ce qui sera versé avec une question précise.",
+        "Préparez votre intervention en entretien. Présentez deux expériences dans l’ordre, puis vérifiez ce qui sera versé avec une question précise.",
         "D’abord, j’ai fait un stage dans une boutique. Je rangeais les articles. Ensuite, j’ai travaillé à la caisse. Je renseignais aussi les clients. Enfin, je voudrais vérifier le salaire. Vous annoncez 4 200 francs bruts. Si les retenues sont de 500 francs, recevrai-je bien 3 700 francs nets ?",
       ],
     ],

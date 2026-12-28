@@ -21,9 +21,9 @@ const texts:Support[]=[
       ['Quand Inès rend-elle le stylo ?','À midi.','À midi','À 9 h','À 14 h'],
       ['Où vont-ils manger ?','À la cantine.','À la cantine','Au café','À la maison'],
     ],
-    task:'Écris à Hugo. Salue-le, remercie-le pour le stylo et dis-lui au revoir.',
+    task:'Écrivez à Hugo. Saluez-le, remerciez-le pour le stylo et dites-lui au revoir.',
     example:'Salut, Hugo ! Merci pour le stylo. À demain !',
-    advanced:'Écris à Hugo. Salue-le et remercie-le. Indique quand tu lui rends le stylo. Propose un lieu pour manger ensemble. Termine le message.',
+    advanced:'Écrivez à Hugo. Saluez-le et remerciez-le. Indiquez quand vous lui rendez le stylo. Proposez un lieu pour manger ensemble. Terminez le message.',
     model:'Salut, Hugo ! Merci pour ton stylo. Je te le rends à midi. On mange à la cantine ? À tout à l’heure !',
   },{
     title:'Un appel au cabinet',art:'consultation',alt:'Un patient téléphone au cabinet médical.',
@@ -55,9 +55,9 @@ const texts:Support[]=[
       ['Où est la fête ?','Chez Léo.','Chez Léo','Chez Sofia','Au parc'],
       ['Avec qui Sofia veut-elle venir ?','Avec sa sœur.','Sa sœur','Son frère','Son amie'],
     ],
-    task:'Réponds à Léo par message. Salue-le, accepte son invitation et dis-lui à samedi.',
+    task:'Répondez à Léo par message. Saluez-le, acceptez son invitation et dites-lui à samedi.',
     example:'Coucou, Léo ! Merci pour ton invitation. Je viens avec plaisir. À samedi !',
-    advanced:'Écris à Léo. Salue-le et remercie-le. Confirme l’heure et le lieu. Précise qui vient avec toi. Termine le message.',
+    advanced:'Écrivez à Léo. Saluez-le et remerciez-le. Confirmez l’heure et le lieu. Précisez qui vient avec vous. Terminez le message.',
     model:'Salut, Léo ! Merci pour ton invitation. Je viens chez toi samedi à 16 h avec ma sœur. À samedi !',
   },{
     title:'Au guichet de la gare',art:'billets',alt:'Un voyageur demande un billet au guichet.',

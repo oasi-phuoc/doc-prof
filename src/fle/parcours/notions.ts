@@ -44,7 +44,7 @@ const calendar = [
   ...range.slice(0, 5).map(i => ['Ce centre a ouvert … ' + (2020 + i) + '.', 'en', 'le', 'à', 'Devant une année seule, utilise « en ».']),
 ]
 const clock = [
-  ...times.map((h, i) => [h + ' se lit …', hours[i]!, hours[(i + 1) % 10]!, hours[(i + 2) % 10]!, 'Lis les heures, puis les minutes.']),
+  ...times.map((h, i) => [h + ' se lit …', hours[i]!, hours[(i + 1) % 10]!, hours[(i + 2) % 10]!, 'Lisez les heures, puis les minutes.']),
   ...range.map(i => ['La grande aiguille est sur le ' + (i + 1) + '. Je lis … minutes.', String((i+1)*5), String((i+2)*5), String(i*5), 'Compte de 5 en 5 depuis le 12.']),
   ...range.map(i => ['Le cours commence … ' + times[i] + '.', 'à', 'en', 'le', 'Pour donner l’heure du cours, utilise « à ».']),
   ...range.map(i => [(i + 2) + ' h 15 se dit ' + (i + 2) + ' heures …', 'et quart', 'et demie', 'moins le quart', 'Un quart d’heure dure 15 minutes.']),

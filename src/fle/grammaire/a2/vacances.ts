@@ -30,7 +30,7 @@ function condition(unit: string, items: string[]) {
   return series(
     unit,
     'Si + présent, puis futur simple. Si tu viens, je préparerai le repas.',
-    'Annonce le projet. Commence par si.',
+    'Annoncez le projet. Commencez par si.',
     items,
     (row) => {
       const [test, person, verb, inf, rest] = row.split('/')
@@ -42,7 +42,7 @@ function condition(unit: string, items: string[]) {
         start + subject + '[' + verb + '] ' + rest + '.',
         [inf, wrong],
         source,
-        'Mets la deuxième action au futur simple.',
+        'Mettez la deuxième action au futur simple.',
         source + ' Que se passera-t-il ?',
         inf,
         'Après si, garde le présent. Avec « ' + person + ' », le futur est « ' + verb + ' ».',

@@ -21,7 +21,7 @@ export const lesson16 = {
     situation: "À Sion, deux trains partent pour Lausanne. Tu dois arriver avant dix heures.",
     material: "Afficher deux horaires avec les voies et les heures d’arrivée.",
     heading: "Quel ou quelle",
-    rule: "Accorde le mot interrogatif avec le nom. Dis « quel train », « quelle voie », « quels trains » et « quelles voies ».",
+    rule: "Accordez le mot interrogatif avec le nom. Dites « quel train », « quelle voie », « quels trains » et « quelles voies ».",
     example: "Quel train arrive avant dix heures ? Il part de quelle voie ?",
     phrases: [
       ["Quel est le prochain départ ?", "À 8 h 20."],
@@ -41,10 +41,10 @@ export const lesson16 = {
       ["Quel mot indique la fin du trajet ?", "L’arrivée."],
       ["Quel est le contraire de l’arrivée ?", "Le départ."],
     ],
-    transfer: "Demande une heure de départ et une voie.",
+    transfer: "Demandez une heure de départ et une voie.",
     model: "À quelle heure part le train ? Sur quelle voie ?",
     roles: [
-      "Tu dois arriver avant dix heures. Compare deux trains et répète l’heure et la voie du train choisi.",
+      "Vous devez arriver avant dix heures. Comparez deux trains et répétez l’heure et la voie du train choisi.",
       "Le train de 8 h 20 arrive à 9 h 30 et part voie 2. Celui de 9 h arrive à 10 h 10 et part voie 4.",
     ],
     dialogue: [
@@ -73,7 +73,7 @@ export const lesson16 = {
           ["Quand utiliser le billet ?", "Ce matin."],
           ["À quelle heure part le train ?", "À neuf heures."],
         ],
-        "Annonce ton arrivée et propose un lieu de rendez-vous.",
+        "Annoncez votre arrivée et proposez un lieu de rendez-vous.",
         "Je viens en train. J’arrive à dix heures. Attends-moi au café de la gare.",
       ],
       [
@@ -85,7 +85,7 @@ export const lesson16 = {
           ["Quel bus peux-tu prendre ?", "Celui de 15 h 15."],
           ["Sur quelle voie arrive le train à Bulle ?", "Sur la voie 3."],
         ],
-        "Explique le changement à une amie qui attend au lac. Donne les horaires et justifie ton choix de bus.",
+        "Expliquez le changement à une amie qui attend au lac. Donnez les horaires et justifiez votre choix de bus.",
         "Le direct de 14 h est supprimé. Je prends le train de 14 h 10. J’arrive à Bulle à 14 h 40. Il faut dix minutes pour rejoindre le bus, donc je rate celui de 14 h 45. Je prends celui de 15 h 15.",
       ],
     ],
@@ -108,7 +108,7 @@ export const lesson16 = {
     situation: "Tu fais plusieurs trajets dans la journée. Au guichet, tu hésites entre des tickets et une carte.",
     material: "Donner des prix fictifs pour un trajet et une journée.",
     heading: "Poser une question sur le billet",
-    rule: "Avec un nom masculin, utilise « quel ». Avec un nom féminin, utilise « quelle ». Pense au pluriel pour les zones et les tarifs.",
+    rule: "Avec un nom masculin, utilisez « quel ». Avec un nom féminin, utilisez « quelle ». Pensez au pluriel pour les zones et les tarifs.",
     example: "Quel billet faut-il ? Quelles zones sont comprises ?",
     phrases: [
       ["Quelle est votre destination ?", "Le centre-ville."],
@@ -128,11 +128,11 @@ export const lesson16 = {
       ["Quel titre permet plusieurs trajets dans la journée ?", "La carte journalière."],
       ["Quel appareil sert à valider le ticket ?", "Le valideur."],
     ],
-    transfer: "Demande le prix et la durée de validité d’un billet.",
+    transfer: "Demandez le prix et la durée de validité d’un billet.",
     model: "Quel est le prix du ticket ? Il est valable combien de temps ?",
     roles: [
-      "Tu prends quatre fois le bus aujourd’hui. Compare les tarifs et demande comment utiliser ton billet.",
-      "Un ticket coûte 3 francs. La carte journalière coûte 9 francs. Explique qu’il faut la passer dans le valideur au premier trajet.",
+      "Vous prenez quatre fois le bus aujourd’hui. Comparez les tarifs et demandez comment utiliser votre billet.",
+      "Un ticket coûte 3 francs. La carte journalière coûte 9 francs. Expliquez qu’il faut la passer dans le valideur au premier trajet.",
     ],
     dialogue: [
       "Bonjour, quel billet me conseillez-vous ?",
@@ -160,7 +160,7 @@ export const lesson16 = {
           ["Comment payer à l’automate ?", "Avec une carte bancaire."],
           ["Peut-on acheter un billet la nuit ?", "Oui, à l’automate."],
         ],
-        "Explique à un ami comment acheter son billet à sept heures.",
+        "Expliquez à un ami comment acheter son billet à sept heures.",
         "Le guichet est fermé à sept heures. Utilise l’automate. Prends ta carte bancaire.",
       ],
       [
@@ -172,7 +172,7 @@ export const lesson16 = {
           ["Quelle économie fait-on par rapport à la carte ?", "2 francs."],
           ["Quelle est la durée de validité de la carte ?", "Tout le week-end."],
         ],
-        "Recommande un achat à ton compagnon de voyage. Compare les trois possibilités et explique ta décision.",
+        "Recommandez un achat à votre compagnon de voyage. Comparez les trois possibilités et expliquez votre décision.",
         "Nous partons samedi et nous rentrons dimanche. L’aller-retour est valable un seul jour. La carte coûte 12 francs. Deux billets simples coûtent 10 francs. Prenons deux billets pour économiser 2 francs.",
       ],
     ],
@@ -192,7 +192,7 @@ export const lesson16 = {
     situation: 'Tu finis ton cours à Sierre. Deux collègues proposent de te ramener à Sion. Tu dois partir avant 17 h.',
     material: 'Deux annonces avec la couleur de la voiture et le lieu du départ.',
     heading: 'Quelle voiture ? Quel parking ?',
-    rule: 'Pour demander une précision, regarde le nom. Quel parking, quelle voiture, quels jours, quelles places. Au pluriel, ajoute un s à quel ou quelle.',
+    rule: 'Pour demander une précision, regardez le nom. Quel parking, quelle voiture, quels jours, quelles places. Au pluriel, ajoutez un s à quel ou quelle.',
     phrases: [
       ['Quel jour pars-tu ?', 'Le mardi.'],
       ['Quelle voiture prends-tu ?', 'La bleue.'],
@@ -212,7 +212,7 @@ export const lesson16 = {
       ['Où laisser la voiture pendant le cours ?', 'Au parking.'],
       ['Quel signal utiliser avant de tourner ?', 'Le clignotant.'],
     ],
-    roles: ['Tu cherches une place pour Sion avant 17 h. Demande le lieu, la couleur de la voiture et l’heure.', 'Il reste une place dans ta voiture verte. Tu pars à 16 h 45 du parking de la gare, côté poste.'],
+    roles: ['Vous cherchez une place pour Sion avant 17 h. Demandez le lieu, la couleur de la voiture et l’heure.', 'Il reste une place dans votre voiture verte. Vous partez à 16 h 45 du parking de la gare, côté poste.'],
     example: 'Le mardi.',
     dialogue: [
       'Tu rentres à Sion ?',
@@ -227,7 +227,7 @@ export const lesson16 = {
       'D’accord, à tout à l’heure !',
     ],
     check: ['Je précise ma destination.', 'Je pose deux questions avec quel ou quelle.', 'Je confirme le lieu et l’heure du départ.'],
-    transfer: 'Ta collègue a changé de voiture. Demande deux indices pour la retrouver.',
+    transfer: 'Votre collègue a changé de voiture. Demandez deux indices pour la retrouver.',
     model: 'Quelle est la couleur de ta voiture ? Sur quel parking es-tu ?',
     readings: [
       [
@@ -238,7 +238,7 @@ export const lesson16 = {
           ['Quel est le problème ?', 'Un pneu est à plat.'],
           ['Où retrouver Amel ?', 'Au parking de l’école.'],
         ],
-        'Préviens Amel de la panne et demande une place.',
+        'Prévenez Amel de la panne et demandez une place.',
         'Mon collègue a un pneu à plat. Tu peux me ramener ?',
       ],
       [
@@ -290,7 +290,7 @@ export const lesson16 = {
       ['Comment appelle-t-on le début du trajet ?', 'Le départ.'],
       ['Quel passage traverse la montagne ?', 'Le tunnel.'],
     ],
-    roles: ['En remontant après la pause, tu vois deux cars blancs. Demande le numéro, la destination et l’heure de départ.', 'Tu conduis le 12 pour Berne. Le 21 va à Bulle. Tu repars à 10 h 15. Demande à la personne de vérifier son billet.'],
+    roles: ['En remontant après la pause, vous voyez deux cars blancs. Demandez le numéro, la destination et l’heure de départ.', 'Vous conduisez le 12 pour Berne. Le 21 va à Bulle. Vous repartez à 10 h 15. Demandez à la personne de vérifier son billet.'],
     example: 'Le car bleu.',
     dialogue: [
       'Excusez-moi, c’est le car pour Berne ?',
@@ -305,7 +305,7 @@ export const lesson16 = {
       'Oui, montez !',
     ],
     check: ['Je lis une destination.', 'Je vérifie un numéro.', 'Je redis l’heure de reprise.'],
-    transfer: 'Le car arrive à 14 h. La pause dure vingt minutes. Annonce la reprise.',
+    transfer: 'Le car arrive à 14 h. La pause dure vingt minutes. Annoncez la reprise.',
     model: 'Le car repart à 14 h 20.',
     readings: [
       [
@@ -316,8 +316,8 @@ export const lesson16 = {
           ['Que garder sur soi ?', 'Le billet.'],
           ['Quand le montrer ?', 'Avant de monter.'],
         ],
-        'Explique à un ami où laisser sa valise et quoi montrer.',
-        'Laisse ta valise dans la soute. Montre ton billet avant de monter.',
+        'Expliquez à un ami où laisser sa valise et quoi montrer.',
+        'Laissez votre valise dans la soute. Montrez votre billet avant de monter.',
       ],
       [
         'Programme de la sortie',
@@ -338,7 +338,7 @@ export const lesson16 = {
 export const tasks16 = {
   'a1-l16': {
     title: 'J’arrive à Fribourg avant 11 h',
-    instruction: 'Tu pars de Sion après 8 h. Les retards annoncés s’ajoutent à l’heure prévue. Quel train reste possible ?',
+    instruction: 'Vous partez de Sion après 8 h. Les retards annoncés s’ajoutent à l’heure prévue. Quel train reste possible ?',
     document: [
       ['Départ', 'Voie', 'Arrivée prévue', 'Retard'],
       ['7 h 45', '1', '9 h 40', 'Aucun'],
@@ -354,7 +354,7 @@ export const tasks16 = {
   },
   'billets': {
     title: 'Je compare les billets',
-    instruction: 'Sur cette ligne, tu vas de Sion à Sierre le matin et tu reviens le soir. Compare les offres de cet automate.',
+    instruction: 'Sur cette ligne, vous allez de Sion à Sierre le matin et vous revenez le soir. Comparez les offres de cet automate.',
     document: [
       ['Billet', 'Trajets inclus', 'Prix'],
       ['Simple', 'Un seul trajet', '7 francs'],
@@ -370,7 +370,7 @@ export const tasks16 = {
   },
   'voiture': {
     title: 'Je trouve une place après le travail',
-    instruction: 'Tu termines à 16 h 30 à Martigny. Tu rentres à Fully avec un collègue. Vous voulez voyager ensemble.',
+    instruction: 'Vous terminez à 16 h 30 à Martigny. Vous rentrez à Fully avec un collègue. Vous voulez voyager ensemble.',
     document: [
       ['Conducteur', 'Destination', 'Départ', 'Places libres'],
       ['Lina', 'Fully', '16 h 15', '3'],
@@ -386,7 +386,7 @@ export const tasks16 = {
   },
   'autocar': {
     title: 'Je lis les panneaux de trois cars',
-    instruction: 'Tu dois prendre le car pour le chef-lieu du canton de Vaud. Utilise les sigles et les destinations.',
+    instruction: 'Vous devez prendre le car pour le chef-lieu du canton de Vaud. Utilisez les sigles et les destinations.',
     document: [
       ['Car', 'Canton', 'Sigle', 'Chef-lieu'],
       ['A', 'Valais', 'VS', 'Sion'],

@@ -3,7 +3,7 @@
     "alt": "Une femme invite une amie à partager un gâteau.",
     "roleA": "Invitez un ami. Dites où et quand.",
     "roleB": "Répondez et demandez quoi apporter.",
-    "writing": "Écris une invitation. Précise le lieu, le jour et l’heure.",
+    "writing": "Écrivez une invitation. Précisez le lieu, le jour et l’heure.",
     "question": "Tu viens pour",
     "extra": "Tu peux apporter",
     "places": [
@@ -160,7 +160,7 @@
     "alt": "Une femme montre le salon du logement.",
     "roleA": "Présentez le logement et indiquez le lieu de visite.",
     "roleB": "Demandez le jour et le prix.",
-    "writing": "Écris une annonce. Donne la ville, le prix et un détail.",
+    "writing": "Écrivez une annonce. Donnez la ville, le prix et un détail.",
     "question": "Tu veux voir",
     "extra": "Le loyer est de",
     "places": [
@@ -265,7 +265,7 @@
     "alt": "Une locataire montre une fuite au réparateur.",
     "roleA": "Signalez la panne et donnez votre adresse.",
     "roleB": "Proposez une heure pour la réparation.",
-    "writing": "Écris au réparateur. Nomme l’appareil et propose un rendez-vous.",
+    "writing": "Écrivez au réparateur. Nommez l’appareil et proposez un rendez-vous.",
     "question": "Vous pouvez réparer",
     "extra": "Voici mon adresse,",
     "places": [
@@ -474,7 +474,7 @@
     "alt": "Une habitante balaie les escaliers communs.",
     "roleA": "Expliquez une règle de l’immeuble.",
     "roleB": "Demandez le jour et le lieu.",
-    "writing": "Écris un rappel aux voisins. Donne la règle et le jour.",
+    "writing": "Écrivez un rappel aux voisins. Donnez la règle et le jour.",
     "question": "Tu peux penser à",
     "extra": "La personne responsable est",
     "places": [
@@ -579,7 +579,7 @@
     "alt": "Une enseignante montre l’heure à un étudiant.",
     "roleA": "Demandez l’heure du cours et le matériel.",
     "roleB": "Précisez le lieu et l’heure.",
-    "writing": "Écris à un élève. Indique le lieu, l’heure et le matériel.",
+    "writing": "Écrivez à un élève. Indiquez le lieu, l’heure et le matériel.",
     "question": "Tu viens pour",
     "extra": "Il faut apporter",
     "places": [
@@ -684,7 +684,7 @@
     "alt": "Un homme se réveille et arrête son réveil.",
     "roleA": "Parlez de votre matinée.",
     "roleB": "Demandez à quelle heure votre partenaire se prépare.",
-    "writing": "Décris ton matin. Indique le jour, l’heure et une action.",
+    "writing": "Décrivez votre matin. Indiquez le jour, l’heure et une action.",
     "question": "Tu as le temps de",
     "extra": "Après, je dois",
     "places": [
@@ -789,7 +789,7 @@
     "alt": "Une collègue explique comment utiliser une imprimante.",
     "roleA": "Présentez une collègue et sa tâche.",
     "roleB": "Demandez où et quand elle travaille.",
-    "writing": "Présente une collègue. Donne son prénom et sa tâche.",
+    "writing": "Présentez une collègue. Donnez son prénom et sa tâche.",
     "question": "Tu peux aider ma collègue à",
     "extra": "Elle s’appelle",
     "places": [
@@ -894,7 +894,7 @@
     "alt": "Un serveur apporte une soupe à une cliente.",
     "roleA": "Commandez un plat et une boisson.",
     "roleB": "Demandez la boisson et confirmez le lieu.",
-    "writing": "Écris une commande. Indique le plat et la boisson.",
+    "writing": "Écrivez une commande. Indiquez le plat et la boisson.",
     "question": "Vous servez",
     "extra": "Comme boisson, je voudrais",
     "places": [
@@ -1051,7 +1051,7 @@
     "alt": "Un boulanger donne une baguette à une cliente.",
     "roleA": "Commandez un produit. Précisez la quantité.",
     "roleB": "Demandez la quantité et l’heure du retrait.",
-    "writing": "Écris au boulanger. Donne le produit et la quantité.",
+    "writing": "Écrivez au boulanger. Donnez le produit et la quantité.",
     "question": "Vous avez",
     "extra": "J’en voudrais",
     "places": [
@@ -1156,7 +1156,7 @@
     "alt": "Une patiente montre son genou au médecin.",
     "roleA": "Expliquez où vous avez mal et depuis quand.",
     "roleB": "Demandez depuis quand la personne a mal.",
-    "writing": "Écris au médecin. Indique la douleur et sa durée.",
+    "writing": "Écrivez au médecin. Indiquez la douleur et sa durée.",
     "question": "Vous pouvez examiner",
     "extra": "J’ai mal depuis",
     "places": [
@@ -1261,7 +1261,7 @@
     "alt": "Une pharmacienne explique une boîte de médicaments.",
     "roleA": "Demandez conseil à la pharmacie.",
     "roleB": "Demandez ce que le client apporte.",
-    "writing": "Écris à la pharmacie. Indique ta question et ce que tu apportes.",
+    "writing": "Écrivez à la pharmacie. Indiquez votre question et ce que vous apportez.",
     "question": "Pouvez-vous me renseigner sur",
     "extra": "Je vais apporter",
     "places": [
@@ -1366,7 +1366,7 @@
     "alt": "Une passagère monte dans le bus.",
     "roleA": "Demandez quel bus prendre.",
     "roleB": "Indiquez la ligne et le départ.",
-    "writing": "Écris le lieu de départ et le numéro du bus.",
+    "writing": "Écrivez le lieu de départ et le numéro du bus.",
     "question": "Vous savez où trouver",
     "extra": "Je prends",
     "places": [
@@ -1471,7 +1471,7 @@
     "alt": "Un voyageur regarde l’horloge sur le quai.",
     "roleA": "Demandez l’heure et la destination.",
     "roleB": "Indiquez le trajet et l’heure.",
-    "writing": "Écris ton trajet. Indique le départ et la destination.",
+    "writing": "Écrivez votre trajet. Indiquez le départ et la destination.",
     "question": "Vous avez un renseignement sur",
     "extra": "Je vais",
     "places": [
@@ -1576,7 +1576,7 @@
     "alt": "Une voyageuse présente son passeport à l’aéroport.",
     "roleA": "Demandez un renseignement avant le vol.",
     "roleB": "Demandez le pays de destination.",
-    "writing": "Écris à un ami. Indique le pays et le lieu de rendez-vous.",
+    "writing": "Écrivez à un ami. Indiquez le pays et le lieu de rendez-vous.",
     "question": "Vous avez une information sur",
     "extra": "Je pars",
     "places": [
@@ -1681,7 +1681,7 @@
     "alt": "Une réceptionniste remet une clé à une cliente.",
     "roleA": "Demandez une chambre. Précisez la durée.",
     "roleB": "Demandez le nombre de nuits.",
-    "writing": "Écris pour réserver. Indique la durée et le lieu.",
+    "writing": "Écrivez pour réserver. Indiquez la durée et le lieu.",
     "question": "Pouvez-vous me renseigner sur",
     "extra": "Je reste",
     "places": [
@@ -1786,7 +1786,7 @@
     "alt": "Une femme fait du vélo au soleil.",
     "roleA": "Proposez un sport et un horaire.",
     "roleB": "Demandez ce qu’il faut apporter.",
-    "writing": "Propose un sport. Indique le lieu et ce qu’il faut apporter.",
+    "writing": "Proposez un sport. Indiquez le lieu et ce qu’il faut apporter.",
     "question": "Tu veux essayer",
     "extra": "Pense à prendre",
     "places": [
@@ -1943,7 +1943,7 @@
     "alt": "Deux amis écoutent une chanteuse sur scène.",
     "roleA": "Proposez une sortie.",
     "roleB": "Demandez le prix de l’entrée.",
-    "writing": "Invite un ami. Donne le lieu, le prix et l’heure.",
+    "writing": "Invitez un ami. Donnez le lieu, le prix et l’heure.",
     "question": "Tu veux découvrir",
     "extra": "L’entrée coûte",
     "places": [

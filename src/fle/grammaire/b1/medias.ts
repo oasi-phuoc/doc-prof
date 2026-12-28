@@ -39,7 +39,7 @@ const infinitive: Record<string, string> = {
 export const facts = series(
   'b1-l13-1',
   'Après une certitude, choisis l’indicatif. Après un doute, une crainte ou une possibilité, choisis le subjonctif.',
-  'Présente une nouvelle. Indique si elle est vérifiée ou incertaine. Choisis le bon mode.',
+  'Présentez une nouvelle. Indiquez si elle est vérifiée ou incertaine. Choisissez le bon mode.',
   lines(`
 le col/est/soit/ouvert|la panne/vient/vienne/du réseau|les écoles/ont/aient/congé|le vote/a/ait/lieu dimanche|les bus/sont/soient/gratuits
 la photo/est/soit/récente|le témoin/dit/dise/toute la vérité|la vidéo/vient/vienne/de Sierre|les chiffres/sont/soient/exacts|le compte/appartient/appartienne/au maire
@@ -62,7 +62,7 @@ le titre/convient/convienne/au sujet|la rédaction/doit/doive/payer|la signature
       open + ' [' + (sure ? ind : sub) + '] ' + b + '.',
       [sure ? sub : ind, infinitive[ind]],
       cap(s) + ' ' + ind + ' ' + b + '.',
-      'Commence par « ' + head + ' que ». Choisis le mode.',
+      'Commencez par « ' + head + ' que ». Choisis le mode.',
       cap(s) + ' / ' + infinitive[ind] + ' ' + b + '. Comment continuer « ' + head + ' » ?',
       infinitive[ind],
       '« ' +
@@ -79,7 +79,7 @@ le titre/convient/convienne/au sujet|la rédaction/doit/doive/payer|la signature
 export const neutral = series(
   'b1-l13-2',
   '« Ce qui » est sujet. « Ce que » reprend un objet direct. « Ce dont » remplace un groupe avec « de ».',
-  'Présente un point de l’information avec ce qui, ce que ou ce dont.',
+  'Présentez un point de l’information avec ce qui, ce que ou ce dont.',
   lines(`
 inquiète les parents/la fermeture de l’école|surprend le public/le départ du présentateur|manque à la vidéo/le début du discours|change demain/le prix du billet|attire les jeunes/le concours en ligne
 prouve la date/le calendrier au mur|explique le bruit/le chantier voisin|rassure les lecteurs/le lien vers la source|pose problème/le titre trompeur|divise la rédaction/le choix de la photo
@@ -114,7 +114,7 @@ la rédaction dispose/un studio mobile|les animateurs rêvent/une émission en p
       '[' + opts[n] + '] ' + a + ', c’est ' + b + '.',
       errors,
       source,
-      'Commence par « ce qui », « ce que » ou « ce dont ».',
+      'Commencez par « ce qui », « ce que » ou « ce dont ».',
       source + ' Comment mettre en valeur « ' + b + ' » ?',
       undefined,
       '« ' + a + ' » donne un indice. ' + why,

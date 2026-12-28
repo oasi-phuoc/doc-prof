@@ -60,8 +60,8 @@ function article(row: string) {
 export const shopping = [
   series(
     'a1-l10',
-    'Pour demander poliment, dis « je voudrais » ou « nous voudrions ».',
-    'Demande ce service au magasin.',
+    'Pour demander poliment, dites « je voudrais » ou « nous voudrions ».',
+    'Demandez ce service au magasin.',
     shop,
     (s, i) => {
       const plural = i % 2 && !/ mon | mes | je |Ma |Mon |Mes |Je | J’/.test(counter[i] + s)
@@ -72,7 +72,7 @@ export const shopping = [
           start + ' [' + (plural ? 'voudrions' : 'voudrais') + '] ' + s + ', s’il vous plaît.',
           [plural ? 'voudrais' : 'voudrions', 'voudrait'],
           start + (plural ? ' voulons ' : ' veux ') + s + '.',
-          'Demande la même chose avec politesse.',
+          'Demandez la même chose avec politesse.',
           'Au magasin, tu veux ' + s + '. Que demandes-tu ?',
           'Demande polie',
         ),
@@ -82,7 +82,7 @@ export const shopping = [
   series(
     'cadeaux',
     'Un cadeau coûte. Plusieurs cadeaux coûtent.',
-    'Annonce le prix du cadeau.',
+    'Annoncez le prix du cadeau.',
     pieces,
     (s, i) => {
       const { subject, plural } = article(s)
@@ -92,7 +92,7 @@ export const shopping = [
           subject + ' [' + (plural ? 'coûtent' : 'coûte') + '] ' + (8 + 3 * i) + ' francs.',
           [plural ? 'coûte' : 'coûtent', 'coûtez'],
           subject + ' • ' + (8 + 3 * i) + ' francs',
-          'Fais une phrase avec coûter.',
+          'Faites une phrase avec coûter.',
           subject + ' • ' + (8 + 3 * i) + ' francs. Comment annoncer le prix ?',
         ),
       )
@@ -100,8 +100,8 @@ export const shopping = [
   ),
   series(
     'couleurs',
-    'Un bonnet vert, une robe verte, des bottes vertes. Regarde le nom.',
-    'Décris la couleur du vêtement.',
+    'Un bonnet vert, une robe verte, des bottes vertes. Regardez le nom.',
+    'Décrivez la couleur du vêtement.',
     pieces,
     (s) => {
       const { subject, plural, color, errors, use } = article(s)
@@ -110,15 +110,15 @@ export const shopping = [
         subject + ' ' + use + verb + '[' + color + '].',
         errors,
         subject + ' • ' + s.split('*')[1],
-        'Fais une phrase avec être et la couleur.',
+        'Faites une phrase avec être et la couleur.',
         subject + ' • ' + s.split('*')[1] + '. Comment décrire la couleur ?',
       )
     },
   ),
   series(
     'accessoires',
-    'Pour montrer, dis ce sac, cet imperméable, cette robe ou ces gants.',
-    'Montre un article au magasin.',
+    'Pour montrer, dites ce sac, cet imperméable, cette robe ou ces gants.',
+    'Montrez un article au magasin.',
     pieces,
     (s, i) => {
       const { slot, use } = article(s)
@@ -140,14 +140,14 @@ export const shopping = [
           '.',
         demo,
         definite,
-        'Montre la chose. Utilise ce, cet, cette ou ces.',
+        'Montrez la chose. Utilisez ce, cet, cette ou ces.',
       )
     },
   ),
   series(
     'matieres',
-    'Pour dire la matière, utilise être en. Le pull est en laine.',
-    'Dis de quoi cet article est fait.',
+    'Pour dire la matière, utilisez être en. Le pull est en laine.',
+    'Dites de quoi cet article est fait.',
     pieces,
     (s, i) => {
       const { subject, plural, fabric } = article(s)
@@ -157,7 +157,7 @@ export const shopping = [
           subject + ' [' + (plural ? 'sont' : 'est') + ' en] ' + fabric + '.',
           [plural ? 'est en' : 'sont en', plural ? 'sont à' : 'est à'],
           subject + ' • ' + fabric,
-          'Fais une phrase avec être en.',
+          'Faites une phrase avec être en.',
           subject + ' • ' + fabric + '. Quelle est la matière ?',
         ),
       )
@@ -165,8 +165,8 @@ export const shopping = [
   ),
   series(
     'tenue',
-    'Je porte une robe verte. Nous portons des pulls verts. Regarde la personne et le vêtement.',
-    'Décris une tenue avec porter et la couleur.',
+    'Je porte une robe verte. Nous portons des pulls verts. Regardez la personne et le vêtement.',
+    'Décrivez une tenue avec porter et la couleur.',
     pieces,
     (s, i) => {
       const { object, color, errors, use } = article(s)
@@ -177,7 +177,7 @@ export const shopping = [
         who + ' [' + v + end + color + '] ' + use + '.',
         [w + end + color, v + end + errors[0]],
         who + ' • porter ' + object + ' • ' + s.split('*')[1] + ' • ' + use,
-        'Écris la phrase. Accorde la couleur.',
+        'Écrivez la phrase. Accordez la couleur.',
         'Tenue • ' + object + ' • ' + s.split('*')[1] + '. Que portes-tu ' + use + ' ?',
       )
     },

@@ -1,3 +1,4 @@
+import { Choices } from './grammaire/Choices'
 import { createRng, shuffle } from '@/math/rng'
 import { Consigne } from './entrainement/Consigne'
 
@@ -24,7 +25,7 @@ const replacements = [
 export function SubjectPractice({replace,seed,correction}:{replace:boolean,seed:number,correction:boolean}) {
   const rows = shuffle(createRng(seed),replace ? replacements : choices)
   if (replace) return <>
-    <Consigne text="Remplace les mots en gras par un pronom sujet. Réécris la phrase."/>
+    <Consigne text="Remplacez les mots en gras par un pronom sujet. Réécrivez la phrase."/>
     <p className="fd-note">Nora arrive. → Elle arrive.</p>
     <div className="fd-questions">{rows.slice(0,7).map(([name,end,answer],i)=>
       <section key={name}><p><b className="fle-num">{i+1}.</b> <b>{name}</b> {end}</p>
@@ -32,8 +33,8 @@ export function SubjectPractice({replace,seed,correction}:{replace:boolean,seed:
       </section>)}</div>
   </>
   return <>
-    <Consigne text="Complète les phrases. Utilise chaque pronom une fois."/>
-    <p className="fd-note">Je · J’ · Tu · Il · Elle · On · Nous · Vous · Ils · Elles</p>
+    <Consigne text="Complétez les phrases. Utilisez chaque pronom une fois."/>
+    <Choices words={choices.map(([, ,word])=>word)}/>
     <div className="fd-questions">{rows.map(([cue,sentence,answer],i)=>
       <section key={cue}><p><b className="fle-num">{i+1}.</b> {cue}　<span className={correction ? undefined : 'fle-blank'}>
         {correction && <b className="fd-key">{answer}</b>}</span>{answer!=='J’' && ' '}{sentence}</p></section>)}</div>

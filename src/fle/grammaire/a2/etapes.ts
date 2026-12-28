@@ -30,7 +30,7 @@ function timeline(unit: string, items: string[]) {
   return series(
     unit,
     'D’abord • le début. Ensuite • la suite. Enfin • la fin. D’abord, je lis. Ensuite, je signe. Enfin, je poste la lettre.',
-    'Raconte les trois étapes dans l’ordre.',
+    'Racontez les trois étapes dans l’ordre.',
     items,
     (row, i) => {
       const steps = row.split('/')
@@ -43,12 +43,12 @@ function timeline(unit: string, items: string[]) {
         marked,
         links.filter((_, j) => j !== n),
         source,
-        'Ajoute d’abord, ensuite et enfin.',
+        'Ajoutez d’abord, ensuite et enfin.',
         source + ' Quels mots montrent l’ordre ?',
         undefined,
         'C’est ' +
           ['le début', 'la deuxième étape', 'la fin'][n] +
-          '. Utilise « ' +
+          '. Utilisez « ' +
           links[n].toLowerCase() +
           ' ».',
       )

@@ -8,39 +8,39 @@ export const wordsPerPage = 15
 
 // Identifiants stables pour conserver les anciennes fiches et les autres niveaux.
 export const progression = [
-  ['Je découvre', [[5,'Recopie chaque mot à côté de son image.']]],
-  ['Je prononce', [[3,'Répète les syllabes.']]],
-  ['Je reconstruis', [[17,'Remets les syllabes dans l’ordre et écris le mot.']]],
+  ['Je découvre', [[5,'Recopiez chaque mot à côté de son image.']]],
+  ['Je prononce', [[3,'Répétez les syllabes.']]],
+  ['Je reconstruis', [[17,'Remettez les syllabes dans l’ordre et écrivez le mot.']]],
   ['Je reconnais', [
-    [7,'Relie chaque mot à son image.'],
-    [9,'Écoute le professeur. Écris la lettre sous la bonne image.'],
-    [11,'Retrouve chaque mot à partir de sa définition.'],
+    [7,'Reliez chaque mot à son image.'],
+    [9,'Écoutez le professeur. Écrivez la lettre sous la bonne image.'],
+    [11,'Retrouvez chaque mot à partir de sa définition.'],
   ]],
   ['Je complète', [
-    [21,'Complète les voyelles.'],
-    [22,'Complète les consonnes.'],
+    [21,'Complétez les voyelles.'],
+    [22,'Complétez les consonnes.'],
   ]],
   ['Les noms et les déterminants', [
-    [27,'Remplace l’article défini par un, une ou des.'],
-    [28,'Remplace l’article indéfini par le, la, les ou l’.'],
-    [29,'Coche la case M ou F pour chaque nom.'],
-    [33,'Écris le groupe au pluriel.'],
-    [34,'Écris le groupe au singulier.'],
+    [27,'Remplacez l’article défini par un, une ou des.'],
+    [28,'Remplacez l’article indéfini par le, la, les ou l’.'],
+    [29,'Cochez la case M ou F pour chaque nom.'],
+    [33,'Écrivez le groupe au pluriel.'],
+    [34,'Écrivez le groupe au singulier.'],
   ]],
   ['Les accords', [
-    [31,'Passe du masculin au féminin.'],
-    [32,'Passe du féminin au masculin.'],
+    [31,'Passez du masculin au féminin.'],
+    [32,'Passez du féminin au masculin.'],
   ]],
   ['J’utilise les mots', [
-    [49,'Complète le texte avec les mots manquants.'],
-    [36,'Complète chaque phrase avec le bon mot.'],
-    [38,'Remets les mots dans l’ordre pour faire une phrase.'],
+    [49,'Complétez le texte avec les mots manquants.'],
+    [36,'Complétez chaque phrase avec le bon mot.'],
+    [38,'Remettez les mots dans l’ordre pour faire une phrase.'],
   ]],
   ['Je mémorise', [
-    [48,'Écris les mots que le professeur prononce.'],
-    [40,'Écris ta propre phrase avec chaque mot proposé.'],
+    [48,'Écrivez les mots que le professeur prononce.'],
+    [40,'Écrivez votre propre phrase avec chaque mot proposé.'],
   ]],
-  ['Je vérifie', [[50,'Fais le point sur tes progrès.']]],
+  ['Je vérifie', [[50,'Faites le point sur vos progrès.']]],
 ] as const
 
 // L’article élidé se lit avec le noyau qui suit.
@@ -115,8 +115,7 @@ export function a1Batches(cards:Card[],id:number,training:Training={subject:'voc
   const selected = training.peer ? shuffle(createRng(draw),lot) : lot
   const size = id===3 && training.syllableColumns===2 ? 2*capacities[3] : capacities[id] ?? wordsPerPage
   const count = Math.ceil(value/size)
-  // Garder les lignes de lecture et de copie équilibrées sur les deux feuilles.
-  const split = (i:number)=>[3,5,7,9].includes(id) ? Math.ceil(i*value/count) : i*size
+  const split = (i:number)=>i*size
   return Array.from({length:count},(_,i)=>selected.slice(split(i),split(i+1)))
 }
 
@@ -132,5 +131,15 @@ export function a1Plan(words:Word[],training:Training):Step[] {
       }))
     })
   })
-  return sessions.map((session,index)=>({part:'vocabulaire',index,count:sessions.length,session}))
+  const id=training.ids?.[0]
+  const rows=id && training.ids?.length===1 && !training.peer && id!==49 && id!==50
+    ? a1Batches(cards,id,training) : []
+  const total=rows.flat().length
+  let offset=0
+  return sessions.map((session,index)=>{
+    const length=rows[index]?.length
+    const vocabularyBatch=length ? {offset,length,total} : undefined
+    offset+=length ?? 0
+    return {part:'vocabulaire',index,count:sessions.length,session,vocabularyBatch}
+  })
 }

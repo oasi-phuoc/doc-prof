@@ -83,7 +83,7 @@ function FamilySheet({ correction }: Answers) {
       <p>Ma grand-mère et mon grand-père, ce sont mes grands-parents.</p>
     </section>
     <section className="fv-list">
-      <h3>Complète avec les prénoms.</h3>
+      <h3>Complétez avec les prénoms.</h3>
       <p>Ma sœur s’appelle <Blank correction={correction} answer="Inès" />.</p>
       <p>Mon frère s’appelle <Blank correction={correction} answer="Léo" />.</p>
     </section>
@@ -92,11 +92,11 @@ function FamilySheet({ correction }: Answers) {
 
 function FamilyTree({ correction }: Answers) {
   return <>
-    <p>Mila présente sa famille. Écris le lien de parenté sous chaque prénom. Utilise chaque mot une fois.</p>
+    <p>Mila présente sa famille. Écrivez le lien de parenté sous chaque prénom. Utilisez chaque mot une fois.</p>
     <div className="fv-help">un père · une sœur · un grand-père · un frère · une mère · une grand-mère</div>
     <Tree practice correction={correction} />
     <section className="fv-list">
-      <h3>Qui parle ? Écris le prénom.</h3>
+      <h3>Qui parle ? Écrivez le prénom.</h3>
       <p>« Je suis la mère de Nina. » <Blank answer="Rosa" correction={correction}/></p>
       <p>« Je suis le frère de Mila. » <Blank answer="Léo" correction={correction}/></p>
     </section>
@@ -117,14 +117,14 @@ function FaceSheet({ correction }: Answers) {
       <p><b>Il est</b> grand.　<b>Elle est</b> petite.</p>
     </section>
     <section>
-      <h3>Complète avec « barbe » ou « yeux ».</h3>
+      <h3>Complétez avec « barbe » ou « yeux ».</h3>
       <div className="fv-example"><Photo id="marc" />
         <p>Marc a une <Blank correction={correction} answer="barbe" />.</p></div>
       <div className="fv-example"><Photo id="nina" />
         <p>Nina a les <Blank correction={correction} answer="yeux" /> marron.</p></div>
     </section>
     <section><h3>À deux</h3>
-      <p>Choisis une personne sur la fiche. Décris-la sans dire son prénom. Ton partenaire montre son portrait.</p>
+      <p>Choisissez une personne sur la fiche. Décrivez-la sans dire son prénom. Votre partenaire montre son portrait.</p>
     </section>
   </>
 }
@@ -141,7 +141,7 @@ const lineup: Person[] = ['leo', 'jean', 'mila', 'rosa', 'marc', 'ines']
 
 function MatchPortraits({ correction }: Answers) {
   return <>
-    <p>Lis les descriptions. Écris la lettre du portrait qui convient.</p>
+    <p>Lisez les descriptions. Écrivez la lettre du portrait qui convient.</p>
     <div className="fv-lineup">
       {lineup.map((id, i) => <figure key={id}><Photo id={id}/><figcaption>{'ABCDEF'[i]}</figcaption></figure>)}
     </div>
@@ -153,7 +153,7 @@ function MatchPortraits({ correction }: Answers) {
 
 function LabelFace({ correction }: Answers) {
   return <>
-    <p>Regarde le portrait de Mila. Écris chaque mot à côté du bon numéro.</p>
+    <p>Regardez le portrait de Mila. Écrivez chaque mot à côté du bon numéro.</p>
     <div className="fv-help">une bouche · un nez · des cheveux · un menton · une oreille · un œil</div>
     <Face numbered />
     <div className="fv-lines">{landmarks.map(({ label }, i) =>
@@ -164,13 +164,13 @@ function LabelFace({ correction }: Answers) {
 function FamilyLinks({ correction }: Answers) {
   return <>
     <h3>Un dimanche à Sion</h3>
-    <p>Lis le message de Mila.</p>
+    <p>Lisez le message de Mila.</p>
     <div className="fv-example">
       <Photo id="mila"/>
       <p>« Dimanche, on va chez Rosa et Jean, les parents de ma mère Nina. Mon père Marc vient aussi. Ma sœur Inès apporte un gâteau. Mon frère Léo prépare le café. »</p>
     </div>
     <section className="fv-list">
-      <h3>Complète avec un mot de la liste.</h3>
+      <h3>Complétez avec un mot de la liste.</h3>
       <div className="fv-help">frère · mère · grand-père · sœur · père · grand-mère</div>
       {(['leo', 'rosa', 'nina', 'ines', 'jean', 'marc'] as const).map((id, i) => {
         const [article, word] = relatives[id][0].split(' ')
@@ -178,7 +178,7 @@ function FamilyLinks({ correction }: Answers) {
       })}
     </section>
     <section className="fv-list">
-      <h3>Écris les deux prénoms.</h3>
+      <h3>Écrivez les deux prénoms.</h3>
       <p>Les parents de Mila <Blank answer="Nina et Marc" correction={correction} /></p>
       <p>Les grands-parents de Mila à Sion <Blank answer="Rosa et Jean" correction={correction} /></p>
     </section>
@@ -187,7 +187,7 @@ function FamilyLinks({ correction }: Answers) {
 
 function PresentFamily({ correction }: Answers) {
   return <>
-    <p>Mila présente sa famille à son cours de français. Lis les informations.</p>
+    <p>Mila présente sa famille à son cours de français. Lisez les informations.</p>
     <div className="fv-notes">
       {([
         ['mila', 'Mon mariage est prévu en juin.'],
@@ -198,7 +198,7 @@ function PresentFamily({ correction }: Answers) {
       ] as const).map(([id, message]) => <p key={id}><Photo id={id}/><b>{portraits[id]}</b> « {message} »</p>)}
     </div>
     <section className="fv-list">
-      <h3>Complète le texte avec les mots suivants.</h3>
+      <h3>Complétez le texte avec les mots suivants.</h3>
       <div className="fv-help">marié · en couple · divorcé · fiancée · célibataire</div>
       <p>Je m’appelle Mila. Je suis <Blank correction={correction} answer="fiancée" />.</p>
       <p>Mon frère Léo est <Blank correction={correction} answer="en couple" /> avec Ana.</p>
@@ -206,7 +206,7 @@ function PresentFamily({ correction }: Answers) {
       <p>Mon grand-père Jean est <Blank correction={correction} answer="marié" /> avec Rosa.</p>
       <p>Mon père Marc est <Blank correction={correction} answer="divorcé" />.</p>
     </section>
-    <section><h3>À toi de parler</h3><p>Présente deux proches de Mila. Précise leur lien avec elle et leur situation.</p>
+    <section><h3>À vous de parler</h3><p>Présentez deux proches de Mila. Précisez leur lien avec elle et leur situation.</p>
       {correction && <p className="fv-help">Exemple possible · Inès est la sœur de Mila. Elle est célibataire. Léo est son frère. Il est en couple avec Ana.</p>}</section>
   </>
 }

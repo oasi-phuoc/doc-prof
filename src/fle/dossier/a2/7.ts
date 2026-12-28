@@ -15,7 +15,7 @@ export const lesson7 = {
     situation: "Tu veux apprendre la salsa mais tu n’as pas de partenaire.",
     material: "Présenter le programme de la soirée et une carte avec la fermeture de la salle. Faire proposer un autre lieu.",
     heading: "Le pronom y pour parler d’un lieu",
-    rule: "Pour éviter de répéter un lieu, place y avant le verbe. À la forme négative, dis « Je n’y vais pas ».",
+    rule: "Pour éviter de répéter un lieu, place y avant le verbe. À la forme négative, dites « Je n’y vais pas ».",
     example: "Je vais au centre et j’y retrouve Karim.",
     phrases: [
       ["On peut y aller seul ?", "Oui, on y apprend les premiers pas."],
@@ -36,7 +36,7 @@ export const lesson7 = {
       ["Quel mot de la fiche correspond à « s’entraîner à l’intérieur » ?", "la salle de sport"],
       ["Quel mot de la fiche correspond à « répéter dehors près des arbres » ?", "le parc"],
     ],
-    roles: ["Demande si tu peux venir seul et ce que le prix comprend.", "Présente la répétition au parc puis la soirée au centre."],
+    roles: ["Demandez si vous pouvez venir seul et ce que le prix comprend.", "Présentez la répétition au parc puis la soirée au centre."],
     dialogue: [
       "Je voudrais essayer la salsa vendredi.",
       "Viens au centre du quartier. On y apprend les premiers pas.",
@@ -49,12 +49,12 @@ export const lesson7 = {
       "Combien coûte l’entrée ?",
       "Cinq francs, avec une boisson comprise.",
     ],
-    transfer: "Reprends « au centre » sans répéter ces mots.",
+    transfer: "Reprenez « au centre » sans répéter ces mots.",
     model: "Je vais au centre et j’y retrouve Karim.",
     check: ["Je me renseigne sur une soirée dansante.", "Je sais demander « On peut y aller seul ? »", "Je sais répondre à « On répète où ? »"],
     task: {
       title: "Une soirée pour débuter",
-      instruction: "Tu arrives à 17 h 45. Choisis ce que tu peux encore faire.",
+      instruction: "Vous arrivez à 17 h 45. Choisissez ce que vous pouvez encore faire.",
       document: [
         ["Heure", "Activité", "Lieu"],
         ["17 h à 17 h 30", "Répétition", "Parc"],
@@ -89,7 +89,7 @@ export const lesson7 = {
           ["Où va commencer la répétition ?", "Au parc."],
           ["À quelle heure finit la répétition au parc ?", "À 17 h 30."],
         ],
-        "Préviens Karim du changement de lieu de répétition. Donne les deux horaires et décris le programme.",
+        "Prévenez Karim du changement de lieu de répétition. Donnez les deux horaires et décrivez le programme.",
         "Karim, la salle de sport est fermée pour travaux. Retrouvons-nous au parc à 17 h. Nous y répéterons pendant trente minutes. J’apporterai la musique. Ensuite, nous irons au centre du quartier. On y apprend les premiers pas à 18 h. Après le cours, on pourra danser librement.",
       ],
     ],
@@ -109,7 +109,7 @@ export const lesson7 = {
     situation: "Une personne qui débute en français hésite entre deux rencontres.",
     material: "Distribuer une carte débutant et une carte avancé. Choisir une rencontre et annoncer un loisir.",
     heading: "Le pronom y pour parler d’un lieu",
-    rule: "Pour éviter de répéter un lieu, place y avant le verbe. À la forme négative, dis « Je n’y vais pas ».",
+    rule: "Pour éviter de répéter un lieu, place y avant le verbe. À la forme négative, dites « Je n’y vais pas ».",
     example: "J’y parle de lecture avec mes voisins.",
     phrases: [
       ["On peut y aller quand on débute ?", "Oui, tous les niveaux sont acceptés."],
@@ -130,7 +130,7 @@ export const lesson7 = {
       ["Quel mot de la fiche correspond à « lire une histoire sur des pages reliées » ?", "le livre"],
       ["Quel mot de la fiche correspond à « jouer avec des rois et des dames » ?", "le jeu de cartes"],
     ],
-    roles: ["Indique ton niveau et demande le prix du café des langues.", "Compare les groupes et explique quoi préparer."],
+    roles: ["Indiquez votre niveau et demandez le prix du café des langues.", "Comparez les groupes et expliquez quoi préparer."],
     dialogue: [
       "Je cherche un groupe pour parler français.",
       "Tu connais déjà un peu la langue ?",
@@ -143,7 +143,7 @@ export const lesson7 = {
       "Je peux y présenter un livre ?",
       "Oui, si tu aimes lire, c’est une bonne idée.",
     ],
-    transfer: "Indique ce que tu fais à la médiathèque avec « y ».",
+    transfer: "Indiquez ce que vous faites à la médiathèque avec « y ».",
     model: "J’y parle de lecture avec mes voisins.",
     check: [
       "Je choisis une rencontre adaptée à mon niveau.",
@@ -152,7 +152,7 @@ export const lesson7 = {
     ],
     task: {
       title: "Choisir une rencontre",
-      instruction: "Tu débutes et tu n’as pas de budget. Compare les trois propositions.",
+      instruction: "Vous débutez et vous n’avez pas de budget. Comparez les trois propositions.",
       document: [
         ["Rencontre", "Niveau", "Coût"],
         ["Café du mardi", "Tous", "Gratuit"],
@@ -175,7 +175,7 @@ export const lesson7 = {
           ["Quand se réunit ce club ?", "Jeudi à 19 h."],
           ["Quel groupe convient à une personne qui débute ? Quand ?", "Le café des langues, le mardi à 18 h."],
         ],
-        "Conseille une rencontre à une personne débutante. Compare les horaires et les niveaux.",
+        "Conseillez une rencontre à une personne débutante. Comparez les horaires et les niveaux.",
         "Je te conseille le café des langues. On y accepte les débutants. Il a lieu le mardi à 18 h. Le club du jeudi est pour les personnes de niveau avancé.",
       ],
       [
@@ -187,7 +187,7 @@ export const lesson7 = {
           ["Où a lieu la rencontre ? Combien coûte-t-elle ? Que préparer ?", "À la médiathèque. L’entrée est gratuite. Préparer une idée de loisir."],
           ["Quelle idée de loisir pourrais-tu proposer ?", "Par exemple, la lecture."],
         ],
-        "Propose à un ami débutant de venir avec toi. Explique ton choix, l’accès et les loisirs que vous pourriez présenter.",
+        "Proposez à un ami débutant de venir avec vous. Expliquez votre choix, l’accès et les loisirs que vous pourriez présenter.",
         "Tu veux pratiquer le français avec moi ? Le débat du jeudi demande un niveau avancé. Je préfère le café des langues car on y accepte les débutants. Retrouvons-nous mardi à 18 h à la médiathèque. L’entrée est gratuite. On doit y présenter un loisir. Je parlerai de la guitare et tu pourrais présenter ton livre préféré.",
       ],
     ],

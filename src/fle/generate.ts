@@ -186,6 +186,6 @@ export function generateFle(page: PageConfig, seed: number): {
     }
   }
   return { title: 'FLE', instruction: '', items: [
-    { layout: 'text', answer: '', prompt: 'Ce support est indisponible. Choisis un autre support.' },
+    { layout: 'text', answer: '', prompt: 'Ce support est indisponible. Choisissez un autre support.' },
   ] }
 }

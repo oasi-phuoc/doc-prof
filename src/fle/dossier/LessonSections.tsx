@@ -29,13 +29,13 @@ export function GrammarTheory({title,rule,phrases,example,children,tableTitle,ta
   title:string, rule:ReactNode, phrases:Expressions, example:ReactNode, children?:ReactNode, tableTitle?:string, task?:string
 }) {
   return <>
-    <p><b>Lis</b> la règle et <b>observe</b> les exemples.</p>
+    <p><b>Lisez</b> la règle et <b>observez</b> les exemples.</p>
     <h2>{title}</h2>
     <p className="fd-note">{rule}</p>
     {children}
     <h3>{tableTitle ?? 'Les expressions à mémoriser'}</h3>
     <ExpressionTable rows={phrases}/>
-    <section><h3>À deux</h3><p>{task ?? <><b>Cache</b> les réponses. <b>Écoute</b> une question et <b>réponds</b>. <b>Change</b> un détail à chaque tour.</>}</p></section>
+    <section><h3>À deux</h3><p>{task ?? <><b>Cachez</b> les réponses. <b>Écoutez</b> une question et <b>répondez</b>. <b>Changez</b> un détail à chaque tour.</>}</p></section>
     <p className="fd-note">{example}</p>
   </>
 }

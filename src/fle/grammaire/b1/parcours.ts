@@ -16,7 +16,7 @@ const prep = [
 export const parcours = series(
   'b1-l02-1',
   'Avant un infinitif, certains verbes demandent « à », d’autres « de ». Devant une voyelle, « de » devient « d’ ».',
-  'Reprends le premier verbe. Ajoute « à » ou « de » et un infinitif.',
+  'Reprenez le premier verbe. Ajoutez « à » ou « de » et un infinitif.',
   lines(`
 lire des plans|utiliser le tour|classer les factures|poser des fenêtres|tenir la caisse
 signer le contrat|reprendre tes études|changer de filière|parler au directeur|accepter le stage de nuit
@@ -37,7 +37,7 @@ rattraper le cours perdu|améliorer notre accent|construire une maquette|finance
       verb + ' [' + link + ']' + (link === 'd’' ? '' : ' ') + row + '.',
       [link === 'à' ? 'de' : 'à', 'avec'],
       verb + ' / ' + row,
-      'Relie les deux parties.',
+      'Reliez les deux parties.',
       'Formation · ' + cap(row) + '. Comment compléter « ' + verb + ' » ?',
       undefined,
       'On dit « ' + head + ' » devant un infinitif.' + (link === 'd’' ? ' Ici, « de » devient « d’ ».' : ''),
@@ -60,8 +60,8 @@ const learners = [
 ]
 export const movement = series(
   'b1-l02-2',
-  'Pour ces verbes, utilise être pour un déplacement sans objet direct. Avec un objet direct, utilise avoir.',
-  'Raconte le geste au passé composé. Vérifie l’auxiliaire et la fin du participe.',
+  'Pour ces verbes, utilisez être pour un déplacement sans objet direct. Avec un objet direct, utilisez avoir.',
+  'Racontez le geste au passé composé. Vérifiez l’auxiliaire et la fin du participe.',
   lines(`
 sur le toit pour le diagnostic|sur un escabeau pour la démonstration|dans le car des apprentis|dans la cabine de la grue|sur scène pour le diplôme
 un échafaudage|les pièces du moteur|le matériel au grenier|un court métrage|la crème en chantilly
@@ -83,11 +83,11 @@ la feuille du test|le pneu usé|le sablier de l’épreuve|le pot de terre cuite
       subject + ' [' + (direct ? 'a ' : 'est ') + form + '] ' + row + '.',
       [direct ? 'est ' + pp : 'a ' + pp, 'ont ' + pp],
       subject + ' ' + verb + ' ' + row + '.',
-      'Raconte au passé composé.',
+      'Racontez au passé composé.',
       subject + ' ' + verb + ' ' + row + '. Et hier ?',
       verb,
       direct
-        ? 'Demande « quoi ? » après « ' + verb + ' ». Il y a un objet direct. Choisis « avoir ».'
+        ? 'Demandez « quoi ? » après « ' + verb + ' ». Il y a un objet direct. Choisis « avoir ».'
         : 'La personne se déplace sans objet direct. Avec « être », le participe s’accorde avec le sujet.',
     )
   },

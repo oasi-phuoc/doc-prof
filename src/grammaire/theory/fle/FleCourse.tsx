@@ -150,7 +150,7 @@ export function FleCourse({ onClose, onUse, onActivity, position, initialLesson,
     material: 'Les quatre pages du parcours et le message à lire deux fois.',
     audio: enriched.message(scene.id).text,
     help: 'Montrez la scène. Faites repérer les personnes et le lieu avant la première écoute.',
-    criteria: other ? 'L’élève répond aux demandes des deux rôles et reprend les mots de la leçon.' : shopping ? 'L’élève précise sa demande, utilise une formule polie et vérifie la réponse.' : 'L’élève se présente, donne des informations exactes et utilise être et avoir.',
+    criteria: other ? 'L’élève répond aux demandes des deux rôles et reprend les mots de la leçon.' : shopping ? 'L’élève précise sa demande, utilisez une formule polie et vérifiez la réponse.' : 'L’élève se présente, donne des informations exactes et utilise être et avoir.',
     transfer: scene.writing,
   } : lesson
   const levels = courses.filter(l => l.level === lesson.level)

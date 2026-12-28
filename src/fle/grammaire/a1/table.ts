@@ -69,15 +69,15 @@ function amount(s: string, i: number, recipe: boolean) {
     start + ' [' + a + ']' + (a === 'de' ? ' ' : '') + tail,
     [a === 'de' ? 'd’' : 'de', 'des'],
     start + ' • ' + tail,
-    'Relie la quantité et le produit avec de ou d’.',
+    'Reliez la quantité et le produit avec de ou d’.',
     'Il faut ' + measure + ' • ' + name + ' ' + use + '. Que dis-tu ?',
   )
 }
 export const food = [
   series(
     'buffet',
-    'J’apporte le pain. Nous partageons le gâteau. Regarde qui fait l’action.',
-    'Dis ce que tu apportes ou partages.',
+    'J’apporte le pain. Nous partageons le gâteau. Regardez qui fait l’action.',
+    'Dites ce que vous apportez ou partagez.',
     picnic,
     (item, i) => {
       return i % 2
@@ -87,8 +87,8 @@ export const food = [
   ),
   series(
     'a1-l11',
-    'Je prends du pain. Je ne prends pas de pain. Avant une voyelle, écris d’.',
-    'Refuse un produit avec ne … pas.',
+    'Je prends du pain. Je ne prends pas de pain. Avant une voyelle, écrivez d’.',
+    'Refusez un produit avec ne … pas.',
     groceries,
     (s, i) => {
       const [tag, , use] = s.split('*')
@@ -110,14 +110,14 @@ export const food = [
         who + ' ' + (vowel(v) ? 'n’' : 'ne ') + v + ' pas [' + a + ']' + (a === 'de' ? ' ' : '') + tail,
         [a === 'de' ? 'd’' : 'de', 'des'],
         source,
-        'Dis le contraire avec ne … pas.',
+        'Dites le contraire avec ne … pas.',
       )
     },
   ),
   series(
     'boissons',
     'Avec du lait devient sans lait. Enlève le petit mot devant le nom.',
-    'Commande une boisson sans cet ingrédient.',
+    'Commandez une boisson sans cet ingrédient.',
     drinks,
     (s, i) => {
       const [drink, extra] = s.split('*')
@@ -127,7 +127,7 @@ export const food = [
         start + ' [sans ' + bare + '].',
         ['sans ' + extra, 'sans de ' + extra],
         start + ' avec ' + extra + '.',
-        'Remplace avec par sans.',
+        'Remplacez avec par sans.',
         'Commande • ' + drink + '. Comment refuser ' + extra + ' ?',
         'Sans',
       )
@@ -135,22 +135,22 @@ export const food = [
   ),
   series(
     'marche',
-    'Dis un kilo de tomates ou un kilo d’oranges.',
-    'Demande une quantité au marché.',
+    'Dites un kilo de tomates ou un kilo d’oranges.',
+    'Demandez une quantité au marché.',
     groceries,
     (s, i) => amount(s, i, false),
   ),
   series(
     'recette',
-    'Après la quantité, mets de. Devant une voyelle, écris d’.',
-    'Indique la quantité pour la recette.',
+    'Après la quantité, mettez de. Devant une voyelle, écrivez d’.',
+    'Indiquez la quantité pour la recette.',
     groceries,
     (s, i) => amount(s, i, true),
   ),
   series(
     'a1-l12',
-    'Dis au chocolat, à la crème et aux fruits.',
-    'Précise le goût de la pâtisserie.',
+    'Dites au chocolat, à la crème et aux fruits.',
+    'Précisez le goût de la pâtisserie.',
     treats,
     (s, i) => {
       const [cake, flavor, use] = s.split('*')
@@ -160,14 +160,14 @@ export const food = [
         start + '[' + a + ']' + flavor.slice(a.length) + ' ' + use + '.',
         place.slice(0, 3).filter((w) => w !== a),
         start + '• ' + flavor.slice(a.length + 1) + ' ' + use + '.',
-        'Relie le produit et son goût.',
+        'Reliez le produit et son goût.',
       )
     },
   ),
   series(
     'viennoiseries',
     'Je prends deux pains. J’en prends deux. Garde la quantité.',
-    'Dis combien tu en prends.',
+    'Dites combien vous en prenez.',
     treats,
     (s, i) => {
       const [cake, flavor, use] = s.split('*')
@@ -190,7 +190,7 @@ export const food = [
         start + '[en ' + v + ' ' + n + '] ' + use + '.',
         ['en ' + n + ' ' + v, 'les ' + v + ' ' + n],
         source,
-        'Remplace « ' + item + ' » par en.',
+        'Remplacez « ' + item + ' » par en.',
         undefined,
         cap(v) + ' • ' + n + ' • en',
       )
@@ -198,8 +198,8 @@ export const food = [
   ),
   series(
     'patisseries',
-    'Je préfère, nous préférons, ils préfèrent. Regarde la personne et l’accent.',
-    'Explique ton choix à la pâtisserie.',
+    'Je préfère, nous préférons, ils préfèrent. Regardez la personne et l’accent.',
+    'Expliquez votre choix à la pâtisserie.',
     treats,
     (s, i) => {
       const [cake, flavor, use] = s.split('*')

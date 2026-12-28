@@ -1,3 +1,4 @@
+import { Choices } from './grammaire/Choices'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { healthPages, healthUnits, type HealthPage } from './health-units'
 import './health.css'
@@ -43,47 +44,47 @@ export function HealthSheet({ lesson, page, correction }: Props) {
     <header><b>{part}</b><b>{correction && 'Corrigé'}</b></header>
     <h2>{healthPages[page]}</h2>
     {page === 'healthWords' && <>
-      <section><h3>1. Regarde chaque image. Dis le mot avec son article.</h3>
+      <section><h3>1. Regardez chaque image. Dites le mot avec son article.</h3>
         <div className="health-images">{unit.words.map(([name, path]) => <figure key={path}>
           <img src={'/lib/images/' + path + '.webp'} alt={name}/><figcaption>{name}</figcaption>
         </figure>)}</div>
       </section>
-      <section><h3>2. Quel mot va avec chaque phrase ? Écris-le.</h3>
+      <section><h3>2. Quel mot va avec chaque phrase ? Écrivez-le.</h3>
         {unit.identify.map(([clue, i]) => <div key={clue}><p>{clue}</p><Line answer={correction && unit.words[i]![0]}/></div>)}
       </section>
-      <section><h3>3. Cache les mots et travaille avec un partenaire.</h3>
-        <p>Montre une image. Ton partenaire donne le mot. Changez de rôle.</p>
+      <section><h3>3. Cachez les mots et travaille avec un partenaire.</h3>
+        <p>Montrez une image. Votre partenaire donne le mot. Changez de rôle.</p>
       </section>
       <div className="health-tip">{unit.reminder}</div>
     </>}
     {page === 'healthForms' && <>
-      <section><h3>1. Lis les phrases. Repère les mots en gras.</h3>
+      <section><h3>1. Lisez les phrases. Repérez les mots en gras.</h3>
         <div className="health-models">{unit.rule.map(([pattern, model]) =>
           <div key={pattern}><b>{pattern}</b><p>{model}</p></div>)}</div>
       </section>
-      <section><h3>2. Complète les phrases.</h3>
-        <p className="health-tip">Choisis parmi　<b>{unit.choices.join('　/　')}</b></p>
+      <section><h3>2. Complétez les phrases.</h3>
+        <p className="health-tip">Choisissez parmi　<Choices words={unit.choices}/></p>
         {unit.gaps.map(row => <div key={row[0]} className="health-gap">{correction ? <b>{phrase(row)}</b> :
           <>{row[0]}<span/>{row[2]}</>}</div>)}
       </section>
-      <section><h3>3. Corrige cette phrase.</h3><p>{unit.error[0]}</p>
+      <section><h3>3. Corrigez cette phrase.</h3><p>{unit.error[0]}</p>
         <Line answer={correction && unit.error[1]}/>
       </section>
-      <section><h3>4. Dis une autre phrase avec un modèle de ton choix.</h3>
-        <p>Ton partenaire retrouve le modèle. Écris ta phrase.</p>
+      <section><h3>4. Dites une autre phrase avec un modèle de votre choix.</h3>
+        <p>Votre partenaire retrouve le modèle. Écrivez votre phrase.</p>
         <Line answer={correction && unit.rule[0]![1]}/>
       </section>
     </>}
     {page === 'healthExchange' && <>
       <p className="health-tip">{unit.scene}</p>
-      <section><h3>1. Numérote les répliques de 1 à 4.</h3>
+      <section><h3>1. Numérotez les répliques de 1 à 4.</h3>
         {[2, 0, 3, 1].map(i => <p className="health-reply" key={i}><b>{correction && i + 1}</b>{unit.dialogue[i]}</p>)}
       </section>
       <section><h3>2. Jouez la scène à deux. Chacun lit son rôle.</h3>
         <div className="health-roles">{unit.roles.map((role, i) => <div key={role}>
           <b>Rôle {i ? 'B' : 'A'}</b><p>{role}</p>
         </div>)}</div>
-        <p>Si une information manque, demande de répéter.</p>
+        <p>Si une information manque, demandez de répéter.</p>
       </section>
       <section><h3>3. {unit.trace[0]}</h3>
         {correction ? <b>{unit.trace[1]}</b> : <><Line answer={false}/><Line answer={false}/></>}

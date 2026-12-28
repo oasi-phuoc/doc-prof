@@ -31,21 +31,21 @@ export const shortSeries = [
   series(
     'etreA1',
     'Je suis, tu es, il est, nous sommes, vous êtes, elles sont.',
-    'Présente une personne avec être.',
+    'Présentez une personne avec être.',
     introductions,
     (s, i) => conjugate('suis es est sommes êtes sont', 'être', s, i),
   ),
   series(
     'avoirA1',
     'J’ai, tu as, il a, nous avons, vous avez, elles ont.',
-    'Présente une personne avec avoir.',
+    'Présentez une personne avec avoir.',
     details,
     (s, i) => conjugate('ai as a avons avez ont', 'avoir', s, i),
   ),
   series(
     'faireA1',
     'Je fais, tu fais, il fait, nous faisons, vous faites, elles font.',
-    'Présente un sport avec faire.',
+    'Présentez un sport avec faire.',
     sports,
     (s, i) => {
       const [tag, end] = s.split('*')
@@ -55,8 +55,8 @@ export const shortSeries = [
   ),
   series(
     'partitifsA1',
-    'Dis du pain, de la farine, de l’eau ou des pommes.',
-    'Nomme un aliment sans préciser la quantité.',
+    'Dites du pain, de la farine, de l’eau ou des pommes.',
+    'Nommez un aliment sans préciser la quantité.',
     groceries,
     (s, i) => {
       const [tag, , use] = s.split('*')
@@ -74,7 +74,7 @@ export const shortSeries = [
         start + '[' + part[d] + ']' + (d === 3 ? '' : ' ') + name + ' ' + use + '.',
         part.filter((w) => w !== part[d]),
         start + '• ' + name + ' ' + use + '.',
-        'Ajoute du, de la, de l’ ou des.',
+        'Ajoutez du, de la, de l’ ou des.',
         undefined,
         undefined,
         'On dit « ' + join(part[d], name) + ' ».',

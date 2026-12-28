@@ -8,8 +8,8 @@ const links = [
 ]
 export const meal = series(
   'b1-l11-1',
-  'Choisis le lien selon le sens. Car explique. Donc donne le résultat. Pourtant signale une surprise. Puis donne la suite. En revanche oppose deux points.',
-  'Relie les faits. Choisis un mot qui exprime le lien demandé.',
+  'Choisissez le lien selon le sens. Car explique. Donc donne le résultat. Pourtant signale une surprise. Puis donnez la suite. En revanche oppose deux points.',
+  'Reliez les faits. Choisissez un mot qui exprime le lien demandé.',
   lines(`
 Je refuse le dessert/je dois partir|Tu vérifies le paquet/ton fils est allergique|Nous mangeons dedans/le vent se lève|Le café ferme/la machine est en panne|Elle choisit le tofu/elle évite la viande
 On sert le riz à part/il reste peu de sauce|Je réserve une table/la terrasse est petite|Le chef sale peu/le fromage est fort|On couvre le pain/il sèche vite|La cantine change de menu/le poisson manque
@@ -32,7 +32,7 @@ Le buffet plaît aux adultes/les petits préfèrent les pâtes|Le jus est local/
       a + (start ? '. ' : ', ') + '[' + word + ']' + (i >= 40 ? ', ' : ' ') + b + '.',
       [form(x), form(y)],
       a + '. ' + cap(b) + '.',
-      'Relie les faits pour indiquer ' + sense + '.',
+      'Reliez les faits pour indiquer ' + sense + '.',
       a + '. ' + cap(b) + '. Comment marquer ' + sense + ' ?',
       sense,
       '« ' + word + ' » indique ' + sense + '. Le deuxième fait est « ' + b + ' ».',
@@ -42,8 +42,8 @@ Le buffet plaît aux adultes/les petits préfèrent les pâtes|Le jus est local/
 
 export const passive = series(
   'b1-l12-1',
-  'À la voix passive, commence par l’objet. Mets être au présent. Accorde le participe avec cet objet. Après « par », nomme la personne ou la chose qui fait l’action.',
-  'Présente le fonctionnement à la voix passive. Indique l’objet et le responsable.',
+  'À la voix passive, commencez par l’objet. Mettez être au présent. Accordez le participe avec cet objet. Après « par », nommez la personne ou la chose qui fait l’action.',
+  'Présentez le fonctionnement à la voix passive. Indiquez l’objet et le responsable.',
   lines(`
 Le capteur/détecte/la fumée/détecté|Une roue/entraîne/le tapis/entraîné|Le robot/trie/les pièces/trié|Le filtre/retient/les grains/retenu|Une sonde/mesure/la température/mesuré
 Un aimant/attire/les clous/attiré|La caméra/filme/la sortie/filmé|Le serveur/enregistre/les appels/enregistré|Une pompe/aspire/la poussière/aspiré|Le moteur/actionne/la lame/actionné
@@ -71,7 +71,7 @@ Un code/verrouille/la tablette/verrouillé|Le système/sauvegarde/les photos/sau
       cap(obj) + ' [' + aux + word + '] par ' + s[0].toLowerCase() + s.slice(1) + '.',
       [(pl ? 'est ' : 'sont ') + word, aux + pp + (fem ? '' : 'e') + (pl ? 's' : '')],
       src,
-      'Commence par « ' + cap(obj) + ' ». Utilise la voix passive.',
+      'Commencez par « ' + cap(obj) + ' ». Utilisez la voix passive.',
       src + ' Comment mettre en avant ' + obj + ' ?',
       v,
       'Le sujet « ' +

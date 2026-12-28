@@ -41,7 +41,7 @@ const first: Record<Intro, [Text, Text]> = {
       'Je viens d’Italie. Je suis italien. Je parle italien et français.'],
     ['Programme du café des langues', 'Jeudi, la bibliothèque propose trois tables de conversation. À la table verte, Anna, une Suissesse de Lugano, parle italien. Hugo vient de France et anime la table bleue en allemand. La table rouge est réservée aux débutants en français. Lina est suisse et parle déjà français et italien. Elle voudrait apprendre l’allemand. Elle hésite entre la table verte et la table bleue.',
       [['Quelle est la nationalité d’Anna ?', 'Elle est suisse.'], ['Quelle langue parle Hugo à sa table ?', 'L’allemand.'], ['Quelle table convient à Lina ? Pourquoi ?', 'La bleue, pour apprendre l’allemand.'], ['Où va une personne qui commence le français ?', 'À la table rouge.']],
-      'Écris à une amie pour lui proposer une table. Présente deux personnes, leurs pays, leurs langues et la raison de ton choix.',
+      'Écrivez à une amie pour lui proposer une table. Présentez deux personnes, leurs pays, leurs langues et la raison de votre choix.',
       'Anna vient de Suisse. Elle parle italien. Hugo est français. Il parle allemand à la table bleue. Je choisis cette table parce que je veux apprendre l’allemand. Tu viens avec moi ?'],
   ],
   metiers: [
@@ -51,17 +51,17 @@ const first: Record<Intro, [Text, Text]> = {
       'Sami est boulanger. Il travaille dans une boulangerie. Il prépare le pain.'],
     ['Annonce de la journée des métiers', 'Vendredi, trois ateliers ouvrent leurs portes. À neuf heures, un jardinier montre comment planter des fleurs. À la même heure, une infirmière explique son travail à l’hôpital. Un mécanicien reçoit ensuite le groupe au garage à onze heures. Il montre comment changer une roue. Les visiteurs choisissent un seul atelier le matin avant la visite du garage. Pour le jardin, il faut apporter des gants.',
       [['Quels ateliers commencent en même temps ?', 'Le jardin et les soins.'], ['Qui explique son travail à l’hôpital ?', 'Une infirmière.'], ['Quelle action verras-tu au garage ?', 'Changer une roue.'], ['Que faut-il apporter pour planter les fleurs ?', 'Des gants.']],
-      'Propose à ton groupe un programme de deux visites compatibles. Précise les heures, les métiers, les activités et le matériel.',
+      'Proposez à votre groupe un programme de deux visites compatibles. Précisez les heures, les métiers, les activités et le matériel.',
       'À neuf heures, allons voir le jardinier. Il va nous montrer comment planter des fleurs. Prenez des gants. À onze heures, nous allons au garage. Le mécanicien change une roue devant nous.'],
   ],
   'a1-l02': [
     ['Légende d’une photo de famille', 'Je m’appelle Mila. Voici ma mère Nina et mon père Marc. Entre eux, il y a ma sœur Inès. Mon frère Léo prend la photo.',
       [['Qui est Nina pour Mila ?', 'Sa mère.'], ['Qui est entre les parents ?', 'Inès.'], ['Pourquoi Léo n’est-il pas sur la photo ?', 'Il prend la photo.']],
-      'Écris la légende d’une photo de famille imaginaire. Présente deux personnes avec leur prénom et leur lien avec toi.',
+      'Écrivez la légende d’une photo de famille imaginaire. Présentez deux personnes avec leur prénom et leur lien avec vous.',
       'Voici mon frère Léo. À côté de lui, c’est ma sœur Inès.'],
     ['Invitation de Léo à sa grand-mère', 'Dimanche, nous préparons une surprise pour les trente ans de ma sœur Inès. Mon père Marc vient te chercher à onze heures. À midi, nous mangeons chez ma mère Nina. Ma sœur Mila apporte le gâteau. Inès pense que nous sommes tous au travail. Elle arrive chez maman à une heure. Appelle Marc si tu as un problème et ne dis rien à Inès !',
       [['Qui fête son anniversaire ?', 'Inès.'], ['Quel est le lien entre Mila et Inès ?', 'Elles sont sœurs.'], ['Qui accompagne la grand-mère et à quelle heure ?', 'Marc, à 11 h.'], ['Pourquoi faut-il appeler Marc et non Inès ?', 'Pour garder la surprise.']],
-      'Réponds à Léo à la place de sa grand-mère. Confirme ta venue, dis qui vient te chercher, propose une aide à Mila et explique comment garder le secret.',
+      'Répondez à Léo à la place de sa grand-mère. Confirmez votre venue, dites qui vient vous chercher, proposez une aide à Mila et expliquez comment garder le secret.',
       'Merci Léo, je viens dimanche. Marc passe me chercher à onze heures. Je peux aider Mila à préparer le gâteau. Je ne vais pas appeler Inès parce que c’est une surprise. À dimanche !'],
   ],
   portrait: [
@@ -71,7 +71,7 @@ const first: Record<Intro, [Text, Text]> = {
       'J’ai les cheveux courts. J’ai les yeux bleus. J’ai aussi une petite barbe.'],
     ['Consignes pour une exposition de portraits', 'Trois dessins attendent une étiquette. Sur le premier, un homme a une barbe et les cheveux courts. Sur le deuxième, un homme a une moustache et les cheveux longs. Le dernier montre une femme avec un chignon. Le portrait de Nora va près de la fenêtre. Malik a les cheveux courts et une barbe. Le dessin de Paul doit rester à côté de celui de Malik.',
       [['Sur quel dessin voit-on un chignon ?', 'Sur le dernier.'], ['Quel dessin représente Malik ? Donne deux indices.', 'Le premier. Il a une barbe et les cheveux courts.'], ['Qui a les cheveux longs ?', 'Paul.'], ['Quel dessin va près de la fenêtre ?', 'Le dernier, celui de Nora.']],
-      'Écris à la personne qui expose tes dessins. Présente deux portraits, donne deux indices pour chacun et précise où placer les dessins.',
+      'Écrivez à la personne qui expose vos dessins. Présentez deux portraits, donnez deux indices pour chacun et précisez où placer les dessins.',
       'Le premier portrait montre Ali. Il a une barbe et les cheveux courts. Sur le deuxième, on voit Nina. Elle a les yeux bruns et un chignon. Place Ali près de la porte et Nina près de la fenêtre.'],
   ],
   tenue: [

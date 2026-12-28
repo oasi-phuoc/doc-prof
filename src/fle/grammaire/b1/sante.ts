@@ -13,8 +13,8 @@ const speakers = [
 ]
 export const report = series(
   'b1-l09-1',
-  'Pour rapporter une information, utilise que ou qu’. Pour une question avec une réponse oui ou non, utilise si. Pour un ordre, utilise de et un infinitif.',
-  'Rapporte les paroles au présent. Garde le sens et indique qui parle.',
+  'Pour rapporter une information, utilisez que ou qu’. Pour une question avec une réponse oui ou non, utilisez si. Pour un ordre, utilisez de et un infinitif.',
+  'Rapportez les paroles au présent. Gardez le sens et indiquez qui parle.',
   lines(`
 La douleur revient le soir|Les courses sont devant la porte|Le pouls est régulier|Un créneau est libre vendredi|Le plâtre gratte
 Le résultat est normal|La commande arrive demain|Les béquilles sont trop hautes|Un interprète va venir|La radio montre une carie
@@ -57,13 +57,13 @@ montrer la cicatrice|lire la notice|parler moins vite|remplir la gourde|montrer 
       head + ' [' + word + ']' + (word === 'qu’' ? '' : ' ') + body + '.',
       order ? ['que', 'si'] : q ? ['que', 'de'] : ['de', 'si'],
       source,
-      'Rapporte ces mots. Commence par « ' + head + ' ».',
+      'Rapportez ces mots. Commencez par « ' + head + ' ».',
       source + ' Comment transmettre le message ?',
       undefined,
       order
-        ? 'La personne donne une consigne. Utilise « de » et un infinitif.'
+        ? 'La personne donne une consigne. Utilisez « de » et un infinitif.'
         : q
-          ? 'On peut répondre oui ou non. Utilise « si » sans « est-ce que ».'
+          ? 'On peut répondre oui ou non. Utilisez « si » sans « est-ce que ».'
           : 'La personne donne une information. Emploie « que » ou « qu’ » devant une voyelle.',
     )
   },
@@ -71,8 +71,8 @@ montrer la cicatrice|lire la notice|parler moins vite|remplir la gourde|montrer 
 
 export const habit = series(
   'b1-l10-1',
-  'Le gérondif relie deux actions du même sujet. Écris en puis la forme en -ant. Exemple · nous faisons → en faisant.',
-  'Indique comment tu prends soin de toi. Garde le même sujet et utilise le gérondif.',
+  'Le gérondif relie deux actions du même sujet. Écrivez en puis la forme en -ant. Exemple · nous faisons → en faisant.',
+  'Indiquez comment vous prenez soin de vous. Gardez le même sujet et utilisez le gérondif.',
   lines(`
 Je me réveille/ouvrir/ouvrant/les volets|Tu te détends/écouter/écoutant/la pluie|On gagne en souplesse/faire/faisant/du yoga|Elle soulage son dos/plier/pliant/les genoux|Nous prenons l’air/sortir/sortant/le chien
 Je bois davantage/remplir/remplissant/ma gourde le matin|Il garde le rythme/compter/comptant/les pas|On apaise le bébé/chanter/chantant/une berceuse|Tu préserves tes yeux/baisser/baissant/la lumière|Vous évitez le stress/préparer/préparant/vos affaires la veille
@@ -91,7 +91,7 @@ Elles se font des amis/danser/dansant/le jeudi|Je mange moins vite/mâcher/mâch
       a + ' [en ' + g + '] ' + b + '.',
       ['en ' + v, 'en ' + g + 's'],
       a + '. Moyen · ' + v + ' ' + b + '.',
-      'Relie avec un gérondif.',
+      'Reliez avec un gérondif.',
       a + '. Comment faire avec « ' + v + ' » ?',
       v,
       'Les deux actions ont le même sujet. « Nous ' + g.slice(0, -3) + 'ons » donne « en ' + g + ' ».',
@@ -118,8 +118,8 @@ const infinitives: Record<string, string> = {
 }
 export const regret = series(
   'b1-l10-2',
-  'Pour un regret, utilise avoir ou être au conditionnel puis le participe passé. Avec être, vérifie l’accord.',
-  'Exprime un regret avec le conditionnel passé. Dis ce qui aurait changé.',
+  'Pour un regret, utilisez avoir ou être au conditionnel puis le participe passé. Avec être, vérifiez l’accord.',
+  'Exprimez un regret avec le conditionnel passé. Dites ce qui aurait changé.',
   lines(`
 coupé le réveil/je dormirais encore|pris une veste/je serais au chaud|mangé avant la course/je tiendrais mieux|refusé cette garde/je serais moins fatigué|écouté le kiné/je marcherais sans douleur
 gardé mon vélo/je roulerais encore|prévu une pause/je serais plus calme|éteint l’écran plus tôt/mes yeux piqueraient moins|lu la notice/je connaîtrais la dose|accepté ton aide/j’aurais moins de soucis
@@ -153,10 +153,10 @@ vérifié la piscine/ils sauraient si elle est ouverte|lavé les draps/le lit se
       s + '[' + aux + ' dû] ' + verb + '. ' + cap(b) + '.',
       [(aux === 'aurait' ? 'aurais' : 'aurait') + ' dû', aux + ' dus'],
       subj + ' / devoir / ' + verb + '. Résultat possible · ' + b + '.',
-      'Dis le regret avec « devoir » au conditionnel passé.',
+      'Dites le regret avec « devoir » au conditionnel passé.',
       cap(b) + '. Quel regret exprimer avec « ' + subj + ' / ' + verb + ' » ?',
       'devoir',
-      'Avec « devoir », utilise « avoir » au conditionnel et le participe « dû ». Garde le verbe suivant à l’infinitif.',
+      'Avec « devoir », utilisez « avoir » au conditionnel et le participe « dû ». Gardez le verbe suivant à l’infinitif.',
     )
   },
 )

@@ -1,7 +1,7 @@
 import { etreFormats, type EtreFormat } from './grammaire/etre'
 import { ready, titles as fideTitles, situationsFor } from './fide/catalogue'
 import { greetingExercises, greetingUnit, greetingTheory, subjectPage } from './salutations'
-import { identityAnswerTypeLabel } from './grammaire/expressions-identite'
+import { exerciseTitle } from './entrainement/titles'
 import { writingVersion } from './ecriture/bank'
 import { lessonB1 } from './b1/programme'
 import type { ExerciseBlock, ExerciseType } from '@/math/types'
@@ -72,9 +72,9 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     const words = block.fleDossier?.words ?? (block.fleVocabulary?.unit === unit ? block.fleVocabulary.words : undefined) ?? vocabulary(lesson,unit)
     const training = {subject:'vocabulaire',sequence:'a1'} as const
     const available = new Set(trainingPlan(words,training,unit).flatMap(s=>s.session!.tasks.map(t=>t.id)))
-    for (const [stage,tasks] of progression) for (const [id,label] of tasks) {
+    for (const [stage,tasks] of progression) for (const [id] of tasks) {
       if (!available.has(id)) continue
-      items.push({id:'vocabulaire-'+id,label,stage,category:'Vocabulaire',section:'Exercices',type:anchor,
+      items.push({id:'vocabulaire-'+id,label:exerciseTitle('vocabulaire',id),stage,category:'Vocabulaire',section:'Exercices',type:anchor,
         options:{part:'vocabulaire',training:{...training,ids:[id]}}})
     }
     const supplements = lessonSupplements(topic)
@@ -185,20 +185,20 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
       if (!grammar) {
         const training = {subject,sequence:lesson.level === 'A1' ? 'a1' : 'a2'} as const
         const available = new Set(trainingPlan(words,training,unit).flatMap(s=>s.session!.tasks.map(t=>t.id)))
-        for (const [stage,tasks] of progression) for (const [id,label] of tasks) {
+        for (const [stage,tasks] of progression) for (const [id] of tasks) {
           core.add(id)
           if (!available.has(id)) continue
-          items.push({id:'vocabulaire-'+id,label,stage,category:'Vocabulaire',section:'Exercices',type:anchor,
+          items.push({id:'vocabulaire-'+id,label:exerciseTitle('vocabulaire',id),stage,category:'Vocabulaire',section:'Exercices',type:anchor,
             options:{part:subject,training:{...training,ids:[id]}}})
         }
         if (lesson.level === 'A1') continue
       }
       // Conserver les exercices A2 supplémentaires après le parcours commun, sans doublons.
       const available = new Set(trainingPlan(words,{subject},unit).flatMap(s => s.session!.tasks.map(t=>t.id)))
-      for (const stage of catalogue(subject)) for (const { id,title } of stage.titles) {
+      for (const stage of catalogue(subject)) for (const { id } of stage.titles) {
         if (core.has(id) || !available.has(id)) continue
         items.push({
-          id:subject+'-'+id, label:grammar && id===1 && unit==='identite' ? identityAnswerTypeLabel : grammar && id===17 ? 'Autoévaluation de grammaire' : title, stage:grammar ? verb ? heading : stage.name : 'En plus · '+stage.name, type:anchor,
+          id:subject+'-'+id, label:exerciseTitle(subject,id,unit), stage:grammar ? verb ? heading : stage.name : 'En plus · '+stage.name, type:anchor,
           category:grammar?'Grammaire':'Vocabulaire', section:grammar?heading:'Exercices',
           options:{part:subject,training:{subject,ids:[id]},...(grammar && grammarVersion(unit))},
         })

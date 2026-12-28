@@ -15,7 +15,7 @@ export const lesson20 = {
     situation: "Sara voudrait essayer la vente et la couture avant de choisir.",
     material: "Présenter des cartes de métiers et demander à chacun d’en retenir deux et de justifier son choix.",
     heading: "Le pronom en et les quantités",
-    rule: "Pour éviter de répéter ce que tu comptes, mets en devant le verbe et garde la quantité après le verbe.",
+    rule: "Pour éviter de répéter ce que tu comptes, mettez en devant le verbe et gardez la quantité après le verbe.",
     example: "Je voudrais en faire deux.",
     phrases: [
       ["Combien de projets avez-vous retenus ?", "J’en ai retenu deux."],
@@ -36,7 +36,7 @@ export const lesson20 = {
       ["Quel mot de la fiche correspond à « prouver la réussite à une formation » ?", "le diplôme"],
       ["Quel mot de la fiche correspond à « réunir les pièces d’une candidature » ?", "le dossier"],
     ],
-    roles: ["Présente tes deux idées de stage et vérifie le dossier.", "Annonce les offres en magasin et demande le document manquant."],
+    roles: ["Présentez vos deux idées de stage et vérifiez le dossier.", "Annoncez les offres en magasin et demandez le document manquant."],
     dialogue: [
       "J’ai retenu deux des métiers dont nous avons parlé.",
       "Lesquels vous intéressent, Sara ?",
@@ -49,7 +49,7 @@ export const lesson20 = {
       "Oui. Est-ce que vous avez besoin d’autre chose ?",
       "Prenez votre agenda pour fixer les dates.",
     ],
-    transfer: "Réponds avec « en ». Combien de stages veux-tu faire ?",
+    transfer: "Répondez avec « en ». Combien de stages voulez-vous faire ?",
     model: "Je voudrais en faire deux.",
     check: [
       "Je présente deux pistes pour changer de métier.",
@@ -81,7 +81,7 @@ export const lesson20 = {
           ["Quel jour ?", "Jeudi."],
           ["Combien d’idées a-t-elle reçues ?", "Trois."],
         ],
-        "Écris à ta conseillère après le premier rendez-vous. Indique les métiers retenus et les stages souhaités.",
+        "Écrivez à votre conseillère après le premier rendez-vous. Indiquez les métiers retenus et les stages souhaités.",
         "Merci pour vos trois idées. J’en ai retenu deux, la couture et la vente. Je voudrais faire un stage dans chaque domaine. J’apporterai mon dossier au prochain rendez-vous.",
       ],
       [
@@ -96,7 +96,7 @@ export const lesson20 = {
             "Ils sont tous les deux en magasin. Il reste à chercher un stage en couture.",
           ],
         ],
-        "Réponds aux deux propositions en magasin. Précise la pièce manquante et demande une solution pour découvrir aussi la couture.",
+        "Répondez aux deux propositions en magasin. Précisez la pièce manquante et demandez une solution pour découvrir aussi la couture.",
         "Merci pour les deux stages en magasin. Je voudrais en faire un pour découvrir la vente. J’aimerais aussi essayer la couture. Avez-vous une piste dans un atelier ? Mon diplôme manque au dossier. Je vais en demander une copie à mon école. Vendredi, je viendrai avec mon agenda.",
       ],
     ],
@@ -116,7 +116,7 @@ export const lesson20 = {
     situation: "Tu veux apprendre le graphisme sans quitter ton travail.",
     material: "Tracer une semaine type avec les heures de travail et de cours. Faire poser une question sur le coût.",
     heading: "Le pronom en et les quantités",
-    rule: "Pour éviter de répéter ce que tu comptes, mets en devant le verbe et garde la quantité après le verbe.",
+    rule: "Pour éviter de répéter ce que tu comptes, mettez en devant le verbe et gardez la quantité après le verbe.",
     example: "J’en suis deux le soir.",
     phrases: [
       ["Combien y a-t-il de cours le soir ?", "Il y en a deux."],
@@ -137,7 +137,7 @@ export const lesson20 = {
       ["Quel mot de la fiche correspond à « afficher le dessin réalisé » ?", "l’écran"],
       ["Quel mot de la fiche correspond à « organiser les cours de la semaine » ?", "l’agenda"],
     ],
-    roles: ["Vérifie le nombre de cours en soirée et le coût.", "Explique la répartition des cours et propose la séance d’information."],
+    roles: ["Vérifiez le nombre de cours en soirée et le coût.", "Expliquez la répartition des cours et proposez la séance d’information."],
     dialogue: [
       "Je voudrais suivre une formation en graphisme.",
       "Nous proposons une séance d’information mardi à 18 h.",
@@ -150,7 +150,7 @@ export const lesson20 = {
       "Combien coûte la formation et y a-t-il des aides ?",
       "Venez mardi, nous présenterons les tarifs et les possibilités de financement.",
     ],
-    transfer: "Indique avec « en » combien de cours tu suis le soir.",
+    transfer: "Indiquez avec « en » combien de cours vous suivez le soir.",
     model: "J’en suis deux le soir.",
     check: [
       "Je vérifie les horaires et le financement d’une formation.",
@@ -159,7 +159,7 @@ export const lesson20 = {
     ],
     task: {
       title: "Les trois cours de graphisme",
-      instruction: "Tu travailles en semaine jusqu’à 17 h et tu es libre le samedi matin.",
+      instruction: "Vous travaillez en semaine jusqu’à 17 h et vous êtes libre le samedi matin.",
       document: [
         ["Jour", "Horaire", "Thème"],
         ["Mardi", "18 h à 20 h", "Dessin"],
@@ -182,7 +182,7 @@ export const lesson20 = {
           ["Que veut vérifier la personne avant son inscription ?", "Les horaires et le coût."],
           ["Quand a lieu la séance ? Combien y a-t-il de cours par semaine ?", "Mardi à 18 h. Il y a 3 cours par semaine."],
         ],
-        "Écris au centre pour confirmer la séance et demander des précisions sur les cours et leur coût.",
+        "Écrivez au centre pour confirmer la séance et demander des précisions sur les cours et leur coût.",
         "Bonjour, je viendrai mardi à 18 h à la séance sur le graphisme. Vous proposez trois cours par semaine. Combien y en a-t-il le soir ? Quel est le prix de la formation ?",
       ],
       [
@@ -194,7 +194,7 @@ export const lesson20 = {
           ["Quand ont lieu les cours ? À propos de quoi poser une question ?", "Deux cours du soir et un le samedi. Demander le prix ou les aides possibles."],
           ["Une personne travaille le samedi. Pourra-t-elle suivre les trois cours ?", "Non, le troisième cours a lieu le samedi."],
         ],
-        "Explique à un collègue le calendrier de la formation et prépare deux questions sur le financement avant l’inscription.",
+        "Expliquez à un collègue le calendrier de la formation et préparez deux questions sur le financement avant l’inscription.",
         "La séance sur le graphisme a lieu mardi à 18 h. Il y a trois cours par semaine. Il y en a deux le soir. Le troisième est le samedi. Les horaires me conviennent mais je dois vérifier le coût. Quel est le prix total ? Peut-on obtenir une aide pour le payer ? J’attendrai ces réponses avant de m’inscrire.",
       ],
     ],

@@ -19,7 +19,7 @@ export const lesson12 = {
     situation: "À la boulangerie de Martigny, tu commandes deux sandwichs pour le voyage. Ton amie ne mange pas de viande.",
     material: "Distribuer la liste des sandwichs et deux étiquettes de commande.",
     heading: "Au fromage ou à la tomate ?",
-    rule: "Pour la garniture, utilise au devant un nom masculin, à la devant un nom féminin et aux devant un pluriel.",
+    rule: "Pour la garniture, utilisez au devant un nom masculin, à la devant un nom féminin et aux devant un pluriel.",
     example: "Je voudrais une baguette et deux sandwichs au fromage.",
     phrases: [
       ["Quel pain voulez-vous ?", "Une demi-baguette, merci."],
@@ -39,10 +39,10 @@ export const lesson12 = {
       ["Que prépares-tu avec du pain et une garniture ?", "Un sandwich."],
       ["Qui pétrit la pâte et fait cuire le pain ?", "Le boulanger."],
     ],
-    transfer: "Commande deux sandwichs différents et précise ce que tu ne veux pas.",
+    transfer: "Commandez deux sandwichs différents et précisez ce que vous ne voulez pas.",
     model: "Je prends un sandwich au poulet et un à la tomate, sans beurre.",
-    roles: ["Commande pour deux. Demande un sandwich sans viande et vérifie le contenu du sac.",
-      "Il ne reste qu’une baguette. Propose un autre pain pour le deuxième sandwich et répète la commande."],
+    roles: ["Commandez pour deux. Demandez un sandwich sans viande et vérifiez le contenu du sac.",
+      "Il ne reste qu’une baguette. Proposez un autre pain pour le deuxième sandwich et répétez la commande."],
     dialogue: [
       "Bonjour, je voudrais deux sandwichs dans des baguettes.",
       "Il ne me reste qu’une baguette. J’ai aussi du pain complet.",
@@ -61,12 +61,12 @@ export const lesson12 = {
     readings: [
       ["Mot de Lina", "Je prends le train de midi. Achète-moi un sandwich au fromage sans beurre. Je t’attends sur le quai.",
         [["Quand part le train ?", "À midi."], ["Quelle garniture veut Lina ?", "Du fromage."], ["Où attend-elle ?", "Sur le quai."]],
-        "Réponds à Lina pour confirmer la commande et le lieu.",
+        "Répondez à Lina pour confirmer la commande et le lieu.",
         "Je prends ton sandwich au fromage sans beurre. Je te retrouve sur le quai."],
       ["Message de la boulangerie", "Les baguettes sont prêtes à sept heures. Les sandwichs arrivent à neuf heures. Si vous partez plus tôt, commandez la veille avant dix-huit heures. Nous pouvons alors préparer votre sac pour sept heures et demie. Votre bus part demain à huit heures, juste devant la boulangerie.",
         [["Quand les baguettes sont-elles prêtes ?", "À sept heures."], ["Quand les sandwichs arrivent-ils normalement ?", "À neuf heures."],
           ["Pourquoi faut-il commander la veille ?", "Le bus part avant neuf heures."], ["Quand récupérer le sac avant le départ ?", "À sept heures et demie."]],
-        "Écris à la boulangerie la veille. Explique ton départ, demande deux garnitures et précise ton heure de passage.",
+        "Écrivez à la boulangerie la veille. Expliquez votre départ, demandez deux garnitures et précisez votre heure de passage.",
         "Je prends le bus demain à huit heures. Je voudrais deux sandwichs. Le premier est au poulet. Le deuxième est au fromage. Je passe à sept heures et demie."],
     ],
   },
@@ -87,7 +87,7 @@ export const lesson12 = {
     situation: "Avant un atelier, il faut vérifier les provisions et partager les tâches.",
     material: "Prévoir une balance ou un dessin de balance et des étiquettes en grammes.",
     heading: "Exprimer une quantité",
-    rule: "Après une mesure, utilise « de » ou « d’ ». Le nom de l’ingrédient reste le même.",
+    rule: "Après une mesure, utilisez « de » ou « d’ ». Le nom de l’ingrédient reste le même.",
     example: "Il faut cent grammes de farine et un peu de lait.",
     phrases: [
       ["Combien de beurre ?", "Cinquante grammes de beurre."],
@@ -107,11 +107,11 @@ export const lesson12 = {
       ["Quel ingrédient donne un goût sucré ?", "Le sucre."],
       ["Quel produit laitier liquide verses-tu dans la pâte ?", "Le lait."],
     ],
-    transfer: "Indique deux ingrédients et la quantité de chacun.",
+    transfer: "Indiquez deux ingrédients et la quantité de chacun.",
     model: "Il faut 150 grammes de farine et 80 grammes de sucre.",
     roles: [
-      "Tu lis la recette. Il faut 200 g de farine et 100 g de beurre. Vérifie les stocks et dis qui va faire les courses.",
-      "Tu as assez de farine mais seulement 50 g de beurre. Calcule ce qui manque et propose ton aide.",
+      "Vous lisez la recette. Il faut 200 g de farine et 100 g de beurre. Vérifiez les stocks et dites qui va faire les courses.",
+      "Vous avez assez de farine mais seulement 50 g de beurre. Calculez ce qui manque et proposez votre aide.",
     ],
     dialogue: [
       "Tu as la recette ?",
@@ -119,7 +119,7 @@ export const lesson12 = {
       "Il faut deux cents grammes de farine.",
       "J’ai un kilo, ça va.",
       "Et cent grammes de beurre.",
-      "Attends, j’ai seulement cinquante grammes.",
+      "Attendez, j’ai seulement cinquante grammes.",
       "Il manque donc cinquante grammes.",
       "Je vais en acheter ?",
       "Oui, merci. Moi, je pèse la farine.",
@@ -140,7 +140,7 @@ export const lesson12 = {
           ["Que faut-il faire en premier ?", "Peser le sucre."],
         ],
         "Note pour ton binôme les ingrédients à préparer et leurs quantités.",
-        "Prépare cent grammes de sucre et deux œufs. Il faut aussi un verre de lait.",
+        "Préparez cent grammes de sucre et deux œufs. Il faut aussi un verre de lait.",
       ],
       [
         "Message du responsable de l’atelier",
@@ -151,7 +151,7 @@ export const lesson12 = {
           ["Pourquoi ne faut-il pas acheter d’œufs ?", "Le responsable les apporte."],
           ["Qui apporte le beurre ?", "Le responsable de l’atelier."],
         ],
-        "Écris au groupe. Indique les quantités nécessaires, ce qui est déjà disponible et ce que tu apportes.",
+        "Écrivez au groupe. Indiquez les quantités nécessaires, ce qui est déjà disponible et ce que vous apportez.",
         "Demain, nous faisons deux gâteaux. Il faut 300 grammes de farine et nous avons tout. Pour le sucre, il faut 160 grammes. Nous avons seulement 100 grammes. J’apporte les 60 grammes qui manquent.",
       ],
     ],
@@ -171,7 +171,7 @@ export const lesson12 = {
     situation: "À Monthey, tu choisis les desserts pour un goûter de famille.",
     material: "Préparer une boîte vide et les cartes des desserts.",
     heading: "Choisir un dessert",
-    rule: "Pour exprimer une préférence, dis « je préfère » ou « nous préférons ».",
+    rule: "Pour exprimer une préférence, dites « je préfère » ou « nous préférons ».",
     phrases: [
       ["Quel dessert préférez-vous ?", "Je préfère la gaufre."],
       ["Et les enfants ?", "Ils préfèrent le flan."],
@@ -190,9 +190,9 @@ export const lesson12 = {
       ["On pose des bougies dessus.", "le gâteau d’anniversaire"],
       ["Deux petits biscuits ronds de couleur avec une crème au milieu.", "le macaron"],
     ],
-    roles: ["Demande un dessert pour un anniversaire.", "Propose deux desserts et demande pour combien de personnes."],
+    roles: ["Demandez un dessert pour un anniversaire.", "Proposez deux desserts et demandez pour combien de personnes."],
     example: "– Bonjour, je cherche un dessert pour six personnes. – Vous préférez un grand gâteau ou des petites pâtisseries ?",
-    transfer: "Demande une part et une boîte.",
+    transfer: "Demandez une part et une boîte.",
     model: "Je voudrais une part de tarte. Je prends aussi une boîte de macarons.",
     check: ["Je reconnais et je nomme la tartelette et la gaufre.", "Je sais répondre à la demande « Quel dessert préférez-vous ? »", "Je peux choisir un dessert."],
     readings: [
@@ -204,7 +204,7 @@ export const lesson12 = {
           ["Combien de macarons y a-t-il dans une boîte ?", "Six."],
           ["Combien coûte une part ?", "Trois francs."],
         ],
-        "Demande une part et une boîte.",
+        "Demandez une part et une boîte.",
         "Je voudrais une part de tarte. Je prends aussi une boîte de macarons.",
       ],
       [
@@ -216,7 +216,7 @@ export const lesson12 = {
           ["Quels desserts commander pour tout le monde ?", "Un gâteau au chocolat et une tarte aux fruits."],
           ["Quand et comment commander ?", "Par téléphone la veille."],
         ],
-        "Écris à la personne qui passe la commande et rappelle les goûts des invités.",
+        "Écrivez à la personne qui passe la commande et rappelez les goûts des invités.",
         "Nous sommes douze. Quatre personnes aiment les fruits. Prends une tarte pour elles. Les autres veulent un gâteau au chocolat. Téléphone la veille.",
       ],
     ],
@@ -250,7 +250,7 @@ export const lesson12 = {
     situation: "À la boulangerie de Sion, tu prépares une commande pour la pause de ton équipe.",
     material: "Faire six jetons de commande et préparer le tarif à lire.",
     heading: "Vérifier une commande",
-    rule: "Pour remplacer un nom déjà connu, utilise « en » devant le verbe et garde le nombre après le verbe.",
+    rule: "Pour remplacer un nom déjà connu, utilisez « en » devant le verbe et gardez le nombre après le verbe.",
     phrases: [
       ["Combien en voulez-vous ?", "J’en prends trois."],
       ["Des brioches aussi ?", "Oui, j’en voudrais deux."],
@@ -269,7 +269,7 @@ export const lesson12 = {
       ["On y trouve deux barres de chocolat.", "le pain au chocolat"],
       ["Il prépare le pain et les viennoiseries.", "le boulanger"],
     ],
-    roles: ["Commande pour six personnes puis ajoute une viennoiserie.", "Vérifie les quantités et corrige une erreur dans le sac."],
+    roles: ["Commandez pour six personnes puis ajoutez une viennoiserie.", "Vérifiez les quantités et corrigez une erreur dans le sac."],
     dialogue: [
       "Bonjour, je viens pour la commande de l’atelier.",
       "Vous avez un numéro ?",
@@ -285,7 +285,7 @@ export const lesson12 = {
       "Oui, voici le terminal.",
     ],
     example: "J’en prends trois.",
-    transfer: "Demande deux viennoiseries et dis quand tu passes.",
+    transfer: "Demandez deux viennoiseries et dites quand vous passez.",
     model: "Je voudrais une brioche et un croissant. Je passe à sept heures.",
     check: ["Je reconnais les mots sur les images.", "Je pose la question « Combien en voulez-vous ? »", "Je peux vérifier une commande."],
     readings: [
@@ -297,7 +297,7 @@ export const lesson12 = {
           ["Combien de croissants y a-t-il ?", "Deux."],
           ["À quelle heure vient Mila ?", "À huit heures."],
         ],
-        "Demande deux viennoiseries et dis quand tu passes.",
+        "Demandez deux viennoiseries et dites quand vous passez.",
         "Je voudrais une brioche et un croissant. Je passe à sept heures.",
       ],
       [
@@ -309,7 +309,7 @@ export const lesson12 = {
           ["Combien de croissants faut-il en tout ?", "Cinq."],
           ["Que manque-t-il dans le sac ?", "Un croissant."],
         ],
-        "Écris au boulanger pour corriger la commande et confirmer le retrait.",
+        "Écrivez au boulanger pour corriger la commande et confirmer le retrait.",
         "Nous sommes huit. Trois collègues veulent une brioche. Il faut cinq croissants. Ajoutez un croissant au sac, s’il vous plaît. Je viens à neuf heures et demie.",
       ],
     ],
@@ -336,7 +336,7 @@ export const tasks12 = {
   },
   'viennoiseries': {
     title: "Je vérifie les sachets",
-    instruction: "Quatre collègues veulent un croissant chacun. Deux autres veulent une brioche. Lis la liste des sachets déjà prêts.",
+    instruction: "Quatre collègues veulent un croissant chacun. Deux autres veulent une brioche. Lisez la liste des sachets déjà prêts.",
     document: [
       ["Sachet", "Produit", "Quantité"],
       ["A", "Croissant", "3"],
@@ -353,7 +353,7 @@ export const tasks12 = {
   },
   'a1-l12': {
     title: "Je compose les sandwichs",
-    instruction: "Au comptoir de la boulangerie, tu commandes deux sandwichs pour 10 francs au maximum. L’un est sans viande. L’autre doit contenir du poulet.",
+    instruction: "Au comptoir de la boulangerie, vous commandez deux sandwichs pour 10 francs au maximum. L’un est sans viande. L’autre doit contenir du poulet.",
     document: [
       ["Pain", "Garniture", "Prix"],
       ["Baguette", "Poulet", "6 francs"],
@@ -370,7 +370,7 @@ export const tasks12 = {
   },
   'recette': {
     title: "Je prépare le matériel",
-    instruction: "Tu prépares deux gâteaux. La liste donne les quantités pour un gâteau. Vérifie les quantités avant de commencer.",
+    instruction: "Vous préparez deux gâteaux. La liste donne les quantités pour un gâteau. Vérifiez les quantités avant de commencer.",
     document: [
       ["Produit", "Pour un gâteau", "Dans le placard"],
       ["Farine", "100 g", "250 g"],

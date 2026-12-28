@@ -15,7 +15,7 @@ export const lesson16 = {
     situation: "Karim courait seul. Il veut rejoindre ses amis malgré la fermeture d’un sentier.",
     material: "Tracer l’ancien et le nouveau trajet. Demander aux élèves de décrire une habitude avec avant.",
     heading: "L’imparfait des habitudes",
-    rule: "L’imparfait décrit une habitude passée. Pars du verbe avec nous au présent, enlève -ons et ajoute la terminaison. Nous courons, je courais.",
+    rule: "L’imparfait décrit une habitude passée. Partez du verbe avec nous au présent, enlève -ons et ajoutez la terminaison. Nous courons, je courais.",
     example: "Avant, je courais tous les matins.",
     phrases: [
       ["Où courais-tu avant ?", "Je faisais le tour du parc."],
@@ -36,7 +36,7 @@ export const lesson16 = {
       ["Quel mot de la fiche correspond à « suivre un petit chemin » ?", "le sentier"],
       ["Quel mot de la fiche correspond à « se retrouver près d’un jet d’eau » ?", "la fontaine"],
     ],
-    roles: ["Décris ton ancien tour du parc et demande le nouveau lieu de départ.", "Donne le lieu, l’heure et une chose à emporter."],
+    roles: ["Décrivez votre ancien tour du parc et demandez le nouveau lieu de départ.", "Donnez le lieu, l’heure et une chose à emporter."],
     dialogue: [
       "Avant, je courais toujours seul le matin.",
       "Tu faisais déjà le tour du parc ?",
@@ -49,7 +49,7 @@ export const lesson16 = {
       "On terminera encore par dix minutes de marche ?",
       "Oui, comme chaque mercredi.",
     ],
-    transfer: "Raconte une ancienne habitude sportive.",
+    transfer: "Racontez une ancienne habitude sportive.",
     model: "Avant, je courais tous les matins.",
     check: [
       "Je décris une ancienne habitude et un nouveau parcours.",
@@ -58,7 +58,7 @@ export const lesson16 = {
     ],
     task: {
       title: "L’entraînement du mercredi",
-      instruction: "Lis le programme du groupe et retrouve la durée des activités.",
+      instruction: "Lisez le programme du groupe et retrouvez la durée des activités.",
       document: [
         ["Début", "Fin", "Activité"],
         ["18 h", "18 h 10", "Échauffement"],
@@ -81,7 +81,7 @@ export const lesson16 = {
           ["Où courait-il ?", "Dans le parc."],
           ["Depuis quand fait-il du sport en groupe ?", "Depuis septembre."],
         ],
-        "Décris les habitudes de Karim avant et depuis septembre.",
+        "Décrivez les habitudes de Karim avant et depuis septembre.",
         "Avant, Karim courait seul le matin. Il faisait le même tour du parc. Depuis septembre, il rejoint quatre amis le mercredi soir. Ils terminent par dix minutes de marche.",
       ],
       [
@@ -112,7 +112,7 @@ export const lesson16 = {
     situation: "Tu finis à 18 h et le cours du jeudi commence plus tôt.",
     material: "Préparer un emploi du temps avant et après modification. Comparer les séances encore possibles.",
     heading: "L’imparfait des habitudes",
-    rule: "L’imparfait décrit une habitude passée. Pars du verbe avec nous au présent, enlève -ons et ajoute la terminaison. Nous courons, je courais.",
+    rule: "L’imparfait décrit une habitude passée. Partez du verbe avec nous au présent, enlève -ons et ajoutez la terminaison. Nous courons, je courais.",
     example: "Je finissais le travail à 18 h et je courais à 18 h 30.",
     phrases: [
       ["À quelle heure venais-tu ?", "Je venais à 18 h 30."],
@@ -133,7 +133,7 @@ export const lesson16 = {
       ["Quel mot de la fiche correspond à « vérifier le jour de la semaine » ?", "le calendrier"],
       ["Quel mot de la fiche correspond à « participer à une compétition de course à pied » ?", "la course"],
     ],
-    roles: ["Compare ton ancien horaire au nouveau et demande une place.", "Propose la séance du week-end et annonce le nombre de places."],
+    roles: ["Comparez votre ancien horaire au nouveau et demandez une place.", "Proposez la séance du week-end et annoncez le nombre de places."],
     dialogue: [
       "Je venais au stade le jeudi après le travail.",
       "Le groupe de 18 h 30 a changé d’horaire.",
@@ -146,7 +146,7 @@ export const lesson16 = {
       "Vous pouvez nous inscrire tous les deux ?",
       "Oui, rendez-vous samedi au stade.",
     ],
-    transfer: "Rappelle ton ancien horaire avec l’imparfait.",
+    transfer: "Rappelez votre ancien horaire avec l’imparfait.",
     model: "Je finissais le travail à 18 h et je courais à 18 h 30.",
     check: [
       "Je choisis un entraînement compatible avec mon travail.",
@@ -155,7 +155,7 @@ export const lesson16 = {
     ],
     task: {
       title: "Les nouveaux horaires",
-      instruction: "Tu finis le travail à 18 h du lundi au vendredi. Il te faut quinze minutes pour aller au stade.",
+      instruction: "Vous finissez le travail à 18 h du lundi au vendredi. Il vous faut quinze minutes pour aller au stade.",
       document: [
         ["Groupe", "Ancien départ", "Nouveau départ"],
         ["Mardi", "18 h 30", "18 h"],
@@ -178,7 +178,7 @@ export const lesson16 = {
           ["Quel autre jour peut-on courir ?", "Le samedi."],
           ["Quand le groupe se retrouve-t-il habituellement ?", "Le jeudi à 18 h 30 au stade."],
         ],
-        "Présente ton horaire habituel et demande des renseignements sur le groupe du samedi.",
+        "Présentez votre horaire habituel et demandez des renseignements sur le groupe du samedi.",
         "Je venais au stade le jeudi à 18 h 30. Je terminais le travail à 18 h. Je voudrais essayer le samedi à 10 h. Reste-t-il une place ?",
       ],
       [
@@ -190,7 +190,7 @@ export const lesson16 = {
           ["Quel est le nouvel horaire du jeudi ? Quelle autre séance peut-on choisir ?", "Le jeudi à 17 h 30. On peut choisir le samedi à 10 h."],
           ["Combien de temps avant la fin du travail commence le nouveau cours ?", "Trente minutes."],
         ],
-        "Demande deux places le samedi pour un collègue et toi. Explique pourquoi l’ancien horaire convenait et le nouveau ne convient plus.",
+        "Demandez deux places le samedi pour un collègue et vous. Expliquez pourquoi l’ancien horaire convenait et le nouveau ne convient plus.",
         "Bonjour, mon collègue et moi courions le jeudi au stade. Nous terminions le travail à 18 h. Le cours commençait à 18 h 30. Nous avions le temps de venir. Il commence maintenant à 17 h 30. Nous ne pouvons donc plus y participer. Pourrions-nous prendre les deux places du samedi à 10 h ?",
       ],
     ],

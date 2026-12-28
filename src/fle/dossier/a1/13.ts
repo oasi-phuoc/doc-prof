@@ -23,7 +23,7 @@ export const lesson13 = {
     situation: "Au cabinet, le médecin te demande de préciser la douleur après une chute.",
     material: "Utiliser les cartes du corps pour montrer le côté qui fait mal.",
     heading: "Avoir mal au, à la, à l’, aux",
-    rule: "Dis « au » devant le genou, « à la » devant la main, « à l’ » devant l’oreille et « aux » devant un pluriel.",
+    rule: "Dites « au » devant le genou, « à la » devant la main, « à l’ » devant l’oreille et « aux » devant un pluriel.",
     example: "J’ai mal à la cheville droite depuis hier.",
     phrases: [
       ["Où avez-vous mal ?", "Au genou."],
@@ -43,11 +43,11 @@ export const lesson13 = {
       ["Quelle partie relie le pied et la jambe ?", "La cheville."],
       ["Quelle partie du corps poses-tu sur l’oreiller ?", "La tête."],
     ],
-    transfer: "Montre deux endroits et explique où tu as mal.",
+    transfer: "Montrez deux endroits et expliquez où vous avez mal.",
     model: "J’ai mal au dos et à la main droite.",
     roles: [
-      "Après une chute, tu as mal à gauche. Précise où, depuis quand et ce qui est difficile.",
-      "Pose des questions sur le moment et le côté. Montre l’endroit pour vérifier.",
+      "Après une chute, vous avez mal à gauche. Précisez où, depuis quand et ce qui est difficile.",
+      "Posez des questions sur le moment et le côté. Montrez l’endroit pour vérifier.",
     ],
     dialogue: [
       "Bonjour, j’ai mal au genou.",
@@ -75,7 +75,7 @@ export const lesson13 = {
           ["Quelle activité est impossible ce soir ?", "Le tennis."],
           ["Quand a-t-il fait une chute ?", "Hier."],
         ],
-        "Préviens ton professeur de sport. Précise où tu as mal et quelle activité est difficile.",
+        "Prévenez votre professeur de sport. Précisez où vous avez mal et quelle activité est difficile.",
         "J’ai mal à la cheville depuis hier. Je ne peux pas courir aujourd’hui.",
       ],
       [
@@ -87,7 +87,7 @@ export const lesson13 = {
           ["Que doit-elle signaler au médecin ?", "La douleur au dos revient quand elle reste assise."],
           ["Quel jour Mila va-t-elle au cabinet ?", "Jeudi."],
         ],
-        "Prépare une note pour le médecin au nom de Mila. Raconte les changements et pose une question.",
+        "Préparez une note pour le médecin au nom de Mila. Racontez les changements et posez une question.",
         "Lundi, j’ai mal au dos et au pied droit après la marche. Mardi, mon pied va mieux. Mercredi, je peux porter mon sac. Mais j’ai encore mal au dos en classe. Que faire quand je dois rester assise ?",
       ],
     ],
@@ -112,7 +112,7 @@ export const lesson13 = {
     situation: "Le cabinet déplace la consultation pendant tes heures de travail. Tu rappelles le secrétariat.",
     material: "Donner à chacun un agenda avec deux disponibilités.",
     heading: "Proposer un autre moment",
-    rule: "Indique le jour sans article pour un rendez-vous précis. Place « à » devant l’heure et « chez » devant la personne.",
+    rule: "Indiquez le jour sans article pour un rendez-vous précis. Placez « à » devant l’heure et « chez » devant la personne.",
     example: "Je vais chez le médecin jeudi à neuf heures.",
     phrases: [
       ["Quel jour êtes-vous libre ?", "Jeudi matin."],
@@ -132,11 +132,11 @@ export const lesson13 = {
       ["Avec quoi mesure-t-on la température ?", "Le thermomètre."],
       ["Qui vas-tu voir pour une consultation au cabinet ?", "Le médecin."],
     ],
-    transfer: "Refuse un horaire et propose un autre moment précis.",
+    transfer: "Refusez un horaire et proposez un autre moment précis.",
     model: "Je ne peux pas venir lundi. Est-ce possible mardi à 16 heures ?",
     roles: [
-      "Demande à déplacer ton rendez-vous du mardi. Tu es libre jeudi après 15 h. Vérifie ce qu’il faut apporter.",
-      "Propose jeudi à 14 h ou à 16 h. Demande le nom et rappelle de prendre la carte d’assurance.",
+      "Demandez à déplacer votre rendez-vous du mardi. Vous êtes libre jeudi après 15 h. Vérifiez ce qu’il faut apporter.",
+      "Proposez jeudi à 14 h ou à 16 h. Demandez le nom et rappelez de prendre la carte d’assurance.",
     ],
     dialogue: [
       "Bonjour, je dois changer mon rendez-vous.",
@@ -164,7 +164,7 @@ export const lesson13 = {
           ["Quelle carte apporter ?", "La carte d’assurance."],
           ["Pourquoi la consultation change-t-elle de jour ?", "Le médecin est absent lundi."],
         ],
-        "Demande un autre rendez-vous et explique pourquoi.",
+        "Demandez un autre rendez-vous et expliquez pourquoi.",
         "J’ai mal au genou. Je travaille mercredi. Est-ce possible jeudi ?",
       ],
       [
@@ -196,7 +196,7 @@ export const lesson13 = {
     situation: "À Sion, tu appelles ton cabinet pour décrire ce que tu ressens depuis hier.",
     material: "Préparer une petite fiche où noter le début des symptômes et la température.",
     heading: "Décrire ses symptômes",
-    rule: "Pour une sensation ou un symptôme, utilise souvent avoir. Pour un état, utilise être.",
+    rule: "Pour une sensation ou un symptôme, utilisez souvent avoir. Pour un état, utilisez être.",
     phrases: [
       ["Vous êtes malade ?", "Oui, je suis malade depuis lundi."],
       ["Vous avez froid ?", "Oui, j’ai très froid."],
@@ -215,9 +215,9 @@ export const lesson13 = {
       ["Le nez coule et on éternue.", "le rhume"],
       ["Elle fait du bruit dans la gorge et peut être sèche.", "la toux"],
     ],
-    roles: ["Explique deux symptômes et indique leur durée.", "Vérifie les symptômes et demande la température."],
+    roles: ["Expliquez deux symptômes et indiquez leur durée.", "Vérifiez les symptômes et demandez la température."],
     example: "– Cabinet du Parc, bonjour. – Bonjour, je suis malade depuis hier.",
-    transfer: "Préviens ton équipe de ton absence.",
+    transfer: "Prévenez votre équipe de votre absence.",
     model: "Je tousse et j’ai de la fièvre ce matin. Je reste chez moi.",
     check: ["Je reconnais et je nomme la fièvre et la nausée.", "Je sais répondre à la demande « Vous êtes malade ? »", "Je peux décrire mes symptômes."],
     readings: [
@@ -229,7 +229,7 @@ export const lesson13 = {
           ["À quelle activité la personne ne vient-elle pas ?", "La réunion."],
           ["Quand la personne a-t-elle de la fièvre ?", "Ce matin."],
         ],
-        "Préviens ton équipe de ton absence.",
+        "Prévenez votre équipe de votre absence.",
         "Je tousse et j’ai de la fièvre ce matin. Je reste chez moi.",
       ],
       [
@@ -241,7 +241,7 @@ export const lesson13 = {
           ["Quel symptôme arrive après le rhume, avant la fièvre ?", "La toux."],
           ["Quand le cabinet peut-il rappeler ?", "Après quatorze heures."],
         ],
-        "Décris deux symptômes apparus à des moments différents et indique quand te joindre.",
+        "Décrivez deux symptômes apparus à des moments différents et indiquez quand vous joindre.",
         "J’ai mal à la tête depuis hier. Ce matin, j’ai aussi de la fièvre. Je voudrais un rendez-vous. Je suis libre après midi. Pouvez-vous me rappeler ?",
       ],
     ],
@@ -275,7 +275,7 @@ export const lesson13 = {
     situation: "Au centre de santé de Martigny, tu aides une personne à rejoindre le professionnel indiqué sur sa convocation.",
     material: "Distribuer trois cartes de professionnels et un plan des étages.",
     heading: "Identifier un professionnel de santé",
-    rule: "Après « chez », utilise un article devant le métier. Devant un prénom ou un nom de famille, dis simplement « chez ».",
+    rule: "Après « chez », utilisez un article devant le métier. Devant un prénom ou un nom de famille, dites simplement « chez ».",
     phrases: [
       ["Qui vous reçoit ?", "La docteure Rey."],
       ["Chez qui allez-vous ?", "Chez le dentiste."],
@@ -294,7 +294,7 @@ export const lesson13 = {
       ["Elle fait des soins et des prises de sang.", "l’infirmière"],
       ["Il sert à écouter les battements du cœur.", "le stéthoscope"],
     ],
-    roles: ["Demande à voir le professionnel indiqué sur ton message.", "Lis le message puis indique le lieu et le professionnel."],
+    roles: ["Demandez à voir le professionnel indiqué sur votre message.", "Lisez le message puis indiquez le lieu et le professionnel."],
     dialogue: [
       "Bonjour, je cherche le cabinet de la docteure Colin.",
       "Vous avez un rendez-vous avec elle ?",
@@ -310,7 +310,7 @@ export const lesson13 = {
       "Non, à droite en sortant de l’ascenseur.",
     ],
     example: "Je vais chez la dentiste. J’ai rendez-vous chez madame Rey.",
-    transfer: "Confirme le contrôle de Sami à la dentiste.",
+    transfer: "Confirmez le contrôle de Sami à la dentiste.",
     model: "Bonjour madame Rey. Sami vient jeudi à quatorze heures.",
     check: ["Je reconnais les mots sur les images.", "Je pose la question « Qui vous reçoit ? »", "Je peux identifier un professionnel de santé."],
     readings: [
@@ -322,7 +322,7 @@ export const lesson13 = {
           ["Qui vient jeudi ?", "Sami."],
           ["Quand a lieu le contrôle ?", "Jeudi à quatorze heures."],
         ],
-        "Confirme le contrôle de Sami à la dentiste.",
+        "Confirmez le contrôle de Sami à la dentiste.",
         "Bonjour madame Rey. Sami vient jeudi à quatorze heures.",
       ],
       [
@@ -334,7 +334,7 @@ export const lesson13 = {
           ["Où doit aller Nina en premier ?", "Dans le bureau deux avec l’infirmière."],
           ["Qui voit-elle à dix heures ?", "La docteure Ali dans le bureau trois."],
         ],
-        "Écris à Nina pour lui rappeler ses deux rendez-vous et le changement de médecin.",
+        "Écrivez à Nina pour lui rappeler ses deux rendez-vous et le changement de médecin.",
         "Mercredi, tu vois l’infirmière à neuf heures. Va au bureau deux. Ton médecin est absent. La docteure Ali le remplace. Elle te reçoit à dix heures au bureau trois.",
       ],
     ],
@@ -354,7 +354,7 @@ export const lesson13 = {
     situation: "À la gare de Sion, deux amis comparent leurs courriers pour retrouver le bon centre de soins.",
     material: "Afficher les adresses du centre de santé, de l’hôpital et de la pharmacie.",
     heading: "Se repérer dans un centre de soins",
-    rule: "Pour un lieu, dis « à la pharmacie », « à l’hôpital » ou « au cabinet ». Pour une personne, dis « chez le médecin ».",
+    rule: "Pour un lieu, dites « à la pharmacie », « à l’hôpital » ou « au cabinet ». Pour une personne, dites « chez le médecin ».",
     phrases: [
       ["Où est le cabinet ?", "Au numéro seize."],
       ["Où faut-il attendre ?", "Dans la salle d’attente."],
@@ -373,7 +373,7 @@ export const lesson13 = {
       ["On y patiente avant la consultation.", "la salle d’attente"],
       ["Elle transporte une personne malade vers l’hôpital.", "l’ambulance"],
     ],
-    roles: ["Compare deux adresses et vérifie ton arrêt de bus.", "Aide ton ami à trouver le centre de santé."],
+    roles: ["Comparez deux adresses et vérifiez votre arrêt de bus.", "Aidez votre ami à trouver le centre de santé."],
     dialogue: [
       "Tu vas aussi à l’hôpital ce matin ?",
       "Je vais au centre de santé. C’est le même bâtiment ?",
@@ -389,7 +389,7 @@ export const lesson13 = {
       "Merci, je descends donc après toi.",
     ],
     example: "Je vais au centre de soins. J’ai rendez-vous chez le médecin.",
-    transfer: "Explique à un ami où aller pour attendre le médecin.",
+    transfer: "Expliquez à un ami où aller pour attendre le médecin.",
     model: "Monte au premier étage. Attends à droite de l’ascenseur.",
     check: ["Je reconnais les mots sur les images.", "Je pose la question « Où est le cabinet ? »", "Je peux me repérer dans un centre de soins."],
     readings: [
@@ -401,7 +401,7 @@ export const lesson13 = {
           ["À quel étage est le cabinet ?", "Au premier."],
           ["Où est la salle d’attente ?", "À droite de l’ascenseur."],
         ],
-        "Explique à un ami où aller pour attendre le médecin.",
+        "Expliquez à un ami où aller pour attendre le médecin.",
         "Monte au premier étage. Attends à droite de l’ascenseur.",
       ],
       [
@@ -413,7 +413,7 @@ export const lesson13 = {
           ["Quand faut-il arriver ?", "À sept heures quarante-cinq."],
           ["Quelle porte utiliser à cette heure ?", "Celle près de la pharmacie."],
         ],
-        "Préviens un proche qui vient avec toi et donne une heure et un lieu de rencontre.",
+        "Prévenez un proche qui vient avec vous et donnez une heure et un lieu de rencontre.",
         "Le centre est en travaux. La porte côté gare est fermée. Nous devons arriver avant huit heures. La porte du jardin ouvre trop tard. Retrouvons-nous à sept heures quarante-cinq près de la pharmacie.",
       ],
     ],
@@ -423,7 +423,7 @@ export const lesson13 = {
 export const tasks13 = {
   'symptomes': {
     title: "Je prépare mon appel",
-    instruction: "Observe les notes de Léa. Elle appelle son cabinet mercredi à 11 h. Le signe « – » indique une mesure absente.",
+    instruction: "Observez les notes de Léa. Elle appelle son cabinet mercredi à 11 h. Le signe « – » indique une mesure absente.",
     document: [
       ["Moment", "Température", "Symptômes"],
       ["Lundi matin", "–", "Nez qui coule"],
@@ -439,7 +439,7 @@ export const tasks13 = {
   },
   'soignants': {
     title: "Je lis le panneau du centre",
-    instruction: "Trois personnes ont un rendez-vous. Aide chacune à trouver le lieu indiqué sur sa convocation.",
+    instruction: "Trois personnes ont un rendez-vous. Aidez chacune à trouver le lieu indiqué sur sa convocation.",
     document: [
       ["Étage", "Service", "Accueil"],
       ["Rez-de-chaussée", "Pharmacie", "Comptoir"],
@@ -456,7 +456,7 @@ export const tasks13 = {
   },
   'centres': {
     title: "Je vérifie la bonne adresse",
-    instruction: "Tu as reçu deux courriers pour vendredi. Le premier indique un contrôle à l’hôpital à 9 h. Le deuxième indique un rendez-vous au cabinet à 11 h.",
+    instruction: "Vous avez reçu deux courriers pour vendredi. Le premier indique un contrôle à l’hôpital à 9 h. Le deuxième indique un rendez-vous au cabinet à 11 h.",
     document: [
       ["Lieu", "Adresse", "Arrêt"],
       ["Hôpital", "Rue du Lac 6", "Hôpital"],
@@ -472,7 +472,7 @@ export const tasks13 = {
   },
   'a1-l13': {
     title: "Je complète la fiche d’accueil",
-    instruction: "Trois personnes attendent. Compare leurs messages et note le bon côté du corps sur la fiche.",
+    instruction: "Trois personnes attendent. Comparez leurs messages et notez le bon côté du corps sur la fiche.",
     document: [
       ["Prénom", "Douleur", "Depuis"],
       ["Yara", "Genou droit", "Lundi"],
@@ -488,7 +488,7 @@ export const tasks13 = {
   },
   'consultation': {
     title: "Je déplace ma consultation",
-    instruction: "Tu as rendez-vous mardi à 9 h avec la docteure Rey. Tu travailles le matin. Tu souhaites garder le même médecin et voir cette personne avant jeudi.",
+    instruction: "Vous avez rendez-vous mardi à 9 h avec la docteure Rey. Vous travaillez le matin. Vous souhaitez garder le même médecin et voir cette personne avant jeudi.",
     document: [
       ["Jour", "Heure", "Médecin"],
       ["Mardi", "9 h", "Rey"],

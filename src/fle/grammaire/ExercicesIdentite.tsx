@@ -1,3 +1,11 @@
+import { PHRASE_COLORS } from '@/francais/phrase-banks'
+import type { PhraseCategory } from '@/math/types'
+import { mix } from '../entrainement/Exercices'
+import { identityCloze, identitySentences } from './identite-pratique'
+import { identityAnswerInstruction, identityQuestionInstruction } from './expressions-identite'
+import { grammarRange } from './questions'
+import { Choices } from './Choices'
+import { identity } from './identite'
 import { Consigne } from '../entrainement/Consigne'
 import { ordered } from '../dossier/worksheet'
 import { identityQuestions, identityVerbs, identityVerbInstruction } from './expressions-identite'
@@ -16,8 +24,7 @@ export function IdentityVerbs({draw, correction, batch}:{
       return <div key={phrase}>
         <b className="fle-num">{offset+i+1}.</b>
         <div>
-          <p>{before}<span className="fd-verb-choices">{choices.map((word,index)=>
-            <span key={word}>{index>0 && ' / '}{correction && word===verb ? <u>{word}</u> : word}</span>)}</span>{after}</p>
+          <p>{before}<Choices words={choices} answer={correction ? verb : undefined}/>{after}</p>
           <div className="fle-line">{correction && <span className="fd-key">{phrase}</span>}</div>
         </div>
       </div>
@@ -25,25 +32,49 @@ export function IdentityVerbs({draw, correction, batch}:{
   </>
 }
 
-export function IdentityAnswers({correction, quantity}:{correction:boolean, quantity?:number}) {
-  const count = Math.max(1,Math.min(identityQuestions.length-3,Math.round(quantity ?? 3)))
-  return <div className="fd-identity-lines">
-    {identityQuestions.slice(0,count).map(([question,answer],i)=><div key={question}>
-      <b className="fle-num">{i+1}.</b>
-      <div>{question}<div className="fle-line">{correction && <span className="fd-key">{answer}</span>}</div></div>
-    </div>)}
-  </div>
+const instructions:Record<number,string> = {
+  1:identityAnswerInstruction, 3:identityQuestionInstruction,
+  2:'Entourez le verbe et soulignez le sujet.',
+  5:'Complétez les phrases avec les mots proposés.',
+  7:'Remettez les mots dans l’ordre et écrivez la phrase.',
+  17:'Complétez les phrases.',
 }
+const categories:Record<string,PhraseCategory> = {a:'adjectif',s:'preposition',d:'determinant',n:'nom'}
 
-export function IdentityQuestionWriting({correction, quantity, start}:{correction:boolean, quantity?:number, start?:number}) {
-  const begin = Math.max(0, Math.min(identityQuestions.length - 1, Math.round(start ?? 3)))
-  const count = Math.max(1, Math.min(identityQuestions.length - begin, Math.round(quantity ?? 3)))
-  const rows = identityQuestions.slice(begin, begin + count)
-  if (!rows.length) return null
-  return <div className="fd-identity-lines">
-    {rows.map(([question,answer],i)=><div key={question}>
-      <b className="fle-num">{i+1}.</b>
-      <div>{answer}<div className="fle-line">{correction && <span className="fd-key">{question}</span>}</div></div>
-    </div>)}
-  </div>
+export function IdentityTraining({id,correction,draw,batch,quantity}:{
+  id:number,correction:boolean,draw:number,batch?:GrammarBatch,quantity?:number
+}) {
+  const {offset,length} = batch ?? {offset:0,length:grammarRange('identite',id,quantity).value}
+  const sentences = ordered(identitySentences,draw)
+  const gaps = ordered(id===5 ? identity.map(([,marked])=>marked) : identityCloze,draw)
+  const answers = gaps.map(text=>text.match(/\[(.+?)\]/)![1])
+  const proposals=id===2 ? sentences.map(([,verb])=>verb) : answers
+  const choices = mix([...new Set(proposals.slice(offset,offset+length))],draw+offset)
+  function row(i:number) {
+    if (id===1 || id===3) {
+      const [q,a] = identityQuestions[i]
+      return <>{id===1?q:a}<div className="fle-line">{correction && <b className="fd-key">{id===1?a:q}</b>}</div></>
+    }
+    if (id===5 || id===17) {
+      const [before,after] = gaps[i].split(/\[.+?\]/)
+      return <>{before}<span className="fle-blank">{correction && <b className="fd-key">{answers[i]}</b>}</span>{after}</>
+    }
+    const [subject,verb,rest,pattern] = sentences[i]
+    const sentence = [subject,verb,rest].join(' ')+'.'
+    if (id===2) return correction ? <><u>{subject}</u> <span className="fd-circled">{verb}</span> {rest}.</> : sentence
+    const tokens = [
+      {text:subject,category:(['Lina','Ali','Eva'].includes(subject)?'nom':'pronom') as PhraseCategory},
+      {text:verb,category:'verbe' as const},
+      ...rest.split(' ').map((text,j)=>({text,category:categories[pattern[j]]})),
+    ]
+    return <><div className="phrase-bubble-row">{mix(tokens,draw+i).map(({text,category})=>
+      <span key={text} className="phrase-bubble" data-category={category} style={{backgroundColor:PHRASE_COLORS[category]}}>{text}</span>)}</div>
+      <div className="fle-line">{correction && <b className="fd-key">{sentence}</b>}</div></>
+  }
+  return <section data-format={id}>
+    {!offset && <Consigne text={instructions[id]}/>}
+    {(id===2 || id===5) && <Choices words={choices}/>}
+    <div className="fd-identity-lines gs-order">{Array.from({length},(_,j)=>
+      <div key={j}><b className="fle-num">{offset+j+1}.</b><div>{row(offset+j)}</div></div>)}</div>
+  </section>
 }

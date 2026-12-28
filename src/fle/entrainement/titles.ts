@@ -8,6 +8,12 @@ const grammar = [
   'Compléter de mémoire', 'Bilan de grammaire',
 ]
 const vocabulary:Record<number,string> = {
+  1:'Les mots en images', 2:'Lecture des mots', 4:'Les lettres à repérer', 6:'Numérotation des images',
+  8:'Le mot juste', 10:'Vrai ou faux', 12:'Qui suis-je ?', 13:'L’intrus', 14:'Les initiales', 15:'Mots et indices',
+  16:'Les moitiés de mots', 19:'Lettres en désordre', 20:'Les mots attachés', 23:'Lettres manquantes',
+  24:'La bonne orthographe', 25:'Copie de mémoire', 30:'Les quantités', 35:'Les accords', 37:'Phrases en images',
+  39:'Réponses en phrases', 41:'Les mots de mémoire', 42:'Dictée avec indice', 43:'Dictée avec article',
+  44:'Les mots dans l’ordre', 45:'Les mots du thème', 46:'Les images à numéroter', 47:'Les définitions',
   3:'Lecture des syllabes', 5:'Copie des mots', 7:'Les mots et leurs images', 9:'Les images à l’écoute',
   11:'Les mots à partir des définitions', 17:'Reconstruction des mots',
   21:'Les voyelles', 22:'Les consonnes', 26:'Les articles définis', 27:'Les articles indéfinis', 28:'Les articles définis',
@@ -16,12 +22,22 @@ const vocabulary:Record<number,string> = {
   48:'Dictée de mots', 49:'Le texte à compléter', 50:'Bilan du cours',
 }
 
-export function trainingTitle({tasks}:Session,training?:Training) {
+const identityTitles:Record<number,string> = {
+  1:'Répondre aux questions', 2:'Le sujet et le verbe', 3:'Trouver la question', 4:'Associer les formes',
+  5:'Phrases avec choix', 7:'Mots dans l’ordre', 12:'Transformer la phrase', 17:'Phrases sans indice',
+}
+
+export function exerciseTitle(subject:Training['subject'],id:number,unit?:string) {
+  if (subject==='grammaire') return (unit==='identite' && identityTitles[id]) || grammar[id-1]
+  return vocabulary[id]
+}
+
+export function trainingTitle({tasks}:Session,training?:Training,unit?:string) {
   if (tasks.some(t=>t.id===31) && tasks.some(t=>t.id===32)) return 'Le masculin et le féminin'
   if (tasks.some(t=>t.id===33) && tasks.some(t=>t.id===34)) return 'Le pluriel et le singulier'
   if (tasks.some(t=>t.id===21) && tasks.some(t=>t.id===22)) return 'Les voyelles et les consonnes'
   if (training?.sequence && tasks.some(t=>t.id===27) && tasks.some(t=>t.id===28)) return 'Les articles définis et indéfinis'
   const subject = training?.subject ?? 'vocabulaire'
-  return tasks.map(({id})=>(subject==='grammaire' ? grammar[id-1] : vocabulary[id]) ??
+  return tasks.map(({id})=>exerciseTitle(subject,id,unit) ??
     catalogue(subject).flatMap(s=>s.titles).find(t=>t.id===id)?.title ?? 'Exercice').join(' · ')
 }

@@ -14,7 +14,7 @@ export const lesson6 = {
     situation: "Tu invites une amie au bord de la rivière samedi midi.",
     material: "Dessiner le pont et la maison de Lina. Faire choisir le rendez-vous selon la météo.",
     heading: "Questions formelles et informelles",
-    rule: "Avec un ami, utilise tu. Pour une demande polie à une personne que tu connais peu, utilise vous et adapte le verbe.",
+    rule: "Avec un ami, utilisez tu. Pour une demande polie à une personne que tu connais peu, utilisez vous et adaptez le verbe.",
     example: "Tu viens pique-niquer samedi ?",
     phrases: [
       ["Ça te dit de venir samedi ?", "Oui, avec plaisir !"],
@@ -35,7 +35,7 @@ export const lesson6 = {
       ["Quel mot de la fiche correspond à « repérer le cours d’eau » ?", "la rivière"],
       ["Quel mot de la fiche correspond à « emporter un repas entre deux tranches de pain » ?", "le sandwich"],
     ],
-    roles: ["Donne un point de rencontre et propose une solution en cas de pluie.", "Demande si ta sœur peut venir et propose une boisson."],
+    roles: ["Donnez un point de rencontre et proposez une solution en cas de pluie.", "Demandez si votre sœur peut venir et proposez une boisson."],
     dialogue: [
       "Ça te dit un pique-nique samedi au bord de la rivière ?",
       "Oui, tu veux bien que ma sœur vienne aussi ?",
@@ -48,12 +48,12 @@ export const lesson6 = {
       "Et s’il pleut, on mangera chez moi.",
       "Très bien, à samedi !",
     ],
-    transfer: "Invite un ami en utilisant « tu ».",
+    transfer: "Invitez un ami en utilisant « tu ».",
     model: "Tu viens pique-niquer samedi ?",
     check: ["Je propose une sortie et je répartis les courses.", "Je sais demander « Ça te dit de venir samedi ? »", "Je sais répondre à « Tu apportes quoi ? »"],
     task: {
       title: "Le panier de Lina",
-      instruction: "La sœur de ton amie vient aussi. Vérifie les quantités pour trois personnes.",
+      instruction: "La sœur de votre amie vient aussi. Vérifiez les quantités pour trois personnes.",
       document: [
         ["À prévoir", "Quantité disponible", "Responsable"],
         ["Sandwichs", "2", "Lina"],
@@ -76,7 +76,7 @@ export const lesson6 = {
           ["Quel jour est-il prévu ?", "Samedi."],
           ["Où faut-il retrouver Lina ?", "Au pont."],
         ],
-        "Réponds à Lina. Confirme le rendez-vous et propose une boisson.",
+        "Répondez à Lina. Confirmez le rendez-vous et proposez une boisson.",
         "Salut Lina, je viens samedi. Je te retrouve au pont à midi. Je prends du jus de pomme. On ira chez toi si la pluie arrive.",
       ],
       [
@@ -107,7 +107,7 @@ export const lesson6 = {
     situation: "Le comité invite la classe au parc du Lac. Tu ne pourras venir qu’à midi.",
     material: "Préparer une invitation du comité et une réponse à compléter. Faire distinguer tu et vous.",
     heading: "Questions formelles et informelles",
-    rule: "Avec un ami, utilise tu. Pour une demande polie à une personne que tu connais peu, utilise vous et adapte le verbe.",
+    rule: "Avec un ami, utilisez tu. Pour une demande polie à une personne que tu connais peu, utilisez vous et adaptez le verbe.",
     example: "Pouvez-vous me confirmer l’heure du repas ?",
     phrases: [
       ["Puis-je venir à midi ?", "Oui, rejoignez-nous au kiosque."],
@@ -128,7 +128,7 @@ export const lesson6 = {
       ["Quel mot de la fiche correspond à « vérifier le jour » ?", "le calendrier"],
       ["Quel mot de la fiche correspond à « s’asseoir dans le parc » ?", "le banc"],
     ],
-    roles: ["Confirme ta présence et demande comment rejoindre le groupe.", "Précise où venir et suggère une contribution."],
+    roles: ["Confirmez votre présence et demandez comment rejoindre le groupe.", "Précisez où venir et suggérez une contribution."],
     dialogue: [
       "Bonjour, je voudrais confirmer ma présence dimanche.",
       "Merci. Vous viendrez au parc du Lac à 11 h ?",
@@ -141,7 +141,7 @@ export const lesson6 = {
       "Je peux préparer de la citronnade pour le groupe.",
       "Merci beaucoup. Nous vous attendrons au kiosque.",
     ],
-    transfer: "Demande poliment une précision au comité.",
+    transfer: "Demandez poliment une précision au comité.",
     model: "Pouvez-vous me confirmer l’heure du repas ?",
     check: [
       "Je réponds poliment à une invitation collective.",
@@ -150,7 +150,7 @@ export const lesson6 = {
     ],
     task: {
       title: "Arriver après le départ du groupe",
-      instruction: "Tu arrives à midi. Lis le programme avant de répondre au comité.",
+      instruction: "Vous arrivez à midi. Lisez le programme avant de répondre au comité.",
       document: [
         ["Heure", "Lieu", "Activité"],
         ["11 h", "Entrée du parc", "Accueil"],
@@ -174,7 +174,7 @@ export const lesson6 = {
           ["Quel jour la classe est-elle invitée ?", "Dimanche."],
           ["À qui répondre ? Quelle est l’heure proposée ?", "Au comité. L’invitation propose 11 h."],
         ],
-        "Réponds au comité et demande où retrouver la classe à midi.",
+        "Répondez au comité et demandez où retrouver la classe à midi.",
         "Bonjour, merci pour votre invitation au parc du Lac. Je viendrai dimanche. Je ne peux pas arriver avant midi. Où puis-je vous retrouver ?",
       ],
       [

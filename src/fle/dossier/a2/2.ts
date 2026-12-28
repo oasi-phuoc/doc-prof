@@ -12,7 +12,7 @@ export const lesson2 = {
     situation: "Tu dois rejoindre Sierre en voiture. Le tunnel est fermé. Une collègue t’attend sur un parking.",
     material: "Tracer deux routes entre les mêmes villes. Barrer le tunnel. Laisser chaque binôme expliquer ce qui vient de changer.",
     heading: "Dire ce qui vient de se passer",
-    rule: "Pour une action très récente, utilise venir au présent, puis de et le verbe à l’infinitif. Devant une voyelle, de devient d’.",
+    rule: "Pour une action très récente, utilisez venir au présent, puis de et le verbe à l’infinitif. Devant une voyelle, de devient d’.",
     example: "Le tunnel vient de fermer. Je viens d’appeler le garage.",
     phrases: [
       ["Que se passe-t-il ?", "Un pneu vient de crever."],
@@ -34,14 +34,14 @@ export const lesson2 = {
       ["Où faire contrôler la voiture ?", "Au garage."],
     ],
     roles: [
-      "Tu viens de lire que le tunnel est fermé. Préviens ta collègue. Tu as vingt minutes de retard.",
-      "Tu attends près de la gare de Sierre. Vous aviez rendez-vous à 9 h. Propose un autre trajet et vérifie la nouvelle heure.",
+      "Vous venez de lire que le tunnel est fermé. Prévenez votre collègue. Vous avez vingt minutes de retard.",
+      "Vous attendez près de la gare de Sierre. Vous aviez rendez-vous à 9 h. Proposez un autre trajet et vérifiez la nouvelle heure.",
     ],
     dialogue: [
       "Je viens de voir un panneau. Le tunnel est fermé.",
       "Tu es encore sur le parking ?",
       "Oui, je suis à l’arrêt. Je peux passer par où ?",
-      "Prends la route du lac et tourne après le pont.",
+      "Prenez la route du lac et tourne après le pont.",
       "Merci. Je vais avoir vingt minutes de retard.",
       "On avait rendez-vous à 9 h. Tu arrives donc à 9 h 20 ?",
       "Oui, si la route est libre.",
@@ -49,7 +49,7 @@ export const lesson2 = {
       "D’accord, je te retrouve là-bas.",
       "À tout à l’heure. Bonne route !",
     ],
-    transfer: "Explique un changement récent avec « venir de ».",
+    transfer: "Expliquez un changement récent avec « venir de ».",
     model: "Le garage vient de changer mon pneu.",
     check: [
       "Je reconnais les lieux sur la route.",
@@ -58,7 +58,7 @@ export const lesson2 = {
     ],
     task: {
       title: "Je choisis un détour",
-      instruction: "Il est 8 h 10. Tu dois arriver avant 8 h 45. Lis les informations routières de cet exercice.",
+      instruction: "Il est 8 h 10. Vous devez arriver avant 8 h 45. Lisez les informations routières de cet exercice.",
       document: [
         ["Itinéraire", "État", "Durée du trajet"],
         ["Tunnel", "Fermé jusqu’à midi", "15 min après ouverture"],
@@ -81,7 +81,7 @@ export const lesson2 = {
           ["Où est la voiture ?", "Derrière le garage."],
           ["Où reprendre la clé ?", "Au bureau."],
         ],
-        "Écris à ton frère pour organiser le retour. Précise le travail effectué, le lieu et l’heure.",
+        "Écrivez à votre frère pour organiser le retour. Précisez le travail effectué, le lieu et l’heure.",
         "Le garage vient de changer un pneu. La voiture est derrière le bâtiment. Peux-tu me conduire au garage à 17 h ? Je dois prendre la clé au bureau avant 17 h 30.",
       ],
       [
@@ -93,7 +93,7 @@ export const lesson2 = {
           ["Quel parking reste accessible après 18 h ?", "Celui du stade."],
           ["En quittant ce parking à 18 h 10, quelle marge reste-t-il avant le train ?", "Dix minutes."],
         ],
-        "Informe les passagers. Explique les contraintes du véhicule, le détour, le stationnement et la marche prévue.",
+        "Informez les passagers. Expliquez les contraintes du véhicule, le détour, le stationnement et la marche prévue.",
         "Le pont vient de rouvrir. Notre camionnette est trop haute pour passer. Nous allons traverser le centre. Le parking de la gare ferme à 18 h. Nous allons donc stationner au stade. À 18 h 10, nous partirons à pied. Nous arriverons à la gare dix minutes avant le départ.",
       ],
     ],
@@ -111,7 +111,7 @@ export const lesson2 = {
     situation: "Tu viens d’arriver à Lausanne. Le métro est interrompu. Tu dois prévenir une amie du changement de trajet.",
     material: "Distribuer un ticket fictif et l’annonce. Demander à un élève de jouer la personne qui renseigne les voyageurs.",
     heading: "Le passé récent à plusieurs personnes",
-    rule: "Je viens, tu viens, il vient, nous venons, vous venez, ils viennent. Ajoute de ou d’ et un infinitif pour raconter un changement récent.",
+    rule: "Je viens, tu viens, il vient, nous venons, vous venez, ils viennent. Ajoutez de ou d’ et un infinitif pour raconter un changement récent.",
     example: "Nous venons d’arriver. Les bus viennent de partir.",
     phrases: [
       ["Tu as vu l’annonce ?", "Oui, je viens de la lire."],
@@ -133,8 +133,8 @@ export const lesson2 = {
       ["Quel document présenter au contrôle ?", "Le ticket."],
     ],
     roles: [
-      "Tu viens de voir que le métro est interrompu. Demande quel bus prendre et si ton billet suffit.",
-      "Tu travailles à la gare. Le bus 4 remplace le métro. Il part devant la poste dans dix minutes. Le ticket reste valable.",
+      "Vous venez de voir que le métro est interrompu. Demandez quel bus prendre et si votre billet suffit.",
+      "Vous travaillez à la gare. Le bus 4 remplace le métro. Il part devant la poste dans dix minutes. Le ticket reste valable.",
     ],
     dialogue: [
       "Excusez-moi, le métro vient de s’arrêter. Je dois aller au centre.",
@@ -148,7 +148,7 @@ export const lesson2 = {
       "J’ai le temps de prévenir mon amie ?",
       "Oui, le bus part dans dix minutes.",
     ],
-    transfer: "Écris une annonce pour expliquer un changement qui vient de se produire.",
+    transfer: "Écrivez une annonce pour expliquer un changement qui vient de se produire.",
     model: "Le tram vient de s’arrêter. Un bus de remplacement arrive.",
     check: [
       "Je trouve la ligne et la direction.",
@@ -157,7 +157,7 @@ export const lesson2 = {
     ],
     task: {
       title: "Je lis une annonce à la gare",
-      instruction: "Tu es à la gare à 14 h. Tu as déjà un ticket pour le centre. Les lignes sont fictives.",
+      instruction: "Vous êtes à la gare à 14 h. Vous avez déjà un ticket pour le centre. Les lignes sont fictives.",
       document: [
         ["Ligne", "Destination", "Information"],
         ["Métro", "Centre", "Interrompu"],
@@ -181,7 +181,7 @@ export const lesson2 = {
           ["Où prendre le bus ?", "Devant la pharmacie."],
           ["Quel bus suit celui de 8 h ?", "Celui de 8 h 15."],
         ],
-        "Indique à une amie comment venir au marché. Explique ce qui vient de changer et où prendre le bus.",
+        "Indiquez à une amie comment venir au marché. Expliquez ce qui vient de changer et où prendre le bus.",
         "Des travaux viennent de commencer. Descends du tram à la gare. Prends le bus gratuit devant la pharmacie. Il passe toutes les quinze minutes.",
       ],
       [
@@ -193,7 +193,7 @@ export const lesson2 = {
           ["Quel est le prix total avec la formule combinée ?", "20 francs."],
           ["Quel est le coût sans la formule ?", "25 francs pour le parking et quatre billets simples."],
         ],
-        "Propose à ton ami la formule la moins chère. Détaille le coût, la durée de validité et les billets nécessaires.",
+        "Proposez à votre ami la formule la moins chère. Détaillez le coût, la durée de validité et les billets nécessaires.",
         "Je viens de comparer les prix. Le billet combiné coûte 12 francs. Il comprend le parking et mon aller-retour. Pour toi, il faut deux billets à 4 francs. Le total est de 20 francs. Avec le parking séparé, nous paierions 25 francs. Utilisons ces billets aujourd’hui.",
       ],
     ],
@@ -210,7 +210,7 @@ export const lesson2 = {
     situation: "À Martigny, tu dois transporter un meuble. La petite voiture coûte moins cher, mais le meuble risque de ne pas entrer.",
     material: "Tracer au sol la longueur utile de deux véhicules. Comparer avec la longueur du meuble. Donner un contrat fictif.",
     heading: "Venir de faire ou aller faire",
-    rule: "Venir de indique une action terminée il y a peu de temps. Aller suivi d’un infinitif annonce la prochaine étape. Pour louer, distingue ce qui est déjà fait de ce qui reste à faire.",
+    rule: "Venir de indique une action terminée il y a peu de temps. Aller suivi d’un infinitif annonce la prochaine étape. Pour louer, distinguez ce qui est déjà fait de ce qui reste à faire.",
     example: "Je viens de lire le contrat. Je vais le signer.",
     phrases: [
       ["Vous avez réservé ?", "Oui, je viens de réserver."],
@@ -232,8 +232,8 @@ export const lesson2 = {
       ["Quelle trace de ton accord laisses-tu sur le contrat ?", "Ta signature."],
     ],
     roles: [
-      "Ton meuble mesure 1,80 m. Tu veux louer pour une journée. Demande la longueur utile et signale une rayure.",
-      "La voiture offre 1,40 m et la camionnette 2 m. Propose la camionnette à 85 francs. Note tout défaut avant le départ.",
+      "Votre meuble mesure 1,80 m. Vous voulez louer pour une journée. Demandez la longueur utile et signalez une rayure.",
+      "La voiture offre 1,40 m et la camionnette 2 m. Proposez la camionnette à 85 francs. Notez tout défaut avant le départ.",
     ],
     dialogue: [
       "Je viens de réserver une voiture pour transporter un meuble.",
@@ -247,7 +247,7 @@ export const lesson2 = {
       "Merci. Je peux avoir une copie avant de partir ?",
       "Bien sûr. Vérifiez la copie avant de signer.",
     ],
-    transfer: "Dis ce que tu viens de faire et ce que tu vas faire à l’agence.",
+    transfer: "Dites ce que vous venez de faire et ce que vous allez faire à l’agence.",
     model: "Je viens de vérifier la porte. Je vais demander la clé.",
     check: [
       "Je nomme le véhicule adapté.",
@@ -256,7 +256,7 @@ export const lesson2 = {
     ],
     task: {
       title: "Je lis les conditions de location",
-      instruction: "Tu as une carte de crédit et un meuble de 1,80 m. Tu peux rendre le véhicule à 17 h 30.",
+      instruction: "Vous avez une carte de crédit et un meuble de 1,80 m. Vous pouvez rendre le véhicule à 17 h 30.",
       document: [
         ["Offre", "Longueur utile", "Retour avant", "Prix"],
         ["Voiture", "1,40 m", "18 h", "55 francs"],
@@ -279,7 +279,7 @@ export const lesson2 = {
           ["Quels documents présenter ?", "Le permis et la carte de crédit utilisée."],
           ["Que faire avant le retour ?", "Faire le plein."],
         ],
-        "Écris à la personne qui conduit. Rappelle le rendez-vous, les documents et les conditions de retour.",
+        "Écrivez à la personne qui conduit. Rappelez le rendez-vous, les documents et les conditions de retour.",
         "Retrouvons-nous à la gare à 8 h. Prends ton permis et ta carte de crédit. Nous devons faire le plein. Il faut rendre la clé au bureau avant 18 h.",
       ],
       [
@@ -291,7 +291,7 @@ export const lesson2 = {
           ["Pourquoi envoyer une photo ?", "Le guichet est fermé et le défaut manque au contrat."],
           ["Quand peut-on quitter le parking ?", "Après la confirmation du service."],
         ],
-        "Écris au service. Donne la référence, distingue les deux défauts et demande une confirmation écrite.",
+        "Écrivez au service. Donnez la référence, distinguez les deux défauts et demandez une confirmation écrite.",
         "Je vous contacte pour le dossier V218. Je viens de vérifier la camionnette. La rayure à gauche est déjà indiquée. Il y a aussi une bosse sur la porte droite. Je joins une photo. Je suis toujours sur le parking. Pouvez-vous confirmer que la bosse est bien enregistrée ?",
       ],
     ],

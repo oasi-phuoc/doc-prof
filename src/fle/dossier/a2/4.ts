@@ -12,7 +12,7 @@ export const lesson4 = {
     situation: "Tu viens d’emménager en Valais. Le contrôle des habitants de ta nouvelle commune t’a envoyé une convocation. En France, on parle souvent de la mairie.",
     material: "Utiliser une convocation fictive. Faire souligner ce qui a déjà été remis et entourer ce qui manque. Ne demander aucune donnée personnelle réelle.",
     heading: "Le passé composé avec avoir",
-    rule: "Pour raconter une action terminée, utilise avoir au présent et le participe passé. Pour les verbes en -er comme signer, remplace -er par -é.",
+    rule: "Pour raconter une action terminée, utilisez avoir au présent et le participe passé. Pour les verbes en -er comme signer, remplacez -er par -é.",
     example: "J’ai signé le formulaire. Nous avons apporté les documents.",
     phrases: [
       ["Vous avez déménagé quand ?", "J’ai déménagé samedi."],
@@ -34,8 +34,8 @@ export const lesson4 = {
       ["Quel document avec photo indique ton identité ?", "La carte d’identité."],
     ],
     roles: [
-      "Tu as déménagé samedi. Tu as ta carte et le formulaire signé. Demande comment remettre le bail oublié.",
-      "Au guichet, vérifie ce que la personne a apporté. Pour cet exercice, une copie du bail peut arriver demain avant midi.",
+      "Vous avez déménagé samedi. Vous avez votre carte et le formulaire signé. Demandez comment remettre le bail oublié.",
+      "Au guichet, vérifiez ce que la personne a apporté. Pour cet exercice, une copie du bail peut arriver demain avant midi.",
     ],
     dialogue: [
       "Bonjour, je viens annoncer mon arrivée dans la commune.",
@@ -49,7 +49,7 @@ export const lesson4 = {
       "Je vais passer à 9 h avec la copie. Mon dossier sera complet ?",
       "Oui, nous pourrons alors vous donner une attestation.",
     ],
-    transfer: "Écris deux démarches que tu as terminées hier.",
+    transfer: "Écrivez deux démarches que vous avez terminées hier.",
     model: "J’ai téléphoné à la commune et j’ai préparé mon dossier.",
     check: [
       "Je reconnais les documents demandés.",
@@ -58,7 +58,7 @@ export const lesson4 = {
     ],
     task: {
       title: "Je vérifie ma convocation",
-      instruction: "Voici les indications d’une commune fictive. Tu as ta carte et le formulaire rempli. Tu ne l’as pas signé.",
+      instruction: "Voici les indications d’une commune fictive. Vous avez votre carte et le formulaire rempli. Vous ne l’avez pas signé.",
       document: [
         ["Pièce", "Consigne de la commune", "Dans ton dossier"],
         ["Carte d’identité", "Présenter l’original", "Original"],
@@ -81,7 +81,7 @@ export const lesson4 = {
           ["Quel document a déjà été reçu ?", "Le formulaire."],
           ["Que faire si tu es indisponible ?", "Téléphoner avant mardi soir."],
         ],
-        "Laisse un message pour confirmer le rendez-vous et les pièces préparées. Demande où se trouve le guichet.",
+        "Laissez un message pour confirmer le rendez-vous et les pièces préparées. Demandez où se trouve le guichet.",
         "Je confirme ma venue mercredi à 10 h. J’ai fait une copie de mon bail. Je vais aussi prendre ma carte d’identité. À quel étage se trouve le guichet 3 ?",
       ],
       [
@@ -110,7 +110,7 @@ export const lesson4 = {
     situation: "Ton permis de séjour arrive à échéance. Tu as reçu une lettre du service compétent. Les documents et les délais de cet exercice sont fictifs.",
     material: "Comparer les termes français et suisses. Pour une démarche réelle, vérifier le courrier officiel.",
     heading: "J’ai reçu, j’ai fait, j’ai envoyé",
-    rule: "Certains participes passés ont une forme particulière. Recevoir donne reçu, faire donne fait et prendre donne pris. Utilise avoir pour dire ce qui est terminé.",
+    rule: "Certains participes passés ont une forme particulière. Recevoir donne reçu, faire donne fait et prendre donne pris. Utilisez avoir pour dire ce qui est terminé.",
     example: "J’ai reçu le courrier et j’ai fait une copie de mon passeport.",
     phrases: [
       ["Qu’avez-vous reçu ?", "Une lettre de rappel."],
@@ -132,8 +132,8 @@ export const lesson4 = {
       ["Quelle preuve la poste te remet-elle ?", "Un reçu."],
     ],
     roles: [
-      "Tu as reçu un rappel. Tu as fait une copie du passeport et préparé une photo. Demande si l’original est nécessaire et comment prouver l’envoi.",
-      "D’après la lettre fictive, il faut envoyer la copie et une photo en recommandé. L’original reste chez la personne. Conseille de garder le reçu.",
+      "Vous avez reçu un rappel. Vous avez fait une copie du passeport et préparé une photo. Demandez si l’original est nécessaire et comment prouver l’envoi.",
+      "D’après la lettre fictive, il faut envoyer la copie et une photo en recommandé. L’original reste chez la personne. Conseillez de garder le reçu.",
     ],
     dialogue: [
       "Bonjour, j’ai reçu un rappel pour mon permis de séjour.",
@@ -147,7 +147,7 @@ export const lesson4 = {
       "Je garde donc le passeport et le reçu chez moi ?",
       "Exactement. Notez aussi le numéro de suivi.",
     ],
-    transfer: "Raconte deux étapes terminées avec « recevoir » et « faire ».",
+    transfer: "Racontez deux étapes terminées avec « recevoir » et « faire ».",
     model: "J’ai reçu le rappel et j’ai fait une photocopie.",
     check: [
       "Je distingue un original et une copie.",
@@ -156,7 +156,7 @@ export const lesson4 = {
     ],
     task: {
       title: "Je prépare un envoi recommandé",
-      instruction: "Utilise seulement les indications de cette lettre fictive. Vérifie le contenu de l’enveloppe avant de la fermer.",
+      instruction: "Utilisez seulement les indications de cette lettre fictive. Vérifiez le contenu de l’enveloppe avant de la fermer.",
       document: [
         ["Document", "Indication de la lettre"],
         ["Passeport", "Envoyer une copie"],
@@ -180,7 +180,7 @@ export const lesson4 = {
           ["Quelle référence indiquer ?", "R42."],
           ["Comment connaîtras-tu la date du rendez-vous ?", "Par une deuxième lettre."],
         ],
-        "Écris un mot pour accompagner la photo. Rappelle ta référence et demande une confirmation.",
+        "Écrivez un mot pour accompagner la photo. Rappelez votre référence et demandez une confirmation.",
         "J’ai reçu votre rappel pour le dossier R42. J’ai préparé une photo récente. Je vous envoie cette photo avec ma lettre. Pouvez-vous confirmer sa réception ?",
       ],
       [
@@ -192,7 +192,7 @@ export const lesson4 = {
           ["Pourquoi intervenir le 19 juin ?", "Les cinq jours sont passés et la date limite approche."],
           ["Quel justificatif joindre au message ?", "Le reçu et le suivi postal indiquant la distribution."],
         ],
-        "Écris au guichet le 19 juin. Donne les dates, explique la différence entre les informations et demande quelle action entreprendre.",
+        "Écrivez au guichet le 19 juin. Donnez les dates, expliquez la différence entre les informations et demandez quelle action entreprendre.",
         "Vous avez demandé une copie de mon passeport avant le 20 juin. Je l’ai envoyée en recommandé le 12 juin. La poste a livré la lettre le 14 juin. J’ai reçu un rappel le 16 juin. Aujourd’hui, la copie manque encore dans mon dossier. Je joins la preuve de distribution. Pouvez-vous vérifier si je dois renvoyer la copie ?",
       ],
     ],
@@ -209,7 +209,7 @@ export const lesson4 = {
     situation: "Tu as demandé un rendez-vous à la banque. Un document manque. Tu dois faire préciser ce que tu peux apporter.",
     material: "Préparer deux justificatifs fictifs avec des dates différentes. Expliquer qu’un justificatif sert à prouver une information. Ne jamais utiliser un vrai code bancaire en classe.",
     heading: "Dire ce qu’on a fait et ce qu’on n’a pas fait",
-    rule: "Au passé composé, entoure le verbe avoir avec ne et pas. Devant une voyelle, ne devient n’. Le participe passé vient après pas.",
+    rule: "Au passé composé, entourez le verbe avoir avec ne et pas. Devant une voyelle, ne devient n’. Le participe passé vient après pas.",
     example: "J’ai préparé ma facture. Je n’ai pas encore signé le contrat.",
     phrases: [
       ["Vous avez pris rendez-vous ?", "Oui, j’ai appelé hier."],
@@ -231,8 +231,8 @@ export const lesson4 = {
       ["Quel document peut indiquer une adresse et une somme à payer ?", "La facture."],
     ],
     roles: [
-      "Tu as apporté ton passeport et une facture de janvier. Nous sommes en juin. Demande si une facture de mai convient.",
-      "Dans cette banque fictive, la facture doit avoir moins de trois mois. Vérifie les documents et propose un deuxième rendez-vous jeudi à 14 h.",
+      "Vous avez apporté votre passeport et une facture de janvier. Nous sommes en juin. Demandez si une facture de mai convient.",
+      "Dans cette banque fictive, la facture doit avoir moins de trois mois. Vérifiez les documents et proposez un deuxième rendez-vous jeudi à 14 h.",
     ],
     dialogue: [
       "Bonjour, j’ai pris rendez-vous pour ouvrir un compte.",
@@ -246,7 +246,7 @@ export const lesson4 = {
       "D’accord. Je vais apporter la facture de mai et le passeport.",
       "Parfait, j’ai noté votre rendez-vous.",
     ],
-    transfer: "Dis ce que tu as préparé et ce qui manque encore.",
+    transfer: "Dites ce que vous avez préparé et ce qui manque encore.",
     model: "J’ai apporté mon passeport. Je n’ai pas encore imprimé la facture.",
     check: [
       "Je reconnais les documents bancaires.",
@@ -255,7 +255,7 @@ export const lesson4 = {
     ],
     task: {
       title: "Je choisis un justificatif",
-      instruction: "Dans cet exemple, nous sommes le 15 juin. La banque demande une facture de moins de trois mois avec ton nom et ton adresse.",
+      instruction: "Dans cet exemple, nous sommes le 15 juin. La banque demande une facture de moins de trois mois avec votre nom et votre adresse.",
       document: [
         ["Facture", "Date", "Nom et adresse"],
         ["Électricité", "5 janvier", "Les deux"],
@@ -278,7 +278,7 @@ export const lesson4 = {
           ["Quel document prendre ?", "Une pièce d’identité."],
           ["Dois-tu réserver une heure ?", "Non, aucun rendez-vous n’est nécessaire."],
         ],
-        "Informe ton partenaire de la réception du message et de ton projet de retrait. Indique le lieu et ce que tu emportes.",
+        "Informez votre partenaire de la réception du message et de votre projet de retrait. Indiquez le lieu et ce que vous emportez.",
         "J’ai reçu un message de la banque. Ma carte est prête à l’agence de la gare. Je vais la retirer mardi à 10 h. J’ai déjà préparé mon passeport.",
       ],
       [
@@ -307,7 +307,7 @@ export const lesson4 = {
     situation: "Ton abonnement de téléphone coûte habituellement 24 francs. Ce mois-ci, la facture indique 34 francs. Tu veux comprendre la différence.",
     material: "Présenter une facture fictive. Cacher le détail des frais. Faire proposer une question avant de montrer les lignes de la facture.",
     heading: "Raconter une suite d’actions passées",
-    rule: "Indique l’ordre avec d’abord, puis et enfin. Utilise avoir et le participe passé pour chaque action terminée. J’ai choisi, j’ai lu, j’ai compris.",
+    rule: "Indiquez l’ordre avec d’abord, puis et enfin. Utilisez avoir et le participe passé pour chaque action terminée. J’ai choisi, j’ai lu, j’ai compris.",
     example: "J’ai d’abord lu la facture. Puis j’ai appelé le service clients. Enfin, j’ai reçu une réponse.",
     phrases: [
       ["Vous avez changé de forfait ?", "Non, j’ai gardé le même."],
@@ -329,8 +329,8 @@ export const lesson4 = {
       ["Où peux-tu noter la date de fin de ton contrat ?", "Sur le calendrier."],
     ],
     roles: [
-      "Tu as payé 34 francs au lieu de 24. Tu as utilisé Internet à l’étranger une seule fois. Demande une explication et une solution pour le mois prochain.",
-      "Tu travailles au service clients. Une option de voyage à 10 francs est encore active. Propose de la supprimer dès le mois prochain et confirme par écrit.",
+      "Vous avez payé 34 francs au lieu de 24. Vous avez utilisé Internet à l’étranger une seule fois. Demandez une explication et une solution pour le mois prochain.",
+      "Vous travaillez au service clients. Une option de voyage à 10 francs est encore active. Proposez de la supprimer dès le mois prochain et confirmez par écrit.",
     ],
     dialogue: [
       "Bonjour, j’ai reçu une facture de 34 francs. Je paie normalement 24 francs.",
@@ -344,7 +344,7 @@ export const lesson4 = {
       "Pouvez-vous me le confirmer par écrit ?",
       "Oui. Je viens de vous envoyer un message de confirmation.",
     ],
-    transfer: "Explique comment tu as choisi un abonnement en trois étapes.",
+    transfer: "Expliquez comment vous avez choisi un abonnement en trois étapes.",
     model: "J’ai d’abord lu les offres. Puis j’ai comparé les prix. Enfin, j’ai choisi le forfait à 24 francs.",
     check: [
       "Je lis le détail de ma facture.",
@@ -353,7 +353,7 @@ export const lesson4 = {
     ],
     task: {
       title: "Je compare deux forfaits",
-      instruction: "Tu as besoin de 6 Go de données Internet par mois. Un Go est une unité qui mesure la quantité de données. Ton budget est de 30 francs.",
+      instruction: "Vous avez besoin de 6 Go de données Internet par mois. Un Go est une unité qui mesure la quantité de données. Votre budget est de 30 francs.",
       document: [
         ["Forfait", "Prix mensuel", "Données incluses", "Par Go en plus"],
         ["Mini", "18 francs", "3 Go", "5 francs"],
@@ -375,7 +375,7 @@ export const lesson4 = {
           ["D’où viennent les 10 francs en plus ?", "De l’option de voyage."],
           ["Quand faut-il écrire ?", "Avant le 23."],
         ],
-        "Écris au service clients. Rappelle le montant, explique ce qui a changé et demande de retirer l’option.",
+        "Écrivez au service clients. Rappelez le montant, expliquez ce qui a changé et demandez de retirer l’option.",
         "J’ai reçu une facture de 34 francs. J’ai utilisé l’option de voyage ce mois-ci. Je ne voyage plus le mois prochain. Pouvez-vous retirer cette option et me confirmer le prix de 24 francs ?",
       ],
       [
@@ -387,7 +387,7 @@ export const lesson4 = {
           ["Quelle offre respecte ton budget ?", "L’offre actuelle."],
           ["Quel autre avantage offre-t-elle ?", "Elle ne demande pas d’engagement."],
         ],
-        "Réponds à l’opérateur. Explique tes calculs et ta décision. Demande une confirmation avant vendredi.",
+        "Répondez à l’opérateur. Expliquez vos calculs et votre décision. Demandez une confirmation avant vendredi.",
         "J’ai reçu votre offre de renouvellement. J’ai comparé les montants sur douze mois. Le nouveau forfait coûte 372 francs pour une année. Mon forfait actuel coûte 348 francs. Mon budget est de 350 francs. J’ai donc choisi de garder mon forfait sans engagement. Pouvez-vous me le confirmer avant vendredi ?",
       ],
     ],

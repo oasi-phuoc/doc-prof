@@ -96,7 +96,7 @@ function itinerary(row: string, i: number, unit: string) {
         : destinations
     ).filter((w) => w !== a),
     start + '• ' + country + end,
-    'Ajoute le mot qui indique ' + (inbound ? 'l’origine.' : 'la destination.'),
+    'Ajoutez le mot qui indique ' + (inbound ? 'l’origine.' : 'la destination.'),
     hint + ' • ' + country + '. ' + (inbound ? 'Bagage • ' + bag : 'Projet • ' + action) + '. Que dis-tu ?',
     hint,
     'On dit « ' + join(a, country) + ' ».',
@@ -107,7 +107,7 @@ export const trip = [
     series(
       unit,
       'Je vais en Suisse, au Canada ou aux États-Unis. Je reviens de Suisse, d’Italie, du Canada ou des États-Unis.',
-      unit === 'bagages' ? 'Indique d’où vient le bagage.' : 'Indique le sens du voyage.',
+      unit === 'bagages' ? 'Indiquez d’où vient le bagage.' : 'Indiquez le sens du voyage.',
       travel,
       (s, i) => itinerary(s, i, unit),
     ),
@@ -115,7 +115,7 @@ export const trip = [
   series(
     'a1-l18',
     'Un objet • Où est le sac ? Plusieurs objets • Où sont les sacs ?',
-    'Demande où sont les objets.',
+    'Demandez où sont les objets.',
     rooms,
     (s, i) => {
       const [obj, position] = s.split('*')
@@ -127,7 +127,7 @@ export const trip = [
           before + '[' + (simple ? 'Où sont' : 'sont où') + ']' + (simple ? ' ' + obj : '') + ' ?',
           simple ? ['Où est', 'Où êtes'] : ['est où', 'suis où'],
           cap(obj) + ' sont ' + position + '.',
-          'Demande le lieu. Commence par « ' + (simple ? 'Où' : cap(obj)) + ' ».',
+          'Demandez le lieu. Commencez par « ' + (simple ? 'Où' : cap(obj)) + ' ».',
           'Tu cherches ' + obj + '. Que demandes-tu ?',
         ),
       )
@@ -136,7 +136,7 @@ export const trip = [
   series(
     'pension',
     'Où demande le lieu. Quand demande le moment.',
-    'Pose une question à la réception.',
+    'Posez une question à la réception.',
     activities,
     (s, i) => {
       const time = i % 2 === 0
@@ -147,7 +147,7 @@ export const trip = [
         '[' + start + '] ' + v + ' ' + s + ' ?',
         [time ? 'Où' : 'Quand', 'Qui'],
         cap(s) + ' • ' + d,
-        'Demande ' + d + ' avec « ' + v + ' ».',
+        'Demandez ' + d + ' avec « ' + v + ' ».',
         'Tu veux ' + s + '. Comment demander ' + d + ' ?',
         cap(d),
       )
@@ -155,8 +155,8 @@ export const trip = [
   ),
   series(
     'chambre',
-    'Dis sur le lit, sous la table ou dans le sac. Le petit mot indique la place.',
-    'Indique la place des objets.',
+    'Dites sur le lit, sous la table ou dans le sac. Le petit mot indique la place.',
+    'Indiquez la place des objets.',
     rooms,
     (s) => {
       const [obj, pos] = s.split('*')
@@ -190,7 +190,7 @@ export const trip = [
         cap(obj) + ' sont [' + a + ']' + rest + '.',
         ['sur', 'sous', 'dans', 'derrière'].filter((w) => w !== a),
         cap(obj) + ' • ' + pos,
-        'Fais une phrase avec sont.',
+        'Faites une phrase avec sont.',
         'Tu vois ' + obj + ' ' + pos + '. Où sont ces objets ?',
         cap(hint),
       )
@@ -198,8 +198,8 @@ export const trip = [
   ),
   series(
     'paysages',
-    'Dis au bord du lac ou près de la forêt. Devant les, de devient des.',
-    'Situe cette action dans le paysage.',
+    'Dites au bord du lac ou près de la forêt. Devant les, de devient des.',
+    'Situez cette action dans le paysage.',
     landscape,
     (s, i) => {
       const [tag, event] = s.split('*')
@@ -210,7 +210,7 @@ export const trip = [
         start + '[' + a + '] ' + name + '.',
         ['du', 'de la', 'des'].filter((w) => w !== a),
         event + ' • ' + join(definite[d], name),
-        'Ajoute le lieu avec « ' + (i % 2 ? 'près' : 'au bord') + ' ».',
+        'Ajoutez le lieu avec « ' + (i % 2 ? 'près' : 'au bord') + ' ».',
       )
     },
   ),

@@ -37,9 +37,9 @@ export const lesson9 = {
       ["Elle sert à transporter des fichiers dans sa poche.", "la clé USB"],
       ["On l’ouvre pour travailler en voyage sur son clavier et son écran.", "l’ordinateur portable"],
     ],
-    roles: ["Explique quel outil te manque pour envoyer un fichier.", "Propose un appareil et vérifie si cela suffit."],
+    roles: ["Expliquez quel outil vous manque pour envoyer un fichier.", "Proposez un appareil et vérifiez si cela suffit."],
     example: "– Bonjour Mina, tu as une minute ? – Oui, qu’est-ce qui se passe ?",
-    transfer: "Propose un ordinateur et indique où le prendre.",
+    transfer: "Proposez un ordinateur et indiquez où le prendre.",
     model: "Tu peux prendre le mien. Il est sur mon bureau.",
     check: ["Je reconnais et je nomme l’écran et la souris d’ordinateur.", "Je sais répondre à la demande « De quoi as-tu besoin ? »", "Je peux demander un outil de travail."],
     readings: [
@@ -51,7 +51,7 @@ export const lesson9 = {
           ["À quelle heure a lieu la réunion ?", "À quinze heures."],
           ["Quel service est demandé ?", "Prêter un ordinateur."],
         ],
-        "Propose un ordinateur et indique où le prendre.",
+        "Proposez un ordinateur et indiquez où le prendre.",
         "Tu peux prendre le mien. Il est sur mon bureau.",
       ],
       [
@@ -63,7 +63,7 @@ export const lesson9 = {
           ["Pourquoi ne pas attendre le retour de la connexion ?", "La réunion commence avant midi."],
           ["Que faut-il apporter dans la salle ?", "La clé USB avec le fichier."],
         ],
-        "Préviens ta collègue du problème et propose une solution pour sa présentation.",
+        "Prévenez votre collègue du problème et proposez une solution pour sa présentation.",
         "La connexion est coupée. La réunion commence dans une heure. Tu ne peux pas envoyer ton fichier. Copie-le sur ma clé USB. Un ordinateur est disponible en bas.",
       ],
     ],
@@ -97,7 +97,7 @@ export const lesson9 = {
     situation: "À l’accueil d’une association à Sierre, deux collègues se présentent à une nouvelle bénévole.",
     material: "Distribuer les cartes de caractère et cacher le nom d’une personne sur le planning.",
     heading: "Présenter un collègue",
-    rule: "Avec il ou elle, utilise « est ». Avec ils ou elles, utilise « sont ».",
+    rule: "Avec il ou elle, utilisez « est ». Avec ils ou elles, utilisez « sont ».",
     phrases: [
       ["Comment est votre équipe ?", "Mes collègues sont très gentils."],
       ["Et la responsable ?", "Elle est calme et patiente."],
@@ -116,9 +116,9 @@ export const lesson9 = {
       ["Il n’ose pas parler en groupe.", "timide"],
       ["Il aide les autres avec le sourire.", "gentil"],
     ],
-    roles: ["Présente deux collègues par leur caractère.", "Demande qui peut aider à accueillir le public."],
+    roles: ["Présentez deux collègues par leur caractère.", "Demandez qui peut aider à accueillir le public."],
     example: "– Bienvenue, moi c’est Lila. – Bonjour, je cherche Paul pour l’accueil.",
-    transfer: "Présente une personne de ton équipe.",
+    transfer: "Présentez une personne de votre équipe.",
     model: "Voici Ali. Il est gentil et travailleur.",
     check: ["Je décris le caractère de deux collègues.", "Je sais répondre à la demande « Comment est votre équipe ? »", "Je peux présenter un collègue."],
     readings: [
@@ -130,7 +130,7 @@ export const lesson9 = {
           ["Quand accueille-t-elle les visiteurs ?", "Le lundi."],
           ["Quel est le lien de Nina avec la personne ?", "C’est sa collègue."],
         ],
-        "Présente une personne de ton équipe.",
+        "Présentez une personne de votre équipe.",
         "Voici Ali. Il est gentil et travailleur.",
       ],
       [
@@ -142,7 +142,7 @@ export const lesson9 = {
           ["Qui peut présenter le centre au public ?", "Julia, car elle aime parler devant un groupe."],
           ["Quel travail proposer à Enzo et quand ?", "Préparer les dossiers seul avant neuf heures."],
         ],
-        "Répartis les deux tâches dans un message à l’équipe et justifie tes choix.",
+        "Répartissez les deux tâches dans un message à l’équipe et justifiez vos choix.",
         "Julia, tu aimes parler en public. Peux-tu accueillir les visiteurs ? Enzo, tu préfères travailler seul. Prépare les dossiers au bureau. Il faut finir avant neuf heures.",
       ],
     ],
@@ -153,11 +153,11 @@ export const lesson9 = {
       "Il ne reçoit pas le public ?",
       "Non, il est timide. Il préfère travailler seul.",
       "Qui peut accueillir les visiteurs avec moi ?",
-      "Demande à Nino. Il est très sociable.",
+      "Demandez à Nino. Il est très sociable.",
       "Nino, le collègue avec le sac vert ?",
       "Oui. Et il reste calme quand il y a du monde.",
       "Parfait, le groupe arrive dans cinq minutes.",
-      "Attends, Nino est encore en pause.",
+      "Attendez, Nino est encore en pause.",
       "Alors je vais commencer avec toi, d’accord ?",
     ],
   },
@@ -176,7 +176,7 @@ export const lesson9 = {
     situation: "À Martigny, tu accueilles une personne qui vient pour son premier jour dans une entreprise.",
     material: "Préparer deux badges et le programme de la matinée avec les numéros des salles.",
     heading: "Accueillir un nouveau collègue",
-    rule: "Avec « aller + infinitif », annonce une activité prévue.",
+    rule: "Avec « aller + infinitif », annoncez une activité prévue.",
     phrases: [
       ["Que vas-tu faire ce matin ?", "Je vais participer à une réunion."],
       ["Qui va vous accueillir ?", "La directrice va nous accueillir."],
@@ -195,9 +195,9 @@ export const lesson9 = {
       ["On y apprend de nouvelles compétences pour le travail.", "la formation"],
       ["On le passe pour obtenir un emploi.", "l’entretien d’embauche"],
     ],
-    roles: ["Présente le programme du matin et le lieu de réunion.", "Vérifie qui tu vas rencontrer et où aller ensuite."],
+    roles: ["Présentez le programme du matin et le lieu de réunion.", "Vérifiez qui vous allez rencontrer et où aller ensuite."],
     example: "– Bonjour, je commence aujourd’hui. – Bienvenue. Vous êtes là pour la formation ?",
-    transfer: "Confirme ta présence et demande le programme.",
+    transfer: "Confirmez votre présence et demandez le programme.",
     model: "Je viens lundi. Quel est le programme de la formation ?",
     check: [
       "Je reconnais et je nomme la réunion et les collègues.",
@@ -213,7 +213,7 @@ export const lesson9 = {
           ["Où retrouver les collègues ?", "Dans la salle informatique."],
           ["Qu’est-ce qui commence lundi ?", "Une formation."],
         ],
-        "Confirme ta présence et demande le programme.",
+        "Confirmez votre présence et demandez le programme.",
         "Je viens lundi. Quel est le programme de la formation ?",
       ],
       [
@@ -249,7 +249,7 @@ export const lesson9 = {
 export const tasks9 = {
   'outilsBureau': {
     title: "Je réserve le bon matériel",
-    instruction: "À 10 h, tu présentes des photos en salle 3. Tu as déjà une clé USB. Compare les prêts disponibles.",
+    instruction: "À 10 h, vous présentez des photos en salle 3. Vous avez déjà une clé USB. Comparez les prêts disponibles.",
     document: [
       ["Matériel", "Lieu", "Disponible"],
       ["Ordinateur portable", "Accueil", "10 h 15"],
@@ -282,7 +282,7 @@ export const tasks9 = {
   },
   'entreprise': {
     title: "Je lis le programme d’accueil",
-    instruction: "Tu commences ton emploi à 8 h. Le responsable annonce un changement. La réunion se tient au bureau 4, pas au bureau 2.",
+    instruction: "Vous commencez votre emploi à 8 h. Le responsable annonce un changement. La réunion se tient au bureau 4, pas au bureau 2.",
     document: [
       ["Heure", "Activité", "Lieu"],
       ["8 h", "Badge", "Accueil"],

@@ -47,7 +47,7 @@ function gender(row: string, i: number, kind: 'métier' | 'nationalité' | 'qual
     i % 3 === 0
       ? p + ' est ' + adj + '. ' + p + ' ' + action + '.'
       : p + ' ' + action + '. ' + p + ' est ' + adj + '.'
-  const change = 'Parle ' + (she ? 'd’une femme' : 'd’un homme') + '. Commence par ' + who + '.'
+  const change = 'Parlez ' + (she ? 'd’une femme' : 'd’un homme') + '. Commencez par ' + who + '.'
   const prompt =
     who +
     ' ' +
@@ -68,7 +68,7 @@ function gender(row: string, i: number, kind: 'métier' | 'nationalité' | 'qual
     kind === 'nationalité' ? countries[i] : undefined,
     'Avec « ' +
       who.toLowerCase() +
-      ' », écris « ' +
+      ' », écrivez « ' +
       form +
       ' ». ' +
       (form === inverse ? 'Le mot ne change pas.' : she ? 'C’est le féminin.' : 'C’est le masculin.'),
@@ -174,7 +174,7 @@ function possessive(event: string, i: number, extended: boolean) {
     '[' + a + '] ' + noun + ' ' + action + '.',
     [b, c],
     ['Ton', 'Ta', 'Tes'][p] + ' ' + noun + ' ' + action + '.',
-    'Parle de ta famille. Utilise mon, ma ou mes.',
+    'Parlez de votre famille. Utilisez mon, ma ou mes.',
     'Dans ta famille, qui ' + event + ' ?',
     undefined,
     'On dit « ' +
@@ -230,43 +230,43 @@ part en voyage de noces|garde son enfant le mercredi|parle de ses projets de mar
 export const persons = [
   series(
     'nationalites',
-    'Il est italien. Elle est italienne. Écris la nationalité avec une minuscule.',
-    'Présente la personne. Donne sa nationalité.',
+    'Il est italien. Elle est italienne. Écrivez la nationalité avec une minuscule.',
+    'Présentez la personne. Donnez sa nationalité.',
     origins,
     (s, i) => gender(s, i, 'nationalité'),
   ),
   series(
     'metiers',
     'Il est boulanger. Elle est boulangère. Après être, le métier peut venir sans article.',
-    'Dis le métier de cette personne.',
+    'Dites le métier de cette personne.',
     jobs,
     (s, i) => gender(s, i, 'métier'),
   ),
   series(
     'a1-l02',
-    'Dis mon frère, ma sœur et mes parents. Regarde le nom après le petit mot.',
-    'Présente un membre de ta famille.',
+    'Dites mon frère, ma sœur et mes parents. Regardez le nom après le petit mot.',
+    'Présentez un membre de votre famille.',
     family,
     (s, i) => possessive(s, i, false),
   ),
   series(
     'parente',
-    'Dis mon oncle, ma tante et mes cousins. Avant une voyelle, utilise mon au singulier.',
-    'Parle de ta famille élargie.',
+    'Dites mon oncle, ma tante et mes cousins. Avant une voyelle, utilisez mon au singulier.',
+    'Parlez de votre famille élargie.',
     links,
     (s, i) => possessive(s, i, true),
   ),
   series(
     'a1-l09',
-    'La collègue est patiente. Le collègue est patient. Regarde qui fait le geste.',
-    'Donne une qualité de ton collègue.',
+    'La collègue est patiente. Le collègue est patient. Regardez qui fait le geste.',
+    'Donnez une qualité de votre collègue.',
     qualities,
     (s, i) => gender(s, i, 'qualité'),
   ),
   series(
     'qualites',
-    'Pour donner un conseil, dis « Sois patient » à un homme ou « Sois patiente » à une femme.',
-    'Donne un conseil à ton voisin ou à ta voisine.',
+    'Pour donner un conseil, dites « Sois patient » à un homme ou « Sois patiente » à une femme.',
+    'Donnez un conseil à votre voisin ou à votre voisine.',
     qualities,
     (s, i) => {
       const [m, f, ...action] = s.split(' ')
@@ -277,7 +277,7 @@ export const persons = [
         'Ton ' + (i % 2 ? 'voisin' : 'amie') + ' ' + a + '. Sois [' + form + '] aussi !',
         [m === f ? 'être' : i % 2 ? f : m, form + 's'],
         'Ton ' + (i % 2 ? 'voisin' : 'amie') + ' ' + a + '. Tu dois être ' + form + ' aussi.',
-        'Donne le même conseil à ton ' + (i % 2 ? 'voisin' : 'amie') + '. Utilise « Sois ».',
+        'Donnez le même conseil à votre ' + (i % 2 ? 'voisin' : 'amie') + '. Utilisez « Sois ».',
         'Un ami ' + a + '. Quel conseil donnes-tu à ' + (who === 'voisin' ? 'un voisin' : 'une voisine') + ' ?',
         who === 'voisin' ? 'À un homme' : 'À une femme',
       )
@@ -285,8 +285,8 @@ export const persons = [
   ),
   series(
     'portrait',
-    'Elle a les cheveux noirs. Elle est grande. Utilise avoir pour un détail du corps ou un objet.',
-    'Décris la personne avec être ou avoir.',
+    'Elle a les cheveux noirs. Elle est grande. Utilisez avoir pour un détail du corps ou un objet.',
+    'Décrivez la personne avec être ou avoir.',
     looks,
     (s, i) => {
       const p = i < 25 ? (i % 2 ? 'Il' : 'Elle') : i % 2 ? 'Elle' : 'Il'
@@ -295,15 +295,15 @@ export const persons = [
         p + ' [' + verb + '] ' + s + '.',
         i < 25 ? ['est', 'ont'] : ['a', 'sont'],
         p + ' • ' + (i < 25 ? 'avoir' : 'être') + ' • ' + s,
-        'Fais une phrase au présent.',
+        'Faites une phrase au présent.',
         'Portrait • ' + s + '. Que dis-tu ?',
       )
     },
   ),
   series(
     'etatCivil',
-    'Elle est mariée. Ils sont mariés. Regarde la personne et le nombre.',
-    'Dis la situation de famille de cette personne.',
+    'Elle est mariée. Ils sont mariés. Regardez la personne et le nombre.',
+    'Dites la situation de famille de cette personne.',
     civil,
     (event, i) => {
       const p = i % 2 ? 'Il' : 'Elle'
