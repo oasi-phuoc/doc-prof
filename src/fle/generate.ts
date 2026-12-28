@@ -1,3 +1,4 @@
+import { exchangeCapacity, exchanges } from './salutations-bank'
 import { pageCounts, titles } from './fide/catalogue'
 import { grammarPages, grammarUnit } from './grammaire/questions'
 import { selectedPracticeBank } from '@/grammaire/curriculum/registry'
@@ -72,10 +73,15 @@ export function generateFle(page: PageConfig, seed: number): {
     return {title,instruction:'',items}
   }
   if (activity?.kind === 'page' && activity.greeting && activity.greeting !== 'lexique') {
-    return { title: activity.label, instruction: '', items: [{
-      layout: 'theory', answer: '', noPoints: true, prompt: activity.label,
-      flePage: { typeId: activity.id, variant: 0 },
-    }] }
+    const greeting=activity.greeting
+    const part=greeting==='politesse' ? 'theorie' : 'grammaire'
+    const quantity=Math.max(1,Math.min(exchanges.length,Math.round(page.fleDossier?.practiceQuantity || exchangeCapacity)))
+    const count=greeting==='pronom' ? Math.ceil(quantity/exchangeCapacity) : 1
+    const options={...page.fleDossier,part,greeting,draw:page.fleDossier?.draw ?? Math.abs(seed)} as Options
+    return {title:activity.label,instruction:'',items:Array.from({length:count},(_,index):MathItem=>({
+      layout:'theory',answer:'',noPoints:true,prompt:activity.label,
+      flePage:{typeId:activity.id,variant:seed,dossier:{unit:'salutations',options,part,index,count}},
+    }))}
   }
   const settings = page.fleDossier
   const b1 = activity?.lesson === 'B1' && lessonB1(activity.topic)

@@ -1,3 +1,4 @@
+import { greetingWriting } from '../salutations-texts'
 import { readingBank } from '../lectures/bank'
 import { identite } from './a1/identite'
 import { nationalites } from './a1/nationalites'
@@ -101,6 +102,7 @@ const banks: Record<string, Ecrit[]> = {
 }
 
 export function writingBank(unit: string): Ecrit[] | undefined {
+  if (unit==='salutations') return greetingWriting
   return Object.hasOwn(banks, unit) ? banks[unit] : undefined
 }
 

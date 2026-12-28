@@ -22,7 +22,7 @@ for (const item of menu.items) {
   assert.equal(reopened.current.id, item.id)
   assert.equal(reopened.unit, 'salutations')
   if (item.category === 'Mise en situation') assert.equal(next.count, 1)
-  if (item.label === 'Compréhension orale') assert.equal(next.grammarCoAudioId, 'gram-co-bonjour-a11-020')
+  if (item.label === 'Compréhension orale') assert.equal(next.fleDossier.part, 'CO')
 }
 const { selectedFlePages, fleExerciseChoices } = load(root + '/src/components/generator/fle-selection')
 const { wordBank, vocabulary } = load(root + '/src/fle/dossier/parcours')
@@ -49,7 +49,7 @@ assert.equal(new Set(cards.map(w=>w.image)).size,12)
 for (const card of cards) assert.ok(existsSync(root+'/public'+card.image),card.word)
 const sheet = renderToStaticMarkup(createElement(GreetingSheet,{face:faces[2],words}))
 assert.equal(sheet.match(/<figure/g).length,4)
-for (const page of ['observer','relier','ordre','completer']) {
+for (const page of ['observer','relier','ordre','completer','pronom','conversation']) {
   const render = correction => renderToStaticMarkup(createElement(Salutations,{page,correction}))
   assert.notEqual(render(false),render(true),page)
 }
@@ -60,10 +60,12 @@ const { defaultPage } = load(root + '/src/math/catalog')
 const renderFace = (lesson, face) => renderToStaticMarkup(createElement(Dossier,{lesson,face,correction:false}))
 const renderGreeting = page => renderToStaticMarkup(createElement(Salutations,{page,correction:false}))
 const theory = renderGreeting('politesse')
-for (const html of [renderFace(first.lesson,faces[0]),renderFace(first.lesson,faces[1]),theory,renderGreeting('observer'),renderGreeting('completer')]) {
+for (const html of [renderFace(first.lesson,faces[0]),renderFace(first.lesson,faces[1]),theory,renderGreeting('observer')]) {
   assert.match(html,/Avec un professeur/)
   assert.doesNotMatch(html,/À l’accueil/)
 }
+assert.match(theory,/vouvoiement/)
+assert.match(theory,/tutoiement/)
 assert.match(theory,/registre <b>formel/)
 assert.match(theory,/registre <b>informel/)
 assert.match(renderFace(first.lesson,faces[1]),/Ce que je vais apprendre/)
@@ -75,11 +77,121 @@ const grammar = menu.items.filter(item=>item.category==='Grammaire')
 const configs = selectedFlePages('fle-a1',{...defaultPage('fle-a1'),...block},grammar.map(({id})=>({id})),()=>({}))
 const sheets = buildWorksheets(configs,52)
 const headings = sheets.filter(s=>!s.isContinuation).map(s=>s.fleNumbering?.title ?? s.blocks[0].title)
-assert.deepEqual(headings,['Notion de grammaire', ...grammar.slice(1).map((_,i)=>'Exercice '+(i+1))])
+assert.deepEqual(headings,['Théorie · La politesse', ...grammar.slice(1).map((_,i)=>'Exercice '+(i+1))])
 assert.equal(buildWorksheets([configs[3]],52)[0].fleNumbering.title,'Exercice 1')
 
 // Une sélection limitée aux banques garde les mêmes titres que le dossier complet.
 const supplements = menu.items.filter(item=>item.supplement)
 const extra = selectedFlePages('fle-a1',{...defaultPage('fle-a1'),...block},supplements.map(({id})=>({id})),()=>({}))
 const extraTitles = buildWorksheets(extra,52).filter(s=>!s.isContinuation).map(s=>s.blocks[0].title)
-assert.deepEqual(extraTitles,['Exercice 1','Exercice 2','Exercice 1','Exercice 2', ...supplements.slice(4).map(s=>s.label)])
+assert.deepEqual(extraTitles,['Exercice 1','Exercice 2', ...supplements.slice(2).map(s=>s.label)])
+
+const { stepTitle } = load(root + '/src/fle/dossier/parcours')
+const { redrawDossier } = load(root + '/src/fle/dossier/worksheet')
+const { exchanges, roleImage, expressions, completionPair, discussions, exchangeCapacity, listeningSet } = load(root + '/src/fle/salutations-bank')
+assert.equal(grammar.length, 7)
+assert.deepEqual(sheets.map(s=>stepTitle(s.items[0].flePage.dossier)),grammar.map(g=>g.label))
+assert.equal((renderFace(first.lesson,faces[1]).match(/class="fd-register"/g)||[]).length,2)
+assert.match(renderGreeting('observer'),/Bonjour, Monsieur !<br\/>.*Comment allez-vous/)
+assert.equal(renderGreeting('relier').match(/<p>/g).length,6)
+assert.match(renderGreeting('ordre'),/gs-mark">\?/)
+assert.match(renderGreeting('ordre'),/gs-mark">\./)
+const { PHRASE_COLORS } = load(root + '/src/francais/phrase-banks')
+const order = renderGreeting('ordre')
+for (const [word,category] of [['vas','verbe'],['allez','verbe'],['-tu','pronom'],['-vous','pronom']]) {
+  assert.match(order,new RegExp('data-category="'+category+'" style="background-color:'+PHRASE_COLORS[category]+'[^>]+>'+word+'</span>'))
+}
+assert.doesNotMatch(order,/>vas-tu<|>allez-vous</)
+const templates = new Set()
+const illustrations = new Set()
+const combinations = new Set()
+const neutral = new Set()
+for (let draw=0;draw<100;draw++) {
+  const choices = expressions(draw)
+  assert.equal(new Set(choices.map(r=>r.line)).size,5)
+  assert.deepEqual(choices.map(r=>r.key).sort(), ['A','A','AB','B','B'])
+  neutral.add(choices.find(r=>r.key==='AB').line)
+  assert.equal(new Set(expressions(draw,12).map(r=>r.line)).size,12)
+  const pair = completionPair(draw)
+  assert.equal(new Set(pair.flatMap(d=>d[3])).size,4)
+  combinations.add(pair.map(d=>d[0]).sort().join('|'))
+  for (const [title,image,lines,answers] of pair) {
+    illustrations.add(image)
+    assert.ok(existsSync(root+'/public'+roleImage(image)))
+    templates.add(title)
+    assert.equal(lines.join('').split('~').length-1,answers.length)
+    assert.ok(!completionPair(draw+1).some(d=>d[0]===title))
+  }
+}
+assert.ok(neutral.has('Au revoir !'))
+assert.equal(templates.size,20)
+assert.equal(illustrations.size,20)
+assert.equal(combinations.size,100)
+assert.equal(renderGreeting('completer').match(/<img /g).length,2)
+assert.equal(renderGreeting('completer').match(/class="fle-blank greeting-line"/g).length,4)
+assert.equal(renderGreeting('observer').match(/class="fle-dialogue-line"/g).length,8)
+for (const [,image,turns,questions] of discussions) {
+  assert.ok(existsSync(root+'/public'+roleImage(image)))
+  assert.ok(turns.length>=6 && questions.length>=5)
+}
+
+const selection = selected => selectedFlePages('fle-a1',{...defaultPage('fle-a1'),...block},selected,()=>({}))
+assert.equal(exchangeCapacity,8)
+assert.equal(exchanges.length,30)
+assert.equal(new Set(exchanges.map(row=>row[0])).size,30)
+for (const [img,,cue,,answer] of exchanges) {
+  assert.ok(existsSync(root+'/public'+roleImage(img)))
+  assert.equal(cue.split('~').length,2)
+  assert.ok(['tu','vous'].includes(answer))
+}
+const big = selection([{id:grammar[5].id,quantity:30}])
+const largeSheets = buildWorksheets(big,52)
+assert.deepEqual(largeSheets.map(s=>s.fleNumbering.title),Array(4).fill('Exercice 1'))
+const largeFaces = largeSheets.map(s=>s.items[0].flePage.dossier)
+const images = (face,correction) => Array.from(renderToStaticMarkup(createElement(Dossier,{lesson:first.lesson,face,correction})).matchAll(/<img src="([^"]+)"/g),m=>m[1])
+const all = largeFaces.map(f=>images(f,false))
+assert.deepEqual(all.map(list=>list.length),[8,8,8,6])
+assert.equal(new Set(all.flat()).size,30)
+assert.deepEqual(all,largeFaces.map(f=>images(f,true)))
+for (const config of configs.slice(1)) {
+  const options = redrawDossier(config.fleDossier,42,0,undefined,menu.unit)
+  const original=generateFle(config,42).items[0].flePage.dossier
+  const changed=generateFle({...config,fleDossier:options},42).items[0].flePage.dossier
+  assert.notEqual(renderFace(first.lesson,original),renderFace(first.lesson,changed),options.greeting)
+}
+
+const { comprehensionPicks } = load(root + '/src/components/generator/fle-selection')
+const { scenarioPlay } = load(root + '/src/fle/dossier/RoleCards')
+const skills = ['CO','CE','PO','PE'].map(skill=>comprehensionPicks(menu,block,skill))
+assert.deepEqual(skills.map(picks=>picks.length), [1,4,20,4])
+for (const seed of [12,13]) {
+  const {clips,pictures} = listeningSet(seed)
+  assert.equal(new Set(clips.map(c=>c.src)).size,4)
+  assert.equal(new Set(pictures).size,6)
+  for (const c of clips) {
+    assert.ok(pictures.includes(c.art))
+    assert.ok(existsSync(root+'/public'+c.src))
+  }
+  for (const art of pictures) assert.ok(existsSync(root+'/public/lib/images/tcf/co/scenes/ecoutes-a1/'+art+'.webp'))
+}
+const { ScenarioPage } = load(root + '/src/fle/scenarios/ScenarioPage')
+for (const pick of [...skills[1],...skills[3]]) for (const advanced of [false,true]) {
+  const [page]=selection([{...pick,advanced}])
+  const face=generateFle(page,42).items[0].flePage.dossier
+  const render=correction=>renderToStaticMarkup(createElement(ScenarioPage,{face,level:'A1',correction}))
+  const student=render(false)
+  assert.match(student,/class="gs-speakers"/)
+  assert.match(student,/class="fd-reading-scene"/)
+  assert.equal(student.match(/<span>–<\/span>/g).length,advanced?7:4)
+  assert.notEqual(student,render(true))
+}
+for (const pick of skills[2]) {
+  const [page]=selection([pick])
+  const items=generateFle(page,42).items
+  assert.deepEqual(items.map(i=>i.flePage.dossier.cardSide),[undefined,'recto','verso'])
+  const play=scenarioPlay(items[0].flePage.dossier)
+  assert.ok(existsSync(root+'/public'+play.src))
+  assert.equal(play.actors.length,2)
+  assert.ok(play.actors.every(actor=>actor.task && actor.cue && actor.name))
+}
+console.log('Salutations · 6 exercices, 20 dialogues illustrés à compléter, 30 scènes, 4 compétences et 20 jeux de rôle vérifiés.')

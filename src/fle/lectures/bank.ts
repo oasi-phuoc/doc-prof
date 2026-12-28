@@ -1,3 +1,4 @@
+import { greetingReadings } from '../salutations-texts'
 import type { A2Unit } from '../dossier/a2'
 import { a1Readings, plannedIllustrations } from './a1/index'
 import { logement } from './logement'
@@ -40,12 +41,13 @@ export const lectures: Partial<Record<A2Unit | keyof typeof a1Readings,Lecture[]
 }
 
 export function readingBank(unit:string) {
+  if (unit==='salutations') return greetingReadings
   return lectures[unit as keyof typeof lectures]
 }
 
 export const formats = ['qcm_texte','qcm_image','lignes'] as const
 export function readingFormats(unit:string) {
-  return plannedIllustrations(unit) ? formats.filter(mode => mode !== 'qcm_image') : formats
+  return unit==='salutations' || plannedIllustrations(unit) ? formats.filter(mode => mode !== 'qcm_image') : formats
 }
 export const formatNames = {qcm_texte:'QCM texte',qcm_image:'QCM image',lignes:'Phrase'} as const
 

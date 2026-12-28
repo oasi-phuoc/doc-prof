@@ -48,7 +48,7 @@ export function scenePool(unit:string,index:number,advanced:boolean):Pool {
     const pending = plannedIllustrations(unit)
     const questions = questionsOf(lecture, advanced).map(([prompt,model,...choices],i) => {
       const q = question([prompt,...choices],lecture[advanced ? 2 : 1],formats[i%formats.length])
-      if (pending) return {
+      if (unit==='salutations' || pending) return {
         ...q, images: undefined, answer: model.replace('~', choices[0]),
         initial: i % 2 ? 'lignes' as const : 'qcm_texte' as const,
       }

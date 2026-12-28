@@ -60,7 +60,8 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     const items: FleOption[] = types.map(type => ({
       id: type.id, type, label: type.label, category: type.category,
       section: type.category === 'Vocabulaire' ? pages : 'Tu et vous',
-      ...(type.category === 'Vocabulaire' && {label:'J’apprends les mots',options:{part:'lexique' as const,view:'lexique' as const}}),
+      ...(type.category === 'Vocabulaire' ? {label:'J’apprends les mots',options:{part:'lexique' as const,view:'lexique' as const}}
+        : type.kind==='page' ? {options:{part:type.greeting==='politesse'?'theorie' as const:'grammaire' as const,greeting:type.greeting}} : {}),
     }))
     for (const part of ['objectifs','guide'] as const) {
       items.push({id:part, type:anchor, category:'Vocabulaire', section:pages, label:parts[part], guide:part==='guide', options:{part}})
@@ -77,10 +78,16 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     }
     const supplements = lessonSupplements(topic)
     for (const [id, [category, label]] of Object.entries(greetingExercises)) {
+      // Les anciens compléments sont toujours lisibles dans une fiche enregistrée.
+      if ((category==='Grammaire' || category==='Communication') && block.exerciseType!==id) continue
       const supplement = supplements.find(entry => entry.type.id === id)!
       const section = category === 'Vocabulaire' ? 'Les salutations' : category === 'Grammaire'
         ? 'Tu et vous' : category === 'Communication' ? skills : situations
       items.push({id, type:supplement.type, category, label, section, supplement})
+    }
+    for (const skill of ['CO','CE','PO','PE'] as const) {
+      items.push({id:skill,label:parts[skill],type:anchor,category:'Communication',section:skills,skill,
+        options:{part:skill,...(skill!=='CO' && {scenario:0}),...(skill==='PE' && writingVersion(unit))}})
     }
     return items
   }
@@ -179,6 +186,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
 
 function activeChoice(items:FleOption[], block:ExerciseBlock) {
   const d = block.fleDossier
+  if (d?.greeting) return items.find(item=>item.options?.greeting===d.greeting)
   if (d?.fide) return items.find(item=>item.options?.fide===d.fide)
   if (!d || (d.part === 'grammaire' && block.topic.startsWith('fle-b1-'))) return items.find(item=>item.id === block.exerciseType)
   if (d.training) {

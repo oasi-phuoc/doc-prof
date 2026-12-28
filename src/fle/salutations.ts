@@ -7,6 +7,8 @@ export const greetingPages = [
   ['relier', 'Relier les expressions aux personnes', 'Grammaire'],
   ['ordre', 'Remettre les mots dans l’ordre', 'Grammaire'],
   ['completer', 'Compléter deux dialogues', 'Grammaire'],
+  ['pronom', 'Choisir entre tu et vous', 'Grammaire'],
+  ['conversation', 'Comprendre un dialogue', 'Grammaire'],
 ] as const
 export type GreetingPage = typeof greetingPages[number][0]
 

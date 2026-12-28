@@ -7,3 +7,7 @@ export function Dialogue({ text }: { text: string }) {
     </p>)}
   </div>
 }
+
+export function Turn({children}:{children:React.ReactNode}) {
+  return <p className="fle-dialogue-line"><span aria-hidden="true">–</span><span>{children}</span></p>
+}

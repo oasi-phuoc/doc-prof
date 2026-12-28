@@ -62,7 +62,7 @@ export function dossierSteps(lesson: Course, unit: string, options: Options) {
   const steps = options.step ? [options.step] : plan(lesson, unit, options)
   // La fiche et les deux faces partagent la même configuration de PO.
   if (options.training || options.view && options.step) return steps
-  if (!options.view) return oralArt(unit) ? withRoleCards(steps) : steps
+  if (!options.view) return (unit==='salutations' || oralArt(unit)) ? withRoleCards(steps) : steps
   const selected = steps.filter(s => {
     switch (options.view) {
       case 'practice': return s.practice === 'words'
@@ -211,6 +211,9 @@ export function canDraw(options: Options) {
 export function redrawDossier(options: Options, seed: number, trackCount: number, target?: string, unit = '') {
   if (!canDraw(options)) return options
   const single = options.training?.subject!=='vocabulaire' && !options.step && target?.startsWith('fle:') ? target.slice(4) : undefined
+  if (options.greeting || unit==='salutations' && options.part==='CO') {
+    return {...options,draw:(options.draw ?? 0)+1}
+  }
   const previous = (single && options.draws?.[single]) || options.draw || 0
   const draw = Math.abs(seed) % 2147483646 + 1
   const track = options.track ?? 0

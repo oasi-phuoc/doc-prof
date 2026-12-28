@@ -1,3 +1,4 @@
+import { greetingArt } from '../salutations-texts'
 import { renderActivityWords } from '@/components/sheet-copy'
 import { scenePool } from '../comprehension/scenarios'
 import { FleQuestions } from '../comprehension/QuestionList'
@@ -61,7 +62,7 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
   const source = document ?? writing
   // Certaines PE ont un support indépendant de la lecture du même numéro.
   const linked = writing && readingBank(unit)?.[index]?.[0] === writing[0]
-  const illustration = source && (document || linked) && readingScene(source[0])
+  const illustration = unit==='salutations' ? greetingArt(index) : source && (document || linked) && readingScene(source[0])
   const advanced = options.advanced
   const scene = source ? undefined : production(scenarios(unit)[index],advanced)
   const title = source ? source[0] : scene!.title
@@ -78,7 +79,10 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
       {writing?.[7] && <img className="fd-writing-clock"
         src={`/lib/images/grammaire/fle/supports/horloge-${writing[7]}.webp`}
         alt="Lisez la petite aiguille bleue pour les heures et la grande aiguille orange pour les minutes."/>}
-      {content}
+      {unit==='salutations' ? <span className="gs-speakers">{content.split('\n').map((line,i)=>{
+        const [speaker,text]=line.replace(/(\d) h\b/g,'$1\u00a0h').split(' — ')
+        return <span key={i}><b>{speaker}</b><span>–</span><span>{text}</span></span>
+      })}</span> : content}
     </p>
     {writing ? <Writing task={writing[advanced ? 5 : 3]} response={writing[advanced ? 6 : 4]}
       advanced={!!advanced} correction={correction}/> : reading ? <>

@@ -25,7 +25,7 @@ export function ScenarioFields({options,unit,level,update}:{
         const scenario = value === 'original' ? undefined : Number(value)
         update({...options,scenario,track:scenario!=null && supports[unit]?.[scenario] ? scenario : undefined})
       }}>
-      {oral && <option value="original">Jeu de rôles du sous-thème</option>}
+      {oral && unit!=='salutations' && <option value="original">Jeu de rôles du sous-thème</option>}
       {bank.map(([title],i)=><option key={i} value={i}>{i+1}. {title}</option>)}
     </SelectBox>}
     {(options.part === 'CE' || options.part === 'PE') && <SelectBox label="Niveau de l’écrit"

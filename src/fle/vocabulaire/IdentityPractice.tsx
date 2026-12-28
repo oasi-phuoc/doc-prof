@@ -1,3 +1,4 @@
+import { Turn } from '../enchante/Dialogue'
 import { libelleMot } from './articles'
 import { classList, objectPath } from './identite'
 import { Blank, type Answers } from './Blank'
@@ -21,7 +22,7 @@ export function SpellSheet({ correction }: Answers) {
   return <>
     <div className="iv-intro"><img src={objectPath('badge')} alt=""/>
       <div><h3>À l’accueil du cours</h3>
-        <p>– Votre prénom, s’il vous plaît ?</p><p>– Noé.</p><p>– Vous pouvez épeler ?</p><p>– N, O, E accent aigu.</p></div></div>
+        <Turn>Votre prénom, s’il vous plaît ?</Turn><Turn>Noé.</Turn><Turn>Vous pouvez épeler ?</Turn><Turn>N, O, E accent aigu.</Turn></div></div>
     <section className="iv-list"><h3>Du prénom aux lettres</h3>
       <p><b>Sara</b>　S · A · R · A　　Sans H à la fin.</p>
       <p><b>Lina</b>　L · I · N · A　　Avec un N.</p>

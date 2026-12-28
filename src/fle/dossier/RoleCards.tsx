@@ -1,3 +1,4 @@
+import { greetingGames } from '../scenarios/salutations'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { chapter, type Face } from './parcours'
 import { drawContent } from './draw'
@@ -61,7 +62,7 @@ export function scenarioPlay(face: Face) {
   const {unit,options} = face
   const scenario = options.scenario ?? 0
   const {title,content,questions} = production(scenarios(unit)[scenario],options.advanced)
-  const {image,goal,missions} = oralGame(title)
+  const {image,goal,missions} = unit==='salutations' ? greetingGames[scenario] : oralGame(title)
   const art = scenarioArt(unit,scenario,title) ?? oralArt(image ?? unit)
   const speakers = (options.draw ?? 0) % 2 ? 'BA' : 'AB'
   const scene = art ? {

@@ -2,6 +2,7 @@ import { lexiconOrder } from './worksheet'
 import { GroupDownload } from '../vocabulaire/AudioGroupe'
 import { Ecoute } from './Ecoute'
 import { libelleMot } from '../vocabulaire/articles'
+import { exchangeCapacity, exchanges, listeningSet } from '../salutations-bank'
 import { CardOptions } from './CardOptions'
 import { oralArt } from './oral-art'
 import { createRng, randomSeed, shuffle } from '@/math/rng'
@@ -300,7 +301,7 @@ export function Reglages({ lesson, unit, options, update, peer }: {
   peer?: Training['peer'], lesson: Course, unit: string, options: Options, update: (next: Options) => void
 }) {
   const { part, training } = options
-  const audio = part === 'CO' || part === 'all' ? supportCO(unit,options.track) : undefined
+  const audio = unit!=='salutations' && (part === 'CO' || part === 'all') ? supportCO(unit,options.track) : undefined
   const sequence = training?.sequence
   const id = training?.ids?.[0]
   const [warning, setWarning] = useState(false)
@@ -315,6 +316,26 @@ export function Reglages({ lesson, unit, options, update, peer }: {
     }
     setWarning(false)
     update({...options,words})
+  }
+  if (unit==='salutations' && part==='CO') return <div className="fd-editor">
+    {listeningSet(options.draw).clips.map((clip,i)=><section key={clip.src}>
+      <p>Dialogue {i+1} · {clip.label}</p>
+      <audio controls preload="none" src={clip.src} aria-label={'Dialogue '+(i+1)} style={{width:'100%'}}/>
+    </section>)}
+  </div>
+  if (options.greeting) {
+    const {greeting}=options
+    if (greeting!=='relier' && greeting!=='pronom') return null
+    const min=greeting==='relier'?2:1, max=greeting==='relier'?12:exchanges.length
+    const value=options.practiceQuantity ?? (greeting==='relier'?6:exchangeCapacity)
+    const set=(n:number)=>Number.isFinite(n) && update({...options,practiceQuantity:Math.max(min,Math.min(max,Math.round(n)))})
+    return <div className="fd-editor"><div className="fd-quantity">
+      <span>Nombre de questions</span>
+      <button type="button" aria-label="Retirer une question" disabled={value<=min} onClick={()=>set(value-1)}>−</button>
+      <NumberEntry className="pill-input" aria-label="Nombre de questions" min={min} max={max} step={1}
+        value={value} onChange={e=>set(e.currentTarget.valueAsNumber)}/>
+      <button type="button" aria-label="Ajouter une question" disabled={value>=max} onClick={()=>set(value+1)}>+</button>
+    </div>{greeting==='pronom' && <p>{exchangeCapacity} questions par feuille au maximum.</p>}</div>
   }
   return <>
     {!training && part==='grammaire' && <PracticeSettings unit={unit} quantity={options.practiceQuantity}
@@ -332,7 +353,7 @@ export function Reglages({ lesson, unit, options, update, peer }: {
       <option value="progressif">Retrait progressif</option>
       <option value="autonome">Autonomie</option>
     </SelectBox>}
-    {(part==='all' || part==='PO') && oralArt(unit) &&
+    {(part==='all' || part==='PO') && (unit==='salutations' || oralArt(unit)) &&
       <CardOptions lesson={lesson} unit={unit} options={options}/>}
     {audio && <>
       {supports[unit].length > 1 && <SelectBox label="Écoute" value={String(options.track ?? 0)}

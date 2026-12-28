@@ -1,3 +1,4 @@
+import { GreetingListening } from '../GreetingListening'
 import { consignesCO } from '../vocabulaire/annonces'
 import { illustratedCard } from '../vocabulaire/dessins'
 import { libelleMot } from '../vocabulaire/articles'
@@ -14,7 +15,7 @@ import { isInvitationUnit } from './invitations'
 import { HomeTask } from './HomeTask'
 import { GrammarTheory, LessonObjectives } from './LessonSections'
 import { Lexicon } from './Lexicon'
-import { GreetingSheet } from '../Salutations'
+import { GreetingSheet, Salutations } from '../Salutations'
 import { VocabulaireA1 } from '../entrainement/VocabulaireA1'
 import { definitionsPerPage, chapter, parts, vocabulary, wordsPerPage, type Face } from './parcours'
 import { WordCards, SelectedPractice } from './WordCards'
@@ -62,6 +63,9 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
     </article>
   }
   if (unit === 'salutations') {
+    if (part==='CO') return frame(<GreetingListening seed={options.draw} correction={correction}/>)
+    if (options.greeting) return <Salutations page={options.greeting} correction={correction}
+      seed={options.draw} quantity={options.practiceQuantity} index={index}/>
     if (face.session) return <VocabulaireA1 face={face} cards={words.map(describe)} correction={correction} exerciseNumbers={exerciseNumbers}/>
     return frame(<GreetingSheet face={face} words={words} lexiconHeading={lexiconHeading}/>)
   }

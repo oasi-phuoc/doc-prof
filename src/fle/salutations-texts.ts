@@ -1,0 +1,88 @@
+import type { Lecture, Question } from './lectures/bank'
+import type { Ecrit } from './ecriture/bank'
+import { roleImage } from './salutations-bank'
+
+type Support = {
+  title:string, art:string, alt:string, turns:string[], extra:string[],
+  questions:Question[],
+  task:string, example:string, advanced:string, model:string
+}
+const texts:Support[]=[
+  {
+    title:'Un stylo avant le cours',art:'materiel',alt:'Un camarade tend un stylo à une élève.',
+    turns:['Inès — Salut, Hugo ! Tu vas bien ?','Hugo — Oui, merci. Et toi ?','Inès — Ça va. Tu as un stylo pour moi ?','Hugo — Oui, tiens ! Le cours commence à 10 h.'],
+    extra:['Inès — Merci ! Je te le rends à midi.','Hugo — D’accord. On mange ensemble après le cours ?','Inès — Oui, à la cantine !'],
+    questions:[
+      ['Qui dit « Salut » ?','~ dit « Salut ».','Inès','Hugo','Le professeur'],
+      ['Comment va Hugo ?','Il va bien.','Bien','Mal','Il ne le dit pas'],
+      ['Que demande Inès ?','Elle demande un stylo.','Un stylo','Une gomme','Un livre'],
+      ['À quelle heure commence le cours ?','Il commence à 10 h.','À 10 h','À 11 h','À midi'],
+      ['Quel mot montre que les amis se tutoient ?','Le mot « tu ».','Tu','Merci','Oui'],
+      ['Quand Inès rend-elle le stylo ?','À midi.','À midi','À 9 h','À 14 h'],
+      ['Où vont-ils manger ?','À la cantine.','À la cantine','Au café','À la maison'],
+    ],
+    task:'Écris à Hugo. Salue-le, remercie-le pour le stylo et dis-lui au revoir.',
+    example:'Salut, Hugo ! Merci pour le stylo. À demain !',
+    advanced:'Écris à Hugo. Salue-le et remercie-le. Indique quand tu lui rends le stylo. Propose un lieu pour manger ensemble. Termine le message.',
+    model:'Salut, Hugo ! Merci pour ton stylo. Je te le rends à midi. On mange à la cantine ? À tout à l’heure !',
+  },{
+    title:'Un appel au cabinet',art:'consultation',alt:'Un patient téléphone au cabinet médical.',
+    turns:['Secrétaire — Cabinet du Parc, bonjour !','Alex — Bonjour, Madame. Je voudrais un rendez-vous.','Secrétaire — Mardi à 9 h, vous êtes libre ?','Alex — Oui, merci. Au revoir, Madame !'],
+    extra:['Secrétaire — Un instant, Monsieur. Vous avez notre adresse ?','Alex — Non, je vous écoute.','Secrétaire — Rue du Lac, au numéro 6. Bonne journée !'],
+    questions:[
+      ['Qui répond au téléphone ?','La secrétaire répond.','La secrétaire','Le médecin','Un voisin'],
+      ['Comment Alex salue-t-il la secrétaire ?','Il dit « Bonjour, Madame. »','Bonjour, Madame.','Salut, Léa !','Bonsoir, Monsieur.'],
+      ['Que demande Alex ?','Il demande un rendez-vous.','Un rendez-vous','Un document','Un médicament'],
+      ['Quand Alex peut-il venir ?','Mardi à 9 h.','Mardi à 9 h','Mardi à 10 h','Lundi à 9 h'],
+      ['Quel pronom la secrétaire utilise-t-elle pour Alex ?','Elle utilise « vous ».','Vous','Tu','Elles'],
+      ['Quelle est l’adresse du cabinet ?','Rue du Lac 6.','Rue du Lac 6','Rue du Parc 6','Rue du Lac 9'],
+      ['Que souhaite la secrétaire à Alex ?','Une bonne journée.','Une bonne journée','Un bon week-end','Une bonne soirée'],
+    ],
+    task:'Écrivez à la secrétaire. Saluez-la, confirmez le jour et l’heure. Terminez poliment.',
+    example:'Bonjour, Madame. Je confirme mon rendez-vous de mardi à 9 h. Merci et bonne journée ! Alex',
+    advanced:'Écrivez à la secrétaire. Saluez-la et confirmez le rendez-vous. Vérifiez l’adresse, remerciez-la et signez.',
+    model:'Bonjour, Madame. Je viens mardi à 9 h. Le cabinet est bien rue du Lac 6 ? Merci pour votre aide. Bonne journée ! Alex',
+  },{
+    title:'Une invitation au café',art:'a1-l03',alt:'Deux amis discutent autour d’une table.',
+    turns:['Léo — Coucou, Sofia ! Comment ça va ?','Sofia — Bien, merci. Et toi ?','Léo — Très bien. Tu viens à mon anniversaire samedi ?','Sofia — Oui, avec plaisir. Merci, Léo !'],
+    extra:['Léo — On se retrouve chez moi à 16 h.','Sofia — Je peux venir avec ma sœur ?','Léo — Oui, bien sûr ! À samedi !'],
+    questions:[
+      ['Quel mot Léo utilise-t-il pour saluer Sofia ?','Il dit « Coucou ».','Coucou','Bonjour, Madame','Bonsoir'],
+      ['Comment va Sofia ?','Elle va bien.','Bien','Mal','Elle ne le dit pas'],
+      ['Qui fête son anniversaire ?','Léo.','Léo','Sofia','Une voisine'],
+      ['Quel jour a lieu la fête ?','Samedi.','Samedi','Dimanche','Vendredi'],
+      ['Quelle est la réponse de Sofia ?','Elle accepte.','Elle accepte','Elle refuse','Elle hésite'],
+      ['Où est la fête ?','Chez Léo.','Chez Léo','Chez Sofia','Au parc'],
+      ['Avec qui Sofia veut-elle venir ?','Avec sa sœur.','Sa sœur','Son frère','Son amie'],
+    ],
+    task:'Réponds à Léo par message. Salue-le, accepte son invitation et dis-lui à samedi.',
+    example:'Coucou, Léo ! Merci pour ton invitation. Je viens avec plaisir. À samedi !',
+    advanced:'Écris à Léo. Salue-le et remercie-le. Confirme l’heure et le lieu. Précise qui vient avec toi. Termine le message.',
+    model:'Salut, Léo ! Merci pour ton invitation. Je viens chez toi samedi à 16 h avec ma sœur. À samedi !',
+  },{
+    title:'Au guichet de la gare',art:'billets',alt:'Un voyageur demande un billet au guichet.',
+    turns:['Voyageur — Bonjour, Madame. Un billet pour Sion, s’il vous plaît.','Employée — Bonjour, Monsieur. Un aller simple ?','Voyageur — Oui, merci. Le train part à quelle heure ?','Employée — À 11 h. Bon voyage !'],
+    extra:['Voyageur — Merci. Vous pouvez me dire la voie ?','Employée — La voie 3, juste en face.','Voyageur — Merci beaucoup. Au revoir !'],
+    questions:[
+      ['Où se passe le dialogue ?','À la gare.','À la gare','À l’école','À la poste'],
+      ['Comment le voyageur salue-t-il l’employée ?','Il dit « Bonjour, Madame. »','Bonjour, Madame.','Salut !','Bonsoir, Monsieur.'],
+      ['Où va le voyageur ?','Il va à Sion.','À Sion','À Bex','À Genève'],
+      ['À quelle heure part le train ?','À 11 h.','À 11 h','À midi','À 10 h'],
+      ['Que souhaite l’employée au voyageur ?','Un bon voyage.','Un bon voyage','Une bonne nuit','Un bon repas'],
+      ['De quelle voie part le train ?','De la voie 3.','Voie 3','Voie 2','Voie 4'],
+      ['Quels mots terminent le dialogue ?','Au revoir !','Au revoir !','À demain !','À bientôt !'],
+    ],
+    task:'Écrivez au guichet. Saluez la personne, demandez un billet pour Sion et remerciez-la.',
+    example:'Bonjour, Madame. Je voudrais un aller simple pour Sion, s’il vous plaît. Merci beaucoup !',
+    advanced:'Écrivez au service de la gare. Saluez la personne, indiquez le trajet et l’heure. Demandez de confirmer la voie. Terminez poliment.',
+    model:'Bonjour, Madame. Je vais à Sion avec le train de 11 h. Pouvez-vous confirmer la voie 3 ? Merci et bonne journée !',
+  },
+]
+export const greetingReadings:Lecture[]=texts.map(({title,turns,extra,questions})=>
+  [title,turns.join('\n'),[...turns,...extra].join('\n'),...questions])
+export const greetingWriting:Ecrit[]=texts.map(({title,turns,extra,task,example,advanced,model})=>
+  [title,turns.join('\n'),[...turns,...extra].join('\n'),task,example,advanced,model])
+export function greetingArt(index:number):[string,string] {
+  const {art,alt}=texts[index]
+  return [roleImage(art),alt]
+}

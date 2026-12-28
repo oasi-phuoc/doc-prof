@@ -25,7 +25,8 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
   const words = before?.words ?? saved?.words
   const fleDossier = initial && {
     ...initial, words, track:before?.track, advanced:before?.advanced,
-    ...(initial.part==='grammaire' && !initial.training && {practiceQuantity:before?.practiceQuantity}),
+    ...((initial.greeting || unit && unitFor(unit)==='salutations' && initial.part==='CO') && {draw:randomSeed()}),
+    ...(initial.part==='grammaire' && !initial.training && initial.greeting===before?.greeting && {practiceQuantity:before?.practiceQuantity}),
     questions: before?.part === initial.part ? before.questions : undefined,
     ...(initial.scenario != null && {scenario:initial.part === 'CO' ? before?.track ?? 0 :
       (before?.scenario ?? before?.track ?? 0) % scenarioCount(unit ? unitFor(unit) || unit.topic : item.type.topic, initial.part)}),
@@ -133,7 +134,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
       patch.fleDossier!.draw = randomSeed() % 2147483646 + 1
     }
     // Sans numéro, la PO reprend le jeu original du sous-thème.
-    if (patch.fleDossier && id === 'PO' && scenario == null) {
+    if (patch.fleDossier && id === 'PO' && scenario == null && menu.unit!=='salutations') {
       const previous = block.fleDossier
       patch.fleDossier = {...patch.fleDossier, scenario:undefined, track:undefined,
         ...(previous?.part==='PO' && previous.scenario==null && {draw:previous.draw,draws:previous.draws})}
@@ -166,7 +167,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     const options:Options = {...patch.fleDossier, group:randomSeed(),
       track:track ?? patch.fleDossier.track, advanced:advanced ?? patch.fleDossier.advanced}
     // Un onglet par activité, avec toutes ses feuilles et un tirage commun.
-    if (options.fide || training?.subject==='vocabulaire' || options.view==='explanation' || options.view==='lexique')
+    if (options.greeting || options.fide || training?.subject==='vocabulaire' || options.view==='explanation' || options.view==='lexique')
       return [{...config,fleDossier:options}]
     return dossierSteps(activity.lesson,unitFor(activity),options).filter(step=>!step.cardSide).map(step=>({
       ...config, fleDossier:{...options,step},
@@ -202,11 +203,15 @@ export function comprehensionPicks(menu:FleMenu, block:ExerciseBlock, skill:NonN
         const start = block.fleDossier?.scenario ?? block.fleDossier?.track ?? 0
         const total = scenarioCount(menu.unit || menu.topic, skill)
         for (let i=0; i<total; i++) picks.push({id,scenario:(start+i)%total})
-        if (skill==='PO') {
+        if (skill==='PO' && menu.unit!=='salutations') {
           if (block.fleDossier?.part==='PO' && block.fleDossier.scenario==null) picks.unshift({id})
           else picks.push({id})
         }
       } else {
+        if (menu.unit==='salutations') {
+          picks.push({id})
+          continue
+        }
         const available = supports[menu.unit] ?? []
         available.forEach((_,i)=>{
           const start = block.fleDossier?.scenario ?? block.fleDossier?.track ?? 0

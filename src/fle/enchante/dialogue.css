@@ -7,3 +7,4 @@
 .fle-registration .fle-turns { margin-top: 3mm; }
 .fle-registration .fle-turns > p { margin: 0; }
 .fle-activity .fle-turns { font-size: 12.5pt; line-height: 1.32; }
+.fle-dialogue-line { display:grid; grid-template-columns:1em minmax(0,1fr); align-items:baseline; }

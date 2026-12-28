@@ -48,7 +48,8 @@ export function numberFleActivities(sheets:WorksheetPage[]) {
     const greeting = !face && activity?.kind==='page' ? activity.greeting : undefined
     const b1 = activity?.kind==='b1' ? activity.part : undefined
     if (b1==='words' || greeting==='lexique') return {...sheet,fleNumbering:{title:'Vocabulaire'}}
-    if (b1==='point' || greeting==='politesse' || face?.part==='theorie') return {...sheet,fleNumbering:{title:'Notion de grammaire'}}
+    if (face?.options.greeting==='politesse' || greeting==='politesse') return {...sheet,fleNumbering:{title:'Théorie · La politesse'}}
+    if (b1==='point' || face?.part==='theorie') return {...sheet,fleNumbering:{title:'Notion de grammaire'}}
     if (face?.part==='lexique') return {...sheet,fleNumbering:{title:stepTitle({...face,count:1})}}
     const part = b1==='practice' ? 'vocabulaire' : greeting ? 'grammaire' : face?.part
     if (part!=='vocabulaire' && part!=='grammaire') return sheet

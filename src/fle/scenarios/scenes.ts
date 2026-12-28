@@ -1,3 +1,4 @@
+import { greetingGames } from './salutations'
 import { suites } from './ecoutes'
 import { apresEcoute } from './suite'
 import { contextes } from './contextes'
@@ -24,6 +25,7 @@ export function production(scene:Scene, advanced = false) {
 
 export const sceneCount = 20
 export function scenarios(unit:string):Scene[] {
+  if (unit === 'salutations') return greetingGames.map(game=>game.scene)
   if (unit === 'identite') return identite
   const context = contextes[unit as keyof typeof contextes]
   if (!context) return []

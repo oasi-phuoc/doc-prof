@@ -1,3 +1,4 @@
+import { Turn } from '../enchante/Dialogue'
 import { libelleMot } from './articles'
 import { Photo } from './FamilyPicture'
 import { Blank, type Answers } from './Blank'
@@ -104,9 +105,9 @@ export function AskSheet({ correction }: Answers) {
   return <>
     <div className="fv-example">
       <Photo id="leo"/><div><h3>À la fête de quartier</h3>
-        <p>– Mila, qui est ce jeune homme ?</p>
-        <p>– C’est mon frère. Il s’appelle Léo.</p>
-        <p>– Il est marié ?</p><p>– Non, il est en couple avec Ana.</p>
+        <Turn>Mila, qui est ce jeune homme ?</Turn>
+        <Turn>C’est mon frère. Il s’appelle Léo.</Turn>
+        <Turn>Il est marié ?</Turn><Turn>Non, il est en couple avec Ana.</Turn>
       </div>
     </div>
     <section className="fv-list">

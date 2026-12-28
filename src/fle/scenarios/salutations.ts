@@ -1,0 +1,78 @@
+import type { Scene } from './scenes'
+import type pictures from '../dossier/oral-art.json'
+
+// Les deux rôles suivent la position des personnes sur l’image, de gauche à droite.
+// L’information que le partenaire doit découvrir reste sur sa carte.
+type Player = [role:string,task:string,cue:string]
+type Play = [pronoun:'Tu'|'Vous',title:string,image:keyof typeof pictures,context:string,goal:string,left:Player,right:Player]
+const plays:Play[]=[
+  ['Tu','Un camarade en classe','materiel','Deux amis se retrouvent avant le cours. Il manque un stylo.','Trouver un stylo pour le cours.',
+    ['L’élève','Salue ton ami et demande un stylo. Remercie-le.','Salut, tu as un stylo ?'],
+    ['Le camarade','Réponds à ton amie. Prête ton stylo jusqu’à midi.','Salut ! Oui, je te le prête.']],
+  ['Vous','Un premier badge','identite','Une élève vient chercher son badge à l’accueil.','Vérifier le prénom et prendre congé.',
+    ['L’agent','Accueille la visiteuse. Demande son prénom et tends le badge.','Bonjour, Madame. Votre prénom, s’il vous plaît ?'],
+    ['La visiteuse','Salue l’agent et donne ton prénom. Vérifie le badge et remercie-le.','Bonjour, Monsieur. Je m’appelle Inès.']],
+  ['Tu','Un repas partagé','troisRepas','Deux amis se retrouvent pour manger.','Proposer un plat et répondre à l’invitation.',
+    ['L’hôte','Salue ton ami. Propose des pâtes et souhaite-lui bon appétit.','Salut, tu veux des pâtes ?'],
+    ['L’ami','Demande des nouvelles. Accepte les pâtes et remercie ton ami.','Salut ! Comment tu vas ?']],
+  ['Vous','Une veste à essayer','a1-l10','Une cliente cherche une veste. Elle entre dans un magasin.','Demander à essayer la veste.',
+    ['La cliente','Salue le vendeur. Demande à essayer une veste bleue.','Bonjour, Monsieur. Je peux essayer cette veste ?'],
+    ['Le vendeur','Accueille la cliente. Indique la cabine à droite et prends congé.','Bonjour, Madame. Bien sûr, la cabine est à droite.']],
+  ['Tu','Une place libre','vieClasse','Deux élèves se connaissent. Le cours commence bientôt.','Trouver une place à côté de sa camarade.',
+    ['L’élève','Salue ta camarade et demande si la place est libre.','Salut, je peux m’asseoir ici ?'],
+    ['La camarade','Salue ton ami et propose la chaise. Demande de ses nouvelles.','Salut ! Oui, viens. Ça va ?']],
+  ['Vous','Un vélo à réparer','metiers','Une cliente apporte un vélo au garage.','Savoir quand revenir chercher le vélo.',
+    ['La cliente','Salue le mécanicien et demande quand revenir.','Bonjour, Monsieur. Mon vélo sera prêt quand ?'],
+    ['Le mécanicien','Accueille la cliente et propose demain à 14 h.','Bonjour, Madame. Vous pouvez venir demain ?']],
+  ['Tu','Un appel entre amis','a1-l07','Deux amis se téléphonent à la sortie du cours.','Choisir un lieu pour se retrouver.',
+    ['L’ami','Salue ton amie et demande où elle est. Propose la gare.','Allô, salut ! Tu es où ?'],
+    ['L’amie','Réponds et propose plutôt de venir devant l’école.','Salut ! Je suis devant l’école.']],
+  ['Vous','Des pommes au marché','marche','Un client arrive au marché du quartier.','Acheter des pommes et dire au revoir.',
+    ['Le client','Salue la vendeuse et demande deux pommes.','Bonjour, Madame. Deux pommes, s’il vous plaît.'],
+    ['La vendeuse','Salue le client. Donne le prix et souhaite une bonne journée.','Bonjour, Monsieur. Ça fait deux francs.']],
+  ['Tu','Une sortie samedi','a1-l03','Deux amis se parlent à la terrasse d’un café.','Organiser une rencontre samedi.',
+    ['L’ami','Salue ton amie et propose une promenade samedi matin.','Coucou ! Tu es libre samedi matin ?'],
+    ['L’amie','Réponds à la salutation. Propose plutôt samedi après-midi.','Salut ! Je travaille le matin.']],
+  ['Vous','Un billet pour Sion','billets','Un voyageur va au guichet de la gare.','Acheter un billet et vérifier l’heure.',
+    ['Le voyageur','Salue l’employée. Demande un billet pour Sion et l’heure du départ.','Bonjour, Madame. Un billet pour Sion, s’il vous plaît.'],
+    ['L’employée','Salue le client. Indique le départ à midi. Souhaite un bon voyage.','Bonjour, Monsieur. Le train part à midi.']],
+  ['Tu','Un pique-nique entre amies','piqueNiqueA2','Deux amies se retrouvent au parc.','Prendre des nouvelles et proposer à boire.',
+    ['La première amie','Salue ton amie et demande comment elle va.','Coucou ! Tu vas bien ?'],
+    ['La deuxième amie','Réponds et propose du jus. Demande aussi des nouvelles.','Salut ! Très bien. Et toi ?']],
+  ['Vous','Une arrivée à l’hôtel','a1-l17','Une voyageuse arrive le soir avec sa valise.','Retrouver la chambre réservée.',
+    ['La voyageuse','Salue le réceptionniste. Donne ton nom et demande la chambre.','Bonsoir, Monsieur. Je m’appelle Anna Rey.'],
+    ['Le réceptionniste','Accueille la voyageuse. Indique la chambre 8. Souhaite une bonne nuit.','Bonsoir, Madame. Bienvenue !']],
+  ['Tu','Après le cours','campus','Deux amis se croisent devant l’école.','Se saluer et décider où aller.',
+    ['L’étudiante','Salue ton ami. Propose de réviser à la bibliothèque.','Salut ! Tu viens à la bibliothèque ?'],
+    ['L’étudiant','Salue ton amie. Dis que tu dois rentrer. Propose demain.','Salut ! Je dois rentrer maintenant.']],
+  ['Vous','Une livraison','adresse','Un livreur appelle une cliente depuis la rue.','Retrouver la bonne entrée.',
+    ['Le livreur','Salue la cliente et demande son numéro de rue.','Bonjour, Madame. Je suis le livreur.'],
+    ['La cliente','Salue le livreur et donne le numéro 6. Remercie-le.','Bonjour, Monsieur. Je suis au numéro 6.']],
+  ['Tu','Le ménage à deux','quotidien','Deux colocataires se retrouvent dans la cuisine.','Se répartir deux tâches avant de partir.',
+    ['La colocataire','Salue ton ami et propose de cuisiner.','Salut ! Je prépare le repas. Et toi ?'],
+    ['Le colocataire','Salue ton amie. Propose de nettoyer puis dis à ce soir.','Salut ! Je fais le ménage.']],
+  ['Vous','Une inscription au centre','inscription','Une personne s’inscrit à un cours.','Présenter un document et terminer poliment.',
+    ['La visiteuse','Salue le secrétaire et présente ta carte.','Bonjour, Monsieur. Voici ma carte.'],
+    ['Le secrétaire','Accueille la visiteuse. Confirme le cours vendredi.','Bonjour, Madame. Merci pour votre carte.']],
+  ['Tu','Un cours de danse','salsaA2','Deux amis se retrouvent pour une soirée de danse.','Inviter une amie à danser.',
+    ['Le danseur','Salue ton amie et propose une danse.','Salut, tu veux danser ?'],
+    ['La danseuse','Réponds et propose de commencer après une pause.','Coucou ! Oui, dans cinq minutes.']],
+  ['Vous','Au cabinet médical','consultation','Un patient téléphone au cabinet pour la première fois.','Fixer un rendez-vous et prendre congé.',
+    ['Le patient','Salue la personne au téléphone et demande un rendez-vous.','Bonjour, Madame. Vous avez une place demain ?'],
+    ['La secrétaire','Salue le patient. Propose jeudi à 10 h. Confirme son choix.','Bonjour, Monsieur. Jeudi à 10 h, ça va ?']],
+  ['Tu','Des retrouvailles en famille','a1-l02','Un frère et sa sœur regardent un album après plusieurs mois.','Se donner des nouvelles de la famille.',
+    ['Le frère','Salue ta sœur et demande des nouvelles de votre père.','Salut ! Comment va papa ?'],
+    ['La sœur','Salue ton frère, réponds et demande de ses nouvelles.','Salut ! Papa va bien. Et toi ?']],
+  ['Vous','Un formulaire à signer','etatCivil','Une visiteuse arrive au bureau de la commune.','Faire signer le formulaire.',
+    ['L’employé','Accueille la visiteuse. Indique où signer et remercie-la.','Bonjour, Madame. Vous pouvez signer ici ?'],
+    ['La visiteuse','Salue l’employé. Vérifie où signer et dis au revoir.','Bonjour, Monsieur. Je signe ici ?']],
+]
+
+export const greetingGames=plays.map(([pronoun,title,image,content,goal,left,right])=>{
+  const scene:Scene=[title,content,'Pensez à terminer la conversation.',
+    ['Qui parle ?',[left[0],right[0].toLowerCase()].join(' et ')+'.'],
+    ['Tu ou vous ?',pronoun+'.'],
+    ['Comment terminer ?',pronoun==='Tu'?'À bientôt !':'Au revoir, bonne journée !'],
+    goal,left[2],'Répondez à votre partenaire.',right[2]]
+  return {scene,image,goal,missions:[left,right]}
+})
