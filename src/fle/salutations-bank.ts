@@ -1,3 +1,4 @@
+import type { Pool } from './comprehension/questions'
 import { createRng, shuffle } from '@/math/rng'
 import type { PhraseCategory } from '@/math/types'
 
@@ -210,41 +211,62 @@ export const exchanges:Exchange[] = [
 export const exchangeCapacity=8
 export const roleImage=(key:string)=>'/lib/images/grammaire/fle/roles/'+key+'.webp'
 
-type Dialogue = [title:string,image:string,turns:string[],questions:[string,string][]]
+type Alternative = [label:string, picture:string]
+type ReadingQuestion = [prompt:string, answer:string, correct:Alternative, other:Alternative, last:Alternative]
+type Dialogue = [title:string,image:string,turns:string[],questions:ReadingQuestion[]]
+
+const hello:Alternative=['Elle dit bonjour.','salutations/bonjour']
+const goodbye:Alternative=['Elle dit au revoir.','salutations/revoir']
+const thanks:Alternative=['Elle dit merci pour un cadeau.','salutations/merci']
+const register:ReadingQuestion=[
+  'Dans quel autre échange dit-on « vous » à une personne ?',
+  'Une cliente dit « vous » à un vendeur qu’elle ne connaît pas.',
+  ['Une cliente et un vendeur inconnu','roles/tenue'],['Un frère et sa sœur','roles/a1-l02'],['Deux amies au parc','roles/piqueNiqueA2'],
+]
 export const discussions:Dialogue[] = [
   ['Un premier cours','inscription',[
-    'Bonjour, Monsieur. Je suis Lina. C’est mon premier cours de français.',
-    'Bonjour, Madame. Bienvenue ! Vous avez votre carte ?',
-    'Oui, la voici. Le cours commence à quelle heure ?',
-    'À 9 heures, dans la salle 3.',
+    'Bonjour, Monsieur. Je suis Sara. C’est mon premier cours.',
+    'Bienvenue ! Vous avez votre carte de cours ?',
+    'Oui. Le cours commence à quelle heure ?',
+    'À 8 h 15, dans la salle 3.',
     'Merci. Comment vous appelez-vous ?',
     'Je m’appelle Paul. Je travaille à l’accueil.',
-    'Merci pour votre aide. Bonne journée !',
-    'Bonne journée à vous aussi !',
+    'Merci pour votre aide. Au revoir !',
+    'Au revoir, bonne journée !',
   ],[
-    ['Qui vient pour la première fois au cours ?','Lina.'],
-    ['Comment Lina salue-t-elle Paul ?','Bonjour, Monsieur.'],
-    ['Quel document Paul demande-t-il ?','La carte de Lina.'],
-    ['Où et quand commence le cours ?','Dans la salle 3, à 9 heures.'],
-    ['Les deux personnes se tutoient ou se vouvoient ? Relève un exemple.','Elles se vouvoient. Exemple · « Vous avez votre carte ? »'],
-    ['Que dit Lina avant de partir ?','Merci pour votre aide. Bonne journée !'],
+    ['Qui Sara salue-t-elle en arrivant ?','Elle salue un monsieur.',
+      ['Un monsieur','salutations/monsieur'],['Une dame','salutations/madame'],['Un garçon','vocabulaire/garcon']],
+    ['Quel document Paul demande-t-il ?','Il demande la carte de cours de Sara.',
+      ['Une carte de cours','identite/carte-sara'],['Un passeport','passeport'],['Une carte postale','vocabulaire/carte-postale']],
+    ['À quelle heure commence le cours ?','Le cours commence à 8 h 15.',
+      ['À 8 h 15','supports/horloge-8h15'],['À 9 h 45','supports/horloge-9h45'],['À 5 h 10','supports/horloge-5h10']],
+    ['Où travaille Paul ?','Paul travaille à l’accueil.',
+      ['À l’accueil','vocabulaire/bureau-information'],['À la pharmacie','pharmacie'],['Au guichet de la gare','guichet-de-gare']],
+    register,
+    ['Que fait Sara en partant ?','Elle dit au revoir.',goodbye,hello,['Elle lit un livre.','lire']],
   ]],
   ['Deux amies au parc','piqueNiqueA2',[
     'Coucou, Nora ! Comment tu vas ?',
     'Salut, Léa ! Je vais bien, merci. Et toi ?',
-    'Très bien ! Tu veux du jus de pomme ?',
+    'Très bien ! Tu veux du jus d’orange ?',
     'Oui, merci. Tu restes encore un peu ?',
-    'Non, je vais au travail à 14 heures.',
-    'D’accord. On se retrouve ici demain ?',
-    'Oui, à midi. À demain, Nora !',
-    'À demain ! Bon courage !',
+    'Non, je vais au travail à 14 h.',
+    'D’accord. On se retrouve demain ?',
+    'Oui, à 14 h 30. J’apporte des pommes.',
+    'Merci, Léa. À demain !',
   ],[
-    ['Qui dit « Coucou » ?','Léa.'],
-    ['Comment va Nora ?','Elle va bien.'],
-    ['Quelle boisson propose Léa ?','Du jus de pomme.'],
-    ['Pourquoi Léa doit-elle partir ?','Elle va travailler à 14 heures.'],
-    ['Les amies se tutoient ou se vouvoient ? Relève un exemple.','Elles se tutoient. Exemple · « Tu restes encore un peu ? »'],
-    ['Quand vont-elles se revoir ?','Demain à midi.'],
+    ['Que font les amies au début ?','Elles se disent bonjour.',
+      ['Elles se saluent.','/lib/images/tcf/co/scenes/ecoutes-a1/bb-a11-020-1-deux-amies-se-saluent-sur-un-trottoir.webp'],['Elles dansent.','roles/salsaA2'],['Elles font leurs devoirs.','roles/devoirs']],
+    ['Comment va Nora ?','Nora va bien.',
+      ['Elle va bien.','joyeux'],['Elle a mal à la tête.','douleur'],['Elle a de la fièvre.','fievre']],
+    ['Quelle boisson propose Léa ?','Léa propose du jus d’orange.',
+      ['Du jus d’orange','jus-dorange'],['Du lait','lait'],['Du café au lait','cafe-au-lait']],
+    ['À quel moment Léa part-elle travailler ?','Elle part l’après-midi, à 14 h.',
+      ['L’après-midi','apres-midi'],['Le matin','matin'],['La nuit','nuit']],
+    ['À quelle heure vont-elles se revoir demain ?','Elles vont se revoir à 14 h 30.',
+      ['À 14 h 30','supports/horloge-2h30'],['À 8 h 15','supports/horloge-8h15'],['À 9 h 45','supports/horloge-9h45']],
+    ['Quels fruits Léa apporte-t-elle demain ?','Elle apporte des pommes.',
+      ['Des pommes','pomme'],['Des poires','poire'],['Des bananes','banane']],
   ]],
   ['Une veste pour samedi','a1-l10',[
     'Bonjour, Madame. Je peux vous aider ?',
@@ -256,14 +278,30 @@ export const discussions:Dialogue[] = [
     'Très bien. Merci et bon week-end !',
     'Merci, à vous aussi. Au revoir !',
   ],[
-    ['Qui propose son aide ?','Le vendeur.'],
-    ['Que cherche la cliente ?','Une veste pour samedi.'],
-    ['Quelle est la couleur de la veste ?','Elle est bleue.'],
-    ['Où est la cabine ?','À gauche.'],
-    ['La cliente tutoie ou vouvoie le vendeur ? Relève un exemple.','Elle le vouvoie. Exemple · « Merci, à vous aussi. »'],
-    ['Que souhaite le vendeur à la cliente ?','Un bon week-end.'],
+    ['Que fait la cliente en arrivant ?','Elle dit bonjour au vendeur.',hello,goodbye,thanks],
+    ['Que cherche la cliente ?','Elle cherche une veste.',
+      ['Une veste','famille/veste'],['Un pantalon','pantalon'],['Des chaussures','chaussures']],
+    ['De quelle couleur est la veste ?','La veste est bleue.',
+      ['Bleue','couleur-bleue'],['Rouge','rouge'],['Jaune','jaune']],
+    ['Où la cliente peut-elle essayer la veste ?','Elle peut l’essayer dans la cabine.',
+      ['Dans la cabine','cabine-essayage'],['Dans le couloir','couloir'],['Dans la salle d’attente','salle-dattente']],
+    register,
+    ['Que fait la cliente à la fin ?','Elle dit au revoir.',goodbye,hello,['Elle lit un livre.','lire']],
   ]],
 ]
+
+export function conversationPool(seed=0):Pool {
+  const index=Math.abs(seed)%discussions.length
+  const rng=createRng(seed)
+  const formats=['qcm_texte','qcm_image','lignes'] as const
+  const questions=discussions[index][3].map(([prompt,answer,...options],i)=>{
+    const images=shuffle(rng,options.map(([text,file],j)=>({
+      text,correct:j===0,image:file.startsWith('/') ? file : '/lib/images/grammaire/fle/'+(file.includes('/') ? file : 'lexique/'+file)+'.webp',
+    })))
+    return {prompt,answer,initial:formats[i%3],images,choices:images.map(({text,correct})=>({text,correct}))}
+  })
+  return {key:'salutations-dialogue-'+index,questions,defaults:questions.map((_,i)=>i)}
+}
 
 type Clip = { art:string, label:string, src:string }
 function clip(code:string, art:string, label:string):Clip {
@@ -273,14 +311,14 @@ function clip(code:string, art:string, label:string):Clip {
 }
 const friends=clip('020-1','deux-amies-se-saluent-sur-un-trottoir','Deux amies se saluent.')
 const greeting=clip('020-2','deux-adultes-se-saluent-dune-poignee-de-main','Deux adultes se disent bonjour.')
-const goodbye=clip('020-5','deux-personnes-se-disent-au-revoir-dans-la-rue','Deux adultes se disent au revoir.')
+const goodbyeClip=clip('020-5','deux-personnes-se-disent-au-revoir-dans-la-rue','Deux adultes se disent au revoir.')
 const market=clip('107-1','une-cliente-fait-ses-achats-a-un-etal-de-fruits','Une cliente demande du raisin.')
 const bakery=clip('107-2','un-pere-et-son-enfant-parlent-a-la-boulangere','Un père et son enfant achètent du pain.')
 const distractors=['bb-a11-029-1-un-eleve-pose-une-question-a-son-professeur','bb-a12-030-1-une-patiente-parle-au-medecin-avant-lexamen']
 
 export function listeningSet(seed=0) {
   const rng=createRng(seed)
-  const clips=shuffle(rng,[friends,seed%2 ? goodbye : greeting,market,bakery])
+  const clips=shuffle(rng,[friends,seed%2 ? goodbyeClip : greeting,market,bakery])
   const pictures=shuffle(rng,[...clips.map(c=>c.art),...distractors])
   return {clips,pictures}
 }

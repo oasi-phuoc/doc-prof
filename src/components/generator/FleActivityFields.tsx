@@ -83,7 +83,10 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
     if (canReplaceActivitySupport(block)) update({ ...clearLibreContentFreeze(), fleDossier:options,
       ...((different || options.questions !== settings?.questions) && {tcfFormModes:undefined}) })
   }
-  const pool=settings && (settings.part==='CE'||settings.part==='CO' && unit!=='salutations') && !settings.training
+  const pool=settings && !settings.training && (
+    settings.part==='CE' || (settings.part==='CO' && unit!=='salutations') ||
+    (settings.part==='grammaire' && settings.greeting==='conversation')
+  )
     ? dossierPool(lesson,{part:settings.part,index:0,count:1,unit:unit||activity.topic,
       options:{...settings,draw:settings.draws?.[settings.part+'-0']??settings.draw}})
     : selected?.kind==='communication' && !(selected.skill==='CO' && block.grammarCoFormat==='true-false')

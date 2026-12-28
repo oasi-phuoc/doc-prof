@@ -169,6 +169,37 @@ for (const config of configs.filter(c=>c.fleDossier.part==='grammaire')) {
   assert.notEqual(renderFace(first.lesson,original),renderFace(first.lesson,changed),options.greeting)
 }
 
+const { dossierPool } = load(root + '/src/fle/comprehension/dossier')
+const { FleForms } = load(root + '/src/fle/comprehension/forms')
+const formats = ['qcm_texte','qcm_image','lignes']
+for (let draw=0;draw<discussions.length;draw++) {
+  const config=configs.find(c=>c.fleDossier.greeting==='conversation')
+  const face=generateFle({...config,fleDossier:{...config.fleDossier,draw}},1).items[0].flePage.dossier
+  const pool=dossierPool(first.lesson,face)
+  assert.equal(pool.questions.length,6)
+  assert.deepEqual(pool.questions.map(q=>q.initial),[...formats,...formats])
+  for(const q of pool.questions){
+    assert.ok(q.answer && q.prompt)
+    assert.equal(q.images.filter(c=>c.correct).length,1)
+    assert.equal(q.choices.find(c=>c.correct).text,q.images.find(c=>c.correct).text)
+    assert.equal(new Set(q.images.map(c=>c.image)).size,3)
+    for(const c of q.images) assert.ok(existsSync(root+'/public'+c.image),c.image)
+  }
+  for (const mode of formats) {
+    const render=correction=>renderToStaticMarkup(createElement(FleForms.Provider,{value:{start:0,modes:Array(6).fill(mode)}},
+      createElement(Dossier,{lesson:first.lesson,face,correction})))
+    const html=render(false)
+    assert.equal(html.split('data-format="'+mode+'"').length-1,6)
+    assert.equal(html.match(/<img /g).length,mode==='qcm_image'?19:1)
+    assert.equal((render(true).match(/fd-key/g)||[]).length,6)
+  }
+  const reordered=renderFace(first.lesson,{...face,options:{...face.options,questions:{
+    key:pool.key,ids:[4,0],edits:{4:{prompt:'Nouvelle question ?'}}
+  }}})
+  assert.match(reordered,/1\. Nouvelle question \?/)
+  assert.equal(reordered.match(/class="fq-question"/g).length,2)
+}
+
 const { comprehensionPicks } = load(root + '/src/components/generator/fle-selection')
 const { scenarioPlay } = load(root + '/src/fle/dossier/RoleCards')
 const skills = ['CO','CE','PO','PE'].map(skill=>comprehensionPicks(menu,block,skill))

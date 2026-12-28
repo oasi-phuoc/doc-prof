@@ -46,7 +46,6 @@
 .gs-gap { display:inline-block; min-width:18mm; text-align:center; }
 .fle-activity .gs-reading { display:grid; grid-template-columns:40% 1fr; gap:4mm; align-items:center; }
 .fle-activity .gs-reading img { height:auto; max-height:88mm; }
-.gs-questions { display:grid; gap:2mm; }
 .gs-listen,.gs-scenes { display:grid; gap:4mm; }
 .gs-listen { grid-template-columns:repeat(4,1fr); }
 .gs-scenes { grid-template-columns:repeat(2,1fr); }

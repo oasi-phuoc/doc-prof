@@ -70,7 +70,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   if (unit === 'salutations') {
     if (part==='CO') return frame(<GreetingListening seed={options.draw} correction={correction}/>)
     if (options.greeting) return <Salutations page={options.greeting} correction={correction}
-      seed={options.draw} quantity={options.practiceQuantity} index={index}/>
+      seed={options.draw} selection={options.questions} quantity={options.practiceQuantity} index={index}/>
     if (face.session) return <VocabulaireA1 face={face} cards={words.map(describe)} correction={correction} exerciseNumbers={exerciseNumbers}/>
     return frame(<GreetingSheet face={face} words={words} lexiconHeading={lexiconHeading}/>)
   }

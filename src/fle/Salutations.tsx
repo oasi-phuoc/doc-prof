@@ -1,7 +1,9 @@
+import { FleQuestions } from './comprehension/QuestionList'
+import type { Picked } from './comprehension/questions'
 import { Turn } from './enchante/Dialogue'
 import { PHRASE_COLORS } from '@/francais/phrase-banks'
 import { createRng, shuffle } from '@/math/rng'
-import { registers as conversations, expressions, completionPair, sentences, roleImage, exchanges, exchangeCapacity, discussions } from './salutations-bank'
+import { registers as conversations, expressions, completionPair, sentences, roleImage, exchanges, exchangeCapacity, discussions, conversationPool } from './salutations-bank'
 import { SubjectTheory } from './dossier/PersonalGrammar'
 import { SubjectPractice } from './SubjectPractice'
 import { greetingTheory, greetingWords, type GreetingPage } from './salutations'
@@ -108,12 +110,12 @@ function Complete({seed,correction}:{seed:number,correction:boolean}) {
   </>
 }
 
-export function Salutations({page,correction,seed=0,quantity,index=0}:{
-  page:GreetingPage; correction:boolean; seed?:number; quantity?:number; index?:number
+export function Salutations({page,correction,seed=0,quantity,index=0,selection}:{
+  page:GreetingPage; correction:boolean; seed?:number; quantity?:number; index?:number; selection?:Picked
 }) {
   const step = greetingTheory(page) ? 'theorie' : page==='lexique' ? 'lexique' : 'grammaire'
   const offset=index*exchangeCapacity
-  const [title,picture,turns,questions]=discussions[seed%discussions.length]
+  const [title,picture,turns]=discussions[Math.abs(seed)%discussions.length]
   return <article className="fle-activity fle-dossier" lang="fr" data-unit="salutations" data-step={step} data-greeting={page}>
     {page==='sujets' && <SubjectTheory index={index}/>}
     {(page==='choisirSujet' || page==='remplacerSujet') && <SubjectPractice replace={page==='remplacerSujet'} seed={seed} correction={correction}/>}
@@ -155,15 +157,12 @@ export function Salutations({page,correction,seed=0,quantity,index=0}:{
         })}</div>
     </>}
     {page==='conversation' && <>
-      <Consigne text="Lis le dialogue. Réponds aux questions."/>
-      <h3>{title}</h3>
+      <h2>{title}</h2>
       <div className="gs-reading fd-note"><img src={roleImage(picture)} alt={title}/>
         <div>{turns.map((turn,i)=><Turn key={i}>{turn}</Turn>)}</div>
       </div>
-      <div className="gs-questions">{questions.map(([q,a],i)=><section key={q}>
-        <p><b className="fle-num">{i+1}.</b> {q}</p>
-        {correction?<p className="fd-key">{a}</p>:<div className="fle-line"/>}
-      </section>)}</div>
+      <p><b>Lisez</b> le dialogue. <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
+      <FleQuestions pool={conversationPool(seed)} selection={selection} correction={correction}/>
     </>}
     {page==='lexique' && <WordCards words={greetingWords} list={greetingWords}/>}
   </article>
