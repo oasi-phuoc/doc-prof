@@ -72,13 +72,14 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     const training = {subject:'vocabulaire',sequence:'a1'} as const
     const available = new Set(trainingPlan(words,training,unit).flatMap(s=>s.session!.tasks.map(t=>t.id)))
     for (const [stage,tasks] of progression) for (const [id,label] of tasks) {
-      if (![5,7,9,11,17,21,22,48,40,50].includes(id) || !available.has(id)) continue
+      if (!available.has(id)) continue
       items.push({id:'vocabulaire-'+id,label,stage,category:'Vocabulaire',section:'Exercices',type:anchor,
         options:{part:'vocabulaire',training:{...training,ids:[id]}}})
     }
     const supplements = lessonSupplements(topic)
     for (const [id, [category, label]] of Object.entries(greetingExercises)) {
       // Les anciens compléments sont toujours lisibles dans une fiche enregistrée.
+      if (id==='gram-ex-b2-curriculum-o' && available.has(38) && block.exerciseType!==id) continue
       if ((category==='Grammaire' || category==='Communication') && block.exerciseType!==id) continue
       const supplement = supplements.find(entry => entry.type.id === id)!
       const section = category === 'Vocabulaire' ? 'Les salutations' : category === 'Grammaire'
@@ -159,7 +160,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   if (!views.has('practice')) add('practice','Je complète les mots','Vocabulaire','Exercices',{part:'vocabulaire',view:'practice'})
   add('guide',parts.guide,'Vocabulaire',pages,{part:'guide'})
   add('objectifs',parts.objectifs,'Vocabulaire',pages,{part:'objectifs'})
-  if (unit === 'nationalites' && plan(lesson,unit,{part:'lexique',words}).some(s=>s.map)) add('map','La Suisse et ses voisins','Vocabulaire',pages,{part:'lexique',view:'map'})
+  if (unit === 'nationalites') add('map','La Suisse et ses cinq voisins','Vocabulaire',pages,{part:'lexique',view:'map'})
   if (plan(lesson,unit,{part:'vocabulaire'}).some(s => s.application)) {
     add('application','Application en situation',situationCategory,'Application du vocabulaire',{part:'vocabulaire',view:'application'})
   }
@@ -194,7 +195,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   }
   add('bilan',parts.bilan,'Communication',situations,{part:'bilan'})
   // Dans l’éditeur de mots, proposer d’abord le lexique et ses définitions.
-  const rank = (item:FleOption) => item.options?.view === 'lexique' ? 0 : item.explanation ? 1 : 2
+  const rank = (item:FleOption) => item.options?.view === 'map' ? -1 : item.options?.view === 'lexique' ? 0 : item.explanation ? 1 : 2
   // Les anciens formats restent lisibles dans les documents déjà enregistrés.
   return items.filter(i=>lesson.level !== 'A1' || i.category !== 'Vocabulaire' ||
     i.section === pages || i.options?.training?.sequence === 'a1').sort((a,b) => rank(a)-rank(b))

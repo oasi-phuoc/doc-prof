@@ -33,7 +33,7 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
     ...(initial.training && {training:{...initial.training,
       ...(before?.training?.subject===initial.training.subject && before.training.ids?.includes(initial.training.ids![0]) &&
         {help:before.training.help,textIndex:before.training.textIndex,quantity:before.training.quantity,secondQuantity:before.training.secondQuantity,
-          reconstruction:before.training.reconstruction,proposals:before.training.proposals}),
+          syllableColumns:before.training.syllableColumns,reconstruction:before.training.reconstruction,proposals:before.training.proposals}),
     }}),
   }
   const native = fleActivity(item.id)
@@ -78,7 +78,7 @@ export function fleExerciseChoices(menu:FleMenu) {
     : menu.items
   const items = available.filter(item=>item.category!=='Mise en situation' || item.options?.fide)
   const review = items.find(item=>item.id==='vocabulaire-50')
-  const vocabulary = items.filter(item=>item.options?.view==='lexique' || item.explanation ||
+  const vocabulary = items.filter(item=>item.options?.view==='map' || item.options?.view==='lexique' || item.explanation ||
     (item.options?.training?.sequence && item!==review))
   const initial = new Set<string>()
   if (objectives) {
@@ -115,7 +115,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
   const lexiconGroup = domain==='fle-a1' || domain==='fle-a2' ? randomSeed() : undefined
   // Toutes les présentations de la même banque se partagent un tirage sans remise.
   const grammarDraw = randomSeed()
-  const activities = selected.flatMap<PageConfig>(({id,key,track,advanced,scenario,aid,format,quantity,secondQuantity,textIndex,reconstruction,proposals})=>{
+  const activities = selected.flatMap<PageConfig>(({id,key,track,advanced,scenario,aid,format,quantity,secondQuantity,textIndex,reconstruction,proposals,syllableColumns})=>{
     const item = byId.get(id)
     if (!item) return []
     const patch = selectFleOption(domain,{...block,topic:menu.topic},item)
@@ -132,6 +132,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
       if (secondQuantity != null) training.secondQuantity = secondQuantity
       if (aid != null) training.help = aid ? 'guide' : 'autonome'
       if (proposals) training.proposals = proposals
+      if (id==='vocabulaire-3' && syllableColumns) training.syllableColumns = syllableColumns
       if (reconstruction) training.reconstruction = reconstruction
       patch.fleDossier!.draw = randomSeed() % 2147483646 + 1
     }
@@ -185,7 +186,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
   return pages
 }
 
-export type FlePick = {id:string, quantity?:number, secondQuantity?:number, textIndex?:number|null, proposals?:'colors'|'plain'|'none', reconstruction?:'puzzle'|'slashes', format?:typeof formats[number], aid?:boolean, key?:string, track?:number, advanced?:boolean, scenario?:number}
+export type FlePick = {id:string, syllableColumns?:1|2, quantity?:number, secondQuantity?:number, textIndex?:number|null, proposals?:'colors'|'plain'|'none', reconstruction?:'puzzle'|'slashes', format?:typeof formats[number], aid?:boolean, key?:string, track?:number, advanced?:boolean, scenario?:number}
 
 // Une seule quantité par compétence, même si plusieurs banques alimentent la leçon.
 // Commencer par le support affiché et ne jamais réutiliser une piste dans la fiche.

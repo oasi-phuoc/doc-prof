@@ -1,3 +1,4 @@
+import { greetingPhrases } from '../salutations'
 import { feminine, libelleMot } from '../vocabulaire/articles'
 import type { Word } from '../dossier/parcours'
 import { accordEntries } from '../enchante/accords'
@@ -18,6 +19,7 @@ const syllables = new Map((
   'col-lègues col-lier chaus-sures al-liances bon-net des-sert brioche bat-teur or-don-nance pom-made bles-sure pis-cine ' +
   'car-re-four trot-toir ar-ri-vée cor-res-pon-dance tun-nel vo-ya-geur gym-nase dé-part ' +
   'dos-sier at-tes-ta-tion porte-feuille an-ni-ver-saire ca-len-drier an-née pâ-tis-sier cais-sier coif-feur ré-cep-tion-niste ' +
+  'Liech-ten-stein Rus-sie bon-jour bon-soir re-voir mon-sieur ma-dame mer-ci ma-tin ' +
   'I-ta-lie Es-pagne Por-tu-gal Al-le-magne Bel-gique Ma-roc Tu-ni-sie Al-gé-rie Ca-na-da Ja-pon Bré-sil Sé-né-gal ' +
   'Tur-quie U-kraine Li-ban Me-xique Af-gha-nis-tan Al-ba-nie Au-triche Bang-la-desh Ca-me-roun Co-lom-bie Cro-a-tie ' +
   'Da-ne-mark É-ry-thrée I-rak I-ran Ir-lande Ko-so-vo Ma-li Ni-ge-ria Nor-vège Pa-kis-tan Phi-lip-pines Po-logne ' +
@@ -40,7 +42,11 @@ export function oralParts(text:string) {
 }
 
 const meanings = new Map(Object.entries({ ...entries, ...entriesA2, ...complements }))
-const countries = accordEntries('nationalites')
+const countries = [
+  ...accordEntries('nationalites'),
+  {word:'le Liechtenstein',masculine:'liechtensteinois',feminine:'liechtensteinoise'},
+  {word:'la Russie',masculine:'russe',feminine:'russe'},
+]
 const pairs = [
   ...accordEntries('metiers'),
   ...['couturier/couturière','serrurier/serrurière','technicien/technicienne','pharmacien/pharmacienne',
@@ -123,7 +129,7 @@ export function describe(w: Word) {
   const several = noun && one && !mass.has(bare) && !noNumber.has(bare) && !country ? many ? bare : plural(one) : undefined
   const singular = several && one ? (elide(one) ? 'l’' : female ? 'la ' : 'le ') + one : ''
   const gloss = w.question?.trim() || (w.literal && w.clue) || (country ? 'Pays d’une personne de nationalité ' + country.feminine : entry?.[0] ?? w.clue)
-  const phrase = country ? 'Je suis ' + country.masculine + '. Mon pays, c’est ' + prefix + '~.' : entry?.[1]
+  const phrase = w.literal && greetingPhrases[w.word] ? greetingPhrases[w.word][0] : country ? 'Je suis ' + country.masculine + '. Mon pays, c’est ' + prefix + '~.' : entry?.[1]
   const pieces = oralParts(bare)
   const parts = pieces.length > 1 && pieces.join('') === bare.replaceAll(' ','') ? pieces : []
   return { ...w, label, bare, prefix, gloss, phrase, parts, gender, definite, indefinite, partitive, pair,

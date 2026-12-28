@@ -59,7 +59,7 @@ export function stepTitle(step: Step & {options?:Options,unit?:string}) {
     : step.session ? trainingTitle(step.session,step.options?.training)
     : step.options?.view==='explanation' ? 'Les mots en situation'
     : step.part==='grammaire' ? 'Choisir et réécrire la phrase'
-    : step.map ? 'La Suisse et ses voisins'
+    : step.map ? 'La Suisse et ses cinq voisins'
     : step.practice === 'words' ? step.adapted ? 'Je complète les mots' : 'Les mots en situation'
     : step.practice === 'task' ? step.adapted ? 'Je reconnais les mots' : 'Application'
     : step.part === 'vocabulaire' ? 'Je retrouve les mots'
@@ -157,6 +157,12 @@ export function chapter(unit: string) {
   return intro[unit as Intro] as typeof intro[Intro] | undefined
 }
 
+const startingCountries = [
+  'la Suisse', 'la France', 'l’Allemagne', 'l’Italie', 'l’Autriche', 'le Liechtenstein',
+  'l’Ukraine', 'l’Afghanistan', 'la Syrie', 'la Somalie', 'la Turquie', 'la Russie',
+  'l’Érythrée', 'l’Algérie', 'le Maroc',
+]
+
 function coreWords(lesson: Course, unit: string): Word[] {
   if (unit === greetingUnit) return greetingWords
   const theme = themeFor(unit)
@@ -166,10 +172,7 @@ function coreWords(lesson: Course, unit: string): Word[] {
     word: p.job, image: p.picture, note: p.action,
     audio: p.audio,
   }))
-  if (unit === 'nationalites') return [0,1,2,3,4,5].map(i => {
-    const { word, image, audio, masculine, feminine } = bank.pairs![i]
-    return { word, image, audio, note: masculine === feminine ? masculine : masculine + ' / ' + feminine }
-  })
+  if (unit === 'nationalites') return wordBank(lesson,unit).slice(0,6)
   if (unit === 'portrait') return [
     { word:'les cheveux', image:'/lib/images/vocabulaire/corps/cheveux.webp', audio:'/lib/audio/vocabulaire/objets/cheveux.mp3' },
     { word:'les yeux', image:'/lib/images/vocabulaire/corps/yeux.webp', audio:'/lib/audio/vocabulaire/objets/yeux.mp3' },
@@ -213,8 +216,12 @@ export const definitionsPerPage = 8
 // Les quinze premières entrées forment la fiche initiale. Les options suivantes
 // appartiennent au même sous-thème, sans ajout automatique de révisions.
 export function wordBank(lesson: Course, unit: string): Word[] {
-  const cards = banks[unit]
-  return (cards ?? coreWords(lesson,unit)).map(card => illustratedCard({ ...card, audio: audioMot(card.word, card.audio) }))
+  const cards = banks[unit] ?? coreWords(lesson,unit)
+  const pool = unit === 'nationalites' ? [
+    ...startingCountries.map(name=>cards.find(card=>card.word===name)!),
+    ...cards.filter(card=>!startingCountries.includes(card.word)),
+  ] : cards
+  return pool.map(card => illustratedCard({ ...card, audio: audioMot(card.word, card.audio) }))
 }
 
 export function vocabulary(lesson: Course, unit: string): Word[] {
@@ -252,12 +259,15 @@ export function plan(lesson: Course, unit: string, options: Options): Step[] {
       const verb = part === 'theorie'
       return (['theorie','grammaire'] as const).map(part => ({part, index:0, count:1, verb}))
     }
-    const count = part === 'lexique' ? pages + Number(unit === 'nationalites' && complete)
+    if (part === 'lexique' && unit === 'nationalites') return [
+      {part,index:0,count:1,map:true},
+      ...Array.from({length:pages},(_,index)=>({part,index,count:pages})),
+    ]
+    const count = part === 'lexique' ? pages
       : part === 'vocabulaire' ? pages + Number(practice) + Number(!!application)
       : part === 'theorie' || part === 'grammaire' ? chapter(unit) ? 1 : lesson.sheets.length : 1
     return Array.from({ length: count }, (_, index): Step => ({
       part, index, count,
-      ...(part === 'lexique' && index === pages && { map: true }),
       ...(part === 'vocabulaire' && index >= pages && {
         practice: index === pages ? 'words' : 'task',
         ...((!complete || (selected && (index === pages || !boundTask)))

@@ -1,5 +1,6 @@
 import { PhraseOrderBlock } from '@/components/item-view/phrase'
 import { phraseOrderItem } from '@/francais/phrase'
+import { greetingPhrases } from '../salutations'
 import { createRng } from '@/math/rng'
 import type { PhraseCategory } from '@/math/types'
 import type { Training } from './catalogue'
@@ -16,7 +17,9 @@ const byWord = new Map(Object.entries(patterns))
 // Séparer les élisions pour distinguer par exemple « j’ » et « écris ».
 export function phraseTokens(word:string,sentence:string,seed:number) {
   const variants = byWord.get(word)
-  const pattern = variants?.[seed%variants.length] ?? ''
+  const greeting = greetingPhrases[word]
+  const pattern = greeting && greeting[0].replace('~',word.replace(/^le /,''))===sentence
+    ? greeting[1] : variants?.[seed%variants.length] ?? ''
   const pieces = sentence.replace(/[.!?…]+$/,'').match(/[^\s’']+[’']?/gu) ?? []
   return pieces.filter(w=>/[\p{L}\p{N}@]/u.test(w)).map((text,i)=>({text,category:classes[pattern[i]] ?? 'nom'}))
 }

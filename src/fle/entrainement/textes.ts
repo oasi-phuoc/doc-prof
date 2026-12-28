@@ -15,6 +15,7 @@ for (const [word, phrases] of Object.entries(complements)) {
   if (phrases.length > 2 && !alternatives.has(word)) alternatives.set(word, phrases.slice(2))
 }
 export function phrases(c:Card) {
+  if (c.literal && c.phrase) return [c.phrase]
   return [...new Set([c.phrase,...(alternatives.get(c.word) ?? []),...contexts(c)])].filter((x):x is string=>!!x && x.includes('~'))
 }
 
@@ -51,7 +52,7 @@ export const frames = [
 type Gap = {card:Card, phrase:string, answer:string}
 
 function classroom(unit:string,cards:Card[],seed:number,variant:number,quantity:number) {
-  const [where,action] = unit==='identite' ? ['au secrétariat','me présenter'] :
+  const [where,action] = unit==='salutations' ? ['en classe','saluer une personne'] : unit==='identite' ? ['au secrétariat','me présenter'] :
     contextes[unit as keyof typeof contextes]
   const fill = (s:string)=>s.replace('%lieu',where).replace('%action',action)
   const [title,opening,transition,ending] = frames[variant].map(fill)

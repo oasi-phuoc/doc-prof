@@ -113,7 +113,7 @@ export function a1Batches(cards:Card[],id:number,training:Training={subject:'voc
   const seed = training.peer?.seed ?? draw
   const lot = shuffle(createRng(seed+(pair?.[0] ?? id)*111),pool).slice(start,start+value)
   const selected = training.peer ? shuffle(createRng(draw),lot) : lot
-  const size = capacities[id] ?? wordsPerPage
+  const size = id===3 && training.syllableColumns===2 ? 2*capacities[3] : capacities[id] ?? wordsPerPage
   const count = Math.ceil(value/size)
   // Garder les lignes de lecture et de copie équilibrées sur les deux feuilles.
   const split = (i:number)=>[3,5,7,9].includes(id) ? Math.ceil(i*value/count) : i*size

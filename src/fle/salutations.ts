@@ -54,6 +54,22 @@ export const greetingWords = [
   ['le soir', 'C’est la fin de la journée.', 'soir'],
 ].map(([word, clue, id]) => ({word, clue, literal:true, image:'/lib/images/grammaire/fle/salutations/'+id+'.webp'}))
 
+// Le blanc remplace le mot illustré. La seconde colonne donne la classe de chaque mot.
+export const greetingPhrases: Record<string,[string,string]> = {
+  bonjour:['Je dis ~ le matin.', 'pvidn'],
+  bonsoir:['Je dis ~ le soir.', 'pvidn'],
+  salut:['Je dis ~ à Sami.', 'pvisn'],
+  'au revoir':['Je dis ~ en partant.', 'pvsnsv'],
+  monsieur:['Bonjour, ~ Martin !', 'inn'],
+  madame:['Bonsoir, ~ Dupont !', 'inn'],
+  merci:['Je dis ~ pour le café.', 'pvisdn'],
+  bien:['Je vais très ~.', 'pvrr'],
+  oui:['Pour accepter, je dis ~.', 'svpvr'],
+  non:['Pour refuser, je dis ~.', 'svpvr'],
+  'le matin':['Je dis bonjour le ~.', 'pvidn'],
+  'le soir':['Je dis bonsoir le ~.', 'pvidn'],
+}
+
 export const greetingExamples: Record<string,string> = {
   bonjour:'Bonjour, Madame !', bonsoir:'Bonsoir, Monsieur !', salut:'Salut, Lina !',
   'au revoir':'Au revoir, à demain !', monsieur:'Bonjour, Monsieur !', madame:'Bonsoir, Madame !',

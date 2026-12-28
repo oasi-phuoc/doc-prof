@@ -75,7 +75,7 @@ function Exercise({id,cards,correction,draw,face,offset}:{id:number,offset:numbe
       {picture(c)}<div>{key(letters[other.indexOf(c)])}</div>
     </figure>)}</div>
   </>
-  if (id===3) return <div className="va-voice">{rows.map((c,i)=><div key={i}>
+  if (id===3) return <div className="va-voice" data-columns={face.options.training?.syllableColumns ?? 1}>{rows.map((c,i)=><div key={i}>
     {num(i)}<Pieces parts={groups(c)}/>
   </div>)}</div>
   if (id===7) return <div className="va-match">{rows.map((c,i)=><div key={i}>

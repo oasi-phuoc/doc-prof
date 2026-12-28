@@ -263,7 +263,7 @@ export function TrainingSettings({training,words,update,label,unit,draw,showQuan
     return {min,max,value:Math.min(max,training.quantity ?? max)}
   }
   const titles = training.sequence && id===49 ? clozeTitles(unit,words.map(describe)) : undefined
-  if (!showQuantity && !titles && !(training.sequence && id===17) && id!==38) return null
+  if (!showQuantity && !titles && !(training.sequence && (id===17 || id===3)) && id!==38) return null
   const quantityLabel = id===38 || id===40 ? 'Nombre de phrases' : id===48 ? 'Mots à dicter' : titles ? 'Mots à compléter' : 'Nombre de questions'
   function counter(name:string) {
     const {min,max,value} = range(id!)
@@ -284,6 +284,10 @@ export function TrainingSettings({training,words,update,label,unit,draw,showQuan
       <select value={training.textIndex ?? ''} onChange={e=>update({textIndex:e.target.value==='' ? undefined : Number(e.target.value)})}>
         <option value="">Au hasard{draw!=null && ' · '+titles[(draw+id*111)%titles.length]}</option>
         {titles.map((title,i)=><option key={i} value={i}>{i+1}. {title}</option>)}
+      </select></label>}
+    {training.sequence && id===3 && <label>Présentation des syllabes
+      <select value={training.syllableColumns ?? 1} onChange={e=>update({syllableColumns:e.target.value==='2'?2:1})}>
+        <option value="1">1 colonne</option><option value="2">2 colonnes</option>
       </select></label>}
     {training.sequence && id===17 && <label>Présentation des syllabes
       <select value={training.reconstruction ?? 'puzzle'} onChange={e=>update({reconstruction:e.target.value==='slashes'?'slashes':'puzzle'})}>

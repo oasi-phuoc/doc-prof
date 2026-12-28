@@ -8,6 +8,7 @@ export type Training = {
   ids?: number[]
   quantity?: number
   secondQuantity?: number
+  syllableColumns?: 1 | 2
   // Calculé pour le tirage et les bornes de l’éditeur, jamais enregistré.
   peer?: { id:number, quantity?:number, seed?:number }
   proposals?: 'colors' | 'plain' | 'none'

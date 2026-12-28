@@ -10,11 +10,13 @@ const block = {topic, exerciseType:first.id}
 const menu = fleMenu(first, block)
 assert.deepEqual([...menu.units.keys()].slice(0, 2), ["salutations", "identite"])
 assert.equal(menu.items.filter(item => item.category === 'Communication').length, 4)
-assert.equal(menu.items.filter(item=>item.options?.training).length, 10)
 assert.ok(menu.items.some(item=>item.guide))
 assert.ok(menu.items.some(item=>item.id==='objectifs'))
 const identity = fleTypes.find(t => t.topic === topic && unitFor(t) === "identite")
 const other = fleMenu(identity, {topic, exerciseType:identity.id})
+const sequence = m=>m.items.filter(item=>item.options?.training?.sequence).map(i=>i.id)
+assert.deepEqual(sequence(menu),sequence(other))
+assert.equal(new Set(sequence(menu)).size,sequence(menu).length)
 for (const item of menu.items) {
   const next = {...block, ...selectFleOption('fle-a1',block,item)}
   assert.ok(!other.items.some(i => i.type.id === item.type.id), item.id)
@@ -85,7 +87,8 @@ assert.equal(buildWorksheets([configs[3]],52)[0].fleNumbering.title,'Exercice 1'
 const supplements = menu.items.filter(item=>item.supplement)
 const extra = selectedFlePages('fle-a1',{...defaultPage('fle-a1'),...block},supplements.map(({id})=>({id})),()=>({}))
 const extraTitles = buildWorksheets(extra,52).filter(s=>!s.isContinuation).map(s=>s.blocks[0].title)
-assert.deepEqual(extraTitles,['Exercice 1','Exercice 2', ...supplements.slice(2).map(s=>s.label)])
+assert.deepEqual(extraTitles,['Exercice 1', ...supplements.slice(1).map(s=>s.label)])
+assert.ok(!menu.items.some(i=>i.id==='gram-ex-b2-curriculum-o'))
 
 const { stepTitle } = load(root + '/src/fle/dossier/parcours')
 const { redrawDossier } = load(root + '/src/fle/dossier/worksheet')
