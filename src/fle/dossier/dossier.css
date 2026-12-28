@@ -1,9 +1,9 @@
-.fle-activity.fle-dossier { color:#182838; font-size:13.5pt; line-height:1.4; gap:5mm; --fle-code:21mm; }
+.fle-activity.fle-dossier { color:#182838; font-size:13.5pt; line-height:1.4; gap:5mm; --fle-code:21mm; --fd-soft:color-mix(in srgb,var(--fle-ink) 9%,white); }
 .fle-dossier header { font-size:11.5pt; gap:5mm; }
 .fle-dossier header span { text-align:right; }
 .fle-dossier h2 { color:#192d42; }
-.fle-dossier h3,.fle-dossier .fd-table b,.fle-dossier .fd-level { color:#215783; }
-.fle-dossier .fd-note { padding:4mm; background:#eff6fa; border-left:1.2mm solid #215783; white-space:pre-line; }
+.fle-dossier h3,.fle-dossier .fd-table b,.fle-dossier .fd-level { color:var(--fle-ink); }
+.fle-dossier .fd-note { padding:4mm; background:var(--fd-soft); border-left:1.2mm solid var(--fle-ink); white-space:pre-line; }
 .fle-dossier .fd-media { display:flex; align-items:center; gap:6mm; --fle-code:30mm; }
 .fle-dossier .fd-media img { width:54mm; height:46mm; }
 .fle-scenario .fd-note:has(.fd-writing-clock, .fd-reading-scene) { display:flex; align-items:center; gap:5mm; }
@@ -15,7 +15,7 @@
 .fle-scenario[data-step="PE"] .fd-key { white-space:pre-line; }
 .fle-dossier .fd-key { font-weight:700; color:#116052; }
 .fle-dossier .fd-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5mm 8mm; }
-.fle-dossier .fd-cards figure { border-bottom:.3mm solid #acc7d5; padding:2mm 0; justify-content:space-between; }
+.fle-dossier .fd-cards figure { border-bottom:.3mm solid color-mix(in srgb,var(--fle-ink) 35%,white); padding:2mm 0; justify-content:space-between; }
 .fle-dossier .fd-cards img,.fle-dossier .fd-clue { height:38mm; }
 .fle-dossier .fd-cards figcaption { display:flex; align-items:center; text-align:left; gap:2mm; justify-content:space-between; width:100%; overflow-wrap:normal; }
 .fle-dossier .fd-cards figcaption p { font-size:11pt; }
@@ -24,12 +24,12 @@
 .fle-dossier[data-step="vocabulaire"] .fd-cards figcaption { justify-content:center; font-size:12pt; }
 .fle-activity .fd-illustrated-clue { display:flex; align-items:center; gap:2mm; font-size:10pt; line-height:1.22; text-align:left; }
 .fle-activity .fd-illustrated-clue img { flex:none; width:17mm; max-height:19mm; }
-.fle-dossier .fd-table p { display:grid; grid-template-columns:1fr 1fr; gap:6mm; padding:3mm 0; border-bottom:.3mm solid #aac1d3; }
+.fle-dossier .fd-table p { display:grid; grid-template-columns:1fr 1fr; gap:6mm; padding:3mm 0; border-bottom:.3mm solid color-mix(in srgb,var(--fle-ink) 35%,white); }
 .fle-dossier[data-step="guide"] .fd-table p { grid-template-columns:22mm 1fr; padding:2mm 0; }
 .fle-dossier .fd-questions { display:grid; gap:4mm; }
 .fle-dossier .fd-questions h3 { margin:0; }
 .fle-dossier table { border-collapse:collapse; width:100%; font-size:12pt; }
-.fle-dossier :is(td,th) { padding:3mm 2mm; border-bottom:.3mm solid #acc7d5; text-align:center; }
+.fle-dossier :is(td,th) { padding:3mm 2mm; border-bottom:.3mm solid color-mix(in srgb,var(--fle-ink) 35%,white); text-align:center; }
 .fle-dossier :is(td,th):first-child { text-align:left; width:55%; }
 .fle-dossier .fd-map { height:90mm; }
 .fle-dossier .fd-transcript { font-size:11pt; }
@@ -38,21 +38,21 @@
 .fle-dossier .fd-dialogue { font-size:11.5pt; line-height:1.35; }
 .fle-dossier .fd-dialogue b { color:#116052; }
 .fle-dossier .fd-schedule :is(td,th) { width:auto; text-align:left; vertical-align:top; }
-.fle-dossier .fd-schedule thead { color:#174d72; background:#e5f0f5; }
+.fle-dossier .fd-schedule thead { color:var(--fle-ink); background:var(--fd-soft); }
 .fle-dossier .fd-schedule tbody th { min-width:29mm; }
 .fle-dossier .fd-campus,.fle-dossier .fd-signs { display:grid; grid-template-columns:repeat(3,1fr); text-align:center; }
 .fle-dossier .fd-campus { border:.5mm solid #304658; font-size:12pt; }
 .fle-dossier .fd-campus > div,.fle-dossier .fd-campus strong { display:grid; place-items:center; padding:1mm; border:.25mm solid #304658; }
 .fle-dossier .fd-campus img { height:23mm; width:45mm; object-fit:contain; }
 .fle-dossier .fd-campus span { grid-column:1/-1; padding:2mm; }
-.fle-dossier .fd-campus strong,.fle-dossier .fd-campus span { background:#e5f0f5; }
+.fle-dossier .fd-campus strong,.fle-dossier .fd-campus span { background:var(--fd-soft); }
 .fle-dossier .fd-signs figure { display:grid; justify-items:center; gap:2mm; }
 .fle-dossier .fd-signs figure div { display:grid; place-items:center; width:42mm; height:42mm; }
 .fle-dossier .fd-signs img { width:29mm; height:29mm; object-fit:contain; }
 .fle-dossier .fd-ban { position:relative; border:1.7mm solid #ae2837; border-radius:50%; }
 .fle-dossier .fd-ban::after { content:''; position:absolute; width:100%; border-top:1.7mm solid #ae2837; transform:rotate(-45deg); }
 .fle-dossier .fd-choices-list { display:flex; flex-wrap:wrap; gap:1mm 5mm; }
-.fle-dossier .fd-practice { display:grid; grid-template-columns:35% 1fr; align-items:center; gap:6mm; padding:2mm; border-bottom:.3mm solid #acc7d5; }
+.fle-dossier .fd-practice { display:grid; grid-template-columns:35% 1fr; align-items:center; gap:6mm; padding:2mm; border-bottom:.3mm solid color-mix(in srgb,var(--fle-ink) 35%,white); }
 .fle-dossier .fd-practice img { height:32mm; }
 .fle-dossier .fd-cards.fd-compact { grid-template-columns:repeat(3,minmax(0,1fr)); gap:3mm 5mm; --fle-code:16mm; }
 .fle-dossier .fd-compact figure { gap:1mm; padding:1mm 0; min-width:0; }
@@ -100,7 +100,7 @@
 .fle-dossier .fd-definitions h3 { margin:0; }
 .fle-dossier .fd-goals { padding-left: 6mm; list-style: disc; }
 .fle-dossier .fd-goals li { padding: 1.5mm 0 1.5mm 1mm; }
-.fle-dossier .fd-goals li::marker { color: #215783; }
+.fle-dossier .fd-goals li::marker { color: var(--fle-ink); }
 .fle-dossier[data-step="objectifs"] .fd-table { margin-top: 2mm; }
 
 /* Les légendes gardent leur hauteur. Le reste de la page revient aux cinq rangées d’images. */

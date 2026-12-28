@@ -58,7 +58,7 @@ const { Dossier } = load(root + '/src/fle/dossier/Dossier')
 const { buildWorksheets } = load(root + '/src/math/generate')
 const { defaultPage } = load(root + '/src/math/catalog')
 const renderFace = (lesson, face) => renderToStaticMarkup(createElement(Dossier,{lesson,face,correction:false}))
-const renderGreeting = page => renderToStaticMarkup(createElement(Salutations,{page,correction:false}))
+const renderGreeting = (page,correction=false) => renderToStaticMarkup(createElement(Salutations,{page,correction}))
 const theory = renderGreeting('politesse')
 for (const html of [renderFace(first.lesson,faces[0]),renderFace(first.lesson,faces[1]),theory,renderGreeting('observer')]) {
   assert.match(html,/Avec un professeur/)
@@ -77,7 +77,8 @@ const grammar = menu.items.filter(item=>item.category==='Grammaire')
 const configs = selectedFlePages('fle-a1',{...defaultPage('fle-a1'),...block},grammar.map(({id})=>({id})),()=>({}))
 const sheets = buildWorksheets(configs,52)
 const headings = sheets.filter(s=>!s.isContinuation).map(s=>s.fleNumbering?.title ?? s.blocks[0].title)
-assert.deepEqual(headings,['Théorie · La politesse', ...grammar.slice(1).map((_,i)=>'Exercice '+(i+1))])
+assert.deepEqual(headings,['Théorie · La politesse', ...grammar.slice(1,7).map((_,i)=>'Exercice '+(i+1)),
+  'Théorie · Les pronoms sujets','Exercice 7','Exercice 8'])
 assert.equal(buildWorksheets([configs[3]],52)[0].fleNumbering.title,'Exercice 1')
 
 // Une sélection limitée aux banques garde les mêmes titres que le dossier complet.
@@ -89,8 +90,16 @@ assert.deepEqual(extraTitles,['Exercice 1','Exercice 2', ...supplements.slice(2)
 const { stepTitle } = load(root + '/src/fle/dossier/parcours')
 const { redrawDossier } = load(root + '/src/fle/dossier/worksheet')
 const { exchanges, roleImage, expressions, completionPair, discussions, exchangeCapacity, listeningSet } = load(root + '/src/fle/salutations-bank')
-assert.equal(grammar.length, 7)
-assert.deepEqual(sheets.map(s=>stepTitle(s.items[0].flePage.dossier)),grammar.map(g=>g.label))
+assert.equal(grammar.length, 10)
+assert.deepEqual(grammar.slice(7).map(g=>g.section),Array(3).fill('Les pronoms sujets'))
+assert.ok(!other.items.some(i=>/Pronoms sujet/i.test(i.section)))
+const subjects=generateFle(configs[7],42).items.map(i=>renderFace(first.lesson,i.flePage.dossier))
+assert.equal(subjects.length,2)
+assert.match(subjects[0],/au singulier/)
+assert.match(subjects[1],/au pluriel/)
+for(const html of subjects) assert.deepEqual(layout(html),layout(identityTheory))
+for(const page of ['choisirSujet','remplacerSujet']) assert.notEqual(renderGreeting(page),renderGreeting(page,true))
+assert.deepEqual(sheets.map(s=>stepTitle(s.items[0].flePage.dossier)),grammar.flatMap((g,i)=>i===7?[g.label,g.label]:[g.label]))
 assert.equal((renderFace(first.lesson,faces[1]).match(/class="fd-register"/g)||[]).length,2)
 assert.match(renderGreeting('observer'),/Bonjour, Monsieur !<br\/>.*Comment allez-vous/)
 assert.equal(renderGreeting('relier').match(/<p>/g).length,6)
@@ -153,7 +162,7 @@ const all = largeFaces.map(f=>images(f,false))
 assert.deepEqual(all.map(list=>list.length),[8,8,8,6])
 assert.equal(new Set(all.flat()).size,30)
 assert.deepEqual(all,largeFaces.map(f=>images(f,true)))
-for (const config of configs.slice(1)) {
+for (const config of configs.filter(c=>c.fleDossier.part==='grammaire')) {
   const options = redrawDossier(config.fleDossier,42,0,undefined,menu.unit)
   const original=generateFle(config,42).items[0].flePage.dossier
   const changed=generateFle({...config,fleDossier:options},42).items[0].flePage.dossier
@@ -194,4 +203,36 @@ for (const pick of skills[2]) {
   assert.equal(play.actors.length,2)
   assert.ok(play.actors.every(actor=>actor.task && actor.cue && actor.name))
 }
-console.log('Salutations · 6 exercices, 20 dialogues illustrés à compléter, 30 scènes, 4 compétences et 20 jeux de rôle vérifiés.')
+
+for (const [unit,verb,agreement,example] of [
+  ['nationalites','être','Les adjectifs de nationalité','Une Italienne'],
+  ['metiers','avoir','Les noms de métiers','Une mécanicienne'],
+]) {
+  const anchor=fleTypes.find(t=>t.topic===topic && unitFor(t)===unit)
+  const base={...defaultPage('fle-a1'),topic,exerciseType:anchor.id}
+  const current=fleMenu(anchor,base)
+  const choices=fleExerciseChoices(current)
+  const selected=choices.items.filter(i=>i.category==='Grammaire' && choices.initial.has(i.id))
+  const title='Le verbe '+verb+' au présent'
+  assert.deepEqual(selected.slice(0,4).map(i=>i.section),[title,title,agreement,agreement])
+  const configs=selectedFlePages('fle-a1',base,selected.slice(0,4),()=>({}))
+  assert.equal(configs.length,4)
+  const output=buildWorksheets(JSON.parse(JSON.stringify(configs)),52)
+  assert.equal(output.length,4)
+  for(const [index,config] of configs.entries()) {
+    assert.equal(selectionFor('fle-a1',config).current.id,selected[index].id)
+    const face=output[index].items[0].flePage.dossier
+    assert.equal(face.unit,unit)
+    const html=renderFace(anchor.lesson,face)
+    assert.ok(html.includes(index<2?title:agreement),html.slice(0,250))
+    if(index===2) assert.ok(html.includes(example))
+    if(index%2) {
+      assert.equal((html.match(/data-case=/g)||[]).length,5)
+      const key=renderToStaticMarkup(createElement(Dossier,{lesson:anchor.lesson,face,correction:true}))
+      assert.equal((key.match(/class="fd-key"/g)||[]).length,5)
+      assert.match(key,index===1 ? /Avec « / : /féminin|masculin|ne change pas/)
+    }
+  }
+}
+console.log('Salutations · 2 notions, 8 exercices, 20 dialogues à compléter, 30 scènes, 4 compétences et 20 jeux de rôle vérifiés.')
+console.log('Nationalités et métiers · conjugaison, accords, ordre des feuilles et corrigés vérifiés.')

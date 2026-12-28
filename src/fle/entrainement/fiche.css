@@ -1,5 +1,4 @@
-.fle-activity.fle-training { --accent:#215783; font-size:12pt; line-height:1.32; gap:4mm; }
-.fle-training[data-step="grammaire"] { --accent:#603884; }
+.fle-activity.fle-training { --accent:var(--fle-ink); font-size:12pt; line-height:1.32; gap:4mm; }
 .fle-training :is(header,h3) { color:var(--accent); }
 .fle-training section { flex:1; overflow-wrap:anywhere; }
 .fle-training .fle-instruction { margin-bottom:3mm; }
@@ -9,7 +8,7 @@
   color:var(--fle-ink); min-width:7mm;
 }
 .fle-training .ft-goal { border-left:1mm solid var(--accent); padding-left:3mm; margin-bottom:3mm; }
-.fle-training .ft-model,.fle-training .ft-pair { background:#eff5f9; border-radius:1.5mm; padding:2mm 3mm; margin-bottom:2mm; }
+.fle-training .ft-model,.fle-training .ft-pair { background:color-mix(in srgb,var(--fle-ink) 9%,white); border-radius:1.5mm; padding:2mm 3mm; margin-bottom:2mm; }
 .fle-training .ft-pair { padding:4mm; margin:5mm 0; display:grid; gap:3mm; }
 .fle-training .ft-line { min-height:13mm; display:flex; align-items:center; gap:2mm; border-bottom:.25mm solid #bfd1de; padding:1mm 0; }
 .fle-training .ft-line img { height:18mm; width:22mm; }

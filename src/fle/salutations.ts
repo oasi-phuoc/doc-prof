@@ -9,8 +9,18 @@ export const greetingPages = [
   ['completer', 'Compléter deux dialogues', 'Grammaire'],
   ['pronom', 'Choisir entre tu et vous', 'Grammaire'],
   ['conversation', 'Comprendre un dialogue', 'Grammaire'],
+  ['sujets', 'Les pronoms sujets · Singulier et pluriel', 'Grammaire'],
+  ['choisirSujet', 'Compléter avec le pronom sujet', 'Grammaire'],
+  ['remplacerSujet', 'Remplacer les noms par des pronoms', 'Grammaire'],
 ] as const
 export type GreetingPage = typeof greetingPages[number][0]
+
+export function greetingTheory(page?: GreetingPage) {
+  return page === 'politesse' || page === 'sujets'
+}
+export function subjectPage(page?: GreetingPage) {
+  return page === 'sujets' || page === 'choisirSujet' || page === 'remplacerSujet'
+}
 
 // Les identifiants de banque restent ceux des fiches déjà enregistrées.
 export const greetingExercises = {

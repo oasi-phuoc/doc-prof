@@ -2,7 +2,7 @@
 .fle-activity.va-sheet { --va-light:color-mix(in srgb,var(--fle-ink) 13%, white); font-size:13pt; line-height:1.32; }
 .va-sheet section { display:flex; flex-direction:column; gap:3mm; flex:1 0 auto; }
 .va-sheet h3 { font-size:14pt; font-weight:650; margin:0; }
-.va-sheet .va-bank { background:#eef5fa; padding:2mm 3mm; border-radius:2mm; line-height:1.5; }
+.va-sheet .va-bank { background:var(--va-light); padding:2mm 3mm; border-radius:2mm; line-height:1.5; }
 .va-sheet :is(.va-copy,.va-voice,.va-match,.va-lines,.va-dictation) { display:grid; flex:auto; }
 .va-sheet :is(.va-copy,.va-voice,.va-match,.va-dictation) > div { display:grid; align-items:center; gap:4mm; }
 .va-sheet .va-copy > div { grid-template-columns:32mm 49mm 1fr; }

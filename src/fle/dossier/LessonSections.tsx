@@ -25,17 +25,17 @@ export function LessonObjectives({goal,scene,check,grammar,phrases}: {
   </>
 }
 
-export function GrammarTheory({title,rule,phrases,example,children}: {
-  title:string, rule:ReactNode, phrases:Expressions, example:ReactNode, children?:ReactNode
+export function GrammarTheory({title,rule,phrases,example,children,tableTitle,task}: {
+  title:string, rule:ReactNode, phrases:Expressions, example:ReactNode, children?:ReactNode, tableTitle?:string, task?:string
 }) {
   return <>
     <p><b>Lis</b> la règle et <b>observe</b> les exemples.</p>
     <h2>{title}</h2>
     <p className="fd-note">{rule}</p>
     {children}
-    <h3>Les expressions à mémoriser</h3>
+    <h3>{tableTitle ?? 'Les expressions à mémoriser'}</h3>
     <ExpressionTable rows={phrases}/>
-    <section><h3>À deux</h3><p><b>Cache</b> les réponses. <b>Écoute</b> une question et <b>réponds</b>. <b>Change</b> un détail à chaque tour.</p></section>
+    <section><h3>À deux</h3><p>{task ?? <><b>Cache</b> les réponses. <b>Écoute</b> une question et <b>réponds</b>. <b>Change</b> un détail à chaque tour.</>}</p></section>
     <p className="fd-note">{example}</p>
   </>
 }

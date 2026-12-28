@@ -1,5 +1,5 @@
 import { ready, titles as fideTitles, situationsFor } from './fide/catalogue'
-import { greetingExercises, greetingUnit } from './salutations'
+import { greetingExercises, greetingUnit, greetingTheory, subjectPage } from './salutations'
 import { identityAnswerTypeLabel } from './grammaire/expressions-identite'
 import { writingVersion } from './ecriture/bank'
 import { lessonB1 } from './b1/programme'
@@ -59,9 +59,9 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   if (unit === greetingUnit && lesson !== 'B1') {
     const items: FleOption[] = types.map(type => ({
       id: type.id, type, label: type.label, category: type.category,
-      section: type.category === 'Vocabulaire' ? pages : 'Tu et vous',
+      section: type.category === 'Vocabulaire' ? pages : type.kind==='page' && subjectPage(type.greeting) ? 'Les pronoms sujets' : 'Tu et vous',
       ...(type.category === 'Vocabulaire' ? {label:'J’apprends les mots',options:{part:'lexique' as const,view:'lexique' as const}}
-        : type.kind==='page' ? {options:{part:type.greeting==='politesse'?'theorie' as const:'grammaire' as const,greeting:type.greeting}} : {}),
+        : type.kind==='page' ? {options:{part:greetingTheory(type.greeting)?'theorie' as const:'grammaire' as const,greeting:type.greeting}} : {}),
     }))
     for (const part of ['objectifs','guide'] as const) {
       items.push({id:part, type:anchor, category:'Vocabulaire', section:pages, label:parts[part], guide:part==='guide', options:{part}})
@@ -85,6 +85,8 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
         ? 'Tu et vous' : category === 'Communication' ? skills : situations
       items.push({id, type:supplement.type, category, label, section, supplement})
     }
+    const legacy = supplements.find(entry=>entry.type.id===block.exerciseType && entry.notion==='Pronoms sujet')
+    if (legacy) items.push({id:legacy.type.id,type:legacy.type,category:'Grammaire',section:'Les pronoms sujets',label:legacy.label,supplement:legacy})
     for (const skill of ['CO','CE','PO','PE'] as const) {
       items.push({id:skill,label:parts[skill],type:anchor,category:'Communication',section:skills,skill,
         options:{part:skill,...(skill!=='CO' && {scenario:0}),...(skill==='PE' && writingVersion(unit))}})
@@ -105,6 +107,20 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     guide:type.kind === 'b1' && type.part === 'guide',
     skill:type.kind === 'skill' && (type.skill === 'CO' || type.skill === 'CE' || type.skill === 'PO' || type.skill === 'PE') ? type.skill : undefined,
   }))
+  const verb = unit === 'nationalites' ? 'être' : unit === 'metiers' ? 'avoir' : undefined
+  if (verb) {
+    const theory = items.find(i => i.type.id.endsWith('-theory') && i.category === 'Grammaire')
+    if (theory) {
+      const step = {verb:true, index:0, count:1}
+      theory.label = 'Leçon et conjugaison'
+      theory.options = {part:'theorie', step:{...step, part:'theorie'}}
+      items.splice(items.indexOf(theory)+1,0,{
+        id:'conjugaison', label:'Conjuguer ' + verb + ' au présent', category:'Grammaire',
+        section:theory.section, type:theory.type,
+        options:{part:'grammaire', grammarRevision:1, step:{...step, part:'grammaire'}},
+      })
+    }
+  }
   for (const entry of lessonSupplements(topic)) {
     if (unitFor(dossierActivity(topic,entry.type.id) ?? anchor) !== unit) continue
     const {category,notion,type,label} = entry
@@ -147,7 +163,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   if (plan(lesson,unit,{part:'vocabulaire'}).some(s => s.application)) {
     add('application','Application en situation',situationCategory,'Application du vocabulaire',{part:'vocabulaire',view:'application'})
   }
-  add('theorie',parts.theorie,'Grammaire',heading,{part:'theorie',...grammarVersion(unit)})
+  add('theorie',verb ? 'Le masculin et le féminin' : parts.theorie,'Grammaire',heading,{part:'theorie',...grammarVersion(unit)})
   add('grammaire',unit==='identite' ? 'La bonne forme' : 'Choisir et réécrire la phrase','Grammaire',heading,{part:'grammaire',...grammarVersion(unit)})
   if (objectives.has(unit)) {
     for (const subject of ['vocabulaire','grammaire'] as Subject[]) {
@@ -169,7 +185,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
       for (const stage of catalogue(subject)) for (const { id,title } of stage.titles) {
         if (core.has(id) || !available.has(id)) continue
         items.push({
-          id:subject+'-'+id, label:grammar && id===1 && unit==='identite' ? identityAnswerTypeLabel : grammar && id===17 ? 'Autoévaluation de grammaire' : title, stage:grammar ? stage.name : 'En plus · '+stage.name, type:anchor,
+          id:subject+'-'+id, label:grammar && id===1 && unit==='identite' ? identityAnswerTypeLabel : grammar && id===17 ? 'Autoévaluation de grammaire' : title, stage:grammar ? verb ? heading : stage.name : 'En plus · '+stage.name, type:anchor,
           category:grammar?'Grammaire':'Vocabulaire', section:grammar?heading:'Exercices',
           options:{part:subject,training:{subject,ids:[id]},...(grammar && grammarVersion(unit))},
         })
@@ -186,6 +202,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
 
 function activeChoice(items:FleOption[], block:ExerciseBlock) {
   const d = block.fleDossier
+  if (d?.step?.verb) return items.find(i=>i.options?.step?.verb && i.options.part===d.part)
   if (d?.greeting) return items.find(item=>item.options?.greeting===d.greeting)
   if (d?.fide) return items.find(item=>item.options?.fide===d.fide)
   if (!d || (d.part === 'grammaire' && block.topic.startsWith('fle-b1-'))) return items.find(item=>item.id === block.exerciseType)

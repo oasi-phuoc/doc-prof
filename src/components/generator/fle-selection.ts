@@ -58,7 +58,9 @@ export function selectionFor(domain:Domain,block:ExerciseBlock) {
 
 // Une page de règle par sous-thème A1/A2 ou par notion B1.
 export function theoryFor(items:FleOption[], exercise:FleOption) {
-  if (exercise.options?.part==='grammaire') return items.find(i=>i.options?.part==='theorie')
+  if (exercise.options?.greeting && exercise.options.part==='grammaire')
+    return items.find(i=>i.options?.part==='theorie' && i.section===exercise.section)
+  if (exercise.options?.part==='grammaire') return items.find(i=>i.options?.part==='theorie' && !!i.options.step?.verb===!!exercise.options?.step?.verb)
   if (exercise.category==='Grammaire' && exercise.supplement) {
     return items.find(i => {
       const type = fleActivity(i.id)

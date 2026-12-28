@@ -2,7 +2,9 @@ import { Turn } from './enchante/Dialogue'
 import { PHRASE_COLORS } from '@/francais/phrase-banks'
 import { createRng, shuffle } from '@/math/rng'
 import { registers as conversations, expressions, completionPair, sentences, roleImage, exchanges, exchangeCapacity, discussions } from './salutations-bank'
-import { greetingWords, type GreetingPage } from './salutations'
+import { SubjectTheory } from './dossier/PersonalGrammar'
+import { SubjectPractice } from './SubjectPractice'
+import { greetingTheory, greetingWords, type GreetingPage } from './salutations'
 import './salutations.css'
 import { GrammarTheory, LessonObjectives } from './dossier/LessonSections'
 import { WordCards } from './dossier/WordCards'
@@ -21,7 +23,7 @@ export function GreetingSheet({face,words,lexiconHeading}:{face:Face;words:Word[
     <section><h3>Préparation</h3><p>Prévoir les fiches, les images et les extraits audio. Garder cette page pour l’enseignant.</p></section>
     <div className="fd-table">{[
       ['10 min','Lire les expressions choisies. Repérer les formules d’arrivée et de départ. « Salut » convient pour arriver ou partir entre amis.'],
-      ['10 min','Montrer un professeur, un ami, puis deux amis. Faire choisir « tu » ou « vous ».'],
+      ['10 min','Montrer un professeur, un ami, puis deux amis. Choisir « tu » ou « vous », puis remplacer les prénoms par des pronoms sujets.'],
       ['10 min','Écouter deux fois les extraits. Repérer les salutations, puis les personnes qui parlent.'],
       ['10 min','Lire les dialogues. Souligner la première salutation et entourer la formule de départ.'],
       ['15 min','Jouer les deux rencontres, puis inverser les rôles. Écrire un message à un ami et un autre au professeur.'],
@@ -34,7 +36,7 @@ export function GreetingSheet({face,words,lexiconHeading}:{face:Face;words:Word[
     check={['Je choisis les mots pour saluer et partir.', 'Je choisis entre « tu » et « vous ».',
       'Je reconnais une salutation à l’oral.', 'Je comprends un petit dialogue écrit.',
       'Je demande des nouvelles et je réponds.', 'J’écris un message à un ami ou à mon professeur.']}
-    grammar="Tu ou vous ?" phrases={conversations.map(c=>[c.title,c.register.toLowerCase(),c.hello+' '+c.question])}/>
+    grammar="Tu ou vous ? Les pronoms sujets." phrases={conversations.map(c=>[c.title,c.register.toLowerCase(),c.hello+' '+c.question])}/>
 }
 
 function Order({seed,correction}:{seed:number,correction:boolean}) {
@@ -109,10 +111,12 @@ function Complete({seed,correction}:{seed:number,correction:boolean}) {
 export function Salutations({page,correction,seed=0,quantity,index=0}:{
   page:GreetingPage; correction:boolean; seed?:number; quantity?:number; index?:number
 }) {
-  const step = page==='politesse' ? 'theorie' : page==='lexique' ? 'lexique' : 'grammaire'
+  const step = greetingTheory(page) ? 'theorie' : page==='lexique' ? 'lexique' : 'grammaire'
   const offset=index*exchangeCapacity
   const [title,picture,turns,questions]=discussions[seed%discussions.length]
   return <article className="fle-activity fle-dossier" lang="fr" data-unit="salutations" data-step={step} data-greeting={page}>
+    {page==='sujets' && <SubjectTheory index={index}/>}
+    {(page==='choisirSujet' || page==='remplacerSujet') && <SubjectPractice replace={page==='remplacerSujet'} seed={seed} correction={correction}/>}
     {page==='politesse' && <GrammarTheory title="Tu ou vous ?"
       rule={<>Avec un professeur, je dis <b>vous</b>. C’est le registre <b>formel</b>.<br/>
         Dire « vous » à une personne, c’est le <b>vouvoiement</b>.<br/>

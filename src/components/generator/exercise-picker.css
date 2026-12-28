@@ -114,7 +114,6 @@ dialog.exercise-picker {
 }
 
 .fle-pick-columns .fide-hint { display:block; margin-top:5px; color:#514567; }
-.fle-pick-columns .fide-list summary { cursor:pointer; color:#504967; font-weight:600; padding:8px 0; }
 .fle-pick-columns .fide-ideas { margin:8px 0 14px; font-size:.92em; line-height:1.45; }
 .fle-pick-columns .fide-ideas strong { display:block; margin-top:6px; }
 .fle-pick-columns .fide-ideas ul { margin:4px 0; padding-left:1.3em; }

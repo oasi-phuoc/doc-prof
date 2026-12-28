@@ -42,12 +42,17 @@ export type Options = {
   lexiconGroup?: number, group?: number, step?: Step, draw?: number, draws?: Record<string, number>,
   training?: Training, view?: 'explanation' | 'lexique' | 'match' | 'practice' | 'application' | 'map',
 }
-export type Step = { grammarBatch?: import('../grammaire/questions').GrammarBatch, cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
+export type Step = { verb?: boolean, grammarBatch?: import('../grammaire/questions').GrammarBatch, cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
 export type Face = Step & { unit: string, options: Options }
 
 export function stepTitle(step: Step & {options?:Options,unit?:string}) {
   if (step.options?.greeting) return greetingPages.find(([key])=>key===step.options!.greeting)![1]
   if (step.options?.fide) return titles[step.options.fide]
+  if (step.verb) {
+    const verb = step.unit === 'metiers' ? 'avoir' : 'être'
+    return (step.part === 'theorie' ? 'Le verbe ' : 'Conjuguer ') + verb + ' au présent'
+  }
+  if (step.part === 'theorie' && (step.unit === 'metiers' || step.unit === 'nationalites')) return intro[step.unit].heading
   const identity=step.unit==='identite' && step.part==='grammaire'
   const title = identity && !step.session ? 'La bonne forme'
     : identity && step.session?.tasks[0]?.id===1 ? 'Répondre aux questions'
@@ -90,6 +95,10 @@ export function unitFor(activity: FleActivity) {
   if (activity.lesson.id === 'a1-l24') return 'meteo'
   if (activity.lesson.id !== 'a1-l01') return activity.lesson.id
   if (activity.accord) return activity.accord
+  if (activity.category === 'Grammaire' && activity.kind !== 'skill') {
+    if (activity.sheet.id === 'a1-l01-1') return 'nationalites'
+    if (activity.sheet.id === 'a1-l01-2') return 'metiers'
+  }
   if (activity.kind === 'page') {
     if (['countryWords','nationalityWords','originSheet','languageQuiz','neighbours'].includes(activity.page)) return 'nationalites'
     if (['jobWords','jobQuiz','jobSheet','trades'].includes(activity.page)) return 'metiers'
@@ -102,6 +111,8 @@ export function unitFor(activity: FleActivity) {
 export function dossierActivity(topic: string, id: string) {
   const native = fleActivity(id)
   if (native || !id.startsWith('gram-') || !topic.startsWith('fle-')) return native
+  if (topic === greetingTopic && ['gram-a2-theorie','gram-ex-a2-curriculum-a','gram-ex-a2-curriculum-t'].includes(id))
+    return fleActivity(topic + '-salutations-sujets')
   if (topic === greetingTopic && greetingExercise(id)) return fleActivity(topic + '-salutations-lexique')
   if (topic === 'fle-a2-l01') {
     if (id === 'gram-parcours-retour-smartphone-a2') return fleActivity(topic + '-savA2Words')
@@ -235,6 +246,12 @@ export function plan(lesson: Course, unit: string, options: Options): Step[] {
   const application = isTask(unit) || isInvitationUnit(unit) ? unit
     : Object.hasOwn(homeLessons, unit) ? unit as HomeUnit : undefined
   return (Object.keys(parts) as Part[]).filter(p => options.part === 'all' || p === options.part).flatMap(part => {
+    if (options.part === 'all' && (unit === 'nationalites' || unit === 'metiers') &&
+        (part === 'theorie' || part === 'grammaire')) {
+      // Les deux passages produisent chacun la règle puis sa mise en pratique.
+      const verb = part === 'theorie'
+      return (['theorie','grammaire'] as const).map(part => ({part, index:0, count:1, verb}))
+    }
     const count = part === 'lexique' ? pages + Number(unit === 'nationalites' && complete)
       : part === 'vocabulaire' ? pages + Number(practice) + Number(!!application)
       : part === 'theorie' || part === 'grammaire' ? chapter(unit) ? 1 : lesson.sheets.length : 1

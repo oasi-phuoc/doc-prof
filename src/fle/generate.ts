@@ -1,3 +1,4 @@
+import { greetingTheory } from './salutations'
 import { exchangeCapacity, exchanges } from './salutations-bank'
 import { pageCounts, titles } from './fide/catalogue'
 import { grammarPages, grammarUnit } from './grammaire/questions'
@@ -74,9 +75,9 @@ export function generateFle(page: PageConfig, seed: number): {
   }
   if (activity?.kind === 'page' && activity.greeting && activity.greeting !== 'lexique') {
     const greeting=activity.greeting
-    const part=greeting==='politesse' ? 'theorie' : 'grammaire'
+    const part=greetingTheory(greeting) ? 'theorie' : 'grammaire'
     const quantity=Math.max(1,Math.min(exchanges.length,Math.round(page.fleDossier?.practiceQuantity || exchangeCapacity)))
-    const count=greeting==='pronom' ? Math.ceil(quantity/exchangeCapacity) : 1
+    const count=greeting==='sujets' ? 2 : greeting==='pronom' ? Math.ceil(quantity/exchangeCapacity) : 1
     const options={...page.fleDossier,part,greeting,draw:page.fleDossier?.draw ?? Math.abs(seed)} as Options
     return {title:activity.label,instruction:'',items:Array.from({length:count},(_,index):MathItem=>({
       layout:'theory',answer:'',noPoints:true,prompt:activity.label,
@@ -109,7 +110,10 @@ export function generateFle(page: PageConfig, seed: number): {
     })) }
   }
   const options: Options | undefined = page.fleDossier ?? (activity?.kind === 'page' && activity.greeting === 'lexique'
-    ? {part:'lexique',view:'lexique'} : activity && individualVocabulary(activity))
+    ? {part:'lexique',view:'lexique'}
+    : activity?.kind === 'page' && activity.page === 'theory' && !activity.greeting && activity.lesson.id === 'a1-l01'
+      ? {part:'theorie',step:{part:'theorie',verb:true,index:0,count:1}}
+      : activity && individualVocabulary(activity))
   if (activity && activity.lesson !== 'B1' && options) {
     const unit = unitFor(activity)
     const title = unit === 'salutations' ? 'Les salutations' : chapter(unit)?.title ?? activity.lesson.title

@@ -26,7 +26,8 @@ import { supportCO } from '../co/banque'
 import { comprehension, groupUrl } from '../vocabulaire/groupe'
 import { Ecoute } from './Ecoute'
 import { DossierScene } from '../a2/DossierScene'
-import { situationBanks } from '../grammaire/banks'
+import { PersonalGrammar } from './PersonalGrammar'
+import { lessonSituations, situationBanks } from '../grammaire/banks'
 import { IdentityVerbs } from '../grammaire/ExercicesIdentite'
 import { Practice } from '../grammaire/Practice'
 import './dossier.css'
@@ -49,7 +50,8 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   }
   const play = part === 'PO' ? rolePlay(lesson,face) : undefined
   const { draw } = options
-  const bank = options.grammarRevision && situationBanks.get(unit)
+  const bank = face.verb ? lessonSituations(unit === 'nationalites' ? 'fle-a1-l01-1' : 'fle-a1-l01-2')
+    : options.grammarRevision && situationBanks.get(unit)
   const words = options.words?.length ? options.words.map(illustratedCard) : vocabulary(lesson, unit)
   const name = unit === 'salutations' ? 'Les salutations' : first?.title ?? lesson.title
   const key = correction && ['vocabulaire','grammaire','CO','CE','PO','PE'].includes(part)
@@ -61,6 +63,9 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
       </header>}
       {content}
     </article>
+  }
+  if (part === 'theorie' && (unit === 'nationalites' || unit === 'metiers')) {
+    return frame(<PersonalGrammar jobs={unit === 'metiers'} verb={face.verb}/>)
   }
   if (unit === 'salutations') {
     if (part==='CO') return frame(<GreetingListening seed={options.draw} correction={correction}/>)
@@ -78,7 +83,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   const sheet = lesson.sheets[index] ?? lesson.sheets[0]
   const track = supportCO(unit, options.track)
   const oral = track.src ? comprehension(track.src) : undefined
-  const grammar = first?.heading ?? sheet.titre
+  const grammar = face.verb ? (unit === 'nationalites' ? 'Le verbe être au présent' : 'Le verbe avoir au présent') : first?.heading ?? sheet.titre
   const writingLevel = options.advanced ? 'Renforcé · fin ' + lesson.level : 'Standard · ' + lesson.level
   const writingCount = lesson.level === 'A1' ? options.advanced ? '5 à 7' : '2 à 3' : options.advanced ? '7 à 9' : '4 à 5'
   const phrases = first?.phrases ?? sheet.exemples.map(e => [e.question, e.reponse.replace(/[[\]]/g,'')])
