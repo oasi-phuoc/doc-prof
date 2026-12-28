@@ -462,9 +462,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
   if (flePage && activity && (activity.kind === 'page' || activity.kind === 'b1' || flePage.encounter || flePage.dossier)) {
     const source = blocks[0]?.sourceBlockIndex ?? 0
     const dossier = flePage.dossier
-    const lessonTitle = dossier ? page.items[0].prompt
-      : activity.kind === 'page' && activity.greeting ? 'Les salutations'
-      : activity.lesson === 'B1' ? page.title : undefined
+    const lessonTitle = dossier?.options.fide ? page.items[0].prompt : undefined
     if (dossier?.cardSide) return <Root className={rootClass+' is-fle-page is-fle-card'}
       data-worksheet-domain={page.domain} data-worksheet-config={page.configIndex} data-worksheet-questions={1}>
       {activity.lesson === 'B1' ? <RolePlayPage face={dossier} correction={mode==='answers'}/>

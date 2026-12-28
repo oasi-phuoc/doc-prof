@@ -6,11 +6,11 @@
 
 | Situation | Information manquante | Résultat vérifiable | État |
 |---|---|---|---|
-| Corriger les nationalités sur les portraits de la classe | Marc ignore la nationalité de Sofia et ses deux langues. | Sofia relit et autorise la version corrigée. | [Disponible](../../src/fle/fide/nationalites/portraits.ts) |
-| Présenter son pays et ses langues au café des langues | La personne qui accueille ignore ce que le participant souhaite partager. | Une carte de présentation que le partenaire peut redire. | [Disponible](../../src/fle/fide/nationalites/cafe.ts) |
-| Former des binômes qui parlent une langue commune | Chaque partenaire ne connaît que sa liste de langues. | Deux binômes confirmés, une langue choisie pour chacun. | [Disponible](../../src/fle/fide/nationalites/binomes.ts) |
-| Trouver un interprète pour un visiteur | L’accueil connaît les disponibilités. La personne en visite connaît son besoin. | Un rendez-vous d’interprétariat confirmé. | [Disponible](../../src/fle/fide/nationalites/interprete.ts) |
-| Créer une carte des pays représentés dans le groupe | Chaque personne décide des informations à afficher. | Une carte collective anonyme validée par le groupe. | [Disponible](../../src/fle/fide/nationalites/carte.ts) |
+| Corriger un portrait | Marc ignore la nationalité de Sofia et ses deux langues. | Sofia relit et autorise la version corrigée. | [Disponible](../../src/fle/fide/nationalites/portraits.ts) |
+| Au café des langues | La personne qui accueille ignore ce que le participant souhaite partager. | Une carte de présentation que le partenaire peut redire. | [Disponible](../../src/fle/fide/nationalites/cafe.ts) |
+| Former des binômes | Chaque partenaire ne connaît que sa liste de langues. | Deux binômes confirmés, une langue choisie pour chacun. | [Disponible](../../src/fle/fide/nationalites/binomes.ts) |
+| Demander un interprète | L’accueil connaît les disponibilités. La personne en visite connaît son besoin. | Un rendez-vous d’interprétariat confirmé. | [Disponible](../../src/fle/fide/nationalites/interprete.ts) |
+| La carte du groupe | Chaque personne décide des informations à afficher. | Une carte collective anonyme validée par le groupe. | [Disponible](../../src/fle/fide/nationalites/carte.ts) |
 
 Chaque activité repose sur des personnages fictifs. Une langue, un prénom, un drapeau ou un visage ne permettent jamais de déduire la nationalité. On peut refuser de montrer sa photo, de nommer un pays ou de donner son nom.
 

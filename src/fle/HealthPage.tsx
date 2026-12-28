@@ -40,7 +40,7 @@ export function HealthSheet({ lesson, page, correction }: Props) {
 
   const part = { healthWords: 'Vocabulaire', healthForms: 'Grammaire', healthExchange: 'Communication' }[page]
   return <article className="fle-activity fle-health" lang="fr">
-    <header><b>{heading}　/　{part}</b><b>{correction ? 'Corrigé' : lesson.topic}</b></header>
+    <header><b>{part}</b><b>{correction && 'Corrigé'}</b></header>
     <h2>{healthPages[page]}</h2>
     {page === 'healthWords' && <>
       <section><h3>1. Regarde chaque image. Dis le mot avec son article.</h3>

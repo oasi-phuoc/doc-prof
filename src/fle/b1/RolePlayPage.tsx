@@ -9,10 +9,9 @@ export function RolePlayPage({ face, correction }: { face: Face, correction: boo
   }
   const play = rolePlayB1(face.unit, face.options.draw)
   if (!play) return null
-  const { title, speakers, dialogue, challenge } = play
+  const { speakers, dialogue, challenge } = play
   return <article className="fle-activity fle-dossier fle-b1" lang="fr" data-unit={face.unit} data-step="PO">
-    <header><b>B1.{Number(face.unit.slice(-2))}　·　{title}</b>
-      <span>{correction && 'Corrigé　·　'}Production orale</span></header>
+    <header><b>Production orale</b>{correction && <span>Corrigé</span>}</header>
     <h2>On joue la situation</h2>
     <PlaySituation play={play}/>
     {correction ? <section className="fd-dialogue"><h3>Exemple d’échange</h3>

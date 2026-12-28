@@ -227,10 +227,10 @@ const contents = {
   labelFace: LabelFace, familyLinks: FamilyLinks, presentFamily: PresentFamily,
 }
 
-export function FamilyPageView({ page, correction, lesson }: Answers & { page: FamilyPage, lesson: { n: number, title: string } }) {
+export function FamilyPageView({ page, correction }: Answers & { page: FamilyPage, lesson: { n: number, title: string } }) {
   const Content = contents[page]
   return <article className="fle-activity fle-family" data-family={page} lang="fr">
-    <header><b>FLE A1 · {lesson.n}. {lesson.title}　/　{familySection(page)}</b>
+    <header><b>{familySection(page)}</b>
       <b>{correction && !isLexicon(page) && 'Corrigé'}</b></header>
     <h2>{familyPages[page]}</h2>
     <Content correction={correction} />

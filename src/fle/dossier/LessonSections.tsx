@@ -3,8 +3,9 @@ import type { ReactNode } from 'react'
 type Expressions = readonly (readonly string[])[]
 
 function ExpressionTable({rows}: {rows:Expressions}) {
-  return <div className="fd-table">{rows.map(([question,answer],i) =>
-    <p key={i}><span>{question}</span><b>{answer}</b></p>)}</div>
+  return <div className="fd-table">{rows.map(([context,value,example],i) =>
+    <p key={i} className={example ? 'fd-register' : undefined}><span>{context}</span>
+      {example ? <><span>{value}</span><b>{example}</b></> : <b>{value}</b>}</p>)}</div>
 }
 
 export function LessonObjectives({goal,scene,check,grammar,phrases}: {

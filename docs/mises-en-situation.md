@@ -46,43 +46,43 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 ## Parcours disponibles
 
-- **Les salutations** — Saluer son professeur puis retrouver un ami devant l’école (2 × 90 min)
-- **Les salutations** — Accueillir un visiteur inconnu et l’accompagner à l’accueil (2 × 90 min)
-- **Les salutations** — Prendre des nouvelles d’une camarade malade puis proposer de l’aide (2 × 90 min)
-- **Les salutations** — Dire au revoir aux visiteurs à la fermeture du centre (2 × 90 min)
-- **Les salutations** — Présenter deux amis à son professeur en passant de tu à vous (2 × 90 min)
-- **L’identité** — Faire corriger son nom sur une carte de cours (2 × 90 min)
-- **L’identité** — Épeler son nom pour retirer un colis (2 × 90 min)
-- **L’identité** — Retrouver son badge parmi des homonymes (2 × 90 min)
-- **L’identité** — Vérifier son âge pour rejoindre un groupe sportif (2 × 90 min)
-- **L’identité** — Dicter ses coordonnées pour recevoir une attestation (2 × 90 min)
-- **Les nationalités** — Corriger les nationalités sur les portraits de la classe (2 × 90 min)
-- **Les nationalités** — Présenter son pays et ses langues au café des langues (2 × 90 min)
-- **Les nationalités** — Former des binômes qui parlent une langue commune (2 × 90 min)
-- **Les nationalités** — Trouver un interprète pour un visiteur (2 × 90 min)
-- **Les nationalités** — Créer une carte des pays représentés dans le groupe (2 × 90 min)
-- **Achats** — Rapporter un article défectueux au magasin (4 × 90 min)
-- **Transport** — Passer le test de vue pour le permis de conduire (2 × 90 min)
+- **Les salutations** — Saluer à l’école (2 × 90 min)
+- **Les salutations** — Accueillir un visiteur (2 × 90 min)
+- **Les salutations** — Prendre des nouvelles (2 × 90 min)
+- **Les salutations** — Dire au revoir (2 × 90 min)
+- **Les salutations** — Présenter deux amis (2 × 90 min)
+- **L’identité** — Corriger sa carte de cours (2 × 90 min)
+- **L’identité** — Retirer un colis (2 × 90 min)
+- **L’identité** — Retrouver son badge (2 × 90 min)
+- **L’identité** — S’inscrire au sport (2 × 90 min)
+- **L’identité** — Demander une attestation (2 × 90 min)
+- **Les nationalités** — Corriger un portrait (2 × 90 min)
+- **Les nationalités** — Au café des langues (2 × 90 min)
+- **Les nationalités** — Former des binômes (2 × 90 min)
+- **Les nationalités** — Demander un interprète (2 × 90 min)
+- **Les nationalités** — La carte du groupe (2 × 90 min)
+- **Achats** — Retourner un article (4 × 90 min)
+- **Transport** — Passer le test de vue (2 × 90 min)
 
 ## A1 · Faire connaissance
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Les salutations | Choisir tu ou vous selon la personne | Saluer son professeur puis retrouver un ami devant l’école | Disponible |
-| | | Accueillir un visiteur inconnu et l’accompagner à l’accueil | Disponible |
-| | | Prendre des nouvelles d’une camarade malade puis proposer de l’aide | Disponible |
-| | | Dire au revoir aux visiteurs à la fermeture du centre | Disponible |
-| | | Présenter deux amis à son professeur en passant de tu à vous | Disponible |
-| 2. L’identité | Dire son nom et son âge | Faire corriger son nom sur une carte de cours | Disponible |
-| | | Épeler son nom pour retirer un colis | Disponible |
-| | | Retrouver son badge parmi des homonymes | Disponible |
-| | | Vérifier son âge pour rejoindre un groupe sportif | Disponible |
-| | | Dicter ses coordonnées pour recevoir une attestation | Disponible |
-| 3. Les nationalités | Accorder être et la nationalité | Corriger les nationalités sur les portraits de la classe | Disponible |
-| | | Présenter son pays et ses langues au café des langues | Disponible |
-| | | Former des binômes qui parlent une langue commune | Disponible |
-| | | Trouver un interprète pour un visiteur | Disponible |
-| | | Créer une carte des pays représentés dans le groupe | Disponible |
+| 1. Les salutations | Choisir tu ou vous selon la personne | Saluer à l’école | Disponible |
+| | | Accueillir un visiteur | Disponible |
+| | | Prendre des nouvelles | Disponible |
+| | | Dire au revoir | Disponible |
+| | | Présenter deux amis | Disponible |
+| 2. L’identité | Dire son nom et son âge | Corriger sa carte de cours | Disponible |
+| | | Retirer un colis | Disponible |
+| | | Retrouver son badge | Disponible |
+| | | S’inscrire au sport | Disponible |
+| | | Demander une attestation | Disponible |
+| 3. Les nationalités | Accorder être et la nationalité | Corriger un portrait | Disponible |
+| | | Au café des langues | Disponible |
+| | | Former des binômes | Disponible |
+| | | Demander un interprète | Disponible |
+| | | La carte du groupe | Disponible |
 | 4. Les métiers | Accorder le métier avec la personne | Demander à découvrir un métier pendant une journée | À concevoir |
 | | | Orienter un client vers le bon professionnel | À concevoir |
 | | | Associer chaque intervenante à son métier sur une affiche | À concevoir |
@@ -305,7 +305,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Essayer un vêtement | Demander poliment avec vouloir | Rapporter un article défectueux au magasin | Disponible |
+| 1. Essayer un vêtement | Demander poliment avec vouloir | Retourner un article | Disponible |
 | | | Demander deux tailles à essayer en cabine | À concevoir |
 | | | Obtenir une retouche pour un pantalon trop long | À concevoir |
 | | | Vérifier devant le miroir si la veste convient | À concevoir |
@@ -330,7 +330,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Choisir une matière pour un sac solide | À concevoir |
 | | | Lire les étiquettes pour trier les textiles | À concevoir |
 | | | Décrire la matière souhaitée à une couturière | À concevoir |
-| 6. Les vêtements et les accessoires | Conjuguer porter et accorder la couleur | Rapporter un article défectueux au magasin | Disponible |
+| 6. Les vêtements et les accessoires | Conjuguer porter et accorder la couleur | Retourner un article | Disponible |
 | | | Préparer une tenue pour un entretien | À concevoir |
 | | | Décrire les vêtements portés par un enfant à retrouver | À concevoir |
 | | | Répartir les tenues d’un défilé solidaire | À concevoir |
@@ -487,7 +487,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Choisir entre deux abonnements | À concevoir |
 | | | Vérifier les zones couvertes avant de monter | À concevoir |
 | | | Faire corriger la date du billet | À concevoir |
-| 3. Partager un trajet en voiture | Interroger sur le véhicule ou la place | Passer le test de vue pour le permis de conduire | Disponible |
+| 3. Partager un trajet en voiture | Interroger sur le véhicule ou la place | Passer le test de vue | Disponible |
 | | | Demander une place pour aller au travail | À concevoir |
 | | | Retrouver la voiture du conducteur au parking | À concevoir |
 | | | Vérifier la place pour une poussette | À concevoir |
@@ -611,7 +611,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Faire constater un emballage déchiré | À concevoir |
 | | | Identifier deux envois au point de retrait | À concevoir |
 | | | Convenir d’un dépôt pour un colis volumineux | À concevoir |
-| 5. Faire réparer ou retourner un achat | Choisir entre nouveau, nouvel et nouvelle | Rapporter un article défectueux au magasin | Disponible |
+| 5. Faire réparer ou retourner un achat | Choisir entre nouveau, nouvel et nouvelle | Retourner un article | Disponible |
 | | | Demander un nouvel appareil pendant la réparation | À concevoir |
 | | | Choisir entre une réparation et un nouvel achat | À concevoir |
 | | | Obtenir une nouvelle facture après un échange | À concevoir |
@@ -621,7 +621,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Se déplacer en voiture | Raconter un incident qui vient de se produire | Passer le test de vue pour le permis de conduire | Disponible |
+| 1. Se déplacer en voiture | Raconter un incident qui vient de se produire | Passer le test de vue | Disponible |
 | | | Appeler le dépannage après une panne | À concevoir |
 | | | Avertir les passagers d’une route fermée | À concevoir |
 | | | Raconter un accrochage pour remplir le constat | À concevoir |

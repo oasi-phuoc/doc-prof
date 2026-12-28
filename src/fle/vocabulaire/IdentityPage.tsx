@@ -20,7 +20,7 @@ export function IdentityPageView({ page, correction }: Answers & { page: Identit
   const Content = contents[page]
   const section = identitySection(page)
   return <article className="fle-activity fle-identity" data-identity={page} lang="fr">
-    <header><b>FLE A1 · 1. Faire connaissance　/　{section}</b>
+    <header><b>{section}</b>
       {correction && section !== 'Vocabulaire' && <b>Corrigé</b>}</header>
     <h2>{identityPages[page]}</h2>
     <Content correction={correction}/>

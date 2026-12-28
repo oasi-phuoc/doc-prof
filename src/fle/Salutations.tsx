@@ -30,7 +30,7 @@ export function GreetingSheet({face,words,lexiconHeading}:{face:Face;words:Word[
     check={['Je choisis les mots pour saluer et partir.', 'Je choisis entre « tu » et « vous ».',
       'Je reconnais une salutation à l’oral.', 'Je comprends un petit dialogue écrit.',
       'Je demande des nouvelles et je réponds.', 'J’écris un message à un ami ou à mon professeur.']}
-    grammar="Tu ou vous ?" phrases={conversations.map(c=>[c.title+' · '+c.register.toLowerCase(), c.hello+' '+c.question])}/>
+    grammar="Tu ou vous ?" phrases={conversations.map(c=>[c.title,c.register.toLowerCase(),c.hello+' '+c.question])}/>
 }
 
 const conversations = [

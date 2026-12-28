@@ -54,8 +54,10 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   const key = correction && ['vocabulaire','grammaire','CO','CE','PO','PE'].includes(part)
   function frame(content: React.ReactNode) {
     return <article className="fle-activity fle-dossier" lang="fr" data-unit={unit} data-step={part}>
-      {!['lexique','vocabulaire','theorie','grammaire'].includes(part) && <header><b>{lesson.level}.{lesson.n}　·　{name}</b>
-        <span>{key ? 'Corrigé　·　' : ''}{parts[part]}{count > 1 && '　'+(index+1)+'/'+count}</span></header>}
+      {!['lexique','vocabulaire','theorie','grammaire'].includes(part) && <header>
+        <b>{part==='objectifs' ? 'Objectif' : parts[part]}</b>
+        <span>{[key && 'Corrigé',count > 1 && (index+1)+'/'+count].filter(Boolean).join(' · ')}</span>
+      </header>}
       {content}
     </article>
   }

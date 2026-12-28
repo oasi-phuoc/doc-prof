@@ -2,8 +2,7 @@ import { renderActivityWords } from '@/components/sheet-copy'
 import { scenePool } from '../comprehension/scenarios'
 import { FleQuestions } from '../comprehension/QuestionList'
 import type { Face } from '../dossier/parcours'
-import { chapter, parts } from '../dossier/parcours'
-import { lessonB1 } from '../b1/programme'
+import { parts } from '../dossier/parcours'
 import { writingBank } from '../ecriture/bank'
 import { heureInvitation } from '../lectures/a1/heureInvitation'
 import { readingScene } from '../lectures/a1/readingScene'
@@ -35,13 +34,12 @@ function Lines({n}:{n:number}) {
   return Array.from({length:n},(_,i)=><div className="fle-line" key={i}/>)
 }
 
-export function ScenarioPage({face,level,correction}:{face:Face,level:string,correction:boolean}) {
+export function ScenarioPage({face,correction}:{face:Face,level:string,correction:boolean}) {
   const {unit,part,options} = face
-  const lesson = chapter(unit)?.title ?? lessonB1(unit)?.title
   if (part==='PO') {
     const play = scenarioPlay(face)
     return <article className="fle-activity fle-dossier fle-scenario" data-step={part} data-unit={unit} data-scenario={play.scenario} lang="fr">
-      <header><b>{level} · {lesson}</b><span>{correction && 'Corrigé · '}{parts.PO}</span></header>
+      <header><b>{parts.PO}</b>{correction && <span>Corrigé</span>}</header>
       <div><b className="fd-level">Situation {play.scenario+1}</b>
         <h2>{play.title}</h2></div>
       <PlaySituation play={play}/>
@@ -71,7 +69,7 @@ export function ScenarioPage({face,level,correction}:{face:Face,level:string,cor
   const reading = part === 'CE'
   const levelLabel = source ? (advanced ? 'Avancé' : 'Facile') : (advanced ? 'Écrit renforcé' : 'Écrit standard')
   return <article className="fle-activity fle-dossier fle-scenario" data-step={part} data-unit={unit} data-scenario={index} lang="fr">
-    <header><b>{level} · {lesson}</b><span>{correction && 'Corrigé · '}{parts[part]}</span></header>
+    <header><b>{parts[part]}</b>{correction && <span>Corrigé</span>}</header>
     <h2>{title}</h2>
     <b className="fd-level">Situation {index+1} · {levelLabel}</b>
     <p className="fd-note fd-text">

@@ -13,7 +13,7 @@ type Content = { children: ReactNode }
 const images = '/lib/images/grammaire/fle/a1-l01-'
 function Sheet({ part, title, correction, children }: Content & { part: string; title: string; correction?: boolean }) {
   return <article className="fle-activity fle-registration" lang="fr">
-    <header><b>FLE A1 · 1　/　{part}</b><b>{correction ? 'Corrigé' : 'Faire connaissance'}</b></header>
+    <header><b>{part}</b><b>{correction && 'Corrigé'}</b></header>
     <h2>{title}</h2>
     {children}
   </article>

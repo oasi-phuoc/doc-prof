@@ -18,7 +18,7 @@ export function FideSheet({id,index,correction,hasTitle,twistIndex,support='stan
     variant={twistIndex ? selectedTwist(id,twistIndex) : undefined}/>
   const activity=activities[id][index]
   return <article className="fle-activity fle-dossier fide" lang="fr" data-fide={activity}>
-    <header><b>{hasTitle ? 'Mise en situation · '+scenarios[id].theme : titles[id]}</b>
+    <header><b>{hasTitle ? 'Mise en situation' : titles[id]}</b>
       <span>{correction && 'Corrigé · '}Exercice {index+1} / {student}</span></header>
     <h2>{activityTitle(activity,id)}</h2>
     <StudentActivity id={id} index={index} correction={correction} twistIndex={twistIndex} support={support}/>

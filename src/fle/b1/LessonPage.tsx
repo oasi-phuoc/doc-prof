@@ -104,8 +104,8 @@ export function LessonPage({ activity, correction, draw, batch }: {
     }
   }
   return <article lang="fr" className="fle-activity fle-dossier fle-b1" data-step={part} data-unit={activity.topic}>
-    {(part==='guide' || part==='task') && <header><b>B1.{Number(activity.topic.slice(-2))}　·　{lesson.title}</b>
-      <span>{correction && part !== 'guide' && 'Corrigé · '}{part === 'guide' ? '90 min' : activity.category}</span>
+    {(part==='guide' || part==='task') && <header><b>{part==='guide' ? 'Guide pédagogique' : activity.category}</b>
+      <span>{part==='guide' ? '90 min' : correction && 'Corrigé'}</span>
     </header>}
     {body()}
   </article>

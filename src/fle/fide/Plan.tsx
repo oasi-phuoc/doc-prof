@@ -3,10 +3,10 @@ import { titles } from './catalogue'
 import { activities, scenarios, sheetCounts, type Situation, type Accompagnement } from './parcours'
 
 export function CoursePlan({id,index,variant,support}:{id:Situation,index:number,variant?:Twist,support?:Accompagnement}) {
-  const {sessions,listening,criteria,follow,theme,level='A1'}=scenarios[id]
+  const {sessions,listening,criteria,follow,level='A1'}=scenarios[id]
   const session=sessions[index]
   return <article className="fle-activity fle-dossier fide fide-plan" lang="fr">
-    <header><b>Plan de cours · {level} · {theme} · Démarche inspirée de fide</b>
+    <header><b>Plan de cours · {level} · Démarche inspirée de fide</b>
       <span>{index+1} / {sheetCounts(id).guides}</span></header>
     <h2>{titles[id]}</h2>
     {session ? <>
