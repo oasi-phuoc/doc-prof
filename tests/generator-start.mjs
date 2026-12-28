@@ -12,6 +12,8 @@ const url = 'http://127.0.0.1:5194'
 const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined })
 try {
   const page = await browser.newPage()
+  const start = new Date()
+  await page.clock.install({time:start})
   const errors = [], requests = []
   page.on('pageerror', error => errors.push(error.message))
   page.on('request', request => requests.push(request.url()))
@@ -29,17 +31,34 @@ try {
   await page.addInitScript(() => {
     window.values = []
     new MutationObserver(() => {
-      const value = document.querySelector('.cfl-loading progress')?.value
-      if (value !== undefined && value !== window.values.at(-1)) window.values.push(value)
+      const bar = document.querySelector('.cfl-loading [role="progressbar"]')
+      if (!bar) return
+      const value = Number(bar.getAttribute('aria-valuenow'))
+      if (value !== window.values.at(-1)) window.values.push(value)
     }).observe(document, { subtree: true, childList: true, attributes: true })
   })
   await page.goto(url + '/acces')
   await page.getByLabel('Adresse e-mail professionnelle').fill('alex')
   await page.getByLabel('Mot de passe', { exact: true }).fill('test-local')
   assert.ok(!requests.some(src => /\/(GeneratorPage|grammar-data|tcf-data)-/.test(src)))
+  await page.clock.pauseAt(new Date(start.getTime()+60000))
   await page.getByRole('button', { name: 'Continuer vers les fiches' }).click()
   await page.waitForURL('**/generateur')
-  await page.locator('.cfl-loading progress').waitFor()
+  await page.getByRole('progressbar').waitFor()
+  // Garder le module en attente, sans imposer deux minutes de chargement au test.
+  const message = page.locator('.cfl-loading-body p span')
+  const phrases = [await message.innerText()]
+  await page.clock.fastForward(4999)
+  assert.equal(await message.innerText(), phrases[0])
+  for (let i = 1; i <= 25; i++) {
+    await page.clock.fastForward(i === 1 ? 1 : 5000)
+    await message.filter({hasNotText:phrases.at(-1)}).waitFor()
+    phrases.push(await message.innerText())
+  }
+  assert.equal(new Set(phrases.slice(0,25)).size,25)
+  assert.equal(phrases[25],phrases[0])
+  await page.clock.resume()
+  console.log('25 phrases distinctes, renouvelées toutes les 5 secondes')
   assert.equal(await page.locator('.cfl-loading select').count(), 0)
   await page.waitForFunction(() => window.values.some(value => value > 0 && value < 100))
   assert.equal(await page.locator('.generator-shell').count(), 0)
@@ -66,7 +85,10 @@ try {
   const domain = generatorButton(maths, 'Domaine')
   await domain.waitFor({ timeout: 60000 })
   assert.match(await domain.innerText(), /Algèbre/)
-  assert.deepEqual(scripts.filter(path => /\/(registry|grammar-data|loader|phrases-data|approved-banks|vocab-registry)-/.test(path)), [])
+  // Les banques des domaines autorisés sont prêtes dès la fin de la connexion.
+  for (const bank of ['registry','loader','phrases-data','approved-banks','vocab-registry','catalog']) {
+    assert.ok(scripts.some(path=>path.includes('/'+bank+'-')),bank)
+  }
   const initialBytes = await maths.evaluate(() => performance.getEntriesByType('resource')
     .filter(entry => entry.name.endsWith('.js')).reduce((n, entry) => n + entry.decodedBodySize, 0))
   console.log('Octets JavaScript au démarrage en algèbre', initialBytes)
@@ -78,12 +100,10 @@ try {
   }
   const before = scripts.length
   await select('ACM')
-  assert.ok(scripts.slice(before).some(path => path.includes('/catalog-')))
   await select('Alphabétisation')
   await select('Gattegno')
   await select('Soutien FR')
   assert.ok(scripts.some(path => path.includes('/phrases-data-')))
-  assert.ok(!scripts.some(path => /\/(loader|registry)-/.test(path)))
   await generatorButton(maths, 'Thème').click()
   await maths.getByRole('option', { name: /^HarmoS/ }).first().click()
   await generatorButton(maths, 'Thème').filter({ hasText: 'HarmoS' }).waitFor()
@@ -99,7 +119,8 @@ try {
   await select('Algèbre')
   await select('FLE A1')
   assert.equal(scripts.filter(path => path.includes('/registry-')).length, 1)
-  console.log('Chargement à la demande et réutilisation des banques validés')
+  assert.deepEqual(scripts.slice(before).filter(path=>/\/(registry|loader|phrases-data|approved-banks|vocab-registry)-/.test(path)),[])
+  console.log('Chargement initial et réutilisation des banques validés')
 } finally {
   await browser.close()
   await server.close()

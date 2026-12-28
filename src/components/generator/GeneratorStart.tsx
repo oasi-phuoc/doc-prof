@@ -2,6 +2,7 @@ import { prepareDomains, prepareRecipe } from '@/banks/load'
 import { useEffect, useState } from 'react'
 import { domainsForAccount, readAccessAccount } from '@/access'
 import { LoadingScreen } from '../LoadingScreen'
+import { shuffle } from '@/math/rng'
 
 type Editor = typeof import('./GeneratorPage')['GeneratorPage']
 let editor: Editor | undefined
@@ -45,18 +46,33 @@ const messages = [
   'Le pluriel vient à deux.',
   'Le verbe sèche le cours.',
   'Le point final attend son tour.',
+  'Le dictionnaire tourne la page.',
+  'Les guillemets vont par deux.',
+  'Le tréma compte ses deux points.',
+  'Le nom retrouve son déterminant.',
+  'La cédille se glisse sous le C.',
+  'L’adjectif cherche le bon accord.',
+  'Les lettres se mettent en rang.',
+  'La majuscule ouvre la marche.',
+  'Le point d’interrogation hésite.',
+  'Le verbe change de temps.',
+  'La gomme efface une petite faute.',
+  'Les syllabes forment des mots.',
+  'Les synonymes font connaissance.',
+  'Le crayon taille sa mine.',
+  'Les mots croisés se rencontrent.',
 ]
 
 function LoadingMessage() {
-  const [index, setIndex] = useState(() => Math.floor(Math.random() * messages.length))
+  const [phrases] = useState(() => shuffle(Math.random, messages))
+  const [index, setIndex] = useState(0)
   useEffect(() => {
     const timer = window.setInterval(() => {
-      const step = 1 + Math.floor(Math.random() * (messages.length - 1))
-      setIndex(previous => (previous + step) % messages.length)
-    }, 1000)
+      setIndex(previous => (previous + 1) % phrases.length)
+    }, 5000)
     return () => window.clearInterval(timer)
-  }, [])
-  return <span aria-hidden="true">{messages[index]}</span>
+  }, [phrases])
+  return <span aria-hidden="true">{phrases[index]}</span>
 }
 
 export function GeneratorStart({ onLogout }: { onLogout: () => void }) {
