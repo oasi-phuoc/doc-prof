@@ -19,7 +19,7 @@ export function Lexicon({face,words,lexiconHeading}:{face:Face; words:Word[]; le
       <p>{definition(card)}</p>
     </section>)}</div>
   </> : face.map || (!list.length && unit === 'nationalites') ? <>
-    <h2>La Suisse et ses cinq voisins</h2><CarteSuisse className="fd-map"/>
+    <CarteSuisse className="fd-map"/>
     <div className="fd-table">{[['la Suisse','Je viens de Suisse.'],['la France','Je viens de France.'],['l’Allemagne','Je viens d’Allemagne.'],
       ['l’Italie','Je viens d’Italie.'],['l’Autriche','Je viens d’Autriche.'],['le Liechtenstein','Je viens du Liechtenstein.']].map(([country,ex]) =>
       <p key={country}><b>{country}</b><span>{ex}</span></p>)}</div>

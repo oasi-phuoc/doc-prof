@@ -1,3 +1,4 @@
+import { etreFormats, type EtreFormat } from '../grammaire/etre'
 import { titles } from '../fide/catalogue'
 import { greetingExercise, greetingPages, type GreetingPage, greetingTopic, greetingUnit, greetingWords } from '../salutations'
 import { trainingTitle } from '../entrainement/titles'
@@ -34,6 +35,7 @@ export type Options = {
   fideSupport?:import('../fide/parcours').Accompagnement
   grammarRevision?: 1
   greeting?: GreetingPage
+  etre?: EtreFormat
   practiceQuantity?: number
   grammarOffset?: number
   writingRevision?: 1
@@ -46,6 +48,7 @@ export type Step = { verb?: boolean, grammarBatch?: import('../grammaire/questio
 export type Face = Step & { unit: string, options: Options }
 
 export function stepTitle(step: Step & {options?:Options,unit?:string}) {
+  if (step.options?.etre) return etreFormats[step.options.etre]
   if (step.options?.greeting) return greetingPages.find(([key])=>key===step.options!.greeting)![1]
   if (step.options?.fide) return titles[step.options.fide]
   if (step.verb) {

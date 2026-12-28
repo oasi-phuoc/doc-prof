@@ -1,0 +1,10 @@
+.fle-dossier .fd-etre { display:grid; gap:10mm; font-size:14pt; color:#000; }
+.fd-etre > section { display:grid; grid-template-columns:10mm minmax(0,1fr); align-items:baseline; break-inside:avoid; }
+.fd-etre .fle-line { min-height:var(--fle-writing-space,11mm); display:flex; align-items:end; }
+.fd-etre .fle-blank { display:inline-block; min-width:38mm; text-align:center; }
+.fd-etre[data-format="trou"] { gap:8mm; }
+.fd-etre[data-format="images"] { gap:6mm; }
+.fd-etre .fe-scenes { display:grid; grid-template-columns:repeat(3,1fr); column-gap:5mm; margin-top:2mm; }
+.fd-etre .fe-scenes > div { display:flex; align-items:center; gap:2mm; }
+.fd-etre .fe-scenes img { width:38mm; height:32mm; object-fit:contain; }
+.fd-etre .fe-scenes span { width:5mm; height:5mm; border:.35mm solid #222; display:grid; place-content:center; }

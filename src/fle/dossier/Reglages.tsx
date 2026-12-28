@@ -18,6 +18,7 @@ import { QuestionEditorPanel } from '../comprehension/forms'
 import { SelectBox } from '@/components/generator/SelectBox'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { NumberEntry } from '@/components/generator/NumberEntry'
+import { etreRange, type EtreFormat } from '../grammaire/etre'
 import { resizeWords, vocabulary, wordBank, wordsPerPage, type Options, type Word } from './parcours'
 import { supportCO, supports } from '../co/banque'
 import type { GalleryImage } from '@/gallery/catalog'
@@ -241,6 +242,17 @@ export function WordEditor({ lesson, unit, words, change, onEdit, options, conte
   return content && panel?.target ? createPortal(editor,panel.target) : editor
 }
 
+export function EtreSettings({format,quantity,update,label}:{format:EtreFormat,quantity?:number,update:(n:number)=>void,label:string}) {
+  const {value,max,capacity}=etreRange(format,quantity)
+  return <div className="fd-editor"><div className="fd-quantity">
+    <span>Nombre de questions</span>
+    <button type="button" aria-label={'Retirer une question · '+label} disabled={value===1} onClick={()=>update(value-1)}>−</button>
+    <NumberEntry className="pill-input" aria-label={'Nombre de questions · '+label} min={1} max={max} step={1}
+      value={value} onChange={e=>update(etreRange(format,e.currentTarget.valueAsNumber).value)}/>
+    <button type="button" aria-label={'Ajouter une question · '+label} disabled={value===max} onClick={()=>update(value+1)}>+</button>
+  </div><p>{capacity} questions par feuille · {max} disponibles</p></div>
+}
+
 export function PracticeSettings({unit,quantity,update,label}:{
   unit:string, quantity?:number, update:(quantity:number)=>void, label?:string
 }) {
@@ -327,6 +339,8 @@ export function Reglages({ lesson, unit, options, update, peer }: {
       <audio controls preload="none" src={clip.src} aria-label={'Dialogue '+(i+1)} style={{width:'100%'}}/>
     </section>)}
   </div>
+  if (options.etre) return <EtreSettings format={options.etre} label="Être au présent" quantity={options.practiceQuantity}
+    update={practiceQuantity=>update({...options,practiceQuantity})}/>
   if (options.greeting) {
     const {greeting}=options
     if (greeting!=='relier' && greeting!=='pronom') return null

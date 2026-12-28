@@ -25,8 +25,8 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
   const words = before?.words ?? saved?.words
   const fleDossier = initial && {
     ...initial, words, track:before?.track, advanced:before?.advanced,
-    ...((initial.greeting || unit && unitFor(unit)==='salutations' && initial.part==='CO') && {draw:randomSeed()}),
-    ...(initial.part==='grammaire' && !initial.training && initial.greeting===before?.greeting && {practiceQuantity:before?.practiceQuantity}),
+    ...((initial.etre || initial.greeting || unit && unitFor(unit)==='salutations' && initial.part==='CO') && {draw:randomSeed()}),
+    ...(initial.part==='grammaire' && !initial.training && initial.greeting===before?.greeting && initial.etre===before?.etre && {practiceQuantity:before?.practiceQuantity}),
     questions: before?.part === initial.part ? before.questions : undefined,
     ...(initial.scenario != null && {scenario:initial.part === 'CO' ? before?.track ?? 0 :
       (before?.scenario ?? before?.track ?? 0) % scenarioCount(unit ? unitFor(unit) || unit.topic : item.type.topic, initial.part)}),
@@ -58,7 +58,7 @@ export function selectionFor(domain:Domain,block:ExerciseBlock) {
 
 // Une page de règle par sous-thème A1/A2 ou par notion B1.
 export function theoryFor(items:FleOption[], exercise:FleOption) {
-  if (exercise.options?.greeting && exercise.options.part==='grammaire')
+  if (exercise.category==='Grammaire' && (exercise.options?.greeting && exercise.options.part==='grammaire' || exercise.options?.etre || !exercise.options && !exercise.supplement))
     return items.find(i=>i.options?.part==='theorie' && i.section===exercise.section)
   if (exercise.options?.part==='grammaire') return items.find(i=>i.options?.part==='theorie' && !!i.options.step?.verb===!!exercise.options?.step?.verb)
   if (exercise.category==='Grammaire' && exercise.supplement) {
@@ -74,7 +74,7 @@ export function theoryFor(items:FleOption[], exercise:FleOption) {
 export function fleExerciseChoices(menu:FleMenu) {
   const objectives = menu.items.find(item=>item.options?.part==='objectifs')
   const available = objectives && menu.unit !== 'salutations'
-    ? menu.items.filter(item=>item.options || item.category==='Communication' || item.category==='Mise en situation')
+    ? menu.items.filter(item=>item.options || item.category==='Grammaire' && ['nationalites','metiers'].includes(menu.unit) || item.category==='Communication' || item.category==='Mise en situation')
     : menu.items
   const items = available.filter(item=>item.category!=='Mise en situation' || item.options?.fide)
   const review = items.find(item=>item.id==='vocabulaire-50')
@@ -170,7 +170,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     const options:Options = {...patch.fleDossier, group:randomSeed(),
       track:track ?? patch.fleDossier.track, advanced:advanced ?? patch.fleDossier.advanced}
     // Un onglet par activité, avec toutes ses feuilles et un tirage commun.
-    if (options.greeting || options.fide || training?.subject==='vocabulaire' || options.view==='explanation' || options.view==='lexique')
+    if (options.etre || options.greeting || options.fide || training?.subject==='vocabulaire' || options.view==='explanation' || options.view==='lexique')
       return [{...config,fleDossier:options}]
     return dossierSteps(activity.lesson,unitFor(activity),options).filter(step=>!step.cardSide).map(step=>({
       ...config, fleDossier:{...options,step},

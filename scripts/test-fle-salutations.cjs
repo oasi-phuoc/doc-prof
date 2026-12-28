@@ -246,7 +246,9 @@ for (const [unit,verb,agreement,example] of [
   const base={...defaultPage('fle-a1'),topic,exerciseType:anchor.id}
   const current=fleMenu(anchor,base)
   const choices=fleExerciseChoices(current)
-  const selected=choices.items.filter(i=>i.category==='Grammaire' && choices.initial.has(i.id))
+  assert.equal(current.items.find(i=>i.section===agreement).id,'theorie')
+  const selected=choices.items.filter(i=>i.category==='Grammaire' && choices.initial.has(i.id) &&
+    (!i.options?.etre || i.options.etre==='choix'))
   const title='Le verbe '+verb+' au présent'
   assert.deepEqual(selected.slice(0,4).map(i=>i.section),[title,title,agreement,agreement])
   const configs=selectedFlePages('fle-a1',base,selected.slice(0,4),()=>({}))
@@ -258,6 +260,10 @@ for (const [unit,verb,agreement,example] of [
     const face=output[index].items[0].flePage.dossier
     assert.equal(face.unit,unit)
     const html=renderFace(anchor.lesson,face)
+    if (index===1 && unit==='nationalites') {
+      assert.equal(html.match(/class="fd-verb-choices"/g).length,6)
+      continue
+    }
     assert.ok(html.includes(index<2?title:agreement),html.slice(0,250))
     if(index===2) assert.ok(html.includes(example))
     if(index%2) {

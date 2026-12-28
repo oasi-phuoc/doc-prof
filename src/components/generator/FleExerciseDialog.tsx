@@ -4,7 +4,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { writingBank } from '@/fle/ecriture/bank'
 import { readingBank, formats, formatNames, readingFormats } from '@/fle/lectures/bank'
 import type { Training } from '@/fle/entrainement/catalogue'
-import { TrainingSettings, WordEditor } from '@/fle/dossier/Reglages'
+import { EtreSettings, TrainingSettings, WordEditor } from '@/fle/dossier/Reglages'
 import { categories, fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
 import { parts, vocabulary as defaultWords, type Word } from '@/fle/dossier/parcours'
 import type { ExerciseBlock } from '@/math/types'
@@ -202,6 +202,9 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
                   <input type="checkbox" checked={checked.has(item.id)} onChange={e=>toggle([item],e.target.checked)}/>
                   <span>{item.label}{item.options?.fide && <small className="fide-hint">{pageCounts(item.options.fide).student} feuilles élève · Plan de cours avec le corrigé</small>}</span>
                 </label>
+                {checked.has(item.id) && item.options?.etre && <EtreSettings format={item.options.etre} label={item.label}
+                  quantity={settings[item.id]?.quantity ?? (current.id===item.id ? block.fleDossier?.practiceQuantity : undefined)}
+                  update={quantity=>setSettings(prev=>({...prev,[item.id]:{quantity}}))}/>}
                 {checked.has(item.id) && item.options?.training &&
                   <TrainingSettings showQuantity={false} unit={unit} words={words} label={item.label}
                     training={{...item.options.training,...(current.id===item.id && block.fleDossier?.training),...settings[item.id]}}

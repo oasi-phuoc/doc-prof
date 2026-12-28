@@ -1,3 +1,4 @@
+import { etreRange } from '../grammaire/etre'
 import { splitVocabularyBlock } from '../entrainement/blocs'
 import { progression } from '../entrainement/progression'
 import { writingVersion } from '../ecriture/bank'
@@ -45,6 +46,10 @@ export function withRoleCards(steps: Step[]) {
 }
 
 export function dossierSteps(lesson: Course, unit: string, options: Options) {
+  if (options.etre) {
+    const {count}=etreRange(options.etre,options.practiceQuantity)
+    return Array.from({length:count},(_,index):Step=>({part:'grammaire',index,count}))
+  }
   // Les anciennes fiches conservaient la position du groupe et parfois une
   // seconde consigne supprimée depuis. Se fier aux identifiants restés stables.
   const saved = options.step?.session
@@ -212,7 +217,7 @@ export function canDraw(options: Options) {
 export function redrawDossier(options: Options, seed: number, trackCount: number, target?: string, unit = '') {
   if (!canDraw(options)) return options
   const single = options.training?.subject!=='vocabulaire' && !options.step && target?.startsWith('fle:') ? target.slice(4) : undefined
-  if (options.greeting || unit==='salutations' && options.part==='CO') {
+  if (options.etre || options.greeting || unit==='salutations' && options.part==='CO') {
     return {...options,draw:(options.draw ?? 0)+1}
   }
   const previous = (single && options.draws?.[single]) || options.draw || 0

@@ -1,3 +1,4 @@
+import { EtreExercise } from '../grammaire/EtreExercise'
 import { GreetingListening } from '../GreetingListening'
 import { consignesCO } from '../vocabulaire/annonces'
 import { illustratedCard } from '../vocabulaire/dessins'
@@ -64,6 +65,8 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
       {content}
     </article>
   }
+  if (options.etre) return frame(<EtreExercise format={options.etre} correction={correction}
+    seed={draw ?? 0} quantity={options.practiceQuantity} index={index}/>)
   if (part === 'theorie' && (unit === 'nationalites' || unit === 'metiers')) {
     return frame(<PersonalGrammar jobs={unit === 'metiers'} verb={face.verb}/>)
   }

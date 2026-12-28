@@ -1,3 +1,4 @@
+import { etreFormats, type EtreFormat } from './grammaire/etre'
 import { ready, titles as fideTitles, situationsFor } from './fide/catalogue'
 import { greetingExercises, greetingUnit, greetingTheory, subjectPage } from './salutations'
 import { identityAnswerTypeLabel } from './grammaire/expressions-identite'
@@ -101,7 +102,8 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   // Conserver l’ancien support quand on rouvre une fiche qui l’utilisait.
   const visible = types.filter(t => !(first || courseB1) || t.kind !== 'skill' || t.skill !== 'PO'
     || (!block.fleDossier && t.id === block.exerciseType))
-  const items: FleOption[] = visible.map(type => ({
+  const items: FleOption[] = visible.filter(t=>unit!=='nationalites' ||
+    t.category!=='Grammaire' || t.kind==='page' && (t.accord || t.page==='theory')).map(type => ({
     id:type.id, label:type.label, type, category:type.category, section:sectionFor(type,heading),
     options: type.kind === 'b1' && type.part === 'point'
       ? { part:'grammaire', grammarRevision:1 } : individualVocabulary(type),
@@ -115,7 +117,13 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
       const step = {verb:true, index:0, count:1}
       theory.label = 'Leçon et conjugaison'
       theory.options = {part:'theorie', step:{...step, part:'theorie'}}
-      items.splice(items.indexOf(theory)+1,0,{
+      if (verb==='être') {
+        const exercises = (Object.keys(etreFormats) as EtreFormat[]).map<FleOption>(etre=>({
+          id:etre==='choix'?'conjugaison':'etre-'+etre, label:etreFormats[etre], category:'Grammaire',
+          section:theory.section, type:theory.type, options:{part:'grammaire',etre},
+        }))
+        items.splice(items.indexOf(theory)+1,0,...exercises)
+      } else items.splice(items.indexOf(theory)+1,0,{
         id:'conjugaison', label:'Conjuguer ' + verb + ' au présent', category:'Grammaire',
         section:theory.section, type:theory.type,
         options:{part:'grammaire', grammarRevision:1, step:{...step, part:'grammaire'}},
@@ -165,6 +173,10 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     add('application','Application en situation',situationCategory,'Application du vocabulaire',{part:'vocabulaire',view:'application'})
   }
   add('theorie',verb ? 'Le masculin et le féminin' : parts.theorie,'Grammaire',heading,{part:'theorie',...grammarVersion(unit)})
+  if (verb) {
+    const position=items.findIndex(i=>i.category==='Grammaire' && i.section===heading)
+    items.splice(position,0,items.pop()!)
+  }
   add('grammaire',unit==='identite' ? 'La bonne forme' : 'Choisir et réécrire la phrase','Grammaire',heading,{part:'grammaire',...grammarVersion(unit)})
   if (objectives.has(unit)) {
     for (const subject of ['vocabulaire','grammaire'] as Subject[]) {
@@ -203,6 +215,8 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
 
 function activeChoice(items:FleOption[], block:ExerciseBlock) {
   const d = block.fleDossier
+  if (d?.etre) return items.find(i=>i.options?.etre===d.etre)
+  if (d?.step?.verb && d.part==='grammaire' && items.some(i=>i.options?.etre)) return items.find(i=>i.options?.etre==='choix')
   if (d?.step?.verb) return items.find(i=>i.options?.step?.verb && i.options.part===d.part)
   if (d?.greeting) return items.find(item=>item.options?.greeting===d.greeting)
   if (d?.fide) return items.find(item=>item.options?.fide===d.fide)

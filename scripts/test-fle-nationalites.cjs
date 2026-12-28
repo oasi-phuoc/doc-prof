@@ -5,7 +5,7 @@ const { renderToStaticMarkup } = require('react-dom/server')
 const { root, load } = require('./gattegno-loader.cjs')
 const { fleTypes } = load(root+'/src/fle/catalog')
 const { fleMenu } = load(root+'/src/fle/activity-menu')
-const { vocabulary, wordBank, unitFor } = load(root+'/src/fle/dossier/parcours')
+const { vocabulary, wordBank, unitFor, stepTitle } = load(root+'/src/fle/dossier/parcours')
 const { describe } = load(root+'/src/fle/entrainement/lexique')
 const { Dossier } = load(root+'/src/fle/dossier/Dossier')
 const { generateFle } = load(root+'/src/fle/generate')
@@ -37,7 +37,8 @@ assert.ok(choices.initial.has('map'))
 for (const list of [words,words.slice(7)]) {
   const [map,lexicon]=select([{id:'map'},{id:'lexique'}],{...national.base,fleVocabulary:{unit:menu.unit,words:list}}).flatMap(faces)
   assert.ok(map.map && !lexicon.map)
-  assert.match(render(map),/La Suisse et ses cinq voisins/)
+  assert.equal(stepTitle(map),'La Suisse et ses cinq voisins')
+  assert.match(render(map),/Je viens du Liechtenstein/)
   assert.equal(render(lexicon).match(/<figure/g).length,list.length)
 }
 const greetings=lesson('salutations')
@@ -56,3 +57,59 @@ for (const page of greetings.select(greetings.menu.items.filter(i=>i.options?.tr
   }
 }
 console.log('FLE A1 · carte, 15 pays, salutations et deux présentations des syllabes vérifiés.')
+
+const { etreFormats, etreRange, etreRows }=load(root+'/src/fle/grammaire/etre')
+const { selectionFor,theoryFor }=load(root+'/src/components/generator/fle-selection')
+const { redrawDossier }=load(root+'/src/fle/dossier/worksheet')
+const exercises=choices.items.filter(i=>i.options?.etre)
+assert.deepEqual(exercises.map(i=>i.options.etre),Object.keys(etreFormats))
+assert.ok(!menu.items.some(i=>/fle-a1-l01-1-(scenes|text|write|drill)$/.test(i.id)))
+const sentences=new Set()
+for (const item of exercises) {
+  assert.ok(choices.initial.has(item.id))
+  assert.equal(theoryFor(choices.items,item).id,'fle-a1-l01-1-theory')
+  const format=item.options.etre
+  const {capacity,max}=etreRange(format)
+  const [page]=select([{id:item.id,quantity:max}])
+  const copy=JSON.parse(JSON.stringify(page))
+  assert.equal(selectionFor('fle-a1',copy).current.id,item.id)
+  const {draw}=copy.fleDossier
+  const rows=etreRows(format,draw)
+  assert.equal(rows.length,max)
+  assert.ok(max>=50)
+  assert.equal(new Set(rows.map(r=>r.sentence??r.word??[r.subject,r.verb,r.end].join(' '))).size,max)
+  assert.notDeepEqual(etreRows(format,redrawDossier(copy.fleDossier,1,0,'fle:grammaire-0','nationalites').draw),rows)
+  const sheets=faces(copy)
+  assert.equal(sheets.length,Math.ceil(max/capacity))
+  for (const face of sheets) {
+    const print=render(face),key=render(face,true)
+    const batch=rows.slice(face.index*capacity,(face.index+1)*capacity)
+    assert.equal((print.match(/<section/g)||[]).length,batch.length)
+    assert.doesNotMatch(print,/<h2|<h3|fd-key|✓|<u>/)
+    assert.notEqual(print,key)
+    if (format==='images') {
+      assert.equal((key.match(/✓/g)||[]).length,batch.length)
+      assert.equal(new Set(batch.flatMap(r=>r.images)).size,batch.length*3)
+    }
+    for (const row of batch) {
+      if (format==='images') {
+        assert.equal(row.images.filter(src=>src===row.file).length,1)
+        assert.ok(key.includes('✓</span><img src="/lib/images/grammaire/fle/roles/'+row.file+'.webp"'))
+        assert.ok(existsSync(root+'/public/lib/images/grammaire/fle/roles/'+row.file+'.webp'))
+      } else if (format==='phrase') {
+        assert.match(key,/D’autres phrases sont possibles/)
+        assert.ok(row.model.includes(row.word) && / (suis|es|est|sommes|êtes|sont) /.test(row.model))
+        assert.ok(key.includes(row.model))
+      } else {
+        const text=[row.subject,row.verb,row.end].join(' ')
+        assert.ok(!sentences.has(text))
+        sentences.add(text)
+        if (format==='choix') {
+          assert.equal(new Set(row.choices).size,3)
+          assert.ok(key.includes('<u>'+row.verb+'</u>') && key.includes(text))
+        } else assert.ok(key.includes('class="fd-key">'+row.verb+'</b>'))
+      }
+    }
+  }
+}
+console.log('Être · 4 banques, tirages, images, réponses et modèles vérifiés.')
