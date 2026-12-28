@@ -67,7 +67,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
       {content}
     </article>
   }
-  if (options.etre) return frame(<EtreExercise batch={face.grammarBatch} format={options.etre} correction={correction}
+  if (options.etre) return frame(<EtreExercise jobs={unit==='metiers'} batch={face.grammarBatch} format={options.etre} correction={correction}
     seed={draw ?? 0} quantity={options.practiceQuantity} index={index}/>)
   if (part === 'theorie' && (unit === 'nationalites' || unit === 'metiers')) {
     return frame(<PersonalGrammar jobs={unit === 'metiers'} verb={face.verb} index={index}/>)

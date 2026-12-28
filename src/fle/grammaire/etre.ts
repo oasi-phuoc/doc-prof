@@ -1,3 +1,4 @@
+import { avoir, avoirEndings, avoirPrompts, avoirScenes } from './avoir'
 import { createRng, shuffle } from '@/math/rng'
 
 export const etreFormats = {
@@ -6,12 +7,15 @@ export const etreFormats = {
   images: 'QCM images en contexte',
   phrase: 'Écrire une phrase avec un mot',
 }
+export function verbLabel(format:EtreFormat, unit?:string) {
+  return unit==='metiers' ? etreFormats[format].replace('être','avoir') : etreFormats[format]
+}
 export type EtreFormat = keyof typeof etreFormats
 export const etreCapacity = {choix:6, trou:12, images:4, phrase:7}
 
 const present = {Je:'suis',Tu:'es',Il:'est',Elle:'est',On:'est',Nous:'sommes',Vous:'êtes',Ils:'sont',Elles:'sont'}
 type Subject = keyof typeof present
-const forms = [...new Set(Object.values(present))]
+
 
 // Chaque ligne propose un contexte pour chaque pronom. Les deux exercices
 // ont des phrases distinctes, même si on imprime les deux banques entières.
@@ -86,9 +90,10 @@ export const prompts: [string,string][] = [
   ['médecin','Vous êtes médecin.'],['infirmier','Il est infirmier.'],['couturière','Ma mère est couturière.'],
 ]
 
-function sentences(format:'choix'|'trou') {
-  return (Object.keys(present) as Subject[]).map(subject=>endings[format][subject].map(end=>({
-    subject, verb:present[subject], end:end+'.',
+function sentences(format:'choix'|'trou',jobs=false) {
+  const bank=jobs ? avoirEndings : endings
+  return (Object.keys(present) as Subject[]).map(subject=>bank[format][subject].map(end=>({
+    subject:jobs && subject==='Je' ? 'J’' : subject, verb:(jobs ? avoir : present)[subject], end:end+'.',
   })))
 }
 
@@ -107,13 +112,14 @@ function interleave<T>(groups:T[][], seed:number) {
   return Array.from({length:Math.max(...groups.map(g=>g.length))},(_,i)=>
     shuffled.flatMap(g=>g[i]===undefined?[]:[g[i]])).flat()
 }
-export function etreRows(format:EtreFormat,seed:number) {
+export function etreRows(format:EtreFormat,seed:number,jobs=false) {
+  const forms = [...new Set(Object.values(jobs ? avoir : present))]
   const rng=createRng(seed+7919)
-  if (format==='phrase') return shuffle(rng,prompts).map(([word,model])=>({kind:format,word,model}))
-  if (format==='images') return interleave(sceneGroups.map(group=>group.map(([file,sentence])=>({
+  if (format==='phrase') return shuffle(rng,jobs ? avoirPrompts : prompts).map(([word,model])=>({kind:format,word,model}))
+  if (format==='images') return interleave((jobs ? avoirScenes : sceneGroups).map(group=>group.map(([file,sentence])=>({
     kind:format, file, sentence, images:shuffle(rng,group.map(([src])=>src)),
   }))),seed)
-  return interleave(sentences(format),seed).map(row=>({
+  return interleave(sentences(format,jobs),seed).map(row=>({
     ...row,kind:format,choices:shuffle(rng,[row.verb,...shuffle(rng,forms.filter(f=>f!==row.verb)).slice(0,2)]),
   }))
 }

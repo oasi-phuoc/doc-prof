@@ -1,4 +1,4 @@
-import { etreFormats, type EtreFormat } from '../grammaire/etre'
+import { verbLabel, type EtreFormat } from '../grammaire/etre'
 import { titles } from '../fide/catalogue'
 import { greetingExercise, greetingPages, type GreetingPage, greetingTopic, greetingUnit, greetingWords } from '../salutations'
 import { trainingTitle } from '../entrainement/titles'
@@ -35,6 +35,7 @@ export type Options = {
   fideSupport?:import('../fide/parcours').Accompagnement
   grammarRevision?: 1
   greeting?: GreetingPage
+  // Clé historique des quatre formats de conjugaison. Le sous-thème détermine le verbe.
   etre?: EtreFormat
   practiceQuantity?: number
   grammarOffset?: number
@@ -48,7 +49,7 @@ export type Step = { vocabularyBatch?: import('../grammaire/questions').GrammarB
 export type Face = Step & { unit: string, options: Options }
 
 export function stepTitle(step: Step & {options?:Options,unit?:string}) {
-  if (step.options?.etre) return etreFormats[step.options.etre]
+  if (step.options?.etre) return verbLabel(step.options.etre,step.unit)
   if (step.options?.greeting) return greetingPages.find(([key])=>key===step.options!.greeting)![1]
   if (step.options?.fide) return titles[step.options.fide]
   if (step.verb) {

@@ -338,7 +338,7 @@ export function Reglages({ lesson, unit, options, update, peer }: {
       <audio controls preload="none" src={clip.src} aria-label={'Dialogue '+(i+1)} style={{width:'100%'}}/>
     </section>)}
   </div>
-  if (options.etre) return <EtreSettings format={options.etre} label="Être au présent" quantity={options.practiceQuantity}
+  if (options.etre) return <EtreSettings format={options.etre} label={unit==='metiers'?'Avoir au présent':'Être au présent'} quantity={options.practiceQuantity}
     update={practiceQuantity=>update({...options,practiceQuantity})}/>
   if (options.greeting) {
     const {greeting}=options

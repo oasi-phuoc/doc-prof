@@ -5,24 +5,25 @@ import type { GrammarBatch } from './questions'
 import { etreRange, etreRows, type EtreFormat } from './etre'
 import './etre.css'
 
-const instructions = {
+function instructions(verb:string) { return {
   choix:<Consigne text={identityVerbInstruction}/>,
-  trou:<><b>Complétez</b> chaque phrase avec le verbe être au présent.</>,
+  trou:<><b>Complétez</b> chaque phrase avec le verbe {verb} au présent.</>,
   images:<><b>Lisez</b> chaque phrase. <b>Cochez</b> l’image qui correspond.</>,
-  phrase:<><b>Écrivez</b> une phrase avec chaque mot. <b>Utilisez</b> le verbe être au présent.</>,
-}
+  phrase:<><b>Écrivez</b> une phrase avec chaque mot. <b>Utilisez</b> le verbe {verb} au présent.</>,
+}}
 
-export function EtreExercise({format,seed,quantity,index,batch,correction}:{
-  format:EtreFormat,seed:number,quantity?:number,index:number,batch?:GrammarBatch,correction:boolean
+export function EtreExercise({format,jobs,seed,quantity,index,batch,correction}:{
+  format:EtreFormat,jobs:boolean,seed:number,quantity?:number,index:number,batch?:GrammarBatch,correction:boolean
 }) {
   const {value,capacity}=etreRange(format,quantity)
   const offset=batch?.offset ?? index*capacity
-  const rows=etreRows(format,seed).slice(offset,Math.min(value,offset+(batch?.length ?? capacity)))
+  const prompts=instructions(jobs ? 'avoir' : 'être')
+  const rows=etreRows(format,seed,jobs).slice(offset,Math.min(value,offset+(batch?.length ?? capacity)))
   return <>
-    {format==='choix' ? !offset && instructions.choix : <p>{instructions[format]}</p>}
+    {format==='choix' ? !offset && prompts.choix : <p>{prompts[format]}</p>}
     {correction && format==='phrase' && <p className="fd-note">Exemples de réponses. D’autres phrases sont possibles.</p>}
     <div className={format==='choix'?'fd-good-forms':'fd-etre'} data-format={format}>{rows.map((row,i)=>
-      row.kind==='choix' ? <GoodForm key={i} number={offset+i+1} prompt={row.subject+' … '+row.end}
+      row.kind==='choix' ? <GoodForm key={i} number={offset+i+1} prompt={row.subject+(row.subject==='J’'?'… ':' … ')+row.end}
         words={row.choices} answer={row.verb} correction={correction}/> :
       <section key={i}>
         <b className="fle-num">{offset+i+1}.</b>
@@ -36,7 +37,7 @@ export function EtreExercise({format,seed,quantity,index,batch,correction}:{
         </div> : row.kind==='phrase' ? <div>
           <b>{row.word}</b>
           <div className="fle-line">{correction && <span className="fd-key">{row.model}</span>}</div>
-        </div> : <p>{row.subject} <span className="fle-blank">{correction &&
+        </div> : <p>{row.subject}{row.subject!=='J’' && ' '}<span className="fle-blank">{correction &&
           <b className="fd-key">{row.verb}</b>}</span> {row.end}</p>}
       </section>)}</div>
   </>

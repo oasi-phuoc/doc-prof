@@ -265,7 +265,7 @@ for (const [unit,verb,agreement,example] of [
     const face=output[start].items[0].flePage.dossier
     assert.equal(face.unit,unit)
     const html=renderFace(anchor.lesson,face)
-    if (index===1 && unit==='nationalites') {
+    if (index===1) {
       assert.equal(html.match(/class="fd-verb-choices"/g).length,6)
       continue
     }

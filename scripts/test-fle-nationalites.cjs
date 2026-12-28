@@ -66,24 +66,27 @@ console.log('FLE A1 · carte, 15 pays, salutations et deux présentations des sy
 const { etreFormats, etreRange, etreRows }=load(root+'/src/fle/grammaire/etre')
 const { selectionFor,theoryFor }=load(root+'/src/components/generator/fle-selection')
 const { redrawDossier }=load(root+'/src/fle/dossier/worksheet')
+for (const jobs of [false,true]) {
+const {menu,select,render}=lesson(jobs?'metiers':'nationalites')
+const choices=fleExerciseChoices(menu)
 const exercises=choices.items.filter(i=>i.options?.etre)
 assert.deepEqual(exercises.map(i=>i.options.etre),Object.keys(etreFormats))
-assert.ok(!menu.items.some(i=>/fle-a1-l01-1-(scenes|text|write|drill)$/.test(i.id)))
+assert.ok(!menu.items.some(i=>/fle-a1-l01-[12]-(scenes|text|write|drill)$/.test(i.id)))
 const sentences=new Set()
 for (const item of exercises) {
   assert.ok(choices.initial.has(item.id))
-  assert.equal(theoryFor(choices.items,item).id,'fle-a1-l01-1-theory')
+  assert.equal(theoryFor(choices.items,item).id,jobs?'fle-a1-l01-2-theory':'fle-a1-l01-1-theory')
   const format=item.options.etre
   const {capacity,max}=etreRange(format)
   const [page]=select([{id:item.id,quantity:max}])
   const copy=JSON.parse(JSON.stringify(page))
   assert.equal(selectionFor('fle-a1',copy).current.id,item.id)
   const {draw}=copy.fleDossier
-  const rows=etreRows(format,draw)
+  const rows=etreRows(format,draw,jobs)
   assert.equal(rows.length,max)
   assert.ok(max>=50)
   assert.equal(new Set(rows.map(r=>r.sentence??r.word??[r.subject,r.verb,r.end].join(' '))).size,max)
-  assert.notDeepEqual(etreRows(format,redrawDossier(copy.fleDossier,1,0,'fle:grammaire-0','nationalites').draw),rows)
+  assert.notDeepEqual(etreRows(format,redrawDossier(copy.fleDossier,1,0,'fle:grammaire-0',menu.unit).draw,jobs),rows)
   const sheets=faces(copy)
   assert.equal(sheets.length,Math.ceil(max/capacity))
   for (const face of sheets) {
@@ -103,10 +106,10 @@ for (const item of exercises) {
         assert.ok(existsSync(root+'/public/lib/images/grammaire/fle/roles/'+row.file+'.webp'))
       } else if (format==='phrase') {
         assert.match(key,/D’autres phrases sont possibles/)
-        assert.ok(row.model.includes(row.word) && / (suis|es|est|sommes|êtes|sont) /.test(row.model))
+        assert.ok(row.model.includes(row.word) && (jobs ? /(?:J’ai| (?:as|a|avons|avez|ont)) / : / (suis|es|est|sommes|êtes|sont) /).test(row.model))
         assert.ok(key.includes(row.model))
       } else {
-        const text=[row.subject,row.verb,row.end].join(' ')
+        const text=[row.subject,row.verb,row.end].join(' ').replace('’ ','’')
         assert.ok(!sentences.has(text))
         sentences.add(text)
         if (format==='choix') {
@@ -117,4 +120,5 @@ for (const item of exercises) {
     }
   }
 }
-console.log('Être · 4 banques, tirages, images, réponses et modèles vérifiés.')
+}
+console.log('Être et avoir · 8 banques, tirages, images, réponses et modèles vérifiés.')

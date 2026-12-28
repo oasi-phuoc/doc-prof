@@ -1,4 +1,4 @@
-import { etreFormats, type EtreFormat } from './grammaire/etre'
+import { etreFormats, verbLabel, type EtreFormat } from './grammaire/etre'
 import { ready, titles as fideTitles, situationsFor } from './fide/catalogue'
 import { greetingExercises, greetingUnit, greetingTheory, subjectPage } from './salutations'
 import { exerciseTitle } from './entrainement/titles'
@@ -102,8 +102,8 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   // Conserver l’ancien support quand on rouvre une fiche qui l’utilisait.
   const visible = types.filter(t => !(first || courseB1) || t.kind !== 'skill' || t.skill !== 'PO'
     || (!block.fleDossier && t.id === block.exerciseType))
-  const items: FleOption[] = visible.filter(t=>unit!=='nationalites' ||
-    t.category!=='Grammaire' || t.kind==='page' && (t.accord || t.page==='theory')).map(type => ({
+  const items: FleOption[] = visible.filter(t=>!['nationalites','metiers'].includes(unit) ||
+    t.category!=='Grammaire' || t.kind==='page' && (t.accord || t.page==='theory' || t.page==='verbs')).map(type => ({
     id:type.id, label:type.label, type, category:type.category, section:sectionFor(type,heading),
     options: type.kind === 'b1' && type.part === 'point'
       ? { part:'grammaire', grammarRevision:1 } : individualVocabulary(type),
@@ -117,17 +117,12 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
       const step = {verb:true, index:0, count:1}
       theory.label = 'Leçon et conjugaison'
       theory.options = {part:'theorie', step:{...step, part:'theorie'}}
-      if (verb==='être') {
-        const exercises = (Object.keys(etreFormats) as EtreFormat[]).map<FleOption>(etre=>({
-          id:etre==='choix'?'conjugaison':'etre-'+etre, label:etreFormats[etre], category:'Grammaire',
-          section:theory.section, type:theory.type, options:{part:'grammaire',etre},
-        }))
-        items.splice(items.indexOf(theory)+1,0,...exercises)
-      } else items.splice(items.indexOf(theory)+1,0,{
-        id:'conjugaison', label:'Conjuguer ' + verb + ' au présent', category:'Grammaire',
-        section:theory.section, type:theory.type,
-        options:{part:'grammaire', grammarRevision:1, step:{...step, part:'grammaire'}},
-      })
+      const exercises = (Object.keys(etreFormats) as EtreFormat[]).map<FleOption>(etre=>({
+        id:etre==='choix'?'conjugaison':(verb==='être'?'etre-':'avoir-')+etre,
+        label:verbLabel(etre,unit), category:'Grammaire',
+        section:theory.section, type:theory.type, options:{part:'grammaire',etre},
+      }))
+      items.splice(items.indexOf(theory)+1,0,...exercises)
     }
   }
   for (const entry of lessonSupplements(topic)) {
