@@ -233,15 +233,21 @@ export function buildAudioCatalog(root) {
  if(existsSync(path.join(root,'src/fle/dossier/banques.json'))){
   const {courses}=loader.load(path.join(root,'src/grammaire/theory/fle/course'))
   const {wordBank,unitTitles}=loader.load(path.join(root,'src/fle/dossier/parcours'))
-  const {annoncesVocabulaire,blocsCO}=loader.load(path.join(root,'src/fle/vocabulaire/annonces'))
+  const {blocsCO}=loader.load(path.join(root,'src/fle/vocabulaire/annonces'))
+  const {audioGroup,audioSelection}=loader.load(path.join(root,'src/fle/vocabulaire/groupe'))
   const titles=read(root,'src/fle/dossier/titres-ecoutes.json',{})
   const tracks=read(root,'src/fle/dossier/pistes.json',{})
   const current=new Set([...Object.values(fleVoices.clips??{}),...Object.values(announcements)].map(clip=>clip.src))
   const used=new Set()
   for(const lesson of courses){
    for(const [unit] of unitTitles('fle-'+lesson.id)??[[lesson.id]]){
-    const sources=wordBank(lesson,unit).map(card=>card.audio)
-    sources.push(annoncesVocabulaire.get('intro')?.src,annoncesVocabulaire.get(unit)?.src)
+    // La voix du titre dépend de la version de la fiche et de son sous-thème.
+    const cards=wordBank(lesson,unit)
+    const selection=audioSelection(unit,cards)
+    const sources=(selection && audioGroup(selection)?.tracks) || cards.map(card=>card.audio)
+    for(const clip of local.clips){
+     if(clip.kind==='co' && clip.units.includes(unit))records.get(clip.src)?.entry.levels.add(lesson.level)
+    }
     for(const [,src] of tracks[unit]??[]){
      if(!titles[src])continue
      for(const audio of blocsCO(titles[src].title,src)){

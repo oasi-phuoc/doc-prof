@@ -72,7 +72,9 @@ export function audioSelection(unit: string, words: { word: string }[]) {
   if (!entries) return
   const codes = new Map(entries.map(w => [w.word, w.code]))
   const selected = words.flatMap(w => codes.get(w.word) ?? [])
-  if (!selected.length || selected.length !== words.length) return
+  // Les ajouts personnels sans code sont annoncés dans GroupDownload. Les mots
+  // du catalogue, eux, doivent tous être lus dans l’ordre de la fiche.
+  if (!selected.length) return
   const selection = unit + '.' + selected.join('')
   if (additionalTitles.has(unit) && !audioGroup(selection)) return
   return selection

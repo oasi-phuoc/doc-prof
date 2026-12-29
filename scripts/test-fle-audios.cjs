@@ -6,7 +6,9 @@ const { root, load } = require('./gattegno-loader.cjs')
 const { courses } = load(root + '/src/grammaire/theory/fle/course')
 const { unitTitles, wordBank } = load(root + '/src/fle/dossier/parcours')
 const { listening, tracks } = load(root + '/src/fle/dossier/ecoutes')
-const { libelleMot } = load(root + '/src/fle/vocabulaire/articles')
+const { libelleAudio } = load(root + '/src/fle/vocabulaire/voix')
+const { scripts } = load(root + '/src/fle/co/banque')
+const local = require('../src/fle/voix-provisoires.json')
 const { audioSelection, groupUrl, audioGroup, comprehension } = load(root + '/src/fle/vocabulaire/groupe')
 const { consignesCO, annonce } = load(root + '/src/fle/vocabulaire/annonces')
 const voices = require('../src/fle/vocabulaire/voix.json')
@@ -18,18 +20,24 @@ const current = new Set([...Object.values(voices.clips),...Object.values(announc
 const publicFile = src => root + '/public' + src
 
 for (const level of ['A1','A2']) test(level+' · unicité des mots, des pistes et lecture du QR dans l’ordre de la sélection', () => {
-  const words = new Set(), recordings = new Set()
+  const recordedWords = new Map()
   for (const lesson of courses.filter(l => l.level === level)) {
     for (const [unit,title] of unitTitles('fle-'+lesson.id)) {
       const cards = wordBank(lesson,unit)
+      // Les thèmes partagent volontairement des adjectifs et des repères
+      // temporels. Une fiche ne peut pas proposer deux fois le même mot.
+      const words = new Set(), recordings = new Set()
       for (const {word,audio} of cards) {
-        const key = libelleMot(word).toLowerCase().replace(/^(?:(?:une?|des|les?|la) |l’)/u,'')
+        const key = libelleAudio(word,unit).toLowerCase().replace(/^(?:(?:une?|des|les?|la) |l’)/u,'')
           .normalize('NFD').replace(/\p{M}/gu,'')
         assert.ok(!words.has(key),level+' · '+unit+' · '+word)
         words.add(key)
         const hash = createHash('sha256').update(readFileSync(publicFile(audio))).digest('hex')
         assert.ok(!recordings.has(hash),unit+' · '+audio)
         recordings.add(hash)
+        const label = libelleAudio(word,unit)
+        if (recordedWords.has(hash)) assert.equal(recordedWords.get(hash),label,unit)
+        recordedWords.set(hash,label)
         const entry = catalog.get(audio)
         assert.ok(entry.levels.includes(level),unit+' · '+audio)
         assert.equal(entry.types.includes('À remplacer'),!current.has(audio),word)
@@ -38,7 +46,7 @@ for (const level of ['A1','A2']) test(level+' · unicité des mots, des pistes e
         const code = audioSelection(unit,selection)
         const group = audioGroup(new URL(groupUrl(code),'https://example.org').searchParams.get('audio-fle'))
         assert.equal(group.title,title)
-        assert.deepEqual(group.labels,selection.map(c => libelleMot(c.word)))
+        assert.deepEqual(group.labels,selection.map(c => libelleAudio(c.word,unit)))
         assert.deepEqual(group.tracks.slice(2),selection.map(c => c.audio))
         assert.equal(group.tracks.length,selection.length+2)
         assert.ok(group.tracks.every(src => existsSync(publicFile(src))))
@@ -103,6 +111,12 @@ test('CO · titres et deux écoutes du support exact avec la sonnerie TCF', () =
       codes.add(code)
     }
   }
+  for (const {src} of Object.values(scripts).flat()) {
+    if (!src || !titles[src]) continue
+    const {code} = comprehension(src)
+    assert.equal(audioGroup(code).tracks.filter(track=>track===src).length,2)
+    codes.add(code)
+  }
   assert.equal(codes.size,Object.keys(titles).length)
   assert.equal(audioGroup('co.000'),undefined)
   // Un QR déjà imprimé ne doit jamais lancer une autre piste après le retrait d’une écoute.
@@ -118,4 +132,32 @@ test('Le QR suit le tirage de chaque page et omet les ajouts sans enregistrement
   assert.deepEqual(order,displayed)
   const code = audioSelection('identite',[...order,{word:'ajout personnel'}])
   assert.deepEqual(audioGroup(code).tracks.slice(2),displayed.map(w => w.audio))
+})
+
+
+test('Voix locales · piste intègre, étiquette de reprise et texte exact', () => {
+  const {replacement,clips}=local
+  assert.equal(replacement.provider,'ElevenLabs')
+  assert.equal(replacement.voiceId,voices.voiceId)
+  assert.equal(replacement.modelId,'eleven_v4')
+  assert.equal(replacement.speed,0.7)
+  const hashes = new Set()
+  for (const clip of clips) {
+    assert.equal(clip.status,'À remplacer')
+    assert.equal(clip.speed,0.7)
+    const bytes = readFileSync(publicFile(clip.src))
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),clip.sha256)
+    assert.ok(!hashes.has(clip.sha256),clip.label)
+    hashes.add(clip.sha256)
+    assert.ok(bytes.includes(Buffer.from('ElevenLabs V4')))
+    assert.ok(catalog.get(clip.src)?.types.includes(clip.status),clip.src)
+    assert.ok(!current.has(clip.src))
+    const script=clip.kind==='co' && scripts[clip.units[0]].find(s=>s.src===clip.src)
+    if (clip.kind==='co') {
+      assert.equal(script?.titre,clip.label)
+      assert.equal(comprehension(clip.src).code,'document.'+clip.code)
+    }
+    const text=script?.texte??clip.label
+    assert.ok(clip.src.endsWith(createHash('sha256').update(text).digest('hex').slice(0,20)+'.mp3'))
+  }
 })
