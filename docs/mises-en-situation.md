@@ -610,126 +610,126 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Comparer deux offres | Placer et accorder la taille et la couleur | Comparer deux lave-linge d’occasion avant de choisir | À concevoir |
-| | | Vérifier quel canapé passe par la porte | À concevoir |
-| | | Choisir une armoire assortie aux murs | À concevoir |
-| | | Demander les dimensions manquantes dans deux annonces | À concevoir |
-| | | Conseiller un voisin entre deux vélos selon sa taille | À concevoir |
-| 2. Acheter en magasin | Décrire un article au singulier et au pluriel | Demander une démonstration en magasin | À concevoir |
-| | | Faire retrouver un article vu en vitrine | À concevoir |
-| | | Demander des chaises identiques au modèle exposé | À concevoir |
-| | | Vérifier le contenu d’un lot avant de payer | À concevoir |
-| | | Commander la couleur absente du rayon | À concevoir |
-| 3. Choisir un moyen de paiement | Accorder les adjectifs pour parler d’argent | Régler un achat quand sa carte est refusée | À concevoir |
-| | | Partager une facture avec deux moyens de paiement | À concevoir |
-| | | Faire vérifier la monnaie rendue | À concevoir |
-| | | Demander les conditions du paiement en plusieurs fois | À concevoir |
-| | | Utiliser le solde d’une carte cadeau | À concevoir |
-| 4. Recevoir un colis | Accorder les adjectifs avec le nom du colis | Signaler un colis livré à la mauvaise adresse | À concevoir |
-| | | Autoriser un voisin à retirer un paquet | À concevoir |
-| | | Faire constater un emballage déchiré | À concevoir |
-| | | Identifier deux envois au point de retrait | À concevoir |
-| | | Convenir d’un dépôt pour un colis volumineux | À concevoir |
+| 1. Comparer deux offres | Placer et accorder la taille et la couleur | Comparer deux lave-linge d’occasion avant de choisir | Texte prêt |
+| | | Vérifier quel canapé passe par la porte | Texte prêt |
+| | | Choisir une armoire assortie aux murs | Texte prêt |
+| | | Demander les dimensions manquantes dans deux annonces | Texte prêt |
+| | | Conseiller un voisin entre deux vélos selon sa taille | Texte prêt |
+| 2. Acheter en magasin | Décrire un article au singulier et au pluriel | Demander une démonstration en magasin | Texte prêt |
+| | | Faire retrouver un article vu en vitrine | Texte prêt |
+| | | Demander des chaises identiques au modèle exposé | Texte prêt |
+| | | Vérifier le contenu d’un lot avant de payer | Texte prêt |
+| | | Commander la couleur absente du rayon | Texte prêt |
+| 3. Choisir un moyen de paiement | Accorder les adjectifs pour parler d’argent | Régler un achat quand sa carte est refusée | Texte prêt |
+| | | Partager une facture avec deux moyens de paiement | Texte prêt |
+| | | Faire vérifier la monnaie rendue | Texte prêt |
+| | | Demander les conditions du paiement en plusieurs fois | Texte prêt |
+| | | Utiliser le solde d’une carte cadeau | Texte prêt |
+| 4. Recevoir un colis | Accorder les adjectifs avec le nom du colis | Signaler un colis livré à la mauvaise adresse | Texte prêt |
+| | | Autoriser un voisin à retirer un paquet | Texte prêt |
+| | | Faire constater un emballage déchiré | Texte prêt |
+| | | Identifier deux envois au point de retrait | Texte prêt |
+| | | Convenir d’un dépôt pour un colis volumineux | Texte prêt |
 | 5. Faire réparer ou retourner un achat | Choisir entre nouveau, nouvel et nouvelle | Retourner un article | Disponible |
-| | | Demander un nouvel appareil pendant la réparation | À concevoir |
-| | | Choisir entre une réparation et un nouvel achat | À concevoir |
-| | | Obtenir une nouvelle facture après un échange | À concevoir |
-| | | Fixer une nouvelle date de passage du réparateur | À concevoir |
+| | | Demander un nouvel appareil pendant la réparation | Texte prêt |
+| | | Choisir entre une réparation et un nouvel achat | Texte prêt |
+| | | Obtenir une nouvelle facture après un échange | Texte prêt |
+| | | Fixer une nouvelle date de passage du réparateur | Texte prêt |
 
 ## A2 · Choisir un moyen de transport
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
 | 1. Se déplacer en voiture | Raconter un incident qui vient de se produire | Passer le test de vue | Disponible |
-| | | Appeler le dépannage après une panne | À concevoir |
-| | | Avertir les passagers d’une route fermée | À concevoir |
-| | | Raconter un accrochage pour remplir le constat | À concevoir |
-| | | Signaler au garage un voyant qui vient de s’allumer | À concevoir |
-| 2. Les transports en commun | Utiliser venir de avec plusieurs personnes | Trouver une alternative à un bus supprimé | À concevoir |
-| | | Prévenir un collègue qu’on vient de rater le train | À concevoir |
-| | | Rapporter un objet trouvé en descendant du tram | À concevoir |
-| | | Demander de l’aide après un achat de billet en double | À concevoir |
-| | | Guider des visiteurs qui viennent d’arriver en gare | À concevoir |
-| 3. Louer un véhicule | Distinguer une action toute récente d’un projet | Rendre une voiture de location et signaler une rayure | À concevoir |
-| | | Choisir une voiture selon les bagages à transporter | À concevoir |
-| | | Faire modifier une réservation juste confirmée | À concevoir |
-| | | Ajouter un conducteur avant le départ | À concevoir |
-| | | Prévenir l’agence d’une panne et convenir de la suite | À concevoir |
+| | | Appeler le dépannage après une panne | Texte prêt |
+| | | Avertir les passagers d’une route fermée | Texte prêt |
+| | | Raconter un accrochage pour remplir le constat | Texte prêt |
+| | | Signaler au garage un voyant qui vient de s’allumer | Texte prêt |
+| 2. Les transports en commun | Utiliser venir de avec plusieurs personnes | Trouver une alternative à un bus supprimé | Texte prêt |
+| | | Prévenir un collègue qu’on vient de rater le train | Texte prêt |
+| | | Rapporter un objet trouvé en descendant du tram | Texte prêt |
+| | | Demander de l’aide après un achat de billet en double | Texte prêt |
+| | | Guider des visiteurs qui viennent d’arriver en gare | Texte prêt |
+| 3. Louer un véhicule | Distinguer une action toute récente d’un projet | Rendre une voiture de location et signaler une rayure | Texte prêt |
+| | | Choisir une voiture selon les bagages à transporter | Texte prêt |
+| | | Faire modifier une réservation juste confirmée | Texte prêt |
+| | | Ajouter un conducteur avant le départ | Texte prêt |
+| | | Prévenir l’agence d’une panne et convenir de la suite | Texte prêt |
 
 ## A2 · Chercher un logement et déménager
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Trouver une location | Annoncer ses démarches au futur proche | Répondre à une annonce pour un studio | À concevoir |
-| | | Préparer un calendrier de visites en colocation | À concevoir |
-| | | Informer un garant des documents à préparer | À concevoir |
-| | | Relancer une régie avant de déposer un autre dossier | À concevoir |
-| | | Annoncer à son colocataire le choix du logement | À concevoir |
-| 2. Visiter un appartement | Poser une question au futur proche | Questionner la régie sur les charges | À concevoir |
-| | | Vérifier quels travaux sont prévus avant l’entrée | À concevoir |
-| | | Demander quand les locataires vont libérer les lieux | À concevoir |
-| | | Organiser une seconde visite avec un proche | À concevoir |
-| | | Faire préciser les équipements qui vont rester | À concevoir |
-| 3. Organiser un déménagement | Dire ce qu’on va faire ou éviter | Réserver une camionnette pour le déménagement | À concevoir |
-| | | Répartir les cartons entre les véhicules | À concevoir |
-| | | Organiser le transport des objets fragiles | À concevoir |
-| | | Avertir les voisins des accès à laisser libres | À concevoir |
-| | | Réviser le planning après un désistement | À concevoir |
+| 1. Trouver une location | Annoncer ses démarches au futur proche | Répondre à une annonce pour un studio | Texte prêt |
+| | | Préparer un calendrier de visites en colocation | Texte prêt |
+| | | Informer un garant des documents à préparer | Texte prêt |
+| | | Relancer une régie avant de déposer un autre dossier | Texte prêt |
+| | | Annoncer à son colocataire le choix du logement | Texte prêt |
+| 2. Visiter un appartement | Poser une question au futur proche | Questionner la régie sur les charges | Texte prêt |
+| | | Vérifier quels travaux sont prévus avant l’entrée | Texte prêt |
+| | | Demander quand les locataires vont libérer les lieux | Texte prêt |
+| | | Organiser une seconde visite avec un proche | Texte prêt |
+| | | Faire préciser les équipements qui vont rester | Texte prêt |
+| 3. Organiser un déménagement | Dire ce qu’on va faire ou éviter | Réserver une camionnette pour le déménagement | Texte prêt |
+| | | Répartir les cartons entre les véhicules | Texte prêt |
+| | | Organiser le transport des objets fragiles | Texte prêt |
+| | | Avertir les voisins des accès à laisser libres | Texte prêt |
+| | | Réviser le planning après un désistement | Texte prêt |
 
 ## A2 · Les démarches administratives
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Annoncer son arrivée à la commune | Raconter ses démarches avec avoir au passé composé | Déclarer un changement de domicile | À concevoir |
-| | | Faire vérifier les pièces déjà remises au guichet | À concevoir |
-| | | Réclamer une attestation après l’inscription | À concevoir |
-| | | Expliquer une erreur de date sur le formulaire | À concevoir |
-| | | Raconter ses démarches pour aider un nouvel arrivant | À concevoir |
-| 2. Renouveler un titre de séjour | Employer reçu, fait et envoyé au passé composé | Demander un délai pour fournir un justificatif | À concevoir |
-| | | Vérifier la réception des documents envoyés | À concevoir |
-| | | Demander un duplicata du courrier de renouvellement | À concevoir |
-| | | Présenter une preuve de paiement au guichet | À concevoir |
-| | | Faire le point sur le dossier avec une permanence | À concevoir |
-| 3. Ouvrir et utiliser un compte | Nier une action au passé composé | Faire bloquer une carte perdue | À concevoir |
-| | | Signaler un virement jamais reçu | À concevoir |
-| | | Contester un retrait sur le relevé | À concevoir |
-| | | Faire compléter un dossier d’ouverture incomplet | À concevoir |
-| | | Demander un nouveau code après un envoi perdu | À concevoir |
-| 4. Choisir un abonnement de téléphone | Raconter dans l’ordre le choix d’un abonnement | Choisir un forfait pour appeler sa famille | À concevoir |
-| | | Raconter son changement d’opérateur à un proche | À concevoir |
-| | | Faire corriger une option ajoutée à la souscription | À concevoir |
-| | | Reconstituer les étapes d’une activation qui a échoué | À concevoir |
-| | | Justifier son choix de forfait après un mois d’essai | À concevoir |
+| 1. Annoncer son arrivée à la commune | Raconter ses démarches avec avoir au passé composé | Déclarer un changement de domicile | Texte prêt |
+| | | Faire vérifier les pièces déjà remises au guichet | Texte prêt |
+| | | Réclamer une attestation après l’inscription | Texte prêt |
+| | | Expliquer une erreur de date sur le formulaire | Texte prêt |
+| | | Raconter ses démarches pour aider un nouvel arrivant | Texte prêt |
+| 2. Renouveler un titre de séjour | Employer reçu, fait et envoyé au passé composé | Demander un délai pour fournir un justificatif | Texte prêt |
+| | | Vérifier la réception des documents envoyés | Texte prêt |
+| | | Demander un duplicata du courrier de renouvellement | Texte prêt |
+| | | Présenter une preuve de paiement au guichet | Texte prêt |
+| | | Faire le point sur le dossier avec une permanence | Texte prêt |
+| 3. Ouvrir et utiliser un compte | Nier une action au passé composé | Faire bloquer une carte perdue | Texte prêt |
+| | | Signaler un virement jamais reçu | Texte prêt |
+| | | Contester un retrait sur le relevé | Texte prêt |
+| | | Faire compléter un dossier d’ouverture incomplet | Texte prêt |
+| | | Demander un nouveau code après un envoi perdu | Texte prêt |
+| 4. Choisir un abonnement de téléphone | Raconter dans l’ordre le choix d’un abonnement | Choisir un forfait pour appeler sa famille | Texte prêt |
+| | | Raconter son changement d’opérateur à un proche | Texte prêt |
+| | | Faire corriger une option ajoutée à la souscription | Texte prêt |
+| | | Reconstituer les étapes d’une activation qui a échoué | Texte prêt |
+| | | Justifier son choix de forfait après un mois d’essai | Texte prêt |
 
 ## A2 · L’actualité et les repères historiques
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Le reportage au marché | Accorder le participe passé avec la personne qui se déplace | Interroger un marchand sur ses produits | À concevoir |
-| | | Enregistrer le parcours d’une productrice jusqu’au marché | À concevoir |
-| | | Reconstituer la tournée des reporters | À concevoir |
-| | | Présenter les nouveaux commerçants dans une chronique | À concevoir |
-| | | Légender les photos de la visite pour le journal | À concevoir |
-| 2. L’exposition déplacée | Raconter un déplacement avec être au passé composé | Prévenir son groupe du changement de lieu | À concevoir |
-| | | Retrouver des visiteurs partis à l’ancienne adresse | À concevoir |
-| | | Raconter le trajet suivi pour localiser un sac oublié | À concevoir |
-| | | Signaler les difficultés d’accès au nouveau lieu | À concevoir |
-| | | Faire le bilan des arrivées avant la visite | À concevoir |
+| 1. Le reportage au marché | Accorder le participe passé avec la personne qui se déplace | Interroger un marchand sur ses produits | Texte prêt |
+| | | Enregistrer le parcours d’une productrice jusqu’au marché | Texte prêt |
+| | | Reconstituer la tournée des reporters | Texte prêt |
+| | | Présenter les nouveaux commerçants dans une chronique | Texte prêt |
+| | | Légender les photos de la visite pour le journal | Texte prêt |
+| 2. L’exposition déplacée | Raconter un déplacement avec être au passé composé | Prévenir son groupe du changement de lieu | Texte prêt |
+| | | Retrouver des visiteurs partis à l’ancienne adresse | Texte prêt |
+| | | Raconter le trajet suivi pour localiser un sac oublié | Texte prêt |
+| | | Signaler les difficultés d’accès au nouveau lieu | Texte prêt |
+| | | Faire le bilan des arrivées avant la visite | Texte prêt |
 
 ## A2 · Inviter et répondre à une invitation
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Pique-nique entre amis | Adapter une question à la personne invitée | Réorganiser un pique-nique en cas de pluie | À concevoir |
-| | | Demander aux invités ce qu’ils peuvent apporter | À concevoir |
-| | | Trouver un lieu accessible à tous | À concevoir |
-| | | Organiser les trajets des invités sans voiture | À concevoir |
-| | | Consulter le groupe sur les aliments à éviter | À concevoir |
-| 2. Répondre au comité | Poser une question polie au comité | Confirmer sa participation à la fête de quartier | À concevoir |
-| | | Demander un emplacement pour un stand | À concevoir |
-| | | Proposer son aide sur un créneau libre | À concevoir |
-| | | Faire préciser les conditions d’accès pour les enfants | À concevoir |
-| | | Demander l’autorisation de diffuser des photos | À concevoir |
+| 1. Pique-nique entre amis | Adapter une question à la personne invitée | Réorganiser un pique-nique en cas de pluie | Texte prêt |
+| | | Demander aux invités ce qu’ils peuvent apporter | Texte prêt |
+| | | Trouver un lieu accessible à tous | Texte prêt |
+| | | Organiser les trajets des invités sans voiture | Texte prêt |
+| | | Consulter le groupe sur les aliments à éviter | Texte prêt |
+| 2. Répondre au comité | Poser une question polie au comité | Confirmer sa participation à la fête de quartier | Texte prêt |
+| | | Demander un emplacement pour un stand | Texte prêt |
+| | | Proposer son aide sur un créneau libre | Texte prêt |
+| | | Faire préciser les conditions d’accès pour les enfants | Texte prêt |
+| | | Demander l’autorisation de diffuser des photos | Texte prêt |
 
 ## A2 · Faire de nouvelles rencontres
 

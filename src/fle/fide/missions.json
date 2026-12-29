@@ -533,5 +533,136 @@
     {"id": "atelier-artistes-3", "title": "Retrouver un artiste grâce au programme", "question": "Où joue le pianiste ?", "answer": "Sur la petite scène", "alternative": "Dans le hall", "detail": "Son nom est à la ligne trois"},
     {"id": "atelier-artistes-4", "title": "Inviter un artiste à rencontrer la classe", "question": "Quand pouvez-vous rencontrer la classe ?", "answer": "Mardi après le cours", "alternative": "Jeudi matin", "detail": "Les élèves préparent des questions"},
     {"id": "atelier-artistes-5", "title": "Remercier une troupe après la représentation", "question": "Pourquoi remercier la troupe ?", "answer": "Pour le spectacle et la discussion", "alternative": "Pour le repas", "detail": "Les acteurs ont répondu aux élèves"}
+  ],
+  "a2-l01": [
+    {"id": "atelier-a2-l01-1", "title": "Comparer deux lave-linge d’occasion avant de choisir", "question": "Quel lave-linge choisir pour un petit budget ?", "answer": "Celui à 180 francs", "alternative": "Celui à 250 francs", "detail": "Les deux ont la même garantie"},
+    {"id": "atelier-a2-l01-2", "title": "Vérifier quel canapé passe par la porte", "question": "Quel canapé passe par la porte de 85 cm ?", "answer": "Le modèle de 80 cm", "alternative": "Celui de 90 cm", "detail": "Les pieds ne se démontent pas"},
+    {"id": "atelier-a2-l01-3", "title": "Choisir une armoire assortie aux murs", "question": "Quelle armoire ira avec les murs blancs ?", "answer": "La petite armoire blanche", "alternative": "La grande armoire verte", "detail": "On veut garder une seule couleur"},
+    {"id": "atelier-a2-l01-4", "title": "Demander les dimensions manquantes dans deux annonces", "question": "Quelle mesure manque dans les annonces ?", "answer": "La profondeur", "alternative": "La hauteur", "detail": "Les meubles doivent entrer dans une niche"},
+    {"id": "atelier-a2-l01-5", "title": "Conseiller un voisin entre deux vélos selon sa taille", "question": "Quel vélo convient à notre voisin ?", "answer": "Le petit cadre", "alternative": "Le grand cadre", "detail": "Il touche le sol sur le petit"}
+  ],
+  "achatA2": [
+    {"id": "atelier-achatA2-1", "title": "Demander une démonstration en magasin", "question": "Pouvez-vous montrer comment ça marche ?", "answer": "Voici le bouton de démarrage", "alternative": "Voici le bouton d’arrêt", "detail": "Il faut le maintenir deux secondes"},
+    {"id": "atelier-achatA2-2", "title": "Faire retrouver un article vu en vitrine", "question": "Quel objet avez-vous vu en vitrine ?", "answer": "La lampe en métal", "alternative": "Le vase bleu", "detail": "Elle était près de la porte"},
+    {"id": "atelier-achatA2-3", "title": "Demander des chaises identiques au modèle exposé", "question": "Quel modèle faut-il commander ?", "answer": "Quatre chaises en bois clair", "alternative": "Deux chaises noires", "detail": "La table est en bois clair"},
+    {"id": "atelier-achatA2-4", "title": "Vérifier le contenu d’un lot avant de payer", "question": "Que comprend ce lot ?", "answer": "Six verres et un plateau", "alternative": "Douze verres", "detail": "Le second plateau est vendu séparément"},
+    {"id": "atelier-achatA2-5", "title": "Commander la couleur absente du rayon", "question": "Quelle couleur faut-il commander ?", "answer": "Le bleu marine", "alternative": "Le bleu ciel", "detail": "Il ne reste que du bleu ciel en rayon"}
+  ],
+  "paiementA2": [
+    {"id": "atelier-paiementA2-1", "title": "Régler un achat quand sa carte est refusée", "question": "Comment payer si ma carte ne passe pas ?", "answer": "En espèces", "alternative": "Par chèque", "detail": "Le magasin accepte les billets"},
+    {"id": "atelier-paiementA2-2", "title": "Partager une facture avec deux moyens de paiement", "question": "Comment régler les cinquante francs ?", "answer": "Vingt en espèces et trente par carte", "alternative": "Tout par carte", "detail": "Je veux utiliser mon dernier billet"},
+    {"id": "atelier-paiementA2-3", "title": "Faire vérifier la monnaie rendue", "question": "Combien deviez-vous me rendre sur vingt francs ?", "answer": "Sept francs", "alternative": "Cinq francs", "detail": "L’article coûte treize francs"},
+    {"id": "atelier-paiementA2-4", "title": "Demander les conditions du paiement en plusieurs fois", "question": "Quelles sont les conditions du paiement fractionné ?", "answer": "Trois mensualités sans frais", "alternative": "Six mensualités", "detail": "Le premier paiement a lieu aujourd’hui"},
+    {"id": "atelier-paiementA2-5", "title": "Utiliser le solde d’une carte cadeau", "question": "Combien reste-t-il à payer sur trente francs ?", "answer": "Douze francs", "alternative": "Dix-huit francs", "detail": "La carte cadeau couvre dix-huit francs"}
+  ],
+  "livraisonA2": [
+    {"id": "atelier-livraisonA2-1", "title": "Signaler un colis livré à la mauvaise adresse", "question": "Où le colis a-t-il été livré ?", "answer": "Au numéro 16", "alternative": "Au numéro 6", "detail": "Le livreur doit le ramener au 6"},
+    {"id": "atelier-livraisonA2-2", "title": "Autoriser un voisin à retirer un paquet", "question": "Qui peut retirer le paquet pour moi ?", "answer": "Ma voisine autorisée", "alternative": "Le premier visiteur", "detail": "Elle apporte ma procuration"},
+    {"id": "atelier-livraisonA2-3", "title": "Faire constater un emballage déchiré", "question": "Quel problème faut-il noter avant de signer ?", "answer": "Un coin déchiré", "alternative": "Une adresse illisible", "detail": "Le contenu est visible"},
+    {"id": "atelier-livraisonA2-4", "title": "Identifier deux envois au point de retrait", "question": "Quels envois sont à mon nom ?", "answer": "Une lettre et un petit paquet", "alternative": "Deux grandes caisses", "detail": "Les références finissent par 2 et 3"},
+    {"id": "atelier-livraisonA2-5", "title": "Convenir d’un dépôt pour un colis volumineux", "question": "Où laisser le grand colis ?", "answer": "Dans le garage fermé", "alternative": "Sur le trottoir", "detail": "Le concierge ouvrira le garage"}
+  ],
+  "savA2": [
+    {"id": "atelier-savA2-2", "title": "Demander un nouvel appareil pendant la réparation", "question": "Quelle solution proposez-vous pendant la réparation ?", "answer": "Un appareil de prêt", "alternative": "Un achat obligatoire", "detail": "La réparation prend huit jours"},
+    {"id": "atelier-savA2-3", "title": "Choisir entre une réparation et un nouvel achat", "question": "Pourquoi choisir la réparation ?", "answer": "Elle coûte quarante francs", "alternative": "Elle coûte deux cents francs", "detail": "Un appareil neuf coûte deux cents francs"},
+    {"id": "atelier-savA2-4", "title": "Obtenir une nouvelle facture après un échange", "question": "Quelle facture faut-il refaire ?", "answer": "Celle du nouvel appareil", "alternative": "Celle du premier achat", "detail": "La référence a changé"},
+    {"id": "atelier-savA2-5", "title": "Fixer une nouvelle date de passage du réparateur", "question": "Quand le réparateur reviendra-t-il ?", "answer": "Vendredi après-midi", "alternative": "Mercredi matin", "detail": "La pièce arrive jeudi"}
+  ],
+  "autoA2": [
+    {"id": "atelier-autoA2-2", "title": "Appeler le dépannage après une panne", "question": "Où le dépanneur peut-il nous trouver ?", "answer": "Sur le parking du lac", "alternative": "Devant la gare", "detail": "La voiture ne démarre plus"},
+    {"id": "atelier-autoA2-3", "title": "Avertir les passagers d’une route fermée", "question": "Par où allons-nous passer ?", "answer": "Par le village", "alternative": "Par le tunnel", "detail": "Le tunnel est fermé pour travaux"},
+    {"id": "atelier-autoA2-4", "title": "Raconter un accrochage pour remplir le constat", "question": "Quelle partie a été touchée ?", "answer": "La portière droite", "alternative": "Le pare-chocs arrière", "detail": "La voiture sortait du parking"},
+    {"id": "atelier-autoA2-5", "title": "Signaler au garage un voyant qui vient de s’allumer", "question": "Quel voyant venez-vous de voir ?", "answer": "Un voyant rouge", "alternative": "Un voyant vert", "detail": "La voiture est maintenant à l’arrêt"}
+  ],
+  "a2-l02": [
+    {"id": "atelier-a2-l02-1", "title": "Trouver une alternative à un bus supprimé", "question": "Que prendre à la place du bus supprimé ?", "answer": "Le tram trois", "alternative": "Le tram cinq", "detail": "Il dessert aussi la gare"},
+    {"id": "atelier-a2-l02-2", "title": "Prévenir un collègue qu’on vient de rater le train", "question": "Quand arriveras-tu après avoir raté le train ?", "answer": "À neuf heures vingt", "alternative": "À huit heures cinquante", "detail": "Le suivant part dans trente minutes"},
+    {"id": "atelier-a2-l02-3", "title": "Rapporter un objet trouvé en descendant du tram", "question": "Qu’avez-vous trouvé dans le tram ?", "answer": "Un sac en tissu", "alternative": "Un porte-monnaie", "detail": "Il était sous le siège"},
+    {"id": "atelier-a2-l02-4", "title": "Demander de l’aide après un achat de billet en double", "question": "Quel achat voulez-vous faire vérifier ?", "answer": "Deux billets identiques", "alternative": "Deux trajets différents", "detail": "La machine a imprimé deux fois le même billet"},
+    {"id": "atelier-a2-l02-5", "title": "Guider des visiteurs qui viennent d’arriver en gare", "question": "Comment rejoindre le centre depuis la gare ?", "answer": "Par la sortie sud", "alternative": "Par le passage nord", "detail": "La place est juste en face"}
+  ],
+  "locationAutoA2": [
+    {"id": "atelier-locationAutoA2-1", "title": "Rendre une voiture de location et signaler une rayure", "question": "Où se trouve la rayure ?", "answer": "Sur la porte arrière", "alternative": "Sur le toit", "detail": "Elle était visible au départ"},
+    {"id": "atelier-locationAutoA2-2", "title": "Choisir une voiture selon les bagages à transporter", "question": "Quelle voiture choisir avec quatre valises ?", "answer": "Le grand break", "alternative": "La petite citadine", "detail": "Le coffre du break est plus large"},
+    {"id": "atelier-locationAutoA2-3", "title": "Faire modifier une réservation juste confirmée", "question": "Que faut-il changer dans la réservation ?", "answer": "L’heure de départ", "alternative": "Le lieu de retour", "detail": "Le vol arrive deux heures plus tard"},
+    {"id": "atelier-locationAutoA2-4", "title": "Ajouter un conducteur avant le départ", "question": "Qui faut-il ajouter au contrat ?", "answer": "Ma collègue", "alternative": "Mon voisin", "detail": "Nous allons conduire à tour de rôle"},
+    {"id": "atelier-locationAutoA2-5", "title": "Prévenir l’agence d’une panne et convenir de la suite", "question": "Que propose l’agence après la panne ?", "answer": "Une voiture de remplacement", "alternative": "Un retour à pied", "detail": "Le garage ne peut pas réparer aujourd’hui"}
+  ],
+  "a2-l03": [
+    {"id": "atelier-a2-l03-1", "title": "Répondre à une annonce pour un studio", "question": "Quand le studio est-il libre ?", "answer": "Dès le premier mai", "alternative": "En avril", "detail": "Le locataire part fin avril"},
+    {"id": "atelier-a2-l03-2", "title": "Préparer un calendrier de visites en colocation", "question": "Quelle visite pouvons-nous faire ensemble ?", "answer": "Celle du mardi soir", "alternative": "Celle du lundi matin", "detail": "Nous travaillons tous les deux lundi"},
+    {"id": "atelier-a2-l03-3", "title": "Informer un garant des documents à préparer", "question": "Quel document manque pour le garant ?", "answer": "Une preuve de revenu", "alternative": "Une photo", "detail": "La régie a déjà reçu sa pièce d’identité"},
+    {"id": "atelier-a2-l03-4", "title": "Relancer une régie avant de déposer un autre dossier", "question": "Quand aurons-nous une réponse ?", "answer": "Avant vendredi", "alternative": "Le mois prochain", "detail": "Une autre régie attend notre décision vendredi"},
+    {"id": "atelier-a2-l03-5", "title": "Annoncer à son colocataire le choix du logement", "question": "Quel appartement as-tu choisi ?", "answer": "Celui près de la gare", "alternative": "Celui à la campagne", "detail": "Nous gagnons vingt minutes de trajet"}
+  ],
+  "visiteA2": [
+    {"id": "atelier-visiteA2-1", "title": "Questionner la régie sur les charges", "question": "Que comprennent les charges ?", "answer": "L’eau chaude et le chauffage", "alternative": "L’électricité privée", "detail": "Le courant est facturé à part"},
+    {"id": "atelier-visiteA2-2", "title": "Vérifier quels travaux sont prévus avant l’entrée", "question": "Quels travaux sont prévus avant notre arrivée ?", "answer": "Repeindre le salon", "alternative": "Changer la cuisine", "detail": "La peinture est abîmée"},
+    {"id": "atelier-visiteA2-3", "title": "Demander quand les locataires vont libérer les lieux", "question": "Quand l’appartement sera-t-il vide ?", "answer": "Le trente juin", "alternative": "Le premier juin", "detail": "Le déménagement est prévu fin juin"},
+    {"id": "atelier-visiteA2-4", "title": "Organiser une seconde visite avec un proche", "question": "Puis-je revenir avec mon frère ?", "answer": "Samedi à dix heures", "alternative": "Dimanche matin", "detail": "La régie est fermée le dimanche"},
+    {"id": "atelier-visiteA2-5", "title": "Faire préciser les équipements qui vont rester", "question": "Quels appareils vont rester ?", "answer": "Le four et le frigo", "alternative": "La machine à café", "detail": "La locataire reprend ses petits appareils"}
+  ],
+  "demenagementA2": [
+    {"id": "atelier-demenagementA2-1", "title": "Réserver une camionnette pour le déménagement", "question": "Combien de temps louer la camionnette ?", "answer": "Une demi-journée", "alternative": "Une semaine", "detail": "Deux trajets suffisent"},
+    {"id": "atelier-demenagementA2-2", "title": "Répartir les cartons entre les véhicules", "question": "Quels cartons mettre dans la voiture ?", "answer": "Les petits cartons légers", "alternative": "Les grandes caisses", "detail": "La camionnette prend les meubles"},
+    {"id": "atelier-demenagementA2-3", "title": "Organiser le transport des objets fragiles", "question": "Comment transporter les verres ?", "answer": "Dans une caisse protégée", "alternative": "Dans un sac ouvert", "detail": "Chaque verre est emballé"},
+    {"id": "atelier-demenagementA2-4", "title": "Avertir les voisins des accès à laisser libres", "question": "Quel passage doit rester libre ?", "answer": "L’entrée du garage", "alternative": "La place réservée", "detail": "Un voisin part travailler à huit heures"},
+    {"id": "atelier-demenagementA2-5", "title": "Réviser le planning après un désistement", "question": "Que changer si Léo ne vient plus ?", "answer": "Déplacer les meubles samedi", "alternative": "Tout porter seul vendredi", "detail": "Deux voisins sont libres samedi"}
+  ],
+  "a2-l04": [
+    {"id": "atelier-a2-l04-1", "title": "Déclarer un changement de domicile", "question": "Quelle adresse faut-il enregistrer ?", "answer": "Rue du Pont 14", "alternative": "Rue du Parc 14", "detail": "Le nouveau bail commence aujourd’hui"},
+    {"id": "atelier-a2-l04-2", "title": "Faire vérifier les pièces déjà remises au guichet", "question": "Qu’avez-vous déjà reçu ?", "answer": "Le bail et ma photo", "alternative": "Seulement le bail", "detail": "Je les ai déposés lundi"},
+    {"id": "atelier-a2-l04-3", "title": "Réclamer une attestation après l’inscription", "question": "Quel justificatif souhaitez-vous après l’inscription ?", "answer": "Une attestation de domicile", "alternative": "Une facture", "detail": "Mon employeur demande mon adresse"},
+    {"id": "atelier-a2-l04-4", "title": "Expliquer une erreur de date sur le formulaire", "question": "Quelle date est incorrecte ?", "answer": "La date d’arrivée", "alternative": "La date de naissance", "detail": "Je suis arrivé le douze et non le vingt"},
+    {"id": "atelier-a2-l04-5", "title": "Raconter ses démarches pour aider un nouvel arrivant", "question": "Quelle démarche as-tu faite en premier ?", "answer": "J’ai pris rendez-vous", "alternative": "J’ai retiré une attestation", "detail": "Le guichet reçoit sur rendez-vous"}
+  ],
+  "sejourA2": [
+    {"id": "atelier-sejourA2-1", "title": "Demander un délai pour fournir un justificatif", "question": "Jusqu’à quand puis-je fournir la pièce ?", "answer": "Jusqu’au quinze juin", "alternative": "Jusqu’au cinq juin", "detail": "Le document arrive le dix"},
+    {"id": "atelier-sejourA2-2", "title": "Vérifier la réception des documents envoyés", "question": "Avez-vous reçu mon envoi ?", "answer": "Les deux fichiers sont arrivés", "alternative": "Un fichier manque", "detail": "Le dossier porte la date de mardi"},
+    {"id": "atelier-sejourA2-3", "title": "Demander un duplicata du courrier de renouvellement", "question": "Quelle lettre dois-je renvoyer ?", "answer": "La lettre de renouvellement", "alternative": "Le premier formulaire", "detail": "L’original a été perdu"},
+    {"id": "atelier-sejourA2-4", "title": "Présenter une preuve de paiement au guichet", "question": "Quelle preuve de paiement présentez-vous ?", "answer": "Le reçu bancaire", "alternative": "La facture non payée", "detail": "Le reçu indique la date du versement"},
+    {"id": "atelier-sejourA2-5", "title": "Faire le point sur le dossier avec une permanence", "question": "Où en est ma demande ?", "answer": "Il manque une signature", "alternative": "Tout est terminé", "detail": "La dernière page est encore vide"}
+  ],
+  "banqueA2": [
+    {"id": "atelier-banqueA2-1", "title": "Faire bloquer une carte perdue", "question": "Quelle carte dois-je bloquer ?", "answer": "La carte de débit perdue", "alternative": "La carte de crédit", "detail": "La seconde est toujours dans mon sac"},
+    {"id": "atelier-banqueA2-2", "title": "Signaler un virement jamais reçu", "question": "Quel versement manque ?", "answer": "Le salaire de mai", "alternative": "Le salaire d’avril", "detail": "Mon employeur a confirmé l’envoi"},
+    {"id": "atelier-banqueA2-3", "title": "Contester un retrait sur le relevé", "question": "Quelle opération contestez-vous ?", "answer": "Le retrait de 120 francs", "alternative": "Le paiement de 20 francs", "detail": "Je n’ai pas utilisé ce distributeur"},
+    {"id": "atelier-banqueA2-4", "title": "Faire compléter un dossier d’ouverture incomplet", "question": "Que manque-t-il pour ouvrir le compte ?", "answer": "Une pièce d’identité valable", "alternative": "Une seconde photo", "detail": "La première carte est périmée"},
+    {"id": "atelier-banqueA2-5", "title": "Demander un nouveau code après un envoi perdu", "question": "Où recevoir mon nouveau code ?", "answer": "À mon adresse enregistrée", "alternative": "Dans un message public", "detail": "Le premier courrier a été perdu"}
+  ],
+  "forfaitA2": [
+    {"id": "atelier-forfaitA2-1", "title": "Choisir un forfait pour appeler sa famille", "question": "Quel forfait couvre les appels à l’étranger ?", "answer": "Le forfait international", "alternative": "Le forfait local", "detail": "Ma famille habite à Lisbonne"},
+    {"id": "atelier-forfaitA2-2", "title": "Raconter son changement d’opérateur à un proche", "question": "Pourquoi as-tu changé d’opérateur ?", "answer": "Pour payer moins cher", "alternative": "Pour acheter un portable", "detail": "Je garde mon téléphone"},
+    {"id": "atelier-forfaitA2-3", "title": "Faire corriger une option ajoutée à la souscription", "question": "Quelle option voulez-vous retirer ?", "answer": "Les jeux payants", "alternative": "Les appels inclus", "detail": "Je ne l’ai pas demandée"},
+    {"id": "atelier-forfaitA2-4", "title": "Reconstituer les étapes d’une activation qui a échoué", "question": "Quand l’activation a-t-elle échoué ?", "answer": "Après le redémarrage", "alternative": "Avant la livraison", "detail": "Le réseau est resté indisponible"},
+    {"id": "atelier-forfaitA2-5", "title": "Justifier son choix de forfait après un mois d’essai", "question": "Pourquoi gardes-tu cette offre ?", "answer": "Les données suffisent", "alternative": "Le téléphone est offert", "detail": "En un mois je n’ai utilisé que trois gigas"}
+  ],
+  "reportageA2": [
+    {"id": "atelier-reportageA2-1", "title": "Interroger un marchand sur ses produits", "question": "D’où viennent vos légumes ?", "answer": "De notre ferme à Morges", "alternative": "Du marché de Berne", "detail": "Nous les récoltons le matin"},
+    {"id": "atelier-reportageA2-2", "title": "Enregistrer le parcours d’une productrice jusqu’au marché", "question": "Comment arrivez-vous au marché ?", "answer": "En camionnette depuis la ferme", "alternative": "En train", "detail": "Je transporte vingt caisses"},
+    {"id": "atelier-reportageA2-3", "title": "Reconstituer la tournée des reporters", "question": "Quel stand avez-vous visité après le pain ?", "answer": "Le stand des fleurs", "alternative": "Celui du fromage", "detail": "Les fleuristes partaient à midi"},
+    {"id": "atelier-reportageA2-4", "title": "Présenter les nouveaux commerçants dans une chronique", "question": "Qui vient de reprendre le stand ?", "answer": "Deux sœurs de Nyon", "alternative": "Un boulanger de Sion", "detail": "Elles vendent du miel"},
+    {"id": "atelier-reportageA2-5", "title": "Légender les photos de la visite pour le journal", "question": "Qui voit-on sur la deuxième photo ?", "answer": "Le vendeur de pommes", "alternative": "Le poissonnier", "detail": "Il montre sa récolte"}
+  ],
+  "a2-l05": [
+    {"id": "atelier-a2-l05-1", "title": "Prévenir son groupe du changement de lieu", "question": "Où se tient finalement l’exposition ?", "answer": "À la bibliothèque", "alternative": "À la mairie", "detail": "La mairie est en travaux"},
+    {"id": "atelier-a2-l05-2", "title": "Retrouver des visiteurs partis à l’ancienne adresse", "question": "Où attendent les visiteurs perdus ?", "answer": "Devant l’ancien musée", "alternative": "Devant le nouveau musée", "detail": "Ils ont suivi la première invitation"},
+    {"id": "atelier-a2-l05-3", "title": "Raconter le trajet suivi pour localiser un sac oublié", "question": "Où cherchez-vous votre sac ?", "answer": "Dans le bus huit", "alternative": "Au vestiaire", "detail": "Je suis descendu sans le prendre"},
+    {"id": "atelier-a2-l05-4", "title": "Signaler les difficultés d’accès au nouveau lieu", "question": "Quel accès pose problème ?", "answer": "L’entrée principale", "alternative": "La porte latérale", "detail": "Il y a cinq marches devant l’entrée"},
+    {"id": "atelier-a2-l05-5", "title": "Faire le bilan des arrivées avant la visite", "question": "Qui manque encore à l’appel ?", "answer": "Deux visiteurs", "alternative": "Tout le groupe", "detail": "Dix personnes sur douze sont arrivées"}
+  ],
+  "piqueNiqueA2": [
+    {"id": "atelier-piqueNiqueA2-1", "title": "Réorganiser un pique-nique en cas de pluie", "question": "Où manger s’il pleut ?", "answer": "Sous le préau", "alternative": "Sur la pelouse", "detail": "Le préau est couvert"},
+    {"id": "atelier-piqueNiqueA2-2", "title": "Demander aux invités ce qu’ils peuvent apporter", "question": "Que pouvez-vous apporter au pique-nique ?", "answer": "Une salade pour six", "alternative": "Des boissons", "detail": "Les boissons sont déjà prévues"},
+    {"id": "atelier-piqueNiqueA2-3", "title": "Trouver un lieu accessible à tous", "question": "Quel site convient aux fauteuils roulants ?", "answer": "La terrasse de plain-pied", "alternative": "La colline", "detail": "Le chemin est plat"},
+    {"id": "atelier-piqueNiqueA2-4", "title": "Organiser les trajets des invités sans voiture", "question": "Comment viendront les invités sans voiture ?", "answer": "Avec la navette", "alternative": "À pied", "detail": "Le dernier bus est supprimé"},
+    {"id": "atelier-piqueNiqueA2-5", "title": "Consulter le groupe sur les aliments à éviter", "question": "Quel aliment faut-il éviter ?", "answer": "Les noix", "alternative": "Le fromage", "detail": "Une invitée est allergique aux noix"}
+  ],
+  "a2-l06": [
+    {"id": "atelier-a2-l06-1", "title": "Confirmer sa participation à la fête de quartier", "question": "À combien viendrez-vous à la fête ?", "answer": "À trois", "alternative": "À cinq", "detail": "Deux amis travaillent ce soir-là"},
+    {"id": "atelier-a2-l06-2", "title": "Demander un emplacement pour un stand", "question": "Où installer notre stand ?", "answer": "Près du point d’eau", "alternative": "À côté de la scène", "detail": "Nous préparons des boissons"},
+    {"id": "atelier-a2-l06-3", "title": "Proposer son aide sur un créneau libre", "question": "Quand pouvez-vous aider ?", "answer": "De quatorze à seize heures", "alternative": "Toute la matinée", "detail": "Je travaille avant midi"},
+    {"id": "atelier-a2-l06-4", "title": "Faire préciser les conditions d’accès pour les enfants", "question": "À quelle condition les enfants peuvent-ils entrer ?", "answer": "Avec un adulte", "alternative": "Tout seuls", "detail": "Le comité demande un accompagnement"},
+    {"id": "atelier-a2-l06-5", "title": "Demander l’autorisation de diffuser des photos", "question": "Quelles photos pouvons-nous publier ?", "answer": "Celles des personnes qui ont accepté", "alternative": "Toutes les photos", "detail": "Il faut demander leur accord"}
   ]
 }

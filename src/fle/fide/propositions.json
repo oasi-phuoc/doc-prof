@@ -355,174 +355,79 @@
   },
   "a2-l01": {
     "grammar": "Placer et accorder la taille et la couleur",
-    "tasks": [
-      "Vérifier quel canapé passe par la porte",
-      "Choisir une armoire assortie aux murs",
-      "Demander les dimensions manquantes dans deux annonces",
-      "Conseiller un voisin entre deux vélos selon sa taille"
-    ]
+    "tasks": []
   },
   "achatA2": {
     "grammar": "Décrire un article au singulier et au pluriel",
-    "tasks": [
-      "Faire retrouver un article vu en vitrine",
-      "Demander des chaises identiques au modèle exposé",
-      "Vérifier le contenu d’un lot avant de payer",
-      "Commander la couleur absente du rayon"
-    ]
+    "tasks": []
   },
   "paiementA2": {
     "grammar": "Accorder les adjectifs pour parler d’argent",
-    "tasks": [
-      "Partager une facture avec deux moyens de paiement",
-      "Faire vérifier la monnaie rendue",
-      "Demander les conditions du paiement en plusieurs fois",
-      "Utiliser le solde d’une carte cadeau"
-    ]
+    "tasks": []
   },
   "livraisonA2": {
     "grammar": "Accorder les adjectifs avec le nom du colis",
-    "tasks": [
-      "Autoriser un voisin à retirer un paquet",
-      "Faire constater un emballage déchiré",
-      "Identifier deux envois au point de retrait",
-      "Convenir d’un dépôt pour un colis volumineux"
-    ]
+    "tasks": []
   },
   "savA2": {
     "grammar": "Choisir entre nouveau, nouvel et nouvelle",
-    "tasks": [
-      "Demander un nouvel appareil pendant la réparation",
-      "Choisir entre une réparation et un nouvel achat",
-      "Obtenir une nouvelle facture après un échange",
-      "Fixer une nouvelle date de passage du réparateur"
-    ]
+    "tasks": []
   },
   "autoA2": {
     "grammar": "Raconter un incident qui vient de se produire",
-    "tasks": [
-      "Appeler le dépannage après une panne",
-      "Avertir les passagers d’une route fermée",
-      "Raconter un accrochage pour remplir le constat",
-      "Signaler au garage un voyant qui vient de s’allumer"
-    ]
+    "tasks": []
   },
   "a2-l02": {
     "grammar": "Utiliser venir de avec plusieurs personnes",
-    "tasks": [
-      "Prévenir un collègue qu’on vient de rater le train",
-      "Rapporter un objet trouvé en descendant du tram",
-      "Demander de l’aide après un achat de billet en double",
-      "Guider des visiteurs qui viennent d’arriver en gare"
-    ]
+    "tasks": []
   },
   "locationAutoA2": {
     "grammar": "Distinguer une action toute récente d’un projet",
-    "tasks": [
-      "Choisir une voiture selon les bagages à transporter",
-      "Faire modifier une réservation juste confirmée",
-      "Ajouter un conducteur avant le départ",
-      "Prévenir l’agence d’une panne et convenir de la suite"
-    ]
+    "tasks": []
   },
   "a2-l03": {
     "grammar": "Annoncer ses démarches au futur proche",
-    "tasks": [
-      "Préparer un calendrier de visites en colocation",
-      "Informer un garant des documents à préparer",
-      "Relancer une régie avant de déposer un autre dossier",
-      "Annoncer à son colocataire le choix du logement"
-    ]
+    "tasks": []
   },
   "visiteA2": {
     "grammar": "Poser une question au futur proche",
-    "tasks": [
-      "Vérifier quels travaux sont prévus avant l’entrée",
-      "Demander quand les locataires vont libérer les lieux",
-      "Organiser une seconde visite avec un proche",
-      "Faire préciser les équipements qui vont rester"
-    ]
+    "tasks": []
   },
   "demenagementA2": {
     "grammar": "Dire ce qu’on va faire ou éviter",
-    "tasks": [
-      "Répartir les cartons entre les véhicules",
-      "Organiser le transport des objets fragiles",
-      "Avertir les voisins des accès à laisser libres",
-      "Réviser le planning après un désistement"
-    ]
+    "tasks": []
   },
   "a2-l04": {
     "grammar": "Raconter ses démarches avec avoir au passé composé",
-    "tasks": [
-      "Faire vérifier les pièces déjà remises au guichet",
-      "Réclamer une attestation après l’inscription",
-      "Expliquer une erreur de date sur le formulaire",
-      "Raconter ses démarches pour aider un nouvel arrivant"
-    ]
+    "tasks": []
   },
   "sejourA2": {
     "grammar": "Employer reçu, fait et envoyé au passé composé",
-    "tasks": [
-      "Vérifier la réception des documents envoyés",
-      "Demander un duplicata du courrier de renouvellement",
-      "Présenter une preuve de paiement au guichet",
-      "Faire le point sur le dossier avec une permanence"
-    ]
+    "tasks": []
   },
   "banqueA2": {
     "grammar": "Nier une action au passé composé",
-    "tasks": [
-      "Signaler un virement jamais reçu",
-      "Contester un retrait sur le relevé",
-      "Faire compléter un dossier d’ouverture incomplet",
-      "Demander un nouveau code après un envoi perdu"
-    ]
+    "tasks": []
   },
   "forfaitA2": {
     "grammar": "Raconter dans l’ordre le choix d’un abonnement",
-    "tasks": [
-      "Raconter son changement d’opérateur à un proche",
-      "Faire corriger une option ajoutée à la souscription",
-      "Reconstituer les étapes d’une activation qui a échoué",
-      "Justifier son choix de forfait après un mois d’essai"
-    ]
+    "tasks": []
   },
   "reportageA2": {
     "grammar": "Accorder le participe passé avec la personne qui se déplace",
-    "tasks": [
-      "Enregistrer le parcours d’une productrice jusqu’au marché",
-      "Reconstituer la tournée des reporters",
-      "Présenter les nouveaux commerçants dans une chronique",
-      "Légender les photos de la visite pour le journal"
-    ]
+    "tasks": []
   },
   "a2-l05": {
     "grammar": "Raconter un déplacement avec être au passé composé",
-    "tasks": [
-      "Retrouver des visiteurs partis à l’ancienne adresse",
-      "Raconter le trajet suivi pour localiser un sac oublié",
-      "Signaler les difficultés d’accès au nouveau lieu",
-      "Faire le bilan des arrivées avant la visite"
-    ]
+    "tasks": []
   },
   "piqueNiqueA2": {
     "grammar": "Adapter une question à la personne invitée",
-    "tasks": [
-      "Demander aux invités ce qu’ils peuvent apporter",
-      "Trouver un lieu accessible à tous",
-      "Organiser les trajets des invités sans voiture",
-      "Consulter le groupe sur les aliments à éviter"
-    ]
+    "tasks": []
   },
   "a2-l06": {
     "grammar": "Poser une question polie au comité",
-    "tasks": [
-      "Demander un emplacement pour un stand",
-      "Proposer son aide sur un créneau libre",
-      "Faire préciser les conditions d’accès pour les enfants",
-      "Demander l’autorisation de diffuser des photos"
-    ]
+    "tasks": []
   },
   "salsaA2": {
     "grammar": "Remplacer un lieu par y dans une phrase simple",
