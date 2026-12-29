@@ -1,6 +1,9 @@
 import { createRng, shuffle } from '@/math/rng'
 import { buildCoAssociationPlaylist } from '@/tcf/co-audio-playlist'
 
+import scenes from './co/scenes.json'
+import { listeningTopics } from './co/selection'
+
 type Clip = { art:string, label:string, src:string }
 function clip(code:string, art:string, label:string):Clip {
   const [track,part]=code.split('-')
@@ -12,20 +15,40 @@ const greeting=clip('020-2','deux-adultes-se-saluent-dune-poignee-de-main','Deux
 const goodbyeClip=clip('020-5','deux-personnes-se-disent-au-revoir-dans-la-rue','Deux adultes se disent au revoir.')
 const market=clip('107-1','une-cliente-fait-ses-achats-a-un-etal-de-fruits','Une cliente demande du raisin.')
 const bakery=clip('107-2','un-pere-et-son-enfant-parlent-a-la-boulangere','Un père et son enfant achètent du pain.')
-const distractors=['bb-a11-029-1-un-eleve-pose-une-question-a-son-professeur','bb-a12-030-1-une-patiente-parle-au-medecin-avant-lexamen']
+// Conserver les cinq premières références des QR déjà distribués.
+const legacy=[friends,greeting,goodbyeClip,market,bakery]
+const catalog=[...scenes,...legacy.map(({art,src,label},i)=>({
+  code:200+i,src,label,image:'/lib/images/tcf/co/scenes/ecoutes-a1/'+art+'.webp',
+  group:['amis','rencontre','depart','marche','boulangerie'][i],
+}))]
+const byCode=new Map(catalog.map(clip=>[clip.code,clip]))
 
-export function listeningSet(seed=0) {
+export function listeningSet(seed=0,unit='salutations') {
   const rng=createRng(seed)
-  const clips=shuffle(rng,[friends,seed%2 ? goodbyeClip : greeting,market,bakery])
-  const pictures=shuffle(rng,[...clips.map(c=>c.art),...distractors])
-  return {clips,pictures,selection:'dialogues.'+clips.map(c=>codebook.indexOf(c)).join('')}
+  const focus=listeningTopics(unit).scenes
+  const priority=unit==='salutations' ? [...focus,200,201,202] : focus
+  const selected:typeof catalog=[]
+  function take(bank:typeof catalog,n:number) {
+    for(const item of shuffle(rng,bank)) {
+      if(selected.length>=n) break
+      if(!selected.some(c=>c.group===item.group || c.image===item.image || c.src===item.src)) selected.push(item)
+    }
+  }
+  take(catalog.filter(c=>priority.includes(c.code)),2)
+  take(catalog,6)
+  const clips=shuffle(rng,selected.slice(0,4))
+  const pictures=shuffle(rng,selected.map(c=>c.image))
+  return {clips,pictures,selection:'scenes.'+clips.map(c=>c.code).join('-')}
 }
 
-// Les codes imprimés restent stables, même si le tirage change.
-const codebook=[friends,greeting,goodbyeClip,market,bakery]
 export function dialogueTracks(selection:string) {
+  if (/^scenes\.\d{1,3}(-\d{1,3}){3}$/.test(selection)) {
+    const clips=selection.slice(7).split('-').map(code=>byCode.get(Number(code)))
+    if (new Set(clips).size!==4 || !clips.every(Boolean)) return
+    return buildCoAssociationPlaylist(clips.map(c=>c!.src))
+  }
   if (!/^dialogues\.[0-4]{4}$/.test(selection)) return
   const codes=selection.slice('dialogues.'.length)
   if (new Set(codes).size!==4 || !['0','3','4'].every(code=>codes.includes(code))) return
-  return buildCoAssociationPlaylist([...codes].map(code=>codebook[Number(code)].src))
+  return buildCoAssociationPlaylist([...codes].map(code=>legacy[Number(code)].src))
 }

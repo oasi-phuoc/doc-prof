@@ -115,7 +115,7 @@ export function describe(w: Word) {
   const bare = label.slice(prefix.length)
   const many = prefix === 'les ' || prefix === 'des '
   const one = many ? numbers.get(bare) : bare
-  const pair = country ?? (known && pairs.find(p => p.masculine === one || p.feminine === one))
+  const pair = country ?? (w.feminine ? {masculine:w.word,feminine:w.feminine} : known && pairs.find(p => p.masculine === one || p.feminine === one))
   const job = !prefix && pair && ['couturière','mécanicien','vendeuse','boulanger','infirmière','jardinier'].includes(bare)
   const noun = !!prefix || job
   const female = /^(la|une) /.test(prefix) || (prefix === 'l’' && (feminine.has(bare) || bare === 'eau gazeuse' || bare === 'aire de repos')) ||

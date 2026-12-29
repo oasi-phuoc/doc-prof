@@ -60,3 +60,6 @@
 
 .fd-script summary { cursor: pointer; font-weight: 600; }
 .fd-script p { white-space: pre-line; line-height: 1.55; user-select: text; }
+
+.fd-editor .fd-quantity { flex-wrap:wrap; }
+.fd-editor .fd-quantity > span:first-child { flex:0 0 100%; font-weight:600; }

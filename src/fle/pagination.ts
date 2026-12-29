@@ -45,7 +45,7 @@ function series(block:WorksheetBlock) {
   const encounter=page?.encounter
   const skill=encounter?.skill
   const oralOrWritten=skill==='CE' || skill==='CO' ? encounter?.selection[skill]?.length : undefined
-  const activity = page && face && (face.part==='CE' || face.part==='CO' && face.unit!=='salutations' ||
+  const activity = page && face && (face.part==='CE' || face.part==='CO' && (face.options.coMode==='document' || !face.options.coMode && face.unit!=='salutations') ||
     face.options.greeting==='conversation') ? fleActivity(page.typeId) : undefined
   const pool=activity && face ? dossierPool(activity.lesson,face) : undefined
   const questions=pool ? {key:pool.key,ids:picked(pool,face?.options.questions),
@@ -94,7 +94,7 @@ function splitComprehension(sheet:WorksheetPage):WorksheetPage[] {
       ? {...page,dossier:{...dossier,options:{...dossier.options,questions:{...questions,ids:slice}}}}
       : encounter && skill ? {...page,encounter:{...encounter,selection:{...encounter.selection,[skill]:slice}}} : page
     const items=[{...item,flePage}]
-    return {...sheet,isContinuation:i>0 || sheet.isContinuation,items,blocks:[{...block,items,fleQuestionStart:start}]}
+    return {...sheet,isContinuation:i>0 || sheet.isContinuation,items,blocks:[{...block,items,fleQuestionStart:(block.fleQuestionStart??0)+start}]}
   })
 }
 
@@ -107,15 +107,31 @@ export function fitFlePages(sheets:WorksheetPage[],measure?:FleMeasure) {
   host.style.cssText='position:fixed;left:-10000px;top:0;visibility:hidden;pointer-events:none;contain:layout style'
   let index=0
   try {
-    return sheets.map(sheet=>{
-      if (isFleGuide(sheet)) return sheet
-      const number=index++
-      if (!isFleDomain(sheet.domain)) return sheet
-      return fitFleSheet(sheet,candidate=>{
-        if (!host.isConnected) document.body.append(host)
-        return measure(candidate,number,host)
-      })
-    })
+    const result:WorksheetPage[]=[]
+    for (let sheet of sheets) {
+      if(isFleGuide(sheet)){result.push(sheet); continue}
+      // Un document long reste un seul exercice. Reporter toutes les questions
+      // qui dépassent sur la suite en conservant leur ordre et un seul QR.
+      for (;;) {
+        const number=index++
+        const fitted=isFleDomain(sheet.domain) ? fitFleSheet(sheet,candidate=>{
+          if (!host.isConnected) document.body.append(host)
+          return measure(candidate,number,host)
+        }) : sheet
+        const block=sheet.blocks[0]
+        const limit=fitted.blocks[0]?.fleQuestionLimit
+        if(!limit || !limit.shown || sheet.blocks.length!==1 ||
+          block.items[0]?.flePage?.dossier?.options.coMode!=='document'){
+          result.push(fitted)
+          break
+        }
+        const [first,rest]=splitComprehension({...sheet,blocks:[{...block,tcfQuestionPageBreakBefore:[limit.shown+1]}]})
+        if(!rest){result.push(fitted);break}
+        result.push(first)
+        sheet=rest
+      }
+    }
+    return result
   } finally {
     host.remove()
   }

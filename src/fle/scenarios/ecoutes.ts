@@ -60,6 +60,7 @@ export const suites:Record<keyof typeof contextes,Suite[]> = {
   depotA2:[['Le service du personnel reçoit les nouveaux employés dans le bureau voisin.','demander où récupérer la tenue du dépôt']],
   'a2-l24':[['La tenue de ville est prête pour demain.','vérifier si un collègue peut échanger son horaire']],
 
+  mois:[['La classe prépare un calendrier des anniversaires.','indiquer le mois de son anniversaire']],
   dateInvitation:[['La sortie au musée de peinture est prévue le 25 juin.','noter la date dans le calendrier'],['Le concert est prévu samedi.','confirmer le rendez-vous de 11 h']],
   saisons:[['Le groupe prépare une sortie en VTT dimanche.','choisir des vêtements pour la campagne'],['Les vacances chez les grands-parents approchent.','préparer des affaires pour la montagne']],
   heureInvitation:[['La rencontre au parc approche.','régler une alarme avant 11 h'],['Les Martin attendent des invités.','calculer le temps entre 10 h 30 et 12 h 30']],

@@ -3,6 +3,7 @@ import { AnswerBox } from '@/fle/AnswerBox'
 import { FleQuestions } from './comprehension/QuestionList'
 import type { Picked } from './comprehension/questions'
 import { Turn } from './enchante/Dialogue'
+import { punctuate } from './entrainement/punctuation'
 import { PHRASE_COLORS } from '@/francais/phrase-banks'
 import { createRng, shuffle } from '@/math/rng'
 import { registers as conversations, expressions, roleImage, exchangeCapacity, discussions, conversationPool } from './salutations-bank'
@@ -46,19 +47,18 @@ export function GreetingSheet({face,words,lexiconHeading}:{face:Face;words:Word[
 function Order({seed,correction,quantity,practice}:{practice?:Picked,seed:number,correction:boolean,quantity?:number}) {
   const rng=createRng(seed)
   return <>
-    <Consigne text="Remettez les mots et les signes dans l’ordre. Écrivez chaque phrase."/>
+    <Consigne text="Remettez les mots dans l’ordre. Écrivez chaque phrase."/>
     <div className="gs-order">{orderPractice(seed).select(practice).slice(0,quantity??7).map(([answer,words],i)=>{
-      const tokens=words.map(([text,category,joinBefore])=>({text,category,joinBefore}))
+      const tokens=punctuate(answer,words.map(([text,category,joinBefore])=>({text,category,joinBefore})))
       const shuffled=shuffle(rng,tokens)
       if(shuffled.every((t,j)=>t===tokens[j])) shuffled.reverse()
       return <div key={answer}><b className="fle-num">{i+1}.</b>
         <div><div className="phrase-bubble-row">
-          {shuffled.map(({text,category,joinBefore})=>{
+          {shuffled.map(({text,category,joinBefore},j)=>{
             const fill=PHRASE_COLORS[category]
-            return <span key={text} className="phrase-bubble" data-category={category}
+            return <span key={j} className="phrase-bubble" data-category={category}
               style={{backgroundColor:fill,borderColor:'color-mix(in srgb, '+fill+' 72%, #42516a)'}}>{joinBefore}{text}</span>
           })}
-          {answer.match(/[,.?!]/g)?.map(sign=><span className="phrase-bubble gs-mark" key={sign}>{sign}</span>)}
         </div><div className="fle-line">{correction && <b className="fd-key">{answer}</b>}</div></div>
       </div>
     })}</div>
@@ -94,7 +94,7 @@ function Complete({seed,correction,quantity,practice}:{practice?:Picked,seed:num
   const pair=dialoguePractice(seed).select(practice).slice(0,quantity??3)
   return <>
     <Consigne text={(pair.length===1 ? "Complétez le dialogue." : "Complétez les dialogues.")+" Utilisez chaque expression une fois."}/>
-    <div className="gs-choices">{shuffle(createRng(seed),pair.flatMap(([,,,answers])=>answers)).map((a,i)=><span key={i}>{a}</span>)}</div>
+    <div className="gs-choices" data-count={pair.length*2}>{shuffle(createRng(seed),pair.flatMap(([,,,answers])=>answers)).map((a,i)=><span key={i}>{a}</span>)}</div>
     {pair.map(([title,image,lines,answers],i)=>{
       let gap=0
       return <section className="gs-fill" key={title}>

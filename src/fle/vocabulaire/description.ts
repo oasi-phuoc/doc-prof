@@ -3,7 +3,7 @@
 type CardRow = [word:string, drawing:string, example:string, definition:string, voice?:string]
 function cards(folder:string, rows:CardRow[]) {
   return rows.map(([word,id,example,definition,voice])=>({
-    word, literal:true, image:'/lib/images/'+folder+'/'+id+'.webp',
+    word, literal:true, image:id.startsWith('/') ? id : '/lib/images/'+folder+'/'+id+'.webp',
     audio:voice ? '/lib/audio/vocabulaire/'+voice+'.mp3' : '',
     example, definition, note:example.replace('~',word),
   }))
@@ -27,7 +27,7 @@ positions.push(...cards('grammaire/fle/positions',[
   ['ici','ici','Le canari est ~.','Tout près de moi, sur ma main.','orientation/ici'],
   ['là-bas','la-bas','Le canari est ~.','Loin de moi, sur le perchoir.','orientation/la-bas'],
 ]))
-export const appearance = cards('grammaire/fle/lexique',[
+export const previousAppearance = cards('grammaire/fle/lexique',[
   ['grand','grand','Mon frère est ~.','De haute taille.','famille/grand'],
   ['mince','mince','Lucas est ~.','Avec une silhouette fine.','presenter/mince'],
   ['jeune','jeune','Mon voisin est ~.','Qui a peu d’années.','presenter/jeune'],
@@ -39,26 +39,44 @@ export const appearance = cards('grammaire/fle/lexique',[
   ['brun','brun','Mon père est ~.','Avec des cheveux foncés.','presenter/brun'],
   ['roux','roux','Mon fils est ~.','Avec des cheveux de couleur orange.','presenter/roux'],
 ])
+export const appearance = cards('grammaire/fle/lexique',[
+  ['grand','grand','Mon frère est ~.','De haute taille.','famille/grand'],
+  ['petit','/lib/images/grammaire/fle/famille/enfant.webp','Mon voisin est ~.','De petite taille.','famille/petit'],
+  ['gros','gros','Le personnage du dessin est ~.','Avec une silhouette large.'],
+  ['mince','mince','Lucas est ~.','Avec une silhouette fine.','presenter/mince'],
+  ['jeune','jeune','Mon voisin est ~.','Qui a peu d’années.','presenter/jeune'],
+  ['âgé','age','Mon grand-père est ~.','Qui a beaucoup d’années.'],
+  ['les cheveux','/lib/images/vocabulaire/corps/cheveux.webp','Je me lave ~.','Ils poussent sur la tête.'],
+  ['courts','court','Il a les cheveux ~.','Ils ne couvrent pas les oreilles.'],
+  ['longs','long','Elle a les cheveux ~.','Ils descendent sur les épaules.'],
+  ['blonds','blond','Il a les cheveux ~.','De couleur très claire.'],
+  ['bruns','brun','Il a les cheveux ~.','De couleur marron foncé.'],
+  ['roux','roux','Elle a les cheveux ~.','De couleur orange.','presenter/roux'],
+])
 export const character = cards('grammaire/fle/lexique',[
+  ['gentil','gentil','Il est ~ avec ses voisins.','Il aide les autres avec plaisir.','lecture/gentil'],
+  ['méchant','mechant','Il se moque de moi. Il est ~.','Il fait de la peine aux autres.'],
+  ['timide','timide','Il est ~ devant le groupe.','Il a du mal à parler aux autres.','lecture/timide'],
   ['patient','patient','Il attend son tour. Il est ~.','Il sait attendre sans se fâcher.','lecture/patient'],
   ['impatient','impatient','Il veut partir tout de suite. Il est ~.','Il a du mal à attendre.','lecture/impatient'],
-  ['calme','calme','Il reste ~ quand il y a du bruit.','Il parle et agit sans s’agiter.','presenter/calme'],
-  ['timide','timide','Il est ~ devant le groupe.','Il a du mal à parler aux autres.','lecture/timide'],
-  ['gentil','gentil','Il est ~ avec ses voisins.','Il aide les autres avec plaisir.','lecture/gentil'],
+  ['extraverti','sociable','Il parle facilement aux autres. Il est ~.','Il aime aller vers les autres.'],
   ['poli','poli','Il dit merci. Il est ~.','Il dit bonjour et merci.','lecture/poli'],
   ['impoli','impoli','Il coupe la parole. Il est ~.','Il parle sans respecter les autres.','lecture/impoli'],
-  ['méchant','mechant','Il se moque de moi. Il est ~.','Il fait de la peine aux autres.'],
+  ['calme','calme','Il reste ~ quand il y a du bruit.','Il parle et agit sans s’agiter.','presenter/calme'],
   ['doux','doux','Ce garçon est ~ avec les animaux.','Il agit avec délicatesse.','journee/doux'],
   ['nerveux','nerveux','Il est ~ avant chaque visite.','Il a du mal à rester tranquille.'],
   ['paresseux','paresseux','Le personnage du film est ~.','Il évite les efforts.'],
   ['travailleur','travailleur','Ali est ~.','Il fait beaucoup d’efforts.'],
   ['joyeux','joyeux','Mon ami rit souvent. Il est ~.','Il montre sa joie.','lecture/joyeux'],
 ])
-
 character.push(...cards('grammaire',[
   ['souriant','fle/famille/marc','Mon voisin est ~.','Il sourit souvent.'],
-  ['de la patience','fle/roles/devoirs','Lina a ~.','C’est la qualité de la personne qui sait attendre.'],
 ]))
+export const feminine:Record<string,string>={
+  gentil:'gentille',méchant:'méchante',patient:'patiente',impatient:'impatiente',
+  extraverti:'extravertie',poli:'polie',impoli:'impolie',doux:'douce',nerveux:'nerveuse',
+  paresseux:'paresseuse',travailleur:'travailleuse',joyeux:'joyeuse',souriant:'souriante',
+}
 
 // Les anciennes fiches conservent le chemin et la phrase du dessin d’origine.
 // Ne remplacer que les valeurs standard, jamais une image ou une phrase personnelle.

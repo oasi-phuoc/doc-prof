@@ -42,7 +42,7 @@ export async function groupMp3(selection: string, signal: AbortSignal) {
     signal.throwIfAborted()
     // La séquence TCF inclut ses propres temps de lecture et de réponse.
     // Ne pas passer les plages de silence dans le filtre de parole.
-    if (group.association && (src===tcfSilenceSrc(30) || src===tcfSilenceSrc(15))) {
+    if ((group.association || group.playlist) && (src===tcfSilenceSrc(30) || src===tcfSilenceSrc(15))) {
       const silence=new Int16Array(rate*3)
       for (let n=0;n<(src===tcfSilenceSrc(30)?10:5);n++) {
         signal.throwIfAborted()
@@ -58,7 +58,7 @@ export async function groupMp3(selection: string, signal: AbortSignal) {
       samples = speech(await context.decodeAudioData(await response.arrayBuffer()))
       if (group.tracks.includes(src, i + 1)) repeated.set(src, samples)
     }
-    if (i > 0 && !group.association) encode(group.oral || i > firstWord ? pause : pause.subarray(0, i < firstWord ? rate / 2 : rate))
+    if (i > 0 && !group.association && !group.playlist) encode(group.oral || i > firstWord ? pause : pause.subarray(0, i < firstWord ? rate / 2 : rate))
     // Laisser le navigateur répondre pendant les dialogues longs.
     for (let j = 0; j < samples.length; j += rate * 3) {
       signal.throwIfAborted()

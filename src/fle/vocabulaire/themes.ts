@@ -1,11 +1,8 @@
+import { timeThemes } from './temps'
 import { positions, character } from './description'
 import { card, illustrated } from './cartes'
 import { units } from '../dossier/a1'
 import { topicsA2, unitsA2 } from '../dossier/a2'
-
-function clock(label: string, id: string) {
-  return card(label, 'heure-horloge/' + id)
-}
 
 const letterBox = card('la boîte aux lettres', 'argent-administration/boîte-aux-lettres')
 const corridor = card('le couloir', 'maison/couloir')
@@ -22,7 +19,7 @@ const library = illustrated('bibliotheque', 'loisirs/bibliotheque')
 export const thematicUnits = {
   ...topicsA2,
   'fle-a1-l21':['descriptionLieu','caractere'],
-  'fle-a1-l22': ['dateInvitation', 'saisons', 'heureInvitation'],
+  'fle-a1-l22': ['dateInvitation', 'mois', 'saisons', 'heureInvitation'],
   'fle-a1-l03': ['a1-l03', 'buffet'],
   'fle-a1-l23': ['monCorps'],
   'fle-a1-l04': ['adresse', 'logements', 'a1-l04'],
@@ -53,36 +50,7 @@ export const themes: Record<Unit, Theme> = {
   ...unitsA2,
   descriptionLieu:{title:'La description du lieu',cards:positions},
   caractere:{title:'Le caractère',cards:character},
-  dateInvitation: {
-    title: 'Les jours, les mois et les années',
-    cards: [
-      card('le calendrier', 'temps-calendrier/calendrier'),
-      card('le jour', 'temps-calendrier/jour'),
-      card('la semaine', 'temps-calendrier/semaine'),
-      card('le week-end', 'temps-calendrier/week-end'),
-      card('le mois', 'temps-calendrier/mois'),
-      card('l’année', 'temps-calendrier/année'),
-      card('le matin', 'temps-calendrier/matin'),
-      card('l’après-midi', 'temps-calendrier/après-midi'),
-      card('le soir', 'temps-calendrier/soir'),
-      card('la nuit', 'temps-calendrier/nuit'),
-    ],
-  },
-  heureInvitation: {
-    title: 'Lire l’heure sur un cadran',
-    cards: [
-      clock('huit heures', 'huit-heures'),
-      clock('dix heures', 'dix-heures'),
-      clock('deux heures et demie', 'deux-heures-et-demie'),
-      clock('cinq heures dix', 'cinq-heures-dix'),
-      clock('huit heures quinze', 'huit-heures-quinze'),
-      clock('neuf heures quarante-cinq', 'neuf-heures-quarante-cinq'),
-      clock('une heure', 'une-heure'),
-      clock('six heures vingt', 'six-heures-vingt'),
-      clock('sept heures trente', 'sept-heures-trente'),
-      clock('douze heures', 'douze-heures'),
-    ],
-  },
+  ...timeThemes,
   buffet: {
     title: 'Le buffet',
     cards: [

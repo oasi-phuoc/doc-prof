@@ -62,6 +62,12 @@ export function generateFle(page: PageConfig, seed: number): {
 } {
   const activity = fleActivity(page.exerciseType)
   const optionsFide = page.fleDossier
+  if (activity && optionsFide?.part==='CO' && optionsFide.coMode) {
+    const unit=unitFor(activity)||activity.topic
+    const title=activity.label
+    return {title,instruction:'',items:[{layout:'theory',answer:'',noPoints:true,prompt:title,
+      flePage:{typeId:activity.id,variant:seed,dossier:{unit,part:'CO',index:0,count:1,options:optionsFide}}}]}
+  }
   if (activity && optionsFide?.fide && titles[optionsFide.fide]) {
     const title = titles[optionsFide.fide]
     const {student,total} = pageCounts(optionsFide.fide)

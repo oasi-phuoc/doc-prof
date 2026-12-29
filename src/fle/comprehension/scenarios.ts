@@ -1,5 +1,5 @@
 import { conversationPool } from '../salutations-bank'
-import { firstDiscussion, greetingPictures } from '../salutations-texts'
+import { firstDiscussion, firstMessage, greetingPictures } from '../salutations-texts'
 import { formats, questionsOf, readingBank } from '../lectures/bank'
 import { a1Readings, plannedIllustrations } from '../lectures/a1/index'
 import { a1Choices } from '../lectures/a1/choices'
@@ -45,7 +45,7 @@ const follow = [
 const contextKeys = ['@lieu','@projet','@objet','@incident','@solution']
 const objects=Object.values(contextes).map(entry=>entry[2])
 export function scenePool(unit:string,index:number,advanced:boolean):Pool {
-  if (unit==='salutations' && index>=firstDiscussion) return conversationPool(index-firstDiscussion)
+  if (unit==='salutations' && index>=firstDiscussion && index<firstMessage) return conversationPool(index-firstDiscussion)
   const lecture = readingBank(unit)?.[index]
   if (lecture) {
     const pending = plannedIllustrations(unit)

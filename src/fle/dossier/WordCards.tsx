@@ -39,7 +39,7 @@ export function WordCards({ list, words, exercise, draw, correction }: Props) {
         {exercise && ambiguous && w.image && <small>{prompt(libelleMot(w.word))}</small>}
         {exercise ? <figcaption>{String.fromCharCode(65+i)}　{correction ?
           <b className="fd-key">{choices.indexOf(w)+1}. {libelleMot(w.word)}</b> : <span className="fle-blank"/>}</figcaption>
-          : <figcaption><div><b>{label}</b></div></figcaption>}
+          : <figcaption><div><b>{label}</b>{w.feminine && <><br/>{w.feminine}</>}</div></figcaption>}
       </figure>
     })}</div>
     {exercise && !compact && <section><h3>À deux</h3><p><b>Montrez</b> une image ou un indice. Votre partenaire dit le mot et l’emploie dans une phrase. <b>Changez</b> de rôle.</p></section>}

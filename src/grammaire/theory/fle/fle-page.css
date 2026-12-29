@@ -165,3 +165,11 @@ html.has-page-border .worksheet-sheet[data-worksheet-domain^="fle-"]::before {
 /* Le bouton de contenu clôt la rangée, juste avant le QR éventuel. */
 .is-fle-page .fle-heading .fle-edit { margin-inline-start:auto; }
 .is-fle-page .fle-heading .fle-edit + .fle-listen { margin-left:0; }
+
+.is-fle-page .fle-sheet-content .fle-activity .va-pictures { row-gap:8px; padding-top:8px; }
+.is-fle-page .fle-sheet-content .fle-activity[data-greeting="completer"] > .gs-fill {
+  margin-top:25px; border:1px solid var(--fle-ink); padding:2mm; break-inside:avoid;
+}
+.fle-activity .gs-choices:is([data-count="2"],[data-count="4"]) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.fle-activity .gs-choices:is([data-count="6"],[data-count="12"]) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.fle-activity .gs-choices[data-count="8"] { grid-template-columns:repeat(4,minmax(0,1fr)); }

@@ -157,3 +157,10 @@
 .fle-activity .fd-good-form .fle-line { height:auto; min-height:9mm; }
 .fd-good-form .fle-line + p { font-size:12pt; }
 .fle-training[data-unit="identite"] :is([data-format="1"],[data-format="3"]) { --fle-writing-space:9mm; }
+
+.fd-clock-guide { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3mm 5mm; }
+.fd-clock-guide section { display:flex; gap:2mm; align-items:center; border-bottom:.25mm solid #b7c5ce; padding-block:2mm; break-inside:avoid; }
+.fle-activity .fd-clock-guide section img { width:23mm; height:23mm; flex:none; }
+.fle-activity .fd-clock-guide section p { font-size:10.5pt; line-height:1.25; margin:1mm 0 0; }
+.fle-dossier[data-unit="caractere"] .fd-compact img { height:25mm; }
+.fle-dossier[data-unit="salutations"] .fd-text { white-space:pre-line; }

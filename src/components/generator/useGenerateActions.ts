@@ -376,7 +376,7 @@ export function useGenerateActions({
     if (fle && dossier) {
       if (half || hasLockedItems(block)) return page
       const options = redrawDossier(dossier, drawSeed, supports[unitFor(fle)]?.length ?? 0,
-        typeof target === 'string' ? target : undefined, unitFor(fle))
+        typeof target === 'string' ? target : undefined, unitFor(fle)||fle.topic)
       return options === dossier ? page : setPageBlock(page, targetBlock, { fleDossier: options, libreItems: undefined,
         ...((dossier.scenario!==options.scenario || dossier.track!==options.track) && { tcfFormModes:undefined }),
       })

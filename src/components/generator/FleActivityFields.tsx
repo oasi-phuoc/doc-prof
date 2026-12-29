@@ -1,5 +1,6 @@
 import { selectedPracticeBank } from '@/grammaire/curriculum/registry'
 import { QuestionPicker } from '@/fle/comprehension/QuestionList'
+import { ListeningFields } from '@/fle/co/Listening'
 import { dossierPool } from '@/fle/comprehension/dossier'
 import { bankPool } from '@/fle/comprehension/resources'
 import { practicePool, withPractice } from '@/fle/comprehension/practice-pool'
@@ -10,7 +11,8 @@ import { firstInUnit, fleMenu, type FleOption } from '@/fle/activity-menu'
 import { selectFleOption } from './fle-selection'
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
 import { grammarUnit } from '@/fle/grammaire/questions'
-import { PracticeSettings, Reglages } from '@/fle/dossier/Reglages'
+import { ContentFields } from '@/fle/comprehension/ContentFields'
+import { ColumnCount, PracticeSettings, Reglages } from '@/fle/dossier/Reglages'
 import { CardOptions } from '@/fle/dossier/CardOptions'
 import { type Options } from '@/fle/dossier/parcours'
 import { EncounterFields, RowFields } from '@/fle/enchante/EncounterFields'
@@ -97,7 +99,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   const face=items[0]?.flePage?.dossier
   const practice=face && settings && practicePool(lesson,face)
   const pool=settings && !settings.training && (
-    settings.part==='CE' || (settings.part==='CO' && unit!=='salutations') ||
+    settings.part==='CE' || (settings.part==='CO' && (settings.coMode==='document' || !settings.coMode && unit!=='salutations')) ||
     (settings.part==='grammaire' && settings.greeting==='conversation')
   )
     ? dossierPool(lesson,{part:settings.part,index:0,count:1,unit:unit||activity.topic,
@@ -133,9 +135,10 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
         <option value="draw">Tirer au sort</option>
       </SelectBox>}
     {settings && (settings.part==='PO' || settings.scenario!=null && ['CE','PE'].includes(settings.part)) &&
-      <ScenarioFields unit={unit || activity.topic} options={settings} level={lesson === 'B1' ? 'B1' : lesson.level} update={configure}/>}
-    {settings && !settings.fide && lesson !== 'B1' && <Reglages key={unit+item.id} lesson={lesson} unit={unit} options={settings} peer={items[0]?.flePage?.dossier?.options.training?.peer} update={configure}/>}
-    {settings && lesson === 'B1' && settings.part === 'grammaire' &&
+      <ContentFields enabled={settings.part==='CE'}><ScenarioFields unit={unit || activity.topic} options={settings} level={lesson === 'B1' ? 'B1' : lesson.level} update={configure}/></ContentFields>}
+    {settings?.coMode && <ContentFields><ListeningFields unit={unit||activity.topic} options={settings} update={configure}/></ContentFields>}
+    {settings && !settings.fide && !settings.coMode && lesson !== 'B1' && <Reglages picker={!!practice} key={unit+item.id} lesson={lesson} unit={unit} options={settings} peer={items[0]?.flePage?.dossier?.options.training?.peer} update={configure}/>}
+    {settings && !practice && lesson === 'B1' && settings.part === 'grammaire' &&
       <PracticeSettings unit={grammarUnit(activity,unit)} quantity={settings.practiceQuantity}
         update={practiceQuantity=>configure({...settings,practiceQuantity})}/>}
     {settings && lesson === 'B1' && settings.part === 'PO' &&
@@ -172,6 +175,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
         <option value="true-false">Vrai ou faux</option>
       </SelectBox>}
     {practice && settings && face && <QuestionPicker key={practice.key} practice={practice} pool={practice}
+      columns={settings.training && <ColumnCount training={settings.training} update={patch=>configure({...settings,training:{...settings.training!,...patch}})}/>}
       value={settings.practice} change={next=>configure(withPractice(settings,face,next,practice.defaults?.length))}/>}
     {pool && <QuestionPicker pool={pool} value={settings?.questions ?? block.fleQuestions} change={next=>{
       if(settings) return configure({...settings,questions:next})

@@ -11,11 +11,18 @@ export function Lexicon({face,words,lexiconHeading}:{face:Face; words:Word[]; le
   const {draw} = options
   const size = options.view==='explanation' && !options.step ? definitionsPerPage : wordsPerPage
   const list = words.slice(index * size, (index + 1) * size)
+  if(unit==='heureInvitation' && options.view!=='explanation' && list.every(c=>c.definition)) return <>
+    <div className="fd-lexicon-title">{lexiconHeading}</div>
+    <p className="fd-note"><b>Lisez d’abord la petite aiguille</b> pour les heures, puis la grande pour les minutes. Un tour complet de la grande aiguille dure 60 minutes.</p>
+    <div className="fd-clock-guide">{list.map(c=><section key={c.word}>
+      <img src={c.image} alt=""/><div><b>{c.word}</b><p>{c.definition}</p></div>
+    </section>)}</div>
+  </>
   return options.view === 'explanation' ? <>
     <p><b>Apprends</b> la définition des mots.</p>
     <div className="fd-definitions">{ordered(list,draw).map(describe).map(card=><section key={card.word}>
       {card.image ? <img src={card.image} alt=""/> : <span/>}
-      <h3>{card.literal ? card.word : libelleMot(card.word)}</h3>
+      <h3>{card.literal ? card.word : libelleMot(card.word)}{card.feminine && <><br/>{card.feminine}</>}</h3>
       <p>{definition(card)}</p>
     </section>)}</div>
   </> : face.map || (!list.length && unit === 'nationalites') ? <>

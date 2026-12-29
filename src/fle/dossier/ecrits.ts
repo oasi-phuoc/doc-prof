@@ -20,6 +20,10 @@ const first: Record<Intro, [Text, Text]> = {
   ...familyTexts,
   ...descriptionTexts,
   ...invitationTexts,
+  mois:[
+    ['Annonce','Le club ouvre en mars. Il ferme en novembre.',[['Quand ouvre le club ?','En mars.'],['Quand ferme-t-il ?','En novembre.']],'Annoncez les mois d’ouverture de la piscine.','La piscine ouvre en juin et ferme en septembre.'],
+    ['Courriel','Bonjour Ali, le cours commence en septembre. En octobre, on visite Genève. À bientôt ! Léa',[['Qui écrit ?','Léa.'],['Quand commence le cours ?','En septembre.'],['Quand a lieu la visite ?','En octobre.']],'Écrivez à Léa pour proposer un autre mois.','Bonjour Léa, on peut visiter Genève en novembre ? Merci ! Ali'],
+  ],
   ...homeReadings,
   ...ecoleTexts,
   ...journeeTexts,

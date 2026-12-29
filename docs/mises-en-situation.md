@@ -137,17 +137,21 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Les jours, les mois et les années | Distinguer le jour du mois et de l’année | Confirmer la date d’une fête de classe | À concevoir |
+| 1. Les jours | Dire le jour de la semaine | Confirmer la date d’une fête de classe | À concevoir |
 | | | Inscrire les anniversaires sur le calendrier commun | À concevoir |
 | | | Repérer la date limite pour rendre un livre | À concevoir |
-| | | Corriger une année de naissance sur un formulaire | À concevoir |
+| | | Corriger le jour de livraison sur un bon | À concevoir |
 | | | Trouver deux jours de congé communs | À concevoir |
-| 2. Les quatre saisons | Choisir la préposition de la saison | Préparer sa valise pour un séjour en montagne | À concevoir |
+| 2. Les mois | Dire le mois avec « en » | Choisir le mois des vacances avec un ami | À concevoir |
+| | | Confirmer le mois de début du cours | À concevoir |
+| | | Vérifier les mois d’ouverture de la piscine | À concevoir |
+| | | Décaler une visite au mois suivant | À concevoir |
+| 3. Les quatre saisons | Choisir la préposition de la saison | Préparer sa valise pour un séjour en montagne | À concevoir |
 | | | Choisir la saison pour visiter un verger | À concevoir |
 | | | Classer les vêtements à donner selon la saison | À concevoir |
 | | | Placer quatre fêtes sur une roue des saisons | À concevoir |
 | | | Préparer un calendrier de jardinage avec un voisin | À concevoir |
-| 3. Lire l’heure sur un cadran | Accorder heure et annoncer un rendez-vous | Prévenir un ami de son retard | À concevoir |
+| 4. Lire l’heure sur un cadran | Accorder heure et annoncer un rendez-vous | Prévenir un ami de son retard | À concevoir |
 | | | Régler le réveil pour le premier bus | À concevoir |
 | | | Faire corriger une horloge arrêtée à l’accueil | À concevoir |
 | | | Lire deux cadrans pour choisir une permanence ouverte | À concevoir |

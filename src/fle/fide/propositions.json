@@ -69,12 +69,20 @@
     ]
   },
   "dateInvitation": {
-    "grammar": "Distinguer le jour du mois et de l’année",
+    "grammar": "Dire le jour de la semaine",
     "tasks": [
       "Inscrire les anniversaires sur le calendrier commun",
       "Repérer la date limite pour rendre un livre",
-      "Corriger une année de naissance sur un formulaire",
+      "Corriger le jour de livraison sur un bon",
       "Trouver deux jours de congé communs"
+    ]
+  },
+  "mois": {
+    "grammar": "Dire le mois avec « en »",
+    "tasks": [
+      "Confirmer le mois de début du cours",
+      "Vérifier les mois d’ouverture de la piscine",
+      "Décaler une visite au mois suivant"
     ]
   },
   "saisons": {

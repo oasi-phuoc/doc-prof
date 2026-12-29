@@ -74,7 +74,7 @@ export const questionDefaults:Record<number,number> = {
 }
 function poolFor(cards:Card[],id:number,training:Training) {
   const {peer,ids} = training
-  const pair = pairs.find(p=>p.includes(id) && p.every(n=>!ids || ids.includes(n) || peer?.id===n))
+  const pair = pairs.find(p=>(p[0]!==48 || cards.length>12) && p.includes(id) && p.every(n=>!ids || ids.includes(n) || peer?.id===n))
   // Ici, une formule de politesse change de destinataire. N’utiliser
   // Monsieur et Madame que si les deux figurent dans le lexique choisi.
   if ((id===31 || id===32) && ['monsieur','madame'].every(w=>cards.some(c=>c.literal && c.word===w))) {
@@ -97,15 +97,16 @@ function poolFor(cards:Card[],id:number,training:Training) {
     const secondQty = peer?.id===right ? peer.quantity : peer ? training.quantity : training.secondQuantity
     const half = Math.floor(pool.length/2)
     const reserve = Math.min(questionDefaults[right],half)
-    const initial = left===48 ? Math.min(10,pool.length-reserve) : Math.min(questionDefaults[left],half)
-    const first = Math.max(1,Math.min(pool.length-1,Math.round(firstQty ?? initial)))
+    const ceiling = left===48 ? Math.min(12,pool.length-1) : pool.length-1
+    const initial = left===48 ? Math.min(10,ceiling) : Math.min(questionDefaults[left],half)
+    const first = Math.max(1,Math.min(ceiling,Math.round(firstQty ?? initial)))
     const second = Math.max(1,Math.min(pool.length-first,Math.round(secondQty ?? reserve)))
     return id===left
-      ? {min,max:pool.length-second,value:first,pool,pair,start:0}
+      ? {min,max:left===48 ? ceiling : pool.length-second,value:first,pool,pair,start:0}
       : {min,max:pool.length-first,value:second,pool,pair,start:pool.length-second}
   }
   if (pair && id===pair[1]) return {min,max:0,value:0,pool,pair,start:0}
-  const max = id===49 ? Math.min(8,pool.length) : pool.length
+  const max = id===48 ? Math.min(12,pool.length) : id===49 ? Math.min(8,pool.length) : pool.length
   const value = Math.min(max,Math.max(min,Math.round(training.quantity || questionDefaults[id] || max)))
   return {min,max,value,pool,pair,start:0}
 }

@@ -81,7 +81,7 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
       {writing?.[7] && <img className="fd-writing-clock"
         src={`/lib/images/grammaire/fle/supports/horloge-${writing[7]}.webp`}
         alt="Lisez la petite aiguille bleue pour les heures et la grande aiguille orange pour les minutes."/>}
-      {reading && unit==='salutations' ? <span className="gs-speakers">{content.split('\n').map((line,i)=>{
+      {reading && unit==='salutations' && content.includes(' — ') ? <span className="gs-speakers">{content.split('\n').map((line,i)=>{
         const [speaker,text]=line.replace(/(\d) h\b/g,'$1\u00a0h').split(' — ')
         return <span key={i}><b>{speaker}</b><span>–</span><span>{text}</span></span>
       })}</span> : content}
@@ -90,7 +90,7 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
       advanced={!!advanced} correction={correction}/> : reading ? <>
       <p className="fle-instruction"><b>Lisez</b> le document.{' '}
         {unit === 'portrait' && 'Repérez les mots qui décrivent la personne. '}
-        {unit === 'dateInvitation' && 'Cherchez les jours, les mois et les années. '}
+        {unit === 'dateInvitation' && 'Cherchez les jours de la semaine. '}
         {unit === 'saisons' && 'Repérez la saison et les activités. '}
         {unit === 'heureInvitation' && 'Cherchez les heures. Que se passe-t-il à chaque heure ? '}
         {unit === 'a1-l03' && 'Repérez les personnes, le motif de l’invitation et la réponse. '}

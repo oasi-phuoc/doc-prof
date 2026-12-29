@@ -269,7 +269,7 @@ const catalogueRows = require('node:fs').readFileSync(root + '/docs/mises-en-sit
   .split('\n').filter(line=>line.startsWith('| ') && !line.startsWith('| Sous-thème'))
 const expected = []
 const unique = new Set()
-assert.equal(Object.keys(additions).length,155)
+assert.equal(Object.keys(additions).length,156)
 for (const unit of Object.keys(additions)) {
   const { grammar, planned, available } = situationsFor(unit,'')
   assert.ok(grammar,unit)

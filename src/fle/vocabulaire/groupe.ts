@@ -1,6 +1,7 @@
+import { months } from './temps'
 import titles from '../dossier/titres-ecoutes.json'
 import banks from '../dossier/banques.json'
-import { appearance, character, positions } from './description'
+import { appearance, previousAppearance, character, positions } from './description'
 import { annonce, annoncesVocabulaire, blocsCO, consignesCO } from './annonces'
 import { greetingUnit, greetingWords } from '../salutations'
 import { audioMot, libelleAudio } from './voix'
@@ -24,17 +25,22 @@ addWords('descriptionLieu',positions,{
   'au-dessous de':'G', devant:'H', derrière:'I', entre:'J', 'à côté de':'K',
   'en haut':'L', 'en bas':'M', ici:'N', 'là-bas':'O',
 })
-addWords('portrait',appearance,{
+addWords('portrait',appearance,{'gros':'V','âgé':'W','courts':'X','longs':'Y','blonds':'Z','bruns':'a'})
+addWords('portrait',previousAppearance,{
   mince:'P', 'les cheveux courts':'Q', 'les cheveux longs':'R', 'les cheveux bouclés':'S',
   'les cheveux frisés':'T', roux:'U',
 })
 addWords('caractere',character,{
   patient:'A', impatient:'B', calme:'C', timide:'D', gentil:'E', poli:'F', impoli:'G',
   méchant:'H', doux:'I', nerveux:'J', paresseux:'K', travailleur:'L', joyeux:'M',
-  souriant:'N', 'de la patience':'O',
+  souriant:'N', extraverti:'P',
 })
+// Le code O reste réservé au QR des anciennes fiches.
+addWords('caractere',[{word:'de la patience'}],{'de la patience':'O'})
+addWords('mois',months,Object.fromEntries(months.map((m,i)=>[m.word,String.fromCharCode(65+i)])))
 const additionalTitles = new Map([
   [greetingUnit,'Les salutations'],
+  ['mois','Les mois'],['dateInvitation','Les jours'],
   ['descriptionLieu','La description du lieu'], ['portrait','La description physique'], ['caractere','Le caractère'],
 ])
 
@@ -61,11 +67,18 @@ export function audioSelection(unit: string, words: { word: string }[]) {
   return selection
 }
 
+import { recordings } from '../co/media'
+import { buildCoLongPlaylist } from '@/tcf/co-audio-playlist'
 import { dialogueTracks } from '../listening-set'
 
 export function audioGroup(selection: string) {
+  if (/^document\.\d{1,3}$/.test(selection)) {
+    const doc=recordings.get(Number(selection.slice(9)))
+    if (!doc) return
+    return {subject:'Compréhension orale',title:doc.title,tracks:buildCoLongPlaylist(doc.src),labels:[] as string[],oral:true,association:false,playlist:true}
+  }
   const dialogues=dialogueTracks(selection)
-  if (dialogues) return {subject:'Compréhension orale',title:'Les salutations',tracks:dialogues,labels:[] as string[],oral:true,association:true}
+  if (dialogues) return {subject:'Compréhension orale',title:'Quatre dialogues en images',tracks:dialogues,labels:[] as string[],oral:true,association:true}
   const oral = byCode.get(selection)
   if (oral) {
     const { title, src } = oral
@@ -77,13 +90,13 @@ export function audioGroup(selection: string) {
   const header = annoncesVocabulaire.get(unit)
   const title = additionalTitles.get(unit) ?? header?.text
   if (!entries || !intro || !title || !codes || extra != null || new Set(codes).size !== codes.length) return
-  const spokenTitle = annonce(title, header?.src)
+  const spokenTitle = annonce(title, header?.text===title ? header.src : undefined)
   const tracks = spokenTitle ? [intro.src, spokenTitle] : [intro.src]
   const labels: string[] = []
   for (const code of codes) {
     const entry = entries.find(e => e.code === code)
     if (!entry) return
-    const src = audioMot(entry.word, entry.audio, unit)
+    const src = audioMot(entry.word, entry.audio || undefined, unit)
     if (!src) return
     labels.push(libelleAudio(entry.word, unit))
     tracks.push(src)

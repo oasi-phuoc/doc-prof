@@ -1,3 +1,4 @@
+import { documentPool } from '../co/document'
 import { conversationPool } from '../salutations-bank'
 import type { Course } from '@/grammaire/theory/fle/course'
 import type { Face } from '../dossier/parcours'
@@ -22,6 +23,8 @@ const adaptations: Record<string, Record<string,string[]>> = corrections
 export function dossierPool(lesson:Course|'B1',face:Face):Pool {
   const {unit,options,part}=face
   if(options.greeting==='conversation') return conversationPool(options.draw)
+  if(part==='CO' && options.coMode==='document') return documentPool(unit,options.track,options.draw)
+  if(part==='CO' && options.coMode==='scenes') return {key:'scenes',questions:[]}
   if(part==='CO') {
     const audio=supportCO(unit,options.track)
     const makeQuestion=(row:string[])=>{

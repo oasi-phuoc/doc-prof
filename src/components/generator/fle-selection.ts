@@ -5,7 +5,7 @@ import { fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activ
 import { readingBank, readingFormats, type formats } from '@/fle/lectures/bank'
 import { scenarioCount } from '@/fle/scenarios/count'
 import { fleResources } from '@/fle/generate'
-import { supports } from '@/fle/co/banque'
+import { documentsFor } from '@/fle/co/media'
 import { listeningTracks } from '@/grammaire/theory/fle/banks'
 import { fleTypeDefaults, lessonTopic } from '@/fle/curriculum'
 import { dossierSteps } from '@/fle/dossier/worksheet'
@@ -24,10 +24,10 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
   const saved = unit && block.fleVocabulary?.unit === unitFor(unit) ? block.fleVocabulary : undefined
   const words = before?.words ?? saved?.words
   const fleDossier = initial && {
-    ...initial, words, track:before?.track, advanced:before?.advanced,
-    ...((initial.origin || initial.etre || initial.greeting || unit && unitFor(unit)==='salutations' && initial.part==='CO') && {draw:randomSeed()}),
+    ...initial, words, track:initial.coMode!==before?.coMode ? undefined : before?.track, advanced:before?.advanced,
+    ...((initial.origin || initial.etre || initial.greeting || initial.coMode) && {draw:randomSeed()}),
     ...(initial.part==='grammaire' && !initial.training && initial.greeting===before?.greeting && initial.origin===before?.origin && initial.etre===before?.etre && {practiceQuantity:before?.practiceQuantity}),
-    questions: before?.part === initial.part ? before.questions : undefined,
+    questions: before?.part === initial.part && before.coMode===initial.coMode ? before.questions : undefined,
     ...(initial.scenario != null && {scenario:initial.part === 'CO' ? before?.track ?? 0 :
       (before?.scenario ?? before?.track ?? 0) % scenarioCount(unit ? unitFor(unit) || unit.topic : item.type.topic, initial.part)}),
     ...(initial.training && {training:{...initial.training,
@@ -44,8 +44,8 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
     ...clearLibreContentFreeze(), ...applyType(item.type,block), ...fleTypeDefaults(domain,item.type.id),
     ...(item.supplement && { ...supplementDefaults(item.supplement), topic:block.topic }),
     fleQuestions: sameUnit && block.exerciseType===item.type.id ? block.fleQuestions : undefined,
-    tcfFormModes: sameUnit && block.exerciseType===item.type.id && before?.part===initial?.part ? block.tcfFormModes : undefined,
-    tcfQuestionPageBreakBefore:sameUnit && before?.part===initial?.part && (initial?.part==='CE'||initial?.part==='CO')
+    tcfFormModes: sameUnit && block.exerciseType===item.type.id && before?.part===initial?.part && before?.coMode===initial?.coMode ? block.tcfFormModes : undefined,
+    tcfQuestionPageBreakBefore:sameUnit && before?.part===initial?.part && before?.coMode===initial?.coMode && (initial?.part==='CE'||initial?.part==='CO')
       ? block.tcfQuestionPageBreakBefore : undefined,
     fleDossier, fleVocabulary:!initial && words && unit ? {unit:unitFor(unit),words} : undefined, fleSelection:sameCards ? block.fleSelection : undefined, fleResourceKey:undefined,
   }
@@ -94,7 +94,7 @@ export function fleExerciseChoices(menu:FleMenu) {
       if (item.options?.part==='theorie' || item.options?.part==='grammaire') initial.add(item.id)
     }
   }
-  // Les quatre compteurs fournissent déjà les compétences à l’ouverture.
+  // Les compteurs fournissent déjà les compétences à l’ouverture.
   // Les anciens supports de communication restent disponibles sur demande.
   const current = menu.current
   if (!current.guide && current!==review && (menu.unit==='identite' || current.id!=='grammaire-17') && !current.skill && items.includes(current) && fleActivity(current.id)?.kind!=='skill') {
@@ -144,6 +144,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
       patch.fleDossier = {...patch.fleDossier, scenario:undefined, track:undefined,
         ...(previous?.part==='PO' && previous.scenario==null && {draw:previous.draw,draws:previous.draws})}
     }
+    if (patch.fleDossier?.coMode==='document') patch.fleDossier.track=track ?? 0
     if (patch.fleDossier && scenario != null) {
       patch.fleDossier = {...patch.fleDossier,scenario,advanced:advanced ?? patch.fleDossier.advanced,track:track ?? patch.fleDossier.track}
     }
@@ -169,7 +170,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
       }
     }
     const activity = fleActivity(item.type.id)
-    if (!patch.fleDossier || !activity || activity.lesson === 'B1') return [config]
+    if (!patch.fleDossier || patch.fleDossier.coMode || !activity || activity.lesson === 'B1') return [config]
     const options:Options = {...patch.fleDossier, group:randomSeed(),
       track:track ?? patch.fleDossier.track, advanced:advanced ?? patch.fleDossier.advanced}
     // Un onglet par activité, avec toutes ses feuilles et un tirage commun.
@@ -195,10 +196,11 @@ export type FlePick = {id:string, syllableColumns?:1|2, quantity?:number, second
 
 // Une seule quantité par compétence, même si plusieurs banques alimentent la leçon.
 // Commencer par le support affiché et ne jamais réutiliser une piste dans la fiche.
-export function comprehensionPicks(menu:FleMenu, block:ExerciseBlock, skill:NonNullable<FleOption['skill']>) {
+export function comprehensionPicks(menu:FleMenu, block:ExerciseBlock, skill:NonNullable<FleOption['skill']>|'CO2'):FlePick[] {
   const seen = new Set<string>()
   const picks:FlePick[] = []
-  const choices = menu.items.filter(o=>o.skill === skill)
+  if (skill==='CO2') return menu.items.some(o=>o.id==='CO2') ? Array.from({length:6},()=>({id:'CO2'})) : []
+  const choices = menu.items.filter(o=>o.skill === skill && o.id!=='CO2')
     .sort((a,b)=>Number(b === menu.current)-Number(a === menu.current) || Number(!!b.options)-Number(!!a.options))
   function add(pick:FlePick, keys:string[]) {
     if (keys.some(key=>seen.has(key))) return
@@ -216,15 +218,11 @@ export function comprehensionPicks(menu:FleMenu, block:ExerciseBlock, skill:NonN
           else picks.push({id})
         }
       } else {
-        if (menu.unit==='salutations') {
-          picks.push({id})
-          continue
-        }
-        const available = supports[menu.unit] ?? []
+        const available = documentsFor(menu.unit || menu.topic)
         available.forEach((_,i)=>{
-          const start = block.fleDossier?.scenario ?? block.fleDossier?.track ?? 0
+          const start = block.fleDossier?.coMode==='document' ? block.fleDossier.track ?? 0 : 0
           const track = ((start < available.length ? start : 0) + i) % available.length
-          add({id,track,scenario:track},[available[track].id])
+          add({id,track},[available[track].src])
         })
       }
       continue

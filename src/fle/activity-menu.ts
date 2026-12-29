@@ -1,3 +1,4 @@
+import { oralLabels } from './co/media'
 import { identityOrder } from './entrainement/plan'
 import { originLabels } from './dossier/parcours'
 import { etreFormats, verbLabel, type EtreFormat } from './grammaire/etre'
@@ -228,6 +229,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
 
 function activeChoice(items:FleOption[], block:ExerciseBlock) {
   const d = block.fleDossier
+  if (d?.part==='CO' && d.coMode) return items.find(item=>item.options?.coMode===d.coMode)
   if (d?.notion || d?.step?.notion) return items.find(i=>i.options?.notion===(d.notion ?? d.step?.notion))
   if (d?.origin) return items.find(i=>i.options?.origin===d.origin)
   if (d?.etre) return items.find(i=>i.options?.etre===d.etre)
@@ -259,6 +261,23 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
     id:i.type.id, label:i.label, type:i.type, category:i.category, linked:i,
     section:i.category === 'Grammaire' ? i.group : i.category === 'Vocabulaire' ? 'Exercices' : 'Communication',
   })) : mainChoices(activity,unit,block)
+  if (!specific) {
+    const position=original.findIndex(i=>i.skill==='CO')
+    const anchor=original[position]?.type ?? original[0].type
+    // Les supports historiques restent lisibles dans les fiches déjà enregistrées.
+    const legacy=original.filter(i=>i.skill==='CO' && !i.options)
+    for (const item of legacy) {
+      item.category=situationCategory
+      item.skill=undefined
+    }
+    const old=original.findIndex(i=>i.options?.part==='CO')
+    if(old>=0)original.splice(old,1)
+    const oral=(['CO','CO2'] as const).map<FleOption>(id=>({
+      id,type:anchor,category:'Communication',section:skills,label:oralLabels[id],skill:'CO',
+      options:{part:'CO',coMode:id==='CO'?'document':'scenes'},
+    }))
+    original.splice(position<0 ? original.length : position,0,...oral)
+  }
   for (const item of original) {
     if (item.section === situations || item.supplement?.notion === situationCategory ||
         /^Mises? en situation\b/i.test(item.label)) {

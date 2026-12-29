@@ -1,4 +1,5 @@
-export function QuestionControls({ title = 'Questions', shown, selected, count, minimum, mix, resize }: {
+export function QuestionControls({ title = 'Questions', shown, selected, count, minimum, mix, resize, columns }: {
+  columns?:React.ReactNode
   title?: string
   shown: number
   selected: number
@@ -22,10 +23,12 @@ export function QuestionControls({ title = 'Questions', shown, selected, count, 
       </button>
     </summary>
     <div className="fd-quantity">
+      <span>Nombre de questions</span>
       <button type="button" aria-label="Retirer une question" disabled={selected<=minimum} onClick={()=>resize(selected-1)}>−</button>
       <input className="pill-input" aria-label="Nombre de questions" type="number" min={minimum} max={count} value={selected}
         onChange={e=>resize(e.target.valueAsNumber)}/>
       <button type="button" aria-label="Ajouter une question" disabled={selected===count} onClick={()=>resize(selected+1)}>+</button>
+      {columns}
     </div>
     <p className="fd-limit">Cochez les questions à conserver. Faites glisser la poignée ou utilisez les flèches ↑ et ↓ pour les déplacer.</p>
   </>

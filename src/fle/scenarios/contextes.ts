@@ -11,6 +11,7 @@ export const contextes: Record<Exclude<Intro,'identite'> | keyof typeof programm
   descriptionLieu:['dans le salon','retrouver mon oiseau','une cage','La porte de la cage est ouverte.','regarder sous la table'],
   caractere:['en classe','choisir un partenaire de lecture','un livre','Je lis lentement.','demander à une personne patiente de lire avec moi'],
   portrait:['au point de rencontre','reconnaître mon guide','une écharpe rouge','Je ne vois personne avec un chapeau.','demander la couleur des cheveux'],
+  mois:['en classe','noter les anniversaires','un calendrier','Le mois est faux.','corriger le mois'],
   dateInvitation:['au centre de loisirs','fixer la date de la fête','un calendrier','Le 10 mai est un dimanche.','proposer le samedi 9 mai'],
   saisons:['au jardin collectif','choisir la saison des semis','un sachet de graines','Il gèle encore en mars.','attendre le mois de mai'],
   heureInvitation:['à la réception','vérifier l’heure de la visite','un réveil','La pendule avance de dix minutes.','lire l’heure sur mon téléphone'],

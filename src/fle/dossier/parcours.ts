@@ -1,5 +1,5 @@
 import { notions } from '../theorie'
-import { appearance, character, positions } from '../vocabulaire/description'
+import { appearance, character, feminine, positions } from '../vocabulaire/description'
 import { verbLabel, type EtreFormat } from '../grammaire/etre'
 import { titles } from '../fide/catalogue'
 import { greetingExercise, greetingPages, type GreetingPage, greetingTopic, greetingUnit, greetingWords } from '../salutations'
@@ -23,7 +23,7 @@ import { isInvitationUnit, type InvitationUnit } from './invitations'
 import { homeLessons, type HomeUnit } from './logement'
 import { intro, subthemes, type Intro } from './debut'
 
-export type Word = { word: string, example?:string, definition?:string, literal?: boolean, image?: string, audio?: string, note?: string, clue?: string, question?: string }
+export type Word = { feminine?:string, word: string, example?:string, definition?:string, literal?: boolean, image?: string, audio?: string, note?: string, clue?: string, question?: string }
 export const parts = {
   guide: 'Guide pédagogique', objectifs: 'Objectifs du cours',
   lexique: 'Les mots à apprendre', vocabulaire: 'Exercices de vocabulaire',
@@ -46,6 +46,7 @@ export type Options = {
   writingRevision?: 1
   practice?: import('../comprehension/questions').Picked
   questions?: import('../comprehension/questions').Picked
+  coMode?:'document'|'scenes',
   part: Part | 'all', scenario?: number, advanced?: boolean, track?: number, words?: Word[],
   lexiconGroup?: number, group?: number, step?: Step, draw?: number, draws?: Record<string, number>,
   training?: Training, view?: 'explanation' | 'lexique' | 'match' | 'practice' | 'application' | 'map',
@@ -233,19 +234,20 @@ export const definitionsPerPage = 8
 // Les quinze premières entrées forment la fiche initiale. Les options suivantes
 // appartiennent au même sous-thème, sans ajout automatique de révisions.
 export function wordBank(lesson: Course, unit: string): Word[] {
-  const cards = unit==='descriptionLieu' ? positions : unit==='caractere' ? character :
-    unit==='portrait' ? [...appearance,...banks.portrait.filter(c=>['les cheveux','la barbe','la moustache','le visage','petit'].includes(c.word))] :
+  const cards = unit==='descriptionLieu' ? positions : unit==='caractere' ? character.map(c=>({...c,feminine:feminine[c.word]})) :
+    unit==='portrait' ? [...appearance,...banks.portrait.filter(c=>['la barbe','la moustache'].includes(c.word))] :
+    ['dateInvitation','mois','saisons','heureInvitation'].includes(unit) ? themeFor(unit)!.cards :
     banks[unit] ?? coreWords(lesson,unit)
   const pool = unit === 'nationalites' ? [
     ...startingCountries.map(name=>cards.find(card=>card.word===name)!),
     ...cards.filter(card=>!startingCountries.includes(card.word)),
   ] : cards
-  return pool.map(card => illustratedCard({ ...card, audio: audioMot(card.word, card.audio, unit) }))
+  return pool.map(card => illustratedCard({ ...card, audio: audioMot(card.word, card.audio || undefined, unit) }))
 }
 
 export function vocabulary(lesson: Course, unit: string): Word[] {
   const bank = wordBank(lesson,unit)
-  return bank.slice(0,wordsPerPage)
+  return bank.slice(0,unit==='portrait'?12:wordsPerPage)
 }
 
 export function resizeWords(words: Word[], pool: Word[], count: number) {

@@ -1,3 +1,4 @@
+import { punctuate } from './punctuation'
 import { PhraseOrderBlock } from '@/components/item-view/phrase'
 import { phraseOrderItem } from '@/francais/phrase'
 import { greetingPhrases } from '../salutations'
@@ -33,6 +34,6 @@ export function SentenceOrder({sentence,card,seed,correction,proposals}:{
 export function OrderedSentence({sentence,tokens,seed,correction,proposals}:{
   sentence:string,tokens:PhraseToken[],seed:number,correction:boolean,proposals?:Training['proposals']
 }) {
-  const item = phraseOrderItem(createRng(seed),{sentence,tokens})
+  const item = phraseOrderItem(createRng(seed),{sentence,tokens:punctuate(sentence,tokens)})
   return <PhraseOrderBlock item={item} colorTokens={proposals!=='plain'} mode={correction?'answers':'student'}/>
 }

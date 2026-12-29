@@ -110,7 +110,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   const goal = first?.goal ?? lesson.goal
   const { exercises, reading, situation: scene, roles, model, transfer, picture, dialogue, speakers } = drawContent(lesson, face)
   const sheet = lesson.sheets[index] ?? lesson.sheets[0]
-  const track = part==='CO' || part==='guide' ? supportCO(unit, options.track) : undefined
+  const track = part==='CO' || part==='guide' ? supportCO(unit==='mois'?'dateInvitation':unit, options.track) : undefined
   const oral = track?.src ? comprehension(track.src) : undefined
   const grammar = face.verb ? (unit === 'nationalites' ? 'Le verbe être au présent' : 'Le verbe avoir au présent') : first?.heading ?? sheet.titre
   const writingLevel = options.advanced ? 'Renforcé · fin ' + lesson.level : 'Standard · ' + lesson.level

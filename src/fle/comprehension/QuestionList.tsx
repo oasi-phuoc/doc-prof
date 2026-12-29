@@ -23,7 +23,8 @@ function preview(bank:Practice,values:string[]) {
   return start
 }
 
-export function QuestionPicker({pool,value,change,title,practice}:{
+export function QuestionPicker({pool,value,change,title,practice,columns}:{
+  columns?:React.ReactNode,
   practice?:Practice,
   title?:string, pool:Pool, value?:Picked, change:(value:Picked)=>void
 }) {
@@ -54,6 +55,7 @@ export function QuestionPicker({pool,value,change,title,practice}:{
   }
   const minimum=practice?.minimum ?? 1
   const count=pool.questions.length
+  const [expanded,expand]=useState({key:pool.key,limit:10})
   if(!count)return null
   function set(next:number[]) {
     if(next.length>=minimum) change({key:pool.key,ids:next,...(edits && {edits})})
@@ -83,7 +85,6 @@ export function QuestionPicker({pool,value,change,title,practice}:{
     const position=rows.findIndex(row=>row.getBoundingClientRect().bottom>e.clientY)
     return position<0 ? rows.length-1 : position
   }
-  const [expanded,expand]=useState({key:pool.key,limit:10})
   const limit=expanded.key===pool.key ? expanded.limit : 10
   const remaining=pool.questions.map((_,i)=>i).filter(i=>!ids.includes(i))
   const original = active ? editedQuestion(pool.questions[active.id],edits?.[active.id]) : undefined
@@ -91,7 +92,7 @@ export function QuestionPicker({pool,value,change,title,practice}:{
   const editorQuestion = initialQuestion && original && initialQuestion.type_reponse !== original.initial
     ? switchQuestionForm(initialQuestion,original.initial) : initialQuestion
   const picker = <details className="fd-editor fq-picker" open>
-    <QuestionControls title={title} shown={detail?.shown ?? ids.length} selected={ids.length} count={count} minimum={minimum} mix={mix} resize={resize}/>
+    <QuestionControls columns={columns} title={title} shown={detail?.shown ?? ids.length} selected={ids.length} count={count} minimum={minimum} mix={mix} resize={resize}/>
     <div className="fq-picks">
       {[...ids,...remaining].slice(0,limit).map(i=>{
         const n=ids.indexOf(i)

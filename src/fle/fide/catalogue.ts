@@ -45,6 +45,7 @@ const projects: Record<string,string> = {
   caractere:'Choisir un partenaire pour lire à deux',
   portrait:'Retrouver une personne à la gare grâce à sa description',
   dateInvitation:'Confirmer la date d’une fête de classe',
+  mois:'Choisir le mois des vacances avec un ami',
   saisons:'Préparer sa valise pour un séjour en montagne',
   heureInvitation:'Prévenir un ami de son retard',
   'a1-l03':'Inviter un voisin à dîner et confirmer sa venue',

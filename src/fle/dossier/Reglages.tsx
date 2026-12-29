@@ -15,6 +15,7 @@ import { batches, minimumQuestions, trainingPlan } from '../entrainement/plan'
 import type { Training } from '../entrainement/catalogue'
 import { useContext, useRef, useState, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
+import { ContentFields } from '../comprehension/ContentFields'
 import { QuestionEditorPanel } from '../comprehension/forms'
 import { SelectBox } from '@/components/generator/SelectBox'
 import type { Course } from '@/grammaire/theory/fle/course'
@@ -132,7 +133,7 @@ export function WordEditor({ lesson, unit, words, change, onEdit, options, conte
                   change(words.filter(w=>key(w)!==key(item)))
                 }}/>
               {item.image ? <img src={item.image} alt="" loading="lazy"/> : <span className="fd-empty-image"/>}
-              <span><b>{index+1}. </b>{label(item)}
+              <span><b>{index+1}. </b>{label(item)}{item.feminine && <><br/>{item.feminine}</>}
                 {item.question && <small>{item.question}</small>}
               </span>
             </label>
@@ -182,7 +183,7 @@ export function WordEditor({ lesson, unit, words, change, onEdit, options, conte
                   change([...words,item])
                 }}/>
               {item.image ? <img src={item.image} alt="" loading="lazy"/> : <span className="fd-empty-image"/>}
-              <span>{label(item)}</span>
+              <span>{label(item)}{item.feminine && <><br/>{item.feminine}</>}</span>
             </label>
             <Ecoute compact label={label(item)} src={item.audio}/>
             <button type="button" aria-label={'Modifier et ajouter '+label(item)}
@@ -246,13 +247,13 @@ export function WordEditor({ lesson, unit, words, change, onEdit, options, conte
 export function EtreSettings({format,quantity,update,label}:{format:EtreFormat|'origine',quantity?:number,update:(n:number)=>void,label:string}) {
   const range=(q?:number)=>format==='origine'?originRange(q):etreRange(format,q)
   const {value,max}=range(quantity)
-  return <div className="fd-editor"><div className="fd-quantity">
+  return <ContentFields><div className="fd-editor"><div className="fd-quantity">
     <span>Nombre de questions</span>
     <button type="button" aria-label={'Retirer une question · '+label} disabled={value===1} onClick={()=>update(value-1)}>−</button>
     <NumberEntry className="pill-input" aria-label={'Nombre de questions · '+label} min={1} max={max} step={1}
       value={value} onChange={e=>update(range(e.currentTarget.valueAsNumber).value)}/>
     <button type="button" aria-label={'Ajouter une question · '+label} disabled={value===max} onClick={()=>update(value+1)}>+</button>
-  </div><p>{max} questions disponibles</p></div>
+  </div><p>{max} questions disponibles</p></div></ContentFields>
 }
 
 export function GreetingSettings({greeting,quantity,update}:{
@@ -262,13 +263,13 @@ export function GreetingSettings({greeting,quantity,update}:{
   if (!range) return null
   const {min,max,value}=range
   const set=(n:number)=>Number.isFinite(n) && update(Math.max(min,Math.min(max,Math.round(n))))
-  return <div className="fd-editor"><div className="fd-quantity">
+  return <ContentFields><div className="fd-editor"><div className="fd-quantity">
     <span>Nombre de questions</span>
     <button type="button" aria-label="Retirer une question" disabled={value<=min} onClick={()=>set(value-1)}>−</button>
     <NumberEntry className="pill-input" aria-label="Nombre de questions" min={min} max={max} step={1}
       value={value} onChange={e=>set(e.currentTarget.valueAsNumber)}/>
     <button type="button" aria-label="Ajouter une question" disabled={value>=max} onClick={()=>set(value+1)}>+</button>
-  </div></div>
+  </div></div></ContentFields>
 }
 
 export function PracticeSettings({unit,quantity,update,label}:{
@@ -278,7 +279,17 @@ export function PracticeSettings({unit,quantity,update,label}:{
     training={{subject:'grammaire',ids:[0],quantity}} update={patch=>update(patch.quantity!)}/>
 }
 
-export function TrainingSettings({training,words,update,label,unit,draw}:{
+export function ColumnCount({training,update}:{training:Training,update:(patch:Partial<Training>)=>void}) {
+  if(!training.sequence || training.ids?.[0]!==3) return null
+  return <div className="mode-toggle column-count-toggle" role="group" aria-label="Nombre de colonnes">
+        {([1,2] as const).map(n=><button key={n} type="button" className={(training.syllableColumns ?? 1)===n?'active':''}
+          aria-pressed={(training.syllableColumns ?? 1)===n} aria-label={n===1?'1 colonne':'2 colonnes'}
+          onClick={()=>update({syllableColumns:n})}>{n}</button>)}
+      </div>
+}
+
+export function TrainingSettings({training,words,update,label,unit,draw,picker}:{
+  picker?:boolean,
   unit:string, draw?:number,
   training:Training, words:Word[], update:(patch:Partial<Training>)=>void, label?:string
 }) {
@@ -305,15 +316,10 @@ export function TrainingSettings({training,words,update,label,unit,draw}:{
       <NumberEntry className="pill-input" aria-label={label ? name+' · '+label : name} min={min} max={max} step={1}
         value={value} onChange={e=>set(e.currentTarget.valueAsNumber)}/>
       <button type="button" aria-label={'Ajouter une question'+suffix} disabled={value>=max} onClick={()=>set(value+1)}>+</button>
-      {training.sequence && id===3 && <div className="mode-toggle column-count-toggle" role="group" aria-label="Nombre de colonnes">
-        {([1,2] as const).map(n=><button key={n} type="button" className={(training.syllableColumns ?? 1)===n?'active':''}
-          aria-pressed={(training.syllableColumns ?? 1)===n} aria-label={n===1?'1 colonne':'2 colonnes'}
-          onClick={()=>update({syllableColumns:n})}>{n}</button>)}
-      </div>}
     </div>
   }
   return <div className="fd-editor fd-task-options">
-    {counter(quantityLabel)}
+    {!picker && <ContentFields><div className="fd-editor">{counter(quantityLabel)}<ColumnCount training={training} update={update}/></div></ContentFields>}
     {titles && <label>Texte à compléter
       <select value={training.textIndex ?? ''} onChange={e=>update({textIndex:e.target.value==='' ? undefined : Number(e.target.value)})}>
         <option value="">Au hasard{draw!=null && ' · '+titles[(draw+id*111)%titles.length]}</option>
@@ -331,7 +337,8 @@ export function TrainingSettings({training,words,update,label,unit,draw}:{
   </div>
 }
 
-export function Reglages({ lesson, unit, options, update, peer }: {
+export function Reglages({ lesson, unit, options, update, peer, picker }: {
+  picker?:boolean,
   peer?: Training['peer'], lesson: Course, unit: string, options: Options, update: (next: Options) => void
 }) {
   const { part, training } = options
@@ -357,6 +364,7 @@ export function Reglages({ lesson, unit, options, update, peer }: {
       <audio controls preload="none" src={clip.src} aria-label={'Dialogue '+(i+1)} style={{width:'100%'}}/>
     </section>)}
   </div>
+  if (picker && !training && part==='grammaire') return null
   if (options.origin) return options.origin==='theorie' ? null : <EtreSettings format="origine" label="Pays d’origine" quantity={options.practiceQuantity}
     update={practiceQuantity=>update({...options,practiceQuantity})}/>
   if (options.etre) return <EtreSettings format={options.etre} label={unit==='metiers'?'Avoir au présent':'Être au présent'} quantity={options.practiceQuantity}
@@ -368,7 +376,7 @@ export function Reglages({ lesson, unit, options, update, peer }: {
   return <>
     {!training && part==='grammaire' && <PracticeSettings unit={unit} quantity={options.practiceQuantity}
       update={practiceQuantity=>update({...options,practiceQuantity,grammarRevision:1})}/>}
-    {training && <TrainingSettings unit={unit} draw={options.draw} training={{...training,peer}} words={options.words ?? vocabulary(lesson,unit)}
+    {training && <TrainingSettings picker={picker} unit={unit} draw={options.draw} training={{...training,peer}} words={options.words ?? vocabulary(lesson,unit)}
       update={patch=>update({...options,...(training.subject==='grammaire' && {grammarRevision:1}),training:{...training,...patch}})}/>}
     {(part==='all' || part==='PO') && (unit==='salutations' || oralArt(unit)) &&
       <CardOptions lesson={lesson} unit={unit} options={options}/>}

@@ -1,3 +1,4 @@
+import { messages } from './lectures/messages'
 import type { Lecture, Question } from './lectures/bank'
 import type { Ecrit } from './ecriture/bank'
 import { discussions, roleImage } from './salutations-bank'
@@ -86,6 +87,8 @@ discussions.forEach(([title,,turns,questions],index)=>{
   const text=turns.map((line,i)=>speakers[index][i%2]+' — '+line).join('\n')
   greetingReadings.push([title,text,text,...questions.map(([prompt,answer,a,b,c]):Question=>[prompt,answer,a[0],b[0],c[0]])])
 })
+export const firstMessage=greetingReadings.length
+greetingReadings.push(...messages)
 const situations=[
   ['Vous êtes Inès. Avant le cours, votre ami Hugo vous prête un stylo. Vous le revoyez demain.',
     'Vous pouvez lui rendre le stylo à midi. Vous voulez manger avec lui à la cantine.'],
@@ -100,7 +103,8 @@ export const greetingWriting:Ecrit[]=texts.map(({title,task,example,advanced,mod
   const [context,extra]=situations[i]
   return [title,context,context+' '+extra,task,example,advanced,model]
 })
-export function greetingArt(index:number):[string,string] {
+export function greetingArt(index:number):[string,string]|undefined {
+  if(index>=firstMessage)return
   if (index>=firstDiscussion) {
     const [title,art]=discussions[index-firstDiscussion]
     return [roleImage(art),title]

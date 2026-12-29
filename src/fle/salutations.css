@@ -34,7 +34,6 @@
 .gs-order > div { display:grid; grid-template-columns:9mm 1fr; align-items:baseline; padding-top:4mm; }
 .gs-order .phrase-bubble-row { align-items:baseline; gap:2mm; }
 .gs-order .phrase-bubble { padding:1mm 2.5mm; font:inherit; color:#202839; }
-.gs-order .gs-mark { min-width:8mm; text-align:center; background:white; border:1px solid var(--fle-ink); }
 .gs-order .fle-line { margin-top:3mm; }
 .gs-exchanges { display:grid; gap:6mm; }
 .gs-exchanges > div { display:grid; grid-template-columns:34mm 1fr; align-items:center; gap:2mm; }
@@ -45,8 +44,8 @@
 .fle-activity .gs-reading { display:grid; grid-template-columns:40% 1fr; gap:4mm; align-items:center; }
 .fle-activity .gs-reading img { height:auto; max-height:88mm; }
 .gs-audio-instruction { white-space:pre-line; }
-.gs-scenes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3mm; }
-.fle-activity .gs-scenes img { height:35mm; }
+.gs-scenes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3mm; }
+.fle-activity .gs-scenes img { height:47mm; object-fit:contain; }
 .fle-scenario[data-unit="salutations"] .fd-note.fd-text { gap:4mm; align-items:center; }
 .fle-scenario[data-unit="salutations"] img.fd-reading-scene { width:39%; height:auto; max-height:88mm; }
 .gs-speakers { display:grid; grid-template-columns:auto 1em 1fr; gap:1mm; align-items:baseline; }
@@ -65,8 +64,8 @@
 .fle-activity[data-greeting="completer"] { gap:3mm; }
 .gs-subjects { display:grid; gap:var(--fle-question-padding,22px); }
 .gs-subjects section { display:grid; grid-template-columns:7mm 33% 1fr; align-items:baseline; gap:1mm; }
-.gs-subjects .fd-verb-choices { display:inline-flex; justify-content:center; box-sizing:border-box; width:46mm; white-space:pre; padding-inline:1.5mm; }
-.gs-subjects .fle-blank { display:inline-block; min-width:28mm; }
+.fle-activity .gs-subjects .fd-verb-choices { display:inline-flex; align-items:center; text-align:center; gap:1mm; justify-content:center; box-sizing:border-box; width:46mm; white-space:pre; padding-inline:1.5mm; }
+.gs-subjects .fle-blank { text-align:center; display:inline-block; min-width:28mm; }
 .doc-header ~ .fle-sheet-content [data-greeting="observer"] :is(.gs-pair,.gs-copy,.gs-check) { line-height:1.15; }
 .doc-header ~ .fle-sheet-content [data-greeting="observer"] .gs-check :is(td,th) { padding-block:.4mm; }
 .fle-activity[data-greeting="pronom"] .gs-exchanges img { height:21mm; }

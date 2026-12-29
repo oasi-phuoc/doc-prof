@@ -1,3 +1,4 @@
+import { Listening, listeningCode } from '@/fle/co/Listening'
 import { listeningSet } from '@/fle/listening-set'
 import { Ecoute } from '@/fle/dossier/Ecoute'
 import { groupUrl, comprehension } from '@/fle/vocabulaire/groupe'
@@ -481,9 +482,11 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
     const questionStart=blocks[0]?.fleQuestionStart??0
     const skill=dossier && !dossier.cardSide && !dossier.options.fide && ['CO','CE','PO','PE'].includes(dossier.part)
     const number = page.fleNumbering ?? (skill ? {title:dossierParts[dossier.part]+(questionStart?' · suite':''),exercises:undefined} : undefined)
-    const track=!questionStart && skill && dossier.part==='CO' && activity.lesson!=='B1' && dossier.unit!=='salutations'
+    const track=!questionStart && skill && dossier.part==='CO' && !dossier.options.coMode && activity.lesson!=='B1' && dossier.unit!=='salutations'
       ? supportCO(dossier.unit,dossier.options.track) : undefined
-    const audioCode=!questionStart && skill && dossier.part==='CO' && dossier.unit==='salutations'
+    const audioCode=!questionStart && skill && dossier.part==='CO' && dossier.options.coMode
+      ? listeningCode(dossier.unit,dossier.options)
+      : !questionStart && skill && dossier.part==='CO' && dossier.unit==='salutations'
       ? listeningSet(dossier.options.draw).selection : track?.src ? comprehension(track.src).code : undefined
     const refreshLabel = dossier ? 'Actualiser · ' + dossierParts[dossier.part] : flePage.encounter?.exercise === 'task' ? 'Renouveler les quatre pages de la situation' : 'Renouveler la fiche'
     const vocabularyTitle = dossier?.part==='lexique' && !dossier.map && dossier.options.view!=='explanation'
@@ -530,6 +533,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
         support={dossier.options.fideSupport}
         hasTitle={showHeader && (!institutional.documentTitle.trim() || institutional.documentTitle.trim()===lessonTitle)}
         correction={mode==='answers'}/>
+      : dossier?.part==='CO' && dossier.options.coMode ? <Listening face={dossier} correction={mode==='answers'}/>
       : pairedLesson && dossier && second ? <article className="fle-paired">
         {[dossier,second].map((face,index)=>{
           const block=blocks[index]

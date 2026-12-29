@@ -43,6 +43,10 @@ export function numberFleActivities(sheets:WorksheetPage[]) {
       return {...sheet,blocks}
     }
     const face = page.dossier
+    if(face?.part==='CO' && face.options.coMode){
+      const type=face.options.coMode==='document' ? 1 : 2
+      return {...sheet,fleNumbering:{title:'Compréhension orale · Type '+type}}
+    }
     const activity = fleActivity(page.typeId)
     const greeting = !face && activity?.kind==='page' ? activity.greeting : undefined
     const b1 = activity?.kind==='b1' ? activity.part : undefined

@@ -8,7 +8,9 @@ import { comprehensionPicks, fleExerciseChoices, theoryFor, type FlePick } from 
 import { ExercisePicker } from './ExercisePicker'
 import { normalizeSearch as normalize } from './worksheet-selection'
 
-const skills = ['CO','CE','PO','PE'] as const
+import { oralLabels } from '@/fle/co/media'
+const labels={...parts,...oralLabels}
+const skills = ['CO','CO2','CE','PO','PE'] as const
 
 function groupItems(items:FleOption[]) {
   const groups = new Map<string,FleOption[]>()
@@ -52,10 +54,10 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
   const [checked,setChecked] = useState(initial)
   const [banks] = useState(()=>({
     PO:comprehensionPicks(menu,block,'PO'), PE:comprehensionPicks(menu,block,'PE'),
-    CO:comprehensionPicks(menu,block,'CO'), CE:comprehensionPicks(menu,block,'CE'),
+    CO:comprehensionPicks(menu,block,'CO'), CO2:comprehensionPicks(menu,block,'CO2'), CE:comprehensionPicks(menu,block,'CE'),
   }))
   const defaultCounts = {
-    CO:Math.min(1,banks.CO.length), CE:Math.min(1,banks.CE.length),
+    CO:Math.min(1,banks.CO.length), CO2:Math.min(1,banks.CO2.length), CE:Math.min(1,banks.CE.length),
     PO:Math.min(1,banks.PO.length), PE:Math.min(1,banks.PE.length),
   }
   const [counts,setCounts] = useState(defaultCounts)
@@ -138,16 +140,16 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
       {columns.map(({category,groups})=>{
         const visible = groups.map(([name,group])=>({name,group:group.filter(i=>
           normalize([name,i.stage,i.label].join(' ')).includes(filter))})).filter(g=>g.group.length)
-        const numbers = category === 'Communication' ? skills.filter(s=>banks[s].length && normalize(parts[s]).includes(filter)) : []
+        const numbers = category === 'Communication' ? skills.filter(s=>banks[s].length && normalize(labels[s]).includes(filter)) : []
         const total = groups.flatMap(([,g])=>g).filter(i=>checked.has(i.id)).length +
-          (category === 'Communication' ? counts.CO+counts.CE+counts.PO+counts.PE : 0)
+          (category === 'Communication' ? counts.CO+counts.CO2+counts.CE+counts.PO+counts.PE : 0)
         const categoryItems = groups.flatMap(([,group])=>group)
         const hasBanks = category === 'Communication' && skills.some(skill=>banks[skill].length)
         function selectCategory(value:boolean) {
           toggle(categoryItems,value)
           if (hasBanks) setCounts(value ? {
-            CO:banks.CO.length, CE:banks.CE.length, PO:banks.PO.length, PE:banks.PE.length,
-          } : {CO:0,CE:0,PO:0,PE:0})
+            CO:banks.CO.length, CO2:banks.CO2.length, CE:banks.CE.length, PO:banks.PO.length, PE:banks.PE.length,
+          } : {CO:0,CO2:0,CE:0,PO:0,PE:0})
         }
         return <section key={category} aria-label={category}>
           <h3>{category}<span>{total}</span>
@@ -161,8 +163,8 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
             {numbers.map(skill=>{
               const max = banks[skill].length
               return <label key={skill}>
-                <span>{parts[skill]}</span>
-                <input type="number" min={0} max={max} step={1} aria-label={parts[skill]} value={counts[skill] || ''}
+                <span>{labels[skill]}</span>
+                <input type="number" min={0} max={max} step={1} aria-label={labels[skill]} value={counts[skill] || ''}
                   placeholder="0" onChange={e=>changeCount(skill,e.target.valueAsNumber)}/>
               </label>
             })}
@@ -195,7 +197,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
         setCounts(defaultCounts)
         setSearch('')
       }}>Proposer une fiche</button>}
-      <button type="button" onClick={()=>{setChecked(new Set());setCounts({CO:0,CE:0,PO:0,PE:0})}}>Tout décocher</button>
+      <button type="button" onClick={()=>{setChecked(new Set());setCounts({CO:0,CO2:0,CE:0,PO:0,PE:0})}}>Tout décocher</button>
       <button type="button" onClick={onClose}>Annuler</button>
       <button type="button" disabled={!picks.length} onClick={()=>onGenerate(picks,block)}>Générer la fiche</button>
     </div>
