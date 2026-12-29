@@ -1,6 +1,9 @@
 {
   "descriptionLieu": [
-    {"id": "atelier-descriptionLieu-2", "title": "Expliquer où poser les cartons après un déménagement", "question": "Où va le carton avec le rond bleu ?", "answer": "Devant la bibliothèque", "alternative": "À côté du canapé", "detail": "Il y a des livres dedans"},
+    {"id": "atelier-descriptionLieu-2", "title": "Expliquer où poser les cartons après un déménagement", "question": "Où va le carton avec le rond bleu ?", "answer": "Devant la bibliothèque", "alternative": "À côté du canapé", "detail": "Il y a des livres dedans",
+      "scenes": ["Inès repère le carton au rond bleu dans l’entrée.", "Elle demande à Léo où poser le carton.", "Léo lui montre une place devant les étagères.", "Ils rangent les livres dans la bibliothèque."],
+      "firstClue": "Au début, Inès est seule dans l’entrée. Le carton est encore par terre.",
+      "transferAlt": "Un sac, une clé et un ballon sur un banc du vestiaire."},
     {"id": "atelier-descriptionLieu-3", "title": "Retrouver une clé grâce à un message vocal", "question": "Où est ma clé avec le porte-clés rouge ?", "answer": "Sur le banc, entre le sac et le ballon", "alternative": "Dans le sac", "detail": "J’ai laissé un message après le match"},
     {"id": "atelier-descriptionLieu-4", "title": "Guider un voisin vers la bonne boîte aux lettres", "question": "Où est la boîte avec un cœur ?", "answer": "En bas à droite", "alternative": "En haut à droite", "detail": "Il y a quatre boîtes dans le hall"},
     {"id": "atelier-descriptionLieu-5", "title": "Vérifier la place des meubles sur un croquis", "question": "Où faut-il dessiner la table ?", "answer": "Entre les deux fenêtres", "alternative": "Devant la porte", "detail": "Il faut laisser le passage libre"}

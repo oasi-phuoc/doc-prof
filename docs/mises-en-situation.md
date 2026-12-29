@@ -118,7 +118,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
 | 1. La description du lieu | Situer des objets avec c’est, il y a et il est | Aider un ami à retrouver son oiseau | Disponible |
-| | | Expliquer où poser les cartons après un déménagement | Texte prêt |
+| | | Expliquer où poser les cartons après un déménagement | Disponible |
 | | | Retrouver une clé grâce à un message vocal | Texte prêt |
 | | | Guider un voisin vers la bonne boîte aux lettres | Texte prêt |
 | | | Vérifier la place des meubles sur un croquis | Texte prêt |

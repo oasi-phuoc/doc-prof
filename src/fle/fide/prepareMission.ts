@@ -104,7 +104,7 @@ export function prepareMission(id:MissionId):Prepared {
   const source=['Note de '+b,'Message de '+b,'Carnet de '+b,'Courriel de '+b,'Fiche de liaison'][i]
   const help=simple?'Bonjour.　·　Je voudrais savoir…　·　Pardon ?　·　C’est bien ça ?　·　Merci !':
     'Si je comprends bien…　·　Je pensais que…　·　Pourriez-vous préciser ?　·　Nous retenons donc…'
-  const listenScene=2
+  const [first,second,third,last] = item.scenes ?? []
   const grammar=language(sourceUnit,i,['Posez la question « '+question+' » et donnez une réponse précise.',question+' — '+confirm],item)
   return {
     level,theme,languageTitle:'Je choisis la bonne forme',language:grammar,
@@ -112,15 +112,15 @@ export function prepareMission(id:MissionId):Prepared {
     titles:{listening:'J’écoute '+a+' et '+b,read:'Je vérifie les informations',dialogue:'Je retrouve le fil du dialogue',writing:'Je confirme par écrit'},
     start:'Votre mission · '+title+'. '+a+' a un doute. Aidez les deux personnes à se comprendre.',
     scenes:[
-      a+' prépare une question pour '+b+'.',
-      a+' demande à '+b+' « '+question+' »',
-      'Après la réponse, '+a+' demande de répéter un détail.',
-      b+' précise sa réponse. '+a+' remercie '+b+'.',
-    ], order:orders[i],firstClue:a+' prépare sa question avant de parler à '+b+'.',
+      first ?? a+' prépare une question pour '+b+'.',
+      second ?? a+' demande à '+b+' « '+question+' »',
+      third ?? 'Après la réponse, '+a+' demande de répéter un détail.',
+      last ?? b+' précise sa réponse. '+a+' remercie '+b+'.',
+    ], order:orders[i],firstClue:item.firstClue ?? a+' prépare sa question avant de parler à '+b+'.',
     goals:['Je peux poser une question précise.','Je peux repérer une erreur.',argument?'Je peux défendre un choix malgré une objection.':'Je peux demander une précision.','Je peux transmettre la réponse.'],
     priority:'Je veux apprendre à '+title.charAt(0).toLowerCase()+title.slice(1)+'.',
     lexicon:vocabulary(sourceUnit,i,item),
-    listen:{scene:listenScene,script:exchange.map((text,n)=>(n%2?b:a)+' — '+text).join('\n'),
+    listen:{scene:2,script:exchange.map((text,n)=>(n%2?b:a)+' — '+text).join('\n'),
       questions:[
         ['Quelle question entendez-vous au début ?',question],
         [argument?'Quelle est la proposition de départ de la deuxième personne ?':'Quelle réponse donne la deuxième personne ?',answer+'.'],
@@ -150,7 +150,7 @@ export function prepareMission(id:MissionId):Prepared {
     success:answer+'. Je confirme par '+channel+'.',
     twistFor:'B',twist:'Vous relisez vos notes. Il faut finalement confirmer par '+other+'. Prévenez votre partenaire et faites répéter.',
     outcome:'Attention, il faut confirmer par '+other+'. — D’accord, par '+other+'.',
-    reuse:[transfer.title+'.',transfer.question+' Imaginez une réponse. '+decision,(argument?'Nous écartons « '+transfer.alternative+' ». ':'')+transfer.answer+'. '+transfer.detail+'.'],
+    reuse:[item.transferAlt ?? transfer.title+'.',transfer.question+' Imaginez une réponse. '+decision,(argument?'Nous écartons « '+transfer.alternative+' ». ':'')+transfer.answer+'. '+transfer.detail+'.'],
     field:'Dans votre quartier ou en classe, posez une question sur le thème « '+theme+' ». Faites vérifier la réponse.',fieldQuestion:question,
     guide:{first:'Repérer la demande et la réponse utile pour la mission « '+title+' ».',
       second:'Résoudre le malentendu, puis transmettre une réponse vérifiée.',
