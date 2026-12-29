@@ -6,6 +6,8 @@ const { fleMenu } = load(root + '/src/fle/activity-menu')
 const { vocabulary, wordBank } = load(root + '/src/fle/dossier/parcours')
 const { documentsFor, listeningOrder, recordings } = load(root + '/src/fle/co/media')
 const { documentPool } = load(root + '/src/fle/co/document')
+const { scripts } = load(root + '/src/fle/co/banque')
+const bySource=new Map(Object.values(scripts).flat().filter(s=>s.src).map(s=>[s.src,s]))
 const { audioGroup } = load(root + '/src/fle/vocabulaire/groupe')
 const { listeningSet } = load(root + '/src/fle/listening-set')
 const { selectedFlePages, comprehensionPicks, selectionFor } = load(root + '/src/components/generator/fle-selection')
@@ -58,9 +60,21 @@ for (const activity of fleTypes) {
     assert.equal(pool.key,'document.'+code)
     assert.ok(pool.questions.length>=4,unit)
     questions+=pool.questions.length
-    assert.ok(pool.questions.every(q=>q.prompt && q.choices.length>=3 && q.choices.every(c=>c.text.trim())),src)
+    const manuscript=bySource.get(src)
+    if(manuscript)assert.equal(pool.questions.length,manuscript.questions.length,src)
     assert.equal(pool.defaults.length,pool.questions.length)
-    assert.ok(pool.questions.every(q=>q.answer && q.choices.filter(c=>c.correct).length===1),src)
+    for(const [index,q] of pool.questions.entries()){
+      assert.ok(q.prompt.trim() && q.answer.trim(),src)
+      const row=manuscript?.questions[index]
+      if(manuscript?.openQuestions && row?.length===2){
+        assert.equal(q.initial,'lignes',src)
+        assert.deepEqual([q.prompt,q.answer],row,src)
+        assert.deepEqual(q.choices,[],src)
+      }else{
+        assert.ok(q.choices.length>=3 && q.choices.every(c=>c.text.trim()),src)
+        assert.equal(q.choices.filter(c=>c.correct).length,1,src)
+      }
+    }
     const tracks=audioGroup(pool.key).tracks
     assert.equal(tracks.filter(t=>t===src).length,2)
     for(const t of tracks)assert.ok(existsSync(root+'/public'+t),t)

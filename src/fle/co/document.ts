@@ -18,6 +18,9 @@ export function documentPool(unit:string,index?:number,draw=0):Pool {
   const script=recordedScripts.get(doc.src)
   if (script) {
     const questions=script.questions.map(row=>{
+      // Les manuscrits à réponse ouverte sont imprimés avec une ligne et
+      // leur corrigé d’origine. Ne pas inventer de choix à partir du texte.
+      if(script.openQuestions && row.length===2) return {prompt:row[0],answer:row[1],initial:'lignes' as const,choices:[]}
       const base=question(row,script.texte,'qcm_texte')
       const q={...base,choices:shuffle(rng,base.choices)}
       return timeChoices(portraitChoices(q))

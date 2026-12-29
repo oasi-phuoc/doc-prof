@@ -9,6 +9,7 @@ export type ScriptCO = {
   texte: string
   questions: string[][]
   src?: string
+  openQuestions?: boolean
 }
 type Banque = Record<string, ScriptCO[]>
 const themes = import.meta.glob<Banque>('./a[12]-*.json', { eager: true, import: 'default' })
@@ -20,7 +21,7 @@ for (const [file, bank] of Object.entries(themes)) {
     if (Object.hasOwn(scripts, unit)) throw new Error('Sous-thème CO déjà présent · ' + unit + ' · ' + file)
     scripts[unit] = entries.map((script,i)=>{
       const src=localById.get(scriptId(unit,i))
-      return !script.src && src ? {...script,src} : script
+      return !script.src && src ? {...script,src,openQuestions:script.questions.some(q=>q.length===2)} : script
     })
   }
 }
