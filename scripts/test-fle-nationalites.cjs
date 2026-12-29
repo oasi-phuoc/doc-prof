@@ -38,7 +38,8 @@ assert.deepEqual(group.tracks.slice(2),words.map(w=>w.audio))
 assert.ok(group.tracks.every(t=>existsSync(root+'/public'+t)))
 const choices=fleExerciseChoices(menu)
 assert.equal(choices.vocabulary[0].id,'lexique')
-assert.deepEqual(choices.items.filter(i=>i.category==='Grammaire').slice(0,3).map(i=>i.id),['map','origine-choix','origine-trou'])
+assert.deepEqual(choices.items.filter(i=>i.category==='Grammaire').slice(0,5).map(i=>i.id),
+  ['map','origine-choix','origine-trou','origine-pays','origine-portrait'])
 for(const id of ['origine-choix','origine-trou']){
   const [page]=select([{id}])
   const [face]=faces(page)
@@ -130,3 +131,63 @@ for (const item of exercises) {
 }
 }
 console.log('Être et avoir · 8 banques, tirages, images, réponses et modèles vérifiés.')
+
+const { countryRows, profileRows, originRange }=load(root+'/src/fle/grammaire/origine')
+const { practicePool }=load(root+'/src/fle/comprehension/practice-pool')
+for(const mode of ['pays','portrait']) {
+  const id='origine-'+mode
+  assert.equal(theoryFor(choices.items,choices.items.find(c=>c.id===id)).id,'map')
+  const {max,value}=originRange(undefined,mode)
+  const [page]=select([{id}])
+  assert.equal(selectionFor('fle-a1',page).current.id,id)
+  const [face]=faces(page)
+  assert.equal(face.grammarBatch.length,value)
+  const bank=practicePool(anchor.lesson,face)
+  assert.equal(bank.key,'origin-'+mode)
+  assert.equal(bank.values.length,max)
+  assert.equal(bank.defaults.length,value)
+  const full=faces(select([{id,quantity:max}])[0])[0]
+  const sheet=render(full)
+  const key=render(full,true)
+  assert.doesNotMatch(key,/undefined|NaN|…|\.\.\./)
+  const images=Array.from(sheet.matchAll(/<img [^>]*src="([^"]+)"/g),m=>m[1])
+  assert.equal(new Set(images).size,max+1)
+  for(const src of images) assert.ok(existsSync(root+'/public'+src),src)
+  assert.equal((sheet.match(/class="fle-line"/g)??[]).length,mode==='pays'?max:max*3)
+  if(mode==='pays'){
+    assert.equal(max,48)
+    assert.equal(value,9)
+    assert.match(sheet,/Je viens de France\./)
+    assert.doesNotMatch(sheet,/Je viens (du Maroc|d’Italie|de Suisse)\./)
+    assert.match(key,/Je viens du Maroc\./)
+    assert.match(key,/Je viens d’Italie\./)
+    assert.match(key,/Je viens de Suisse\./)
+    assert.doesNotMatch(key,/d’ |Je viens de (la |le |l’)/)
+    assert.equal(new Set(countryRows(2).slice(0,3).map(r=>r.form)).size,3)
+    assert.ok(countryRows(5).every(c=>!c.word.startsWith('les ') && c.word!=='la France'))
+  } else {
+    assert.equal(max,12)
+    assert.equal(value,2)
+    assert.match(sheet,/Elle s’appelle Fatima\./)
+    assert.match(sheet,/Elle vient du Maroc\./)
+    assert.match(sheet,/Elle est marocaine\./)
+    assert.equal(sheet.match(/s’appelle/g).length,1)
+    assert.equal(key.match(/s’appelle/g).length,max+1)
+    assert.match(key,/Il vient d’Italie\./)
+    assert.match(key,/Il est italien\./)
+    assert.match(key,/Elle vient de Suisse\./)
+    assert.match(key,/Elle est suisse\./)
+    for(let seed=0;seed<40;seed++) {
+      const [a,b]=profileRows(seed)
+      assert.notEqual(a.subject,b.subject)
+      assert.notEqual(a.card.form,b.card.form)
+    }
+    const index=bank.values.findIndex(v=>v[0]==='Inès')
+    const practice={key:bank.key,ids:[index],edits:{[index]:{values:['Aïcha','Portugal']}}}
+    const edited=render({...face,options:{...face.options,practice},grammarBatch:{offset:0,length:1,total:1}},true)
+    assert.match(edited,/Elle s’appelle Aïcha\./)
+    assert.match(edited,/Elle vient du Portugal\./)
+    assert.match(edited,/Elle est portugaise\./)
+  }
+}
+console.log('Provenance · modèles, 48 pays, 12 portraits, fiches élèves, modifications et corrigés vérifiés.')

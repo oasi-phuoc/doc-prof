@@ -40,7 +40,7 @@ export type Options = {
   greeting?: GreetingPage
   // Clé historique des quatre formats de conjugaison. Le sous-thème détermine le verbe.
   etre?: EtreFormat
-  origin?: 'theorie' | 'choix' | 'trou'
+  origin?: import('../grammaire/origine').OriginMode
   practiceQuantity?: number
   grammarOffset?: number
   writingRevision?: 1
@@ -58,6 +58,8 @@ export const originLabels = {
   theorie:'Je viens de, du ou d’',
   choix:'Choisir entre de, du et d’',
   trou:'Compléter avec de, du ou d’',
+  pays:'Transformer le nom du pays en phrase',
+  portrait:'Présenter une personne en trois phrases',
 }
 
 export function stepTitle(step: Step & {options?:Options,unit?:string}) {

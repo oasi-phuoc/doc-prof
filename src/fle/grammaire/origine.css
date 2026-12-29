@@ -1,0 +1,33 @@
+.fo-countries, .fo-profiles {
+  display:grid;
+  gap:3mm;
+  font-size:13pt;
+}
+.fo-countries > section, .fo-profiles > section { break-inside:avoid; }
+.fo-countries > section {
+  display:grid;
+  grid-template-columns:minmax(65mm, 42%) 1fr;
+  gap:5mm;
+  align-items:center;
+  padding:1mm 2mm;
+}
+.fo-country {
+  display:grid;
+  grid-template-columns:9mm 19mm 1fr;
+  gap:2mm;
+  align-items:center;
+}
+.fo-country img { width:19mm; height:12mm; object-fit:contain; }
+.fo-profiles > section {
+  padding:3mm 5mm;
+  border:1px solid #bbb;
+  border-radius:2mm;
+}
+.fo-countries > [data-model], .fo-profiles > [data-model] { background:#f5f2f8; }
+.fo-information { display:flex; align-items:center; gap:6mm; }
+.fo-information img { width:27mm; height:27mm; object-fit:contain; border-radius:1.5mm; }
+.fo-information dl { display:grid; grid-template-columns:auto 1fr; gap:1mm 6mm; margin:0; }
+.fo-information dd { margin:0; font-weight:600; }
+.fo-answers { margin-top:2mm; }
+.fo-answers > div { display:grid; grid-template-columns:9mm 1fr; align-items:end; }
+.fo-answers .fle-line, .fo-countries .fle-line { display:flex; align-items:end; }

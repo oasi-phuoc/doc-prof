@@ -2,7 +2,7 @@ import { oralPractice,writtenPractice } from '../scenarios/production-practice'
 import { vocabulary, type Face, type Options } from '../dossier/parcours'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { situationBanks } from '../grammaire/banks'
-import { identityChoices,identityPairs,identityGaps,identityPhrases,origins,verbs,situationPractice } from '../grammaire/practice-bank'
+import { identityChoices,identityPairs,identityGaps,identityPhrases,origins,countryPractice,profilePractice,verbs,situationPractice } from '../grammaire/practice-bank'
 import { describe } from '../entrainement/lexique'
 import { additionalPractice } from '../entrainement/additional-practice'
 import { vocabularyPractice,storyPractice } from '../entrainement/practice'
@@ -28,6 +28,8 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
   if(face.part!=='grammaire')return
   if(options.greeting)return greetingPractice(options.greeting,draw,count)
   if(options.etre)return verbs(options.etre,draw,unit==='metiers',count).pool
+  if(options.origin==='pays')return countryPractice(draw,count).pool
+  if(options.origin==='portrait')return profilePractice(draw,count).pool
   if(options.origin && options.origin!=='theorie')return origins(draw,count).pool
   if(unit==='identite') {
     if(id===1||id===3)return identityPairs(id,draw,count).pool

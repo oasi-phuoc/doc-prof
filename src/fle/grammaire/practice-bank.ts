@@ -2,7 +2,7 @@ import { ordered } from '../dossier/worksheet'
 import { identityForms,identityCloze,identitySentences } from './identite-pratique'
 import { identityQuestions,identityVerbs } from './expressions-identite'
 import { etreRange,etreRows,type EtreFormat } from './etre'
-import { originRange,originRows } from './origine'
+import { originRange,originRows,countries,countryRows,profileRows,prompts } from './origine'
 import { grammarRange,grammarStart } from './questions'
 import type { SituationBank } from './model'
 import { checkGap,series } from '../comprehension/practice'
@@ -36,6 +36,18 @@ export function origins(draw:number,n?:number) {
   return series('origins',originRows(draw),originRange(n).value,
     ['Début de phrase',{label:'Réponse',choices:['de','du','d’']},'Pays'],r=>[r.verb,r.answer,r.country],
     (r,[verb,answer,country])=>({...r,verb,answer:answer as typeof r.answer,country:country as typeof r.country}))
+}
+
+export function countryPractice(draw:number,n?:number) {
+  return series('origin-pays',countryRows(draw),originRange(n,'pays').value,
+    [{label:'Pays',choices:prompts.map(c=>c.word)}],card=>[card.word],
+    (card,[word])=>prompts.find(c=>c.word===word) ?? card)
+}
+export function profilePractice(draw:number,n?:number) {
+  return series('origin-portrait',profileRows(draw),originRange(n,'portrait').value,
+    ['Prénom',{label:'Pays de provenance',choices:countries.map(c=>c.country)}],
+    row=>[row.name,row.card.country],
+    (row,[name,country])=>({...row,name,card:countries.find(c=>c.country===country) ?? row.card}))
 }
 
 export function verbs(format:EtreFormat,draw:number,jobs:boolean,n?:number) {

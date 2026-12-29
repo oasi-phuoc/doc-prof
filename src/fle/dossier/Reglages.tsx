@@ -244,8 +244,8 @@ export function WordEditor({ lesson, unit, words, change, onEdit, options, conte
   return content && panel?.target ? createPortal(editor,panel.target) : editor
 }
 
-export function EtreSettings({format,quantity,update,label}:{format:EtreFormat|'origine',quantity?:number,update:(n:number)=>void,label:string}) {
-  const range=(q?:number)=>format==='origine'?originRange(q):etreRange(format,q)
+export function EtreSettings({format,origin,quantity,update,label}:{format:EtreFormat|'origine',origin?:Options['origin'],quantity?:number,update:(n:number)=>void,label:string}) {
+  const range=(q?:number)=>format==='origine'?originRange(q,origin):etreRange(format,q)
   const {value,max}=range(quantity)
   return <ContentFields><div className="fd-editor"><div className="fd-quantity">
     <span>Nombre de questions</span>
@@ -365,7 +365,7 @@ export function Reglages({ lesson, unit, options, update, peer, picker }: {
     </section>)}
   </div>
   if (picker && !training && part==='grammaire') return null
-  if (options.origin) return options.origin==='theorie' ? null : <EtreSettings format="origine" label="Pays d’origine" quantity={options.practiceQuantity}
+  if (options.origin) return options.origin==='theorie' ? null : <EtreSettings format="origine" origin={options.origin} label="Pays d’origine" quantity={options.practiceQuantity}
     update={practiceQuantity=>update({...options,practiceQuantity})}/>
   if (options.etre) return <EtreSettings format={options.etre} label={unit==='metiers'?'Avoir au présent':'Être au présent'} quantity={options.practiceQuantity}
     update={practiceQuantity=>update({...options,practiceQuantity})}/>

@@ -170,7 +170,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   add('objectifs',parts.objectifs,'Vocabulaire',pages,{part:'objectifs'})
   if (unit === 'nationalites') {
     const start=items.length
-    for (const origin of ['theorie','choix','trou'] as const) {
+    for (const origin of ['theorie','choix','trou','pays','portrait'] as const) {
       add(origin==='theorie'?'map':'origine-'+origin,originLabels[origin],'Grammaire','Le pays d’origine',
         {part:origin==='theorie'?'theorie':'grammaire',origin})
     }

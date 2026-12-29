@@ -52,7 +52,7 @@ export function withRoleCards(steps: Step[]) {
 export function dossierSteps(lesson: Course, unit: string, options: Options) {
   if (options.origin==='theorie') return [{part:'theorie',map:true,index:0,count:1} as Step]
   if (options.origin) {
-    const {value}=originRange(options.practiceQuantity)
+    const {value}=originRange(options.practiceQuantity,options.origin)
     return [{part:'grammaire',index:0,count:1,grammarBatch:{offset:0,length:value,total:value}} as Step]
   }
   if (options.etre) {
