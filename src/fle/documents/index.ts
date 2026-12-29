@@ -1,0 +1,94 @@
+import { poster } from './affiches'
+import { tcfExerciseById } from '@/tcf/loader'
+import type { TcfCeExercise } from '@/tcf/types'
+import { writingBank, type Ecrit } from '../ecriture/bank'
+import { readingBank } from '../lectures/bank'
+import { scenarios } from '../scenarios/scenes'
+import { occupations } from './metiers'
+import { introductions } from './faire-connaissance'
+import { greetings } from './salutations'
+import readings from './selection.json'
+import replies from './reponses.json'
+
+export const labels = {
+  situation:'Situation de départ', dialogue:'Dialogue', mail:'Courriel reçu', sent:'Courriel envoyé',
+  sms:'Message sur téléphone', advert:'Affiche publicitaire', notice:'Avis et règlement',
+  news:'Bulletin d’information', announcement:'Annonce', story:'Récit et témoignage',
+}
+export type Genre = keyof typeof labels
+export type Layout = { genre:Genre, from?:string, to?:string, image?:[string,string] }
+export type Assignment = Layout & { row:Ecrit }
+type Reading = Layout & { title:string, source:TcfCeExercise }
+type Group = {units:string, ids:string[]}
+
+// Les numéros du premier catalogue sont utilisés dans les fiches enregistrées.
+// Les compléments commencent après ce catalogue, même si le filtre masque un format.
+function linked<T>(groups:Group[],adapt:(id:string)=>T) {
+  const cache=new Map<string,T[]>()
+  return (unit:string) => {
+    if (!cache.has(unit)) {
+      const ids=groups.filter(group=>group.units.split(' ').includes(unit)).flatMap(group=>group.ids)
+      cache.set(unit,[...new Set(ids)].map(adapt))
+    }
+    return cache.get(unit)!
+  }
+}
+
+function reading(id:string):Reading {
+  const source=tcfExerciseById(id)
+  if (source?.competence!=='CE') throw Error('Lecture FLE introuvable · '+id)
+  if (source.type_exercice==='sms') return {source,title:source.scene || source.theme || 'Message de '+source.support.expediteur,genre:'sms',from:source.support.expediteur}
+  if (source.type_exercice==='email') {
+    const {de,a,objet}=source.support
+    return {source,title:objet,genre:'mail',from:de,to:a}
+  }
+  const title=source.support.titre
+  const image=poster(id)
+  if (image) return {title,genre:"advert",image,source}
+  const genre = /règlement|règles|consignes|convocation|notice|propreté|hygiène|conseils|informations voyageurs/i.test(title) ? 'notice' :
+    /journal|prix du cinéma|nouveau tram|reportage|interview|réouverture|coup de cœur|article|série|télévision|sortie de la semaine|nouvell[e] carrière/i.test(title) || source.niveau==='A2-B1' ? 'news' : 'announcement'
+  return {title,genre,source}
+}
+
+function reply(id:string):Assignment {
+  const doc=tcfExerciseById(id)
+  if (doc?.competence!=='PE' || (doc.type_exercice!=='sms_reponse' && doc.type_exercice!=='email_reponse'))
+    throw Error('Production FLE introuvable · '+id)
+  const {consigne,reponse_modele}=doc.support
+  if (!reponse_modele) throw Error('Modèle absent · '+id)
+  const email=doc.type_exercice==='email_reponse' ? doc.support.email_recu : undefined
+  const text=doc.type_exercice==='sms_reponse' ? doc.support.sms_recu : doc.support.email_recu.texte
+  const from=doc.type_exercice==='sms_reponse' ? doc.support.expediteur : doc.support.email_recu.de
+  return {genre:email?'mail':'sms',from,
+    row:[email?.objet || doc.scene || doc.theme || 'Message reçu',text,text,consigne,reponse_modele,consigne,reponse_modele]}
+}
+
+const readingList=linked(readings,reading)
+const writingList=linked(replies,reply)
+const assignments:Record<string,Assignment[]>={salutations:greetings,metiers:occupations,...introductions}
+const additions=(unit:string)=>assignments[unit] ?? writingList(unit)
+export function extraReading(unit:string,index:number) {
+  const offset=index-(readingBank(unit) ?? scenarios(unit)).length
+  return offset<0 ? undefined : readingList(unit)[offset]
+}
+export function extraWriting(unit:string,index:number) {
+  const offset=index-(writingBank(unit) ?? scenarios(unit)).length
+  return offset<0 ? undefined : additions(unit)[offset]
+}
+
+export function originalLayout(title:string, text:string):Layout {
+  if (title.startsWith('Courriel reçu · ')) return {genre:'mail',from:text.split('\n')[0].slice(3)}
+  if (title.startsWith('Courriel envoyé · ')) return {genre:'sent',to:text.split('\n')[0].slice(2)}
+  if (/^[^\n]{1,25} — .+\n[^\n]{1,25} — /u.test(text)) return {genre:'dialogue'}
+  if (/^Annonce · /u.test(title)) return {genre:'announcement'}
+  if (/^Portrait · /u.test(title)) return {genre:'story'}
+  return {genre:'situation'}
+}
+export function writtenChoices(unit:string,part:string) {
+  if(part!=='CE' && part!=='PE')return []
+  const read=part==='CE'
+  const base=(read?readingBank(unit):writingBank(unit)) ?? scenarios(unit)
+  const entries=base.map(([title,text])=>({title,genre:read?originalLayout(title,text).genre:'situation' as const}))
+  return entries.concat(read?readingList(unit).map(({title,genre})=>({title,genre})):
+    additions(unit).map(({row,genre})=>({title:row[0],genre})))
+}

@@ -10,19 +10,19 @@
 
 ## Suite · Communication A1, A2 et B1
 
-Après les illustrations ou en cas de blocage, contrôler les banques par sous-thème et par format. Compter les situations distinctes. Une autre version du même support, un changement de prénom ou un déplacement de la date ne constituent pas une nouvelle situation.
+En parallèle des illustrations, contrôler les banques par sous-thème et par format. Compter les situations distinctes. Une autre version du même support, un changement de prénom ou un déplacement de la date ne constituent pas une nouvelle situation.
 
 - [ ] **Compréhension orale** · Viser dix documents par format et par sous-thème. Diversifier les dialogues, annonces pratiques, monologues, émissions de radio, publicités et invitations à une fête. Vérifier l’enregistrement, le débit, les questions et les corrections, ainsi que les deux modes d’écoute.
 - [ ] **Compréhension écrite** · Viser dix supports de chaque format par sous-thème. Associer une scène au dialogue, une mise en page de presse au bulletin, une affiche à la publicité et un avis officiel aux annonces et règlements. Distinguer courriels reçus et envoyés avec en-tête et boutons usuels. Présenter les messages familiers dans une conversation sur téléphone.
 - [ ] **Production écrite** · Préparer trente tâches différentes par sous-thème. Prévoir dix situations illustrées, dix courriels reçus auxquels répondre dans un registre formel et dix messages familiers auxquels répondre. Préciser le destinataire, le support, le but et les informations attendues. Varier les intentions, notamment accepter, refuser, proposer une autre solution et demander une précision. Donner un exemple de réponse adapté à chaque tâche.
-- [ ] **Contrôle** · Conserver la production orale actuelle. Vérifier la lisibilité des supports imprimés et l’adéquation des consignes au niveau.
+- [ ] **Contrôle** · Conserver les cartes de la production orale de type 1. Contrôler les dix scénarios de quatre scènes du type 2 pour chaque sous-thème A1. Vérifier la lisibilité des supports imprimés et l’adéquation des consignes au niveau.
 
 ## A1.1 · Les nationalités · Dire sa provenance
 
 Conserver la théorie et les exercices de provenance en place. Ajouter les deux activités suivantes à leur suite, dans cet ordre.
 
-- [ ] **Transformer le nom du pays** · « Regardez le drapeau et le nom du pays. Écrivez une phrase complète avec “Je viens…”. » Dans la colonne de gauche, afficher le drapeau et le nom avec son article. Dans la colonne de droite, laisser une ligne entière sur la même rangée. Donner un exemple résolu avec le drapeau français, « la France » et « Je viens de France. » Varier les formes dans le corrigé, par exemple « Je viens d’Italie. », « Je viens du Maroc. », « Je viens des États-Unis. » et « Je viens de la République démocratique du Congo. »
-- [ ] **Présenter une personne** · « Lisez la fiche. Présentez la personne en trois phrases comme dans l’exemple. » À côté du portrait, indiquer le prénom, le pays de provenance et la nationalité accordée. Pour le modèle, utiliser Fatima, le Maroc et marocaine. Sous les données, montrer « 1. Elle s’appelle Fatima. », « 2. Elle vient du Maroc. » et « 3. Elle est marocaine. » Sur chaque fiche suivante, placer uniquement trois lignes de réponse numérotées de 1 à 3, sans amorce ni points de suspension. Alterner les personnes et vérifier les accords au corrigé. Les données écrites donnent la nationalité.
+- [x] **Transformer le nom du pays** · « Regardez le drapeau et le nom du pays. Écrivez une phrase complète avec “Je viens…”. » Dans la colonne de gauche, afficher le drapeau et le nom avec son article. Dans la colonne de droite, laisser une ligne entière sur la même rangée. Donner un exemple résolu avec le drapeau français, « la France » et « Je viens de France. » Varier les formes dans le corrigé, par exemple « Je viens d’Italie. », « Je viens du Maroc. », « Je viens des États-Unis. » et « Je viens de la République démocratique du Congo. »
+- [x] **Présenter une personne** · « Lisez la fiche. Présentez la personne en trois phrases comme dans l’exemple. » À côté du portrait, indiquer le prénom, le pays de provenance et la nationalité accordée. Pour le modèle, utiliser Fatima, le Maroc et marocaine. Sous les données, montrer « 1. Elle s’appelle Fatima. », « 2. Elle vient du Maroc. » et « 3. Elle est marocaine. » Sur chaque fiche suivante, placer uniquement trois lignes de réponse numérotées de 1 à 3, sans amorce ni points de suspension. Alterner les personnes et vérifier les accords au corrigé. Les données écrites donnent la nationalité.
 
 ## Suivi des banques existantes
 

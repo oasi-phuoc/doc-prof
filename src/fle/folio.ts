@@ -43,6 +43,9 @@ export function numberFleActivities(sheets:WorksheetPage[]) {
       return {...sheet,blocks}
     }
     const face = page.dossier
+    if (sheet.domain==='fle-a1' && face?.part==='PO' && !face.cardSide && !face.options.fide) {
+      return {...sheet,fleNumbering:{title:'Production orale · Type '+(face.options.poMode==='scenes' ? 2 : 1)}}
+    }
     if(face?.part==='CO' && face.options.coMode){
       const type=face.options.coMode==='document' ? 1 : 2
       return {...sheet,fleNumbering:{title:'Compréhension orale · Type '+type}}

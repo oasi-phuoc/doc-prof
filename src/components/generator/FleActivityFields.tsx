@@ -135,9 +135,9 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
         <option value="draw">Tirer au sort</option>
       </SelectBox>}
     {settings && (settings.part==='PO' || settings.scenario!=null && ['CE','PE'].includes(settings.part)) &&
-      <ContentFields enabled={settings.part==='CE'}><ScenarioFields unit={unit || activity.topic} options={settings} level={lesson === 'B1' ? 'B1' : lesson.level} update={configure}/></ContentFields>}
+      <ContentFields enabled={settings.part==='CE' || settings.part==='PE' || settings.poMode==='scenes'}><ScenarioFields unit={unit || activity.topic} options={settings} level={lesson === 'B1' ? 'B1' : lesson.level} update={configure}/></ContentFields>}
     {settings?.coMode && <ContentFields><ListeningFields unit={unit||activity.topic} options={settings} update={configure}/></ContentFields>}
-    {settings && !settings.fide && !settings.coMode && lesson !== 'B1' && <Reglages picker={!!practice} key={unit+item.id} lesson={lesson} unit={unit} options={settings} peer={items[0]?.flePage?.dossier?.options.training?.peer} update={configure}/>}
+    {settings && !settings.fide && !settings.coMode && !settings.poMode && lesson !== 'B1' && <Reglages picker={!!practice} key={unit+item.id} lesson={lesson} unit={unit} options={settings} peer={items[0]?.flePage?.dossier?.options.training?.peer} update={configure}/>}
     {settings && !practice && lesson === 'B1' && settings.part === 'grammaire' &&
       <PracticeSettings unit={grammarUnit(activity,unit)} quantity={settings.practiceQuantity}
         update={practiceQuantity=>configure({...settings,practiceQuantity})}/>}

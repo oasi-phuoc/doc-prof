@@ -1,0 +1,538 @@
+{
+  "salutations": [
+    ["Dans l’ascenseur","nouveau voisin","bonjour","même étage","à bientôt","Bonjour, vous habitez aussi au troisième ?"],
+    ["Le dernier bus","soirée","chauffeur","ticket","bonne nuit","Bonsoir, un billet pour la gare, s’il vous plaît."],
+    ["Un appel surprise","téléphone","voix inconnue","ancienne amie","rendez-vous","Allô ? C’est toi, Léa ? Ça va ?"],
+    ["Le retour au bureau","vacances finies","collègues","poignée de main","café","Salut tout le monde ! Vous allez bien ?"],
+    ["La porte du cabinet","salle d’attente","médecin","bonjour","entrée","Bonjour docteur, je peux entrer ?"]
+  ],
+  "descriptionLieu": [
+    ["À la terrasse","café plein","table libre","près du mur","place réservée","Notre table est à gauche de la porte."],
+    ["Un parapluie oublié","manteau","entrée","derrière la porte","parapluie retrouvé","Regarde derrière la porte !"],
+    ["La photo de classe","banc","premier rang","au milieu","sourire","Mettez-vous entre Paul et Nina."],
+    ["Un pique-nique au bord du lac","couverture","soleil","grand arbre","ombre","On s’installe sous cet arbre ?"],
+    ["Un tableau à accrocher","salon","cadre","au-dessus du piano","avis","Tu préfères le cadre ici ou là ?"]
+  ],
+  "portrait": [
+    ["Une doublure pour le théâtre","affiche","deux acteurs","même taille","costume","Ils sont grands et ils ont les cheveux bruns."],
+    ["La photo de jeunesse","album","cheveux longs","visage jeune","photo récente","Avant, tu avais les cheveux longs !"],
+    ["Deux frères au café","jumeaux","barbe","moustache","bonne personne","C’est celui qui a une moustache."],
+    ["Un mannequin pour le défilé","veste longue","deux modèles","essayage","choix","La veste va bien à la femme grande et mince."]
+  ],
+  "caractere": [
+    ["Le tour de parole","nouvel élève","silence","invitation","premiers mots","Il est timide. Tu peux parler avec lui ?"],
+    ["Un client dans la file","attente","regard sur la montre","soupir","excuses","Ce client est impatient. Il veut partir."],
+    ["Une place dans le tram","tram plein","personne âgée","siège offert","merci","Vous êtes très gentil. Merci !"],
+    ["La fête du club","piste de danse","inconnus","conversation","nouveaux amis","Lise parle avec tout le monde. Elle est extravertie."],
+    ["Le ballon du parc","match","moquerie","enfant triste","excuses","Ce n’est pas gentil ! Dis pardon."]
+  ],
+  "dateInvitation": [
+    ["Le marché de la place","lundi","place vide","samedi","étals ouverts","Le marché a lieu le samedi matin."],
+    ["Qui arrose les fleurs ?","départ vendredi","voisine","dimanche","retour lundi","Tu peux venir dimanche ?"],
+    ["Le jour de lessive","planning","mardi complet","jeudi libre","réservation","Je prends le jeudi, après le travail."],
+    ["Une répétition déplacée","mercredi","salle fermée","appel","vendredi","On répète vendredi à la place de mercredi."],
+    ["Un week-end à vélo","vendredi soir","préparatifs","départ samedi","retour dimanche","On rentre dimanche soir."]
+  ],
+  "mois": [
+    ["Le premier loyer","nouveau bail","fin avril","clés","premier mai","J’entre dans le logement en mai."],
+    ["Le mariage au bord du lac","faire-part","juin","costume","cérémonie","Le mariage est au mois de juin."],
+    ["Une carte de bus","abonnement","fin février","guichet","mars","Je voudrais un abonnement pour mars."],
+    ["La fête des vendanges","vignes","septembre","défilé","photos","La fête commence en septembre."],
+    ["Un bébé dans la famille","naissance en novembre","carte","cadeau","visite en décembre","On va voir le bébé en décembre."],
+    ["Le théâtre ferme","dernière séance","juillet","travaux","réouverture en août","Le théâtre ouvre à nouveau en août."]
+  ],
+  "saisons": [
+    ["La fête nationale","été","premier août","lampions","feu d’artifice","En été, on fête le premier août."],
+    ["Le retour des vaches","automne","montagne","cloches","village","En automne, les vaches descendent au village."],
+    ["Un marché de Noël","hiver","chalets","chocolat chaud","cadeaux","En hiver, on va au marché de Noël."],
+    ["Les œufs cachés","printemps","dimanche de Pâques","jardin","panier plein","Au printemps, on cherche les œufs dans le jardin."],
+    ["Le premier jour de ski","piste verte","neige","skis","descente","En hiver, on peut skier ici."]
+  ],
+  "heureInvitation": [
+    ["Le four sonne","gâteau","trois heures","un quart d’heure","minuterie","Il est trois heures et quart."],
+    ["La pause de midi","horloge","midi","repas","midi et demi","La pause dure une demi-heure."],
+    ["Le petit train","quai","neuf heures moins le quart","attente","départ à neuf heures","Le train arrive dans un quart d’heure."],
+    ["La fin du match","coup de sifflet","deux heures","quarante-cinq minutes","pause","Il est trois heures moins le quart."],
+    ["Deux montres différentes","montre digitale","seize heures trente","aiguilles","même heure","Il est quatre heures et demie de l’après-midi."]
+  ],
+  "a1-l03": [
+    ["Un goûter surprise","anniversaire","message secret","gâteau","surprise","Tu viens à cinq heures ? Ne dis rien à Alex !"],
+    ["Le dernier billet","concert","place en plus","invitation","entrée","Il me reste une place. Tu viens ?"],
+    ["Une soirée sans voiture","invitation","dernier train","trajet proposé","accord","Je peux te ramener après la fête."],
+    ["Le premier repas ensemble","invitation reçue","menu","allergie","autre dessert","Merci ! Est-ce qu’il y a des noix ?"],
+    ["Une invitation au chalet","neige","week-end","sac de couchage","départ","Je viens volontiers. Je prends quoi ?"]
+  ],
+  "buffet": [
+    ["Les assiettes manquent","file d’attente","pile vide","cuisine","assiettes propres","Il reste des assiettes dans la cuisine ?"],
+    ["La soupe froide","soupière","dégustation","réchaud","service","On peut réchauffer la soupe ?"],
+    ["Un plat à partager","grand gâteau","couteau","petites parts","distribution","Tu peux couper le gâteau en douze ?"],
+    ["Les restes de la fête","buffet fermé","salades","boîtes","retour à la maison","Vous voulez emporter un peu de salade ?"],
+    ["Une nappe tachée","jus renversé","nappe mouillée","éponge","nouvelle nappe","Pardon, j’ai renversé mon jus."]
+  ],
+  "monCorps": [
+    ["À la piscine","bord du bassin","bras tendus","plongeon","jambes en mouvement","Je nage avec les bras et les jambes."],
+    ["Un sac trop lourd","livres","épaule droite","deux bretelles","dos droit","Porte le sac sur les deux épaules."],
+    ["Au cours de danse","musique","tête à gauche","bras en haut","pied en avant","Levez les bras et avancez le pied droit."],
+    ["Chez le tailleur","veste","bras tendu","poignet","manche ajustée","La manche arrive au poignet."],
+    ["Une empreinte dans le sable","plage","pied nu","trace","comparaison","Regarde, mon pied est plus grand !"]
+  ],
+  "monVisage": [
+    ["Le maquillage de fête","miroir","joues","nez rouge","sourire","Je mets du rouge sur mon nez."],
+    ["Une photo de passeport","cabine","cheveux sur les yeux","oreilles dégagées","photo","On doit voir tout le visage."],
+    ["Le repas au soleil","terrasse","soleil","main sur le front","chapeau","Le soleil me gêne les yeux."],
+    ["Une glace au chocolat","cornet","tache sur le menton","serviette","visage propre","Tu as du chocolat sur le menton !"],
+    ["Le masque de carnaval","papier","trous pour les yeux","bouche","essai","Je vois bien avec ce masque."],
+    ["Le réveil du matin","salle de bains","eau froide","joues mouillées","serviette","Je me lave le visage."]
+  ],
+  "adresse": [
+    ["Le taxi de nuit","appel","nom de rue","numéro","arrivée","Je suis au douze, rue du Lac."],
+    ["Une adresse sur le GPS","ville","deux rues identiques","code postal","bon trajet","Quel est le code postal ?"],
+    ["Changer sa carte de bibliothèque","déménagement","ancienne adresse","guichet","correction","Ma nouvelle adresse est à Sion."],
+    ["Une commande en ligne","formulaire","case vide","numéro de maison","validation","Il manque le numéro de la maison."],
+    ["Un rendez-vous au parc","parc immense","deux portes","avenue","retrouvailles","On se retrouve à l’entrée de l’avenue des Alpes."]
+  ],
+  "logements": [
+    ["Le bruit de la rue","appartement en ville","circulation","visite à la campagne","maison calme","Je préfère la petite maison au calme."],
+    ["Une chambre chez l’habitant","stage","chambre libre","cuisine commune","installation","Je peux utiliser la cuisine ?"],
+    ["Notre premier appartement","loyer","budget","deux pièces","signature","Le loyer est de mille francs par mois."],
+    ["Le chalet du week-end","amis","montagne","chalet","feu de bois","Il y a trois chambres dans ce chalet."]
+  ],
+  "a1-l04": [
+    ["Un dîner dehors","salon","porte-fenêtre","terrasse","table dressée","On mange sur la terrasse ce soir."],
+    ["La chasse au réveil","chambre","bruit","salle de bains","réveil retrouvé","Le réveil est dans la salle de bains !"],
+    ["Du linge à sécher","machine","panier","jardin","fil à linge","J’étends le linge dans le jardin."]
+  ],
+  "a1-l05": [
+    ["Un matin sans café","réservoir vide","eau","machine à café","tasse","Il faut mettre de l’eau dans la machine."],
+    ["Le tapis du salon","miettes","aspirateur","sac plein","sac neuf","Où sont les sacs de l’aspirateur ?"],
+    ["Un repas à conserver","restes","boîte","porte ouverte","réfrigérateur","Je mets le plat au frigo."],
+    ["La chemise froissée","rendez-vous","planche","fer à repasser","chemise prête","Tu sais où est le fer ?"],
+    ["Une soirée cinéma","télévision","télécommande","volume","film","Tu peux allumer la télévision ?"]
+  ],
+  "reparateurs": [
+    ["Le prix de la réparation","four arrêté","technicien","devis","accord","Combien coûte la réparation ?"],
+    ["La fenêtre bloquée","poignée cassée","menuisier","nouvelle pièce","fenêtre ouverte","Vous pouvez changer la poignée ?"],
+    ["Un rendez-vous manqué","sonnette","absence","message","nouvel horaire","Pouvez-vous revenir demain ?"],
+    ["La facture du chantier","peinture","travail terminé","facture","paiement","Je peux payer par carte ?"]
+  ],
+  "pannes": [
+    ["L’ascenseur à l’arrêt","courses lourdes","porte bloquée","escaliers","appel au concierge","L’ascenseur ne marche plus."],
+    ["Le frigo fait du bruit","cuisine","bruit étrange","porte ouverte","joint abîmé","Le frigo fait du bruit la nuit."],
+    ["La douche froide","robinet","eau froide","voisin","appel commun","Chez vous aussi, l’eau est froide ?"],
+    ["Le volet coincé","matin","chambre sombre","cordon cassé","réparation","Je ne peux pas ouvrir le volet."]
+  ],
+  "a1-l06": [
+    ["Une cave sans numéro","sous-sol","plusieurs portes","clé","bonne cave","Ma cave est au fond à droite."],
+    ["Un petit colis","boîte vide","avis","loge","colis retrouvé","Le concierge a gardé votre colis."],
+    ["La poussette","hall","escalier","ascenseur","quatrième étage","Je prends l’ascenseur avec la poussette."],
+    ["La réunion des locataires","affiche","salle commune","chaises","réunion","On se retrouve en bas dans la salle commune."],
+    ["Un pot de fleurs","balcon","fleur tombée","cour","voisine","Votre fleur est dans la cour !"]
+  ],
+  "qualites": [
+    ["La pelle à neige","trottoir blanc","voisin matinal","passage dégagé","sourire","Il est gentil, il enlève la neige."],
+    ["Le jardin partagé","tomates mûres","récolte","panier offert","repas","Elle est généreuse avec les voisins."],
+    ["La voisine discrète","couloir","conversation privée","pas en arrière","porte fermée","Elle est discrète, elle nous laisse parler."],
+    ["L’arrivée du piano","camion","objet lourd","aide des voisins","piano installé","Mes voisins sont très serviables."],
+    ["Le réveil oublié","alarme","bébé endormi","voisin calme","excuses","Il est très calme, il ne crie pas."],
+    ["Le porte-monnaie du hall","objet trouvé","adresse","sonnette","retour au propriétaire","Ce voisin est honnête."]
+  ],
+  "voisinage": [
+    ["Le chien dans la cour","chien libre","enfant inquiet","laisse","promenade","Tenez votre chien en laisse, s’il vous plaît."],
+    ["Le linge de la veille","machine pleine","prochain tour","panier","place libre","Vous pouvez venir chercher votre linge ?"],
+    ["Une place privée","parking","voiture inconnue","discussion","départ","Pardon, cette place est réservée."],
+    ["La porte du garage","départ","porte ouverte","rappel","fermeture","Il faut fermer la porte après vous."],
+    ["La fumée dans le hall","cigarette","panneau","rappel","sortie","Vous pouvez fumer dehors ?"]
+  ],
+  "animaux": [
+    ["Le panier du vétérinaire","chat inquiet","panier","cabinet","examen","Mon chat a peur du vétérinaire."],
+    ["Un oiseau à la fenêtre","bruit","petit oiseau","fenêtre ouverte","envol","L’oiseau veut sortir."],
+    ["La visite du refuge","chiens","rencontre","promenade","adoption","Je voudrais adopter ce petit chien."],
+    ["Un aquarium tout neuf","bac vide","eau","plantes","poissons","On installe les plantes ici."],
+    ["Le chat sur le canapé","poils","coussin","panier pour le chat","sieste","Le chat dort dans son panier."]
+  ],
+  "vieClasse": [
+    ["Le tableau blanc","feutre","dessin","fin du cours","éponge","Il faut effacer le tableau."],
+    ["La bonne réponse","question","main levée","prénom","réponse","Je peux répondre ?"],
+    ["Le café renversé","gobelet","livre mouillé","excuses","pause dehors","On boit le café dans le couloir."],
+    ["Une fenêtre ouverte","froid","élève près de la fenêtre","demande","fenêtre fermée","Je peux fermer la fenêtre ?"],
+    ["La sortie du musée","classe","groupe","photo interdite","téléphone rangé","On ne peut pas prendre de photos ici."]
+  ],
+  "a1-l07": [
+    ["Le cours d’essai","affiche","appel","début à dix heures","premier cours","À quelle heure commence le cours ?"],
+    ["Deux cours en même temps","anglais","sport","même horaire","choix","Je garde le cours de sport du mardi."],
+    ["L’école ferme tôt","vendredi","fin des cours","portail fermé","message","Le vendredi, l’école ferme à quinze heures."]
+  ],
+  "campus": [
+    ["La recherche des toilettes","couloir","flèche","escalier","porte bleue","Les toilettes sont au bout du couloir."],
+    ["Le mauvais bâtiment","entrée nord","plan","cour","bâtiment sud","Il faut traverser la cour."],
+    ["Un déjeuner à l’école","pause","odeur de soupe","escalier","cantine","La cantine est en bas."],
+    ["Le chemin du gymnase","tennis","vestiaires","long couloir","terrain","Après les vestiaires, tourne à droite."]
+  ],
+  "materiel": [
+    ["La carte à découper","feuille","ciseaux","colle","cahier","Découpez la carte et collez-la ici."],
+    ["Des mots à repérer","texte","crayon rouge","mots soulignés","correction","Souligne les noms en rouge."]
+  ],
+  "devoirs": [
+    ["Le cahier du chien","devoirs finis","chien","page déchirée","nouvelle copie","Le chien a mangé ma feuille !"],
+    ["Avant le test","entrée","sac fermé","stylo sur la table","début","On peut garder un stylo ?"],
+    ["Les résultats","copies rendues","bonne note","sourire","appel à un ami","J’ai réussi mon examen !"],
+    ["L’exercice en ligne","ordinateur","réponses","bouton d’envoi","confirmation","J’ai envoyé mon exercice."],
+    ["Une consigne difficile","texte","mot inconnu","dictionnaire","phrase comprise","Je peux chercher ce mot ?"]
+  ],
+  "inscription": [
+    ["La photo trop ancienne","carte","photo d’enfant","cabine","nouvelle photo","Il faut une photo récente."],
+    ["Le cours est complet","accueil","dernière place prise","liste d’attente","appel","Prévenez-moi si une place se libère."],
+    ["Le paiement du cours","bulletin","prix","banque","reçu","Voici la preuve de paiement."],
+    ["La mauvaise classe","carte d’élève","horaire","erreur de groupe","correction","Je suis dans le groupe du matin."]
+  ],
+  "tempsJournee": [
+    ["Le travail de nuit","soir","départ au travail","matin","sommeil","Je travaille la nuit et je dors le matin."],
+    ["Un dimanche tranquille","lever tardif","promenade","goûter","film","Le soir, on regarde un film."],
+    ["Le café de la gare","ouverture tôt","voyageurs du matin","repas de midi","fermeture","Le café ferme l’après-midi."],
+    ["Le premier jour de vacances","aube","train","arrivée à midi","plage","On arrive à midi et on nage l’après-midi."],
+    ["La couleur du ciel","soleil du matin","nuages","coucher du soleil","étoiles","La nuit, je vois les étoiles."]
+  ],
+  "rituels": [
+    ["Un matin avec le chien","réveil","laisse","sortie","croquettes","Chaque matin, je promène mon chien."],
+    ["Le coucher de bébé","bain","pyjama","chanson","sommeil","Je chante avant de coucher le bébé."],
+    ["Le réveil en musique","radio","rideaux","café","journal","Le matin, j’écoute la radio."],
+    ["Les plantes du soir","retour","fenêtre","arrosoir","fleurs","J’arrose les fleurs tous les soirs."],
+    ["La dernière personne debout","cuisine rangée","porte fermée","lumière éteinte","lit","Je ferme la porte avant de dormir."]
+  ],
+  "a1-l08": [
+    ["Le pull à l’envers","habillage rapide","miroir","étiquette devant","pull retourné","Ton pull est à l’envers !"],
+    ["Après le match","maillot sale","douche","serviette","vêtements propres","Je prends une douche après le sport."],
+    ["La queue de cheval","cheveux mouillés","sèche-cheveux","brosse","élastique","Je m’attache les cheveux."],
+    ["La brosse bleue","deux brosses","même couleur","initiales","dentifrice","Laquelle est ta brosse à dents ?"],
+    ["Le bouton perdu","chemise ouverte","bouton au sol","fil","chemise fermée","Il manque un bouton à ma chemise."]
+  ],
+  "quotidien": [
+    ["Le courrier du matin","boîte aux lettres","facture","banque","paiement","Je vais payer cette facture."],
+    ["Une course avant le travail","frigo vide","épicerie","pain","bus","Je passe à l’épicerie avant le travail."],
+    ["Le journal partagé","kiosque","lecture","journal plié","voisin","J’ai fini. Tu veux lire le journal ?"],
+    ["La longue attente","laverie","machine pleine","lecture","linge propre","Je lis pendant la lessive."],
+    ["Le retour des enfants","école","goûter","devoirs","jeu","On joue après les devoirs."]
+  ],
+  "outilsBureau": [
+    ["Les feuilles mélangées","dossier","numéros de page","agrafeuse","classement","Je peux prendre ton agrafeuse ?"],
+    ["La souris immobile","écran","souris","piles neuves","curseur","Il faut changer les piles."],
+    ["Un appel en vidéo","ordinateur","casque","micro fermé","conversation","Vous m’entendez maintenant ?"]
+  ],
+  "a1-l09": [
+    ["Un service à rendre","enfant malade","appel au bureau","remplacement","merci","Tu peux me remplacer cet après-midi ?"],
+    ["Le repas d’équipe","sondage","restaurant","grande table","addition partagée","On mange tous ensemble vendredi ?"],
+    ["Une erreur sur le nom","deux collègues","prénoms proches","message mal adressé","excuses","Pardon, ce message est pour Nadia."],
+    ["Les fleurs du bureau","vacances","arrosage","nouvelle fleur","photo","Ta plante va bien. Regarde !"]
+  ],
+  "entreprise": [
+    ["La livraison du matin","camion","quai","colis","signature","Qui peut signer le bon de livraison ?"],
+    ["Le badge oublié","portail fermé","accueil","badge provisoire","entrée","J’ai laissé mon badge chez moi."],
+    ["La salle occupée","réunion","porte fermée","autre salle","installation","La petite salle est libre."],
+    ["Une pause à l’atelier","machines arrêtées","vestiaire","cafétéria","reprise","On reprend à dix heures."],
+    ["Le dernier à partir","bureaux vides","fenêtres","lumières","clé","J’ai fermé toutes les fenêtres."]
+  ],
+  "a1-l10": [
+    ["Une fermeture bloquée","robe","fermeture éclair","appel à la vendeuse","aide","Vous pouvez m’aider à fermer la robe ?"],
+    ["Le pull qui gratte","essayage","cou irrité","pull enlevé","autre modèle","Je préfère essayer le pull en coton."]
+  ],
+  "couleurs": [
+    ["Le linge rose","chaussette rouge","linge blanc","machine","linge rose","Mes chemises blanches sont roses !"],
+    ["Le dessin du lac","papier","bleu","jaune","vert","Je mélange le bleu et le jaune."],
+    ["Les clés de la classe","trousseau","bleue","rouge","porte ouverte","C’est la clé rouge qui ouvre la porte."],
+    ["Un mur trop foncé","chambre grise","échantillons","beige clair","pièce lumineuse","Je préfère cette couleur claire."],
+    ["Les fleurs du balcon","pots vides","fleurs violettes","fleurs blanches","balcon fleuri","Je prends trois fleurs de chaque couleur."]
+  ],
+  "accessoires": [
+    ["Une montre trop large","cadeau","poignet","bracelet","réglage","Ce bracelet est trop grand pour moi."],
+    ["Le soleil de midi","terrasse","soleil","chapeau","lunettes","Tu me prêtes ton chapeau ?"],
+    ["Deux boucles différentes","miroir","boucle ronde","boucle carrée","paire retrouvée","Mes boucles d’oreilles sont différentes !"],
+    ["Un bonnet pour le froid","neige","oreilles froides","boutique","bonnet chaud","Je cherche un bonnet bien chaud."]
+  ],
+  "matieres": [
+    ["Le fauteuil du salon","deux modèles","cuir","tissu","choix","Je préfère le fauteuil en tissu."],
+    ["Une nappe pour le jardin","pluie","nappe mouillée","toile cirée","table sèche","Cette nappe est en plastique."],
+    ["Le collier de grand-mère","bijou","boutique","examen","or","Ce collier est en or ?"],
+    ["Un verre au pique-nique","verre cassé","balai","gobelet en métal","repas","Prends le gobelet en métal."],
+    ["La robe d’été","chaleur","deux tissus","lin léger","achat","Cette robe en lin est légère."]
+  ],
+  "tenue": [
+    ["Un mariage en plein air","invitation","robe","chaussures plates","départ","Je mets une robe et des chaussures plates."],
+    ["Le maillot du gardien","équipe en rouge","gardien","maillot vert","match","Le gardien porte un maillot vert."],
+    ["Le sac de plage","maillot de bain","sandales","casquette","plage","N’oublie pas ta casquette."]
+  ],
+  "a1-l11": [
+    ["Le sandwich du train","vitrine","jambon","fromage","commande","Un sandwich au fromage, sans jambon."],
+    ["Le barbecue entre voisins","gril","saucisses","légumes","assiette","Vous pouvez faire griller des légumes ?"],
+    ["Une pizza à partager","carte","olives","champignons","commande","On prend une pizza aux légumes ?"],
+    ["À la crêperie","menu","œufs","épinards","crêpe","Je voudrais une crêpe aux épinards."],
+    ["Un cours de cuisine","recette","viande","lentilles","dégustation","Je remplace la viande par des lentilles."]
+  ],
+  "boissons": [
+    ["Le retour de randonnée","soif","fontaine","gourde","eau fraîche","Je peux remplir ma gourde ?"],
+    ["Un citron pressé","citrons","presse-fruits","verre","glaçons","Tu veux des glaçons ?"],
+    ["Le thé trop chaud","théière","vapeur","attente","première gorgée","Attention, le thé est très chaud."],
+    ["Des bulles au restaurant","carte","carafe","bouteille","service","De l’eau gazeuse, s’il vous plaît."]
+  ],
+  "marche": [
+    ["Les bananes pour demain","bananes vertes","bananes jaunes","comparaison","choix","Je prends les jaunes pour demain."],
+    ["Une dégustation de pommes","étal","deux variétés","dégustation","sachet","Je préfère les pommes rouges."]
+  ],
+  "a1-l12": [
+    ["Une miche à couper","pain rond","tranche épaisse","tranche fine","sachet","Vous pouvez couper le pain en tranches ?"],
+    ["Le sandwich de la maison","petit pain","tomates","fromage","pique-nique","Je mets deux tranches de fromage."],
+    ["La dernière baguette","boulangerie","longue file","vitrine vide","nouvelle fournée","Il y aura encore du pain ce soir ?"]
+  ],
+  "viennoiseries": [
+    ["À peine sortis du four","odeur de beurre","plaque chaude","croissant","première bouchée","Ces croissants sont encore chauds !"],
+    ["La tresse du dimanche","petit-déjeuner","tresse","beurre","confiture","Tu veux un morceau de tresse ?"],
+    ["Le goût du chocolat","vitrine","deux pains","chocolat","choix","Lequel est au chocolat ?"],
+    ["La brioche écrasée","sac de courses","bouteille lourde","brioche plate","échange","Ma brioche est toute plate."],
+    ["Une découverte à Genève","boulangerie","petit pain sucré","nom","dégustation","Comment s’appelle ce petit pain ?"],
+    ["La mauvaise étiquette","croissant nature","prix différent","question","correction","Le croissant coûte combien ?"]
+  ],
+  "patisseries": [
+    ["La tarte sur le vélo","boîte","porte-bagages","virage","gâteau renversé","Oh non, la tarte est tombée !"],
+    ["La part du jour","vitrine","prix de la tarte","une seule part","paiement","Je voudrais juste une part."],
+    ["Un atelier pour enfants","petits gâteaux","crème","fruits","décoration","Pose une fraise sur chaque gâteau."],
+    ["Le gâteau d’un mariage","photo","trois étages","fleurs","livraison","Il faut livrer le gâteau samedi."]
+  ],
+  "recette": [
+    ["Le jus du matin","deux oranges","couteau","presse-agrumes","grand verre","Je coupe les oranges en deux."],
+    ["La soupe du soir","trois carottes","un oignon","une casserole","deux bols","J’ajoute un litre d’eau."],
+    ["La sauce à salade","huile","vinaigre","sel","mélange","Il faut deux cuillères d’huile."],
+    ["Le gâteau au four","moule","four","minuteur","gâteau doré","Le gâteau reste au four vingt minutes."],
+    ["Les fruits du panier","pommes","banane","petits morceaux","saladier","Pour cette salade, je prends deux pommes et une banane."]
+  ],
+  "a1-l13": [
+    ["Le sac de courses","deux sacs","poignet douloureux","arrêt","aide","J’ai mal au poignet. Tu peux m’aider ?"],
+    ["Le repas du midi","cantine","ventre douloureux","infirmerie","appel","J’ai mal au ventre depuis midi."],
+    ["La nuit difficile","oreille","mauvais sommeil","téléphone","rendez-vous","J’ai mal à l’oreille depuis hier."],
+    ["Le soulier neuf","promenade","douleur au pied","banc","chaussure enlevée","J’ai mal au pied dans cette chaussure."]
+  ],
+  "consultation": [
+    ["Le bus en retard","panne","heure du rendez-vous","appel","nouvel horaire","Je vais arriver en retard. Je peux venir plus tard ?"],
+    ["Un rendez-vous oublié","agenda","date passée","excuses","nouvelle date","J’ai oublié mon rendez-vous. Je suis désolé."],
+    ["Le médecin absent","appel du cabinet","absence","autre médecin","accord","Je peux voir sa collègue demain ?"],
+    ["La place libérée","liste d’attente","appel","horaire plus tôt","confirmation","Oui, je peux venir dès ce matin."]
+  ],
+  "symptomes": [
+    ["Le printemps au parc","fleurs","éternuements","yeux rouges","pharmacie","J’éternue et j’ai les yeux rouges."],
+    ["Le thermomètre du foyer","frissons","thermomètre","résultat","aide","Je ne me sens pas bien."],
+    ["La voix du chanteur","répétition","toux","voix faible","pause","Je tousse et je n’ai plus de voix."],
+    ["Le trajet en car","virages","nausée","demande","arrêt","J’ai envie de vomir. On peut s’arrêter ?"]
+  ],
+  "soignants": [
+    ["La prise de sang","laboratoire","infirmière","manche relevée","pansement","Vous êtes l’infirmière ?"],
+    ["La première séance","cabinet","physiothérapeute","tapis","exercice","Vous pouvez me montrer le mouvement ?"],
+    ["À la maternité","naissance","sage-femme","bébé","premier bain","La sage-femme nous montre comment faire."],
+    ["Un interprète en consultation","médecin","mot difficile","interprète","explication","Je ne comprends pas ce mot. Vous pouvez traduire ?"]
+  ],
+  "centres": [
+    ["La visite du soir","hôpital","réception","heure limite","chambre","À quelle heure finissent les visites ?"],
+    ["La radio du pied","ordonnance","centre de radiologie","attente","examen","Je viens pour une radio du pied."],
+    ["Le centre de jour","accueil","vestiaire","salle commune","activité","Où se passe l’activité de ce matin ?"],
+    ["Une consultation sans rendez-vous","cabinet fermé","centre médical","numéro","attente","On peut venir sans rendez-vous ?"]
+  ],
+  "a1-l14": [
+    ["L’ordonnance sur le téléphone","courriel","écran","comptoir","lecture","Mon ordonnance est sur mon téléphone."],
+    ["La carte oubliée","portefeuille","carte absente","photo","question","Une photo de ma carte suffit ?"],
+    ["Un reçu difficile à lire","ticket","petits chiffres","montant","explication","Où est le prix sur le ticket ?"],
+    ["L’adresse sur la facture","enveloppe","ancienne rue","correction","nouvelle facture","Cette adresse n’est plus la bonne."],
+    ["Le papier en deux langues","notice","texte en allemand","demande","version française","Vous avez la notice en français ?"]
+  ],
+  "medicaments": [
+    ["La boîte abîmée","sac","boîte ouverte","comptoir","vérification","La boîte est abîmée. Vous pouvez regarder ?"],
+    ["Un médicament en voyage","bagage","liste","pharmacien","conseil","Comment transporter ce médicament ?"],
+    ["Les lettres trop petites","flacon","étiquette","lunettes","aide","Vous pouvez me lire le nom ?"],
+    ["La date sur le tube","armoire","tube","date effacée","pharmacie","Je ne vois plus la date sur le tube."],
+    ["Une commande en attente","rayon vide","commande","message","retrait","Quand est-ce que je peux venir le chercher ?"]
+  ],
+  "soins": [
+    ["Le distributeur vide","lavabo","savon liquide","recharge","mains propres","Où est la recharge de savon ?"],
+    ["La première dent","bébé","deux brosses","conseil","petite brosse","Vous avez une brosse à dents pour bébé ?"],
+    ["Une protection pour la plage","soleil","pharmacie","rayon","crème solaire","Je cherche de la crème solaire."],
+    ["Une bouteille qui coule","sac mouillé","shampoing ouvert","bouchon","serviette","Le shampoing coule dans mon sac !"],
+    ["Des cheveux longs","douche","cheveux mouillés","peigne","miroir","Vous avez un peigne pour les cheveux longs ?"]
+  ],
+  "blessures": [
+    ["Un ballon dans le nez","match","choc","nez blessé","entraîneur","Le ballon m’a frappé le nez."],
+    ["Le genou écorché","cour","chute","genou rouge","infirmerie","Je suis tombée dans la cour."],
+    ["Un doigt coincé","porte","doigt gonflé","appel","consultation","Je me suis coincé le doigt dans la porte."]
+  ],
+  "garde": [
+    ["La petite fenêtre de nuit","pharmacie éclairée","porte fermée","sonnette","guichet","Je dois sonner ici ?"],
+    ["Le jour férié","rue vide","pharmacie fermée","affiche","adresse","Quelle pharmacie est ouverte aujourd’hui ?"],
+    ["Une garde en deux parties","liste","heure de fin","autre quartier","vérification","Quelle pharmacie prend la suite à minuit ?"],
+    ["Le prix du service","nuit","comptoir","supplément","reçu","Il y a un supplément pour la nuit ?"],
+    ["Une rue sans lumière","taxi","adresse","croix verte","arrivée","C’est là, près de la croix verte."],
+    ["L’entrée de garde","porte principale","flèche","cour","petite porte","L’entrée de nuit est derrière la pharmacie."]
+  ],
+  "a1-l15": [
+    ["Un bus déjà plein","arrêt","bus complet","attente","bus suivant","Le prochain bus arrive dans combien de temps ?"],
+    ["Une poussette dans le bus","porte avant","poussette","porte du milieu","montée","Je peux monter par la grande porte ?"],
+    ["L’arrêt à la demande","village","bouton","signal","descente","Il faut appuyer pour descendre ?"],
+    ["Le sac oublié à bord","descente","bus parti","sac absent","appel","Mon sac est dans le bus numéro cinq."]
+  ],
+  "itineraire": [
+    ["Le pont fermé","rivière","barrière","deuxième pont","traversée","Traversez au prochain pont."],
+    ["La boulangerie du quartier","odeur de pain","carrefour","rue à gauche","vitrine","Tournez à gauche après le feu."],
+    ["Un raccourci dans le parc","longue avenue","petit chemin","parc","gare","À pied, on peut passer par le parc."],
+    ["La promenade du soir","hôtel","lac","quai","retour","Longez le lac jusqu’au port."],
+    ["Le passage piéton","rue animée","feu rouge","feu vert","traversée","Attendez ici et traversez au feu vert."]
+  ],
+  "lieuxVille": [
+    ["Le livre à rendre","sac de livres","bibliothèque fermée","boîte de retour","dépôt","On peut rendre les livres dehors ?"]
+  ],
+  "a1-l16": [
+    ["Le train direct","tableau","deux trajets","comparaison","train direct","Ce train va directement à Berne ?"],
+    ["Le dimanche à la gare","horaire de semaine","dimanche","autre colonne","départ","Le dimanche, le train part plus tard."],
+    ["Un arrêt très court","annonce","deux minutes","valises","descente","Prépare tes affaires, on arrive !"],
+    ["La durée du voyage","départ à huit heures","montre","arrivée à dix heures","calcul","Le trajet dure deux heures."]
+  ],
+  "billets": [
+    ["Une carte demi-tarif","guichet","carte","réduction","billet","J’ai une carte demi-tarif."],
+    ["Le billet sur le téléphone","contrôle","écran noir","prise","billet affiché","Mon téléphone est éteint. Un instant !"],
+    ["Un vélo dans le train","vélo","guichet","billet vélo","wagon","Il faut un billet pour mon vélo ?"]
+  ],
+  "voiture": [
+    ["Le plein partagé","station","carburant","ticket","partage","On partage les frais d’essence ?"],
+    ["La ceinture du passager","voiture","ceinture coincée","aide","départ","Tu peux m’aider avec la ceinture ?"],
+    ["Le détour pour un ami","appel","détour","ami à la gare","trajet commun","On peut passer chercher Karim ?"],
+    ["Deux conducteurs","long trajet","fatigue","pause","changement","Je peux conduire un peu."],
+    ["Le siège pour enfant","bébé","place arrière","siège installé","départ","Tu as un siège pour le bébé ?"]
+  ],
+  "autocar": [
+    ["L’arrêt de repos","autoroute","pause","café","retour au car","On repart dans dix minutes."],
+    ["Le billet de groupe","chauffeur","liste","comptage","départ","Nous sommes douze dans le groupe."],
+    ["La soute fermée","valise","porte bloquée","chauffeur","rangement","Vous pouvez ouvrir la soute ?"],
+    ["La place occupée","billet","mauvais siège","discussion","changement","Excusez-moi, je crois que c’est ma place."],
+    ["Le micro du guide","départ","micro","annonce","paysage","Regardez à droite, on voit le lac."]
+  ],
+  "a1-l17": [
+    ["Deux vols pour Paris","écran","même ville","numéro du vol","bonne file","Quel est le numéro de notre vol ?"],
+    ["Le premier embarquement","annonce","carte","contrôle","passerelle","C’est déjà notre tour ?"],
+    ["L’escale","avion","aéroport","vol suivant","salle d’attente","On attend ici pour le deuxième vol ?"],
+    ["Le guichet fermé","terminal","comptoir vide","écran","heure d’ouverture","Le guichet ouvre à six heures."],
+    ["Une place près du hublot","réservation","plan","changement","avion","Je voudrais une place près de la fenêtre."]
+  ],
+  "bagages": [
+    ["Deux kilos en trop","balance","poids trop élevé","sac à dos","nouvelle pesée","Je peux mettre ces livres dans mon sac ?"],
+    ["Le bagage cabine","petite valise","cadre de mesure","essai","accord","Cette valise passe en cabine ?"],
+    ["Le chariot à bagages","trois sacs","chariot","ascenseur","taxi","Où sont les chariots ?"],
+    ["La poignée fragile","valise","poignée","comptoir","protection","Attention, la poignée est fragile."],
+    ["Le casier de la gare","longue attente","consigne","clé","retrait","Je voudrais laisser ma valise ici."]
+  ],
+  "formalites": [
+    ["La photo du visa","dossier","photo trop petite","photomaton","nouvelle photo","Quelle taille faut-il pour la photo ?"],
+    ["Une lettre en trop","réservation","nom différent","guichet","correction","Mon nom s’écrit avec un seul L."],
+    ["La date du passeport","préparatifs","date passée","commune","demande","Je voudrais refaire mon passeport."],
+    ["La carte d’embarquement","téléphone","écran cassé","borne","impression","Je peux imprimer ma carte ici ?"]
+  ],
+  "a1-l18": [
+    ["Un départ tardif","réveil","réception","demande","accord","Je peux garder la chambre jusqu’à midi ?"],
+    ["Une arrivée de nuit","réservation","train tardif","appel","code d’entrée","Comment entrer après vingt-trois heures ?"],
+    ["Une nuit de plus","pluie","randonnée annulée","réception","nouvelle nuit","Je peux rester jusqu’à demain ?"]
+  ],
+  "pension": [
+    ["Le repas manqué","excursion","retour tardif","réception","assiette froide","Vous pouvez garder mon repas ?"],
+    ["Le panier du randonneur","demi-pension","départ tôt","panier-repas","chemin","Je peux emporter le petit-déjeuner ?"],
+    ["Le buffet de l’hôtel","carte de chambre","buffet","boisson","facture","Le jus est compris dans le prix ?"],
+    ["Une semaine complète","brochure","trois repas","prix total","réservation","Je voudrais la pension complète."],
+    ["Un invité à table","visite","salle à manger","supplément","couvert","Mon ami peut manger ici ce soir ?"]
+  ],
+  "chambre": [
+    ["Un lit ou deux","photo","grand lit","deux voyageurs","lits séparés","Nous voudrions deux petits lits."],
+    ["Une chambre trop chaude","radiateur","fenêtre bloquée","appel","ventilateur","Vous avez un ventilateur ?"],
+    ["La salle de bains partagée","porte","couloir","douche commune","serviette","La douche est au bout du couloir."],
+    ["Le bureau de la chambre","ordinateur","petite table","prise","installation","Il y a une prise près du bureau ?"],
+    ["La vue sur le lac","rideaux fermés","fenêtre","balcon","photo","De ma chambre, je vois le lac."]
+  ],
+  "paysages": [
+    ["Le train des montagnes","vallée","tunnel","sommets","arrêt photo","Regarde les montagnes enneigées !"],
+    ["Sur le bateau","port","lac","vignes","village","On voit les vignes depuis le bateau."],
+    ["Le bruit de l’eau","sentier","rochers","chute d’eau","pont","La cascade est derrière ces rochers."],
+    ["La carte du sentier","pâturage","vaches","chalet","col","Le chemin passe devant le chalet."],
+    ["Deux photos de vacances","plaine","montagnes","comparaison","préférence","Je préfère le paysage de montagne."]
+  ],
+  "meteo": [
+    ["La lessive dehors","soleil","linge étendu","nuages","premières gouttes","Il pleut ! On rentre le linge."],
+    ["Le cerf-volant","plage","vent","envol","vent calme","Il n’y a plus de vent."],
+    ["Le trottoir du matin","neige","gel","glace","marche lente","Attention, le sol est gelé."],
+    ["La terrasse du café","soleil","chaleur","parasol","ombre","Il fait chaud. On ouvre le parasol ?"],
+    ["L’arc-en-ciel","orage","pluie fine","soleil","couleurs","Regarde, il y a un arc-en-ciel !"]
+  ],
+  "a1-l20": [
+    ["Le spectacle gratuit","affiche","rue","ami invité","spectacle","Tu viens voir les danseurs ? C’est gratuit !"],
+    ["Deux sièges loin de la scène","billets","dernier rang","deux places libres","demande","On peut s’asseoir devant ?"]
+  ],
+  "musees": [
+    ["Le grand sac","entrée","sac à dos","vestiaire","clé","Je dois laisser mon sac ici ?"],
+    ["La visite avec casque","billet","audioguide","choix de langue","écoute","Vous avez la visite en français ?"],
+    ["Le tableau préféré","galerie","deux tableaux","choix","carte postale","Je préfère le tableau avec la mer."],
+    ["Une pause au musée","longue visite","fatigue","banc","cafétéria","On fait une pause au café du musée ?"]
+  ],
+  "lieuxCulturels": [
+    ["La mauvaise salle","cinéma","billet","deux portes","séance","La salle trois est à gauche ?"],
+    ["Les livres en musique","bibliothèque","affiche","petite scène","lecture musicale","Le concert est dans la bibliothèque."],
+    ["Le festival en ville","programme","place centrale","deux scènes","choix","On va devant la petite scène ?"],
+    ["Le théâtre en plein air","parc","gradins","coussins","rideau","Ce soir, on joue dans le parc."]
+  ],
+  "artistes": [
+    ["La dédicace","livre","file","autrice","signature","Vous pouvez signer mon livre ?"],
+    ["Le peintre du marché","chevalet","portrait","prix","achat","Combien coûte votre portrait ?"],
+    ["Un instrument inconnu","artiste de rue","musique","pause","question","Comment s’appelle cet instrument ?"],
+    ["Le danseur après le spectacle","scène","applaudissements","rencontre","photo","Je peux faire une photo avec vous ?"],
+    ["La visite de l’atelier","argile","sculptrice","mains","statue","Vous faites cette statue à la main ?"]
+  ],
+  "identite": [
+    ["La liste du bus","excursion","liste","nom absent","billet","Je m’appelle Elsa Martin. Voici mon billet."],
+    ["L’appel de la banque","téléphone","nom demandé","date de naissance","confirmation","Je suis né le sept mars."],
+    ["Deux cartes de piscine","cartes mélangées","photo","prénom","échange","Cette carte est à vous ?"],
+    ["Le prénom du bébé","naissance","famille","prénom choisi","annonce","Notre fille s’appelle Lina."]
+  ],
+  "nationalites": [
+    ["Les supporters","match","deux équipes","drapeau","conversation","Je suis suisse et mon ami est italien."],
+    ["Le plat de mon pays","cuisine","recette","origine","dégustation","Je viens du Maroc. Voici mon plat préféré."],
+    ["La championne","course","podium","pays","interview","La championne est belge."],
+    ["Un courrier de loin","enveloppe","timbre","pays","correspondante","Mon amie vient du Japon. Elle est japonaise."],
+    ["Nos deux passeports","voyage","contrôle","deux nationalités","passage","J’ai les nationalités française et suisse."]
+  ],
+  "metiers": [
+    ["Le tablier du marché","légumes","marchande","balance","client","Elle est vendeuse au marché."],
+    ["Qui conduit le tram ?","terminus","cabine","conductrice","départ","Ma sœur est conductrice de tram."],
+    ["Un toit à réparer","tuiles","échelle","couvreur","travaux","Il est couvreur. Il répare les toits."]
+  ],
+  "a1-l02": [
+    ["Devant l’école","sonnerie","sortie","mère","retrouvailles","C’est ma maman qui vient me chercher."],
+    ["Le portrait de famille","parents","enfants","appareil photo","sourires","Voici mes parents et mon frère."],
+    ["La grande sœur","bébé","pleurs","grande sœur","chanson","Ma sœur chante pour le bébé."],
+    ["Chez papa","vendredi","petit sac","papa","week-end","Ce week-end, je suis chez mon père."],
+    ["Le dessin du petit frère","dessin","deux enfants","question","réponse","Là, c’est mon petit frère."],
+    ["Un nouveau bébé","maternité","visite","berceau","présentation","Voici notre fils. Il s’appelle Louis."],
+    ["L’anniversaire de maman","cuisine","gâteau","bougies","surprise","Bon anniversaire, maman !"],
+    ["Le match en famille","terrain","joueuse","parents","applaudissements","Mes parents viennent voir mon match."]
+  ],
+  "etatCivil": [
+    ["Une demande en mariage","promenade","bague","question","oui","Tu veux te marier avec moi ?"],
+    ["Au guichet communal","formulaire","état civil","case","signature","Je suis célibataire."],
+    ["Le mariage civil","mairie","témoins","signature","alliances","Nous sommes mariés depuis ce matin."],
+    ["Un faire-part à corriger","invitation","deux noms","erreur","nouveau texte","Voici le nom de ma future épouse."],
+    ["Une nouvelle adresse","séparation","deux logements","commune","changement","Nous sommes séparés. J’habite ici."],
+    ["La fête de fiançailles","famille","bague","annonce","félicitations","Nous sommes fiancés !"],
+    ["Un souvenir de mariage","album","photo","date","anniversaire","Nous sommes mariés depuis dix ans."],
+    ["La recherche d’un appartement","visite","deux personnes","question","bail","Nous vivons ensemble sans être mariés."],
+    ["Le dossier de l’assurance","lettre","ancien statut","appel","correction","Je suis divorcée depuis juin."],
+    ["Une rencontre au club","voisins de table","conversation","photo","souvenir","Je suis veuf. Voici une photo de ma femme."]
+  ],
+  "parente": [
+    ["Le frère de maman","sonnette","visiteur","présentation","repas","C’est mon oncle, le frère de ma mère."],
+    ["La sœur de papa","appel","voix inconnue","prénom","conversation","C’est ta tante au téléphone !"],
+    ["Les vacances chez les cousins","valise","train","cousins","jeux","Mes cousins habitent à Fribourg."],
+    ["Le gâteau de grand-maman","recette","farine","gâteau","goûter","Ma grand-mère fait ce gâteau le dimanche."],
+    ["Le vélo de grand-papa","garage","vieux vélo","réparation","promenade","Mon grand-père m’apprend à réparer le vélo."],
+    ["Le fils de ma sœur","naissance","visite","bébé","photo","Voici mon neveu."],
+    ["Le concert de ma nièce","invitation","scène","piano","fleurs","La fille de mon frère joue du piano."],
+    ["Le mariage de mon frère","cérémonie","mariée","présentation","photo","Je vous présente ma belle-sœur."],
+    ["L’arbre de la famille","vieilles photos","parents","grands-parents","quatre générations","C’est la mère de mon grand-père."]
+  ]
+}

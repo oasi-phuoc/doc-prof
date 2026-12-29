@@ -47,6 +47,7 @@ export type Options = {
   practice?: import('../comprehension/questions').Picked
   questions?: import('../comprehension/questions').Picked
   coMode?:'document'|'scenes',
+  poMode?:'scenes',
   part: Part | 'all', scenario?: number, advanced?: boolean, track?: number, words?: Word[],
   lexiconGroup?: number, group?: number, step?: Step, draw?: number, draws?: Record<string, number>,
   training?: Training, view?: 'explanation' | 'lexique' | 'match' | 'practice' | 'application' | 'map',

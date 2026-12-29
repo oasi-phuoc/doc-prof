@@ -1,0 +1,17 @@
+[
+  {"units":"a1-l03 buffet troisRepas quotidien a1-l11 boissons recette","ids":["tcf-a0a1-pe-001"]},
+  {"units":"a2-l01 achatA2 paiementA2 livraisonA2 savA2","ids":["delf-a2j-pe-030","delf-a2r-pe-035","delf-a2r-pe-046","delf-a2r-pe-042"]},
+  {"units":"autoA2 a2-l02 locationAutoA2 a2-l18","ids":["delf-a2r-pe-042","delf-a2r-pe-045","delf-a2r-pe-038","delf-a2r-pe-027","delf-a2r-pe-047"]},
+  {"units":"a2-l03 visiteA2 demenagementA2 loyersA2 a2-l04","ids":["tcf-a2p-s2-pe-2","tcf-a2p-s4-pe-2","delf-a2r-pe-043","delf-a2r-pe-029","delf-a2j-pe-035"]},
+  {"units":"sejourA2 banqueA2 forfaitA2","ids":["tcf-a2p-s4-pe-2","tcf-a2-sb-pe-2","delf-a2j-pe-036","delf-a2r-pe-045"]},
+  {"units":"reportageA2 a2-l05","ids":["tcf-a2-sc-pe-2","delf-a2j-pe-021","delf-a2j-pe-028","delf-a2r-pe-039","delf-a2r-pe-040","delf-a2r-pe-041","delf-a2r-pe-025"]},
+  {"units":"piqueNiqueA2 a2-l06 salsaA2 a2-l07 preparatifsA2 a2-l08","ids":["tcf-a2-s1-pe-3","tcf-a2p-s1-pe-2","tcf-a2-sa-pe-2","tcf-a2-sb-pe-2","tcf-a2-sc-pe-2","delf-a2j-pe-020","delf-a2j-pe-025","delf-a2j-pe-029","delf-a2j-pe-033","delf-a2j-pe-036","delf-a2r-pe-026","delf-a2r-pe-028","delf-a2r-pe-029","delf-a2r-pe-030","delf-a2r-pe-031","delf-a2r-pe-032","delf-a2r-pe-033","delf-a2r-pe-034","delf-a2r-pe-036","delf-a2r-pe-039"]},
+  {"units":"venteLivresA2 a2-l09 collecteA2 a2-l10","ids":["delf-a2j-pe-022","delf-a2j-pe-030","delf-a2j-pe-031","delf-a2j-pe-038","delf-a2j-pe-040","delf-a2j-pe-041","delf-a2r-pe-031","delf-a2r-pe-035"]},
+  {"units":"menuVegetarienA2 a2-l11 saladeA2 coursesA2 a2-l17","ids":["tcf-a2j-s1-pe-2","delf-a2j-pe-029","delf-a2j-pe-043","delf-a2r-pe-028","delf-a2r-pe-037"]},
+  {"units":"poterieA2 a2-l12 creationA2","ids":["delf-a2j-pe-021","delf-a2j-pe-026","delf-a2j-pe-028","delf-a2j-pe-032","delf-a2j-pe-037","delf-a2j-pe-039","delf-a2r-pe-039","delf-a2r-pe-040"]},
+  {"units":"a2-l13 sentierA2 a2-l14","ids":["tcf-a2j-s2-pe-2","delf-a2j-pe-023","delf-a2j-pe-024","delf-a2j-pe-029","delf-a2j-pe-034","delf-a2r-pe-026","delf-a2r-pe-027","delf-a2r-pe-038","delf-a2r-pe-045","delf-a2r-pe-047"]},
+  {"units":"gardeA2 a2-l15 parcoursSanteA2 a2-l16 pauseA2 a2-l19","ids":["delf-a2j-pe-023","delf-a2j-pe-031","delf-a2j-pe-041","delf-a2r-pe-034","delf-a2r-pe-038","delf-a2r-pe-047"]},
+  {"units":"orientationA2 a2-l20 boulangerieA2 a2-l21 candidatureA2 a2-l22 a2-l23 depotA2 a2-l24","ids":["delf-a2j-pe-036","delf-a2j-pe-037","delf-a2j-pe-038","delf-a2r-pe-032","delf-a2r-pe-037","delf-a2r-pe-044","delf-a2r-pe-048"]},
+  {"units":"fle-b1-l01 fle-b1-l02 fle-b1-l03 fle-b1-l04 fle-b1-l08 fle-b1-l10 fle-b1-l11 fle-b1-l14 fle-b1-communication","ids":["tcf-b1-pe-message-au-pair","tcf-b1-pe-message-benevolat","tcf-delf-b1-scolaire-web-pe-conseiller-justin"]},
+  {"units":"fle-b1-l05 fle-b1-l06 fle-b1-l07 fle-b1-l09 fle-b1-l12 fle-b1-l13 fle-b1-l15 fle-b1-communication","ids":["tcf-abc-b1-pe-teletravail"]}
+]

@@ -27,6 +27,10 @@ export type Category = FleActivity['category'] | typeof situationCategory
 export const categories: Category[] = ['Vocabulaire', 'Grammaire', 'Communication', situationCategory]
 const pages = 'Pages de vocabulaire'
 const skills = 'Les quatre compétences'
+export const speakingLabels = {
+  PO:'Production orale type 1 · Cartes',
+  PO2:'Production orale type 2 · Quatre scènes',
+}
 const situations = 'Exercices en situation'
 const sections = { Vocabulaire: pages, Fiche: 'Fiches', Exercice: 'Exercices' }
 
@@ -230,6 +234,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
 function activeChoice(items:FleOption[], block:ExerciseBlock) {
   const d = block.fleDossier
   if (d?.part==='CO' && d.coMode) return items.find(item=>item.options?.coMode===d.coMode)
+  if (d?.part==='PO' && d.poMode==='scenes') return items.find(item=>item.id==='PO2')
   if (d?.notion || d?.step?.notion) return items.find(i=>i.options?.notion===(d.notion ?? d.step?.notion))
   if (d?.origin) return items.find(i=>i.options?.origin===d.origin)
   if (d?.etre) return items.find(i=>i.options?.etre===d.etre)
@@ -277,6 +282,13 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
       options:{part:'CO',coMode:id==='CO'?'document':'scenes'},
     }))
     original.splice(position<0 ? original.length : position,0,...oral)
+    const speaking=original.findIndex(item=>item.id==='PO')
+    if (speaking>=0 && activity.lesson!=='B1' && activity.lesson.level==='A1') {
+      const cards=original[speaking]
+      cards.label=speakingLabels.PO
+      original.splice(speaking+1,0,{...cards,id:'PO2',label:speakingLabels.PO2,
+        options:{part:'PO',poMode:'scenes',scenario:0}})
+    }
   }
   for (const item of original) {
     if (item.section === situations || item.supplement?.notion === situationCategory ||

@@ -28,7 +28,8 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
     ...((initial.origin || initial.etre || initial.greeting || initial.coMode) && {draw:randomSeed()}),
     ...(initial.part==='grammaire' && !initial.training && initial.greeting===before?.greeting && initial.origin===before?.origin && initial.etre===before?.etre && {practiceQuantity:before?.practiceQuantity}),
     questions: before?.part === initial.part && before.coMode===initial.coMode ? before.questions : undefined,
-    ...(initial.scenario != null && {scenario:initial.part === 'CO' ? before?.track ?? 0 :
+    ...(initial.scenario != null && {scenario:initial.poMode==='scenes' ? (before?.poMode ? before.scenario ?? 0 : 0) :
+      initial.part === 'CO' ? before?.track ?? 0 :
       (before?.scenario ?? before?.track ?? 0) % scenarioCount(unit ? unitFor(unit) || unit.topic : item.type.topic, initial.part)}),
     ...(initial.training && {training:{...initial.training,
       ...(before?.training?.subject===initial.training.subject && before.training.ids?.includes(initial.training.ids![0]) &&
@@ -196,11 +197,17 @@ export type FlePick = {id:string, syllableColumns?:1|2, quantity?:number, second
 
 // Une seule quantité par compétence, même si plusieurs banques alimentent la leçon.
 // Commencer par le support affiché et ne jamais réutiliser une piste dans la fiche.
-export function comprehensionPicks(menu:FleMenu, block:ExerciseBlock, skill:NonNullable<FleOption['skill']>|'CO2'):FlePick[] {
+export function comprehensionPicks(menu:FleMenu, block:ExerciseBlock, skill:NonNullable<FleOption['skill']>|'CO2'|'PO2'):FlePick[] {
   const seen = new Set<string>()
   const picks:FlePick[] = []
   if (skill==='CO2') return menu.items.some(o=>o.id==='CO2') ? Array.from({length:6},()=>({id:'CO2'})) : []
-  const choices = menu.items.filter(o=>o.skill === skill && o.id!=='CO2')
+  if (skill==='PO2') {
+    if (!menu.items.some(o=>o.id==='PO2')) return []
+    const total=scenarioCount(menu.unit,skill)
+    const start=block.fleDossier?.poMode ? block.fleDossier.scenario ?? 0 : 0
+    return Array.from({length:total},(_,i)=>({id:'PO2',scenario:(start+i)%total}))
+  }
+  const choices = menu.items.filter(o=>o.skill === skill && o.id!=='CO2' && o.id!=='PO2')
     .sort((a,b)=>Number(b === menu.current)-Number(a === menu.current) || Number(!!b.options)-Number(!!a.options))
   function add(pick:FlePick, keys:string[]) {
     if (keys.some(key=>seen.has(key))) return

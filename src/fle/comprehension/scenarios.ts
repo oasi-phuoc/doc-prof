@@ -10,7 +10,9 @@ import alternatives from './alternatives.json'
 import { scenarios } from '../scenarios/scenes'
 import { contextes } from '../scenarios/contextes'
 import { suites } from '../scenarios/ecoutes'
-import { objectQuestion, question, type Pool } from './questions'
+import { createRng, shuffle } from '@/math/rng'
+import { extraReading } from '../documents'
+import { fromTcf, objectQuestion, question, type Pool } from './questions'
 
 const shared:Record<string,string[]> = {
   'Un objet retrouvé':['Où a-t-on trouvé l’objet ?|@lieu','Que faut-il préciser ?|Le jour de la perte|Le prix de l’objet|La couleur du sac','Où demander Idris ?|À la réception|Au parking|Au restaurant'],
@@ -46,6 +48,15 @@ const contextKeys = ['@lieu','@projet','@objet','@incident','@solution']
 const objects=Object.values(contextes).map(entry=>entry[2])
 export function scenePool(unit:string,index:number,advanced:boolean):Pool {
   if (unit==='salutations' && index>=firstDiscussion && index<firstMessage) return conversationPool(index-firstDiscussion)
+  const supplement=extraReading(unit,index)
+  if (supplement) {
+    const rng=createRng(index+unit.length)
+    const questions=supplement.source.questions.filter(q=>q.type_reponse==='qcm_texte').map((row,i)=>{
+      const q=fromTcf({...row,choix:shuffle(rng,row.choix)})
+      return i%2 ? {...q,initial:'lignes' as const,answer:row.formes?.lignes?.reponse_modele || q.answer} : q
+    })
+    return {key:'lecture/'+supplement.source.id,questions,defaults:questions.slice(0,4).map((_,i)=>i)}
+  }
   const lecture = readingBank(unit)?.[index]
   if (lecture) {
     const pending = plannedIllustrations(unit)

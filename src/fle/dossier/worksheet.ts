@@ -88,7 +88,7 @@ export function dossierSteps(lesson: Course, unit: string, options: Options) {
     ? source.flatMap(step=>step.part==='theorie' ? [0,1].map(index=>({...step,index,count:2})) : [step])
     : source
   // La fiche et les deux faces partagent la même configuration de PO.
-  if (options.training || options.view && options.step) return steps
+  if (options.training || options.view && options.step || options.poMode==='scenes') return steps
   if (!options.view) return (unit==='salutations' || oralArt(unit)) ? withRoleCards(steps) : steps
   const selected = steps.filter(s => {
     switch (options.view) {
@@ -257,7 +257,7 @@ export function redrawDossier(options: Options, seed: number, trackCount: number
   const previous = (single && options.draws?.[single]) || options.draw || 0
   const draw = Math.abs(seed) % 2147483646 + 1
   const track = options.track ?? 0
-  const total = scenarioCount(unit, options.part)
+  const total = scenarioCount(unit, options.poMode==='scenes' ? 'PO2' : options.part)
   // Alterner la parité garantit un autre ordre, même avec deux cartes.
   const renewed = draw % 2 === previous % 2 ? draw + 1 : draw
   const listening = single ? single.startsWith('CO-') : options.part === 'CO' || options.part === 'all'

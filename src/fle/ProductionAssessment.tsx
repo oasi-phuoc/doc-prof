@@ -1,11 +1,13 @@
 import type { WorksheetPage } from '@/math/types'
 import { DocumentFooter } from '@/components/math/PrintDocumentChrome'
 import { chapter, parts } from './dossier/parcours'
+import { extraWriting } from './documents'
 import { writingBank } from './ecriture/bank'
 import { scenarios } from './scenarios/scenes'
+import { speakingStories } from './scenarios/speakingStories'
 import './production-assessment.css'
 
-export type Assessment = { level:'A1'|'A2', skill:'PO'|'PE', title:string }
+export type Assessment = { level:'A1'|'A2', skill:'PO'|'PE', title:string, fourScenes?:boolean }
 
 export function productionAssessment(sheet:WorksheetPage):Assessment|undefined {
   if (sheet.domain!=='fle-a1' && sheet.domain!=='fle-a2') return
@@ -15,18 +17,22 @@ export function productionAssessment(sheet:WorksheetPage):Assessment|undefined {
   if ((skill!=='PO' && skill!=='PE') || face?.cardSide || face?.options.fide) return
   const index=face?.options.scenario
   const title=face && index!=null
-    ? (skill==='PE' && face.options.writingRevision ? writingBank(face.unit)?.[index]?.[0] : undefined)
+    ? (skill==='PO' && face.options.poMode ? speakingStories(face.unit)[index]?.title : undefined)
+      ?? (skill==='PE' ? extraWriting(face.unit,index)?.row[0] : undefined)
+      ?? (skill==='PE' && face.options.writingRevision ? writingBank(face.unit)?.[index]?.[0] : undefined)
       ?? scenarios(face.unit)[index]?.[0]
     : undefined
   return { level:sheet.domain==='fle-a1'?'A1':'A2', skill,
+    ...(face?.options.poMode==='scenes' && {fourScenes:true}),
     title:[index!=null && 'Situation '+(index+1),title || (face && chapter(face.unit)?.title) || sheet.items[0].prompt].filter(Boolean).join(' · ') }
 }
 
-function criteria({level,skill}:Assessment) {
+function criteria({level,skill,fourScenes}:Assessment) {
   const oral=skill==='PO', basic=level==='A1'
   return [
     ['Consigne', basic ? 'La personne fait ce qui est demandé.' : 'La personne réalise la tâche et respecte les étapes demandées.'],
     ['Informations', basic ? 'Elle donne les informations demandées, même en quelques mots.' : 'Elle donne les détails utiles et précise son idée ou son choix.'],
+    fourScenes ? ['Enchaînement','Elle raconte ou joue les quatre étapes dans l’ordre.'] :
     [oral?'Échange':'Message', oral
       ? basic ? 'Elle écoute et répond, même si on répète la question.' : 'Elle réagit à la réponse et poursuit l’échange.'
       : basic ? 'Elle écrit pour la bonne personne et utilise la formule adaptée.' : 'Elle adapte le ton au destinataire et met les idées dans l’ordre.'],

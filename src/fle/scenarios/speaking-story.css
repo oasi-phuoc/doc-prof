@@ -1,0 +1,31 @@
+.fd-speaking-story .tcf-timeline.is-csc .tcf-timeline-step .fd-speaking-cue {
+  display:grid;
+  place-items:center;
+  padding:5mm;
+  text-align:center;
+  color:var(--fle-ink);
+  background:var(--fd-soft);
+  font-weight:600;
+  overflow-wrap:anywhere;
+}
+.fd-speaking-story .fd-note { --fle-body:11pt; font-size:11pt; line-height:1.2; }
+.fd-speaking-story .tcf-po-questions { margin-bottom:3mm; }
+/* Sur la première feuille, réserver la place du bandeau de l’établissement. */
+.is-fle-page .doc-header ~ .fle-sheet-content .fd-speaking-story {
+  --fle-body:12pt;
+  gap:2mm;
+}
+.doc-header ~ .fle-sheet-content .fd-speaking-story > div:first-of-type {
+  display:flex;
+  gap:3mm;
+  align-items:baseline;
+}
+.doc-header ~ .fle-sheet-content .fd-speaking-story .fd-level { white-space:nowrap; }
+.doc-header ~ .fle-sheet-content .fd-speaking-story h2 { font-size:15pt; }
+.doc-header ~ .fle-sheet-content .fd-speaking-story .tcf-timeline.is-csc {
+  width:72%;
+  margin-inline:auto;
+  gap:24px;
+}
+.a5-half .fd-speaking-story .tcf-timeline { row-gap:10px; column-gap:12px; }
+.a5-half .fd-speaking-story .tcf-po { gap:3px; }

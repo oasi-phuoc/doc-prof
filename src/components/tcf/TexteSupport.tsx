@@ -5,6 +5,7 @@ import { textFontFamily, type CeTextFontId } from '@/typography/font-families'
 import { CePoster } from './CePoster'
 import { useWorksheetImageSources } from '@/components/WorksheetImage'
 import { TcfImage } from './TcfImage'
+import { OralTimeline } from './OralTimeline'
 import type { ReactNode } from 'react'
 import { SheetCopy, renderActivityPrompt } from '@/components/sheet-copy'
 import type { PreviewMode } from '@/math/types'
@@ -520,14 +521,7 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ce
             ))}
           </ul>
           {s.images.length > 1 ? (
-            <ol className={`tcf-timeline${cscSequence ? ' is-csc' : ''}`}>
-              {s.images.map((src, i) => (
-                <li key={i} className="tcf-timeline-step">
-                  <span className="tcf-timeline-num">{i + 1}</span>
-                  <TcfImage src={src} alt={`${ex.scene ?? ex.theme} - ${i + 1}`} className="tcf-image" />
-                </li>
-              ))}
-            </ol>
+            <OralTimeline frames={s.images} title={ex.scene ?? ex.theme ?? 'Scène'} csc={cscSequence}/>
           ) : (
             <TcfImage src={s.images[0]} alt="Image à décrire" className="tcf-image is-large" />
           )}

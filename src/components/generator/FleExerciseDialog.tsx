@@ -1,7 +1,7 @@
 import { libelleMot } from '@/fle/vocabulaire/articles'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { WordEditor } from '@/fle/dossier/Reglages'
-import { categories, fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
+import { categories, fleMenu, menuActivity, speakingLabels, type FleMenu, type FleOption } from '@/fle/activity-menu'
 import { parts, vocabulary as defaultWords, type Word } from '@/fle/dossier/parcours'
 import type { ExerciseBlock } from '@/math/types'
 import { comprehensionPicks, fleExerciseChoices, theoryFor, type FlePick } from './fle-selection'
@@ -9,8 +9,8 @@ import { ExercisePicker } from './ExercisePicker'
 import { normalizeSearch as normalize } from './worksheet-selection'
 
 import { oralLabels } from '@/fle/co/media'
-const labels={...parts,...oralLabels}
-const skills = ['CO','CO2','CE','PO','PE'] as const
+
+const skills = ['CO','CO2','CE','PO','PO2','PE'] as const
 
 function groupItems(items:FleOption[]) {
   const groups = new Map<string,FleOption[]>()
@@ -53,12 +53,13 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
   }
   const [checked,setChecked] = useState(initial)
   const [banks] = useState(()=>({
-    PO:comprehensionPicks(menu,block,'PO'), PE:comprehensionPicks(menu,block,'PE'),
+    PO:comprehensionPicks(menu,block,'PO'), PO2:comprehensionPicks(menu,block,'PO2'), PE:comprehensionPicks(menu,block,'PE'),
     CO:comprehensionPicks(menu,block,'CO'), CO2:comprehensionPicks(menu,block,'CO2'), CE:comprehensionPicks(menu,block,'CE'),
   }))
+  const labels={...parts,...oralLabels,...speakingLabels,PO:banks.PO2.length?speakingLabels.PO:parts.PO}
   const defaultCounts = {
     CO:Math.min(1,banks.CO.length), CO2:Math.min(1,banks.CO2.length), CE:Math.min(1,banks.CE.length),
-    PO:Math.min(1,banks.PO.length), PE:Math.min(1,banks.PE.length),
+    PO:current.id==='PO2'?0:Math.min(1,banks.PO.length), PO2:current.id==='PO2'?1:0, PE:Math.min(1,banks.PE.length),
   }
   const [counts,setCounts] = useState(defaultCounts)
   const [search,setSearch] = useState('')
@@ -142,14 +143,14 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
           normalize([name,i.stage,i.label].join(' ')).includes(filter))})).filter(g=>g.group.length)
         const numbers = category === 'Communication' ? skills.filter(s=>banks[s].length && normalize(labels[s]).includes(filter)) : []
         const total = groups.flatMap(([,g])=>g).filter(i=>checked.has(i.id)).length +
-          (category === 'Communication' ? counts.CO+counts.CO2+counts.CE+counts.PO+counts.PE : 0)
+          (category === 'Communication' ? Object.values(counts).reduce((n,count)=>n+count,0) : 0)
         const categoryItems = groups.flatMap(([,group])=>group)
         const hasBanks = category === 'Communication' && skills.some(skill=>banks[skill].length)
         function selectCategory(value:boolean) {
           toggle(categoryItems,value)
           if (hasBanks) setCounts(value ? {
-            CO:banks.CO.length, CO2:banks.CO2.length, CE:banks.CE.length, PO:banks.PO.length, PE:banks.PE.length,
-          } : {CO:0,CO2:0,CE:0,PO:0,PE:0})
+            CO:banks.CO.length, CO2:banks.CO2.length, CE:banks.CE.length, PO:banks.PO.length, PO2:banks.PO2.length, PE:banks.PE.length,
+          } : {CO:0,CO2:0,CE:0,PO:0,PO2:0,PE:0})
         }
         return <section key={category} aria-label={category}>
           <h3>{category}<span>{total}</span>
@@ -197,7 +198,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
         setCounts(defaultCounts)
         setSearch('')
       }}>Proposer une fiche</button>}
-      <button type="button" onClick={()=>{setChecked(new Set());setCounts({CO:0,CO2:0,CE:0,PO:0,PE:0})}}>Tout décocher</button>
+      <button type="button" onClick={()=>{setChecked(new Set());setCounts({CO:0,CO2:0,CE:0,PO:0,PO2:0,PE:0})}}>Tout décocher</button>
       <button type="button" onClick={onClose}>Annuler</button>
       <button type="button" disabled={!picks.length} onClick={()=>onGenerate(picks,block)}>Générer la fiche</button>
     </div>

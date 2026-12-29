@@ -1,0 +1,160 @@
+{
+  "a1-l07": {
+    "a-l-ecole": "En retard au cours",
+    "a1v-013": "Le programme du centre"
+  },
+  "a1-l02": {
+    "a-l-hotel": "À l’hôtel en famille",
+    "a1s-023": "Des billets pour toute la famille"
+  },
+  "campus": {
+    "a-la-bibliotheque": "Des livres à emprunter"
+  },
+  "metiers": {
+    "a-la-boucherie": "Le boucher et sa cliente",
+    "a1s-013": "Le bouquet de la fleuriste"
+  },
+  "a1-l12": {
+    "a-la-boulangerie": "Le pain pour toute la famille",
+    "a1s-004": "Le menu sandwich à la boulangerie"
+  },
+  "billets": {
+    "a-la-gare": "Un billet pour Lausanne",
+    "billet-bus-automate": "Un billet à la machine"
+  },
+  "lieuxVille": {
+    "a-la-poste": "Le colis à poster",
+    "au-commissariat": "Le porte-monnaie perdu",
+    "distributeur-billets": "Retirer de l’argent",
+    "a1s-016": "Une visite de la vieille ville"
+  },
+  "blessures": {
+    "accident-velo": "Une chute à vélo",
+    "aux-urgences": "Un bras blessé"
+  },
+  "a1-l15": {
+    "arret-de-bus": "Quel bus pour la gare ?"
+  },
+  "boissons": {
+    "au-cafe": "Une boisson et une glace"
+  },
+  "a1-l20": {
+    "au-cinema": "Deux places de cinéma",
+    "a1v-014": "Un concert ce week-end",
+    "a1v-016": "Mardi au théâtre"
+  },
+  "marche": {
+    "au-marche": "Des pommes et des carottes",
+    "a1v-004": "Les légumes pour les invités",
+    "a1s-003": "Un panier au marché"
+  },
+  "troisRepas": {
+    "au-restaurant": "Un dîner pour deux",
+    "a1v-001": "Les courses du matin",
+    "a1v-010": "Au restaurant à midi",
+    "a1s-020": "Le petit-déjeuner en ville",
+    "a1s-021": "Une table pour une personne"
+  },
+  "portrait": {
+    "chez-le-coiffeur": "Une coupe au menton"
+  },
+  "a1-l13": {
+    "chez-le-docteur": "Expliquer sa douleur"
+  },
+  "soignants": {
+    "chez-le-pediatre": "Avec son enfant chez le pédiatre"
+  },
+  "a1-l16": {
+    "controle-train": "Le billet et l’heure d’arrivée"
+  },
+  "pannes": {
+    "coupure-courant": "Plus de lumière"
+  },
+  "reparateurs": {
+    "fuite-d-eau": "Sous l’évier"
+  },
+  "a1-l19": {
+    "inscription-club": "Le cours de karaté",
+    "a1v-012": "Deux entrées à la piscine",
+    "a1s-015": "Un billet pour le match",
+    "a1s-018": "Le premier jour au club",
+    "a1s-024": "Un tour du lac à vélo"
+  },
+  "a1-l10": {
+    "magasin-chaussure": "La bonne pointure",
+    "cabine-essayage": "Dans la cabine",
+    "a1s-012": "Des essais avant le cours de sport"
+  },
+  "a1-l09": {
+    "pause-cafe-travail": "À la machine à café"
+  },
+  "outilsBureau": {
+    "mot-de-passe-oublie": "Un compte bloqué",
+    "a1v-005": "Changer d’ordinateur"
+  },
+  "consultation": {
+    "prendre-rendez-vous": "Un appel au cabinet"
+  },
+  "logements": {
+    "recherche-logement": "Un appartement à louer"
+  },
+  "formalites": {
+    "renouveler-permis": "Un nouveau permis de séjour"
+  },
+  "symptomes": {
+    "telephone-docteur": "Un conseil par téléphone"
+  },
+  "centres": {
+    "visite-hopital": "Une visite à l’hôpital"
+  },
+  "cadeaux": {
+    "a1v-002": "Un collègue fête son anniversaire",
+    "a1s-008": "Les souvenirs du voyage",
+    "a1s-009": "Un cadeau pour le professeur",
+    "a1s-011": "Un jeu pour un camarade",
+    "a1s-006": "Un livre pour la famille d’accueil"
+  },
+  "tenue": {
+    "a1v-003": "Des vêtements pour l’hiver",
+    "a1v-009": "Des chaussures et un short",
+    "a1s-010": "Une tenue de ski"
+  },
+  "materiel": {
+    "a1v-006": "Deux livres de français",
+    "a1v-008": "Des fournitures pour la rentrée",
+    "a1s-005": "Le matériel de peinture"
+  },
+  "a1-l04": {
+    "a1v-007": "Meubler son appartement",
+    "a1s-001": "Décorer sa chambre"
+  },
+  "a1-l18": {
+    "a1v-011": "Une chambre pour deux nuits",
+    "a1v-015": "Trois nuits au camping"
+  },
+  "tempsJournee": {
+    "a1v-017": "À la cantine avant le cours"
+  },
+  "accessoires": {
+    "a1s-002": "Un sac pour aller en classe"
+  },
+  "patisseries": {
+    "a1s-007": "Un dessert à partager"
+  },
+  "musees": {
+    "a1s-014": "Une exposition au musée"
+  },
+  "lieuxCulturels": {
+    "a1s-017": "À la billetterie du concert",
+    "a1s-025": "À la médiathèque"
+  },
+  "inscription": {
+    "a1s-019": "Une inscription après les cours"
+  },
+  "parente": {
+    "a1s-022": "Des cartes pour la famille"
+  },
+  "identite": {
+    "formulaire-admin": "Un formulaire à la commune"
+  }
+}

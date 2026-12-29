@@ -1,3 +1,5 @@
+import { Document } from '../documents/Document'
+import { extraReading, extraWriting, labels, originalLayout } from '../documents'
 import { greetingArt } from '../salutations-texts'
 import { renderActivityWords } from '@/components/sheet-copy'
 import { scenePool } from '../comprehension/scenarios'
@@ -11,6 +13,7 @@ import { readingFocus } from '../lectures/a1/faire-connaissance'
 import { readingBank } from '../lectures/bank'
 import { production, scenarios } from './scenes'
 import { PlaySituation, scenarioPlay } from '../dossier/RoleCards'
+import { SpeakingStory } from './SpeakingStory'
 
 function ReadingClock({clock,digital}:{clock:string,digital?:boolean}) {
   const [hour,minute] = clock.split(':').map(Number)
@@ -39,6 +42,7 @@ function Lines({n}:{n:number}) {
 export function ScenarioPage({face,correction}:{face:Face,level:string,correction:boolean}) {
   const {unit,part,options} = face
   if (part==='PO') {
+    if (options.poMode==='scenes') return <SpeakingStory face={face} correction={correction}/>
     const play = scenarioPlay(face)
     return <article className="fle-activity fle-dossier fle-scenario" data-step={part} data-unit={unit} data-scenario={play.scenario} lang="fr">
       <header><b>{parts.PO}</b>{correction && <span>Corrigé</span>}</header>
@@ -58,24 +62,28 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
     </article>
   }
   const index = options.scenario ?? 0
+  const other=part==='CE' ? extraReading(unit,index) : undefined
+  const task=part==='PE' ? extraWriting(unit,index) : undefined
   const focus=readingFocus[unit]?.[index]
   const document = part === 'CE' ? readingBank(unit)?.[index] : undefined
-  const writing = part === 'PE' && (options.writingRevision || options.practice || focus) ? writtenPractice(face).select(options.practice)[0] : undefined
+  const writing = part === 'PE' && (task || options.writingRevision || options.practice || focus) ? writtenPractice(face).select(options.practice)[0] : undefined
   const source = document ?? writing
   // Certaines PE ont un support indépendant de la lecture du même numéro.
   const linked = writing && readingBank(unit)?.[index]?.[0] === writing[0]
-  const illustration = unit==='salutations' ? greetingArt(index) : source && (document || linked) && readingScene(source[0])
+  const illustration = task ? task.image : other ? undefined : unit==='salutations' ? greetingArt(index) : source && (document || linked) && readingScene(source[0])
   const advanced = options.advanced
-  const scene = source ? undefined : production(scenarios(unit)[index],advanced)
-  const title = source ? source[0] : scene!.title
-  const content = source ? source[advanced ? 2 : 1] : scene!.content
+  const scene = source || other ? undefined : production(scenarios(unit)[index],advanced)
+  const title = other?.title ?? source?.[0] ?? scene!.title
+  const content = other?.source.support.texte ?? source?.[advanced ? 2 : 1] ?? scene!.content
+  const layout=other ?? task ?? (part==='CE' ? originalLayout(title,content) : {genre:'situation' as const})
   const reading = part === 'CE'
-  const levelLabel = source ? (advanced ? 'Avancé' : 'Facile') : (advanced ? 'Écrit renforcé' : 'Écrit standard')
+  const singleVersion=other || (task && task.row[3]===task.row[5])
+  const levelLabel = singleVersion ? labels[layout.genre] : source ? (advanced ? 'Avancé' : 'Facile') : (advanced ? 'Écrit renforcé' : 'Écrit standard')
   return <article className="fle-activity fle-dossier fle-scenario" data-step={part} data-unit={unit} data-scenario={index} lang="fr">
     <header><b>{parts[part]}</b>{correction && <span>Corrigé</span>}</header>
     <h2>{title}</h2>
     <b className="fd-level">Situation {index+1} · {levelLabel}</b>
-    <p className="fd-note fd-text">
+    <Document layout={layout} title={title} text={content}>
       {illustration && <img className="fd-reading-scene" src={illustration[0]} alt={illustration[1]}/>}
       {document && unit === 'heureInvitation' && <ReadingClock {...heureInvitation[index]}/>}
       {writing?.[7] && <img className="fd-writing-clock"
@@ -85,9 +93,13 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
         const [speaker,text]=line.replace(/(\d) h\b/g,'$1\u00a0h').split(' — ')
         return <span key={i}><b>{speaker}</b><span>–</span><span>{text}</span></span>
       })}</span> : content}
-    </p>
+    </Document>
     {writing ? <Writing task={writing[advanced ? 5 : 3]} response={writing[advanced ? 6 : 4]}
-      advanced={!!advanced} correction={correction}/> : reading ? <>
+      lines={task && task.row[3]===task.row[5] ? (unit.startsWith('fle-b1-') ? 14 : 10) : undefined}
+      advanced={!!advanced} correction={correction}/> : other ? <>
+      <p className="fle-instruction"><b>Lisez</b> le document. <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
+      <FleQuestions pool={scenePool(unit,index,false)} selection={options.questions} correction={correction}/>
+    </> : reading ? <>
       <p className="fle-instruction"><b>Lisez</b> le document.{' '}
         {unit === 'portrait' && 'Repérez les mots qui décrivent la personne. '}
         {unit === 'dateInvitation' && 'Cherchez les jours de la semaine. '}
@@ -142,14 +154,14 @@ function Production({scene,advanced,correction}:{
   return <Writing task={task} extra={extra} response={response} advanced={advanced} correction={correction}/>
 }
 
-function Writing({task,extra,response,advanced,correction}:{
-  task:string,extra?:string,response:string,advanced:boolean,correction:boolean
+function Writing({task,extra,response,advanced,correction,lines}:{
+  task:string,extra?:string,response:string,advanced:boolean,correction:boolean,lines?:number
 }) {
   return <>
       <section><h3>À vous d’écrire</h3><p className="fle-instruction">{renderActivityWords(task)}</p>{advanced && extra && <p>{renderActivityWords(extra)}</p>}</section>
       {correction ? <section><h3>Exemple de réponse</h3><p className="fd-key fd-text">{response}</p>
         <p>D’autres formulations sont possibles. Vérifier le destinataire et les informations demandées.</p>
-      </section> : <section><Lines n={advanced ? 10 : 7}/></section>}
+      </section> : <section><Lines n={lines ?? (advanced ? 10 : 7)}/></section>}
       <p className="fd-note"><b>Relisez</b> votre texte. Avez-vous donné toutes les informations demandées ?</p>
     </>
 }
