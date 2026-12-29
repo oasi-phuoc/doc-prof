@@ -83,3 +83,69 @@ for (const [unit,lessons] of Object.entries(expected)) test('A1.2 · '+unit+' ·
   assert.equal(selectionFor('fle-a1',legacy).current.id,'theorie')
   assert.equal(render(faces([legacy])[0]),render(selected.find(face=>face.notion===main)))
 })
+
+const familyLists = {
+  'a1-l02': [
+    ['un père','une mère','des parents','un fils','une fille','un enfant','un frère','une sœur','une famille',
+      'un grand-père','une grand-mère','des grands-parents','un petit-fils','une petite-fille','des petits-enfants'],
+    ['un bébé'],
+  ],
+  etatCivil: [
+    ['une femme','un homme','un couple','célibataire','fiancé / fiancée','marié / mariée',
+      'un mari','une épouse','un mariage','séparé / séparée','divorcé / divorcée','un divorce'],
+    ['un copain / une copine','un ami / une amie','un petit ami / une petite amie'],
+  ],
+  parente: [
+    ['un cousin','une cousine','un oncle','un neveu','une nièce','une tante','un beau-frère','une belle-sœur',
+      'un beau-père','un gendre','une belle-fille','une belle-mère','une belle-famille','un parrain','une marraine'],
+    [],
+  ],
+}
+
+for (const [unit,[labels,optional]] of Object.entries(familyLists)) test('A1.2 · '+unit+' · cartes, options et arbre du lexique',()=>{
+  const { vocabulary, wordBank } = get('fle/dossier/parcours')
+  const { audioGroup, audioSelection } = get('fle/vocabulaire/groupe')
+  const { libelleMot } = get('fle/vocabulaire/articles')
+  const { describe, definition } = get('fle/entrainement/lexique')
+  const topic = 'fle-a1-l02'
+  const activity = fleTypes.find(t=>t.topic===topic && unitFor(t)===unit)
+  const { lesson } = activity
+  const block = {...defaultPage('fle-a1'),topic,exerciseType:activity.id}
+  const menu = selectionFor('fle-a1',block)
+  const pool = wordBank(lesson,unit)
+  const words = vocabulary(lesson,unit)
+  const label = w=>libelleMot(w.word)
+  assert.deepEqual(pool.map(label),[...labels,...optional])
+  assert.deepEqual(words.map(label),labels)
+  assert.deepEqual(pool.filter(w=>w.optional).map(label),optional)
+  for (const word of pool) assert.ok(definition(describe(word)),word.word)
+  const playable = pool.filter(w=>w.audio)
+  const group = audioGroup(audioSelection(unit,pool))
+  assert.deepEqual(group.labels,playable.map(label))
+  assert.ok(group.tracks.every(src=>existsSync(root+'/public'+src)))
+  assert.equal(audioGroup(unit+'.ABCDEFGHIJKLMNO').labels.length,15)
+  function sheets(view,selection) {
+    const item = menu.items.find(i=>i.options?.view===view)
+    const configs = selectedFlePages('fle-a1',block,[{id:item.id}],()=>({}))
+    assert.equal(configs.length,1)
+    if(selection)configs[0].fleDossier.words=selection
+    return buildWorksheets(JSON.parse(JSON.stringify(configs)),37).map(page=>page.items[0].flePage.dossier)
+  }
+  const render = face=>renderToStaticMarkup(createElement(Dossier,{lesson,face,correction:false}))
+  const faces = sheets('lexique')
+  assert.equal(faces.length,unit==='etatCivil'?1:2)
+  const html = render(faces[0])
+  assert.deepEqual([...html.matchAll(/<figcaption><div><b>([^<]+)<\/b>/g)].map(m=>m[1]),labels)
+  assert.ok(sheets('explanation').every(face=>!face.tree))
+  if(unit!=='etatCivil') {
+    assert.equal(stepId(faces[1]),'lexique-tree')
+    const tree = render(faces[1])
+    assert.match(tree,/mon grand-père/)
+    assert.match(tree,/ma sœur/)
+    assert.doesNotMatch(tree,/un bébé/)
+    if(unit==='parente') assert.match(tree,/gendre/)
+  }
+  const all = sheets('lexique',pool)
+  assert.equal(all.length,faces.length)
+  for(const name of optional)assert.ok(all.some(face=>render(face).includes(name)),name)
+})

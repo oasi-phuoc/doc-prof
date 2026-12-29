@@ -17,6 +17,15 @@ const catalog = new Map(require('../src/audio-catalog/catalog.generated.json').e
 const current = new Set([...Object.values(voices.clips),...Object.values(announcements.clips)].map(clip => clip.src))
 const publicFile = src => root + '/public' + src
 
+// Seules ces cartes de la nouvelle liste A1.2 sont en attente d’une prise de voix.
+// Toute autre piste manquante, y compris sur une ancienne carte, reste une erreur.
+const pendingFamily = new Map([
+  ['a1-l02', ['les petits-enfants']],
+  ['etatCivil', ['le mari','l’épouse','le divorce','un petit ami / une petite amie']],
+  ['parente', ['le beau-frère','la belle-sœur','le beau-père','le gendre',
+    'la belle-fille','la belle-mère','la belle-famille','le parrain']],
+])
+
 for (const level of ['A1','A2']) test(level+' · unicité des mots, des pistes et lecture du QR dans l’ordre de la sélection', () => {
   const words = new Set(), recordings = new Set()
   for (const lesson of courses.filter(l => l.level === level)) {
@@ -27,6 +36,11 @@ for (const level of ['A1','A2']) test(level+' · unicité des mots, des pistes e
           .normalize('NFD').replace(/\p{M}/gu,'')
         assert.ok(!words.has(key),level+' · '+unit+' · '+word)
         words.add(key)
+        if (!audio) {
+          assert.ok(pendingFamily.get(unit)?.includes(word),unit+' · '+word)
+          assert.equal(audioSelection(unit,[{word}]),undefined)
+          continue
+        }
         const hash = createHash('sha256').update(readFileSync(publicFile(audio))).digest('hex')
         assert.ok(!recordings.has(hash),unit+' · '+audio)
         recordings.add(hash)
@@ -38,9 +52,10 @@ for (const level of ['A1','A2']) test(level+' · unicité des mots, des pistes e
         const code = audioSelection(unit,selection)
         const group = audioGroup(new URL(groupUrl(code),'https://example.org').searchParams.get('audio-fle'))
         assert.equal(group.title,title)
-        assert.deepEqual(group.labels,selection.map(c => libelleMot(c.word)))
-        assert.deepEqual(group.tracks.slice(2),selection.map(c => c.audio))
-        assert.equal(group.tracks.length,selection.length+2)
+        const recorded = selection.filter(c=>c.audio)
+        assert.deepEqual(group.labels,recorded.map(c => libelleMot(c.word)))
+        assert.deepEqual(group.tracks.slice(2),recorded.map(c => c.audio))
+        assert.equal(group.tracks.length,recorded.length+2)
         assert.ok(group.tracks.every(src => existsSync(publicFile(src))))
       }
       assert.equal(audioSelection(unit,[{word:'mot personnel sans piste'}]),undefined)

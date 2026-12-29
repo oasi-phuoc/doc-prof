@@ -38,6 +38,7 @@ test('FLE · les mots qui ont plusieurs sens gardent le dessin de leur situation
 test('FLE · un visuel partagé ne change que pour le mot prévu, y compris dans une ancienne fiche',()=>{
   const cards=courses.filter(l=>['A1','A2'].includes(l.level)).flatMap(lesson=>
     (unitTitles('fle-'+lesson.id)??[[lesson.id]]).flatMap(([unit])=>wordBank(lesson,unit)))
+  cards.push(...Object.values(require('../src/fle/vocabulaire/archives-famille.json')).flat().map(illustratedCard))
   for(const {word,image} of cards)assert.doesNotMatch(image,/\/ce-documents\//,word)
   for(const [word,{source,dessin}] of Object.entries(wordDrawings)){
     const image='/lib/images/'+source+'.webp'
@@ -55,11 +56,11 @@ test('FLE · un visuel partagé ne change que pour le mot prévu, y compris dans
   assert.ok(cards.some(c=>c.word==='la trousse'&&c.image.endsWith('/a2-mot-trousse.webp')))
 })
 
-test('FLE A1.2 · chaque sous-thème garde ses quinze dessins détourés et distincts',()=>{
+test('FLE A1.2 · les trois banques ont des dessins détourés et distincts',()=>{
   const lesson=courses.find(c=>c.id==='a1-l02')
   for(const unit of ['a1-l02','etatCivil','parente']){
     const cards=wordBank(lesson,unit)
-    assert.ok(cards.length>=15,unit)
+    assert.equal(cards.length,unit==='a1-l02' ? 16 : 15,unit)
     assert.equal(new Set(cards.map(c=>c.image)).size,cards.length,unit)
     for(const {word,image} of cards){
       assert.match(image,/^\/lib\/images\/grammaire\/fle\//,word)
@@ -73,6 +74,10 @@ test('FLE · chaque dessin inédit du lexique a un canal alpha et son propre ori
   const originals=new Set()
   const paths=new Set(Object.values(drawings))
   for(const {dessin} of Object.values(wordDrawings))paths.add(dessin)
+  for(const {image} of Object.values(require('../src/fle/dossier/banques.json')).flat()) {
+    const path=image?.match(/^\/lib\/images\/grammaire\/fle\/(vocabulaire\/[^/]+)\.webp$/)
+    if(path)paths.add(path[1])
+  }
   const entries=[...Object.entries(vocabulaireA1),...Object.entries(vocabulaireA2)]
   assert.equal(new Set(entries.map(([name])=>name)).size,entries.length)
   for (const [name,sha] of entries){

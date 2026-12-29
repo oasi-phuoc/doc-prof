@@ -1,0 +1,29 @@
+{
+  "a1-l02": [
+    {"code": "G", "word": "les jumeaux", "image": "/lib/images/grammaire/fle/famille/twins.webp"},
+    {"code": "L", "word": "le garçon", "image": "/lib/images/vocabulaire/famille-personnes/garçon.webp"},
+    {"code": "N", "word": "le berceau", "image": "/lib/images/vocabulaire/maison/berceau.webp", "audio": "/lib/audio/vocabulaire/nourriture/berceau.mp3"},
+    {"code": "O", "word": "le biberon", "image": "/lib/images/vocabulaire/objets/biberon.webp", "audio": "/lib/audio/vocabulaire/objets/biberon.mp3"}
+  ],
+  "etatCivil": [
+    {"code": "B", "word": "en couple", "image": "/lib/images/grammaire/fle/famille/couple.webp", "note": "Je suis en couple avec Ana depuis deux ans.", "clue": "Nous sommes ensemble, sans projet de mariage."},
+    {"code": "G", "word": "les alliances", "image": "/lib/images/grammaire/fle/famille/alliances.webp"},
+    {"code": "K", "word": "le bisou", "image": "/lib/images/vocabulaire/actions/bisou.webp"},
+    {"code": "L", "word": "le câlin", "image": "/lib/images/vocabulaire/actions/câlin.webp"},
+    {"code": "M", "word": "l’amour", "image": "/lib/images/vocabulaire/corps/coeur.webp"},
+    {"code": "N", "word": "le foyer", "image": "/lib/images/vocabulaire/maison/foyer.webp", "audio": "/lib/audio/vocabulaire/objets/foyer.mp3"},
+    {"code": "O", "word": "le déménagement", "image": "/lib/images/vocabulaire/actions/demenagement.webp", "audio": "/lib/audio/vocabulaire/actions/demenagement.mp3"}
+  ],
+  "parente": [
+    {"code": "C", "word": "les cousins", "image": "/lib/images/grammaire/fle/famille/cousins.webp"},
+    {"code": "D", "word": "les grands-parents", "image": "/lib/images/grammaire/fle/famille/grands-parents.webp"},
+    {"code": "E", "word": "le petit-fils", "image": "/lib/images/vocabulaire/famille-personnes/garçon.webp"},
+    {"code": "F", "word": "la petite-fille", "image": "/lib/images/grammaire/fle/famille/mila.webp"},
+    {"code": "I", "word": "l’adolescent", "image": "/lib/images/vocabulaire/famille-personnes/adolescent.webp"},
+    {"code": "J", "word": "l’amie", "image": "/lib/images/grammaire/fle/famille/ana.webp"},
+    {"code": "K", "word": "la personne âgée", "image": "/lib/images/vocabulaire/famille-personnes/personne-âgée.webp"},
+    {"code": "L", "word": "le copain", "image": "/lib/images/vocabulaire/famille-personnes/copain.webp"},
+    {"code": "N", "word": "l’album", "image": "/lib/images/vocabulaire/loisirs/album.webp", "audio": "/lib/audio/vocabulaire/objets/album.mp3"},
+    {"code": "O", "word": "le baby-sitting", "image": "/lib/images/vocabulaire/actions/baby-sitting.webp", "audio": "/lib/audio/vocabulaire/actions/baby-sitting.mp3"}
+  ]
+}

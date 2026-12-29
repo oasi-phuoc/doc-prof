@@ -1,3 +1,4 @@
+import archives from './archives-famille.json'
 import titles from '../dossier/titres-ecoutes.json'
 import banks from '../dossier/banques.json'
 import { annoncesVocabulaire, blocsCO, consignesCO } from './annonces'
@@ -7,6 +8,10 @@ import { audioMot } from './voix'
 type Entry = { code: string, word: string, audio?: string }
 const lists = new Map<string, Entry[]>(Object.entries(banks))
 
+// Les cartes retirées restent accessibles uniquement via les anciens QR imprimés.
+for (const [unit, retired] of Object.entries(archives)) {
+  lists.set(unit, [...(lists.get(unit) ?? []), ...retired])
+}
 const bySource = new Map(Object.entries(titles))
 const byCode = new Map(Object.entries(titles).map(([src,t]) => [t.code, { ...t, src }]))
 export function comprehension(src: string) {
@@ -22,7 +27,7 @@ export const oralPauses = 2
 export function audioSelection(unit: string, words: { word: string }[]) {
   const entries = lists.get(unit)
   if (!entries) return
-  const codes = new Map(entries.map(w => [w.word, w.code]))
+  const codes = new Map(entries.filter(w => audioMot(w.word, w.audio)).map(w => [w.word, w.code]))
   const selected = words.flatMap(w => codes.get(w.word) ?? [])
   if (!selected.length) return
   return unit + '.' + selected.join('')

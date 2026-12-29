@@ -199,7 +199,7 @@ const {vocabulary} = get('fle/dossier/parcours')
 const {identityStories} = get('fle/entrainement/textes-identite')
 const {editDossier} = get('fle/dossier/worksheet')
 
-for (const [level,count,wordsCount] of [['a1',81,1277],['a2',55,830]]) test(level.toUpperCase()+' · quinze mots, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
+for (const [level,count,wordsCount] of [['a1',81,1278],['a2',55,830]]) test(level.toUpperCase()+' · lexique, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
   let n=0
   const checked = new Set()
   for (const [topic,units] of Object.entries(subthemes)) if(topic.startsWith('fle-'+level+'-')) for (const unit of units) {
@@ -223,7 +223,9 @@ for (const [level,count,wordsCount] of [['a1',81,1277],['a2',55,830]]) test(leve
     const ids=pages.flatMap(p=>[p,...p.extraBlocks??[]]).flatMap(p=>p.fleDossier.training.ids)
     assert.deepEqual(ids,[5,3,17,7,9,11,21,22,27,28,29,33,34,31,32,49,36,38,48,40,50]
       .filter(id=>a1Batches(cards,id).length),unit)
-    for(const [id,amount] of [[5,15],[3,15],[17,6],[7,10],[9,12],[11,10],[21,6],[22,6],[48,10],[36,10],[38,7],[40,4]]) {
+    const size=unit==='etatCivil'?12:15
+    const dictationSize=Math.min(10,size-4)
+    for(const [id,amount] of [[5,size],[3,size],[17,6],[7,10],[9,12],[11,10],[21,6],[22,6],[48,dictationSize],[36,10],[38,7],[40,4]]) {
       assert.equal(a1Batches(cards,id).flat().length,amount,unit+' · '+id)
     }
     for (const [left,right] of [[21,22],[27,28],[31,32],[33,34],[48,40]]) {
@@ -521,14 +523,14 @@ test('FLE · un retour à la première piste conserve l’ordre des questions et
   assert.equal(exercise.questions[2].choix[0].texte,'Réponse 2')
 })
 
-test('A1 et A2 · le dossier proposé commence par les objectifs puis 15 cartes et cible la grammaire du sous-thème',()=>{
+test('A1 et A2 · le dossier proposé commence par les objectifs puis les cartes choisies et cible la grammaire du sous-thème',()=>{
   const {chapter} = get('fle/dossier/parcours')
   let count = 0
   for (const [topic,units] of Object.entries(subthemes)) for (const unit of units) {
     const {menu,activity,generate} = setup(topic,unit)
     const {items,initial,objectives} = fleExerciseChoices(menu)
     const words = vocabulary(activity.lesson,unit)
-    assert.equal(new Set(words.map(w=>w.word)).size,15,unit)
+    assert.equal(new Set(words.map(w=>w.word)).size,unit==='etatCivil'?12:15,unit)
     assert.ok(words.every(w=>w.image),unit)
     assert.ok(items.every(item=>item.category==='Communication' || unitFor(item.type)===unit),unit)
     const grammar = items.filter(item=>item.options?.part==='grammaire')
@@ -557,7 +559,7 @@ test('A1 et A2 · le dossier proposé commence par les objectifs puis 15 cartes 
       const html = render(intro)
       assert.ok(html.includes(chapter(unit).goal),unit)
       assert.doesNotMatch(html,/Garder cette page|Préparation|Guide pédagogique/)
-      assert.equal((render(lexicon).match(/<figure/g) ?? []).length,15,unit)
+      assert.equal((render(lexicon).match(/<figure/g) ?? []).length,words.length,unit)
     }
     assert.equal(generate([grammar[0]]).length,1,unit)
     count++

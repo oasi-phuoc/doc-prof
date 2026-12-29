@@ -20,7 +20,7 @@ import { SelectBox } from '@/components/generator/SelectBox'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { etreRange, type EtreFormat } from '../grammaire/etre'
-import { resizeWords, vocabulary, wordBank, wordsPerPage, type Options, type Word } from './parcours'
+import { babyOnTree, hasFamilyTree, resizeWords, vocabulary, wordBank, wordsPerPage, type Options, type Word } from './parcours'
 import { supportCO, supports } from '../co/banque'
 import type { GalleryImage } from '@/gallery/catalog'
 import './reglages.css'
@@ -101,6 +101,8 @@ export function WordEditor({ lesson, unit, words, change, onEdit, options, conte
     change(next)
   }
   const full = words.length >= pool.length
+  const tree = !content && hasFamilyTree(unit) && (!options?.view || options.view==='lexique')
+  const pageCount = Math.ceil(words.length / wordsPerPage) + Number(tree && !babyOnTree(unit,words))
   const start = (i: number) => { edit(i); setDraft(words[i] ?? { word:'' }); openGallery(false) }
   const duplicate = words.some((w,i) => i !== editing && label(w).toLowerCase() === label(draft).toLowerCase())
   const editor = <details className="fd-editor" open>
@@ -117,7 +119,7 @@ export function WordEditor({ lesson, unit, words, change, onEdit, options, conte
           onChange={e => resize(e.currentTarget.valueAsNumber, beforeInput.current)}/>
         <button type="button" aria-label="Ajouter une question de la banque" disabled={full} onClick={() => resize(words.length + 1)}>+</button>
       </div>
-      <p className="fd-limit">{pool.length} mots dans la banque · {Math.ceil(words.length / wordsPerPage)} {words.length > wordsPerPage ? 'pages' : 'page'} · {wordsPerPage} mots par page au maximum</p>
+      <p className="fd-limit">{pool.length} mots dans la banque · {pageCount} {pageCount > 1 ? 'pages' : 'page'}{tree && ' dont un arbre généalogique'} · {wordsPerPage} mots par page au maximum</p>
       <GroupDownload unit={unit} words={options ? lexiconOrder(words,options) : words}/>
       <p className="fd-limit">Mots sélectionnés · faites glisser la poignée ou utilisez ↑ et ↓ pour les déplacer.</p>
       <div className="fd-choices fd-selected-list">
@@ -182,7 +184,7 @@ export function WordEditor({ lesson, unit, words, change, onEdit, options, conte
                   change([...words,item])
                 }}/>
               {item.image ? <img src={item.image} alt="" loading="lazy"/> : <span className="fd-empty-image"/>}
-              <span>{label(item)}</span>
+              <span>{label(item)}{item.optional && <small> (facultatif)</small>}</span>
             </label>
             <Ecoute compact label={label(item)} src={item.audio}/>
             <button type="button" aria-label={'Modifier et ajouter '+label(item)}
