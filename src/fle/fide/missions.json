@@ -40,7 +40,10 @@
       "transferAlt": "Des voyageurs attendent dans une gare, près de la grande horloge."}
   ],
   "caractere": [
-    {"id": "atelier-caractere-1", "title": "Choisir un partenaire pour lire à deux", "question": "Avec qui puis-je lire lentement ?", "answer": "Avec Lina, elle est patiente", "alternative": "Avec Tom, il est pressé", "detail": "Lina me laisse finir mes phrases"},
+    {"id": "atelier-caractere-1", "title": "Choisir un partenaire pour lire à deux", "question": "Avec qui puis-je lire lentement ?", "answer": "Avec Lina, elle est patiente", "alternative": "Avec Tom, il est pressé", "detail": "Lina laisse chacun finir ses phrases",
+      "scenes": ["Inès choisit un livre à la bibliothèque.", "Inès demande à Léo avec qui elle peut lire.", "Inès envoie un SMS à Lina.", "Inès lit à voix haute. Lina l’écoute."],
+      "firstClue": "Le livre bleu est encore sur l’étagère.",
+      "transferAlt": "Un homme avec un badge accueille deux personnes à l’entrée de la maison de quartier."},
     {"id": "atelier-caractere-2", "title": "Présenter un bénévole pour accueillir les nouveaux", "question": "Qui peut accueillir les nouveaux ?", "answer": "Noé, il est souriant et poli", "alternative": "Alex, il arrive plus tard", "detail": "Noé connaît tous les prénoms"},
     {"id": "atelier-caractere-3", "title": "Former un groupe de travail selon les qualités de chacun", "question": "Qui peut présenter notre travail ?", "answer": "Sofia, elle est extravertie", "alternative": "Jules, il préfère écrire", "detail": "Sofia aime parler devant la classe"},
     {"id": "atelier-caractere-4", "title": "Recommander une personne pour garder un animal", "question": "À qui confier ce chat timide ?", "answer": "À Luc, il est calme", "alternative": "À Sam, il a un chien", "detail": "Luc laisse le chat venir vers lui"},
