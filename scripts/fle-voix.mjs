@@ -44,10 +44,13 @@ function candidates(kind){
     })))
   }
   const {scenarios}=load(root+'/src/fle/fide/parcours')
-  const {withoutArt,missions}=load(root+'/src/fle/fide/catalogue')
+  const {withoutArt,titles,ready}=load(root+'/src/fle/fide/catalogue')
+  const units=new Map(Object.entries(ready).flatMap(([unit,ids])=>ids.map(id=>[id,unit])))
+  const tracks=new Map(manifest.clips.filter(c=>c.kind==='mission').map(c=>[c.id,c.src]))
   return Object.entries(scenarios).map(([id,s])=>({
-    id,text:s.listening.script,label:s.theme,units:[missions.get(id)?.unit??s.theme],
-    missing:true,dialogue:true,illustrated:!withoutArt.has(id),
+    id,text:s.listening.script,label:titles[id],units:[units.get(id)??s.theme],genre:'Dialogue',
+    missing:!tracks.has(id) || !existsSync(root+'/public'+tracks.get(id)),
+    dialogue:true,illustrated:!withoutArt.has(id),
   }))
 }
 
@@ -55,7 +58,7 @@ let count=0
 function add(kind,item,name){
   const source=join(args.import,name)
   if(!existsSync(source))return
-  if(kind==='mission')throw Error('Mission à contrôler avant import · '+item.id)
+  if(kind==='mission' && !item.illustrated)throw Error('Mission sans illustrations · '+item.id)
   const {format:{tags,duration}}=JSON.parse(execFileSync('ffprobe',['-v','error','-show_entries',
     'format=duration:format_tags','-of','json',source],{encoding:'utf8'}))
   const local=(tags.provider==='Kokoro' && tags.voice==='ff_siwis' && tags.model==='kokoro-v1.0')

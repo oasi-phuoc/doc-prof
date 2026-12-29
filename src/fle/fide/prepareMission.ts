@@ -84,7 +84,7 @@ export function prepareMission(id:MissionId):Prepared {
   const report=argument ? 'Nous écartons la proposition « '+alternative+' ». Nous retenons « '+answer+' ». '+detail+'.' : confirm
   const lines:Workshop['dialogue']['lines']=[question,'Je vérifie. '+answer+'.',
     'J’avais noté « '+alternative+' ». C’est juste ?','Non. '+confirm]
-  const exchange=argument ? [
+  const exchange=item.exchange ?? (argument ? [
     'Bonjour. '+question,
     'Voici ce que je propose. '+answer+'.',
     'Je voudrais revenir sur la première idée. '+alternative+'. Pourquoi l’écarter ?',
@@ -100,7 +100,7 @@ export function prepareMission(id:MissionId):Prepared {
     argument?'Je comprends mieux. Comment prévenir les autres ?':'D’accord. Comment confirmer ?',
     'Par '+channel+'.',
     'Merci, je le fais maintenant.',
-  ]
+  ])
   const source=['Note de '+b,'Message de '+b,'Carnet de '+b,'Courriel de '+b,'Fiche de liaison'][i]
   const help=simple?'Bonjour.　·　Je voudrais savoir…　·　Pardon ?　·　C’est bien ça ?　·　Merci !':
     'Si je comprends bien…　·　Je pensais que…　·　Pourriez-vous préciser ?　·　Nous retenons donc…'

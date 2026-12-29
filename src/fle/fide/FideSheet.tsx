@@ -1,3 +1,6 @@
+import { Ecoute } from '../dossier/Ecoute'
+import { localMissions } from '../voix-provisoires'
+import { groupUrl } from '../vocabulaire/groupe'
 import { WorkshopActivity } from './WorkshopActivity'
 import { GreetingActivity } from './GreetingActivity'
 import { selectedTwist } from './variants'
@@ -32,12 +35,13 @@ function StudentActivity({id,index,correction,twistIndex,support}:Props) {
   const event=selectedTwist(id,twistIndex)
   const {scenes,goals,words,listening,transfer}=scenario
   const textOnly=withoutArt.has(id)
+  const activity=activities[id][index]
+  const selection=activity==='listening' && localMissions.has(id) ? 'mission.'+id : undefined
   const visual=(key:string | number,src:string,alt:string,caption=alt)=>textOnly
     ? <span className="fide-placeholder" data-visual={id+'-'+key}>{caption}</span>
     : <img src={src} alt={alt}/>
   const scene=(n:number)=>visual(n,'/lib/images/fle/fide/'+id+'-'+n+'.webp',scenes[n-1],
     activity==='listening' ? 'Écoute à deux voix' : scenes[n-1])
-  const activity=activities[id][index]
   switch (activity) {
     case 'story': return <>
       <p className="fd-note">{scenario.start}</p>
@@ -76,6 +80,7 @@ function StudentActivity({id,index,correction,twistIndex,support}:Props) {
       <div className="fd-media">{scene(listening.scene)}
         <p><b>Première écoute.</b> Écoutez le dialogue. Répondez aux questions 1 et 2.<br/>
           <b>Deuxième écoute.</b> {guided ? 'Écoutez avec des pauses. Répondez à voix haute aux questions 3 à 5.' : independent ? 'Répondez aux questions 3 à 5. Résumez la demande en une phrase.' : 'Notez les détails pour les questions 3 à 5.'}</p>
+        {selection && <Ecoute key={selection} src={groupUrl(selection)} label={titles[id]} selection={selection}/>}
       </div>
       <Prompts rows={listening.questions} correction={correction}/>
       <Task n={6} title={listening.expressions?'Les mots à l’oreille':'Les nombres à l’oreille'}>

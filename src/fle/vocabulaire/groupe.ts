@@ -1,5 +1,5 @@
 import { months, timeThemes } from './temps'
-import { localDocuments } from '../voix-provisoires'
+import { localDocuments, localMissions } from '../voix-provisoires'
 import titles from '../dossier/titres-ecoutes.json'
 import banks from '../dossier/banques.json'
 import { appearance, previousAppearance, character, positions } from './description'
@@ -85,6 +85,13 @@ import { buildCoLongPlaylist } from '@/tcf/co-audio-playlist'
 import { dialogueTracks } from '../listening-set'
 
 export function audioGroup(selection: string) {
+  // Garder le QR imprimé quand on remplace une prise, quel que soit son nom de fichier.
+  if (selection.startsWith('mission.')) {
+    const clip=localMissions.get(selection.slice(8))
+    if (!clip) return
+    return {subject:'Mise en situation',title:clip.label,tracks:[clip.src,clip.src],
+      labels:[] as string[],oral:true,mission:true}
+  }
   if (/^document\.\d{1,5}$/.test(selection)) {
     const doc=recordings.get(Number(selection.slice(9)))
     if (!doc) return

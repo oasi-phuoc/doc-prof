@@ -19,6 +19,10 @@ Vérifier les noms, les heures et les nombres avant import.
   node scripts/fle-voix.mjs --kind co --list > /tmp/co.json
   python scripts/fle-voix-locales.py /tmp/co.json /tmp/fr_FR-siwis-medium.onnx /tmp/mp3 --ids ID1 ID2
   node scripts/fle-voix.mjs --kind co --import /tmp/mp3
+Pour un atelier illustré, utiliser --kind mission pour la liste et l’import.
+Les étiquettes de locuteur et les indications de jeu restent dans le guide.
+Le lecteur compose les deux écoutes à partir d’une seule prise.
+
   npm run audio:index
   node --test scripts/test-fle-audios.cjs
   node scripts/test-fle-ecoutes.cjs
@@ -94,6 +98,8 @@ def dialogue(text, voice, second, inverse, mixed):
     for index, line in enumerate(text.splitlines()):
         words = line.removeprefix("— ").strip().replace("’", "'").replace("«", "").replace("»", "")
         words = re.sub(r"\bdos\b", "dô", words)
+        words = words.replace("badge", "badje")
+        words = words.replace("18 h", "dix-huit heures").replace("16 h", "seize heures").replace("10 h", "dix heures")
         words = re.sub(r"\bbruns\b", "brun", words).replace("Noé", "Nôé").replace("week-end", "ouiquènde")
         words = words.replace("Monthey", "Montè").replace("le tram ?", "le trâme ?")
         words = words.replace("Maya", "Maïa").replace("Sofia ! Tu", "Sofia. Tu")
@@ -101,16 +107,35 @@ def dialogue(text, voice, second, inverse, mixed):
         if mixed:
             words = words.replace("Müller", "Mulère").replace("houmous", "houmousse")
             words = words.replace("Yasmin", "Yassmine")
-            words = words.replace("Linh", "Line")
+            words = words.replace("Linh", "Line").replace("1950 Sion", "mille neuf cent cinquante, Sion")
+            words = words.replace("R, O, S, S, I.", "[[ˈɛʁ, ˈo, ˈɛs, ˈɛs, i,]].").replace("un S.", "un, ès.")
+            words = words.replace("D, I, A, L, L, O.", "[[dˈe, i, ˈa, ˈɛl, ˈɛl, ˈo]].").replace("Diallo", "Di allo")
+            words = words.replace("Et Kim,", "Et, Kime,").replace("peux écrire", "peu écrire")
+            words = words.replace("la carte du groupe", "la carte, du groupe").replace("la carte ensemble", "la carte, ensemble")
+            words = words.replace("moi samedi", "moi sameudi")
         other = index % 2 == (0 if inverse else 1)
+        if mixed:
+            # Distinguer les trois lettres et éviter les liaisons parasites.
+            words = words.replace("SMS", "ès èm ès").replace("un ès", "un, ès")
+            words = words.replace("Un ès", "Un, ès").replace("carton", "car ton")
+            words = words.replace("En bas à", "En ba, à").replace("En haut à", "En haut, à")
+            words = words.replace("dans le hall", "dans le, hol").replace("Il y a", "Il ya")
+            words = words.replace("un pull bleu", "un pulle, bleu").replace("peux avoir", "peu avoir")
+            words = words.replace("Jeudi ?", "Jeu-di ?").replace("ferment en août", "ferme en août")
         if other and not mixed:
             samples, rate = second.create(words, voice="ff_siwis", lang="fr-fr", trim=True)
         else:
             reader = second if other else voice
             rate = reader.config.sample_rate
-            samples = np.concatenate([p.audio_float_array for p in synthesize(
-                reader, spoken(words) if mixed else words, TOM if other else MODEL
-            )])
+            # Laisser entendre le I de « Rossi » avant « Il manque un S ».
+            chunks = []
+            for part in re.split(r"(?<=\]\]\.) ", words):
+                if chunks:
+                    chunks.append(np.zeros(int(rate * 0.45), dtype="float32"))
+                chunks.extend(p.audio_float_array for p in synthesize(
+                    reader, spoken(part) if mixed else part, TOM if other else MODEL
+                ))
+            samples = np.concatenate(chunks)
         if rate != 24000:
             pcm = subprocess.run([
                 "ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(rate),
@@ -126,6 +151,20 @@ def dialogue(text, voice, second, inverse, mixed):
     return np.concatenate(audio)
 
 
+def conversation(item):
+    text = item["text"]
+    if item["kind"] != "mission":
+        return text
+    # Les noms servent au guide papier. Seules les répliques sont prononcées.
+    lines = [line.partition(" — ") for line in text.splitlines() if not re.fullmatch(r"\[.+\]", line)]
+    names = [name for name, _, _ in lines]
+    if not item.get("illustrated") or len(set(names)) != 2 or any(
+        name != names[i % 2] or not name or not words for i, (name, _, words) in enumerate(lines)
+    ):
+        raise ValueError(f"Vérifier les deux rôles et les scènes · {item['id']}")
+    return "\n".join("— " + words for _, _, words in lines)
+
+
 def render(item, output, voice, second, inverse, model, mixed):
     text = item["text"]
     name = hashlib.sha256(text.encode()).hexdigest()[:20] + ".mp3"
@@ -136,7 +175,7 @@ def render(item, output, voice, second, inverse, model, mixed):
         raise FileExistsError(target)
     if second:
         rate = 24000
-        samples = dialogue(text, voice, second, inverse, mixed)
+        samples = dialogue(conversation(item), voice, second, inverse, mixed)
     else:
         rate = voice.config.sample_rate
         audio = []
@@ -197,10 +236,10 @@ def main():
     # Les dialogues doivent avoir des répliques alternées, sans noms lus.
     for key in args.ids:
         row = rows[key]
-        if not row["missing"] or row["kind"] not in ("mot", "titre", "co"):
+        if not row["missing"] or row["kind"] not in ("mot", "titre", "co", "mission"):
             parser.error(f"Piste indisponible · {key}")
         if args.kokoro or args.tom:
-            lines = row["text"].splitlines()
+            lines = conversation(row).splitlines()
             if not row.get("dialogue") or len(lines) < 2 or not all(s.startswith("— ") for s in lines):
                 parser.error(f"Dialogue à vérifier · {key}")
         elif row.get("dialogue") or "\n—" in row["text"] or args.inverse:

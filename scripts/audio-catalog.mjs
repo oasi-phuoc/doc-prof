@@ -225,10 +225,14 @@ export function buildAudioCatalog(root) {
    localPools.set(clip.id,documentPool(unit,index))
   }
  }
+ const situations=local.clips.some(c=>c.kind==='mission')
+   ? loader.load(path.join(root,'src/fle/fide/parcours')).scenarios : {}
  for(const clip of local.clips){
   const record=records.get(clip.src)
   if(!record)continue
-  const type=clip.kind==='co'?'Compréhension orale':clip.kind==='titre'?'Annonce':'Mot'
+  const mission=clip.kind==='mission' ? situations[clip.id] : undefined
+  if(clip.kind==='mission' && !mission)throw Error('Mission inconnue · '+clip.id)
+  const type=mission?'Mise en situation':clip.kind==='co'?'Compréhension orale':clip.kind==='titre'?'Annonce':'Mot'
   record.entry.label=clip.label
   record.entry.types.delete('Mot')
   record.entry.types.add(type)
@@ -250,10 +254,21 @@ export function buildAudioCatalog(root) {
    })
    record.detail.blocks.push({id:clip.id,title:clip.label,instruction:'Écoutez le document et répondez aux questions.',images:[],questions})
   }
-  record.entry.themes.add(clip.kind==='co'?'Compréhension orale FLE':'Vocabulaire FLE')
+  if(mission){
+   const {listening,theme,level='A1'}=mission
+   record.entry.levels.add(level)
+   record.entry.themes.add(theme)
+   record.detail.blocks.push({id:clip.id,title:clip.label,level,
+    instruction:'Écoutez le dialogue deux fois. Répondez aux cinq questions.',images:[],
+    questions:listening.questions.map(([prompt,answer],i)=>({
+     id:clip.id+':question-'+(i+1),prompt,images:[],formats:[format('lignes',{reponse_modele:answer})],
+    })),
+   })
+  }
+  record.entry.themes.add(mission?'Mises en situation FLE':clip.kind==='co'?'Compréhension orale FLE':'Vocabulaire FLE')
   record.voiceName=clip.provider+' · '+clip.voice
   record.detail.notes.push('À remplacer par ElevenLabs V4 · '+local.replacement.voiceName+' · 70 %')
-  addTranscript(record,byId.get(clip.id)?.texte??clip.label,type+' FLE · '+clip.provider)
+  addTranscript(record,mission?.listening.script??byId.get(clip.id)?.texte??clip.label,type+' FLE · '+clip.provider)
  }
  if(existsSync(path.join(root,'src/fle/dossier/banques.json'))){
   const {courses}=loader.load(path.join(root,'src/grammaire/theory/fle/course'))

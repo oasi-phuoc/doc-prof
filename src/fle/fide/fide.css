@@ -77,5 +77,38 @@
   min-height:46mm; line-height:1.25; overflow-wrap:anywhere;
 }
 .doc-header ~ .fle-sheet-content .fide-grid .fide-placeholder { min-height:38mm; }
+.fide[data-fide="listening"] .fd-media { --fle-code:23mm; gap:4mm; }
+.fide[data-fide="listening"] .fd-media img { flex:none; }
 .fide .fd-media .fide-placeholder { flex:0 0 54mm; }
 .fide .fide-portraits .fide-placeholder { min-height:32mm; font-size:20pt; font-weight:600; }
+
+/* Le dialogue, les cinq réponses et la dictée restent sur la même feuille.
+   Le guide et les autres activités gardent leurs espacements habituels. */
+.is-fle-page .fle-sheet-content .fle-activity.fide[data-fide="listening"] {
+  gap:3mm;
+}
+.is-fle-page .doc-header ~ .fle-sheet-content .fle-activity.fide[data-fide="listening"] {
+  --fle-body:12pt;
+  --fle-question-padding:8px;
+  --fle-space:8px;
+  font-size:12pt;
+  line-height:1.25;
+  gap:1.6mm;
+}
+.doc-header ~ .fle-sheet-content .fide[data-fide="listening"] .fd-media img {
+  width:44mm; height:33mm; object-fit:contain;
+}
+.doc-header ~ .fle-sheet-content .fide[data-fide="listening"] .fd-note {
+  padding:1.5mm 3mm;
+}
+.doc-header ~ .fle-sheet-content .fide[data-fide="listening"] .fd-questions {
+  --fle-writing-space:8.5mm;
+}
+.doc-header ~ .fle-sheet-content .fide[data-fide="listening"] .fide-answer {
+  min-height:6.5mm;
+  padding:0;
+}
+.doc-header ~ .fle-sheet-content .fide[data-fide="listening"] .fd-key {
+  font-size:11.5pt;
+  line-height:1.15;
+}

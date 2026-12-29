@@ -8,6 +8,10 @@ const { unitTitles, wordBank } = load(root + '/src/fle/dossier/parcours')
 const { listening, tracks } = load(root + '/src/fle/dossier/ecoutes')
 const { libelleAudio } = load(root + '/src/fle/vocabulaire/voix')
 const { scripts } = load(root + '/src/fle/co/banque')
+const { scenarios,activities } = load(root + '/src/fle/fide/parcours')
+const { FideSheet } = load(root + '/src/fle/fide/FideSheet')
+const { createElement } = require('react')
+const { renderToStaticMarkup } = require('react-dom/server')
 const local = require('../src/fle/voix-provisoires.json')
 const { audioSelection, groupUrl, audioGroup, comprehension } = load(root + '/src/fle/vocabulaire/groupe')
 const { consignesCO, annonce } = load(root + '/src/fle/vocabulaire/annonces')
@@ -186,7 +190,33 @@ test('Voix locales · piste intègre, étiquette de reprise et texte exact', () 
       }
       assert.equal(comprehension(clip.src).code,'document.'+clip.code)
     }
-    const text=script?.texte??clip.label
+    const text=clip.kind==='mission' ? scenarios[clip.id].listening.script : script?.texte??clip.label
     assert.ok(clip.src.endsWith(createHash('sha256').update(text).digest('hex').slice(0,20)+'.mp3'))
   }
+})
+
+test('Ateliers · deux écoutes, QR permanent et cinq réponses du guide', () => {
+  const details=require('../public/audio-catalog/fle.json')
+  const ids=new Set()
+  for(const {id,src,label} of local.clips.filter(c=>c.kind==='mission')){
+    assert.ok(!ids.has(id),id)
+    ids.add(id)
+    const key='mission.'+id
+    assert.deepEqual(audioGroup(key).tracks,[src,src])
+    const {listening}=scenarios[id]
+    const [block]=details[src].blocks
+    assert.equal(block.id,id)
+    assert.equal(block.title,label)
+    assert.equal(block.level,scenarios[id].level??'A1')
+    assert.equal(block.questions.length,5)
+    assert.deepEqual(block.questions.map(q=>[q.prompt,q.formats[0].model]),listening.questions)
+    assert.equal(catalog.get(src).questionCount,5)
+    assert.ok(catalog.get(src).types.includes('Mise en situation'))
+    const index=activities[id].indexOf('listening')
+    const render=i=>renderToStaticMarkup(createElement(FideSheet,{id,index:i,correction:false}))
+    assert.ok(render(index).includes('data-audio-url=') && render(index).includes(groupUrl(key)),id)
+    assert.ok(!render(0).includes(groupUrl(key)),id)
+  }
+  assert.ok(ids.has('atelier-mois-1'))
+  assert.equal(audioGroup('mission.inconnue'),undefined)
 })

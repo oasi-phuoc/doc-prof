@@ -1,4 +1,5 @@
 import type { Twist } from './imprevus'
+import { localMissions } from '../voix-provisoires'
 import { titles } from './catalogue'
 import { activities, scenarios, sheetCounts, type Situation, type Accompagnement } from './parcours'
 
@@ -29,7 +30,8 @@ export function CoursePlan({id,index,variant,support}:{id:Situation,index:number
       <section><h3>Critère de réussite et retour en groupe</h3><p>{session.check}</p></section>
     </> : <>
       <section><h3>Support d’écoute · feuille {activities[id].indexOf('listening')+1}</h3>
-        <p>Lire sans annoncer les noms ni les indications entre crochets. {support==='guided'
+        <p>{localMissions.has(id) ? 'Utiliser le QR de la feuille ou lire deux fois sans dire les noms des rôles.' :
+          'Lire sans annoncer les noms ni les indications entre crochets.'} {support==='guided'
           ? 'Relire avec des pauses. Accepter le pointage et les réponses orales. Répéter les mots utiles de la feuille 2.'
           : support==='independent' ? 'Relire puis faire résumer la demande, sans phrase modèle.' : 'Laisser comparer les réponses, puis relire avec des pauses.'}</p>
       </section>
