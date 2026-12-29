@@ -34,7 +34,7 @@ export const descriptionLieu:Ecrit[]=errands.map(([story,task,next],i)=>{
   const subject=noun[0].toUpperCase()+noun.slice(1)
   const reply=subject+(noun.startsWith('les ')?' sont ':' est ')+position+'.'
   const easy=story+' Indice : '+position+'.'
-  return [subject+' à retrouver',easy,easy+' Autre information : « '+next+' »',
+  return [subject+' '+position,easy,easy+' Autre information : « '+next+' »',
     task,'Bonjour ! '+reply,task+' Ajoutez la consigne utile.',reply+' '+next]
 })
 

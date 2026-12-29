@@ -56,6 +56,6 @@ export const character = cards('grammaire/fle/lexique',[
 ])
 
 character.push(...cards('grammaire',[
-  ['souriant','fle/famille/marc','Son frère est ~.','Il sourit souvent.'],
+  ['souriant','fle/famille/marc','Mon voisin est ~.','Il sourit souvent.'],
   ['de la patience','fle/roles/devoirs','Lina a ~.','C’est la qualité de la personne qui sait attendre.'],
 ]))

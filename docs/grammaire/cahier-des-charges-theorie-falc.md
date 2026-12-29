@@ -4,7 +4,23 @@ Pour toute création ou modification en FLE A1, A2 et B1, appliquer la [charte c
 
 **Consignes FLE** — Dans toutes les fiches et tous les exercices, adressez-vous aux élèves avec « vous ». Employez l’impératif pluriel (« Choisissez », « Écrivez », « Entourez »). Gardez le registre naturel des dialogues, des transcriptions et des phrases à étudier. Le titre du type d’exercice reste court et la consigne complète figure sur la fiche.
 
-## Mise en page de référence
+## Théorie dans le générateur FLE
+
+Une page traite une seule notion. Si un sous-thème en aborde plusieurs, chaque notion dispose de son propre titre, de ses exemples et de sa case dans « Composer la fiche ». Les pages sont cochées par défaut et précèdent les exercices associés. Une sélection ancienne du bloc complet conserve toutes les notions. Une sélection individuelle imprime uniquement la fiche choisie.
+
+Reprendre les composants de « Faire connaissance » avec le [modèle de fiche](../../src/fle/theorie/NotionPage.tsx). Commencer par un court dialogue illustré, puis donner une règle à la première personne. Dans « Les expressions à mémoriser », mettre en évidence uniquement la forme étudiée. Montrer ensuite ce qui change et pourquoi, en plaçant les deux exemples côte à côte. Terminer par un seul « Je retiens ». Vérifier le rendu avec l’en-tête scolaire, sans diminuer la taille commune du texte.
+
+### A1 · La description
+
+| Ordre | Sous-thème | Vocabulaire illustré | Fiches de théorie à sélectionner séparément |
+| --- | --- | --- | --- |
+| 1 | La description du lieu | Les positions de l’oiseau par rapport à la cage, puis cinq autres repères | Nommer avec « c’est » et « ce sont » · Indiquer la présence avec « il y a » · Situer avec « il est » ou « elle est » |
+| 2 | La description physique | Taille, silhouette, cheveux et visage | Décrire la taille et la silhouette · Décrire les cheveux et les yeux |
+| 3 | Le caractère | Qualités et comportements observables | Être avec un adjectif · Avoir avec un nom de qualité |
+
+Distinguer « sur » (contact) et « au-dessus de » (sans contact dans le dessin). Pour le caractère, partir d’une action observée. Une apparence physique ne permet pas de déduire le caractère.
+
+## Mise en page de référence des fiches autonomes
 
 La version actuelle part des règles, exemples et tableaux du commit [51fee5444](https://github.com/oasi-phuoc/doc-prof/commit/51fee5444). Les fiches partagent la police Andika, le titre centré et les cadres d’Additions. L’en-tête rassemble l’objectif et les mots essentiels. Le texte courant est noir. Les cadres sont noirs et les termes à repérer reprennent la couleur du thème. « Je retiens » synthétise la leçon dans un cadre transparent.
 
