@@ -144,7 +144,7 @@ export const intro: Record<Intro, Lesson> = {
     title: 'La famille',
     goal: 'Je peux présenter mes proches et expliquer les liens entre eux.',
     situation: 'Une nouvelle personne rejoint le groupe. Tu lui présentes les personnes sur une photo de famille.',
-    heading: 'Mon, ma et mes',
+    heading: 'Les déterminants possessifs',
     rule: 'Choisissez le mot qui accompagne le nom. Au singulier, on dit « mon père » et « ma mère ». Au pluriel, on dit « mes parents ». Devant une voyelle, on dit aussi « mon amie ».',
     phrases: [['Qui est-ce ?', 'C’est ma sœur, Inès.'], ['Et lui, c’est qui ?', 'C’est mon frère, Léo.'],
       ['Qui sont ces deux personnes ?', 'Ce sont mes parents.'], ['C’est ta mère ?', 'Oui, c’est ma mère.'],

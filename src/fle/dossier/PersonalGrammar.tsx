@@ -1,48 +1,9 @@
-import type { ReactNode } from 'react'
-import './personal-grammar.css'
+import { Scene, Forms, Change, Remember } from './TheorySections'
 
 const fle='/lib/images/grammaire/fle/'
 const gestures='/lib/images/grammaire/falc/etre/'
 const jobsFolder=fle+'identite/'
 const countries='/lib/images/vocabulaire/pays/'
-
-type Example = [left:ReactNode,right:ReactNode]
-type Comparison = [before:ReactNode,after:ReactNode]
-
-function Scene({src,alt,children}:{src:string,alt:string,children:ReactNode}) {
-  return <div className="fd-note fg-scene">
-    <img src={src+'.webp'} alt={alt}/>
-    <div>{children}</div>
-  </div>
-}
-
-function Forms({head,rows}:{head:[string,string],rows:Example[]}) {
-  return <section>
-    <h3>Les expressions à mémoriser</h3>
-    <table className="fg-forms">
-      <thead><tr>{head.map(s=><th key={s} scope="col">{s}</th>)}</tr></thead>
-      <tbody>{rows.map(([left,right],i)=><tr key={i}>
-        <th scope="row">{left}</th><td>{right}</td>
-      </tr>)}</tbody>
-    </table>
-  </section>
-}
-
-// Les deux exemples restent côte à côte. Le gras signale aussi le changement
-// sur une photocopie en noir et blanc.
-function Change({title,rule,rows}:{title:string,rule:ReactNode,rows:Comparison[]}) {
-  return <section className="fg-change">
-    <h3>{title}</h3>
-    <p>{rule}</p>
-    {rows.map(([before,after],i)=><div key={i}>
-      <span>{before}</span><span aria-hidden="true">→</span><span>{after}</span>
-    </div>)}
-  </section>
-}
-
-function Remember({children}:{children:ReactNode}) {
-  return <div className="fd-note fg-remember"><h3>Je retiens</h3>{children}</div>
-}
 
 function Subjects({index}:{index:number}) {
   if (index===0) return <>

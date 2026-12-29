@@ -26,6 +26,7 @@ export function dossierPages(base: PageConfig, lesson: Course, unit: string, set
 }
 
 export function stepId(step: Step) {
+  if (step.notion) return step.part + '-' + step.notion
   if (step.verb) return step.part + '-verb'
   if (step.session) return step.part + '-session-' + step.session.tasks.map(t => t.id + '.' + t.batch).join('-')
   return step.part + '-' + (step.map ? 'map' : step.practice ?? step.index)

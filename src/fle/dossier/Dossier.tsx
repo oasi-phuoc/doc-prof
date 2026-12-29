@@ -32,6 +32,8 @@ import { comprehension, groupUrl } from '../vocabulaire/groupe'
 import { Ecoute } from './Ecoute'
 import { DossierScene } from '../a2/DossierScene'
 import { PersonalGrammar } from './PersonalGrammar'
+import { FamilyGrammar } from './FamilyGrammar'
+import { notionFor } from './notions'
 import { lessonSituations, situationBanks } from '../grammaire/banks'
 import { IdentityVerbs } from '../grammaire/ExercicesIdentite'
 import { Practice } from '../grammaire/Practice'
@@ -86,6 +88,8 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   if (options.origin) return frame(<Origine mode={options.origin} seed={draw ?? 0} batch={face.grammarBatch} correction={correction}/>)
   if (options.etre) return frame(<EtreExercise jobs={unit==='metiers'} batch={face.grammarBatch} format={options.etre} correction={correction}
     seed={draw ?? 0} quantity={options.practiceQuantity}/>)
+  const notion = part === 'theorie' && notionFor(unit, face.notion)
+  if (notion) return frame(<FamilyGrammar notion={notion[0]} title={notion[1]}/>)
   if (part === 'theorie' && (unit === 'nationalites' || unit === 'metiers')) {
     return frame(<PersonalGrammar jobs={unit === 'metiers'} verb={face.verb} index={index}/>)
   }

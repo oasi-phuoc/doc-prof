@@ -1,5 +1,6 @@
 import { identityOrder } from './entrainement/plan'
 import { originLabels } from './dossier/parcours'
+import { notionsFor } from './dossier/notions'
 import { etreFormats, verbLabel, type EtreFormat } from './grammaire/etre'
 import { ready, titles as fideTitles, situationsFor } from './fide/catalogue'
 import { greetingExercises, greetingUnit, greetingTheory, subjectPage } from './salutations'
@@ -99,12 +100,16 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     return items
   }
   const first = chapter(unit)
+  const notions = notionsFor(unit)
   const heading = first?.heading === 'Les expressions à retenir' ? objectives.get(unit)?.goal ?? first.heading : first?.heading ?? 'Grammaire'
   const courseB1 = lessonB1(topic)
   // Dans les leçons, le compteur PO est le seul accès aux jeux illustrés.
   // Conserver l’ancien support quand on rouvre une fiche qui l’utilisait.
-  const visible = types.filter(t => !(first || courseB1) || t.kind !== 'skill' || t.skill !== 'PO'
-    || (!block.fleDossier && t.id === block.exerciseType))
+  const visible = types.filter(t => {
+    if (!block.fleDossier && t.id === block.exerciseType) return true
+    if (notions && t.kind === 'page' && t.page === 'theory') return false
+    return !(first || courseB1) || t.kind !== 'skill' || t.skill !== 'PO'
+  })
   const items: FleOption[] = visible.filter(t=>!['nationalites','metiers'].includes(unit) ||
     t.category!=='Grammaire' || t.kind==='page' && (t.accord || t.page==='theory' || t.page==='verbs')).map(type => ({
     id:type.id, label:type.label, type, category:type.category, section:sectionFor(type,heading),
@@ -178,7 +183,15 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   if (plan(lesson,unit,{part:'vocabulaire'}).some(s => s.application)) {
     add('application','Application en situation',situationCategory,'Application du vocabulaire',{part:'vocabulaire',view:'application'})
   }
-  add('theorie',verb ? 'Le masculin et le féminin' : parts.theorie,'Grammaire',heading,{part:'theorie',...grammarVersion(unit)})
+  if (notions) {
+    const start = items.length
+    notions.forEach(([notion,label],index) => {
+      add(index ? 'theorie-'+notion : 'theorie',label,'Grammaire',heading,
+        {part:'theorie',step:{part:'theorie',notion,index:0,count:1}})
+    })
+    const position = items.findIndex(i => i.category === 'Grammaire')
+    items.splice(position,0,...items.splice(start))
+  } else add('theorie',verb ? 'Le masculin et le féminin' : parts.theorie,'Grammaire',heading,{part:'theorie',...grammarVersion(unit)})
   if (verb) {
     const position=items.findIndex(i=>i.category==='Grammaire' && i.section===heading)
     items.splice(position,0,items.pop()!)
@@ -223,6 +236,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
 
 function activeChoice(items:FleOption[], block:ExerciseBlock) {
   const d = block.fleDossier
+  if (d?.step?.notion) return items.find(item => item.options?.step?.notion === d.step?.notion)
   if (d?.origin) return items.find(i=>i.options?.origin===d.origin)
   if (d?.etre) return items.find(i=>i.options?.etre===d.etre)
   if (d?.step?.verb && d.part==='grammaire' && items.some(i=>i.options?.etre)) return items.find(i=>i.options?.etre==='choix')

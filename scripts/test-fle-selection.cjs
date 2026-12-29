@@ -541,12 +541,15 @@ test('A1 et A2 · le dossier proposé commence par les objectifs puis 15 cartes 
     const opening=pages.slice(0,5).map(p=>p.fleDossier.view ?? p.fleDossier.part)
     assert.deepEqual(opening.filter(part=>part!=='vocabulaire').slice(0,3),['objectifs','lexique','explanation'],unit)
     assert.equal(pages.filter(p=>p.fleDossier.part==='grammaire').length,grammar.length,unit)
-    assert.equal(pages.filter(p=>p.fleDossier.part==='theorie').length,unit==='nationalites'?3:unit==='metiers'?2:1,unit)
+    const notions = get('fle/dossier/notions').notionsFor(unit)
+    const theoryPages = pages.filter(p=>p.fleDossier.part==='theorie')
+    assert.equal(theoryPages.length,notions?.length ?? (unit==='nationalites'?3:unit==='metiers'?2:1),unit)
     const theory=pages[pages.findIndex(p=>p.fleDossier.part==='grammaire')-1]
     assert.equal(theory.fleDossier.part,'theorie',unit)
     const face=buildWorksheets([theory],37)[0].items[0].flePage.dossier
     const rule=renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face,correction:false}))
     if (unit==='nationalites') assert.match(rule,/Je viens/); else if (unit==='metiers') assert.ok(rule.includes('Le verbe '),unit)
+    else if (notions) assert.ok(rule.includes('<h2>'+notions.at(-1)[1]+'</h2>'),unit)
     else assert.ok(rule.includes(renderToStaticMarkup(situationBanks.get(unit)?.rule ?? chapter(unit).rule)),unit)
     const [intro,lexicon] = buildWorksheets([pages[0],pages.find(p=>p.fleDossier.view==='lexique')],37).map(page=>page.items[0].flePage.dossier)
     for (const correction of [false,true]) {

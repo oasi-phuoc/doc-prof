@@ -20,6 +20,7 @@ import { isTask, type PracticeUnit } from './pratique'
 import { isInvitationUnit, type InvitationUnit } from './invitations'
 import { homeLessons, type HomeUnit } from './logement'
 import { intro, subthemes, type Intro } from './debut'
+import { notionFor, notionsFor, type Notion } from './notions'
 
 export type Word = { word: string, literal?: boolean, image?: string, audio?: string, note?: string, clue?: string, question?: string }
 export const parts = {
@@ -46,7 +47,7 @@ export type Options = {
   lexiconGroup?: number, group?: number, step?: Step, draw?: number, draws?: Record<string, number>,
   training?: Training, view?: 'explanation' | 'lexique' | 'match' | 'practice' | 'application' | 'map',
 }
-export type Step = { vocabularyBatch?: import('../grammaire/questions').GrammarBatch, verb?: boolean, grammarBatch?: import('../grammaire/questions').GrammarBatch, cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
+export type Step = { notion?: Notion, vocabularyBatch?: import('../grammaire/questions').GrammarBatch, verb?: boolean, grammarBatch?: import('../grammaire/questions').GrammarBatch, cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
 export type Face = Step & { unit: string, options: Options }
 
 export const originLabels = {
@@ -56,6 +57,10 @@ export const originLabels = {
 }
 
 export function stepTitle(step: Step & {options?:Options,unit?:string}) {
+  if (step.part === 'theorie' && step.unit) {
+    const notion = notionFor(step.unit, step.notion)
+    if (notion) return notion[1]
+  }
   if (step.options?.origin) return originLabels[step.options.origin]
   if (step.options?.etre) return verbLabel(step.options.etre,step.unit)
   if (step.options?.greeting) return greetingPages.find(([key])=>key===step.options!.greeting)![1]
@@ -264,6 +269,10 @@ export function plan(lesson: Course, unit: string, options: Options): Step[] {
   const application = isTask(unit) || isInvitationUnit(unit) ? unit
     : Object.hasOwn(homeLessons, unit) ? unit as HomeUnit : undefined
   return (Object.keys(parts) as Part[]).filter(p => options.part === 'all' || p === options.part).flatMap(part => {
+    if (part === 'theorie' && options.part === 'all') {
+      const pages = notionsFor(unit)
+      if (pages) return pages.map(([notion]): Step => ({ part, notion, index:0, count:1 }))
+    }
     if (options.part === 'all' && (unit === 'nationalites' || unit === 'metiers') &&
         (part === 'theorie' || part === 'grammaire')) {
       // Les deux passages produisent chacun la règle puis sa mise en pratique.
