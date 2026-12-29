@@ -83,6 +83,20 @@ def spoken(text):
     return text if text[-1] in ".?!" else text + "."
 
 
+def narration(text, model):
+    if model == TOM:
+        # Prononciation des noms propres, des lieux romands et des sigles.
+        forms = {
+            "Monthey": "Montè", "Pully": "Pu-ly", "Renens": "Renan", "Idris": "Idrisse",
+            "Yanis": "Yanisse", "Jonas": "Jonasse", "Khaled": "Khalède", "Maëlle": "Ma-ëlle",
+            "Kateryna": "Katérina", "Maya": "Maïa", "Kate": "Kèïte", "Amir": "A mir",
+            "SMS": "ès èm ès", "USB": "u ès bé", "pull": "pulle,",
+        }
+        text = re.sub(r"\b\w+\b", lambda m: forms.get(m[0], m[0]), text)
+        text = re.sub(r"\b21\s*h\b", "vingt et une heures", text)
+    return spoken(text)
+
+
 def load_second_voice(directory):
     from kokoro_onnx import Kokoro
 
@@ -212,7 +226,7 @@ def render(item, output, voice, second, inverse, model, mixed, cast=None):
     else:
         rate = voice.config.sample_rate
         audio = []
-        for part in synthesize(voice, spoken(text), model):
+        for part in synthesize(voice, narration(text, model), model):
             if audio:
                 audio.append(np.zeros(int(rate * 0.18), dtype="float32"))
             audio.append(part.audio_float_array)
