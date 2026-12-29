@@ -1,3 +1,4 @@
+import illustrated from './illustrated.json'
 import records from './missions.json'
 import additions from './propositions.json'
 
@@ -56,8 +57,9 @@ for (const [unit,group] of Object.entries(records)) {
   ready[unit]=ids
 }
 
-// Enlever un identifiant du lot quand ses huit images ont été intégrées et contrôlées.
+// Les huit fichiers d’une mission sont activés ensemble après contrôle.
 export const withoutArt = new Set<Parcours>(['canari', ...missions.keys()])
+for (const id of illustrated) withoutArt.delete(id as Parcours)
 
 // Projet initial de chaque sous-thème. Les projets ne créent aucune page vide.
 const projects: Record<string,string> = {

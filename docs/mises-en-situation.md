@@ -34,7 +34,7 @@ Dans les paramètres de l’activité, choisissez l’un des trois imprévus ou 
 
 ## Suivi de la refonte
 
-22 parcours distincts disposent de leurs illustrations. Certains se retrouvent dans plusieurs sous-thèmes. Le catalogue compte donc 25 entrées illustrées. [Suivi des cinq missions des Nationalités](grammaire/mises-en-situation-nationalites.md).
+Le tableau ci-dessous indique les missions illustrées par la mention « Disponible ». Certains parcours se retrouvent dans plusieurs sous-thèmes. [Suivi des cinq missions des Nationalités](grammaire/mises-en-situation-nationalites.md).
 
 - **Salutations** — Cinq missions. Vérifier le choix entre « tu » et « vous », la personne à qui l’on parle et la suite donnée à l’échange.
 - **Identité** — Cinq missions. Le partenaire vérifie une donnée utile, par exemple le numéro de badge en cas d’homonymie. Les coordonnées utilisées sont fictives.
@@ -44,7 +44,7 @@ Dans les paramètres de l’activité, choisissez l’un des trois imprévus ou 
 
 Pour la suite, conserver les identifiants et les situations distinctes. Tester en classe l’autonomie du groupe et noter les aides réellement utiles. Le choix du support sonore et la sélection des feuilles restent à développer.
 
-## Parcours disponibles
+## Parcours illustrés de référence
 
 - **Les salutations** — Saluer à l’école (2 × 90 min)
 - **Les salutations** — Accueillir un visiteur (2 × 90 min)
@@ -117,7 +117,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. La description du lieu | Situer des objets avec c’est, il y a et il est | Aider un ami à retrouver son oiseau | Texte prêt |
+| 1. La description du lieu | Situer des objets avec c’est, il y a et il est | Aider un ami à retrouver son oiseau | Disponible |
 | | | Expliquer où poser les cartons après un déménagement | Texte prêt |
 | | | Retrouver une clé grâce à un message vocal | Texte prêt |
 | | | Guider un voisin vers la bonne boîte aux lettres | Texte prêt |

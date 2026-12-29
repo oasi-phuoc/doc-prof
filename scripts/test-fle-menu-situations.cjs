@@ -292,7 +292,11 @@ catalogueRows.forEach((row,index)=>assert.deepEqual(row.split('|').slice(2,5).ma
 console.log(expected.length,'situations vérifiées, dont',unique.size,'à concevoir')
 
 const { lessons } = load(root + '/src/fle/fide/salutations')
-const { situationsA1 } = require('../docs/grammaire/illustrations-fle.json')
+const registry = require('../docs/grammaire/illustrations-fle.json')
+const { situationsA1 } = registry
+const illustrated = require('../src/fle/fide/illustrated.json')
+assert.equal(new Set(illustrated).size,illustrated.length)
+for (const id of illustrated) assert.ok(id === 'canari' || missions.has(id),id)
 const { ateliers } = load(root + '/src/fle/fide/atelier')
 const { greetingWords } = load(root + '/src/fle/salutations')
 const originals = new Set()
@@ -330,17 +334,17 @@ for (const [id,lesson] of Object.entries(workshops)) {
     assert.deepEqual([...order].sort(),[1,2,3,4])
   }
   for (const [options,answer] of lesson.listen.sounds) assert.ok(options.split(' / ').includes(answer))
-  if (withoutArt.has(id)) {
+  if (missions.has(id) || id==='canari') {
     assert.equal(new Set(lesson.scenes).size,4)
     const m=missions.get(id)?.item
     if (m) {
       assert.notEqual(m.answer,m.alternative,id)
       for(const field of [m.question,m.answer,m.alternative,m.detail]) assert.ok(field && lesson.listen.script.includes(field),id)
     }
-    continue
   }
+  if (withoutArt.has(id)) continue
   for (const n of [1,2,3,4,'a','b','c','transfert']) {
-    const hash=situationsA1[id+'-'+n]
+    const hash=registry['situations'+scenarios[id].level][id+'-'+n]
     assert.match(hash,/^[0-9a-f]{64}$/)
     assert.ok(!originals.has(hash),id+'-'+n)
     originals.add(hash)

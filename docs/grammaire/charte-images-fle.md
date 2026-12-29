@@ -42,7 +42,19 @@ Dans le [registre des originaux](illustrations-fle.json), classez le dessin sous
 
 Pour les parcours de la rubrique **Mise en situation**, gardez un décor complet comme dans Achats et Transport. Les autres illustrations conservent la règle de transparence. Montrez les gestes, les interlocuteurs et des indices de lieu qui permettent de remettre les étapes dans l’ordre. Le décor reste secondaire.
 
-Générez quatre scènes paysage 4:3 séparément. Conservez personnages, tenues et accessoires d’une scène à l’autre. Excluez le texte intégré, les bulles et les numéros. Réutilisez la même scène pour l’écoute et les corrigés correspondants. Conservez l’empreinte du PNG original sous `situationsA1` et exportez chaque scène en WebP dans `public/lib/images/fle/fide/`.
+Générez quatre scènes paysage 4:3 séparément. Conservez personnages, tenues et accessoires d’une scène à l’autre. Excluez le texte intégré, les bulles et les numéros. Réutilisez la même scène pour l’écoute et les corrigés correspondants. Conservez l’empreinte du PNG original sous `situationsA1`, `situationsA2` ou `situationsB1` selon le niveau et exportez chaque scène en WebP dans `public/lib/images/fle/fide/`.
+
+### Intégrer une mise en situation
+
+Pour les nouvelles missions, utiliser comme repère de style la [scène d’Ana et Marc](../../public/lib/images/fle/fide/canari-2.webp). Pour chaque histoire, commencer par la scène qui réunit les interlocuteurs. Se servir de cette image pour les autres scènes et les cartes A et B. Comparer les visages, les tenues, les objets et le décor. Vérifier chaque indice par rapport au dialogue et au corrigé.
+
+Conserver les huit originaux dans un dossier hors du site. Les nommer avec l’identifiant suivi de `-1.png`, `-2.png`, `-3.png`, `-4.png`, `-a.png`, `-b.png`, `-c.png` et `-transfert.png`. Le script ci-dessous liste les missions encore en texte seul. Avec un identifiant et un dossier, il vérifie les formats et les doublons, produit les WebP avec ImageMagick et inscrit les empreintes par niveau avant d’activer la mission.
+
+```sh
+node scripts/import-fle-situation.cjs
+node scripts/import-fle-situation.cjs canari /chemin/vers/les/originaux
+node scripts/test-fle-menu-situations.cjs
+```
 
 ## Selon l’exercice
 
