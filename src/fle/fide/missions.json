@@ -790,5 +790,130 @@
     {"id": "atelier-a2-l15-3", "title": "Vérifier quels documents transmettre avant les soins", "question": "Quel document envoyer avant les soins ?", "answer": "Le devis signé", "alternative": "Une facture de transport", "detail": "Le cabinet attend notre accord"},
     {"id": "atelier-a2-l15-4", "title": "Organiser le retour avec un accompagnant", "question": "Qui vient vous chercher après la visite ?", "answer": "Mon voisin", "alternative": "Un chauffeur du cabinet", "detail": "Il sera devant la porte à midi"},
     {"id": "atelier-a2-l15-5", "title": "Faire préciser les consignes avant un contrôle", "question": "Que dois-je faire préciser avant le contrôle ?", "answer": "Les consignes du dentiste", "alternative": "Le prix du parking", "detail": "Je préfère les recevoir par écrit"}
+  ],
+  "parcoursSanteA2": [
+    {"id": "atelier-parcoursSanteA2-1", "title": "Fixer un point de rencontre pour courir", "question": "Où commence la course du mercredi ?", "answer": "Au kiosque du parc", "alternative": "À la gare", "detail": "Nous faisons un tour du lac"},
+    {"id": "atelier-parcoursSanteA2-2", "title": "Décrire son ancien parcours pour le retrouver", "question": "Par où passait ton ancien parcours ?", "answer": "Le long du canal", "alternative": "Au centre-ville", "detail": "Je traversais deux petits ponts"},
+    {"id": "atelier-parcoursSanteA2-3", "title": "Former des groupes selon le rythme habituel", "question": "Dans quel groupe courais-tu ?", "answer": "Avec le groupe lent", "alternative": "Avec les plus rapides", "detail": "Je faisais des pauses régulières"},
+    {"id": "atelier-parcoursSanteA2-4", "title": "Expliquer au club pourquoi un sentier est moins fréquenté", "question": "Pourquoi les membres évitent-ils ce sentier ?", "answer": "Le pont est en travaux", "alternative": "Le parcours est trop court", "detail": "Avant, on pouvait traverser la rivière"},
+    {"id": "atelier-parcoursSanteA2-5", "title": "Raconter ses débuts pour rassurer un nouveau coureur", "question": "Quelle distance faisais-tu au début ?", "answer": "Un kilomètre", "alternative": "Dix kilomètres", "detail": "J’alternais marche et course"}
+  ],
+  "a2-l16": [
+    {"id": "atelier-a2-l16-1", "title": "Prévenir son entraîneur d’une blessure", "question": "Pourquoi manqueras-tu la séance ?", "answer": "Je me suis blessé à la cheville", "alternative": "Je pars en voyage", "detail": "Je préviens le club avant le cours"},
+    {"id": "atelier-a2-l16-2", "title": "Comparer deux programmes avec son ancien entraîneur", "question": "Qu’est-ce qui a changé dans le programme ?", "answer": "Deux séances au lieu de quatre", "alternative": "Une séance supplémentaire", "detail": "Le nouveau groupe s’entraîne moins souvent"},
+    {"id": "atelier-a2-l16-3", "title": "Adapter ses séances après un changement d’horaires", "question": "Quand peux-tu t’entraîner maintenant ?", "answer": "Le samedi matin", "alternative": "Le mardi soir", "detail": "Je travaille le soir en semaine"},
+    {"id": "atelier-a2-l16-4", "title": "Préparer une reprise progressive avec le club", "question": "Quelle séance le club propose-t-il pour la reprise ?", "answer": "Le cours court du lundi", "alternative": "La compétition de dimanche", "detail": "Le groupe reprend doucement"},
+    {"id": "atelier-a2-l16-5", "title": "Expliquer au groupe pourquoi abandonner une ancienne routine", "question": "Pourquoi changer notre routine du matin ?", "answer": "Le stade ouvre plus tard", "alternative": "Le groupe est complet", "detail": "Nous attendions souvent devant la grille"}
+  ],
+  "coursesA2": [
+    {"id": "atelier-coursesA2-1", "title": "Respecter un budget pour un repas de groupe", "question": "Quel est le budget pour quatre repas ?", "answer": "Quarante francs", "alternative": "Soixante francs", "detail": "Chacun donne dix francs"},
+    {"id": "atelier-coursesA2-2", "title": "Remplacer un produit cher pour tenir le budget", "question": "Comment réduire le prix des courses ?", "answer": "Choisir les pommes locales", "alternative": "Acheter des fruits exotiques", "detail": "Les pommes sont en promotion"},
+    {"id": "atelier-coursesA2-3", "title": "Ajuster les quantités pour éviter le gaspillage", "question": "Combien de pains acheter finalement ?", "answer": "Deux", "alternative": "Quatre", "detail": "La moitié des invités ne vient plus"},
+    {"id": "atelier-coursesA2-4", "title": "Répartir les achats pour gagner du temps", "question": "Qui s’occupe des légumes ?", "answer": "Sami au marché", "alternative": "Léa au supermarché", "detail": "Léa achète les boissons"},
+    {"id": "atelier-coursesA2-5", "title": "Choisir des conditionnements faciles à transporter", "question": "Quel format choisir sans voiture ?", "answer": "Deux petits sacs", "alternative": "Une caisse de vingt kilos", "detail": "Nous devons rentrer à pied"}
+  ],
+  "a2-l17": [
+    {"id": "atelier-a2-l17-1", "title": "Signaler une allergie à la cantine", "question": "Quelle allergie faut-il signaler au cuisinier ?", "answer": "Une allergie aux arachides", "alternative": "Une préférence pour le riz", "detail": "Je dois vérifier la composition avant de commander"},
+    {"id": "atelier-a2-l17-2", "title": "Faire confirmer les ingrédients d’une sauce par la cuisine", "question": "Qui peut confirmer la composition de la sauce ?", "answer": "La personne qui l’a préparée", "alternative": "Un autre client", "detail": "Le menu ne donne pas tous les ingrédients"},
+    {"id": "atelier-a2-l17-3", "title": "Choisir un dessert adapté après lecture des étiquettes", "question": "Quel dessert porte la mention sans lactose ?", "answer": "Le sorbet au citron", "alternative": "La glace au lait", "detail": "La mention figure sur le premier pot"},
+    {"id": "atelier-a2-l17-4", "title": "Rédiger une fiche des ingrédients pour un buffet", "question": "Que faut-il indiquer pour la tarte ?", "answer": "Tous les ingrédients, y compris les œufs", "alternative": "Le prix seulement", "detail": "Les invités doivent connaître la recette"},
+    {"id": "atelier-a2-l17-5", "title": "Demander une substitution et en expliquer la raison", "question": "Pourquoi remplacer le beurre par de l’huile ?", "answer": "Pour un repas végétalien", "alternative": "Pour changer la couleur", "detail": "Nous évitons les produits animaux"}
+  ],
+  "loyersA2": [
+    {"id": "atelier-loyersA2-1", "title": "Comparer deux loyers charges comprises", "question": "Quel logement revient moins cher au total ?", "answer": "Celui à mille francs tout compris", "alternative": "Celui à 950 francs sans charges", "detail": "Le second ajoute cent francs de charges"},
+    {"id": "atelier-loyersA2-2", "title": "Négocier une réduction en citant un logement comparable", "question": "Quelle baisse demandez-vous ?", "answer": "Cinquante francs par mois", "alternative": "Cent francs par an", "detail": "Le studio voisin coûte cinquante francs de moins"},
+    {"id": "atelier-loyersA2-3", "title": "Calculer l’effet des charges sur le classement des offres", "question": "Quelle offre passe en première position avec les charges ?", "answer": "La deuxième offre", "alternative": "La première offre", "detail": "La première passe de 900 à 1100 francs et la seconde reste à 1000"},
+    {"id": "atelier-loyersA2-4", "title": "Conseiller un couple entre surface et prix", "question": "Quel logement choisir avec un budget de 1200 francs ?", "answer": "Le deux-pièces à 1150 francs", "alternative": "Le trois-pièces à 1400 francs", "detail": "La petite surface suffit au couple"},
+    {"id": "atelier-loyersA2-5", "title": "Contester une différence de loyer entre deux chambres", "question": "Pourquoi demander une explication sur les loyers ?", "answer": "Les chambres identiques ont des prix différents", "alternative": "Une chambre a un balcon", "detail": "Les deux font douze mètres carrés"}
+  ],
+  "a2-l18": [
+    {"id": "atelier-a2-l18-1", "title": "Choisir un logement proche du travail", "question": "Quel appartement réduit le trajet ?", "answer": "Celui près de l’usine", "alternative": "Celui du village", "detail": "On arrive au travail en huit minutes"},
+    {"id": "atelier-a2-l18-2", "title": "Comparer vélo et bus pour arriver à un cours", "question": "Quel moyen est plus rapide pour le cours ?", "answer": "Le vélo", "alternative": "Le bus", "detail": "Le bus met dix minutes de plus"},
+    {"id": "atelier-a2-l18-3", "title": "Fixer un rendez-vous à temps de trajet égal", "question": "Où nous retrouver à mi-chemin ?", "answer": "À la place Centrale", "alternative": "Chez toi", "detail": "Nous avons chacun quinze minutes de trajet"},
+    {"id": "atelier-a2-l18-4", "title": "Choisir un itinéraire accessible malgré un détour", "question": "Quel chemin est accessible malgré les travaux ?", "answer": "Le détour par la rampe", "alternative": "Le raccourci par l’escalier", "detail": "La rampe ajoute cinq minutes"},
+    {"id": "atelier-a2-l18-5", "title": "Justifier un changement d’horaire après des travaux", "question": "Pourquoi prendre le bus plus tôt ?", "answer": "Les travaux allongent le trajet", "alternative": "Le bureau ouvre plus tôt", "detail": "Le pont est fermé depuis lundi"}
+  ],
+  "pauseA2": [
+    {"id": "atelier-pauseA2-1", "title": "Demander une pause pendant une discussion tendue", "question": "De combien de temps avez-vous besoin ?", "answer": "De dix minutes de pause", "alternative": "De toute la journée", "detail": "Je voudrais reprendre la discussion au calme"},
+    {"id": "atelier-pauseA2-2", "title": "Convenir d’un signal pour interrompre une dispute", "question": "Quel geste utilisons-nous pour faire une pause ?", "answer": "Lever la main", "alternative": "Montrer la porte", "detail": "Chacun peut demander un arrêt"},
+    {"id": "atelier-pauseA2-3", "title": "Proposer de reprendre un échange par écrit", "question": "Comment poursuivre sans nous interrompre ?", "answer": "Par écrit dans un message commun", "alternative": "En parlant en même temps", "detail": "Nous voulons lire chaque avis"},
+    {"id": "atelier-pauseA2-4", "title": "Préparer une reprise de dialogue avec un médiateur", "question": "Qui nous aidera à reprendre la discussion ?", "answer": "Une médiatrice neutre", "alternative": "Un seul des deux voisins", "detail": "Chacun aura le même temps de parole"}
+  ],
+  "a2-l19": [
+    {"id": "atelier-a2-l19-1", "title": "Trouver un endroit tranquille pour étudier", "question": "Où puis-je travailler sans bruit ?", "answer": "Dans la salle de lecture", "alternative": "Au café", "detail": "Les conversations y sont interdites"},
+    {"id": "atelier-a2-l19-2", "title": "Demander au personnel de réserver un espace silencieux pour un examen", "question": "Combien de temps réserver la salle silencieuse ?", "answer": "Deux heures", "alternative": "Une demi-heure", "detail": "L’examen va de neuf à onze heures"},
+    {"id": "atelier-a2-l19-3", "title": "Réserver un bureau pour un appel confidentiel", "question": "Où passer mon appel confidentiel ?", "answer": "Dans le bureau fermé", "alternative": "À la réception", "detail": "La conversation est privée"},
+    {"id": "atelier-a2-l19-4", "title": "Convenir de plages silencieuses en colocation", "question": "Quand faut-il éviter le bruit chez nous ?", "answer": "Entre vingt-deux et sept heures", "alternative": "Après midi uniquement", "detail": "Une colocataire se lève très tôt"},
+    {"id": "atelier-a2-l19-5", "title": "Proposer de déplacer une répétition dans une autre salle", "question": "Où déplacer la répétition ?", "answer": "Dans la salle de musique", "alternative": "Dans le couloir", "detail": "La salle est isolée du bruit"}
+  ],
+  "orientationA2": [
+    {"id": "atelier-orientationA2-1", "title": "Demander un entretien d’orientation", "question": "Quel rendez-vous souhaitez-vous ?", "answer": "Un entretien d’orientation", "alternative": "Une inscription définitive", "detail": "Je voudrais changer de métier"},
+    {"id": "atelier-orientationA2-2", "title": "Faire le bilan des candidatures avec un conseiller", "question": "Combien de candidatures ont reçu une réponse ?", "answer": "Deux sur cinq", "alternative": "Les cinq", "detail": "Trois employeurs n’ont pas encore écrit"},
+    {"id": "atelier-orientationA2-3", "title": "Sélectionner deux métiers parmi les pistes proposées", "question": "Quels métiers souhaitez-vous découvrir ?", "answer": "La vente et la cuisine", "alternative": "La mécanique et la peinture", "detail": "J’aime le contact et les produits frais"},
+    {"id": "atelier-orientationA2-4", "title": "Demander des journées d’observation à plusieurs entreprises", "question": "Que demandez-vous aux deux entreprises ?", "answer": "Une journée d’observation dans chacune", "alternative": "Un contrat immédiat", "detail": "Je voudrais comparer les métiers"},
+    {"id": "atelier-orientationA2-5", "title": "Recenser les compétences réutilisables dans le nouveau métier", "question": "Quelle compétence de votre ancien poste sera utile ?", "answer": "L’accueil du public", "alternative": "La conduite de camion", "detail": "Je veux travailler à la réception"}
+  ],
+  "a2-l20": [
+    {"id": "atelier-a2-l20-1", "title": "Concilier un cours du soir et son travail", "question": "Quel cours pouvez-vous suivre après le travail ?", "answer": "Le groupe de dix-neuf heures", "alternative": "Le groupe de seize heures", "detail": "Je termine mon service à dix-sept heures"},
+    {"id": "atelier-a2-l20-2", "title": "Vérifier le nombre de places encore libres", "question": "Combien de places sont encore disponibles ?", "answer": "Trois sur quinze", "alternative": "Douze sur quinze", "detail": "Douze inscriptions sont confirmées"},
+    {"id": "atelier-a2-l20-3", "title": "Prévoir un rattrapage pour les séances manquées", "question": "Comment rattraper les deux cours manqués ?", "answer": "Rejoindre le groupe du samedi", "alternative": "Recommencer toute l’année", "detail": "Les mêmes leçons sont proposées le week-end"},
+    {"id": "atelier-a2-l20-4", "title": "Choisir le nombre de modules selon son budget", "question": "Combien de modules puis-je payer avec 300 francs ?", "answer": "Deux modules", "alternative": "Trois modules", "detail": "Chaque module coûte 150 francs"},
+    {"id": "atelier-a2-l20-5", "title": "Organiser le partage des trajets après les cours", "question": "Comment partager les retours en voiture ?", "answer": "Conduire chacun une semaine", "alternative": "Toujours prendre ma voiture", "detail": "Nous suivons le même cours"}
+  ],
+  "boulangerieA2": [
+    {"id": "atelier-boulangerieA2-1", "title": "Demander un stage à la boulangerie du quartier", "question": "Quelle durée de stage souhaitez-vous ?", "answer": "Deux semaines en boulangerie", "alternative": "Un an à la vente", "detail": "Je veux découvrir la fabrication du pain"},
+    {"id": "atelier-boulangerieA2-2", "title": "Distinguer les machines déjà utilisées de celles à découvrir", "question": "Quelle machine connaissez-vous déjà ?", "answer": "La balance électronique", "alternative": "Le pétrin", "detail": "Je n’ai jamais utilisé le pétrin"},
+    {"id": "atelier-boulangerieA2-3", "title": "Demander une démonstration avant une première tâche", "question": "Que souhaitez-vous voir avant de commencer ?", "answer": "Comment le tuteur façonne le pain", "alternative": "Comment fermer le magasin", "detail": "C’est ma première matinée au fournil"},
+    {"id": "atelier-boulangerieA2-4", "title": "Expliquer au tuteur les gestes qui ne posent plus problème", "question": "Quel geste faites-vous maintenant sans aide ?", "answer": "Peser la farine", "alternative": "Régler le four", "detail": "Je m’entraîne à peser chaque matin"},
+    {"id": "atelier-boulangerieA2-5", "title": "Choisir les tâches à pratiquer en fin de stage", "question": "Que voudriez-vous encore pratiquer ?", "answer": "Former des petits pains", "alternative": "Ranger les sacs", "detail": "Le stage se termine vendredi"}
+  ],
+  "a2-l21": [
+    {"id": "atelier-a2-l21-1", "title": "Téléphoner pour vérifier les conditions d’une offre", "question": "Le poste est-il à plein temps ?", "answer": "Non, à soixante pour cent", "alternative": "À cent pour cent", "detail": "L’annonce prévoit trois jours par semaine"},
+    {"id": "atelier-a2-l21-2", "title": "Répondre à une offre malgré une expérience limitée", "question": "Quelle expérience pouvez-vous présenter ?", "answer": "Un stage de deux mois", "alternative": "Cinq ans de travail", "detail": "Je viens de finir ma formation"},
+    {"id": "atelier-a2-l21-3", "title": "Décliner un poste dont les horaires ne conviennent plus", "question": "Pourquoi refusez-vous finalement le poste ?", "answer": "Les horaires ont changé", "alternative": "Le poste est trop proche", "detail": "Je ne peux plus travailler de nuit"},
+    {"id": "atelier-a2-l21-4", "title": "Rectifier ses disponibilités sur une plateforme", "question": "Quels jours faut-il indiquer sur mon profil ?", "answer": "Du lundi au jeudi", "alternative": "Tous les week-ends", "detail": "Je suis en formation le vendredi"},
+    {"id": "atelier-a2-l21-5", "title": "Proposer une autre date pour une journée d’essai", "question": "Quand pourriez-vous venir pour un essai ?", "answer": "Mardi prochain", "alternative": "Demain", "detail": "J’ai déjà un rendez-vous demain"}
+  ],
+  "candidatureA2": [
+    {"id": "atelier-candidatureA2-1", "title": "Renvoyer une pièce jointe oubliée", "question": "Quel document manquait à mon envoi ?", "answer": "Le CV", "alternative": "La lettre de motivation", "detail": "Je joins le fichier à ce second message"},
+    {"id": "atelier-candidatureA2-2", "title": "Demander un autre canal après un refus du fichier", "question": "Comment transmettre le fichier trop lourd ?", "answer": "Par le portail de recrutement", "alternative": "Dans un nouveau courriel identique", "detail": "La messagerie refuse les gros fichiers"},
+    {"id": "atelier-candidatureA2-3", "title": "Faire remplacer une ancienne version du CV", "question": "Quelle version de mon CV faut-il garder ?", "answer": "Celle de juin", "alternative": "Celle de mars", "detail": "La dernière contient mon nouveau diplôme"},
+    {"id": "atelier-candidatureA2-4", "title": "Signaler une erreur de destinataire et demander la suppression", "question": "Que faire du dossier reçu par erreur ?", "answer": "Le supprimer", "alternative": "Le transférer à toute l’équipe", "detail": "Il contient des informations privées"},
+    {"id": "atelier-candidatureA2-5", "title": "Confirmer la réception après une panne de messagerie", "question": "Avez-vous reçu mon dossier après la panne ?", "answer": "Oui, ce matin", "alternative": "Non, aucun envoi", "detail": "Les deux pièces jointes sont lisibles"}
+  ],
+  "a2-l22": [
+    {"id": "atelier-a2-l22-1", "title": "Se présenter à la réception pour un entretien", "question": "Pourquoi venez-vous à la réception ?", "answer": "Pour un entretien à dix heures", "alternative": "Pour une livraison", "detail": "Madame Rey m’attend"},
+    {"id": "atelier-a2-l22-2", "title": "Justifier son intérêt pour le poste d’accueil", "question": "Qu’est-ce qui vous attire dans ce poste ?", "answer": "Le contact avec les visiteurs", "alternative": "Le travail en solitaire", "detail": "J’aime orienter les personnes"},
+    {"id": "atelier-a2-l22-3", "title": "Prévenir le recruteur d’un retard de train", "question": "Quel retard annoncez-vous au recruteur ?", "answer": "Quinze minutes", "alternative": "Une heure", "detail": "Le train s’est arrêté en chemin"},
+    {"id": "atelier-a2-l22-4", "title": "Demander à déplacer l’entretien et expliquer pourquoi", "question": "Pourquoi déplacer notre entretien ?", "answer": "J’ai un examen ce jour-là", "alternative": "Je retire ma candidature", "detail": "Je suis libre le lendemain"},
+    {"id": "atelier-a2-l22-5", "title": "Expliquer une interruption de parcours au recruteur", "question": "Que faisiez-vous pendant cette interruption ?", "answer": "Une formation en français", "alternative": "Un emploi à plein temps", "detail": "J’ai suivi des cours pendant six mois"}
+  ],
+  "creationA2": [
+    {"id": "atelier-creationA2-1", "title": "Présenter son travail à un recruteur", "question": "Quel travail allez-vous montrer ?", "answer": "Une étagère fabriquée en stage", "alternative": "Un meuble acheté", "detail": "J’ai réalisé le plan et le montage"},
+    {"id": "atelier-creationA2-2", "title": "Réaliser un tutoriel pour un nouvel apprenti", "question": "Par quoi commencer ce tutoriel ?", "answer": "Présenter les matériaux", "alternative": "Montrer uniquement le résultat", "detail": "L’apprenti doit préparer son poste"},
+    {"id": "atelier-creationA2-3", "title": "Légender les étapes d’une création pour une exposition", "question": "Quelle légende correspond à la première photo ?", "answer": "Le dessin du modèle", "alternative": "La livraison", "detail": "On voit un crayon et un plan"},
+    {"id": "atelier-creationA2-4", "title": "Expliquer à un client le délai de fabrication", "question": "Pourquoi faut-il attendre une semaine ?", "answer": "La peinture doit sécher", "alternative": "Le modèle est perdu", "detail": "Je pourrai livrer lundi"},
+    {"id": "atelier-creationA2-5", "title": "Reconstituer avec un collègue l’étape oubliée", "question": "Quelle étape avons-nous oubliée ?", "answer": "Vérifier les dimensions", "alternative": "Emballer le colis", "detail": "La pièce est trop longue"}
+  ],
+  "a2-l23": [
+    {"id": "atelier-a2-l23-1", "title": "Faire préciser le salaire et les horaires", "question": "Quels sont le salaire horaire et la durée du travail ?", "answer": "Vingt-cinq francs pour chaque heure, trente heures par semaine", "alternative": "Vingt francs et quarante heures", "detail": "Le contrat prévoit un temps partiel"},
+    {"id": "atelier-a2-l23-2", "title": "Vérifier le premier bulletin avec la comptabilité", "question": "Quelle ligne du bulletin faut-il vérifier ?", "answer": "Les heures du dimanche", "alternative": "Le nom de la banque", "detail": "Deux dimanches n’apparaissent pas"},
+    {"id": "atelier-a2-l23-3", "title": "Préparer une demande de hausse après la période d’essai", "question": "Pourquoi demander une augmentation ?", "answer": "Je forme maintenant deux collègues", "alternative": "Je veux réduire mes tâches", "detail": "Mes responsabilités ont augmenté"},
+    {"id": "atelier-a2-l23-4", "title": "Faire rectifier des heures supplémentaires oubliées", "question": "Combien d’heures faut-il rajouter ?", "answer": "Trois heures supplémentaires", "alternative": "Treize heures", "detail": "J’ai fait 43 heures au lieu de 40"},
+    {"id": "atelier-a2-l23-5", "title": "Comparer deux propositions avant de donner sa réponse", "question": "Quelle proposition préférez-vous ?", "answer": "La seconde avec des horaires fixes", "alternative": "La première avec des horaires variables", "detail": "Le salaire est identique"}
+  ],
+  "depotA2": [
+    {"id": "atelier-depotA2-1", "title": "Demander les consignes de sécurité au dépôt", "question": "Quel équipement est obligatoire au dépôt ?", "answer": "Les chaussures de sécurité", "alternative": "Les chaussures de ville", "detail": "Le règlement est affiché à l’entrée"},
+    {"id": "atelier-depotA2-2", "title": "Expliquer les zones autorisées et interdites à un collègue", "question": "Quel passage est réservé aux piétons ?", "answer": "Le chemin marqué en jaune", "alternative": "La voie des véhicules", "detail": "Le responsable nous a montré les marques"},
+    {"id": "atelier-depotA2-3", "title": "Signaler deux consignes de stockage incompatibles", "question": "Pourquoi faut-il consulter le responsable ?", "answer": "Deux consignes indiquent des étagères différentes", "alternative": "Il manque une étiquette", "detail": "Nous attendons avant de ranger la caisse"},
+    {"id": "atelier-depotA2-4", "title": "Orienter les livraisons selon le type de marchandise", "question": "Où orienter les produits frais ?", "answer": "Au quai réfrigéré", "alternative": "À la réserve de papier", "detail": "Le service de réception les attend"},
+    {"id": "atelier-depotA2-5", "title": "Clarifier les tâches du matin et celles du soir", "question": "Que faut-il faire à la fin de la journée ?", "answer": "Vérifier les sorties", "alternative": "Ouvrir le dépôt", "detail": "Le contrôle des arrivées se fait le matin"}
+  ],
+  "a2-l24": [
+    {"id": "atelier-a2-l24-1", "title": "Échanger un service avec un collègue", "question": "Quel service veux-tu échanger ?", "answer": "Le mardi matin contre le jeudi soir", "alternative": "Deux services du dimanche", "detail": "J’ai un rendez-vous mardi"},
+    {"id": "atelier-a2-l24-2", "title": "Accepter un remplacement sous condition", "question": "À quelle condition peux-tu me remplacer ?", "answer": "Si je termine avant dix-huit heures", "alternative": "Si je travaille de nuit", "detail": "Je prends le dernier bus à dix-huit heures dix"},
+    {"id": "atelier-a2-l24-3", "title": "Refuser un horaire et proposer une solution au responsable", "question": "Quel horaire proposes-tu à la place ?", "answer": "Le matin dès sept heures", "alternative": "La nuit entière", "detail": "Je suis en cours le soir"},
+    {"id": "atelier-a2-l24-4", "title": "Faire rectifier le planning après un échange mal enregistré", "question": "Quelle erreur reste sur le planning ?", "answer": "Notre échange de mercredi manque", "alternative": "Une personne est en vacances", "detail": "Nos anciens services sont encore affichés"},
+    {"id": "atelier-a2-l24-5", "title": "Organiser une rotation en tenant compte des contraintes de chacun", "question": "Comment répartir les samedis ?", "answer": "Un samedi sur deux chacun", "alternative": "Tous les samedis pour moi", "detail": "Nous voulons le même nombre de week-ends libres"}
   ]
 }

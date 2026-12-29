@@ -870,135 +870,135 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Courir dans le parc | Décrire une habitude sportive à l’imparfait | Fixer un point de rencontre pour courir | À concevoir |
-| | | Décrire son ancien parcours pour le retrouver | À concevoir |
-| | | Former des groupes selon le rythme habituel | À concevoir |
-| | | Expliquer au club pourquoi un sentier est moins fréquenté | À concevoir |
-| | | Raconter ses débuts pour rassurer un nouveau coureur | À concevoir |
-| 2. Changer d’entraînement | Raconter un ancien rythme d’entraînement | Prévenir son entraîneur d’une blessure | À concevoir |
-| | | Comparer deux programmes avec son ancien entraîneur | À concevoir |
-| | | Adapter ses séances après un changement d’horaires | À concevoir |
-| | | Préparer une reprise progressive avec le club | À concevoir |
-| | | Expliquer au groupe pourquoi abandonner une ancienne routine | À concevoir |
+| 1. Courir dans le parc | Décrire une habitude sportive à l’imparfait | Fixer un point de rencontre pour courir | Texte prêt |
+| | | Décrire son ancien parcours pour le retrouver | Texte prêt |
+| | | Former des groupes selon le rythme habituel | Texte prêt |
+| | | Expliquer au club pourquoi un sentier est moins fréquenté | Texte prêt |
+| | | Raconter ses débuts pour rassurer un nouveau coureur | Texte prêt |
+| 2. Changer d’entraînement | Raconter un ancien rythme d’entraînement | Prévenir son entraîneur d’une blessure | Texte prêt |
+| | | Comparer deux programmes avec son ancien entraîneur | Texte prêt |
+| | | Adapter ses séances après un changement d’horaires | Texte prêt |
+| | | Préparer une reprise progressive avec le club | Texte prêt |
+| | | Expliquer au groupe pourquoi abandonner une ancienne routine | Texte prêt |
 
 ## A2 · Manger équilibré
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Les courses pour quatre | Exprimer le but et la conséquence en faisant les courses | Respecter un budget pour un repas de groupe | À concevoir |
-| | | Remplacer un produit cher pour tenir le budget | À concevoir |
-| | | Ajuster les quantités pour éviter le gaspillage | À concevoir |
-| | | Répartir les achats pour gagner du temps | À concevoir |
-| | | Choisir des conditionnements faciles à transporter | À concevoir |
-| 2. Vérifier les ingrédients | Expliquer une précaution ou une décision au restaurant | Signaler une allergie à la cantine | À concevoir |
-| | | Faire confirmer les ingrédients d’une sauce par la cuisine | À concevoir |
-| | | Choisir un dessert adapté après lecture des étiquettes | À concevoir |
-| | | Rédiger une fiche des ingrédients pour un buffet | À concevoir |
-| | | Demander une substitution et en expliquer la raison | À concevoir |
+| 1. Les courses pour quatre | Exprimer le but et la conséquence en faisant les courses | Respecter un budget pour un repas de groupe | Texte prêt |
+| | | Remplacer un produit cher pour tenir le budget | Texte prêt |
+| | | Ajuster les quantités pour éviter le gaspillage | Texte prêt |
+| | | Répartir les achats pour gagner du temps | Texte prêt |
+| | | Choisir des conditionnements faciles à transporter | Texte prêt |
+| 2. Vérifier les ingrédients | Expliquer une précaution ou une décision au restaurant | Signaler une allergie à la cantine | Texte prêt |
+| | | Faire confirmer les ingrédients d’une sauce par la cuisine | Texte prêt |
+| | | Choisir un dessert adapté après lecture des étiquettes | Texte prêt |
+| | | Rédiger une fiche des ingrédients pour un buffet | Texte prêt |
+| | | Demander une substitution et en expliquer la raison | Texte prêt |
 
 ## A2 · Comparer la ville et la campagne
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Comparer deux loyers | Comparer les loyers et les logements | Comparer deux loyers charges comprises | À concevoir |
-| | | Négocier une réduction en citant un logement comparable | À concevoir |
-| | | Calculer l’effet des charges sur le classement des offres | À concevoir |
-| | | Conseiller un couple entre surface et prix | À concevoir |
-| | | Contester une différence de loyer entre deux chambres | À concevoir |
-| 2. Le temps de trajet | Comparer deux temps de trajet | Choisir un logement proche du travail | À concevoir |
-| | | Comparer vélo et bus pour arriver à un cours | À concevoir |
-| | | Fixer un rendez-vous à temps de trajet égal | À concevoir |
-| | | Choisir un itinéraire accessible malgré un détour | À concevoir |
-| | | Justifier un changement d’horaire après des travaux | À concevoir |
+| 1. Comparer deux loyers | Comparer les loyers et les logements | Comparer deux loyers charges comprises | Texte prêt |
+| | | Négocier une réduction en citant un logement comparable | Texte prêt |
+| | | Calculer l’effet des charges sur le classement des offres | Texte prêt |
+| | | Conseiller un couple entre surface et prix | Texte prêt |
+| | | Contester une différence de loyer entre deux chambres | Texte prêt |
+| 2. Le temps de trajet | Comparer deux temps de trajet | Choisir un logement proche du travail | Texte prêt |
+| | | Comparer vélo et bus pour arriver à un cours | Texte prêt |
+| | | Fixer un rendez-vous à temps de trajet égal | Texte prêt |
+| | | Choisir un itinéraire accessible malgré un détour | Texte prêt |
+| | | Justifier un changement d’horaire après des travaux | Texte prêt |
 
 ## A2 · Prendre soin de soi
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Une pause avant de parler | Choisir à ou de pour parler de ses efforts | Demander une pause pendant une discussion tendue | À concevoir |
-| | | Convenir d’un signal pour interrompre une dispute | À concevoir |
-| | | Proposer de reprendre un échange par écrit | À concevoir |
-| | | Préparer une reprise de dialogue avec un médiateur | À concevoir |
-| 2. Demander un lieu calme | Demander du calme avec un verbe suivi de à ou de | Trouver un endroit tranquille pour étudier | À concevoir |
-| | | Demander au personnel de réserver un espace silencieux pour un examen | À concevoir |
-| | | Réserver un bureau pour un appel confidentiel | À concevoir |
-| | | Convenir de plages silencieuses en colocation | À concevoir |
-| | | Proposer de déplacer une répétition dans une autre salle | À concevoir |
+| 1. Une pause avant de parler | Choisir à ou de pour parler de ses efforts | Demander une pause pendant une discussion tendue | Texte prêt |
+| | | Convenir d’un signal pour interrompre une dispute | Texte prêt |
+| | | Proposer de reprendre un échange par écrit | Texte prêt |
+| | | Préparer une reprise de dialogue avec un médiateur | Texte prêt |
+| 2. Demander un lieu calme | Demander du calme avec un verbe suivi de à ou de | Trouver un endroit tranquille pour étudier | Texte prêt |
+| | | Demander au personnel de réserver un espace silencieux pour un examen | Texte prêt |
+| | | Réserver un bureau pour un appel confidentiel | Texte prêt |
+| | | Convenir de plages silencieuses en colocation | Texte prêt |
+| | | Proposer de déplacer une répétition dans une autre salle | Texte prêt |
 
 ## A2 · Choisir une formation
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Changer de métier | Reprendre une quantité avec en dans un projet professionnel | Demander un entretien d’orientation | À concevoir |
-| | | Faire le bilan des candidatures avec un conseiller | À concevoir |
-| | | Sélectionner deux métiers parmi les pistes proposées | À concevoir |
-| | | Demander des journées d’observation à plusieurs entreprises | À concevoir |
-| | | Recenser les compétences réutilisables dans le nouveau métier | À concevoir |
-| 2. Une formation du soir | Garder le nombre après avoir remplacé le nom par en | Concilier un cours du soir et son travail | À concevoir |
-| | | Vérifier le nombre de places encore libres | À concevoir |
-| | | Prévoir un rattrapage pour les séances manquées | À concevoir |
-| | | Choisir le nombre de modules selon son budget | À concevoir |
-| | | Organiser le partage des trajets après les cours | À concevoir |
+| 1. Changer de métier | Reprendre une quantité avec en dans un projet professionnel | Demander un entretien d’orientation | Texte prêt |
+| | | Faire le bilan des candidatures avec un conseiller | Texte prêt |
+| | | Sélectionner deux métiers parmi les pistes proposées | Texte prêt |
+| | | Demander des journées d’observation à plusieurs entreprises | Texte prêt |
+| | | Recenser les compétences réutilisables dans le nouveau métier | Texte prêt |
+| 2. Une formation du soir | Garder le nombre après avoir remplacé le nom par en | Concilier un cours du soir et son travail | Texte prêt |
+| | | Vérifier le nombre de places encore libres | Texte prêt |
+| | | Prévoir un rattrapage pour les séances manquées | Texte prêt |
+| | | Choisir le nombre de modules selon son budget | Texte prêt |
+| | | Organiser le partage des trajets après les cours | Texte prêt |
 
 ## A2 · Chercher un stage ou un emploi
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Un stage en boulangerie | Parler de son expérience avec ne… jamais et ne… plus | Demander un stage à la boulangerie du quartier | À concevoir |
-| | | Distinguer les machines déjà utilisées de celles à découvrir | À concevoir |
-| | | Demander une démonstration avant une première tâche | À concevoir |
-| | | Expliquer au tuteur les gestes qui ne posent plus problème | À concevoir |
-| | | Choisir les tâches à pratiquer en fin de stage | À concevoir |
-| 2. Une offre pour débuter | Préciser ses disponibilités avec la négation | Téléphoner pour vérifier les conditions d’une offre | À concevoir |
-| | | Répondre à une offre malgré une expérience limitée | À concevoir |
-| | | Décliner un poste dont les horaires ne conviennent plus | À concevoir |
-| | | Rectifier ses disponibilités sur une plateforme | À concevoir |
-| | | Proposer une autre date pour une journée d’essai | À concevoir |
+| 1. Un stage en boulangerie | Parler de son expérience avec ne… jamais et ne… plus | Demander un stage à la boulangerie du quartier | Texte prêt |
+| | | Distinguer les machines déjà utilisées de celles à découvrir | Texte prêt |
+| | | Demander une démonstration avant une première tâche | Texte prêt |
+| | | Expliquer au tuteur les gestes qui ne posent plus problème | Texte prêt |
+| | | Choisir les tâches à pratiquer en fin de stage | Texte prêt |
+| 2. Une offre pour débuter | Préciser ses disponibilités avec la négation | Téléphoner pour vérifier les conditions d’une offre | Texte prêt |
+| | | Répondre à une offre malgré une expérience limitée | Texte prêt |
+| | | Décliner un poste dont les horaires ne conviennent plus | Texte prêt |
+| | | Rectifier ses disponibilités sur une plateforme | Texte prêt |
+| | | Proposer une autre date pour une journée d’essai | Texte prêt |
 
 ## A2 · Répondre à une offre d’emploi
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Envoyer son CV | Expliquer un problème lors de l’envoi du CV | Renvoyer une pièce jointe oubliée | À concevoir |
-| | | Demander un autre canal après un refus du fichier | À concevoir |
-| | | Faire remplacer une ancienne version du CV | À concevoir |
-| | | Signaler une erreur de destinataire et demander la suppression | À concevoir |
-| | | Confirmer la réception après une panne de messagerie | À concevoir |
-| 2. Postuler à l’accueil | Donner la raison d’une candidature ou d’un retard | Se présenter à la réception pour un entretien | À concevoir |
-| | | Justifier son intérêt pour le poste d’accueil | À concevoir |
-| | | Prévenir le recruteur d’un retard de train | À concevoir |
-| | | Demander à déplacer l’entretien et expliquer pourquoi | À concevoir |
-| | | Expliquer une interruption de parcours au recruteur | À concevoir |
+| 1. Envoyer son CV | Expliquer un problème lors de l’envoi du CV | Renvoyer une pièce jointe oubliée | Texte prêt |
+| | | Demander un autre canal après un refus du fichier | Texte prêt |
+| | | Faire remplacer une ancienne version du CV | Texte prêt |
+| | | Signaler une erreur de destinataire et demander la suppression | Texte prêt |
+| | | Confirmer la réception après une panne de messagerie | Texte prêt |
+| 2. Postuler à l’accueil | Donner la raison d’une candidature ou d’un retard | Se présenter à la réception pour un entretien | Texte prêt |
+| | | Justifier son intérêt pour le poste d’accueil | Texte prêt |
+| | | Prévenir le recruteur d’un retard de train | Texte prêt |
+| | | Demander à déplacer l’entretien et expliquer pourquoi | Texte prêt |
+| | | Expliquer une interruption de parcours au recruteur | Texte prêt |
 
 ## A2 · Passer un entretien
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Présenter une création | Présenter les étapes de fabrication dans l’ordre | Présenter son travail à un recruteur | À concevoir |
-| | | Réaliser un tutoriel pour un nouvel apprenti | À concevoir |
-| | | Légender les étapes d’une création pour une exposition | À concevoir |
-| | | Expliquer à un client le délai de fabrication | À concevoir |
-| | | Reconstituer avec un collègue l’étape oubliée | À concevoir |
-| 2. Comprendre son salaire | Organiser les étapes d’un entretien sur le salaire | Faire préciser le salaire et les horaires | À concevoir |
-| | | Vérifier le premier bulletin avec la comptabilité | À concevoir |
-| | | Préparer une demande de hausse après la période d’essai | À concevoir |
-| | | Faire rectifier des heures supplémentaires oubliées | À concevoir |
-| | | Comparer deux propositions avant de donner sa réponse | À concevoir |
+| 1. Présenter une création | Présenter les étapes de fabrication dans l’ordre | Présenter son travail à un recruteur | Texte prêt |
+| | | Réaliser un tutoriel pour un nouvel apprenti | Texte prêt |
+| | | Légender les étapes d’une création pour une exposition | Texte prêt |
+| | | Expliquer à un client le délai de fabrication | Texte prêt |
+| | | Reconstituer avec un collègue l’étape oubliée | Texte prêt |
+| 2. Comprendre son salaire | Organiser les étapes d’un entretien sur le salaire | Faire préciser le salaire et les horaires | Texte prêt |
+| | | Vérifier le premier bulletin avec la comptabilité | Texte prêt |
+| | | Préparer une demande de hausse après la période d’essai | Texte prêt |
+| | | Faire rectifier des heures supplémentaires oubliées | Texte prêt |
+| | | Comparer deux propositions avant de donner sa réponse | Texte prêt |
 
 ## A2 · S’intégrer dans une entreprise
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Premier jour au dépôt | Opposer deux consignes au dépôt | Demander les consignes de sécurité au dépôt | À concevoir |
-| | | Expliquer les zones autorisées et interdites à un collègue | À concevoir |
-| | | Signaler deux consignes de stockage incompatibles | À concevoir |
-| | | Orienter les livraisons selon le type de marchandise | À concevoir |
-| | | Clarifier les tâches du matin et celles du soir | À concevoir |
-| 2. Échanger un horaire | Exprimer une réserve lors d’un échange d’horaires | Échanger un service avec un collègue | À concevoir |
-| | | Accepter un remplacement sous condition | À concevoir |
-| | | Refuser un horaire et proposer une solution au responsable | À concevoir |
-| | | Faire rectifier le planning après un échange mal enregistré | À concevoir |
-| | | Organiser une rotation en tenant compte des contraintes de chacun | À concevoir |
+| 1. Premier jour au dépôt | Opposer deux consignes au dépôt | Demander les consignes de sécurité au dépôt | Texte prêt |
+| | | Expliquer les zones autorisées et interdites à un collègue | Texte prêt |
+| | | Signaler deux consignes de stockage incompatibles | Texte prêt |
+| | | Orienter les livraisons selon le type de marchandise | Texte prêt |
+| | | Clarifier les tâches du matin et celles du soir | Texte prêt |
+| 2. Échanger un horaire | Exprimer une réserve lors d’un échange d’horaires | Échanger un service avec un collègue | Texte prêt |
+| | | Accepter un remplacement sous condition | Texte prêt |
+| | | Refuser un horaire et proposer une solution au responsable | Texte prêt |
+| | | Faire rectifier le planning après un échange mal enregistré | Texte prêt |
+| | | Organiser une rotation en tenant compte des contraintes de chacun | Texte prêt |
 
 ## B1 · Les souvenirs et les récits
 

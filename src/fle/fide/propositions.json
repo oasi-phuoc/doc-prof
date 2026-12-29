@@ -503,164 +503,75 @@
   },
   "parcoursSanteA2": {
     "grammar": "Décrire une habitude sportive à l’imparfait",
-    "tasks": [
-      "Décrire son ancien parcours pour le retrouver",
-      "Former des groupes selon le rythme habituel",
-      "Expliquer au club pourquoi un sentier est moins fréquenté",
-      "Raconter ses débuts pour rassurer un nouveau coureur"
-    ]
+    "tasks": []
   },
   "a2-l16": {
     "grammar": "Raconter un ancien rythme d’entraînement",
-    "tasks": [
-      "Comparer deux programmes avec son ancien entraîneur",
-      "Adapter ses séances après un changement d’horaires",
-      "Préparer une reprise progressive avec le club",
-      "Expliquer au groupe pourquoi abandonner une ancienne routine"
-    ]
+    "tasks": []
   },
   "coursesA2": {
     "grammar": "Exprimer le but et la conséquence en faisant les courses",
-    "tasks": [
-      "Remplacer un produit cher pour tenir le budget",
-      "Ajuster les quantités pour éviter le gaspillage",
-      "Répartir les achats pour gagner du temps",
-      "Choisir des conditionnements faciles à transporter"
-    ]
+    "tasks": []
   },
   "a2-l17": {
     "grammar": "Expliquer une précaution ou une décision au restaurant",
-    "tasks": [
-      "Faire confirmer les ingrédients d’une sauce par la cuisine",
-      "Choisir un dessert adapté après lecture des étiquettes",
-      "Rédiger une fiche des ingrédients pour un buffet",
-      "Demander une substitution et en expliquer la raison"
-    ]
+    "tasks": []
   },
   "loyersA2": {
     "grammar": "Comparer les loyers et les logements",
-    "tasks": [
-      "Négocier une réduction en citant un logement comparable",
-      "Calculer l’effet des charges sur le classement des offres",
-      "Conseiller un couple entre surface et prix",
-      "Contester une différence de loyer entre deux chambres"
-    ]
+    "tasks": []
   },
   "a2-l18": {
     "grammar": "Comparer deux temps de trajet",
-    "tasks": [
-      "Comparer vélo et bus pour arriver à un cours",
-      "Fixer un rendez-vous à temps de trajet égal",
-      "Choisir un itinéraire accessible malgré un détour",
-      "Justifier un changement d’horaire après des travaux"
-    ]
+    "tasks": []
   },
   "pauseA2": {
     "grammar": "Choisir à ou de pour parler de ses efforts",
-    "tasks": [
-      "Convenir d’un signal pour interrompre une dispute",
-      "Proposer de reprendre un échange par écrit",
-      "Préparer une reprise de dialogue avec un médiateur"
-    ]
+    "tasks": []
   },
   "a2-l19": {
     "grammar": "Demander du calme avec un verbe suivi de à ou de",
-    "tasks": [
-      "Demander au personnel de réserver un espace silencieux pour un examen",
-      "Réserver un bureau pour un appel confidentiel",
-      "Convenir de plages silencieuses en colocation",
-      "Proposer de déplacer une répétition dans une autre salle"
-    ]
+    "tasks": []
   },
   "orientationA2": {
     "grammar": "Reprendre une quantité avec en dans un projet professionnel",
-    "tasks": [
-      "Faire le bilan des candidatures avec un conseiller",
-      "Sélectionner deux métiers parmi les pistes proposées",
-      "Demander des journées d’observation à plusieurs entreprises",
-      "Recenser les compétences réutilisables dans le nouveau métier"
-    ]
+    "tasks": []
   },
   "a2-l20": {
     "grammar": "Garder le nombre après avoir remplacé le nom par en",
-    "tasks": [
-      "Vérifier le nombre de places encore libres",
-      "Prévoir un rattrapage pour les séances manquées",
-      "Choisir le nombre de modules selon son budget",
-      "Organiser le partage des trajets après les cours"
-    ]
+    "tasks": []
   },
   "boulangerieA2": {
     "grammar": "Parler de son expérience avec ne… jamais et ne… plus",
-    "tasks": [
-      "Distinguer les machines déjà utilisées de celles à découvrir",
-      "Demander une démonstration avant une première tâche",
-      "Expliquer au tuteur les gestes qui ne posent plus problème",
-      "Choisir les tâches à pratiquer en fin de stage"
-    ]
+    "tasks": []
   },
   "a2-l21": {
     "grammar": "Préciser ses disponibilités avec la négation",
-    "tasks": [
-      "Répondre à une offre malgré une expérience limitée",
-      "Décliner un poste dont les horaires ne conviennent plus",
-      "Rectifier ses disponibilités sur une plateforme",
-      "Proposer une autre date pour une journée d’essai"
-    ]
+    "tasks": []
   },
   "candidatureA2": {
     "grammar": "Expliquer un problème lors de l’envoi du CV",
-    "tasks": [
-      "Demander un autre canal après un refus du fichier",
-      "Faire remplacer une ancienne version du CV",
-      "Signaler une erreur de destinataire et demander la suppression",
-      "Confirmer la réception après une panne de messagerie"
-    ]
+    "tasks": []
   },
   "a2-l22": {
     "grammar": "Donner la raison d’une candidature ou d’un retard",
-    "tasks": [
-      "Justifier son intérêt pour le poste d’accueil",
-      "Prévenir le recruteur d’un retard de train",
-      "Demander à déplacer l’entretien et expliquer pourquoi",
-      "Expliquer une interruption de parcours au recruteur"
-    ]
+    "tasks": []
   },
   "creationA2": {
     "grammar": "Présenter les étapes de fabrication dans l’ordre",
-    "tasks": [
-      "Réaliser un tutoriel pour un nouvel apprenti",
-      "Légender les étapes d’une création pour une exposition",
-      "Expliquer à un client le délai de fabrication",
-      "Reconstituer avec un collègue l’étape oubliée"
-    ]
+    "tasks": []
   },
   "a2-l23": {
     "grammar": "Organiser les étapes d’un entretien sur le salaire",
-    "tasks": [
-      "Vérifier le premier bulletin avec la comptabilité",
-      "Préparer une demande de hausse après la période d’essai",
-      "Faire rectifier des heures supplémentaires oubliées",
-      "Comparer deux propositions avant de donner sa réponse"
-    ]
+    "tasks": []
   },
   "depotA2": {
     "grammar": "Opposer deux consignes au dépôt",
-    "tasks": [
-      "Expliquer les zones autorisées et interdites à un collègue",
-      "Signaler deux consignes de stockage incompatibles",
-      "Orienter les livraisons selon le type de marchandise",
-      "Clarifier les tâches du matin et celles du soir"
-    ]
+    "tasks": []
   },
   "a2-l24": {
     "grammar": "Exprimer une réserve lors d’un échange d’horaires",
-    "tasks": [
-      "Accepter un remplacement sous condition",
-      "Refuser un horaire et proposer une solution au responsable",
-      "Faire rectifier le planning après un échange mal enregistré",
-      "Organiser une rotation en tenant compte des contraintes de chacun"
-    ]
+    "tasks": []
   },
   "fle-b1-l01": {
     "grammar": "Plus-que-parfait",
