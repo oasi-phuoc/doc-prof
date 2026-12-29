@@ -265,5 +265,135 @@
     {"id": "atelier-tenue-3", "title": "Décrire les vêtements portés par un enfant à retrouver", "question": "Que porte l’enfant ?", "answer": "Un manteau jaune", "alternative": "Un manteau gris", "detail": "Il a aussi un bonnet bleu"},
     {"id": "atelier-tenue-4", "title": "Répartir les tenues d’un défilé solidaire", "question": "Qui présente les tenues de sport ?", "answer": "Le groupe B", "alternative": "Le groupe A", "detail": "Le groupe A présente les robes"},
     {"id": "atelier-tenue-5", "title": "Vérifier la tenue exigée pour une visite d’usine", "question": "Que faut-il porter dans l’usine ?", "answer": "Un casque et des chaussures de sécurité", "alternative": "Une casquette", "detail": "Le casque est fourni à l’entrée"}
+  ],
+  "a1-l11": [
+    {"id": "atelier-a1-l11-1", "title": "Commander un plat végétarien au restaurant", "question": "Quel plat est sans viande ?", "answer": "Le curry de légumes", "alternative": "Le poulet au riz", "detail": "Il contient des pois chiches"},
+    {"id": "atelier-a1-l11-2", "title": "Vérifier si une soupe contient du poulet", "question": "Quel bouillon utilisez-vous ?", "answer": "Du bouillon de poulet", "alternative": "Du bouillon de légumes", "detail": "La soupe contient de la viande"},
+    {"id": "atelier-a1-l11-3", "title": "Faire remplacer les lardons dans une salade", "question": "Que mettre à la place des lardons ?", "answer": "Des noix", "alternative": "Du jambon", "detail": "Je ne mange pas de viande"},
+    {"id": "atelier-a1-l11-4", "title": "Choisir un menu commun entre amis végétariens", "question": "Quel menu convient à tous ?", "answer": "Les pâtes aux tomates", "alternative": "Les pâtes au thon", "detail": "Personne ne mange de poisson"},
+    {"id": "atelier-a1-l11-5", "title": "Expliquer une erreur sur un plateau-repas", "question": "Que manque-t-il sur le plateau ?", "answer": "Le repas végétarien", "alternative": "Le dessert", "detail": "J’ai reçu de la viande"}
+  ],
+  "boissons": [
+    {"id": "atelier-boissons-1", "title": "Signaler une erreur dans sa commande au café", "question": "Quelle boisson avez-vous commandée ?", "answer": "Un thé", "alternative": "Un café", "detail": "Mon thé est au citron"},
+    {"id": "atelier-boissons-2", "title": "Proposer des boissons chaudes aux visiteurs", "question": "Que veulent nos visiteurs ?", "answer": "Deux chocolats chauds", "alternative": "Deux jus", "detail": "Ils ont froid"},
+    {"id": "atelier-boissons-3", "title": "Demander un café sans lait", "question": "Comment voulez-vous votre café ?", "answer": "Noir", "alternative": "Au lait", "detail": "Sans sucre aussi"},
+    {"id": "atelier-boissons-4", "title": "Préparer les boissons d’une réunion selon les préférences", "question": "Combien de thés faut-il ?", "answer": "Trois", "alternative": "Deux", "detail": "Les autres boivent de l’eau"},
+    {"id": "atelier-boissons-5", "title": "Comparer deux recettes pour éviter le sucre ajouté", "question": "Quelle boisson est sans sucre ajouté ?", "answer": "La citronnade maison", "alternative": "Le sirop", "detail": "On utilise du citron et de l’eau"}
+  ],
+  "marche": [
+    {"id": "atelier-marche-1", "title": "Acheter des fruits pour quatre personnes", "question": "Combien de pommes voulez-vous ?", "answer": "Quatre", "alternative": "Huit", "detail": "Une par personne"},
+    {"id": "atelier-marche-2", "title": "Faire peser les légumes pour une soupe", "question": "Quel poids de carottes voulez-vous ?", "answer": "Un kilo", "alternative": "Deux kilos", "detail": "C’est pour une soupe"},
+    {"id": "atelier-marche-3", "title": "Compléter une commande de paniers de saison", "question": "Que manque-t-il dans le panier ?", "answer": "Les poires", "alternative": "Les tomates", "detail": "Il faut six fruits"},
+    {"id": "atelier-marche-4", "title": "Vérifier les quantités livrées par le maraîcher", "question": "Combien de salades avez-vous reçues ?", "answer": "Cinq", "alternative": "Sept", "detail": "Il en manque deux"},
+    {"id": "atelier-marche-5", "title": "Partager une caisse de fruits entre trois familles", "question": "Combien de pommes par famille ?", "answer": "Quatre", "alternative": "Six", "detail": "Il y a douze pommes pour trois familles"}
+  ],
+  "a1-l12": [
+    {"id": "atelier-a1-l12-1", "title": "Commander un sandwich à emporter", "question": "Le sandwich est pour ici ?", "answer": "À emporter", "alternative": "Sur place", "detail": "Je prends le train"},
+    {"id": "atelier-a1-l12-2", "title": "Indiquer la garniture à retirer du sandwich", "question": "Que dois-je enlever ?", "answer": "Les oignons", "alternative": "Les tomates", "detail": "Je garde le fromage"},
+    {"id": "atelier-a1-l12-3", "title": "Identifier le pain aux noix sur une étiquette", "question": "Quel pain contient des noix ?", "answer": "Le pain rond", "alternative": "La baguette", "detail": "Les noix sont sur l’étiquette"},
+    {"id": "atelier-a1-l12-4", "title": "Préparer les commandes de trois collègues", "question": "Que veulent vos trois collègues ?", "answer": "Deux au fromage et un au thon", "alternative": "Trois au thon", "detail": "Deux ne mangent pas de poisson"},
+    {"id": "atelier-a1-l12-5", "title": "Choisir un pain pour accompagner le fromage", "question": "Quel pain servir avec le fromage ?", "answer": "Du pain de seigle", "alternative": "Du pain sucré", "detail": "Il reste un pain entier"}
+  ],
+  "viennoiseries": [
+    {"id": "atelier-viennoiseries-1", "title": "Acheter le petit-déjeuner pour la classe", "question": "Combien de petits pains faut-il ?", "answer": "Douze", "alternative": "Dix", "detail": "La classe compte douze élèves"},
+    {"id": "atelier-viennoiseries-2", "title": "Réserver les dernières viennoiseries pour la pause", "question": "Que reste-t-il pour la pause ?", "answer": "Trois croissants", "alternative": "Trois brioches", "detail": "Je les réserve pour dix heures"},
+    {"id": "atelier-viennoiseries-3", "title": "Vérifier le nombre de pièces dans deux sachets", "question": "Combien de pièces par sachet ?", "answer": "Six et quatre", "alternative": "Cinq et trois", "detail": "Il y en a dix au total"},
+    {"id": "atelier-viennoiseries-4", "title": "Partager les croissants restants sans gaspiller", "question": "Comment partager les deux croissants ?", "answer": "En quatre moitiés", "alternative": "En trois parts", "detail": "Nous sommes quatre"}
+  ],
+  "patisseries": [
+    {"id": "atelier-patisseries-1", "title": "Réserver un gâteau d’anniversaire", "question": "Pour combien de personnes est le gâteau ?", "answer": "Pour huit", "alternative": "Pour dix", "detail": "La fête est samedi"},
+    {"id": "atelier-patisseries-2", "title": "Choisir un dessert à partager selon les goûts", "question": "Quel dessert plaît à tous ?", "answer": "La tarte aux pommes", "alternative": "Le flan", "detail": "Tout le monde aime les fruits"},
+    {"id": "atelier-patisseries-3", "title": "Demander les ingrédients d’une tarte", "question": "Que contient la garniture ?", "answer": "Des poires et des amandes", "alternative": "Des pommes", "detail": "La liste est sur la boîte"},
+    {"id": "atelier-patisseries-4", "title": "Faire composer une boîte de petits desserts", "question": "Que mettre dans la boîte ?", "answer": "Six petits choux", "alternative": "Six éclairs", "detail": "Trois sont au chocolat"},
+    {"id": "atelier-patisseries-5", "title": "Trouver une alternative au gâteau épuisé", "question": "Que reste-t-il à la place du gâteau ?", "answer": "Une tarte aux fruits", "alternative": "Un gâteau au café", "detail": "La tarte est pour six"}
+  ],
+  "recette": [
+    {"id": "atelier-recette-1", "title": "Adapter les quantités pour deux invités de plus", "question": "Combien d’œufs pour six personnes ?", "answer": "Six œufs", "alternative": "Quatre œufs", "detail": "Il faut un œuf par personne"},
+    {"id": "atelier-recette-2", "title": "Dicter la liste des ingrédients manquants", "question": "Que manque-t-il pour la pâte ?", "answer": "Du lait et du beurre", "alternative": "Du sucre", "detail": "On a déjà la farine"},
+    {"id": "atelier-recette-3", "title": "Convertir les quantités avec un verre doseur", "question": "Où arrêter le lait sur le verre ?", "answer": "À cinq décilitres", "alternative": "À deux décilitres", "detail": "Il faut un demi-litre"},
+    {"id": "atelier-recette-4", "title": "Guider un camarade pour préparer la pâte", "question": "Que faire après la farine ?", "answer": "Ajouter les œufs", "alternative": "Mettre au four", "detail": "Il faut encore mélanger"},
+    {"id": "atelier-recette-5", "title": "Vérifier si le placard contient assez de farine", "question": "Avons-nous assez de farine ?", "answer": "Il manque cent grammes", "alternative": "Il reste cent grammes en trop", "detail": "On a quatre cents grammes pour cinq cents"}
+  ],
+  "monCorps": [
+    {"id": "atelier-monCorps-1", "title": "Expliquer une douleur après le sport", "question": "Où avez-vous mal après la course ?", "answer": "Au genou droit", "alternative": "Au pied", "detail": "La douleur commence après le sport"},
+    {"id": "atelier-monCorps-2", "title": "Guider un camarade pendant un échauffement", "question": "Quelle partie du corps bouger ?", "answer": "Les épaules", "alternative": "Les chevilles", "detail": "Regardez le coach"},
+    {"id": "atelier-monCorps-3", "title": "Indiquer où placer les protections de sport", "question": "Où vont les genouillères ?", "answer": "Sur les genoux", "alternative": "Sur les coudes", "detail": "Il y en a deux"},
+    {"id": "atelier-monCorps-4", "title": "Montrer au kiné les mouvements difficiles", "question": "Quel mouvement est difficile ?", "answer": "Lever le bras", "alternative": "Plier le genou", "detail": "Je le montre au kiné"},
+    {"id": "atelier-monCorps-5", "title": "Faire dessiner une silhouette en nommant les parties du corps", "question": "Que dessiner sous la tête ?", "answer": "Le cou", "alternative": "La main", "detail": "Les épaules viennent ensuite"}
+  ],
+  "monVisage": [
+    {"id": "atelier-monVisage-1", "title": "Décrire une irritation à la pharmacie", "question": "Où est la rougeur ?", "answer": "Sur la joue", "alternative": "Sur le nez", "detail": "Elle est apparue hier"},
+    {"id": "atelier-monVisage-2", "title": "Guider un partenaire pour dessiner un visage", "question": "Que dessiner au-dessus des yeux ?", "answer": "Les sourcils", "alternative": "Les oreilles", "detail": "Ils sont fins"},
+    {"id": "atelier-monVisage-3", "title": "Préciser à l’opticien où les lunettes serrent", "question": "Où les lunettes serrent-elles ?", "answer": "Derrière les oreilles", "alternative": "Sur le nez", "detail": "Les branches sont trop courtes"},
+    {"id": "atelier-monVisage-4", "title": "Expliquer au médecin si un œil ou les deux font mal", "question": "Quel œil vous fait mal ?", "answer": "Le gauche seulement", "alternative": "Les deux", "detail": "Le droit va bien"}
+  ],
+  "a1-l13": [
+    {"id": "atelier-a1-l13-1", "title": "Expliquer son mal de tête au médecin", "question": "Depuis quand avez-vous mal à la tête ?", "answer": "Depuis lundi", "alternative": "Depuis vendredi", "detail": "La douleur revient le matin"},
+    {"id": "atelier-a1-l13-2", "title": "Localiser une douleur sur une silhouette à l’accueil", "question": "Où mettre la croix ?", "answer": "Sur le dos", "alternative": "Sur le ventre", "detail": "Montrez la silhouette de dos"},
+    {"id": "atelier-a1-l13-3", "title": "Dire au coach quel mouvement fait mal", "question": "Quand avez-vous mal ?", "answer": "Quand je saute", "alternative": "Quand je marche", "detail": "Je dois arrêter le jeu"},
+    {"id": "atelier-a1-l13-4", "title": "Expliquer au travail pourquoi changer de tâche", "question": "Pourquoi changer de tâche ?", "answer": "J’ai mal au poignet", "alternative": "J’ai mal au pied", "detail": "Je ne peux pas porter les cartons"},
+    {"id": "atelier-a1-l13-5", "title": "Corriger une erreur de côté sur une fiche de soins", "question": "Quel côté faut-il corriger ?", "answer": "Le bras gauche", "alternative": "Le bras droit", "detail": "La fiche indique le mauvais bras"}
+  ],
+  "consultation": [
+    {"id": "atelier-consultation-1", "title": "Déplacer un rendez-vous médical", "question": "À quand reporter la consultation ?", "answer": "Jeudi à neuf heures", "alternative": "Mardi à midi", "detail": "Le médecin est absent mardi"},
+    {"id": "atelier-consultation-2", "title": "Proposer deux horaires après un changement de travail", "question": "Quels horaires sont possibles ?", "answer": "À huit ou à dix-sept heures", "alternative": "À quatorze heures", "detail": "Je travaille de neuf à seize heures"},
+    {"id": "atelier-consultation-3", "title": "Confirmer par message le nouveau créneau", "question": "Quel créneau confirmez-vous ?", "answer": "Lundi à onze heures", "alternative": "Lundi à dix heures", "detail": "Le cabinet a changé l’heure"},
+    {"id": "atelier-consultation-4", "title": "Faire corriger un rendez-vous au mauvais nom", "question": "À quel nom est le rendez-vous ?", "answer": "Nina Rey", "alternative": "Nina Roy", "detail": "Le nom s’écrit avec un e"},
+    {"id": "atelier-consultation-5", "title": "Prévenir la personne qui accompagne le patient", "question": "Quand venir me chercher ?", "answer": "À treize heures", "alternative": "À quatorze heures", "detail": "La consultation est à treize heures trente"}
+  ],
+  "symptomes": [
+    {"id": "atelier-symptomes-1", "title": "Appeler le cabinet en cas de fièvre", "question": "Quelle température avez-vous mesurée ?", "answer": "Trente-huit degrés", "alternative": "Trente-sept degrés", "detail": "Je téléphone au cabinet ce matin"},
+    {"id": "atelier-symptomes-2", "title": "Décrire son état à l’infirmière de garde", "question": "Comment vous sentez-vous ?", "answer": "Je tousse", "alternative": "J’ai mal au pied", "detail": "Je suis très fatigué"},
+    {"id": "atelier-symptomes-3", "title": "Signaler une absence au travail", "question": "Quand serez-vous absent ?", "answer": "Aujourd’hui", "alternative": "Demain", "detail": "Je préviens mon équipe"},
+    {"id": "atelier-symptomes-4", "title": "Dire au médecin ce qui va mieux", "question": "Qu’est-ce qui va mieux ?", "answer": "Ma gorge", "alternative": "Mon dos", "detail": "Je peux de nouveau parler"},
+    {"id": "atelier-symptomes-5", "title": "Transmettre les symptômes d’un enfant au pédiatre", "question": "Quels symptômes a votre enfant ?", "answer": "De la fièvre et de la toux", "alternative": "Une douleur au bras", "detail": "Cela a commencé hier"}
+  ],
+  "soignants": [
+    {"id": "atelier-soignants-1", "title": "Demander quel spécialiste consulter", "question": "Chez qui avez-vous rendez-vous pour les yeux ?", "answer": "Chez l’ophtalmologue", "alternative": "Chez le dentiste", "detail": "Le cabinet est à la gare"},
+    {"id": "atelier-soignants-2", "title": "Diriger un ami vers le bon cabinet", "question": "Où consulte le docteur Blanc ?", "answer": "Au cabinet du Parc", "alternative": "Au cabinet du Lac", "detail": "C’est au premier étage"},
+    {"id": "atelier-soignants-3", "title": "Prendre rendez-vous chez le dentiste", "question": "Quand le dentiste peut-il me recevoir ?", "answer": "Mercredi après-midi", "alternative": "Mardi matin", "detail": "Une place vient de se libérer"},
+    {"id": "atelier-soignants-4", "title": "Noter qui doit aller chez quel professionnel", "question": "Qui va chez le kiné ?", "answer": "Sami", "alternative": "Ève", "detail": "Ève va chez le dentiste"},
+    {"id": "atelier-soignants-5", "title": "Expliquer à un proche où venir après la consultation", "question": "Où se retrouver après la consultation ?", "answer": "Devant la pharmacie", "alternative": "À la gare", "detail": "Elle est en face du cabinet"}
+  ],
+  "centres": [
+    {"id": "atelier-centres-1", "title": "Trouver le bon service à l’hôpital", "question": "Où dois-je aller pour la radio ?", "answer": "En radiologie", "alternative": "Au laboratoire", "detail": "Le service est au sous-sol"},
+    {"id": "atelier-centres-2", "title": "Indiquer le chemin du laboratoire depuis l’entrée", "question": "Comment rejoindre le laboratoire ?", "answer": "Tout droit puis à gauche", "alternative": "À droite dès l’entrée", "detail": "Suivez la ligne bleue"},
+    {"id": "atelier-centres-3", "title": "Localiser les urgences sur le plan du quartier", "question": "Où sont les urgences sur le plan ?", "answer": "Près du pont", "alternative": "Derrière la gare", "detail": "L’entrée donne sur la rue"},
+    {"id": "atelier-centres-4", "title": "Donner rendez-vous à un proche devant la clinique", "question": "Où attendre devant la clinique ?", "answer": "Sous le grand auvent", "alternative": "Dans le parking", "detail": "On se retrouve à quinze heures"},
+    {"id": "atelier-centres-5", "title": "Repérer l’entrée accessible avec un fauteuil", "question": "Quelle entrée prendre en fauteuil ?", "answer": "Celle avec la rampe", "alternative": "Celle de l’escalier", "detail": "Elle est du côté du parc"}
+  ],
+  "a1-l14": [
+    {"id": "atelier-a1-l14-1", "title": "Présenter une ordonnance au comptoir", "question": "Quel document présentez-vous ?", "answer": "Mon ordonnance", "alternative": "Mon ticket", "detail": "Le médecin l’a signée"},
+    {"id": "atelier-a1-l14-2", "title": "Demander les papiers nécessaires pour un remboursement", "question": "Que demande cette assurance ?", "answer": "La facture et le reçu", "alternative": "La carte de bus", "detail": "La demande se fait par courrier"},
+    {"id": "atelier-a1-l14-3", "title": "Expliquer quoi apporter pour retirer une commande", "question": "Que faut-il pour retirer la commande ?", "answer": "Le bon de retrait", "alternative": "La liste de courses", "detail": "Le numéro est dessus"},
+    {"id": "atelier-a1-l14-4", "title": "Obtenir une copie du ticket perdu", "question": "De quelle date est le ticket perdu ?", "answer": "Du huit mai", "alternative": "Du dix mai", "detail": "J’ai payé le matin"},
+    {"id": "atelier-a1-l14-5", "title": "Vérifier avec le pharmacien le nom sur le document", "question": "Quel nom figure sur la feuille ?", "answer": "Mila Rossi", "alternative": "Mila Rosset", "detail": "Le nom finit par un i"}
+  ],
+  "medicaments": [
+    {"id": "atelier-medicaments-1", "title": "Faire préciser une consigne de prise", "question": "Que voulez-vous faire répéter ?", "answer": "Le moment de la prise", "alternative": "Le prix", "detail": "Je veux vérifier avec la pharmacienne"},
+    {"id": "atelier-medicaments-2", "title": "Faire identifier la boîte à renouveler", "question": "Quelle boîte montrez-vous ?", "answer": "La boîte avec la bande bleue", "alternative": "La boîte blanche", "detail": "Le pharmacien vérifie le nom"},
+    {"id": "atelier-medicaments-3", "title": "Demander quel sirop est disponible", "question": "Quel sirop reste en stock ?", "answer": "Celui de la commande", "alternative": "Celui de la vitrine", "detail": "Le pharmacien a réservé un flacon"},
+    {"id": "atelier-medicaments-4", "title": "Retrouver le nom du médicament sur une ordonnance", "question": "Où est écrit le nom du produit ?", "answer": "Sur la deuxième ligne", "alternative": "À côté de la date", "detail": "Le pharmacien va me le lire"},
+    {"id": "atelier-medicaments-5", "title": "Vérifier avec le pharmacien quels produits rapporter", "question": "Quels produits rapporter ici ?", "answer": "Les médicaments périmés", "alternative": "Les cartons vides", "detail": "La pharmacienne vérifie les boîtes"}
+  ],
+  "soins": [
+    {"id": "atelier-soins-1", "title": "Demander une crème adaptée à sa peau", "question": "Quelle crème recherchez-vous ?", "answer": "Une crème sans parfum", "alternative": "Une crème parfumée", "detail": "Ma peau est sensible"},
+    {"id": "atelier-soins-2", "title": "Compléter une trousse de toilette pour un voyage", "question": "Que manque-t-il dans la trousse ?", "answer": "Le dentifrice", "alternative": "Le shampoing", "detail": "J’ai déjà une brosse à dents"},
+    {"id": "atelier-soins-3", "title": "Vérifier la présence de parfum sur une étiquette", "question": "Que dit l’étiquette ?", "answer": "Sans parfum", "alternative": "Parfum de rose", "detail": "La mention est au dos"},
+    {"id": "atelier-soins-4", "title": "Trouver un savon de remplacement en rayon", "question": "Où trouver un autre savon ?", "answer": "En bas du rayon", "alternative": "Près des caisses", "detail": "Il reste deux savons"},
+    {"id": "atelier-soins-5", "title": "Signaler les produits manquants dans les sanitaires", "question": "Que manque-t-il aux toilettes ?", "answer": "Du papier et du savon", "alternative": "Des poubelles", "detail": "Les deux distributeurs sont vides"}
+  ],
+  "blessures": [
+    {"id": "atelier-blessures-1", "title": "Demander un pansement pour une coupure", "question": "Que cherchez-vous pour le doigt ?", "answer": "Un petit pansement", "alternative": "Une grande bande", "detail": "Je montre la coupure au pharmacien"},
+    {"id": "atelier-blessures-2", "title": "Raconter une chute au travail", "question": "Où avez-vous glissé ?", "answer": "Dans l’escalier", "alternative": "Dans la cour", "detail": "Le sol était mouillé"},
+    {"id": "atelier-blessures-3", "title": "Indiquer aux secours qui est tombé et où", "question": "Qui est tombé et où ?", "answer": "Un collègue dans la cour", "alternative": "Un client dans le hall", "detail": "La cour est au numéro huit"},
+    {"id": "atelier-blessures-4", "title": "Compléter une déclaration d’accident avec un témoin", "question": "Qui a vu la chute ?", "answer": "Ali", "alternative": "Luc", "detail": "Il était près de la porte"},
+    {"id": "atelier-blessures-5", "title": "Prévenir la famille après une chute à vélo", "question": "Où retrouver la cycliste ?", "answer": "À la clinique du Lac", "alternative": "Au poste de police", "detail": "Son vélo reste au garage"}
+  ],
+  "garde": [
+    {"id": "atelier-garde-1", "title": "Trouver une pharmacie ouverte le dimanche", "question": "Quelle pharmacie ouvre ce dimanche ?", "answer": "Celle du Pont", "alternative": "Celle du Parc", "detail": "Elle ouvre à neuf heures"},
+    {"id": "atelier-garde-2", "title": "Expliquer à un voisin quel numéro appeler la nuit", "question": "Quel numéro donne l’affiche pour la nuit ?", "answer": "Celui de la pharmacie de garde", "alternative": "Celui du magasin", "detail": "Le numéro change chaque semaine"},
+    {"id": "atelier-garde-3", "title": "Vérifier par téléphone où aller après la fermeture", "question": "Où aller après la fermeture ?", "answer": "À la pharmacie de la Gare", "alternative": "Au centre commercial", "detail": "Le répondeur donne cette adresse"},
+    {"id": "atelier-garde-4", "title": "Organiser le trajet de garde avec un proche", "question": "Qui peut nous conduire ?", "answer": "Nadia", "alternative": "Yves", "detail": "Elle arrive dans dix minutes"}
   ]
 }

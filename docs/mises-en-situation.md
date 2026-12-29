@@ -359,118 +359,118 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Commander un plat sans viande | Remplacer le partitif après une négation | Commander un plat végétarien au restaurant | À concevoir |
-| | | Vérifier si une soupe contient du poulet | À concevoir |
-| | | Faire remplacer les lardons dans une salade | À concevoir |
-| | | Choisir un menu commun entre amis végétariens | À concevoir |
-| | | Expliquer une erreur sur un plateau-repas | À concevoir |
-| 2. Choisir une boisson | Passer de avec à sans | Signaler une erreur dans sa commande au café | À concevoir |
-| | | Proposer des boissons chaudes aux visiteurs | À concevoir |
-| | | Demander un café sans lait | À concevoir |
-| | | Préparer les boissons d’une réunion selon les préférences | À concevoir |
-| | | Comparer deux recettes pour éviter le sucre ajouté | À concevoir |
-| 3. Les fruits et les légumes | Exprimer la quantité avec de | Acheter des fruits pour quatre personnes | À concevoir |
-| | | Faire peser les légumes pour une soupe | À concevoir |
-| | | Compléter une commande de paniers de saison | À concevoir |
-| | | Vérifier les quantités livrées par le maraîcher | À concevoir |
-| | | Partager une caisse de fruits entre trois familles | À concevoir |
+| 1. Commander un plat sans viande | Remplacer le partitif après une négation | Commander un plat végétarien au restaurant | Texte prêt |
+| | | Vérifier si une soupe contient du poulet | Texte prêt |
+| | | Faire remplacer les lardons dans une salade | Texte prêt |
+| | | Choisir un menu commun entre amis végétariens | Texte prêt |
+| | | Expliquer une erreur sur un plateau-repas | Texte prêt |
+| 2. Choisir une boisson | Passer de avec à sans | Signaler une erreur dans sa commande au café | Texte prêt |
+| | | Proposer des boissons chaudes aux visiteurs | Texte prêt |
+| | | Demander un café sans lait | Texte prêt |
+| | | Préparer les boissons d’une réunion selon les préférences | Texte prêt |
+| | | Comparer deux recettes pour éviter le sucre ajouté | Texte prêt |
+| 3. Les fruits et les légumes | Exprimer la quantité avec de | Acheter des fruits pour quatre personnes | Texte prêt |
+| | | Faire peser les légumes pour une soupe | Texte prêt |
+| | | Compléter une commande de paniers de saison | Texte prêt |
+| | | Vérifier les quantités livrées par le maraîcher | Texte prêt |
+| | | Partager une caisse de fruits entre trois familles | Texte prêt |
 
 ## A1 · À la boulangerie
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Le pain et les sandwichs | Choisir au, à la ou aux | Commander un sandwich à emporter | À concevoir |
-| | | Indiquer la garniture à retirer du sandwich | À concevoir |
-| | | Identifier le pain aux noix sur une étiquette | À concevoir |
-| | | Préparer les commandes de trois collègues | À concevoir |
-| | | Choisir un pain pour accompagner le fromage | À concevoir |
-| 2. Les viennoiseries | Remplacer un nom par en et garder la quantité | Acheter le petit-déjeuner pour la classe | À concevoir |
-| | | Réserver les dernières viennoiseries pour la pause | À concevoir |
-| | | Vérifier le nombre de pièces dans deux sachets | À concevoir |
-| | | Partager les croissants restants sans gaspiller | À concevoir |
-| 3. Les pâtisseries | Conjuguer préférer | Réserver un gâteau d’anniversaire | À concevoir |
-| | | Choisir un dessert à partager selon les goûts | À concevoir |
-| | | Demander les ingrédients d’une tarte | À concevoir |
-| | | Faire composer une boîte de petits desserts | À concevoir |
-| | | Trouver une alternative au gâteau épuisé | À concevoir |
-| 4. Les recettes et les quantités | Élider de après une quantité | Adapter les quantités pour deux invités de plus | À concevoir |
-| | | Dicter la liste des ingrédients manquants | À concevoir |
-| | | Convertir les quantités avec un verre doseur | À concevoir |
-| | | Guider un camarade pour préparer la pâte | À concevoir |
-| | | Vérifier si le placard contient assez de farine | À concevoir |
+| 1. Le pain et les sandwichs | Choisir au, à la ou aux | Commander un sandwich à emporter | Texte prêt |
+| | | Indiquer la garniture à retirer du sandwich | Texte prêt |
+| | | Identifier le pain aux noix sur une étiquette | Texte prêt |
+| | | Préparer les commandes de trois collègues | Texte prêt |
+| | | Choisir un pain pour accompagner le fromage | Texte prêt |
+| 2. Les viennoiseries | Remplacer un nom par en et garder la quantité | Acheter le petit-déjeuner pour la classe | Texte prêt |
+| | | Réserver les dernières viennoiseries pour la pause | Texte prêt |
+| | | Vérifier le nombre de pièces dans deux sachets | Texte prêt |
+| | | Partager les croissants restants sans gaspiller | Texte prêt |
+| 3. Les pâtisseries | Conjuguer préférer | Réserver un gâteau d’anniversaire | Texte prêt |
+| | | Choisir un dessert à partager selon les goûts | Texte prêt |
+| | | Demander les ingrédients d’une tarte | Texte prêt |
+| | | Faire composer une boîte de petits desserts | Texte prêt |
+| | | Trouver une alternative au gâteau épuisé | Texte prêt |
+| 4. Les recettes et les quantités | Élider de après une quantité | Adapter les quantités pour deux invités de plus | Texte prêt |
+| | | Dicter la liste des ingrédients manquants | Texte prêt |
+| | | Convertir les quantités avec un verre doseur | Texte prêt |
+| | | Guider un camarade pour préparer la pâte | Texte prêt |
+| | | Vérifier si le placard contient assez de farine | Texte prêt |
 
 ## A1 · Le corps, le visage et les gestes
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Les parties du corps | Mettre la partie du corps au pluriel | Expliquer une douleur après le sport | À concevoir |
-| | | Guider un camarade pendant un échauffement | À concevoir |
-| | | Indiquer où placer les protections de sport | À concevoir |
-| | | Montrer au kiné les mouvements difficiles | À concevoir |
-| | | Faire dessiner une silhouette en nommant les parties du corps | À concevoir |
-| 2. Les parties du visage | Passer de l’œil aux yeux | Décrire une irritation à la pharmacie | À concevoir |
-| | | Guider un partenaire pour dessiner un visage | À concevoir |
-| | | Préciser à l’opticien où les lunettes serrent | À concevoir |
-| | | Expliquer au médecin si un œil ou les deux font mal | À concevoir |
+| 1. Les parties du corps | Mettre la partie du corps au pluriel | Expliquer une douleur après le sport | Texte prêt |
+| | | Guider un camarade pendant un échauffement | Texte prêt |
+| | | Indiquer où placer les protections de sport | Texte prêt |
+| | | Montrer au kiné les mouvements difficiles | Texte prêt |
+| | | Faire dessiner une silhouette en nommant les parties du corps | Texte prêt |
+| 2. Les parties du visage | Passer de l’œil aux yeux | Décrire une irritation à la pharmacie | Texte prêt |
+| | | Guider un partenaire pour dessiner un visage | Texte prêt |
+| | | Préciser à l’opticien où les lunettes serrent | Texte prêt |
+| | | Expliquer au médecin si un œil ou les deux font mal | Texte prêt |
 
 ## A1 · Chez le médecin
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Dire où on a mal | Choisir au, à la, à l’ ou aux | Expliquer son mal de tête au médecin | À concevoir |
-| | | Localiser une douleur sur une silhouette à l’accueil | À concevoir |
-| | | Dire au coach quel mouvement fait mal | À concevoir |
-| | | Expliquer au travail pourquoi changer de tâche | À concevoir |
-| | | Corriger une erreur de côté sur une fiche de soins | À concevoir |
-| 2. Déplacer un rendez-vous médical | Distinguer la personne et l’heure du rendez-vous | Déplacer un rendez-vous médical | À concevoir |
-| | | Proposer deux horaires après un changement de travail | À concevoir |
-| | | Confirmer par message le nouveau créneau | À concevoir |
-| | | Faire corriger un rendez-vous au mauvais nom | À concevoir |
-| | | Prévenir la personne qui accompagne le patient | À concevoir |
-| 3. Les symptômes | Choisir être ou avoir | Appeler le cabinet en cas de fièvre | À concevoir |
-| | | Décrire son état à l’infirmière de garde | À concevoir |
-| | | Signaler une absence au travail | À concevoir |
-| | | Dire au médecin ce qui va mieux | À concevoir |
-| | | Transmettre les symptômes d’un enfant au pédiatre | À concevoir |
-| 4. Les professionnels de santé | Choisir chez ou à selon la destination | Demander quel spécialiste consulter | À concevoir |
-| | | Diriger un ami vers le bon cabinet | À concevoir |
-| | | Prendre rendez-vous chez le dentiste | À concevoir |
-| | | Noter qui doit aller chez quel professionnel | À concevoir |
-| | | Expliquer à un proche où venir après la consultation | À concevoir |
-| 5. Les centres de soins | Employer les prépositions de lieu | Trouver le bon service à l’hôpital | À concevoir |
-| | | Indiquer le chemin du laboratoire depuis l’entrée | À concevoir |
-| | | Localiser les urgences sur le plan du quartier | À concevoir |
-| | | Donner rendez-vous à un proche devant la clinique | À concevoir |
-| | | Repérer l’entrée accessible avec un fauteuil | À concevoir |
+| 1. Dire où on a mal | Choisir au, à la, à l’ ou aux | Expliquer son mal de tête au médecin | Texte prêt |
+| | | Localiser une douleur sur une silhouette à l’accueil | Texte prêt |
+| | | Dire au coach quel mouvement fait mal | Texte prêt |
+| | | Expliquer au travail pourquoi changer de tâche | Texte prêt |
+| | | Corriger une erreur de côté sur une fiche de soins | Texte prêt |
+| 2. Déplacer un rendez-vous médical | Distinguer la personne et l’heure du rendez-vous | Déplacer un rendez-vous médical | Texte prêt |
+| | | Proposer deux horaires après un changement de travail | Texte prêt |
+| | | Confirmer par message le nouveau créneau | Texte prêt |
+| | | Faire corriger un rendez-vous au mauvais nom | Texte prêt |
+| | | Prévenir la personne qui accompagne le patient | Texte prêt |
+| 3. Les symptômes | Choisir être ou avoir | Appeler le cabinet en cas de fièvre | Texte prêt |
+| | | Décrire son état à l’infirmière de garde | Texte prêt |
+| | | Signaler une absence au travail | Texte prêt |
+| | | Dire au médecin ce qui va mieux | Texte prêt |
+| | | Transmettre les symptômes d’un enfant au pédiatre | Texte prêt |
+| 4. Les professionnels de santé | Choisir chez ou à selon la destination | Demander quel spécialiste consulter | Texte prêt |
+| | | Diriger un ami vers le bon cabinet | Texte prêt |
+| | | Prendre rendez-vous chez le dentiste | Texte prêt |
+| | | Noter qui doit aller chez quel professionnel | Texte prêt |
+| | | Expliquer à un proche où venir après la consultation | Texte prêt |
+| 5. Les centres de soins | Employer les prépositions de lieu | Trouver le bon service à l’hôpital | Texte prêt |
+| | | Indiquer le chemin du laboratoire depuis l’entrée | Texte prêt |
+| | | Localiser les urgences sur le plan du quartier | Texte prêt |
+| | | Donner rendez-vous à un proche devant la clinique | Texte prêt |
+| | | Repérer l’entrée accessible avec un fauteuil | Texte prêt |
 
 ## A1 · À la pharmacie
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Les documents de la pharmacie | Reformuler avec devoir ou il faut | Présenter une ordonnance au comptoir | À concevoir |
-| | | Demander les papiers nécessaires pour un remboursement | À concevoir |
-| | | Expliquer quoi apporter pour retirer une commande | À concevoir |
-| | | Obtenir une copie du ticket perdu | À concevoir |
-| | | Vérifier avec le pharmacien le nom sur le document | À concevoir |
-| 2. Les médicaments | Accorder quel avec le produit | Faire préciser une consigne de prise | À concevoir |
-| | | Faire identifier la boîte à renouveler | À concevoir |
-| | | Demander quel sirop est disponible | À concevoir |
-| | | Retrouver le nom du médicament sur une ordonnance | À concevoir |
-| | | Vérifier avec le pharmacien quels produits rapporter | À concevoir |
-| 3. Les produits de soin et d’hygiène | Dire ce qui est présent ou absent | Demander une crème adaptée à sa peau | À concevoir |
-| | | Compléter une trousse de toilette pour un voyage | À concevoir |
-| | | Vérifier la présence de parfum sur une étiquette | À concevoir |
-| | | Trouver un savon de remplacement en rayon | À concevoir |
-| | | Signaler les produits manquants dans les sanitaires | À concevoir |
-| 4. Les blessures | Accorder tombé avec le sujet | Demander un pansement pour une coupure | À concevoir |
-| | | Raconter une chute au travail | À concevoir |
-| | | Indiquer aux secours qui est tombé et où | À concevoir |
-| | | Compléter une déclaration d’accident avec un témoin | À concevoir |
-| | | Prévenir la famille après une chute à vélo | À concevoir |
-| 5. Trouver la pharmacie de garde | Conjuguer devoir suivi de l’infinitif | Trouver une pharmacie ouverte le dimanche | À concevoir |
-| | | Expliquer à un voisin quel numéro appeler la nuit | À concevoir |
-| | | Vérifier par téléphone où aller après la fermeture | À concevoir |
-| | | Organiser le trajet de garde avec un proche | À concevoir |
+| 1. Les documents de la pharmacie | Reformuler avec devoir ou il faut | Présenter une ordonnance au comptoir | Texte prêt |
+| | | Demander les papiers nécessaires pour un remboursement | Texte prêt |
+| | | Expliquer quoi apporter pour retirer une commande | Texte prêt |
+| | | Obtenir une copie du ticket perdu | Texte prêt |
+| | | Vérifier avec le pharmacien le nom sur le document | Texte prêt |
+| 2. Les médicaments | Accorder quel avec le produit | Faire préciser une consigne de prise | Texte prêt |
+| | | Faire identifier la boîte à renouveler | Texte prêt |
+| | | Demander quel sirop est disponible | Texte prêt |
+| | | Retrouver le nom du médicament sur une ordonnance | Texte prêt |
+| | | Vérifier avec le pharmacien quels produits rapporter | Texte prêt |
+| 3. Les produits de soin et d’hygiène | Dire ce qui est présent ou absent | Demander une crème adaptée à sa peau | Texte prêt |
+| | | Compléter une trousse de toilette pour un voyage | Texte prêt |
+| | | Vérifier la présence de parfum sur une étiquette | Texte prêt |
+| | | Trouver un savon de remplacement en rayon | Texte prêt |
+| | | Signaler les produits manquants dans les sanitaires | Texte prêt |
+| 4. Les blessures | Accorder tombé avec le sujet | Demander un pansement pour une coupure | Texte prêt |
+| | | Raconter une chute au travail | Texte prêt |
+| | | Indiquer aux secours qui est tombé et où | Texte prêt |
+| | | Compléter une déclaration d’accident avec un témoin | Texte prêt |
+| | | Prévenir la famille après une chute à vélo | Texte prêt |
+| 5. Trouver la pharmacie de garde | Conjuguer devoir suivi de l’infinitif | Trouver une pharmacie ouverte le dimanche | Texte prêt |
+| | | Expliquer à un voisin quel numéro appeler la nuit | Texte prêt |
+| | | Vérifier par téléphone où aller après la fermeture | Texte prêt |
+| | | Organiser le trajet de garde avec un proche | Texte prêt |
 
 ## A1 · Se déplacer en ville
 

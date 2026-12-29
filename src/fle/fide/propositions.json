@@ -199,171 +199,79 @@
   },
   "a1-l11": {
     "grammar": "Remplacer le partitif après une négation",
-    "tasks": [
-      "Vérifier si une soupe contient du poulet",
-      "Faire remplacer les lardons dans une salade",
-      "Choisir un menu commun entre amis végétariens",
-      "Expliquer une erreur sur un plateau-repas"
-    ]
+    "tasks": []
   },
   "boissons": {
     "grammar": "Passer de avec à sans",
-    "tasks": [
-      "Proposer des boissons chaudes aux visiteurs",
-      "Demander un café sans lait",
-      "Préparer les boissons d’une réunion selon les préférences",
-      "Comparer deux recettes pour éviter le sucre ajouté"
-    ]
+    "tasks": []
   },
   "marche": {
     "grammar": "Exprimer la quantité avec de",
-    "tasks": [
-      "Faire peser les légumes pour une soupe",
-      "Compléter une commande de paniers de saison",
-      "Vérifier les quantités livrées par le maraîcher",
-      "Partager une caisse de fruits entre trois familles"
-    ]
+    "tasks": []
   },
   "a1-l12": {
     "grammar": "Choisir au, à la ou aux",
-    "tasks": [
-      "Indiquer la garniture à retirer du sandwich",
-      "Identifier le pain aux noix sur une étiquette",
-      "Préparer les commandes de trois collègues",
-      "Choisir un pain pour accompagner le fromage"
-    ]
+    "tasks": []
   },
   "viennoiseries": {
     "grammar": "Remplacer un nom par en et garder la quantité",
-    "tasks": [
-      "Réserver les dernières viennoiseries pour la pause",
-      "Vérifier le nombre de pièces dans deux sachets",
-      "Partager les croissants restants sans gaspiller"
-    ]
+    "tasks": []
   },
   "patisseries": {
     "grammar": "Conjuguer préférer",
-    "tasks": [
-      "Choisir un dessert à partager selon les goûts",
-      "Demander les ingrédients d’une tarte",
-      "Faire composer une boîte de petits desserts",
-      "Trouver une alternative au gâteau épuisé"
-    ]
+    "tasks": []
   },
   "recette": {
     "grammar": "Élider de après une quantité",
-    "tasks": [
-      "Dicter la liste des ingrédients manquants",
-      "Convertir les quantités avec un verre doseur",
-      "Guider un camarade pour préparer la pâte",
-      "Vérifier si le placard contient assez de farine"
-    ]
+    "tasks": []
   },
   "monCorps": {
     "grammar": "Mettre la partie du corps au pluriel",
-    "tasks": [
-      "Guider un camarade pendant un échauffement",
-      "Indiquer où placer les protections de sport",
-      "Montrer au kiné les mouvements difficiles",
-      "Faire dessiner une silhouette en nommant les parties du corps"
-    ]
+    "tasks": []
   },
   "monVisage": {
     "grammar": "Passer de l’œil aux yeux",
-    "tasks": [
-      "Guider un partenaire pour dessiner un visage",
-      "Préciser à l’opticien où les lunettes serrent",
-      "Expliquer au médecin si un œil ou les deux font mal"
-    ]
+    "tasks": []
   },
   "a1-l13": {
     "grammar": "Choisir au, à la, à l’ ou aux",
-    "tasks": [
-      "Localiser une douleur sur une silhouette à l’accueil",
-      "Dire au coach quel mouvement fait mal",
-      "Expliquer au travail pourquoi changer de tâche",
-      "Corriger une erreur de côté sur une fiche de soins"
-    ]
+    "tasks": []
   },
   "consultation": {
     "grammar": "Distinguer la personne et l’heure du rendez-vous",
-    "tasks": [
-      "Proposer deux horaires après un changement de travail",
-      "Confirmer par message le nouveau créneau",
-      "Faire corriger un rendez-vous au mauvais nom",
-      "Prévenir la personne qui accompagne le patient"
-    ]
+    "tasks": []
   },
   "symptomes": {
     "grammar": "Choisir être ou avoir",
-    "tasks": [
-      "Décrire son état à l’infirmière de garde",
-      "Signaler une absence au travail",
-      "Dire au médecin ce qui va mieux",
-      "Transmettre les symptômes d’un enfant au pédiatre"
-    ]
+    "tasks": []
   },
   "soignants": {
     "grammar": "Choisir chez ou à selon la destination",
-    "tasks": [
-      "Diriger un ami vers le bon cabinet",
-      "Prendre rendez-vous chez le dentiste",
-      "Noter qui doit aller chez quel professionnel",
-      "Expliquer à un proche où venir après la consultation"
-    ]
+    "tasks": []
   },
   "centres": {
     "grammar": "Employer les prépositions de lieu",
-    "tasks": [
-      "Indiquer le chemin du laboratoire depuis l’entrée",
-      "Localiser les urgences sur le plan du quartier",
-      "Donner rendez-vous à un proche devant la clinique",
-      "Repérer l’entrée accessible avec un fauteuil"
-    ]
+    "tasks": []
   },
   "a1-l14": {
     "grammar": "Reformuler avec devoir ou il faut",
-    "tasks": [
-      "Demander les papiers nécessaires pour un remboursement",
-      "Expliquer quoi apporter pour retirer une commande",
-      "Obtenir une copie du ticket perdu",
-      "Vérifier avec le pharmacien le nom sur le document"
-    ]
+    "tasks": []
   },
   "medicaments": {
     "grammar": "Accorder quel avec le produit",
-    "tasks": [
-      "Faire identifier la boîte à renouveler",
-      "Demander quel sirop est disponible",
-      "Retrouver le nom du médicament sur une ordonnance",
-      "Vérifier avec le pharmacien quels produits rapporter"
-    ]
+    "tasks": []
   },
   "soins": {
     "grammar": "Dire ce qui est présent ou absent",
-    "tasks": [
-      "Compléter une trousse de toilette pour un voyage",
-      "Vérifier la présence de parfum sur une étiquette",
-      "Trouver un savon de remplacement en rayon",
-      "Signaler les produits manquants dans les sanitaires"
-    ]
+    "tasks": []
   },
   "blessures": {
     "grammar": "Accorder tombé avec le sujet",
-    "tasks": [
-      "Raconter une chute au travail",
-      "Indiquer aux secours qui est tombé et où",
-      "Compléter une déclaration d’accident avec un témoin",
-      "Prévenir la famille après une chute à vélo"
-    ]
+    "tasks": []
   },
   "garde": {
     "grammar": "Conjuguer devoir suivi de l’infinitif",
-    "tasks": [
-      "Expliquer à un voisin quel numéro appeler la nuit",
-      "Vérifier par téléphone où aller après la fermeture",
-      "Organiser le trajet de garde avec un proche"
-    ]
+    "tasks": []
   },
   "a1-l15": {
     "grammar": "Conjuguer aller au présent",
