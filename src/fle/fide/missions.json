@@ -92,8 +92,14 @@
       "scenes": ["Sam ouvre la porte de la salle de cours. Elle est vide.", "Il demande à Nora quand commence le cours.", "Nora ouvre le classeur rouge et lui montre la date.", "Sam s’installe à une table et envoie un courriel de confirmation."],
       "firstClue": "Sam est encore à la porte. Il ne sait pas pourquoi la salle est vide.",
       "transferAlt": "Yara compare la brochure avec le calendrier affiché à l’entrée de la piscine."},
-    {"id": "atelier-mois-3", "title": "Vérifier les mois d’ouverture de la piscine", "question": "Quand la piscine ouvre-t-elle ?", "answer": "De mai à septembre", "alternative": "De mars à juin", "detail": "Elle ferme en octobre"},
-    {"id": "atelier-mois-4", "title": "Décaler une visite au mois suivant", "question": "La visite de mars est reportée à quand ?", "answer": "En avril", "alternative": "En mai", "detail": "On décale seulement d’un mois"}
+    {"id": "atelier-mois-3", "title": "Vérifier les mois d’ouverture de la piscine", "question": "Quand la piscine ouvre-t-elle ?", "answer": "De mai à septembre", "alternative": "De mars à juin", "detail": "Elle ferme en octobre",
+      "scenes": ["Yara arrive à la piscine avec son sac et sa serviette.", "Elle demande à Alex pendant quels mois la piscine est ouverte.", "Alex lui montre les dates sur une brochure.", "Yara remercie Alex et repart avec la brochure."],
+      "firstClue": "Yara se dirige vers le guichet. Elle n’a pas encore la brochure.",
+      "transferAlt": "Tom présente son billet à Léa. Elle tourne une page du calendrier de la galerie."},
+    {"id": "atelier-mois-4", "title": "Décaler une visite au mois suivant", "question": "La visite de mars est reportée à quand ?", "answer": "En avril", "alternative": "En mai", "detail": "On décale seulement d’un mois",
+      "scenes": ["Tom vérifie la date sur son billet devant la galerie.", "À l’accueil, il demande à Léa de reporter la visite.", "Léa tourne une page du calendrier pour lui montrer le mois suivant.", "Tom téléphone au groupe pour confirmer la nouvelle date."],
+      "firstClue": "Tom est encore devant la porte avec son billet. Il n’a pas encore parlé à Léa.",
+      "transferAlt": "À la terrasse du café, Inès montre une brochure de voyage à Léo. Son agenda est fermé."}
   ],
   "saisons": [
     {"id": "atelier-saisons-1", "title": "Préparer sa valise pour un séjour en montagne", "question": "Que prendre pour la montagne en hiver ?", "answer": "Un manteau chaud", "alternative": "Un short", "detail": "Il neige au village"},

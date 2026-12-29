@@ -144,8 +144,8 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Trouver deux jours de congé communs | Disponible |
 | 2. Les mois | Dire le mois avec « en » | Choisir le mois des vacances avec un ami | Disponible |
 | | | Confirmer le mois de début du cours | Disponible |
-| | | Vérifier les mois d’ouverture de la piscine | Texte prêt |
-| | | Décaler une visite au mois suivant | Texte prêt |
+| | | Vérifier les mois d’ouverture de la piscine | Disponible |
+| | | Décaler une visite au mois suivant | Disponible |
 | 3. Les quatre saisons | Choisir la préposition de la saison | Préparer sa valise pour un séjour en montagne | Texte prêt |
 | | | Choisir la saison pour visiter un verger | Texte prêt |
 | | | Classer les vêtements à donner selon la saison | Texte prêt |
