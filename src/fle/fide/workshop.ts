@@ -34,9 +34,10 @@ export function workshopActivities(w:Workshop):Activity[] {
   return ['story','words',...input,'language',...output,'rehearsal','roles','review']
 }
 
-function course(w:Workshop):Session[] {
+function course(w:Workshop, textOnly:boolean):Session[] {
   const g=w.guide
   if (Array.isArray(g)) return g
+  const scenes=textOnly ? 'les scènes' : 'les images'
   const activities=workshopActivities(w)
   const page=(name:Activity)=>'F'+(activities.indexOf(name)+1)
   const reading:Session['steps'][number]=[15,'Lire',g.read,'Souligner les indices, puis justifier la décision à deux.','Duos · lecture · '+page('read')]
@@ -52,7 +53,7 @@ function course(w:Workshop):Session[] {
       material:g.material ?? 'Feuilles 1 à 5, dialogue du guide et crayons. Utiliser uniquement des personnages fictifs.',
       steps:[
         [10,'Observer',g.spot,'Montrer un détail et mimer le geste du personnage.','Groupe · oral · F1'],
-        [10,'Raconter','Accepter plusieurs hypothèses. Demander un indice pour la fin.','Ordonner les images et raconter à tour de rôle.','Trios · oral · F1'],
+        [10,'Raconter','Accepter plusieurs hypothèses. Demander un indice pour la fin.','Ordonner '+scenes+' et raconter à tour de rôle.','Trios · oral · F1'],
         [10,'Choisir','Écrire au tableau les demandes du groupe.','Choisir un objectif et le dire à un partenaire.','Duos · oral · F2'],
         [10,'Nommer','Faire deviner un mot à partir de son image.','Associer les mots aux images puis vérifier avec les indices.','Duos · écrit · F2'],
         ...(w.readFirst ? [reading,...listening] : [...listening,reading]),
@@ -66,7 +67,7 @@ function course(w:Workshop):Session[] {
       title:'Agir et vérifier',goal:g.second,
       material:'Feuilles 1 à 10 et cartes à découper. '+g.props,
       steps:[
-        [10,'Rappeler','Montrer la deuxième image et cacher les autres.','Rejouer la rencontre et rappeler le problème.','Duos · oral · F1'],
+        [10,'Rappeler','Montrer la deuxième scène et cacher les autres.','Rejouer la rencontre et rappeler le problème.','Duos · oral · F1'],
         ...(w.dialogueFirst ? [dialogue,writing] : [writing,dialogue]),
         [10,'Vérifier','Lire la phrase erronée. Attendre une correction précise.','Préparer quatre phrases. Corriger le détail puis cacher la feuille.','Duos · écrit et oral · F8'],
         [15,'Jouer','Donner une seule carte à chacun. Confier l’imprévu à C.','Jouer la scène. C note une réussite sans interrompre.','Trios · oral · F9'],
@@ -80,11 +81,11 @@ function course(w:Workshop):Session[] {
   ]
 }
 
-export function workshopScenario(id:string,theme:string,w:Workshop):Scenario {
+export function workshopScenario(id:string,theme:string,w:Workshop,textOnly=false):Scenario {
   const {lexicon,listen,document,reuse,...scenario}=w
   const [alt,task,model]=reuse
   return {
-    ...scenario,theme,level:w.level ?? 'A1', sessions:course(w), reading:document.questions,
+    ...scenario,theme,level:w.level ?? 'A1', sessions:course(w,textOnly), reading:document.questions,
     words:lexicon.map(([word,path,clue])=>[word,'/lib/images/'+path+'.webp',clue]),
     listening:{
       scene:listen.scene,script:listen.script,questions:listen.questions,expressions:true,

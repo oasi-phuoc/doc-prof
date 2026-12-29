@@ -11,7 +11,7 @@ const { selectedFlePages, fleExerciseChoices, selectionFor } = load(root + '/src
 const { defaultPage } = load(root + '/src/math/catalog')
 const { buildWorksheets } = load(root + '/src/math/generate')
 const { isFleGuide } = load(root + '/src/fle/folio')
-const { titles, ready } = load(root + '/src/fle/fide/catalogue')
+const { titles, ready, withoutArt, missions } = load(root + '/src/fle/fide/catalogue')
 const { identity } = load(root + '/src/fle/fide/identite')
 const { activities, scenarios, sheetCounts, workshops } = load(root + '/src/fle/fide/parcours')
 const { twistsFor, selectedTwist } = load(root + '/src/fle/fide/variants')
@@ -61,6 +61,15 @@ assert.equal(activities.interprete[6],'writing')
 assert.deepEqual(workshops.carte.writing.map.markers.map(([label])=>label),['A','B'])
 assert.equal(activities.portraits[2],'listening')
 assert.equal(scenarios.portraits.sessions.length,2)
+
+function checkVisual(page,id,suffix) {
+  const key=id+'-'+suffix
+  const url='/lib/images/fle/fide/'+key+'.webp'
+  if(withoutArt.has(id)){
+    assert.ok(page.includes('data-visual="'+key+'"'),key)
+    assert.ok(!page.includes(url),url)
+  } else assert.ok(page.includes(url) && existsSync(root+'/public'+url),url)
+}
 
 function checkContent(page,id,index) {
   // Le titre et l’en-tête seuls sont rendus même quand une activité n’est pas branchée.
@@ -132,11 +141,8 @@ for (const type of fleTypes) {
         checkContent(printed[i],id,i)
         if (withCorrections) checkContent(printed[i+student],id,i)
       }
-      assert.ok(printed[listeningPage-1].includes('/lib/images/fle/fide/'+id+'-'+scenarios[id].listening.scene+'.webp'),id)
-      for (const suffix of ['a','b','c']) {
-        const url='/lib/images/fle/fide/'+id+'-'+suffix+'.webp'
-        assert.ok(printed[8].includes(url) && existsSync(root+'/public'+url),url)
-      }
+      checkVisual(printed[listeningPage-1],id,scenarios[id].listening.scene)
+      for (const suffix of ['a','b','c']) checkVisual(printed[8],id,suffix)
       const learner=printed.slice(0,student).join('')
       assert.ok(!learner.includes('fd-key'))
       assert.ok(!learner.includes('Corrigé'))
@@ -180,7 +186,7 @@ for (const type of fleTypes) {
         assert.ok(language.includes(renderToStaticMarkup('Notion de grammaire · '+lesson.language.title)),id)
         assert.ok(printed[writing].includes('document de la feuille '+readPage),id)
         assert.ok(printed[sequence.indexOf('dialogue')].includes('Numérotez les quatre répliques'),id)
-        assert.ok(printed[9].includes('/lib/images/fle/fide/'+id+'-transfert.webp'))
+        checkVisual(printed[9],id,'transfert')
         if (withCorrections) {
           assert.ok(printed[student+writing].includes(renderToStaticMarkup(lesson.writing.draft[1])),id)
           assert.ok(printed[student+8].includes(renderToStaticMarkup(lesson.outcome)),id)
@@ -197,8 +203,7 @@ for (const type of fleTypes) {
         if (withCorrections) assert.ok(printed.at(-1).includes('Indicateurs'))
       }
       for (let n=1;n<=4;n++) {
-        const path = '/lib/images/fle/fide/'+id+'-'+n+'.webp'
-        assert.ok(printed[0].includes(path) && existsSync(root+'/public'+path),path)
+        checkVisual(printed[0],id,n)
       }
     }
     assert.deepEqual(sheets.map(isFleGuide),Array.from({length:total},(_,i)=>i>=student))
@@ -275,7 +280,7 @@ for (const unit of Object.keys(additions)) {
   assert.ok(grammar,unit)
   const count = planned.length + available.length
   assert.ok(count >= 4 && count <= 5,unit)
-  available.forEach((title,index)=>expected.push([index ? '' : grammar,title,'Disponible']))
+  available.forEach((title,index)=>expected.push([index ? '' : grammar,title,withoutArt.has(ready[unit][index])?'Texte prêt':'Disponible']))
   planned.forEach((task,index)=>{
     assert.ok(task && !unique.has(task) && !Object.values(titles).includes(task),task)
     unique.add(task)
@@ -325,6 +330,15 @@ for (const [id,lesson] of Object.entries(workshops)) {
     assert.deepEqual([...order].sort(),[1,2,3,4])
   }
   for (const [options,answer] of lesson.listen.sounds) assert.ok(options.split(' / ').includes(answer))
+  if (withoutArt.has(id)) {
+    assert.equal(new Set(lesson.scenes).size,4)
+    const m=missions.get(id)?.item
+    if (m) {
+      assert.notEqual(m.answer,m.alternative,id)
+      for(const field of [m.question,m.answer,m.alternative,m.detail]) assert.ok(field && lesson.listen.script.includes(field),id)
+    }
+    continue
+  }
   for (const n of [1,2,3,4,'a','b','c','transfert']) {
     const hash=situationsA1[id+'-'+n]
     assert.match(hash,/^[0-9a-f]{64}$/)

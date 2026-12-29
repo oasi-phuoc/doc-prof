@@ -43,30 +43,15 @@
   },
   "descriptionLieu": {
     "grammar": "Situer des objets avec c’est, il y a et il est",
-    "tasks": [
-      "Expliquer où poser les cartons après un déménagement",
-      "Retrouver une clé grâce à un message vocal",
-      "Guider un voisin vers la bonne boîte aux lettres",
-      "Vérifier la place des meubles sur un croquis"
-    ]
+    "tasks": []
   },
   "portrait": {
     "grammar": "Choisir être ou avoir pour décrire",
-    "tasks": [
-      "Décrire un enfant perdu au poste d’accueil",
-      "Guider un portraitiste pour dessiner un visage",
-      "Identifier le témoin d’un incident sur une photo de groupe",
-      "Choisir un modèle de coupe et le décrire au coiffeur"
-    ]
+    "tasks": []
   },
   "caractere": {
     "grammar": "Exprimer une qualité avec être et avoir",
-    "tasks": [
-      "Présenter un bénévole pour accueillir les nouveaux",
-      "Former un groupe de travail selon les qualités de chacun",
-      "Recommander une personne pour garder un animal",
-      "Remercier une collègue pour sa patience"
-    ]
+    "tasks": []
   },
   "dateInvitation": {
     "grammar": "Dire le jour de la semaine",

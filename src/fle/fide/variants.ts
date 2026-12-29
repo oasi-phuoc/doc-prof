@@ -1,8 +1,8 @@
-import type { Parcours } from './catalogue'
+import { missions, type MissionId, type Parcours } from './catalogue'
 import { alternatives, type Twist } from './imprevus'
 import { scenarios } from './parcours'
 
-const initial:Record<Parcours,string> = {
+const initial:Record<Exclude<Parcours,MissionId>,string> = {
   ecole:'Sam est pressé', visiteur:'Arrivée avant l’ouverture', nouvelles:'Elena est fatiguée',
   fermeture:'Visite après la fermeture', amis:'Une seule place devant',
   cartecours:'Imprimante en panne', retrait:'Mauvaise étiquette', homonymes:'Changement de salle',
@@ -11,6 +11,7 @@ const initial:Record<Parcours,string> = {
   binomes:'Une carte manque',
   interprete:'Une heure mal comprise',
   carte:'Un pays en double',
+  canari:'Une direction mal comprise',
   boulangerie:'Entrée par la cour',
   horlogere:'Un numéro mal entendu',
   affichepro:'Une photo à retirer',
@@ -22,7 +23,20 @@ const initial:Record<Parcours,string> = {
 // L’index 0 conserve l’imprévu des fiches enregistrées avant le sélecteur.
 export function twistsFor(id:Parcours): Twist[] {
   const {twist,twistFor='B',outcome}=scenarios[id]
-  return [{label:initial[id],twist,twistFor,outcome},...(alternatives[id] ?? [])]
+  const mission=missions.get(id as MissionId)
+  if(mission){
+    const {question,answer,alternative,detail}=mission.item
+    return [
+      {label:'Une erreur dans les notes',twist,twistFor,outcome},
+      {label:'Un mot mal entendu',twistFor:'A',
+        twist:'Vous entendez seulement « '+alternative+' ». Vérifiez la réponse et demandez une précision.',
+        outcome:'« '+alternative+' », c’est bien ça ? — Non. '+answer+'. '+detail+'.'},
+      {label:'Un message à transmettre',twistFor:'B',
+        twist:'Vous devez partir. Laissez un message très court. Demandez à A de le répéter avant de partir.',
+        outcome:question+' — '+answer+'. — Je répète, « '+answer+' ». C’est bien ça ?'},
+    ]
+  }
+  return [{label:initial[id as keyof typeof initial],twist,twistFor,outcome},...(alternatives[id] ?? [])]
 }
 
 export function selectedTwist(id:Parcours,index=0) {

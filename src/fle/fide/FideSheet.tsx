@@ -2,7 +2,7 @@ import { WorkshopActivity } from './WorkshopActivity'
 import { GreetingActivity } from './GreetingActivity'
 import { selectedTwist } from './variants'
 import { Progress } from './Progress'
-import { titles } from './catalogue'
+import { titles, withoutArt } from './catalogue'
 import { activities, activityTitle, isWorkshop, scenarios, sheetCounts, workshops, type Situation, type Accompagnement } from './parcours'
 import { CoursePlan } from './Plan'
 import { Lines, Prompts, Task } from './Exercises'
@@ -31,14 +31,19 @@ function StudentActivity({id,index,correction,twistIndex,support}:Props) {
   const scenario=scenarios[id]
   const event=selectedTwist(id,twistIndex)
   const {scenes,goals,words,listening,transfer}=scenario
-  const scene=(n:number)=><img src={'/lib/images/fle/fide/'+id+'-'+n+'.webp'} alt={scenes[n-1]}/>
+  const textOnly=withoutArt.has(id)
+  const visual=(key:string | number,src:string,alt:string,caption=alt)=>textOnly
+    ? <span className="fide-placeholder" data-visual={id+'-'+key}>{caption}</span>
+    : <img src={src} alt={alt}/>
+  const scene=(n:number)=>visual(n,'/lib/images/fle/fide/'+id+'-'+n+'.webp',scenes[n-1],
+    activity==='listening' ? 'Écoute à deux voix' : scenes[n-1])
   const activity=activities[id][index]
   switch (activity) {
     case 'story': return <>
       <p className="fd-note">{scenario.start}</p>
-      <p><b className="fle-num">1.</b> Observez les quatre images. Numérotez-les de 1 à 4.</p>
+      <p><b className="fle-num">1.</b> {textOnly?'Lisez les quatre scènes.':'Observez les quatre images.'} Numérotez-les de 1 à 4.</p>
       <div className="fide-grid">{(scenario.order ?? [3,1,4,2]).map(n=><figure key={n}>{scene(n)}
-        <figcaption>{correction ? <b className="fd-key">{n} · {scenes[n-1]}</b> : 'N° ……'}</figcaption>
+        <figcaption>{correction ? <b className="fd-key">{n}{!textOnly && ' · '+scenes[n-1]}</b> : 'N° ……'}</figcaption>
       </figure>)}</div>
       <Task n={2} title="À deux, que dites-vous ?">
         <p>Essayez une phrase sans aide. Racontez les étapes. Quel détail indique le début ?</p>
@@ -93,7 +98,7 @@ function StudentActivity({id,index,correction,twistIndex,support}:Props) {
         <Lines count={2} answer={correction && 'Exemple · '+scenario.reply}/>
       </Task>
       <Task n={6} title="Entraînez-vous à deux.">
-        <p>{scenario.focus ?? 'Saluez et expliquez votre demande.'} {independent ? 'Cachez vos phrases. Changez un détail et rejouez.' : guided ? 'Regardez les images de la feuille 1. Rejouez sans les images.' : 'Utilisez vos phrases, puis les images seules. Rejouez sans aide.'}</p>
+        <p>{scenario.focus ?? 'Saluez et expliquez votre demande.'} {independent ? 'Cachez vos phrases. Changez un détail et rejouez.' : guided ? 'Regardez la feuille 1. Rejouez sans la feuille.' : textOnly ? 'Utilisez les scènes de la feuille 1. Rejouez sans aide.' : 'Utilisez vos phrases, puis les images seules. Rejouez sans aide.'}</p>
         <p>Notez une expression utile entendue chez votre partenaire.</p>
         <Lines answer={correction && 'Exemple · '+scenario.success}/>
       </Task>
@@ -105,7 +110,7 @@ function StudentActivity({id,index,correction,twistIndex,support}:Props) {
       <div className="fide-cut">
         {scenario.cards.map((name,i)=><section key={name} className="fide-role">
           <div className="fide-portraits">
-            <img src={'/lib/images/fle/fide/'+id+'-'+'abc'[i]+'.webp'} alt={name}/>
+            {visual('abc'[i],'/lib/images/fle/fide/'+id+'-'+'abc'[i]+'.webp',name,'ABC'[i])}
             {id==='ecole' && i===1 && <img src="/lib/images/fle/fide/ecole-sam.webp" alt="Sam"/>}
           </div>
           <div><h3>Carte {'ABC'[i]} · {name}</h3>
@@ -125,7 +130,7 @@ function StudentActivity({id,index,correction,twistIndex,support}:Props) {
       <p><b>Rejouez sans aide.</b> Vérifiez votre accord. Changez de rôle pour que chacun joue A.</p>
     </>
     case 'review': return <>
-      <div className="fd-media"><img src={'/lib/images/'+transfer.image+'.webp'} alt={transfer.alt}/>
+      <div className="fd-media">{visual('transfert','/lib/images/'+transfer.image+'.webp',transfer.alt)}
         <p>{transfer.task}</p></div>
       <Task n={1} title="Une nouvelle situation">
         <p>Jouez sans modèle. Écrivez ensuite ce que vous avez dit.</p>

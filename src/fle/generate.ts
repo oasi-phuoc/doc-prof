@@ -1,6 +1,7 @@
 import { greetingTheory } from './salutations'
 import { greetingRange } from './salutations-bank'
-import { pageCounts, titles } from './fide/catalogue'
+import { titles } from './fide/catalogue'
+import { sheetCounts as pageCounts } from './fide/parcours'
 import { grammarPages, grammarUnit } from './grammaire/questions'
 import { selectedPracticeBank } from '@/grammaire/curriculum/registry'
 import { audioItems, readingItems } from './comprehension/resources'
@@ -74,7 +75,7 @@ export function generateFle(page: PageConfig, seed: number): {
     const items = Array.from({length:total},(_,index):MathItem=>({
       layout:'theory', noPoints:true, answer:'', prompt:title,
       flePage:{typeId:activity.id,variant:0,dossier:{
-        unit:unitFor(activity),options:optionsFide,part:index>=student?'guide':'bilan',index,count:total,
+        unit:unitFor(activity)||activity.topic,options:optionsFide,part:index>=student?'guide':'bilan',index,count:total,
       }},
     }))
     return {title,instruction:'',items}

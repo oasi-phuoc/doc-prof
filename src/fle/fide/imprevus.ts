@@ -8,6 +8,18 @@ export type Twist = {
 }
 
 export const alternatives:Partial<Record<Parcours,[Twist,Twist]>> = {
+  canari:[
+    {
+      label:'Le sac a été déplacé',twistFor:'B',
+      twist:'Le sac rouge est maintenant dans la cuisine. Le canari est toujours sous la table, près du pied droit. Donnez ce nouveau repère à Ana.',
+      outcome:'Le sac n’est plus ici. Regarde sous la table, près du pied droit. — Là, à droite ? Je le vois !',
+    },
+    {
+      label:'Le canari se déplace',twistFor:'B',
+      twist:'L’oiseau va derrière la chaise. Ana cherche encore sous la table. Faites-la arrêter et montrez-lui où regarder sans faire de bruit.',
+      outcome:'Attends, il n’est plus sous la table. Regarde derrière la chaise. — Derrière la chaise ? Ah oui, merci !',
+    },
+  ],
   boulangerie:[
     {
       label:'Une heure mal entendue', twistFor:'A',

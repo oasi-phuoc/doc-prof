@@ -10,7 +10,7 @@ Le fil rouge part de quatre illustrations à remettre en ordre. Les élèves cho
 
 ## Utiliser la liste
 
-Chaque sous-thème propose jusqu’à cinq tâches, parcours existant compris. Les lignes « À concevoir » sont des pistes pour le cours. Seuls les parcours disponibles génèrent des fiches.
+Chaque sous-thème propose jusqu’à cinq tâches, parcours existant compris. Les lignes « À concevoir » sont des pistes pour le cours. Les mentions « Disponible » et « Texte prêt » indiquent les parcours utilisables. Avec « Texte prêt », les quatre scènes sont à lire et les cartes portent une lettre en attendant les illustrations. Le guide contient le dialogue à lire à deux voix.
 
 Choisir une tâche et répartir les rôles. Chaque partenaire dispose d’une information utile à l’autre. Préparer les mots du sous-thème et une phrase avec le point de grammaire indiqué. Jouer la scène, puis vérifier ensemble le résultat concret.
 
@@ -34,7 +34,7 @@ Dans les paramètres de l’activité, choisissez l’un des trois imprévus ou 
 
 ## Suivi de la refonte
 
-22 parcours distincts sont prêts à utiliser. Certains se retrouvent dans plusieurs sous-thèmes. Le catalogue compte donc 25 entrées disponibles. [Suivi des cinq missions des Nationalités](grammaire/mises-en-situation-nationalites.md).
+22 parcours distincts disposent de leurs illustrations. Certains se retrouvent dans plusieurs sous-thèmes. Le catalogue compte donc 25 entrées illustrées. [Suivi des cinq missions des Nationalités](grammaire/mises-en-situation-nationalites.md).
 
 - **Salutations** — Cinq missions. Vérifier le choix entre « tu » et « vous », la personne à qui l’on parle et la suite donnée à l’échange.
 - **Identité** — Cinq missions. Le partenaire vérifie une donnée utile, par exemple le numéro de badge en cas d’homonymie. Les coordonnées utilisées sont fictives.
@@ -117,21 +117,21 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. La description du lieu | Situer des objets avec c’est, il y a et il est | Aider un ami à retrouver son oiseau | À concevoir |
-| | | Expliquer où poser les cartons après un déménagement | À concevoir |
-| | | Retrouver une clé grâce à un message vocal | À concevoir |
-| | | Guider un voisin vers la bonne boîte aux lettres | À concevoir |
-| | | Vérifier la place des meubles sur un croquis | À concevoir |
-| 2. La description physique | Choisir être ou avoir pour décrire | Retrouver une personne à la gare grâce à sa description | À concevoir |
-| | | Décrire un enfant perdu au poste d’accueil | À concevoir |
-| | | Guider un portraitiste pour dessiner un visage | À concevoir |
-| | | Identifier le témoin d’un incident sur une photo de groupe | À concevoir |
-| | | Choisir un modèle de coupe et le décrire au coiffeur | À concevoir |
-| 3. Le caractère | Exprimer une qualité avec être et avoir | Choisir un partenaire pour lire à deux | À concevoir |
-| | | Présenter un bénévole pour accueillir les nouveaux | À concevoir |
-| | | Former un groupe de travail selon les qualités de chacun | À concevoir |
-| | | Recommander une personne pour garder un animal | À concevoir |
-| | | Remercier une collègue pour sa patience | À concevoir |
+| 1. La description du lieu | Situer des objets avec c’est, il y a et il est | Aider un ami à retrouver son oiseau | Texte prêt |
+| | | Expliquer où poser les cartons après un déménagement | Texte prêt |
+| | | Retrouver une clé grâce à un message vocal | Texte prêt |
+| | | Guider un voisin vers la bonne boîte aux lettres | Texte prêt |
+| | | Vérifier la place des meubles sur un croquis | Texte prêt |
+| 2. La description physique | Choisir être ou avoir pour décrire | Retrouver une personne à la gare grâce à sa description | Texte prêt |
+| | | Décrire un enfant perdu au poste d’accueil | Texte prêt |
+| | | Guider un portraitiste pour dessiner un visage | Texte prêt |
+| | | Identifier le témoin d’un incident sur une photo de groupe | Texte prêt |
+| | | Choisir un modèle de coupe et le décrire au coiffeur | Texte prêt |
+| 3. Le caractère | Exprimer une qualité avec être et avoir | Choisir un partenaire pour lire à deux | Texte prêt |
+| | | Présenter un bénévole pour accueillir les nouveaux | Texte prêt |
+| | | Former un groupe de travail selon les qualités de chacun | Texte prêt |
+| | | Recommander une personne pour garder un animal | Texte prêt |
+| | | Remercier une collègue pour sa patience | Texte prêt |
 
 ## A1 · Le calendrier et l’heure
 

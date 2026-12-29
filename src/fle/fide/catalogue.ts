@@ -1,7 +1,12 @@
-export { sheetCounts as pageCounts } from './parcours'
+import records from './missions.json'
 import additions from './propositions.json'
 
-export const titles = {
+export type MissionId = `atelier-${string}`
+export type Mission = {
+  id:string, title:string, question:string, answer:string, alternative:string, detail:string
+}
+export const missions = new Map<MissionId,{unit:string, position:number, item:Mission, transfer:Mission}>()
+const named = {
   ecole: 'Saluer à l’école',
   visiteur: 'Accueillir un visiteur',
   nouvelles: 'Prendre des nouvelles',
@@ -22,28 +27,43 @@ export const titles = {
   affichepro: 'L’affiche des métiers',
   menuisier: 'Le portrait du menuisier',
   jardinage: 'Un atelier pour deux',
+  canari:'Aider un ami à retrouver son oiseau',
   retour: 'Retourner un article',
   vue: 'Passer le test de vue',
 }
-export type Parcours = keyof typeof titles
+export type Parcours = keyof typeof named | MissionId
+export const titles:Record<Parcours,string> = {...named}
 
 export const ready: Partial<Record<string,Parcours[]>> = {
   salutations:['ecole','visiteur','nouvelles','fermeture','amis'],
   identite:['cartecours','retrait','homonymes','agesport','attestation'],
   nationalites:['portraits','cafe','binomes','interprete','carte'],
   metiers:['boulangerie','horlogere','affichepro','menuisier','jardinage'],
+  descriptionLieu:['canari'],
   'a1-l10':['retour'], tenue:['retour'], voiture:['vue'],
   savA2:['retour'], autoA2:['vue'],
 }
+
+// Les identifiants des fiches enregistrées ne dépendent pas de la position dans le menu.
+for (const [unit,group] of Object.entries(records)) {
+  const ids = ready[unit] ?? []
+  group.forEach((item,position)=>{
+    const id=item.id as MissionId
+    titles[id]=item.title
+    ids.push(id)
+    missions.set(id,{unit,position,item,transfer:group[(position+1)%group.length]})
+  })
+  ready[unit]=ids
+}
+
+// Enlever un identifiant du lot quand ses huit images ont été intégrées et contrôlées.
+export const withoutArt = new Set<Parcours>(['canari', ...missions.keys()])
 
 // Projet initial de chaque sous-thème. Les projets ne créent aucune page vide.
 const projects: Record<string,string> = {
   'a1-l02':'Présenter sa famille à un nouveau voisin',
   etatCivil:'Remplir une fiche de renseignements à la commune',
   parente:'Organiser une visite chez ses grands-parents',
-  descriptionLieu:'Aider un ami à retrouver son oiseau',
-  caractere:'Choisir un partenaire pour lire à deux',
-  portrait:'Retrouver une personne à la gare grâce à sa description',
   dateInvitation:'Confirmer la date d’une fête de classe',
   mois:'Choisir le mois des vacances avec un ami',
   saisons:'Préparer sa valise pour un séjour en montagne',

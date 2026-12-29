@@ -1,3 +1,6 @@
+import { missions, withoutArt, type MissionId } from './catalogue'
+import { prepareMission } from './prepareMission'
+import { canari } from './canari'
 import { horlogere } from './metiers/horlogere'
 import { affichepro } from './metiers/affichepro'
 import { menuisier } from './metiers/menuisier'
@@ -66,7 +69,8 @@ function mapEntries<K extends string,T,R>(items:Record<K,T>, make:(item:T,id:K)=
   return result
 }
 
-export const workshops = {
+const originalWorkshops = {
+  canari:{...canari,theme:'La description du lieu',languageTitle:'Je situe le canari'},
   ...mapEntries(identity, lesson=>({
     ...lesson, theme:'L’identité', languageTitle:'Je parle de mon identité',
   })),
@@ -82,17 +86,30 @@ export const workshops = {
   carte:{...carte, theme:'Les nationalités', languageTitle:'Je présente notre carte'},
 } satisfies Record<string,Workshop & {theme:string, languageTitle:string}>
 
+// Reporter la préparation du lexique, des feuilles et du guide à la première ouverture.
+function withMissions<Base extends object,T>(base:Base,create:(id:MissionId)=>T) {
+  const table={...base} as Base & Record<MissionId,T>
+  for(const id of missions.keys()) {
+    let value:T | undefined
+    Object.defineProperty(table,id,{enumerable:true,get:()=>value ??= create(id)})
+  }
+  return table
+}
+export const workshops=withMissions(originalWorkshops,prepareMission)
+
 export function isWorkshop(id:string):id is keyof typeof workshops {
   return Object.hasOwn(workshops,id)
 }
 
-export const scenarios = {
-  ...mapEntries(workshops,(lesson,id)=>workshopScenario(id,lesson.theme,lesson)),
+const baseScenarios = {
+  ...mapEntries(originalWorkshops,(lesson,id)=>workshopScenario(id,lesson.theme,lesson,withoutArt.has(id))),
   retour:achats, vue:transport,
   ecole:greetingScenario('ecole'), visiteur:greetingScenario('visiteur'),
   nouvelles:greetingScenario('nouvelles'), fermeture:greetingScenario('fermeture'),
   amis:greetingScenario('amis'),
 }
+export const scenarios=withMissions(baseScenarios,id=>
+  workshopScenario(id,workshops[id].theme,workshops[id],withoutArt.has(id)))
 export type Situation = keyof typeof scenarios
 
 // Les références des plans renvoient aux feuilles du parcours, même dans un dossier mixte.
@@ -113,13 +130,14 @@ export type Activity = keyof typeof labels
 const greetingActivities:Activity[] = [
   'story','words','listening','document','register','message','exchange','rehearsal','roles','review',
 ]
-export const activities:Record<Situation,Activity[]> = {
-  ...mapEntries(workshops,workshopActivities),
+const baseActivities:Record<keyof typeof baseScenarios,Activity[]> = {
+  ...mapEntries(originalWorkshops,workshopActivities),
   ecole:greetingActivities, visiteur:greetingActivities, nouvelles:greetingActivities,
   fermeture:greetingActivities, amis:greetingActivities,
   retour:['story','words','defects','receipt','conditions','listening','returnForm','rehearsal','roles','review'],
   vue:['story','words','listening','ads','appointment','agenda','directions','rehearsal','roles','review'],
 }
+export const activities:Record<Situation,Activity[]>=withMissions(baseActivities,id=>workshopActivities(workshops[id]))
 export function activityTitle(activity:Activity,id?:Situation) {
   if (id && isWorkshop(id)) {
     const lesson=workshops[id]

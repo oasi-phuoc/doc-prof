@@ -69,3 +69,13 @@
   border:.4mm solid currentColor; border-radius:50%; color:#14283c; background:white; line-height:1;
 }
 .fide .fide-map-task .fide-fields > div { grid-template-columns:43mm 1fr; }
+
+/* Même encombrement que le visuel définitif. Le texte reste lisible en photocopie. */
+.fide .fide-placeholder {
+  display:grid; place-items:center; padding:2.5mm; text-align:center; width:100%;
+  border:.3mm dashed currentColor; border-radius:2mm; box-sizing:border-box;
+  min-height:46mm; line-height:1.25; overflow-wrap:anywhere;
+}
+.doc-header ~ .fle-sheet-content .fide-grid .fide-placeholder { min-height:38mm; }
+.fide .fd-media .fide-placeholder { flex:0 0 54mm; }
+.fide .fide-portraits .fide-placeholder { min-height:32mm; font-size:20pt; font-weight:600; }
