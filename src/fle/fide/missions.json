@@ -30,7 +30,10 @@
       "scenes": ["Yara fixe une feuille blanche sur son chevalet.", "Yara demande à Alex comment dessiner le visage.", "Alex montre où placer la moustache. Yara dessine.", "Yara montre le portrait terminé à Alex."],
       "firstClue": "La feuille est encore blanche. Alex ne s’est pas encore assis.",
       "transferAlt": "Sur une photo, trois personnes se tiennent près d’un banc et d’un vélo à terre."},
-    {"id": "atelier-portrait-4", "title": "Identifier le témoin d’un incident sur une photo de groupe", "question": "Qui a vu le vélo tomber ?", "answer": "La femme aux cheveux longs", "alternative": "L’homme à la barbe blanche", "detail": "Elle était près du banc"},
+    {"id": "atelier-portrait-4", "title": "Identifier le témoin d’un incident sur une photo de groupe", "question": "Qui a vu le vélo tomber ?", "answer": "La femme aux cheveux longs", "alternative": "L’homme à la barbe blanche", "detail": "Elle était près du banc",
+      "scenes": ["Une passante voit le vélo tomber près du banc.", "Tom demande à Léa de regarder une photo.", "Léa montre la femme aux cheveux longs sur la photo.", "Léa indique à Tom le banc où se trouve la passante."],
+      "firstClue": "Léa voit le vélo à terre. Tom ne lui a pas encore montré la photo.",
+      "transferAlt": "Dans un salon de coiffure, une cliente montre une partie de ses cheveux au coiffeur."},
     {"id": "atelier-portrait-5", "title": "Choisir un modèle de coupe et le décrire au coiffeur", "question": "Quelle coupe voulez-vous ?", "answer": "Courts derrière et longs devant", "alternative": "Courts partout", "detail": "Je veux garder ma frange"}
   ],
   "caractere": [
