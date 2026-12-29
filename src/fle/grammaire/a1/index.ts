@@ -6,6 +6,7 @@ import { health } from './sante'
 import { anatomy } from './corps'
 import { food } from './table'
 import { shopping } from './achats'
+import { descriptions } from './description'
 import { persons } from './personnes'
 import { home } from './maison'
 import { daily } from './journee'
@@ -14,6 +15,7 @@ import { instructions } from './actions'
 
 export const a1Banks = [
   ...persons,
+  ...descriptions,
   ...home,
   ...daily,
   ...school,

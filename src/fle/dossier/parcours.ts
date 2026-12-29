@@ -1,3 +1,5 @@
+import { notions } from '../theorie'
+import { appearance, character, positions } from '../vocabulaire/description'
 import { verbLabel, type EtreFormat } from '../grammaire/etre'
 import { titles } from '../fide/catalogue'
 import { greetingExercise, greetingPages, type GreetingPage, greetingTopic, greetingUnit, greetingWords } from '../salutations'
@@ -21,7 +23,7 @@ import { isInvitationUnit, type InvitationUnit } from './invitations'
 import { homeLessons, type HomeUnit } from './logement'
 import { intro, subthemes, type Intro } from './debut'
 
-export type Word = { word: string, literal?: boolean, image?: string, audio?: string, note?: string, clue?: string, question?: string }
+export type Word = { word: string, example?:string, definition?:string, literal?: boolean, image?: string, audio?: string, note?: string, clue?: string, question?: string }
 export const parts = {
   guide: 'Guide pédagogique', objectifs: 'Objectifs du cours',
   lexique: 'Les mots à apprendre', vocabulaire: 'Exercices de vocabulaire',
@@ -30,6 +32,7 @@ export const parts = {
 }
 export type Part = keyof typeof parts
 export type Options = {
+  notion?: string
   fide?: import('../fide/catalogue').Parcours
   fideTwist?:number
   fideSupport?:import('../fide/parcours').Accompagnement
@@ -46,7 +49,7 @@ export type Options = {
   lexiconGroup?: number, group?: number, step?: Step, draw?: number, draws?: Record<string, number>,
   training?: Training, view?: 'explanation' | 'lexique' | 'match' | 'practice' | 'application' | 'map',
 }
-export type Step = { vocabularyBatch?: import('../grammaire/questions').GrammarBatch, verb?: boolean, grammarBatch?: import('../grammaire/questions').GrammarBatch, cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
+export type Step = { notion?:string, vocabularyBatch?: import('../grammaire/questions').GrammarBatch, verb?: boolean, grammarBatch?: import('../grammaire/questions').GrammarBatch, cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
 export type Face = Step & { unit: string, options: Options }
 
 export const originLabels = {
@@ -56,6 +59,7 @@ export const originLabels = {
 }
 
 export function stepTitle(step: Step & {options?:Options,unit?:string}) {
+  if (step.notion && step.unit) return notions(step.unit).find(n=>n.id===step.notion)?.title ?? parts.theorie
   if (step.options?.origin) return originLabels[step.options.origin]
   if (step.options?.etre) return verbLabel(step.options.etre,step.unit)
   if (step.options?.greeting) return greetingPages.find(([key])=>key===step.options!.greeting)![1]
@@ -138,6 +142,7 @@ export function dossierActivity(topic: string, id: string) {
     return fleActivity(topic + '-sejourA2Words')
   }
   if (topic === 'fle-a1-l01' && id === 'gram-ex-a6-prov-pays') return fleActivity(topic + '-nationalites-words')
+  if (topic === 'fle-a1-l21' && id.startsWith('gram-') && id.includes('f5-')) return fleActivity(topic+'-descriptionLieuWords')
   if (topic === 'fle-a1-l03') return fleActivity('fle-a1-l03-a1-l03Words')
   if (topic === 'fle-a1-l04') return fleActivity('fle-a1-l04-a1-l04Words')
   if (topic === 'fle-a1-l05' && id === 'gram-parcours-serrure-en-panne-a1') return fleActivity('fle-a1-l05-pannesWords')
@@ -227,7 +232,9 @@ export const definitionsPerPage = 8
 // Les quinze premières entrées forment la fiche initiale. Les options suivantes
 // appartiennent au même sous-thème, sans ajout automatique de révisions.
 export function wordBank(lesson: Course, unit: string): Word[] {
-  const cards = banks[unit] ?? coreWords(lesson,unit)
+  const cards = unit==='descriptionLieu' ? positions : unit==='caractere' ? character :
+    unit==='portrait' ? [...appearance,...banks.portrait.filter(c=>['les cheveux','la barbe','la moustache','le visage','petit'].includes(c.word))] :
+    banks[unit] ?? coreWords(lesson,unit)
   const pool = unit === 'nationalites' ? [
     ...startingCountries.map(name=>cards.find(card=>card.word===name)!),
     ...cards.filter(card=>!startingCountries.includes(card.word)),
@@ -249,7 +256,7 @@ export function resizeWords(words: Word[], pool: Word[], count: number) {
 export function plan(lesson: Course, unit: string, options: Options): Step[] {
   const defaults = vocabulary(lesson, unit)
   const words = options.words?.length ? options.words : defaults
-  if (options.training && (unit === greetingUnit || objectives.has(unit))) return trainingPlan(words, options.training, unit)
+  if (options.training && (unit === greetingUnit || objectives.has(unit) || options.training.sequence)) return trainingPlan(words, options.training, unit)
   const pages = Math.ceil(words.length / (options.view==='explanation' ? definitionsPerPage : wordsPerPage))
   const complete = coreWords(lesson,unit).every(item => words.some(w => w.word === item.word))
   const practice = !!chapter(unit)

@@ -23,6 +23,14 @@
     ["Montrez votre mère.", "Présentez sa sœur. C’est votre tante.", "Nommez les enfants de votre tante.", "Expliquez leur lien avec vous."],
     ["Demandez qui est près de la mère.", "Demandez le prénom de la tante.", "Demandez qui sont ses enfants.", "Répétez les liens de famille."]
   ],
+  "descriptionLieu": [
+    ["Dites ce que vous cherchez.", "Demandez où est la cage.", "Demandez où est l’oiseau.", "Vérifiez sa position."],
+    ["Nommez la cage.", "Situez-la sur la table.", "Dites où est l’oiseau.", "Indiquez de quel côté du sac il se trouve."]
+  ],
+  "caractere": [
+    ["Proposez de lire à deux.", "Expliquez votre difficulté.", "Demandez qui peut vous aider.", "Précisez votre choix."],
+    ["Proposez un prénom.", "Décrivez le caractère.", "Donnez un exemple.", "Demandez si cela convient."]
+  ],
   "portrait": [
     ["Dites où vous attendez.", "Décrivez les deux personnes.", "Demandez la taille d’Alex.", "Demandez comment sont ses cheveux."],
     ["Dites qu’Alex est grand.", "Décrivez ses cheveux courts.", "Précisez qu’il a les épaules larges.", "Vérifiez qui votre amie a repéré."]

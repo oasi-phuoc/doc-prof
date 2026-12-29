@@ -2,6 +2,7 @@ import { identityOrder } from './entrainement/plan'
 import { originLabels } from './dossier/parcours'
 import { etreFormats, verbLabel, type EtreFormat } from './grammaire/etre'
 import { ready, titles as fideTitles, situationsFor } from './fide/catalogue'
+import { notions } from './theorie'
 import { greetingExercises, greetingUnit, greetingTheory, subjectPage } from './salutations'
 import { exerciseTitle } from './entrainement/titles'
 import { writingVersion } from './ecriture/bank'
@@ -178,7 +179,10 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   if (plan(lesson,unit,{part:'vocabulaire'}).some(s => s.application)) {
     add('application','Application en situation',situationCategory,'Application du vocabulaire',{part:'vocabulaire',view:'application'})
   }
-  add('theorie',verb ? 'Le masculin et le féminin' : parts.theorie,'Grammaire',heading,{part:'theorie',...grammarVersion(unit)})
+  const lessons=notions(unit)
+  if (lessons.length) {
+    for(const [i,n] of lessons.entries()) add(i?'theorie-'+n.id:'theorie',n.title,'Grammaire',heading,{part:'theorie',notion:n.id})
+  } else add('theorie',verb ? 'Le masculin et le féminin' : parts.theorie,'Grammaire',heading,{part:'theorie',...grammarVersion(unit)})
   if (verb) {
     const position=items.findIndex(i=>i.category==='Grammaire' && i.section===heading)
     items.splice(position,0,items.pop()!)
@@ -217,12 +221,14 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   // Dans l’éditeur de mots, proposer d’abord le lexique et ses définitions.
   const rank = (item:FleOption) => item.options?.view === 'lexique' ? 0 : item.explanation ? 1 : 2
   // Les anciens formats restent lisibles dans les documents déjà enregistrés.
-  return items.filter(i=>lesson.level !== 'A1' || i.category !== 'Vocabulaire' ||
+  return items.filter(i=>!lessons.length || i.options || !(i.id.endsWith('-theory') || i.id.endsWith('-theorie')))
+    .filter(i=>lesson.level !== 'A1' || i.category !== 'Vocabulaire' ||
     i.section === pages || i.options?.training?.sequence === 'a1').sort((a,b) => rank(a)-rank(b))
 }
 
 function activeChoice(items:FleOption[], block:ExerciseBlock) {
   const d = block.fleDossier
+  if (d?.notion || d?.step?.notion) return items.find(i=>i.options?.notion===(d.notion ?? d.step?.notion))
   if (d?.origin) return items.find(i=>i.options?.origin===d.origin)
   if (d?.etre) return items.find(i=>i.options?.etre===d.etre)
   if (d?.step?.verb && d.part==='grammaire' && items.some(i=>i.options?.etre)) return items.find(i=>i.options?.etre==='choix')

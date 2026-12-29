@@ -8,6 +8,8 @@ export const contextes: Record<Exclude<Intro,'identite'> | keyof typeof programm
   'a1-l02':['à la fête de famille','présenter mes parents','une photo de famille','Mes deux frères portent le même pull.','indiquer qui est le plus jeune'],
   etatCivil:['à la commune','annoncer mon mariage','un livret de famille','Mon ancien nom figure sur la lettre.','présenter mon acte de mariage'],
   parente:['chez mes grands-parents','retrouver mes cousins','un album de photos','Deux cousins ont le même prénom.','ajouter le nom de leurs parents'],
+  descriptionLieu:['dans le salon','retrouver mon oiseau','une cage','La porte de la cage est ouverte.','regarder sous la table'],
+  caractere:['en classe','choisir un partenaire de lecture','un livre','Je lis lentement.','demander à une personne patiente de lire avec moi'],
   portrait:['au point de rencontre','reconnaître mon guide','une écharpe rouge','Je ne vois personne avec un chapeau.','demander la couleur des cheveux'],
   dateInvitation:['au centre de loisirs','fixer la date de la fête','un calendrier','Le 10 mai est un dimanche.','proposer le samedi 9 mai'],
   saisons:['au jardin collectif','choisir la saison des semis','un sachet de graines','Il gèle encore en mars.','attendre le mois de mai'],

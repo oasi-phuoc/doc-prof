@@ -280,6 +280,8 @@
     "à 9 h 45": "/lib/images/grammaire/fle/lectures/ce/heure-09-45.webp"
   },
   "mot": {
+    "une cage": "/lib/images/maths/reperage/positions/dans.webp",
+    "un livre": "/lib/images/vocabulaire/ecole-bureau/livre.webp",
     "actuel": "/lib/images/grammaire/fle/lectures/ce/mot-actuel.webp",
     "au guichet 1": "/lib/images/grammaire/fle/lectures/ce/mot-au-guichet-1.webp",
     "au guichet 2": "/lib/images/grammaire/fle/lectures/ce/mot-au-guichet-2.webp",
@@ -512,6 +514,7 @@
     "971 francs": "/lib/images/grammaire/fle/lectures/ce/prix-971-chf.webp"
   },
   "ville": {
+    "dans le salon": "/lib/images/grammaire/fle/lexique/salon.webp",
     "au bord du lac": "/lib/images/grammaire/fle/lectures/ce/ville-au-bord-du-lac.webp",
     "au bureau 3": "/lib/images/grammaire/fle/lectures/ce/ville-au-bureau-3.webp",
     "au bureau 4": "/lib/images/grammaire/fle/lectures/ce/ville-au-bureau-4.webp",

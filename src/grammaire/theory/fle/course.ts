@@ -49,7 +49,12 @@ export function choices(row: string[], offset: number) {
 }
 
 export function partsFor(course: Course): typeof parts {
-  const vocabulary = [...(themeOrder[course.id] ?? []), ...familyViews(course.id)]
+  const themes = themeOrder[course.id] ?? []
+  const family = familyViews(course.id)
+  // Le portrait physique, déjà présent dans les fiches de famille, vient entre lieu et caractère.
+  const vocabulary = course.id === 'a1-l21'
+    ? [...themes.filter(p=>p.startsWith('descriptionLieu')), ...family, ...themes.filter(p=>p.startsWith('caractere'))]
+    : [...themes, ...family]
   if (healthUnits[course.id]) return [
     parts[0]!,
     { label: 'Vocabulaire', views: [...vocabulary, 'healthWords', 'words', 'images'] },

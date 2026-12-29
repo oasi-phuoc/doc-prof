@@ -1,3 +1,4 @@
+import { notions } from '../theorie'
 import { originRange } from '../grammaire/origine'
 import { etreRange } from '../grammaire/etre'
 import { splitVocabularyBlock } from '../entrainement/blocs'
@@ -26,6 +27,7 @@ export function dossierPages(base: PageConfig, lesson: Course, unit: string, set
 }
 
 export function stepId(step: Step) {
+  if (step.notion) return 'theorie-'+step.notion
   if (step.verb) return step.part + '-verb'
   if (step.session) return step.part + '-session-' + step.session.tasks.map(t => t.id + '.' + t.batch).join('-')
   return step.part + '-' + (step.map ? 'map' : step.practice ?? step.index)
@@ -71,7 +73,14 @@ export function dossierSteps(lesson: Course, unit: string, options: Options) {
     const stage = progression.findIndex(([,items])=>items.some(([id])=>id===current[0].id))
     return [{...options.step,session:{stage,tasks:current}}]
   }
-  const source = options.step ? [options.step] : plan(lesson, unit, options)
+  const pages=notions(unit)
+  const source = (options.step ? [options.step] : plan(lesson, unit, options)).flatMap(step=>{
+    if (step.part!=='theorie' || !pages.length) return [step]
+    const id=options.notion ?? step.notion
+    // Une ancienne sélection globale se déplie, une sélection précise reste seule.
+    const selected=pages.filter(p=>!id || p.id===id)
+    return (selected.length ? selected : pages).map(p=>({...step,notion:p.id,index:0,count:1}))
+  })
   // Un seul onglet et une seule sélection pour les deux feuilles de théorie,
   // y compris quand l’ancienne fiche mémorise seulement l’étape de départ.
   const steps = unit==='nationalites' || unit==='metiers'

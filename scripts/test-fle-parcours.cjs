@@ -144,10 +144,10 @@ function verify(level, target) {
   }
   assert.ok(checked.size)
   if (!target) {
-    assert.equal(checked.size,level === 'A1' ? 81 : 55)
+    assert.equal(checked.size,level === 'A1' ? 83 : 55)
     assert.equal(coverage.size,49)
     assert.ok(!coverage.has(18))
-    assert.equal(objectives.size,136)
+    assert.equal(objectives.size,138)
   }
   if (level === 'A2') {
     for (const [word, parts] of [['le ballon','bal-lon'],['le médecin','mé-de-cin'],['le taxi','ta-xi'],['le mixeur','mi-xeur'],['le saxophone','sa-xo-phone']]) {

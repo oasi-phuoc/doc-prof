@@ -1,3 +1,4 @@
+import { positions, character } from './description'
 import { card, illustrated } from './cartes'
 import { units } from '../dossier/a1'
 import { topicsA2, unitsA2 } from '../dossier/a2'
@@ -20,6 +21,7 @@ const library = illustrated('bibliotheque', 'loisirs/bibliotheque')
 // Les suivantes sont disponibles dans le sélecteur du même sous-thème.
 export const thematicUnits = {
   ...topicsA2,
+  'fle-a1-l21':['descriptionLieu','caractere'],
   'fle-a1-l22': ['dateInvitation', 'saisons', 'heureInvitation'],
   'fle-a1-l03': ['a1-l03', 'buffet'],
   'fle-a1-l23': ['monCorps'],
@@ -49,6 +51,8 @@ type Theme = { title: string, cards: ReturnType<typeof card>[] }
 export const themes: Record<Unit, Theme> = {
   ...units,
   ...unitsA2,
+  descriptionLieu:{title:'La description du lieu',cards:positions},
+  caractere:{title:'Le caractère',cards:character},
   dateInvitation: {
     title: 'Les jours, les mois et les années',
     cards: [

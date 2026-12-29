@@ -34,3 +34,10 @@
 .fle-dossier .fg-lesson .fg-remember { background:#e7f5ef; border-left-color:#19634c; }
 .is-fle-page:has(.doc-header) .fg-lesson:has(.fd-map) { gap:2mm; }
 .is-fle-page:has(.doc-header) .fg-lesson .fd-map { height:43mm; }
+
+/* Le titre de chaque notion est imprimé dans l’en-tête de la fiche. */
+.fle-dossier .fg-notion .fg-scene p { padding-left:1em; text-indent:-1em; }
+.fle-dossier .fg-notion .fg-scene img { width:100%; object-fit:contain; }
+.fle-dossier .fg-notion .fg-forms :is(th,td) { padding-block:1.6mm; }
+.is-fle-page:has(.doc-header) .fle-dossier .fg-notion { gap:2mm; }
+.is-fle-page:has(.doc-header) .fle-dossier .fg-notion .fg-forms :is(th,td) { padding-block:.8mm; }

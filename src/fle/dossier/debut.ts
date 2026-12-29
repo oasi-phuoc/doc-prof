@@ -1,3 +1,4 @@
+import { descriptionLessons } from './description'
 import { identityExpressions } from '../grammaire/expressions-identite'
 import { relatives } from './famille'
 import { familyTopics } from '../vocabulaire/famille'
@@ -14,7 +15,7 @@ export const subthemes = {
   ...thematicUnits,
   'fle-a1-l01': ['identite', 'nationalites', 'metiers'],
   'fle-a1-l02': familyTopics['a1-l02'],
-  'fle-a1-l21': familyTopics['a1-l21'],
+  'fle-a1-l21': ['descriptionLieu', 'portrait', 'caractere'],
   'fle-a1-l23': [...thematicUnits['fle-a1-l23'], ...familyTopics['a1-l23']],
   'fle-a1-l10': [...thematicUnits['fle-a1-l10'], ...familyTopics['a1-l10']],
 } as const
@@ -29,6 +30,7 @@ export type Lesson = {
 
 export const intro: Record<Intro, Lesson> = {
   ...relatives,
+  ...descriptionLessons,
   ...invitationLessons,
   ...homeLessons,
   ...immeubleLessons,
@@ -174,10 +176,10 @@ export const intro: Record<Intro, Lesson> = {
     model: 'Je m’appelle Tao. Voici mon père et ma mère. Voici aussi ma sœur Mei.',
   },
   portrait: {
-    title: 'Le portrait physique',
+    title: 'La description physique',
     goal: 'Je peux décrire un visage et reconnaître quelqu’un à partir de quelques indices.',
     situation: 'Tu vas chercher une personne à la gare. Tu ne l’as jamais vue. Au téléphone, tu demandes une description.',
-    heading: 'Les adjectifs avec être et avoir',
+    heading: 'Les adjectifs du portrait physique',
     rule: 'Pour la taille, je dis « il est grand ». Pour les cheveux ou les yeux, je dis « il a les yeux verts ». Pour la carrure, je dis « il a les épaules larges ».',
     phrases: [['Elle est comment ?', 'Elle est grande.'], ['Il a les cheveux courts ?', 'Non, il a les cheveux longs.'],
       ['De quelle couleur sont ses yeux ?', 'Il a les yeux marron.'], ['Il est comment ?', 'Il est petit et mince.'],
@@ -189,7 +191,7 @@ export const intro: Record<Intro, Lesson> = {
       ['Elle pousse au-dessus de la bouche. C’est…', 'la moustache.'], ['Elles sont en haut de mes bras. Ce sont…', 'mes épaules.']],
     roles: ['Deux personnes attendent à la gare. L’une a les épaules larges, l’autre a une moustache. Posez deux questions pour reconnaître Alex.',
       'Vous connaissez Alex. Il est grand, il a les cheveux courts et les épaules larges. Donnez les indices demandés.'],
-    example: 'Elle est grande. Elle a les cheveux courts et porte des lunettes.',
+    example: 'Elle est grande. Elle a les cheveux courts et bruns.',
     dialogue: [
       'Allô ? Je suis devant la gare de Martigny.',
       'Tu vois Alex près de l’horloge ?',

@@ -1,0 +1,61 @@
+// Les localisations reprennent exactement les dessins du repérage en géométrie.
+// Les mots isolés ont leur sens dans cette leçon, y compris « court » et « long ».
+type CardRow = [word:string, drawing:string, example:string, definition:string, voice?:string]
+function cards(folder:string, rows:CardRow[]) {
+  return rows.map(([word,id,example,definition,voice])=>({
+    word, literal:true, image:'/lib/images/'+folder+'/'+id+'.webp',
+    audio:voice ? '/lib/audio/vocabulaire/'+voice+'.mp3' : '',
+    example, definition, note:example.replace('~',word),
+  }))
+}
+export const positions = cards('maths/reperage/positions',[
+  ['à gauche de','gauche','L’oiseau est ~ la cage.','Du côté opposé à la droite.'],
+  ['à droite de','droite','L’oiseau est ~ la cage.','Du côté opposé à la gauche.'],
+  ['dans','dans','L’oiseau est ~ la cage.','À l’intérieur.','orientation/dans'],
+  ['sur','sur','L’oiseau est posé ~ la cage.','Plus haut, en touchant le dessus.','orientation/sur'],
+  ['sous','sous','L’oiseau est caché ~ la cage.','Juste en dessous.','orientation/sous'],
+  ['au-dessus de','au-dessus','L’oiseau vole ~ la cage.','Plus haut, sans toucher la cage.'],
+  ['au-dessous de','au-dessous','L’oiseau vole ~ la cage.','Plus bas que la cage.'],
+  ['devant','devant','L’oiseau se pose ~ la cage.','Du côté le plus proche de moi.','orientation/devant'],
+  ['derrière','derriere','L’oiseau est ~ la cage.','De l’autre côté, en partie caché.','orientation/derrière'],
+  ['entre','entre','L’oiseau est ~ deux cages.','Au milieu de deux objets.','orientation/entre'],
+])
+positions.push(...cards('vocabulaire/orientation',[
+  ['à côté de','à-côté-de','La balle est ~ la boîte.','Tout près, sur le côté.','orientation/à-côté-de'],
+  ['en haut','en-haut','La balle est tout ~.','Dans la partie la plus haute.','orientation/en-haut'],
+  ['en bas','en-bas','La balle est tout ~.','Dans la partie la plus basse.','orientation/en-bas'],
+  ['ici','ici','Le rendez-vous est ~.','À cet endroit précis.','orientation/ici'],
+  ['là-bas','la-bas','La montagne est ~.','À un endroit plus loin.','orientation/la-bas'],
+]))
+export const appearance = cards('grammaire/fle/lexique',[
+  ['grand','grand','Mon frère est ~.','De haute taille.','famille/grand'],
+  ['mince','mince','Lucas est ~.','Avec une silhouette fine.','presenter/mince'],
+  ['jeune','jeune','Mon voisin est ~.','Qui a peu d’années.','presenter/jeune'],
+  ['les cheveux courts','court','Mon frère a ~.','Qui a peu de longueur.'],
+  ['les cheveux longs','long','Lina a ~.','Qui a beaucoup de longueur.'],
+  ['les cheveux bouclés','boucle','Sa fille a ~.','Avec des boucles.'],
+  ['les cheveux frisés','frise','Mon frère a ~.','Avec de petites boucles serrées.'],
+  ['blond','blond','Sami est ~.','Avec des cheveux très clairs.','presenter/blond'],
+  ['brun','brun','Mon père est ~.','Avec des cheveux foncés.','presenter/brun'],
+  ['roux','roux','Mon fils est ~.','Avec des cheveux de couleur orange.','presenter/roux'],
+])
+export const character = cards('grammaire/fle/lexique',[
+  ['patient','patient','Il attend son tour. Il est ~.','Il sait attendre sans se fâcher.','lecture/patient'],
+  ['impatient','impatient','Il veut partir tout de suite. Il est ~.','Il a du mal à attendre.','lecture/impatient'],
+  ['calme','calme','Il reste ~ quand il y a du bruit.','Il parle et agit sans s’agiter.','presenter/calme'],
+  ['timide','timide','Il est ~ devant le groupe.','Il a du mal à parler aux autres.','lecture/timide'],
+  ['gentil','gentil','Il est ~ avec ses voisins.','Il aide les autres avec plaisir.','lecture/gentil'],
+  ['poli','poli','Il dit merci. Il est ~.','Il dit bonjour et merci.','lecture/poli'],
+  ['impoli','impoli','Il coupe la parole. Il est ~.','Il parle sans respecter les autres.','lecture/impoli'],
+  ['méchant','mechant','Il se moque de moi. Il est ~.','Il fait de la peine aux autres.'],
+  ['doux','doux','Ce garçon est ~ avec les animaux.','Il agit avec délicatesse.','journee/doux'],
+  ['nerveux','nerveux','Il est ~ avant chaque visite.','Il a du mal à rester tranquille.'],
+  ['paresseux','paresseux','Le personnage du film est ~.','Il évite les efforts.'],
+  ['travailleur','travailleur','Ali est ~.','Il fait beaucoup d’efforts.'],
+  ['joyeux','joyeux','Mon ami rit souvent. Il est ~.','Il montre sa joie.','lecture/joyeux'],
+])
+
+character.push(...cards('grammaire',[
+  ['souriant','fle/famille/marc','Son frère est ~.','Il sourit souvent.'],
+  ['de la patience','fle/roles/devoirs','Lina a ~.','C’est la qualité de la personne qui sait attendre.'],
+]))

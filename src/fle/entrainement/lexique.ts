@@ -111,7 +111,7 @@ export function describe(w: Word) {
   const entry = meanings.get(w.word)
   const known = country || entry
   const label = w.literal ? w.word : libelleMot(w.word).split(' / ')[0]
-  const prefix = known && label !== 'une heure' && label.match(/^(?:l’|(?:le|la|les|un|une|des) )/)?.[0] || ''
+  const prefix = !w.literal && known && label !== 'une heure' && label.match(/^(?:l’|(?:le|la|les|un|une|des) )/)?.[0] || ''
   const bare = label.slice(prefix.length)
   const many = prefix === 'les ' || prefix === 'des '
   const one = many ? numbers.get(bare) : bare
@@ -128,8 +128,8 @@ export function describe(w: Word) {
   const partitive = known && mass.has(bare) ? (elide(bare) ? 'de l’' : female ? 'de la ' : 'du ') : ''
   const several = noun && one && !mass.has(bare) && !noNumber.has(bare) && !country ? many ? bare : plural(one) : undefined
   const singular = several && one ? (elide(one) ? 'l’' : female ? 'la ' : 'le ') + one : ''
-  const gloss = w.question?.trim() || (w.literal && w.clue) || (country ? 'Pays d’une personne de nationalité ' + country.feminine : entry?.[0] ?? w.clue)
-  const phrase = w.literal && greetingPhrases[w.word] ? greetingPhrases[w.word][0] : country ? 'Je suis ' + country.masculine + '. Mon pays, c’est ' + prefix + '~.' : entry?.[1]
+  const gloss = w.definition || w.question?.trim() || (w.literal && w.clue) || (country ? 'Pays d’une personne de nationalité ' + country.feminine : entry?.[0] ?? w.clue)
+  const phrase = w.example ?? (w.literal && greetingPhrases[w.word] ? greetingPhrases[w.word][0] : country ? 'Je suis ' + country.masculine + '. Mon pays, c’est ' + prefix + '~.' : entry?.[1])
   const pieces = oralParts(bare)
   const parts = pieces.length > 1 && pieces.join('') === bare.replaceAll(' ','') ? pieces : []
   return { ...w, label, bare, prefix, gloss, phrase, parts, gender, definite, indefinite, partitive, pair,

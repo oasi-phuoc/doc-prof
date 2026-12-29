@@ -6,6 +6,7 @@ import { metiers } from './a1/metiers'
 import { famille } from './a1/famille'
 import { etatCivil } from './a1/etatCivil'
 import { parente } from './a1/parente'
+import { descriptionLieu, caractere } from './a1/description'
 import { portrait } from './a1/portrait'
 import { dateInvitation } from './a1/dateInvitation'
 import { saisons } from './a1/saisons'
@@ -63,7 +64,7 @@ const banks: Record<string, Ecrit[]> = {
   'a1-l02': fromReadings('a1-l02', famille),
   etatCivil,
   parente,
-  portrait,
+  portrait, descriptionLieu, caractere,
   dateInvitation,
   saisons,
   heureInvitation,

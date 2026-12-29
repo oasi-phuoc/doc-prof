@@ -1,3 +1,4 @@
+import { descriptionTexts } from './description'
 import { familyTexts } from './famille'
 import { readings } from './a1'
 import { readingsA2 } from './a2'
@@ -17,6 +18,7 @@ export type Reading = {
 export type Text = [genre: string, text: string, questions: [string, string][], task: string, model: string]
 const first: Record<Intro, [Text, Text]> = {
   ...familyTexts,
+  ...descriptionTexts,
   ...invitationTexts,
   ...homeReadings,
   ...ecoleTexts,

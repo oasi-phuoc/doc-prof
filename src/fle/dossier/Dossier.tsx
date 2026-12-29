@@ -1,3 +1,5 @@
+import { notions } from '../theorie'
+import { NotionPage } from '../theorie/NotionPage'
 import { AnswerBox } from '@/fle/AnswerBox'
 import { Origine } from '../grammaire/OriginePage'
 import { EtreExercise } from '../grammaire/EtreExercise'
@@ -82,6 +84,10 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
       </header>}
       {content}
     </article>
+  }
+  if(part==='theorie' && face.notion) {
+    const page=notions(unit).find(n=>n.id===face.notion)
+    if(page) return frame(<NotionPage page={page}/>)
   }
   if (options.origin) return frame(<Origine mode={options.origin} seed={draw ?? 0} batch={face.grammarBatch} correction={correction}/>)
   if (options.etre) return frame(<EtreExercise jobs={unit==='metiers'} batch={face.grammarBatch} format={options.etre} correction={correction}

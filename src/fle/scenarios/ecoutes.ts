@@ -139,6 +139,8 @@ export const suites:Record<keyof typeof contextes,Suite[]> = {
   'a1-l02':[['La sœur de Léa fête ses trente ans.','inviter sa famille'],['Louise et André sont sur la liste.','vérifier leur lien de famille'],['Une photo montre une jeune femme blonde.','écrire une légende pour l’album']],
   etatCivil:[['La famille prépare le mariage de Sonia.','vérifier la liste des invités'],['La sœur de Léa est mariée.','corriger son état civil sur la fiche']],
   parente:[['La rencontre avec la cousine est prévue à 14 h.','prévenir le frère de Nina']],
+  descriptionLieu:[['L’oiseau a quitté sa cage.','indiquer où il se trouve']],
+  caractere:[['Nora cherche un partenaire de lecture.','lui présenter un camarade patient']],
   portrait:[['Nathan cherche son amie.','décrire ses cheveux pour la retrouver']],
 
   'fle-b1-l01':[['La famille cherche toujours l’album de souvenirs.','décrire sa couverture aux proches'],['Le reportage rappelle une ancienne photo de classe.','retrouver la date de cette photo'],['Deux familles comparent leur week-end.','raconter un moment partagé']],

@@ -113,15 +113,25 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Identifier la personne à prévenir pour chaque enfant | À concevoir |
 | | | Enregistrer une légende pour une ancienne photo de famille | À concevoir |
 
-## A1 · Le portrait physique
+## A1 · La description
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Le portrait physique | Choisir être ou avoir pour décrire | Retrouver une personne à la gare grâce à sa description | À concevoir |
+| 1. La description du lieu | Situer des objets avec c’est, il y a et il est | Aider un ami à retrouver son oiseau | À concevoir |
+| | | Expliquer où poser les cartons après un déménagement | À concevoir |
+| | | Retrouver une clé grâce à un message vocal | À concevoir |
+| | | Guider un voisin vers la bonne boîte aux lettres | À concevoir |
+| | | Vérifier la place des meubles sur un croquis | À concevoir |
+| 2. La description physique | Choisir être ou avoir pour décrire | Retrouver une personne à la gare grâce à sa description | À concevoir |
 | | | Décrire un enfant perdu au poste d’accueil | À concevoir |
 | | | Guider un portraitiste pour dessiner un visage | À concevoir |
 | | | Identifier le témoin d’un incident sur une photo de groupe | À concevoir |
 | | | Choisir un modèle de coupe et le décrire au coiffeur | À concevoir |
+| 3. Le caractère | Exprimer une qualité avec être et avoir | Choisir un partenaire pour lire à deux | À concevoir |
+| | | Présenter un bénévole pour accueillir les nouveaux | À concevoir |
+| | | Former un groupe de travail selon les qualités de chacun | À concevoir |
+| | | Recommander une personne pour garder un animal | À concevoir |
+| | | Remercier une collègue pour sa patience | À concevoir |
 
 ## A1 · Le calendrier et l’heure
 

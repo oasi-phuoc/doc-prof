@@ -49,7 +49,7 @@ export function numberFleActivities(sheets:WorksheetPage[]) {
     if (b1==='words' || greeting==='lexique') return {...sheet,fleNumbering:{title:'Vocabulaire'}}
     if (face?.options.greeting==='politesse' || greeting==='politesse') return {...sheet,fleNumbering:{title:'Théorie · La politesse'}}
     if (face?.options.greeting==='sujets' || greeting==='sujets') return {...sheet,fleNumbering:{title:'Théorie · Les pronoms sujets'}}
-    if (face?.options.origin==='theorie') return {...sheet,fleNumbering:{title:'Théorie · '+stepTitle(face)}}
+    if (face?.notion || face?.options.origin==='theorie') return {...sheet,fleNumbering:{title:'Théorie · '+stepTitle(face)}}
     if (b1==='point' || face?.part==='theorie') return {...sheet,fleNumbering:{title:'Notion de grammaire'}}
     if (face?.part==='lexique') return {...sheet,fleNumbering:{title:stepTitle({...face,count:1})}}
     const part = b1==='practice' ? 'vocabulaire' : greeting ? 'grammaire' : face?.part

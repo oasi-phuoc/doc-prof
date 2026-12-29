@@ -9,6 +9,7 @@ const professions = new Map([
 
 // Matières, activités, météo et expressions qui gardent leur article usuel.
 const fixed = new Set([
+  'les cheveux courts','les cheveux longs','les cheveux bouclés','les cheveux frisés',
   'l’eau', 'l’aire de repos', 'le calme', 'la peur', 'la joie', 'la tristesse', 'le silence', 'le bruit',
   'le ménage', 'l’hygiène', 'la vaisselle', 'l’argile', 'l’avoine', 'l’encre', 'la vanille', 'l’ail',
   'l’huile', 'le sel', 'le poivre', 'le vinaigre', 'la viande', 'le ketchup', 'la mayonnaise', 'la moutarde',

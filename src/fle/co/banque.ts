@@ -28,7 +28,7 @@ function catalogue(unit: string): Support[] {
     id: 'fle-co-' + unit + '-' + String(index + 1).padStart(2,'0'), title: script.titre, script,
   }))
   const items: Support[] = []
-  for (const [source,[id,src]] of tracks[unit].entries()) {
+  for (const [source,[id,src]] of (tracks[unit] ?? []).entries()) {
     const { code, title } = comprehension(src)
     if (Object.hasOwn(retraits,code)) {
       const replacement = manuscripts.shift()
@@ -40,7 +40,7 @@ function catalogue(unit: string): Support[] {
   return [...items, ...manuscripts]
 }
 export const supports: Record<string, Support[]> = Object.fromEntries(
-  Object.keys(tracks).map(unit => [unit, catalogue(unit)]))
+  Array.from(new Set([...Object.keys(tracks),...Object.keys(scripts)])).map(unit => [unit, catalogue(unit)]))
 
 export function supportCO(unit: string, index = 0) {
   const item = supports[unit][index] ?? supports[unit][0]

@@ -1,4 +1,28 @@
 {
+  "descriptionLieu": [{
+    "type": "Dialogue",
+    "titre": "La cage est ouverte",
+    "texte": "Léa — Sami, tu vois mon oiseau ? Sa cage est ouverte !\nSami — Elle est où, la cage ?\nLéa — Sur la table, à gauche du livre.\nSami — Regarde sous la table ! Ton oiseau est là, entre les deux sacs.\nLéa — Merci ! Je le vois.",
+    "questions": [
+      ["Que cherche Léa ?", "Son oiseau", "Son livre", "Son sac"],
+      ["Où est la cage ?", "Sur la table", "Dans le sac", "Sous la table"],
+      ["Qu’y a-t-il à droite de la cage ?", "Un livre", "Une lampe", "Une clé"],
+      ["Qui trouve l’oiseau ?", "Sami", "Léa", "La voisine"],
+      ["Où est l’oiseau ?", "Entre les sacs", "Sur le livre", "Dans la cage"]
+    ]
+  }],
+  "caractere": [{
+    "type": "Dialogue",
+    "titre": "Lire à deux",
+    "texte": "Nora — Je cherche quelqu’un pour lire à deux. Je lis lentement.\nLéo — Tu peux lire avec Amir. Il est très patient.\nNora — Ah oui ?\nLéo — Oui, il attend quand tu cherches un mot. Et il a de l’humour !\nNora — Merci, je vais lui parler après le cours.",
+    "questions": [
+      ["Qui cherche un partenaire ?", "Nora", "Léo", "Amir"],
+      ["Que veut faire Nora ?", "Lire", "Écrire", "Dessiner"],
+      ["Qui propose de lire avec Amir ?", "Léo", "Nora", "Le professeur"],
+      ["Quelle qualité a Amir ?", "La patience", "La curiosité", "Le courage"],
+      ["Quand Nora va-t-elle parler à Amir ?", "Après le cours", "Avant le cours", "Pendant la pause"]
+    ]
+  }],
   "portrait": [
     {
       "type": "Annonce",

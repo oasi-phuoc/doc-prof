@@ -41,6 +41,8 @@ const projects: Record<string,string> = {
   'a1-l02':'Présenter sa famille à un nouveau voisin',
   etatCivil:'Remplir une fiche de renseignements à la commune',
   parente:'Organiser une visite chez ses grands-parents',
+  descriptionLieu:'Aider un ami à retrouver son oiseau',
+  caractere:'Choisir un partenaire pour lire à deux',
   portrait:'Retrouver une personne à la gare grâce à sa description',
   dateInvitation:'Confirmer la date d’une fête de classe',
   saisons:'Préparer sa valise pour un séjour en montagne',
