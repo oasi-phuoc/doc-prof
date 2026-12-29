@@ -78,7 +78,10 @@
       "scenes": ["Tom remarque une erreur sur le bon de livraison.", "Il explique à Léa pourquoi il veut changer le jour de livraison.", "Léa corrige le bon devant Tom.", "Tom repart avec le bon corrigé."],
       "firstClue": "Tom est seul près de la porte. Il lit le bon avant de parler à Léa.",
       "transferAlt": "Deux collègues comparent leurs agendas pour trouver des jours de congé en commun."},
-    {"id": "atelier-dateInvitation-5", "title": "Trouver deux jours de congé communs", "question": "Quels jours sommes-nous libres ?", "answer": "Samedi et dimanche", "alternative": "Vendredi et samedi", "detail": "Je travaille vendredi soir"}
+    {"id": "atelier-dateInvitation-5", "title": "Trouver deux jours de congé communs", "question": "Quels jours sommes-nous libres ?", "answer": "Samedi et dimanche", "alternative": "Vendredi et samedi", "detail": "Je travaille vendredi soir",
+      "scenes": ["Zoé entre dans la salle de pause avec son agenda bleu.", "Elle demande à Amir quels jours ils sont libres.", "Ils ouvrent leurs agendas et comparent leurs horaires.", "Zoé et Amir sont d’accord pour samedi et dimanche."],
+      "firstClue": "Zoé est encore à la porte. Elle tient son agenda bleu contre elle.",
+      "transferAlt": "Inès et Léo affichent l’invitation à la fête de classe."}
   ],
   "mois": [
     {"id": "atelier-mois-1", "title": "Choisir le mois des vacances avec un ami", "question": "Quand partons-nous ensemble ?", "answer": "En août", "alternative": "En juin", "detail": "Les examens finissent en juillet"},
