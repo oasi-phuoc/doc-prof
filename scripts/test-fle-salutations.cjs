@@ -15,7 +15,8 @@ assert.ok(menu.items.some(item=>item.id==='objectifs'))
 const identity = fleTypes.find(t => t.topic === topic && unitFor(t) === "identite")
 const other = fleMenu(identity, {topic, exerciseType:identity.id})
 const sequence = m=>m.items.filter(item=>item.options?.training?.sequence).map(i=>i.id)
-assert.deepEqual(sequence(menu),sequence(other))
+assert.deepEqual(sequence(menu).filter(id=>!['vocabulaire-31','vocabulaire-32'].includes(id)),sequence(other))
+assert.ok(['vocabulaire-31','vocabulaire-32'].every(id=>sequence(menu).includes(id)))
 assert.equal(new Set(sequence(menu)).size,sequence(menu).length)
 for (const item of menu.items) {
   const next = {...block, ...selectFleOption('fle-a1',block,item)}
@@ -161,11 +162,11 @@ for (const [img,,cue,,answer] of exchanges) {
 }
 const big = selection([{id:grammar[5].id,quantity:30}])
 const largeSheets = buildWorksheets(big,52)
-assert.deepEqual(largeSheets.map(s=>s.fleNumbering.title),Array(4).fill('Exercice 1'))
+assert.deepEqual(largeSheets.map(s=>s.fleNumbering.title),['Exercice 1'])
 const largeFaces = largeSheets.map(s=>s.items[0].flePage.dossier)
 const images = (face,correction) => Array.from(renderToStaticMarkup(createElement(Dossier,{lesson:first.lesson,face,correction})).matchAll(/<img src="([^"]+)"/g),m=>m[1])
 const all = largeFaces.map(f=>images(f,false))
-assert.deepEqual(all.map(list=>list.length),[8,8,8,6])
+assert.deepEqual(all.map(list=>list.length),[30])
 assert.equal(new Set(all.flat()).size,30)
 assert.deepEqual(all,largeFaces.map(f=>images(f,true)))
 for (const config of configs.filter(c=>c.fleDossier.part==='grammaire')) {
@@ -292,3 +293,23 @@ for (const [unit,verb,agreement,example] of [
 }
 console.log('Salutations · 2 notions, 8 exercices, 20 dialogues à compléter, 30 scènes, 4 compétences et 20 jeux de rôle vérifiés.')
 console.log('Nationalités et métiers · conjugaison, accords, ordre des feuilles et corrigés vérifiés.')
+
+const {greetingRange,completionSet} = load(root+'/src/fle/salutations-bank')
+assert.equal(new Set(completionSet(6,20).map(d=>d[0])).size,20)
+for (const [name,pattern] of [
+  ['observer',/<tbody>.*?<\/tbody>/g],['relier',/<p>/g],['ordre',/class="phrase-bubble-row"/g],
+  ['completer',/class="gs-fill"/g],['choisirSujet',/class="fle-num"/g],['remplacerSujet',/class="fle-num"/g],
+]) {
+  const option=grammar.find(g=>g.options?.greeting===name)
+  const max=greetingRange(name).max
+  for (const quantity of [2,max]) {
+    const list=buildWorksheets(selection([{id:option.id,quantity}]),52)
+    assert.equal(list.length,1,name)
+    const face=list[0].items[0].flePage.dossier
+    assert.equal(face.options.practiceQuantity,quantity)
+    const html=renderFace(first.lesson,face)
+    const matches=html.match(pattern)
+    assert.equal(name==='observer'?matches[0].match(/<tr>/g).length:matches.length,quantity,name)
+    assert.doesNotMatch(html,/undefined|NaN/)
+  }
+}

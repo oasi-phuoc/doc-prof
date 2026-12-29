@@ -52,7 +52,7 @@ export const sceneGroups: Scene[][] = [
   [['a1-l11','Il est derrière le comptoir de la cantine.'],['artistes','Il est avec sa guitare.'],['a1-l17','Il est au guichet de l’aéroport.']],
   [['a2-l01','Elle est devant les machines à laver.'],['garde','Elle est à la pharmacie.'],['a1-l05','Elle est au téléphone.']],
   [['marche','Nous sommes devant les pommes.'],['logements','Nous sommes devant un plan.'],['a1-l19','Nous sommes avec un casque de vélo.']],
-  [['a1-l10','Il est avec une veste bleue.'],['a2-l10','Il est près d’un vélo.'],['reportageA2','Il est derrière une caméra.']],
+  [['a1-l10','La veste bleue est sur un cintre.'],['a2-l10','Il est près d’un vélo.'],['reportageA2','Il est derrière une caméra.']],
   [['a2-l02','Elle est près du bus.'],['patisseries','Elle est devant deux gâteaux.'],['soins','Elle est avec une trousse de secours.']],
   [['a1-l06','Ils sont près des boîtes aux lettres.'],['a2-l18','Ils sont devant une carte.'],['saladeA2','Ils sont dans la cuisine.']],
   [['monVisage','Les yeux sont sur le dessin.'],['parente','La famille est sur la feuille.'],['saisons','La carte est dans les mains de la femme.']],
@@ -101,7 +101,7 @@ export function etreRange(format:EtreFormat,quantity?:number) {
   const capacity=etreCapacity[format]
   const max=format==='phrase' ? prompts.length : format==='images' ? sceneGroups.flat().length : sentences(format).flat().length
   const value=Math.max(1,Math.min(max,Math.round(quantity || capacity)))
-  return {capacity,max,value,count:Math.ceil(value/capacity)}
+  return {capacity,max,value}
 }
 
 // Épuiser les groupes avant de reprendre un même sujet ou un même trio.

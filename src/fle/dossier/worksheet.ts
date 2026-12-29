@@ -47,9 +47,8 @@ export function withRoleCards(steps: Step[]) {
 
 export function dossierSteps(lesson: Course, unit: string, options: Options) {
   if (options.etre) {
-    const {count,value,capacity}=etreRange(options.etre,options.practiceQuantity)
-    return Array.from({length:count},(_,index):Step=>({part:'grammaire',index,count,
-      grammarBatch:{offset:index*capacity,length:Math.min(capacity,value-index*capacity),total:value}}))
+    const {value}=etreRange(options.etre,options.practiceQuantity)
+    return [{part:'grammaire',index:0,count:1,grammarBatch:{offset:0,length:value,total:value}} as Step]
   }
   // Les anciennes fiches conservaient la position du groupe et parfois une
   // seconde consigne supprimée depuis. Se fier aux identifiants restés stables.

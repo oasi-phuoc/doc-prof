@@ -8,11 +8,10 @@ import { situationBanks } from './banks'
 // Le format 0 est la fiche courte. Elle se termine par deux tâches distinctes,
 // une transformation et une production, en plus des questions à choix.
 const defaults = [3,3,3,3,3,3,3,3,3,3,2,1,1,3,1,3,3,1]
-const capacities = [5,7,7,7,7,4,5,7,5,7,4,4,4,5,3,5,7,5]
 export type GrammarBatch = { offset:number, length:number, total:number }
 
-export function grammarUnit(activity:FleActivity,unit:string) {
-  return activity.kind==='b1' && activity.part==='point' ? activity.topic.slice(4)+'-'+(activity.index+1) : unit
+export function grammarUnit(activity:FleActivity|undefined,unit:string) {
+  return activity?.kind==='b1' && activity.part==='point' ? activity.topic.slice(4)+'-'+(activity.index+1) : unit
 }
 
 export function grammarRange(unit:string,id:number,requested?:number) {
@@ -32,26 +31,13 @@ export function grammarStart(id:number) {
   return 5 + defaults.slice(1,id).reduce((sum,n)=>sum+n,0)
 }
 
-// Le découpage intervient après la sélection des exercices. Les feuilles
-// supplémentaires conservent le même onglet, le même tirage et le même corrigé.
+// Une série par exercice. La mesure de la feuille peut limiter son affichage
+// sans changer le tirage, le corrigé ou la quantité demandée.
 export function grammarPages(step:Step,unit:string,requested?:number):Step[] {
   if (step.grammarBatch || step.part!=='grammaire' || step.session && step.session.tasks.length!==1) return [step]
   const id = step.session?.tasks[0].id ?? 0
   const total = grammarRange(unit,id,requested).value
-  const pages:Step[] = []
-  // Estimation hors navigateur. La prévisualisation mesure ensuite chaque série.
-  const identityRows:Record<number,[number,number]> = {
-    0:[7,11],1:[9,9],2:[11,17],3:[9,9],4:[6,9],5:[11,17],7:[7,10],12:[4,5],17:[14,21],
-  }
-  for (let offset=0;offset<total;) {
-    const first = !id && !offset
-    const limit = unit==='identite' && identityRows[id] ? identityRows[id][offset ? 1 : 0]
-      : first ? (unit.startsWith('b1-') ? 1 : 3) : capacities[id]
-    const length = Math.min(limit,total-offset)
-    pages.push({...step,grammarBatch:{offset,length,total}})
-    offset += length
-  }
-  return pages
+  return [{...step,grammarBatch:{offset:0,length:total,total}}]
 }
 
 // Quand les quantités changent, distribuer une même permutation entre les

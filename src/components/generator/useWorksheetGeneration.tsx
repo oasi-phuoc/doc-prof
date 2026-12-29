@@ -104,7 +104,7 @@ export function useWorksheetGeneration(sheetFormat: SheetFormat, layout: Layout,
       const { pages, seed } = request
       const points = request.points ?? currentPoints
       const a5 = isA5DoubleFormat(sheetFormat) && !pages.some(page => page.domain === LOGISTIQUE_PQ_DOMAIN)
-      const nextLayout = { a5, hideChrome: layout.hideChrome, fontScale: layout.fontScale,
+      const nextLayout = { a5, measureFle:layout.measureFle, hideChrome: layout.hideChrome, fontScale: layout.fontScale,
         evaluation: request.evaluation ?? layout.evaluation }
       const total = pages.length * (a5 ? 3 : 1)
       let done = 0
@@ -158,7 +158,7 @@ export function useWorksheetGeneration(sheetFormat: SheetFormat, layout: Layout,
 export function matchesGeneration(prepared: Prepared | undefined, pages: PageConfig[], seed: number, points: number, layout: Layout):
   prepared is Prepared {
   return Boolean(prepared && prepared.pages === pages && prepared.seed === seed && prepared.points === points &&
-    prepared.layout.a5 === layout.a5 && prepared.layout.hideChrome === layout.hideChrome &&
+    prepared.layout.measureFle===layout.measureFle && prepared.layout.a5 === layout.a5 && prepared.layout.hideChrome === layout.hideChrome &&
     prepared.layout.fontScale === layout.fontScale && prepared.layout.evaluation === layout.evaluation &&
     !layout.mathMaxItemsByConfig && !layout.algebraMetricsByConfig)
 }

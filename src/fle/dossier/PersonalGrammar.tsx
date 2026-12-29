@@ -187,8 +187,8 @@ function Nationalities({index}:{index:number}) {
       [<>Il est <b>autrichien</b>.</>,<>Elle est <b>autrichienne</b>.</>],
       [<>Il est <b>liechtensteinois</b>.</>,<>Elle est <b>liechtensteinoise</b>.</>],
     ]}/>
-    <Remember>« Italien » et « italienne » indiquent la nationalité.<br/>
-      Ce sont des <b>adjectifs</b>. Après « être », ils commencent par une <b>minuscule</b>.</Remember>
+    <Remember>Il est <b>italien</b>. Elle est <b>italienne</b>.<br/>
+      Les <b>adjectifs</b> de nationalité commencent par une <b>minuscule</b>.</Remember>
   </>
   return <>
     <h2>J’accorde la nationalité</h2>

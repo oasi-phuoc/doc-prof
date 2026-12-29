@@ -1,73 +1,122 @@
-import type { WorksheetBlock } from '@/math/types'
+import type { MathItem, WorksheetBlock, WorksheetPage } from '@/math/types'
+import { isFleDomain } from './domains'
+import { isFleGuide } from './folio'
+import { fleActivity } from './catalog'
+import { dossierPool } from './comprehension/dossier'
+import { picked } from './comprehension/questions'
+import { minimumQuestions } from './entrainement/plan'
 
-/** Capacité commune au sujet et au corrigé, avec les explications et les illustrations.
- * Le premier feuillet réserve la place de l’en-tête et de la consigne. */
-function grammarCapacity(block: WorksheetBlock, first: boolean, b1: boolean) {
-  const units = block.items.map(item => item.grammar?.unit)
-  const unit = units[0]
-  if (!unit) return Infinity
-  const illustrated = units.some(u => u?.imageSupports?.length)
-  const contextual = units.some(u => u?.cue)
-  switch (unit.kind) {
-    case 'reading': return first ? 2 : 3
-    case 'completion': {
-      // Les énoncés B1 incluent souvent deux faits, trois choix et leur justification.
-      if (b1 && block.items[0].grammar?.presentation === 'choice') return 2
-      const detailed = block.instruction.includes('\n') || units.some(u => u?.prompt.includes('\n'))
-      return illustrated ? 2 : contextual || detailed ? 3 : 6
+export type FleMeasure = (sheet:WorksheetPage, index:number, host:HTMLElement) => boolean
+
+function questionCount(item:MathItem) {
+  if (item.tcf?.kind==='audio_cadre') return item.tcf.questions.length
+  if (item.tcf?.kind==='support') return 0
+  const part=item.grammar?.readingPart ?? item.grammar?.scenarioPart
+  return part && part.kind!=='question' ? 0 : 1
+}
+
+// Garder le support et la numérotation. Une piste peut contenir plusieurs
+// questions et la coupure peut se trouver à l’intérieur de cette piste.
+function firstItems(items:MathItem[], n:number) {
+  const kept:MathItem[]=[]
+  for (const item of items) {
+    if (!n) break
+    const size=questionCount(item)
+    if (item.tcf?.kind==='audio_cadre' && n<size) {
+      const questions=item.tcf.questions.slice(0,n)
+      kept.push({...item,tcf:{...item.tcf,questions},
+        answer:questions.map(q=>q.answer).filter(Boolean).join(' · '),
+        points:questions.reduce((sum,q)=>sum+(q.points ?? 1),0)})
+      break
     }
-    case 'correct': return contextual ? 2 : 4
-    case 'match':
-    case 'transform':
-    case 'order': return first || illustrated || contextual ? 2 : 3
-    default: return Infinity
+    kept.push(item)
+    n-=size
+  }
+  return kept
+}
+
+function series(block:WorksheetBlock) {
+  const item=block.items[0], page=item?.flePage, face=page?.dossier
+  const batch=face?.vocabularyBatch ?? face?.grammarBatch
+  const id=face?.session?.tasks[0]?.id
+  const min=face?.vocabularyBatch && id!==undefined
+    ? face.options.training?.sequence ? ([7,9].includes(id)?2:1) : minimumQuestions(id)
+    : face?.options.greeting==='relier' ? 2 : 1
+  const encounter=page?.encounter
+  const skill=encounter?.skill
+  const oralOrWritten=skill==='CE' || skill==='CO' ? encounter?.selection[skill]?.length : undefined
+  const activity = page && face && (face.part==='CE' || face.part==='CO' && face.unit!=='salutations' ||
+    face.options.greeting==='conversation') ? fleActivity(page.typeId) : undefined
+  const pool=activity && face ? dossierPool(activity.lesson,face) : undefined
+  const questions=pool ? {key:pool.key,ids:picked(pool,face?.options.questions),
+    edits:pool.key===face?.options.questions?.key ? face.options.questions.edits : undefined} : undefined
+  const requested=batch?.total ?? questions?.ids.length ??
+    (face?.options.greeting ? face.options.practiceQuantity : undefined) ??
+    oralOrWritten ?? encounter?.selection.rows?.length ??
+    (!page && block.items.some(i=>i.grammar || i.tcf) ? block.items.reduce((sum,i)=>sum+questionCount(i),0) : 0)
+  function take(shown:number):WorksheetBlock {
+    if (shown===requested) return block
+    let items:MathItem[]
+    if (page && face) {
+      const dossier=face.vocabularyBatch ? {...face,vocabularyBatch:{...face.vocabularyBatch,length:shown}}
+        : face.grammarBatch ? {...face,grammarBatch:{...face.grammarBatch,length:shown}}
+        : questions ? {...face,options:{...face.options,questions:{...questions,ids:questions.ids.slice(0,shown)}}}
+        : {...face,options:{...face.options,practiceQuantity:shown}}
+      items=[{...item,flePage:{...page,dossier}}]
+    } else if (page && encounter) {
+      const key=skill==='CE' || skill==='CO' ? skill : 'rows'
+      const selection={...encounter.selection,[key]:encounter.selection[key]?.slice(0,shown)}
+      items=[{...item,flePage:{...page,encounter:{...encounter,selection}}}]
+    } else items=firstItems(block.items,shown)
+    return {...block,items,fleQuestionLimit:{shown,requested}}
+  }
+  return {requested,min,take}
+}
+
+// La configuration reste intacte. Seule la copie destinée à l’aperçu et au
+// PDF est raccourcie. Les activités jumelées gardent chacune leur minimum.
+export function fitFlePages(sheets:WorksheetPage[],measure?:FleMeasure) {
+  if (!measure || typeof document==='undefined') return sheets
+  const host=document.createElement('div')
+  host.style.cssText='position:fixed;left:-10000px;top:0;visibility:hidden;pointer-events:none;contain:layout style'
+  let index=0
+  try {
+    return sheets.map(sheet=>{
+      if (isFleGuide(sheet)) return sheet
+      const number=index++
+      if (!isFleDomain(sheet.domain)) return sheet
+      return fitFleSheet(sheet,candidate=>{
+        if (!host.isConnected) document.body.append(host)
+        return measure(candidate,number,host)
+      })
+    })
+  } finally {
+    host.remove()
   }
 }
 
-/** Les sauts manuels restent prioritaires. Un support de lecture ne compte pas
- * comme question et sera repris au début des pages suivantes. */
-export function fleGrammarCuts(block: WorksheetBlock, manual: number[], b1 = false) {
-  if (!block.exerciseType.startsWith('gram-ex-') && !/^fle-a[12]-l\d+-(?:\d+-drill|ce)$/.test(block.exerciseType)) return manual
-  const cuts: number[] = []
-  const first = grammarCapacity(block, true, b1)
-  const following = grammarCapacity(block, false, b1)
-  let count = 0
-  for (const [i, item] of block.items.entries()) {
-    if (item.grammar?.readingPart?.kind === 'support') continue
-    count++
-    // Pour quatre questions restantes, préférer 2 + 2 à 3 + 1.
-    const capacity = cuts.length ? following : first
-    const remaining = block.items.length - i - 1
-    const balance = capacity > 2 && count === capacity - 1 && remaining === 2
-    if (manual.includes(i + 1) || (remaining && (count >= capacity || balance))) {
-      cuts.push(i + 1)
-      count = 0
-    }
+export function fitFleSheet(sheet:WorksheetPage,fits:(candidate:WorksheetPage)=>boolean) {
+  const parts=sheet.blocks.map(series)
+  if (!parts.some(p=>p.requested>p.min)) return sheet
+  if (fits(sheet)) return sheet
+  const sizes=parts.map(p=>p.requested)
+  function reduced() {
+    const blocks=parts.map((part,i)=>part.take(sizes[i]))
+    return {...sheet,blocks,items:blocks.flatMap(block=>block.items)}
   }
-  return cuts
-}
-
-/** Les indices de coupure sont ceux des questions, numérotées sur l’ensemble
- * des extraits. On conserve les cadres entiers quand ils tiennent sur une page. */
-export function fleAudioCuts(block: WorksheetBlock) {
-  const cuts = new Set(block.tcfQuestionPageBreakBefore)
-  const illustrated = block.items.some(({ tcf }) => tcf?.kind === 'support' &&
-    tcf.exercise.type_exercice === 'complet' && (tcf.exercise.support.image || tcf.exercise.support.images?.length))
-  let free = illustrated ? 3 : 4
-  for (const { tcf } of block.items) {
-    if (tcf?.kind !== 'audio_cadre') continue
-    const questions = tcf.questions
-    for (const [i, q] of questions.entries()) {
-      const id = q.formModeIndex
-      if (!id) continue
-      const space = q.kind === 'qcm' && q.mode === 'image' ? 2 : 1
-      const newFrame = i === 0 && id > 1
-      if (id > 1 && (cuts.has(id) || space > free || (newFrame && questions.length + 1 > free))) {
-        cuts.add(id)
-        free = 6
-      } else if (newFrame) free--
-      free -= space
+  for (let i=parts.length-1;i>=0;i--) {
+    const {min,requested}=parts[i]
+    if (requested<=min) continue
+    sizes[i]=min
+    if (i && !fits(reduced())) continue
+    let low=min,high=requested-1
+    while (low<high) {
+      sizes[i]=Math.ceil((low+high)/2)
+      if (fits(reduced())) low=sizes[i]
+      else high=sizes[i]-1
     }
+    sizes[i]=low
+    break
   }
-  return cuts
+  return reduced()
 }

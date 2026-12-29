@@ -1,4 +1,3 @@
-import { fleGrammarCuts } from '@/fle/pagination'
 import { isFleDomain, isSchoolGrammar } from '@/fle/domains'
 import type { MathItem, WorksheetBlock, WorksheetPage } from '@/math/types'
 import { headingForSlice } from '@/math/page-break-heading'
@@ -34,12 +33,11 @@ export function splitGradedGrammarPages(page: WorksheetPage): WorksheetPage[] | 
   for (const [blockIndex,block] of page.blocks.entries()) {
     const isExercise=block.exerciseType.startsWith('gram-ex-') || isFleDomain(page.domain)
     if (fle && current.length) { groups.push(current); current=[] }
-    const manual=isExercise?block.items.flatMap((item,index)=>{
+    const cuts=isExercise?block.items.flatMap((item,index)=>{
       const id=grammarPageBreakQuestionId(item)
       const selected=id&&block.grammarPageBreakAfterQuestionIds?.includes(id)
       return selected?[index+1]:[]
     }):[]
-    const cuts = fle ? fleGrammarCuts(block, manual, page.domain === 'fle-b1') : manual
     let start=0
     for (const end of [...new Set([...cuts,block.items.length])]) {
       if (end<=start) continue

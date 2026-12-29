@@ -240,6 +240,7 @@ export function SettingsPanel({
 
   const { activeBlock, activeAsPage, updatePage } = settings
   const currentBlock = settings.activeSheet?.blocks.find((block, index) => (block.sourceBlockIndex ?? index) === settings.safeBlockIndex)
+  const limit = currentBlock?.fleQuestionLimit
   const audioItems = currentBlock && blockItemsForConfig(settings.worksheets, settings.pageIndex, settings.safeBlockIndex)?.items
   const mathAudioBlock = currentBlock && audioItems && hasMathAudioPrompts(currentBlock.exerciseType)
     ? { ...currentBlock, items: audioItems } : undefined
@@ -326,6 +327,12 @@ export function SettingsPanel({
               mobileStructureTarget={mobileStructureTarget}
             />
           </div>
+          {limit && <p role="status" className="questions-overflow-hint">
+            {limit.requested-limit.shown===1
+              ? 'La dernière question dépasse la limite de la feuille. Elle n’est pas affichée.'
+              : 'Les dernières questions dépassent la limite de la feuille. Elles ne sont pas affichées.'}
+            {' '}La feuille contient {limit.shown} question{limit.shown>1?'s':''} sur {limit.requested}.
+          </p>}
           <QuestionEditorPanel.Provider value={{
             target: questionEditor, current: section === 'content', scope: questionScope,
             show: next => { if (menu) onOptionsMenu(null); onSection(next) },

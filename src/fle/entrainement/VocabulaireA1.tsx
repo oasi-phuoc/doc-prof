@@ -5,10 +5,10 @@ import { SentenceOrder } from './SentenceOrder'
 import { a1Batches, eligible, groups, progression, wordsPerPage } from './progression'
 import { definition, type Card, vowel } from './lexique'
 import { cloze, example } from './textes'
+import { letter } from './plan'
 import { mix } from './Exercices'
 import './vocabulaire-a1.css'
 
-const letters = 'ABCDEFGHIJKLMNO'
 function picture(c:Card) {
   return <img src={c.image} alt=""/>
 }
@@ -51,7 +51,7 @@ function Exercise({id,cards,correction,draw,face,offset}:{id:number,offset:numbe
   const key = (s:string)=>correction ? <b className="fd-key">{s}</b> : null
   if (id===50) return <Review greetings={face.unit==="salutations"}/>
   if (id===49) {
-    const {title,opening,transition,paragraphs,answers,ending,bank} = cloze(face.unit,cards,draw,textIndex,quantity && Math.min(quantity,cards.length,8))
+    const {title,opening,transition,paragraphs,answers,ending,bank} = cloze(face.unit,cards,draw,textIndex,Math.min(face.vocabularyBatch?.length ?? quantity ?? 8,cards.length,8))
     return <div className="va-story">
       <p><b>Choisissez</b> les mots. <b>Regardez</b> les articles pour écrire le singulier ou le pluriel.</p>
       <div className="va-bank">{bank.map((word,i)=><b key={i}>{word}</b>)}</div>
@@ -70,9 +70,9 @@ function Exercise({id,cards,correction,draw,face,offset}:{id:number,offset:numbe
     {picture(c)}<span>{num(i)} {c.label}</span><span className="va-write">{key(c.label)}</span>
   </div>)}</div>
   if (id===9) return <>
-    {correction && <p className="va-bank"><b>À dicter</b>　{other.map((c,i)=>letters[i]+'. '+c.label).join('　')}</p>}
+    {correction && <p className="va-bank"><b>À dicter</b>　{other.map((c,i)=>letter(i)+'. '+c.label).join('　')}</p>}
     <div className="va-pictures">{rows.map((c,i)=><figure key={i}>
-      {picture(c)}<div>{key(letters[other.indexOf(c)])}</div>
+      {picture(c)}<div>{key(letter(other.indexOf(c)))}</div>
     </figure>)}</div>
   </>
   if (id===3) return <div className="va-voice" data-columns={face.options.training?.syllableColumns ?? 1}>{rows.map((c,i)=><div key={i}>
@@ -80,8 +80,8 @@ function Exercise({id,cards,correction,draw,face,offset}:{id:number,offset:numbe
   </div>)}</div>
   if (id===7) return <div className="va-match">{rows.map((c,i)=><div key={i}>
     <span>{num(i)} {c.label}</span>
-    <strong>•</strong><span>{key(letters[other.indexOf(c)])}</span><strong>•</strong>
-    <span><b className="fle-num">{letters[i]}.</b> {picture(other[i])}</span>
+    <strong>•</strong><span>{key(letter(other.indexOf(c)))}</span><strong>•</strong>
+    <span><b className="fle-num">{letter(i)}.</b> {picture(other[i])}</span>
   </div>)}</div>
   if (id===29) return <table><thead><tr><th>Nom</th><th>M · masculin</th><th>F · féminin</th></tr></thead>
     <tbody>{rows.map((c,i)=><tr key={i}><td>{num(i)} {c.bare}</td>
@@ -112,6 +112,8 @@ function Exercise({id,cards,correction,draw,face,offset}:{id:number,offset:numbe
         case 27: return <><span>{c.definite}{bare}</span><span className="va-write">{key(c.indefinite+bare)}</span></>
         case 31: case 32: {
           const male = id===31
+          if (face.unit==='salutations') return <><span>{male?pair!.masculine:pair!.feminine}</span>
+            <span className="va-write">{key(male?pair!.feminine:pair!.masculine)}</span></>
           return <><span>{male?'Il est '+pair!.masculine:'Elle est '+pair!.feminine}.</span>
             <span className="va-write">{male?'Elle':'Il'} est {key(male?pair!.feminine:pair!.masculine)}</span></>
         }
@@ -139,11 +141,13 @@ export function VocabulaireA1({face,correction,cards,exerciseNumbers}:{exerciseN
       const batches = saved
         ? [cards.slice(batch*wordsPerPage,(batch+1)*wordsPerPage).filter(card=>eligible(card,id))]
         : a1Batches(cards,id,training,draw)
-      const slice=face.vocabularyBatch
+      const slice=id===49 ? undefined : face.vocabularyBatch
       const offset = slice?.offset ?? (saved ? batch*wordsPerPage : batches.slice(0,batch).reduce((sum,b)=>sum+b.length,0))
       const rows=slice ? batches.flat().slice(offset,offset+slice.length) : batches[saved?0:batch] ?? []
       return <section key={id} data-format={id}>
-        <Consigne number={i ? exerciseNumbers?.[i] : undefined} text={id===38 && training.proposals==='none'
+        <Consigne number={i ? exerciseNumbers?.[i] : undefined} text={face.unit==='salutations' && id===31 ? 'Remplacez « Monsieur » par « Madame ».'
+          : face.unit==='salutations' && id===32 ? 'Remplacez « Madame » par « Monsieur ».'
+          : id===38 && training.proposals==='none'
           ? 'Écrivez les phrases dictées par le professeur.'
           : progression.flatMap(([,items])=>[...items]).find(t=>t[0]===id)?.[1] ?? ''}/>
         <Exercise id={id} face={face} draw={draw+id*111} correction={correction} cards={rows} offset={offset}/>

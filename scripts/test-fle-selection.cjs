@@ -764,33 +764,33 @@ test('FLE · les fiches de référence et les consignes correspondent aux exerci
   assert.deepEqual(clues.sort(),definitions.sort())
 })
 
-test('Syllabes · tirage de six mots, quinze sur trois feuilles du même exercice',()=>{
+test('Syllabes · tirage de six mots, quinze sur une feuille du même exercice',()=>{
   const {activity,generate}=setup('fle-a1-l01','identite')
   const cards=vocabulary(activity.lesson,'identite').map(describe)
   const draw=(seed,quantity)=>a1Batches(cards,17,{subject:'vocabulaire',quantity},seed).map(batch=>batch.map(c=>c.word))
   assert.deepEqual(draw(20).map(b=>b.length),[6])
   assert.notDeepEqual(draw(20),draw(21))
-  assert.deepEqual(draw(20,15).map(b=>b.length),[6,6,3])
+  assert.deepEqual(draw(20,15).map(b=>b.length),[15])
   assert.equal(new Set(draw(20,15).flat()).size,15)
-  assert.deepEqual(draw(20,15)[0],draw(20)[0])
+  assert.deepEqual(draw(20,15)[0].slice(0,6),draw(20)[0])
   const sheets=buildWorksheets(generate([{id:'vocabulaire-17',quantity:15}]),20)
-  assert.deepEqual(sheets.map(s=>s.fleNumbering.title),Array(3).fill('Exercice 1'))
+  assert.deepEqual(sheets.map(s=>s.fleNumbering.title),['Exercice 1'])
 })
 
-test('FLE · sept phrases par page, suite numérotée, dictée puis bilan sur demande',()=>{
+test('FLE · une feuille par exercice, dictée puis bilan sur demande',()=>{
   const {generate,activity,menu}=setup('fle-a1-l01','identite')
   const {initial,review}=fleExerciseChoices(menu)
   assert.equal([...initial].filter(id=>id.startsWith('vocabulaire-')).at(-1),'vocabulaire-40')
   assert.ok(fleExerciseChoices({...menu,current:review}).initial.has(review.id))
   const pages=generate([{id:'vocabulaire-38',quantity:15},{id:'vocabulaire-48'},{id:'vocabulaire-40'},review])
   const sheets=buildWorksheets(pages,45)
-  assert.deepEqual(sheets.map(p=>p.fleNumbering.exercises),[[1],[1],[1],[2,3],[4]])
+  assert.deepEqual(sheets.map(p=>p.fleNumbering.exercises),[[1],[2,3],[4]])
   const html = sheets.map(p=>p.items.map(item=>renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face:item.flePage.dossier,correction:false}))).join(''))
-  assert.deepEqual(html.slice(0,3).map(s=>s.match(/class="phrase-order-block"/g).length),[7,7,1])
-  assert.match(html[1],/class="fle-num">8\./)
-  assert.match(html[2],/class="fle-num">15\./)
-  assert.match(html[3],/data-format="48".*data-format="40"/)
-  assert.match(html[4],/data-format="50"/)
+  assert.equal(html[0].match(/class="phrase-order-block"/g).length,15)
+  assert.match(html[0],/class="fle-num">8\./)
+  assert.match(html[0],/class="fle-num">15\./)
+  assert.match(html[1],/data-format="48".*data-format="40"/)
+  assert.match(html[2],/data-format="50"/)
 })
 
 test('FLE · le titre du texte, les images et le corrigé suivent le choix du texte à trous',()=>{
@@ -820,7 +820,7 @@ test('FLE · le titre du texte, les images et le corrigé suivent le choix du te
   }
 })
 
-test('Grammaire · les 17 formats dépassent leur quantité initiale et gardent le même tirage sur les suites',()=>{
+test('Grammaire · les 17 formats dépassent leur quantité initiale et gardent le même tirage sur une feuille',()=>{
   const {grammarRange}=get('fle/grammaire/questions')
   const {trainingCases}=get('fle/entrainement/Grammaire')
   const {activity,generate}=setup('fle-a1-l01','nationalites')
@@ -839,7 +839,7 @@ test('Grammaire · les 17 formats dépassent leur quantité initiale et gardent 
     const configs=generate([{id:'grammaire-'+id,quantity:9}])
     const sheets=buildWorksheets(configs,127)
     const indexes=[]
-    assert.ok(sheets.length>=2)
+    assert.equal(sheets.length,1)
     for (const sheet of sheets) {
       assert.deepEqual(sheet.fleNumbering.exercises,[1])
       const face=sheet.items[0].flePage.dossier
@@ -877,12 +877,12 @@ test('FLE · numérotation indépendante en vocabulaire et en grammaire',()=>{
   const pages=generate([...picks,{id:'grammaire-1'},{id:'grammaire-2'},{id:'grammaire-3'}])
   const sheets=buildWorksheets(JSON.parse(JSON.stringify(pages)),42)
   assert.deepEqual(sheets.map(p=>p.fleNumbering.exercises),[
-    [1],[1],[2],[3],[4],[5,6],[7,8],[9],[9],[10],[11,12],[1],[2],[3],
+    [1],[2],[3],[4],[5,6],[7,8],[9],[10],[11,12],[1],[2],[3],
   ])
-  assert.deepEqual(sheets.filter(p=>p.isContinuation).map(p=>p.configIndex),[0,6])
+  assert.deepEqual(sheets.filter(p=>p.isContinuation).map(p=>p.configIndex),[])
   const resized=buildWorksheets([{...pages[0],fleDossier:{...pages[0].fleDossier,
     training:{...pages[0].fleDossier.training,quantity:4}}},...pages.slice(1)],42)
-  assert.equal(resized.length,sheets.length-1)
+  assert.equal(resized.length,sheets.length)
   assert.equal(resized.at(-1).fleNumbering.title,'Exercice 3')
   const reduced=buildWorksheets(pages.slice(1),42)
   assert.equal(reduced[0].fleNumbering.title,'Exercice 1')
@@ -979,4 +979,47 @@ test('Écoute · le texte détermine l’ordre initial et la sélection manuelle
   const pool={questions,defaults,key:'audio'}
   assert.deepEqual(picked(pool),defaults)
   assert.deepEqual(picked(pool,{key:'audio',ids:[2,0,1]}),[2,0,1])
+})
+
+test('FLE · une limite commune à la fiche et au corrigé conserve le tirage demandé',()=>{
+  const {fitFleSheet}=get('fle/pagination')
+  for(const [unit,id] of [['metiers','avoir-images'],['nationalites','conjugaison'],['identite','grammaire-17'],['identite','vocabulaire-7']]) {
+    const {activity,generate}=setup('fle-a1-l01',unit)
+    const source=generate([{id,quantity:10}])
+    const sheets=buildWorksheets(source,98)
+    assert.equal(sheets.length,1)
+    const [sheet]=sheets
+    const stored=JSON.stringify(sheet)
+    const size=s=>{
+      const face=s.items[0].flePage.dossier
+      return (face.vocabularyBatch??face.grammarBatch).length
+    }
+    const result=fitFleSheet(sheet,p=>size(p)<=9)
+    assert.deepEqual(result.blocks[0].fleQuestionLimit,{shown:9,requested:10})
+    assert.equal(size(result),9)
+    assert.equal(result.blocks[0].items[0],result.items[0])
+    for(const correction of [true,false]){
+      const html=renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face:result.items[0].flePage.dossier,correction}))
+      assert.match(html,/class="fle-num">9\./)
+      assert.doesNotMatch(html,/class="fle-num">10\.|undefined|NaN/)
+    }
+    assert.equal(fitFleSheet(sheet,()=>true),sheet)
+    assert.equal(JSON.stringify(sheet),stored)
+  }
+})
+
+test('FLE · conserver le support, les éditions et les réponses des questions visibles',()=>{
+  const {fitFleSheet}=get('fle/pagination')
+  const {generate}=setup('fle-a1-l01','identite')
+  const [sheet]=buildWorksheets(generate([{id:'CE',scenario:0}]),91)
+  const measured=fitFleSheet(sheet,p=>(p.blocks[0].fleQuestionLimit?.shown??99)<=3)
+  assert.equal(measured.items[0].flePage.dossier.options.questions.ids.length,3)
+  const support={tcf:{kind:'support'}}
+  const audio={tcf:{kind:'audio_cadre',questions:[1,2,3].map(i=>({answer:String(i),points:1}))}}
+  const items=[support,audio]
+  const cut=fitFleSheet({items,blocks:[{items}]},p=>p.items[1].tcf.questions.length<=2)
+  assert.equal(cut.items[0],support)
+  assert.equal(cut.items[1].answer,'1 · 2')
+  assert.equal(cut.items[1].points,2)
+  assert.equal(audio.tcf.questions.length,3)
 })

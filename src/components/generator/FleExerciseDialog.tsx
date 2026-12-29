@@ -1,9 +1,11 @@
+import { fleActivity } from '@/fle/catalog'
 import { libelleMot } from '@/fle/vocabulaire/articles'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { writingBank } from '@/fle/ecriture/bank'
 import { readingBank, formats, formatNames, readingFormats } from '@/fle/lectures/bank'
 import type { Training } from '@/fle/entrainement/catalogue'
-import { EtreSettings, TrainingSettings, WordEditor } from '@/fle/dossier/Reglages'
+import { grammarUnit } from '@/fle/grammaire/questions'
+import { EtreSettings, GreetingSettings, PracticeSettings, TrainingSettings, WordEditor } from '@/fle/dossier/Reglages'
 import { categories, fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
 import { parts, vocabulary as defaultWords, type Word } from '@/fle/dossier/parcours'
 import type { ExerciseBlock } from '@/math/types'
@@ -199,8 +201,16 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
                 {checked.has(item.id) && item.options?.etre && <EtreSettings format={item.options.etre} label={item.label}
                   quantity={settings[item.id]?.quantity ?? (current.id===item.id ? block.fleDossier?.practiceQuantity : undefined)}
                   update={quantity=>setSettings(prev=>({...prev,[item.id]:{quantity}}))}/>}
+                {checked.has(item.id) && item.options?.grammarRevision && !item.options.training && item.options.part==='grammaire' &&
+                  <PracticeSettings unit={grammarUnit(fleActivity(item.type.id),unit)} label={item.label}
+                    quantity={settings[item.id]?.quantity ?? (current.id===item.id ? block.fleDossier?.practiceQuantity : undefined)}
+                    update={quantity=>setSettings(prev=>({...prev,[item.id]:{quantity}}))}/>}
+                {checked.has(item.id) && item.options?.greeting &&
+                  <GreetingSettings greeting={item.options.greeting}
+                    quantity={settings[item.id]?.quantity ?? (current.id===item.id ? block.fleDossier?.practiceQuantity : undefined)}
+                    update={quantity=>setSettings(prev=>({...prev,[item.id]:{quantity}}))}/>}
                 {checked.has(item.id) && item.options?.training &&
-                  <TrainingSettings showQuantity={false} unit={unit} words={words} label={item.label}
+                  <TrainingSettings unit={unit} words={words} label={item.label}
                     training={{...item.options.training,...(current.id===item.id && block.fleDossier?.training),...settings[item.id]}}
                     update={patch=>setSettings({...settings,[item.id]:{...settings[item.id],...patch}})}/>}
               </Fragment>)}

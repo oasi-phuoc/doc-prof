@@ -300,7 +300,7 @@ test('B1 · le dossier renouvelle chaque règle et les sauts manuels restent pri
     if(!entry)continue
     const config={...defaultPage(domain),...supplementDefaults(entry),topic,exerciseType:entry.type.id,count:6,grammarPresentation:'choice'}
     const pages=buildWorksheets([config],42)
-    assert.deepEqual(pages.map(p=>p.items.length),[2,2,2])
+    assert.deepEqual(pages.map(p=>p.items.length),[6])
     const ids=pages.flatMap(p=>p.items.map(item=>item.grammar.id))
     const manual=buildWorksheets([{...config,grammarPageBreakAfterQuestionIds:[ids[0]]}],42)
     assert.equal(manual[0].items.length,1)

@@ -50,7 +50,7 @@ const greetings=lesson('salutations')
 for (const current of [national,greetings]) {
   for (const syllableColumns of [undefined,1,2]) {
     const pages=current.select([{id:'vocabulaire-3',syllableColumns}]).flatMap(faces)
-    assert.equal(pages.length,syllableColumns===2?1:2)
+    assert.equal(pages.length,1)
     const html=pages.map(f=>current.render(f)).join('')
     assert.ok(html.includes('data-columns="'+(syllableColumns??1)+'"'))
     assert.equal(html.match(/class="va-puzzle"/g).length,current===national?15:12)
@@ -77,7 +77,7 @@ for (const item of exercises) {
   assert.ok(choices.initial.has(item.id))
   assert.equal(theoryFor(choices.items,item).id,jobs?'fle-a1-l01-2-theory':'fle-a1-l01-1-theory')
   const format=item.options.etre
-  const {capacity,max}=etreRange(format)
+  const {max}=etreRange(format)
   const [page]=select([{id:item.id,quantity:max}])
   const copy=JSON.parse(JSON.stringify(page))
   assert.equal(selectionFor('fle-a1',copy).current.id,item.id)
@@ -88,16 +88,16 @@ for (const item of exercises) {
   assert.equal(new Set(rows.map(r=>r.sentence??r.word??[r.subject,r.verb,r.end].join(' '))).size,max)
   assert.notDeepEqual(etreRows(format,redrawDossier(copy.fleDossier,1,0,'fle:grammaire-0',menu.unit).draw,jobs),rows)
   const sheets=faces(copy)
-  assert.equal(sheets.length,Math.ceil(max/capacity))
+  assert.equal(sheets.length,1)
   for (const face of sheets) {
     const print=render(face),key=render(face,true)
-    const batch=rows.slice(face.index*capacity,(face.index+1)*capacity)
+    const batch=rows.slice(0,face.grammarBatch.length)
     assert.equal((print.match(/<section/g)||[]).length,batch.length)
     assert.doesNotMatch(print,/<h2|<h3|fd-key|✓|<u>/)
     assert.notEqual(print,key)
     if (format==='images') {
       assert.equal((key.match(/✓/g)||[]).length,batch.length)
-      assert.equal(new Set(batch.flatMap(r=>r.images)).size,batch.length*3)
+      assert.equal(new Set(batch.slice(0,18).flatMap(r=>r.images)).size,54)
     }
     for (const row of batch) {
       if (format==='images') {

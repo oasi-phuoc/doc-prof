@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { fleMeasure } from '@/fle/entrainement/pagination'
 import { WorksheetSheet } from '@/components/generator/WorksheetSheet'
 import {
   ALPHA_SOUTIEN_REFERENCE,
@@ -78,7 +79,7 @@ export function BookStudio({
     [request, phase],
   )
   const file = files[sheetPos.file]
-  const sheets = useMemo(() => (file ? buildWorksheets(file.pages, file.seed) : []), [file])
+  const sheets = useMemo(() => (file && request ? buildWorksheets(file.pages, file.seed, 1, {measureFle:fleMeasure(request.institutional)}) : []), [file,request])
   const page = sheets[sheetPos.sheet]
 
   useEffect(() => {

@@ -6,6 +6,9 @@ import targets from './objectifs.json'
 import targetsA2 from './objectifs-a2.json'
 
 export const objectives = new Map(Object.entries({ ...targets, ...targetsA2 }))
+export function letter(index:number):string {
+  return (index<26 ? '' : letter(Math.floor(index/26)-1))+String.fromCharCode(65+index%26)
+}
 export const initial = (c: Card) => c.bare[0].toLowerCase()
 const different = (cards: Card[], key: (c: Card) => string) =>
   cards.filter((c,i) => cards.findIndex(w => key(c) === key(w)) === i)
@@ -53,10 +56,7 @@ export function batches(all: Card[], id: number, quantity?:number) {
   const min = minimumQuestions(id)
   if (quantity) cards = cards.slice(0,Math.max(min,quantity))
   if (cards.length < min) return []
-  const size = [36,37,38,39,40,49].includes(id) || cards.some(c => c.word.length > 26) ? 4 : 6
-  const groups = Array.from({length:Math.ceil(cards.length/size)}, (_,i) => cards.slice(i*size,i*size+size))
-  if (groups.length > 1 && groups.at(-1)!.length < min) groups.at(-1)!.unshift(groups.at(-2)!.pop()!)
-  return groups
+  return [cards]
 }
 
 export function trainingPlan(words: Word[], training: Training, unit?:string): Step[] {
@@ -69,7 +69,7 @@ export function trainingPlan(words: Word[], training: Training, unit?:string): S
   const cards = part === 'vocabulaire' ? words.filter(w => w.word.trim()).map(describe) : []
   const stages = catalogue(part).map(({titles}) => titles.filter(({id}) =>
     part!=='grammaire' || unit!=='identite' || [1,2,3,4,5,7,12,17].includes(id)).map(({id}) => ({
-    id, count: part === 'grammaire' ? 1 : batches(cards,id,training.quantity).length,
+    id, count: part === 'grammaire' ? 1 : Number(batches(cards,id,training.quantity).length>0),
   })).filter(t => t.count))
   const ids = selection(training, stages.flat().map(t => t.id))
   const sessions: Session[] = []
@@ -88,5 +88,11 @@ export function trainingPlan(words: Word[], training: Training, unit?:string): S
       }
     }
   })
-  return sessions.map((session,index) => ({part, index, count:sessions.length, session}))
+  return sessions.map((session,index) => {
+    const id=session.tasks[0].id
+    const rows=part==='vocabulaire' && session.tasks.length===1 && id!==50 ? batches(cards,id,training.quantity) : []
+    const total=id===13 ? rows.length : rows[0]?.length
+    return {part,index,count:sessions.length,session,
+      vocabularyBatch:total ? {offset:0,length:total,total} : undefined}
+  })
 }

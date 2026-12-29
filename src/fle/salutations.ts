@@ -6,7 +6,7 @@ export const greetingPages = [
   ['observer', 'Comparer deux dialogues', 'Grammaire'],
   ['relier', 'Relier les expressions aux personnes', 'Grammaire'],
   ['ordre', 'Remettre les mots dans l’ordre', 'Grammaire'],
-  ['completer', 'Compléter deux dialogues', 'Grammaire'],
+  ['completer', 'Compléter des dialogues', 'Grammaire'],
   ['pronom', 'Choisir entre tu et vous', 'Grammaire'],
   ['conversation', 'Comprendre un dialogue', 'Grammaire'],
   ['sujets', 'Les pronoms sujets · Singulier et pluriel', 'Grammaire'],

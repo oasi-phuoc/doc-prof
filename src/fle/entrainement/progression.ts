@@ -69,10 +69,18 @@ export function eligible(c:Card,id:number) {
 export const questionDefaults:Record<number,number> = {
   3:15,5:15,7:10,9:12,11:10,17:6,21:6,22:6,27:6,28:6,29:15,31:6,32:6,33:6,34:6,36:10,38:7,40:4,48:10,49:8,
 }
-const capacities:Record<number,number> = {3:8,5:8,7:12,9:15,11:12,17:6,21:6,22:6,27:6,28:6,36:10,38:7,40:4}
 function poolFor(cards:Card[],id:number,training:Training) {
   const {peer,ids} = training
   const pair = pairs.find(p=>p.includes(id) && p.every(n=>!ids || ids.includes(n) || peer?.id===n))
+  // Ici, une formule de politesse change de destinataire. N’utiliser
+  // Monsieur et Madame que si les deux figurent dans le lexique choisi.
+  if ((id===31 || id===32) && ['monsieur','madame'].every(w=>cards.some(c=>c.literal && c.word===w))) {
+    cards=cards.map(c=>{
+      if (!c.literal || !['bonjour','bonsoir','au revoir','merci'].includes(c.word)) return c
+      const start=c.word[0].toUpperCase()+c.word.slice(1)+', '
+      return {...c,pair:{masculine:start+'Monsieur !',feminine:start+'Madame !'}}
+    })
+  }
   let pool = cards.filter(c=>pair ? pair.every(n=>eligible(c,n)) : eligible(c,id))
   const min = id===7 || id===9 ? 2 : 1
   // Ne compter qu’une fois les deux formes d’un même groupe.
@@ -94,7 +102,7 @@ function poolFor(cards:Card[],id:number,training:Training) {
       : {min,max:pool.length-first,value:second,pool,pair,start:pool.length-second}
   }
   if (pair && id===pair[1]) return {min,max:0,value:0,pool,pair,start:0}
-  const max = id===49 ? Math.min(8,pool.length) : id===17 ? Math.min(wordsPerPage,pool.length) : pool.length
+  const max = id===49 ? Math.min(8,pool.length) : pool.length
   const value = Math.min(max,Math.max(min,Math.round(training.quantity || questionDefaults[id] || max)))
   return {min,max,value,pool,pair,start:0}
 }
@@ -113,10 +121,7 @@ export function a1Batches(cards:Card[],id:number,training:Training={subject:'voc
   const seed = training.peer?.seed ?? draw
   const lot = shuffle(createRng(seed+(pair?.[0] ?? id)*111),pool).slice(start,start+value)
   const selected = training.peer ? shuffle(createRng(draw),lot) : lot
-  const size = id===3 && training.syllableColumns===2 ? 2*capacities[3] : capacities[id] ?? wordsPerPage
-  const count = Math.ceil(value/size)
-  const split = (i:number)=>i*size
-  return Array.from({length:count},(_,i)=>selected.slice(split(i),split(i+1)))
+  return [selected]
 }
 
 export function a1Plan(words:Word[],training:Training):Step[] {
@@ -131,15 +136,10 @@ export function a1Plan(words:Word[],training:Training):Step[] {
       }))
     })
   })
-  const id=training.ids?.[0]
-  const rows=id && training.ids?.length===1 && !training.peer && id!==49 && id!==50
-    ? a1Batches(cards,id,training) : []
-  const total=rows.flat().length
-  let offset=0
   return sessions.map((session,index)=>{
-    const length=rows[index]?.length
-    const vocabularyBatch=length ? {offset,length,total} : undefined
-    offset+=length ?? 0
+    const id=session.tasks[0].id
+    const total=session.tasks.length===1 && id!==50 ? limits(cards,id,training).value : 0
+    const vocabularyBatch=total ? {offset:0,length:total,total} : undefined
     return {part:'vocabulaire',index,count:sessions.length,session,vocabularyBatch}
   })
 }

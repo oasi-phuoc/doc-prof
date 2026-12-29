@@ -1,3 +1,4 @@
+import type { GreetingPage } from './salutations'
 import type { Pool } from './comprehension/questions'
 import { createRng, shuffle } from '@/math/rng'
 import type { PhraseCategory } from '@/math/types'
@@ -14,6 +15,8 @@ const formal = ['Bonjour, Monsieur !','Et vous ?','Comment allez-vous ?','Bonsoi
 const informal = ['Salut !','Et toi ?','Comment vas-tu ?','Coucou !','Tu vas bien ?',
   'Je te remercie.','Excuse-moi.','À plus !','Bonne soirée à toi !']
 const both = ['Au revoir !','À demain !','Bonne journée !','Merci !','À bientôt !','Bonne soirée !']
+
+export const expressionCount=formal.length+informal.length+both.length
 
 // Deux interlocuteurs au singulier. Une formule neutre admet les deux réponses.
 export function expressions(seed:number, quantity?:number) {
@@ -208,7 +211,51 @@ export const exchanges:Exchange[] = [
   ['etatCivil','Au bureau de la commune','Bonjour, ~ pouvez signer ici ?','Oui, Monsieur. Je vous rends le formulaire.','vous'],
   ['vieClasse','Entre camarades','Salut, ~ gardes cette place pour moi ?','Oui, je te garde la chaise.','tu'],
 ]
+export const subjectChoices = [
+  ['Je me présente.', 'suis Nina.', 'Je'],
+  ['Je parle de moi.', 'habite à Sion.', 'J’'],
+  ['Je tutoie Sami.', 'vas bien ?', 'Tu'],
+  ['Je parle de Léo.', 'arrive demain.', 'Il'],
+  ['Je parle de Léa.', 'dit bonjour.', 'Elle'],
+  ['Mes amis et moi, à l’oral.', 'est en classe.', 'On'],
+  ['Lina et moi', 'sommes ici.', 'Nous'],
+  ['Je salue deux amis.', 'allez bien ?', 'Vous'],
+  ['Sami et Zoé', 'parlent français.', 'Ils'],
+  ['Nina et Léa', 'rentrent ensemble.', 'Elles'],
+]
+export const subjectReplacements = [
+  ['Sami','salue son ami.','Il'], ['Mia','arrive en classe.','Elle'],
+  ['Lina et moi','disons bonjour.','Nous'], ['Sami et toi','êtes en avance.','Vous'],
+  ['Paul et Ali','se présentent.','Ils'], ['Lina et Sara','vont au cours.','Elles'],
+  ['Sara et Paul','parlent ensemble.','Ils'], ['Le professeur','dit au revoir.','Il'],
+  ['La voisine','sourit.','Elle'], ['Mes sœurs','saluent la classe.','Elles'],
+]
+
 export const exchangeCapacity=8
+
+// La paire d’origine reste en tête. Les autres dialogues alternent les
+// registres et n’apparaissent qu’une fois, quelle que soit la quantité.
+export function completionSet(seed:number,quantity=2) {
+  const first=completionPair(seed)
+  const rng=createRng(seed)
+  const banks=seed%2 ? [friendly,polite] : [polite,friendly]
+  const [a,b]=banks.map((list,i)=>[first[i],...shuffle(rng,list.filter(d=>d!==first[i]))])
+  return a.flatMap((row,i)=>[row,b[i]]).slice(0,quantity)
+}
+
+const ranges:Partial<Record<GreetingPage,[number,number]>> = {
+  observer:[5,expressionCount],relier:[6,expressionCount],ordre:[sentences.length,sentences.length],
+  completer:[2,polite.length+friendly.length],pronom:[exchangeCapacity,exchanges.length],
+  choisirSujet:[subjectChoices.length,subjectChoices.length],remplacerSujet:[7,subjectReplacements.length],
+}
+export function greetingRange(page:GreetingPage,quantity?:number) {
+  const range=ranges[page]
+  if (!range) return
+  const [initial,max]=range
+  const min=page==='relier'?2:1
+  return {min,max,value:Math.min(max,Math.max(min,Math.round(quantity || initial)))}
+}
+
 export const roleImage=(key:string)=>'/lib/images/grammaire/fle/roles/'+key+'.webp'
 
 type Alternative = [label:string, picture:string]

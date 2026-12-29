@@ -2,7 +2,7 @@ import { lexiconOrder } from './worksheet'
 import { GroupDownload } from '../vocabulaire/AudioGroupe'
 import { Ecoute } from './Ecoute'
 import { libelleMot } from '../vocabulaire/articles'
-import { exchangeCapacity, exchanges, listeningSet } from '../salutations-bank'
+import { greetingRange, listeningSet } from '../salutations-bank'
 import { CardOptions } from './CardOptions'
 import { oralArt } from './oral-art'
 import { createRng, randomSeed, shuffle } from '@/math/rng'
@@ -243,14 +243,30 @@ export function WordEditor({ lesson, unit, words, change, onEdit, options, conte
 }
 
 export function EtreSettings({format,quantity,update,label}:{format:EtreFormat,quantity?:number,update:(n:number)=>void,label:string}) {
-  const {value,max,capacity}=etreRange(format,quantity)
+  const {value,max}=etreRange(format,quantity)
   return <div className="fd-editor"><div className="fd-quantity">
     <span>Nombre de questions</span>
     <button type="button" aria-label={'Retirer une question · '+label} disabled={value===1} onClick={()=>update(value-1)}>−</button>
     <NumberEntry className="pill-input" aria-label={'Nombre de questions · '+label} min={1} max={max} step={1}
       value={value} onChange={e=>update(etreRange(format,e.currentTarget.valueAsNumber).value)}/>
     <button type="button" aria-label={'Ajouter une question · '+label} disabled={value===max} onClick={()=>update(value+1)}>+</button>
-  </div><p>{capacity} questions par feuille · {max} disponibles</p></div>
+  </div><p>{max} questions disponibles</p></div>
+}
+
+export function GreetingSettings({greeting,quantity,update}:{
+  greeting:NonNullable<Options['greeting']>,quantity?:number,update:(quantity:number)=>void
+}) {
+  const range=greetingRange(greeting,quantity)
+  if (!range) return null
+  const {min,max,value}=range
+  const set=(n:number)=>Number.isFinite(n) && update(Math.max(min,Math.min(max,Math.round(n))))
+  return <div className="fd-editor"><div className="fd-quantity">
+    <span>Nombre de questions</span>
+    <button type="button" aria-label="Retirer une question" disabled={value<=min} onClick={()=>set(value-1)}>−</button>
+    <NumberEntry className="pill-input" aria-label="Nombre de questions" min={min} max={max} step={1}
+      value={value} onChange={e=>set(e.currentTarget.valueAsNumber)}/>
+    <button type="button" aria-label="Ajouter une question" disabled={value>=max} onClick={()=>set(value+1)}>+</button>
+  </div></div>
 }
 
 export function PracticeSettings({unit,quantity,update,label}:{
@@ -260,8 +276,8 @@ export function PracticeSettings({unit,quantity,update,label}:{
     training={{subject:'grammaire',ids:[0],quantity}} update={patch=>update(patch.quantity!)}/>
 }
 
-export function TrainingSettings({training,words,update,label,unit,draw,showQuantity=true}:{
-  unit:string, draw?:number, showQuantity?:boolean,
+export function TrainingSettings({training,words,update,label,unit,draw}:{
+  unit:string, draw?:number,
   training:Training, words:Word[], update:(patch:Partial<Training>)=>void, label?:string
 }) {
   const id = training.ids?.[0]
@@ -275,7 +291,6 @@ export function TrainingSettings({training,words,update,label,unit,draw,showQuan
     return {min,max,value:Math.min(max,training.quantity ?? max)}
   }
   const titles = training.sequence && id===49 ? clozeTitles(unit,words.map(describe)) : undefined
-  if (!showQuantity && !titles && !(training.sequence && (id===17 || id===3)) && id!==38) return null
   const quantityLabel = id===38 || id===40 ? 'Nombre de phrases' : id===48 ? 'Mots à dicter' : titles ? 'Mots à compléter' : 'Nombre de questions'
   function counter(name:string) {
     const {min,max,value} = range(id!)
@@ -291,7 +306,7 @@ export function TrainingSettings({training,words,update,label,unit,draw,showQuan
     </div>
   }
   return <div className="fd-editor fd-task-options">
-    {showQuantity && counter(quantityLabel)}
+    {counter(quantityLabel)}
     {titles && <label>Texte à compléter
       <select value={training.textIndex ?? ''} onChange={e=>update({textIndex:e.target.value==='' ? undefined : Number(e.target.value)})}>
         <option value="">Au hasard{draw!=null && ' · '+titles[(draw+id*111)%titles.length]}</option>
@@ -342,17 +357,7 @@ export function Reglages({ lesson, unit, options, update, peer }: {
     update={practiceQuantity=>update({...options,practiceQuantity})}/>
   if (options.greeting) {
     const {greeting}=options
-    if (greeting!=='relier' && greeting!=='pronom') return null
-    const min=greeting==='relier'?2:1, max=greeting==='relier'?12:exchanges.length
-    const value=options.practiceQuantity ?? (greeting==='relier'?6:exchangeCapacity)
-    const set=(n:number)=>Number.isFinite(n) && update({...options,practiceQuantity:Math.max(min,Math.min(max,Math.round(n)))})
-    return <div className="fd-editor"><div className="fd-quantity">
-      <span>Nombre de questions</span>
-      <button type="button" aria-label="Retirer une question" disabled={value<=min} onClick={()=>set(value-1)}>−</button>
-      <NumberEntry className="pill-input" aria-label="Nombre de questions" min={min} max={max} step={1}
-        value={value} onChange={e=>set(e.currentTarget.valueAsNumber)}/>
-      <button type="button" aria-label="Ajouter une question" disabled={value>=max} onClick={()=>set(value+1)}>+</button>
-    </div>{greeting==='pronom' && <p>{exchangeCapacity} questions par feuille au maximum.</p>}</div>
+    return <GreetingSettings greeting={greeting} quantity={options.practiceQuantity} update={practiceQuantity=>update({...options,practiceQuantity})}/>
   }
   return <>
     {!training && part==='grammaire' && <PracticeSettings unit={unit} quantity={options.practiceQuantity}

@@ -1,4 +1,7 @@
 .fle-activity.fle-b1 { gap: 4.5mm; }
+/* Première feuille avec en-tête. Laisser la place à la première question. */
+.doc-header ~ .fle-sheet-content .fle-activity.fle-b1[data-step="point"] { gap:2mm; }
+.doc-header ~ .fle-sheet-content .fle-activity.fle-b1[data-step="point"] .fle-dossier-scene img { height:36mm; }
 .fle-b1 .b1-check { border-left: 1.2mm solid #17624b; background: #edf7f2; padding: 3mm; }
 .fle-b1[data-step="point"] .fd-note { background: var(--fd-soft); border-color: var(--fle-ink); }
 .fle-b1[data-step="point"] .fd-note b { color: var(--fle-ink); }

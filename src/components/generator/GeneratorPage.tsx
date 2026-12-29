@@ -72,6 +72,7 @@ import {
   typeMenuChoicesForBlock,
 } from '@/components/generator/generator-derived'
 import { deriveBlockContext } from '@/components/generator/generator-block-context'
+import { fleMeasure } from '@/fle/entrainement/pagination'
 import { useQuestionsOverflow } from '@/components/generator/useQuestionsOverflow'
 import { usesWorksheetPageLimit, worksheetExceedsPageLimit } from '@/components/generator/worksheet-overflow'
 import { santeReadingBank } from '@/sante/reading'
@@ -343,13 +344,14 @@ export function GeneratorPage({
     })
   }, [mathLayoutKey, pages])
   const logisticsLayout = useMemo(() => ({
+    measureFle: fleMeasure(institutional,evalMode,hideChrome,isA5DoubleFormat(sheetFormat)),
     a5: isA5DoubleFormat(sheetFormat),
     hideChrome,
     fontScale: fontSizes.default / DEFAULT_BASE_FONT_SIZE,
     evaluation: evalMode,
     mathMaxItemsByConfig,
     algebraMetricsByConfig,
-  }), [sheetFormat, hideChrome, fontSizes.default, evalMode, mathMaxItemsByConfig, algebraMetricsByConfig])
+  }), [sheetFormat, institutional, hideChrome, fontSizes.default, evalMode, mathMaxItemsByConfig, algebraMetricsByConfig])
   const [buildCaches] = useState(() => ({
     main: worksheetBuildCache(), preview: worksheetBuildCache(), left: worksheetBuildCache(), right: worksheetBuildCache(),
   }))

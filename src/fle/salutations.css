@@ -28,7 +28,7 @@
 .gs-choices span,.gs-fill { --gs-edge:var(--fle-ink); padding:2mm 3mm; }
 .gs-choices span { background:var(--fd-soft); border:1px solid var(--gs-edge); border-radius:1.5mm; }
 .gs-illustrated { display:grid; grid-template-columns:34% 1fr; gap:3mm; align-items:center; padding:2mm 0 3mm; }
-.fle-activity .gs-illustrated img { width:100%; height:auto; max-height:60mm; }
+.fle-activity .gs-illustrated img { width:100%; height:42mm; object-fit:contain; }
 .gs-illustrated .fle-dialogue-line { line-height:1.5; }
 .gs-illustrated .fle-dialogue-line + .fle-dialogue-line { margin-top:2mm; }
 .fle-activity .fle-blank.greeting-line { min-width:58mm; min-height:var(--fle-writing-space); }
@@ -55,3 +55,12 @@
 .gs-speakers { display:grid; grid-template-columns:auto 1em 1fr; gap:1mm; align-items:baseline; }
 .gs-speakers > span { display:grid; grid-column:1 / -1; grid-template-columns:subgrid; }
 .gs-speakers > span > span:last-child { text-wrap:pretty; }
+
+/* Quand la comparaison ouvre la fiche, les deux zones de copie occupent
+   la même rangée pour laisser de la place aux expressions à classer. */
+.doc-header ~ .fle-sheet-content [data-greeting="observer"] .gs-copy {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:4mm;
+}
+.doc-header ~ .fle-sheet-content [data-greeting="observer"] .gs-pair img { height:20mm; }
+.doc-header ~ .fle-sheet-content .fle-dossier[data-greeting="observer"] { gap:2mm; }

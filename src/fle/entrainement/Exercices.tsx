@@ -3,11 +3,10 @@ import { libelleMot } from '../vocabulaire/articles'
 import type { ReactNode } from 'react'
 import { IllustratedClue } from '../dossier/WordCards'
 import { ordered } from '../dossier/worksheet'
-import { initial } from './plan'
+import { initial, letter } from './plan'
 import { definition, vowel, type Card } from './lexique'
 
 export type ExerciseProps = { id:number, correction:boolean, draw:number, hints:boolean }
-const letters = 'ABCDEF'
 export function mix<T>(a:T[], seed:number) {
   const b = ordered(a, seed || 7)
   if (b.length>1 && b.every((v,i) => v === a[i])) b.push(b.shift()!)
@@ -79,8 +78,8 @@ export function Vocabulary({id, cards, correction, hints, draw}: ExerciseProps &
     const b = other[i]
     return <div key={i}>
       <span><b className="fle-num">{i+1}.</b> {id === 9 ? key(c.label) || <span className="fle-blank"/> : id === 16 ? c.parts[0] : c.label}</span>
-      <b>{key(letters[other.indexOf(c)]) || '•　　　•'}</b>
-      <span><b className="fle-num">{letters[i]}.</b> {id === 15 ? b.gloss : id === 16 ? b.parts.slice(1).join(b.bare.includes(' ') ? ' ' : '') : imageOf(b,i)}</span>
+      <b>{key(letter(other.indexOf(c))) || '•　　　•'}</b>
+      <span><b className="fle-num">{letter(i)}.</b> {id === 15 ? b.gloss : id === 16 ? b.parts.slice(1).join(b.bare.includes(' ') ? ' ' : '') : imageOf(b,i)}</span>
     </div>
   })}</div>
   return <>

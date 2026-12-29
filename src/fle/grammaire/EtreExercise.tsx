@@ -12,13 +12,13 @@ function instructions(verb:string) { return {
   phrase:<><b>Écrivez</b> une phrase avec chaque mot. <b>Utilisez</b> le verbe {verb} au présent.</>,
 }}
 
-export function EtreExercise({format,jobs,seed,quantity,index,batch,correction}:{
-  format:EtreFormat,jobs:boolean,seed:number,quantity?:number,index:number,batch?:GrammarBatch,correction:boolean
+export function EtreExercise({format,jobs,seed,quantity,batch,correction}:{
+  format:EtreFormat,jobs:boolean,seed:number,quantity?:number,batch?:GrammarBatch,correction:boolean
 }) {
-  const {value,capacity}=etreRange(format,quantity)
-  const offset=batch?.offset ?? index*capacity
+  const {value}=etreRange(format,quantity)
+  const offset=batch?.offset ?? 0
   const prompts=instructions(jobs ? 'avoir' : 'être')
-  const rows=etreRows(format,seed,jobs).slice(offset,Math.min(value,offset+(batch?.length ?? capacity)))
+  const rows=etreRows(format,seed,jobs).slice(offset,Math.min(value,offset+(batch?.length ?? value)))
   return <>
     {format==='choix' ? !offset && prompts.choix : <p>{prompts[format]}</p>}
     {correction && format==='phrase' && <p className="fd-note">Exemples de réponses. D’autres phrases sont possibles.</p>}
