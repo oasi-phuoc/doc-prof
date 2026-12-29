@@ -4,6 +4,7 @@ import type { TcfCeExercise } from '@/tcf/types'
 import { writingBank, type Ecrit } from '../ecriture/bank'
 import { readingBank } from '../lectures/bank'
 import { scenarios } from '../scenarios/scenes'
+import { correspondenceTasks } from './correspondance'
 import { homeTasks } from './maison'
 import { invitationTasks } from './invitations'
 import { timeTasks } from './temps'
@@ -69,7 +70,7 @@ function reply(id:string):Assignment {
 
 const readingList=linked(readings,reading)
 const writingList=linked(replies,reply)
-const assignments:Record<string,Assignment[]>={salutations:greetings,metiers:occupations,...introductions,...descriptionTasks,...timeTasks,...invitationTasks,...homeTasks}
+const assignments:Record<string,Assignment[]>={salutations:greetings,metiers:occupations,...introductions,...descriptionTasks,...timeTasks,...invitationTasks,...homeTasks,...correspondenceTasks}
 const additions=(unit:string)=>[...writingList(unit),...(assignments[unit] ?? [])]
 export function extraReading(unit:string,index:number) {
   const offset=index-(readingBank(unit) ?? scenarios(unit)).length
