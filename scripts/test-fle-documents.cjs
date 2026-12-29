@@ -73,7 +73,7 @@ for (const unit of units) {
     })
   }
 }
-for (const unit of ['salutations','identite','nationalites','metiers','descriptionLieu','portrait','caractere','dateInvitation','mois','saisons','heureInvitation','a1-l03','buffet','adresse','logements']) {
+for (const unit of ['salutations','identite','nationalites','metiers','descriptionLieu','portrait','caractere','dateInvitation','mois','saisons','heureInvitation','a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes']) {
   const items=writtenChoices(unit,'PE')
   for(const genre of ['situation','mail','sms'])assert.ok(items.filter(item=>item.genre===genre).length>=10,unit+'/'+genre)
 }
