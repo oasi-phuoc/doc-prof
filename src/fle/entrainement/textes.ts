@@ -4,6 +4,7 @@ import { describe, type Card } from './lexique'
 import { contextes } from '../scenarios/contextes'
 import { identityStories } from './textes-identite'
 import examples from './exemples-a1.json'
+import targeted from './exemples-temps.json'
 import complements from './complements.json'
 import examplesA2 from './exemples-a2.json'
 
@@ -30,12 +31,16 @@ const descriptionPhrases:Record<string,string[]>={
   'en bas':['Je reste ~.','Le bureau est ~.','Tu écris ~.','Il attend ~.'],
   ici:['Je travaille ~.','Tu habites ~ ?','Lina est ~.','Pose ton sac ~.'],
   'là-bas':['Je vais ~.','Regarde ~.','Mon frère travaille ~.','Le marché est ~.'],
-  'de la patience':['Tu as ~.','Il faut ~.','Vous avez ~.','Mon frère a ~.'],
 }
-for(const w of ['mince','roux','doux','souriant']) descriptionPhrases[w]=['Mon ami est ~.','Il est très ~.','Son frère est ~.','Cet homme est ~.']
+for(const w of ['mince','doux','souriant']) descriptionPhrases[w]=['Mon ami est ~.','Il est très ~.','Son frère est ~.','Cet homme est ~.']
 for(const w of ['courts','longs','bouclés','frisés']) descriptionPhrases['les cheveux '+w]=['Il a ~.','Tu as ~ ?','Elle a ~.','Nous avons ~.']
 
+// Une carte littérale peut inclure son article, par exemple « les cheveux ».
+// Choisir le contexte du sous-thème avant d’appliquer les règles générales.
+const themed=new Map(Object.entries(targeted))
 export function phrases(c:Card):string[] {
+  const examples=themed.get(c.word)
+  if (examples) return examples
   if (c.example) {
     const extra=descriptionPhrases[c.word]
     if (extra) return [c.example,...extra]

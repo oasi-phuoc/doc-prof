@@ -39,6 +39,10 @@
     ["Invitez votre ami à la fête.", "Proposez le 12 ou le 14 juin.", "Expliquez que vous travaillez samedi.", "Confirmez le jour choisi."],
     ["Dites que vous travaillez vendredi.", "Proposez samedi ou dimanche.", "Écoutez la réponse de votre amie.", "Confirmez la date de la fête."]
   ],
+  "mois": [
+    ["Montrez le calendrier de la classe.", "Demandez le mois de son anniversaire.", "Répétez le mois pour vérifier.", "Dites quand vous fêtez votre anniversaire."],
+    ["Dites bonjour.", "Indiquez votre mois de naissance.", "Vérifiez la case sur le calendrier.", "Demandez à votre collègue le mois de son anniversaire."]
+  ],
   "saisons": [
     ["Dites que vous allez à Ovronnaz en juillet.", "Demandez si vous pouvez skier.", "Demandez une autre activité.", "Répétez le programme de la journée."],
     ["Expliquez qu’on skie en hiver.", "Proposez une marche le matin.", "Proposez les bains après le repas.", "Demandez si cela convient."]

@@ -86,6 +86,28 @@ export const times = [
     },
   ),
   series(
+    'mois',
+    'Pour indiquer le mois, dites « en » et le nom du mois en minuscules.',
+    'Précisez le mois de cette activité.',
+    lines(`
+Je commence le ski|Le carnaval traverse la ville|Les oiseaux reviennent|Tu plantes des tulipes|Ma sœur termine son stage
+Nous partons au Tessin|Le camping ouvre ses portes|Le village fête la Suisse|Nos voisins déménagent|Vous changez les pneus
+La patinoire accueille les classes|Les enfants préparent Noël|Le magasin propose des soldes|On défile en costume|Les jours deviennent plus longs
+Je reprends le vélo|Notre équipe joue la finale|Le festival commence|Lina travaille à la piscine|Les élèves rentrent à l’école
+Mon oncle récolte le raisin|Les feuilles changent de couleur|Le chauffage démarre|La commune installe les lumières|Le lac gèle
+Tu réserves un chalet|Le club organise une balade|Les trains reprennent cet itinéraire|Je rends les clés|Les voisins se réunissent
+Elle garde le chien|Mon cours de français finit|Le bébé arrive|Les pommiers donnent des fruits|Les moutons descendent de la montagne
+Nous visitons le salon du livre|Le marché de Noël ouvre|Les cours de danse reprennent|L’hôtel ferme pour travaux|Nous achetons une voiture
+La famille va au musée|Les fleurs poussent sur le balcon|Le théâtre présente un spectacle|Les magasins ferment pour les vacances|Mes amis voyagent en bateau
+Le nouveau médecin arrive|Tu fais de la soupe à la courge|Papa fête son anniversaire|Les trains de nuit circulent|On commence la formation`),
+    (event,i) => {
+      const month = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][i % 12]
+      const source = event + ' • ' + month
+      return task(event+' [en] '+month+'.', ['au','le'], source,
+        'Ajoutez le mois à la fin de la phrase.', source+'. En quel mois ?')
+    },
+  ),
+  series(
     'saisons',
     'On dit au printemps. Pour les autres saisons, on dit en été, en automne et en hiver.',
     'Dites ce qui se passe à cette saison.',

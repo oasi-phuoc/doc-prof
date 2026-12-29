@@ -25,7 +25,7 @@ function render(view, props, correction) {
 test('Une situation compte une fois, même avec plusieurs présentations', () => {
   const all = new Set()
   const units = [...get('entrainement/plan').objectives.keys()]
-  assert.equal(units.length,83+55)
+  assert.equal(units.length,84+55)
   const {a2Banks}=get('grammaire/a2')
   assert.equal(a2Banks.length,55)
   assert.equal(new Set(a2Banks.map(b=>b.unit)).size,55)

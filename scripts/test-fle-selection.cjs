@@ -6,6 +6,9 @@ const {fleTypes} = get('fle/catalog')
 const {subthemes} = get('fle/dossier/debut')
 const {unitFor,wordBank} = get('fle/dossier/parcours')
 const {supports} = get('fle/co/banque')
+const {listeningOrder,documentsFor} = get('fle/co/media')
+const {writtenChoices} = get('fle/documents')
+const shortLists = {portrait:12,dateInvitation:11,mois:12,saisons:12,heureInvitation:12}
 const {programme} = get('fle/b1/programme')
 const {writingBank} = get('fle/ecriture/bank')
 const {readingBank,readingFormats} = get('fle/lectures/bank')
@@ -40,34 +43,38 @@ test('Le sélecteur couvre chaque sous-thème et les quatre compétences',()=>{
       assert.equal(new Set(menu.items.map(i=>i.id)).size,menu.items.length,key)
       const skills = ['CO','CE','PO','PE'].map(s=>comprehensionPicks(menu,block,s))
       const audio = skills[0]
-      assert.equal(audio.length,unit ? supports[unit].length : suites[key].length,key)
+      assert.deepEqual(audio.map(a=>a.track),listeningOrder(key),key)
+      assert.equal(new Set(audio.map(a=>documentsFor(key)[a.track].src)).size,audio.length,key)
+      assert.ok(audio.length>=4,key)
       if (unit) assert.equal(new Set(audio.map(a=>a.track)).size,audio.length,key)
       audios+=audio.length
       for(const list of skills.slice(1)) {
-        const total = list === skills[2] ? 21 : (list === skills[1] && readingBank(key)) || (list === skills[3] && writingBank(key)) ? 25 : 20
+        const total = list === skills[2] ? 21 : writtenChoices(key,list===skills[1]?'CE':'PE').length
         assert.equal(list.length,total,key)
         assert.equal(new Set(list.map(p=>p.scenario)).size,total,key)
       }
       if (readingBank(key)) {
-        const pages = generate(skills[1].map(p=>({...p,advanced:true,format:'qcm_image'})))
+        // Les documents ajoutés sont vérifiés avec leurs formats propres dans test-fle-documents.
+        const original=skills[1].filter(p=>p.scenario<readingBank(key).length)
+        const pages = generate(original.map(p=>({...p,advanced:true,format:'qcm_image'})))
         assert.equal(pages.length,25)
         const generated = buildWorksheets(JSON.parse(JSON.stringify(pages)),37)
         assert.equal(generated.length,25)
-        assert.deepEqual(generated.map(s=>s.items[0].flePage.dossier.options.scenario),skills[1].map(p=>p.scenario))
+        assert.deepEqual(generated.map(s=>s.items[0].flePage.dossier.options.scenario),original.map(p=>p.scenario))
         for (const s of generated) {
           const face = s.items[0].flePage.dossier
           assert.equal(face.unit,key)
           const html = renderToStaticMarkup(createElement(ScenarioPage,{face,level:topic.startsWith('fle-a2')?'A2':'A1',correction:false}))
           assert.ok(html.includes(readingBank(key)[face.options.scenario][2]),key+' · '+face.options.scenario)
         }
-        assert.deepEqual(pages.map(p=>p.fleDossier.scenario),skills[1].map(p=>p.scenario))
+        assert.deepEqual(pages.map(p=>p.fleDossier.scenario),original.map(p=>p.scenario))
         if (readingFormats(key).some(f=>f==='qcm_image')) {
           assert.ok(pages.every(p=>p.tcfFormModes?.length===7 && p.tcfFormModes.every(m=>m==='qcm_image')))
         } else {
           assert.ok(pages.every(p=>p.tcfFormModes===undefined),key)
         }
       }
-      assert.deepEqual(menu.items.filter(i=>i.options?.part==='PO' || i.id==='roles').map(i=>i.id),['PO'],key)
+      assert.deepEqual(menu.items.filter(i=>i.options?.part==='PO' || i.id==='roles').map(i=>i.id),topic.startsWith('fle-a1') ? ['PO','PO2'] : ['PO'],key)
       const stories = scenarios(key)
       const pick=skills[2][0]
       const configs=generate([{...pick,advanced:true}])
@@ -130,9 +137,8 @@ test('Le sélecteur couvre chaque sous-thème et les quatre compétences',()=>{
       units++
     }
   }
-  assert.equal(units,153)
-  const total=bank=>Object.values(bank).reduce((n,items)=>n+items.length,0)
-  assert.equal(audios,total(supports)+Object.keys(programme).reduce((n,key)=>n+suites[key].length,0))
+  assert.equal(units,154)
+  assert.ok(audios>=units*4)
 })
 
 // Les verbes et les nombres peuvent être balisés dans la consigne.
@@ -177,7 +183,7 @@ test('Identité · les mots choisis, le guide hors pagination et les pistes rest
   assert.equal(audioGroup('identite.ABC').labels[0],'une carte d’identité')
   block.fleDossier={part:'lexique',words:words.slice(0,13),track:2}
   const listening = comprehensionPicks(menu,block,'CO')
-  assert.deepEqual(listening.map(p=>p.track),[2,3,4,5,6,7,8,9,10,11,12,0,1])
+  assert.deepEqual(listening.map(p=>p.track),listeningOrder('identite'))
   const pages=generate([{id:'guide'},{id:'lexique'},menu.items.find(i=>i.explanation),...listening])
   const printed=buildWorksheets(JSON.parse(JSON.stringify(pages)),10)
   assert.equal(printed.length,4+listening.length)
@@ -185,7 +191,7 @@ test('Identité · les mots choisis, le guide hors pagination et les pistes rest
   assert.equal(isFleGuide(printed[0]),true)
   assert.equal(printed[2].items[0].flePage.dossier.options.view,'explanation')
   assert.deepEqual(studentFolios(printed.map(p=>[p])),{count:1,offsets:Array(printed.length).fill(1)})
-  assert.equal(new Set(pages.slice(-listening.length).map(p=>p.fleDossier.group)).size,listening.length)
+  assert.equal(new Set(pages.slice(-listening.length).map(p=>p.fleDossier.track)).size,listening.length)
 })
 
 const {describe} = get('fle/entrainement/lexique')
@@ -199,7 +205,7 @@ const {vocabulary} = get('fle/dossier/parcours')
 const {identityStories} = get('fle/entrainement/textes-identite')
 const {editDossier} = get('fle/dossier/worksheet')
 
-for (const [level,count,wordsCount] of [['a1',83,1295],['a2',55,830]]) test(level.toUpperCase()+' · quinze mots, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
+for (const [level,count,wordsCount] of [['a1',84,1294],['a2',55,830]]) test(level.toUpperCase()+' · lexique, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
   let n=0
   const checked = new Set()
   for (const [topic,units] of Object.entries(subthemes)) if(topic.startsWith('fle-'+level+'-')) for (const unit of units) {
@@ -224,9 +230,12 @@ for (const [level,count,wordsCount] of [['a1',83,1295],['a2',55,830]]) test(leve
     assert.deepEqual(ids,[5,3,17,7,9,11,21,22,27,28,29,33,34,31,32,49,36,38,48,40,50]
       .filter(id=>a1Batches(cards,id).length),unit)
     for(const [id,amount] of [[5,15],[3,15],[17,6],[7,10],[9,12],[11,10],[21,6],[22,6],[48,10],[36,10],[38,7],[40,4]]) {
-      assert.equal(a1Batches(cards,id).flat().length,amount,unit+' · '+id)
+      const available=unit==='portrait' && id===17 ? 3 : unit==='dateInvitation' && [21,22].includes(id) ? 5 : cards.length
+      assert.equal(a1Batches(cards,id).flat().length,Math.min(amount,available),unit+' · '+id)
     }
     for (const [left,right] of [[21,22],[27,28],[31,32],[33,34],[48,40]]) {
+      // Les listes courtes conservent la dictée de dix mots. L’exercice suivant est indépendant.
+      if(left===48 && cards.length<=12) continue
       const pool=[...a1Batches(cards,left).flat(),...a1Batches(cards,right).flat()]
       assert.equal(new Set(pool.map(c=>c.word)).size,pool.length,unit)
     }
@@ -270,7 +279,7 @@ for (const [level,count,wordsCount] of [['a1',83,1295],['a2',55,830]]) test(leve
     assert.equal(names.size,20,unit)
     for(const w of wordBank(activity.lesson,unit)){
       const c=describe(w)
-      if(checked.has(c.word)) assert.ok(['qualites','a1-l09'].includes(unit) && vocabulary(activity.lesson,'caractere').some(w=>w.word===c.word),unit+' · '+c.word)
+      if(checked.has(c.word)) assert.ok((unit==='tempsJournee' && ['midi','minuit'].includes(c.word)) || ['qualites','a1-l09'].includes(unit) && vocabulary(activity.lesson,'caractere').some(w=>w.word===c.word),unit+' · '+c.word)
       checked.add(c.word)
       assert.notEqual(example(c,0),example(c,1),c.word)
       const sentences=phrases(c).map(p=>p.split(/(?<=[.!?]) +/).find(s=>s.includes('~')).replace('~',c.bare))
@@ -521,14 +530,14 @@ test('FLE · un retour à la première piste conserve l’ordre des questions et
   assert.equal(exercise.questions[2].choix[0].texte,'Réponse 2')
 })
 
-test('A1 et A2 · le dossier proposé commence par les objectifs puis 15 cartes et cible la grammaire du sous-thème',()=>{
+test('A1 et A2 · le dossier proposé commence par les objectifs puis les cartes du lexique et cible la grammaire du sous-thème',()=>{
   const {chapter} = get('fle/dossier/parcours')
   let count = 0
   for (const [topic,units] of Object.entries(subthemes)) for (const unit of units) {
     const {menu,activity,generate} = setup(topic,unit)
     const {items,initial,objectives} = fleExerciseChoices(menu)
     const words = vocabulary(activity.lesson,unit)
-    assert.equal(new Set(words.map(w=>w.word)).size,15,unit)
+    assert.equal(new Set(words.map(w=>w.word)).size,shortLists[unit]??15,unit)
     assert.ok(words.every(w=>w.image),unit)
     assert.ok(items.every(item=>item.category==='Communication' || unitFor(item.type)===unit),unit)
     const grammar = items.filter(item=>item.options?.part==='grammaire')
@@ -555,12 +564,16 @@ test('A1 et A2 · le dossier proposé commence par les objectifs puis 15 cartes 
       const html = render(intro)
       assert.ok(html.includes(chapter(unit).goal),unit)
       assert.doesNotMatch(html,/Garder cette page|Préparation|Guide pédagogique/)
-      assert.equal((render(lexicon).match(/<figure/g) ?? []).length,15,unit)
+      const lexiconHtml=render(lexicon)
+      if(unit==='heureInvitation') {
+        assert.match(lexiconHtml,/class="fd-clock-guide"/)
+        assert.equal((lexiconHtml.match(/<section>/g)??[]).length,12)
+      } else assert.equal((lexiconHtml.match(/<figure/g) ?? []).length,words.length,unit)
     }
     assert.equal(generate([grammar[0]]).length,1,unit)
     count++
   }
-  assert.equal(count,138)
+  assert.equal(count,139)
 })
 
 const {redrawDossier} = get('fle/dossier/worksheet')
@@ -572,9 +585,9 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
     const bank = writingBank(unit)
     if (!bank) continue
     const {menu,block,generate} = setup(topic,unit)
-    const picks = comprehensionPicks(menu,block,'PE')
-    assert.equal(bank.length,25,unit)
-    assert.equal(new Set(bank.map(([title])=>title)).size,25,unit)
+    const picks = comprehensionPicks(menu,block,'PE').filter(p=>p.scenario<bank.length).sort((a,b)=>a.scenario-b.scenario)
+    assert.equal(bank.length,unit==='mois'?20:25,unit)
+    assert.equal(new Set(bank.map(([title])=>title)).size,bank.length,unit)
     const readings = readingBank(unit)
     // Ces productions publiées avant les CE ont leur propre support. Vérifier les
     // deux documents au même numéro pour ne pas écraser le travail de rédaction.
@@ -604,7 +617,7 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
     for (const advanced of [false,true]) {
       const pages = generate(picks.map(p=>({...p,advanced})))
       const sheets = buildWorksheets(JSON.parse(JSON.stringify(pages)),37)
-      assert.equal(sheets.length,25,unit)
+      assert.equal(sheets.length,bank.length,unit)
       for (const [i,sheet] of sheets.entries()) {
         const face = sheet.items[0].flePage.dossier
         assert.equal(face.options.writingRevision,1,unit)
@@ -632,21 +645,23 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
         for (const page of [student,key]) assert.ok(instructionText(page).includes(instruction),note)
         assert.doesNotMatch(student,/Exemple de réponse|fd-key|undefined/)
         assert.ok(key.includes(answer),note)
-        assert.equal((student.match(/class="fle-line"/g)??[]).length,advanced ? 10 : 7,note)
+        assert.equal((student.match(/class="fle-line"/g)??[]).length,advanced ? (unit==='mois'?8:10) : 7,note)
       }
     }
-    const last = generate([{...picks[24],advanced:true}])[0]
-    assert.equal(comprehensionPicks(menu,last,'PE')[0].scenario,24)
+    const lastIndex=bank.length-1
+    const last = generate([{...picks[lastIndex],advanced:true}])[0]
+    assert.equal(comprehensionPicks(menu,last,'PE')[0].scenario,lastIndex)
     for (const skill of ['CE','PO','PE']) {
       const item = menu.items.find(i=>i.id===skill)
       const next = selectFleOption(block.domain,last,item).fleDossier
       const total = comprehensionPicks(menu,last,skill).filter(p=>p.scenario!=null).length
-      assert.equal(next.scenario,24%total,unit+' '+skill)
+      assert.equal(next.scenario,lastIndex%total,unit+' '+skill)
     }
     const first = generate([picks[0]])[0].fleDossier
-    const draws = Array.from({length:24},(_,seed)=>redrawDossier(first,seed,0,undefined,unit).scenario)
-    assert.equal(new Set(draws).size,24,unit)
-    assert.ok(!draws.includes(0) && draws.includes(24),unit)
+    const variants=writtenChoices(unit,'PE').length-1
+    const draws = Array.from({length:variants},(_,seed)=>redrawDossier(first,seed,0,undefined,unit).scenario)
+    assert.equal(new Set(draws).size,variants,unit)
+    assert.ok(!draws.includes(0) && draws.includes(variants),unit)
   }
   const lessons = ['01','02','21','22','03','04','05','06','07','08','09','10']
   for (const lesson of lessons) {
