@@ -62,7 +62,10 @@ function add(kind,item,name){
     || (tags.provider==='Piper' && tags.voice==='siwis' && tags.model==='fr_FR-siwis-medium')
   const pair=tags.provider==='Kokoro et Piper' && tags.model==='kokoro-v1.0 et fr_FR-siwis-medium'
     && tags.voice==='ff_siwis et siwis'
-  if(!(item.dialogue?pair:local) || !(+duration>0.5) || tags.title!==item.label || tags.status!=='À remplacer'
+  const mixed=tags.provider==='Piper' && tags.model==='fr_FR-siwis-medium et fr_FR-tom-medium'
+    && tags.voice==='siwis et tom'
+  const male=kind==='co' && tags.provider==='Piper' && tags.model==='fr_FR-tom-medium' && tags.voice==='tom'
+  if(!(item.dialogue ? pair || mixed : local || male) || !(+duration>0.5) || tags.title!==item.label || tags.status!=='À remplacer'
     || tags.speed!=='0.7' || tags.replacement!=='ElevenLabs V4'){
     throw Error('Durée ou métadonnées invalides · '+source)
   }

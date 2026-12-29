@@ -174,9 +174,14 @@ test('Voix locales · piste intègre, étiquette de reprise et texte exact', () 
         }
       }
       if(script.type==='Dialogue'){
-        assert.equal(clip.provider,'Kokoro et Piper')
-        assert.equal(clip.model,'kokoro-v1.0 et fr_FR-siwis-medium')
-        assert.equal(clip.voice,'ff_siwis et siwis')
+        if (clip.provider==='Piper') {
+          assert.equal(clip.model,'fr_FR-siwis-medium et fr_FR-tom-medium')
+          assert.equal(clip.voice,'siwis et tom')
+        } else {
+          assert.equal(clip.provider,'Kokoro et Piper')
+          assert.equal(clip.model,'kokoro-v1.0 et fr_FR-siwis-medium')
+          assert.equal(clip.voice,'ff_siwis et siwis')
+        }
         assert.ok(script.texte.split('\n').every(line=>line.startsWith('— ')))
       }
       assert.equal(comprehension(clip.src).code,'document.'+clip.code)
