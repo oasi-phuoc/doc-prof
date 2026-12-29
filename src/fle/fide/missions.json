@@ -135,5 +135,135 @@
     {"id": "atelier-vieClasse-3", "title": "Organiser le rangement en fin de cours", "question": "Où remettre les livres ?", "answer": "Sur l’étagère", "alternative": "Sur les chaises", "detail": "Le cours est fini"},
     {"id": "atelier-vieClasse-4", "title": "Expliquer à un binôme comment travailler en silence", "question": "Comment aider sans parler ?", "answer": "Montrer le mot", "alternative": "Lire à voix haute", "detail": "Un groupe écoute un texte"},
     {"id": "atelier-vieClasse-5", "title": "Faire entrer un retardataire sans interrompre le cours", "question": "Par où entrer en retard ?", "answer": "Par la porte du fond", "alternative": "Par la scène", "detail": "Il reste une place au fond"}
+  ],
+  "a1-l07": [
+    {"id": "atelier-a1-l07-1", "title": "Vérifier un changement de salle", "question": "Dans quelle salle est le cours ?", "answer": "En salle douze", "alternative": "En salle deux", "detail": "On monte au premier étage"},
+    {"id": "atelier-a1-l07-2", "title": "Choisir un cours compatible avec son travail", "question": "Quel cours reste possible après le travail ?", "answer": "Celui du soir", "alternative": "Celui de midi", "detail": "Je finis à seize heures"},
+    {"id": "atelier-a1-l07-3", "title": "Demander quand rattraper une leçon annulée", "question": "Quand rattraper la leçon ?", "answer": "Vendredi matin", "alternative": "Mardi soir", "detail": "La salle est réservée"},
+    {"id": "atelier-a1-l07-4", "title": "Prévenir le groupe d’une pause déplacée", "question": "Quand commence la pause ?", "answer": "À dix heures et demie", "alternative": "À dix heures", "detail": "Le cours finit plus tard"},
+    {"id": "atelier-a1-l07-5", "title": "Compléter un horaire incomplet avec un camarade", "question": "Quel cours manque mardi ?", "answer": "Le français", "alternative": "Les maths", "detail": "Il commence à neuf heures"}
+  ],
+  "campus": [
+    {"id": "atelier-campus-1", "title": "Trouver le secrétariat le premier jour", "question": "Où est le secrétariat ?", "answer": "À droite de l’entrée", "alternative": "À gauche", "detail": "Il y a une vitre"},
+    {"id": "atelier-campus-2", "title": "Orienter un visiteur vers la salle de réunion", "question": "Où a lieu la réunion ?", "answer": "Au deuxième étage", "alternative": "Au rez-de-chaussée", "detail": "Prenez l’escalier"},
+    {"id": "atelier-campus-3", "title": "Placer les services sur le plan de l’école", "question": "Où dessiner la cantine ?", "answer": "Derrière la cour", "alternative": "Devant l’école", "detail": "Elle est près du jardin"},
+    {"id": "atelier-campus-4", "title": "Trouver un ascenseur pour rejoindre la bibliothèque", "question": "Quel ascenseur prendre ?", "answer": "Celui du fond", "alternative": "Celui de droite", "detail": "Il monte à la bibliothèque"},
+    {"id": "atelier-campus-5", "title": "Organiser un point de rencontre à la sortie", "question": "Où nous attendre après le cours ?", "answer": "Devant la grille", "alternative": "Dans la classe", "detail": "Nous sortons à midi"}
+  ],
+  "materiel": [
+    {"id": "atelier-materiel-1", "title": "Emprunter le matériel oublié pour un cours", "question": "Puis-je emprunter une règle ?", "answer": "Oui, la règle bleue", "alternative": "La règle rouge", "detail": "Rapportez-la après le cours"},
+    {"id": "atelier-materiel-2", "title": "Distribuer le matériel demandé pour un atelier", "question": "Que donner à chaque groupe ?", "answer": "Deux feuilles", "alternative": "Cinq feuilles", "detail": "Les crayons sont déjà là"},
+    {"id": "atelier-materiel-3", "title": "Demander de répéter une consigne avant de commencer", "question": "Que faut-il souligner ?", "answer": "Les verbes", "alternative": "Les noms", "detail": "Utilisez un crayon"},
+    {"id": "atelier-materiel-4", "title": "Signaler le matériel manquant dans une trousse", "question": "Que manque-t-il dans la trousse ?", "answer": "Une gomme", "alternative": "Des ciseaux", "detail": "Il reste deux stylos"},
+    {"id": "atelier-materiel-5", "title": "Identifier la personne qui prête les tablettes", "question": "Qui prête les tablettes ?", "answer": "La bibliothécaire", "alternative": "Le directeur", "detail": "Il faut montrer sa carte"}
+  ],
+  "devoirs": [
+    {"id": "atelier-devoirs-1", "title": "Récupérer les devoirs après une absence", "question": "Quel exercice faire pour demain ?", "answer": "Le numéro huit", "alternative": "Le numéro trois", "detail": "Il est page vingt"},
+    {"id": "atelier-devoirs-2", "title": "Préparer un calendrier de révisions", "question": "Quand réviser les verbes ?", "answer": "Mercredi soir", "alternative": "Lundi soir", "detail": "Le test est jeudi"},
+    {"id": "atelier-devoirs-3", "title": "Vérifier combien de pages rendre", "question": "Combien de pages faut-il rendre ?", "answer": "Trois pages", "alternative": "Deux pages", "detail": "Le dessin compte aussi"},
+    {"id": "atelier-devoirs-4", "title": "Demander une autre date d’examen", "question": "Quand puis-je passer le test ?", "answer": "Le lundi suivant", "alternative": "Ce vendredi", "detail": "Je suis malade cette semaine"},
+    {"id": "atelier-devoirs-5", "title": "Expliquer à un camarade quelles questions refaire", "question": "Quelles questions dois-je refaire ?", "answer": "La deux et la cinq", "alternative": "La deux et la six", "detail": "Les autres sont justes"}
+  ],
+  "inscription": [
+    {"id": "atelier-inscription-1", "title": "Faire remplacer une carte d’élève perdue", "question": "Où demander une autre carte ?", "answer": "Au secrétariat", "alternative": "À la cantine", "detail": "Prenez une photo"},
+    {"id": "atelier-inscription-2", "title": "S’inscrire à un cours du soir", "question": "Quel soir reste-t-il une place ?", "answer": "Le jeudi", "alternative": "Le mardi", "detail": "Le cours commence à dix-neuf heures"},
+    {"id": "atelier-inscription-3", "title": "Vérifier les justificatifs à apporter au guichet", "question": "Quelle pièce dois-je apporter ?", "answer": "Mon passeport", "alternative": "Mon abonnement", "detail": "Il faut un document avec photo"},
+    {"id": "atelier-inscription-4", "title": "Demander un tarif étudiant à la piscine", "question": "Quel est le prix avec la carte d’élève ?", "answer": "Quatre francs", "alternative": "Huit francs", "detail": "Le tarif normal est de huit francs"},
+    {"id": "atelier-inscription-5", "title": "Activer l’accès à la bibliothèque avec sa carte", "question": "Comment activer ma carte ?", "answer": "Au bureau de prêt", "alternative": "Sur mon téléphone", "detail": "La première visite se fait sur place"}
+  ],
+  "tempsJournee": [
+    {"id": "atelier-tempsJournee-1", "title": "Choisir une heure pour un appel en famille", "question": "Quand peut-on s’appeler ?", "answer": "Ce soir à huit heures", "alternative": "Cet après-midi", "detail": "Tout le monde sera à la maison"},
+    {"id": "atelier-tempsJournee-2", "title": "Établir le programme d’une journée d’accueil", "question": "Que fait-on après l’accueil ?", "answer": "Une visite", "alternative": "Une pause", "detail": "Le guide arrive à neuf heures"},
+    {"id": "atelier-tempsJournee-3", "title": "Laisser un message indiquant ses disponibilités", "question": "Quand êtes-vous libre ?", "answer": "Demain matin", "alternative": "Ce soir", "detail": "Je travaille cette nuit"},
+    {"id": "atelier-tempsJournee-4", "title": "Remettre les étapes d’une journée de stage dans le bon ordre", "question": "Quelle est la première activité du stage ?", "answer": "La réunion", "alternative": "La visite", "detail": "On présente l’équipe avant de partir"}
+  ],
+  "rituels": [
+    {"id": "atelier-rituels-1", "title": "Organiser son matin pour arriver à l’heure", "question": "À quelle heure partir ?", "answer": "À sept heures et demie", "alternative": "À huit heures", "detail": "Le trajet dure vingt minutes"},
+    {"id": "atelier-rituels-2", "title": "Partager la salle de bains sans se retarder", "question": "Qui prend la douche en premier ?", "answer": "Mina", "alternative": "Lou", "detail": "Mina part plus tôt"},
+    {"id": "atelier-rituels-3", "title": "Comparer deux routines pour choisir un horaire de réveil", "question": "Quel réveil choisir les jours de sport ?", "answer": "Six heures", "alternative": "Sept heures", "detail": "Il faut préparer le sac"},
+    {"id": "atelier-rituels-4", "title": "Préparer la veille les affaires du lendemain", "question": "Que préparer ce soir ?", "answer": "Mes habits et mon sac", "alternative": "Mon déjeuner seulement", "detail": "Demain je pars tôt"},
+    {"id": "atelier-rituels-5", "title": "Expliquer sa routine du soir à une famille d’accueil", "question": "Que fais-tu après le repas ?", "answer": "Je lis", "alternative": "Je sors", "detail": "Je me couche à dix heures"}
+  ],
+  "a1-l08": [
+    {"id": "atelier-a1-l08-1", "title": "Préparer ses affaires pour une nuit au foyer", "question": "Que mettre dans mon sac pour la nuit ?", "answer": "Un pyjama", "alternative": "Un maillot de bain", "detail": "Le foyer prête les draps"},
+    {"id": "atelier-a1-l08-2", "title": "Demander les produits oubliés à la réception", "question": "Que puis-je demander à la réception ?", "answer": "Une brosse à dents", "alternative": "Un peigne", "detail": "J’ai oublié la mienne"},
+    {"id": "atelier-a1-l08-3", "title": "Choisir une tenue avant de s’habiller pour un stage", "question": "Que dois-je porter pour le stage ?", "answer": "Une chemise blanche", "alternative": "Un tee-shirt rouge", "detail": "La veste est fournie"},
+    {"id": "atelier-a1-l08-4", "title": "Préparer une affiche des gestes avant la piscine", "question": "Que faire avant d’entrer dans le bassin ?", "answer": "Prendre une douche", "alternative": "Mettre ses chaussures", "detail": "Le savon est au mur"},
+    {"id": "atelier-a1-l08-5", "title": "Indiquer ce qui manque pour se laver au vestiaire", "question": "Que manque-t-il au vestiaire ?", "answer": "Du savon", "alternative": "Une serviette", "detail": "Le distributeur est vide"}
+  ],
+  "troisRepas": [
+    {"id": "atelier-troisRepas-1", "title": "Commander son repas à la cantine", "question": "Quel menu voulez-vous ?", "answer": "Le menu végétarien", "alternative": "Le menu au poulet", "detail": "Sans viande, merci"},
+    {"id": "atelier-troisRepas-2", "title": "Fixer les heures des repas dans une famille d’accueil", "question": "À quelle heure mangez-vous le soir ?", "answer": "À dix-neuf heures", "alternative": "À vingt heures", "detail": "Nous mangeons ensemble"},
+    {"id": "atelier-troisRepas-3", "title": "Préparer une journée de menus équilibrés", "question": "Que servir avec le riz ?", "answer": "Des légumes et des lentilles", "alternative": "Du pain seul", "detail": "Il reste des carottes"},
+    {"id": "atelier-troisRepas-4", "title": "Prévenir qu’on rentre trop tard pour dîner", "question": "Faut-il vous attendre pour le repas ?", "answer": "Non, gardez-moi une assiette", "alternative": "Oui, attendez-moi", "detail": "Je rentre à vingt-deux heures"},
+    {"id": "atelier-troisRepas-5", "title": "Réserver une place au petit-déjeuner du foyer", "question": "Pour combien de personnes faut-il réserver ?", "answer": "Pour une personne", "alternative": "Pour trois personnes", "detail": "Je viens seul demain"}
+  ],
+  "quotidien": [
+    {"id": "atelier-quotidien-1", "title": "Répartir les tâches entre colocataires", "question": "Qui fait la vaisselle ce soir ?", "answer": "Yanis", "alternative": "Sophie", "detail": "Sophie cuisine"},
+    {"id": "atelier-quotidien-2", "title": "Trouver une activité régulière à faire ensemble", "question": "Que faire ensemble chaque semaine ?", "answer": "Une promenade", "alternative": "Une sortie au cinéma", "detail": "Le parc est tout près"},
+    {"id": "atelier-quotidien-3", "title": "Identifier les tâches oubliées dans un planning", "question": "Quelle tâche manque sur le planning ?", "answer": "Sortir les poubelles", "alternative": "Passer le balai", "detail": "Les sacs sont pleins"},
+    {"id": "atelier-quotidien-4", "title": "Préparer une journée sans écran", "question": "Que faire sans écran cet après-midi ?", "answer": "Jouer aux cartes", "alternative": "Voir un film", "detail": "Il pleut dehors"},
+    {"id": "atelier-quotidien-5", "title": "Choisir une aide pour une tâche qu’on ne fait jamais", "question": "Qui peut m’aider à repasser ?", "answer": "La voisine", "alternative": "Mon frère", "detail": "Elle sait utiliser le fer"}
+  ],
+  "outilsBureau": [
+    {"id": "atelier-outilsBureau-1", "title": "Demander de l’aide pour imprimer un dossier", "question": "Combien de copies imprimer ?", "answer": "Cinq copies", "alternative": "Quinze copies", "detail": "Une par groupe"},
+    {"id": "atelier-outilsBureau-2", "title": "Commander les fournitures manquantes", "question": "Que faut-il commander ?", "answer": "Du papier", "alternative": "Des enveloppes", "detail": "Le dernier paquet est ouvert"},
+    {"id": "atelier-outilsBureau-3", "title": "Scanner et envoyer un contrat", "question": "À qui envoyer le contrat scanné ?", "answer": "À la direction", "alternative": "À la réception", "detail": "Le document est signé"},
+    {"id": "atelier-outilsBureau-4", "title": "Équiper le bureau d’un stagiaire", "question": "Que manque-t-il sur le bureau ?", "answer": "Une souris", "alternative": "Un écran", "detail": "Le clavier est déjà branché"},
+    {"id": "atelier-outilsBureau-5", "title": "Trouver un adaptateur pour une présentation", "question": "Quel adaptateur faut-il ?", "answer": "Un adaptateur HDMI", "alternative": "Un chargeur", "detail": "Il faut relier le portable à l’écran"}
+  ],
+  "a1-l09": [
+    {"id": "atelier-a1-l09-1", "title": "Accueillir un collègue le premier jour", "question": "Où accueillir le nouveau collègue ?", "answer": "À la réception", "alternative": "À la cafétéria", "detail": "Il arrive à neuf heures"},
+    {"id": "atelier-a1-l09-2", "title": "Choisir un collègue pour accompagner un stagiaire", "question": "Qui accompagne le stagiaire ?", "answer": "Maria", "alternative": "André", "detail": "Elle connaît tout le service"},
+    {"id": "atelier-a1-l09-3", "title": "Présenter l’équipe à un client", "question": "Qui présenter au client en premier ?", "answer": "La responsable", "alternative": "Le stagiaire", "detail": "Elle dirige le projet"},
+    {"id": "atelier-a1-l09-4", "title": "Écrire un mot de départ pour une collègue", "question": "Que souhaiter à notre collègue ?", "answer": "Bonne retraite", "alternative": "Bon anniversaire", "detail": "Elle quitte son poste vendredi"},
+    {"id": "atelier-a1-l09-5", "title": "Former des binômes aux qualités complémentaires", "question": "Qui peut travailler avec Lila ?", "answer": "Nils", "alternative": "Tom", "detail": "Lila écrit et Nils dessine"}
+  ],
+  "entreprise": [
+    {"id": "atelier-entreprise-1", "title": "Trouver son responsable sur le lieu de stage", "question": "Où trouver mon responsable ?", "answer": "Dans l’atelier", "alternative": "Dans le hall", "detail": "Il porte un casque blanc"},
+    {"id": "atelier-entreprise-2", "title": "Annoncer les étapes d’une visite de l’entreprise", "question": "Quelle est la dernière étape de la visite ?", "answer": "Le dépôt", "alternative": "Le bureau", "detail": "On rend les casques à la fin"},
+    {"id": "atelier-entreprise-3", "title": "Orienter un colis vers le bon service", "question": "À quel service va le colis ?", "answer": "À la comptabilité", "alternative": "À la sécurité", "detail": "Il contient des dossiers"},
+    {"id": "atelier-entreprise-4", "title": "Préparer sa première journée avec le responsable", "question": "Que faut-il apporter le premier jour ?", "answer": "Des chaussures fermées", "alternative": "Des sandales", "detail": "On visite l’atelier"},
+    {"id": "atelier-entreprise-5", "title": "Informer l’équipe d’un changement de poste", "question": "Où travaille Ana dès lundi ?", "answer": "À la vente", "alternative": "Au secrétariat", "detail": "Elle change de service"}
+  ],
+  "a1-l10": [
+    {"id": "atelier-a1-l10-2", "title": "Demander deux tailles à essayer en cabine", "question": "Quelles tailles voulez-vous essayer ?", "answer": "Le 38 et le 40", "alternative": "Le 36 et le 38", "detail": "La cabine est libre"},
+    {"id": "atelier-a1-l10-3", "title": "Obtenir une retouche pour un pantalon trop long", "question": "De combien faut-il raccourcir le pantalon ?", "answer": "De trois centimètres", "alternative": "De cinq centimètres", "detail": "Il touche le sol"},
+    {"id": "atelier-a1-l10-4", "title": "Vérifier devant le miroir si la veste convient", "question": "Comment va cette veste ?", "answer": "Les manches sont trop courtes", "alternative": "Elle est trop large", "detail": "On voit mes poignets"},
+    {"id": "atelier-a1-l10-5", "title": "Faire réserver une taille indisponible", "question": "Quelle taille faut-il réserver ?", "answer": "La taille M", "alternative": "La taille L", "detail": "Elle revient jeudi"}
+  ],
+  "cadeaux": [
+    {"id": "atelier-cadeaux-1", "title": "Trouver un cadeau avec un budget limité", "question": "Quel cadeau coûte moins de vingt francs ?", "answer": "Le livre", "alternative": "Le foulard", "detail": "Le livre coûte quinze francs"},
+    {"id": "atelier-cadeaux-2", "title": "Réunir les contributions pour un cadeau commun", "question": "Combien donne chacun ?", "answer": "Dix francs", "alternative": "Vingt francs", "detail": "Nous sommes cinq"},
+    {"id": "atelier-cadeaux-3", "title": "Choisir entre un objet et une sortie", "question": "Que préfère Jules ?", "answer": "Une sortie au musée", "alternative": "Une montre", "detail": "Il aime les expositions"},
+    {"id": "atelier-cadeaux-4", "title": "Demander un emballage cadeau et son prix", "question": "Combien coûte le papier cadeau ?", "answer": "Deux francs", "alternative": "Cinq francs", "detail": "Le ruban est offert"},
+    {"id": "atelier-cadeaux-5", "title": "Vérifier le total de deux cadeaux sur le ticket", "question": "Quel est le total des deux cadeaux ?", "answer": "Trente francs", "alternative": "Quarante francs", "detail": "Le jeu coûte dix francs et le livre vingt"}
+  ],
+  "couleurs": [
+    {"id": "atelier-couleurs-1", "title": "Demander un pull dans une autre couleur", "question": "De quelle couleur voulez-vous le pull ?", "answer": "Vert foncé", "alternative": "Vert clair", "detail": "Il est pour mon fils"},
+    {"id": "atelier-couleurs-2", "title": "Identifier sa valise grâce à ses couleurs", "question": "Comment est votre valise ?", "answer": "Noire avec une bande jaune", "alternative": "Toute noire", "detail": "La poignée est cassée"},
+    {"id": "atelier-couleurs-3", "title": "Convenir des couleurs d’une équipe", "question": "Quelles couleurs porter pour le match ?", "answer": "Bleu et blanc", "alternative": "Rouge et blanc", "detail": "Les shorts sont blancs"},
+    {"id": "atelier-couleurs-4", "title": "Corriger une commande de peinture", "question": "Quelle peinture manque ?", "answer": "La peinture grise", "alternative": "La peinture rose", "detail": "Il faut deux pots"},
+    {"id": "atelier-couleurs-5", "title": "Assortir une chemise à une veste", "question": "Quelle chemise va avec la veste marine ?", "answer": "La blanche", "alternative": "La verte", "detail": "Le col est bleu"}
+  ],
+  "accessoires": [
+    {"id": "atelier-accessoires-1", "title": "Déclarer une écharpe perdue dans le train", "question": "Comment est votre écharpe ?", "answer": "Rouge à rayures", "alternative": "Rouge à pois", "detail": "Je l’ai laissée dans le train"},
+    {"id": "atelier-accessoires-2", "title": "Choisir des accessoires pour la pluie", "question": "Que prendre pour la pluie ?", "answer": "Un parapluie", "alternative": "Des lunettes de soleil", "detail": "Il pleut déjà"},
+    {"id": "atelier-accessoires-3", "title": "Rendre des lunettes à leur propriétaire", "question": "À qui sont les lunettes rondes ?", "answer": "À Lina", "alternative": "À Max", "detail": "Max porte des lunettes carrées"},
+    {"id": "atelier-accessoires-4", "title": "Demander à essayer une ceinture avec un pantalon", "question": "Quelle ceinture puis-je essayer ?", "answer": "La noire", "alternative": "La marron", "detail": "Elle va avec ce pantalon"},
+    {"id": "atelier-accessoires-5", "title": "Préparer une vitrine à partir de consignes", "question": "Où mettre les chapeaux ?", "answer": "En haut", "alternative": "En bas", "detail": "Les sacs restent en bas"}
+  ],
+  "matieres": [
+    {"id": "atelier-matieres-1", "title": "Demander comment laver un vêtement", "question": "Comment laver ce pull ?", "answer": "À la main", "alternative": "À la machine", "detail": "Il est fragile"},
+    {"id": "atelier-matieres-2", "title": "Écarter la laine pour une peau sensible", "question": "Quelle matière choisir pour ma peau ?", "answer": "Du coton", "alternative": "De la laine", "detail": "La laine me gratte"},
+    {"id": "atelier-matieres-3", "title": "Choisir une matière pour un sac solide", "question": "Quelle matière pour un sac solide ?", "answer": "De la toile épaisse", "alternative": "De la soie", "detail": "Je transporte des livres"},
+    {"id": "atelier-matieres-4", "title": "Lire les étiquettes pour trier les textiles", "question": "Dans quel panier mettre ce pantalon ?", "answer": "Dans le coton", "alternative": "Dans la laine", "detail": "L’étiquette indique cent pour cent coton"},
+    {"id": "atelier-matieres-5", "title": "Décrire la matière souhaitée à une couturière", "question": "Quel tissu voulez-vous pour la robe ?", "answer": "Du lin", "alternative": "Du velours", "detail": "C’est pour l’été"}
+  ],
+  "tenue": [
+    {"id": "atelier-tenue-2", "title": "Préparer une tenue pour un entretien", "question": "Que porter à l’entretien ?", "answer": "Une veste et une chemise", "alternative": "Un short", "detail": "Le rendez-vous est au bureau"},
+    {"id": "atelier-tenue-3", "title": "Décrire les vêtements portés par un enfant à retrouver", "question": "Que porte l’enfant ?", "answer": "Un manteau jaune", "alternative": "Un manteau gris", "detail": "Il a aussi un bonnet bleu"},
+    {"id": "atelier-tenue-4", "title": "Répartir les tenues d’un défilé solidaire", "question": "Qui présente les tenues de sport ?", "answer": "Le groupe B", "alternative": "Le groupe A", "detail": "Le groupe A présente les robes"},
+    {"id": "atelier-tenue-5", "title": "Vérifier la tenue exigée pour une visite d’usine", "question": "Que faut-il porter dans l’usine ?", "answer": "Un casque et des chaussures de sécurité", "alternative": "Une casquette", "detail": "Le casque est fourni à l’entrée"}
   ]
 }

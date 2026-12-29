@@ -245,115 +245,115 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Les cours et les horaires | Interroger sur le moment | Vérifier un changement de salle | À concevoir |
-| | | Choisir un cours compatible avec son travail | À concevoir |
-| | | Demander quand rattraper une leçon annulée | À concevoir |
-| | | Prévenir le groupe d’une pause déplacée | À concevoir |
-| | | Compléter un horaire incomplet avec un camarade | À concevoir |
-| 2. Se repérer dans l’école | Interroger sur une salle ou un étage | Trouver le secrétariat le premier jour | À concevoir |
-| | | Orienter un visiteur vers la salle de réunion | À concevoir |
-| | | Placer les services sur le plan de l’école | À concevoir |
-| | | Trouver un ascenseur pour rejoindre la bibliothèque | À concevoir |
-| | | Organiser un point de rencontre à la sortie | À concevoir |
-| 3. Le matériel et les consignes | Demander un objet ou une personne | Emprunter le matériel oublié pour un cours | À concevoir |
-| | | Distribuer le matériel demandé pour un atelier | À concevoir |
-| | | Demander de répéter une consigne avant de commencer | À concevoir |
-| | | Signaler le matériel manquant dans une trousse | À concevoir |
-| | | Identifier la personne qui prête les tablettes | À concevoir |
-| 4. Les devoirs et les examens | Demander une date ou une quantité | Récupérer les devoirs après une absence | À concevoir |
-| | | Préparer un calendrier de révisions | À concevoir |
-| | | Vérifier combien de pages rendre | À concevoir |
-| | | Demander une autre date d’examen | À concevoir |
-| | | Expliquer à un camarade quelles questions refaire | À concevoir |
-| 5. L’inscription et la carte d’étudiant | Choisir le mot interrogatif | Faire remplacer une carte d’élève perdue | À concevoir |
-| | | S’inscrire à un cours du soir | À concevoir |
-| | | Vérifier les justificatifs à apporter au guichet | À concevoir |
-| | | Demander un tarif étudiant à la piscine | À concevoir |
-| | | Activer l’accès à la bibliothèque avec sa carte | À concevoir |
+| 1. Les cours et les horaires | Interroger sur le moment | Vérifier un changement de salle | Texte prêt |
+| | | Choisir un cours compatible avec son travail | Texte prêt |
+| | | Demander quand rattraper une leçon annulée | Texte prêt |
+| | | Prévenir le groupe d’une pause déplacée | Texte prêt |
+| | | Compléter un horaire incomplet avec un camarade | Texte prêt |
+| 2. Se repérer dans l’école | Interroger sur une salle ou un étage | Trouver le secrétariat le premier jour | Texte prêt |
+| | | Orienter un visiteur vers la salle de réunion | Texte prêt |
+| | | Placer les services sur le plan de l’école | Texte prêt |
+| | | Trouver un ascenseur pour rejoindre la bibliothèque | Texte prêt |
+| | | Organiser un point de rencontre à la sortie | Texte prêt |
+| 3. Le matériel et les consignes | Demander un objet ou une personne | Emprunter le matériel oublié pour un cours | Texte prêt |
+| | | Distribuer le matériel demandé pour un atelier | Texte prêt |
+| | | Demander de répéter une consigne avant de commencer | Texte prêt |
+| | | Signaler le matériel manquant dans une trousse | Texte prêt |
+| | | Identifier la personne qui prête les tablettes | Texte prêt |
+| 4. Les devoirs et les examens | Demander une date ou une quantité | Récupérer les devoirs après une absence | Texte prêt |
+| | | Préparer un calendrier de révisions | Texte prêt |
+| | | Vérifier combien de pages rendre | Texte prêt |
+| | | Demander une autre date d’examen | Texte prêt |
+| | | Expliquer à un camarade quelles questions refaire | Texte prêt |
+| 5. L’inscription et la carte d’étudiant | Choisir le mot interrogatif | Faire remplacer une carte d’élève perdue | Texte prêt |
+| | | S’inscrire à un cours du soir | Texte prêt |
+| | | Vérifier les justificatifs à apporter au guichet | Texte prêt |
+| | | Demander un tarif étudiant à la piscine | Texte prêt |
+| | | Activer l’accès à la bibliothèque avec sa carte | Texte prêt |
 
 ## A1 · La journée et les habitudes
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Les moments de la journée | Ordonner les actions avec un connecteur | Choisir une heure pour un appel en famille | À concevoir |
-| | | Établir le programme d’une journée d’accueil | À concevoir |
-| | | Laisser un message indiquant ses disponibilités | À concevoir |
-| | | Remettre les étapes d’une journée de stage dans le bon ordre | À concevoir |
-| 2. Les habitudes du matin et du soir | Accorder le pronom et le verbe | Organiser son matin pour arriver à l’heure | À concevoir |
-| | | Partager la salle de bains sans se retarder | À concevoir |
-| | | Comparer deux routines pour choisir un horaire de réveil | À concevoir |
-| | | Préparer la veille les affaires du lendemain | À concevoir |
-| | | Expliquer sa routine du soir à une famille d’accueil | À concevoir |
-| 3. La toilette et les vêtements | Élider le pronom devant une voyelle ou un h muet | Préparer ses affaires pour une nuit au foyer | À concevoir |
-| | | Demander les produits oubliés à la réception | À concevoir |
-| | | Choisir une tenue avant de s’habiller pour un stage | À concevoir |
-| | | Préparer une affiche des gestes avant la piscine | À concevoir |
-| | | Indiquer ce qui manque pour se laver au vestiaire | À concevoir |
-| 4. Les trois repas | Conjuguer se mettre à table | Commander son repas à la cantine | À concevoir |
-| | | Fixer les heures des repas dans une famille d’accueil | À concevoir |
-| | | Préparer une journée de menus équilibrés | À concevoir |
-| | | Prévenir qu’on rentre trop tard pour dîner | À concevoir |
-| | | Réserver une place au petit-déjeuner du foyer | À concevoir |
-| 5. Les activités du quotidien | Passer de toujours à ne… jamais | Répartir les tâches entre colocataires | À concevoir |
-| | | Trouver une activité régulière à faire ensemble | À concevoir |
-| | | Identifier les tâches oubliées dans un planning | À concevoir |
-| | | Préparer une journée sans écran | À concevoir |
-| | | Choisir une aide pour une tâche qu’on ne fait jamais | À concevoir |
+| 1. Les moments de la journée | Ordonner les actions avec un connecteur | Choisir une heure pour un appel en famille | Texte prêt |
+| | | Établir le programme d’une journée d’accueil | Texte prêt |
+| | | Laisser un message indiquant ses disponibilités | Texte prêt |
+| | | Remettre les étapes d’une journée de stage dans le bon ordre | Texte prêt |
+| 2. Les habitudes du matin et du soir | Accorder le pronom et le verbe | Organiser son matin pour arriver à l’heure | Texte prêt |
+| | | Partager la salle de bains sans se retarder | Texte prêt |
+| | | Comparer deux routines pour choisir un horaire de réveil | Texte prêt |
+| | | Préparer la veille les affaires du lendemain | Texte prêt |
+| | | Expliquer sa routine du soir à une famille d’accueil | Texte prêt |
+| 3. La toilette et les vêtements | Élider le pronom devant une voyelle ou un h muet | Préparer ses affaires pour une nuit au foyer | Texte prêt |
+| | | Demander les produits oubliés à la réception | Texte prêt |
+| | | Choisir une tenue avant de s’habiller pour un stage | Texte prêt |
+| | | Préparer une affiche des gestes avant la piscine | Texte prêt |
+| | | Indiquer ce qui manque pour se laver au vestiaire | Texte prêt |
+| 4. Les trois repas | Conjuguer se mettre à table | Commander son repas à la cantine | Texte prêt |
+| | | Fixer les heures des repas dans une famille d’accueil | Texte prêt |
+| | | Préparer une journée de menus équilibrés | Texte prêt |
+| | | Prévenir qu’on rentre trop tard pour dîner | Texte prêt |
+| | | Réserver une place au petit-déjeuner du foyer | Texte prêt |
+| 5. Les activités du quotidien | Passer de toujours à ne… jamais | Répartir les tâches entre colocataires | Texte prêt |
+| | | Trouver une activité régulière à faire ensemble | Texte prêt |
+| | | Identifier les tâches oubliées dans un planning | Texte prêt |
+| | | Préparer une journée sans écran | Texte prêt |
+| | | Choisir une aide pour une tâche qu’on ne fait jamais | Texte prêt |
 
 ## A1 · Le travail et les collègues
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Les outils du bureau | Dire avoir besoin de et élider | Demander de l’aide pour imprimer un dossier | À concevoir |
-| | | Commander les fournitures manquantes | À concevoir |
-| | | Scanner et envoyer un contrat | À concevoir |
-| | | Équiper le bureau d’un stagiaire | À concevoir |
-| | | Trouver un adaptateur pour une présentation | À concevoir |
-| 2. Les collègues | Accorder l’adjectif avec le sujet | Accueillir un collègue le premier jour | À concevoir |
-| | | Choisir un collègue pour accompagner un stagiaire | À concevoir |
-| | | Présenter l’équipe à un client | À concevoir |
-| | | Écrire un mot de départ pour une collègue | À concevoir |
-| | | Former des binômes aux qualités complémentaires | À concevoir |
-| 3. Dans l’entreprise | Former le futur proche | Trouver son responsable sur le lieu de stage | À concevoir |
-| | | Annoncer les étapes d’une visite de l’entreprise | À concevoir |
-| | | Orienter un colis vers le bon service | À concevoir |
-| | | Préparer sa première journée avec le responsable | À concevoir |
-| | | Informer l’équipe d’un changement de poste | À concevoir |
+| 1. Les outils du bureau | Dire avoir besoin de et élider | Demander de l’aide pour imprimer un dossier | Texte prêt |
+| | | Commander les fournitures manquantes | Texte prêt |
+| | | Scanner et envoyer un contrat | Texte prêt |
+| | | Équiper le bureau d’un stagiaire | Texte prêt |
+| | | Trouver un adaptateur pour une présentation | Texte prêt |
+| 2. Les collègues | Accorder l’adjectif avec le sujet | Accueillir un collègue le premier jour | Texte prêt |
+| | | Choisir un collègue pour accompagner un stagiaire | Texte prêt |
+| | | Présenter l’équipe à un client | Texte prêt |
+| | | Écrire un mot de départ pour une collègue | Texte prêt |
+| | | Former des binômes aux qualités complémentaires | Texte prêt |
+| 3. Dans l’entreprise | Former le futur proche | Trouver son responsable sur le lieu de stage | Texte prêt |
+| | | Annoncer les étapes d’une visite de l’entreprise | Texte prêt |
+| | | Orienter un colis vers le bon service | Texte prêt |
+| | | Préparer sa première journée avec le responsable | Texte prêt |
+| | | Informer l’équipe d’un changement de poste | Texte prêt |
 
 ## A1 · Les achats, les vêtements et les accessoires
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
 | 1. Essayer un vêtement | Demander poliment avec vouloir | Retourner un article | Disponible |
-| | | Demander deux tailles à essayer en cabine | À concevoir |
-| | | Obtenir une retouche pour un pantalon trop long | À concevoir |
-| | | Vérifier devant le miroir si la veste convient | À concevoir |
-| | | Faire réserver une taille indisponible | À concevoir |
-| 2. Choisir un cadeau | Accorder coûter avec le cadeau | Trouver un cadeau avec un budget limité | À concevoir |
-| | | Réunir les contributions pour un cadeau commun | À concevoir |
-| | | Choisir entre un objet et une sortie | À concevoir |
-| | | Demander un emballage cadeau et son prix | À concevoir |
-| | | Vérifier le total de deux cadeaux sur le ticket | À concevoir |
-| 3. Choisir une couleur | Accorder une couleur | Demander un pull dans une autre couleur | À concevoir |
-| | | Identifier sa valise grâce à ses couleurs | À concevoir |
-| | | Convenir des couleurs d’une équipe | À concevoir |
-| | | Corriger une commande de peinture | À concevoir |
-| | | Assortir une chemise à une veste | À concevoir |
-| 4. Les accessoires | Choisir le démonstratif de l’accessoire | Déclarer une écharpe perdue dans le train | À concevoir |
-| | | Choisir des accessoires pour la pluie | À concevoir |
-| | | Rendre des lunettes à leur propriétaire | À concevoir |
-| | | Demander à essayer une ceinture avec un pantalon | À concevoir |
-| | | Préparer une vitrine à partir de consignes | À concevoir |
-| 5. Les matières | Employer être en avec une matière | Demander comment laver un vêtement | À concevoir |
-| | | Écarter la laine pour une peau sensible | À concevoir |
-| | | Choisir une matière pour un sac solide | À concevoir |
-| | | Lire les étiquettes pour trier les textiles | À concevoir |
-| | | Décrire la matière souhaitée à une couturière | À concevoir |
+| | | Demander deux tailles à essayer en cabine | Texte prêt |
+| | | Obtenir une retouche pour un pantalon trop long | Texte prêt |
+| | | Vérifier devant le miroir si la veste convient | Texte prêt |
+| | | Faire réserver une taille indisponible | Texte prêt |
+| 2. Choisir un cadeau | Accorder coûter avec le cadeau | Trouver un cadeau avec un budget limité | Texte prêt |
+| | | Réunir les contributions pour un cadeau commun | Texte prêt |
+| | | Choisir entre un objet et une sortie | Texte prêt |
+| | | Demander un emballage cadeau et son prix | Texte prêt |
+| | | Vérifier le total de deux cadeaux sur le ticket | Texte prêt |
+| 3. Choisir une couleur | Accorder une couleur | Demander un pull dans une autre couleur | Texte prêt |
+| | | Identifier sa valise grâce à ses couleurs | Texte prêt |
+| | | Convenir des couleurs d’une équipe | Texte prêt |
+| | | Corriger une commande de peinture | Texte prêt |
+| | | Assortir une chemise à une veste | Texte prêt |
+| 4. Les accessoires | Choisir le démonstratif de l’accessoire | Déclarer une écharpe perdue dans le train | Texte prêt |
+| | | Choisir des accessoires pour la pluie | Texte prêt |
+| | | Rendre des lunettes à leur propriétaire | Texte prêt |
+| | | Demander à essayer une ceinture avec un pantalon | Texte prêt |
+| | | Préparer une vitrine à partir de consignes | Texte prêt |
+| 5. Les matières | Employer être en avec une matière | Demander comment laver un vêtement | Texte prêt |
+| | | Écarter la laine pour une peau sensible | Texte prêt |
+| | | Choisir une matière pour un sac solide | Texte prêt |
+| | | Lire les étiquettes pour trier les textiles | Texte prêt |
+| | | Décrire la matière souhaitée à une couturière | Texte prêt |
 | 6. Les vêtements et les accessoires | Conjuguer porter et accorder la couleur | Retourner un article | Disponible |
-| | | Préparer une tenue pour un entretien | À concevoir |
-| | | Décrire les vêtements portés par un enfant à retrouver | À concevoir |
-| | | Répartir les tenues d’un défilé solidaire | À concevoir |
-| | | Vérifier la tenue exigée pour une visite d’usine | À concevoir |
+| | | Préparer une tenue pour un entretien | Texte prêt |
+| | | Décrire les vêtements portés par un enfant à retrouver | Texte prêt |
+| | | Répartir les tenues d’un défilé solidaire | Texte prêt |
+| | | Vérifier la tenue exigée pour une visite d’usine | Texte prêt |
 
 ## A1 · Commander au restaurant
 
