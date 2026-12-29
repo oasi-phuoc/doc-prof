@@ -55,154 +55,71 @@
   },
   "dateInvitation": {
     "grammar": "Dire le jour de la semaine",
-    "tasks": [
-      "Inscrire les anniversaires sur le calendrier commun",
-      "Repérer la date limite pour rendre un livre",
-      "Corriger le jour de livraison sur un bon",
-      "Trouver deux jours de congé communs"
-    ]
+    "tasks": []
   },
   "mois": {
     "grammar": "Dire le mois avec « en »",
-    "tasks": [
-      "Confirmer le mois de début du cours",
-      "Vérifier les mois d’ouverture de la piscine",
-      "Décaler une visite au mois suivant"
-    ]
+    "tasks": []
   },
   "saisons": {
     "grammar": "Choisir la préposition de la saison",
-    "tasks": [
-      "Choisir la saison pour visiter un verger",
-      "Classer les vêtements à donner selon la saison",
-      "Placer quatre fêtes sur une roue des saisons",
-      "Préparer un calendrier de jardinage avec un voisin"
-    ]
+    "tasks": []
   },
   "heureInvitation": {
     "grammar": "Accorder heure et annoncer un rendez-vous",
-    "tasks": [
-      "Régler le réveil pour le premier bus",
-      "Faire corriger une horloge arrêtée à l’accueil",
-      "Lire deux cadrans pour choisir une permanence ouverte",
-      "Dicter les heures de relève à un collègue"
-    ]
+    "tasks": []
   },
   "a1-l03": {
     "grammar": "Mettre une invitation à la forme négative",
-    "tasks": [
-      "Refuser une sortie et proposer une autre date",
-      "Vérifier si un accompagnant peut venir",
-      "Écrire une invitation avec un lieu et une heure",
-      "Annuler une fête et prévenir les invités"
-    ]
+    "tasks": []
   },
   "buffet": {
     "grammar": "Conjuguer apporter et partager au présent",
-    "tasks": [
-      "Établir la liste des courses à partir des plats promis",
-      "Organiser une table sans viande",
-      "Accueillir deux invités de plus en partageant les portions",
-      "Étiqueter les plats avec le nom des personnes qui les apportent"
-    ]
+    "tasks": []
   },
   "adresse": {
     "grammar": "Reprendre un nom déjà présenté",
-    "tasks": [
-      "Faire suivre son courrier après un déménagement",
-      "Remettre une lettre au bon voisin",
-      "Compléter une enveloppe à partir d’un message vocal",
-      "Identifier l’entrée correcte parmi deux bâtiments"
-    ]
+    "tasks": []
   },
   "logements": {
     "grammar": "Présenter un logement avec un article indéfini",
-    "tasks": [
-      "Choisir un logement pour une famille de quatre personnes",
-      "Déposer une annonce de colocation",
-      "Trouver un hébergement accessible sans escalier",
-      "Demander une solution provisoire après un dégât des eaux"
-    ]
+    "tasks": []
   },
   "a1-l04": {
     "grammar": "Accorder l’article défini et élider",
-    "tasks": [
-      "Dessiner le plan du logement décrit au téléphone",
-      "Choisir où installer le bureau partagé",
-      "Indiquer les pièces à nettoyer avant la remise des clés",
-      "Vérifier sur une annonce la présence d’un balcon et d’une cave"
-    ]
+    "tasks": []
   },
   "a1-l05": {
     "grammar": "Conjuguer pouvoir et garder l’infinitif",
-    "tasks": [
-      "Demander à utiliser le four du foyer",
-      "Montrer comment démarrer le lave-vaisselle",
-      "Vérifier quels appareils fonctionnent pendant une coupure de gaz",
-      "Trouver un appareil à emprunter pour préparer un repas"
-    ]
+    "tasks": []
   },
   "reparateurs": {
     "grammar": "Conjuguer venir au présent",
-    "tasks": [
-      "Choisir qui appeler pour une serrure bloquée",
-      "Préparer un avis de passage pour les voisins",
-      "Organiser la remise des clés au réparateur",
-      "Vérifier qui vient terminer un chantier"
-    ]
+    "tasks": []
   },
   "pannes": {
     "grammar": "Conjuguer prendre au présent",
-    "tasks": [
-      "Décider qui prend en charge une vitre cassée",
-      "Signaler au concierge les pièces sans chauffage",
-      "Faire une liste des défauts lors de l’entrée dans le logement",
-      "Prendre une photo utile et la décrire au dépanneur"
-    ]
+    "tasks": []
   },
   "a1-l06": {
     "grammar": "Donner une consigne avec vous",
-    "tasks": [
-      "Indiquer le local à vélos à un locataire",
-      "Rédiger les consignes pour sortir les poubelles",
-      "Organiser le nettoyage de l’escalier",
-      "Expliquer comment ouvrir la porte avec l’interphone"
-    ]
+    "tasks": []
   },
   "qualites": {
     "grammar": "Accorder une qualité et donner un conseil",
-    "tasks": [
-      "Recommander une personne fiable pour garder les clés",
-      "Trouver un voisin patient pour aider un débutant",
-      "Composer un mot de remerciement pour une voisine serviable"
-    ]
+    "tasks": []
   },
   "voisinage": {
     "grammar": "Passer de la consigne à l’interdiction",
-    "tasks": [
-      "Libérer une sortie encombrée de vélos",
-      "Établir les règles du jardin commun",
-      "Expliquer les horaires autorisés pour les travaux",
-      "Faire respecter le tri des déchets sans créer de conflit"
-    ]
+    "tasks": []
   },
   "animaux": {
     "grammar": "Adapter une consigne au destinataire",
-    "tasks": [
-      "Préparer une fiche de promenade pour un chien",
-      "Faire une annonce pour retrouver un animal perdu",
-      "Demander l’autorisation d’adopter un lapin",
-      "Montrer à deux enfants comment nourrir les poissons"
-    ]
+    "tasks": []
   },
   "vieClasse": {
     "grammar": "Passer de tu à vous à l’impératif",
-    "tasks": [
-      "Rédiger la charte des téléphones en classe",
-      "Organiser le rangement en fin de cours",
-      "Expliquer à un binôme comment travailler en silence",
-      "Faire entrer un retardataire sans interrompre le cours"
-    ]
+    "tasks": []
   },
   "a1-l07": {
     "grammar": "Interroger sur le moment",

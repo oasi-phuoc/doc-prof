@@ -137,109 +137,109 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Les jours | Dire le jour de la semaine | Confirmer la date d’une fête de classe | À concevoir |
-| | | Inscrire les anniversaires sur le calendrier commun | À concevoir |
-| | | Repérer la date limite pour rendre un livre | À concevoir |
-| | | Corriger le jour de livraison sur un bon | À concevoir |
-| | | Trouver deux jours de congé communs | À concevoir |
-| 2. Les mois | Dire le mois avec « en » | Choisir le mois des vacances avec un ami | À concevoir |
-| | | Confirmer le mois de début du cours | À concevoir |
-| | | Vérifier les mois d’ouverture de la piscine | À concevoir |
-| | | Décaler une visite au mois suivant | À concevoir |
-| 3. Les quatre saisons | Choisir la préposition de la saison | Préparer sa valise pour un séjour en montagne | À concevoir |
-| | | Choisir la saison pour visiter un verger | À concevoir |
-| | | Classer les vêtements à donner selon la saison | À concevoir |
-| | | Placer quatre fêtes sur une roue des saisons | À concevoir |
-| | | Préparer un calendrier de jardinage avec un voisin | À concevoir |
-| 4. Lire l’heure sur un cadran | Accorder heure et annoncer un rendez-vous | Prévenir un ami de son retard | À concevoir |
-| | | Régler le réveil pour le premier bus | À concevoir |
-| | | Faire corriger une horloge arrêtée à l’accueil | À concevoir |
-| | | Lire deux cadrans pour choisir une permanence ouverte | À concevoir |
-| | | Dicter les heures de relève à un collègue | À concevoir |
+| 1. Les jours | Dire le jour de la semaine | Confirmer la date d’une fête de classe | Texte prêt |
+| | | Inscrire les anniversaires sur le calendrier commun | Texte prêt |
+| | | Repérer la date limite pour rendre un livre | Texte prêt |
+| | | Corriger le jour de livraison sur un bon | Texte prêt |
+| | | Trouver deux jours de congé communs | Texte prêt |
+| 2. Les mois | Dire le mois avec « en » | Choisir le mois des vacances avec un ami | Texte prêt |
+| | | Confirmer le mois de début du cours | Texte prêt |
+| | | Vérifier les mois d’ouverture de la piscine | Texte prêt |
+| | | Décaler une visite au mois suivant | Texte prêt |
+| 3. Les quatre saisons | Choisir la préposition de la saison | Préparer sa valise pour un séjour en montagne | Texte prêt |
+| | | Choisir la saison pour visiter un verger | Texte prêt |
+| | | Classer les vêtements à donner selon la saison | Texte prêt |
+| | | Placer quatre fêtes sur une roue des saisons | Texte prêt |
+| | | Préparer un calendrier de jardinage avec un voisin | Texte prêt |
+| 4. Lire l’heure sur un cadran | Accorder heure et annoncer un rendez-vous | Prévenir un ami de son retard | Texte prêt |
+| | | Régler le réveil pour le premier bus | Texte prêt |
+| | | Faire corriger une horloge arrêtée à l’accueil | Texte prêt |
+| | | Lire deux cadrans pour choisir une permanence ouverte | Texte prêt |
+| | | Dicter les heures de relève à un collègue | Texte prêt |
 
 ## A1 · Les invitations
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Les invitations | Mettre une invitation à la forme négative | Inviter un voisin à dîner et confirmer sa venue | À concevoir |
-| | | Refuser une sortie et proposer une autre date | À concevoir |
-| | | Vérifier si un accompagnant peut venir | À concevoir |
-| | | Écrire une invitation avec un lieu et une heure | À concevoir |
-| | | Annuler une fête et prévenir les invités | À concevoir |
-| 2. Le buffet | Conjuguer apporter et partager au présent | Répartir les plats pour un buffet de classe | À concevoir |
-| | | Établir la liste des courses à partir des plats promis | À concevoir |
-| | | Organiser une table sans viande | À concevoir |
-| | | Accueillir deux invités de plus en partageant les portions | À concevoir |
-| | | Étiqueter les plats avec le nom des personnes qui les apportent | À concevoir |
+| 1. Les invitations | Mettre une invitation à la forme négative | Inviter un voisin à dîner et confirmer sa venue | Texte prêt |
+| | | Refuser une sortie et proposer une autre date | Texte prêt |
+| | | Vérifier si un accompagnant peut venir | Texte prêt |
+| | | Écrire une invitation avec un lieu et une heure | Texte prêt |
+| | | Annuler une fête et prévenir les invités | Texte prêt |
+| 2. Le buffet | Conjuguer apporter et partager au présent | Répartir les plats pour un buffet de classe | Texte prêt |
+| | | Établir la liste des courses à partir des plats promis | Texte prêt |
+| | | Organiser une table sans viande | Texte prêt |
+| | | Accueillir deux invités de plus en partageant les portions | Texte prêt |
+| | | Étiqueter les plats avec le nom des personnes qui les apportent | Texte prêt |
 
 ## A1 · Le logement et l’adresse
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. L’adresse | Reprendre un nom déjà présenté | Guider un livreur jusqu’à son immeuble | À concevoir |
-| | | Faire suivre son courrier après un déménagement | À concevoir |
-| | | Remettre une lettre au bon voisin | À concevoir |
-| | | Compléter une enveloppe à partir d’un message vocal | À concevoir |
-| | | Identifier l’entrée correcte parmi deux bâtiments | À concevoir |
-| 2. Les types de logement | Présenter un logement avec un article indéfini | Demander à visiter un studio | À concevoir |
-| | | Choisir un logement pour une famille de quatre personnes | À concevoir |
-| | | Déposer une annonce de colocation | À concevoir |
-| | | Trouver un hébergement accessible sans escalier | À concevoir |
-| | | Demander une solution provisoire après un dégât des eaux | À concevoir |
-| 3. Les pièces et l’extérieur | Accorder l’article défini et élider | Faire visiter son appartement à un colocataire | À concevoir |
-| | | Dessiner le plan du logement décrit au téléphone | À concevoir |
-| | | Choisir où installer le bureau partagé | À concevoir |
-| | | Indiquer les pièces à nettoyer avant la remise des clés | À concevoir |
-| | | Vérifier sur une annonce la présence d’un balcon et d’une cave | À concevoir |
+| 1. L’adresse | Reprendre un nom déjà présenté | Guider un livreur jusqu’à son immeuble | Texte prêt |
+| | | Faire suivre son courrier après un déménagement | Texte prêt |
+| | | Remettre une lettre au bon voisin | Texte prêt |
+| | | Compléter une enveloppe à partir d’un message vocal | Texte prêt |
+| | | Identifier l’entrée correcte parmi deux bâtiments | Texte prêt |
+| 2. Les types de logement | Présenter un logement avec un article indéfini | Demander à visiter un studio | Texte prêt |
+| | | Choisir un logement pour une famille de quatre personnes | Texte prêt |
+| | | Déposer une annonce de colocation | Texte prêt |
+| | | Trouver un hébergement accessible sans escalier | Texte prêt |
+| | | Demander une solution provisoire après un dégât des eaux | Texte prêt |
+| 3. Les pièces et l’extérieur | Accorder l’article défini et élider | Faire visiter son appartement à un colocataire | Texte prêt |
+| | | Dessiner le plan du logement décrit au téléphone | Texte prêt |
+| | | Choisir où installer le bureau partagé | Texte prêt |
+| | | Indiquer les pièces à nettoyer avant la remise des clés | Texte prêt |
+| | | Vérifier sur une annonce la présence d’un balcon et d’une cave | Texte prêt |
 
 ## A1 · Les pannes à la maison
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Les appareils de la maison | Conjuguer pouvoir et garder l’infinitif | Signaler une machine à laver en panne | À concevoir |
-| | | Demander à utiliser le four du foyer | À concevoir |
-| | | Montrer comment démarrer le lave-vaisselle | À concevoir |
-| | | Vérifier quels appareils fonctionnent pendant une coupure de gaz | À concevoir |
-| | | Trouver un appareil à emprunter pour préparer un repas | À concevoir |
-| 2. Les réparateurs | Conjuguer venir au présent | Fixer un rendez-vous avec un plombier | À concevoir |
-| | | Choisir qui appeler pour une serrure bloquée | À concevoir |
-| | | Préparer un avis de passage pour les voisins | À concevoir |
-| | | Organiser la remise des clés au réparateur | À concevoir |
-| | | Vérifier qui vient terminer un chantier | À concevoir |
-| 3. Les pannes et les problèmes domestiques | Conjuguer prendre au présent | Décrire une fuite à la régie | À concevoir |
-| | | Décider qui prend en charge une vitre cassée | À concevoir |
-| | | Signaler au concierge les pièces sans chauffage | À concevoir |
-| | | Faire une liste des défauts lors de l’entrée dans le logement | À concevoir |
-| | | Prendre une photo utile et la décrire au dépanneur | À concevoir |
+| 1. Les appareils de la maison | Conjuguer pouvoir et garder l’infinitif | Signaler une machine à laver en panne | Texte prêt |
+| | | Demander à utiliser le four du foyer | Texte prêt |
+| | | Montrer comment démarrer le lave-vaisselle | Texte prêt |
+| | | Vérifier quels appareils fonctionnent pendant une coupure de gaz | Texte prêt |
+| | | Trouver un appareil à emprunter pour préparer un repas | Texte prêt |
+| 2. Les réparateurs | Conjuguer venir au présent | Fixer un rendez-vous avec un plombier | Texte prêt |
+| | | Choisir qui appeler pour une serrure bloquée | Texte prêt |
+| | | Préparer un avis de passage pour les voisins | Texte prêt |
+| | | Organiser la remise des clés au réparateur | Texte prêt |
+| | | Vérifier qui vient terminer un chantier | Texte prêt |
+| 3. Les pannes et les problèmes domestiques | Conjuguer prendre au présent | Décrire une fuite à la régie | Texte prêt |
+| | | Décider qui prend en charge une vitre cassée | Texte prêt |
+| | | Signaler au concierge les pièces sans chauffage | Texte prêt |
+| | | Faire une liste des défauts lors de l’entrée dans le logement | Texte prêt |
+| | | Prendre une photo utile et la décrire au dépanneur | Texte prêt |
 
 ## A1 · Les règles à l’école et dans l’immeuble
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. L’immeuble | Donner une consigne avec vous | Trouver la buanderie et réserver un créneau | À concevoir |
-| | | Indiquer le local à vélos à un locataire | À concevoir |
-| | | Rédiger les consignes pour sortir les poubelles | À concevoir |
-| | | Organiser le nettoyage de l’escalier | À concevoir |
-| | | Expliquer comment ouvrir la porte avec l’interphone | À concevoir |
-| 2. Les qualités des voisins | Accorder une qualité et donner un conseil | Présenter un nouveau voisin à la concierge | À concevoir |
-| | | Recommander une personne fiable pour garder les clés | À concevoir |
-| | | Trouver un voisin patient pour aider un débutant | À concevoir |
-| | | Composer un mot de remerciement pour une voisine serviable | À concevoir |
-| 3. Les règles de voisinage | Passer de la consigne à l’interdiction | Demander à un voisin de baisser la musique | À concevoir |
-| | | Libérer une sortie encombrée de vélos | À concevoir |
-| | | Établir les règles du jardin commun | À concevoir |
-| | | Expliquer les horaires autorisés pour les travaux | À concevoir |
-| | | Faire respecter le tri des déchets sans créer de conflit | À concevoir |
-| 4. Les animaux domestiques | Adapter une consigne au destinataire | Faire garder son chat pendant les vacances | À concevoir |
-| | | Préparer une fiche de promenade pour un chien | À concevoir |
-| | | Faire une annonce pour retrouver un animal perdu | À concevoir |
-| | | Demander l’autorisation d’adopter un lapin | À concevoir |
-| | | Montrer à deux enfants comment nourrir les poissons | À concevoir |
-| 5. Les règles de la classe | Passer de tu à vous à l’impératif | Expliquer les règles à un nouvel élève | À concevoir |
-| | | Rédiger la charte des téléphones en classe | À concevoir |
-| | | Organiser le rangement en fin de cours | À concevoir |
-| | | Expliquer à un binôme comment travailler en silence | À concevoir |
-| | | Faire entrer un retardataire sans interrompre le cours | À concevoir |
+| 1. L’immeuble | Donner une consigne avec vous | Trouver la buanderie et réserver un créneau | Texte prêt |
+| | | Indiquer le local à vélos à un locataire | Texte prêt |
+| | | Rédiger les consignes pour sortir les poubelles | Texte prêt |
+| | | Organiser le nettoyage de l’escalier | Texte prêt |
+| | | Expliquer comment ouvrir la porte avec l’interphone | Texte prêt |
+| 2. Les qualités des voisins | Accorder une qualité et donner un conseil | Présenter un nouveau voisin à la concierge | Texte prêt |
+| | | Recommander une personne fiable pour garder les clés | Texte prêt |
+| | | Trouver un voisin patient pour aider un débutant | Texte prêt |
+| | | Composer un mot de remerciement pour une voisine serviable | Texte prêt |
+| 3. Les règles de voisinage | Passer de la consigne à l’interdiction | Demander à un voisin de baisser la musique | Texte prêt |
+| | | Libérer une sortie encombrée de vélos | Texte prêt |
+| | | Établir les règles du jardin commun | Texte prêt |
+| | | Expliquer les horaires autorisés pour les travaux | Texte prêt |
+| | | Faire respecter le tri des déchets sans créer de conflit | Texte prêt |
+| 4. Les animaux domestiques | Adapter une consigne au destinataire | Faire garder son chat pendant les vacances | Texte prêt |
+| | | Préparer une fiche de promenade pour un chien | Texte prêt |
+| | | Faire une annonce pour retrouver un animal perdu | Texte prêt |
+| | | Demander l’autorisation d’adopter un lapin | Texte prêt |
+| | | Montrer à deux enfants comment nourrir les poissons | Texte prêt |
+| 5. Les règles de la classe | Passer de tu à vous à l’impératif | Expliquer les règles à un nouvel élève | Texte prêt |
+| | | Rédiger la charte des téléphones en classe | Texte prêt |
+| | | Organiser le rangement en fin de cours | Texte prêt |
+| | | Expliquer à un binôme comment travailler en silence | Texte prêt |
+| | | Faire entrer un retardataire sans interrompre le cours | Texte prêt |
 
 ## A1 · L’école et l’université
 

@@ -18,5 +18,122 @@
     {"id": "atelier-caractere-3", "title": "Former un groupe de travail selon les qualités de chacun", "question": "Qui peut présenter notre travail ?", "answer": "Sofia, elle est extravertie", "alternative": "Jules, il préfère écrire", "detail": "Sofia aime parler devant la classe"},
     {"id": "atelier-caractere-4", "title": "Recommander une personne pour garder un animal", "question": "À qui confier ce chat timide ?", "answer": "À Luc, il est calme", "alternative": "À Sam, il a un chien", "detail": "Luc laisse le chat venir vers lui"},
     {"id": "atelier-caractere-5", "title": "Remercier une collègue pour sa patience", "question": "Pourquoi remercier Inès ?", "answer": "Elle a été patiente avec moi", "alternative": "Elle a fini à ma place", "detail": "Elle m’a expliqué trois fois la consigne"}
+  ],
+  "dateInvitation": [
+    {"id": "atelier-dateInvitation-1", "title": "Confirmer la date d’une fête de classe", "question": "Quel jour est la fête ?", "answer": "Vendredi", "alternative": "Samedi", "detail": "La salle est libre dès midi"},
+    {"id": "atelier-dateInvitation-2", "title": "Inscrire les anniversaires sur le calendrier commun", "question": "Quand noter les deux anniversaires ?", "answer": "Lundi et jeudi", "alternative": "Mardi et jeudi", "detail": "Lina est née le premier jour de la semaine"},
+    {"id": "atelier-dateInvitation-3", "title": "Repérer la date limite pour rendre un livre", "question": "Quand rendre le livre au plus tard ?", "answer": "Mercredi", "alternative": "Vendredi", "detail": "La bibliothèque ferme ensuite"},
+    {"id": "atelier-dateInvitation-4", "title": "Corriger le jour de livraison sur un bon", "question": "Quel jour inscrire sur le bon ?", "answer": "Mardi", "alternative": "Jeudi", "detail": "Je travaille le jeudi"},
+    {"id": "atelier-dateInvitation-5", "title": "Trouver deux jours de congé communs", "question": "Quels jours sommes-nous libres ?", "answer": "Samedi et dimanche", "alternative": "Vendredi et samedi", "detail": "Je travaille vendredi soir"}
+  ],
+  "mois": [
+    {"id": "atelier-mois-1", "title": "Choisir le mois des vacances avec un ami", "question": "Quand partons-nous ensemble ?", "answer": "En août", "alternative": "En juin", "detail": "Les examens finissent en juillet"},
+    {"id": "atelier-mois-2", "title": "Confirmer le mois de début du cours", "question": "Quand commence le cours ?", "answer": "En septembre", "alternative": "En octobre", "detail": "Les inscriptions ferment en août"},
+    {"id": "atelier-mois-3", "title": "Vérifier les mois d’ouverture de la piscine", "question": "Quand la piscine ouvre-t-elle ?", "answer": "De mai à septembre", "alternative": "De mars à juin", "detail": "Elle ferme en octobre"},
+    {"id": "atelier-mois-4", "title": "Décaler une visite au mois suivant", "question": "La visite de mars est reportée à quand ?", "answer": "En avril", "alternative": "En mai", "detail": "On décale seulement d’un mois"}
+  ],
+  "saisons": [
+    {"id": "atelier-saisons-1", "title": "Préparer sa valise pour un séjour en montagne", "question": "Que prendre pour la montagne en hiver ?", "answer": "Un manteau chaud", "alternative": "Un short", "detail": "Il neige au village"},
+    {"id": "atelier-saisons-2", "title": "Choisir la saison pour visiter un verger", "question": "Quand voir les pommiers en fleurs ?", "answer": "Au printemps", "alternative": "En automne", "detail": "On cueille les pommes plus tard"},
+    {"id": "atelier-saisons-3", "title": "Classer les vêtements à donner selon la saison", "question": "Où ranger les bonnets ?", "answer": "Avec les habits d’hiver", "alternative": "Avec les habits d’été", "detail": "Ils sont en laine"},
+    {"id": "atelier-saisons-4", "title": "Placer quatre fêtes sur une roue des saisons", "question": "Où placer la fête nationale suisse ?", "answer": "En été", "alternative": "Au printemps", "detail": "C’est le premier août"},
+    {"id": "atelier-saisons-5", "title": "Préparer un calendrier de jardinage avec un voisin", "question": "Quand ramasser les feuilles ?", "answer": "En automne", "alternative": "En été", "detail": "Elles tombent en octobre"}
+  ],
+  "heureInvitation": [
+    {"id": "atelier-heureInvitation-1", "title": "Prévenir un ami de son retard", "question": "À quelle heure arrives-tu finalement ?", "answer": "À huit heures et quart", "alternative": "À huit heures pile", "detail": "Le bus a quinze minutes de retard"},
+    {"id": "atelier-heureInvitation-2", "title": "Régler le réveil pour le premier bus", "question": "À quelle heure mettre le réveil ?", "answer": "À six heures moins le quart", "alternative": "À six heures et quart", "detail": "Le bus part à six heures dix"},
+    {"id": "atelier-heureInvitation-3", "title": "Faire corriger une horloge arrêtée à l’accueil", "question": "Quelle heure doit afficher l’horloge ?", "answer": "Midi et demi", "alternative": "Midi pile", "detail": "La grande aiguille va sur le six"},
+    {"id": "atelier-heureInvitation-4", "title": "Lire deux cadrans pour choisir une permanence ouverte", "question": "Quelle permanence est ouverte à dix heures ?", "answer": "Celle du centre", "alternative": "Celle du lac", "detail": "Au lac, on ouvre à onze heures"},
+    {"id": "atelier-heureInvitation-5", "title": "Dicter les heures de relève à un collègue", "question": "Quand change-t-on d’équipe ?", "answer": "À sept heures et à midi", "alternative": "À huit heures et à midi", "detail": "Le premier service finit à sept heures"}
+  ],
+  "a1-l03": [
+    {"id": "atelier-a1-l03-1", "title": "Inviter un voisin à dîner et confirmer sa venue", "question": "Tu viens dîner samedi ?", "answer": "Oui, vers sept heures", "alternative": "Dimanche à midi", "detail": "J’apporte le dessert"},
+    {"id": "atelier-a1-l03-2", "title": "Refuser une sortie et proposer une autre date", "question": "On sort ce soir ?", "answer": "Demain plutôt", "alternative": "Ce soir", "detail": "Je travaille ce soir"},
+    {"id": "atelier-a1-l03-3", "title": "Vérifier si un accompagnant peut venir", "question": "Puis-je venir avec une amie ?", "answer": "Oui, une personne de plus", "alternative": "Deux personnes de plus", "detail": "Il reste une place"},
+    {"id": "atelier-a1-l03-4", "title": "Écrire une invitation avec un lieu et une heure", "question": "Où se retrouve-t-on pour la fête ?", "answer": "Au parc à midi", "alternative": "Au café à midi", "detail": "La table est près du lac"},
+    {"id": "atelier-a1-l03-5", "title": "Annuler une fête et prévenir les invités", "question": "Que dire aux invités ?", "answer": "La fête est annulée", "alternative": "La fête commence plus tôt", "detail": "La salle est fermée"}
+  ],
+  "buffet": [
+    {"id": "atelier-buffet-1", "title": "Répartir les plats pour un buffet de classe", "question": "Qui apporte la salade ?", "answer": "Mina", "alternative": "Paul", "detail": "Paul apporte le pain"},
+    {"id": "atelier-buffet-2", "title": "Établir la liste des courses à partir des plats promis", "question": "Que reste-t-il à acheter ?", "answer": "Du fromage", "alternative": "Du pain", "detail": "Zoé apporte trois baguettes"},
+    {"id": "atelier-buffet-3", "title": "Organiser une table sans viande", "question": "Que mettre sur la table sans viande ?", "answer": "La tarte aux légumes", "alternative": "La quiche au jambon", "detail": "La tarte est dans le four"},
+    {"id": "atelier-buffet-4", "title": "Accueillir deux invités de plus en partageant les portions", "question": "Comment servir deux personnes de plus ?", "answer": "Couper dix parts", "alternative": "Couper huit parts", "detail": "Nous sommes dix maintenant"},
+    {"id": "atelier-buffet-5", "title": "Étiqueter les plats avec le nom des personnes qui les apportent", "question": "Quel prénom écrire sur le gâteau ?", "answer": "Ali", "alternative": "Mia", "detail": "Mia prépare les fruits"}
+  ],
+  "adresse": [
+    {"id": "atelier-adresse-1", "title": "Guider un livreur jusqu’à son immeuble", "question": "Par où livrer le colis ?", "answer": "Par la cour", "alternative": "Par la rue", "detail": "La porte est verte"},
+    {"id": "atelier-adresse-2", "title": "Faire suivre son courrier après un déménagement", "question": "À quelle adresse faire suivre les lettres ?", "answer": "Rue du Lac 8", "alternative": "Rue du Lac 3", "detail": "Je viens de déménager"},
+    {"id": "atelier-adresse-3", "title": "Remettre une lettre au bon voisin", "question": "À qui est cette lettre ?", "answer": "À Mme Rey", "alternative": "À Mme Roy", "detail": "Elle habite au deuxième"},
+    {"id": "atelier-adresse-4", "title": "Compléter une enveloppe à partir d’un message vocal", "question": "Quel code postal avez-vous dit ?", "answer": "1003 Lausanne", "alternative": "1007 Lausanne", "detail": "Le dernier chiffre est trois"},
+    {"id": "atelier-adresse-5", "title": "Identifier l’entrée correcte parmi deux bâtiments", "question": "Quelle entrée prendre ?", "answer": "La porte B", "alternative": "La porte A", "detail": "Elle est derrière le jardin"}
+  ],
+  "logements": [
+    {"id": "atelier-logements-1", "title": "Demander à visiter un studio", "question": "Quand visiter le studio ?", "answer": "Mardi à dix heures", "alternative": "Lundi à dix heures", "detail": "La régie ouvre à neuf heures"},
+    {"id": "atelier-logements-2", "title": "Choisir un logement pour une famille de quatre personnes", "question": "Quel logement a trois chambres ?", "answer": "Celui du parc", "alternative": "Celui du centre", "detail": "Nous sommes quatre"},
+    {"id": "atelier-logements-3", "title": "Déposer une annonce de colocation", "question": "Quelle chambre est à louer ?", "answer": "La grande chambre", "alternative": "La petite chambre", "detail": "Le loyer est de six cents francs"},
+    {"id": "atelier-logements-4", "title": "Trouver un hébergement accessible sans escalier", "question": "Quel logement est accessible sans marches ?", "answer": "Le studio du bas", "alternative": "La chambre du haut", "detail": "Il y a une rampe"},
+    {"id": "atelier-logements-5", "title": "Demander une solution provisoire après un dégât des eaux", "question": "Où dormir pendant les travaux ?", "answer": "À l’hôtel du Lac", "alternative": "Dans le studio", "detail": "Le sol est encore mouillé"}
+  ],
+  "a1-l04": [
+    {"id": "atelier-a1-l04-1", "title": "Faire visiter son appartement à un colocataire", "question": "Où est la salle de bains ?", "answer": "En face de la chambre", "alternative": "Au fond de la cuisine", "detail": "La porte est blanche"},
+    {"id": "atelier-a1-l04-2", "title": "Dessiner le plan du logement décrit au téléphone", "question": "Où dessiner la cuisine ?", "answer": "À gauche du salon", "alternative": "À droite du salon", "detail": "Elle donne sur la cour"},
+    {"id": "atelier-a1-l04-3", "title": "Choisir où installer le bureau partagé", "question": "Où installer notre bureau ?", "answer": "Près de la fenêtre", "alternative": "Derrière la porte", "detail": "Il y a plus de lumière"},
+    {"id": "atelier-a1-l04-4", "title": "Indiquer les pièces à nettoyer avant la remise des clés", "question": "Que reste-t-il à nettoyer ?", "answer": "La cuisine et la douche", "alternative": "Les chambres", "detail": "La visite est demain"},
+    {"id": "atelier-a1-l04-5", "title": "Vérifier sur une annonce la présence d’un balcon et d’une cave", "question": "Le studio a-t-il un balcon et une cave ?", "answer": "Un balcon seulement", "alternative": "Les deux", "detail": "La cave appartient au voisin"}
+  ],
+  "a1-l05": [
+    {"id": "atelier-a1-l05-1", "title": "Signaler une machine à laver en panne", "question": "Quel appareil ne marche plus ?", "answer": "Le lave-linge", "alternative": "Le sèche-linge", "detail": "Le tambour ne tourne plus"},
+    {"id": "atelier-a1-l05-2", "title": "Demander à utiliser le four du foyer", "question": "Quand puis-je utiliser le four ?", "answer": "Après dix-huit heures", "alternative": "À midi", "detail": "Il est occupé cet après-midi"},
+    {"id": "atelier-a1-l05-3", "title": "Montrer comment démarrer le lave-vaisselle", "question": "Quel bouton lance le lavage ?", "answer": "Le bouton rond", "alternative": "Le bouton carré", "detail": "Fermez la porte avant"},
+    {"id": "atelier-a1-l05-4", "title": "Vérifier quels appareils fonctionnent pendant une coupure de gaz", "question": "Que peut-on utiliser sans gaz ?", "answer": "Le four électrique", "alternative": "La cuisinière à gaz", "detail": "Le courant fonctionne"},
+    {"id": "atelier-a1-l05-5", "title": "Trouver un appareil à emprunter pour préparer un repas", "question": "Que puis-je emprunter pour la soupe ?", "answer": "Un mixeur", "alternative": "Un grille-pain", "detail": "Je le rends ce soir"}
+  ],
+  "reparateurs": [
+    {"id": "atelier-reparateurs-1", "title": "Fixer un rendez-vous avec un plombier", "question": "Quand le plombier passe-t-il ?", "answer": "Jeudi matin", "alternative": "Jeudi soir", "detail": "Le robinet fuit"},
+    {"id": "atelier-reparateurs-2", "title": "Choisir qui appeler pour une serrure bloquée", "question": "Qui peut ouvrir la serrure ?", "answer": "La serrurière", "alternative": "Le peintre", "detail": "La clé est cassée"},
+    {"id": "atelier-reparateurs-3", "title": "Préparer un avis de passage pour les voisins", "question": "Quand faut-il laisser le couloir libre ?", "answer": "Mercredi de huit à dix heures", "alternative": "Vendredi matin", "detail": "Le peintre passe mercredi"},
+    {"id": "atelier-reparateurs-4", "title": "Organiser la remise des clés au réparateur", "question": "Qui garde les clés pour le réparateur ?", "answer": "La concierge", "alternative": "Le voisin", "detail": "Elle reste à la loge"},
+    {"id": "atelier-reparateurs-5", "title": "Vérifier qui vient terminer un chantier", "question": "Qui termine le mur demain ?", "answer": "La peintre", "alternative": "Le plombier", "detail": "La dernière couche manque"}
+  ],
+  "pannes": [
+    {"id": "atelier-pannes-1", "title": "Décrire une fuite à la régie", "question": "Où coule l’eau ?", "answer": "Sous l’évier", "alternative": "Sous la baignoire", "detail": "Le sol de la cuisine est mouillé"},
+    {"id": "atelier-pannes-2", "title": "Décider qui prend en charge une vitre cassée", "question": "Qui organise le remplacement de la vitre ?", "answer": "La régie", "alternative": "Le voisin", "detail": "Le gardien a déjà prévenu la régie"},
+    {"id": "atelier-pannes-3", "title": "Signaler au concierge les pièces sans chauffage", "question": "Quelles pièces sont froides ?", "answer": "Les deux chambres", "alternative": "La cuisine", "detail": "Les radiateurs du salon fonctionnent"},
+    {"id": "atelier-pannes-4", "title": "Faire une liste des défauts lors de l’entrée dans le logement", "question": "Que faut-il noter à l’entrée ?", "answer": "Une porte abîmée", "alternative": "Un mur sale", "detail": "La poignée manque"},
+    {"id": "atelier-pannes-5", "title": "Prendre une photo utile et la décrire au dépanneur", "question": "Que montre la photo ?", "answer": "Une fissure au plafond", "alternative": "Une tache au sol", "detail": "Elle est juste au-dessus du lit"}
+  ],
+  "a1-l06": [
+    {"id": "atelier-a1-l06-1", "title": "Trouver la buanderie et réserver un créneau", "question": "Quand puis-je laver mon linge ?", "answer": "Samedi à neuf heures", "alternative": "Samedi à midi", "detail": "La buanderie est au sous-sol"},
+    {"id": "atelier-a1-l06-2", "title": "Indiquer le local à vélos à un locataire", "question": "Où ranger mon vélo ?", "answer": "Dans le local du fond", "alternative": "Dans le couloir", "detail": "La clé est chez la concierge"},
+    {"id": "atelier-a1-l06-3", "title": "Rédiger les consignes pour sortir les poubelles", "question": "Quand sortir les sacs ?", "answer": "Mardi soir", "alternative": "Lundi matin", "detail": "Le camion passe mercredi"},
+    {"id": "atelier-a1-l06-4", "title": "Organiser le nettoyage de l’escalier", "question": "Qui nettoie le premier étage ?", "answer": "Notre équipe", "alternative": "Le concierge", "detail": "Nous passons vendredi"},
+    {"id": "atelier-a1-l06-5", "title": "Expliquer comment ouvrir la porte avec l’interphone", "question": "Comment ouvrir à mon visiteur ?", "answer": "Appuyer sur la clé", "alternative": "Appuyer sur la cloche", "detail": "Le bouton est sous l’écran"}
+  ],
+  "qualites": [
+    {"id": "atelier-qualites-1", "title": "Présenter un nouveau voisin à la concierge", "question": "Comment s’appelle le nouveau voisin ?", "answer": "Sami", "alternative": "Rémi", "detail": "Il habite au premier"},
+    {"id": "atelier-qualites-2", "title": "Recommander une personne fiable pour garder les clés", "question": "À qui laisser le double ?", "answer": "À Eva", "alternative": "À Luc", "detail": "Eva est toujours à la maison"},
+    {"id": "atelier-qualites-3", "title": "Trouver un voisin patient pour aider un débutant", "question": "Qui peut aider un débutant ?", "answer": "Marc", "alternative": "Jean", "detail": "Marc explique calmement"},
+    {"id": "atelier-qualites-4", "title": "Composer un mot de remerciement pour une voisine serviable", "question": "Pourquoi remercier la voisine ?", "answer": "Pour les courses", "alternative": "Pour le ménage", "detail": "Elle a porté les sacs"}
+  ],
+  "voisinage": [
+    {"id": "atelier-voisinage-1", "title": "Demander à un voisin de baisser la musique", "question": "Que faut-il baisser ?", "answer": "Le son de la musique", "alternative": "La lumière", "detail": "Le bébé dort"},
+    {"id": "atelier-voisinage-2", "title": "Libérer une sortie encombrée de vélos", "question": "Où déplacer les vélos ?", "answer": "Au garage", "alternative": "Devant la sortie", "detail": "La porte doit rester libre"},
+    {"id": "atelier-voisinage-3", "title": "Établir les règles du jardin commun", "question": "Que faire après le pique-nique ?", "answer": "Ramasser les déchets", "alternative": "Laisser les sacs", "detail": "Des enfants jouent ici"},
+    {"id": "atelier-voisinage-4", "title": "Expliquer les horaires autorisés pour les travaux", "question": "Quand peut-on percer le mur ?", "answer": "De dix à midi", "alternative": "Après vingt heures", "detail": "Le règlement est dans le hall"},
+    {"id": "atelier-voisinage-5", "title": "Faire respecter le tri des déchets sans créer de conflit", "question": "Où déposer les bouteilles ?", "answer": "Dans le bac à verre", "alternative": "Dans le papier", "detail": "Le bac vert est dehors"}
+  ],
+  "animaux": [
+    {"id": "atelier-animaux-1", "title": "Faire garder son chat pendant les vacances", "question": "Qui nourrit le chat cette semaine ?", "answer": "Léo", "alternative": "Anna", "detail": "Léo a les clés"},
+    {"id": "atelier-animaux-2", "title": "Préparer une fiche de promenade pour un chien", "question": "Quand sortir le chien ?", "answer": "Matin et soir", "alternative": "Seulement à midi", "detail": "La laisse est dans l’entrée"},
+    {"id": "atelier-animaux-3", "title": "Faire une annonce pour retrouver un animal perdu", "question": "Comment reconnaître le chien perdu ?", "answer": "Un collier rouge", "alternative": "Un collier bleu", "detail": "Son nom est Filou"},
+    {"id": "atelier-animaux-4", "title": "Demander l’autorisation d’adopter un lapin", "question": "À qui demander pour le lapin ?", "answer": "À la régie", "alternative": "Au facteur", "detail": "Le bail demande un accord écrit"},
+    {"id": "atelier-animaux-5", "title": "Montrer à deux enfants comment nourrir les poissons", "question": "Combien de nourriture mettre ?", "answer": "Une petite pincée", "alternative": "Deux cuillères", "detail": "Une seule personne donne à manger"}
+  ],
+  "vieClasse": [
+    {"id": "atelier-vieClasse-1", "title": "Expliquer les règles à un nouvel élève", "question": "Que faire pour parler ?", "answer": "Lever la main", "alternative": "Crier la réponse", "detail": "Chacun attend son tour"},
+    {"id": "atelier-vieClasse-2", "title": "Rédiger la charte des téléphones en classe", "question": "Où laisser son téléphone ?", "answer": "Dans le sac", "alternative": "Sur la table", "detail": "Il doit rester silencieux"},
+    {"id": "atelier-vieClasse-3", "title": "Organiser le rangement en fin de cours", "question": "Où remettre les livres ?", "answer": "Sur l’étagère", "alternative": "Sur les chaises", "detail": "Le cours est fini"},
+    {"id": "atelier-vieClasse-4", "title": "Expliquer à un binôme comment travailler en silence", "question": "Comment aider sans parler ?", "answer": "Montrer le mot", "alternative": "Lire à voix haute", "detail": "Un groupe écoute un texte"},
+    {"id": "atelier-vieClasse-5", "title": "Faire entrer un retardataire sans interrompre le cours", "question": "Par où entrer en retard ?", "answer": "Par la porte du fond", "alternative": "Par la scène", "detail": "Il reste une place au fond"}
   ]
 }
