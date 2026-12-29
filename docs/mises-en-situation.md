@@ -124,7 +124,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Vérifier la place des meubles sur un croquis | Disponible |
 | 2. La description physique | Choisir être ou avoir pour décrire | Retrouver une personne à la gare grâce à sa description | Disponible |
 | | | Décrire un enfant perdu au poste d’accueil | Disponible |
-| | | Guider un portraitiste pour dessiner un visage | Texte prêt |
+| | | Guider un portraitiste pour dessiner un visage | Disponible |
 | | | Identifier le témoin d’un incident sur une photo de groupe | Texte prêt |
 | | | Choisir un modèle de coupe et le décrire au coiffeur | Texte prêt |
 | 3. Le caractère | Exprimer une qualité avec être et avoir | Choisir un partenaire pour lire à deux | Texte prêt |
