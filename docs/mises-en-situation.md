@@ -137,8 +137,8 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Les jours | Dire le jour de la semaine | Confirmer la date d’une fête de classe | Texte prêt |
-| | | Inscrire les anniversaires sur le calendrier commun | Texte prêt |
+| 1. Les jours | Dire le jour de la semaine | Confirmer la date d’une fête de classe | Disponible |
+| | | Inscrire les anniversaires sur le calendrier commun | Disponible |
 | | | Repérer la date limite pour rendre un livre | Texte prêt |
 | | | Corriger le jour de livraison sur un bon | Texte prêt |
 | | | Trouver deux jours de congé communs | Texte prêt |

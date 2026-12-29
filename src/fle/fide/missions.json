@@ -62,8 +62,14 @@
       "transferAlt": "À la bibliothèque, une personne lit à voix haute et une autre écoute."}
   ],
   "dateInvitation": [
-    {"id": "atelier-dateInvitation-1", "title": "Confirmer la date d’une fête de classe", "question": "Quel jour est la fête ?", "answer": "Vendredi", "alternative": "Samedi", "detail": "La salle est libre dès midi"},
-    {"id": "atelier-dateInvitation-2", "title": "Inscrire les anniversaires sur le calendrier commun", "question": "Quand noter les deux anniversaires ?", "answer": "Lundi et jeudi", "alternative": "Mardi et jeudi", "detail": "Lina est née le premier jour de la semaine"},
+    {"id": "atelier-dateInvitation-1", "title": "Confirmer la date d’une fête de classe", "question": "Quel jour est la fête ?", "answer": "Vendredi", "alternative": "Samedi", "detail": "La salle est libre dès midi",
+      "scenes": ["Inès regarde l’invitation à la fête de classe.", "Elle demande à Léo quel jour aura lieu la fête.", "Léo lui montre la date dans son agenda.", "Inès confirme la date par SMS."],
+      "firstClue": "Inès est seule avec l’invitation. Elle n’a pas encore posé sa question à Léo.",
+      "transferAlt": "Une élève ajoute un deuxième anniversaire au calendrier de la classe."},
+    {"id": "atelier-dateInvitation-2", "title": "Inscrire les anniversaires sur le calendrier commun", "question": "Quand noter les deux anniversaires ?", "answer": "Lundi et jeudi", "alternative": "Mardi et jeudi", "detail": "Lina est née le premier jour de la semaine",
+      "scenes": ["Sam déroule le calendrier de la classe.", "Il demande à Nora où placer les deux anniversaires.", "Sam et Nora placent les gâteaux sur le calendrier.", "Ils vérifient ensemble le calendrier affiché au mur."],
+      "firstClue": "Sam déroule le calendrier. Les deux autocollants sont encore sur la table.",
+      "transferAlt": "Une lectrice vérifie avec la bibliothécaire la date de retour de son livre."},
     {"id": "atelier-dateInvitation-3", "title": "Repérer la date limite pour rendre un livre", "question": "Quand rendre le livre au plus tard ?", "answer": "Mercredi", "alternative": "Vendredi", "detail": "La bibliothèque ferme ensuite"},
     {"id": "atelier-dateInvitation-4", "title": "Corriger le jour de livraison sur un bon", "question": "Quel jour inscrire sur le bon ?", "answer": "Mardi", "alternative": "Jeudi", "detail": "Je travaille le jeudi"},
     {"id": "atelier-dateInvitation-5", "title": "Trouver deux jours de congé communs", "question": "Quels jours sommes-nous libres ?", "answer": "Samedi et dimanche", "alternative": "Vendredi et samedi", "detail": "Je travaille vendredi soir"}
