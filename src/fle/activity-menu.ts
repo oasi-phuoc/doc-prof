@@ -74,13 +74,14 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     const training = {subject:'vocabulaire',sequence:'a1'} as const
     const available = new Set(trainingPlan(words,training,unit).flatMap(s=>s.session!.tasks.map(t=>t.id)))
     for (const [stage,tasks] of progression) for (const [id] of tasks) {
-      if (!available.has(id)) continue
+      if (!available.has(id) || [27,28,29,33,34].includes(id)) continue
       items.push({id:'vocabulaire-'+id,label:exerciseTitle('vocabulaire',id),stage,category:'Vocabulaire',section:'Exercices',type:anchor,
         options:{part:'vocabulaire',training:{...training,ids:[id]}}})
     }
     const supplements = lessonSupplements(topic)
     for (const [id, [category, label]] of Object.entries(greetingExercises)) {
       // Les anciens compléments sont toujours lisibles dans une fiche enregistrée.
+      if (id==='gram-ex-b2-curriculum-a' && block.exerciseType!==id) continue
       if (id==='gram-ex-b2-curriculum-o' && available.has(38) && block.exerciseType!==id) continue
       if ((category==='Grammaire' || category==='Communication') && block.exerciseType!==id) continue
       const supplement = supplements.find(entry => entry.type.id === id)!

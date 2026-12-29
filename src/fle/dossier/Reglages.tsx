@@ -305,6 +305,11 @@ export function TrainingSettings({training,words,update,label,unit,draw}:{
       <NumberEntry className="pill-input" aria-label={label ? name+' · '+label : name} min={min} max={max} step={1}
         value={value} onChange={e=>set(e.currentTarget.valueAsNumber)}/>
       <button type="button" aria-label={'Ajouter une question'+suffix} disabled={value>=max} onClick={()=>set(value+1)}>+</button>
+      {training.sequence && id===3 && <div className="mode-toggle column-count-toggle" role="group" aria-label="Nombre de colonnes">
+        {([1,2] as const).map(n=><button key={n} type="button" className={(training.syllableColumns ?? 1)===n?'active':''}
+          aria-pressed={(training.syllableColumns ?? 1)===n} aria-label={n===1?'1 colonne':'2 colonnes'}
+          onClick={()=>update({syllableColumns:n})}>{n}</button>)}
+      </div>}
     </div>
   }
   return <div className="fd-editor fd-task-options">
@@ -313,10 +318,6 @@ export function TrainingSettings({training,words,update,label,unit,draw}:{
       <select value={training.textIndex ?? ''} onChange={e=>update({textIndex:e.target.value==='' ? undefined : Number(e.target.value)})}>
         <option value="">Au hasard{draw!=null && ' · '+titles[(draw+id*111)%titles.length]}</option>
         {titles.map((title,i)=><option key={i} value={i}>{i+1}. {title}</option>)}
-      </select></label>}
-    {training.sequence && id===3 && <label>Présentation des syllabes
-      <select value={training.syllableColumns ?? 1} onChange={e=>update({syllableColumns:e.target.value==='2'?2:1})}>
-        <option value="1">1 colonne</option><option value="2">2 colonnes</option>
       </select></label>}
     {training.sequence && id===17 && <label>Présentation des syllabes
       <select value={training.reconstruction ?? 'puzzle'} onChange={e=>update({reconstruction:e.target.value==='slashes'?'slashes':'puzzle'})}>

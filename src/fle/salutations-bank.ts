@@ -235,18 +235,21 @@ export const exchangeCapacity=8
 
 // La paire d’origine reste en tête. Les autres dialogues alternent les
 // registres et n’apparaissent qu’une fois, quelle que soit la quantité.
-export function completionSet(seed:number,quantity=2) {
+export function completionSet(seed:number,quantity=3) {
   const first=completionPair(seed)
   const rng=createRng(seed)
   const banks=seed%2 ? [friendly,polite] : [polite,friendly]
   const [a,b]=banks.map((list,i)=>[first[i],...shuffle(rng,list.filter(d=>d!==first[i]))])
+  const used=new Set(first.flatMap(d=>d[3]))
+  const third=a.findIndex(d=>d[3].every(word=>!used.has(word)))
+  if (third>1) [a[1],a[third]]=[a[third],a[1]]
   return a.flatMap((row,i)=>[row,b[i]]).slice(0,quantity)
 }
 
 const ranges:Partial<Record<GreetingPage,[number,number]>> = {
   observer:[5,expressionCount],relier:[6,expressionCount],ordre:[sentences.length,sentences.length],
-  completer:[2,polite.length+friendly.length],pronom:[exchangeCapacity,exchanges.length],
-  choisirSujet:[subjectChoices.length,subjectChoices.length],remplacerSujet:[7,subjectReplacements.length],
+  completer:[3,polite.length+friendly.length],pronom:[exchangeCapacity,exchanges.length],
+  choisirSujet:[subjectChoices.length,subjectChoices.length],ecrireSujet:[subjectChoices.length,subjectChoices.length],remplacerSujet:[7,subjectReplacements.length],
 }
 export function greetingRange(page:GreetingPage,quantity?:number) {
   const range=ranges[page]

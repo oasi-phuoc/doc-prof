@@ -27,10 +27,10 @@
 .gs-match p::before { left:-5.6mm; top:calc(50% - 1.1mm); }
 .gs-choices span,.gs-fill { --gs-edge:var(--fle-ink); padding:2mm 3mm; }
 .gs-choices span { background:var(--fd-soft); border:1px solid var(--gs-edge); border-radius:1.5mm; }
-.gs-illustrated { display:grid; grid-template-columns:34% 1fr; gap:3mm; align-items:center; padding:2mm 0 3mm; }
-.fle-activity .gs-illustrated img { width:100%; height:42mm; object-fit:contain; }
-.gs-illustrated .fle-dialogue-line { line-height:1.5; }
-.gs-illustrated .fle-dialogue-line + .fle-dialogue-line { margin-top:2mm; }
+.gs-illustrated { display:grid; grid-template-columns:6mm 24% 1fr; gap:2mm; align-items:center; }
+.fle-activity .gs-illustrated img { width:100%; height:33mm; object-fit:contain; }
+.gs-illustrated .fle-dialogue-line { line-height:1.3; }
+.gs-illustrated .fle-dialogue-line + .fle-dialogue-line { margin-top:.5mm; }
 .fle-activity .fle-blank.greeting-line { min-width:58mm; min-height:var(--fle-writing-space); }
 .gs-order { display:grid; gap:5mm; }
 .gs-order > div { display:grid; grid-template-columns:9mm 1fr; align-items:baseline; padding-top:4mm; }
@@ -64,3 +64,11 @@
 }
 .doc-header ~ .fle-sheet-content [data-greeting="observer"] .gs-pair img { height:20mm; }
 .doc-header ~ .fle-sheet-content .fle-dossier[data-greeting="observer"] { gap:2mm; }
+.gs-pair h3, .gs-match figcaption { text-align:center; }
+.fle-activity[data-greeting="completer"] { gap:3mm; }
+.gs-choices { gap:2mm; text-align:center; }
+.gs-choices span { padding:1mm 2mm; }
+.gs-subjects { display:grid; gap:var(--fle-question-padding,22px); }
+.gs-subjects section { display:grid; grid-template-columns:7mm 33% 1fr; align-items:baseline; gap:1mm; }
+.gs-subjects .fd-verb-choices { white-space:nowrap; padding-inline:1.5mm; }
+.gs-subjects .fle-blank { display:inline-block; min-width:28mm; }

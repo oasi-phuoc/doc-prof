@@ -96,8 +96,7 @@ function Complete({seed,correction,quantity}:{seed:number,correction:boolean,qua
     {pair.map(([title,image,lines,answers],i)=>{
       let gap=0
       return <section className="gs-fill" key={title}>
-        <h3><b className="fle-num">{i+1}.</b> {title} · {conversations[(i+seed)%2].register.toLowerCase()}</h3>
-        <div className="gs-illustrated"><img src={roleImage(image)} alt={title}/>
+        <div className="gs-illustrated"><b className="fle-num">{i+1}.</b><img src={roleImage(image)} alt={title}/>
           <div>{lines.map((line,j)=>{
             const [before,after]=line.split('~')
             const answer=after===undefined ? undefined : answers[gap++]
@@ -117,7 +116,7 @@ export function Salutations({page,correction,seed=0,quantity,index=0,selection}:
   const [title,picture,turns]=discussions[Math.abs(seed)%discussions.length]
   return <article className="fle-activity fle-dossier" lang="fr" data-unit="salutations" data-step={step} data-greeting={page}>
     {page==='sujets' && <SubjectTheory index={index}/>}
-    {(page==='choisirSujet' || page==='remplacerSujet') && <SubjectPractice quantity={quantity} replace={page==='remplacerSujet'} seed={seed} correction={correction}/>}
+    {(page==='choisirSujet' || page==='ecrireSujet' || page==='remplacerSujet') && <SubjectPractice write={page==='ecrireSujet'} quantity={quantity} replace={page==='remplacerSujet'} seed={seed} correction={correction}/>}
     {page==='politesse' && <GrammarTheory title="Tu ou vous ?"
       rule={<>Avec un professeur, je dis <b>vous</b>. C’est le registre <b>formel</b>.<br/>
         Dire « vous » à une personne, c’est le <b>vouvoiement</b>.<br/>
@@ -133,12 +132,12 @@ export function Salutations({page,correction,seed=0,quantity,index=0,selection}:
     {page==='relier' && <>
       <Consigne text="Reliez chaque expression à une image ou aux deux."/>
       <div className="gs-match">
-        <div>{conversations.map((c,i)=><figure className="gs-panel" key={c.title}>
-          <figcaption><b>{i?'B':'A'}.</b> {c.title}</figcaption>
+        <div>{conversations.map(c=><figure className="gs-panel" key={c.title}>
+          <figcaption>{c.title}</figcaption>
           <img src={'/lib/images/grammaire/fle/salutations/'+c.image+'.webp'} alt={c.title}/>
         </figure>)}</div>
         <div>{expressions(seed,quantity??6).map(({line,key})=>
-          <p key={line}>{line} {correction && <b className="fd-key">{key==='AB'?'A et B':key}</b>}</p>)}</div>
+          <p key={line}>{line} {correction && <b className="fd-key">{key==='AB'?'Les deux':key==='A'?'Professeur':'Ami'}</b>}</p>)}</div>
       </div>
     </>}
     {page==='ordre' && <Order quantity={quantity} seed={seed} correction={correction}/>}

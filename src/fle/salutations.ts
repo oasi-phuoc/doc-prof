@@ -6,11 +6,12 @@ export const greetingPages = [
   ['observer', 'Comparer deux dialogues', 'Grammaire'],
   ['relier', 'Relier les expressions aux personnes', 'Grammaire'],
   ['ordre', 'Remettre les mots dans l’ordre', 'Grammaire'],
-  ['completer', 'Compléter des dialogues', 'Grammaire'],
+  ['completer', 'Compléter les dialogues', 'Grammaire'],
   ['pronom', 'Choisir entre tu et vous', 'Grammaire'],
   ['conversation', 'Comprendre un dialogue', 'Grammaire'],
   ['sujets', 'Les pronoms sujets · Singulier et pluriel', 'Grammaire'],
   ['choisirSujet', 'Compléter avec le pronom sujet', 'Grammaire'],
+  ['ecrireSujet', 'Écrire le pronom sujet', 'Grammaire'],
   ['remplacerSujet', 'Remplacer les noms par des pronoms', 'Grammaire'],
 ] as const
 export type GreetingPage = typeof greetingPages[number][0]
@@ -19,7 +20,7 @@ export function greetingTheory(page?: GreetingPage) {
   return page === 'politesse' || page === 'sujets'
 }
 export function subjectPage(page?: GreetingPage) {
-  return page === 'sujets' || page === 'choisirSujet' || page === 'remplacerSujet'
+  return page === 'sujets' || page === 'choisirSujet' || page === 'ecrireSujet' || page === 'remplacerSujet'
 }
 
 // Les identifiants de banque restent ceux des fiches déjà enregistrées.
@@ -75,4 +76,19 @@ export const greetingExamples: Record<string,string> = {
   'au revoir':'Au revoir, à demain !', monsieur:'Bonjour, Monsieur !', madame:'Bonsoir, Madame !',
   merci:'Merci pour votre aide.', bien:'Je vais bien, merci.', oui:'Oui, ça va.', non:'Non, merci.',
   'le matin':'Le matin, je dis bonjour.', 'le soir':'Le soir, je dis bonsoir.',
+}
+
+export const greetingSituations:Record<string,[string,string,string]> = {
+  bonjour:['Vous arrivez au cours le matin. Vous saluez le professeur.','Au revoir','Bonsoir'],
+  bonsoir:['Il est 20 heures. Vous arrivez au restaurant.','Au revoir','Bonne nuit'],
+  salut:['Vous saluez un ami de manière informelle.','Bonjour, Monsieur','Enchanté'],
+  'au revoir':['Vous terminez l’échange et vous prenez congé.','Bonjour','Enchanté'],
+  monsieur:['Vous saluez un homme à l’accueil. « Bonjour, … ! »','Madame','Merci'],
+  madame:['Vous saluez une femme à l’accueil. « Bonjour, … ! »','Monsieur','Au revoir'],
+  merci:['Une personne vous aide. Vous la remerciez.','Bonsoir','Pardon'],
+  bien:['On vous demande comment vous allez. « Je vais très … »','Merci','Oui'],
+  oui:['On vous propose un café. Vous acceptez. « …, merci. »','Non','Au revoir'],
+  non:['On vous propose du thé. Vous refusez. « …, merci. »','Oui','Bonjour'],
+  'le matin':['Vous commencez le travail à 8 heures. C’est quand ?','Le soir','La nuit'],
+  'le soir':['Vous dînez à 19 heures. C’est quand ?','Le matin','À midi'],
 }

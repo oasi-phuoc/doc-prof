@@ -15,7 +15,8 @@ assert.ok(menu.items.some(item=>item.id==='objectifs'))
 const identity = fleTypes.find(t => t.topic === topic && unitFor(t) === "identite")
 const other = fleMenu(identity, {topic, exerciseType:identity.id})
 const sequence = m=>m.items.filter(item=>item.options?.training?.sequence).map(i=>i.id)
-assert.deepEqual(sequence(menu).filter(id=>!['vocabulaire-31','vocabulaire-32'].includes(id)),sequence(other))
+assert.deepEqual(sequence(menu).filter(id=>!['vocabulaire-31','vocabulaire-32','vocabulaire-51'].includes(id)),sequence(other).filter(id=>!/^vocabulaire-(27|28|29|33|34)$/.test(id)))
+assert.equal(sequence(menu).indexOf('vocabulaire-51')+1,sequence(menu).indexOf('vocabulaire-49'))
 assert.ok(['vocabulaire-31','vocabulaire-32'].every(id=>sequence(menu).includes(id)))
 assert.equal(new Set(sequence(menu)).size,sequence(menu).length)
 for (const item of menu.items) {
@@ -81,21 +82,21 @@ const configs = selectedFlePages('fle-a1',{...defaultPage('fle-a1'),...block},gr
 const sheets = buildWorksheets(configs,52)
 const headings = sheets.filter(s=>!s.isContinuation).map(s=>s.fleNumbering?.title ?? s.blocks[0].title)
 assert.deepEqual(headings,['Théorie · La politesse', ...grammar.slice(1,7).map((_,i)=>'Exercice '+(i+1)),
-  'Théorie · Les pronoms sujets','Exercice 7','Exercice 8'])
+  'Théorie · Les pronoms sujets','Exercice 7','Exercice 8','Exercice 9'])
 assert.equal(buildWorksheets([configs[3]],52)[0].fleNumbering.title,'Exercice 1')
 
 // Une sélection limitée aux banques garde les mêmes titres que le dossier complet.
 const supplements = menu.items.filter(item=>item.supplement)
 const extra = selectedFlePages('fle-a1',{...defaultPage('fle-a1'),...block},supplements.map(({id})=>({id})),()=>({}))
 const extraTitles = buildWorksheets(extra,52).filter(s=>!s.isContinuation).map(s=>s.blocks[0].title)
-assert.deepEqual(extraTitles,['Exercice 1', ...supplements.slice(1).map(s=>s.label)])
+assert.deepEqual(extraTitles,supplements.map(s=>s.label))
 assert.ok(!menu.items.some(i=>i.id==='gram-ex-b2-curriculum-o'))
 
 const { stepTitle } = load(root + '/src/fle/dossier/parcours')
 const { redrawDossier } = load(root + '/src/fle/dossier/worksheet')
 const { exchanges, roleImage, expressions, completionPair, discussions, exchangeCapacity, listeningSet } = load(root + '/src/fle/salutations-bank')
-assert.equal(grammar.length, 10)
-assert.deepEqual(grammar.slice(7).map(g=>g.section),Array(3).fill('Les pronoms sujets'))
+assert.equal(grammar.length, 11)
+assert.deepEqual(grammar.slice(7).map(g=>g.section),Array(4).fill('Les pronoms sujets'))
 assert.ok(!other.items.some(i=>/Pronoms sujet/i.test(i.section)))
 const subjects=generateFle(configs[7],42).items.map(i=>renderFace(first.lesson,i.flePage.dossier))
 assert.equal(subjects.length,2)
@@ -105,7 +106,7 @@ assert.match(subjects[1],/Je choisis le pronom sujet/)
 assert.match(subjects[1],/Par politesse/)
 assert.match(subjects[1],/Devant une voyelle/)
 for(const html of subjects) assert.match(html,/Je retiens/)
-for(const page of ['choisirSujet','remplacerSujet']) assert.notEqual(renderGreeting(page),renderGreeting(page,true))
+for(const page of ['choisirSujet','ecrireSujet','remplacerSujet']) assert.notEqual(renderGreeting(page),renderGreeting(page,true))
 assert.deepEqual(sheets.map(s=>stepTitle(s.items[0].flePage.dossier)),grammar.flatMap((g,i)=>i===7?[g.label,g.label]:[g.label]))
 assert.equal((renderFace(first.lesson,faces[1]).match(/class="fd-register"/g)||[]).length,2)
 assert.match(renderGreeting('observer'),/Bonjour, Monsieur !<br\/>.*Comment allez-vous/)
@@ -143,8 +144,8 @@ assert.ok(neutral.has('Au revoir !'))
 assert.equal(templates.size,20)
 assert.equal(illustrations.size,20)
 assert.equal(combinations.size,100)
-assert.equal(renderGreeting('completer').match(/<img /g).length,2)
-assert.equal(renderGreeting('completer').match(/class="fle-blank greeting-line"/g).length,4)
+assert.equal(renderGreeting('completer').match(/<img /g).length,3)
+assert.equal(renderGreeting('completer').match(/class="fle-blank greeting-line"/g).length,6)
 assert.equal(renderGreeting('observer').match(/class="fle-dialogue-line"/g).length,8)
 for (const [,image,turns,questions] of discussions) {
   assert.ok(existsSync(root+'/public'+roleImage(image)))
@@ -291,10 +292,11 @@ for (const [unit,verb,agreement,example] of [
     }
   }
 }
-console.log('Salutations · 2 notions, 8 exercices, 20 dialogues à compléter, 30 scènes, 4 compétences et 20 jeux de rôle vérifiés.')
+console.log('Salutations · 2 notions, 9 exercices, 20 dialogues à compléter, 30 scènes, 4 compétences et 20 jeux de rôle vérifiés.')
 console.log('Nationalités et métiers · conjugaison, accords, ordre des feuilles et corrigés vérifiés.')
 
 const {greetingRange,completionSet} = load(root+'/src/fle/salutations-bank')
+for(let i=0;i<100;i++) assert.equal(new Set(completionSet(i).flatMap(row=>row[3])).size,6)
 assert.equal(new Set(completionSet(6,20).map(d=>d[0])).size,20)
 for (const [name,pattern] of [
   ['observer',/<tbody>.*?<\/tbody>/g],['relier',/<p>/g],['ordre',/class="phrase-bubble-row"/g],

@@ -1,4 +1,4 @@
-import { greetingExamples } from '../salutations'
+import { greetingExamples, greetingSituations } from '../salutations'
 import { Consigne } from './Consigne'
 import type { Face } from '../dossier/parcours'
 import { SentenceOrder } from './SentenceOrder'
@@ -50,6 +50,14 @@ function Exercise({id,cards,correction,draw,face,offset}:{id:number,offset:numbe
   const other = mix(rows,draw+171)
   const key = (s:string)=>correction ? <b className="fd-key">{s}</b> : null
   if (id===50) return <Review greetings={face.unit==="salutations"}/>
+  if (id===51) return <div className="va-situations">{rows.map(({word},i)=>{
+    const [prompt,a,b]=greetingSituations[word]
+    const answer=word[0].toUpperCase()+word.slice(1)
+    return <div key={word}><p>{num(i)} {prompt}</p>
+      <div>{mix([a,answer,b],draw+offset+i).map(option=>
+        <span key={option}>{option}<Check checked={correction && option===answer}/></span>)}</div>
+    </div>
+  })}</div>
   if (id===49) {
     const {title,opening,transition,paragraphs,answers,ending,bank} = cloze(face.unit,cards,draw,textIndex,Math.min(face.vocabularyBatch?.length ?? quantity ?? 8,cards.length,8))
     return <div className="va-story">

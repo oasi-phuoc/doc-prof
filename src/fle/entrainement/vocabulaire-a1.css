@@ -47,7 +47,12 @@
 .va-sheet .va-voice > div { grid-template-columns:8mm minmax(0,1fr); font-size:15pt; }
 .va-sheet .va-voice[data-columns="2"] { grid-template-columns:repeat(2,minmax(0,1fr)); gap:3mm 6mm; }
 .va-sheet .va-voice[data-columns="2"] > div { gap:1mm; }
-.va-voice[data-columns="2"] .va-puzzle > span { font-size:14pt; min-width:8mm; min-height:10mm; padding:1mm 2mm 1mm 3mm; }
+.va-sheet .va-voice { flex:none; align-content:start; row-gap:2mm; }
+.va-sheet .va-voice[data-columns="2"] { row-gap:2mm; }
+.va-sheet .va-situations { display:grid; row-gap:var(--fle-question-padding,22px); }
+.va-situations p { margin-bottom:2mm; }
+.va-situations p + div { display:grid; grid-template-columns:repeat(3,1fr); }
+.va-situations p + div > span { display:grid; justify-items:center; gap:1mm; }
 .va-puzzle { display:flex; flex-wrap:wrap; gap:2mm 1mm; align-items:center; }
 .va-puzzle > span {
   --tile:var(--va-light);

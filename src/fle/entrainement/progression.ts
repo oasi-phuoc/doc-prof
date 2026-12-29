@@ -1,3 +1,4 @@
+import { greetingSituations } from '../salutations'
 import { pairs, pairedWith } from './blocs'
 import { createRng, shuffle } from '@/math/rng'
 import type { Step, Word } from '../dossier/parcours'
@@ -32,6 +33,7 @@ export const progression = [
     [32,'Passez du féminin au masculin.'],
   ]],
   ['J’utilise les mots', [
+    [51,'Cochez la bonne réponse pour chaque situation.'],
     [49,'Complétez le texte avec les mots manquants.'],
     [36,'Complétez chaque phrase avec le bon mot.'],
     [38,'Remettez les mots dans l’ordre pour faire une phrase.'],
@@ -52,6 +54,7 @@ export function groups(c:Card) {
 
 export function eligible(c:Card,id:number) {
   switch (id) {
+    case 51: return !!c.literal && Object.hasOwn(greetingSituations,c.word)
     case 5: case 7: case 9: return !!c.image
     case 11: return !!c.gloss
     case 17: return new Set(groups(c)).size > 1
@@ -67,7 +70,7 @@ export function eligible(c:Card,id:number) {
 }
 
 export const questionDefaults:Record<number,number> = {
-  3:15,5:15,7:10,9:12,11:10,17:6,21:6,22:6,27:6,28:6,29:15,31:6,32:6,33:6,34:6,36:10,38:7,40:4,48:10,49:8,
+  3:15,5:15,7:10,9:12,11:10,17:6,21:6,22:6,27:6,28:6,29:15,31:6,32:6,33:6,34:6,36:10,38:7,40:4,48:10,49:8,51:5,
 }
 function poolFor(cards:Card[],id:number,training:Training) {
   const {peer,ids} = training
