@@ -46,7 +46,7 @@ Générez quatre scènes paysage 4:3 séparément. Conservez personnages, tenues
 
 ### Intégrer une mise en situation
 
-Pour les nouvelles missions, utiliser comme repère de style la [scène d’Ana et Marc](../../public/lib/images/fle/fide/canari-2.webp). Pour chaque histoire, commencer par la scène qui réunit les interlocuteurs. Se servir de cette image pour les autres scènes et les cartes A et B. Comparer les visages, les tenues, les objets et le décor. Vérifier chaque indice par rapport au dialogue et au corrigé.
+Pour les nouvelles missions, utiliser comme repère de style la [clé au gymnase](../../public/lib/images/fle/fide/atelier-descriptionLieu-3-4.webp) et la [scène d’Ana et Marc](../../public/lib/images/fle/fide/canari-2.webp). Pour chaque histoire, commencer par la scène qui réunit les interlocuteurs. Se servir de cette image pour les autres scènes et les cartes A et B. Comparer les visages, les tenues, les objets et le décor. Vérifier chaque indice par rapport au dialogue et au corrigé.
 
 Conserver les huit originaux dans un dossier hors du site. Les nommer avec l’identifiant suivi de `-1.png`, `-2.png`, `-3.png`, `-4.png`, `-a.png`, `-b.png`, `-c.png` et `-transfert.png`. Le script ci-dessous liste les missions encore en texte seul. Avec un identifiant et un dossier, il vérifie les formats et les doublons, produit les WebP avec ImageMagick et inscrit les empreintes par niveau avant d’activer la mission.
 
