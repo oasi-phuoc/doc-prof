@@ -4,6 +4,8 @@ import type { TcfCeExercise } from '@/tcf/types'
 import { writingBank, type Ecrit } from '../ecriture/bank'
 import { readingBank } from '../lectures/bank'
 import { scenarios } from '../scenarios/scenes'
+import { invitationTasks } from './invitations'
+import { timeTasks } from './temps'
 import { descriptionTasks } from './description'
 import { occupations } from './metiers'
 import { introductions } from './faire-connaissance'
@@ -66,8 +68,8 @@ function reply(id:string):Assignment {
 
 const readingList=linked(readings,reading)
 const writingList=linked(replies,reply)
-const assignments:Record<string,Assignment[]>={salutations:greetings,metiers:occupations,...introductions,...descriptionTasks}
-const additions=(unit:string)=>assignments[unit] ?? writingList(unit)
+const assignments:Record<string,Assignment[]>={salutations:greetings,metiers:occupations,...introductions,...descriptionTasks,...timeTasks,...invitationTasks}
+const additions=(unit:string)=>[...writingList(unit),...(assignments[unit] ?? [])]
 export function extraReading(unit:string,index:number) {
   const offset=index-(readingBank(unit) ?? scenarios(unit)).length
   return offset<0 ? undefined : readingList(unit)[offset]
@@ -92,4 +94,22 @@ export function writtenChoices(unit:string,part:string) {
   const entries=base.map(([title,text])=>({title,genre:read?originalLayout(title,text).genre:'situation' as const}))
   return entries.concat(read?readingList(unit).map(({title,genre})=>({title,genre})):
     additions(unit).map(({row,genre})=>({title:row[0],genre})))
+}
+
+// Intercaler les formats dans une série sans renuméroter les supports enregistrés.
+// Le premier exercice reste celui que l’enseignant a choisi.
+export function writtenOrder(unit:string,part:'CE'|'PE',start:number) {
+  const rows=writtenChoices(unit,part)
+  const groups=new Map<Genre,number[]>()
+  for(let i=0;i<rows.length;i++) {
+    const index=(start+i)%rows.length
+    const genre=rows[index].genre
+    if(!groups.has(genre)) groups.set(genre,[])
+    groups.get(genre)!.push(index)
+  }
+  const order:number[]=[]
+  for(let round=0;order.length<rows.length;round++) {
+    for(const indices of groups.values()) if(round<indices.length) order.push(indices[round])
+  }
+  return order
 }

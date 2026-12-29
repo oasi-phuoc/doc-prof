@@ -3,6 +3,7 @@ import { blockFromPage } from '@/math/page-model'
 import { fleActivity } from '@/fle/catalog'
 import { fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
 import { readingBank, readingFormats, type formats } from '@/fle/lectures/bank'
+import { extraReading, writtenOrder } from '@/fle/documents'
 import { scenarioCount } from '@/fle/scenarios/count'
 import { fleResources } from '@/fle/generate'
 import { documentsFor, listeningOrder } from '@/fle/co/media'
@@ -165,7 +166,11 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     }
     if (id === 'CE' && scenario != null) {
       const lecture = readingBank(menu.unit)?.[scenario]
-      if (lecture) {
+      const supplement = extraReading(menu.unit,scenario)
+      if (supplement) {
+        const size = supplement.source.questions.filter(q=>q.type_reponse==='qcm_texte').length
+        config.tcfFormModes = format==='lignes' || format==='qcm_texte' ? Array(size).fill(format) : undefined
+      } else if (lecture) {
         const mode = readingFormats(menu.unit).find(f=>f===format)
         config.tcfFormModes = mode ? Array(lecture.length-3).fill(mode) : undefined
       }
@@ -218,8 +223,13 @@ export function comprehensionPicks(menu:FleMenu, block:ExerciseBlock, skill:NonN
     if (options) {
       if (skill !== 'CO') {
         const start = block.fleDossier?.scenario ?? block.fleDossier?.track ?? 0
-        const total = scenarioCount(menu.unit || menu.topic, skill)
-        for (let i=0; i<total; i++) picks.push({id,scenario:(start+i)%total})
+        const unit = menu.unit || menu.topic
+        if (skill==='PE' || skill==='CE') {
+          for (const scenario of writtenOrder(unit,skill,start)) picks.push({id,scenario})
+        } else {
+          const total = scenarioCount(unit,skill)
+          for (let i=0; i<total; i++) picks.push({id,scenario:(start+i)%total})
+        }
         if (skill==='PO' && menu.unit!=='salutations') {
           if (block.fleDossier?.part==='PO' && block.fleDossier.scenario==null) picks.unshift({id})
           else picks.push({id})

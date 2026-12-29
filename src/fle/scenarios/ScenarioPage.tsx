@@ -1,3 +1,4 @@
+import { monthImages } from '../ecriture/a1/mois'
 import { Document } from '../documents/Document'
 import { extraReading, extraWriting, labels, originalLayout } from '../documents'
 import { greetingArt } from '../salutations-texts'
@@ -70,7 +71,8 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
   const source = document ?? writing
   // Certaines PE ont un support indépendant de la lecture du même numéro.
   const linked = writing && readingBank(unit)?.[index]?.[0] === writing[0]
-  const illustration = task ? task.image : other ? undefined : unit==='salutations' ? greetingArt(index) : source && (document || linked) && readingScene(source[0])
+  const monthImage=writing && unit==='mois' ? monthImages[writing[0]] : undefined
+  const illustration = task ? task.image : other ? undefined : monthImage ? monthImage : unit==='salutations' ? greetingArt(index) : source && (document || linked) && readingScene(source[0])
   const advanced = options.advanced
   const scene = source || other ? undefined : production(scenarios(unit)[index],advanced)
   const title = other?.title ?? source?.[0] ?? scene!.title
@@ -79,23 +81,28 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
   const reading = part === 'CE'
   const singleVersion=other || (task && task.row[3]===task.row[5])
   const levelLabel = singleVersion ? labels[layout.genre] : source ? (advanced ? 'Avancé' : 'Facile') : (advanced ? 'Écrit renforcé' : 'Écrit standard')
-  return <article className="fle-activity fle-dossier fle-scenario" data-step={part} data-unit={unit} data-scenario={index} lang="fr">
+  const facsimile=task || monthImage || (layout.genre!=='situation' && layout.genre!=='dialogue')
+  const clock=writing?.[7] && <img className="fd-writing-clock"
+    src={`/lib/images/grammaire/fle/supports/horloge-${writing[7]}.webp`}
+    alt="Lisez la petite aiguille bleue pour les heures et la grande aiguille orange pour les minutes."/>
+  return <article className="fle-activity fle-dossier fle-scenario" data-step={part} data-unit={unit} data-scenario={index} data-document={facsimile ? layout.genre : undefined} lang="fr">
     <header><b>{parts[part]}</b>{correction && <span>Corrigé</span>}</header>
-    <h2>{title}</h2>
-    <b className="fd-level">Situation {index+1} · {levelLabel}</b>
-    <Document layout={layout} title={title} text={content}>
+    {facsimile ? <div className="fd-document-heading"><h2>{title}</h2>
+      <b className="fd-level">Situation {index+1} · {levelLabel}</b></div> : <>
+      <h2>{title}</h2>
+      <b className="fd-level">Situation {index+1} · {levelLabel}</b>
+    </>}
+    <Document layout={layout} title={title} text={content} attachment={clock}>
       {illustration && <img className="fd-reading-scene" src={illustration[0]} alt={illustration[1]}/>}
       {document && unit === 'heureInvitation' && <ReadingClock {...heureInvitation[index]}/>}
-      {writing?.[7] && <img className="fd-writing-clock"
-        src={`/lib/images/grammaire/fle/supports/horloge-${writing[7]}.webp`}
-        alt="Lisez la petite aiguille bleue pour les heures et la grande aiguille orange pour les minutes."/>}
+      {clock}
       {reading && unit==='salutations' && content.includes(' — ') ? <span className="gs-speakers">{content.split('\n').map((line,i)=>{
         const [speaker,text]=line.replace(/(\d) h\b/g,'$1\u00a0h').split(' — ')
         return <span key={i}><b>{speaker}</b><span>–</span><span>{text}</span></span>
       })}</span> : content}
     </Document>
     {writing ? <Writing task={writing[advanced ? 5 : 3]} response={writing[advanced ? 6 : 4]}
-      lines={task && task.row[3]===task.row[5] ? (unit.startsWith('fle-b1-') ? 14 : 10) : undefined}
+      lines={task && task.row[3]===task.row[5] ? (unit.startsWith('fle-b1-') ? 12 : 8) : (task || monthImage) && advanced ? 8 : undefined}
       advanced={!!advanced} correction={correction}/> : other ? <>
       <p className="fle-instruction"><b>Lisez</b> le document. <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
       <FleQuestions pool={scenePool(unit,index,false)} selection={options.questions} correction={correction}/>

@@ -4,11 +4,12 @@ const {createElement}=require('react')
 const {renderToStaticMarkup}=require('react-dom/server')
 const {root,load}=require('./gattegno-loader.cjs')
 const get=path=>load(root+'/src/fle/'+path)
-const {extraWriting,extraReading,writtenChoices}=get('documents')
+const {extraWriting,extraReading,writtenChoices,writtenOrder}=get('documents')
 const {scenarioCount}=get('scenarios/count')
 const {ScenarioPage}=get('scenarios/ScenarioPage')
 const {scenePool}=get('comprehension/scenarios')
 const {writingVersion}=get('ecriture/bank')
+const {mois,monthImages}=get('ecriture/a1/mois')
 const units=Object.keys(get('fide/propositions.json'))
 const readings=new Set(), writings=new Set(), formats=new Set()
 const render=(unit,part,scenario,correction,advanced=false)=>{
@@ -20,6 +21,13 @@ for (const unit of units) {
   for (const part of ['CE','PE']) {
     const rows=writtenChoices(unit,part)
     assert.equal(scenarioCount(unit,part),rows.length)
+    for(const start of [0,rows.length-1]) {
+      const order=writtenOrder(unit,part,start)
+      assert.equal(order[0],start,unit)
+      assert.deepEqual([...order].sort((a,b)=>a-b),rows.map((_,i)=>i),unit)
+      const types=new Set(rows.map(r=>r.genre))
+      assert.equal(new Set(order.slice(0,types.size).map(i=>rows[i].genre)).size,types.size,unit)
+    }
     const distinct=new Set()
     rows.forEach(({title,genre},i)=>{
       const key=unit+'/'+part+'/'+i
@@ -57,6 +65,7 @@ for (const unit of units) {
       assert.doesNotMatch(student,/undefined|\[object Object\]/,key)
       if (genre!=='situation') assert.ok(student.includes('data-format="'+genre+'"'),key)
       if (task) {
+        if(task.row[7]) assert.ok(student.includes('horloge-'+task.row[7]+'.webp'),key)
         assert.doesNotMatch(student,/Exemple de réponse/,key)
         assert.match(teacher,/Exemple de réponse/,key)
         assert.ok(render(unit,part,i,true,true).includes('Exemple de réponse'),key)
@@ -64,10 +73,19 @@ for (const unit of units) {
     })
   }
 }
-for (const unit of ['salutations','identite','nationalites','metiers','descriptionLieu','portrait','caractere']) {
+for (const unit of ['salutations','identite','nationalites','metiers','descriptionLieu','portrait','caractere','dateInvitation','mois','saisons','heureInvitation','a1-l03','buffet','adresse','logements']) {
   const items=writtenChoices(unit,'PE')
   for(const genre of ['situation','mail','sms'])assert.ok(items.filter(item=>item.genre===genre).length>=10,unit+'/'+genre)
 }
+assert.equal(mois.length,20)
+assert.equal(new Set(Object.values(monthImages).map(([src])=>src)).size,20)
+mois.forEach(([title,,context,,model],i)=>{
+  const [src]=monthImages[title]
+  assert.ok(fs.existsSync(root+'/public'+src),title)
+  const student=render('mois','PE',i,false,true)
+  assert.ok(student.includes(src) && student.includes(context),title)
+  assert.ok(render('mois','PE',i,true).includes(model),title)
+})
 for(const type of ['advert','news','notice','mail','sms','announcement'])assert.ok(formats.has(type),type)
 assert.match(render('salutations','CE',10,false),/Messages envoyés/)
 assert.match(render('salutations','CE',0,false),/gs-speakers/)

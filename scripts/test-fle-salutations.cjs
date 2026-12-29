@@ -9,7 +9,7 @@ const first = fleTypes.find(t => t.topic === topic)
 const block = {topic, exerciseType:first.id}
 const menu = fleMenu(first, block)
 assert.deepEqual([...menu.units.keys()].slice(0, 2), ["salutations", "identite"])
-assert.equal(menu.items.filter(item => item.category === 'Communication').length, 4)
+assert.deepEqual(menu.items.filter(item => item.category === 'Communication').map(item=>item.id), ['CO','CO2','CE','PO','PO2','PE'])
 assert.ok(menu.items.some(item=>item.guide))
 assert.ok(menu.items.some(item=>item.id==='objectifs'))
 const identity = fleTypes.find(t => t.topic === topic && unitFor(t) === "identite")
@@ -111,12 +111,13 @@ assert.deepEqual(sheets.map(s=>stepTitle(s.items[0].flePage.dossier)),grammar.fl
 assert.equal((renderFace(first.lesson,faces[1]).match(/class="fd-register"/g)||[]).length,2)
 assert.match(renderGreeting('observer'),/Bonjour, Monsieur !<br\/>.*Comment allez-vous/)
 assert.equal(renderGreeting('relier').match(/<p>/g).length,10)
-assert.match(renderToStaticMarkup(createElement(Salutations,{page:'ordre',correction:false,quantity:17})),/gs-mark">\?/)
-assert.match(renderToStaticMarkup(createElement(Salutations,{page:'ordre',correction:false,quantity:17})),/gs-mark">\./)
 const { PHRASE_COLORS } = load(root + '/src/francais/phrase-banks')
 const order = renderToStaticMarkup(createElement(Salutations,{page:'ordre',correction:false,quantity:17}))
+assert.doesNotMatch(order,/gs-mark|>\s*[,.?!]\s*<\/span>/)
+assert.match(order,/\p{L}\u202f\?<\/span>/u)
+assert.match(order,/\p{L}\.<\/span>/u)
 for (const [word,category] of [['vas','verbe'],['allez','verbe'],['-tu','pronom'],['-vous','pronom']]) {
-  assert.match(order,new RegExp('data-category="'+category+'" style="background-color:'+PHRASE_COLORS[category]+'[^>]+>'+word+'</span>'))
+  assert.match(order,new RegExp('data-category="'+category+'" style="background-color:'+PHRASE_COLORS[category]+'[^>]+>'+word+'(?:\\u202f[!?]|[.,])?</span>'))
 }
 assert.doesNotMatch(order,/>vas-tu<|>allez-vous</)
 const templates = new Set()
@@ -212,25 +213,32 @@ for (let draw=0;draw<discussions.length;draw++) {
 const { comprehensionPicks } = load(root + '/src/components/generator/fle-selection')
 const { scenarioPlay } = load(root + '/src/fle/dossier/RoleCards')
 const skills = ['CO','CE','PO','PE'].map(skill=>comprehensionPicks(menu,block,skill))
-assert.deepEqual(skills.map(picks=>picks.length), [1,7,20,4])
+const { writtenChoices }=load(root+'/src/fle/documents')
+const { listeningOrder }=load(root+'/src/fle/co/media')
+assert.deepEqual(skills.map(picks=>picks.length), [listeningOrder('salutations').length,writtenChoices('salutations','CE').length,20,30])
+assert.deepEqual(comprehensionPicks(menu,block,'PO2').length,10)
+assert.equal(comprehensionPicks(menu,block,'CO2').length,6)
 for (const seed of [12,13]) {
   const {clips,pictures} = listeningSet(seed)
   assert.equal(new Set(clips.map(c=>c.src)).size,4)
   assert.equal(new Set(pictures).size,6)
   for (const c of clips) {
-    assert.ok(pictures.includes(c.art))
+    assert.ok(pictures.includes(c.image))
     assert.ok(existsSync(root+'/public'+c.src))
   }
-  for (const art of pictures) assert.ok(existsSync(root+'/public/lib/images/tcf/co/scenes/ecoutes-a1/'+art+'.webp'))
+  for (const art of pictures) assert.ok(existsSync(root+'/public'+art))
 }
 for (const pick of [...skills[1],...skills[3]]) for (const advanced of [false,true]) {
   const [page]=selection([{...pick,advanced}])
   const face=generateFle(page,42).items[0].flePage.dossier
   const render=correction=>renderToStaticMarkup(createElement(ScenarioPage,{face,level:'A1',correction}))
   const student=render(false)
-  assert.equal(student.includes('class="gs-speakers"'),face.part==='CE')
-  assert.match(student,/class="fd-reading-scene"/)
-  if(face.part==='CE')assert.equal(student.match(/<span>–<\/span>/g).length,pick.scenario>=4?8:advanced?7:4)
+  const { genre }=writtenChoices('salutations',face.part)[pick.scenario]
+  const dialogue=face.part==='CE' && genre==='dialogue'
+  assert.equal(student.includes('class="gs-speakers"'),dialogue)
+  if (dialogue || genre==='situation') assert.match(student,/class="fd-reading-scene"/)
+  else assert.ok(student.includes('data-format="'+genre+'"'))
+  if(dialogue) assert.equal(student.match(/<span>–<\/span>/g).length,pick.scenario>=4?8:advanced?7:4)
   assert.notEqual(student,render(true))
 }
 for (const pick of skills[2]) {
