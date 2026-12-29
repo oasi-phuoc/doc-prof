@@ -84,8 +84,14 @@
       "transferAlt": "Inès et Léo affichent l’invitation à la fête de classe."}
   ],
   "mois": [
-    {"id": "atelier-mois-1", "title": "Choisir le mois des vacances avec un ami", "question": "Quand partons-nous ensemble ?", "answer": "En août", "alternative": "En juin", "detail": "Les examens finissent en juillet"},
-    {"id": "atelier-mois-2", "title": "Confirmer le mois de début du cours", "question": "Quand commence le cours ?", "answer": "En septembre", "alternative": "En octobre", "detail": "Les inscriptions ferment en août"},
+    {"id": "atelier-mois-1", "title": "Choisir le mois des vacances avec un ami", "question": "Quand partons-nous ensemble ?", "answer": "En août", "alternative": "En juin", "detail": "Les examens finissent en juillet",
+      "scenes": ["Inès prend une brochure devant l’agence de voyages.", "À la terrasse du café, elle demande à Léo quand ils peuvent partir.", "Léo ouvre son agenda et lui montre la date de fin des examens.", "Inès confirme leur départ par SMS."],
+      "firstClue": "La brochure est encore dans le présentoir. Inès n’a pas encore rejoint Léo au café.",
+      "transferAlt": "Nora montre à Sam la date de début du cours sur le calendrier de l’école."},
+    {"id": "atelier-mois-2", "title": "Confirmer le mois de début du cours", "question": "Quand commence le cours ?", "answer": "En septembre", "alternative": "En octobre", "detail": "Les inscriptions ferment en août",
+      "scenes": ["Sam ouvre la porte de la salle de cours. Elle est vide.", "Il demande à Nora quand commence le cours.", "Nora ouvre le classeur rouge et lui montre la date.", "Sam s’installe à une table et envoie un courriel de confirmation."],
+      "firstClue": "Sam est encore à la porte. Il ne sait pas pourquoi la salle est vide.",
+      "transferAlt": "Yara compare la brochure avec le calendrier affiché à l’entrée de la piscine."},
     {"id": "atelier-mois-3", "title": "Vérifier les mois d’ouverture de la piscine", "question": "Quand la piscine ouvre-t-elle ?", "answer": "De mai à septembre", "alternative": "De mars à juin", "detail": "Elle ferme en octobre"},
     {"id": "atelier-mois-4", "title": "Décaler une visite au mois suivant", "question": "La visite de mars est reportée à quand ?", "answer": "En avril", "alternative": "En mai", "detail": "On décale seulement d’un mois"}
   ],
