@@ -10,13 +10,13 @@ Le fil rouge part de quatre illustrations à remettre en ordre. Les élèves cho
 
 ## Écouter une scène
 
-Sur les feuilles d’écoute équipées d’un code QR, ouvrir le lecteur ou scanner le code. Le lecteur fait entendre deux fois le dialogue. Les cinq questions portent sur le même échange. La dernière page du plan de cours donne le texte à lire à deux voix si la classe travaille hors ligne. Pour la dictée, l’enseignant lit séparément les trois éléments indiqués.
+Sur les feuilles d’écoute équipées d’un code QR, ouvrir le lecteur ou scanner le code. Le lecteur fait entendre deux fois le dialogue. Les cinq questions portent sur le même échange. La dernière page du plan de cours donne le texte à lire en répartissant les rôles si la classe travaille hors ligne. Pour la dictée, l’enseignant lit séparément les trois éléments indiqués.
 
 Dans le catalogue audio, choisir FLE puis « Mise en situation » pour retrouver les dialogues, les transcriptions et les réponses. La mention « À remplacer par ElevenLabs » identifie les enregistrements provisoires produits localement à 70 % de la vitesse normale.
 
 ## Utiliser la liste
 
-Chaque sous-thème propose jusqu’à cinq tâches, parcours existant compris. Les lignes « À concevoir » sont des pistes pour le cours. Les mentions « Disponible » et « Texte prêt » indiquent les parcours utilisables. Avec « Texte prêt », les quatre scènes sont à lire et les cartes portent une lettre en attendant les illustrations. Le guide contient le dialogue à lire à deux voix.
+Chaque sous-thème propose jusqu’à cinq tâches, parcours existant compris. Les lignes « À concevoir » sont des pistes pour le cours. Les mentions « Disponible » et « Texte prêt » indiquent les parcours utilisables. Avec « Texte prêt », les quatre scènes sont à lire et les cartes portent une lettre en attendant les illustrations. Le guide contient le dialogue à lire en répartissant les rôles.
 
 Choisir une tâche et répartir les rôles. Chaque partenaire dispose d’une information utile à l’autre. Préparer les mots du sous-thème et une phrase avec le point de grammaire indiqué. Jouer la scène, puis vérifier ensemble le résultat concret.
 

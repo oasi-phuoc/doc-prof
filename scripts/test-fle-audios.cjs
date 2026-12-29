@@ -204,6 +204,8 @@ test('Ateliers · deux écoutes, QR permanent et cinq réponses du guide', () =>
     const key='mission.'+id
     assert.deepEqual(audioGroup(key).tracks,[src,src])
     const {listening}=scenarios[id]
+    const names=new Set(listening.script.split('\n').filter(s=>s.includes(' — ')).map(s=>s.split(' — ')[0]))
+    assert.equal(local.clips.find(clip=>clip.src===src).voice.split(' et ').length,names.size,id)
     const [block]=details[src].blocks
     assert.equal(block.id,id)
     assert.equal(block.title,label)

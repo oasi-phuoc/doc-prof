@@ -68,7 +68,13 @@ function add(kind,item,name){
   const mixed=tags.provider==='Piper' && tags.model==='fr_FR-siwis-medium et fr_FR-tom-medium'
     && tags.voice==='siwis et tom'
   const male=kind==='co' && tags.provider==='Piper' && tags.model==='fr_FR-tom-medium' && tags.voice==='tom'
-  if(!(item.dialogue ? pair || mixed : local || male) || !(+duration>0.5) || tags.title!==item.label || tags.status!=='À remplacer'
+  const speakers=kind==='mission' ? new Set(item.text.split('\n').filter(line=>line.includes(' — ')).map(line=>line.split(' — ')[0])).size : 2
+  const cast=(speakers===3 || speakers===4) && tags.provider==='Kokoro et Piper'
+    && tags.model==='kokoro-v1.0 et fr_FR-siwis-medium et fr_FR-tom-medium'+(speakers===4?' et fr_FR-upmc-medium':'')
+    && tags.voice==='ff_siwis et siwis et tom'+(speakers===4?' et upmc-0':'')
+    && (speakers!==4 || tags.comment?.includes('CC BY-SA 4.0'))
+  const dialogue=speakers===2 ? pair || mixed : cast
+  if(!(item.dialogue ? dialogue : local || male) || !(+duration>0.5) || tags.title!==item.label || tags.status!=='À remplacer'
     || tags.speed!=='0.7' || tags.replacement!=='ElevenLabs V4'){
     throw Error('Durée ou métadonnées invalides · '+source)
   }

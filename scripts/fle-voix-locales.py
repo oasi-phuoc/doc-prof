@@ -22,6 +22,10 @@ Vérifier les noms, les heures et les nombres avant import.
 Pour un atelier illustré, utiliser --kind mission pour la liste et l’import.
 Les étiquettes de locuteur et les indications de jeu restent dans le guide.
 Le lecteur compose les deux écoutes à partir d’une seule prise.
+Pour trois ou quatre personnages, fournir --tom et --kokoro, puis par
+exemple --roles '{"Nora":"ff_siwis","Madame Roy":"siwis","Sam":"tom"}'.
+Pour une quatrième voix, ajouter --upmc fr_FR-upmc-medium.onnx et attribuer
+« upmc-0 » à un rôle. La piste crédite le corpus UPMC et sa licence.
 
   npm run audio:index
   node --test scripts/test-fle-audios.cjs
@@ -42,6 +46,8 @@ from piper_tts.config import PiperConfig
 
 MODEL = "fr_FR-siwis-medium"
 TOM = "fr_FR-tom-medium"
+UPMC = "fr_FR-upmc-medium"
+UPMC_CREDIT = "UPMC Jessica Voice Data · https://github.com/marytts/upmc-jessica-data · synthèse à 70 % · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
 TOM_CREDIT = "Piper fr_FR-tom-medium · voix de synthèse"
 CREDIT = "SIWIS French Speech Synthesis Database · CC BY 4.0 · https://datashare.is.ed.ac.uk/handle/10283/2353"
 
@@ -90,12 +96,25 @@ def load_second_voice(directory):
 
 def synthesize(voice, words, model):
     config = SynthesisConfig(noise_scale=0.32, noise_w_scale=0.28, length_scale=1.0) if model == TOM else None
+    if model == UPMC:
+        config = SynthesisConfig(speaker_id=0, noise_scale=0.55, noise_w_scale=0.50, length_scale=1.2)
     return voice.synthesize(words, config)
 
 
-def dialogue(text, voice, second, inverse, mixed):
+def dialogue(text, voice, second, inverse, mixed, cast=None):
     audio = []
+    pause = 6200
     for index, line in enumerate(text.splitlines()):
+        if cast:
+            if re.fullmatch(r"\[.+\]", line):
+                pause = 24000
+                continue
+            name, _, line = line.partition(" — ")
+            model, reader = cast[name]
+        else:
+            other = index % 2 == (0 if inverse else 1)
+            model = (TOM if mixed else "kokoro") if other else MODEL
+            reader = second if other else voice
         words = line.removeprefix("— ").strip().replace("’", "'").replace("«", "").replace("»", "")
         words = re.sub(r"\bdos\b", "dô", words)
         words = words.replace("badge", "badje")
@@ -113,7 +132,9 @@ def dialogue(text, voice, second, inverse, mixed):
             words = words.replace("Et Kim,", "Et, Kime,").replace("peux écrire", "peu écrire")
             words = words.replace("la carte du groupe", "la carte, du groupe").replace("la carte ensemble", "la carte, ensemble")
             words = words.replace("moi samedi", "moi sameudi")
-        other = index % 2 == (0 if inverse else 1)
+        if cast:
+            words = re.sub(r"\bLin\b", "Lyne", words).replace("Diaz", "Diaze")
+            words = spoken(words).replace("À demain, Nora", "A demain, Nora")
         if mixed:
             # Distinguer les trois lettres et éviter les liaisons parasites.
             words = words.replace("SMS", "ès èm ès").replace("un ès", "un, ès")
@@ -122,18 +143,29 @@ def dialogue(text, voice, second, inverse, mixed):
             words = words.replace("dans le hall", "dans le, hol").replace("Il y a", "Il ya")
             words = words.replace("un pull bleu", "un pulle, bleu").replace("peux avoir", "peu avoir")
             words = words.replace("Jeudi ?", "Jeu-di ?").replace("ferment en août", "ferme en août")
-        if other and not mixed:
-            samples, rate = second.create(words, voice="ff_siwis", lang="fr-fr", trim=True)
+        if model == "kokoro":
+            phrases = re.split(r"(?<=[.!?]) ", words) if cast else [words]
+            chunks = []
+            for part in phrases:
+                samples, rate = reader.create(part, voice="ff_siwis", lang="fr-fr", trim=True)
+                if chunks:
+                    chunks.append(np.zeros(int(rate * 0.24), dtype="float32"))
+                chunks.append(samples)
+            samples = np.concatenate(chunks)
         else:
-            reader = second if other else voice
             rate = reader.config.sample_rate
             # Laisser entendre le I de « Rossi » avant « Il manque un S ».
             chunks = []
-            for part in re.split(r"(?<=\]\]\.) ", words):
+            if model == UPMC:
+                words = words.replace("avec Lina !", "avec, [[lˈina]] !")
+                parts = re.split(r"(?<=affiche,) ", words)
+            else:
+                parts = re.split(r"(?<=\]\]\.) ", words)
+            for part in parts:
                 if chunks:
                     chunks.append(np.zeros(int(rate * 0.45), dtype="float32"))
                 chunks.extend(p.audio_float_array for p in synthesize(
-                    reader, spoken(part) if mixed else part, TOM if other else MODEL
+                    reader, spoken(part) if mixed and not cast else part, model
                 ))
             samples = np.concatenate(chunks)
         if rate != 24000:
@@ -146,7 +178,8 @@ def dialogue(text, voice, second, inverse, mixed):
         if not np.isfinite(peak) or peak < 0.005:
             raise ValueError(f"Réplique vide · {line}")
         if audio:
-            audio.append(np.zeros(6200, dtype="float32"))
+            audio.append(np.zeros(pause, dtype="float32"))
+            pause = 6200
         audio.append(samples * (0.72 / peak))
     return np.concatenate(audio)
 
@@ -165,7 +198,7 @@ def conversation(item):
     return "\n".join("— " + words for _, _, words in lines)
 
 
-def render(item, output, voice, second, inverse, model, mixed):
+def render(item, output, voice, second, inverse, model, mixed, cast=None):
     text = item["text"]
     name = hashlib.sha256(text.encode()).hexdigest()[:20] + ".mp3"
     if name != item["name"]:
@@ -173,9 +206,9 @@ def render(item, output, voice, second, inverse, model, mixed):
     target = output / name
     if target.exists():
         raise FileExistsError(target)
-    if second:
+    if cast or second:
         rate = 24000
-        samples = dialogue(conversation(item), voice, second, inverse, mixed)
+        samples = dialogue(text if cast else conversation(item), voice, second, inverse, mixed, cast)
     else:
         rate = voice.config.sample_rate
         audio = []
@@ -193,7 +226,15 @@ def render(item, output, voice, second, inverse, model, mixed):
         "artist": "Piper " + MODEL, "language": "fra", "provider": "Piper", "model": MODEL,
         "voice": "siwis", "speed": "0.7", "replacement": "ElevenLabs V4", "comment": CREDIT,
     }
-    if mixed:
+    if cast:
+        tags.update(artist="Kokoro et Piper", provider="Kokoro et Piper",
+                    model="kokoro-v1.0 et " + MODEL + " et " + TOM,
+                    voice="ff_siwis et siwis et tom", comment=CREDIT + " · " + TOM_CREDIT)
+        if len(cast) == 4:
+            tags["model"] += " et " + UPMC
+            tags["voice"] += " et upmc-0"
+            tags["comment"] += " · " + UPMC_CREDIT
+    elif mixed:
         tags.update(artist="Piper", model=MODEL + " et " + TOM, voice="siwis et tom",
                     comment=CREDIT + " · " + TOM_CREDIT)
     elif model == TOM:
@@ -224,21 +265,34 @@ def main():
     parser.add_argument("model", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--ids", required=True, nargs="+", help="Identifiants relus pour ces voix.")
-    partner = parser.add_mutually_exclusive_group()
-    partner.add_argument("--tom", type=Path, help="Voix masculine du dialogue, fr_FR-tom-medium.onnx.")
-    partner.add_argument("--kokoro", type=Path, help="Dossier de la seconde voix pour les dialogues.")
+    parser.add_argument("--tom", type=Path, help="Voix masculine du dialogue, fr_FR-tom-medium.onnx.")
+    parser.add_argument("--kokoro", type=Path, help="Dossier de la seconde voix pour les dialogues.")
+    parser.add_argument("--upmc", type=Path, help="Quatrième voix du dialogue, fr_FR-upmc-medium.onnx.")
+    parser.add_argument("--roles", type=json.loads, help="Objet JSON associant chaque rôle à une voix.")
     parser.add_argument("--inverse", action="store_true", help="Confier la première réplique à la seconde voix.")
     args = parser.parse_args()
     model = TOM if args.model.name == TOM + ".onnx" else MODEL
     if model == TOM and (args.kokoro or args.tom):
         parser.error("Pour un dialogue, indiquer SIWIS comme modèle principal et --tom comme seconde voix.")
+    if args.roles is not None:
+        voices = {"siwis", "ff_siwis", "tom"} | ({"upmc-0"} if args.upmc else set())
+        if (not args.tom or not args.kokoro or args.inverse or not isinstance(args.roles, dict)
+                or len(args.roles) != len(voices) or set(args.roles.values()) != voices):
+            parser.error("Attribuer chaque voix une seule fois et fournir les modèles correspondants.")
+    elif args.upmc or (args.tom and args.kokoro):
+        parser.error("Pour trois ou quatre voix, préciser --roles.")
     rows = {r["id"]: r for r in json.loads(args.inventory.read_text(encoding="utf8"))}
     # Les dialogues doivent avoir des répliques alternées, sans noms lus.
     for key in args.ids:
         row = rows[key]
         if not row["missing"] or row["kind"] not in ("mot", "titre", "co", "mission"):
             parser.error(f"Piste indisponible · {key}")
-        if args.kokoro or args.tom:
+        if args.roles:
+            lines = [s.partition(" — ") for s in row["text"].splitlines() if not re.fullmatch(r"\[.+\]", s)]
+            if (row["kind"] != "mission" or not row.get("illustrated") or
+                    {name for name, _, _ in lines} != set(args.roles) or any(not s for _, _, s in lines)):
+                parser.error(f"Distribution à vérifier · {key}")
+        elif args.kokoro or args.tom:
             lines = conversation(row).splitlines()
             if not row.get("dialogue") or len(lines) < 2 or not all(s.startswith("— ") for s in lines):
                 parser.error(f"Dialogue à vérifier · {key}")
@@ -247,8 +301,16 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     voice = load_voice(args.model, model)
     second = load_second_voice(args.kokoro) if args.kokoro else load_voice(args.tom, TOM) if args.tom else None
+    cast = None
+    if args.roles:
+        actors = {"siwis": (MODEL, voice), "ff_siwis": ("kokoro", second), "tom": (TOM, load_voice(args.tom, TOM))}
+        if args.upmc:
+            # Rejouer la prise validée des noms propres avec le même bruit initial.
+            onnxruntime.set_seed(20)
+            actors["upmc-0"] = (UPMC, load_voice(args.upmc, UPMC))
+        cast = {name: actors[key] for name, key in args.roles.items()}
     for key in args.ids:
-        render(rows[key], args.output, voice, second, args.inverse, model, bool(args.tom))
+        render(rows[key], args.output, voice, second, args.inverse, model, bool(args.tom), cast)
 
 
 if __name__ == "__main__":
