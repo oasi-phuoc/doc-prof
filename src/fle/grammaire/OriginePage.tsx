@@ -23,7 +23,7 @@ export function Origine({mode,seed,batch,correction}:{
   const choice=mode==='choix'
   const {offset=0,length=9}=batch ?? {}
   return <>
-    <p>{choice?<><b>Soulignez</b> la bonne réponse.</>:<><b>Complétez</b> avec <b>de</b>, <b>du</b> ou <b>d’</b>.</>}</p>
+    <p className="fle-instruction">{choice?<><b>Soulignez</b> la bonne réponse.</>:<><b>Complétez</b> avec <b>de</b>, <b>du</b> ou <b>d’</b>.</>}</p>
     <div className="fd-etre">{originRows(seed).slice(offset,offset+length).map(({country,verb,answer},i)=>
       <section key={country}><b className="fle-num">{offset+i+1}.</b><p>{verb} {choice?
         <span className="fd-verb-choices">{['de','du','d’'].map((word,k)=><span key={word}>{k>0 && ' / '}{correction && word===answer?<u>{word}</u>:word}</span>)}</span>:

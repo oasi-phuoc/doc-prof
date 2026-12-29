@@ -61,7 +61,7 @@ export function LessonPage({ activity, correction, draw, batch }: {
         const [name, rule, phrase, answer, example] = points[activity.index]
         const bank = draw != null && situationBanks.get(activity.topic.slice(4) + '-' + (activity.index + 1))
         return <>
-          {!batch?.offset && <p><b>Lisez</b> la règle et <b>observez</b> l’exemple.</p>}
+          {!batch?.offset && <p className="fle-instruction"><b>Lisez</b> la règle et <b>observez</b> l’exemple.</p>}
           <h2>{name}</h2>
           {!batch?.offset && <section><h3>Observez</h3>
             <div className="fle-dossier-scene">
@@ -73,7 +73,7 @@ export function LessonPage({ activity, correction, draw, batch }: {
           </section>}
           <section><h3>À retenir</h3><p>{bank ? bank.rule : rule}</p></section>
           {bank ? <>
-            <p><b>Lisez</b> la question. <b>Choisissez</b> la bonne forme pour la réponse.</p>
+            <p className="fle-instruction"><b>Lisez</b> la question. <b>Choisissez</b> la bonne forme pour la réponse.</p>
             <Practice bank={bank} batch={batch} draw={draw!} correction={correction} story/>
           </> : <>
           <section><h3>Complétez la phrase</h3><p>{phrase}</p>

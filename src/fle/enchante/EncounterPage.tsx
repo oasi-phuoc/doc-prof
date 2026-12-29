@@ -120,7 +120,7 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
   </>
   if (exercise === 'scenes' || exercise === 'images') return <>
     {draw.topic === 'fle-a1-l02' && rows.some(i => i < 20) && <p>Pour les liens de famille, utilisez l’album de Mila.</p>}
-    <p><b>Cochez</b> l’image qui correspond {exercise === 'images' ? 'au mot.' : 'à la phrase.'}</p>
+    <p className="fle-instruction"><b>Cochez</b> l’image qui correspond {exercise === 'images' ? 'au mot.' : 'à la phrase.'}</p>
     {rows.map((i, n) => <Part key={i} title={`${n + 1}. ${prompts[i]}` +
       (draw.topic === 'fle-a1-l02' && familyContext[prompts[i]] ? ' ' + familyContext[prompts[i]] : '')}>
       <div className="fle-pictures">{pictureOptions(draw, i).map(option => <figure key={option.word}>
@@ -178,9 +178,9 @@ function SkillPage({ draw, correction }: { draw: Draw; correction: boolean }) {
       </figure>}
       {listening ? correction
         ? <Part title="Message à lire deux fois"><p className="fle-document">{source.text}</p></Part>
-        : <p><b>Écoutez</b> le message deux fois. <b>Répondez</b> aux questions.</p>
+        : <p className="fle-instruction"><b>Écoutez</b> le message deux fois. <b>Répondez</b> aux questions.</p>
         : <Part title={reading(id).genre}><p className="fle-document">{source.text}</p></Part>}
-      {!listening && <p><b>Lisez</b> le document. <b>Répondez</b> avec les informations du texte.</p>}
+      {!listening && <p className="fle-instruction"><b>Lisez</b> le document. <b>Répondez</b> avec les informations du texte.</p>}
       <FleQuestions pool={{key:source.text,questions:bankOf(draw).comprehension(skill,id)}}
         selection={{key:source.text,ids:selection[skill]??[],edits:selection.edits?.[skill]}} correction={correction}/>
     </>

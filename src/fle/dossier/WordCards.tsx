@@ -26,7 +26,7 @@ export function WordCards({ list, words, exercise, draw, correction }: Props) {
   const compact = list.length > 6
   return <>
     {exercise && <>
-      <p><b>Écrivez</b> le numéro du mot sous chaque image ou indice.</p>
+      <p className="fle-instruction"><b>Écrivez</b> le numéro du mot sous chaque image ou indice.</p>
       <div className="fd-note fd-choices-list">{choices.map((w, i) =>
         <span key={i}><b className="fle-num">{i+1}.</b> {libelleMot(w.word)}</span>)}</div>
     </>}

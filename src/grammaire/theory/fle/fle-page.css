@@ -127,3 +127,37 @@ html.has-page-border .worksheet-sheet[data-worksheet-domain^="fle-"]::before {
 .is-fle-page .fle-training[data-step="grammaire"] section[data-format] > :is(.ft-line,.ft-production,.ft-transformation,.ft-pair) { margin-top:var(--fle-question-padding); }
 .is-fle-page .va-sheet section[data-format] { gap:0; }
 .is-fle-page .va-sheet .va-story { margin-top:var(--fle-question-padding); }
+
+/* Une seule zone de titre, avec les commandes près du libellé. */
+.is-fle-page .fle-heading .exercise-heading-title-row h3 { flex:0 1 auto; font-size:calc(16pt * var(--app-font-scale,1)); }
+.is-fle-page .fle-heading .fle-listen { margin-left:auto; --fle-code:18mm; }
+.is-fle-page .fle-heading ~ .fle-sheet-content > .fle-activity:is([data-step="CO"],[data-step="CE"],[data-step="PO"],[data-step="PE"]) > header { display:none; }
+
+/* Espacement de consigne indépendant du réglage entre les questions. */
+.is-fle-page .fle-sheet-content .fle-activity { --fle-space:25px; }
+.is-fle-page .fle-sheet-content .fle-activity :is(.fle-instruction,.fle-instruction + *) { margin-block:0; }
+.is-fle-page .fle-sheet-content .fle-activity .fle-instruction { padding-bottom:var(--fle-space); }
+.is-fle-page .fle-sheet-content .fle-activity .fle-instruction + * { padding-top:0; }
+.is-fle-page .fle-sheet-content .fle-activity:has(> .fle-instruction) { row-gap:0; }
+.is-fle-page .fle-sheet-content .fle-activity:has(> .fle-instruction) > :not(.fle-instruction) + * { margin-top:3mm; }
+.is-fle-page .fle-sheet-content .fle-activity :is(.fle-line,.fd-write,.fq-write,.phrase-write-line):not(:last-child) { margin-bottom:var(--fle-space); }
+.is-fle-page .fle-sheet-content .fle-activity :is(.fq-list,.fd-questions,.gs-order,.va-lines,.fd-identity-lines,.fd-etre):has(.fle-line,.fd-write,.fq-write,.phrase-write-line) {
+  row-gap:max(var(--fle-space),var(--fle-question-padding));
+}
+/* Sur plusieurs traits consécutifs, l’espace de 25 px fait partie
+   de la hauteur d’écriture et ne doit pas la doubler. */
+.is-fle-page .fle-sheet-content .fle-activity .fle-line + .fle-line { height:max(3mm,calc(var(--fle-writing-space) - var(--fle-space))); }
+.is-fle-page[data-fle-suite] .fle-activity:has(> .fq-list) > :not(.fq-list) { display:none; }
+.is-fle-page[data-fle-suite] .fle-sheet-content .fle-activity .fq-list { padding-top:0; margin-top:0; }
+.fq-list { position:relative; }
+.fq-list .fq-more { position:absolute; bottom:22px; width:100%; height:0; }
+.a4-frame .is-fle-page .fq-list .tcf-question-page-chip { top:0; transform:none; }
+
+/* Images à l’écoute : trois colonnes. Répartir la hauteur restante en
+   quatre rangées égales après la consigne et la liste à dicter du corrigé. */
+.is-fle-page .va-sheet > section[data-format="9"]:only-child { flex:1 1 0; min-height:0; }
+.is-fle-page .fle-sheet-content .va-sheet .va-pictures[data-rows="4"] {
+  flex:1 1 0; grid-template-rows:repeat(4,minmax(26mm,1fr)); min-height:0;
+}
+.is-fle-page .va-sheet .va-pictures[data-rows="4"] figure { padding-block:0; min-height:0; }
+.is-fle-page .va-sheet .va-pictures[data-rows="4"] img { height:100%; max-height:38mm; object-fit:contain; }

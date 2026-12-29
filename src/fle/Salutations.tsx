@@ -160,7 +160,7 @@ export function Salutations({page,correction,seed=0,quantity,index=0,selection}:
       <div className="gs-reading fd-note"><img src={roleImage(picture)} alt={title}/>
         <div>{turns.map((turn,i)=><Turn key={i}>{turn}</Turn>)}</div>
       </div>
-      <p><b>Lisez</b> le dialogue. <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
+      <p className="fle-instruction"><b>Lisez</b> le dialogue. <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
       <FleQuestions pool={conversationPool(seed)} selection={selection} correction={correction}/>
     </>}
     {page==='lexique' && <WordCards words={greetingWords} list={greetingWords}/>}

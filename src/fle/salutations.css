@@ -31,7 +31,7 @@
 .fle-activity .gs-illustrated img { width:100%; height:33mm; object-fit:contain; }
 .gs-illustrated > div { display:grid; align-content:start; row-gap:2px; }
 .gs-illustrated .fle-dialogue-line { line-height:1.4; margin:0; min-height:1.5em; }
-.fle-activity .fle-blank.greeting-line { min-width:58mm; min-height:var(--fle-writing-space); }
+.fle-activity .fle-blank.greeting-line { min-width:58mm; height:1.35em; vertical-align:bottom; line-height:1.3; }
 .gs-order { display:grid; gap:5mm; }
 .gs-order > div { display:grid; grid-template-columns:9mm 1fr; align-items:baseline; padding-top:4mm; }
 .gs-order .phrase-bubble-row { align-items:baseline; gap:2mm; }
@@ -46,10 +46,9 @@
 .gs-gap { display:inline-block; min-width:18mm; text-align:center; }
 .fle-activity .gs-reading { display:grid; grid-template-columns:40% 1fr; gap:4mm; align-items:center; }
 .fle-activity .gs-reading img { height:auto; max-height:88mm; }
-.gs-listen,.gs-scenes { display:grid; gap:4mm; }
-.gs-listen { grid-template-columns:repeat(4,1fr); }
-.gs-scenes { grid-template-columns:repeat(2,1fr); }
-.fle-activity .gs-scenes img { height:43mm; }
+.gs-audio-instruction { white-space:pre-line; }
+.gs-scenes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3mm; }
+.fle-activity .gs-scenes img { height:35mm; }
 .fle-scenario[data-unit="salutations"] .fd-note.fd-text { gap:4mm; align-items:center; }
 .fle-scenario[data-unit="salutations"] img.fd-reading-scene { width:39%; height:auto; max-height:88mm; }
 .gs-speakers { display:grid; grid-template-columns:auto 1em 1fr; gap:1mm; align-items:baseline; }

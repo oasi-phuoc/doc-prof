@@ -227,9 +227,9 @@ export function RegistrationPage({ draw, person: p, correction: key }: Props & {
           <img src={situation.image} alt={situation.alt}/><figcaption>{situation.intro}</figcaption>
         </figure>
         {key ? <Card><b>Message à lire deux fois</b><p>{message.text}</p></Card> :
-          <p><b>Écoutez</b> deux fois. <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>}
+          <p className="fle-instruction"><b>Écoutez</b> deux fois. <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>}
       </> : <>
-        <p><b>Lisez</b> la fiche du cours. <b>Répondez</b> aux questions.</p>
+        <p className="fle-instruction"><b>Lisez</b> la fiche du cours. <b>Répondez</b> aux questions.</p>
         <Card><b>{reading.genre}</b>
           {reading.text.split('\n').map(line => <p key={line}>{line}</p>)}
         </Card>

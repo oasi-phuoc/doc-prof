@@ -21,7 +21,7 @@ export function EtreExercise({format,jobs,seed,quantity,batch,correction}:{
   const prompts=instructions(jobs ? 'avoir' : 'être')
   const rows=etreRows(format,seed,jobs).slice(offset,Math.min(value,offset+(batch?.length ?? value)))
   return <>
-    {format==='choix' ? !offset && prompts.choix : <p>{prompts[format]}</p>}
+    {format==='choix' ? !offset && prompts.choix : <p className="fle-instruction">{prompts[format]}</p>}
     {correction && format==='phrase' && <p className="fd-note">Exemples de réponses. D’autres phrases sont possibles.</p>}
     <div className={format==='choix'?'fd-good-forms':'fd-etre'} data-format={format}>{rows.map((row,i)=>
       row.kind==='choix' ? <GoodForm key={i} number={offset+i+1} prompt={row.subject+(row.subject==='J’'?'… ':' … ')+row.end}

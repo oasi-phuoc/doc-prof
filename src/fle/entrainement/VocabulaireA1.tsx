@@ -76,7 +76,7 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
   </div>)}</div>
   if (id===9) return <>
     {correction && <p className="va-bank"><b>À dicter</b>　{other.map((c,i)=>letter(i)+'. '+c.label).join('　')}</p>}
-    <div className="va-pictures">{rows.map((c,i)=><figure key={i}>
+    <div className="va-pictures" data-rows={Math.ceil(rows.length/3)}>{rows.map((c,i)=><figure key={i}>
       {picture(c)}<div>{key(letter(other.indexOf(c)))}</div>
     </figure>)}</div>
   </>
