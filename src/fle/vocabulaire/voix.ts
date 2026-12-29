@@ -3,6 +3,7 @@ import index from './voix.json'
 import copies from './ralentis.json'
 import complements from './complements.json'
 import { libelleMot } from './articles'
+import { greetingUnit } from '../salutations'
 
 type Clip = { src: string, tag?: string, modelId?: string, voiceId?: string, speed?: number }
 const recordings = new Map<string, Clip>(Object.entries(index.clips))
@@ -12,8 +13,13 @@ const slow = new Map<string, string>(Object.entries(copies))
 
 // Une nouvelle prise correspond au libellé entier, y compris son article.
 // À défaut, ralentir uniquement la piste de la carte, sans changer la banque partagée.
-export function audioMot(label: string, fallback?: string) {
-  const key = libelleMot(label)
+export function libelleAudio(label: string, unit?: string) {
+  // Les salutations affichent « le matin » et « le soir » tels quels.
+  return unit === greetingUnit ? label : libelleMot(label)
+}
+
+export function audioMot(label: string, fallback?: string, unit?: string) {
+  const key = libelleAudio(label, unit)
   const clip = recordings.get(key)
   const previous = temporaryClips.get(key) ?? temporaryClips.get(label)
   const source = previous?.src ?? fallback ?? supplements.get(key)

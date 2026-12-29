@@ -21,7 +21,7 @@ const homophones = new Set(['fiancé / fiancée', 'marié / mariée', 'divorcé 
 export function inventory(lessons = []) {
   const { courses } = load(root + '/src/grammaire/theory/fle/course')
   const { wordBank, unitTitles } = load(root + '/src/fle/dossier/parcours')
-  const { libelleMot } = load(root + '/src/fle/vocabulaire/articles')
+  const { libelleAudio } = load(root + '/src/fle/vocabulaire/voix')
   const items = new Map()
   for (const id of lessons) {
     if (!courses.some(l => l.id === id)) throw new Error('Leçon inconnue · ' + id)
@@ -29,7 +29,7 @@ export function inventory(lessons = []) {
   for (const lesson of courses) {
     for (const [unit] of unitTitles('fle-' + lesson.id) ?? [[lesson.id]]) {
       for (const card of wordBank(lesson, unit)) {
-        const word = clean(libelleMot(card.word))
+        const word = clean(libelleAudio(card.word, unit))
         const text = homophones.has(word) ? word.split(' / ')[0] : word
         const item = items.get(word) ?? { word, text, uses: [], missing: false }
         item.uses.push(lesson.id + '/' + unit)
@@ -67,10 +67,15 @@ export function selectProfile(models, voices, previous) {
 
 // Un seul ralentissement dans le fichier pour la lecture, le téléchargement et le ZIP.
 // Les prises précédentes gardent leur voix et leur provenance.
-export function slowMp3(bytes, text, voice) {
+export function slowMp3(bytes, text, voice, segment) {
   const label = voice ? [tag, voice, 'lent'].join(' ') : 'lent'
+  // Découper une prise groupée avant le ralentissement, sans réencoder deux fois.
+  if (segment && !(Number.isFinite(segment.start) && Number.isFinite(segment.end) &&
+      segment.start >= 0 && segment.end > segment.start)) throw new Error('Intervalle audio invalide.')
+  // Lire le flux jusqu’au bout pour ne pas fermer le canal d’entrée de Node sur Windows.
+  const trim = segment ? `aselect='between(t,${segment.start},${segment.end})',asetpts=N/SR/TB,` : ''
   return execFileSync('ffmpeg', ['-v','error','-xerror','-f','mp3','-i','pipe:0','-map','0:a:0',
-    '-af','rubberband=tempo=' + speed + ':pitch=1,adelay=180:all=1,apad=pad_dur=0.32,asetpts=N/SR/TB',
+    '-af',trim + 'rubberband=tempo=' + speed + ':pitch=1,adelay=180:all=1,apad=pad_dur=0.32,asetpts=N/SR/TB',
     '-ar','44100','-c:a','libmp3lame','-b:a','128k','-map_metadata','-1','-id3v2_version','3',
     '-metadata','title=' + text,'-metadata','genre=' + label,'-metadata','speed=' + speed,
     ...(voice ? ['-metadata','artist=' + voice,'-metadata','version=' + tag,'-metadata','model=' + modelId] : []),
@@ -104,10 +109,10 @@ function clipPath(hash) {
 }
 
 // Point d’entrée commun au SDK et aux prises téléchargées depuis le connecteur ElevenLabs.
-export function saveClip({ folder, index, word, text, bytes, voiceId, modelId:sourceModel, generationId, credits, uses = [], announcement = false }) {
+export function saveClip({ folder, index, word, text, bytes, voiceId, modelId:sourceModel, generationId, segment, credits, uses = [], announcement = false }) {
   if (sourceModel !== modelId || voiceId !== caroline) throw new Error('Prise ElevenLabs V4 attendue.')
   if (index.voiceId && voiceId !== index.voiceId) throw new Error('Changement de voix.')
-  const tagged = slowMp3(bytes, text, 'Caroline')
+  const tagged = slowMp3(bytes, text, 'Caroline', segment)
   checkMp3(tagged)
   const sha256 = digest(tagged)
   const src = clipPath(sha256)
@@ -119,7 +124,7 @@ export function saveClip({ folder, index, word, text, bytes, voiceId, modelId:so
   index.voiceId = voiceId
   index.modelId = modelId
   const levels = [...new Set(uses.map(unit => unit.split('-')[0].toUpperCase()))].sort()
-  index.clips[word] = { text, src, tag, speed, modelId, voiceId, generationId, sha256, credits, levels }
+  index.clips[word] = { text, src, tag, speed, modelId, voiceId, generationId, segment, sha256, credits, levels }
   const manifest = join(folder, 'src/fle/vocabulaire', announcement ? 'annonces.json' : 'voix.json')
   writeFileSync(manifest + '.part', JSON.stringify(index,null,2) + '\n')
   renameSync(manifest + '.part', manifest)

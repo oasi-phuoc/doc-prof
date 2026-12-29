@@ -11907,6 +11907,273 @@
       "levels": [
         "A1"
       ]
+    },
+    "bonjour": {
+      "text": "bonjour",
+      "src": "/lib/audio/vocabulaire/fle/5e132bae70aea44f-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "i0UF0DxwebqkKwQM9F1s",
+      "sha256": "5e132bae70aea44fd0d4e1fad108463c40ae9a53288f0067627b2eec4f2defb3",
+      "credits": 7,
+      "levels": [
+        "A1"
+      ]
+    },
+    "bonsoir": {
+      "text": "bonsoir",
+      "src": "/lib/audio/vocabulaire/fle/f4bd7d1c9a2ab3af-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MvNnbh1fS030cOj09D1r",
+      "segment": {
+        "start": 0,
+        "end": 0.83
+      },
+      "sha256": "f4bd7d1c9a2ab3af89c93ede86e5008b9b9d72d81f70157386df376543c2a422",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "monsieur": {
+      "text": "monsieur",
+      "src": "/lib/audio/vocabulaire/fle/60467f43177dccdf-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MvNnbh1fS030cOj09D1r",
+      "segment": {
+        "start": 1.026,
+        "end": 1.7
+      },
+      "sha256": "60467f43177dccdf24cd3380b986f618c76177de76c97402728067c404c6976a",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "salut": {
+      "text": "salut",
+      "src": "/lib/audio/vocabulaire/fle/aafded18ead6a5cf-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MvNnbh1fS030cOj09D1r",
+      "segment": {
+        "start": 1.871,
+        "end": 2.46
+      },
+      "sha256": "aafded18ead6a5cfb7f7f394a5c0e0e0e3ef28af04287722bda9768e4e95adb2",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "au revoir": {
+      "text": "au revoir",
+      "src": "/lib/audio/vocabulaire/fle/d2f46d9c74ccf9bf-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MvNnbh1fS030cOj09D1r",
+      "segment": {
+        "start": 2.621,
+        "end": 3.41
+      },
+      "sha256": "d2f46d9c74ccf9bf9f5ae26635c2c37f0583865b3c9b7c24611e2c82a1ec2aa9",
+      "credits": 12,
+      "levels": [
+        "A1"
+      ]
+    },
+    "madame": {
+      "text": "madame",
+      "src": "/lib/audio/vocabulaire/fle/d6b3456863210b72-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MvNnbh1fS030cOj09D1r",
+      "segment": {
+        "start": 3.574,
+        "end": 4.25
+      },
+      "sha256": "d6b3456863210b72137f19250983d6ba05cdb180c843d5f884db9fc87f16e84c",
+      "credits": 9,
+      "levels": [
+        "A1"
+      ]
+    },
+    "merci": {
+      "text": "merci",
+      "src": "/lib/audio/vocabulaire/fle/31aba16546a14195-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MvNnbh1fS030cOj09D1r",
+      "segment": {
+        "start": 4.37,
+        "end": 5.09
+      },
+      "sha256": "31aba16546a14195df313ff70af5bfeb6df1281caa31da03edfac7e429278793",
+      "credits": 8,
+      "levels": [
+        "A1"
+      ]
+    },
+    "bien": {
+      "text": "bien",
+      "src": "/lib/audio/vocabulaire/fle/006392483280701d-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MvNnbh1fS030cOj09D1r",
+      "segment": {
+        "start": 5.19,
+        "end": 5.75
+      },
+      "sha256": "006392483280701dd3b110bcc124fcac126e26050e06716b5047b34dea077af8",
+      "credits": 7,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le matin": {
+      "text": "le matin",
+      "src": "/lib/audio/vocabulaire/fle/be43f023d46af891-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MvNnbh1fS030cOj09D1r",
+      "segment": {
+        "start": 6,
+        "end": 6.76
+      },
+      "sha256": "be43f023d46af891538c4424bbfd943fd22a41e6b8dc93e5c1f072ce8468e8c1",
+      "credits": 11,
+      "levels": [
+        "A1"
+      ]
+    },
+    "oui": {
+      "text": "oui",
+      "src": "/lib/audio/vocabulaire/fle/c848865731134912-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MvNnbh1fS030cOj09D1r",
+      "segment": {
+        "start": 6.96,
+        "end": 7.56
+      },
+      "sha256": "c8488657311349120972319d51fc1e97659bd4b0dcb61f3748657797d0258a56",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
+    },
+    "non": {
+      "text": "non",
+      "src": "/lib/audio/vocabulaire/fle/f253e874ed034ac1-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MvNnbh1fS030cOj09D1r",
+      "segment": {
+        "start": 7.73,
+        "end": 8.26
+      },
+      "sha256": "f253e874ed034ac1432f8fc427999935ab574d211ab0589df1e07a2022716613",
+      "credits": 6,
+      "levels": [
+        "A1"
+      ]
+    },
+    "le soir": {
+      "text": "le soir",
+      "src": "/lib/audio/vocabulaire/fle/c9d4c1aa38d94a16-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MvNnbh1fS030cOj09D1r",
+      "segment": {
+        "start": 8.48,
+        "end": 9.34
+      },
+      "sha256": "c9d4c1aa38d94a164acd5e712b0f89a944c35c63d1e912bdafde2c777aa34eaa",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une personne": {
+      "text": "une personne",
+      "src": "/lib/audio/vocabulaire/fle/702a2cdeb27eb192-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MvNnbh1fS030cOj09D1r",
+      "segment": {
+        "start": 9.49,
+        "end": 10.49
+      },
+      "sha256": "702a2cdeb27eb1922278f3c6ec440253defe47a2e46257c3e485216215b5ae7d",
+      "credits": 15,
+      "levels": [
+        "A1"
+      ]
+    },
+    "une carte de visite": {
+      "text": "une carte de visite",
+      "src": "/lib/audio/vocabulaire/fle/ffd26725233bdb11-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MvNnbh1fS030cOj09D1r",
+      "segment": {
+        "start": 10.59,
+        "end": 11.91
+      },
+      "sha256": "ffd26725233bdb1131b5532d535aee9629810a493cf31bf7fbbe12648af36ef2",
+      "credits": 22,
+      "levels": [
+        "A1",
+        "A2"
+      ]
+    },
+    "la Russie": {
+      "text": "la Russie",
+      "src": "/lib/audio/vocabulaire/fle/8c1f3d9532857ca6-v4.mp3",
+      "tag": "v4",
+      "speed": 0.7,
+      "modelId": "eleven_v4",
+      "voiceId": "kwhMCf63M8O3rCfnQ3oQ",
+      "generationId": "MvNnbh1fS030cOj09D1r",
+      "segment": {
+        "start": 12.015,
+        "end": 12.96
+      },
+      "sha256": "8c1f3d9532857ca67bbf25db598f8217265d4d134b039591ace70fbc76ee8eaf",
+      "credits": 10,
+      "levels": [
+        "A1"
+      ]
     }
   },
   "archives": {

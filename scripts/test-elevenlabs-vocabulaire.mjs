@@ -9,6 +9,7 @@ import { inventory, selectProfile, record, isCurrent } from './elevenlabs-vocabu
 import loader from './gattegno-loader.cjs'
 
 const { libelleMot } = loader.load(loader.root+'/src/fle/vocabulaire/articles')
+const { libelleAudio } = loader.load(loader.root+'/src/fle/vocabulaire/voix')
 const french = { voiceId:'fr', labels:{ language:'fr', gender:'female' } }
 const caroline = { voiceId:'kwhMCf63M8O3rCfnQ3oQ', name:'Caroline' }
 const v4 = { modelId:'eleven_v4', canDoTextToSpeech:true, languages:[{languageId:'fr'}] }
@@ -30,6 +31,27 @@ test('La voix féminine francophone reste fixe et V4 est obligatoire', () => {
   const old = {...v4,modelId:'eleven_v3'}
   assert.throws(() => selectProfile([old],[caroline],{modelId:old.modelId}), /V4/)
   assert.equal(selectProfile([old,v4],[caroline],{modelId:old.modelId}).model,v4)
+})
+
+test('Faire connaissance · chaque carte a sa piste Caroline V4 et les QR suivent la sélection', () => {
+  const { wordBank, unitTitles } = loader.load(loader.root+'/src/fle/dossier/parcours')
+  const { audioGroup, audioSelection } = loader.load(loader.root+'/src/fle/vocabulaire/groupe')
+  const index = JSON.parse(readFileSync(join(loader.root,'src/fle/vocabulaire/voix.json'),'utf8'))
+  const words = inventory(['a1-l01'])
+  assert.ok(words.length >= 118)
+  for (const item of words) assert.ok(isCurrent(loader.root,index,item),item.word)
+  assert.equal(libelleAudio('le matin','tempsJournee'),'un matin')
+  assert.equal(libelleAudio('le soir','salutations'),'le soir')
+  assert.deepEqual(audioGroup('salutations.A').labels,['bonjour'])
+  for (const [unit,title] of unitTitles('fle-a1-l01')) {
+    const cards = wordBank({id:'a1-l01'},unit).reverse()
+    const group = audioGroup(audioSelection(unit,cards))
+    assert.equal(group.title,title)
+    assert.deepEqual(group.labels,cards.map(c=>c.literal ? c.word : libelleMot(c.word)))
+    assert.deepEqual(group.tracks.slice(-cards.length),cards.map(c=>c.audio))
+    assert.equal(new Set(cards.map(c=>c.audio)).size,cards.length)
+  }
+  assert.equal(audioGroup('salutations.AA'),undefined)
 })
 
 test('Le SDK envoie seulement le mot au format MP3 et reprend sans appeler le service deux fois', async t => {
@@ -126,7 +148,7 @@ test('Toutes les prises V4 publiées sont reliées aux bonnes cartes et au catal
   for (const lesson of courses) {
     for (const [unit] of unitTitles('fle-'+lesson.id)) {
       for (const card of wordBank(lesson,unit)) {
-        const word = libelleMot(card.word)
+        const word = libelleAudio(card.word,unit)
         assert.ok(items.has(word),word)
         const clip = index.clips[word]
         if (clip?.tag !== 'v4') continue

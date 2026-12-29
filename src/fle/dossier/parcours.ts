@@ -240,7 +240,7 @@ export function wordBank(lesson: Course, unit: string): Word[] {
     ...startingCountries.map(name=>cards.find(card=>card.word===name)!),
     ...cards.filter(card=>!startingCountries.includes(card.word)),
   ] : cards
-  return pool.map(card => illustratedCard({ ...card, audio: audioMot(card.word, card.audio) }))
+  return pool.map(card => illustratedCard({ ...card, audio: audioMot(card.word, card.audio, unit) }))
 }
 
 export function vocabulary(lesson: Course, unit: string): Word[] {
