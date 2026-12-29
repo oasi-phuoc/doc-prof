@@ -69,8 +69,10 @@ export function QuestionPicker({pool,value,change,title}:{
     if(e.clientY>bottom-18)list.scrollTop+=12
     const rows=Array.from(list.querySelectorAll('.fq-selected'))
     const position=rows.findIndex(row=>row.getBoundingClientRect().bottom>e.clientY)
-    return position<0 ? ids.length-1 : position
+    return position<0 ? rows.length-1 : position
   }
+  const [expanded,expand]=useState({key:pool.key,limit:10})
+  const limit=expanded.key===pool.key ? expanded.limit : 10
   const remaining=pool.questions.map((_,i)=>i).filter(i=>!ids.includes(i))
   const original = active ? editedQuestion(pool.questions[active.id],edits?.[active.id]) : undefined
   const initialQuestion = original ? asTcf(original) : undefined
@@ -79,7 +81,7 @@ export function QuestionPicker({pool,value,change,title}:{
   const picker = <details className="fd-editor fq-picker" open>
     <QuestionControls title={title} shown={detail?.shown ?? ids.length} selected={ids.length} count={count} minimum={1} mix={mix} resize={resize}/>
     <div className="fq-picks">
-      {[...ids,...remaining].map(i=>{
+      {[...ids,...remaining].slice(0,limit).map(i=>{
         const n=ids.indexOf(i)
         const drop=drag && n===drag.to && drag.from!==n ? (n<drag.from ? 'above':'below') : undefined
         return <div key={i} data-bank-start={i===remaining[0] || undefined} className={n>=0 ? 'fq-selected' : undefined} data-drop={drop} data-dragging={drag?.from===n || undefined}>
@@ -134,6 +136,10 @@ export function QuestionPicker({pool,value,change,title}:{
         </div>
       })}
     </div>
+    {count>limit && <button type="button" className="button secondary" onClick={()=>expand({key:pool.key,limit:limit+10})}>
+      Afficher plus ({limit} sur {count})
+    </button>}
+    {limit>10 && <button type="button" className="button secondary" onClick={()=>expand({key:pool.key,limit:10})}>Afficher moins</button>}
   </details>
   const editor = active && editorQuestion && <section key={active.id} ref={revealQuestionEditor} className="fq-rich-editor" aria-label={'Modifier la question '+(ids.indexOf(active.id)+1)}>
       <div className="fq-rich-editor-actions">

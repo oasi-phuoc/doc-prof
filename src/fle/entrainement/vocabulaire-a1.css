@@ -94,8 +94,6 @@
 .va-sheet .phrase-bubble { padding:1mm 2mm; }
 .va-sheet .phrase-write-line { min-height:var(--fle-writing-space); border-bottom-style:solid; }
 .va-sheet .va-story { display:flex; flex-direction:column; gap:3mm; flex:auto; }
-.va-sheet .va-story .va-bank { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-rows:1fr; gap:2mm; padding:0; background:none; }
-.va-story .va-bank b { display:grid; place-items:center; text-align:center; font-size:11.5pt; padding:2mm; background:var(--va-light); print-color-adjust:exact; border-radius:1.5mm; min-height:12mm; }
 .va-sheet .va-story p:not(:first-child) { line-height:1.65; }
 .va-sheet .va-story strong { color:var(--fle-ink); font-size:11pt; }
 .va-gap { display:inline-flex; gap:1mm; align-items:center; margin:1mm .8mm; vertical-align:middle; }

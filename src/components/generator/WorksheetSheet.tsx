@@ -498,8 +498,8 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
             disabled={canRegenerateBlock?.(source, asHalf, page) === false}
             onClick={() => actions.onRegenerateBlock?.(source, asHalf)}><RefreshIcon /></button>}
           {dossier && !(activity.kind === 'b1' && activity.part === 'point') && actions.onOpenExerciseLayout && !asHalf && <button type="button"
-            className="no-print exercise-refresh-btn fle-edit" aria-label={'Modifier · ' + (pairedLesson ? title : dossierParts[dossier.part])}
-            title="Modifier cet exercice" onClick={event => actions.onOpenExerciseLayout?.(source, asHalf, event.currentTarget)}>
+            className="no-print exercise-refresh-btn fle-edit" aria-label={'Modifier le contenu · ' + (pairedLesson ? title : dossierParts[dossier.part])}
+            title="Modifier le contenu" onClick={event => actions.onOpenExerciseLayout?.(source, asHalf, event.currentTarget)}>
             <span aria-hidden="true">⚙</span>
           </button>}
           {audioCode && <Ecoute key={audioCode} src={groupUrl(audioCode)} selection={audioCode} label="Compréhension orale"/>}

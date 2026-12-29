@@ -960,11 +960,12 @@ export function GeneratorPage({
     layoutTriggerRef.current = trigger
     setActivityOptionsMenu(null)
     const dossier = sheet.items[0]?.flePage?.dossier
-    setActivitySection(dossier ? 'exercise' : 'layout')
+    const section=isFleDomain(sheet.domain) ? 'content' : dossier ? 'exercise' : 'layout'
+    setActivitySection(section)
     setLibreView('editor')
     requestAnimationFrame(() => {
       document.querySelector('#activity-editor .side-tool-panel-body')?.scrollTo(0, 0)
-      document.getElementById(dossier ? 'tab-exercise' : 'tab-layout')?.focus({ preventScroll: true })
+      document.getElementById('tab-'+section)?.focus({ preventScroll: true })
     })
   }
 

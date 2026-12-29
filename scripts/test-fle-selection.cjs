@@ -958,6 +958,11 @@ test('Identité · formes regroupées, questions dans les deux sens et phrases s
   assert.equal(forms.map(p=>render(p)).join('').match(/class="fd-verb-choices"><span>/g).length,13)
   assert.equal(forms.map(p=>render(p)).join('').match(/ \/ /g).length,26)
   const direct=html(1,9),inverse=html(3,9)
+  for (const id of [1,3]) {
+    const [page]=generate([{id:'grammaire-'+id,quantity:9}])
+    const trial=draw=>render(buildWorksheets([{...page,fleDossier:{...page.fleDossier,draw}}],17)[0])
+    assert.notEqual(trial(1),trial(2))
+  }
   for (const [q,a] of identityQuestions) {
     assert.ok(direct.includes(q) && !direct.includes(a))
     assert.ok(inverse.includes(a) && !inverse.includes(q))

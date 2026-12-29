@@ -39,6 +39,7 @@ export function IdentityTraining({id,correction,draw,batch,quantity}:{
   id:number,correction:boolean,draw:number,batch?:GrammarBatch,quantity?:number
 }) {
   const {offset,length} = batch ?? {offset:0,length:grammarRange('identite',id,quantity).value}
+  const questions=ordered(identityQuestions,draw)
   const sentences = ordered(identitySentences,draw)
   const gaps = ordered(id===4 ? identityForms : id===5 ? identity.map(([,marked])=>marked) : identityCloze,draw)
   const answers = gaps.map(text=>text.match(/\[(.+?)\]/)![1])
@@ -46,7 +47,7 @@ export function IdentityTraining({id,correction,draw,batch,quantity}:{
   const choices = mix([...new Set(proposals.slice(offset,offset+length))],draw+offset)
   function row(i:number) {
     if (id===1 || id===3) {
-      const [q,a] = identityQuestions[i]
+      const [q,a] = questions[i]
       return <>{id===1?q:a}<div className="fle-line">{correction && <b className="fd-key">{id===1?a:q}</b>}</div></>
     }
     if (id===4 || id===5 || id===17) {
