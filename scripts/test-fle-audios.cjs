@@ -137,6 +137,7 @@ test('Le QR suit le tirage de chaque page et omet les ajouts sans enregistrement
 
 test('Voix locales · piste intègre, étiquette de reprise et texte exact', () => {
   const {replacement,clips}=local
+  const details=require('../public/audio-catalog/fle.json')
   assert.equal(replacement.provider,'ElevenLabs')
   assert.equal(replacement.voiceId,voices.voiceId)
   assert.equal(replacement.modelId,'eleven_v4')
@@ -155,6 +156,23 @@ test('Voix locales · piste intègre, étiquette de reprise et texte exact', () 
     const script=clip.kind==='co' && scripts[clip.units[0]].find(s=>s.src===clip.src)
     if (clip.kind==='co') {
       assert.equal(script?.titre,clip.label)
+      const entry=catalog.get(clip.src)
+      assert.equal(entry.collection,'FLE')
+      assert.ok(entry.types.includes(clip.genre))
+      assert.equal(entry.questionCount,script.questions.length)
+      const [block]=details[clip.src].blocks
+      assert.equal(block.id,clip.id)
+      assert.ok(entry.levels.includes(block.level))
+      for(const [i,q] of block.questions.entries()){
+        const [prompt,model]=script.questions[i]
+        assert.equal(q.prompt,prompt)
+        assert.equal(q.formats.find(f=>f.kind==='lines').model,model)
+        for(const {choices} of q.formats){
+          if(!choices)continue
+          assert.equal(choices.filter(c=>c.correct).length,1)
+          for(const c of choices)if(c.image)assert.ok(c.image.available,c.image.src)
+        }
+      }
       if(script.type==='Dialogue'){
         assert.equal(clip.provider,'Kokoro et Piper')
         assert.equal(clip.model,'kokoro-v1.0 et fr_FR-siwis-medium')

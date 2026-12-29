@@ -211,10 +211,19 @@ export function buildAudioCatalog(root) {
   addTranscript(record,clip.text,'Lexique FLE · ElevenLabs')
  }
  const local=read(root,'src/fle/voix-provisoires.json',{clips:[]})
- const byId=new Map()
+ const byId=new Map(),localPools=new Map()
  if(local.clips.some(clip=>clip.kind==='co')){
   const {scripts,scriptId}=loader.load(path.join(root,'src/fle/co/banque'))
+  const {documentsFor}=loader.load(path.join(root,'src/fle/co/media'))
+  const {documentPool}=loader.load(path.join(root,'src/fle/co/document'))
   for(const [unit,bank] of Object.entries(scripts))bank.forEach((entry,i)=>byId.set(scriptId(unit,i),entry))
+  // Réutiliser les questions et les choix de la fiche, y compris les cadrans.
+  for(const clip of local.clips.filter(c=>c.kind==='co')){
+   const [unit]=clip.units
+   const index=documentsFor(unit).findIndex(doc=>doc.src===clip.src && doc.id===clip.id)
+   if(index===-1)throw Error('Document manquant pour '+clip.id)
+   localPools.set(clip.id,documentPool(unit,index))
+  }
  }
  for(const clip of local.clips){
   const record=records.get(clip.src)
@@ -224,7 +233,23 @@ export function buildAudioCatalog(root) {
   record.entry.types.delete('Mot')
   record.entry.types.add(type)
   record.entry.types.add(clip.status)
+  record.entry.collection='FLE'
   record.entry.types.add('Voix provisoire FLE')
+  if(clip.genre)record.entry.types.add(clip.genre)
+  const pool=localPools.get(clip.id)
+  if(pool){
+   const questions=pool.questions.map((q,i)=>{
+    const formats=[]
+    for(const [kind,choices] of [['qcm_texte',q.choices],['qcm_image',q.images]]){
+     if(!choices?.length)continue
+     const choix=choices.map(c=>({correct:c.correct,...(kind==='qcm_image'?{image:c.image}:{texte:c.text})}))
+     formats.push(format(kind,{choix}))
+    }
+    formats.push(format('lignes',{reponse_modele:q.answer}))
+    return {id:clip.id+':question-'+(i+1),prompt:q.prompt,images:q.image?[image(q.image)]:[],formats}
+   })
+   record.detail.blocks.push({id:clip.id,title:clip.label,instruction:'Écoutez le document et répondez aux questions.',images:[],questions})
+  }
   record.entry.themes.add(clip.kind==='co'?'Compréhension orale FLE':'Vocabulaire FLE')
   record.voiceName=clip.provider+' · '+clip.voice
   record.detail.notes.push('À remplacer par ElevenLabs V4 · '+local.replacement.voiceName+' · 70 %')
@@ -240,13 +265,19 @@ export function buildAudioCatalog(root) {
   const current=new Set([...Object.values(fleVoices.clips??{}),...Object.values(announcements)].map(clip=>clip.src))
   const used=new Set()
   for(const lesson of courses){
-   for(const [unit] of unitTitles('fle-'+lesson.id)??[[lesson.id]]){
+   for(const [unit,unitTitle] of unitTitles('fle-'+lesson.id)??[[lesson.id]]){
     // La voix du titre dépend de la version de la fiche et de son sous-thème.
     const cards=wordBank(lesson,unit)
     const selection=audioSelection(unit,cards)
     const sources=(selection && audioGroup(selection)?.tracks) || cards.map(card=>card.audio)
     for(const clip of local.clips){
-     if(clip.kind==='co' && clip.units.includes(unit))records.get(clip.src)?.entry.levels.add(lesson.level)
+     if(clip.kind==='co' && clip.units.includes(unit)){
+      const record=records.get(clip.src)
+      if(!record)continue
+      record.entry.levels.add(lesson.level)
+      if(unitTitle)record.entry.themes.add(unitTitle)
+      for(const block of record.detail.blocks)block.level=lesson.level
+     }
     }
     for(const [,src] of tracks[unit]??[]){
      if(!titles[src])continue

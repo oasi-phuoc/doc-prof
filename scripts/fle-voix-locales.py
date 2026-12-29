@@ -52,6 +52,7 @@ def load_voice(path):
 def spoken(text):
     # Homophones pour lesquels le moteur propose parfois une lecture anglaise.
     text = text.replace("’", "'").replace("Madame Roy", "Madame Roi").replace("à la menthe", "à la mante")
+    text = re.sub(r"\bLine\b", "Lyne", text)
     if text == "bruns":
         text = "brun"
     def hour(match):
@@ -79,6 +80,9 @@ def dialogue(text, voice, second, inverse):
     audio = []
     for index, line in enumerate(text.splitlines()):
         words = line.removeprefix("— ").strip().replace("’", "'").replace("«", "").replace("»", "")
+        words = re.sub(r"\bdos\b", "dô", words)
+        words = re.sub(r"\bbruns\b", "brun", words).replace("Noé", "Nôé").replace("week-end", "ouiquènde")
+        words = words.replace("Monthey", "Montè").replace("le tram ?", "le trâme ?")
         words = words.replace("Maya", "Maïa").replace("Sofia ! Tu", "Sofia. Tu")
         words = words.replace("numéro un ?", "numéro 1 ?").replace("une blouse ?", "une blouze ?")
         if index % 2 == (0 if inverse else 1):
