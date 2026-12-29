@@ -34,7 +34,10 @@
       "scenes": ["Une passante voit le vélo tomber près du banc.", "Tom demande à Léa de regarder une photo.", "Léa montre la femme aux cheveux longs sur la photo.", "Léa indique à Tom le banc où se trouve la passante."],
       "firstClue": "Léa voit le vélo à terre. Tom ne lui a pas encore montré la photo.",
       "transferAlt": "Dans un salon de coiffure, une cliente montre une partie de ses cheveux au coiffeur."},
-    {"id": "atelier-portrait-5", "title": "Choisir un modèle de coupe et le décrire au coiffeur", "question": "Quelle coupe voulez-vous ?", "answer": "Courts derrière et longs devant", "alternative": "Courts partout", "detail": "Je veux garder ma frange"}
+    {"id": "atelier-portrait-5", "title": "Choisir un modèle de coupe et le décrire au coiffeur", "question": "Quelle coupe voulez-vous ?", "answer": "Courts derrière et longs devant", "alternative": "Courts partout", "detail": "Je veux garder ma frange",
+      "scenes": ["Amir entre dans le salon de coiffure.", "Zoé lui demande quelle coupe il veut.", "Amir montre un modèle dans le catalogue.", "Zoé lui présente sa nouvelle coupe dans un miroir."],
+      "firstClue": "Amir ouvre la porte du salon. Le fauteuil est encore vide.",
+      "transferAlt": "Des voyageurs attendent dans une gare, près de la grande horloge."}
   ],
   "caractere": [
     {"id": "atelier-caractere-1", "title": "Choisir un partenaire pour lire à deux", "question": "Avec qui puis-je lire lentement ?", "answer": "Avec Lina, elle est patiente", "alternative": "Avec Tom, il est pressé", "detail": "Lina me laisse finir mes phrases"},

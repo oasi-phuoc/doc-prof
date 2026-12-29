@@ -126,7 +126,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Décrire un enfant perdu au poste d’accueil | Disponible |
 | | | Guider un portraitiste pour dessiner un visage | Disponible |
 | | | Identifier le témoin d’un incident sur une photo de groupe | Disponible |
-| | | Choisir un modèle de coupe et le décrire au coiffeur | Texte prêt |
+| | | Choisir un modèle de coupe et le décrire au coiffeur | Disponible |
 | 3. Le caractère | Exprimer une qualité avec être et avoir | Choisir un partenaire pour lire à deux | Texte prêt |
 | | | Présenter un bénévole pour accueillir les nouveaux | Texte prêt |
 | | | Former un groupe de travail selon les qualités de chacun | Texte prêt |
