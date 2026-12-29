@@ -1,3 +1,4 @@
+import { additionalPractice } from './additional-practice'
 import { IdentityTraining } from '../grammaire/ExercicesIdentite'
 import { Consigne } from './Consigne'
 import type { Face, Word } from '../dossier/parcours'
@@ -25,14 +26,18 @@ export function TrainingPage({face, correction, chapter, words, exerciseNumbers}
       }
       const hints = stage < 8 && (help === 'guide' || (help !== 'autonome' && stage < 5))
       const props = {id, correction, draw:face.options.draw ?? 0, hints}
-      const sets=grammar ? [] : batches(cards,id,face.vocabularyBatch?.length ?? quantity)
+      const saved=face.options.practice
+      const bank=!grammar && saved && additionalPractice(face.unit,cards,id,face.options.training!,props.draw,saved.initialCount)
+      const count=face.vocabularyBatch?.length ?? quantity
+      const chosen=bank && bank.select(saved).slice(0,count)
+      const sets=grammar ? [] : chosen ? id===13?chosen:[chosen.flat()] : batches(cards,id,count)
       const shared=!grammar && (id===3 || id===38)
       return <section key={id} className={shared?'va-sheet':undefined} data-format={id} style={face.grammarBatch ? {counterReset:'question '+face.grammarBatch.offset} : undefined}>
         <Consigne number={i ? exerciseNumbers?.[i] : undefined} text={titles.find(t => t.id === id)?.title ?? ''}/>
         {grammar ? <Grammar practice={face.options.practice} {...props} batch={face.grammarBatch} start={face.options.grammarOffset} quantity={quantity} chapter={chapter} unit={face.unit} revision={face.options.grammarRevision}/>
           : shared ? <VocabularyExercise {...props} face={face} offset={face.vocabularyBatch?.offset ?? 0} cards={sets[batch] ?? sets[0] ?? []}/>
-          : id===13 ? sets.map((group,j)=><Vocabulary {...props} key={j} cards={group}/>)
-          : <Vocabulary {...props} cards={sets[batch] ?? sets[0]}/>}
+          : id===13 ? sets.map((group,j)=><Vocabulary selected={!!chosen} {...props} key={j} cards={group}/>)
+          : <Vocabulary selected={!!chosen} {...props} cards={sets[batch] ?? sets[0]}/>}
       </section>
     })}
   </article>

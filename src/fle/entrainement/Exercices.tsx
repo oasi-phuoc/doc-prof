@@ -1,3 +1,4 @@
+import { agreement,type ExtraCard } from './additional-practice'
 import { Choices } from '../grammaire/Choices'
 import { libelleMot } from '../vocabulaire/articles'
 import type { ReactNode } from 'react'
@@ -27,14 +28,8 @@ function wrong(word:string) {
   const i = [...word].findIndex((x,i) => i > 0 && word[i-1] !== x)
   return word.slice(0,i-1) + word[i] + word[i-1] + word.slice(i+1)
 }
-function agreement(c: Card) {
-  if (c.pair) return ['Elle est (' + c.pair.masculine + ').', c.pair.feminine]
-  const adjective = 'petit' + (c.gender === 'féminin' ? 'e' : '') + (c.definite === 'les ' ? 's' : '')
-  const article = c.definite === 'l’' ? c.gender === 'féminin' ? 'la ' : 'le ' : c.definite
-  return [article + '(petit) ' + c.bare, adjective]
-}
-export function Vocabulary({id, cards, correction, hints, draw}: ExerciseProps & {cards:Card[]}) {
-  const rows = ordered(cards,draw)
+export function Vocabulary({id, cards, correction, hints, draw,selected}: ExerciseProps & {cards:ExtraCard[],selected?:boolean}) {
+  const rows = selected ? cards : ordered(cards,draw)
   const other = mix(rows, draw + id)
   const key = (text:string) => correction ? text : undefined
   const models = (list:string[]) => <Choices words={list}/>
@@ -67,7 +62,7 @@ export function Vocabulary({id, cards, correction, hints, draw}: ExerciseProps &
       return <figure key={i}><div>
         {imageOf(c,i)}
       </div>
-      {(id === 1 || id === 5) && <b>{libelleMot(c.word)}</b>}
+      {(id === 1 || id === 5) && <b>{c.custom?.[0]??libelleMot(c.word)}</b>}
       {id === 8 && <Choices words={ordered([c.label,distractor.label],i+draw)} answer={key(c.label)}/>}
       {id === 10 && <span>{exact ? c.label : distractor.label}<br/><Choices words={['Vrai','Faux']} answer={key(exact ? 'Vrai' : 'Faux')}/></span>}
       {![1,8,10].includes(id) && <div className="ft-key">{key(id === 6 || id === 46 ? String(other.indexOf(c)+1) : c.label)}</div>}
@@ -97,8 +92,8 @@ export function Vocabulary({id, cards, correction, hints, draw}: ExerciseProps &
           prompt = '« ' + letter + ' »　' + label
           answer = label.toLowerCase().split(letter.toLowerCase()).length-1 + ' fois'; break
         }
-        case 11: case 47: prompt = definition(c); break
-        case 12: prompt = <span>{definition(c)}<br/><small>Je commence par « {bare[0]} ».</small></span>; break
+        case 11: case 47: prompt = c.custom?.[0]??definition(c); break
+        case 12: prompt = <span>{c.custom?.[0]??definition(c)}<br/><small>Je commence par « {bare[0]} ».</small></span>; break
         case 14: prompt = label; answer = vowel.test(initial(c)) ? 'voyelle' : 'consonne'; break
         case 17: prompt = mix(parts,salt).join(' / '); break
         case 19: prompt = mix([...bare],salt).join(' · '); break
@@ -121,6 +116,10 @@ export function Vocabulary({id, cards, correction, hints, draw}: ExerciseProps &
         case 43: answer = c.prefix ? label : c.indefinite + bare; break
         case 42: prompt = bare[0] + '…'; break
         case 48: break
+      }
+      if(c.custom && [30,35,43].includes(id)) {
+        prompt=id===30?'_____ '+c.bare:id===35?c.custom[0]:undefined
+        answer=c.custom[1]
       }
       return <Line key={i} answer={key(answer)} long={[39,40].includes(id)}><b className="fle-num">{i+1}.</b> {typeof prompt==='string' ? blankLines(prompt) : prompt}</Line>
     })}

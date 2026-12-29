@@ -4,6 +4,7 @@ import type { Course } from '@/grammaire/theory/fle/course'
 import { situationBanks } from '../grammaire/banks'
 import { identityChoices,identityPairs,identityGaps,identityPhrases,origins,verbs,situationPractice } from '../grammaire/practice-bank'
 import { describe } from '../entrainement/lexique'
+import { additionalPractice } from '../entrainement/additional-practice'
 import { vocabularyPractice,storyPractice } from '../entrainement/practice'
 import { greetingPractice } from '../greeting-practice'
 import type { Picked } from './questions'
@@ -18,8 +19,9 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
     if(face.part==='PE')return writtenPractice(face).pool
     if(face.part==='PO')return oralPractice(face).pool
   }
-  if(face.part==='vocabulaire' && training?.sequence && lesson!=='B1'){
+  if(face.part==='vocabulaire' && training && lesson!=='B1'){
     const cards=(options.words?.length?options.words:vocabulary(lesson,unit)).map(describe)
+    if(!training.sequence)return additionalPractice(unit,cards,id,training,draw,options.practice?.initialCount)?.pool
     if(id===49) return storyPractice(unit,cards.filter(c=>c.phrase),draw+id*111,training).pool
     return vocabularyPractice(unit,cards,id,training,draw,options.practice?.initialCount)?.pool
   }
