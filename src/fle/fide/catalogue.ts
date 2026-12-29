@@ -5,7 +5,7 @@ import additions from './propositions.json'
 export type MissionId = `atelier-${string}`
 export type Mission = {
   id:string, title:string, question:string, answer:string, alternative:string, detail:string
-  scenes?:string[], firstClue?:string, transferAlt?:string
+  speakers?:string[], scenes?:string[], firstClue?:string, transferAlt?:string
 }
 export const missions = new Map<MissionId,{unit:string, position:number, item:Mission, transfer:Mission}>()
 const named = {

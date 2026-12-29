@@ -75,7 +75,7 @@ export function prepareMission(id:MissionId):Prepared {
   const level=chapterB1?'B1':unit.includes('A2') || unit.startsWith('a2-')?'A2':'A1'
   const theme=library ? 'Communication' : chapterB1?.title ?? chapter(unit)!.title
   const {title,question,answer,alternative,detail}=item
-  const [a,b]=names[i]
+  const [a,b]=item.speakers ?? names[i]
   const [channel,other]=channels[i%channels.length]
   const simple=level==='A1'
   const argument=level==='B1'

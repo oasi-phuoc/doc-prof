@@ -22,7 +22,10 @@
       "scenes": ["Inès entre dans le hall de la gare.", "Elle demande à Léo comment reconnaître la voyageuse.", "Léo montre la grande femme rousse sous l’horloge.", "Inès serre la main de la voyageuse."],
       "firstClue": "Inès passe seule la porte vitrée. Elle n’a pas encore parlé à Léo.",
       "transferAlt": "Un garçon attend près du comptoir d’accueil d’un magasin."},
-    {"id": "atelier-portrait-2", "title": "Décrire un enfant perdu au poste d’accueil", "question": "Comment est l’enfant que vous cherchez ?", "answer": "Il a les cheveux courts et blonds", "alternative": "Il a les cheveux longs et bruns", "detail": "Il porte un pull bleu"},
+    {"id": "atelier-portrait-2", "speakers": ["Nora", "Sam"], "title": "Décrire un enfant perdu au poste d’accueil", "question": "Comment est l’enfant que vous cherchez ?", "answer": "Il a les cheveux courts et blonds", "alternative": "Il a les cheveux longs et bruns", "detail": "Il porte un pull bleu",
+      "scenes": ["Sam cherche son fils dans le musée.", "À l’accueil, Sam décrit son fils à Nora.", "Nora téléphone à un collègue.", "Sam retrouve son fils et le prend dans ses bras."],
+      "firstClue": "Sam est encore seul dans le musée, près de la vitrine du dinosaure.",
+      "transferAlt": "Dans un atelier, un homme pose près du portrait dessiné sur le chevalet."},
     {"id": "atelier-portrait-3", "title": "Guider un portraitiste pour dessiner un visage", "question": "Comment dois-je dessiner le visage ?", "answer": "Avec une moustache et des lunettes", "alternative": "Avec une barbe", "detail": "Les cheveux sont gris"},
     {"id": "atelier-portrait-4", "title": "Identifier le témoin d’un incident sur une photo de groupe", "question": "Qui a vu le vélo tomber ?", "answer": "La femme aux cheveux longs", "alternative": "L’homme à la barbe blanche", "detail": "Elle était près du banc"},
     {"id": "atelier-portrait-5", "title": "Choisir un modèle de coupe et le décrire au coiffeur", "question": "Quelle coupe voulez-vous ?", "answer": "Courts derrière et longs devant", "alternative": "Courts partout", "detail": "Je veux garder ma frange"}
