@@ -1,11 +1,6 @@
-import { fleActivity } from '@/fle/catalog'
 import { libelleMot } from '@/fle/vocabulaire/articles'
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
-import { writingBank } from '@/fle/ecriture/bank'
-import { readingBank, formats, formatNames, readingFormats } from '@/fle/lectures/bank'
-import type { Training } from '@/fle/entrainement/catalogue'
-import { grammarUnit } from '@/fle/grammaire/questions'
-import { EtreSettings, GreetingSettings, PracticeSettings, TrainingSettings, WordEditor } from '@/fle/dossier/Reglages'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { WordEditor } from '@/fle/dossier/Reglages'
 import { categories, fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
 import { parts, vocabulary as defaultWords, type Word } from '@/fle/dossier/parcours'
 import type { ExerciseBlock } from '@/math/types'
@@ -55,12 +50,6 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
     setWords(updated)
   }
   const [checked,setChecked] = useState(initial)
-  const [settings,setSettings] = useState<Record<string,Partial<Training>>>({})
-  const hasReadings = !!readingBank(unit)
-  const hasLevels = hasReadings || !!writingBank(unit || menu.topic)
-  const availableFormats = readingFormats(unit)
-  const [format,setFormat] = useState<typeof formats[number]>()
-  const [advanced,setAdvanced] = useState(!!block.fleDossier?.advanced)
   const [banks] = useState(()=>({
     PO:comprehensionPicks(menu,block,'PO'), PE:comprehensionPicks(menu,block,'PE'),
     CO:comprehensionPicks(menu,block,'CO'), CE:comprehensionPicks(menu,block,'CE'),
@@ -92,13 +81,12 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
       for (let i=0;i<Math.max(...Object.values(counts));i++) {
         skills.forEach((skill,index)=>{
           if (i>=counts[skill] || !ordered[index][i]) return
-          picks.push({...ordered[index][i],advanced,format:skill==='CE' ? format : undefined})
+          picks.push(ordered[index][i])
         })
       }
     }
     for (const [,group] of groups) for (const item of group) if (checked.has(item.id)) {
-      const options = settings[item.id]
-      picks.push({id:item.id,...options,...(options && 'textIndex' in options && {textIndex:options.textIndex ?? null})})
+      picks.push({id:item.id})
     }
   }
   if (review && checked.has(review.id)) picks.push({id:review.id})
@@ -170,17 +158,6 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
           </h3>
           {!!numbers.length && <div className="fle-pick-counts">
             <strong>Nombre sur la fiche</strong>
-            {items.some(i=>i.options?.scenario != null) && <label>Niveau de l’écrit
-              <select aria-label="Niveau de l’écrit" value={advanced?'plus':'normal'} onChange={e=>setAdvanced(e.target.value==='plus')}>
-                <option value="normal">{hasLevels ? 'Facile' : 'Standard'}</option><option value="plus">{hasLevels ? 'Avancé' : 'Renforcé'}</option>
-              </select>
-            </label>}
-            {hasReadings && numbers.includes('CE') && <label>Réponses en lecture
-              <select value={format ?? 'mixte'} onChange={e=>setFormat(availableFormats.find(f=>f===e.target.value))}>
-                <option value="mixte">Mixte</option>
-                {availableFormats.map(f=><option key={f} value={f}>{formatNames[f]}</option>)}
-              </select>
-            </label>}
             {numbers.map(skill=>{
               const max = banks[skill].length
               return <label key={skill}>
@@ -193,27 +170,10 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
           {visible.map(({name,group})=>{
             return <div className="fle-pick-group" key={name}>
               <strong>{name}</strong>
-              {group.map(item=><Fragment key={item.id}>
-                <label>
+              {group.map(item=><label key={item.id}>
                   <input type="checkbox" checked={checked.has(item.id)} onChange={e=>toggle([item],e.target.checked)}/>
                   <span>{item.label}</span>
-                </label>
-                {checked.has(item.id) && item.options?.etre && <EtreSettings format={item.options.etre} label={item.label}
-                  quantity={settings[item.id]?.quantity ?? (current.id===item.id ? block.fleDossier?.practiceQuantity : undefined)}
-                  update={quantity=>setSettings(prev=>({...prev,[item.id]:{quantity}}))}/>}
-                {checked.has(item.id) && item.options?.grammarRevision && !item.options.training && item.options.part==='grammaire' &&
-                  <PracticeSettings unit={grammarUnit(fleActivity(item.type.id),unit)} label={item.label}
-                    quantity={settings[item.id]?.quantity ?? (current.id===item.id ? block.fleDossier?.practiceQuantity : undefined)}
-                    update={quantity=>setSettings(prev=>({...prev,[item.id]:{quantity}}))}/>}
-                {checked.has(item.id) && item.options?.greeting &&
-                  <GreetingSettings greeting={item.options.greeting}
-                    quantity={settings[item.id]?.quantity ?? (current.id===item.id ? block.fleDossier?.practiceQuantity : undefined)}
-                    update={quantity=>setSettings(prev=>({...prev,[item.id]:{quantity}}))}/>}
-                {checked.has(item.id) && item.options?.training &&
-                  <TrainingSettings unit={unit} words={words} label={item.label}
-                    training={{...item.options.training,...(current.id===item.id && block.fleDossier?.training),...settings[item.id]}}
-                    update={patch=>setSettings({...settings,[item.id]:{...settings[item.id],...patch}})}/>}
-              </Fragment>)}
+              </label>)}
             </div>
           })}
           {!visible.length && !numbers.length && category!=='Mise en situation' && <p>{filter?'Aucun résultat.':'Aucun exercice pour ce sous-thème.'}</p>}

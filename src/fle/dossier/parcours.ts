@@ -37,6 +37,7 @@ export type Options = {
   greeting?: GreetingPage
   // Clé historique des quatre formats de conjugaison. Le sous-thème détermine le verbe.
   etre?: EtreFormat
+  origin?: 'theorie' | 'choix' | 'trou'
   practiceQuantity?: number
   grammarOffset?: number
   writingRevision?: 1
@@ -48,7 +49,14 @@ export type Options = {
 export type Step = { vocabularyBatch?: import('../grammaire/questions').GrammarBatch, verb?: boolean, grammarBatch?: import('../grammaire/questions').GrammarBatch, cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
 export type Face = Step & { unit: string, options: Options }
 
+export const originLabels = {
+  theorie:'Je viens de, du ou d’',
+  choix:'Choisir entre de, du et d’',
+  trou:'Compléter avec de, du ou d’',
+}
+
 export function stepTitle(step: Step & {options?:Options,unit?:string}) {
+  if (step.options?.origin) return originLabels[step.options.origin]
   if (step.options?.etre) return verbLabel(step.options.etre,step.unit)
   if (step.options?.greeting) return greetingPages.find(([key])=>key===step.options!.greeting)![1]
   if (step.options?.fide) return titles[step.options.fide]
@@ -163,7 +171,7 @@ export function chapter(unit: string) {
 const startingCountries = [
   'la Suisse', 'la France', 'l’Allemagne', 'l’Italie', 'l’Autriche', 'le Liechtenstein',
   'l’Ukraine', 'l’Afghanistan', 'la Syrie', 'la Somalie', 'la Turquie', 'la Russie',
-  'l’Érythrée', 'l’Algérie', 'le Maroc',
+  'l’Érythrée', 'le Portugal', 'l’Espagne',
 ]
 
 function coreWords(lesson: Course, unit: string): Word[] {

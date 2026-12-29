@@ -1,3 +1,4 @@
+import { Origine } from '../grammaire/OriginePage'
 import { EtreExercise } from '../grammaire/EtreExercise'
 import { GreetingListening } from '../GreetingListening'
 import { consignesCO } from '../vocabulaire/annonces'
@@ -67,6 +68,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
       {content}
     </article>
   }
+  if (options.origin) return frame(<Origine mode={options.origin} seed={draw ?? 0} batch={face.grammarBatch} correction={correction}/>)
   if (options.etre) return frame(<EtreExercise jobs={unit==='metiers'} batch={face.grammarBatch} format={options.etre} correction={correction}
     seed={draw ?? 0} quantity={options.practiceQuantity}/>)
   if (part === 'theorie' && (unit === 'nationalites' || unit === 'metiers')) {

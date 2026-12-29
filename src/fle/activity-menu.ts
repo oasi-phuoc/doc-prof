@@ -1,3 +1,4 @@
+import { originLabels } from './dossier/parcours'
 import { etreFormats, verbLabel, type EtreFormat } from './grammaire/etre'
 import { ready, titles as fideTitles, situationsFor } from './fide/catalogue'
 import { greetingExercises, greetingUnit, greetingTheory, subjectPage } from './salutations'
@@ -163,7 +164,15 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   if (!views.has('practice')) add('practice','Je complète les mots','Vocabulaire','Exercices',{part:'vocabulaire',view:'practice'})
   add('guide',parts.guide,'Vocabulaire',pages,{part:'guide'})
   add('objectifs',parts.objectifs,'Vocabulaire',pages,{part:'objectifs'})
-  if (unit === 'nationalites') add('map','La Suisse et ses cinq voisins','Vocabulaire',pages,{part:'lexique',view:'map'})
+  if (unit === 'nationalites') {
+    const start=items.length
+    for (const origin of ['theorie','choix','trou'] as const) {
+      add(origin==='theorie'?'map':'origine-'+origin,originLabels[origin],'Grammaire','Le pays d’origine',
+        {part:origin==='theorie'?'theorie':'grammaire',origin})
+    }
+    const before=items.findIndex(i=>i.category==='Grammaire')
+    items.splice(before,0,...items.splice(start))
+  }
   if (plan(lesson,unit,{part:'vocabulaire'}).some(s => s.application)) {
     add('application','Application en situation',situationCategory,'Application du vocabulaire',{part:'vocabulaire',view:'application'})
   }
@@ -202,7 +211,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   }
   add('bilan',parts.bilan,'Communication',situations,{part:'bilan'})
   // Dans l’éditeur de mots, proposer d’abord le lexique et ses définitions.
-  const rank = (item:FleOption) => item.options?.view === 'map' ? -1 : item.options?.view === 'lexique' ? 0 : item.explanation ? 1 : 2
+  const rank = (item:FleOption) => item.options?.view === 'lexique' ? 0 : item.explanation ? 1 : 2
   // Les anciens formats restent lisibles dans les documents déjà enregistrés.
   return items.filter(i=>lesson.level !== 'A1' || i.category !== 'Vocabulaire' ||
     i.section === pages || i.options?.training?.sequence === 'a1').sort((a,b) => rank(a)-rank(b))
@@ -210,6 +219,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
 
 function activeChoice(items:FleOption[], block:ExerciseBlock) {
   const d = block.fleDossier
+  if (d?.origin) return items.find(i=>i.options?.origin===d.origin)
   if (d?.etre) return items.find(i=>i.options?.etre===d.etre)
   if (d?.step?.verb && d.part==='grammaire' && items.some(i=>i.options?.etre)) return items.find(i=>i.options?.etre==='choix')
   if (d?.step?.verb) return items.find(i=>i.options?.step?.verb && i.options.part===d.part)

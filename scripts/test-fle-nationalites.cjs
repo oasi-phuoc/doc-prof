@@ -25,7 +25,7 @@ const national=lesson('nationalites')
 const {anchor,menu,select,render}=national
 const words=vocabulary(anchor.lesson,menu.unit)
 assert.deepEqual(words.map(c=>c.word),['la Suisse','la France','l’Allemagne','l’Italie','l’Autriche','le Liechtenstein',
-  'l’Ukraine','l’Afghanistan','la Syrie','la Somalie','la Turquie','la Russie','l’Érythrée','l’Algérie','le Maroc'])
+  'l’Ukraine','l’Afghanistan','la Syrie','la Somalie','la Turquie','la Russie','l’Érythrée','le Portugal','l’Espagne'])
 assert.equal(new Set(wordBank(anchor.lesson,menu.unit).map(c=>c.word)).size,52)
 for (const word of words) {
   assert.ok(existsSync(root+'/public'+word.image),word.image)
@@ -37,13 +37,21 @@ assert.deepEqual(group.labels,words.map(w=>w.word))
 assert.deepEqual(group.tracks.slice(2),words.map(w=>w.audio))
 assert.ok(group.tracks.every(t=>existsSync(root+'/public'+t)))
 const choices=fleExerciseChoices(menu)
-assert.deepEqual(choices.vocabulary.slice(0,2).map(i=>i.id),['map','lexique'])
+assert.equal(choices.vocabulary[0].id,'lexique')
+assert.deepEqual(choices.items.filter(i=>i.category==='Grammaire').slice(0,3).map(i=>i.id),['map','origine-choix','origine-trou'])
+for(const id of ['origine-choix','origine-trou']){
+  const [page]=select([{id}])
+  const [face]=faces(page)
+  assert.equal(face.grammarBatch.length,9)
+  assert.equal((render(face).match(/<section/g)||[]).length,9)
+  assert.notEqual(render(face),render(face,true))
+}
 assert.ok(choices.initial.has('map'))
 for (const list of [words,words.slice(7)]) {
   const [map,lexicon]=select([{id:'map'},{id:'lexique'}],{...national.base,fleVocabulary:{unit:menu.unit,words:list}}).flatMap(faces)
   assert.ok(map.map && !lexicon.map)
-  assert.equal(stepTitle(map),'La Suisse et ses cinq voisins')
-  assert.match(render(map),/Je viens du Liechtenstein/)
+  assert.equal(stepTitle(map),'Je viens de, du ou d’')
+  assert.match(render(map),/Je viens <b>du<\/b> Liechtenstein/)
   assert.equal(render(lexicon).match(/<figure/g).length,list.length)
 }
 const greetings=lesson('salutations')

@@ -252,7 +252,7 @@ for (const [unit,verb,agreement,example] of [
   const choices=fleExerciseChoices(current)
   assert.equal(current.items.find(i=>i.section===agreement).id,'theorie')
   const selected=choices.items.filter(i=>i.category==='Grammaire' && choices.initial.has(i.id) &&
-    (!i.options?.etre || i.options.etre==='choix'))
+    !i.options?.origin && (!i.options?.etre || i.options.etre==='choix'))
   const title='Le verbe '+verb+' au présent'
   assert.deepEqual(selected.slice(0,4).map(i=>i.section),[title,title,agreement,agreement])
   const configs=selectedFlePages('fle-a1',base,selected.slice(0,4),()=>({}))

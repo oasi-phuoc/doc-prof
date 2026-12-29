@@ -1,3 +1,4 @@
+import { originRange } from '../grammaire/origine'
 import { etreRange } from '../grammaire/etre'
 import { splitVocabularyBlock } from '../entrainement/blocs'
 import { progression } from '../entrainement/progression'
@@ -46,6 +47,11 @@ export function withRoleCards(steps: Step[]) {
 }
 
 export function dossierSteps(lesson: Course, unit: string, options: Options) {
+  if (options.origin==='theorie') return [{part:'theorie',map:true,index:0,count:1} as Step]
+  if (options.origin) {
+    const {value}=originRange(options.practiceQuantity)
+    return [{part:'grammaire',index:0,count:1,grammarBatch:{offset:0,length:value,total:value}} as Step]
+  }
   if (options.etre) {
     const {value}=etreRange(options.etre,options.practiceQuantity)
     return [{part:'grammaire',index:0,count:1,grammarBatch:{offset:0,length:value,total:value}} as Step]
@@ -222,7 +228,7 @@ export function canDraw(options: Options) {
 export function redrawDossier(options: Options, seed: number, trackCount: number, target?: string, unit = '') {
   if (!canDraw(options)) return options
   const single = options.training?.subject!=='vocabulaire' && !options.step && target?.startsWith('fle:') ? target.slice(4) : undefined
-  if (options.etre || options.greeting || unit==='salutations' && options.part==='CO') {
+  if (options.origin || options.etre || options.greeting || unit==='salutations' && options.part==='CO') {
     return {...options,draw:(options.draw ?? 0)+1}
   }
   const previous = (single && options.draws?.[single]) || options.draw || 0

@@ -141,7 +141,7 @@
 /* La bonne forme · le même cadre dans chaque phrase, du A1 au B1. */
 .fle-activity .fd-good-forms { display:grid; gap:4mm; font-size:13.5pt; line-height:1.4; }
 .fle-activity .fd-good-form { display:grid; grid-template-columns:8mm minmax(0,1fr); align-items:baseline; break-inside:avoid; }
-.fd-good-form .fd-verb-choices {
+.fle-activity .fd-verb-choices {
   display:inline-block; max-width:100%; margin-inline:1mm; padding:1mm 2.5mm;
   border:.35mm solid var(--fle-ink); border-radius:1.5mm; background:white;
 }
