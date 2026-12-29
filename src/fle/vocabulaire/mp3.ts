@@ -36,6 +36,7 @@ export async function groupMp3(selection: string, signal: AbortSignal) {
   }
   const pause = new Int16Array((group.oral ? oralPauses : secondsBetweenWords) * rate)
   const repeated = new Map<string, Int16Array>()
+  const firstWord = group.tracks.length - group.labels.length
   for (const [i, src] of group.tracks.entries()) {
     signal.throwIfAborted()
     let samples = repeated.get(src)
@@ -45,7 +46,7 @@ export async function groupMp3(selection: string, signal: AbortSignal) {
       samples = speech(await context.decodeAudioData(await response.arrayBuffer()))
       if (group.tracks.includes(src, i + 1)) repeated.set(src, samples)
     }
-    if (i > 0) encode(group.oral || i > 2 ? pause : pause.subarray(0, i === 1 ? rate / 2 : rate))
+    if (i > 0) encode(group.oral || i > firstWord ? pause : pause.subarray(0, i < firstWord ? rate / 2 : rate))
     // Laisser le navigateur répondre pendant les dialogues longs.
     for (let j = 0; j < samples.length; j += rate * 3) {
       signal.throwIfAborted()

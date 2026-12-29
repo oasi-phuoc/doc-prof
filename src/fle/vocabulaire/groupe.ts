@@ -1,11 +1,37 @@
 import titles from '../dossier/titres-ecoutes.json'
 import banks from '../dossier/banques.json'
-import { annoncesVocabulaire, blocsCO, consignesCO } from './annonces'
+import { appearance, character, positions } from './description'
+import { annonce, annoncesVocabulaire, blocsCO, consignesCO } from './annonces'
 import { libelleMot } from './articles'
 import { audioMot } from './voix'
 
 type Entry = { code: string, word: string, audio?: string }
 const lists = new Map<string, Entry[]>(Object.entries(banks))
+
+// Conserver A à O pour les portraits déjà imprimés. Un mot garde son code
+// si l’ordre change sur la fiche ou si sa piste devient disponible plus tard.
+function addWords(unit:string, cards:{word:string, audio:string}[], codes:Record<string,string>) {
+  const existing = lists.get(unit) ?? []
+  const extra = cards.filter(c => codes[c.word]).map(c => ({word:c.word, audio:c.audio, code:codes[c.word]}))
+  lists.set(unit,[...existing,...extra])
+}
+addWords('descriptionLieu',positions,{
+  'à gauche de':'A', 'à droite de':'B', dans:'C', sur:'D', sous:'E', 'au-dessus de':'F',
+  'au-dessous de':'G', devant:'H', derrière:'I', entre:'J', 'à côté de':'K',
+  'en haut':'L', 'en bas':'M', ici:'N', 'là-bas':'O',
+})
+addWords('portrait',appearance,{
+  mince:'P', 'les cheveux courts':'Q', 'les cheveux longs':'R', 'les cheveux bouclés':'S',
+  'les cheveux frisés':'T', roux:'U',
+})
+addWords('caractere',character,{
+  patient:'A', impatient:'B', calme:'C', timide:'D', gentil:'E', poli:'F', impoli:'G',
+  méchant:'H', doux:'I', nerveux:'J', paresseux:'K', travailleur:'L', joyeux:'M',
+  souriant:'N', 'de la patience':'O',
+})
+const descriptionTitles = new Map([
+  ['descriptionLieu','La description du lieu'], ['portrait','La description physique'], ['caractere','Le caractère'],
+])
 
 const bySource = new Map(Object.entries(titles))
 const byCode = new Map(Object.entries(titles).map(([src,t]) => [t.code, { ...t, src }]))
@@ -25,7 +51,9 @@ export function audioSelection(unit: string, words: { word: string }[]) {
   const codes = new Map(entries.map(w => [w.word, w.code]))
   const selected = words.flatMap(w => codes.get(w.word) ?? [])
   if (!selected.length || selected.length !== words.length) return
-  return unit + '.' + selected.join('')
+  const selection = unit + '.' + selected.join('')
+  if (descriptionTitles.has(unit) && !audioGroup(selection)) return
+  return selection
 }
 
 export function audioGroup(selection: string) {
@@ -38,8 +66,10 @@ export function audioGroup(selection: string) {
   const entries = lists.get(unit)
   const intro = annoncesVocabulaire.get('intro')
   const header = annoncesVocabulaire.get(unit)
-  if (!entries || !intro || !header || !codes || extra != null || new Set(codes).size !== codes.length) return
-  const tracks = [intro.src, header.src]
+  const title = descriptionTitles.get(unit) ?? header?.text
+  if (!entries || !intro || !title || !codes || extra != null || new Set(codes).size !== codes.length) return
+  const spokenTitle = annonce(title, header?.src)
+  const tracks = spokenTitle ? [intro.src, spokenTitle] : [intro.src]
   const labels: string[] = []
   for (const code of codes) {
     const entry = entries.find(e => e.code === code)
@@ -49,7 +79,7 @@ export function audioGroup(selection: string) {
     labels.push(libelleMot(entry.word))
     tracks.push(src)
   }
-  return { subject: 'Vocabulaire', title: header.text, tracks, labels, oral: false }
+  return { subject: 'Vocabulaire', title, tracks, labels, oral: false }
 }
 
 export function groupUrl(selection: string) {
