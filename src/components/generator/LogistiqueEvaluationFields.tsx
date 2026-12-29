@@ -11,6 +11,7 @@ import { randomSeed } from '@/math/rng'
 import { blockPointsTotal, formatPointsLabel } from '@/tpm/test'
 import { SelectBox } from './SelectBox'
 import { LogistiqueStoryFields } from './LogistiqueStoryFields'
+import { LogistiqueThemeGroups } from './LogistiqueThemeGroups'
 
 export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, defaultPoints, updatePage, applyQuestionIncrease }: {
   type: LogistiqueType
@@ -203,6 +204,7 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
         if (conflict) setNotice(conflict)
       }}>Proposer d’autres quantités</button>}
       {notice && <p role="status" className="muted">{notice}</p>}
+      {!story && <LogistiqueThemeGroups themes={themes} modules={modules} capacities={capacities} selection={selection} onApply={update} />}
       <SelectBox label="Thème" value={theme} onChange={setTheme}>
         {themes.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
       </SelectBox>

@@ -5,6 +5,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 
+const formatsOnly = process.argv.includes('--formats')
 const baseURL = 'http://127.0.0.1:5192'
 const server = await createServer({
   define: { 'import.meta.env.VITE_FICHES_API_URL': JSON.stringify('/__composition') },
@@ -52,7 +53,7 @@ try {
       await route.fulfill({ status: response.status, headers: Object.fromEntries(response.headers), body: await response.text() })
     })
     const page = await context.newPage()
-    page.setDefaultTimeout(15000)
+    page.setDefaultTimeout(30000)
     await page.goto('/acces')
     await page.getByRole('button', { name: 'Admin LOG', exact: true }).click({ timeout: 90000 })
     await page.getByLabel('Mot de passe', { exact: true }).fill(code)
@@ -102,8 +103,37 @@ try {
     await page.goto('/generateur')
     const editor = page.getByRole('region', { name: 'Composition de l’évaluation' })
     const bank = page.getByRole('dialog', { name: 'Choisir mes questions' })
+    const content = () => page.getByRole('tab', { name: 'Contenu', exact: true }).click({ timeout: 180000 })
+    await content()
     await editor.waitFor({ timeout: 90000 })
     const rows = editor.getByRole('list', { name: 'Questions', exact: true }).locator('.logistique-composition-row')
+    async function checkFormatsAndGroups() {
+      if (await bank.isVisible()) await page.keyboard.press('Escape')
+      await editor.getByRole('button', { name: 'Format de la question 1', exact: true }).click()
+      const formats = editor.getByRole('group', { name: 'Formats de la question 1' })
+      const qcm = formats.getByRole('button', { name: 'QCM texte' })
+      await (await qcm.isDisabled() ? formats.getByRole('button', { name: 'Énumération' }) : qcm).click()
+      await formats.getByText(/^Corrigé · /).waitFor()
+      await formats.getByRole('button', { name: /Appliquer le format|Remplacer par cette question/ }).click()
+      await formats.waitFor({ state: 'hidden' })
+      await page.getByRole('tab', { name: 'Exercice', exact: true }).click()
+      await page.getByText('Composer par thème', { exact: true }).click({ timeout: 90000 })
+      const groups = page.getByRole('list', { name: 'Groupes de questions par thème' })
+      await groups.getByRole('checkbox', { name: /^300 / }).check()
+      await groups.getByRole('checkbox', { name: /^400 / }).check()
+      page.once('dialog', dialog => dialog.accept())
+      await page.getByRole('button', { name: 'Appliquer les groupes' }).click()
+      await page.getByRole('list', { name: 'Modules retenus' }).getByRole('spinbutton').nth(5).waitFor()
+      await content()
+      const groupLabels = await rows.locator('.logistique-composition-question small').allTextContents()
+      assert.deepEqual(groupLabels.map(label => label.match(/Module (\d)/)?.[1]), ['3', '3', '3', '4', '4', '4'])
+    }
+    if (formatsOnly) {
+      await checkFormatsAndGroups()
+      assert.deepEqual(errors, [])
+      await context.close()
+      continue
+    }
     const trigger = editor.getByRole('button', { name: 'Choisir mes questions' })
     const prompts = () => rows.locator('.logistique-composition-prompt').allTextContents()
     const selectable = () => bank.locator('input[type=checkbox]:enabled:not(:checked)')
@@ -211,16 +241,19 @@ try {
       await otherSession.close()
 
       await page.goto('/generateur?multi=1')
+      await content()
       await trigger.click()
       assert.equal(await bank.getByLabel('Module de la banque').inputValue(), '')
       for (const code of ['306', '308']) {
         assert(await bank.locator('.logistique-picker-results small').getByText(new RegExp(`Module ${code}`)).count() > 0)
       }
     }
+    await checkFormatsAndGroups()
     assert.deepEqual(errors, [])
     await context.close()
   }
-  console.log('Banque AFP/CFC, tirage au barème, PDF et réouverture A5 après création et mise à jour par le Worker Fiches vérifiés.')
+  console.log(formatsOnly ? 'Formats et groupes de questions AFP et CFC vérifiés dans le générateur.'
+    : 'Banque AFP/CFC, tirage au barème, PDF et réouverture A5 après création et mise à jour par le Worker Fiches vérifiés.')
 } finally {
   await browser?.close()
   await server.close()

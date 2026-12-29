@@ -1,4 +1,5 @@
 import { illustratedLessons } from './illustrated-course'
+import { questionHistory, unitSignature } from './distinct'
 import { workshopItems } from './atelier-content'
 import { pageBlocks } from '@/math/page-model'
 import { createRng, shuffle, type Rng } from '@/math/rng'
@@ -135,6 +136,22 @@ function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheor
 
 function unitItems(unit: LogistiqueUnit, view: PageConfig['logistiqueTheoryView'], diploma: LogistiqueDiploma, presentation: LogistiquePresentation | undefined,
   presentationRng: Rng | undefined, wording: LogistiqueWordingMode): MathItem[] {
+  if (unit.kind === 'verification' && unit.variants) {
+    const { explanation, visual } = unit.variants
+    if (presentation === 'qcm-photos' && visual) {
+      const prompt = explanation
+        ? (unit.wording?.[wording] ?? unit.prompt) + '\nCochez l’illustration qui convient.'
+        : 'Quelle illustration correspond à cette définition ?\n' + unit.prompt.split('\n')[1]
+      unit = { ...unit, prompt, wording: undefined, options: undefined, visualExercise: visual }
+    } else if (presentation === 'lignes-numerotees' && explanation) {
+      const numberedAnswers = [unit.answer, explanation]
+      unit = { ...unit, prompt: (unit.wording?.[wording] ?? unit.prompt) + '\n1. Donnez le terme technique. 2. Justifiez votre choix.',
+        wording: undefined, answer: numberedAnswers.join('\n'), numberedAnswers, orderedAnswers: true, numberedLinesPerAnswer: 2,
+        options: undefined, assessment: unit.assessment && { ...unit.assessment, points: 2 } }
+    } else if (!presentation || presentation === 'lignes-simples') {
+      unit = { ...unit, options: undefined, responseLineCount: 2 }
+    }
+  }
   const items = materializeUnit(unit, view, diploma, presentation, presentationRng)
   const hasWording = unit.wording || ('table' in unit && unit.table?.questions?.some((question) => question.wording))
   if (!hasWording && !unit.assessment) return items
@@ -148,6 +165,11 @@ function unitItems(unit: LogistiqueUnit, view: PageConfig['logistiqueTheoryView'
 }
 
 function hasPresentation(unit: LogistiqueUnit, presentation?: LogistiquePresentation): boolean {
+  if (unit.kind === 'verification' && unit.variants) {
+    return !presentation || presentation === 'lignes-simples' || presentation === 'qcm' ||
+      (presentation === 'lignes-numerotees' && Boolean(unit.variants.explanation)) ||
+      (presentation === 'qcm-photos' && Boolean(unit.variants.visual))
+  }
   if (unit.kind === 'verification' && unit.photoTask) return unit.photoTask.presentation === presentation
   if (unit.kind === 'verification' && unit.visualExercise) return unit.visualExercise.presentation === presentation
   if ('table' in unit && unit.table) return unit.table.presentation === presentation
@@ -229,7 +251,7 @@ export function logistiqueHasWording(type: LogistiqueType, modules: string[], re
 type FormattedUnit = { unit: LogistiqueUnit; format: QuestionFormat }
 
 function drawMixedFormats(candidates: LogistiqueUnit[], formats: QuestionFormat[], modules: string[], rng: Rng,
-  count: number, quantities?: Record<string, number>): FormattedUnit[] {
+  count: number, quantities?: Record<string, number>, distinct = false): FormattedUnit[] {
   const pool = shuffle(rng, candidates).map((unit) => {
     const compatible = formats.filter((format) => hasPresentation(unit, format))
     // Sous « tous », le format habituel ne remplace un format explicite que s’il est le seul disponible.
@@ -237,24 +259,47 @@ function drawMixedFormats(candidates: LogistiqueUnit[], formats: QuestionFormat[
   })
   const selected: FormattedUnit[] = []
   const used = new Set<string>()
+  const situations = new Set<string>()
+  const history = questionHistory()
+  const keys = new Map<LogistiqueUnit, readonly string[]>()
+  function signature(unit: LogistiqueUnit) {
+    const result = keys.get(unit) ?? unitSignature(unit)
+    keys.set(unit, result)
+    return result
+  }
+  // Plusieurs anciennes questions explorent des aspects différents du même incident.
+  // Commencer par varier les situations, puis reprendre un cas si le quota l’exige.
+  function situation(unit: LogistiqueUnit) {
+    const prompt = signature(unit)[0] ?? ''
+    const end = prompt.indexOf('. ')
+    return end >= 42 ? prompt.slice(0, end) : ''
+  }
   const remaining = quantities ? { ...quantities } : undefined
   const hasSpace = ({ unit }: { unit: LogistiqueUnit }) => selected.length < count && !used.has(unit.id) &&
-    (!remaining || (remaining[unit.module] ?? 0) > 0)
+    (!remaining || (remaining[unit.module] ?? 0) > 0) && (!distinct || history.accepts(signature(unit)))
   const add = (unit: LogistiqueUnit, format: QuestionFormat) => {
     selected.push({ unit, format })
+    if (distinct) {
+      history.remember(signature(unit))
+      const start = situation(unit)
+      if (start) situations.add(start)
+    }
     used.add(unit.id)
     if (remaining) remaining[unit.module]!--
   }
   const byFormat = formats.map((format) => ({ format, pool: pool.filter((row) => row.formats.includes(format)) }))
     .filter(({ pool }) => pool.length)
     .sort((a, b) => a.pool.length - b.pool.length)
+  const fresh = (row: { unit: LogistiqueUnit }) => hasSpace(row) && (!distinct || !situations.has(situation(row.unit)))
   for (const { format, pool } of byFormat) {
-    const choice = pool.find(hasSpace)
+    const choice = pool.find(fresh) ?? pool.find(hasSpace)
     if (choice) add(choice.unit, format)
   }
-  for (const choice of pool) {
-    if (hasSpace(choice)) add(choice.unit, choice.formats[0])
-    if (selected.length >= count) break
+  for (const accept of [fresh, hasSpace]) {
+    for (const choice of pool) {
+      if (selected.length >= count) break
+      if (accept(choice)) add(choice.unit, choice.formats[0])
+    }
   }
   return quantities ? modules.flatMap((code) => selected.filter(({ unit }) => unit.module === code)) : selected
 }
@@ -372,8 +417,10 @@ export function generateLogistique(
   const candidates = excludedIds?.size ? eligible.filter(({ id }) => !excludedIds.has(id)) : eligible
   const rng = createRng(seed)
   const mixed = presentation === 'tous' || Array.isArray(presentation)
-  const selected = mixed ? drawMixedFormats(candidates, eligibleFormats(type, presentation), modules, rng,
-    quantities ? Object.values(quantities).reduce((sum, value) => sum + value, 0) : count, quantities)
+  const wording = logistiqueWordingMode(config, type.diploma)
+  const distinct = !reference && !archive && units === currentLogistiquePublication.units
+  const selected = mixed || distinct ? drawMixedFormats(candidates, eligibleFormats(type, presentation), modules, rng,
+    quantities ? Object.values(quantities).reduce((sum, value) => sum + value, 0) : count, quantities, distinct)
     : (reference ? eligible : quantities
       ? modules.flatMap((code) => shuffle(rng, candidates.filter((unit) => unit.module === code)).slice(0, quantities[code]))
       : shuffle(rng, candidates).slice(0, count)).map((unit) => ({ unit, format: presentation }))
@@ -386,7 +433,7 @@ export function generateLogistique(
       : modules.length ? 'Contenu à compléter pour cette sélection.' : 'Sélectionnez au moins un module.',
     items: selected.flatMap(({ unit, format }) => unitItems(unit, view, type.diploma, format,
       randomizePresentation(format) ? rng : undefined,
-      logistiqueWordingMode(config, type.diploma))),
+      wording)),
     bankQuestionCap: reference && eligible.length ? undefined : eligible.length,
   }
 }

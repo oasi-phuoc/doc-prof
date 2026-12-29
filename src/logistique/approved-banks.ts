@@ -1,3 +1,4 @@
+import { practicePublication, type LogistiqueVariants } from './practice'
 import { guidedLogistiqueTheory } from './banks/theorie-pratique-v152'
 import flowQuestions from './banks/verifications-flux-v155.json'
 import foundationQuestions from './banks/verifications-bases-v154.json'
@@ -497,7 +498,7 @@ type UnitContent =
       numberedLinesPerAnswer?: 2 | 3;
       choice?: LogistiqueChoice; pairs?: readonly LogistiquePair[];
       photoTask?: { presentation: LogistiquePhotoPresentation; image: LogistiqueQuestionImage; lines: number; markers?: readonly number[] };
-      visualExercise?: LogistiqueVisualExercise }
+      visualExercise?: LogistiqueVisualExercise; variants?: LogistiqueVariants }
   | { kind: 'situation'; prompt: string; answer: string; theorySection?: string; table?: LogistiqueExerciseTable }
 
 export type LogistiqueUnit = UnitContent & {
@@ -1820,6 +1821,7 @@ const illustratedCoursePublication: LogistiquePublication = {
 }
 
 const foundationPublication = reviewQuestions(illustratedCoursePublication, 'logistique-verifications-bases-v154', foundationQuestions)
+const flowPublication = reviewQuestions(foundationPublication, 'logistique-verifications-flux-v155', flowQuestions)
 
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
@@ -2055,7 +2057,8 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-theorie-pratique-v152', units: pilotPublication.units.map(guidedLogistiqueTheory) },
   illustratedCoursePublication,
   foundationPublication,
-  reviewQuestions(foundationPublication, 'logistique-verifications-flux-v155', flowQuestions),
+  flowPublication,
+  practicePublication(flowPublication),
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

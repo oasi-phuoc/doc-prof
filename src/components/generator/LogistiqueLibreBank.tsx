@@ -40,6 +40,7 @@ export function LogistiqueLibreBank({ type, revision, presentation, wording, ite
     [type, code, revision, presentation, wording])
   const available = useMemo(() => availableLogistiqueQuestions(bank, items), [bank, items])
   const selected = available.filter((item) => checked.includes(item.logistiqueSource!.id))
+  const selectable = new Set(availableLogistiqueQuestions(available, selected))
   const label = activeModule?.label ?? ''
   const words = searchText(query).split(/\s+/).filter(Boolean)
   const matches = available.filter((item) => {
@@ -88,7 +89,8 @@ export function LogistiqueLibreBank({ type, revision, presentation, wording, ite
             return (
               <li key={id} className="libre-item-card">
                 <label className="logistique-bank-question">
-                  <input type="checkbox" checked={checked.includes(id)} disabled={!checked.includes(id) && selected.length >= maxAdd} onChange={(event) => {
+                  <input type="checkbox" checked={checked.includes(id)}
+                    disabled={!checked.includes(id) && (selected.length >= maxAdd || !selectable.has(item))} onChange={(event) => {
                     const active = event.target.checked
                     setChecked((current) => active ? [...current, id] : current.filter((value) => value !== id))
                   }} />

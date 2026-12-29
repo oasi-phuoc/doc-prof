@@ -8,6 +8,7 @@ import { assignLogistiqueReplacement, availableLogistiqueQuestions, compatibleLo
 import { randomSeed } from '@/math/rng'
 import { blockPointsTotal, formatPointsLabel } from '@/tpm/test'
 import { LogistiqueQuestionPicker, logistiqueFormatLabel, type LogistiquePlace } from './LogistiqueQuestionPicker'
+import { LogistiqueQuestionFormat } from './LogistiqueQuestionFormat'
 
 export function LogistiqueEvaluationEditor({ config, type, story, modules, items, otherItems, instruction, points, renderEditor,
   onChange, onInstruction, onRenew, onClearQuestion, onRestore, note }: {
@@ -187,6 +188,13 @@ export function LogistiqueEvaluationEditor({ config, type, story, modules, items
                 <button type="button" className="button small secondary"
                   aria-label={story ? `Choisir une variante pour la question ${number}` : `Remplacer la question ${number}`}
                   onClick={() => setBank({ target: id })}>{story ? 'Choisir une variante' : 'Remplacer'}</button>
+                {!story && type.kind === 'verification' && <LogistiqueQuestionFormat item={item} number={number}
+                  items={bankItems} diploma={type.diploma} revision={config.logistiqueBankRevision}
+                  wording={config.logistiqueWordingMode} onChange={next => {
+                    onClearQuestion(item)
+                    onChange(items.with(index, next))
+                    setNotice(`Question ${number} · ${logistiqueFormatLabel(next)}.`)
+                  }} />}
                 <button type="button" className="button small secondary" aria-expanded={expanded}
                   aria-label={`${expanded ? 'Fermer le détail de' : 'Modifier'} la question ${number}`}
                   onClick={() => setEditing(expanded ? undefined : id)}>{expanded ? 'Fermer le détail' : 'Modifier'}</button>

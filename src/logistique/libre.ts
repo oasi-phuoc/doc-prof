@@ -1,4 +1,5 @@
 import { createRng, pick, shuffle } from '@/math/rng'
+import { itemSignature, questionHistory } from './distinct'
 import type { ExerciseBlock, LogistiqueFormatSelection, LogistiquePresentation, MathItem, PageConfig } from '@/math/types'
 import { isLogistiqueDomain, logistiquePresentationFor, logistiqueTypeForDomain, logistiqueVisualPath, type LogistiqueType } from './catalog'
 import { logistiqueVerdicts, validLogistiqueChoice } from './choices'
@@ -62,22 +63,22 @@ export function reviewableLogistiqueAnswer(item: MathItem): boolean {
 
 export function availableLogistiqueQuestions(candidates: readonly MathItem[], existing: readonly MathItem[]): MathItem[] {
   const ids = new Set<string>()
-  const prompts = new Set(existing.map(logistiquePromptKey))
+  const history = questionHistory(existing)
   for (const item of existing) {
     if (item.logistiqueSource) ids.add(item.logistiqueSource.id)
   }
   return candidates.filter((item) => item.logistiqueSource &&
-    !ids.has(item.logistiqueSource.id) && !prompts.has(logistiquePromptKey(item)))
+    !ids.has(item.logistiqueSource.id) && history.accepts(itemSignature(item)))
 }
 
 const logistiquePromptKey = (item: MathItem) => item.prompt?.normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase()
 
 function uniqueBankQuestions(candidates: readonly MathItem[], existing: readonly MathItem[]) {
-  const seen = new Set<string | undefined>()
+  const seen = questionHistory()
   return availableLogistiqueQuestions(candidates, existing).filter((item) => {
-    const key = logistiquePromptKey(item)
-    if (seen.has(key)) return false
-    seen.add(key)
+    const keys = itemSignature(item)
+    if (!seen.accepts(keys)) return false
+    seen.remember(keys)
     return true
   })
 }
@@ -135,7 +136,7 @@ export function assignLogistiqueReplacement(previous: MathItem, replacement: Mat
 }
 
 export function selectLogistiqueLot(candidates: MathItem[], count: number, seed: number): MathItem[] {
-  return shuffle(createRng(seed), candidates).slice(0, count)
+  return uniqueBankQuestions(shuffle(createRng(seed), candidates), []).slice(0, count)
 }
 
 export function logistiqueQuestionModule(item: MathItem, fallback: string): string {
@@ -154,6 +155,17 @@ export function logistiqueRemainingSlots(items: readonly MathItem[], defaultModu
 
 export function isProtectedLogistiqueQuestion(item: MathItem): boolean {
   return Boolean(item.libreLocked || item.logistiqueRetained || item.logistiqueManual)
+}
+
+// Un autre identifiant de banque peut mener au même énoncé ou au même corrigé.
+function reservedQuestions(config: PageConfig, type: LogistiqueType, modules: string[], reserved: readonly MathItem[]) {
+  const ids = new Set(reserved.flatMap(item => item.logistiqueSource ? [item.logistiqueSource.id] : []))
+  if (!reserved.length) return ids
+  const history = questionHistory(reserved)
+  const bank = logistiqueQuestionItems(type, modules, config.logistiqueBankRevision,
+    logistiquePresentationFor(config), logistiqueWordingMode(config, type.diploma))
+  for (const item of bank) if (item.logistiqueSource && !history.accepts(itemSignature(item))) ids.add(item.logistiqueSource.id)
+  return ids
 }
 
 export function logistiqueOpenPlaces(config: Pick<ExerciseBlock, 'logistiqueSelection' | 'count'>, items: readonly MathItem[], module: string) {
@@ -322,9 +334,9 @@ export function redrawLogistiqueEvaluation(config: PageConfig, items: readonly M
       ? Object.fromEntries(drawModules.map((code) => [code, remaining[code]!])) : undefined },
   }
   const ids = (entries: readonly MathItem[]) => entries.flatMap(({ logistiqueSource }) => logistiqueSource ? [logistiqueSource.id] : [])
-  const excluded = ids([...kept, ...otherItems])
+  const excluded = reservedQuestions(config, type, drawModules, [...kept, ...otherItems])
   let fresh = generateLogistique(draw, seed, undefined, new Set([...excluded, ...ids(items)])).items
-  if (fresh.length !== count) fresh = generateLogistique(draw, seed, undefined, new Set(excluded)).items
+  if (fresh.length !== count) fresh = generateLogistique(draw, seed, undefined, excluded).items
   if (fresh.length !== count) return null
   const result = items.flatMap((old) => {
     if (isProtectedLogistiqueQuestion(old)) return [old]
@@ -349,7 +361,35 @@ export function retainLogistiqueQuestions(config: PageConfig, seed: number, eval
       libreInstruction: config.libreInstruction,
     }
   }
-  const excluded = new Set(retained.flatMap((item) => item.logistiqueSource ? [item.logistiqueSource.id] : []))
+  const type = logistiqueTypeForDomain(config.exerciseType, config.domain)
+  if (!type) return {}
+  const excluded = reservedQuestions(config, type, [type.module], retained)
   const draw = generateLogistique({ ...config, logistiqueSelection: undefined, logistiqueEvaluation: undefined }, seed, undefined, excluded)
   return { libreItems: [...draw.items, ...retained], libreInstruction: config.libreInstruction }
+}
+
+// Une sélection par thème réutilise les quotas par module déjà enregistrés dans les fiches.
+// Répartir une place par module à chaque tour, en sautant les banques épuisées.
+export function allocateLogistiqueThemes(groups: readonly { codes: string[]; count: number }[],
+  capacities: ReadonlyMap<string, number>) {
+  const modules: string[] = []
+  const quantities: Record<string, number> = {}
+  let total = 0
+  for (const { codes, count } of groups) {
+    if (!Number.isInteger(count) || count < 1 || total + count > LOGISTIQUE_COMPOSITION_MAX_ITEMS) return
+    let remaining = count
+    while (remaining) {
+      const before = remaining
+      for (const code of codes) {
+        const allocated = quantities[code] ?? 0
+        if (allocated >= (capacities.get(code) ?? 0)) continue
+        if (!allocated) modules.push(code)
+        quantities[code] = allocated + 1
+        if (!--remaining) break
+      }
+      if (before === remaining) return
+    }
+    total += count
+  }
+  return total ? { modules, quantities } : undefined
 }

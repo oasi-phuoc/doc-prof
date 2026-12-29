@@ -12,6 +12,7 @@ import { logistiqueQuestionImages } from '@/logistique/question-images'
 import { LogistiqueGapEditor } from './LogistiqueGapEditor'
 import { LogistiqueTableEditor } from './LogistiqueTableEditor'
 import { LogistiqueResponseEditor } from './LogistiqueResponseEditor'
+import { LogistiqueQuestionFormat as QuestionFormatButton } from './LogistiqueQuestionFormat'
 import { LogistiqueMatchingEditor } from './LogistiqueMatchingEditor'
 import { LogistiqueVisualEditor } from './LogistiqueVisualEditor'
 import { SelectBox } from './SelectBox'
@@ -44,6 +45,8 @@ export function GenericLibreEditor({
   logistique?: {
     kind: LogistiqueType['kind']
     diploma: LogistiqueType['diploma']
+    revision?: string
+    wording?: 'falc' | 'normal'
     evaluation: boolean
     story?: boolean
     remainingSlots?: Readonly<Record<string, number>>
@@ -180,6 +183,14 @@ export function GenericLibreEditor({
                 Module {item.logistiqueSource?.module ?? item.logistiqueLocalModule ?? logistique.defaultModule}
                 {item.logistiqueSource ? ' · Banque' : ' · Question locale'}
               </small>}
+              {logistique?.kind === 'verification' && !logistiqueEditView && <div className="logistique-composition-actions">
+                <QuestionFormatButton item={item} number={index + 1} items={items} diploma={logistique.diploma}
+                  revision={logistique.revision} wording={logistique.wording} onChange={next => {
+                    item.options?.forEach((_, position) => writeField?.(`${item.libreId}:choix:${position}`, null))
+                    onChangeItems(items.with(index, next))
+                    setReplacement(undefined)
+                  }} />
+              </div>}
               {item.aliciaVoca ? <>
                 <ContentField label="Mot" value={item.aliciaVoca.noun}
                   onChange={(noun) => patchItem(index, { aliciaVoca: { ...item.aliciaVoca!, noun } })} />

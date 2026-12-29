@@ -272,6 +272,8 @@ export function LibreActivityEditor({
   const logistiqueEditor = logistiqueQuestionType ? {
     kind: logistiqueQuestionType.kind,
     diploma: logistiqueQuestionType.diploma,
+    revision: activeBlock.logistiqueBankRevision,
+    wording,
     evaluation: evalMode,
     story: storyEvaluation,
     remainingSlots,
