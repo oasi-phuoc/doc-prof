@@ -64,7 +64,7 @@ for (const unit of units) {
     })
   }
 }
-for (const unit of ['salutations','identite','nationalites','metiers']) {
+for (const unit of ['salutations','identite','nationalites','metiers','descriptionLieu','portrait','caractere']) {
   const items=writtenChoices(unit,'PE')
   for(const genre of ['situation','mail','sms'])assert.ok(items.filter(item=>item.genre===genre).length>=10,unit+'/'+genre)
 }
