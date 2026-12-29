@@ -1,5 +1,6 @@
 import { series } from '../comprehension/practice'
 import type { Face } from '../dossier/parcours'
+import { readingFocus } from '../lectures/a1/faire-connaissance'
 import { writingBank, type Ecrit } from '../ecriture/bank'
 import { production, scenarios } from './scenes'
 
@@ -12,7 +13,7 @@ export function oralPractice({unit,options}:Face) {
 
 export function writtenPractice({unit,options}:Face) {
   const {scenario=0,advanced=false}=options
-  const writing=options.writingRevision && writingBank(unit)?.[scenario]
+  const writing=(options.writingRevision || readingFocus[unit]) && writingBank(unit)?.[scenario]
   const source=writing || fallback(unit,scenario)
   const task=advanced?5:3
   return series<Ecrit>(`written-${unit}-${scenario}-${advanced}`,[source],1,

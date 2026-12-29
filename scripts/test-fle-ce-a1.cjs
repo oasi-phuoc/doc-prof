@@ -217,7 +217,13 @@ test('A1.1 et A1.2 · la même scène accompagne la lecture et l’écriture gui
   const files=new Set()
   const units=['identite','nationalites','metiers','a1-l02']
   for(const unit of units) for(const [scenario,[title,,,task,,challenge]] of writingBank(unit).entries()){
-    for(const instruction of [task,challenge])assert.ok(instruction.split('?').length>=3,title)
+    for(const instruction of [task,challenge]){
+      if(unit==='a1-l02') assert.ok(instruction.split('?').length>=3,title)
+      else {
+        assert.doesNotMatch(instruction,/\?/,title)
+        assert.match(instruction,/^[^ ]+ez /,title)
+      }
+    }
     const image=readingScene(title)
     assert.ok(image,title)
     const [src,alt]=image

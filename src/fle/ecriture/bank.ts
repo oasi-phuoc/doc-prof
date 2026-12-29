@@ -58,9 +58,9 @@ function fromReadings(unit: string, tasks: Record<string, Missions>): Ecrit[] {
 }
 
 const banks: Record<string, Ecrit[]> = {
-  identite: fromReadings('identite', identite),
-  nationalites: fromReadings('nationalites', nationalites),
-  metiers: fromReadings('metiers', metiers),
+  identite,
+  nationalites,
+  metiers,
   'a1-l02': fromReadings('a1-l02', famille),
   etatCivil,
   parente,

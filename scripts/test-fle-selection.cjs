@@ -149,7 +149,7 @@ test('Chaque scénario donne deux écrits et un corrigé cohérent',()=>{
         const standard=render(part,false,false), advanced=render(part,true,false)
         assert.notEqual(standard,advanced,unit)
         assert.equal(standard.includes('fd-key'),false)
-        const text = part==='CE' ? readingBank(unit)?.[scenario]?.[2] ?? scene[2] : scene[8]
+        const text = part==='CE' ? readingBank(unit)?.[scenario]?.[2] ?? scene[2] : ['identite','nationalites','metiers','salutations'].includes(unit) ? writingBank(unit)[scenario][5] : scene[8]
         assert.ok(instructionText(advanced).includes(text),unit+' · '+part+' '+scenario)
         assert.ok(render(part,true,true).includes('fd-key'),unit)
       }
@@ -578,7 +578,7 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
     const readings = readingBank(unit)
     // Ces productions publiées avant les CE ont leur propre support. Vérifier les
     // deux documents au même numéro pour ne pas écraser le travail de rédaction.
-    const linked = ['identite','nationalites','metiers','a1-l02'].includes(unit)
+    const linked = unit==='a1-l02'
     if (readings && !linked) {
       const name = {
         'a1-l03':'invitations', 'a1-l04':'pieces', 'a1-l05':'appareils',

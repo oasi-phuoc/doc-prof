@@ -40,7 +40,7 @@ const texts:Support[]=[
     ],
     task:'Écrivez à la secrétaire. Saluez-la, confirmez le jour et l’heure. Terminez poliment.',
     example:'Bonjour, Madame. Je confirme mon rendez-vous de mardi à 9 h. Merci et bonne journée ! Alex',
-    advanced:'Écrivez à la secrétaire. Saluez-la et confirmez le rendez-vous. Vérifiez l’adresse, remerciez-la et signez.',
+    advanced:'Écrivez à la secrétaire. Saluez-la et confirmez le rendez-vous. Demandez de confirmer l’adresse, remerciez-la et signez.',
     model:'Bonjour, Madame. Je viens mardi à 9 h. Le cabinet est bien rue du Lac 6 ? Merci pour votre aide. Bonne journée ! Alex',
   },{
     title:'Une invitation au café',art:'a1-l03',alt:'Deux amis discutent autour d’une table.',
@@ -72,7 +72,7 @@ const texts:Support[]=[
       ['De quelle voie part le train ?','De la voie 3.','Voie 3','Voie 2','Voie 4'],
       ['Quels mots terminent le dialogue ?','Au revoir !','Au revoir !','À demain !','À bientôt !'],
     ],
-    task:'Écrivez au guichet. Saluez la personne, demandez un billet pour Sion et remerciez-la.',
+    task:'Écrivez un message au service de la gare. Saluez la personne, demandez un billet pour Sion et remerciez-la.',
     example:'Bonjour, Madame. Je voudrais un aller simple pour Sion, s’il vous plaît. Merci beaucoup !',
     advanced:'Écrivez au service de la gare. Saluez la personne, indiquez le trajet et l’heure. Demandez de confirmer la voie. Terminez poliment.',
     model:'Bonjour, Madame. Je vais à Sion avec le train de 11 h. Pouvez-vous confirmer la voie 3 ? Merci et bonne journée !',
@@ -86,8 +86,20 @@ discussions.forEach(([title,,turns,questions],index)=>{
   const text=turns.map((line,i)=>speakers[index][i%2]+' — '+line).join('\n')
   greetingReadings.push([title,text,text,...questions.map(([prompt,answer,a,b,c]):Question=>[prompt,answer,a[0],b[0],c[0]])])
 })
-export const greetingWriting:Ecrit[]=texts.map(({title,turns,extra,task,example,advanced,model})=>
-  [title,turns.join('\n'),[...turns,...extra].join('\n'),task,example,advanced,model])
+const situations=[
+  ['Vous êtes Inès. Avant le cours, votre ami Hugo vous prête un stylo. Vous le revoyez demain.',
+    'Vous pouvez lui rendre le stylo à midi. Vous voulez manger avec lui à la cantine.'],
+  ['Vous êtes Alex. La secrétaire du cabinet du Parc vous propose un rendez-vous mardi à 9 h. Vous êtes libre.',
+    'Vous avez noté « rue du Lac 6 ». Vous voulez vérifier cette adresse.'],
+  ['Votre ami Léo vous invite à prendre un café chez lui samedi. Vous êtes libre.',
+    'Le rendez-vous est à 16 h. Votre sœur vient avec vous.'],
+  ['Vous êtes à la gare. Vous voulez acheter un billet pour Sion. Vous faites seulement le trajet aller.',
+    'Votre train part à 11 h. Vous voulez vérifier si le train part de la voie 3.'],
+]
+export const greetingWriting:Ecrit[]=texts.map(({title,task,example,advanced,model},i)=>{
+  const [context,extra]=situations[i]
+  return [title,context,context+' '+extra,task,example,advanced,model]
+})
 export function greetingArt(index:number):[string,string] {
   if (index>=firstDiscussion) {
     const [title,art]=discussions[index-firstDiscussion]

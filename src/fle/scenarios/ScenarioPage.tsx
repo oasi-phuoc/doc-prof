@@ -7,6 +7,7 @@ import { parts } from '../dossier/parcours'
 import { writtenPractice } from './production-practice'
 import { heureInvitation } from '../lectures/a1/heureInvitation'
 import { readingScene } from '../lectures/a1/readingScene'
+import { readingFocus } from '../lectures/a1/faire-connaissance'
 import { readingBank } from '../lectures/bank'
 import { production, scenarios } from './scenes'
 import { PlaySituation, scenarioPlay } from '../dossier/RoleCards'
@@ -57,8 +58,9 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
     </article>
   }
   const index = options.scenario ?? 0
+  const focus=readingFocus[unit]?.[index]
   const document = part === 'CE' ? readingBank(unit)?.[index] : undefined
-  const writing = part === 'PE' && (options.writingRevision || options.practice) ? writtenPractice(face).select(options.practice)[0] : undefined
+  const writing = part === 'PE' && (options.writingRevision || options.practice || focus) ? writtenPractice(face).select(options.practice)[0] : undefined
   const source = document ?? writing
   // Certaines PE ont un support indépendant de la lecture du même numéro.
   const linked = writing && readingBank(unit)?.[index]?.[0] === writing[0]
@@ -79,7 +81,7 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
       {writing?.[7] && <img className="fd-writing-clock"
         src={`/lib/images/grammaire/fle/supports/horloge-${writing[7]}.webp`}
         alt="Lisez la petite aiguille bleue pour les heures et la grande aiguille orange pour les minutes."/>}
-      {unit==='salutations' ? <span className="gs-speakers">{content.split('\n').map((line,i)=>{
+      {reading && unit==='salutations' ? <span className="gs-speakers">{content.split('\n').map((line,i)=>{
         const [speaker,text]=line.replace(/(\d) h\b/g,'$1\u00a0h').split(' — ')
         return <span key={i}><b>{speaker}</b><span>–</span><span>{text}</span></span>
       })}</span> : content}
@@ -125,7 +127,8 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
         {unit === 'tenue' && 'Qui porte quoi ? Cherchez les vêtements et les accessoires utiles. '}
         {unit === 'a1-l11' && 'Que veut manger la personne ? Vérifiez les ingrédients du plat. '}
         {unit === 'boissons' && 'Qui boit quoi ? Cherchez les mots « avec » et « sans ». '}
-        <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
+        {focus ? <>Repérez {focus}. Pour chaque question, utilisez le texte. <b>Cochez</b> la bonne réponse parmi les choix. Sur les lignes, <b>écrivez</b> votre réponse.</>
+          : <><b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</>}</p>
       <FleQuestions pool={scenePool(unit,index,!!advanced)} selection={options.questions} correction={correction}/>
     </> : <Production scene={scene!} advanced={!!advanced} correction={correction}/>}
   </article>

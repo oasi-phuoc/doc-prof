@@ -228,9 +228,9 @@ for (const pick of [...skills[1],...skills[3]]) for (const advanced of [false,tr
   const face=generateFle(page,42).items[0].flePage.dossier
   const render=correction=>renderToStaticMarkup(createElement(ScenarioPage,{face,level:'A1',correction}))
   const student=render(false)
-  assert.match(student,/class="gs-speakers"/)
+  assert.equal(student.includes('class="gs-speakers"'),face.part==='CE')
   assert.match(student,/class="fd-reading-scene"/)
-  assert.equal(student.match(/<span>–<\/span>/g).length,pick.scenario>=4?8:advanced?7:4)
+  if(face.part==='CE')assert.equal(student.match(/<span>–<\/span>/g).length,pick.scenario>=4?8:advanced?7:4)
   assert.notEqual(student,render(true))
 }
 for (const pick of skills[2]) {
