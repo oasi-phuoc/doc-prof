@@ -395,5 +395,143 @@
     {"id": "atelier-garde-2", "title": "Expliquer à un voisin quel numéro appeler la nuit", "question": "Quel numéro donne l’affiche pour la nuit ?", "answer": "Celui de la pharmacie de garde", "alternative": "Celui du magasin", "detail": "Le numéro change chaque semaine"},
     {"id": "atelier-garde-3", "title": "Vérifier par téléphone où aller après la fermeture", "question": "Où aller après la fermeture ?", "answer": "À la pharmacie de la Gare", "alternative": "Au centre commercial", "detail": "Le répondeur donne cette adresse"},
     {"id": "atelier-garde-4", "title": "Organiser le trajet de garde avec un proche", "question": "Qui peut nous conduire ?", "answer": "Nadia", "alternative": "Yves", "detail": "Elle arrive dans dix minutes"}
+  ],
+  "a1-l15": [
+    {"id": "atelier-a1-l15-1", "title": "Prendre le bon bus pour aller à la commune", "question": "Quel bus va à la commune ?", "answer": "Le sept", "alternative": "Le douze", "detail": "Il passe toutes les dix minutes"},
+    {"id": "atelier-a1-l15-2", "title": "Vérifier la direction auprès du chauffeur", "question": "Ce bus va dans quelle direction ?", "answer": "Vers le lac", "alternative": "Vers la gare", "detail": "Le terminus est au port"},
+    {"id": "atelier-a1-l15-3", "title": "Indiquer à un ami où changer de ligne", "question": "Où changer pour la ligne quatre ?", "answer": "À la place du Marché", "alternative": "À la gare", "detail": "Les arrêts sont côte à côte"},
+    {"id": "atelier-a1-l15-4", "title": "Trouver un bus de remplacement", "question": "Où attend le bus de remplacement ?", "answer": "Devant la poste", "alternative": "Sur le quai", "detail": "Le tram est en panne"},
+    {"id": "atelier-a1-l15-5", "title": "Aider un voyageur à choisir son arrêt", "question": "Où descendre pour le musée ?", "answer": "À Hôtel de Ville", "alternative": "À Université", "detail": "Le musée est en face"}
+  ],
+  "itineraire": [
+    {"id": "atelier-itineraire-1", "title": "Guider un passant vers la poste", "question": "Comment aller à la poste ?", "answer": "Tournez à gauche au feu", "alternative": "Tournez à droite", "detail": "La poste est au coin"},
+    {"id": "atelier-itineraire-2", "title": "Envoyer un itinéraire vocal à un ami", "question": "Que faire après le pont ?", "answer": "Continuer tout droit", "alternative": "Revenir en arrière", "detail": "Je vous attends au bout"},
+    {"id": "atelier-itineraire-3", "title": "Préparer les indications pour rejoindre une fête à pied en groupe", "question": "Par où passer pour la fête ?", "answer": "Par le parc", "alternative": "Par la route", "detail": "On y va à pied"},
+    {"id": "atelier-itineraire-4", "title": "Indiquer un détour sans escaliers", "question": "Quel détour évite les marches ?", "answer": "La rue du Moulin", "alternative": "Le petit passage", "detail": "Il y a une rampe"},
+    {"id": "atelier-itineraire-5", "title": "Remettre un passant sur le bon chemin", "question": "Où ai-je fait une erreur ?", "answer": "Au deuxième carrefour", "alternative": "Au premier feu", "detail": "Il faut revenir à la banque"}
+  ],
+  "lieuxVille": [
+    {"id": "atelier-lieuxVille-1", "title": "Trouver un distributeur près de la gare", "question": "Où retirer de l’argent ?", "answer": "Dans le hall de la gare", "alternative": "Sur le quai", "detail": "Le distributeur est près des billets"},
+    {"id": "atelier-lieuxVille-2", "title": "Choisir où faire une démarche en ville", "question": "Où annoncer mon arrivée ?", "answer": "À la commune", "alternative": "À la poste", "detail": "Le guichet est au rez-de-chaussée"},
+    {"id": "atelier-lieuxVille-3", "title": "Tracer une tournée de courses sur un plan", "question": "Quel magasin visiter en dernier ?", "answer": "La poissonnerie", "alternative": "La librairie", "detail": "Le poisson doit rester frais"},
+    {"id": "atelier-lieuxVille-4", "title": "Fixer un lieu de rencontre près du marché", "question": "Où se retrouver au marché ?", "answer": "À la fontaine", "alternative": "À la mairie", "detail": "Je porte un sac rouge"},
+    {"id": "atelier-lieuxVille-5", "title": "Aider un nouvel habitant à repérer les services", "question": "Où emprunter des livres ?", "answer": "À la bibliothèque", "alternative": "À la librairie", "detail": "La carte est gratuite"}
+  ],
+  "a1-l16": [
+    {"id": "atelier-a1-l16-1", "title": "Retrouver une correspondance après un retard", "question": "Quelle correspondance reste possible ?", "answer": "Le train de quinze heures", "alternative": "Celui de quatorze heures", "detail": "Nous avons vingt minutes de retard"},
+    {"id": "atelier-a1-l16-2", "title": "Choisir un train pour arriver avant un entretien", "question": "Quel train arrive avant neuf heures ?", "answer": "Le direct de huit heures", "alternative": "Celui de neuf heures", "detail": "L’entretien commence à neuf heures"},
+    {"id": "atelier-a1-l16-3", "title": "Demander la voie au guichet", "question": "De quelle voie part le train ?", "answer": "Voie six", "alternative": "Voie seize", "detail": "Le quai vient de changer"},
+    {"id": "atelier-a1-l16-4", "title": "Envoyer l’heure d’arrivée à la personne qui attend", "question": "À quelle heure m’attendre ?", "answer": "À dix-huit heures dix", "alternative": "À dix-huit heures pile", "detail": "Le train roule lentement"},
+    {"id": "atelier-a1-l16-5", "title": "Repérer le dernier train pour rentrer", "question": "Quand part le dernier train ?", "answer": "À vingt-trois heures", "alternative": "À minuit", "detail": "Après il reste le bus"}
+  ],
+  "billets": [
+    {"id": "atelier-billets-1", "title": "Acheter un aller-retour au distributeur", "question": "Quel billet choisir pour revenir ce soir ?", "answer": "Un aller-retour", "alternative": "Un aller simple", "detail": "Je reviens par le même trajet"},
+    {"id": "atelier-billets-2", "title": "Demander le prix d’un billet de groupe", "question": "Combien coûte le trajet pour le groupe ?", "answer": "Soixante francs", "alternative": "Seize francs", "detail": "Nous sommes six"},
+    {"id": "atelier-billets-3", "title": "Choisir entre deux abonnements", "question": "Quel abonnement couvre le mois ?", "answer": "Le mensuel", "alternative": "Le journalier", "detail": "Je voyage chaque jour"},
+    {"id": "atelier-billets-4", "title": "Vérifier les zones couvertes avant de monter", "question": "Quelles zones faut-il ?", "answer": "Les zones dix et onze", "alternative": "La zone dix seule", "detail": "Le trajet traverse deux zones"},
+    {"id": "atelier-billets-5", "title": "Faire corriger la date du billet", "question": "Quelle date mettre sur le billet ?", "answer": "Le treize juin", "alternative": "Le trente juin", "detail": "Je pars un vendredi"}
+  ],
+  "voiture": [
+    {"id": "atelier-voiture-2", "title": "Demander une place pour aller au travail", "question": "Reste-t-il une place pour demain ?", "answer": "Oui, à sept heures", "alternative": "À neuf heures", "detail": "Je commence à huit heures"},
+    {"id": "atelier-voiture-3", "title": "Retrouver la voiture du conducteur au parking", "question": "Quelle voiture dois-je chercher ?", "answer": "Une petite voiture rouge", "alternative": "Une grande voiture noire", "detail": "Je suis près de la sortie"},
+    {"id": "atelier-voiture-4", "title": "Vérifier la place pour une poussette", "question": "Où mettre la poussette ?", "answer": "Dans le coffre", "alternative": "Sur le siège avant", "detail": "Elle se plie"},
+    {"id": "atelier-voiture-5", "title": "Organiser le partage des voitures entre voisins", "question": "Combien de voitures faut-il ?", "answer": "Deux", "alternative": "Une seule", "detail": "Nous sommes huit"}
+  ],
+  "autocar": [
+    {"id": "atelier-autocar-1", "title": "Retrouver le point de départ du car", "question": "D’où part le car ?", "answer": "Du parking nord", "alternative": "Du parking sud", "detail": "Le guide attend près du panneau"},
+    {"id": "atelier-autocar-2", "title": "Demander les arrêts prévus sur le trajet", "question": "Où fait-on une pause ?", "answer": "À Berne", "alternative": "À Fribourg", "detail": "La pause dure vingt minutes"},
+    {"id": "atelier-autocar-3", "title": "Vérifier les bagages autorisés", "question": "Quel bagage est compris ?", "answer": "Une valise par personne", "alternative": "Deux valises", "detail": "Le sac reste avec vous"},
+    {"id": "atelier-autocar-4", "title": "Choisir les places pour voyager ensemble", "question": "Quelles places sont ensemble ?", "answer": "La douze et la treize", "alternative": "La douze et la vingt", "detail": "Elles sont au fond"},
+    {"id": "atelier-autocar-5", "title": "Informer le groupe des horaires de retour", "question": "À quelle heure repart le car ?", "answer": "À dix-sept heures trente", "alternative": "À seize heures", "detail": "Soyez là dix minutes avant"}
+  ],
+  "a1-l17": [
+    {"id": "atelier-a1-l17-1", "title": "Repérer un changement de porte à l’aéroport", "question": "Quelle est la nouvelle porte ?", "answer": "B douze", "alternative": "A douze", "detail": "Le vol change de zone"},
+    {"id": "atelier-a1-l17-2", "title": "Repérer le vol vers le bon pays", "question": "Quel vol va en Italie ?", "answer": "Le vol pour Rome", "alternative": "Le vol pour Madrid", "detail": "Il part ce matin"},
+    {"id": "atelier-a1-l17-3", "title": "Confirmer une destination à l’enregistrement", "question": "Quelle est votre destination finale ?", "answer": "Lisbonne", "alternative": "Paris", "detail": "Je change à Paris"},
+    {"id": "atelier-a1-l17-4", "title": "Prévenir un proche du retard à l’arrivée", "question": "Quand arrive ton avion ?", "answer": "À vingt heures", "alternative": "À dix-neuf heures", "detail": "Il a une heure de retard"},
+    {"id": "atelier-a1-l17-5", "title": "Trouver un autre vol après une annulation", "question": "Sur quel vol reste-t-il une place ?", "answer": "Celui de demain matin", "alternative": "Celui de ce soir", "detail": "Le vol direct est annulé"}
+  ],
+  "bagages": [
+    {"id": "atelier-bagages-1", "title": "Déclarer une valise manquante", "question": "Quelle valise manque ?", "answer": "La grande valise verte", "alternative": "La petite valise bleue", "detail": "Elle a quatre roues"},
+    {"id": "atelier-bagages-2", "title": "Faire étiqueter une valise au départ", "question": "Que mettre sur l’étiquette ?", "answer": "Mon nom et mon téléphone", "alternative": "Le nom du pilote", "detail": "J’ai deux valises"},
+    {"id": "atelier-bagages-3", "title": "Identifier son sac parmi les bagages trouvés", "question": "Comment reconnaître votre sac ?", "answer": "Il a une étoile blanche", "alternative": "Il a une fleur", "detail": "La poche est noire"},
+    {"id": "atelier-bagages-4", "title": "Demander sur quel tapis arrive le vol", "question": "Sur quel tapis arrivent les bagages ?", "answer": "Le tapis cinq", "alternative": "Le tapis neuf", "detail": "Le vol vient de Genève"},
+    {"id": "atelier-bagages-5", "title": "Signaler une valise abîmée à l’arrivée", "question": "Quelle partie est cassée ?", "answer": "La poignée", "alternative": "La fermeture", "detail": "La valise ne roule plus droit"}
+  ],
+  "formalites": [
+    {"id": "atelier-formalites-1", "title": "Vérifier les documents avant le départ", "question": "Quel document manque dans ma pochette ?", "answer": "La carte d’embarquement", "alternative": "Le billet de bus", "detail": "Le passeport est là"},
+    {"id": "atelier-formalites-2", "title": "Remplir les cases départ et arrivée", "question": "Où commence le trajet ?", "answer": "À Genève", "alternative": "À Zurich", "detail": "Zurich est la destination"},
+    {"id": "atelier-formalites-3", "title": "Demander les papiers nécessaires pour traverser un pays", "question": "Où vérifier les papiers de transit ?", "answer": "Au consulat", "alternative": "À l’hôtel", "detail": "Le trajet passe par deux pays"},
+    {"id": "atelier-formalites-4", "title": "Faire rectifier le trajet sur une réservation", "question": "Quelle ville faut-il corriger sur le billet ?", "answer": "La ville d’arrivée", "alternative": "La ville de départ", "detail": "Je vais à Lyon"},
+    {"id": "atelier-formalites-5", "title": "Signaler la perte du passeport pendant le voyage", "question": "Qu’avez-vous perdu ?", "answer": "Mon passeport", "alternative": "Ma valise", "detail": "Je vais signaler la perte"}
+  ],
+  "a1-l18": [
+    {"id": "atelier-a1-l18-1", "title": "Réserver une nuit par téléphone", "question": "Pour quelle nuit réservez-vous ?", "answer": "Du samedi au dimanche", "alternative": "Du jeudi au vendredi", "detail": "Je reste une nuit"},
+    {"id": "atelier-a1-l18-2", "title": "Demander où se trouvent les chambres libres", "question": "À quel étage reste-t-il des chambres ?", "answer": "Au troisième", "alternative": "Au premier", "detail": "Il y a un ascenseur"},
+    {"id": "atelier-a1-l18-3", "title": "Réserver deux chambres voisines pour une famille", "question": "Quelles chambres sont voisines ?", "answer": "La douze et la quatorze", "alternative": "La deux et la vingt", "detail": "Elles donnent sur la cour"},
+    {"id": "atelier-a1-l18-4", "title": "Retrouver la réception pour retirer les clés", "question": "Où prendre les clés ?", "answer": "À la réception", "alternative": "Au restaurant", "detail": "La réception est près du bar"},
+    {"id": "atelier-a1-l18-5", "title": "Vérifier l’accès aux chambres en fauteuil", "question": "Comment rejoindre la chambre en fauteuil ?", "answer": "Par l’ascenseur", "alternative": "Par les marches", "detail": "Le couloir est large"}
+  ],
+  "pension": [
+    {"id": "atelier-pension-1", "title": "Vérifier si le petit-déjeuner est compris", "question": "Que comprend le prix ?", "answer": "La nuit et le petit-déjeuner", "alternative": "La nuit seule", "detail": "Le buffet ouvre à sept heures"},
+    {"id": "atelier-pension-2", "title": "Comparer deux offres de demi-pension", "question": "Quelle offre comprend le repas du soir ?", "answer": "La formule du Lac", "alternative": "La formule Nuit", "detail": "Le soir on mange sur place"},
+    {"id": "atelier-pension-3", "title": "Demander où et quand manger le soir", "question": "Où et quand manger ce soir ?", "answer": "En terrasse à dix-neuf heures", "alternative": "Au bar à midi", "detail": "Une table est réservée"},
+    {"id": "atelier-pension-4", "title": "Organiser le départ selon les horaires de l’hôtel", "question": "À quelle heure rendre la chambre ?", "answer": "Avant onze heures", "alternative": "Après quatorze heures", "detail": "La réception garde les sacs"},
+    {"id": "atelier-pension-5", "title": "Choisir une formule avec une activité sur place", "question": "Quelle activité est comprise ?", "answer": "La piscine", "alternative": "Le ski", "detail": "Le bassin est au sous-sol"}
+  ],
+  "chambre": [
+    {"id": "atelier-chambre-1", "title": "Demander une chambre plus calme", "question": "Quelle chambre est plus calme ?", "answer": "Celle sur cour", "alternative": "Celle sur rue", "detail": "Il y a des travaux dans la rue"},
+    {"id": "atelier-chambre-2", "title": "Aider un proche à retrouver un objet oublié", "question": "Où chercher le téléphone oublié ?", "answer": "Sous l’oreiller", "alternative": "Dans la salle de bains", "detail": "La chambre est encore libre"},
+    {"id": "atelier-chambre-3", "title": "Indiquer où installer un lit supplémentaire", "question": "Où installer le petit lit ?", "answer": "Près de la fenêtre", "alternative": "Devant la porte", "detail": "Le passage doit rester libre"},
+    {"id": "atelier-chambre-4", "title": "Signaler une lampe cassée près du lit", "question": "Quelle lampe est cassée ?", "answer": "Celle de gauche", "alternative": "Celle du bureau", "detail": "Elle est près du lit"},
+    {"id": "atelier-chambre-5", "title": "Vérifier la disposition des meubles avant de réserver", "question": "Où se trouve le bureau ?", "answer": "En face du lit", "alternative": "Derrière la porte", "detail": "Il y a une chaise"}
+  ],
+  "paysages": [
+    {"id": "atelier-paysages-1", "title": "Choisir une excursion au bord du lac", "question": "Quelle sortie suit le lac ?", "answer": "La balade du port", "alternative": "Le sentier des sommets", "detail": "On marche près de l’eau"},
+    {"id": "atelier-paysages-2", "title": "Situer un village sur une carte postale", "question": "Où est le village sur la carte ?", "answer": "Au pied de la montagne", "alternative": "Au sommet", "detail": "Les maisons sont près du lac"},
+    {"id": "atelier-paysages-3", "title": "Proposer une promenade près d’une forêt", "question": "Quel chemin passe près des arbres ?", "answer": "Le chemin de la forêt", "alternative": "La route du centre", "detail": "Il est à l’ombre"},
+    {"id": "atelier-paysages-4", "title": "Signaler au camping le lieu d’un objet perdu au bord de la rivière", "question": "Où avez-vous perdu votre montre ?", "answer": "Au bord de la rivière", "alternative": "Dans la tente", "detail": "Je me suis assis sur un rocher"},
+    {"id": "atelier-paysages-5", "title": "Guider un ami vers un point de vue", "question": "Où voir toute la vallée ?", "answer": "En haut de la colline", "alternative": "Au fond du tunnel", "detail": "Le banc est au sommet"}
+  ],
+  "meteo": [
+    {"id": "atelier-meteo-1", "title": "Reporter un pique-nique à cause de la pluie", "question": "Quand faire le pique-nique ?", "answer": "Dimanche", "alternative": "Samedi", "detail": "Il pleut samedi"},
+    {"id": "atelier-meteo-2", "title": "Envoyer la météo du matin à un proche", "question": "Quel temps fait-il ce matin ?", "answer": "Il neige", "alternative": "Il fait chaud", "detail": "La route est blanche"},
+    {"id": "atelier-meteo-3", "title": "Choisir une tenue pour la journée", "question": "Que mettre pour sortir ?", "answer": "Un imperméable", "alternative": "Un tee-shirt seul", "detail": "Il va pleuvoir toute la journée"},
+    {"id": "atelier-meteo-4", "title": "Prévenir un conducteur du brouillard", "question": "Où y a-t-il du brouillard ?", "answer": "Sur le pont", "alternative": "Dans le tunnel", "detail": "On voit mal les voitures"},
+    {"id": "atelier-meteo-5", "title": "Choisir le meilleur jour pour une sortie", "question": "Quel jour fera-t-il beau ?", "answer": "Jeudi", "alternative": "Lundi", "detail": "Le soleil revient jeudi"}
+  ],
+  "a1-l19": [
+    {"id": "atelier-a1-l19-1", "title": "Demander une séance d’essai au club", "question": "Quand puis-je essayer le cours ?", "answer": "Mardi soir", "alternative": "Samedi matin", "detail": "La première séance est gratuite"},
+    {"id": "atelier-a1-l19-2", "title": "Trouver un partenaire pour faire du sport", "question": "Qui cherche un partenaire de tennis ?", "answer": "Lou", "alternative": "Max", "detail": "Lou joue le lundi"},
+    {"id": "atelier-a1-l19-3", "title": "Proposer une activité en salle quand il pleut", "question": "Que faire quand il pleut ?", "answer": "Du badminton en salle", "alternative": "Du vélo dehors", "detail": "Le gymnase est ouvert"},
+    {"id": "atelier-a1-l19-4", "title": "Choisir un sport gratuit avec un ami", "question": "Quel sport est gratuit ici ?", "answer": "La course à pied", "alternative": "Le tennis en salle", "detail": "Le parc est ouvert à tous"},
+    {"id": "atelier-a1-l19-5", "title": "Préparer le programme sportif du week-end", "question": "Quel sport fait-on dimanche ?", "answer": "De la natation", "alternative": "Du ski", "detail": "La piscine ouvre à neuf heures"}
+  ],
+  "a1-l20": [
+    {"id": "atelier-a1-l20-1", "title": "Inviter un ami au cinéma", "question": "Tu viens voir le film à quelle séance ?", "answer": "À vingt heures", "alternative": "À dix-huit heures", "detail": "Je travaille jusqu’à dix-neuf heures"},
+    {"id": "atelier-a1-l20-2", "title": "Choisir un concert avec un voisin", "question": "Quel concert choisissons-nous ?", "answer": "Le concert de jazz", "alternative": "Le concert de rock", "detail": "Il reste deux billets"},
+    {"id": "atelier-a1-l20-3", "title": "Refuser une invitation et proposer une autre date", "question": "Quand es-tu libre pour le spectacle ?", "answer": "Jeudi prochain", "alternative": "Ce soir", "detail": "Je garde les enfants ce soir"},
+    {"id": "atelier-a1-l20-4", "title": "Partager une affiche avec un message d’invitation", "question": "Quelle date annoncer avec l’affiche ?", "answer": "Le cinq mai", "alternative": "Le quinze mai", "detail": "Le festival commence le cinq"},
+    {"id": "atelier-a1-l20-5", "title": "Confirmer le spectacle et les places à réserver", "question": "Combien de places réserver pour la pièce ?", "answer": "Trois", "alternative": "Cinq", "detail": "Deux amis viennent avec moi"}
+  ],
+  "musees": [
+    {"id": "atelier-musees-1", "title": "Réserver une visite de groupe", "question": "Combien de visiteurs viennent ?", "answer": "Douze adultes", "alternative": "Vingt adultes", "detail": "Le guide parle français"},
+    {"id": "atelier-musees-2", "title": "Choisir une exposition pour la classe", "question": "Quelle exposition intéresse la classe ?", "answer": "Les animaux des Alpes", "alternative": "Les trains anciens", "detail": "Nous étudions la montagne"},
+    {"id": "atelier-musees-3", "title": "Demander le tarif de cet atelier", "question": "Combien coûte l’atelier ?", "answer": "Huit francs par personne", "alternative": "Dix-huit francs", "detail": "Le matériel est compris"},
+    {"id": "atelier-musees-4", "title": "Préparer le parcours de visite sur le plan", "question": "Quelle salle visiter après la peinture ?", "answer": "La sculpture", "alternative": "La photographie", "detail": "Elle est au même étage"},
+    {"id": "atelier-musees-5", "title": "Prévenir le groupe de la fermeture d’une salle", "question": "Quelle salle est fermée ?", "answer": "La salle des portraits", "alternative": "La salle des paysages", "detail": "Les travaux finissent lundi"}
+  ],
+  "lieuxCulturels": [
+    {"id": "atelier-lieuxCulturels-1", "title": "Retrouver ses amis devant le théâtre", "question": "Où êtes-vous devant le théâtre ?", "answer": "Sous les colonnes", "alternative": "Près des taxis", "detail": "Nous avons les billets"},
+    {"id": "atelier-lieuxCulturels-2", "title": "Identifier la bonne entrée sur une photo", "question": "Quelle entrée voit-on sur la photo ?", "answer": "La porte avec un rond", "alternative": "La porte avec un carré", "detail": "Le rond est en verre"},
+    {"id": "atelier-lieuxCulturels-3", "title": "Envoyer un repère à une personne perdue", "question": "Quel repère chercher ?", "answer": "Une grande horloge", "alternative": "Une fontaine", "detail": "Je suis juste dessous"},
+    {"id": "atelier-lieuxCulturels-4", "title": "Déplacer le rendez-vous près d’un arrêt de bus", "question": "Où nous retrouver maintenant ?", "answer": "À l’arrêt du musée", "alternative": "Devant le théâtre", "detail": "Le bus arrive dans cinq minutes"}
+  ],
+  "artistes": [
+    {"id": "atelier-artistes-1", "title": "Poser trois questions à une musicienne", "question": "Quel instrument jouez-vous, où et quand ?", "answer": "Du violon au parc samedi", "alternative": "Du piano au théâtre", "detail": "Le concert commence à midi"},
+    {"id": "atelier-artistes-2", "title": "Présenter une artiste avant son passage", "question": "Qui passe sur scène en premier ?", "answer": "La chanteuse Nora", "alternative": "Le guitariste", "detail": "Elle présente son nouvel album"},
+    {"id": "atelier-artistes-3", "title": "Retrouver un artiste grâce au programme", "question": "Où joue le pianiste ?", "answer": "Sur la petite scène", "alternative": "Dans le hall", "detail": "Son nom est à la ligne trois"},
+    {"id": "atelier-artistes-4", "title": "Inviter un artiste à rencontrer la classe", "question": "Quand pouvez-vous rencontrer la classe ?", "answer": "Mardi après le cours", "alternative": "Jeudi matin", "detail": "Les élèves préparent des questions"},
+    {"id": "atelier-artistes-5", "title": "Remercier une troupe après la représentation", "question": "Pourquoi remercier la troupe ?", "answer": "Pour le spectacle et la discussion", "alternative": "Pour le repas", "detail": "Les acteurs ont répondu aux élèves"}
   ]
 }

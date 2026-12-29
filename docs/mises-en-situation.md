@@ -476,135 +476,135 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Prendre le bon bus | Conjuguer aller au présent | Prendre le bon bus pour aller à la commune | À concevoir |
-| | | Vérifier la direction auprès du chauffeur | À concevoir |
-| | | Indiquer à un ami où changer de ligne | À concevoir |
-| | | Trouver un bus de remplacement | À concevoir |
-| | | Aider un voyageur à choisir son arrêt | À concevoir |
-| 2. Indiquer un chemin à pied | Adapter l’impératif pour guider | Guider un passant vers la poste | À concevoir |
-| | | Envoyer un itinéraire vocal à un ami | À concevoir |
-| | | Préparer les indications pour rejoindre une fête à pied en groupe | À concevoir |
-| | | Indiquer un détour sans escaliers | À concevoir |
-| | | Remettre un passant sur le bon chemin | À concevoir |
-| 3. Les lieux en ville | Choisir au ou à la | Trouver un distributeur près de la gare | À concevoir |
-| | | Choisir où faire une démarche en ville | À concevoir |
-| | | Tracer une tournée de courses sur un plan | À concevoir |
-| | | Fixer un lieu de rencontre près du marché | À concevoir |
-| | | Aider un nouvel habitant à repérer les services | À concevoir |
+| 1. Prendre le bon bus | Conjuguer aller au présent | Prendre le bon bus pour aller à la commune | Texte prêt |
+| | | Vérifier la direction auprès du chauffeur | Texte prêt |
+| | | Indiquer à un ami où changer de ligne | Texte prêt |
+| | | Trouver un bus de remplacement | Texte prêt |
+| | | Aider un voyageur à choisir son arrêt | Texte prêt |
+| 2. Indiquer un chemin à pied | Adapter l’impératif pour guider | Guider un passant vers la poste | Texte prêt |
+| | | Envoyer un itinéraire vocal à un ami | Texte prêt |
+| | | Préparer les indications pour rejoindre une fête à pied en groupe | Texte prêt |
+| | | Indiquer un détour sans escaliers | Texte prêt |
+| | | Remettre un passant sur le bon chemin | Texte prêt |
+| 3. Les lieux en ville | Choisir au ou à la | Trouver un distributeur près de la gare | Texte prêt |
+| | | Choisir où faire une démarche en ville | Texte prêt |
+| | | Tracer une tournée de courses sur un plan | Texte prêt |
+| | | Fixer un lieu de rencontre près du marché | Texte prêt |
+| | | Aider un nouvel habitant à repérer les services | Texte prêt |
 
 ## A1 · Les villes, les trajets et les horaires
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Lire un horaire de train | Accorder quel avec le nom du trajet | Retrouver une correspondance après un retard | À concevoir |
-| | | Choisir un train pour arriver avant un entretien | À concevoir |
-| | | Demander la voie au guichet | À concevoir |
-| | | Envoyer l’heure d’arrivée à la personne qui attend | À concevoir |
-| | | Repérer le dernier train pour rentrer | À concevoir |
-| 2. Acheter un titre de transport | Accorder quel dans une demande | Acheter un aller-retour au distributeur | À concevoir |
-| | | Demander le prix d’un billet de groupe | À concevoir |
-| | | Choisir entre deux abonnements | À concevoir |
-| | | Vérifier les zones couvertes avant de monter | À concevoir |
-| | | Faire corriger la date du billet | À concevoir |
+| 1. Lire un horaire de train | Accorder quel avec le nom du trajet | Retrouver une correspondance après un retard | Texte prêt |
+| | | Choisir un train pour arriver avant un entretien | Texte prêt |
+| | | Demander la voie au guichet | Texte prêt |
+| | | Envoyer l’heure d’arrivée à la personne qui attend | Texte prêt |
+| | | Repérer le dernier train pour rentrer | Texte prêt |
+| 2. Acheter un titre de transport | Accorder quel dans une demande | Acheter un aller-retour au distributeur | Texte prêt |
+| | | Demander le prix d’un billet de groupe | Texte prêt |
+| | | Choisir entre deux abonnements | Texte prêt |
+| | | Vérifier les zones couvertes avant de monter | Texte prêt |
+| | | Faire corriger la date du billet | Texte prêt |
 | 3. Partager un trajet en voiture | Interroger sur le véhicule ou la place | Passer le test de vue | Disponible |
-| | | Demander une place pour aller au travail | À concevoir |
-| | | Retrouver la voiture du conducteur au parking | À concevoir |
-| | | Vérifier la place pour une poussette | À concevoir |
-| | | Organiser le partage des voitures entre voisins | À concevoir |
-| 4. Partir en car | Accorder quel au pluriel | Retrouver le point de départ du car | À concevoir |
-| | | Demander les arrêts prévus sur le trajet | À concevoir |
-| | | Vérifier les bagages autorisés | À concevoir |
-| | | Choisir les places pour voyager ensemble | À concevoir |
-| | | Informer le groupe des horaires de retour | À concevoir |
+| | | Demander une place pour aller au travail | Texte prêt |
+| | | Retrouver la voiture du conducteur au parking | Texte prêt |
+| | | Vérifier la place pour une poussette | Texte prêt |
+| | | Organiser le partage des voitures entre voisins | Texte prêt |
+| 4. Partir en car | Accorder quel au pluriel | Retrouver le point de départ du car | Texte prêt |
+| | | Demander les arrêts prévus sur le trajet | Texte prêt |
+| | | Vérifier les bagages autorisés | Texte prêt |
+| | | Choisir les places pour voyager ensemble | Texte prêt |
+| | | Informer le groupe des horaires de retour | Texte prêt |
 
 ## A1 · Prendre l’avion
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Vérifier un vol | Choisir la préposition de destination | Repérer un changement de porte à l’aéroport | À concevoir |
-| | | Repérer le vol vers le bon pays | À concevoir |
-| | | Confirmer une destination à l’enregistrement | À concevoir |
-| | | Prévenir un proche du retard à l’arrivée | À concevoir |
-| | | Trouver un autre vol après une annulation | À concevoir |
-| 2. Enregistrer et retrouver ses bagages | Dire la provenance avec de, d’, du ou des | Déclarer une valise manquante | À concevoir |
-| | | Faire étiqueter une valise au départ | À concevoir |
-| | | Identifier son sac parmi les bagages trouvés | À concevoir |
-| | | Demander sur quel tapis arrive le vol | À concevoir |
-| | | Signaler une valise abîmée à l’arrivée | À concevoir |
-| 3. Préparer ses documents de voyage | Distinguer provenance et destination | Vérifier les documents avant le départ | À concevoir |
-| | | Remplir les cases départ et arrivée | À concevoir |
-| | | Demander les papiers nécessaires pour traverser un pays | À concevoir |
-| | | Faire rectifier le trajet sur une réservation | À concevoir |
-| | | Signaler la perte du passeport pendant le voyage | À concevoir |
+| 1. Vérifier un vol | Choisir la préposition de destination | Repérer un changement de porte à l’aéroport | Texte prêt |
+| | | Repérer le vol vers le bon pays | Texte prêt |
+| | | Confirmer une destination à l’enregistrement | Texte prêt |
+| | | Prévenir un proche du retard à l’arrivée | Texte prêt |
+| | | Trouver un autre vol après une annulation | Texte prêt |
+| 2. Enregistrer et retrouver ses bagages | Dire la provenance avec de, d’, du ou des | Déclarer une valise manquante | Texte prêt |
+| | | Faire étiqueter une valise au départ | Texte prêt |
+| | | Identifier son sac parmi les bagages trouvés | Texte prêt |
+| | | Demander sur quel tapis arrive le vol | Texte prêt |
+| | | Signaler une valise abîmée à l’arrivée | Texte prêt |
+| 3. Préparer ses documents de voyage | Distinguer provenance et destination | Vérifier les documents avant le départ | Texte prêt |
+| | | Remplir les cases départ et arrivée | Texte prêt |
+| | | Demander les papiers nécessaires pour traverser un pays | Texte prêt |
+| | | Faire rectifier le trajet sur une réservation | Texte prêt |
+| | | Signaler la perte du passeport pendant le voyage | Texte prêt |
 
 ## A1 · Réserver un hébergement
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Réserver une chambre | Poser une question de lieu au pluriel | Réserver une nuit par téléphone | À concevoir |
-| | | Demander où se trouvent les chambres libres | À concevoir |
-| | | Réserver deux chambres voisines pour une famille | À concevoir |
-| | | Retrouver la réception pour retirer les clés | À concevoir |
-| | | Vérifier l’accès aux chambres en fauteuil | À concevoir |
-| 2. Choisir une formule de séjour | Demander le lieu ou le moment | Vérifier si le petit-déjeuner est compris | À concevoir |
-| | | Comparer deux offres de demi-pension | À concevoir |
-| | | Demander où et quand manger le soir | À concevoir |
-| | | Organiser le départ selon les horaires de l’hôtel | À concevoir |
-| | | Choisir une formule avec une activité sur place | À concevoir |
-| 3. Décrire la chambre | Situer un objet par rapport à un autre | Demander une chambre plus calme | À concevoir |
-| | | Aider un proche à retrouver un objet oublié | À concevoir |
-| | | Indiquer où installer un lit supplémentaire | À concevoir |
-| | | Signaler une lampe cassée près du lit | À concevoir |
-| | | Vérifier la disposition des meubles avant de réserver | À concevoir |
-| 4. Explorer les paysages suisses | Employer près de et au bord de | Choisir une excursion au bord du lac | À concevoir |
-| | | Situer un village sur une carte postale | À concevoir |
-| | | Proposer une promenade près d’une forêt | À concevoir |
-| | | Signaler au camping le lieu d’un objet perdu au bord de la rivière | À concevoir |
-| | | Guider un ami vers un point de vue | À concevoir |
+| 1. Réserver une chambre | Poser une question de lieu au pluriel | Réserver une nuit par téléphone | Texte prêt |
+| | | Demander où se trouvent les chambres libres | Texte prêt |
+| | | Réserver deux chambres voisines pour une famille | Texte prêt |
+| | | Retrouver la réception pour retirer les clés | Texte prêt |
+| | | Vérifier l’accès aux chambres en fauteuil | Texte prêt |
+| 2. Choisir une formule de séjour | Demander le lieu ou le moment | Vérifier si le petit-déjeuner est compris | Texte prêt |
+| | | Comparer deux offres de demi-pension | Texte prêt |
+| | | Demander où et quand manger le soir | Texte prêt |
+| | | Organiser le départ selon les horaires de l’hôtel | Texte prêt |
+| | | Choisir une formule avec une activité sur place | Texte prêt |
+| 3. Décrire la chambre | Situer un objet par rapport à un autre | Demander une chambre plus calme | Texte prêt |
+| | | Aider un proche à retrouver un objet oublié | Texte prêt |
+| | | Indiquer où installer un lit supplémentaire | Texte prêt |
+| | | Signaler une lampe cassée près du lit | Texte prêt |
+| | | Vérifier la disposition des meubles avant de réserver | Texte prêt |
+| 4. Explorer les paysages suisses | Employer près de et au bord de | Choisir une excursion au bord du lac | Texte prêt |
+| | | Situer un village sur une carte postale | Texte prêt |
+| | | Proposer une promenade près d’une forêt | Texte prêt |
+| | | Signaler au camping le lieu d’un objet perdu au bord de la rivière | Texte prêt |
+| | | Guider un ami vers un point de vue | Texte prêt |
 
 ## A1 · Le temps qu’il fait
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Quel temps fait-il ? | Distinguer il fait et il y a | Reporter un pique-nique à cause de la pluie | À concevoir |
-| | | Envoyer la météo du matin à un proche | À concevoir |
-| | | Choisir une tenue pour la journée | À concevoir |
-| | | Prévenir un conducteur du brouillard | À concevoir |
-| | | Choisir le meilleur jour pour une sortie | À concevoir |
+| 1. Quel temps fait-il ? | Distinguer il fait et il y a | Reporter un pique-nique à cause de la pluie | Texte prêt |
+| | | Envoyer la météo du matin à un proche | Texte prêt |
+| | | Choisir une tenue pour la journée | Texte prêt |
+| | | Prévenir un conducteur du brouillard | Texte prêt |
+| | | Choisir le meilleur jour pour une sortie | Texte prêt |
 
 ## A1 · Les sports et les loisirs actifs
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Proposer une activité sportive | Choisir du, de la ou de l’ après faire | Demander une séance d’essai au club | À concevoir |
-| | | Trouver un partenaire pour faire du sport | À concevoir |
-| | | Proposer une activité en salle quand il pleut | À concevoir |
-| | | Choisir un sport gratuit avec un ami | À concevoir |
-| | | Préparer le programme sportif du week-end | À concevoir |
+| 1. Proposer une activité sportive | Choisir du, de la ou de l’ après faire | Demander une séance d’essai au club | Texte prêt |
+| | | Trouver un partenaire pour faire du sport | Texte prêt |
+| | | Proposer une activité en salle quand il pleut | Texte prêt |
+| | | Choisir un sport gratuit avec un ami | Texte prêt |
+| | | Préparer le programme sportif du week-end | Texte prêt |
 
 ## A1 · Les sorties culturelles
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Inviter à un spectacle | Accorder le démonstratif | Inviter un ami au cinéma | À concevoir |
-| | | Choisir un concert avec un voisin | À concevoir |
-| | | Refuser une invitation et proposer une autre date | À concevoir |
-| | | Partager une affiche avec un message d’invitation | À concevoir |
-| | | Confirmer le spectacle et les places à réserver | À concevoir |
-| 2. Organiser une visite au musée | Distinguer ce, cet et cette | Réserver une visite de groupe | À concevoir |
-| | | Choisir une exposition pour la classe | À concevoir |
-| | | Demander le tarif de cet atelier | À concevoir |
-| | | Préparer le parcours de visite sur le plan | À concevoir |
-| | | Prévenir le groupe de la fermeture d’une salle | À concevoir |
-| 3. Trouver le lieu de la sortie | Employer cet devant une voyelle | Retrouver ses amis devant le théâtre | À concevoir |
-| | | Identifier la bonne entrée sur une photo | À concevoir |
-| | | Envoyer un repère à une personne perdue | À concevoir |
-| | | Déplacer le rendez-vous près d’un arrêt de bus | À concevoir |
-| 4. Rencontrer les artistes | Accorder le démonstratif avec la personne | Poser trois questions à une musicienne | À concevoir |
-| | | Présenter une artiste avant son passage | À concevoir |
-| | | Retrouver un artiste grâce au programme | À concevoir |
-| | | Inviter un artiste à rencontrer la classe | À concevoir |
-| | | Remercier une troupe après la représentation | À concevoir |
+| 1. Inviter à un spectacle | Accorder le démonstratif | Inviter un ami au cinéma | Texte prêt |
+| | | Choisir un concert avec un voisin | Texte prêt |
+| | | Refuser une invitation et proposer une autre date | Texte prêt |
+| | | Partager une affiche avec un message d’invitation | Texte prêt |
+| | | Confirmer le spectacle et les places à réserver | Texte prêt |
+| 2. Organiser une visite au musée | Distinguer ce, cet et cette | Réserver une visite de groupe | Texte prêt |
+| | | Choisir une exposition pour la classe | Texte prêt |
+| | | Demander le tarif de cet atelier | Texte prêt |
+| | | Préparer le parcours de visite sur le plan | Texte prêt |
+| | | Prévenir le groupe de la fermeture d’une salle | Texte prêt |
+| 3. Trouver le lieu de la sortie | Employer cet devant une voyelle | Retrouver ses amis devant le théâtre | Texte prêt |
+| | | Identifier la bonne entrée sur une photo | Texte prêt |
+| | | Envoyer un repère à une personne perdue | Texte prêt |
+| | | Déplacer le rendez-vous près d’un arrêt de bus | Texte prêt |
+| 4. Rencontrer les artistes | Accorder le démonstratif avec la personne | Poser trois questions à une musicienne | Texte prêt |
+| | | Présenter une artiste avant son passage | Texte prêt |
+| | | Retrouver un artiste grâce au programme | Texte prêt |
+| | | Inviter un artiste à rencontrer la classe | Texte prêt |
+| | | Remercier une troupe après la représentation | Texte prêt |
 
 ## A2 · Acheter, payer et retourner un produit
 

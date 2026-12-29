@@ -275,182 +275,83 @@
   },
   "a1-l15": {
     "grammar": "Conjuguer aller au présent",
-    "tasks": [
-      "Vérifier la direction auprès du chauffeur",
-      "Indiquer à un ami où changer de ligne",
-      "Trouver un bus de remplacement",
-      "Aider un voyageur à choisir son arrêt"
-    ]
+    "tasks": []
   },
   "itineraire": {
     "grammar": "Adapter l’impératif pour guider",
-    "tasks": [
-      "Envoyer un itinéraire vocal à un ami",
-      "Préparer les indications pour rejoindre une fête à pied en groupe",
-      "Indiquer un détour sans escaliers",
-      "Remettre un passant sur le bon chemin"
-    ]
+    "tasks": []
   },
   "lieuxVille": {
     "grammar": "Choisir au ou à la",
-    "tasks": [
-      "Choisir où faire une démarche en ville",
-      "Tracer une tournée de courses sur un plan",
-      "Fixer un lieu de rencontre près du marché",
-      "Aider un nouvel habitant à repérer les services"
-    ]
+    "tasks": []
   },
   "a1-l16": {
     "grammar": "Accorder quel avec le nom du trajet",
-    "tasks": [
-      "Choisir un train pour arriver avant un entretien",
-      "Demander la voie au guichet",
-      "Envoyer l’heure d’arrivée à la personne qui attend",
-      "Repérer le dernier train pour rentrer"
-    ]
+    "tasks": []
   },
   "billets": {
     "grammar": "Accorder quel dans une demande",
-    "tasks": [
-      "Demander le prix d’un billet de groupe",
-      "Choisir entre deux abonnements",
-      "Vérifier les zones couvertes avant de monter",
-      "Faire corriger la date du billet"
-    ]
+    "tasks": []
   },
   "voiture": {
     "grammar": "Interroger sur le véhicule ou la place",
-    "tasks": [
-      "Demander une place pour aller au travail",
-      "Retrouver la voiture du conducteur au parking",
-      "Vérifier la place pour une poussette",
-      "Organiser le partage des voitures entre voisins"
-    ]
+    "tasks": []
   },
   "autocar": {
     "grammar": "Accorder quel au pluriel",
-    "tasks": [
-      "Demander les arrêts prévus sur le trajet",
-      "Vérifier les bagages autorisés",
-      "Choisir les places pour voyager ensemble",
-      "Informer le groupe des horaires de retour"
-    ]
+    "tasks": []
   },
   "a1-l17": {
     "grammar": "Choisir la préposition de destination",
-    "tasks": [
-      "Repérer le vol vers le bon pays",
-      "Confirmer une destination à l’enregistrement",
-      "Prévenir un proche du retard à l’arrivée",
-      "Trouver un autre vol après une annulation"
-    ]
+    "tasks": []
   },
   "bagages": {
     "grammar": "Dire la provenance avec de, d’, du ou des",
-    "tasks": [
-      "Faire étiqueter une valise au départ",
-      "Identifier son sac parmi les bagages trouvés",
-      "Demander sur quel tapis arrive le vol",
-      "Signaler une valise abîmée à l’arrivée"
-    ]
+    "tasks": []
   },
   "formalites": {
     "grammar": "Distinguer provenance et destination",
-    "tasks": [
-      "Remplir les cases départ et arrivée",
-      "Demander les papiers nécessaires pour traverser un pays",
-      "Faire rectifier le trajet sur une réservation",
-      "Signaler la perte du passeport pendant le voyage"
-    ]
+    "tasks": []
   },
   "a1-l18": {
     "grammar": "Poser une question de lieu au pluriel",
-    "tasks": [
-      "Demander où se trouvent les chambres libres",
-      "Réserver deux chambres voisines pour une famille",
-      "Retrouver la réception pour retirer les clés",
-      "Vérifier l’accès aux chambres en fauteuil"
-    ]
+    "tasks": []
   },
   "pension": {
     "grammar": "Demander le lieu ou le moment",
-    "tasks": [
-      "Comparer deux offres de demi-pension",
-      "Demander où et quand manger le soir",
-      "Organiser le départ selon les horaires de l’hôtel",
-      "Choisir une formule avec une activité sur place"
-    ]
+    "tasks": []
   },
   "chambre": {
     "grammar": "Situer un objet par rapport à un autre",
-    "tasks": [
-      "Aider un proche à retrouver un objet oublié",
-      "Indiquer où installer un lit supplémentaire",
-      "Signaler une lampe cassée près du lit",
-      "Vérifier la disposition des meubles avant de réserver"
-    ]
+    "tasks": []
   },
   "paysages": {
     "grammar": "Employer près de et au bord de",
-    "tasks": [
-      "Situer un village sur une carte postale",
-      "Proposer une promenade près d’une forêt",
-      "Signaler au camping le lieu d’un objet perdu au bord de la rivière",
-      "Guider un ami vers un point de vue"
-    ]
+    "tasks": []
   },
   "meteo": {
     "grammar": "Distinguer il fait et il y a",
-    "tasks": [
-      "Envoyer la météo du matin à un proche",
-      "Choisir une tenue pour la journée",
-      "Prévenir un conducteur du brouillard",
-      "Choisir le meilleur jour pour une sortie"
-    ]
+    "tasks": []
   },
   "a1-l19": {
     "grammar": "Choisir du, de la ou de l’ après faire",
-    "tasks": [
-      "Trouver un partenaire pour faire du sport",
-      "Proposer une activité en salle quand il pleut",
-      "Choisir un sport gratuit avec un ami",
-      "Préparer le programme sportif du week-end"
-    ]
+    "tasks": []
   },
   "a1-l20": {
     "grammar": "Accorder le démonstratif",
-    "tasks": [
-      "Choisir un concert avec un voisin",
-      "Refuser une invitation et proposer une autre date",
-      "Partager une affiche avec un message d’invitation",
-      "Confirmer le spectacle et les places à réserver"
-    ]
+    "tasks": []
   },
   "musees": {
     "grammar": "Distinguer ce, cet et cette",
-    "tasks": [
-      "Choisir une exposition pour la classe",
-      "Demander le tarif de cet atelier",
-      "Préparer le parcours de visite sur le plan",
-      "Prévenir le groupe de la fermeture d’une salle"
-    ]
+    "tasks": []
   },
   "lieuxCulturels": {
     "grammar": "Employer cet devant une voyelle",
-    "tasks": [
-      "Identifier la bonne entrée sur une photo",
-      "Envoyer un repère à une personne perdue",
-      "Déplacer le rendez-vous près d’un arrêt de bus"
-    ]
+    "tasks": []
   },
   "artistes": {
     "grammar": "Accorder le démonstratif avec la personne",
-    "tasks": [
-      "Présenter une artiste avant son passage",
-      "Retrouver un artiste grâce au programme",
-      "Inviter un artiste à rencontrer la classe",
-      "Remercier une troupe après la représentation"
-    ]
+    "tasks": []
   },
   "a2-l01": {
     "grammar": "Placer et accorder la taille et la couleur",
