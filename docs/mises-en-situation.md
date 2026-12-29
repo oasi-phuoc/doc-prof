@@ -1004,158 +1004,158 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| Les souvenirs et les récits | Plus-que-parfait | Raconter un souvenir pour le journal du quartier | À concevoir |
-| | | Reconstituer une fête à partir de deux témoignages contradictoires | À concevoir |
-| | | Enregistrer le récit d’un objet de famille pour une exposition | À concevoir |
-| | | Rétablir la chronologie d’un incident pour une assurance | À concevoir |
-| | | Préparer un parcours sonore sur le quartier d’autrefois | À concevoir |
+| Les souvenirs et les récits | Plus-que-parfait | Raconter un souvenir pour le journal du quartier | Texte prêt |
+| | | Reconstituer une fête à partir de deux témoignages contradictoires | Texte prêt |
+| | | Enregistrer le récit d’un objet de famille pour une exposition | Texte prêt |
+| | | Rétablir la chronologie d’un incident pour une assurance | Texte prêt |
+| | | Préparer un parcours sonore sur le quartier d’autrefois | Texte prêt |
 
 ## B1 · Le parcours et la formation
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| Le parcours et la formation | Verbes avec préposition | Faire reconnaître une formation suivie à l’étranger | À concevoir |
-| | | Constituer un dossier de validation de compétences | À concevoir |
-| | | Défendre une demande de dispense de module | À concevoir |
-| | | Accompagner un adulte dans le choix d’une passerelle | À concevoir |
-| | | Présenter son parcours à un jury de bourse | À concevoir |
+| Le parcours et la formation | Verbes avec préposition | Faire reconnaître une formation suivie à l’étranger | Texte prêt |
+| | | Constituer un dossier de validation de compétences | Texte prêt |
+| | | Défendre une demande de dispense de module | Texte prêt |
+| | | Accompagner un adulte dans le choix d’une passerelle | Texte prêt |
+| | | Présenter son parcours à un jury de bourse | Texte prêt |
 
 ## B1 · Les voyages et les imprévus
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| Les voyages et les imprévus | Futur antérieur | Obtenir une solution après une correspondance manquée | À concevoir |
-| | | Prévoir un hébergement si le dernier train est parti | À concevoir |
-| | | Négocier une prolongation de séjour après la perte du passeport | À concevoir |
-| | | Convenir d’un remboursement après vérification des justificatifs | À concevoir |
-| | | Réorganiser un circuit dès la réouverture d’une route | À concevoir |
+| Les voyages et les imprévus | Futur antérieur | Obtenir une solution après une correspondance manquée | Texte prêt |
+| | | Prévoir un hébergement si le dernier train est parti | Texte prêt |
+| | | Négocier une prolongation de séjour après la perte du passeport | Texte prêt |
+| | | Convenir d’un remboursement après vérification des justificatifs | Texte prêt |
+| | | Réorganiser un circuit dès la réouverture d’une route | Texte prêt |
 
 ## B1 · Les sorties et le patrimoine
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| Les sorties et le patrimoine | Le pronom relatif dont | Négocier une visite guidée pour un groupe | À concevoir |
-| | | Créer un audioguide sur un monument méconnu | À concevoir |
-| | | Argumenter le choix d’un lieu à restaurer | À concevoir |
-| | | Concevoir une visite accessible avec une association | À concevoir |
-| | | Faire rectifier une notice historique à partir de témoignages | À concevoir |
+| Les sorties et le patrimoine | Le pronom relatif dont | Négocier une visite guidée pour un groupe | Texte prêt |
+| | | Créer un audioguide sur un monument méconnu | Texte prêt |
+| | | Argumenter le choix d’un lieu à restaurer | Texte prêt |
+| | | Concevoir une visite accessible avec une association | Texte prêt |
+| | | Faire rectifier une notice historique à partir de témoignages | Texte prêt |
 
 ## B1 · Les achats et les réparations
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| Les achats et les réparations | Le conditionnel (emploi) | Contester une facture de réparation | À concevoir |
-| | | Négocier un prêt de matériel pendant une réparation | À concevoir |
-| | | Rédiger une réclamation pour un achat non conforme | À concevoir |
-| | | Arbitrer entre deux devis de remise en état | À concevoir |
-| | | Proposer un compromis lors d’une vente entre particuliers | À concevoir |
+| Les achats et les réparations | Le conditionnel (emploi) | Contester une facture de réparation | Texte prêt |
+| | | Négocier un prêt de matériel pendant une réparation | Texte prêt |
+| | | Rédiger une réclamation pour un achat non conforme | Texte prêt |
+| | | Arbitrer entre deux devis de remise en état | Texte prêt |
+| | | Proposer un compromis lors d’une vente entre particuliers | Texte prêt |
 
 ## B1 · Le travail et la recherche d’emploi
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| Le travail et la recherche d’emploi | Exprimer le but | Relancer une entreprise après un entretien | À concevoir |
-| | | Adapter une candidature à un poste sans diplôme exigé | À concevoir |
-| | | Négocier une période d’essai pour démontrer ses compétences | À concevoir |
-| | | Convaincre son responsable de financer une formation | À concevoir |
-| | | Préparer un salon de recrutement pour attirer des apprentis | À concevoir |
+| Le travail et la recherche d’emploi | Exprimer le but | Relancer une entreprise après un entretien | Texte prêt |
+| | | Adapter une candidature à un poste sans diplôme exigé | Texte prêt |
+| | | Négocier une période d’essai pour démontrer ses compétences | Texte prêt |
+| | | Convaincre son responsable de financer une formation | Texte prêt |
+| | | Préparer un salon de recrutement pour attirer des apprentis | Texte prêt |
 
 ## B1 · Le logement et la colocation
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| Le logement et la colocation | Exprimer l’opposition | Résoudre un désaccord sur les charges de colocation | À concevoir |
-| | | Rédiger une charte sur les visites et le bruit | À concevoir |
-| | | Négocier le partage des pièces communes pour le télétravail | À concevoir |
-| | | Concilier deux avis sur le choix d’un colocataire | À concevoir |
-| | | Faire préciser les responsabilités après un dégât des eaux | À concevoir |
+| Le logement et la colocation | Exprimer l’opposition | Résoudre un désaccord sur les charges de colocation | Texte prêt |
+| | | Rédiger une charte sur les visites et le bruit | Texte prêt |
+| | | Négocier le partage des pièces communes pour le télétravail | Texte prêt |
+| | | Concilier deux avis sur le choix d’un colocataire | Texte prêt |
+| | | Faire préciser les responsabilités après un dégât des eaux | Texte prêt |
 
 ## B1 · Les projets en équipe
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| Les projets en équipe | Le subjonctif (emplois principaux) | Répartir les tâches après le départ d’un bénévole | À concevoir |
-| | | Convenir des conditions de lancement d’un projet | À concevoir |
-| | | Défendre les dépenses prioritaires devant un comité | À concevoir |
-| | | Trouver un accord sur les critères de réussite | À concevoir |
-| | | Renégocier un délai avec un partenaire extérieur | À concevoir |
+| Les projets en équipe | Le subjonctif (emplois principaux) | Répartir les tâches après le départ d’un bénévole | Texte prêt |
+| | | Convenir des conditions de lancement d’un projet | Texte prêt |
+| | | Défendre les dépenses prioritaires devant un comité | Texte prêt |
+| | | Trouver un accord sur les critères de réussite | Texte prêt |
+| | | Renégocier un délai avec un partenaire extérieur | Texte prêt |
 
 ## B1 · La santé et les demandes d’aide
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| La santé et les demandes d’aide | Discours direct et indirect | Organiser une aide à domicile après une opération | À concevoir |
-| | | Relayer les consignes reçues lors d’une consultation | À concevoir |
-| | | Reformuler les besoins d’un patient auprès d’un interprète | À concevoir |
-| | | Signaler un malentendu entre le cabinet et la famille | À concevoir |
-| | | Coordonner les passages des bénévoles à partir des messages reçus | À concevoir |
+| La santé et les demandes d’aide | Discours direct et indirect | Organiser une aide à domicile après une opération | Texte prêt |
+| | | Relayer les consignes reçues lors d’une consultation | Texte prêt |
+| | | Reformuler les besoins d’un patient auprès d’un interprète | Texte prêt |
+| | | Signaler un malentendu entre le cabinet et la famille | Texte prêt |
+| | | Coordonner les passages des bénévoles à partir des messages reçus | Texte prêt |
 
 ## B1 · Le bien-être et les habitudes
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| Le bien-être et les habitudes | Le gérondif | Proposer une adaptation de ses horaires | À concevoir |
-| | | Concevoir un trajet actif en allant travailler | À concevoir |
-| | | Proposer des pauses en tenant compte des contraintes du service | À concevoir |
-| | | Organiser une semaine sans écrans le soir en famille | À concevoir |
-| | | Évaluer une nouvelle routine en tenant un journal du sommeil | À concevoir |
+| Le bien-être et les habitudes | Le gérondif | Proposer une adaptation de ses horaires | Texte prêt |
+| | | Concevoir un trajet actif en allant travailler | Texte prêt |
+| | | Proposer des pauses en tenant compte des contraintes du service | Texte prêt |
+| | | Organiser une semaine sans écrans le soir en famille | Texte prêt |
+| | | Évaluer une nouvelle routine en tenant un journal du sommeil | Texte prêt |
 
 ## B1 · Les repas et les choix alimentaires
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| Les repas et les choix alimentaires | Les connecteurs | Prévoir un menu pour plusieurs régimes alimentaires | À concevoir |
-| | | Justifier le choix d’un fournisseur pour une cantine | À concevoir |
-| | | Élaborer un plan contre le gaspillage après un repas collectif | À concevoir |
-| | | Négocier un budget pour des produits locaux | À concevoir |
-| | | Rédiger un avis argumenté sur une offre de restauration | À concevoir |
+| Les repas et les choix alimentaires | Les connecteurs | Prévoir un menu pour plusieurs régimes alimentaires | Texte prêt |
+| | | Justifier le choix d’un fournisseur pour une cantine | Texte prêt |
+| | | Élaborer un plan contre le gaspillage après un repas collectif | Texte prêt |
+| | | Négocier un budget pour des produits locaux | Texte prêt |
+| | | Rédiger un avis argumenté sur une offre de restauration | Texte prêt |
 
 ## B1 · Les inventions et les objets techniques
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| Les inventions et les objets techniques | La forme passive | Expliquer un dysfonctionnement au service technique | À concevoir |
-| | | Rédiger une notice de montage à partir d’une démonstration | À concevoir |
-| | | Présenter une invention à un jury d’usagers | À concevoir |
-| | | Documenter les étapes du recyclage d’un appareil | À concevoir |
-| | | Établir les responsabilités après une installation défectueuse | À concevoir |
+| Les inventions et les objets techniques | La forme passive | Expliquer un dysfonctionnement au service technique | Texte prêt |
+| | | Rédiger une notice de montage à partir d’une démonstration | Texte prêt |
+| | | Présenter une invention à un jury d’usagers | Texte prêt |
+| | | Documenter les étapes du recyclage d’un appareil | Texte prêt |
+| | | Établir les responsabilités après une installation défectueuse | Texte prêt |
 
 ## B1 · Les médias et la fiabilité des informations
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| Les médias et la fiabilité des informations | Subjonctif ou indicatif ? | Vérifier une rumeur avant de la diffuser | À concevoir |
-| | | Demander une rectification en distinguant faits et hypothèses | À concevoir |
-| | | Évaluer la fiabilité de deux sources pour un exposé | À concevoir |
-| | | Préparer une interview sur une affirmation contestée | À concevoir |
-| | | Modérer une discussion en signalant les faits incertains | À concevoir |
+| Les médias et la fiabilité des informations | Subjonctif ou indicatif ? | Vérifier une rumeur avant de la diffuser | Texte prêt |
+| | | Demander une rectification en distinguant faits et hypothèses | Texte prêt |
+| | | Évaluer la fiabilité de deux sources pour un exposé | Texte prêt |
+| | | Préparer une interview sur une affirmation contestée | Texte prêt |
+| | | Modérer une discussion en signalant les faits incertains | Texte prêt |
 
 ## B1 · La nature et les initiatives locales
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| La nature et les initiatives locales | Le subjonctif passé | Défendre un projet de jardin partagé | À concevoir |
-| | | Réagir en conseil communal à l’abattage d’arbres | À concevoir |
-| | | Présenter le bilan critique d’une collecte de déchets | À concevoir |
-| | | Remercier les habitants pour la restauration d’un sentier | À concevoir |
-| | | Demander des explications après l’abandon d’un projet écologique | À concevoir |
+| La nature et les initiatives locales | Le subjonctif passé | Défendre un projet de jardin partagé | Texte prêt |
+| | | Réagir en conseil communal à l’abattage d’arbres | Texte prêt |
+| | | Présenter le bilan critique d’une collecte de déchets | Texte prêt |
+| | | Remercier les habitants pour la restauration d’un sentier | Texte prêt |
+| | | Demander des explications après l’abandon d’un projet écologique | Texte prêt |
 
 ## B1 · La vie de quartier et les déplacements
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| La vie de quartier et les déplacements | Exprimer la concession | Demander un passage piéton à la commune | À concevoir |
-| | | Négocier une rue sans voitures malgré les besoins de livraison | À concevoir |
-| | | Défendre le maintien d’un arrêt peu fréquenté | À concevoir |
-| | | Concilier accès aux commerces et création d’une piste cyclable | À concevoir |
-| | | Répondre aux objections sur un projet de stationnement | À concevoir |
+| La vie de quartier et les déplacements | Exprimer la concession | Demander un passage piéton à la commune | Texte prêt |
+| | | Négocier une rue sans voitures malgré les besoins de livraison | Texte prêt |
+| | | Défendre le maintien d’un arrêt peu fréquenté | Texte prêt |
+| | | Concilier accès aux commerces et création d’une piste cyclable | Texte prêt |
+| | | Répondre aux objections sur un projet de stationnement | Texte prêt |
 
 ## B1 · Bibliothèque B1
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| Bibliothèque B1 | Reformuler et relier les idées selon la situation | Animer une permanence d’entraide linguistique | À concevoir |
-| | | Rédiger une synthèse de deux témoignages pour une association | À concevoir |
-| | | Conduire une médiation entre usagers d’un lieu partagé | À concevoir |
-| | | Préparer une intervention publique à partir d’un reportage | À concevoir |
-| | | Transmettre par écrit les décisions d’une réunion aux absents | À concevoir |
+| Bibliothèque B1 | Reformuler et relier les idées selon la situation | Animer une permanence d’entraide linguistique | Texte prêt |
+| | | Rédiger une synthèse de deux témoignages pour une association | Texte prêt |
+| | | Conduire une médiation entre usagers d’un lieu partagé | Texte prêt |
+| | | Préparer une intervention publique à partir d’un reportage | Texte prêt |
+| | | Transmettre par écrit les décisions d’une réunion aux absents | Texte prêt |

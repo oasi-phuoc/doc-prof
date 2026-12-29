@@ -64,22 +64,6 @@ const projects: Record<string,string> = {
   'a1-l02':'Présenter sa famille à un nouveau voisin',
   etatCivil:'Remplir une fiche de renseignements à la commune',
   parente:'Organiser une visite chez ses grands-parents',
-  'fle-b1-l01':'Raconter un souvenir pour le journal du quartier',
-  'fle-b1-l02':'Faire reconnaître une formation suivie à l’étranger',
-  'fle-b1-l03':'Obtenir une solution après une correspondance manquée',
-  'fle-b1-l04':'Négocier une visite guidée pour un groupe',
-  'fle-b1-l05':'Contester une facture de réparation',
-  'fle-b1-l06':'Relancer une entreprise après un entretien',
-  'fle-b1-l07':'Résoudre un désaccord sur les charges de colocation',
-  'fle-b1-l08':'Répartir les tâches après le départ d’un bénévole',
-  'fle-b1-l09':'Organiser une aide à domicile après une opération',
-  'fle-b1-l10':'Proposer une adaptation de ses horaires',
-  'fle-b1-l11':'Prévoir un menu pour plusieurs régimes alimentaires',
-  'fle-b1-l12':'Expliquer un dysfonctionnement au service technique',
-  'fle-b1-l13':'Vérifier une rumeur avant de la diffuser',
-  'fle-b1-l14':'Défendre un projet de jardin partagé',
-  'fle-b1-l15':'Demander un passage piéton à la commune',
-  'fle-b1-communication':'Animer une permanence d’entraide linguistique',
 }
 export function proposal(unit:string,label:string) {
   return projects[unit] ?? label.replace(/^\d+\. /,'')

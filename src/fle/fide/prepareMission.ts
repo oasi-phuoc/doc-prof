@@ -38,7 +38,7 @@ function vocabulary(unit:string,position:number,item:Mission):Workshop['lexicon'
   return [sorted[0],sorted[1],sorted[2],sorted[3]]
 }
 
-function language(unit:string,index:number,speak:Pair):Workshop['language'] {
+function language(unit:string,index:number,speak:Pair,item:Mission):Workshop['language'] {
   const course=chapter(unit)
   const target=objectives.get(unit)
   if(course && target){
@@ -58,28 +58,41 @@ function language(unit:string,index:number,speak:Pair):Workshop['language'] {
   const filled=example.replaceAll(/[\[\]]/g,'')
   const [first,second]=b1.expressions
   return {title,rule,practice:[
-    [phrase,answer],[example.replace(/\[.*?\]/,'…'),filled],
+    [phrase,answer],[example.replace(/\[.*?\]/g,'…'),filled],
     ['Quelle expression signifie « '+first[1]+' » ?',first[0]],
     ['Quelle expression signifie « '+second[1]+' » ?',second[0]],
-  ],change:['Reformulez cette question au discours indirect. '+speak[0],'La personne demande quelle information il faut vérifier.'],
+  ],change:['Rapportez cette réponse en commençant par « La personne précise que… ». « '+item.detail+'. »',
+    'La personne précise que le point à retenir est le suivant. '+item.detail+'.'],
     speak,tip:filled}
 }
 
 export function prepareMission(id:MissionId):Prepared {
   const {unit,position:i,item,transfer}=missions.get(id)!
-  const chapterB1=lessonB1(unit)
+  // La bibliothèque réunit des activités de plusieurs leçons, sans chapitre propre.
+  const library=unit==='fle-b1-communication'
+  const sourceUnit=library ? ['fle-b1-l09','fle-b1-l13','fle-b1-l07','fle-b1-l11','fle-b1-l08'][i] : unit
+  const chapterB1=lessonB1(sourceUnit)
   const level=chapterB1?'B1':unit.includes('A2') || unit.startsWith('a2-')?'A2':'A1'
-  const theme=chapterB1?.title ?? chapter(unit)!.title
+  const theme=library ? 'Communication' : chapterB1?.title ?? chapter(unit)!.title
   const {title,question,answer,alternative,detail}=item
   const [a,b]=names[i]
   const [channel,other]=channels[i%channels.length]
   const simple=level==='A1'
   const argument=level==='B1'
   const confirm=answer+'. '+detail+'.'
-  const decision=argument?'Justifiez votre choix et répondez à une objection.':simple?'Confirmez la réponse.':'Donnez aussi la raison de votre choix.'
+  const decision=argument?'Écartez une autre proposition et expliquez votre raisonnement.':simple?'Confirmez la réponse.':'Ajoutez une précision utile.'
+  const report=argument ? 'Nous écartons la proposition « '+alternative+' ». Nous retenons « '+answer+' ». '+detail+'.' : confirm
   const lines:Workshop['dialogue']['lines']=[question,'Je vérifie. '+answer+'.',
     'J’avais noté « '+alternative+' ». C’est juste ?','Non. '+confirm]
-  const exchange=[
+  const exchange=argument ? [
+    'Bonjour. '+question,
+    'Voici ce que je propose. '+answer+'.',
+    'Je voudrais revenir sur la première idée. '+alternative+'. Pourquoi l’écarter ?',
+    detail+'.',
+    'Dans ce cas, je comprends mieux votre point de vue. Comment informer les autres ?',
+    'Par '+channel+'. Il faudrait aussi expliquer ce qui a motivé notre décision.',
+    'Très bien, je prépare un résumé.',
+  ] : [
     'Bonjour ! '+question,
     'Bonjour. '+answer+'.',
     'Pardon, j’ai compris « '+alternative+' ».',
@@ -92,7 +105,7 @@ export function prepareMission(id:MissionId):Prepared {
   const help=simple?'Bonjour.　·　Je voudrais savoir…　·　Pardon ?　·　C’est bien ça ?　·　Merci !':
     'Si je comprends bien…　·　Je pensais que…　·　Pourriez-vous préciser ?　·　Nous retenons donc…'
   const listenScene=2
-  const grammar=language(unit,i,['Posez la question « '+question+' » et donnez une réponse précise.',question+' — '+confirm])
+  const grammar=language(sourceUnit,i,['Posez la question « '+question+' » et donnez une réponse précise.',question+' — '+confirm],item)
   return {
     level,theme,languageTitle:'Je choisis la bonne forme',language:grammar,
     readFirst:i===1 || i===3, dialogueFirst:i%2===0,
@@ -106,23 +119,23 @@ export function prepareMission(id:MissionId):Prepared {
     ], order:orders[i],firstClue:a+' prépare sa question avant de parler à '+b+'.',
     goals:['Je peux poser une question précise.','Je peux repérer une erreur.',argument?'Je peux défendre un choix malgré une objection.':'Je peux demander une précision.','Je peux transmettre la réponse.'],
     priority:'Je veux apprendre à '+title.charAt(0).toLowerCase()+title.slice(1)+'.',
-    lexicon:vocabulary(unit,i,item),
+    lexicon:vocabulary(sourceUnit,i,item),
     listen:{scene:listenScene,script:exchange.map((text,n)=>(n%2?b:a)+' — '+text).join('\n'),
       questions:[
         ['Quelle question entendez-vous au début ?',question],
-        ['Quelle réponse donne la deuxième personne ?',answer+'.'],
-        ['Quel détail est mal compris ?',alternative+'.'],
+        [argument?'Quelle est la proposition de départ de la deuxième personne ?':'Quelle réponse donne la deuxième personne ?',answer+'.'],
+        [argument?'Quelle première idée est discutée ?':'Quel détail est mal compris ?',alternative+'.'],
         [argument?'Quel élément justifie la réponse ?':'Quelle précision donne la deuxième personne ?',detail+'.'],
-        ['Comment faut-il confirmer ?', 'Par '+channel+'.'],
+        [argument?'Comment informer les autres ?':'Comment faut-il confirmer ?', 'Par '+channel+'.'],
       ], sounds:[[answer+' / '+alternative,answer],[other+' / '+channel,channel],['je vérifie / je répète',i%2?'je vérifie':'je répète']]},
     document:{title:source,text:'Pour '+a+' · '+question+'\n'+detail+'. Merci de confirmer par '+channel+'.',
       table:{head:['Première note','Après vérification'],rows:[[alternative,answer]]},
       questions:[['À qui s’adresse la note ?',a+'.'],['Que disait la première note ?',alternative+'.'],
         ['Quelle est la réponse après vérification ?',answer+'.'],['Comment confirmer ?', 'Par '+channel+'.']],
-      decision:['Quelle information faut-il garder ? '+decision,confirm]},
+      decision:['Quelle information faut-il garder ? '+decision,report]},
     writing:{draft:[alternative+'. Confirmation par '+other+'.',answer+'. Confirmation par '+channel+'.'],
       fields:[['Destinataire',a],['Réponse',answer],['Précision',detail],['Contact',channel]],
-      task:['Écrivez à '+a+'. Reprenez la réponse vérifiée. '+decision,'Bonjour '+a+', je confirme. '+confirm+' Merci !'],
+      task:['Écrivez à '+a+'. Reprenez la réponse vérifiée. '+decision,'Bonjour '+a+', je confirme. '+report+' Merci !'],
       review:'Comparez les deux messages. La réponse correspond-elle à la dernière note ?'},
     dialogue:{lines,speakers:[a,b],order:orders[(i+2)%5],
       change:['La réponse est difficile à entendre. Changez la troisième réplique.','Pardon, pouvez-vous répéter plus lentement ?']},
@@ -137,7 +150,7 @@ export function prepareMission(id:MissionId):Prepared {
     success:answer+'. Je confirme par '+channel+'.',
     twistFor:'B',twist:'Vous relisez vos notes. Il faut finalement confirmer par '+other+'. Prévenez votre partenaire et faites répéter.',
     outcome:'Attention, il faut confirmer par '+other+'. — D’accord, par '+other+'.',
-    reuse:[transfer.title+'.',transfer.question+' Imaginez une réponse. '+decision,transfer.answer+'. '+transfer.detail+'.'],
+    reuse:[transfer.title+'.',transfer.question+' Imaginez une réponse. '+decision,(argument?'Nous écartons « '+transfer.alternative+' ». ':'')+transfer.answer+'. '+transfer.detail+'.'],
     field:'Dans votre quartier ou en classe, posez une question sur le thème « '+theme+' ». Faites vérifier la réponse.',fieldQuestion:question,
     guide:{first:'Repérer la demande et la réponse utile pour la mission « '+title+' ».',
       second:'Résoudre le malentendu, puis transmettre une réponse vérifiée.',

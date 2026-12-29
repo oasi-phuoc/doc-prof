@@ -575,146 +575,66 @@
   },
   "fle-b1-l01": {
     "grammar": "Plus-que-parfait",
-    "tasks": [
-      "Reconstituer une fête à partir de deux témoignages contradictoires",
-      "Enregistrer le récit d’un objet de famille pour une exposition",
-      "Rétablir la chronologie d’un incident pour une assurance",
-      "Préparer un parcours sonore sur le quartier d’autrefois"
-    ]
+    "tasks": []
   },
   "fle-b1-l02": {
     "grammar": "Verbes avec préposition",
-    "tasks": [
-      "Constituer un dossier de validation de compétences",
-      "Défendre une demande de dispense de module",
-      "Accompagner un adulte dans le choix d’une passerelle",
-      "Présenter son parcours à un jury de bourse"
-    ]
+    "tasks": []
   },
   "fle-b1-l03": {
     "grammar": "Futur antérieur",
-    "tasks": [
-      "Prévoir un hébergement si le dernier train est parti",
-      "Négocier une prolongation de séjour après la perte du passeport",
-      "Convenir d’un remboursement après vérification des justificatifs",
-      "Réorganiser un circuit dès la réouverture d’une route"
-    ]
+    "tasks": []
   },
   "fle-b1-l04": {
     "grammar": "Le pronom relatif dont",
-    "tasks": [
-      "Créer un audioguide sur un monument méconnu",
-      "Argumenter le choix d’un lieu à restaurer",
-      "Concevoir une visite accessible avec une association",
-      "Faire rectifier une notice historique à partir de témoignages"
-    ]
+    "tasks": []
   },
   "fle-b1-l05": {
     "grammar": "Le conditionnel (emploi)",
-    "tasks": [
-      "Négocier un prêt de matériel pendant une réparation",
-      "Rédiger une réclamation pour un achat non conforme",
-      "Arbitrer entre deux devis de remise en état",
-      "Proposer un compromis lors d’une vente entre particuliers"
-    ]
+    "tasks": []
   },
   "fle-b1-l06": {
     "grammar": "Exprimer le but",
-    "tasks": [
-      "Adapter une candidature à un poste sans diplôme exigé",
-      "Négocier une période d’essai pour démontrer ses compétences",
-      "Convaincre son responsable de financer une formation",
-      "Préparer un salon de recrutement pour attirer des apprentis"
-    ]
+    "tasks": []
   },
   "fle-b1-l07": {
     "grammar": "Exprimer l’opposition",
-    "tasks": [
-      "Rédiger une charte sur les visites et le bruit",
-      "Négocier le partage des pièces communes pour le télétravail",
-      "Concilier deux avis sur le choix d’un colocataire",
-      "Faire préciser les responsabilités après un dégât des eaux"
-    ]
+    "tasks": []
   },
   "fle-b1-l08": {
     "grammar": "Le subjonctif (emplois principaux)",
-    "tasks": [
-      "Convenir des conditions de lancement d’un projet",
-      "Défendre les dépenses prioritaires devant un comité",
-      "Trouver un accord sur les critères de réussite",
-      "Renégocier un délai avec un partenaire extérieur"
-    ]
+    "tasks": []
   },
   "fle-b1-l09": {
     "grammar": "Discours direct et indirect",
-    "tasks": [
-      "Relayer les consignes reçues lors d’une consultation",
-      "Reformuler les besoins d’un patient auprès d’un interprète",
-      "Signaler un malentendu entre le cabinet et la famille",
-      "Coordonner les passages des bénévoles à partir des messages reçus"
-    ]
+    "tasks": []
   },
   "fle-b1-l10": {
     "grammar": "Le gérondif",
-    "tasks": [
-      "Concevoir un trajet actif en allant travailler",
-      "Proposer des pauses en tenant compte des contraintes du service",
-      "Organiser une semaine sans écrans le soir en famille",
-      "Évaluer une nouvelle routine en tenant un journal du sommeil"
-    ]
+    "tasks": []
   },
   "fle-b1-l11": {
     "grammar": "Les connecteurs",
-    "tasks": [
-      "Justifier le choix d’un fournisseur pour une cantine",
-      "Élaborer un plan contre le gaspillage après un repas collectif",
-      "Négocier un budget pour des produits locaux",
-      "Rédiger un avis argumenté sur une offre de restauration"
-    ]
+    "tasks": []
   },
   "fle-b1-l12": {
     "grammar": "La forme passive",
-    "tasks": [
-      "Rédiger une notice de montage à partir d’une démonstration",
-      "Présenter une invention à un jury d’usagers",
-      "Documenter les étapes du recyclage d’un appareil",
-      "Établir les responsabilités après une installation défectueuse"
-    ]
+    "tasks": []
   },
   "fle-b1-l13": {
     "grammar": "Subjonctif ou indicatif ?",
-    "tasks": [
-      "Demander une rectification en distinguant faits et hypothèses",
-      "Évaluer la fiabilité de deux sources pour un exposé",
-      "Préparer une interview sur une affirmation contestée",
-      "Modérer une discussion en signalant les faits incertains"
-    ]
+    "tasks": []
   },
   "fle-b1-l14": {
     "grammar": "Le subjonctif passé",
-    "tasks": [
-      "Réagir en conseil communal à l’abattage d’arbres",
-      "Présenter le bilan critique d’une collecte de déchets",
-      "Remercier les habitants pour la restauration d’un sentier",
-      "Demander des explications après l’abandon d’un projet écologique"
-    ]
+    "tasks": []
   },
   "fle-b1-l15": {
     "grammar": "Exprimer la concession",
-    "tasks": [
-      "Négocier une rue sans voitures malgré les besoins de livraison",
-      "Défendre le maintien d’un arrêt peu fréquenté",
-      "Concilier accès aux commerces et création d’une piste cyclable",
-      "Répondre aux objections sur un projet de stationnement"
-    ]
+    "tasks": []
   },
   "fle-b1-communication": {
     "grammar": "Reformuler et relier les idées selon la situation",
-    "tasks": [
-      "Rédiger une synthèse de deux témoignages pour une association",
-      "Conduire une médiation entre usagers d’un lieu partagé",
-      "Préparer une intervention publique à partir d’un reportage",
-      "Transmettre par écrit les décisions d’une réunion aux absents"
-    ]
+    "tasks": []
   }
 }
