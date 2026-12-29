@@ -13,6 +13,14 @@ const lessons = {
     ['feminin', 'L’accord au féminin'],
     ['pluriel', 'L’accord au pluriel'],
   ],
+  parente: [
+    ['notre', 'Notre et nos'],
+    ['votre', 'Votre et vos'],
+    ['leur', 'Leur et leurs'],
+    ['lien', 'Les liens de famille avec « de » ou « d’ »'],
+    ['voyelle', 'Mon, ton et son devant une voyelle'],
+    ['presentation', 'C’est ou ce sont ?'],
+  ],
 } as const satisfies Partial<Record<Intro, readonly (readonly [string,string])[]>>
 
 type Lesson = typeof lessons[keyof typeof lessons][number]
@@ -24,7 +32,7 @@ export function notionsFor(unit: string): readonly Lesson[] | undefined {
 
 // Les anciens dossiers et les exercices reprennent la notion visée par
 // la banque de grammaire, même si des fiches préparatoires la précèdent.
-const mainNotions: Partial<Record<Intro, Notion>> = { etatCivil: 'situation' }
+const mainNotions: Partial<Record<Intro, Notion>> = { etatCivil: 'situation', parente: 'voyelle' }
 
 export function notionFor(unit: string, notion = mainNotions[unit as Intro]) {
   const pages = notionsFor(unit)

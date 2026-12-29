@@ -24,6 +24,14 @@ const expected = {
     ['feminin', 'L’accord au féminin', 'Elle est divorcée.'],
     ['pluriel', 'L’accord au pluriel', 'Elles sont célibataires.'],
   ],
+  parente: [
+    ['notre', 'Notre et nos', 'Voici nos cousines.'],
+    ['votre', 'Votre et vos', 'Comment va votre nièce ?'],
+    ['leur', 'Leur et leurs', 'Ils voient leurs cousines.'],
+    ['lien', 'Les liens de famille avec « de » ou « d’ »', 'Nina est la tante d’Ali.'],
+    ['voyelle', 'Mon, ton et son devant une voyelle', 'ma meilleure amie'],
+    ['presentation', 'C’est ou ce sont ?', 'Ce sont mes cousins.'],
+  ],
 }
 
 for (const [unit,lessons] of Object.entries(expected)) test('A1.2 · '+unit+' · une fiche autonome par notion', () => {
@@ -43,7 +51,7 @@ for (const [unit,lessons] of Object.entries(expected)) test('A1.2 · '+unit+' ·
   assert.ok(theories.every(item=>initial.has(item.id)))
   assert.ok(!menu.items.some(item=>item.id.endsWith('-theory')))
   const exercise = items.find(item=>item.id==='grammaire')
-  const main = unit==='etatCivil' ? 'situation' : 'mon'
+  const main = { 'a1-l02':'mon', etatCivil:'situation', parente:'voyelle' }[unit]
   assert.equal(theoryFor(items,exercise).options.step.notion,main)
 
   for (const [i,[name,title,phrase]] of lessons.entries()) {

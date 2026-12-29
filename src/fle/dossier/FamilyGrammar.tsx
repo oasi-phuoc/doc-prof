@@ -1,4 +1,5 @@
-import { scenes } from '../vocabulaire/famille-cartes'
+import { portrait } from '../vocabulaire/famille'
+import { guestImage, scenes } from '../vocabulaire/famille-cartes'
 import { Change, Forms, Remember, Scene } from './TheorySections'
 import type { Notion } from './notions'
 
@@ -131,9 +132,138 @@ function Pluriel() {
   </>
 }
 
+function Notre() {
+  return <>
+    <Scene src={guestImage('twins')} alt="Les frères jumeaux Adam et Sami.">
+      <p>Nous sommes Adam et Sami.</p>
+      <p>Dimanche, nous allons chez <b>notre</b> tante.</p>
+      <p><b>Nos</b> cousins viennent aussi.</p>
+    </Scene>
+    <Forms head={['Adam parle seul', 'Adam et Sami parlent']} rows={[
+      ['mon oncle', <><b>notre</b> oncle</>],
+      ['ma tante', <><b>notre</b> tante</>],
+      ['mes cousins', <><b>nos</b> cousins</>],
+    ]}/>
+    <Change title="Nous parlons de notre famille" rule="Nous sommes deux à parler. Combien de personnes présentons-nous ?" rows={[
+      ['une cousine', <>Voici <b>notre</b> cousine.</>],
+      ['deux cousines', <>Voici <b>nos</b> cousines.</>],
+    ]}/>
+    <Remember>Au singulier, je dis <b>notre</b> grand-père et <b>notre</b> grand-mère.<br/>
+      Au pluriel, je dis <b>nos</b> grands-parents.</Remember>
+  </>
+}
+
+function Votre() {
+  return <>
+    <Scene src={portrait('mila')} alt="Une photo de Mila, la petite-fille de Rosa.">
+      <p>– Madame, c’est <b>votre</b> petite-fille ?</p>
+      <p>– Oui, c’est Mila.</p>
+      <p>– <b>Vos</b> petits-enfants habitent ici ?</p>
+    </Scene>
+    <Forms head={['Je dis « tu »', 'Je dis « vous »']} rows={[
+      ['ton oncle', <><b>votre</b> oncle</>],
+      ['ta tante', <><b>votre</b> tante</>],
+      ['tes cousins', <><b>vos</b> cousins</>],
+    ]}/>
+    <Change title="À qui est-ce que je parle ?" rule="Je peux dire « vous » à une personne ou à plusieurs." rows={[
+      ['Je parle à Rosa', <>Comment va <b>votre</b> nièce ?</>],
+      ['Je parle à Rosa et Jean', <>Comment va <b>votre</b> nièce ?</>],
+    ]}/>
+    <Remember>Au singulier, je dis <b>votre</b> neveu ou <b>votre</b> nièce.<br/>
+      Au pluriel, je dis <b>vos</b> neveux ou <b>vos</b> nièces.</Remember>
+  </>
+}
+
+function Leur() {
+  return <>
+    <Scene src={guestImage('cousins')} alt="Eva et Ali, les enfants d’Emma et de Paul.">
+      <p>Voici Eva et Ali.</p>
+      <p>Nina est <b>leur</b> tante.</p>
+      <p>Mila et Inès sont <b>leurs</b> cousines.</p>
+    </Scene>
+    <Forms head={['Je parle d’Eva', 'Je parle d’Eva et d’Ali']} rows={[
+      ['son grand-père', <><b>leur</b> grand-père</>],
+      ['sa tante', <><b>leur</b> tante</>],
+      ['ses cousins', <><b>leurs</b> cousins</>],
+    ]}/>
+    <Change title="Quand écrire un s ?" rule="Je regarde le nom après « leur »." rows={[
+      ['une cousine', <>Ils voient <b>leur</b> cousine.</>],
+      ['deux cousines', <>Ils voient <b>leurs</b> cousines.</>],
+    ]}/>
+    <Remember>« Leur » et « leurs » ont le même son.<br/>
+      J’écris <b>leur</b> au singulier et <b>leurs</b> au pluriel.</Remember>
+  </>
+}
+
+function Lien() {
+  return <>
+    <Scene src={guestImage('emma')} alt="Emma, la tante de Mila.">
+      <p>– Qui est Emma pour Mila ?</p>
+      <p>– C’est la tante <b>de</b> Mila.</p>
+      <p>Mila est la nièce <b>d’</b>Emma.</p>
+    </Scene>
+    <Forms head={['La question', 'Le lien de famille']} rows={[
+      ['La sœur de qui ?', <>Emma est la sœur <b>de</b> Nina.</>],
+      ['La mère de qui ?', <>Emma est la mère <b>d’</b>Eva.</>],
+      ['Le fils de qui ?', <>Ali est le fils <b>d’</b>Emma.</>],
+      ['La cousine de qui ?', <>Eva est la cousine <b>de</b> Mila.</>],
+    ]}/>
+    <Change title="Devant un prénom" rule="Devant une voyelle, « de » devient « d’ »." rows={[
+      ['le père de Mila', <>le père <b>d’</b>Ali</>],
+      ['la mère de Léo', <>la mère <b>d’</b>Inès</>],
+    ]}/>
+    <Remember>Je dis le lien, puis <b>de</b> ou <b>d’</b>, puis le prénom.<br/>
+      Nina est la tante <b>d’</b>Ali. Ali est le neveu <b>de</b> Nina.</Remember>
+  </>
+}
+
+function Voyelle() {
+  return <>
+    <Scene src={guestImage('ana')} alt="Ana, une amie de Mila.">
+      <p>– Mila, qui est Ana ?</p>
+      <p>– C’est <b>mon</b> amie.</p>
+      <p>« Amie » est un mot féminin.</p>
+    </Scene>
+    <Forms head={['Devant une consonne', 'Devant une voyelle']} rows={[
+      [<><b>ma</b> cousine</>, <><b>mon</b> amie</>],
+      [<><b>ta</b> cousine</>, <><b>ton</b> amie</>],
+      [<><b>sa</b> cousine</>, <><b>son</b> amie</>],
+    ]}/>
+    <Change title="Je regarde le mot juste après" rule="« Amie » commence par a. « Meilleure » commence par m." rows={[
+      ['une amie', <><b>mon</b> amie</>],
+      ['une meilleure amie', <><b>ma</b> meilleure amie</>],
+    ]}/>
+    <Remember>Devant une voyelle ou un h muet, je dis <b>mon</b>, <b>ton</b> ou <b>son</b>.<br/>
+      Je raconte <b>mon</b> histoire. Au pluriel, je raconte <b>mes</b> histoires.</Remember>
+  </>
+}
+
+function Presentation() {
+  return <>
+    <Scene src="/lib/images/grammaire/fle/a1-l02-1-decouverte" alt="Noé montre la photo de sa sœur Lina et de son frère Luc.">
+      <p>– Noé, qui sont ces deux jeunes ?</p>
+      <p>– <b>Ce sont</b> Lina et Luc.</p>
+      <p>Lina, <b>c’est</b> ma sœur. Luc, <b>c’est</b> mon frère.</p>
+    </Scene>
+    <Forms head={['Une personne', 'Plusieurs personnes']} rows={[
+      [<><b>C’est</b> mon oncle.</>, <><b>Ce sont</b> mes oncles.</>],
+      [<><b>C’est</b> ma tante.</>, <><b>Ce sont</b> mes tantes.</>],
+      [<><b>C’est</b> ma cousine.</>, <><b>Ce sont</b> mes cousines.</>],
+    ]}/>
+    <Change title="Je présente les personnes par leur prénom" rule="Avec deux prénoms, je dis « ce sont »." rows={[
+      ['Qui est ce garçon ?', <><b>C’est</b> Ali.</>],
+      ['Qui sont ces jeunes ?', <><b>Ce sont</b> Eva et Ali.</>],
+    ]}/>
+    <Remember>Je dis <b>c’est</b> pour une personne et <b>ce sont</b> pour plusieurs.<br/>
+      <b>C’est</b> mon cousin. <b>Ce sont</b> mes cousins.</Remember>
+  </>
+}
+
 const lessons = {
   mon: Mon, ton: Ton, son: Son,
   situation: Situation, feminin: Feminin, pluriel: Pluriel,
+  notre: Notre, votre: Votre, leur: Leur,
+  lien: Lien, voyelle: Voyelle, presentation: Presentation,
 }
 
 export function FamilyGrammar({notion,title}:{notion:Notion,title:string}) {

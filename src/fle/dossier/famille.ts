@@ -36,7 +36,7 @@ export const relatives = {
     title: 'La famille élargie',
     goal: 'Je peux présenter mon oncle, ma tante et mes cousins.',
     situation: 'Mila montre un arbre de famille. Son ami veut comprendre qui est qui.',
-    heading: 'Mon oncle, ma tante, mes cousins',
+    heading: 'Les liens de parenté',
     rule: 'Je dis mon avec oncle, ma avec tante et mes avec cousins. Si je parle de ta famille, je dis ton, ta, tes.',
     phrases: [['Qui est Emma ?', 'C’est ma tante.'], ['Et Paul ?', 'C’est mon oncle.'],
       ['Qui est Ali ?', 'C’est mon cousin.'], ['Qui est Eva ?', 'C’est ma cousine.'], ['Et les parents de Nina ?', 'Ce sont mes grands-parents.']],

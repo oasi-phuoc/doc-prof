@@ -103,6 +103,12 @@ Pour consulter les formats de référence, voir le [catalogue avec exemples corr
 | Les nationalités | Pays, langue, nationalité et pays voisins de la Suisse | Être et l’accord de la nationalité | Choisir une table au café des langues |
 | Les métiers | Six personnes au travail et leurs gestes | Rappel d’être, métier sans article et présentation avec c’est | Trouver la personne qui peut rendre un service |
 
+Dans **Grammaire**, chaque notion d’A1.2 a son propre type de théorie. On peut le choisir seul dans le menu ou le cocher dans **Composer la fiche**. Un même type peut réunir plusieurs feuilles si la notion demande davantage d’explications, comme pour **être** et **avoir** en A1.1. En A1.2, les douze notions tiennent chacune sur une feuille.
+
+- **La famille** commence par *mon, ma, mes*. Mila présente ses proches sur une photo.
+- **La situation familiale** introduit *ton, ta, tes* puis *son, sa, ses*. Trois autres fiches expliquent comment dire sa situation avec *être*, former le féminin et passer au pluriel.
+- **La famille élargie** introduit *notre, nos*, puis *votre, vos* et *leur, leurs*. Trois autres fiches expliquent le lien avec *de* ou *d’*, le choix du possessif devant une voyelle et la différence entre *c’est* et *ce sont*.
+
 Les leçons A1.2 à A1.5 séparent la famille, le portrait, les repères dans le temps et les invitations. Chaque ligne ci-dessous correspond à un choix du générateur.
 
 | Leçon | Sous-thème | Tâche pratique |
