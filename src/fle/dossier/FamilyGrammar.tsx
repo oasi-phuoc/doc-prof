@@ -23,7 +23,118 @@ function Mon() {
   </>
 }
 
-const lessons = { mon: Mon }
+function Ton() {
+  return <>
+    <Scene src={scenes.grandparents} alt="Rosa et Jean, les grands-parents de Mila.">
+      <p>– Mila, ce sont <b>tes</b> grands-parents ?</p>
+      <p>– Oui, ce sont Rosa et Jean.</p>
+      <p>Ils sont mariés depuis 50 ans.</p>
+    </Scene>
+    <Forms head={['Je parle à Mila', 'Mila répond']} rows={[
+      [<><b>Ton</b> frère est en couple ?</>, 'Oui, avec Ana.'],
+      [<><b>Ta</b> sœur est mariée ?</>, 'Non, elle est célibataire.'],
+      [<><b>Tes</b> parents sont mariés ?</>, 'Non, ils sont divorcés.'],
+    ]}/>
+    <Change title="Je parle de ta famille" rule="Je dis « tu » à un ami. Je lui pose des questions sur sa famille." rows={[
+      ['un mari', <>Comment va <b>ton</b> mari ?</>],
+      ['une femme', <>Comment va <b>ta</b> femme ?</>],
+      ['des enfants', <>Comment vont <b>tes</b> enfants ?</>],
+    ]}/>
+    <Remember>Je demande « C’est <b>ton</b> frère ? » Tu réponds « C’est mon frère. »<br/>
+      Je dis <b>ton</b> au masculin, <b>ta</b> au féminin et <b>tes</b> au pluriel.</Remember>
+  </>
+}
+
+function Son() {
+  return <>
+    <Scene src={scenes.parents} alt="Nina et Marc, les parents de Mila.">
+      <p>Voici Nina et Marc, les parents de Mila.</p>
+      <p>Ils sont divorcés.</p>
+      <p>Mila voit souvent <b>ses</b> parents.</p>
+    </Scene>
+    <Forms head={['Le lien de famille', 'Je présente la personne']} rows={[
+      ['le mari de Rosa', <>C’est <b>son</b> mari.</>],
+      ['la femme de Jean', <>C’est <b>sa</b> femme.</>],
+      ['les enfants de Nina', <>Ce sont <b>ses</b> enfants.</>],
+    ]}/>
+    <Change title="Je parle de lui ou d’elle" rule="Mila et Léo ont la même mère. Le mot « mère » est féminin." rows={[
+      ['la mère de Mila', <>Mila appelle <b>sa</b> mère.</>],
+      ['la mère de Léo', <>Léo appelle <b>sa</b> mère.</>],
+    ]}/>
+    <Remember>Pour choisir <b>son</b>, <b>sa</b> ou <b>ses</b>, je regarde le nom qui suit.<br/>
+      Mila présente <b>son</b> père. Léo présente aussi <b>son</b> père.</Remember>
+  </>
+}
+
+function Situation() {
+  return <>
+    <Scene src={scenes.couple} alt="Léo et Ana sourient.">
+      <p>– Léo, tu <b>es</b> marié ?</p>
+      <p>– Non, je ne <b>suis</b> pas marié.</p>
+      <p>Je <b>suis</b> en couple avec Ana.</p>
+    </Scene>
+    <Forms head={['La personne', 'Sa situation']} rows={[
+      ['Moi', <>Je <b>suis</b> célibataire.</>],
+      ['Toi', <>Tu <b>es</b> en couple ?</>],
+      ['Mila', <>Elle <b>est</b> fiancée.</>],
+      ['Marc', <>Il <b>est</b> divorcé.</>],
+      ['Ana et moi', <>Nous <b>sommes</b> en couple.</>],
+      ['Je parle à Rosa et Jean', <>Vous <b>êtes</b> mariés ?</>],
+      ['Je parle de Rosa et Jean', <>Ils <b>sont</b> mariés.</>],
+    ]}/>
+    <Remember>Je dis ma situation après le verbe <b>être</b>.<br/>
+      Je peux être en couple sans être marié.<br/>
+      Sur un formulaire, je demande à la personne quelle case cocher.</Remember>
+  </>
+}
+
+function Feminin() {
+  return <>
+    <Scene src={scenes.engagement} alt="Mila montre sa bague de fiançailles.">
+      <p>– Mila, tu vas te marier ?</p>
+      <p>– Oui, je suis fiancé<b>e</b> !</p>
+      <p>On se marie en juin.</p>
+    </Scene>
+    <Forms head={['Au masculin', 'Au féminin']} rows={[
+      ['Il est fiancé.', <>Elle est fiancé<b>e</b>.</>],
+      ['Il est marié.', <>Elle est marié<b>e</b>.</>],
+      ['Il est séparé.', <>Elle est séparé<b>e</b>.</>],
+      ['Il est divorcé.', <>Elle est divorcé<b>e</b>.</>],
+    ]}/>
+    <Change title="Quand le mot reste le même" rule="« Célibataire » finit déjà par e. « En couple » reste aussi identique." rows={[
+      ['Il est célibataire.', <>Elle est <b>célibataire</b>.</>],
+      ['Il est en couple.', <>Elle est <b>en couple</b>.</>],
+    ]}/>
+    <Remember>Pour ces mots en <b>é</b>, j’ajoute un <b>e</b> au féminin.<br/>
+      J’écris « mari<b>é</b> » ou « mari<b>ée</b> ». J’entends le même son.</Remember>
+  </>
+}
+
+function Pluriel() {
+  return <>
+    <Scene src={scenes.grandparents} alt="Rosa et Jean sourient sur la photo.">
+      <p>Jean est marié. Rosa est mariée.</p>
+      <p>Ils <b>sont</b> marié<b>s</b> depuis 50 ans.</p>
+    </Scene>
+    <Forms head={['Une personne', 'Plusieurs personnes']} rows={[
+      ['Il est marié.', <>Ils <b>sont</b> marié<b>s</b>.</>],
+      ['Elle est mariée.', <>Elles <b>sont</b> mariée<b>s</b>.</>],
+      ['Elle est célibataire.', <>Elles <b>sont</b> célibataire<b>s</b>.</>],
+      ['Il est en couple.', <>Ils <b>sont</b> en couple.</>],
+    ]}/>
+    <Change title="Ils ou elles ?" rule="Pour deux femmes, je dis « elles ». Pour un homme et une femme, je dis « ils »." rows={[
+      ['Nina et Léa', <>Elles sont divorcé<b>es</b>.</>],
+      ['Nina et Marc', <>Ils sont divorcé<b>s</b>.</>],
+    ]}/>
+    <Remember>Avec « ils » et « elles », j’écris <b>sont</b> et j’ajoute un <b>s</b> à l’adjectif.<br/>
+      « En couple » ne change pas. Ils <b>sont</b> en couple.</Remember>
+  </>
+}
+
+const lessons = {
+  mon: Mon, ton: Ton, son: Son,
+  situation: Situation, feminin: Feminin, pluriel: Pluriel,
+}
 
 export function FamilyGrammar({notion,title}:{notion:Notion,title:string}) {
   const Lesson = lessons[notion]

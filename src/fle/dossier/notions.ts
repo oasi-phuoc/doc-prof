@@ -6,6 +6,13 @@ const lessons = {
   'a1-l02': [
     ['mon', 'Mon, ma et mes'],
   ],
+  etatCivil: [
+    ['ton', 'Ton, ta et tes'],
+    ['son', 'Son, sa et ses'],
+    ['situation', 'Dire sa situation avec « être »'],
+    ['feminin', 'L’accord au féminin'],
+    ['pluriel', 'L’accord au pluriel'],
+  ],
 } as const satisfies Partial<Record<Intro, readonly (readonly [string,string])[]>>
 
 type Lesson = typeof lessons[keyof typeof lessons][number]
@@ -15,8 +22,11 @@ export function notionsFor(unit: string): readonly Lesson[] | undefined {
   return lessons[unit as keyof typeof lessons]
 }
 
-// Les anciennes fiches de dossier indiquaient seulement « theorie ».
-export function notionFor(unit: string, notion?: Notion) {
+// Les anciens dossiers et les exercices reprennent la notion visée par
+// la banque de grammaire, même si des fiches préparatoires la précèdent.
+const mainNotions: Partial<Record<Intro, Notion>> = { etatCivil: 'situation' }
+
+export function notionFor(unit: string, notion = mainNotions[unit as Intro]) {
   const pages = notionsFor(unit)
   return pages?.find(([key]) => key === notion) ?? pages?.[0]
 }

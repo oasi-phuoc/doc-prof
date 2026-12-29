@@ -6,7 +6,7 @@ export const relatives = {
     title: 'La situation familiale',
     goal: 'Je sais présenter la situation familiale d’un personnage.',
     situation: 'Tu aides une personne à remplir un formulaire. Utilise des personnages imaginaires.',
-    heading: 'Je suis, il est, elle est',
+    heading: 'La situation familiale',
     rule: 'La personne dit sa situation. Une photo seule ne suffit pas. Écoutez la personne avant de choisir un mot.',
     phrases: [['Et toi ?', 'Je suis célibataire.'], ['Et Inès ?', 'Elle est en couple.'],
       ['Ils vont se marier ?', 'Oui, ils sont fiancés.'], ['Et Luc ?', 'Il est marié.'], ['Et Lina ?', 'Elle est divorcée.']],

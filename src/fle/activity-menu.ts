@@ -1,6 +1,6 @@
 import { identityOrder } from './entrainement/plan'
 import { originLabels } from './dossier/parcours'
-import { notionsFor } from './dossier/notions'
+import { notionFor, notionsFor } from './dossier/notions'
 import { etreFormats, verbLabel, type EtreFormat } from './grammaire/etre'
 import { ready, titles as fideTitles, situationsFor } from './fide/catalogue'
 import { greetingExercises, greetingUnit, greetingTheory, subjectPage } from './salutations'
@@ -185,8 +185,9 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   }
   if (notions) {
     const start = items.length
-    notions.forEach(([notion,label],index) => {
-      add(index ? 'theorie-'+notion : 'theorie',label,'Grammaire',heading,
+    const main = notionFor(unit)?.[0]
+    notions.forEach(([notion,label]) => {
+      add(notion === main ? 'theorie' : 'theorie-'+notion,label,'Grammaire',heading,
         {part:'theorie',step:{part:'theorie',notion,index:0,count:1}})
     })
     const position = items.findIndex(i => i.category === 'Grammaire')

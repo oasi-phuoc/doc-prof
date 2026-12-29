@@ -17,6 +17,13 @@ const expected = {
   'a1-l02': [
     ['mon', 'Mon, ma et mes', 'mon amie'],
   ],
+  etatCivil: [
+    ['ton', 'Ton, ta et tes', 'Tes parents sont mariés ?'],
+    ['son', 'Son, sa et ses', 'Léo appelle sa mère.'],
+    ['situation', 'Dire sa situation avec « être »', 'Je suis en couple avec Ana.'],
+    ['feminin', 'L’accord au féminin', 'Elle est divorcée.'],
+    ['pluriel', 'L’accord au pluriel', 'Elles sont célibataires.'],
+  ],
 }
 
 for (const [unit,lessons] of Object.entries(expected)) test('A1.2 · '+unit+' · une fiche autonome par notion', () => {
@@ -36,7 +43,8 @@ for (const [unit,lessons] of Object.entries(expected)) test('A1.2 · '+unit+' ·
   assert.ok(theories.every(item=>initial.has(item.id)))
   assert.ok(!menu.items.some(item=>item.id.endsWith('-theory')))
   const exercise = items.find(item=>item.id==='grammaire')
-  assert.equal(theoryFor(items,exercise),theories[0])
+  const main = unit==='etatCivil' ? 'situation' : 'mon'
+  assert.equal(theoryFor(items,exercise).options.step.notion,main)
 
   for (const [i,[name,title,phrase]] of lessons.entries()) {
     const selection = generate([theories[i]])
@@ -65,5 +73,5 @@ for (const [unit,lessons] of Object.entries(expected)) test('A1.2 · '+unit+' ·
   assert.equal(new Set(full.map(page=>stepId(page.fleDossier.step))).size,lessons.length)
   const legacy = {...block,fleDossier:{part:'theorie',step:{part:'theorie',index:0,count:1}}}
   assert.equal(selectionFor('fle-a1',legacy).current.id,'theorie')
-  assert.equal(render(faces([legacy])[0]),render(selected.at(-1)))
+  assert.equal(render(faces([legacy])[0]),render(selected.find(face=>face.notion===main)))
 })
