@@ -1,6 +1,6 @@
 import { WorkshopActivity } from './WorkshopActivity'
 import { GreetingActivity } from './GreetingActivity'
-import { selectedTwist } from './variants'
+import { isFamilyEvent, selectedTwist } from './variants'
 import { Progress } from './Progress'
 import { titles } from './catalogue'
 import { activities, activityTitle, isWorkshop, scenarios, sheetCounts, workshops, type Situation, type Accompagnement } from './parcours'
@@ -17,7 +17,7 @@ export function FideSheet({id,index,correction,hasTitle,twistIndex,support='stan
   if (index>=student) return <CoursePlan id={id} index={index-student} support={support}
     variant={twistIndex ? selectedTwist(id,twistIndex) : undefined}/>
   const activity=activities[id][index]
-  return <article className="fle-activity fle-dossier fide" lang="fr" data-fide={activity}>
+  return <article className="fle-activity fle-dossier fide" lang="fr" data-fide={activity} data-family={isFamilyEvent(id) || undefined}>
     <header><b>{hasTitle ? 'Mise en situation' : titles[id]}</b>
       <span>{correction && 'Corrigé · '}Exercice {index+1} / {student}</span></header>
     <h2>{activityTitle(activity,id)}</h2>
@@ -144,6 +144,7 @@ function StudentActivity({id,index,correction,twistIndex,support}:Props) {
     </>
     case 'read': case 'language': case 'writing': case 'dialogue':
       if (isWorkshop(id)) return <WorkshopActivity lesson={workshops[id]} activity={activity}
+        illustration={activity==='language' && isFamilyEvent(id) ? scene(listening.scene) : undefined}
         readPage={activities[id].indexOf('read')+1} correction={correction}/>
       break
     case 'document': case 'register': case 'message': case 'exchange':

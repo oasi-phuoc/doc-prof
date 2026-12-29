@@ -1,9 +1,9 @@
 import { Lines, Prompts, Task } from './Exercises'
 import type { Workshop } from './workshop'
 
-type Props = { lesson:Workshop, readPage:number, activity:'read'|'language'|'writing'|'dialogue', correction:boolean }
+type Props = { lesson:Workshop, illustration?: React.ReactNode, readPage:number, activity:'read'|'language'|'writing'|'dialogue', correction:boolean }
 
-export function WorkshopActivity({lesson,readPage,activity,correction}:Props) {
+export function WorkshopActivity({lesson,illustration,readPage,activity,correction}:Props) {
   const {document,language,writing,dialogue}=lesson
   switch (activity) {
     case 'read': return <>
@@ -27,7 +27,9 @@ export function WorkshopActivity({lesson,readPage,activity,correction}:Props) {
     </>
     case 'language': return <>
       <Task n={1} title={'Notion de grammaire · '+language.title}>
-        <p className="fd-note">{language.rule}</p>
+        {illustration
+          ? <div className="fd-note fide-rule">{illustration}<p>{language.rule}</p></div>
+          : <p className="fd-note">{language.rule}</p>}
         <p>Complétez les phrases. Lisez-les ensuite à voix haute.</p>
         <Prompts rows={language.practice} letters correction={correction}/>
       </Task>

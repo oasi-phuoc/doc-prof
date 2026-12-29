@@ -4,7 +4,7 @@
 
 Chaque mise en situation réunit dix feuilles élève dans un seul onglet. La feuille 9 propose trois cartes illustrées à découper et un imprévu séparé. La feuille 10 présente une nouvelle scène pour réutiliser les acquis.
 
-Le corrigé comprend aussi le plan de cours, avec une page par séance de 90 minutes et une dernière page pour le dialogue et l’observation. Les parcours des salutations, de l’identité, des nationalités, des métiers et du test de vue ont deux séances. Le retour en magasin en a quatre. Les deux [modèles Achats et Transport](trame-achats-transport.md) sont conçus pour le niveau A1 et peuvent être repris en A2.
+Le corrigé comprend aussi le plan de cours, avec une page par séance de 90 minutes et une dernière page pour le dialogue et l’observation. Les parcours des salutations, de l’identité, des nationalités, des métiers, de la famille et du test de vue ont deux séances. Le retour en magasin en a quatre. Les deux [modèles Achats et Transport](trame-achats-transport.md) sont conçus pour le niveau A1 et peuvent être repris en A2.
 
 Le fil rouge part de quatre illustrations à remettre en ordre. Les élèves choisissent un objectif, cherchent les informations utiles à l’oral et à l’écrit, préparent leurs mots, jouent la scène avec un imprévu et transfèrent leurs acquis à une nouvelle situation. Le bilan reprend les objectifs choisis.
 
@@ -34,12 +34,13 @@ Dans les paramètres de l’activité, choisissez l’un des trois imprévus ou 
 
 ## Suivi de la refonte
 
-22 parcours distincts sont prêts à utiliser. Certains se retrouvent dans plusieurs sous-thèmes. Le catalogue compte donc 25 entrées disponibles. [Suivi des cinq missions des Nationalités](grammaire/mises-en-situation-nationalites.md).
+36 parcours distincts sont prêts à utiliser. Certains se retrouvent dans plusieurs sous-thèmes. Le catalogue compte donc 39 entrées disponibles. [Suivi des cinq missions des Nationalités](grammaire/mises-en-situation-nationalites.md).
 
 - **Salutations** — Cinq missions. Vérifier le choix entre « tu » et « vous », la personne à qui l’on parle et la suite donnée à l’échange.
 - **Identité** — Cinq missions. Le partenaire vérifie une donnée utile, par exemple le numéro de badge en cas d’homonymie. Les coordonnées utilisées sont fictives.
 - **Nationalités** — 5 missions sur 5. Sofia fait rectifier son portrait. Leïla choisit les informations à partager au café des langues. Mia et Sam cherchent une langue commune pour chaque duo. Luca demande un interprète et vérifie le rendez-vous. Inès et Farid préparent une carte anonyme avec les accords du groupe. Les dialogues se lisent à deux voix avec le guide. Les enregistrements restent à intégrer.
 - **Métiers** — [Cinq missions préparées](grammaire/mises-en-situation-metiers.md). Les cinq parcours sont disponibles. Chaque guide fournit un dialogue à lire à voix haute.
+- **Parler de sa famille** — [Les 14 missions illustrées](grammaire/mises-en-situation-famille.md) utilisent des personnages fictifs. Les dialogues sont à lire à deux voix. Les enregistrements restent à intégrer.
 - **Achats et Transport** — Un parcours chacun. Distinguer le prix payé du prix affiché. Faire préciser un rendez-vous et séparer la dictée de l’heure confirmée.
 
 Pour la suite, conserver les identifiants et les situations distinctes. Tester en classe l’autonomie du groupe et noter les aides réellement utiles. Le choix du support sonore et la sélection des feuilles restent à développer.
@@ -66,6 +67,20 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 - **Les métiers** — L’affiche des métiers (2 × 90 min)
 - **Les métiers** — Le portrait du menuisier (2 × 90 min)
 - **Les métiers** — Un atelier pour deux (2 × 90 min)
+- **La famille** — Présenter sa famille à un voisin (2 × 90 min)
+- **La famille** — La sortie de l’école (2 × 90 min)
+- **La famille** — La légende de l’album (2 × 90 min)
+- **La famille** — Les objets trouvés (2 × 90 min)
+- **La famille** — Accueillir mon frère à la gare (2 × 90 min)
+- **La situation familiale** — La fiche de la commune (2 × 90 min)
+- **La situation familiale** — Prévenir mon assurance (2 × 90 min)
+- **La situation familiale** — Vérifier deux inscriptions (2 × 90 min)
+- **La situation familiale** — Un panier pour mon foyer (2 × 90 min)
+- **La famille élargie** — La visite aux grands-parents (2 × 90 min)
+- **La famille élargie** — Notre arbre de famille (2 × 90 min)
+- **La famille élargie** — Les invités du mariage (2 × 90 min)
+- **La famille élargie** — Qui prévenir en cas de besoin ? (2 × 90 min)
+- **La famille élargie** — Le souvenir enregistré (2 × 90 min)
 - **Achats** — Retourner un article (4 × 90 min)
 - **Transport** — Passer le test de vue (2 × 90 min)
 
@@ -94,24 +109,24 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Le portrait du menuisier | Disponible |
 | | | Un atelier pour deux | Disponible |
 
-## A1 · Les liens et la situation familiale
+## A1 · Parler de sa famille
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. La famille | Choisir le possessif selon le nom | Présenter sa famille à un nouveau voisin | À concevoir |
-| | | Indiquer qui vient chercher son enfant | À concevoir |
-| | | Légender une photo pour un album familial | À concevoir |
-| | | Retrouver les propriétaires des affaires de la famille | À concevoir |
-| | | Présenter son frère à une famille d’accueil | À concevoir |
-| 2. La situation familiale | Accorder être et l’état civil | Remplir une fiche de renseignements à la commune | À concevoir |
-| | | Signaler un changement d’état civil à son assurance | À concevoir |
-| | | Vérifier le profil familial de deux personnages avant une inscription | À concevoir |
-| | | Expliquer à une association qui vit dans son foyer | À concevoir |
-| 3. La famille élargie | Employer mon devant une voyelle et mes au pluriel | Organiser une visite chez ses grands-parents | À concevoir |
-| | | Reconstituer un arbre familial avec un cousin | À concevoir |
-| | | Présenter les invités à un mariage | À concevoir |
-| | | Identifier la personne à prévenir pour chaque enfant | À concevoir |
-| | | Enregistrer une légende pour une ancienne photo de famille | À concevoir |
+| 1. La famille | Choisir mon, ma ou mes selon le nom | Présenter sa famille à un voisin | Disponible |
+| | | La sortie de l’école | Disponible |
+| | | La légende de l’album | Disponible |
+| | | Les objets trouvés | Disponible |
+| | | Accueillir mon frère à la gare | Disponible |
+| 2. La situation familiale | Présenter sa situation et parler d’un proche | La fiche de la commune | Disponible |
+| | | Prévenir mon assurance | Disponible |
+| | | Vérifier deux inscriptions | Disponible |
+| | | Un panier pour mon foyer | Disponible |
+| 3. La famille élargie | Parler de nos proches avec notre, votre et leur | La visite aux grands-parents | Disponible |
+| | | Notre arbre de famille | Disponible |
+| | | Les invités du mariage | Disponible |
+| | | Qui prévenir en cas de besoin ? | Disponible |
+| | | Le souvenir enregistré | Disponible |
 
 ## A1 · Le portrait physique
 

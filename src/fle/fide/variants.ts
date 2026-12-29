@@ -1,8 +1,13 @@
+import { parenteTwists } from './parente'
+import { etatTwists } from './etat'
+import { familleTwists } from './famille'
 import type { Parcours } from './catalogue'
 import { alternatives, type Twist } from './imprevus'
 import { scenarios } from './parcours'
 
-const initial:Record<Parcours,string> = {
+const familyEvents = { ...familleTwists, ...etatTwists, ...parenteTwists }
+
+const initial:Record<Exclude<Parcours,keyof typeof familyEvents>,string> = {
   ecole:'Sam est pressé', visiteur:'Arrivée avant l’ouverture', nouvelles:'Elena est fatiguée',
   fermeture:'Visite après la fermeture', amis:'Une seule place devant',
   cartecours:'Imprimante en panne', retrait:'Mauvaise étiquette', homonymes:'Changement de salle',
@@ -19,8 +24,13 @@ const initial:Record<Parcours,string> = {
   vue:'Créneau déjà pris', retour:'Pointure indisponible',
 }
 
+export function isFamilyEvent(id:Parcours): id is keyof typeof familyEvents {
+  return Object.hasOwn(familyEvents,id)
+}
+
 // L’index 0 conserve l’imprévu des fiches enregistrées avant le sélecteur.
 export function twistsFor(id:Parcours): Twist[] {
+  if (isFamilyEvent(id)) return familyEvents[id]
   const {twist,twistFor='B',outcome}=scenarios[id]
   return [{label:initial[id],twist,twistFor,outcome},...(alternatives[id] ?? [])]
 }

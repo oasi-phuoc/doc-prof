@@ -1,3 +1,6 @@
+import { parente } from './parente'
+import { etat } from './etat'
+import { famille } from './famille'
 import { horlogere } from './metiers/horlogere'
 import { affichepro } from './metiers/affichepro'
 import { menuisier } from './metiers/menuisier'
@@ -70,6 +73,9 @@ export const workshops = {
   ...mapEntries(identity, lesson=>({
     ...lesson, theme:'L’identité', languageTitle:'Je parle de mon identité',
   })),
+  ...mapEntries(famille, lesson=>({ ...lesson, theme:'La famille' })),
+  ...mapEntries(etat, lesson=>({ ...lesson, theme:'La situation familiale' })),
+  ...mapEntries(parente, lesson=>({ ...lesson, theme:'La famille élargie' })),
   boulangerie:{...boulangerie, theme:'Les métiers', languageTitle:'Je présente un métier'},
   horlogere:{...horlogere, theme:'Les métiers', languageTitle:'Je précise le métier'},
   affichepro:{...affichepro, theme:'Les métiers', languageTitle:'Je présente les intervenantes'},
