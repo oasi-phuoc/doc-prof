@@ -1,5 +1,6 @@
 import { listening, tracks } from '../dossier/ecoutes'
 import { comprehension } from '../vocabulaire/groupe'
+import { localDocuments } from '../voix-provisoires'
 import retraits from './retraits.json'
 
 export type ScriptCO = {
@@ -11,11 +12,16 @@ export type ScriptCO = {
 }
 type Banque = Record<string, ScriptCO[]>
 const themes = import.meta.glob<Banque>('./a[12]-*.json', { eager: true, import: 'default' })
+export const scriptId=(unit:string,index:number)=>'fle-co-' + unit + '-' + String(index + 1).padStart(2,'0')
+const localById=new Map(localDocuments.map(c=>[c.id,c.src]))
 export const scripts: Banque = {}
 for (const [file, bank] of Object.entries(themes)) {
   for (const [unit, entries] of Object.entries(bank)) {
     if (Object.hasOwn(scripts, unit)) throw new Error('Sous-thème CO déjà présent · ' + unit + ' · ' + file)
-    scripts[unit] = entries
+    scripts[unit] = entries.map((script,i)=>{
+      const src=localById.get(scriptId(unit,i))
+      return !script.src && src ? {...script,src} : script
+    })
   }
 }
 
@@ -25,7 +31,7 @@ type Support = { id: string, title: string, source?: number, script?: ScriptCO }
 // Garder aussi la position de chaque enregistrement retenu dans les fiches sauvegardées.
 function catalogue(unit: string): Support[] {
   const manuscripts = (scripts[unit] ?? []).map((script, index) => ({
-    id: 'fle-co-' + unit + '-' + String(index + 1).padStart(2,'0'), title: script.titre, script,
+    id: scriptId(unit,index), title: script.titre, script,
   }))
   const items: Support[] = []
   for (const [source,[id,src]] of (tracks[unit] ?? []).entries()) {

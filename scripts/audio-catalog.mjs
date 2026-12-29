@@ -210,6 +210,26 @@ export function buildAudioCatalog(root) {
   record.voiceName='Jessica'
   addTranscript(record,clip.text,'Lexique FLE · ElevenLabs')
  }
+ const local=read(root,'src/fle/voix-provisoires.json',{clips:[]})
+ const byId=new Map()
+ if(local.clips.some(clip=>clip.kind==='co')){
+  const {scripts,scriptId}=loader.load(path.join(root,'src/fle/co/banque'))
+  for(const [unit,bank] of Object.entries(scripts))bank.forEach((entry,i)=>byId.set(scriptId(unit,i),entry))
+ }
+ for(const clip of local.clips){
+  const record=records.get(clip.src)
+  if(!record)continue
+  const type=clip.kind==='co'?'Compréhension orale':clip.kind==='titre'?'Annonce':'Mot'
+  record.entry.label=clip.label
+  record.entry.types.delete('Mot')
+  record.entry.types.add(type)
+  record.entry.types.add(clip.status)
+  record.entry.types.add('Voix provisoire FLE')
+  record.entry.themes.add(clip.kind==='co'?'Compréhension orale FLE':'Vocabulaire FLE')
+  record.voiceName=clip.provider+' · '+clip.voice
+  record.detail.notes.push('À remplacer par ElevenLabs V4 · '+local.replacement.voiceName+' · 70 %')
+  addTranscript(record,byId.get(clip.id)?.texte??clip.label,type+' FLE · '+clip.provider)
+ }
  if(existsSync(path.join(root,'src/fle/dossier/banques.json'))){
   const {courses}=loader.load(path.join(root,'src/grammaire/theory/fle/course'))
   const {wordBank,unitTitles}=loader.load(path.join(root,'src/fle/dossier/parcours'))

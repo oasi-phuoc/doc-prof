@@ -1,10 +1,19 @@
+import { localDocuments } from '../voix-provisoires'
 import documents from './documents.json'
 import { listeningTopics } from './selection'
 
 // Les codes imprimés sont permanents. Ne pas renuméroter les entrées des deux banques.
 export const recordings = new Map(documents.map(doc=>[doc.code,doc]))
+const extra=new Map<string,number[]>()
+for(const {code,id,label:title,src,genre,units} of localDocuments){
+  if(recordings.has(code)) throw Error('Code de document oral déjà utilisé · '+code)
+  recordings.set(code,{code,id,title,src,genre})
+  for(const unit of units)extra.set(unit,[...extra.get(unit)??[],code])
+}
+
 export function documentsFor(unit:string) {
-  return listeningTopics(unit).documents.map(code=>recordings.get(code)!)
+  const codes=[...listeningTopics(unit).documents,...extra.get(unit)??[]]
+  return codes.map(code=>recordings.get(code)!)
 }
 export function recording(unit:string,index=0) {
   const bank=documentsFor(unit)

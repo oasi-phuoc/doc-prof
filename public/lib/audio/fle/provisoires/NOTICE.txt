@@ -1,0 +1,13 @@
+Voix de synthèse provisoires pour les supports de français. Débit à 70 %, hauteur conservée.
+Pistes « À remplacer » par ElevenLabs V4. Modèle et voix consignés dans les métadonnées de chaque MP3.
+
+Piper fr_FR-siwis-medium
+SIWIS French Speech Synthesis Database, University of Edinburgh
+https://datashare.is.ed.ac.uk/handle/10283/2353
+Licence CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+Kokoro v1.0 (hexgrad), voix française ff_siwis
+https://github.com/thewh1teagle/kokoro-onnx
+Modèle sous licence Apache 2.0 https://www.apache.org/licenses/LICENSE-2.0
+
+Les modèles de synthèse ne sont pas distribués avec les pistes.

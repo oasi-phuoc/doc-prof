@@ -1,4 +1,5 @@
-import { months } from './temps'
+import { months, timeThemes } from './temps'
+import { localDocuments } from '../voix-provisoires'
 import titles from '../dossier/titres-ecoutes.json'
 import banks from '../dossier/banques.json'
 import { appearance, previousAppearance, character, positions } from './description'
@@ -38,14 +39,24 @@ addWords('caractere',character,{
 // Le code O reste réservé au QR des anciennes fiches.
 addWords('caractere',[{word:'de la patience'}],{'de la patience':'O'})
 addWords('mois',months,Object.fromEntries(months.map((m,i)=>[m.word,String.fromCharCode(65+i)])))
-const additionalTitles = new Map([
+// Les quinze anciens codes A–O restent attribués aux premières fiches.
+addWords('saisons',timeThemes.saisons.cards,{
+  'le carnaval':'P','la fête nationale suisse':'Q','la désalpe':'R','la Saint-Nicolas':'S',
+})
+addWords('heureInvitation',timeThemes.heureInvitation.cards,{
+  'le cadran':'P','la petite aiguille':'Q','la grande aiguille':'R','l’heure pile':'S',
+  'un quart d’heure':'T','une demi-heure':'U','trois quarts d’heure':'V','et quart':'W',
+  'et demie':'X','moins le quart':'Y','midi':'Z','minuit':'a',
+})
+export const additionalTitles = new Map([
   [greetingUnit,'Les salutations'],
   ['mois','Les mois'],['dateInvitation','Les jours'],
   ['descriptionLieu','La description du lieu'], ['portrait','La description physique'], ['caractere','Le caractère'],
 ])
 
 const bySource = new Map(Object.entries(titles))
-const byCode = new Map(Object.entries(titles).map(([src,t]) => [t.code, { ...t, src }]))
+for(const {code,src,label:title} of localDocuments)bySource.set(src,{code:'document.'+code,title})
+const byCode = new Map([...bySource].map(([src,t]) => [t.code, { ...t, src }]))
 export function comprehension(src: string) {
   const item = bySource.get(src)
   if (!item) throw new Error('Titre de compréhension orale manquant · ' + src)
@@ -72,7 +83,7 @@ import { buildCoLongPlaylist } from '@/tcf/co-audio-playlist'
 import { dialogueTracks } from '../listening-set'
 
 export function audioGroup(selection: string) {
-  if (/^document\.\d{1,3}$/.test(selection)) {
+  if (/^document\.\d{1,5}$/.test(selection)) {
     const doc=recordings.get(Number(selection.slice(9)))
     if (!doc) return
     return {subject:'Compréhension orale',title:doc.title,tracks:buildCoLongPlaylist(doc.src),labels:[] as string[],oral:true,association:false,playlist:true}

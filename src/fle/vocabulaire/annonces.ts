@@ -1,3 +1,4 @@
+import { localTitles } from '../voix-provisoires'
 import index from './annonces.json'
 import temporary from './provisoires.json'
 
@@ -16,7 +17,7 @@ const clips = new Map<string, Clip>(Object.entries(index.clips))
 export function annonce(text: string, fallback?: string) {
   const clip = clips.get(text)
   return clip?.text === text && clip.tag === 'v4' && clip.speed === 0.7 &&
-    clip.modelId === 'eleven_v4' && clip.voiceId === index.voiceId ? clip.src : fallback
+    clip.modelId === 'eleven_v4' && clip.voiceId === index.voiceId ? clip.src : fallback ?? localTitles.get(text)
 }
 
 export const annoncesVocabulaire = new Map(Object.entries(temporary.annonces).map(([key,clip]) =>
