@@ -1053,6 +1053,12 @@ test('La description · ordre, images, sélection indépendante des sept notions
     for(const page of notions(unit)) assert.ok(existsSync(root+'/public'+page.image+'.webp'),page.image)
     const words=vocabulary(activity.lesson,unit)
     for(const w of words) assert.ok(existsSync(root+'/public'+w.image),w.image)
-    if(unit==='descriptionLieu') assert.equal(words.filter(w=>w.image.includes('/reperage/positions/')).length,10)
+    if(unit==='descriptionLieu') {
+      assert.equal(words.filter(w=>w.image.includes('/reperage/positions/')).length,10)
+      const extra=words.filter(w=>w.image.includes('/fle/positions/'))
+      assert.deepEqual(extra.map(w=>w.word),['à côté de','en haut','en bas','ici','là-bas'])
+      assert.equal(new Set(extra.map(w=>w.image)).size,5)
+      for(const w of extra) assert.match(w.note,/canari/)
+    }
   }
 })

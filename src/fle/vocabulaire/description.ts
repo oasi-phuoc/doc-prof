@@ -1,4 +1,4 @@
-// Les localisations reprennent exactement les dessins du repérage en géométrie.
+// Dix dessins du repérage en géométrie et cinq scènes propres au FLE.
 // Les mots isolés ont leur sens dans cette leçon, y compris « court » et « long ».
 type CardRow = [word:string, drawing:string, example:string, definition:string, voice?:string]
 function cards(folder:string, rows:CardRow[]) {
@@ -20,12 +20,12 @@ export const positions = cards('maths/reperage/positions',[
   ['derrière','derriere','L’oiseau est ~ la cage.','De l’autre côté, en partie caché.','orientation/derrière'],
   ['entre','entre','L’oiseau est ~ deux cages.','Au milieu de deux objets.','orientation/entre'],
 ])
-positions.push(...cards('vocabulaire/orientation',[
-  ['à côté de','à-côté-de','La balle est ~ la boîte.','Tout près, sur le côté.','orientation/à-côté-de'],
-  ['en haut','en-haut','La balle est tout ~.','Dans la partie la plus haute.','orientation/en-haut'],
-  ['en bas','en-bas','La balle est tout ~.','Dans la partie la plus basse.','orientation/en-bas'],
-  ['ici','ici','Le rendez-vous est ~.','À cet endroit précis.','orientation/ici'],
-  ['là-bas','la-bas','La montagne est ~.','À un endroit plus loin.','orientation/la-bas'],
+positions.push(...cards('grammaire/fle/positions',[
+  ['à côté de','a-cote-de','Le canari est ~ la cage.','Tout près, sur le côté.','orientation/à-côté-de'],
+  ['en haut','en-haut','Le canari est tout ~.','Dans la partie la plus haute.','orientation/en-haut'],
+  ['en bas','en-bas','Le canari est tout ~.','Dans la partie la plus basse.','orientation/en-bas'],
+  ['ici','ici','Le canari est ~.','Tout près de moi, sur ma main.','orientation/ici'],
+  ['là-bas','la-bas','Le canari est ~.','Loin de moi, sur le perchoir.','orientation/la-bas'],
 ]))
 export const appearance = cards('grammaire/fle/lexique',[
   ['grand','grand','Mon frère est ~.','De haute taille.','famille/grand'],
@@ -59,3 +59,24 @@ character.push(...cards('grammaire',[
   ['souriant','fle/famille/marc','Mon voisin est ~.','Il sourit souvent.'],
   ['de la patience','fle/roles/devoirs','Lina a ~.','C’est la qualité de la personne qui sait attendre.'],
 ]))
+
+// Les anciennes fiches conservent le chemin et la phrase du dessin d’origine.
+// Ne remplacer que les valeurs standard, jamais une image ou une phrase personnelle.
+const oldPositions = new Map([
+  ['à côté de',['à-côté-de','La balle est ~ la boîte.']],
+  ['en haut',['en-haut','La balle est tout ~.']],
+  ['en bas',['en-bas','La balle est tout ~.']],
+  ['ici',['ici','Le rendez-vous est ~.']],
+  ['là-bas',['la-bas','La montagne est ~.']],
+])
+
+export function refreshPosition(card:import('../dossier/parcours').Word) {
+  const old = oldPositions.get(card.word)
+  if (!old || card.image !== '/lib/images/vocabulaire/orientation/'+old[0]+'.webp') return card
+  const updated = positions.find(p=>p.word===card.word)!
+  return {
+    ...card, image:updated.image,
+    example:card.example===old[1] ? updated.example : card.example,
+    note:card.note===old[1].replace('~',card.word) ? updated.note : card.note,
+  }
+}

@@ -6,6 +6,7 @@ import { EtreExercise } from '../grammaire/EtreExercise'
 import { GreetingListening } from '../GreetingListening'
 import { consignesCO } from '../vocabulaire/annonces'
 import { illustratedCard } from '../vocabulaire/dessins'
+import { refreshPosition } from '../vocabulaire/description'
 import { libelleMot } from '../vocabulaire/articles'
 import { FleQuestions } from '../comprehension/QuestionList'
 import { dossierPool } from '../comprehension/dossier'
@@ -73,7 +74,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   const { draw } = options
   const bank = face.verb ? lessonSituations(unit === 'nationalites' ? 'fle-a1-l01-1' : 'fle-a1-l01-2')
     : options.grammarRevision && situationBanks.get(unit)
-  const words = options.words?.length ? options.words.map(illustratedCard) : vocabulary(lesson, unit)
+  const words = options.words?.length ? options.words.map(w=>illustratedCard(unit==='descriptionLieu' ? refreshPosition(w) : w)) : vocabulary(lesson, unit)
   const name = unit === 'salutations' ? 'Les salutations' : first?.title ?? lesson.title
   const key = correction && ['vocabulaire','grammaire','CO','CE','PO','PE'].includes(part)
   function frame(content: React.ReactNode) {
