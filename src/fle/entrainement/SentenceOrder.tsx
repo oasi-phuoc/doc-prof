@@ -2,12 +2,12 @@ import { PhraseOrderBlock } from '@/components/item-view/phrase'
 import { phraseOrderItem } from '@/francais/phrase'
 import { greetingPhrases } from '../salutations'
 import { createRng } from '@/math/rng'
-import type { PhraseCategory } from '@/math/types'
+import type { PhraseCategory, PhraseToken } from '@/math/types'
 import type { Training } from './catalogue'
 import type { Card } from './lexique'
 import patterns from './classes-mots.json'
 
-const classes:Record<string,PhraseCategory> = {
+export const classes:Record<string,PhraseCategory> = {
   p:'pronom',v:'verbe',n:'nom',d:'determinant',a:'adjectif',r:'adverbe',
   s:'preposition',c:'conjonction',x:'negation',i:'interjection',
 }
@@ -29,6 +29,12 @@ export function SentenceOrder({sentence,card,seed,correction,proposals}:{
 }) {
   if (proposals==='none') return <div className="va-write">{correction && <b className="fd-key">{sentence}</b>}</div>
   const tokens = phraseTokens(card.word,sentence,seed)
+  return <OrderedSentence sentence={sentence} tokens={tokens} seed={seed} correction={correction} proposals={proposals}/>
+}
+
+export function OrderedSentence({sentence,tokens,seed,correction,proposals}:{
+  sentence:string,tokens:PhraseToken[],seed:number,correction:boolean,proposals?:Training['proposals']
+}) {
   const item = phraseOrderItem(createRng(seed),{sentence,tokens})
   return <PhraseOrderBlock item={item} colorTokens={proposals!=='plain'} mode={correction?'answers':'student'}/>
 }

@@ -1,3 +1,4 @@
+import { flePadding } from '@/fle/layout'
 import { fleSourceDomain, isFleDomain } from '@/fle/domains'
 import { ActivityResetButton } from './ActivityResetButton'
 import { useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
@@ -239,7 +240,13 @@ export function ActivityLayoutSettings({ settings: p, showInstructionColors, vis
               onChange={columnPaddingPx => updatePage({ columnPaddingPx: columnPaddingPx || undefined })}
               onReset={activeBlock.columnPaddingPx == null ? undefined : () => updatePage({ columnPaddingPx: undefined })} />
           </div>}
-          {allowPadding && <div className="settings-section">
+          {fle && <div className="settings-section">
+            <RangeSetting label="Espacement avant chaque question" min={0} max={QUESTION_PADDING_PX_MAX}
+              value={activeBlock.questionPaddingPx ?? flePadding(activeBlock.fleDossier)}
+              onChange={questionPaddingPx => updatePage({questionPaddingPx})}
+              onReset={activeBlock.questionPaddingPx == null ? undefined : () => updatePage({questionPaddingPx:undefined})}/>
+          </div>}
+          {!fle && allowPadding && <div className="settings-section">
             <RangeSetting label="Espacement vertical supplémentaire" min={0} max={QUESTION_PADDING_PX_MAX}
               value={activeBlock.questionPaddingPx ?? 0}
               onChange={questionPaddingPx => updatePage({ questionPaddingPx: questionPaddingPx || undefined })}

@@ -1,13 +1,13 @@
 import type { PageConfig } from '@/math/types'
 import type { FleActivity } from '../catalog'
 import type { Step } from '../dossier/parcours'
-import { identityCloze, identitySentences } from './identite-pratique'
+import { identityCloze, identityForms, identitySentences } from './identite-pratique'
 import { identityQuestions, identityVerbs } from './expressions-identite'
 import { situationBanks } from './banks'
 
 // Le format 0 est la fiche courte. Elle se termine par deux tâches distinctes,
 // une transformation et une production, en plus des questions à choix.
-const defaults = [3,3,3,3,3,3,3,3,3,3,2,1,1,3,1,3,3,1]
+const defaults = [3,3,3,3,3,3,7,3,3,3,2,1,1,3,1,3,3,1]
 export type GrammarBatch = { offset:number, length:number, total:number }
 
 export function grammarUnit(activity:FleActivity|undefined,unit:string) {
@@ -15,10 +15,11 @@ export function grammarUnit(activity:FleActivity|undefined,unit:string) {
 }
 
 export function grammarRange(unit:string,id:number,requested?:number) {
-  if (unit==='identite' && [0,1,2,3,7,17].includes(id)) {
-    const max = id===0 ? identityVerbs.length : id===17 ? identityCloze.length
+  if (unit==='identite' && [0,1,2,3,4,7,17].includes(id)) {
+    const max = id===0 ? identityVerbs.length : id===4 ? identityForms.length : id===17 ? identityCloze.length
       : id===2 || id===7 ? identitySentences.length : identityQuestions.length
-    return {min:1,max,value:Math.max(1,Math.min(max,Math.round(requested || (id===0 || id===17 ? 8 : id===1 || id===3 ? max : 3))))}
+    const initial=id===2 ? 10 : id===7 ? 7 : id===1 || id===3 ? max : 8
+    return {min:1,max,value:Math.max(1,Math.min(max,Math.round(requested || initial)))}
   }
   const bank = situationBanks.get(unit)
   const initial = id===0 && unit.startsWith('b1-') ? 1 : defaults[id]

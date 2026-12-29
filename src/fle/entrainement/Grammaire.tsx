@@ -1,3 +1,5 @@
+import { OrderedSentence } from './SentenceOrder'
+import { grammarTokens } from './grammar-tokens'
 import { GoodForm } from '../grammaire/GoodForm'
 import { Choices } from '../grammaire/Choices'
 import type { Lesson } from '../dossier/debut'
@@ -43,6 +45,11 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   const list = rowsForExercise.slice(0,quantity)
   if (id === 1) return <>
     {list.map(([q,a],i) => <div className="ft-line" key={i}>{cases?.[i].full ?? complete(q,a)}</div>)}</>
+  if (id === 6) return <div className="fd-identity-lines">{list.map(([q,a],i)=>{
+    const sentence=cases?.[i]?.full ?? complete(q,a)
+    return <div key={i}><b className="fle-num">{offset+i+1}.</b>
+      <OrderedSentence sentence={sentence} tokens={grammarTokens(sentence,cases?.[i]?.id)} seed={draw+offset+i} correction={correction}/></div>
+  })}</div>
   if (id === 3) return <div className="fd-good-forms">{list.map(([q,a,b],i)=>{
     const item=cases?.[i]
     const choices=item ? [a,b,item.other] : [a,b]
@@ -97,7 +104,6 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
         case 5: return <Line key={i} long answer={key((good ? 'Oui' : 'Non · ' + sentence) + (item ? ' · '+item.reason : ''))}>
           {item?.hint && item.hint + ' → '}
           {good ? sentence : complete(item?.gap ?? q,b + space)}{q.match(cuePattern)?.[0]}</Line>
-        case 6: return <Line key={i} long answer={key(sentence)}>{mix(sentence.split(' '),i+offset+draw).join(' / ')}</Line>
         case 8: return <Line key={i} long answer={key(sentence)}>{q.split('…')[0]}<b>{b}</b>{space}{q.split('…')[1]}</Line>
         case 9: return <Line key={i} long answer={key(sentence)}/>
         case 15: return <Line key={i} long answer={key(sentence)}>{sentence}</Line>

@@ -99,3 +99,31 @@ html.has-page-border .worksheet-sheet[data-worksheet-domain^="fle-"]::before {
 @media print {
   .is-fle-page .fle-toolbar:has(button) ~ .fle-sheet-content header { padding-right:0; }
 }
+
+/* Corps commun des exercices. L’espace reste libre après la dernière question. */
+.is-fle-page .fle-sheet-content { --fle-body:14pt; }
+.is-fle-page .fle-sheet-content .fle-activity,
+.is-fle-page .fle-activity :is(p,li,td,th,figcaption,.fle-instruction,.phrase-bubble,.fq-question,.fd-identity-lines,.fd-good-forms,.fd-word-choices,.fd-table,.fd-text,.va-row,.va-voice > div,.va-puzzle > span,.va-bank b,.fle-dialogue-line,.ft-line) {
+  font-family:var(--lesson-font-family,var(--sheet-font-family));
+  font-size:var(--fle-body);
+}
+.is-fle-page .fle-dossier[data-step="theorie"] :is(.fd-note,.fd-table p,.fg-forms td,.fg-forms th) { line-height:1.55; }
+.is-fle-page .fle-dossier[data-step="theorie"] :is(.fd-table p > span,.fg-forms td) { font-weight:400; color:#15191d; }
+.is-fle-page .fle-dossier[data-step="theorie"] :is(.fd-table,.fg-forms) b { color:var(--fle-ink); font-weight:700; }
+
+.is-fle-page .fle-sheet-content .fle-activity :is(.va-lines,.va-voice,.va-copy,.va-match,.va-dictation,.va-situations,.va-pictures,
+ .gs-order,.gs-subjects,.gs-exchanges,.fd-identity-lines,.fd-good-forms,.fd-etre,.fd-questions,.fq-list) {
+  align-content:start; flex:none; row-gap:var(--fle-question-padding); padding-top:var(--fle-question-padding);
+}
+.is-fle-page .fle-activity .gs-order > div { padding-top:0; }
+.is-fle-page .fle-training section[data-format] > .fle-instruction { margin-bottom:0; }
+.is-fle-page .fle-activity :is(.fd-identity-lines,.gs-order,.va-lines) .phrase-bubble-row { gap:1.3mm 2mm; align-items:baseline; }
+.is-fle-page .fle-activity .phrase-bubble { padding:1mm 2mm; }
+.is-fle-page .fle-activity .phrase-order-block { gap:2mm; }
+.is-fle-page .fle-activity .phrase-answer-slot { margin:0; padding:0; }
+.is-fle-page .fle-activity .phrase-write-line { min-height:var(--fle-writing-space,10mm); border-bottom-style:solid; }
+.is-fle-page .fle-activity .fd-word-choices { justify-content:center; margin-bottom:0; }
+.is-fle-page .fle-activity .fd-word-choices > span { text-align:center; }
+.is-fle-page .fle-training[data-step="grammaire"] section[data-format] > :is(.ft-line,.ft-production,.ft-transformation,.ft-pair) { margin-top:var(--fle-question-padding); }
+.is-fle-page .va-sheet section[data-format] { gap:0; }
+.is-fle-page .va-sheet .va-story { margin-top:var(--fle-question-padding); }

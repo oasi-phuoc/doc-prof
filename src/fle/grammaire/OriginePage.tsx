@@ -5,7 +5,7 @@ import type { GrammarBatch } from './questions'
 export function Origine({mode,seed,batch,correction}:{
   mode:'theorie'|'choix'|'trou', seed:number, batch?:GrammarBatch, correction:boolean
 }) {
-  if (mode==='theorie') return <div className="fg-lesson">
+  if (mode==='theorie') return <div className="fg-lesson" data-page="1">
     <p className="fd-note">Tu viens d’où ?　Je viens <b>de</b> Suisse.</p>
     <CarteSuisse className="fd-map"/>
     <table className="fg-forms">
@@ -15,8 +15,8 @@ export function Origine({mode,seed,batch,correction}:{
           <tr key={name}><th>{name}</th><td>Je viens <b>{prep}</b>{prep==='d’'?'':' '}{country}.</td></tr>)}</tbody>
     </table>
     <div className="fd-note">
-      <p>Avec « la », je dis <b>de</b> Suisse.</p>
-      <p>Avec « le », je dis <b>du</b> Portugal.</p>
+      <p>Féminin avec « la »　<b>de</b> Suisse.</p>
+      <p>Masculin avec « le »　<b>du</b> Portugal.</p>
       <p>Devant une voyelle, je dis <b>d’</b>Italie.</p>
     </div>
   </div>

@@ -26,7 +26,7 @@ const grammar = [
   ['Je transforme', 'Réécrivez la phrase en faisant le changement indiqué.', 'Transformez la phrase selon l’indication.'],
   ['J’utilise', 'Jouez le dialogue et écrivez vos réponses.', 'Écrivez à votre tour. Utilisez la règle de la leçon.'],
   ['Je mémorise', 'Lisez, cachez puis réécrivez les phrases de mémoire.'],
-  ['Je vérifie', 'Complétez de mémoire. Plusieurs réponses sont parfois possibles.', 'Faites le point sur vos progrès.'],
+  ['Je vérifie', 'Complétez de mémoire. Plusieurs réponses sont parfois possibles.'],
 ]
 const vocabulary = [
   ['Je découvre', 'Observez chaque image et dites le mot.', 'Lisez chaque mot à voix haute.', 'Répétez les syllabes.', 'Entourez toutes les lettres demandées.', 'Recopiez les mots sous les images.'],
@@ -57,7 +57,7 @@ export const presets: Record<Subject, Record<string, number[]>> = {
     Révision: [8,12,17,23,28,30,31,34,35,37,39,41,43,45,50],
     Évaluation: [46,47,48,49,50],
   },
-  grammaire: { 'Découverte': [1,2,3,4], 'Entraînement': [5,6,7,8,9,10], 'Révision': [4,7,11,13,14,15], 'Évaluation': [9,12,14,16,17] },
+  grammaire: { 'Découverte': [1,2,3,4], 'Entraînement': [5,6,7,8,9,10], 'Révision': [4,7,11,13,14,15], 'Évaluation': [9,12,14,16] },
 }
 
 export function selection(training: Training, available: number[]) {

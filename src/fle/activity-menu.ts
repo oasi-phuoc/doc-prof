@@ -1,3 +1,4 @@
+import { identityOrder } from './entrainement/plan'
 import { originLabels } from './dossier/parcours'
 import { etreFormats, verbLabel, type EtreFormat } from './grammaire/etre'
 import { ready, titles as fideTitles, situationsFor } from './fide/catalogue'
@@ -200,10 +201,12 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
       }
       // Conserver les exercices A2 supplémentaires après le parcours commun, sans doublons.
       const available = new Set(trainingPlan(words,{subject},unit).flatMap(s => s.session!.tasks.map(t=>t.id)))
-      for (const stage of catalogue(subject)) for (const { id } of stage.titles) {
+      const tasks=catalogue(subject).flatMap(stage=>stage.titles.map(({id})=>({stage,id})))
+      if (grammar && unit==='identite') tasks.sort((a,b)=>identityOrder.indexOf(a.id)-identityOrder.indexOf(b.id))
+      for (const { stage,id } of tasks) {
         if (core.has(id) || !available.has(id)) continue
         items.push({
-          id:subject+'-'+id, label:exerciseTitle(subject,id,unit), stage:grammar ? verb ? heading : stage.name : 'En plus · '+stage.name, type:anchor,
+          id:subject+'-'+id, label:exerciseTitle(subject,id,unit), stage:grammar ? verb || unit==='identite' ? heading : stage.name : 'En plus · '+stage.name, type:anchor,
           category:grammar?'Grammaire':'Vocabulaire', section:grammar?heading:'Exercices',
           options:{part:subject,training:{subject,ids:[id]},...(grammar && grammarVersion(unit))},
         })

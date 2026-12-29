@@ -89,7 +89,7 @@ export function fleExerciseChoices(menu:FleMenu) {
     }
     for (const item of vocabulary) initial.add(item.id)
     for (const item of items) {
-      if (item.options?.part==='theorie' || (item.options?.part==='grammaire' && (menu.unit==='identite' || item.id!=='grammaire-17'))) initial.add(item.id)
+      if (item.options?.part==='theorie' || item.options?.part==='grammaire') initial.add(item.id)
     }
   }
   // Les quatre compteurs fournissent déjà les compétences à l’ouverture.

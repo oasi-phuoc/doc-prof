@@ -54,3 +54,10 @@ export const identityCloze = [
   'Je [donne] mon adresse au secrétariat.', 'Vous [parlez] quelle langue ?',
   'Elle [signe] en bas de la page.', 'Nous [présentons] notre famille.',
 ]
+
+// Une seule occurrence par forme dans la banque à associer. Les phrases
+// de l’ancienne activité à choix complètent celles de la fiche Identité.
+export const identityForms = [...new Map([
+  ...identity.map(([,marked])=>marked),
+  ...identitySentences.map(([subject,verb,rest])=>subject+' ['+verb+'] '+rest+'.'),
+].map(marked=>[marked.match(/\[(.+?)\]/)![1],marked])).values()]

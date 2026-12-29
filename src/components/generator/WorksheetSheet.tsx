@@ -1,3 +1,4 @@
+import { flePadding } from '@/fle/layout'
 import { FideSheet } from '@/fle/fide/FideSheet'
 import { Salutations } from '@/fle/Salutations'
 import { FleForms } from '@/fle/comprehension/forms'
@@ -498,7 +499,8 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
     const widthFor = (block:WorksheetBlock) => block.answerLineAutoWidth ? '100%'
       : block.answerLineWidthPx != null ? String(block.answerLineWidthPx)+'px' : undefined
     const lineWidth = !pairedLesson ? widthFor(blocks[0]) : undefined
-    return <Root style={{...customStyles,'--worksheet-answer-line-width':lineWidth} as CSSProperties}
+    return <Root style={{...customStyles,'--worksheet-answer-line-width':lineWidth,
+      '--fle-question-padding':(blocks[0]?.questionPaddingPx ?? flePadding(dossier?.options))+'px'} as CSSProperties}
       data-answer-line-sizing={lineWidth ? 'fixed' : undefined} className={rootClass + ' is-fle-page' + (guide ? ' is-fle-guide' : '')} data-worksheet-domain={page.domain}
       data-worksheet-config={page.configIndex} data-worksheet-questions={1} data-worksheet-continuation={page.isContinuation || undefined}>
       {!guide && showHeader && <InstitutionalDocumentHeader config={institutional} evalMode={evalMode}
@@ -518,7 +520,8 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
         {[dossier,second].map((face,index)=>{
           const block=blocks[index]
           const width=widthFor(block)
-          return <div key={index} style={{'--worksheet-answer-line-width':width} as CSSProperties}
+          return <div key={index} style={{'--worksheet-answer-line-width':width,
+            '--fle-question-padding':(block.questionPaddingPx ?? flePadding(face.options))+'px'} as CSSProperties}
             data-answer-line-sizing={width ? 'fixed' : undefined}>
             {index===1 && renderHeading(block.sourceBlockIndex ?? 1,'Exercice '+number?.exercises?.[1])}
             <Dossier lesson={pairedLesson} face={face} correction={mode==='answers'}/>

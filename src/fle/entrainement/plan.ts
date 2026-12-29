@@ -59,6 +59,8 @@ export function batches(all: Card[], id: number, quantity?:number) {
   return [cards]
 }
 
+export const identityOrder=[2,4,1,3,7]
+
 export function trainingPlan(words: Word[], training: Training, unit?:string): Step[] {
   if (training.subject==='vocabulaire' && training.ids?.includes(18)) {
     const ids = training.ids.filter(id=>id!==18)
@@ -68,7 +70,7 @@ export function trainingPlan(words: Word[], training: Training, unit?:string): S
   const part = training.subject
   const cards = part === 'vocabulaire' ? words.filter(w => w.word.trim()).map(describe) : []
   const stages = catalogue(part).map(({titles}) => titles.filter(({id}) =>
-    part!=='grammaire' || unit!=='identite' || [1,2,3,4,5,7,12,17].includes(id)).map(({id}) => ({
+    part!=='grammaire' || unit!=='identite' || identityOrder.includes(id)).map(({id}) => ({
     id, count: part === 'grammaire' ? 1 : Number(batches(cards,id,training.quantity).length>0),
   })).filter(t => t.count))
   const ids = selection(training, stages.flat().map(t => t.id))
@@ -88,6 +90,7 @@ export function trainingPlan(words: Word[], training: Training, unit?:string): S
       }
     }
   })
+  if (part==='grammaire' && unit==='identite') sessions.sort((a,b)=>identityOrder.indexOf(a.tasks[0].id)-identityOrder.indexOf(b.tasks[0].id))
   return sessions.map((session,index) => {
     const id=session.tasks[0].id
     const rows=part==='vocabulaire' && session.tasks.length===1 && id!==50 ? batches(cards,id,training.quantity) : []

@@ -19,7 +19,7 @@ export function TrainingPage({face, correction, chapter, words, exerciseNumbers}
   const { titles } = catalogue(subject)[stage]
   return <article className="fle-activity fle-dossier fle-training" data-unit={face.unit} data-step={subject}>
     {tasks.map(({id,batch},i) => {
-      if (grammar && face.unit==='identite' && [1,2,3,5,7,17].includes(id)) {
+      if (grammar && face.unit==='identite' && [1,2,3,4,5,7,17].includes(id)) {
         return <IdentityTraining key={id} id={id} correction={correction} batch={face.grammarBatch}
           quantity={quantity} draw={face.options.draw ?? 0}/>
       }

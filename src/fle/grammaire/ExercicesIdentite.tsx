@@ -1,8 +1,8 @@
 import { GoodForm } from './GoodForm'
-import { PHRASE_COLORS } from '@/francais/phrase-banks'
+import { OrderedSentence } from '../entrainement/SentenceOrder'
 import type { PhraseCategory } from '@/math/types'
 import { mix } from '../entrainement/Exercices'
-import { identityCloze, identitySentences } from './identite-pratique'
+import { identityCloze, identityForms, identitySentences } from './identite-pratique'
 import { identityAnswerInstruction, identityQuestionInstruction } from './expressions-identite'
 import { grammarRange } from './questions'
 import { Choices } from './Choices'
@@ -28,6 +28,7 @@ export function IdentityVerbs({draw, correction, batch}:{
 const instructions:Record<number,string> = {
   1:identityAnswerInstruction, 3:identityQuestionInstruction,
   2:'Entourez le verbe et soulignez le sujet.',
+  4:'Complétez les phrases. Utilisez chaque mot une fois.',
   5:'Complétez les phrases avec les mots proposés.',
   7:'Remettez les mots dans l’ordre et écrivez la phrase.',
   17:'Complétez les phrases.',
@@ -39,16 +40,16 @@ export function IdentityTraining({id,correction,draw,batch,quantity}:{
 }) {
   const {offset,length} = batch ?? {offset:0,length:grammarRange('identite',id,quantity).value}
   const sentences = ordered(identitySentences,draw)
-  const gaps = ordered(id===5 ? identity.map(([,marked])=>marked) : identityCloze,draw)
+  const gaps = ordered(id===4 ? identityForms : id===5 ? identity.map(([,marked])=>marked) : identityCloze,draw)
   const answers = gaps.map(text=>text.match(/\[(.+?)\]/)![1])
-  const proposals=id===2 ? sentences.map(([,verb])=>verb) : answers
+  const proposals=answers
   const choices = mix([...new Set(proposals.slice(offset,offset+length))],draw+offset)
   function row(i:number) {
     if (id===1 || id===3) {
       const [q,a] = identityQuestions[i]
       return <>{id===1?q:a}<div className="fle-line">{correction && <b className="fd-key">{id===1?a:q}</b>}</div></>
     }
-    if (id===5 || id===17) {
+    if (id===4 || id===5 || id===17) {
       const [before,after] = gaps[i].split(/\[.+?\]/)
       return <>{before}<span className="fle-blank">{correction && <b className="fd-key">{answers[i]}</b>}</span>{after}</>
     }
@@ -60,14 +61,12 @@ export function IdentityTraining({id,correction,draw,batch,quantity}:{
       {text:verb,category:'verbe' as const},
       ...rest.split(' ').map((text,j)=>({text,category:categories[pattern[j]]})),
     ]
-    return <><div className="phrase-bubble-row">{mix(tokens,draw+i).map(({text,category})=>
-      <span key={text} className="phrase-bubble" data-category={category} style={{backgroundColor:PHRASE_COLORS[category]}}>{text}</span>)}</div>
-      <div className="fle-line">{correction && <b className="fd-key">{sentence}</b>}</div></>
+    return <OrderedSentence sentence={sentence} tokens={tokens} seed={draw+i} correction={correction}/>
   }
   return <section data-format={id}>
     {!offset && <Consigne text={instructions[id]}/>}
-    {(id===2 || id===5) && <Choices words={choices}/>}
-    <div className="fd-identity-lines gs-order">{Array.from({length},(_,j)=>
+    {(id===4 || id===5) && <Choices words={choices}/>}
+    <div className="fd-identity-lines">{Array.from({length},(_,j)=>
       <div key={j}><b className="fle-num">{offset+j+1}.</b><div>{row(offset+j)}</div></div>)}</div>
   </section>
 }

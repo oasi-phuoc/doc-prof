@@ -92,17 +92,17 @@ test('A2 · les indices justifient les formes du corrigé', () => {
   }
 })
 
-test('Les fiches et les 17 activités ne se donnent pas les réponses', () => {
+test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
   for (const [unit, bank] of situationBanks) {
     if (unit.startsWith('b1-')) continue
     const activity = fleTypes.find(t => unitFor(t) === unit)
     const menu = fleMenu(activity,{topic:activity.topic, exerciseType:activity.id})
     const choices = menu.items.filter(t => t.options?.part === 'grammaire')
     if (unit==='identite') {
-      assert.deepEqual(choices.map(t=>t.options.training?.ids[0] ?? 0),[0,1,2,3,4,5,7,12,17])
+      assert.deepEqual(choices.map(t=>t.options.training?.ids[0] ?? 0),[0,2,4,1,3,7])
       continue
     }
-    assert.equal(choices.filter(t=>!t.options.step?.verb && !t.options.etre && !t.options.origin).length,18,unit)
+    assert.equal(choices.filter(t=>!t.options.step?.verb && !t.options.etre && !t.options.origin).length,17,unit)
     assert.ok(choices.every(t => t.options.etre || t.options.origin || t.options.grammarRevision === 1))
     const compact = choices.find(t => !t.options.training && !t.options.step?.verb && !t.options.etre && !t.options.origin)
     const page = { exerciseType:compact.type.id, fleDossier:compact.options }
@@ -119,7 +119,7 @@ test('Les fiches et les 17 activités ne se donnent pas les réponses', () => {
       assert.ok(!student.includes(c.full), c.id)
     }
     const used = new Set(picked.map(c => c.id))
-    for (let id = 1; id <= 17; id++) {
+    for (let id = 1; id <= 16; id++) {
       const task = { id, draw:42, unit, chapter:chapter(unit), hints:true, revision:1 }
       const cases = trainingCases(bank,42,id)
       assert.ok(cases.length)

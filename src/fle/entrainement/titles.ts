@@ -5,7 +5,7 @@ const grammar = [
   'Vérifier le sens des phrases', 'Remettre les groupes dans l’ordre', 'Compléter les phrases',
   'Corriger les erreurs', 'Dictée de phrases', 'Comparer deux phrases', 'Transformer une phrase',
   'Transformer une autre phrase', 'Dialogue à deux', 'Écrire avec la règle', 'Réécrire de mémoire',
-  'Compléter de mémoire', 'Bilan de grammaire',
+  'Compléter de mémoire',
 ]
 const vocabulary:Record<number,string> = {
   1:'Les mots en images', 2:'Lecture des mots', 4:'Les lettres à repérer', 6:'Numérotation des images',
@@ -13,7 +13,7 @@ const vocabulary:Record<number,string> = {
   16:'Les moitiés de mots', 19:'Lettres en désordre', 20:'Les mots attachés', 23:'Lettres manquantes',
   24:'La bonne orthographe', 25:'Copie de mémoire', 30:'Les quantités', 35:'Les accords', 37:'Phrases en images',
   39:'Réponses en phrases', 41:'Les mots de mémoire', 42:'Dictée avec indice', 43:'Dictée avec article',
-  44:'Les mots dans l’ordre', 45:'Les mots du thème', 46:'Les images à numéroter', 47:'Les définitions',
+  44:'Dictée de mémoire', 45:'Les mots du thème', 46:'Les images à numéroter', 47:'Les définitions',
   3:'Lecture des syllabes', 5:'Copie des mots', 7:'Les mots et leurs images', 9:'Les images à l’écoute',
   11:'Les mots à partir des définitions', 17:'Reconstruction des mots',
   21:'Les voyelles', 22:'Les consonnes', 26:'Les articles définis', 27:'Les articles indéfinis', 28:'Les articles définis',
@@ -24,7 +24,7 @@ const vocabulary:Record<number,string> = {
 
 const identityTitles:Record<number,string> = {
   1:'Répondre aux questions', 2:'Le sujet et le verbe', 3:'Trouver la question', 4:'Associer les formes',
-  5:'Phrases avec choix', 7:'Mots dans l’ordre', 12:'Transformer la phrase', 17:'Phrases sans indice',
+  7:'Les mots dans l’ordre',
 }
 
 export function exerciseTitle(subject:Training['subject'],id:number,unit?:string) {
