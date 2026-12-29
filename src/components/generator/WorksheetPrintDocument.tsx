@@ -1,3 +1,4 @@
+import { productionAssessment, ProductionAssessment, type Assessment } from '@/fle/ProductionAssessment'
 import { isFleGuide } from '@/fle/folio'
 import { Fragment, memo } from 'react'
 import { WorksheetPrintImages } from '@/components/WorksheetImage'
@@ -26,7 +27,8 @@ type OralCorrectionAppendix = { exercise: OralCorrectionExercise; domain: string
   { kind: 'po-description' } | { kind: 'po'; speaker: TcfRepliqueLocuteur; turns: InteractionTurn[]; part: number }
 )
 
-export type CorrectionAppendix = { kind: 'pe'; evaluation: PeEvaluation; afterSheet: number } | OralCorrectionAppendix
+type FleAppendix = { kind:'fle'; assessment:Assessment; afterSheet:number; id:string }
+export type CorrectionAppendix = FleAppendix | { kind: 'pe'; evaluation: PeEvaluation; afterSheet: number } | OralCorrectionAppendix
 
 type CorrectionData = {
   correctionFollow: CorrectionAppendix[]
@@ -59,6 +61,11 @@ export function worksheetCorrectionAppendices(
   const pages = new Map<string, CorrectionAppendix>()
   physicalSheets.forEach((sheets, afterSheet) => {
     for (const sheet of sheets) {
+      const assessment=productionAssessment(sheet)
+      if (assessment) {
+        const id='fle:'+afterSheet+':'+sheets.indexOf(sheet)
+        pages.set(id,{kind:'fle',id,assessment,afterSheet})
+      }
       for (const evaluation of peEvaluationsOf(sheet)) {
         pages.set(`pe:${evaluation.id}:${evaluation.title}`, { kind: 'pe', evaluation, afterSheet })
       }
@@ -94,9 +101,11 @@ function hasRegularCorrection(page: WorksheetPage): boolean {
   return page.items[0]?.logistiqueWorkshopPage?.face !== 'recto' && !isPqReferenceSheet(page) && !isOralOnlyWorksheet(page)
 }
 
-export function renderOralAppendix(
-  appendix: OralCorrectionAppendix, pageNumber: number, total: number, chromeProps: WorksheetPrintChrome,
+export function renderCorrectionAppendix(
+  appendix: OralCorrectionAppendix | FleAppendix, pageNumber: number, total: number, chromeProps: WorksheetPrintChrome,
 ) {
+  if (appendix.kind==='fle') return <ProductionAssessment key={appendix.id} assessment={appendix.assessment}
+    pageNumber={pageNumber} total={total} reference={chromeProps.institutional.reference} hideChrome={chromeProps.hideChrome}/>
   const props = { exercise: appendix.exercise, domain: appendix.domain, pageNumber, totalPages: total,
     reference: chromeProps.institutional.reference, hideChrome: chromeProps.hideChrome }
   if (appendix.kind === 'po-description') return <OralDescriptionCorrigeSheet key={`${appendix.activityKey}:description`} {...props} />
@@ -127,18 +136,21 @@ export const WorksheetPrintDocument = memo(function WorksheetPrintDocument({
   const correctionTotal = regularCorrectionCount + correctionFollow.length + transcriptionPacks.length
   const correctionByExercise = new Map<string, OralCorrectionAppendix[]>()
   for (const appendix of correctionFollow) {
-    if (appendix.kind === 'pe') continue
+    if (appendix.kind === 'pe' || appendix.kind==='fle') continue
     const existing = correctionByExercise.get(appendix.activityKey) ?? []
     existing.push(appendix)
     correctionByExercise.set(appendix.activityKey, existing)
   }
   let answerPageNumber = 0
+  const printFleAssessments = (index:number) => correctionFollow.flatMap(appendix=>
+    appendix.kind==='fle' && appendix.afterSheet===index
+      ? [renderCorrectionAppendix(appendix,++answerPageNumber,correctionTotal,chromeProps)] : [])
   const printOralAppendices = (sheets: (WorksheetPage | undefined)[]) => sheets.flatMap((sheet) => {
     if (!sheet || !correctionByExercise.size) return []
     return oralInteractionsOf(sheet).flatMap(({ key }) => {
       const appendices = correctionByExercise.get(key) ?? []
       correctionByExercise.delete(key)
-      return appendices.map(appendix => renderOralAppendix(appendix, ++answerPageNumber, correctionTotal, chromeProps))
+      return appendices.map(appendix => renderCorrectionAppendix(appendix, ++answerPageNumber, correctionTotal, chromeProps))
     })
   })
   return (
@@ -182,6 +194,7 @@ export const WorksheetPrintDocument = memo(function WorksheetPrintDocument({
                     sheetIndex={exporting ? pageNumber : total + pageNumber} total={correctionTotal}
                     {...chromeProps} mode="answers" />}
                   {printOralAppendices([left, right])}
+                  {printFleAssessments(index)}
                 </Fragment>
               })
             : worksheets.map((page, index) => {
@@ -192,6 +205,7 @@ export const WorksheetPrintDocument = memo(function WorksheetPrintDocument({
                     sheetIndex={exporting ? pageNumber : total + pageNumber} total={correctionTotal}
                     {...chromeProps} mode="answers" />}
                   {printOralAppendices([page])}
+                  {printFleAssessments(index)}
                 </Fragment>
               })}
           {correctionFollow.flatMap((page, i) => page.kind === 'pe'

@@ -22,7 +22,7 @@ import { DualA5Sheet, WorksheetSheet } from '@/components/generator/WorksheetShe
 import { TranscriptionAppendixSheet } from '@/components/tcf/TranscriptionAppendixSheet'
 import {
   isPqReferenceSheet,
-  renderOralAppendix,
+  renderCorrectionAppendix,
   worksheetCorrectionAppendices,
   WorksheetPrintDocument,
   type CorrectionAppendix,
@@ -393,7 +393,7 @@ export function ResultPanel({
           />
         ) : appendix.kind === 'pe' ? (
           <PeEvaluationSheet evaluation={appendix.evaluation} />
-        ) : renderOralAppendix(appendix, group.pageNumber + offset + 1, corrigeTotalPages, chromeProps)}
+        ) : renderCorrectionAppendix(appendix, group.pageNumber + offset + 1, corrigeTotalPages, chromeProps)}
       </A4Frame>
     ))
   }

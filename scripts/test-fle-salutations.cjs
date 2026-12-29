@@ -315,3 +315,34 @@ for (const [name,pattern] of [
     assert.doesNotMatch(html,/undefined|NaN/)
   }
 }
+
+const { audioGroup }=load(root+'/src/fle/vocabulaire/groupe')
+const { TCF_EX4_INTRO }=load(root+'/src/tcf/co-audio-playlist')
+for (let seed=0;seed<24;seed++) {
+  const {clips,selection:code}=listeningSet(seed)
+  const {tracks}=audioGroup(code)
+  assert.equal(tracks[0],TCF_EX4_INTRO)
+  assert.deepEqual(tracks.filter(src=>clips.some(c=>c.src===src)),clips.flatMap(c=>[c.src,c.src]))
+  for (const src of tracks) assert.ok(existsSync(root+'/public'+src),src)
+}
+assert.equal(audioGroup('dialogues.0000'),undefined)
+const [readingConfig]=selection([{id:'CE',scenario:4}])
+const split=buildWorksheets([{...readingConfig,tcfQuestionPageBreakBefore:[3,5]}],1)
+assert.deepEqual(split.map(s=>s.blocks[0].fleQuestionStart),[0,2,4])
+assert.deepEqual(split.flatMap(s=>s.items[0].flePage.dossier.options.questions.ids),[0,1,2,3,4,5])
+assert.equal(buildWorksheets([readingConfig],1).length,1)
+
+const { productionAssessment, ProductionAssessment }=load(root+'/src/fle/ProductionAssessment')
+for (const skill of ['PO','PE']) {
+  const pages=buildWorksheets(selection([{id:skill,scenario:0}]),1)
+  for (const [domain,level] of [['fle-a1','A1'],['fle-a2','A2']]) {
+    const grids=pages.flatMap(page=>productionAssessment({...page,domain})??[])
+    assert.equal(grids.length,1)
+    assert.equal(grids[0].level,level)
+    assert.equal(grids[0].skill,skill)
+    const html=renderToStaticMarkup(createElement(ProductionAssessment,{assessment:grids[0],pageNumber:2,total:2,hideChrome:true}))
+    assert.equal(html.match(/scope="row"/g).length,5)
+    assert.match(html,/\/ 10/)
+  }
+}
+assert.ok(split.every(page=>!productionAssessment(page)))

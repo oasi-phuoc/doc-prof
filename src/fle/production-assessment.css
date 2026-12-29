@@ -1,0 +1,13 @@
+.fle-assessment .sheet-body { display:flex; flex-direction:column; gap:4mm; font:14pt/1.32 var(--lesson-font-family); }
+.fle-assessment .sheet-body :is(h2,h3,p) { margin:0; }
+.fle-assessment h2 { font-size:18pt; color:var(--fle-ink); border-bottom:1px solid; }
+.fle-assessment h3 { font-size:15pt; }
+.fle-assessment .fa-scale { display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; }
+.fle-assessment .fa-scale b { display:block; color:var(--fle-ink); }
+.fle-assessment .fa-scale > div, .fle-assessment thead { background:color-mix(in srgb,var(--fle-ink) 8%,white); }
+.fle-assessment .fa-scale > div { padding:2mm; }
+.fle-assessment table { border-collapse:collapse; width:100%; font:inherit; }
+.fle-assessment :is(td,th) { padding:2.5mm 2mm; border:1px solid #8795a5; text-align:left; }
+.fle-assessment td:last-child { white-space:nowrap; font-weight:700; }
+.fle-assessment .fa-score { text-align:right; color:var(--fle-ink); }
+.fle-assessment .fa-note { border-bottom:1px solid var(--fle-ink); padding-bottom:4mm; }
