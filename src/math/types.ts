@@ -1595,6 +1595,7 @@ export type WorksheetDocument = {
 }
 
 export type WorksheetBlock = {
+  fleQuestionStart?: number
   fleQuestionLimit?: { shown:number, requested:number }
   geometryWorkshopPart?: 'figures' | 'clues'
   realMapPart?: 'map' | 'questions' | 'combined'

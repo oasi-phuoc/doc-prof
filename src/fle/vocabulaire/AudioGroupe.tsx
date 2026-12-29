@@ -10,8 +10,8 @@ export function GroupQr({ unit, words }: { unit: string, words: Word[] }) {
   return <Ecoute key={selection} src={groupUrl(selection)} label="Tout le vocabulaire" selection={selection}/>
 }
 
-export function GroupDownload({ unit, words = [], source }: { unit: string, words?: Word[], source?: string }) {
-  const selection = source ? comprehension(source).code : audioSelection(unit, words)
+export function GroupDownload({ unit, words = [], source, selection:given }: { unit: string, words?: Word[], source?: string, selection?:string }) {
+  const selection = given ?? (source ? comprehension(source).code : audioSelection(unit, words))
   const group = selection && audioGroup(selection)
   const pending = useRef<AbortController | null>(null)
   const [busy, setBusy] = useState(false)
@@ -41,7 +41,7 @@ export function GroupDownload({ unit, words = [], source }: { unit: string, word
   const skipped = words.filter(w => !audioSelection(unit, [w]))
   return <div className="fd-group-download">
     <button type="button" disabled={!group || busy} onClick={download}>
-      {busy ? 'Préparation du MP3…' : source ? 'Télécharger les deux écoutes en MP3' : 'Télécharger le vocabulaire en MP3'}
+      {busy ? 'Préparation du MP3…' : group && group.oral ? 'Télécharger les deux écoutes en MP3' : 'Télécharger le vocabulaire en MP3'}
     </button>
     {source && group && <p className="fd-limit">{group.title} · 2 écoutes · 1 piste</p>}
     {!source && group && <p className="fd-limit">{group.labels.length} {group.labels.length === 1 ? 'mot' : 'mots'} · 1 piste · 2 secondes entre les mots</p>}

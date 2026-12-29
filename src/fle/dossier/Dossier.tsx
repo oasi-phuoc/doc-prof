@@ -63,7 +63,7 @@ function Questions({ rows, correction }: { rows: string[][], correction: boolean
     {correction ? <p className="fd-key">{answer}</p> : <Lines/>}
   </section>)}</div>
 }
-export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHeading }: { lexiconHeading?:React.ReactNode, exerciseNumbers?:number[], lesson: Course, face: Face, correction: boolean }) {
+export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHeading, audioInHeading }: { audioInHeading?:boolean, lexiconHeading?:React.ReactNode, exerciseNumbers?:number[], lesson: Course, face: Face, correction: boolean }) {
   const { unit, options, part, index, count } = face
   const first = chapter(unit)
   if (face.cardSide) {
@@ -146,7 +146,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
           const task = tasks[face.application]
           return <>
             <h2>{task.title}</h2>
-            <p>{task.instruction}</p>
+            <p className="fle-instruction">{task.instruction}</p>
             <Support task={task} words={words}/>
             <Questions rows={ordered(task.questions, draw)} correction={correction}/>
           </>
@@ -154,7 +154,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
         return !face.practice && list.length ? <>
           <WordCards list={list} words={words} draw={draw} exercise correction={correction}/>
       </> : <>
-        <p><b>Lisez</b> chaque phrase et <b>écrivez</b> votre réponse.</p>
+        <p className="fle-instruction"><b>Lisez</b> chaque phrase et <b>écrivez</b> votre réponse.</p>
         <Questions rows={ordered(first!.practice, draw)} correction={correction}/>
         <p className="fd-note">{first!.transfer}</p>
         {correction ? <p className="fd-key">{first!.model}</p> : <Lines count={3}/>}
@@ -180,11 +180,11 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
         </>}
       </>
       case 'CO': return track && <>
-        <h2 className="fd-lexicon-title">J’écoute et je comprends
+        {!audioInHeading && <h2 className="fd-lexicon-title">J’écoute et je comprends
           {oral && <Ecoute key={oral.code} src={groupUrl(oral.code)} selection={oral.code} label={oral.title}/>}
-        </h2>
+        </h2>}
         {options.scenario != null && <b className="fd-level">Situation {options.scenario+1}</b>}
-        <div className="fd-media" data-tcf-id={track.script ? undefined : track.id} data-co-id={track.id}>
+        <div className="fd-media fle-instruction" data-tcf-id={track.script ? undefined : track.id} data-co-id={track.id}>
           <p><b>{track!.title}</b> · {oral ? <>{consignesCO.instruction} Deux écoutes, chacune après la sonnerie.</>
             : <>Audio à enregistrer. Lisez les questions. Écoutez deux fois le texte lu en classe, puis répondez.</>}</p></div>
         <FleQuestions pool={dossierPool(lesson,face)} selection={options.questions} correction={correction}/>
@@ -192,7 +192,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
       </>
       case 'CE': return <>
         <h2>Je lis et je comprends</h2><section><h3>{reading.genre}</h3><p className="fd-note fd-text">{reading.text}</p></section>
-        <p><b>Cochez</b> ou <b>écrivez</b> la réponse à partir du texte.</p>
+        <p className="fle-instruction"><b>Cochez</b> ou <b>écrivez</b> la réponse à partir du texte.</p>
         <FleQuestions pool={dossierPool(lesson,face)} selection={options.questions} correction={correction}/>
       </>
       case 'PO': return <>

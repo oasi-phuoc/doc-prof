@@ -351,6 +351,7 @@ export function Reglages({ lesson, unit, options, update, peer }: {
     update({...options,words})
   }
   if (unit==='salutations' && part==='CO') return <div className="fd-editor">
+    <GroupDownload unit={unit} selection={listeningSet(options.draw).selection}/>
     {listeningSet(options.draw).clips.map((clip,i)=><section key={clip.src}>
       <p>Dialogue {i+1} · {clip.label}</p>
       <audio controls preload="none" src={clip.src} aria-label={'Dialogue '+(i+1)} style={{width:'100%'}}/>

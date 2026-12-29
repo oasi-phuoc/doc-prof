@@ -32,7 +32,7 @@ export default function Lecteur({ selection }: { selection: string }) {
     {failed ? <button onClick={() => retry(attempt+1)}>Réessayer de charger l’audio</button>
       : src ? <audio src={src} controls aria-label={group.title}/>
       : <p role="status">Préparation de l’audio…</p>}
-    <p>{group.oral ? consignesCO.instruction + ' Deux écoutes, chacune après la sonnerie.' :
+    <p>{group.association ? 'Écoutez les 4 dialogues deux fois. Notez leur numéro sous les images.' : group.oral ? consignesCO.instruction + ' Deux écoutes, chacune après la sonnerie.' :
       'Écoutez chaque mot, puis répétez-le pendant la pause.'}</p>
     <ol>{group.labels.map(label => <li key={label}>{label}</li>)}</ol>
   </main>

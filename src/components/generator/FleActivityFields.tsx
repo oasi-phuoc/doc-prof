@@ -81,6 +81,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
     const different=options.scenario!==settings?.scenario || options.track!==settings?.track ||
       options.advanced!==settings?.advanced
     if (canReplaceActivitySupport(block)) update({ ...clearLibreContentFreeze(), fleDossier:options,
+      ...(different && {tcfQuestionPageBreakBefore:undefined}),
       ...((different || options.questions !== settings?.questions) && {tcfFormModes:undefined}) })
   }
   const pool=settings && !settings.training && (

@@ -86,7 +86,7 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
     </p>
     {writing ? <Writing task={writing[advanced ? 5 : 3]} response={writing[advanced ? 6 : 4]}
       advanced={!!advanced} correction={correction}/> : reading ? <>
-      <p><b>Lisez</b> le document.{' '}
+      <p className="fle-instruction"><b>Lisez</b> le document.{' '}
         {unit === 'portrait' && 'Repérez les mots qui décrivent la personne. '}
         {unit === 'dateInvitation' && 'Cherchez les jours, les mois et les années. '}
         {unit === 'saisons' && 'Repérez la saison et les activités. '}
@@ -143,7 +143,7 @@ function Writing({task,extra,response,advanced,correction}:{
   task:string,extra?:string,response:string,advanced:boolean,correction:boolean
 }) {
   return <>
-      <section><h3>À vous d’écrire</h3><p>{renderActivityWords(task)}</p>{advanced && extra && <p>{renderActivityWords(extra)}</p>}</section>
+      <section><h3>À vous d’écrire</h3><p className="fle-instruction">{renderActivityWords(task)}</p>{advanced && extra && <p>{renderActivityWords(extra)}</p>}</section>
       {correction ? <section><h3>Exemple de réponse</h3><p className="fd-key fd-text">{response}</p>
         <p>D’autres formulations sont possibles. Vérifier le destinataire et les informations demandées.</p>
       </section> : <section><Lines n={advanced ? 10 : 7}/></section>}

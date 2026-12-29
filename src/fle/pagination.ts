@@ -70,12 +70,38 @@ function series(block:WorksheetBlock) {
     } else items=firstItems(block.items,shown)
     return {...block,items,fleQuestionLimit:{shown,requested}}
   }
-  return {requested,min,take}
+  return {requested,min,take,questions}
+}
+
+// Les coupures portent sur la position dans la liste choisie, jamais sur
+// l’identifiant dans la banque. Découper avant la mesure des débordements.
+function splitComprehension(sheet:WorksheetPage):WorksheetPage[] {
+  const block=sheet.blocks[0]
+  const breaks=block?.tcfQuestionPageBreakBefore
+  if (!breaks?.length || sheet.blocks.length!==1 || !isFleDomain(sheet.domain)) return [sheet]
+  const item=block.items[0], page=item?.flePage
+  if (!page) return [sheet]
+  const {dossier,encounter}=page
+  const skill=encounter?.skill
+  const {questions}=series(block)
+  const ids=questions?.ids ?? (skill==='CO'||skill==='CE' ? encounter?.selection[skill] : undefined)
+  if (!ids) return [sheet]
+  const cuts=[...new Set(breaks.filter(n=>Number.isInteger(n) && n>1 && n<=ids.length))].sort((a,b)=>a-b)
+  if (!cuts.length) return [sheet]
+  return [1,...cuts].map((first,i)=>{
+    const start=first-1, slice=ids.slice(start,(cuts[i]??ids.length+1)-1)
+    const flePage=dossier && questions
+      ? {...page,dossier:{...dossier,options:{...dossier.options,questions:{...questions,ids:slice}}}}
+      : encounter && skill ? {...page,encounter:{...encounter,selection:{...encounter.selection,[skill]:slice}}} : page
+    const items=[{...item,flePage}]
+    return {...sheet,isContinuation:i>0 || sheet.isContinuation,items,blocks:[{...block,items,fleQuestionStart:start}]}
+  })
 }
 
 // La configuration reste intacte. Seule la copie destinée à l’aperçu et au
 // PDF est raccourcie. Les activités jumelées gardent chacune leur minimum.
 export function fitFlePages(sheets:WorksheetPage[],measure?:FleMeasure) {
+  sheets=sheets.flatMap(splitComprehension)
   if (!measure || typeof document==='undefined') return sheets
   const host=document.createElement('div')
   host.style.cssText='position:fixed;left:-10000px;top:0;visibility:hidden;pointer-events:none;contain:layout style'

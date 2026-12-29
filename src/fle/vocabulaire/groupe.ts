@@ -56,7 +56,11 @@ export function audioSelection(unit: string, words: { word: string }[]) {
   return selection
 }
 
+import { dialogueTracks } from '../listening-set'
+
 export function audioGroup(selection: string) {
+  const dialogues=dialogueTracks(selection)
+  if (dialogues) return {subject:'Compréhension orale',title:'Les salutations',tracks:dialogues,labels:[] as string[],oral:true,association:true}
   const oral = byCode.get(selection)
   if (oral) {
     const { title, src } = oral

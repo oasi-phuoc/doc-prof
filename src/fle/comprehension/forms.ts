@@ -4,6 +4,9 @@ import type { TcfTypeReponse } from '@/tcf/types'
 type Forms = {
   modes?: readonly (TcfTypeReponse | undefined)[]
   change?: (index:number, form:TcfTypeReponse)=>void
+  questionStart?:number
+  toggleBreak?:(before:number)=>void
+  truncated?:boolean
   start:number
 }
 export const FleForms = createContext<Forms | undefined>(undefined)

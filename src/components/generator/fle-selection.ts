@@ -45,6 +45,8 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
     ...(item.supplement && { ...supplementDefaults(item.supplement), topic:block.topic }),
     fleQuestions: sameUnit && block.exerciseType===item.type.id ? block.fleQuestions : undefined,
     tcfFormModes: sameUnit && block.exerciseType===item.type.id && before?.part===initial?.part ? block.tcfFormModes : undefined,
+    tcfQuestionPageBreakBefore:sameUnit && before?.part===initial?.part && (initial?.part==='CE'||initial?.part==='CO')
+      ? block.tcfQuestionPageBreakBefore : undefined,
     fleDossier, fleVocabulary:!initial && words && unit ? {unit:unitFor(unit),words} : undefined, fleSelection:sameCards ? block.fleSelection : undefined, fleResourceKey:undefined,
   }
 }
@@ -157,6 +159,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     if ((key && key!==block.fleResourceKey) ||
         (scenario!=null && block.fleDossier && scenario!==block.fleDossier.scenario)) {
       config.tcfFormModes=undefined
+      config.tcfQuestionPageBreakBefore=undefined
     }
     if (id === 'CE' && scenario != null) {
       const lecture = readingBank(menu.unit)?.[scenario]
