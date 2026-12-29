@@ -122,7 +122,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Retrouver une clé grâce à un message vocal | Disponible |
 | | | Guider un voisin vers la bonne boîte aux lettres | Disponible |
 | | | Vérifier la place des meubles sur un croquis | Disponible |
-| 2. La description physique | Choisir être ou avoir pour décrire | Retrouver une personne à la gare grâce à sa description | Texte prêt |
+| 2. La description physique | Choisir être ou avoir pour décrire | Retrouver une personne à la gare grâce à sa description | Disponible |
 | | | Décrire un enfant perdu au poste d’accueil | Texte prêt |
 | | | Guider un portraitiste pour dessiner un visage | Texte prêt |
 | | | Identifier le témoin d’un incident sur une photo de groupe | Texte prêt |
