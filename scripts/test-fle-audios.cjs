@@ -155,6 +155,12 @@ test('Voix locales · piste intègre, étiquette de reprise et texte exact', () 
     const script=clip.kind==='co' && scripts[clip.units[0]].find(s=>s.src===clip.src)
     if (clip.kind==='co') {
       assert.equal(script?.titre,clip.label)
+      if(script.type==='Dialogue'){
+        assert.equal(clip.provider,'Kokoro et Piper')
+        assert.equal(clip.model,'kokoro-v1.0 et fr_FR-siwis-medium')
+        assert.equal(clip.voice,'ff_siwis et siwis')
+        assert.ok(script.texte.split('\n').every(line=>line.startsWith('— ')))
+      }
       assert.equal(comprehension(clip.src).code,'document.'+clip.code)
     }
     const text=script?.texte??clip.label

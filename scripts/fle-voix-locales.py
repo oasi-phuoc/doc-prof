@@ -5,6 +5,11 @@ rubberband. Fournir les deux fichiers fr_FR-siwis-medium.onnx et .onnx.json
 du paquet vits-piper-fr_FR-siwis-medium.tar.bz2 de sherpa-onnx (tts-models).
 Le texte reste en local. L'import se fait après écoute des MP3.
 
+Pour deux interlocutrices, installer aussi kokoro-onnx==0.4.9 et passer
+--kokoro DOSSIER qui contient kokoro-v1.0.onnx et voices-v1.0.bin de
+thewh1teagle/kokoro-onnx (model-files-v1.0). Utiliser --inverse pour inverser
+les rôles. Vérifier les noms, les heures et les nombres avant import.
+
   node scripts/fle-voix.mjs --kind co --list > /tmp/co.json
   python scripts/fle-voix-locales.py /tmp/co.json /tmp/fr_FR-siwis-medium.onnx /tmp/mp3 --ids ID1 ID2
   node scripts/fle-voix.mjs --kind co --import /tmp/mp3
@@ -59,7 +64,44 @@ def spoken(text):
     return text if text[-1] in ".?!" else text + "."
 
 
-def render(item, output, voice):
+def load_second_voice(directory):
+    from kokoro_onnx import Kokoro
+
+    options = onnxruntime.SessionOptions()
+    options.intra_op_num_threads = options.inter_op_num_threads = 1
+    session = onnxruntime.InferenceSession(
+        str(directory / "kokoro-v1.0.onnx"), sess_options=options, providers=["CPUExecutionProvider"]
+    )
+    return Kokoro.from_session(session, str(directory / "voices-v1.0.bin"))
+
+
+def dialogue(text, voice, second, inverse):
+    audio = []
+    for index, line in enumerate(text.splitlines()):
+        words = line.removeprefix("— ").strip().replace("’", "'").replace("«", "").replace("»", "")
+        words = words.replace("Maya", "Maïa").replace("Sofia ! Tu", "Sofia. Tu")
+        words = words.replace("numéro un ?", "numéro 1 ?").replace("une blouse ?", "une blouze ?")
+        if index % 2 == (0 if inverse else 1):
+            samples, rate = second.create(words, voice="ff_siwis", lang="fr-fr", trim=True)
+        else:
+            rate = voice.config.sample_rate
+            samples = np.concatenate([part.audio_float_array for part in voice.synthesize(words)])
+        if rate != 24000:
+            pcm = subprocess.run([
+                "ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(rate),
+                "-ac", "1", "-i", "-", "-ar", "24000", "-ac", "1", "-f", "f32le", "-",
+            ], input=samples.astype("float32").tobytes(), stdout=subprocess.PIPE, check=True)
+            samples = np.frombuffer(pcm.stdout, dtype="float32").copy()
+        peak = np.abs(samples).max()
+        if not np.isfinite(peak) or peak < 0.005:
+            raise ValueError(f"Réplique vide · {line}")
+        if audio:
+            audio.append(np.zeros(6200, dtype="float32"))
+        audio.append(samples * (0.72 / peak))
+    return np.concatenate(audio)
+
+
+def render(item, output, voice, second, inverse):
     text = item["text"]
     name = hashlib.sha256(text.encode()).hexdigest()[:20] + ".mp3"
     if name != item["name"]:
@@ -67,22 +109,29 @@ def render(item, output, voice):
     target = output / name
     if target.exists():
         raise FileExistsError(target)
-    rate = voice.config.sample_rate
-    audio = []
-    for part in voice.synthesize(spoken(text)):
-        if audio:
-            audio.append(np.zeros(int(rate * 0.18), dtype="float32"))
-        audio.append(part.audio_float_array)
-    samples = np.concatenate(audio)
-    peak = np.abs(samples).max()
-    if not np.isfinite(peak) or peak < 0.005:
-        raise ValueError(f"Piste vide · {item['id']}")
-    samples *= 0.75 / peak
+    if second:
+        rate = 24000
+        samples = dialogue(text, voice, second, inverse)
+    else:
+        rate = voice.config.sample_rate
+        audio = []
+        for part in voice.synthesize(spoken(text)):
+            if audio:
+                audio.append(np.zeros(int(rate * 0.18), dtype="float32"))
+            audio.append(part.audio_float_array)
+        samples = np.concatenate(audio)
+        peak = np.abs(samples).max()
+        if not np.isfinite(peak) or peak < 0.005:
+            raise ValueError(f"Piste vide · {item['id']}")
+        samples *= 0.75 / peak
     tags = {
         "title": item["label"], "genre": "Voix provisoire FLE", "status": "À remplacer",
         "artist": "Piper " + MODEL, "language": "fra", "provider": "Piper", "model": MODEL,
         "voice": "siwis", "speed": "0.7", "replacement": "ElevenLabs V4", "comment": CREDIT,
     }
+    if second:
+        tags.update(artist="Kokoro et Piper", provider="Kokoro et Piper",
+                    model="kokoro-v1.0 et fr_FR-siwis-medium", voice="ff_siwis et siwis")
     # Les lecteurs restent à vitesse normale. Le ralentissement n'est appliqué
     # qu'ici, avant les silences de début et de fin.
     filters = "rubberband=tempo=0.7:pitch=1,adelay=180:all=1,apad=pad_dur=0.32,asetpts=N/SR/TB"
@@ -105,19 +154,26 @@ def main():
     parser.add_argument("model", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--ids", required=True, nargs="+", help="Identifiants relus pour une narratrice.")
+    parser.add_argument("--kokoro", type=Path, help="Dossier de la seconde voix pour les dialogues.")
+    parser.add_argument("--inverse", action="store_true", help="Confier la première réplique à Kokoro.")
     args = parser.parse_args()
     rows = {r["id"]: r for r in json.loads(args.inventory.read_text(encoding="utf8"))}
-    # Le choix des textes reste éditorial. Les dialogues et les scènes à
-    # plusieurs voix ont besoin de prises distinctes.
+    # Les dialogues doivent avoir des répliques alternées, sans noms lus.
     for key in args.ids:
         row = rows[key]
-        if (not row["missing"] or row["kind"] not in ("mot", "titre", "co")
-                or row.get("dialogue") or "\n—" in row["text"]):
+        if not row["missing"] or row["kind"] not in ("mot", "titre", "co"):
+            parser.error(f"Piste indisponible · {key}")
+        if args.kokoro:
+            lines = row["text"].splitlines()
+            if not row.get("dialogue") or len(lines) < 2 or not all(s.startswith("— ") for s in lines):
+                parser.error(f"Dialogue à vérifier · {key}")
+        elif row.get("dialogue") or "\n—" in row["text"] or args.inverse:
             parser.error(f"Prise à une voix impossible · {key}")
     args.output.mkdir(parents=True, exist_ok=True)
     voice = load_voice(args.model)
+    second = load_second_voice(args.kokoro) if args.kokoro else None
     for key in args.ids:
-        render(rows[key], args.output, voice)
+        render(rows[key], args.output, voice, second, args.inverse)
 
 
 if __name__ == "__main__":

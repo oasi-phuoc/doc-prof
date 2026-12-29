@@ -55,12 +55,14 @@ let count=0
 function add(kind,item,name){
   const source=join(args.import,name)
   if(!existsSync(source))return
-  if(kind==='mission' || item.dialogue)throw Error('Deux voix à contrôler avant import · '+item.id)
+  if(kind==='mission')throw Error('Mission à contrôler avant import · '+item.id)
   const {format:{tags,duration}}=JSON.parse(execFileSync('ffprobe',['-v','error','-show_entries',
     'format=duration:format_tags','-of','json',source],{encoding:'utf8'}))
   const local=(tags.provider==='Kokoro' && tags.voice==='ff_siwis' && tags.model==='kokoro-v1.0')
     || (tags.provider==='Piper' && tags.voice==='siwis' && tags.model==='fr_FR-siwis-medium')
-  if(!local || !(+duration>0.5) || tags.title!==item.label || tags.status!=='À remplacer'
+  const pair=tags.provider==='Kokoro et Piper' && tags.model==='kokoro-v1.0 et fr_FR-siwis-medium'
+    && tags.voice==='ff_siwis et siwis'
+  if(!(item.dialogue?pair:local) || !(+duration>0.5) || tags.title!==item.label || tags.status!=='À remplacer'
     || tags.speed!=='0.7' || tags.replacement!=='ElevenLabs V4'){
     throw Error('Durée ou métadonnées invalides · '+source)
   }
