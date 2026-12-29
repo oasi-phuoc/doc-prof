@@ -2,15 +2,13 @@ import { PhraseOrderBlock } from '@/components/item-view/phrase'
 import { phraseOrderItem } from '@/francais/phrase'
 import { greetingPhrases } from '../salutations'
 import { createRng } from '@/math/rng'
-import type { PhraseCategory, PhraseToken } from '@/math/types'
+import type { PhraseToken } from '@/math/types'
 import type { Training } from './catalogue'
 import type { Card } from './lexique'
 import patterns from './classes-mots.json'
 
-export const classes:Record<string,PhraseCategory> = {
-  p:'pronom',v:'verbe',n:'nom',d:'determinant',a:'adjectif',r:'adverbe',
-  s:'preposition',c:'conjonction',x:'negation',i:'interjection',
-}
+import { classes } from './word-classes'
+export { classes }
 const byWord = new Map(Object.entries(patterns))
 
 // Une classe par mot dans chaque exemple, dans l’ordre des phrases de la banque.

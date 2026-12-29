@@ -1,4 +1,5 @@
-import type { GreetingPage } from './salutations'
+import { classes } from './entrainement/word-classes'
+import { greetingPhrases, type GreetingPage } from './salutations'
 import type { Pool } from './comprehension/questions'
 import { createRng, shuffle } from '@/math/rng'
 import type { PhraseCategory } from '@/math/types'
@@ -175,6 +176,14 @@ export const sentences:[string,Token[]][] = [
   ['Et toi ?',[['Et','conjonction'],['toi','pronom']]],
   ['Merci, Madame !',[['Merci','interjection'],['Madame','nom']]],
 ]
+// Les exemples du lexique partagent la même banque. Matin et soir reprennent
+// déjà les exemples de bonjour et bonsoir.
+for (const [word,[pattern,codes]] of Object.entries(greetingPhrases)) {
+  const sentence=pattern.replace('~',word.replace(/^le /,''))
+  if (sentences.some(([s])=>s===sentence)) continue
+  const words=sentence.match(/[\p{L}]+/gu)!
+  sentences.push([sentence,words.map((w,i)=>[w,classes[codes[i]]])])
+}
 
 // Chaque illustration représente une seule scène de la banque de cartes FLE.
 // La réplique et la réponse donnent la relation, même sans voir les détails de l’image.
@@ -247,7 +256,7 @@ export function completionSet(seed:number,quantity=3) {
 }
 
 const ranges:Partial<Record<GreetingPage,[number,number]>> = {
-  observer:[5,expressionCount],relier:[6,expressionCount],ordre:[sentences.length,sentences.length],
+  observer:[5,expressionCount],relier:[10,expressionCount],ordre:[7,sentences.length],
   completer:[3,polite.length+friendly.length],pronom:[exchangeCapacity,exchanges.length],
   choisirSujet:[subjectChoices.length,subjectChoices.length],ecrireSujet:[subjectChoices.length,subjectChoices.length],remplacerSujet:[7,subjectReplacements.length],
 }

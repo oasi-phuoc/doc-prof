@@ -22,7 +22,7 @@ export function SubjectPractice({replace,write,seed,quantity,correction}:{write:
   return <>
     <Consigne text={write?'Complétez chaque phrase avec le pronom sujet.':'Soulignez le pronom sujet qui convient.'}/>
     <div className="gs-subjects">{rows.map(([cue,sentence,answer],i)=>{
-      const others=shuffle(rng,choices.map(c=>c[2]).filter(p=>p!==answer && p!=='J’' && !(p==='Je' && answer==='J’')))
+      const others=shuffle(rng,[...new Set(choices.map(c=>c[2]).filter(p=>p!==answer && p!=='J’' && !(p==='Je' && answer==='J’')))])
       const options=shuffle(rng,[answer,...others.slice(0,2)])
       return <section key={cue}>
         <b className="fle-num">{i+1}.</b><span>{names(cue)}</span>

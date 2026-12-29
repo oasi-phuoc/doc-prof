@@ -2,7 +2,7 @@ export const greetingTopic = 'fle-a1-l01'
 export const greetingUnit = 'salutations'
 export const greetingPages = [
   ['lexique', 'Dire bonjour et au revoir', 'Vocabulaire'],
-  ['politesse', 'La politesse · Tu ou vous ?', 'Grammaire'],
+  ['politesse', 'La politesse', 'Grammaire'],
   ['observer', 'Comparer deux dialogues', 'Grammaire'],
   ['relier', 'Relier les expressions aux personnes', 'Grammaire'],
   ['ordre', 'Remettre les mots dans l’ordre', 'Grammaire'],
@@ -43,15 +43,15 @@ export function greetingExercise(id: string) {
 export const greetingWords = [
   ['bonjour', 'Je salue une personne dans la journée.', 'bonjour'],
   ['bonsoir', 'Je salue une personne le soir.', 'bonsoir'],
+  ['monsieur', 'Je parle poliment à un homme.', 'monsieur'],
   ['salut', 'Je dis bonjour ou au revoir à un ami.', 'salut'],
   ['au revoir', 'Je pars. Je peux le dire à tout le monde.', 'revoir'],
-  ['monsieur', 'Je parle poliment à un homme.', 'monsieur'],
   ['madame', 'Je parle poliment à une femme.', 'madame'],
   ['merci', 'Je le dis quand une personne m’aide.', 'merci'],
   ['bien', 'Je vais très … !', 'bien'],
+  ['le matin', 'C’est le début de la journée.', 'matin'],
   ['oui', 'Je suis d’accord.', 'oui'],
   ['non', 'Je ne suis pas d’accord.', 'non'],
-  ['le matin', 'C’est le début de la journée.', 'matin'],
   ['le soir', 'C’est la fin de la journée.', 'soir'],
 ].map(([word, clue, id]) => ({word, clue, literal:true, image:'/lib/images/grammaire/fle/salutations/'+id+'.webp'}))
 

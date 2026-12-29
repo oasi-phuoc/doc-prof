@@ -61,7 +61,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   const types = fleTypes.filter(t => t.topic === topic && unitFor(t) === unit)
   const anchor = types[0]!
   if (unit === greetingUnit && lesson !== 'B1') {
-    const items: FleOption[] = types.map(type => ({
+    const items: FleOption[] = types.filter(t=>t.kind!=='page' || t.greeting!=='conversation').map(type => ({
       id: type.id, type, label: type.label, category: type.category,
       section: type.category === 'Vocabulaire' ? pages : type.kind==='page' && subjectPage(type.greeting) ? 'Les pronoms sujets' : 'Tu et vous',
       ...(type.category === 'Vocabulaire' ? {label:'J’apprends les mots',options:{part:'lexique' as const,view:'lexique' as const}}
@@ -76,7 +76,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     const training = {subject:'vocabulaire',sequence:'a1'} as const
     const available = new Set(trainingPlan(words,training,unit).flatMap(s=>s.session!.tasks.map(t=>t.id)))
     for (const [stage,tasks] of progression) for (const [id] of tasks) {
-      if (!available.has(id) || [27,28,29,33,34].includes(id)) continue
+      if (!available.has(id) || [27,28,29,31,32,33,34,38].includes(id)) continue
       items.push({id:'vocabulaire-'+id,label:exerciseTitle('vocabulaire',id),stage,category:'Vocabulaire',section:'Exercices',type:anchor,
         options:{part:'vocabulaire',training:{...training,ids:[id]}}})
     }
@@ -84,7 +84,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     for (const [id, [category, label]] of Object.entries(greetingExercises)) {
       // Les anciens compléments sont toujours lisibles dans une fiche enregistrée.
       if (id==='gram-ex-b2-curriculum-a' && block.exerciseType!==id) continue
-      if (id==='gram-ex-b2-curriculum-o' && available.has(38) && block.exerciseType!==id) continue
+      if (id==='gram-ex-b2-curriculum-o' && block.exerciseType!==id) continue
       if ((category==='Grammaire' || category==='Communication') && block.exerciseType!==id) continue
       const supplement = supplements.find(entry => entry.type.id === id)!
       const section = category === 'Vocabulaire' ? 'Les salutations' : category === 'Grammaire'

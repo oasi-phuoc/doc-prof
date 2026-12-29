@@ -1,6 +1,6 @@
 import type { Lecture, Question } from './lectures/bank'
 import type { Ecrit } from './ecriture/bank'
-import { roleImage } from './salutations-bank'
+import { discussions, roleImage } from './salutations-bank'
 
 type Support = {
   title:string, art:string, alt:string, turns:string[], extra:string[],
@@ -80,9 +80,19 @@ const texts:Support[]=[
 ]
 export const greetingReadings:Lecture[]=texts.map(({title,turns,extra,questions})=>
   [title,turns.join('\n'),[...turns,...extra].join('\n'),...questions])
+export const firstDiscussion=greetingReadings.length
+const speakers=[['Sara','Paul'],['Léa','Nora'],['Vendeur','Cliente']]
+discussions.forEach(([title,,turns,questions],index)=>{
+  const text=turns.map((line,i)=>speakers[index][i%2]+' — '+line).join('\n')
+  greetingReadings.push([title,text,text,...questions.map(([prompt,answer,a,b,c]):Question=>[prompt,answer,a[0],b[0],c[0]])])
+})
 export const greetingWriting:Ecrit[]=texts.map(({title,turns,extra,task,example,advanced,model})=>
   [title,turns.join('\n'),[...turns,...extra].join('\n'),task,example,advanced,model])
 export function greetingArt(index:number):[string,string] {
+  if (index>=firstDiscussion) {
+    const [title,art]=discussions[index-firstDiscussion]
+    return [roleImage(art),title]
+  }
   const {art,alt}=texts[index]
   return [roleImage(art),alt]
 }

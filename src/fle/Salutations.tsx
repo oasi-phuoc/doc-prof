@@ -39,14 +39,14 @@ export function GreetingSheet({face,words,lexiconHeading}:{face:Face;words:Word[
     check={['Je choisis les mots pour saluer et partir.', 'Je choisis entre « tu » et « vous ».',
       'Je reconnais une salutation à l’oral.', 'Je comprends un petit dialogue écrit.',
       'Je demande des nouvelles et je réponds.', 'J’écris un message à un ami ou à mon professeur.']}
-    grammar="Tu ou vous ? Les pronoms sujets." phrases={conversations.map(c=>[c.title,c.register.toLowerCase(),c.hello+' '+c.question])}/>
+    grammar="La politesse et les pronoms sujets." phrases={conversations.map(c=>[c.title,c.register.toLowerCase(),c.hello+' '+c.question])}/>
 }
 
 function Order({seed,correction,quantity}:{seed:number,correction:boolean,quantity?:number}) {
   const rng=createRng(seed)
   return <>
     <Consigne text="Remettez les mots et les signes dans l’ordre. Écrivez chaque phrase."/>
-    <div className="gs-order">{shuffle(rng,sentences).slice(0,quantity).map(([answer,words],i)=>{
+    <div className="gs-order">{shuffle(rng,sentences).slice(0,quantity??7).map(([answer,words],i)=>{
       const tokens=words.map(([text,category,joinBefore])=>({text,category,joinBefore}))
       const shuffled=shuffle(rng,tokens)
       if(shuffled.every((t,j)=>t===tokens[j])) shuffled.reverse()
@@ -118,7 +118,7 @@ export function Salutations({page,correction,seed=0,quantity,index=0,selection}:
   return <article className="fle-activity fle-dossier" lang="fr" data-unit="salutations" data-step={step} data-greeting={page}>
     {page==='sujets' && <SubjectTheory index={index}/>}
     {(page==='choisirSujet' || page==='ecrireSujet' || page==='remplacerSujet') && <SubjectPractice write={page==='ecrireSujet'} quantity={quantity} replace={page==='remplacerSujet'} seed={seed} correction={correction}/>}
-    {page==='politesse' && <GrammarTheory chunk title="Tu ou vous ?"
+    {page==='politesse' && <GrammarTheory chunk title="La politesse"
       rule={<>Avec un professeur, je dis <b>vous</b>. C’est le registre <b>formel</b>.<br/>
         Dire « vous » à une personne, c’est le <b>vouvoiement</b>.<br/>
         Avec un ami, je dis <b>tu</b>. C’est le registre <b>informel</b>.<br/>
@@ -137,7 +137,7 @@ export function Salutations({page,correction,seed=0,quantity,index=0,selection}:
           <figcaption>{c.title}</figcaption>
           <img src={'/lib/images/grammaire/fle/salutations/'+c.image+'.webp'} alt={c.title}/>
         </figure>)}</div>
-        <div>{expressions(seed,quantity??6).map(({line,key})=>
+        <div>{expressions(seed,quantity??10).map(({line,key})=>
           <p key={line}>{line} {correction && <b className="fd-key">{key==='AB'?'Les deux':key==='A'?'Professeur':'Ami'}</b>}</p>)}</div>
       </div>
     </>}
