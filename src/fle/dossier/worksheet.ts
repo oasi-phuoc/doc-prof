@@ -1,4 +1,4 @@
-import { documentsFor } from '../co/media'
+import { listeningOrder } from '../co/media'
 import { notions } from '../theorie'
 import { originRange } from '../grammaire/origine'
 import { etreRange } from '../grammaire/etre'
@@ -247,8 +247,8 @@ export function redrawDossier(options: Options, seed: number, trackCount: number
   }
   const single = options.training?.subject!=='vocabulaire' && !options.step && target?.startsWith('fle:') ? target.slice(4) : undefined
   if(options.coMode==='document'){
-    const total=documentsFor(unit).length
-    const track=((options.track??0)+1+Math.abs(seed)%Math.max(1,total-1))%total
+    const available=listeningOrder(unit,options.track)
+    const track=available[1+Math.abs(seed)%Math.max(1,available.length-1)] ?? available[0]
     return {...options,track,questions:undefined,draw:seed,draws:undefined}
   }
   if (options.coMode==='scenes' || options.origin || options.etre || options.greeting || unit==='salutations' && options.part==='CO') {

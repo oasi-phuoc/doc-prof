@@ -1,3 +1,5 @@
+import supplements from './supplements.json'
+
 // Chaque liste associe des documents complets et des scènes prioritaires aux sous-thèmes.
 const groups=[
   {units:'salutations identite nationalites', documents:[106, 278, 274, 219, 36, 276, 277], scenes:[19, 35, 110, 113]},
@@ -48,5 +50,13 @@ const groups=[
   {units:'fle-b1-l15', documents:[139, 123, 134, 214], scenes:[135, 6]},
   {units:'fle-b1-communication', documents:[44, 144, 79, 202], scenes:[19, 113]},
 ]
+// Une feuille enregistrée utilise la position de la piste. Garder la sélection
+// historique en tête et ajouter les supports propres à chaque sous-thème à la suite.
 const byUnit=new Map(groups.flatMap(group=>group.units.split(' ').map(unit=>[unit,group] as const)))
-export const listeningTopics=(unit:string)=>byUnit.get(unit) ?? groups[0]
+for (const extra of supplements) {
+  for (const unit of extra.units.split(' ')) {
+    const group=byUnit.get(unit)!
+    byUnit.set(unit,{...group,documents:[...group.documents,...extra.documents]})
+  }
+}
+export const listeningTopics=(unit:string)=>byUnit.get(unit) ?? byUnit.get('salutations')!

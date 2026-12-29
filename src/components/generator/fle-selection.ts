@@ -5,7 +5,7 @@ import { fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activ
 import { readingBank, readingFormats, type formats } from '@/fle/lectures/bank'
 import { scenarioCount } from '@/fle/scenarios/count'
 import { fleResources } from '@/fle/generate'
-import { documentsFor } from '@/fle/co/media'
+import { documentsFor, listeningOrder } from '@/fle/co/media'
 import { listeningTracks } from '@/grammaire/theory/fle/banks'
 import { fleTypeDefaults, lessonTopic } from '@/fle/curriculum'
 import { dossierSteps } from '@/fle/dossier/worksheet'
@@ -218,12 +218,10 @@ export function comprehensionPicks(menu:FleMenu, block:ExerciseBlock, skill:NonN
           else picks.push({id})
         }
       } else {
-        const available = documentsFor(menu.unit || menu.topic)
-        available.forEach((_,i)=>{
-          const start = block.fleDossier?.coMode==='document' ? block.fleDossier.track ?? 0 : 0
-          const track = ((start < available.length ? start : 0) + i) % available.length
-          add({id,track},[available[track].src])
-        })
+        const unit = menu.unit || menu.topic
+        const available = documentsFor(unit)
+        const start = block.fleDossier?.coMode==='document' ? block.fleDossier.track : undefined
+        for (const track of listeningOrder(unit,start)) add({id,track},[available[track].src])
       }
       continue
     }

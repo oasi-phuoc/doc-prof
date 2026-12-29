@@ -14,3 +14,40 @@ export const oralLabels={
   CO:'Compréhension orale · Type 1 · Document et questions',
   CO2:'Compréhension orale · Type 2 · Quatre dialogues en images',
 }
+
+// Certains supports existent comme piste de grammaire et comme extrait TCF.
+// Leur code reste valable pour la réimpression, mais dans une nouvelle série
+// un même échange ne compte qu’une fois, quelle que soit sa prise de son.
+const sameContent=new Map<number,number>([
+  [17,2],[18,5],[27,7],[35,8],[39,0],[41,4],[51,16],[55,6],[111,28],
+  [152,13],[170,38],[177,141],[178,30],[205,25],[210,158],[245,209],
+  [246,36],[249,234],[255,29],[264,240],[266,257],[270,104],[274,106],
+  [277,190],[278,276],[281,233],[311,37],[318,189],[326,50],[356,52],
+  [409,3],[411,241],[547,175],[700,113],
+])
+
+// Conserver les index absolus, y compris quand le premier document demandé
+// correspond à une ancienne piste. Alterner les formats à chaque tour.
+export function listeningOrder(unit:string,track=0) {
+  const bank=documentsFor(unit)
+  const first=bank[track] ? track : 0
+  const seen=new Set<number>()
+  const byGenre=new Map<string,number[]>()
+  for (let offset=0;offset<bank.length;offset++) {
+    const index=(first+offset)%bank.length
+    const {code,genre}=bank[index]
+    const content=sameContent.get(code) ?? code
+    if (seen.has(content)) continue
+    seen.add(content)
+    const group=byGenre.get(genre) ?? []
+    group.push(index)
+    byGenre.set(genre,group)
+  }
+  const result:number[]=[]
+  while (result.length<seen.size) {
+    for (const group of byGenre.values()) {
+      if (group.length) result.push(group.shift()!)
+    }
+  }
+  return result
+}

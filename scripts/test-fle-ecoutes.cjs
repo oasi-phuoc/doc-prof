@@ -4,7 +4,7 @@ const { root, load } = require('./gattegno-loader.cjs')
 const { fleTypes } = load(root + '/src/fle/catalog')
 const { fleMenu } = load(root + '/src/fle/activity-menu')
 const { vocabulary, wordBank } = load(root + '/src/fle/dossier/parcours')
-const { documentsFor } = load(root + '/src/fle/co/media')
+const { documentsFor, listeningOrder, recordings } = load(root + '/src/fle/co/media')
 const { documentPool } = load(root + '/src/fle/co/document')
 const { audioGroup } = load(root + '/src/fle/vocabulaire/groupe')
 const { listeningSet } = load(root + '/src/fle/listening-set')
@@ -14,6 +14,20 @@ const { buildWorksheets } = load(root + '/src/math/generate')
 const { limits } = load(root + '/src/fle/entrainement/progression')
 const { describe } = load(root + '/src/fle/entrainement/lexique')
 const checked = new Set(), documents = new Set()
+const formats = ['Dialogue','Annonce','Présentation et récit','Émission de radio','Publicité','Message vocal','Consignes']
+const coverage = []
+let questions=0
+// Conserver l’ordre des pistes historiques et les restaurer même si leur
+// contenu figure dans une autre source sonore.
+const original=documentsFor('salutations').slice(0,7).map(d=>d.code)
+assert.deepEqual(original,[106,278,274,219,36,276,277])
+for (const start of [0,1,2,5]) {
+  const indices=listeningOrder('salutations',start)
+  assert.equal(indices[0],start)
+  assert.equal(indices.filter(i=>i===1 || i===5).length,1)
+  assert.equal(indices.filter(i=>i===0 || i===2).length,1)
+}
+
 for (const activity of fleTypes) {
   const domain=activity.topic.slice(0,6)
   const block={...defaultPage(domain),topic:activity.topic,exerciseType:activity.id}
@@ -27,11 +41,24 @@ for (const activity of fleTypes) {
   assert.deepEqual(pages.map(p=>selectionFor(domain,p).current.id),['CO','CO2'],unit)
   const sheets=buildWorksheets(pages,42)
   assert.deepEqual(sheets.map(p=>p.items[0].flePage.dossier.options.coMode),['document','scenes'],unit)
-  for(const [i,{code,src}] of documentsFor(unit).entries()){
+  const bank=documentsFor(unit)
+  assert.ok(bank.every(d=>d && formats.includes(d.genre)),unit)
+  assert.equal(new Set(bank.map(d=>d.src)).size,bank.length,unit)
+  const indices=listeningOrder(unit)
+  const genres=indices.map(i=>bank[i].genre)
+  assert.ok(indices.length>=10,unit)
+  const count=new Set(genres).size
+  assert.ok(count>=3,unit)
+  assert.equal(new Set(genres.slice(0,count)).size,count,unit)
+  coverage.push({unit,total:indices.length,...Object.fromEntries(formats.map(f=>[f,genres.filter(g=>g===f).length]))})
+  for(const [i,{code,src}] of bank.entries()){
     if(documents.has(code))continue
     documents.add(code)
     const pool=documentPool(unit,i)
+    assert.equal(pool.key,'document.'+code)
     assert.ok(pool.questions.length>=4,unit)
+    questions+=pool.questions.length
+    assert.ok(pool.questions.every(q=>q.prompt && q.choices.length>=3 && q.choices.every(c=>c.text.trim())),src)
     assert.equal(pool.defaults.length,pool.questions.length)
     assert.ok(pool.questions.every(q=>q.answer && q.choices.filter(c=>c.correct).length===1),src)
     const tracks=audioGroup(pool.key).tracks
@@ -61,4 +88,13 @@ for (const activity of fleTypes) {
   }
 }
 assert.ok(audioGroup('dialogues.0134'))
-console.log(checked.size,'sous-thèmes et',documents.size,'documents vérifiés')
+assert.equal(recordings.size,documents.size)
+assert.equal(new Set([...recordings.values()].map(d=>d.src)).size,recordings.size)
+assert.ok(coverage.every(c=>c.Dialogue>0))
+if (process.argv.includes('--coverage')) console.table(coverage)
+console.log(checked.size,'sous-thèmes,',documents.size,'documents et',questions,'questions vérifiés')
+console.log('Documents distincts par sous-thème',Math.min(...coverage.map(row=>row.total)),'à',Math.max(...coverage.map(row=>row.total)))
+for (const format of formats) {
+  console.log(format,coverage.filter(row=>row[format]>0).length,'sous-thèmes couverts, dont',
+    coverage.filter(row=>row[format]>=10).length,'avec au moins 10 documents')
+}

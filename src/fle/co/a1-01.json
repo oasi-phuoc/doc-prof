@@ -8,39 +8,57 @@
       "questions": [
         [
           "Quel objet a été trouvé ?",
-          "Un portefeuille"
+          "Un portefeuille",
+          "Un sac",
+          "Un parapluie"
         ],
         [
           "De quelle couleur est-il ?",
-          "Bleu"
+          "Bleu",
+          "Noir",
+          "Rouge"
         ],
         [
           "Quel nom complet entend-on ?",
-          "Nadia Perrin"
+          "Nadia Perrin",
+          "Nadia Martin",
+          "Nadine Perrin"
         ],
         [
           "Où doit-elle aller ?",
-          "À l’accueil"
+          "À l’accueil",
+          "À la sortie",
+          "À la gare"
         ],
         [
           "Jusqu’à quelle heure Paul attend-il ?",
-          "Dix-neuf heures"
+          "Dix-neuf heures",
+          "Dix-sept heures",
+          "Seize heures"
         ],
         [
           "Où a-t-on trouvé le portefeuille ?",
-          "Dans le vestiaire de la piscine"
+          "Dans le vestiaire de la piscine",
+          "Dans le vestiaire de l’école",
+          "Dans le bus"
         ],
         [
           "Que contient-il ?",
-          "Une carte"
+          "Une carte",
+          "Une photo",
+          "Une clé"
         ],
         [
           "Quel responsable faut-il demander ?",
-          "Paul"
+          "Paul",
+          "Léo",
+          "Marc"
         ],
         [
           "Quelle information faut-il donner pour reprendre ses affaires ?",
-          "Date de naissance"
+          "Date de naissance",
+          "Adresse",
+          "Numéro de téléphone"
         ]
       ]
     },
@@ -87,43 +105,63 @@
       "questions": [
         [
           "Quel est le nom de famille de Hawa ?",
-          "Diallo"
+          "Diallo",
+          "Diarra",
+          "Dupont"
         ],
         [
           "Quel âge a-t-elle ?",
-          "Vingt-neuf ans"
+          "Vingt-neuf ans",
+          "Dix-neuf ans",
+          "Trente-neuf ans"
         ],
         [
           "Où vit-elle maintenant ?",
-          "À Neuchâtel"
+          "À Neuchâtel",
+          "À Genève",
+          "À Lausanne"
         ],
         [
           "Avec qui habite-t-elle ?",
-          "Sœur"
+          "Sœur",
+          "Mère",
+          "Cousine"
         ],
         [
           "Pourquoi suit-elle ce cours ?",
-          "Apprendre à écrire des messages aux clients"
+          "Apprendre à écrire des messages aux clients",
+          "Apprendre à lire les prix",
+          "Apprendre à compter"
         ],
         [
           "Quel est son prénom ?",
-          "Hawa"
+          "Hawa",
+          "Anna",
+          "Linda"
         ],
         [
           "Où habitait-elle avant ?",
-          "À Bienne"
+          "À Bienne",
+          "À Berne",
+          "À Bâle"
         ],
         [
           "Depuis quel jour vit-elle ici ?",
-          "Depuis samedi"
+          "Depuis samedi",
+          "Depuis lundi",
+          "Depuis vendredi"
         ],
         [
           "Quelle langue parle-t-on à la maison ?",
-          "Le français"
+          "Le français",
+          "L’anglais",
+          "L’italien"
         ],
         [
           "Où travaille-t-elle le matin ?",
-          "À la boulangerie"
+          "À la boulangerie",
+          "À la poste",
+          "À la pharmacie"
         ]
       ]
     },
@@ -135,39 +173,57 @@
       "questions": [
         [
           "Quel est le prénom du joueur ?",
-          "Ali"
+          "Ali",
+          "Eli",
+          "Sami"
         ],
         [
           "Quel est son nom de famille ?",
-          "Ben Salem"
+          "Ben Salem",
+          "Ben Ali",
+          "Ben Saïd"
         ],
         [
           "Où habite-t-il ?",
-          "À Morges"
+          "À Morges",
+          "À Nyon",
+          "À Bulle"
         ],
         [
           "Comment vient-il ?",
-          "À vélo"
+          "À vélo",
+          "En train",
+          "En bus"
         ],
         [
           "Quelles langues parle-t-il ?",
-          "En français ou en arabe"
+          "En français ou en arabe",
+          "En allemand ou en français",
+          "En arabe ou en italien"
         ],
         [
           "En combien de mots s’écrit son nom de famille ?",
-          "Deux mots"
+          "Deux mots",
+          "Un seul mot",
+          "Trois mots"
         ],
         [
           "Quel âge a-t-il ?",
-          "Dix-neuf ans"
+          "Dix-neuf ans",
+          "Dix-huit ans",
+          "Vingt ans"
         ],
         [
           "Quel est son rôle dans l’équipe ?",
-          "Gardien de but"
+          "Gardien de but",
+          "Entraîneur",
+          "Arbitre"
         ],
         [
           "Quand peut-on lui parler ?",
-          "Après le match"
+          "Après le match",
+          "Avant le match",
+          "Pendant le match"
         ]
       ]
     },
@@ -214,35 +270,51 @@
       "questions": [
         [
           "Qui laisse le message ?",
-          "Nouveau voisin"
+          "Nouveau voisin",
+          "Nouveau collègue",
+          "Ancien voisin"
         ],
         [
           "Quel est son nom de famille ?",
-          "Meyer"
+          "Meyer",
+          "Meunier",
+          "Mercier"
         ],
         [
           "Quel nom est encore sur la porte ?",
-          "Blanc"
+          "Blanc",
+          "Noir",
+          "Vert"
         ],
         [
           "À quel étage habite Nils ?",
-          "Au deuxième étage"
+          "Au deuxième étage",
+          "Au troisième étage",
+          "Au premier étage"
         ],
         [
           "Où laisser l’étiquette ?",
-          "Chez la concierge"
+          "Chez la concierge",
+          "À la poste",
+          "À la mairie"
         ],
         [
           "Quel est le prénom du voisin ?",
-          "Nils"
+          "Nils",
+          "Luc",
+          "Paul"
         ],
         [
           "De quel côté est son logement ?",
-          "À gauche"
+          "À gauche",
+          "À droite",
+          "Au milieu"
         ],
         [
           "Pour quoi doit-il épeler son nom ?",
-          "La boîte aux lettres"
+          "La boîte aux lettres",
+          "La porte du garage",
+          "La boîte aux clés"
         ]
       ]
     },
@@ -293,31 +365,45 @@
       "questions": [
         [
           "Quel voyageur cherche-t-on ?",
-          "Louis Marti"
+          "Louis Marti",
+          "Luc Martin",
+          "Louis Morel"
         ],
         [
           "Dans quelle gare est le groupe ?",
-          "Fribourg"
+          "Fribourg",
+          "Genève",
+          "Lausanne"
         ],
         [
           "Où doit-il rejoindre la guide ?",
-          "Au guichet trois"
+          "Au guichet trois",
+          "Au guichet cinq",
+          "Au guichet deux"
         ],
         [
           "Comment reconnaître la guide ?",
-          "Un foulard vert"
+          "Un foulard vert",
+          "Un foulard jaune",
+          "Un bonnet vert"
         ],
         [
           "Où va le train ?",
-          "Berne"
+          "Berne",
+          "Zurich",
+          "Bienne"
         ],
         [
           "Qui attend le voyageur à la gare ?",
-          "Votre groupe"
+          "Votre groupe",
+          "Votre famille",
+          "Vos amis"
         ],
         [
           "Quand le train part-il ?",
-          "Dans quinze minutes"
+          "Dans quinze minutes",
+          "Dans dix minutes",
+          "Dans trente minutes"
         ]
       ]
     },
@@ -368,35 +454,51 @@
       "questions": [
         [
           "Qui parle à la radio ?",
-          "Gabriel Rey"
+          "Gabriel Rey",
+          "Gabriel Roux",
+          "Gaston Rey"
         ],
         [
           "Comment ses amis l’appellent-ils ?",
-          "Gabi"
+          "Gabi",
+          "Gabou",
+          "Léo"
         ],
         [
           "De quelle ville vient-il ?",
-          "Sion"
+          "Sion",
+          "Sierre",
+          "Nyon"
         ],
         [
           "Quand peut-on l’écouter ?",
-          "Chaque vendredi soir"
+          "Chaque vendredi soir",
+          "Chaque samedi soir",
+          "Chaque vendredi matin"
         ],
         [
           "Qui va-t-il présenter ?",
-          "Les nouveaux habitants du quartier"
+          "Les nouveaux habitants du quartier",
+          "Les enfants de l’école",
+          "Les commerçants de la ville"
         ],
         [
           "Quelle radio entend-on ?",
-          "Radio Lac"
+          "Radio Lac",
+          "Radio Alpes",
+          "Radio Montagne"
         ],
         [
           "Quel âge a Gabriel ?",
-          "Trente-deux ans"
+          "Trente-deux ans",
+          "Vingt-deux ans",
+          "Quarante-deux ans"
         ],
         [
           "Que faut-il laisser pour participer ?",
-          "Prénom"
+          "Prénom",
+          "Âge",
+          "Adresse"
         ]
       ]
     }
@@ -445,39 +547,57 @@
       "questions": [
         [
           "Qui est Nora ?",
-          "Voisine"
+          "Voisine",
+          "Collègue",
+          "Amie"
         ],
         [
           "Où est-elle née ?",
-          "À Lyon"
+          "À Lyon",
+          "À Paris",
+          "À Lille"
         ],
         [
           "D’où viennent ses parents ?",
-          "De Turin"
+          "De Turin",
+          "De Milan",
+          "De Rome"
         ],
         [
           "Quelle est sa nationalité ?",
-          "Italienne"
+          "Italienne",
+          "Espagnole",
+          "Portugaise"
         ],
         [
           "Quelle langue parle-t-elle aux voisins ?",
-          "Français"
+          "Français",
+          "Allemand",
+          "Espagnol"
         ],
         [
           "À quel étage habite Nora ?",
-          "Troisième étage"
+          "Troisième étage",
+          "Premier étage",
+          "Quatrième étage"
         ],
         [
           "Dans quel pays est-elle née ?",
-          "En France"
+          "En France",
+          "En Suisse",
+          "En Italie"
         ],
         [
           "Où vit-elle maintenant ?",
-          "À Genève"
+          "À Genève",
+          "À Lausanne",
+          "À Fribourg"
         ],
         [
           "Quelle langue parle-t-elle avec ses parents ?",
-          "Italien"
+          "Italien",
+          "Anglais",
+          "Allemand"
         ]
       ]
     },
@@ -563,47 +683,69 @@
       "questions": [
         [
           "Quand arrivent les élèves ?",
-          "Ce soir"
+          "Ce soir",
+          "Ce matin",
+          "Demain soir"
         ],
         [
           "De quel pays vient Pablo ?",
-          "Chili"
+          "Chili",
+          "Pérou",
+          "Brésil"
         ],
         [
           "Quelle est la nationalité d’Eva ?",
-          "Portugaise"
+          "Portugaise",
+          "Espagnole",
+          "Brésilienne"
         ],
         [
           "De quelle ville part leur train ?",
-          "De Zurich"
+          "De Zurich",
+          "De Berne",
+          "De Nyon"
         ],
         [
           "Qui doit accueillir Eva ?",
-          "Tom"
+          "Tom",
+          "Max",
+          "Lucas"
         ],
         [
           "Qui laisse le message ?",
-          "Léa"
+          "Léa",
+          "Lina",
+          "Anne"
         ],
         [
           "Combien d’élèves arrivent ?",
-          "Deux"
+          "Deux",
+          "Trois",
+          "Quatre"
         ],
         [
           "De quelle ville vient Pablo ?",
-          "Santiago"
+          "Santiago",
+          "Lima",
+          "Bogota"
         ],
         [
           "Où vit Eva ?",
-          "Porto"
+          "Porto",
+          "Lisbonne",
+          "Madrid"
         ],
         [
           "Où Léa attend-elle Pablo ?",
-          "Près de la sortie"
+          "Près de la sortie",
+          "Devant la gare",
+          "Près du café"
         ],
         [
           "Que doit apporter Tom ?",
-          "Une pancarte"
+          "Une pancarte",
+          "Une valise",
+          "Une carte"
         ]
       ]
     },
@@ -615,43 +757,63 @@
       "questions": [
         [
           "De quelle nationalité est la mère ?",
-          "Suisse"
+          "Suisse",
+          "Belge",
+          "Française"
         ],
         [
           "Comment Sofia décrit-elle la nationalité de son père ?",
-          "Mon père est canadien"
+          "Mon père est canadien",
+          "Ma mère est canadienne",
+          "Mon grand-père est canadien"
         ],
         [
           "Combien de nationalités a Sofia ?",
-          "Deux"
+          "Deux",
+          "Un",
+          "Trois"
         ],
         [
           "Où va-t-elle en été ?",
-          "À Montréal"
+          "À Montréal",
+          "À Toronto",
+          "À Ottawa"
         ],
         [
           "Qui voyage avec elle cette année ?",
-          "Frère"
+          "Frère",
+          "Cousin",
+          "Oncle"
         ],
         [
           "Qui se présente ?",
-          "Sofia"
+          "Sofia",
+          "Sonia",
+          "Sophie"
         ],
         [
           "Où range-t-elle ses passeports ?",
-          "Dans une petite pochette"
+          "Dans une petite pochette",
+          "Dans mon portefeuille",
+          "Dans ma poche"
         ],
         [
           "En quelle saison part-elle ?",
-          "En été"
+          "En été",
+          "En hiver",
+          "Au printemps"
         ],
         [
           "Chez qui va-t-elle ?",
-          "Chez mes cousins"
+          "Chez mes cousins",
+          "Chez mes amis",
+          "Chez mes grands-parents"
         ],
         [
           "Quelle langue parle-t-elle là-bas ?",
-          "Français"
+          "Français",
+          "Allemand",
+          "Espagnol"
         ]
       ]
     },
@@ -698,39 +860,57 @@
       "questions": [
         [
           "Où est la fresque ?",
-          "Sur le mur de notre école"
+          "Sur le mur de notre école",
+          "Sur le mur de la gare",
+          "Sur le mur du musée"
         ],
         [
           "Qui a dessiné les montagnes ?",
-          "Yumi"
+          "Yumi",
+          "Yoko",
+          "Aya"
         ],
         [
           "Quel mot indique la nationalité de Karim ?",
-          "Tunisien"
+          "Tunisien",
+          "Marocain",
+          "Algérien"
         ],
         [
           "Qu’a-t-il ajouté ?",
-          "Les oiseaux"
+          "Les oiseaux",
+          "Les fleurs",
+          "Les bateaux"
         ],
         [
           "Que va peindre la classe ?",
-          "Le lac"
+          "Le lac",
+          "La forêt",
+          "Le fleuve"
         ],
         [
           "D’où vient Yumi ?",
-          "De Kyoto"
+          "De Kyoto",
+          "De Tokyo",
+          "De Séoul"
         ],
         [
           "Qu’a-t-elle dessiné ?",
-          "Les montagnes"
+          "Les montagnes",
+          "Les maisons",
+          "Les arbres"
         ],
         [
           "Où habitent les deux artistes ?",
-          "À Bâle"
+          "À Bâle",
+          "À Genève",
+          "À Berne"
         ],
         [
           "Quel jour reviennent-ils ?",
-          "Vendredi"
+          "Vendredi",
+          "Jeudi",
+          "Lundi"
         ]
       ]
     },
@@ -781,47 +961,69 @@
       "questions": [
         [
           "Où est Camille ?",
-          "À la patinoire"
+          "À la patinoire",
+          "Au stade",
+          "À la piscine"
         ],
         [
           "Quel mot indique la nationalité d’Olek ?",
-          "Polonais"
+          "Polonais",
+          "Suisse",
+          "Allemand"
         ],
         [
           "Avec qui arrive-t-il ?",
-          "Son frère"
+          "Son frère",
+          "Son ami",
+          "Son père"
         ],
         [
           "De quelle ville vient Milan ?",
-          "De Prague"
+          "De Prague",
+          "De Berlin",
+          "De Vienne"
         ],
         [
           "Quelle langue parlent-ils sur la glace ?",
-          "Anglais"
+          "Anglais",
+          "Italien",
+          "Allemand"
         ],
         [
           "Dans quelle ville se trouve la patinoire ?",
-          "Neuchâtel"
+          "Neuchâtel",
+          "Lausanne",
+          "Fribourg"
         ],
         [
           "Qui parle au micro ?",
-          "Camille"
+          "Camille",
+          "Cécile",
+          "Émilie"
         ],
         [
           "De quelle ville vient Olek ?",
-          "Varsovie"
+          "Varsovie",
+          "Cracovie",
+          "Budapest"
         ],
         [
           "Quel mot décrit la nationalité de Milan ?",
-          "Tchèque"
+          "Tchèque",
+          "Autrichien",
+          "Slovaque"
         ],
         [
           "Quand ont-ils cours ?",
-          "Après le match"
+          "Après le match",
+          "Avant le match",
+          "Ce matin"
         ],
         [
           "Quelle langue étudient-ils ?",
-          "Français"
+          "Français",
+          "Italien",
+          "Espagnol"
         ]
       ]
     }
@@ -870,39 +1072,57 @@
       "questions": [
         [
           "Quel est le métier de Benoît ?",
-          "Boulanger"
+          "Boulanger",
+          "Cuisinier",
+          "Vendeur"
         ],
         [
           "À quelle heure se réveille-t-il ?",
-          "Trois heures"
+          "Trois heures",
+          "Quatre heures",
+          "Cinq heures"
         ],
         [
           "Où travaille-t-il ?",
-          "À Vevey"
+          "À Vevey",
+          "À Nyon",
+          "À Sion"
         ],
         [
           "Que prépare-t-il en premier ?",
-          "Le pain"
+          "Le pain",
+          "Le café",
+          "Le fromage"
         ],
         [
           "Qui ouvre la boutique ?",
-          "Vendeuse"
+          "Vendeuse",
+          "Serveuse",
+          "Fleuriste"
         ],
         [
           "Quel est le prénom du boulanger ?",
-          "Benoît"
+          "Benoît",
+          "Bernard",
+          "Antoine"
         ],
         [
           "Que fait-il après le pain ?",
-          "Les croissants"
+          "Les croissants",
+          "Les tartes",
+          "Les biscuits"
         ],
         [
           "À quelle heure la boutique ouvre-t-elle ?",
-          "À sept heures"
+          "À sept heures",
+          "À huit heures",
+          "À six heures"
         ],
         [
           "Quand rentre-t-il chez lui ?",
-          "À midi"
+          "À midi",
+          "À dix heures",
+          "À quinze heures"
         ]
       ]
     },
@@ -914,39 +1134,57 @@
       "questions": [
         [
           "Pour quel jour cherche-t-on du personnel ?",
-          "Samedi"
+          "Samedi",
+          "Vendredi",
+          "Dimanche"
         ],
         [
           "Qui prépare le repas ?",
-          "Un cuisinier"
+          "Un cuisinier",
+          "Un serveur",
+          "Un vendeur"
         ],
         [
           "Où faut-il chercher les musiciens ?",
-          "À la gare"
+          "À la gare",
+          "À l’école",
+          "Au parc"
         ],
         [
           "À quelle heure part le bus ?",
-          "Neuf heures"
+          "Neuf heures",
+          "Huit heures",
+          "Dix heures"
         ],
         [
           "Qui faut-il demander ?",
-          "Fatima"
+          "Fatima",
+          "Farah",
+          "Yasmina"
         ],
         [
           "Combien de personnes cherche-t-on ?",
-          "Deux"
+          "Deux",
+          "Trois",
+          "Quatre"
         ],
         [
           "Pour qui faut-il préparer le repas ?",
-          "Artistes"
+          "Artistes",
+          "Clients",
+          "Visiteurs"
         ],
         [
           "Qui faut-il aller chercher ?",
-          "Les musiciens"
+          "Les musiciens",
+          "Les journalistes",
+          "Les voisins"
         ],
         [
           "Quand faut-il appeler ?",
-          "Avant jeudi"
+          "Avant jeudi",
+          "Avant mardi",
+          "Avant samedi"
         ]
       ]
     },
@@ -1001,39 +1239,57 @@
       "questions": [
         [
           "Quel âge a Sami ?",
-          "Trente ans"
+          "Trente ans",
+          "Vingt ans",
+          "Quarante ans"
         ],
         [
           "Quel était son métier avant ?",
-          "Serveur"
+          "Serveur",
+          "Chauffeur",
+          "Vendeur"
         ],
         [
           "Que fait-il maintenant ?",
-          "Jardinier"
+          "Jardinier",
+          "Boulanger",
+          "Coiffeur"
         ],
         [
           "Où travaille-t-il ?",
-          "Dans un parc"
+          "Dans un parc",
+          "Dans un magasin",
+          "Dans un bureau"
         ],
         [
           "Pourquoi aime-t-il ce travail ?",
-          "Il adore les plantes"
+          "Il adore les plantes",
+          "Il aime conduire",
+          "Il adore la cuisine"
         ],
         [
           "Comment s’appelle le frère ?",
-          "Sami"
+          "Sami",
+          "Samir",
+          "Malik"
         ],
         [
           "Dans quelle ville était son restaurant ?",
-          "À Genève"
+          "À Genève",
+          "À Lausanne",
+          "À Bienne"
         ],
         [
           "Près de quoi travaille-t-il maintenant ?",
-          "Au bord du lac"
+          "Au bord du lac",
+          "Près du stade",
+          "Devant la gare"
         ],
         [
           "Que fait-il le matin ?",
-          "Il arrose les fleurs"
+          "Il arrose les fleurs",
+          "Il nourrit les animaux",
+          "Il lave la voiture"
         ]
       ]
     },
@@ -1080,43 +1336,63 @@
       "questions": [
         [
           "Quel métier fait Mario ?",
-          "Livreur"
+          "Livreur",
+          "Vendeur",
+          "Chauffeur de bus"
         ],
         [
           "Où doit-il livrer les cartons ?",
-          "Salon de coiffure"
+          "Salon de coiffure",
+          "Boucherie",
+          "Boulangerie"
         ],
         [
           "Que contiennent les cartons ?",
-          "Shampoing"
+          "Shampoing",
+          "Savon",
+          "Parfum"
         ],
         [
           "Qui garde les cartons ?",
-          "Le fleuriste"
+          "Le fleuriste",
+          "Le facteur",
+          "Le voisin"
         ],
         [
           "Où est le bon de livraison ?",
-          "Dans la boîte aux lettres"
+          "Dans la boîte aux lettres",
+          "Dans la voiture",
+          "Sur le comptoir"
         ],
         [
           "Quel est le prénom du livreur ?",
-          "Mario"
+          "Mario",
+          "Marco",
+          "Paul"
         ],
         [
           "À qui laisse-t-il un message ?",
-          "Nina"
+          "Nina",
+          "Lina",
+          "Sara"
         ],
         [
           "Combien de cartons apporte-t-il ?",
-          "Trois"
+          "Trois",
+          "Deux",
+          "Quatre"
         ],
         [
           "Pourquoi les laisse-t-il ailleurs ?",
-          "Le salon est fermé"
+          "Le salon est fermé",
+          "La rue est fermée",
+          "La voiture est en panne"
         ],
         [
           "Jusqu’à quelle heure peut-on les prendre ?",
-          "Dix-huit heures"
+          "Dix-huit heures",
+          "Seize heures",
+          "Vingt heures"
         ]
       ]
     },
@@ -1163,35 +1439,51 @@
       "questions": [
         [
           "Où se passe le reportage ?",
-          "Sous le grand chapiteau à Sierre"
+          "Sous le grand chapiteau à Sierre",
+          "Au théâtre de Sion",
+          "Dans une salle de sport à Sierre"
         ],
         [
           "Quand commence le spectacle ?",
-          "Dans une heure"
+          "Dans une heure",
+          "Dans deux heures",
+          "Dans trente minutes"
         ],
         [
           "Combien de balles prépare Lise ?",
-          "Cinq"
+          "Cinq",
+          "Trois",
+          "Sept"
         ],
         [
           "Quel métier fait Hugo ?",
-          "Funambule"
+          "Funambule",
+          "Clown",
+          "Musicien"
         ],
         [
           "De quel instrument joue le musicien ?",
-          "Accordéon"
+          "Accordéon",
+          "Violon",
+          "Piano"
         ],
         [
           "Comment s’appelle la jongleuse ?",
-          "Lise"
+          "Lise",
+          "Lou",
+          "Alice"
         ],
         [
           "Quel objet lance-t-elle ?",
-          "Balles"
+          "Balles",
+          "Fleurs",
+          "Assiettes"
         ],
         [
           "Qui est sur un fil ?",
-          "Hugo"
+          "Hugo",
+          "Louis",
+          "Arthur"
         ]
       ]
     },
