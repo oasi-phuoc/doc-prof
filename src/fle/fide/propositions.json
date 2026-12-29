@@ -431,165 +431,75 @@
   },
   "salsaA2": {
     "grammar": "Remplacer un lieu par y dans une phrase simple",
-    "tasks": [
-      "Convaincre un ami de venir au cours d’essai",
-      "Vérifier si on peut venir sans partenaire",
-      "Trouver une salle pour répéter après le cours",
-      "Expliquer à un nouveau comment rejoindre le groupe"
-    ]
+    "tasks": []
   },
   "a2-l07": {
     "grammar": "Placer y pour éviter de répéter le lieu de rencontre",
-    "tasks": [
-      "Accueillir un habitué dans un nouveau café",
-      "Organiser une table pour débutants",
-      "Inviter un voisin à la prochaine rencontre",
-      "Demander à la bibliothèque d’y accueillir le groupe"
-    ]
+    "tasks": []
   },
   "preparatifsA2": {
     "grammar": "Répartir les préparatifs au futur simple",
-    "tasks": [
-      "Annoncer le déroulement de la soirée",
-      "Prévoir une solution si le traiteur annule",
-      "Organiser une surprise avec les invités",
-      "Planifier le rangement avant de rendre les clés"
-    ]
+    "tasks": []
   },
   "a2-l08": {
     "grammar": "Annoncer une réservation au futur simple",
-    "tasks": [
-      "Confirmer par écrit le matériel à réserver",
-      "Annoncer aux invités les conditions d’accès",
-      "Convenir du versement de la caution",
-      "Trouver une autre salle si la première est complète"
-    ]
+    "tasks": []
   },
   "venteLivresA2": {
     "grammar": "Relier deux phrases avec qui ou que",
-    "tasks": [
-      "Rédiger une annonce pour des livres à vendre",
-      "Recommander un roman selon les goûts du client",
-      "Identifier le livre réservé par téléphone",
-      "Sélectionner les invendus à donner à la bibliothèque"
-    ]
+    "tasks": []
   },
   "a2-l09": {
     "grammar": "Distinguer le sujet qui du complément que",
-    "tasks": [
-      "Chercher un bénévole qui maîtrise la matière",
-      "Expliquer les consignes qui posent problème",
-      "Choisir les exercices à reprendre ensemble",
-      "Laisser au prochain bénévole un bilan du travail"
-    ]
+    "tasks": []
   },
   "collecteA2": {
     "grammar": "Conjuguer se renseigner au passé composé",
-    "tasks": [
-      "Vérifier les textiles acceptés avant le tri",
-      "Orienter les habits abîmés vers la bonne filière",
-      "Préparer des étiquettes selon les consignes reçues",
-      "Expliquer au groupe pourquoi certains sacs sont refusés"
-    ]
+    "tasks": []
   },
   "a2-l10": {
     "grammar": "Demander si quelqu’un s’est renseigné sur un don",
-    "tasks": [
-      "Vérifier qui a contacté les associations",
-      "Proposer du matériel scolaire selon les besoins recensés",
-      "Organiser le dépôt après vérification des horaires",
-      "Trouver un autre bénéficiaire après un refus"
-    ]
+    "tasks": []
   },
   "menuVegetarienA2": {
     "grammar": "Distinguer une durée terminée d’une durée en cours",
-    "tasks": [
-      "Choisir un plat selon le temps de préparation",
-      "Expliquer au serveur ses habitudes alimentaires depuis un changement de régime",
-      "Comparer un ancien menu et les options disponibles aujourd’hui",
-      "Demander depuis quand le buffet végétarien est ouvert"
-    ]
+    "tasks": []
   },
   "a2-l11": {
     "grammar": "Situer la commande et le service dans le temps",
-    "tasks": [
-      "Choisir une formule selon le temps de pause",
-      "Signaler une longue attente depuis la commande",
-      "Demander le plat à emporter pour reprendre le travail",
-      "Organiser le service de deux groupes successifs"
-    ]
+    "tasks": []
   },
   "poterieA2": {
     "grammar": "Remplacer l’objet fabriqué par un pronom",
-    "tasks": [
-      "Guider un partenaire pour façonner un bol",
-      "Faire réparer une tasse avant la cuisson",
-      "Identifier les pièces à émailler",
-      "Organiser le retrait des créations après séchage"
-    ]
+    "tasks": []
   },
   "a2-l12": {
     "grammar": "Placer la, l’ ou les devant le verbe",
-    "tasks": [
-      "Expliquer comment mélanger deux couleurs",
-      "Retrouver les toiles exposées au mauvais endroit",
-      "Répartir les pinceaux avant l’atelier",
-      "Guider un partenaire pour nettoyer le matériel"
-    ]
+    "tasks": []
   },
   "saladeA2": {
     "grammar": "Remplacer la personne à qui on donne quelque chose",
-    "tasks": [
-      "Distribuer les portions selon les besoins des invités",
-      "Transmettre une recette à un ami absent",
-      "Demander à un voisin un ustensile et le lui rendre",
-      "Préparer une liste de courses pour chaque invité"
-    ]
+    "tasks": []
   },
   "a2-l13": {
     "grammar": "Choisir lui ou leur pour proposer une activité",
-    "tasks": [
-      "Recommander un jardin à une amie qui cherche du calme",
-      "Transmettre aux participants les règles du lieu",
-      "Négocier avec les voisins un horaire de visite tranquille",
-      "Envoyer aux absents une invitation pour une autre date"
-    ]
+    "tasks": []
   },
   "sentierA2": {
     "grammar": "Exprimer une condition avec si et une conséquence au futur",
-    "tasks": [
-      "Prévoir un retour à pied si le bateau est complet",
-      "Choisir un sentier selon l’heure d’arrivée",
-      "Fixer un lieu de secours si le groupe se sépare",
-      "Avertir le guide si un embarcadère ferme"
-    ]
+    "tasks": []
   },
   "a2-l14": {
     "grammar": "Prévoir une autre activité selon la météo",
-    "tasks": [
-      "Préparer un programme couvert en cas d’orage",
-      "Décider du matériel à emporter selon les prévisions",
-      "Organiser le séchage des affaires au camping",
-      "Prévenir les proches si le retour est retardé"
-    ]
+    "tasks": []
   },
   "gardeA2": {
     "grammar": "Donner une consigne médicale avec il faut que",
-    "tasks": [
-      "Transmettre à un proche les consignes du cabinet",
-      "Vérifier ce qu’il faut apporter à la consultation",
-      "Demander comment accéder au cabinet la nuit",
-      "Organiser un accompagnement selon les indications reçues"
-    ]
+    "tasks": []
   },
   "a2-l15": {
     "grammar": "Employer le subjonctif pour préparer une visite",
-    "tasks": [
-      "Demander comment préparer la première visite d’un enfant",
-      "Vérifier quels documents transmettre avant les soins",
-      "Organiser le retour avec un accompagnant",
-      "Faire préciser les consignes avant un contrôle"
-    ]
+    "tasks": []
   },
   "parcoursSanteA2": {
     "grammar": "Décrire une habitude sportive à l’imparfait",

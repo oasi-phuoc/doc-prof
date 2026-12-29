@@ -664,5 +664,131 @@
     {"id": "atelier-a2-l06-3", "title": "Proposer son aide sur un créneau libre", "question": "Quand pouvez-vous aider ?", "answer": "De quatorze à seize heures", "alternative": "Toute la matinée", "detail": "Je travaille avant midi"},
     {"id": "atelier-a2-l06-4", "title": "Faire préciser les conditions d’accès pour les enfants", "question": "À quelle condition les enfants peuvent-ils entrer ?", "answer": "Avec un adulte", "alternative": "Tout seuls", "detail": "Le comité demande un accompagnement"},
     {"id": "atelier-a2-l06-5", "title": "Demander l’autorisation de diffuser des photos", "question": "Quelles photos pouvons-nous publier ?", "answer": "Celles des personnes qui ont accepté", "alternative": "Toutes les photos", "detail": "Il faut demander leur accord"}
+  ],
+  "salsaA2": [
+    {"id": "atelier-salsaA2-1", "title": "S’inscrire à un cours de danse pour débutants", "question": "Quel cours convient si je n’ai jamais dansé ?", "answer": "La salsa du lundi", "alternative": "Le groupe avancé", "detail": "Le professeur reprend les pas de base"},
+    {"id": "atelier-salsaA2-2", "title": "Convaincre un ami de venir au cours d’essai", "question": "Pourquoi venir à la séance d’essai ?", "answer": "Pour découvrir la danse gratuitement", "alternative": "Pour passer un examen", "detail": "On peut choisir après la séance"},
+    {"id": "atelier-salsaA2-3", "title": "Vérifier si on peut venir sans partenaire", "question": "Dois-je venir avec quelqu’un ?", "answer": "On peut venir seul", "alternative": "Il faut venir à deux", "detail": "On change de partenaire pendant le cours"},
+    {"id": "atelier-salsaA2-4", "title": "Trouver une salle pour répéter après le cours", "question": "Où pouvons-nous répéter après la leçon ?", "answer": "Dans la petite salle", "alternative": "Dans la grande salle", "detail": "La chorale utilise la grande"},
+    {"id": "atelier-salsaA2-5", "title": "Expliquer à un nouveau comment rejoindre le groupe", "question": "Comment retrouver le groupe de danse ?", "answer": "Suivez les flèches au premier étage", "alternative": "Restez dans la cour", "detail": "Le cours est en salle trois"}
+  ],
+  "a2-l07": [
+    {"id": "atelier-a2-l07-1", "title": "Trouver un partenaire de conversation", "question": "Qui aimerait parler français avec moi ?", "answer": "Luc le mardi", "alternative": "Sara le lundi", "detail": "Luc est libre après le travail"},
+    {"id": "atelier-a2-l07-2", "title": "Accueillir un habitué dans un nouveau café", "question": "Qu’est-ce qui change pour les habitués ?", "answer": "Le café où on se retrouve", "alternative": "Le jour de la rencontre", "detail": "Notre ancienne adresse a fermé"},
+    {"id": "atelier-a2-l07-3", "title": "Organiser une table pour débutants", "question": "Comment aider les débutants à participer ?", "answer": "Préparer des questions courtes", "alternative": "Parler très vite", "detail": "Chacun doit pouvoir répondre"},
+    {"id": "atelier-a2-l07-4", "title": "Inviter un voisin à la prochaine rencontre", "question": "Quand aura lieu la prochaine rencontre ?", "answer": "Mercredi à dix-huit heures", "alternative": "Mardi à midi", "detail": "Le café nous garde une table"},
+    {"id": "atelier-a2-l07-5", "title": "Demander à la bibliothèque d’y accueillir le groupe", "question": "Quelle salle peut accueillir notre groupe de lecture ?", "answer": "La salle de réunion", "alternative": "La salle silencieuse", "detail": "Nous devons parler à voix haute"}
+  ],
+  "preparatifsA2": [
+    {"id": "atelier-preparatifsA2-1", "title": "Répartir les préparatifs d’un anniversaire", "question": "Qui s’occupe du gâteau ?", "answer": "Ma sœur", "alternative": "Mon frère", "detail": "Mon frère installe les tables"},
+    {"id": "atelier-preparatifsA2-2", "title": "Annoncer le déroulement de la soirée", "question": "Que fait-on après le repas ?", "answer": "On ouvre les cadeaux", "alternative": "On sert l’entrée", "detail": "Le gâteau vient après les cadeaux"},
+    {"id": "atelier-preparatifsA2-3", "title": "Prévoir une solution si le traiteur annule", "question": "Si le traiteur annule, que fait-on ?", "answer": "Chacun apporte un plat", "alternative": "On annule tout", "detail": "La cuisine est disponible"},
+    {"id": "atelier-preparatifsA2-4", "title": "Organiser une surprise avec les invités", "question": "Où attendre pour la surprise ?", "answer": "Dans la cuisine", "alternative": "Devant l’entrée", "detail": "Il ne faut pas se faire voir"},
+    {"id": "atelier-preparatifsA2-5", "title": "Planifier le rangement avant de rendre les clés", "question": "Quand faut-il commencer le rangement ?", "answer": "À vingt-deux heures", "alternative": "À minuit", "detail": "Les clés sont à rendre à vingt-trois heures"}
+  ],
+  "a2-l08": [
+    {"id": "atelier-a2-l08-1", "title": "Négocier les horaires de location d’une salle", "question": "Peut-on garder la salle une heure de plus ?", "answer": "Jusqu’à vingt-trois heures", "alternative": "Jusqu’à une heure du matin", "detail": "Les voisins demandent le calme ensuite"},
+    {"id": "atelier-a2-l08-2", "title": "Confirmer par écrit le matériel à réserver", "question": "Quel matériel réserver pour samedi ?", "answer": "Un micro et dix chaises", "alternative": "Un écran et six tables", "detail": "Nous organisons une lecture"},
+    {"id": "atelier-a2-l08-3", "title": "Annoncer aux invités les conditions d’accès", "question": "Comment les invités peuvent-ils entrer ?", "answer": "En montrant leur invitation", "alternative": "Sans justificatif", "detail": "Le gardien vérifie la liste"},
+    {"id": "atelier-a2-l08-4", "title": "Convenir du versement de la caution", "question": "Quand verser la caution ?", "answer": "À la signature", "alternative": "Après la fête", "detail": "La réservation en dépend"},
+    {"id": "atelier-a2-l08-5", "title": "Trouver une autre salle si la première est complète", "question": "Quelle autre salle est libre pour trente personnes ?", "answer": "La salle du Port", "alternative": "La salle des Lilas", "detail": "Les Lilas ne peut accueillir que vingt personnes"}
+  ],
+  "venteLivresA2": [
+    {"id": "atelier-venteLivresA2-1", "title": "Tenir un stand de livres d’occasion", "question": "À combien vendez-vous les romans ?", "answer": "Trois francs pièce", "alternative": "Dix francs pièce", "detail": "Ils sont déjà lus"},
+    {"id": "atelier-venteLivresA2-2", "title": "Rédiger une annonce pour des livres à vendre", "question": "Comment récupérer les livres de l’annonce ?", "answer": "Sur place samedi", "alternative": "Par la poste", "detail": "Le lot est trop lourd pour un colis"},
+    {"id": "atelier-venteLivresA2-3", "title": "Recommander un roman selon les goûts du client", "question": "Quel roman me conseillez-vous si j’aime les enquêtes ?", "answer": "Le mystère du lac", "alternative": "Une histoire d’amour", "detail": "Le personnage principal est détective"},
+    {"id": "atelier-venteLivresA2-4", "title": "Identifier le livre réservé par téléphone", "question": "Quel livre avez-vous réservé par téléphone ?", "answer": "Le guide des Alpes", "alternative": "Le guide des villes", "detail": "Mon nom est sur la couverture"},
+    {"id": "atelier-venteLivresA2-5", "title": "Sélectionner les invendus à donner à la bibliothèque", "question": "Quels invendus donner à la bibliothèque ?", "answer": "Les albums en bon état", "alternative": "Les cahiers remplis", "detail": "La bibliothèque cherche des livres pour enfants"}
+  ],
+  "a2-l09": [
+    {"id": "atelier-a2-l09-1", "title": "Demander une aide pour réviser un examen", "question": "Quand pourriez-vous m’aider à réviser ?", "answer": "Après le cours de jeudi", "alternative": "Pendant le test", "detail": "L’examen est vendredi"},
+    {"id": "atelier-a2-l09-2", "title": "Chercher un bénévole qui maîtrise la matière", "question": "Qui connaît bien les fractions ?", "answer": "Hugo", "alternative": "Lise", "detail": "Lise aide plutôt en français"},
+    {"id": "atelier-a2-l09-3", "title": "Expliquer les consignes qui posent problème", "question": "Quelle consigne faut-il expliquer ?", "answer": "Entourez deux réponses", "alternative": "Soulignez le titre", "detail": "Je ne sais pas combien de choix faire"},
+    {"id": "atelier-a2-l09-4", "title": "Choisir les exercices à reprendre ensemble", "question": "Quels exercices revoir ensemble ?", "answer": "Les trois derniers", "alternative": "Les deux premiers", "detail": "Je bloque sur les divisions"},
+    {"id": "atelier-a2-l09-5", "title": "Laisser au prochain bénévole un bilan du travail", "question": "Que reste-t-il à revoir avec le prochain bénévole ?", "answer": "La dernière question", "alternative": "Tout le chapitre", "detail": "Les quatre premières réponses sont justes"}
+  ],
+  "collecteA2": [
+    {"id": "atelier-collecteA2-1", "title": "Organiser une collecte de manteaux", "question": "Où déposer les manteaux ?", "answer": "Au centre de quartier", "alternative": "À l’école", "detail": "La collecte se tient samedi"},
+    {"id": "atelier-collecteA2-2", "title": "Vérifier les textiles acceptés avant le tri", "question": "Quels vêtements acceptez-vous ?", "answer": "Les habits propres et secs", "alternative": "Les vêtements mouillés", "detail": "Nous les distribuons directement"},
+    {"id": "atelier-collecteA2-3", "title": "Orienter les habits abîmés vers la bonne filière", "question": "Où envoyer les pantalons déchirés ?", "answer": "À l’atelier de réparation", "alternative": "Au stand des habits prêts", "detail": "Il faut les recoudre"},
+    {"id": "atelier-collecteA2-4", "title": "Préparer des étiquettes selon les consignes reçues", "question": "Quelle information mettre sur les étiquettes ?", "answer": "La taille et le type de vêtement", "alternative": "Le nom du donateur", "detail": "Les bénévoles trient par taille"},
+    {"id": "atelier-collecteA2-5", "title": "Expliquer au groupe pourquoi certains sacs sont refusés", "question": "Pourquoi refuser ces deux sacs ?", "answer": "Les vêtements sont humides", "alternative": "Les tailles sont petites", "detail": "La pluie est entrée dans les sacs"}
+  ],
+  "a2-l10": [
+    {"id": "atelier-a2-l10-1", "title": "Faire enlever un meuble à donner", "question": "Quand pouvez-vous enlever le meuble ?", "answer": "Samedi avant midi", "alternative": "Vendredi soir", "detail": "Il faut venir avec une camionnette"},
+    {"id": "atelier-a2-l10-2", "title": "Vérifier qui a contacté les associations", "question": "Qui a déjà appelé les associations ?", "answer": "Malika", "alternative": "Pierre", "detail": "Pierre a préparé la liste"},
+    {"id": "atelier-a2-l10-3", "title": "Proposer du matériel scolaire selon les besoins recensés", "question": "Quel matériel scolaire manque ?", "answer": "Des trousses et des règles", "alternative": "Des cartables", "detail": "Le groupe a déjà vingt sacs"},
+    {"id": "atelier-a2-l10-4", "title": "Organiser le dépôt après vérification des horaires", "question": "Quand déposer les dons au local ?", "answer": "Mercredi entre dix et onze heures", "alternative": "Dimanche matin", "detail": "Le local ferme à midi"},
+    {"id": "atelier-a2-l10-5", "title": "Trouver un autre bénéficiaire après un refus", "question": "Qui peut reprendre les chaises refusées ?", "answer": "La maison de quartier", "alternative": "Le premier magasin", "detail": "Elle ouvre un espace pour les jeunes"}
+  ],
+  "menuVegetarienA2": [
+    {"id": "atelier-menuVegetarienA2-1", "title": "Vérifier la composition d’un plat du jour", "question": "Que contient le plat du jour ?", "answer": "Des lentilles et du riz", "alternative": "Du poisson", "detail": "La recette est végétarienne"},
+    {"id": "atelier-menuVegetarienA2-2", "title": "Choisir un plat selon le temps de préparation", "question": "Quel plat est prêt en dix minutes ?", "answer": "La soupe", "alternative": "Le gratin", "detail": "Le gratin doit encore cuire une demi-heure"},
+    {"id": "atelier-menuVegetarienA2-3", "title": "Expliquer au serveur ses habitudes alimentaires depuis un changement de régime", "question": "Qu’avez-vous changé dans vos repas ?", "answer": "Je ne mange plus de viande", "alternative": "Je ne mange plus de pain", "detail": "Je préfère les légumes depuis janvier"},
+    {"id": "atelier-menuVegetarienA2-4", "title": "Comparer un ancien menu et les options disponibles aujourd’hui", "question": "Quelle option existe maintenant ?", "answer": "Un menu végétalien", "alternative": "Un menu unique", "detail": "Avant tous les plats contenaient du fromage"},
+    {"id": "atelier-menuVegetarienA2-5", "title": "Demander depuis quand le buffet végétarien est ouvert", "question": "Depuis quand le buffet est-il ouvert ?", "answer": "Depuis onze heures", "alternative": "Depuis midi", "detail": "Le premier groupe a déjà mangé"}
+  ],
+  "a2-l11": [
+    {"id": "atelier-a2-l11-1", "title": "Demander à être servi avant le départ du train", "question": "À quelle heure faut-il être servi ?", "answer": "Avant midi et quart", "alternative": "À midi et demi", "detail": "Le train part à midi et demi"},
+    {"id": "atelier-a2-l11-2", "title": "Choisir une formule selon le temps de pause", "question": "Quelle formule tient dans ma pause ?", "answer": "Le plat express", "alternative": "Le menu complet", "detail": "Je ne dispose que de vingt minutes"},
+    {"id": "atelier-a2-l11-3", "title": "Signaler une longue attente depuis la commande", "question": "Depuis combien de temps attendez-vous ?", "answer": "Depuis quarante minutes", "alternative": "Depuis quatre minutes", "detail": "La commande est partie à midi"},
+    {"id": "atelier-a2-l11-4", "title": "Demander le plat à emporter pour reprendre le travail", "question": "Comment voulez-vous votre repas maintenant ?", "answer": "Dans une boîte à emporter", "alternative": "Sur une assiette", "detail": "Je dois reprendre le travail"},
+    {"id": "atelier-a2-l11-5", "title": "Organiser le service de deux groupes successifs", "question": "Quel groupe servir en premier ?", "answer": "Les visiteurs de onze heures", "alternative": "Le groupe de treize heures", "detail": "Ils doivent repartir avant midi"}
+  ],
+  "poterieA2": [
+    {"id": "atelier-poterieA2-1", "title": "Réserver un atelier de poterie pour deux", "question": "Reste-t-il deux places à l’atelier ?", "answer": "Oui, samedi matin", "alternative": "Seulement vendredi soir", "detail": "Le prix inclut la terre"},
+    {"id": "atelier-poterieA2-2", "title": "Guider un partenaire pour façonner un bol", "question": "Comment commencer le bol ?", "answer": "Creuser le centre de la boule", "alternative": "Aplatir toute la boule", "detail": "Il faut garder un fond"},
+    {"id": "atelier-poterieA2-3", "title": "Faire réparer une tasse avant la cuisson", "question": "Que faut-il réparer avant la cuisson ?", "answer": "L’anse de la tasse", "alternative": "Le bord du bol", "detail": "Elle se détache"},
+    {"id": "atelier-poterieA2-4", "title": "Identifier les pièces à émailler", "question": "Quelles pièces faut-il émailler ?", "answer": "Les deux bols", "alternative": "Les trois assiettes", "detail": "Les assiettes sont déjà terminées"},
+    {"id": "atelier-poterieA2-5", "title": "Organiser le retrait des créations après séchage", "question": "Quand récupérer nos créations ?", "answer": "La semaine prochaine", "alternative": "Dès ce soir", "detail": "Elles doivent encore sécher"}
+  ],
+  "a2-l12": [
+    {"id": "atelier-a2-l12-1", "title": "Emprunter du matériel de peinture", "question": "Que puis-je emprunter pour peindre ?", "answer": "Deux pinceaux et une palette", "alternative": "Une toile neuve", "detail": "Je rapporte le matériel demain"},
+    {"id": "atelier-a2-l12-2", "title": "Expliquer comment mélanger deux couleurs", "question": "Comment obtenir du vert ?", "answer": "Mélanger du jaune et du bleu", "alternative": "Ajouter du rouge au jaune", "detail": "Commencez par le jaune"},
+    {"id": "atelier-a2-l12-3", "title": "Retrouver les toiles exposées au mauvais endroit", "question": "Où sont les paysages de la classe ?", "answer": "Dans le couloir du haut", "alternative": "À la réception", "detail": "Ils devaient être dans la galerie"},
+    {"id": "atelier-a2-l12-4", "title": "Répartir les pinceaux avant l’atelier", "question": "Comment distribuer les douze pinceaux ?", "answer": "Trois par groupe", "alternative": "Deux par groupe", "detail": "Il y a quatre groupes"},
+    {"id": "atelier-a2-l12-5", "title": "Guider un partenaire pour nettoyer le matériel", "question": "Que faire des pinceaux après la peinture à l’eau ?", "answer": "Les rincer puis les sécher", "alternative": "Les ranger encore sales", "detail": "Le chiffon est près du lavabo"}
+  ],
+  "saladeA2": [
+    {"id": "atelier-saladeA2-1", "title": "Organiser un repas avec les restes du frigo", "question": "Que préparer avec le riz et les légumes cuits ?", "answer": "Une salade de riz", "alternative": "Une tarte aux pommes", "detail": "Nous avons aussi du citron"},
+    {"id": "atelier-saladeA2-2", "title": "Distribuer les portions selon les besoins des invités", "question": "À qui donner la portion sans fromage ?", "answer": "À Nina", "alternative": "À Paul", "detail": "Nina ne mange pas de laitages"},
+    {"id": "atelier-saladeA2-3", "title": "Transmettre une recette à un ami absent", "question": "Que faut-il faire après avoir coupé les légumes ?", "answer": "Les ajouter au riz", "alternative": "Les jeter", "detail": "La sauce se met en dernier"},
+    {"id": "atelier-saladeA2-4", "title": "Demander à un voisin un ustensile et le lui rendre", "question": "Quand rendre le grand saladier ?", "answer": "Demain matin", "alternative": "La semaine prochaine", "detail": "Le voisin reçoit du monde demain soir"},
+    {"id": "atelier-saladeA2-5", "title": "Préparer une liste de courses pour chaque invité", "question": "Que doit acheter chaque invité ?", "answer": "Un fruit de saison", "alternative": "Un repas complet", "detail": "On prépare une salade ensemble"}
+  ],
+  "a2-l13": [
+    {"id": "atelier-a2-l13-1", "title": "Proposer une promenade accessible à tous", "question": "Quel parcours choisir avec une poussette ?", "answer": "Le chemin plat", "alternative": "Le sentier à marches", "detail": "Le chemin suit la rivière"},
+    {"id": "atelier-a2-l13-2", "title": "Recommander un jardin à une amie qui cherche du calme", "question": "Quel jardin conseillez-vous pour lire ?", "answer": "Le jardin du cloître", "alternative": "Le parc des jeux", "detail": "Les bancs sont loin de la rue"},
+    {"id": "atelier-a2-l13-3", "title": "Transmettre aux participants les règles du lieu", "question": "Quelle règle faut-il transmettre au groupe ?", "answer": "Rester sur les chemins", "alternative": "Marcher dans les fleurs", "detail": "Les plantes sont fragiles"},
+    {"id": "atelier-a2-l13-4", "title": "Négocier avec les voisins un horaire de visite tranquille", "question": "Quel horaire convient au voisinage ?", "answer": "Entre dix et onze heures", "alternative": "Pendant la nuit", "detail": "Les voisins se reposent après le repas"},
+    {"id": "atelier-a2-l13-5", "title": "Envoyer aux absents une invitation pour une autre date", "question": "Quand inviter de nouveau les absents ?", "answer": "Le dimanche suivant", "alternative": "Le soir même", "detail": "Le jardin ferme à dix-sept heures"}
+  ],
+  "sentierA2": [
+    {"id": "atelier-sentierA2-1", "title": "Vérifier le dernier bateau avant une randonnée", "question": "Quand part le dernier bateau ?", "answer": "À dix-sept heures vingt", "alternative": "À dix-huit heures", "detail": "La marche dure deux heures"},
+    {"id": "atelier-sentierA2-2", "title": "Prévoir un retour à pied si le bateau est complet", "question": "Comment rentrer si le bateau est complet ?", "answer": "Par le chemin de la rive", "alternative": "À travers la forêt fermée", "detail": "Il reste une heure de jour"},
+    {"id": "atelier-sentierA2-3", "title": "Choisir un sentier selon l’heure d’arrivée", "question": "Quel sentier prendre en arrivant à seize heures ?", "answer": "La boucle courte", "alternative": "Le circuit de trois heures", "detail": "Le groupe repart à dix-huit heures"},
+    {"id": "atelier-sentierA2-4", "title": "Fixer un lieu de secours si le groupe se sépare", "question": "Où se retrouver si on se perd ?", "answer": "Au panneau du port", "alternative": "Au sommet", "detail": "Le panneau est visible depuis les deux chemins"},
+    {"id": "atelier-sentierA2-5", "title": "Avertir le guide si un embarcadère ferme", "question": "Quel embarcadère faut-il signaler au guide ?", "answer": "Celui du village", "alternative": "Celui du château", "detail": "Il ferme pour travaux"}
+  ],
+  "a2-l14": [
+    {"id": "atelier-a2-l14-1", "title": "Changer une réservation à cause de la météo", "question": "Que faire de la réservation en cas de pluie ?", "answer": "La déplacer au dimanche", "alternative": "La garder samedi", "detail": "La visite se passe dehors"},
+    {"id": "atelier-a2-l14-2", "title": "Préparer un programme couvert en cas d’orage", "question": "Où aller si un orage arrive ?", "answer": "Au musée", "alternative": "Sur la plage", "detail": "Le musée est couvert"},
+    {"id": "atelier-a2-l14-3", "title": "Décider du matériel à emporter selon les prévisions", "question": "Que faut-il prendre si le temps change ?", "answer": "Une veste de pluie", "alternative": "Une tenue de plage seule", "detail": "Des averses sont prévues"},
+    {"id": "atelier-a2-l14-4", "title": "Organiser le séchage des affaires au camping", "question": "Où faire sécher les affaires ?", "answer": "Dans le local du camping", "alternative": "Dans le passage", "detail": "Le camping prête des étendoirs"},
+    {"id": "atelier-a2-l14-5", "title": "Prévenir les proches si le retour est retardé", "question": "Quand prévenir nos proches ?", "answer": "Dès que le retard est confirmé", "alternative": "Après notre arrivée", "detail": "Ils nous attendent à la gare"}
+  ],
+  "gardeA2": [
+    {"id": "atelier-gardeA2-1", "title": "Décrire ses symptômes au service de garde", "question": "Que ressentez-vous depuis ce matin ?", "answer": "Une douleur à la gorge", "alternative": "Une douleur au genou", "detail": "Je téléphone au cabinet de garde"},
+    {"id": "atelier-gardeA2-2", "title": "Transmettre à un proche les consignes du cabinet", "question": "Qu’a demandé le secrétariat ?", "answer": "Arriver dix minutes avant", "alternative": "Venir une heure plus tard", "detail": "Il faut remplir une fiche"},
+    {"id": "atelier-gardeA2-3", "title": "Vérifier ce qu’il faut apporter à la consultation", "question": "Que faut-il apporter au rendez-vous ?", "answer": "La carte d’assurance", "alternative": "La carte de bibliothèque", "detail": "Le secrétariat doit vérifier le dossier"},
+    {"id": "atelier-gardeA2-4", "title": "Demander comment accéder au cabinet la nuit", "question": "Comment entrer au cabinet la nuit ?", "answer": "Sonner à l’entrée latérale", "alternative": "Passer par le parking", "detail": "La porte principale est fermée"},
+    {"id": "atelier-gardeA2-5", "title": "Organiser un accompagnement selon les indications reçues", "question": "Qui peut vous accompagner au cabinet ?", "answer": "Ma sœur", "alternative": "Mon collègue", "detail": "Elle est disponible tout de suite"}
+  ],
+  "a2-l15": [
+    {"id": "atelier-a2-l15-1", "title": "Obtenir un rendez-vous pour une dent cassée", "question": "Pourquoi souhaitez-vous un rendez-vous rapide ?", "answer": "Je me suis cassé une dent", "alternative": "Je veux changer de lunettes", "detail": "Cela vient d’arriver"},
+    {"id": "atelier-a2-l15-2", "title": "Demander comment préparer la première visite d’un enfant", "question": "Que faire avant la première visite de mon enfant ?", "answer": "Remplir le questionnaire du cabinet", "alternative": "Apporter les cahiers scolaires", "detail": "Le dentiste demande des renseignements"},
+    {"id": "atelier-a2-l15-3", "title": "Vérifier quels documents transmettre avant les soins", "question": "Quel document envoyer avant les soins ?", "answer": "Le devis signé", "alternative": "Une facture de transport", "detail": "Le cabinet attend notre accord"},
+    {"id": "atelier-a2-l15-4", "title": "Organiser le retour avec un accompagnant", "question": "Qui vient vous chercher après la visite ?", "answer": "Mon voisin", "alternative": "Un chauffeur du cabinet", "detail": "Il sera devant la porte à midi"},
+    {"id": "atelier-a2-l15-5", "title": "Faire préciser les consignes avant un contrôle", "question": "Que dois-je faire préciser avant le contrôle ?", "answer": "Les consignes du dentiste", "alternative": "Le prix du parking", "detail": "Je préfère les recevoir par écrit"}
   ]
 }

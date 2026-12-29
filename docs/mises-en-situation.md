@@ -735,136 +735,136 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Premiers pas de salsa | Remplacer un lieu par y dans une phrase simple | S’inscrire à un cours de danse pour débutants | À concevoir |
-| | | Convaincre un ami de venir au cours d’essai | À concevoir |
-| | | Vérifier si on peut venir sans partenaire | À concevoir |
-| | | Trouver une salle pour répéter après le cours | À concevoir |
-| | | Expliquer à un nouveau comment rejoindre le groupe | À concevoir |
-| 2. Le café des langues | Placer y pour éviter de répéter le lieu de rencontre | Trouver un partenaire de conversation | À concevoir |
-| | | Accueillir un habitué dans un nouveau café | À concevoir |
-| | | Organiser une table pour débutants | À concevoir |
-| | | Inviter un voisin à la prochaine rencontre | À concevoir |
-| | | Demander à la bibliothèque d’y accueillir le groupe | À concevoir |
+| 1. Premiers pas de salsa | Remplacer un lieu par y dans une phrase simple | S’inscrire à un cours de danse pour débutants | Texte prêt |
+| | | Convaincre un ami de venir au cours d’essai | Texte prêt |
+| | | Vérifier si on peut venir sans partenaire | Texte prêt |
+| | | Trouver une salle pour répéter après le cours | Texte prêt |
+| | | Expliquer à un nouveau comment rejoindre le groupe | Texte prêt |
+| 2. Le café des langues | Placer y pour éviter de répéter le lieu de rencontre | Trouver un partenaire de conversation | Texte prêt |
+| | | Accueillir un habitué dans un nouveau café | Texte prêt |
+| | | Organiser une table pour débutants | Texte prêt |
+| | | Inviter un voisin à la prochaine rencontre | Texte prêt |
+| | | Demander à la bibliothèque d’y accueillir le groupe | Texte prêt |
 
 ## A2 · Organiser une fête ou une sortie
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Préparer la fête | Répartir les préparatifs au futur simple | Répartir les préparatifs d’un anniversaire | À concevoir |
-| | | Annoncer le déroulement de la soirée | À concevoir |
-| | | Prévoir une solution si le traiteur annule | À concevoir |
-| | | Organiser une surprise avec les invités | À concevoir |
-| | | Planifier le rangement avant de rendre les clés | À concevoir |
-| 2. Réserver une salle | Annoncer une réservation au futur simple | Négocier les horaires de location d’une salle | À concevoir |
-| | | Confirmer par écrit le matériel à réserver | À concevoir |
-| | | Annoncer aux invités les conditions d’accès | À concevoir |
-| | | Convenir du versement de la caution | À concevoir |
-| | | Trouver une autre salle si la première est complète | À concevoir |
+| 1. Préparer la fête | Répartir les préparatifs au futur simple | Répartir les préparatifs d’un anniversaire | Texte prêt |
+| | | Annoncer le déroulement de la soirée | Texte prêt |
+| | | Prévoir une solution si le traiteur annule | Texte prêt |
+| | | Organiser une surprise avec les invités | Texte prêt |
+| | | Planifier le rangement avant de rendre les clés | Texte prêt |
+| 2. Réserver une salle | Annoncer une réservation au futur simple | Négocier les horaires de location d’une salle | Texte prêt |
+| | | Confirmer par écrit le matériel à réserver | Texte prêt |
+| | | Annoncer aux invités les conditions d’accès | Texte prêt |
+| | | Convenir du versement de la caution | Texte prêt |
+| | | Trouver une autre salle si la première est complète | Texte prêt |
 
 ## A2 · Participer à la vie scolaire
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. La vente de livres | Relier deux phrases avec qui ou que | Tenir un stand de livres d’occasion | À concevoir |
-| | | Rédiger une annonce pour des livres à vendre | À concevoir |
-| | | Recommander un roman selon les goûts du client | À concevoir |
-| | | Identifier le livre réservé par téléphone | À concevoir |
-| | | Sélectionner les invendus à donner à la bibliothèque | À concevoir |
-| 2. L’aide aux devoirs | Distinguer le sujet qui du complément que | Demander une aide pour réviser un examen | À concevoir |
-| | | Chercher un bénévole qui maîtrise la matière | À concevoir |
-| | | Expliquer les consignes qui posent problème | À concevoir |
-| | | Choisir les exercices à reprendre ensemble | À concevoir |
-| | | Laisser au prochain bénévole un bilan du travail | À concevoir |
+| 1. La vente de livres | Relier deux phrases avec qui ou que | Tenir un stand de livres d’occasion | Texte prêt |
+| | | Rédiger une annonce pour des livres à vendre | Texte prêt |
+| | | Recommander un roman selon les goûts du client | Texte prêt |
+| | | Identifier le livre réservé par téléphone | Texte prêt |
+| | | Sélectionner les invendus à donner à la bibliothèque | Texte prêt |
+| 2. L’aide aux devoirs | Distinguer le sujet qui du complément que | Demander une aide pour réviser un examen | Texte prêt |
+| | | Chercher un bénévole qui maîtrise la matière | Texte prêt |
+| | | Expliquer les consignes qui posent problème | Texte prêt |
+| | | Choisir les exercices à reprendre ensemble | Texte prêt |
+| | | Laisser au prochain bénévole un bilan du travail | Texte prêt |
 
 ## A2 · S’engager dans une association
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Trier les vêtements | Conjuguer se renseigner au passé composé | Organiser une collecte de manteaux | À concevoir |
-| | | Vérifier les textiles acceptés avant le tri | À concevoir |
-| | | Orienter les habits abîmés vers la bonne filière | À concevoir |
-| | | Préparer des étiquettes selon les consignes reçues | À concevoir |
-| | | Expliquer au groupe pourquoi certains sacs sont refusés | À concevoir |
-| 2. Proposer un don | Demander si quelqu’un s’est renseigné sur un don | Faire enlever un meuble à donner | À concevoir |
-| | | Vérifier qui a contacté les associations | À concevoir |
-| | | Proposer du matériel scolaire selon les besoins recensés | À concevoir |
-| | | Organiser le dépôt après vérification des horaires | À concevoir |
-| | | Trouver un autre bénéficiaire après un refus | À concevoir |
+| 1. Trier les vêtements | Conjuguer se renseigner au passé composé | Organiser une collecte de manteaux | Texte prêt |
+| | | Vérifier les textiles acceptés avant le tri | Texte prêt |
+| | | Orienter les habits abîmés vers la bonne filière | Texte prêt |
+| | | Préparer des étiquettes selon les consignes reçues | Texte prêt |
+| | | Expliquer au groupe pourquoi certains sacs sont refusés | Texte prêt |
+| 2. Proposer un don | Demander si quelqu’un s’est renseigné sur un don | Faire enlever un meuble à donner | Texte prêt |
+| | | Vérifier qui a contacté les associations | Texte prêt |
+| | | Proposer du matériel scolaire selon les besoins recensés | Texte prêt |
+| | | Organiser le dépôt après vérification des horaires | Texte prêt |
+| | | Trouver un autre bénéficiaire après un refus | Texte prêt |
 
 ## A2 · Parler de cuisine et de restaurants
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Le menu végétarien | Distinguer une durée terminée d’une durée en cours | Vérifier la composition d’un plat du jour | À concevoir |
-| | | Choisir un plat selon le temps de préparation | À concevoir |
-| | | Expliquer au serveur ses habitudes alimentaires depuis un changement de régime | À concevoir |
-| | | Comparer un ancien menu et les options disponibles aujourd’hui | À concevoir |
-| | | Demander depuis quand le buffet végétarien est ouvert | À concevoir |
-| 2. Déjeuner en une heure | Situer la commande et le service dans le temps | Demander à être servi avant le départ du train | À concevoir |
-| | | Choisir une formule selon le temps de pause | À concevoir |
-| | | Signaler une longue attente depuis la commande | À concevoir |
-| | | Demander le plat à emporter pour reprendre le travail | À concevoir |
-| | | Organiser le service de deux groupes successifs | À concevoir |
+| 1. Le menu végétarien | Distinguer une durée terminée d’une durée en cours | Vérifier la composition d’un plat du jour | Texte prêt |
+| | | Choisir un plat selon le temps de préparation | Texte prêt |
+| | | Expliquer au serveur ses habitudes alimentaires depuis un changement de régime | Texte prêt |
+| | | Comparer un ancien menu et les options disponibles aujourd’hui | Texte prêt |
+| | | Demander depuis quand le buffet végétarien est ouvert | Texte prêt |
+| 2. Déjeuner en une heure | Situer la commande et le service dans le temps | Demander à être servi avant le départ du train | Texte prêt |
+| | | Choisir une formule selon le temps de pause | Texte prêt |
+| | | Signaler une longue attente depuis la commande | Texte prêt |
+| | | Demander le plat à emporter pour reprendre le travail | Texte prêt |
+| | | Organiser le service de deux groupes successifs | Texte prêt |
 
 ## A2 · S’inscrire à une activité de loisir
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Atelier de poterie | Remplacer l’objet fabriqué par un pronom | Réserver un atelier de poterie pour deux | À concevoir |
-| | | Guider un partenaire pour façonner un bol | À concevoir |
-| | | Faire réparer une tasse avant la cuisson | À concevoir |
-| | | Identifier les pièces à émailler | À concevoir |
-| | | Organiser le retrait des créations après séchage | À concevoir |
-| 2. Essayer la peinture | Placer la, l’ ou les devant le verbe | Emprunter du matériel de peinture | À concevoir |
-| | | Expliquer comment mélanger deux couleurs | À concevoir |
-| | | Retrouver les toiles exposées au mauvais endroit | À concevoir |
-| | | Répartir les pinceaux avant l’atelier | À concevoir |
-| | | Guider un partenaire pour nettoyer le matériel | À concevoir |
+| 1. Atelier de poterie | Remplacer l’objet fabriqué par un pronom | Réserver un atelier de poterie pour deux | Texte prêt |
+| | | Guider un partenaire pour façonner un bol | Texte prêt |
+| | | Faire réparer une tasse avant la cuisson | Texte prêt |
+| | | Identifier les pièces à émailler | Texte prêt |
+| | | Organiser le retrait des créations après séchage | Texte prêt |
+| 2. Essayer la peinture | Placer la, l’ ou les devant le verbe | Emprunter du matériel de peinture | Texte prêt |
+| | | Expliquer comment mélanger deux couleurs | Texte prêt |
+| | | Retrouver les toiles exposées au mauvais endroit | Texte prêt |
+| | | Répartir les pinceaux avant l’atelier | Texte prêt |
+| | | Guider un partenaire pour nettoyer le matériel | Texte prêt |
 
 ## A2 · Les loisirs et le week-end
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Cuisiner entre amis | Remplacer la personne à qui on donne quelque chose | Organiser un repas avec les restes du frigo | À concevoir |
-| | | Distribuer les portions selon les besoins des invités | À concevoir |
-| | | Transmettre une recette à un ami absent | À concevoir |
-| | | Demander à un voisin un ustensile et le lui rendre | À concevoir |
-| | | Préparer une liste de courses pour chaque invité | À concevoir |
-| 2. Une sortie au calme | Choisir lui ou leur pour proposer une activité | Proposer une promenade accessible à tous | À concevoir |
-| | | Recommander un jardin à une amie qui cherche du calme | À concevoir |
-| | | Transmettre aux participants les règles du lieu | À concevoir |
-| | | Négocier avec les voisins un horaire de visite tranquille | À concevoir |
-| | | Envoyer aux absents une invitation pour une autre date | À concevoir |
+| 1. Cuisiner entre amis | Remplacer la personne à qui on donne quelque chose | Organiser un repas avec les restes du frigo | Texte prêt |
+| | | Distribuer les portions selon les besoins des invités | Texte prêt |
+| | | Transmettre une recette à un ami absent | Texte prêt |
+| | | Demander à un voisin un ustensile et le lui rendre | Texte prêt |
+| | | Préparer une liste de courses pour chaque invité | Texte prêt |
+| 2. Une sortie au calme | Choisir lui ou leur pour proposer une activité | Proposer une promenade accessible à tous | Texte prêt |
+| | | Recommander un jardin à une amie qui cherche du calme | Texte prêt |
+| | | Transmettre aux participants les règles du lieu | Texte prêt |
+| | | Négocier avec les voisins un horaire de visite tranquille | Texte prêt |
+| | | Envoyer aux absents une invitation pour une autre date | Texte prêt |
 
 ## A2 · Les vacances et les sorties
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Du bateau au sentier | Exprimer une condition avec si et une conséquence au futur | Vérifier le dernier bateau avant une randonnée | À concevoir |
-| | | Prévoir un retour à pied si le bateau est complet | À concevoir |
-| | | Choisir un sentier selon l’heure d’arrivée | À concevoir |
-| | | Fixer un lieu de secours si le groupe se sépare | À concevoir |
-| | | Avertir le guide si un embarcadère ferme | À concevoir |
-| 2. Vacances sous la pluie | Prévoir une autre activité selon la météo | Changer une réservation à cause de la météo | À concevoir |
-| | | Préparer un programme couvert en cas d’orage | À concevoir |
-| | | Décider du matériel à emporter selon les prévisions | À concevoir |
-| | | Organiser le séchage des affaires au camping | À concevoir |
-| | | Prévenir les proches si le retour est retardé | À concevoir |
+| 1. Du bateau au sentier | Exprimer une condition avec si et une conséquence au futur | Vérifier le dernier bateau avant une randonnée | Texte prêt |
+| | | Prévoir un retour à pied si le bateau est complet | Texte prêt |
+| | | Choisir un sentier selon l’heure d’arrivée | Texte prêt |
+| | | Fixer un lieu de secours si le groupe se sépare | Texte prêt |
+| | | Avertir le guide si un embarcadère ferme | Texte prêt |
+| 2. Vacances sous la pluie | Prévoir une autre activité selon la météo | Changer une réservation à cause de la météo | Texte prêt |
+| | | Préparer un programme couvert en cas d’orage | Texte prêt |
+| | | Décider du matériel à emporter selon les prévisions | Texte prêt |
+| | | Organiser le séchage des affaires au camping | Texte prêt |
+| | | Prévenir les proches si le retour est retardé | Texte prêt |
 
 ## A2 · Expliquer un souci de santé
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Le cabinet de garde | Donner une consigne médicale avec il faut que | Décrire ses symptômes au service de garde | À concevoir |
-| | | Transmettre à un proche les consignes du cabinet | À concevoir |
-| | | Vérifier ce qu’il faut apporter à la consultation | À concevoir |
-| | | Demander comment accéder au cabinet la nuit | À concevoir |
-| | | Organiser un accompagnement selon les indications reçues | À concevoir |
-| 2. Chez le dentiste | Employer le subjonctif pour préparer une visite | Obtenir un rendez-vous pour une dent cassée | À concevoir |
-| | | Demander comment préparer la première visite d’un enfant | À concevoir |
-| | | Vérifier quels documents transmettre avant les soins | À concevoir |
-| | | Organiser le retour avec un accompagnant | À concevoir |
-| | | Faire préciser les consignes avant un contrôle | À concevoir |
+| 1. Le cabinet de garde | Donner une consigne médicale avec il faut que | Décrire ses symptômes au service de garde | Texte prêt |
+| | | Transmettre à un proche les consignes du cabinet | Texte prêt |
+| | | Vérifier ce qu’il faut apporter à la consultation | Texte prêt |
+| | | Demander comment accéder au cabinet la nuit | Texte prêt |
+| | | Organiser un accompagnement selon les indications reçues | Texte prêt |
+| 2. Chez le dentiste | Employer le subjonctif pour préparer une visite | Obtenir un rendez-vous pour une dent cassée | Texte prêt |
+| | | Demander comment préparer la première visite d’un enfant | Texte prêt |
+| | | Vérifier quels documents transmettre avant les soins | Texte prêt |
+| | | Organiser le retour avec un accompagnant | Texte prêt |
+| | | Faire préciser les consignes avant un contrôle | Texte prêt |
 
 ## A2 · Faire du sport et donner son avis
 
