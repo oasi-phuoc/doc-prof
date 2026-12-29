@@ -1,3 +1,4 @@
+import { AnswerBox } from '@/fle/AnswerBox'
 import { FleQuestions } from './comprehension/QuestionList'
 import type { Picked } from './comprehension/questions'
 import { Turn } from './enchante/Dialogue'
@@ -83,7 +84,7 @@ function Compare({seed,correction,quantity}:{seed:number,correction:boolean,quan
     <table className="gs-check"><thead><tr><th>Expression</th><th>Formel</th><th>Informel</th></tr></thead>
       <tbody>{expressions(seed,quantity).map(({line,key},i)=><tr key={line}>
         <td><b className="fle-num">{i+1}.</b> {line}</td>
-        {['A','B'].map(k=><td key={k}>{correction && key.includes(k)?'☑':'☐'}</td>)}
+        {['A','B'].map(k=><td key={k}><AnswerBox checked={correction && key.includes(k)}/></td>)}
       </tr>)}</tbody></table>
   </>
 }
@@ -117,7 +118,7 @@ export function Salutations({page,correction,seed=0,quantity,index=0,selection}:
   return <article className="fle-activity fle-dossier" lang="fr" data-unit="salutations" data-step={step} data-greeting={page}>
     {page==='sujets' && <SubjectTheory index={index}/>}
     {(page==='choisirSujet' || page==='ecrireSujet' || page==='remplacerSujet') && <SubjectPractice write={page==='ecrireSujet'} quantity={quantity} replace={page==='remplacerSujet'} seed={seed} correction={correction}/>}
-    {page==='politesse' && <GrammarTheory title="Tu ou vous ?"
+    {page==='politesse' && <GrammarTheory chunk title="Tu ou vous ?"
       rule={<>Avec un professeur, je dis <b>vous</b>. C’est le registre <b>formel</b>.<br/>
         Dire « vous » à une personne, c’est le <b>vouvoiement</b>.<br/>
         Avec un ami, je dis <b>tu</b>. C’est le registre <b>informel</b>.<br/>

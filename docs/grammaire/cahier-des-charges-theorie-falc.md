@@ -1,5 +1,7 @@
 # Cahier des charges — théorie de grammaire en FALC
 
+Pour toute création ou modification en FLE A1, A2 et B1, appliquer la [charte commune des exercices](impression-fle.md#charte-commune-des-exercices). La consigne, les exemples, les dialogues et les réponses emploient la même police et le même corps de 14 pt.
+
 **Consignes FLE** — Dans toutes les fiches et tous les exercices, adressez-vous aux élèves avec « vous ». Employez l’impératif pluriel (« Choisissez », « Écrivez », « Entourez »). Gardez le registre naturel des dialogues, des transcriptions et des phrases à étudier. Le titre du type d’exercice reste court et la consigne complète figure sur la fiche.
 
 ## Mise en page de référence

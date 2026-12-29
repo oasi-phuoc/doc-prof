@@ -32,7 +32,7 @@ const texts:Support[]=[
     questions:[
       ['Qui répond au téléphone ?','La secrétaire répond.','La secrétaire','Le médecin','Un voisin'],
       ['Comment Alex salue-t-il la secrétaire ?','Il dit « Bonjour, Madame. »','Bonjour, Madame.','Salut, Léa !','Bonsoir, Monsieur.'],
-      ['Que demande Alex ?','Il demande un rendez-vous.','Un rendez-vous','Un document','Un médicament'],
+      ['Comment Alex contacte-t-il le cabinet ?','Il téléphone au cabinet.','Par téléphone','Par courriel','Par lettre'],
       ['Quand Alex peut-il venir ?','Mardi à 9 h.','Mardi à 9 h','Mardi à 10 h','Lundi à 9 h'],
       ['Quel pronom la secrétaire utilise-t-elle pour Alex ?','Elle utilise « vous ».','Vous','Tu','Elles'],
       ['Quelle est l’adresse du cabinet ?','Rue du Lac 6.','Rue du Lac 6','Rue du Parc 6','Rue du Lac 9'],
@@ -49,7 +49,7 @@ const texts:Support[]=[
     questions:[
       ['Quel mot Léo utilise-t-il pour saluer Sofia ?','Il dit « Coucou ».','Coucou','Bonjour, Madame','Bonsoir'],
       ['Comment va Sofia ?','Elle va bien.','Bien','Mal','Elle ne le dit pas'],
-      ['Qui fête son anniversaire ?','Léo.','Léo','Sofia','Une voisine'],
+      ['À quoi Léo invite-t-il Sofia ?','Il l’invite à son anniversaire.','À son anniversaire','À un concert','Au cinéma'],
       ['Quel jour a lieu la fête ?','Samedi.','Samedi','Dimanche','Vendredi'],
       ['Quelle est la réponse de Sofia ?','Elle accepte.','Elle accepte','Elle refuse','Elle hésite'],
       ['Où est la fête ?','Chez Léo.','Chez Léo','Chez Sofia','Au parc'],
@@ -85,4 +85,17 @@ export const greetingWriting:Ecrit[]=texts.map(({title,turns,extra,task,example,
 export function greetingArt(index:number):[string,string] {
   const {art,alt}=texts[index]
   return [roleImage(art),alt]
+}
+
+// Les choix changent d’ordre à chaque tirage. Associer le dessin au libellé.
+const lexicon='/lib/images/grammaire/fle/lexique/'
+export const greetingPictures:Readonly<Record<string,string>> = {
+  'Un stylo':lexicon+'stylo.webp', 'Une gomme':lexicon+'gomme.webp',
+  'Un livre':'/lib/images/vocabulaire/ecole-bureau/livre.webp',
+  'Par téléphone':lexicon+'telephone-portable.webp', 'Par courriel':lexicon+'courriel.webp',
+  'Par lettre':'/lib/images/grammaire/fle/lectures/ce/lettre.webp',
+  'À son anniversaire':'/lib/images/vocabulaire/desserts/gâteau-d-anniversaire.webp',
+  'À un concert':lexicon+'concert.webp', 'Au cinéma':lexicon+'cinema.webp',
+  'À la gare':lexicon+'gare.webp', 'À l’école':'/lib/images/vocabulaire/ville/école.webp',
+  'À la poste':lexicon+'poste.webp',
 }

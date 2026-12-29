@@ -527,7 +527,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
             <Dossier lesson={pairedLesson} face={face} correction={mode==='answers'}/>
           </div>
         })}
-      </article> : dossier?.options.scenario != null && ['CE','PO','PE'].includes(dossier.part)
+      </article> : dossier && (dossier.options.scenario != null || dossier.unit==='salutations' && dossier.part==='CE') && ['CE','PO','PE'].includes(dossier.part)
         ? <ScenarioPage face={dossier} level={activity.lesson === 'B1' ? 'B1' : activity.lesson.level} correction={mode === 'answers'}/>
         : dossier?.part === 'PO' && activity.lesson === 'B1' ? <RolePlayPage face={dossier} correction={mode === 'answers'}/>
         : activity.kind === 'b1' ? <LessonPage activity={activity} batch={dossier?.grammarBatch} correction={mode === 'answers'}

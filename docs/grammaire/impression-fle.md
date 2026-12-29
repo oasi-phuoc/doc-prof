@@ -46,3 +46,14 @@ node --test --test-name-pattern='^Impression FLE' scripts/test-grammar-fle.cjs
 ```
 
 La graine de tirage par défaut vaut 27. La variable `FLE_SEED` permet de la changer. Un échec indique la leçon, le support, la page et la version concernée. Les PDF de contrôle sont produits en mémoire. Pour examiner une page, ouvrir la même activité dans le générateur et choisir l’aperçu avant impression. Le classeur s’imprime séparément depuis la leçon.
+
+## Charte commune des exercices
+
+À vérifier pour chaque exercice créé ou modifié en FLE A1, A2 et B1, dans la fiche élève et le corrigé.
+
+- Conserver la famille de caractères de la fiche et le corps commun de **14 pt** pour les consignes, les exemples, le texte des dialogues, les propositions et les réponses. Utiliser les styles communs de [fle-page.css](../../src/grammaire/theory/fle/fle-page.css). Réserver les corps plus grands aux titres.
+- Dans les cadres de théorie, garder un interligne d’au moins 1,5. Le gras et la couleur du thème repèrent uniquement la forme étudiée. Une formule à mémoriser en entier peut être mise en évidence intégralement.
+- Mesurer les espacements avec [flePadding](../../src/fle/layout.ts). Laisser le blanc en bas de page. Les exercices de remise en ordre commencent avec sept phrases, 22 px avant la première et entre les questions. Utiliser le composant commun de remise en ordre et les classes grammaticales Gattegno.
+- Utiliser [AnswerBox](../../src/fle/AnswerBox.tsx) sous le texte ou l’image. Dans les QCM de compréhension, la lettre précède la case. Respecter la hauteur de 28 mm des images du TCF.
+- Dans **Contenu**, vérifier l’ordre des questions, le total visible et la banque. Le crayon ouvre l’éditeur de la question dans le panneau à droite. Tester le changement de format, l’enregistrement, l’annulation et le rétablissement.
+- Contrôler une page avec en-tête puis une page courante. Augmenter la quantité et l’espacement pour vérifier l’avertissement. Réduire l’espacement et vérifier que les questions réapparaissent dans le même ordre.

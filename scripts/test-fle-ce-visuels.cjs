@@ -36,8 +36,8 @@ function checkRendering(q) {
     const view=html(h(FleForms.Provider,{value:{modes:['qcm_image'],start:0}},
       h(FleQuestion,{q,slot:0,correction})))
     assert.equal((view.match(/<img /g)??[]).length,3,q.prompt)
-    assert.equal((view.match(/☑/g)??[]).length,Number(correction),q.prompt)
-    assert.equal((view.match(/☐/g)??[]).length,3-Number(correction),q.prompt)
+    assert.equal((view.match(/fle-answer-box is-filled/g)??[]).length,Number(correction),q.prompt)
+    assert.equal((view.match(/fle-answer-box"/g)??[]).length,3-Number(correction),q.prompt)
   }
 }
 
@@ -45,7 +45,7 @@ test('CE A1 et A2 · les situations et les dossiers gardent les réponses et les
   const seen=new Set(), units=new Set()
   for(const lesson of courses.filter(c=>['A1','A2'].includes(c.level))) {
     for(const [index,[unit]] of (unitTitles('fle-'+lesson.id)??[]).entries()) {
-      const count=readingBank(unit)?0:sceneCount
+      const count=unit==='salutations'?readingBank(unit).length:readingBank(unit)?0:sceneCount
       for(let n=-1;n<count;n++) for(const advanced of [false,true]) {
         const options={part:'CE',advanced,scenario:n<0?undefined:n}
         const {questions}=dossierPool(lesson,{unit,index,part:'CE',options})

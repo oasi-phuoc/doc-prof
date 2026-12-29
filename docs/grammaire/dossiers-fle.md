@@ -5,8 +5,14 @@
 1. Choisissez un **sous-thème**, puis la **thématique**, la **rubrique** et le **type d’exercice**. Par exemple, dans *Faire connaissance*, choisissez *L’identité* puis *Vocabulaire* et *J’apprends les mots*.
 2. Cliquez sur **Générer**. En A1 et A2, la première étape affiche les mots du sous-thème. Quinze mots sont proposés au départ. Le nombre reste modifiable. Cochez ou décochez des mots et utilisez le crayon pour modifier une entrée. Un mot décoché reste dans la banque.
 3. Cliquez sur **Choisir les exercices**. Les exercices proposés tiennent compte des mots retenus. En A1 et en A2, les objectifs, les cartes, les explications et les exercices du parcours sont déjà cochés. **Modifier les mots** permet de revenir à la première étape sans perdre les choix d’exercices compatibles.
-4. Ajustez les trois colonnes. Dans **Vocabulaire**, choisissez les activités et les aides. En A1 et A2, **Théorie et expressions** est cochée avant les exercices de grammaire. Après **Tout décocher**, le premier exercice de grammaire sélectionné rétablit la règle du sous-thème. Vous pouvez décocher cette page pour une révision. Dans **Communication**, chaque nouvelle fiche propose une compréhension orale, une compréhension écrite, une production orale et une production écrite. Modifiez les quantités ou saisissez zéro pour retirer une compétence. Le **niveau de l’écrit** règle à la fois la lecture et la production écrite.
-5. Cochez le **guide pédagogique** si vous voulez le joindre au début du corrigé enseignant. Il reste hors de la pagination élève. Cochez **Fais le point sur tes progrès** pour ajouter l’autoévaluation à la fin du vocabulaire. L’**Autoévaluation de grammaire** se coche dans la colonne Grammaire. Le guide et les deux autoévaluations sont désactivés par défaut. Cliquez sur **Générer la fiche** pour valider. **Annuler** conserve la fiche précédente.
+4. Dans **Composer la fiche**, choisissez les activités de vocabulaire, de grammaire, de communication et de mise en situation. Seule la communication propose des compteurs de pages, un par compétence. La théorie associée est proposée avec son premier exercice. Vous pouvez la décocher.
+5. Le **guide pédagogique** est facultatif. Il ouvre le corrigé enseignant. **Faire le point sur tes progrès** termine le dossier et porte sur le vocabulaire, la grammaire et la communication. Cliquez sur **Générer la fiche** pour valider.
+
+### Règles communes aux nouvelles activités
+
+Appliquer la [charte de mise en page](impression-fle.md#charte-commune-des-exercices) pour chaque modification. Dans **Lecture des syllabes**, utiliser les mêmes pièces que pour **Reconstruction des mots**. La commande 1 ou 2 à côté de la quantité active une ou deux colonnes. Une colonne est proposée au départ.
+
+Dans **Les nationalités**, les quinze pays de départ comprennent la Suisse, ses cinq voisins, l’Ukraine, l’Afghanistan, la Syrie, la Somalie, la Turquie, la Russie, l’Érythrée, le Portugal et l’Espagne. La grammaire commence par la carte et la provenance. L’élève souligne la préposition dans un choix de trois formes, puis l’écrit sur une ligne. Viennent ensuite **être** et les adjectifs de nationalité.
 
 ### Ajuster les activités de vocabulaire et de grammaire
 
@@ -14,14 +20,14 @@ Les fiches **Vocabulaire**, **Les mots en situation** et **Notion de grammaire**
 
 Sous le titre, seuls les verbes d’action de la consigne sont en gras. Pour la prononciation, l’élève lit les pièces du puzzle. Pour la remise en ordre, il écrit sur la ligne sous chaque puzzle. Les définitions sont celles de la fiche **Les mots en situation**. Le mode avec aide ajoute la première lettre sur une ligne séparée.
 
-Dans la fenêtre de génération ou dans les réglages de la page, ajustez le nombre de questions avec **−** et **+**. Chaque tirage respecte le nombre de mots compatibles. Le pluriel et le singulier partagent une feuille. Les deux exercices proposent chacun six noms différents par défaut. Ajustez séparément **Au pluriel** et **Au singulier**. Si moins de douze noms ont les deux formes, le générateur réduit les quantités pour ne pas réutiliser un nom. Le corrigé reprend le tirage de la fiche élève.
+Après génération, dans les réglages de la page, ajustez le nombre de questions avec **−** et **+**. Chaque tirage respecte le nombre de mots compatibles. Le pluriel et le singulier partagent une feuille. Les deux exercices proposent chacun six noms différents par défaut. Ajustez séparément **Au pluriel** et **Au singulier**. Si moins de douze noms ont les deux formes, le générateur réduit les quantités pour ne pas réutiliser un nom. Le corrigé reprend le tirage de la fiche élève.
 
 | Activité | Quantité initiale | Présentation |
 | --- | ---: | --- |
 | Vocabulaire | 15 | Images et mots seuls |
 | Les mots en situation | 15 | Image, mot et définition, huit lignes au maximum par feuille |
 | Copie et lecture | 15 chacune | Ligne de copie, puis syllabes en cartes |
-| Reconstruction | 6 | Tirage au hasard, de 1 à 15 mots, avec six questions au maximum par feuille |
+| Reconstruction | 6 | Pièces de puzzle ou barres obliques dans les réglages après génération |
 | Reconnaissance | 10, 12, 10 | Association et écoute du professeur avec images sans indice écrit, puis définition |
 | Voyelles et consonnes | 6 + 6 | Une case par lettre et un espace élargi entre les mots |
 | Articles | 6 + 6 | Passage de l’article défini à l’indéfini puis sens inverse |
@@ -35,15 +41,15 @@ Dans la fenêtre de génération ou dans les réglages de la page, ajustez le no
 
 Le lecteur et le QR code du vocabulaire se trouvent à droite du titre. Le QR code suit l’ordre des cartes sur les différentes feuilles. Pour régler la longueur des traits de réponse, ouvrez **Dimensions et position**, puis déplacez **Longueur des traits de réponse**. Chaque trait reste dans sa colonne. Le bouton de réinitialisation restaure la largeur prévue pour l’exercice.
 
-Pour le texte à trous, choisissez le titre dans **Texte à compléter** à la génération ou dans les réglages de la page. **Mots à compléter** règle le nombre de blancs. Les indices suivent la sélection des mots. Pour la dictée, le générateur réserve jusqu’à trois mots aux phrases personnelles afin de garder les réponses cachées.
+Pour le texte à trous, choisissez le titre dans **Texte à compléter** dans les réglages de la page. **Mots à compléter** règle le nombre de blancs. Les indices suivent la sélection des mots. Pour la dictée, le générateur réserve jusqu’à trois mots aux phrases personnelles afin de garder les réponses cachées.
 
 ### Augmenter le nombre de questions en grammaire
 
-Dans **Choisir les exercices** ou dans le panneau de la fiche, réglez **Nombre de questions**. Chaque format utilise les situations de la notion sélectionnée. Les 17 formats A1 et A2 donnent chacun accès à la banque entière, soit au moins 50 situations par sous-thème.
+Dans le panneau de la fiche, réglez **Nombre de questions**. Chaque format indique sa propre capacité. Le parcours commun propose 16 formats de grammaire. Les salutations et l’identité ont une progression spécifique.
 
 Pour **Choisir et réécrire la phrase** et les notions B1, le compteur règle les questions à choix. Deux situations sont réservées à la transformation et à la production en fin d’exercice. Avec 50 situations, on peut donc proposer jusqu’à 48 questions à choix.
 
-Les questions supplémentaires passent sur les feuilles suivantes du même exercice. La numérotation se poursuit et le corrigé reprend le même tirage. L’espace sous une phrase à réécrire est de 11 mm avant adaptation au format d’impression.
+Quand la dernière question dépasse de la feuille, un avertissement indique le nombre de questions visibles. La sélection reste enregistrée. L’aperçu et le corrigé montrent les mêmes questions. Ajustez **Espacement avant chaque question** dans **Dimensions et position** ou réduisez la quantité.
 
 ### Choisir les questions d’une lecture ou d’une écoute
 
@@ -212,7 +218,7 @@ Chaque scène est une illustration individuelle. Les portraits montrent les deux
 Dans **FLE A2**, choisissez une leçon et un sous-thème puis **Générer**. Sélectionnez les mots avant de cliquer sur **Choisir les exercices**. Les objectifs ouvrent la fiche élève. Pour préparer une séance courte, cliquez sur **Tout décocher** et sélectionnez les consignes utiles.
 
 - Le [parcours de vocabulaire](vocabulaire-a2.md) reprend les neuf étapes du A1. Les quinze mots de départ permettent de travailler avec 21 ou 23 exercices du parcours. Avec les variantes **En plus**, 46 à 50 formats sont disponibles. Le professeur peut donner une initiale pour les définitions ou ajouter une image aux phrases à compléter.
-- Le [parcours de grammaire](exercices-fle-a2.md) propose 17 formats en dix étapes. Chaque sous-thème fournit cinq phrases, deux transformations corrigées, quatre échanges dont trois sont proposés à chaque tirage et une production en contexte.
+- Le [parcours de grammaire](exercices-fle-a2.md) propose 16 formats en dix étapes. Chaque sous-thème fournit cinq phrases, deux transformations corrigées, quatre échanges dont trois sont proposés à chaque tirage et une production en contexte.
 
 Dans **A2.2 → Les transports en commun**, cochez les deux consignes de **Je transforme**, puis **Écris à ton tour**. Faites reformuler « Le tram vient d’arriver » avec « Les deux trains ». Le corrigé donne « Les deux trains viennent d’arriver ». Demandez ensuite à l’élève d’annoncer un changement qui vient de se produire.
 

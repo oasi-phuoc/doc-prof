@@ -54,7 +54,7 @@ export function dossierPool(lesson:Course|'B1',face:Face):Pool {
     const defaults=listeningOrder(audio.transcription ?? '',questions)
     return {key:audio.id+'/'+audio.src,questions,defaults}
   }
-  if(options.scenario!=null) return scenePool(unit,options.scenario,!!options.advanced)
+  if(options.scenario!=null || unit==='salutations') return scenePool(unit,options.scenario ?? 0,!!options.advanced)
   if(lesson==='B1')return {key:unit,questions:[]}
   const {reading}=drawContent(lesson,face)
   const rows=reading.questions.map(row=>question(row,reading.text))

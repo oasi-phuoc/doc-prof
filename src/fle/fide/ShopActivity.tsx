@@ -1,3 +1,4 @@
+import { AnswerBox } from '@/fle/AnswerBox'
 import { Lines, Prompts, Task } from './Exercises'
 import { achats } from './achats'
 
@@ -67,7 +68,7 @@ export function ShopActivity({activity,correction}:{
             ['Il faut revenir dans les dix jours.',2],['Le magasin vérifie les chaussures.',0],
             ['Le magasin rembourse toujours.',2],
           ] as const).map(([q,k])=><tr key={q}><td>{q}</td>{[0,1,2].map(i=>
-            <td key={i}>{correction && i===k?'☒':'☐'}</td>)}</tr>)}</tbody></table>
+            <td key={i}><AnswerBox checked={correction && i===k}/></td>)}</tr>)}</tbody></table>
       </Task>
       <Task n={2} title="Posez les questions qui manquent.">
         <Prompts letters rows={[

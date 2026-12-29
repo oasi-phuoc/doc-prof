@@ -334,6 +334,11 @@ export function SettingsPanel({
             {' '}La feuille contient {limit.shown} question{limit.shown>1?'s':''} sur {limit.requested}.
           </p>}
           <QuestionEditorPanel.Provider value={{
+            detail: activeAsPage.domain.startsWith('fle-') ? {
+              target, selected, shown:limit?.shown,
+              open:key=>{onSection('content'); openQuestion(key)},
+              close:()=>onOptionsMenu(null),
+            } : undefined,
             target: questionEditor, current: section === 'content', scope: questionScope,
             show: next => { if (menu) onOptionsMenu(null); onSection(next) },
           }}>

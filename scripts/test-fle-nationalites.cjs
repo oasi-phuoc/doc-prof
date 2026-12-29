@@ -110,7 +110,7 @@ for (const item of exercises) {
     for (const row of batch) {
       if (format==='images') {
         assert.equal(row.images.filter(src=>src===row.file).length,1)
-        assert.ok(key.includes('✓</span><img src="/lib/images/grammaire/fle/roles/'+row.file+'.webp"'))
+        assert.ok(key.includes('<img src="/lib/images/grammaire/fle/roles/'+row.file+'.webp" alt=""/><span class="tcf-case fle-answer-box is-filled" aria-hidden="true">✓</span>'))
         assert.ok(existsSync(root+'/public/lib/images/grammaire/fle/roles/'+row.file+'.webp'))
       } else if (format==='phrase') {
         assert.match(key,/D’autres phrases sont possibles/)

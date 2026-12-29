@@ -1,3 +1,4 @@
+import { greetingPictures } from '../salutations-texts'
 import { formats, questionsOf, readingBank } from '../lectures/bank'
 import { a1Readings, plannedIllustrations } from '../lectures/a1/index'
 import { a1Choices } from '../lectures/a1/choices'
@@ -48,8 +49,12 @@ export function scenePool(unit:string,index:number,advanced:boolean):Pool {
     const pending = plannedIllustrations(unit)
     const questions = questionsOf(lecture, advanced).map(([prompt,model,...choices],i) => {
       const q = question([prompt,...choices],lecture[advanced ? 2 : 1],formats[i%formats.length])
+      if (unit==='salutations' && q.choices.length===3 && q.choices.every(c=>greetingPictures[c.text])) {
+        return {...q,answer:model.replace('~',choices[0]),initial:'qcm_image' as const,
+          images:q.choices.map(c=>({...c,image:greetingPictures[c.text]}))}
+      }
       if (unit==='salutations' || pending) return {
-        ...q, images: undefined, answer: model.replace('~', choices[0]),
+        ...q, choices:q.choices.map(({text,correct})=>({text,correct})), images: undefined, answer: model.replace('~', choices[0]),
         initial: i % 2 ? 'lignes' as const : 'qcm_texte' as const,
       }
       const a1 = Object.hasOwn(a1Readings,unit)

@@ -1,0 +1,11 @@
+.tcf-case.fle-answer-box,
+.fle-activity .tcf-case.fle-answer-box {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:5mm; height:5mm; flex:none; vertical-align:middle;
+  border:.45mm solid currentColor; border-radius:1mm;
+  color:var(--fle-ink,var(--theme-color,var(--purple))); font-size:14pt; font-weight:bold;
+}
+.tcf-case.fle-answer-box.is-filled { background:white; }
+.fle-activity :is(.fle-options,.fd-practice) p:has(> .fle-answer-box) {
+  display:flex; flex-direction:column; align-items:center; gap:1mm;
+}

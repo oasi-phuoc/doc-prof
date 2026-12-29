@@ -1,3 +1,4 @@
+import { AnswerBox } from '@/fle/AnswerBox'
 import { libelleMot } from '../vocabulaire/articles'
 import type { Word } from './parcours'
 import { ordered } from './worksheet'
@@ -63,7 +64,7 @@ export function SelectedPractice({ words, draw, correction, quiz }: Pick<Props, 
           {choose && (!w.image || sameImage) && !w.question && !w.clue && <p>{prompt(libelleMot(w.word))}</p>}
           {choose ? ordered([w,...others],seed+57).map(option =>
             <p className={correction && w === option ? 'fd-key' : undefined} key={option.word}>
-              {correction && w === option ? '☑' : '☐'}　{libelleMot(option.word)}</p>)
+              {libelleMot(option.word)}<AnswerBox checked={correction && w===option}/></p>)
             : <><p>{prompt(libelleMot(w.word))}</p>{correction ? <p className="fd-key">{libelleMot(w.word)}</p> : <div className="fle-line"/>}</>}
         </div>
       </section>

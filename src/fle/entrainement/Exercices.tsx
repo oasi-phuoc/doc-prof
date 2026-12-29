@@ -92,7 +92,6 @@ export function Vocabulary({id, cards, correction, hints, draw}: ExerciseProps &
       let answer = bare
       switch (id) {
         case 2: prompt = label; answer = '□ lu'; break
-        case 3: prompt = parts.join(' · '); answer = bare; break
         case 4: {
           const letter = bare.replaceAll(' ','')[0]
           prompt = '« ' + letter + ' »　' + label
@@ -117,14 +116,13 @@ export function Vocabulary({id, cards, correction, hints, draw}: ExerciseProps &
         case 34: prompt = c.plural; answer = c.singular; break
         case 35: [prompt,answer] = agreement(c); break
         case 36: case 37: prompt = <>{id === 37 && imageOf(c,i)} {blankLines(c.phrase!.replace('~','________'))}</>; break
-        case 38: prompt = mix(text.split(' '),salt).join(' / '); answer = text; break
         case 39: prompt = 'Quel mot correspond à « ' + c.gloss + ' » ?'; answer = 'Le mot est « ' + bare + ' ».'; break
         case 40: prompt = label; answer = text ? 'Ex. ' + text : 'Une phrase correcte avec « ' + bare + ' ».'; break
         case 43: answer = c.prefix ? label : c.indefinite + bare; break
         case 42: prompt = bare[0] + '…'; break
         case 48: break
       }
-      return <Line key={i} answer={key(answer)} long={[38,39,40].includes(id)}><b className="fle-num">{i+1}.</b> {typeof prompt==='string' ? blankLines(prompt) : prompt}</Line>
+      return <Line key={i} answer={key(answer)} long={[39,40].includes(id)}><b className="fle-num">{i+1}.</b> {typeof prompt==='string' ? blankLines(prompt) : prompt}</Line>
     })}
   </>
 }

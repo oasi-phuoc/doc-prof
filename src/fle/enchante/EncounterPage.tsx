@@ -1,3 +1,4 @@
+import { AnswerBox } from '@/fle/AnswerBox'
 import { GoodForm } from '../grammaire/GoodForm'
 import { Consigne } from '../entrainement/Consigne'
 import { Choices } from '../grammaire/Choices'
@@ -124,7 +125,7 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
       (draw.topic === 'fle-a1-l02' && familyContext[prompts[i]] ? ' ' + familyContext[prompts[i]] : '')}>
       <div className="fle-pictures">{pictureOptions(draw, i).map(option => <figure key={option.word}>
         {illustration(option)}
-        <figcaption>{correction && option === images[i] ? '✓' : '□'}</figcaption>
+        <figcaption><AnswerBox checked={correction && option===images[i]}/></figcaption>
       </figure>)}</div>
     </Part>)}
   </>
@@ -150,7 +151,7 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
       return <Part key={i} title={`${n + 1}. ${prompt}`}>
         {write ? correction ? <p className="fle-solution">{prompt!.replace('…', pairs ? answer! + '.' : answer!).replace(/’ +/g, '’')}</p> : <Lines count={2} />
           : <div className="fle-options">{options.map(option => <p key={option}>
-            <span>{correction && answer === option ? '✓' : '□'}</span>{option}
+            {option}<AnswerBox checked={correction && answer===option}/>
           </p>)}</div>}
         {correction && cases && <p className="fle-solution">{cases[i].reason}</p>}
       </Part>

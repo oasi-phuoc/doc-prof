@@ -1,5 +1,6 @@
+import { AnswerBox } from '@/fle/AnswerBox'
 import { QuestionControls, revealQuestionEditor } from './QuestionControls'
-import { useContext, useState, type PointerEvent } from 'react'
+import { useContext, useEffect, useId, useState, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { createRng, randomSeed, shuffle } from '@/math/rng'
 import { FleForms, QuestionEditorPanel } from './forms'
@@ -16,18 +17,25 @@ export function QuestionPicker({pool,value,change,title}:{
 }) {
   const [drag,setDrag]=useState<{from:number,to:number} | null>(null)
   const panel=useContext(QuestionEditorPanel)
+  const pickerId=useId()
+  const detail=panel?.detail
   const [editing,setEditing]=useState<{id:number,scope:string,key:string,button:HTMLButtonElement}>()
   const [draft,setDraft]=useState<TcfQuestion>()
   const edits=value?.key===pool.key ? value.edits : undefined
   const ids=picked(pool,value)
   const active=editing && panel?.current && editing.scope===panel.scope && editing.key===pool.key
-    && ids.includes(editing.id) ? editing : undefined
+    && (!detail || detail.selected.has(pickerId)) && ids.includes(editing.id) ? editing : undefined
   // Un changement manuel d’onglet, de page ou de support ferme le brouillon.
   if(editing && !active) {
     setEditing(undefined)
     setDraft(undefined)
   }
+  useEffect(()=>{
+    // Si la question est décochée, ne pas laisser un panneau vide à droite.
+    if(!active && detail?.selected.has(pickerId)) detail.close()
+  },[active,detail,pickerId])
   function closeEditor() {
+    detail?.close()
     setEditing(undefined)
     setDraft(undefined)
     requestAnimationFrame(()=>editing?.button.focus())
@@ -68,7 +76,7 @@ export function QuestionPicker({pool,value,change,title}:{
   const editorQuestion = initialQuestion && original && initialQuestion.type_reponse !== original.initial
     ? switchQuestionForm(initialQuestion,original.initial) : initialQuestion
   const picker = <details className="fd-editor fq-picker" open>
-    <QuestionControls title={title} shown={ids.length} selected={ids.length} count={count} minimum={1} mix={mix} resize={resize}/>
+    <QuestionControls title={title} shown={detail?.shown ?? ids.length} selected={ids.length} count={count} minimum={1} mix={mix} resize={resize}/>
     <div className="fq-picks">
       {[...ids,...remaining].map(i=>{
         const n=ids.indexOf(i)
@@ -83,7 +91,7 @@ export function QuestionPicker({pool,value,change,title}:{
               {edits?.[i]?.tcf?.enonce ?? edits?.[i]?.prompt ?? pool.questions[i].prompt}
             </span>
           </label>
-          {n>=0 && panel && <button type="button" className="fq-edit" aria-controls="activity-content"
+          {n>=0 && panel && <button type="button" className="fq-edit" aria-controls={detail?'activity-options-panel':'activity-content'} aria-expanded={active?.id===i}
             title="Modifier la question et la réponse" aria-label={'Modifier la question '+(n+1)+' et sa réponse'}
             onClick={event=>{
               setEditing({id:i,scope:panel.scope,key:pool.key,button:event.currentTarget})
@@ -92,7 +100,8 @@ export function QuestionPicker({pool,value,change,title}:{
               if(question.type_reponse!==saved.initial)
                 question=switchQuestionForm(question,saved.initial)
               setDraft(question)
-              panel.show('content')
+              if (detail) detail.open(pickerId)
+              else panel.show('content')
             }}>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"
               stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
@@ -125,8 +134,7 @@ export function QuestionPicker({pool,value,change,title}:{
       })}
     </div>
   </details>
-  const content = <>
-    {active && editorQuestion && <section key={active.id} ref={revealQuestionEditor} className="fq-rich-editor" aria-label={'Modifier la question '+(ids.indexOf(active.id)+1)}>
+  const editor = active && editorQuestion && <section key={active.id} ref={revealQuestionEditor} className="fq-rich-editor" aria-label={'Modifier la question '+(ids.indexOf(active.id)+1)}>
       <div className="fq-rich-editor-actions">
         <b>Question {ids.indexOf(active.id)+1}</b>
         <button type="button" className="button primary" onClick={()=>{
@@ -146,10 +154,11 @@ export function QuestionPicker({pool,value,change,title}:{
         change({key:pool.key,ids,...(Object.keys(next).length ? {edits:next} : {})})
         closeEditor()
       }}>Rétablir la question et la réponse d’origine</button>}
-    </section>}
-    {picker}
+    </section>
+  return <>
+    {detail ? detail.target && editor && createPortal(editor,detail.target) : editor}
+    {panel?.target ? createPortal(picker,panel.target) : picker}
   </>
-  return panel?.target ? createPortal(content,panel.target) : content
 }
 
 export function FleQuestion({q,slot,number,correction}:{q:Question,slot:number,number?:number,correction:boolean}) {
@@ -173,8 +182,11 @@ export function FleQuestion({q,slot,number,correction}:{q:Question,slot:number,n
     {active==='lignes' ? <div className={'fq-write'+(correction?' fd-key':'')}>{correction?q.answer:' '}</div>
       : <div className={'fq-options'+(image?' fq-images':stacked?' fq-stack':'')}>
         {choices.map((c,i)=><div key={i} className={correction&&c.correct?'fd-key':''}>
-          {image && <img src={tcfImageSrc(c.image)} alt={c.text}/>}
-          <span><span aria-hidden>{correction&&c.correct?'☑':'☐'}</span> {image?String.fromCharCode(65+i):c.text}</span>
+          {image ? <img className="tcf-image" src={tcfImageSrc(c.image)} alt={c.text}/> : <span>{c.text}</span>}
+          <span className="tcf-qcm-image-foot">
+            <span className="tcf-lettre">{String.fromCharCode(65+i)}</span>
+            <AnswerBox checked={correction && c.correct}/>
+          </span>
         </div>)}
       </div>}
   </section>

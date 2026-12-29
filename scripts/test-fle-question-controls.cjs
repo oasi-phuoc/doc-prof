@@ -27,6 +27,6 @@ test('Lecture · le corrigé conserve le choix illustré modifié sans légende'
     ] } } },
   }
   const html = renderToStaticMarkup(createElement(GrammarReadingView, {question, mode:'answers'}))
-  assert.match(html,/Quelle image.*☐.*A.*☑.*B/)
+  assert.match(html,/Quelle image.*>A<.*fle-answer-box".*>B<.*fle-answer-box is-filled/)
   assert.doesNotMatch(html,/ancienne explication|Avant/)
 })

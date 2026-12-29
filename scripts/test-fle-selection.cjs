@@ -369,9 +369,9 @@ test('CE · cocher dans un ordre différent conserve la forme de chaque question
   const student=render(false)
   assert.deepEqual([...student.matchAll(/data-format="([^"]+)"/g)].map(m=>m[1]),['qcm_texte','qcm_image','lignes'])
   assert.equal((student.match(/<img /g)??[]).length,3)
-  assert.doesNotMatch(student,/fd-key|☑/)
+  assert.doesNotMatch(student,/fd-key|is-filled/)
   const answers=render(true)
-  assert.equal((answers.match(/☑/g)??[]).length,2)
+  assert.equal((answers.match(/fle-answer-box is-filled/g)??[]).length,2)
   assert.ok(answers.includes(pool.questions[1].answer))
   assert.doesNotMatch(answers,/<button/)
 })
@@ -422,8 +422,8 @@ test('FLE · une édition suit la question, reste sur sa fiche et corrige le bon
   }}
   const render=(correction,key=pool.key)=>renderToStaticMarkup(createElement(FleForms.Provider,{value:{start:0,modes}},
     createElement(FleQuestions,{pool,selection:{...selection,key},correction})))
-  assert.match(render(true),/1\. Où habite-t-elle \?.*Yverdon.*data-format="qcm_texte".*2\. Quel est son métier \?.*☑.*Dentiste/)
-  assert.doesNotMatch(render(false),/Yverdon|☑|<img /)
+  assert.match(render(true),/1\. Où habite-t-elle \?.*Yverdon.*data-format="qcm_texte".*2\. Quel est son métier \?.*Dentiste.*fle-answer-box is-filled/)
+  assert.doesNotMatch(render(false),/Yverdon|is-filled|<img /)
   assert.doesNotMatch(render(true,'autre'),/Dentiste|Yverdon/)
   assert.equal(JSON.stringify(pool),before)
 })

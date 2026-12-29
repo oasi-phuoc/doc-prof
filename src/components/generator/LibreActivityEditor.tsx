@@ -1014,6 +1014,7 @@ export function LibreActivityEditor({
       ) : null}
       {/* Un seul éditeur générique — évite le doublon (ex. domaines nombres). */}
       {!isTpmLike &&
+      !genericItems.some(item=>item.flePage) &&
       !isNumberLibreDomain &&
       !isPhraseDomain &&
       !liveAcm &&

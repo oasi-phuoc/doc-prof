@@ -1,3 +1,4 @@
+import { AnswerBox } from '@/fle/AnswerBox'
 import { greetingExamples, greetingSituations } from '../salutations'
 import { Consigne } from './Consigne'
 import type { Face } from '../dossier/parcours'
@@ -18,10 +19,6 @@ function Pieces({parts}:{parts:string[]}) {
     <span key={i}>{part}</span>)}</span>
 }
 
-function Check({checked=false}:{checked?:boolean}) {
-  return <span className="va-check">{checked?'✓':''}</span>
-}
-
 function Review({greetings}:{greetings:boolean}) {
   const skills = [
     ['Vocabulaire', greetings ? 'Je salue une personne et je dis au revoir.' : 'Je comprends et je réutilise les mots du cours.'],
@@ -36,14 +33,14 @@ function Review({greetings}:{greetings:boolean}) {
     <p>Pour chaque ligne, <b>cochez</b> une case.</p>
     <table><thead><tr><th>Je fais le point</th><th>Seul</th><th>Avec de l’aide</th><th>À revoir</th></tr></thead>
       <tbody>{skills.map(([title,skill])=>
-        <tr key={title}><td><b>{title}</b><br/>{skill}</td><td><Check/></td><td><Check/></td><td><Check/></td></tr>)}</tbody>
+        <tr key={title}><td><b>{title}</b><br/>{skill}</td><td><AnswerBox/></td><td><AnswerBox/></td><td><AnswerBox/></td></tr>)}</tbody>
     </table>
     {['Une phrase que je sais dire','Ce que je veux encore travailler'].map(p=>
       <div className="va-review" key={p}><b>{p}</b><div/><div/></div>)}
   </>
 }
 
-function Exercise({id,cards,correction,draw,face,offset}:{id:number,offset:number,cards:Card[],correction:boolean,draw:number,face:Face}) {
+export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:number,offset:number,cards:Card[],correction:boolean,draw:number,face:Face}) {
   const {help,textIndex,quantity,reconstruction,proposals} = face.options.training!
   const rows = cards
   const num = (i:number)=><b className="fle-num">{offset+i+1}.</b>
@@ -55,7 +52,7 @@ function Exercise({id,cards,correction,draw,face,offset}:{id:number,offset:numbe
     const answer=word[0].toUpperCase()+word.slice(1)
     return <div key={word}><p>{num(i)} {prompt}</p>
       <div>{mix([a,answer,b],draw+offset+i).map(option=>
-        <span key={option}>{option}<Check checked={correction && option===answer}/></span>)}</div>
+        <span key={option}>{option}<AnswerBox checked={correction && option===answer}/></span>)}</div>
     </div>
   })}</div>
   if (id===49) {
@@ -93,8 +90,8 @@ function Exercise({id,cards,correction,draw,face,offset}:{id:number,offset:numbe
   </div>)}</div>
   if (id===29) return <table><thead><tr><th>Nom</th><th>M · masculin</th><th>F · féminin</th></tr></thead>
     <tbody>{rows.map((c,i)=><tr key={i}><td>{num(i)} {c.bare}</td>
-      <td><Check checked={correction && c.gender==='masculin'}/></td>
-      <td><Check checked={correction && c.gender==='féminin'}/></td>
+      <td><AnswerBox checked={correction && c.gender==='masculin'}/></td>
+      <td><AnswerBox checked={correction && c.gender==='féminin'}/></td>
     </tr>)}</tbody></table>
   if (id===48) return <div className="va-dictation">{rows.map((c,i)=><div key={i}>
     {num(i)}<span className="va-write">{key(c.label)}</span>
@@ -158,7 +155,7 @@ export function VocabulaireA1({face,correction,cards,exerciseNumbers}:{exerciseN
           : id===38 && training.proposals==='none'
           ? 'Écrivez les phrases dictées par le professeur.'
           : progression.flatMap(([,items])=>[...items]).find(t=>t[0]===id)?.[1] ?? ''}/>
-        <Exercise id={id} face={face} draw={draw+id*111} correction={correction} cards={rows} offset={offset}/>
+        <VocabularyExercise id={id} face={face} draw={draw+id*111} correction={correction} cards={rows} offset={offset}/>
       </section>
     })}
   </article>

@@ -1,3 +1,4 @@
+import { AnswerBox } from '../AnswerBox'
 import { GoodForm } from './GoodForm'
 import { Consigne } from '../entrainement/Consigne'
 import { identityVerbInstruction } from './expressions-identite'
@@ -31,8 +32,8 @@ export function EtreExercise({format,jobs,seed,quantity,batch,correction}:{
           <p>{row.sentence}</p>
           <div className="fe-scenes">{row.images.map(src=>
             <div key={src}>
-              <span>{correction && row.file===src?'✓':''}</span>
               <img src={'/lib/images/grammaire/fle/roles/'+src+'.webp'} alt=""/>
+              <AnswerBox checked={correction && row.file===src}/>
             </div>)}</div>
         </div> : row.kind==='phrase' ? <div>
           <b>{row.word}</b>

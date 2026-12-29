@@ -54,6 +54,7 @@ export function batches(all: Card[], id: number, quantity?:number) {
   if (id === 14 && new Set(cards.map(c => vowel.test(initial(c)))).size < 2) return []
   if (id === 50) return cards.length ? [cards] : []
   const min = minimumQuestions(id)
+  if (id===38) quantity ??= 7
   if (quantity) cards = cards.slice(0,Math.max(min,quantity))
   if (cards.length < min) return []
   return [cards]

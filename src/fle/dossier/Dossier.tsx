@@ -1,3 +1,4 @@
+import { AnswerBox } from '@/fle/AnswerBox'
 import { Origine } from '../grammaire/OriginePage'
 import { EtreExercise } from '../grammaire/EtreExercise'
 import { GreetingListening } from '../GreetingListening'
@@ -36,8 +37,22 @@ import { IdentityVerbs } from '../grammaire/ExercicesIdentite'
 import { Practice } from '../grammaire/Practice'
 import './dossier.css'
 
+// Reprendre de courts échanges de la notion, en variant les formes avant
+// de répéter une réponse. La consigne et le corrigé de l’exercice restent séparés.
+function theoryExamples(cases: readonly {cue:string,marked:string,answer:string}[]) {
+  const sorted=[...cases].sort((a,b)=>(a.cue.length+a.marked.length)-(b.cue.length+b.marked.length))
+  const variants=new Set<string>()
+  const first=sorted.filter(({answer})=>{
+    const key=answer.toLowerCase()
+    if (variants.has(key)) return false
+    variants.add(key)
+    return true
+  })
+  return [...first,...sorted.filter(row=>!first.includes(row))].slice(0,5).map(row=>[row.cue,row.marked])
+}
+
 function Lines({ count = 1 }: { count?: number }) {
-  return <div aria-hidden>{Array.from({length: count}, (_, i) => <div className="fle-line" key={i}/>)}</div>
+  return <div aria-hidden>{Array.from({length: count }, (_, i) => <div className="fle-line" key={i}/>)}</div>
 }
 function Questions({ rows, correction }: { rows: string[][], correction: boolean }) {
   return <div className="fd-questions">{rows.map(([q, answer], i) => <section key={i}>
@@ -140,7 +155,9 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
       case 'theorie': return <GrammarTheory
         title={grammar === 'Les expressions à retenir' ? objectives.get(unit)?.goal ?? grammar : grammar}
         rule={bank?.rule ?? first?.rule ?? sheet.regle.replace(/[[\]]/g,'')}
-        phrases={phrases} example={first?.example ?? sheet.bilan.replace(/[[\]]/g,'')}>
+        chunk={unit==='identite'}
+        phrases={unit==='identite' ? phrases : bank ? theoryExamples(bank.cases) :
+          sheet.exemples.map(e=>[e.question,e.reponse])} example={first?.example ?? sheet.bilan.replace(/[[\]]/g,'')}>
         {!first && <div className="fd-media"><img src={sheet.image} alt={sheet.alt}/><p>{sheet.situation}</p></div>}
       </GrammarTheory>
       case 'grammaire': return unit==='identite' ? <IdentityVerbs draw={draw ?? 0} correction={correction} batch={face.grammarBatch}/> : <>
@@ -201,7 +218,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
           <p>{words.length < 3 ? 'Je recopie les mots à retenir.' : 'J’écris les trois mots que je veux retenir.'}</p><Lines count={2}/></section>
         <section><h3>Mon rappel</h3><p>{first?.phrases[0].join('　—　') ?? sheet.bilan.replace(/[[\]]/g,'')}</p></section>
         <section><h3>Je m’évalue</h3><table><thead><tr><th>Je sais faire</th><th>Seul</th><th>Avec aide</th><th>À revoir</th></tr></thead>
-          <tbody>{check.map(point => <tr key={point}><td>{point}</td><td>☐</td><td>☐</td><td>☐</td></tr>)}</tbody></table></section>
+          <tbody>{check.map(point => <tr key={point}><td>{point}</td><td><AnswerBox/></td><td><AnswerBox/></td><td><AnswerBox/></td></tr>)}</tbody></table></section>
         <section><h3>Mon prochain objectif</h3><Lines count={2}/></section>
       </>
     }

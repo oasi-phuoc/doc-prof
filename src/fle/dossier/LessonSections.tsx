@@ -2,10 +2,17 @@ import type { ReactNode } from 'react'
 
 type Expressions = readonly (readonly string[])[]
 
-function ExpressionTable({rows}: {rows:Expressions}) {
+// Les crochets de la banque délimitent la forme à observer. Les répliques
+// apprises en entier (identité, salutations) restent des expressions complètes.
+function exampleText(value:string,chunk:boolean) {
+  if (chunk) return <b>{value}</b>
+  return value.split(/\[([^\]]+)\]/).map((text,i)=>i%2 ? <b key={i}>{text}</b> : text)
+}
+
+function ExpressionTable({rows,chunk=true}: {rows:Expressions,chunk?:boolean}) {
   return <div className="fd-table">{rows.map(([context,value,example],i) =>
     <p key={i} className={example ? 'fd-register' : undefined}><span>{context}</span>
-      {example ? <><span>{value}</span><b>{example}</b></> : <b>{value}</b>}</p>)}</div>
+      {example ? <><span>{value}</span><b>{example}</b></> : <span>{exampleText(value,chunk)}</span>}</p>)}</div>
 }
 
 export function LessonObjectives({goal,scene,check,grammar,phrases}: {
@@ -25,8 +32,8 @@ export function LessonObjectives({goal,scene,check,grammar,phrases}: {
   </>
 }
 
-export function GrammarTheory({title,rule,phrases,example,children,tableTitle,task}: {
-  title:string, rule:ReactNode, phrases:Expressions, example:ReactNode, children?:ReactNode, tableTitle?:string, task?:string
+export function GrammarTheory({title,rule,phrases,example,children,tableTitle,task,chunk=false}: {
+  title:string, rule:ReactNode, phrases:Expressions, example:ReactNode, children?:ReactNode, tableTitle?:string, task?:string, chunk?:boolean
 }) {
   return <>
     <p><b>Lisez</b> la règle et <b>observez</b> les exemples.</p>
@@ -34,7 +41,7 @@ export function GrammarTheory({title,rule,phrases,example,children,tableTitle,ta
     <p className="fd-note">{rule}</p>
     {children}
     <h3>{tableTitle ?? 'Les expressions à mémoriser'}</h3>
-    <ExpressionTable rows={phrases}/>
+    <ExpressionTable rows={phrases} chunk={chunk}/>
     <section><h3>À deux</h3><p>{task ?? <><b>Cachez</b> les réponses. <b>Écoutez</b> une question et <b>répondez</b>. <b>Changez</b> un détail à chaque tour.</>}</p></section>
     <p className="fd-note">{example}</p>
   </>
