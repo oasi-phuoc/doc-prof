@@ -2,6 +2,7 @@ import { selectedPracticeBank } from '@/grammaire/curriculum/registry'
 import { QuestionPicker } from '@/fle/comprehension/QuestionList'
 import { dossierPool } from '@/fle/comprehension/dossier'
 import { bankPool } from '@/fle/comprehension/resources'
+import { practicePool, withPractice } from '@/fle/comprehension/practice-pool'
 import { picked } from '@/fle/comprehension/questions'
 import { twistsFor } from '@/fle/fide/variants'
 import { ScenarioFields } from '@/fle/scenarios/ScenarioFields'
@@ -77,13 +78,24 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   }
   const tracks = selected?.kind === 'communication' ? listeningTracks(selected.support) : []
   function configure(options:Options) {
+    if(options.practice && settings?.practice===options.practice) {
+      const n=options.training?.quantity??options.practiceQuantity
+      if(options.training?.textIndex!==settings.training?.textIndex || options.words!==settings.words) options={...options,practice:undefined}
+      else if(n && n!==options.practice.ids.length && practice){
+        const {ids}=options.practice
+        const rest=practice.questions.map((_,i)=>i).filter(i=>!ids.includes(i))
+        options={...options,practice:{...options.practice,ids:[...ids,...rest].slice(0,n)}}
+      }
+    }
     if (settings?.training?.sequence && options.words!==settings.words) options={...options,lexiconGroup:undefined}
     const different=options.scenario!==settings?.scenario || options.track!==settings?.track ||
       options.advanced!==settings?.advanced
-    if (canReplaceActivitySupport(block)) update({ ...clearLibreContentFreeze(), fleDossier:options,
+    if (canReplaceActivitySupport(block)) update({ ...clearLibreContentFreeze(), fleDossier:different?{...options,practice:undefined}:options,
       ...(different && {tcfQuestionPageBreakBefore:undefined}),
       ...((different || options.questions !== settings?.questions) && {tcfFormModes:undefined}) })
   }
+  const face=items[0]?.flePage?.dossier
+  const practice=face && settings && practicePool(lesson,face)
   const pool=settings && !settings.training && (
     settings.part==='CE' || (settings.part==='CO' && unit!=='salutations') ||
     (settings.part==='grammaire' && settings.greeting==='conversation')
@@ -159,6 +171,8 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
         <option value="questions">Questions</option>
         <option value="true-false">Vrai ou faux</option>
       </SelectBox>}
+    {practice && settings && face && <QuestionPicker key={practice.key} practice={practice} pool={practice}
+      value={settings.practice} change={next=>configure(withPractice(settings,face,next,practice.defaults?.length))}/>}
     {pool && <QuestionPicker pool={pool} value={settings?.questions ?? block.fleQuestions} change={next=>{
       if(settings) return configure({...settings,questions:next})
       const previous=picked(pool,block.fleQuestions)

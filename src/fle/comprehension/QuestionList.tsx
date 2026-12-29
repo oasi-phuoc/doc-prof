@@ -1,4 +1,6 @@
 import { QuestionPageBreak } from '@/components/tcf/QuestionPageBreak'
+import { PracticeEditor } from './PracticeEditor'
+import type { Practice } from './practice'
 import { AnswerBox } from '@/fle/AnswerBox'
 import { QuestionControls, revealQuestionEditor } from './QuestionControls'
 import { useContext, useEffect, useId, useState, type PointerEvent } from 'react'
@@ -13,7 +15,16 @@ import { tcfImageSrc } from '@/tcf/media'
 import { asTcf, editedQuestion, picked, type Picked, type Pool, type Question } from './questions'
 import './questions.css'
 
-export function QuestionPicker({pool,value,change,title}:{
+function preview(bank:Practice,values:string[]) {
+  const [start,verb,rest]=values
+  if(bank.fields[0]==='Sujet')return [start,bank.fields[1]==='Verbe'?verb:'…',rest].join(' ')
+  if(bank.key==='origins')return start+' … '+rest
+  if(bank.key==='subjects')return start+' · … '+verb
+  return start
+}
+
+export function QuestionPicker({pool,value,change,title,practice}:{
+  practice?:Practice,
   title?:string, pool:Pool, value?:Picked, change:(value:Picked)=>void
 }) {
   const [drag,setDrag]=useState<{from:number,to:number} | null>(null)
@@ -41,13 +52,14 @@ export function QuestionPicker({pool,value,change,title}:{
     setDraft(undefined)
     requestAnimationFrame(()=>editing?.button.focus())
   }
+  const minimum=practice?.minimum ?? 1
   const count=pool.questions.length
   if(!count)return null
   function set(next:number[]) {
-    if(next.length) change({key:pool.key,ids:next,...(edits && {edits})})
+    if(next.length>=minimum) change({key:pool.key,ids:next,...(edits && {edits})})
   }
   function resize(n:number) {
-    if(!Number.isInteger(n) || n<1 || n>count)return
+    if(!Number.isInteger(n) || n<minimum || n>count)return
     const more=pool.questions.map((_,i)=>i).filter(i=>!ids.includes(i))
     set([...ids,...more].slice(0,n))
   }
@@ -75,29 +87,35 @@ export function QuestionPicker({pool,value,change,title}:{
   const limit=expanded.key===pool.key ? expanded.limit : 10
   const remaining=pool.questions.map((_,i)=>i).filter(i=>!ids.includes(i))
   const original = active ? editedQuestion(pool.questions[active.id],edits?.[active.id]) : undefined
-  const initialQuestion = original ? asTcf(original) : undefined
+  const initialQuestion = original && !practice ? asTcf(original) : undefined
   const editorQuestion = initialQuestion && original && initialQuestion.type_reponse !== original.initial
     ? switchQuestionForm(initialQuestion,original.initial) : initialQuestion
   const picker = <details className="fd-editor fq-picker" open>
-    <QuestionControls title={title} shown={detail?.shown ?? ids.length} selected={ids.length} count={count} minimum={1} mix={mix} resize={resize}/>
+    <QuestionControls title={title} shown={detail?.shown ?? ids.length} selected={ids.length} count={count} minimum={minimum} mix={mix} resize={resize}/>
     <div className="fq-picks">
       {[...ids,...remaining].slice(0,limit).map(i=>{
         const n=ids.indexOf(i)
         const drop=drag && n===drag.to && drag.from!==n ? (n<drag.from ? 'above':'below') : undefined
         return <div key={i} data-bank-start={i===remaining[0] || undefined} className={n>=0 ? 'fq-selected' : undefined} data-drop={drop} data-dragging={drag?.from===n || undefined}>
           <label>
-            <input type="checkbox" checked={n>=0} disabled={n===0 && ids.length===1}
+            <input type="checkbox" checked={n>=0} disabled={n>=0 && ids.length<=minimum}
               onChange={()=>set(n<0?[...ids,i]:ids.filter(k=>k!==i))}/>
             <span>
               {n>=0 && <b>{n+1}. </b>}
               {pool.questions[i].track && 'Piste '+pool.questions[i].track+' · '}
-              {edits?.[i]?.tcf?.enonce ?? edits?.[i]?.prompt ?? pool.questions[i].prompt}
+              {practice ? preview(practice,edits?.[i]?.values??practice.values[i])
+                : edits?.[i]?.tcf?.enonce ?? edits?.[i]?.prompt ?? pool.questions[i].prompt}
             </span>
           </label>
           {n>=0 && panel && <button type="button" className="fq-edit" aria-controls={detail?'activity-options-panel':'activity-content'} aria-expanded={active?.id===i}
             title="Modifier la question et la réponse" aria-label={'Modifier la question '+(n+1)+' et sa réponse'}
             onClick={event=>{
               setEditing({id:i,scope:panel.scope,key:pool.key,button:event.currentTarget})
+              if (practice) {
+                if (detail) detail.open(pickerId)
+                else panel.show('content')
+                return
+              }
               const saved = editedQuestion(pool.questions[i],edits?.[i])
               let question = edits?.[i]?.tcf ?? asTcf(saved)
               if(question.type_reponse!==saved.initial)
@@ -141,7 +159,9 @@ export function QuestionPicker({pool,value,change,title}:{
     </button>}
     {limit>10 && <button type="button" className="button secondary" onClick={()=>expand({key:pool.key,limit:10})}>Afficher moins</button>}
   </details>
-  const editor = active && editorQuestion && <section key={active.id} ref={revealQuestionEditor} className="fq-rich-editor" aria-label={'Modifier la question '+(ids.indexOf(active.id)+1)}>
+  const editor = active && practice
+    ? <PracticeEditor key={active.id} id={active.id} bank={practice} selection={{key:pool.key,ids,edits}} save={change} close={closeEditor}/>
+    : active && editorQuestion && <section key={active.id} ref={revealQuestionEditor} className="fq-rich-editor" aria-label={'Modifier la question '+(ids.indexOf(active.id)+1)}>
       <div className="fq-rich-editor-actions">
         <b>Question {ids.indexOf(active.id)+1}</b>
         <button type="button" className="button primary" onClick={()=>{

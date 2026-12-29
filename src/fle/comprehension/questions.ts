@@ -12,9 +12,9 @@ export type Question = {
   image?: string
   track?: number
 }
-export type QuestionEdit = Partial<Pick<Question,'prompt'|'answer'>> & { tcf?: TcfQuestion }
+export type QuestionEdit = Partial<Pick<Question,'prompt'|'answer'>> & { tcf?: TcfQuestion, values?:string[] }
 export type QuestionEdits = Record<number, QuestionEdit>
-export type Picked = { key: string, ids: number[], edits?: QuestionEdits }
+export type Picked = { key: string, ids: number[], initialCount?:number, edits?: QuestionEdits }
 
 // Une modification appartient au support et au numéro dans sa banque, même
 // après une permutation ou une désélection temporaire de la question.

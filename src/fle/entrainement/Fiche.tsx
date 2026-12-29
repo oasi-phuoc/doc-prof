@@ -20,7 +20,7 @@ export function TrainingPage({face, correction, chapter, words, exerciseNumbers}
   return <article className="fle-activity fle-dossier fle-training" data-unit={face.unit} data-step={subject}>
     {tasks.map(({id,batch},i) => {
       if (grammar && face.unit==='identite' && [1,2,3,4,5,7,17].includes(id)) {
-        return <IdentityTraining key={id} id={id} correction={correction} batch={face.grammarBatch}
+        return <IdentityTraining practice={face.options.practice} key={id} id={id} correction={correction} batch={face.grammarBatch}
           quantity={quantity} draw={face.options.draw ?? 0}/>
       }
       const hints = stage < 8 && (help === 'guide' || (help !== 'autonome' && stage < 5))
@@ -29,7 +29,7 @@ export function TrainingPage({face, correction, chapter, words, exerciseNumbers}
       const shared=!grammar && (id===3 || id===38)
       return <section key={id} className={shared?'va-sheet':undefined} data-format={id} style={face.grammarBatch ? {counterReset:'question '+face.grammarBatch.offset} : undefined}>
         <Consigne number={i ? exerciseNumbers?.[i] : undefined} text={titles.find(t => t.id === id)?.title ?? ''}/>
-        {grammar ? <Grammar {...props} batch={face.grammarBatch} start={face.options.grammarOffset} quantity={quantity} chapter={chapter} unit={face.unit} revision={face.options.grammarRevision}/>
+        {grammar ? <Grammar practice={face.options.practice} {...props} batch={face.grammarBatch} start={face.options.grammarOffset} quantity={quantity} chapter={chapter} unit={face.unit} revision={face.options.grammarRevision}/>
           : shared ? <VocabularyExercise {...props} face={face} offset={face.vocabularyBatch?.offset ?? 0} cards={sets[batch] ?? sets[0] ?? []}/>
           : id===13 ? sets.map((group,j)=><Vocabulary {...props} key={j} cards={group}/>)
           : <Vocabulary {...props} cards={sets[batch] ?? sets[0]}/>}

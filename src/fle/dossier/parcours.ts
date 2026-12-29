@@ -44,6 +44,7 @@ export type Options = {
   practiceQuantity?: number
   grammarOffset?: number
   writingRevision?: 1
+  practice?: import('../comprehension/questions').Picked
   questions?: import('../comprehension/questions').Picked
   part: Part | 'all', scenario?: number, advanced?: boolean, track?: number, words?: Word[],
   lexiconGroup?: number, group?: number, step?: Step, draw?: number, draws?: Record<string, number>,

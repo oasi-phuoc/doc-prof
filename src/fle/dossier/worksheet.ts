@@ -135,7 +135,7 @@ export function editDossier(pages: PageConfig[], index: number, next: Options) {
     const position = result.findIndex(p=>p.fleDossier?.group===group)
     if (position<0) continue
     const settings = result[position].fleDossier!
-    const updated = {...settings,words:next.words}
+    const updated = {...settings,practice:undefined,words:next.words}
     const type = fleActivity(result[position].exerciseType)
     if (settings.training && type && type.lesson !== 'B1' && !plan(type.lesson,unitFor(type),updated).length) {
       result = result.filter(page=>page.fleDossier?.group!==group)
@@ -163,7 +163,8 @@ function editGroup(pages: PageConfig[], index: number, next: Options) {
     const rebuilt = steps.map(step => {
       const old = saved.get(stepId(step))
       return { ...(old ?? {...source,extraBlocks:undefined}), fleDossier:{
-        ...next, step, draw:old?.fleDossier?.draw ?? next.draw, draws:undefined,
+        ...next, step, draw:old===source ? next.draw : old?.fleDossier?.draw ?? next.draw, draws:undefined,
+        practice:resized ? undefined : old===source ? next.practice : old?.fleDossier?.practice,
       }}
     })
     let cursor = 0
@@ -236,6 +237,13 @@ export function canDraw(options: Options) {
 // Revenir sur une page ou afficher le corrigé ne doit pas modifier les réponses.
 export function redrawDossier(options: Options, seed: number, trackCount: number, target?: string, unit = '') {
   if (!canDraw(options)) return options
+  if(options.practice && options.scenario==null){
+    if(options.practice.ids.length<2)return options
+    const {ids}=options.practice
+    const next=ordered(ids,seed)
+    if(next.every((id,i)=>id===ids[i]))next.push(next.shift()!)
+    return {...options,practice:{...options.practice,ids:next}}
+  }
   const single = options.training?.subject!=='vocabulaire' && !options.step && target?.startsWith('fle:') ? target.slice(4) : undefined
   if (options.origin || options.etre || options.greeting || unit==='salutations' && options.part==='CO') {
     return {...options,draw:(options.draw ?? 0)+1}
@@ -249,6 +257,7 @@ export function redrawDossier(options: Options, seed: number, trackCount: number
   const listening = single ? single.startsWith('CO-') : options.part === 'CO' || options.part === 'all'
   return {
     ...options, ...(options.part === 'grammaire' && grammarVersion(unit)),
+    ...(options.practice && {practice:undefined,practiceQuantity:undefined}),
     ...(single ? { draws: { ...options.draws, [single]: renewed } } : { draw: renewed, draws: undefined }),
     ...(options.scenario != null && !listening && {
       ...(options.part === 'PE' && writingVersion(unit)),

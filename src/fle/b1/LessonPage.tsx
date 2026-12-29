@@ -18,7 +18,8 @@ function Response({ correction, text, lines }: { correction: boolean, text: stri
     <div>{Array.from({ length: lines }, (_, i) => <div className="fle-line" key={i}/>)}</div>
 }
 
-export function LessonPage({ activity, correction, draw, batch }: {
+export function LessonPage({ activity, correction, draw, batch,practice }: {
+  practice?:import('../comprehension/questions').Picked
   batch?: import('../grammaire/questions').GrammarBatch
   activity: Extract<FleActivity, { kind: 'b1' }>, correction: boolean, draw?: number
 }) {
@@ -74,7 +75,7 @@ export function LessonPage({ activity, correction, draw, batch }: {
           <section><h3>À retenir</h3><p>{bank ? bank.rule : rule}</p></section>
           {bank ? <>
             <p className="fle-instruction"><b>Lisez</b> la question. <b>Choisissez</b> la bonne forme pour la réponse.</p>
-            <Practice bank={bank} batch={batch} draw={draw!} correction={correction} story/>
+            <Practice practice={practice} bank={bank} batch={batch} draw={draw!} correction={correction} story/>
           </> : <>
           <section><h3>Complétez la phrase</h3><p>{phrase}</p>
             <Response correction={correction} text={answer} lines={2}/></section>

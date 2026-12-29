@@ -1,0 +1,44 @@
+import { oralPractice,writtenPractice } from '../scenarios/production-practice'
+import { vocabulary, type Face, type Options } from '../dossier/parcours'
+import type { Course } from '@/grammaire/theory/fle/course'
+import { situationBanks } from '../grammaire/banks'
+import { identityChoices,identityPairs,identityGaps,identityPhrases,origins,verbs,situationPractice } from '../grammaire/practice-bank'
+import { describe } from '../entrainement/lexique'
+import { vocabularyPractice,storyPractice } from '../entrainement/practice'
+import { greetingPractice } from '../greeting-practice'
+import type { Picked } from './questions'
+import type { Practice } from './practice'
+
+export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
+  const {unit,options}=face
+  const {training,practiceQuantity,draw=0}=options
+  const count=training?.quantity??practiceQuantity
+  const id=face.session?.tasks[0]?.id??training?.ids?.[0]??0
+  if(options.scenario!=null) {
+    if(face.part==='PE')return writtenPractice(face).pool
+    if(face.part==='PO')return oralPractice(face).pool
+  }
+  if(face.part==='vocabulaire' && training?.sequence && lesson!=='B1'){
+    const cards=(options.words?.length?options.words:vocabulary(lesson,unit)).map(describe)
+    if(id===49) return storyPractice(unit,cards.filter(c=>c.phrase),draw+id*111,training).pool
+    return vocabularyPractice(unit,cards,id,training,draw,options.practice?.initialCount)?.pool
+  }
+  if(face.part!=='grammaire')return
+  if(options.greeting)return greetingPractice(options.greeting,draw,count)
+  if(options.etre)return verbs(options.etre,draw,unit==='metiers',count).pool
+  if(options.origin && options.origin!=='theorie')return origins(draw,count).pool
+  if(unit==='identite') {
+    if(id===1||id===3)return identityPairs(id,draw,count).pool
+    if(id===2||id===7)return identityPhrases(id,draw,count).pool
+    if(id===4||id===17)return identityGaps(id,draw,count).pool
+    if(!id)return identityChoices(draw,count).pool
+  }
+  const bank=options.grammarRevision && situationBanks.get(unit)
+  if(bank)return situationPractice(bank,id,draw,count,options.grammarOffset).pool
+}
+
+export function withPractice(options:Options,face:Face,practice:Picked,initialCount?:number):Options {
+  const quantity=practice.ids.length
+  return {...options,draw:face.options.draw,draws:undefined,practice:{...practice,initialCount:options.practice?.initialCount??face.options.training?.quantity??initialCount},
+    ...(options.training?{training:{...options.training,quantity}}:{practiceQuantity:quantity})}
+}

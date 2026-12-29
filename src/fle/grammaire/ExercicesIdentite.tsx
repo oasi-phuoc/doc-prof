@@ -2,21 +2,23 @@ import { GoodForm } from './GoodForm'
 import { OrderedSentence } from '../entrainement/SentenceOrder'
 import type { PhraseCategory } from '@/math/types'
 import { mix } from '../entrainement/Exercices'
-import { identityCloze, identityForms, identitySentences } from './identite-pratique'
+import { identityChoices, identityPairs, identityGaps, identityPhrases } from './practice-bank'
+import type { Picked } from '../comprehension/questions'
 import { identityAnswerInstruction, identityQuestionInstruction } from './expressions-identite'
 import { grammarRange } from './questions'
 import { Choices } from './Choices'
 import { identity } from './identite'
 import { Consigne } from '../entrainement/Consigne'
 import { ordered } from '../dossier/worksheet'
-import { identityQuestions, identityVerbs, identityVerbInstruction } from './expressions-identite'
+import { identityVerbInstruction } from './expressions-identite'
 import type { GrammarBatch } from './questions'
 
-export function IdentityVerbs({draw, correction, batch}:{
+export function IdentityVerbs({draw, correction, batch,practice}:{
+  practice?:Picked,
   draw:number, correction:boolean, batch?:GrammarBatch
 }) {
   const {offset,length} = batch ?? {offset:0,length:8}
-  const rows = [...ordered(identityVerbs.slice(0,6),draw), ...ordered(identityVerbs.slice(6),draw)]
+  const rows=identityChoices(draw).select(practice)
   return <>
     {offset===0 && <Consigne text={identityVerbInstruction}/>}
     <div className="fd-good-forms">{rows.slice(offset,offset+length).map(([phrase,verb,a,b],i)=>
@@ -35,13 +37,14 @@ const instructions:Record<number,string> = {
 }
 const categories:Record<string,PhraseCategory> = {a:'adjectif',s:'preposition',d:'determinant',n:'nom'}
 
-export function IdentityTraining({id,correction,draw,batch,quantity}:{
+export function IdentityTraining({id,correction,draw,batch,quantity,practice}:{
+  practice?:Picked,
   id:number,correction:boolean,draw:number,batch?:GrammarBatch,quantity?:number
 }) {
   const {offset,length} = batch ?? {offset:0,length:grammarRange('identite',id,quantity).value}
-  const questions=ordered(identityQuestions,draw)
-  const sentences = ordered(identitySentences,draw)
-  const gaps = ordered(id===4 ? identityForms : id===5 ? identity.map(([,marked])=>marked) : identityCloze,draw)
+  const questions=identityPairs(id,draw).select(practice)
+  const sentences = identityPhrases(id,draw).select(practice)
+  const gaps = id===5 ? ordered(identity.map(([,marked])=>marked),draw) : identityGaps(id,draw).select(practice)
   const answers = gaps.map(text=>text.match(/\[(.+?)\]/)![1])
   const proposals=answers
   const choices = mix([...new Set(proposals.slice(offset,offset+length))],draw+offset)
@@ -60,7 +63,7 @@ export function IdentityTraining({id,correction,draw,batch,quantity}:{
     const tokens = [
       {text:subject,category:(['Lina','Ali','Eva'].includes(subject)?'nom':'pronom') as PhraseCategory},
       {text:verb,category:'verbe' as const},
-      ...rest.split(' ').map((text,j)=>({text,category:categories[pattern[j]]})),
+      ...rest.split(' ').map((text,j)=>({text,category:categories[pattern[j]]??'nom'})),
     ]
     return <OrderedSentence sentence={sentence} tokens={tokens} seed={draw+i} correction={correction}/>
   }

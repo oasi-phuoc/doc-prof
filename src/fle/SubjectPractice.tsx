@@ -1,15 +1,17 @@
+import { subjectPractice } from './greeting-practice'
+import type {Picked} from './comprehension/questions'
 import { createRng, shuffle } from '@/math/rng'
 import { Consigne } from './entrainement/Consigne'
 
-import {subjectChoices as choices,subjectReplacements as replacements} from './salutations-bank'
+import {subjectChoices as choices} from './salutations-bank'
 
 function names(text:string) {
   return text.replace(/(?<!\p{L})(Sami|Paul|Ali|Léo|Nina|Léa|Lina|Mia|Zoé|Sara)(?!\p{L})/gu,
     name=>name+' '+(['Sami','Paul','Ali','Léo'].includes(name)?'♂':'♀'))
 }
 
-export function SubjectPractice({replace,write,seed,quantity,correction}:{write:boolean,quantity?:number,replace:boolean,seed:number,correction:boolean}) {
-  const rows = shuffle(createRng(seed),replace ? replacements : choices).slice(0,quantity ?? (replace ? 7 : choices.length))
+export function SubjectPractice({replace,write,seed,quantity,correction,practice}:{practice?:Picked,write:boolean,quantity?:number,replace:boolean,seed:number,correction:boolean}) {
+  const rows = subjectPractice(seed,replace).select(practice).slice(0,quantity ?? (replace ? 7 : choices.length))
   if (replace) return <>
     <Consigne text="Remplacez les mots en gras par un pronom sujet. Réécrivez la phrase."/>
     <p className="fd-note">Nora ♀ arrive. → Elle arrive.</p>

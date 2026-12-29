@@ -90,15 +90,15 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
     const page=notions(unit).find(n=>n.id===face.notion)
     if(page) return frame(<NotionPage page={page}/>)
   }
-  if (options.origin) return frame(<Origine mode={options.origin} seed={draw ?? 0} batch={face.grammarBatch} correction={correction}/>)
-  if (options.etre) return frame(<EtreExercise jobs={unit==='metiers'} batch={face.grammarBatch} format={options.etre} correction={correction}
+  if (options.origin) return frame(<Origine practice={options.practice} mode={options.origin} seed={draw ?? 0} batch={face.grammarBatch} correction={correction}/>)
+  if (options.etre) return frame(<EtreExercise practice={options.practice} jobs={unit==='metiers'} batch={face.grammarBatch} format={options.etre} correction={correction}
     seed={draw ?? 0} quantity={options.practiceQuantity}/>)
   if (part === 'theorie' && (unit === 'nationalites' || unit === 'metiers')) {
     return frame(<PersonalGrammar jobs={unit === 'metiers'} verb={face.verb} index={index}/>)
   }
   if (unit === 'salutations') {
     if (part==='CO') return frame(<GreetingListening seed={options.draw} correction={correction}/>)
-    if (options.greeting) return <Salutations page={options.greeting} correction={correction}
+    if (options.greeting) return <Salutations practice={options.practice} page={options.greeting} correction={correction}
       seed={options.draw} selection={options.questions} quantity={options.practiceQuantity} index={index}/>
     if (face.session) return <VocabulaireA1 face={face} cards={words.map(describe)} correction={correction} exerciseNumbers={exerciseNumbers}/>
     return frame(<GreetingSheet face={face} words={words} lexiconHeading={lexiconHeading}/>)
@@ -167,9 +167,9 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
           sheet.exemples.map(e=>[e.question,e.reponse])} example={first?.example ?? sheet.bilan.replace(/[[\]]/g,'')}>
         {!first && <div className="fd-media"><img src={sheet.image} alt={sheet.alt}/><p>{sheet.situation}</p></div>}
       </GrammarTheory>
-      case 'grammaire': return unit==='identite' ? <IdentityVerbs draw={draw ?? 0} correction={correction} batch={face.grammarBatch}/> : <>
+      case 'grammaire': return unit==='identite' ? <IdentityVerbs practice={options.practice} draw={draw ?? 0} correction={correction} batch={face.grammarBatch}/> : <>
         {!face.grammarBatch?.offset && <Consigne text="Choisissez la bonne forme et réécrivez la phrase."/>}
-        {bank ? <Practice bank={bank} batch={face.grammarBatch} correction={correction} draw={draw ?? 0}/> : <>
+        {bank ? <Practice practice={options.practice} bank={bank} batch={face.grammarBatch} correction={correction} draw={draw ?? 0}/> : <>
         <div className="fd-good-forms">{exercises.map(([prompt,answer,...rest],i)=>{
           const choices = [...rest]
           choices.splice((i+1+(draw ?? 0))%(rest.length+1),0,answer)

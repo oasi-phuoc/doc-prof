@@ -114,5 +114,5 @@ export function cloze(unit:string,cards:Card[],seed:number,choice?:number,quanti
   if (!transition) {
     while (half < gaps.length && !/[.!?]$/.test(gaps[half-1].after)) half++
   }
-  return {title,opening,transition,ending,paragraphs:[gaps.slice(0,half),gaps.slice(half)].filter(p=>p.length),answers,bank}
+  return {title,opening,transition,ending,labels:lines.map(l=>l.card.label),paragraphs:[gaps.slice(0,half),gaps.slice(half)].filter(p=>p.length),answers,bank}
 }

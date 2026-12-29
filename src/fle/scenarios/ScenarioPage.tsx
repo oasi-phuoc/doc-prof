@@ -4,7 +4,7 @@ import { scenePool } from '../comprehension/scenarios'
 import { FleQuestions } from '../comprehension/QuestionList'
 import type { Face } from '../dossier/parcours'
 import { parts } from '../dossier/parcours'
-import { writingBank } from '../ecriture/bank'
+import { writtenPractice } from './production-practice'
 import { heureInvitation } from '../lectures/a1/heureInvitation'
 import { readingScene } from '../lectures/a1/readingScene'
 import { readingBank } from '../lectures/bank'
@@ -58,7 +58,7 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
   }
   const index = options.scenario ?? 0
   const document = part === 'CE' ? readingBank(unit)?.[index] : undefined
-  const writing = part === 'PE' && options.writingRevision ? writingBank(unit)?.[index] : undefined
+  const writing = part === 'PE' && (options.writingRevision || options.practice) ? writtenPractice(face).select(options.practice)[0] : undefined
   const source = document ?? writing
   // Certaines PE ont un support indépendant de la lecture du même numéro.
   const linked = writing && readingBank(unit)?.[index]?.[0] === writing[0]

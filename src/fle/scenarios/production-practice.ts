@@ -1,0 +1,32 @@
+import { series } from '../comprehension/practice'
+import type { Face } from '../dossier/parcours'
+import { writingBank, type Ecrit } from '../ecriture/bank'
+import { production, scenarios } from './scenes'
+
+export function oralPractice({unit,options}:Face) {
+  const {scenario=0,advanced=false}=options
+  const {questions}=production(scenarios(unit)[scenario],advanced)
+  return series<[string,string]>(`oral-${unit}-${scenario}-${advanced}`,questions,questions.length,
+    ['Question de préparation','Réponse modèle'],row=>row,(_,[q,a])=>[q,a])
+}
+
+export function writtenPractice({unit,options}:Face) {
+  const {scenario=0,advanced=false}=options
+  const writing=options.writingRevision && writingBank(unit)?.[scenario]
+  const source=writing || fallback(unit,scenario)
+  const task=advanced?5:3
+  return series<Ecrit>(`written-${unit}-${scenario}-${advanced}`,[source],1,
+    ['Consigne','Exemple de réponse','Situation'],r=>[r[task],r[task+1]!,r[advanced?2:1]],
+    (row,[instruction,answer,situation])=>{
+      const result:Ecrit=[...row]
+      result[task]=instruction
+      result[advanced?6:4]=answer
+      result[advanced?2:1]=situation
+      return result
+    })
+}
+
+function fallback(unit:string,index:number):Ecrit {
+  const [title,text,more,,,,task,model,extra,example]=scenarios(unit)[index]
+  return [title,text,text+'\n'+more,task,model,task+' '+extra,model+' '+example]
+}

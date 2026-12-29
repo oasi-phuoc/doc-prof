@@ -1,10 +1,11 @@
+import { expressionPractice,exchangePractice,orderPractice,dialoguePractice } from './greeting-practice'
 import { AnswerBox } from '@/fle/AnswerBox'
 import { FleQuestions } from './comprehension/QuestionList'
 import type { Picked } from './comprehension/questions'
 import { Turn } from './enchante/Dialogue'
 import { PHRASE_COLORS } from '@/francais/phrase-banks'
 import { createRng, shuffle } from '@/math/rng'
-import { registers as conversations, expressions, completionSet, sentences, roleImage, exchanges, exchangeCapacity, discussions, conversationPool } from './salutations-bank'
+import { registers as conversations, expressions, roleImage, exchangeCapacity, discussions, conversationPool } from './salutations-bank'
 import { SubjectTheory } from './dossier/PersonalGrammar'
 import { SubjectPractice } from './SubjectPractice'
 import { greetingTheory, greetingWords, type GreetingPage } from './salutations'
@@ -42,11 +43,11 @@ export function GreetingSheet({face,words,lexiconHeading}:{face:Face;words:Word[
     grammar="La politesse et les pronoms sujets." phrases={conversations.map(c=>[c.title,c.register.toLowerCase(),c.hello+' '+c.question])}/>
 }
 
-function Order({seed,correction,quantity}:{seed:number,correction:boolean,quantity?:number}) {
+function Order({seed,correction,quantity,practice}:{practice?:Picked,seed:number,correction:boolean,quantity?:number}) {
   const rng=createRng(seed)
   return <>
     <Consigne text="Remettez les mots et les signes dans l’ordre. Écrivez chaque phrase."/>
-    <div className="gs-order">{shuffle(rng,sentences).slice(0,quantity??7).map(([answer,words],i)=>{
+    <div className="gs-order">{orderPractice(seed).select(practice).slice(0,quantity??7).map(([answer,words],i)=>{
       const tokens=words.map(([text,category,joinBefore])=>({text,category,joinBefore}))
       const shuffled=shuffle(rng,tokens)
       if(shuffled.every((t,j)=>t===tokens[j])) shuffled.reverse()
@@ -64,7 +65,7 @@ function Order({seed,correction,quantity}:{seed:number,correction:boolean,quanti
   </>
 }
 
-function Compare({seed,correction,quantity}:{seed:number,correction:boolean,quantity?:number}) {
+function Compare({seed,correction,quantity,practice}:{practice?:Picked,seed:number,correction:boolean,quantity?:number}) {
   return <>
     <Consigne text="Lisez les deux dialogues. Comparez les salutations."/>
     <div className="gs-pair">{conversations.map(c =>
@@ -82,15 +83,15 @@ function Compare({seed,correction,quantity}:{seed:number,correction:boolean,quan
       </section>)}</div>
     <Consigne text="Cochez une ou deux cases par expression."/>
     <table className="gs-check"><thead><tr><th>Expression</th><th>Formel</th><th>Informel</th></tr></thead>
-      <tbody>{expressions(seed,quantity).map(({line,key},i)=><tr key={line}>
+      <tbody>{(practice?expressionPractice(seed,quantity??5,true).select(practice).slice(0,quantity??5):expressions(seed,quantity)).map(({line,key},i)=><tr key={line}>
         <td><b className="fle-num">{i+1}.</b> {line}</td>
         {['A','B'].map(k=><td key={k}><AnswerBox checked={correction && key.includes(k)}/></td>)}
       </tr>)}</tbody></table>
   </>
 }
 
-function Complete({seed,correction,quantity}:{seed:number,correction:boolean,quantity?:number}) {
-  const pair=completionSet(seed,quantity)
+function Complete({seed,correction,quantity,practice}:{practice?:Picked,seed:number,correction:boolean,quantity?:number}) {
+  const pair=dialoguePractice(seed).select(practice).slice(0,quantity??3)
   return <>
     <Consigne text={(pair.length===1 ? "Complétez le dialogue." : "Complétez les dialogues.")+" Utilisez chaque expression une fois."}/>
     <div className="gs-choices">{shuffle(createRng(seed),pair.flatMap(([,,,answers])=>answers)).map((a,i)=><span key={i}>{a}</span>)}</div>
@@ -110,14 +111,14 @@ function Complete({seed,correction,quantity}:{seed:number,correction:boolean,qua
   </>
 }
 
-export function Salutations({page,correction,seed=0,quantity,index=0,selection}:{
-  page:GreetingPage; correction:boolean; seed?:number; quantity?:number; index?:number; selection?:Picked
+export function Salutations({page,correction,seed=0,quantity,index=0,selection,practice}:{
+  page:GreetingPage; correction:boolean; seed?:number; quantity?:number; index?:number; selection?:Picked; practice?:Picked
 }) {
   const step = greetingTheory(page) ? 'theorie' : page==='lexique' ? 'lexique' : 'grammaire'
   const [title,picture,turns]=discussions[Math.abs(seed)%discussions.length]
   return <article className="fle-activity fle-dossier" lang="fr" data-unit="salutations" data-step={step} data-greeting={page}>
     {page==='sujets' && <SubjectTheory index={index}/>}
-    {(page==='choisirSujet' || page==='ecrireSujet' || page==='remplacerSujet') && <SubjectPractice write={page==='ecrireSujet'} quantity={quantity} replace={page==='remplacerSujet'} seed={seed} correction={correction}/>}
+    {(page==='choisirSujet' || page==='ecrireSujet' || page==='remplacerSujet') && <SubjectPractice practice={practice} write={page==='ecrireSujet'} quantity={quantity} replace={page==='remplacerSujet'} seed={seed} correction={correction}/>}
     {page==='politesse' && <GrammarTheory chunk title="La politesse"
       rule={<>Avec un professeur, je dis <b>vous</b>. C’est le registre <b>formel</b>.<br/>
         Dire « vous » à une personne, c’est le <b>vouvoiement</b>.<br/>
@@ -129,7 +130,7 @@ export function Salutations({page,correction,seed=0,quantity,index=0,selection}:
         [c.goodbye, c===conversations[0] ? 'Au revoir !' : 'À bientôt !'],
       ])}
       example={<>À plusieurs personnes, je dis <b>vous</b>, même à mes amis.<br/>« Salut, Léa et Sami ! Comment allez-vous ? »</>}/>}
-    {page==='observer' && <Compare quantity={quantity} seed={seed} correction={correction}/>}
+    {page==='observer' && <Compare practice={practice} quantity={quantity} seed={seed} correction={correction}/>}
     {page==='relier' && <>
       <Consigne text="Reliez chaque expression à une image ou aux deux."/>
       <div className="gs-match">
@@ -137,15 +138,15 @@ export function Salutations({page,correction,seed=0,quantity,index=0,selection}:
           <figcaption>{c.title}</figcaption>
           <img src={'/lib/images/grammaire/fle/salutations/'+c.image+'.webp'} alt={c.title}/>
         </figure>)}</div>
-        <div>{expressions(seed,quantity??10).map(({line,key})=>
+        <div>{expressionPractice(seed,quantity??10).select(practice).slice(0,quantity??10).map(({line,key})=>
           <p key={line}>{line} {correction && <b className="fd-key">{key==='AB'?'Les deux':key==='A'?'Professeur':'Ami'}</b>}</p>)}</div>
       </div>
     </>}
-    {page==='ordre' && <Order quantity={quantity} seed={seed} correction={correction}/>}
-    {page==='completer' && <Complete quantity={quantity} seed={seed} correction={correction}/>}
+    {page==='ordre' && <Order practice={practice} quantity={quantity} seed={seed} correction={correction}/>}
+    {page==='completer' && <Complete practice={practice} quantity={quantity} seed={seed} correction={correction}/>}
     {page==='pronom' && <>
       <p className="fle-instruction"><b>Complétez</b> avec <b className="fle-num">tu</b> ou <b className="fle-num">vous</b>.</p>
-      <div className="gs-exchanges">{shuffle(createRng(seed),exchanges).slice(0,quantity??exchangeCapacity)
+      <div className="gs-exchanges">{exchangePractice(seed).select(practice).slice(0,quantity??exchangeCapacity)
         .map(([picture,situation,cue,reply,key],i)=>{
           const [start,end]=cue.split('~')
           return <div key={picture}><img src={roleImage(picture)} alt={situation}/>

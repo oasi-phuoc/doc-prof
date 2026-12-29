@@ -58,10 +58,14 @@ type Play = {
 }
 
 // La fiche, les deux faces et l’impression des cartes utilisent la même distribution.
+import { oralPractice } from '../scenarios/production-practice'
+
 export function scenarioPlay(face: Face) {
   const {unit,options} = face
   const scenario = options.scenario ?? 0
-  const {title,content,questions} = production(scenarios(unit)[scenario],options.advanced)
+  const {title,content} = production(scenarios(unit)[scenario],options.advanced)
+  const bank=oralPractice(face)
+  const questions=bank.select(options.practice).slice(0,options.practice?.key===bank.pool.key ? options.practice.ids.length : undefined)
   const {image,goal,missions} = unit==='salutations' ? greetingGames[scenario] : oralGame(title)
   const art = scenarioArt(unit,scenario,title) ?? oralArt(image ?? unit)
   const speakers = (options.draw ?? 0) % 2 ? 'BA' : 'AB'

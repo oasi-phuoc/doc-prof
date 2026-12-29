@@ -1,8 +1,10 @@
 import { CarteSuisse } from '../vocabulaire/CarteSuisse'
-import { originRows } from './origine'
+import { origins } from './practice-bank'
+import type { Picked } from '../comprehension/questions'
 import type { GrammarBatch } from './questions'
 
-export function Origine({mode,seed,batch,correction}:{
+export function Origine({mode,seed,batch,correction,practice}:{
+  practice?:Picked,
   mode:'theorie'|'choix'|'trou', seed:number, batch?:GrammarBatch, correction:boolean
 }) {
   if (mode==='theorie') return <div className="fg-lesson" data-page="1">
@@ -24,7 +26,7 @@ export function Origine({mode,seed,batch,correction}:{
   const {offset=0,length=9}=batch ?? {}
   return <>
     <p className="fle-instruction">{choice?<><b>Soulignez</b> la bonne réponse.</>:<><b>Complétez</b> avec <b>de</b>, <b>du</b> ou <b>d’</b>.</>}</p>
-    <div className="fd-etre">{originRows(seed).slice(offset,offset+length).map(({country,verb,answer},i)=>
+    <div className="fd-etre">{origins(seed).select(practice).slice(offset,offset+length).map(({country,verb,answer},i)=>
       <section key={country}><b className="fle-num">{offset+i+1}.</b><p>{verb} {choice?
         <span className="fd-verb-choices">{['de','du','d’'].map((word,k)=><span key={word}>{k>0 && ' / '}{correction && word===answer?<u>{word}</u>:word}</span>)}</span>:
         <span className="fle-blank">{correction && <b className="fd-key">{answer}</b>}</span>}{correction && !choice && answer==='d’'?'':' '}{country}.</p></section>)}</div>

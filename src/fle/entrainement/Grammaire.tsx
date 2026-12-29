@@ -1,3 +1,5 @@
+import { situationPractice } from '../grammaire/practice-bank'
+import type { Picked } from '../comprehension/questions'
 import { OrderedSentence } from './SentenceOrder'
 import { grammarTokens } from './grammar-tokens'
 import { GoodForm } from '../grammaire/GoodForm'
@@ -30,11 +32,11 @@ export function trainingCases(bank: SituationBank, draw: number, id: number, qua
   return Array.from({length:Math.min(value,cases.length)},(_,i)=>cases[(start+i)%cases.length])
 }
 
-export function Grammar({id, correction, draw, hints, chapter, unit, revision,quantity,batch,start}: ExerciseProps & {chapter:Lesson,unit:string,revision?:1,quantity?:number,batch?:GrammarBatch,start?:number}) {
+export function Grammar({id, correction, draw, hints, chapter, unit, revision,quantity,batch,start,practice}: ExerciseProps & {practice?:Picked,chapter:Lesson,unit:string,revision?:1,quantity?:number,batch?:GrammarBatch,start?:number}) {
   const { changes: models } = objectives.get(unit)!
   const bank = revision && situationBanks.get(unit)
   const offset = batch?.offset ?? 0
-  const cases = bank && trainingCases(bank,draw,id,quantity,start).slice(offset,batch && offset+batch.length)
+  const cases = bank && (practice?situationPractice(bank,id,draw,quantity,start).select(practice):trainingCases(bank,draw,id,quantity,start)).slice(offset,batch && offset+batch.length)
   const changes = cases ? cases.map(c => [c.source, c.change, c.full]) : ordered(models,draw).slice(0,id===10 ? quantity : undefined)
   const key = (text:string) => correction ? text : undefined
   const rows = ordered(chapter.exercises,draw)

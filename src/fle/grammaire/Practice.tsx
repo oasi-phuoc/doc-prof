@@ -1,3 +1,5 @@
+import { situationPractice } from './practice-bank'
+import type { Picked } from '../comprehension/questions'
 import { GoodForm } from './GoodForm'
 import type { GrammarBatch } from './questions'
 import { reuse } from './b1/reemploi'
@@ -12,11 +14,13 @@ function Answer({ correction, item, lines = 1, example = false }: {
     {!example && <><br/>{item.reason}</>}</p>
 }
 
-export function Practice({ bank, draw, correction, story = false, batch }: {
+export function Practice({ bank, draw, correction, story = false, batch,practice }: {
+  practice?:Picked
   batch?: GrammarBatch
   bank: SituationBank, draw: number, correction: boolean, story?: boolean
 }) {
   const cases = ordered(bank.cases, draw)
+  if(practice) cases.splice(0,cases.length-2,...situationPractice(bank,0,draw).select(practice))
   const {offset,length,total} = batch ?? {offset:0,length:story ? 1 : 3,total:story ? 1 : 3}
   const questions = cases.slice(offset,offset+length)
   const transform = cases[Math.max(3,total)]

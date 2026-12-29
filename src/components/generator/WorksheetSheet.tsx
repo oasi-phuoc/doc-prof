@@ -544,7 +544,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
       </article> : dossier && (dossier.options.scenario != null || dossier.unit==='salutations' && dossier.part==='CE') && ['CE','PO','PE'].includes(dossier.part)
         ? <ScenarioPage face={dossier} level={activity.lesson === 'B1' ? 'B1' : activity.lesson.level} correction={mode === 'answers'}/>
         : dossier?.part === 'PO' && activity.lesson === 'B1' ? <RolePlayPage face={dossier} correction={mode === 'answers'}/>
-        : activity.kind === 'b1' ? <LessonPage activity={activity} batch={dossier?.grammarBatch} correction={mode === 'answers'}
+        : activity.kind === 'b1' ? <LessonPage practice={dossier?.options.practice} activity={activity} batch={dossier?.grammarBatch} correction={mode === 'answers'}
             draw={dossier?.options.grammarRevision ? dossier.options.draw ?? flePage.variant : undefined}/>
         : flePage.dossier && activity.lesson !== 'B1' ? <Dossier audioInHeading={!!audioCode || !!questionStart} lexiconHeading={vocabularyTitle ? heading : undefined} exerciseNumbers={number?.exercises} lesson={activity.lesson} face={flePage.dossier} correction={mode === 'answers'}/>
         : flePage.encounter ? <EncounterPage draw={flePage.encounter} correction={mode === 'answers'}/>

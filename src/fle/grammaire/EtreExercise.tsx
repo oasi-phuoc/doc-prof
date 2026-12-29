@@ -3,7 +3,9 @@ import { GoodForm } from './GoodForm'
 import { Consigne } from '../entrainement/Consigne'
 import { identityVerbInstruction } from './expressions-identite'
 import type { GrammarBatch } from './questions'
-import { etreRange, etreRows, type EtreFormat } from './etre'
+import { verbs } from './practice-bank'
+import type { Picked } from '../comprehension/questions'
+import { etreRange, type EtreFormat } from './etre'
 import './etre.css'
 
 function instructions(verb:string) { return {
@@ -13,13 +15,14 @@ function instructions(verb:string) { return {
   phrase:<><b>Écrivez</b> une phrase avec chaque mot. <b>Utilisez</b> le verbe {verb} au présent.</>,
 }}
 
-export function EtreExercise({format,jobs,seed,quantity,batch,correction}:{
+export function EtreExercise({format,jobs,seed,quantity,batch,correction,practice}:{
+  practice?:Picked,
   format:EtreFormat,jobs:boolean,seed:number,quantity?:number,batch?:GrammarBatch,correction:boolean
 }) {
   const {value}=etreRange(format,quantity)
   const offset=batch?.offset ?? 0
   const prompts=instructions(jobs ? 'avoir' : 'être')
-  const rows=etreRows(format,seed,jobs).slice(offset,Math.min(value,offset+(batch?.length ?? value)))
+  const rows=verbs(format,seed,jobs).select(practice).slice(offset,Math.min(value,offset+(batch?.length ?? value)))
   return <>
     {format==='choix' ? !offset && prompts.choix : <p className="fle-instruction">{prompts[format]}</p>}
     {correction && format==='phrase' && <p className="fd-note">Exemples de réponses. D’autres phrases sont possibles.</p>}
