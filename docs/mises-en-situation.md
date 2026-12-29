@@ -130,8 +130,8 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | 3. Le caractère | Exprimer une qualité avec être et avoir | Choisir un partenaire pour lire à deux | Disponible |
 | | | Présenter un bénévole pour accueillir les nouveaux | Disponible |
 | | | Former un groupe de travail selon les qualités de chacun | Disponible |
-| | | Recommander une personne pour garder un animal | Texte prêt |
-| | | Remercier une collègue pour sa patience | Texte prêt |
+| | | Recommander une personne pour garder un animal | Disponible |
+| | | Remercier une collègue pour sa patience | Disponible |
 
 ## A1 · Le calendrier et l’heure
 

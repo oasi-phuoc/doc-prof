@@ -52,8 +52,14 @@
       "scenes": ["Yara termine le dessin du bateau.", "Yara et Alex cherchent qui peut présenter leur affiche.", "Alex propose à Sofia de prendre la parole.", "Sofia présente le travail de son groupe à la classe."],
       "firstClue": "Yara est encore seule et finit de colorier le bateau.",
       "transferAlt": "Un homme tend la main près du canapé où se cache un chat."},
-    {"id": "atelier-caractere-4", "title": "Recommander une personne pour garder un animal", "question": "À qui confier ce chat timide ?", "answer": "À Luc, il est calme", "alternative": "À Sam, il a un chien", "detail": "Luc laisse le chat venir vers lui"},
-    {"id": "atelier-caractere-5", "title": "Remercier une collègue pour sa patience", "question": "Pourquoi remercier Inès ?", "answer": "Elle a été patiente avec moi", "alternative": "Elle a fini à ma place", "detail": "Elle m’a expliqué trois fois la consigne"}
+    {"id": "atelier-caractere-4", "title": "Recommander une personne pour garder un animal", "question": "À qui confier ce chat timide ?", "answer": "À Luc, il est calme", "alternative": "À Sam, il a un chien", "detail": "Luc laisse le chat venir vers lui",
+      "scenes": ["Tom prépare sa valise sous le regard du chat.", "Tom demande à Léa qui peut garder son chat timide.", "Luc attend sans bouger que le chat sorte de sa cachette.", "Tom part. Le chat est sur les genoux de Luc."],
+      "firstClue": "La valise est encore ouverte et le chat est sur le canapé.",
+      "transferAlt": "Au bureau, une collègue montre comment utiliser une photocopieuse."},
+    {"id": "atelier-caractere-5", "title": "Remercier une collègue pour sa patience", "question": "Pourquoi remercier Inès ?", "answer": "Elle a été patiente avec moi", "alternative": "Elle a fini à ma place", "detail": "Elle m’a expliqué trois fois la consigne",
+      "scenes": ["Inès explique à Amir comment faire ses copies.", "Zoé demande à Amir à quoi sert la carte.", "Amir écrit un mot sur la carte.", "Amir donne la carte à Inès pour la remercier."],
+      "firstClue": "Amir a des feuilles en main. Il ne sait pas encore utiliser la photocopieuse.",
+      "transferAlt": "À la bibliothèque, une personne lit à voix haute et une autre écoute."}
   ],
   "dateInvitation": [
     {"id": "atelier-dateInvitation-1", "title": "Confirmer la date d’une fête de classe", "question": "Quel jour est la fête ?", "answer": "Vendredi", "alternative": "Samedi", "detail": "La salle est libre dès midi"},
