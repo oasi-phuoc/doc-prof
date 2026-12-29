@@ -70,8 +70,14 @@
       "scenes": ["Sam déroule le calendrier de la classe.", "Il demande à Nora où placer les deux anniversaires.", "Sam et Nora placent les gâteaux sur le calendrier.", "Ils vérifient ensemble le calendrier affiché au mur."],
       "firstClue": "Sam déroule le calendrier. Les deux autocollants sont encore sur la table.",
       "transferAlt": "Une lectrice vérifie avec la bibliothécaire la date de retour de son livre."},
-    {"id": "atelier-dateInvitation-3", "title": "Repérer la date limite pour rendre un livre", "question": "Quand rendre le livre au plus tard ?", "answer": "Mercredi", "alternative": "Vendredi", "detail": "La bibliothèque ferme ensuite"},
-    {"id": "atelier-dateInvitation-4", "title": "Corriger le jour de livraison sur un bon", "question": "Quel jour inscrire sur le bon ?", "answer": "Mardi", "alternative": "Jeudi", "detail": "Je travaille le jeudi"},
+    {"id": "atelier-dateInvitation-3", "title": "Repérer la date limite pour rendre un livre", "question": "Quand rendre le livre au plus tard ?", "answer": "Mercredi", "alternative": "Vendredi", "detail": "La bibliothèque ferme ensuite",
+      "scenes": ["Devant la bibliothèque, Yara sort le livre de son sac.", "Elle demande à Alex quand rendre le livre.", "Alex lui montre la date limite sur le calendrier.", "À la sortie, Yara confirme la date par téléphone."],
+      "firstClue": "Yara arrive devant la bibliothèque. Elle sort le livre de son sac.",
+      "transferAlt": "Une vendeuse corrige le jour de livraison sur le bon avec le client."},
+    {"id": "atelier-dateInvitation-4", "title": "Corriger le jour de livraison sur un bon", "question": "Quel jour inscrire sur le bon ?", "answer": "Mardi", "alternative": "Jeudi", "detail": "Je travaille le jeudi",
+      "scenes": ["Tom remarque une erreur sur le bon de livraison.", "Il explique à Léa pourquoi il veut changer le jour de livraison.", "Léa corrige le bon devant Tom.", "Tom repart avec le bon corrigé."],
+      "firstClue": "Tom est seul près de la porte. Il lit le bon avant de parler à Léa.",
+      "transferAlt": "Deux collègues comparent leurs agendas pour trouver des jours de congé en commun."},
     {"id": "atelier-dateInvitation-5", "title": "Trouver deux jours de congé communs", "question": "Quels jours sommes-nous libres ?", "answer": "Samedi et dimanche", "alternative": "Vendredi et samedi", "detail": "Je travaille vendredi soir"}
   ],
   "mois": [

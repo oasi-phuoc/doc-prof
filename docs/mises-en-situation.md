@@ -139,8 +139,8 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 |---|---|---|---|
 | 1. Les jours | Dire le jour de la semaine | Confirmer la date d’une fête de classe | Disponible |
 | | | Inscrire les anniversaires sur le calendrier commun | Disponible |
-| | | Repérer la date limite pour rendre un livre | Texte prêt |
-| | | Corriger le jour de livraison sur un bon | Texte prêt |
+| | | Repérer la date limite pour rendre un livre | Disponible |
+| | | Corriger le jour de livraison sur un bon | Disponible |
 | | | Trouver deux jours de congé communs | Texte prêt |
 | 2. Les mois | Dire le mois avec « en » | Choisir le mois des vacances avec un ami | Texte prêt |
 | | | Confirmer le mois de début du cours | Texte prêt |
