@@ -12,7 +12,10 @@
       "scenes": ["Yara arrive avec une enveloppe bleue.", "Elle demande conseil à Alex dans le hall.", "Alex lui montre la boîte avec le cœur.", "Yara glisse la lettre dans la bonne boîte."],
       "firstClue": "Yara se trouve encore dehors. Elle ouvre la porte de l’immeuble.",
       "transferAlt": "Un croquis montre une pièce avec deux fenêtres et une table."},
-    {"id": "atelier-descriptionLieu-5", "title": "Vérifier la place des meubles sur un croquis", "question": "Où faut-il dessiner la table ?", "answer": "Entre les deux fenêtres", "alternative": "Devant la porte", "detail": "Il faut laisser le passage libre"}
+    {"id": "atelier-descriptionLieu-5", "title": "Vérifier la place des meubles sur un croquis", "question": "Où faut-il dessiner la table ?", "answer": "Entre les deux fenêtres", "alternative": "Devant la porte", "detail": "Il faut laisser le passage libre",
+      "scenes": ["Tom observe la pièce, son carnet à la main.", "Il demande à Léa où dessiner la table.", "Léa indique l’espace entre les fenêtres.", "Tom montre son croquis à Léa."],
+      "firstClue": "Tom est seul et sa feuille est encore blanche.",
+      "transferAlt": "Un salon avec une bibliothèque, un canapé et un carton au rond bleu."}
   ],
   "portrait": [
     {"id": "atelier-portrait-1", "title": "Retrouver une personne à la gare grâce à sa description", "question": "Comment reconnaître la personne à la gare ?", "answer": "Elle est grande et elle a les cheveux roux", "alternative": "Elle est petite et brune", "detail": "Elle attend sous l’horloge"},
