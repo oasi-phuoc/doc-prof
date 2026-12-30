@@ -21,7 +21,7 @@ export const inscription: Ecrit[] = [
   ],
   [
     "Un prénom avec un trait d’union",
-    "Sur ta carte, tu lis « Anne Marie ». Ton prénom est « Anne-Marie ».",
+    "Sur votre carte, vous lisez « Anne Marie ». Votre prénom est « Anne-Marie ».",
     "Sur le formulaire signé, votre prénom est Anne-Marie. Sur la carte reçue ce matin, il manque le trait d’union. Votre nom de famille, Petit, est juste.",
     "Demandez la correction et montrez comment écrire votre prénom.",
     "Pouvez-vous corriger mon prénom ? Il s’écrit Anne-Marie, avec un trait d’union.",
@@ -30,7 +30,7 @@ export const inscription: Ecrit[] = [
   ],
   [
     "La case du domicile",
-    "Sur le formulaire, tu lis « domicile ». Tu ne comprends pas le mot.",
+    "Sur le formulaire, vous lisez « domicile ». Vous ne comprenez pas le mot.",
     "Vous logez à Sierre et vous suivez les cours à Sion. Pour votre inscription, il faut indiquer la ville du domicile et celle du cours. Un camarade mélange les deux cases.",
     "Écrivez une question à propos du mot que vous ne comprenez pas sur la fiche.",
     "Sur le formulaire, que veut dire « domicile » ?",

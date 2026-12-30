@@ -85,3 +85,9 @@
   border-radius:3mm 0 3mm 3mm;
 }
 .fd-document .fd-bubble b { font-size:10pt; color:var(--accent); }
+
+/* Les lectures illustrées avec quatre questions gardent la place des réponses sur l’A4. */
+.fle-scenario[data-step="CE"] .fd-note[data-format] img.fd-reading-scene {
+  width:35mm;
+  height:29mm;
+}

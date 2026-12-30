@@ -21,8 +21,8 @@ export const devoirs: Ecrit[] = [
   ],
   [
     "La page 18 après une absence",
-    "Tu as manqué le cours de lundi. Sur le groupe de la classe, tu lis seulement « page 18 ».",
-    "Après ton absence de lundi, tu lis « page 18 pour jeudi » dans le groupe. Tu as deux livres. La page 18 de chaque livre contient quatre exercices. Tu ne sais pas si le travail est individuel.",
+    "Vous avez manqué le cours de lundi. Dans le groupe de la classe, vous lisez seulement « page 18 ».",
+    "Après votre absence de lundi, vous lisez « page 18 pour jeudi » dans le groupe. Vous avez deux livres. La page 18 de chaque livre contient quatre exercices. Vous ne savez pas si le travail est individuel.",
     "Demandez à un camarade quel exercice faire à la page 18 et pour quand.",
     "Quel exercice de la page 18 faut-il faire ? Pour quand ?",
     "Écrivez les trois questions qui vous manquent pour commencer. Demandez le livre, les exercices et la façon de travailler.",
@@ -48,8 +48,8 @@ export const devoirs: Ecrit[] = [
   ],
   [
     "La phrase sans verbe",
-    "Le professeur écrit « Il manque un verbe » à côté de ta phrase « Mon frère à Sion ».",
-    "Sur ton devoir, tu as écrit « Mon frère à Sion ». Le professeur demande un verbe. Il veut savoir où ton frère habite et avec qui il vit. Ton frère vit avec un ami.",
+    "Le professeur écrit « Il manque un verbe » à côté de votre phrase « Mon frère à Sion ».",
+    "Sur votre devoir, vous avez écrit « Mon frère à Sion ». Le professeur demande un verbe. Il veut savoir où votre frère habite et avec qui il vit. Votre frère vit avec un ami.",
     "Réécrivez votre phrase avec le verbe « habiter ».",
     "Mon frère habite à Sion.",
     "Corrigez votre phrase et ajoutez le renseignement sur l’ami. Puis demandez au professeur si votre réponse est complète.",
@@ -76,7 +76,7 @@ export const devoirs: Ecrit[] = [
   [
     "La question numéro quatre",
     "Vous comprenez les trois premières questions du devoir. La quatrième est difficile.",
-    "La question 4 demande de « comparer deux horaires ». Tu comprends les heures mais pas le verbe « comparer ». Tu veux voir un exemple avec deux trains.",
+    "La question 4 demande de « comparer deux horaires ». Vous comprenez les heures mais pas le verbe « comparer ». Vous voulez voir un exemple avec deux trains.",
     "Précisez au professeur quelle question vous pose problème et demandez de l’aide.",
     "Je comprends les trois premières questions. Pouvez-vous m’aider pour la question 4 ?",
     "Écrivez une demande d’aide précise. Citez le mot difficile et proposez un exemple pour comprendre.",
@@ -102,7 +102,7 @@ export const devoirs: Ecrit[] = [
   ],
   [
     "Une note à comprendre",
-    "Sur ta copie, tu vois « 8 sur 10 ». Tu veux savoir quelles réponses sont fausses.",
+    "Sur votre copie, vous voyez « 8 sur 10 ». Vous voulez savoir quelles réponses sont fausses.",
     "Sur dix réponses, huit sont justes. La réponse 3 est barrée sans explication. Vous comprenez votre erreur à la réponse 9. Le professeur propose de revoir les copies après le cours.",
     "Demandez au professeur les numéros des réponses à corriger.",
     "J’ai 8 sur 10. Quelles réponses dois-je corriger ?",
@@ -148,7 +148,7 @@ export const devoirs: Ecrit[] = [
   [
     "Les mots de la dictée",
     "Vous connaissez six mots sur les dix de la dictée. Vous voulez travailler les autres.",
-    "Tu connais six mots sur dix. Tu dois encore apprendre « feuille », « crayon », « bureau » et « cahier ». Ta fille veut te faire une petite dictée ce soir.",
+    "Vous connaissez six mots sur dix. Vous devez encore apprendre « feuille », « crayon », « bureau » et « cahier ». Votre fille veut vous faire une petite dictée ce soir.",
     "Écrivez dans votre carnet le nombre de mots connus et le nombre de mots à revoir.",
     "Je connais six mots. Il me reste quatre mots à apprendre.",
     "Demandez à votre fille de dicter seulement les mots difficiles. Donnez la liste et expliquez comment corriger après la dictée.",
@@ -210,7 +210,7 @@ export const devoirs: Ecrit[] = [
   ],
   [
     "Une question pour la classe",
-    "Tu dois préparer une question sur le mot « diplôme ».",
+    "Vous devez préparer une question sur le mot « diplôme ».",
     "Pour le jeu de révision, vous préparez une carte sur le diplôme. Sur le devant, il faut une question. Au dos, il faut la réponse et le nom d’une personne qui reçoit ce document.",
     "Écrivez une question à poser à la classe avec le mot « diplôme ».",
     "Quand est-ce qu’on reçoit un diplôme ?",
