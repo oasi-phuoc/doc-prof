@@ -63,6 +63,7 @@ try {
   await button('Tout sélectionner').click()
   await button('Préparer le jeu').click()
   await page.route('**/*.mp3', route => route.abort())
+  page.once('dialog', dialog => dialog.accept())
   await button('Lancer le quiz').click()
   await button('Écarter').click()
   await page.getByText('À travailler à part', {exact:false}).click()

@@ -360,6 +360,43 @@ try {
     assert.notEqual(checkpointKey('user1'), checkpointKey('user2'))
   })
 
+  await test('Journal local · bilan partiel et protection contre un onglet en retard', async () => {
+    const { checkpoint, loadCheckpoint, replaceCheckpoint, saveCheckpoint, resumeGame, ChangedCheckpoint } = await load('checkpoint')
+    const key = 'test'
+    const memory = new Map()
+    const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+    Object.defineProperty(globalThis, 'localStorage', { configurable:true, value:{
+      getItem:k => memory.get(k) ?? null, setItem:(k,v) => memory.set(k,v), removeItem:k => memory.delete(k),
+    } })
+    try {
+      const initial = start(questions, 'quiz', 'solo')
+      const a = checkpoint({ authoredId:'a' },initial)
+      replaceCheckpoint(key, null, a)
+      const stale = loadCheckpoint(key)
+      replaceCheckpoint(key, a, { ...a, milliseconds:9876 })
+      const updated = saveCheckpoint(key, a, 1)
+      assert.throws(() => saveCheckpoint(key, stale, 0),ChangedCheckpoint)
+      assert.throws(() => replaceCheckpoint(key, stale, null),ChangedCheckpoint)
+      const finished = saveCheckpoint(key,updated,'finish')
+      const restored = resumeGame(loadCheckpoint(key),questions)
+      assert.equal(restored.phase,'summary')
+      assert.equal(summary(restored).remaining,questions.length-1)
+      assert.deepEqual(summary(restored).review,[questions[0]])
+      assert.throws(() => saveCheckpoint(key,finished,0),ChangedCheckpoint)
+      const restart = saveCheckpoint(key,finished,'restart')
+      assert.deepEqual(resumeGame(restart,questions),initial)
+      const b = checkpoint({ authoredId:'b' },initial)
+      replaceCheckpoint(key,restart,b)
+      assert.throws(() => saveCheckpoint(key,restart,'finish'),ChangedCheckpoint)
+      replaceCheckpoint(key,b,null)
+      assert.equal(loadCheckpoint(key),null)
+      assert.throws(() => saveCheckpoint(key,b,1),ChangedCheckpoint)
+    } finally {
+      if (previous) Object.defineProperty(globalThis,'localStorage',previous)
+      else delete globalThis.localStorage
+    }
+  })
+
   await test('Manches équilibrées, progression globale et conservation des questions', () => {
     assert.deepEqual(rounds(7), [4, 3])
     assert.deepEqual(rounds(13), [5, 4, 4])

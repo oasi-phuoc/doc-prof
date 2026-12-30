@@ -191,7 +191,7 @@ export function Match({ back, initial, title, context, quit, home, checking, res
   back: Ref<() => void>
   options: PlayOptions; milliseconds?: number; saveClock: (left: number) => void
   restored?: Game
-  record?: (event: Decision | 'finish' | 'restart') => void
+  record?: (event: Decision | 'finish' | 'restart' | 'discard') => void
   storage: string
   checking: boolean; resume: (next: () => void) => void
   initial: Game; title: string; context?: string; quit: () => void; home: () => void
@@ -199,7 +199,7 @@ export function Match({ back, initial, title, context, quit, home, checking, res
   const [game, setGame] = useState(restored ?? initial)
   const [previous, setPrevious] = useState<Game>()
   const [zoom, setZoom] = useState(false)
-  const [paused, setPaused] = useState(!!restored)
+  const [paused, setPaused] = useState(!!restored && restored.phase !== 'summary')
   const change: Update['change'] = (next, event) => {
     if (game === next) return
     if (!previous) record?.(next.phase === 'summary' ? 'finish' : event)
@@ -214,7 +214,13 @@ export function Match({ back, initial, title, context, quit, home, checking, res
 
   const temporary = !record && !previous
   const abandon = () => {
-    if (confirm('Abandonner la partie et effacer sa progression ?')) { record?.('finish'); quit() }
+    if (previous) {
+      if (confirm('Quitter la révision et retrouver le bilan initial ?')) {
+        setGame(previous)
+        setPrevious(undefined)
+        setPaused(false)
+      }
+    } else if (confirm('Abandonner la partie et effacer sa progression ?')) { record?.('discard'); quit() }
   }
   useImperativeHandle(back, () => () => {
     const modal = document.querySelector<HTMLDialogElement>('.fg-turn dialog[open]')
@@ -259,12 +265,12 @@ export function Match({ back, initial, title, context, quit, home, checking, res
     </div>}
     {paused ? <section className="fg-panel">
       <h2>{name} · {mode}</h2>
-      <p role="status">{storage}</p>
+      <p role="status">{previous ? 'Révision temporaire. Le bilan initial reste disponible.' : storage}</p>
       <div className="fg-line">
         <button className="fg-primary" disabled={checking} onClick={() => resume(() => setPaused(false))}>Reprendre</button>
         <button onClick={() => {
           if (!confirm('Terminer maintenant et afficher les questions non vues au bilan ?')) return
-          record?.('finish')
+          if (!previous) record?.('finish')
           setPaused(false)
           setGame({ ...game, phase: 'summary' })
         }}>Arrêter et voir le bilan</button>
@@ -274,13 +280,19 @@ export function Match({ back, initial, title, context, quit, home, checking, res
       </div>
     </section> : finished ? <section className="fg-panel">
       <Summary game={game} />
+      {record && !previous && <small>Ce bilan reste sur cet appareil pendant sept jours au maximum, jusqu’à son effacement ou au démarrage d’une nouvelle partie enregistrée.</small>}
       {previous && <details><summary>Bilan initial</summary><Summary game={previous} /></details>}
       <div className="fg-line">
         {!previous && review.length > 0 && <button disabled={checking} className="fg-primary" onClick={() => resume(() => {
           setPrevious(game)
           setGame(start(review, game.kind, game.mode, true))
         })}>Revoir les questions ({review.length})</button>}
-        <button disabled={checking} onClick={() => resume(() => { record?.('restart'); setPrevious(undefined); setGame(initial) })}>Rejouer</button>
+        <button disabled={checking} onClick={() => resume(() => {
+          if (record && !confirm('Remplacer le bilan enregistré par une nouvelle partie ?')) return
+          record?.('restart')
+          setPrevious(undefined)
+          setGame(initial)
+        })}>Rejouer</button>
         <button onClick={quit}>Retour</button>
         <button onClick={home}>Quitter</button>
       </div>

@@ -20,7 +20,7 @@ import type { WorksheetCopy } from './worksheet'
 import type { Shared } from './Shared'
 import type { BankCopy } from './programmes'
 import { MASCOTS, type MascotKind } from '../domain/mascot'
-import { initialOptions, secondsOptions, type PlayOptions, checkpoint, checkpointKey, loadCheckpoint, saveCheckpoint, resumeGame, type Checkpoint, type Decision, type ResumeSource } from './checkpoint'
+import { initialOptions, secondsOptions, type PlayOptions, checkpoint, checkpointKey, loadCheckpoint, saveCheckpoint, replaceCheckpoint, ChangedCheckpoint, resumeGame, type Checkpoint, type Decision, type ResumeSource } from './checkpoint'
 import './figaro.css'
 
 const SharedPage = lazy(() => import('./Shared'))
@@ -192,9 +192,17 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
     return () => { stopped = true }
   }, [screen, mode, run])
   const storageKey = checkpointKey(scope)
-  const [canResume, setCanResume] = useState(() => {
-    try { return !!loadCheckpoint(storageKey) } catch { return false }
+  const [lastGame, setLastGame] = useState(() => {
+    try { return loadCheckpoint(storageKey) } catch { return null }
   })
+  useEffect(() => {
+    const update = (e: StorageEvent) => {
+      if (e.key !== storageKey && e.key !== null) return
+      try { setLastGame(loadCheckpoint(storageKey)) } catch { setLastGame(null) }
+    }
+    window.addEventListener('storage', update)
+    return () => window.removeEventListener('storage', update)
+  }, [storageKey])
   const [storageError, setStorageError] = useState('')
   const [error, setError] = useState('')
   const [checking, setChecking] = useState(false)
@@ -268,7 +276,7 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
   }
   const resumeLast = () => guarded(async () => {
     const data = loadCheckpoint(storageKey)
-    if (!data) { setCanResume(false); return }
+    if (!data) { setLastGame(null); return }
     let copy: Draft
     if ('authoredId' in data.source) {
       const item = localGame(scope, data.source.authoredId, create)
@@ -294,6 +302,8 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
       copy = { ...copy, questions: reorder(copy.questions, data.order), order: data.order }
     }
     const restored = resumeGame(data, copy.questions)
+    setStorageError('')
+    setLastGame(data)
     setDraft(copy)
     confirmSelection(true)
     setMode(data.mode)
@@ -302,31 +312,37 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
     setRun({ copy, options: data.options ?? initialOptions, game: start(copy.questions, data.kind, data.mode), restored, checkpoint: data })
     setScreen('prepare')
   })
-  const forget = () => {
-    try { localStorage.removeItem(storageKey); setCanResume(false) }
-    catch { setStorageError('Effacement indisponible sur cet appareil.') }
+  const storageFailure = (error: unknown) => {
+    try { setLastGame(loadCheckpoint(storageKey)) } catch { setLastGame(null) }
+    setStorageError(error instanceof ChangedCheckpoint
+      ? 'La sauvegarde a changé ou a expiré. La suite de cette séance reste dans cet onglet.'
+      : 'Stockage indisponible. La séance reste temporaire dans cet onglet.')
   }
-  const storageFailure = () => {
-    setCanResume(false)
-    setStorageError('Stockage indisponible. La séance reste temporaire dans cet onglet.')
-  }
-  const record = (event: Decision | 'finish' | 'restart') => {
-    if (!run?.checkpoint || scope !== sessionKey()) return
-    if (event === 'finish') { forget(); return }
+  const forget = (expected: Checkpoint) => {
     try {
-      const next = saveCheckpoint(storageKey, run.checkpoint, event === 'restart' ? undefined : event)
+      replaceCheckpoint(storageKey, expected, null)
+      setLastGame(null)
+      setStorageError('')
+    } catch (error) {
+      storageFailure(error)
+      setStorageError(error instanceof ChangedCheckpoint ? 'La sauvegarde a changé. Aucun effacement effectué.'
+        : 'Effacement indisponible sur cet appareil.')
+    }
+  }
+  const record = (event: Decision | 'finish' | 'restart' | 'discard') => {
+    if (!run?.checkpoint || scope !== sessionKey()) return
+    if (event === 'discard') { forget(run.checkpoint); return }
+    try {
+      const next = saveCheckpoint(storageKey, run.checkpoint, event)
       setRun({ ...run, checkpoint: next })
-      setCanResume(true)
-    } catch { storageFailure(); setRun({ ...run, checkpoint: undefined }) }
+      setLastGame(next)
+    } catch (error) { storageFailure(error); setRun({ ...run, checkpoint: undefined }) }
   }
   const saveClock = (milliseconds: number) => {
-    if (!run?.checkpoint || scope !== sessionKey()) return
+    if (!run?.checkpoint || run.checkpoint.finished || scope !== sessionKey()) return
     try {
-      const saved = loadCheckpoint(storageKey)
-      if (!saved || run.checkpoint.fingerprint !== saved.fingerprint || saved.events.length !== run.checkpoint.events.length ||
-        saved.expires !== run.checkpoint.expires) return
-      localStorage.setItem(storageKey, JSON.stringify({ ...saved, milliseconds }))
-    } catch { storageFailure(); setRun({ ...run, checkpoint: undefined }) }
+      replaceCheckpoint(storageKey, run.checkpoint, { ...run.checkpoint, milliseconds })
+    } catch (error) { storageFailure(error); setRun({ ...run, checkpoint: undefined }) }
   }
   const launch = (copy: Draft, instant = false) => guarded(async () => {
     if ((copy.source?.issues ?? copy.issues)?.length && !confirmed) return
@@ -341,11 +357,15 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
     }
     setStorageError('')
     if (source && !copy.current && !copy.modified && (copy.authoredId || copy.questions.every(q => q.origin))) {
-      if (canResume && !confirm('Remplacer la dernière partie enregistrée sur cet appareil ?')) return
       try {
-        data = saveCheckpoint(storageKey, { ...checkpoint(source, game, settings), order: copy.order })
-        setCanResume(true)
-      } catch { storageFailure() }
+        const previous = loadCheckpoint(storageKey)
+        if (previous && !confirm(previous.finished ? 'Remplacer le dernier bilan enregistré sur cet appareil ?'
+          : 'Remplacer la dernière partie enregistrée sur cet appareil ?')) return
+        const next = { ...checkpoint(source, game, settings), order: copy.order }
+        replaceCheckpoint(storageKey, previous, next)
+        data = next
+        setLastGame(next)
+      } catch (error) { storageFailure(error) }
     }
     setRun({ copy, game, options: settings, checkpoint: data })
   })
@@ -455,12 +475,13 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
   if (run) {
     const view = <PrintedCards palette={run.game.mode === 'classe' ? palette : undefined}>
       <div className={'fg-stack' + (run.options.contrast ? ' fg-contrast' : '')}>
+      {storageError && <p role="alert" className="fg-warn">{storageError}</p>}
       <Match back={back} initial={run.game} title={run.copy.title} context={run.copy.chapter.context}
     home={home} quit={() => setRun(undefined)} checking={checking}
     options={run.options} milliseconds={run.checkpoint?.milliseconds} saveClock={saveClock}
     restored={run.restored} record={run.checkpoint ? record : undefined}
-    storage={storageError || (run.checkpoint ? 'Reprise sur cet appareil pendant sept jours avec le même compte.'
-      : 'Cette séance reste ouverte dans cet onglet. Fermer ou actualiser la page l’efface.')}
+    storage={run.checkpoint ? 'Reprise sur cet appareil pendant sept jours avec le même compte.'
+      : 'Cette séance reste ouverte dans cet onglet. Fermer ou actualiser la page l’efface.'}
     resume={next => guarded(async () => { if (await verify(run.copy)) next() })} />
       </div></PrintedCards>
 
@@ -474,7 +495,7 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
           const issue = { source: 'Support indisponible', reason: 'Questions écartées à ta demande · ' + indices.map(i => i + 1).join(', ') }
           const issues = [...(copy.source?.issues ?? copy.issues ?? []), issue]
           const source = copy.source && { ...copy.source, issues }
-          if (run.checkpoint) forget()
+          if (run.checkpoint) forget(run.checkpoint)
           setDraft({ ...copy, questions, source, issues, modified: true, order: undefined })
           setKind('quiz')
           confirmSelection(false)
@@ -518,10 +539,10 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
         {create.length > 0 && <button onClick={() => setScreen('create')}><Icon name="plus" />
           <span>Créer un jeu<small>Écris tes propres questions.</small></span></button>}
       </div>
-      {canResume && <div className="fg-row">
-        <button onClick={resumeLast}>Reprendre la dernière partie</button>
+      {lastGame && <div className="fg-row">
+        <button onClick={resumeLast}>{lastGame.finished ? 'Revoir le dernier bilan' : 'Reprendre la dernière partie'}</button>
         <small>Sur cet appareil · sept jours maximum</small>
-        <button onClick={() => { if (confirm('Effacer la dernière partie enregistrée ?')) forget() }}>Effacer</button>
+        <button onClick={() => { if (confirm(lastGame.finished ? 'Effacer le dernier bilan ?' : 'Effacer la dernière partie enregistrée ?')) forget(lastGame) }}>Effacer</button>
       </div>}
       {storageError && <p role="status" className="fg-warn">{storageError}</p>}
       {draft && <button onClick={() => setScreen('prepare')}>Reprendre la préparation · {draft.title}</button>}

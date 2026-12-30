@@ -23,6 +23,7 @@ export type Checkpoint = {
   options?: PlayOptions
   order?: number[]
   milliseconds?: number
+  finished?: true
 }
 export const checkpointKey = (scope: string) => 'clairfle.figaro.v1.' + hash(scope)
 const week = 7 * 86400000
@@ -45,6 +46,7 @@ export function readCheckpoint(raw: string, now = Date.now()): Checkpoint | null
     !Number.isSafeInteger(data.fingerprint) || !Array.isArray(data.events) || data.events.length > 10000) {
     throw Error('Version de sauvegarde inconnue.')
   }
+  if (data.finished !== undefined && data.finished !== true) throw Error('État incompatible.')
   if (data.order !== undefined && (!Array.isArray(data.order) || data.order.some((i: unknown) => !Number.isInteger(i)))) {
     throw Error('Ordre incompatible.')
   }
@@ -70,7 +72,7 @@ export function resumeGame(data: Checkpoint, questions: Question[]) {
     if (next === game) throw Error('Étape indisponible.')
     game = next
   }
-  return game
+  return data.finished ? { ...game, phase: 'summary' as const } : game
 }
 
 export function loadCheckpoint(key: string) {
@@ -81,10 +83,30 @@ export function loadCheckpoint(key: string) {
   return data
 }
 
-export function saveCheckpoint(key: string, data: Checkpoint, event?: Event) {
-  loadCheckpoint(key) // Preserve incompatible versions.
-  const updated = { ...data, milliseconds: undefined, events: event === undefined ? [] : [...data.events, event] }
-  localStorage.setItem(key, JSON.stringify(updated))
+// Read back the last known revision before each write. A timer tick does
+// not represent a decision. An old tab must never erase a newer game.
+export class ChangedCheckpoint extends Error {}
+function requireCurrent(key: string, expected: Checkpoint | null) {
+  const current = loadCheckpoint(key)
+  const revision = (data: Checkpoint | null) => data && canonicalJson({ ...data, milliseconds: undefined })
+  if (revision(current) !== revision(expected)) throw new ChangedCheckpoint()
+}
+
+export function replaceCheckpoint(key: string, expected: Checkpoint | null, next: Checkpoint | null) {
+  requireCurrent(key, expected)
+  if (next) localStorage.setItem(key, JSON.stringify(next))
+  else localStorage.removeItem(key)
+}
+
+export function saveCheckpoint(key: string, data: Checkpoint, event: Event | 'restart' | 'finish') {
+  if (data.finished && event !== 'restart') throw new ChangedCheckpoint()
+  const events = event === 'restart' ? [] : event === 'finish' ? data.events : [...data.events, event]
+  const updated: Checkpoint = {
+    ...data, milliseconds: undefined, events, finished: event === 'finish' ? true : undefined,
+    expires: Date.now() + week,
+  }
+  if (events.length > 10000) throw Error('Journal complet.')
+  replaceCheckpoint(key, data, updated)
   return updated
 }
 
