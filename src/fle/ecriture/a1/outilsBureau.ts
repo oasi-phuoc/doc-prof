@@ -57,8 +57,8 @@ export const outilsBureau: Ecrit[] = [
   ],
   [
     "Un clavier en deux langues",
-    "Tu travailles en français et tu ne trouves pas le « é » sur le clavier.",
-    "Tu dois écrire le mot « réunion ». Le clavier a des lettres que tu ne connais pas. Une collègue peut te montrer les touches après sa pause. Tu veux aussi savoir comment écrire « à ».",
+    "Vous travaillez en français et vous ne trouvez pas le « é » sur le clavier.",
+    "Vous devez écrire le mot « réunion ». Le clavier a des lettres que vous ne connaissez pas. Une collègue peut vous montrer les touches après sa pause. Vous voulez aussi savoir comment écrire « à ».",
     "Demandez de l’aide à un collègue pour trouver la lettre « é ».",
     "Tu peux me montrer où est le « é » sur ce clavier ?",
     "Préparez un message pour la collègue. Citez un mot à écrire et les deux lettres à chercher. Choisissez un moment qui lui convient.",
@@ -165,7 +165,7 @@ export const outilsBureau: Ecrit[] = [
   ],
   [
     "La date dans le nom du fichier",
-    "Tu dois retrouver le menu du 4 mai. Sur l’ordinateur, deux fichiers portent le nom « menu ».",
+    "Vous devez retrouver le menu du 4 mai. Sur l’ordinateur, deux fichiers portent le nom « menu ».",
     "Il y a deux menus dans le dossier. Celui du 4 mai est pour les visiteurs. Celui du 5 mai est pour les employés. Les collègues demandent des noms de fichiers faciles à reconnaître.",
     "Proposez un nom de fichier qui permet de retrouver le menu du 4 mai.",
     "Menu du 4 mai.",
@@ -184,7 +184,7 @@ export const outilsBureau: Ecrit[] = [
   [
     "Les enveloppes du départ",
     "Vous devez envoyer cinq lettres et vous n’avez plus d’enveloppes.",
-    "Huit lettres doivent partir ce soir. Vous avez trois petites enveloppes et huit timbres. Chaque lettre tient dans une petite enveloppe et demandez un timbre. Vous appelez la réserve.",
+    "Huit lettres doivent partir ce soir. Vous avez trois petites enveloppes et huit timbres. Chaque lettre tient dans une petite enveloppe et demande un timbre. Vous appelez la réserve.",
     "Demandez au secrétariat le nombre d’enveloppes nécessaire pour vos cinq lettres.",
     "J’ai besoin de cinq enveloppes pour mes lettres, s’il vous plaît.",
     "Préparez le message à la réserve. Indiquez les fournitures que vous avez, ce qui manque et pour quand.",

@@ -1,3 +1,4 @@
+import { descriptionLieu } from './lectures/descriptionLieu'
 import { metiers } from './lectures/metiers'
 import { documents } from './lectures/support'
 import { identite } from './lectures/identite'
@@ -79,6 +80,7 @@ const supplements:Record<string,Reading[]> = {
   identite: documents('identite',identite),
   nationalites: documents('nationalites',nationalites),
   metiers: documents('metiers',metiers),
+  descriptionLieu: documents('descriptionLieu',descriptionLieu),
 }
 const readingList=(unit:string)=>selected(unit).concat(supplements[unit] ?? [])
 const writingList=linked(replies,reply)

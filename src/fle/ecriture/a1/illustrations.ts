@@ -146,6 +146,22 @@ const scenes: Record<string, Record<string, Illustration>> = {
     'La musique de la cour': ['parcours/a2-mot-guitare', 'Une guitare en bois.'],
     'Le lendemain du marché': ['lexique/cuisiner', 'Une femme prépare des légumes dans une casserole.'],
   },
+  outilsBureau: {
+    'La souris dans le tiroir': ['lexique/souris-dordinateur', 'Une souris d’ordinateur avec un fil.'],
+    'Les chiffres du grand tableau': ['lexique/ecran', 'Un écran d’ordinateur sur son pied.'],
+    'Un chargeur avant la tournée': ['parcours/a2-mot-chargeur', 'Un chargeur et son câble.'],
+    'La pièce jointe oubliée': ['vocabulaire/piece-jointe', 'Le symbole d’un courriel avec une feuille et un trombone.'],
+    'La clé USB du service': ['lexique/cle-usb', 'Une clé USB verte.'],
+    'Un clavier en deux langues': ['parcours/a2-mot-clavier', 'Un clavier d’ordinateur.'],
+    'Une place près d’une prise': ['parcours/a2-mot-prise', 'Une prise électrique murale.'],
+    'Le bureau à partager': ['lexique/bureau', 'Un bureau avec un ordinateur portable, des livres et une lampe.'],
+    'Le scan de la facture': ['parcours/a2-mot-facture', 'Une facture sur papier et une calculatrice.'],
+    'Un stylo pour le tableau blanc': ['lexique/tableau-blanc', 'Un tableau blanc avec une brosse.'],
+    'Les casques du bureau ouvert': ['parcours/a2-mot-casque-audio', 'Un casque audio à deux écouteurs.'],
+    'Une image sur le téléphone': ['lexique/telephone-portable', 'Une personne tient un téléphone portable.'],
+    'Les enveloppes du départ': ['parcours/a2-mot-enveloppe', 'Une enveloppe avec un timbre.'],
+    'Le support du portable': ['lexique/ordinateur-portable', 'Un ordinateur portable ouvert.'],
+  },
 }
 
 export function writingImage(unit: string, title: string): Illustration | undefined {

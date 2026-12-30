@@ -1,3 +1,4 @@
+import { workplaceTasks } from './travail'
 import { dailyTasks } from './journee'
 import { schoolTasks } from './ecole'
 import type { Assignment } from './index'
@@ -5,6 +6,7 @@ import type { Assignment } from './index'
 export const correspondenceTasks:Record<string,Assignment[]>={
   ...schoolTasks,
   ...dailyTasks,
+  ...workplaceTasks,
   'a1-l06':[
     {genre:'mail',from:'Le bureau de la résidence',row:[
       'La remise des clés',
