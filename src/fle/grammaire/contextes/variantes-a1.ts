@@ -1,6 +1,10 @@
+import { logementEcole } from './variantes-logement-ecole'
+
 // L’ordre des situations est conservé pour les fiches enregistrées.
 // Ajouter les nouveaux cas à la fin du groupe de la notion correspondante.
-export const variantesA1: Record<string, [titre: string, consigne: string, corrige: string, explication: string][]> = {
+export type Variantes = Record<string, [titre: string, consigne: string, corrige: string, explication: string][]>
+
+export const variantesA1: Variantes = {
   // Faire connaissance • Les salutations
   G001: [
     [
@@ -1566,4 +1570,5 @@ export const variantesA1: Record<string, [titre: string, consigne: string, corri
       'Après « trois » et « deux », les noms prennent un s. « Cuisine » reste au singulier.',
     ],
   ],
+  ...logementEcole,
 }

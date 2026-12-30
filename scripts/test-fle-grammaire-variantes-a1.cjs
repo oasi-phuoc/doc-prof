@@ -11,15 +11,15 @@ const { ContextSheet } = load(root + '/src/fle/grammaire/contextes/ContextSheet'
 const objectifs = require('../src/fle/grammaire/contextes/objectifs.json')
 const mots = texte => texte.toLocaleLowerCase('fr').match(/\p{L}+/gu) ?? []
 
-test('A1 · des salutations aux pièces du logement, au moins dix cas par objectif', () => {
-  for (let i = 1; i <= 31; i++) {
+test('A1 · des salutations au guichet de l’école, au moins dix cas par objectif', () => {
+  for (let i = 1; i <= 46; i++) {
     const code = 'G' + String(i).padStart(3, '0')
     assert.ok(variantesA1[code]?.length >= 8, code)
   }
 })
 
-test('Les fiches du temps, des invitations et du logement gardent les exemples A et B puis leurs huit variantes', () => {
-  for (const {id: context, unit, first, second} of objectifs.filter(o => o.id >= 'G019' && o.id <= 'G031')) {
+test('Les fiches du temps, des invitations, du logement et de l’école gardent les exemples A et B puis leurs huit variantes', () => {
+  for (const {id: context, unit, first, second} of objectifs.filter(o => o.id >= 'G019' && o.id <= 'G046')) {
     const options = {context, practiceQuantity:10}
     const cases = contextItems(options)
     assert.deepEqual(cases.map(t => t.id), ['A','B',3,4,5,6,7,8,9,10].map(s => context+'-'+s))
@@ -118,5 +118,20 @@ test('Les corrigés font choisir la bonne provenance, le bon accord et le bon ve
   }
   for (const [titre, , corrigé] of [...variantesA1.G003, ...variantesA1.G008]) {
     assert.doesNotMatch(corrigé, /\b(?:suis|est|sommes|êtes|sont) \d+ ans\b/iu, titre)
+  }
+})
+
+test('Avant une visite ou une consigne, les réponses respectent le sujet et la négation', () => {
+  for (const [, , réponse] of variantesA1.G034) {
+    assert.match(réponse, /\b(?:viens|vient|venons|venez|viennent)\b/iu)
+    assert.doesNotMatch(réponse, /\b(?:(?:je|tu) vient|elle viens|nous venez|vous venons)\b/iu)
+  }
+  for (const [, , réponse] of variantesA1.G035)
+    assert.match(réponse, /\b(?:prends|prend|prenons|prenez|prennent)(?: chacun)? rendez-vous/iu)
+  for (const [, , réponse] of variantesA1.G038)
+    assert.match(réponse, /\bil (?:faut|ne faut pas)\b/iu)
+  for (const [, , réponse] of variantesA1.G042) {
+    assert.match(réponse, /est-ce qu(?:e |’)/iu)
+    assert.doesNotMatch(réponse, /est-ce que (?:il|elle)\b/iu)
   }
 })
