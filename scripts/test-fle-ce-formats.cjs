@@ -37,8 +37,10 @@ const firstIndex = {
   cadeaux:39,
   couleurs:39,
   accessoires:39,
+  matieres:39,
 }
 const topics = {
+  matieres:/matière|laine|lin\b|toile|soie|cuir|coton|carton|tissu|papier|métal|verre|plastique|bois|velours|caoutchouc|feutre|polyester|daim/iu,
   accessoires:/gants?|lunettes|montre|bague|bonnet|foulard|cravate|sac|casque|portefeuille|parapluie|casquette|valise|accessoire|portemonnaie|porte-monnaie|panier|ceinture|écharpe|clé|boucle|bijou|collier|chaîne|barrette|élastique|pince|chapeau|bracelet|étui|lacet|bretelle|gourde|sangle|fermoir|broche|tour de cou|pochette/iu,
   couleurs:/couleur|bleu|rouge|orange|jaune|vert|gris|brun|violet|rose|blanc|noir|doré|clair|foncé|beige/iu,
   cadeaux:/cadeau|offr|offe|anniversaire|surprise|paquet|fête|bon |bons |participe|remerc|présent|coffret|retrait|souvenir|mariage|naissance|bouquet|départ|donne|carte|bijou|bague|choi|maîtresse|ruban|achat|achèt|acheté|vente|dessin|achete/iu,
