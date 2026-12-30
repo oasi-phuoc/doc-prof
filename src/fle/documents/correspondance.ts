@@ -8,6 +8,7 @@ import { pharmacyTasks } from './pharmacie'
 import { cityTasks } from './ville'
 import { travelTasks } from './voyages'
 import { flightTasks } from './vols'
+import { stayTasks } from './sejours'
 import { workplaceTasks } from './travail'
 import { dailyTasks } from './journee'
 import { schoolTasks } from './ecole'
@@ -27,6 +28,7 @@ export const correspondenceTasks:Record<string,Assignment[]>={
   ...cityTasks,
   ...travelTasks,
   ...flightTasks,
+  ...stayTasks,
   'a1-l06':[
     {genre:'mail',from:'Le bureau de la résidence',row:[
       'La remise des clés',

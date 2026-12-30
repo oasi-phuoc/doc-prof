@@ -15,6 +15,7 @@ const units = [
   'a1-l15', 'itineraire', 'lieuxVille',
   'a1-l16', 'billets', 'voiture', 'autocar',
   'a1-l17', 'bagages', 'formalites',
+  'a1-l18', 'pension', 'chambre', 'paysages', 'meteo',
 ]
 const prompts = new Set(), models = new Set()
 for (const unit of units) {
