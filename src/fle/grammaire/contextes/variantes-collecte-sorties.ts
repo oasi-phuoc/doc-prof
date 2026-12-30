@@ -472,9 +472,9 @@ export const collecteSorties: Variantes = {
     ],
     [
       'Une photo à accrocher',
-      'Vous n’avez pas le cadre. Vous avez la photographie. Répondez à « Tu as le cadre et la photo ? » sans répéter les noms. Utilisez « trouver » puis « voir ».',
-      'Je ne le trouve pas, mais je la vois.',
-      '« Le » reprend le cadre et « la » reprend la photographie. Les objets suivent l’ordre de la question.',
+      '« Tu accroches la photo dans le hall ? » Expliquez que vous ne pouvez pas encore le faire et que vous exposez la photo demain. Utilisez « accrocher » puis « exposer » au présent. Évitez de répéter « la photo ».',
+      'Je ne l’accroche pas encore. Je l’expose demain.',
+      'Devant les deux verbes qui commencent par une voyelle, « la » devient « l’ ». Encadrer « l’accroche » par « ne » et « pas ».',
     ],
     [
       'Les couleurs du dessin',

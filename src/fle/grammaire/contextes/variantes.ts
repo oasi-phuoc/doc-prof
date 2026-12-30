@@ -1,5 +1,6 @@
 import { variantesA1 } from './variantes-a1'
 import { achatsLocation } from './variantes-achats-location'
+import { communicationB1 } from './variantes-b1-communication'
 import { evenementsB1 } from './variantes-b1-evenements'
 import { collecteSorties } from './variantes-collecte-sorties'
 import { demarchesSorties } from './variantes-demarches-sorties'
@@ -18,6 +19,7 @@ export const variantesA2: Variantes = {
 
 export const variantesB1: Variantes = {
   ...evenementsB1,
+  ...communicationB1,
 }
 
 export const variantes: Variantes = {

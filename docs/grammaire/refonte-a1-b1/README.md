@@ -8,12 +8,21 @@ Les [fiches A1](Fiches-A1.pdf), leur [corrigé](Corrige-A1.pdf) et le [premier c
 
 Dans le générateur, choisir le niveau FLE et le sous-thème, puis **Grammaire → Grammaire en contexte**. Choisir l’objectif sous « Type d’exercice ». Ouvrir **Contenu** pour régler le nombre de questions et modifier les exercices. Vérifier la fiche élève et le corrigé avant l’impression. Cette option préserve les sélections par défaut des fiches existantes.
 
-Les 191 objectifs ont chacun deux exercices corrigés. Les objectifs G001 à G180 ont huit exercices supplémentaires chacun, soit 1 822 exercices au total dans « Grammaire en contexte ». Les 103 banques A1 et les 66 banques A2 proposent ainsi dix cas chacune, soit 1 030 exercices A1 et 660 exercices A2. La relecture pédagogique et l’audit des banques de situations existantes restent distincts de ce décompte.
+Les 191 objectifs proposent chacun dix exercices corrigés dans « Grammaire en contexte ». Le total comprend les deux exemples du cahier et huit situations supplémentaires par objectif. La relecture pédagogique et l’audit des banques de situations existantes restent distincts de ce décompte.
 
-Pour les objectifs G019 à G180, commencer par les cas 3 et 4 pour repérer la forme. Les cas suivants permettent de la manipuler puis de la réemployer. Les deux exemples du cahier restent en tête de liste pour conserver les fiches enregistrées.
+| Niveau | Objectifs | Nombre de banques | Exercices |
+| --- | --- | ---: | ---: |
+| A1 | G001 à G103 | 103 | 1 030 |
+| A2 | G104 à G169 | 66 | 660 |
+| B1 | G170 à G191 | 22 | 220 |
+| **Total** | **G001 à G191** | **191** | **1 910** |
+
+Pour les objectifs G019 à G191, commencer par les cas 3 et 4 pour repérer la forme. Les cas suivants permettent de la manipuler puis de la réemployer. Les deux exemples du cahier restent en tête de liste pour conserver les fiches enregistrées.
 
 | Objectifs | Situations de travail |
 | --- | --- |
+| G001 à G008 | Adapter les salutations et présenter une personne. G005 et G008 ajoutent des supports avec drapeaux et portraits. |
+| G009 à G018 | Décrire les métiers, les liens familiaux, le portrait physique et le caractère d’une personne. |
 | G019 à G023 | Distinguer une habitude d’un événement unique, préciser une date, annoncer un mois ou une saison et fixer un rendez-vous. Les cas 3 à 6 de G023 associent un cadran à la description des aiguilles. |
 | G024 à G026 | Inviter, accepter, refuser en utilisant la négation et répartir les tâches du buffet au présent. |
 | G027 à G031 | Identifier un courrier, présenter des logements et faire visiter les pièces. Passer des articles indéfinis aux articles définis et distinguer le singulier du pluriel. |
@@ -41,6 +50,8 @@ Pour les objectifs G019 à G180, commencer par les cas 3 et 4 pour repérer la f
 | G163 à G169 | Expliquer une difficulté de candidature, ordonner les étapes d’une réalisation et d’une vérification de paie, opposer deux postes ou deux horaires. |
 | G170 à G175 | Remonter le fil des préparatifs d’une fête, légender des photos, formuler une demande de stage et ordonner les étapes d’un voyage. |
 | G176 à G180 | Construire des relatives au musée, proposer une solution de dépannage, reprendre objets et destinataires et exprimer un but professionnel. |
+| G181 à G185 | Opposer les caractéristiques de logements, exprimer les conditions d’une réunion, rapporter des demandes, distinguer la simultanéité et exprimer un regret. |
+| G186 à G191 | Expliquer une erreur de facturation, décrire une réparation au passif, évaluer une information de presse, commenter une action collective et répondre à une objection. |
 
 Les compléments sont regroupés dans `src/fle/grammaire/contextes/variantes.ts`, qui réunit les banques par niveau et par thème. Ajouter les nouvelles entrées à la fin de chaque liste pour conserver les positions enregistrées. Si une consigne de lecture de l’heure est modifiée dans le générateur, le cadran associé est masqué. Prévoir les données nécessaires dans le texte.
 

@@ -372,8 +372,8 @@ export const journeeTravailAchats: Variantes = {
     ],
     [
       'Le binôme à l’accueil',
-      'Complétez la présentation avec toutes les étiquettes. [sont] [et] [Elles] [gentilles.] [patientes]',
-      'Elles sont patientes et gentilles.',
+      'Deux collègues accueillent les visiteurs du bureau. Présentez-les avec toutes les étiquettes. [sont] [et] [Mes collègues] [attentives.] [patientes]',
+      'Mes collègues sont patientes et attentives.',
       'Les deux adjectifs prennent la marque du féminin et celle du pluriel. La ponctuation indique l’ordre proposé.',
     ],
     [

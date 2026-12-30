@@ -24,8 +24,8 @@ test('A2 · des achats au planning de travail, dix cas par objectif', () => {
     assert.equal(variantesA2[id]?.length,8,id)
 })
 
-test('B1 · de la fête de l’école au bureau, dix cas par objectif', () => {
-  for (const {id} of objectifs.filter(o => o.bank.startsWith('b1-') && o.id <= 'G180'))
+test('B1 · de la fête de l’école aux décisions de quartier, dix cas par objectif', () => {
+  for (const {id} of objectifs.filter(o => o.bank.startsWith('b1-')))
     assert.equal(variantesB1[id]?.length,8,id)
 })
 
@@ -99,22 +99,25 @@ test('Les variantes restent courtes, corrigées et distinctes sans les nombres n
   }
 })
 
-test('Chaque étiquette contient des mots et les signes de ponctuation restent attachés', () => {
+// Chaque étiquette doit rester entière, y compris sa ponctuation. Plusieurs
+// ordres sont possibles et certaines tâches contiennent un intrus à écarter.
+function reconstituer(texte, etiquettes) {
+  if (!texte) return true
+  return etiquettes.some((groupe, i) =>
+    (texte === groupe || texte.startsWith(groupe+' ')) &&
+    reconstituer(texte.slice(groupe.length).trimStart(), etiquettes.filter((_, j) => i !== j)))
+}
+
+test('Les étiquettes entières permettent de reconstituer le corrigé avec sa ponctuation', () => {
   for (const [titre, consigne, corrige] of Object.values(variantes).flat()) {
-    const etiquettes = Array.from(consigne.matchAll(/\[([^\]]+)\]/gu), x => x[1])
+    const etiquettes = Array.from(consigne.matchAll(/\[([^\]]+)\]/gu), x => x[1].toLocaleLowerCase('fr'))
     assert.equal(etiquettes.length, consigne.split('[').length - 1, titre)
     assert.equal(etiquettes.length, consigne.split(']').length - 1, titre)
     if (!etiquettes.length) continue
-    const disponibles = mots(etiquettes.join(' '))
     for (const groupe of etiquettes) assert.match(groupe, /\p{L}/u, titre)
-    for (const mot of mots(corrige)) {
-      const i = disponibles.indexOf(mot)
-      assert.notEqual(i, -1, titre + ' • ' + mot)
-      disponibles.splice(i, 1)
-    }
-    for (const signe of corrige.match(/[.,?!]/gu) ?? []) {
-      assert.ok(etiquettes.some(groupe => groupe.endsWith(signe)), titre + ' • ' + signe)
-    }
+    // Une barre oblique sépare les groupes demandés dans les exercices de tri.
+    const modele = corrige.toLocaleLowerCase('fr').replaceAll(' / ', ' ')
+    assert.ok(reconstituer(modele, etiquettes), titre+' • '+corrige)
   }
 })
 
@@ -255,5 +258,31 @@ test('B1 · accords, relatifs et doubles pronoms au musée et au guichet', () =>
   for (const [, , réponse] of variantesB1.G179.slice(2)) {
     assert.match(réponse, /\b(?:le|la|les) (?:lui|leur) /iu)
     assert.doesNotMatch(réponse, /\b(?:lui|leur) (?:le|la|les) /iu)
+  }
+})
+
+test('B1 · le gérondif, les actions achevées et les concessions respectent la construction attendue', () => {
+  for (const [, , réponse] of variantesB1.G184.slice(5))
+    assert.match(réponse, /\ben (?:se )?\p{L}+ant\b/iu)
+  for (const [, , réponse] of variantesB1.G190.slice(2))
+    assert.match(réponse, /\b(?:ait|ayez|aient|soit|soyez|soient) /iu)
+  for (const [, , réponse] of variantesB1.G191.slice(2))
+    assert.match(réponse, /même s(?:i |’il)/iu)
+})
+
+test('Toutes les banques A1, A2 et B1 ont dix questions indépendantes et le tirage initial reste stable', () => {
+  assert.equal(Object.keys(variantes).length,191)
+  const nombres = Object.values(variantes).map(cas => cas.length + 2)
+  assert.equal(nombres.reduce((s,n) => s+n,0),1910)
+  const corrigés = new Set()
+  for (const {id} of objectifs) {
+    const {pool} = contextPractice(id,10)
+    assert.equal(pool.questions.length,10,id)
+    assert.deepEqual(contextPractice(id).pool.defaults,[0,1],id)
+    for (const [, réponse] of pool.values) {
+      const texte = mots(réponse).join(' ')
+      assert.ok(!corrigés.has(texte), id+' • '+réponse)
+      corrigés.add(texte)
+    }
   }
 })
