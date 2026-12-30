@@ -2,7 +2,26 @@
 
 [Retour au plan et aux maquettes](cahier-des-charges.md) · Audit de la branche principale au commit `1192cf897`.
 
-La proposition et sa maquette sont prêtes à discuter. **Aucune modification de l’application n’est livrée dans ce lot documentaire.** Le relevé décrit le code local. Il ne prouve ni l’activation des salles en production, ni les droits d’un compte particulier.
+## Pilote Figaro dans l’application
+
+Ouvrir **`/interactif/figaro`**. Une personne déconnectée est invitée à se connecter pour revenir au pilote. La route charge les exemples locaux de la maquette V2.1. Elle laisse les deux boutons principaux désactivés jusqu’à la recette du lot 12. Le jeu historique, les fiches enregistrées et les salles suivent leur parcours habituel.
+
+- **Essai rapide.** Avec un compte ayant accès au FLE A1, choisir **En solo → Essayer Figaro**. Répondre A et attaquer, B et se protéger, puis C. Au troisième tour, vérifier les 90 et 70 PV, les deux énergies et le dragon au repos. Seule la silhouette de droite est retournée. En classe, l’enseignant saisit la réponse commune et l’action décidée à main levée.
+- **Par thème ou module.** Les 87 questions thématiques de la maquette et les six questions de la réception EVA sont des données d’essai. Les modules 307 et 308 peuvent se jouer ensemble. Les deux missions PQ conservent le contexte et l’ordre de chaque décision. Lors de la révision, les étapes précédentes sont consultables. L’essai ne valide aucun geste en atelier.
+- **Utiliser une fiche.** Le pilote utilise une copie en mémoire de l’une des sept fiches fictives. Un ajout aux six questions des salutations donne deux manches de quatre et trois. Un cas lié reste entier. Le choix entre quiz, combat, classe et solo conserve l’ordre.
+- **Créer un jeu.** Saisir deux à six choix, une réponse, une explication et un indice. L’aperçu élève masque le corrigé. Les propositions textuelles identiques et les valeurs numériques équivalentes prises en charge par le calcul exact sont refusées. La création de nouvelles missions PQ et les médias restent à intégrer.
+- **Bilan.** Le combat distingue les réussites immédiates, les réussites avec indice, les erreurs et les questions non vues. La révision reprend les réponses aidées ou erronées. Le quiz au tableau compte les questions présentées et les repères du professeur. Une pause conserve le tour dans la page. Un rechargement efface la préparation, le jeu et les bilans.
+
+**Accès et limites.** La liste fermée de douze domaines et les autorisations du compte filtrent les exemples et le lancement. Le compte `full` ne voit ni les additions ni la logistique. Les seuls domaines logistiques du pilote sont EVA et PQ. Aucun exercice TCF B1 n’est simulé. Le pilote refuse les chemins supplémentaires et les paramètres de sélection. Il ne prend en charge ni import, ni historique, ni publication en salle. Les données du pilote sont fictives et lisibles dans les ressources statiques. Les vérifications côté serveur et le contrôle des sources imbriquées de fiches réelles relèvent des lots 01 et 02.
+
+**Contrôles du pilote** à exécuter depuis la racine avec Vite déjà lancé pour le second script.
+
+```sh
+node --test tests/interactive/figaro.test.mjs
+INTERACTIVE_TEST_URL=http://127.0.0.1:5183 node tests/interactive/figaro-browser.mjs
+```
+
+Les sept tests de logique vérifient les données, les droits, les choix, les manches et les 1 080 suites de verdicts du cahier. Chromium couvre les refus directs, le compte restreint, le double clic, la pause, le bilan et la révision à 360, 390, 768 et 1 366 px. Un parcours à 360 px vérifie aussi EVA, PQ, la rédaction, l’aperçu et le quiz au tableau. Des tests en classe et la validation des supports réels restent nécessaires.
 
 ## Ce que le dépôt permet déjà
 
@@ -88,12 +107,12 @@ Priorités **P0** pour le premier parcours utilisable, **P1** pour le périmètr
 | Lot | Priorité | Dépend de | Livrable et preuve attendue | État / commit |
 | --- | --- | --- | --- | --- |
 | 00 | P0 | — | Plan et maquette. Tester le parcours sans aide avec un enseignant et un apprenant. | Maquette vérifiée techniquement · essai en classe à faire |
-| 01 | P0 | 00 | Politique de domaines commune et inventaire actualisé. Prouver les refus par lien, import, reprise et compte restreint. | À faire |
+| 01 | P0 | 00 | Politique de domaines commune et inventaire actualisé. Prouver les refus par lien, import, reprise et compte restreint. | Politique locale et refus directs vérifiés pour les exemples. Fiches, serveur et imports à faire. |
 | 02 | P0 | 01 | Conversion fidèle d’une fiche et diagnostic. Comparer une sélection modifiée de 12 questions sur plusieurs pages avec son corrigé. | À faire |
-| 03 | P0 | 01, 02 | Accueil, choix par thème ou module, préparation unique, reprise, création depuis banque et rédaction d’un QCM. Vérifier clavier, mobile et retour sans perte. | À faire |
-| 04 | P0 | 02, 03 | Quiz au tableau et solo. Pilotes FLE A1 salutations, comparaison de nombres, figures, réception EVA. Valider un exercice par pilote et un bilan explicable. | À faire |
-| 05 | P0 | 04 | Figaro solo. Choix de mascotte, intentions, trois actions, indice, défaite, défi à reprendre, reprise, erreurs et questions non vues. | À faire |
-| 06 | P0 | 05 | Figaro collectif sur un écran. Vérifier le vote, la correction pilotée, le rôle des équipes et l’absence de résultat nominatif. | À faire |
+| 03 | P0 | 01, 02 | Accueil, choix par thème ou module, préparation unique, reprise, création depuis banque et rédaction d’un QCM. Vérifier clavier, mobile et retour sans perte. | Pilote en mémoire sur les exemples. Banque réelle et reprise durable à faire. |
+| 04 | P0 | 02, 03 | Quiz au tableau et solo. Pilotes FLE A1 salutations, comparaison de nombres, figures, réception EVA. Valider un exercice par pilote et un bilan explicable. | Quiz solo et tableau sur des exemples fictifs. Adaptateurs réels à faire. |
+| 05 | P0 | 04 | Figaro solo. Choix de mascotte, intentions, trois actions, indice, défaite, défi à reprendre, reprise, erreurs et questions non vues. | Pilote local jouable et moteur testé. Choix de mascotte et sauvegarde à faire. |
+| 06 | P0 | 05 | Figaro collectif sur un écran. Vérifier le vote, la correction pilotée, le rôle des équipes et l’absence de résultat nominatif. | Pilote au tableau avec une décision commune. Essai en classe à faire. |
 | 07 | P1 | 04 | FLE A1 complet puis A2 puis B1. Pour chaque sous-thème, inventorier les formats, tester les médias, les quatre compétences et l’orientation des questions ouvertes. | À faire |
 | 08 | P1 | 04 | Algèbre et géométrie, puis TCM CSC/CFR. Contrôler les fractions, nombres entendus, unités, graduations et figures. | À faire |
 | 09 | P1 | 04 | TCF CSC/CFR/B1. Une écoute commune, plusieurs questions. Transcription différée et modèles de production protégés. | À faire |

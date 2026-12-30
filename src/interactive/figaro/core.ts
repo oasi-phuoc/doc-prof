@@ -1,0 +1,135 @@
+import type { Question } from './catalog'
+
+const intentions: Record<number, number[]> = {
+  3: [10, 30, 20],
+  4: [10, 10, 40, 20],
+  5: [10, 10, 20, 40, 30],
+  6: [10, 10, 0, 20, 60, 30],
+}
+
+export type Mode = 'solo' | 'classe'
+export type Kind = 'figaro' | 'quiz'
+type Move = 'attack' | 'shield' | 'power'
+type Outcome = 'win' | 'loss' | 'retry'
+type Verdict = 'direct' | 'helped' | 'miss' | 'observed'
+type Phase = 'question' | 'hint' | 'choice' | 'feedback' | 'summary'
+type Result = { question: Question; verdict: Verdict; review: boolean }
+export type Game = {
+  mode: Mode
+  kind: Kind
+  questions: Question[]
+  phase: Phase
+  sizes: number[]
+  round: number
+  turn: number
+  index: number
+  player: number
+  dragon: number
+  energy: number
+  outcomes: Outcome[]
+  results: Result[]
+  effect: string
+}
+
+// Les séries proposées sont indépendantes ou forment un seul cas indivisible
+// de six questions au maximum (EVA et PQ). Une révision reste en entraînement.
+export function rounds(n: number) {
+  const count = Math.ceil(n / 6)
+  return Array.from({ length: count }, (_, i) => Math.floor(n / count) + Number(i < n % count))
+}
+
+function initRound(size: number) {
+  const hp = size >= 3 ? 20 * (size - 1) : 0
+  return { player: hp, dragon: hp, energy: 0, turn: 0 }
+}
+
+export function start(questions: Question[], kind: Kind, mode: Mode, revision = false): Game {
+  if (!questions.length) throw Error('Sélectionnez au moins une question.')
+  const sizes = kind === 'figaro' && !revision ? rounds(questions.length) : [questions.length]
+  return {
+    mode, kind, questions, sizes, phase: 'question', round: 0, index: 0, results: [],
+    outcomes: [], effect: '', ...initRound(kind === 'quiz' || revision ? 0 : sizes[0]),
+  }
+}
+
+export const active = (g: Game) => g.player > 0 && g.dragon > 0 && !g.outcomes[g.round]
+export const threat = (g: Game, offset = 0) =>
+  active(g) ? intentions[g.sizes[g.round]][g.turn + offset] ?? 0 : 0
+export const endOfRound = (g: Game) => g.turn + 1 === g.sizes[g.round]
+
+export function moves(g: Game) {
+  const penalty = g.results.at(-1)?.verdict === 'helped' ? 10 : 0
+  return [
+    { id: 'attack', title: 'Attaquer', damage: 20 - penalty, disabled: '' },
+    { id: 'shield', title: 'Se protéger', damage: 10 - penalty, disabled: threat(g) ? '' : 'Le dragon se repose.' },
+    { id: 'power', title: 'Pouvoir', damage: 40 - penalty, disabled: g.energy >= 2 ? '' : g.energy ? 'Il manque 1 énergie.' : 'Il manque 2 énergies.' },
+  ] as const
+}
+
+function resolve(g: Game, move: Move | 'none') : Game {
+  const action = moves(g).find(m => m.id === move)
+  if (action?.disabled) return g
+  const damage = Math.min(g.dragon, action?.damage ?? 0)
+  const dragon = g.dragon - damage
+  const lost = dragon && move !== 'shield' ? Math.min(g.player, threat(g)) : 0
+  const player = g.player - lost
+  const energy = g.energy - (move === 'power' ? 2 : 0)
+  const outcome = !dragon ? 'win' : !player ? 'loss' : endOfRound(g) ? 'retry' : null
+  const hit = damage ? 'Dragon −' + damage + ' PV. ' : ''
+  const effect = hit + (!dragon ? 'Riposte annulée.' : move === 'shield' ? 'Bouclier actif. Aucun PV perdu.'
+    : !lost ? 'Le dragon se repose.' : (g.mode === 'solo' ? 'Tu perds ' : 'La classe perd ') + lost + ' PV.')
+  return { ...g, dragon, player, energy, effect, phase: 'feedback',
+    outcomes: outcome ? [...g.outcomes, outcome] : g.outcomes }
+}
+
+export function answer(g: Game, index: number | 'reveal'): Game {
+  if (g.phase !== 'question' && g.phase !== 'hint') return g
+  const question = g.questions[g.index]
+  const board = g.kind === 'quiz' && g.mode === 'classe'
+  if (index === 'reveal' ? !board : board || !question.choices[index]) return g
+  const correct = index === question.correct
+  const retry = g.phase === 'hint'
+  if (!correct && g.kind === 'figaro' && !retry) return { ...g, phase: 'hint' }
+
+  const verdict = board ? 'observed' : correct ? retry ? 'helped' : 'direct' : 'miss'
+  const result: Result = { question, verdict, review: !board && (retry || !correct) }
+  const next: Game = { ...g, results: [...g.results, result], phase: 'feedback' }
+  if (!active(g)) return next
+  if (!correct) return resolve(next, 'none')
+  return { ...next, phase: 'choice', energy: retry ? g.energy : Math.min(2, g.energy + 1) }
+}
+
+export function act(g: Game, move: Move) {
+  return g.phase === 'choice' && active(g) ? resolve(g, move) : g
+}
+
+export function mark(g: Game) {
+  if (g.phase !== 'feedback' || g.results.at(-1)?.verdict !== 'observed') return g
+  const results = g.results.map((r, i) => i === g.index ? { ...r, review: !r.review } : r)
+  return { ...g, results }
+}
+
+export function advance(g: Game): Game {
+  if (g.phase !== 'feedback') return g
+  if (g.index + 1 === g.questions.length) return { ...g, phase: 'summary' }
+  const next = endOfRound(g)
+    ? { round: g.round + 1, ...initRound(g.sizes[g.round + 1]) }
+    : { turn: g.turn + 1 }
+  return { ...g, ...next, phase: 'question', index: g.index + 1, effect: '' }
+}
+
+export function summary(g: Game) {
+  const units = new Map<string, { seen: number; revisit: number }>()
+  for (const { question, review } of g.results) {
+    const group = units.get(question.unit) ?? { seen: 0, revisit: 0 }
+    group.seen++
+    if (review) group.revisit++
+    units.set(question.unit, group)
+  }
+  const count = (v: Verdict) => g.results.filter(r => r.verdict === v).length
+  return {
+    units, direct: count('direct'), helped: count('helped'), missed: count('miss'),
+    remaining: g.questions.length - g.results.length,
+    review: g.results.filter(r => r.review).map(r => r.question),
+  }
+}

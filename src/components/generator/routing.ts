@@ -44,6 +44,8 @@ export function resolveRoute(): AppRoute {
   if ((initial === 'accounts' || initial === 'generator' || initial === 'fiches' || initial === 'images' || initial === 'audios' || initial === 'results' || initial === 'logistique-online' || initial === 'interactive' && !publicCompetition) && !hasAccessCookie()) {
     if (typeof window !== 'undefined') {
       window.history.replaceState({}, '', initial === 'results' ? '/acces?reconnexion=login&retour=resultats'
+        : /^\/interactif\/figaro\/?$/.test(window.location.pathname) && !window.location.search && !window.location.hash
+          ? '/acces?reconnexion=login&retour=figaro'
         : initial === 'logistique-online' ? '/acces?reconnexion=login&retour=logistique-en-ligne' : '/acces')
     }
     return 'access'

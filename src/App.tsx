@@ -22,6 +22,7 @@ const InteractiveApp = lazy(() => Promise.all([
   import('@/interactive/InteractiveApp'), prepareDomains(['soutien-fr', 'français', 'logistique-eva', 'acm']),
 ]).then(([module]) => module))
 
+const FigaroPage = lazy(() => import('@/interactive/figaro/FigaroPage'))
 const AccountsPage = lazy(() => import('@/components/generator/AccountsPage').then(module => ({ default: module.AccountsPage })))
 const SavedFichesPage = lazy(() => import('@/components/generator/SavedFichesPage').then((module) => ({ default: module.SavedFichesPage })))
 const ImageGalleryPage = lazy(() => import('@/gallery/ImageGalleryPage').then(module => ({ default: module.ImageGalleryPage })))
@@ -85,6 +86,10 @@ export default function App() {
     writeAccessAccount(account)
     setSessionUser(readSessionUser())
     const destination = new URLSearchParams(window.location.search).get('retour')
+    if (destination === 'figaro') {
+      enter('/interactif/figaro', 'interactive')
+      return
+    }
     if (destination === 'logistique-en-ligne') {
       enter(onlineLogistiquePath, 'logistique-online')
       return
@@ -118,6 +123,7 @@ export default function App() {
   const interactiveTitle = path === '/interactif/cartes' ? 'Préparation des cartes' : path === '/interactif/diagnostic' ? 'Ouverture du diagnostic' : path.startsWith('/interactif/rejoindre') ? 'Ouverture de la compétition' : path.startsWith('/interactif/salle/') ? 'Ouverture de la salle' : 'Préparation du jeu'
   if (route === 'logistique-student') return <Suspense fallback={<LoadingScreen title="Mes évaluations" description="Chargement de l’espace élève…" />}><OnlineStudentPage /></Suspense>
   if (route === 'logistique-online') return <Suspense fallback={<LoadingScreen title="Évaluations Logistique" description="Chargement des évaluations…" />}><OnlineTeacherPage onOpenGenerator={showGenerator} onLogout={logout} /></Suspense>
+  if (route === 'interactive' && (path === '/interactif/figaro' || path.startsWith('/interactif/figaro/'))) return <Suspense fallback={<LoadingScreen title="Ouverture de Figaro" />}><FigaroPage /></Suspense>
   if (route === 'interactive') return <Suspense fallback={<LoadingScreen title={interactiveTitle} description="Votre séance arrive…" />}><InteractiveApp key={navigationRevision} /></Suspense>
   if (route === 'accounts') return <Suspense fallback={<LoadingScreen title="Comptes enseignants" description="Chargement des accès…"/>}><AccountsPage onOpenGenerator={showGenerator} onLogout={logout}/></Suspense>
   if (route === 'fiches') {

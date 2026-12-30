@@ -1,0 +1,153 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { createServer } from 'vite'
+
+const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true } })
+try {
+  const load = file => vite.ssrLoadModule('/src/interactive/figaro/' + file + '.ts')
+  const { start, answer, act, threat, advance, summary, rounds, mark, moves } = await load('core')
+  const { labels, permitted, questionsFor, invalidQuestion } = await load('catalog')
+  const { samples } = await load('samples')
+  const questions = questionsFor(samples[0], ['salutations'])
+  const begin = () => start(questions, 'figaro', 'solo')
+  const right = g => answer(g, g.questions[g.index].correct)
+  const wrong = g => answer(g, (g.questions[g.index].correct + 1) % g.questions[g.index].choices.length)
+  const success = (g, move) => advance(act(right(g), move))
+
+  await test('Les exemples de la V2.1 sont distincts, corrigés et limités aux domaines autorisés', () => {
+    const all = samples.flatMap(c => questionsFor(c, c.units.map(u => u.id)))
+    assert.equal(all.length, 93)
+    assert.equal(new Set(all.map(q => q.prompt)).size, 93)
+    assert.deepEqual(questions.map(q => q.correct), [0, 1, 2, 3, 1, 0])
+    for (const q of all) assert.equal(invalidQuestion(q, []), '', q.prompt)
+    const domains = Object.keys(labels)
+    assert.equal(domains.length, 12)
+    const chapter = samples[0]
+    for (const d of ['logistique-afp', 'logistique-cfc', 'français', 'tpm', 'tpf', 'grammaire', 'toString']) {
+      assert.equal(permitted({ ...chapter, domain: d }, 'admin', [d]), false)
+    }
+    for (const c of samples) {
+      assert.equal(permitted(c, null, domains), false)
+      assert.equal(permitted(c, 'admin', []), false)
+      assert.equal(permitted(c, 'admin', domains), true)
+      assert.equal(permitted(c, 'full', domains), c.topic !== 'addition' && !c.domain.startsWith('logistique'))
+      if (c.domain === 'logistique-pq') {
+        assert.equal(permitted(c, 'partial', domains), false)
+        assert.equal(permitted(c, 'log', domains), true)
+        assert.equal(permitted({ ...c, context: '' }, 'admin', domains), false)
+      }
+    }
+  })
+
+  await test('Sélection des modules sans mélange et formulaire de QCM', () => {
+    const eva = samples.find(c => c.topic === '300')
+    const selection = questionsFor(eva, ['308', '307', '307'])
+    assert.equal(selection.length, 12)
+    assert.equal(selection[0].unit.slice(0, 3), '307')
+    assert.equal(selection[6].unit.slice(0, 3), '308')
+    assert.throws(() => start([], 'quiz', 'solo'))
+    const q = questions[0]
+    for (const choices of [['0,5','1/2'], ['Oui', 'OUI '], ['Non'], ['A', ' ']]) {
+      assert.ok(invalidQuestion({ ...q, choices }, []))
+    }
+    assert.ok(invalidQuestion(q, questions))
+    assert.ok(invalidQuestion({ ...q, correct: -1 }, []))
+  })
+
+  await test('Séquence de référence du combat, blocage des actions impossibles et arrêt des effets après victoire', () => {
+    let g = begin()
+    assert.equal(threat(g), 10)
+    const ready = right(g)
+    assert.equal(act(ready, 'power'), ready)
+    g = success(g, 'attack')
+    g = success(g, 'shield')
+    assert.deepEqual([g.player, g.dragon, g.energy, threat(g)], [90, 70, 2, 0])
+    const turn3 = right(g)
+    assert.equal(act(turn3, 'shield'), turn3)
+    g = act(turn3, 'power')
+    assert.equal(act(g, 'power'), g)
+    assert.deepEqual([g.player, g.dragon, g.energy], [90, 30, 0])
+    g = advance(g)
+    assert.equal(threat(g, 1), 60)
+    g = success(g, 'attack')
+    g = success(g, 'attack')
+    assert.deepEqual(g.outcomes, ['win'])
+    assert.equal(threat(g), 0)
+    g = advance(right(g))
+    assert.deepEqual([g.phase, g.player, g.dragon, g.energy, summary(g).direct], ['summary', 70, 0, 2, 6])
+  })
+
+  await test('Après deux échecs, la protection permet encore de gagner', () => {
+    let g = begin()
+    for (let i = 0; i < 2; i++) {
+      g = wrong(wrong(g))
+      assert.equal(wrong(g), g)
+      g = advance(g)
+    }
+    g = success(success(g, 'attack'), 'power')
+    const loss = success(g, 'attack')
+    assert.deepEqual(loss.outcomes, ['loss'])
+    assert.equal(right(loss).phase, 'feedback')
+    const win = success(success(g, 'shield'), 'power')
+    assert.deepEqual(win.outcomes, ['win'])
+    assert.equal(summary(win).missed, 2)
+    assert.deepEqual(summary(win).review, questions.slice(0, 2))
+  })
+
+  await test('Indice, révision et arrêt partiel conservent le bilan initial', () => {
+    const hint = wrong(begin())
+    assert.deepEqual([hint.phase, hint.player, hint.energy, hint.results.length], ['hint', 100, 0, 0])
+    const helped = act(right(hint), 'attack')
+    assert.deepEqual([helped.player, helped.dragon, helped.energy], [90, 90, 0])
+    const s = summary(helped)
+    assert.deepEqual([s.direct, s.helped, s.missed, s.remaining], [0, 1, 0, 5])
+    const revision = advance(right(start(s.review, 'figaro', 'solo', true)))
+    assert.deepEqual([revision.outcomes.length, summary(revision).direct, summary(helped).helped], [0, 1, 1])
+    const board = start(questions, 'quiz', 'classe')
+    assert.equal(right(board), board)
+    const observed = mark(answer(board, 'reveal'))
+    assert.equal(summary(observed).direct, 0)
+    assert.equal(summary(observed).review.length, 1)
+    assert.equal(wrong(start(questions, 'quiz', 'solo')).phase, 'feedback')
+  })
+
+  await test('Manches équilibrées, progression globale et conservation des questions', () => {
+    assert.deepEqual(rounds(7), [4, 3])
+    assert.deepEqual(rounds(13), [5, 4, 4])
+    const all = questionsFor(samples[0], samples[0].units.map(u => u.id))
+    let g = start(all, 'figaro', 'classe')
+    assert.deepEqual(g.sizes, [5, 5, 5])
+    for (let i = 0; i < all.length; i++) {
+      assert.equal(g.index, i)
+      if (i % 5 === 0) assert.deepEqual([g.energy, g.player, g.dragon], [0, 80, 80])
+      g = success(g, 'attack')
+    }
+    assert.deepEqual(g.outcomes, ['win','win','win'])
+    assert.deepEqual(g.results.map(r => r.question), all)
+    assert.equal(summary(g).units.size, 4)
+  })
+
+  await test('Équilibrage des quatre longueurs de manche du cahier, toutes les stratégies légales', () => {
+    function ways(g, shield, wins, key = '') {
+      if (g.phase === 'summary') {
+        if (g.outcomes[0] === 'win') wins.add(key)
+        return
+      }
+      const possibilities = [right(g), right(wrong(g)), wrong(wrong(g))]
+      possibilities.forEach((state, i) => {
+        if (state.phase === 'feedback') return ways(advance(state), shield, wins, key + i)
+        for (const m of moves(state)) {
+          if (!m.disabled && (shield || m.id !== 'shield')) ways(advance(act(state, m.id)), shield, wins, key + i)
+        }
+      })
+    }
+    for (const [size, expected, needed] of [[3,7,4],[4,30,9],[5,61,16],[6,103,40]]) {
+      const g = start(questions.slice(0, size), 'figaro', 'solo')
+      const wins = new Set(), unprotected = new Set()
+      ways(g, true, wins)
+      ways(g, false, unprotected)
+      assert.equal(wins.size, expected)
+      assert.equal(wins.size - unprotected.size, needed)
+    }
+  })
+} finally { await vite.close() }

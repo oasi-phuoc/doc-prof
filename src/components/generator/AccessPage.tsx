@@ -27,6 +27,7 @@ export function AccessPage({ onSuccess }: { onSuccess: (account: AccessAccount) 
   const [busy, setBusy] = useState(false)
   const student = tab === 'student'
   const destination = student ? 'Se connecter à l’évaluation'
+    : params.get('retour') === 'figaro' ? 'Continuer vers Figaro'
     : params.get('retour') === 'resultats' ? 'Continuer vers les résultats' : 'Continuer vers les fiches'
 
   async function submit(event: FormEvent<HTMLFormElement>) {
