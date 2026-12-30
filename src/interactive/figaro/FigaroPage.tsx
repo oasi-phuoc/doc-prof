@@ -10,7 +10,7 @@ import { readCards, type Palette } from './printed'
 import { Attachments } from './Attachments'
 import { Mascot, Match, Choices } from './Match'
 import { canCombine, combine, keepEdits, sameMaterial, type Draft } from './combine'
-import { canShuffle, reorder, shuffledOrder } from './order'
+import { canShuffle, reorder, sharedRounds, shuffledOrder } from './order'
 import { authors, localGame } from './authored'
 import { MyGames, SaveGame } from './MyGames'
 import { returnToWorksheet, useGameBack } from './navigation'
@@ -349,15 +349,18 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
     }
     setRun({ copy, game, options: settings, checkpoint: data })
   })
-  const openShared = (copy: Draft) => guarded(async () => {
+  const openShared = (copy: Draft, index: number) => guarded(async () => {
     setShareError('')
     if (!await verify(copy)) return
     const { sharedQuiz, publishedSelection } = await import('./room')
     if (sessionKey() !== scope) throw Error()
     try {
-      const quiz = sharedQuiz(scope, copy.chapter.domain, copy.questions, location.origin)
-      const programme = copy.modified ? undefined : publishedSelection(copy.bank, copy.questions)
-      share({ scope, quiz, programme, verify: () => verify(copy) })
+      const groups = sharedRounds(copy.questions)
+      const part = groups[index]
+      const round = groups.length > 1 ? 'Manche ' + (index + 1) + ' sur ' + groups.length : undefined
+      const quiz = sharedQuiz(round ? scope + '/' + round : scope, copy.chapter.domain, part.questions, location.origin)
+      const programme = copy.modified ? undefined : publishedSelection(copy.bank, part.questions)
+      share({ scope, round, quiz, programme, verify: () => verify(copy) })
     } catch { setShareError('Ce support est réservé au tableau. La sélection reste inchangée.') }
   })
   const mixQuestions = (previous: Draft) => guarded(async () => {
@@ -487,6 +490,9 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
   const missing = draft?.questions.findIndex(q => !q.hint.trim() || !q.explanation.trim()) ?? -1
   const issues = draft?.source?.issues ?? draft?.issues ?? []
   const pq = draft?.chapter.domain === 'logistique-pq'
+  const canShare = draft && !solo && kind === 'quiz' && !listening && !pq && !draft.questions.some(q => q.clock)
+    && (draft.bank || draft.source || draft.origin === 'create')
+  const batches = canShare ? sharedRounds(draft.questions) : []
   const saved = (copy: WorksheetCopy | BankCopy) => {
     if (scope !== sessionKey()) { setError('Le compte a changé.'); return }
     if (!appending || !draft) { choose(copy); return }
@@ -685,11 +691,22 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
             onChange={e => configure({ ...options, automatic: e.target.checked })} /> Passer à la suite après 6 secondes de correction</label>}
         </>}
       </details>
-      {!solo && kind === 'quiz' && !listening && !pq && !draft.questions.some(q => q.clock) && (draft.bank || draft.source || draft.origin === 'create') &&
-        (count > 100 ? <p>Pour les téléphones ou le défi local, limite la sélection à 100 questions.</p>
-          : <><button disabled={checking || Boolean(issues.length && !confirmed)} onClick={() => openShared(draft)}>
-            Sur les téléphones ou en défi local</button>
-            {shareError && <p role="alert">{shareError}</p>}</>)}
+      {canShare && <section className="fg-stack">
+        {!batches.length && <p>Un document dépasse la limite du partage. La série entière reste disponible au tableau.</p>}
+        {batches.length > 1 && <>
+          <h3>Sur les téléphones ou en défi local</h3>
+          <p>Choisis une manche de 100 questions et 16 types au maximum. Reviens ici pour la suivante.
+            Chaque manche a son propre bilan. Le tableau conserve la série complète.</p>
+        </>}
+        {batches.map(({ first, questions }, i) => <button key={first}
+          disabled={checking || Boolean(issues.length && !confirmed)} onClick={() => openShared(draft, i)}>
+          {batches.length === 1 ? 'Sur les téléphones ou en défi local' : <>
+            Manche {i + 1} · {questions.length} question{questions.length > 1 ? 's' : ''}
+            <small>Du numéro {first} au numéro {first + questions.length - 1}</small>
+          </>}
+        </button>)}
+        {shareError && <p role="alert">{shareError}</p>}
+      </section>}
       <div className="fg-row">
         <button onClick={home}>Retour</button>
         <span>{kind === 'figaro' && (count < 3 ? 'Entraînement sans combat' : 'Manches · ' + sizes.join(' + '))}</span>

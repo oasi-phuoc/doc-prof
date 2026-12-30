@@ -51,3 +51,45 @@ export function affectedQuestions(questions: Question[], ids: string[]) {
   const groups = new Set(questions.flatMap((q, i) => q.group && affected.has(String(i)) ? [q.group] : []))
   return questions.flatMap((q, i) => affected.has(String(i)) || (q.group && groups.has(q.group)) ? [i] : [])
 }
+
+type SharedRound = { first: number; questions: Question[] }
+
+/** Minimize the number of rooms, then balance their lengths. Each round
+ * keeps consecutive whole documents, in the exact order shown on the board. */
+export function sharedRounds(questions: Question[]): SharedRound[] {
+  const groups = series(questions)
+  if (!groups.length) return []
+  const type = (q: Question) => q.origin?.source.exerciseType ?? 'personal'
+  const maximum = 100
+  const types = 16
+  if (questions.length <= maximum && new Set(questions.map(type)).size <= types) return [{ first: 1, questions }]
+  const best = new Map<number, { cost: number; count: number; next: number }>()
+  best.set(groups.length, { cost: 0, count: 0, next: groups.length })
+  for (let i = groups.length - 1; i >= 0; i--) {
+    const seen = new Set<string>()
+    let length = 0
+    for (let j = i; j < groups.length; j++) {
+      length += groups[j].length
+      if (length > maximum) break
+      for (const index of groups[j]) seen.add(type(questions[index]))
+      if (seen.size > types) break
+      const tail = best.get(j + 1)
+      if (!tail) continue
+      const cost = tail.cost + length * length
+      const count = tail.count + 1
+      const old = best.get(i)
+      if (!old || count < old.count || (count === old.count && cost <= old.cost)) {
+        best.set(i, { cost, count, next: j + 1 })
+      }
+    }
+  }
+  const rounds: SharedRound[] = []
+  for (let i = 0; i < groups.length;) {
+    const step = best.get(i)
+    if (!step) return []
+    const start = groups[i][0]
+    rounds.push({ first: start + 1, questions: questions.slice(start, groups[step.next]?.[0]) })
+    i = step.next
+  }
+  return rounds
+}

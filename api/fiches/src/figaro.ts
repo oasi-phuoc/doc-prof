@@ -16,7 +16,7 @@ export function figaroRoom(access: Access | undefined, data: Record<string, unkn
     typeof topic !== 'string' || !Array.isArray(exerciseTypes)) throw denied()
   const units = catalogue.find(([d, t]) => domain === d && topic === t)?.[2]
   const quiz = parseCompetitionQuiz(data.quiz, [origin])
-  if (!Array.isArray(units) || exerciseTypes.length !== quiz.items.length ||
+  if (!Array.isArray(units) || exerciseTypes.length !== quiz.items.length || new Set(exerciseTypes).size > 16 ||
     exerciseTypes.some(exerciseType => typeof exerciseType !== 'string' || !units.includes(exerciseType) ||
       !allows(access, { domain, topic, exerciseType }))) throw denied()
   if (quiz.items.some(({ question: q, transcript }) =>

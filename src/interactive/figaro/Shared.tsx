@@ -11,6 +11,7 @@ import '../interactive.css'
 
 export type Shared = {
   scope: string
+  round?: string
   quiz: CompetitionQuiz
   programme?: ProgrammeQuiz
   verify: () => Promise<boolean>
@@ -59,7 +60,7 @@ export default function SharedPage({ copy, exit }: { copy: Shared; exit: () => v
   if (local) return <LocalPreparation quiz={quiz} settings={settings} colors={colors} shapes={defaultShapes} onExit={exit} />
   return <div className="fg-page"><main className="fg-stack">
     <div className="fg-row"><h1>Quiz en classe</h1><button disabled={busy} onClick={exit}>Retour au tableau</button></div>
-    <p>{quiz.title} · {quiz.items.length} question(s) · Une mascotte par joueur, sans nom.</p>
+    <p>{copy.round && <strong>{copy.round} · </strong>}{quiz.title} · {quiz.items.length} question(s) · Une mascotte par joueur, sans nom.</p>
     <section className="fg-panel">
       <label>Temps par question<select disabled={busy} value={seconds} onChange={e => duration(Number(e.target.value))}>
         <option value="0">Sans chrono</option>
