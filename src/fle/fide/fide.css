@@ -143,3 +143,17 @@
 }
 .fide .fide-floor-plan > div:last-child { grid-column:2; border-style:dashed; border-top-style:solid; }
 .fide .fide-floor-plan span { justify-self:start; align-self:start; padding:1mm 2mm; }
+
+/* Les deux parcours longs ont des consignes et un bilan à trois tâches. */
+.is-fle-page .fle-sheet-content .fide:is([data-mission="retour"],[data-mission="vue"]):is(
+  [data-fide="defects"],[data-fide="directions"],[data-fide="ads"],[data-fide="review"]
+) {
+  --fle-body:12pt;
+  font-size:12pt;
+  line-height:1.25;
+  gap:2mm;
+}
+.is-fle-page .fle-sheet-content .fide:is([data-fide="defects"],[data-fide="directions"]) .fd-questions {
+  padding-bottom:0;
+  row-gap:2mm;
+}

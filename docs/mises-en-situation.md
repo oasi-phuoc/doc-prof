@@ -207,11 +207,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Montrer comment démarrer le lave-vaisselle | Disponible |
 | | | Vérifier quels appareils fonctionnent pendant une coupure de gaz | Disponible |
 | | | Trouver un appareil à emprunter pour préparer un repas | Disponible |
-| 2. Les réparateurs | Conjuguer venir au présent | Fixer un rendez-vous avec un plombier | Texte prêt |
-| | | Choisir qui appeler pour une serrure bloquée | Texte prêt |
-| | | Préparer un avis de passage pour les voisins | Texte prêt |
-| | | Organiser la remise des clés au réparateur | Texte prêt |
-| | | Vérifier qui vient terminer un chantier | Texte prêt |
+| 2. Les réparateurs | Conjuguer venir au présent | Fixer un rendez-vous avec une plombière | Disponible |
+| | | Choisir qui appeler pour une serrure bloquée | Disponible |
+| | | Préparer un avis de passage pour les voisins | Disponible |
+| | | Organiser la remise des clés au réparateur | Disponible |
+| | | Vérifier qui vient terminer un chantier | Disponible |
 | 3. Les pannes et les problèmes domestiques | Conjuguer prendre au présent | Décrire une fuite à la régie | Texte prêt |
 | | | Décider qui prend en charge une vitre cassée | Texte prêt |
 | | | Signaler au concierge les pièces sans chauffage | Texte prêt |

@@ -18,7 +18,7 @@ const { twistsFor, selectedTwist } = load(root + '/src/fle/fide/variants')
 const checked = new Set()
 const { ateliersPersonnalises } = load(root + '/src/fle/fide/ateliersPersonnalises')
 const { localMissions } = load(root + '/src/fle/voix-provisoires')
-const reviewed = [...ready.buffet,...ready.adresse,...ready.logements,...ready['a1-l04'],...ready['a1-l05']]
+const reviewed = [...ready.buffet,...ready.adresse,...ready.logements,...ready['a1-l04'],...ready['a1-l05'],...ready.reparateurs]
 assert.deepEqual(Object.keys(ateliersPersonnalises),reviewed)
 for(const id of reviewed){
   const workshop=ateliersPersonnalises[id]
@@ -356,13 +356,13 @@ for (const id of illustrated) assert.ok(id === 'canari' || missions.has(id),id)
 const { ateliers } = load(root + '/src/fle/fide/atelier')
 const { greetingWords } = load(root + '/src/fle/salutations')
 const originals = new Set()
-for (const id of ['vue','retour']) for (const role of 'abc') {
+for (const id of ['vue','retour']) for (const role of ['a','b','c','transfert']) {
   const name = id+'-'+role
   assert.ok(existsSync(root+'/public/lib/images/fle/fide/'+name+'.webp'))
   assert.match(situationsA1[name],/^[0-9a-f]{64}$/)
   originals.add(situationsA1[name])
 }
-assert.equal(originals.size,6)
+assert.equal(originals.size,8)
 for (const [id,lesson] of Object.entries(lessons)) {
   assert.ok(ready.salutations.includes(id))
   const atelier = ateliers[id]

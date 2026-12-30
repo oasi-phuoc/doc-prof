@@ -52,7 +52,7 @@ export const transport:Scenario = {
   twist:'La place de jeudi à 16 h 30 est prise. Proposez jeudi à 17 h 15. Faites répéter la nouvelle heure. Demandez à Sami de corriger son agenda.',
   outcome:'D’accord pour jeudi à 17 h 15. J’ai bien noté la nouvelle heure. Je dois prendre mes lunettes ?',
   transfer:{
-    image:'tcf/po/a2/dentiste',alt:'Une consultation chez le dentiste',
+    image:'fle/fide/vue-transfert',alt:'Un homme consulte son agenda au téléphone. Une dent est dessinée sur le rappel du cabinet.',
     task:'Vous appelez le dentiste. Il propose mercredi matin. Vous travaillez ce matin-là. Refusez, proposez un autre moment et confirmez.',
     model:'Mercredi matin, je travaille. Est-ce possible jeudi ? Jeudi à 14 h, c’est parfait. Merci !',
   },

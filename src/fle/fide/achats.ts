@@ -52,7 +52,7 @@ export const achats:Scenario = {
   twist:'Nous sommes lundi. Le magasin n’a plus de 38. La prochaine livraison arrive vendredi. Annoncez le délai et proposez une autre solution.',
   outcome:'Vendredi, c’est trop tard. Je préfère un remboursement. Vous me rendez bien 50 francs ?',
   transfer:{
-    image:'vocabulaire/accessoires/sac-a-dos',alt:'Un sac à dos noir',
+    image:'fle/fide/retour-transfert',alt:'Au magasin, une cliente montre la fermeture cassée de son sac. Sa facture est sur le comptoir.',
     task:'La fermeture de votre sac est cassée. Vous avez perdu le ticket, mais vous avez la facture. Que demandez-vous au magasin ?',
     model:'Bonjour, la fermeture est cassée. Est-ce que la facture suffit pour un échange ?',
   },
