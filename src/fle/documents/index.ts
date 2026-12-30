@@ -38,6 +38,7 @@ import { troisRepas } from './lectures/troisRepas'
 import { quotidien } from './lectures/quotidien'
 import { outilsBureau } from './lectures/outilsBureau'
 import { collegues } from './lectures/a1-l09'
+import { entreprise } from './lectures/entreprise'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -134,6 +135,7 @@ const supplements:Record<string,Support[]> = {
   quotidien,
   outilsBureau,
   'a1-l09': collegues,
+  entreprise,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)
