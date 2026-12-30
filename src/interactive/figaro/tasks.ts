@@ -19,7 +19,7 @@ export function practicalTask(id: string, replacements?: Record<string, string>)
   const type = LOGISTIQUE_PQ_EXERCISE_TYPES.find(item => item.id === id)
   const first = logistiquePqStandaloneDocuments.get(id)
   if (!type || !first) return
-  const pages = [first, ...logistiquePqWorkDetails.get(id) ?? []]
+  const pages: WorksheetDocument[] = [first, ...logistiquePqWorkDetails.get(id) ?? []]
   const review = pages.at(-1)?.pqReview
   if (!review || pages.some(p => !p.actions?.length)) return
   const actions = pages.flatMap(page => page.actions!).map(({ text, image }) => ({
