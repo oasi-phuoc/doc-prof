@@ -1,3 +1,4 @@
+import { voyagesLoisirs } from './variantes-voyages-loisirs'
 import { pharmacieDeplacements } from './variantes-pharmacie-deplacements'
 import { repasSante } from './variantes-repas-sante'
 import { journeeTravailAchats } from './variantes-journee-travail-achats'
@@ -1577,4 +1578,5 @@ export const variantesA1: Variantes = {
   ...journeeTravailAchats,
   ...repasSante,
   ...pharmacieDeplacements,
+  ...voyagesLoisirs,
 }

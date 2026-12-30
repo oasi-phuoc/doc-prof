@@ -8,9 +8,9 @@ Les [fiches A1](Fiches-A1.pdf), leur [corrigé](Corrige-A1.pdf) et le [premier c
 
 Dans le générateur, choisir le niveau FLE et le sous-thème, puis **Grammaire → Grammaire en contexte**. Choisir l’objectif sous « Type d’exercice ». Ouvrir **Contenu** pour régler le nombre de questions et modifier les exercices. Vérifier la fiche élève et le corrigé avant l’impression. Cette option préserve les sélections par défaut des fiches existantes.
 
-Les 191 objectifs ont chacun deux exercices corrigés. Les objectifs G001 à G089 ont huit exercices supplémentaires chacun, soit 1 094 exercices au total dans « Grammaire en contexte ». Les 89 premières banques atteignent ainsi dix cas. La relecture pédagogique et l’audit des banques de situations existantes restent distincts de ce décompte.
+Les 191 objectifs ont chacun deux exercices corrigés. Les objectifs G001 à G103 ont huit exercices supplémentaires chacun, soit 1 206 exercices au total dans « Grammaire en contexte ». Les 103 banques A1 proposent ainsi dix cas chacune, soit 1 030 exercices pour ce niveau. La relecture pédagogique et l’audit des banques de situations existantes restent distincts de ce décompte.
 
-Pour les objectifs G019 à G089, commencer par les cas 3 et 4 pour repérer la forme. Les cas suivants permettent de la manipuler puis de la réemployer. Les deux exemples du cahier restent en tête de liste pour conserver les fiches enregistrées.
+Pour les objectifs G019 à G103, commencer par les cas 3 et 4 pour repérer la forme. Les cas suivants permettent de la manipuler puis de la réemployer. Les deux exemples du cahier restent en tête de liste pour conserver les fiches enregistrées.
 
 | Objectifs | Situations de travail |
 | --- | --- |
@@ -27,6 +27,8 @@ Pour les objectifs G019 à G089, commencer par les cas 3 et 4 pour repérer la f
 | G070 à G076 | Décrire un geste ou une douleur, déplacer un rendez-vous, rapporter un symptôme et distinguer les lieux de soins des personnes consultées. |
 | G077 à G082 | Comprendre les consignes en pharmacie, vérifier la trousse de secours, expliquer une chute et trouver la pharmacie de garde. |
 | G083 à G089 | Suivre un itinéraire à pied, choisir un bus, interroger un agent sur les billets et les départs, organiser un trajet en voiture ou en autocar. |
+| G090 à G095 | Distinguer la provenance de la destination, retrouver un bagage, demander l’heure et le lieu des repas et situer les objets dans une chambre. |
+| G096 à G103 | Guider une promenade, donner la météo, proposer un sport puis montrer des lieux, des œuvres et des personnes sur un programme culturel. |
 
 Les compléments sont regroupés dans `src/fle/grammaire/contextes/variantes-a1.ts`, qui importe les lots par thème. Ajouter les nouvelles entrées à la fin de chaque liste pour conserver les positions enregistrées. Si une consigne de lecture de l’heure est modifiée dans le générateur, le cadran associé est masqué. Prévoir les données nécessaires dans le texte.
 

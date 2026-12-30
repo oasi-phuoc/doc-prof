@@ -11,15 +11,15 @@ const { ContextSheet } = load(root + '/src/fle/grammaire/contextes/ContextSheet'
 const objectifs = require('../src/fle/grammaire/contextes/objectifs.json')
 const mots = texte => texte.toLocaleLowerCase('fr').match(/\p{L}+/gu) ?? []
 
-test('A1 · des salutations au voyage en autocar, au moins dix cas par objectif', () => {
-  for (let i = 1; i <= 89; i++) {
+test('A1 · des salutations au concert, au moins dix cas par objectif', () => {
+  for (let i = 1; i <= 103; i++) {
     const code = 'G' + String(i).padStart(3, '0')
     assert.ok(variantesA1[code]?.length >= 8, code)
   }
 })
 
 test('Les séries A1 à partir des jours gardent les exemples A et B puis leurs huit variantes', () => {
-  for (const {id: context, unit, first, second} of objectifs.filter(o => o.id >= 'G019' && o.id <= 'G089')) {
+  for (const {id: context, unit, first, second} of objectifs.filter(o => o.id >= 'G019' && o.id <= 'G103')) {
     const options = {context, practiceQuantity:10}
     const cases = contextItems(options)
     assert.deepEqual(cases.map(t => t.id), ['A','B',3,4,5,6,7,8,9,10].map(s => context+'-'+s))
@@ -170,4 +170,14 @@ test('Après une chute ou en voyage, les accords suivent la personne et le nom',
   for (const cas of [variantesA1.G079,variantesA1.G086,variantesA1.G087,variantesA1.G088,variantesA1.G089])
     for (const [, , réponse] of cas)
       assert.doesNotMatch(réponse, /\b(?:quel (?:sortie|voie|voiture|boîte)|quelle (?:parking|billet|train|sirop)|quels (?:zones|routes|villes)|quelles (?:tunnels|comprimés|tarifs))\b/iu)
+})
+
+test('Voyages et loisirs au niveau A1, destinations, activités et démonstratifs', () => {
+  for (const [, , réponse] of variantesA1.G090)
+    assert.doesNotMatch(réponse, /(?:en (?:Canada|Maroc|Japon|États-Unis)|au (?:Madrid|Rabat|Montréal)|à (?:Portugal|Belgique))/iu)
+  for (const [, , réponse] of variantesA1.G098)
+    assert.doesNotMatch(réponse, /de le (?:vélo|tennis|judo)|du (?:natation|escalade)|de la (?:escalade|athlétisme)/iu)
+  for (const cas of [variantesA1.G100,variantesA1.G101,variantesA1.G102,variantesA1.G103])
+    for (const [, , réponse] of cas)
+      assert.doesNotMatch(réponse, /\b(?:ce (?:atelier|artiste|exposition)|cet (?:cinéma|concert|entrée)|cette (?:atelier|événement)|ces artiste\b)/iu)
 })
