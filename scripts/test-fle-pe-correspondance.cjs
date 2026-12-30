@@ -1,4 +1,4 @@
-// Contrôle les deux versions des réponses A1 et A2 à partir des choix réellement proposés.
+// Contrôle les deux versions des réponses A1, A2 et B1 à partir des choix réellement proposés.
 const assert = require('node:assert/strict')
 const { createElement } = require('react')
 const { renderToStaticMarkup } = require('react-dom/server')
@@ -41,11 +41,17 @@ for (const [keys, titles] of [
   for (const unit of keys) legacy[unit] = titles
 }
 const a2 = [...shopping, ...Object.keys(legacy)]
+const b1 = ['fle-b1-l01']
+for (const unit of b1) {
+  legacy[unit] = [1, 2, 3, 4, 8, 10, 11, 14].includes(Number(unit.slice(-2)))
+    ? ['Un séjour au pair', 'Un atelier pendant les vacances', 'Que choisir pour ma dernière année de lycée ?']
+    : ['Opinion sur le télétravail']
+}
 const prompts = new Set(), models = new Set()
-for (const unit of [...units, ...a2]) {
-  const level = a2.includes(unit) ? 'A2' : 'A1'
+for (const unit of [...units, ...a2, ...b1]) {
+  const level = b1.includes(unit) ? 'B1' : a2.includes(unit) ? 'A2' : 'A1'
   const items = writtenChoices(unit, 'PE')
-  if (level === 'A2') {
+  if (level !== 'A1') {
     // Les correspondances TCF doivent conserver les positions des anciennes fiches.
     const titles = legacy[unit] ?? ['Shopping', 'Au magasin de vêtements', 'L’anniversaire', 'La voiture']
     assert.deepEqual(items.slice(20, 20 + titles.length).map(item => item.title), titles, unit)
@@ -78,7 +84,7 @@ for (const unit of [...units, ...a2]) {
     assert.ok(titles.size >= 10, unit + ' · ' + format)
   }
 }
-console.log(units.length, 'sous-thèmes A1,', a2.length, 'sous-thèmes A2,', prompts.size, 'versions avec corrigé')
+console.log(units.length, 'sous-thèmes A1,', a2.length, 'sous-thèmes A2,', b1.length, 'leçons B1,', prompts.size, 'versions avec corrigé')
 
 // Le seuil s'applique à chaque format de chaque sous-thème, sans compensation entre les leçons.
 const { courses } = load(root + '/src/grammaire/theory/fle/course')
@@ -86,11 +92,14 @@ const { unitTitles } = get('dossier/parcours')
 const a1 = new Set(courses.filter(lesson => lesson.level === 'A1')
   .flatMap(lesson => unitTitles('fle-' + lesson.id).map(([unit]) => unit)))
 assert.ok(a1.size >= 85)
-for (const unit of [...a1, ...a2]) {
+const allA2 = courses.filter(lesson => lesson.level === 'A2')
+  .flatMap(lesson => unitTitles('fle-' + lesson.id).map(([unit]) => unit))
+assert.deepEqual(new Set(a2), new Set(allA2))
+for (const unit of [...a1, ...a2, ...b1]) {
   const items = writtenChoices(unit, 'PE')
   for (const format of ['situation', 'mail', 'sms']) {
     const titles = items.filter(item => item.genre === format).map(item => item.title)
     assert.ok(new Set(titles).size >= 10, unit + ' · ' + format)
   }
 }
-console.log(a1.size, 'sous-thèmes A1 et', a2.length, 'sous-thèmes A2 avec au moins 10 situations, 10 courriels et 10 messages')
+console.log(a1.size, 'sous-thèmes A1,', a2.length, 'sous-thèmes A2 et', b1.length, 'leçons B1 avec au moins 10 situations, 10 courriels et 10 messages')
