@@ -1,5 +1,7 @@
 import { familyTasks } from './famille'
 import { clothingTasks } from './vetements'
+import { restaurantTasks } from './restaurant'
+import { boulangerieTasks } from './boulangerie'
 import { workplaceTasks } from './travail'
 import { dailyTasks } from './journee'
 import { schoolTasks } from './ecole'
@@ -11,6 +13,8 @@ export const correspondenceTasks:Record<string,Assignment[]>={
   ...dailyTasks,
   ...workplaceTasks,
   ...clothingTasks,
+  ...restaurantTasks,
+  ...boulangerieTasks,
   'a1-l06':[
     {genre:'mail',from:'Le bureau de la résidence',row:[
       'La remise des clés',
