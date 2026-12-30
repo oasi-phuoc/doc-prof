@@ -13,6 +13,7 @@ import { leisureTasks } from './loisirs'
 import { shoppingTasks } from './achats-a2'
 import { repliesA2 } from './reponses-a2'
 import { volunteerReplies } from './benevolat-a2'
+import { lunchReplies } from './dejeuner-a2'
 import { workplaceTasks } from './travail'
 import { dailyTasks } from './journee'
 import { schoolTasks } from './ecole'
@@ -37,6 +38,7 @@ export const correspondenceTasks:Record<string,Assignment[]>={
   ...shoppingTasks,
   ...repliesA2,
   ...volunteerReplies,
+  ...lunchReplies,
   'a1-l06':[
     {genre:'mail',from:'Le bureau de la résidence',row:[
       'La remise des clés',
