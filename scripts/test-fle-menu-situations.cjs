@@ -16,18 +16,27 @@ const { identity } = load(root + '/src/fle/fide/identite')
 const { activities, scenarios, sheetCounts, workshops } = load(root + '/src/fle/fide/parcours')
 const { twistsFor, selectedTwist } = load(root + '/src/fle/fide/variants')
 const checked = new Set()
-const { buffet } = load(root + '/src/fle/fide/buffet')
+const { ateliersPersonnalises } = load(root + '/src/fle/fide/ateliersPersonnalises')
 const { localMissions } = load(root + '/src/fle/voix-provisoires')
-assert.deepEqual(Object.keys(buffet),ready.buffet)
-for(const id of ready.buffet){
+const reviewed = [...ready.buffet,...ready.adresse]
+assert.deepEqual(Object.keys(ateliersPersonnalises),reviewed)
+for(const id of reviewed){
+  const workshop=ateliersPersonnalises[id]
   const {item}=missions.get(id)
   assert.ok(localMissions.has(id),id)
+  assert.equal(new Set(workshop.lexicon.map(([word])=>word)).size,4,id)
+  for(const [,path] of workshop.lexicon)assert.ok(require('node:fs').existsSync(root+'/public/lib/images/'+path+'.webp'),path)
+  assert.deepEqual(scenarios[id].goals,workshop.goals,id)
+  assert.equal(new Set(workshop.goals).size,4,id)
+  assert.equal(new Set(workshop.language.practice.map(([question])=>question)).size,4,id)
+  assert.equal(new Set(workshop.listen.questions.map(([question])=>question)).size,5,id)
+  assert.equal(new Set(workshop.document.questions.map(([question])=>question)).size,4,id)
   assert.equal(item.exchange.length,8,id)
   assert.deepEqual(scenarios[id].cards,[...item.speakers,'Observation'],id)
   assert.deepEqual(scenarios[id].scenes,item.scenes,id)
   assert.equal(scenarios[id].transfer.alt,item.transferAlt,id)
   assert.equal(scenarios[id].listening.script,item.exchange.map((line,i)=>item.speakers[i%2]+' — '+line).join('\n'),id)
-  assert.deepEqual(twistsFor(id).map(v=>v.label),[buffet[id].events[0],...buffet[id].events.slice(1).map(v=>v.label)],id)
+  assert.deepEqual(twistsFor(id).map(v=>v.label),[workshop.events[0],...workshop.events.slice(1).map(v=>v.label)],id)
 }
 const { WorksheetPrintDocument } = load(root + '/src/components/generator/WorksheetPrintDocument')
 const { DEFAULT_INSTITUTIONAL } = load(root + '/src/components/math/PrintDocumentChrome')
@@ -54,7 +63,7 @@ for (const id of published) {
   assert.equal(listening.questions.length,5,id)
   assert.ok(scenarios[id].scenes[listening.scene-1]?.trim(),id)
   assert.ok(listening.script.trim(),id)
-  if (id.startsWith('atelier-heureInvitation-') || id.startsWith('atelier-a1-l03-') || ready.buffet.includes(id)) {
+  if (id.startsWith('atelier-heureInvitation-') || id.startsWith('atelier-a1-l03-') || reviewed.includes(id)) {
     assert.ok(!withoutArt.has(id),id)
     const text=listening.script.toLowerCase()
     listening.choices.forEach((pair,i)=>{

@@ -1,0 +1,14 @@
+import { adresse } from './adresse'
+import { buffet } from './buffet'
+import type { Twist } from './imprevus'
+import type { Workshop } from './workshop'
+
+// Les scènes et la transcription sont communes au générateur et à la production des pistes.
+export type Atelier = Omit<Workshop, 'listen' | 'scenes' | 'firstClue' | 'reuse'> & {
+  languageTitle:string
+  listen:Pick<Workshop['listen'], 'questions' | 'sounds'>
+  transfer:[task:string,model:string]
+  events:[label:string,second:Twist,third:Twist]
+}
+
+export const ateliersPersonnalises = { ...buffet, ...adresse }

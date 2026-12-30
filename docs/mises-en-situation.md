@@ -182,11 +182,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. L’adresse | Reprendre un nom déjà présenté | Guider un livreur jusqu’à son immeuble | Texte prêt |
-| | | Faire suivre son courrier après un déménagement | Texte prêt |
-| | | Remettre une lettre au bon voisin | Texte prêt |
-| | | Compléter une enveloppe à partir d’un message vocal | Texte prêt |
-| | | Identifier l’entrée correcte parmi deux bâtiments | Texte prêt |
+| 1. L’adresse | Reprendre un nom déjà présenté | Guider un livreur jusqu’à son immeuble | Disponible |
+| | | Faire suivre son courrier après un déménagement | Disponible |
+| | | Remettre une lettre au bon voisin | Disponible |
+| | | Compléter une enveloppe à partir d’un message vocal | Disponible |
+| | | Identifier l’entrée correcte parmi deux bâtiments | Disponible |
 | 2. Les types de logement | Présenter un logement avec un article indéfini | Demander à visiter un studio | Texte prêt |
 | | | Choisir un logement pour une famille de quatre personnes | Texte prêt |
 | | | Déposer une annonce de colocation | Texte prêt |

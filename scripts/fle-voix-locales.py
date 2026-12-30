@@ -147,6 +147,10 @@ def dialogue(text, voice, second, inverse, mixed, cast=None):
             words = words.replace("Müller", "Mulère").replace("houmous", "houmousse")
             words = words.replace("Yasmin", "Yassmine")
             words = words.replace("Linh", "Line").replace("1950 Sion", "mille neuf cent cinquante, Sion")
+            # À l’oreille, la différence entre les noms, les portes et les codes postaux résout la mission.
+            words = words.replace("madame Roy", "madame Roi").replace("Chez moi, c'est un E.", "Chez moi, c'est un, [[ˈø]].")
+            words = words.replace("1007 Lausanne", "mille sept, Lausanne")
+            words = words.replace("La porte B.", "La porte, bé.").replace("La porte A,", "La porte, a,")
             words = words.replace("R, O, S, S, I.", "[[ˈɛʁ, ˈo, ˈɛs, ˈɛs, i,]].").replace("un S.", "un, ès.")
             words = words.replace("D, I, A, L, L, O.", "[[dˈe, i, ˈa, ˈɛl, ˈɛl, ˈo]].").replace("Diallo", "Di allo")
             words = words.replace("Et Kim,", "Et, Kime,").replace("peux écrire", "peu écrire")

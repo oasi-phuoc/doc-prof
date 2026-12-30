@@ -1,16 +1,7 @@
 import type { MissionId } from './catalogue'
-import type { Twist } from './imprevus'
-import type { Workshop } from './workshop'
+import type { Atelier } from './ateliersPersonnalises'
 
-// Les scènes et la transcription sont communes au générateur et à la production des pistes.
-type Buffet = Omit<Workshop, 'listen' | 'scenes' | 'firstClue' | 'reuse'> & {
-  languageTitle:string
-  listen:Pick<Workshop['listen'], 'questions' | 'sounds'>
-  transfer:[task:string,model:string]
-  events:[label:string,second:Twist,third:Twist]
-}
-
-export const buffet: Partial<Record<MissionId,Buffet>> = {
+export const buffet: Partial<Record<MissionId,Atelier>> = {
   'atelier-buffet-1':{
     start:'Demain, les huit élèves du cours mangent ensemble. Mina et Paul préparent le buffet. Qui apporte quoi ?',
     goals:['Je peux nommer un plat.','Je peux demander une quantité.','Je peux proposer mon aide.','Je peux dire ce que chacun apporte.'],
