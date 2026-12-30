@@ -1,3 +1,4 @@
+import { familyTasks } from './famille'
 import { clothingTasks } from './vetements'
 import { workplaceTasks } from './travail'
 import { dailyTasks } from './journee'
@@ -5,6 +6,7 @@ import { schoolTasks } from './ecole'
 import type { Assignment } from './index'
 
 export const correspondenceTasks:Record<string,Assignment[]>={
+  ...familyTasks,
   ...schoolTasks,
   ...dailyTasks,
   ...workplaceTasks,
