@@ -41,7 +41,7 @@ for (const id of published) {
   assert.equal(listening.questions.length,5,id)
   assert.ok(scenarios[id].scenes[listening.scene-1]?.trim(),id)
   assert.ok(listening.script.trim(),id)
-  if (id.startsWith('atelier-heureInvitation-') || ['atelier-a1-l03-1','atelier-a1-l03-2','atelier-a1-l03-3','atelier-a1-l03-4','atelier-a1-l03-5'].includes(id)) {
+  if (id.startsWith('atelier-heureInvitation-') || ['atelier-a1-l03-1','atelier-a1-l03-2','atelier-a1-l03-3','atelier-a1-l03-4','atelier-a1-l03-5','atelier-buffet-1','atelier-buffet-2'].includes(id)) {
     assert.ok(!withoutArt.has(id),id)
     const text=listening.script.toLowerCase()
     listening.choices.forEach((pair,i)=>{

@@ -1,3 +1,4 @@
+import { buffet } from './buffet'
 import { fleTypes } from '../catalog'
 import { lessonB1 } from '../b1/programme'
 import pictures from '../a2/words.json'
@@ -204,6 +205,11 @@ export function prepareMission(id:MissionId):Prepared {
   }
   if(id==='atelier-a1-l03-5') {
     return {...workshop,...annulation,listen:{...workshop.listen,...cancelListening}}
+  }
+  const menu=buffet[id]
+  if(menu){
+    const {listen,transfer,...content}=menu
+    return {...workshop,...content,listen:{...workshop.listen,...listen},reuse:[workshop.reuse[0],...transfer]}
   }
   return workshop
 }

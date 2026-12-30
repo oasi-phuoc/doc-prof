@@ -172,8 +172,8 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Vérifier si un accompagnant peut venir | Disponible |
 | | | Écrire une invitation avec un lieu et une heure | Disponible |
 | | | Annuler une fête et prévenir les invités | Disponible |
-| 2. Le buffet | Conjuguer apporter et partager au présent | Répartir les plats pour un buffet de classe | Texte prêt |
-| | | Établir la liste des courses à partir des plats promis | Texte prêt |
+| 2. Le buffet | Conjuguer apporter et partager au présent | Répartir les plats pour un buffet de classe | Disponible |
+| | | Établir la liste des courses à partir des plats promis | Disponible |
 | | | Organiser une table sans viande | Texte prêt |
 | | | Accueillir deux invités de plus en partageant les portions | Texte prêt |
 | | | Étiqueter les plats avec le nom des personnes qui les apportent | Texte prêt |

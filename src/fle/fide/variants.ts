@@ -1,3 +1,4 @@
+import { buffet } from './buffet'
 import { missions, type MissionId, type Parcours } from './catalogue'
 import { alternatives, type Twist } from './imprevus'
 import { scenarios } from './parcours'
@@ -24,6 +25,11 @@ const initial:Record<Exclude<Parcours,MissionId>,string> = {
 export function twistsFor(id:Parcours): Twist[] {
   const {twist,twistFor='B',outcome}=scenarios[id]
   const mission=missions.get(id as MissionId)
+  const events=buffet[id as MissionId]?.events
+  if(events){
+    const [label,second,third]=events
+    return [{label,twist,twistFor,outcome},second,third]
+  }
   if(mission){
     const {question,answer,alternative,detail}=mission.item
     return [
