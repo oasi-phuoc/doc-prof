@@ -124,24 +124,36 @@ function allowed() {
 // Source IDs cannot be supplied through a link, hash or query string.
 export default function FigaroPage() {
   const [, refresh] = useReducer(n => n + 1, 0)
+  const scope = sessionKey()
   useEffect(() => {
     window.addEventListener('storage', refresh)
     window.addEventListener('focus', refresh)
+    window.addEventListener('pageshow', refresh)
+    document.addEventListener('visibilitychange', refresh)
+    const timer = window.setInterval(() => { if (sessionKey() !== scope) refresh() }, 1000)
     return () => {
       window.removeEventListener('storage', refresh)
       window.removeEventListener('focus', refresh)
+      window.removeEventListener('pageshow', refresh)
+      document.removeEventListener('visibilitychange', refresh)
+      window.clearInterval(timer)
     }
-  }, [])
+  }, [scope])
   const chapters = allowed()
   const path = location.pathname.replace(/\/+$/, '')
-  const scope = sessionKey()
-  const ok = path === '/interactif/figaro' && !location.search && !location.hash &&
+  const ok = !!scope && path === '/interactif/figaro' && !location.search && !location.hash &&
     domainsForAccount(readAccessAccount()).some(gameSubject)
   const [shared, share] = useState<Shared>()
   const active = ok && shared?.scope === scope ? shared : undefined
   if (shared && !active) share(undefined)
   const last = useRef<{ x: number; y: number; at: number } | undefined>(undefined)
   return <><div className="fg-page" hidden={!!active} onClickCapture={event => {
+    if (sessionKey() !== scope) {
+      event.preventDefault()
+      event.stopPropagation()
+      refresh()
+      return
+    }
     // Une réponse peut laisser une action ou « Suivant » sous le pointeur.
     // Le second clic physique n'engage jamais cette nouvelle commande.
     if (!event.detail || !(event.target instanceof Element) || !event.target.closest('.fg-turn button')) return

@@ -156,6 +156,6 @@ try {
   report.fractionFigures='Only a known shape and boolean visible partitions cross the boundary; injected answer metadata is rejected. SQLite restart preserves the drawing and private grading; a correct fraction scores 1000 points.'
   report.mascots='The common Leaf and new Kitsune identities join the real Worker, remain in the public roster and keep their scores after restart; no name or nickname supplied.'
   report.teacherAccess='A signed 30-day room-creation grant survives a new workerd process, creates another room without resending the root key, retains its original expiry and cannot read a room as a host capability.'
-  await writeFile('docs/interactive/competition-worker-results.json', JSON.stringify(report, null, 2) + '\n')
+  if (!process.argv.includes('--check')) await writeFile('docs/interactive/competition-worker-results.json', JSON.stringify(report, null, 2) + '\n')
   console.log(JSON.stringify(report, null, 2))
 } finally { await runtime?.dispose(); await rm(temporary, { recursive: true, force: true }) }

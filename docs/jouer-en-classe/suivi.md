@@ -1,10 +1,10 @@
 # Jouer en classe · Mise en œuvre et suivi
 
-[Retour au plan et aux maquettes](cahier-des-charges.md) · Audit de la branche principale au commit `1192cf897`.
+[Retour au plan et aux maquettes](cahier-des-charges.md) · [Protocole de recette](recette.md) · Audit de la branche principale au commit `1192cf897`.
 
 ## Pilote Figaro dans l’application
 
-Ouvrir **`/interactif/figaro`**. Une personne déconnectée est invitée à se connecter pour revenir au pilote. La route ouvre le programme, les fiches et les exemples de la maquette V2.1. Elle laisse les deux boutons principaux désactivés jusqu’à la recette du lot 12. Le jeu historique, les fiches enregistrées et les salles suivent leur parcours habituel.
+Ouvrir **`/interactif/figaro`**. Une personne déconnectée est invitée à se connecter pour revenir au pilote. La route ouvre le programme, les fiches et les exemples de la maquette V2.1. Les deux boutons principaux restent désactivés en diffusion générale. Une version de test peut les activer avec `VITE_FIGARO_PILOT=true` pour la recette du lot 12. Le jeu historique, les fiches enregistrées et les salles suivent leur parcours habituel.
 
 - **Essai rapide.** Avec un compte ayant accès au FLE A1, choisir **En solo → Essayer Figaro**. Répondre A et attaquer, B et se protéger, puis C. Au troisième tour, vérifier les 90 et 70 PV, les deux énergies et le dragon au repos. Seule la silhouette de droite est retournée. En classe, l’enseignant saisit la réponse commune et l’action décidée à main levée.
 - **Par thème ou module.** Le programme courant s’ouvre avec les droits du compte. Les anciens exemples restent accessibles sous **Utiliser une fiche → Explorer les exemples par thème**. Les 87 questions thématiques de la maquette et les six questions de la réception EVA sont des données d’essai. Les modules 307 et 308 peuvent se jouer ensemble. Les deux missions PQ conservent le contexte et l’ordre de chaque décision. Lors de la révision, les étapes précédentes sont consultables. L’essai ne valide aucun geste en atelier.
@@ -14,11 +14,10 @@ Ouvrir **`/interactif/figaro`**. Une personne déconnectée est invitée à se c
 
 **Accès et limites.** La liste fermée de douze domaines et les autorisations du compte filtrent les exemples et le lancement. Le compte `full` ne voit ni les additions ni la logistique. Les seuls domaines logistiques du pilote sont EVA et PQ. Aucun exercice TCF B1 n’est simulé. Le pilote refuse les chemins supplémentaires et les paramètres de sélection. Les exemples sont fictifs. Les activités réelles sont contrôlées depuis le compte et la fiche. Les salles vérifient les identifiants déclarés par l’enseignant. Seule la saisie locale de jeux personnels est enregistrable comme version nommée.
 
-**Contrôles du pilote** à exécuter depuis la racine avec Vite déjà lancé pour le second script.
+Depuis la racine, les [contrôles du pilote](recette.md) démarrent et arrêtent leurs serveurs de test.
 
 ```sh
-node --test tests/interactive/figaro.test.mjs
-INTERACTIVE_TEST_URL=http://127.0.0.1:5183 node tests/interactive/figaro-browser.mjs
+node tests/interactive/figaro-review.mjs
 ```
 
 Les tests de logique vérifient les données, les droits, les choix, les manches et les 1 080 suites de verdicts du cahier. Chromium couvre les refus directs, le compte restreint, le double clic, la pause, le bilan et la révision à 360, 390, 768, 1 366 et 1 920 px. Un parcours à 360 px vérifie aussi EVA, PQ, la rédaction, l’aperçu et le quiz au tableau. Des tests en classe et la validation des supports réels restent nécessaires.
@@ -122,7 +121,7 @@ Priorités **P0** pour le premier parcours utilisable, **P1** pour le périmètr
 | 09 | P1 | 04 | TCF CSC/CFR/B1. Une écoute commune, plusieurs questions. Transcription différée et modèles de production protégés. | Quiz de compréhension écrite et orale, correction groupée et transcription différée quand la source en fournit une. Associations, formats à cocher et productions orientés vers les ateliers. Atelier complémentaire indiqué pour le texte CFR absent de la banque du test. |
 | 10 | P1 | 04 | Logistique EVA (test mixte) et PQ (situations pratiques uniquement). Contrôler l’absence d’entrée AFP ou CFC autonome. Tester les documents professionnels et les comptes dédiés. | 143 modules EVA vérifiés en tirage mixte, 13 missions guidées en PQ et 39 décisions jouables sur 13 cas d’entraînement. |
 | 11 | P1 | 03, 04 | Accès direct aux salles, QR, console, appareil partagé et défis locaux. Vérifier la reconnexion, l’enseignant sans clé et la salle complète. | Manches de partage proposées au professeur en cas de dépassement. Essais locaux réussis avec deux navigateurs élèves et 60 places sur le Worker de test. Essai physique à faire. |
-| 12 | P1 | 06 à 11 | Recette transversale, bilans, impression, préchargement, retour arrière. Activer le bouton standard et compact après validation. | Contrôles automatisés en cours. Essai en conditions réelles requis avant activation générale. |
+| 12 | P1 | 06 à 11 | Recette transversale, bilans, impression, préchargement, retour arrière. Activer le bouton standard et compact après validation. | [Protocole reproductible et grille de décision](recette.md). Les essais sur le matériel de classe, auprès des enseignants et des apprenants et sur le service déployé restent à faire. |
 | 13 | P2 | 12 | Lien solo révocable, variantes d’équipe et combat coopératif synchronisé. Chaque extension exige une décision de déploiement distincte. | Proposition |
 
 ## Points techniques de reprise
@@ -358,3 +357,10 @@ Le test `tests/interactive/figaro-library-browser.mjs` simule la réponse du ser
 - Le dernier bilan remplace le journal de partie en cours dans le même emplacement du navigateur. À la réouverture, le jeu vérifie la source et les droits, puis reconstruit le bilan avec les décisions enregistrées. La révision reste temporaire. Quitter une révision conserve le bilan initial. Rejouer ou remplacer un bilan enregistré demande confirmation.
 - Le délai de sept jours repart à chaque décision. Les actualisations du minuteur ne le prolongent pas. Avant une écriture ou un effacement, le navigateur compare la source, la version, les réglages et les décisions au dernier état lu. Un onglet en retard détecte alors un changement ou une suppression et poursuit la séance en mémoire avec un avertissement. Ce contrôle sur le stockage local ne garantit pas l’exclusion de deux écritures strictement simultanées.
 - Les 19 tests de `node --test tests/interactive/figaro.test.mjs` passent, dont les cas de bilan partiel, de remplacement, d’effacement et de progression dans un autre onglet simulé. TypeScript sur 52 sources et oxlint passent. Sous Chromium à 360 px, `figaro-options-browser.mjs` relit le bilan après actualisation, interrompt une révision puis rejoue une mission personnelle PQ. `figaro-listening-browser.mjs` remplace explicitement le bilan de dix questions et vérifie toujours la reprise après incident.
+
+### Lots 01, 11 et 12 · Accès en cours de partie et recette reproductible
+
+- Le pilote vérifie le profil actif à la reprise de visibilité, au retour sur la page, au clic et à l’expiration locale de la session. Deux connexions Logistique avec les mêmes domaines ont des espaces de jeu distincts. Un identifiant aléatoire de session sépare les sauvegardes sans stocker le jeton d’accès dans le jeu. Les anciennes sauvegardes communes à un code Logistique ne sont pas réattribuées. Se reconnecter avec un code ouvre un nouvel espace.
+- Les routes publiques des cartes et de participation par code évitent le préchargement de toutes les disciplines. Une session élève d’évaluation Logistique garde la priorité. Le pilote n’accorde aucun nouveau droit.
+- Le test `figaro-access-browser.mjs` ouvre deux sessions de droits identiques, vérifie l’absence de partie récupérable par la seconde, provoque l’expiration pendant la saisie puis tente une invitation et un lien direct avec une évaluation élève active.
+- La [recette](recette.md) isole quatre groupes de contrôles. Le groupe `salle` vérifie deux participants, la reprise du service local, le refus du 61ᵉ joueur et les 60 votes simultanés. L’option `--check` évite de réécrire le compte rendu du Worker. Ces tests ne déploient aucun service. Les boutons généraux restent désactivés.

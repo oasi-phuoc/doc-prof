@@ -1,6 +1,6 @@
 import { createContext } from 'react'
 import { domainsForAccount, readAccessAccount } from '@/access'
-import { readSessionUser } from '@/fiches/session'
+import { logisticsGameProfile, readSessionUser } from '@/fiches/session'
 import type { SavedFiche } from '@/fiches/recipe'
 import type { WorksheetCopy } from './worksheet'
 
@@ -8,7 +8,9 @@ export const PlayCurrentContext = createContext<(() => void) | undefined>(undefi
 
 export function sessionKey() {
   const account = readAccessAccount()
-  return JSON.stringify([account, readSessionUser()?.id, domainsForAccount(account)])
+  const profile = account === 'log' ? logisticsGameProfile() : readSessionUser()?.id
+  if (account === 'log' && !profile) return ''
+  return JSON.stringify([account, profile, domainsForAccount(account)])
 }
 
 export type CurrentCopy = WorksheetCopy & { current: SavedFiche }

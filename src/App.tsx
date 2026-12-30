@@ -17,6 +17,9 @@ import { Landing } from '@/components/generator/Landing'
 import { navigateTo, resolveRoute } from '@/components/generator/routing'
 import { LoadingScreen } from '@/components/LoadingScreen'
 
+// A participant joins with a room code. Cards and public participants do
+// not need the generator's full course banks.
+const ClassroomClient = lazy(() => import('@/interactive/InteractiveApp'))
 // An interactive worksheet can combine several domains.
 const InteractiveApp = lazy(() => Promise.all([
   import('@/interactive/InteractiveApp'), prepareDomains(['soutien-fr', 'français', 'logistique-eva', 'acm']),
@@ -124,6 +127,9 @@ export default function App() {
   if (route === 'logistique-student') return <Suspense fallback={<LoadingScreen title="Mes évaluations" description="Chargement de l’espace élève…" />}><OnlineStudentPage /></Suspense>
   if (route === 'logistique-online') return <Suspense fallback={<LoadingScreen title="Évaluations Logistique" description="Chargement des évaluations…" />}><OnlineTeacherPage onOpenGenerator={showGenerator} onLogout={logout} /></Suspense>
   if (route === 'interactive' && (path === '/interactif/figaro' || path.startsWith('/interactif/figaro/'))) return <Suspense fallback={<LoadingScreen title="Ouverture de Figaro" />}><FigaroPage /></Suspense>
+  if (route === 'interactive' && (path === '/interactif/cartes' || /^\/interactif\/rejoindre(?:\/\d{6})?$/.test(path))) {
+    return <Suspense fallback={<LoadingScreen title={interactiveTitle} />}><ClassroomClient key={navigationRevision} /></Suspense>
+  }
   if (route === 'interactive') return <Suspense fallback={<LoadingScreen title={interactiveTitle} description="Votre séance arrive…" />}><InteractiveApp key={navigationRevision} /></Suspense>
   if (route === 'accounts') return <Suspense fallback={<LoadingScreen title="Comptes enseignants" description="Chargement des accès…"/>}><AccountsPage onOpenGenerator={showGenerator} onLogout={logout}/></Suspense>
   if (route === 'fiches') {

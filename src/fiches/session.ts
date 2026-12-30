@@ -22,6 +22,22 @@ export function readLogistiqueDomains(): Domain[] {
  } catch { return [] }
 }
 
+// A logistics code grants a session, not an identifiable personal account.
+// Keep its games separate without using the bearer token as an identifier.
+function newGameProfile() {
+ return Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, '0')).join('')
+}
+
+export function logisticsGameProfile(): string | null {
+ if (!readLogistiqueDomains().length) return null
+ try {
+  const stored = JSON.parse(localStorage.getItem(LOGISTIQUE_PROFILE_KEY) || 'null')
+  // Existing sessions have no profile ID. A fresh login always uses a new one.
+  return typeof stored.gameProfile === 'string' && /^[a-f0-9]{32}$/.test(stored.gameProfile)
+   ? stored.gameProfile : 'legacy-' + stored.expiresAt
+ } catch { return null }
+}
+
 export function readSessionUser(): SessionUser | null {
  try {
   const stored = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null')
@@ -81,7 +97,7 @@ export async function loginLogistique(code: string): Promise<void> {
   throw Error('La session Logistique reçue est invalide.')
  }
  clearSessionUser()
- localStorage.setItem(LOGISTIQUE_PROFILE_KEY, JSON.stringify({ domains: data.domains, expiresAt: data.expiresAt }))
+ localStorage.setItem(LOGISTIQUE_PROFILE_KEY, JSON.stringify({ domains: data.domains, expiresAt: data.expiresAt, gameProfile: newGameProfile() }))
  rememberAccessPassword(data.token)
 }
 
