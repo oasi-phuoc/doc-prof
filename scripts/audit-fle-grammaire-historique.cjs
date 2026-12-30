@@ -141,7 +141,12 @@ for (const {id:topic,domain} of fleTopics) {
     const liveWords=!native ? [] : !unit ? lessonB1(topic)?.words??[] :
       vocabulary(fleTypes.find(t=>t.id===anchor).lesson,unit).map(word=>word.word)
     const path=[domain.slice(-2).toUpperCase(),topic,unit||topic,title]
-    const theories=entries.filter(e=>e.options?.part==='theorie'||e.type.page==='theory'||e.id.endsWith('-theorie')||e.type.part==='point')
+    // Plusieurs exercices partagent l’activité de leur page de théorie.
+    // Seule l’entrée de la règle est une référence. En B1, le point de
+    // grammaire présente aussi les exercices sur la même fiche.
+    const theories=entries.filter(e=>e.options?.part==='theorie' ||
+      !e.options && (e.type.page==='theory'||e.id.endsWith('-theorie')) ||
+      e.type.part==='point' && !e.options?.context)
     for(const e of entries){
       const location=[...path,e.section,e.id,e.label,items.includes(e)?initial.has(e.id)?'Dossier par défaut':'Dossier au choix':'Éditeur individuel']
       const same=theories.filter(t=>t.section===e.section)

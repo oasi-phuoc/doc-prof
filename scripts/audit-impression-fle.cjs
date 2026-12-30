@@ -71,9 +71,21 @@ function* grammarExercises(lesson) {
     }
   }
   for (const [unit] of unitTitles(topic)) {
-    if (!situationBanks.has(unit)) continue
+    if (!situationBanks.has(unit) && unit !== 'salutations') continue
     const page = {...base, exerciseType:types.find(t => unitFor(t) === unit).id}
     const picks = selectionFor(domain,page).items.filter(i => i.options?.part === 'grammaire')
+    if (unit === 'salutations') {
+      // Les salutations ont leurs propres banques. Contrôler les accès
+      // directs, les deux contextes et les grilles de quatre et six choix.
+      for (const {id,options} of picks) {
+        for (const quantity of options.greeting === 'completer' ? [2,3] : [undefined]) {
+          const [config] = selectedFlePages(domain,page,[{id,quantity}],() => ({}))
+          yield [unit + '/' + id + (quantity ? '/' + quantity : ''),
+            [{...config, fleDossier:{...config.fleDossier, draw:seed}}]]
+        }
+      }
+      continue
+    }
     const selected = selectedFlePages(domain,page,picks.map(({id}) => ({id})), () => ({}))
     const sessions = dossierPages(page, lesson, unit, {training:{subject:'grammaire'}})
     for (const config of [...selected, ...sessions]) {
@@ -203,6 +215,46 @@ async function inspect(group) {
   for (const [index, sheet] of panels.entries()) {
     const bounds = sheet.getBoundingClientRect()
     const fail = reason => failures.push([group[index].id, reason])
+    for (const article of sheet.querySelectorAll('article[data-greeting][data-step="grammaire"]')) {
+      if (article.dataset.greeting === 'ordre') {
+        const list = article.querySelector('.gs-order')
+        const intro = article.querySelector('.fle-instruction')
+        if (!list || !intro || parseFloat(getComputedStyle(intro).paddingBottom) !== 22 ||
+            parseFloat(getComputedStyle(list).rowGap) !== 22) fail('Espacement des phrases à ordonner')
+        if (list && [...list.querySelectorAll('.phrase-bubble')].some(t => /^[,;:.!?…]+$/.test(t.textContent.trim())))
+          fail('Ponctuation séparée de son mot')
+      }
+      for (const text of article.querySelectorAll('.gs-choices span,.fle-dialogue-line,.fle-instruction,.fd-verb-choices,.phrase-bubble')) {
+        if (parseFloat(getComputedStyle(text).fontSize) * Number(getComputedStyle(article).zoom) < 18.62) {
+          fail('Texte inférieur à 14 pt')
+          break
+        }
+      }
+    }
+    for (const block of sheet.querySelectorAll('[data-greeting="completer"]')) {
+      const grid = block.querySelector('.gs-choices')
+      const panels = [...block.querySelectorAll('.gs-fill')]
+      if (!grid || !panels.length || grid.children.length !== panels.length * 2) {
+        fail('Deux propositions par dialogue sur la même page')
+        continue
+      }
+      const rows = new Map()
+      for (const item of grid.children) rows.set(item.offsetTop, (rows.get(item.offsetTop) ?? 0) + 1)
+      if (panels.length <= 3 && [...rows.values()].join() !== ['','2','2,2','3,3'][panels.length]) fail('Grille de propositions déséquilibrée')
+      let last = grid
+      for (const panel of panels) {
+        const gap = panel.getBoundingClientRect().top - last.getBoundingClientRect().bottom
+        if (Math.abs(gap - 25) > .75) fail('Espacement du dialogue ' + gap.toFixed(1) + ' px au lieu de 25 px')
+        if (!parseFloat(getComputedStyle(panel).borderTopWidth)) fail('Cadre du dialogue absent')
+        last = panel
+      }
+    }
+    for (const box of sheet.querySelectorAll('.gs-subjects .fd-verb-choices')) {
+      const {x,y,width,height} = box.getBoundingClientRect()
+      const first = box.firstElementChild.getBoundingClientRect(), last = box.lastElementChild.getBoundingClientRect()
+      if (Math.abs(first.left + last.right - 2*x - width) > 2 || Math.abs(first.top + last.bottom - 2*y - height) > 2)
+        fail('Pronoms sujets décentrés')
+    }
     const body = sheet.querySelector(':scope > .sheet-body, :scope > .fle-sheet-content, :scope > article')
     if (!body || !body.textContent.trim()) { fail('Page vide'); continue }
     if (Math.abs(bounds.height - 297 * 96 / 25.4) > 1 || Math.abs(bounds.width - 210 * 96 / 25.4) > 1) fail('Format A4')
@@ -269,7 +321,8 @@ async function main() {
     async function paginate(group) {
       const initial=group.flatMap(({page,faces})=>faces(page))
       const errors=await page.evaluate(inspect,initial)
-      if (!grammarOnly || !errors.length) return check(initial,errors)
+      const greetings = group.some(({page})=>page.items[0]?.flePage?.dossier?.options.greeting)
+      if (!errors.length || (!grammarOnly && !greetings)) return check(initial,errors)
       const failed=new Set(errors.map(([id])=>id))
       const final=[]
       for(const {page:sheet,faces} of group) {

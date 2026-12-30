@@ -6,7 +6,7 @@ import { FleQuestions } from './comprehension/QuestionList'
 import type { Picked } from './comprehension/questions'
 import { Turn } from './enchante/Dialogue'
 import { punctuate } from './entrainement/punctuation'
-import { PHRASE_COLORS } from '@/francais/phrase-banks'
+import { PhraseOrderBlock } from '@/components/item-view/phrase'
 import { createRng, shuffle } from '@/math/rng'
 import { registers as conversations, roleImage, exchangeCapacity, discussions, conversationPool } from './salutations-bank'
 import { SubjectTheory } from './dossier/PersonalGrammar'
@@ -54,13 +54,8 @@ function Order({seed,correction,quantity,practice,offset}:{offset:number,practic
       const shuffled=shuffle(createRng(seed+offset+i),tokens)
       if(shuffled.every((t,j)=>t===tokens[j])) shuffled.reverse()
       return <div key={answer}><b className="fle-num">{offset+i+1}.</b>
-        <div><div className="phrase-bubble-row">
-          {shuffled.map(({text,category,joinBefore},j)=>{
-            const fill=PHRASE_COLORS[category]
-            return <span key={j} className="phrase-bubble" data-category={category}
-              style={{backgroundColor:fill,borderColor:'color-mix(in srgb, '+fill+' 72%, #42516a)'}}>{joinBefore}{text}</span>
-          })}
-        </div><div className="fle-line">{correction && <b className="fd-key">{answer}</b>}</div></div>
+        <PhraseOrderBlock item={{layout:'phrase-order',answer,tokens:shuffled}}
+          tokens={shuffled} mode={correction?'answers':'student'}/>
       </div>
     })}</div>
   </>
@@ -140,10 +135,10 @@ export function Salutations({page,correction,seed=0,quantity,offset=0,index=0,se
     {page==='relier' && <>
       <Consigne text="Reliez chaque expression à une image ou aux deux."/>
       <div className="gs-match">
-        <div>{conversations.map(c=><figure className="gs-panel" key={c.title}>
+        <div>{conversations.map(c=><div className="gs-endpoint" key={c.title}><figure className="gs-panel">
           <figcaption>{c.title}</figcaption>
           <img src={'/lib/images/grammaire/fle/salutations/'+c.image+'.webp'} alt={c.title}/>
-        </figure>)}</div>
+        </figure></div>)}</div>
         <div>{expressionPractice(seed,quantity??10).select(practice).slice(offset,offset+(quantity??10)).map(({line,key})=>
           <p key={line}>{line} {correction && <b className="fd-key">{key==='AB'?'Les deux':key==='A'?'Professeur':'Ami'}</b>}</p>)}</div>
       </div>

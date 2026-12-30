@@ -116,6 +116,9 @@ html.has-page-border .worksheet-sheet[data-worksheet-domain^="fle-"]::before {
   align-content:start; flex:none; row-gap:var(--fle-question-padding); padding-bottom:var(--fle-question-padding);
 }
 .is-fle-page .fle-activity .gs-order > div { padding-top:0; }
+.is-fle-page .fle-sheet-content .fle-activity[data-step="grammaire"]:has(.phrase-order-block) {
+  --fle-space:var(--fle-question-padding);
+}
 .is-fle-page .fle-training section[data-format] > .fle-instruction { margin-bottom:0; }
 .is-fle-page .fle-activity :is(.fd-identity-lines,.gs-order,.va-lines) .phrase-bubble-row { gap:1.3mm 2mm; align-items:baseline; }
 .is-fle-page .fle-activity .phrase-bubble { padding:1mm 2mm; }
@@ -151,7 +154,6 @@ html.has-page-border .worksheet-sheet[data-worksheet-domain^="fle-"]::before {
 .is-fle-page .fle-sheet-content .fle-activity:has(> .fle-instruction) > :not(.fle-instruction) + :is(.gs-fill,section[data-case]) { margin-top:0; }
 .is-fle-page .fle-sheet-content .fle-activity :is(.gs-check,[data-format="29"]) tbody td { padding-bottom:var(--fle-question-padding); }
 .is-fle-page .fle-sheet-content .fle-activity .gs-match > div + div { gap:var(--fle-question-padding); justify-content:center; padding-bottom:var(--fle-question-padding); }
-.is-fle-page .fle-sheet-content .fle-activity .gs-fill { margin-block:0 var(--fle-question-padding); }
 .is-fle-page[data-fle-suite] .fle-activity:has(> .fq-list) > :not(.fq-list) { display:none; }
 .is-fle-page[data-fle-suite] .fle-sheet-content .fle-activity .fq-list { padding-top:0; margin-top:0; }
 .fq-list { position:relative; }
@@ -171,8 +173,12 @@ html.has-page-border .worksheet-sheet[data-worksheet-domain^="fle-"]::before {
 .is-fle-page .fle-heading .fle-edit + .fle-listen { margin-left:0; }
 
 .is-fle-page .fle-sheet-content .fle-activity .va-pictures { row-gap:8px; padding-top:8px; }
+/* Une seule marge visible, y compris sous la grille de propositions. */
+.is-fle-page .fle-sheet-content .fle-activity[data-greeting="completer"] > :is(.gs-choices,.gs-fill):not(:last-child) {
+  margin-bottom:var(--fle-question-padding,25px);
+}
 .is-fle-page .fle-sheet-content .fle-activity[data-greeting="completer"] > .gs-fill {
-  margin-top:25px; border:1px solid var(--fle-ink); padding:2mm; break-inside:avoid;
+  border:1px solid var(--fle-ink); padding:2mm; break-inside:avoid;
 }
 .fle-activity .gs-choices:is([data-count="2"],[data-count="4"]) { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .fle-activity .gs-choices:is([data-count="6"],[data-count="12"]) { grid-template-columns:repeat(3,minmax(0,1fr)); }

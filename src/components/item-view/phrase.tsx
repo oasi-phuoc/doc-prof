@@ -88,6 +88,7 @@ export function PhraseOrderBlock({ item, mode, colorTokens=true, tokens=phraseOr
           return (
             <span
               className="phrase-bubble"
+              data-category={token.category}
               key={`${token.text}-${i}`}
               style={{
                 backgroundColor: fill,

@@ -516,7 +516,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
       : block.answerLineWidthPx != null ? String(block.answerLineWidthPx)+'px' : undefined
     const lineWidth = !pairedLesson ? widthFor(blocks[0]) : undefined
     return <Root style={{...customStyles,'--worksheet-answer-line-width':lineWidth,
-      '--fle-question-padding':flePadding(blocks[0]?.questionPaddingPx)+'px'} as CSSProperties}
+      '--fle-question-padding':flePadding(blocks[0]?.questionPaddingPx,dossier)+'px'} as CSSProperties}
       data-fle-suite={suite || undefined} data-answer-line-sizing={lineWidth ? 'fixed' : undefined} className={rootClass + ' is-fle-page' + (guide ? ' is-fle-guide' : '')} data-worksheet-domain={page.domain}
       data-worksheet-config={page.configIndex} data-worksheet-questions={1} data-worksheet-continuation={page.isContinuation || undefined}>
       {!guide && showHeader && <InstitutionalDocumentHeader config={institutional} evalMode={evalMode}

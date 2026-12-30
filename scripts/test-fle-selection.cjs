@@ -531,7 +531,7 @@ test('FLE · un retour à la première piste conserve l’ordre des questions et
 })
 
 test('A1 et A2 · le dossier proposé commence par les objectifs puis les cartes du lexique et cible la grammaire du sous-thème',()=>{
-  const {chapter} = get('fle/dossier/parcours')
+  const {chapter,dossierActivity} = get('fle/dossier/parcours')
   let count = 0
   for (const [topic,units] of Object.entries(subthemes)) for (const unit of units) {
     const {menu,activity,generate} = setup(topic,unit)
@@ -539,7 +539,7 @@ test('A1 et A2 · le dossier proposé commence par les objectifs puis les cartes
     const words = vocabulary(activity.lesson,unit)
     assert.equal(new Set(words.map(w=>w.word)).size,shortLists[unit]??15,unit)
     assert.ok(words.every(w=>w.image),unit)
-    assert.ok(items.every(item=>item.category==='Communication' || unitFor(item.type)===unit),unit)
+    assert.ok(items.every(item=>item.category==='Communication' || unitFor(item.supplement ? dossierActivity(topic,item.id) : item.type)===unit),unit)
     const contexts = items.filter(item=>item.options?.context)
     assert.ok(contexts.length && contexts.every(item=>!initial.has(item.id)),unit)
     const grammar = items.filter(item=>item.options?.part==='grammaire' && !item.options.context)

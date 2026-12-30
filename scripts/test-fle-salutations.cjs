@@ -301,7 +301,11 @@ for (const [unit,verb,agreement,example] of [
     if(index%2) {
       assert.equal((html.match(/data-case=/g)||[]).length,5)
       const key=renderToStaticMarkup(createElement(Dossier,{lesson:anchor.lesson,face,correction:true}))
-      assert.equal((key.match(/class="fd-key"/g)||[]).length,5)
+      const solutions=[...key.matchAll(/<section[^>]*data-case="([^"]+)".*?<\/section>/g)]
+      assert.deepEqual(solutions.map(m=>m[1]),[...html.matchAll(/data-case="([^"]+)"/g)].map(m=>m[1]))
+      for (const [section] of solutions) assert.match(section,/class="fd-key"/)
+      assert.match(solutions[4][0],/Exemple de réponse.*Accepter aussi toute réponse/)
+      assert.doesNotMatch(html,/class="fd-key"|Exemple de réponse|Accepter aussi toute réponse/)
       assert.match(key,index===1 ? /Avec « / : /féminin|masculin|ne change pas/)
     }
   }
