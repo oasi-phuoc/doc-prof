@@ -57,7 +57,7 @@ export const matieres: Ecrit[] = [
   ],
   [
     "La fiche de lavage",
-    "Ton écharpe en soie porte la mention « lavage à la main ».",
+    "Votre écharpe en soie porte la mention « lavage à la main ».",
     "Sur l’étiquette de l’écharpe en soie, il est écrit « lavage à la main ». Le foulard en coton porte « machine à 30 degrés ». Une amie veut laver les deux ensemble à la machine.",
     "Recopiez sur un mémo la matière et la consigne indiquée pour l’écharpe.",
     "Écharpe en soie à laver à la main.",
@@ -67,7 +67,7 @@ export const matieres: Ecrit[] = [
   [
     "Le cuir ou son imitation",
     "Le sac semble en cuir. Vous voulez connaître la matière exacte.",
-    "L’annonce dit « aspect cuir ». Le vendeur explique que le sac est en tissu avec une couche de plastique. Ton frère cherche du vrai cuir pour son projet de couture.",
+    "L’annonce dit « aspect cuir ». Le vendeur explique que le sac est en tissu avec une couche de plastique. Votre frère cherche du vrai cuir pour son projet de couture.",
     "Écrivez une question au vendeur sans affirmer que le sac est en cuir.",
     "Bonjour, en quelle matière est ce sac ? Est-ce du cuir ?",
     "Avertissez votre frère. Comparez les mots de l’annonce avec la réponse du vendeur et conseillez une décision.",
@@ -84,7 +84,7 @@ export const matieres: Ecrit[] = [
   ],
   [
     "Le vêtement de la vitrine tactile",
-    "Au musée, tu touches un tissu doux. La carte indique « velours ».",
+    "Au musée, vous touchez un tissu doux. La carte indique « velours ».",
     "Le premier carré de tissu est doux avec de petits poils. C’est le velours. Le deuxième est lisse et léger. C’est la soie. Vous créez un jeu pour les visiteurs.",
     "Écrivez une phrase qui nomme la matière et décrit le toucher.",
     "Ce carré est en velours. Il est doux.",
@@ -130,7 +130,7 @@ export const matieres: Ecrit[] = [
   [
     "La doublure cachée",
     "Votre veste est en laine. Vous voulez savoir en quoi est fait le tissu à l’intérieur.",
-    "La fiche de la veste annonce « extérieur en laine, doublure en coton ». Ton amie croit que tout le vêtement est en laine. Elle ne connaît pas le mot « doublure ».",
+    "La fiche de la veste annonce « extérieur en laine, doublure en coton ». Votre amie croit que tout le vêtement est en laine. Elle ne connaît pas le mot « doublure ».",
     "Posez au vendeur une question sur la matière à l’intérieur de la veste.",
     "Cette veste est en laine. Et le tissu à l’intérieur, il est en quelle matière ?",
     "Expliquez à votre amie le mot « doublure » avec la fiche. Distinguez l’intérieur et l’extérieur.",
