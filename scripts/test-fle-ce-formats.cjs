@@ -34,8 +34,10 @@ const firstIndex = {
   'a1-l09':36,
   entreprise:36,
   'a1-l10':39,
+  cadeaux:39,
 }
 const topics = {
+  cadeaux:/cadeau|offr|offe|anniversaire|surprise|paquet|fête|bon |bons |participe|remerc|présent|coffret|retrait|souvenir|mariage|naissance|bouquet|départ|donne|carte|bijou|bague|choi|maîtresse|ruban|achat|achèt|acheté|vente|dessin|achete/iu,
   'a1-l10':/essai|essay|taille|cabine|pointure|vêtement|pantalon|chemise|bottes|chaussure|pull|robe|jupe|veste|manteau|blouse|ceinture|gant|bonnet|tee-shirt|t-shirt|costume|chapeau|short|casque|kimono|maillot|tenue|tablier|fermeture/iu,
   entreprise:/entreprise|bâtiment|usine|magasin|garage|travail|employé|réunion|bureau|chef|direction|équipe|service|atelier|formation|emploi|stage|stagiaire|livraison|fournisseur|réception|personnel|dépôt|responsable|client|stock|badge|cantine|caisse|commande|entretien|directrice/iu,
   'a1-l09':/collègue|travail|équipe|remplac|poste|responsable|caisse|chef|atelier|employé|service|bureau|vendeur|magasin|apprenti|accueil|formatrice|personnel|boutique|réunion|livraison|entreprise|nouvelle|dépôt|stagiaire/iu,
