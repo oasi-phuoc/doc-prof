@@ -154,9 +154,9 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Décaler une visite au mois suivant | Disponible |
 | 3. Les quatre saisons | Choisir la préposition de la saison | Préparer sa valise pour un séjour en montagne | Disponible |
 | | | Choisir la saison pour visiter un verger | Disponible |
-| | | Classer les vêtements à donner selon la saison | Texte prêt |
-| | | Placer quatre fêtes sur une roue des saisons | Texte prêt |
-| | | Préparer un calendrier de jardinage avec un voisin | Texte prêt |
+| | | Classer les vêtements à donner selon la saison | Disponible |
+| | | Placer la fête nationale sur une roue des saisons | Disponible |
+| | | Préparer un calendrier de jardinage avec un voisin | Disponible |
 | 4. Lire l’heure sur un cadran | Accorder heure et annoncer un rendez-vous | Prévenir un ami de son retard | Texte prêt |
 | | | Régler le réveil pour le premier bus | Texte prêt |
 | | | Faire corriger une horloge arrêtée à l’accueil | Texte prêt |
