@@ -83,8 +83,15 @@ test('Chaque sous-thème FLE, chaque module de vérification EVA et chaque rubri
     for (const branch of topics) {
       for (const unit of branch.units) {
         const selection = { domain, topic:branch.topic, ids:[unit.id], seed:19 }
-        const series = await prepareSelection(access,selection)
+        const series = await prepareSelection(access,domain === 'logistique-eva'
+          ? { ...selection, evaKinds:['verification','maths','situation'] } : selection)
+        if (domain === 'logistique-eva') {
+          assert.equal(series.tasks.length, 2, unit.id)
+          for (const task of series.tasks) assert.ok(task.prompt && task.model, unit.id)
+        }
         if (domain.startsWith('fle-')) {
+          assert.ok(series.tasks.some(t => t.skill === 'PE' && t.prompt && t.model), unit.id)
+          assert.ok(series.tasks.some(t => t.skill === 'PO' && t.prompt && t.model), unit.id)
           const listening = await prepareSelection(access, { ...selection, listening: true })
           assert.ok(listening.questions.length, domain + ' ' + unit.id)
           const first = listening.questions[0]
@@ -100,6 +107,15 @@ test('Chaque sous-thème FLE, chaque module de vérification EVA et chaque rubri
         if (domain === 'logistique-pq') {
           assert.equal(series.questions.length,0)
           assert.ok(series.tasks[0].criteria.length && series.tasks[0].context && series.tasks[0].model)
+          assert.ok(series.tasks[0].actions.length)
+          for (const action of series.tasks[0].actions) {
+            assert.ok(action.text && action.image.alt)
+            assert.ok(require('node:fs').existsSync(root + '/public' + action.image.src), action.image.src)
+          }
+          const { copyWorksheet } = figaro('worksheet')
+          const { defaultPage } = load(root + '/src/math/catalog')
+          const saved = sheet([{ ...defaultPage(domain), topic:branch.topic, exerciseType:unit.id }])
+          assert.deepEqual(copyWorksheet(access, saved).tasks, series.tasks)
           assert.throws(() => selectedUnits(full, selection))
         } else {
           assert.ok(series.questions.length > 0, domain + ' ' + unit.id)
@@ -118,4 +134,33 @@ test('Chaque sous-thème FLE, chaque module de vérification EVA et chaque rubri
   assert.deepEqual(one.questions,pair.questions.slice(6))
   assert.throws(() => selectedUnits(access,{ ...both,ids:['log-cfc-307-verification'] }))
   assert.throws(() => selectedUnits(access,{ ...both,ids:[both.ids[0],both.ids[0]] }))
+})
+
+
+test('Les quatre compétences TCF gardent leurs supports et leurs réponses sous contrôle enseignant', async () => {
+  const { branches, prepareSelection } = figaro('programmes')
+  for (const domain of ['tcf-csc','tcf-cfr','tcf-b1']) {
+    const topics = branches(access,domain)
+    assert.equal(topics.length,4)
+    for (const { topic, units } of topics) {
+      let count = 0
+      for (const unit of units) {
+        const series = await prepareSelection(access,{ domain, topic, ids:[unit.id], seed:19 })
+        const key = domain + ' ' + unit.id + ' ' + JSON.stringify(series.issues)
+        if (!series.tasks.length && !series.questions.length) {
+          assert.ok(series.issues.some(issue => issue.reason.includes('Aucun exercice dans la banque')),key)
+          continue
+        }
+        count++
+        for (const task of series.tasks) {
+          assert.ok(task.model && task.prompt,key)
+          if (topic === 'tcf-co') assert.ok(task.images.length && task.audio.length,key)
+        }
+        if (topic === 'tcf-co') for (const q of series.questions) {
+          assert.ok(q.audio && q.group,key)
+        }
+      }
+      assert.ok(count, domain + ' ' + topic)
+    }
+  }
 })

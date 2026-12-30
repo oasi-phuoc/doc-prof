@@ -13,6 +13,7 @@ import type { BankCopy } from './programmes'
 import { checkpoint, checkpointKey, loadCheckpoint, saveCheckpoint, resumeGame, type Checkpoint, type Decision, type ResumeSource } from './checkpoint'
 import './figaro.css'
 
+const Workshop = lazy(() => import('./Workshop'))
 const MediaGate = lazy(() => import('./MediaGate'))
 const BankPicker = lazy(() => import('./BankPicker'))
 const SavedCopies = lazy(() => import('./SavedCopies'))
@@ -159,7 +160,7 @@ function Pilot({ chapters, scope }: { chapters: Chapter[]; scope: string }) {
   const choose = (next: Draft) => {
     const additions = draft?.questions.filter(q => q.unit === 'Questions ajoutées') ?? []
     if (draft && next.bank && screen === 'bankModify' && draft.bank?.domain === next.bank.domain &&
-      draft.bank.topic === next.bank.topic) {
+      draft.bank.topic === next.bank.topic && draft.bank.listening === next.bank.listening) {
       const previous = new Map(draft.questions.map(q => [q.origin?.id, q]))
       next.questions = [...next.questions.map(q => previous.get(q.origin?.id) ?? q), ...additions]
       next.modified = draft.modified
@@ -347,15 +348,9 @@ function Pilot({ chapters, scope }: { chapters: Chapter[]; scope: string }) {
     {screen === 'workshop' && draft && <>
       <div className="fg-row"><h1>Atelier guidé</h1><button onClick={() => setScreen('prepare')}>Retour</button></div>
       <p>Travaille avec l’enseignant. Cet atelier reste en dehors du score.</p>
-      {draft.tasks?.map((task, i) => <section className="fg-panel" key={i}>
-        <h2>{task.unit}</h2>
-        {task.context && <div className="fg-note fg-document">{task.context}</div>}
-        <p className="fg-document">{task.prompt}</p>
-        <details><summary>Voir le modèle après l’activité</summary>
-          <p className="fg-document">{task.model}</p>
-          <ul>{task.criteria?.map((text, j) => <li key={j}>{text}</li>)}</ul>
-        </details>
-      </section>)}
+      <Suspense fallback={<p role="status">Ouverture de l’atelier…</p>}>
+        <Workshop tasks={draft.tasks ?? []} />
+      </Suspense>
     </>}
     {(screen === 'theme' || screen === 'modify') &&
       <Picker choices={themes} previous={screen === 'modify' ? draft : undefined} done={choose}
@@ -393,7 +388,7 @@ function Pilot({ chapters, scope }: { chapters: Chapter[]; scope: string }) {
             Nouveau tirage <small>Seules les questions générées changent.</small></button>}
         </>}
         {draft.tasks && draft.tasks.length > 0 &&
-          <button onClick={() => setScreen('workshop')}>Atelier guidé · {draft.tasks.length} activité{draft.tasks.length > 1 ? 's' : ''}</button>}
+          <button onClick={() => guarded(async () => { if (await verify(draft)) setScreen('workshop') })}>Atelier guidé · {draft.tasks.length} activité{draft.tasks.length > 1 ? 's' : ''}</button>}
         {issues.length > 0 && <div className="fg-warn">
             <details><summary>À travailler à part · {issues.length}</summary>
               <ul>{issues.map((issue, i) => <li key={i}>{issue.source} · {issue.reason}</li>)}</ul>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { SafeImage } from '../components/Media'
+import { AudioPlayer, SafeImage } from '../components/Media'
 import type { Task } from './tasks'
 
 const skills = { PE: 'Production écrite', PO: 'Production orale', CE: 'Compréhension écrite' }
@@ -7,11 +7,23 @@ function Activity({ task }: { task: Task }) {
   const [index, setIndex] = useState(0)
   const steps = task.actions
   const current = steps?.[index]
+  const [listens, setListens] = useState<number[]>([])
   return <section className="fg-panel fg-workshop">
     <h2>{task.unit}{task.skill && ' · ' + skills[task.skill]}</h2>
     {task.context && <div className="fg-note fg-document">{task.context}</div>}
     <p className="fg-document">{task.prompt}</p>
-    {task.images?.map((image, i) => <SafeImage key={i} src={image} alt={'Support ' + (i + 1)} />)}
+    {task.audio?.map((src, i) => <div key={i}>
+      <p>Piste {i + 1}</p>
+      <AudioPlayer src={src} listens={listens[i] ?? 0} maxListens={2} onListenStarted={() => setListens(old => {
+        const next = [...old]
+        next[i] = (old[i] ?? 0) + 1
+        return next
+      })} />
+    </div>)}
+    {!!task.images?.length && <div className="fg-task-pictures">{task.images.map((image, i) => <div key={i}>
+      {task.labels?.[i] && <strong>{task.labels[i]}</strong>}
+      <SafeImage src={image} alt={'Support ' + (i + 1)} />
+    </div>)}</div>}
     {current && steps && <>
       <h3 aria-live="polite">Étape {index + 1} sur {steps.length}</h3>
       <SafeImage key={index} src={current.image.src} alt={current.image.alt} />

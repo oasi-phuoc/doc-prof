@@ -7,8 +7,11 @@ import { lessonB1 } from '@/fle/b1/programme'
 import { chapter, unitTitles } from '@/fle/dossier/parcours'
 import { questionsOf, readingBank } from '@/fle/lectures/bank'
 import { logistiqueModulesForKind, logistiqueTopics, logistiqueTypes } from '@/logistique/catalog'
-import { LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
-import { workSituationTasks } from '@/logistique-pq/work-situations'
+import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
+import { practicalTask, type Task } from './tasks'
+import { writingBank } from '@/fle/ecriture/bank'
+import { writing } from '@/fle/dossier/ecrits'
+import { courses } from '@/grammaire/theory/fle/course'
 import { defaultPage, exerciseTypeById, topicsForDomain, typesForTopic } from '@/math/catalog'
 import { createRng, shuffle } from '@/math/rng'
 import type { PageConfig } from '@/math/types'
@@ -21,10 +24,10 @@ import { allows, inventory, labels, type Access, type Subject } from './policy'
 import { copyWorksheet } from './worksheet'
 import type { FicheRecipe } from '@/fiches/recipe'
 
-export type Task = { unit: string; prompt: string; context?: string; model: string; criteria?: string[] }
+export type EvaKind = 'verification' | 'situation' | 'maths'
 type Unit = { id: string; name: string; page?: PageConfig; task?: Task; year?: number }
 type Branch = { domain: Subject; topic: string; name: string; units: Unit[] }
-export type Selection = { domain: Subject; topic: string; ids: string[]; seed: number; listening?: boolean }
+export type Selection = { domain: Subject; topic: string; ids: string[]; seed: number; listening?: boolean; evaKinds?: EvaKind[] }
 export type BankCopy = {
   title: string; chapter: Chapter; questions: Question[]; tasks: Task[]; issues: Issue[]
   ids: string[]; origin: 'bank'; bank: Selection
@@ -34,12 +37,10 @@ export function branches(access: Access, domain: Subject): Branch[] {
   if (!allows(access, { domain })) return []
   if (domain === 'logistique-pq') {
     return LOGISTIQUE_PQ_TOPICS.map(({ id, label }) => {
-      const sta = id.slice('logistique-pq-sta-'.length).toUpperCase() as keyof typeof workSituationTasks
-      const units = workSituationTasks[sta].map(task => ({
-        id: id + '-' + task.id, name: task.title,
-        task: { unit: task.title, prompt: task.summary, model: task.example, criteria: [...task.observed],
-          context: task.actions.map((action, index) => (index + 1) + '. ' + action.text.replaceAll('**', '')).join('\n\n') },
-      }))
+      const units = LOGISTIQUE_PQ_EXERCISE_TYPES.filter(type => type.topic === id).flatMap(type => {
+        const task = practicalTask(type.id)
+        return task ? [{ id: type.id, name: type.label, task }] : []
+      })
       return { domain, topic: id, name: label, units }
     })
   }
@@ -65,9 +66,9 @@ export function branches(access: Access, domain: Subject): Branch[] {
       const lesson = lessonB1(topic)
       units = lesson ? [{ id: topic, name: lesson.title }] : []
     } else if (domain === 'tcf-b1' || domain === 'tcf-cfr' || domain === 'tcf-csc') {
-      if (topic !== 'tcf-ce' && topic !== 'tcf-co') return []
+      if (!['tcf-ce', 'tcf-co', 'tcf-pe', 'tcf-po'].includes(topic)) return []
       const level = tpfNiveauxForDomain(domain)[0]
-      units = typesForTopic(topic).filter(type => /^tcf-(?:co|ce)-ex-\d+$/.test(type.id) &&
+      units = typesForTopic(topic).filter(type => /^tcf-(?:(?:co|ce|pe)-ex-\d+|po)$/.test(type.id) &&
         tcfSlotShownInMenu(type.id, level)).map(type => ({
         id: type.id, name: tcfMenuLabel(type.id, level) || type.label,
         page: { ...defaultPage(domain), topic, exerciseType: type.id, count: 1 },
@@ -112,7 +113,7 @@ function listeningDocument(unit: Unit, seed: number, used: Set<string>): Questio
   return []
 }
 
-function language(unit: Unit, domain: Subject, seed: number) {
+function language(unit: Unit, domain: Subject, seed: number, topic: string) {
   const questions: Question[] = []
   const tasks: Task[] = []
   const rng = createRng(seed ^ hash(unit.id))
@@ -136,8 +137,9 @@ function language(unit: Unit, domain: Subject, seed: number) {
       add('Quelle notion faut-il appliquer ? ' + phrase, [notion, ...b1.points.map(([n]) => n).filter(n => n !== notion)],
         'Observe le verbe et les repères de temps dans la phrase.', rule + ' Ici, on écrit « ' + answer + ' ».')
     }
-    tasks.push({ unit: unit.name, context: b1.document, prompt: b1.question, model: b1.answer },
-      { unit: unit.name, prompt: b1.writing, model: b1.model, criteria: [b1.check] })
+    tasks.push({ unit: unit.name, skill: 'CE', context: b1.document, prompt: b1.question, model: b1.answer },
+      { unit: unit.name, skill: 'PO', context: b1.goal, prompt: b1.roles.join('\n'), model: b1.check },
+      { unit: unit.name, skill: 'PE', prompt: b1.writing, model: b1.model, criteria: [b1.check] })
   } else {
     const readings = readingBank(unit.id)
     if (readings?.length) {
@@ -150,12 +152,29 @@ function language(unit: Unit, domain: Subject, seed: number) {
         add(prompt, [answer, a, b], hint, sentence.replace('~', answer), text)
       }
     }
+    const texts = writingBank(unit.id)
+    if (texts?.length) {
+      const [, context, , prompt, model] = texts[Math.abs(seed) % texts.length]
+      tasks.push({ unit: unit.name, skill: 'PE', context, prompt, model })
+    } else {
+      const course = courses.find(c => 'fle-' + c.id === topic)
+      if (course) {
+        const document = writing(course, unit.id, false)
+        tasks.push({ unit: unit.name, skill: 'PE', context: document.text, prompt: document.task, model: document.model })
+      }
+    }
+    if (unit.id === 'salutations') tasks.push({
+      unit: unit.name, skill: 'PO', context: 'Vous arrivez en classe le matin.',
+      prompt: 'Saluez votre professeur, puis un ami. Changez de rôle et recommencez.',
+      model: 'Bonjour, Madame ! Comment allez-vous ?\nSalut, Lucas ! Ça va ?',
+      criteria: ['Distinguer tu et vous.', 'Choisir une salutation adaptée à la personne et au moment.'],
+    })
     const lesson = chapter(unit.id)
     if (lesson) {
       if (!questions.length) for (const [prompt, answer, other] of lesson.exercises) {
         add(prompt, [answer, other], 'Rappelle-toi la règle de la leçon. ' + lesson.heading, lesson.rule)
       }
-      tasks.push({ unit: unit.name, context: lesson.situation, prompt: lesson.roles.join('\n'),
+      tasks.push({ unit: unit.name, skill: 'PO', context: lesson.situation, prompt: lesson.roles.join('\n'),
         model: lesson.example, criteria: [...lesson.check] })
     }
   }
@@ -173,6 +192,10 @@ export function selectedUnits(access: Access, { domain, topic, ids }: Selection)
 export async function prepareSelection(access: Access, selection: Selection): Promise<BankCopy> {
   const { domain, seed, ids, topic } = selection
   const { branch, units } = selectedUnits(access, selection)
+  const evaKinds = new Set(selection.evaKinds ?? ['verification'])
+  if (!evaKinds.size || [...evaKinds].some(k => !['verification', 'maths', 'situation'].includes(k))) {
+    throw Error('Choisis une activité du test.')
+  }
   await prepareDomains([domain])
   const name = units.length === 1 ? units[0].name : branch.name
   const title = labels[domain] + ' · ' + name
@@ -189,17 +212,29 @@ export async function prepareSelection(access: Access, selection: Selection): Pr
         questions.push(...document)
         continue
       }
-      const content = language(unit, domain, seed)
+      const content = language(unit, domain, seed, topic)
       questions.push(...content.questions)
       tasks.push(...content.tasks)
       continue
     }
     // Independent draws keep the same questions when a neighbouring unit is unchecked.
-    const recipe: FicheRecipe = { version: 1, pages: [unit.page], seed: (seed ^ hash(unit.id)) >>> 0,
+    const pages: PageConfig[] = []
+    if (domain === 'logistique-eva') {
+      const selected = logistiqueTypes.find(t => t.id === unit.id)!
+      for (const kind of ['verification', 'maths', 'situation'] as const) {
+        if (!evaKinds.has(kind)) continue
+        const type = logistiqueTypes.find(t => t.topic === topic && t.module === selected.module && t.kind === kind)
+        if (!type) { issues.push({ source: unit.name, reason: 'Activité indisponible · ' + kind }); continue }
+        pages.push(kind === 'verification' ? unit.page : { ...unit.page, exerciseType: type.id,
+          logistiquePresentation: undefined, count: 1 })
+      }
+    } else pages.push(unit.page)
+    const recipe: FicheRecipe = { version: 1, pages, seed: (seed ^ hash(unit.id)) >>> 0,
       institutional: {} as FicheRecipe['institutional'], evalMode: domain === 'logistique-eva',
       pointsPerQuestion: 1, libreMode: false, libreSnapshot: null }
     const copy = copyWorksheet(access, { id: unit.id, name, domains: [domain], updatedAt: '', createdAt: '', recipe })
-    for (const q of copy.questions) questions.push({ ...q, unit: unit.name })
+    for (const q of copy.questions) questions.push({ ...q, group: q.group && unit.id + '/' + q.group, unit: unit.name })
+    for (const t of copy.tasks) tasks.push({ ...t, unit: unit.name + ' · ' + t.unit })
     issues.push(...copy.source.issues.map(issue => ({ ...issue, source: unit.name + ' · ' + issue.source })))
   }
   return { origin: 'bank', title, chapter: { domain, topic, name, units: [] }, ids,

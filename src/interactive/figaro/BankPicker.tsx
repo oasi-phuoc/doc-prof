@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { labels, type Subject } from './catalog'
 import { allows } from './policy'
 import { access } from './library'
-import { branches, prepareSelection, type BankCopy, type Selection } from './programmes'
+import { branches, prepareSelection, type BankCopy, type EvaKind, type Selection } from './programmes'
 import { nextGameSeed } from '../game-run'
 
 export default function BankPicker({ previous, done, cancel }: {
@@ -16,16 +16,32 @@ export default function BankPicker({ previous, done, cancel }: {
   const branch = choices.find(c => c.topic === topic) ?? choices[0]
   const units = branch?.units ?? []
   const [listening, setListening] = useState(!!previous?.listening)
+  const eva = domain === 'logistique-eva'
+  const [year, setYear] = useState('')
+  const [diploma, setDiploma] = useState('')
+  const [kinds, setKinds] = useState<EvaKind[]>(previous?.evaKinds ?? ['verification'])
+  const options = [
+    ['verification', 'Vérification des connaissances'],
+    ['maths', 'Mathématiques'],
+    ['situation', 'Mises en situation'],
+  ] as const
   const pq = domain === 'logistique-pq'
   const [ids, check] = useState(previous?.ids ?? units.slice(0, pq ? 1 : undefined).map(u => u.id))
   const [search, filter] = useState('')
   const [busy, setBusy] = useState(false)
   const [failed, warn] = useState(false)
-  const visible = units.filter(u => u.name.toLocaleLowerCase('fr').includes(search.trim().toLocaleLowerCase('fr')))
+  const matchingBranches = choices.filter(branch => !eva || !diploma || branch.name.startsWith(diploma))
+  const byYear = units.filter(u => !year || String(u.year) === year)
+  const visible = byYear.filter(u => u.name.toLocaleLowerCase('fr').includes(search.trim().toLocaleLowerCase('fr')))
   function change(d: Subject, key?: string) {
     const topics = branches(rights, d)
     const next = topics.find(b => b.topic === key) ?? topics[0]
-    if (domain !== d) setListening(false)
+    if (domain !== d) {
+      setListening(false)
+      setDiploma('')
+      setKinds(['verification'])
+    }
+    setYear('')
     setDomain(d)
     setTopic(next?.topic)
     check(next?.units.slice(0, d === 'logistique-pq' ? 1 : undefined).map(u => u.id) ?? [])
@@ -37,7 +53,7 @@ export default function BankPicker({ previous, done, cancel }: {
     warn(false)
     try {
       const seed = previous?.domain === domain && previous.topic === topic ? previous.seed : nextGameSeed(0)
-      done(await prepareSelection(access(), { domain, topic, ids, seed, listening }))
+      done(await prepareSelection(access(), { domain, topic, ids, seed, listening, evaKinds: eva ? kinds : undefined }))
     } catch { warn(true) }
     finally { setBusy(false) }
   }
@@ -53,15 +69,37 @@ export default function BankPicker({ previous, done, cancel }: {
           <option value="ce">Lecture, langue et atelier guidé</option>
           <option value="co">Compréhension orale</option>
         </select></label>}
+        {eva && <label>Diplôme<select value={diploma} disabled={busy} onChange={e => {
+          setDiploma(e.target.value)
+          change(domain, choices.find(c => c.name.startsWith(e.target.value))?.topic)
+        }}>
+          <option value="">Tous les diplômes</option>
+          <option>AFP</option><option>CFC</option>
+        </select></label>}
+        {eva && <label>Année<select value={year} disabled={busy} onChange={e => {
+          setYear(e.target.value)
+          check(units.filter(u => !e.target.value || String(u.year) === e.target.value).map(u => u.id))
+        }}>
+          <option value="">Toutes les années</option>
+          {[...new Set(units.map(u => u.year))].sort().map(y => <option key={y}>{y}</option>)}
+        </select></label>}
         {branch && <label>{pq ? 'Poste' : 'Thème'}<select value={branch.topic} disabled={busy} onChange={e => change(domain, e.target.value)}>
-          {choices.map(c => <option key={c.topic} value={c.topic}>{c.name}</option>)}
+          {matchingBranches.map(c => <option key={c.topic} value={c.topic}>{c.name}</option>)}
         </select></label>}
       </div>
-      {domain === 'logistique-eva' && <p>Vérification des connaissances · QCM de six questions par module selon les disponibilités.</p>}
+      {eva && <fieldset>
+        <legend>Activités du test</legend>
+        <p>Par module, jusqu’à six QCM et une activité guidée de chaque type choisi, selon les disponibilités.</p>
+        {options.map(([id, label]) => <label key={id} className="fg-unit">
+          <input type="checkbox" disabled={busy} checked={kinds.includes(id)}
+            onChange={e => setKinds(e.target.checked ? [...kinds, id] : kinds.filter(k => k !== id))} />
+          {label}
+        </label>)}
+      </fieldset>}
       {pq && <p>Un poste et une tâche pratique à travailler avec l’enseignant, sans note automatique.</p>}
       {units.length > 4 && <label>Rechercher dans le thème<input type="search" value={search} onChange={e => filter(e.target.value)} /></label>}
       {!pq && <div className="fg-line">
-        <button disabled={busy} onClick={() => check(units.map(u => u.id))}>Tout sélectionner</button>
+        <button disabled={busy} onClick={() => check(byYear.map(u => u.id))}>Tout sélectionner</button>
         <button disabled={busy} onClick={() => check([])}>Tout retirer</button>
       </div>}
       {visible.map(u => <label className="fg-unit" key={u.id}>
@@ -73,7 +111,7 @@ export default function BankPicker({ previous, done, cancel }: {
       <div className="fg-row">
         <strong role="status">{busy ? 'Préparation…' : !visible.length ? 'Aucune rubrique trouvée.'
           : ids.length ? ids.length + (ids.length === 1 ? ' rubrique' : ' rubriques') : 'Coche au moins une rubrique.'}</strong>
-        <button disabled={busy || !ids.length} className="fg-primary" onClick={submit}>Préparer le jeu</button>
+        <button disabled={busy || !ids.length || (eva && !kinds.length)} className="fg-primary" onClick={submit}>Préparer le jeu</button>
       </div>
     </section>
   </>

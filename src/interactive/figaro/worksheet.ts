@@ -6,6 +6,9 @@ import { hash, canonicalJson, CONVERSION_VERSION } from '../domain/seeds'
 import type { Issue, Question as Original, Correction } from '../domain/types'
 import { invalidQuestion, labels, type Chapter, type Question } from './catalog'
 import { subject, type Access } from './policy'
+import { tcfTasks } from './tcf-tasks'
+import { tcfAudioSrc, tcfImageSrc } from '@/tcf/media'
+import { practicalTask, guidedTask, type Task } from './tasks'
 import { accessibleWorksheet } from './worksheet-access'
 
 export type Reference = {
@@ -20,6 +23,7 @@ export type WorksheetCopy = {
   title: string
   chapter: Chapter
   questions: Question[]
+  tasks: Task[]
   source: Reference
   ids: string[]
   origin: 'saved'
@@ -68,9 +72,18 @@ export function copyWorksheet(access: Access, sheet: SavedFiche, seed = sheet.re
   const domain = page.domain
   if (!subject(domain)) throw new Error('Domaine indisponible.')
   const chapter = { domain, topic: page.topic, name: labels[domain], units: [] }
-  const result = convertRecipe(recipe, sheet.name)
+  const workshops = new Map<number, Task[]>()
+  const result = convertRecipe(recipe, sheet.name, (block, page) => {
+    if (!recipe.pages[page].domain.startsWith('tcf-')) return false
+    if (block.items.some(item => item.libreError)) return false
+    const tasks = tcfTasks(block, recipe.imageOverrides)
+    if (!tasks.length) return false
+    workshops.set(page, [...workshops.get(page) ?? [], ...tasks])
+    return true
+  })
   const questions: Question[] = []
   const issues: Issue[] = []
+  const tasks: Task[] = []
   for (const [i, p] of recipe.pages.entries()) {
     const source = 'Page ' + (i + 1)
     if (!subject(p.domain)) {
@@ -78,27 +91,40 @@ export function copyWorksheet(access: Access, sheet: SavedFiche, seed = sheet.re
       continue
     }
     if (p.domain === 'logistique-pq') {
-      issues.push({ source, reason: 'Mission pratique à réaliser en entier avec l’enseignant.' })
+      const task = practicalTask(p.exerciseType, recipe.imageOverrides)
+      if (task) tasks.push(task)
+      else issues.push({ source, reason: 'Mission pratique indisponible.' })
       continue
     }
     const start = issues.length
-    const before = questions.length
+    const before = questions.length + tasks.length
+    tasks.push(...workshops.get(i) ?? [])
     issues.push(...result.issues.filter(issue => issue.source === source || issue.source.startsWith((i + 1) + '/')))
     for (const item of result.questions) {
       if (item.source.page !== i) continue
+      if (p.domain.startsWith('tcf-')) {
+        if (item.audio) item.audio = tcfAudioSrc(item.audio)
+        item.images = item.images.map(tcfImageSrc)
+        for (const choice of item.choices) if (choice.image) choice.image = tcfImageSrc(choice.image)
+      }
+      const task = guidedTask(item, result.corrections[item.id])
+      if (task) {
+        tasks.push(task)
+        continue
+      }
       const q = adapt(item, result.corrections[item.id])
       if (typeof q === 'string') {
         issues.push({ source: [i + 1, item.source.block + 1, item.source.item + 1].join('/'), reason: q })
       } else questions.push(q)
     }
-    if (questions.length === before && issues.length === start) issues.push({ source, reason: 'Support à travailler séparément.' })
+    if (questions.length + tasks.length === before && issues.length === start) issues.push({ source, reason: 'Support à travailler séparément.' })
   }
   return {
-    origin: 'saved', title: sheet.name, ids: [], chapter, questions,
+    origin: 'saved', title: sheet.name, ids: [], chapter, questions, tasks,
     source: {
       id: sheet.id, version: versionOf(sheet), seed,
       series: hash(canonicalJson([CONVERSION_VERSION, questions])),
-      redraw: recipe.pages.some(p => subject(p.domain) && [p, ...(p.extraBlocks ?? [])].some(b => !b.libreItems)),
+      redraw: domain !== 'logistique-pq' && recipe.pages.some(p => subject(p.domain) && [p, ...(p.extraBlocks ?? [])].some(b => !b.libreItems)),
       issues,
     },
   }

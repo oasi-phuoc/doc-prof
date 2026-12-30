@@ -9,6 +9,8 @@ export type Task = {
   model: string
   criteria?: string[]
   images?: string[]
+  labels?: string[]
+  audio?: string[]
   actions?: WorksheetDocument['actions']
   skill?: 'PE' | 'PO' | 'CE'
 }

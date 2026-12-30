@@ -128,3 +128,5 @@
 .fg-page .fg-picture { display: block; max-width: min(100%, 48rem); max-height: 21rem; object-fit: contain; margin: .5rem auto; }
 .fg-page .fg-choices .fg-picture { min-width: 0; max-width: calc(100% - 3.5rem); max-height: 11rem; }
 .fg-page .ci-audio audio { width: min(100%, 32rem); }
+.fg-workshop img { display: block; width: min(100%, 28rem); max-height: 26rem; object-fit: contain; margin: 1rem auto; }
+.fg-task-pictures { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }

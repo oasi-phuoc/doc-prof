@@ -4,7 +4,7 @@ import {phraseSentence,syntaxModel,interrogativePrefix} from '@/francais/phrase-
 import { buildPage } from '@/math/generate'
 import { createRng, shuffle, PAGE_SEED_STEP } from '@/math/rng'
 import type { FicheRecipe } from '@/fiches/recipe'
-import type { MathItem } from '@/math/types'
+import type { MathItem, WorksheetBlock } from '@/math/types'
 import type { TcfCadreQuestion, TcfSheetItem } from '@/tcf/types'
 import type { Choice, Game, Question } from './types'
 import { canonicalJson, deriveSeed, hash } from './seeds'
@@ -79,6 +79,7 @@ function record(value: unknown): Record<string, unknown> {
 export function convertRecipe(
   recipe: FicheRecipe,
   title = 'Séance collective',
+  handleWorkshop?: (block: WorksheetBlock, page: number, index: number) => boolean,
 ): Game {
   const game: Game = {
     id: `g${hash(canonicalJson(recipe))}`,
@@ -109,6 +110,7 @@ export function convertRecipe(
       )
       exerciseNo += page.blocks.length
       page.blocks.forEach((block, blockIndex) => {
+        if (handleWorkshop?.(block, pageIndex, blockIndex)) return
         const support = block.items.find((i) => i.tcf?.kind === 'support')?.tcf
         const exercise =
           support?.kind === 'support' ? support.exercise : undefined
@@ -438,7 +440,8 @@ export function convertRecipe(
               add(q, t.reponseModele ?? 'Production évaluée par l’enseignant.')
               return
             }
-            reject(`Format TCF « ${t.kind} » à adapter.`)
+            reject(t.kind === 'vide' ? 'Aucun exercice dans la banque pour cet emplacement et ce niveau.' :
+              `Format TCF « ${t.kind} » à adapter.`)
             return
           }
           if (
