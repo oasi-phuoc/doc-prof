@@ -121,7 +121,7 @@ export const toilette: Ecrit[] = [
   [
     "La trousse dans le car",
     "Vous avez laissé une trousse de toilette verte dans le car. Elle contient du savon et un peigne.",
-    "La compagnie retrouve deux trousses vertes. La tienne contient un peigne noir et un petit savon rond. Sur le côté, vous avez écrit les lettres N et B. La compagnie demande trois signes pour l’identifier.",
+    "La compagnie retrouve deux trousses vertes. La vôtre contient un peigne noir et un petit savon rond. Sur le côté, vous avez écrit les lettres N et B. La compagnie demande trois signes pour l’identifier.",
     "Décrivez la couleur et le contenu de la trousse perdue.",
     "Ma trousse de toilette est verte. Il y a un savon et un peigne dedans.",
     "Répondez à la compagnie avec les deux objets précis et le signe à l’extérieur. Demandez où récupérer la trousse.",
