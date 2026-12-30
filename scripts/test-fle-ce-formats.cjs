@@ -33,8 +33,10 @@ const firstIndex = {
   outilsBureau:36,
   'a1-l09':36,
   entreprise:36,
+  'a1-l10':39,
 }
 const topics = {
+  'a1-l10':/essai|essay|taille|cabine|pointure|vêtement|pantalon|chemise|bottes|chaussure|pull|robe|jupe|veste|manteau|blouse|ceinture|gant|bonnet|tee-shirt|t-shirt|costume|chapeau|short|casque|kimono|maillot|tenue|tablier|fermeture/iu,
   entreprise:/entreprise|bâtiment|usine|magasin|garage|travail|employé|réunion|bureau|chef|direction|équipe|service|atelier|formation|emploi|stage|stagiaire|livraison|fournisseur|réception|personnel|dépôt|responsable|client|stock|badge|cantine|caisse|commande|entretien|directrice/iu,
   'a1-l09':/collègue|travail|équipe|remplac|poste|responsable|caisse|chef|atelier|employé|service|bureau|vendeur|magasin|apprenti|accueil|formatrice|personnel|boutique|réunion|livraison|entreprise|nouvelle|dépôt|stagiaire/iu,
   outilsBureau:/ordinateur|bureau|écran|souris|clavier|câble|chargeur|tablette|téléphon|courriel|pièce jointe|imprim|photocop|trombone|casque|enveloppe|feutre|tableau|agenda|facture|calculatrice|papier|USB|fichier|dossier|stylo|classeur|crayon|copieur|prise|lampe|cartouche|touches|badge|affiche/iu,

@@ -39,6 +39,7 @@ import { quotidien } from './lectures/quotidien'
 import { outilsBureau } from './lectures/outilsBureau'
 import { collegues } from './lectures/a1-l09'
 import { entreprise } from './lectures/entreprise'
+import { essayage } from './lectures/a1-l10'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -136,6 +137,7 @@ const supplements:Record<string,Support[]> = {
   outilsBureau,
   'a1-l09': collegues,
   entreprise,
+  'a1-l10': essayage,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)
