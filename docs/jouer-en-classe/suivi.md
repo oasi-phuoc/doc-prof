@@ -1,6 +1,6 @@
 # Jouer en classe · Mise en œuvre et suivi
 
-[Retour au plan et aux maquettes](cahier-des-charges.md) · Audit de la branche principale au commit `275eb2df3`.
+[Retour au plan et aux maquettes](cahier-des-charges.md) · Audit de la branche principale au commit `1192cf897`.
 
 La proposition et sa maquette sont prêtes à discuter. **Aucune modification de l’application n’est livrée dans ce lot documentaire.** Le relevé décrit le code local. Il ne prouve ni l’activation des salles en production, ni les droits d’un compte particulier.
 
@@ -61,6 +61,26 @@ JS
 | Jeu de rôle, production écrite ou construction | Atelier, modèle et critères | Aucune note mécanique |
 | Théorie, guide, corrigé ou média privé | Ressource du professeur selon les droits | Exclu du tour et des points |
 
+## Sélection par thème ou module · Lots 01 à 04
+
+La première carte de l’accueil mène au même écran de préparation que les fiches et la création libre. Utiliser les données pédagogiques du générateur pour les menus et les données des exercices pour les questions. Le tableau des exemples dans la maquette est réservé à la démonstration.
+
+| Branche | Références du dépôt | Contrôle lors du raccordement |
+|---|---|---|
+| FLE | `src/math/catalog.ts`, `src/fle/activity-menu.ts`, `src/fle/dossier/parcours.ts`, `src/fle/b1/programme.ts` | Résoudre les thèmes accessibles puis les unités avec `unitTitles` et `unitFor`. Par exemple, `fle-a1-l01` regroupe `salutations`, `identite`, `nationalites` et `metiers`. Le numéro affiché ne se déduit pas de l’identifiant. La bibliothèque B1 transversale reste distincte d’une leçon. |
+| EVA | `src/logistique/catalog.ts`, `curriculum.generated.json`, `evaluation.ts` | À partir du diplôme autorisé, obtenir les modules compatibles avec `logistiqueModulesForKind`. Interroger le domaine source de la filière. Une lecture directe de `logistiqueModules('logistique-eva')` ne fournit pas la liste. Garder les codes sous forme de chaînes. Filtrer les types `verification`, `maths` et `situation` selon les droits. |
+| PQ | `src/logistique-pq/catalog.ts`, `work-situations.ts`, `src/logistique/domains.ts` | Vérifier `canAccessLogistiquePq` et les droits de la mission. Présenter les postes STA et leurs tâches. Aucun numéro de module EVA inventé. Conserver l’intégralité du scénario et le contexte de chaque décision. |
+| Algèbre et géométrie | `src/math/catalog.ts` | Lire `topicsForDomain` et `typesForTopic`. La comparaison courante rattache `nombres-comparer` à `comparaison`, même si une ancienne banque indique `nombres`. |
+| TCF et TCM | `src/tcf/catalog.ts`, `src/tcm-csc/catalog.ts`, `src/tcm-cfr/catalog.ts` | Conserver le domaine réel dans la clé. Un identifiant TCF identique peut désigner des exercices différents selon le test. Écarter les pages d’information et les activités non notables automatiquement du tirage à points. |
+
+**Règles de sélection à vérifier avant livraison**
+
+1. Enregistrer les clés de domaine, niveau ou parcours, diplôme si applicable, thème, unités et types. Changer de branche efface les filtres descendants devenus invalides. Une navigation annulée laisse la copie intacte. Appliquer la vérification des droits avant tout décompte.
+2. Unir uniquement les unités cochées. Écarter les doublons par identifiant de ressource, support et question. Un même énoncé sur deux documents différents ne suffit pas à identifier un doublon. Conserver une rubrique principale par question pour le bilan. Isoler les ajouts manuels.
+3. En cas de tirage partiel, répartir les places à tour de rôle entre les rubriques en respectant les groupes liés. Si la quantité empêche de couvrir les rubriques retenues, annoncer la difficulté et proposer un ajustement. Ne jamais remplir avec le thème voisin.
+4. Conserver le diagnostic par rubrique, le détail de la sélection, la série figée et le tirage. Réévaluer la compatibilité au changement de support ou de mode. Présenter tout changement de quantité avant lancement.
+5. Compter au bilan les questions distinctes présentées et celles à revoir par rubrique. Le total par rubrique concorde avec le bilan de partie. Une révision ne modifie pas le premier bilan.
+
 ## Plan de livraison
 
 Priorités **P0** pour le premier parcours utilisable, **P1** pour le périmètre complet, **P2** pour les extensions. À la fin de chaque lot, consigner les tests réellement exécutés et le commit dans la dernière colonne.
@@ -70,7 +90,7 @@ Priorités **P0** pour le premier parcours utilisable, **P1** pour le périmètr
 | 00 | P0 | — | Plan et maquette. Tester le parcours sans aide avec un enseignant et un apprenant. | Maquette vérifiée techniquement · essai en classe à faire |
 | 01 | P0 | 00 | Politique de domaines commune et inventaire actualisé. Prouver les refus par lien, import, reprise et compte restreint. | À faire |
 | 02 | P0 | 01 | Conversion fidèle d’une fiche et diagnostic. Comparer une sélection modifiée de 12 questions sur plusieurs pages avec son corrigé. | À faire |
-| 03 | P0 | 01, 02 | Accueil, préparation unique, reprise, création depuis banque et rédaction d’un QCM. Vérifier clavier, mobile et retour sans perte. | À faire |
+| 03 | P0 | 01, 02 | Accueil, choix par thème ou module, préparation unique, reprise, création depuis banque et rédaction d’un QCM. Vérifier clavier, mobile et retour sans perte. | À faire |
 | 04 | P0 | 02, 03 | Quiz au tableau et solo. Pilotes FLE A1 salutations, comparaison de nombres, figures, réception EVA. Valider un exercice par pilote et un bilan explicable. | À faire |
 | 05 | P0 | 04 | Figaro solo. Choix de mascotte, intentions, trois actions, indice, défaite, défi à reprendre, reprise, erreurs et questions non vues. | À faire |
 | 06 | P0 | 05 | Figaro collectif sur un écran. Vérifier le vote, la correction pilotée, le rôle des équipes et l’absence de résultat nominatif. | À faire |
@@ -110,10 +130,13 @@ Reprendre les tests existants dans `tests/interactive/`, en particulier `fiches-
 
 ## Preuves du lot 00
 
-La maquette couvre **sept séries fictives**. Elles contiennent six questions de FLE A1, trois pour chacun des quatre exemples Algèbre, Géométrie, TCF et TCM, six pour EVA et six pour PQ. Les trente questions permettent de tester l’interface. Elles ne modifient aucune banque de production.
+La maquette couvre **sept séries fictives**. Elles contiennent six questions de FLE A1, trois pour chacun des quatre exemples Algèbre, Géométrie, TCF et TCM, six pour EVA et six pour PQ. Le nouveau sélecteur en réemploie 24, complétées par 63 nouvelles questions. La maquette comporte donc 93 questions distinctes, dont 87 proposées par thème ou module. Les six questions du test mixte EVA restent groupées dans leur fiche. Elles ne modifient aucune banque de production.
 
-| Contrôle reproductible | Observation sur la V2 |
+| Contrôle reproductible | Observation sur la V2.1 |
 |---|---|
+| Sélecteur FLE | Faire connaissance donne 15 questions. L’identité seule en donne 3. Le passage à la famille donne 9 questions et remplace la sélection précédente. Vérifier aussi A2 et B1. |
+| Logistique | EVA 307 et 308 donnent 12 questions, puis 308 seul en donne 6. Une erreur volontaire au module 308 est reprise seule en révision. Le bilan initial est conservé. Le passage à PQ conserve la mission d’inventaire entière. |
+| Autres domaines | Tester les additions, le périmètre du carré et les deux tests CFR. Comparer les questions préparées à la branche sélectionnée. |
 | Affichage Chromium à 360, 390, 768, 1 200 et 1 366 px | Accueil, préparation, dialogue, édition, aperçu, changement de mode, pause et bilan. Aucun débordement horizontal sur les parcours testés. |
 | Question ajoutée dans la copie | Six deviennent sept. Figaro annonce 4 + 3. Changer de mode, revenir et annuler rétablit les six questions. |
 | Quiz de la classe et quiz individuel | Révélation par le professeur au tableau. Correction immédiate au premier choix en solo. Six cartes A–F distinctes en mode impression. |

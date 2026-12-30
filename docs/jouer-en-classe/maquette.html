@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>ClairFLE · Jouer en classe · Figaro · Maquette V2</title>
+    <title>ClairFLE · Jouer en classe · Figaro · Maquette V2.1</title>
     <style>
       * {
         box-sizing: border-box;
@@ -815,12 +815,152 @@
           height: 87mm;
         }
       }
+      .entry-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+      }
+      .entry-grid .choice {
+        flex-direction: column;
+        align-items: flex-start;
+        position: relative;
+        padding: 20px;
+        gap: 14px;
+      }
+      .entry-grid .tile {
+        width: 50px;
+        height: 50px;
+      }
+      .entry-grid i {
+        position: absolute;
+        right: 20px;
+        top: 24px;
+      }
+      .entry-grid strong {
+        font-size: 20px;
+      }
+      .entry-grid .choice:first-child {
+        border: 2px solid var(--ink);
+      }
+      .scope {
+        display: block;
+      }
+      .scope .tools {
+        gap: 12px;
+      }
+      .scope .tools button {
+        padding: 0 3px;
+      }
+      .units {
+        display: grid;
+        gap: 8px;
+      }
+      .pick-unit {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px;
+        background: #f5f4fa;
+        border: 1px solid transparent;
+        border-radius: 12px;
+        cursor: pointer;
+      }
+      .pick-unit:has(:checked) {
+        background: #f2edff;
+        border-color: #ddd3f5;
+      }
+      .pick-unit:not(:has(input)) {
+        cursor: default;
+      }
+      .pick-unit input {
+        width: 22px;
+        height: 22px;
+        min-height: 22px;
+        flex: none;
+        cursor: pointer;
+        accent-color: var(--ink);
+        margin: 0;
+      }
+      .pick-unit small {
+        margin-left: auto;
+        flex: none;
+        font-weight: 400;
+      }
+      .groups {
+        margin: 16px 0;
+      }
+      .groups > div {
+        font-size: 16px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .groups b {
+        color: var(--ink);
+        flex: none;
+      }
+      .filter-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .filter-grid label {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+      }
+      .filter-grid select {
+        cursor: pointer;
+        width: 100%;
+        min-width: 0;
+      }
+      .filter-grid label:has(#chapter) {
+        flex: 1.7;
+      }
+      .filter-grid select:focus-visible {
+        outline: 3px solid #008673;
+      }
+      @media (max-width: 950px) {
+        .entry-grid {
+          grid-template-columns: 1fr;
+        }
+        .entry-grid .choice {
+          flex-direction: row;
+          align-items: center;
+          padding: 15px;
+        }
+        .entry-grid .choice i {
+          position: static;
+        }
+        .filter-grid label:has(#chapter) {
+          flex-basis: 100%;
+          width: 100%;
+        }
+        .pick-unit {
+          flex-wrap: wrap;
+          padding: 12px;
+          gap: 8px;
+        }
+        .pick-unit span {
+          flex: 1;
+          min-width: 126px;
+        }
+        .pick-unit small {
+          font-size: 14px;
+        }
+        .groups > div {
+          flex-wrap: wrap;
+        }
+      }
     </style>
   </head>
   <body>
     <header>
       <nav>
-        <b>ClairFLE</b><span class="tag">Maquette V2</span><button data-do="home" id="home">Accueil</button>
+        <b>ClairFLE</b><span class="tag">Maquette V2.1</span><button data-do="home" id="home">Accueil</button>
       </nav>
     </header>
     <main></main>
@@ -1102,11 +1242,11 @@
             'Repère le jour de fermeture.',
           ],
           [
-            '« Rendez-vous au guichet à 8 h 15. » Où faut-il aller ?',
-            ['Au quai', 'Au café', 'Au guichet'],
+            '« Rendez-vous au guichet à 8 h 15. » À quelle heure faut-il venir ?',
+            ['À 8 h', 'À 8 h 50', 'À 8 h 15'],
             2,
-            'Le lieu annoncé est le guichet.',
-            'Cherche le lieu, puis vérifie l’heure.',
+            'Le rendez-vous est fixé à huit heures et quart.',
+            'Lis les chiffres après le mot « à ».',
           ],
         ],
         'TCM · Les suites': [
@@ -1169,6 +1309,878 @@
         .map((c, i) => '<div style="--paper:' + c + '">' + mark(i) + '</div>')
         .join('')
       const titles = Object.keys(banks)
+      // Exemples de la maquette uniquement. Les clés renvoient aux thèmes et unités du générateur.
+      const logExamples = {
+        304: [
+          [
+            'Sur une étiquette, quel mot désigne la personne qui reçoit le colis ?',
+            ['Expéditeur', 'Destinataire', 'Transporteur'],
+            1,
+            'Le destinataire reçoit le colis. L’expéditeur l’envoie.',
+            'Qui doit recevoir la livraison ?',
+          ],
+          [
+            'Quel document indique les articles que le fournisseur déclare livrer ?',
+            ['Le bon de livraison', 'Le plan de l’entrepôt', 'La liste des fournisseurs'],
+            0,
+            'Le bon de livraison indique les articles et les quantités annoncées.',
+            'Cherche le document qui accompagne les marchandises.',
+          ],
+          [
+            'Deux commandes du même client arrivent le même jour. Quelle information les distingue ?',
+            ['Le nom du client', 'La date de livraison', 'Le numéro de commande'],
+            2,
+            'Chaque commande a son propre numéro.',
+            'Le client et le jour sont les mêmes.',
+          ],
+          [
+            'Ton quai reçoit les colis pour Sion. L’étiquette indique Sierre. Que fais-tu avant de valider la réception ?',
+            [
+              'Je vérifie la destination avec le responsable.',
+              'Je remplace Sierre par Sion.',
+              'Je valide la livraison pour Sion.',
+            ],
+            0,
+            'La destination sur le colis est différente. Il faut la vérifier avant de valider.',
+            'Compare le nom des deux villes.',
+          ],
+          [
+            'Le bon annonce la référence P45. Tu lis P54 sur un carton. Quelle note est exacte ?',
+            [
+              'P45 sur le carton et P54 sur le bon.',
+              'P45 sur le bon et P54 sur le carton.',
+              'P54 sur le bon et sur le carton.',
+            ],
+            1,
+            'Le bon annonce P45. Le carton porte P54. Il faut signaler cette différence.',
+            'Lis d’abord le bon, puis l’étiquette.',
+          ],
+          [
+            'Tu dois retrouver le colis de la commande 816. Quelle étiquette choisis-tu ?',
+            ['Commande 861', 'Commande 618', 'Commande 816'],
+            2,
+            'Les trois chiffres de 816 sont dans le même ordre.',
+            'Compare les chiffres de gauche à droite.',
+          ],
+        ],
+        307: [
+          [
+            'Que peux-tu vérifier sans ouvrir un carton fermé ?',
+            [
+              'Le nombre exact de pièces à l’intérieur',
+              'Le fonctionnement de chaque article',
+              'L’état extérieur du carton',
+            ],
+            2,
+            'Tu peux voir si le carton est déchiré, mouillé ou écrasé.',
+            'Regarde ce qui est visible à l’arrivée.',
+          ],
+          [
+            'Quel détail permet de retrouver le colis abîmé dans un lot de cartons identiques ?',
+            ['La référence unique du colis', 'La couleur commune des cartons', 'Le nombre total de cartons'],
+            0,
+            'La référence unique permet de retrouver le bon colis dans le lot.',
+            'Cherche une information propre à un seul carton.',
+          ],
+          [
+            'Un indicateur de choc est déclenché sur une caisse. Que sais-tu avec certitude ?',
+            ['Tout le contenu est cassé.', 'L’indicateur a signalé un choc.', 'Le contenu est intact.'],
+            1,
+            'Le signal justifie un contrôle. Il ne suffit pas pour connaître l’état du contenu.',
+            'Distingue le signal de l’état réel des articles.',
+          ],
+          [
+            'Le coin du carton B4 est mouillé. Le carton reste fermé. Quel constat écris-tu ?',
+            [
+              'Les pièces de B4 sont à jeter.',
+              'Le conducteur a mouillé B4.',
+              'Un coin du carton B4 est mouillé.',
+            ],
+            2,
+            'Tu notes le défaut visible et le numéro du carton. La cause reste inconnue.',
+            'Écris seulement ce que tu vois.',
+          ],
+          [
+            'Le colis R8 est écrasé. Le responsable demande une photo qui identifie le colis et le défaut. Que photographies-tu ?',
+            ['L’étiquette R8 et la partie écrasée', 'L’étiquette R8 seule', 'La partie écrasée seule'],
+            0,
+            'La photo doit montrer quel colis est concerné et où il est abîmé.',
+            'Relis les deux éléments demandés.',
+          ],
+          [
+            'Un carton est déchiré. Le site exige un contrôle avant sa mise en stock. Quelle action respecte cette règle ?',
+            [
+              'Je le range avec les cartons acceptés.',
+              'Je le signale et le garde en attente du contrôle.',
+              'Je le prépare pour une commande.',
+            ],
+            1,
+            'Le carton doit attendre la décision du responsable avant d’être utilisé.',
+            'Quelle étape est obligatoire avant le rangement ?',
+          ],
+        ],
+        308: [
+          [
+            'Le bon indique une quantité en pièces. Tu as compté des cartons. Que faut-il faire avant de comparer ?',
+            [
+              'Comparer le nombre de cartons au nombre de pièces.',
+              'Déterminer combien de pièces contiennent les cartons.',
+              'Comparer le poids des cartons au nombre de pièces.',
+            ],
+            1,
+            'Les deux quantités doivent être exprimées en pièces.',
+            'Vérifie l’unité sur le bon.',
+          ],
+          [
+            'Lors d’une pesée, que désigne la tare ?',
+            ['La masse de l’emballage vide', 'La masse du contenu seul', 'La masse de l’ensemble fermé'],
+            0,
+            'La tare correspond à l’emballage vide. On la retire pour obtenir la masse du contenu.',
+            'Imagine le carton une fois les articles retirés.',
+          ],
+          [
+            'Tu connais la masse totale de vis identiques, sans emballage. Quelle donnée te manque pour calculer leur nombre ?',
+            ['La longueur du carton', 'Le prix des vis', 'La masse d’une vis'],
+            2,
+            'En divisant la masse totale des vis par celle d’une vis, tu obtiens leur nombre.',
+            'Quelle mesure peux-tu faire sur une seule vis ?',
+          ],
+          [
+            'Tu comptes 5 boîtes de 8 stylos chacune. Combien de stylos as-tu reçus ?',
+            ['13 stylos', '40 stylos', '48 stylos'],
+            1,
+            '5 × 8 = 40. Les cinq boîtes contiennent 40 stylos.',
+            'Chaque boîte contient le même nombre de stylos.',
+          ],
+          [
+            'Le bon annonce 60 pièces. Tu en comptes 54. Combien de pièces manquent ?',
+            ['6 pièces', '14 pièces', '114 pièces'],
+            0,
+            '60 − 54 = 6. Il manque 6 pièces.',
+            'Retire la quantité comptée de la quantité prévue.',
+          ],
+          [
+            'Un carton plein pèse 900 g. Le carton vide pèse 100 g. Combien pèse le contenu seul ?',
+            ['1 000 g', '900 g', '800 g'],
+            2,
+            '900 g − 100 g = 800 g. Le contenu pèse 800 g.',
+            'Retire le poids de l’emballage.',
+          ],
+        ],
+        sta2: {
+          title: 'Logistique PQ · L’inventaire des lampes',
+          context:
+            'Tu contrôles les lampes L5 à la place B2. L’écran indique 24 lampes. Compte en pièces. En cas d’écart, le site exige un deuxième comptage avant le signalement au responsable.',
+          bank: [
+            [
+              'À la place B2, tu trouves 2 boîtes ouvertes de lampes L5. Que notes-tu sur la feuille de comptage ?',
+              ['Le nombre de boîtes', 'Le nombre de lampes L5 comptées', 'La quantité annoncée à l’écran'],
+              1,
+              'La consigne demande de compter les lampes une par une.',
+              'Relis l’unité demandée pour l’inventaire.',
+            ],
+            [
+              'Tu comptes 22 lampes L5 à la place B2. L’écran en indique 24. Que fais-tu maintenant ?',
+              [
+                'Je remplace 24 par 22 à l’écran.',
+                'Je valide les 24 lampes.',
+                'Je recompte les lampes L5 à la place B2.',
+              ],
+              2,
+              'Les deux quantités sont différentes. Le site demande de compter une deuxième fois.',
+              'Relis la règle prévue en cas d’écart.',
+            ],
+            [
+              'Le deuxième comptage confirme 22 lampes L5 au lieu de 24. Quel message envoies-tu au responsable ?',
+              [
+                'B2, lampes L5. 22 comptées deux fois, 24 à l’écran. Il en manque 2.',
+                'B2, lampes L5. 24 comptées, 22 à l’écran. Il y en a 2 de trop.',
+                'B2, lampes L5. 24 comptées, aucun écart.',
+              ],
+              0,
+              'Le message indique la place, la référence, les deux quantités et l’écart constaté.',
+              'Distingue le nombre compté de celui affiché.',
+            ],
+          ],
+        },
+      }
+
+      const unit = (id, name, items) => ({ id, name, items })
+      const topic = (id, name, units, context = '') => ({ id, name, units, context })
+      const curricula = [
+        {
+          label: 'FLE',
+          area: 0,
+          filter: 'Niveau',
+          item: 'Sous-thèmes',
+          levels: {
+            A1: [
+              topic('fle-a1-l01', 'Faire connaissance', [
+                unit('salutations', 'Les salutations', fle),
+                unit('identite', 'L’identité', [
+                  [
+                    'Sur le badge, tu lis « Prénom : Nora · Nom : Martin ». Quel est le nom de famille ?',
+                    ['Nora', 'Martin', 'Nora Martin'],
+                    1,
+                    'Martin est le nom de famille. Nora est le prénom.',
+                    'Regarde le mot après « Nom ».',
+                  ],
+                  [
+                    '« Quel âge as-tu ? » Quelle réponse convient ?',
+                    ['J’ai 23 ans.', 'Je suis à Sion.', 'Je m’appelle Ali.'],
+                    0,
+                    'Pour dire son âge, on utilise le verbe avoir.',
+                    'Cherche une durée en années.',
+                  ],
+                  [
+                    'Lina habite à Genève. Que répond-elle à « Où habitez-vous ? »',
+                    ['Je suis Lina.', 'J’ai 34 ans.', 'J’habite à Genève.'],
+                    2,
+                    'On demande le lieu où vit Lina.',
+                    'Le mot « où » indique un lieu.',
+                  ],
+                ]),
+                unit('nationalites', 'Les nationalités', [
+                  [
+                    'Complète cette phrase. « Je viens … Portugal. »',
+                    ['de', 'du', 'd’'],
+                    1,
+                    'On dit « le Portugal » et « je viens du Portugal ».',
+                    'Le nom du pays est masculin.',
+                  ],
+                  [
+                    'Sara est née en Italie. Elle a la nationalité …',
+                    ['italienne', 'italien', 'italiens'],
+                    0,
+                    '« Nationalité » est féminin singulier. On écrit « italienne ».',
+                    'Regarde le genre du mot « nationalité ».',
+                  ],
+                  [
+                    '« Tu viens … Espagne ? » Choisis la forme correcte.',
+                    ['du', 'de', 'd’'],
+                    2,
+                    'On dit « d’Espagne » devant la voyelle.',
+                    'Écoute le premier son du nom du pays.',
+                  ],
+                ]),
+                unit('metiers', 'Les métiers', [
+                  [
+                    'Noé prépare du pain dans une boulangerie. Quel est son métier ?',
+                    ['Infirmier', 'Boulanger', 'Facteur'],
+                    1,
+                    'Le boulanger fabrique le pain.',
+                    'Pense au nom du magasin.',
+                  ],
+                  [
+                    'Le métier de Lina est de soigner les patients à l’hôpital. Elle est …',
+                    ['coiffeuse', 'fleuriste', 'infirmière'],
+                    2,
+                    'Une infirmière donne des soins aux patients.',
+                    'Elle travaille dans la santé.',
+                  ],
+                  [
+                    '« Marc est vendeur. Aïcha fait le même métier. » Complète « Aïcha est … »',
+                    ['vendeuse', 'vente', 'vendeur'],
+                    0,
+                    'Le féminin de « vendeur » est « vendeuse ».',
+                    'Cherche le métier au féminin.',
+                  ],
+                ]),
+              ]),
+              topic('fle-a1-l02', 'Parler de sa famille', [
+                unit('a1-l02', 'La famille', [
+                  [
+                    'Paul et moi avons les mêmes parents. Paul est mon …',
+                    ['père', 'frère', 'fils'],
+                    1,
+                    'Paul est le fils de mes parents. C’est mon frère.',
+                    'Nous sommes les enfants des mêmes parents.',
+                  ],
+                  [
+                    'Complète « Voici … sœur. »',
+                    ['mon', 'mes', 'ma'],
+                    2,
+                    '« Sœur » est un nom féminin singulier. On dit « ma sœur ».',
+                    'Il y a une seule sœur.',
+                  ],
+                  [
+                    'Ma mère a un fils et une fille. Je suis son fils. Qui est sa fille pour moi ?',
+                    ['Ma sœur', 'Ma mère', 'Ma fille'],
+                    0,
+                    'Nous avons la même mère. Sa fille est ma sœur.',
+                    'Nous sommes de la même génération.',
+                  ],
+                ]),
+                unit('etatCivil', 'La situation familiale', [
+                  [
+                    '« Samir et Noémie se sont mariés hier. » Aujourd’hui, ils sont …',
+                    ['célibataires', 'mariés', 'divorcés'],
+                    1,
+                    'Ils se sont mariés. Ils sont mariés.',
+                    'Quel événement ont-ils célébré ?',
+                  ],
+                  [
+                    'Léa a divorcé. Elle ne s’est pas remariée. Quel mot décrit sa situation ?',
+                    ['Mariée', 'Veuve', 'Divorcée'],
+                    2,
+                    'Après son divorce, Léa est divorcée.',
+                    'Cherche le mot de la famille de « divorce ».',
+                  ],
+                  [
+                    '« Je n’ai jamais été marié. » Sur le formulaire, que choisir ?',
+                    ['Célibataire', 'Divorcé', 'Veuf'],
+                    0,
+                    'Pour l’état civil, une personne qui ne s’est jamais mariée est célibataire.',
+                    'Les deux autres situations supposent un mariage passé.',
+                  ],
+                ]),
+                unit('parente', 'La famille élargie', [
+                  [
+                    'Ma mère a un frère. Pour moi, il est …',
+                    ['mon oncle', 'mon père', 'mon fils'],
+                    0,
+                    'Le frère de ma mère est mon oncle.',
+                    'Il est de la génération de ma mère.',
+                  ],
+                  [
+                    'La fille de ma tante est …',
+                    ['ma mère', 'ma grand-mère', 'ma cousine'],
+                    2,
+                    'Les enfants de ma tante sont mes cousins et mes cousines.',
+                    'Elle est de ma génération.',
+                  ],
+                  [
+                    'Le père de mon père est …',
+                    ['mon frère', 'mon grand-père', 'mon neveu'],
+                    1,
+                    'Le père d’un parent est un grand-père.',
+                    'Remonte de deux générations.',
+                  ],
+                ]),
+              ]),
+            ],
+            A2: [
+              topic('fle-a2-l01', 'Je préfère acheter un lave-linge d’occasion.', [
+                unit('a2-l01', 'Comparer deux offres', [
+                  [
+                    'L’appareil A coûte 280 francs. Le B coûte 320 francs. Quelle phrase est juste ?',
+                    ['A est plus cher.', 'Les prix sont égaux.', 'A est moins cher.'],
+                    2,
+                    '280 est inférieur à 320. A est moins cher.',
+                    'Compare les deux prix.',
+                  ],
+                  [
+                    'Deux machines lavent chacune 7 kg. La première lave … de linge que la seconde.',
+                    ['autant', 'moins', 'plus'],
+                    0,
+                    'Quand les quantités sont égales, on dit « autant de ».',
+                    'Les deux poids sont identiques.',
+                  ],
+                  [
+                    '« Lave-linge d’occasion, livré gratuitement. » Que dit cette annonce ?',
+                    ['Le lave-linge est neuf.', 'La livraison est comprise.', 'La machine est gratuite.'],
+                    1,
+                    'Seul le transport est gratuit.',
+                    'Quel service est offert ?',
+                  ],
+                ]),
+                unit('achatA2', 'Acheter en magasin', [
+                  [
+                    'Tu veux connaître la durée de la garantie. Que demandes-tu ?',
+                    ['Combien de temps est-il garanti ?', 'Quel est son prix ?', 'Où est la caisse ?'],
+                    0,
+                    '« Combien de temps » permet de demander une durée.',
+                    'Tu cherches une durée.',
+                  ],
+                  [
+                    '« Livraison sous cinq jours. » Quand le magasin promet-il de livrer ?',
+                    ['Après cinq semaines', 'Uniquement le cinquième jour', 'Dans les cinq jours'],
+                    2,
+                    'Le magasin annonce un délai maximal de cinq jours.',
+                    'Cinq jours est la limite annoncée.',
+                  ],
+                  [
+                    '« Modèle épuisé. » Que signifie cette indication en magasin ?',
+                    ['Le prix baisse.', 'Ce modèle n’est plus en stock.', 'Le modèle est abîmé.'],
+                    1,
+                    'Un produit épuisé est indisponible.',
+                    'Pense à la quantité disponible.',
+                  ],
+                ]),
+                unit('paiementA2', 'Choisir un moyen de paiement', [
+                  [
+                    'La vendeuse demande « Par carte ou en espèces ? » Tu as des billets. Que réponds-tu ?',
+                    ['En espèces.', 'Par carte.', 'Par virement.'],
+                    0,
+                    'Les billets et les pièces sont des espèces.',
+                    'Tu paies avec de l’argent liquide.',
+                  ],
+                  [
+                    '« Paiement en trois fois. » Quelle est l’offre ?',
+                    ['Trois produits offerts', 'Un seul paiement', 'Trois paiements séparés'],
+                    2,
+                    'Le montant est réparti sur trois paiements.',
+                    'Repère le nombre de versements.',
+                  ],
+                  [
+                    'Tu veux payer plus tard sur facture. Que demandes-tu ?',
+                    [
+                      'Je peux essayer la machine ?',
+                      'Est-ce possible de recevoir une facture à payer ?',
+                      'Est-ce le dernier modèle ?',
+                    ],
+                    1,
+                    'Une facture à payer permet de régler l’achat selon le délai indiqué.',
+                    'Tu veux recevoir un document pour régler ton achat.',
+                  ],
+                ]),
+              ]),
+            ],
+            B1: [
+              topic('fle-b1-l01', 'Les souvenirs et les récits', [
+                unit('fle-b1-l01', 'Les souvenirs et les récits', [
+                  [
+                    '« Quand j’étais enfant, je … souvent au lac. » Quel verbe exprime l’habitude passée ?',
+                    ['irai', 'allais', 'vais'],
+                    1,
+                    'L’imparfait « allais » présente une habitude dans le passé.',
+                    'Le mot « souvent » marque une répétition.',
+                  ],
+                  [
+                    '« Je dormais quand le téléphone a sonné. » Quel événement interrompt l’autre ?',
+                    ['Le sommeil', 'Le réveil programmé', 'La sonnerie du téléphone'],
+                    2,
+                    'La sonnerie interrompt le sommeil déjà en cours.',
+                    'Repère l’événement ponctuel.',
+                  ],
+                  [
+                    '« D’abord, nous avons pris le bus. …, nous avons marché jusqu’au lac. » Quel mot indique la suite ?',
+                    ['Ensuite', 'Autrefois', 'Pourtant'],
+                    0,
+                    '« Ensuite » indique l’étape suivante du récit.',
+                    'Cherche un mot qui ordonne les actions.',
+                  ],
+                ]),
+              ]),
+            ],
+          },
+        },
+        {
+          label: 'Logistique',
+          area: 5,
+          filter: 'Parcours',
+          item: 'Modules',
+          levels: {
+            EVA: [
+              topic('300', '300 · Procurement Management', [
+                unit('304', '304 · L’identification de la livraison', logExamples[304]),
+                unit('307', '307 · Contrôle sommaire et traitement des dommages', logExamples[307]),
+                unit('308', '308 · Les contrôles de quantités', logExamples[308]),
+              ]),
+            ],
+            PQ: [
+              topic(
+                'sta1',
+                'STA I · Réception des marchandises',
+                [unit('c17', 'La palette abîmée', banks[examples.pq.title])],
+                examples.pq.context,
+              ),
+              topic(
+                'sta2',
+                'STA II · Gestion des marchandises',
+                [unit('lampes', 'L’inventaire des lampes', logExamples.sta2.bank)],
+                logExamples.sta2.context,
+              ),
+            ],
+          },
+        },
+        {
+          label: 'Algèbre',
+          area: 1,
+          item: 'Exercices',
+          levels: {
+            Algèbre: [
+              topic('comparaison', 'Comparaison', [unit('nombres-comparer', 'Comparer', banks[titles[1]])]),
+              topic('addition', 'Additions', [
+                unit('addition-ligne', 'En ligne', [
+                  [
+                    'Combien font 18 + 7 ?',
+                    ['24', '25', '26'],
+                    1,
+                    '18 + 2 = 20, puis 20 + 5 = 25.',
+                    'Complète la dizaine.',
+                  ],
+                  [
+                    'Combien font 36 + 14 ?',
+                    ['50', '40', '51'],
+                    0,
+                    '36 + 10 = 46, puis 46 + 4 = 50.',
+                    'Ajoute les dizaines puis les unités.',
+                  ],
+                  [
+                    'Combien font 27 + 35 ?',
+                    ['52', '62', '72'],
+                    1,
+                    '27 + 30 = 57, puis 57 + 5 = 62.',
+                    'Ajoute 30 puis 5.',
+                  ],
+                ]),
+              ]),
+            ],
+          },
+        },
+        {
+          label: 'Géométrie',
+          area: 2,
+          item: 'Exercices',
+          levels: {
+            Géométrie: [
+              topic('figures', 'Formes', [unit('figures-nommer', 'Nommer des figures', banks[titles[2]])]),
+              topic('perimetres', 'Périmètres', [
+                unit('perimetres-carre', 'Carré', [
+                  [
+                    'Un carré a un côté de 6 cm. Quel est son périmètre ?',
+                    ['12 cm', '36 cm', '24 cm'],
+                    2,
+                    '4 × 6 cm = 24 cm.',
+                    'Compte les quatre côtés.',
+                  ],
+                  [
+                    'Un carré a un côté de 9 m. Quel est son périmètre ?',
+                    ['36 m', '18 m', '81 m'],
+                    0,
+                    '4 × 9 m = 36 m.',
+                    'Ajoute quatre fois la longueur du côté.',
+                  ],
+                  [
+                    'Une nappe carrée mesure 50 cm de côté. Quelle longueur de ruban faut-il pour en faire le tour ?',
+                    ['100 cm', '200 cm', '250 cm'],
+                    1,
+                    '4 × 50 cm = 200 cm.',
+                    'Le tour du carré est son périmètre.',
+                  ],
+                ]),
+              ]),
+            ],
+          },
+        },
+        {
+          label: 'TCF',
+          area: 3,
+          filter: 'Test',
+          item: 'Exercices',
+          levels: {
+            CSC: [
+              topic('tcf-ce', 'Compréhension écrite', [
+                unit('tcf-ce-ex-2', 'S’orienter, temps', banks[titles[3]]),
+              ]),
+            ],
+            CFR: [
+              topic('tcf-ce', 'Compréhension écrite', [
+                unit('tcf-ce-ex-4', 'S’informer', [
+                  [
+                    '« En cas de retard, prévenez le secrétariat. » Votre bus est bloqué. Que devez-vous faire ?',
+                    ['Appeler le secrétariat', 'Attendre le lendemain', 'Rentrer chez vous'],
+                    0,
+                    'L’avis demande de signaler le retard.',
+                    'Cherchez qui doit être informé.',
+                  ],
+                  [
+                    '« Piscine ouverte du mardi au samedi inclus. » Quel jour peut-on nager ?',
+                    ['Dimanche', 'Lundi', 'Samedi'],
+                    2,
+                    'Le samedi est compris dans les jours d’ouverture.',
+                    'Le mot « inclus » compte le dernier jour.',
+                  ],
+                  [
+                    '« Les inscriptions se font exclusivement en ligne. » Comment envoyer la demande ?',
+                    ['Par la poste', 'Sur Internet', 'Au guichet'],
+                    1,
+                    'Exclusivement signifie « uniquement ».',
+                    'Repérez le moyen indiqué.',
+                  ],
+                ]),
+              ]),
+            ],
+          },
+        },
+        {
+          label: 'TCM',
+          area: 4,
+          filter: 'Test',
+          item: 'Exercices',
+          levels: {
+            CSC: [
+              topic('tcm-csc-test', 'Test CSC', [
+                unit('tcm-csc-ex04', 'Suites avec indication', banks[titles[4]]),
+              ]),
+            ],
+            CFR: [
+              topic('tcm-cfr-test', 'Test CFR', [
+                unit('tcm-cfr-ex04', 'Comparer des décimaux', [
+                  [
+                    'Complète 2,5 … 2,05.',
+                    ['<', '=', '>'],
+                    2,
+                    '2,50 est supérieur à 2,05.',
+                    'Écris les deux nombres avec deux chiffres après la virgule.',
+                  ],
+                  [
+                    'Complète 0,8 … 0,80.',
+                    ['=', '>', '<'],
+                    0,
+                    'Ajouter un zéro à droite de 8 après la virgule ne change pas la valeur.',
+                    'Écris 0,8 en centièmes.',
+                  ],
+                  [
+                    'Complète 4,09 … 4,9.',
+                    ['>', '<', '='],
+                    1,
+                    '4,09 est inférieur à 4,90.',
+                    'Compare les dixièmes.',
+                  ],
+                ]),
+              ]),
+            ],
+          },
+        },
+      ]
+
+      // Le sélecteur conserve uniquement des clés. Une modification ne touche à la copie
+      // de jeu qu'après validation. Pour un cas pratique, le contexte reste indivisible.
+      let filters,
+        refining = false
+      function branch() {
+        const subject = curricula[filters.subject]
+        const levels = subject.levels
+        const chapters = levels[filters.level]
+        return { subject, levels, chapters, chapter: chapters[filters.chapter] }
+      }
+      function selectTopic(subject, level, chapter = 0) {
+        const levels = curricula[subject].levels
+        level = level || Object.keys(levels)[0]
+        const units = levels[level][chapter].units
+        filters = { subject, level, chapter, keys: units.map((u) => u.id) }
+      }
+      function filterHeader() {
+        const { subject, chapter } = branch()
+        const name =
+          filters.level === subject.label || subject.label === 'TCM'
+            ? subject.label
+            : subject.label + ' ' + filters.level
+        if (filters.level === 'EVA')
+          return name + (filters.keys.length === 1 ? ' · Module ' : ' · Modules ') + filters.keys.join(', ')
+        return name + ' · ' + chapter.name
+      }
+      function filterChoices(id, label, options, current) {
+        return (
+          '<label>' +
+          label +
+          '<select id="' +
+          id +
+          '">' +
+          options
+            .map(
+              ([k, v]) =>
+                '<option value="' + k + '" ' + (current === k ? 'selected' : '') + '>' + esc(v) + '</option>',
+            )
+            .join('') +
+          '</select></label>'
+        )
+      }
+      function filterPage(focus) {
+        view = 'topics'
+        const { subject, levels, chapters, chapter } = branch()
+        const pq = filters.level === 'PQ',
+          eva = filters.level === 'EVA',
+          several = chapter.units.length > 1
+        const fields =
+          filterChoices(
+            'subject',
+            'Matière',
+            curricula.map((s, i) => [i, s.label]),
+            filters.subject,
+          ) +
+          (subject.filter
+            ? filterChoices(
+                'level',
+                subject.filter,
+                Object.keys(levels).map((v) => [v, v]),
+                filters.level,
+              )
+            : '') +
+          (chapters.length > 1
+            ? filterChoices(
+                'chapter',
+                pq ? 'Poste de travail' : 'Thème',
+                chapters.map((v, i) => [i, v.name]),
+                filters.chapter,
+              )
+            : '')
+        const options = chapter.units
+          .map(
+            (u) =>
+              '<label class="pick-unit">' +
+              (several
+                ? '<input type="checkbox" name="unit" value="' +
+                  u.id +
+                  '" ' +
+                  (filters.keys.includes(u.id) ? 'checked' : '') +
+                  '>'
+                : '') +
+              '<span>' +
+              esc(u.name) +
+              '</span><small>' +
+              questionsFor([u]).questions.filter((q) => q[5]).length +
+              (pq ? ' étapes' : ' questions') +
+              '</small></label>',
+          )
+          .join('')
+        show(
+          head(
+            mode() + ' · Séries de démonstration',
+            'Par thème ou module',
+            button('back-topics', 'Retour'),
+          ) +
+            '<div class="filter-grid">' +
+            fields +
+            '</div>' +
+            '<div class="launch space"><section class="box scope"><p class="label">' +
+            (pq ? 'Situation pratique' : eva ? 'Modules · AFP et CFC · 1ʳᵉ année' : subject.item) +
+            '</p><h2>' +
+            esc(chapter.name) +
+            '</h2>' +
+            (several
+              ? '<div class="tools">' +
+                button('all-units', 'Tout sélectionner', 'plain') +
+                button('none-units', 'Tout retirer', 'plain') +
+                '</div>'
+              : '') +
+            '<div class="units">' +
+            options +
+            '</div>' +
+            (pq
+              ? '<p class="pale space">' +
+                esc(chapter.context) +
+                '</p><p class="muted">La mission se joue dans l’ordre, du début à la fin.</p>'
+              : '') +
+            '</section><aside class="box stack"><h2>Ma sélection</h2><div id="selected" aria-live="polite"></div>' +
+            button('prepare-topics', refining ? 'Actualiser la série' : 'Préparer le jeu', 'primary big') +
+            '<small>Choisis ensuite le quiz ou Figaro. Tu pourras encore ajuster ta sélection.</small></aside></div>',
+        )
+        updateCount()
+        if (focus) document.getElementById(focus)?.focus()
+      }
+      function syncUnits() {
+        filters.keys = Array.from(main.querySelectorAll('input[name=unit]:checked'), (box) => box.value)
+        updateCount()
+      }
+      function selectedUnits() {
+        return branch().chapter.units.filter((u) => filters.keys.includes(u.id))
+      }
+      // L’aperçu et la préparation partagent le même calcul. Les questions
+      // modifiées conservent leur rubrique et les questions retirées restent absentes.
+      function questionsFor(units) {
+        const prefix = [filters.subject, filters.level, branch().chapter.id].join('/')
+        const sameBranch = refining && draft.prefix === prefix
+        const retained =
+          sameBranch && units.length
+            ? draft.questions.filter((q) => !q[5] || units.some((u) => u.id === q[5].unit))
+            : []
+        const added = units
+          .filter((u) => !sameBranch || !draft.filters.keys.includes(u.id))
+          .flatMap((u) =>
+            u.items.map((q, i) => [...q, { id: prefix + '/' + u.id + '/' + i, name: u.name, unit: u.id }]),
+          )
+        return { prefix, questions: [...retained, ...added] }
+      }
+      function updateCount() {
+        const units = selectedUnits(),
+          { questions } = questionsFor(units),
+          n = questions.length
+        const extra = questions.filter((q) => !q[5]).length
+        main.querySelector('#selected').innerHTML = n
+          ? '<p class="result">' +
+            n +
+            (n === 1 ? ' question' : ' questions') +
+            '</p><p class="space">' +
+            esc(units.map((u) => u.name).join(' · ')) +
+            (extra ? ' · Ajouts personnels (' + extra + ')' : '') +
+            '</p><p class="pale space"><b>Figaro</b><br>' +
+            summary(n) +
+            '</p>'
+          : '<p class="hint">' +
+            (units.length
+              ? 'Les questions de cette sélection ont été retirées. Modifie la sélection ou reviens à la préparation.'
+              : filters.level === 'EVA'
+                ? 'Choisis au moins un module.'
+                : 'Choisis au moins un sous-thème.') +
+            '</p>'
+        main.querySelector('[data-do=prepare-topics]').disabled = !n
+      }
+      main.addEventListener('change', (e) => {
+        if (view !== 'topics') return
+        const { id, value, name } = e.target
+        if (name === 'unit') return syncUnits()
+        if (id === 'subject') selectTopic(Number(value))
+        else if (id === 'level') selectTopic(filters.subject, value)
+        else if (id === 'chapter') selectTopic(filters.subject, filters.level, Number(value))
+        else return
+        filterPage(id)
+      })
+      function makeSelection() {
+        const units = selectedUnits()
+        if (!units.length) return
+        if (refining && JSON.stringify(draft.filters) === JSON.stringify(filters)) return prepare()
+        const { subject, chapter } = branch()
+        const area = filters.level === 'PQ' ? 6 : subject.area
+        const { questions, prefix } = questionsFor(units)
+        if (!questions.length) {
+          pop(
+            'Série vide',
+            '<p>Toutes ces questions ont été retirées de la copie. Ajoute une autre rubrique ou reprends ta préparation.</p>',
+          )
+          return
+        }
+        if (refining) checkpoint()
+        else undo = null
+        draft = {
+          area,
+          context: chapter.context,
+          title: filterHeader(),
+          questions,
+          kind: refining ? draft.kind : 'quiz',
+          prefix,
+          filters: { ...filters, keys: [...filters.keys] },
+        }
+        prepare()
+      }
+      function selectionInfo(list, results = false) {
+        const groups = new Map()
+        for (const item of list) {
+          const q = results ? item.q : item
+          const name = q[5]?.name || 'Questions ajoutées'
+          if (!groups.has(name)) groups.set(name, { count: 0, review: 0 })
+          const group = groups.get(name)
+          group.count++
+          if (results && item.flag) group.review++
+        }
+        return (
+          '<div class="groups">' +
+          Array.from(
+            groups,
+            ([name, g]) =>
+              '<div><span>' +
+              esc(name) +
+              '</span><b>' +
+              g.count +
+              (results ? ' · ' + g.review + ' à revoir' : '') +
+              '</b></div>',
+          ).join('') +
+          '</div>'
+        )
+      }
+
       let solo = false,
         draft = null,
         undo = null,
@@ -1222,7 +2234,8 @@
                 button('prep', 'Reprendre la préparation', 'end') +
                 '</div>'
               : '') +
-            '<div class="split">' +
+            '<div class="entry-grid">' +
+            card('topics', 'quiz', 'Par thème ou module', 'Révise une leçon ou un module de ton choix.') +
             card('saved', 'sheet', 'Utiliser une fiche', 'Retrouve les questions de ta fiche.') +
             card('new', 'create', 'Créer un jeu', 'Choisis des exercices ou écris tes questions.', true) +
             '</div>' +
@@ -1297,12 +2310,16 @@
         const { title, questions, kind, guided, saved } = draft,
           n = questions.length,
           fight = kind === 'fight'
-        const linked = draft.area >= 5,
+        const linked = Boolean(draft.context),
           over = linked && n > 6
         const launch = fight ? (n < 3 ? 'Commencer l’entraînement' : 'Lancer Figaro') : 'Lancer le quiz'
         show(
           head(
-            saved ? 'Copie de la fiche · Original intact' : 'Création · Données de démonstration',
+            draft.filters
+              ? 'Par thème ou module'
+              : saved
+                ? 'Copie de la fiche · Original intact'
+                : 'Création · Données de démonstration',
             title,
             modes(),
           ) +
@@ -1311,6 +2328,9 @@
             ' question' +
             (n === 1 ? '' : 's') +
             ' à choix</h2>' +
+            (draft.filters
+              ? selectionInfo(questions) + button('refine', 'Modifier la sélection', 'plain')
+              : '') +
             (linked
               ? '<div class="pale"><b>' +
                 (draft.area === 6 ? 'PQ · Situation pratique' : 'EVA · Test mixte') +
@@ -1348,7 +2368,7 @@
               : '<p>Ajoute une première question.</p>') +
             '<div class="row">' +
             button('edit:-1', '+ Ajouter une question') +
-            (linked ? '' : button('append', 'Choisir des exercices', 'plain')) +
+            (linked || draft.filters ? '' : button('append', 'Choisir des exercices', 'plain')) +
             '</div>' +
             (undo ? button('undo', 'Annuler la dernière modification', 'plain') : '') +
             (guided
@@ -1532,7 +2552,7 @@
           main.querySelector('[role=alert]').textContent = 'Cette question est déjà dans la série.'
           return
         }
-        if (edit.area >= 5 && !edit.context) {
+        if (edit.area >= 5 && !edit.context && !draft.filters) {
           main.querySelector('[role=alert]').textContent = 'Décris la situation de travail.'
           return
         }
@@ -1543,7 +2563,10 @@
           draft.title = subjects[edit.area] + ' · Mon jeu'
         }
         if (edit.index < 0) draft.questions.push(q)
-        else draft.questions[edit.index] = q
+        else {
+          if (draft.questions[edit.index][5]) q.push(draft.questions[edit.index][5])
+          draft.questions[edit.index] = q
+        }
         prepare(true)
       })
 
@@ -1560,6 +2583,7 @@
         game = {
           demo,
           area: source.area,
+          filters: source.filters,
           context: source.context || '',
           questions: [...questions],
           kind,
@@ -1683,7 +2707,8 @@
           '<section class="top fight-top"><div><p class="label">' +
           name +
           ' · ' +
-          esc(g.title) +
+          esc(g.filters?.level === 'EVA' && q[5] ? 'Logistique EVA' : g.title) +
+          (q[5] && !g.title.endsWith(q[5].name) ? ' · ' + esc(q[5].name) : '') +
           '</p><h1>' +
           progress +
           '</h1></div>' +
@@ -1846,6 +2871,9 @@
               'À retravailler',
             ) +
             '</div>'
+        if (g.filters)
+          content +=
+            '<div class="bar"><b>Questions par rubrique</b>' + selectionInfo(g.history, true) + '</div>'
         if (g.context) content += '<p class="pale space">' + esc(g.context) + '</p>'
         if (g.area === 6)
           content += '<p class="space">Le jeu vérifie les décisions. Le geste reste à montrer en atelier.</p>'
@@ -1871,6 +2899,7 @@
             button('replay', 'Rejouer', revisit.length ? '' : 'primary') +
             (!g.demo
               ? button('prep', 'Retour à la préparation') +
+                (draft.filters ? button('refine', 'Modifier la sélection') : '') +
                 (draft.guided ? button('guided', 'Jouer le dialogue') : '')
               : '') +
             button('home', g.demo ? 'Quitter l’essai' : 'Accueil', 'plain')
@@ -1925,6 +2954,37 @@
             solo = id === 'solo'
             if (view === 'prepare') prepare(main.querySelector('details')?.open)
             else home()
+            break
+          case 'topics':
+            refining = false
+            selectTopic(0)
+            filterPage()
+            break
+          case 'refine':
+            refining = true
+            filters = { ...draft.filters, keys: [...draft.filters.keys] }
+            filterPage()
+            break
+          case 'back-topics':
+            if (refining) prepare()
+            else home()
+            break
+          case 'all-units':
+          case 'none-units':
+            for (const input of main.querySelectorAll('input[name=unit]')) input.checked = id === 'all-units'
+            syncUnits()
+            break
+          case 'prepare-topics':
+            if (draft && !refining)
+              pop(
+                'Remplacer la préparation ?',
+                '<p>Ta sélection actuelle sera remplacée.</p>',
+                button('close', 'Annuler') + button('accept-topics', 'Remplacer', 'primary'),
+              )
+            else makeSelection()
+            break
+          case 'accept-topics':
+            makeSelection()
             break
           case 'saved':
           case 'new':

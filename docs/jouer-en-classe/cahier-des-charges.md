@@ -1,12 +1,14 @@
 # ClairFLE · Jouer en classe et Figaro
 
-**Cahier des charges V2 · Proposition avant implémentation**
+**Cahier des charges V2.1 · Proposition avant implémentation**
 
 [Maquette autonome à télécharger](figaro/Maquette-EVA-PQ.html) · [PDF](figaro/Figaro-EVA-PQ.pdf) · [Word](figaro/Figaro-EVA-PQ.docx) · [Parcours](#parcours) · [Matières](#perimetre) · [Quiz](#quiz) · [Figaro](#figaro) · [Recette](#validation) · [Suivi technique et lots](suivi.md)
 
 **Le parcours à réussir en premier** — Depuis une fiche ouverte, cliquer sur **Jouer cette fiche**, vérifier la copie, puis **Lancer le quiz**. Pour jouer seul, choisir **En solo**. Pour combattre, choisir **Figaro**. On garde les mêmes questions dans les trois cas.
 
-![Accueil de la maquette avec les deux sources et le raccourci Figaro](accueil.png)
+![Accueil de la maquette avec les trois entrées et le raccourci Figaro](accueil.png)
+
+**Réviser sans préparer de fiche.** Choisir **Par thème ou module → FLE → A1 → Faire connaissance**. Garder tout le thème ou sélectionner seulement **L’identité**. Cliquer sur **Préparer le jeu** puis choisir le quiz ou Figaro.
 
 **Essai en 2 minutes.** Télécharger la maquette autonome et l’ouvrir dans un navigateur. Depuis une copie du dépôt, on peut aussi ouvrir `docs/jouer-en-classe/maquette.html` dans un navigateur. Choisir **En solo → Essayer Figaro**. Pour tester la préparation, revenir à l’accueil, ouvrir **Utiliser une fiche → FLE A1 · Les salutations**, ajouter une question et choisir **Figaro**. La proposition passe à deux manches de quatre et trois questions. La fiche d’origine conserve ses six questions et son dialogue.
 
@@ -22,23 +24,23 @@ Une personne seule peut faire la même activité sur son téléphone, sans crée
 
 | Avec qui ? | D’où viennent les questions ? | Comment jouer ? |
 |---|---|---|
-| En classe | Utiliser une fiche ou Créer un jeu | Quiz au tableau, quiz sur les téléphones ou Figaro coopératif au tableau |
-| En solo | Utiliser une fiche ou Créer un jeu | Quiz individuel ou Figaro contre le dragon |
+| En classe | Par thème ou module, Utiliser une fiche, Créer un jeu | Quiz au tableau, quiz sur les téléphones ou Figaro coopératif au tableau |
+| En solo | Par thème ou module, Utiliser une fiche, Créer un jeu | Quiz individuel ou Figaro contre le dragon |
 
 Le rythme d’un quiz en direct avec code de salle reprend un usage familier de Kahoot. Le combat au tour par tour, les créatures et les pouvoirs donnent à Figaro une logique de jeu de rôle. ClairFLE conserve ses propres illustrations, textes, personnages, noms de pouvoirs et repères graphiques. La victoire dépend de la compréhension et des choix du joueur.
 
 ### Décisions de conception
 
-| Situation observée dans la V1 ou dans l’application | Choix retenu pour la V2 | Preuve attendue |
+| Situation observée dans la V1 ou dans l’application | Choix retenu pour la V2.1 | Preuve attendue |
 |---|---|---|
-| Une entrée « Contenu » puis un second écran de réglages rendent le départ difficile à anticiper. | Deux sources visibles, une préparation commune, un seul bouton principal de départ. | Le professeur démarre depuis sa fiche sans retrouver le thème dans une banque. |
+| Une entrée « Contenu » puis un second écran de réglages rendent le départ difficile à anticiper. | Trois entrées visibles, une préparation commune, un seul bouton principal de départ. | Le professeur démarre depuis sa fiche sans retrouver le thème dans une banque. |
 | Le changement de mode peut perdre la sélection. | Séparer la copie, la façon de jouer et la progression. | Passer de classe à solo puis revenir conserve les corrections et le tirage. |
 | Le jeu se bloque dès l’ajout d’une septième question. | Découper en manches annoncées et conserver la place de chaque question. | Rendre compte des sept réponses au bilan. |
 | Le même second essai sert au quiz et au combat. | Une réponse en quiz, un indice et un nouvel essai dans Figaro. | Le bilan distingue les réussites autonomes, aidées et les difficultés. |
 | Le bouclier de la première version ne peut sauver aucune victoire sur six tours. | Annoncer un danger fort à l’avance et permettre de le bloquer. | Rejouer les deux fins du [cas tactique](#tactique). |
 | L’ancien duel oppose deux joueurs sur un même écran. | Figaro fonctionne seul ou avec une décision commune au tableau. | Un téléphone seul suffit. Aucune salle à ouvrir. |
 
-Cette V2 reprend la première maquette de `94f2ffff2` et les décisions logistiques du cahier illustré de `275eb2df3`. Le [fichier source de la maquette](maquette.html) et la version autonome présentent le même parcours. Il conserve son scénario des salutations et ses repères visuels. Les valeurs de combat et les seuils d’usage sont des réglages de départ à évaluer pendant le pilote.
+Cette V2.1 reprend la première maquette de `94f2ffff2` et les décisions logistiques du cahier illustré de `275eb2df3`. Le [fichier source de la maquette](maquette.html) et la version autonome présentent le même parcours. Les salutations restent le scénario de l’essai rapide. Les valeurs de combat et les seuils d’usage sont des réglages de départ à évaluer pendant le pilote.
 
 <a id="parcours"></a>
 
@@ -50,12 +52,13 @@ Le titre **Jouer en classe** reste sous la marque ClairFLE. Deux onglets visible
 
 | Élément | En classe | En solo |
 |---|---|---|
+| **Par thème ou module** | Travailler la matière du jour | Réviser une partie précise du cours |
 | **Utiliser une fiche** | Retrouver les questions d’une fiche | S’entraîner avec une fiche accessible |
 | **Créer un jeu** | Choisir des exercices ou écrire ses questions | Composer sa série d’entraînement |
 | **Essai rapide · FLE A1** | **Figaro · Les salutations**. Toute la classe affronte le dragon. | **Figaro · Les salutations**. Affronte le dragon à ton rythme. |
 | **Essayer Figaro** | Ouvre le premier tour en un geste | Ouvre le premier tour en un geste |
 
-Les deux premières actions sont les deux grandes cartes de l’accueil. Le sélecteur classe ou solo reste accessible en préparation. L’essai annonce **Six questions, sans chrono** et **Données fictives · Aucun enregistrement**. Il ne demande ni nom, ni réglage, ni création de partie. **Quitter l’essai** revient au même onglet. Le compte rendu de l’essai disparaît à la fermeture.
+La première carte ouvre le programme de cours. Les deux suivantes permettent de réutiliser une fiche ou de composer un jeu libre. Le sélecteur classe ou solo reste accessible en préparation. L’essai annonce **Six questions, sans chrono** et **Données fictives · Aucun enregistrement**. Il ne demande ni nom, ni réglage, ni création de partie. **Quitter l’essai** revient au même onglet. Le compte rendu de l’essai disparaît à la fermeture.
 
 En classe, **Rejoindre avec un code** et **Imprimer les cartes** restent des liens secondaires faciles à trouver. Ouvrir la saisie d’un code ne change pas la préparation en cours. À terme, **Reprendre** apparaît seulement si une partie compatible existe sur cet appareil pour le compte actif. Les options de projection et les archives restent accessibles après le choix du contenu.
 
@@ -85,13 +88,44 @@ Le formulaire signale près du champ une proposition vide, deux choix identiques
 
 Une série peut combiner des questions écrites, une sélection de banque et une fiche autorisée. Les mêmes contrôles s’appliquent aux ajouts depuis la copie. **Enregistrer le jeu sur cet appareil** crée une version nommée pour le compte. L’utilisateur voit où elle est conservée. Une modification ultérieure crée une nouvelle version. Un jeu sans titre reçoit un titre proposé à partir du thème. Aucun enregistrement dans la bibliothèque des fiches n’est déclenché par le jeu.
 
-### 2.4 Comprendre les réglages et garder le fil
+### 2.4 Par thème ou module
+
+Un enseignant peut travailler directement la leçon du jour. Une personne seule peut revoir les mêmes contenus. Le sélecteur propose les intitulés du programme dans l’ordre du générateur. Il affiche uniquement les choix accessibles au compte. Aucun passage par la création d’une fiche n’est nécessaire.
+
+![FLE A1 · Le thème Faire connaissance propose quatre sous-thèmes sélectionnables](themes-fle.png)
+
+**Exemple FLE.** Dans « Faire connaissance », les quatre sous-thèmes sont cochés au départ. Dans la maquette, cela donne 6 questions sur les salutations, 3 sur l’identité, 3 sur les nationalités et 3 sur les métiers. Pour travailler l’identité et les métiers, cliquer sur **Tout retirer** puis cocher ces deux lignes. La sélection contient 6 questions. Figaro propose une manche.
+
+- **Matière, puis niveau, puis thème.** Afficher le niveau quand il existe. Si un thème n’a aucune subdivision, aller directement aux activités de la leçon. Garder le titre complet lisible, y compris sur mobile.
+- **Thème entier ou sélection.** Offrir **Tout sélectionner** et **Tout retirer**. Afficher le nombre de questions par ligne et le total. Si la liste est vide, expliquer quoi cocher et désactiver **Préparer le jeu**.
+- **Avant de jouer.** Vérifier les questions, changer entre classe et solo ou utiliser **Modifier la sélection**. Revenir sans valider conserve la série précédente. Ajuster les cases d’un même thème conserve les modifications des questions gardées.
+- **Après le jeu.** Présenter par rubrique le nombre de questions travaillées et celles à revoir. Reprendre les erreurs et les réussites aidées, ou retourner à la sélection. Au tableau, les repères à revoir viennent des observations de l’enseignant.
+
+### 2.5 Repères selon la matière
+
+![EVA · Les modules 307 et 308 donnent douze questions et deux manches](modules-eva.png)
+
+| Matière | Parcours dans le programme | Exemple de sélection |
+|---|---|---|
+| FLE | A1, A2 ou B1 → thème → sous-thèmes disponibles | A1 → Parler de sa famille → La situation familiale |
+| Logistique EVA | Filière autorisée → thème → modules par code et titre | 307 pour les dommages, 308 pour les quantités, ou les deux |
+| Logistique PQ | Poste → tâche → mission pratique entière | STA II → Contrôle des stocks et inventaire → L’inventaire des lampes |
+| Algèbre | Thème → types d’exercices | Additions → En ligne |
+| Géométrie | Thème → types d’exercices | Périmètres → Carré |
+| TCF | CSC, CFR ou B1 → compétence → exercice | CFR → Compréhension écrite → S’informer |
+| TCM | CSC ou CFR → épreuve → exercice | CFR → Test CFR → Comparer des décimaux |
+
+**Maquette.** Le sélecteur propose un échantillon de 87 questions réparties dans 24 rubriques. Les trois modules EVA présentés sont communs à la première année des deux filières. PQ présente deux postes et une mission par poste. Une seule option disponible peut être affichée comme un libellé fixe. La démonstration TCF couvre des exemples de lecture CSC et CFR.
+
+**Application cible.** Reprendre les thèmes et les modules autorisés du catalogue courant. Une recherche accepte le numéro d’un module ou un mot de son titre. En FLE, proposer au besoin un filtre secondaire par catégorie. En EVA, filtrer par diplôme, année et type d’exercice. Les situations ouvertes restent accessibles en atelier. Les extraits audio et les missions conservent toutes leurs étapes.
+
+### 2.6 Comprendre les réglages et garder le fil
 
 La quantité, le support et le mode sont toujours visibles. Une rubrique **Options** regroupe le chrono du quiz, les cartes, le contraste, l’ordre et le préchargement. À la première utilisation, le chrono et le classement sont désactivés. Un enseignant peut lancer un quiz au tableau depuis une fiche ouverte en deux actions, **Jouer cette fiche**, puis **Lancer le quiz**, si la sélection ne comporte aucun blocage. Le choix de Figaro reste visible avant ce lancement.
 
 **Retour** conserve la sélection et les modifications. En partie, **Pause** arrête le tour local et les médias. **Quitter** propose la reprise si les données peuvent être conservées. La fin de partie et l’abandon d’une copie modifiée demandent confirmation. Une erreur de stockage ne doit jamais faire croire qu’une reprise est possible.
 
-### 2.5 Ce qui se passe lors d’un retour, d’une pause ou d’une erreur
+### 2.7 Ce qui se passe lors d’un retour, d’une pause ou d’une erreur
 
 | Depuis | Action | Écran suivant et données conservées |
 |---|---|---|
@@ -108,7 +142,7 @@ La quantité, le support et le mode sont toujours visibles. Une rubrique **Optio
 
 **Règles de navigation.** Le bouton Retour du navigateur respecte les mêmes transitions. Remettre le focus sur la commande d’origine à la fermeture d’une fenêtre. À la reprise, afficher la série, le mode et la question en cours avant de continuer. En cas de double clic sur le lancement, une seule partie est créée. Une réponse réseau tardive d’une préparation abandonnée ne peut modifier la suivante.
 
-### 2.6 Textes de secours à utiliser
+### 2.8 Textes de secours à utiliser
 
 - **Image absente.** « La figure de la question 4 ne s’affiche pas. » Proposer **Réessayer** ou **Retirer cette question**. Expliquer si d’autres questions ont la même figure.
 - **Aide à compléter.** « Il manque un indice pour la question 3. » Proposer **Ajouter un indice** ou **Jouer en quiz**.
@@ -355,7 +389,7 @@ Le jeu doit rendre cette décision compréhensible sans calcul mental obligatoir
 
 ### Pour la classe et le téléphone
 
-Sur un écran de 1 200 px, présenter les deux cartes d’entrée côte à côte, avec l’essai rapide à proximité. À 360 px, les empiler et garder les deux modes accessibles. Dans Figaro, placer les PV, l’intention et la progression au-dessus de l’énoncé. Au moment de choisir une action, remplacer les cartes de réponse par les commandes en conservant le bon choix et l’explication. Sur petit écran, les actions peuvent s’empiler. Les barres de vie ne recouvrent ni le texte ni les personnages. Aucun passage forcé en paysage.
+Sur un écran de 1 200 px, présenter les trois cartes d’entrée côte à côte, avec l’essai rapide à proximité. À 360 px, les empiler et garder les deux modes accessibles. Dans Figaro, placer les PV, l’intention et la progression au-dessus de l’énoncé. Au moment de choisir une action, remplacer les cartes de réponse par les commandes en conservant le bon choix et l’explication. Sur petit écran, les actions peuvent s’empiler. Les barres de vie ne recouvrent ni le texte ni les personnages. Aucun passage forcé en paysage.
 
 - Vérifier de 360 à 1 200 px, puis sur une projection de 1 366 × 768 et 1 920 × 1 080. Pas de défilement horizontal. Laisser défiler verticalement les documents longs et permettre d’agrandir les images sans perdre l’état du tour.
 - Viser des zones tactiles de 44 × 44 pixels CSS au minimum, un contraste de 4,5 pour 1 pour le texte courant et de 3 pour 1 pour les grands textes et composants. Tester le zoom à 200 %, le clavier seul, le retour du focus et les annonces de changement d’état avec un lecteur d’écran.
@@ -377,7 +411,7 @@ Le [cahier initial](../interactive/cahier-des-charges.md), l’[architecture exi
 | Point du dépôt | État observé | Travail proposé |
 |---|---|---|
 | `src/components/generator/ClassPlayLink.tsx`, `src/components/generator/routing.ts`, `src/interactive/InteractiveApp.tsx` | Le bouton global est désactivé par `classPlayEnabled = false`. La route `/interactif` existe. La participation par `/interactif/rejoindre` a un accès distinct. | Remplacer l’accueil et vérifier les accès directs. Réactiver le lien après validation du pilote. Préserver les liens de reprise, de projection, de cartes et de participation. |
-| `src/interactive/pools/PoolPage.tsx`, `src/interactive/components/FicheChooser.tsx`, `src/interactive/components/SetupHub.tsx` | L’accueil regroupe la banque et les fiches sous **Contenu**. Un second bouton ouvre l’impression. Recherche et filtrage par compte existent. | Mettre les deux sources au premier plan et partager la même préparation entre classe et solo. Ajouter l’éditeur de questions et la démonstration dédiée. |
+| `src/interactive/pools/PoolPage.tsx`, `src/interactive/components/FicheChooser.tsx`, `src/interactive/components/SetupHub.tsx` | L’accueil regroupe la banque et les fiches sous **Contenu**. Un second bouton ouvre l’impression. Recherche et filtrage par compte existent. | Mettre les trois entrées au premier plan et partager la même préparation entre classe et solo. Ajouter l’éditeur de questions et la démonstration dédiée. |
 | `src/components/generator/SavedFichesPage.tsx`, `src/interactive/navigation.ts`, `src/fiches/recipe.ts`, `src/interactive/game-run.ts` | La bibliothèque peut ouvrir une fiche. Une première ouverture de type `saved` peut appeler `nextGameSeed`. Les données de reprise se fondent sur la source et la graine. | Utiliser la recette d’origine au premier chargement. Stocker la copie résolue et réserver `renewGameSource` à la demande explicite. |
 | `src/interactive/GameApp.tsx`, `src/interactive/domain/convert.ts`, `plan-options.ts`, `plan.ts` | L’ouverture d’une compétition peut appeler `newPart(false)`. Les nouveaux plans plafonnent certains choix à trois. Le mode classe peut retenir deux questions par audio. | Neutraliser les renouvellements et réductions implicites du nouveau parcours. Vérifier le même contenu entre aperçu, lancement et reprise, y compris les quatre réponses de l’essai. |
 | `src/access.ts`, `src/fiches/full-access.ts`, `src/fiches/recipe-domain.ts`, `src/fle/domains.ts`, `src/logistique/domains.ts` | Des règles existent par domaine, activité, compte et filière. | Partager une décision d’éligibilité fondée sur ces règles pour chaque entrée dans le jeu. Tester le refus hors périmètre. |
@@ -418,7 +452,7 @@ Ces contrôles sont à exécuter pendant le développement. Ils ne constituent p
 
 | Scénario à faire rejouer | Résultat attendu |
 |---|---|
-| Ouvrir l’accueil sur mobile et sur un tableau | Les deux modes et les deux sources sont identifiables. L’essai est accessible en une action. Aucun compte à créer pendant l’essai. |
+| Ouvrir l’accueil sur mobile et sur un tableau | Les deux modes et les trois entrées sont identifiables. L’essai est accessible en une action. Aucun compte à créer pendant l’essai. |
 | Ouvrir la fiche des salutations, puis ajouter un QCM | La copie passe de 6 à 7 questions. Le dialogue reste accessible. La fiche, ses corrections et l’impression d’origine sont identiques après fermeture. |
 | Ouvrir une fiche de calcul, changer de mode, ouvrir une salle, reprendre puis rejouer | Valeurs, figures, ordre, choix et corrigés identiques à la version validée. Seul **Nouveau tirage** modifie les exercices générables. Son annulation conserve la copie. |
 | Écrire une question avec deux choix équivalents ou deux solutions | L’éditeur explique le problème et bloque le score. Une fois corrigée, la question rejoint la série sans changer les autres. |
@@ -446,6 +480,8 @@ Ces contrôles sont à exécuter pendant le développement. Ils ne constituent p
 | Fiche en lecture seule et compte qui perd son accès | Retour, réouverture et lien direct ne révèlent aucun contenu devenu interdit. |
 | Quiz collectif sans vote numérique | Le bilan mentionne les questions présentées et les points à revoir. Aucun taux individuel fictif. |
 
+**Contrôle du périmètre choisi.** Tester une sélection vide, un module, deux modules, un thème complet, un changement de niveau et une mission PQ. Comparer les identifiants de chaque question entre aperçu, jeu, reprise, bilan et révision. Aucune question d’une autre branche ne doit revenir à la suite d’un changement de filtre.
+
 **Vérifications à préparer.** Étendre les tests du moteur dans `tests/interactive/`, en particulier `game-run.test.mjs`, `pools.test.mjs`, `fiches-access.test.mjs` et `competition-core.test.mjs`. Ajouter des tests dédiés aux tours de Figaro, aux états de reprise et aux copies figées. Automatiser les parcours du premier écran au bilan, puis vérifier sur de vrais appareils la lecture à distance, les gestes, le clavier et les cartes.
 
 Les commandes disponibles comprennent `npm test`, `npm run test:interactive:setup`, `npm run test:interactive:sources`, `npm run test:interactive:pools`, `npm run test:interactive:classroom`, `node tests/interactive/solo-browser.mjs`, `npm run test:interactive:competition-worker`, `npm run test:interactive:accessibility` et `npm run test:interactive:a4`. Les scénarios qui supposent un nouveau tirage automatique devront distinguer les anciennes séances des copies de la refonte.
@@ -458,7 +494,7 @@ Le [tableau de suivi](suivi.md) fait foi pour les dépendances, les preuves et l
 |---|---|---|
 | Conception et essai | 00 | Un enseignant retrouve sa fiche. Une personne seule peut comprendre le premier tour sur téléphone. |
 | Droits et fidélité de la copie | 01–02 | La fiche réelle des salutations et un calcul personnalisé survivent à tous les changements de mode. Les refus sont explicites. |
-| Premier parcours de bout en bout | 03–04 | Préparer la série, écrire une question, lancer le quiz individuel ou projeté, corriger et retrouver la fiche intacte. |
+| Premier parcours de bout en bout | 03–04 | Choisir un thème ou un module, préparer la série, écrire une question, lancer le quiz individuel ou projeté, corriger et retrouver la fiche intacte. |
 | Figaro | 05–06 | Partie solo puis collective, coupure, révision, plusieurs manches et bilan sans perte. Premier pilote encadré. |
 | Extension et salles | 07–11 | Vérification par niveau et filière, test réel à deux appareils, puis charge jusqu’à la limite autorisée. |
 | Ouverture progressive | 12 | Pilote concluant, procédure de retour vérifiée, activation des deux boutons du générateur. |
