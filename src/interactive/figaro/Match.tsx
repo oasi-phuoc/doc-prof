@@ -1,9 +1,10 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { PALETTE } from '../domain/palette'
-import { mascotStyle } from '../domain/mascot'
-import { act, active, advance, answer, endOfRound, listen, sameAudio, mark, moves, start, summary, threat, type Game } from './core'
+import { mascotStyle, type MascotKind } from '../domain/mascot'
+import { act, timedOut, active, advance, answer, endOfRound, listen, sameAudio, mark, moves, start, summary, threat, type Game } from './core'
 import type { Question } from './catalog'
-import type { Decision } from './checkpoint'
+import { QuizClock } from './QuizClock'
+import type { Decision, PlayOptions } from './checkpoint'
 import { FractionFigureView } from '../components/FractionFigureView'
 import { NumberSequenceView } from '../components/NumberSequenceView'
 import { GeometryFigure } from '@/components/math/GeometryFigure'
@@ -19,17 +20,17 @@ function Picture({ src, alt }: { src: string; alt: string }) {
   return safe ? <img className="fg-picture" src={safe} alt={alt} /> : <span role="alert">Image indisponible</span>
 }
 
-export function Mascot({ dragon = false }: { dragon?: boolean }) {
+export function Mascot({ dragon = false, hero = 'owl' }: { dragon?: boolean; hero?: MascotKind }) {
   return <span aria-hidden="true" className={'fg-mascot' + (dragon ? ' fg-dragon' : '')}
-    style={mascotStyle(dragon ? 'dragon' : 'owl')} />
+    style={mascotStyle(dragon ? 'dragon' : hero)} />
 }
 
 const outcomes = { win: 'Victoire !', loss: 'Le dragon gagne la manche.', retry: 'Défi à reprendre.' }
 
-function Arena({ game: g }: { game: Game }) {
+function Arena({ game: g, hero }: { game: Game; hero: MascotKind }) {
   const max = (g.sizes[g.round] - 1) * 20
   const fighter = (name: string, hp: number, dragon = false) => <div className="fg-fighter">
-    <Mascot dragon={dragon} />
+    <Mascot dragon={dragon} hero={hero} />
     <div><strong>{name}</strong><div className="fg-gauge"><div style={{ width: (100 * hp / max) + '%' }} /></div>
       <small>{hp} / {max} PV</small></div>
   </div>
@@ -60,7 +61,7 @@ type Update = { game: Game; change: (g: Game, event: Decision) => void }
 function Actions({ game: g, change }: Update) {
   return <>
     <h3 className="fg-energy">{g.mode === 'solo' ? 'Choisis ton action' : 'Votez à main levée'} <span>Énergie {g.energy} / 2</span></h3>
-    {g.player <= threat(g) && <p className="fg-warn">La chouette risque de perdre la manche. Le bouclier bloque la riposte.</p>}
+    {g.player <= threat(g) && <p className="fg-warn">Attention, il reste peu de PV. Le bouclier bloque la riposte.</p>}
     <div className="fg-actions">{moves(g).map(m =>
       <button key={m.id} disabled={!!m.disabled} onClick={() => change(act(g, m.id), m.id)}>
         {m.title}
@@ -71,7 +72,7 @@ function Actions({ game: g, change }: Update) {
   </>
 }
 
-function Turn({ game: g, change, context, previous }: Update & { context?: string; previous?: Game }) {
+function Turn({ game: g, change, context, previous, hero }: Update & { context?: string; previous?: Game; hero: MascotKind }) {
   const q = g.questions[g.index]
   const asking = g.phase === 'question' || g.phase === 'hint'
   const board = g.kind === 'quiz' && g.mode === 'classe'
@@ -85,7 +86,7 @@ function Turn({ game: g, change, context, previous }: Update & { context?: strin
   const next = g.index + 1 === g.questions.length ? 'Voir le bilan' : endOfRound(g) ? 'Manche suivante' : 'Question suivante'
 
   return <>
-    {g.kind === 'figaro' && (ended ? <div className="fg-note">Entraînement sans combat</div> : <Arena game={g} />)}
+    {g.kind === 'figaro' && (ended ? <div className="fg-note">Entraînement sans combat</div> : <Arena game={g} hero={hero} />)}
     <section className="fg-panel fg-turn">
       <small>{asking ? prompt : waiting ? 'Réponse enregistrée' : 'Correction'}</small>
       {q.audio && <div>
@@ -112,9 +113,9 @@ function Turn({ game: g, change, context, previous }: Update & { context?: strin
       </> : last && <>
         {waiting ? <p role="status">La correction arrive à la fin du document.</p> :
           g.results.map(({ question: item, verdict, review }, i) => group.includes(item) &&
-            <div key={i} role="status" className={verdict === 'miss' ? 'fg-warn' : 'fg-success'}>
+            <div key={i} role="status" className={verdict === 'miss' || verdict === 'timeout' ? 'fg-warn' : 'fg-success'}>
               {group.length > 1 && <p>{item.prompt}</p>}
-              <strong>{{ direct: 'Bravo !', helped: 'Réussi avec indice', observed: 'Réponse', miss: 'À revoir' }[verdict]} · </strong>
+              <strong>{{ direct: 'Bravo !', helped: 'Réussi avec indice', observed: 'Réponse', miss: 'À revoir', timeout: 'Temps écoulé' }[verdict]} · </strong>
               {item.choiceImages?.[item.correct] && <>
                 {PALETTE[item.correct].letter} <Picture src={item.choiceImages[item.correct]!} alt="Bonne réponse" />
               </>}
@@ -136,13 +137,14 @@ function Turn({ game: g, change, context, previous }: Update & { context?: strin
 }
 
 function Summary({ game: g }: { game: Game }) {
-  const { direct, helped, missed, remaining, units } = summary(g)
+  const { direct, helped, missed, timedOut, remaining, units } = summary(g)
   return <>
     <div className="fg-scores">
       {g.kind === 'quiz' && g.mode === 'classe' ? <div><strong>{g.results.length}</strong>Présentées au tableau</div> : <>
         <div><strong>{direct}</strong>Du premier coup</div>
         {g.kind === 'figaro' && <div><strong>{helped}</strong>Avec indice</div>}
         <div><strong>{missed}</strong>À retravailler</div>
+        {timedOut > 0 && <div><strong>{timedOut}</strong>Sans réponse</div>}
       </>}
       {remaining > 0 && <div><strong>{remaining}</strong>Non vues</div>}
     </div>
@@ -153,7 +155,8 @@ function Summary({ game: g }: { game: Game }) {
   </>
 }
 
-export function Match({ initial, title, context, quit, home, checking, resume, restored, record, storage }: {
+export function Match({ initial, title, context, quit, home, checking, resume, restored, record, storage, options, milliseconds, saveClock }: {
+  options: PlayOptions; milliseconds?: number; saveClock: (left: number) => void
   restored?: Game
   record?: (event: Decision | 'finish' | 'restart') => void
   storage: string
@@ -175,6 +178,16 @@ export function Match({ initial, title, context, quit, home, checking, resume, r
   const name = game.kind === 'figaro' ? 'Figaro' : 'Quiz'
   const progress = 'Question ' + (game.index + 1) + ' sur ' + game.questions.length
 
+  const auto = game.phase === 'feedback' && options.automatic && game.mode === 'solo'
+  const duration = game.kind !== 'quiz' || game.questions[game.index].audio || finished || previous ? 0
+    : auto ? 6000 : game.phase === 'question' ? options.seconds * 1000 : 0
+  useEffect(() => {
+    if (!duration) return
+    const hidden = () => { if (document.hidden) setPaused(true) }
+    document.addEventListener('visibilitychange', hidden)
+    return () => document.removeEventListener('visibilitychange', hidden)
+  }, [duration])
+
   useEffect(() => {
     heading.current?.focus({ preventScroll: true })
     if (game.phase === 'question' || finished || paused) window.scrollTo({ top: 0, behavior: 'instant' })
@@ -189,6 +202,9 @@ export function Match({ initial, title, context, quit, home, checking, resume, r
       {!finished && <div className="fg-badge">{game.sizes.length > 1 && 'Manche ' + (game.round + 1) + ' · '}{progress}</div>}
     </div>
 
+    {duration > 0 && <QuizClock key={game.index + game.phase} feedback={auto} paused={paused}
+      milliseconds={restored === game && milliseconds ? Math.min(milliseconds, duration) : duration}
+      save={saveClock} done={() => auto ? change(advance(game), 'next') : change(timedOut(game), 'timeout')} />}
     {paused ? <section className="fg-panel">
       <h2>{name} · {mode}</h2>
       <p role="status">{storage}</p>
@@ -211,7 +227,7 @@ export function Match({ initial, title, context, quit, home, checking, resume, r
         <button onClick={home}>Quitter</button>
       </div>
     </section> : <>
-      <Turn game={game} change={change} context={context} previous={previous} />
+      <Turn hero={options.mascot} game={game} change={change} context={context} previous={previous} />
       <div className="fg-row">
         <button onClick={() => setPaused(true)}>Pause</button>
         <button className="fg-link" onClick={quit}>Quitter l’essai</button>

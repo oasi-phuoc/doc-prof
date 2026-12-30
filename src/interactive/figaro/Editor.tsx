@@ -2,15 +2,16 @@ import { useState } from 'react'
 import { invalidQuestion, type Question } from './catalog'
 import { Choices } from './Match'
 
-export function Editor({ questions, cancel, save }: {
-  questions: Question[]; cancel: () => void; save: (q: Question) => void
+export function Editor({ questions, cancel, save, practical = false }: {
+  practical?: boolean; questions: Question[]; cancel: () => void; save: (q: Question) => void
 }) {
   const [q, set] = useState<Question>({ unit: 'Questions ajoutées', prompt: '', correct: -1,
     choices: ['', '', '', ''], hint: '', explanation: '' })
   const [error, warn] = useState('')
   const [preview, show] = useState(false)
   function submit(accept: boolean) {
-    const message = invalidQuestion(q, questions)
+    const message = invalidQuestion(q, questions) || (q.hint.trim().toLocaleLowerCase('fr') === q.choices[q.correct].trim().toLocaleLowerCase('fr')
+      ? 'Donne un indice sans recopier la réponse.' : '')
     warn(message)
     if (!message) {
       if (accept) save(q)
@@ -25,7 +26,8 @@ export function Editor({ questions, cancel, save }: {
   </>
   const n = q.choices.length
   return <>
-    <h1>Écrire une question</h1>
+    <h1>{practical ? 'Décision ' + (questions.length + 1) : 'Écrire une question'}</h1>
+    {practical && <p>Demande une décision concrète. Justifie la bonne réponse à partir d’un fait, d’un document ou d’une consigne de travail.</p>}
     <form className="fg-panel" onSubmit={e => { e.preventDefault(); submit(true) }}>
       <label>Question<input maxLength={260} value={q.prompt} onChange={e => set({ ...q, prompt: e.target.value })} /></label>
       <strong>Cochez la bonne réponse.</strong>

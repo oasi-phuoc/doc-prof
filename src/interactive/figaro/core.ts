@@ -11,7 +11,7 @@ export type Mode = 'solo' | 'classe'
 export type Kind = 'figaro' | 'quiz'
 type Move = 'attack' | 'shield' | 'power'
 type Outcome = 'win' | 'loss' | 'retry'
-type Verdict = 'direct' | 'helped' | 'miss' | 'observed'
+type Verdict = 'timeout' | 'direct' | 'helped' | 'miss' | 'observed'
 type Phase = 'question' | 'hint' | 'choice' | 'feedback' | 'summary'
 type Result = { question: Question; verdict: Verdict; review: boolean }
 export type Game = {
@@ -85,6 +85,14 @@ function resolve(g: Game, move: Move | 'none') : Game {
     outcomes: outcome ? [...g.outcomes, outcome] : g.outcomes }
 }
 
+export function timedOut(g: Game): Game {
+  if (g.kind !== 'quiz' || g.phase !== 'question' || g.questions[g.index].audio) return g
+  if (g.mode === 'classe') return answer(g, 'reveal')
+  return { ...g, phase: 'feedback', results: [...g.results, {
+    question: g.questions[g.index], verdict: 'timeout', review: true,
+  }] }
+}
+
 export function answer(g: Game, index: number | 'reveal'): Game {
   if (g.phase !== 'question' && g.phase !== 'hint') return g
   const question = g.questions[g.index]
@@ -135,7 +143,7 @@ export function summary(g: Game) {
   }
   const count = (v: Verdict) => g.results.filter(r => r.verdict === v).length
   return {
-    units, direct: count('direct'), helped: count('helped'), missed: count('miss'),
+    units, direct: count('direct'), helped: count('helped'), missed: count('miss'), timedOut: count('timeout'),
     remaining: g.questions.length - g.results.length,
     review: g.results.filter(r => r.review).map(r => r.question),
   }

@@ -27,7 +27,7 @@
 .fg-page .fg-label { font-size:15px; margin-bottom:6px }
 .fg-badge,.fg-page nav span { background:#f0eafa; color:var(--fg-purple); font-size:14px; font-weight:700; padding:5px 11px; border-radius:8px }
 .fg-page nav span { color:#51506b; background:#f4f3fa }
-.fg-page :is(button,input,select),.fg-choices>div {
+.fg-page :is(button,input,select,textarea),.fg-choices>div {
   border:1px solid #d6d3e3; border-radius:12px; background:white; padding:12px 18px;
   font:inherit; font-weight:620; color:inherit; min-height:48px; min-width:0; max-width:100%
 }
@@ -57,7 +57,7 @@
 .fg-panel { padding:25px; border:1px solid var(--fg-line); border-radius:20px; background:white; gap:16px }
 .fg-filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:12px }
 .fg-filters label,.fg-page form label { display:grid; gap:5px; font-weight:700; min-width:0 }
-.fg-filters select,.fg-page input:not([type]) { flex:1; width:100%; font-weight:400 }
+.fg-filters select,.fg-page textarea,.fg-page input:not([type]) { flex:1; width:100%; font-weight:400 }
 .fg-page input:is([type=checkbox],[type=radio]) { width:24px; height:24px; min-height:24px; padding:0; accent-color:var(--fg-purple); cursor:pointer }
 .fg-unit { display:flex; align-items:center; gap:14px; padding:10px 0; border-bottom:1px solid var(--fg-line); min-height:48px }
 .fg-unit span { flex:1 }

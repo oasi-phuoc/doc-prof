@@ -76,7 +76,7 @@ export default function SharedPage({ copy, exit }: { copy: Shared; exit: () => v
         : service === undefined ? <p role="status">Vérification des salles…</p>
         : !service ? <p role="status">Salles indisponibles. Garde le même quiz au tableau ou sur cet appareil.</p>
         : <>
-          <p>Les élèves voient chaque question et ses choix. Ils rejoignent la salle avec un code ou le QR.</p>
+          <p>Vérifie le contenu avant le partage. Le serveur contrôle les droits sur les activités déclarées. Les élèves voient les questions proposées par l’enseignant et les choix. Ils rejoignent la salle avec un code ou le QR.</p>
           <label>Clé enseignant<input type="password" autoComplete="off" disabled={busy}
             value={credential} onChange={e => setCredential(e.target.value)} /></label>
           <button disabled={!credential.trim() || busy} className="fg-primary" onClick={() => launch(true)}>Créer la salle</button>

@@ -49,7 +49,8 @@ try {
     assert.equal(status, 201)
     const { code, token } = body
     const saved = JSON.stringify(h.stores.get(code).value)
-    assert.doesNotMatch(saved, /compte-prive|nombres-comparer|fixture|Quiz/)
+    assert.doesNotMatch(saved, /compte-prive|nombres-comparer|fixture/)
+    assert.equal(body.view.title, 'Algèbre · Quiz proposé par l’enseignant')
     const url = '/rooms/' + code
     const a = (await h.request(url + '/join', 'POST', { avatarId: 'panda' })).body
     await h.request(url + '/join', 'POST', { avatarId: 'fox' })

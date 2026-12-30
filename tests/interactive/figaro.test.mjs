@@ -14,6 +14,55 @@ try {
   const wrong = g => answer(g, (g.questions[g.index].correct + 1) % g.questions[g.index].choices.length)
   const success = (g, move) => advance(act(right(g), move))
 
+  await test('Jeux personnels par compte, données strictement textuelles et étapes PQ liées', async () => {
+    const { readShelf, authors, openAuthored, shelfKey } = await load('authored')
+    const access = { account: 'admin', domains: Object.keys(labels) }
+    const allowed = authors(samples, access)
+    const restricted = authors(samples, { ...access, account: 'full' })
+    const first = { ...questions[0], unit: 'Questions ajoutées' }
+    const game = { id: 'v1', domain: 'fle-a1', topic: samples[0].topic, title: 'Essai', questions: [first] }
+    const raw = value => JSON.stringify({ version: 1, games: [value] })
+    assert.notEqual(shelfKey('a'), shelfKey('b'))
+    assert.deepEqual(readShelf(raw(game), allowed), [game])
+    assert.throws(() => readShelf(raw(game), []))
+    assert.throws(() => readShelf(raw({ ...game, domain: 'français' }), allowed))
+    assert.throws(() => readShelf(raw({ ...game, questions: [first, first] }), allowed))
+    assert.throws(() => readShelf(raw({ ...game, questions: [{ ...first, correct: -1 }] }), allowed))
+    assert.throws(() => readShelf(raw({ ...game, questions: [{ ...first, images: ['https://example.org'] }] }), allowed))
+    const pq = { ...game, domain: 'logistique-pq', topic: 'sta1', context: 'Un colis est endommagé.' }
+    assert.throws(() => readShelf(raw(pq), allowed))
+    pq.questions = [{ ...first, group: 'mission', prompt: 'Quel geste faut-il faire en premier ?',
+      choices: ['Signaler le dommage', 'Ranger le colis'], correct: 0, hint: 'Le dommage doit rester visible.',
+      explanation: 'Il faut garder une trace du dommage avant le rangement.' }]
+    assert.equal(openAuthored(pq, allowed).chapter.context, pq.context)
+    assert.throws(() => openAuthored(pq, restricted))
+    assert.throws(() => openAuthored({ ...pq, context: '' }, allowed))
+  })
+
+  await test('Chrono facultatif, absences distinctes et options de reprise', async () => {
+    const { timedOut } = await load('core')
+    const { readCheckpoint, checkpoint, resumeGame } = await load('checkpoint')
+    const first = begin()
+    assert.equal(timedOut(first), first)
+    const source = questions.map((q, i) => ({ ...q, origin: { id: String(i) } }))
+    const quiz = start(source, 'quiz', 'solo')
+    const stopped = timedOut(quiz)
+    assert.equal(timedOut(stopped), stopped)
+    assert.equal(summary(stopped).timedOut, 1)
+    assert.equal(summary(stopped).missed, 0)
+    assert.equal(summary(stopped).review.length, 1)
+    assert.equal(summary(timedOut(start(source, 'quiz', 'classe'))).timedOut, 0)
+    const options = { mascot: 'fox', seconds: 30, automatic: true }
+    const journal = checkpoint({ bank: { domain: 'fle-a1' } }, quiz, options)
+    const data = readCheckpoint(JSON.stringify({ ...journal, events: ['timeout'], milliseconds: 4200 }))
+    assert.deepEqual(resumeGame(data, source), stopped)
+    assert.deepEqual(data.options, options)
+    assert.equal(data.milliseconds, 4200)
+    for (const option of [{ seconds: -1 }, { mascot: 'dragon' }, { mascot: 'abc' }, { automatic: 1 }]) {
+      assert.throws(() => readCheckpoint(JSON.stringify({ ...data, options: { ...options, ...option } })))
+    }
+  })
+
   await test('Les exemples de la V2.1 sont distincts, corrigés et limités aux domaines autorisés', () => {
     const all = samples.flatMap(c => questionsFor(c, c.units.map(u => u.id)))
     assert.equal(all.length, 93)

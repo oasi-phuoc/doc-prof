@@ -1,13 +1,17 @@
 import { hash, canonicalJson } from '../domain/seeds'
 import { invalidQuestion, type Question } from './catalog'
-import { act, advance, answer, listen, mark, start, type Game, type Kind, type Mode } from './core'
+import { MASCOTS, type MascotKind } from '../domain/mascot'
+import { act, timedOut, advance, answer, listen, mark, start, type Game, type Kind, type Mode } from './core'
 import type { Selection } from './programmes'
 import type { Reference } from './worksheet'
 
 // Persist the reference and decisions, never a copy of the worksheet, its key
 // or its model answers. Reload and authorize the source before replaying.
 export type ResumeSource = { bank: Selection } | { source: Pick<Reference, 'id' | 'version' | 'seed'> }
-type Event = number | { mark: number } | 'listen' | 'reveal' | 'next' | 'mark' | 'attack' | 'shield' | 'power'
+export type PlayOptions = { mascot: MascotKind; seconds: number; automatic: boolean }
+export const initialOptions: PlayOptions = { mascot: 'owl', seconds: 0, automatic: false }
+export const secondsOptions = [0, 15, 30, 60, 90, 120]
+type Event = 'timeout' | number | { mark: number } | 'listen' | 'reveal' | 'next' | 'mark' | 'attack' | 'shield' | 'power'
 export type Checkpoint = {
   version: 1
   expires: number
@@ -16,15 +20,17 @@ export type Checkpoint = {
   source: ResumeSource
   fingerprint: number
   events: Event[]
+  options?: PlayOptions
+  milliseconds?: number
 }
 export const checkpointKey = (scope: string) => 'clairfle.figaro.v1.' + hash(scope)
 const week = 7 * 86400000
 
-export function checkpoint(source: ResumeSource, game: Game): Checkpoint {
+export function checkpoint(source: ResumeSource, game: Game, options?: PlayOptions): Checkpoint {
   if (game.questions.some(q => !q.origin || invalidQuestion(q, [], game.kind === 'figaro'))) throw Error('Série modifiée')
   return {
     version: 1, mode: game.mode, kind: game.kind, source, expires: Date.now() + week,
-    fingerprint: hash(canonicalJson(game.questions)), events: [],
+    fingerprint: hash(canonicalJson(game.questions)), events: [], options,
   }
 }
 
@@ -37,6 +43,11 @@ export function readCheckpoint(raw: string, now = Date.now()): Checkpoint | null
     !Number.isSafeInteger(data.fingerprint) || !Array.isArray(data.events) || data.events.length > 10000) {
     throw Error('Version de sauvegarde inconnue.')
   }
+  const options = data.options
+  if (options !== undefined && (!options || !MASCOTS.some(m => m.id === options.mascot && m.id !== 'dragon') ||
+    !secondsOptions.includes(options.seconds) || typeof options.automatic !== 'boolean')) throw Error('Réglages incompatibles.')
+  if (data.milliseconds !== undefined && (!Number.isInteger(data.milliseconds) || data.milliseconds <= 0 ||
+    data.milliseconds > 120000)) throw Error('Durée incompatible.')
   return data.expires > now ? data : null
 }
 
@@ -44,7 +55,7 @@ export function resumeGame(data: Checkpoint, questions: Question[]) {
   if (hash(canonicalJson(questions)) !== data.fingerprint) throw Error('La série a changé.')
   let game = start(questions, data.kind, data.mode)
   for (const event of data.events) {
-    const next = event === 'next' ? advance(game) : event === 'listen' ? listen(game) : event === 'mark' ? mark(game)
+    const next = event === 'timeout' ? timedOut(game) : event === 'next' ? advance(game) : event === 'listen' ? listen(game) : event === 'mark' ? mark(game)
       : typeof event === 'object' && event && Number.isInteger(event.mark) ? mark(game, event.mark)
       : event === 'attack' || event === 'shield' || event === 'power' ? act(game, event)
       : event === 'reveal' || (typeof event === 'number' && Number.isInteger(event) && event >= 0 && event < 6) ? answer(game, event)
@@ -65,7 +76,7 @@ export function loadCheckpoint(key: string) {
 
 export function saveCheckpoint(key: string, data: Checkpoint, event?: Event) {
   loadCheckpoint(key) // Preserve incompatible versions.
-  const updated = { ...data, events: event === undefined ? [] : [...data.events, event] }
+  const updated = { ...data, milliseconds: undefined, events: event === undefined ? [] : [...data.events, event] }
   localStorage.setItem(key, JSON.stringify(updated))
   return updated
 }

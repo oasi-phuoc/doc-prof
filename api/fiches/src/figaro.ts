@@ -22,7 +22,7 @@ export function figaroRoom(access: Access | undefined, data: Record<string, unkn
   if (quiz.items.some(({ question: q, transcript }) =>
     q.audio || q.audioParts || transcript || q.images.length || q.choices.some(c => c.image))) throw denied()
   // No visitor-controlled title, persistent user ID or scope in the room.
-  quiz.title = labels[domain]
+  quiz.title = labels[domain] + ' · Quiz proposé par l’enseignant'
   quiz.id = 'classroom'
   const settings = parseCompetitionSettings(data.settings)
   return { quiz, settings: { ...settings, manualReview: true } }
