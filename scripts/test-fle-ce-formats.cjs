@@ -5,6 +5,7 @@ const { renderToStaticMarkup } = require('react-dom/server')
 const { root, load } = require('./gattegno-loader.cjs')
 const get = name => load(root + '/src/fle/' + name)
 const { extraReading, labels, writtenChoices } = get('documents')
+const { readingBank } = get('lectures/bank')
 const { scenePool } = get('comprehension/scenarios')
 const { ScenarioPage } = get('scenarios/ScenarioPage')
 const texts = new Set()
@@ -41,8 +42,10 @@ const firstIndex = {
   tenue:39,
   'a1-l11':39,
   boissons:39,
+  marche:34,
 }
 const topics = {
+  marche:/fruit|légume|pomme|poire|pêche|prune|raisin|orange|citron|banane|abricot|cerise|fraise|framboise|melon|kiwi|avocat|courgette|courge|salade|tomate|patate|poireau|carotte|épinard|chou|concombre|radis|oignon|poivron|brocoli|aubergine|champignon|pois|haricot/iu,
   boissons:/eau|café|jus|thé|infusion|tisane|boisson|sirop|chocolat|verre|lait|limonade|bouteille/iu,
   'a1-l11':/viande|végétarien|jambon|saucisse|steak|lardon|poulet/iu,
   tenue:/tenue|vêtement|habit|pantalon|jupe|robe|casquette|veste|chemise|chapeau|maillot|casque|chaussette|short|bonnet|gilet|manteau|sac|gants?|pyjama|pull|bouton|bottes?|foulard|lunettes?|chaussures?|blouse|sandales?|cravates?|costume|écharpe|baskets?|tablier|kimono|tee-shirt|jean|chaussure|badge/iu,
@@ -83,18 +86,26 @@ const topics = {
 }
 // Même comparaison que pour les lectures A1 en deux versions.
 // Les majuscules et les chiffres ne suffisent pas à distinguer deux scénarios.
+const byTriple = new Map()
 const previous = new Map()
 function checkOriginality(key, text) {
   assert.ok(!previous.has(key), key)
   const words = text.replace(/\p{Lu}\p{L}*|\d+/gu, '#').toLowerCase().match(/[\p{L}#]+/gu)
   const triples = new Set(words.slice(2).map((_, i) => words.slice(i, i + 3).join(' ')))
-  for (const [other, set] of previous) {
-    let common = 0
-    for (const triple of triples) if (set.has(triple)) common++
-    const similarity = 2 * common / (triples.size + set.size)
+  // Seuls les documents partageant au moins un triplet peuvent dépasser le seuil.
+  // Chaque triplet distinct de la lecture courante compte au plus une fois.
+  const common = new Map()
+  for (const triple of triples) {
+    if (!byTriple.has(triple)) byTriple.set(triple, [])
+    const matches = byTriple.get(triple)
+    for (const other of matches) common.set(other, (common.get(other) ?? 0) + 1)
+    matches.push(key)
+  }
+  for (const [other, count] of common) {
+    const similarity = 2 * count / (triples.size + previous.get(other))
     assert.ok(similarity < .45, other + ' / ' + key + ' · ' + similarity)
   }
-  previous.set(key, triples)
+  previous.set(key, triples.size)
 }
 
 // La première série conserve ses indices et précède les nouveaux supports.
@@ -103,12 +114,13 @@ for (const [unit, first] of Object.entries(firstIndex)) {
   const counts = Object.keys(labels).map(genre => rows.filter(r => r.genre === genre).length)
   assert.ok(counts.every(n => n >= 10), unit + ' · ' + counts)
   assert.ok(!extraReading(unit, first - 1)?.source.id.startsWith('fle-ce/'))
-  // Plusieurs séries disposent déjà de 25 situations originales.
+  // Conserver toutes les situations originales des séries existantes.
   // Les textes partagés ne comptent pas dans les dix exemples par format.
   const topic = topics[unit]
   if (topic) {
     for (const genre of Object.keys(labels)) {
-      if (genre === 'situation' && unit !== 'mois') {
+      // Les scènes génériques de secours ne remplacent pas une banque de situations dédiées.
+      if (genre === 'situation' && readingBank(unit)) {
         assert.equal(rows.slice(0, first).filter(row => row.genre === genre).length, 25, unit)
         continue
       }
