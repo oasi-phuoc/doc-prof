@@ -14,10 +14,14 @@ const firstIndex = {
   etatCivil:25,
   parente:25,
   descriptionLieu:29, portrait:31, caractere:28,
-  dateInvitation:44, mois:39, saisons:44,
+  dateInvitation:44, mois:39, saisons:44, heureInvitation:44,
+  'a1-l03':40, buffet:40,
 }
 const topics = {
   mois:/\b(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\b/iu,
+  heureInvitation:/\b(?:heures?|midi|minuit|h)\b/iu,
+  'a1-l03':/invit|viens|venir|fête/iu,
+  buffet:/\bbuffets?\b/iu,
   saisons:/(?<!\p{L})(?:printemps|été|automne|hiver)(?!\p{L})/iu,
 }
 // Même comparaison que pour les lectures A1 en deux versions.
@@ -42,12 +46,15 @@ for (const [unit, first] of Object.entries(firstIndex)) {
   const counts = Object.keys(labels).map(genre => rows.filter(r => r.genre === genre).length)
   assert.ok(counts.every(n => n >= 10), unit + ' · ' + counts)
   assert.ok(!extraReading(unit, first - 1)?.source.id.startsWith('fle-ce/'))
-  // La série sur les saisons dispose déjà de 25 situations originales.
+  // Plusieurs séries disposent déjà de 25 situations originales.
   // Les textes partagés ne comptent pas dans les dix exemples par format.
   const topic = topics[unit]
   if (topic) {
     for (const genre of Object.keys(labels)) {
-      if (unit === 'saisons' && genre === 'situation') continue
+      if (genre === 'situation' && unit !== 'mois') {
+        assert.equal(rows.slice(0, first).filter(row => row.genre === genre).length, 25, unit)
+        continue
+      }
       assert.ok(rows.slice(first).filter(row => row.genre === genre).length >= 10, unit + '/' + genre)
     }
   }
@@ -65,7 +72,9 @@ for (const [unit, first] of Object.entries(firstIndex)) {
     const pool = scenePool(unit, scenario, false)
     if (topic) {
       assert.match(text, topic, key)
-      assert.ok(pool.questions.some(q => topic.test(q.answer)), key)
+      if (['mois', 'saisons', 'heureInvitation'].includes(unit)) {
+        assert.ok(pool.questions.some(q => topic.test(q.answer)), key)
+      }
     }
     assert.deepEqual(pool.defaults, [0, 1, 2, 3], key)
     assert.equal(new Set(pool.questions.map(q => q.prompt)).size, 4, key)
@@ -83,6 +92,14 @@ for (const [unit, first] of Object.entries(firstIndex)) {
     if (['advert', 'dialogue', 'situation'].includes(genre)) {
       assert.ok(image && image[1] && fs.existsSync(root + '/public' + image[0]), key)
       assert.ok(student.includes(image[0]), key)
+    }
+    if (unit === 'heureInvitation' && genre === 'advert') {
+      const clock = image[0].match(/horloge-(\d+)h(\d{2})\.webp$/)
+      assert.ok(clock, key)
+      assert.ok(pool.questions.some(q => {
+        const time = q.answer.match(/(\d+) h (\d{2})/)
+        return time && Number(time[1]) % 12 === Number(clock[1]) % 12 && time[2] === clock[2]
+      }), key)
     }
     if (genre === 'dialogue') {
       assert.match(student, /gs-speakers/, key)
