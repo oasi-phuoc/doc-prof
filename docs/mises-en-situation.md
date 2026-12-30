@@ -108,7 +108,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Indiquer qui vient chercher son enfant | Disponible |
 | | | Légender une photo pour un album familial | Disponible |
 | | | Retrouver les propriétaires des affaires de la famille | Disponible |
-| | | Présenter son frère à une famille d’accueil | Texte prêt |
+| | | Présenter son frère à une famille d’accueil | Disponible |
 | 2. La situation familiale | Accorder être et l’état civil | Remplir une fiche de renseignements à la commune | Disponible |
 | | | Signaler un changement d’état civil à son assurance | Disponible |
 | | | Vérifier le profil familial de deux personnages avant une inscription | Disponible |
@@ -117,7 +117,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Reconstituer un arbre familial avec un cousin | Disponible |
 | | | Présenter les invités à un mariage | Disponible |
 | | | Identifier la personne à prévenir pour chaque enfant | Disponible |
-| | | Enregistrer une légende pour une ancienne photo de famille | Texte prêt |
+| | | Enregistrer une légende pour une ancienne photo de famille | Disponible |
 
 ## A1 · La description
 
