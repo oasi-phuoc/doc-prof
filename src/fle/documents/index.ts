@@ -33,6 +33,7 @@ import { devoirs } from './lectures/devoirs'
 import { inscription } from './lectures/inscription'
 import { tempsJournee } from './lectures/tempsJournee'
 import { rituels } from './lectures/rituels'
+import { toilette } from './lectures/a1-l08'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -124,6 +125,7 @@ const supplements:Record<string,Support[]> = {
   inscription,
   tempsJournee,
   rituels,
+  'a1-l08': toilette,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)

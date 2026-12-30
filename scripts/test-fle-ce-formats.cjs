@@ -27,8 +27,10 @@ const firstIndex = {
   inscription:42,
   tempsJournee:39,
   rituels:39,
+  'a1-l08':39,
 }
 const topics = {
+  'a1-l08':/douche|savon|serviette|shampoing|cheveu|pantalon|chemise|pyjama|toilette|brosse|se lave|se coiffe|vêtement|peigne|miroir|manteau|chaussure|lavabo|coiffure|coiffeuse|rasoir|dentifrice/iu,
   rituels:/réveil|coucher|couch|soir|matin|nuit|lever|lit|pyjama|brosse|dentifrice|oreiller|couverture|endorm|toilette|lavabo|dorm|dort|chambre|chausson|se doucher|habitud/iu,
   tempsJournee:/journée|matin|midi|soir|nuit|semaine|week-end|lever du soleil|coucher du soleil|jour|heure|crépuscule|aurore|horloge/iu,
   inscription:/inscri|s’inscr|carte|badge|guichet|étudiant|formulaire|dossier|passeport|courriel|signature|inscription|place|attestation|pièce d’identité/iu,
