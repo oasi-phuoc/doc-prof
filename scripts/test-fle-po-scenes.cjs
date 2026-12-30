@@ -25,14 +25,19 @@ for (const type of fleTypes) {
   const cards=comprehensionPicks(menu,block,'PO')
   const picks=comprehensionPicks(menu,block,'PO2')
   assert.ok(cards.length && cards.every(p=>p.id!=='PO2'),unit)
-  assert.deepEqual(picks, Array.from({length:10},(_,scenario)=>({id:'PO2',scenario})),unit)
+  const total=10+({'a1-l02':5,etatCivil:4,parente:5}[unit] ?? 0)
+  assert.deepEqual(picks, Array.from({length:total},(_,scenario)=>({id:'PO2',scenario})),unit)
   const stories=speakingStories(unit)
-  assert.equal(stories.length,10,unit)
+  assert.equal(stories.length,total,unit)
+  if(total>10) {
+    const oldTitles=require('../src/fle/scenarios/reperes-po-a1.json')[unit].map(row=>row[0])
+    assert.deepEqual(stories.slice(10-oldTitles.length,10).map(s=>s.title),oldTitles)
+  }
   const pages=selectedFlePages('fle-a1',block,picks,()=>({}))
   const saved=JSON.parse(JSON.stringify(pages))
   assert.equal(selectionFor('fle-a1',saved[0]).current.id,'PO2',unit)
   const sheets=buildWorksheets(saved,42)
-  assert.equal(sheets.length,10,unit)
+  assert.equal(sheets.length,total,unit)
   for (const [i,story] of stories.entries()) {
     const label=unit+' · '+story.title
     const face=sheets[i].items[0].flePage.dossier

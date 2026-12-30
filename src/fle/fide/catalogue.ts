@@ -62,16 +62,6 @@ for (const [unit,group] of Object.entries(records)) {
 export const withoutArt = new Set<Parcours>(['canari', ...missions.keys()])
 for (const id of illustrated) withoutArt.delete(id as Parcours)
 
-// Projet initial de chaque sous-thème. Les projets ne créent aucune page vide.
-const projects: Record<string,string> = {
-  'a1-l02':'Présenter sa famille à un nouveau voisin',
-  etatCivil:'Remplir une fiche de renseignements à la commune',
-  parente:'Organiser une visite chez ses grands-parents',
-}
-export function proposal(unit:string,label:string) {
-  return projects[unit] ?? label.replace(/^\d+\. /,'')
-}
-
 const extensions: Partial<Record<string,{ grammar:string, tasks:string[] }>> = additions
 
 export function situationsFor(unit:string,label:string) {
@@ -81,6 +71,6 @@ export function situationsFor(unit:string,label:string) {
   return {
     grammar: extra?.grammar,
     available,
-    planned: available.length ? tasks : [proposal(unit,label), ...tasks],
+    planned: available.length ? tasks : [label.replace(/^\d+\. /,''), ...tasks],
   }
 }

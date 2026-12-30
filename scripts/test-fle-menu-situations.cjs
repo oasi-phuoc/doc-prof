@@ -97,6 +97,17 @@ for (const type of fleTypes) {
     assert.equal(choices.length,5)
     assert.equal(menu.situations.planned.length,0)
   }
+  if (['a1-l02','etatCivil','parente'].includes(unit)) {
+    assert.equal(ids.length,unit==='etatCivil'?4:5)
+    assert.deepEqual(menu.situations.planned,[])
+    for (const id of ids) {
+      const {item}=missions.get(id)
+      assert.equal(item.exchange.length,7,id)
+      assert.equal(new Set(item.scenes).size,4,id)
+      for(const [i,key] of ['question','answer','alternative','detail'].entries())
+        assert.ok(item.exchange[i].includes(item[key]),id+' · '+key)
+    }
+  }
   if (ids.length>1) {
     const domain = type.topic.slice(0,6)
     const pages = selectedFlePages(domain,{...defaultPage(domain),...block},choices.map(({id})=>({id})),()=>({}))

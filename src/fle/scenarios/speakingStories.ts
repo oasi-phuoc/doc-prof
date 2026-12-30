@@ -47,15 +47,21 @@ export function speakingStories(unit:string):Story[] {
     stories.push({title,instruction:illustrated,cues:[],...support})
   }
   // Une seule occurrence du retour de baskets, qui figure dans deux menus FIDE.
+  // Les trois banques famille avaient déjà dix scénarios enregistrés par indice.
+  // Ajouter leurs nouvelles missions à la fin pour conserver les fiches existantes.
+  const family = ['a1-l02','etatCivil','parente'].includes(unit)
+  const extras:Story[]=[]
   for (const id of ready[unit] ?? []) {
     if (id==='retour' && unit==='tenue') continue
-    stories.push(publishedStory(id))
+    if (family) extras.push(publishedStory(id))
+    else stories.push(publishedStory(id))
   }
   for (const [title,a,b,c,d,model] of additional[unit] ?? []) {
     stories.push({title,cues:[a,b,c,d],instruction:'Imaginez une scène avec ces quatre indices. Racontez-la dans l’ordre.',
       questions:['Où êtes-vous ? Que se passe-t-il ?', 'Que dites-vous à l’autre personne ?'],
       model:'Par exemple, vous pouvez dire « '+model+' »'})
   }
+  stories.push(...extras)
   banks.set(unit,stories)
   return stories
 }

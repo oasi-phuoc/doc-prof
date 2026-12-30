@@ -17,29 +17,15 @@
   },
   "a1-l02": {
     "grammar": "Choisir le possessif selon le nom",
-    "tasks": [
-      "Indiquer qui vient chercher son enfant",
-      "Légender une photo pour un album familial",
-      "Retrouver les propriétaires des affaires de la famille",
-      "Présenter son frère à une famille d’accueil"
-    ]
+    "tasks": []
   },
   "etatCivil": {
     "grammar": "Accorder être et l’état civil",
-    "tasks": [
-      "Signaler un changement d’état civil à son assurance",
-      "Vérifier le profil familial de deux personnages avant une inscription",
-      "Expliquer à une association qui vit dans son foyer"
-    ]
+    "tasks": []
   },
   "parente": {
     "grammar": "Employer mon devant une voyelle et mes au pluriel",
-    "tasks": [
-      "Reconstituer un arbre familial avec un cousin",
-      "Présenter les invités à un mariage",
-      "Identifier la personne à prévenir pour chaque enfant",
-      "Enregistrer une légende pour une ancienne photo de famille"
-    ]
+    "tasks": []
   },
   "descriptionLieu": {
     "grammar": "Situer des objets avec c’est, il y a et il est",

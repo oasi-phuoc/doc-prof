@@ -16,7 +16,7 @@ Dans le catalogue audio, choisir FLE puis « Mise en situation » pour retrouver
 
 ## Utiliser la liste
 
-Chaque sous-thème propose jusqu’à cinq tâches, parcours existant compris. Les lignes « À concevoir » sont des pistes pour le cours. Les mentions « Disponible » et « Texte prêt » indiquent les parcours utilisables. Avec « Texte prêt », les quatre scènes sont à lire et les cartes portent une lettre en attendant les illustrations. Le guide contient le dialogue à lire en répartissant les rôles.
+Chaque sous-thème propose jusqu’à cinq tâches, parcours existant compris. Les mentions « Disponible » et « Texte prêt » indiquent les parcours utilisables. Avec « Texte prêt », les quatre scènes sont à lire et les cartes portent une lettre en attendant les illustrations. Le guide contient le dialogue à lire en répartissant les rôles.
 
 Choisir une tâche et répartir les rôles. Chaque partenaire dispose d’une information utile à l’autre. Préparer les mots du sous-thème et une phrase avec le point de grammaire indiqué. Jouer la scène, puis vérifier ensemble le résultat concret.
 
@@ -104,20 +104,20 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. La famille | Choisir le possessif selon le nom | Présenter sa famille à un nouveau voisin | À concevoir |
-| | | Indiquer qui vient chercher son enfant | À concevoir |
-| | | Légender une photo pour un album familial | À concevoir |
-| | | Retrouver les propriétaires des affaires de la famille | À concevoir |
-| | | Présenter son frère à une famille d’accueil | À concevoir |
-| 2. La situation familiale | Accorder être et l’état civil | Remplir une fiche de renseignements à la commune | À concevoir |
-| | | Signaler un changement d’état civil à son assurance | À concevoir |
-| | | Vérifier le profil familial de deux personnages avant une inscription | À concevoir |
-| | | Expliquer à une association qui vit dans son foyer | À concevoir |
-| 3. La famille élargie | Employer mon devant une voyelle et mes au pluriel | Organiser une visite chez ses grands-parents | À concevoir |
-| | | Reconstituer un arbre familial avec un cousin | À concevoir |
-| | | Présenter les invités à un mariage | À concevoir |
-| | | Identifier la personne à prévenir pour chaque enfant | À concevoir |
-| | | Enregistrer une légende pour une ancienne photo de famille | À concevoir |
+| 1. La famille | Choisir le possessif selon le nom | Présenter sa famille à un nouveau voisin | Texte prêt |
+| | | Indiquer qui vient chercher son enfant | Texte prêt |
+| | | Légender une photo pour un album familial | Texte prêt |
+| | | Retrouver les propriétaires des affaires de la famille | Texte prêt |
+| | | Présenter son frère à une famille d’accueil | Texte prêt |
+| 2. La situation familiale | Accorder être et l’état civil | Remplir une fiche de renseignements à la commune | Texte prêt |
+| | | Signaler un changement d’état civil à son assurance | Texte prêt |
+| | | Vérifier le profil familial de deux personnages avant une inscription | Texte prêt |
+| | | Expliquer à une association qui vit dans son foyer | Texte prêt |
+| 3. La famille élargie | Employer mon devant une voyelle et mes au pluriel | Organiser une visite chez ses grands-parents | Texte prêt |
+| | | Reconstituer un arbre familial avec un cousin | Texte prêt |
+| | | Présenter les invités à un mariage | Texte prêt |
+| | | Identifier la personne à prévenir pour chaque enfant | Texte prêt |
+| | | Enregistrer une légende pour une ancienne photo de famille | Texte prêt |
 
 ## A1 · La description
 
