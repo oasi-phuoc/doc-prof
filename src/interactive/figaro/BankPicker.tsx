@@ -5,11 +5,12 @@ import { access } from './library'
 import { branches, prepareSelection, type BankCopy, type EvaKind, type Selection } from './programmes'
 import { nextGameSeed } from '../game-run'
 
-export default function BankPicker({ previous, done, cancel }: {
+export default function BankPicker({ previous, done, cancel, append }: {
+  append?: boolean;
   previous?: Selection; done: (copy: BankCopy) => void; cancel: () => void
 }) {
   const rights = access()
-  const domains = (Object.keys(labels) as Subject[]).filter(domain => allows(rights, { domain }))
+  const domains = (Object.keys(labels) as Subject[]).filter(domain => (!append || domain !== 'logistique-pq') && allows(rights, { domain }))
   const [domain, setDomain] = useState(previous?.domain ?? domains[0])
   const choices = branches(rights, domain)
   const [topic, setTopic] = useState(previous?.topic ?? choices[0]?.topic)

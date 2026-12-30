@@ -3,7 +3,7 @@ import type { SavedFiche } from '@/fiches/recipe'
 import { library, access } from './library'
 import { copyWorksheet, type WorksheetCopy } from './worksheet'
 
-export default function SavedCopies({ select }: { select: (copy: WorksheetCopy) => void }) {
+export default function SavedCopies({ select, append }: { append?: boolean; select: (copy: WorksheetCopy) => void }) {
   const [items, setItems] = useState<SavedFiche[]>()
   const [query, search] = useState('')
   const [error, warn] = useState('')
@@ -16,7 +16,7 @@ export default function SavedCopies({ select }: { select: (copy: WorksheetCopy) 
       .catch(() => { if (active) warn('Impossible d’ouvrir la bibliothèque. Vérifie la connexion et les droits du compte.') })
     return () => { active = false }
   }, [attempt])
-  const matches = items?.filter(sheet => sheet.name.toLocaleLowerCase('fr').includes(query.trim().toLocaleLowerCase('fr')))
+  const matches = items?.filter(sheet => (!append || !sheet.recipe.pages.some(p => p.domain === 'logistique-pq')) && sheet.name.toLocaleLowerCase('fr').includes(query.trim().toLocaleLowerCase('fr')))
   return <section className="fg-panel">
     <h2>Mes fiches</h2>
     {error ? <div role="alert" className="fg-warn">{error} <button onClick={() => {

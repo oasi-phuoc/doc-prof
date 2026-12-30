@@ -21,7 +21,7 @@ node --test tests/interactive/figaro.test.mjs
 INTERACTIVE_TEST_URL=http://127.0.0.1:5183 node tests/interactive/figaro-browser.mjs
 ```
 
-Les treize tests de logique vérifient les données, les droits, les choix, les manches et les 1 080 suites de verdicts du cahier. Chromium couvre les refus directs, le compte restreint, le double clic, la pause, le bilan et la révision à 360, 390, 768, 1 366 et 1 920 px. Un parcours à 360 px vérifie aussi EVA, PQ, la rédaction, l’aperçu et le quiz au tableau. Des tests en classe et la validation des supports réels restent nécessaires.
+Les quatorze tests de logique vérifient les données, les droits, les choix, les manches et les 1 080 suites de verdicts du cahier. Chromium couvre les refus directs, le compte restreint, le double clic, la pause, le bilan et la révision à 360, 390, 768, 1 366 et 1 920 px. Un parcours à 360 px vérifie aussi EVA, PQ, la rédaction, l’aperçu et le quiz au tableau. Des tests en classe et la validation des supports réels restent nécessaires.
 
 ## Ce que le dépôt permet déjà
 
@@ -275,3 +275,9 @@ Le test `tests/interactive/figaro-library-browser.mjs` simule la réponse du ser
 - **Garder un brouillon pendant 24 heures** conserve sur demande un jeu personnel textuel dans le navigateur. Sa réouverture reporte l’expiration. Le brouillon est distinct des versions nommées et du journal de reprise. La lecture revérifie le compte et refuse un jeu hors périmètre ou un contenu invalide.
 - Une version personnelle enregistrée et jouée sans modification peut être reprise pendant sept jours. Le journal contient son identifiant et les décisions de jeu. La réouverture recherche la version autorisée et vérifie la série avant de restaurer le tour. Les créations en cours, les fiches ouvertes dans le générateur et les démonstrations restent temporaires.
 - `figaro-options-browser.mjs` vérifie sur Chromium à 360 px la reprise PQ après actualisation, la modification d’une question TCF B1, le quiz sans indice, la récupération et l’effacement du brouillon, puis les options de mascotte et de minuterie. Les treize tests de logique, les 43 fichiers du contrôle TypeScript ciblé et le contrôle oxlint passent.
+
+### Composer une séance dans l’onglet · lots 02 et 03
+
+- Depuis un jeu personnel, une fiche ou un thème compatible, **Ajouter un thème ou module** ou **Ajouter une fiche** ouvre l’aperçu de la série réunie. L’ajout nécessite une validation. Les deux actions peuvent se succéder et la rédaction de questions reste disponible. Les exercices liés et les écoutes gardent leurs groupes respectifs. Le pilote refuse la répétition d’une même piste, d’une fiche ou de questions identiques, ainsi que l’ajout d’une mission PQ.
+- Chaque source est contrôlée au lancement et à la reprise. La série composée est disponible sur cet appareil dans l’onglet. Son enregistrement permanent et son partage par téléphone restent indisponibles.
+- Avec une API de bibliothèque simulée, `figaro-library-browser.mjs` vérifie l’ajout du thème FLE A1 des salutations aux douze questions d’une fiche de comparaison, la conservation des douze énoncés, la lecture seule, l’absence de partage et le refus de reprise après modification de la fiche. Les quatorze tests moteur, le contrôle TypeScript ciblé sur 44 fichiers et le contrôle oxlint passent.

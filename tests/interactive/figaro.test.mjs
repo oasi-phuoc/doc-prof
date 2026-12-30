@@ -25,6 +25,26 @@ try {
     assert.throws(() => shuffledOrder(series.slice(0,3)))
   })
 
+  await test('Combiner les copies isole les groupes liés, évite les doublons et refuse les missions PQ', async () => {
+    const { combine } = await load('combine')
+    const sheet = { origin:'saved',chapter:samples[0],source:{id:'a',issues:[{source:'Page 2',reason:'À revoir'}]},
+      questions:questions.slice(0,2).map(q => ({ ...q,group:'1' })),title:'Fiche' }
+    const bank = { origin:'bank',chapter:samples[0], questions:questions.slice(2,4).map(q => ({...q,group:'1'})),title:'Leçon' }
+    const mixed = combine(sheet, bank)
+    assert.deepEqual(mixed.questions.map(q=>q.group), ['1','1','part-2/1','part-2/1'])
+    assert.equal(mixed.parts[0],sheet)
+    assert.equal(mixed.parts[1],bank)
+    assert.equal(mixed.issues.length,1)
+    assert.equal(bank.questions[0].group,'1')
+    assert.equal(mixed.modified,true)
+    assert.throws(()=> combine(mixed,sheet),/déjà/)
+    assert.throws(()=> combine(mixed,bank),/déjà/)
+    assert.throws(()=> combine(mixed,{ ...bank,chapter:{domain:'logistique-pq'} }),/séparément/)
+    assert.throws(()=> combine({ ...bank,questions:[{...questions[2],audio:'a'}] },
+      { ...bank,questions:[{...questions[4],audio:'a'}] }),/écoute/)
+    assert.equal(combine({ ...bank,questions:[{ ...questions[0],figure:{type:'triangle'} }] },
+      { ...bank,questions:[{ ...questions[0],figure:{type:'circle'} }] }).questions.length,2)
+  })
   const begin = () => start(questions, 'figaro', 'solo')
   const right = g => answer(g, g.questions[g.index].correct)
   const wrong = g => answer(g, (g.questions[g.index].correct + 1) % g.questions[g.index].choices.length)
