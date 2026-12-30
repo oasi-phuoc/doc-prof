@@ -191,6 +191,24 @@ const scenes: Record<string, Record<string, Illustration>> = {
     'Le petit guide des pauses': ['parcours/a2-mot-tasse', 'Une tasse avec sa soucoupe.'],
     'Un rendez-vous avec le directeur': ['parcours/a2-mot-bureau', 'Un bureau avec une lampe et des crayons.'],
   },
+  'a1-l10': {
+    'Un pantalon qui glisse': ['parcours/a2-mot-pantalon', 'Un pantalon beige à poches.'],
+    'Les manches du manteau': ['parcours/a2-mot-gants', 'Une paire de gants d’hiver à motifs.'],
+    'Le prix de la veste bleue': ['famille/veste', 'Une veste bleu foncé à deux boutons.'],
+    'La cabine derrière le rideau': ['lexique/cabine-essayage', 'Une cabine avec un miroir, un tabouret et un rideau.'],
+    'Les mesures à distance': ['parcours/a2-mot-robe', 'Une robe rouge suspendue à un cintre.'],
+    'Le pantalon du bal': ['lexique/pantalon', 'Un pantalon vert.'],
+    'Le pull sur la chemise': ['parcours/a2-mot-chemise', 'Une chemise à manches longues.'],
+    'Une amie dans la boutique': ['lexique/jupe', 'Une cliente essaie une jupe verte.'],
+    'La réservation au dépôt-vente': ['lexique/veste', 'Une veste verte.'],
+    'Une valise trop pleine': ['parcours/a2-mot-manteau', 'Un manteau d’hiver et une écharpe.'],
+    'Le vélo et le jean': ['parcours/a2-mot-velo', 'Un vélo bleu avec un panier.'],
+    'Le tee-shirt du club': ['lexique/taille', 'Trois tee-shirts du même modèle dans des tailles différentes.'],
+    'L’échange avec le ticket': ['parcours/a2-mot-pull', 'Un pull jaune à manches longues.'],
+    'La poche du tablier': ['parcours/a2-mot-tablier', 'Un tablier avec une poche sur le devant.'],
+    'Une commande entre deux tailles': ['parcours/a2-mot-veste', 'Une veste avec une fermeture sur le devant.'],
+    'Les bottes pour la pluie': ['lexique/chaussettes', 'Une paire de chaussettes épaisses.'],
+  },
 }
 
 export function writingImage(unit: string, title: string): Illustration | undefined {
