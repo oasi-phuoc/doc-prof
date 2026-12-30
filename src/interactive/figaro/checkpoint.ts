@@ -8,7 +8,7 @@ import type { Reference } from './worksheet'
 // Persist the reference and decisions, never a copy of the worksheet, its key
 // or its model answers. Reload and authorize the source before replaying.
 export type ResumeSource = { bank: Selection } | { source: Pick<Reference, 'id' | 'version' | 'seed'> }
-export type PlayOptions = { mascot: MascotKind; seconds: number; automatic: boolean }
+export type PlayOptions = { mascot: MascotKind; seconds: number; automatic: boolean; contrast?: boolean }
 export const initialOptions: PlayOptions = { mascot: 'owl', seconds: 0, automatic: false }
 export const secondsOptions = [0, 15, 30, 60, 90, 120]
 type Event = 'timeout' | number | { mark: number } | 'listen' | 'reveal' | 'next' | 'mark' | 'attack' | 'shield' | 'power'
@@ -21,6 +21,7 @@ export type Checkpoint = {
   fingerprint: number
   events: Event[]
   options?: PlayOptions
+  order?: number[]
   milliseconds?: number
 }
 export const checkpointKey = (scope: string) => 'clairfle.figaro.v1.' + hash(scope)
@@ -43,8 +44,12 @@ export function readCheckpoint(raw: string, now = Date.now()): Checkpoint | null
     !Number.isSafeInteger(data.fingerprint) || !Array.isArray(data.events) || data.events.length > 10000) {
     throw Error('Version de sauvegarde inconnue.')
   }
+  if (data.order !== undefined && (!Array.isArray(data.order) || data.order.some((i: unknown) => !Number.isInteger(i)))) {
+    throw Error('Ordre incompatible.')
+  }
   const options = data.options
   if (options !== undefined && (!options || !MASCOTS.some(m => m.id === options.mascot && m.id !== 'dragon') ||
+    (options.contrast !== undefined && typeof options.contrast !== 'boolean') ||
     !secondsOptions.includes(options.seconds) || typeof options.automatic !== 'boolean')) throw Error('Réglages incompatibles.')
   if (data.milliseconds !== undefined && (!Number.isInteger(data.milliseconds) || data.milliseconds <= 0 ||
     data.milliseconds > 120000)) throw Error('Durée incompatible.')

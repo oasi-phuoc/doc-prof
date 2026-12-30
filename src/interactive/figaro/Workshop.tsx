@@ -22,11 +22,11 @@ function Activity({ task }: { task: Task }) {
     </div>)}
     {!!task.images?.length && <div className="fg-task-pictures">{task.images.map((image, i) => <div key={i}>
       {task.labels?.[i] && <strong>{task.labels[i]}</strong>}
-      <SafeImage src={image} alt={'Support ' + (i + 1)} />
+      <SafeImage zoom src={image} alt={'Support ' + (i + 1)} />
     </div>)}</div>}
     {current && steps && <>
       <h3 aria-live="polite">Étape {index + 1} sur {steps.length}</h3>
-      <SafeImage key={index} src={current.image.src} alt={current.image.alt} />
+      <SafeImage zoom key={index} src={current.image.src} alt={current.image.alt} />
       <p>{current.text}</p>
       <div className="fg-line">
         <button disabled={!index} onClick={() => setIndex(index - 1)}>Étape précédente</button>

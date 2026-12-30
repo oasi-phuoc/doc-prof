@@ -5,7 +5,11 @@ import { Icon } from '../components/Icons'
 import { labels, permitted, questionsFor, type Chapter, type Question } from './catalog'
 import { samples } from './samples'
 import { seriesRounds, start, type Game, type Kind, type Mode } from './core'
-import { Mascot, Match } from './Match'
+import { PrintedCards, CardSettings } from './Cards'
+import { readCards, type Palette } from './printed'
+import { Attachments } from './Attachments'
+import { Mascot, Match, Choices } from './Match'
+import { canShuffle, reorder, shuffledOrder } from './order'
 import { authors } from './authored'
 import { MyGames, SaveGame } from './MyGames'
 import { Editor } from './Editor'
@@ -33,6 +37,7 @@ type Draft = Partial<Pick<BankCopy, 'issues' | 'bank' | 'tasks'>> & {
   origin: 'theme' | 'fiche' | 'create' | 'saved' | 'bank'
   source?: Reference
   current?: CurrentCopy['current']
+  order?: number[]
   modified?: boolean
   authoredId?: string
 }
@@ -47,6 +52,23 @@ function prepare(chapter: Chapter, ids: string[], origin: Draft['origin']): Draf
 const sampleIds = new Set(['salutations', 'nombres-comparer', 'figures-nommer', 'tcf-ce-ex-2', 'tcm-csc-ex04', 'mixte', 'c17'])
 const all = (chapter: Chapter) => chapter.units.map(u => u.id)
 const subject = (chapter: Chapter) => labels[chapter.domain].split(' ')[0]
+
+function PreviewQuestions({ questions }: { questions: Question[] }) {
+  const [shown, setShown] = useState<number>()
+  return <div className="fg-review">
+    <p>Choisis une question pour voir ses supports et ses propositions.</p>
+    <ol>{questions.map((q, i) => <li key={i}>
+      <button aria-expanded={shown === i} onClick={() => setShown(shown === i ? undefined : i)}>{q.prompt}</button>
+      {shown === i && <div className="fg-panel">
+        <small>{q.unit}</small>
+        {q.context && <p className="fg-document">{q.context}</p>}
+        {q.audio && <p>Écoute limitée à {q.maxListens ?? 2} passages pendant la partie.</p>}
+        <Attachments q={q} />
+        <Choices q={q} />
+      </div>}
+    </li>)}</ol>
+  </div>
+}
 
 function Picker({ choices, previous, done, cancel }: {
   choices: Chapter[]; previous?: Draft; done: (d: Draft) => void; cancel: () => void
@@ -156,10 +178,20 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
   const [kind, setKind] = useState<Kind>(handoff ? 'quiz' : 'figaro')
   const [draft, setDraft] = useState<Draft | undefined>(handoff)
   const [candidate, preview] = useState<Draft>()
+  const [mix, setMix] = useState(false)
   const [shareError, setShareError] = useState('')
   const [drawFailed, rejectDraw] = useState(false)
+  const [palette, setPalette] = useState<Palette>()
   const [options, configure] = useState<PlayOptions>(initialOptions)
   const [run, setRun] = useState<{ options: PlayOptions; copy: Draft; game: Game; restored?: Game; checkpoint?: Checkpoint }>()
+  // At preparation time read the local print settings. Never change the
+  // palette in the middle of a session or write a journal for a demo.
+  useEffect(() => {
+    if (screen !== 'prepare' || run || mode !== 'classe') return
+    let stopped = false
+    void readCards().then(cards => { if (!stopped) setPalette(cards) }, () => { if (!stopped) setPalette(undefined) })
+    return () => { stopped = true }
+  }, [screen, mode, run])
   const storageKey = checkpointKey(scope)
   const [canResume, setCanResume] = useState(() => {
     try { return !!loadCheckpoint(storageKey) } catch { return false }
@@ -244,6 +276,12 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
       copy = copyWorksheet(access(), sheet, data.source.source.seed)
     }
     if (scope !== sessionKey()) throw Error()
+    if (data.mode === 'classe') setPalette(await readCards().catch(() => undefined))
+    if (scope !== sessionKey()) throw Error()
+    if (data.order) {
+      if (copy.chapter.domain === 'logistique-pq' || copy.chapter.context) throw Error()
+      copy = { ...copy, questions: reorder(copy.questions, data.order), order: data.order }
+    }
     const restored = resumeGame(data, copy.questions)
     setDraft(copy)
     confirmSelection(true)
@@ -294,7 +332,7 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
     if (source && !copy.current && !copy.modified && copy.questions.every(q => q.origin)) {
       if (canResume && !confirm('Remplacer la dernière partie enregistrée sur cet appareil ?')) return
       try {
-        data = saveCheckpoint(storageKey, checkpoint(source, game, settings))
+        data = saveCheckpoint(storageKey, { ...checkpoint(source, game, settings), order: copy.order })
         setCanResume(true)
       } catch { storageFailure() }
     }
@@ -311,7 +349,15 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
       share({ scope, quiz, programme, verify: () => verify(copy) })
     } catch { setShareError('Ce support est réservé au tableau. La sélection reste inchangée.') }
   })
+  const mixQuestions = (previous: Draft) => guarded(async () => {
+    if (previous.chapter.domain === 'logistique-pq' || previous.chapter.context || !await verify(previous)) return
+    const order = shuffledOrder(previous.questions)
+    setMix(true)
+    preview({ ...previous, questions: reorder(previous.questions, order),
+      order: previous.order ? order.map(i => previous.order![i]) : order })
+  })
   const redraw = (previous: Draft) => guarded(async () => {
+    setMix(false)
     rejectDraw(false)
     try {
       if (scope !== sessionKey()) throw Error()
@@ -338,7 +384,7 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
     if (!run) body.current?.focus({ preventScroll: true })
-  }, [screen, run])
+  }, [screen, run, candidate])
 
   const modes = <div className="fg-tabs" role="group" aria-label="Mode">
     <button aria-pressed={mode === 'classe'} onClick={() => setMode('classe')}>En classe</button>
@@ -351,30 +397,34 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
       <button onClick={() => { setError(''); home(); setDraft(undefined) }}>Retour à l’accueil</button></div>
   </section>
   if (candidate) return <section className="fg-panel">
-    <h1>Aperçu du nouveau tirage</h1>
+    <h1>{mix ? 'Aperçu du nouvel ordre' : 'Aperçu du nouveau tirage'}</h1>
+    {mix && <p>Les questions d’un même document restent ensemble. Les réponses et les supports sont inchangés.</p>}
     <p>{candidate.questions.length} questions · {candidate.tasks?.length ?? 0} activités guidées</p>
-    <ol>{candidate.questions.map((q, i) => <li key={i}>{q.prompt}</li>)}</ol>
+    {!!candidate.questions.length && <PreviewQuestions questions={candidate.questions} />}
     {candidate.tasks?.map((task, i) => <p key={i}>{task.prompt}</p>)}
     {(candidate.source?.issues ?? candidate.issues)?.map((issue, i) => <p className="fg-warn" key={i}>{issue.source} · {issue.reason}</p>)}
-    {draft?.modified && <p>Les questions ajoutées sont conservées. Les indices et explications modifiés à la main seront remplacés.</p>}
+    {!mix && draft?.modified && <p>Les questions ajoutées sont conservées. Les indices et explications modifiés à la main seront remplacés.</p>}
     <div className="fg-line">
       <button className="fg-primary" disabled={!candidate.questions.length && !candidate.tasks?.length} onClick={() => {
         setDraft(candidate)
         confirmSelection(false)
-        setKind('quiz')
+        if (!mix) setKind('quiz')
         preview(undefined)
-      }}>Utiliser ce tirage</button>
+      }}>{mix ? 'Utiliser cet ordre' : 'Utiliser ce tirage'}</button>
       <button onClick={() => preview(undefined)}>Annuler</button>
     </div>
   </section>
   if (run) {
-    const view = <Match initial={run.game} title={run.copy.title} context={run.copy.chapter.context}
+    const view = <PrintedCards palette={run.game.mode === 'classe' ? palette : undefined}>
+      <div className={'fg-stack' + (run.options.contrast ? ' fg-contrast' : '')}>
+      <Match initial={run.game} title={run.copy.title} context={run.copy.chapter.context}
     home={home} quit={() => setRun(undefined)} checking={checking}
     options={run.options} milliseconds={run.checkpoint?.milliseconds} saveClock={saveClock}
     restored={run.restored} record={run.checkpoint ? record : undefined}
     storage={storageError || (run.checkpoint ? 'Reprise sur cet appareil pendant sept jours avec le même compte.'
       : 'Cette séance reste ouverte dans cet onglet. Fermer ou actualiser la page l’efface.')}
     resume={next => guarded(async () => { if (await verify(run.copy)) next() })} />
+      </div></PrintedCards>
 
     if (!run.game.questions.some(q => q.audio || q.images || q.choiceImages || q.fractionFigure)) return view
     return <Suspense fallback={<p role="status">Préparation des supports…</p>}>
@@ -397,7 +447,8 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
   const create = authors(chapters, { account, domains: domainsForAccount(account) })
   const authoring = draft?.origin === 'create'
 
-  return <div ref={body} tabIndex={-1} className="fg-stack">
+  return <PrintedCards palette={solo ? undefined : palette}>
+  <div ref={body} tabIndex={-1} className={'fg-stack' + (options.contrast ? ' fg-contrast' : '')}>
     {screen === 'home' && <>
       <div className="fg-row"><h1>Jouer en classe</h1>{modes}</div>
       <div className="fg-cards">
@@ -475,6 +526,8 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
         </>}
         {(draft.source?.redraw || draft.bank && !pq) && <button disabled={checking} onClick={() => redraw(draft)}>
           Nouveau tirage <small>Voir les nouvelles questions avant de remplacer la série.</small></button>}
+        {!pq && !draft.chapter.context && canShuffle(draft.questions) &&
+          <button disabled={checking} onClick={() => mixQuestions(draft)}>Mélanger l’ordre</button>}
         {drawFailed && <p role="alert">Nouveau tirage indisponible. Ta préparation est conservée.</p>}
         {draft.tasks && draft.tasks.length > 0 &&
           <button onClick={() => guarded(async () => { if (await verify(draft)) setScreen('workshop') })}>Atelier guidé · {draft.tasks.length} activité{draft.tasks.length > 1 ? 's' : ''}</button>}
@@ -497,7 +550,7 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
           <p>Vous arrivez en cours. Saluez votre professeur, puis présentez un ami à la classe. Jouez les deux rôles.</p>
         </details>}
         {count > 0 && <details><summary>Voir les questions</summary>
-          <ol>{draft.questions.map((q, i) => <li key={i}>{q.prompt}</li>)}</ol>
+          <PreviewQuestions questions={draft.questions} />
         </details>}
         {!draft.chapter.context && !pq && <button disabled={authoring && count >= 100} onClick={() => setScreen('editor')}>+ Ajouter une question</button>}
         {authoring && pq && <button disabled={!draft.chapter.context?.trim() || count >= 6} onClick={() => setScreen('editor')}>
@@ -527,9 +580,15 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
         <button disabled={listening || !sizes.length || missing >= 0} aria-pressed={kind === 'figaro'} onClick={() => setKind('figaro')}><Icon name="mascot" />
           <span>Figaro<small>{solo ? 'Défie le dragon.' : 'Unissez vos forces contre le dragon.'}</small></span></button>
       </div>
-      {!listening && <details>
+      <details>
         <summary>Options du jeu</summary>
-        {kind === 'figaro' ? <div className="fg-line">
+        <label className="fg-unit"><input type="checkbox" checked={!!options.contrast}
+          onChange={e => configure({ ...options, contrast: e.target.checked })} /> Renforcer le contraste</label>
+        {!solo && <CardSettings set={setPalette} count={Math.max(...draft.questions.map(q => q.choices.length))} />}
+        {(listening || draft.questions.some(q => q.images || q.choiceImages || q.fractionFigure)) &&
+          <p>Les supports du quiz sont chargés avant la première question. Gardez cet onglet ouvert pour jouer sans connexion.</p>}
+        {listening ? <p>Les écoutes se jouent sans chrono, dans l’ordre du document.</p> :
+        kind === 'figaro' ? <div className="fg-line">
           <Mascot hero={options.mascot} />
           <label>Ta mascotte<select value={options.mascot} onChange={e => configure({ ...options, mascot: e.target.value as MascotKind })}>
             {MASCOTS.filter(m => m.id !== 'dragon').map(m =>
@@ -542,7 +601,7 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
           {solo && <label className="fg-unit"><input type="checkbox" checked={options.automatic}
             onChange={e => configure({ ...options, automatic: e.target.checked })} /> Passer à la suite après 6 secondes de correction</label>}
         </>}
-      </details>}
+      </details>
       {!solo && kind === 'quiz' && !listening && !pq && (draft.bank || draft.source || draft.origin === 'create') &&
         (count > 100 ? <p>Pour les téléphones ou le défi local, limite la sélection à 100 questions.</p>
           : <><button disabled={checking || Boolean(issues.length && !confirmed)} onClick={() => openShared(draft)}>
@@ -563,5 +622,5 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
       <small>{draft && (draft.source || draft.bank) && !draft.current && !draft.modified
         ? 'Reprise locale de la partie pendant sept jours' : 'Essais et modifications temporaires'}</small>
     </footer>
-  </div>
+  </div></PrintedCards>
 }

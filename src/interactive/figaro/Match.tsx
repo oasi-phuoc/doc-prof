@@ -1,24 +1,14 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { Card } from './Cards'
 import { PALETTE } from '../domain/palette'
 import { mascotStyle, type MascotKind } from '../domain/mascot'
 import { act, timedOut, active, advance, answer, endOfRound, listen, sameAudio, mark, moves, start, summary, threat, type Game } from './core'
 import type { Question } from './catalog'
 import { QuizClock } from './QuizClock'
 import type { Decision, PlayOptions } from './checkpoint'
-import { FractionFigureView } from '../components/FractionFigureView'
-import { NumberSequenceView } from '../components/NumberSequenceView'
-import { GeometryFigure } from '@/components/math/GeometryFigure'
-
-import { usePreparedMedia } from '../media/prepared-context'
-import { browserMediaUrl } from '../media/policy'
+import { Attachments, Picture } from './Attachments'
 
 const AudioPlayer = lazy(() => import('../components/Media').then(m => ({ default: m.AudioPlayer })))
-
-function Picture({ src, alt }: { src: string; alt: string }) {
-  const resolve = usePreparedMedia()
-  const safe = browserMediaUrl(resolve(src))
-  return safe ? <img className="fg-picture" src={safe} alt={alt} /> : <span role="alert">Image indisponible</span>
-}
 
 export function Mascot({ dragon = false, hero = 'owl' }: { dragon?: boolean; hero?: MascotKind }) {
   return <span aria-hidden="true" className={'fg-mascot' + (dragon ? ' fg-dragon' : '')}
@@ -47,8 +37,8 @@ function Arena({ game: g, hero }: { game: Game; hero: MascotKind }) {
 export function Choices({ q, onAnswer }: { q: Question; onAnswer?: (i: number) => void }) {
   return <div className="fg-choices">
     {q.choices.map((text, i) => {
-      const { color, letter, symbol } = PALETTE[i]
-      const value = <><b style={{ background: color }}>{letter} <span aria-hidden="true">{symbol}</span></b>
+      const { letter } = PALETTE[i]
+      const value = <><Card index={i} />
         {q.choiceImages?.[i] ? <Picture src={q.choiceImages[i]!} alt={'Proposition ' + letter} /> : text}</>
       return onAnswer ? <button type="button" key={i} onClick={() => onAnswer(i)}>{value}</button>
         : <div key={i}>{value}</div>
@@ -72,7 +62,7 @@ function Actions({ game: g, change }: Update) {
   </>
 }
 
-function Turn({ game: g, change, context, previous, hero }: Update & { context?: string; previous?: Game; hero: MascotKind }) {
+function Turn({ game: g, change, context, previous, hero, onZoom }: Update & { onZoom: (open: boolean) => void; context?: string; previous?: Game; hero: MascotKind }) {
   const q = g.questions[g.index]
   const asking = g.phase === 'question' || g.phase === 'hint'
   const board = g.kind === 'quiz' && g.mode === 'classe'
@@ -102,10 +92,7 @@ function Turn({ game: g, change, context, previous, hero }: Update & { context?:
       </div>}
       {q.context && <div className="fg-note fg-document">{q.context}</div>}
       <h2>{q.prompt}</h2>
-      {q.images?.map((src, i) => <Picture key={i} src={src} alt={'Document ' + (i + 1)} />)}
-      {q.figure && <div className="fg-figure"><GeometryFigure type={q.figure.type} dims={q.figure.dims} /></div>}
-      {q.fractionFigure && <FractionFigureView figure={q.fractionFigure} />}
-      {q.numberSequence && <NumberSequenceView sequence={q.numberSequence} />}
+      <Attachments q={q} onZoom={onZoom} />
       {asking ? <>
         {g.phase === 'hint' && <div role="status" className="fg-warn"><strong>Indice · </strong>{q.hint} Réessaie.</div>}
         <Choices q={q} onAnswer={board ? undefined : i => change(answer(g, i), i)} />
@@ -165,6 +152,7 @@ export function Match({ initial, title, context, quit, home, checking, resume, r
 }) {
   const [game, setGame] = useState(restored ?? initial)
   const [previous, setPrevious] = useState<Game>()
+  const [zoom, setZoom] = useState(false)
   const [paused, setPaused] = useState(!!restored)
   const change: Update['change'] = (next, event) => {
     if (game === next) return
@@ -183,7 +171,7 @@ export function Match({ initial, title, context, quit, home, checking, resume, r
     : auto ? 6000 : game.phase === 'question' ? options.seconds * 1000 : 0
   useEffect(() => {
     if (!duration) return
-    const hidden = () => { if (document.hidden) setPaused(true) }
+    const hidden = () => { if (document.hidden) { setPaused(true); setZoom(false) } }
     document.addEventListener('visibilitychange', hidden)
     return () => document.removeEventListener('visibilitychange', hidden)
   }, [duration])
@@ -202,7 +190,7 @@ export function Match({ initial, title, context, quit, home, checking, resume, r
       {!finished && <div className="fg-badge">{game.sizes.length > 1 && 'Manche ' + (game.round + 1) + ' · '}{progress}</div>}
     </div>
 
-    {duration > 0 && <QuizClock key={game.index + game.phase} feedback={auto} paused={paused}
+    {duration > 0 && <QuizClock key={game.index + game.phase} feedback={auto} paused={paused || zoom}
       milliseconds={restored === game && milliseconds ? Math.min(milliseconds, duration) : duration}
       save={saveClock} done={() => auto ? change(advance(game), 'next') : change(timedOut(game), 'timeout')} />}
     {paused ? <section className="fg-panel">
@@ -227,7 +215,7 @@ export function Match({ initial, title, context, quit, home, checking, resume, r
         <button onClick={home}>Quitter</button>
       </div>
     </section> : <>
-      <Turn hero={options.mascot} game={game} change={change} context={context} previous={previous} />
+      <Turn onZoom={setZoom} hero={options.mascot} game={game} change={change} context={context} previous={previous} />
       <div className="fg-row">
         <button onClick={() => setPaused(true)}>Pause</button>
         <button className="fg-link" onClick={quit}>Quitter l’essai</button>

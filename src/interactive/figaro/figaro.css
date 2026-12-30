@@ -130,3 +130,24 @@
 .fg-page .ci-audio audio { width: min(100%, 32rem); }
 .fg-workshop img { display: block; width: min(100%, 28rem); max-height: 26rem; object-fit: contain; margin: 1rem auto; }
 .fg-task-pictures { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+
+.fg-page :is(.fg-viewer,.ci-image-dialog) {
+  width:min(64rem,94vw); max-height:94dvh; margin:auto; padding:1rem;
+  color:inherit; border:1px solid var(--fg-line); background:white; border-radius:1rem;
+}
+.fg-page :is(.fg-viewer,.ci-image-dialog)::backdrop { background:#211d37ba }
+.fg-page :is(.fg-pan,.ci-image-pan) { margin-top:1rem; max-height:65dvh; overflow:auto; overscroll-behavior:contain }
+.fg-page .fg-pan :is(.fg-picture,.fg-figure,.fg-figure svg,.ci-fraction-figure) { width:100%; height:auto; max-height:none; max-width:none }
+.fg-page .ci-image-pan img { max-width:none; height:auto; max-height:none }
+.fg-page .ci-image-dialog .ci-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem }
+.fg-page .ci-image-dialog .ci-toolbar span { flex:1 0 100% }
+.fg-page .ci-image-dialog svg { width:1.2rem; height:1.2rem }
+.fg-page .fg-review li { margin:.4rem 0 }
+.fg-page .fg-review li>button { text-align:left; font-weight:500; width:100% }
+.fg-swatch b { display:inline-flex; padding:.6rem; gap:.4rem; align-items:center; border-radius:.6rem }
+.fg-page :is(.fg-choices,.fg-swatch) .ci-shape { display:inline-block; width:1em; height:1em; vertical-align:middle }
+.fg-contrast { --fg-purple:#300077; --fg-line:#282438; color:#060510 }
+.fg-contrast small { color:#201b31 }
+.fg-contrast :is(button,input,select,textarea,.fg-gauge,.fg-choices>div) { border:2px solid #282438 }
+.fg-contrast :is(.fg-panel,.fg-note,.fg-warn,.fg-intent) { border:2px solid #282438 }
+.fg-contrast :focus-visible { outline:4px solid #102861 }
