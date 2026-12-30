@@ -18,7 +18,7 @@ const { twistsFor, selectedTwist } = load(root + '/src/fle/fide/variants')
 const checked = new Set()
 const { ateliersPersonnalises } = load(root + '/src/fle/fide/ateliersPersonnalises')
 const { localMissions } = load(root + '/src/fle/voix-provisoires')
-const reviewed = [...ready.buffet,...ready.adresse]
+const reviewed = [...ready.buffet,...ready.adresse,...ready.logements]
 assert.deepEqual(Object.keys(ateliersPersonnalises),reviewed)
 for(const id of reviewed){
   const workshop=ateliersPersonnalises[id]

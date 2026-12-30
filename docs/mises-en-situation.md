@@ -187,11 +187,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Remettre une lettre au bon voisin | Disponible |
 | | | Compléter une enveloppe à partir d’un message vocal | Disponible |
 | | | Identifier l’entrée correcte parmi deux bâtiments | Disponible |
-| 2. Les types de logement | Présenter un logement avec un article indéfini | Demander à visiter un studio | Texte prêt |
-| | | Choisir un logement pour une famille de quatre personnes | Texte prêt |
-| | | Déposer une annonce de colocation | Texte prêt |
-| | | Trouver un hébergement accessible sans escalier | Texte prêt |
-| | | Demander une solution provisoire après un dégât des eaux | Texte prêt |
+| 2. Les types de logement | Présenter un logement avec un article indéfini | Demander à visiter un studio | Disponible |
+| | | Choisir un logement pour une famille de quatre personnes | Disponible |
+| | | Déposer une annonce de colocation | Disponible |
+| | | Trouver un hébergement accessible sans escalier | Disponible |
+| | | Demander une solution provisoire après un dégât des eaux | Disponible |
 | 3. Les pièces et l’extérieur | Accorder l’article défini et élider | Faire visiter son appartement à un colocataire | Texte prêt |
 | | | Dessiner le plan du logement décrit au téléphone | Texte prêt |
 | | | Choisir où installer le bureau partagé | Texte prêt |
