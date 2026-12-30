@@ -28,6 +28,7 @@ import { animaux } from './lectures/animaux'
 import { vieClasse } from './lectures/vieClasse'
 import { horaires } from './lectures/a1-l07'
 import { campus } from './lectures/campus'
+import { materiel } from './lectures/materiel'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -114,6 +115,7 @@ const supplements:Record<string,Support[]> = {
   vieClasse,
   'a1-l07': horaires,
   campus,
+  materiel,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)

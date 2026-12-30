@@ -22,8 +22,10 @@ const firstIndex = {
   vieClasse:40,
   'a1-l07':42,
   campus:42,
+  materiel:42,
 }
 const topics = {
+  materiel:/matériel|consigne|gomme|feutr|crayon|agrafe|ciseaux|surligneur|feuill|papier|fiche|ca(?:rte|hier|rton)|livre|trousse|sac|stylo|colle|collez|classeur|règle|taille-crayon|équerre|pinceau|découp|tableau|compas|calculatrice|pochette|tablette|photocopie|imprimante|dossier|couverture|carnet|dictionnaire|correcteur|intercalaire|étiquette/iu,
   campus:/école|campus|classe|bureau|gymnase|cour|couloir|hall|collège|secrétariat|bibliothèque|cantine|université|bâtiment|étage|salle|escalier|professeur|élève|entr[ée]|laboratoire/iu,
   'a1-l07':/heure|h |h$|leçon|cours|semaine|agenda|soir|matin|horaire|calendrier|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|horloge|midi/iu,
   vieClasse:/classe|élève|prof|règle|cours|casier|tableau|cahier|chaise|école|bureau|livre|lecture|écrire|sonnerie|récréation|secrétariat|matériel|pédagogie|enseign|leçon|groupe|main|voisin|concierge|dictée|ardoise|stylo|consigne/iu,
