@@ -14,8 +14,10 @@ export type Support = [Format, titre: string, texte: string, Item, Item, Item, I
 
 function layout([genre, first, second]: Format): Layout {
   switch (genre) {
-    case 'dialogue': case 'situation': case 'advert':
-      return {genre, image:['/lib/images/grammaire/fle/'+first+'.webp',second]}
+    case 'dialogue': case 'situation': case 'advert': {
+      const path=first.startsWith('/lib/images/vocabulaire/') ? first : '/lib/images/grammaire/fle/'+first
+      return {genre, image:[path+'.webp',second]}
+    }
     case 'mail': case 'sent': return {genre, from:first, to:second}
     case 'sms': return {genre, from:first, thread:true}
     default: return {genre}

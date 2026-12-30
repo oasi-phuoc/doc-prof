@@ -24,6 +24,7 @@ import { pannes } from './lectures/pannes'
 import { immeuble } from './lectures/immeuble'
 import { qualites } from './lectures/qualites'
 import { voisinage } from './lectures/voisinage'
+import { animaux } from './lectures/animaux'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -106,7 +107,7 @@ const supplements:Record<string,Support[]> = {
   'a1-l03': invitations, buffet,
   adresse, logements, 'a1-l04': pieces,
   'a1-l05': appareils, reparateurs, pannes,
-  'a1-l06': immeuble, qualites, voisinage,
+  'a1-l06': immeuble, qualites, voisinage, animaux,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)
