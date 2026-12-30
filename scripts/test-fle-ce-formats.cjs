@@ -30,8 +30,10 @@ const firstIndex = {
   'a1-l08':39,
   troisRepas:39,
   quotidien:39,
+  outilsBureau:36,
 }
 const topics = {
+  outilsBureau:/ordinateur|bureau|écran|souris|clavier|câble|chargeur|tablette|téléphon|courriel|pièce jointe|imprim|photocop|trombone|casque|enveloppe|feutre|tableau|agenda|facture|calculatrice|papier|USB|fichier|dossier|stylo|classeur|crayon|copieur|prise|lampe|cartouche|touches|badge|affiche/iu,
   quotidien:/march|promen|téléphon|cours|devoir|aspirateur|lave-linge|lessive|ménage|rang|cuisin|boire|bois|mang|repas|dorm|dors|sommeil|couch|sieste|lit|journée|activité|guitare|aller à pied|linge/iu,
   troisRepas:/repas|petit déjeuner|déjeuner|tartine|dîn|souper|soupe|pain|riz|confiture|poisson|lait|mang|menu|café|cantine|dessert/iu,
   'a1-l08':/douche|savon|serviette|shampoing|cheveu|pantalon|chemise|pyjama|toilette|brosse|se lave|se coiffe|vêtement|peigne|miroir|manteau|chaussure|lavabo|coiffure|coiffeuse|rasoir|dentifrice/iu,
