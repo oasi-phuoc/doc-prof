@@ -1,0 +1,201 @@
+// Inventaire des deux sélecteurs FLE, compléments et banques réellement appelées.
+// « Conserver » concerne le rattachement au menu, jamais le visa de l’enseignant.
+const fs=require('node:fs')
+const assert=require('node:assert/strict')
+const {root,load}=require('./gattegno-loader.cjs')
+const get=file=>load(root+'/src/'+file)
+const {fleTypes,fleTopics}=get('fle/catalog')
+const {selectionFor,fleExerciseChoices}=get('components/generator/fle-selection')
+const {defaultPage}=get('math/catalog')
+const {unitTitles,unitFor,vocabulary}=get('fle/dossier/parcours')
+const {lessonActivities}=get('fle/curriculum')
+const {lessonB1}=get('fle/b1/programme')
+const {grammarRange,grammarUnit}=get('fle/grammaire/questions')
+const {situationBanks,lessonSituations}=get('fle/grammaire/banks')
+const {shortSeries}=get('fle/grammaire/a1/lecons')
+const {contextsFor,contextItems}=get('fle/grammaire/contextes')
+const {fleResources}=get('fle/generate')
+const {greetingRange}=get('fle/salutations-bank')
+const {originRange}=get('fle/grammaire/origine')
+const {etreRange}=get('fle/grammaire/etre')
+const {catalogue}=get('fle/entrainement/catalogue')
+const former=get('grammaire/theory/fle/anciens-entrainements.json')
+const rows=[]
+const usedCases=new Set()
+const contentSizes=new Map()
+const actions=new Map(catalogue('grammaire').flatMap(stage=>stage.titles.map(t=>[t.id,[stage.name,t.title]])))
+const three='Choisir → transformer → réemployer'
+const broad='Vérifier les mots et le niveau de chaque situation avant de la proposer.'
+const verdicts={
+  1:'Observer la forme utile dans un exemple lié à la leçon.',
+  2:'Repérer la forme de la leçon et retrouver la marque demandée sur le corrigé.',
+  3:'Relire les trois choix dans la phrase. Une seule forme doit convenir.',
+  4:'Relier la phrase au bon élément et préciser si une forme peut servir plusieurs fois.',
+  5:'Justifier le choix avec un indice de sens ou d’accord.',
+  6:'Reconstruire la phrase sans isoler les signes de ponctuation.',
+  7:'Écrire la forme en s’appuyant sur le sujet, le nom ou le repère de temps.',
+  8:'Rétablir la forme dans la phrase et vérifier la cause de l’erreur.',
+  9:'Dicter la phrase puis repérer la difficulté sur le corrigé.',
+  10:'Comparer le départ et le résultat puis relever les mots modifiés.',
+  11:'Faire un premier changement en s’aidant de la forme initiale.',
+  12:'Transformer un autre cas en autonomie puis vérifier la phrase entière.',
+  13:'Produire une réponse adressée à la personne qui pose la question.',
+  14:'Produire une autre phrase qui respecte le sens et la contrainte grammaticale.',
+  15:'Cacher et réécrire la phrase. Vérifier la forme ciblée en priorité.',
+  16:'Rappeler la forme sans la liste de choix et la situer dans la phrase.',
+}
+const identity={0:'verbes',1:'questions',2:'phrases',3:'questions',4:'formes',7:'phrases'}
+const specialized={
+  relier:'Associer les formules au registre et au destinataire.',
+  ordre:'Reconstituer la formule de salutation sans détacher la ponctuation.',
+  completer:'Respecter les interlocuteurs et le registre de chaque échange.',
+  pronom:'Choisir le sujet selon la personne à laquelle on parle.',
+  remplacerSujet:'Remplacer le groupe nominal et vérifier le verbe.',
+  observer:'Distinguer deux échanges selon les personnes qui parlent.',
+  choisirSujet:'Choisir le pronom avant de vérifier la terminaison du verbe.',
+  ecrireSujet:'Écrire le pronom au bon nombre sans oublier l’élision.',
+}
+function note(id,label,why,size='',stage='',decision='Conserver',next='') {
+  if(size!=='') {
+    assert.ok(size>0,id)
+    assert.equal(contentSizes.get(id)??size,size,id)
+    contentSizes.set(id,size)
+  }
+  return [id,label,size,stage,decision,why,next]
+}
+function situation(bank,stage,reason,decision,ref) {
+  assert.ok(bank?.cases?.length>=50,bank?.unit)
+  for(const c of bank.cases)usedCases.add(c.id)
+  return note('situations/'+bank.unit+'/'+bank.revision,bank.rule,reason,bank.cases.length,stage,decision,ref)
+}
+function review(item,unit,topic,objectives) {
+  const {id,type,label,options:d,section}=item
+  const related=objectives.map(o=>o.id).join(' · ')
+  if(d?.context) {
+    const objective=objectives.find(o=>o.id===d.context)
+    const tasks=contextItems({context:d.context,practiceQuantity:50})
+    assert.equal(tasks.length,10,d.context)
+    assert.ok(tasks.every(t=>t.prompt && t.answer && t.note),d.context)
+    return note('contextes/'+objective.bank,objective.title,'La consigne, la réponse et le point de contrôle sont propres à chaque cas.',
+      tasks.length,objective.format+' · '+three)
+  }
+  if(d?.part==='theorie'||!d&&(type.page==='theory'||id.endsWith('-theorie'))) {
+    const target=d?.notion ?? d?.origin ?? d?.greeting ?? (d?.step?.verb ? type.id : d?unit : type.id)
+    return note('theorie/'+target,label,'Présenter la règle et les exemples avant de masquer la forme.','','Découvrir')
+  }
+  if(item.linked) return note('module/'+type.id,section,'Le support vient de la banque liée. Contrôler le lexique du module et le niveau.','','Complément','Adapter',related)
+  if(item.supplement) {
+    const b=item.supplement.bank
+    return note('catalogue/'+b.level+'/'+type.id,b?.objective??label,b?.level==='B1'?'Même source dans la leçon et dans la bibliothèque B1.':broad,
+      b?.units.length,section,b?.level==='B1'?'Conserver':'Adapter',related)
+  }
+  if(d?.greeting) return note('salutations/'+(['choisirSujet','ecrireSujet'].includes(d.greeting)?'sujets':d.greeting),section,
+    specialized[d.greeting],greetingRange(d.greeting)?.max,label)
+  if(d?.origin) return note('provenance/'+(['choix','trou'].includes(d.origin)?'formes':d.origin),section,
+    d.origin==='portrait'?'Trois phrases libres sous le portrait. La nationalité est donnée.':
+    d.origin==='pays'?'Une phrase entière avec Je viens. La France est réservée au modèle.':'Vérifier le choix entre de, du et d’ avec le pays.',
+    originRange(undefined,d.origin).max,label)
+  if(d?.etre) return note('conjugaison/'+unit+'/'+d.etre,section,'Les données indiquent la personne du verbe. Vérifier le sujet et l’accord.',
+    etreRange(d.etre).max,label)
+  if(d?.part==='grammaire') {
+    const code=d.training?.ids[0]??0
+    if(unit==='identite') return note('identite/'+identity[code],section,'Conserver les consignes spécifiques et le sens de l’échange.',
+      grammarRange(unit,code).max,label)
+    const bank=situationBanks.get(grammarUnit(type,unit))
+    if(!code)return situation(bank,three,'La fiche associe choix, transformation et production. Vérifier les trois corrigés.')
+    const [stage,title]=actions.get(code)
+    const adapt=[2,4,5,8,9,11,12,13,14,15,16].includes(code)
+    return situation(bank,stage+' · '+title,verdicts[code],adapt?'Adapter':'Conserver',adapt?related:'')
+  }
+  if(type.kind==='drill') {
+    const resources=fleResources(type)
+    assert.ok(resources.length,id)
+    return note('entrainement/'+type.id,label,'Plusieurs supports possibles. Voir les ressources de ce sélecteur.','','Entraînement')
+  }
+  if(['text','write'].includes(type.page)) {
+    const bank=lessonSituations('fle-'+(type.accord??type.sheet.id))
+    if(bank)return situation(bank,type.page==='text'?'Choisir':'Écrire','La fiche courte reprend une série identifiée. Ne pas additionner ses formats.')
+  }
+  return note('fiche/'+type.id,section,broad,'',label,'Adapter',related)
+}
+
+for (const {id:topic,domain} of fleTopics) {
+  const sources=(unitTitles(topic)??[['',lessonB1(topic)?.title??'Bibliothèque B1']]).map(([unit,title])=>{
+    const anchor=fleTypes.find(t=>t.topic===topic && unitFor(t)===unit)
+    assert.ok(anchor,topic+' '+unit)
+    return [unit,title,anchor.id]
+  })
+  const linked=Array.from(new Map(lessonActivities(topic).map(i=>[i.source,[i.source,i.group,i.type.id]])).values())
+  for (const [unit,title,anchor] of [...sources,...linked]) {
+    const menu=selectionFor(domain,{...defaultPage(domain),topic,exerciseType:anchor})
+    const {items,initial}=fleExerciseChoices(menu)
+    const entries=menu.items.filter(i=>i.category==='Grammaire')
+    const native=sources.some(([s])=>s===unit)
+    const objectives=contextsFor(unit||topic)
+    if(native)assert.deepEqual(entries.flatMap(e=>e.options?.context??[]),objectives.map(o=>o.id),topic+' '+unit)
+    const liveWords=!native ? [] : !unit ? lessonB1(topic)?.words??[] :
+      vocabulary(fleTypes.find(t=>t.id===anchor).lesson,unit).map(word=>word.word)
+    const path=[domain.slice(-2).toUpperCase(),topic,unit||topic,title]
+    const theories=entries.filter(e=>e.options?.part==='theorie'||e.type.page==='theory'||e.id.endsWith('-theorie')||e.type.part==='point')
+    for(const e of entries){
+      const location=[...path,e.section,e.id,e.label,items.includes(e)?initial.has(e.id)?'Dossier par défaut':'Dossier au choix':'Éditeur individuel']
+      const same=theories.filter(t=>t.section===e.section)
+      const refs=(same.length?same:theories).map(t=>t.id)
+      const links=[refs.join(' · '),liveWords.slice(0,5).join(' · ')]
+      rows.push([...location,...links,...review(e,unit,topic,objectives)])
+      if(e.type.kind!=='drill'||e.options)continue
+      for(const {key,bank} of fleResources(e.type)){
+        const sheet=key.split('-curriculum-fle-')[1]
+        const source=sheet?lessonSituations('fle-'+sheet):undefined
+        const decision=source?situation(source,bank.label,'Le QCM et le dossier réutilisent les mêmes positions.'):
+          note('catalogue/'+bank.level+'/'+key,bank.objective,broad,bank.units.length,bank.label,'Adapter',objectives.map(o=>o.id).join(' · '))
+        rows.push([...path,e.section,e.id+'/'+key,bank.label,'Ressource',...links,...decision])
+      }
+      for(const saved of former[e.type.sheet.id]??[]){
+        const replacement=fleResources(e.type)[0]
+        rows.push([...path,e.section,e.id+'/'+saved,saved,'Archive',...links,...note('catalogue/'+domain+'/'+saved,e.label,
+          'Ressource retirée du tirage courant. La clé conservée dans une fiche permet de la rouvrir.','','Archive','Remplacer',replacement.key)])
+      }
+    }
+  }
+}
+for(const [unit,id,label,next,why] of [
+  ['outilsBureau','gram-ex-a3-nat-pluriel','Mettre une nationalité au pluriel','G053','Décrire le matériel du bureau. Le pluriel des nationalités relève de la leçon 1.'],
+  ['outilsBureau','gram-ex-f7-curriculum-t','Accorder l’adjectif avec le nouveau nom','G053','Le matériel remplace les sujets généraux de l’ancienne série.'],
+  ['caractere','theorie-avoir-qualite','Avoir et le nom d’une qualité','theorie-accord-qualite','Le lexique actif contient des adjectifs.'],
+  ['caractere','caractere/1','Le caractère avec être et avoir','caractere/2','Les situations de la révision 1 sont conservées uniquement pour les anciennes fiches.'],
+]){
+  const path=rows.find(row=>row[2]===unit).slice(0,4)
+  rows.push([...path,'Ancien accès',id,label,'Archive','','',...note('archive/'+id,label,why,'','Archive','Remplacer',next)])
+}
+// Les fiches courtes des verbes restent lisibles via leur identifiant même
+// quand le dossier présente désormais les exercices spécifiques d’être/avoir.
+for(const bank of shortSeries)if(!usedCases.has(bank.cases[0].id)) {
+  const type=fleTypes.find(t=>t.page==='text' && lessonSituations('fle-'+t.sheet.id)?.unit===bank.unit)
+  assert.ok(type,bank.unit)
+  const path=rows.find(row=>row[1]===type.topic && row[2]===unitFor(type)).slice(0,4)
+  rows.push([...path,type.sheet.titre,type.id,type.label,'Série courte','','',...situation(bank,'Choisir → écrire',
+    'Série propre à la fiche courte. Contrôler aussi les leçons de conjugaison du dossier.')])
+}
+// Les formes de l’identité puisent dans la banque « identite » mais ne
+// conservent qu’une occurrence de chaque réponse, avec d’autres phrases.
+const associated=rows.find(r=>r[2]==='identite' && r[5]==='grammaire-4')
+const identityBank=situationBanks.get('identite')
+const {identityForms}=get('fle/grammaire/identite-pratique')
+const retained=identityBank.cases.filter(c=>identityForms.includes(c.marked))
+assert.ok(retained.length)
+rows.push([...associated.slice(0,7),'Source associée',...associated.slice(8,10),...situation(identityBank,'Associer les formes',
+  'Sur les '+identityBank.cases.length+' entrées de la source, '+retained.length+' phrases apparaissent dans la liste spécialisée après regroupement par forme. Ne pas additionner les deux séries.')])
+assert.equal(usedCases.size,8050+200)
+const visible=rows.filter(r=>!['Archive','Ressource','Série courte','Source associée'].includes(r[7]))
+assert.equal(new Set(visible.map(r=>[r[1],r[2],r[5]].join('/'))).size,visible.length)
+assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,191)
+assert.ok(rows.every(r=>r.length===17 && r.every(v=>v!=null) && r[15]),'Une décision est incomplète.')
+const table=[['Niveau','Leçon','Unité','Sous-thème','Notion du menu','Accès','Titre','Sélecteur','Théories associées','Extrait du lexique actif','Référence commune','Objectif ou règle','Cas de la source','Étape ou consigne','Décision éditoriale','Motif de relecture','Renvoi'],...rows]
+const cell=value=>'"'+String(value).replaceAll('"','""').replace(/[\r\n]+/g,' ')+'"'
+const csv='\ufeff'+table.map(row=>row.map(cell).join(';')).join('\n')+'\n'
+const target=root+'/docs/grammaire/refonte-a1-b1/Acces-grammaire.csv'
+if(process.argv.includes('--check'))assert.ok(fs.readFileSync(target,'utf8').replaceAll('\r\n','\n')===csv.replaceAll('\r\n','\n'),'Regénérer Acces-grammaire.csv.')
+else fs.writeFileSync(target,csv)
+console.log(visible.length,'accès dont',visible.filter(r=>r[10].startsWith('module/')).length,'compléments santé ou école,',
+  rows.filter(r=>r[7]==='Ressource').length,'ressources,',rows.filter(r=>r[7]==='Archive').length,'archives,',usedCases.size,'cas sources recensés avant filtrage, dont '+retained.length+' phrases Identité reprises.')

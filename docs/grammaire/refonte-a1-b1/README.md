@@ -55,6 +55,16 @@ Pour les objectifs G019 à G191, commencer par les cas 3 et 4 pour repérer la f
 
 Les compléments sont regroupés dans `src/fle/grammaire/contextes/variantes.ts`, qui réunit les banques par niveau et par thème. Ajouter les nouvelles entrées à la fin de chaque liste pour conserver les positions enregistrées. Si une consigne de lecture de l’heure est modifiée dans le générateur, le cadran associé est masqué. Prévoir les données nécessaires dans le texte.
 
+## Relire les accès et les anciennes banques
+
+Dans [Acces-grammaire.csv](Acces-grammaire.csv), filtrer d’abord le niveau puis le sous-thème. « Sélecteur » indique si l’entrée est incluse par défaut, proposée dans le dossier ou uniquement dans l’éditeur individuel. La référence commune permet de retrouver les activités qui partagent les mêmes questions. Chaque ligne précise les théories associées, le lexique disponible, le point de contrôle, la décision proposée et, pour une archive, le renvoi utile.
+
+- Les 3 220 accès comprennent les 2 973 entrées historiques, les 191 objectifs en contexte, leurs 22 renvois dans la bibliothèque B1 et 34 compléments des parcours santé et école.
+- Les 79 ressources des sélecteurs, les 29 archives, deux séries courtes et la source associée à « Associer les formes » sont détaillées séparément.
+- Les 8 050 cas du registre et les 200 cas des quatre séries courtes sont des entrées sources. La fiche d’identité retient par exemple 28 phrases sur 50 après regroupement par forme et ajoute des phrases de sa propre série. Additionner les quantités ligne par ligne compterait plusieurs fois la même phrase.
+
+Les décisions portent sur le rattachement de chaque accès et le travail demandé. « Conserver » laisse à l’enseignant la relecture de chaque phrase et l’essai en classe. Pour mettre à jour ce relevé après un changement de menu, de consigne ou de banque, lancer `node scripts/audit-fle-grammaire-historique.cjs` puis relancer avec `--check`.
+
 ## Actualiser et contrôler la banque
 
 Après une modification du CSV, exécuter à la racine du dépôt les commandes suivantes. Pour une modification des variantes seules, commencer par la mise à jour du classeur avec `suivi-fle-contextes.py`. Le script synchronise la feuille « Exercices » et les quantités par objectif en conservant les décisions de relecture.
