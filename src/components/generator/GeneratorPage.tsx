@@ -11,6 +11,7 @@ import { moveActivity } from './activity-order'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
 import { previewTarget, type PreviewEdit } from './preview-edit'
 import type { ActivitySection } from './ActivitySections'
+import { PlayCurrentContext, sessionKey, openCurrent } from '@/interactive/figaro/current'
 import { GeneratorWorkspace } from './GeneratorWorkspace'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { isLogistiqueDomain, logistiqueType } from '@/logistique/catalog'
@@ -1254,9 +1255,33 @@ export function GeneratorPage({
         if (isMobile) changeLibreView('preview')
       }} />}
     onOptionsMenu={(menu) => changeActivityOptions(activityOptionsMenu === menu ? null : menu)} />
+  const transferring = useRef(false)
+  const playCurrent = async () => {
+    if (transferring.current) return
+    if (correctionsToReview) {
+      window.alert('Vérifiez le corrigé de la fiche avant de jouer.')
+      return
+    }
+    if (!confirmAppliedOutput('copier')) return
+    const scope = sessionKey()
+    const origin = window.location.href
+    transferring.current = true
+    try {
+      const recipe = buildFicheRecipe({ ...revision, libreMode: true })
+      const name = ficheRef?.name ?? openedFiche?.name ?? 'Ma fiche'
+      const { prepareCurrent } = await import('@/interactive/figaro/transfer')
+      if (window.location.href !== origin) return
+      const copy = prepareCurrent(recipe, name, scope)
+      rememberFicheOnHistory({ id: ficheRef?.id ?? null, name, recipe, activity: { pageIndex, blockIndex: safeBlockIndex } })
+      openCurrent(copy)
+    } catch {
+      window.alert('Impossible de préparer cette fiche. Vérifiez les activités sélectionnées et les droits du compte.')
+    } finally { transferring.current = false }
+  }
   const logout = () => { void libreDraft.flush().finally(onLogout) }
 
   return (
+    <PlayCurrentContext.Provider value={playCurrent}>
     <div
       className={`app-shell generator-shell${isA5DoubleFormat(sheetFormat) ? ' is-a5-double' : ''}`}
       style={
@@ -1541,5 +1566,6 @@ export function GeneratorPage({
       {bookRequest && <BookStudio request={bookRequest} onClose={() => setBookRequest(null)} />}
       </Suspense>
     </div>
+    </PlayCurrentContext.Provider>
   )
 }

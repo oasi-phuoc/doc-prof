@@ -1,0 +1,36 @@
+import { createContext } from 'react'
+import { domainsForAccount, readAccessAccount } from '@/access'
+import { readSessionUser } from '@/fiches/session'
+import type { SavedFiche } from '@/fiches/recipe'
+import type { WorksheetCopy } from './worksheet'
+
+export const PlayCurrentContext = createContext<(() => void) | undefined>(undefined)
+
+export function sessionKey() {
+  const account = readAccessAccount()
+  return JSON.stringify([account, readSessionUser()?.id, domainsForAccount(account)])
+}
+
+export type CurrentCopy = WorksheetCopy & { current: SavedFiche }
+type Transfer = { scope: string; copy: CurrentCopy }
+let pending: Transfer | undefined
+
+// A one-time, same-document transfer. No private material in the URL or the
+// history entry of the game. A fresh load always opens the ordinary pilot.
+export function openCurrent(copy: CurrentCopy) {
+  pending = { scope: sessionKey(), copy }
+  try {
+    window.history.pushState(null, '', '/interactif/figaro')
+    window.dispatchEvent(new PopStateEvent('popstate'))
+  } catch (error) {
+    pending = undefined
+    throw error
+  }
+}
+
+export function currentCopy(scope: string) {
+  return pending?.scope === scope ? pending.copy : undefined
+}
+export function clearCurrent() {
+  pending = undefined
+}

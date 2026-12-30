@@ -1,15 +1,15 @@
-import { navigateTo } from './routing'
+import { useContext } from 'react'
+import { PlayCurrentContext } from '@/interactive/figaro/current'
 
-const classPlayEnabled = false
+// Both entry points are staged together. The dedicated pilot remains available
+// for review before a deployment opts into the generator integration.
+const classPlayEnabled = import.meta.env.VITE_FIGARO_PILOT === 'true'
 
-export function ClassPlayLink({compact=false}:{compact?:boolean}) {
+export function ClassPlayLink({ compact = false }: { compact?: boolean }) {
+  const play = useContext(PlayCurrentContext)
   const className = compact ? undefined : 'button small topbar-play'
   if (!classPlayEnabled) return <button type="button" className={className} disabled
     title="Jeu en classe temporairement indisponible">Jouer en classe</button>
-  return <a className={className} href="/interactif" onClick={event=>{
-    if (compact || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-    event.preventDefault()
-    navigateTo('/interactif')
-    window.dispatchEvent(new PopStateEvent('popstate'))
-  }}>Jouer en classe</a>
+  return play ? <button type="button" className={className} onClick={play}>Jouer cette fiche</button>
+    : <a className={className} href="/interactif/figaro">Jouer en classe</a>
 }

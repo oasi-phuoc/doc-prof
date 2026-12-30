@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useReducer, useRef, useState } from 'react'
 import { domainsForAccount, readAccessAccount } from '@/access'
-import { readSessionUser } from '@/fiches/session'
+import { clearCurrent, currentCopy, sessionKey, type CurrentCopy } from './current'
 import { Icon } from '../components/Icons'
 import { labels, permitted, questionsFor, type Chapter, type Question } from './catalog'
 import { samples } from './samples'
@@ -27,6 +27,7 @@ type Draft = Partial<Pick<BankCopy, 'issues' | 'bank' | 'tasks'>> & {
   title: string
   origin: 'theme' | 'fiche' | 'create' | 'saved' | 'bank'
   source?: Reference
+  current?: CurrentCopy['current']
   modified?: boolean
 }
 
@@ -98,10 +99,6 @@ function allowed() {
 
 // The authenticated library is the only source of saved worksheets.
 // Source IDs cannot be supplied through a link, hash or query string.
-function sessionKey() {
-  const account = readAccessAccount()
-  return JSON.stringify([account, readSessionUser()?.id, domainsForAccount(account)])
-}
 export default function FigaroPage() {
   const [, refresh] = useReducer(n => n + 1, 0)
   useEffect(() => {
@@ -139,10 +136,14 @@ export default function FigaroPage() {
 }
 
 function Pilot({ chapters, scope }: { chapters: Chapter[]; scope: string }) {
-  const [screen, setScreen] = useState<'home' | 'theme' | 'fiche' | 'create' | 'prepare' | 'editor' | 'modify' | 'bank' | 'bankModify' | 'workshop'>('home')
+  const [handoff] = useState(() => currentCopy(scope))
+  useEffect(() => { clearCurrent() }, [])
+  const [screen, setScreen] = useState<'home' | 'theme' | 'fiche' | 'create' | 'prepare' | 'editor' | 'modify' | 'bank' | 'bankModify' | 'workshop'>(handoff ? 'prepare' : 'home')
   const [mode, setMode] = useState<Mode>('classe')
-  const [kind, setKind] = useState<Kind>('figaro')
-  const [draft, setDraft] = useState<Draft>()
+  const [kind, setKind] = useState<Kind>(handoff ? 'quiz' : 'figaro')
+  const [draft, setDraft] = useState<Draft | undefined>(handoff)
+  const [candidate, preview] = useState<Draft>()
+  const [drawFailed, rejectDraw] = useState(false)
   const [run, setRun] = useState<{ copy: Draft; game: Game; restored?: Game; checkpoint?: Checkpoint }>()
   const storageKey = checkpointKey(scope)
   const [canResume, setCanResume] = useState(() => {
@@ -167,6 +168,7 @@ function Pilot({ chapters, scope }: { chapters: Chapter[]; scope: string }) {
     } else if (additions.length && (screen !== 'modify' || next.chapter !== draft?.chapter) &&
       !confirm('Remplacer la préparation et ses questions ajoutées ?')) return
     setDraft(next)
+    rejectDraw(false)
     confirmSelection(false)
     if (next.source || next.bank) setKind('quiz')
     setScreen('prepare')
@@ -178,6 +180,12 @@ function Pilot({ chapters, scope }: { chapters: Chapter[]; scope: string }) {
       const { access } = await import('./library')
       selectedUnits(access(), copy.bank)
       return scope === sessionKey()
+    }
+    if (copy.current) {
+      const { accessibleWorksheet } = await import('./worksheet-access')
+      const { access } = await import('./library')
+      if (scope !== sessionKey() || !accessibleWorksheet(access(), copy.current)) throw Error()
+      return true
     }
     if (!copy.source) {
       if (!allowed().includes(copy.chapter)) throw Error()
@@ -251,7 +259,7 @@ function Pilot({ chapters, scope }: { chapters: Chapter[]; scope: string }) {
       source: { id: reference.id, version: reference.version, seed: reference.seed },
     }
     setStorageError('')
-    if (source && !copy.modified && copy.questions.every(q => q.origin)) {
+    if (source && !copy.current && !copy.modified && copy.questions.every(q => q.origin)) {
       if (canResume && !confirm('Remplacer la dernière partie enregistrée sur cet appareil ?')) return
       try {
         data = saveCheckpoint(storageKey, checkpoint(source, game))
@@ -260,15 +268,29 @@ function Pilot({ chapters, scope }: { chapters: Chapter[]; scope: string }) {
     }
     setRun({ copy, game, checkpoint: data })
   })
-  const redraw = (reference: Reference) => guarded(async () => {
-    const { currentSheet, access } = await import('./library')
-    const { copyWorksheet } = await import('./worksheet')
-    const { nextGameSeed } = await import('../game-run')
-    const sheet = await currentSheet(reference)
-    if (scope !== sessionKey()) throw Error()
-    if (!sheet) { setError('La fiche a changé. Rouvre sa nouvelle version depuis la bibliothèque.'); return }
-    const next = copyWorksheet(access(), sheet, nextGameSeed(reference.seed))
-    choose(next)
+  const redraw = (previous: Draft) => guarded(async () => {
+    rejectDraw(false)
+    try {
+      if (scope !== sessionKey()) throw Error()
+      const { nextGameSeed } = await import('../game-run')
+      const { access } = await import('./library')
+      let replacement: Draft
+      if (previous.bank) {
+        const { prepareSelection } = await import('./programmes')
+        replacement = await prepareSelection(access(), { ...previous.bank, seed: nextGameSeed(previous.bank.seed) })
+      } else if (previous.source) {
+        const { currentSheet } = await import('./library')
+        const { copyWorksheet } = await import('./worksheet')
+        const sheet = previous.current ?? await currentSheet(previous.source)
+        if (!sheet) throw Error()
+        replacement = { ...copyWorksheet(access(), sheet, nextGameSeed(previous.source.seed)), current: previous.current }
+      } else return
+      if (scope !== sessionKey()) throw Error()
+      const additions = previous.questions.filter(q => q.unit === 'Questions ajoutées')
+      replacement.questions.push(...additions)
+      replacement.modified = Boolean(additions.length)
+      preview(replacement)
+    } catch { rejectDraw(true) }
   })
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -284,6 +306,23 @@ function Pilot({ chapters, scope }: { chapters: Chapter[]; scope: string }) {
   if (error) return <section className="fg-panel"><p role="alert">{error}</p>
     <div className="fg-line"><button onClick={() => { setError(''); setRun(undefined); setDraft(undefined); setScreen('fiche') }}>Mes fiches</button>
       <button onClick={() => { setError(''); home(); setDraft(undefined) }}>Retour à l’accueil</button></div>
+  </section>
+  if (candidate) return <section className="fg-panel">
+    <h1>Aperçu du nouveau tirage</h1>
+    <p>{candidate.questions.length} questions · {candidate.tasks?.length ?? 0} activités guidées</p>
+    <ol>{candidate.questions.map((q, i) => <li key={i}>{q.prompt}</li>)}</ol>
+    {candidate.tasks?.map((task, i) => <p key={i}>{task.prompt}</p>)}
+    {(candidate.source?.issues ?? candidate.issues)?.map((issue, i) => <p className="fg-warn" key={i}>{issue.source} · {issue.reason}</p>)}
+    {draft?.modified && <p>Les questions ajoutées sont conservées. Les indices et explications modifiés à la main seront remplacés.</p>}
+    <div className="fg-line">
+      <button className="fg-primary" disabled={!candidate.questions.length && !candidate.tasks?.length} onClick={() => {
+        setDraft(candidate)
+        confirmSelection(false)
+        setKind('quiz')
+        preview(undefined)
+      }}>Utiliser ce tirage</button>
+      <button onClick={() => preview(undefined)}>Annuler</button>
+    </div>
   </section>
   if (run) {
     const view = <Match initial={run.game} title={run.copy.title} context={run.copy.chapter.context}
@@ -382,11 +421,13 @@ function Pilot({ chapters, scope }: { chapters: Chapter[]; scope: string }) {
           {draft.bank && <button onClick={() => setScreen('bankModify')}>Modifier la sélection</button>}
           {draft.origin === 'theme' && <button onClick={() => setScreen('modify')}>Modifier la sélection</button>}
         </div>
+        {draft.current && <button onClick={() => history.back()}>Retour à la fiche</button>}
         {draft.source && <>
           <p>Copie de la fiche · L’original reste inchangé.</p>
-          {draft.source.redraw && <button disabled={checking} onClick={() => redraw(draft.source!)}>
-            Nouveau tirage <small>Seules les questions générées changent.</small></button>}
         </>}
+        {(draft.source?.redraw || draft.bank && !pq) && <button disabled={checking} onClick={() => redraw(draft)}>
+          Nouveau tirage <small>Voir les nouvelles questions avant de remplacer la série.</small></button>}
+        {drawFailed && <p role="alert">Nouveau tirage indisponible. Ta préparation est conservée.</p>}
         {draft.tasks && draft.tasks.length > 0 &&
           <button onClick={() => guarded(async () => { if (await verify(draft)) setScreen('workshop') })}>Atelier guidé · {draft.tasks.length} activité{draft.tasks.length > 1 ? 's' : ''}</button>}
         {issues.length > 0 && <div className="fg-warn">
@@ -442,7 +483,7 @@ function Pilot({ chapters, scope }: { chapters: Chapter[]; scope: string }) {
     <footer className="fg-row">
       {!solo && <div className="fg-line"><a href="/interactif/rejoindre" target="_blank" rel="noreferrer">Rejoindre avec un code</a>
         <a href="/interactif/cartes" target="_blank" rel="noreferrer">Imprimer les cartes</a></div>}
-      <small>{draft && (draft.source || draft.bank) && !draft.modified
+      <small>{draft && (draft.source || draft.bank) && !draft.current && !draft.modified
         ? 'Reprise locale de la partie pendant sept jours' : 'Essais et modifications temporaires'}</small>
     </footer>
   </div>
