@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {createServer} from 'vite'
-const vite=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom'})
+const vite=await createServer({server:{middlewareMode:true,hmr:false,watch:null},appType:'custom'})
 try{
   const {preloadSession,preloadIdentity,sessionAssets,mascotMedia}=await vite.ssrLoadModule('/src/interactive/media/full-preload.ts')
   const {MediaManager}=await vite.ssrLoadModule('/src/interactive/media/manager.ts')
@@ -22,6 +22,14 @@ try{
     }
     return {deps,created,revoked,fetched,decoded,blobs}
   }
+  await test('Une piste indisponible désigne ses questions sans exposer les URL ou le corrigé', async () => {
+    const a=question({id:'p1',audio:'/bad.mp3'}),b=question({id:'p2',audio:'/bad.mp3'})
+    const issues=[]
+    const {deps}=fixture({decodeAudio:async()=>{throw Error('illisible')}})
+    await assert.rejects(preloadSession(plan(a,b),{...options,mascotImages:[],onUnavailable:i=>issues.push(i)},signal(),undefined,deps))
+    assert.deepEqual(issues,[{kind:'audio',questionIds:['p1','p2']}])
+  })
+
   await test('local retention accepts only bounded public media from the game origin', () => {
     const audio = new Blob([new Uint8Array(8)], { type: 'audio/wav' })
     const trusted = 'https://class.test/lib/audio/phrase.wav'

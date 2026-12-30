@@ -43,3 +43,11 @@ export function reorder(questions: Question[], order: number[]) {
   }
   return order.map(i => questions[i])
 }
+
+/** A missing picture in a choice can invalidate an entire listening passage.
+ * Never give away which choice failed or split an indivisible passage. */
+export function affectedQuestions(questions: Question[], ids: string[]) {
+  const affected = new Set(ids)
+  const groups = new Set(questions.flatMap((q, i) => q.group && affected.has(String(i)) ? [q.group] : []))
+  return questions.flatMap((q, i) => affected.has(String(i)) || (q.group && groups.has(q.group)) ? [i] : [])
+}

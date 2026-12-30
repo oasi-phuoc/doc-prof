@@ -14,7 +14,7 @@ export const mascotMedia = MASCOT_IMAGES
 export type PreloadProgress = { completed: number; total: number; bytes: number }
 export type PreparedMedia = PreloadProgress & { resolve: MediaResolver; dispose: () => void; files: ReadonlyMap<string, Blob> }
 type Dependencies = Pick<MediaProbeDependencies, 'fetch' | 'decodeImage' | 'decodeAudio'> & { createUrl: (blob: Blob) => string; revokeUrl: (url: string) => void }
-type Options = MediaPolicy & { mascotImages?: readonly string[]; timeoutMs?: number; maxBytes?: number; maxFileBytes?: number; resolve?: MediaResolver }
+type Options = MediaPolicy & { mascotImages?: readonly string[]; timeoutMs?: number; maxBytes?: number; maxFileBytes?: number; resolve?: MediaResolver; onUnavailable?: (asset: Pick<MediaAsset, 'questionIds' | 'kind'>) => void }
 
 export function sessionAssets(plan: PublicMediaPlan, policy: MediaPolicy, mascots: readonly string[] = mascotMedia): MediaAsset[] {
   const assets = collectMedia(plan.questions, policy)
@@ -67,7 +67,9 @@ async function readBlob(response: Response, maximum: number, signal: AbortSignal
 export async function preloadSession(plan: PublicMediaPlan, options: Options, signal: AbortSignal, onProgress?: (progress: PreloadProgress) => void, dependencies?: Dependencies): Promise<PreparedMedia> {
   const assets=sessionAssets(plan,options,options.mascotImages)
   const grammar=plan.questions.flatMap(q=>q.grammarImages?.map(currentGrammarImageSupport)??[])
-  if (assets.length>1024 || assets.some(asset=>asset.conflictingKinds||!mediaUrl(asset.url,options)) || grammar.some(image=>!validGrammarImage(image))) throw new PreloadError('Certains médias ne peuvent pas être préparés. Vérifiez la sélection et les références des images.')
+  const unavailable = assets.find(asset => asset.conflictingKinds || !mediaUrl(asset.url, options))
+  if (unavailable) options.onUnavailable?.({ questionIds: unavailable.questionIds, kind: unavailable.kind })
+  if (assets.length>1024 || unavailable || grammar.some(image=>!validGrammarImage(image))) throw new PreloadError('Certains médias ne peuvent pas être préparés. Vérifiez la sélection et les références des images.')
   if (signal.aborted) throw aborted()
   if (plan.questions.some(question => question.fractionFigure)) await abortable(loadFractionDrawing(), signal)
   const deps=dependencies??{fetch:globalThis.fetch.bind(globalThis),decodeImage,decodeAudio,createUrl:URL.createObjectURL.bind(URL),revokeUrl:URL.revokeObjectURL.bind(URL)}
@@ -101,6 +103,11 @@ export async function preloadSession(plan: PublicMediaPlan, options: Options, si
         if(download.signal.aborted)throw aborted()
         files.set(asset.url, blob)
         completed++;report()
+      }catch(error){
+        if (!controller.signal.aborted && totalBytes <= (options.maxBytes ?? MAX_PRELOAD_BYTES)) {
+          options.onUnavailable?.({ questionIds: asset.questionIds, kind: asset.kind })
+        }
+        throw error
       }finally{clearTimeout(timeout);controller.signal.removeEventListener('abort',cancel)}
     }
   }

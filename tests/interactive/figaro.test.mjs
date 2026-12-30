@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createServer } from 'vite'
 
-const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true } })
+const vite = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', optimizeDeps: { noDiscovery: true } })
 try {
   const load = file => vite.ssrLoadModule('/src/interactive/figaro/' + file + '.ts')
   const { start, answer, act, threat, advance, summary, rounds, seriesRounds, mark, moves, sameAudio, listen } = await load('core')
@@ -25,8 +25,11 @@ try {
   })
 
   await test('Un nouvel ordre conserve les documents et les décisions sans modifier le tirage', async () => {
-    const { canShuffle, reorder, shuffledOrder } = await load('order')
+    const { canShuffle, reorder, shuffledOrder, affectedQuestions } = await load('order')
     const series = questions.map((q, i) => ({ ...q, group: i < 3 ? 'a' : i < 5 ? 'b' : undefined }))
+    assert.deepEqual(affectedQuestions(series, ['1']), [0,1,2])
+    assert.deepEqual(affectedQuestions(series, ['1','5']), [0,1,2,5])
+    assert.deepEqual(affectedQuestions(series, ['333']), [])
     const initial = structuredClone(series)
     const order = shuffledOrder(series, () => .99)
     assert.deepEqual(order,[3,4,5,0,1,2])

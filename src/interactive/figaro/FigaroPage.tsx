@@ -442,7 +442,20 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
 
     if (!run.game.questions.some(q => q.audio || q.images || q.choiceImages || q.fractionFigure)) return view
     return <Suspense fallback={<p role="status">Préparation des supports…</p>}>
-      <MediaGate questions={run.game.questions} quit={() => setRun(undefined)}>{view}</MediaGate>
+      <MediaGate questions={run.game.questions} quit={() => setRun(undefined)}
+        exclude={run.restored || run.copy.chapter.domain === 'logistique-pq' ? undefined : indices => {
+          const copy = run.copy
+          const questions = copy.questions.filter((_, i) => !indices.includes(i))
+          if (!questions.length || scope !== sessionKey()) return
+          const issue = { source: 'Support indisponible', reason: 'Questions écartées à ta demande · ' + indices.map(i => i + 1).join(', ') }
+          const issues = [...(copy.source?.issues ?? copy.issues ?? []), issue]
+          const source = copy.source && { ...copy.source, issues }
+          if (run.checkpoint) forget()
+          setDraft({ ...copy, questions, source, issues, modified: true, order: undefined })
+          setKind('quiz')
+          confirmSelection(false)
+          setRun(undefined)
+        }}>{view}</MediaGate>
     </Suspense>
   }
 
