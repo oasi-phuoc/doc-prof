@@ -1,4 +1,4 @@
-// Contrôle les deux versions des réponses A1 à partir des choix réellement proposés.
+// Contrôle les deux versions des réponses A1 et A2 à partir des choix réellement proposés.
 const assert = require('node:assert/strict')
 const { createElement } = require('react')
 const { renderToStaticMarkup } = require('react-dom/server')
@@ -18,9 +18,16 @@ const units = [
   'a1-l18', 'pension', 'chambre', 'paysages', 'meteo',
   'a1-l19', 'a1-l20', 'musees', 'lieuxCulturels', 'artistes',
 ]
+const shopping = ['a2-l01', 'achatA2', 'paiementA2']
 const prompts = new Set(), models = new Set()
-for (const unit of units) {
+for (const unit of [...units, ...shopping]) {
+  const level = shopping.includes(unit) ? 'A2' : 'A1'
   const items = writtenChoices(unit, 'PE')
+  if (level === 'A2') {
+    // Les correspondances TCF doivent conserver les positions des anciennes fiches.
+    assert.deepEqual(items.slice(20, 24).map(item => item.title),
+      ['Shopping', 'Au magasin de vêtements', 'L’anniversaire', 'La voiture'], unit)
+  }
   for (const format of ['mail', 'sms']) {
     const titles = new Set()
     items.forEach(({ title, genre }, scenario) => {
@@ -38,7 +45,7 @@ for (const unit of units) {
         prompts.add(source)
         models.add(model)
         assert.deepEqual(writtenPractice(face).select()[0], row, label)
-        const render = correction => renderToStaticMarkup(createElement(ScenarioPage, { face, level:'A1', correction }))
+        const render = correction => renderToStaticMarkup(createElement(ScenarioPage, { face, level, correction }))
         const pupil = render(false), key = render(true)
         assert.ok(pupil.includes('data-format="' + genre + '"') && pupil.includes(from), label)
         assert.ok(pupil.replace(/<[^>]+>/g, '').includes(instruction), label)
@@ -46,10 +53,11 @@ for (const unit of units) {
         assert.ok(key.includes(model) && !key.includes(row[advanced ? 4 : 6]), label)
       }
     })
-    assert.ok(titles.size >= 10, unit + ' · ' + format)
+    const minimum = level === 'A1' ? 10 : (format === 'mail' ? 9 : 7)
+    assert.ok(titles.size >= minimum, unit + ' · ' + format)
   }
 }
-console.log(units.length, 'sous-thèmes A1,', prompts.size, 'versions avec corrigé')
+console.log(units.length, 'sous-thèmes A1,', shopping.length, 'sous-thèmes A2,', prompts.size, 'versions avec corrigé')
 
 // Le seuil s'applique à chaque format de chaque sous-thème, sans compensation entre les leçons.
 const { courses } = load(root + '/src/grammaire/theory/fle/course')
@@ -57,11 +65,11 @@ const { unitTitles } = get('dossier/parcours')
 const a1 = new Set(courses.filter(lesson => lesson.level === 'A1')
   .flatMap(lesson => unitTitles('fle-' + lesson.id).map(([unit]) => unit)))
 assert.ok(a1.size >= 85)
-for (const unit of a1) {
+for (const unit of [...a1, ...shopping]) {
   const items = writtenChoices(unit, 'PE')
   for (const format of ['situation', 'mail', 'sms']) {
     const titles = items.filter(item => item.genre === format).map(item => item.title)
     assert.ok(new Set(titles).size >= 10, unit + ' · ' + format)
   }
 }
-console.log(a1.size, 'sous-thèmes A1 avec au moins 10 situations, 10 courriels et 10 messages')
+console.log(a1.size, 'sous-thèmes A1 et', shopping.length, 'sous-thèmes A2 avec au moins 10 situations, 10 courriels et 10 messages')
