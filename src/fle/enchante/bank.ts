@@ -30,7 +30,7 @@ export const skills = ['CO', 'CE', 'PO', 'PE'] as const
 export type Practice = PilotPage | 'words' | 'images' | 'scenes' | 'text' | 'write' | 'dialogue'
 export type Exercise = Practice | 'task' | GrammarSkill
 export type Selection = {
-  grammarRevision?: 1
+  grammarRevision?: 1|2
   id?: string
   rows?: number[]
   drill?: string[]
@@ -86,6 +86,7 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
   function casesFor(exercise: Exercise, selection?: Selection) {
     if (exercise !== 'text' && exercise !== 'write') return
     if (selection?.rows && !selection.grammarRevision) return
+    if (selection?.grammarRevision===1 && grammar?.revision===2) return lessonSituations(seriesId,1)?.cases
     return grammar?.cases
   }
   const health = healthUnits[seriesId.slice(4)]
@@ -193,7 +194,7 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
       const count = exercise !== 'write' ? 3 : (pairs && !casesFor(exercise,saved)) || rows?.length === 4 ? 4 : 2
       const valid = rows?.length === count && new Set(rows).size === count &&
         rows.every(i => Number.isInteger(i) && i >= 0 && i < length)
-      if (valid) return saved.grammarRevision ? { rows, grammarRevision:1 } : { rows }
+      if (valid) return saved.grammarRevision ? { rows, grammarRevision:saved.grammarRevision } : { rows }
       const cases = casesFor(exercise)
       if ((!pairs || cases) && (exercise === 'text' || exercise === 'write')) {
         // Le QCM et le réemploi ne doivent pas demander deux fois la même phrase.
@@ -213,7 +214,7 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
           const swap = distinct.findIndex(i => answer(i) !== answer(distinct[3]))
           if (swap >= 0) [distinct[swap], distinct[4]] = [distinct[4]!, distinct[swap]!]
         }
-        return { ...(cases && { grammarRevision:1 as const }), rows: exercise === 'write' ? distinct.slice(3) : distinct.slice(0, 3) }
+        return { ...(cases && { grammarRevision:grammar!.revision }), rows: exercise === 'write' ? distinct.slice(3) : distinct.slice(0, 3) }
       }
       // Les cartes déplacées vers un autre sous-thème restent accessibles aux anciennes sélections.
       const vocabulary = exercise === 'words' || exercise === 'images' || exercise === 'scenes'

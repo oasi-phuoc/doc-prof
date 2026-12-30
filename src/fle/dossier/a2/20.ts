@@ -15,7 +15,7 @@ export const lesson20 = {
     situation: "Sara voudrait essayer la vente et la couture avant de choisir.",
     material: "Présenter des cartes de métiers et demander à chacun d’en retenir deux et de justifier son choix.",
     heading: "Le pronom en et les quantités",
-    rule: "Pour éviter de répéter ce que tu comptes, mettez en devant le verbe et gardez la quantité après le verbe.",
+    rule: "En remplace ce que vous comptez. Gardez la quantité après le verbe. J’en cherche une. J’en ai trouvé deux. Je vais en choisir trois.",
     example: "Je voudrais en faire deux.",
     phrases: [
       ["Combien de projets avez-vous retenus ?", "J’en ai retenu deux."],
@@ -116,7 +116,7 @@ export const lesson20 = {
     situation: "Tu veux apprendre le graphisme sans quitter ton travail.",
     material: "Tracer une semaine type avec les heures de travail et de cours. Faire poser une question sur le coût.",
     heading: "Le pronom en et les quantités",
-    rule: "Pour éviter de répéter ce que tu comptes, mettez en devant le verbe et gardez la quantité après le verbe.",
+    rule: "En remplace ce que vous comptez. Gardez la quantité après le verbe. J’en cherche une. J’en ai trouvé deux. Je vais en choisir trois.",
     example: "J’en suis deux le soir.",
     phrases: [
       ["Combien y a-t-il de cours le soir ?", "Il y en a deux."],

@@ -280,9 +280,9 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Remplacer un lieu par y dans une phrase simple · 50 situations
 
-- G11 · Elle choisit une robe à la boutique. (**Remplacez « à la boutique » par y.**) → Elle y choisit une robe.
-- G12 · Ils écoutent un morceau dans le bus. (**Remplacez « dans le bus » par y.**) → Ils y écoutent un morceau.
-- G14 · **Tu salues les nouveaux près de la porte. Comment éviter de répéter le lieu ? Répondez avec y. Ne répétez pas le lieu.** → Tu y salues les nouveaux.
+- G11 · Elle va choisir une robe de danse à la boutique. (**Remplacez « à la boutique » par y.**) → Elle va y choisir une robe de danse.
+- G12 · Ils écoutent un morceau de salsa dans le bus. (**Remplacez « dans le bus » par y.**) → Ils y écoutent un morceau de salsa.
+- G14 · **Lieu · près de la porte. Sujet · Tu. Accueillir au présent · les nouveaux. Que dites-vous aux danseurs ? Utilisez y à la place du lieu.** → Tu y accueilles les nouveaux.
 
 ### Le café des langues
 
@@ -291,8 +291,8 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 **Objectif** · Placer y pour éviter de répéter le lieu de rencontre · 50 situations
 
 - G11 · Elle pose beaucoup de questions au cours du lundi. (**Remplacez « au cours du lundi » par y.**) → Elle y pose beaucoup de questions.
-- G12 · Je cherche une brochure au stand de la commune. (**Remplacez « au stand de la commune » par y.**) → J’y cherche une brochure.
-- G14 · **Elles parlent de pêche au bord du lac. Comment éviter de répéter le lieu ? Répondez avec y. Ne répétez pas le lieu.** → Elles y parlent de pêche.
+- G12 · Je peux prendre une brochure au stand de la commune. (**Remplacez « au stand de la commune » par y.**) → Je peux y prendre une brochure.
+- G14 · **Lieu · au bord du lac. Sujet · Elles. Parler au présent · de leurs loisirs. Que racontez-vous au groupe ? Reprenez le lieu avec y. Gardez le sujet indiqué.** → Elles y parlent de leurs loisirs.
 
 ## A2.8
 
@@ -657,9 +657,9 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Reprendre une quantité avec en dans un projet professionnel · 50 situations
 
-- G11 · Vous réussissez cinq tests du premier coup. (**Remplacez le nom. Gardez la quantité.**) → Vous en réussissez cinq du premier coup.
-- G12 · On interroge plusieurs collègues sur leur parcours. (**Remplacez le nom. Gardez la quantité.**) → On en interroge plusieurs sur leur parcours.
-- G14 · **Tu prépares cinq questions pour la visite. Comment éviter de répéter « questions » ? Répondez avec en. Gardez le nombre.** → Tu en prépares cinq pour la visite.
+- G11 · Vous avez réussi deux tests du premier coup. (**Reprenez « tests » avec en. Gardez la quantité.**) → Vous en avez réussi deux du premier coup.
+- G12 · On voudrait interroger plusieurs collègues sur leur parcours. (**Reprenez « collègues » avec en. Gardez la quantité.**) → On voudrait en interroger plusieurs sur leur parcours.
+- G14 · **À compter · questions. Sujet · Tu. Préparer au présent · cinq · pour la visite. Que notez-vous dans le bilan ? Utilisez en et gardez la quantité.** → Tu en prépares cinq pour la visite.
 
 ### Une formation du soir
 
@@ -667,9 +667,9 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Garder le nombre après avoir remplacé le nom par en · 50 situations
 
-- G11 · Vous échangez cinq adresses pendant la pause. (**Remplacez le nom. Gardez la quantité.**) → Vous en échangez cinq pendant la pause.
-- G12 · On accroche plusieurs affiches dans le couloir. (**Remplacez le nom. Gardez la quantité.**) → On en accroche plusieurs dans le couloir.
-- G14 · **Tu complètes cinq tableaux sans aide. Comment éviter de répéter « tableaux » ? Répondez avec en. Gardez le nombre.** → Tu en complètes cinq sans aide.
+- G11 · Vous avez échangé cinq adresses pendant la pause. (**Reprenez « adresses » avec en. Gardez la quantité.**) → Vous en avez échangé cinq pendant la pause.
+- G12 · On accroche plusieurs affiches dans le couloir. (**Reprenez « affiches » avec en. Gardez la quantité.**) → On en accroche plusieurs dans le couloir.
+- G14 · **À compter · tableaux. Sujet · Tu. Compléter au présent · cinq · sans aide. Que dites-vous à la classe ? Donnez la quantité dans une phrase avec en.** → Tu en complètes cinq sans aide.
 
 ## A2.21
 

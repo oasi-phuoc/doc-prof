@@ -4,7 +4,7 @@ import { colleagues } from '@/fle/grammaire/a1/collegues'
 import { contextualA1 } from './fle-a1-contexts'
 import { withEncounterReadings, withShoppingReadings } from '@/fle/enchante/grammar-readings'
 import raw from './data/etre.json'
-import { flePracticeBanks, previousFlePracticeBanks } from './fle-practice'
+import { flePracticeBanks, archivedFlePracticeBanks } from './fle-practice'
 import specialEr from './data/er-particuliers.json'
 import pastContrast from './data/imparfait-ou-pc.json'
 import directObjects from './data/i4.json'
@@ -204,7 +204,7 @@ export function selectedPracticeBank(bank: GrammarBank, pinned?: string[]) {
   if (bank.units.some(unit => pinned.includes(unit.id))) return bank
   const matches = (previous: GrammarBank) => previous.level === bank.level &&
     previous.activityId === bank.activityId && previous.units.some(unit => pinned.includes(unit.id))
-  return previousFlePracticeBanks.find(matches) ?? beforeSituations.find(matches) ?? bank
+  return archivedFlePracticeBanks.find(matches) ?? beforeSituations.find(matches) ?? bank
 }
 
 export function grammarBanksForType(typeId: string): GrammarBank[] {
@@ -217,7 +217,7 @@ export function grammarBankFor(typeId: string, level: GrammarLevel, revision?: s
   const current = grammarBanksForType(typeId).find((bank) => bank.level === level)
   if (!revision || current?.revision === revision || !current) return current
   const matchesRevision = (bank: GrammarBank) => bank.activityId === typeId && bank.level === level && bank.revision === revision
-  return previousB1.find(matchesRevision) ?? previousFlePracticeBanks.find(matchesRevision) ?? beforeSituations.find(matchesRevision) ?? previousReadingBanks.find(matchesRevision) ?? previousOralBanks.find(matchesRevision) ?? priorAdditionalBanks.find(matchesRevision) ?? previousIllustratedBanks.find(matchesRevision) ??
+  return previousB1.find(matchesRevision) ?? archivedFlePracticeBanks.find(matchesRevision) ?? beforeSituations.find(matchesRevision) ?? previousReadingBanks.find(matchesRevision) ?? previousOralBanks.find(matchesRevision) ?? priorAdditionalBanks.find(matchesRevision) ?? previousIllustratedBanks.find(matchesRevision) ??
     previousPilotBanks.find(matchesRevision) ?? originalBanks.find(matchesRevision)
 }
 export function defaultGrammarPilot(typeId: string, level?: GrammarLevel) {

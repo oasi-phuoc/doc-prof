@@ -45,3 +45,8 @@
 .fle-training .ft-album th { background:color-mix(in srgb,var(--fle-ink) 8%,white); }
 .fle-training .ft-album th:first-child { width:40%; }
 .fle-training .ft-album .fle-line { height:auto; min-height:var(--fle-writing-space,11mm); }
+
+/* Un groupe verbal et parfois une quantité, par exemple « en avons comparé trois ». */
+.fle-training[data-step="grammaire"]:is([data-unit="salsaA2"],[data-unit="a2-l07"],[data-unit="orientationA2"],[data-unit="a2-l20"]) .fle-blank {
+  min-width:68mm;
+}

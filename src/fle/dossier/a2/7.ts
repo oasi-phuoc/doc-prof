@@ -15,7 +15,7 @@ export const lesson7 = {
     situation: "Tu veux apprendre la salsa mais tu n’as pas de partenaire.",
     material: "Présenter le programme de la soirée et une carte avec la fermeture de la salle. Faire proposer un autre lieu.",
     heading: "Le pronom y pour parler d’un lieu",
-    rule: "Pour éviter de répéter un lieu, place y avant le verbe. À la forme négative, dites « Je n’y vais pas ».",
+    rule: "Pour éviter de répéter le lieu, placez y avant le verbe, l’auxiliaire ou l’infinitif. J’y vais. Je n’y vais pas. J’y ai dansé. Je vais y danser.",
     example: "Je vais au centre et j’y retrouve Karim.",
     phrases: [
       ["On peut y aller seul ?", "Oui, on y apprend les premiers pas."],
@@ -109,7 +109,7 @@ export const lesson7 = {
     situation: "Une personne qui débute en français hésite entre deux rencontres.",
     material: "Distribuer une carte débutant et une carte avancé. Choisir une rencontre et annoncer un loisir.",
     heading: "Le pronom y pour parler d’un lieu",
-    rule: "Pour éviter de répéter un lieu, place y avant le verbe. À la forme négative, dites « Je n’y vais pas ».",
+    rule: "Pour éviter de répéter le lieu, placez y avant le verbe, l’auxiliaire ou l’infinitif. J’y vais. Je n’y vais pas. J’y ai dansé. Je vais y danser.",
     example: "J’y parle de lecture avec mes voisins.",
     phrases: [
       ["On peut y aller quand on débute ?", "Oui, tous les niveaux sont acceptés."],

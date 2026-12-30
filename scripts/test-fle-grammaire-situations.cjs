@@ -204,7 +204,7 @@ test('Les fiches courtes gardent leurs anciennes sélections et renouvellent les
     for (const exercise of ['text','write']) {
       const page = { exerciseType:'fle-'+id+'-'+exercise }
       const draw = generateFle(page,35).items[0].flePage.encounter
-      assert.equal(draw.selection.grammarRevision,1)
+      assert.equal(draw.selection.grammarRevision,['fle-a2-l07','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
       for (const row of draw.selection.rows) {
         assert.ok(!taken.has(row))
         taken.add(row)
@@ -274,8 +274,8 @@ test('Catalogue '+level+' · '+count+' banques, avec leurs corrections et leurs 
 }
 
 test('Les questions du catalogue choisies avant la refonte gardent leur texte et leur corrigé', () => {
-  const {previousFlePracticeBanks} = load(root + '/src/grammaire/curriculum/fle-practice')
-  for (const bank of previousFlePracticeBanks.filter(b=>['A1','A2'].includes(b.level))) {
+  const {archivedFlePracticeBanks, flePracticeBanks} = load(root + '/src/grammaire/curriculum/fle-practice')
+  for (const bank of archivedFlePracticeBanks.filter(b=>['A1','A2'].includes(b.level))) {
     const sheet = bank.activityId.split('-curriculum-fle-')[1]
     const page = {exerciseType:'fle-'+sheet+'-drill',fleResourceKey:bank.activityId,count:2}
     const ids = [bank.units[5].id,bank.units[0].id]
@@ -284,7 +284,8 @@ test('Les questions du catalogue choisies avant la refonte gardent leur texte et
     assert.equal(frozen[0].grammar.unit.prompt,bank.units[5].prompt,sheet)
     assert.deepEqual(frozen[1].grammar.unit.answers,bank.units[0].answers,sheet)
     const current = generateFle(page,54).items
-    assert.ok(current.every(item=>item.grammar.id.startsWith('fle-'+sheet+'-2-')),sheet)
+    const revision=flePracticeBanks.find(b=>b.activityId===bank.activityId).revision
+    assert.ok(current.every(item=>item.grammar.id.startsWith(revision+'-')),sheet)
   }
 })
 
@@ -557,5 +558,60 @@ test('Situation familiale · six statuts déclarés, six pronoms et accord du ve
     const props={lesson:activity.lesson,face}
     assert.ok(render(Dossier,props,false).includes(row.id))
     assert.ok(render(Dossier,props,true).includes(row.full))
+  }
+})
+
+test('A2 · y et en avec le verbe, le temps et la quantité. Les anciennes fiches restent lisibles',()=>{
+  const {situationBank, grammarVersion}=get('grammaire/banks')
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  const patterns=get('entrainement/classes-grammaire.json')
+  const {bankOf}=get('enchante/bank')
+  for (const unit of ['salsaA2','a2-l07','orientationA2','a2-l20']) {
+    const current=situationBank(unit,2)
+    const lieu=['salsaA2','a2-l07'].includes(unit)
+    const pronoun=lieu ? 'y' : 'en'
+    assert.deepEqual(grammarVersion(unit),{grammarRevision:2})
+    assert.equal(current.cases.length,50)
+    assert.ok(new Set(current.cases.map(c=>c.answer)).size>42,unit)
+    assert.ok(current.cases.some(c=>c.answer.includes(pronoun+' ai ')),unit)
+    assert.ok(current.cases.some(c=>c.answer.includes(' '+pronoun+' ')),unit)
+    if(lieu) assert.ok(current.cases.some(c=>c.answer.includes('n’y ')),unit)
+    else for(const ending of [' un',' une',' deux',' plusieurs']) assert.ok(current.cases.some(c=>c.answer.endsWith(ending)),unit)
+    for (const c of current.cases) {
+      assert.equal(c.hint,c.source)
+      assert.ok(!c.cue.includes(c.source) && !c.cue.includes(c.full) && c.cue.includes('Sujet · '),c.id)
+      assert.ok(c.answer.includes(pronoun+' '),c.id)
+      assert.doesNotMatch(c.full,/^Je (?:y|en) /,c.id)
+      assert.doesNotMatch(c.source,/^Je [aeiouâé]/i,c.id)
+      const noun=c.change.split('« ')[1].split(' »')[0]
+      assert.ok(c.source.includes(noun),c.id)
+      assert.ok(!c.full.includes(noun),c.id)
+      if(!lieu) assert.ok(c.source.includes(c.answer.split(' ').at(-1)+' '+noun),c.id)
+      const tokens=grammarTokens(c.full,c.id)
+      assert.equal(patterns[c.id].length,tokens.length,c.id)
+      assert.ok(tokens.some(t=>t.category==='verbe'))
+      assert.ok(tokens.some(t=>t.text===pronoun && t.category==='pronom'))
+    }
+    const activity=fleTypes.find(t=>unitFor(t)===unit)
+    const block={topic:activity.topic,exerciseType:activity.id}
+    for (const revision of [1,2]) {
+      const cases=situationBank(unit,revision).cases
+      const options={part:'grammaire',grammarRevision:revision,draw:21}
+      const face=generateFle({...block,fleDossier:options},21).items[0].flePage.dossier
+      const first=ordered(cases,21)[0]
+      const props={lesson:activity.lesson,face}
+      assert.ok(render(Dossier,props,false).includes(first.id))
+      assert.ok(render(Dossier,props,true).includes(first.full))
+      assert.equal(redrawDossier(options,7,0,undefined,unit).grammarRevision,2)
+      if (!unit.startsWith('a2-')) continue
+      for(const exercise of ['text','write']) {
+        const page=fleTypes.find(t=>t.topic==='fle-'+unit && t.page===exercise)
+        const fleSelection={grammarRevision:revision,rows:exercise==='text'?[2,4,7]:[2,4]}
+        const draw=generateFle({exerciseType:page.id,fleSelection},71).items[0].flePage.encounter
+        assert.deepEqual(draw.selection,fleSelection)
+        assert.deepEqual(bankOf(draw).questionRow(draw,2).slice(0,2),[cases[2].prompt,cases[2].answer])
+        assert.ok(render(EncounterPage,{draw},true).includes(cases[2].answer))
+      }
+    }
   }
 })

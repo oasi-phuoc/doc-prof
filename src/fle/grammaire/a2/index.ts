@@ -19,12 +19,13 @@ import { work } from './emploi'
 import { comparisons } from './comparaison'
 import { timelines } from './etapes'
 import { contrasts } from './contraste'
+import { reprises } from './reprises'
 
 const directRule =
   'Remplacez le nom par le, la ou les. Devant une voyelle ou un h muet, le et la deviennent l’. Je prends la tasse → Je la prends.'
 const reuse = 'Répondez avec le, la, l’ ou les. Ne répétez pas le nom.'
 const past = 'Racontez ce qui s’est passé. Utilisez le passé composé avec avoir.'
-export const a2Banks = [
+export const originalA2 = [
   makeBank(
     'a2-l04',
     'Mettez avoir au présent. Ajoutez le participe passé du verbe. Je signe → J’ai signé.',
@@ -67,9 +68,12 @@ export const a2Banks = [
   ...contrasts,
 ]
 
+const revisions = new Map(reprises.map(bank=>[bank.unit,bank]))
+export const a2Banks = originalA2.map(bank=>revisions.get(bank.unit) ?? bank)
 const byUnit = new Map(a2Banks.map((bank) => [bank.unit, bank]))
 
 // La fiche de leçon porte le suffixe -1 dans le catalogue uniquement.
-export function a2Lesson(sheet: string) {
-  return byUnit.get(sheet.replace(/-1$/, ''))
+export function a2Lesson(sheet: string, revision?:1|2) {
+  const unit = sheet.replace(/-1$/, '')
+  return revision===1 ? originalA2.find(bank=>bank.unit===unit) : byUnit.get(unit)
 }

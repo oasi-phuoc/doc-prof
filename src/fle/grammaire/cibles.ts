@@ -86,12 +86,12 @@ const targets:[string,string,string][]=[
   ['preparatifsA2 a2-l08','la forme du futur simple','Le verbe du projet porte la terminaison du futur qui correspond au sujet.'],
   ['parcoursSanteA2 a2-l16','l’imparfait de l’habitude','L’ancienne habitude est à l’imparfait, à la personne indiquée.'],
   ['piqueNiqueA2 a2-l06','la question avec tu ou vous','La personne et la forme de la demande conviennent au destinataire.'],
-  ['salsaA2 a2-l07','le pronom de lieu','Y remplace le lieu et se place devant le verbe.'],
+  ['salsaA2 a2-l07','le groupe verbal avec y','Le lieu disparaît. Y précède le verbe, l’auxiliaire ou l’infinitif qui correspond au lieu.'],
   ['venteLivresA2 a2-l09','le pronom relatif','Qui est sujet. Que ou qu’ reprend le complément direct.'],
   ['collecteA2 a2-l10','le verbe pronominal au passé composé','Le pronom et l’auxiliaire correspondent à la personne qui agit.'],
   ['menuVegetarienA2 a2-l11','le repère de temps','La durée et le moment de l’action correspondent au mot choisi.'],
   ['saladeA2 a2-l13','le pronom du destinataire','Lui reprend une personne et leur plusieurs personnes.'],
-  ['orientationA2 a2-l20','le pronom qui reprend la quantité','En remplace le nom et le nombre est conservé.'],
+  ['orientationA2 a2-l20','le groupe verbal avec en et la quantité','Le nom disparaît. En précède le verbe, l’auxiliaire ou l’infinitif. La quantité reste après le verbe.'],
   ['gardeA2 a2-l15','le verbe après il faut que','Après il faut que, le verbe au subjonctif correspond au sujet.'],
   ['pauseA2 a2-l19','la préposition devant l’infinitif','Le premier verbe impose à ou de. De devient d’ devant une voyelle.'],
   ['a2-l01','la place des deux adjectifs','La taille précède le nom. La couleur le suit. Les deux adjectifs s’accordent.'],
@@ -109,6 +109,8 @@ const targets:[string,string,string][]=[
 const byUnit = new Map(targets.flatMap(([units,focus,criterion])=>
   units.split(' ').map(unit=>[unit,{focus,criterion}] as const)))
 export function grammarTarget(unit:string,revision=2) {
+  if (revision===1 && ['salsaA2','a2-l07'].includes(unit)) return {focus:'le pronom de lieu',criterion:'Y remplace le lieu et se place devant le verbe.'}
+  if (revision===1 && ['orientationA2','a2-l20'].includes(unit)) return {focus:'le pronom qui reprend la quantité',criterion:'En remplace le nom et le nombre est conservé.'}
   if (unit==='etatCivil' && revision===1) return {focus:'la situation de famille',criterion:'Le mot qui indique l’état civil s’accorde avec la personne.'}
   if (unit==='mois' && revision===1) return {focus:'le mot devant le mois',criterion:'En introduit le mois de l’événement.'}
   if (unit==='caractere' && revision===1) return {

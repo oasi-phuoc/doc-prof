@@ -177,6 +177,8 @@ for(const [unit,id,label,next,why] of [
   ['outilsBureau','gram-ex-f7-curriculum-t','Accorder l’adjectif avec le nouveau nom','G053','Le matériel remplace les sujets généraux de l’ancienne série.'],
   ['caractere','theorie-avoir-qualite','Avoir et le nom d’une qualité','theorie-accord-qualite','Le lexique actif contient des adjectifs.'],
   ['fle-b1-l04','b1-l04-1/1','Relier deux informations avec dont','b1-l04-1/2','Dans la première version, la réponse était toujours « dont ». Contrôler aussi la suppression de « en » et des possessifs.'],
+  ...['salsaA2','a2-l07'].map(unit=>[unit,unit+'/1','Ajouter y devant un verbe',unit+'/2','Récrire le groupe verbal en plaçant y au présent, à la forme négative, avant l’auxiliaire ou devant l’infinitif.']),
+  ...['orientationA2','a2-l20'].map(unit=>[unit,unit+'/1','Ajouter en devant un verbe',unit+'/2','Reprendre le nom, placer en et restituer la quantité, y compris au singulier.']),
   ['etatCivil','etatCivil/1','Accorder le statut à la troisième personne du singulier','etatCivil/2','Changer de point de vue et de nombre. Réunir le verbe et le statut indiqué dans la réponse.'],
   ['mois','mois/1','Ajouter en devant le mois','mois/2','La série donnait toujours la réponse « en ». La date, le mois seul et les changements de mois doivent être distingués.'],
   ['lieuxCulturels','lieuxCulturels/1','Employer cet devant une voyelle','lieuxCulturels/2','La série donnait toujours « Cet ». Répartir les quatre démonstratifs dans les lieux du sous-thème.'],

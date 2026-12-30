@@ -26,18 +26,27 @@ export const previousFlePracticeBanks = [...data, ...additionalPractice].map<Gra
 })
 
 // Les fiches existantes gardent leurs positions et leurs réponses de révision 1.
-export const flePracticeBanks = previousFlePracticeBanks.map<GrammarBank>(bank => {
+function practiceBank(bank:GrammarBank, revision?:1|2): GrammarBank {
   if (bank.level !== 'A1' && bank.level !== 'A2') return bank
   const sheet = bank.activityId.split('-curriculum-fle-')[1]
-  const situations = bank.level === 'A2' ? a2Lesson(sheet) : a1Lesson(sheet)
+  const situations = bank.level === 'A2' ? a2Lesson(sheet,revision) : a1Lesson(sheet)
   if (!situations) throw Error('Série FLE introuvable • '+sheet)
+  const prefix = 'fle-'+sheet+'-'+(situations.revision+1)
   return {
-    ...bank, revision: 'fle-'+sheet+'-2',
+    ...bank, revision: prefix,
     units: situations.cases.map((item,position) => ({
-      id: 'fle-'+sheet+'-2-'+(position+1), kind: 'completion',
+      id: prefix+'-'+(position+1), kind: 'completion',
       prompt: item.prompt.replace('…','___'), answers: [item.answer], explanation: item.reason,
       options: [item.answer,item.wrong,item.other].map((text,i) => ({id:String(i+1),text})),
       source: {path:'src/fle/grammaire/'+bank.level.toLowerCase()+'/index.ts',typeId:bank.activityId,position,partition:'fle'},
     })),
   }
-})
+}
+
+export const flePracticeBanks = previousFlePracticeBanks.map(bank=>practiceBank(bank))
+// Les QCM révision 2 utilisaient la première version des situations.
+export const archivedFlePracticeBanks = [
+  ...previousFlePracticeBanks,
+  ...previousFlePracticeBanks.flatMap((bank,i)=>
+    bank.level==='A2' && flePracticeBanks[i].revision.endsWith('-3') ? [practiceBank(bank,1)] : []),
+]
