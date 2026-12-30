@@ -38,6 +38,9 @@ import { healthB1 } from './sante-b1'
 import { leisureB1 } from './habitudes-b1'
 import { mealB1 } from './repas-b1'
 import { objectsB1 } from './technique-b1'
+import { newsB1 } from './medias-b1'
+import { environmentB1 } from './nature-b1'
+import { neighborhoodB1 } from './quartier-b1'
 import { workplaceTasks } from './travail'
 import { dailyTasks } from './journee'
 import { schoolTasks } from './ecole'
@@ -87,6 +90,9 @@ export const correspondenceTasks:Record<string,Assignment[]>={
   ...leisureB1,
   ...mealB1,
   ...objectsB1,
+  ...newsB1,
+  ...environmentB1,
+  ...neighborhoodB1,
   'a1-l06':[
     {genre:'mail',from:'Le bureau de la résidence',row:[
       'La remise des clés',

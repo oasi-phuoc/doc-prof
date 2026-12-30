@@ -4,7 +4,7 @@ const { createElement } = require('react')
 const { renderToStaticMarkup } = require('react-dom/server')
 const { root, load } = require('./gattegno-loader.cjs')
 const get = name => load(root + '/src/fle/' + name)
-const { extraWriting, writtenChoices } = get('documents')
+const { dedicatedReplies, extraWriting, writtenChoices } = get('documents')
 const { ScenarioPage } = get('scenarios/ScenarioPage')
 const { writtenPractice } = get('scenarios/production-practice')
 const units = [
@@ -41,7 +41,8 @@ for (const [keys, titles] of [
   for (const unit of keys) legacy[unit] = titles
 }
 const a2 = [...shopping, ...Object.keys(legacy)]
-const b1 = ['fle-b1-l01','fle-b1-l02','fle-b1-l03','fle-b1-l04','fle-b1-l05','fle-b1-l06','fle-b1-l07','fle-b1-l08','fle-b1-l09','fle-b1-l10','fle-b1-l11','fle-b1-l12']
+const b1 = Object.keys(get('b1/programme').programme)
+assert.ok(b1.length >= 15)
 for (const unit of b1) {
   legacy[unit] = [1, 2, 3, 4, 8, 10, 11, 14].includes(Number(unit.slice(-2)))
     ? ['Un séjour au pair', 'Un atelier pendant les vacances', 'Que choisir pour ma dernière année de lycée ?']
@@ -97,9 +98,15 @@ const allA2 = courses.filter(lesson => lesson.level === 'A2')
 assert.deepEqual(new Set(a2), new Set(allA2))
 for (const unit of [...a1, ...a2, ...b1]) {
   const items = writtenChoices(unit, 'PE')
+  const dedicated = new Set(dedicatedReplies(unit))
   for (const format of ['situation', 'mail', 'sms']) {
-    const titles = items.filter(item => item.genre === format).map(item => item.title)
-    assert.ok(new Set(titles).size >= 10, unit + ' · ' + format)
+    // Un emprunt au TCF ne doit pas masquer un sujet manquant dans la banque de la leçon.
+    const titles = new Set()
+    items.forEach(({ title, genre }, index) => {
+      if (genre !== format) return
+      if (genre === 'situation' || dedicated.has(extraWriting(unit, index))) titles.add(title)
+    })
+    assert.ok(titles.size >= 10, unit + ' · ' + format)
   }
 }
 console.log(a1.size, 'sous-thèmes A1,', a2.length, 'sous-thèmes A2 et', b1.length, 'leçons B1 avec au moins 10 situations, 10 courriels et 10 messages')
