@@ -2,15 +2,15 @@
 
 Le [tableau des quatre compétences](FLE-quatre-competences.xlsx) mesure les 85 sous-thèmes A1, les 55 sous-thèmes A2 et les 15 leçons B1. Le [suivi des missions](Suivi-FLE.xlsx) inclut aussi la bibliothèque transversale « Communication » de B1. Ce 156e accès sert à retrouver des supports existants et possède cinq missions propres. Il est exclu des quotas de documents par leçon.
 
-Pour actualiser les mesures des quatre compétences, exécuter à la racine du dépôt la commande suivante.
+Pour actualiser le classeur à partir du générateur, exécuter cette commande à la racine du dépôt avec les dépendances Node du projet et Python 3 équipé d’openpyxl.
 
 ```sh
-node scripts/bilan-competences-fle.cjs > bilan.json
+node scripts/bilan-competences-fle.cjs | python3 scripts/bilan-competences-fle.py docs/fle/FLE-quatre-competences.xlsx
 ```
 
 - Le déficit d’un format est la somme des écarts à dix dans chaque leçon, avec un minimum de zéro par leçon. Un surplus dans une autre leçon ne réduit pas cet écart.
 - La compréhension orale type 1 compte les choix proposés après dédoublonnage du menu. Un document peut servir dans plusieurs leçons. Les nombres de chemins audio distincts sont calculés séparément, avec et sans la bibliothèque.
-- Le type 2 combine quatre extraits et six images à partir d’un répertoire partagé. Le nombre de tirages ne mesure pas le nombre de scénarios originaux.
+- Le type 2 combine quatre extraits et six images à partir d’un répertoire partagé. La colonne « Écoutes 2 · liens » compte les associations à ajouter pour proposer dix extraits prioritaires par leçon. Un dialogue peut convenir à plusieurs leçons. Le nombre de tirages ne mesure pas le nombre de scénarios originaux.
 - Les illustrations de la production écrite sont vérifiées sur le rendu élève standard. Les pictogrammes ou adresses valides ne garantissent pas que la scène illustre précisément la demande.
 - La production orale type 1 compte les scénarios numérotés de jeu de rôles. Le nombre d’objectifs distincts correspond au texte de la mission. La diversité des consignes et des rôles nécessite une relecture pédagogique.
 - Le type 2 concerne les sous-thèmes A1. Seules les histoires dont les quatre fichiers existent sont comptées comme illustrées. Certaines reprennent des illustrations de missions. Les deux volumes de travail se recoupent.
