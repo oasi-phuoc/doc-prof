@@ -19,8 +19,8 @@ test('A1 · des salutations au concert, au moins dix cas par objectif', () => {
   }
 })
 
-test('A2 · des achats au déménagement, dix cas par objectif', () => {
-  for (const {id} of objectifs.filter(o => o.bank.startsWith('GR-A2-') && o.id <= 'G116'))
+test('A2 · des achats aux réservations de salle, dix cas par objectif', () => {
+  for (const {id} of objectifs.filter(o => o.bank.startsWith('GR-A2-') && o.id <= 'G129'))
     assert.equal(variantesA2[id]?.length,8,id)
 })
 
@@ -197,4 +197,14 @@ test('A2 · accord des couleurs et du mot nouveau, place de la négation au futu
     assert.match(réponse, /(?:n’all(?:ons|ez)|ne va(?:is|s)?|ne vont) pas /iu)
     assert.doesNotMatch(réponse, /(?:va|allons|allez) ne pas /iu)
   }
+})
+
+test('A2 · auxiliaires, participe passé et pronom de lieu dans les démarches et sorties', () => {
+  for (const [, , réponse] of variantesA2.G118)
+    assert.doesNotMatch(réponse, /(?:ai|as|a|avons|avez|ont) (?:recevu|reçois|faits|envoyer)/iu)
+  for (const cas of [variantesA2.G121,variantesA2.G122])
+    for (const [, , réponse] of cas)
+      assert.doesNotMatch(réponse, /\b(?:ai|as|a|avons|avez|ont) (?:arrivé|reparti|resté|revenu)/iu)
+  for (const [, , réponse] of variantesA2.G126.slice(2))
+    assert.match(réponse, /(?:vais|va|allez|allons)(?: pas)? y /iu)
 })
