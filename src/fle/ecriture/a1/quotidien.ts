@@ -183,7 +183,7 @@ export const quotidien: Ecrit[] = [
   ],
   [
     "Mettre la table à tour de rôle",
-    "À la maison, c’est toujours vous qui mets la table. Vous voulez partager cette tâche.",
+    "À la maison, c’est toujours vous qui mettez la table. Vous voulez partager cette tâche.",
     "Vous mettez la table chaque soir. Vous avez cours lundi et mercredi jusqu’à 19 h. Yan est là tous les soirs. Vous voulez garder les autres jours pour vous et lui demander ces deux jours.",
     "Écrivez à votre famille ce que vous faites toujours et proposez un changement.",
     "Je mets toujours la table. On peut le faire à tour de rôle ?",

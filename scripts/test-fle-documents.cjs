@@ -73,15 +73,30 @@ for (const unit of units) {
     })
   }
 }
-for (const unit of ['salutations','identite','nationalites','metiers','descriptionLieu','portrait','caractere','dateInvitation','mois','saisons','heureInvitation','a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','voisinage','animaux','vieClasse','a1-l07','campus','materiel','devoirs','inscription','tempsJournee','rituels','a1-l08']) {
+const illustratedUnits=['vieClasse','a1-l07','campus','materiel','devoirs','inscription','tempsJournee','rituels','a1-l08','troisRepas','quotidien']
+for (const unit of ['salutations','identite','nationalites','metiers','descriptionLieu','portrait','caractere','dateInvitation','mois','saisons','heureInvitation','a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','voisinage','animaux',...illustratedUnits]) {
   const items=writtenChoices(unit,'PE')
   for(const genre of ['situation','mail','sms'])assert.ok(items.filter(item=>item.genre===genre).length>=10,unit+'/'+genre)
 }
 const {writingImage}=get('ecriture/a1/illustrations')
-for (const unit of ['vieClasse','a1-l07','campus','materiel','devoirs','inscription','tempsJournee','rituels','a1-l08']) {
+for (const unit of illustratedUnits) {
   const images=new Set()
   writtenChoices(unit,'PE').forEach(({title,genre},i)=>{
-    if(genre!=='situation') return
+    if(genre!=='situation') {
+      const {row}=extraWriting(unit,i)
+      // Les supports de la banque TCF n’ont qu’un niveau.
+      if(row[3]===row[5]) return
+      assert.notEqual(row[1],row[2],title)
+      assert.notEqual(row[4],row[6],title)
+      for(const advanced of [false,true]){
+        const student=render(unit,'PE',i,false,advanced)
+        const model=row[advanced?6:4]
+        assert.ok(student.includes(row[advanced?2:1]),title)
+        assert.ok(!student.includes(model),title)
+        assert.ok(render(unit,'PE',i,true,advanced).includes(model),title)
+      }
+      return
+    }
     const image=writingImage(unit,title)
     if(!image) return
     const [src,alt]=image

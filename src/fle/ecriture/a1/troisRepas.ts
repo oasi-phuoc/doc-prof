@@ -22,7 +22,7 @@ export const troisRepas: Ecrit[] = [
   [
     "Le dîner de Camille à Lyon",
     "Camille habite à Lyon. Elle vous invite à dîner. Vous hésitez entre midi et le soir.",
-    "À Sion, tu dis habituellement « dîner » pour le repas de midi. Camille habite à Lyon. Elle écrit « Viens dîner vendredi ». Tu es libre seulement le soir.",
+    "À Sion, vous dites habituellement « dîner » pour le repas de midi. Camille habite à Lyon. Elle écrit « Viens dîner vendredi ». Vous êtes libre seulement le soir.",
     "Demandez à Camille si son invitation est pour midi ou pour le soir.",
     "Camille, pour le dîner, tu m’invites à midi ou le soir ?",
     "Expliquez votre hésitation à Camille. Précisez quand vous êtes libre et vérifiez l’heure exacte du repas.",
@@ -31,7 +31,7 @@ export const troisRepas: Ecrit[] = [
   [
     "Le goûter avant le souper",
     "Votre fils mange une pomme au goûter. La famille soupe à 19 h.",
-    "Votre fils prend son goûter à 16 h. Il aime une pomme et une tartine. La famille soupe à 19 h. Sa grand-mère vient le garder et demandez ce qu’il mange entre midi et le soir.",
+    "Votre fils prend son goûter à 16 h. Il aime une pomme et une tartine. La famille soupe à 19 h. Sa grand-mère vient le garder et demande ce qu’il mange entre midi et le soir.",
     "Laissez une note sur le goûter de votre fils et l’heure du souper.",
     "Il mange une pomme au goûter. Nous soupons à 19 h.",
     "Préparez les instructions pour sa grand-mère. Distinguez les deux moments. Indiquez les aliments et précisez qui mange ensemble le soir.",
@@ -93,8 +93,8 @@ export const troisRepas: Ecrit[] = [
   ],
   [
     "Le mot « souper » sur le carton",
-    "Ton ami vient de France. Le carton annonce « Souper à 19 h ». Il demande de quel repas il s’agit.",
-    "Au centre de formation, le dîner est servi à midi et le souper à 19 h. Ton ami de France utilise « déjeuner » à midi et « dîner » le soir. Il croit qu’il y a deux repas le soir.",
+    "Votre ami vient de France. Le carton annonce « Souper à 19 h ». Il demande de quel repas il s’agit.",
+    "Au centre de formation, le dîner est servi à midi et le souper à 19 h. Votre ami de France utilise « déjeuner » à midi et « dîner » le soir. Il croit qu’il y a deux repas le soir.",
     "Expliquez à votre ami le mot « souper » et donnez l’heure du carton.",
     "Le souper, c’est le repas du soir. Il est à 19 h.",
     "Expliquez le programme à votre ami. Faites correspondre les deux noms qu’il connaît aux deux repas du centre et précisez les heures.",
@@ -112,7 +112,7 @@ export const troisRepas: Ecrit[] = [
   [
     "Le choix à la cantine",
     "À midi, la cantine propose du poulet ou des lentilles. Vous ne mangez pas de viande.",
-    "Le menu indique « soupe, plat du jour et fruit ». Le plat du jour contient du poulet. La cantine peut préparer des lentilles sur demande. Tu veux aussi vérifier si la soupe contient de la viande.",
+    "Le menu indique « soupe, plat du jour et fruit ». Le plat du jour contient du poulet. La cantine peut préparer des lentilles sur demande. Vous voulez aussi vérifier si la soupe contient de la viande.",
     "Choisissez votre plat de midi avec une raison simple.",
     "Je prends les lentilles parce que je ne mange pas de viande.",
     "Écrivez à la cantine pour le dîner de midi. Demandez un autre plat et posez une question sur la soupe.",
@@ -165,8 +165,8 @@ export const troisRepas: Ecrit[] = [
   ],
   [
     "Un menu à traduire pour Lyon",
-    "Une amie de Lyon dit « petit déjeuner » pour le premier repas. À Sion, tu dis « déjeuner ».",
-    "À Lyon, le menu de la famille dit « petit déjeuner à 7 h, déjeuner à 12 h, dîner à 19 h ». Tes parents lisent « déjeuner » pour le matin, « dîner » pour midi et « souper » pour le soir.",
+    "Une amie de Lyon dit « petit déjeuner » pour le premier repas. À Sion, vous dites « déjeuner ».",
+    "À Lyon, le menu de la famille dit « petit déjeuner à 7 h, déjeuner à 12 h, dîner à 19 h ». Vos parents lisent « déjeuner » pour le matin, « dîner » pour midi et « souper » pour le soir.",
     "Écrivez à votre amie les deux noms que vous utilisez pour le repas du matin.",
     "Le matin, tu dis « petit déjeuner ». Moi, à Sion, je dis « déjeuner ».",
     "Réécrivez le menu de Lyon avec les mots de vos parents. Gardez exactement les mêmes heures.",
@@ -184,7 +184,7 @@ export const troisRepas: Ecrit[] = [
   [
     "Une livraison à la mauvaise heure",
     "Vous commandez un repas pour midi. Le message du restaurant indique 19 h.",
-    "Le restaurant lit « dîner » comme un repas du soir. Tu voulais un repas pour ta pause de 12 h à 12 h 30 au bureau. La commande est juste mais le restaurant propose 19 h à ton domicile.",
+    "Le restaurant lit « dîner » comme un repas du soir. Vous vouliez un repas pour votre pause de 12 h à 12 h 30 au bureau. La commande est juste mais le restaurant propose 19 h à votre domicile.",
     "Demandez la correction de l’heure de livraison du repas.",
     "J’ai demandé le repas pour midi. Pouvez-vous livrer à 12 h au lieu de 19 h ?",
     "Corrigez le lieu et l’heure. Précisez ce que vous gardez de la commande et donnez la durée de votre pause.",
