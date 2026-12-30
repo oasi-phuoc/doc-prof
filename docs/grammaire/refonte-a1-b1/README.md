@@ -8,9 +8,9 @@ Les [fiches A1](Fiches-A1.pdf), leur [corrigé](Corrige-A1.pdf) et le [premier c
 
 Dans le générateur, choisir le niveau FLE et le sous-thème, puis **Grammaire → Grammaire en contexte**. Choisir l’objectif sous « Type d’exercice ». Ouvrir **Contenu** pour régler le nombre de questions et modifier les exercices. Vérifier la fiche élève et le corrigé avant l’impression. Cette option préserve les sélections par défaut des fiches existantes.
 
-Les 191 objectifs ont chacun deux exercices corrigés. Les objectifs G001 à G143 ont huit exercices supplémentaires chacun, soit 1 526 exercices au total dans « Grammaire en contexte ». Les 103 banques A1 proposent ainsi dix cas chacune, soit 1 030 exercices pour ce niveau. La relecture pédagogique et l’audit des banques de situations existantes restent distincts de ce décompte.
+Les 191 objectifs ont chacun deux exercices corrigés. Les objectifs G001 à G156 ont huit exercices supplémentaires chacun, soit 1 630 exercices au total dans « Grammaire en contexte ». Les 103 banques A1 proposent ainsi dix cas chacune, soit 1 030 exercices pour ce niveau. La relecture pédagogique et l’audit des banques de situations existantes restent distincts de ce décompte.
 
-Pour les objectifs G019 à G143, commencer par les cas 3 et 4 pour repérer la forme. Les cas suivants permettent de la manipuler puis de la réemployer. Les deux exemples du cahier restent en tête de liste pour conserver les fiches enregistrées.
+Pour les objectifs G019 à G156, commencer par les cas 3 et 4 pour repérer la forme. Les cas suivants permettent de la manipuler puis de la réemployer. Les deux exemples du cahier restent en tête de liste pour conserver les fiches enregistrées.
 
 | Objectifs | Situations de travail |
 | --- | --- |
@@ -35,6 +35,8 @@ Pour les objectifs G019 à G143, commencer par les cas 3 et 4 pour repérer la f
 | G123 à G129 | Adapter une invitation au destinataire, éviter les répétitions avec « y » et répartir les préparatifs d’une fête ou d’une réunion. |
 | G130 à G134 | Identifier des livres ou du matériel avec les relatifs, faire le point sur les dons et décrire une aide réciproque pendant une collecte. |
 | G135 à G143 | Distinguer les durées au restaurant, reprendre les objets et les destinataires par des pronoms et organiser une sortie en fonction de la météo. |
+| G144 à G150 | Rapporter les demandes d’un cabinet, opposer habitudes et incidents au stade, distinguer le but et la conséquence lors des courses et en cuisine. |
+| G151 à G156 | Comparer des logements et des trajets, décrire une préparation à l’oral et demander un aménagement au bureau. |
 
 Les compléments sont regroupés dans `src/fle/grammaire/contextes/variantes.ts`, qui réunit les banques par niveau et par thème. Ajouter les nouvelles entrées à la fin de chaque liste pour conserver les positions enregistrées. Si une consigne de lecture de l’heure est modifiée dans le générateur, le cadran associé est masqué. Prévoir les données nécessaires dans le texte.
 

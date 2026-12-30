@@ -19,8 +19,8 @@ test('A1 · des salutations au concert, au moins dix cas par objectif', () => {
   }
 })
 
-test('A2 · des achats aux sorties sur le lac, dix cas par objectif', () => {
-  for (const {id} of objectifs.filter(o => o.bank.startsWith('GR-A2-') && o.id <= 'G143'))
+test('A2 · des achats à la vie au bureau, dix cas par objectif', () => {
+  for (const {id} of objectifs.filter(o => o.bank.startsWith('GR-A2-') && o.id <= 'G156'))
     assert.equal(variantesA2[id]?.length,8,id)
 })
 
@@ -219,4 +219,15 @@ test('A2 · pronoms et conditions pour les dons et les loisirs', () => {
   for (const cas of [variantesA2.G142,variantesA2.G143])
     for (const [, , réponse] of cas)
       assert.doesNotMatch(réponse, /\bsi il |\bs’il (?:pleuvra|fera)|\bsi le (?:bateau|sentier) (?:arrivera|sera|partira)/iu)
+})
+
+test('A2 · obligation, comparaison et prépositions avant un infinitif', () => {
+  for (const cas of [variantesA2.G144,variantesA2.G145])
+    for (const [, , réponse] of cas)
+      assert.doesNotMatch(réponse, /il faut que (?:je suis|nous sommes|vous (?:êtes|avez)|tu (?:es|as))/iu)
+  for (const [, , réponse] of variantesA2.G153)
+    assert.doesNotMatch(réponse, /plus meilleur|une mieux |(?:chauffe|ferment|éclairent) meilleur/iu)
+  for (const cas of [variantesA2.G155,variantesA2.G156])
+    for (const [, , réponse] of cas)
+      assert.doesNotMatch(réponse, /(?:décide|essaie|accepte|propose) à \p{L}+er\b|apprends de \p{L}+er\b/iu)
 })

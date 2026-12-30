@@ -1,3 +1,4 @@
+import { santeComparaisons } from './variantes-sante-comparaisons'
 import { collecteSorties } from './variantes-collecte-sorties'
 import { demarchesSorties } from './variantes-demarches-sorties'
 import { variantesA1 } from './variantes-a1'
@@ -9,6 +10,7 @@ export const variantesA2: Variantes = {
   ...achatsLocation,
   ...demarchesSorties,
   ...collecteSorties,
+  ...santeComparaisons,
 }
 
 export const variantes: Variantes = {
