@@ -1,7 +1,7 @@
 import { hash, canonicalJson } from '../domain/seeds'
 import { invalidQuestion, type Question } from './catalog'
 import { MASCOTS, type MascotKind } from '../domain/mascot'
-import { act, timedOut, advance, answer, listen, mark, start, type Game, type Kind, type Mode } from './core'
+import { act, timedOut, advance, answer, listen, mark, tally, start, type Game, type Kind, type Mode } from './core'
 import type { Selection } from './programmes'
 import type { Reference } from './worksheet'
 
@@ -11,7 +11,7 @@ export type ResumeSource = { authoredId: string } | { bank: Selection } | { sour
 export type PlayOptions = { mascot: MascotKind; seconds: number; automatic: boolean; contrast?: boolean }
 export const initialOptions: PlayOptions = { mascot: 'owl', seconds: 0, automatic: false }
 export const secondsOptions = [0, 15, 30, 60, 90, 120]
-type Event = 'timeout' | number | { mark: number } | 'listen' | 'reveal' | 'next' | 'mark' | 'attack' | 'shield' | 'power'
+type Event = 'timeout' | number | { mark: number } | { tally: number; counts: number[] } | 'listen' | 'reveal' | 'next' | 'mark' | 'attack' | 'shield' | 'power'
 export type Checkpoint = {
   version: 1
   expires: number
@@ -62,7 +62,8 @@ export function resumeGame(data: Checkpoint, questions: Question[]) {
   let game = start(questions, data.kind, data.mode)
   for (const event of data.events) {
     const next = event === 'timeout' ? timedOut(game) : event === 'next' ? advance(game) : event === 'listen' ? listen(game) : event === 'mark' ? mark(game)
-      : typeof event === 'object' && event && Number.isInteger(event.mark) ? mark(game, event.mark)
+      : typeof event === 'object' && event && 'mark' in event && Number.isInteger(event.mark) ? mark(game, event.mark)
+      : typeof event === 'object' && event && 'tally' in event ? tally(game, event.tally, event.counts)
       : event === 'attack' || event === 'shield' || event === 'power' ? act(game, event)
       : event === 'reveal' || (typeof event === 'number' && Number.isInteger(event) && event >= 0 && event < 6) ? answer(game, event)
       : game

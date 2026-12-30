@@ -13,7 +13,7 @@ type Move = 'attack' | 'shield' | 'power'
 type Outcome = 'win' | 'loss' | 'retry'
 type Verdict = 'timeout' | 'direct' | 'helped' | 'miss' | 'observed'
 type Phase = 'question' | 'hint' | 'choice' | 'feedback' | 'summary'
-type Result = { question: Question; verdict: Verdict; review: boolean }
+type Result = { question: Question; verdict: Verdict; review: boolean; counts?: number[] }
 export type Game = {
   mode: Mode
   kind: Kind
@@ -114,11 +114,22 @@ export function act(g: Game, move: Move) {
   return g.phase === 'choice' && active(g) ? resolve(g, move) : g
 }
 
-export function mark(g: Game, index = g.index) {
-  if (g.phase !== 'feedback' || g.results.at(-1)?.verdict !== 'observed') return g
+function observing(g: Game, index: number) {
+  if (g.phase !== 'feedback' || sameAudio(g) || g.results[index]?.verdict !== 'observed') return false
   const current = g.questions[g.index]
-  if (sameAudio(g) || !g.results[index] ||
-    (index !== g.index && !(current.audio && current.group && current.group === g.results[index].question.group))) return g
+  return index === g.index || Boolean(current.audio && current.group && current.group === g.results[index].question.group)
+}
+
+export function tally(g: Game, index: number, counts: number[]) {
+  if (!Number.isInteger(index) || index < 0 || !observing(g, index) || !Array.isArray(counts)) return g
+  if (counts.length && (counts.length !== g.questions[index].choices.length ||
+      counts.some(count => !Number.isSafeInteger(count) || count < 0 || count > 999))) return g
+  const results = g.results.map((r, i) => i === index ? { ...r, counts: counts.length ? [...counts] : undefined } : r)
+  return { ...g, results }
+}
+
+export function mark(g: Game, index = g.index) {
+  if (!observing(g, index)) return g
   const results = g.results.map((r, i) => i === index ? { ...r, review: !r.review } : r)
   return { ...g, results }
 }

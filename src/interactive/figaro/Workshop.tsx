@@ -2,6 +2,8 @@ import { ReadingClock } from '@/components/ReadingClock'
 import { useState } from 'react'
 import { AudioPlayer, SafeImage } from '../components/Media'
 import type { Task } from './tasks'
+import MediaGate from './MediaGate'
+import { DialoguePlayer } from './DialoguePlayer'
 
 const skills = { PE: 'Production écrite', PO: 'Production orale', CE: 'Compréhension écrite', CO: 'Compréhension orale' }
 function Activity({ task }: { task: Task }) {
@@ -14,15 +16,15 @@ function Activity({ task }: { task: Task }) {
     {task.clock && <ReadingClock {...task.clock} />}
     {task.context && <div className="fg-note fg-document">{task.context}</div>}
     <p className="fg-document">{task.prompt}</p>
-    {task.audio?.map((src, i) => <div key={i}>
+    {task.playlist ? <DialoguePlayer playlist={task.playlist} /> : task.audio?.map((src, i) => <div key={i}>
       <p>Piste {i + 1}</p>
-      <AudioPlayer src={src} parts={task.playlist} listens={listens[i] ?? 0} maxListens={task.playlist ? 1 : 2} onListenStarted={() => setListens(old => {
+      <AudioPlayer src={src} listens={listens[i] ?? 0} maxListens={2} onListenStarted={() => setListens(old => {
         const next = [...old]
         next[i] = (old[i] ?? 0) + 1
         return next
       })} />
     </div>)}
-    {!!task.images?.length && <div className="fg-task-pictures">{task.images.map((image, i) => <div key={i}>
+    {!!task.images?.length && <div className={task.playlist ? 'fg-task-pictures fg-dialogues' : 'fg-task-pictures'}>{task.images.map((image, i) => <div key={i}>
       {task.labels?.[i] && <strong>{task.labels[i]}</strong>}
       <SafeImage zoom src={image} alt={'Support ' + (i + 1)} />
     </div>)}</div>}
@@ -42,6 +44,9 @@ function Activity({ task }: { task: Task }) {
   </section>
 }
 
-export default function Workshop({ tasks }: { tasks: Task[] }) {
-  return tasks.map((task, i) => <Activity key={i} task={task} />)
+export default function Workshop({ tasks, quit }: { tasks: Task[]; quit: () => void }) {
+  const activities = tasks.map((task, i) => <Activity key={i} task={task} />)
+  return tasks.some(task => task.images?.length || task.audio?.length || task.actions?.length || task.playlist?.length)
+    ? <MediaGate tasks={tasks} quit={quit}>{activities}</MediaGate>
+    : activities
 }

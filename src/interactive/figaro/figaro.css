@@ -131,6 +131,11 @@
 .fg-workshop img { display: block; width: min(100%, 28rem); max-height: 26rem; object-fit: contain; margin: 1rem auto; }
 .fg-task-pictures { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 
+.fg-task-pictures.fg-dialogues { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.fg-dialogues .ci-image-zoom { width:100%; padding:8px }
+.fg-dialogues .ci-image-zoom img { margin:0 auto }
+.fg-dialogues strong { display:block; text-align:center }
+
 .fg-page :is(.fg-viewer,.ci-image-dialog) {
   width:min(64rem,94vw); max-height:94dvh; margin:auto; padding:1rem;
   color:inherit; border:1px solid var(--fg-line); background:white; border-radius:1rem;
@@ -157,3 +162,6 @@
 .fg-page .fd-reading-clock { display:block; margin:1rem auto; width:min(100%, 13rem); color:#182838; }
 .fg-page time.fd-reading-clock { color:white; background:#182838; font:bold 2rem monospace; padding:.3rem; text-align:center; }
 .fg-page .fg-pan svg.fd-reading-clock { width:100%; max-width:none; }
+.fg-board-tally { margin:8px 0 }
+.fg-board-tally input { width:112px }
+.fg-board-tally form { margin:12px 0 }

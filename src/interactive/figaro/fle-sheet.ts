@@ -15,6 +15,7 @@ import { readingScene } from '@/fle/lectures/a1/readingScene'
 import { readingBank } from '@/fle/lectures/bank'
 import { picked, editedQuestion, type Pool, type Picked } from '@/fle/comprehension/questions'
 import { scenePool } from '@/fle/comprehension/scenarios'
+import { sceneRevisionFor } from '@/fle/co/scene-revision'
 import { listeningSet, dialogueTracks } from '@/fle/listening-set'
 import { documentsFor } from '@/fle/co/media'
 import { documentPool } from '@/fle/co/document'
@@ -232,7 +233,7 @@ export function fleActivity({ id: unit, name }: Draw, activity: Activity | 'co',
     if (activity === 'co' || activity === 'co-scenes') {
       if (!listeningTopics(unit).units.split(' ').includes(unit)) throw Error('Rubrique inconnue.')
       if (activity === 'co-scenes') {
-        face.options.sceneRevision = 1
+        face.options.sceneRevision = sceneRevisionFor(face.unit)
         result.tasks.push(scenes(face, tcfImageSrc))
       } else {
         const docs = documentsFor(unit)

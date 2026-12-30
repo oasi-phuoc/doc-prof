@@ -4,6 +4,7 @@ import { PreloadError, preloadSession, type PreparedMedia } from '../media/full-
 import { PreparedMediaContext } from '../media/prepared-context'
 import { affectedQuestions } from './order'
 import type { Question } from './catalog'
+import type { Task } from './tasks'
 
 function projection(q: Question, index: number): PublicQuestion {
   return {
@@ -14,10 +15,21 @@ function projection(q: Question, index: number): PublicQuestion {
   }
 }
 
-export default function MediaGate({ questions, quit, children, exclude }: {
-  exclude?: (indices: number[]) => void
-  questions: Question[]; quit: () => void; children: ReactNode
-}) {
+function activity(task: Task, index: number): PublicQuestion {
+  return {
+    id: String(index), title: task.unit, prompt: task.prompt, instruction: '', mode: 'choice', compatibility: 'auto',
+    images: [...task.images ?? [], ...task.actions?.map(step => step.image.src) ?? []],
+    audioParts: task.playlist ?? task.audio, choices: [],
+    source: { page: 0, block: 0, item: index, part: 0, exerciseType: '' },
+  }
+}
+
+type MediaGateProps = { quit: () => void; children: ReactNode } & (
+  | { questions: Question[]; exclude?: (indices: number[]) => void; tasks?: never }
+  | { tasks: Task[]; questions?: never; exclude?: never }
+)
+
+export default function MediaGate({ questions, tasks, quit, children, exclude }: MediaGateProps) {
   const [attempt, retry] = useState(0)
   const [pack, setPack] = useState<PreparedMedia>()
   const [failed, warn] = useState<{ indices: number[]; problem: string }>()
@@ -26,10 +38,10 @@ export default function MediaGate({ questions, quit, children, exclude }: {
     const controller = new AbortController()
     let current: PreparedMedia | undefined
     let missing: number[] = []
-    preloadSession({ id: 'figaro', questions: questions.map(projection) }, {
+    preloadSession({ id: 'figaro', questions: tasks ? tasks.map(activity) : questions.map(projection) }, {
       baseUrl: window.location.href, mascotImages: [],
       onUnavailable: ({ questionIds }) => {
-        if (!missing.length) missing = affectedQuestions(questions, questionIds)
+        if (!missing.length) missing = tasks ? questionIds.map(Number) : affectedQuestions(questions, questionIds)
       },
     }, controller.signal, ({ completed, total }) => {
       if (!controller.signal.aborted) report(completed + ' sur ' + total)
@@ -43,13 +55,13 @@ export default function MediaGate({ questions, quit, children, exclude }: {
       })
     })
     return () => { controller.abort(); current?.dispose() }
-  }, [attempt, questions])
+  }, [attempt, questions, tasks])
   if (pack) return <PreparedMediaContext.Provider value={pack.resolve}>{children}</PreparedMediaContext.Provider>
   return <section className="fg-panel">
     {failed ? <>
       <h1>Un support manque ou ne peut pas être lu.</h1>
-      <p role="alert">{failed.problem} Les questions restent dans la préparation.</p>
-      {!!failed.indices.length && <p>Questions concernées · {failed.indices.map(i => i + 1).join(', ')}</p>}
+      <p role="alert">{failed.problem} La préparation reste intacte.</p>
+      {!!failed.indices.length && <p>{tasks ? 'Activités concernées' : 'Questions concernées'} · {failed.indices.map(i => i + 1).join(', ')}</p>}
       <button onClick={() => { warn(undefined); report(''); retry(attempt + 1) }}>Réessayer</button>
       {exclude && !!failed.indices.length && (failed.indices.length < questions.length
         ? <button onClick={() => exclude(failed.indices)}>Écarter les questions concernées et revoir la préparation</button>

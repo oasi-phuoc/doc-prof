@@ -5,7 +5,7 @@ import { createServer } from 'vite'
 const vite = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', optimizeDeps: { noDiscovery: true } })
 try {
   const load = file => vite.ssrLoadModule('/src/interactive/figaro/' + file + '.ts')
-  const { start, answer, act, threat, advance, summary, rounds, seriesRounds, mark, moves, sameAudio, listen } = await load('core')
+  const { start, answer, act, threat, advance, summary, rounds, seriesRounds, mark, tally, moves, sameAudio, listen } = await load('core')
   const { labels, permitted, questionsFor, invalidQuestion } = await load('catalog')
   const { samples } = await load('samples')
   const questions = questionsFor(samples[0], ['salutations'])
@@ -247,6 +247,29 @@ try {
     assert.equal(invalidQuestion(images, []), '')
     assert.equal(answer(start([images], 'quiz', 'solo'), 1).results[0].verdict, 'direct')
     assert.ok(invalidQuestion({ ...images, choiceImages:['/A.png','/A.png'] }, []))
+  })
+
+  await test('Quiz au tableau · comptage facultatif sans score individuel et reprise', async () => {
+    const { checkpoint, resumeGame } = await load('checkpoint')
+    const counts = [9,2,0,3]
+    const initial = start(questions, 'quiz', 'classe')
+    const saved = checkpoint({ authoredId:'quiz-local' }, initial)
+    const first = answer(initial, 'reveal')
+    assert.equal(tally(initial, 0, counts), initial)
+    assert.equal(tally(first, 1, counts), first)
+    for (const invalid of [[1], [2,3,4,-1], [0,1,2,1.5], [0,'0',0,0], [0,0,0,1000]]) {
+      assert.equal(tally(first, 0, invalid), first)
+      assert.throws(() => resumeGame({...saved, events:['reveal',{tally:0, counts:invalid}]},questions))
+    }
+    const counted = tally(first, 0, counts)
+    assert.deepEqual(counted.results[0].counts, counts)
+    assert.deepEqual(summary(counted), summary(first))
+    assert.equal(tally(counted, 0, []).results[0].counts, undefined)
+    assert.deepEqual(resumeGame({...saved, events:['reveal',{tally:0,counts}]}, questions), counted)
+    const solo = answer(start(questions, 'quiz', 'solo'),0)
+    assert.equal(tally(solo, 0, counts), solo)
+    const second = answer(advance(counted),'reveal')
+    assert.equal(tally(second, 0, counts),second)
   })
 
   await test('Séquence de référence du combat, blocage des actions impossibles et arrêt des effets après victoire', () => {

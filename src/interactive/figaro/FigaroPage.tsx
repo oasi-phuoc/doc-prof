@@ -552,7 +552,7 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
       <div className="fg-row"><h1>Atelier guidé</h1><button onClick={() => setScreen('prepare')}>Retour</button></div>
       <p>Travaille avec l’enseignant. Cet atelier reste en dehors du score.</p>
       <Suspense fallback={<p role="status">Ouverture de l’atelier…</p>}>
-        <Workshop tasks={draft.tasks ?? []} />
+        <Workshop tasks={draft.tasks ?? []} quit={() => setScreen('prepare')} />
       </Suspense>
     </>}
     {(screen === 'theme' || screen === 'modify') &&

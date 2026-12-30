@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useImperativeHandle, useRef, useState, type 
 import { Card } from './Cards'
 import { PALETTE } from '../domain/palette'
 import { mascotStyle, type MascotKind } from '../domain/mascot'
-import { act, timedOut, active, advance, answer, endOfRound, listen, sameAudio, mark, moves, start, summary, threat, type Game } from './core'
+import { act, timedOut, active, advance, answer, endOfRound, listen, sameAudio, mark, tally, moves, start, summary, threat, type Game } from './core'
 import type { Question } from './catalog'
 import { QuizClock } from './QuizClock'
 import type { Decision, PlayOptions } from './checkpoint'
@@ -47,6 +47,43 @@ export function Choices({ q, onAnswer }: { q: Question; onAnswer?: (i: number) =
 }
 
 type Update = { game: Game; change: (g: Game, event: Decision) => void }
+
+function countsText(counts: number[]) {
+  return counts.map((value, i) => PALETTE[i].letter + ' ' + value).join(' · ')
+}
+
+function BoardTally({ game, index, change }: Update & { index: number }) {
+  const { question, counts } = game.results[index]
+  const [values, setValues] = useState(() => question.choices.map((_, i) => counts?.[i]?.toString() ?? ''))
+  const [notice, setNotice] = useState('')
+  const save = (next: number[]) => {
+    change(tally(game, index, next), { tally: index, counts: next })
+    setNotice(next.length ? 'Comptage enregistré pour le bilan.' : 'Comptage effacé.')
+  }
+  return <details className="fg-board-tally">
+    <summary>Compter les cartes{counts && ' · ' + counts.reduce((a, b) => a + b, 0)}</summary>
+    <form className="fg-stack" onSubmit={event => {
+      event.preventDefault()
+      save(values.map(Number))
+    }}>
+      <p>Facultatif. Note le nombre de cartes levées pour chaque lettre. Écris 0 si personne ne l’a choisie.</p>
+      <div className="fg-line">
+        {values.map((value, i) => <label key={i}>Cartes {PALETTE[i].letter}
+          <input type="number" inputMode="numeric" min={0} max={999} required value={value}
+            onChange={event => {
+              setNotice('')
+              setValues(values.map((n, j) => i === j ? event.target.value : n))
+            }} />
+        </label>)}
+      </div>
+      <div className="fg-line">
+        <button type="submit">Valider le comptage</button>
+        {counts && <button type="button" onClick={() => { setValues(values.map(() => '')); save([]) }}>Effacer le comptage</button>}
+      </div>
+      {notice && <p role="status">{notice}</p>}
+    </form>
+  </details>
+}
 
 function Actions({ game: g, change }: Update) {
   return <>
@@ -107,6 +144,7 @@ function Turn({ game: g, change, context, previous, hero, onZoom, paused }: Upda
                 {PALETTE[item.correct].letter} <Picture src={item.choiceImages[item.correct]!} alt="Bonne réponse" />
               </>}
               {item.choices[item.correct]}<p>{item.explanation}</p>
+              {board && <BoardTally game={g} index={i} change={change} />}
               {board && <button aria-pressed={review} onClick={() => change(mark(g, i), { mark: i })}>
                 {review ? '✓ À revoir' : 'À revoir'}</button>}
             </div>)}
@@ -136,6 +174,13 @@ function Summary({ game: g }: { game: Game }) {
       {remaining > 0 && <div><strong>{remaining}</strong>Non vues</div>}
     </div>
     {g.outcomes.map((outcome, i) => <p key={i}>Manche {i + 1} · <strong>{outcomes[outcome]}</strong></p>)}
+    {g.results.some(result => result.counts) && <details>
+      <summary>Cartes comptées au tableau</summary>
+      <p>Observations de l’enseignant, sans score individuel.</p>
+      {g.results.map(({ counts, question }, i) => counts && <p key={i}>
+        {i + 1}. {question.prompt}<br /><strong>{countsText(counts)}</strong>
+      </p>)}
+    </details>}
     <h2>Par rubrique</h2>
     {Array.from(units, ([unit, data]) => <p key={unit} className="fg-row">{unit}
       <span>{data.seen} {data.seen === 1 ? 'question' : 'questions'} · {data.revisit} à revoir</span></p>)}

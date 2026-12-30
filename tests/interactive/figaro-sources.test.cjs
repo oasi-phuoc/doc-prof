@@ -256,6 +256,25 @@ test('Fiches FLE · les changements de forme, l’ordre et la sélection restent
   assert.equal(outdated.source.issues.length, 1)
 })
 
+test('CO2 · préserver le logement de la fiche et utiliser les nouvelles scènes du programme', () => {
+  const { copyWorksheet } = figaro('worksheet')
+  const { fleActivity } = figaro('fle-sheet')
+  const { hash } = load(root + '/src/interactive/domain/seeds')
+  const { defaultPage } = load(root + '/src/math/catalog')
+  const { listeningSet, dialogueTracks } = load(root + '/src/fle/listening-set')
+  const base = { ...defaultPage('fle-a1'), topic: 'fle-a1-l04', exerciseType: 'fle-a1-l04-adresseWords' }
+  for (const sceneRevision of [1,2]) {
+    const fleDossier = { part: 'CO', coMode: 'scenes', draw: 17, sceneRevision }
+    const copy = copyWorksheet(access, sheet([{ ...base, fleDossier }]))
+    const expected = listeningSet(17, 'adresse', sceneRevision)
+    assert.deepEqual(copy.tasks[0].images, expected.pictures)
+    assert.deepEqual(copy.tasks[0].playlist, dialogueTracks(expected.selection))
+  }
+  const next = fleActivity({ id:'adresse', name:'Adresse' }, 'co-scenes', undefined, 17 ^ hash('adresse'), new Set())
+  assert.deepEqual(next.tasks[0].images, listeningSet(17, 'adresse', 2).pictures)
+  assert.notDeepEqual(next.tasks[0].images, listeningSet(17, 'adresse', 1).pictures)
+})
+
 test('Fiches FLE · une écoute complète, six images, un seul jeu de rôles, une consigne éditée', () => {
   const { copyWorksheet } = figaro('worksheet')
   const { defaultPage } = load(root + '/src/math/catalog')
