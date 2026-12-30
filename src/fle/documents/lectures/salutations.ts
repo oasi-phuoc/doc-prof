@@ -20,7 +20,7 @@ export const salutations:Support[] = [
     ['Où descend Tom ?','À Berne','À Sion','À Bâle'],
     ['Que souhaite Eva à Tom ?','Bon voyage','Bonne fête','Bon courage','Elle lui souhaite un bon voyage.']],
   [['mail','Jardin des Prés','Maya'],'Le premier jour au jardin',
-    'Bonjour Maya,\nBienvenue dans notre jardin ! Dimanche, André vous attend près de la fontaine. Prenez des bottes. Nous avons des gants pour vous.\nÀ dimanche !\nLe comité',
+    'Bonjour Maya,\nBienvenue dans notre jardin ! Dimanche, André vous attend près de la fontaine. Prenez des bottes pour le jardin. Nous avons des gants pour vous.\nÀ dimanche !\nLe comité',
     ['Quel mot accueille Maya ?','Bienvenue','Au revoir','Merci'],
     ['Qui attend Maya ?','André','Le comité','Le voisin'],
     ['Où est le rendez-vous ?','Près de la fontaine','Devant la gare','Sous le pont'],

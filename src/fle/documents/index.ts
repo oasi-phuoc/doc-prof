@@ -1,10 +1,11 @@
-import { portrait } from './lectures/portrait'
-import { descriptionLieu } from './lectures/descriptionLieu'
-import { metiers } from './lectures/metiers'
-import { documents } from './lectures/support'
+import { documents, type Support } from './lectures/support'
+import { salutations } from './lectures/salutations'
 import { identite } from './lectures/identite'
 import { nationalites } from './lectures/nationalites'
-import { salutations } from './lectures/salutations'
+import { metiers } from './lectures/metiers'
+import { descriptionLieu } from './lectures/descriptionLieu'
+import { portrait } from './lectures/portrait'
+import { caractere } from './lectures/caractere'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -35,12 +36,14 @@ type Group = {units:string, ids:string[]}
 
 // Les numéros du premier catalogue sont utilisés dans les fiches enregistrées.
 // Les compléments commencent après ce catalogue, même si le filtre masque un format.
-function linked<T>(groups:Group[],adapt:(id:string)=>T) {
+function linked<T>(groups:Group[],adapt:(id:string)=>T,more?:(unit:string)=>T[]) {
   const cache=new Map<string,T[]>()
   return (unit:string) => {
     if (!cache.has(unit)) {
       const ids=groups.filter(group=>group.units.split(' ').includes(unit)).flatMap(group=>group.ids)
-      cache.set(unit,[...new Set(ids)].map(adapt))
+      const rows=[...new Set(ids)].map(adapt)
+      if (more) rows.push(...more(unit))
+      cache.set(unit,rows)
     }
     return cache.get(unit)!
   }
@@ -75,16 +78,11 @@ function reply(id:string):Assignment {
     row:[email?.objet || doc.scene || doc.theme || 'Message reçu',text,text,consigne,reponse_modele,consigne,reponse_modele]}
 }
 
-const selected=linked(readings,reading)
-const supplements:Record<string,Reading[]> = {
-  salutations: documents('salutations',salutations),
-  identite: documents('identite',identite),
-  nationalites: documents('nationalites',nationalites),
-  metiers: documents('metiers',metiers),
-  descriptionLieu: documents('descriptionLieu',descriptionLieu),
-  portrait: documents('portrait',portrait),
+const supplements:Record<string,Support[]> = {
+  salutations, identite, nationalites, metiers,
+  descriptionLieu, portrait, caractere,
 }
-const readingList=(unit:string)=>selected(unit).concat(supplements[unit] ?? [])
+const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)
 const assignments:Record<string,Assignment[]>={salutations:greetings,metiers:occupations,...introductions,...descriptionTasks,...timeTasks,...invitationTasks,...homeTasks,...correspondenceTasks}
 const additions=(unit:string)=>[...writingList(unit),...(assignments[unit] ?? [])]

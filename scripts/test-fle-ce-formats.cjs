@@ -8,9 +8,28 @@ const { extraReading, labels, writtenChoices } = get('documents')
 const { scenePool } = get('comprehension/scenarios')
 const { ScenarioPage } = get('scenarios/ScenarioPage')
 const texts = new Set()
+const firstIndex = {
+  salutations:22, identite:34, nationalites:33, metiers:34,
+  descriptionLieu:29, portrait:31, caractere:28,
+}
+// Même comparaison que pour les lectures A1 en deux versions.
+// Les majuscules et les chiffres ne suffisent pas à distinguer deux scénarios.
+const previous = new Map()
+function checkOriginality(key, text) {
+  assert.ok(!previous.has(key), key)
+  const words = text.replace(/\p{Lu}\p{L}*|\d+/gu, '#').toLowerCase().match(/[\p{L}#]+/gu)
+  const triples = new Set(words.slice(2).map((_, i) => words.slice(i, i + 3).join(' ')))
+  for (const [other, set] of previous) {
+    let common = 0
+    for (const triple of triples) if (set.has(triple)) common++
+    const similarity = 2 * common / (triples.size + set.size)
+    assert.ok(similarity < .45, other + ' / ' + key + ' · ' + similarity)
+  }
+  previous.set(key, triples)
+}
 
 // La première série conserve ses indices et précède les nouveaux supports.
-for (const [unit, first] of Object.entries({salutations:22, identite:34, nationalites:33, metiers:34, descriptionLieu:29, portrait:31})) {
+for (const [unit, first] of Object.entries(firstIndex)) {
   const rows = writtenChoices(unit, 'CE')
   const counts = Object.keys(labels).map(genre => rows.filter(r => r.genre === genre).length)
   assert.ok(counts.every(n => n >= 10), unit + ' · ' + counts)
@@ -23,7 +42,9 @@ for (const [unit, first] of Object.entries({salutations:22, identite:34, nationa
     const text = source.support.texte
     assert.ok(!texts.has(text), key)
     texts.add(text)
-    assert.ok(text.split(/\s+/).length <= 60, key)
+    checkOriginality(key, text)
+    const length = text.split(/\s+/).length
+    assert.ok(length >= 30 && length <= 60, key + ' · ' + length)
     const pool = scenePool(unit, scenario, false)
     assert.deepEqual(pool.defaults, [0, 1, 2, 3], key)
     assert.equal(new Set(pool.questions.map(q => q.prompt)).size, 4, key)
