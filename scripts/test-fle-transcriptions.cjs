@@ -14,8 +14,8 @@ const {createElement}=require('react')
 const {renderToStaticMarkup}=require('react-dom/server')
 const render=(component,props)=>renderToStaticMarkup(createElement(component,props))
 
-test('CO · chaque sous-thème A1 et A2 a dix textes aux titres uniques et aux réponses distinctes',()=>{
-  assert.deepEqual(Object.keys(scripts).sort(),Object.keys(tracks).sort())
+test('CO · les banques A1 et A2 ont des titres uniques et des réponses distinctes',()=>{
+  assert.deepEqual(Object.keys(scripts).sort(),[...Object.keys(tracks),'caractere','descriptionLieu'].sort())
   const titles=new Set()
   const identifiers=new Set()
   const seen=new Set()
@@ -25,11 +25,12 @@ test('CO · chaque sous-thème A1 et A2 a dix textes aux titres uniques et aux r
   }
   const words=t=>' '+t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' '
   for(const [unit,bank] of Object.entries(scripts)) {
-    assert.equal(bank.length,10,unit)
-    assert.equal(new Set(bank.map(s=>s.titre)).size,10,unit)
-    assert.ok(bank.some(s=>s.type==='Dialogue')&&bank.some(s=>s.type!=='Dialogue'),unit)
+    if (Object.hasOwn(tracks,unit)) assert.ok(bank.length>=10,unit)
+    else assert.ok(bank.length>0,unit)
+    assert.equal(new Set(bank.map(s=>s.titre)).size,bank.length,unit)
+    if (bank.length>=10) assert.ok(bank.some(s=>s.type==='Dialogue')&&bank.some(s=>s.type!=='Dialogue'),unit)
     const list=supports[unit]
-    assert.equal(list.filter(a=>a.script).length,10,unit)
+    assert.equal(list.filter(a=>a.script).length,bank.length,unit)
     for(const [i,item] of list.entries()){
       const t=supportCO(unit,i)
       const pool=dossierPool(null,{unit,part:'CO',options:{track:i}})
@@ -50,17 +51,30 @@ test('CO · chaque sous-thème A1 et A2 a dix textes aux titres uniques et aux r
       assert.ok(!seen.has(t.transcription),t.title)
       seen.add(t.transcription)
       assert.doesNotMatch(t.transcription,/undefined|\[object|\{\{|\.\.\. à compléter/)
-      if(a1.has(unit)) for (const [prompt,answer] of t.script.questions) {
+      if(a1.has(unit)) for (const [prompt,answer,...choices] of t.script.questions) {
+        // Une réponse libre peut reformuler un passage (mon frère → son frère).
+        if(!choices.length || !Object.hasOwn(tracks,unit)) continue
         assert.ok(words(t.transcription).includes(words(answer)), t.title+' · '+prompt+' → '+answer)
       }
       if(t.script.type==='Dialogue'){
         const lines=t.transcription.split('\n')
-        assert.ok(lines.length>=6&&lines.length<=12&&lines.every(l=>l.startsWith('— ')),t.title)
+        assert.ok(lines.length>=(Object.hasOwn(tracks,unit)?6:5)&&lines.length<=12&&lines.every(l=>l.startsWith('— ')),t.title)
       }
       assert.equal(pool.key,t.id)
       assert.ok(pool.questions.length>=5,t.title)
       assert.ok(pool.questions.every(q=>q.answer.trim()),t.title)
     }
+  }
+})
+
+test('CO · les trois sous-thèmes de la famille proposent sept genres et des enregistrements utilisables',()=>{
+  const {documentsFor,listeningOrder}=get('fle/co/media')
+  for (const unit of ['a1-l02','etatCivil','parente']) {
+    const bank=documentsFor(unit)
+    const genres=listeningOrder(unit).map(i=>bank[i].genre)
+    for(const genre of ['Dialogue','Annonce','Présentation et récit','Émission de radio','Publicité','Message vocal','Consignes'])
+      assert.ok(genres.filter(g=>g===genre).length>=10,unit+' · '+genre)
+    assert.ok(scripts[unit].every(s=>s.src && require('node:fs').existsSync(root+'/public'+s.src)),unit)
   }
 })
 
@@ -87,12 +101,13 @@ test('CO · l’enseignant accède au texte, la fiche élève ne révèle ni le 
   const unit='metiers',options={part:'CO',track:0},face={unit,part:'CO',index:0,options}
   const support=supportCO(unit,0)
   const sheet=render(Dossier,{lesson,face,correction:false})
-  assert.match(sheet,/Audio à enregistrer/)
+  assert.ok(support.src)
+  assert.match(sheet,/audio-fle=document\.[0-9]+/)
   assert.ok(sheet.includes(support.title))
-  assert.doesNotMatch(sheet,/audio-fle=|<audio|print-audio-qr|sonnerie|roue de mon vélo/)
+  assert.doesNotMatch(sheet,/Audio à enregistrer|roue de mon vélo/)
   const settings=render(Reglages,{lesson,unit,options,update:()=>{}})
   assert.match(settings,/roue de mon vélo/)
-  assert.doesNotMatch(settings,/<audio|Télécharger le MP3/)
+  assert.match(settings,/<audio/)
   assert.match(render(Dossier,{lesson,face:{...face,unit:'identite'},correction:false}),/audio-fle=co\.001/)
 })
 

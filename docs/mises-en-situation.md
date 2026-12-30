@@ -105,16 +105,16 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
 | 1. La famille | Choisir le possessif selon le nom | Présenter sa famille à un nouveau voisin | Disponible |
-| | | Indiquer qui vient chercher son enfant | Texte prêt |
+| | | Indiquer qui vient chercher son enfant | Disponible |
 | | | Légender une photo pour un album familial | Texte prêt |
 | | | Retrouver les propriétaires des affaires de la famille | Texte prêt |
 | | | Présenter son frère à une famille d’accueil | Texte prêt |
 | 2. La situation familiale | Accorder être et l’état civil | Remplir une fiche de renseignements à la commune | Disponible |
-| | | Signaler un changement d’état civil à son assurance | Texte prêt |
+| | | Signaler un changement d’état civil à son assurance | Disponible |
 | | | Vérifier le profil familial de deux personnages avant une inscription | Texte prêt |
 | | | Expliquer à une association qui vit dans son foyer | Texte prêt |
 | 3. La famille élargie | Employer mon devant une voyelle et mes au pluriel | Organiser une visite chez ses grands-parents | Disponible |
-| | | Reconstituer un arbre familial avec un cousin | Texte prêt |
+| | | Reconstituer un arbre familial avec un cousin | Disponible |
 | | | Présenter les invités à un mariage | Texte prêt |
 | | | Identifier la personne à prévenir pour chaque enfant | Texte prêt |
 | | | Enregistrer une légende pour une ancienne photo de famille | Texte prêt |
