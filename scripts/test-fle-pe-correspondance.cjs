@@ -22,6 +22,7 @@ const shopping = ['a2-l01', 'achatA2', 'paiementA2']
 const legacy = {}
 for (const [keys, titles] of [
   [['livraisonA2','savA2'], ['Shopping', 'Au magasin de vêtements', 'L’anniversaire', 'La voiture']],
+  [['autoA2','a2-l02','locationAutoA2'], ['La voiture', 'Le voyage', 'Le vélo', 'À la montagne', 'À la montagne']],
 ]) {
   for (const unit of keys) legacy[unit] = titles
 }
