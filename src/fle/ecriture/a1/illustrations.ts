@@ -247,6 +247,26 @@ const scenes: Record<string, Record<string, Illustration>> = {
     'Le portrait par les couleurs': ['parcours/a2-mot-cadeau', 'Un paquet cadeau vert avec un ruban doré.'],
     'Les gilets du parcours': ['lexique/jaune', 'Un échantillon du jaune des gilets au départ.'],
   },
+  accessoires: {
+    'Un sac pour le portable': ['lexique/ordinateur-portable', 'Un ordinateur portable ouvert.'],
+    'Le parapluie du train de Lausanne': ['lexique/train', 'Un train de voyageurs.'],
+    'Ces lunettes sur ma table': ['parcours/a2-mot-table', 'Une table en bois.'],
+    'Une montre qui s’arrête': ['lexique/montre', 'Une montre à aiguilles avec un bracelet vert.'],
+    'Une boucle sous la table': ['parcours/a2-mot-restaurant', 'La terrasse d’un restaurant.'],
+    'Le chapeau de scène': ['parcours/a2-mot-jardinier', 'Un jardinier porte un chapeau de paille.'],
+    'La ceinture à raccourcir': ['famille/ceinture', 'Une ceinture brune avec une boucle et des trous.'],
+    'Le sac du bébé': ['vocabulaire/biberon', 'Un biberon avec une tétine.'],
+    'L’étui dans le panier': ['parcours/a2-mot-panier', 'Un panier avec une anse.'],
+    'Une petite poche pour les pièces': ['parcours/a2-mot-monnaie', 'Des pièces de monnaie de plusieurs tailles.'],
+    'Les lacets de la course': ['lexique/chaussures', 'Deux baskets avec des lacets clairs.'],
+    'Un sac à dos pour la montagne': ['parcours/a2-mot-sac-a-dos', 'Un sac de randonnée avec une gourde dans la poche de côté.'],
+    'Le bracelet de piscine': ['lexique/piscine', 'Une piscine couverte avec plusieurs lignes d’eau.'],
+    'Un étal de seconde main': ['famille/casquette', 'Une casquette rouge.'],
+    'La liste du soleil': ['lexique/lunettes-de-soleil', 'Des lunettes de soleil aux verres foncés.'],
+    'Une roue en moins à l’arrivée': ['parcours/a2-mot-valise', 'Une valise avec ses quatre roues avant le voyage.'],
+    'Un cadeau pour cheveux longs': ['vocabulaire/cheveux', 'Une personne aux cheveux longs et détachés.'],
+    'L’objet disparu du jeu': ['parcours/a2-mot-lunettes', 'Une paire de lunettes.'],
+  },
 }
 
 export function writingImage(unit: string, title: string): Illustration | undefined {

@@ -67,7 +67,7 @@ export const accessoires: Ecrit[] = [
   [
     "Le gant du télésiège",
     "Vous avez perdu le gant droit en sortant du télésiège. Il est gris.",
-    "Une employée te montre deux gants gris. Il te reste le gant gauche avec une étoile blanche. Le gant perdu a la même étoile. L’autre modèle porte le numéro 5.",
+    "Une employée vous montre deux gants gris. Il vous reste le gant gauche avec une étoile blanche. Le gant perdu a la même étoile. L’autre modèle porte le numéro 5.",
     "Décrivez au personnel le côté, la couleur et le lieu de la perte.",
     "J’ai perdu mon gant droit gris à la sortie du télésiège.",
     "Répondez à l’employée. Montrez quel gant reprendre avec « ce gant » et expliquez comment vous le reconnaissez.",
@@ -138,7 +138,7 @@ export const accessoires: Ecrit[] = [
   ],
   [
     "Le bracelet de piscine",
-    "La piscine te prête un bracelet pour le casier 18. Il est trop serré.",
+    "La piscine vous prête un bracelet pour le casier 18. Il est trop serré.",
     "Le bracelet ouvre votre casier 18. Il serre votre poignet. Le personnel peut changer le bracelet mais demande le numéro du casier et la taille souhaitée. Vous portez un S.",
     "Demandez de desserrer le bracelet avec « ce bracelet ».",
     "Ce bracelet est trop serré. Vous pouvez le desserrer ?",
@@ -210,7 +210,7 @@ export const accessoires: Ecrit[] = [
   ],
   [
     "Le bon parapluie après le café",
-    "Chez un ami, vous avez pris par erreur un parapluie à pois. Le tien a des rayures.",
+    "Chez un ami, vous avez pris par erreur un parapluie à pois. Le vôtre a des rayures.",
     "Votre parapluie à rayures est au café. Dans votre sac, vous trouvez un parapluie à pois avec le prénom Luc. Vous pouvez revenir au café après 16 h. Le groupe y reste jusqu’à 17 h.",
     "Écrivez une excuse pour l’erreur. Décrivez les deux parapluies.",
     "Pardon, j’ai pris ce parapluie à pois par erreur. Le mien a des rayures.",
@@ -220,7 +220,7 @@ export const accessoires: Ecrit[] = [
   [
     "L’objet disparu du jeu",
     "Vous préparez un jeu de mémoire avec une bague, une montre et des lunettes. Vous cachez la montre.",
-    "Au début du jeu, il y a un sac, une montre et des lunettes sur la table. Ensuite, vous enlèvez les lunettes et vous les remplacez par un bracelet. Les joueurs doivent retrouver le changement.",
+    "Au début du jeu, il y a un sac, une montre et des lunettes sur la table. Ensuite, vous enlevez les lunettes et vous les remplacez par un bracelet. Les joueurs doivent retrouver le changement.",
     "Notez la question du jeu et la réponse à garder pour vous.",
     "Quel objet manque sur la table ?\nLa montre.",
     "Préparez le corrigé du jeu. Indiquez les deux objets restés en place, l’objet disparu et le nouveau. Utilisez « ce », « cette » et « ces ».",
