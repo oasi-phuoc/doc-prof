@@ -107,6 +107,7 @@ await test('Cloudflare Builds applique seulement 0007 sur la base de production'
   assert.equal(calls.length, 2)
   assert.deepEqual(calls[0].slice(0, 6), ['d1', 'migrations', 'apply', 'clairfle-fiches', '--remote', '--config'])
   assert.deepEqual(files.sort(), ['0007_exam_results.sql', 'wrangler.toml'])
+  assert.doesNotMatch(config, /\[assets\]/)
   assert.match(config, /migrations_dir = "\."/)
   assert.deepEqual(calls[1], ['deploy'])
 })

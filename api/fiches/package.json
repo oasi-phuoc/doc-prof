@@ -3,6 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "packs": "node bureautique.mjs",
+    "predev": "npm run packs",
+    "predeploy": "npm run packs",
     "dev": "wrangler dev",
     "deploy": "node deploy.mjs",
     "db:apply": "wrangler d1 migrations apply clairfle-fiches --remote",
@@ -10,6 +13,7 @@
     "db:apply:local": "wrangler d1 migrations apply clairfle-fiches --local"
   },
   "devDependencies": {
+    "fflate": "^0.8.4",
     "wrangler": "^4.45.0"
   }
 }

@@ -18,6 +18,12 @@ main = "src/index.ts"
 compatibility_date = "2026-04-01"
 tsconfig = "tsconfig.json"
 
+# Aucun ZIP ne peut être servi directement sans contrôle du compte.
+[assets]
+directory = "./.bureautique"
+binding = "OFFICE_ASSETS"
+run_worker_first = true
+
 [observability]
 enabled = true
 

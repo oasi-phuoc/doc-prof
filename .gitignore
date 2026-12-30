@@ -14,6 +14,7 @@ dist-ssr
 *.local
 api/fiches/.dev.vars
 api/fiches/.wrangler
+api/fiches/.bureautique/
 
 # Editor directories and files
 .vscode/*

@@ -173,6 +173,20 @@ export type DomainThemeTypeFieldsProps = {
   children?: ReactNode
 }
 
+const OfficeDialog = lazy(() => import('./LogistiqueOfficeDialog'))
+
+function OfficeButton({ diploma, module }: { diploma: LogistiqueDiploma; module: string }) {
+  const [open, setOpen] = useState(false)
+  return <>
+    <button type="button" className="button full secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+      Bureautique · Exercices et évaluations
+    </button>
+    {open && <Suspense fallback={<span role="status">Ouverture du catalogue…</span>}>
+      <OfficeDialog diploma={diploma} initialModule={module} onClose={() => setOpen(false)} />
+    </Suspense>}
+  </>
+}
+
 const FleCourseDialog = lazy(() => import('@/grammaire/theory/fle/FleCourse'))
 
 function FleCourseButton({ activeBlock, updatePage }: Pick<DomainThemeTypeFieldsProps, 'activeBlock' | 'updatePage'>) {
@@ -775,6 +789,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               )}
               </div>
               </div>
+              {logisticsType && logisticsType.domain === activePage.domain && logisticsType.topic.endsWith('-theme-800') &&
+                <OfficeButton key={logisticsType.id} diploma={logisticsType.diploma} module={logisticsType.module} />}
               {p.children}
               {showDocumentPoints && (
                 <div className="mode-toggle-block activity-document-mode">

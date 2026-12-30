@@ -25,8 +25,10 @@ function runWrangler(args, input) {
 
 export async function applyResultsMigration(run) {
   const deploymentConfig = await readFile(new URL('./wrangler.toml', import.meta.url), 'utf8')
-  const isolatedConfig = deploymentConfig.replace(/^migrations_dir = "migrations"$/m, 'migrations_dir = "."')
-  if (isolatedConfig === deploymentConfig) throw new Error('Dossier de migrations introuvable.')
+  const isolatedConfig = deploymentConfig
+    .replace(/^\[assets\]\n(?:[^\n]+\n)*\n/m, '')
+    .replace(/^migrations_dir = "migrations"$/m, 'migrations_dir = "."')
+  if (!isolatedConfig.includes('migrations_dir = "."')) throw new Error('Dossier de migrations introuvable.')
   const temporary = await mkdtemp(join(tmpdir(), 'clairfle-d1-0007-'))
   try {
     await copyFile(new URL('./migrations/0007_exam_results.sql', import.meta.url), join(temporary, '0007_exam_results.sql'))

@@ -7,6 +7,7 @@ import { ALICIA_DOMAIN, canAccessAlicia, ficheUsesAlicia } from '../../../src/al
 import { FULL_RESTRICTED_TOPIC, fullDomainAllowed, fullRecipeAllowed } from '../../../src/fiches/full-access'
 import { createPersonalAccount, handleAccounts, logistiqueSession, managedProfile, parsePersonalDomains, personalUser, safeEqual, teacherPermissions, type AccountsEnv } from './accounts'
 import { handleCompetitionRequest, type CompetitionEnv } from './competition'
+import { officeDownload, type OfficeAssets } from './bureautique'
 import { examResults } from './exam-results'
 import { logistiqueOnline } from './logistique-online'
 import type { StudentEnv } from './logistique-students'
@@ -24,6 +25,7 @@ interface D1Database {
 }
 
 interface Env extends CompetitionEnv, AccountsEnv, StudentEnv {
+  OFFICE_ASSETS?: OfficeAssets
   DB: D1Database
   ACCESS_ADMIN?: string
   ACCESS_FULL?: string
@@ -486,7 +488,7 @@ export default {
       }
     }
 
-    if (!['fiches', 'users', 'fiche-access', 'exam-results'].includes(parts[0]) || parts.length > 2) {
+    if (!['fiches', 'users', 'fiche-access', 'exam-results', 'bureautique'].includes(parts[0]) || parts.length > 2) {
       return json(request, 404, { error: 'Adresse inconnue.' })
     }
 
@@ -554,6 +556,11 @@ export default {
         return json(request,405,{error:'Méthode refusée.'})
       }
       const personalDomains = user ? new Set(user.domains) : undefined
+      if (parts[0] === 'bureautique') {
+        return await officeDownload(request, env.OFFICE_ASSETS, parts[1], corsHeaders(request),
+          domain => canAccess(account, [domain], env, personalDomains),
+          (status, error) => privateJson(request, status, { error }))
+      }
       if (user?.createFiches === false && ['POST', 'PUT', 'DELETE'].includes(request.method)) {
         return privateJson(request, 403, { error: 'Ce compte peut consulter ses fiches. La création et la modification sont désactivées.' })
       }

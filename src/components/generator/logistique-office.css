@@ -1,0 +1,83 @@
+dialog.exercise-picker.office-picker {
+  width: min(1020px, 96vw);
+  height: min(780px, 94dvh);
+  padding: 0;
+  overscroll-behavior: contain;
+  --office-focus: color-mix(in srgb, var(--purple) 65%, var(--ink));
+}
+.office-picker :is(button, select, input):focus-visible { outline: 2px solid var(--office-focus); outline-offset: 2px; }
+.office-picker .exercise-picker-top small, .office-picker .exercise-picker-top button,
+.office-picker .office-count button, .office-picker .office-id { color: var(--office-focus); }
+.office-picker .exercise-picker-top button { min-height: 42px; min-width: 42px; }
+.office-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 22px;
+}
+.office-picker .office-filters label { display: grid; gap: 4px; min-width: 0; font-weight: 600; }
+.office-filters select {
+  width: 100%; min-width: 0; height: 44px; padding-inline: 10px;
+  font: inherit; font-weight: 400; color: inherit; border: 1px solid #cecbd9; border-radius: 10px; background: #fff;
+}
+.office-count { display: flex; align-items: center; justify-content: space-between; padding: 6px 14px 6px 22px; }
+.office-count button { min-height: 36px; }
+.office-selection {
+  min-height: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  background: #f5f4f8;
+  gap: 14px;
+  padding: 14px;
+}
+.office-selection > * {
+  min-width: 0; overflow: auto; overscroll-behavior: contain;
+  background: white; border: 1px solid #e5e2ec; border-radius: 14px; overflow-wrap: anywhere;
+}
+.office-choices { padding: 6px; }
+.office-choices label {
+  display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 8px; text-align: left;
+}
+.office-choices label:hover { background: #f6f5fa; }
+.office-choices label:has(input:checked) { background: var(--lavender); }
+.office-picker .office-choices input[type=radio] {
+  flex: none; margin: 0; padding: 0; width: 17px; height: 17px; accent-color: var(--office-focus);
+}
+.office-choices small { display: block; margin-top: 3px; }
+.office-detail { padding: clamp(16px, 2vw, 28px); }
+.office-id { font-weight: 700; }
+.office-detail h3 { font-size: 1.38em; font-weight: 700; line-height: 1.25; margin-block: 6px; }
+.office-detail h4 { margin: 18px 0 6px; font-weight: 700; }
+.office-detail .office-note { margin-top: 10px; background: #f5f4f8; border-radius: 8px; padding: 8px 12px; }
+.office-downloads { border-top: 1px solid var(--line); margin-top: 18px; }
+.office-downloads > div { display: grid; gap: 8px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.office-picker .office-downloads button {
+  display: flex; align-items: center; gap: 8px; min-height: 48px; text-align: left;
+  color: var(--office-focus); border: 1px solid color-mix(in srgb, var(--purple) 32%, white);
+}
+.office-downloads svg { flex-shrink: 0; }
+.office-picker .office-downloads button:disabled { cursor: progress; opacity: .65; }
+.office-picker .office-downloads p { font-size: .92em; margin-top: 10px; }
+.office-picker .office-downloads [role=alert] { color: #9a3412; font-weight: 600; }
+.office-empty { padding: 20px; text-align: center; }
+@media (max-width: 800px) {
+  .office-picker .office-filters { gap: 8px; padding-inline: 10px; }
+  .office-count { padding: 3px 6px 3px 12px; }
+  .office-selection { padding: 8px; gap: 8px; }
+}
+@media (max-width: 700px), (max-height: 560px) {
+  .office-selection { display: flex; flex-direction: column; flex: none; }
+  .office-selection .office-choices { max-height: clamp(145px, 24dvh, 222px); }
+  .office-detail { overflow: visible; }
+}
+@media (max-width: 540px) {
+  .office-picker .office-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .office-filters label:first-child { grid-column: 1 / -1; }
+  .office-detail h4 { margin-top: 12px; }
+  .office-picker .office-downloads button { padding: 7px; gap: 5px; }
+  .office-picker input[type=search], .office-filters select { font-size: 16px; }
+}
+@media (max-width: 380px) {
+  .office-downloads > div { grid-template-columns: 1fr; }
+}
