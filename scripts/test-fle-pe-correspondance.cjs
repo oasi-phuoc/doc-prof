@@ -21,7 +21,7 @@ const units = [
 const shopping = ['a2-l01', 'achatA2', 'paiementA2']
 const legacy = {}
 for (const [keys, titles] of [
-  [['menuVegetarienA2','a2-l11','saladeA2'], ['Cours de cuisine', 'Pique-nique', 'Faire un gâteau', 'Le repas entre amis', 'Au restaurant']],
+  [['menuVegetarienA2','a2-l11','saladeA2','coursesA2','a2-l17'], ['Cours de cuisine', 'Pique-nique', 'Faire un gâteau', 'Le repas entre amis', 'Au restaurant']],
   [['poterieA2','a2-l12'], ['Jeu sur Instagram', 'Théâtre', 'Musée', 'Cours de guitare', 'Blog de l’école de musique', 'Activités', 'La fête de la ville', 'Au théâtre']],
   [['a2-l13','sentierA2','a2-l14'], ['Cet été', 'Journée au ski', 'Vacances…', 'Pique-nique', 'Vacances', 'Le Nouvel An', 'À la montagne', 'Le vélo', 'Le voyage', 'À la montagne']],
   [['gardeA2','a2-l15','parcoursSanteA2','a2-l16'], ['Journée au ski', 'Aide', 'Nouvelles', 'Le sport', 'Le vélo', 'À la montagne']],
