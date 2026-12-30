@@ -14,7 +14,11 @@ const firstIndex = {
   etatCivil:25,
   parente:25,
   descriptionLieu:29, portrait:31, caractere:28,
-  dateInvitation:44,
+  dateInvitation:44, mois:39, saisons:44,
+}
+const topics = {
+  mois:/\b(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\b/iu,
+  saisons:/(?<!\p{L})(?:printemps|été|automne|hiver)(?!\p{L})/iu,
 }
 // Même comparaison que pour les lectures A1 en deux versions.
 // Les majuscules et les chiffres ne suffisent pas à distinguer deux scénarios.
@@ -38,6 +42,15 @@ for (const [unit, first] of Object.entries(firstIndex)) {
   const counts = Object.keys(labels).map(genre => rows.filter(r => r.genre === genre).length)
   assert.ok(counts.every(n => n >= 10), unit + ' · ' + counts)
   assert.ok(!extraReading(unit, first - 1)?.source.id.startsWith('fle-ce/'))
+  // La série sur les saisons dispose déjà de 25 situations originales.
+  // Les textes partagés ne comptent pas dans les dix exemples par format.
+  const topic = topics[unit]
+  if (topic) {
+    for (const genre of Object.keys(labels)) {
+      if (unit === 'saisons' && genre === 'situation') continue
+      assert.ok(rows.slice(first).filter(row => row.genre === genre).length >= 10, unit + '/' + genre)
+    }
+  }
   for (let scenario = first; scenario < rows.length; scenario++) {
     const { genre, source, title, image, from, to } = extraReading(unit, scenario)
     const key = unit + '/' + title
@@ -50,6 +63,10 @@ for (const [unit, first] of Object.entries(firstIndex)) {
     const length = text.split(/\s+/).length
     assert.ok(length >= 30 && length <= 60, key + ' · ' + length)
     const pool = scenePool(unit, scenario, false)
+    if (topic) {
+      assert.match(text, topic, key)
+      assert.ok(pool.questions.some(q => topic.test(q.answer)), key)
+    }
     assert.deepEqual(pool.defaults, [0, 1, 2, 3], key)
     assert.equal(new Set(pool.questions.map(q => q.prompt)).size, 4, key)
     for (const q of pool.questions) {

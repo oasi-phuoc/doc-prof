@@ -10,6 +10,8 @@ import { descriptionLieu } from './lectures/descriptionLieu'
 import { portrait } from './lectures/portrait'
 import { caractere } from './lectures/caractere'
 import { dateInvitation } from './lectures/dateInvitation'
+import { mois } from './lectures/mois'
+import { saisons } from './lectures/saisons'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -88,7 +90,7 @@ const supplements:Record<string,Support[]> = {
   etatCivil,
   parente,
   descriptionLieu, portrait, caractere,
-  dateInvitation,
+  dateInvitation, mois, saisons,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)
