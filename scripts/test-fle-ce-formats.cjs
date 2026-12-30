@@ -17,9 +17,10 @@ const firstIndex = {
   dateInvitation:44, mois:39, saisons:44, heureInvitation:44,
   'a1-l03':40, buffet:40,
   adresse:37, logements:37, 'a1-l04':37,
-  'a1-l05':33, reparateurs:33,
+  'a1-l05':33, reparateurs:33, pannes:33,
 }
 const topics = {
+  pannes:/panne|humidité|répar|cass|bloqu|coinc|fuite|froid|goutte|coupure|grince|clignote|s’arrête|l’arrêt|s’éteint|ne .{1,26} (?:pas|plus)|plus d’eau|abîm|n’a pas sonné|bruit|pluie|problème|bouge|tombe|retarde|revient à zéro|reste éteinte|garde votre argent|mouillées|entends rien/iu,
   reparateurs:/répar|dépann|technicien|plomb|électric|chauffagiste|serrur|menuis|peint|maçon|cordonn|vitri|couvr|artisan|ouvri|couturi|horlog|carreleur|mécanicien/iu,
   'a1-l05':/appareil|machine|lave-linge|sèche-linge|lave-vaisselle|ventilateur|écran|télé|radio|réveil|micro-ondes|four|fer à repasser|mixeur|chauffe-eau|cafetière|bouilloire|grille-pain|congélateur|réfrigérateur|frigo|aspirateur|lampe|imprimante|tablette|ordinateur|robot|enceinte/iu,
   'a1-l04':/salon|chambre|cuisine|bureau|escalier|buanderie|cave|salle|garage|hall|jardin|cour|entrée|toit|couloir|terrasse|véranda|balcon|fenêtre/iu,

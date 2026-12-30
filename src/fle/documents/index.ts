@@ -20,6 +20,7 @@ import { logements } from './lectures/logements'
 import { pieces } from './lectures/pieces'
 import { appareils } from './lectures/appareils'
 import { reparateurs } from './lectures/reparateurs'
+import { pannes } from './lectures/pannes'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -101,7 +102,7 @@ const supplements:Record<string,Support[]> = {
   dateInvitation, mois, saisons, heureInvitation,
   'a1-l03': invitations, buffet,
   adresse, logements, 'a1-l04': pieces,
-  'a1-l05': appareils, reparateurs,
+  'a1-l05': appareils, reparateurs, pannes,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)

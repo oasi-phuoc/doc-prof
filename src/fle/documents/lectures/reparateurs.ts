@@ -63,7 +63,7 @@ export const reparateurs:Support[] = [
     ['Quand May revient-elle ?','Demain','Ce soir','Dans un mois']],
   [['mail','Martin Serrures','Madame Petit'],'Ouverture de votre porte',
     'Bonjour Madame Petit,\nNotre serrurier arrive dans vingt minutes devant votre immeuble. Pour ouvrir votre porte, il doit vérifier que vous habitez bien là. Votre concierge peut-il être présent avec vous ?\nMerci,\nJoël',
-    ['Combien de temps faut-il attendre ?','Vingt minutes','Deux heures','Dix minutes'],
+    ['Quel délai annonce le serrurier ?','Vingt minutes','Deux heures','Dix minutes'],
     ['Où arrive le serrurier ?','Devant l’immeuble','À la gare','À son bureau'],
     ['Que doit-il vérifier ?','Le domicile de Mme Petit','Le prix de la porte','L’âge du concierge'],
     ['Quelle autre personne demande Joël ?','Le concierge','Un enfant','Le propriétaire du magasin']],
