@@ -9,7 +9,7 @@ import { PrintedCards, CardSettings } from './Cards'
 import { readCards, type Palette } from './printed'
 import { Attachments } from './Attachments'
 import { Mascot, Match, Choices } from './Match'
-import { canCombine, combine, type Draft } from './combine'
+import { canCombine, combine, keepEdits, sameMaterial, type Draft } from './combine'
 import { canShuffle, reorder, shuffledOrder } from './order'
 import { authors, localGame } from './authored'
 import { MyGames, SaveGame } from './MyGames'
@@ -205,13 +205,10 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
   const themes = chapters.filter(c => c.topic !== 'reception')
   const home = () => { setRun(undefined); setScreen('home') }
   const choose = (next: Draft) => {
-    const additions = draft?.questions.filter(q => q.unit === 'Questions ajoutées') ?? []
     if (draft && next.bank && screen === 'bankModify' && draft.bank?.domain === next.bank.domain &&
       draft.bank.topic === next.bank.topic && draft.bank.listening === next.bank.listening &&
       draft.bank.activity === next.bank.activity && draft.bank.genre === next.bank.genre) {
-      const previous = new Map(draft.questions.map(q => [q.origin?.id, q]))
-      next.questions = [...next.questions.map(q => previous.get(q.origin?.id) ?? q), ...additions]
-      next.modified = draft.modified
+      next = keepEdits(draft, next)
     } else if (draft?.modified && (screen !== 'modify' || next.chapter !== draft?.chapter) &&
       !confirm('Remplacer la préparation et ses questions ajoutées ?')) return
     setDraft(next)
@@ -286,7 +283,7 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
         const { copyWorksheet } = await import('./worksheet')
         const sheet = await currentSheet(data.source.source)
         if (!sheet) { setError('La fiche a changé. Rouvre sa nouvelle version depuis la bibliothèque.'); return }
-        copy = copyWorksheet(access(), sheet, data.source.source.seed)
+        copy = copyWorksheet(access(), sheet, data.source.source.seed, !data.source.source.localDraw)
       }
     }
     if (scope !== sessionKey()) throw Error()
@@ -340,7 +337,7 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
     let data: Checkpoint | undefined
     const reference = copy.source
     const source: ResumeSource | undefined = copy.authoredId ? { authoredId: copy.authoredId } : copy.bank ? { bank: copy.bank } : !reference ? undefined : {
-      source: { id: reference.id, version: reference.version, seed: reference.seed },
+      source: { id: reference.id, version: reference.version, seed: reference.seed, localDraw: true },
     }
     setStorageError('')
     if (source && !copy.current && !copy.modified && (copy.authoredId || copy.questions.every(q => q.origin))) {
@@ -377,22 +374,27 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
       if (scope !== sessionKey()) throw Error()
       const { nextGameSeed } = await import('../game-run')
       const { access } = await import('./library')
-      let replacement: Draft
-      if (previous.bank) {
+      let draw: (seed: number) => Promise<Draft>
+      const { bank, source } = previous
+      if (bank) {
         const { prepareSelection } = await import('./programmes')
-        replacement = await prepareSelection(access(), { ...previous.bank, seed: nextGameSeed(previous.bank.seed) })
-      } else if (previous.source) {
+        draw = seed => prepareSelection(access(), { ...bank, seed })
+      } else if (source?.redraw) {
         const { currentSheet } = await import('./library')
         const { copyWorksheet } = await import('./worksheet')
-        const sheet = previous.current ?? await currentSheet(previous.source)
+        const sheet = previous.current ?? await currentSheet(source)
         if (!sheet) throw Error()
-        replacement = { ...copyWorksheet(access(), sheet, nextGameSeed(previous.source.seed)), current: previous.current }
+        draw = async seed => ({ ...copyWorksheet(access(), sheet, seed), current: previous.current })
       } else return
-      if (scope !== sessionKey()) throw Error()
-      const additions = previous.questions.filter(q => q.unit === 'Questions ajoutées')
-      replacement.questions.push(...additions)
-      replacement.modified = Boolean(additions.length)
-      preview(replacement)
+      for (let i = 0; i < 4; i++) {
+        if (scope !== sessionKey()) throw Error()
+        const replacement = await draw(nextGameSeed(bank?.seed ?? source!.seed))
+        if (scope !== sessionKey()) throw Error()
+        if (sameMaterial(previous, replacement)) continue
+        preview(keepEdits(previous, replacement))
+        return
+      }
+      rejectDraw(true)
     } catch { rejectDraw(true) }
   })
   useEffect(() => {
@@ -435,7 +437,7 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
     {!!candidate.questions.length && <PreviewQuestions questions={candidate.questions} />}
     {candidate.tasks?.map((task, i) => <p key={i}>{task.prompt}</p>)}
     {(candidate.source?.issues ?? candidate.issues)?.map((issue, i) => <p className="fg-warn" key={i}>{issue.source} · {issue.reason}</p>)}
-    {!appending && !mix && draft?.modified && <p>Les questions ajoutées sont conservées. Les indices et explications modifiés à la main seront remplacés.</p>}
+    {!appending && !mix && draft?.modified && <p>Les questions ajoutées sont conservées. Les indices et explications suivent les questions restées identiques.</p>}
     <div className="fg-line">
       <button className="fg-primary" disabled={!candidate.questions.length && !candidate.tasks?.length} onClick={() => {
         setDraft(candidate)

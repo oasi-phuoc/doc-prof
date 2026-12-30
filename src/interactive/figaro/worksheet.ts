@@ -1,3 +1,4 @@
+import type { ExerciseBlock } from '@/math/types'
 import type { SavedFiche } from '@/fiches/recipe'
 import { distributeGrammar } from '@/fle/grammaire/questions'
 import { convertRecipe } from '../domain/convert'
@@ -62,13 +63,35 @@ function adapt(q: Original, correction?: Correction): Question | string {
   return invalidQuestion(question, [], false) || question
 }
 
+// Never change the worksheet-wide seed. It also controls distractors for
+// handwritten items and paired figures across TCM pages. Only editable draws
+// receive a local seed offset, as in the generator's block refresh action.
+function pinned(block: ExerciseBlock) {
+  return !!(block.libreItems || block.phraseItems || block.fleDossier || block.fleQuestions ||
+    block.tcfExercise || block.tcfBankId || block.tcfAudioPickMode === 'libre' ||
+    block.grammarScenarioExercises || block.logistiqueEvaluation?.story)
+}
+
 /** Keep the source indices, including skipped pages. Filtering before generation
  * would silently change the seeds of all subsequent activities. */
-export function copyWorksheet(access: Access, sheet: SavedFiche, seed = sheet.recipe.seed): WorksheetCopy {
+export function copyWorksheet(access: Access, sheet: SavedFiche, seed = sheet.recipe.seed,
+  legacyRedraw = false): WorksheetCopy {
   if (!accessibleWorksheet(access, sheet)) throw new Error('Fiche inaccessible.')
   const recipe = structuredClone(sheet.recipe)
-  recipe.seed = seed
+  if (!Number.isSafeInteger(seed)) throw Error('Tirage invalide.')
+  // Early pilot checkpoints changed the entire worksheet seed. Reconstruct
+  // those only for replay. New draws keep the original global seed.
+  if (legacyRedraw) recipe.seed = seed
   recipe.pages = distributeGrammar(recipe.pages)
+  let redraw = false
+  for (const config of recipe.pages) {
+    if (!subject(config.domain) || config.domain === 'logistique-pq') continue
+    for (const block of [config, ...config.extraBlocks ?? []]) {
+      if (pinned(block)) continue
+      redraw = true
+      if (seed !== recipe.seed) block.contentSeed = (block.contentSeed ?? 0) + seed - recipe.seed
+    }
+  }
   const page = recipe.pages.find(p => subject(p.domain))!
   const domain = page.domain
   if (!subject(domain)) throw new Error('Domaine indisponible.')
@@ -145,7 +168,7 @@ export function copyWorksheet(access: Access, sheet: SavedFiche, seed = sheet.re
     source: {
       id: sheet.id, version: versionOf(sheet), seed,
       series: hash(canonicalJson([CONVERSION_VERSION, questions])),
-      redraw: domain !== 'logistique-pq' && recipe.pages.some(p => subject(p.domain) && [p, ...(p.extraBlocks ?? [])].some(b => !b.libreItems)),
+      redraw,
       issues,
     },
   }

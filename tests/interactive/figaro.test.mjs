@@ -63,6 +63,24 @@ try {
     assert.equal(combine({ ...bank,questions:[{ ...questions[0],figure:{type:'triangle'} }] },
       { ...bank,questions:[{ ...questions[0],figure:{type:'circle'} }] }).questions.length,2)
   })
+  await test('Nouveau tirage · annotations conservées uniquement sur les mêmes documents', async () => {
+    const { keepEdits, sameMaterial } = await load('combine')
+    const q = { ...questions[1], origin:{ id:'1',source:{exerciseType:'test'} } }
+    const manual = { ...questions[2], unit:'Questions ajoutées' }
+    const previous = { modified:true,questions:[{...q,hint:'Mon indice',explanation:'Mon conseil'},manual] }
+    const fresh = { questions:[q] }
+    const updated = keepEdits(previous,fresh)
+    assert.deepEqual(updated.questions,previous.questions)
+    assert.deepEqual(fresh.questions,[q])
+    assert.equal(sameMaterial(previous,fresh),true)
+    assert.equal(sameMaterial(previous,{questions:[{...q,choices:q.choices.slice().reverse()}]}),true)
+    const changed = { ...q, context:'Un autre document' }
+    assert.deepEqual(keepEdits(previous,{questions:[changed]}).questions,[changed,manual])
+    assert.equal(sameMaterial(previous,{questions:[changed]}),false)
+    const moved = { ...q, group:'autre ordre' }
+    assert.deepEqual(keepEdits(previous,{questions:[moved]}).questions[0],{...previous.questions[0],group:moved.group})
+  })
+
   const begin = () => start(questions, 'figaro', 'solo')
   const right = g => answer(g, g.questions[g.index].correct)
   const wrong = g => answer(g, (g.questions[g.index].correct + 1) % g.questions[g.index].choices.length)

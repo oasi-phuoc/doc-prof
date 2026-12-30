@@ -7,7 +7,7 @@ import type { Reference } from './worksheet'
 
 // Persist the reference and decisions, never a copy of the worksheet, its key
 // or its model answers. Reload and authorize the source before replaying.
-export type ResumeSource = { authoredId: string } | { bank: Selection } | { source: Pick<Reference, 'id' | 'version' | 'seed'> }
+export type ResumeSource = { authoredId: string } | { bank: Selection } | { source: Pick<Reference, 'id' | 'version' | 'seed'> & { localDraw?: true } }
 export type PlayOptions = { mascot: MascotKind; seconds: number; automatic: boolean; contrast?: boolean }
 export const initialOptions: PlayOptions = { mascot: 'owl', seconds: 0, automatic: false }
 export const secondsOptions = [0, 15, 30, 60, 90, 120]

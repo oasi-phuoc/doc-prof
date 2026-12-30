@@ -31,6 +31,36 @@ const content = (q: Question) => canonicalJson([
     q.choiceImages?.[i] ?? text.trim().toLocaleLowerCase('fr')).sort(),
 ])
 
+const identity = (q: Question) => canonicalJson([
+  q.unit, q.origin, q.prompt, q.context, q.audio, q.audioParts, q.maxListens, q.images,
+  q.clock, q.figure, q.fractionFigure, q.numberSequence, q.choices, q.choiceImages, q.correct,
+])
+
+/** Only annotations may be carried over. The same local source ID can be
+ * assigned to another document when a neighbouring unit is unchecked. */
+export function keepEdits(previous: Draft, next: Draft): Draft {
+  if (!previous.modified) return next
+  const notes = new Map(previous.questions.filter(q => q.origin).map(q => [identity(q), q]))
+  const additions = previous.questions.filter(q => !q.origin && q.unit === 'Questions ajoutées')
+  let edited = !!additions.length
+  const questions = next.questions.map(q => {
+    const old = notes.get(identity(q))
+    if (!old || (q.hint === old.hint && q.explanation === old.explanation)) return q
+    edited = true
+    return { ...q, hint: old.hint, explanation: old.explanation }
+  })
+  return { ...next, questions: [...questions, ...additions], modified: edited }
+}
+
+/** A new seed, reordered choices or swapped blocks alone are not new material. */
+export function sameMaterial(first: Draft, second: Draft) {
+  const signature = (draft: Draft) => canonicalJson([
+    draft.questions.filter(q => q.origin).map(content).sort(),
+    (draft.tasks ?? []).map(task => canonicalJson(task)).sort(),
+  ])
+  return signature(first) === signature(second)
+}
+
 /** Keep every source for independent access checks. Combined copies never
  * leave the device. A failed addition leaves the original draft untouched. */
 export function combine(first: Draft, extra: Draft): Draft {
