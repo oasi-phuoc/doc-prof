@@ -73,7 +73,7 @@ for (const unit of units) {
     })
   }
 }
-const illustratedUnits=['vieClasse','a1-l07','campus','materiel','devoirs','inscription','tempsJournee','rituels','a1-l08','troisRepas','quotidien','outilsBureau','a1-l09','entreprise','a1-l10','cadeaux']
+const illustratedUnits=['vieClasse','a1-l07','campus','materiel','devoirs','inscription','tempsJournee','rituels','a1-l08','troisRepas','quotidien','outilsBureau','a1-l09','entreprise','a1-l10','cadeaux','couleurs']
 for (const unit of ['salutations','identite','nationalites','metiers','descriptionLieu','portrait','caractere','dateInvitation','mois','saisons','heureInvitation','a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','voisinage','animaux',...illustratedUnits]) {
   const items=writtenChoices(unit,'PE')
   for(const genre of ['situation','mail','sms'])assert.ok(items.filter(item=>item.genre===genre).length>=10,unit+'/'+genre)

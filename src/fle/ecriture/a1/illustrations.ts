@@ -228,6 +228,25 @@ const scenes: Record<string, Record<string, Illustration>> = {
     'Le choix du parfum': ['parcours/a2-mot-savon', 'Un savon dans une coupelle.'],
     'Une boîte à souvenirs': ['parcours/a2-mot-carton', 'Une boîte en carton ouverte.'],
   },
+  couleurs: {
+    'Les couleurs de l’association': ['lexique/vert', 'Un échantillon du vert demandé pour le haut.'],
+    'Une erreur dans le colis': ['parcours/a2-mot-colis', 'Un colis fermé avec de la ficelle.'],
+    'La veste du guide': ['parcours/a2-mot-bus', 'Un bus à l’arrêt.'],
+    'Le fond de la photo': ['vocabulaire/metier-photographe', 'Un photographe regarde dans son appareil.'],
+    'La lessive qui a changé': ['parcours/a2-mot-lave-linge', 'Des vêtements de plusieurs couleurs dans le lave-linge.'],
+    'Le ruban de la valise': ['lexique/rouge', 'Le rouge choisi pour le ruban.'],
+    'Le costume du spectacle': ['lexique/veste', 'Une veste verte avec deux poches.'],
+    'La commande de l’imprimeur': ['lexique/couleur-bleue', 'Un échantillon de la couleur du logo, le bleu.'],
+    'Une vitrine en hiver': ['lexique/blanc', 'Un carré de la couleur des bonnets, le blanc.'],
+    'Un fil pour la poche': ['famille/veste', 'Une veste bleu foncé à deux boutons.'],
+    'Les couleurs de ma ville': ['parcours/a2-mot-lac', 'Un lac au pied des montagnes.'],
+    'La lumière du magasin': ['parcours/a2-mot-lampe', 'Une lampe allumée donne une lumière jaune.'],
+    'Le linge de l’auberge': ['lexique/serviette', 'Une serviette de bain pliée.'],
+    'Les sacs du vestiaire': ['lexique/noir', 'La couleur du sac de linge sale, le noir.'],
+    'Un billet pour le teinturier': ['lexique/pantalon', 'Un pantalon vert.'],
+    'Le portrait par les couleurs': ['parcours/a2-mot-cadeau', 'Un paquet cadeau vert avec un ruban doré.'],
+    'Les gilets du parcours': ['lexique/jaune', 'Un échantillon du jaune des gilets au départ.'],
+  },
 }
 
 export function writingImage(unit: string, title: string): Illustration | undefined {

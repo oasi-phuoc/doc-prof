@@ -87,6 +87,10 @@
 .is-fle-page .fle-sheet-content .fle-activity.fide[data-fide="listening"] {
   gap:3mm;
 }
+.is-fle-page .fle-sheet-content .fle-activity.fide[data-fide="listening"] .fd-questions {
+  /* La partie 6 a déjà son propre espacement après la cinquième réponse. */
+  padding-bottom:0;
+}
 .is-fle-page .doc-header ~ .fle-sheet-content .fle-activity.fide[data-fide="listening"] {
   --fle-body:12pt;
   --fle-space:8px;
@@ -95,13 +99,14 @@
   gap:1.6mm;
 }
 .doc-header ~ .fle-sheet-content .fide[data-fide="listening"] .fd-media img {
-  width:44mm; height:33mm; object-fit:contain;
+  width:40mm; height:30mm; object-fit:contain;
 }
 .doc-header ~ .fle-sheet-content .fide[data-fide="listening"] .fd-note {
   padding:1.5mm 3mm;
 }
-.doc-header ~ .fle-sheet-content .fide[data-fide="listening"] .fd-questions {
+.is-fle-page .doc-header ~ .fle-sheet-content .fle-activity.fide[data-fide="listening"] .fd-questions {
   --fle-writing-space:8.5mm;
+  row-gap:min(var(--fle-question-padding, 4px), 4px);
 }
 .doc-header ~ .fle-sheet-content .fide[data-fide="listening"] .fide-answer {
   min-height:6.5mm;

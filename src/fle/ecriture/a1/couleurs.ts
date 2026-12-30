@@ -57,7 +57,7 @@ export const couleurs: Ecrit[] = [
   ],
   [
     "Le fond de la photo",
-    "Pour une photo sur fond blanc, le photographe te propose une veste noire.",
+    "Pour une photo sur fond blanc, le photographe vous propose une veste noire.",
     "Le décor de la photo est blanc. Le photographe veut un vêtement foncé pour bien voir les épaules. Vous avez une veste blanche, un pull noir et une chemise jaune clair.",
     "Notez la couleur du fond et celle de la veste choisie.",
     "Le fond est blanc. Je mets une veste noire.",
@@ -76,7 +76,7 @@ export const couleurs: Ecrit[] = [
   [
     "Le ruban de la valise",
     "Vous attachez un ruban rouge à votre valise noire pour la reconnaître.",
-    "Deux valises noires arrivent à la gare. La tienne a un ruban rouge et deux petites roues blanches. Celle de votre collègue a un ruban bleu. Sam vient chercher votre valise.",
+    "Deux valises noires arrivent à la gare. La vôtre a un ruban rouge et deux petites roues blanches. Celle de votre collègue a un ruban bleu. Sam vient chercher votre valise.",
     "Expliquez à Sam comment reconnaître votre valise grâce au ruban.",
     "Ma valise est noire avec un ruban rouge.",
     "Décrivez votre valise à Sam avec trois détails. Précisez à qui appartient celle avec l’autre ruban.",
