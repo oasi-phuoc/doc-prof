@@ -1,3 +1,4 @@
+import { ReadingClock } from '@/components/ReadingClock'
 import { useEffect, useRef, useState } from 'react'
 import { PALETTE } from '../domain/palette'
 import { usePreparedMedia } from '../media/prepared-context'
@@ -15,6 +16,7 @@ export function Picture({ src, alt }: { src: string; alt: string }) {
 
 function Documents({ q }: { q: Question }) {
   return <>
+    {q.clock && <ReadingClock {...q.clock} />}
     {q.images?.map((src, i) => <Picture key={i} src={src} alt={'Document ' + (i + 1)} />)}
     {q.figure && <div className="fg-figure"><GeometryFigure type={q.figure.type} dims={q.figure.dims} /></div>}
     {q.fractionFigure && <FractionFigureView figure={q.fractionFigure} />}
@@ -30,7 +32,7 @@ export function Attachments({ q, onZoom }: { q: Question; onZoom?: (open: boolea
     const element = dialog.current
     return () => { element?.close() }
   }, [])
-  if (!q.figure && !q.images?.length && !q.choiceImages?.some(Boolean) && !q.fractionFigure && !q.numberSequence) return null
+  if (!q.clock && !q.figure && !q.images?.length && !q.choiceImages?.some(Boolean) && !q.fractionFigure && !q.numberSequence) return null
   return <>
     <Documents q={q} />
     <button ref={opener} aria-haspopup="dialog" onClick={() => {

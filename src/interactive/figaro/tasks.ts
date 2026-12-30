@@ -1,8 +1,10 @@
+import type { ClockFace } from '@/components/ReadingClock'
 import type { WorksheetDocument } from '@/math/types'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, logistiquePqStandaloneDocuments, logistiquePqWorkDetails } from '@/logistique-pq/catalog'
 import type { Question, Correction } from '../domain/types'
 
 export type Task = {
+  clock?: ClockFace
   unit: string
   prompt: string
   context?: string

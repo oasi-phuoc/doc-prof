@@ -2,7 +2,7 @@ import { prepareDomains } from '@/banks/load'
 import { documentsFor, listeningOrder } from '@/fle/co/media'
 import { listeningTopics } from '@/fle/co/selection'
 import { documentPool } from '@/fle/co/document'
-import { activities, genres, fleActivity, transcripts, type Activity } from './fle-sheet'
+import { activities, genres, fleActivity, formatCounts, readingClock, transcripts, type Activity } from './fle-sheet'
 import { lessonB1 } from '@/fle/b1/programme'
 import { chapter, unitTitles } from '@/fle/dossier/parcours'
 import { questionsOf, readingBank } from '@/fle/lectures/bank'
@@ -120,10 +120,10 @@ function language(unit: Unit, domain: Subject, seed: number, topic: string) {
   const questions: Question[] = []
   const tasks: Task[] = []
   const rng = createRng(seed ^ hash(unit.id))
-  const add = (prompt: string, options: string[], hint: string, explanation: string, context?: string) => {
+  const add = (prompt: string, options: string[], hint: string, explanation: string, context?: string, clock?: Question['clock']) => {
     const choices = shuffle(rng, options)
     const q: Question = {
-      unit: unit.name, group: context ? unit.id : undefined, prompt, choices, correct: choices.indexOf(options[0]), hint, explanation, context,
+      unit: unit.name, group: context ? unit.id : undefined, prompt, choices, correct: choices.indexOf(options[0]), hint, explanation, context, clock,
       origin: { id: domain + '/' + unit.id + '/' + hash(canonicalJson([context, prompt, options])),
         source: { page: 0, block: 0, item: questions.length, part: 0, exerciseType: unit.id } },
     }
@@ -146,13 +146,14 @@ function language(unit: Unit, domain: Subject, seed: number, topic: string) {
   } else {
     const readings = readingBank(unit.id)
     if (readings?.length) {
-      const reading = readings[Math.abs(seed) % readings.length]
+      const index = Math.abs(seed) % readings.length
+      const reading = readings[index]
       const text = reading[0] + '\n\n' + reading[1]
       for (const [prompt, sentence, answer, a, b] of questionsOf(reading)) {
         const hint = /^Qui /i.test(prompt) ? 'Repère les noms et regarde qui parle.'
           : /heure|quand|jour/i.test(prompt) ? 'Repère les indications de temps.'
           : 'Cherche dans le texte les mots de la question. Relis la phrase qui les contient.'
-        add(prompt, [answer, a, b], hint, sentence.replace('~', answer), text)
+        add(prompt, [answer, a, b], hint, sentence.replace('~', answer), text, readingClock(unit.id, index))
       }
     }
     const texts = writingBank(unit.id)
@@ -190,6 +191,13 @@ export function selectedUnits(access: Access, { domain, topic, ids }: Selection)
   if (!branch || !units?.length || units.length !== ids.length ||
     (domain === 'logistique-pq' && units.length !== 1)) throw Error('Sélection inaccessible.')
   return { branch, units }
+}
+
+export async function formatInventory(access: Access, domain: Subject, topic: string, activity: keyof typeof genres) {
+  const branch = domain.startsWith('fle-') && branches(access, domain).find(b => b.topic === topic)
+  if (!branch || !Object.hasOwn(genres, activity)) throw Error('Format inaccessible.')
+  await prepareDomains([domain])
+  return new Map(branch.units.map(unit => [unit.id, formatCounts(unit.id, activity)]))
 }
 
 export async function prepareSelection(access: Access, selection: Selection): Promise<BankCopy> {

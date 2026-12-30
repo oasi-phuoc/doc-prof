@@ -1,3 +1,4 @@
+import { ReadingClock } from '@/components/ReadingClock'
 import { useState } from 'react'
 import { AudioPlayer, SafeImage } from '../components/Media'
 import type { Task } from './tasks'
@@ -10,6 +11,7 @@ function Activity({ task }: { task: Task }) {
   const [listens, setListens] = useState<number[]>([])
   return <section className="fg-panel fg-workshop">
     <h2>{task.unit}{task.skill && ' · ' + skills[task.skill]}</h2>
+    {task.clock && <ReadingClock {...task.clock} />}
     {task.context && <div className="fg-note fg-document">{task.context}</div>}
     <p className="fg-document">{task.prompt}</p>
     {task.audio?.map((src, i) => <div key={i}>

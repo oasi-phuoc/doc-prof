@@ -1,3 +1,4 @@
+import type { ClockFace } from '@/components/ReadingClock'
 import type { Question as Original } from '../domain/types'
 import type { AccessAccount } from '@/access'
 import { allows, type Subject } from './policy'
@@ -14,6 +15,7 @@ export type Chapter = {
 }
 
 export type Question = {
+  clock?: ClockFace
   group?: string
   audio?: string
   audioParts?: string[]

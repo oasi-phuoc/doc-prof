@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { labels, type Subject } from './catalog'
 import { allows } from './policy'
 import { access } from './library'
-import { branches, prepareSelection, type BankCopy, type EvaKind, type Selection } from './programmes'
+import { branches, formatInventory, prepareSelection, type BankCopy, type EvaKind, type Selection } from './programmes'
 import { activities, genres, type Activity } from './fle-sheet'
 import { selectedSize, sizeOf } from './quantity'
 import { nextGameSeed } from '../game-run'
@@ -24,6 +24,19 @@ export default function BankPicker({ previous, done, cancel, append }: {
   const listening = skill === 'co'
   const activity = skill === 'co' || skill === 'all' ? undefined : skill
   const formats = skill === 'co' || skill === 'ce' || skill === 'pe' ? genres[skill] : undefined
+  const [inventory, show] = useState<{
+    domain: Subject; topic: string; skill: keyof typeof genres; counts: Awaited<ReturnType<typeof formatInventory>>
+  }>()
+  useEffect(() => {
+    if (skill !== 'ce' && skill !== 'pe' && skill !== 'co') return
+    let cancelled = false
+    void formatInventory(access(), domain, topic, skill)
+      .then(counts => { if (!cancelled) show({ domain, topic, skill, counts }) })
+      .catch(() => { if (!cancelled) show(undefined) })
+    return () => { cancelled = true }
+  }, [domain, topic, skill])
+  const counts = inventory?.domain === domain && inventory.topic === topic && inventory.skill === skill
+    ? inventory.counts : undefined
   const eva = domain === 'logistique-eva'
   const [year, setYear] = useState('')
   const [diploma, setDiploma] = useState('')
@@ -35,6 +48,9 @@ export default function BankPicker({ previous, done, cancel, append }: {
   ] as const
   const pq = domain === 'logistique-pq'
   const [ids, check] = useState(previous?.ids ?? units.slice(0, pq ? 1 : undefined).map(u => u.id))
+  const available = (id: string) => genre && counts ? counts.get(id)?.get(genre) ?? 0 : undefined
+  const absent = ids.filter(id => available(id) === 0)
+  const empty = ids.length > 0 && absent.length === ids.length
   const [search, filter] = useState('')
   const [busy, setBusy] = useState(false)
   const [failed, warn] = useState(false)
@@ -140,9 +156,18 @@ export default function BankPicker({ previous, done, cancel, append }: {
       {visible.map(u => <label className="fg-unit" key={u.id}>
         <input type={pq ? 'radio' : 'checkbox'} disabled={busy} name="rubrique" checked={ids.includes(u.id)}
           onChange={e => check(pq ? [u.id] : e.target.checked ? [...ids, u.id] : ids.filter(id => id !== u.id))} />
-        {u.name}{u.year && <small>Année {u.year}</small>}
+        <span>{u.name}{u.year && <small>Année {u.year}</small>}
+          {genre && counts && <small>{available(u.id) || 'Aucun'} support{(available(u.id) ?? 0) > 1 ? 's' : ''} dans ce format</small>}
+        </span>
       </label>)}
-      {!pq && ids.length > 0 && (!eva || kinds.length > 0) && (current && sizes ? <section className="fg-stack fg-note">
+      {!!absent.length && <div className="fg-warn" role="status">
+        <p>{empty ? 'Aucun support dans les rubriques cochées.' :
+          'Ce format manque dans certaines rubriques cochées.'} Choisis un autre format ou change les rubriques.</p>
+        {!empty && <button disabled={busy} onClick={() => check(ids.filter(id => !absent.includes(id)))}>
+          Garder les rubriques disponibles
+        </button>}
+      </div>}
+      {!empty && !pq && ids.length > 0 && (!eva || kinds.length > 0) && (current && sizes ? <section className="fg-stack fg-note">
         <h2>Questions par rubrique</h2>
         <ul>{sizes.sections.map((unit, i) => <li key={i}>
           <strong>{unit.name} · {unit.count} sur {unit.length}</strong>
@@ -165,7 +190,7 @@ export default function BankPicker({ previous, done, cancel, append }: {
       <div className="fg-row">
         <strong role="status">{busy ? 'Préparation…' : !visible.length ? 'Aucune rubrique trouvée.'
           : ids.length ? ids.length + (ids.length === 1 ? ' rubrique' : ' rubriques') : 'Coche au moins une rubrique.'}</strong>
-        <button disabled={busy || !ids.length || (eva && !kinds.length)} className="fg-primary" onClick={() => submit()}>Préparer le jeu</button>
+        <button disabled={busy || empty || !ids.length || (eva && !kinds.length)} className="fg-primary" onClick={() => submit()}>Préparer le jeu</button>
       </div>
     </section>
   </>

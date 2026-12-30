@@ -154,3 +154,6 @@
 .fg-library { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,120px),1fr)); gap:8px; margin:12px 0 }
 .fg-library button { display:grid; align-content:start; justify-items:center; padding:8px; font-size:16px; gap:6px }
 .fg-library img { width:100%; height:76px; object-fit:contain }
+.fg-page .fd-reading-clock { display:block; margin:1rem auto; width:min(100%, 13rem); color:#182838; }
+.fg-page time.fd-reading-clock { color:white; background:#182838; font:bold 2rem monospace; padding:.3rem; text-align:center; }
+.fg-page .fg-pan svg.fd-reading-clock { width:100%; max-width:none; }

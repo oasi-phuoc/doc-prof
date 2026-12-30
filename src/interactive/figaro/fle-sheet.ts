@@ -10,6 +10,7 @@ import { writingImage } from '@/fle/ecriture/a1/illustrations'
 import { monthImages } from '@/fle/ecriture/a1/mois'
 import { greetingArt } from '@/fle/salutations-texts'
 import { readingFocus } from '@/fle/lectures/a1/faire-connaissance'
+import { heureInvitation } from '@/fle/lectures/a1/heureInvitation'
 import { readingScene } from '@/fle/lectures/a1/readingScene'
 import { readingBank } from '@/fle/lectures/bank'
 import { picked, editedQuestion, type Pool, type Picked } from '@/fle/comprehension/questions'
@@ -28,7 +29,7 @@ export const transcripts = new Map(Object.values(scripts).flat().filter(s => s.s
 type Contents = { tasks: Task[]; questions: Question[]; issues: Issue[] }
 type Source = NonNullable<Question['origin']>['source']
 type Media = (src: string) => string
-type Support = { unit: string; context?: string; images?: string[]; audio?: string; transcript?: string }
+type Support = { unit: string; clock?: Question['clock']; context?: string; images?: string[]; audio?: string; transcript?: string }
 const lines = (...items: (string | undefined)[]) => items.filter(Boolean).join('\n')
 const letter = (n: number) => String.fromCharCode(65 + n)
 
@@ -85,23 +86,29 @@ function comprehension(target: Contents, support: Support, pool: Pool, source: S
   // shared listening allowance and the answer key after the entire activity.
   if (playable.length === ids.length) target.questions.push(...playable)
   else target.tasks.push({
-    unit: support.unit, context: support.context, skill: support.audio ? 'CO' : 'CE',
+    unit: support.unit, context: support.context, clock: support.clock, skill: support.audio ? 'CO' : 'CE',
     prompt: prompts.join('\n\n'), model: lines(...models, support.transcript),
     images, labels, audio: support.audio ? [support.audio] : undefined,
   })
+}
+
+export function readingClock(unit: string, index: number) {
+  if (unit !== 'heureInvitation') return
+  // Expose only what the learner can see. The source row also carries answers.
+  const { clock, digital } = heureInvitation[index]
+  return { clock, digital }
 }
 
 function reading(face: Face, image: Media) {
   const { unit, options: { scenario = 0, advanced = false } } = face
   const other = extraReading(unit, scenario)
   const document = readingBank(unit)?.[scenario]
-  if (document && unit === 'heureInvitation') throw Error('Cadran à lire sur la fiche.')
   const scene = document || other ? undefined : production(scenarios(unit)[scenario], advanced)
   const title = other?.title ?? document?.[0] ?? scene!.title
   const text = other?.source.support.texte ?? document?.[advanced ? 2 : 1] ?? scene!.content
   const layout = other ?? originalLayout(title, text)
   const art = other ? other.image : unit === 'salutations' ? greetingArt(scenario) : document && readingScene(title)
-  const support = { unit: title, context: lines(title, content(layout, text)), images: art ? [image(art[0])] : undefined }
+  const support = { unit: title, clock: document && readingClock(unit, scenario), context: lines(title, content(layout, text)), images: art ? [image(art[0])] : undefined }
   return { support, pool: scenePool(unit, scenario, !other && advanced) }
 }
 
@@ -198,6 +205,16 @@ export const genres = {
 }
 type Draw = { id: string; name: string }
 
+/** The labels count source entries, not questions or guaranteed distinct draws.
+ * A shared document may occur in more than one unit. */
+export function formatCounts(unit: string, activity: keyof typeof genres) {
+  const counts = new Map<string, number>()
+  const entries = activity === 'co' ? documentsFor(unit).filter(doc => doc?.src) :
+    writtenChoices(unit, activity === 'ce' ? 'CE' : 'PE')
+  for (const { genre } of entries) counts.set(genre, (counts.get(genre) ?? 0) + 1)
+  return counts
+}
+
 /** New CE and PE selections draw across the same formats and stable indices
  * as the worksheet editor, including the dedicated correspondence banks. */
 export function fleActivity({ id: unit, name }: Draw, activity: Activity | 'co', genre: string | undefined,
@@ -228,7 +245,7 @@ export function fleActivity({ id: unit, name }: Draw, activity: Activity | 'co',
     } else if (activity === 'pe' || activity === 'ce') {
       const rows = writtenChoices(unit, part)
       const selected = select(rows.flatMap((row, i) => (!genre || row.genre === genre) &&
-        !used.has(row.title) && !(activity === 'ce' && unit === 'heureInvitation' && readingBank(unit)?.[i]) ? [i] : []))
+        !used.has(row.title) ? [i] : []))
       face.options.scenario = selected
       if (activity === 'pe') {
         face.options.writingRevision = 1

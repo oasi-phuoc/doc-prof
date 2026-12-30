@@ -683,7 +683,7 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
             onChange={e => configure({ ...options, automatic: e.target.checked })} /> Passer à la suite après 6 secondes de correction</label>}
         </>}
       </details>
-      {!solo && kind === 'quiz' && !listening && !pq && (draft.bank || draft.source || draft.origin === 'create') &&
+      {!solo && kind === 'quiz' && !listening && !pq && !draft.questions.some(q => q.clock) && (draft.bank || draft.source || draft.origin === 'create') &&
         (count > 100 ? <p>Pour les téléphones ou le défi local, limite la sélection à 100 questions.</p>
           : <><button disabled={checking || Boolean(issues.length && !confirmed)} onClick={() => openShared(draft)}>
             Sur les téléphones ou en défi local</button>

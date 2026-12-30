@@ -27,7 +27,7 @@ export function canCombine(copy: Draft) {
 // explanation. Equal headings on distinct geometries must remain distinct.
 const content = (q: Question) => canonicalJson([
   q.prompt.toLocaleLowerCase('fr').trim(), q.context, q.audio, q.audioParts, q.images,
-  q.figure, q.fractionFigure, q.numberSequence, q.choices.map((text, i) =>
+  q.clock, q.figure, q.fractionFigure, q.numberSequence, q.choices.map((text, i) =>
     q.choiceImages?.[i] ?? text.trim().toLocaleLowerCase('fr')).sort(),
 ])
 

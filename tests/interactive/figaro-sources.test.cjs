@@ -321,3 +321,37 @@ test('Programme FLE · quatre compétences sur les 155 rubriques et les formats 
   await assert.rejects(prepareSelection(access,{domain:'logistique-eva', topic:'log-afp-theme-300',
     ids:['log-afp-307-verification'],seed:19,activity:'ce'}))
 })
+
+test('Lire l’heure · horloge de la fiche et lectures, sans envoyer une question privée de son cadran', async () => {
+  const { copyWorksheet } = figaro('worksheet')
+  const { formatInventory, prepareSelection } = figaro('programmes')
+  const { sharedQuiz, publishedSelection } = figaro('room')
+  const { hash } = load(root + '/src/interactive/domain/seeds')
+  const { defaultPage } = load(root + '/src/math/catalog')
+  const { fleTypes } = load(root+'/src/fle/catalog')
+  const { unitFor } = load(root+'/src/fle/dossier/parcours')
+  const { heureInvitation } = load(root+'/src/fle/lectures/a1/heureInvitation')
+  const topic = 'fle-a1-l22'
+  const exerciseType = fleTypes.find(t=>t.topic===topic && unitFor(t)==='heureInvitation').id
+  const domain = 'fle-a1'
+  const ids = ['heureInvitation']
+  const counts = await formatInventory(access,domain,topic,'ce')
+  assert.equal(counts.get('heureInvitation').get('situation'),heureInvitation.length)
+  await assert.rejects(formatInventory({...access,domains:['géométrie']},domain,topic,'ce'))
+  await assert.rejects(formatInventory(access,'algèbre','comparaison','co'))
+  for (const [scenario, { clock,digital }] of heureInvitation.entries()) {
+    const base = { ...defaultPage(domain),topic,exerciseType,fleDossier:{ part:'CE',scenario } }
+    const qcm = copyWorksheet(access,sheet([{ ...base,tcfFormModes:Array(7).fill('qcm_texte') }]))
+    const workshop = copyWorksheet(access,sheet([{ ...base,tcfFormModes:Array(7).fill('lignes') }]))
+    const bank = { domain,topic,ids,seed:scenario }
+    const mixed = await prepareSelection(access,bank)
+    const ce = await prepareSelection(access,{...bank,activity:'ce',genre:'situation',seed:(scenario^hash(ids[0]))>>>0})
+    assert.deepEqual(workshop.tasks[0].clock,{ clock,digital })
+    for (const copy of [qcm,mixed,ce]) {
+      assert.ok(copy.questions.length)
+      for (const q of copy.questions) assert.deepEqual(q.clock,{ clock,digital })
+      assert.throws(()=>sharedQuiz('test',domain,copy.questions,'https://example.com'))
+    }
+    assert.equal(publishedSelection(mixed.bank,mixed.questions),undefined)
+  }
+})

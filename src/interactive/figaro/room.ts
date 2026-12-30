@@ -9,7 +9,7 @@ export type ProgrammeQuiz = { domain: Subject; topic: string; exerciseTypes: str
 /** Only public fields and opaque choices. The worksheet title, source IDs,
  * teacher notes, corrections, account and hints never appear in the quiz. */
 export function sharedQuiz(scope: string, domain: Subject, series: Question[], origin: string): CompetitionQuiz {
-  if (domain === 'logistique-pq' || series.some(q => q.audio || q.audioParts || q.transcript)) {
+  if (domain === 'logistique-pq' || series.some(q => q.clock || q.audio || q.audioParts || q.transcript)) {
     throw Error('Cette activité se joue au tableau.')
   }
   const media = (src: string) => new URL(src, origin).href
@@ -34,7 +34,7 @@ export function publishedSelection(bank: Selection | undefined, series: Question
   const exerciseTypes = []
   for (const q of series) {
     const type = q.origin?.source.exerciseType
-    if (!type || !bank.ids.includes(type) || q.images?.length || q.choiceImages?.some(Boolean) ||
+    if (!type || !bank.ids.includes(type) || q.clock || q.images?.length || q.choiceImages?.some(Boolean) ||
       q.audio || q.audioParts || q.transcript) return
     exerciseTypes.push(type)
   }
