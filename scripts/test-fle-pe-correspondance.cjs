@@ -41,7 +41,7 @@ for (const [keys, titles] of [
   for (const unit of keys) legacy[unit] = titles
 }
 const a2 = [...shopping, ...Object.keys(legacy)]
-const b1 = ['fle-b1-l01']
+const b1 = ['fle-b1-l01','fle-b1-l02']
 for (const unit of b1) {
   legacy[unit] = [1, 2, 3, 4, 8, 10, 11, 14].includes(Number(unit.slice(-2)))
     ? ['Un séjour au pair', 'Un atelier pendant les vacances', 'Que choisir pour ma dernière année de lycée ?']

@@ -27,6 +27,7 @@ import { applicationReplies } from './cv-a2'
 import { creativeReplies } from './creation-a2'
 import { warehouseReplies } from './depot-a2'
 import { storiesB1 } from './recits-b1'
+import { studiesB1 } from './parcours-b1'
 import { workplaceTasks } from './travail'
 import { dailyTasks } from './journee'
 import { schoolTasks } from './ecole'
@@ -65,6 +66,7 @@ export const correspondenceTasks:Record<string,Assignment[]>={
   ...creativeReplies,
   ...warehouseReplies,
   ...storiesB1,
+  ...studiesB1,
   'a1-l06':[
     {genre:'mail',from:'Le bureau de la résidence',row:[
       'La remise des clés',
