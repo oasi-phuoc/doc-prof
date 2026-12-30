@@ -490,22 +490,22 @@
     {
       "type": "Dialogue",
       "titre": "Jonas cherche la bonne adresse",
-      "texte": "— Allô Hugo ? C’est Jonas. Merci pour ton invitation. Je viens ce soir !\n— Super ! J’ai une maison maintenant. Tu as l’adresse ?\n— Sur le plan, je vois deux rues du Lac. Tu habites à Sion ou à Sierre ?\n— À Sierre, au numéro douze. Tu verras une porte bleue.\n— D’accord. Je termine le travail à dix-huit heures. Je peux arriver à dix-neuf heures ?\n— Oui, très bien. On va faire un barbecue.\n— J’apporte quelque chose ?\n— Oui, du pain, s’il te plaît.",
+      "texte": "— Allô, Marie ? C’est Jonas. Merci pour ton invitation. Je viens ce soir !\n— Super ! J’ai une maison maintenant. Tu as l’adresse ?\n— Sur le plan, je vois deux rues du Lac. Tu habites à Sion ou à Sierre ?\n— À Sierre, au numéro douze. Tu verras une porte bleue.\n— D’accord. Je termine le travail à dix-huit heures. Je peux arriver à dix-neuf heures ?\n— Oui, très bien. On va faire un barbecue.\n— J’apporte quelque chose ?\n— Oui, du pain, s’il te plaît.",
       "questions": [
         [
-          "Qui appelle Hugo ?",
+          "Qui appelle Marie ?",
           "Jonas",
           "Julien",
           "Joseph"
         ],
         [
-          "Quand Jonas va-t-il chez Hugo ?",
+          "Quand Jonas va-t-il chez Marie ?",
           "Ce soir",
           "Demain",
           "Samedi"
         ],
         [
-          "Quel est le nouveau logement d’Hugo ?",
+          "Quel est le nouveau logement de Marie ?",
           "Une maison",
           "Un studio",
           "Un appartement"
@@ -517,7 +517,7 @@
           "Le journal"
         ],
         [
-          "Dans quelle ville habite Hugo ?",
+          "Dans quelle ville habite Marie ?",
           "À Sierre",
           "À Sion",
           "À Lausanne"
@@ -541,13 +541,13 @@
           "À quinze heures"
         ],
         [
-          "À quelle heure va-t-il arriver chez Hugo ?",
+          "À quelle heure va-t-il arriver chez Marie ?",
           "À dix-neuf heures",
           "À vingt heures",
           "À vingt et une heures"
         ],
         [
-          "Que propose Hugo pour le repas ?",
+          "Que propose Marie pour le repas ?",
           "Un barbecue",
           "Une fondue",
           "Une raclette"

@@ -1977,7 +1977,7 @@
           "Sion"
         ],
         [
-          "Quel accessoire cherche le client ?",
+          "Quel accessoire cherche la cliente ?",
           "Lunettes de soleil",
           "Gants de ski",
           "Chaussures de marche"
@@ -1995,13 +1995,13 @@
           "Noir"
         ],
         [
-          "De quel côté doit-il tourner ?",
+          "De quel côté doit-elle tourner ?",
           "À droite",
           "À gauche",
           "Derrière la caisse"
         ],
         [
-          "Qui peut le conseiller ?",
+          "Qui peut la conseiller ?",
           "Issa",
           "Paul",
           "Samuel"
@@ -2013,7 +2013,7 @@
           "Un pull gris"
         ],
         [
-          "Avec quel autre accessoire le client veut-il faire un essai ?",
+          "Avec quel autre accessoire la cliente veut-elle faire un essai ?",
           "Mon casque",
           "Mon bonnet",
           "Ma casquette"
@@ -2925,31 +2925,31 @@
       "texte": "— Bonjour, je cherche une veste chaude sans plumes.\n— Vous allez la porter pour faire du sport ?\n— Non, je vais au travail à pied tous les matins.\n— J’ai deux modèles, un gris et un noir. Vous voulez essayer lequel ?\n— Le noir, s’il vous plaît. Qu’est-ce qu’il y a à l’intérieur ?\n— Des fibres de coton. Cette veste est plus lourde que l’autre.\n— Ce n’est pas grave, j’aime bien les grandes poches. Je la prends.",
       "questions": [
         [
-          "Que cherche la cliente ?",
+          "Que cherche le client ?",
           "Une veste chaude",
           "Un pull léger",
           "Une cape de pluie"
         ],
         [
-          "Que veut-elle éviter dans la veste ?",
+          "Que veut-il éviter dans la veste ?",
           "Plumes",
           "Manches",
           "Boutons"
         ],
         [
-          "Comment va-t-elle au travail ?",
+          "Comment va-t-il au travail ?",
           "À pied",
           "En voiture",
           "À vélo"
         ],
         [
-          "Combien de modèles propose le vendeur ?",
+          "Combien de modèles propose la vendeuse ?",
           "Deux",
           "Trois",
           "Quatre"
         ],
         [
-          "Quelle couleur choisit-elle ?",
+          "Quelle couleur choisit-il ?",
           "Noir",
           "Bleu",
           "Marron"
@@ -2967,7 +2967,7 @@
           "Plus chère"
         ],
         [
-          "Qu’est-ce qui plaît à la cliente ?",
+          "Qu’est-ce qui plaît au client ?",
           "Poches",
           "Rayures",
           "Capuches"

@@ -1357,7 +1357,7 @@
           "Des biscuits"
         ],
         [
-          "À quelle heure vont-elles se retrouver ?",
+          "À quelle heure vont-ils se retrouver ?",
           "Onze heures",
           "Midi",
           "Neuf heures"
@@ -1948,7 +1948,7 @@
     {
       "type": "Dialogue",
       "titre": "La température du four à vérifier",
-      "texte": "— Émir, ça sent le brûlé ! Tu as mis le gâteau au four ?\n— Pas encore, Alexandre. Il y a un bout de papier au fond.\n— Éteins le four. On va attendre qu’il soit froid pour le nettoyer.\n— D’accord. Tu peux relire la recette de mon cousin ? Pour le gâteau aux pommes, c’est quelle température ?\n— Cent quatre-vingts degrés. Tu as mis plus ?\n— Oui, j’ai tourné le bouton à deux cent vingt degrés.\n— Et quand le four sera propre, on met le gâteau combien de temps ?\n— Trente minutes. C’est écrit en bas de la page.",
+      "texte": "— Émir, ça sent le brûlé ! Tu as mis le gâteau au four ?\n— Pas encore, Alexandra. Il y a un bout de papier au fond.\n— Éteins le four. On va attendre qu’il soit froid pour le nettoyer.\n— D’accord. Tu peux relire la recette de mon cousin ? Pour le gâteau aux pommes, c’est quelle température ?\n— Cent quatre-vingts degrés. Tu as mis plus ?\n— Oui, j’ai tourné le bouton à deux cent vingt degrés.\n— Et quand le four sera propre, on met le gâteau combien de temps ?\n— Trente minutes. C’est écrit en bas de la page.",
       "questions": [
         [
           "Qui a réglé le four ?",
@@ -1958,9 +1958,9 @@
         ],
         [
           "Comment s’appelle la personne qui parle à Émir ?",
-          "Alexandre",
-          "Simon",
-          "Didier"
+          "Alexandra",
+          "Simone",
+          "Diane"
         ],
         [
           "Qu’y a-t-il au fond du four ?",

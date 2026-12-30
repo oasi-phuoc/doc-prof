@@ -3,13 +3,13 @@
     {
       "type": "Dialogue",
       "titre": "Choisir une machine à laver avec Idris",
-      "texte": "— Allô, Idris ? C’est Gilles. Je suis au magasin. Tu es à la maison ?\n— Oui. Tu as trouvé un lave-linge ?\n— Oui, mais il est large. Tu peux mesurer la place dans la salle de bains ?\n— Entre le lavabo et le mur ?\n— Oui, c’est ça. Le mètre est dans le tiroir de la cuisine.\n— Attends… Voilà, il y a cinquante-cinq centimètres.\n— Ah, la machine fait soixante centimètres ! Elle est trop grande.\n— Et le petit modèle rouge, il est encore là ?\n— Oui, il fait quarante-cinq centimètres. Je vais prendre celui-là.",
+      "texte": "— Allô, Idris ? C’est Léa. Je suis au magasin. Tu es à la maison ?\n— Oui. Tu as trouvé un lave-linge ?\n— Oui, mais il est large. Tu peux mesurer la place dans la salle de bains ?\n— Entre le lavabo et le mur ?\n— Oui, c’est ça. Le mètre est dans le tiroir de la cuisine.\n— Attends… Voilà, il y a cinquante-cinq centimètres.\n— Ah, la machine fait soixante centimètres ! Elle est trop grande.\n— Et le petit modèle rouge, il est encore là ?\n— Oui, il fait quarante-cinq centimètres. Je vais prendre celui-là.",
       "questions": [
         [
           "Qui téléphone à Idris ?",
-          "Gilles",
-          "Louis",
-          "Marc"
+          "Léa",
+          "Lucie",
+          "Marie"
         ],
         [
           "Où est la personne qui téléphone ?",
@@ -66,7 +66,7 @@
           "Au bureau"
         ],
         [
-          "Pourquoi le premier modèle ne convient-il pas ?",
+          "Pourquoi la première machine ne convient-elle pas ?",
           "Elle est trop grande",
           "Elle est trop chère",
           "Elle est trop lourde"

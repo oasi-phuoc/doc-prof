@@ -152,8 +152,8 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Confirmer le mois de début du cours | Disponible |
 | | | Vérifier les mois d’ouverture de la piscine | Disponible |
 | | | Décaler une visite au mois suivant | Disponible |
-| 3. Les quatre saisons | Choisir la préposition de la saison | Préparer sa valise pour un séjour en montagne | Texte prêt |
-| | | Choisir la saison pour visiter un verger | Texte prêt |
+| 3. Les quatre saisons | Choisir la préposition de la saison | Préparer sa valise pour un séjour en montagne | Disponible |
+| | | Choisir la saison pour visiter un verger | Disponible |
 | | | Classer les vêtements à donner selon la saison | Texte prêt |
 | | | Placer quatre fêtes sur une roue des saisons | Texte prêt |
 | | | Préparer un calendrier de jardinage avec un voisin | Texte prêt |

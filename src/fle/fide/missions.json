@@ -125,8 +125,16 @@
       "transferAlt": "À la terrasse du café, Inès montre une brochure de voyage à Léo. Son agenda est fermé."}
   ],
   "saisons": [
-    {"id": "atelier-saisons-1", "title": "Préparer sa valise pour un séjour en montagne", "question": "Que prendre pour la montagne en hiver ?", "answer": "Un manteau chaud", "alternative": "Un short", "detail": "Il neige au village"},
-    {"id": "atelier-saisons-2", "title": "Choisir la saison pour visiter un verger", "question": "Quand voir les pommiers en fleurs ?", "answer": "Au printemps", "alternative": "En automne", "detail": "On cueille les pommes plus tard"},
+    {"id": "atelier-saisons-1", "title": "Préparer sa valise pour un séjour en montagne", "question": "Que prendre pour la montagne en hiver ?", "answer": "Un manteau chaud", "alternative": "Un short", "detail": "Il neige au village",
+      "exchange": ["Léo, je fais ma valise. Que prendre pour la montagne en hiver ?", "Un manteau chaud. Regarde par la fenêtre !", "Un short ? Mais il fait froid !", "Non, un manteau chaud. Il neige au village.", "Ah oui ! Et comment prévenir le groupe ?", "Par un SMS. On part demain matin.", "Merci, je leur écris tout de suite."],
+      "scenes": ["Inès regarde les vêtements dans l’armoire. Sa valise est fermée.", "Elle montre un short à Léo et lui demande conseil.", "Léo prend le manteau et montre la neige à Inès.", "Le manteau est dans la valise. Inès écrit un SMS."],
+      "firstClue": "La valise est fermée et Inès cherche encore ses vêtements dans l’armoire.",
+      "transferAlt": "À l’accueil du verger, Sam montre à Nora une photo de fleurs sur son téléphone."},
+    {"id": "atelier-saisons-2", "title": "Choisir la saison pour visiter un verger", "question": "Quand voir les pommiers en fleurs ?", "answer": "Au printemps", "alternative": "En automne", "detail": "On cueille les pommes plus tard",
+      "exchange": ["Bonjour, je prépare une sortie. Quand voir les pommiers en fleurs ?", "Au printemps. Regardez cette photo.", "En automne ? On peut aussi prendre des pommes ?", "Non, au printemps pour les fleurs. On cueille les pommes plus tard.", "Je voudrais venir avec ma classe. Comment réserver la visite ?", "Par un courriel. Indiquez le nombre de personnes.", "Très bien. Je vous écris ce soir."],
+      "scenes": ["Sam regarde une photo de fleurs devant l’entrée du verger.", "Il montre sa photo à Nora et lui pose une question.", "Nora ouvre un album et montre deux photos du même arbre.", "Sam et Nora se promènent entre les pommiers en fleurs."],
+      "firstClue": "Sam est encore dehors, devant l’entrée. Il regarde sa photo avant de rencontrer Nora.",
+      "transferAlt": "Yara montre un bonnet à Alex. Deux cartons sont ouverts devant eux."},
     {"id": "atelier-saisons-3", "title": "Classer les vêtements à donner selon la saison", "question": "Où ranger les bonnets ?", "answer": "Avec les habits d’hiver", "alternative": "Avec les habits d’été", "detail": "Ils sont en laine"},
     {"id": "atelier-saisons-4", "title": "Placer quatre fêtes sur une roue des saisons", "question": "Où placer la fête nationale suisse ?", "answer": "En été", "alternative": "Au printemps", "detail": "C’est le premier août"},
     {"id": "atelier-saisons-5", "title": "Préparer un calendrier de jardinage avec un voisin", "question": "Quand ramasser les feuilles ?", "answer": "En automne", "alternative": "En été", "detail": "Elles tombent en octobre"}
