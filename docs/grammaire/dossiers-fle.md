@@ -213,14 +213,14 @@ Chaque scène est une illustration individuelle. Les portraits montrent les deux
 
 ## Parcours d’entraînement A2
 
-[Les 66 formats A2 avec exemples corrigés](catalogue-exercices-a2.md) · [Les 55 sous-thèmes et leurs corrigés](exercices-a2-par-sous-theme.md)
+[Les 62 formats A2 avec exemples corrigés](catalogue-exercices-a2.md) · [Les 55 sous-thèmes et leurs corrigés](exercices-a2-par-sous-theme.md)
 
 Dans **FLE A2**, choisissez une leçon et un sous-thème puis **Générer**. Sélectionnez les mots avant de cliquer sur **Choisir les exercices**. Les objectifs ouvrent la fiche élève. Pour préparer une séance courte, cliquez sur **Tout décocher** et sélectionnez les consignes utiles.
 
-- Le [parcours de vocabulaire](vocabulaire-a2.md) reprend les neuf étapes du A1. Les quinze mots de départ permettent de travailler avec 21 ou 23 exercices du parcours. Avec les variantes **En plus**, 46 à 50 formats sont disponibles. Le professeur peut donner une initiale pour les définitions ou ajouter une image aux phrases à compléter.
-- Le [parcours de grammaire](exercices-fle-a2.md) propose 16 formats en dix étapes. Chaque sous-thème fournit cinq phrases, deux transformations corrigées, quatre échanges dont trois sont proposés à chaque tirage et une production en contexte.
+- Le [parcours de vocabulaire](vocabulaire-a2.md) reprend les dix étapes du A1. Les quinze mots de départ permettent de travailler avec 19 à 21 exercices du parcours. Avec les variantes **En plus**, 42 à 45 formats sont disponibles pour ces mêmes mots. Le professeur peut donner une initiale pour les définitions ou ajouter une image aux phrases à compléter.
+- Le [parcours de grammaire](exercices-fle-a2.md) propose 16 formats en dix étapes. Chaque sous-thème regroupe 50 situations. La fiche courte propose trois questions à choix, une transformation et une production avec une réponse possible.
 
-Dans **A2.2 → Les transports en commun**, cochez les deux consignes de **Je transforme**, puis **Écris à ton tour**. Faites reformuler « Le tram vient d’arriver » avec « Les deux trains ». Le corrigé donne « Les deux trains viennent d’arriver ». Demandez ensuite à l’élève d’annoncer un changement qui vient de se produire.
+Dans **A2.2 → Les transports en commun**, cochez les deux consignes de **Je transforme**, puis **Écrire avec la règle**. Faites reformuler « Le tram vient d’arriver » avec « Les deux trains ». Le corrigé donne « Les deux trains viennent d’arriver ». Demandez ensuite à l’élève d’annoncer un changement qui vient de se produire.
 
 ## A2 · Les achats, les transports, le logement et les démarches
 

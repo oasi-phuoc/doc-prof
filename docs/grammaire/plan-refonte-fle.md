@@ -8,13 +8,13 @@
 
 [Liste des tâches restantes et avancement par leçon](taches-refonte-fle.md)
 
-[Catalogue des 67 formats A1 avec consignes et exemples corrigés](catalogue-exercices-a1.md) · [Exercices disponibles par sous-thème](exercices-a1-par-sous-theme.md)
+[Catalogue des formats A1 avec consignes et exemples corrigés](catalogue-exercices-a1.md) · [Exercices disponibles par sous-thème](exercices-a1-par-sous-theme.md)
 
 [Progression et révision du vocabulaire A1](vocabulaire-a1.md)
 
-[Parcours de grammaire FLE A1 et plan des 81 sous-thèmes](exercices-fle-a1.md)
+[Parcours de grammaire FLE A1 et plan par sous-thème](exercices-fle-a1.md)
 
-[Les 67 formats A2 avec exemples corrigés](catalogue-exercices-a2.md) · [Les 55 sous-thèmes et leurs corrigés](exercices-a2-par-sous-theme.md)
+[Les 62 formats A2 avec exemples corrigés](catalogue-exercices-a2.md) · [Les 55 sous-thèmes et leurs corrigés](exercices-a2-par-sous-theme.md)
 
 [Progression de vocabulaire A2](vocabulaire-a2.md) · [Plan de grammaire A2](exercices-fle-a2.md)
 

@@ -24,17 +24,17 @@ Les rubriques servent à la sélection. Les feuilles de vocabulaire et de défin
 | Je complète | V21, V22 | Compléter les voyelles puis les consonnes. |
 | Les noms et les déterminants | V27, V28, V29, V33, V34 | Changer l’article, reconnaître le genre, puis transformer six noms au pluriel et six autres au singulier. |
 | Les accords | V31, V32 | Mettre six groupes au féminin et six autres au masculin si les formes sont disponibles. |
-| J’utilise les mots | V36, V38, V49 | Compléter une phrase, remettre les mots en ordre, puis compléter un texte illustré. |
-| Je mémorise | V48, V40 | Écrire dix mots sous la dictée, puis rédiger une phrase pour chacun des trois autres mots. |
+| J’utilise les mots | V49, V36, V38 | Compléter un texte illustré puis une phrase et remettre les mots en ordre. |
+| Je mémorise | V48, V40 | Écrire dix mots sous la dictée, puis rédiger une phrase pour chacun de quatre autres mots, si la sélection le permet. |
 | Je vérifie (sur demande) | V50 | Indiquer ce qui est acquis, choisir deux mots à reprendre et formuler une phrase utile. |
 
-Les exercices de liaison exigent au moins deux éléments. Les articles, les accords et les transformations sont proposés seulement pour des formes connues. Dans *Comparer deux offres*, on travaille le pluriel des appareils. Dans *Acheter en magasin*, la présence de « la vendeuse » permet aussi de passer d’un genre à l’autre.
+Les exercices de liaison exigent au moins deux éléments. Les articles, les accords et les transformations sont proposés seulement pour des formes connues. Dans *Comparer deux offres*, on travaille le pluriel des appareils. Dans *Changer de métier*, les professions permettent de passer du masculin au féminin et du féminin au masculin.
 
-La banque complète d’un sous-thème contient entre 15 et 36 mots. Au-delà de 15, les fiches sont réparties en plusieurs groupes. Après génération, modifier le lexique de départ met à jour les exercices qui lui sont encore liés. Modifier les mots d’un seul exercice le détache de cette liste.
+La banque complète d’un sous-thème contient 15 ou 16 mots. Au-delà de 15, les fiches sont réparties en plusieurs groupes. Après génération, modifier le lexique de départ met à jour les exercices qui lui sont encore liés. Modifier les mots d’un seul exercice le détache de cette liste.
 
 ## Trois reprises pour mémoriser
 
-- **Premier cours** · En A2.11, montrer le couteau, l’assiette et le serveur. Faire prononcer et copier les mots, puis relier « le cou » et « teau ». En V11, proposer la première lettre si nécessaire.
+- **Premier cours** · En A2.11, montrer le couteau, l’assiette et le serveur. Faire prononcer et copier les mots, puis remettre « teau / le / cou » dans l’ordre. En V11, proposer la première lettre si nécessaire.
 - **Cours suivant** · Cacher les cartes. Dicter « le couteau » et « l’assiette », puis demander le pluriel. Vérifier séparément l’article et la terminaison dans « les couteaux ». En V36, retirer l’image au second passage.
 - **Une semaine plus tard** · En V49, choisir une autre des 20 variantes de texte. Chaque tirage utilise au plus huit mots de la sélection. Demander ensuite, sans modèle, une phrase qui indique au client le délai avant le service. Reprendre cette phrase en G14 puis fixer deux priorités en V50.
 
