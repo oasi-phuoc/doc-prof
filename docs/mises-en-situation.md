@@ -212,11 +212,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Préparer un avis de passage pour les voisins | Disponible |
 | | | Organiser la remise des clés au réparateur | Disponible |
 | | | Vérifier qui vient terminer un chantier | Disponible |
-| 3. Les pannes et les problèmes domestiques | Conjuguer prendre au présent | Décrire une fuite à la régie | Texte prêt |
-| | | Décider qui prend en charge une vitre cassée | Texte prêt |
-| | | Signaler au concierge les pièces sans chauffage | Texte prêt |
-| | | Faire une liste des défauts lors de l’entrée dans le logement | Texte prêt |
-| | | Prendre une photo utile et la décrire au dépanneur | Texte prêt |
+| 3. Les pannes et les problèmes domestiques | Conjuguer prendre au présent | Décrire une fuite à la régie | Disponible |
+| | | Décider qui prend en charge une vitre cassée | Disponible |
+| | | Signaler au concierge les pièces sans chauffage | Disponible |
+| | | Faire une liste des défauts lors de l’entrée dans le logement | Disponible |
+| | | Prendre une photo utile et la décrire au dépanneur | Disponible |
 
 ## A1 · Les règles à l’école et dans l’immeuble
 

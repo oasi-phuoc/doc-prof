@@ -156,6 +156,7 @@ def dialogue(text, voice, second, inverse, mixed, cast=None):
             words = words.replace("Et Kim,", "Et, Kime,").replace("peux écrire", "peu écrire")
             words = words.replace("la carte du groupe", "la carte, du groupe").replace("la carte ensemble", "la carte, ensemble")
             words = words.replace("moi samedi", "moi sameudi")
+            words = words.replace("Le sol de la cuisine", "Le [[sˈɔl]] de la cuisine")
         if cast:
             words = re.sub(r"\bLin\b", "Lyne", words).replace("Diaz", "Diaze")
             words = spoken(words).replace("À demain, Nora", "A demain, Nora")
