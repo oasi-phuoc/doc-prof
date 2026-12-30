@@ -48,7 +48,7 @@ La dernière colonne donne une consigne de transformation. Le corrigé contient 
 | A1.2 · Parenté | Mon oncle, ma tante, mes cousins | Employer mon devant une voyelle et mes au pluriel | Voici ma tante. → oncle |
 | A1.3 · Portrait | Les adjectifs avec être et avoir | Choisir être ou avoir pour décrire | Elle est grande. → Elles |
 | A1.4 · Date | Dire le jour, le mois et l’année | Distinguer le jour du mois et de l’année | Je pars en juin. → 3 juin |
-| A1.4 · Saisons | Au printemps, en été | Choisir la préposition de la saison | Je marche au printemps. → été |
+| A1.4 · Saisons | Au printemps, en été | Retrouver la saison et choisir au ou en | Je marche au printemps. → été |
 | A1.4 · Heure | Dire l’heure et fixer un rendez-vous | Accorder heure et annoncer un rendez-vous | Il est une heure. → deux |
 | A1.5 · Invitation | Inviter, accepter ou refuser | Mettre une invitation à la forme négative | Je suis libre. → non |
 | A1.5 · Buffet | Apporter et partager au présent | Conjuguer apporter et partager au présent | J’apporte une tarte. → Vous |
@@ -90,7 +90,7 @@ La dernière colonne donne une consigne de transformation. Le corrigé contient 
 | A1.14 · Pâtisseries | Choisir un dessert | Conjuguer préférer | Je préfère le flan. → Nous |
 | A1.14 · Recette | Exprimer une quantité | Élider de après une quantité | Un litre de lait. → eau |
 | A1.15 · Corps | Une partie, plusieurs parties | Mettre la partie du corps au pluriel | Je plie le genou. → pluriel |
-| A1.15 · Visage | Le nez, la bouche, les yeux | Passer de l’œil aux yeux | Je ferme l’œil. → pluriel |
+| A1.15 · Visage | Le nez, la bouche, les yeux | Choisir le, la, l’ ou les pour les parties du visage | Je ferme l’œil. → pluriel |
 | A1.16 · Douleur | Avoir mal au, à la, à l’, aux | Choisir au, à la, à l’ ou aux | J’ai mal au dos. → tête |
 | A1.16 · Consultation | Proposer un autre moment | Distinguer la personne et l’heure du rendez-vous | Je vais chez le médecin. → la dentiste |
 | A1.16 · Symptômes | Décrire ses symptômes | Choisir être ou avoir | J’ai de la fièvre. → malade |

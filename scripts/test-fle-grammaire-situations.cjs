@@ -392,7 +392,8 @@ test('A1 · la consigne fournit le sujet, le proche ou le repère de temps du co
   for (const c of cases('outilsBureau')) assert.ok(c.cue.includes('« '+c.full.split(' besoin ')[0]+' »'),c.id)
   for (const c of cases('tenue')) assert.ok(c.cue.includes('« '+c.full.split(' ')[0]+' »'),c.id)
   for (const c of cases('heureInvitation')) assert.ok(c.cue.includes(c.source.split(' à ').at(-1)),c.id)
-  for (const c of cases('saisons')) assert.ok(c.cue.includes(c.full.split(' ').at(-1)),c.id)
+  for (const c of get('grammaire/banks').situationBank('saisons',1).cases) assert.ok(c.cue.includes(c.full.split(' ').at(-1)),c.id)
+  for (const c of cases('saisons')) assert.ok(c.hint && c.cue.includes(c.hint) && c.cue.includes(c.full.slice(0,-c.answer.length-2)),c.id)
   for (const c of cases('boissons')) {
     assert.doesNotMatch(c.wrong+c.other,/sans de (de |du |des |une? )/,c.id)
   }

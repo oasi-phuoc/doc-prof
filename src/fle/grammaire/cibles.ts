@@ -27,7 +27,7 @@ const targets:[string,string,string][]=[
   ['inscription','le mot interrogatif','Le mot choisi demande le lieu, le moment ou la manière.'],
   ['dateInvitation','le mot devant la date','On emploie le pour une date précise et en pour le mois ou l’année.'],
   ['mois','le repère du calendrier','En introduit le mois seul. Le précède le jour d’une date précise.'],
-  ['saisons','le mot devant la saison','On dit au printemps, en été, en automne et en hiver.'],
+  ['saisons','la saison et le mot au ou en','Le repère de temps permet de choisir au printemps, en été, en automne ou en hiver.'],
   ['heureInvitation','le mot heure au bon nombre','Heure reste au singulier après une et prend un s à partir de deux.'],
   ['meteo','la forme du bulletin météo','Le phénomène annoncé détermine le choix entre il fait et il y a.'],
   ['a1-l10','la demande polie au magasin','Je voudrais et nous voudrions indiquent qui fait la demande.'],
@@ -44,7 +44,7 @@ const targets:[string,string,string][]=[
   ['viennoiseries','le pronom et la quantité','En remplace le produit. Le nombre reste après le verbe.'],
   ['patisseries','le verbe préférer','La forme de préférer correspond à la personne qui choisit.'],
   ['monCorps','la partie du corps au pluriel','Le nom et son déterminant indiquent plusieurs parties du corps.'],
-  ['monVisage','le groupe avec yeux','Le nom œil devient yeux au pluriel.'],
+  ['monVisage','le nom et son article','L’article correspond au nom indiqué. Vérifiez en particulier l’œil et les yeux.'],
   ['a1-l13','la forme après avoir mal','La partie du corps détermine au, à la, à l’ ou aux.'],
   ['blessures','le participe de tomber','Avec être, le participe de tomber s’accorde avec le sujet.'],
   ['consultation','la question sur le rendez-vous','Avec qui demande une personne. À quelle heure demande un horaire.'],
@@ -111,6 +111,8 @@ const byUnit = new Map(targets.flatMap(([units,focus,criterion])=>
 export function grammarTarget(unit:string,revision=2) {
   if (revision===1 && ['salsaA2','a2-l07'].includes(unit)) return {focus:'le pronom de lieu',criterion:'Y remplace le lieu et se place devant le verbe.'}
   if (revision===1 && ['orientationA2','a2-l20'].includes(unit)) return {focus:'le pronom qui reprend la quantité',criterion:'En remplace le nom et le nombre est conservé.'}
+  if (unit==='monVisage' && revision===1) return {focus:'le groupe avec yeux',criterion:'Le nom œil devient yeux au pluriel.'}
+  if (unit==='saisons' && revision===1) return {focus:'le mot devant la saison',criterion:'On dit au printemps, en été, en automne et en hiver.'}
   if (unit==='etatCivil' && revision===1) return {focus:'la situation de famille',criterion:'Le mot qui indique l’état civil s’accorde avec la personne.'}
   if (unit==='mois' && revision===1) return {focus:'le mot devant le mois',criterion:'En introduit le mois de l’événement.'}
   if (unit==='caractere' && revision===1) return {
