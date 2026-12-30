@@ -75,9 +75,9 @@ def book():
     return w
 
 
-if len(sys.argv) != 2:
+if len(sys.argv) not in (2, 3):
     raise SystemExit(
-        "node scripts/bilan-competences-fle.cjs | python3 scripts/bilan-competences-fle.py bilan.xlsx"
+        "node scripts/bilan-competences-fle.cjs | python3 scripts/bilan-competences-fle.py bilan.xlsx [suivi.xlsx]"
     )
 r = json.load(sys.stdin)
 lessons = r["data"]
@@ -443,3 +443,98 @@ s = make(
 )
 color(s, [6])
 w.save(Path(sys.argv[1]))
+
+def export_catalogue(path):
+    catalogue = r["catalogue"]
+    media = {x["id"]: x for x in r["media"]}
+    if len(media) != r["missions"] or len(catalogue) != total + 1:
+        raise ValueError("Inventaire des missions incomplet")
+    refs = {key: ([], []) for key in media}
+    for row in catalogue:
+        for key in row["missions"]:
+            levels, names = refs[key]
+            if row["level"] not in levels:
+                levels.append(row["level"])
+            if row["label"] not in names:
+                names.append(row["label"])
+
+    def complete(key):
+        return media[key]["illustrated"] and media[key]["audio"]
+
+    def mark(value):
+        return "Oui" if value else "À faire"
+
+    def coverage(key):
+        return f"{ready(lessons, key)} / {total}"
+
+    family = [x for x in lessons if x["unit"] in ("a1-l02", "parente", "etatCivil")]
+    family_ids = {m for row in family for m in row["missions"]}
+    missing = [[x["level"], x["label"], title] for x in catalogue for title in x["missing"]]
+    report = book()
+
+    def page(name, title, note, headers, widths, rows, freeze="C5"):
+        sheet = tab(report, name, title, note, headers, widths, rows, freeze)
+        sheet.page_setup.paperSize = sheet.PAPERSIZE_A4
+        sheet.oddFooter.center.text = "FLE   ·   &A     |     &P / &N"
+        return sheet
+
+    page(
+        "Bilan", "FLE   /   Suivi du catalogue",
+        f"{total} leçons de A1 à B1. La bibliothèque Communication B1 figure à part dans les onglets détaillés.",
+        ["Périmètre", "Nombre", "Comment lire cet indicateur"], [33, 23, 82],
+        [
+            ["Missions rédigées", len(media), "Chaque mission distincte compte une fois, même si plusieurs menus la proposent."],
+            ["Missions avec médias", f"{sum(map(complete, media))} / {len(media)}", "Huit visuels dédiés et un dialogue enregistré. L’onglet Missions distingue les deux contrôles."],
+            ["Famille A1", f"{sum(map(complete, family_ids))} / {len(family_ids)}", "Missions avec médias sur la famille, la situation familiale et la famille élargie."],
+            ["Lectures", coverage("ce"), "Au moins dix documents dans chacun des dix formats."],
+            ["Écriture", coverage("pe"), "Au moins dix situations, dix courriels et dix messages. Ce nombre porte sur les textes."],
+            ["Écoutes", coverage("co"), "Au moins dix documents dans chacun des sept genres, y compris les emprunts au catalogue."],
+            ["Textes sans piste", len(missing), "Textes de compréhension orale en attente d’un fichier. Les dialogues de mission sont comptés séparément."],
+            ["Voix provisoires", "70 %", "Voix de synthèse locales marquées pour remplacement par ElevenLabs."],
+            ["Seuil par format", 10, "Le vert indique au moins dix supports, l’orange entre un et neuf et le rose aucun."],
+        ], freeze="B5",
+    )
+    page(
+        "Famille", "A1   /   Les liens et la situation familiale",
+        "Documents et missions proposés dans chacun des trois sous-thèmes.",
+        ["Niveau", "Sous-thème", "Lectures", "Écriture", "Écoutes", "Missions", "Avec les médias", "Pistes CO à faire"],
+        [12, 36, 14, 14, 14, 15, 15, 16],
+        [[x["level"], x["label"], sum(x["ce"]), sum(x["pe"]), sum(x["co"]), len(x["missions"]),
+          sum(map(complete, x["missions"])), len(x["missing"])] for x in family],
+    )
+    for key, name, title in [
+        ("ce", "Lectures", "Compréhension écrite"),
+        ("pe", "Écriture", "Production écrite"),
+        ("co", "Écoutes", "Compréhension orale"),
+    ]:
+        labels = r["genres"][key]
+        sheet = page(
+            name, title + "   /   Par format",
+            "Un document partagé est compté dans chaque leçon concernée. La ligne Communication B1 porte sur sa banque propre, hors activités transversales.",
+            ["Niveau", "Sous-thème", *labels, "Total", "Formats à 10 ou plus"],
+            [12, 39] + [max(15, min(23, len(t))) for t in labels] + [11, 15],
+            [[x["level"], x["label"], *x[key], sum(x[key]), f"{sum(a >= 10 for a in x[key])} / {len(labels)}"] for x in catalogue],
+        )
+        for row in sheet.iter_rows(min_row=5, min_col=3, max_col=len(labels) + 2):
+            for c in row:
+                c.fill = PatternFill("solid", fgColor="DDF3E9" if c.value >= 10 else "FFF0CE" if c.value else "FCE3E2")
+    page(
+        "À enregistrer", "Compréhension orale   /   Enregistrements manquants",
+        "Textes de la banque sans fichier audio disponible.",
+        ["Niveau", "Sous-thème", "Texte à enregistrer"], [14, 44, 76], missing,
+    )
+    sheet = page(
+        "Missions", "Mises en situation   /   État des supports",
+        "Contrôle des huit illustrations et du fichier audio de chaque mission. La validation pédagogique reste distincte.",
+        ["Niveau", "Sous-thème", "Mission", "8 visuels", "Dialogue audio", "Identifiant"], [14, 37, 69, 15, 16, 35],
+        [[" / ".join(levels), " • ".join(names), media[k]["title"], mark(media[k]["illustrated"]),
+          mark(media[k]["audio"]), k] for k, (levels, names) in refs.items()],
+    )
+    for row in sheet.iter_rows(min_row=5, min_col=4, max_col=5):
+        for c in row:
+            c.fill = PatternFill("solid", fgColor="DDF3E9" if c.value == "Oui" else "FFF0CE")
+    report.save(path)
+
+
+if len(sys.argv) == 3:
+    export_catalogue(Path(sys.argv[2]))

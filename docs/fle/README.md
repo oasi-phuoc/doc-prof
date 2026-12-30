@@ -4,10 +4,10 @@ Le [cahier des charges des quatre compétences](cahier-des-charges-quatre-compet
 
 Le [tableau des quatre compétences](FLE-quatre-competences.xlsx) mesure les 85 sous-thèmes A1, les 55 sous-thèmes A2 et les 15 leçons B1. Le [suivi des missions](Suivi-FLE.xlsx) inclut aussi la bibliothèque transversale « Communication » de B1. Ce 156e accès sert à retrouver des supports existants et possède cinq missions propres. Il est exclu des quotas de documents par leçon.
 
-Pour actualiser le classeur à partir du générateur, exécuter cette commande à la racine du dépôt avec les dépendances Node du projet et Python 3 équipé d’openpyxl.
+Pour actualiser les deux classeurs avec le même relevé du générateur, exécuter cette commande à la racine du dépôt avec les dépendances Node du projet et Python 3 équipé d’openpyxl.
 
 ```sh
-node scripts/bilan-competences-fle.cjs | python3 scripts/bilan-competences-fle.py docs/fle/FLE-quatre-competences.xlsx
+node scripts/bilan-competences-fle.cjs | python3 scripts/bilan-competences-fle.py docs/fle/FLE-quatre-competences.xlsx docs/fle/Suivi-FLE.xlsx
 ```
 
 - Le déficit d’un format est la somme des écarts à dix dans chaque leçon, avec un minimum de zéro par leçon. Un surplus dans une autre leçon ne réduit pas cet écart.
