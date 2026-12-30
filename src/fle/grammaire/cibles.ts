@@ -25,7 +25,7 @@ const targets:[string,string,string][]=[
   ['devoirs','la question sur la durée ou le délai','Combien de temps demande une durée, pour quand une date limite.'],
   ['inscription','le mot interrogatif','Le mot choisi demande le lieu, le moment ou la manière.'],
   ['dateInvitation','le mot devant la date','On emploie le pour une date précise et en pour le mois ou l’année.'],
-  ['mois','le mot devant le mois','En introduit le mois de l’événement.'],
+  ['mois','le repère du calendrier','En introduit le mois seul. Le précède le jour d’une date précise.'],
   ['saisons','le mot devant la saison','On dit au printemps, en été, en automne et en hiver.'],
   ['heureInvitation','le mot heure au bon nombre','Heure reste au singulier après une et prend un s à partir de deux.'],
   ['meteo','la forme du bulletin météo','Le phénomène annoncé détermine le choix entre il fait et il y a.'],
@@ -108,6 +108,7 @@ const targets:[string,string,string][]=[
 const byUnit = new Map(targets.flatMap(([units,focus,criterion])=>
   units.split(' ').map(unit=>[unit,{focus,criterion}] as const)))
 export function grammarTarget(unit:string,revision=2) {
+  if (unit==='mois' && revision===1) return {focus:'le mot devant le mois',criterion:'En introduit le mois de l’événement.'}
   if (unit==='caractere' && revision===1) return {
     focus:'être ou avoir pour décrire la personne',
     criterion:'Être introduit un adjectif et avoir un nom de qualité.',

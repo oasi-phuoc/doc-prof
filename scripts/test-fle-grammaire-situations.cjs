@@ -56,7 +56,7 @@ test('Une situation compte une fois, même avec plusieurs présentations', () =>
     })
     for (const c of cases) {
       for (const field of ['source','full','prompt','change','reason','production']) {
-        assert.doesNotMatch(c[field], /undefined|NaN|\bne (allons|allez)\b|\bde une? /, c.id+' '+field)
+        assert.doesNotMatch(c[field], /undefined|NaN|\bne (allons|allez)\b|(?<!\p{L})de une? /u, c.id+' '+field)
       }
       assert.ok(!all.has(c.full), c.full)
       all.add(c.full)
@@ -387,5 +387,43 @@ test('A1 · la consigne fournit le sujet, le proche ou le repère de temps du co
   for (const c of cases('saisons')) assert.ok(c.cue.includes(c.full.split(' ').at(-1)),c.id)
   for (const c of cases('boissons')) {
     assert.doesNotMatch(c.wrong+c.other,/sans de (de |du |des |une? )/,c.id)
+  }
+})
+
+test('A1 · les calendriers et plans justifient plusieurs réponses distinctes et préservent les anciennes séries',()=>{
+  const {situationBank,grammarVersion}=get('grammaire/banks')
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  const patterns=get('entrainement/classes-grammaire.json')
+  for (const unit of ['mois','lieuxCulturels']) {
+    const legacy=situationBank(unit,1)
+    const current=situationBank(unit,2)
+    assert.equal(current,situationBanks.get(unit))
+    assert.deepEqual(grammarVersion(unit),{grammarRevision:2})
+    assert.equal(new Set(legacy.cases.map(c=>c.answer)).size,1)
+    assert.ok(new Set(current.cases.map(c=>c.answer.toLowerCase())).size>=4)
+    for (const c of current.cases) {
+      const tokens=grammarTokens(c.full,c.id)
+      assert.equal(patterns[c.id].length,tokens.length,c.id)
+      assert.ok(tokens.some(t=>t.category==='verbe'),c.id)
+      assert.doesNotMatch(c.source,/(?:^| )(à le |de le |de les |à les )/,c.id)
+      if (unit==='mois') {
+        assert.match(c.full,/(?: en | le [0-9]+ )[a-zéû]+\.$/,c.id)
+        assert.doesNotMatch(c.full,/Noël ouvre en janvier/)
+      } else {
+        assert.match(c.answer,/^ce(t|tte|s)?$/i)
+        assert.ok(c.reason.includes(c.answer.toLowerCase()),c.id)
+      }
+    }
+    const activity=fleTypes.find(t=>unitFor(t)===unit)
+    const block={topic:activity.topic,exerciseType:activity.id}
+    for(const revision of [1,2]) {
+      const options={part:'grammaire',grammarRevision:revision,draw:21}
+      const face=generateFle({...block,fleDossier:options},21).items[0].flePage.dossier
+      const first=ordered(situationBank(unit,revision).cases,21)[0]
+      const props={lesson:activity.lesson,face}
+      assert.ok(render(Dossier,props,false).includes(first.id))
+      assert.ok(render(Dossier,props,true).includes(first.full))
+      assert.equal(redrawDossier(options,7,0,undefined,unit).grammarRevision,2)
+    }
   }
 })

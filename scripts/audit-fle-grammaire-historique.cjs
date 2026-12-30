@@ -168,6 +168,8 @@ for(const [unit,id,label,next,why] of [
   ['outilsBureau','gram-ex-a3-nat-pluriel','Mettre une nationalité au pluriel','G053','Décrire le matériel du bureau. Le pluriel des nationalités relève de la leçon 1.'],
   ['outilsBureau','gram-ex-f7-curriculum-t','Accorder l’adjectif avec le nouveau nom','G053','Le matériel remplace les sujets généraux de l’ancienne série.'],
   ['caractere','theorie-avoir-qualite','Avoir et le nom d’une qualité','theorie-accord-qualite','Le lexique actif contient des adjectifs.'],
+  ['mois','mois/1','Ajouter en devant le mois','mois/2','La série donnait toujours la réponse « en ». La date, le mois seul et les changements de mois doivent être distingués.'],
+  ['lieuxCulturels','lieuxCulturels/1','Employer cet devant une voyelle','lieuxCulturels/2','La série donnait toujours « Cet ». Répartir les quatre démonstratifs dans les lieux du sous-thème.'],
   ['caractere','caractere/1','Le caractère avec être et avoir','caractere/2','Les situations de la révision 1 sont conservées uniquement pour les anciennes fiches.'],
 ]){
   const path=rows.find(row=>row[2]===unit).slice(0,4)
