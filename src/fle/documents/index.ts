@@ -1,3 +1,5 @@
+import { documents } from './lectures/support'
+import { salutations } from './lectures/salutations'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -21,9 +23,9 @@ export const labels = {
   news:'Bulletin d’information', announcement:'Annonce', story:'Récit et témoignage',
 }
 export type Genre = keyof typeof labels
-export type Layout = { genre:Genre, from?:string, to?:string, image?:[string,string] }
+export type Layout = { genre:Genre, from?:string, to?:string, thread?:boolean, image?:[string,string] }
 export type Assignment = Layout & { row:Ecrit }
-type Reading = Layout & { title:string, source:TcfCeExercise }
+export type Reading = Layout & { title:string, source:Pick<TcfCeExercise,'id'|'questions'> & {support:{texte:string}} }
 type Group = {units:string, ids:string[]}
 
 // Les numéros du premier catalogue sont utilisés dans les fiches enregistrées.
@@ -68,7 +70,11 @@ function reply(id:string):Assignment {
     row:[email?.objet || doc.scene || doc.theme || 'Message reçu',text,text,consigne,reponse_modele,consigne,reponse_modele]}
 }
 
-const readingList=linked(readings,reading)
+const selected=linked(readings,reading)
+const supplements:Record<string,Reading[]> = {
+  salutations: documents('salutations',salutations),
+}
+const readingList=(unit:string)=>selected(unit).concat(supplements[unit] ?? [])
 const writingList=linked(replies,reply)
 const assignments:Record<string,Assignment[]>={salutations:greetings,metiers:occupations,...introductions,...descriptionTasks,...timeTasks,...invitationTasks,...homeTasks,...correspondenceTasks}
 const additions=(unit:string)=>[...writingList(unit),...(assignments[unit] ?? [])]

@@ -7,6 +7,15 @@ export function Document({layout,title,text,children,attachment}:{
   layout:Layout, title:string, text:string, children:ReactNode, attachment?:ReactNode
 }) {
   const {genre,from,to}=layout
+  if ((genre==='situation' || genre==='dialogue') && layout.image) {
+    return <p className="fd-note fd-text" data-format={genre}>
+      <img className="fd-reading-scene" src={layout.image[0]} alt={layout.image[1]}/>
+      {genre==='situation' ? text : <span className="gs-speakers">{text.split('\n').map((line,i)=>{
+        const [speaker,words]=line.split(' — ')
+        return <span key={i}><b>{speaker}</b><span>–</span><span>{words}</span></span>
+      })}</span>}
+    </p>
+  }
   if (genre==='situation' || genre==='dialogue') return <p className="fd-note fd-text">{children}</p>
   const subject=title.replace(/^[^·]+ · /,'')
   const body=(text.startsWith('De '+from+'\n') || text.startsWith('À '+to+'\n')
@@ -22,7 +31,11 @@ export function Document({layout,title,text,children,attachment}:{
       <div className="fd-body">{attachment}{body}</div>
     </> : genre==='sms' ? <>
       <div className="fd-bar"><span aria-hidden="true">‹</span><b>{from || 'Messages'}</b><span aria-hidden="true">⋮</span></div>
-      <div className="fd-bubble">{attachment}{body}</div>
+      {layout.thread ? body.split('\n').map((message,i)=>
+        <div key={i} className="fd-bubble" data-outgoing={i%2===1}>
+          <b>{i%2 ? 'Moi' : from}</b>　{message}
+        </div>
+      ) : <div className="fd-bubble">{attachment}{body}</div>}
       <div className="fd-reply" aria-hidden="true">＋　 Message <span>➤</span></div>
     </> : <>
       <div className="fd-masthead">{labels[genre]}</div>

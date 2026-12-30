@@ -1,3 +1,4 @@
+import { writingImage } from '../ecriture/a1/illustrations'
 import { monthImages } from '../ecriture/a1/mois'
 import { Document } from '../documents/Document'
 import { extraReading, extraWriting, labels, originalLayout } from '../documents'
@@ -72,7 +73,8 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
   // Certaines PE ont un support indépendant de la lecture du même numéro.
   const linked = writing && readingBank(unit)?.[index]?.[0] === writing[0]
   const monthImage=writing && unit==='mois' ? monthImages[writing[0]] : undefined
-  const illustration = task ? task.image : other ? undefined : monthImage ? monthImage : unit==='salutations' ? greetingArt(index) : source && (document || linked) && readingScene(source[0])
+  const picture = writing && (monthImage ?? writingImage(unit, writing[0]))
+  const illustration = task ? task.image : other ? undefined : picture ? picture : unit==='salutations' ? greetingArt(index) : source && (document || linked) && readingScene(source[0])
   const advanced = options.advanced
   const scene = source || other ? undefined : production(scenarios(unit)[index],advanced)
   const title = other?.title ?? source?.[0] ?? scene!.title

@@ -73,9 +73,25 @@ for (const unit of units) {
     })
   }
 }
-for (const unit of ['salutations','identite','nationalites','metiers','descriptionLieu','portrait','caractere','dateInvitation','mois','saisons','heureInvitation','a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','voisinage','animaux']) {
+for (const unit of ['salutations','identite','nationalites','metiers','descriptionLieu','portrait','caractere','dateInvitation','mois','saisons','heureInvitation','a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','voisinage','animaux','vieClasse']) {
   const items=writtenChoices(unit,'PE')
   for(const genre of ['situation','mail','sms'])assert.ok(items.filter(item=>item.genre===genre).length>=10,unit+'/'+genre)
+}
+const {writingImage}=get('ecriture/a1/illustrations')
+for (const unit of ['vieClasse']) {
+  const images=new Set()
+  writtenChoices(unit,'PE').forEach(({title,genre},i)=>{
+    if(genre!=='situation') return
+    const image=writingImage(unit,title)
+    if(!image) return
+    const [src,alt]=image
+    assert.ok(alt.trim() && fs.existsSync(root+'/public'+src),title)
+    images.add(src)
+    for(const advanced of [false,true]) for(const correction of [false,true]){
+      assert.ok(render(unit,'PE',i,correction,advanced).includes(src),title)
+    }
+  })
+  assert.ok(images.size>=10,unit+' · situations illustrées')
 }
 assert.equal(mois.length,20)
 assert.equal(new Set(Object.values(monthImages).map(([src])=>src)).size,20)

@@ -77,3 +77,11 @@
   line-height:1.15;
 }
 .is-fle-page .doc-header ~ .fle-sheet-content .fle-scenario[data-document] .fq-stack .tcf-qcm-image-foot { gap:2px; }
+
+.fd-document .fd-bubble[data-outgoing] { margin-block:1.5mm; padding:1.2mm 2mm; }
+.fd-document .fd-bubble[data-outgoing="true"] {
+  margin-inline:7mm 3mm;
+  background:#e1f1ff;
+  border-radius:3mm 0 3mm 3mm;
+}
+.fd-document .fd-bubble b { font-size:10pt; color:var(--accent); }
