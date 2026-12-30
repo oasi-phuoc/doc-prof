@@ -42,6 +42,7 @@ import { entreprise } from './lectures/entreprise'
 import { essayage } from './lectures/a1-l10'
 import { cadeaux } from './lectures/cadeaux'
 import { couleurs } from './lectures/couleurs'
+import { accessoires } from './lectures/accessoires'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -142,6 +143,7 @@ const supplements:Record<string,Support[]> = {
   'a1-l10': essayage,
   cadeaux,
   couleurs,
+  accessoires,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)
