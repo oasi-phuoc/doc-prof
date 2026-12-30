@@ -1,4 +1,4 @@
-import type { Variantes } from './variantes-a1'
+import type { Variantes } from './variantes'
 
 export const voyagesLoisirs: Variantes = {
   G090: [

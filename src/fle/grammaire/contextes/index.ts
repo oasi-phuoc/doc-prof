@@ -3,7 +3,7 @@ import { series } from '../../comprehension/practice'
 import { picked } from '../../comprehension/questions'
 import type { Options } from '../../dossier/parcours'
 import objectives from './objectifs.json'
-import { variantesA1 } from './variantes-a1'
+import { variantes } from './variantes'
 
 const formats: Record<string, string> = {
   T04:'Compléter la phrase', T05:'Conjuguer le verbe', T06:'Retrouver l’ordre des mots',
@@ -39,7 +39,7 @@ function tasks(o:Objective):Task[] {
   return [
     {id:o.id+'-A', title:formats[o.format], prompt, answer, note},
     {id:o.id+'-B', title, prompt:other, answer:model, note:reason},
-    ...(variantesA1[o.id] ?? []).map(([title,prompt,answer,note],i)=>({
+    ...(variantes[o.id] ?? []).map(([title,prompt,answer,note],i)=>({
       id:o.id+'-'+(i+3),title,prompt,answer,note,
     })),
   ]

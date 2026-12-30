@@ -1,0 +1,13 @@
+import { variantesA1 } from './variantes-a1'
+import { achatsLocation } from './variantes-achats-location'
+
+export type Variantes = Record<string, [titre: string, consigne: string, corrige: string, explication: string][]>
+
+export const variantesA2: Variantes = {
+  ...achatsLocation,
+}
+
+export const variantes: Variantes = {
+  ...variantesA1,
+  ...variantesA2,
+}

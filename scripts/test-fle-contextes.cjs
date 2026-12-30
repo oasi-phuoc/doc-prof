@@ -17,7 +17,7 @@ const {contextItems} = get('fle/grammaire/contextes')
 const {ContextSheet} = get('fle/grammaire/contextes/ContextSheet')
 const {practicePool,withPractice} = get('fle/comprehension/practice-pool')
 const goals = get('fle/grammaire/contextes/objectifs.json')
-const {variantesA1} = get('fle/grammaire/contextes/variantes-a1')
+const {variantes} = get('fle/grammaire/contextes/variantes')
 
 function lesson(topic,unit='') {
   const activity=fleTypes.find(t=>t.topic===topic && unitFor(t)===unit)
@@ -58,7 +58,7 @@ test('A1 à B1 · 191 objectifs indépendants dans les 155 sous-thèmes et leço
         assert.equal(stepTitle(face),title)
         const pool=practicePool(activity.lesson,face)
         assert.deepEqual(pool.defaults,[0,1])
-        assert.equal(pool.questions.length,2+(variantesA1[id]?.length??0))
+        assert.equal(pool.questions.length,2+(variantes[id]?.length??0))
         assert.ok(!banks.has(pool.key))
         banks.add(pool.key)
         seen.add(face.unit)
@@ -88,7 +88,7 @@ test('A1 à B1 · 191 objectifs indépendants dans les 155 sous-thèmes et leço
   assert.deepEqual(totals,{'fle-a1':103,'fle-a2':66,'fle-b1':22})
   assert.equal(seen.size,155)
   assert.equal(banks.size,191)
-  assert.equal(prompts.size,382+Object.values(variantesA1).flat().length)
+  assert.equal(prompts.size,382+Object.values(variantes).flat().length)
 })
 
 test('B1 · la bibliothèque propose des renvois aux 22 séries, sans recopier les banques',()=>{

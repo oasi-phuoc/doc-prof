@@ -1,3 +1,4 @@
+import type { Variantes } from './variantes'
 import { voyagesLoisirs } from './variantes-voyages-loisirs'
 import { pharmacieDeplacements } from './variantes-pharmacie-deplacements'
 import { repasSante } from './variantes-repas-sante'
@@ -6,7 +7,6 @@ import { logementEcole } from './variantes-logement-ecole'
 
 // L’ordre des situations est conservé pour les fiches enregistrées.
 // Ajouter les nouveaux cas à la fin du groupe de la notion correspondante.
-export type Variantes = Record<string, [titre: string, consigne: string, corrige: string, explication: string][]>
 
 export const variantesA1: Variantes = {
   // Faire connaissance • Les salutations

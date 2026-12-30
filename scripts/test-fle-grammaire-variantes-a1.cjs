@@ -5,6 +5,7 @@ const { createElement } = require('react')
 const { renderToStaticMarkup } = require('react-dom/server')
 const { root, load } = require('./gattegno-loader.cjs')
 const { variantesA1 } = load(root + '/src/fle/grammaire/contextes/variantes-a1')
+const { variantes, variantesA2 } = load(root + '/src/fle/grammaire/contextes/variantes')
 const { contextItems, contextPractice } = load(root + '/src/fle/grammaire/contextes')
 const { ContextSheet } = load(root + '/src/fle/grammaire/contextes/ContextSheet')
 
@@ -18,8 +19,13 @@ test('A1 · des salutations au concert, au moins dix cas par objectif', () => {
   }
 })
 
-test('Les séries A1 à partir des jours gardent les exemples A et B puis leurs huit variantes', () => {
-  for (const {id: context, unit, first, second} of objectifs.filter(o => o.id >= 'G019' && o.id <= 'G103')) {
+test('A2 · des achats au déménagement, dix cas par objectif', () => {
+  for (const {id} of objectifs.filter(o => o.bank.startsWith('GR-A2-') && o.id <= 'G116'))
+    assert.equal(variantesA2[id]?.length,8,id)
+})
+
+test('Les séries à partir des jours gardent les exemples A et B puis leurs huit variantes', () => {
+  for (const {id: context, unit, first, second} of objectifs.filter(o => o.id >= 'G019' && variantes[o.id])) {
     const options = {context, practiceQuantity:10}
     const cases = contextItems(options)
     assert.deepEqual(cases.map(t => t.id), ['A','B',3,4,5,6,7,8,9,10].map(s => context+'-'+s))
@@ -67,8 +73,8 @@ test('Les variantes restent courtes, corrigées et distinctes sans les nombres n
   const titres = new Set()
   const normaliser = texte => mots(texte.replace(/\p{Lu}\p{Ll}+/gu, '#')).join(' ')
   const consignes = new Set(objectifs.flatMap(o => [normaliser(o.first[0]), normaliser(o.second[1])]))
-  for (const [code, cas] of Object.entries(variantesA1)) {
-    assert.ok(objectifs.some(o => o.id === code && o.bank.startsWith('GR-A1-')), code)
+  for (const [code, cas] of Object.entries(variantes)) {
+    assert.ok(objectifs.some(o => o.id === code && o.bank.startsWith(variantesA1[code] ? 'GR-A1-' : 'GR-A2-')), code)
     for (const ligne of cas) {
       assert.equal(ligne.length, 4, code)
       const [titre, consigne, corrige, explication] = ligne
@@ -89,7 +95,7 @@ test('Les variantes restent courtes, corrigées et distinctes sans les nombres n
 })
 
 test('Chaque étiquette contient des mots et les signes de ponctuation restent attachés', () => {
-  for (const [titre, consigne, corrige] of Object.values(variantesA1).flat()) {
+  for (const [titre, consigne, corrige] of Object.values(variantes).flat()) {
     const etiquettes = Array.from(consigne.matchAll(/\[([^\]]+)\]/gu), x => x[1])
     assert.equal(etiquettes.length, consigne.split('[').length - 1, titre)
     assert.equal(etiquettes.length, consigne.split(']').length - 1, titre)
@@ -180,4 +186,15 @@ test('Voyages et loisirs au niveau A1, destinations, activités et démonstratif
   for (const cas of [variantesA1.G100,variantesA1.G101,variantesA1.G102,variantesA1.G103])
     for (const [, , réponse] of cas)
       assert.doesNotMatch(réponse, /\b(?:ce (?:atelier|artiste|exposition)|cet (?:cinéma|concert|entrée)|cette (?:atelier|événement)|ces artiste\b)/iu)
+})
+
+test('A2 · accord des couleurs et du mot nouveau, place de la négation au futur proche', () => {
+  for (const [, , réponse] of variantesA2.G105)
+    assert.doesNotMatch(réponse, /(?:oranges|marrons|marronne|lampes vert\b)/iu)
+  for (const [, , réponse] of variantesA2.G108)
+    assert.doesNotMatch(réponse, /nouveau (?:ordinateur|écran|horaire)|nouvel (?:câble|chargeur|facture)/iu)
+  for (const [, , réponse] of variantesA2.G116) {
+    assert.match(réponse, /(?:n’all(?:ons|ez)|ne va(?:is|s)?|ne vont) pas /iu)
+    assert.doesNotMatch(réponse, /(?:va|allons|allez) ne pas /iu)
+  }
 })
