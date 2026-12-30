@@ -54,16 +54,25 @@ export function WorkshopActivity({lesson,readPage,activity,correction}:Props) {
         <Lines count={2} answer={correction && writing.draft[1]}/>
       </Task>
       <Task n={2} title={writing.title ?? 'Je complète la fiche'}>
-        <p>{writing.map ? 'Repérez les pays sur la carte. Notez le nombre de fiches pour chaque pays.' : 'Utilisez les informations du personnage.'}</p>
-        <div className={writing.map ? 'fide-map-task' : undefined}>
-          {writing.map && <div className="fide-map">
-            <img src={'/lib/images/'+writing.map.image+'.webp'} alt={writing.map.alt}/>
-            {writing.map.markers.map(([label,x,y])=>
-              <b key={label} style={{left:x+'%',top:y+'%'}}>{label}</b>)}
-          </div>}
-          <div className="fide-fields">{writing.fields.map(([label,value])=>
-            <div key={label}><b>{label}</b><Lines answer={correction && value}/></div>)}</div>
-        </div>
+        {writing.plan ? <>
+          <p>{writing.plan.instruction}</p>
+          <div className="fide-floor-plan" aria-label="Plan du logement" role="group">
+            {writing.plan.rooms.map((room,index)=><div key={room} className={correction?'fd-key':undefined}>
+              {correction ? room : <span>{index+1}</span>}
+            </div>)}
+          </div>
+        </> : <>
+          <p>{writing.map ? 'Repérez les pays sur la carte. Notez le nombre de fiches pour chaque pays.' : 'Utilisez les informations du personnage.'}</p>
+          <div className={writing.map ? 'fide-map-task' : undefined}>
+            {writing.map && <div className="fide-map">
+              <img src={'/lib/images/'+writing.map.image+'.webp'} alt={writing.map.alt}/>
+              {writing.map.markers.map(([label,x,y])=>
+                <b key={label} style={{left:x+'%',top:y+'%'}}>{label}</b>)}
+            </div>}
+            <div className="fide-fields">{writing.fields.map(([label,value])=>
+              <div key={label}><b>{label}</b><Lines answer={correction && value}/></div>)}</div>
+          </div>
+        </>}
       </Task>
       <Task n={3} title={writing.taskTitle ?? 'J’écris un message'}>
         <p>{writing.task[0]}</p>

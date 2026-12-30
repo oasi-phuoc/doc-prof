@@ -126,3 +126,20 @@
 .is-fle-page .fle-sheet-content .fide[data-fide="language"] { gap:2mm; font-size:12.5pt; line-height:1.25; }
 .is-fle-page .doc-header ~ .fle-sheet-content .fide[data-fide="story"] { gap:2mm; font-size:12pt; line-height:1.23; }
 .is-fle-page .doc-header ~ .fle-sheet-content .fide-grid img { height:33mm; }
+
+/* Croquis de Farah, de gauche à droite puis le balcon devant le salon. */
+.fide .fide-floor-plan {
+  display:grid;
+  grid-template-columns:1fr 1.5fr 1fr 1fr;
+  grid-template-rows:25mm 15mm;
+  margin-top:3mm;
+}
+.fide .fide-floor-plan > div {
+  display:grid;
+  place-items:center;
+  border:.4mm solid #25384c;
+  text-align:center;
+  margin:0 0 -.4mm -.4mm;
+}
+.fide .fide-floor-plan > div:last-child { grid-column:2; border-style:dashed; border-top-style:solid; }
+.fide .fide-floor-plan span { justify-self:start; align-self:start; padding:1mm 2mm; }

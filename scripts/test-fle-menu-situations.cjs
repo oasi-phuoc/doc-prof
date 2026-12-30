@@ -18,7 +18,7 @@ const { twistsFor, selectedTwist } = load(root + '/src/fle/fide/variants')
 const checked = new Set()
 const { ateliersPersonnalises } = load(root + '/src/fle/fide/ateliersPersonnalises')
 const { localMissions } = load(root + '/src/fle/voix-provisoires')
-const reviewed = [...ready.buffet,...ready.adresse,...ready.logements]
+const reviewed = [...ready.buffet,...ready.adresse,...ready.logements,...ready['a1-l04']]
 assert.deepEqual(Object.keys(ateliersPersonnalises),reviewed)
 for(const id of reviewed){
   const workshop=ateliersPersonnalises[id]
@@ -215,6 +215,15 @@ for (const type of fleTypes) {
           }
         }
         const writing=sequence.indexOf('writing')
+        const plan=lesson.writing.plan
+        if (id==='atelier-a1-l04-2') {
+          assert.deepEqual(plan.rooms,['La cuisine','Le salon','La chambre','La salle de bains','Le balcon'])
+          assert.ok(printed[writing].includes('class="fide-floor-plan"'))
+          for (const [index,room] of plan.rooms.entries()) {
+            assert.ok(printed[writing].includes('<span>'+(index+1)+'</span>'))
+            if(withCorrections)assert.ok(printed[student+writing].includes('class="fd-key">'+room+'</div>'))
+          }
+        }
         const map=lesson.writing.map
         if (map) {
           assert.ok(printed[writing].includes('/lib/images/'+map.image+'.webp'),id)

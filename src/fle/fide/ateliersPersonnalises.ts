@@ -1,5 +1,6 @@
 import { adresse } from './adresse'
 import { logements } from './logements'
+import { pieces } from './pieces'
 import { buffet } from './buffet'
 import type { Twist } from './imprevus'
 import type { Workshop } from './workshop'
@@ -12,4 +13,4 @@ export type Atelier = Omit<Workshop, 'listen' | 'scenes' | 'firstClue' | 'reuse'
   events:[label:string,second:Twist,third:Twist]
 }
 
-export const ateliersPersonnalises = { ...buffet, ...adresse, ...logements }
+export const ateliersPersonnalises = { ...buffet, ...adresse, ...logements, ...pieces }

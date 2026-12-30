@@ -32,7 +32,7 @@ export function CoursePlan({id,index,variant,support}:{id:Situation,index:number
       <section><h3>Support d’écoute · feuille {activities[id].indexOf('listening')+1}</h3>
         <p>{localMissions.has(id) ? 'Utiliser le QR de la feuille ou lire deux fois sans dire les noms des rôles.' :
           'Lire sans annoncer les noms ni les indications entre crochets.'} {support==='guided'
-          ? 'Relire avec des pauses. Accepter le pointage et les réponses orales. Répéter les mots utiles de la feuille 2.'
+          ? 'Faire des pauses. Accepter un geste ou un mot. Répéter les mots de la feuille 2.'
           : support==='independent' ? 'Relire puis faire résumer la demande, sans phrase modèle.' : 'Laisser comparer les réponses, puis relire avec des pauses.'}</p>
       </section>
       <p className="fd-note">{listening.script}</p>
@@ -40,7 +40,7 @@ export function CoursePlan({id,index,variant,support}:{id:Situation,index:number
         {listening.dictation.join('　 /　 ')}</p>
       <section><h3>Observation individuelle · jeu de rôle</h3>
         <p>Nom ……………………………………………　 Date …………………………</p>
-        <p>Noter 1 dans la case du premier essai et 2 pour le second, sans modèle. Une demande de répétition spontanée compte comme une stratégie autonome.</p>
+        <p>Noter 1 pour le premier essai, 2 pour le second sans modèle. Demander de répéter est une stratégie autonome.</p>
       </section>
       <table><thead><tr><th>Indicateurs</th><th>Seul</th><th>Avec aide</th><th>À revoir</th></tr></thead>
         <tbody>{criteria.map(c=><tr key={c}><td>{c}</td><td/><td/><td/></tr>)}</tbody></table>

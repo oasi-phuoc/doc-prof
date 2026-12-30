@@ -192,11 +192,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Déposer une annonce de colocation | Disponible |
 | | | Trouver un hébergement accessible sans escalier | Disponible |
 | | | Demander une solution provisoire après un dégât des eaux | Disponible |
-| 3. Les pièces et l’extérieur | Accorder l’article défini et élider | Faire visiter son appartement à un colocataire | Texte prêt |
-| | | Dessiner le plan du logement décrit au téléphone | Texte prêt |
-| | | Choisir où installer le bureau partagé | Texte prêt |
-| | | Indiquer les pièces à nettoyer avant la remise des clés | Texte prêt |
-| | | Vérifier sur une annonce la présence d’un balcon et d’une cave | Texte prêt |
+| 3. Les pièces et l’extérieur | Accorder l’article défini et élider | Faire visiter son appartement à un colocataire | Disponible |
+| | | Dessiner le plan du logement décrit au téléphone | Disponible |
+| | | Choisir où installer le bureau partagé | Disponible |
+| | | Indiquer les pièces à nettoyer avant la remise des clés | Disponible |
+| | | Vérifier sur une annonce la présence d’un balcon et d’une cave | Disponible |
 
 ## A1 · Les pannes à la maison
 
