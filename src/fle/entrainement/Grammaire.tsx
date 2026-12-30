@@ -44,7 +44,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   const half = Math.floor(rows.length/2)
   const rowsForExercise: typeof rows = cases ? cases.map(c => [c.prompt,c.answer,c.wrong])
     : [1,3,6,8].includes(id) ? rows.slice(0,half) : [2,4,7,9].includes(id) ? rows.slice(half) : rows
-  const list = rowsForExercise.slice(0,quantity)
+  const list = cases ? rowsForExercise : rowsForExercise.slice(0,quantity).slice(offset,batch && offset+batch.length)
   if (id === 1) return <>
     {list.map(([q,a],i) => <div className="ft-line" key={i}>{cases?.[i].full ?? complete(q,a)}</div>)}</>
   if (id === 6) return <div className="fd-identity-lines">{list.map(([q,a],i)=>{
@@ -78,7 +78,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
     <p>{bank.action}</p>
     {cases.map(c => <Line key={c.id} long answer={key('Exemple · '+c.full)}>{c.cue}</Line>)}
   </>
-  if (id === 13) return <>{ordered(chapter.phrases,draw).slice(0,quantity ?? 3).map(([q,a],i) =>
+  if (id === 13) return <>{ordered(chapter.phrases,draw).slice(0,quantity ?? 3).slice(offset,batch && offset+batch.length).map(([q,a],i) =>
     <Line key={i} long answer={key(a)}>{q}</Line>)}</>
   if (id === 14) return <>{(cases || [{production:chapter.transfer,full:chapter.model}]).map((c,i)=>
     <div key={i} className="ft-production">

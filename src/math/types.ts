@@ -1596,7 +1596,8 @@ export type WorksheetDocument = {
 
 export type WorksheetBlock = {
   fleQuestionStart?: number
-  fleQuestionLimit?: { shown:number, requested:number }
+  fleSupport?: 'only' | 'after'
+  flePracticeRange?: import('@/fle/grammaire/questions').GrammarBatch
   geometryWorkshopPart?: 'figures' | 'clues'
   realMapPart?: 'map' | 'questions' | 'combined'
   realMapRotated?: boolean

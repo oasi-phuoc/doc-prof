@@ -89,7 +89,6 @@
 }
 .is-fle-page .doc-header ~ .fle-sheet-content .fle-activity.fide[data-fide="listening"] {
   --fle-body:12pt;
-  --fle-question-padding:8px;
   --fle-space:8px;
   font-size:12pt;
   line-height:1.25;

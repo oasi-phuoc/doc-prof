@@ -6,7 +6,8 @@ type Forms = {
   change?: (index:number, form:TcfTypeReponse)=>void
   questionStart?:number
   toggleBreak?:(before:number)=>void
-  truncated?:boolean
+  support?:'only'|'after'
+  manualStart?:boolean
   start:number
 }
 export const FleForms = createContext<Forms | undefined>(undefined)

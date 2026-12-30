@@ -57,7 +57,7 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
     </div>
   })}</div>
   if (id===49) {
-    const {title,opening,transition,paragraphs,answers,ending,bank} = cloze(face.unit,cards,draw,textIndex,Math.min(face.vocabularyBatch?.length ?? quantity ?? 8,cards.length,8))
+    const {title,opening,transition,paragraphs,answers,ending,bank} = cloze(face.unit,cards,draw,textIndex,Math.min(face.vocabularyBatch?.total ?? quantity ?? 8,cards.length,8))
     if(face.options.practice){
       const chosen=storyPractice(face.unit,cards,draw,face.options.training!).select(face.options.practice).slice(0,answers.length)
       const labels=mix(chosen.map(g=>g.label),draw+319)
@@ -68,18 +68,20 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
         bank[i]=labels[i]
       })
     }
+    const start=face.vocabularyBatch?.offset??0
+    const end=start+(face.vocabularyBatch?.length??answers.length)
     return <div className="va-story">
       <p><b>Choisissez</b> les mots. <b>Regardez</b> les articles pour écrire le singulier ou le pluriel.</p>
       <div className="va-bank">{bank.map((word,i)=><b key={i}>{word}</b>)}</div>
       <h3>{title}</h3>
-      <p>{opening}</p>
-      {paragraphs.map((lines,i)=><p key={i}>{i===1 && transition && <>{transition} </>}{lines.map(({before,after,index,image},j)=>
+      {!start && <p>{opening}</p>}
+      {paragraphs.map(lines=>lines.filter(g=>g.index>=start && g.index<end)).map((lines,i)=>lines.length>0 && <p key={i}>{i===1 && lines[0]===paragraphs[1][0] && transition && <>{transition} </>}{lines.map(({before,after,index,image},j)=>
         <span key={j}>{before}<span className="va-gap">
           <strong>({index+1})</strong>
           {image && <img src={image} alt=""/>}
           <span className="fle-blank">{key(answers[index])}</span>
         </span>{after} </span>)}</p>)}
-      <p>{ending}</p>
+      {end>=answers.length && <p>{ending}</p>}
     </div>
   }
   if (id===5) return <div className="va-copy">{rows.map((c,i)=><div key={i}>

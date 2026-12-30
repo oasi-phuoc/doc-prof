@@ -3,6 +3,8 @@ import { GoodForm } from '../grammaire/GoodForm'
 import { Consigne } from '../entrainement/Consigne'
 import { Choices } from '../grammaire/Choices'
 import { libelleMot } from '../vocabulaire/articles'
+import { useContext } from 'react'
+import { FleForms } from '../comprehension/forms'
 import { FleQuestions } from '../comprehension/QuestionList'
 import recordings from './recordings.json'
 import { Ecoute } from '../dossier/Ecoute'
@@ -37,6 +39,7 @@ const familyContext: Record<string, string> = {
 }
 
 function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean }) {
+  const offset=useContext(FleForms)?.questionStart??0
   const { images, pairs, practiceRows, pictureOptions, questionRow, casesFor } = bankOf(draw)
   const other = !['fle-a1-l01','fle-a1-l10'].includes(draw.topic)
   const shopping = draw.topic === 'fle-a1-l10'
@@ -111,17 +114,17 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
       })}</div>
     </Part>
     <Part title="Lisez les phrases. Retrouvez le mot de chaque image.">
-      {rows.map((i, n) => <p key={i}>{n + 1}. {images[i]!.sentence}</p>)}
+      {rows.map((i, n) => <p key={i}>{offset + n + 1}. {images[i]!.sentence}</p>)}
     </Part>
     <Part title="Cachez les mots. Écrivez le mot de chaque image.">
-      {rows.map((i, n) => <p className="fle-label-line" key={i}>{n + 1}. {correction ? libelleMot(images[i]!.word) : <span />}</p>)}
+      {rows.map((i, n) => <p className="fle-label-line" key={i}>{offset + n + 1}. {correction ? libelleMot(images[i]!.word) : <span />}</p>)}
     </Part>
     <Part title="À deux"><p>Choisissez une image. {other ? 'Décrivez ce que vous voyez.' : shopping ? 'Faites une demande avec « Je voudrais » ou « Pourriez-vous ».' : 'Faites une phrase avec « être » ou « avoir ».'} Votre partenaire montre l’image.</p></Part>
   </>
   if (exercise === 'scenes' || exercise === 'images') return <>
     {draw.topic === 'fle-a1-l02' && rows.some(i => i < 20) && <p>Pour les liens de famille, utilisez l’album de Mila.</p>}
     <p className="fle-instruction"><b>Cochez</b> l’image qui correspond {exercise === 'images' ? 'au mot.' : 'à la phrase.'}</p>
-    {rows.map((i, n) => <Part key={i} title={`${n + 1}. ${prompts[i]}` +
+    {rows.map((i, n) => <Part key={i} title={`${offset + n + 1}. ${prompts[i]}` +
       (draw.topic === 'fle-a1-l02' && familyContext[prompts[i]] ? ' ' + familyContext[prompts[i]] : '')}>
       <div className="fle-pictures">{pictureOptions(draw, i).map(option => <figure key={option.word}>
         {illustration(option)}
@@ -132,8 +135,8 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
   if (exercise==='text' && (pairs || !shopping && !other)) return <>
     <Consigne text="Choisissez la bonne forme et réécrivez la phrase."/>
     <div className="fd-good-forms">{rows.map((i,n)=>{
-      const {prompt,options,answer}=choices(questionRow(draw,i),Math.abs(seed)+n)
-      return <GoodForm key={i} number={n+1} prompt={prompt!} words={options} answer={answer!}
+      const {prompt,options,answer}=choices(questionRow(draw,i),Math.abs(seed)+offset+n)
+      return <GoodForm key={i} number={offset+n+1} prompt={prompt!} words={options} answer={answer!}
         correction={correction} reason={cases?.[i].reason}/>
     })}</div>
   </>
@@ -147,8 +150,8 @@ function ShortExercises({ draw, correction }: { draw: Draw; correction: boolean 
     <p>{write ? <><b>Complétez</b> puis <b>écrivez</b> chaque phrase en entier.</>
       : <><b>Cochez</b> {dialogue ? 'la réponse adaptée.' : pairs ? 'le mot qui convient.' : shopping || other ? 'la bonne réponse.' : 'la bonne forme du verbe.'}</>}</p>
     {rows.map((i, n) => {
-      const { prompt, options, answer } = choices(questionRow(draw, i), Math.abs(seed) + n)
-      return <Part key={i} title={`${n + 1}. ${prompt}`}>
+      const { prompt, options, answer } = choices(questionRow(draw, i), Math.abs(seed) + offset + n)
+      return <Part key={i} title={`${offset + n + 1}. ${prompt}`}>
         {write ? correction ? <p className="fle-solution">{prompt!.replace('…', pairs ? answer! + '.' : answer!).replace(/’ +/g, '’')}</p> : <Lines count={2} />
           : <div className="fle-options">{options.map(option => <p key={option}>
             {option}<AnswerBox checked={correction && answer===option}/>

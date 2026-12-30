@@ -99,7 +99,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   if (unit === 'salutations') {
     if (part==='CO') return frame(<GreetingListening seed={options.draw} correction={correction}/>)
     if (options.greeting) return <Salutations practice={options.practice} page={options.greeting} correction={correction}
-      seed={options.draw} selection={options.questions} quantity={options.practiceQuantity} index={index}/>
+      seed={options.draw} selection={options.questions} offset={face.grammarBatch?.offset} quantity={face.grammarBatch?.length??options.practiceQuantity} index={index}/>
     if (face.session) return <VocabulaireA1 face={face} cards={words.map(describe)} correction={correction} exerciseNumbers={exerciseNumbers}/>
     return frame(<GreetingSheet face={face} words={words} lexiconHeading={lexiconHeading}/>)
   }
@@ -138,7 +138,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
         grammar={objectives.get(unit)?.goal ?? grammar} phrases={phrases}/>
       case 'lexique': return <Lexicon face={face} words={words} lexiconHeading={lexiconHeading}/>
       case 'vocabulaire':
-        if (face.practice && (face.adapted || (draw && lesson.level !== 'A2'))) return <SelectedPractice words={words}
+        if (face.practice && (face.adapted || (draw && lesson.level !== 'A2'))) return <SelectedPractice range={face.vocabularyBatch} words={words}
           quiz={face.practice === 'task'} draw={draw} correction={correction}/>
         if (face.application) {
           if (isInvitationUnit(face.application)) return <InvitationTask unit={face.application} correction={correction}/>
@@ -152,7 +152,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
           </>
         }
         return !face.practice && list.length ? <>
-          <WordCards list={list} words={words} draw={draw} exercise correction={correction}/>
+          <WordCards range={face.vocabularyBatch} list={list} words={words} draw={draw} exercise correction={correction}/>
       </> : <>
         <p className="fle-instruction"><b>Lisez</b> chaque phrase et <b>écrivez</b> votre réponse.</p>
         <Questions rows={ordered(first!.practice, draw)} correction={correction}/>

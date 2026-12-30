@@ -241,8 +241,8 @@ export function ActivityLayoutSettings({ settings: p, showInstructionColors, vis
               onReset={activeBlock.columnPaddingPx == null ? undefined : () => updatePage({ columnPaddingPx: undefined })} />
           </div>}
           {fle && <div className="settings-section">
-            <RangeSetting label="Espacement avant chaque question" min={0} max={QUESTION_PADDING_PX_MAX}
-              value={activeBlock.questionPaddingPx ?? flePadding(activeBlock.fleDossier)}
+            <RangeSetting label="Espacement après chaque question" min={0} max={QUESTION_PADDING_PX_MAX}
+              value={flePadding(activeBlock.questionPaddingPx)}
               onChange={questionPaddingPx => updatePage({questionPaddingPx})}
               onReset={activeBlock.questionPaddingPx == null ? undefined : () => updatePage({questionPaddingPx:undefined})}/>
           </div>}
