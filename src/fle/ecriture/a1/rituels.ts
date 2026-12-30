@@ -157,7 +157,7 @@ export const rituels: Ecrit[] = [
   [
     "Le premier geste du chat",
     "Chaque matin, votre chat miaule à côté du lit. Vous vous levez pour lui donner à manger.",
-    "Votre chat miaule à 6 h 30. Vous lui donnez à manger dès votre réveil. Votre frère se lève à 7 h et pensez que le chat a encore faim. Vous voulez éviter deux repas.",
+    "Votre chat miaule à 6 h 30. Vous lui donnez à manger dès votre réveil. Votre frère se lève à 7 h et pense que le chat a encore faim. Vous voulez éviter deux repas.",
     "Racontez qui vous réveille le matin et ce que vous faites pour lui.",
     "Mon chat me réveille le matin. Je me lève et je lui donne à manger.",
     "Écrivez un rappel à votre frère. Donnez vos habitudes avec les deux heures et expliquez le geste à éviter.",
@@ -193,7 +193,7 @@ export const rituels: Ecrit[] = [
   [
     "Le défi du bus de 7 h 40",
     "Vous vous levez à 7 h 30 et vous ratez le bus de 7 h 40. Demain, vous voulez vous lever plus tôt.",
-    "Vous devez partir de chez vous à 7 h 30 pour avoir le bus. Il vous faut trente minutes pour vous préparer. Vous règlez votre réveil à 7 h 15 et vous partez souvent en retard.",
+    "Vous devez partir de chez vous à 7 h 30 pour avoir le bus. Il vous faut trente minutes pour vous préparer. Vous réglez votre réveil à 7 h 15 et vous partez souvent en retard.",
     "Choisissez une nouvelle heure de lever et indiquez pourquoi vous changez.",
     "Demain, je me lève à 7 h pour prendre le bus de 7 h 40.",
     "Calculez l’heure de lever la plus tardive. Expliquez pourquoi 7 h 15 est trop tard et notez votre nouveau réglage.",
@@ -219,7 +219,7 @@ export const rituels: Ecrit[] = [
   ],
   [
     "Le rituel préféré du groupe",
-    "Dans votre groupe, chacun raconte un geste du soir qu’il aime. Vous choisissez le tien.",
+    "Dans votre groupe, chacun raconte un geste du soir qu’il aime. Vous choisissez le vôtre.",
     "Deux personnes ont proposé leurs habitudes. Fatima se prépare une tisane. Petro se promène avant de rentrer. Le groupe veut connaître votre préférence et la raison de votre choix.",
     "Écrivez une phrase sur votre moment préféré avant de vous coucher.",
     "J’aime écouter une histoire avant de me coucher.",

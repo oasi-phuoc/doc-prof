@@ -31,7 +31,7 @@ export const tempsJournee: Ecrit[] = [
   [
     "Deux façons de dire huit heures",
     "Une amie vous propose un appel à huit heures. Vous ne savez pas si c’est le matin ou le soir.",
-    "Une amie a écrit « à huit heures ». À 8 h, tu es dans le bus. À 20 h, tu es chez toi. Tu veux lui parler au calme.",
+    "Une amie a écrit « à huit heures ». À 8 h, vous êtes dans le bus. À 20 h, vous êtes chez vous. Vous voulez lui parler au calme.",
     "Posez une question pour faire préciser le moment de l’appel.",
     "Tu veux dire huit heures du matin ou huit heures du soir ?",
     "Vérifiez l’heure avec votre amie. Proposez celle qui vous convient en chiffres et expliquez votre choix.",
@@ -193,7 +193,7 @@ export const tempsJournee: Ecrit[] = [
   [
     "Une carte pour la radio",
     "La radio demande ce que les gens font à midi. Vous mangez dehors avec un collègue.",
-    "L’émission « À la même heure » demande de comparer le mercredi et le dimanche à midi. Le mercredi, tu manges un sandwich devant l’atelier. Le dimanche, tu cuisines en famille.",
+    "L’émission « À la même heure » demande de comparer le mercredi et le dimanche à midi. Le mercredi, vous mangez un sandwich devant l’atelier. Le dimanche, vous cuisinez en famille.",
     "Répondez à la radio avec le lieu, le moment et la personne qui est avec vous.",
     "À midi, je mange dehors avec un collègue.",
     "Écrivez votre petit texte pour la radio. Gardez la même heure et montrez ce qui change entre la semaine et le week-end.",
