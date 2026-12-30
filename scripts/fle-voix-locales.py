@@ -157,6 +157,7 @@ def dialogue(text, voice, second, inverse, mixed, cast=None):
             words = words.replace("la carte du groupe", "la carte, du groupe").replace("la carte ensemble", "la carte, ensemble")
             words = words.replace("moi samedi", "moi sameudi")
             words = words.replace("Le sol de la cuisine", "Le [[sˈɔl]] de la cuisine")
+            words = words.replace("grand bac gris", "grand [[bˈak]], gris").replace("Qui nettoie le premier étage", "[[kˈi]] nettoie le premier étage")
         if cast:
             words = re.sub(r"\bLin\b", "Lyne", words).replace("Diaz", "Diaze")
             words = spoken(words).replace("À demain, Nora", "A demain, Nora")

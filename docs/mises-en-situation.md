@@ -222,11 +222,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. L’immeuble | Donner une consigne avec vous | Trouver la buanderie et réserver un créneau | Texte prêt |
-| | | Indiquer le local à vélos à un locataire | Texte prêt |
-| | | Rédiger les consignes pour sortir les poubelles | Texte prêt |
-| | | Organiser le nettoyage de l’escalier | Texte prêt |
-| | | Expliquer comment ouvrir la porte avec l’interphone | Texte prêt |
+| 1. L’immeuble | Donner une consigne avec vous | Trouver la buanderie et réserver un créneau | Disponible |
+| | | Indiquer le local à vélos à un locataire | Disponible |
+| | | Rédiger les consignes pour sortir les poubelles | Disponible |
+| | | Organiser le nettoyage de l’escalier | Disponible |
+| | | Expliquer comment ouvrir la porte avec l’interphone | Disponible |
 | 2. Les qualités des voisins | Accorder une qualité et donner un conseil | Présenter un nouveau voisin à la concierge | Texte prêt |
 | | | Recommander une personne fiable pour garder les clés | Texte prêt |
 | | | Trouver un voisin patient pour aider un débutant | Texte prêt |
