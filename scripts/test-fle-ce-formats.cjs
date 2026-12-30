@@ -40,8 +40,10 @@ const firstIndex = {
   matieres:39,
   tenue:39,
   'a1-l11':39,
+  boissons:39,
 }
 const topics = {
+  boissons:/eau|café|jus|thé|infusion|tisane|boisson|sirop|chocolat|verre|lait|limonade|bouteille/iu,
   'a1-l11':/viande|végétarien|jambon|saucisse|steak|lardon|poulet/iu,
   tenue:/tenue|vêtement|habit|pantalon|jupe|robe|casquette|veste|chemise|chapeau|maillot|casque|chaussette|short|bonnet|gilet|manteau|sac|gants?|pyjama|pull|bouton|bottes?|foulard|lunettes?|chaussures?|blouse|sandales?|cravates?|costume|écharpe|baskets?|tablier|kimono|tee-shirt|jean|chaussure|badge/iu,
   matieres:/matière|laine|lin\b|toile|soie|cuir|coton|carton|tissu|papier|métal|verre|plastique|bois|velours|caoutchouc|feutre|polyester|daim/iu,
