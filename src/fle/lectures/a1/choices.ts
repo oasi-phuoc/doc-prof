@@ -87,6 +87,8 @@ const outings:Record<string,string> = {
   'une tarte':'desserts/tarte', 'la tarte':'desserts/tarte', 'une glace':'desserts/glace',
   'la glace':'desserts/glace', 'un biscuit':'desserts/biscuit',
   'la patinoire':'sports/patinage', 'la piscine':'ville/piscine', 'le cinéma':'ville/cinema',
+  'un casque':'/lib/images/grammaire/fle/parcours/a2-mot-casque',
+  'une luge':'/lib/images/tcf/co/qcm/ecoutes-a1/027-a-luge',
   'des patins':'sports/patinage', 'des skis':'sports/ski', 'un vélo':'transports/vélo',
   'un anniversaire':'temps-calendrier/anniversaire', 'un mariage':'/lib/images/grammaire/fle/famille/maries',
   'un départ':'voyage/depart', 'une naissance':'famille-personnes/bébé',
@@ -472,7 +474,7 @@ const signs:Record<string,string> = {
   'le jaune':'jaune', 'le vert':'vert', 'le bleu':'bleu', 'le rouge':'rouge',
   'deux':'2', 'un':'1', 'trois':'3', 'quatre':'4', 'cinq':'5',
   'rien':'0 chf', 'cinq francs':'5 chf', 'dix francs':'10 chf',
-  'à midi':'12 h', 'à dix heures':'10 h', 'à quatorze heures':'14 h',
+  'une heure':'60 minutes', 'à midi':'12 h', 'à dix heures':'10 h', 'à quatorze heures':'14 h',
 }
 
 const folder='/lib/images/grammaire/fle/lectures/a1/'

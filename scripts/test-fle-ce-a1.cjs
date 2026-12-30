@@ -6,6 +6,7 @@ const {a1Readings,illustratedReadings} = get('fle/lectures/a1/index')
 const {a1Choices} = get('fle/lectures/a1/choices')
 const {writingBank} = get('fle/ecriture/bank')
 const readings = Object.entries(a1Readings)
+const {writtenChoices}=get('fle/documents')
 const {redrawDossier} = get('fle/dossier/worksheet')
 const {selectionFor,comprehensionPicks,selectedFlePages}=get('components/generator/fle-selection')
 const {fleTypes} = get('fle/catalog')
@@ -20,7 +21,12 @@ test('CE A1 · 25 lectures et passage à la même situation écrite quand elle e
     const exerciseType = fleTypes.find(t=>t.topic===topic && unitFor(t)===unit).id
     const block = {...defaultPage(domain),topic,exerciseType,fleDossier:{part:'CE',scenario:24,advanced:true}}
     const menu = selectionFor(domain,block)
-    const picks=comprehensionPicks(menu,block,'CE')
+    const all=comprehensionPicks(menu,block,'CE')
+    const total=writtenChoices(unit,'CE').length
+    assert.equal(all.length,total,unit)
+    assert.deepEqual(all.map(p=>p.scenario).sort((a,b)=>a-b),Array.from({length:total},(_,i)=>i),unit)
+    // Les 25 situations de départ gardent leurs deux versions et leurs sept questions.
+    const picks=all.filter(p=>p.scenario<a1Readings[unit].length)
     assert.equal(picks.length,25)
     const generate = list=>selectedFlePages(domain,block,list,()=>({}))
     const pages=generate(picks.map(p=>({...p,format:"qcm_texte"})))
@@ -34,15 +40,15 @@ test('CE A1 · 25 lectures et passage à la même situation écrite quand elle e
     assert.equal(generate([{id:'PO'}])[0].fleDossier.scenario,undefined,unit)
     assert.equal(generate([{id:'PO',scenario:4}])[0].fleDossier.scenario,4,unit)
     const pe = generate([{id:'PE'}])[0].fleDossier
-    assert.equal(pe.scenario,writingBank(unit) ? 24 : 4)
+    assert.equal(pe.scenario,24 % writtenChoices(unit,'PE').length,unit)
     assert.equal(pe.advanced,true)
     const seen = new Set()
-    for(let seed=0;seed<60;seed++){
+    for(let seed=0;seed<total-1;seed++){
       const next=redrawDossier(pages[1].fleDossier,seed,2,undefined,unit)
-      assert.ok(next.scenario>0 && next.scenario<=24)
+      assert.ok(next.scenario>0 && next.scenario<total,unit)
       seen.add(next.scenario)
     }
-    assert.equal(seen.size,24)
+    assert.equal(seen.size,total-1,unit)
   }
 })
 
