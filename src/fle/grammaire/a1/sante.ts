@@ -132,20 +132,16 @@ export const health = [
                   ? 'à la'
                   : 'à l’'
         const rest = a === 'chez' ? where : where.replace(/^(la |le |les |l’)/, '')
-        const start = k
-          ? 'Pour ' +
-            action +
-            ', ' +
-            ['on va', 'tu vas', 'elle va', 'je vais', 'nous allons', 'vous allez', 'mes parents vont'][i % 7] +
-            ' '
-          : 'Je vais '
+        const actor = ['on va', 'tu vas', 'elle va', 'je vais', 'nous allons', 'vous allez', 'mes parents vont'][i % 7]
+        const start = k ? 'Pour ' + action + ', ' + actor + ' ' : 'Je vais '
         const end = k ? '.' : ' pour ' + action + '.'
         return task(
           start + '[' + a + ']' + (a === 'à l’' ? '' : ' ') + rest + end,
           ['chez', 'au', 'à la', 'aux', 'à l’'].filter((w) => w !== a),
           cap(action) + ' • ' + where,
           'Indiquez la destination. Utilisez aller.',
-          'Tu dois ' + action + '. Destination • ' + where + '. Où vas-tu ?',
+          k ? 'Pour ' + action + ' • ' + where + '. Comment indiquer le lieu avec « ' + actor + ' » ?'
+            : 'Tu dois ' + action + '. Destination • ' + where + '. Où vas-tu ?',
           undefined,
           'On dit « ' + join(a, rest) + ' ».',
         )
@@ -168,7 +164,7 @@ export const health = [
             ['Il fallent', 'Il dois'],
             start + action + '.',
             'Commencez par « Il ». Utilisez falloir.',
-            undefined,
+            '« ' + start + action + '. » Comment donner la règle à tout le monde avec falloir ?',
             'Falloir',
           )
         : task(
@@ -179,7 +175,7 @@ export const health = [
               .filter((w, j, a) => a.indexOf(w) === j),
             impersonal + action + '.',
             'Utilisez devoir avec « ' + people[p] + ' ».',
-            undefined,
+            '« ' + impersonal + action + '. » Comment dire cette obligation avec devoir et « ' + people[p] + ' » ?',
             'Devoir',
           )
     },
@@ -197,7 +193,7 @@ export const health = [
         quel.filter((w) => w !== quel[g]).map(cap),
         cap(name) + ' • ' + action,
         'Posez la question avec choisir et quel.',
-        undefined,
+        cap(name) + ' • ' + action + '. Comment demander conseil avec quel et choisir ?',
         undefined,
         'On demande « ' + quel[g] + ' ' + name + ' ».',
       )
@@ -222,7 +218,7 @@ export const health = [
           i % 2 ? ['Il y as', 'Il a y'] : ['Il y a pas des', 'Il ne a pas'],
           (i % 2 ? negative : positive) + tail,
           'Dites le contraire.',
-          undefined,
+          name + (i % 2 ? ' en stock. Comment annoncer sa présence ?' : ' en rupture. Comment signaler son absence ?'),
           i % 2 ? 'Disponible' : 'Absent',
         ),
       )
@@ -230,7 +226,7 @@ export const health = [
   ),
   series(
     'garde',
-    'Je dois appeler. Vous devez appeler. Après devoir, garde le verbe à l’infinitif.',
+    'Je dois appeler. Vous devez appeler. Après devoir, gardez le verbe à l’infinitif.',
     'Expliquez ce que vous devez faire.',
     pharmacy,
     (s, i) => conjugate(obligation, 'devoir', treatment(s, i), i),

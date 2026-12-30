@@ -117,14 +117,16 @@ function event(unit: string, actions: string[], recent: boolean) {
       marked,
       [wrong(b), alternative],
       subject + ' • ' + action,
-      change + (question ? ' Pose une question.' : ''),
+      change + (question ? ' Posez une question.' : ''),
       hint +
         ' • ' +
         subject.toLowerCase() +
         ' • ' +
         action +
         '. ' +
-        (question ? 'Quelle question poses-tu ?' : 'Que dis-tu ?'),
+        (question ? 'Quelle question poser sur cette action ?'
+          : past ? 'Comment annoncer cette action toute récente ?'
+            : no ? 'Comment confirmer que cette action est exclue ?' : 'Comment annoncer ce projet ?'),
       hint,
       'Avec « ' +
         subject.toLowerCase() +

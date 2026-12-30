@@ -97,7 +97,8 @@ function itinerary(row: string, i: number, unit: string) {
     ).filter((w) => w !== a),
     start + '• ' + country + end,
     'Ajoutez le mot qui indique ' + (inbound ? 'l’origine.' : 'la destination.'),
-    hint + ' • ' + country + '. ' + (inbound ? 'Bagage • ' + bag : 'Projet • ' + action) + '. Que dis-tu ?',
+    hint + ' • ' + country + '. ' + (inbound ? 'Bagage • ' + bag : 'Projet • ' + action) +
+      (unit === 'bagages' ? '. D’où vient ce bagage ?' : inbound ? '. De quel pays revient-on et que faut-il montrer ?' : '. Où va-t-on et pour quoi faire ?'),
     hint,
     'On dit « ' + join(a, country) + ' ».',
   )
@@ -211,6 +212,7 @@ export const trip = [
         ['du', 'de la', 'des'].filter((w) => w !== a),
         event + ' • ' + join(definite[d], name),
         'Ajoutez le lieu avec « ' + (i % 2 ? 'près' : 'au bord') + ' ».',
+        event + ' • ' + join(definite[d], name) + '. Comment préciser le lieu avec « ' + (i % 2 ? 'près' : 'au bord') + ' » ?',
       )
     },
   ),

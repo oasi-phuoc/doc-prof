@@ -65,7 +65,7 @@ export const culture = [
       ['du', 'de la', 'de l’'].filter((w) => w !== part[d]),
       start + '• ' + name + ' ' + end + '.',
       'Ajoutez du, de la ou de l’.',
-      undefined,
+      start + '• ' + name + ' ' + end + '. Comment nommer cette activité avec faire ?',
       undefined,
       'On dit « faire ' + join(part[d], name) + ' ».',
     )

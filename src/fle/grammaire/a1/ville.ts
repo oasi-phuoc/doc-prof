@@ -66,7 +66,7 @@ function question(row: string, request = false) {
     quel.map(cap).filter((w) => w !== a),
     request ? cap(end) + ' • ' + object : cap(object) + ' ' + end + '.',
     'Posez la question avec une forme de quel.',
-    undefined,
+    (request ? cap(end) + ' • ' + object : cap(object) + ' ' + end) + '. Quelle question commence par une forme de « quel » ?',
     undefined,
     'Avec « ' + object + ' », dites « ' + a + ' ' + name + ' ».',
   )
@@ -86,14 +86,14 @@ export const town = [
   series('lieuxVille', 'Dites au parc et à la gare.', 'Dites où vous allez pour faire cela.', errands, (s, i) => {
     const [tag, action] = s.split('*')
     const { name, d } = noun(tag)
-    const start =
-      'Pour ' + action + ', ' + ['je vais', 'vous allez', 'on va', 'nous allons', 'tu vas', 'elle va'][i % 6] + ' '
+    const person = ['je vais', 'vous allez', 'on va', 'nous allons', 'tu vas', 'elle va'][i % 6]
+    const start = 'Pour ' + action + ', ' + person + ' '
     return task(
       start + '[' + place[d] + '] ' + name + '.',
       [d ? 'au' : 'à la', 'à les'],
       cap(action) + ' • ' + join(definite[d], name),
       'Indiquez la destination avec aller.',
-      undefined,
+      cap(action) + ' • ' + join(definite[d], name) + '. Comment préciser le lieu avec « ' + person + ' » ?',
       undefined,
       'On dit « ' + join(place[d], name) + ' ».',
     )

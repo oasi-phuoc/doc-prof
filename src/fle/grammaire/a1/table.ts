@@ -70,7 +70,7 @@ function amount(s: string, i: number, recipe: boolean) {
     [a === 'de' ? 'd’' : 'de', 'des'],
     start + ' • ' + tail,
     'Reliez la quantité et le produit avec de ou d’.',
-    'Il faut ' + measure + ' • ' + name + ' ' + use + '. Que dis-tu ?',
+    start + ' • ' + tail + (recipe ? ' Comment écrire cette étape de la recette ?' : ' Comment préciser la quantité au marché ?'),
   )
 }
 export const food = [
@@ -111,12 +111,13 @@ export const food = [
         [a === 'de' ? 'd’' : 'de', 'des'],
         source,
         'Dites le contraire avec ne … pas.',
+        '« ' + source + ' » Comment refuser ce produit sans changer le sujet ?',
       )
     },
   ),
   series(
     'boissons',
-    'Avec du lait devient sans lait. Enlève le petit mot devant le nom.',
+    'Avec du lait devient sans lait. Retirez l’article devant le nom.',
     'Commandez une boisson sans cet ingrédient.',
     drinks,
     (s, i) => {
@@ -125,7 +126,7 @@ export const food = [
       const bare = extra.replace(/^(du |des |un |une |de la |de l’)/, '')
       return task(
         start + ' [sans ' + bare + '].',
-        ['sans ' + extra, 'sans de ' + extra],
+        ['sans ' + (vowel(bare) ? 'd’' : 'de ') + bare, 'sans ' + extra],
         start + ' avec ' + extra + '.',
         'Remplacez avec par sans.',
         'Commande • ' + drink + '. Comment refuser ' + extra + ' ?',
@@ -136,7 +137,7 @@ export const food = [
   series(
     'marche',
     'Dites un kilo de tomates ou un kilo d’oranges.',
-    'Demandez une quantité au marché.',
+    'Reliez la quantité au produit dans une phrase.',
     groceries,
     (s, i) => amount(s, i, false),
   ),
@@ -161,13 +162,14 @@ export const food = [
         place.slice(0, 3).filter((w) => w !== a),
         start + '• ' + flavor.slice(a.length + 1) + ' ' + use + '.',
         'Reliez le produit et son goût.',
+        start + '• ' + flavor.slice(a.length + 1) + ' ' + use + '. Comment préciser le goût ?',
       )
     },
   ),
   series(
     'viennoiseries',
-    'Je prends deux pains. J’en prends deux. Garde la quantité.',
-    'Dites combien vous en prenez.',
+    'Je prends deux pains. J’en prends deux. Gardez la quantité.',
+    'Utilisez en et gardez la quantité.',
     treats,
     (s, i) => {
       const [cake, flavor, use] = s.split('*')
@@ -191,7 +193,7 @@ export const food = [
         ['en ' + n + ' ' + v, 'les ' + v + ' ' + n],
         source,
         'Remplacez « ' + item + ' » par en.',
-        undefined,
+        '« ' + source + ' » Comment éviter de répéter le nom du produit ?',
         cap(v) + ' • ' + n + ' • en',
       )
     },

@@ -73,7 +73,7 @@ export const shopping = [
           [plural ? 'voudrais' : 'voudrions', 'voudrait'],
           start + (plural ? ' voulons ' : ' veux ') + s + '.',
           'Demandez la même chose avec politesse.',
-          'Au magasin, tu veux ' + s + '. Que demandes-tu ?',
+          'Au magasin • ' + s + '. Comment faire la demande avec « ' + start + ' » ?',
           'Demande polie',
         ),
       )
@@ -178,7 +178,7 @@ export const shopping = [
         [w + end + color, v + end + errors[0]],
         who + ' • porter ' + object + ' • ' + s.split('*')[1] + ' • ' + use,
         'Écrivez la phrase. Accordez la couleur.',
-        'Tenue • ' + object + ' • ' + s.split('*')[1] + '. Que portes-tu ' + use + ' ?',
+        'Tenue • ' + object + ' • ' + s.split('*')[1] + ' • ' + use + '. Comment décrire la tenue avec « ' + who + ' » ?',
       )
     },
   ),

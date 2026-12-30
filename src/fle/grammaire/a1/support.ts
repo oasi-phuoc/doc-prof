@@ -41,12 +41,12 @@ export function task(
   errors: string[],
   source: string,
   change: string,
-  cue?: string,
+  cue: string,
   hint?: string,
   reason?: string,
 ): ExerciseCase {
   if (!marked.includes('[') || marked.includes('[]')) throw Error(marked)
-  return [cue ?? '« ' + source + ' » Que dis-tu ?', marked, errors[0], errors[1], source, change, hint, reason]
+  return [cue, marked, errors[0], errors[1], source, change, hint, reason]
 }
 export function context(line: string, row: ExerciseCase): ExerciseCase {
   const [cue, marked, b, c, source, ...rest] = row
@@ -95,13 +95,18 @@ export function determiner(
   const start = get(from)
   const marked = before + '[' + answer + ']' + (answer.endsWith('’') ? '' : ' ') + name + after
   const source = before + join(start, name) + after
+  const question = target === demo
+    ? 'Comment montrer « ' + join(definite[d], name) + ' » avec un démonstratif ?'
+    : target === indefinite
+      ? 'Comment parler de « ' + name + ' » pour la première fois ?'
+      : 'Le lieu ou l’objet est déjà connu. Quel article convient devant « ' + name + ' » ?'
   const errors = target.map((w) => (before ? w : cap(w))).filter((w) => w !== answer)
   return task(
     marked,
     errors,
     source,
     change,
-    cue,
+    cue ?? '« ' + source + ' » ' + question,
     hint,
     'On dit « ' +
       join(answer, name) +

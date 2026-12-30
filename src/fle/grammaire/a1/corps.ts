@@ -66,7 +66,7 @@ export const anatomy = [
         ['le ' + many, 'la ' + many],
         start + object + ' ' + end + '.',
         'Mettez « ' + object + ' » au pluriel.',
-        undefined,
+        '« ' + start + object + ' ' + end + '. » Comment faire ce geste des deux côtés ?',
         'Pluriel',
         'Le pluriel de « ' + object + ' » est « les ' + many + ' ».',
       )
@@ -87,7 +87,7 @@ export const anatomy = [
         [a + ' œil', a + ' œils'],
         s + ' l’œil' + end,
         'Parlez des deux yeux.',
-        undefined,
+        '« ' + s + ' l’œil' + end + ' » Comment parler des deux yeux à la fois ?',
         'Pluriel',
       )
     },
@@ -95,7 +95,7 @@ export const anatomy = [
   series(
     'a1-l13',
     'J’ai mal au dos, à la tête, à l’oreille ou aux pieds.',
-    'Après cette chute, dites où vous avez mal.',
+    'Indiquez la douleur avec avoir mal.',
     pain,
     (s, i) => {
       const { name, d } = noun(s)
@@ -106,7 +106,7 @@ export const anatomy = [
         place.filter((w) => w !== place[d]),
         start + '• ' + name,
         'Complétez avec au, à la, à l’ ou aux.',
-        event + '. Douleur • ' + name + '. Où as-tu mal ?',
+        event + ' • ' + name + '. Comment indiquer la douleur avec « ' + ['Je', 'Il', 'Elle', 'Tu'][i % 4] + ' » ?',
         undefined,
         'On dit « mal ' + join(place[d], name) + ' ».',
       )

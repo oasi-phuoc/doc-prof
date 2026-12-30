@@ -175,7 +175,7 @@ function possessive(event: string, i: number, extended: boolean) {
     [b, c],
     ['Ton', 'Ta', 'Tes'][p] + ' ' + noun + ' ' + action + '.',
     'Parlez de votre famille. Utilisez mon, ma ou mes.',
-    'Dans ta famille, qui ' + event + ' ?',
+    'Famille • ' + noun + '. Qui ' + event + ' dans votre famille ?',
     undefined,
     'On dit « ' +
       a.toLowerCase() +
@@ -296,7 +296,7 @@ export const persons = [
         i < 25 ? ['est', 'ont'] : ['a', 'sont'],
         p + ' • ' + (i < 25 ? 'avoir' : 'être') + ' • ' + s,
         'Faites une phrase au présent.',
-        'Portrait • ' + s + '. Que dis-tu ?',
+        'Portrait • ' + s + '. Comment décrire cette personne avec « ' + p + ' » ?',
       )
     },
   ),
@@ -313,7 +313,7 @@ export const persons = [
         p + ' ' + event + '. ' + p + ' est [' + form + '].',
         [i % 2 ? state + 'e' : state, form + 's'],
         p + ' ' + event + '. ' + (i % 2 ? 'Elle est ' + state + 'e.' : 'Il est ' + state + '.'),
-        'Dans la deuxième phrase, parle aussi de ' + (i % 2 ? 'lui.' : 'cette femme.'),
+        'Dans la deuxième phrase, parlez aussi de ' + (i % 2 ? 'lui.' : 'cette femme.'),
         p + ' ' + event + '. Mot • ' + state + '. Quelle est sa situation de famille ?',
         'Accord avec ' + p.toLowerCase(),
       )

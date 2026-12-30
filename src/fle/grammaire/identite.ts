@@ -17,7 +17,7 @@ export const identity: ExerciseCase[] = [
     'La personne parle de son groupe. Avec nous, écrivez « sommes ».'),
   entry('Que demandes-tu au guichet pour vérifier un nom ?', 'Vous [pouvez] épeler votre nom ?', 'peux', 'pouvoir', 'Tu peux épeler ton nom ?', 'Parlez à une personne avec Vous.',
     'Au guichet, on dit vous. Écrivez « vous pouvez ».'),
-  entry('Le badge est faux. Que dis-tu ?', 'Mon prénom [est] Yan, avec un seul n.', 'a', 'sont', 'Son prénom est Yan, avec un seul n.', 'Parlez de vous. Commencez par Mon.',
+  entry('Votre badge porte le prénom « Yann ». Votre prénom est Yan. Comment signaler l’erreur ?', 'Mon prénom [est] Yan, avec un seul n.', 'a', 'sont', 'Son prénom est Yan, avec un seul n.', 'Parlez de vous. Commencez par Mon.',
     'On parle d’un seul prénom. Écrivez « mon prénom est ».'),
   entry('Comment reconnais-tu les jumelles sur la liste ?', 'Elles [ont] la même date de naissance.', 'sont', 'a', 'Nous avons la même date de naissance.', 'Parlez des jumelles avec Elles.',
     'Les jumelles sont deux. Avec elles, écrivez « ont ».'),

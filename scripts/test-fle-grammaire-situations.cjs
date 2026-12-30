@@ -60,6 +60,7 @@ test('Une situation compte une fois, même avec plusieurs présentations', () =>
       }
       assert.ok(!all.has(c.full), c.full)
       all.add(c.full)
+      if(!unit.startsWith('b1-')) assert.doesNotMatch(c.cue,/Que dis-tu \?$/u,c.id)
       assert.equal(c.gap.split('…').length, 2)
       assert.equal(c.gap.replace('…',c.answer), c.full)
       assert.equal(new Set([c.answer,c.wrong,c.other]).size, 3)
@@ -372,4 +373,19 @@ test('Une série de transformations ne peut pas fournir son propre exemple',()=>
   const last=render(Grammar,{...props,quantity:6,batch:{total:6,length:3,offset:3}},false)
   assert.doesNotMatch(last,/<b>Exemple<\/b>/)
   assert.ok(!bank.cases.some(c=>last.includes(c.full)))
+})
+
+test('A1 · la consigne fournit le sujet, le proche ou le repère de temps du corrigé',()=>{
+  const cases=unit=>situationBanks.get(unit).cases
+  for (const unit of ['a1-l02','parente']) for (const c of cases(unit)) {
+    const relative=c.full.split(' ')[1]
+    assert.ok(c.cue.includes(relative),c.id)
+  }
+  for (const c of cases('outilsBureau')) assert.ok(c.cue.includes('« '+c.full.split(' besoin ')[0]+' »'),c.id)
+  for (const c of cases('tenue')) assert.ok(c.cue.includes('« '+c.full.split(' ')[0]+' »'),c.id)
+  for (const c of cases('heureInvitation')) assert.ok(c.cue.includes(c.source.split(' à ').at(-1)),c.id)
+  for (const c of cases('saisons')) assert.ok(c.cue.includes(c.full.split(' ').at(-1)),c.id)
+  for (const c of cases('boissons')) {
+    assert.doesNotMatch(c.wrong+c.other,/sans de (de |du |des |une? )/,c.id)
+  }
 })

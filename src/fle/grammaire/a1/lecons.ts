@@ -75,7 +75,7 @@ export const shortSeries = [
         part.filter((w) => w !== part[d]),
         start + '• ' + name + ' ' + use + '.',
         'Ajoutez du, de la, de l’ ou des.',
-        undefined,
+        start + '• ' + name + ' ' + use + '. Comment parler de ce produit sans préciser la quantité ?',
         undefined,
         'On dit « ' + join(part[d], name) + ' ».',
       )

@@ -90,14 +90,14 @@ export const home = [
         [wrong, other],
         notice + from,
         'Changez le petit mot devant le nom dans la deuxième phrase.',
-        notice + 'Que fais-tu ensuite ?',
+        notice + '« ' + from + ' » Comment reprendre le nom déjà présenté ?',
       )
     },
   ),
   series(
     'outilsBureau',
     'Dites « besoin de papier » ou « besoin d’un stylo ». Avant une voyelle, de devient d’.',
-    'Dites ce qu’il vous faut au travail.',
+    'Faites une phrase avec avoir besoin.',
     office,
     (row, i) => {
       const { n, name } = noun(row)
@@ -124,13 +124,13 @@ export const home = [
         errors,
         start + ' ' + object + '.',
         'Ajoutez « besoin » après le verbe.',
-        'Matériel • ' + object + '. De quoi as-tu besoin ?',
+        'Matériel • ' + object + '. Comment exprimer le besoin avec « ' + start + ' » ?',
       )
     },
   ),
   series(
     'entreprise',
-    'Je vais travailler. Nous allons travailler. Après aller, garde le verbe à l’infinitif.',
+    'Je vais travailler. Nous allons travailler. Après aller, gardez le verbe à l’infinitif.',
     'Annoncez votre prochaine tâche.',
     work,
     (s, i) => {

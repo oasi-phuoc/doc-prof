@@ -120,7 +120,7 @@ Le nouveau médecin arrive|Tu fais de la soupe à la courge|Papa fête son anniv
         [a === 'au' ? 'en' : 'au', 'à la'],
         event + '. Saison • ' + b + '.',
         'Ajoutez la saison à la fin.',
-        event + '. À quelle saison ?',
+        event + ' • ' + b + '. Comment préciser la saison ?',
       )
     },
   ),
@@ -137,7 +137,7 @@ Le nouveau médecin arrive|Tu fais de la soupe à la courge|Papa fête son anniv
         [n === 1 ? 'heures' : 'heure', 'heurs'],
         event + ' à ' + n + ' h.',
         'Écrivez l’heure en lettres.',
-        event + '. À quelle heure ?',
+        event + ' • ' + n + ' h. Comment écrire cet horaire en lettres ?',
         undefined,
         'Écrivez « ' + time + ' ». ' + (n === 1 ? 'Une seule heure.' : 'Il y a plusieurs heures.'),
       )
@@ -145,7 +145,7 @@ Le nouveau médecin arrive|Tu fais de la soupe à la courge|Papa fête son anniv
   ),
   series(
     'meteo',
-    'Dites « il fait froid » pour une température. Dites « il y a du vent » pour ce que vous voyez ou sens.',
+    'Dites « il fait froid » pour une température. Dites « il y a du vent » pour ce que vous voyez ou sentez.',
     'Donnez le bulletin météo.',
     weather,
     (s, i) => {
