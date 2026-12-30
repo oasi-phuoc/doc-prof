@@ -27,8 +27,8 @@ for (const [keys, titles] of [
   [['gardeA2','a2-l15','parcoursSanteA2','a2-l16'], ['Journée au ski', 'Aide', 'Nouvelles', 'Le sport', 'Le vélo', 'À la montagne']],
   [['venteLivresA2','a2-l09','collecteA2','a2-l10'], ['Devoir de géographie', 'Shopping', 'Aide', 'Garder des enfants', 'Ton cahier de mathématiques', 'Nouvelles', 'La sortie avec les enfants', 'Au magasin de vêtements']],
   [['livraisonA2','savA2'], ['Shopping', 'Au magasin de vêtements', 'L’anniversaire', 'La voiture']],
-  [['autoA2','a2-l02','locationAutoA2'], ['La voiture', 'Le voyage', 'Le vélo', 'À la montagne', 'À la montagne']],
-  [['a2-l03','visiteA2','demenagementA2','a2-l04'], ['Déménagement samedi', 'Je viens habiter dans ta ville !', 'Le logement', 'L’anniversaire', 'Chat']],
+  [['autoA2','a2-l02','locationAutoA2','a2-l18'], ['La voiture', 'Le voyage', 'Le vélo', 'À la montagne', 'À la montagne']],
+  [['a2-l03','visiteA2','demenagementA2','a2-l04','loyersA2'], ['Déménagement samedi', 'Je viens habiter dans ta ville !', 'Le logement', 'L’anniversaire', 'Chat']],
   [['sejourA2','banqueA2','forfaitA2'], ['Je viens habiter dans ta ville !', 'Invitation', 'Présentation', 'Le voyage']],
   [['reportageA2','a2-l05'], ['Fête de la musique', 'Jeu sur Instagram', 'Musée', 'La fête de la ville', 'Au théâtre', 'Les nouvelles', 'Concert']],
   [['piqueNiqueA2', 'a2-l06', 'salsaA2', 'a2-l07', 'preparatifsA2', 'a2-l08'], [
