@@ -10,6 +10,7 @@ const { scripts } = load(root + '/src/fle/co/banque')
 const bySource=new Map(Object.values(scripts).flat().filter(s=>s.src).map(s=>[s.src,s]))
 const { audioGroup } = load(root + '/src/fle/vocabulaire/groupe')
 const { listeningSet, priorityScenes, listeningScenes } = load(root + '/src/fle/listening-set')
+const { sceneRevisionFor } = load(root + '/src/fle/co/scene-revision')
 const { sceneTopics } = load(root + '/src/fle/co/scenes-missions')
 const { listeningCode, Listening } = load(root + '/src/fle/co/Listening')
 const { redrawDossier } = load(root + '/src/fle/dossier/worksheet')
@@ -48,7 +49,7 @@ for (const activity of fleTypes) {
   assert.deepEqual(pages.map(p=>selectionFor(domain,p).current.id),['CO','CO2'],unit)
   const sheets=buildWorksheets(pages,42)
   assert.deepEqual(sheets.map(p=>p.items[0].flePage.dossier.options.coMode),['document','scenes'],unit)
-  assert.equal(sheets[1].items[0].flePage.dossier.options.sceneRevision,1,unit)
+  assert.equal(sheets[1].items[0].flePage.dossier.options.sceneRevision,sceneRevisionFor(unit),unit)
   const bank=documentsFor(unit)
   assert.ok(bank.every(d=>d && formats.includes(d.genre)),unit)
   assert.equal(new Set(bank.map(d=>d.src)).size,bank.length,unit)
@@ -86,7 +87,7 @@ for (const activity of fleTypes) {
     for(const t of tracks)assert.ok(existsSync(root+'/public'+t),t)
   }
   for (let seed=0;seed<12;seed++){
-    const {clips,pictures,selection}=listeningSet(seed,unit,1)
+    const {clips,pictures,selection}=listeningSet(seed,unit,sceneRevisionFor(unit))
     const {tracks}=audioGroup(selection)
     assert.equal(new Set(pictures).size,6)
     assert.equal(new Set(clips.map(c=>c.src)).size,4)
@@ -128,8 +129,8 @@ for(const [unit,qr] of Object.entries({
   const old={part:'CO',coMode:'scenes',draw:111}
   assert.equal(listeningCode(unit,old),'scenes.'+qr,unit)
   const next=redrawDossier(old,80,1,undefined,unit)
-  assert.equal(next.sceneRevision,1)
-  assert.equal(listeningCode(unit,next),listeningSet(112,unit,1).selection)
+  assert.equal(next.sceneRevision,sceneRevisionFor(unit))
+  assert.equal(listeningCode(unit,next),listeningSet(112,unit,sceneRevisionFor(unit)).selection)
   if(!sceneTopics[unit])assert.deepEqual(listeningSet(111,unit,1),listeningSet(111,unit))
 }
 assert.equal(new Set(listeningScenes.map(s=>s.code)).size,listeningScenes.length)
@@ -139,11 +140,11 @@ for(const [unit,{focus}] of Object.entries(sceneTopics)){
   assert.ok(available.size>=10,unit)
   assert.equal(ids.length,available.size,unit)
   for(let draw=0;draw<200;draw++){
-    const {clips,pictures,selection}=listeningSet(draw,unit,1)
+    const {clips,pictures,selection}=listeningSet(draw,unit,sceneRevisionFor(unit))
     assert.equal(new Set(pictures).size,6,unit)
     assert.equal(new Set(clips.map(c=>c.group)).size,4,unit)
     assert.ok(clips.filter(c=>focus.includes(c.code)).length>=2,unit)
-    const options={part:'CO',coMode:'scenes',draw,sceneRevision:1}
+    const options={part:'CO',coMode:'scenes',draw,sceneRevision:sceneRevisionFor(unit)}
     assert.equal(listeningCode(unit,options),selection)
     const {tracks}=audioGroup(selection)
     for(const clip of clips){
@@ -166,3 +167,17 @@ for(const [unit,{focus}] of Object.entries(sceneTopics)){
   assert.deepEqual(heard,available,unit)
 }
 console.log('Tirages thématiques, images, anciens QR et corrigés vérifiés sur',Object.keys(sceneTopics).length,'sous-thèmes.')
+
+// Les nouveaux dialogues du logement ne doivent pas remplacer le tirage figé en version 1.
+for (const unit of ['adresse','logements','a1-l04','a1-l05','reparateurs','pannes']) {
+  assert.equal(sceneRevisionFor(unit),2)
+  for (const draw of [0,1,17,111,375]) {
+    assert.deepEqual(listeningSet(draw,unit,1),listeningSet(draw,unit,0),unit)
+    const options = redrawDossier({part:'CO',coMode:'scenes',draw,sceneRevision:1},80,1,undefined,unit)
+    assert.equal(options.sceneRevision,2,unit)
+    const pool = priorityScenes(unit)
+    const {clips,pictures} = listeningSet(draw+1,unit,2)
+    assert.ok(clips.every(clip=>pool.includes(clip.code)),unit)
+    assert.ok(pictures.every(image=>listeningScenes.some(s=>pool.includes(s.code)&&s.image===image)),unit)
+  }
+}

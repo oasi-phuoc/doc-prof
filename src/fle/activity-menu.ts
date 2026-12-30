@@ -1,3 +1,4 @@
+import { sceneRevisionFor } from './co/scene-revision'
 import { grammarUnit } from './grammaire/questions'
 import { contextsFor } from './grammaire/contextes'
 import { oralLabels } from './co/media'
@@ -285,7 +286,7 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
     if(old>=0)original.splice(old,1)
     const oral=(['CO','CO2'] as const).map<FleOption>(id=>({
       id,type:anchor,category:'Communication',section:skills,label:oralLabels[id],skill:'CO',
-      options:id==='CO' ? {part:'CO',coMode:'document'} : {part:'CO',coMode:'scenes',sceneRevision:1},
+      options:id==='CO' ? {part:'CO',coMode:'document'} : {part:'CO',coMode:'scenes',sceneRevision:sceneRevisionFor(unit || topic)},
     }))
     original.splice(position<0 ? original.length : position,0,...oral)
     const speaking=original.findIndex(item=>item.id==='PO')

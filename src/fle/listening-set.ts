@@ -1,3 +1,4 @@
+import { sceneRevisionFor } from './co/scene-revision'
 import { createRng, shuffle } from '@/math/rng'
 import { buildCoAssociationPlaylist } from '@/tcf/co-audio-playlist'
 
@@ -36,9 +37,9 @@ export function priorityScenes(unit:string) {
 }
 
 // Sans révision, conserver les tirages des fiches enregistrées et leurs QR.
-export function listeningSet(seed=0,unit='salutations',revision:0|1=0) {
+export function listeningSet(seed=0,unit='salutations',revision:0|1|2=0) {
   const rng=createRng(seed)
-  const topic=revision===1 ? sceneTopics[unit] : undefined
+  const topic=revision>=sceneRevisionFor(unit) ? sceneTopics[unit] : undefined
   const selected:typeof listeningScenes=[]
   function take(bank:typeof listeningScenes,n:number) {
     for(const item of shuffle(rng,bank)) {
