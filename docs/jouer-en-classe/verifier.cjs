@@ -273,6 +273,159 @@ async function banques(page) {
   assert.match(await page.locator('main').innerText(), /Décision à prendre/)
 }
 
+async function verifierThemes(page) {
+  const bouton = (id) => page.locator('main [data-do="' + id + '"]')
+  const cliquer = (id) => bouton(id).click()
+  const choisir = (id, option) => page.selectOption('#' + id, String(option))
+  const cases = page.locator('input[name=unit]')
+  const caseDe = (id) => page.locator('input[name=unit][value="' + id + '"]')
+  const selection = () => cases.evaluateAll((els) => els.filter((el) => el.checked).map((el) => el.value))
+  const cadrage = async (nom) => {
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), nom)
+  }
+  async function capture(nom) {
+    if (!captures || page.viewportSize().width !== 1200) return
+    await page.mouse.move(0, 0)
+    await page.screenshot({ path: path.resolve(dossier, nom + '.png'), fullPage: true })
+  }
+  async function preparer(nombre) {
+    assert.ok(await bouton('prepare-topics').isEnabled())
+    await cadrage('Sélecteur de thèmes')
+    // Reconstituer indépendamment le contenu attendu à partir des filtres visibles.
+    const attendues = await page.evaluate(() => {
+      const matiere = curricula[document.querySelector('#subject').value]
+      const niveau = document.querySelector('#level')?.value ?? Object.keys(matiere.levels)[0]
+      const theme = matiere.levels[niveau][document.querySelector('#chapter')?.value ?? 0]
+      const ids = [...document.querySelectorAll('input[name=unit]:checked')].map((el) => el.value)
+      return theme.units
+        .filter((u) => !ids.length || ids.includes(String(u.id)))
+        .flatMap((u) => u.items.map((q) => q[0]))
+    })
+    if (nombre !== undefined) assert.equal(attendues.length, nombre)
+    assert.ok(attendues.length > 0)
+    await cliquer('prepare-topics')
+    const [titre, questions] = await page.evaluate(() => [draft.title, draft.questions.map((q) => q[0])])
+    assert.ok(titre.trim())
+    assert.deepEqual(questions.slice().sort(), attendues.slice().sort(), 'Sélection exacte pour ' + titre)
+    await cadrage(titre)
+    return questions
+  }
+  for (const width of [1200, 360]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto(maquette)
+    if (width === 360) await cliquer('solo')
+    await cliquer('topics')
+    const a1 = ['salutations', 'identite', 'nationalites', 'metiers']
+    assert.equal(await page.inputValue('#subject'), '0')
+    assert.equal(await page.inputValue('#level'), 'A1')
+    assert.deepEqual(await selection(), a1)
+    await capture('themes-fle')
+    await preparer(15)
+    await cliquer('refine')
+    await cliquer('none-units')
+    assert.ok(await bouton('prepare-topics').isDisabled())
+    await cliquer('all-units')
+    assert.deepEqual(await selection(), a1)
+    await cliquer('none-units')
+    await caseDe('identite').click()
+    await preparer(3)
+    await cliquer('refine')
+    assert.deepEqual(await selection(), ['identite'])
+    await choisir('chapter', 1)
+    await preparer(9)
+    await cliquer('refine')
+    await choisir('subject', 1)
+    assert.equal(await page.inputValue('#level'), 'EVA')
+    assert.deepEqual(await selection(), ['304', '307', '308'])
+    await caseDe('304').click()
+    await capture('modules-eva')
+    await preparer(12)
+    await cliquer('refine')
+    assert.deepEqual(await selection(), ['307', '308'])
+    await caseDe('307').click()
+    const module308 = await preparer(6)
+    await cliquer('refine')
+    assert.deepEqual(await selection(), ['308'])
+    await choisir('level', 'PQ')
+    assert.equal(await cases.count(), 0)
+    await choisir('chapter', 1)
+    const mission = await preparer()
+    assert.ok(!mission.some((s) => module308.includes(s)))
+    await cliquer('fight')
+    await cliquer('launch')
+    assert.equal(await page.evaluate(() => game.solo), width === 360)
+    assert.deepEqual(await page.evaluate(() => game.questions.map((q) => q[0])), mission)
+    await cadrage('Mission pratique PQ')
+  }
+  await page.setViewportSize({ width: 1200, height: 800 })
+  await page.goto(maquette)
+  await cliquer('topics')
+  await choisir('level', 'A2')
+  await preparer(9)
+  await cliquer('refine')
+  await choisir('level', 'B1')
+  await preparer(3)
+  await cliquer('refine')
+  for (const domaine of [2, 3, 4, 5]) {
+    await choisir('subject', domaine)
+    if (domaine < 4) {
+      assert.equal(await page.locator('#level').count(), 0)
+      await choisir('chapter', 1)
+    } else {
+      await choisir('level', 'CFR')
+    }
+    await preparer(3)
+    await cliquer('refine')
+  }
+  console.log('OK · thèmes FLE, modules EVA, cas PQ, maths et tests, classe et solo')
+}
+
+async function verifierBilanModules(page) {
+  await page.goto(maquette)
+  const click = (id) => page.locator('main [data-do="' + id + '"]').click()
+  await click('solo')
+  await click('topics')
+  await page.selectOption('#subject', '1')
+  await page.uncheck('[value="304"]')
+  await click('prepare-topics')
+  await page.locator('main summary').click()
+  await click('remove:0')
+  await click('refine')
+  assert.match(await page.locator('#selected').innerText(), /11 questions/)
+  await click('back-topics')
+  await click('undo')
+  assert.equal(await page.evaluate(() => draft.questions.length), 12)
+  await click('launch')
+  const answers = await page.evaluate(() => game.questions.map((q) => q[2]))
+  for (const [index, answer] of answers.entries()) {
+    await click('answer:' + (index === 7 ? (answer + 1) % 3 : answer))
+    await click('next')
+  }
+  assert.deepEqual(await page.locator('.groups b').allTextContents(), ['6 · 0 à revoir', '6 · 1 à revoir'])
+  await click('review')
+  assert.deepEqual(await page.evaluate(() => game.questions.map((q) => q[5].unit)), ['308'])
+  await click('answer:' + answers[7])
+  await click('next')
+  await click('original')
+  assert.deepEqual(await page.locator('.groups b').allTextContents(), ['6 · 0 à revoir', '6 · 1 à revoir'])
+  const verifications = await page.evaluate(() => {
+    const units = curricula.flatMap((m) =>
+      Object.values(m.levels)
+        .flat()
+        .flatMap((t) => t.units),
+    )
+    const qs = units.flatMap((u) => u.items)
+    return [
+      units.length,
+      qs.length,
+      new Set([...qs, ...Object.values(banks).flat()].map((q) => q[0])).size,
+      qs.every(([q, c, k, why, hint]) => q && c[k] && why && hint && new Set(c).size === c.length),
+    ]
+  })
+  assert.deepEqual(verifications, [24, 87, 93, true])
+  console.log('OK · 87 questions par thème, bilan des modules 307 et 308, révision ciblée et annulation')
+}
+
 async function lancer() {
   const executablePath =
     process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
@@ -296,6 +449,8 @@ async function lancer() {
     }
     await extras(page)
     await banques(page)
+    await verifierThemes(page)
+    await verifierBilanModules(page)
     assert.deepEqual(erreurs, [])
     console.log('OK · révision, six matières, deux manches, EVA et PQ, cas tactique et cartes A–F')
   } finally {
