@@ -206,3 +206,65 @@ test('Les deux épreuves TCM gardent leurs supports et les quatre figures de CSC
     }
   }
 })
+
+test('Fiches FLE · les changements de forme, l’ordre et la sélection restent attachés au support', () => {
+  const { copyWorksheet } = figaro('worksheet')
+  const { defaultPage } = load(root + '/src/math/catalog')
+  const { scenePool } = load(root + '/src/fle/comprehension/scenarios')
+  const pool = scenePool('salutations', 0, false)
+  const questions = { key: pool.key, ids: [2, 0], edits: { 2: { prompt: 'Quel objet demande Inès ?' } } }
+  const base = { ...defaultPage('fle-a1'), topic: 'fle-a1-l01', exerciseType: 'fle-a1-l01-salutations-lexique' }
+  const page = { ...base, fleDossier: { part: 'CE', scenario: 0, questions }, tcfFormModes: ['qcm_texte', 'lignes', 'qcm_image'] }
+  const original = sheet([page])
+  const before = structuredClone(original)
+  const copy = copyWorksheet(access, original)
+  assert.deepEqual(copy.source.issues, [])
+  assert.deepEqual(copy.questions.map(q => q.prompt), [questions.edits[2].prompt, pool.questions[0].prompt])
+  assert.deepEqual(copy.questions.map(q => q.origin.source.part), [2, 0])
+  assert.equal(copy.questions[0].choiceImages.length, 3)
+  assert.ok(copy.questions.every(q => q.context === copy.questions[0].context && q.context.includes('Inès')))
+  assert.ok(copy.questions[0].group && copy.questions[0].group === copy.questions[1].group)
+  const image = copy.questions[0].choiceImages[1]
+  const override = copyWorksheet(access, sheet([page], { imageOverrides: { [image]: '/lib/images/nouvelle.webp' } }))
+  assert.equal(override.questions[0].choiceImages[1], '/lib/images/nouvelle.webp')
+  assert.deepEqual(original, before)
+  const mixed = copyWorksheet(access, sheet([{ ...page, tcfFormModes: ['lignes', 'lignes', 'qcm_image'] }]))
+  assert.equal(mixed.questions.length, 0)
+  assert.equal(mixed.tasks.length, 1)
+  assert.ok(mixed.tasks[0].prompt.includes(questions.edits[2].prompt))
+  assert.ok(mixed.tasks[0].model.includes(pool.questions[0].answer))
+  assert.ok(mixed.tasks[0].images.includes(image))
+  const outdated = copyWorksheet(access, sheet([{ ...page, fleDossier: { ...page.fleDossier, questions: { ...questions, ids: [2, 333] } } }]))
+  assert.equal(outdated.questions.length + outdated.tasks.length, 0)
+  assert.equal(outdated.source.issues.length, 1)
+})
+
+test('Fiches FLE · une écoute complète, six images, un seul jeu de rôles, une consigne éditée', () => {
+  const { copyWorksheet } = figaro('worksheet')
+  const { defaultPage } = load(root + '/src/math/catalog')
+  const { documentsFor } = load(root + '/src/fle/co/media')
+  const { documentPool } = load(root + '/src/fle/co/document')
+  const { listeningSet } = load(root + '/src/fle/listening-set')
+  const base = { ...defaultPage('fle-a1'), topic: 'fle-a1-l01', exerciseType: 'fle-a1-l01-salutations-lexique' }
+  const practice = { key: 'written-salutations-0-false', ids: [0],
+    edits: { 0: { values: ['Écris à ton amie pour la saluer.', 'Salut Léa !', 'Tu as retrouvé Léa.'] } } }
+  const settings = [
+    { part: 'CO', coMode: 'document', track: 0, draw: 15 },
+    { part: 'CO', coMode: 'scenes', draw: 17, sceneRevision: 1 },
+    { part: 'PO', scenario: 0, draw: 0 },
+    { part: 'PO', scenario: 0, poMode: 'scenes' },
+    { part: 'PE', scenario: 0, practice },
+  ]
+  const copy = copyWorksheet(access, sheet(settings.map(fleDossier => ({ ...base, fleDossier, tcfFormModes: Array(20).fill('qcm_texte') }))))
+  assert.deepEqual(copy.source.issues, [])
+  assert.deepEqual(copy.questions.map(q => q.prompt), documentPool('salutations', 0, 15).questions.map(q => q.prompt))
+  assert.ok(copy.questions.every(q => q.audio === documentsFor('salutations')[0].src && q.maxListens === 2))
+  assert.deepEqual(copy.tasks.map(t => t.skill), ['CO', 'PO', 'PO', 'PE'])
+  const { pictures, clips } = listeningSet(17, 'salutations', 1)
+  assert.deepEqual(copy.tasks[0].images, pictures)
+  assert.equal(copy.tasks[0].playlist.filter(path => path === clips[2].src).length, 2)
+  assert.ok(copy.tasks[1].images.length && copy.tasks[1].prompt.includes('A · ') && copy.tasks[1].prompt.includes('B · '))
+  assert.equal(copy.tasks[2].images?.length, 4)
+  const task = copy.tasks[3]
+  assert.deepEqual([task.prompt, task.model, task.context], practice.edits[0].values)
+})

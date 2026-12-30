@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { AudioPlayer, SafeImage } from '../components/Media'
 import type { Task } from './tasks'
 
-const skills = { PE: 'Production écrite', PO: 'Production orale', CE: 'Compréhension écrite' }
+const skills = { PE: 'Production écrite', PO: 'Production orale', CE: 'Compréhension écrite', CO: 'Compréhension orale' }
 function Activity({ task }: { task: Task }) {
   const [index, setIndex] = useState(0)
   const steps = task.actions
@@ -14,7 +14,7 @@ function Activity({ task }: { task: Task }) {
     <p className="fg-document">{task.prompt}</p>
     {task.audio?.map((src, i) => <div key={i}>
       <p>Piste {i + 1}</p>
-      <AudioPlayer src={src} listens={listens[i] ?? 0} maxListens={2} onListenStarted={() => setListens(old => {
+      <AudioPlayer src={src} parts={task.playlist} listens={listens[i] ?? 0} maxListens={task.playlist ? 1 : 2} onListenStarted={() => setListens(old => {
         const next = [...old]
         next[i] = (old[i] ?? 0) + 1
         return next

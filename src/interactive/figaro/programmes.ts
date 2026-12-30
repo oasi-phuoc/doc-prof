@@ -2,7 +2,7 @@ import { prepareDomains } from '@/banks/load'
 import { documentsFor, listeningOrder } from '@/fle/co/media'
 import { listeningTopics } from '@/fle/co/selection'
 import { documentPool } from '@/fle/co/document'
-import { scripts } from '@/fle/co/banque'
+import { transcripts } from './fle-sheet'
 import { lessonB1 } from '@/fle/b1/programme'
 import { chapter, unitTitles } from '@/fle/dossier/parcours'
 import { questionsOf, readingBank } from '@/fle/lectures/bank'
@@ -87,7 +87,6 @@ export function branches(access: Access, domain: Subject): Branch[] {
   })
 }
 
-const transcripts = new Map(Object.values(scripts).flat().filter(script => script.src).map(script => [script.src, script.texte]))
 
 /** Keep the entire original document. An open question cannot be turned into
  * a multiple choice question by inventing distractors or dropping it. */

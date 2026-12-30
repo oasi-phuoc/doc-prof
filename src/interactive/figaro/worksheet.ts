@@ -6,6 +6,7 @@ import { hash, canonicalJson, CONVERSION_VERSION } from '../domain/seeds'
 import type { Issue, Question as Original, Correction } from '../domain/types'
 import { invalidQuestion, labels, type Chapter, type Question } from './catalog'
 import { subject, type Access } from './policy'
+import { fleSheet } from './fle-sheet'
 import { tcfTasks } from './tcf-tasks'
 import { tcfAudioSrc, tcfImageSrc } from '@/tcf/media'
 import { practicalTask, guidedTask, type Task } from './tasks'
@@ -73,9 +74,23 @@ export function copyWorksheet(access: Access, sheet: SavedFiche, seed = sheet.re
   if (!subject(domain)) throw new Error('Domaine indisponible.')
   const chapter = { domain, topic: page.topic, name: labels[domain], units: [] }
   const workshops = new Map<number, Task[]>()
-  const result = convertRecipe(recipe, sheet.name, (block, page) => {
-    if (!recipe.pages[page].domain.startsWith('tcf-')) return false
+  const fle = new Map<number, NonNullable<ReturnType<typeof fleSheet>>>()
+  const result = convertRecipe(recipe, sheet.name, (block, page, index) => {
     if (block.items.some(item => item.libreError)) return false
+    const config = recipe.pages[page]
+    if (config.domain.startsWith('fle-')) {
+      const copy = fleSheet(block, page, index, block.tcfFormModes ?? config.tcfFormModes, recipe.imageOverrides)
+      if (!copy) return false
+      const previous = fle.get(page)
+      if (!previous) fle.set(page, copy)
+      else {
+        previous.questions.push(...copy.questions)
+        previous.tasks.push(...copy.tasks)
+        previous.issues.push(...copy.issues)
+      }
+      return true
+    }
+    if (!config.domain.startsWith('tcf-')) return false
     const tasks = tcfTasks(block, recipe.imageOverrides)
     if (!tasks.length) return false
     workshops.set(page, [...workshops.get(page) ?? [], ...tasks])
@@ -98,6 +113,12 @@ export function copyWorksheet(access: Access, sheet: SavedFiche, seed = sheet.re
     }
     const start = issues.length
     const before = questions.length + tasks.length
+    const contents = fle.get(i)
+    if (contents) {
+      tasks.push(...contents.tasks)
+      questions.push(...contents.questions)
+      issues.push(...contents.issues)
+    }
     tasks.push(...workshops.get(i) ?? [])
     issues.push(...result.issues.filter(issue => issue.source === source || issue.source.startsWith((i + 1) + '/')))
     for (const item of result.questions) {

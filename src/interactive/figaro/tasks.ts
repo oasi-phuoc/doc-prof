@@ -11,8 +11,9 @@ export type Task = {
   images?: string[]
   labels?: string[]
   audio?: string[]
+  playlist?: string[]
   actions?: WorksheetDocument['actions']
-  skill?: 'PE' | 'PO' | 'CE'
+  skill?: 'PE' | 'PO' | 'CE' | 'CO'
 }
 
 /** Read exactly one approved practical exercise, including the last sheet's
