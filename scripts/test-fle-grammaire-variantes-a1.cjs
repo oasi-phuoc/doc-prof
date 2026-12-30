@@ -11,15 +11,15 @@ const { ContextSheet } = load(root + '/src/fle/grammaire/contextes/ContextSheet'
 const objectifs = require('../src/fle/grammaire/contextes/objectifs.json')
 const mots = texte => texte.toLocaleLowerCase('fr').match(/\p{L}+/gu) ?? []
 
-test('A1 · des salutations aux tenues vestimentaires, au moins dix cas par objectif', () => {
-  for (let i = 1; i <= 61; i++) {
+test('A1 · des salutations au centre de soins, au moins dix cas par objectif', () => {
+  for (let i = 1; i <= 76; i++) {
     const code = 'G' + String(i).padStart(3, '0')
     assert.ok(variantesA1[code]?.length >= 8, code)
   }
 })
 
 test('Les séries A1 à partir des jours gardent les exemples A et B puis leurs huit variantes', () => {
-  for (const {id: context, unit, first, second} of objectifs.filter(o => o.id >= 'G019' && o.id <= 'G061')) {
+  for (const {id: context, unit, first, second} of objectifs.filter(o => o.id >= 'G019' && o.id <= 'G076')) {
     const options = {context, practiceQuantity:10}
     const cases = contextItems(options)
     assert.deepEqual(cases.map(t => t.id), ['A','B',3,4,5,6,7,8,9,10].map(s => context+'-'+s))
@@ -145,4 +145,19 @@ test('Pronoms de la toilette, équipement du bureau et accueil au futur proche',
     assert.match(réponse, /\b(?:vais|va|allons|allez|vont)\b/iu)
     assert.doesNotMatch(réponse, /\b(?:vais|va|allons|allez|vont) (?:participent|visitez|commencent)\b/iu)
   }
+})
+
+test('Au comptoir et au cabinet, les corrigés conservent les articles et les pronoms attendus', () => {
+  for (const [, , réponse] of variantesA1.G065)
+    assert.doesNotMatch(réponse, /à le(?:s)? |au (?:tomate|salade)|à la (?:œuf|ail|fromage)/iu)
+  for (const [, , réponse] of variantesA1.G067.slice(2)) {
+    assert.match(réponse, /\ben /iu)
+    assert.doesNotMatch(réponse, /(?:veux|prenez|prends|ai) en /iu)
+  }
+  for (const [, , réponse] of variantesA1.G071)
+    assert.doesNotMatch(réponse, /\b(?:nezs|un yeux|deux œils?)\b/iu)
+  for (const [, , réponse] of variantesA1.G072)
+    assert.doesNotMatch(réponse, /à le(?:s)? |à la (?:oreille|épaule|genou)|au cheville/iu)
+  for (const [, , réponse] of variantesA1.G075)
+    assert.match(réponse, /\bchez /iu)
 })
