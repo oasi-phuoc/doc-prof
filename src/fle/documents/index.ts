@@ -3,6 +3,9 @@ import { salutations } from './lectures/salutations'
 import { identite } from './lectures/identite'
 import { nationalites } from './lectures/nationalites'
 import { metiers } from './lectures/metiers'
+import { famille } from './lectures/famille'
+import { etatCivil } from './lectures/etatCivil'
+import { parente } from './lectures/parente'
 import { descriptionLieu } from './lectures/descriptionLieu'
 import { portrait } from './lectures/portrait'
 import { caractere } from './lectures/caractere'
@@ -81,6 +84,9 @@ function reply(id:string):Assignment {
 
 const supplements:Record<string,Support[]> = {
   salutations, identite, nationalites, metiers,
+  'a1-l02': famille,
+  etatCivil,
+  parente,
   descriptionLieu, portrait, caractere,
   dateInvitation,
 }

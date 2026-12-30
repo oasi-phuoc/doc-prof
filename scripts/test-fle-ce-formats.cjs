@@ -10,6 +10,9 @@ const { ScenarioPage } = get('scenarios/ScenarioPage')
 const texts = new Set()
 const firstIndex = {
   salutations:22, identite:34, nationalites:33, metiers:34,
+  'a1-l02':25,
+  etatCivil:25,
+  parente:25,
   descriptionLieu:29, portrait:31, caractere:28,
   dateInvitation:44,
 }
