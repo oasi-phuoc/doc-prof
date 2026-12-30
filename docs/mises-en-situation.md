@@ -202,11 +202,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Les appareils de la maison | Conjuguer pouvoir et garder l’infinitif | Signaler une machine à laver en panne | Texte prêt |
-| | | Demander à utiliser le four du foyer | Texte prêt |
-| | | Montrer comment démarrer le lave-vaisselle | Texte prêt |
-| | | Vérifier quels appareils fonctionnent pendant une coupure de gaz | Texte prêt |
-| | | Trouver un appareil à emprunter pour préparer un repas | Texte prêt |
+| 1. Les appareils de la maison | Conjuguer pouvoir et garder l’infinitif | Signaler une machine à laver en panne | Disponible |
+| | | Demander à utiliser le four du foyer | Disponible |
+| | | Montrer comment démarrer le lave-vaisselle | Disponible |
+| | | Vérifier quels appareils fonctionnent pendant une coupure de gaz | Disponible |
+| | | Trouver un appareil à emprunter pour préparer un repas | Disponible |
 | 2. Les réparateurs | Conjuguer venir au présent | Fixer un rendez-vous avec un plombier | Texte prêt |
 | | | Choisir qui appeler pour une serrure bloquée | Texte prêt |
 | | | Préparer un avis de passage pour les voisins | Texte prêt |
