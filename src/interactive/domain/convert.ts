@@ -2,7 +2,7 @@ import { isLogistiqueDomain } from '@/logistique/catalog'
 import { logistiqueQuestionImages } from '@/logistique/question-images'
 import {phraseSentence,syntaxModel,interrogativePrefix} from '@/francais/phrase-forms'
 import { buildPage } from '@/math/generate'
-import { createRng, shuffle } from '@/math/rng'
+import { createRng, shuffle, PAGE_SEED_STEP } from '@/math/rng'
 import type { FicheRecipe } from '@/fiches/recipe'
 import type { MathItem } from '@/math/types'
 import type { TcfCadreQuestion, TcfSheetItem } from '@/tcf/types'
@@ -102,7 +102,7 @@ export function convertRecipe(
       // Same source seed as buildWorksheets; convert before its print pagination.
       const page = buildPage(
         config,
-        recipe.seed + pageIndex * 7919,
+        recipe.seed + pageIndex * PAGE_SEED_STEP,
         exerciseNo,
         recipe.seed,
         recipe.evalMode,

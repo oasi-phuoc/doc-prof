@@ -3,6 +3,9 @@ import { PALETTE } from '../domain/palette'
 import { mascotStyle } from '../domain/mascot'
 import { act, active, advance, answer, endOfRound, mark, moves, start, summary, threat, type Game } from './core'
 import type { Question } from './catalog'
+import { FractionFigureView } from '../components/FractionFigureView'
+import { NumberSequenceView } from '../components/NumberSequenceView'
+import { GeometryFigure } from '@/components/math/GeometryFigure'
 
 export function Mascot({ dragon = false }: { dragon?: boolean }) {
   return <span aria-hidden="true" className={'fg-mascot' + (dragon ? ' fg-dragon' : '')}
@@ -74,7 +77,11 @@ function Turn({ game: g, change, context, previous }: Update & { context?: strin
         {prior.length > 0 && <details><summary>Étapes précédentes</summary>
           {prior.map(step => <p key={step.prompt}>{step.choices[step.correct]}</p>)}</details>}
       </div>}
+      {q.context && <div className="fg-note fg-document">{q.context}</div>}
       <h2>{q.prompt}</h2>
+      {q.figure && <div className="fg-figure"><GeometryFigure type={q.figure.type} dims={q.figure.dims} /></div>}
+      {q.fractionFigure && <FractionFigureView figure={q.fractionFigure} />}
+      {q.numberSequence && <NumberSequenceView sequence={q.numberSequence} />}
       {asking ? <>
         {g.phase === 'hint' && <div role="status" className="fg-warn"><strong>Indice · </strong>{q.hint} Réessaie.</div>}
         <Choices q={q} onAnswer={board ? undefined : i => change(answer(g, i))} />
@@ -115,7 +122,8 @@ function Summary({ game: g }: { game: Game }) {
   </>
 }
 
-export function Match({ initial, title, context, quit, home }: {
+export function Match({ initial, title, context, quit, home, checking, resume }: {
+  checking: boolean; resume: (next: () => void) => void
   initial: Game; title: string; context?: string; quit: () => void; home: () => void
 }) {
   const [game, setGame] = useState(initial)
@@ -146,7 +154,7 @@ export function Match({ initial, title, context, quit, home }: {
       <h2>{name} · {mode}</h2>
       <p>La partie reste ouverte dans cet onglet. Fermer ou actualiser la page efface cette séance.</p>
       <div className="fg-line">
-        <button className="fg-primary" onClick={() => setPaused(false)}>Reprendre</button>
+        <button className="fg-primary" disabled={checking} onClick={() => resume(() => setPaused(false))}>Reprendre</button>
         <button onClick={() => { setPaused(false); setGame({ ...game, phase: 'summary' }) }}>Arrêter et voir le bilan</button>
         <button onClick={quit}>Abandonner</button>
       </div>
@@ -154,11 +162,11 @@ export function Match({ initial, title, context, quit, home }: {
       <Summary game={game} />
       {previous && <details><summary>Bilan initial</summary><Summary game={previous} /></details>}
       <div className="fg-line">
-        {!previous && review.length > 0 && <button className="fg-primary" onClick={() => {
+        {!previous && review.length > 0 && <button disabled={checking} className="fg-primary" onClick={() => resume(() => {
           setPrevious(game)
           setGame(start(review, game.kind, game.mode, true))
-        }}>Revoir les questions ({review.length})</button>}
-        <button onClick={() => { setPrevious(undefined); setGame(initial) }}>Rejouer</button>
+        })}>Revoir les questions ({review.length})</button>}
+        <button disabled={checking} onClick={() => resume(() => { setPrevious(undefined); setGame(initial) })}>Rejouer</button>
         <button onClick={quit}>Retour</button>
         <button onClick={home}>Quitter</button>
       </div>

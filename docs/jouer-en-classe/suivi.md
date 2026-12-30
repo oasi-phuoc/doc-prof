@@ -61,6 +61,10 @@ console.log(items.filter(t=>ids.includes(t.domain)).length, '/', items.length)
 JS
 ```
 
+### Contrôle du lot 01
+
+`node --test tests/interactive/figaro-sources.test.cjs tests/interactive/figaro.test.mjs` vérifie les domaines, activités et accès aux fiches. L’inventaire direct passe à 82 entrées pour un compte `full` disposant de tous les domaines non logistiques, à 18 pour un compte limité à la géométrie et à zéro sans session. Deux des 86 entrées initiales sont guidées. Les données d’une fiche passent d’abord par la migration et la validation de la bibliothèque. Le contrôle du jeu inclut ses blocs supplémentaires et son instantané libre. Une fiche mixte autorisée peut fournir les pages du périmètre. Une activité interdite masque toute la fiche.
+
 ## Contrat de conversion
 
 1. **Droits.** Centraliser une liste fermée de domaines du jeu. La croiser avec `domainsForAccount`, les règles de `src/fiches/full-access.ts` et `src/logistique/domains.ts`. Contrôler le contenu à la préparation et à l’ouverture, y compris fiche directe, nouvelle série, reprise, import, partage et publication en salle. Respecter les restrictions de l’activité addition et les autorisations PQ. Une restriction n’est jamais contournée par un alias de domaine.
@@ -107,8 +111,8 @@ Priorités **P0** pour le premier parcours utilisable, **P1** pour le périmètr
 | Lot | Priorité | Dépend de | Livrable et preuve attendue | État / commit |
 | --- | --- | --- | --- | --- |
 | 00 | P0 | — | Plan et maquette. Tester le parcours sans aide avec un enseignant et un apprenant. | Maquette vérifiée techniquement · essai en classe à faire |
-| 01 | P0 | 00 | Politique de domaines commune et inventaire actualisé. Prouver les refus par lien, import, reprise et compte restreint. | Politique locale et refus directs vérifiés pour les exemples. Fiches, serveur et imports à faire. |
-| 02 | P0 | 01 | Conversion fidèle d’une fiche et diagnostic. Comparer une sélection modifiée de 12 questions sur plusieurs pages avec son corrigé. | À faire |
+| 01 | P0 | 00 | Politique de domaines commune et inventaire actualisé. Prouver les refus par lien, import, reprise et compte restreint. | Politique commune des exemples et des fiches, contrôle des activités et inventaire vérifiés. Pas de point d’import ni de publication réseau ouvert dans le pilote. Contrôle serveur à intégrer au lot 11. |
+| 02 | P0 | 01 | Conversion fidèle d’une fiche et diagnostic. Comparer une sélection modifiée de 12 questions sur plusieurs pages avec son corrigé. | Comparaison de 12 questions modifiées et générées réussie. Bibliothèque raccordée. Fiche courante du générateur à raccorder. |
 | 03 | P0 | 01, 02 | Accueil, choix par thème ou module, préparation unique, reprise, création depuis banque et rédaction d’un QCM. Vérifier clavier, mobile et retour sans perte. | Pilote en mémoire sur les exemples. Banque réelle et reprise durable à faire. |
 | 04 | P0 | 02, 03 | Quiz au tableau et solo. Pilotes FLE A1 salutations, comparaison de nombres, figures, réception EVA. Valider un exercice par pilote et un bilan explicable. | Quiz solo et tableau sur des exemples fictifs. Adaptateurs réels à faire. |
 | 05 | P0 | 04 | Figaro solo. Choix de mascotte, intentions, trois actions, indice, défaite, défi à reprendre, reprise, erreurs et questions non vues. | Pilote local jouable et moteur testé. Choix de mascotte et sauvegarde à faire. |
@@ -195,3 +199,9 @@ node docs/jouer-en-classe/autonome.cjs --verifier
 ```
 
 **Limites de la maquette.** Les données vivent dans l’onglet. Les contrôles du formulaire portent sur les champs, le nombre de propositions, le choix de la bonne réponse, les doublons textuels et la présence d’un cas PQ. La pertinence pédagogique, les équivalences numériques et l’éligibilité métier des contenus ne sont pas certifiées par cette maquette. Les essais en classe, la conversion depuis une vraie fiche, les autorisations, la reprise après fermeture, la lecture audio et les objectifs de performance restent à valider lors des lots correspondants.
+
+### Contrôle du lot 02
+
+La carte **Utiliser une fiche** charge la bibliothèque à la demande si le service est configuré. La sélection autorisée est une copie en mémoire. La bibliothèque est relue avant lancement, reprise après pause, révision et nouvelle partie. Si la version change, ouvrir explicitement la nouvelle fiche. Une fiche enregistrée ne reçoit une nouvelle graine qu’avec **Nouveau tirage**. La graine et les positions d’origine sont conservées sur les séries mixtes. La sélection partielle demande confirmation.
+
+Le test de parité `tests/interactive/figaro-sources.test.cjs` compare 12 questions, dont une fraction modifiée, au résultat de `buildWorksheets` sur deux pages. Il contrôle les corrigés, les positions des pages, le nouveau tirage et la conservation des modifications. La suite `tests/interactive/figaro-browser.mjs` vérifie le pilote à 360, 390, 768 et 1 366 px. Les supports non restitués sont signalés. Les fiches ouvertes dans le générateur, les médias et les activités guidées restent à raccorder.

@@ -1,0 +1,103 @@
+import type { SavedFiche } from '@/fiches/recipe'
+import { distributeGrammar } from '@/fle/grammaire/questions'
+import { convertRecipe } from '../domain/convert'
+import { hash, canonicalJson, CONVERSION_VERSION } from '../domain/seeds'
+import type { Issue, Question as Original, Correction } from '../domain/types'
+import { invalidQuestion, labels, type Chapter, type Question } from './catalog'
+import { subject, type Access } from './policy'
+import { accessibleWorksheet } from './worksheet-access'
+
+export type Reference = {
+  id: string
+  version: string
+  seed: number
+  series: number
+  redraw: boolean
+  issues: Issue[]
+}
+export type WorksheetCopy = {
+  title: string
+  chapter: Chapter
+  questions: Question[]
+  source: Reference
+  ids: string[]
+  origin: 'saved'
+}
+
+export const versionOf = (sheet: SavedFiche) => sheet.updatedAt + '/' + hash(canonicalJson(sheet.recipe))
+
+function adapt(q: Original, correction?: Correction): Question | string {
+  if (q.mode !== 'choice' || q.compatibility === 'teacher-led') {
+    return 'Activité guidée à travailler avec l’enseignant.'
+  }
+  if (q.audio || q.audioParts?.length || q.choices.some(c => c.audio)) {
+    return 'Écoute à conserver avec son groupe de questions.'
+  }
+  if (q.grammarImages?.length || q.images.length || q.phraseImages?.length || q.choices.some(c => c.image)) {
+    return 'Support illustré à vérifier dans la fiche.'
+  }
+  if (q.matchingGroup || q.wordClassification || q.wordBlank || q.words || q.oralSituation) {
+    return 'Conserver les éléments liés dans l’atelier.'
+  }
+  const correct = q.choices.findIndex(c => c.id === correction?.choiceId)
+  if (!correction?.choiceId || correct < 0) return 'Aucune réponse vérifiable.'
+  const question: Question = {
+    origin: { id: q.id, source: q.source },
+    unit: q.title, prompt: q.prompt,
+    context: q.context, figure: q.figure, fractionFigure: q.fractionFigure, numberSequence: q.numberSequence,
+    choices: q.choices.map(c => c.text), correct, hint: q.hints?.[0] ?? '',
+    explanation: correction.text.trim() === q.choices[correct].text.trim() ? '' : correction.text,
+  }
+  if (q.source.exerciseType === 'nombres-comparer') {
+    question.hint = 'Place les deux nombres sur une droite graduée. Le plus grand est à droite.'
+    question.explanation = correction.text + ' Le signe < signifie « plus petit que », > « plus grand que » et = « égal à ».'
+  }
+  return invalidQuestion(question, [], false) || question
+}
+
+/** Keep the source indices, including skipped pages. Filtering before generation
+ * would silently change the seeds of all subsequent activities. */
+export function copyWorksheet(access: Access, sheet: SavedFiche, seed = sheet.recipe.seed): WorksheetCopy {
+  if (!accessibleWorksheet(access, sheet)) throw new Error('Fiche inaccessible.')
+  const recipe = structuredClone(sheet.recipe)
+  recipe.seed = seed
+  recipe.pages = distributeGrammar(recipe.pages)
+  const page = recipe.pages.find(p => subject(p.domain))!
+  const domain = page.domain
+  if (!subject(domain)) throw new Error('Domaine indisponible.')
+  const chapter = { domain, topic: page.topic, name: labels[domain], units: [] }
+  const result = convertRecipe(recipe, sheet.name)
+  const questions: Question[] = []
+  const issues: Issue[] = []
+  for (const [i, p] of recipe.pages.entries()) {
+    const source = 'Page ' + (i + 1)
+    if (!subject(p.domain)) {
+      issues.push({ source, reason: 'Hors du périmètre du jeu.' })
+      continue
+    }
+    if (p.domain === 'logistique-pq') {
+      issues.push({ source, reason: 'Mission pratique à réaliser en entier avec l’enseignant.' })
+      continue
+    }
+    const start = issues.length
+    const before = questions.length
+    issues.push(...result.issues.filter(issue => issue.source === source || issue.source.startsWith((i + 1) + '/')))
+    for (const item of result.questions) {
+      if (item.source.page !== i) continue
+      const q = adapt(item, result.corrections[item.id])
+      if (typeof q === 'string') {
+        issues.push({ source: [i + 1, item.source.block + 1, item.source.item + 1].join('/'), reason: q })
+      } else questions.push(q)
+    }
+    if (questions.length === before && issues.length === start) issues.push({ source, reason: 'Support à travailler séparément.' })
+  }
+  return {
+    origin: 'saved', title: sheet.name, ids: [], chapter, questions,
+    source: {
+      id: sheet.id, version: versionOf(sheet), seed,
+      series: hash(canonicalJson([CONVERSION_VERSION, questions])),
+      redraw: recipe.pages.some(p => subject(p.domain) && [p, ...(p.extraBlocks ?? [])].some(b => !b.libreItems)),
+      issues,
+    },
+  }
+}
