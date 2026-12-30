@@ -1,5 +1,7 @@
 # Plan de refonte des exercices de grammaire FLE
 
+**Document historique.** Pour la nouvelle refonte des exercices FLE, consulter le [cahier des charges](refonte-exercices-fle.md) et la [matrice par sous-thème et notion](matrice-refonte-exercices-fle.csv).
+
 Pour toute création ou modification en FLE A1, A2 et B1, appliquer la [charte commune des exercices](impression-fle.md#charte-commune-des-exercices). La consigne, les exemples, les dialogues et les réponses emploient la même police et le même corps de 14 pt.
 
 **Refonte clôturée après le lot 4.** Les 81 parcours A1, les 55 parcours A2 et les 22 notions B1 réunissent 7 900 situations de grammaire. Le lot 5 de vérification en classe a été retiré sans être réalisé. La [compréhension écrite A1 et A2](lectures-fle.md) est suivie séparément.
