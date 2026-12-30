@@ -479,3 +479,83 @@ test('Sorties et patrimoine · vérifier tout le groupe avec dont et rouvrir la 
     assert.equal(redrawDossier(options,88,0,undefined,unit).grammarRevision,2)
   }
 })
+
+test('Famille · classer les noms, corriger deux légendes et conserver une modification du professeur',()=>{
+  const {situationPractice}=get('grammaire/practice-bank')
+  const {familyWorkshop}=get('grammaire/a1/famille')
+  for (const unit of ['a1-l02','parente']) {
+    const bank=situationBanks.get(unit)
+    const activity=fleTypes.find(t=>unitFor(t)===unit)
+    const page={topic:activity.topic,exerciseType:activity.id}
+    const menu=fleMenu(activity,page)
+    const task={unit,revision:bank.revision,draw:45,chapter:chapter(unit),quantity:50,hints:true}
+    const album=unit==='a1-l02'
+    for (const id of [4,7,8,13,14]) {
+      const item=menu.items.find(t=>t.id==='grammaire-'+id)
+      assert.equal(item.label,familyWorkshop(unit,id)[0])
+      const sheet=render(Grammar,{...task,id},false)
+      const key=render(Grammar,{...task,id},true)
+      if (id===4) {
+        if (album) assert.match(sheet,/<th>mon<\/th><th>ma<\/th><th>mes<\/th>/)
+        else assert.match(sheet,/Ton amie dort chez moi\./)
+      }
+      if (id===7) {
+        assert.match(sheet,/<th>Présentation<\/th>/)
+        assert.equal((sheet.match(/class="fle-line"/g)??[]).length,100)
+        assert.ok(key.includes(album?'Voici mes parents.':'Voici mon amie.'))
+      }
+      if (id===8) {
+        assert.ok(sheet.includes(album?'Ce sont ma parents.':'Voici ma amie.'))
+        assert.ok(key.includes(album?'Ce sont mes parents. Mes parents':'Voici mon amie. Mon amie'))
+      }
+      if (id===14) {
+        const {pool}=situationPractice(bank,id,task.draw)
+        for (const [situation,answer] of pool.values) {
+          assert.ok(sheet.includes(situation))
+          assert.ok(key.includes(answer))
+          const first=answer.split(' ')[0].toLowerCase()
+          const second=answer.split('. ')[1].split(' ').find(t=>['ma','mon','mes'].includes(t))
+          assert.ok(second && second!==first,answer)
+          if(!album)assert.notEqual(first==='mes',second==='mes',answer)
+        }
+      }
+    }
+    const {pool}=situationPractice(bank,7,task.draw)
+    const practice={key:pool.key,ids:[2],edits:{2:{values:['… tante arrive à midi.','Ma','Mon','Mes','Tante est féminin.']}}}
+    const options={...task,id:7,practice,quantity:1,batch:{offset:0,total:1,length:1}}
+    const student=render(Grammar,options,false)
+    assert.ok(student.includes('tante arrive à midi.') && !student.includes('ft-album'))
+    assert.match(render(Grammar,options,true),/class="fd-key">Ma<\/b>/)
+  }
+})
+
+test('Situation familiale · six statuts déclarés, six pronoms et accord du verbe dans les cinquante fiches',()=>{
+  const {situationBank,grammarVersion}=get('grammaire/banks')
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  const patterns=get('entrainement/classes-grammaire.json')
+  const unit='etatCivil'
+  assert.deepEqual(grammarVersion(unit),{grammarRevision:2})
+  const cases=situationBank(unit,2).cases
+  assert.equal(new Set(cases.map(c=>c.hint.split(' • ')[1])).size,6)
+  assert.equal(new Set(cases.map(c=>c.full.split(' ')[0])).size,6)
+  for (const c of cases) {
+    const [sujet,mot]=c.hint.split(' • ')
+    const pronom=c.full.split(' ')[0]
+    const verbe={Je:'suis',Elle:'est',Il:'est',Nous:'sommes',Ils:'sont',Elles:'sont'}[pronom]
+    const pluriel=sujet.includes('deux') || sujet.includes(' et ')
+    const femme=sujet.includes('femme') && !sujet.includes('homme')
+    const forme=mot==='en couple' ? mot : mot+(femme && mot!=='célibataire'?'e':'')+(pluriel?'s':'')
+    assert.equal(c.answer,verbe+' '+forme,c.id)
+    assert.ok(c.cue.includes(sujet) && c.cue.includes('« '+mot+' »'),c.id)
+    assert.equal(patterns[c.id].length,grammarTokens(c.full,c.id).length,c.id)
+  }
+  const activity=fleTypes.find(t=>unitFor(t)===unit)
+  for(const revision of [1,2]) {
+    const options={part:'grammaire',grammarRevision:revision,draw:32}
+    const face=generateFle({exerciseType:activity.id,topic:activity.topic,fleDossier:options},32).items[0].flePage.dossier
+    const row=ordered(situationBank(unit,revision).cases,32)[0]
+    const props={lesson:activity.lesson,face}
+    assert.ok(render(Dossier,props,false).includes(row.id))
+    assert.ok(render(Dossier,props,true).includes(row.full))
+  }
+})

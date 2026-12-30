@@ -1,3 +1,4 @@
+import { familyWorkshop } from '../grammaire/a1/famille'
 import { grammarTarget } from '../grammaire/cibles'
 import { catalogue, type Session, type Training } from './catalogue'
 
@@ -31,6 +32,8 @@ const identityTitles:Record<number,string> = {
 export function exerciseTitle(subject:Training['subject'],id:number,unit?:string) {
   if (subject==='grammaire') {
     if (unit==='identite' && identityTitles[id]) return identityTitles[id]
+    const atelier=unit && familyWorkshop(unit,id)
+    if (atelier) return atelier[0]
     const target=unit && grammarTarget(unit)
     if (target && id===2) return 'Repérer '+target.focus
     if (target && id===9) return 'Dictée · '+target.focus

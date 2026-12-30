@@ -216,6 +216,15 @@ async function inspect(group) {
   for (const [index, sheet] of panels.entries()) {
     const bounds = sheet.getBoundingClientRect()
     const fail = reason => failures.push([group[index].id, reason])
+    for (const article of sheet.querySelectorAll('article[data-step="grammaire"]:is([data-unit="a1-l02"],[data-unit="parente"],[data-unit="etatCivil"])')) {
+      const zoom=Number(getComputedStyle(article).zoom)
+      for (const t of article.querySelectorAll('.ft-album td,.ft-line,.fle-instruction,.fd-verb-choices,.phrase-bubble')) {
+        if (parseFloat(getComputedStyle(t).fontSize)*zoom < 18.62) {
+          fail('Texte de grammaire inférieur à 14 pt')
+          break
+        }
+      }
+    }
     for (const article of sheet.querySelectorAll('article[data-greeting][data-step="grammaire"]')) {
       if (article.dataset.greeting === 'ordre') {
         const list = article.querySelector('.gs-order')
@@ -322,8 +331,8 @@ async function main() {
     async function paginate(group) {
       const initial=group.flatMap(({page,faces})=>faces(page))
       const errors=await page.evaluate(inspect,initial)
-      const greetings = group.some(({page})=>page.items[0]?.flePage?.dossier?.options.greeting)
-      if (!errors.length || (!grammarOnly && !greetings)) return check(initial,errors)
+      const grammar = group.some(({page})=>page.items[0]?.flePage?.dossier?.part==='grammaire')
+      if (!errors.length || (!grammarOnly && !grammar)) return check(initial,errors)
       const failed=new Set(errors.map(([id])=>id))
       const final=[]
       for(const {page:sheet,faces} of group) {

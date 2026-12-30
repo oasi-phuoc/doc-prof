@@ -10,6 +10,7 @@ const {defaultPage}=get('math/catalog')
 const {unitTitles,unitFor,vocabulary}=get('fle/dossier/parcours')
 const {lessonActivities}=get('fle/curriculum')
 const {lessonB1}=get('fle/b1/programme')
+const {familyWorkshop}=get('fle/grammaire/a1/famille')
 const {grammarTarget}=get('fle/grammaire/cibles')
 const {grammarRange,grammarUnit}=get('fle/grammaire/questions')
 const {situationBanks,lessonSituations}=get('fle/grammaire/banks')
@@ -106,6 +107,8 @@ function review(item,unit,topic,objectives) {
     const target=grammarTarget(bank.unit,bank.revision)
     if(!code)return situation(bank,three,'La fiche associe choix, transformation et production. '+(target?.criterion ?? 'Vérifier les trois corrigés.'))
     const [stage,title]=actions.get(code)
+    const atelier=familyWorkshop(unit,code,bank.revision)
+    if (atelier) return situation(bank,stage+' · '+atelier[1],verdicts[code]+' '+target.criterion)
     // La validation des demandes ouvertes et des distracteurs dépend
     // toujours de l'adéquation de chaque cas à la consigne.
     const adapt=[5,8,13,14].includes(code)
@@ -174,6 +177,7 @@ for(const [unit,id,label,next,why] of [
   ['outilsBureau','gram-ex-f7-curriculum-t','Accorder l’adjectif avec le nouveau nom','G053','Le matériel remplace les sujets généraux de l’ancienne série.'],
   ['caractere','theorie-avoir-qualite','Avoir et le nom d’une qualité','theorie-accord-qualite','Le lexique actif contient des adjectifs.'],
   ['fle-b1-l04','b1-l04-1/1','Relier deux informations avec dont','b1-l04-1/2','Dans la première version, la réponse était toujours « dont ». Contrôler aussi la suppression de « en » et des possessifs.'],
+  ['etatCivil','etatCivil/1','Accorder le statut à la troisième personne du singulier','etatCivil/2','Changer de point de vue et de nombre. Réunir le verbe et le statut indiqué dans la réponse.'],
   ['mois','mois/1','Ajouter en devant le mois','mois/2','La série donnait toujours la réponse « en ». La date, le mois seul et les changements de mois doivent être distingués.'],
   ['lieuxCulturels','lieuxCulturels/1','Employer cet devant une voyelle','lieuxCulturels/2','La série donnait toujours « Cet ». Répartir les quatre démonstratifs dans les lieux du sous-thème.'],
   ['caractere','caractere/1','Le caractère avec être et avoir','caractere/2','Les situations de la révision 1 sont conservées uniquement pour les anciennes fiches.'],

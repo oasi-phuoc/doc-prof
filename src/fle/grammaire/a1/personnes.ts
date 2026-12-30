@@ -170,12 +170,14 @@ function possessive(event: string, i: number, extended: boolean) {
   const p = many ? 2 : f && !vowel(noun) ? 1 : 0
   const [a, b, c] = forms('Mon Ma Mes', p)
   const action = many ? [plural[first], ...rest].join(' ') : event
+  const photo = 'Album • ' + noun + '. Quelle légende se termine par « ' + action + ' » ?'
+  const guest = 'Invité • ' + noun + '. Qui ' + event + ' ?'
   return task(
     '[' + a + '] ' + noun + ' ' + action + '.',
     [b, c],
     ['Ton', 'Ta', 'Tes'][p] + ' ' + noun + ' ' + action + '.',
-    'Parlez de votre famille. Utilisez mon, ma ou mes.',
-    'Famille • ' + noun + '. Qui ' + event + ' dans votre famille ?',
+    'Remplacez le premier mot par mon, ma ou mes. Gardez la suite.',
+    extended ? guest : photo,
     undefined,
     'On dit « ' +
       a.toLowerCase() +
@@ -245,14 +247,14 @@ export const persons = [
   series(
     'a1-l02',
     'Dites mon frère, ma sœur et mes parents. Regardez le nom après le petit mot.',
-    'Présentez un membre de votre famille.',
+    'Écrivez la légende avec mon, ma ou mes.',
     family,
     (s, i) => possessive(s, i, false),
   ),
   series(
     'parente',
     'Dites mon oncle, ma tante et mes cousins. Avant une voyelle, utilisez mon au singulier.',
-    'Parlez de votre famille élargie.',
+    'Répondez avec mon, ma ou mes. Parlez de vos invités.',
     links,
     (s, i) => possessive(s, i, true),
   ),

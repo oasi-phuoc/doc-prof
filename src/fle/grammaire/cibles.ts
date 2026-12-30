@@ -3,11 +3,12 @@
 const targets:[string,string,string][]=[
   ['nationalites','l’adjectif de nationalité','La nationalité s’accorde avec la personne présentée.'],
   ['metiers','le nom du métier','Le métier et la personne ont le même genre.'],
-  ['a1-l02 parente','le possessif de la famille','Le nom du proche détermine mon, ma ou mes. Attention à mon amie.'],
+  ['a1-l02','le possessif de la famille','Le nom du proche détermine mon, ma ou mes.'],
+  ['parente','le possessif devant le nom de chaque invité','Devant une voyelle au singulier, utilisez mon, même devant amie. Au pluriel, utilisez mes.'],
   ['a1-l09','la qualité du collègue','L’adjectif décrit la personne qui fait le geste.'],
   ['qualites','la qualité conseillée','L’adjectif après sois s’accorde avec la personne à qui on parle.'],
   ['portrait','être ou avoir dans le portrait','Être introduit une qualité, avoir une partie du corps.'],
-  ['etatCivil','la situation de famille','Le mot qui indique l’état civil s’accorde avec la personne.'],
+  ['etatCivil','être et la situation familiale','Le verbe et l’adjectif suivent le sujet. « En couple » reste identique.'],
   ['descriptionLieu','la forme qui présente ou situe','La réponse nomme un objet, indique sa présence ou le situe.'],
   ['caractere','l’adjectif de caractère','L’adjectif s’accorde avec la personne ou le groupe décrit.'],
   ['logements','l’article indéfini du logement','Un, une ou des présente le logement pour la première fois.'],
@@ -108,6 +109,7 @@ const targets:[string,string,string][]=[
 const byUnit = new Map(targets.flatMap(([units,focus,criterion])=>
   units.split(' ').map(unit=>[unit,{focus,criterion}] as const)))
 export function grammarTarget(unit:string,revision=2) {
+  if (unit==='etatCivil' && revision===1) return {focus:'la situation de famille',criterion:'Le mot qui indique l’état civil s’accorde avec la personne.'}
   if (unit==='mois' && revision===1) return {focus:'le mot devant le mois',criterion:'En introduit le mois de l’événement.'}
   if (unit==='caractere' && revision===1) return {
     focus:'être ou avoir pour décrire la personne',

@@ -1,3 +1,5 @@
+import { ClasserProches, PresenterProches, CorrigerProches } from '../grammaire/a1/Album'
+import { familyProduction } from '../grammaire/a1/famille'
 import { grammarTarget } from '../grammaire/cibles'
 import { situationPractice } from '../grammaire/practice-bank'
 import type { Picked } from '../comprehension/questions'
@@ -39,7 +41,8 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   const offset = batch?.offset ?? 0
   const target = bank && grammarTarget(unit,revision)
   const selected = bank && (practice ? situationPractice(bank,id,draw,quantity,start).select(practice) : trainingCases(bank,draw,id,quantity,start))
-  const cases = selected?.slice(offset,batch && offset+batch.length)
+  const slice = selected?.slice(offset,batch && offset+batch.length)
+  const cases = id===14 && !practice ? slice?.map(c=>familyProduction(unit,c)) : slice
   // Rappeler une observation de l’étape 1, jamais la solution d’une des
   // transformations sélectionnées, y compris celles des pages suivantes.
   const example = id===11 && bank && !offset && trainingCases(bank,draw,1).find(c=>
@@ -53,6 +56,13 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   const rowsForExercise: typeof rows = cases ? cases.map(c => [c.prompt,c.answer,c.wrong])
     : [1,3,6,8].includes(id) ? rows.slice(0,half) : [2,4,7,9].includes(id) ? rows.slice(half) : rows
   const list = cases ? rowsForExercise : rowsForExercise.slice(0,quantity).slice(offset,batch && offset+batch.length)
+  const famille=unit==='a1-l02' || unit==='parente'
+  // Les anciennes fiches personnalisées peuvent contenir une autre forme de phrase.
+  // Ne jamais déduire un nom ou un article en ignorant une modification.
+  const original=famille && bank && !Object.keys(practice?.edits ?? {}).length
+  if (original && cases && id===4 && unit==='a1-l02') return <ClasserProches cases={cases} offset={offset} correction={correction}/>
+  if (original && cases && id===7) return <PresenterProches cases={cases} offset={offset} correction={correction} album={unit==='a1-l02'}/>
+  if (original && cases && id===8) return <CorrigerProches cases={cases} offset={offset} correction={correction} album={unit==='a1-l02'}/>
   if (id === 1) return <>
     {list.map(([q,a],i) => <div className="ft-line" key={i}>{cases?.[i].full ?? complete(q,a)}</div>)}</>
   if (id === 6) return <div className="fd-identity-lines">{list.map(([q,a],i)=>{
@@ -85,7 +95,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
       <Line long answer={key(b)}/><Line>Autre exemple</Line></>
   }
   if (id === 13 && cases && bank) return <>
-    <p>{bank.action}</p>
+    {!famille && unit!=='etatCivil' && <p>{bank.action}</p>}
     {cases.map(c => <Line key={c.id} long answer={key('Exemple de réponse · '+c.full)}>{c.cue}</Line>)}
     {criterion}
   </>
@@ -108,7 +118,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   return <>
     {target && id===2 && <p>Repérez {target.focus}.</p>}
     {target && [9,15].includes(id) && <p>À vérifier · {target.focus}</p>}
-    {(id === 2 || id === 4 || (id === 7 && hints)) && forms(list)}
+    {(id === 2 || id === 4 || (id === 7 && hints)) && (original ? <Choices words={['Mon','Ma','Mes']}/> : forms(list))}
     {list.map(([q,a,b],i) => {
       const item = cases?.[i]
       const sentence = item?.full ?? complete(q,a)
@@ -126,6 +136,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
         case 9: return <Line key={i} long answer={key(explained)}/>
         case 15: return <Line key={i} long answer={key(explained)}>{sentence}</Line>
         default: return <div className="ft-line" key={i}>
+          {original && id===4 && unit==='parente' && <>{item?.source} → </>}
           {item?.hint && item.hint + ' → '}
           {before}<span className="fle-blank">{correction && <b className="fd-key">{a}</b>}</span>{after}
           {!item && q.match(cuePattern)?.[0]}

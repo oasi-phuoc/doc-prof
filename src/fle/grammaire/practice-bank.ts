@@ -1,3 +1,4 @@
+import { familyProduction } from './a1/famille'
 import { ordered } from '../dossier/worksheet'
 import { identityForms,identityCloze,identitySentences } from './identite-pratique'
 import { identityQuestions,identityVerbs } from './expressions-identite'
@@ -73,7 +74,7 @@ export function situationPractice(bank:SituationBank,id:number,draw:number,n?:nu
   if (id===0) rows.splice(-2)
   if ([10,11,12].includes(id)) return series(key,rows,count,['Phrase de départ','Réponse','Transformation','Explication'],
     r=>[r.source,r.full,r.change,r.reason],(r,[source,full,change,reason])=>({...r,source,full,change,reason}))
-  if ([13,14,17].includes(id)) return series(key,rows,count,['Situation','Réponse modèle'],
+  if ([13,14,17].includes(id)) return series(key,id===14 ? rows.map(r=>familyProduction(bank.unit,r)) : rows,count,['Situation','Réponse modèle'],
     r=>[id===14?r.production:r.cue,r.full],(r,[cue,full])=>({...r,cue,production:cue,full}))
   return series(key,rows,count,[...forms,'Explication'],r=>[r.prompt,r.answer,r.wrong,r.other,r.reason],
     (r,[prompt,answer,wrong,other,reason])=>{

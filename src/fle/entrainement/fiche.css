@@ -38,3 +38,10 @@
 .fle-training .ft-connect img { height:15mm; width:32mm; }
 .fle-training section:only-of-type .ft-line { min-height:20mm; }
 .fle-training section:only-of-type .ft-grid img { height:38mm; }
+
+.fle-training .ft-album { width:100%; table-layout:fixed; border-collapse:collapse; font-size:14pt; }
+.fle-training .ft-album tr { break-inside:avoid; }
+.fle-training .ft-album :is(th,td) { padding:2mm; border:.25mm solid var(--fle-ink); text-align:left; height:14mm; }
+.fle-training .ft-album th { background:color-mix(in srgb,var(--fle-ink) 8%,white); }
+.fle-training .ft-album th:first-child { width:40%; }
+.fle-training .ft-album .fle-line { height:auto; min-height:var(--fle-writing-space,11mm); }
