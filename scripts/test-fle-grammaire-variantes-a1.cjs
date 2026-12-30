@@ -1,15 +1,65 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
+const { existsSync } = require('node:fs')
+const { createElement } = require('react')
+const { renderToStaticMarkup } = require('react-dom/server')
 const { root, load } = require('./gattegno-loader.cjs')
 const { variantesA1 } = load(root + '/src/fle/grammaire/contextes/variantes-a1')
+const { contextItems, contextPractice } = load(root + '/src/fle/grammaire/contextes')
+const { ContextSheet } = load(root + '/src/fle/grammaire/contextes/ContextSheet')
 
 const objectifs = require('../src/fle/grammaire/contextes/objectifs.json')
 const mots = texte => texte.toLocaleLowerCase('fr').match(/\p{L}+/gu) ?? []
 
-test('Faire connaissance, famille et description atteignent dix cas par objectif', () => {
-  for (let i = 1; i <= 18; i++) {
+test('A1 · des salutations aux pièces du logement, au moins dix cas par objectif', () => {
+  for (let i = 1; i <= 31; i++) {
     const code = 'G' + String(i).padStart(3, '0')
     assert.ok(variantesA1[code]?.length >= 8, code)
+  }
+})
+
+test('Les fiches du temps, des invitations et du logement gardent les exemples A et B puis leurs huit variantes', () => {
+  for (const {id: context, unit, first, second} of objectifs.filter(o => o.id >= 'G019' && o.id <= 'G031')) {
+    const options = {context, practiceQuantity:10}
+    const cases = contextItems(options)
+    assert.deepEqual(cases.map(t => t.id), ['A','B',3,4,5,6,7,8,9,10].map(s => context+'-'+s))
+    assert.deepEqual(cases.slice(0,2).map(t => t.prompt), [first[0],second[1]])
+    const render = correction => renderToStaticMarkup(createElement(ContextSheet,{face:{unit,options},correction}))
+    const student = render(false), key = render(true)
+    assert.doesNotMatch(student, /fd-key|fc-note|___|\[|\]/)
+    assert.equal((key.match(/class="fc-note"/g)??[]).length,10)
+    assert.equal((key.match(/class="fd-key"/g)??[]).length,10)
+    for (const html of [student,key]) {
+      assert.deepEqual([...html.matchAll(/data-case="([^"]+)"/g)].map(m=>m[1]), cases.map(t=>t.id))
+    }
+  }
+})
+
+test('Les cadrans restent liés aux questions après un changement d’ordre et disparaissent si la consigne est modifiée', () => {
+  const context = 'G023', unit = 'heureInvitation'
+  const {pool} = contextPractice(context)
+  const practice = {key:pool.key, ids:[5,3,2,4]}
+  const render = correction => renderToStaticMarkup(createElement(ContextSheet, {face:{unit,options:{context,practice}},correction}))
+  const clocks = html => [...html.matchAll(/<img [^>]*src="([^"]+)"/g)].map(m=>m[1])
+  const expected = ['5h10','2h30','8h15','9h45'].map(h => '/lib/images/grammaire/fle/supports/horloge-'+h+'.webp')
+  for (const path of expected) assert.ok(existsSync(root+'/public'+path),path)
+  assert.deepEqual(clocks(render(false)),expected)
+  assert.deepEqual(clocks(render(true)),expected)
+  practice.edits = {3:{values:['Il est midi. Donnez l’heure du repas.', 'On mange à midi.', 'Le repas', 'Employer à.']}}
+  assert.deepEqual(clocks(render(false)),expected.filter((_,i)=>i!==1))
+  assert.match(render(true),/On mange à midi\./)
+})
+
+test('Les mois, les saisons et les refus emploient les formes travaillées', () => {
+  for (const [titre, , corrigé] of variantesA1.G021) {
+    assert.match(corrigé, /\ben (?:quel mois|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)/iu, titre)
+  }
+  for (const [titre, , corrigé] of variantesA1.G022) {
+    assert.match(corrigé, /\b(?:au printemps|en (?:été|automne|hiver))/iu, titre)
+    assert.doesNotMatch(corrigé, /\b(?:en printemps|au (?:été|automne|hiver))/iu, titre)
+  }
+  for (const [titre, , corrigé] of variantesA1.G025) {
+    assert.match(corrigé, /\b(?:ne |n’)\p{L}+ pas\b/iu, titre)
   }
 })
 

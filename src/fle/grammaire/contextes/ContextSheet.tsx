@@ -7,6 +7,10 @@ import './contextes.css'
 
 const countriesToWrite=['Maroc','Italie','Suisse'].map(name=>countries.find(c=>c.country===name)!)
 const luca=profileRows(0).find(person=>person.name==='Luca')!
+// Ces quatre consignes décrivent aussi les aiguilles pour la lecture sans image.
+const clocks = new Map([
+  ['G023-3','8h15'], ['G023-4','2h30'], ['G023-5','9h45'], ['G023-6','5h10'],
+])
 
 function frenchSpacing(text:string) {
   return text.replace(/ (?=[?!;:»])/gu,'\u00a0').replace(/« /gu,'«\u00a0')
@@ -51,6 +55,7 @@ function TaskBody({task,correction}:{task:Task,correction:boolean}) {
     </div>
   </>
   const inline=prompt.includes('___')
+  const clock=!edited && clocks.get(id)
   const lines=answer.split(/(?<=[.!?])\s+(?=[A-ZÀ-ÖØ-Þ«])/u)
     .reduce((total,s)=>total+Math.ceil(s.length/52),0)
   return <>
@@ -59,7 +64,10 @@ function TaskBody({task,correction}:{task:Task,correction:boolean}) {
       <dl className="fc-card">
         <dt>Prénom</dt><dd>Lina</dd><dt>Nom</dt><dd>Favre</dd><dt>Âge</dt><dd>24 ans</dd>
       </dl>
-    </> : !edited && (id==='G106-A' || id==='G109-A')
+    </> : clock ? <div className="fc-clock">
+      <img width="104" height="104" src={`/lib/images/grammaire/fle/supports/horloge-${clock}.webp`} alt=""/>
+      <Prompt text={prompt}/>
+    </div> : !edited && (id==='G106-A' || id==='G109-A')
       ? <Prompt text={prompt.replace(/« ([^»]+?) »/g,(_,groups:string)=>groups.split(' / ').map(s=>'['+s+']').join(' '))
         .replace('] et [',']\n[').replace(/\]\.$/,']')}/>
       : !edited && id==='G077-B'

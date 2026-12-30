@@ -8,15 +8,27 @@ Les [fiches A1](Fiches-A1.pdf), leur [corrigé](Corrige-A1.pdf) et le [premier c
 
 Dans le générateur, choisir le niveau FLE et le sous-thème, puis **Grammaire → Grammaire en contexte**. Choisir l’objectif sous « Type d’exercice ». Ouvrir **Contenu** pour régler le nombre de questions et modifier les exercices. Vérifier la fiche élève et le corrigé avant l’impression. Cette option préserve les sélections par défaut des fiches existantes.
 
-Les 191 objectifs ont chacun deux exercices corrigés. Les objectifs G001 à G018 ont huit exercices supplémentaires chacun, soit 526 exercices au total. Ces compléments sont conservés dans `src/fle/grammaire/contextes/variantes-a1.ts`. Ajouter les nouvelles entrées à la fin de chaque liste pour conserver les positions enregistrées dans les fiches.
+Les 191 objectifs ont chacun deux exercices corrigés. Les objectifs G001 à G031 ont huit exercices supplémentaires chacun, soit 630 exercices au total dans « Grammaire en contexte ». Les 31 premières banques atteignent ainsi dix cas. La relecture pédagogique et l’audit des banques de situations existantes restent distincts de ce décompte.
+
+Pour les objectifs G019 à G031, commencer par les cas 3 et 4 pour repérer la forme. Les cas suivants permettent de la manipuler puis de la réemployer. Les deux exemples du cahier restent en tête de liste pour conserver les fiches enregistrées.
+
+| Objectifs | Situations de travail |
+| --- | --- |
+| G019 à G023 | Distinguer une habitude d’un événement unique, préciser une date, annoncer un mois ou une saison et fixer un rendez-vous. Les cas 3 à 6 de G023 associent un cadran à la description des aiguilles. |
+| G024 à G026 | Inviter, accepter, refuser en utilisant la négation et répartir les tâches du buffet au présent. |
+| G027 à G031 | Identifier un courrier, présenter des logements et faire visiter les pièces. Passer des articles indéfinis aux articles définis et distinguer le singulier du pluriel. |
+
+Les compléments sont conservés dans `src/fle/grammaire/contextes/variantes-a1.ts`. Ajouter les nouvelles entrées à la fin de chaque liste pour conserver les positions enregistrées. Si une consigne de lecture de l’heure est modifiée dans le générateur, le cadran associé est masqué. Prévoir les données nécessaires dans le texte.
 
 ## Actualiser et contrôler la banque
 
-Après une modification du CSV, exécuter à la racine du dépôt les commandes suivantes.
+Après une modification du CSV, exécuter à la racine du dépôt les commandes suivantes. Pour une modification des variantes seules, commencer par la mise à jour du classeur avec `suivi-fle-contextes.py`. Le script synchronise la feuille « Exercices » et les quantités par objectif en conservant les décisions de relecture.
 
 ```sh
 python3 scripts/import-fle-contextes.py
 python3 scripts/import-fle-contextes.py --check
+python3 scripts/suivi-fle-contextes.py
+python3 scripts/suivi-fle-contextes.py --check
 node --test scripts/test-fle-contextes.cjs scripts/test-fle-grammaire-variantes-a1.cjs
 ```
 

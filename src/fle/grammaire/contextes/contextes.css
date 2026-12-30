@@ -35,3 +35,10 @@
   border-radius:2mm;
 }
 .fc-card dd { margin:0; font-weight:700; }
+.fc-clock {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:center;
+  gap:4mm;
+}
+.fc-clock img { width:28mm; height:28mm; }
