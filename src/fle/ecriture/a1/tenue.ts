@@ -129,9 +129,9 @@ export const tenue: Ecrit[] = [
   ],
   [
     "Au bureau à vélo",
-    "Vous roulez à vélo avec un casque. Au bureau, vous enlèvez le casque et vous mettez une veste.",
+    "Vous roulez à vélo avec un casque. Au bureau, vous enlevez le casque et vous mettez une veste.",
     "À vélo, vous portez un casque, un gilet jaune et un pantalon. Au bureau, vous gardez votre pantalon. Le casque et le gilet restent au vestiaire. Vous enfilez une veste de travail.",
-    "Dites ce que vous enlèvez et ce que vous mettez en arrivant au bureau.",
+    "Dites ce que vous enlevez et ce que vous mettez en arrivant au bureau.",
     "Au bureau, j’enlève mon casque et je mets ma veste.",
     "Comparez vos deux tenues. Nommez le vêtement commun et indiquez où vont les accessoires du trajet.",
     "À vélo, je porte mon pantalon, mon casque et mon gilet jaune. Au bureau, je garde le pantalon et je mets ma veste de travail. Le casque et le gilet restent au vestiaire.",

@@ -292,6 +292,25 @@ const scenes: Record<string, Record<string, Illustration>> = {
     'Le troc de tissus': ['lexique/coton', 'Une branche de coton et un tissu blanc.'],
     'Le manteau au nettoyage': ['parcours/a2-mot-manteau', 'Un long manteau brun avec un grand col.'],
   },
+  tenue: {
+    'La tenue du premier service': ['lexique/hotel', 'L’entrée d’un hôtel.'],
+    'La chaleur à Nice': ['lexique/soleil', 'Un grand soleil jaune.'],
+    'Les lunettes restées sur le banc': ['parcours/a2-mot-lunettes', 'Des lunettes avec une monture brune.'],
+    'Un premier rendez-vous à la gare': ['lexique/gare', 'L’entrée de la gare sous une grande horloge.'],
+    'Une promenade sous la pluie': ['lexique/pluie', 'De la pluie tombe d’un gros nuage gris.'],
+    'Le sac pour la patinoire': ['parcours/a2-mot-gants', 'Une paire de gants pour le froid.'],
+    'Les habits à donner': ['parcours/a2-mot-manteau', 'Un long manteau d’hiver.'],
+    'La valise de deux jours': ['lexique/valise', 'Une petite valise verte à roulettes.'],
+    'Au bureau à vélo': ['parcours/a2-mot-casque', 'Un casque de vélo.'],
+    'La météo de la sortie scolaire': ['parcours/a2-mot-neige', 'Un sapin et le sol couverts de neige.'],
+    'Le magasin de vêtements d’occasion': ['parcours/a2-mot-short', 'Un short beige avec deux poches.'],
+    'Les vêtements du bébé': ['vocabulaire/bebe', 'Un bébé dort sur un petit matelas.'],
+    'La marche de nuit du quartier': ['lexique/nuit', 'La lune brille au-dessus d’une maison.'],
+    'Le tableau des saisons': ['lexique/saison', 'Un arbre change de couleur au fil des quatre saisons.'],
+    'Le change de la salle de sport': ['parcours/a2-mot-salle-de-sport', 'Une femme fait de l’exercice dans une salle de sport.'],
+    'La tenue de cérémonie': ['parcours/a2-mot-maries', 'Un couple en tenue de mariage.'],
+    'Une tenue à réparer avant la vente': ['parcours/a2-mot-bouton', 'Un bouton à quatre trous.'],
+  },
 }
 
 export function writingImage(unit: string, title: string): Illustration | undefined {
