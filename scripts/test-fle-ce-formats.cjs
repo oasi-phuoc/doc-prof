@@ -10,7 +10,7 @@ const { ScenarioPage } = get('scenarios/ScenarioPage')
 const texts = new Set()
 
 // La première série conserve ses indices et précède les nouveaux supports.
-for (const [unit, first] of Object.entries({salutations:22, identite:34, nationalites:33, metiers:34, descriptionLieu:29})) {
+for (const [unit, first] of Object.entries({salutations:22, identite:34, nationalites:33, metiers:34, descriptionLieu:29, portrait:31})) {
   const rows = writtenChoices(unit, 'CE')
   const counts = Object.keys(labels).map(genre => rows.filter(r => r.genre === genre).length)
   assert.ok(counts.every(n => n >= 10), unit + ' · ' + counts)

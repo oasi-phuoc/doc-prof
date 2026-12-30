@@ -103,7 +103,7 @@ export const entreprise: Ecrit[] = [
   [
     "La secrétaire en congé",
     "La secrétaire est en congé. Vous allez accueillir les visiteurs à sa place ce matin.",
-    "La secrétaire est absente toute la journée. Vous pouvez recevoir les visiteurs jusqu’à midi. Irène prend la suite à 13 h. Entrez midi et 13 h, la réception est fermée. Votre chef prépare le planning.",
+    "La secrétaire est absente toute la journée. Vous pouvez recevoir les visiteurs jusqu’à midi. Irène prend la suite à 13 h. Entre midi et 13 h, la réception est fermée. Votre chef prépare le planning.",
     "Écrivez à votre chef qui va recevoir les visiteurs ce matin et pourquoi.",
     "La secrétaire est en congé. Je vais recevoir les visiteurs ce matin.",
     "Donnez au chef le planning de remplacement pour la journée. Précisez la pause et qui va prendre chaque partie du service.",

@@ -175,6 +175,22 @@ const scenes: Record<string, Record<string, Illustration>> = {
     'Un collègue pour la course': ['vocabulaire/courir', 'Un homme court en tenue de sport.'],
     'La présentation du binôme': ['parcours/a2-mot-facture', 'Une facture et une calculatrice.'],
   },
+  entreprise: {
+    'L’entretien à confirmer': ['lexique/entretien-dembauche', 'Une personne reçoit un candidat pour un entretien.'],
+    'Le badge visiteur': ['parcours/a2-mot-badge', 'Un badge au bout d’un cordon.'],
+    'La réunion change de salle': ['lexique/reunion', 'Une équipe en réunion autour d’une table.'],
+    'Un programme en deux groupes': ['lexique/formation', 'Une formatrice explique un point à un groupe.'],
+    'Le vestiaire et les clés': ['lexique/casier', 'Un casier ouvert avec un manteau et un sac.'],
+    'Le tour de l’entreprise': ['parcours/a2-mot-magasin', 'La vitrine et la porte d’entrée d’un magasin.'],
+    'Un repas avec la nouvelle équipe': ['lexique/cantine', 'Des personnes mangent à la cantine.'],
+    'Une livraison pendant la formation': ['parcours/a2-mot-colis', 'Un colis fermé avec une étiquette.'],
+    'L’arrêt de bus du personnel': ['parcours/a2-mot-bus', 'Un bus de transport de voyageurs.'],
+    'La visite en tenue de travail': ['lectures/a1/scenes/toilette-20', 'Un responsable montre une blouse aux visiteurs.'],
+    'Le premier appel du standard': ['parcours/a2-mot-telephone', 'Un téléphone sur son socle.'],
+    'La formation du vendredi': ['parcours/a2-mot-caissiere', 'Une employée enregistre un article à la caisse.'],
+    'Le petit guide des pauses': ['parcours/a2-mot-tasse', 'Une tasse avec sa soucoupe.'],
+    'Un rendez-vous avec le directeur': ['parcours/a2-mot-bureau', 'Un bureau avec une lampe et des crayons.'],
+  },
 }
 
 export function writingImage(unit: string, title: string): Illustration | undefined {
