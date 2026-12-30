@@ -150,7 +150,7 @@ export function dossierActivity(topic: string, id: string) {
   if (topic === 'fle-a2-l04' && (id === 'gram-parcours-lettre-recommandee-a2' || id === 'gram-ex-a-la-poste-vocab-illustre')) {
     return fleActivity(topic + '-sejourA2Words')
   }
-  if (topic === 'fle-a1-l01' && ['gram-ex-a6-prov-pays','gram-ex-a3-nat-pluriel'].includes(id)) return fleActivity(topic + '-nationalites-words')
+  if (topic === 'fle-a1-l01' && ['gram-ex-a6-prov-pays','gram-ex-a3-nat-pluriel','gram-ex-a3-nat-feminin'].includes(id)) return fleActivity(topic + '-nationalites-words')
   if (topic === 'fle-a1-l21' && id.startsWith('gram-') && id.includes('f5-')) return fleActivity(topic+'-descriptionLieuWords')
   if (topic === 'fle-a1-l03') return fleActivity('fle-a1-l03-a1-l03Words')
   if (topic === 'fle-a1-l04') return fleActivity('fle-a1-l04-a1-l04Words')

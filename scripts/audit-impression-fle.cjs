@@ -11,6 +11,7 @@ const { WorksheetSheet } = source('components/generator/WorksheetSheet')
 const { DEFAULT_INSTITUTIONAL } = source('components/math/PrintDocumentChrome')
 const { selectionFor, selectedFlePages, comprehensionPicks } = source('components/generator/fle-selection')
 const { isFleGuide } = source('fle/folio')
+const { fitFleSheet } = source('fle/pagination')
 const { fitFleContent } = source('fle/fit-content')
 const { currentGrammarImageSupport } = source('grammaire/curriculum/image-support')
 const { defaultPage } = source('math/catalog')
@@ -149,17 +150,17 @@ function* sheets(lesson) {
     for (const page of pages) {
       const guide = isFleGuide(page)
       const pageNumber = guide ? 0 : ++number
-      for (const mode of guide ? ['student'] : ['student', 'answers']) {
-        const props = { page, mode, institutional, evalMode: false, total, pageNumber,
-          sheetIndex: pageNumber, documentTotalPoints: 0 }
+      const faces=(candidate,offset=0)=> (guide ? ['student'] : ['student','answers']).map(mode=>{
+        const props = { page:candidate, mode, institutional, evalMode: false, total, pageNumber:pageNumber+offset,
+          sheetIndex:pageNumber+offset, documentTotalPoints: 0 }
         const html = renderToStaticMarkup(React.createElement(WorksheetSheet, props))
           .replace(/<link [^>]*>/g, '').replace(/src="([^"]+)"/g, (attr, src) =>
             src.startsWith(root + path.sep) ? 'src="/' + path.relative(root,src).split(path.sep).join('/') + '"' : attr)
-        // Les images vérifiées sont normalement chargées par un effet React après montage.
-        const media = page.items.flatMap(item => item.grammar?.unit?.imageSupports ?? [])
+        const media = candidate.items.flatMap(item => item.grammar?.unit?.imageSupports ?? [])
           .map(currentGrammarImageSupport).map(({ id, src }) => [id, src])
-        yield { id: [lesson.id, name, pageNumber, mode].join('/'), html, media }
-      }
+        return { id: [lesson.id, name, pageNumber, offset, mode].join('/'), html, media }
+      })
+      yield {page,faces}
     }
   }
 }
@@ -251,8 +252,8 @@ async function main() {
     })
     await page.goto('http://fle.test/')
     await page.addScriptTag({ content: 'window.fitFleContent = ' + fitFleContent.toString() })
-    async function check(group) {
-      const errors = await page.evaluate(inspect, group)
+    async function check(group, knownErrors) {
+      const errors = knownErrors ?? await page.evaluate(inspect, group)
       for (const [id, reason] of errors) console.error(id, reason)
       failures += errors.length
       if (pdf) {
@@ -262,14 +263,54 @@ async function main() {
       }
       count += group.length
     }
+    // La génération hors ligne ne monte pas la prévisualisation React. Rejouer
+    // la même pagination pour les groupes trop grands avec les mesures des
+    // deux faces. Chaque page finale repasse les contrôles géométriques et PDF.
+    async function paginate(group) {
+      const initial=group.flatMap(({page,faces})=>faces(page))
+      const errors=await page.evaluate(inspect,initial)
+      if (!grammarOnly || !errors.length) return check(initial,errors)
+      const failed=new Set(errors.map(([id])=>id))
+      const final=[]
+      for(const {page:sheet,faces} of group) {
+        const pair=faces(sheet)
+        if (!pair.some(p=>failed.has(p.id))) { final.push(...pair); continue }
+        // Le moteur de pagination est synchrone. Mémoriser chaque mesure
+        // demandée et relancer sa recherche jusqu’à la dernière coupure.
+        const cache=new Map()
+        const measure=Symbol('measure')
+        let pages
+        while (!pages) {
+          let request
+          try {
+            pages=fitFleSheet(sheet,(candidate,offset)=>{
+              if(candidate===sheet)return false
+              const pair=faces(candidate,offset)
+              const key=pair.map(p=>p.html).join('')
+              if (cache.has(key))return cache.get(key)
+              request={key,pair}
+              throw measure
+            })
+          } catch(error) {
+            if(error!==measure)throw error
+            const issues=await page.evaluate(inspect,request.pair)
+            cache.set(request.key,!issues.length)
+          }
+        }
+        if (pages.length>1) splits+=pages.length-1
+        final.push(...pages.flatMap((p,i)=>faces(p,i)))
+      }
+      await check(final)
+    }
+    let splits=0
     for (const lesson of selected) {
       const group = []
       for (const sheet of sheets(lesson)) {
         group.push(sheet)
-        if (group.length === 80) await check(group.splice(0))
+        if (group.length===40) await paginate(group.splice(0))
       }
-      if (group.length) await check(group)
-      console.log(lesson.level, lesson.n, lesson.title, '· cumul', count, 'pages,', failures, 'anomalies')
+      if (group.length) await paginate(group)
+      console.log(lesson.level, lesson.n, lesson.title, '· cumul', count, 'pages,', failures, 'anomalies,', splits, 'coupures automatiques')
     }
     if (failures) process.exitCode = 1
   } finally {

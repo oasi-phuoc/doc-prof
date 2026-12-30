@@ -4,7 +4,7 @@
       "Dire sa provenance": ["gram-ex-a6-prov-pays"]
     },
     "Grammaire": {
-      "Les adjectifs de nationalité": ["gram-ex-a3-nat-pluriel"],
+      "Les adjectifs de nationalité": ["gram-ex-a3-nat-feminin", "gram-ex-a3-nat-pluriel"],
       "Pronoms sujet": ["gram-a2-theorie", "gram-ex-a2-curriculum-a", "gram-ex-a2-curriculum-t"]
     },
     "Communication": {

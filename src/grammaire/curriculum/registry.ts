@@ -1,5 +1,6 @@
 import { contextualB1 } from './fle-b1-contexts'
 import { contextualA2 } from './fle-a2-contexts'
+import { colleagues } from '@/fle/grammaire/a1/collegues'
 import { contextualA1 } from './fle-a1-contexts'
 import { withEncounterReadings, withShoppingReadings } from '@/fle/enchante/grammar-readings'
 import raw from './data/etre.json'
@@ -167,7 +168,7 @@ const beforeSituations = [
   ...GRAMMAR_PILOT_BANKS,
   // Ces quatre séries illustrées A2 complètent les 601 offres du programme pilote.
   ...newIllustratedOralA2.additional as GrammarBank[],
-  ...pdfExerciseBanks, ...flePracticeBanks,
+  ...pdfExerciseBanks, ...flePracticeBanks, colleagues,
   ...communicationDecks, ...everydayDecks, ...descriptionDecks, ...storyDecks, ...discourseDecks,
   ...foundationDecks, ...practiceDecks, ...bonjourDecks,
   ...progressiveA1, ...progressiveA2Forms, ...progressiveA2Sentences, ...progressiveB1,

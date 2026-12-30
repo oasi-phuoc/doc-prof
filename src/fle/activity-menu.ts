@@ -140,7 +140,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     const {category,notion,type,label} = entry
     // G053 travaille maintenant l’accord sur le matériel du bureau. Seul
     // un document déjà enregistré à cet emplacement garde les nationalités.
-    if (topic==='fle-a1-l09' && type.id==='gram-ex-a3-nat-pluriel' && block.exerciseType!==type.id) continue
+    if (topic==='fle-a1-l09' && ['gram-ex-a3-nat-pluriel','gram-ex-f7-curriculum-t'].includes(type.id) && block.exerciseType!==type.id) continue
     const section = category === 'Grammaire'
       ? (lesson === 'B1' ? notion : lesson.sheets.find(s => s.id === notion)?.titre ?? notion)
       : category === 'Vocabulaire' ? 'Exercices' : situations

@@ -197,7 +197,7 @@ test('Les fiches courtes gardent leurs anciennes sélections et renouvellent les
   }
 })
 
-for(const [level,count,linked,extra] of [['A1',62,13,6],['A2',47,8,7]]) {
+for(const [level,count,linked,extra] of [['A1',63,13,6],['A2',47,8,7]]) {
 test('Catalogue '+level+' · '+count+' banques, avec leurs corrections et leurs anciennes révisions', () => {
   const key = level.toLowerCase()
   const {grammarBankFor,selectedPracticeBank} = load(root + '/src/grammaire/curriculum/registry')
@@ -318,4 +318,30 @@ test('L’accord de nationalité reste dans « Les nationalités » et celui du 
   assert.ok(desk.items.some(i=>i.options?.context==='G053'))
   assert.ok(open('nationalites').items.some(i=>i.id===id))
   assert.equal(open('outilsBureau',id).current.id,id)
+})
+
+test('Le travail · les cinquante portraits du catalogue ciblent les qualités professionnelles',()=>{
+  const {fleResources}=get('generate')
+  const topic='fle-a1-l09'
+  const drill=fleTypes.find(t=>t.topic===topic && t.kind==='drill')
+  const [current]=fleResources(drill)
+  assert.equal(current.key,'gram-ex-f7-curriculum-collegues')
+  const {units}=current.bank
+  assert.equal(units.length,50)
+  for(const field of ['cue','prompt','answers']) assert.equal(new Set(units.map(u=>String(u[field]))).size,50)
+  for(const {cue,answers,targetSubject,explanation} of units){
+    const verb=/^(Les|Mes|Nos) /.test(targetSubject)?'sont':'est'
+    assert.ok(cue && explanation)
+    assert.ok(answers[0].startsWith(targetSubject+' '+verb+' '),answers[0])
+    assert.doesNotMatch(answers[0],/\s,|, (est|sont) /)
+  }
+  const previous='gram-ex-a3-nat-feminin'
+  const [legacy]=fleResources(drill,previous)
+  assert.equal(legacy.key,previous)
+  const picked=legacy.bank.units.slice(2,4)
+  const saved=generateFle({topic,exerciseType:drill.id,fleResourceKey:previous,count:2,
+    fleSelection:{drill:picked.map(u=>u.id)}},17)
+  assert.deepEqual(saved.items.map(item=>item.grammar.unit.answers),picked.map(u=>u.answers))
+  const national=fleTypes.find(t=>unitFor(t)==='nationalites')
+  assert.ok(fleMenu(national,{topic:national.topic,exerciseType:national.id}).items.some(x=>x.id===previous))
 })

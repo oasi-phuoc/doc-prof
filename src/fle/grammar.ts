@@ -27,6 +27,7 @@ const actions: Record<string, string> = {
   'gram-ex-c1-response-affirmative': 'Répondre par une phrase affirmative',
   'gram-ex-e4-curriculum-a': 'Dire à quelle fréquence on fait une activité',
   'gram-ex-e5-curriculum-o': 'Ordonner les étapes d’une activité',
+  'gram-ex-a3-nat-feminin': 'Mettre une nationalité au féminin',
   'gram-ex-a3-nat-pluriel': 'Mettre une nationalité au pluriel',
   'gram-ex-f7-curriculum-t': 'Accorder l’adjectif avec le nouveau nom',
   'gram-ex-f5-curriculum-progressive-commentaire-adjectif': 'Donner son avis ou décrire un article',
@@ -57,7 +58,7 @@ export function lessonSupplements(topic: string) {
       const type = byId.get(id)!
       const bank = grammarBankFor(id, level)
       const name = id.endsWith('-theorie') ? 'Fiche de référence' : type.label.replace(/^Parcours A[12] — /, '')
-      const label = actions[id] ?? (category === 'Grammaire' ? name : notion + ' · ' + name)
+      const label = actions[id] ?? greetingExercise(id)?.[1] ?? (category === 'Grammaire' ? name : notion + ' · ' + name)
       return { category, notion, type, label, bank }
     })))
 }
