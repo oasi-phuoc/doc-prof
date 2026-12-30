@@ -19,14 +19,21 @@ const units = [
   'a1-l19', 'a1-l20', 'musees', 'lieuxCulturels', 'artistes',
 ]
 const shopping = ['a2-l01', 'achatA2', 'paiementA2']
+const legacy = {}
+for (const [keys, titles] of [
+  [['livraisonA2','savA2'], ['Shopping', 'Au magasin de vêtements', 'L’anniversaire', 'La voiture']],
+]) {
+  for (const unit of keys) legacy[unit] = titles
+}
+const a2 = [...shopping, ...Object.keys(legacy)]
 const prompts = new Set(), models = new Set()
-for (const unit of [...units, ...shopping]) {
-  const level = shopping.includes(unit) ? 'A2' : 'A1'
+for (const unit of [...units, ...a2]) {
+  const level = a2.includes(unit) ? 'A2' : 'A1'
   const items = writtenChoices(unit, 'PE')
   if (level === 'A2') {
     // Les correspondances TCF doivent conserver les positions des anciennes fiches.
-    assert.deepEqual(items.slice(20, 24).map(item => item.title),
-      ['Shopping', 'Au magasin de vêtements', 'L’anniversaire', 'La voiture'], unit)
+    const titles = legacy[unit] ?? ['Shopping', 'Au magasin de vêtements', 'L’anniversaire', 'La voiture']
+    assert.deepEqual(items.slice(20, 20 + titles.length).map(item => item.title), titles, unit)
   }
   for (const format of ['mail', 'sms']) {
     const titles = new Set()
@@ -53,11 +60,11 @@ for (const unit of [...units, ...shopping]) {
         assert.ok(key.includes(model) && !key.includes(row[advanced ? 4 : 6]), label)
       }
     })
-    const minimum = level === 'A1' ? 10 : (format === 'mail' ? 9 : 7)
+    const minimum = !shopping.includes(unit) ? 10 : (format === 'mail' ? 9 : 7)
     assert.ok(titles.size >= minimum, unit + ' · ' + format)
   }
 }
-console.log(units.length, 'sous-thèmes A1,', shopping.length, 'sous-thèmes A2,', prompts.size, 'versions avec corrigé')
+console.log(units.length, 'sous-thèmes A1,', a2.length, 'sous-thèmes A2,', prompts.size, 'versions avec corrigé')
 
 // Le seuil s'applique à chaque format de chaque sous-thème, sans compensation entre les leçons.
 const { courses } = load(root + '/src/grammaire/theory/fle/course')
@@ -65,11 +72,11 @@ const { unitTitles } = get('dossier/parcours')
 const a1 = new Set(courses.filter(lesson => lesson.level === 'A1')
   .flatMap(lesson => unitTitles('fle-' + lesson.id).map(([unit]) => unit)))
 assert.ok(a1.size >= 85)
-for (const unit of [...a1, ...shopping]) {
+for (const unit of [...a1, ...a2]) {
   const items = writtenChoices(unit, 'PE')
   for (const format of ['situation', 'mail', 'sms']) {
     const titles = items.filter(item => item.genre === format).map(item => item.title)
     assert.ok(new Set(titles).size >= 10, unit + ' · ' + format)
   }
 }
-console.log(a1.size, 'sous-thèmes A1 et', shopping.length, 'sous-thèmes A2 avec au moins 10 situations, 10 courriels et 10 messages')
+console.log(a1.size, 'sous-thèmes A1 et', a2.length, 'sous-thèmes A2 avec au moins 10 situations, 10 courriels et 10 messages')
