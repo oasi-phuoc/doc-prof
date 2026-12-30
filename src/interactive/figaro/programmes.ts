@@ -2,7 +2,7 @@ import { prepareDomains } from '@/banks/load'
 import { documentsFor, listeningOrder } from '@/fle/co/media'
 import { listeningTopics } from '@/fle/co/selection'
 import { documentPool } from '@/fle/co/document'
-import { transcripts } from './fle-sheet'
+import { activities, genres, fleActivity, transcripts, type Activity } from './fle-sheet'
 import { lessonB1 } from '@/fle/b1/programme'
 import { chapter, unitTitles } from '@/fle/dossier/parcours'
 import { questionsOf, readingBank } from '@/fle/lectures/bank'
@@ -30,7 +30,7 @@ import type { FicheRecipe } from '@/fiches/recipe'
 export type EvaKind = 'verification' | 'situation' | 'maths'
 type Unit = { id: string; name: string; page?: PageConfig; task?: Task; year?: number }
 type Branch = { domain: Subject; topic: string; name: string; units: Unit[] }
-export type Selection = { domain: Subject; topic: string; ids: string[]; seed: number; decisions?: boolean; listening?: boolean; evaKinds?: EvaKind[]; limit?: number }
+export type Selection = { domain: Subject; topic: string; ids: string[]; seed: number; decisions?: boolean; listening?: boolean; evaKinds?: EvaKind[]; limit?: number; activity?: Activity; genre?: string }
 export type BankCopy = {
   title: string; chapter: Chapter; questions: Question[]; tasks: Task[]; issues: Issue[]
   ids: string[]; origin: 'bank'; bank: Selection; distribution: Distribution
@@ -198,6 +198,13 @@ export async function prepareSelection(access: Access, selection: Selection): Pr
     (limit !== undefined && (domain === 'logistique-pq' || !Number.isSafeInteger(limit) || limit < 1))) {
     throw Error('Sélection invalide.')
   }
+  const activity = selection.activity ?? (selection.listening ? 'co' : undefined)
+  const formats = activity === 'ce' || activity === 'pe' || activity === 'co' ? genres[activity] : undefined
+  if ((activity && !domain.startsWith('fle-')) ||
+      (selection.activity !== undefined && (!Object.hasOwn(activities, selection.activity) || selection.listening)) ||
+      (selection.genre !== undefined && (!formats || !Object.hasOwn(formats, selection.genre)))) {
+    throw Error('Format de compétence indisponible.')
+  }
   const { branch, units } = selectedUnits(access, selection)
   const evaKinds = new Set(selection.evaKinds ?? ['verification'])
   if (!evaKinds.size || [...evaKinds].some(k => !['verification', 'maths', 'situation'].includes(k))) {
@@ -209,7 +216,7 @@ export async function prepareSelection(access: Access, selection: Selection): Pr
   const questions: Question[] = []
   const tasks: Task[] = []
   const issues: Issue[] = []
-  const audio = new Set<string>()
+  const used = new Set<string>()
   let context: string | undefined
   if (selection.decisions && (domain !== 'logistique-pq' || !units[0].task || selection.listening)) throw Error('Mission inaccessible.')
   const offsets: number[] = []
@@ -225,8 +232,15 @@ export async function prepareSelection(access: Access, selection: Selection): Pr
       continue
     }
     if (!unit.page) {
+      if (activity && (activity !== 'co' || selection.genre)) {
+        const content = fleActivity(unit, activity, selection.genre, seed, used)
+        questions.push(...content.questions)
+        tasks.push(...content.tasks)
+        issues.push(...content.issues)
+        continue
+      }
       if (selection.listening) {
-        const document = listeningDocument(unit, seed, audio)
+        const document = listeningDocument(unit, seed, used)
         if (!document.length) issues.push({ source: unit.name, reason: 'Aucun autre document audio entier disponible en QCM pour cette rubrique.' })
         questions.push(...document)
         continue

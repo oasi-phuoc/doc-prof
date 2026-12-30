@@ -207,7 +207,8 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
   const choose = (next: Draft) => {
     const additions = draft?.questions.filter(q => q.unit === 'Questions ajoutées') ?? []
     if (draft && next.bank && screen === 'bankModify' && draft.bank?.domain === next.bank.domain &&
-      draft.bank.topic === next.bank.topic && draft.bank.listening === next.bank.listening) {
+      draft.bank.topic === next.bank.topic && draft.bank.listening === next.bank.listening &&
+      draft.bank.activity === next.bank.activity && draft.bank.genre === next.bank.genre) {
       const previous = new Map(draft.questions.map(q => [q.origin?.id, q]))
       next.questions = [...next.questions.map(q => previous.get(q.origin?.id) ?? q), ...additions]
       next.modified = draft.modified

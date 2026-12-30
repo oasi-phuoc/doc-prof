@@ -30,7 +30,7 @@ export function sharedQuiz(scope: string, domain: Subject, series: Question[], o
 
 /** Copies with private edits and external media stay on the teacher’s device. */
 export function publishedSelection(bank: Selection | undefined, series: Question[]): ProgrammeQuiz | undefined {
-  if (!bank || bank.listening || bank.domain === 'logistique-pq' || !series.length) return
+  if (!bank || bank.activity || bank.listening || bank.domain === 'logistique-pq' || !series.length) return
   const exerciseTypes = []
   for (const q of series) {
     const type = q.origin?.source.exerciseType

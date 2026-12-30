@@ -1,10 +1,11 @@
+import { hash } from '../domain/seeds'
 import type { WorksheetBlock } from '@/math/types'
 import type { Face } from '@/fle/dossier/parcours'
 import { scenarioPlay } from '@/fle/dossier/RoleCards'
 import { oralPractice, writtenPractice } from '@/fle/scenarios/production-practice'
 import { speakingStories } from '@/fle/scenarios/speakingStories'
 import { production, scenarios } from '@/fle/scenarios/scenes'
-import { extraReading, extraWriting, originalLayout, type Layout } from '@/fle/documents'
+import { extraReading, extraWriting, originalLayout, writtenChoices, type Layout } from '@/fle/documents'
 import { writingImage } from '@/fle/ecriture/a1/illustrations'
 import { monthImages } from '@/fle/ecriture/a1/mois'
 import { greetingArt } from '@/fle/salutations-texts'
@@ -174,5 +175,87 @@ export function fleSheet(block: WorksheetBlock, page: number, index: number, mod
       skip('Support ou sélection à vérifier dans la fiche d’origine.')
     }
   })
+  return result
+}
+
+// These are explicit alternatives for a new programme draw. The saved-sheet
+// path above never changes a response mode to obtain a scored question.
+export const activities = {
+  ce: 'Compréhension écrite',
+  'co-scenes': 'Compréhension orale · Quatre dialogues en images',
+  pe: 'Production écrite',
+  po: 'Production orale · Cartes de rôles',
+  'po-scenes': 'Production orale · Quatre scènes ou indices',
+}
+export type Activity = keyof typeof activities
+export const genres = {
+  ce: { dialogue: 'Dialogue', mail: 'Courriel reçu', sent: 'Courriel envoyé', sms: 'Message sur téléphone',
+    advert: 'Affiche publicitaire', notice: 'Avis et règlement', news: 'Bulletin d’information',
+    announcement: 'Annonce', story: 'Récit et témoignage', situation: 'Situation' },
+  pe: { situation: 'Situation de départ', mail: 'Répondre à un courriel', sms: 'Répondre à un message' },
+  co: Object.fromEntries(['Dialogue', 'Émission de radio', 'Présentation et récit', 'Annonce', 'Message vocal',
+    'Consignes', 'Publicité'].map(label => [label, label])),
+}
+type Draw = { id: string; name: string }
+
+/** New CE and PE selections draw across the same formats and stable indices
+ * as the worksheet editor, including the dedicated correspondence banks. */
+export function fleActivity({ id: unit, name }: Draw, activity: Activity | 'co', genre: string | undefined,
+  seed: number, used: Set<string>): Contents {
+  const result: Contents = { tasks: [], questions: [], issues: [] }
+  const part = activity === 'co' || activity === 'co-scenes' ? 'CO' : activity === 'ce' ? 'CE' : activity === 'pe' ? 'PE' : 'PO'
+  const draw = (seed ^ hash(unit)) >>> 0
+  const face: Face = { unit, part, index: 0, count: 1, options: { part, draw } }
+  const select = (indices: number[]) => {
+    if (!indices.length) throw Error('Pas de support dans cette rubrique.')
+    return indices[draw % indices.length]
+  }
+  const source = { page: 0, block: 0, item: 0, part: 0, exerciseType: unit }
+  try {
+    if (activity === 'co' || activity === 'co-scenes') {
+      if (!listeningTopics(unit).units.split(' ').includes(unit)) throw Error('Rubrique inconnue.')
+      if (activity === 'co-scenes') {
+        face.options.sceneRevision = 1
+        result.tasks.push(scenes(face, tcfImageSrc))
+      } else {
+        const docs = documentsFor(unit)
+        const index = select(docs.flatMap((doc, i) => doc?.src && doc.genre === genre && !used.has(doc.src) ? [i] : []))
+        const doc = docs[index]
+        const support = { unit: doc.title, audio: doc.src, transcript: transcripts.get(doc.src) }
+        comprehension(result, support, documentPool(unit, index, draw), source, face, undefined, tcfImageSrc)
+        used.add(doc.src)
+      }
+    } else if (activity === 'pe' || activity === 'ce') {
+      const rows = writtenChoices(unit, part)
+      const selected = select(rows.flatMap((row, i) => (!genre || row.genre === genre) &&
+        !used.has(row.title) && !(activity === 'ce' && unit === 'heureInvitation' && readingBank(unit)?.[i]) ? [i] : []))
+      face.options.scenario = selected
+      if (activity === 'pe') {
+        face.options.writingRevision = 1
+        result.tasks.push(writing(face, tcfImageSrc))
+      } else {
+        const { support, pool } = reading(face, tcfImageSrc)
+        const modes: WorksheetBlock['tcfFormModes'] = pool.questions.map(q => q.initial === 'qcm_image' ? q.initial : 'qcm_texte')
+        comprehension(result, support, pool, source, face, modes, tcfImageSrc)
+      }
+      used.add(rows[selected].title)
+    } else {
+      const stories = activity === 'po-scenes' ? speakingStories(unit) : scenarios(unit)
+      if (activity === 'po-scenes') face.options.poMode = 'scenes'
+      face.options.scenario = select(stories.map((_, i) => i))
+      result.tasks.push(speaking(face, tcfImageSrc))
+    }
+    for (const task of result.tasks) task.unit = name + ' · ' + task.unit
+    for (const question of result.questions) {
+      const id = 'fle/' + activity + '/' + unit + '/' + hash(question.context ?? question.audio ?? '')
+      question.unit = name
+      question.group = id
+      question.origin = { id: id + '/' + question.origin!.source.part, source: question.origin!.source }
+    }
+    if (!result.tasks.length && !result.questions.length) throw Error('Support incomplet.')
+  } catch {
+    return { tasks: [], questions: [], issues: [{ source: name, reason:
+      'Aucun autre support disponible pour ce format. Choisis un autre format ou une autre rubrique.' }] }
+  }
   return result
 }

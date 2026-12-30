@@ -3,6 +3,7 @@ import { labels, type Subject } from './catalog'
 import { allows } from './policy'
 import { access } from './library'
 import { branches, prepareSelection, type BankCopy, type EvaKind, type Selection } from './programmes'
+import { activities, genres, type Activity } from './fle-sheet'
 import { selectedSize, sizeOf } from './quantity'
 import { nextGameSeed } from '../game-run'
 
@@ -18,7 +19,11 @@ export default function BankPicker({ previous, done, cancel, append }: {
   const branch = choices.find(c => c.topic === topic) ?? choices[0]
   const units = branch?.units ?? []
   const [decisions, play] = useState(!!previous?.decisions)
-  const [listening, setListening] = useState(!!previous?.listening)
+  const [skill, chooseSkill] = useState<Activity | 'co' | 'all'>(previous?.activity ?? (previous?.listening ? 'co' : 'all'))
+  const [genre, setGenre] = useState(previous?.genre ?? '')
+  const listening = skill === 'co'
+  const activity = skill === 'co' || skill === 'all' ? undefined : skill
+  const formats = skill === 'co' || skill === 'ce' || skill === 'pe' ? genres[skill] : undefined
   const eva = domain === 'logistique-eva'
   const [year, setYear] = useState('')
   const [diploma, setDiploma] = useState('')
@@ -34,10 +39,10 @@ export default function BankPicker({ previous, done, cancel, append }: {
   const [busy, setBusy] = useState(false)
   const [failed, warn] = useState(false)
   const [prepared, store] = useState<{ key: string; copy: BankCopy; limit?: number }>()
-  const key = JSON.stringify([domain, topic, ids, listening, kinds])
+  const key = JSON.stringify([domain, topic, ids, skill, genre, kinds])
   const current = prepared?.key === key ? prepared : undefined
   const original = previous?.domain === domain && previous.topic === topic &&
-    !!previous.listening === listening && JSON.stringify(previous.evaKinds ?? ['verification']) === JSON.stringify(kinds) &&
+    previous.activity === activity && (previous.genre ?? '') === genre && !!previous.listening === listening && JSON.stringify(previous.evaKinds ?? ['verification']) === JSON.stringify(kinds) &&
     previous.ids.length === ids.length && ids.every(id => previous.ids.includes(id))
   const limit = current ? current.limit : original ? previous?.limit : undefined
   const sizes = current && sizeOf(current.copy.distribution, current.limit)
@@ -48,7 +53,8 @@ export default function BankPicker({ previous, done, cancel, append }: {
     const topics = branches(rights, d)
     const next = topics.find(b => b.topic === key) ?? topics[0]
     if (domain !== d) {
-      setListening(false)
+      chooseSkill('all')
+      setGenre('')
       play(false)
       setDiploma('')
       setKinds(['verification'])
@@ -66,7 +72,7 @@ export default function BankPicker({ previous, done, cancel, append }: {
     try {
       const seed = previous?.domain === domain && previous.topic === topic ? previous.seed : nextGameSeed(0)
       const copy = current?.copy ?? await prepareSelection(access(), {
-        domain, topic, ids, seed, listening, decisions: pq && decisions, evaKinds: eva ? kinds : undefined,
+        domain, topic, ids, seed, listening, activity, genre: genre || undefined, decisions: pq && decisions, evaKinds: eva ? kinds : undefined,
       })
       if (inspect) store({ key, copy, limit: limit && copy.distribution.totals.includes(limit) ? limit : undefined })
       else done(selectedSize(copy, limit))
@@ -80,10 +86,15 @@ export default function BankPicker({ previous, done, cancel, append }: {
         <label>Matière et niveau<select disabled={busy} value={domain} onChange={e => change(e.target.value as Subject)}>
           {domains.map(id => <option key={id} value={id}>{labels[id]}</option>)}
         </select></label>
-        {domain.startsWith('fle-') && <label>Activité<select value={listening ? 'co' : 'ce'} disabled={busy}
-          onChange={e => setListening(e.target.value === 'co')}>
-          <option value="ce">Lecture, langue et atelier guidé</option>
-          <option value="co">Compréhension orale</option>
+        {domain.startsWith('fle-') && <label>Activité<select value={skill} disabled={busy}
+          onChange={e => { chooseSkill(e.target.value as typeof skill); setGenre('') }}>
+          <option value="all">Lecture, langue et atelier guidé</option>
+          <option value="co">Compréhension orale · Document et questions</option>
+          {Object.entries(activities).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+        </select></label>}
+        {formats && <label>Format du support<select disabled={busy} value={genre} onChange={e => setGenre(e.target.value)}>
+          <option value="">{listening ? 'Tous les formats à choix unique' : 'Tous les formats'}</option>
+          {Object.entries(formats).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
         </select></label>}
         {eva && <label>Diplôme<select value={diploma} disabled={busy} onChange={e => {
           setDiploma(e.target.value)
@@ -103,6 +114,9 @@ export default function BankPicker({ previous, done, cancel, append }: {
           {matchingBranches.map(c => <option key={c.topic} value={c.topic}>{c.name}</option>)}
         </select></label>}
       </div>
+      {activity && <p className="fg-note">{activity === 'ce'
+        ? 'Les documents à choix unique sont jouables en quiz. Les questions ouvertes se travaillent en atelier.'
+        : 'Cette activité se travaille en atelier avec son modèle, sans points.'}</p>}
       {eva && <fieldset>
         <legend>Activités du test</legend>
         <p>Par module, jusqu’à six QCM et une activité guidée de chaque type choisi, selon les disponibilités.</p>

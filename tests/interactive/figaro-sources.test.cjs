@@ -273,3 +273,51 @@ test('Fiches FLE · une écoute complète, six images, un seul jeu de rôles, un
   const task = copy.tasks[3]
   assert.deepEqual([task.prompt, task.model, task.context], practice.edits[0].values)
 })
+
+test('Programme FLE · quatre compétences sur les 155 rubriques et les formats des salutations', async () => {
+  const { branches, prepareSelection } = figaro('programmes')
+  const { activities, genres } = figaro('fle-sheet')
+  const fs = require('node:fs')
+  let count = 0
+  for (const domain of ['fle-a1', 'fle-a2', 'fle-b1']) {
+    for (const { topic, units } of branches(access, domain)) {
+      for (const { id } of units) {
+        const base = { domain, topic, seed: 19, ids:[id] }
+        for (const activity of [...Object.keys(activities), 'co']) {
+          const formats = id === 'salutations' ? Object.keys(genres[activity] ?? {}) : []
+          if (activity !== 'co') formats.unshift(undefined)
+          for (const genre of formats) {
+            const selection = activity === 'co' ? { ...base, genre, listening:true } : { ...base, activity, genre }
+            const { questions, tasks, issues } = await prepareSelection(access, selection)
+            assert.deepEqual(issues, [], id + ' ' + activity + ' ' + genre)
+            assert.ok(questions.length || tasks.length, id)
+            for (const q of questions) {
+              assert.equal(q.origin.source.exerciseType,id)
+              assert.equal(q.group,questions[0].group)
+            }
+            for (const task of tasks) {
+              assert.ok(task.prompt && task.model)
+              assert.equal(task.skill,activity.slice(0,2).toUpperCase())
+              if (activity === 'co-scenes') {
+                assert.equal(task.images.length,6)
+                assert.ok(task.playlist.length > 8)
+              }
+            }
+            for (const item of [...questions,...tasks]) {
+              const media = [...item.images ?? [],...item.choiceImages ?? [],...item.playlist ?? []]
+              for (const image of media) if (image) assert.ok(fs.existsSync(root + '/public' + image), image)
+            }
+          }
+        }
+        count++
+      }
+    }
+  }
+  assert.equal(count,155)
+  const invalid = { domain:'fle-a1',topic:'fle-a1-l01',seed:19,ids:['salutations'] }
+  await assert.rejects(prepareSelection(access,{...invalid,activity:'ce',genre:'__proto__'}))
+  await assert.rejects(prepareSelection(access,{...invalid,activity:'po',genre:'advert'}))
+  await assert.rejects(prepareSelection(access,{...invalid,activity:'po',listening:true}))
+  await assert.rejects(prepareSelection(access,{domain:'logistique-eva', topic:'log-afp-theme-300',
+    ids:['log-afp-307-verification'],seed:19,activity:'ce'}))
+})
