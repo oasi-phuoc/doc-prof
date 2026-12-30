@@ -75,7 +75,7 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
 | La description du lieu | Nommer, signaler une présence et situer | La réponse nomme un objet, indique sa présence ou le situe. | Que vois-tu au milieu de la place ?<br>→ Au milieu de la place, il y a une fontaine. |
-| La description physique | Choisir être ou avoir pour décrire | Être introduit une qualité, avoir une partie du corps. | Portrait • facile à reconnaître. Comment décrire cette personne avec « Il » ?<br>→ Il est facile à reconnaître. |
+| La description physique | Choisir être ou avoir pour décrire | Vérifiez le sujet. Employez être avec grand ou jeune et avoir avec les cheveux, une barbe ou une moustache. | Deux frères essaient des costumes. Ils ont tous les deux une silhouette fine. Comment leur parler avec « très mince » ?<br>→ Vous êtes tous les deux très minces. |
 | Le caractère | Décrire le caractère avec être et un adjectif | L’adjectif s’accorde avec la personne ou le groupe décrit. | Ma fille se ronge les ongles avant le contrôle. Comment est ma fille avant le contrôle ?<br>→ Avant le contrôle, ma fille est nerveuse. |
 
 ### [A1.4 · Le temps](exercices-a1-par-sous-theme.md#a14)

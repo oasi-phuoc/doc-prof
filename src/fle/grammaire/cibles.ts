@@ -111,6 +111,7 @@ const byUnit = new Map(targets.flatMap(([units,focus,criterion])=>
 export function grammarTarget(unit:string,revision=2) {
   if (revision===1 && ['salsaA2','a2-l07'].includes(unit)) return {focus:'le pronom de lieu',criterion:'Y remplace le lieu et se place devant le verbe.'}
   if (revision===1 && ['orientationA2','a2-l20'].includes(unit)) return {focus:'le pronom qui reprend la quantité',criterion:'En remplace le nom et le nombre est conservé.'}
+  if (unit==='portrait' && revision===2) return {focus:'le verbe du portrait',criterion:'Vérifiez le sujet. Employez être avec grand ou jeune et avoir avec les cheveux, une barbe ou une moustache.'}
   if (unit==='dateInvitation' && revision===1) return {focus:'le mot devant la date',criterion:'On emploie le pour une date précise et en pour le mois ou l’année.'}
   if (unit==='heureInvitation' && revision===1) return {focus:'le mot heure au bon nombre',criterion:'Heure reste au singulier après une et prend un s à partir de deux.'}
   if (unit==='monVisage' && revision===1) return {focus:'le groupe avec yeux',criterion:'Le nom œil devient yeux au pluriel.'}

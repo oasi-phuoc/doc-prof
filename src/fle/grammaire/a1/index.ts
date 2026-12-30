@@ -1,3 +1,4 @@
+import { portraitsPhysiques } from './portraits'
 import { jours, horaires } from './rendez-vous'
 import { shortSeries } from './lecons'
 import { culture } from './culture'
@@ -70,6 +71,7 @@ const units: Record<string, string> = {
 
 export function a1Lesson(sheet: string, revision?:1|2) {
   const unit=units[sheet] ?? units[sheet.replace(/-1$/, '')]
+  if (revision!==1 && unit==='portrait') return portraitsPhysiques
   if (revision!==1 && unit==='dateInvitation') return jours
   if (revision!==1 && unit==='heureInvitation') return horaires
   return byUnit.get(unit)

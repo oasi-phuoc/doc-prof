@@ -204,7 +204,7 @@ test('Les fiches courtes gardent leurs anciennes sélections et renouvellent les
     for (const exercise of ['text','write']) {
       const page = { exerciseType:'fle-'+id+'-'+exercise }
       const draw = generateFle(page,35).items[0].flePage.encounter
-      assert.equal(draw.selection.grammarRevision,['fle-a1-l22','fle-a2-l07','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
+      assert.equal(draw.selection.grammarRevision,['fle-a1-l21','fle-a1-l22','fle-a2-l07','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
       for (const row of draw.selection.rows) {
         assert.ok(!taken.has(row))
         taken.add(row)
@@ -711,12 +711,12 @@ test('Les cadrans · lire les deux aiguilles, conserver la réponse sur les troi
   }
 })
 
-test('Les jours et les cadrans · conserver les tirages de la première révision et les couleurs des cent phrases',()=>{
+test('Portrait, jours et cadrans · conserver les tirages de la première révision et les couleurs des phrases',()=>{
   const {bankOf}=get('enchante/bank')
   const {situationBank}=get('grammaire/banks')
   const {grammarTokens}=get('entrainement/grammar-tokens')
   const patterns=get('entrainement/classes-grammaire.json')
-  for(const [unit,sheet] of [['dateInvitation','a1-l22-1'],['heureInvitation','a1-l22-2']]) {
+  for(const [unit,sheet] of [['portrait','a1-l21-1'],['dateInvitation','a1-l22-1'],['heureInvitation','a1-l22-2']]) {
     for(const revision of [1,2]) {
       const {cases}=situationBank(unit,revision)
       const fleSelection={grammarRevision:revision,rows:[4,1,6]}
@@ -737,4 +737,41 @@ test('Classes grammaticales · le nom composé rendez-vous reste un seul mot, le
   assert.deepEqual(tokens[1],{text:'rendez-vous',category:'nom'})
   assert.equal(tokens.length,6)
   assert.deepEqual(grammarTokens('Venez-vous ?').map(t=>t.text),['Venez','-vous'])
+})
+
+test('Le portrait physique · choisir être ou avoir, classer et rédiger des légendes',()=>{
+  const {situationPractice}=get('grammaire/practice-bank')
+  const unit='portrait'
+  const bank=situationBanks.get(unit)
+  assert.equal(bank.revision,2)
+  const forms=['suis','es','est','sommes','êtes','sont','ai','as','a','avons','avez','ont']
+  assert.deepEqual(new Set(bank.cases.map(c=>c.answer)),new Set(forms))
+  for(const c of bank.cases) {
+    assert.match(c.full,/grand|petit|jeune|âgé|mince|gros|cheveux|barbe|moustache|blond|rouss/i,c.id)
+    assert.notEqual(c.source,c.full)
+    assert.ok(c.reason.includes(c.answer))
+    assert.equal(forms.indexOf(c.answer)>=6, /cheveux|barbe|moustache/i.test(c.full),c.id)
+  }
+  const task={unit,revision:2,draw:13,chapter:{exercises:[]},quantity:50,hints:false}
+  for(const id of [4,7,16]) {
+    const html=render(Grammar,{...task,id},false)
+    const key=render(Grammar,{...task,id},true)
+    assert.equal((html.match(/data-case=/g)??[]).length,50)
+    assert.ok(!html.includes('fd-key'))
+    for(const c of bank.cases) {
+      const panel=key.split('data-case="'+c.id+'"')[1].split('data-case=')[0]
+      if(id===4) {
+        const cells=panel.split('<td>')
+        const right=forms.indexOf(c.answer)<6 ? 2 : 3
+        assert.ok(cells[right].includes('>'+c.answer+'</b>'),c.id)
+        assert.ok(!cells[5-right].includes('fd-key'),c.id)
+      } else assert.ok(panel.replace(/<[^>]+>/g,'').includes(c.full),c.id)
+      assert.ok(!html.includes(c.full),c.id)
+    }
+    const {pool}=situationPractice(bank,id,task.draw)
+    const practice={key:pool.key,ids:[0],edits:{0:{values:['Les voisines … petites.','sont','ont','est','Avec petites, utilisez être.']}}}
+    const props={...task,id,practice,quantity:1,batch:{offset:0,total:1,length:1}}
+    assert.ok(render(Grammar,props,false).includes('Les voisines'))
+    assert.ok(render(Grammar,props,true).includes('sont'))
+  }
 })

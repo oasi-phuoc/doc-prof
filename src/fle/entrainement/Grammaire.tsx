@@ -1,3 +1,4 @@
+import { LegendesPhysiques } from '../grammaire/a1/PortraitsPhysiques'
 import { Cadrans } from '../grammaire/a1/Cadrans'
 import { ClasserProches, PresenterProches, CorrigerProches } from '../grammaire/a1/Album'
 import { familyProduction } from '../grammaire/a1/famille'
@@ -61,6 +62,9 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   // Les anciennes fiches personnalisées peuvent contenir une autre forme de phrase.
   // Ne jamais déduire un nom ou un article en ignorant une modification.
   const original=famille && bank && !Object.keys(practice?.edits ?? {}).length
+  if (unit==='portrait' && revision===2 && cases && [4,7,16].includes(id) &&
+      !Object.keys(practice?.edits ?? {}).length) return <LegendesPhysiques id={id} cases={cases} draw={draw}
+        correction={correction} offset={offset} hints={hints}/>
   if (unit==='heureInvitation' && revision===2 && cases && [4,7,16].includes(id) &&
       !Object.keys(practice?.edits ?? {}).length) return <Cadrans cases={cases} offset={offset} draw={draw}
         correction={correction} guide={id===4 || (id===7 && hints)}/>

@@ -30,7 +30,11 @@ export function TrainingPage({face, correction, chapter, words, exerciseNumbers}
         && Object.keys(face.options.practice?.edits ?? {}).length>0
       const cadran = grammar && face.unit==='heureInvitation' && face.options.grammarRevision===2 &&
         [4,7,16].includes(id) && !Object.keys(face.options.practice?.edits ?? {}).length
-      const consigne = cadran ? 'Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
+      const portrait = grammar && face.unit==='portrait' && face.options.grammarRevision===2 &&
+        [4,7,16].includes(id) && !Object.keys(face.options.practice?.edits ?? {}).length
+      const consigne = portrait ? id===4 ? 'Écrivez le verbe conjugué dans la bonne colonne.'
+        : 'Écrivez chaque légende avec être ou avoir au présent.'
+        : cadran ? 'Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
         : grammar && face.options.grammarRevision && !personnalise
         ? familyWorkshop(face.unit,id,face.options.grammarRevision)?.[1] : undefined
       const hints = stage < 8 && (help === 'guide' || (help !== 'autonome' && stage < 5))
