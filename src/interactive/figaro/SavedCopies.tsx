@@ -10,7 +10,9 @@ export default function SavedCopies({ select }: { select: (copy: WorksheetCopy) 
   const [attempt, retry] = useState(0)
   useEffect(() => {
     let active = true
-    library().then(rows => { if (active) setItems(rows) })
+    // StrictMode mounts twice in development. Defer the first request until
+    // cleanup has cancelled the provisional render.
+    Promise.resolve().then(() => active ? library() : []).then(rows => { if (active) setItems(rows) })
       .catch(() => { if (active) warn('Impossible d’ouvrir la bibliothèque. Vérifie la connexion et les droits du compte.') })
     return () => { active = false }
   }, [attempt])

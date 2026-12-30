@@ -1,7 +1,7 @@
 import type { SavedFiche } from '@/fiches/recipe'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, logistiquePqWorkDetails } from '@/logistique-pq/catalog'
 import { logistiqueTypeForDomain, validLogistiqueSelection } from '@/logistique/catalog'
-import { topicsForDomain, typesForTopic } from '@/math/catalog'
+import { exerciseTypeById, isArchivedMathPractice, topicsForDomain, typesForTopic } from '@/math/catalog'
 import type { Domain, ExerciseBlock } from '@/math/types'
 import { authorized, subject, type Access } from './policy'
 
@@ -17,7 +17,8 @@ function knownActivity(domain: Domain, block: ExerciseBlock, evaluation: boolean
       validLogistiqueSelection(type, block.logistiqueSelection)
   }
   return topicsForDomain(domain, exerciseType).some(item => item.id === topic) &&
-    typesForTopic(topic).some(type => type.id === exerciseType)
+    (typesForTopic(topic).some(type => type.id === exerciseType) ||
+      (isArchivedMathPractice(exerciseType) && exerciseTypeById[exerciseType].topic === topic))
 }
 
 /** Input comes from the library after inspectFicheRecipe and its domain migrations. */

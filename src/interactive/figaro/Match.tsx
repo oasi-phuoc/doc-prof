@@ -3,6 +3,7 @@ import { PALETTE } from '../domain/palette'
 import { mascotStyle } from '../domain/mascot'
 import { act, active, advance, answer, endOfRound, mark, moves, start, summary, threat, type Game } from './core'
 import type { Question } from './catalog'
+import type { Decision } from './checkpoint'
 import { FractionFigureView } from '../components/FractionFigureView'
 import { NumberSequenceView } from '../components/NumberSequenceView'
 import { GeometryFigure } from '@/components/math/GeometryFigure'
@@ -42,14 +43,14 @@ export function Choices({ q, onAnswer }: { q: Question; onAnswer?: (i: number) =
   </div>
 }
 
-type Update = { game: Game; change: (g: Game) => void }
+type Update = { game: Game; change: (g: Game, event: Decision) => void }
 
 function Actions({ game: g, change }: Update) {
   return <>
     <h3 className="fg-energy">{g.mode === 'solo' ? 'Choisis ton action' : 'Votez à main levée'} <span>Énergie {g.energy} / 2</span></h3>
     {g.player <= threat(g) && <p className="fg-warn">La chouette risque de perdre la manche. Le bouclier bloque la riposte.</p>}
     <div className="fg-actions">{moves(g).map(m =>
-      <button key={m.id} disabled={!!m.disabled} onClick={() => change(act(g, m.id))}>
+      <button key={m.id} disabled={!!m.disabled} onClick={() => change(act(g, m.id), m.id)}>
         {m.title}
         <small>{m.damage} dégâts{m.id === 'shield' && threat(g) > 0 && ' · Bloque ' + threat(g) + ' PV'}
           {m.id === 'power' && ' · 2 énergies'}</small>
@@ -84,8 +85,8 @@ function Turn({ game: g, change, context, previous }: Update & { context?: strin
       {q.numberSequence && <NumberSequenceView sequence={q.numberSequence} />}
       {asking ? <>
         {g.phase === 'hint' && <div role="status" className="fg-warn"><strong>Indice · </strong>{q.hint} Réessaie.</div>}
-        <Choices q={q} onAnswer={board ? undefined : i => change(answer(g, i))} />
-        {board && <button className="fg-primary" onClick={() => change(answer(g, 'reveal'))}>Révéler la réponse</button>}
+        <Choices q={q} onAnswer={board ? undefined : i => change(answer(g, i), i)} />
+        {board && <button className="fg-primary" onClick={() => change(answer(g, 'reveal'), 'reveal')}>Révéler la réponse</button>}
       </> : last && <>
         <div role="status" className={last.verdict === 'miss' ? 'fg-warn' : 'fg-success'}>
           <strong>{{ direct: 'Bravo !', helped: 'Réussi avec indice', observed: 'Réponse', miss: 'À revoir' }[last.verdict]} · </strong>
@@ -94,8 +95,8 @@ function Turn({ game: g, change, context, previous }: Update & { context?: strin
         {g.phase === 'choice' ? <Actions game={g} change={change} /> : <>
           {g.effect && <p role="status">{g.effect} <strong>{outcomes[g.outcomes[g.round]]}</strong></p>}
           <div className="fg-line">
-            {board && <button aria-pressed={last.review} onClick={() => change(mark(g))}>{last.review ? '✓ À revoir' : 'À revoir'}</button>}
-            <button className="fg-primary" onClick={() => change(advance(g))}>{next}</button>
+            {board && <button aria-pressed={last.review} onClick={() => change(mark(g), 'mark')}>{last.review ? '✓ À revoir' : 'À revoir'}</button>}
+            <button className="fg-primary" onClick={() => change(advance(g), 'next')}>{next}</button>
           </div>
         </>}
       </>}
@@ -122,13 +123,21 @@ function Summary({ game: g }: { game: Game }) {
   </>
 }
 
-export function Match({ initial, title, context, quit, home, checking, resume }: {
+export function Match({ initial, title, context, quit, home, checking, resume, restored, record, storage }: {
+  restored?: Game
+  record?: (event: Decision | 'finish' | 'restart') => void
+  storage: string
   checking: boolean; resume: (next: () => void) => void
   initial: Game; title: string; context?: string; quit: () => void; home: () => void
 }) {
-  const [game, setGame] = useState(initial)
+  const [game, setGame] = useState(restored ?? initial)
   const [previous, setPrevious] = useState<Game>()
-  const [paused, setPaused] = useState(false)
+  const [paused, setPaused] = useState(!!restored)
+  const change: Update['change'] = (next, event) => {
+    if (game === next) return
+    if (!previous) record?.(next.phase === 'summary' ? 'finish' : event)
+    setGame(next)
+  }
   const heading = useRef<HTMLHeadingElement>(null)
   const finished = game.phase === 'summary'
   const review = finished ? summary(game).review : []
@@ -152,11 +161,12 @@ export function Match({ initial, title, context, quit, home, checking, resume }:
 
     {paused ? <section className="fg-panel">
       <h2>{name} · {mode}</h2>
-      <p>La partie reste ouverte dans cet onglet. Fermer ou actualiser la page efface cette séance.</p>
+      <p role="status">{storage}</p>
       <div className="fg-line">
         <button className="fg-primary" disabled={checking} onClick={() => resume(() => setPaused(false))}>Reprendre</button>
-        <button onClick={() => { setPaused(false); setGame({ ...game, phase: 'summary' }) }}>Arrêter et voir le bilan</button>
-        <button onClick={quit}>Abandonner</button>
+        <button onClick={() => { record?.('finish'); setPaused(false); setGame({ ...game, phase: 'summary' }) }}>Arrêter et voir le bilan</button>
+        <button onClick={() => { record?.('finish'); quit() }}>Abandonner</button>
+        {record && <button onClick={home}>Retour à l’accueil</button>}
       </div>
     </section> : finished ? <section className="fg-panel">
       <Summary game={game} />
@@ -166,12 +176,12 @@ export function Match({ initial, title, context, quit, home, checking, resume }:
           setPrevious(game)
           setGame(start(review, game.kind, game.mode, true))
         })}>Revoir les questions ({review.length})</button>}
-        <button disabled={checking} onClick={() => resume(() => { setPrevious(undefined); setGame(initial) })}>Rejouer</button>
+        <button disabled={checking} onClick={() => resume(() => { record?.('restart'); setPrevious(undefined); setGame(initial) })}>Rejouer</button>
         <button onClick={quit}>Retour</button>
         <button onClick={home}>Quitter</button>
       </div>
     </section> : <>
-      <Turn game={game} change={setGame} context={context} previous={previous} />
+      <Turn game={game} change={change} context={context} previous={previous} />
       <div className="fg-row">
         <button onClick={() => setPaused(true)}>Pause</button>
         <button className="fg-link" onClick={quit}>Quitter l’essai</button>

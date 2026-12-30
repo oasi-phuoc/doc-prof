@@ -73,3 +73,36 @@ test('Douze comparaisons sur plusieurs pages, une saisie libre et le même tirag
   assert.match(mixed.source.issues[0].reason, /périmètre/)
   assert.throws(() => copyWorksheet(full, sheet([plus])))
 })
+
+test('Chaque sous-thème FLE, chaque module de vérification EVA et chaque rubrique de mathématiques fournit un tirage vérifié', async () => {
+  const { branches, prepareSelection, selectedUnits } = figaro('programmes')
+  for (const [domain, count] of Object.entries({ 'fle-a1':85, 'fle-a2':55, 'fle-b1':15, 'algèbre':30,
+    'géométrie':18, 'logistique-eva':143, 'logistique-pq':13 })) {
+    const topics = branches(access, domain)
+    assert.equal(topics.flatMap(t => t.units).length, count, domain)
+    for (const branch of topics) {
+      for (const unit of branch.units) {
+        const selection = { domain, topic:branch.topic, ids:[unit.id], seed:19 }
+        const series = await prepareSelection(access,selection)
+        if (domain === 'logistique-pq') {
+          assert.equal(series.questions.length,0)
+          assert.ok(series.tasks[0].criteria.length && series.tasks[0].context && series.tasks[0].model)
+          assert.throws(() => selectedUnits(full, selection))
+        } else {
+          assert.ok(series.questions.length > 0, domain + ' ' + unit.id)
+          for (const q of series.questions) assert.ok(q.choices[q.correct] && q.unit === unit.name)
+        }
+      }
+    }
+  }
+  assert.equal(branches(full, 'algèbre').some(b => b.topic === 'addition'), false)
+  assert.deepEqual(branches(full, 'logistique-eva'), [])
+  const both = { domain:'logistique-eva', topic:'log-afp-theme-300', seed:19,
+    ids:['log-afp-307-verification','log-afp-308-verification'] }
+  const pair = await prepareSelection(access,both)
+  assert.equal(pair.questions.length,12)
+  const one = await prepareSelection(access,{ ...both, ids:both.ids.slice(1) })
+  assert.deepEqual(one.questions,pair.questions.slice(6))
+  assert.throws(() => selectedUnits(access,{ ...both,ids:['log-cfc-307-verification'] }))
+  assert.throws(() => selectedUnits(access,{ ...both,ids:[both.ids[0],both.ids[0]] }))
+})

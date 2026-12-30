@@ -44,6 +44,7 @@ function adapt(q: Original, correction?: Correction): Question | string {
   const question: Question = {
     origin: { id: q.id, source: q.source },
     unit: q.title, prompt: q.prompt,
+    group: q.context ? q.source.page + '/' + q.source.block + '/' + hash(q.context) : undefined,
     context: q.context, figure: q.figure, fractionFigure: q.fractionFigure, numberSequence: q.numberSequence,
     choices: q.choices.map(c => c.text), correct, hint: q.hints?.[0] ?? '',
     explanation: correction.text.trim() === q.choices[correct].text.trim() ? '' : correction.text,

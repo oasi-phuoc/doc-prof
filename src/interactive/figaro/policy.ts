@@ -32,7 +32,7 @@ export function allows(access: Access, activity: Activity) {
   return subject(activity.domain) && authorized(access, activity)
 }
 
-export function inventory<T extends { domain: string; topic: string; type: string; guided: boolean }>(
+export function inventory<T extends { domain: string; topic: string; type: string; guided?: boolean }>(
   access: Access, entries: readonly T[],
 ) {
   return entries.filter(({ domain, topic, type }) => allows(access, { domain, topic, exerciseType: type }))

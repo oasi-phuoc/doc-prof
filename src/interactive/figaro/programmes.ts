@@ -1,0 +1,167 @@
+import { prepareDomains } from '@/banks/load'
+import { lessonB1 } from '@/fle/b1/programme'
+import { chapter, unitTitles } from '@/fle/dossier/parcours'
+import { questionsOf, readingBank } from '@/fle/lectures/bank'
+import { logistiqueModulesForKind, logistiqueTopics, logistiqueTypes } from '@/logistique/catalog'
+import { LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
+import { workSituationTasks } from '@/logistique-pq/work-situations'
+import { defaultPage, exerciseTypeById, topicsForDomain, typesForTopic } from '@/math/catalog'
+import { createRng, shuffle } from '@/math/rng'
+import type { PageConfig } from '@/math/types'
+import { tcfMenuLabel, tcfSlotShownInMenu, tpfNiveauxForDomain } from '@/tcf/catalog'
+import { canonicalJson, hash } from '../domain/seeds'
+import type { Issue } from '../domain/types'
+import { newPoolEntry, POOL_TYPES } from '../pools/config'
+import { invalidQuestion, type Chapter, type Question } from './catalog'
+import { allows, inventory, labels, type Access, type Subject } from './policy'
+import { copyWorksheet } from './worksheet'
+import type { FicheRecipe } from '@/fiches/recipe'
+
+export type Task = { unit: string; prompt: string; context?: string; model: string; criteria?: string[] }
+type Unit = { id: string; name: string; page?: PageConfig; task?: Task; year?: number }
+type Branch = { domain: Subject; topic: string; name: string; units: Unit[] }
+export type Selection = { domain: Subject; topic: string; ids: string[]; seed: number }
+export type BankCopy = {
+  title: string; chapter: Chapter; questions: Question[]; tasks: Task[]; issues: Issue[]
+  ids: string[]; origin: 'bank'; bank: Selection
+}
+
+export function branches(access: Access, domain: Subject): Branch[] {
+  if (!allows(access, { domain })) return []
+  if (domain === 'logistique-pq') {
+    return LOGISTIQUE_PQ_TOPICS.map(({ id, label }) => {
+      const sta = id.slice('logistique-pq-sta-'.length).toUpperCase() as keyof typeof workSituationTasks
+      const units = workSituationTasks[sta].map(task => ({
+        id: id + '-' + task.id, name: task.title,
+        task: { unit: task.title, prompt: task.summary, model: task.example, criteria: [...task.observed],
+          context: task.actions.map((action, index) => (index + 1) + '. ' + action.text.replaceAll('**', '')).join('\n\n') },
+      }))
+      return { domain, topic: id, name: label, units }
+    })
+  }
+  if (domain === 'logistique-eva') {
+    return logistiqueTopics.flatMap(({ id, label, domain: source }) => {
+      const units = logistiqueTypes.filter(t => t.topic === id && t.kind === 'verification').flatMap(type => {
+        const module = logistiqueModulesForKind(type).find(m => m.code === type.module)
+        if (!module) return []
+        const page: PageConfig = { ...defaultPage(domain), topic: id, exerciseType: type.id,
+          count: 6, logistiquePresentation: 'qcm', logistiqueSelection: { modules: [module.code] } }
+        return [{ id: type.id, name: module.label, page, year: module.year }]
+      })
+      return units.length ? [{ domain, topic: id, name: source.slice(-3).toUpperCase() + ' · ' + label, units }] : []
+    })
+  }
+  const entries = inventory(access, POOL_TYPES).filter(row => row.domain === domain && !row.guided)
+  return topicsForDomain(domain).flatMap(({ id: topic, label: name }) => {
+    if (!allows(access, { domain, topic })) return []
+    let units: Unit[]
+    if (domain === 'fle-a1' || domain === 'fle-a2') {
+      units = (unitTitles(topic) ?? []).map(([id, label]) => ({ id, name: label }))
+    } else if (domain === 'fle-b1') {
+      const lesson = lessonB1(topic)
+      units = lesson ? [{ id: topic, name: lesson.title }] : []
+    } else if (domain === 'tcf-b1' || domain === 'tcf-cfr' || domain === 'tcf-csc') {
+      if (topic !== 'tcf-ce') return []
+      const level = tpfNiveauxForDomain(domain)[0]
+      units = typesForTopic(topic).filter(type => /^tcf-ce-ex-\d+$/.test(type.id) &&
+        tcfSlotShownInMenu(type.id, level)).map(type => ({
+        id: type.id, name: tcfMenuLabel(type.id, level) || type.label,
+        page: { ...defaultPage(domain), topic, exerciseType: type.id, count: 1 },
+      }))
+    } else {
+      units = entries.filter(entry => exerciseTypeById[entry.type]?.topic === topic).map(entry => ({
+        id: entry.type, name: entry.label,
+        page: { ...defaultPage(domain), topic, exerciseType: entry.type, difficulty: entry.difficulty,
+          count: newPoolEntry(entry).count, columns: exerciseTypeById[entry.type].preferredColumns ?? 2 },
+      }))
+    }
+    return units.length ? [{ domain, topic, name, units }] : []
+  })
+}
+
+function language(unit: Unit, domain: Subject, seed: number) {
+  const questions: Question[] = []
+  const tasks: Task[] = []
+  const rng = createRng(seed ^ hash(unit.id))
+  const add = (prompt: string, options: string[], hint: string, explanation: string, context?: string) => {
+    const choices = shuffle(rng, options)
+    const q: Question = {
+      unit: unit.name, group: context ? unit.id : undefined, prompt, choices, correct: choices.indexOf(options[0]), hint, explanation, context,
+      origin: { id: domain + '/' + unit.id + '/' + hash(canonicalJson([context, prompt, options])),
+        source: { page: 0, block: 0, item: questions.length, part: 0, exerciseType: unit.id } },
+    }
+    if (!invalidQuestion(q, questions)) questions.push(q)
+  }
+  const b1 = lessonB1(unit.id)
+  if (b1) {
+    const expressions = b1.expressions.map(([word]) => word)
+    for (const [word, definition] of b1.expressions) {
+      add('Quelle expression signifie « ' + definition + ' » ?', [word, ...expressions.filter(w => w !== word)],
+        'Pense au contexte de la leçon. ' + b1.goal, '« ' + word + ' » signifie « ' + definition + ' ».')
+    }
+    for (const [notion, rule, phrase, answer] of b1.points) {
+      add('Quelle notion faut-il appliquer ? ' + phrase, [notion, ...b1.points.map(([n]) => n).filter(n => n !== notion)],
+        'Observe le verbe et les repères de temps dans la phrase.', rule + ' Ici, on écrit « ' + answer + ' ».')
+    }
+    tasks.push({ unit: unit.name, context: b1.document, prompt: b1.question, model: b1.answer },
+      { unit: unit.name, prompt: b1.writing, model: b1.model, criteria: [b1.check] })
+  } else {
+    const readings = readingBank(unit.id)
+    if (readings?.length) {
+      const reading = readings[Math.abs(seed) % readings.length]
+      const text = reading[0] + '\n\n' + reading[1]
+      for (const [prompt, sentence, answer, a, b] of questionsOf(reading)) {
+        const hint = /^Qui /i.test(prompt) ? 'Repère les noms et regarde qui parle.'
+          : /heure|quand|jour/i.test(prompt) ? 'Repère les indications de temps.'
+          : 'Cherche dans le texte les mots de la question. Relis la phrase qui les contient.'
+        add(prompt, [answer, a, b], hint, sentence.replace('~', answer), text)
+      }
+    }
+    const lesson = chapter(unit.id)
+    if (lesson) {
+      if (!questions.length) for (const [prompt, answer, other] of lesson.exercises) {
+        add(prompt, [answer, other], 'Rappelle-toi la règle de la leçon. ' + lesson.heading, lesson.rule)
+      }
+      tasks.push({ unit: unit.name, context: lesson.situation, prompt: lesson.roles.join('\n'),
+        model: lesson.example, criteria: [...lesson.check] })
+    }
+  }
+  return { questions, tasks }
+}
+
+export function selectedUnits(access: Access, { domain, topic, ids }: Selection) {
+  const branch = branches(access, domain).find(b => b.topic === topic)
+  const units = branch?.units.filter(u => ids.includes(u.id))
+  if (!branch || !units?.length || units.length !== ids.length ||
+    (domain === 'logistique-pq' && units.length !== 1)) throw Error('Sélection inaccessible.')
+  return { branch, units }
+}
+
+export async function prepareSelection(access: Access, selection: Selection): Promise<BankCopy> {
+  const { domain, seed, ids, topic } = selection
+  const { branch, units } = selectedUnits(access, selection)
+  await prepareDomains([domain])
+  const name = units.length === 1 ? units[0].name : branch.name
+  const title = labels[domain] + ' · ' + name
+  const questions: Question[] = []
+  const tasks: Task[] = []
+  const issues: Issue[] = []
+  for (const unit of units) {
+    if (unit.task) { tasks.push(unit.task); continue }
+    if (!unit.page) {
+      const content = language(unit, domain, seed)
+      questions.push(...content.questions)
+      tasks.push(...content.tasks)
+      continue
+    }
+    // Independent draws keep the same questions when a neighbouring unit is unchecked.
+    const recipe: FicheRecipe = { version: 1, pages: [unit.page], seed: (seed ^ hash(unit.id)) >>> 0,
+      institutional: {} as FicheRecipe['institutional'], evalMode: domain === 'logistique-eva',
+      pointsPerQuestion: 1, libreMode: false, libreSnapshot: null }
+    const copy = copyWorksheet(access, { id: unit.id, name, domains: [domain], updatedAt: '', createdAt: '', recipe })
+    for (const q of copy.questions) questions.push({ ...q, unit: unit.name })
+    issues.push(...copy.source.issues.map(issue => ({ ...issue, source: unit.name + ' · ' + issue.source })))
+  }
+  return { origin: 'bank', title, chapter: { domain, topic, name, units: [] }, ids,
+    questions, tasks, issues, bank: selection }
+}

@@ -14,7 +14,7 @@ export async function library() {
   return sheets.filter(sheet => accessibleWorksheet(current, sheet))
 }
 
-export async function currentSheet(reference: Reference) {
+export async function currentSheet(reference: Pick<Reference, 'id' | 'version'>) {
   const sheet = (await library()).find(sheet => sheet.id === reference.id)
   if (!sheet) throw Error('Cette fiche n’est plus accessible.')
   return versionOf(sheet) === reference.version ? sheet : null

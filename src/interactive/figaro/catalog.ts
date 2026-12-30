@@ -14,6 +14,7 @@ export type Chapter = {
 }
 
 export type Question = {
+  group?: string
   origin?: { id: string; source: Original['source'] }
   context?: string
   figure?: Original['figure']

@@ -45,7 +45,8 @@ function initRound(size: number) {
 
 export function start(questions: Question[], kind: Kind, mode: Mode, revision = false): Game {
   if (!questions.length) throw Error('Sélectionnez au moins une question.')
-  const sizes = kind === 'figaro' && !revision ? rounds(questions.length) : [questions.length]
+  const sizes = kind === 'figaro' && !revision ? seriesRounds(questions) : [questions.length]
+  if (!sizes.length) throw Error('Le support ne peut pas être coupé entre deux manches.')
   return {
     mode, kind, questions, sizes, phase: 'question', round: 0, index: 0, results: [],
     outcomes: [], effect: '', ...initRound(kind === 'quiz' || revision ? 0 : sizes[0]),
@@ -132,4 +133,38 @@ export function summary(g: Game) {
     remaining: g.questions.length - g.results.length,
     review: g.results.filter(r => r.review).map(r => r.question),
   }
+}
+
+/** A shared document is indivisible. Optimize for the fewest rounds, then
+ * the narrowest range, then the largest possible first round. */
+export function seriesRounds(questions: Question[]) {
+  const n = questions.length
+  if (n <= 6 || !questions.some(q => q.group)) return rounds(n)
+  const boundary = (i: number) => !i || i === n || !questions[i].group || questions[i - 1].group !== questions[i].group
+  let best: number[] | undefined
+  let spread = Infinity
+  for (let low = 3; low <= 6; low++) for (let high = low; high <= 6; high++) {
+    const count = Array<number>(n + 1).fill(Infinity)
+    const next = Array<number>(n).fill(0)
+    count[n] = 0
+    for (let i = n - 1; i >= 0; i--) {
+      if (!boundary(i)) continue
+      for (let k = high; k >= low; k--) {
+        if (i + k <= n && count[i + k] + 1 < count[i]) {
+          count[i] = count[i + k] + 1
+          next[i] = k
+        }
+      }
+    }
+    if (!Number.isFinite(count[0])) continue
+    const sizes: number[] = []
+    for (let i = 0; i < n; i += next[i]) sizes.push(next[i])
+    const difference = Math.max(...sizes) - Math.min(...sizes)
+    if (!best || sizes.length < best.length || (sizes.length === best.length &&
+        (difference < spread || (difference === spread && sizes.join('') > best.join(''))))) {
+      best = sizes
+      spread = difference
+    }
+  }
+  return best ?? []
 }

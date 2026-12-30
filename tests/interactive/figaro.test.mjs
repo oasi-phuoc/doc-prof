@@ -5,7 +5,7 @@ import { createServer } from 'vite'
 const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true } })
 try {
   const load = file => vite.ssrLoadModule('/src/interactive/figaro/' + file + '.ts')
-  const { start, answer, act, threat, advance, summary, rounds, mark, moves } = await load('core')
+  const { start, answer, act, threat, advance, summary, rounds, seriesRounds, mark, moves } = await load('core')
   const { labels, permitted, questionsFor, invalidQuestion } = await load('catalog')
   const { samples } = await load('samples')
   const questions = questionsFor(samples[0], ['salutations'])
@@ -109,6 +109,37 @@ try {
     assert.equal(summary(observed).direct, 0)
     assert.equal(summary(observed).review.length, 1)
     assert.equal(wrong(start(questions, 'quiz', 'solo')).phase, 'feedback')
+  })
+
+  await test('Chaque support forme un groupe indivisible, sans remplissage artificiel', () => {
+    const series = (...groups) => groups.flatMap((length, n) =>
+      Array.from({length}, () => ({ ...questions[0], group: 'lecture-' + n })))
+    assert.deepEqual(seriesRounds(series(4, 5)), [4, 5])
+    assert.deepEqual(seriesRounds(series(4, 2, 4)), [6, 4])
+    assert.deepEqual(seriesRounds(series(2, 1, 2, 2, 3)), [5, 5])
+    assert.deepEqual(seriesRounds(series(6, 1)), [])
+    assert.throws(() => start(series(7), 'figaro', 'solo'))
+    assert.deepEqual(start(series(7), 'quiz', 'solo').sizes, [7])
+  })
+
+  await test('Reprendre après le pouvoir restitue le tour sans rejouer la dépense ni conserver les réponses', async () => {
+    const { checkpoint, readCheckpoint, resumeGame, checkpointKey } = await load('checkpoint')
+    const selection = { domain: 'fle-a1', topic: 'fle-a1-l01', ids: ['salutations'], seed: 15 }
+    const saved = questions.map((q, i) => ({ ...q, origin: { id: 'q-' + i } }))
+    const source = checkpoint({ bank: selection }, start(saved, 'figaro', 'solo'))
+    const initial = start(saved, 'figaro', 'solo')
+    source.events = [0, 'attack', 'next', 1, 'power']
+    const expected = act(right(advance(act(right(initial), 'attack'))), 'power')
+    const text = JSON.stringify(source)
+    assert.ok(!text.includes(saved[0].prompt) && !text.includes(saved[0].hint) && !text.includes(saved[0].choices[0]))
+    const read = readCheckpoint(text)
+    assert.deepEqual(resumeGame(read, saved), expected)
+    assert.deepEqual([expected.energy, expected.player, expected.dragon, expected.phase], [0, 80, 40, 'feedback'])
+    assert.throws(() => resumeGame({ ...read, events: [...read.events, 'power'] }, saved))
+    assert.throws(() => resumeGame(read, saved.slice(1)))
+    assert.equal(readCheckpoint(text, source.expires), null)
+    assert.throws(() => readCheckpoint(JSON.stringify({ ...source, version: 2 })))
+    assert.notEqual(checkpointKey('user1'), checkpointKey('user2'))
   })
 
   await test('Manches équilibrées, progression globale et conservation des questions', () => {

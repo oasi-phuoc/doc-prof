@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright'
+
+const base = process.env.INTERACTIVE_TEST_URL ?? 'http://127.0.0.1:5180'
+const url = base + '/interactif/figaro'
+const browser = await chromium.launch({
+  executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ?? '/usr/bin/chromium',
+  args: ['--no-sandbox'],
+})
+try {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } })
+  await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: base }])
+  await context.addInitScript(() => localStorage.setItem('clairfle-fiche-sync', 'figaro-test-local'))
+  const page = await context.newPage()
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  page.setDefaultTimeout(90000)
+  const source = { domain:'algèbre',topic:'comparaison',exerciseType:'nombres-comparer',
+    difficulty:'facile',count:6,columns:2 }
+  const recipe = { version:1,pages:[source, source],seed:13,evalMode:false,pointsPerQuestion:1,
+    institutional:{},libreMode:false,libreSnapshot:null }
+  const sheet = { id:'local',name:'Mes comparaisons',domains:['algèbre'],createdAt:'v1',updatedAt:'v1',recipe }
+  let calls = 0
+  const history = []
+  await page.route('**/fiches', route => {
+    history.push(route.request().method())
+    calls++
+    return route.fulfill({ json:{ fiches:[
+      sheet, { ...sheet, id:'forbidden',name:'Interdit',domains:['domain-absent'] },
+    ] } })
+  })
+  const click = name => page.getByRole('button', { name:new RegExp('^'+name) }).first().click()
+  await page.goto(url, { waitUntil:'domcontentloaded' })
+  await click('Utiliser une fiche')
+  await click(sheet.name)
+  assert.equal(calls,1)
+  await page.getByText('12 questions · Sans chrono').waitFor()
+  await page.getByText('Voir les questions').click()
+  const prompts = await page.locator('ol li').allTextContents()
+  assert.equal(prompts.length,12)
+  await click('En solo')
+  await click('Lancer le quiz')
+  assert.equal(await page.locator('.fg-turn h2').innerText(),prompts[0])
+  assert.equal(calls,2)
+  await click('Pause')
+  sheet.updatedAt = 'v2'
+  await click('Reprendre')
+  await page.getByText(/La fiche a changé/).waitFor()
+  assert.equal(calls,3)
+  assert.ok(history.every(method => method === 'GET'))
+  assert.deepEqual(errors,[])
+  console.log('Bibliothèque simulée, conservation du tirage, lecture seule et contrôle de révision vérifiés.')
+} finally {
+  await browser.close()
+}

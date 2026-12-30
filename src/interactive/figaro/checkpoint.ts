@@ -1,0 +1,72 @@
+import { hash, canonicalJson } from '../domain/seeds'
+import { invalidQuestion, type Question } from './catalog'
+import { act, advance, answer, mark, start, type Game, type Kind, type Mode } from './core'
+import type { Selection } from './programmes'
+import type { Reference } from './worksheet'
+
+// Persist the reference and decisions, never a copy of the worksheet, its key
+// or its model answers. Reload and authorize the source before replaying.
+export type ResumeSource = { bank: Selection } | { source: Pick<Reference, 'id' | 'version' | 'seed'> }
+type Event = number | 'reveal' | 'next' | 'mark' | 'attack' | 'shield' | 'power'
+export type Checkpoint = {
+  version: 1
+  expires: number
+  mode: Mode
+  kind: Kind
+  source: ResumeSource
+  fingerprint: number
+  events: Event[]
+}
+export const checkpointKey = (scope: string) => 'clairfle.figaro.v1.' + hash(scope)
+const week = 7 * 86400000
+
+export function checkpoint(source: ResumeSource, game: Game): Checkpoint {
+  if (game.questions.some(q => !q.origin || invalidQuestion(q, [], game.kind === 'figaro'))) throw Error('Série modifiée')
+  return {
+    version: 1, mode: game.mode, kind: game.kind, source, expires: Date.now() + week,
+    fingerprint: hash(canonicalJson(game.questions)), events: [],
+  }
+}
+
+export function readCheckpoint(raw: string, now = Date.now()): Checkpoint | null {
+  const data = JSON.parse(raw)
+  if (data?.version !== 1 || !Number.isSafeInteger(data.expires) ||
+    !['solo', 'classe'].includes(data.mode) || !['quiz', 'figaro'].includes(data.kind) ||
+    typeof data.source !== 'object' || !data.source ||
+    (!data.source.bank && !data.source.source) || (data.source.bank && data.source.source) ||
+    !Number.isSafeInteger(data.fingerprint) || !Array.isArray(data.events) || data.events.length > 10000) {
+    throw Error('Version de sauvegarde inconnue.')
+  }
+  return data.expires > now ? data : null
+}
+
+export function resumeGame(data: Checkpoint, questions: Question[]) {
+  if (hash(canonicalJson(questions)) !== data.fingerprint) throw Error('La série a changé.')
+  let game = start(questions, data.kind, data.mode)
+  for (const event of data.events) {
+    const next = event === 'next' ? advance(game) : event === 'mark' ? mark(game)
+      : event === 'attack' || event === 'shield' || event === 'power' ? act(game, event)
+      : event === 'reveal' || (Number.isInteger(event) && event >= 0 && event < 6) ? answer(game, event)
+      : game
+    if (next === game) throw Error('Étape indisponible.')
+    game = next
+  }
+  return game
+}
+
+export function loadCheckpoint(key: string) {
+  const text = localStorage.getItem(key)
+  if (text === null) return null
+  const data = readCheckpoint(text)
+  if (!data) localStorage.removeItem(key)
+  return data
+}
+
+export function saveCheckpoint(key: string, data: Checkpoint, event?: Event) {
+  loadCheckpoint(key) // Preserve incompatible versions.
+  const updated = { ...data, events: event === undefined ? [] : [...data.events, event] }
+  localStorage.setItem(key, JSON.stringify(updated))
+  return updated
+}
+
+export type Decision = Event
