@@ -875,7 +875,7 @@
       "questions": [
         ["Qui appelez-vous ?", "Les secours", "Les voisins", "Les amis"],
         ["Que dites-vous en premier ?", "Où vous êtes", "Votre âge", "Votre métier"],
-        ["Où lisez-vous le nom de la rue ?", "Sur la plaque", "Sur la porte", "Sur le toit"],
+        ["Où cherchez-vous le numéro ?", "Sur la maison", "Sur le vélo", "Sur le bus"],
         ["Quel nom donnez-vous avec celui de la rue ?", "Le nom de la commune", "Le nom de l’école", "Le nom du médecin"],
         ["Comment devez-vous parler ?", "Lentement", "Très vite", "Tout bas"]
       ]
@@ -1117,7 +1117,7 @@
         ["Dans quelle ville habite le client ?", "À Delémont", "À Sion", "À Morges"],
         ["Que manque-t-il ?", "Le numéro de votre appartement", "Le nom de la rue", "Le code postal"],
         ["Quand faut-il rappeler ?", "Avant vendredi", "Avant mardi", "Avant jeudi"],
-        ["Que contient le paquet ?", "Chaussures", "Livres", "Fleurs"]
+        ["Que contient le paquet ?", "Chaussures", "Livres", "Jouets"]
       ]
     },
     {

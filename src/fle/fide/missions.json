@@ -278,7 +278,12 @@
       "scenes": ["Chez lui, Tom prend des cartes dans un tiroir.","Au café, Léa lui montre la table du parc.","Tom met son invitation dans une enveloppe bleue.","Dimanche, Hugo rejoint Tom et Léa au parc."],
       "firstClue": "Tom est seul à son bureau avec des cartes vierges.",
       "transferAlt": "Devant une salle fermée, une femme essaie d’ouvrir la porte. Un homme tient son téléphone."},
-    {"id": "atelier-a1-l03-5", "title": "Annuler une fête et prévenir les invités", "question": "Que dire aux invités ?", "answer": "La fête est annulée", "alternative": "La fête commence plus tôt", "detail": "La salle est fermée"}
+    {"id": "atelier-a1-l03-5", "title": "Annuler une fête et prévenir les invités", "question": "Que dire aux invités ?", "answer": "La fête est annulée", "alternative": "La fête commence plus tôt", "detail": "La salle est fermée",
+      "speakers": ["Emma","Malik"],
+      "exchange": ["Malik, on ne peut pas entrer. La salle est fermée !","Oh non ! Que dire aux invités ?","La fête est annulée ! Tu peux prévenir les voisins ?","La fête commence plus tôt ? C’est bien ça ?","Non, il n’y a pas de fête ce soir. Le gardien ne peut pas venir.","D’accord. Je téléphone aux voisins. Et toi ?","Je vais envoyer un message au groupe du cours. Je demande une réponse à chacun.","Bonne idée. Je vais aussi attendre un peu devant la porte."],
+      "scenes": ["Emma arrive avec les décorations pour la fête.","La porte reste fermée. Emma et Malik cherchent une solution.","Malik téléphone aux voisins. Emma écrit au groupe.","Malik prévient une invitée qui arrive avec un gâteau."],
+      "firstClue": "Emma arrive seule et porte encore les décorations.",
+      "transferAlt": "Dans la classe, Mina porte un saladier et Paul apporte deux baguettes pour le buffet."}
   ],
   "buffet": [
     {"id": "atelier-buffet-1", "title": "Répartir les plats pour un buffet de classe", "question": "Qui apporte la salade ?", "answer": "Mina", "alternative": "Paul", "detail": "Paul apporte le pain"},

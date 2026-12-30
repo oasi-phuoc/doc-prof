@@ -22,7 +22,11 @@ for (const [name,alias] of Object.entries({
   'machine à laver':'lave-linge', frigo:'réfrigérateur', frigos:'réfrigérateur',
   radiateurs:'radiateur', aspirateurs:'aspirateur',
   télé:'télévision', télévisions:'télévision', téléphones:'téléphone', ordinateurs:'ordinateur',
-  ventilateurs:'ventilateur',
+  ventilateurs:'ventilateur', 'radios anciennes':'radio',
+  'téléphones anciens':'téléphone', 'télévisions anciennes':'télévision',
+  'votre téléphone':'téléphone',
+  bateaux:'bateau', caravanes:'caravane', villas:'villa',
+  'depuis le balcon':'balcon', 'depuis le salon':'salon', 'depuis le jardin':'jardin',
 })) {
   const image=pictures.get(alias)
   if(image)pictures.set(name,image)
@@ -32,15 +36,29 @@ for (const [name,file] of Object.entries({
   'machine à café':'electromenager/machine-à-café',
   plombier:'metiers/plombier', électricien:'metiers/électricien',
   chambre:'maison/chambre', 'salle de bains':'maison/salle-de-bain', salon:'maison/salon',
-  cuisine:'maison/cuisine',
+  cuisine:'maison/cuisine', lavabo:'hygiene/lavabo', rouleau:'outils/rouleau-a-peindre',
 })) pictures.set(name,flePicture('/lib/images/vocabulaire/'+file+'.webp'))
+for (const [name,file] of Object.entries({
+  ascenseur:'ascenseur', câble:'cable', pile:'pile', souris:'souris-dordinateur',
+  grêle:'grele', pluie:'pluie', neige:'neige', 'téléphone fixe':'telephone-fixe',
+  stade:'stade', cinéma:'cinema', lac:'lac', jouets:'jouet', chaussures:'chaussures', livres:'livre',
+  piano:'piano', violon:'violon', 'de la guitare':'guitare', mariage:'maries', anniversaire:'fete', départ:'depart',
+  'votre ordinateur':'ordinateur', 'votre tablette':'tablette', fenêtre:'fenetre',
+})) pictures.set(name,'/lib/images/grammaire/fle/parcours/a2-mot-'+file+'.webp')
+// Pour une adresse, l’apprenant choisit le numéro entendu parmi trois chiffres.
+const numbers=new Set(['deux','trois','quatre','cinq','six','sept','huit','neuf','dix','douze','seize','vingt','trente','cent'])
+pictures.set('couturière','/lib/images/tcf/catalogue/metiers/couturiere.webp')
 pictures.set('serrurier','/lib/images/tcf/catalogue/metiers/serrurier.webp')
 
 export function householdChoices(unit:string, q:Question):Question {
   if (!keys.some(key=>key===unit) || q.images || q.choices.length!==3) return q
   // Un bouton de chasse d’eau n’est pas le bouton de vêtement de la banque.
   if(q.choices.some(c=>noun(c.text)==='bouton')) return q
-  const images=q.choices.map(c=>({...c,image:pictures.get(noun(c.text)) ?? c.image}))
+  const images=q.choices.map(c=>{
+    const name=noun(c.text)
+    const image=unit==='adresse' && numbers.has(name) ? '/lib/images/vocabulaire/nombres-mesures/'+name+'.webp' : pictures.get(name)
+    return {...c,image:image ?? c.image}
+  })
   if(images.every(c=>c.image) && new Set(images.map(c=>c.image)).size===3) return {...q,images}
   const timed=/heure/i.test(q.prompt) ? timeChoices(q) : q
   if(timed.images) return timed

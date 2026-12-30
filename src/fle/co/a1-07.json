@@ -825,6 +825,534 @@
           "Peu dormi"
         ]
       ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Deux cafés sans attendre",
+      "texte": "Chez Café Soleil, notre nouvelle cafetière prépare deux cafés à la fois. Elle s’arrête toute seule après le café. Choisissez le modèle rouge pour votre cuisine. Cette semaine, nous offrons six petites tasses avec chaque machine.",
+      "questions": [
+        ["Quel appareil est proposé ?", "Cafetière", "Bouilloire", "Ventilateur"],
+        ["Combien de cafés prépare-t-il à la fois ?", "Deux", "Trois", "Quatre"],
+        ["Que fait la machine après le café ?", "Elle s’arrête toute seule", "Elle sonne", "Elle se lave"],
+        ["De quelle couleur est le modèle ?", "Rouge", "Vert", "Jaune"],
+        ["Quel cadeau reçoit-on ?", "Six petites tasses", "Un paquet de café", "Une boîte de sucre"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les grandes lessives du samedi",
+      "texte": "Beaucoup de linge à la maison ? Notre lave-linge Famille peut laver neuf kilos de vêtements en une seule fois. Le programme court dure trente minutes. Achetez votre machine samedi au magasin de Morat et profitez du transport gratuit.",
+      "questions": [
+        ["Quel appareil est en vente ?", "Lave-linge", "Lave-vaisselle", "Congélateur"],
+        ["Combien de kilos peut-on laver ?", "Neuf kilos", "Sept kilos", "Cinq kilos"],
+        ["Combien de temps dure le programme court ?", "Trente minutes", "Dix minutes", "Une heure"],
+        ["Quel jour faut-il venir ?", "Samedi", "Mardi", "Dimanche"],
+        ["De quoi peut-on profiter ?", "Du transport gratuit", "Du repassage gratuit", "Du lavage gratuit"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Des glaces chez soi",
+      "texte": "Avec le congélateur Mini Froid, gardez vos glaces préférées tout l’été ! Ses trois tiroirs transparents permettent de voir les aliments. Il se place sous la table de la cuisine. En juin, il coûte cent vingt francs au lieu de cent cinquante.",
+      "questions": [
+        ["Quel appareil est présenté ?", "Le congélateur", "Le mixeur", "Le lave-linge"],
+        ["Que peut-on garder tout l’été ?", "Vos glaces préférées", "Des pommes", "Des tomates"],
+        ["Combien y a-t-il de tiroirs ?", "Trois", "Quatre", "Deux"],
+        ["Où mettre l’appareil ?", "Sous la table", "Sur le balcon", "Dans le salon"],
+        ["Quel mois le prix baisse-t-il ?", "Juin", "Janvier", "Mars"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le tapis retrouve ses couleurs",
+      "texte": "Vous avez un chien ? Notre aspirateur Tout Propre enlève les poils sur les tapis et les fauteuils. Il fonctionne sans fil pendant quarante minutes. Apportez votre ancien appareil dans notre magasin et recevez une réduction de vingt francs !",
+      "questions": [
+        ["Quel animal est cité ?", "Chien", "Chat", "Lapin"],
+        ["Quel appareil est présenté ?", "Aspirateur", "Fer à repasser", "Ventilateur"],
+        ["Que retire-t-il ?", "Les poils", "Les boutons", "Les feuilles"],
+        ["Combien de temps fonctionne-t-il sans fil ?", "Quarante minutes", "Vingt minutes", "Une heure"],
+        ["Que doit-on apporter ?", "Votre ancien appareil", "Votre fauteuil", "Votre carte de membre"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un peu d’air pour le bureau",
+      "texte": "La chaleur vous empêche de travailler ? Posez le ventilateur Brise sur votre bureau. Il est petit, léger et très silencieux. Son câble se branche sur un ordinateur. Venez le tester vendredi à la foire de Martigny. Le prix du jour est de quinze francs !",
+      "questions": [
+        ["Quel problème avez-vous ?", "La chaleur", "Le bruit", "Le froid"],
+        ["Quel appareil peut vous aider ?", "Le ventilateur", "Le radiateur", "Le chauffe-eau"],
+        ["Où brancher le câble ?", "Sur un ordinateur", "Sur une lampe", "Sur une radio"],
+        ["Quand peut-on l’essayer ?", "Vendredi", "Mardi", "Lundi"],
+        ["Combien coûte-t-il ?", "Quinze francs", "Cinq francs", "Vingt francs"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les soupes du marché",
+      "texte": "Vous aimez la soupe maison ? Venez essayer notre mixeur samedi au marché de Vevey ! Nous préparons une soupe de carottes devant vous. Les enfants peuvent goûter gratuitement. Pour chaque achat, repartez avec notre livre de douze recettes faciles.",
+      "questions": [
+        ["Quel appareil peut-on essayer ?", "Mixeur", "Four", "Grille-pain"],
+        ["Quand a lieu l’essai ?", "Samedi", "Dimanche", "Mercredi"],
+        ["Dans quelle ville ?", "Vevey", "Sion", "Lausanne"],
+        ["Quel légume utilise-t-on ?", "Carottes", "Tomates", "Courgettes"],
+        ["Que reçoit-on à l’achat ?", "Notre livre de douze recettes faciles", "Une casserole", "Un sac de légumes"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le dîner sans la vaisselle",
+      "texte": "Vous passez trop de temps à laver les assiettes ? Louez un lave-vaisselle pour votre fête ! Notre équipe le livre dans votre salle le matin et le reprend le lendemain. Les produits de lavage sont compris dans le prix de location.",
+      "questions": [
+        ["Que voulez-vous laver ?", "Les assiettes", "Les vêtements", "Les fenêtres"],
+        ["Quel appareil peut-on louer ?", "Un lave-vaisselle", "Un micro-ondes", "Un sèche-linge"],
+        ["Où est-il livré ?", "Dans votre salle", "Dans votre cave", "Dans votre garage"],
+        ["Quand l’équipe vient-elle le chercher ?", "Le lendemain", "Le soir même", "La semaine suivante"],
+        ["Qu’est-ce qui est compris ?", "Les produits de lavage", "Les serviettes", "Les couverts"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les tartines de la rentrée",
+      "texte": "Pour la rentrée des classes, préparez le petit déjeuner en famille avec le grille-pain Croustillant ! Il chauffe quatre tranches de pain ensemble. Un petit tiroir permet de retirer les miettes. Sur présentation de cette annonce au magasin, le modèle blanc coûte dix francs de moins.",
+      "questions": [
+        ["Pour quel événement fait-on cette offre ?", "La rentrée des classes", "Les vacances de Noël", "La fête des mères"],
+        ["Quel appareil est en vente ?", "Le grille-pain", "Le four", "Le mixeur"],
+        ["Combien de tranches chauffe-t-il ?", "Quatre", "Deux", "Six"],
+        ["Que retire-t-on avec le tiroir ?", "Les miettes", "Le beurre", "Les assiettes"],
+        ["Quelle couleur coûte moins cher ?", "Blanc", "Noir", "Vert"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Faire chauffer l’eau du thé",
+      "texte": "Pour le thé, remplissez la bouilloire avec de l’eau froide. Gardez le niveau sous la ligne rouge. Fermez le couvercle avant de mettre la bouilloire en marche. Quand la lumière s’éteint, versez doucement l’eau dans la théière.",
+      "questions": [
+        ["Quelle boisson prépare-t-on ?", "Le thé", "Le café", "Le lait"],
+        ["Quel appareil utilise-t-on ?", "La bouilloire", "La cafetière", "Le micro-ondes"],
+        ["De quelle couleur est la ligne ?", "Rouge", "Bleue", "Jaune"],
+        ["Que faut-il fermer ?", "Le couvercle", "Le robinet du jardin", "La porte"],
+        ["Où verse-t-on l’eau chaude ?", "Dans la théière", "Dans la casserole", "Dans la bouteille"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Des vêtements prêts à ranger",
+      "texte": "Pour utiliser le sèche-linge, lisez les étiquettes de vos vêtements. Gardez les pulls en laine à part. Mettez les serviettes dans la machine et choisissez le programme coton. À la fin, videz le bac à eau et nettoyez le filtre.",
+      "questions": [
+        ["Quel appareil utilise-t-on ?", "Le sèche-linge", "Le lave-vaisselle", "Le fer à repasser"],
+        ["Que faut-il lire ?", "Les étiquettes", "Les noms", "Les prix"],
+        ["Quel vêtement laisse-t-on à part ?", "Les pulls en laine", "Les chaussettes", "Les chemises"],
+        ["Quel programme faut-il choisir ?", "Coton", "Soie", "Laine froide"],
+        ["Que doit-on nettoyer ?", "Le filtre", "La porte", "Le sol"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La bonne place pour le lait",
+      "texte": "En rentrant des courses, ouvrez le réfrigérateur. Placez la bouteille de lait sur l’étagère du milieu. Mettez les carottes dans le bac du bas. Fermez bien la porte et gardez le sac de courses pour demain.",
+      "questions": [
+        ["Quel appareil ouvre-t-on ?", "Le réfrigérateur", "Le four", "Le congélateur"],
+        ["Que contient la bouteille ?", "Lait", "Eau", "Jus"],
+        ["Où met-on la bouteille ?", "Sur l’étagère du milieu", "Dans la porte", "Dans le bac à légumes"],
+        ["Quels légumes range-t-on ?", "Les carottes", "Les tomates", "Les pommes de terre"],
+        ["Que doit-on garder ?", "Le sac de courses", "Le ticket", "La boîte"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Avant de repasser la chemise",
+      "texte": "Regarde les petits dessins sur l’étiquette de ta chemise. Si tu vois un fer à repasser avec un seul point, choisis une température basse. Commence par le col et termine par les manches. Débranche le fer après le travail.",
+      "questions": [
+        ["Quel vêtement faut-il préparer ?", "Chemise", "Pantalon", "Robe"],
+        ["Quel appareil voit-on sur l’étiquette ?", "Un fer à repasser", "Un aspirateur", "Un sèche-linge"],
+        ["Quelle température faut-il choisir ?", "Basse", "Moyenne", "Haute"],
+        ["Par quelle partie faut-il commencer ?", "Le col", "Le dos", "Le devant"],
+        ["Quelle est la dernière consigne ?", "Débranche le fer", "Plie la table", "Ouvre la fenêtre"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le repas de midi au travail",
+      "texte": "Versez votre soupe dans un bol adapté au micro-ondes. Enlevez la cuillère en métal. Couvrez le bol avec un couvercle spécial. Réglez le temps sur deux minutes. Avant de manger, mélangez avec une cuillère propre.",
+      "questions": [
+        ["Que va-t-on manger ?", "Soupe", "Salade", "Pain"],
+        ["Quel appareil va chauffer le repas ?", "Micro-ondes", "Four", "Grille-pain"],
+        ["Que faut-il enlever ?", "La cuillère en métal", "Le pain", "La serviette"],
+        ["Avec quoi couvrir le bol ?", "Un couvercle spécial", "Une feuille de papier", "Une assiette en métal"],
+        ["Quel temps faut-il régler ?", "Deux minutes", "Cinq minutes", "Dix minutes"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Nettoyer les sols de la maison",
+      "texte": "Commence dans le salon avec l’aspirateur. Pour le tapis, prends la grande brosse. Change de brosse pour nettoyer sous le canapé. Termine dans le couloir. Quand tu as fini, range l’appareil sous l’escalier.",
+      "questions": [
+        ["Dans quelle pièce faut-il commencer ?", "Dans le salon", "Dans la cuisine", "Dans la chambre"],
+        ["Quel appareil faut-il prendre ?", "L’aspirateur", "Le ventilateur", "Le mixeur"],
+        ["Que prend-on pour le tapis ?", "La grande brosse", "Le petit tuyau", "Une éponge"],
+        ["Où faut-il terminer ?", "Dans le couloir", "Dans le garage", "À la cave"],
+        ["Où ranger la machine ?", "Sous l’escalier", "Devant la porte", "Près du lit"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le bon programme pour la tarte",
+      "texte": "Pour cette tarte aux pommes, allumez le four à cent quatre-vingts degrés. Mettez la grille au milieu. Attendez que le four soit chaud avant de poser le moule sur la grille. Réglez la minuterie sur trente minutes.",
+      "questions": [
+        ["Quel fruit va dans la tarte ?", "Pommes", "Poires", "Fraises"],
+        ["Quel appareil faut-il allumer ?", "Le four", "Le mixeur", "Le micro-ondes"],
+        ["Où placer la grille ?", "Au milieu", "En bas", "En haut"],
+        ["Que pose-t-on sur la grille ?", "Le moule", "Le bol", "Le saladier"],
+        ["Combien de temps dure la cuisson ?", "Trente minutes", "Dix minutes", "Cinquante minutes"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Une bouilloire pour la salle de pause",
+      "texte": "À tous les employés, la bouilloire de la salle de pause est en panne. Une autre est disponible au secrétariat pour la journée. Des tasses vous attendent près de la fenêtre. Merci de les rapporter au même endroit après le café.",
+      "questions": [
+        ["Qui est concerné ?", "Les employés", "Les clients", "Les élèves"],
+        ["Quel appareil est en panne ?", "La bouilloire", "Le four", "Le grille-pain"],
+        ["Où trouve-t-on l’autre appareil ?", "Au secrétariat", "À la cave", "Au garage"],
+        ["Pour combien de temps ?", "Pour la journée", "Pour la semaine", "Pour un mois"],
+        ["Où sont les tasses ?", "Près de la fenêtre", "Sous la table", "Dans le placard"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La collecte des petits appareils",
+      "texte": "La commune reprend les petits appareils électriques usagés samedi sur la place du village. Vous pouvez déposer les vieux mixeurs et les cafetières. Les gros appareils restent à la maison. Le camion part à midi.",
+      "questions": [
+        ["Qui organise la collecte ?", "La commune", "La poste", "La banque"],
+        ["Quand a-t-elle lieu ?", "Samedi", "Vendredi", "Lundi"],
+        ["Où se passe la collecte ?", "Sur la place du village", "Dans la cour de l’école", "Devant la poste"],
+        ["Quel appareil peut-on déposer avec les mixeurs ?", "Les cafetières", "Les fours", "Les réfrigérateurs"],
+        ["À quelle heure part le camion ?", "À midi", "À dix heures", "À quatorze heures"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Les machines de la résidence",
+      "texte": "La résidence dispose maintenant de deux lave-linge au sous-sol. Chaque locataire peut réserver une machine pour une heure. Le tableau des horaires est sur la porte de la buanderie. Les réservations pour la semaine prochaine commencent vendredi.",
+      "questions": [
+        ["Combien de machines y a-t-il ?", "Deux", "Trois", "Cinq"],
+        ["Quel appareil a été installé ?", "Lave-linge", "Lave-vaisselle", "Sèche-linge"],
+        ["Où trouve-t-on les appareils ?", "Au sous-sol", "Sur la terrasse", "Dans le grenier"],
+        ["Combien de temps dure une réservation ?", "Une heure", "Une journée", "Une matinée"],
+        ["Quand peut-on réserver ?", "Vendredi", "Mardi", "Dimanche"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Test du chauffage de l’eau",
+      "texte": "Les habitants du bâtiment nord sont informés du contrôle du chauffe-eau mercredi. Entre neuf heures et onze heures, seule l’eau froide est disponible. Les travaux ont lieu dans la cave. Vous pouvez rester chez vous.",
+      "questions": [
+        ["Quel bâtiment est concerné ?", "Nord", "Sud", "Ouest"],
+        ["Quel appareil est contrôlé ?", "Chauffe-eau", "Réfrigérateur", "Fer à repasser"],
+        ["Quel jour a lieu le contrôle ?", "Mercredi", "Lundi", "Samedi"],
+        ["Quelle eau est disponible pendant les travaux ?", "L’eau froide", "L’eau chaude", "L’eau du lac"],
+        ["Où ont lieu les travaux ?", "Dans la cave", "Dans la cuisine", "Dans le salon"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Des repas chauds à la bibliothèque",
+      "texte": "La bibliothèque met un micro-ondes à la disposition des étudiants. Il se trouve dans le coin repas, près des casiers. Vous pouvez l’utiliser du lundi au vendredi entre midi et deux heures. Les repas sont interdits dans la salle de lecture.",
+      "questions": [
+        ["Quel lieu propose ce service ?", "La bibliothèque", "La mairie", "La gare"],
+        ["Quel appareil est disponible ?", "Un micro-ondes", "Un four", "Un lave-vaisselle"],
+        ["Pour qui est ce service ?", "Des étudiants", "Des professeurs", "Des touristes"],
+        ["Où trouve-t-on l’appareil ?", "Près des casiers", "Devant le bureau", "Dans les toilettes"],
+        ["Où les repas sont-ils interdits ?", "Dans la salle de lecture", "Dans le jardin", "Dans le hall"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Une exposition sur le linge",
+      "texte": "Au musée de la vie quotidienne, venez découvrir les premiers fers à repasser. Certains modèles sont en fonte et pèsent trois kilos. Une visite pour les familles est prévue dimanche à quinze heures. Les enfants entrent gratuitement.",
+      "questions": [
+        ["Où a lieu l’exposition ?", "Au musée", "Au cinéma", "À la gare"],
+        ["Quels appareils montre-t-on ?", "Fers à repasser", "Aspirateurs", "Ventilateurs"],
+        ["Combien pèsent certains modèles ?", "Trois kilos", "Deux kilos", "Cinq kilos"],
+        ["Quel jour a lieu la visite ?", "Dimanche", "Lundi", "Mercredi"],
+        ["À quelle heure commence la visite ?", "À quinze heures", "À treize heures", "À seize heures"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Fin du prêt de ventilateurs",
+      "texte": "Après les fortes chaleurs, le centre communal récupère les ventilateurs prêtés aux habitants. Rapportez votre appareil avec son câble au bureau du rez-de-chaussée avant jeudi. Le bureau est ouvert dès huit heures le matin.",
+      "questions": [
+        ["Qui reprend les appareils ?", "Le centre communal", "Le supermarché", "Le club de sport"],
+        ["Quels appareils faut-il rapporter ?", "Les ventilateurs", "Les aspirateurs", "Les ordinateurs"],
+        ["Que faut-il apporter avec l’appareil ?", "Son câble", "Son carton", "Sa facture"],
+        ["Avant quel jour doit-on venir ?", "Jeudi", "Mardi", "Lundi"],
+        ["À quelle heure ouvre le bureau ?", "Huit heures", "Neuf heures", "Dix heures"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Un appareil oublié après la fête",
+      "texte": "Après le repas de l’école, quelqu’un a laissé une cafetière noire sur la table du buffet. Les parents peuvent la récupérer à la loge du concierge. Elle est dans un sac à côté de deux saladiers.",
+      "questions": [
+        ["Quand a-t-on trouvé l’objet ?", "Après le repas de l’école", "Après la réunion", "Après les cours"],
+        ["Que cherche le propriétaire ?", "Une cafetière", "Une bouilloire", "Un mixeur"],
+        ["Quelle est sa couleur ?", "Noire", "Verte", "Bleue"],
+        ["Qui peut venir la chercher ?", "Les parents", "Les voisins", "Les ouvriers"],
+        ["Dans quoi est l’objet ?", "Un sac", "Un carton", "Une valise"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Un atelier pour les nouveaux locataires",
+      "texte": "Mercredi, la régie propose un atelier gratuit sur les appareils de la cuisine. Le concierge montre comment utiliser le lave-vaisselle et nettoyer le filtre. Rendez-vous à dix-sept heures devant le logement témoin. L’atelier dure une demi-heure.",
+      "questions": [
+        ["Quel jour a lieu l’atelier ?", "Mercredi", "Samedi", "Lundi"],
+        ["Qui montre les gestes ?", "Le concierge", "Le directeur", "Le vendeur"],
+        ["Quel appareil utilise-t-on ?", "Le lave-vaisselle", "Le réfrigérateur", "Le four"],
+        ["Que faut-il nettoyer ?", "Le filtre", "La porte", "La table"],
+        ["À quelle heure commence l’atelier ?", "À dix-sept heures", "À dix-neuf heures", "À seize heures"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le bruit mystère du mardi",
+      "texte": "C’est notre jeu du mardi sur Radio Cuisine. Vous avez entendu un moteur puis un petit bruit sec. L’appareil était un mixeur ! Je préparais un jus de fraises avec des glaçons. Sophie a donné la bonne réponse. Elle gagne un panier de fruits.",
+      "questions": [
+        ["Quel jour joue-t-on ?", "Mardi", "Lundi", "Jeudi"],
+        ["Quel bruit entend-on en premier ?", "Un moteur", "Une sonnerie", "Une voix"],
+        ["Quel était l’appareil ?", "Un mixeur", "Un aspirateur", "Un ventilateur"],
+        ["Quel fruit met-on dans le jus ?", "Fraises", "Poires", "Pommes"],
+        ["Que gagne Sophie ?", "Un panier de fruits", "Un livre", "Un repas"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Comment garder les aliments au frais",
+      "texte": "Sur Radio Santé, notre conseil du matin concerne le réfrigérateur. Pour vérifier la température, placez un thermomètre sur une étagère. Lisez le chiffre après quelques heures. Dans notre exemple, il fait quatre degrés. Pensez aussi à bien fermer la porte.",
+      "questions": [
+        ["Quel appareil est présenté ?", "Le réfrigérateur", "Le four", "Le chauffe-eau"],
+        ["Que veut-on contrôler ?", "La température", "Le bruit", "La lumière"],
+        ["Quel objet utilise-t-on ?", "Un thermomètre", "Une horloge", "Une règle"],
+        ["Sur quoi faut-il le mettre ?", "Une étagère", "Une chaise", "Une boîte"],
+        ["Combien indique-t-il dans l’exemple ?", "Quatre degrés", "Deux degrés", "Sept degrés"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Un lave-linge pour toute la rue",
+      "texte": "Sur Radio Voisins, direction Genève ! Au coin de la rue du Rhône, une petite laverie reste ouverte tous les jours. Pour lancer la machine, on paie avec une carte. En attendant le linge, les clients jouent aux cartes sur la terrasse.",
+      "questions": [
+        ["Dans quelle ville est la laverie ?", "Genève", "Nyon", "Aigle"],
+        ["Comment s’appelle la rue ?", "Rue du Rhône", "Rue du Port", "Rue du Lac"],
+        ["Quand peut-on venir ?", "Tous les jours", "Le dimanche seulement", "Une fois par mois"],
+        ["Comment paie-t-on ?", "Avec une carte", "Avec des pièces", "Avec un billet"],
+        ["Où jouent les clients ?", "Sur la terrasse", "Dans le salon", "Dans le jardin"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le four qui vient du soleil",
+      "texte": "Bienvenue dans notre émission sur la nature. Aujourd’hui, un four solaire cuit le pain dans la cour de l’école. À la place de l’électricité, il utilise le soleil. La boîte est noire et le couvercle est en verre. À midi, les élèves goûtent le pain.",
+      "questions": [
+        ["Quel appareil utilise-t-on ?", "Four", "Mixeur", "Grille-pain"],
+        ["Où se déroule l’expérience ?", "Dans la cour de l’école", "Dans le parc", "Dans une cuisine"],
+        ["Qu’est-ce qui chauffe le four ?", "Le soleil", "Le gaz", "Le bois"],
+        ["De quelle couleur est la boîte ?", "Noire", "Bleue", "Blanche"],
+        ["À quelle heure goûte-t-on le pain ?", "À midi", "À onze heures", "À dix heures"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Des cheveux sur la brosse",
+      "texte": "L’astuce du jour sur Radio Maison ! Votre aspirateur fonctionne mais il laisse des cheveux sur le tapis ? Éteignez l’appareil et débranchez-le. Regardez sous la brosse. Souvent, des cheveux longs empêchent le rouleau de tourner. Retirez-les avant de passer dans la pièce suivante.",
+      "questions": [
+        ["De quel appareil s’agit-il ?", "Aspirateur", "Ventilateur", "Congélateur"],
+        ["Où reste-t-il des cheveux ?", "Sur le tapis", "Sur la table", "Sur le lit"],
+        ["Que faire en premier ?", "Éteignez l’appareil", "Changez le sac", "Ouvrez la fenêtre"],
+        ["Où regarder ?", "Sous la brosse", "Sur la poignée", "Derrière la porte"],
+        ["Qu’est-ce qui tourne mal ?", "Le rouleau", "La roue", "Le moteur"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Une bouilloire dans chaque cuisine",
+      "texte": "Voici la minute thé sur Radio Matin. Selon nos auditeurs, le premier appareil allumé au réveil est la bouilloire. Lina chauffe juste assez d’eau pour une tasse. Paul prépare une grande théière pour sa famille. Tous les deux préfèrent le thé vert.",
+      "questions": [
+        ["Quel appareil allume-t-on au réveil ?", "La bouilloire", "Le grille-pain", "Le four"],
+        ["Qui prépare une seule tasse ?", "Lina", "Laura", "Anna"],
+        ["Quel objet utilise Paul ?", "Une grande théière", "Une casserole", "Une carafe"],
+        ["Pour qui Paul prépare-t-il le thé ?", "Pour sa famille", "Pour ses voisins", "Pour ses collègues"],
+        ["Quel thé préfèrent-ils ?", "Vert", "Noir", "Blanc"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Dans les coulisses du restaurant",
+      "texte": "Radio Goût vous emmène derrière la porte de la cuisine d’un restaurant. Ici, le lave-vaisselle est énorme. Un panier entier d’assiettes est propre en deux minutes. La machine est très chaude. Le cuisinier laisse les assiettes refroidir avant de les ranger.",
+      "questions": [
+        ["Dans quel lieu est-on ?", "Restaurant", "École", "Hôtel"],
+        ["Quel appareil est énorme ?", "Le lave-vaisselle", "Le four", "Le congélateur"],
+        ["Que lave-t-on ?", "Assiettes", "Verres", "Casseroles"],
+        ["Combien de temps faut-il ?", "Deux minutes", "Quinze minutes", "Trente minutes"],
+        ["Qui attend avant de ranger ?", "Le cuisinier", "Le serveur", "Le client"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le premier achat de nos auditeurs",
+      "texte": "Le sujet du jour sur Radio Studio, c’est le premier achat pour un nouveau logement. Maya a choisi un petit four pour faire des pizzas. Son frère préfère un micro-ondes pour réchauffer ses repas. Envoyez vos idées par message avant midi.",
+      "questions": [
+        ["Quel sujet aborde la radio ?", "Le premier achat", "La première visite", "Le premier repas"],
+        ["Quel appareil a choisi Maya ?", "Un petit four", "Un mixeur", "Un grille-pain"],
+        ["Que veut-elle préparer ?", "Des pizzas", "Des tartes", "Des soupes"],
+        ["Quel appareil préfère son frère ?", "Un micro-ondes", "Un lave-vaisselle", "Un frigo"],
+        ["Comment participer ?", "Par message", "Par courrier", "Par téléphone au magasin"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Une semaine sans sèche-linge",
+      "texte": "Sur Radio Planète, nous suivons la famille Pinto. Pendant une semaine, elle laisse le sèche-linge éteint. Les enfants installent une corde dans le jardin et y mettent les serviettes. En cas de pluie, toute la lessive sèche dans le grenier.",
+      "questions": [
+        ["Quelle famille participe ?", "Pinto", "Martin", "Favre"],
+        ["Combien de temps dure l’essai ?", "Une semaine", "Un mois", "Trois jours"],
+        ["Quel appareil reste éteint ?", "Le sèche-linge", "Le lave-linge", "Le ventilateur"],
+        ["Où est la corde ?", "Dans le jardin", "Dans la cave", "Dans le salon"],
+        ["Où sèche le linge quand il pleut ?", "Dans le grenier", "Dans la cuisine", "Dans le garage"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Une collection de vieux postes",
+      "texte": "Ici Radio Lac, en direct du marché aux puces. Devant moi, un vendeur présente sa collection de radios anciennes. La plus petite tient dans une poche. La plus grande est en bois et pèse huit kilos. Toutes fonctionnent encore !",
+      "questions": [
+        ["D’où parle le journaliste ?", "Du marché aux puces", "De la fête du village", "Du magasin"],
+        ["Que collectionne le vendeur ?", "Radios anciennes", "Téléphones anciens", "Télévisions anciennes"],
+        ["Où tient la plus petite ?", "Dans une poche", "Dans un sac", "Dans un panier"],
+        ["En quoi est la grande radio ?", "En bois", "En métal", "En plastique"],
+        ["Combien pèse-t-elle ?", "Huit kilos", "Cinq kilos", "Trois kilos"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "La cafetière de l’association",
+      "texte": "Salut Tom, c’est Julie. J’ai besoin de la grande cafetière pour notre réunion demain. Elle est dans l’armoire du local à côté des verres. Tu peux la prendre ce soir et la poser dans ma voiture ? Merci !",
+      "questions": [
+        ["Qui appelle ?", "Julie", "Louise", "Marie"],
+        ["Quel appareil faut-il prendre ?", "Cafetière", "Mixeur", "Bouilloire"],
+        ["Quand a lieu la réunion ?", "Demain", "Samedi", "Mercredi"],
+        ["À côté de quoi est l’appareil ?", "Des verres", "Des assiettes", "Des tasses"],
+        ["Où faut-il le déposer ?", "Dans ma voiture", "Dans mon bureau", "Sur ma table"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Un four qui tient dans la voiture",
+      "texte": "Bonjour madame, c’est l’atelier du quartier. Le petit four de votre fils est prêt. Vous pouvez le reprendre aujourd’hui jusqu’à dix-huit heures. Il est dans un grand carton. Venez plutôt en voiture, le carton est lourd.",
+      "questions": [
+        ["Qui appelle ?", "L’atelier du quartier", "Le magasin du centre", "Le bureau de poste"],
+        ["Quel appareil est prêt ?", "Le petit four", "Le frigo", "Le grille-pain"],
+        ["À qui appartient-il ?", "Votre fils", "Votre fille", "Votre voisin"],
+        ["À quelle heure se termine le retrait ?", "Dix-huit heures", "Quinze heures", "Vingt heures"],
+        ["Quel transport conseille-t-on ?", "En voiture", "À vélo", "En bus"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Plus de place pour la glace",
+      "texte": "Coucou Sofia, c’est Éric. Tu as de la place dans ton congélateur ? J’ai acheté trois boîtes de glace à la vanille pour le pique-nique et mon appareil est plein. Je peux passer dans vingt minutes ? Rappelle-moi vite !",
+      "questions": [
+        ["Qui laisse le message ?", "Éric", "Marc", "Karim"],
+        ["Quel appareil veut-il utiliser ?", "Congélateur", "Four", "Lave-vaisselle"],
+        ["Combien de boîtes a-t-il achetées ?", "Trois", "Cinq", "Six"],
+        ["Quel parfum a-t-il choisi ?", "Vanille", "Chocolat", "Citron"],
+        ["Quand souhaite-t-il venir ?", "Dans vingt minutes", "Dans une heure", "Demain"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Les boutons de ma machine à café",
+      "texte": "Voici ma machine à café. Le bouton à gauche sert à préparer une petite tasse. Celui du milieu donne un grand café. À droite, il y a un bouton pour le lait chaud. Je remplis le réservoir d’eau chaque matin.",
+      "questions": [
+        ["Quel appareil est présenté ?", "Machine à café", "Machine à laver", "Bouilloire"],
+        ["Quel bouton donne une petite tasse ?", "À gauche", "En haut", "En bas"],
+        ["Que donne le bouton du milieu ?", "Un grand café", "Un thé", "Un chocolat"],
+        ["À quoi sert le bouton de droite ?", "Pour le lait chaud", "Pour le sucre", "Pour le café froid"],
+        ["Quand faut-il remettre de l’eau ?", "Chaque matin", "Chaque soir", "Chaque semaine"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Mon premier gâteau dans le nouveau four",
+      "texte": "Dimanche, j’ai préparé un gâteau au citron dans notre nouveau four. Après dix minutes, le gâteau était encore froid. J’avais allumé la lumière du four mais pas le chauffage ! Mon frère m’a aidé et nous avons mangé le gâteau au goûter.",
+      "questions": [
+        ["Quel jour a lieu cette histoire ?", "Dimanche", "Lundi", "Vendredi"],
+        ["Quel fruit parfume le gâteau ?", "Citron", "Pomme", "Poire"],
+        ["Combien de temps s’est écoulé ?", "Dix minutes", "Vingt minutes", "Une heure"],
+        ["Qu’est-ce qui était allumé ?", "La lumière du four", "La radio", "Le four à micro-ondes"],
+        ["Qui a aidé ?", "Mon frère", "Mon père", "Ma sœur"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "L’aspirateur et le bébé",
+      "texte": "Depuis la naissance de ma fille, j’ai changé mes habitudes. Avant, je passais l’aspirateur le soir. Maintenant, je nettoie les chambres le matin, pendant la promenade du bébé avec son père. Comme ça, le bruit ne la réveille plus.",
+      "questions": [
+        ["Quel appareil utilise la personne ?", "Aspirateur", "Grille-pain", "Ventilateur"],
+        ["Quand passait-elle l’aspirateur avant ?", "Le soir", "À midi", "L’après-midi"],
+        ["Quelles pièces nettoie-t-elle ?", "Les chambres", "Les toilettes", "Les caves"],
+        ["Qui accompagne le bébé ?", "Son père", "Son frère", "Sa mère"],
+        ["Qu’est-ce qui peut réveiller le bébé ?", "Le bruit", "La lumière", "La musique"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "La cuisine de notre caravane",
+      "texte": "Dans notre caravane, la cuisine est minuscule. Nous avons un petit réfrigérateur sous la table et deux plaques pour faire la cuisine. Il n’y a pas de four. Pour le pain grillé, nous utilisons une poêle. Tout se range dans un tiroir.",
+      "questions": [
+        ["Quel est le logement ?", "Caravane", "Cabane", "Chalet"],
+        ["Où est le réfrigérateur ?", "Sous la table", "Près de la porte", "Sur le toit"],
+        ["Combien y a-t-il de plaques ?", "Deux", "Quatre", "Trois"],
+        ["Quel appareil manque ?", "Four", "Ventilateur", "Chauffe-eau"],
+        ["Qu’utilise-t-on pour le pain grillé ?", "Une poêle", "Une casserole", "Un bol"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Le cadeau que j’utilise chaque jour",
+      "texte": "Pour mes cinquante ans, mes collègues m’ont offert un mixeur. Au début, je voulais faire des gâteaux. Aujourd’hui, je prépare surtout une boisson avec du lait, une banane et des fraises. Ma fille adore ce mélange au retour de l’école.",
+      "questions": [
+        ["Pour quel âge ai-je reçu un cadeau ?", "Cinquante ans", "Quarante ans", "Trente ans"],
+        ["Qui a acheté le cadeau ?", "Mes collègues", "Mes voisins", "Mes parents"],
+        ["Quel appareil ai-je reçu ?", "Un mixeur", "Un four", "Une cafetière"],
+        ["Quel fruit va avec les fraises ?", "Une banane", "Une pomme", "Une poire"],
+        ["Quand ma fille boit-elle ce mélange ?", "Au retour de l’école", "Avant le petit déjeuner", "Le dimanche matin"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "La journée où la machine a dansé",
+      "texte": "Hier soir, mon lave-linge a fait un bruit énorme. Il a même avancé de quelques centimètres dans la salle de bains ! J’ai arrêté la machine. Ce matin, le technicien a réglé les pieds. Maintenant, la machine reste en place.",
+      "questions": [
+        ["Quand le bruit a-t-il commencé ?", "Hier soir", "Hier matin", "Hier midi"],
+        ["Quel appareil faisait du bruit ?", "Lave-linge", "Four", "Grille-pain"],
+        ["Dans quelle pièce est-il ?", "Salle de bains", "Cuisine", "Chambre"],
+        ["Qui est venu ce matin ?", "Le technicien", "Le vendeur", "Le plombier"],
+        ["Qu’a-t-il réglé ?", "Les pieds", "Le moteur", "Les boutons"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Des appareils pour les personnes malvoyantes",
+      "texte": "Je travaille dans un magasin pour les personnes qui voient mal. Nous avons une balance qui annonce le poids des aliments à voix haute. Notre micro-ondes a des boutons en relief. Chaque vendredi, je montre ces appareils aux clients intéressés.",
+      "questions": [
+        ["Qui vient dans le magasin ?", "Les personnes qui voient mal", "Les sportifs", "Les enfants de l’école"],
+        ["Quel appareil annonce le poids ?", "Une balance", "Un four", "Un mixeur"],
+        ["Comment annonce-t-il le poids ?", "À voix haute", "Avec des couleurs", "Sur une feuille"],
+        ["Quel appareil a des boutons en relief ?", "Micro-ondes", "Grille-pain", "Chauffe-eau"],
+        ["Quel jour a lieu la démonstration ?", "Vendredi", "Mercredi", "Jeudi"]
+      ]
     }
   ],
   "reparateurs": [
@@ -1683,6 +2211,534 @@
           "Sur une étagère"
         ]
       ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "La porte qui s’ouvre enfin",
+      "texte": "Vous avez laissé vos clés à l’intérieur ? Le serrurier du Pont ouvre votre porte le jour et la nuit. À Fribourg, il vient à vélo. Demandez le prix par téléphone avant son départ. Le dimanche, le tarif reste le même !",
+      "questions": [
+        ["Quel est le problème ?", "Vos clés à l’intérieur", "Votre vélo cassé", "Votre fenêtre ouverte"],
+        ["Qui peut venir ?", "Le serrurier", "Le peintre", "Le plombier"],
+        ["Dans quelle ville ?", "À Fribourg", "À Lausanne", "À Sion"],
+        ["Comment se déplace-t-il ?", "À vélo", "En voiture", "En train"],
+        ["Comment demander le prix ?", "Par téléphone", "Par lettre", "Par courriel"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Vos murs ont besoin de couleur",
+      "texte": "Un salon triste ? Appelez les peintres de Couleur Vive ! Notre équipe vient chez vous avec des échantillons de peinture. Choisissez la couleur en famille. En avril, nous peignons la porte gratuitement avec les murs de votre pièce.",
+      "questions": [
+        ["Quelle pièce veut-on changer ?", "Salon", "Chambre", "Grenier"],
+        ["Quelle équipe vient chez vous ?", "Les peintres", "Les menuisiers", "Les vitriers"],
+        ["Qu’apporte l’équipe ?", "Des échantillons de peinture", "Des fenêtres", "Des meubles"],
+        ["Quand a lieu l’offre ?", "En avril", "En juin", "En mars"],
+        ["Que peint-on gratuitement ?", "La porte", "Le plafond", "Le sol"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une montre comme neuve",
+      "texte": "Votre montre retarde ? Notre horloger vous attend dans sa boutique en face du théâtre. Il change la pile et contrôle l’heure en dix minutes. Pour tout achat d’un bracelet en cuir, le premier réglage est gratuit.",
+      "questions": [
+        ["Quel objet a un problème ?", "Montre", "Ordinateur", "Téléphone"],
+        ["Quel spécialiste faut-il voir ?", "Horloger", "Informaticien", "Garagiste"],
+        ["Où est la boutique ?", "En face du théâtre", "Près du port", "Dans la gare"],
+        ["Que change-t-il ?", "La pile", "Le verre", "Les aiguilles"],
+        ["Combien de temps faut-il ?", "Dix minutes", "Trente minutes", "Une heure"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Des chaises solides pour longtemps",
+      "texte": "Vous aimez vos chaises en bois mais elles bougent ? Donnez-les à notre menuisier. Il répare les pieds dans son atelier de Bex. Nous venons chercher vos meubles à domicile le lundi. Le retour est offert pour quatre chaises ou plus !",
+      "questions": [
+        ["Quels meubles veut-on garder ?", "Chaises", "Tables", "Lits"],
+        ["Quelle est leur matière ?", "En bois", "En métal", "En plastique"],
+        ["Qui va les réparer ?", "Menuisier", "Électricien", "Horloger"],
+        ["Où est l’atelier ?", "Bex", "Bulle", "Berne"],
+        ["Quel jour récupère-t-on les meubles ?", "Lundi", "Mardi", "Mercredi"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un écran cassé pendant le voyage",
+      "texte": "Votre téléphone est tombé ? Au kiosque de la gare, notre technicien remplace l’écran pendant vos courses. Montrez votre billet de train et recevez une protection gratuite pour le nouvel écran. Ouvert samedi jusqu’à dix-sept heures !",
+      "questions": [
+        ["Quel objet est tombé ?", "Téléphone", "Ordinateur", "Appareil photo"],
+        ["Où travaille le technicien ?", "Au kiosque de la gare", "Au café du port", "Au marché"],
+        ["Que remplace-t-il ?", "L’écran", "La batterie", "La carte"],
+        ["Que faut-il montrer ?", "Votre billet de train", "Votre téléphone de travail", "Votre passeport"],
+        ["À quelle heure ferme le kiosque samedi ?", "Dix-sept heures", "Quinze heures", "Dix-neuf heures"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "La douche avant les vacances",
+      "texte": "Faites vérifier votre salle de bains avant de partir en vacances. Notre plombière contrôle les robinets et les tuyaux. Elle se déplace dans toute la région de Nyon. Prenez rendez-vous sur notre site. Le contrôle coûte cinquante francs jusqu’à vendredi.",
+      "questions": [
+        ["Quelle pièce fait-on vérifier ?", "Salle de bains", "Cuisine", "Cave"],
+        ["Qui fait le contrôle ?", "Plombière", "Électricienne", "Couturière"],
+        ["Que vérifie-t-elle avec les robinets ?", "Les tuyaux", "Les ampoules", "Les prises"],
+        ["Où prendre rendez-vous ?", "Sur notre site", "Au magasin", "Au guichet"],
+        ["Combien coûte le contrôle ?", "Cinquante francs", "Trente francs", "Quarante francs"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le pneu réparé dans la cour",
+      "texte": "Un pneu à plat dans votre cour ? Le garagiste de Roue Rapide vient chez vous avec sa camionnette. Il travaille même le samedi matin. Pour prendre rendez-vous, envoyez une photo de votre roue et votre adresse par message.",
+      "questions": [
+        ["Qu’est-ce qui est à plat ?", "Un pneu", "Une vitre", "Un phare"],
+        ["Qui se déplace ?", "Le garagiste", "Le peintre", "Le menuisier"],
+        ["Dans quel véhicule ?", "Sa camionnette", "Son bus", "Son camion"],
+        ["Quel jour travaille-t-il aussi ?", "Samedi", "Dimanche", "Lundi"],
+        ["Que faut-il envoyer avec l’adresse ?", "Une photo de votre roue", "Une copie du permis", "Une facture"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un nouveau bureau à domicile",
+      "texte": "Vous travaillez à la maison ? Notre informaticien installe votre ordinateur et votre imprimante à domicile. Il vous montre aussi comment envoyer vos documents. La première heure coûte quarante francs. Réservez avant jeudi pour profiter de cette offre !",
+      "questions": [
+        ["Où travaillez-vous ?", "À la maison", "À l’école", "Au garage"],
+        ["Qui propose ce service ?", "Informaticien", "Menuisier", "Électricien"],
+        ["Qu’installe-t-il avec l’ordinateur ?", "Votre imprimante", "Votre télévision", "Votre lampe"],
+        ["Quel est le prix de la première heure ?", "Quarante francs", "Cinquante francs", "Trente francs"],
+        ["Avant quel jour faut-il réserver ?", "Jeudi", "Mardi", "Samedi"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Recevoir la plombière",
+      "texte": "Quand la plombière arrive, montrez-lui la fuite dans la cuisine. Dites-lui que l’eau coule depuis lundi. Laissez libre la place sous l’évier. Demandez une facture avec le nom du propriétaire et gardez une copie.",
+      "questions": [
+        ["Qui vient chez vous ?", "La plombière", "La concierge", "La factrice"],
+        ["Où est la fuite ?", "Dans la cuisine", "Dans la chambre", "Dans la cave"],
+        ["Depuis quel jour ?", "Lundi", "Samedi", "Mardi"],
+        ["Quelle place faut-il libérer ?", "Sous l’évier", "Devant la porte", "Sur la table"],
+        ["Que demande-t-on ?", "Une facture", "Une clé", "Une garantie de trois ans"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Un appel au garage",
+      "texte": "Avant d’appeler le garage, prenez le permis de circulation de la voiture. Indiquez la marque au garagiste. Décrivez le bruit que vous entendez le matin. Proposez le mercredi pour le contrôle. Notez l’heure du rendez-vous dans votre agenda.",
+      "questions": [
+        ["Quel document faut-il prendre ?", "Le permis de circulation", "Le permis de conduire", "Le contrat de vente"],
+        ["Que faut-il indiquer au garagiste ?", "La marque", "La couleur", "Le prix"],
+        ["Quand entend-on le bruit ?", "Le matin", "Le soir", "La nuit"],
+        ["Quel jour proposer ?", "Mercredi", "Jeudi", "Samedi"],
+        ["Où noter l’heure ?", "Dans votre agenda", "Sur la vitre", "Sur votre main"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "L’étagère de l’atelier",
+      "texte": "Aidez le menuisier à ranger son atelier. Accrochez le marteau au mur. Posez le tournevis dans la boîte bleue. Pour la scie, demandez au menuisier où elle va. Ramassez les morceaux de bois dans le panier.",
+      "questions": [
+        ["Qui faut-il aider ?", "Le menuisier", "Le peintre", "Le garagiste"],
+        ["Que faut-il accrocher ?", "Le marteau", "La perceuse", "L’échelle"],
+        ["De quelle couleur est la boîte ?", "Bleue", "Noire", "Jaune"],
+        ["Pour quel outil demande-t-on de l’aide ?", "La scie", "La pince", "La règle"],
+        ["Où met-on le bois ?", "Dans le panier", "Sur le banc", "Dans le tiroir"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le rendez-vous avec l’électricienne",
+      "texte": "Pour préparer la visite de l’électricienne, notez les pièces sans lumière. Indiquez depuis quelle heure la lumière ne marche plus. Laissez la porte de la cave ouverte pour la visite. Ne touchez pas aux prises. Attendez près de l’entrée.",
+      "questions": [
+        ["Qui vient ?", "Électricienne", "Plombière", "Peintre"],
+        ["Quelles pièces faut-il noter ?", "Les pièces sans lumière", "Les pièces sans eau", "Les pièces vides"],
+        ["Quelle porte doit rester ouverte ?", "La porte de la cave", "La porte du garage", "La porte du balcon"],
+        ["À quoi ne faut-il pas toucher ?", "Aux prises", "Aux fenêtres", "Aux murs"],
+        ["Où faut-il attendre ?", "Près de l’entrée", "Sur la terrasse", "Dans la cuisine"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Déposer une veste chez la couturière",
+      "texte": "Avant de donner votre veste à la couturière, videz les poches. Montrez-lui la manche à réparer. Choisissez un fil de la même couleur. Prenez le ticket avec votre numéro et gardez-le pour le jour du retrait.",
+      "questions": [
+        ["Quel vêtement apporte-t-on ?", "Veste", "Jupe", "Chemise"],
+        ["Chez qui va-t-on ?", "La couturière", "La coiffeuse", "La fleuriste"],
+        ["Que doit-on vider ?", "Les poches", "Le sac", "Les tiroirs"],
+        ["Quelle partie faut-il réparer ?", "La manche", "Le col", "La ceinture"],
+        ["Que garde-t-on pour le retrait ?", "Le ticket", "Le fil", "Un bouton"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les photos pour le vitrier",
+      "texte": "Pour demander un prix au vitrier, prenez deux photos de la fenêtre depuis le salon. Restez loin du verre cassé. Envoyez les photos par courriel avec votre adresse et votre étage. Attendez sa réponse avant de prendre rendez-vous.",
+      "questions": [
+        ["Quel métier est cité ?", "Vitrier", "Garagiste", "Peintre"],
+        ["Combien de photos faut-il ?", "Deux", "Trois", "Cinq"],
+        ["D’où prend-on les photos ?", "Depuis le salon", "Depuis la rue", "Depuis la chambre"],
+        ["Comment envoyer les photos ?", "Par courriel", "Par courrier", "Par message vocal"],
+        ["Que faut-il indiquer avec l’adresse ?", "Votre étage", "Votre âge", "Votre profession"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Vérifier la réparation du vélo",
+      "texte": "Quand vous allez chercher votre vélo, demandez au mécanicien de vous montrer la nouvelle roue. Faites un essai dans la cour avec lui. Vérifiez le prix sur le ticket. Gardez le ticket dans votre portefeuille.",
+      "questions": [
+        ["Que vient-on chercher ?", "Vélo", "Scooter", "Voiture"],
+        ["À qui parle-t-on ?", "Au mécanicien", "Au concierge", "Au voisin"],
+        ["Quelle pièce est nouvelle ?", "La nouvelle roue", "La nouvelle selle", "La nouvelle lampe"],
+        ["Où fait-on l’essai ?", "Dans la cour", "Dans la rue", "Dans le magasin"],
+        ["Que vérifie-t-on sur le ticket ?", "Le prix", "La couleur", "Le numéro de téléphone"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le café des réparations",
+      "texte": "Samedi, les bénévoles du quartier réparent vos petits appareils dans la salle de l’école. Un électricien et une couturière sont présents le matin. Apportez un seul objet par personne. Le café est offert à tous.",
+      "questions": [
+        ["Quel jour peut-on venir ?", "Samedi", "Mardi", "Mercredi"],
+        ["Où se passe l’activité ?", "Dans la salle de l’école", "Dans le jardin", "Dans la bibliothèque"],
+        ["Qui sera là avec la couturière ?", "Un électricien", "Un plombier", "Un serrurier"],
+        ["Combien d’objets peut-on apporter ?", "Un seul objet", "Deux objets", "Trois objets"],
+        ["Quelle boisson est offerte ?", "Le café", "Le thé", "Le jus"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Les serrures de la résidence",
+      "texte": "Le serrurier change les serrures des caves lundi après-midi. Chaque locataire reçoit deux nouvelles clés à l’accueil. Apportez votre carte d’identité. Les anciennes clés doivent être rendues au concierge avant vendredi.",
+      "questions": [
+        ["Qui vient lundi ?", "Le serrurier", "Le peintre", "Le plombier"],
+        ["De quelles pièces s’occupe-t-il ?", "Des caves", "Des chambres", "Des garages"],
+        ["Combien de clés reçoit-on ?", "Deux", "Trois", "Quatre"],
+        ["Quel document faut-il apporter ?", "Votre carte d’identité", "Votre permis", "Votre contrat"],
+        ["À qui rendre les anciennes clés ?", "Au concierge", "Au directeur", "Au serrurier en ville"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Une permanence pour vos ordinateurs",
+      "texte": "Dès septembre, un informaticien reçoit les seniors à la bibliothèque de Renens. Il répond à leurs questions le mercredi de neuf heures à midi. Pour le premier rendez-vous, merci de venir avec votre ordinateur et son chargeur.",
+      "questions": [
+        ["Quand commence ce service ?", "Septembre", "Janvier", "Avril"],
+        ["Qui répond aux questions ?", "Un informaticien", "Un étudiant", "Un vendeur"],
+        ["Où a lieu la permanence ?", "À la bibliothèque", "Au musée", "À la poste"],
+        ["Quel jour peut-on venir ?", "Mercredi", "Samedi", "Lundi"],
+        ["Que faut-il apporter avec l’ordinateur ?", "Son chargeur", "Son imprimante", "Son carton"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "L’horloger en vacances",
+      "texte": "L’horloger de la rue des Alpes part en vacances vendredi soir. Pour reprendre vos montres, venez avant dix-huit heures avec votre reçu. La boutique reste fermée pendant deux semaines. Elle ouvre à nouveau le quatre août.",
+      "questions": [
+        ["Quel professionnel part en vacances ?", "Horloger", "Plombier", "Peintre"],
+        ["Quel jour part-il ?", "Vendredi", "Jeudi", "Dimanche"],
+        ["Quel objet peut-on reprendre ?", "Montres", "Bijoux", "Clés"],
+        ["Que doit-on montrer ?", "Votre reçu", "Votre permis", "Votre carte de membre"],
+        ["Combien de temps dure la fermeture ?", "Deux semaines", "Une semaine", "Un mois"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Recherche d’une personne pour le théâtre",
+      "texte": "Le théâtre de la ville cherche un menuisier pour réparer le plancher de la scène. Les travaux commencent en mars. Une visite de la salle est prévue mardi matin. Les personnes intéressées peuvent appeler la directrice avant midi.",
+      "questions": [
+        ["Quel lieu cherche de l’aide ?", "Le théâtre de la ville", "La salle de sport", "Le cinéma"],
+        ["Quel métier est demandé ?", "Un menuisier", "Un serrurier", "Un peintre"],
+        ["Que doit-on réparer ?", "Le plancher de la scène", "Les chaises", "Les portes"],
+        ["Quand commencent les travaux ?", "En mars", "En juin", "En août"],
+        ["Qui faut-il appeler ?", "La directrice", "La secrétaire", "La concierge"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le retour du ramoneur",
+      "texte": "Le ramoneur passe dans notre village cette semaine. Les habitants de la rue du Château le reçoivent jeudi. Merci de laisser le passage libre devant la cheminée et de garder les chiens dans une autre pièce.",
+      "questions": [
+        ["Quel professionnel passe ?", "Ramoneur", "Plombier", "Peintre"],
+        ["Quelle rue est concernée ?", "Rue du Château", "Rue du Lac", "Rue du Parc"],
+        ["Quel jour a lieu le passage ?", "Jeudi", "Mardi", "Vendredi"],
+        ["Quel endroit doit rester libre ?", "Devant la cheminée", "Sur le balcon", "Sous la table"],
+        ["Quels animaux doivent rester ailleurs ?", "Les chiens", "Les chats", "Les lapins"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Cours de peinture pour débutants",
+      "texte": "La maison de quartier invite les adultes à un cours avec une peintre professionnelle. Elle montre comment protéger le sol et utiliser un rouleau. Le cours coûte dix francs. Les inscriptions se font sur place jusqu’au mercredi.",
+      "questions": [
+        ["Qui organise le cours ?", "La maison de quartier", "Le collège", "Le musée"],
+        ["Quel public peut venir ?", "Les adultes", "Les enfants", "Les familles"],
+        ["Que doit-on protéger ?", "Le sol", "Le toit", "La fenêtre"],
+        ["Quel outil apprend-on à utiliser ?", "Un rouleau", "Un marteau", "Une perceuse"],
+        ["Quel est le prix ?", "Dix francs", "Trois francs", "Vingt francs"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Changement de quai pour le train du matin",
+      "texte": "Le départ pour Sion se fait du quai trois. La porte du train prévu ne ferme plus. Des techniciens travaillent encore au quai un. Pour votre sécurité, restez derrière la ligne blanche et suivez les indications du personnel.",
+      "questions": [
+        ["Quelle pièce est en travaux ?", "La porte du train", "La fenêtre du train", "Le toit du train"],
+        ["Où va le train ?", "Sion", "Bulle", "Berne"],
+        ["Quel est le quai de départ ?", "Trois", "Deux", "Cinq"],
+        ["Qui travaille sur l’autre quai ?", "Des techniciens", "Des peintres", "Des menuisiers"],
+        ["De quelle couleur est la ligne ?", "Blanche", "Bleue", "Noire"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Une camionnette pour les outils du village",
+      "texte": "Le service de réparation du village cherche une camionnette pour transporter des outils. Les ouvriers ont besoin du véhicule pendant trois jours au mois de mai. Merci de contacter la mairie par téléphone pour proposer votre aide.",
+      "questions": [
+        ["Quel véhicule est demandé ?", "Une camionnette", "Un bus", "Un vélo"],
+        ["Que va-t-on transporter ?", "Des outils", "Des vêtements", "Des livres"],
+        ["Pour combien de temps ?", "Trois jours", "Cinq jours", "Une semaine"],
+        ["En quel mois ?", "Mai", "Mars", "Avril"],
+        ["Comment proposer son aide ?", "Par téléphone", "Par lettre", "Sur place"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Un matin dans la camionnette de Marta",
+      "texte": "Bonjour à tous sur Radio Travail. Je suis avec Marta, plombière à Morges. Son premier client habite au cinquième étage. Il a une fuite sous la baignoire. Marta prépare sa caisse à outils et prend l’ascenseur. Le client attend sur le palier.",
+      "questions": [
+        ["Quel métier fait Marta ?", "Plombière", "Électricienne", "Couturière"],
+        ["Dans quelle ville travaille-t-elle ?", "À Morges", "À Nyon", "À Genève"],
+        ["À quel étage doit-elle aller ?", "Au cinquième étage", "Au premier étage", "Au quatrième étage"],
+        ["Où est la fuite ?", "Sous la baignoire", "Sous l’évier", "Près du lavabo"],
+        ["Que prend-elle pour monter ?", "L’ascenseur", "L’escalier", "Une échelle"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La montre sous la loupe",
+      "texte": "Pour notre émission sur les métiers, nous sommes dans l’atelier de Yanis. Il est horloger à Genève. À son œil droit, il porte une petite loupe. Elle l’aide à voir les pièces de la montre. Il travaille en silence près de la fenêtre.",
+      "questions": [
+        ["De quel sujet parle l’émission ?", "Les métiers", "Les sports", "Les voyages"],
+        ["Quel est le prénom de l’artisan ?", "Yanis", "Mario", "Lucas"],
+        ["Quel métier fait-il ?", "Horloger", "Garagiste", "Menuisier"],
+        ["Que porte-t-il pour mieux voir ?", "Une petite loupe", "Des lunettes", "Une lampe"],
+        ["Où travaille-t-il dans la pièce ?", "Près de la fenêtre", "Près de la porte", "Sous l’escalier"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Une seconde vie pour le bois",
+      "texte": "Le reportage de ce vendredi nous emmène chez Éloïse. Cette menuisière transforme les vieilles portes en tables. Elle utilise une scie pour couper le bois et une grande règle pour prendre les mesures. Chaque table demande deux jours de travail.",
+      "questions": [
+        ["Quel jour passe le reportage ?", "Vendredi", "Mardi", "Dimanche"],
+        ["Qui travaille le bois ?", "Éloïse", "Élise", "Émilie"],
+        ["Que récupère-t-elle ?", "Les vieilles portes", "Les vieux lits", "Les fenêtres"],
+        ["Quel outil coupe le bois ?", "Une scie", "Une perceuse", "Un marteau"],
+        ["Combien de temps prend une table ?", "Deux jours", "Une semaine", "Trois heures"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Un métier à découvrir en direct",
+      "texte": "Voici le jeu des métiers sur Radio Romande ! Notre invitée travaille avec des fils de toutes les couleurs. Elle installe des lampes et répare les prises. Avez-vous trouvé ? C’est une électricienne ! La première bonne réponse gagne une place de cinéma.",
+      "questions": [
+        ["Quelle radio écoute-t-on ?", "Radio Romande", "Radio Montagne", "Radio Soleil"],
+        ["Que fait l’invitée ?", "Elle installe des lampes", "Elle vend des lampes", "Elle lave des lampes"],
+        ["Que répare-t-elle ?", "Les prises", "Les fenêtres", "Les pneus"],
+        ["Quelle est sa profession ?", "Une électricienne", "Une couturière", "Une plombière"],
+        ["Que peut-on gagner ?", "Une place de cinéma", "Un livre", "Un voyage"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Un petit atelier devant la gare",
+      "texte": "Sur les ondes de Radio Vélo, nous rencontrons un mécanicien à Lausanne. Il répare les vélos des voyageurs devant la gare. On laisse son vélo avant de prendre le train. Le soir, après le travail, le vélo est prêt. Il faut garder le ticket.",
+      "questions": [
+        ["Quelle ville visite-t-on ?", "Lausanne", "Sion", "Morat"],
+        ["Qui rencontre le journaliste ?", "Un mécanicien", "Un peintre", "Un facteur"],
+        ["Où travaille cette personne ?", "Devant la gare", "Dans la cour", "Près du parc"],
+        ["Quand récupère-t-on le vélo ?", "Le soir", "À midi", "Le matin"],
+        ["Que doit-on garder ?", "Le ticket", "La clé", "Le badge"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Une visite chez le cordonnier",
+      "texte": "En direct du marché de Bulle, je regarde Ali au travail. Il est cordonnier. Devant nous, il répare la semelle d’une chaussure noire. Il met de la colle et appuie très fort. La cliente revient chercher ses chaussures demain.",
+      "questions": [
+        ["D’où parle le journaliste ?", "Du marché de Bulle", "De la gare", "Du port"],
+        ["Quel est le métier d’Ali ?", "Cordonnier", "Horloger", "Vitrier"],
+        ["Quelle partie répare-t-il ?", "La semelle", "Le talon", "Le lacet"],
+        ["Quelle est la couleur de la chaussure ?", "Noire", "Blanche", "Rouge"],
+        ["Quand revient la cliente ?", "Demain", "Ce soir", "Dans une semaine"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La caisse à outils du dimanche",
+      "texte": "Le conseil du dimanche sur Radio Pratique. Notre invité, un serrurier, ouvre sa caisse à outils. Pour retirer une poignée de porte, il choisit un tournevis. Il garde les petites vis dans une boîte avec un couvercle. Comme ça, il ne perd rien.",
+      "questions": [
+        ["Quel jour entend-on le conseil ?", "Dimanche", "Lundi", "Mercredi"],
+        ["Quel est le métier de l’invité ?", "Un serrurier", "Un informaticien", "Un menuisier"],
+        ["Que veut-il retirer ?", "Une poignée de porte", "Une fenêtre", "Une lampe"],
+        ["Quel outil choisit-il ?", "Un tournevis", "Un marteau", "Une scie"],
+        ["Où garde-t-il les vis ?", "Dans une boîte", "Dans sa poche", "Dans un sac"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les métiers qui montent",
+      "texte": "Bonjour sur Radio Ville ! Regardez les toits autour de vous. Après la tempête de samedi, les couvreurs ont beaucoup de travail. À Bienne, cinq ouvriers remplacent les tuiles rouges d’une école. Ils vont terminer avant le retour des élèves lundi.",
+      "questions": [
+        ["Qu’est-il arrivé samedi ?", "La tempête", "La fête", "La neige"],
+        ["Qui travaille sur les toits ?", "Les couvreurs", "Les serruriers", "Les peintres"],
+        ["Dans quelle ville ?", "À Bienne", "À Genève", "À Berne"],
+        ["Combien d’ouvriers sont là ?", "Cinq", "Deux", "Sept"],
+        ["Quelle est la couleur des tuiles ?", "Rouges", "Grises", "Jaunes"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Réparer son ordinateur au lieu de le jeter",
+      "texte": "Aujourd’hui dans la minute numérique, notre informaticienne explique comment préparer un rendez-vous. Avant de venir, notez le problème et le nom de votre ordinateur. Si un message apparaît sur l’écran, prenez une photo. Pensez à apporter le câble de votre appareil.",
+      "questions": [
+        ["Qui donne des conseils ?", "Notre informaticienne", "Notre voisine", "Notre couturière"],
+        ["Que prépare-t-on ?", "Un rendez-vous", "Un examen", "Un voyage"],
+        ["Quel nom faut-il noter ?", "Le nom de votre ordinateur", "Le nom de la rue", "Le nom du magasin"],
+        ["Que faire quand un message apparaît ?", "Prenez une photo", "Écrivez une lettre", "Appelez un ami"],
+        ["Que faut-il apporter ?", "Le câble", "La pile", "La souris"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les couleurs de la façade",
+      "texte": "Bienvenue dans notre balade du jour. Notre arrêt, c’est la mairie. Sur la façade, trois peintres travaillent depuis lundi. Ils utilisent un rouleau pour les grands murs et un pinceau pour les fenêtres. La mairie retrouve sa couleur d’origine, le jaune.",
+      "questions": [
+        ["Quel bâtiment regarde-t-on ?", "La mairie", "La poste", "La gare"],
+        ["Combien de personnes travaillent ?", "Trois", "Cinq", "Sept"],
+        ["Depuis quel jour ?", "Lundi", "Samedi", "Mercredi"],
+        ["Quel outil utilise-t-on pour les fenêtres ?", "Un pinceau", "Un marteau", "Un tournevis"],
+        ["Quelle est la couleur du bâtiment ?", "Le jaune", "Le vert", "Le bleu"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Les clés du local à vélos",
+      "texte": "Bonjour, ici Benoît, le serrurier. Vos quatre clés sont prêtes. Je passe dans votre quartier demain à huit heures. Je peux vous les remettre devant le local à vélos. Merci de me confirmer le rendez-vous par message.",
+      "questions": [
+        ["Quel professionnel appelle ?", "Le serrurier", "Le menuisier", "Le plombier"],
+        ["Combien de clés sont prêtes ?", "Quatre", "Trois", "Six"],
+        ["Quel jour passe-t-il ?", "Demain", "Samedi", "Aujourd’hui"],
+        ["À quelle heure passe-t-il ?", "À huit heures", "À midi", "À onze heures"],
+        ["Où peut-on se retrouver ?", "Devant le local à vélos", "À la gare", "Au café"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Un retard à l’atelier de couture",
+      "texte": "Bonjour Marie, c’est Iris, votre couturière. Il me manque deux boutons pour finir votre manteau. Je les reçois jeudi. Vous pouvez venir le chercher vendredi matin à la boutique. Excusez-moi pour le retard !",
+      "questions": [
+        ["Qui laisse le message ?", "Iris", "Alice", "Inès"],
+        ["Quel est son métier ?", "Couturière", "Plombière", "Peintre"],
+        ["Que manque-t-il ?", "Deux boutons", "Une fermeture", "Trois poches"],
+        ["Quel vêtement répare-t-elle ?", "Manteau", "Pantalon", "Jupe"],
+        ["Quel jour peut-on venir ?", "Vendredi", "Mardi", "Samedi"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Le retrait de la voiture après le travail",
+      "texte": "Bonsoir monsieur, votre garagiste à l’appareil. La voiture est prête. Nous avons changé les freins. Le garage ferme à dix-huit heures ce soir. Si vous travaillez tard, je peux vous attendre demain matin vers neuf heures. Bonne soirée.",
+      "questions": [
+        ["Qui s’adresse au client ?", "Votre garagiste", "Votre serrurier", "Votre médecin"],
+        ["Qu’a-t-on changé ?", "Les freins", "Les pneus", "Les phares"],
+        ["Quand ferme le garage ce soir ?", "À dix-huit heures", "À seize heures", "À dix-neuf heures"],
+        ["Quel autre moment est possible ?", "Demain matin", "Ce midi", "Dimanche"],
+        ["Vers quelle heure ?", "Vers neuf heures", "Vers dix heures", "Vers huit heures"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Une journée avec mon maître de stage",
+      "texte": "Je suis en stage chez un vitrier. Ce matin, nous avons pris les mesures d’une fenêtre à l’école. Cet après-midi, mon maître de stage coupe le verre à l’atelier. Demain, nous retournons à l’école pour poser la nouvelle vitre.",
+      "questions": [
+        ["Chez qui se passe le stage ?", "Un vitrier", "Un menuisier", "Un électricien"],
+        ["Que mesure-t-on ?", "Une fenêtre", "Une table", "Une porte"],
+        ["Quand coupe-t-on le verre ?", "Cet après-midi", "Après le dîner", "Ce soir"],
+        ["Où coupe-t-on le verre ?", "À l’atelier", "Dans le camion", "Dans la classe"],
+        ["Quand retourne-t-on à l’école ?", "Demain", "Vendredi", "Dans un mois"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Mon fauteuil de famille",
+      "texte": "Je tiens beaucoup au fauteuil de ma grand-mère. Le tissu était très vieux. Un artisan du quartier a changé le tissu et réparé un pied. J’ai choisi une couleur verte pour aller avec le canapé du salon. Maintenant, je peux encore lire dans mon fauteuil.",
+      "questions": [
+        ["Quel meuble a été réparé ?", "Fauteuil", "Table", "Chaise"],
+        ["À qui était ce meuble ?", "Ma grand-mère", "Ma sœur", "Ma tante"],
+        ["Qui l’a réparé ?", "Un artisan du quartier", "Un ami", "Un voisin de classe"],
+        ["Quelle couleur ai-je choisie ?", "Verte", "Bleue", "Noire"],
+        ["Dans quelle pièce est le meuble ?", "Salon", "Chambre", "Cuisine"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "La chaîne du vélo près du port",
+      "texte": "Nous allions à vélo au bord du lac. La chaîne de mon vélo est tombée près du port. Une mécanicienne du village est venue à pied avec ses outils. Après dix minutes, j’ai pu repartir avec mes amis.",
+      "questions": [
+        ["Comment se déplace le groupe ?", "À vélo", "En bus", "En train"],
+        ["Quelle pièce est tombée ?", "La chaîne", "La roue", "La selle"],
+        ["Où est le groupe ?", "Près du port", "Devant le café", "Dans le parc"],
+        ["Qui est venu aider ?", "Une mécanicienne", "Une infirmière", "Une voisine"],
+        ["Combien de temps a duré la réparation ?", "Dix minutes", "Une heure", "Trente minutes"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "L’atelier de mon frère",
+      "texte": "Mon frère est menuisier. Dans son atelier, tout est à sa place. Les scies sont au mur, les marteaux dans un tiroir. Il travaille le bois de la région. Il fabrique et répare surtout des armoires pour les chambres.",
+      "questions": [
+        ["Quel est le métier de mon frère ?", "Menuisier", "Horloger", "Électricien"],
+        ["Où sont les scies ?", "Au mur", "Sous la table", "Dans le couloir"],
+        ["Où sont les marteaux ?", "Dans un tiroir", "Sur une chaise", "Dans un sac"],
+        ["Quelle matière utilise-t-il ?", "Le bois", "Le métal", "Le verre"],
+        ["Quels meubles répare-t-il ?", "Des armoires", "Des chaises", "Des tables"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Une réparation en deux langues",
+      "texte": "Je parle espagnol et je débute en français. Pour expliquer mon problème au réparateur, je montre une photo de mon appareil. Le technicien écrit ensuite le prix avec un stylo. Je comprends mieux et je lui dis oui pour la réparation.",
+      "questions": [
+        ["Quelle langue est-ce que je parle déjà ?", "Espagnol", "Italien", "Anglais"],
+        ["Quelle langue est-ce que j’apprends ?", "Français", "Allemand", "Portugais"],
+        ["Que montre le client ?", "Une photo", "Un ticket", "Un plan"],
+        ["Qu’écrit le technicien ?", "Le prix", "La date", "Le numéro"],
+        ["Avec quoi écrit-il ?", "Un stylo", "Un crayon", "Un feutre"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Le dessin retrouvé sous la peinture",
+      "texte": "Le peintre est arrivé mardi pour refaire ma chambre. Sous le papier peint, il a trouvé un dessin de bateau. Il m’a montré le dessin et j’ai reconnu mon prénom en bas. J’avais huit ans quand j’ai fait ce dessin !",
+      "questions": [
+        ["Qui est arrivé ?", "Le peintre", "Le plombier", "Le menuisier"],
+        ["Quel jour a commencé le travail ?", "Mardi", "Vendredi", "Jeudi"],
+        ["Quelle pièce a changé ?", "Chambre", "Cuisine", "Salon"],
+        ["Que représente le dessin ?", "Bateau", "Train", "Vélo"],
+        ["Quel âge avais-je ?", "Huit ans", "Six ans", "Dix ans"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Mon travail au service de dépannage",
+      "texte": "Je suis Nadia. Au service de dépannage, je réponds au téléphone. Je demande le nom du client et son adresse. Pour une fuite, j’appelle le plombier. Pour une porte bloquée, je contacte le serrurier. Chaque soir, je prépare la liste des visites du lendemain.",
+      "questions": [
+        ["Comment s’appelle la personne ?", "Nadia", "Léa", "Alba"],
+        ["Comment parle-t-elle aux clients ?", "Au téléphone", "Au guichet", "Dans la rue"],
+        ["Qui vient pour une fuite ?", "Le plombier", "Le menuisier", "Le garagiste"],
+        ["Qui vient pour une porte bloquée ?", "Le serrurier", "Le vitrier", "Le peintre"],
+        ["Quand prépare-t-elle la liste ?", "Chaque soir", "Chaque matin", "Chaque midi"]
+      ]
     }
   ],
   "pannes": [
@@ -2492,6 +3548,534 @@
           "À sept heures",
           "À neuf heures"
         ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Trop d’eau sur le sol",
+      "texte": "Une flaque sous l’évier ? Appelez Dépannage Bleu ! Notre plombier cherche la fuite et vous annonce le prix avant la réparation. Dans la ville de Bulle, le déplacement est gratuit chaque matin entre huit heures et midi.",
+      "questions": [
+        ["Où se trouve la flaque ?", "Sous l’évier", "Sur le balcon", "Devant le garage"],
+        ["Qui cherche la fuite ?", "Notre plombier", "Notre peintre", "Notre menuisier"],
+        ["Quand apprend-on le prix ?", "Avant la réparation", "Après la réparation", "Le lendemain"],
+        ["Dans quelle ville le déplacement est-il gratuit ?", "Bulle", "Morges", "Lugano"],
+        ["À quelle heure commence l’offre ?", "Huit heures", "Neuf heures", "Dix heures"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une poignée qui reste dans la main",
+      "texte": "Votre poignée de porte est cassée ? Chez Atelier Minute, choisissez une poignée neuve en métal ou en bois. Montrez une photo de votre porte au vendeur. Pour deux poignées achetées, les vis sont offertes jusqu’à samedi !",
+      "questions": [
+        ["Qu’est-ce qui est cassé ?", "Poignée de porte", "Serrure de porte", "Clé de voiture"],
+        ["Quelle matière peut-on choisir avec le métal ?", "En bois", "En plastique", "En verre"],
+        ["Que montre-t-on au vendeur ?", "Une photo de votre porte", "Un plan de la maison", "Une facture"],
+        ["Quel cadeau reçoit-on ?", "Les vis", "Les clés", "Les outils"],
+        ["Quel jour se termine l’offre ?", "Samedi", "Vendredi", "Mardi"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Du chaud dans la chambre",
+      "texte": "Votre radiateur est froid et le technicien vient seulement demain ? Louez un petit chauffage pour une nuit chez SOS Hiver. Nous livrons l’appareil à domicile avant dix-huit heures. La location coûte douze francs et comprend le transport.",
+      "questions": [
+        ["Quel appareil est froid ?", "Radiateur", "Four", "Chauffe-eau"],
+        ["Quand vient le technicien ?", "Demain", "Aujourd’hui", "Dimanche"],
+        ["Que peut-on louer ?", "Un petit chauffage", "Une couverture", "Un ventilateur"],
+        ["Où livre-t-on l’appareil ?", "À domicile", "Au magasin", "À la gare"],
+        ["Combien coûte la location ?", "Douze francs", "Dix francs", "Vingt francs"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une clé de secours",
+      "texte": "Vous perdez souvent vos clés ? Faites une copie de votre clé de maison au stand du marché couvert. Notre serrurier travaille devant vous. Choisissez un anneau de couleur pour reconnaître votre clé. En septembre, la troisième copie est gratuite !",
+      "questions": [
+        ["Que peut-on faire copier ?", "Clé de maison", "Carte de visite", "Photo de famille"],
+        ["Où se trouve le stand ?", "Marché couvert", "Centre sportif", "Musée"],
+        ["Qui fait la copie ?", "Notre serrurier", "Notre plombier", "Notre mécanicien"],
+        ["Que choisit-on pour reconnaître sa clé ?", "Un anneau de couleur", "Un chiffre", "Un dessin"],
+        ["Quand y a-t-il une offre ?", "Septembre", "Mars", "Juin"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le tiroir qui ne ferme plus",
+      "texte": "Un tiroir bloqué dans la cuisine ? Une armoire qui ferme mal ? Les artisans de Bois Service se déplacent chez vous avec leurs outils. Envoyez une photo par téléphone et recevez une première réponse dans la journée. Devis gratuit pour les habitants de Pully !",
+      "questions": [
+        ["Où est le tiroir bloqué ?", "Dans la cuisine", "Dans le salon", "Dans le garage"],
+        ["Quel autre meuble a un problème ?", "Une armoire", "Une chaise", "Une table"],
+        ["Que faut-il envoyer ?", "Une photo", "Une facture", "Une lettre"],
+        ["Quand arrive la première réponse ?", "Dans la journée", "La semaine prochaine", "Dans un mois"],
+        ["Dans quelle ville le devis est-il gratuit ?", "Pully", "Nyon", "Aigle"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un joint neuf pour éviter les gouttes",
+      "texte": "Votre robinet coule toute la nuit ? Chez Bain Clair, faites changer le joint pour trente francs. Le prix comprend la pièce et le travail. Nous intervenons dans le quartier de la gare chaque vendredi. Appelez avant midi pour réserver !",
+      "questions": [
+        ["Qu’est-ce qui coule ?", "Robinet", "Tuyau", "Toit"],
+        ["Quelle pièce propose-t-on de changer ?", "Le joint", "La poignée", "Le filtre"],
+        ["Quel est le prix ?", "Trente francs", "Vingt francs", "Quinze francs"],
+        ["Dans quel quartier travaille l’équipe ?", "De la gare", "Du port", "De la poste"],
+        ["Quel jour vient-elle ?", "Vendredi", "Mardi", "Mercredi"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Adieu les portes qui grincent",
+      "texte": "Le bruit de la porte réveille bébé ? Essayez notre huile pour les charnières ! Une goutte suffit pour chaque charnière. Le petit flacon jaune est en vente au rayon bricolage. Cette semaine, le deuxième flacon coûte la moitié du prix !",
+      "questions": [
+        ["Quel bruit réveille bébé ?", "Le bruit de la porte", "Le bruit de la radio", "Le bruit de la rue"],
+        ["Que vend-on ?", "Huile", "Colle", "Peinture"],
+        ["Combien faut-il mettre sur chaque charnière ?", "Une goutte", "Deux gouttes", "Trois gouttes"],
+        ["Quelle est la couleur du flacon ?", "Jaune", "Rouge", "Bleu"],
+        ["Où le trouver ?", "Au rayon bricolage", "Au rayon cuisine", "Au rayon sport"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un panneau en attendant le vitrier",
+      "texte": "Après la grêle, votre vitre est cassée ? Vitres du Lac protège votre fenêtre avec un panneau de bois avant de poser la nouvelle vitre. Notre équipe vient aussi le week-end. Pour les demandes urgentes, notre ligne téléphonique est ouverte jour et nuit.",
+      "questions": [
+        ["Qu’est-ce qui a cassé la vitre ?", "La grêle", "La pluie", "La neige"],
+        ["Quel objet est abîmé ?", "Vitre", "Miroir", "Lampe"],
+        ["Comment protège-t-on la fenêtre ?", "Avec un panneau de bois", "Avec un rideau", "Avec un drap"],
+        ["Quand l’équipe se déplace-t-elle aussi ?", "Le week-end", "Les jours fériés seulement", "Le lundi uniquement"],
+        ["Quand peut-on appeler ?", "Jour et nuit", "Avant midi", "Le matin"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Quand une ampoule ne s’allume plus",
+      "texte": "Si l’ampoule du couloir ne s’allume plus, allumez la lampe de poche de votre téléphone. Vérifiez si les autres lampes fonctionnent. Prévenez le concierge. Donnez le numéro de l’étage et précisez de quel côté se trouve la lampe.",
+      "questions": [
+        ["Dans quel endroit est la panne ?", "Couloir", "Grenier", "Garage"],
+        ["Que faut-il allumer ?", "La lampe de poche", "La télévision", "La radio"],
+        ["Que faut-il vérifier ?", "Si les autres lampes fonctionnent", "Si la porte est fermée", "Si la fenêtre est ouverte"],
+        ["Qui prévenir ?", "Le concierge", "Le voisin", "Le peintre"],
+        ["Quel numéro donner ?", "Le numéro de l’étage", "Le numéro du bus", "Le numéro de rue"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Une clé cassée dans la serrure",
+      "texte": "Si votre clé se casse dans la serrure, ne forcez pas. Gardez le morceau qui reste dans votre main. Appelez le service de dépannage. Attendez le serrurier chez un voisin et préparez une pièce d’identité.",
+      "questions": [
+        ["Quel objet est cassé ?", "Clé", "Poignée", "Charnière"],
+        ["Où est le problème ?", "Dans la serrure", "Dans le tiroir", "Dans le mur"],
+        ["Qui faut-il appeler ?", "Le service de dépannage", "La poste", "Le bureau du tourisme"],
+        ["Où attendre ?", "Chez un voisin", "À la gare", "Au bureau"],
+        ["Que faut-il préparer ?", "Une pièce d’identité", "Une facture", "Une photo de famille"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Un frigo sans courant",
+      "texte": "Pendant la panne de courant, gardez la porte du réfrigérateur fermée. Notez l’heure du début de la panne. Pour les informations de la commune, écoutez la radio à piles. Quand le courant revient, vérifiez la température du frigo.",
+      "questions": [
+        ["Quelle panne a eu lieu ?", "Panne de courant", "Panne de voiture", "Panne de chauffage"],
+        ["Que garde-t-on fermé ?", "La porte du réfrigérateur", "Le tiroir de la cuisine", "Le volet du salon"],
+        ["Que note-t-on ?", "L’heure du début de la panne", "Le numéro du frigo", "Le prix des aliments"],
+        ["Quel appareil donne les nouvelles ?", "La radio", "La télévision", "Le téléphone fixe"],
+        ["Que contrôle-t-on à la fin ?", "La température du frigo", "Le bruit du four", "La lumière du salon"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "L’eau dans le hall",
+      "texte": "Il y a de l’eau dans le hall près des boîtes aux lettres. Passez par la porte du jardin. Ne prenez pas l’ascenseur. Prévenez les voisins du premier étage et attendez dehors pendant la visite du plombier.",
+      "questions": [
+        ["Où se trouve l’eau ?", "Dans le hall", "Dans le salon", "Dans le garage"],
+        ["Près de quoi ?", "Des boîtes aux lettres", "Des fenêtres", "Des escaliers"],
+        ["Par où faut-il passer ?", "Par la porte du jardin", "Par la cave", "Par le balcon"],
+        ["Que faut-il éviter ?", "L’ascenseur", "Le bus", "Le téléphone"],
+        ["Qui vient vérifier la fuite ?", "Plombier", "Peintre", "Serrurier"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Signaler une prise abîmée",
+      "texte": "Si vous voyez une prise cassée dans la salle de classe, restez à distance. Ne branchez rien. Dites tout de suite au professeur où se trouve la prise. Mettez vos camarades au courant. Seule une électricienne peut faire la réparation.",
+      "questions": [
+        ["Quel objet est cassé ?", "Prise", "Interrupteur", "Robinet"],
+        ["Où se passe la scène ?", "Dans la salle de classe", "Dans la cuisine", "Dans le couloir"],
+        ["Que faut-il faire en premier ?", "Restez à distance", "Ouvrez la fenêtre", "Fermez la porte"],
+        ["À qui signaler le problème ?", "Au professeur", "Au médecin", "Au vendeur"],
+        ["Qui peut réparer ?", "Une électricienne", "Une peintre", "Une couturière"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Une panne à la laverie",
+      "texte": "Si la machine s’arrête avec votre linge à l’intérieur, laissez la porte fermée. Notez le numéro de la machine sur votre ticket et appelez la réception. Indiquez le programme choisi et l’heure de la panne. Attendez la personne de service.",
+      "questions": [
+        ["Qu’y a-t-il dans la machine ?", "Votre linge", "Votre vaisselle", "Vos livres"],
+        ["Que doit-on laisser fermé ?", "La porte", "La fenêtre", "Le tiroir"],
+        ["Où noter le numéro ?", "Sur votre ticket", "Sur votre sac", "Sur le mur"],
+        ["Qui appeler ?", "La réception", "Le médecin", "Le garage"],
+        ["Que faut-il indiquer avec l’heure ?", "Le programme choisi", "Le prix du lavage", "Le poids du sac"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La demande de réparation en ligne",
+      "texte": "Pour signaler la fuite du toit, ouvrez le site de la régie. Choisissez la rubrique Travaux. Indiquez votre nom, votre rue et l’étage. Ajoutez une photo de la tache sur le plafond. Cliquez une seule fois sur Envoyer.",
+      "questions": [
+        ["D’où vient la fuite ?", "Du toit", "Du lavabo", "Du radiateur"],
+        ["Quel site faut-il ouvrir ?", "Le site de la régie", "Le site de la commune", "Le site du magasin"],
+        ["Quelle rubrique faut-il choisir ?", "Travaux", "Locations", "Contacts"],
+        ["Que montre la photo ?", "La tache sur le plafond", "Une porte cassée", "La maison entière"],
+        ["Combien de fois faut-il cliquer ?", "Une seule fois", "Deux fois", "Trois fois"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Les robinets de la rue du Stade",
+      "texte": "Une conduite d’eau est cassée rue du Stade. Les robinets du quartier ne donnent plus d’eau depuis huit heures. Vous pouvez remplir vos bouteilles devant la mairie. Les travaux vont continuer jusqu’à quinze heures. Merci pour votre patience.",
+      "questions": [
+        ["Quelle rue est concernée ?", "Rue du Stade", "Rue du Lac", "Rue du Pont"],
+        ["Qu’est-ce qui est cassé ?", "Une conduite d’eau", "Un lavabo", "Un chauffe-eau"],
+        ["Depuis quelle heure manque-t-il de l’eau ?", "Huit heures", "Six heures", "Dix heures"],
+        ["Où remplir les bouteilles ?", "Devant la mairie", "À l’école", "Dans le parc"],
+        ["Quand finissent les travaux ?", "Quinze heures", "Dix-sept heures", "Douze heures"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "L’ascenseur de la tour B",
+      "texte": "L’ascenseur de la tour B est en panne au quatrième étage. Merci de prendre l’escalier. Si vous avez besoin d’aide pour monter vos courses, appelez la concierge. Un technicien arrive cet après-midi.",
+      "questions": [
+        ["Quel appareil ne marche pas ?", "Ascenseur", "Ventilateur", "Téléphone"],
+        ["À quel étage est-il arrêté ?", "Au quatrième étage", "Au deuxième étage", "Au premier étage"],
+        ["Que peut-on prendre ?", "L’escalier", "Le bus", "Le passage du jardin"],
+        ["Qui peut aider pour les courses ?", "La concierge", "Une infirmière", "Le facteur"],
+        ["Quand arrive le technicien ?", "Cet après-midi", "Ce soir", "Demain"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Un volet dans la cour de l’école",
+      "texte": "Après le vent de cette nuit, un volet est tombé dans la cour. Personne n’est blessé. Par sécurité, le passage dans la cour est fermé ce matin. Les élèves doivent entrer par le gymnase jusqu’au retour du directeur.",
+      "questions": [
+        ["Quel temps a causé le problème ?", "Le vent", "La pluie", "La neige"],
+        ["Quel objet est tombé ?", "Un volet", "Une chaise", "Un vélo"],
+        ["Où est-il tombé ?", "Dans la cour", "Dans la rue", "Sur le toit"],
+        ["Quand le passage est-il fermé ?", "Ce matin", "Ce soir", "Demain"],
+        ["Par où passent les élèves ?", "Par le gymnase", "Par le jardin", "Par le bureau"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Chauffage arrêté à la piscine",
+      "texte": "La piscine municipale ferme ce mardi à cause d’une panne de chauffage. L’eau du grand bassin est trop froide pour les cours de natation. Les enfants auront une séance gratuite vendredi. Les parents recevront un message ce soir.",
+      "questions": [
+        ["Quel lieu ferme ?", "La piscine municipale", "La salle de sport", "La bibliothèque"],
+        ["Quel jour a lieu la fermeture ?", "Mardi", "Lundi", "Jeudi"],
+        ["Quel est le problème ?", "Une panne de chauffage", "Une panne de courant", "Une fuite"],
+        ["Comment est l’eau ?", "Trop froide", "Trop chaude", "Trop sale"],
+        ["Quand les enfants pourront-ils revenir ?", "Vendredi", "Dimanche", "Mercredi"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Une erreur sur les écrans de la gare",
+      "texte": "Attention, les écrans de la gare indiquent des horaires faux. Pour connaître votre voie, écoutez les annonces ou demandez au personnel du guichet. Le train pour Lausanne arrive à onze heures sur la voie six. Merci de votre attention.",
+      "questions": [
+        ["Quel équipement est en panne ?", "Les écrans", "Les portes", "Les lampes"],
+        ["Où se trouve-t-on ?", "Gare", "École", "Centre commercial"],
+        ["À qui demander les horaires ?", "Au personnel du guichet", "Au chauffeur du bus", "Au vendeur du kiosque"],
+        ["À quelle heure arrive le train ?", "À onze heures", "À treize heures", "À dix heures"],
+        ["Quelle voie est annoncée ?", "Six", "Deux", "Sept"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La cave reste fermée",
+      "texte": "La régie informe les locataires. Après la pluie, il y a de l’eau au sous-sol. La porte des caves reste fermée tout le week-end. Un spécialiste viendra lundi pour contrôler les murs. Pour toute question, appelez le bureau de la régie.",
+      "questions": [
+        ["Qui reçoit l’information ?", "Les locataires", "Les élèves", "Les commerçants"],
+        ["Quel temps a causé le problème ?", "La pluie", "La neige", "Le vent"],
+        ["À quel niveau se trouve l’eau ?", "Au sous-sol", "Au rez-de-chaussée", "Au dernier étage"],
+        ["Quand vient le spécialiste ?", "Lundi", "Vendredi", "Samedi"],
+        ["Que va-t-il contrôler ?", "Les murs", "Les fenêtres", "Les lampes"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La sonnette de l’entrée principale",
+      "texte": "La sonnette de l’entrée principale ne fonctionne plus. Pour la livraison des repas, téléphonez directement aux habitants. Ils viendront ouvrir la porte. Le nouvel appareil sera installé jeudi matin entre huit heures et dix heures.",
+      "questions": [
+        ["Quel appareil est en panne ?", "La sonnette", "Le téléphone", "Le radiateur"],
+        ["Que doit-on livrer ?", "Des repas", "Des meubles", "Des lettres"],
+        ["À qui faut-il téléphoner ?", "Aux habitants", "Aux ouvriers", "Aux voisins de la rue"],
+        ["Quel jour se fera la réparation ?", "Jeudi", "Mercredi", "Samedi"],
+        ["À quelle heure commence le travail ?", "Huit heures", "Six heures", "Neuf heures"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Une machine avale les pièces",
+      "texte": "Attention à la buanderie ! Le sèche-linge numéro deux prend les pièces mais ne démarre plus. Utilisez la machine de droite. Pour récupérer votre argent, laissez un message au concierge avec votre nom et le montant perdu.",
+      "questions": [
+        ["Quel appareil a un problème ?", "Sèche-linge", "Lave-linge", "Lave-vaisselle"],
+        ["Quel est son numéro ?", "Deux", "Quatre", "Trois"],
+        ["Que prend la machine ?", "Les pièces", "Les billets", "Les cartes"],
+        ["Quelle machine fonctionne ?", "La machine de droite", "La machine du haut", "La machine du fond"],
+        ["À qui signaler la perte ?", "Au concierge", "Au propriétaire", "Au voisin"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La porte du garage souterrain",
+      "texte": "Chers voisins, la porte du garage reste ouverte depuis hier soir. Le moteur est en panne. Pour protéger vos affaires, ne laissez rien dans les voitures. La réparation est prévue demain matin. Cette nuit, un gardien surveille l’entrée.",
+      "questions": [
+        ["Quel lieu reste ouvert ?", "Garage", "Salon", "Jardin"],
+        ["Depuis quand ?", "Hier soir", "Ce matin", "Hier matin"],
+        ["Que faut-il réparer ?", "Le moteur", "La serrure", "La poignée"],
+        ["Quand a lieu la réparation ?", "Demain matin", "Demain soir", "Samedi"],
+        ["Qui surveille l’entrée ?", "Un gardien", "Un voisin", "Une voisine"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Une fuite coûte cher",
+      "texte": "Radio Nature vous donne une idée pour économiser l’eau. Avant de vous coucher, écoutez le robinet de votre cuisine. Vous entendez des gouttes ? Même une petite fuite peut remplir un seau pendant la nuit. Signalez le problème à votre régie.",
+      "questions": [
+        ["Que veut-on économiser ?", "L’eau", "Le gaz", "L’électricité"],
+        ["Quand faut-il écouter ?", "Avant de vous coucher", "Après le réveil", "À midi"],
+        ["Quel objet doit-on contrôler ?", "Le robinet", "Le radiateur", "Le téléphone"],
+        ["Que peut remplir une fuite ?", "Un seau", "Une piscine", "Une baignoire"],
+        ["À qui signaler le problème ?", "À votre régie", "À votre médecin", "À votre banque"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Des spectateurs privés de fin",
+      "texte": "Hier soir, au cinéma du Centre, le film s’est arrêté après vingt minutes. Dans la salle, plus de lumière ni de son. Les employés ont accompagné les clients vers la sortie. Ce matin sur Radio Ciné, la directrice annonce une séance gratuite dimanche.",
+      "questions": [
+        ["Dans quel lieu a eu lieu la panne ?", "Cinéma", "Théâtre", "Restaurant"],
+        ["Quand le film s’est-il arrêté ?", "Après vingt minutes", "Après dix minutes", "Après une heure"],
+        ["Qui a accompagné les spectateurs ?", "Les employés", "Les voisins", "Les policiers"],
+        ["Qui parle à la radio ?", "La directrice", "Une cliente", "Une actrice"],
+        ["Quand a lieu la nouvelle séance ?", "Dimanche", "Lundi", "Vendredi"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Une clé dans la poche",
+      "texte": "Bienvenue dans la minute dépannage. La porte de votre immeuble reste fermée ? Vérifiez le numéro sur votre clé. Regardez si vous avez la bonne clé. Hier, notre auditeur Paul voulait ouvrir la porte avec la clé de sa cave !",
+      "questions": [
+        ["Quel sujet entend-on ?", "La minute dépannage", "La minute cuisine", "La minute météo"],
+        ["Quelle partie de l’immeuble pose problème ?", "La porte", "Le balcon", "La fenêtre"],
+        ["Que doit-on vérifier ?", "Le numéro", "La couleur", "La taille"],
+        ["Comment s’appelle l’auditeur ?", "Paul", "Luc", "Max"],
+        ["Quelle clé a-t-il utilisée ?", "La clé de sa cave", "La clé de sa voiture", "La clé de sa boîte aux lettres"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le problème vient du câble",
+      "texte": "Bienvenue sur Radio Campus. Ce matin, les étudiants ne pouvaient plus se connecter à Internet. Le problème venait d’un câble cassé pendant les travaux de la rue. À onze heures, la connexion est revenue dans les classes. La bibliothèque attend encore.",
+      "questions": [
+        ["Qui a eu une panne ?", "Les étudiants", "Les clients", "Les voyageurs"],
+        ["Quel service ne fonctionnait plus ?", "Internet", "Le chauffage", "Le téléphone"],
+        ["Quelle est la cause ?", "Un câble cassé", "Un ordinateur volé", "Un bouton bloqué"],
+        ["À quelle heure la connexion est-elle revenue ?", "À onze heures", "À dix heures", "À midi"],
+        ["Quel lieu attend encore ?", "La bibliothèque", "Le gymnase", "La cuisine"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La roue du vélo fait du bruit",
+      "texte": "Place aux questions des auditeurs sur Radio Vélo. Clara entend un bruit à chaque tour de roue. Elle montre son vélo au mécanicien du village. Une petite branche touche la roue arrière. Le mécanicien la retire et le bruit disparaît.",
+      "questions": [
+        ["Qui a un problème ?", "Clara", "Sara", "Lina"],
+        ["Quel véhicule a un problème ?", "Vélo", "Voiture", "Train"],
+        ["À qui Clara montre-t-elle son vélo ?", "Au mécanicien du village", "Au vendeur du marché", "Au voisin du dessus"],
+        ["Quel objet fait du bruit ?", "Une petite branche", "Une clé", "Une bouteille"],
+        ["Quelle roue est touchée ?", "La roue arrière", "La roue avant", "La roue du chariot"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Des lampes même sans électricité",
+      "texte": "La chronique du soir vous aide à préparer la maison pour une coupure de courant. Prévoyez une lampe de poche par personne. Gardez des piles neuves dans un tiroir de l’entrée. Montrez ce tiroir à toute la famille.",
+      "questions": [
+        ["Quand passe la chronique ?", "Soir", "Matin", "Midi"],
+        ["À quel problème se prépare-t-on ?", "Une coupure de courant", "Une fuite d’eau", "Une panne de chauffage"],
+        ["Quel objet faut-il par personne ?", "Une lampe de poche", "Une couverture", "Un verre"],
+        ["Que doit-on mettre dans un tiroir ?", "Des piles neuves", "Des bougies", "Des allumettes"],
+        ["À qui montrer le tiroir ?", "À toute la famille", "Aux voisins", "Au concierge"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La porte du bus ne répond plus",
+      "texte": "Radio Trafic en direct devant la gare de Vevey. Le bus numéro quatre est à l’arrêt. La porte arrière ne ferme plus. Les voyageurs montent dans un autre bus devant la poste. Le trajet prend dix minutes de plus ce matin.",
+      "questions": [
+        ["Quelle ville est citée ?", "Vevey", "Bulle", "Sion"],
+        ["Quel numéro porte le bus ?", "Quatre", "Deux", "Trois"],
+        ["Quelle porte est en panne ?", "La porte arrière", "La porte du milieu", "La porte avant"],
+        ["Où attend l’autre bus ?", "Devant la poste", "Devant la banque", "Au port"],
+        ["Combien de temps perd-on ?", "Dix minutes", "Quinze minutes", "Une heure"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Quand le chauffage revient",
+      "texte": "Sur Radio Neige, retour sur le problème de chauffage de notre école. Mardi matin, il faisait douze degrés dans les classes. Les enfants ont travaillé à la bibliothèque du village. Après la réparation de la chaudière, tout le monde est rentré à l’école jeudi.",
+      "questions": [
+        ["Quel jour faisait-il froid dans les classes ?", "Mardi", "Samedi", "Lundi"],
+        ["Quelle température faisait-il ?", "Douze degrés", "Dix degrés", "Quinze degrés"],
+        ["Où ont travaillé les enfants ?", "À la bibliothèque du village", "Au musée", "À la mairie"],
+        ["Quelle pièce du chauffage a-t-on réparée ?", "La chaudière", "Le thermostat", "Le radiateur"],
+        ["Quel jour les élèves sont-ils revenus ?", "Jeudi", "Mercredi", "Vendredi"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les petites réparations de la semaine",
+      "texte": "Bonjour sur Radio Quartier. Chaque vendredi, le concierge André répond à une question. Aujourd’hui, une voisine ne peut plus fermer la fenêtre de sa cuisine. Un petit jouet bloque la poignée. André retire la pièce en plastique et tout fonctionne.",
+      "questions": [
+        ["Quel jour passe André ?", "Vendredi", "Samedi", "Mardi"],
+        ["Quel est son métier ?", "Concierge", "Peintre", "Plombier"],
+        ["Que veut fermer la voisine ?", "La fenêtre", "La porte", "Le placard"],
+        ["Dans quelle pièce est-elle ?", "Cuisine", "Chambre", "Cave"],
+        ["Qu’est-ce qui bloque la poignée ?", "Un petit jouet", "Une cuillère", "Un crayon"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Une panne au marché du village",
+      "texte": "Nous sommes en direct du marché de Sierre. Ce matin, les clients ne peuvent pas payer par carte chez le marchand de fruits. Sa machine ne fonctionne plus. La banque envoie un nouvel appareil pour demain. Aujourd’hui, prenez de l’argent liquide !",
+      "questions": [
+        ["D’où parle le journaliste ?", "Du marché de Sierre", "De la gare", "De la banque"],
+        ["Qui a un problème ?", "Le marchand de fruits", "Le boucher", "Le fleuriste"],
+        ["Quel paiement est impossible ?", "Par carte", "Par téléphone seulement", "Par chèque"],
+        ["Qui envoie un appareil ?", "La banque", "La mairie", "La poste"],
+        ["Quand arrive la nouvelle machine ?", "Demain", "Lundi", "Ce soir"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "La porte du balcon est bloquée",
+      "texte": "Bonjour madame, c’est Jules du troisième étage. La porte de mon balcon est bloquée depuis dimanche. La poignée tourne dans le vide. Je suis chez moi demain après quinze heures. Pouvez-vous me rappeler pour une visite ?",
+      "questions": [
+        ["Qui laisse le message ?", "Jules", "Marc", "Léo"],
+        ["De quel étage appelle-t-il ?", "Du troisième étage", "Du deuxième étage", "Du quatrième étage"],
+        ["Quelle porte est bloquée ?", "La porte de mon balcon", "La porte du garage", "La porte d’entrée"],
+        ["Depuis quel jour ?", "Dimanche", "Mardi", "Jeudi"],
+        ["Quand peut-il recevoir quelqu’un ?", "Demain après quinze heures", "Ce soir", "Demain à midi"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Un peu d’eau dans le meuble",
+      "texte": "Salut Kim, c’est Noé. J’ai trouvé de l’eau sous le lavabo de la salle de bains. Le tuyau fuit. J’ai mis un seau dans le meuble et appelé le plombier. Il passe à quatorze heures. Tu peux lui ouvrir ?",
+      "questions": [
+        ["Qui a trouvé la fuite ?", "Noé", "Ali", "Max"],
+        ["Où est l’eau ?", "Sous le lavabo", "Sur le balcon", "Devant la porte"],
+        ["Quel élément fuit ?", "Le tuyau", "Le radiateur", "Le toit"],
+        ["Qu’y a-t-il dans le meuble ?", "Un seau", "Un verre", "Une tasse"],
+        ["À quelle heure vient le plombier ?", "À quatorze heures", "À treize heures", "À quinze heures"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Attends-moi près du kiosque",
+      "texte": "Coucou Lila, ma voiture est en panne à côté du stade. Le garagiste arrive dans une heure. Je vais donc prendre le tram pour te rejoindre au centre. Attends-moi près du kiosque rouge. J’aurai dix minutes de retard.",
+      "questions": [
+        ["Quel véhicule est en panne ?", "Voiture", "Bus", "Camion"],
+        ["Où se trouve la panne ?", "À côté du stade", "Près de la gare", "Devant un garage"],
+        ["Quel transport va prendre la personne ?", "Le tram", "Le train", "Le bateau"],
+        ["De quelle couleur est le kiosque ?", "Rouge", "Bleu", "Jaune"],
+        ["Quel retard est annoncé ?", "Dix minutes", "Vingt minutes", "Trente minutes"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Quand ma machine s’est arrêtée",
+      "texte": "Je venais de mettre les draps dans le lave-linge. Après cinq minutes, la machine s’est arrêtée. Un message rouge était sur l’écran. Avec la voisine, j’ai lu le mode d’emploi. La porte était mal fermée. Maintenant, je vérifie toujours la porte.",
+      "questions": [
+        ["Quel linge ai-je mis dans la machine ?", "Les draps", "Les serviettes", "Les chemises"],
+        ["Quand la machine s’est-elle arrêtée ?", "Après cinq minutes", "Après dix minutes", "À la fin"],
+        ["Quelle est la couleur du message ?", "Rouge", "Bleu", "Vert"],
+        ["Qui m’a aidé ?", "La voisine", "Le concierge", "Le plombier"],
+        ["Quel était le problème ?", "La porte était mal fermée", "La prise était cassée", "Le moteur était en panne"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Un réveil très silencieux",
+      "texte": "Mardi, j’ai ouvert les yeux à huit heures et demie. Mon réveil n’avait pas sonné. La pile était vide. J’ai raté le bus de l’école. Mon père m’a accompagné en voiture et je suis arrivé juste avant le cours de sport.",
+      "questions": [
+        ["Quel jour est-ce arrivé ?", "Mardi", "Jeudi", "Lundi"],
+        ["Quel objet n’a pas sonné ?", "Réveil", "Téléphone", "Interphone"],
+        ["Qu’est-ce qui était vide ?", "La pile", "La boîte", "Le réservoir"],
+        ["Quel transport ai-je raté ?", "Le bus", "Le train", "Le tram"],
+        ["Qui m’a accompagné ?", "Mon père", "Ma sœur", "Mon oncle"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Les étiquettes de notre immeuble",
+      "texte": "Voici les étiquettes que nous utilisons dans la buanderie. Si une machine est en panne, le concierge colle une étiquette rouge sur la porte. L’étiquette verte indique que la réparation est terminée. Sur chaque étiquette, on lit la date et le numéro de l’appareil.",
+      "questions": [
+        ["Où utilise-t-on les étiquettes ?", "Dans la buanderie", "Dans la cave", "Dans la cuisine"],
+        ["Qui pose les étiquettes ?", "Le concierge", "La voisine", "Le vendeur"],
+        ["Quelle couleur indique une panne ?", "Rouge", "Jaune", "Bleue"],
+        ["Quelle couleur indique la fin des travaux ?", "Verte", "Noire", "Blanche"],
+        ["Que lit-on avec le numéro ?", "La date", "Le prix", "Le nom du client"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Ce que j’ai entendu dans la cuisine",
+      "texte": "Depuis lundi, j’entendais un drôle de bruit dans la cuisine. Je pensais au réfrigérateur. En réalité, le bruit venait de l’horloge au mur. La grande aiguille touchait le verre. L’horloger a remis l’aiguille en place mercredi.",
+      "questions": [
+        ["Depuis quel jour entendais-je le bruit ?", "Lundi", "Mardi", "Dimanche"],
+        ["Dans quelle pièce ?", "Cuisine", "Chambre", "Cave"],
+        ["Quel appareil semblait en panne au début ?", "Réfrigérateur", "Four", "Lave-vaisselle"],
+        ["Que touchait l’aiguille ?", "Le verre", "Le mur", "Le bois"],
+        ["Qui a réparé l’horloge ?", "Horloger", "Plombier", "Électricien"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Un repas de quartier sans électricité",
+      "texte": "Un soir de janvier, toutes les lumières du quartier se sont éteintes. Impossible de préparer la soupe sur la cuisinière électrique. Une voisine a apporté du pain et du fromage. Nous avons mangé ensemble à la lumière de deux lampes de poche.",
+      "questions": [
+        ["Quel mois est cité ?", "Janvier", "Mars", "Juin"],
+        ["Qu’est-ce qui s’est éteint ?", "Les lumières du quartier", "Le chauffage", "La radio"],
+        ["Que voulait-on faire cuire ?", "La soupe", "Le riz", "Les pâtes"],
+        ["Qui a apporté du pain ?", "Une voisine", "Un cousin", "Un ami"],
+        ["Qu’a-t-on utilisé pour voir ?", "Deux lampes de poche", "Trois bougies", "Une grande lampe"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "La fiche des objets à réparer",
+      "texte": "Dans notre association, on note chaque problème dans un cahier bleu. À gauche, on écrit le nom de l’objet. À droite, on décrit la panne. Par exemple, pour cette chaise, il manque un pied. En bas de la page, on ajoute la date.",
+      "questions": [
+        ["De quelle couleur est le cahier ?", "Bleu", "Vert", "Noir"],
+        ["Que note-t-on à gauche ?", "Le nom de l’objet", "Le prix", "Le prénom"],
+        ["Que note-t-on à droite ?", "La panne", "La couleur", "La taille"],
+        ["Quel meuble a un problème ?", "Chaise", "Table", "Armoire"],
+        ["Que manque-t-il ?", "Un pied", "Une poignée", "Une roue"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Le volet devant mon bureau",
+      "texte": "Mon bureau est près de la fenêtre. Un matin, le volet est resté fermé. La corde était cassée. Pour voir mon écran, j’ai allumé la lampe. Le soir, un réparateur a installé une nouvelle corde. Je peux de nouveau voir la rue.",
+      "questions": [
+        ["Où se trouve le bureau ?", "Près de la fenêtre", "Devant la porte", "Sous l’escalier"],
+        ["Qu’est-ce qui est resté fermé ?", "Le volet", "Le tiroir", "Le placard"],
+        ["Qu’est-ce qui était cassé ?", "La corde", "La poignée", "La clé"],
+        ["Qu’ai-je allumé ?", "La lampe", "La radio", "Le four"],
+        ["Quand le réparateur est-il venu ?", "Le soir", "À midi", "L’après-midi"]
       ]
     }
   ]

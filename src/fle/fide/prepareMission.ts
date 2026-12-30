@@ -9,6 +9,7 @@ import type { Workshop } from './workshop'
 import { dinnerListening, invitationDiner } from './invitation'
 import { cinema, cinemaListening } from './cinema'
 import { jardin, gardenListening } from './repas'
+import { annulation, cancelListening } from './annulation'
 import { parc, parcListening } from './parc'
 
 type Pair = [string,string]
@@ -200,6 +201,9 @@ export function prepareMission(id:MissionId):Prepared {
   }
   if(id==='atelier-a1-l03-4') {
     return {...workshop,...parc,listen:{...workshop.listen,...parcListening}}
+  }
+  if(id==='atelier-a1-l03-5') {
+    return {...workshop,...annulation,listen:{...workshop.listen,...cancelListening}}
   }
   return workshop
 }

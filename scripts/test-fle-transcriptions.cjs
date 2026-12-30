@@ -73,9 +73,11 @@ const firstQcm={
   descriptionLieu:1, portrait:10, caractere:1,
   dateInvitation:10, mois:0, saisons:10, heureInvitation:10,
   'a1-l03':10, buffet:10,
+  adresse:10, logements:10, 'a1-l04':10,
+  'a1-l05':10, reparateurs:10, pannes:10,
 }
 
-test('CO A1.1 à A1.5 · chaque sous-thème propose dix écoutes par genre après dédoublonnage',()=>{
+test('CO A1.1 à A1.7 · chaque sous-thème propose dix écoutes par genre après dédoublonnage',()=>{
   const {documentsFor,listeningOrder}=get('fle/co/media')
   for (const unit of [...Object.keys(firstQcm),'a1-l02','etatCivil','parente']) {
     const bank=documentsFor(unit)
@@ -98,7 +100,7 @@ test('CO A1 · les nouveaux documents donnent trois choix et seule la réponse e
       const pool=dossierPool(null,{unit,part:'CO',options:{coMode:'document',track,draw:42}})
       const heard=normalize(script.texte)
       assert.equal(pool.questions.length,script.questions.length,script.titre)
-      if (['portrait','dateInvitation','mois','saisons'].includes(unit)) {
+      if (['portrait','dateInvitation','mois','saisons','adresse','logements','a1-l04','a1-l05','reparateurs','pannes'].includes(unit)) {
         assert.ok(pool.questions.some(q=>q.images),script.titre)
       }
       if (unit==='heureInvitation') {
@@ -106,6 +108,13 @@ test('CO A1 · les nouveaux documents donnent trois choix et seule la réponse e
       }
       for (const [i,q] of pool.questions.entries()) {
         const [prompt,answer]=script.questions[i]
+        if(q.images) {
+          assert.equal(new Set(q.images.map(c=>c.image)).size,3,prompt)
+          // Les options d’un ancien QCM illustré peuvent avoir un ordre propre.
+          const answers=choices=>new Map(choices.map(c=>[c.text,c.correct]))
+          assert.deepEqual(answers(q.images),answers(q.choices),prompt)
+          for(const c of q.images) assert.ok(require('node:fs').existsSync(root+'/public'+c.image),c.image)
+        }
         assert.deepEqual([q.prompt,q.answer],[prompt,answer],script.titre)
         assert.equal(new Set(q.choices.map(c=>normalize(c.text))).size,3,prompt)
         assert.deepEqual(q.choices.filter(c=>c.correct).map(c=>c.text),[answer],prompt)
@@ -272,7 +281,7 @@ test('CO A1.7 · les images suivent les trois propositions et les cadrans montre
   const {householdChoices}=get('fle/co/maison')
   const {question}=get('fle/comprehension/questions')
   const appareils=question(['Quel appareil ?','Un aspirateur','Le four','La bouilloire'],'')
-  assert.equal(householdChoices('adresse',appareils),appareils)
+  assert.equal(householdChoices('salutations',appareils),appareils)
   const trio=householdChoices('a1-l05',appareils)
   assert.match(trio.images.find(c=>c.correct).image,/aspirateur\.webp$/)
   const heure=(prompt,choices)=>householdChoices('pannes',question([prompt,...choices],'')).images
