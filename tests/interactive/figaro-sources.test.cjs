@@ -76,6 +76,7 @@ test('Douze comparaisons sur plusieurs pages, une saisie libre et le même tirag
 
 test('Chaque sous-thème FLE, chaque module de vérification EVA et chaque rubrique de mathématiques fournit un tirage vérifié', async () => {
   const { branches, prepareSelection, selectedUnits } = figaro('programmes')
+  const decisions = new Set()
   for (const [domain, count] of Object.entries({ 'fle-a1':85, 'fle-a2':55, 'fle-b1':15, 'algèbre':30,
     'géométrie':18, 'logistique-eva':143, 'logistique-pq':13 })) {
     const topics = branches(access, domain)
@@ -106,6 +107,18 @@ test('Chaque sous-thème FLE, chaque module de vérification EVA et chaque rubri
         }
         if (domain === 'logistique-pq') {
           assert.equal(series.questions.length,0)
+          const training = await prepareSelection(access, { ...selection, decisions: true })
+          assert.deepEqual(training.tasks, series.tasks)
+          assert.ok(training.chapter.context)
+          assert.equal(training.questions.length, 3)
+          const { invalidQuestion } = figaro('catalog')
+          for (const q of training.questions) {
+            assert.equal(q.group, unit.id)
+            assert.equal(q.origin.source.exerciseType, unit.id)
+            assert.equal(invalidQuestion(q, []), '', q.prompt)
+            decisions.add(q.prompt)
+          }
+          await assert.rejects(prepareSelection(full, { ...selection, decisions: true }))
           assert.ok(series.tasks[0].criteria.length && series.tasks[0].context && series.tasks[0].model)
           assert.ok(series.tasks[0].actions.length)
           for (const action of series.tasks[0].actions) {
@@ -124,6 +137,7 @@ test('Chaque sous-thème FLE, chaque module de vérification EVA et chaque rubri
       }
     }
   }
+  assert.equal(decisions.size, 39)
   assert.equal(branches(full, 'algèbre').some(b => b.topic === 'addition'), false)
   assert.deepEqual(branches(full, 'logistique-eva'), [])
   const both = { domain:'logistique-eva', topic:'log-afp-theme-300', seed:19,
@@ -147,9 +161,18 @@ test('Les quatre compétences TCF gardent leurs supports et leurs réponses sous
       for (const unit of units) {
         const series = await prepareSelection(access,{ domain, topic, ids:[unit.id], seed:19 })
         const key = domain + ' ' + unit.id + ' ' + JSON.stringify(series.issues)
-        if (!series.tasks.length && !series.questions.length) {
-          assert.ok(series.issues.some(issue => issue.reason.includes('Aucun exercice dans la banque')),key)
-          continue
+        assert.ok(series.tasks.length || series.questions.length,key)
+        if (domain === 'tcf-cfr' && unit.id === 'tcf-pe-ex-2' && series.issues.length) {
+          assert.match(series.tasks[0].unit,/Entraînement complémentaire/)
+          for (const seed of [0,1,2]) {
+            const task = figaro('tcf-tasks').writingWithPictures(seed)
+            assert.equal(task.context.match(/_____/g).length,5)
+            assert.equal(task.images.length,5)
+            task.images.forEach((url,i) => {
+              assert.ok(require('node:fs').existsSync(root + '/public' + url))
+              assert.ok(url.endsWith('/' + task.model.split('\n')[i].slice(4) + '.webp'))
+            })
+          }
         }
         count++
         for (const task of series.tasks) {
@@ -161,6 +184,25 @@ test('Les quatre compétences TCF gardent leurs supports et leurs réponses sous
         }
       }
       assert.ok(count, domain + ' ' + topic)
+    }
+  }
+})
+
+test('Les deux épreuves TCM gardent leurs supports et les quatre figures de CSC 17', async () => {
+  const { branches, prepareSelection } = figaro('programmes')
+  for (const domain of ['tcm-csc','tcm-cfr']) {
+    const topics = branches(access,domain)
+    assert.equal(topics.flatMap(topic => topic.units).length,domain === 'tcm-csc' ? 13 : 9)
+    for (const { topic, units } of topics) for (const { id } of units) {
+      const series = await prepareSelection(access,{ domain, topic, ids:[id], seed:19 })
+      assert.ok(series.questions.length,id)
+      for (const q of series.questions) assert.ok(q.choices[q.correct],id)
+      if (id === 'tcm-csc-ex17') {
+        assert.equal(series.questions.length,4)
+        assert.equal(new Set(series.questions.map(q => q.figure.type)).size,4)
+        for (const q of series.questions) assert.equal(q.choices.length,4)
+        assert.deepEqual(series.questions.map(q => q.choices[q.correct]).sort(),['carré','cercle','rectangle','triangle'])
+      }
     }
   }
 })

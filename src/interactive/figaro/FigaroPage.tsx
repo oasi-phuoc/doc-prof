@@ -484,7 +484,7 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
             </details>
             {count > 0 ? <label className="fg-unit"><input type="checkbox" checked={confirmed}
               onChange={e => confirmSelection(e.target.checked)} /> Jouer seulement les questions compatibles</label>
-              : <p>Aucune question jouable. Reviens aux fiches pour en choisir une autre.</p>}
+              : <p>{draft.tasks?.length ? 'Consulte les activités disponibles dans l’atelier guidé.' : 'Aucune question jouable. Reviens aux fiches pour en choisir une autre.'}</p>}
           </div>}
         {authoring && pq ? <>
           <label>Situation de travail<textarea rows={4} maxLength={800} value={draft.chapter.context ?? ''}

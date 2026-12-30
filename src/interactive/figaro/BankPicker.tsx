@@ -15,6 +15,7 @@ export default function BankPicker({ previous, done, cancel }: {
   const [topic, setTopic] = useState(previous?.topic ?? choices[0]?.topic)
   const branch = choices.find(c => c.topic === topic) ?? choices[0]
   const units = branch?.units ?? []
+  const [decisions, play] = useState(!!previous?.decisions)
   const [listening, setListening] = useState(!!previous?.listening)
   const eva = domain === 'logistique-eva'
   const [year, setYear] = useState('')
@@ -38,6 +39,7 @@ export default function BankPicker({ previous, done, cancel }: {
     const next = topics.find(b => b.topic === key) ?? topics[0]
     if (domain !== d) {
       setListening(false)
+      play(false)
       setDiploma('')
       setKinds(['verification'])
     }
@@ -53,7 +55,7 @@ export default function BankPicker({ previous, done, cancel }: {
     warn(false)
     try {
       const seed = previous?.domain === domain && previous.topic === topic ? previous.seed : nextGameSeed(0)
-      done(await prepareSelection(access(), { domain, topic, ids, seed, listening, evaKinds: eva ? kinds : undefined }))
+      done(await prepareSelection(access(), { domain, topic, ids, seed, listening, decisions: pq && decisions, evaKinds: eva ? kinds : undefined }))
     } catch { warn(true) }
     finally { setBusy(false) }
   }
@@ -96,7 +98,12 @@ export default function BankPicker({ previous, done, cancel }: {
           {label}
         </label>)}
       </fieldset>}
-      {pq && <p>Un poste et une tâche pratique à travailler avec l’enseignant, sans note automatique.</p>}
+      {pq && <div className="fg-note">
+        <p>L’atelier avec l’enseignant garde toutes les étapes pratiques, sans note automatique.</p>
+        <label className="fg-unit"><input type="checkbox" checked={decisions} disabled={busy}
+          onChange={e => play(e.target.checked)} /> Ajouter un cas d’entraînement · trois décisions à prendre dans l’ordre</label>
+        <small>Le cas fictif permet de jouer au quiz ou à Figaro. Le formateur évalue les gestes en atelier.</small>
+      </div>}
       {units.length > 4 && <label>Rechercher dans le thème<input type="search" value={search} onChange={e => filter(e.target.value)} /></label>}
       {!pq && <div className="fg-line">
         <button disabled={busy} onClick={() => check(byYear.map(u => u.id))}>Tout sélectionner</button>

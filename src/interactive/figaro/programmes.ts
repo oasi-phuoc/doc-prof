@@ -8,6 +8,8 @@ import { chapter, unitTitles } from '@/fle/dossier/parcours'
 import { questionsOf, readingBank } from '@/fle/lectures/bank'
 import { logistiqueModulesForKind, logistiqueTopics, logistiqueTypes } from '@/logistique/catalog'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
+import { writingWithPictures } from './tcf-tasks'
+import { practice } from './practice'
 import { practicalTask, type Task } from './tasks'
 import { writingBank } from '@/fle/ecriture/bank'
 import { writing } from '@/fle/dossier/ecrits'
@@ -27,7 +29,7 @@ import type { FicheRecipe } from '@/fiches/recipe'
 export type EvaKind = 'verification' | 'situation' | 'maths'
 type Unit = { id: string; name: string; page?: PageConfig; task?: Task; year?: number }
 type Branch = { domain: Subject; topic: string; name: string; units: Unit[] }
-export type Selection = { domain: Subject; topic: string; ids: string[]; seed: number; listening?: boolean; evaKinds?: EvaKind[] }
+export type Selection = { domain: Subject; topic: string; ids: string[]; seed: number; decisions?: boolean; listening?: boolean; evaKinds?: EvaKind[] }
 export type BankCopy = {
   title: string; chapter: Chapter; questions: Question[]; tasks: Task[]; issues: Issue[]
   ids: string[]; origin: 'bank'; bank: Selection
@@ -77,7 +79,8 @@ export function branches(access: Access, domain: Subject): Branch[] {
       units = entries.filter(entry => exerciseTypeById[entry.type]?.topic === topic).map(entry => ({
         id: entry.type, name: entry.label,
         page: { ...defaultPage(domain), topic, exerciseType: entry.type, difficulty: entry.difficulty,
-          count: newPoolEntry(entry).count, columns: exerciseTypeById[entry.type].preferredColumns ?? 2 },
+          // This exercise needs four shapes to build its four answer choices.
+          count: entry.type === 'tcm-csc-ex17' ? 4 : newPoolEntry(entry).count, columns: exerciseTypeById[entry.type].preferredColumns ?? 2 },
       }))
     }
     return units.length ? [{ domain, topic, name, units }] : []
@@ -203,8 +206,18 @@ export async function prepareSelection(access: Access, selection: Selection): Pr
   const tasks: Task[] = []
   const issues: Issue[] = []
   const audio = new Set<string>()
+  let context: string | undefined
+  if (selection.decisions && (domain !== 'logistique-pq' || !units[0].task || selection.listening)) throw Error('Mission inaccessible.')
   for (const unit of units) {
-    if (unit.task) { tasks.push(unit.task); continue }
+    if (unit.task) {
+      tasks.push(unit.task)
+      if (selection.decisions) {
+        const training = practice(topic, unit.id, unit.name, seed)
+        context = training.context
+        questions.push(...training.questions)
+      }
+      continue
+    }
     if (!unit.page) {
       if (selection.listening) {
         const document = listeningDocument(unit, seed, audio)
@@ -233,10 +246,14 @@ export async function prepareSelection(access: Access, selection: Selection): Pr
       institutional: {} as FicheRecipe['institutional'], evalMode: domain === 'logistique-eva',
       pointsPerQuestion: 1, libreMode: false, libreSnapshot: null }
     const copy = copyWorksheet(access, { id: unit.id, name, domains: [domain], updatedAt: '', createdAt: '', recipe })
+    if (domain === 'tcf-cfr' && unit.id === 'tcf-pe-ex-2' && !copy.questions.length && !copy.tasks.length &&
+      copy.source.issues.some(issue => issue.reason.includes('Aucun exercice dans la banque'))) {
+      tasks.push(writingWithPictures(seed))
+    }
     for (const q of copy.questions) questions.push({ ...q, group: q.group && unit.id + '/' + q.group, unit: unit.name })
     for (const t of copy.tasks) tasks.push({ ...t, unit: unit.name + ' · ' + t.unit })
     issues.push(...copy.source.issues.map(issue => ({ ...issue, source: unit.name + ' · ' + issue.source })))
   }
-  return { origin: 'bank', title, chapter: { domain, topic, name, units: [] }, ids,
+  return { origin: 'bank', title, chapter: { domain, topic, name, units: [], context }, ids,
     questions, tasks, issues, bank: selection }
 }

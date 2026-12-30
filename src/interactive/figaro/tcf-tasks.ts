@@ -106,3 +106,30 @@ export function tcfTasks(block: WorksheetBlock, replacements?: Record<string, st
   }
   return tasks
 }
+
+/** Independent practice only for the programme. Never replace an empty slot in a teacher's sheet. */
+export function writingWithPictures(seed: number): Task {
+  const activities = [
+    {
+      story: 'Samedi, je prépare un pique-nique. Je coupe deux tranches de _____ (1). Je mets du fromage et une _____ (2) dans mon sandwich. Je lave une _____ (3) pour le dessert. Pour ma petite sœur, je prends une _____ (4) et un petit verre de _____ (5).',
+      words: ['pain', 'tomate', 'pomme', 'banane', 'lait'],
+    },
+    {
+      story: 'À l’atelier de cuisine, chacun prépare un plat. Samir épluche une _____ (1) pour la soupe. Léa coupe une _____ (2) pour la salade. Je fais griller du _____ (3). Pour le dessert, nous préparons une boisson avec du _____ (4) et une _____ (5).',
+      words: ['carotte', 'tomate', 'pain', 'lait', 'banane'],
+    },
+    {
+      story: 'Avant de partir au travail, je regarde ce qu’il reste à la maison. Dans le frigo, il y a une bouteille de _____ (1) et une _____ (2). Sur la table, je vois une corbeille avec une _____ (3) et une _____ (4). Il manque du _____ (5). Je passe à la boulangerie.',
+      words: ['lait', 'carotte', 'banane', 'pomme', 'pain'],
+    },
+  ]
+  const { story, words } = activities[(seed >>> 0) % activities.length]
+  return {
+    skill: 'PE', unit: 'Entraînement complémentaire · Texte à compléter',
+    context: story, prompt: 'Regardez les cinq images. Écrivez les mots qui manquent dans le texte, dans l’ordre des numéros.',
+    labels: words.map((_, i) => String(i + 1)),
+    images: words.map(word => '/lib/images/grammaire/fle/lexique/' + word + '.webp'),
+    model: words.map((word, i) => (i + 1) + ' · ' + word).join('\n'),
+    criteria: ['Chaque mot décrit l’image du même numéro.', 'Chaque mot est bien écrit et convient à la phrase.'],
+  }
+}
