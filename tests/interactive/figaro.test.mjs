@@ -5,7 +5,7 @@ import { createServer } from 'vite'
 const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true } })
 try {
   const load = file => vite.ssrLoadModule('/src/interactive/figaro/' + file + '.ts')
-  const { start, answer, act, threat, advance, summary, rounds, seriesRounds, mark, moves } = await load('core')
+  const { start, answer, act, threat, advance, summary, rounds, seriesRounds, mark, moves, sameAudio, listen } = await load('core')
   const { labels, permitted, questionsFor, invalidQuestion } = await load('catalog')
   const { samples } = await load('samples')
   const questions = questionsFor(samples[0], ['salutations'])
@@ -52,6 +52,36 @@ try {
     }
     assert.ok(invalidQuestion(q, questions))
     assert.ok(invalidQuestion({ ...q, correct: -1 }, []))
+  })
+
+  await test('Écoute indivisible, quota partagé, bilan au tableau et reprise sans nouvelle écoute', async () => {
+    const { checkpoint, resumeGame } = await load('checkpoint')
+    const qs = questions.slice(0, 3).map((q, i) => ({
+      ...q, group: i === 2 ? 'B' : 'A', audio: i === 2 ? '/two.mp3' : '/one.mp3', maxListens: 2,
+      origin: { id: String(i) }, transcript: 'Ne pas transmettre la transcription'
+    }))
+    assert.throws(() => start(qs, 'figaro', 'solo'))
+    const initial = start(qs, 'quiz', 'classe')
+    assert.ok(sameAudio(initial))
+    const saved = checkpoint({ bank: { domain:'fle-a1', ids:['salutations'], seed:1 } }, initial)
+    assert.doesNotMatch(JSON.stringify(saved), /transcription|\.mp3/)
+    const one = answer(listen(initial), 'reveal')
+    assert.equal(mark(one), one)
+    assert.equal(listen(one), one)
+    const two = listen(advance(one))
+    assert.equal(two.listens, 2)
+    assert.equal(listen(two), two)
+    assert.equal(sameAudio(two), false)
+    const done = mark(answer(two, 'reveal'), 0)
+    assert.equal(summary(done).review[0], qs[0])
+    assert.equal(mark(done, 2), done)
+    const events = ['listen','reveal','next','listen','reveal',{mark:0}]
+    assert.deepEqual(resumeGame({ ...saved, events }, qs), done)
+    assert.equal(advance(done).listens, 0)
+    const images = { ...qs[0], choices: ['', ''], correct: 1, choiceImages: ['/A.png', '/B.png'] }
+    assert.equal(invalidQuestion(images, []), '')
+    assert.equal(answer(start([images], 'quiz', 'solo'), 1).results[0].verdict, 'direct')
+    assert.ok(invalidQuestion({ ...images, choiceImages:['/A.png','/A.png'] }, []))
   })
 
   await test('Séquence de référence du combat, blocage des actions impossibles et arrêt des effets après victoire', () => {

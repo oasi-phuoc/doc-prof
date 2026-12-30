@@ -15,6 +15,12 @@ export type Chapter = {
 
 export type Question = {
   group?: string
+  audio?: string
+  audioParts?: string[]
+  maxListens?: number
+  transcript?: string
+  images?: string[]
+  choiceImages?: (string | undefined)[]
   origin?: { id: string; source: Original['source'] }
   context?: string
   figure?: Original['figure']
@@ -48,11 +54,12 @@ function key(text: string) {
 export function invalidQuestion(q: Question, existing: Question[], combat = true) {
   if (!q.prompt.trim()) return 'Écrivez une question.'
   if (existing.some(other => fold(other.prompt) === fold(q.prompt))) return 'Cette question figure déjà dans le jeu.'
-  if (q.choices.length < 2 || q.choices.length > 6 || q.choices.some(c => !c.trim())) {
+  if (q.choices.length < 2 || q.choices.length > 6 || q.choices.some((c, i) => !c.trim() && !q.choiceImages?.[i])) {
     return 'Complétez les propositions ou retirez les champs en trop.'
   }
-  if (new Set(q.choices.map(key)).size !== q.choices.length) return 'Deux propositions sont identiques ou équivalentes.'
-  if (!Number.isInteger(q.correct) || !q.choices[q.correct]) return 'Cochez la bonne réponse.'
+  const keys = q.choices.map((text, i) => q.choiceImages?.[i] ?? key(text))
+  if (new Set(keys).size !== q.choices.length) return 'Deux propositions sont identiques ou équivalentes.'
+  if (!Number.isInteger(q.correct) || q.correct < 0 || q.correct >= q.choices.length) return 'Cochez la bonne réponse.'
   if (combat && (!q.hint.trim() || !q.explanation.trim())) return 'Ajoutez un indice et une explication.'
   return ''
 }

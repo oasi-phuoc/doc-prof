@@ -15,6 +15,7 @@ export default function BankPicker({ previous, done, cancel }: {
   const [topic, setTopic] = useState(previous?.topic ?? choices[0]?.topic)
   const branch = choices.find(c => c.topic === topic) ?? choices[0]
   const units = branch?.units ?? []
+  const [listening, setListening] = useState(!!previous?.listening)
   const pq = domain === 'logistique-pq'
   const [ids, check] = useState(previous?.ids ?? units.slice(0, pq ? 1 : undefined).map(u => u.id))
   const [search, filter] = useState('')
@@ -24,6 +25,7 @@ export default function BankPicker({ previous, done, cancel }: {
   function change(d: Subject, key?: string) {
     const topics = branches(rights, d)
     const next = topics.find(b => b.topic === key) ?? topics[0]
+    if (domain !== d) setListening(false)
     setDomain(d)
     setTopic(next?.topic)
     check(next?.units.slice(0, d === 'logistique-pq' ? 1 : undefined).map(u => u.id) ?? [])
@@ -35,7 +37,7 @@ export default function BankPicker({ previous, done, cancel }: {
     warn(false)
     try {
       const seed = previous?.domain === domain && previous.topic === topic ? previous.seed : nextGameSeed(0)
-      done(await prepareSelection(access(), { domain, topic, ids, seed }))
+      done(await prepareSelection(access(), { domain, topic, ids, seed, listening }))
     } catch { warn(true) }
     finally { setBusy(false) }
   }
@@ -46,6 +48,11 @@ export default function BankPicker({ previous, done, cancel }: {
         <label>Matière et niveau<select disabled={busy} value={domain} onChange={e => change(e.target.value as Subject)}>
           {domains.map(id => <option key={id} value={id}>{labels[id]}</option>)}
         </select></label>
+        {domain.startsWith('fle-') && <label>Activité<select value={listening ? 'co' : 'ce'} disabled={busy}
+          onChange={e => setListening(e.target.value === 'co')}>
+          <option value="ce">Lecture, langue et atelier guidé</option>
+          <option value="co">Compréhension orale</option>
+        </select></label>}
         {branch && <label>{pq ? 'Poste' : 'Thème'}<select value={branch.topic} disabled={busy} onChange={e => change(domain, e.target.value)}>
           {choices.map(c => <option key={c.topic} value={c.topic}>{c.name}</option>)}
         </select></label>}

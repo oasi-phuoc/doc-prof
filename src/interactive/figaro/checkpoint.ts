@@ -1,13 +1,13 @@
 import { hash, canonicalJson } from '../domain/seeds'
 import { invalidQuestion, type Question } from './catalog'
-import { act, advance, answer, mark, start, type Game, type Kind, type Mode } from './core'
+import { act, advance, answer, listen, mark, start, type Game, type Kind, type Mode } from './core'
 import type { Selection } from './programmes'
 import type { Reference } from './worksheet'
 
 // Persist the reference and decisions, never a copy of the worksheet, its key
 // or its model answers. Reload and authorize the source before replaying.
 export type ResumeSource = { bank: Selection } | { source: Pick<Reference, 'id' | 'version' | 'seed'> }
-type Event = number | 'reveal' | 'next' | 'mark' | 'attack' | 'shield' | 'power'
+type Event = number | { mark: number } | 'listen' | 'reveal' | 'next' | 'mark' | 'attack' | 'shield' | 'power'
 export type Checkpoint = {
   version: 1
   expires: number
@@ -44,9 +44,10 @@ export function resumeGame(data: Checkpoint, questions: Question[]) {
   if (hash(canonicalJson(questions)) !== data.fingerprint) throw Error('La série a changé.')
   let game = start(questions, data.kind, data.mode)
   for (const event of data.events) {
-    const next = event === 'next' ? advance(game) : event === 'mark' ? mark(game)
+    const next = event === 'next' ? advance(game) : event === 'listen' ? listen(game) : event === 'mark' ? mark(game)
+      : typeof event === 'object' && event && Number.isInteger(event.mark) ? mark(game, event.mark)
       : event === 'attack' || event === 'shield' || event === 'power' ? act(game, event)
-      : event === 'reveal' || (Number.isInteger(event) && event >= 0 && event < 6) ? answer(game, event)
+      : event === 'reveal' || (typeof event === 'number' && Number.isInteger(event) && event >= 0 && event < 6) ? answer(game, event)
       : game
     if (next === game) throw Error('Étape indisponible.')
     game = next

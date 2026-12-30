@@ -1,4 +1,8 @@
 import { prepareDomains } from '@/banks/load'
+import { documentsFor, listeningOrder } from '@/fle/co/media'
+import { listeningTopics } from '@/fle/co/selection'
+import { documentPool } from '@/fle/co/document'
+import { scripts } from '@/fle/co/banque'
 import { lessonB1 } from '@/fle/b1/programme'
 import { chapter, unitTitles } from '@/fle/dossier/parcours'
 import { questionsOf, readingBank } from '@/fle/lectures/bank'
@@ -20,7 +24,7 @@ import type { FicheRecipe } from '@/fiches/recipe'
 export type Task = { unit: string; prompt: string; context?: string; model: string; criteria?: string[] }
 type Unit = { id: string; name: string; page?: PageConfig; task?: Task; year?: number }
 type Branch = { domain: Subject; topic: string; name: string; units: Unit[] }
-export type Selection = { domain: Subject; topic: string; ids: string[]; seed: number }
+export type Selection = { domain: Subject; topic: string; ids: string[]; seed: number; listening?: boolean }
 export type BankCopy = {
   title: string; chapter: Chapter; questions: Question[]; tasks: Task[]; issues: Issue[]
   ids: string[]; origin: 'bank'; bank: Selection
@@ -61,9 +65,9 @@ export function branches(access: Access, domain: Subject): Branch[] {
       const lesson = lessonB1(topic)
       units = lesson ? [{ id: topic, name: lesson.title }] : []
     } else if (domain === 'tcf-b1' || domain === 'tcf-cfr' || domain === 'tcf-csc') {
-      if (topic !== 'tcf-ce') return []
+      if (topic !== 'tcf-ce' && topic !== 'tcf-co') return []
       const level = tpfNiveauxForDomain(domain)[0]
-      units = typesForTopic(topic).filter(type => /^tcf-ce-ex-\d+$/.test(type.id) &&
+      units = typesForTopic(topic).filter(type => /^tcf-(?:co|ce)-ex-\d+$/.test(type.id) &&
         tcfSlotShownInMenu(type.id, level)).map(type => ({
         id: type.id, name: tcfMenuLabel(type.id, level) || type.label,
         page: { ...defaultPage(domain), topic, exerciseType: type.id, count: 1 },
@@ -77,6 +81,35 @@ export function branches(access: Access, domain: Subject): Branch[] {
     }
     return units.length ? [{ domain, topic, name, units }] : []
   })
+}
+
+const transcripts = new Map(Object.values(scripts).flat().filter(script => script.src).map(script => [script.src, script.texte]))
+
+/** Keep the entire original document. An open question cannot be turned into
+ * a multiple choice question by inventing distractors or dropping it. */
+function listeningDocument(unit: Unit, seed: number, used: Set<string>): Question[] {
+  // The authoring editor falls back to Salutations when no recording is known.
+  // For play we may only serve documents tagged with the selected unit.
+  if (!listeningTopics(unit.id).units.split(' ').includes(unit.id)) return []
+  const documents = documentsFor(unit.id)
+  for (const index of listeningOrder(unit.id, ((seed ^ hash(unit.id)) >>> 0) % documents.length)) {
+    const doc = documents[index]
+    if (!doc?.src || used.has(doc.src)) continue
+    const pool = documentPool(unit.id, index, seed)
+    if (!pool.questions.length || pool.questions.some(q => q.choices.filter(c => c.correct).length !== 1)) continue
+    const group = 'fle-co/' + doc.code
+    const questions: Question[] = pool.questions.map((q, item) => ({
+      group, unit: unit.name, prompt: q.prompt, choices: q.choices.map(c => c.text),
+      choiceImages: q.choices.some(c => c.image) ? q.choices.map(c => c.image) : undefined,
+      images: q.image ? [q.image] : undefined, audio: doc.src, maxListens: 2, transcript: transcripts.get(doc.src),
+      correct: q.choices.findIndex(c => c.correct), explanation: '', hint: '',
+      origin: { id: group + '/' + item, source: { page: 0, block: 0, item, part: 0, exerciseType: unit.id } },
+    }))
+    if (questions.some(q => invalidQuestion(q, [], false))) continue
+    used.add(doc.src)
+    return questions
+  }
+  return []
 }
 
 function language(unit: Unit, domain: Subject, seed: number) {
@@ -146,9 +179,16 @@ export async function prepareSelection(access: Access, selection: Selection): Pr
   const questions: Question[] = []
   const tasks: Task[] = []
   const issues: Issue[] = []
+  const audio = new Set<string>()
   for (const unit of units) {
     if (unit.task) { tasks.push(unit.task); continue }
     if (!unit.page) {
+      if (selection.listening) {
+        const document = listeningDocument(unit, seed, audio)
+        if (!document.length) issues.push({ source: unit.name, reason: 'Aucun autre document audio entier disponible en QCM pour cette rubrique.' })
+        questions.push(...document)
+        continue
+      }
       const content = language(unit, domain, seed)
       questions.push(...content.questions)
       tasks.push(...content.tasks)

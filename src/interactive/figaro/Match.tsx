@@ -1,12 +1,23 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { PALETTE } from '../domain/palette'
 import { mascotStyle } from '../domain/mascot'
-import { act, active, advance, answer, endOfRound, mark, moves, start, summary, threat, type Game } from './core'
+import { act, active, advance, answer, endOfRound, listen, sameAudio, mark, moves, start, summary, threat, type Game } from './core'
 import type { Question } from './catalog'
 import type { Decision } from './checkpoint'
 import { FractionFigureView } from '../components/FractionFigureView'
 import { NumberSequenceView } from '../components/NumberSequenceView'
 import { GeometryFigure } from '@/components/math/GeometryFigure'
+
+import { usePreparedMedia } from '../media/prepared-context'
+import { browserMediaUrl } from '../media/policy'
+
+const AudioPlayer = lazy(() => import('../components/Media').then(m => ({ default: m.AudioPlayer })))
+
+function Picture({ src, alt }: { src: string; alt: string }) {
+  const resolve = usePreparedMedia()
+  const safe = browserMediaUrl(resolve(src))
+  return safe ? <img className="fg-picture" src={safe} alt={alt} /> : <span role="alert">Image indisponible</span>
+}
 
 export function Mascot({ dragon = false }: { dragon?: boolean }) {
   return <span aria-hidden="true" className={'fg-mascot' + (dragon ? ' fg-dragon' : '')}
@@ -36,7 +47,8 @@ export function Choices({ q, onAnswer }: { q: Question; onAnswer?: (i: number) =
   return <div className="fg-choices">
     {q.choices.map((text, i) => {
       const { color, letter, symbol } = PALETTE[i]
-      const value = <><b style={{ background: color }}>{letter} <span aria-hidden="true">{symbol}</span></b>{text}</>
+      const value = <><b style={{ background: color }}>{letter} <span aria-hidden="true">{symbol}</span></b>
+        {q.choiceImages?.[i] ? <Picture src={q.choiceImages[i]!} alt={'Proposition ' + letter} /> : text}</>
       return onAnswer ? <button type="button" key={i} onClick={() => onAnswer(i)}>{value}</button>
         : <div key={i}>{value}</div>
     })}
@@ -64,6 +76,8 @@ function Turn({ game: g, change, context, previous }: Update & { context?: strin
   const asking = g.phase === 'question' || g.phase === 'hint'
   const board = g.kind === 'quiz' && g.mode === 'classe'
   const last = g.results.at(-1)
+  const waiting = sameAudio(g)
+  const group = q.audio && q.group ? g.questions.filter(item => item.group === q.group) : [q]
   const ended = !active(g) && !g.effect
   const prior = previous && context ? previous.questions.slice(0, previous.questions.indexOf(q)) : []
   const prompt = board ? 'Montrez votre carte.' : g.mode === 'classe'
@@ -73,29 +87,45 @@ function Turn({ game: g, change, context, previous }: Update & { context?: strin
   return <>
     {g.kind === 'figaro' && (ended ? <div className="fg-note">Entraînement sans combat</div> : <Arena game={g} />)}
     <section className="fg-panel fg-turn">
-      <small>{asking ? prompt : 'Correction'}</small>
+      <small>{asking ? prompt : waiting ? 'Réponse enregistrée' : 'Correction'}</small>
+      {q.audio && <div>
+        <p>Écoute · Question {group.indexOf(q) + 1} sur {group.length}</p>
+        <Suspense fallback={<p role="status">Chargement de l’écoute…</p>}>
+          <AudioPlayer key={q.group ?? g.index} src={q.audio} parts={q.audioParts} listens={g.listens}
+            maxListens={q.maxListens} paused={!asking} onListenStarted={() => change(listen(g), 'listen')} />
+        </Suspense>
+      </div>}
       {context && <div className="fg-note">{context}
         {prior.length > 0 && <details><summary>Étapes précédentes</summary>
           {prior.map(step => <p key={step.prompt}>{step.choices[step.correct]}</p>)}</details>}
       </div>}
       {q.context && <div className="fg-note fg-document">{q.context}</div>}
       <h2>{q.prompt}</h2>
+      {q.images?.map((src, i) => <Picture key={i} src={src} alt={'Document ' + (i + 1)} />)}
       {q.figure && <div className="fg-figure"><GeometryFigure type={q.figure.type} dims={q.figure.dims} /></div>}
       {q.fractionFigure && <FractionFigureView figure={q.fractionFigure} />}
       {q.numberSequence && <NumberSequenceView sequence={q.numberSequence} />}
       {asking ? <>
         {g.phase === 'hint' && <div role="status" className="fg-warn"><strong>Indice · </strong>{q.hint} Réessaie.</div>}
         <Choices q={q} onAnswer={board ? undefined : i => change(answer(g, i), i)} />
-        {board && <button className="fg-primary" onClick={() => change(answer(g, 'reveal'), 'reveal')}>Révéler la réponse</button>}
+        {board && <button className="fg-primary" onClick={() => change(answer(g, 'reveal'), 'reveal')}>{waiting ? 'Valider le vote' : 'Révéler la réponse'}</button>}
       </> : last && <>
-        <div role="status" className={last.verdict === 'miss' ? 'fg-warn' : 'fg-success'}>
-          <strong>{{ direct: 'Bravo !', helped: 'Réussi avec indice', observed: 'Réponse', miss: 'À revoir' }[last.verdict]} · </strong>
-          {q.choices[q.correct]}<p>{q.explanation}</p>
-        </div>
+        {waiting ? <p role="status">La correction arrive à la fin du document.</p> :
+          g.results.map(({ question: item, verdict, review }, i) => group.includes(item) &&
+            <div key={i} role="status" className={verdict === 'miss' ? 'fg-warn' : 'fg-success'}>
+              {group.length > 1 && <p>{item.prompt}</p>}
+              <strong>{{ direct: 'Bravo !', helped: 'Réussi avec indice', observed: 'Réponse', miss: 'À revoir' }[verdict]} · </strong>
+              {item.choiceImages?.[item.correct] && <>
+                {PALETTE[item.correct].letter} <Picture src={item.choiceImages[item.correct]!} alt="Bonne réponse" />
+              </>}
+              {item.choices[item.correct]}<p>{item.explanation}</p>
+              {board && <button aria-pressed={review} onClick={() => change(mark(g, i), { mark: i })}>
+                {review ? '✓ À revoir' : 'À revoir'}</button>}
+            </div>)}
+        {!waiting && q.transcript && <details><summary>Transcription</summary><p className="fg-document">{q.transcript}</p></details>}
         {g.phase === 'choice' ? <Actions game={g} change={change} /> : <>
           {g.effect && <p role="status">{g.effect} <strong>{outcomes[g.outcomes[g.round]]}</strong></p>}
           <div className="fg-line">
-            {board && <button aria-pressed={last.review} onClick={() => change(mark(g), 'mark')}>{last.review ? '✓ À revoir' : 'À revoir'}</button>}
             <button className="fg-primary" onClick={() => change(advance(g), 'next')}>{next}</button>
           </div>
         </>}

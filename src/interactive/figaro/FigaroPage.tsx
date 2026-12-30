@@ -13,6 +13,7 @@ import type { BankCopy } from './programmes'
 import { checkpoint, checkpointKey, loadCheckpoint, saveCheckpoint, resumeGame, type Checkpoint, type Decision, type ResumeSource } from './checkpoint'
 import './figaro.css'
 
+const MediaGate = lazy(() => import('./MediaGate'))
 const BankPicker = lazy(() => import('./BankPicker'))
 const SavedCopies = lazy(() => import('./SavedCopies'))
 const configured = Boolean(import.meta.env.VITE_FICHES_API_URL?.trim())
@@ -240,7 +241,7 @@ function Pilot({ chapters, scope }: { chapters: Chapter[]; scope: string }) {
   }
   const launch = (copy: Draft, instant = false) => guarded(async () => {
     if (copy.source?.issues.length && !confirmed) return
-    if (!instant && kind === 'figaro' && copy.questions.some(q => !q.hint.trim() || !q.explanation.trim())) return
+    if (!instant && kind === 'figaro' && copy.questions.some(q => q.audio || !q.hint.trim() || !q.explanation.trim())) return
     if (!await verify(copy)) return
     const game = start(copy.questions, instant ? 'figaro' : kind, mode)
     let data: Checkpoint | undefined
@@ -283,16 +284,24 @@ function Pilot({ chapters, scope }: { chapters: Chapter[]; scope: string }) {
     <div className="fg-line"><button onClick={() => { setError(''); setRun(undefined); setDraft(undefined); setScreen('fiche') }}>Mes fiches</button>
       <button onClick={() => { setError(''); home(); setDraft(undefined) }}>Retour à l’accueil</button></div>
   </section>
-  if (run) return <Match initial={run.game} title={run.copy.title} context={run.copy.chapter.context}
+  if (run) {
+    const view = <Match initial={run.game} title={run.copy.title} context={run.copy.chapter.context}
     home={home} quit={() => setRun(undefined)} checking={checking}
     restored={run.restored} record={run.checkpoint ? record : undefined}
     storage={storageError || (run.checkpoint ? 'Reprise sur cet appareil pendant sept jours avec le même compte.'
       : 'Cette séance reste ouverte dans cet onglet. Fermer ou actualiser la page l’efface.')}
     resume={next => guarded(async () => { if (await verify(run.copy)) next() })} />
 
+    if (!run.game.questions.some(q => q.audio || q.images || q.choiceImages || q.fractionFigure)) return view
+    return <Suspense fallback={<p role="status">Préparation des supports…</p>}>
+      <MediaGate questions={run.game.questions} quit={() => setRun(undefined)}>{view}</MediaGate>
+    </Suspense>
+  }
+
   const solo = mode === 'solo'
   const count = draft?.questions.length ?? 0
   const sizes = seriesRounds(draft?.questions ?? [])
+  const listening = draft?.questions.some(q => q.audio)
   const missing = draft?.questions.findIndex(q => !q.hint.trim() || !q.explanation.trim()) ?? -1
   const issues = draft?.source?.issues ?? draft?.issues ?? []
   const pq = draft?.chapter.domain === 'logistique-pq'
@@ -405,7 +414,8 @@ function Pilot({ chapters, scope }: { chapters: Chapter[]; scope: string }) {
         {!draft.chapter.context && !pq && <button onClick={() => setScreen('editor')}>+ Ajouter une question</button>}
       </section>
       {count > 0 && <><h2>Comment jouer ?</h2>
-      {(draft.source || draft.bank) && count > 0 && <div className="fg-note">
+      {listening && <p className="fg-note">Les questions d’écoute se jouent en quiz. La correction arrive après la dernière question du document.</p>}
+      {!listening && (draft.source || draft.bank) && count > 0 && <div className="fg-note">
         {missing >= 0 && <p>Pour jouer à Figaro, complète l’indice et l’explication de la question {missing + 1} ou lance le quiz.</p>}
         <details><summary>Compléter les questions pour Figaro</summary>
           {draft.questions.map((q, i) => <div key={i} className="fg-panel">
@@ -422,13 +432,13 @@ function Pilot({ chapters, scope }: { chapters: Chapter[]; scope: string }) {
       <div className="fg-cards">
         <button aria-pressed={kind === 'quiz'} onClick={() => setKind('quiz')}><Icon name="card" />
           <span>Quiz<small>{solo ? 'Une réponse par question.' : 'Révèle la réponse au tableau.'}</small></span></button>
-        <button disabled={!sizes.length || missing >= 0} aria-pressed={kind === 'figaro'} onClick={() => setKind('figaro')}><Icon name="mascot" />
+        <button disabled={listening || !sizes.length || missing >= 0} aria-pressed={kind === 'figaro'} onClick={() => setKind('figaro')}><Icon name="mascot" />
           <span>Figaro<small>{solo ? 'Défie le dragon.' : 'Unissez vos forces contre le dragon.'}</small></span></button>
       </div>
       <div className="fg-row">
         <button onClick={home}>Retour</button>
         <span>{kind === 'figaro' && (count < 3 ? 'Entraînement sans combat' : 'Manches · ' + sizes.join(' + '))}</span>
-        <button className="fg-primary" disabled={!count || checking || Boolean(issues.length && !confirmed) || (kind === 'figaro' && (!sizes.length || missing >= 0))} onClick={() => launch(draft)}>
+        <button className="fg-primary" disabled={!count || checking || Boolean(issues.length && !confirmed) || (kind === 'figaro' && (listening || !sizes.length || missing >= 0))} onClick={() => launch(draft)}>
           {kind === 'quiz' ? 'Lancer le quiz' : count < 3 ? 'Commencer l’entraînement' : 'Lancer Figaro'}
         </button>
       </div></>}

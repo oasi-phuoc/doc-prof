@@ -1,6 +1,7 @@
 import type { SavedFiche } from '@/fiches/recipe'
 import { distributeGrammar } from '@/fle/grammaire/questions'
 import { convertRecipe } from '../domain/convert'
+import { maxListensFor } from '../domain/listening'
 import { hash, canonicalJson, CONVERSION_VERSION } from '../domain/seeds'
 import type { Issue, Question as Original, Correction } from '../domain/types'
 import { invalidQuestion, labels, type Chapter, type Question } from './catalog'
@@ -30,12 +31,8 @@ function adapt(q: Original, correction?: Correction): Question | string {
   if (q.mode !== 'choice' || q.compatibility === 'teacher-led') {
     return 'Activité guidée à travailler avec l’enseignant.'
   }
-  if (q.audio || q.audioParts?.length || q.choices.some(c => c.audio)) {
-    return 'Écoute à conserver avec son groupe de questions.'
-  }
-  if (q.grammarImages?.length || q.images.length || q.phraseImages?.length || q.choices.some(c => c.image)) {
-    return 'Support illustré à vérifier dans la fiche.'
-  }
+  if (q.choices.some(c => c.audio)) return 'Propositions audio individuelles à travailler à part.'
+  if (q.grammarImages?.length || q.phraseImages?.length) return 'Support illustré à vérifier dans la fiche.'
   if (q.matchingGroup || q.wordClassification || q.wordBlank || q.words || q.oralSituation) {
     return 'Conserver les éléments liés dans l’atelier.'
   }
@@ -44,7 +41,11 @@ function adapt(q: Original, correction?: Correction): Question | string {
   const question: Question = {
     origin: { id: q.id, source: q.source },
     unit: q.title, prompt: q.prompt,
-    group: q.context ? q.source.page + '/' + q.source.block + '/' + hash(q.context) : undefined,
+    group: q.audioGrouping === 'individual' ? q.id : (q.audio || q.context)
+      ? q.source.page + '/' + q.source.block + '/' + hash(q.audio || q.context!) : undefined,
+    audio: q.audio, audioParts: q.audioParts, maxListens: maxListensFor([q]), transcript: correction.transcript,
+    images: q.images.length ? q.images : undefined,
+    choiceImages: q.choices.some(c => c.image) ? q.choices.map(c => c.image) : undefined,
     context: q.context, figure: q.figure, fractionFigure: q.fractionFigure, numberSequence: q.numberSequence,
     choices: q.choices.map(c => c.text), correct, hint: q.hints?.[0] ?? '',
     explanation: correction.text.trim() === q.choices[correct].text.trim() ? '' : correction.text,

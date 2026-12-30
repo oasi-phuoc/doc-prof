@@ -29,6 +29,7 @@ export type Game = {
   outcomes: Outcome[]
   results: Result[]
   effect: string
+  listens: number
 }
 
 // Les séries proposées sont indépendantes ou forment un seul cas indivisible
@@ -45,11 +46,12 @@ function initRound(size: number) {
 
 export function start(questions: Question[], kind: Kind, mode: Mode, revision = false): Game {
   if (!questions.length) throw Error('Sélectionnez au moins une question.')
+  if (kind === 'figaro' && questions.some(q => q.audio)) throw Error('Cette écoute demande une correction groupée en quiz.')
   const sizes = kind === 'figaro' && !revision ? seriesRounds(questions) : [questions.length]
   if (!sizes.length) throw Error('Le support ne peut pas être coupé entre deux manches.')
   return {
     mode, kind, questions, sizes, phase: 'question', round: 0, index: 0, results: [],
-    outcomes: [], effect: '', ...initRound(kind === 'quiz' || revision ? 0 : sizes[0]),
+    outcomes: [], effect: '', listens: 0, ...initRound(kind === 'quiz' || revision ? 0 : sizes[0]),
   }
 }
 
@@ -87,7 +89,7 @@ export function answer(g: Game, index: number | 'reveal'): Game {
   if (g.phase !== 'question' && g.phase !== 'hint') return g
   const question = g.questions[g.index]
   const board = g.kind === 'quiz' && g.mode === 'classe'
-  if (index === 'reveal' ? !board : board || !question.choices[index]) return g
+  if (index === 'reveal' ? !board : board || !Number.isInteger(index) || index < 0 || index >= question.choices.length) return g
   const correct = index === question.correct
   const retry = g.phase === 'hint'
   if (!correct && g.kind === 'figaro' && !retry) return { ...g, phase: 'hint' }
@@ -104,9 +106,12 @@ export function act(g: Game, move: Move) {
   return g.phase === 'choice' && active(g) ? resolve(g, move) : g
 }
 
-export function mark(g: Game) {
+export function mark(g: Game, index = g.index) {
   if (g.phase !== 'feedback' || g.results.at(-1)?.verdict !== 'observed') return g
-  const results = g.results.map((r, i) => i === g.index ? { ...r, review: !r.review } : r)
+  const current = g.questions[g.index]
+  if (sameAudio(g) || !g.results[index] ||
+    (index !== g.index && !(current.audio && current.group && current.group === g.results[index].question.group))) return g
+  const results = g.results.map((r, i) => i === index ? { ...r, review: !r.review } : r)
   return { ...g, results }
 }
 
@@ -116,7 +121,8 @@ export function advance(g: Game): Game {
   const next = endOfRound(g)
     ? { round: g.round + 1, ...initRound(g.sizes[g.round + 1]) }
     : { turn: g.turn + 1 }
-  return { ...g, ...next, phase: 'question', index: g.index + 1, effect: '' }
+  return { ...g, ...next, phase: 'question', index: g.index + 1, effect: '',
+    listens: sameAudio(g) ? g.listens : 0 }
 }
 
 export function summary(g: Game) {
@@ -167,4 +173,15 @@ export function seriesRounds(questions: Question[]) {
     }
   }
   return best ?? []
+}
+
+export function sameAudio(g: Game) {
+  const q = g.questions[g.index]
+  return Boolean(q.audio && q.group && q.group === g.questions[g.index + 1]?.group)
+}
+
+export function listen(g: Game): Game {
+  const q = g.questions[g.index]
+  if (!q.audio || g.phase !== 'question' || g.listens >= (q.maxListens ?? 10000)) return g
+  return { ...g, listens: g.listens + 1 }
 }

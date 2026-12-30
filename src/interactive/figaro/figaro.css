@@ -125,3 +125,6 @@
 .fg-document { white-space:pre-wrap }
 .fg-figure { justify-self:center; width:min(340px,100%) }
 .fg-figure svg { max-width:100%; height:auto }
+.fg-page .fg-picture { display: block; max-width: min(100%, 48rem); max-height: 21rem; object-fit: contain; margin: .5rem auto; }
+.fg-page .fg-choices .fg-picture { min-width: 0; max-width: calc(100% - 3.5rem); max-height: 11rem; }
+.fg-page .ci-audio audio { width: min(100%, 32rem); }

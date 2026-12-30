@@ -84,6 +84,19 @@ test('Chaque sous-thème FLE, chaque module de vérification EVA et chaque rubri
       for (const unit of branch.units) {
         const selection = { domain, topic:branch.topic, ids:[unit.id], seed:19 }
         const series = await prepareSelection(access,selection)
+        if (domain.startsWith('fle-')) {
+          const listening = await prepareSelection(access, { ...selection, listening: true })
+          assert.ok(listening.questions.length, domain + ' ' + unit.id)
+          const first = listening.questions[0]
+          assert.ok(first.audio && first.group)
+          assert.ok(require('node:fs').existsSync(root + '/public' + first.audio), first.audio)
+          for (const q of listening.questions) {
+            assert.equal(q.unit, unit.name)
+            assert.equal(q.audio, first.audio)
+            assert.equal(q.group, first.group)
+            assert.equal(q.maxListens, 2)
+          }
+        }
         if (domain === 'logistique-pq') {
           assert.equal(series.questions.length,0)
           assert.ok(series.tasks[0].criteria.length && series.tasks[0].context && series.tasks[0].model)
