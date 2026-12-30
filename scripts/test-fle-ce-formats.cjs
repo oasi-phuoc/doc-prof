@@ -35,8 +35,10 @@ const firstIndex = {
   entreprise:36,
   'a1-l10':39,
   cadeaux:39,
+  couleurs:39,
 }
 const topics = {
+  couleurs:/couleur|bleu|rouge|orange|jaune|vert|gris|brun|violet|rose|blanc|noir|doré|clair|foncé|beige/iu,
   cadeaux:/cadeau|offr|offe|anniversaire|surprise|paquet|fête|bon |bons |participe|remerc|présent|coffret|retrait|souvenir|mariage|naissance|bouquet|départ|donne|carte|bijou|bague|choi|maîtresse|ruban|achat|achèt|acheté|vente|dessin|achete/iu,
   'a1-l10':/essai|essay|taille|cabine|pointure|vêtement|pantalon|chemise|bottes|chaussure|pull|robe|jupe|veste|manteau|blouse|ceinture|gant|bonnet|tee-shirt|t-shirt|costume|chapeau|short|casque|kimono|maillot|tenue|tablier|fermeture/iu,
   entreprise:/entreprise|bâtiment|usine|magasin|garage|travail|employé|réunion|bureau|chef|direction|équipe|service|atelier|formation|emploi|stage|stagiaire|livraison|fournisseur|réception|personnel|dépôt|responsable|client|stock|badge|cantine|caisse|commande|entretien|directrice/iu,
