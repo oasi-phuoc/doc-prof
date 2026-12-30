@@ -73,12 +73,12 @@ for (const unit of units) {
     })
   }
 }
-for (const unit of ['salutations','identite','nationalites','metiers','descriptionLieu','portrait','caractere','dateInvitation','mois','saisons','heureInvitation','a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','voisinage','animaux','vieClasse','a1-l07','campus']) {
+for (const unit of ['salutations','identite','nationalites','metiers','descriptionLieu','portrait','caractere','dateInvitation','mois','saisons','heureInvitation','a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','voisinage','animaux','vieClasse','a1-l07','campus','materiel']) {
   const items=writtenChoices(unit,'PE')
   for(const genre of ['situation','mail','sms'])assert.ok(items.filter(item=>item.genre===genre).length>=10,unit+'/'+genre)
 }
 const {writingImage}=get('ecriture/a1/illustrations')
-for (const unit of ['vieClasse','a1-l07','campus']) {
+for (const unit of ['vieClasse','a1-l07','campus','materiel']) {
   const images=new Set()
   writtenChoices(unit,'PE').forEach(({title,genre},i)=>{
     if(genre!=='situation') return

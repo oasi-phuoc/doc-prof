@@ -3,7 +3,7 @@ import type { Ecrit } from '../bank'
 export const materiel: Ecrit[] = [
   [
     "Une feuille par personne",
-    "Le professeur te donne des feuilles. Chaque élève doit en prendre une pour écrire son prénom.",
+    "Le professeur vous donne des feuilles. Chaque élève doit en prendre une pour écrire son prénom.",
     "Il y a douze personnes dans la classe. Vous avez dix feuilles à distribuer. Chacun doit écrire son prénom en haut à droite de sa feuille.",
     "Laissez une consigne près de la pile. Dites combien de feuilles prendre et quoi écrire.",
     "Prenez une feuille chacun. Écrivez votre prénom.",
@@ -102,7 +102,7 @@ export const materiel: Ecrit[] = [
   ],
   [
     "La consigne du surligneur",
-    "Le professeur dit « Surlignez ». Tu veux savoir quels mots choisir.",
+    "Le professeur dit « Surlignez ». Vous voulez savoir quels mots choisir.",
     "Sur la feuille, les dates sont à marquer en jaune et les noms en vert. Amir a compris les couleurs mais il hésite entre les dates et les heures.",
     "Demandez au professeur ce que vous devez surligner.",
     "Quels mots est-ce que je dois surligner ?",
@@ -121,7 +121,7 @@ export const materiel: Ecrit[] = [
   [
     "Les étiquettes du cartable",
     "Vous préparez une étiquette avec votre prénom et le numéro de votre classe pour votre sac.",
-    "À la sortie, il y a plusieurs sacs noirs. Le tien a une poche bleue. Vous voulez faire une étiquette avec votre prénom et votre classe, sans écrire votre adresse.",
+    "À la sortie, il y a plusieurs sacs noirs. Le vôtre a une poche bleue. Vous voulez faire une étiquette avec votre prénom et votre classe, sans écrire votre adresse.",
     "Inventez un prénom et un numéro de classe. Écrivez les deux sur l’étiquette du sac.",
     "Sofia – classe 4.",
     "Préparez l’étiquette avec des informations inventées. Puis expliquez à une amie comment reconnaître votre sac parmi les autres.",

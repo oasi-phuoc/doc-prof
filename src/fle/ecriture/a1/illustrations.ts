@@ -38,6 +38,18 @@ const scenes: Record<string, Record<string, Illustration>> = {
     'Le silence à l’étage': ['lectures/a1/scenes/campus-18', 'Des étudiants lisent à des tables sur deux étages.'],
     'Une nouvelle salle de prière': ['parcours/a2-mot-couloir', 'Plusieurs portes donnent sur un couloir.'],
   },
+  materiel: {
+    'Une feuille par personne': ['parcours/a2-mot-feuille-de-papier', 'Une feuille de papier sans lignes.'],
+    'Le premier calcul de la page': ['lectures/a1/scenes/materiel-01', 'Deux élèves regardent un livre de maths et l’un écrit dans son cahier.'],
+    'Une panne d’encre': ['lexique/stylo', 'Un stylo à bille.'],
+    'Le classeur de Malika': ['lexique/classeur', 'Un classeur avec des feuilles de papier.'],
+    'Le mot à effacer': ['lexique/gomme', 'Une gomme à deux couleurs.'],
+    'Le sac pour la sortie': ['lexique/sac', 'Un sac à dos ouvert avec des crayons et des cahiers.'],
+    'Les photocopies du groupe': ['parcours/a2-mot-photocopie', 'Une feuille sort de la photocopieuse.'],
+    'La consigne du surligneur': ['parcours/a2-mot-surligneur', 'Un surligneur jaune et son capuchon.'],
+    'Le livre de prêt abîmé': ['lectures/a1/scenes/materiel-19', 'Une élève montre son livre à la bibliothécaire.'],
+    'La boîte des crayons cassés': ['lexique/crayon', 'Un crayon avec une pointe bien taillée.'],
+  },
 }
 
 export function writingImage(unit: string, title: string): Illustration | undefined {

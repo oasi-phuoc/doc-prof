@@ -1,4 +1,5 @@
 import { documents } from './lectures/support'
+import { identite } from './lectures/identite'
 import { salutations } from './lectures/salutations'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
@@ -73,6 +74,7 @@ function reply(id:string):Assignment {
 const selected=linked(readings,reading)
 const supplements:Record<string,Reading[]> = {
   salutations: documents('salutations',salutations),
+  identite: documents('identite',identite),
 }
 const readingList=(unit:string)=>selected(unit).concat(supplements[unit] ?? [])
 const writingList=linked(replies,reply)

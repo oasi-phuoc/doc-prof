@@ -7,7 +7,11 @@ export const readingFocus: Partial<Record<string,string[]>> = {
     "la destination et le billet demandé",
     "les informations sur le premier cours de Sara",
     "les salutations et le projet des deux amies",
-    "la demande de la cliente et la réponse du vendeur"
+    "la demande de la cliente et la réponse du vendeur",
+    "le lieu de l’accueil et ce que les élèves doivent dire",
+    "les mots d’Inès pour saluer les clients et son ami",
+    "le jour du cours et ce que Sami doit apporter",
+    "la ville où se trouve Ali et ce qu’il propose à Nina"
   ],
   "identite": [
     "le nom de Lina et l’erreur sur son badge",
