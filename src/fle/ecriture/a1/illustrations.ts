@@ -209,6 +209,25 @@ const scenes: Record<string, Record<string, Illustration>> = {
     'Une commande entre deux tailles': ['parcours/a2-mot-veste', 'Une veste avec une fermeture sur le devant.'],
     'Les bottes pour la pluie': ['lexique/chaussettes', 'Une paire de chaussettes épaisses.'],
   },
+  cadeaux: {
+    'Le cadeau de toute la classe': ['parcours/a2-mot-cadeau', 'Un cadeau emballé avec un ruban doré.'],
+    'Le porte-monnaie du marché': ['parcours/a2-mot-portefeuille', 'Un portefeuille avec une petite poche pour les pièces.'],
+    'La bague sans la bonne mesure': ['lexique/bague', 'Une bague avec une pierre verte.'],
+    'Un cadeau à lire': ['parcours/a2-mot-livre', 'Un livre à couverture bleue.'],
+    'Un colis qui part loin': ['parcours/a2-mot-casquette', 'Une casquette bleue.'],
+    'Une surprise sans achat': ['parcours/a2-mot-lac', 'Un lac au pied des montagnes.'],
+    'La carte du magasin': ['parcours/a2-mot-magasin', 'La vitrine d’une boutique.'],
+    'Le sac pour la piscine': ['lexique/sac-a-dos', 'Un sac à dos avec une poche sur le devant.'],
+    'Une invitation à la place des fleurs': ['lexique/petit-dejeuner', 'Du pain, un croissant et des boissons pour le petit déjeuner.'],
+    'Les cadeaux des jumeaux': ['parcours/a2-mot-puzzle', 'Un puzzle avec des pièces à assembler.'],
+    'Une collecte discrète': ['vocabulaire/bebe', 'Un bébé dort sur un petit matelas.'],
+    'Le cadeau à fabriquer': ['lexique/montagne', 'Des montagnes avec de la neige au sommet.'],
+    'Le reçu dans le sac': ['parcours/a2-mot-chemise', 'Une chemise à rayures.'],
+    'Les fleurs de la voisine': ['lexique/chat', 'Un chat tigré assis.'],
+    'Une commande à partager': ['parcours/a2-mot-colis', 'Un colis emballé avec une ficelle.'],
+    'Le choix du parfum': ['parcours/a2-mot-savon', 'Un savon dans une coupelle.'],
+    'Une boîte à souvenirs': ['parcours/a2-mot-carton', 'Une boîte en carton ouverte.'],
+  },
 }
 
 export function writingImage(unit: string, title: string): Illustration | undefined {

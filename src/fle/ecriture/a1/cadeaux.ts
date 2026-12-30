@@ -102,7 +102,7 @@ export const cadeaux: Ecrit[] = [
   ],
   [
     "Un dessin gravé",
-    "Tu offres un bracelet. Tu veux faire écrire « Mila » dessus.",
+    "Vous offrez un bracelet. Vous voulez faire écrire « Mila » dessus.",
     "L’atelier peut écrire un prénom ou une date sur le bracelet. Chaque inscription coûte 6 francs. Vous avez 8 francs pour ce travail. Vous préférez le prénom Mila.",
     "Donnez à l’atelier le prénom exact à écrire sur le bijou.",
     "Sur le bracelet, écrivez « Mila », s’il vous plaît.",
