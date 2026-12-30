@@ -112,8 +112,8 @@ html.has-page-border .worksheet-sheet[data-worksheet-domain^="fle-"]::before {
 .is-fle-page .fle-dossier[data-step="theorie"] :is(.fd-table,.fg-forms) b { color:var(--fle-ink); font-weight:700; }
 
 .is-fle-page .fle-sheet-content .fle-activity :is(.va-lines,.va-voice,.va-copy,.va-match,.va-dictation,.va-situations,.va-pictures,
- .gs-order,.gs-subjects,.gs-exchanges,.fd-identity-lines,.fd-good-forms,.fd-etre,.fd-questions,.fq-list) {
-  align-content:start; flex:none; row-gap:var(--fle-question-padding); padding-top:var(--fle-question-padding);
+ .gs-order,.gs-subjects,.gs-exchanges,.gs-copy,.fle-pictures,.fd-choices-list + .fd-cards,.ft-grid,.ft-connect,.fd-identity-lines,.fd-good-forms,.fd-etre,.fd-questions,.fq-list) {
+  align-content:start; flex:none; row-gap:var(--fle-question-padding); padding-bottom:var(--fle-question-padding);
 }
 .is-fle-page .fle-activity .gs-order > div { padding-top:0; }
 .is-fle-page .fle-training section[data-format] > .fle-instruction { margin-bottom:0; }
@@ -124,9 +124,9 @@ html.has-page-border .worksheet-sheet[data-worksheet-domain^="fle-"]::before {
 .is-fle-page .fle-activity .phrase-write-line { min-height:var(--fle-writing-space,10mm); border-bottom-style:solid; }
 .is-fle-page .fle-activity .fd-word-choices { justify-content:center; margin-bottom:0; }
 .is-fle-page .fle-activity .fd-word-choices > span { text-align:center; }
-.is-fle-page .fle-training[data-step="grammaire"] section[data-format] > :is(.ft-line,.ft-production,.ft-transformation,.ft-pair) { margin-top:var(--fle-question-padding); }
+.is-fle-page .fle-sheet-content .fle-training section[data-format] > :is(.ft-line,.ft-production,.ft-transformation,.ft-pair) { margin-block:0 var(--fle-question-padding); }
 .is-fle-page .va-sheet section[data-format] { gap:0; }
-.is-fle-page .va-sheet .va-story { margin-top:var(--fle-question-padding); }
+.is-fle-page .va-sheet .va-story { margin-bottom:var(--fle-question-padding); }
 
 /* Une seule zone de titre, avec les commandes près du libellé. */
 .is-fle-page .fle-heading .exercise-heading-title-row h3 { flex:0 1 auto; font-size:calc(16pt * var(--app-font-scale,1)); }
@@ -135,22 +135,26 @@ html.has-page-border .worksheet-sheet[data-worksheet-domain^="fle-"]::before {
 
 /* Espacement de consigne indépendant du réglage entre les questions. */
 .is-fle-page .fle-sheet-content .fle-activity { --fle-space:25px; }
-.is-fle-page .fle-sheet-content .fle-activity :is(.fle-instruction,.fle-instruction + *) { margin-block:0; }
-.is-fle-page .fle-sheet-content .fle-activity .fle-instruction { padding-bottom:var(--fle-space); }
-.is-fle-page .fle-sheet-content .fle-activity .fle-instruction + * { padding-top:0; }
+.is-fle-page .fle-sheet-content .fle-activity .fle-instruction { margin-block:0; padding-bottom:var(--fle-space); }
+.is-fle-page .fle-sheet-content .fle-activity .fle-instruction + * { margin-top:0; padding-top:0; }
 .is-fle-page .fle-sheet-content .fle-activity:has(> .fle-instruction) { row-gap:0; }
 .is-fle-page .fle-sheet-content .fle-activity:has(> .fle-instruction) > :not(.fle-instruction) + * { margin-top:3mm; }
-.is-fle-page .fle-sheet-content .fle-activity :is(.fle-line,.fd-write,.fq-write,.phrase-write-line):not(:last-child) { margin-bottom:var(--fle-space); }
-.is-fle-page .fle-sheet-content .fle-activity :is(.fq-list,.fd-questions,.gs-order,.va-lines,.fd-identity-lines,.fd-etre):has(.fle-line,.fd-write,.fq-write,.phrase-write-line) {
-  row-gap:max(var(--fle-space),var(--fle-question-padding));
+/* Espacer les questions entières, jamais les traits d’une même réponse. */
+.is-fle-page .fle-sheet-content .fle-training .ft-connect { display:grid; }
+.is-fle-page .fle-sheet-content .fle-activity :is(.fle-try,.fle-label-line,.health-gap,.health-reply,.fd-practice,section[data-case]),
+.is-fle-page .fle-sheet-content .fle-b1[data-step="practice"] section > div,
+.is-fle-page .fle-sheet-content .fle-encounter > section:has(> .fle-options, > [aria-hidden="true"]) {
+  margin-block:0 var(--fle-question-padding);
 }
-/* Sur plusieurs traits consécutifs, l’espace de 25 px fait partie
-   de la hauteur d’écriture et ne doit pas la doubler. */
-.is-fle-page .fle-sheet-content .fle-activity .fle-line + .fle-line { height:max(3mm,calc(var(--fle-writing-space) - var(--fle-space))); }
+.is-fle-page .fle-sheet-content .fle-activity:has(> .fd-practice, > section[data-case]),
+.is-fle-page .fle-sheet-content .fle-b1[data-step="practice"] { row-gap:0; }
+.is-fle-page .fle-sheet-content .fle-activity:has(> .fle-instruction) > :not(.fle-instruction) + :is(.gs-fill,section[data-case]) { margin-top:0; }
+.is-fle-page .fle-sheet-content .fle-activity :is(.gs-check,[data-format="29"]) tbody td { padding-bottom:var(--fle-question-padding); }
+.is-fle-page .fle-sheet-content .fle-activity .gs-match > div + div { gap:var(--fle-question-padding); justify-content:center; padding-bottom:var(--fle-question-padding); }
+.is-fle-page .fle-sheet-content .fle-activity .gs-fill { margin-block:0 var(--fle-question-padding); }
 .is-fle-page[data-fle-suite] .fle-activity:has(> .fq-list) > :not(.fq-list) { display:none; }
 .is-fle-page[data-fle-suite] .fle-sheet-content .fle-activity .fq-list { padding-top:0; margin-top:0; }
 .fq-list { position:relative; }
-.fq-list .fq-more { position:absolute; bottom:22px; width:100%; height:0; }
 .a4-frame .is-fle-page .fq-list .tcf-question-page-chip { top:0; transform:none; }
 
 /* Images à l’écoute : trois colonnes. Répartir la hauteur restante en
@@ -173,3 +177,9 @@ html.has-page-border .worksheet-sheet[data-worksheet-domain^="fle-"]::before {
 .fle-activity .gs-choices:is([data-count="2"],[data-count="4"]) { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .fle-activity .gs-choices:is([data-count="6"],[data-count="12"]) { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .fle-activity .gs-choices[data-count="8"] { grid-template-columns:repeat(4,minmax(0,1fr)); }
+
+/* Les banques de grammaire intégrées au FLE utilisent la grille générale. */
+.worksheet-sheet[data-worksheet-domain^="fle-"] .sheet-body .exercise-block .exercise-grid {
+  row-gap:var(--worksheet-question-padding,25px);
+  padding-bottom:var(--worksheet-question-padding,25px);
+}

@@ -18,7 +18,8 @@ function Response({ correction, text, lines }: { correction: boolean, text: stri
     <div>{Array.from({ length: lines }, (_, i) => <div className="fle-line" key={i}/>)}</div>
 }
 
-export function LessonPage({ activity, correction, draw, batch,practice }: {
+export function LessonPage({ activity, correction, draw, batch,practice, support }: {
+  support?:'only'|'after'
   practice?:import('../comprehension/questions').Picked
   batch?: import('../grammaire/questions').GrammarBatch
   activity: Extract<FleActivity, { kind: 'b1' }>, correction: boolean, draw?: number
@@ -51,20 +52,27 @@ export function LessonPage({ activity, correction, draw, batch,practice }: {
         {expressions.map(([term, meaning]) => <p className="fd-note" key={term}><b>{term}</b><br/>{meaning}</p>)}
         <p><b>Choisissez</b> une image. <b>Utilisez</b> une expression pour parler de cette image.</p>
       </>
-      case 'practice': return <>
-        <WordCards list={list} words={list} exercise correction={correction}/>
-        <section><h3>Retrouvez les deux expressions</h3>
-          {expressions.slice().reverse().map(([term, meaning]) => <div key={term}>
-            <p>{meaning}</p><Response text={term} lines={1} correction={correction}/>
-          </div>)}</section>
-      </>
+      case 'practice': {
+        const start=batch?.offset??0
+        const end=batch ? start+batch.length : list.length+expressions.length
+        const prompts=expressions.slice().reverse().slice(Math.max(0,start-list.length),Math.max(0,end-list.length))
+        return <>
+          {start<list.length && <WordCards range={batch} list={list} words={list} exercise correction={correction}/>}
+          {prompts.length>0 && <section><h3>Retrouvez les expressions</h3>
+            {prompts.map(([term, meaning]) => <div key={term}>
+              <p>{meaning}</p><Response text={term} lines={1} correction={correction}/>
+            </div>)}</section>}
+        </>
+      }
       case 'point': {
         const [name, rule, phrase, answer, example] = points[activity.index]
+        const intro=!batch?.offset && support!=='after'
+        const last=!batch || batch.offset+batch.length===batch.total
         const bank = draw != null && situationBanks.get(activity.topic.slice(4) + '-' + (activity.index + 1))
         return <>
-          {!batch?.offset && <p className="fle-instruction"><b>Lisez</b> la règle et <b>observez</b> l’exemple.</p>}
+          {intro && <p className="fle-instruction"><b>Lisez</b> la règle et <b>observez</b> l’exemple.</p>}
           <h2>{name}</h2>
-          {!batch?.offset && <section><h3>Observez</h3>
+          {intro && <section><h3>Observez</h3>
             <div className="fle-dossier-scene">
               <Scene topic={activity.topic} kind={`grammaire-${activity.index+1}`}/>
               <p className="fd-note">
@@ -72,8 +80,8 @@ export function LessonPage({ activity, correction, draw, batch,practice }: {
               </p>
             </div>
           </section>}
-          <section><h3>À retenir</h3><p>{bank ? bank.rule : rule}</p></section>
-          {bank ? <>
+          {intro && <section><h3>À retenir</h3><p>{bank ? bank.rule : rule}</p></section>}
+          {support==='only' ? null : bank ? <>
             <p className="fle-instruction"><b>Lisez</b> la question. <b>Choisissez</b> la bonne forme pour la réponse.</p>
             <Practice practice={practice} bank={bank} batch={batch} draw={draw!} correction={correction} story/>
           </> : <>
@@ -83,7 +91,7 @@ export function LessonPage({ activity, correction, draw, batch,practice }: {
             <p><b>Reprenez</b> la phrase. <b>Changez</b> un détail. <b>Expliquez</b> votre choix à une autre personne.</p>
             <Response correction={correction} text="Accepter une autre phrase qui respecte la règle et garde un sens." lines={4}/></section>
           </>}
-          <p className="b1-check">□ Je peux expliquer la règle avec mes mots.</p>
+          {last && support!=='only' && <p className="b1-check">□ Je peux expliquer la règle avec mes mots.</p>}
         </>
       }
       case 'task': return <>

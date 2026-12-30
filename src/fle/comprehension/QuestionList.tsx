@@ -204,7 +204,7 @@ export function FleQuestion({q,slot,number,correction}:{q:Question,slot:number,n
   const stacked=choices.some(c=>c.text.length>32) && !image
   return <section className="fq-question" data-format={active} data-question-slot={slot}>
     {controls?.toggleBreak && !correction && number!=null && number>1 &&
-      <QuestionPageBreak question={number} active={number===1+(controls.questionStart??0)}
+      <QuestionPageBreak question={number} active={!!controls.manualStart && number===1+(controls.questionStart??0)}
         onClick={()=>controls.toggleBreak!(number)}/>}
     {controls?.change && !correction && <TcfFormMarginIcons active={active} filled={filled} imagePossible={!!q.images}
       layout="cadre" onSelect={form=>controls.change!(index,form)}/>}
@@ -227,13 +227,11 @@ export function FleQuestions({pool,selection,correction,order}:{
   pool:Pool,selection?:Picked,correction:boolean,order?:number[]
 }) {
   const controls=useContext(FleForms)
+  if (controls?.support==='only') return null
   const start=controls?.questionStart??0
   const ids=order??picked(pool,selection)
   const edits=selection?.key===pool.key ? selection.edits : undefined
   return <div className="fq-list">{ids.map((i,n)=><FleQuestion key={i} slot={i} number={start+n+1}
     correction={correction} q={editedQuestion(pool.questions[i],edits?.[i])}/>)}
-    {controls?.truncated && controls.toggleBreak && !correction && <div className="no-print fq-more">
-      <QuestionPageBreak question={start+ids.length+1} active={false} onClick={()=>controls.toggleBreak!(start+ids.length+1)}/>
-    </div>}
   </div>
 }

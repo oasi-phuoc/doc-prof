@@ -28,7 +28,7 @@ function wrong(word:string) {
   const i = [...word].findIndex((x,i) => i > 0 && word[i-1] !== x)
   return word.slice(0,i-1) + word[i] + word[i-1] + word.slice(i+1)
 }
-export function Vocabulary({id, cards, correction, hints, draw,selected}: ExerciseProps & {cards:ExtraCard[],selected?:boolean}) {
+export function Vocabulary({id, cards, correction, hints, draw,selected,offset=0}: ExerciseProps & {cards:ExtraCard[],selected?:boolean,offset?:number}) {
   const rows = selected ? cards : ordered(cards,draw)
   const other = mix(rows, draw + id)
   const key = (text:string) => correction ? text : undefined
@@ -39,14 +39,14 @@ export function Vocabulary({id, cards, correction, hints, draw,selected}: Exerci
     const odd = cards[2]
     return <>{models(other.map(c => c.label))}<Line answer={key(odd.label + ' (' + initial(odd) + ')')}>Intrus</Line></>
   }
-  if (id === 20) return <>{models(rows.map(c => c.label.replaceAll(' ','')))}{names.map((name,i) => <Line key={i} answer={key(name)}><b className="fle-num">{i+1}.</b></Line>)}</>
+  if (id === 20) return <>{models(rows.map(c => c.label.replaceAll(' ','')))}{names.map((name,i) => <Line key={i} answer={key(name)}><b className="fle-num">{offset+i+1}.</b></Line>)}</>
   if (id === 44 || id === 45) return <>
     {id === 44 && models(names)}
-    {names.map((name,i) => <Line key={i} answer={key(name)}><b className="fle-num">{i+1}.</b></Line>)}
+    {names.map((name,i) => <Line key={i} answer={key(name)}><b className="fle-num">{offset+i+1}.</b></Line>)}
   </>
   if (id === 49) return <>
-    <p className="ft-text">{blankLines(rows.map((c,i) => c.phrase!.replace('~','('+ (i+1) +') ________')).join(' '))}</p>
-    {rows.map((c,i) => <Line key={i} answer={key(c.bare)}><b className="fle-num">{i+1}.</b></Line>)}
+    <p className="ft-text">{blankLines(rows.map((c,i) => c.phrase!.replace('~','('+ (offset+i+1) +') ________')).join(' '))}</p>
+    {rows.map((c,i) => <Line key={i} answer={key(c.bare)}><b className="fle-num">{offset+i+1}.</b></Line>)}
   </>
   if (id === 50) return <>
     {['Je reconnais les images.', 'Je comprends les mots.', 'Je peux les écrire.', 'Je les utilise dans une phrase.'].map(q =>
@@ -58,7 +58,7 @@ export function Vocabulary({id, cards, correction, hints, draw,selected}: Exerci
     {id === 46 && correction && models(other.map(numbered))}
     <div className="ft-grid">{rows.map((c,i) => {
       const distractor = rows[(i+1)%rows.length]
-      const exact = (i+draw)%3 === 1
+      const exact = (offset+i+draw)%3 === 1
       return <figure key={i}><div>
         {imageOf(c,i)}
       </div>
@@ -72,7 +72,7 @@ export function Vocabulary({id, cards, correction, hints, draw,selected}: Exerci
   if ([7,9,15,16].includes(id)) return <div className="ft-connect">{rows.map((c,i) => {
     const b = other[i]
     return <div key={i}>
-      <span><b className="fle-num">{i+1}.</b> {id === 9 ? key(c.label) || <span className="fle-blank"/> : id === 16 ? c.parts[0] : c.label}</span>
+      <span><b className="fle-num">{offset+i+1}.</b> {id === 9 ? key(c.label) || <span className="fle-blank"/> : id === 16 ? c.parts[0] : c.label}</span>
       <b>{key(letter(other.indexOf(c))) || '•　　　•'}</b>
       <span><b className="fle-num">{letter(i)}.</b> {id === 15 ? b.gloss : id === 16 ? b.parts.slice(1).join(b.bare.includes(' ') ? ' ' : '') : imageOf(b,i)}</span>
     </div>
@@ -81,7 +81,7 @@ export function Vocabulary({id, cards, correction, hints, draw,selected}: Exerci
     {hints && [11,12,17,21,22,23,36,37].includes(id) && models(other.map(c => c.bare))}
     {rows.map((c,i) => {
       const { bare, label, parts, pair } = c
-      const salt = draw + i + id
+      const salt = draw + offset + i + id
       const text = c.phrase?.replace('~',bare) || ''
       let prompt: ReactNode
       let answer = bare
@@ -121,7 +121,7 @@ export function Vocabulary({id, cards, correction, hints, draw,selected}: Exerci
         prompt=id===30?'_____ '+c.bare:id===35?c.custom[0]:undefined
         answer=c.custom[1]
       }
-      return <Line key={i} answer={key(answer)} long={[39,40].includes(id)}><b className="fle-num">{i+1}.</b> {typeof prompt==='string' ? blankLines(prompt) : prompt}</Line>
+      return <Line key={i} answer={key(answer)} long={[39,40].includes(id)}><b className="fle-num">{offset+i+1}.</b> {typeof prompt==='string' ? blankLines(prompt) : prompt}</Line>
     })}
   </>
 }

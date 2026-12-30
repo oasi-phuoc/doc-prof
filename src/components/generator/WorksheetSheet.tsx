@@ -480,13 +480,15 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
     const formStart = offset * 32
     const guide = isFleGuide(page)
     const questionStart=blocks[0]?.fleQuestionStart??0
+    const support=blocks[0]?.fleSupport
+    const suite=questionStart>0 || support==='after'
     const skill=dossier && !dossier.cardSide && !dossier.options.fide && ['CO','CE','PO','PE'].includes(dossier.part)
-    const number = page.fleNumbering ?? (skill ? {title:dossierParts[dossier.part]+(questionStart?' · suite':''),exercises:undefined} : undefined)
-    const track=!questionStart && skill && dossier.part==='CO' && !dossier.options.coMode && activity.lesson!=='B1' && dossier.unit!=='salutations'
+    const number = page.fleNumbering ?? (skill ? {title:dossierParts[dossier.part]+(suite?' · suite':''),exercises:undefined} : undefined)
+    const track=!suite && skill && dossier.part==='CO' && !dossier.options.coMode && activity.lesson!=='B1' && dossier.unit!=='salutations'
       ? supportCO(dossier.unit,dossier.options.track) : undefined
-    const audioCode=!questionStart && skill && dossier.part==='CO' && dossier.options.coMode
+    const audioCode=!suite && skill && dossier.part==='CO' && dossier.options.coMode
       ? listeningCode(dossier.unit,dossier.options)
-      : !questionStart && skill && dossier.part==='CO' && dossier.unit==='salutations'
+      : !suite && skill && dossier.part==='CO' && dossier.unit==='salutations'
       ? listeningSet(dossier.options.draw).selection : track?.src ? comprehension(track.src).code : undefined
     const refreshLabel = dossier ? 'Actualiser · ' + dossierParts[dossier.part] : flePage.encounter?.exercise === 'task' ? 'Renouveler les quatre pages de la situation' : 'Renouveler la fiche'
     const vocabularyTitle = dossier?.part==='lexique' && !dossier.map && dossier.options.view!=='explanation'
@@ -508,21 +510,20 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
           {audioCode && <Ecoute key={audioCode} src={groupUrl(audioCode)} selection={audioCode} label="Compréhension orale"/>}
         </div>
       </div>
-    const identityContinuation = dossier?.unit==='identite' && dossier.part==='grammaire' && (dossier.grammarBatch?.offset ?? 0)>0
-    const heading = identityContinuation || dossier?.options.fide ? undefined : renderHeading(source)
+    const heading = dossier?.options.fide ? undefined : renderHeading(source)
     const widthFor = (block:WorksheetBlock) => block.answerLineAutoWidth ? '100%'
       : block.answerLineWidthPx != null ? String(block.answerLineWidthPx)+'px' : undefined
     const lineWidth = !pairedLesson ? widthFor(blocks[0]) : undefined
     return <Root style={{...customStyles,'--worksheet-answer-line-width':lineWidth,
-      '--fle-question-padding':(blocks[0]?.questionPaddingPx ?? flePadding(dossier?.options))+'px'} as CSSProperties}
-      data-fle-suite={questionStart || undefined} data-answer-line-sizing={lineWidth ? 'fixed' : undefined} className={rootClass + ' is-fle-page' + (guide ? ' is-fle-guide' : '')} data-worksheet-domain={page.domain}
+      '--fle-question-padding':flePadding(blocks[0]?.questionPaddingPx)+'px'} as CSSProperties}
+      data-fle-suite={suite || undefined} data-answer-line-sizing={lineWidth ? 'fixed' : undefined} className={rootClass + ' is-fle-page' + (guide ? ' is-fle-guide' : '')} data-worksheet-domain={page.domain}
       data-worksheet-config={page.configIndex} data-worksheet-questions={1} data-worksheet-continuation={page.isContinuation || undefined}>
       {!guide && showHeader && <InstitutionalDocumentHeader config={institutional} evalMode={evalMode}
         totalPoints={evalMode ? documentTotalPoints : undefined} fallbackTitle={lessonTitle}/>}
       {!vocabularyTitle && heading}
       <FleForms.Provider value={{
         modes:blocks[0]?.tcfFormModes ?? page.tcfFormModes, start:formStart,
-        questionStart, truncated:!!blocks[0]?.fleQuestionLimit,
+        questionStart, support, manualStart:blocks[0]?.tcfQuestionPageBreakBefore?.includes(questionStart+1),
         toggleBreak:interactiveTcfPageBreaks && actions.onToggleTcfPageBreak && (skill || flePage.encounter)
           ? before=>actions.onToggleTcfPageBreak!(0,source,before) : undefined,
         change:interactiveTcfOptions && actions.onSelectTcfForm
@@ -539,7 +540,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
           const block=blocks[index]
           const width=widthFor(block)
           return <div key={index} style={{'--worksheet-answer-line-width':width,
-            '--fle-question-padding':(block.questionPaddingPx ?? flePadding(face.options))+'px'} as CSSProperties}
+            '--fle-question-padding':flePadding(block.questionPaddingPx)+'px'} as CSSProperties}
             data-answer-line-sizing={width ? 'fixed' : undefined}>
             {index===1 && renderHeading(block.sourceBlockIndex ?? 1,'Exercice '+number?.exercises?.[1])}
             <Dossier lesson={pairedLesson} face={face} correction={mode==='answers'}/>
@@ -548,9 +549,9 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
       </article> : dossier && (dossier.options.scenario != null || dossier.unit==='salutations' && dossier.part==='CE') && ['CE','PO','PE'].includes(dossier.part)
         ? <ScenarioPage face={dossier} level={activity.lesson === 'B1' ? 'B1' : activity.lesson.level} correction={mode === 'answers'}/>
         : dossier?.part === 'PO' && activity.lesson === 'B1' ? <RolePlayPage face={dossier} correction={mode === 'answers'}/>
-        : activity.kind === 'b1' ? <LessonPage practice={dossier?.options.practice} activity={activity} batch={dossier?.grammarBatch} correction={mode === 'answers'}
+        : activity.kind === 'b1' ? <LessonPage support={support} practice={dossier?.options.practice} activity={activity} batch={dossier?.grammarBatch ?? blocks[0]?.flePracticeRange} correction={mode === 'answers'}
             draw={dossier?.options.grammarRevision ? dossier.options.draw ?? flePage.variant : undefined}/>
-        : flePage.dossier && activity.lesson !== 'B1' ? <Dossier audioInHeading={!!audioCode || !!questionStart} lexiconHeading={vocabularyTitle ? heading : undefined} exerciseNumbers={number?.exercises} lesson={activity.lesson} face={flePage.dossier} correction={mode === 'answers'}/>
+        : flePage.dossier && activity.lesson !== 'B1' ? <Dossier audioInHeading={!!audioCode || suite} lexiconHeading={vocabularyTitle ? heading : undefined} exerciseNumbers={number?.exercises} lesson={activity.lesson} face={flePage.dossier} correction={mode === 'answers'}/>
         : flePage.encounter ? <EncounterPage draw={flePage.encounter} correction={mode === 'answers'}/>
         : activity.kind === 'page' && activity.greeting ? <Salutations page={activity.greeting} correction={mode==='answers'}/>
         : activity.kind === 'page' && <FlePage lesson={activity.lesson} sheet={activity.sheet} page={activity.page}
@@ -713,7 +714,7 @@ const WorksheetExercise = memo(function WorksheetExercise({
     '--inline-blank-px': blankPx == null ? undefined : `${blankPx}px`,
     '--tcf-blank-inline-px': peBlank == null ? undefined : `${peBlank}px`,
     '--question-gap': block.questionGapPx == null ? undefined : `${block.questionGapPx}px`,
-    '--worksheet-question-padding': block.questionPaddingPx ? `${block.questionPaddingPx}px` : undefined,
+    '--worksheet-question-padding': block.questionPaddingPx != null ? `${block.questionPaddingPx}px` : undefined,
     '--mark-letter-rows': markWords ? Math.ceil(markWords / markColumns) : undefined,
     '--mark-letter-columns': markWords ? markColumns : undefined,
     '--case-board-row-extra': caseBoardExtra ? `${caseBoardExtra}px` : undefined,

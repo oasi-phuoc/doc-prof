@@ -1,3 +1,4 @@
+import { ordered } from '../dossier/worksheet'
 import { additionalPractice } from './additional-practice'
 import { IdentityTraining } from '../grammaire/ExercicesIdentite'
 import { Consigne } from './Consigne'
@@ -28,16 +29,21 @@ export function TrainingPage({face, correction, chapter, words, exerciseNumbers}
       const props = {id, correction, draw:face.options.draw ?? 0, hints}
       const saved=face.options.practice
       const bank=!grammar && saved && additionalPractice(face.unit,cards,id,face.options.training!,props.draw,saved.initialCount)
-      const count=face.vocabularyBatch?.length ?? quantity
-      const chosen=bank && bank.select(saved).slice(0,count)
-      const sets=grammar ? [] : chosen ? id===13?chosen:[chosen.flat()] : batches(cards,id,count)
+      const range=face.vocabularyBatch
+      const offset=range?.offset ?? 0
+      const end=range ? offset+range.length : quantity
+      const chosen=bank && bank.select(saved)
+      const groups=grammar ? [] : chosen ? id===13?chosen:[chosen.flat()] : batches(cards,id,quantity)
       const shared=!grammar && (id===3 || id===38)
+      // Tirer une fois pour toute la série, puis prélever la tranche de la feuille.
+      const sets=id===13 ? groups.slice(offset,end) : groups.map(group=>
+        (chosen || shared ? group : ordered(group,props.draw)).slice(offset,end))
       return <section key={id} className={shared?'va-sheet':undefined} data-format={id} style={face.grammarBatch ? {counterReset:'question '+face.grammarBatch.offset} : undefined}>
         <Consigne number={i ? exerciseNumbers?.[i] : undefined} text={titles.find(t => t.id === id)?.title ?? ''}/>
         {grammar ? <Grammar practice={face.options.practice} {...props} batch={face.grammarBatch} start={face.options.grammarOffset} quantity={quantity} chapter={chapter} unit={face.unit} revision={face.options.grammarRevision}/>
           : shared ? <VocabularyExercise {...props} face={face} offset={face.vocabularyBatch?.offset ?? 0} cards={sets[batch] ?? sets[0] ?? []}/>
-          : id===13 ? sets.map((group,j)=><Vocabulary selected={!!chosen} {...props} key={j} cards={group}/>)
-          : <Vocabulary selected={!!chosen} {...props} cards={sets[batch] ?? sets[0]}/>}
+          : id===13 ? sets.map((group,j)=><Vocabulary selected offset={offset} {...props} key={j} cards={group}/>)
+          : <Vocabulary selected offset={offset} {...props} cards={sets[batch] ?? sets[0]}/>}
       </section>
     })}
   </article>
