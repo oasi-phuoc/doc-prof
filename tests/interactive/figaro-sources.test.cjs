@@ -144,6 +144,11 @@ test('Chaque sous-thème FLE, chaque module de vérification EVA et chaque rubri
     ids:['log-afp-307-verification','log-afp-308-verification'] }
   const pair = await prepareSelection(access,both)
   assert.equal(pair.questions.length,12)
+  const partial = await prepareSelection(access,{ ...both,limit:5 })
+  assert.deepEqual(partial.questions,[...pair.questions.slice(0,3),...pair.questions.slice(6,8)])
+  assert.deepEqual(partial.questions,(await prepareSelection(access,partial.bank)).questions)
+  await assert.rejects(prepareSelection(access,{...both,limit:1}))
+  await assert.rejects(prepareSelection(access,{...both,limit:13}))
   const one = await prepareSelection(access,{ ...both, ids:both.ids.slice(1) })
   assert.deepEqual(one.questions,pair.questions.slice(6))
   assert.throws(() => selectedUnits(access,{ ...both,ids:['log-cfc-307-verification'] }))

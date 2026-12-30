@@ -23,16 +23,17 @@ import type { Issue } from '../domain/types'
 import { newPoolEntry, POOL_TYPES } from '../pools/config'
 import { invalidQuestion, type Chapter, type Question } from './catalog'
 import { allows, inventory, labels, type Access, type Subject } from './policy'
+import { distribute, selectedSize, type Distribution } from './quantity'
 import { copyWorksheet } from './worksheet'
 import type { FicheRecipe } from '@/fiches/recipe'
 
 export type EvaKind = 'verification' | 'situation' | 'maths'
 type Unit = { id: string; name: string; page?: PageConfig; task?: Task; year?: number }
 type Branch = { domain: Subject; topic: string; name: string; units: Unit[] }
-export type Selection = { domain: Subject; topic: string; ids: string[]; seed: number; decisions?: boolean; listening?: boolean; evaKinds?: EvaKind[] }
+export type Selection = { domain: Subject; topic: string; ids: string[]; seed: number; decisions?: boolean; listening?: boolean; evaKinds?: EvaKind[]; limit?: number }
 export type BankCopy = {
   title: string; chapter: Chapter; questions: Question[]; tasks: Task[]; issues: Issue[]
-  ids: string[]; origin: 'bank'; bank: Selection
+  ids: string[]; origin: 'bank'; bank: Selection; distribution: Distribution
 }
 
 export function branches(access: Access, domain: Subject): Branch[] {
@@ -192,7 +193,11 @@ export function selectedUnits(access: Access, { domain, topic, ids }: Selection)
 }
 
 export async function prepareSelection(access: Access, selection: Selection): Promise<BankCopy> {
-  const { domain, seed, ids, topic } = selection
+  const { domain, seed, ids, topic, limit } = selection
+  if (!Array.isArray(ids) || !Number.isSafeInteger(seed) || seed < 0 || seed > 0xffffffff ||
+    (limit !== undefined && (domain === 'logistique-pq' || !Number.isSafeInteger(limit) || limit < 1))) {
+    throw Error('Sélection invalide.')
+  }
   const { branch, units } = selectedUnits(access, selection)
   const evaKinds = new Set(selection.evaKinds ?? ['verification'])
   if (!evaKinds.size || [...evaKinds].some(k => !['verification', 'maths', 'situation'].includes(k))) {
@@ -207,7 +212,9 @@ export async function prepareSelection(access: Access, selection: Selection): Pr
   const audio = new Set<string>()
   let context: string | undefined
   if (selection.decisions && (domain !== 'logistique-pq' || !units[0].task || selection.listening)) throw Error('Mission inaccessible.')
+  const offsets: number[] = []
   for (const unit of units) {
+    offsets.push(questions.length)
     if (unit.task) {
       tasks.push(unit.task)
       if (selection.decisions) {
@@ -253,6 +260,10 @@ export async function prepareSelection(access: Access, selection: Selection): Pr
     for (const t of copy.tasks) tasks.push({ ...t, unit: unit.name + ' · ' + t.unit })
     issues.push(...copy.source.issues.map(issue => ({ ...issue, source: unit.name + ' · ' + issue.source })))
   }
-  return { origin: 'bank', title, chapter: { domain, topic, name, units: [], context }, ids,
-    questions, tasks, issues, bank: selection }
+  const distribution = distribute(units.map((u, i) => ({
+    name: u.name, items: questions.slice(offsets[i], offsets[i + 1]),
+  })))
+  const bank = limit == null ? selection : { ...selection, limit: undefined }
+  return selectedSize({ origin: 'bank', title, chapter: { domain, topic, name, units: [], context }, ids,
+    questions, tasks, issues, bank, distribution }, limit)
 }

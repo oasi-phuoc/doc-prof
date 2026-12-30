@@ -3,6 +3,7 @@ import { labels, type Subject } from './catalog'
 import { allows } from './policy'
 import { access } from './library'
 import { branches, prepareSelection, type BankCopy, type EvaKind, type Selection } from './programmes'
+import { selectedSize, sizeOf } from './quantity'
 import { nextGameSeed } from '../game-run'
 
 export default function BankPicker({ previous, done, cancel, append }: {
@@ -32,6 +33,14 @@ export default function BankPicker({ previous, done, cancel, append }: {
   const [search, filter] = useState('')
   const [busy, setBusy] = useState(false)
   const [failed, warn] = useState(false)
+  const [prepared, store] = useState<{ key: string; copy: BankCopy; limit?: number }>()
+  const key = JSON.stringify([domain, topic, ids, listening, kinds])
+  const current = prepared?.key === key ? prepared : undefined
+  const original = previous?.domain === domain && previous.topic === topic &&
+    !!previous.listening === listening && JSON.stringify(previous.evaKinds ?? ['verification']) === JSON.stringify(kinds) &&
+    previous.ids.length === ids.length && ids.every(id => previous.ids.includes(id))
+  const limit = current ? current.limit : original ? previous?.limit : undefined
+  const sizes = current && sizeOf(current.copy.distribution, current.limit)
   const matchingBranches = choices.filter(branch => !eva || !diploma || branch.name.startsWith(diploma))
   const byYear = units.filter(u => !year || String(u.year) === year)
   const visible = byYear.filter(u => u.name.toLocaleLowerCase('fr').includes(search.trim().toLocaleLowerCase('fr')))
@@ -51,12 +60,16 @@ export default function BankPicker({ previous, done, cancel, append }: {
     filter('')
     warn(false)
   }
-  async function submit() {
+  async function submit(inspect = false) {
     setBusy(true)
     warn(false)
     try {
       const seed = previous?.domain === domain && previous.topic === topic ? previous.seed : nextGameSeed(0)
-      done(await prepareSelection(access(), { domain, topic, ids, seed, listening, decisions: pq && decisions, evaKinds: eva ? kinds : undefined }))
+      const copy = current?.copy ?? await prepareSelection(access(), {
+        domain, topic, ids, seed, listening, decisions: pq && decisions, evaKinds: eva ? kinds : undefined,
+      })
+      if (inspect) store({ key, copy, limit: limit && copy.distribution.totals.includes(limit) ? limit : undefined })
+      else done(selectedSize(copy, limit))
     } catch { warn(true) }
     finally { setBusy(false) }
   }
@@ -115,11 +128,30 @@ export default function BankPicker({ previous, done, cancel, append }: {
           onChange={e => check(pq ? [u.id] : e.target.checked ? [...ids, u.id] : ids.filter(id => id !== u.id))} />
         {u.name}{u.year && <small>Année {u.year}</small>}
       </label>)}
+      {!pq && ids.length > 0 && (!eva || kinds.length > 0) && (current && sizes ? <section className="fg-stack fg-note">
+        <h2>Questions par rubrique</h2>
+        <ul>{sizes.sections.map((unit, i) => <li key={i}>
+          <strong>{unit.name} · {unit.count} sur {unit.length}</strong>
+          {unit.example && <small>{unit.example}</small>}
+        </li>)}</ul>
+        {current.copy.questions.length > 0 ? <>
+          <label>Nombre de questions
+            <select value={limit ?? ''} disabled={busy} onChange={e => store({ ...current, limit: Number(e.target.value) || undefined })}>
+              <option value="">Toutes · {current.copy.questions.length}</option>
+              {current.copy.distribution.totals.slice(0, -1).map(n => <option key={n} value={n}>{n}</option>)}
+            </select>
+          </label>
+          <small>Chaque rubrique jouable garde au moins une question. Les documents liés restent entiers.</small>
+        </> : <p>Cette sélection ne contient aucune question à choix unique.</p>}
+        <small>{current.copy.tasks.length} activité(s) guidée(s) conservée(s) à part.</small>
+      </section> : <button disabled={busy} onClick={() => submit(true)}>
+        {limit ? 'Modifier la quantité · ' + limit : 'Choisir le nombre de questions'}
+      </button>)}
       {failed && <div role="alert" className="fg-warn">Impossible de charger cette sélection. Réessaie ou choisis une autre rubrique.</div>}
       <div className="fg-row">
         <strong role="status">{busy ? 'Préparation…' : !visible.length ? 'Aucune rubrique trouvée.'
           : ids.length ? ids.length + (ids.length === 1 ? ' rubrique' : ' rubriques') : 'Coche au moins une rubrique.'}</strong>
-        <button disabled={busy || !ids.length || (eva && !kinds.length)} className="fg-primary" onClick={submit}>Préparer le jeu</button>
+        <button disabled={busy || !ids.length || (eva && !kinds.length)} className="fg-primary" onClick={() => submit()}>Préparer le jeu</button>
       </div>
     </section>
   </>

@@ -9,6 +9,21 @@ try {
   const { labels, permitted, questionsFor, invalidQuestion } = await load('catalog')
   const { samples } = await load('samples')
   const questions = questionsFor(samples[0], ['salutations'])
+  await test('Quantités équilibrées par rubrique, un document complet ou aucune de ses questions', async () => {
+    const { distribute, sizeOf } = await load('quantity')
+    const data = distribute([
+      { name:'Lecture', items:questions.slice(0,3).map(item => ({...item,group:'document'})) },
+      { name:'Langue', items:questions.slice(3,6) },
+      { name:'Atelier', items:[] },
+      { name:'Lexique', items:questions.slice(0,2) },
+    ])
+    assert.deepEqual(data.totals,[5,6,7,8])
+    assert.deepEqual(sizeOf(data,5).sections.map(item=>item.count),[3,1,0,1])
+    assert.deepEqual(sizeOf(data,7).sections.map(item=>item.count),[3,2,0,2])
+    assert.deepEqual(sizeOf(data).sections.map(item=>item.count),[3,3,0,2])
+    for(const n of [0,1,4,6.5,9]) assert.throws(()=>sizeOf(data,n))
+  })
+
   await test('Un nouvel ordre conserve les documents et les décisions sans modifier le tirage', async () => {
     const { canShuffle, reorder, shuffledOrder } = await load('order')
     const series = questions.map((q, i) => ({ ...q, group: i < 3 ? 'a' : i < 5 ? 'b' : undefined }))
