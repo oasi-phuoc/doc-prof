@@ -1,8 +1,8 @@
 # Impression des fiches FLE A1 et A2 et de la grammaire B1
 
-Le contrôle A1 et A2 porte sur les 24 leçons de chaque niveau et leurs 136 sous-thèmes. Le format de référence est l’A4 portrait avec les paramètres d’origine du générateur, l’en-tête institutionnel et le pied de page lorsqu’ils sont prévus. Les guides pédagogiques sont comptés une seule fois.
+Le premier contrôle A1 et A2 a porté sur les 24 leçons de chaque niveau et leurs 136 sous-thèmes. Le format de référence est l’A4 portrait avec les paramètres d’origine du générateur, l’en-tête institutionnel et le pied de page lorsqu’ils sont prévus. Les guides pédagogiques sont comptés une seule fois.
 
-## Bilan du contrôle
+## Bilan du premier contrôle
 
 Le premier passage a produit 111 395 rendus en mode impression dans Chromium. Le tableau compte des pages affichées, y compris les corrigés et les répétitions d’une même fiche par plusieurs entrées du menu.
 
@@ -23,6 +23,14 @@ Le contrôle couvre les 22 fiches **La règle en situation** et les 75 présenta
 
 Les tirages 27 et 83 comportent chacun 454 pages A4, soit 908 rendus avec les corrigés. Le contrôle des dimensions, des images, des débordements et du nombre de pages PDF ne signale aucune anomalie après correction. Ce résultat concerne les paramètres par défaut et les tirages contrôlés. Le confort de lecture en classe n’a pas été évalué lors de ce contrôle.
 
+## Grammaire A1 à B1 après la correction des coupures
+
+La séance peut réunir deux exercices. Si le second ne tient plus sur la page, il passe à la suivante. Un exercice long peut ensuite être réparti sur plusieurs pages. Le titre, les aides et les réponses doivent rester associés aux bons numéros. Vérifier la fiche élève et le corrigé avec le même tirage.
+
+Au contrôle de la révision `7157b68a9` portant sur la pagination, les 63 leçons ont produit 10 702 rendus A4 et 969 coupures automatiques. Aucune anomalie n’a été détectée sur les sélecteurs contrôlés, dont ceux du texte à 14 pt. Ce passage vérifiait le rendu en mode impression dans Chromium. Le comptage des pages PDF demande une exécution avec `--pdf`.
+
+Pour contrôler une nouvelle banque, vérifier aussi un deuxième tirage, la correspondance des corrigés et la réouverture des fiches enregistrées avant la modification. Utiliser l’identifiant technique de la leçon, qui peut différer du numéro affiché. Par exemple, « Le temps » porte le numéro A1.4 dans le menu et l’identifiant `a1-l22` dans le générateur.
+
 ## Refaire le contrôle du générateur
 
 Utiliser une copie avec les images et polices locales, les dépendances du projet et Chromium pour Playwright. Pour utiliser le navigateur du système, définir par exemple `CHROMIUM_PATH=/usr/bin/chromium`.
@@ -30,6 +38,11 @@ Utiliser une copie avec les images et polices locales, les dépendances du proje
 ```sh
 # Une leçon avec vérification du nombre de pages PDF
 FLE_LESSON=a1-l01 node scripts/audit-impression-fle.cjs --pdf
+
+# La grammaire des trois niveaux, puis les PDF de la leçon « Le temps »
+node scripts/audit-impression-fle.cjs --situations
+FLE_LEVEL=A1 FLE_LESSON=a1-l22 node scripts/audit-impression-fle.cjs --situations --pdf
+FLE_LEVEL=A1 FLE_LESSON=a1-l22 FLE_SEED=83 node scripts/audit-impression-fle.cjs --situations --pdf
 
 # Les règles et les entraînements de grammaire B1
 FLE_LEVEL=B1 node scripts/audit-impression-fle.cjs --situations --pdf

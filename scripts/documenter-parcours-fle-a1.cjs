@@ -10,6 +10,8 @@ const { progression } = load(root + '/src/fle/entrainement/progression')
 const menuVocabulary = new Map(progression.flatMap(([,tasks]) => tasks))
 const { catalogue, presets } = load(root + '/src/fle/entrainement/catalogue')
 const { situationBanks } = load(root + '/src/fle/grammaire/banks')
+const { grammarTarget } = load(root + '/src/fle/grammaire/cibles')
+const { exerciseTitle } = load(root + '/src/fle/entrainement/titles')
 const { trainingCases } = load(root + '/src/fle/entrainement/Grammaire')
 const docs = root + '/docs/grammaire/'
 const output = docs + 'exercices-a1-par-sous-theme.md'
@@ -72,8 +74,28 @@ for (let i = 0; i < lessons.length; i += 6) {
   lines.push(lessons.slice(i, i + 6).map(l => '[A1.' + l.n + '](#a1' + l.n + ')').join(' · '), '')
 }
 
+// Le plan enseignant conserve une introduction rédigée à la main. Les intitulés,
+// cas corrigés et critères dépendent du menu actif et de la révision de la banque.
+const teacherGuide = docs + 'exercices-fle-a1.md'
+const header = fs.readFileSync(teacherGuide, 'utf8').split('<!-- plan automatique -->')[0].trimEnd()
+const grammarCodes = ids => ids.map(id => code('grammaire', id) + ' · ' + exerciseTitle('grammaire',id,'identite')).join(' → ')
+const row = cells => '| ' + cells.map(s => s.replaceAll('|', '\\|')).join(' | ') + ' |'
+const plan = [header, '', '<!-- plan automatique -->', '', '## Progression des ateliers de grammaire', '',
+  '| Étape | Activités dans le menu |', '| --- | --- |']
+for(const [i, stage] of catalogue('grammaire').entries()) {
+  plan.push(row([(i+1)+' · '+stage.name, stage.titles.map(({id}) => code('grammaire', id)+' · '+exerciseTitle('grammaire',id)).join('<br>')]))
+}
+const greetings = greetingPages.filter(([id,,subject])=>subject === 'Grammaire' && !greetingTheory(id)).map(([,name])=>name)
+plan.push('', '### Deux parcours particuliers', '',
+  '- **Les salutations** · ' + greetings.join(' → ') + '.', '',
+  '- **L’identité** · ' + grammarCodes(identityOrder) + '.', '',
+  '## Choisir une activité par sous-thème', '',
+  'Les liens ouvrent les exercices de la leçon et les exemples de transformation. La dernière colonne donne un exemple de réponse en situation (G13) pour les ateliers concernés. Une autre formulation est recevable si elle respecte le repère grammatical et le contexte.', '')
 const seen = new Set()
 for (const lesson of lessons) {
+  const ref='a1'+lesson.n
+  plan.push('### [A1.'+lesson.n+' · '+lesson.title+'](exercices-a1-par-sous-theme.md#'+ref+')', '',
+    '| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |', '| --- | --- | --- | --- |')
   lines.push('## A1.' + lesson.n, '', '**' + lesson.title + '**', '',
     '| Sous-thème | Vocabulaire · départ | Vocabulaire · banque entière | Grammaire · objectif et transformations |',
     '| --- | --- | --- | --- |')
@@ -85,14 +107,20 @@ for (const lesson of lessons) {
     assert.ok(initial.length && initial.length <= wordsPerPage && initial.length <= bank.length, title)
     const examples = []
     if (unit === greetingUnit) {
-      examples.push('Politesse et pronoms sujets', ...greetingPages
-        .filter(([id,,subject]) => subject === 'Grammaire' && !greetingTheory(id))
-        .map(([,name]) => name))
+      examples.push('Politesse et pronoms sujets', ...greetings)
+      plan.push(row([title,'Choisir entre tu et vous','Le pronom et la formule de politesse conviennent à la personne.', 'Exemple oral · Vous arrivez en classe le matin. Saluez votre professeur.<br>→ Bonjour, Monsieur !']))
     } else {
       const ids = available(initial, 'grammaire', unit)
       assert.deepEqual(ids, new Set(unit === 'identite' ? identityOrder : grammar), title)
       const situations = situationBanks.get(unit)
       assert.ok(situations?.cases.length >= 50, unit)
+      const {criterion} = grammarTarget(unit, situations.revision)
+      assert.ok(criterion, unit)
+      const example = ids.has(13) ? trainingCases(situations,0,13)[0] : null
+      if(ids.has(13)) assert.ok(example?.cue && example?.full, unit)
+      plan.push(row([title, objectives.get(unit).goal, criterion, example
+        ? example.cue+'<br>→ '+example.full
+        : 'Parcours spécifique · '+ids.size+' activités, voir « L’identité » en haut de page.']))
       examples.push(objectives.get(unit).goal + ' · ' + situations.cases.length + ' situations')
       if (unit === 'identite') examples.push([...ids].map(id => code('grammaire',id)).join(' · '))
       for (const id of [11,12].filter(n => ids.has(n))) {
@@ -106,11 +134,15 @@ for (const lesson of lessons) {
     lines.push('| ' + cells.map(s => s.replaceAll('|', '\\|')).join(' | ') + ' |')
   }
   lines.push('')
+  plan.push('')
 }
 assert.equal(lessons.length, 24)
 assert.equal(seen.size, 85)
 lines.push('<!-- Mise à jour avec node scripts/documenter-parcours-fle-a1.cjs --write -->', '')
-const content = lines.join('\n')
-if (process.argv.includes('--write')) fs.writeFileSync(output, content)
-else assert.ok(fs.readFileSync(output, 'utf8') === content, 'Actualiser le tableau avec node scripts/documenter-parcours-fle-a1.cjs --write')
+plan.push('<!-- Mise à jour avec node scripts/documenter-parcours-fle-a1.cjs --write -->','')
+for (const [file, rows] of [[output, lines],[teacherGuide, plan]]) {
+  const content = rows.join('\n')
+  if (process.argv.includes('--write')) fs.writeFileSync(file, content)
+  else assert.ok(fs.readFileSync(file, 'utf8') === content, 'Actualiser '+file+' avec node scripts/documenter-parcours-fle-a1.cjs --write')
+}
 console.log(lessons.length + ' leçons, ' + seen.size + ' sous-thèmes et ' + (vocab.length + grammar.length) + ' formats vérifiés.')
