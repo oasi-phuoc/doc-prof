@@ -13,6 +13,7 @@ import { canCombine, combine, type Draft } from './combine'
 import { canShuffle, reorder, shuffledOrder } from './order'
 import { authors, localGame } from './authored'
 import { MyGames, SaveGame } from './MyGames'
+import { returnToWorksheet, useGameBack } from './navigation'
 import { Editor } from './Editor'
 import { subject as gameSubject } from './policy'
 import type { WorksheetCopy } from './worksheet'
@@ -153,7 +154,7 @@ export default function FigaroPage() {
     }
   }}>
     <header><nav><b>ClairFLE</b><span>Essai Figaro</span><a href="/">Accueil</a></nav></header>
-    <main>{ok ? <Pilot key={scope} scope={scope} share={share} chapters={chapters} /> : <>
+    <main>{ok ? <Pilot suspended={!!active} key={scope} scope={scope} share={share} chapters={chapters} /> : <>
       <h1>Jeu indisponible</h1><p>Cette sélection n’est pas accessible.</p>
       <a href={chapters.length ? '/interactif/figaro' : '/'}>Retour</a>
     </>}</main>
@@ -164,7 +165,7 @@ export default function FigaroPage() {
   </>
 }
 
-function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string; share: (copy: Shared) => void }) {
+function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chapters: Chapter[]; scope: string; share: (copy: Shared) => void }) {
   const account = readAccessAccount()
   const create = authors(chapters, { account, domains: domainsForAccount(account) })
   const [handoff] = useState(() => currentCopy(scope))
@@ -398,6 +399,23 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
     if (!run) body.current?.focus({ preventScroll: true })
   }, [screen, run, candidate])
 
+  const back = useRef<(() => void) | null>(null)
+  useGameBack(screen !== 'home' || !!run || !!candidate, () => {
+    if (suspended || checking || scope !== sessionKey()) return
+    if (error) { setError(''); home(); setDraft(undefined); return }
+    if (candidate) { preview(undefined); return }
+    if (back.current) { back.current(); return }
+    if (run) { setRun(undefined); return }
+    if (screen === 'prepare' && draft?.current) {
+      if (!draft.modified || confirm('Quitter la préparation modifiée et revenir à la fiche ?')) returnToWorksheet()
+      return
+    }
+    if (screen === 'editor') edit(undefined)
+    if (screen === 'theme') setScreen('fiche')
+    else if (['modify', 'editor', 'bankModify', 'workshop', 'appendSheet', 'appendBank'].includes(screen)) setScreen('prepare')
+    else home()
+  })
+
   const modes = <div className="fg-tabs" role="group" aria-label="Mode">
     <button aria-pressed={mode === 'classe'} onClick={() => setMode('classe')}>En classe</button>
     <button aria-pressed={mode === 'solo'} onClick={() => setMode('solo')}>En solo</button>
@@ -431,7 +449,7 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
   if (run) {
     const view = <PrintedCards palette={run.game.mode === 'classe' ? palette : undefined}>
       <div className={'fg-stack' + (run.options.contrast ? ' fg-contrast' : '')}>
-      <Match initial={run.game} title={run.copy.title} context={run.copy.chapter.context}
+      <Match back={back} initial={run.game} title={run.copy.title} context={run.copy.chapter.context}
     home={home} quit={() => setRun(undefined)} checking={checking}
     options={run.options} milliseconds={run.checkpoint?.milliseconds} saveClock={saveClock}
     restored={run.restored} record={run.checkpoint ? record : undefined}
@@ -552,7 +570,7 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
         </>}
       </section>}
     </>}
-    {screen === 'editor' && draft && <Editor domain={draft.chapter.domain} practical={pq} editing={editing} questions={draft.questions}
+    {screen === 'editor' && draft && <Editor back={back} domain={draft.chapter.domain} practical={pq} editing={editing} questions={draft.questions}
       cancel={() => { edit(undefined); setScreen('prepare') }}
       save={q => {
         const next = pq ? { ...q, group: 'mission' } : q
@@ -578,7 +596,9 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
           <button onClick={() => { setAppendError(''); setScreen('appendBank') }}>Ajouter un thème ou module</button>
           {configured && <button onClick={() => { setAppendError(''); setScreen('appendSheet') }}>Ajouter une fiche</button>}
         </div>}
-        {draft.current && <button onClick={() => history.back()}>Retour à la fiche</button>}
+        {draft.current && <button onClick={() => {
+          if (!draft.modified || confirm('Quitter la préparation modifiée et revenir à la fiche ?')) returnToWorksheet()
+        }}>Retour à la fiche</button>}
         {draft.source && <>
           <p>Copie de la fiche · L’original reste inchangé.</p>
         </>}

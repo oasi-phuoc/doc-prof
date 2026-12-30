@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react'
 import { Card } from './Cards'
 import { PALETTE } from '../domain/palette'
 import { mascotStyle, type MascotKind } from '../domain/mascot'
@@ -62,7 +62,7 @@ function Actions({ game: g, change }: Update) {
   </>
 }
 
-function Turn({ game: g, change, context, previous, hero, onZoom }: Update & { onZoom: (open: boolean) => void; context?: string; previous?: Game; hero: MascotKind }) {
+function Turn({ game: g, change, context, previous, hero, onZoom, paused }: Update & { paused: boolean; onZoom: (open: boolean) => void; context?: string; previous?: Game; hero: MascotKind }) {
   const q = g.questions[g.index]
   const asking = g.phase === 'question' || g.phase === 'hint'
   const board = g.kind === 'quiz' && g.mode === 'classe'
@@ -83,7 +83,7 @@ function Turn({ game: g, change, context, previous, hero, onZoom }: Update & { o
         <p>Écoute · Question {group.indexOf(q) + 1} sur {group.length}</p>
         <Suspense fallback={<p role="status">Chargement de l’écoute…</p>}>
           <AudioPlayer key={q.group ?? g.index} src={q.audio} parts={q.audioParts} listens={g.listens}
-            maxListens={q.maxListens} paused={!asking} onListenStarted={() => change(listen(g), 'listen')} />
+            maxListens={q.maxListens} paused={paused || !asking} onListenStarted={() => change(listen(g), 'listen')} />
         </Suspense>
       </div>}
       {context && <div className="fg-note">{context}
@@ -142,7 +142,8 @@ function Summary({ game: g }: { game: Game }) {
   </>
 }
 
-export function Match({ initial, title, context, quit, home, checking, resume, restored, record, storage, options, milliseconds, saveClock }: {
+export function Match({ back, initial, title, context, quit, home, checking, resume, restored, record, storage, options, milliseconds, saveClock }: {
+  back: Ref<() => void>
   options: PlayOptions; milliseconds?: number; saveClock: (left: number) => void
   restored?: Game
   record?: (event: Decision | 'finish' | 'restart') => void
@@ -166,15 +167,26 @@ export function Match({ initial, title, context, quit, home, checking, resume, r
   const name = game.kind === 'figaro' ? 'Figaro' : 'Quiz'
   const progress = 'Question ' + (game.index + 1) + ' sur ' + game.questions.length
 
+  const temporary = !record && !previous
+  const abandon = () => {
+    if (confirm('Abandonner la partie et effacer sa progression ?')) { record?.('finish'); quit() }
+  }
+  useImperativeHandle(back, () => () => {
+    const modal = document.querySelector<HTMLDialogElement>('.fg-turn dialog[open]')
+    if (modal) { modal.close(); return }
+    if (finished) quit()
+    else if (paused) abandon()
+    else setPaused(true)
+  })
   const auto = game.phase === 'feedback' && options.automatic && game.mode === 'solo'
   const duration = game.kind !== 'quiz' || game.questions[game.index].audio || finished || previous ? 0
     : auto ? 6000 : game.phase === 'question' ? options.seconds * 1000 : 0
   useEffect(() => {
-    if (!duration) return
+    if (finished) return
     const hidden = () => { if (document.hidden) { setPaused(true); setZoom(false) } }
     document.addEventListener('visibilitychange', hidden)
     return () => document.removeEventListener('visibilitychange', hidden)
-  }, [duration])
+  }, [finished])
 
   useEffect(() => {
     heading.current?.focus({ preventScroll: true })
@@ -193,14 +205,27 @@ export function Match({ initial, title, context, quit, home, checking, resume, r
     {duration > 0 && <QuizClock key={game.index + game.phase} feedback={auto} paused={paused || zoom}
       milliseconds={restored === game && milliseconds ? Math.min(milliseconds, duration) : duration}
       save={saveClock} done={() => auto ? change(advance(game), 'next') : change(timedOut(game), 'timeout')} />}
+    {!finished && <div className="fg-stack" style={paused ? { display: 'none' } : undefined}>
+      <Turn paused={paused} onZoom={setZoom} hero={options.mascot} game={game} change={change} context={context} previous={previous} />
+      <div className="fg-row">
+        <button onClick={() => setPaused(true)}>Pause</button>
+        <button className="fg-link" onClick={() => temporary ? quit() : setPaused(true)}>{temporary ? 'Quitter l’essai' : 'Quitter la partie'}</button>
+      </div>
+    </div>}
     {paused ? <section className="fg-panel">
       <h2>{name} · {mode}</h2>
       <p role="status">{storage}</p>
       <div className="fg-line">
         <button className="fg-primary" disabled={checking} onClick={() => resume(() => setPaused(false))}>Reprendre</button>
-        <button onClick={() => { record?.('finish'); setPaused(false); setGame({ ...game, phase: 'summary' }) }}>Arrêter et voir le bilan</button>
-        <button onClick={() => { record?.('finish'); quit() }}>Abandonner</button>
-        {record && <button onClick={home}>Retour à l’accueil</button>}
+        <button onClick={() => {
+          if (!confirm('Terminer maintenant et afficher les questions non vues au bilan ?')) return
+          record?.('finish')
+          setPaused(false)
+          setGame({ ...game, phase: 'summary' })
+        }}>Arrêter et voir le bilan</button>
+        <button onClick={abandon}>Abandonner</button>
+        {record && !previous && <button onClick={home}>Retour à l’accueil</button>}
+        {record && !previous && <button onClick={quit}>Retour à la préparation</button>}
       </div>
     </section> : finished ? <section className="fg-panel">
       <Summary game={game} />
@@ -214,12 +239,6 @@ export function Match({ initial, title, context, quit, home, checking, resume, r
         <button onClick={quit}>Retour</button>
         <button onClick={home}>Quitter</button>
       </div>
-    </section> : <>
-      <Turn onZoom={setZoom} hero={options.mascot} game={game} change={change} context={context} previous={previous} />
-      <div className="fg-row">
-        <button onClick={() => setPaused(true)}>Pause</button>
-        <button className="fg-link" onClick={quit}>Quitter l’essai</button>
-      </div>
-    </>}
+    </section> : null}
   </>
 }

@@ -1,17 +1,26 @@
-import { useState } from 'react'
+import { useEffect, useImperativeHandle, useState, useRef, type Ref } from 'react'
 import { invalidQuestion, type Question } from './catalog'
 import { Attachments } from './Attachments'
 import { PictureField } from './PictureField'
 import type { Subject } from './policy'
 import { Choices } from './Match'
 
-export function Editor({ domain, questions, cancel, save, practical = false, editing }: {
-  domain: Subject; practical?: boolean; editing?: number; questions: Question[]; cancel: () => void; save: (q: Question) => void
+export function Editor({ back, domain, questions, cancel, save, practical = false, editing }: {
+  back: Ref<() => void>; domain: Subject; practical?: boolean; editing?: number; questions: Question[]; cancel: () => void; save: (q: Question) => void
 }) {
   const [q, set] = useState<Question>(editing === undefined ? { unit: 'Questions ajoutées', prompt: '', correct: -1,
     choices: ['', '', '', ''], hint: '', explanation: '' } : questions[editing])
   const [error, warn] = useState('')
   const [preview, show] = useState(false)
+  const previewButton = useRef<HTMLButtonElement>(null)
+  const title = useRef<HTMLHeadingElement>(null)
+  const last = useRef(false)
+  useImperativeHandle(back, () => () => preview ? show(false) : cancel())
+  useEffect(() => {
+    if (preview) title.current?.focus()
+    else if (last.current) previewButton.current?.focus()
+    last.current = preview
+  }, [preview])
   function submit(accept: boolean) {
     const message = invalidQuestion(q, questions.filter((_, i) => i !== editing), practical) || (q.hint.trim().toLocaleLowerCase('fr') === q.choices[q.correct].trim().toLocaleLowerCase('fr')
       ? 'Donne un indice sans recopier la réponse.' : '')
@@ -22,7 +31,7 @@ export function Editor({ domain, questions, cancel, save, practical = false, edi
     }
   }
   if (preview) return <>
-    <h1>Aperçu élève</h1>
+    <h1 ref={title} tabIndex={-1}>Aperçu élève</h1>
     <section className="fg-panel">
       <h2>{q.prompt}</h2><Attachments q={q} /><Choices q={q} /><button onClick={() => show(false)}>Retour à la question</button>
     </section>
@@ -54,7 +63,7 @@ export function Editor({ domain, questions, cancel, save, practical = false, edi
       {error && <p role="alert" className="fg-warn">{error}</p>}
       <div className="fg-line">
         <button type="button" onClick={cancel}>Annuler</button>
-        <button type="button" onClick={() => submit(false)}>Aperçu élève</button>
+        <button ref={previewButton} type="button" onClick={() => submit(false)}>Aperçu élève</button>
         <button type="submit" className="fg-primary">{editing === undefined ? 'Ajouter' : 'Valider la modification'}</button>
       </div>
     </form>

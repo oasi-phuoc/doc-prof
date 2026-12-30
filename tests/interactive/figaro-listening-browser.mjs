@@ -39,6 +39,13 @@ try {
   await context.setOffline(true)
   await player.evaluate(el => el.play())
   await page.waitForFunction(() => document.querySelector('audio')?.currentTime > 0)
+  await page.goBack()
+  await button('Reprendre').click()
+  const stopped = await player.evaluate(a => [a.currentTime, a.paused])
+  assert.ok(stopped[0] > 0)
+  assert.equal(stopped[1], true)
+  await player.evaluate(el => el.play())
+  await page.waitForFunction(from => document.querySelector('audio')?.currentTime > from, stopped[0])
   for (let i = 0; i < count; i++) {
     await page.locator('.fg-choices button').first().click()
     if (i === count - 1) break
