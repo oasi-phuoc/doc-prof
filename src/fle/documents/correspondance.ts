@@ -36,6 +36,8 @@ import { householdB1 } from './logement-b1'
 import { projectB1 } from './projet-b1'
 import { healthB1 } from './sante-b1'
 import { leisureB1 } from './habitudes-b1'
+import { mealB1 } from './repas-b1'
+import { objectsB1 } from './technique-b1'
 import { workplaceTasks } from './travail'
 import { dailyTasks } from './journee'
 import { schoolTasks } from './ecole'
@@ -83,6 +85,8 @@ export const correspondenceTasks:Record<string,Assignment[]>={
   ...projectB1,
   ...healthB1,
   ...leisureB1,
+  ...mealB1,
+  ...objectsB1,
   'a1-l06':[
     {genre:'mail',from:'Le bureau de la résidence',row:[
       'La remise des clés',
