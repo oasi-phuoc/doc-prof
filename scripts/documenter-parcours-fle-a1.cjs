@@ -4,7 +4,10 @@ const fs = require('node:fs')
 const { root, load } = require('./gattegno-loader.cjs')
 const { courses } = load(root + '/src/grammaire/theory/fle/course')
 const { unitTitles, vocabulary, wordBank, wordsPerPage } = load(root + '/src/fle/dossier/parcours')
-const { objectives, trainingPlan } = load(root + '/src/fle/entrainement/plan')
+const { objectives, trainingPlan, identityOrder } = load(root + '/src/fle/entrainement/plan')
+const { greetingPages, greetingTheory, greetingUnit } = load(root + '/src/fle/salutations')
+const { progression } = load(root + '/src/fle/entrainement/progression')
+const menuVocabulary = new Map(progression.flatMap(([,tasks]) => tasks))
 const { catalogue, presets } = load(root + '/src/fle/entrainement/catalogue')
 const { situationBanks } = load(root + '/src/fle/grammaire/banks')
 const { trainingCases } = load(root + '/src/fle/entrainement/Grammaire')
@@ -17,6 +20,15 @@ const code = (subject, id) => (subject === 'grammaire' ? 'G' : 'V') + String(id)
 // Les exemples restent rédigés à la main. Signaler une consigne ou une séance devenue obsolète.
 function checkGuide(subject) {
   const formats = catalogue(subject).flatMap(stage => stage.titles)
+  // Les consignes de la progression A1 priment sur les formats archivés.
+  if (subject === 'vocabulaire') {
+    for (const [id, title] of menuVocabulary) {
+      const slot = formats.find(t => t.id === id)
+      if (slot) slot.title = title
+      else formats.push({id, title})
+    }
+    formats.sort((a,b) => a.id - b.id)
+  }
   const prefix = subject === 'grammaire' ? '| G' : '| V'
   const rows = guide.filter(line => line.startsWith(prefix) && /^\| [VG]\d+ \|/.test(line))
   assert.equal(rows.length, formats.length, subject)
@@ -33,24 +45,27 @@ function checkGuide(subject) {
   return formats.map(t => t.id)
 }
 
-const vocab = checkGuide('vocabulaire')
+checkGuide('vocabulaire')
+const vocab = [...menuVocabulary.keys()]
 const grammar = checkGuide('grammaire')
-function available(words, subject) {
-  return new Set(trainingPlan(words, {subject}).flatMap(s => s.session.tasks.map(t => t.id)))
+function available(words, subject, unit) {
+  const options = subject === 'vocabulaire' ? { subject, sequence: 'a1' } : {subject}
+  return new Set(trainingPlan(words, options, unit).flatMap(s => s.session.tasks.map(t => t.id)))
 }
 
-function summary(words) {
-  const ids = available(words, 'vocabulaire')
+function summary(words, unit) {
+  const ids = available(words, 'vocabulaire', unit)
+  for (const id of ids) assert.ok(menuVocabulary.has(id), unit)
   const omitted = vocab.filter(id => !ids.has(id)).map(id => code('vocabulaire', id))
   return '**' + ids.size + '**' + (omitted.length ? ' · sauf ' + omitted.join(', ') : ' · tous')
 }
 
 const lines = [
-  '# Exercices disponibles dans les 81 sous-thèmes A1', '',
-  '[Les 67 consignes et leurs exemples corrigés](catalogue-exercices-a1.md) · [Guide de vocabulaire](vocabulaire-a1.md) · [Plan de grammaire](exercices-fle-a1.md)', '',
+  '# Exercices disponibles dans les 85 sous-thèmes A1', '',
+  '[Consignes et exemples corrigés](catalogue-exercices-a1.md) · [Guide de vocabulaire](vocabulaire-a1.md) · [Plan de grammaire](exercices-fle-a1.md)', '',
   '## Lire le tableau', '',
-  '**Vocabulaire** · Chaque colonne indique le nombre de formats disponibles sur 50 et les seuls numéros à écarter. Ainsi, **49 · sauf V30** signifie que tous les exercices sont proposés sauf les partitifs. La première sélection contient les 15 mots de départ. La seconde inclut tous les mots de révision. Modifier les cartes peut changer les résultats.', '',
-  '**Grammaire** · Les 17 formats G01 à G17 sont disponibles dans chaque sous-thème. La dernière colonne donne les deux transformations G11 et G12 avec leur corrigé dans l’ordre initial. Un nouveau tirage change les situations. Lire la phrase de départ, appliquer le changement en gras, puis comparer avec la réponse après la flèche.', '',
+  '**Vocabulaire** · Les deux colonnes comparent les mots de départ à la banque complète. Le nombre en gras indique combien des ' + vocab.length + ' formats de la progression sont accessibles. Les codes qui suivent « sauf » indiquent les formats absents pour ces mots.', '',
+  '**Grammaire** · Les 84 banques de 50 situations couvrent les sous-thèmes hors salutations. Les exemples G11 et G12 donnent une transformation et son corrigé quand ces activités sont proposées. L’identité dispose d’une sélection propre. Les salutations suivent un parcours distinct.', '',
   '## Accès par leçon', '',
 ]
 for (let i = 0; i < lessons.length; i += 6) {
@@ -60,29 +75,40 @@ for (let i = 0; i < lessons.length; i += 6) {
 const seen = new Set()
 for (const lesson of lessons) {
   lines.push('## A1.' + lesson.n, '', '**' + lesson.title + '**', '',
-    '| Sous-thème | Vocabulaire · 15 mots | Vocabulaire · banque entière | Grammaire · objectif et transformations |',
+    '| Sous-thème | Vocabulaire · départ | Vocabulaire · banque entière | Grammaire · objectif et transformations |',
     '| --- | --- | --- | --- |')
   for (const [unit, title] of unitTitles('fle-' + lesson.id)) {
     assert.ok(!seen.has(unit), unit)
     seen.add(unit)
     const initial = vocabulary(lesson, unit)
     const bank = wordBank(lesson, unit)
-    assert.equal(initial.length, wordsPerPage, title)
-    assert.deepEqual(available(initial, 'grammaire'), new Set(grammar), title)
-    const {goal} = objectives.get(unit)
-    const situations = situationBanks.get(unit)
-    assert.ok(situations?.cases.length >= 50, unit)
-    const examples = [11,12].map(id => {
-      const [{ source,change,full }] = trainingCases(situations,0,id)
-      return 'G' + id + ' · ' + source + ' (**' + change + '**) → ' + full
-    })
-    const cells = [title, summary(initial), bank.length + ' mots<br>' + summary(bank), [goal+' · '+situations.cases.length+' situations', ...examples].join('<br>')]
+    assert.ok(initial.length && initial.length <= wordsPerPage && initial.length <= bank.length, title)
+    const examples = []
+    if (unit === greetingUnit) {
+      examples.push('Politesse et pronoms sujets', ...greetingPages
+        .filter(([id,,subject]) => subject === 'Grammaire' && !greetingTheory(id))
+        .map(([,name]) => name))
+    } else {
+      const ids = available(initial, 'grammaire', unit)
+      assert.deepEqual(ids, new Set(unit === 'identite' ? identityOrder : grammar), title)
+      const situations = situationBanks.get(unit)
+      assert.ok(situations?.cases.length >= 50, unit)
+      examples.push(objectives.get(unit).goal + ' · ' + situations.cases.length + ' situations')
+      if (unit === 'identite') examples.push([...ids].map(id => code('grammaire',id)).join(' · '))
+      for (const id of [11,12].filter(n => ids.has(n))) {
+        const [{ source,change,full }] = trainingCases(situations,0,id)
+        assert.ok(source && change && full, unit)
+        examples.push('G' + id + ' · ' + source + ' (**' + change + '**) → ' + full)
+      }
+    }
+    const describe = words => words.length + ' mots<br>' + summary(words,unit)
+    const cells = [title, describe(initial), describe(bank), examples.join('<br>')]
     lines.push('| ' + cells.map(s => s.replaceAll('|', '\\|')).join(' | ') + ' |')
   }
   lines.push('')
 }
 assert.equal(lessons.length, 24)
-assert.equal(seen.size, 81)
+assert.equal(seen.size, 85)
 lines.push('<!-- Mise à jour avec node scripts/documenter-parcours-fle-a1.cjs --write -->', '')
 const content = lines.join('\n')
 if (process.argv.includes('--write')) fs.writeFileSync(output, content)
