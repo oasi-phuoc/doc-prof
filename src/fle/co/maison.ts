@@ -5,9 +5,9 @@ import { a1Visuals } from '../lectures/a1/choices'
 import { flePicture, illustratedCard } from '../vocabulaire/dessins'
 import { timeChoices } from './temps'
 
-// Les trois sous-thèmes partagent les mêmes objets et métiers. La réponse
+// Le logement et son entretien partagent les objets et les métiers. La réponse
 // « un aspirateur » reprend la carte « l’aspirateur », quel que soit son rang.
-const keys = ['a1-l05', 'reparateurs', 'pannes'] as const
+const keys = ['adresse', 'logements', 'a1-l04', 'a1-l05', 'reparateurs', 'pannes'] as const
 const noun = (value:string) => value.toLowerCase().replace(/^(?:(?:dans |sur )?(?:la |le |les |une? |des |ma |mon |mes |l[’'])|au |du )/,'')
 const pictures = new Map(Object.entries(objects).map(([word,image])=>[noun(word),image]))
 for (const key of keys) {

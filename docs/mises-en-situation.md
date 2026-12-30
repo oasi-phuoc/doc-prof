@@ -170,7 +170,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | 1. Les invitations | Mettre une invitation à la forme négative | Inviter un voisin à dîner et confirmer sa venue | Disponible |
 | | | Refuser une sortie et proposer une autre date | Disponible |
 | | | Vérifier si un accompagnant peut venir | Disponible |
-| | | Écrire une invitation avec un lieu et une heure | Texte prêt |
+| | | Écrire une invitation avec un lieu et une heure | Disponible |
 | | | Annuler une fête et prévenir les invités | Texte prêt |
 | 2. Le buffet | Conjuguer apporter et partager au présent | Répartir les plats pour un buffet de classe | Texte prêt |
 | | | Établir la liste des courses à partir des plats promis | Texte prêt |

@@ -699,6 +699,474 @@
           "Numéro de casier"
         ]
       ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une étiquette sur chaque envoi",
+      "texte": "Vous écrivez souvent aux clients de votre magasin ? Chez Papier Bleu, nous imprimons votre nom et votre adresse sur des étiquettes. Choisissez une couleur pour les lettres et une autre pour les colis. Ce mois-ci, la boîte de cent étiquettes coûte huit francs !",
+      "questions": [
+        ["À qui écrivez-vous souvent ?", "Aux clients de votre magasin", "Aux amis du quartier", "Aux voisins de la rue"],
+        ["Quel est le nom du commerce ?", "Papier Bleu", "Papier Vert", "Papier Fin"],
+        ["Où est imprimée l’adresse ?", "Sur des étiquettes", "Sur des cartes", "Sur des affiches"],
+        ["Combien y a-t-il d’étiquettes dans une boîte ?", "Cent", "Vingt", "Trente"],
+        ["Quel est le prix de la boîte ?", "Huit francs", "Dix francs", "Cinq francs"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Livraison même au hameau",
+      "texte": "Au bout du chemin, il y a votre maison. Et le magasin est loin ! L’épicerie du Moulin livre vos courses dans tous les hameaux du village. Appelez le matin et donnez votre adresse complète. Le panier arrive à midi. Le jeudi, la livraison est gratuite !",
+      "questions": [
+        ["Quel commerce propose ce service ?", "L’épicerie du Moulin", "La boulangerie du Pont", "La laiterie du Lac"],
+        ["Où habitez-vous ?", "Au bout du chemin", "À côté du magasin", "En face de la poste"],
+        ["Quand faut-il téléphoner ?", "Le matin", "Le soir", "La nuit"],
+        ["À quelle heure arrivent les courses ?", "À midi", "À onze heures", "À treize heures"],
+        ["Quel jour la livraison est-elle gratuite ?", "Jeudi", "Mardi", "Lundi"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un numéro qui brille",
+      "texte": "Votre livreur ne voit pas votre numéro de rue le soir ? Essayez notre nouvelle plaque pour la porte ! Vous voyez les chiffres. Ils brillent dans la nuit. Choisissez le modèle rond ou carré. Venez samedi au marché de la ville. Nous écrivons aussi votre nom sur la plaque.",
+      "questions": [
+        ["Qui cherche le numéro de rue ?", "Votre livreur", "Votre voisine", "Votre enfant"],
+        ["Que vend-on ?", "Plaque", "Lampe", "Sonnette"],
+        ["Que font les chiffres dans la nuit ?", "Ils brillent", "Ils changent", "Ils tournent"],
+        ["Où peut-on voir les modèles ?", "Au marché", "À la gare", "Au port"],
+        ["Quel jour faut-il venir ?", "Samedi", "Dimanche", "Mercredi"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une carte pour annoncer votre déménagement",
+      "texte": "Vous changez d’adresse cet été ? À la librairie des Alpes, nous préparons des cartes pour vos amis. Envoyez une photo de votre quartier. Nous ajoutons votre nouvelle adresse au dos de la carte. Pour vingt cartes achetées, les enveloppes sont offertes !",
+      "questions": [
+        ["En quelle saison a lieu le déménagement ?", "Été", "Printemps", "Hiver"],
+        ["Pour qui sont les cartes ?", "Vos amis", "Vos professeurs", "Vos collègues"],
+        ["Que montre la photo ?", "Votre quartier", "Votre famille", "Votre bureau"],
+        ["Où se trouve l’adresse ?", "Au dos de la carte", "Sous la photo", "Sur le timbre"],
+        ["Qu’est-ce qui est offert ?", "Les enveloppes", "Les stylos", "Les cahiers"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les timbres du Léman",
+      "texte": "Une lettre à envoyer à l’étranger ? Découvrez les nouveaux timbres du Léman ! Sur chaque timbre, un village différent et son code postal. La série comprend six villages. Demandez la série complète à notre stand devant le musée, dimanche matin.",
+      "questions": [
+        ["Où va la lettre ?", "À l’étranger", "Dans la commune", "Dans le quartier"],
+        ["Que voit-on sur chaque timbre ?", "Un village", "Une ville", "Une rue"],
+        ["Quelle information peut-on lire ?", "Son code postal", "Son prix en euros", "Le numéro du bus"],
+        ["Combien de villages compte la série ?", "Six", "Quatre", "Dix"],
+        ["Où se trouve le stand ?", "Devant le musée", "Derrière la gare", "Dans le parc"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le sac du petit voyageur",
+      "texte": "En voyage, vos enfants ont parfois la même valise que les autres. À la boutique de la gare, choisissez une carte en forme de chat pour leur bagage. Écrivez un prénom et une adresse à l’intérieur. Deux cartes pour cinq francs, jusqu’à lundi !",
+      "questions": [
+        ["Quel objet risque-t-on de confondre ?", "Valise", "Casquette", "Veste"],
+        ["Où achète-t-on la carte ?", "À la boutique de la gare", "Au guichet de la poste", "Au kiosque du camping"],
+        ["Quel animal représente la carte ?", "Chat", "Chien", "Lapin"],
+        ["Que faut-il écrire avec le prénom ?", "Une adresse", "Une date", "Un âge"],
+        ["Combien coûtent deux cartes ?", "Cinq francs", "Trois francs", "Neuf francs"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un tampon pour la famille",
+      "texte": "Plus besoin d’écrire votre adresse à la main ! Le tampon Maison Claire marque vos enveloppes en une seconde. Votre rue, votre numéro et votre ville sont écrits en bleu. Passez votre commande par téléphone et recevez votre tampon chez vous vendredi.",
+      "questions": [
+        ["Quel objet est proposé ?", "Tampon", "Carnet", "Crayon"],
+        ["Que peut-on marquer ?", "Vos enveloppes", "Vos fenêtres", "Vos habits"],
+        ["Quelle est la couleur du texte ?", "Bleu", "Vert", "Rouge"],
+        ["Comment passe-t-on commande ?", "Par téléphone", "Par courrier", "Par courriel"],
+        ["Quand reçoit-on la commande ?", "Vendredi", "Mercredi", "Mardi"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un plan dans la poche",
+      "texte": "Nouveau à Fribourg ? Trouvez votre chemin avec le petit plan de la ville ! Les noms des rues sont en grand. Les numéros des maisons sont en rouge. Le plan est disponible en français et en allemand. Achetez-le au kiosque pour deux francs !",
+      "questions": [
+        ["Quelle ville est sur le plan ?", "Fribourg", "Genève", "Bienne"],
+        ["Qu’est-ce qui est écrit en grand ?", "Les noms des rues", "Les noms des écoles", "Les noms des familles"],
+        ["De quelle couleur sont les numéros ?", "Rouge", "Jaune", "Bleu"],
+        ["Quelle langue trouve-t-on avec le français ?", "Allemand", "Anglais", "Italien"],
+        ["Où acheter le plan ?", "Au kiosque", "Au cinéma", "À la pharmacie"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Deux adresses pour une lettre",
+      "texte": "Pour envoyer votre lettre, posez l’enveloppe devant vous. À droite, écrivez le nom de votre ami puis son adresse. Mettez votre propre adresse en haut à gauche. Collez le timbre au-dessus du nom de votre ami. Utilisez un stylo noir.",
+      "questions": [
+        ["Quel objet pose-t-on devant soi ?", "L’enveloppe", "Le colis", "La sonnette"],
+        ["De quel côté écrit-on le nom de son ami ?", "À droite", "À gauche du timbre", "Au milieu"],
+        ["Où met-on sa propre adresse ?", "En haut à gauche", "En bas à droite", "En bas à gauche"],
+        ["Que faut-il coller ?", "Le timbre", "Le plan", "La photo"],
+        ["Quelle couleur faut-il utiliser ?", "Noir", "Bleu", "Vert"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Préparer sa visite à la commune",
+      "texte": "Avant de passer à la commune pour annoncer votre nouvelle adresse, vérifiez la liste des documents. Prenez votre passeport et votre contrat de location. Notez la date de votre arrivée sur une feuille. Présentez-vous au premier étage, au guichet trois.",
+      "questions": [
+        ["Pourquoi aller à la commune ?", "Pour annoncer votre nouvelle adresse", "Pour payer une amende", "Pour visiter une école"],
+        ["Quel document prendre avec le contrat ?", "Votre passeport", "Votre diplôme", "Votre permis de conduire"],
+        ["Quelle date noter ?", "La date de votre arrivée", "La date de naissance", "La date de départ"],
+        ["À quel étage faut-il monter ?", "Au premier étage", "Au deuxième étage", "Au troisième étage"],
+        ["Quel est le numéro du guichet ?", "Trois", "Deux", "Six"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "L’entrée pour les vélos",
+      "texte": "Pour livrer les vélos, entrez par la rue des Écoles. Arrêtez la camionnette devant le numéro vingt. Levez la tête, vous voyez une enseigne verte. Utilisez la sonnette sous cette enseigne. Attendez dans la cour, le responsable arrive avec les clés.",
+      "questions": [
+        ["Que livre-t-on ?", "Les vélos", "Les livres", "Les meubles"],
+        ["Par quelle rue faut-il entrer ?", "La rue des Écoles", "La rue du Centre", "La rue des Lilas"],
+        ["Quel numéro faut-il trouver ?", "Vingt", "Douze", "Seize"],
+        ["De quelle couleur est l’enseigne ?", "Verte", "Bleue", "Rouge"],
+        ["Où faut-il attendre ?", "Dans la cour", "Dans le bureau", "Dans le garage"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Créer un contact sur le téléphone",
+      "texte": "Prenez votre téléphone. Ouvrez la fiche de votre médecin et touchez le bouton Modifier. Choisissez la ligne Adresse. Tapez la rue du cabinet puis le numéro du bâtiment. Pour terminer, ajoutez le code postal et la ville. Appuyez sur Enregistrer.",
+      "questions": [
+        ["Quel appareil utilise-t-on ?", "Votre téléphone", "Votre ordinateur", "Votre tablette"],
+        ["De qui complète-t-on la fiche ?", "Votre médecin", "Votre dentiste", "Votre voisin"],
+        ["Quel bouton touche-t-on en premier ?", "Modifier", "Fermer", "Partager"],
+        ["Que faut-il taper après la rue ?", "Le numéro du bâtiment", "Le prénom du médecin", "Le numéro de téléphone"],
+        ["Quel bouton termine le travail ?", "Enregistrer", "Effacer", "Appeler"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Un seul colis par table",
+      "texte": "Sur votre table, vous avez trois étiquettes pour un seul colis. Écoutez bien l’adresse de la cliente. Elle habite avenue du Lac, au numéro quatorze, à Vevey. Entourez la bonne étiquette au crayon. Passez ensuite le colis au groupe derrière vous.",
+      "questions": [
+        ["Combien d’étiquettes a-t-on ?", "Trois", "Cinq", "Huit"],
+        ["Où habite la cliente ?", "À Vevey", "À Rolle", "À Morges"],
+        ["Quel est le nom de l’avenue ?", "Du Lac", "Du Parc", "Du Port"],
+        ["Quel numéro porte le bâtiment ?", "Quatorze", "Quarante", "Dix-sept"],
+        ["Avec quoi entoure-t-on la réponse ?", "Au crayon", "Au stylo", "Au feutre"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le nom sur la sonnette",
+      "texte": "Quand vous arrivez dans l’immeuble, cherchez votre appartement sur la liste à côté de l’ascenseur. Notez son numéro. Donnez ce numéro et votre nom à la concierge. Elle prépare deux étiquettes, une pour la sonnette et une pour la boîte aux lettres.",
+      "questions": [
+        ["Où est la liste ?", "À côté de l’ascenseur", "Sous la fenêtre", "Près du garage"],
+        ["Que devez-vous noter ?", "Son numéro", "Son prix", "Sa couleur"],
+        ["À qui donnez-vous votre nom ?", "À la concierge", "À la voisine", "À la factrice"],
+        ["Combien d’étiquettes prépare cette personne ?", "Deux", "Trois", "Quatre"],
+        ["Pour quoi est la seconde étiquette ?", "Pour la boîte aux lettres", "Pour la cave", "Pour le vélo"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Donner sa position au téléphone",
+      "texte": "Si vous appelez les secours, commencez par dire où vous êtes. Lisez le nom de la rue sur la plaque. Cherchez le numéro sur la maison. Donnez aussi le nom de la commune. Parlez lentement et restez en ligne.",
+      "questions": [
+        ["Qui appelez-vous ?", "Les secours", "Les voisins", "Les amis"],
+        ["Que dites-vous en premier ?", "Où vous êtes", "Votre âge", "Votre métier"],
+        ["Où lisez-vous le nom de la rue ?", "Sur la plaque", "Sur la porte", "Sur le toit"],
+        ["Quel nom donnez-vous avec celui de la rue ?", "Le nom de la commune", "Le nom de l’école", "Le nom du médecin"],
+        ["Comment devez-vous parler ?", "Lentement", "Très vite", "Tout bas"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le guichet des inscriptions déménage",
+      "texte": "Avis aux futurs élèves. Dès lundi, le bureau des inscriptions vous accueille à sa nouvelle adresse, rue du Nord, numéro trente, à Sion. Le bureau est au rez-de-chaussée. Les cours de français restent dans le bâtiment de la gare.",
+      "questions": [
+        ["À qui s’adresse l’annonce ?", "Aux futurs élèves", "Aux parents", "Aux professeurs"],
+        ["Quand le changement commence-t-il ?", "Lundi", "Jeudi", "Mardi"],
+        ["Dans quelle ville est le bureau ?", "À Sion", "À Martigny", "À Genève"],
+        ["Quel numéro faut-il chercher ?", "Trente", "Treize", "Trois"],
+        ["À quel niveau est le bureau ?", "Au rez-de-chaussée", "Au premier étage", "Au sous-sol"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Une nouvelle rue près du stade",
+      "texte": "Le conseil communal annonce le nom de la nouvelle rue près du stade. Elle s’appelle rue des Sports. Les premières maisons portent les numéros un à neuf. Les familles reçoivent leur nouvelle adresse cette semaine par courrier.",
+      "questions": [
+        ["Qui fait cette annonce ?", "Le conseil communal", "Le club de foot", "Le directeur"],
+        ["Près de quoi passe la rue ?", "Du stade", "Du cinéma", "Du lac"],
+        ["Quel nom a été choisi ?", "Rue des Sports", "Rue des Jeux", "Rue des Fêtes"],
+        ["Qui va recevoir la nouvelle adresse ?", "Les familles", "Les magasins", "Les écoles"],
+        ["Comment arrive la nouvelle adresse ?", "Par courrier", "Par téléphone", "Par message"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Une erreur sur les billets",
+      "texte": "Attention, sur les billets du spectacle de danse, le numéro de la salle est faux. La bonne adresse est chemin des Pins, cinquante, à Nyon. Une personne avec un foulard jaune vous attend au coin de la rue dès dix-neuf heures.",
+      "questions": [
+        ["De quel spectacle parle-t-on ?", "De danse", "De magie", "De théâtre"],
+        ["Quelle information est fausse ?", "Le numéro de la salle", "Le jour du spectacle", "Le prix du billet"],
+        ["Quel est le bon numéro ?", "Cinquante", "Quinze", "Vingt"],
+        ["De quelle couleur est le foulard ?", "Jaune", "Rouge", "Vert"],
+        ["À quelle heure commence l’accueil ?", "Dix-neuf heures", "Dix-huit heures", "Vingt heures"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le facteur passe plus tôt",
+      "texte": "Aux habitants du quartier des Vignes, le facteur change d’horaire mardi. Il passe entre huit heures et dix heures. Pour une lettre avec signature, préparez votre carte d’identité. Si vous êtes absents, cherchez un avis dans votre boîte aux lettres.",
+      "questions": [
+        ["Quel quartier est concerné ?", "Des Vignes", "Des Fleurs", "Des Sources"],
+        ["Qui change d’horaire ?", "Le facteur", "Le médecin", "Le boulanger"],
+        ["Quel jour est concerné ?", "Mardi", "Samedi", "Vendredi"],
+        ["Quel document faut-il préparer ?", "Votre carte d’identité", "Votre permis de conduire", "Votre contrat"],
+        ["Où trouve-t-on l’avis ?", "Dans votre boîte aux lettres", "Dans votre cuisine", "Dans votre voiture"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Deux portes pour le marché couvert",
+      "texte": "Le marché couvert ouvre deux entrées pendant les travaux. Les clients entrent par la place du Midi, au numéro cinq. Pour les commerçants, l’entrée est rue du Pont, derrière la poste. Les deux portes ferment à quatorze heures.",
+      "questions": [
+        ["Pourquoi y a-t-il deux entrées ?", "Les travaux", "Le concert", "La fête"],
+        ["Où entrent les clients ?", "Par la place du Midi", "Par la place du Lac", "Par la place du Port"],
+        ["Quel numéro cherchent les clients ?", "Cinq", "Neuf", "Huit"],
+        ["Quel bâtiment est devant l’entrée des commerçants ?", "La poste", "La banque", "La pharmacie"],
+        ["Quand ferment les portes ?", "À quatorze heures", "À treize heures", "À seize heures"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le repas des aînés aura lieu ailleurs",
+      "texte": "La commune invite les aînés au repas du printemps mercredi. Cette année, le repas a lieu dans la grande salle du collège, route de la Forêt, numéro onze. Un bus gratuit part de la fontaine à onze heures et demie.",
+      "questions": [
+        ["Qui organise le repas ?", "La commune", "Le club de sport", "Le restaurant"],
+        ["De quelle saison parle-t-on ?", "Printemps", "Automne", "Été"],
+        ["Quel jour a lieu le repas ?", "Mercredi", "Vendredi", "Dimanche"],
+        ["Où mange-t-on ?", "Dans la grande salle du collège", "Dans un jardin", "Dans un café"],
+        ["D’où part le bus ?", "De la fontaine", "De la gare", "Du port"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Collecte de jouets à l’ancienne école",
+      "texte": "Notre association cherche des jouets en bon état. Vous pouvez les apporter à l’ancienne école du village. Voici l’adresse pour les parents qui viennent en voiture. Chemin du Pré, numéro huit. Le local ouvre le samedi après-midi de deux heures à cinq heures.",
+      "questions": [
+        ["Que cherche l’association ?", "Des jouets", "Des vêtements", "Des meubles"],
+        ["Dans quel bâtiment apporte-t-on les objets ?", "À l’ancienne école", "À la mairie", "À la bibliothèque"],
+        ["Quel chemin faut-il prendre ?", "Du Pré", "Du Bois", "Du Lac"],
+        ["À quel numéro se trouve le local ?", "Huit", "Six", "Dix"],
+        ["Quel jour peut-on venir ?", "Samedi", "Mardi", "Mercredi"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La sortie du groupe de marche",
+      "texte": "Le groupe de marche donne rendez-vous à ses membres demain matin, à la maison de quartier. Son adresse est rue de la Paix, numéro dix-sept. Le départ est à neuf heures. Vous pouvez laisser vos sacs dans le hall.",
+      "questions": [
+        ["Quel groupe est concerné ?", "Le groupe de marche", "Le groupe de danse", "Le groupe de musique"],
+        ["Quel bâtiment faut-il chercher ?", "La maison de quartier", "La piscine", "La gare"],
+        ["Dans quelle rue a lieu la rencontre ?", "Rue de la Paix", "Rue de la Poste", "Rue de la Place"],
+        ["À quelle heure part le groupe ?", "À neuf heures", "À sept heures", "À dix heures"],
+        ["Où laisser les sacs ?", "Dans le hall", "Dans la cour", "Dans la cave"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La permanence du quartier du Port",
+      "texte": "Habitants du quartier du Port, vous avez une question sur votre adresse ? La permanence de la commune vous reçoit sans rendez-vous chaque jeudi. Venez au douze, rue des Pêcheurs. L’accueil se trouve au deuxième étage, à droite en sortant de l’ascenseur.",
+      "questions": [
+        ["Dans quel quartier est la permanence ?", "Du Port", "Du Parc", "Du Pont"],
+        ["Quel jour est-elle ouverte ?", "Jeudi", "Mardi", "Lundi"],
+        ["Quel est le numéro du bâtiment ?", "Douze", "Deux", "Vingt"],
+        ["À quel étage faut-il aller ?", "Au deuxième étage", "Au premier étage", "Au troisième étage"],
+        ["De quel côté faut-il tourner ?", "À droite", "À gauche", "Tout droit"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les rues qui portent un prénom",
+      "texte": "Bonjour sur Radio Colline ! Aujourd’hui, nous sommes à la rue Louise. Pourquoi ce prénom ? Louise était la première infirmière du village. Elle habitait au numéro sept. Chaque printemps, les enfants de l’école déposent des fleurs devant sa maison.",
+      "questions": [
+        ["Quelle radio écoute-t-on ?", "Radio Colline", "Radio Matin", "Radio Jeunesse"],
+        ["Quel prénom porte la rue ?", "Louise", "Pauline", "Julie"],
+        ["Quel métier faisait cette personne ?", "Infirmière", "Vendeuse", "Boulangère"],
+        ["Quel était son numéro de rue ?", "Sept", "Trois", "Huit"],
+        ["Que déposent les enfants ?", "Des fleurs", "Des jouets", "Des bougies"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "L’adresse de la semaine sur Radio Lac",
+      "texte": "Bienvenue dans notre émission du mercredi. L’adresse de la semaine, c’est le quinze, avenue de la Gare, à Morges. Derrière une porte bleue, on trouve une petite bibliothèque. Sa spécialité ? Des livres de cuisine de tous les pays.",
+      "questions": [
+        ["Quel jour passe l’émission ?", "Mercredi", "Lundi", "Dimanche"],
+        ["Quel numéro entend-on ?", "Quinze", "Cinq", "Cinquante"],
+        ["Dans quelle ville est cette adresse ?", "À Morges", "À Nyon", "À Sion"],
+        ["Quelle est la couleur de la porte ?", "Bleue", "Rouge", "Jaune"],
+        ["Que peut-on emprunter ?", "Des livres de cuisine", "Des livres de sport", "Des livres de musique"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Quatre chiffres sur la ligne du bas",
+      "texte": "Ce matin, sur Radio Courrier, parlons du code postal en Suisse. Il a quatre chiffres. Sur une enveloppe, on écrit le code avant le nom de la ville. Par exemple, pour le centre de Fribourg, on écrit mille sept cents, puis Fribourg.",
+      "questions": [
+        ["De quoi parle l’émission ?", "Du code postal", "Du prix des timbres", "Du travail de nuit"],
+        ["Quel pays est cité ?", "Suisse", "France", "Italie"],
+        ["Combien de chiffres a ce code ?", "Quatre", "Trois", "Cinq"],
+        ["Où écrit-on le code ?", "Avant le nom de la ville", "Après le nom de la ville", "Sous le timbre"],
+        ["Quelle ville sert d’exemple ?", "Fribourg", "Lausanne", "Genève"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La tournée en montagne",
+      "texte": "Vous écoutez Radio Montagne. Ce matin, nous suivons Alice, factrice dans une vallée. Sa première adresse est une ferme. Sa dernière adresse est un hôtel au bout du village. Entre les deux, elle s’arrête chez vingt familles. En hiver, elle termine sa tournée à pied.",
+      "questions": [
+        ["Comment s’appelle la factrice ?", "Alice", "Sonia", "Maëlle"],
+        ["Quel est son premier arrêt ?", "Une ferme", "Un chalet", "Une villa"],
+        ["Où finit la tournée ?", "Un hôtel", "Un restaurant", "Un cinéma"],
+        ["Combien de familles visite-t-elle entre les deux ?", "Vingt", "Dix", "Trente"],
+        ["Comment termine-t-elle en hiver ?", "À pied", "À vélo", "En voiture"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Un numéro sur deux",
+      "texte": "Bonjour, voici la minute pratique de Radio Centre. Je suis rue Centrale. À gauche, je vois les numéros deux, quatre et six. À droite, je vois les numéros un, trois et cinq. Pour trouver le numéro huit, je continue sur le trottoir de gauche.",
+      "questions": [
+        ["Dans quelle rue est le journaliste ?", "Rue Centrale", "Rue Neuve", "Rue Haute"],
+        ["Quel numéro voit-il à gauche ?", "Quatre", "Dix", "Douze"],
+        ["Quel numéro voit-il à droite ?", "Cinq", "Sept", "Neuf"],
+        ["Quel numéro cherche-t-il ?", "Huit", "Vingt", "Seize"],
+        ["Où continue-t-il ?", "Sur le trottoir de gauche", "Sur le trottoir de droite", "Sur la place"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La rue la plus courte du quartier",
+      "texte": "C’est l’heure de notre jeu sur Radio Ville ! Hier, il fallait trouver la rue la plus courte du quartier. Bravo à Lila ! Elle a reconnu la rue du Four sur notre photo. Cette rue compte seulement trois maisons. Lila gagne un repas pour deux.",
+      "questions": [
+        ["Que fallait-il faire ?", "Trouver la rue la plus courte", "Trouver la rue la plus longue", "Trouver le plus grand parc"],
+        ["Qui gagne ?", "Lila", "Nina", "Lola"],
+        ["Comment s’appelle la rue ?", "Rue du Four", "Rue du Lac", "Rue du Bourg"],
+        ["Combien de maisons y a-t-il ?", "Trois", "Quatre", "Six"],
+        ["Que gagne la personne ?", "Un repas pour deux", "Une sortie en bateau", "Un billet de théâtre"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les anciennes adresses de la ville",
+      "texte": "Sur les ondes de Radio Rhône, voici notre page d’histoire. Dans la vieille ville, la rue du Marché a changé de nom. Aujourd’hui, elle s’appelle rue des Artisans. La boulangerie du coin garde une photo de l’ancienne plaque dans sa vitrine.",
+      "questions": [
+        ["Quelle radio entend-on ?", "Radio Rhône", "Radio Jura", "Radio Sport"],
+        ["Dans quelle partie de la ville est la rue ?", "Dans la vieille ville", "Près du lac", "Près de la gare"],
+        ["Quel est l’ancien nom ?", "Rue du Marché", "Rue du Port", "Rue du Collège"],
+        ["Quel commerce garde une photo ?", "La boulangerie", "La librairie", "La pharmacie"],
+        ["Où est la photo ?", "Dans sa vitrine", "Sur une chaise", "Sur le comptoir"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Des adresses pour les livres en voyage",
+      "texte": "Notre reportage du jour commence dans le bus. À chaque arrêt, on lit sur une petite affiche l’adresse de la boîte à livres la plus proche. Ici, à l’arrêt du Théâtre, il faut aller place des Marronniers, au numéro six. Prenez un livre, c’est gratuit !",
+      "questions": [
+        ["Où commence le reportage ?", "Dans le bus", "Dans le train", "Dans le bateau"],
+        ["Où lit-on les adresses ?", "Sur une petite affiche", "Sur un billet", "Sur une enveloppe"],
+        ["À quel arrêt est le journaliste ?", "Du Théâtre", "Du Stade", "Du Parc"],
+        ["Quel numéro cherche-t-il ?", "Six", "Dix", "Cinq"],
+        ["Combien coûte un livre ?", "C’est gratuit", "Deux francs", "Cinq francs"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La carte postale de la chanson",
+      "texte": "En direct sur Radio Soleil, voici la chanson du matin ! Elle est pour Paul, notre fidèle auditeur de Bulle. Paul nous envoie une carte postale de son village. Notre adresse pour vos cartes ? Radio Soleil, place de la Musique, trente et un, à Lausanne.",
+      "questions": [
+        ["Pour qui est la chanson ?", "Paul", "Pierre", "Marc"],
+        ["De quelle ville vient cet auditeur ?", "Bulle", "Berne", "Rolle"],
+        ["Qu’envoie-t-il ?", "Une carte postale", "Un dessin", "Une photo"],
+        ["Quelle place figure dans l’adresse ?", "Place de la Musique", "Place de la Danse", "Place de la Gare"],
+        ["Dans quelle ville est la radio ?", "À Lausanne", "À Genève", "À Montreux"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "La clé au numéro voisin",
+      "texte": "Salut Sami, c’est ta sœur ! J’ai oublié de te donner ma nouvelle adresse. C’est le dix, rue des Prés, à Aigle. La voisine du numéro douze a ma clé. Va chez elle avant six heures, après elle part au travail. Merci !",
+      "questions": [
+        ["Qui appelle Sami ?", "Sœur", "Mère", "Tante"],
+        ["Dans quelle rue habite la personne qui appelle ?", "Rue des Prés", "Rue des Champs", "Rue des Vignes"],
+        ["Quel est son numéro ?", "Dix", "Treize", "Seize"],
+        ["Que garde la voisine ?", "Clé", "Sac", "Courrier"],
+        ["Quand faut-il passer ?", "Avant six heures", "Avant cinq heures", "Avant sept heures"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Le colis sans appartement",
+      "texte": "Bonjour, ici le service des colis. Nous avons votre adresse à Delémont. Il manque seulement le numéro de votre appartement. Pouvez-vous nous rappeler avant vendredi ? Votre paquet de chaussures reste au dépôt de la gare. Merci et bonne journée !",
+      "questions": [
+        ["Quel service appelle ?", "Le service des colis", "Le service des bus", "Le service des écoles"],
+        ["Dans quelle ville habite le client ?", "À Delémont", "À Sion", "À Morges"],
+        ["Que manque-t-il ?", "Le numéro de votre appartement", "Le nom de la rue", "Le code postal"],
+        ["Quand faut-il rappeler ?", "Avant vendredi", "Avant mardi", "Avant jeudi"],
+        ["Que contient le paquet ?", "Chaussures", "Livres", "Fleurs"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "L’invitation revenue à la maison",
+      "texte": "Coucou Ana, c’est Max. La poste me retourne ton invitation pour mon mariage. J’ai écrit ton ancienne adresse à Yverdon. Tu peux m’envoyer la nouvelle par message ce soir ? Je retourne à la poste demain matin. À bientôt !",
+      "questions": [
+        ["Qui laisse le message ?", "Max", "Luc", "Tom"],
+        ["Pour quelle fête est l’invitation ?", "Mariage", "Anniversaire", "Départ"],
+        ["Quelle ville est sur l’enveloppe ?", "Yverdon", "Bienne", "Bulle"],
+        ["Comment Ana doit-elle donner son adresse ?", "Par message", "Par lettre", "Par téléphone à la poste"],
+        ["Quand Max retourne-t-il à la poste ?", "Demain matin", "Demain soir", "Cet après-midi"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "La même rue dans deux villages",
+      "texte": "Dimanche, je vais voir ma cousine. Elle habite rue du Château. Je trouve vite la rue mais je ne vois pas sa maison. Je l’appelle. Elle rit. Je suis dans le village voisin ! La rue a le même nom dans les deux villages.",
+      "questions": [
+        ["Quel jour se passe cette histoire ?", "Dimanche", "Samedi", "Jeudi"],
+        ["Qui est-ce que je vais voir ?", "Ma cousine", "Ma tante", "Ma sœur"],
+        ["Quel nom porte la rue ?", "Rue du Château", "Rue du Chalet", "Rue du Moulin"],
+        ["Comment réagit ma cousine ?", "Elle rit", "Elle pleure", "Elle crie"],
+        ["Où suis-je ?", "Dans le village voisin", "Devant sa maison", "Dans une grande ville"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Le carnet des anniversaires de la classe",
+      "texte": "Je m’appelle Noor. Voici mon carnet pour la classe. Sur les pages blanches, j’écris les anniversaires. Sur les pages vertes, je note les adresses de mes camarades. Pour envoyer une carte, je cherche d’abord le prénom, puis je vérifie le code postal.",
+      "questions": [
+        ["Qui présente son carnet ?", "Noor", "Yasmin", "Lina"],
+        ["Que trouve-t-on sur les pages blanches ?", "Les anniversaires", "Les devoirs", "Les vacances"],
+        ["Quelle est la couleur des pages avec les adresses ?", "Vertes", "Rouges", "Bleues"],
+        ["Que cherche-t-on en premier ?", "Le prénom", "Le nom de la rue", "Le numéro de la maison"],
+        ["Que vérifie-t-on ensuite ?", "Le code postal", "Le numéro de téléphone", "Le nom de l’école"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Le nom de notre maison",
+      "texte": "Quand j’étais petit, ma maison n’avait pas de numéro. Sur les enveloppes, ma grand-mère écrivait le nom de la maison, Les Sapins. Le facteur connaissait toute la famille. Maintenant, j’habite en ville et mon adresse commence par un numéro, le quarante-deux.",
+      "questions": [
+        ["Que manquait-il à la maison ?", "Un numéro", "Un toit", "Une porte"],
+        ["Qui écrivait sur les enveloppes dans mon enfance ?", "Ma grand-mère", "Ma mère", "Ma tante"],
+        ["Quel était le nom de la maison ?", "Les Sapins", "Les Roses", "Les Chênes"],
+        ["Qui connaissait la famille ?", "Le facteur", "Le boulanger", "Le médecin"],
+        ["Où habite la personne aujourd’hui ?", "En ville", "À la campagne", "À la montagne"]
+      ]
     }
   ],
   "logements": [
@@ -1425,6 +1893,510 @@
           "Une glace"
         ]
       ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un réveil près des vaches",
+      "texte": "Envie de dormir à la campagne ? La ferme des Prés ouvre ses chambres aux familles pendant les vacances de printemps. Au réveil, les enfants peuvent donner du foin aux vaches. Le petit déjeuner est compris dans le prix. Réservez votre nuit par téléphone !",
+      "questions": [
+        ["Quel logement est proposé ?", "La ferme", "Le studio", "Le chalet"],
+        ["À qui sont destinées les chambres ?", "Aux familles", "Aux écoles", "Aux clubs"],
+        ["En quelle saison ?", "Printemps", "Été", "Automne"],
+        ["Que donnent les enfants aux vaches ?", "Du foin", "Du pain", "Du lait"],
+        ["Comment réserver ?", "Par téléphone", "Par courrier", "Sur place"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "La petite maison qui roule",
+      "texte": "Changez de paysage sans changer de lit ! Louez une caravane au garage du Lac. Elle a quatre places et une petite cuisine. Nous fournissons la vaisselle. Pour toute location de sept jours, nous offrons deux chaises de camping.",
+      "questions": [
+        ["Que peut-on louer ?", "Une caravane", "Une cabane", "Une tente"],
+        ["Où la trouve-t-on ?", "Au garage du Lac", "À la gare", "Au port"],
+        ["Combien de places a-t-elle ?", "Quatre", "Trois", "Cinq"],
+        ["Que fournit le garage pour les repas ?", "La vaisselle", "Le pain", "Les boissons"],
+        ["Quel cadeau reçoit-on pour une semaine ?", "Deux chaises de camping", "Une lampe", "Une table pliante"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les portes de neige",
+      "texte": "Vivez une nuit dans un igloo à la montagne ! Un guide vous accueille à la gare du village. Vous montez ensemble à pied dans la neige. Le soir, vous partagez une fondue. Les enfants de moins de douze ans doivent venir avec un adulte.",
+      "questions": [
+        ["Où dort-on ?", "Dans un igloo", "Dans une tente", "Dans un chalet"],
+        ["Qui vous accueille ?", "Un guide", "Une infirmière", "Un cuisinier"],
+        ["Où a lieu la rencontre ?", "À la gare du village", "Devant la mairie", "Au restaurant"],
+        ["Comment monte-t-on ?", "À pied", "À vélo", "En voiture"],
+        ["Que mange-t-on le soir ?", "Une fondue", "Une soupe", "Une salade"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les clés pour étudiants",
+      "texte": "Étudiants, vous cherchez un petit logement près de votre école ? Notre résidence à Neuchâtel propose un studio meublé avec une grande fenêtre. Le loyer est de six cents francs par mois. Internet est compris. Venez le visiter jeudi après les cours !",
+      "questions": [
+        ["À qui s’adresse cette publicité ?", "Étudiants", "Parents", "Retraités"],
+        ["Dans quelle ville est le logement ?", "À Neuchâtel", "À Sion", "À Morges"],
+        ["Quel logement peut-on visiter ?", "Un studio", "Une maison", "Une villa"],
+        ["Quel service est inclus ?", "Internet", "Le ménage", "La lessive"],
+        ["Quel jour a lieu la visite ?", "Jeudi", "Lundi", "Mardi"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un château pour vos fêtes",
+      "texte": "Votre mariage approche ? Recevez vos amis au château du Bois ! Nous proposons une grande salle pour le repas et dix chambres pour dormir sur place. Les photos dans le parc sont gratuites. Découvrez le château dimanche de dix heures à midi.",
+      "questions": [
+        ["Quelle fête préparez-vous ?", "Mariage", "Anniversaire", "Noël"],
+        ["Quel lieu est proposé ?", "Château", "Chalet", "Ferme"],
+        ["Combien de chambres y a-t-il ?", "Dix", "Six", "Huit"],
+        ["Où peut-on faire des photos ?", "Dans le parc", "Dans la cuisine", "Sur le toit"],
+        ["Quel jour peut-on visiter ?", "Dimanche", "Samedi", "Vendredi"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une tente prête à votre arrivée",
+      "texte": "Au camping des Sables, votre tente est déjà sur place. Elle est bleue et porte le nom de votre famille. Il y a deux grands lits à l’intérieur. En juillet, les clients peuvent utiliser nos vélos gratuitement pour aller à la plage.",
+      "questions": [
+        ["Dans quoi dormez-vous ?", "Tente", "Caravane", "Cabane"],
+        ["Quelle est sa couleur ?", "Bleue", "Jaune", "Rouge"],
+        ["Que peut-on lire sur le logement ?", "Le nom de votre famille", "Le prix de la nuit", "Le nom du village"],
+        ["Combien de lits y a-t-il ?", "Deux", "Trois", "Quatre"],
+        ["Quel mois les vélos sont-ils gratuits ?", "Juillet", "Janvier", "Octobre"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "De la place pour votre atelier",
+      "texte": "Vous habitez en ville et vous aimez le calme ? Visitez notre pavillon à vendre à Payerne. Derrière le jardin, un atelier lumineux vous attend pour peindre ou bricoler. Le bus pour la gare s’arrête devant la maison. Appelez notre agence pour une visite !",
+      "questions": [
+        ["Quel logement est à vendre ?", "Pavillon", "Château", "Studio"],
+        ["Dans quelle ville ?", "À Payerne", "À Berne", "À Genève"],
+        ["Où est l’atelier ?", "Derrière le jardin", "Sous le toit", "Dans la cave"],
+        ["Que peut-on faire dans l’atelier ?", "Peindre", "Dormir", "Nager"],
+        ["Quel transport passe devant la maison ?", "Le bus", "Le train", "Le tram"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une nuit dans les branches",
+      "texte": "Passez la nuit dans une cabane au milieu des arbres ! Chez Nid Vert, chaque cabane a une terrasse pour observer les oiseaux. Un panier de fruits vous attend le matin. Profitez de notre offre de septembre, la deuxième nuit est à moitié prix.",
+      "questions": [
+        ["Où dort-on ?", "Dans une cabane", "Dans une caravane", "Dans un château"],
+        ["Que trouve-t-on dehors ?", "Une terrasse", "Un potager", "Un garage"],
+        ["Que peut-on observer ?", "Les oiseaux", "Les poissons", "Les chevaux"],
+        ["Que reçoit-on le matin ?", "Un panier de fruits", "Un paquet de biscuits", "Un bouquet de fleurs"],
+        ["Quand peut-on profiter de l’offre ?", "Septembre", "Février", "Juin"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Avant de choisir un studio",
+      "texte": "Pendant la visite du studio, vérifiez la place pour vos meubles. Mesurez le mur à côté de la fenêtre. Notez la largeur dans votre carnet. Ouvrez le placard pour voir les étagères. Demandez enfin le prix du chauffage.",
+      "questions": [
+        ["Quel logement visite-t-on ?", "Studio", "Chalet", "Villa"],
+        ["Que faut-il mesurer ?", "Le mur", "Le lit", "La table"],
+        ["Où écrit-on la largeur ?", "Dans votre carnet", "Sur la porte", "Sur la main"],
+        ["Que faut-il ouvrir ?", "Le placard", "Le frigo", "Le tiroir"],
+        ["Quel prix faut-il demander ?", "Du chauffage", "Du garage", "Du téléphone"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La maquette du village",
+      "texte": "En groupe, construisez un village sur cette table. Mettez la ferme à gauche de l’école. Placez la villa près du pont. Pour la cabane, choisissez un endroit dans la forêt. Avec le crayon gris, dessinez une route entre les maisons.",
+      "questions": [
+        ["Où fait-on le village ?", "Sur cette table", "Par terre", "Sur le mur"],
+        ["Que met-on à gauche de l’école ?", "La ferme", "Le chalet", "Le studio"],
+        ["Où doit être la villa ?", "Près du pont", "Près du lac", "Près de la gare"],
+        ["Quel logement va dans la forêt ?", "La cabane", "La tente", "La caravane"],
+        ["De quelle couleur est le crayon ?", "Gris", "Vert", "Bleu"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "En arrivant au chalet",
+      "texte": "Pour entrer dans le chalet, prenez la clé dans la boîte rouge. Ouvrez les fenêtres pendant dix minutes. Mettez vos chaussures sur le tapis près de la porte. Prenez une couverture par personne dans l’armoire de la chambre.",
+      "questions": [
+        ["Quel logement occupez-vous ?", "Le chalet", "La ferme", "Le château"],
+        ["Quelle est la couleur de la boîte ?", "Rouge", "Verte", "Bleue"],
+        ["Combien de temps faut-il ouvrir les fenêtres ?", "Dix minutes", "Cinq minutes", "Vingt minutes"],
+        ["Que pose-t-on sur le tapis ?", "Vos chaussures", "Vos sacs", "Vos manteaux"],
+        ["Que prend chaque personne ?", "Une couverture", "Un oreiller", "Un drap"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Préparer sa demande de location",
+      "texte": "Pour louer cet appartement, remplissez le formulaire en ligne. Indiquez le nombre de personnes dans votre famille. Choisissez une date pour entrer dans le logement. Ajoutez une copie de votre pièce d’identité. Vérifiez votre numéro de téléphone avant d’envoyer votre demande.",
+      "questions": [
+        ["Quel type de logement voulez-vous louer ?", "Appartement", "Chalet", "Caravane"],
+        ["Où se trouve le formulaire ?", "En ligne", "Au guichet", "Dans le hall"],
+        ["Quel nombre faut-il indiquer ?", "Le nombre de personnes", "Le nombre de pièces", "Le nombre de fenêtres"],
+        ["De quel document faut-il une copie ?", "Votre pièce d’identité", "Votre diplôme", "Votre abonnement"],
+        ["Que doit-on vérifier ?", "Votre numéro de téléphone", "Votre nom", "Votre adresse"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le retour de la caravane",
+      "texte": "Avant de rendre la caravane, videz le petit frigo et lavez la table. Rangez les coussins sur la banquette. Fermez bien les fenêtres. À votre arrivée au garage, donnez les clés au mécanicien avec votre contrat de location.",
+      "questions": [
+        ["Que va-t-on rendre ?", "La caravane", "La tente", "Le studio"],
+        ["Quel appareil faut-il vider ?", "Le petit frigo", "Le four", "Le lave-vaisselle"],
+        ["Que pose-t-on sur la banquette ?", "Les coussins", "Les valises", "Les livres"],
+        ["Que faut-il fermer ?", "Les fenêtres", "Les placards", "Les rideaux"],
+        ["À qui remet-on les clés ?", "Au mécanicien", "Au directeur", "Au concierge"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "À la recherche d’une chambre",
+      "texte": "Pour chercher une chambre sur ce site, choisissez la ville. Dans la colonne de gauche, indiquez votre prix maximum. Cochez la case avec meubles si vous avez besoin d’un lit. Cliquez sur la photo pour voir le nom du quartier.",
+      "questions": [
+        ["Que cherchez-vous ?", "Une chambre", "Un garage", "Un bureau"],
+        ["Que choisissez-vous en premier ?", "La ville", "La rue", "La couleur"],
+        ["Dans quelle colonne indique-t-on le prix ?", "De gauche", "De droite", "Du milieu"],
+        ["Quel meuble est cité ?", "Un lit", "Un canapé", "Un bureau en bois"],
+        ["Sur quoi faut-il cliquer ?", "La photo", "La flèche", "La date"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Préparer la tente avant la nuit",
+      "texte": "Pour installer votre tente, cherchez un endroit plat près du chemin. Sortez la toile du sac et ouvrez-la à deux. Placez l’entrée face au lac. Gardez une lampe près de votre lit pour la nuit.",
+      "questions": [
+        ["Qu’installe-t-on ?", "Tente", "Caravane", "Cabane"],
+        ["Quel endroit faut-il choisir ?", "Un endroit plat", "Un endroit en pente", "Un endroit humide"],
+        ["D’où sortez-vous la toile ?", "Du sac", "Du tiroir", "Du garage"],
+        ["À quoi fait face l’entrée ?", "Au lac", "Au village", "Au port"],
+        ["Que doit-on garder près du lit ?", "Une lampe", "Une montre", "Une radio"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Que mettre dans l’annonce de la maison",
+      "texte": "Pour votre annonce, commencez par une photo de la maison. Indiquez le nombre de chambres et la taille du jardin. Précisez si le garage est grand. Écrivez le prix à la fin et ajoutez une adresse de contact.",
+      "questions": [
+        ["Par quoi commence l’annonce ?", "Une photo", "Une adresse du quartier", "Un dessin"],
+        ["Quel nombre faut-il donner ?", "Le nombre de chambres", "Le nombre de voisins", "Le nombre de voitures"],
+        ["Quelle taille faut-il indiquer ?", "Du jardin", "Du salon", "Du balcon"],
+        ["Sur quoi donne-t-on une précision ?", "Le garage", "La terrasse", "Le toit"],
+        ["Où note-t-on le prix ?", "À la fin", "Au milieu", "Au début"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Deux logements au-dessus du café",
+      "texte": "La commune de Belmont propose deux logements à loyer réduit au-dessus du café de la place. Le premier est un studio au deuxième étage. Le second est un appartement familial sous le toit. Les visites commencent mardi. Inscriptions à la mairie.",
+      "questions": [
+        ["Qui propose les logements ?", "La commune de Belmont", "Le café de la gare", "La banque"],
+        ["Combien de logements sont proposés ?", "Deux", "Trois", "Quatre"],
+        ["Que trouve-t-on au deuxième étage ?", "Un studio", "Une maison", "Un chalet"],
+        ["Quand commencent les visites ?", "Mardi", "Jeudi", "Samedi"],
+        ["Où s’inscrire ?", "À la mairie", "À la poste", "À la gare"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Une chambre chez une habitante",
+      "texte": "Une habitante de Lausanne cherche une étudiante pour partager sa maison dès le mois de septembre. La chambre est meublée. La cuisine est commune. En échange de trois heures de jardinage par semaine, le loyer est plus bas.",
+      "questions": [
+        ["Dans quelle ville est la maison ?", "Lausanne", "Fribourg", "Neuchâtel"],
+        ["Qui cherche-t-on ?", "Une étudiante", "Une cuisinière", "Une jardinière"],
+        ["Quand la chambre est-elle libre ?", "Septembre", "Janvier", "Juin"],
+        ["Quelle pièce est commune ?", "La cuisine", "Le salon", "La chambre des enfants"],
+        ["Quelle activité permet de payer moins cher ?", "Jardinage", "Repassage", "Lecture"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Fin de saison au bord de l’eau",
+      "texte": "Le camping du Port ferme pour l’hiver le trente octobre. Les propriétaires de caravanes doivent venir avant cette date. Le bureau est ouvert tous les matins sauf le dimanche. Les dernières tentes de location sont disponibles cette semaine à côté de la piscine.",
+      "questions": [
+        ["Quel lieu va fermer ?", "Le camping du Port", "Le parc du Lac", "Le jardin du Château"],
+        ["Pour quelle saison ?", "Hiver", "Printemps", "Été"],
+        ["Quel mois a lieu la fermeture ?", "Octobre", "Mars", "Juillet"],
+        ["Quel jour le bureau est-il fermé ?", "Dimanche", "Mardi", "Samedi"],
+        ["Où trouve-t-on les tentes ?", "À côté de la piscine", "Près du bureau", "Devant la gare"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La visite du vieux bâtiment",
+      "texte": "Samedi, les habitants du village peuvent visiter l’ancien bâtiment de la poste. Il y a maintenant six appartements pour les personnes âgées. La visite dure trente minutes. Rendez-vous à quinze heures devant la porte principale. L’entrée est gratuite.",
+      "questions": [
+        ["De quel ancien service parle-t-on ?", "De la poste", "De la gare", "De la mairie"],
+        ["Combien y a-t-il d’appartements ?", "Six", "Huit", "Douze"],
+        ["Pour qui sont les logements ?", "Les personnes âgées", "Les étudiants", "Les familles"],
+        ["Combien de temps dure la visite ?", "Trente minutes", "Vingt minutes", "Dix minutes"],
+        ["Quand commence-t-elle ?", "À quinze heures", "À dix heures", "À neuf heures"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Une famille pour la maison du gardien",
+      "texte": "Le club de tennis cherche une famille pour habiter la maison du gardien. C’est une petite villa près des terrains. La famille doit ouvrir le club le matin. Les personnes intéressées peuvent rencontrer la présidente mercredi soir.",
+      "questions": [
+        ["Quel club propose le logement ?", "Le club de tennis", "Le club de voile", "Le club de danse"],
+        ["Qui est recherché ?", "Une famille", "Un étudiant", "Un couple"],
+        ["De quel logement s’agit-il ?", "Villa", "Studio", "Chalet"],
+        ["Quand faut-il ouvrir le club ?", "Le matin", "Le soir", "La nuit"],
+        ["Quel jour peut-on voir la présidente ?", "Mercredi", "Mardi", "Vendredi"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Une nuit au chaud pour tous",
+      "texte": "Cette nuit, il fait très froid à Sierre. La ville ouvre la salle de sport aux personnes sans logement. Des lits et des couvertures sont disponibles dès vingt heures. Vous pouvez aussi prendre une soupe sur place. L’accueil est gratuit.",
+      "questions": [
+        ["Quel temps fait-il ?", "Très froid", "Très chaud", "Très sec"],
+        ["Dans quelle ville est-on ?", "À Sierre", "À Bienne", "À Aigle"],
+        ["Où les personnes peuvent-elles dormir ?", "La salle de sport", "La bibliothèque", "La mairie"],
+        ["À quelle heure commence l’accueil ?", "Vingt heures", "Dix-huit heures", "Dix-neuf heures"],
+        ["Que propose-t-on à manger ?", "Une soupe", "Une salade", "Une tarte"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Les petits chalets du centre de loisirs",
+      "texte": "Pour le camp d’été, les enfants dorment dans quatre chalets en bois. Chaque chalet porte un nom de fleur. Les enfants du groupe du matin sont dans le chalet Rose. Les parents peuvent déposer les sacs dimanche avant midi.",
+      "questions": [
+        ["En quelle saison a lieu le camp ?", "Été", "Automne", "Hiver"],
+        ["Combien y a-t-il de chalets ?", "Quatre", "Deux", "Six"],
+        ["En quoi sont-ils ?", "En bois", "En pierre", "En verre"],
+        ["Comment s’appelle le chalet du premier groupe ?", "Rose", "Lilas", "Tulipe"],
+        ["Quand apporter les sacs ?", "Dimanche", "Vendredi", "Jeudi"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Un appartement pour le personnel de nuit",
+      "texte": "À l’hôpital, un appartement est libre pour le personnel de nuit. Il se situe au dernier étage du bâtiment jaune. Il compte deux chambres et un petit salon. Le logement est disponible pour un mois. Contactez le bureau du personnel pour la clé.",
+      "questions": [
+        ["Quel logement est libre ?", "Un appartement", "Un chalet", "Un studio"],
+        ["Pour qui est-il ?", "Le personnel de nuit", "Les visiteurs", "Les enfants"],
+        ["Quelle est la couleur du bâtiment ?", "Jaune", "Bleu", "Blanc"],
+        ["Combien de chambres y a-t-il ?", "Deux", "Trois", "Cinq"],
+        ["Pour combien de temps peut-on rester ?", "Un mois", "Un an", "Un jour"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Les nouveaux voisins de la place",
+      "texte": "Après deux ans de travaux, le premier immeuble de la place des Berges est prêt. Douze familles arrivent lundi. La commune invite les voisins à partager un goûter dans la cour à seize heures. Chacun peut apporter une boisson.",
+      "questions": [
+        ["Combien de temps ont duré les travaux ?", "Deux ans", "Trois ans", "Un an"],
+        ["Qui emménage ?", "Douze familles", "Dix familles", "Deux familles"],
+        ["Quel jour les familles arrivent-elles ?", "Lundi", "Mardi", "Vendredi"],
+        ["Où a lieu le goûter ?", "Dans la cour", "Dans le parc", "Dans la salle"],
+        ["Que peut-on apporter ?", "Une boisson", "Une fleur", "Une chaise"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La plus petite maison de la rue",
+      "texte": "Sur Radio Quartier, nous entrons chez Mila. Sa maison mesure trois mètres de large. Dans la pièce du bas, il y a une cuisine et une table. Un escalier étroit monte à la chambre. Mila y dort avec son chat.",
+      "questions": [
+        ["Chez qui entre-t-on ?", "Mila", "Sofia", "Clara"],
+        ["Quelle est la largeur de la maison ?", "Trois mètres", "Cinq mètres", "Deux mètres"],
+        ["Quelle pièce est en bas ?", "Une cuisine", "Un salon", "Une salle de bains"],
+        ["Comment monte-t-on à la chambre ?", "Un escalier étroit", "Une échelle", "Un ascenseur"],
+        ["Quel animal vit avec Mila ?", "Chat", "Chien", "Lapin"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les maisons sur l’eau",
+      "texte": "Notre émission de ce matin vous emmène à Amsterdam. Ici, des familles vivent sur des bateaux. Par la fenêtre du salon, elles voient passer les canards. Devant chaque bateau, une petite passerelle en bois permet de rejoindre la rue.",
+      "questions": [
+        ["Quand passe l’émission ?", "Ce matin", "Ce soir", "Cette nuit"],
+        ["Quelle ville visite-t-on ?", "Amsterdam", "Paris", "Rome"],
+        ["Où vivent les familles ?", "Sur des bateaux", "Dans des caravanes", "Dans des villas"],
+        ["Quels animaux voit-on ?", "Les canards", "Les vaches", "Les chevaux"],
+        ["En quoi est la passerelle ?", "En bois", "En métal", "En verre"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le métier de gardien de cabane",
+      "texte": "Sur Radio Rando, parlons de la vie de Hugo. Il garde une cabane en montagne de juin à septembre. Chaque soir, il prépare des pâtes pour les marcheurs. Pour dormir, les visiteurs ont dix lits dans une seule pièce.",
+      "questions": [
+        ["Qui travaille en montagne ?", "Hugo", "Lucas", "Noé"],
+        ["Quel bâtiment garde-t-il ?", "Une cabane", "Une ferme", "Une villa"],
+        ["Quand commence son travail ?", "Juin", "Avril", "Janvier"],
+        ["Que prépare-t-il le soir ?", "Des pâtes", "Du riz", "Du pain"],
+        ["Combien de lits sont disponibles ?", "Dix", "Douze", "Quinze"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "L’immeuble aux mille fenêtres",
+      "texte": "Le chiffre du jour sur Radio Plus, c’est cinquante. Notre journaliste est au pied d’un gratte-ciel de cinquante étages. En bas, on trouve des magasins. Au milieu, il y a des bureaux. Tout en haut, des familles habitent des appartements avec vue sur le lac.",
+      "questions": [
+        ["Combien d’étages y a-t-il ?", "Cinquante", "Quinze", "Cent"],
+        ["Quel bâtiment décrit-on ?", "Gratte-ciel", "Chalet", "Pavillon"],
+        ["Que trouve-t-on en bas ?", "Des magasins", "Des classes", "Des restaurants"],
+        ["Qu’y a-t-il au milieu ?", "Des bureaux", "Des jardins", "Des salles de sport"],
+        ["Que voient les familles ?", "Le lac", "La mer", "La forêt"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le logement préféré des auditeurs",
+      "texte": "Vous écoutez Radio Alpes. Merci pour vos appels ! Vous aimez surtout le chalet pour les vacances. En deuxième place, vous avez choisi la maison avec jardin. Les jeunes de notre région préfèrent la tente. Et vous ? Écrivez-nous avant vendredi.",
+      "questions": [
+        ["Comment les auditeurs ont-ils participé ?", "Appels", "Lettres", "Photos"],
+        ["Quel logement arrive en tête ?", "Le chalet", "Le studio", "Le château"],
+        ["Quel espace accompagne la maison ?", "Jardin", "Terrasse", "Garage"],
+        ["Que préfèrent les jeunes ?", "La tente", "La caravane", "La villa"],
+        ["Quand faut-il écrire ?", "Avant vendredi", "Avant mardi", "Avant lundi"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Une maison sous un chapeau",
+      "texte": "La devinette du mercredi sur Radio Nature ! Notre maison a un gros toit de paille et de petites fenêtres. Elle se trouve à la campagne. Comment s’appelle cette maison ? La réponse est une chaumière. Bravo à Inès, qui gagne le livre de la semaine !",
+      "questions": [
+        ["Quel jour entend-on la devinette ?", "Mercredi", "Samedi", "Jeudi"],
+        ["De quoi est fait le toit ?", "Paille", "Bois", "Métal"],
+        ["Comment sont les fenêtres ?", "Petites", "Grandes", "Rondes"],
+        ["Quel est le nom de cette maison ?", "Une chaumière", "Un pavillon", "Une ferme"],
+        ["Que gagne Inès ?", "Le livre de la semaine", "Une visite", "Un billet de bus"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Habiter près du train",
+      "texte": "Notre reportage nous conduit à Yverdon, dans une ancienne gare. Au premier étage, deux frères partagent un appartement. Ils aiment regarder les trains depuis le balcon. Le soir, pour dormir au calme, ils ferment les fenêtres de leur chambre.",
+      "questions": [
+        ["Dans quelle ville se passe le reportage ?", "À Yverdon", "À Nyon", "À Morges"],
+        ["Quel bâtiment est devenu un logement ?", "Une ancienne gare", "Une ancienne école", "Une ancienne banque"],
+        ["Qui habite ensemble ?", "Deux frères", "Deux amis", "Deux sœurs"],
+        ["D’où regardent-ils les trains ?", "Depuis le balcon", "Depuis le salon", "Depuis le jardin"],
+        ["Que ferment-ils le soir ?", "Les fenêtres", "Les portes", "Les valises"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le refuge des artistes",
+      "texte": "Place à la culture sur Radio Jura. Trois artistes habitent un ancien château pendant tout le mois de mai. Ils peignent les murs du grand salon avec les enfants de la région. Le public peut découvrir leur travail le dernier dimanche du mois.",
+      "questions": [
+        ["Combien d’artistes participent ?", "Trois", "Cinq", "Sept"],
+        ["Dans quel bâtiment vivent-ils ?", "Château", "Chalet", "Studio"],
+        ["Quel mois sont-ils là ?", "Mai", "Mars", "Juin"],
+        ["De quelle pièce peignent-ils les murs ?", "Du grand salon", "De la chambre", "De la cuisine"],
+        ["Quand le public peut-il venir ?", "Dimanche", "Jeudi", "Mardi"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le prix d’une chambre dans la région",
+      "texte": "La minute logement sur Radio Campus. Ici, une chambre chez l’habitant coûte en moyenne quatre cents francs par mois. À ce prix, on partage souvent la salle de bains. Notre conseil aux étudiants, demandez une visite avant de signer le contrat.",
+      "questions": [
+        ["Quel logement est présenté ?", "Une chambre", "Un chalet", "Une caravane"],
+        ["Quel est le prix moyen par mois ?", "Quatre cents francs", "Cinq cents francs", "Trois cents francs"],
+        ["Que partage-t-on souvent ?", "La salle de bains", "Le jardin", "Le balcon"],
+        ["À qui s’adresse le conseil ?", "Aux étudiants", "Aux propriétaires", "Aux parents"],
+        ["Que faut-il demander ?", "Une visite", "Un lit", "Une clé"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "La caravane de Julie",
+      "texte": "Allô, c’est Julie ! Nous sommes au camping de Morat. La caravane est au fond, près des douches. Tu la reconnais à son parasol vert. Apporte ton sac de couchage et un pull pour le soir. À demain !",
+      "questions": [
+        ["Qui laisse ce message ?", "Julie", "Lucie", "Marie"],
+        ["Dans quelle ville est le camping ?", "Morat", "Berne", "Sion"],
+        ["Où est la caravane ?", "Près des douches", "Devant le bureau", "À côté du lac"],
+        ["De quelle couleur est le parasol ?", "Vert", "Blanc", "Rouge"],
+        ["Quel vêtement faut-il apporter ?", "Un pull", "Une veste", "Un pantalon"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Une place dans la colocation",
+      "texte": "Bonjour Thomas, c’est Nora. Une chambre se libère chez nous en janvier. Tu peux venir voir l’appartement après le travail mardi. Nous sommes trois et nous avons un petit chien. Dis-moi si tu veux manger avec nous ce soir-là.",
+      "questions": [
+        ["Qui appelle ?", "Nora", "Lisa", "Julie"],
+        ["Quand la chambre sera-t-elle libre ?", "Janvier", "Février", "Décembre"],
+        ["Quel jour peut-on visiter ?", "Mardi", "Jeudi", "Lundi"],
+        ["Combien de personnes habitent déjà là ?", "Trois", "Deux", "Cinq"],
+        ["Quel animal vit avec elles ?", "Chien", "Chat", "Oiseau"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Deux visites au même prix",
+      "texte": "Coucou Léa, j’ai vu les deux logements. Le studio est près du bureau mais il est sombre. L’appartement est plus loin et il a deux balcons. Le loyer est le même. Je préfère le deuxième. Tu peux venir le voir demain ?",
+      "questions": [
+        ["Combien de logements la personne a-t-elle vus ?", "Deux", "Trois", "Quatre"],
+        ["Quel logement est près du bureau ?", "Le studio", "La maison", "Le pavillon"],
+        ["Quel est son défaut ?", "Il est sombre", "Il est sale", "Il est vieux"],
+        ["Qu’a l’autre logement ?", "Deux balcons", "Un jardin", "Une cave"],
+        ["Quand Léa peut-elle venir ?", "Demain", "Ce soir", "Samedi"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Une cabane libre pour la nuit",
+      "texte": "Bonsoir madame, ici le refuge des Marmottes. Votre groupe de six peut dormir dans notre cabane samedi. Apportez des draps. Le petit déjeuner est servi à sept heures. Merci de nous rappeler pour confirmer avant jeudi soir.",
+      "questions": [
+        ["Quel refuge appelle ?", "Le refuge des Marmottes", "Le refuge des Aigles", "Le refuge des Chamois"],
+        ["Combien de personnes sont dans le groupe ?", "Six", "Cinq", "Douze"],
+        ["Quelle nuit est disponible ?", "Samedi", "Mardi", "Dimanche"],
+        ["Que faut-il apporter ?", "Des draps", "Des serviettes", "Des assiettes"],
+        ["À quelle heure mange-t-on ?", "À sept heures", "À huit heures", "À neuf heures"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Une bonne nouvelle pour le jardin",
+      "texte": "Salut maman, c’est Luc. Le propriétaire accepte notre dossier pour la maison à Bex ! On déménage en avril. Les enfants vont enfin pouvoir jouer dans le jardin. Tu peux nous aider à faire les cartons dimanche ?",
+      "questions": [
+        ["À qui s’adresse Luc ?", "Maman", "Papa", "Papi"],
+        ["Quel logement la famille va-t-elle habiter ?", "Maison", "Studio", "Chalet"],
+        ["Quand a lieu le déménagement ?", "En avril", "En juin", "En mars"],
+        ["Où vont jouer les enfants ?", "Dans le jardin", "Dans la cour", "Sur le balcon"],
+        ["Quand Luc demande-t-il de l’aide ?", "Dimanche", "Mercredi", "Lundi"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Dormir dans une seule pièce",
+      "texte": "Je m’appelle Ana. Avant, je vivais avec mes parents dans une grande maison. Maintenant, je suis seule dans un studio. Le matin, je replie le canapé pour avoir de la place. Le soir, il devient mon lit. J’aime beaucoup mon premier logement.",
+      "questions": [
+        ["Qui parle ?", "Ana", "Nina", "Aline"],
+        ["Avec qui vivais-je ?", "Mes parents", "Mes amis", "Mes frères"],
+        ["Quel est son logement actuel ?", "Un studio", "Une villa", "Une ferme"],
+        ["Quel meuble se transforme en lit ?", "Le canapé", "La table", "Le bureau"],
+        ["Quand ce meuble devient-il un lit ?", "Le soir", "À midi", "Au réveil"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Les vacances sous la pluie",
+      "texte": "L’été dernier, notre tente a pris l’eau en pleine nuit. Mon père a appelé le responsable du camping. Il nous a trouvé une chambre libre dans une ferme voisine. Nous avons fini nos vacances avec les poules et les lapins.",
+      "questions": [
+        ["Quand cette histoire a-t-elle lieu ?", "Été", "Printemps", "Hiver"],
+        ["Quel logement a pris l’eau ?", "Tente", "Caravane", "Chalet"],
+        ["Qui de ma famille a téléphoné ?", "Mon père", "Ma mère", "Ma tante"],
+        ["Où la famille a-t-elle dormi ensuite ?", "Dans une ferme", "Dans un château", "Dans un studio"],
+        ["Quels animaux sont avec les poules ?", "Les lapins", "Les chats", "Les chiens"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Notre maison de famille à trois étages",
+      "texte": "Voici notre maison de famille. Au rez-de-chaussée, ma grand-mère a son appartement. Au premier étage, mon oncle a un studio. Nous habitons au deuxième étage avec mes parents. Le dimanche, tout le monde se retrouve dans le jardin pour manger ensemble.",
+      "questions": [
+        ["Qui habite au rez-de-chaussée ?", "Ma grand-mère", "Ma sœur", "Ma cousine"],
+        ["Quel logement a mon oncle ?", "Un studio", "Un chalet", "Une villa"],
+        ["À quel étage est-ce que je vis ?", "Au deuxième étage", "Au troisième étage", "Au quatrième étage"],
+        ["Quand la famille se réunit-elle ?", "Dimanche", "Lundi", "Samedi"],
+        ["Où mange la famille ?", "Dans le jardin", "Dans la cuisine", "Dans le salon"]
+      ]
     }
   ],
   "a1-l04": [
@@ -2144,6 +3116,510 @@
           "Deux points",
           "Trois points"
         ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les tomates sur le balcon",
+      "texte": "Même en ville, vous pouvez avoir un petit potager ! Au magasin La Graine, achetez trois plants de tomates et recevez un pot rouge pour votre balcon. Notre équipe vous montre comment planter les tomates samedi à dix heures.",
+      "questions": [
+        ["Que peut-on avoir en ville ?", "Un petit potager", "Une grande cave", "Un nouveau toit"],
+        ["Combien de plants faut-il acheter ?", "Trois", "Deux", "Cinq"],
+        ["De quelle couleur est le pot ?", "Rouge", "Bleu", "Vert"],
+        ["Où mettre le pot ?", "Balcon", "Salon", "Grenier"],
+        ["Quand a lieu la démonstration ?", "Samedi", "Mardi", "Mercredi"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "La table qui s’ouvre",
+      "texte": "Votre salle à manger est petite ? Découvrez la table Plume ! Fermée, elle convient pour deux personnes. Ouverte, elle accueille six amis. Elle existe en bois clair et en bois foncé. Venez voir les deux modèles au salon du meuble à Bulle !",
+      "questions": [
+        ["Dans quelle pièce va ce meuble ?", "Salle à manger", "Chambre", "Cuisine"],
+        ["Quel meuble est proposé ?", "La table", "La chaise", "La lampe"],
+        ["Combien de personnes peuvent manger quand elle est ouverte ?", "Six", "Huit", "Dix"],
+        ["En quoi est-elle ?", "En bois", "En verre", "En métal"],
+        ["Où peut-on la voir ?", "À Bulle", "À Sion", "À Berne"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un salon plus lumineux",
+      "texte": "Envie de changer votre salon ? Chez Lumière, nos rideaux blancs laissent entrer le soleil. Nous venons mesurer vos fenêtres gratuitement. En mai, la pose est offerte pour trois fenêtres ou plus. Appelez-nous pour choisir votre tissu à la maison !",
+      "questions": [
+        ["Quelle pièce veut-on changer ?", "Salon", "Grenier", "Balcon"],
+        ["Quels articles vend-on ?", "Rideaux", "Tapis", "Coussins"],
+        ["De quelle couleur sont-ils ?", "Blancs", "Verts", "Bleus"],
+        ["Que mesure le magasin ?", "Vos fenêtres", "Vos portes", "Vos murs"],
+        ["Quel mois a lieu l’offre ?", "Mai", "Mars", "Juin"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un espace pour les bottes",
+      "texte": "Des bottes pleines de terre dans l’entrée ? Le meuble Petit Pas se glisse sous l’escalier. Vous pouvez y ranger huit paires de chaussures. Il existe aussi avec un banc pour les enfants. Livraison gratuite dans le canton de Vaud !",
+      "questions": [
+        ["Qu’y a-t-il sur les bottes ?", "Terre", "Neige", "Peinture"],
+        ["Où va le meuble ?", "Sous l’escalier", "Sur la terrasse", "Dans la cave"],
+        ["Combien de paires peut-on ranger ?", "Huit", "Quatre", "Dix"],
+        ["Que peut-on ajouter ?", "Un banc", "Une lampe", "Une table"],
+        ["Dans quel canton la livraison est-elle gratuite ?", "Vaud", "Valais", "Jura"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les douches de plain-pied",
+      "texte": "Vous voulez remplacer la baignoire de votre salle de bains ? Essayez notre douche sans marche. Un siège pliant est fixé au mur. Nos ouvriers font les travaux en deux jours. Demandez un rendez-vous gratuit à votre domicile.",
+      "questions": [
+        ["Que veut-on remplacer ?", "La baignoire", "Le lavabo", "Les toilettes"],
+        ["De quelle pièce s’agit-il ?", "Salle de bains", "Chambre", "Cuisine"],
+        ["Qu’est-ce qui est fixé au mur ?", "Un siège pliant", "Un miroir", "Un tapis"],
+        ["Combien de temps durent les travaux ?", "Deux jours", "Trois jours", "Cinq jours"],
+        ["Où a lieu le rendez-vous ?", "À votre domicile", "Au bureau", "Au magasin"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "À l’ombre sur la terrasse",
+      "texte": "Déjeunez dehors même en plein été ! Les parasols Soleil Doux couvrent votre table de jardin et vos chaises. Pour votre terrasse, choisissez un modèle jaune ou vert. Tous nos parasols sont à moitié prix jusqu’à vendredi.",
+      "questions": [
+        ["En quelle saison mange-t-on dehors ?", "Été", "Hiver", "Automne"],
+        ["Que vend-on ?", "Parasols", "Tentes", "Bancs"],
+        ["Où installer le modèle présenté ?", "Terrasse", "Cave", "Salon"],
+        ["Quelle couleur est proposée avec le jaune ?", "Vert", "Rouge", "Bleu"],
+        ["Quel jour se termine l’offre ?", "Vendredi", "Lundi", "Samedi"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le grenier prend vie",
+      "texte": "Vous manquez d’une pièce pour travailler ? L’équipe du Toit transforme votre grenier en bureau. Nous installons une fenêtre et des étagères pour vos livres. Venez visiter notre maison témoin à Romont. Le samedi, le café est offert aux visiteurs.",
+      "questions": [
+        ["Quelle pièce change ?", "Grenier", "Cuisine", "Chambre"],
+        ["Que devient-elle ?", "Bureau", "Salon", "Garage"],
+        ["Que range-t-on sur les étagères ?", "Vos livres", "Vos habits", "Vos chaussures"],
+        ["Dans quelle ville peut-on visiter ?", "À Romont", "À Rolle", "À Aigle"],
+        ["Quelle boisson est offerte ?", "Le café", "Le thé", "Le jus de pomme"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Des nuits plus calmes",
+      "texte": "Votre chambre donne sur une rue bruyante ? Nos fenêtres Silence réduisent le bruit des voitures. Venez comparer deux modèles dans notre magasin près de la gare. En novembre, pour chaque fenêtre achetée, nous offrons une moustiquaire.",
+      "questions": [
+        ["De quelle pièce parle-t-on ?", "Chambre", "Cuisine", "Terrasse"],
+        ["Qu’y a-t-il dehors ?", "Une rue bruyante", "Une cour calme", "Un jardin public"],
+        ["Qu’est-ce qui fait du bruit ?", "Des voitures", "Des avions", "Des trains"],
+        ["Où est le magasin ?", "Près de la gare", "Devant le port", "Derrière la poste"],
+        ["Quand a lieu l’offre ?", "Novembre", "Avril", "Juin"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Une chambre pour notre invité",
+      "texte": "Prépare la chambre pour ton cousin. Mets des draps propres sur le lit et pose une serviette sur la chaise. Laisse un peu de place dans le placard pour ses vêtements. Ferme la fenêtre avant de sortir.",
+      "questions": [
+        ["Pour qui prépare-t-on la chambre ?", "Ton cousin", "Ton père", "Ton ami"],
+        ["Que met-on sur le lit ?", "Des draps propres", "Des couvertures", "Des vêtements neufs"],
+        ["Où va la serviette ?", "Sur la chaise", "Sur la table", "Sur le bureau"],
+        ["Où ranger les vêtements ?", "Dans le placard", "Dans le sac", "Dans le couloir"],
+        ["Que faut-il fermer ?", "La fenêtre", "La porte", "Le carton"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le linge commun",
+      "texte": "Pour faire la lessive, descendez au sous-sol. La buanderie est en face de la cave. Utilisez la machine qui porte votre numéro. Quand le linge est propre, faites-le sécher dans le jardin. Éteignez la lumière en partant.",
+      "questions": [
+        ["Pourquoi descend-on ?", "Pour faire la lessive", "Pour chercher un vélo", "Pour prendre une douche"],
+        ["À quel niveau est la buanderie ?", "Au sous-sol", "Au rez-de-chaussée", "Au premier étage"],
+        ["Quelle pièce est en face ?", "La cave", "La cuisine", "La chambre"],
+        ["Où sèche le linge ?", "Dans le jardin", "Sur le balcon", "Dans le grenier"],
+        ["Que faut-il éteindre ?", "La lumière", "La radio", "Le chauffage"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Laisser la cuisine propre",
+      "texte": "Après le cours de cuisine, mettez les assiettes dans le lave-vaisselle. Rangez les casseroles dans l’armoire du bas. Passez une éponge sur la table. Sortez la poubelle dans la cour et rendez la clé à l’accueil.",
+      "questions": [
+        ["De quel cours s’agit-il ?", "Cuisine", "Dessin", "Danse"],
+        ["Où vont les assiettes ?", "Dans le lave-vaisselle", "Dans le four", "Dans le frigo"],
+        ["Que range-t-on dans l’armoire ?", "Les casseroles", "Les fourchettes", "Les serviettes"],
+        ["Que faut-il utiliser sur la table ?", "Une éponge", "Une brosse", "Un torchon"],
+        ["Où rend-on la clé ?", "À l’accueil", "Au bureau", "À la caisse"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La visite de l’appartement vide",
+      "texte": "Entrez dans l’appartement et regardez autour de vous. Comptez les fenêtres du salon. Traversez le couloir pour trouver la chambre du fond. Ouvrez la porte de cette chambre. Dessinez ensuite le balcon sur le plan avec votre crayon bleu.",
+      "questions": [
+        ["Que faut-il compter ?", "Les fenêtres du salon", "Les chaises du salon", "Les murs du salon"],
+        ["Que faut-il traverser ?", "Le couloir", "La cuisine", "La terrasse"],
+        ["Quelle porte faut-il ouvrir ?", "La porte de cette chambre", "La porte du jardin", "La porte du garage"],
+        ["Que dessine-t-on ?", "Le balcon", "Le grenier", "Le sous-sol"],
+        ["Quelle couleur faut-il utiliser ?", "Bleu", "Jaune", "Rouge"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Un jardin pendant les vacances",
+      "texte": "Pendant nos vacances, arrose le potager chaque soir. Le tuyau est derrière le garage. Ramasse les tomates rouges pour toi. Laisse les pommes sur l’arbre pour septembre. Ferme la petite porte du jardin à cause du chien.",
+      "questions": [
+        ["Quand faut-il arroser ?", "Chaque soir", "Chaque matin", "Chaque midi"],
+        ["Où est le tuyau ?", "Derrière le garage", "Dans la cave", "Sous le balcon"],
+        ["Que peut-on ramasser ?", "Les tomates rouges", "Les poires jaunes", "Les fraises"],
+        ["Quel mois attend-on pour les pommes ?", "Septembre", "Juillet", "Octobre"],
+        ["À cause de quel animal ferme-t-on la porte ?", "Chien", "Chat", "Lapin"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le chemin des toilettes",
+      "texte": "Pour aller aux toilettes depuis le salon, prenez la porte à gauche de la cheminée. Continuez tout droit dans le couloir. Les toilettes sont après la cuisine, sous l’escalier. Le bouton de la lumière est à droite de la porte.",
+      "questions": [
+        ["Quelle est la pièce de départ ?", "Le salon", "Le grenier", "Le garage"],
+        ["Où se trouve la première porte ?", "À gauche de la cheminée", "À côté du lit", "Derrière la table"],
+        ["Comment avance-t-on dans le couloir ?", "Tout droit", "En arrière", "Sur la gauche"],
+        ["Sous quoi sont les toilettes ?", "Sous l’escalier", "Sous la fenêtre", "Sous le balcon"],
+        ["De quel côté est le bouton ?", "À droite", "À gauche du miroir", "Au milieu"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Séparer les outils des jouets",
+      "texte": "Dans la cave, garde le côté gauche pour les outils de jardin. Range les jouets dans les caisses jaunes à droite. Mets les vélos près de la sortie. Laisse toujours le passage libre devant la porte.",
+      "questions": [
+        ["Où faut-il ranger ?", "Dans la cave", "Dans le salon", "Sur le toit"],
+        ["Quel côté est pour les outils ?", "Le côté gauche", "Le côté droit", "Le fond"],
+        ["Que met-on dans les caisses ?", "Les jouets", "Les livres", "Les chaussures"],
+        ["De quelle couleur sont les caisses ?", "Jaunes", "Bleues", "Vertes"],
+        ["Où vont les vélos ?", "Près de la sortie", "Au milieu", "Derrière les caisses"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Installer le coin lecture",
+      "texte": "Choisissez un coin tranquille dans la salle à manger. Déplacez le fauteuil près de la fenêtre. Mettez une lampe derrière le fauteuil et une petite table à côté. Sur la table, posez une tasse et votre livre préféré.",
+      "questions": [
+        ["Quelle pièce choisit-on ?", "Salle à manger", "Salle de bains", "Chambre"],
+        ["Quel siège déplace-t-on ?", "Le fauteuil", "Le canapé", "La chaise"],
+        ["Où met-on la lampe ?", "Derrière le fauteuil", "Sur le sol", "Sur une étagère"],
+        ["Où pose-t-on le livre ?", "Sur la table", "Sur le tapis", "Sur le lit"],
+        ["Quel autre objet va avec le livre ?", "Une tasse", "Un verre", "Un crayon"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La salle commune retrouve sa terrasse",
+      "texte": "Bonne nouvelle pour les locataires ! La terrasse de la salle commune est ouverte dès samedi. Vous pouvez y manger de midi à vingt heures. Les tables sont sous les arbres. Les clés se trouvent chez le concierge, à côté du garage.",
+      "questions": [
+        ["Qui est concerné ?", "Les locataires", "Les visiteurs", "Les ouvriers"],
+        ["Quel espace ouvre à nouveau ?", "La terrasse", "La cave", "La cuisine"],
+        ["Quel jour peut-on venir ?", "Samedi", "Mardi", "Lundi"],
+        ["Où sont les tables ?", "Sous les arbres", "Devant le garage", "Sur le trottoir"],
+        ["Qui garde les clés ?", "Le concierge", "Le directeur", "Le gardien du parc"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "De la peinture dans l’escalier",
+      "texte": "Jeudi matin, les peintres travaillent dans l’escalier entre le premier et le deuxième étage. Pour monter, merci de prendre l’ascenseur. L’entrée du bâtiment reste ouverte. Le travail se termine à seize heures.",
+      "questions": [
+        ["Quel jour viennent les peintres ?", "Jeudi", "Mardi", "Vendredi"],
+        ["À quel moment ?", "Matin", "Soir", "Nuit"],
+        ["Où travaillent-ils ?", "Dans l’escalier", "Dans la cave", "Dans le jardin"],
+        ["Que doit-on prendre pour monter ?", "L’ascenseur", "Le petit escalier", "Une échelle"],
+        ["À quelle heure les travaux finissent-ils ?", "À seize heures", "À dix-huit heures", "À treize heures"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Les enfants ouvrent leur potager",
+      "texte": "Les enfants du quartier présentent leur potager dimanche à la fête du jardin. Les visiteurs entrent par la cour de l’école. Chaque famille reçoit un petit sac de graines. La visite commence à dix heures devant les salades.",
+      "questions": [
+        ["Qui présente le potager ?", "Les enfants du quartier", "Les voisins", "Les grands-parents"],
+        ["Quel jour a lieu la fête ?", "Dimanche", "Samedi", "Lundi"],
+        ["Par où entre-t-on ?", "Par la cour de l’école", "Par la terrasse", "Par le garage"],
+        ["Que reçoit chaque famille ?", "Un petit sac de graines", "Une boîte de fruits", "Un panier de légumes"],
+        ["Quand commence la visite ?", "À dix heures", "À neuf heures", "À onze heures"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Les cartons à retirer du grenier",
+      "texte": "Le propriétaire refait le toit en août. Tous les habitants doivent vider le grenier avant la fin du mois de juillet. Le garage à vélos est libre pour vos cartons. Demandez les clés à la voisine du premier.",
+      "questions": [
+        ["Que va-t-on refaire ?", "Le toit", "La cuisine", "Le balcon"],
+        ["Quand commencent les travaux ?", "En août", "En janvier", "En avril"],
+        ["Que faut-il vider ?", "Le grenier", "Le jardin", "Le salon"],
+        ["Où mettre les cartons ?", "Le garage à vélos", "Le couloir des caves", "La salle commune"],
+        ["Qui a les clés ?", "La voisine du premier", "Le concierge", "Le facteur"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Un repas sous le toit",
+      "texte": "À cause du vent, le repas des voisins change de place. Rendez-vous dans la salle à manger de la maison de quartier, au lieu du jardin. Les enfants peuvent jouer dans le salon. Les premiers plats arrivent à dix-neuf heures.",
+      "questions": [
+        ["Pourquoi change-t-on de lieu ?", "À cause du vent", "À cause du froid", "À cause du bruit"],
+        ["Que fait-on ensemble ?", "Le repas des voisins", "Le marché des voisins", "Le ménage des voisins"],
+        ["Où va-t-on manger ?", "Dans la salle à manger", "Dans la cuisine", "Sur la terrasse"],
+        ["Où peuvent jouer les enfants ?", "Dans le salon", "Dans la chambre", "Dans la cave"],
+        ["Quand arrive la nourriture ?", "À dix-neuf heures", "À dix-huit heures", "À vingt heures"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Une chambre pour répéter la pièce",
+      "texte": "Le club de théâtre cherche une chambre vide avec deux portes pour préparer son spectacle. Il faut de la place pour trois personnes et un grand miroir. Les répétitions ont lieu le mardi après-midi. Merci de contacter la responsable du club par courriel.",
+      "questions": [
+        ["Qui cherche une pièce ?", "Le club de théâtre", "Le club de danse", "Le club de lecture"],
+        ["Combien de portes faut-il ?", "Deux", "Quatre", "Une seule"],
+        ["Quel objet est nécessaire ?", "Un grand miroir", "Une lampe", "Une table"],
+        ["Quel jour ont lieu les répétitions ?", "Mardi", "Vendredi", "Dimanche"],
+        ["Comment joindre la responsable ?", "Par courriel", "Par téléphone", "Par lettre"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Un concours pour les balcons de la ville",
+      "texte": "Le concours du plus beau balcon commence en mai. Les habitants de la ville peuvent envoyer une photo à la commune avant le premier juin. Les trois gagnants reçoivent des fleurs pour leur balcon. Les résultats seront dans le journal.",
+      "questions": [
+        ["Quel espace décore-t-on ?", "Balcon", "Garage", "Salon"],
+        ["Quand commence le concours ?", "En mai", "En avril", "En mars"],
+        ["Que faut-il envoyer ?", "Une photo", "Une lettre", "Une facture"],
+        ["Combien de personnes gagnent ?", "Trois", "Quatre", "Dix"],
+        ["Où lit-on les résultats ?", "Dans le journal", "Dans le bus", "Dans le hall"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le retour des douches au camping",
+      "texte": "Les travaux sont finis ! Les douches du camping ouvrent ce vendredi. La nouvelle salle de bains pour les familles est à côté des toilettes. Vous pouvez demander la clé à la réception. Pour les bébés, une petite baignoire est disponible gratuitement.",
+      "questions": [
+        ["Où se passe l’annonce ?", "Camping", "Gare", "Port"],
+        ["Quel jour ouvrent les douches ?", "Vendredi", "Samedi", "Lundi"],
+        ["Où est la salle de bains ?", "À côté des toilettes", "Derrière le garage", "Près du jardin"],
+        ["Où obtenir la clé ?", "À la réception", "Au bar", "Au restaurant"],
+        ["Que propose-t-on pour les bébés ?", "Une petite baignoire", "Une chaise", "Un petit lit"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le tunnel pour les vélos est fermé",
+      "texte": "Avis aux cyclistes de la résidence. Le passage vers le sous-sol est fermé pour deux jours. Garez vos vélos derrière le bâtiment, sous le balcon du premier étage. Un gardien est sur place toute la nuit. La porte de la cour reste ouverte.",
+      "questions": [
+        ["À qui s’adresse l’annonce ?", "Aux cyclistes", "Aux chauffeurs", "Aux enfants"],
+        ["Vers quel endroit le passage est-il fermé ?", "Sous-sol", "Salon", "Grenier"],
+        ["Combien de temps dure la fermeture ?", "Deux jours", "Trois jours", "Une semaine"],
+        ["Où garer les vélos ?", "Derrière le bâtiment", "Devant la porte", "Dans la rue"],
+        ["Qui reste sur place ?", "Un gardien", "Une voisine", "Un agent de police"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "À quoi sert une véranda",
+      "texte": "Radio Jardin vous invite chez Jeanne. Elle nous montre sa véranda, une pièce avec de grandes fenêtres entre le salon et le jardin. En hiver, elle garde ses citronniers ici. Le dimanche, toute la famille y prend le petit déjeuner.",
+      "questions": [
+        ["Qui montre sa véranda ?", "Jeanne", "Julie", "Janine"],
+        ["Qu’y a-t-il dans cette pièce ?", "De grandes fenêtres", "De petits lits", "Des vélos"],
+        ["Quelle pièce de la maison est juste à côté ?", "Le salon", "Le grenier", "La chambre"],
+        ["Quand rentre-t-on les citronniers ?", "En hiver", "En été", "Au printemps"],
+        ["Quel repas prend-on le dimanche ?", "Le petit déjeuner", "Le goûter", "Le souper"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Une bibliothèque au sous-sol",
+      "texte": "Bonjour sur Radio Lecture. Dans un immeuble de Bienne, les voisins ont transformé leur cave en bibliothèque. Les livres pour enfants sont en bas des étagères. Les adultes peuvent lire le journal dans deux fauteuils rouges, près de la porte.",
+      "questions": [
+        ["Dans quelle ville est l’immeuble ?", "Bienne", "Genève", "Martigny"],
+        ["Quelle pièce a changé ?", "Cave", "Cuisine", "Chambre"],
+        ["Qu’y trouve-t-on maintenant ?", "Bibliothèque", "Buanderie", "Garage"],
+        ["Où sont les livres pour enfants ?", "En bas des étagères", "Sur la table", "À côté du lit"],
+        ["De quelle couleur sont les fauteuils ?", "Rouges", "Verts", "Bleus"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les oiseaux sur nos toits",
+      "texte": "Vous écoutez les nouvelles de la nature. Sur le toit de notre école, un couple de cigognes prépare son nid à côté de la cheminée. Les élèves observent les oiseaux depuis la cour. Leur maître leur donne des jumelles pour mieux voir.",
+      "questions": [
+        ["Quel bâtiment porte le nid ?", "École", "Mairie", "Gare"],
+        ["Sur quelle partie du bâtiment ?", "Le toit", "Le balcon", "La terrasse"],
+        ["Quels oiseaux observe-t-on ?", "Cigognes", "Pigeons", "Canards"],
+        ["D’où regardent les élèves ?", "Depuis la cour", "Depuis la classe", "Depuis le jardin"],
+        ["Que prête le maître ?", "Des jumelles", "Des lunettes", "Des appareils photo"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les tapis de la chambre de bébé",
+      "texte": "Sur Radio Parents, voici une idée pour la chambre de bébé. Posez un tapis coloré au milieu de la pièce. L’enfant peut jouer par terre avec vous. Pour ranger les jouets, utilisez un panier bas sous la fenêtre.",
+      "questions": [
+        ["Quelle chambre veut-on aménager ?", "La chambre de bébé", "La chambre des parents", "La chambre des invités"],
+        ["Quel objet pose-t-on au milieu ?", "Un tapis coloré", "Un petit bureau", "Un matelas"],
+        ["Où joue l’enfant ?", "Par terre", "Sur le lit", "Sur une chaise"],
+        ["Que range-t-on ?", "Les jouets", "Les chaussures", "Les livres"],
+        ["Où va le panier ?", "Sous la fenêtre", "À côté du lit", "Dans le placard"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Une cuisine au milieu du jardin",
+      "texte": "Notre magazine de l’été se déplace à Sion. Nous visitons la cuisine de plein air du quartier. Il y a un four à pain dans le jardin. Tous les vendredis, les voisins viennent avec leur pâte et partagent une grande table.",
+      "questions": [
+        ["De quelle saison parle-t-on ?", "Été", "Hiver", "Automne"],
+        ["Dans quelle ville va-t-on ?", "À Sion", "À Morges", "À Bulle"],
+        ["Quel appareil y a-t-il ?", "Un four à pain", "Un lave-linge", "Un frigo"],
+        ["Où est-il ?", "Dans le jardin", "Dans la cave", "Sur le balcon"],
+        ["Que partagent les voisins ?", "Une grande table", "Des couverts", "Un tablier"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Où les familles passent-elles leur soirée",
+      "texte": "Sur Radio Maison, voici notre sondage du lundi ! Le soir, la moitié de nos auditeurs regardent la télévision dans le salon. Les autres lisent dans leur chambre ou discutent dans la cuisine. Et chez vous, où passez-vous la soirée ? Laissez un message vocal.",
+      "questions": [
+        ["Quel jour a lieu le sondage ?", "Lundi", "Mercredi", "Jeudi"],
+        ["Que regarde la moitié des auditeurs ?", "La télévision", "Le jardin", "La rue"],
+        ["Dans quelle pièce lisent certains auditeurs ?", "Dans leur chambre", "Dans leur bureau", "Dans leur cave"],
+        ["Où discutent les autres ?", "Dans la cuisine", "Sur la terrasse", "Sur le balcon"],
+        ["Quelle réponse attend la radio ?", "Un message vocal", "Une lettre", "Un dessin"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les secrets d’un escalier",
+      "texte": "Chaque samedi, Radio Malin vous aide à gagner de la place. Chez Léo, l’entrée est étroite. Que faire des manteaux ? Sous l’escalier, son père construit un placard. Il ajoute aussi un tiroir pour les gants. Tout est rangé !",
+      "questions": [
+        ["Quel jour passe cette émission ?", "Samedi", "Mardi", "Vendredi"],
+        ["Comment est l’entrée ?", "Étroite", "Sombre", "Grande"],
+        ["Quels vêtements faut-il ranger ?", "Manteaux", "Pantalons", "Chemises"],
+        ["Où va le placard ?", "Sous l’escalier", "Dans le garage", "Dans la cuisine"],
+        ["Que range-t-on dans le tiroir ?", "Les gants", "Les lunettes", "Les sacs"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La vie dans un jardin partagé",
+      "texte": "En direct du jardin de la rue Neuve ! Ici, douze familles cultivent des légumes dans un grand potager. Près de la cabane, les enfants ont leur coin pour les fraises. Une voisine prépare de la soupe pour tous chaque mercredi.",
+      "questions": [
+        ["Quel est le nom de la rue ?", "Rue Neuve", "Rue du Centre", "Rue Haute"],
+        ["Combien de familles viennent au jardin ?", "Douze", "Deux", "Seize"],
+        ["Où poussent les légumes ?", "Dans un grand potager", "Sur une terrasse", "Dans une caisse"],
+        ["Quels fruits sont pour les enfants ?", "Les fraises", "Les pommes", "Les poires"],
+        ["Quel jour partage-t-on la soupe ?", "Mercredi", "Lundi", "Dimanche"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les salles de bains d’autrefois",
+      "texte": "Pour notre émission sur le passé, nous visitons un musée à Lausanne. Il y a cent ans, beaucoup de maisons du village n’avaient pas de salle de bains. On se lavait dans la cuisine, près du feu. On chauffait l’eau dans une grande casserole.",
+      "questions": [
+        ["Que visite-t-on ?", "Un musée", "Un château", "Une ferme"],
+        ["Dans quelle ville ?", "À Lausanne", "À Bulle", "À Genève"],
+        ["De quelle époque parle-t-on ?", "Il y a cent ans", "Il y a vingt ans", "Il y a dix ans"],
+        ["Où se lavait-on ?", "Dans la cuisine", "Dans la cave", "Dans la chambre"],
+        ["Dans quoi chauffait-on l’eau ?", "Une grande casserole", "Une bouilloire", "Une tasse"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Le linge sur le balcon",
+      "texte": "Bonjour Emma, c’est papa. Il commence à pleuvoir. Rentre le linge du balcon, surtout les draps. Mets-les dans la salle de bains pour finir de sécher. Tu peux aussi fermer la fenêtre du salon ? Merci, je rentre à midi.",
+      "questions": [
+        ["Qui parle ?", "Papa", "Maman", "Grand-père"],
+        ["D’où faut-il rentrer le linge ?", "Du balcon", "Du jardin", "Du grenier"],
+        ["Que faut-il rentrer en priorité ?", "Les draps", "Les chemises", "Les pantalons"],
+        ["Où le linge va-t-il sécher ?", "Dans la salle de bains", "Dans la cuisine", "Dans la chambre"],
+        ["À quelle heure revient la personne ?", "À midi", "À dix heures", "À onze heures"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Les albums cachés du grenier",
+      "texte": "Coucou Marc, tu cherches toujours les photos de classe ? Monte au grenier. La porte est derrière le rideau gris, tout en haut de l’escalier. Les albums sont dans un carton avec une étoile. Prends aussi celui de notre voyage en Italie !",
+      "questions": [
+        ["Que cherche Marc ?", "Les photos de classe", "Les souvenirs du mariage", "Les billets de train"],
+        ["Où doit-il monter ?", "Au grenier", "Au salon", "Au balcon"],
+        ["De quelle couleur est le rideau ?", "Gris", "Noir", "Vert"],
+        ["Quel dessin est sur le carton ?", "Une étoile", "Un soleil", "Un cœur"],
+        ["Quel pays a-t-on visité ?", "Italie", "France", "Espagne"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Un fauteuil pour la cheminée",
+      "texte": "Bonjour madame, c’est André du magasin de meubles. Le fauteuil pour votre salon est arrivé. On peut le livrer samedi matin. Est-ce que vous avez de la place à côté de la cheminée ? Il mesure un mètre de large. Rappelez-moi, merci !",
+      "questions": [
+        ["Qui appelle ?", "André", "Albert", "Ali"],
+        ["Quel meuble est arrivé ?", "Le fauteuil", "La table", "Le canapé"],
+        ["Dans quelle pièce va ce meuble ?", "Salon", "Chambre", "Cuisine"],
+        ["Quel jour propose-t-on la livraison ?", "Samedi", "Jeudi", "Mardi"],
+        ["Quelle est sa largeur ?", "Un mètre", "Deux mètres", "Trois mètres"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Le chat sous la chaise verte",
+      "texte": "Salut, c’est Inès, ta voisine. Mon chat est sorti par la fenêtre de la cuisine. Je le vois sur ta terrasse, sous la grande chaise verte. Tu peux ouvrir ta porte pour le laisser passer ? J’arrive avec un peu de lait.",
+      "questions": [
+        ["Qui laisse le message ?", "Inès", "Amal", "Lou"],
+        ["Quel animal est sorti ?", "Chat", "Chien", "Lapin"],
+        ["De quelle pièce est-il sorti ?", "De la cuisine", "Du salon", "De la chambre"],
+        ["De quelle couleur est la chaise ?", "Verte", "Bleue", "Noire"],
+        ["Qu’apporte la voisine ?", "Un peu de lait", "Du poisson", "Une couverture"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Un bureau pour la journée",
+      "texte": "Salut Jo, c’est Nina. Tu peux travailler dans mon bureau demain. J’ai laissé la clé sur la table de la salle à manger. Tu trouveras une chaise près du canapé. La prise pour ton ordinateur est sous la bibliothèque. Bonne journée !",
+      "questions": [
+        ["Quelle pièce Jo peut-il utiliser ?", "Bureau", "Salon", "Chambre"],
+        ["Quand peut-il venir ?", "Demain", "Ce soir", "Samedi"],
+        ["Où est la clé ?", "Sur la table", "Dans le tiroir", "Sous le tapis"],
+        ["Où est la chaise ?", "Près du canapé", "À côté du lit", "Contre la porte"],
+        ["Où brancher l’ordinateur ?", "Sous la bibliothèque", "Près de la fenêtre", "Derrière la lampe"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Notre terrasse au bord du lac",
+      "texte": "Je m’appelle Lise. Voici ma terrasse. La porte de la cuisine donne directement sur la terrasse. À gauche, mon frère cultive des herbes pour le repas. À droite, j’ai installé un hamac. De là, je vois le lac et les bateaux.",
+      "questions": [
+        ["Qui présente sa terrasse ?", "Lise", "Louise", "Lisa"],
+        ["Quelle pièce donne sur la terrasse ?", "La cuisine", "La chambre", "La cave"],
+        ["Qui cultive les herbes ?", "Mon frère", "Mon père", "Mon fils"],
+        ["Qu’y a-t-il à droite ?", "Un hamac", "Un potager", "Un vélo"],
+        ["Que voit-on sur le lac ?", "Les bateaux", "Les canards", "Les fleurs"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Nos chambres ont changé de place",
+      "texte": "Notre fille Léa joue du piano. Avant, sa chambre était juste à côté du salon. Le bruit de la télévision la gênait. Maintenant, elle dort au fond du couloir et elle peut jouer tranquillement après les cours.",
+      "questions": [
+        ["Comment s’appelle notre fille ?", "Léa", "Lucie", "Mia"],
+        ["De quel instrument joue-t-elle ?", "Du piano", "Du violon", "De la guitare"],
+        ["À côté de quelle pièce dormait-elle avant ?", "Du salon", "Du bureau", "Du garage"],
+        ["Qu’est-ce qui la gênait ?", "Le bruit de la télévision", "Le bruit de la rue", "Le bruit du train"],
+        ["Quand joue-t-elle tranquillement ?", "Après les cours", "Avant les cours", "À midi"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Ma première récolte sur le toit",
+      "texte": "Au printemps, le voisin du troisième m’a donné un pot de terre avec des graines. Je suis monté sur le toit plat de notre maison pour les planter. En juillet, j’ai ramassé mes premières tomates. J’ai fait une salade pour mes amis.",
+      "questions": [
+        ["Quand ai-je reçu les graines ?", "Au printemps", "En été", "En hiver"],
+        ["Qui a offert le pot ?", "Le voisin du troisième", "Le concierge", "Le voisin du premier"],
+        ["Où ai-je planté les graines ?", "Sur le toit", "Dans le jardin", "Sur la terrasse"],
+        ["Quel mois ai-je ramassé les tomates ?", "En juillet", "En juin", "En août"],
+        ["Pour qui ai-je préparé la salade ?", "Pour mes amis", "Pour mes parents", "Pour mes enfants"]
       ]
     }
   ]

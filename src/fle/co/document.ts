@@ -6,6 +6,7 @@ import { fromTcf, question, type Pool } from '../comprehension/questions'
 import { recording } from './media'
 import { scripts } from './banque'
 import { portraitChoices } from './portrait'
+import { householdChoices } from './maison'
 import { timeChoices } from './temps'
 
 const recordedScripts=new Map(Object.values(scripts).flat().filter(s=>s.src).map(s=>[s.src,s]))
@@ -23,7 +24,7 @@ export function documentPool(unit:string,index?:number,draw=0):Pool {
       if(script.openQuestions && row.length===2) return {prompt:row[0],answer:row[1],initial:'lignes' as const,choices:[]}
       const base=question(row,script.texte,'qcm_texte')
       const q={...base,choices:shuffle(rng,base.choices)}
-      return timeChoices(portraitChoices(q))
+      return householdChoices(unit,timeChoices(portraitChoices(q)))
     })
     return {key,questions,defaults:questions.map((_,i)=>i)}
   }

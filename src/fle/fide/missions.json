@@ -272,7 +272,12 @@
       "scenes": ["Devant le jardin, Yara lit le message de son amie Jade.","Yara demande à Alex si Jade peut venir. Il vérifie les places à table.","Yara téléphone à Jade. Alex ajoute une assiette.","À midi, Jade partage le repas et passe le pain à Alex."],
       "firstClue": "Yara est encore devant le portail. Elle n’a pas parlé à Alex.",
       "transferAlt": "Au parc, Tom tient une invitation. Léa lui montre la table près du lac."},
-    {"id": "atelier-a1-l03-4", "title": "Écrire une invitation avec un lieu et une heure", "question": "Où se retrouve-t-on pour la fête ?", "answer": "Au parc à midi", "alternative": "Au café à midi", "detail": "La table est près du lac"},
+    {"id": "atelier-a1-l03-4", "title": "Écrire une invitation avec un lieu et une heure", "question": "Où se retrouve-t-on pour la fête ?", "answer": "Au parc à midi", "alternative": "Au café à midi", "detail": "La table est près du lac",
+      "speakers": ["Tom","Léa"],
+      "exchange": ["Léa, je prépare les invitations. Où se retrouve-t-on pour la fête ?","Au parc à midi. C’est dimanche, tu te souviens ?","Au café à midi ? Ici, près de la fenêtre ?","Non, regarde dehors ! Tu vois le grand arbre avec les fleurs roses ?","Oui, je vois la table sous l’arbre.","La table est près du lac. On fait un pique-nique.","Très bien ! Je vais écrire à Hugo. Il doit apporter quelque chose ?","Oui, du jus de pomme, s’il te plaît."],
+      "scenes": ["Chez lui, Tom prend des cartes dans un tiroir.","Au café, Léa lui montre la table du parc.","Tom met son invitation dans une enveloppe bleue.","Dimanche, Hugo rejoint Tom et Léa au parc."],
+      "firstClue": "Tom est seul à son bureau avec des cartes vierges.",
+      "transferAlt": "Devant une salle fermée, une femme essaie d’ouvrir la porte. Un homme tient son téléphone."},
     {"id": "atelier-a1-l03-5", "title": "Annuler une fête et prévenir les invités", "question": "Que dire aux invités ?", "answer": "La fête est annulée", "alternative": "La fête commence plus tôt", "detail": "La salle est fermée"}
   ],
   "buffet": [
