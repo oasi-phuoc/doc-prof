@@ -7,7 +7,11 @@ const get = name => load(root + '/src/fle/' + name)
 const { extraWriting, writtenChoices } = get('documents')
 const { ScenarioPage } = get('scenarios/ScenarioPage')
 const { writtenPractice } = get('scenarios/production-practice')
-const units = ['a1-l11', 'boissons', 'marche', 'a1-l12', 'viennoiseries', 'patisseries', 'recette']
+const units = [
+  'a1-l11', 'boissons', 'marche',
+  'a1-l12', 'viennoiseries', 'patisseries', 'recette',
+  'monCorps', 'monVisage', 'a1-l13', 'consultation', 'symptomes', 'soignants', 'centres',
+]
 const prompts = new Set(), models = new Set()
 for (const unit of units) {
   const items = writtenChoices(unit, 'PE')
