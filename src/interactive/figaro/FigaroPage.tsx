@@ -10,7 +10,7 @@ import { readCards, type Palette } from './printed'
 import { Attachments } from './Attachments'
 import { Mascot, Match, Choices } from './Match'
 import { canShuffle, reorder, shuffledOrder } from './order'
-import { authors } from './authored'
+import { authors, localGame } from './authored'
 import { MyGames, SaveGame } from './MyGames'
 import { Editor } from './Editor'
 import { subject as gameSubject } from './policy'
@@ -53,7 +53,9 @@ const sampleIds = new Set(['salutations', 'nombres-comparer', 'figures-nommer', 
 const all = (chapter: Chapter) => chapter.units.map(u => u.id)
 const subject = (chapter: Chapter) => labels[chapter.domain].split(' ')[0]
 
-function PreviewQuestions({ questions }: { questions: Question[] }) {
+function PreviewQuestions({ questions, edit, remove }: {
+  questions: Question[]; edit?: (index: number) => void; remove?: (index: number) => void
+}) {
   const [shown, setShown] = useState<number>()
   return <div className="fg-review">
     <p>Choisis une question pour voir ses supports et ses propositions.</p>
@@ -65,6 +67,10 @@ function PreviewQuestions({ questions }: { questions: Question[] }) {
         {q.audio && <p>Écoute limitée à {q.maxListens ?? 2} passages pendant la partie.</p>}
         <Attachments q={q} />
         <Choices q={q} />
+        {q.unit === 'Questions ajoutées' && !q.origin && edit && remove && <div className="fg-line">
+          <button onClick={() => edit(i)}>Modifier cette question</button>
+          <button onClick={() => { if (confirm('Retirer cette question de la préparation ?')) { remove(i); setShown(undefined) } }}>Retirer cette question</button>
+        </div>}
       </div>}
     </li>)}</ol>
   </div>
@@ -171,11 +177,14 @@ export default function FigaroPage() {
 }
 
 function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string; share: (copy: Shared) => void }) {
+  const account = readAccessAccount()
+  const create = authors(chapters, { account, domains: domainsForAccount(account) })
   const [handoff] = useState(() => currentCopy(scope))
   useEffect(() => { clearCurrent() }, [])
   const [screen, setScreen] = useState<'home' | 'theme' | 'fiche' | 'create' | 'prepare' | 'editor' | 'modify' | 'bank' | 'bankModify' | 'workshop'>(handoff ? 'prepare' : 'home')
   const [mode, setMode] = useState<Mode>('classe')
   const [kind, setKind] = useState<Kind>(handoff ? 'quiz' : 'figaro')
+  const [editing, edit] = useState<number>()
   const [draft, setDraft] = useState<Draft | undefined>(handoff)
   const [candidate, preview] = useState<Draft>()
   const [mix, setMix] = useState(false)
@@ -212,13 +221,13 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
       const previous = new Map(draft.questions.map(q => [q.origin?.id, q]))
       next.questions = [...next.questions.map(q => previous.get(q.origin?.id) ?? q), ...additions]
       next.modified = draft.modified
-    } else if (additions.length && (screen !== 'modify' || next.chapter !== draft?.chapter) &&
+    } else if (draft?.modified && (screen !== 'modify' || next.chapter !== draft?.chapter) &&
       !confirm('Remplacer la préparation et ses questions ajoutées ?')) return
     setDraft(next)
     setShareError('')
     rejectDraw(false)
     confirmSelection(false)
-    if (next.source || next.bank) setKind('quiz')
+    if (next.source || next.bank || next.questions.some(q => !q.hint.trim() || !q.explanation.trim())) setKind('quiz')
     setScreen('prepare')
   }
   async function verify(copy: Draft) {
@@ -238,7 +247,11 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
     if (!copy.source) {
       const available = allowed()
       if (copy.origin === 'create') {
-        const match = available.find(c => c.domain === copy.chapter.domain && c.topic === copy.chapter.topic)
+        const match = create.find(c => c.domain === copy.chapter.domain && c.topic === copy.chapter.topic)
+        if (copy.authoredId && !localGame(scope, copy.authoredId, create)) {
+          setError('Ce jeu personnel a été supprimé de cet appareil.')
+          return false
+        }
         if (!match || (match.domain === 'logistique-pq' &&
           (!copy.chapter.context?.trim() || copy.questions.some(q => q.group !== 'mission')))) throw Error()
       } else if (!available.includes(copy.chapter)) throw Error()
@@ -264,16 +277,22 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
   const resumeLast = () => guarded(async () => {
     const data = loadCheckpoint(storageKey)
     if (!data) { setCanResume(false); return }
-    const { access, currentSheet } = await import('./library')
     let copy: Draft
-    if ('bank' in data.source) {
-      const { prepareSelection } = await import('./programmes')
-      copy = await prepareSelection(access(), data.source.bank)
+    if ('authoredId' in data.source) {
+      const item = localGame(scope, data.source.authoredId, create)
+      if (!item) { setError('Ce jeu personnel a été supprimé de cet appareil.'); return }
+      copy = item
     } else {
-      const { copyWorksheet } = await import('./worksheet')
-      const sheet = await currentSheet(data.source.source)
-      if (!sheet) { setError('La fiche a changé. Rouvre sa nouvelle version depuis la bibliothèque.'); return }
-      copy = copyWorksheet(access(), sheet, data.source.source.seed)
+      const { access, currentSheet } = await import('./library')
+      if ('bank' in data.source) {
+        const { prepareSelection } = await import('./programmes')
+        copy = await prepareSelection(access(), data.source.bank)
+      } else {
+        const { copyWorksheet } = await import('./worksheet')
+        const sheet = await currentSheet(data.source.source)
+        if (!sheet) { setError('La fiche a changé. Rouvre sa nouvelle version depuis la bibliothèque.'); return }
+        copy = copyWorksheet(access(), sheet, data.source.source.seed)
+      }
     }
     if (scope !== sessionKey()) throw Error()
     if (data.mode === 'classe') setPalette(await readCards().catch(() => undefined))
@@ -325,11 +344,11 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
     const settings = instant ? initialOptions : options
     let data: Checkpoint | undefined
     const reference = copy.source
-    const source: ResumeSource | undefined = copy.bank ? { bank: copy.bank } : !reference ? undefined : {
+    const source: ResumeSource | undefined = copy.authoredId ? { authoredId: copy.authoredId } : copy.bank ? { bank: copy.bank } : !reference ? undefined : {
       source: { id: reference.id, version: reference.version, seed: reference.seed },
     }
     setStorageError('')
-    if (source && !copy.current && !copy.modified && copy.questions.every(q => q.origin)) {
+    if (source && !copy.current && !copy.modified && (copy.authoredId || copy.questions.every(q => q.origin))) {
       if (canResume && !confirm('Remplacer la dernière partie enregistrée sur cet appareil ?')) return
       try {
         data = saveCheckpoint(storageKey, { ...checkpoint(source, game, settings), order: copy.order })
@@ -443,8 +462,6 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
     if (scope === sessionKey()) choose(copy)
     else setError('Le compte a changé.')
   }
-  const account = readAccessAccount()
-  const create = authors(chapters, { account, domains: domainsForAccount(account) })
   const authoring = draft?.origin === 'create'
 
   return <PrintedCards palette={solo ? undefined : palette}>
@@ -495,7 +512,7 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
       {screen === 'fiche' && configured && <Suspense fallback={<p role="status">Ouverture de la bibliothèque…</p>}>
         <SavedCopies select={saved} />
       </Suspense>}
-      {screen === 'create' && <MyGames allowed={create} scope={scope} choose={choose} />}
+      {screen === 'create' && <MyGames allowed={create} scope={scope} choose={copy => choose({ ...copy, modified: !copy.authoredId })} />}
       {(screen !== 'fiche' || sheets.length > 0) && <section className="fg-panel">
         {screen === 'fiche' ? <>
           <h2>Exemples</h2>
@@ -511,8 +528,16 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
         </>}
       </section>}
     </>}
-    {screen === 'editor' && draft && <Editor practical={pq} questions={draft.questions} cancel={() => setScreen('prepare')}
-      save={q => { setDraft({ ...draft, modified: true, questions: [...draft.questions, pq ? { ...q, group: 'mission' } : q] }); setScreen('prepare') }} />}
+    {screen === 'editor' && draft && <Editor practical={pq} editing={editing} questions={draft.questions}
+      cancel={() => { edit(undefined); setScreen('prepare') }}
+      save={q => {
+        const next = pq ? { ...q, group: 'mission' } : q
+        const questions = editing === undefined ? [...draft.questions, next] : draft.questions.map((item, i) => i === editing ? next : item)
+        setDraft({ ...draft, modified: true, order: undefined, questions })
+        if (!q.hint.trim() || !q.explanation.trim()) setKind('quiz')
+        edit(undefined)
+        setScreen('prepare')
+      }} />}
     {screen === 'prepare' && draft && <>
       <div className="fg-row"><h1>{draft.title}</h1>{modes}</div>
       <section className="fg-panel">
@@ -550,24 +575,26 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
           <p>Vous arrivez en cours. Saluez votre professeur, puis présentez un ami à la classe. Jouez les deux rôles.</p>
         </details>}
         {count > 0 && <details><summary>Voir les questions</summary>
-          <PreviewQuestions questions={draft.questions} />
+          <PreviewQuestions questions={draft.questions}
+            edit={i => { edit(i); setScreen('editor') }}
+            remove={i => setDraft({ ...draft, modified: true, order: undefined, questions: draft.questions.filter((_, j) => i !== j) })} />
         </details>}
         {!draft.chapter.context && !pq && <button disabled={authoring && count >= 100} onClick={() => setScreen('editor')}>+ Ajouter une question</button>}
         {authoring && pq && <button disabled={!draft.chapter.context?.trim() || count >= 6} onClick={() => setScreen('editor')}>
           + Ajouter une décision ({count} / 6)</button>}
         {authoring && count > 0 && (!pq || !!draft.chapter.context?.trim()) && <SaveGame allowed={create} scope={scope}
-          questions={draft.questions} chapter={draft.chapter} title={draft.title} rename={title => setDraft({ ...draft, title })} />}
+          questions={draft.questions} chapter={draft.chapter} title={draft.title} rename={(title, authoredId) => setDraft({ ...draft, title, authoredId, modified: false, order: undefined })} />}
       </section>
       {count > 0 && <><h2>Comment jouer ?</h2>
       {listening && <p className="fg-note">Les questions d’écoute se jouent en quiz. La correction arrive après la dernière question du document.</p>}
-      {!listening && (draft.source || draft.bank) && count > 0 && <div className="fg-note">
+      {!listening && (draft.source || draft.bank || missing >= 0 || authoring) && count > 0 && <div className="fg-note">
         {missing >= 0 && <p>Pour jouer à Figaro, complète l’indice et l’explication de la question {missing + 1} ou lance le quiz.</p>}
         <details><summary>Compléter les questions pour Figaro</summary>
           {draft.questions.map((q, i) => <div key={i} className="fg-panel">
             <strong>{i + 1}. {q.prompt}</strong>
             {(['hint', 'explanation'] as const).map(field => <label key={field}>
               {field === 'hint' ? 'Indice' : 'Explication'} {i + 1}
-              <input value={q[field]} maxLength={350} onChange={e => setDraft({ ...draft, modified: true, questions: draft.questions.map((item, j) =>
+              <input value={q[field]} maxLength={q.unit === 'Questions ajoutées' ? field === 'hint' ? 180 : 240 : 350} onChange={e => setDraft({ ...draft, modified: true, questions: draft.questions.map((item, j) =>
                 i === j ? { ...item, [field]: e.target.value } : item) })} />
             </label>)}
           </div>)}
@@ -619,7 +646,7 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
     <footer className="fg-row">
       {!solo && <div className="fg-line"><a href="/interactif/rejoindre" target="_blank" rel="noreferrer">Rejoindre avec un code</a>
         <a href="/interactif/cartes" target="_blank" rel="noreferrer">Imprimer les cartes</a></div>}
-      <small>{draft && (draft.source || draft.bank) && !draft.current && !draft.modified
+      <small>{draft && (draft.source || draft.bank || draft.authoredId) && !draft.current && !draft.modified
         ? 'Reprise locale de la partie pendant sept jours' : 'Essais et modifications temporaires'}</small>
     </footer>
   </div></PrintedCards>

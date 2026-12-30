@@ -58,7 +58,7 @@ export const logements: Partial<Record<MissionId,Atelier>> = {
     },
     dialogue:{
       speakers:['Dina','Simon'],order:[2,4,3,1],
-      lines:['Bonjour, je peux voir le studio du lac ?','Oui. Vous préférez mardi matin.?','Oui, je viens à votre bureau ?','Oui, à neuf heures et demie, merci.'],
+      lines:['Bonjour, je peux voir le studio du lac ?','Oui. Vous préférez mardi matin ?','Oui, je viens à votre bureau ?','Oui, à neuf heures et demie, merci.'],
       change:['Vous voulez voir la maison du village. Changez le lieu et l’heure.','On se retrouve devant la maison à quatorze heures.'],
     },
     forms:[

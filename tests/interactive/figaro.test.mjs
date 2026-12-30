@@ -38,6 +38,21 @@ try {
     const first = { ...questions[0], unit: 'Questions ajoutées' }
     const game = { id: 'v1', domain: 'fle-a1', topic: samples[0].topic, title: 'Essai', questions: [first] }
     const raw = value => JSON.stringify({ version: 1, games: [value] })
+    assert.ok(allowed.some(c => c.domain === 'tcf-b1'))
+    const { readDraft, draftKey } = await load('authored')
+    const { checkpoint, resumeGame } = await load('checkpoint')
+    const expires = Date.now() + 86400000
+    const stored = JSON.stringify({ version:1, expires, game })
+    assert.notEqual(draftKey('a'), shelfKey('a'))
+    assert.equal(readDraft(stored,allowed,expires), undefined)
+    assert.deepEqual(readDraft(stored,allowed,expires - 1), game)
+    assert.throws(() => readDraft(stored,[],expires - 1))
+    const quizOnly = { ...game, questions:[{ ...first, hint:'', explanation:'' }] }
+    const quiz = start(readShelf(raw(quizOnly),allowed)[0].questions,'quiz','solo')
+    const journal = checkpoint({ authoredId:game.id }, quiz)
+    assert.equal(JSON.stringify(journal).includes(first.prompt),false)
+    assert.deepEqual(resumeGame(journal,quiz.questions),quiz)
+    assert.throws(() => checkpoint({ authoredId:game.id },{ ...quiz, kind:'figaro' }))
     assert.notEqual(shelfKey('a'), shelfKey('b'))
     assert.deepEqual(readShelf(raw(game), allowed), [game])
     assert.throws(() => readShelf(raw(game), []))

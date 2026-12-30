@@ -2,15 +2,15 @@ import { useState } from 'react'
 import { invalidQuestion, type Question } from './catalog'
 import { Choices } from './Match'
 
-export function Editor({ questions, cancel, save, practical = false }: {
-  practical?: boolean; questions: Question[]; cancel: () => void; save: (q: Question) => void
+export function Editor({ questions, cancel, save, practical = false, editing }: {
+  practical?: boolean; editing?: number; questions: Question[]; cancel: () => void; save: (q: Question) => void
 }) {
-  const [q, set] = useState<Question>({ unit: 'Questions ajoutées', prompt: '', correct: -1,
-    choices: ['', '', '', ''], hint: '', explanation: '' })
+  const [q, set] = useState<Question>(editing === undefined ? { unit: 'Questions ajoutées', prompt: '', correct: -1,
+    choices: ['', '', '', ''], hint: '', explanation: '' } : questions[editing])
   const [error, warn] = useState('')
   const [preview, show] = useState(false)
   function submit(accept: boolean) {
-    const message = invalidQuestion(q, questions) || (q.hint.trim().toLocaleLowerCase('fr') === q.choices[q.correct].trim().toLocaleLowerCase('fr')
+    const message = invalidQuestion(q, questions.filter((_, i) => i !== editing), practical) || (q.hint.trim().toLocaleLowerCase('fr') === q.choices[q.correct].trim().toLocaleLowerCase('fr')
       ? 'Donne un indice sans recopier la réponse.' : '')
     warn(message)
     if (!message) {
@@ -26,7 +26,7 @@ export function Editor({ questions, cancel, save, practical = false }: {
   </>
   const n = q.choices.length
   return <>
-    <h1>{practical ? 'Décision ' + (questions.length + 1) : 'Écrire une question'}</h1>
+    <h1>{practical ? 'Décision ' + ((editing ?? questions.length) + 1) : 'Écrire une question'}</h1>
     {practical && <p>Demande une décision concrète. Justifie la bonne réponse à partir d’un fait, d’un document ou d’une consigne de travail.</p>}
     <form className="fg-panel" onSubmit={e => { e.preventDefault(); submit(true) }}>
       <label>Question<input maxLength={260} value={q.prompt} onChange={e => set({ ...q, prompt: e.target.value })} /></label>
@@ -42,13 +42,14 @@ export function Editor({ questions, cancel, save, practical = false }: {
         <button type="button" disabled={n <= 2} onClick={() => set({ ...q, correct: q.correct === n - 1 ? -1 : q.correct,
           choices: q.choices.slice(0, -1) })}>Retirer le dernier choix</button>
       </div>
+      {!practical && <p>Pour jouer à Figaro, ajoute aussi un indice et une explication. Ces deux champs sont facultatifs pour le quiz.</p>}
       <label>Indice<input maxLength={180} value={q.hint} onChange={e => set({ ...q, hint: e.target.value })} /></label>
       <label>Explication<input maxLength={240} value={q.explanation} onChange={e => set({ ...q, explanation: e.target.value })} /></label>
       {error && <p role="alert" className="fg-warn">{error}</p>}
       <div className="fg-line">
         <button type="button" onClick={cancel}>Annuler</button>
         <button type="button" onClick={() => submit(false)}>Aperçu élève</button>
-        <button type="submit" className="fg-primary">Ajouter</button>
+        <button type="submit" className="fg-primary">{editing === undefined ? 'Ajouter' : 'Valider la modification'}</button>
       </div>
     </form>
   </>

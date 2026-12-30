@@ -1,6 +1,6 @@
 import { invalidQuestion, permitted, type Chapter, type Question } from './catalog'
 import { hash } from '../domain/seeds'
-import { labels, type Access, type Subject } from './policy'
+import { allows, labels, type Access, type Subject } from './policy'
 
 export type SavedGame = {
   id: string; title: string; domain: Subject; topic: string; context?: string; questions: Question[]
@@ -25,11 +25,11 @@ function validate(input: unknown, choices: Chapter[]): SavedGame {
   for (const q of input.questions) {
     if (!record(q) || !only(q, ['prompt', 'choices', 'hint', 'explanation', 'correct', 'unit', 'group']) ||
       !text(q.prompt, 260) || !Array.isArray(q.choices) || q.choices.some(c => !text(c, 140)) ||
-      !text(q.hint, 180) || !text(q.explanation, 240) || typeof q.correct !== 'number' ||
+      typeof q.hint !== 'string' || q.hint.length > 180 || typeof q.explanation !== 'string' || q.explanation.length > 240 || typeof q.correct !== 'number' ||
       q.unit !== 'Questions ajoutées' || (practical ? q.group !== 'mission' : q.group !== undefined)) throw invalid()
     const question: Question = { unit: q.unit, prompt: q.prompt, choices: [...q.choices], correct: q.correct,
       hint: q.hint, explanation: q.explanation, ...(practical ? { group: 'mission' } : {}) }
-    if (invalidQuestion(question, questions) || question.hint.trim().toLocaleLowerCase('fr') === question.choices[question.correct].trim().toLocaleLowerCase('fr')) throw invalid()
+    if (invalidQuestion(question, questions, practical) || question.hint.trim().toLocaleLowerCase('fr') === question.choices[question.correct].trim().toLocaleLowerCase('fr')) throw invalid()
     questions.push(question)
   }
   return { id: input.id, title: input.title, domain: chapter.domain, topic: chapter.topic,
@@ -39,7 +39,11 @@ function validate(input: unknown, choices: Chapter[]): SavedGame {
 export const shelfKey = (scope: string) => 'clairfle.figaro.authored.v1.' + hash(scope)
 
 export function authors(chapters: Chapter[], access: Access) {
-  return chapters.filter(c => permitted(c, access.account, access.domains) && c.topic !== 'addition')
+  const available: Chapter[] = [...chapters]
+  if (allows(access, { domain: 'tcf-b1' }) && !available.some(c => c.domain === 'tcf-b1')) {
+    available.push({ domain: 'tcf-b1', topic: 'tcf-ce', name: 'TCF B1', units: [] })
+  }
+  return available.filter(c => permitted(c, access.account, access.domains) && c.topic !== 'addition')
     .filter((c, i, a) => i === a.findIndex(other => other.domain === c.domain))
 }
 
@@ -66,4 +70,31 @@ export function openAuthored(item: SavedGame, allowed: Chapter[]) {
   const { id, title, domain, topic, context, questions } = validate(item, allowed)
   const chapter: Chapter = { domain, topic, name: labels[domain], units: [], context }
   return { chapter, title, questions, ids: [], origin: 'create' as const, authoredId: id }
+}
+
+export function localGame(scope: string, id: string, allowed: Chapter[]) {
+  const found = readShelf(localStorage.getItem(shelfKey(scope)), allowed).find(g => g.id === id)
+  return found ? openAuthored(found, allowed) : undefined
+}
+
+export const draftKey = (scope: string) => 'clairfle.figaro.author-draft.v1.' + hash(scope)
+const day = 24 * 60 * 60 * 1000
+export function readDraft(raw: string, allowed: Chapter[], now = Date.now()) {
+  const value: unknown = JSON.parse(raw)
+  if (!record(value) || !only(value, ['version', 'expires', 'game']) || value.version !== 1 ||
+    typeof value.expires !== 'number' || !Number.isSafeInteger(value.expires) || value.expires > now + day) throw Error()
+  return value.expires > now ? validate(value.game, allowed) : undefined
+}
+export function saveDraft(scope: string, allowed: Chapter[], item: SavedGame) {
+  const game = validate(item, allowed)
+  localStorage.setItem(draftKey(scope), JSON.stringify({ version: 1, expires: Date.now() + day, game }))
+}
+
+export function personalDraft(scope: string, allowed: Chapter[]) {
+  const key = draftKey(scope)
+  const raw = localStorage.getItem(key)
+  if (!raw) return
+  const saved = readDraft(raw, allowed)
+  if (!saved) localStorage.removeItem(key)
+  return saved
 }
