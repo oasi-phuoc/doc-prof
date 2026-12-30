@@ -14,6 +14,24 @@ const orders:Workshop['dialogue']['order'][]=[[3,1,4,2],[2,4,1,3],[4,1,3,2],[3,2
 const channels=[['un SMS','un courriel'],['un courriel','un appel'],['un appel','un SMS']]
 const banks=new Map<string,Workshop['lexicon'][number][]>()
 
+// Chaque paire oppose une expression prononcée à un distracteur absent de la piste.
+const timeSounds:Workshop['listen']['sounds'][]=[
+  [['au café / au marché','au café'],['cinq minutes / quinze minutes','quinze minutes'],['en terrasse / en salle','en terrasse']],
+  [['le dernier bus / le premier bus','le premier bus'],['six heures dix / six heures cinq','six heures dix'],['les clés / les valises','les valises']],
+  [['mon téléphone / ma montre','mon téléphone'],['la petite aiguille / la grande aiguille','la grande aiguille'],['sur le six / sur le trois','sur le six']],
+  [['ce soir / ce matin','ce matin'],['près de la gare / près du parc','près de la gare'],['ton âge / ton nom','ton nom']],
+  [['demain / dimanche','demain'],['le premier service / le dernier service','le premier service'],['une carte / une copie','une copie']],
+]
+const clinicHours:Workshop['document']={
+  title:'Permanences médicales · Heures d’ouverture',
+  clocks:[['Le centre','10h00'],['Le lac','11h00']],
+  text:'Tom, les deux permanences ferment à midi. Choisis celle qui est ouverte à dix heures. Confirme ton rendez-vous par SMS. Léa',
+  questions:[['À quelle heure ouvre la permanence du centre ?','À dix heures.'],
+    ['Quand ouvre celle du lac ?','À onze heures.'],['À quelle heure ferment les deux permanences ?','À midi.'],
+    ['Comment Tom doit-il confirmer son rendez-vous ?','Par un SMS.']],
+  decision:['Tom arrive à dix heures. Où va-t-il ? Pourquoi ?','Au centre. La permanence du lac est encore fermée.'],
+}
+
 function vocabulary(unit:string,position:number,item:Mission):Workshop['lexicon'] {
   let pool=banks.get(unit)
   if(!pool) {
@@ -127,8 +145,8 @@ export function prepareMission(id:MissionId):Prepared {
         [argument?'Quelle première idée est discutée ?':'Quel détail est mal compris ?',alternative+'.'],
         [argument?'Quel élément justifie la réponse ?':'Quelle précision donne la deuxième personne ?',detail+'.'],
         [argument?'Comment informer les autres ?':'Comment faut-il confirmer ?', 'Par '+channel+'.'],
-      ], sounds:[[answer+' / '+alternative,answer],[other+' / '+channel,channel],['je vérifie / je répète',i%2?'je vérifie':'je répète']]},
-    document:{title:source,text:'Pour '+a+' · '+question+'\n'+detail+'. Merci de confirmer par '+channel+'.',
+      ], sounds:unit==='heureInvitation' ? timeSounds[i] : [[answer+' / '+alternative,answer],[other+' / '+channel,channel],['je vérifie / je répète',i%2?'je vérifie':'je répète']]},
+    document:id==='atelier-heureInvitation-4' ? clinicHours : {title:source,text:'Pour '+a+' · '+question+'\n'+detail+'. Merci de confirmer par '+channel+'.',
       table:{head:['Première note','Après vérification'],rows:[[alternative,answer]]},
       questions:[['À qui s’adresse la note ?',a+'.'],['Que disait la première note ?',alternative+'.'],
         ['Quelle est la réponse après vérification ?',answer+'.'],['Comment confirmer ?', 'Par '+channel+'.']],
@@ -156,7 +174,7 @@ export function prepareMission(id:MissionId):Prepared {
       second:'Résoudre le malentendu, puis transmettre une réponse vérifiée.',
       spot:'Faire identifier qui a besoin d’aide. Ne pas donner la réponse.',
       hear:'Lire à deux voix. Marquer une pause après la première réponse.',
-      read:'Comparer la première note et la réponse vérifiée. Faire barrer la donnée périmée.',
+      read:id==='atelier-heureInvitation-4' ? 'Faire lire les deux cadrans. Quelle permanence est déjà ouverte à dix heures ?' : 'Comparer la première note et la réponse vérifiée. Faire barrer la donnée périmée.',
       teach:'Faire repérer la forme correcte dans un exemple. La réutiliser à deux.',
       check:'La réponse retenue est « '+answer+' ». Le groupe explique son choix.',
       props:'Deux fiches pour noter les réponses avant et après vérification.',

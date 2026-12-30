@@ -157,11 +157,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Classer les vêtements à donner selon la saison | Disponible |
 | | | Placer la fête nationale sur une roue des saisons | Disponible |
 | | | Préparer un calendrier de jardinage avec un voisin | Disponible |
-| 4. Lire l’heure sur un cadran | Accorder heure et annoncer un rendez-vous | Prévenir un ami de son retard | Texte prêt |
-| | | Régler le réveil pour le premier bus | Texte prêt |
-| | | Faire corriger une horloge arrêtée à l’accueil | Texte prêt |
-| | | Lire deux cadrans pour choisir une permanence ouverte | Texte prêt |
-| | | Dicter les heures de relève à un collègue | Texte prêt |
+| 4. Lire l’heure sur un cadran | Accorder heure et annoncer un rendez-vous | Prévenir un ami de son retard | Disponible |
+| | | Régler le réveil pour le premier bus | Disponible |
+| | | Faire corriger une horloge arrêtée à l’accueil | Disponible |
+| | | Lire deux cadrans pour choisir une permanence ouverte | Disponible |
+| | | Dicter les heures de relève à un collègue | Disponible |
 
 ## A1 · Les invitations
 

@@ -10,6 +10,12 @@ export function WorkshopActivity({lesson,readPage,activity,correction}:Props) {
       <p>Lisez le document. Soulignez les informations qui vous aident à répondre.</p>
       <section>
         <h3>{document.title}</h3>
+        {document.clocks && <div className="fide-opening-hours">
+          {document.clocks.map(([label,time])=><figure key={label}>
+            <img src={'/lib/images/grammaire/fle/lectures/horloge-'+time+'.webp'} alt={'Heure d’ouverture · '+label}/>
+            <figcaption>{label}</figcaption>
+          </figure>)}
+        </div>}
         {document.table && <table className="fd-schedule">
           <thead><tr>{document.table.head.map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead>
           <tbody>{document.table.rows.map(([label,...values],row)=><tr key={row}>

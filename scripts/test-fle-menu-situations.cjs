@@ -41,6 +41,14 @@ for (const id of published) {
   assert.equal(listening.questions.length,5,id)
   assert.ok(scenarios[id].scenes[listening.scene-1]?.trim(),id)
   assert.ok(listening.script.trim(),id)
+  if (id.startsWith('atelier-heureInvitation-')) {
+    assert.ok(!withoutArt.has(id),id)
+    const text=listening.script.toLowerCase()
+    listening.choices.forEach((pair,i)=>{
+      const heard=pair.split(' / ').filter(word=>text.includes(word))
+      assert.deepEqual(heard,[listening.dictation[i]],id+' · '+pair)
+    })
+  }
   assert.ok(sessions.length>=2 && sessions.length<=4,id)
   assert.deepEqual(sheetCounts(id),{student:10,guides:sessions.length+1,total:11+sessions.length},id)
   for (const session of sessions) {
@@ -178,6 +186,12 @@ for (const type of fleTypes) {
           assert.ok(page>=0 && printed[page].includes('<h2>'+renderToStaticMarkup(title)+'</h2>'),id+' '+activity)
         }
         const readPage=sequence.indexOf('read')+1
+        if (id==='atelier-heureInvitation-4') {
+          for (const time of ['10h00','11h00']) {
+            const src='/lib/images/grammaire/fle/lectures/horloge-'+time+'.webp'
+            assert.ok(printed[readPage-1].includes(src) && existsSync(root+'/public'+src),src)
+          }
+        }
         const writing=sequence.indexOf('writing')
         const map=lesson.writing.map
         if (map) {

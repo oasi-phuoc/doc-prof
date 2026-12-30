@@ -11,7 +11,7 @@ export type Workshop = Omit<Scenario,'words'|'theme'|'sessions'|'transfer'|'read
     scene:1|2|3|4, script:string, questions:[Pair,Pair,Pair,Pair,Pair],
     sounds:[Pair,Pair,Pair]
   }
-  document:{title:string, table?:{head:string[], rows:string[][]}, text:string, questions:Four<Pair>, decision:Pair}
+  document:{title:string, clocks?:[label:string, time:string][], table?:{head:string[], rows:string[][]}, text:string, questions:Four<Pair>, decision:Pair}
   language:{title:string, rule:string, practice:Four<Pair>, change:Pair, speak:Pair, tip:string}
   writing:{
     draft:Pair, fields:Questions, task:Pair,
