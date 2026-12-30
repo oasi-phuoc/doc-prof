@@ -11,15 +11,15 @@ const { ContextSheet } = load(root + '/src/fle/grammaire/contextes/ContextSheet'
 const objectifs = require('../src/fle/grammaire/contextes/objectifs.json')
 const mots = texte => texte.toLocaleLowerCase('fr').match(/\p{L}+/gu) ?? []
 
-test('A1 · des salutations au guichet de l’école, au moins dix cas par objectif', () => {
-  for (let i = 1; i <= 46; i++) {
+test('A1 · des salutations aux tenues vestimentaires, au moins dix cas par objectif', () => {
+  for (let i = 1; i <= 61; i++) {
     const code = 'G' + String(i).padStart(3, '0')
     assert.ok(variantesA1[code]?.length >= 8, code)
   }
 })
 
-test('Les fiches du temps, des invitations, du logement et de l’école gardent les exemples A et B puis leurs huit variantes', () => {
-  for (const {id: context, unit, first, second} of objectifs.filter(o => o.id >= 'G019' && o.id <= 'G046')) {
+test('Les séries A1 à partir des jours gardent les exemples A et B puis leurs huit variantes', () => {
+  for (const {id: context, unit, first, second} of objectifs.filter(o => o.id >= 'G019' && o.id <= 'G061')) {
     const options = {context, practiceQuantity:10}
     const cases = contextItems(options)
     assert.deepEqual(cases.map(t => t.id), ['A','B',3,4,5,6,7,8,9,10].map(s => context+'-'+s))
@@ -133,5 +133,16 @@ test('Avant une visite ou une consigne, les réponses respectent le sujet et la 
   for (const [, , réponse] of variantesA1.G042) {
     assert.match(réponse, /est-ce qu(?:e |’)/iu)
     assert.doesNotMatch(réponse, /est-ce que (?:il|elle)\b/iu)
+  }
+})
+
+test('Pronoms de la toilette, équipement du bureau et accueil au futur proche', () => {
+  for (const [, , réponse] of variantesA1.G049)
+    assert.doesNotMatch(réponse, /\b(?:me|te|se) (?:essui|habill)|[mts]’(?:peign|lav)/iu)
+  for (const [, , réponse] of variantesA1.G052)
+    assert.doesNotMatch(réponse, /(?:de (?:le |les |un|une|l )|du souris)\b/iu)
+  for (const [, , réponse] of variantesA1.G055) {
+    assert.match(réponse, /\b(?:vais|va|allons|allez|vont)\b/iu)
+    assert.doesNotMatch(réponse, /\b(?:vais|va|allons|allez|vont) (?:participent|visitez|commencent)\b/iu)
   }
 })

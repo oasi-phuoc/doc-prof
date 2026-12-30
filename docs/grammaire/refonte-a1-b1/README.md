@@ -8,9 +8,9 @@ Les [fiches A1](Fiches-A1.pdf), leur [corrigé](Corrige-A1.pdf) et le [premier c
 
 Dans le générateur, choisir le niveau FLE et le sous-thème, puis **Grammaire → Grammaire en contexte**. Choisir l’objectif sous « Type d’exercice ». Ouvrir **Contenu** pour régler le nombre de questions et modifier les exercices. Vérifier la fiche élève et le corrigé avant l’impression. Cette option préserve les sélections par défaut des fiches existantes.
 
-Les 191 objectifs ont chacun deux exercices corrigés. Les objectifs G001 à G046 ont huit exercices supplémentaires chacun, soit 750 exercices au total dans « Grammaire en contexte ». Les 46 premières banques atteignent ainsi dix cas. La relecture pédagogique et l’audit des banques de situations existantes restent distincts de ce décompte.
+Les 191 objectifs ont chacun deux exercices corrigés. Les objectifs G001 à G061 ont huit exercices supplémentaires chacun, soit 870 exercices au total dans « Grammaire en contexte ». Les 61 premières banques atteignent ainsi dix cas. La relecture pédagogique et l’audit des banques de situations existantes restent distincts de ce décompte.
 
-Pour les objectifs G019 à G046, commencer par les cas 3 et 4 pour repérer la forme. Les cas suivants permettent de la manipuler puis de la réemployer. Les deux exemples du cahier restent en tête de liste pour conserver les fiches enregistrées.
+Pour les objectifs G019 à G061, commencer par les cas 3 et 4 pour repérer la forme. Les cas suivants permettent de la manipuler puis de la réemployer. Les deux exemples du cahier restent en tête de liste pour conserver les fiches enregistrées.
 
 | Objectifs | Situations de travail |
 | --- | --- |
@@ -20,6 +20,9 @@ Pour les objectifs G019 à G046, commencer par les cas 3 et 4 pour repérer la f
 | G032 à G035 | Distinguer possibilité, souhait et obligation devant un appareil. Organiser la visite d’une professionnelle ou d’une équipe avec « venir » et « prendre rendez-vous ». |
 | G036 à G039 | Faire respecter une consigne dans les espaces communs, conseiller un voisin et interpréter une règle sur les animaux. |
 | G040 à G046 | Passer d’une consigne individuelle à une consigne collective. Interroger un camarade, demander un renseignement au guichet ou un service en classe. |
+| G047 à G051 | Organiser sa journée et parler des habitudes du matin et du soir. Donner les heures des repas en Suisse romande et distinguer des fréquences. |
+| G052 à G055 | Demander un appareil précis ou du matériel à fournir, accorder les adjectifs, présenter un collègue et expliquer les prochaines étapes d’un accueil. |
+| G056 à G061 | Demander une autre taille ou le prix d’un lot, préciser la matière et la couleur d’un vêtement, identifier un objet perdu et décrire une tenue. |
 
 Les compléments sont regroupés dans `src/fle/grammaire/contextes/variantes-a1.ts`, qui importe les lots par thème. Ajouter les nouvelles entrées à la fin de chaque liste pour conserver les positions enregistrées. Si une consigne de lecture de l’heure est modifiée dans le générateur, le cadran associé est masqué. Prévoir les données nécessaires dans le texte.
 

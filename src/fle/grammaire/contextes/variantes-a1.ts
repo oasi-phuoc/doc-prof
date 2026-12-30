@@ -1,3 +1,4 @@
+import { journeeTravailAchats } from './variantes-journee-travail-achats'
 import { logementEcole } from './variantes-logement-ecole'
 
 // L’ordre des situations est conservé pour les fiches enregistrées.
@@ -1571,4 +1572,5 @@ export const variantesA1: Variantes = {
     ],
   ],
   ...logementEcole,
+  ...journeeTravailAchats,
 }
