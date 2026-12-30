@@ -7,6 +7,7 @@ import { picked } from './comprehension/questions'
 import { greetingRange } from './salutations-bank'
 import { lessonB1 } from './b1/programme'
 import { vocabulary, wordsPerPage } from './dossier/parcours'
+import { grammarPages } from './grammaire/questions'
 import { minimumQuestions } from './entrainement/plan'
 
 export type FleMeasure = (sheet:WorksheetPage, index:number, host:HTMLElement) => boolean
@@ -145,14 +146,35 @@ export function fitFlePages(sheets:WorksheetPage[],measure?:FleMeasure) {
 
 type Fits=(candidate:WorksheetPage,offset:number)=>boolean
 
+// Une séance peut regrouper deux exercices dans un seul bloc. Ne les séparer
+// que si la fiche ou son corrigé déborde. Garder le tirage et les positions
+// du document source pour l’édition et pour les fiches déjà enregistrées.
+function groupedGrammar(block:WorksheetBlock) {
+  const face=block.items[0]?.flePage?.dossier
+  return block.items.length===1 && face?.part==='grammaire' && face.options.grammarRevision &&
+    face.session && face.session.tasks.length>1 && !face.grammarBatch
+}
+
+function splitGrammar(block:WorksheetBlock):WorksheetBlock[] {
+  if (!groupedGrammar(block)) return [block]
+  const item=block.items[0], page=item.flePage!, face=page.dossier!, session=face.session!
+  return session.tasks.map(task=>{
+    const step={...face,session:{...session,tasks:[task]}}
+    const [{grammarBatch}]=grammarPages(step,face.unit,face.options.training?.quantity)
+    const dossier={...step,grammarBatch}
+    return {...block,items:[{...item,flePage:{...page,dossier}}]}
+  })
+}
+
 export function fitFleSheet(sheet:WorksheetPage,fits:Fits):WorksheetPage[] {
   const parts=sheet.blocks.map(series)
-  if (!parts.some(p=>p.requested) || fits(sheet,0)) return [sheet]
+  if ((!parts.some(p=>p.requested) && !sheet.blocks.some(groupedGrammar)) || fits(sheet,0)) return [sheet]
   const pages:WorksheetPage[]=[]
+  const blocks=sheet.blocks.flatMap(splitGrammar)
   // Si deux exercices ne tiennent plus ensemble, chacun garde son numéro
   // et son bloc source pour les commandes d’édition et de rafraîchissement.
-  if (parts.length>1) {
-    sheet.blocks.forEach((block,i)=>{
+  if (blocks.length>1) {
+    blocks.forEach((block,i)=>{
       const number=sheet.fleNumbering?.exercises?.[i]
       const single={...sheet,blocks:[block],items:block.items,
         fleNumbering:number ? {title:'Exercice '+number,exercises:[number]} : sheet.fleNumbering}

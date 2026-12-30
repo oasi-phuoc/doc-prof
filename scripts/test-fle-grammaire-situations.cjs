@@ -615,3 +615,41 @@ test('A2 · y et en avec le verbe, le temps et la quantité. Les anciennes fiche
     }
   }
 })
+
+test('Les séances longues se séparent uniquement en cas de débordement. Les numéros, le tirage et les réponses restent associés',()=>{
+  const {buildWorksheets}=load(root+'/src/math/generate')
+  const {defaultPage}=load(root+'/src/math/catalog')
+  const {fitFleSheet}=get('pagination')
+  const {dossierPages}=get('dossier/worksheet')
+  for (const unit of ['mois','banqueA2']) {
+    const activity=fleTypes.find(t=>unitFor(t)===unit)
+    const domain=unit==='mois'?'fle-a1':'fle-a2'
+    const base={...defaultPage(domain),domain,topic:activity.topic,exerciseType:activity.id}
+    const configs=dossierPages(base,activity.lesson,unit,{training:{subject:'grammaire'}})
+    const session=configs.find(config=>config.fleDossier.step.session?.tasks.map(t=>t.id).join(',')==='3,4')
+    assert.ok(session,unit)
+    const [sheet]=buildWorksheets([session],35)
+    const stored=JSON.stringify(sheet)
+    const source=sheet.items[0].flePage.dossier
+    assert.equal(fitFleSheet(sheet,()=>true)[0],sheet)
+    const split=fitFleSheet(sheet,page=>page.items[0].flePage.dossier.grammarBatch?.length<=2)
+    assert.equal(split.length,4)
+    assert.deepEqual(split.map(page=>page.fleNumbering.exercises),[[1],[1],[2],[2]])
+    for(const [i,page] of split.entries()) {
+      const face=page.items[0].flePage.dossier
+      const id=i<2 ? 3 : 4
+      assert.equal(page.blocks[0].items[0],page.items[0])
+      assert.equal(page.blocks[0].sourceBlockIndex,sheet.blocks[0].sourceBlockIndex)
+      assert.equal(page.configIndex,sheet.configIndex)
+      assert.equal(face.session.tasks.length,1)
+      assert.equal(face.session.tasks[0].id,id)
+      assert.equal(face.options.draw,source.options.draw)
+      assert.deepEqual(face.grammarBatch,{offset:i%2?2:0,length:i%2?1:2,total:3})
+      const cases=trainingCases(situationBanks.get(unit),source.options.draw,id)
+      const html=render(Dossier,{lesson:activity.lesson,face},true)
+      if (id===3) for (const [j,c] of cases.entries()) assert.equal(html.includes(c.full),i%2?j===2:j<2)
+      else for (const j of i%2 ? [2] : [0,1]) assert.ok(html.includes(cases[j].answer))
+    }
+    assert.equal(JSON.stringify(sheet),stored)
+  }
+})
