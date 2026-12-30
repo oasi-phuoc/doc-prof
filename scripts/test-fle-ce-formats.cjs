@@ -28,8 +28,10 @@ const firstIndex = {
   tempsJournee:39,
   rituels:39,
   'a1-l08':39,
+  troisRepas:39,
 }
 const topics = {
+  troisRepas:/repas|petit déjeuner|déjeuner|tartine|dîn|souper|soupe|pain|riz|confiture|poisson|lait|mang|menu|café|cantine|dessert/iu,
   'a1-l08':/douche|savon|serviette|shampoing|cheveu|pantalon|chemise|pyjama|toilette|brosse|se lave|se coiffe|vêtement|peigne|miroir|manteau|chaussure|lavabo|coiffure|coiffeuse|rasoir|dentifrice/iu,
   rituels:/réveil|coucher|couch|soir|matin|nuit|lever|lit|pyjama|brosse|dentifrice|oreiller|couverture|endorm|toilette|lavabo|dorm|dort|chambre|chausson|se doucher|habitud/iu,
   tempsJournee:/journée|matin|midi|soir|nuit|semaine|week-end|lever du soleil|coucher du soleil|jour|heure|crépuscule|aurore|horloge/iu,
