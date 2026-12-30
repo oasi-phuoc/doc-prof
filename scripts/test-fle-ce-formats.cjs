@@ -23,8 +23,10 @@ const firstIndex = {
   'a1-l07':42,
   campus:42,
   materiel:42,
+  devoirs:42,
 }
 const topics = {
+  devoirs:/devoir|examen|exposé|test|révis|diplôme|épreuve|corrig|réponse|exercic|copie|apprend|dictée|apprenez|apprends|cahier|fiche|oral|résultat|prépar|note|convocation|lecture|professeur|consigne/iu,
   materiel:/matériel|consigne|gomme|feutr|crayon|agrafe|ciseaux|surligneur|feuill|papier|fiche|ca(?:rte|hier|rton)|livre|trousse|sac|stylo|colle|collez|classeur|règle|taille-crayon|équerre|pinceau|découp|tableau|compas|calculatrice|pochette|tablette|photocopie|imprimante|dossier|couverture|carnet|dictionnaire|correcteur|intercalaire|étiquette/iu,
   campus:/école|campus|classe|bureau|gymnase|cour|couloir|hall|collège|secrétariat|bibliothèque|cantine|université|bâtiment|étage|salle|escalier|professeur|élève|entr[ée]|laboratoire/iu,
   'a1-l07':/heure|h |h$|leçon|cours|semaine|agenda|soir|matin|horaire|calendrier|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|horloge|midi/iu,
