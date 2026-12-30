@@ -30,6 +30,8 @@ import { storiesB1 } from './recits-b1'
 import { studiesB1 } from './parcours-b1'
 import { journeyB1 } from './voyages-b1'
 import { cultureB1 } from './patrimoine-b1'
+import { repairsB1 } from './reparations-b1'
+import { careerB1 } from './emploi-b1'
 import { workplaceTasks } from './travail'
 import { dailyTasks } from './journee'
 import { schoolTasks } from './ecole'
@@ -71,6 +73,8 @@ export const correspondenceTasks:Record<string,Assignment[]>={
   ...studiesB1,
   ...journeyB1,
   ...cultureB1,
+  ...repairsB1,
+  ...careerB1,
   'a1-l06':[
     {genre:'mail',from:'Le bureau de la résidence',row:[
       'La remise des clés',
