@@ -6,6 +6,7 @@ import { metiers } from './lectures/metiers'
 import { descriptionLieu } from './lectures/descriptionLieu'
 import { portrait } from './lectures/portrait'
 import { caractere } from './lectures/caractere'
+import { dateInvitation } from './lectures/dateInvitation'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -81,6 +82,7 @@ function reply(id:string):Assignment {
 const supplements:Record<string,Support[]> = {
   salutations, identite, nationalites, metiers,
   descriptionLieu, portrait, caractere,
+  dateInvitation,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)

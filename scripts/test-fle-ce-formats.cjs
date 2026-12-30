@@ -11,6 +11,7 @@ const texts = new Set()
 const firstIndex = {
   salutations:22, identite:34, nationalites:33, metiers:34,
   descriptionLieu:29, portrait:31, caractere:28,
+  dateInvitation:44,
 }
 // Même comparaison que pour les lectures A1 en deux versions.
 // Les majuscules et les chiffres ne suffisent pas à distinguer deux scénarios.
