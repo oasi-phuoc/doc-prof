@@ -213,7 +213,7 @@ for (let draw=0;draw<discussions.length;draw++) {
 const { comprehensionPicks } = load(root + '/src/components/generator/fle-selection')
 const { scenarioPlay } = load(root + '/src/fle/dossier/RoleCards')
 const skills = ['CO','CE','PO','PE'].map(skill=>comprehensionPicks(menu,block,skill))
-const { writtenChoices }=load(root+'/src/fle/documents')
+const { writtenChoices, extraReading }=load(root+'/src/fle/documents')
 const { listeningOrder }=load(root+'/src/fle/co/media')
 assert.deepEqual(skills.map(picks=>picks.length), [listeningOrder('salutations').length,writtenChoices('salutations','CE').length,20,30])
 assert.deepEqual(comprehensionPicks(menu,block,'PO2').length,10)
@@ -238,7 +238,12 @@ for (const pick of [...skills[1],...skills[3]]) for (const advanced of [false,tr
   assert.equal(student.includes('class="gs-speakers"'),dialogue)
   if (dialogue || genre==='situation') assert.match(student,/class="fd-reading-scene"/)
   else assert.ok(student.includes('data-format="'+genre+'"'))
-  if(dialogue) assert.equal(student.match(/<span>–<\/span>/g).length,pick.scenario>=4?8:advanced?7:4)
+  if (dialogue) {
+    // Les dialogues ajoutés gardent le nombre de répliques du document source.
+    const source=extraReading('salutations',pick.scenario)?.source.support.texte
+    const turns=source ? source.split('\n').length : pick.scenario>=4 ? 8 : advanced ? 7 : 4
+    assert.equal(student.match(/<span>–<\/span>/g).length,turns)
+  }
   assert.notEqual(student,render(true))
 }
 for (const pick of skills[2]) {
