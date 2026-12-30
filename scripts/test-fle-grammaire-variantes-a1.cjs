@@ -5,7 +5,7 @@ const { createElement } = require('react')
 const { renderToStaticMarkup } = require('react-dom/server')
 const { root, load } = require('./gattegno-loader.cjs')
 const { variantesA1 } = load(root + '/src/fle/grammaire/contextes/variantes-a1')
-const { variantes, variantesA2 } = load(root + '/src/fle/grammaire/contextes/variantes')
+const { variantes, variantesA2, variantesB1 } = load(root + '/src/fle/grammaire/contextes/variantes')
 const { contextItems, contextPractice } = load(root + '/src/fle/grammaire/contextes')
 const { ContextSheet } = load(root + '/src/fle/grammaire/contextes/ContextSheet')
 
@@ -22,6 +22,11 @@ test('A1 · des salutations au concert, au moins dix cas par objectif', () => {
 test('A2 · des achats au planning de travail, dix cas par objectif', () => {
   for (const {id} of objectifs.filter(o => o.bank.startsWith('GR-A2-')))
     assert.equal(variantesA2[id]?.length,8,id)
+})
+
+test('B1 · de la fête de l’école au bureau, dix cas par objectif', () => {
+  for (const {id} of objectifs.filter(o => o.bank.startsWith('b1-') && o.id <= 'G180'))
+    assert.equal(variantesB1[id]?.length,8,id)
 })
 
 test('Les séries à partir des jours gardent les exemples A et B puis leurs huit variantes', () => {
@@ -74,7 +79,7 @@ test('Les variantes restent courtes, corrigées et distinctes sans les nombres n
   const normaliser = texte => mots(texte.replace(/\p{Lu}\p{Ll}+/gu, '#')).join(' ')
   const consignes = new Set(objectifs.flatMap(o => [normaliser(o.first[0]), normaliser(o.second[1])]))
   for (const [code, cas] of Object.entries(variantes)) {
-    assert.ok(objectifs.some(o => o.id === code && o.bank.startsWith(variantesA1[code] ? 'GR-A1-' : 'GR-A2-')), code)
+    assert.ok(objectifs.some(o => o.id === code && o.bank.startsWith(variantesA1[code] ? 'GR-A1-' : variantesA2[code] ? 'GR-A2-' : 'b1-')), code)
     for (const ligne of cas) {
       assert.equal(ligne.length, 4, code)
       const [titre, consigne, corrige, explication] = ligne
@@ -240,4 +245,15 @@ test('A2 · quantités, place de la négation et actions successives en formatio
     assert.match(réponse, /\bn’(?:ai|a|avons) (?:pas|plus|jamais) /iu)
   for (const [, , réponse] of variantesA2.G166.slice(2))
     assert.doesNotMatch(réponse, /après avoir (?:coudre|choisir|découper|mesurer)\b/iu)
+})
+
+test('B1 · accords, relatifs et doubles pronoms au musée et au guichet', () => {
+  for (const [, , réponse] of variantesB1.G173.slice(2))
+    assert.doesNotMatch(réponse, /(?:sont|est) (?:passée?s?|sortie?s?) (?:leur|son|les) /iu)
+  for (const [, , réponse] of variantesB1.G176.slice(2))
+    assert.doesNotMatch(réponse, /dont (?:sa|son|ses) /iu)
+  for (const [, , réponse] of variantesB1.G179.slice(2)) {
+    assert.match(réponse, /\b(?:le|la|les) (?:lui|leur) /iu)
+    assert.doesNotMatch(réponse, /\b(?:lui|leur) (?:le|la|les) /iu)
+  }
 })
