@@ -22,7 +22,7 @@ export const collegues: Ecrit[] = [
   [
     "Une collègue pour montrer le travail",
     "Vous apprenez à utiliser la caisse. Salma vous explique chaque geste plusieurs fois.",
-    "Deux collègues peuvent vous aider. Salma explique chaque touche et attend que vous essayez. Daniel finit vite le travail et part en livraison. Vous voulez apprendre à utiliser la caisse à votre rythme.",
+    "Deux collègues peuvent vous aider. Salma explique chaque touche et attend que vous essayiez. Daniel finit vite le travail et part en livraison. Vous voulez apprendre à utiliser la caisse à votre rythme.",
     "Écrivez un merci à Salma. Utilisez « patiente » et nommez son aide.",
     "Merci Salma, tu es patiente. Tu m’expliques plusieurs fois les gestes à la caisse.",
     "Demandez au responsable de travailler avec la bonne personne aujourd’hui. Justifiez votre demande avec deux gestes précis.",
@@ -40,7 +40,7 @@ export const collegues: Ecrit[] = [
   [
     "La pause d’un nouveau collègue",
     "Hugo arrive dans l’équipe. Il est timide. Il prend sa pause tout seul.",
-    "Hugo parle peu dans le grand groupe. Il aime le football et il prend sa pause à 10 h. Toi et Jonas, vous regardez les résultats des matchs à la même heure. Vous voulez l’inviter.",
+    "Hugo parle peu dans le grand groupe. Il aime le football et il prend sa pause à 10 h. Jonas et vous, vous regardez les résultats des matchs à la même heure. Vous voulez l’inviter.",
     "Proposez à Hugo de prendre la pause avec vous. Laissez-lui le choix.",
     "Hugo, tu veux prendre la pause avec moi ? Si tu veux, il y a une place ici.",
     "Rédigez une invitation pour Hugo. Présentez Jonas, donnez le moment et proposez l’activité que vous aimez tous les trois.",
@@ -138,7 +138,7 @@ export const collegues: Ecrit[] = [
   ],
   [
     "Le collègue à retrouver",
-    "À la réception, demande Omar. Il travaille au dépôt et porte un badge vert.",
+    "À la réception, demandez Omar. Il travaille au dépôt et porte un badge vert.",
     "Deux collègues s’appellent Omar. Omar Haddad travaille au dépôt avec un badge vert. Omar Ba porte un badge bleu à l’accueil. Vous attendez un colis du dépôt. Un livreur cherche la bonne personne.",
     "Laissez au livreur le prénom du collègue, son lieu de travail et la couleur de son badge.",
     "Cherchez Omar au dépôt. Il porte un badge vert.",
@@ -148,7 +148,7 @@ export const collegues: Ecrit[] = [
   [
     "Une réunion qui inquiète",
     "Vous êtes nerveux avant votre première réunion. Votre collègue propose une répétition.",
-    "Demain, vous présentez les prix à toute l’équipe. Vous êtes à l’aise avec les chiffres mais vous avez peur de parler devant le groupe. Valentina est patiente. Elle propose de t’écouter aujourd’hui.",
+    "Demain, vous présentez les prix à toute l’équipe. Vous êtes à l’aise avec les chiffres mais vous avez peur de parler devant le groupe. Valentina est patiente. Elle propose de vous écouter aujourd’hui.",
     "Acceptez la répétition. Expliquez comment vous vous sentez avant la réunion.",
     "Oui, merci ! Je suis un peu nerveux avant ma première réunion. On peut répéter ensemble.",
     "Écrivez à Valentina. Distinguez ce que vous savez faire de ce qui vous inquiète. Proposez une heure et remerciez-la pour sa patience.",
@@ -193,7 +193,7 @@ export const collegues: Ecrit[] = [
   [
     "Un collègue pour la course",
     "L’équipe organise une course. Vous cherchez un collègue qui aime courir.",
-    "La course de l’entreprise se fait à deux. Marek marche souvent mais il ne veut pas courir. Aïcha court chaque semaine et cherchez une personne pour son équipe. Vous aimez courir aussi.",
+    "La course de l’entreprise se fait à deux. Marek marche souvent mais il ne veut pas courir. Aïcha court chaque semaine et cherche une personne pour son équipe. Vous aimez courir aussi.",
     "Écrivez une petite annonce aux collègues pour trouver quelqu’un pour la course.",
     "Qui aime courir ? Je cherche un collègue pour la course de l’entreprise.",
     "Choisissez une personne pour faire équipe. Écrivez-lui en nommant votre goût commun. Proposez un entraînement avec une date et un lieu.",
@@ -210,8 +210,8 @@ export const collegues: Ecrit[] = [
   ],
   [
     "La présentation du binôme",
-    "Votre collègue s’appelle Inès. Elle est sérieuse et préparez les factures.",
-    "Inès prépare les factures et vérifiez chaque prix. Vous appelez les clients et vous aimez parler avec eux. Vous travaillez dans le même bureau. La responsable vous demande une présentation commune.",
+    "Votre collègue s’appelle Inès. Elle est sérieuse et prépare les factures.",
+    "Inès prépare les factures et vérifie chaque prix. Vous appelez les clients et vous aimez parler avec eux. Vous travaillez dans le même bureau. La responsable vous demande une présentation commune.",
     "Présentez Inès en donnant son prénom, son travail et sa qualité.",
     "Voici Inès. Elle est sérieuse et elle prépare les factures.",
     "Écrivez la présentation du binôme avec « elle », « je » et « nous ». Illustrez chaque qualité par une action.",
@@ -220,7 +220,7 @@ export const collegues: Ecrit[] = [
   [
     "Un mot pour le carnet de stage",
     "Votre collègue vous a montré un geste difficile plusieurs fois. Vous savez le faire maintenant.",
-    "Au début du stage, vous ne saviez pas préparer un colis. Votre collègue vous a montré comment fermer le carton et coller l’adresse. Vous préparez aujourd’hui les colis sans aide. Le carnet demandez le nom d’une personne et une qualité.",
+    "Au début du stage, vous ne saviez pas préparer un colis. Votre collègue vous a montré comment fermer le carton et coller l’adresse. Vous préparez aujourd’hui les colis sans aide. Le carnet demande le nom d’une personne et une qualité.",
     "Écrivez un court bilan sur la patience de votre collègue et le résultat.",
     "Ma collègue est patiente. Elle répète le geste et maintenant je sais le faire.",
     "Rédigez votre bilan avec un prénom de votre choix. Nommez la qualité de la collègue, ses deux gestes et ce que vous faites maintenant.",

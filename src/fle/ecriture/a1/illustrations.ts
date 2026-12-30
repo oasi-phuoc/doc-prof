@@ -162,6 +162,19 @@ const scenes: Record<string, Record<string, Illustration>> = {
     'Les enveloppes du départ': ['parcours/a2-mot-enveloppe', 'Une enveloppe avec un timbre.'],
     'Le support du portable': ['lexique/ordinateur-portable', 'Un ordinateur portable ouvert.'],
   },
+  'a1-l09': {
+    'Une collègue pour montrer le travail': ['parcours/a2-mot-caissiere', 'Une employée passe un produit à la caisse.'],
+    'Le calme au téléphone': ['lexique/telephone-portable', 'Une main tient un téléphone portable.'],
+    'Un travail en silence': ['parcours/a2-mot-colis', 'Un colis fermé et prêt à partir.'],
+    'L’échange de vendredi': ['parcours/a2-mot-agenda', 'Un agenda ouvert pour noter les jours de travail.'],
+    'Le cadeau pour le bébé': ['vocabulaire/bebe', 'Un bébé dort sur un petit matelas.'],
+    'Une réunion qui inquiète': ['lexique/nerveux', 'Un homme semble inquiet avant une réunion.'],
+    'Les conseils du livreur': ['parcours/a2-mot-livreur', 'Un livreur remet un colis à une cliente.'],
+    'La surprise du vendredi': ['lexique/gateau-danniversaire', 'Un gâteau d’anniversaire avec des bougies.'],
+    'Deux tabliers à reconnaître': ['parcours/a2-mot-tablier', 'Un tablier avec une grande poche sur le devant.'],
+    'Un collègue pour la course': ['vocabulaire/courir', 'Un homme court en tenue de sport.'],
+    'La présentation du binôme': ['parcours/a2-mot-facture', 'Une facture et une calculatrice.'],
+  },
 }
 
 export function writingImage(unit: string, title: string): Illustration | undefined {
