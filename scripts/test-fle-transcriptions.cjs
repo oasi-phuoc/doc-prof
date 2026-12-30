@@ -15,7 +15,7 @@ const {renderToStaticMarkup}=require('react-dom/server')
 const render=(component,props)=>renderToStaticMarkup(createElement(component,props))
 
 test('CO · les banques A1 et A2 ont des titres uniques et des réponses distinctes',()=>{
-  assert.deepEqual(Object.keys(scripts).sort(),[...Object.keys(tracks),'salutations','caractere','descriptionLieu'].sort())
+  assert.deepEqual(Object.keys(scripts).sort(),[...Object.keys(tracks),'salutations','caractere','descriptionLieu','mois'].sort())
   const titles=new Set()
   const identifiers=new Set()
   const seen=new Set()
@@ -71,9 +71,11 @@ test('CO · les banques A1 et A2 ont des titres uniques et des réponses distinc
 const firstQcm={
   salutations:0, identite:10, nationalites:10, metiers:10,
   descriptionLieu:1, portrait:10, caractere:1,
+  dateInvitation:10, mois:0, saisons:10, heureInvitation:10,
+  'a1-l03':10, buffet:10,
 }
 
-test('CO A1.1 à A1.3 · chaque sous-thème propose dix écoutes par genre après dédoublonnage',()=>{
+test('CO A1.1 à A1.5 · chaque sous-thème propose dix écoutes par genre après dédoublonnage',()=>{
   const {documentsFor,listeningOrder}=get('fle/co/media')
   for (const unit of [...Object.keys(firstQcm),'a1-l02','etatCivil','parente']) {
     const bank=documentsFor(unit)
@@ -96,6 +98,12 @@ test('CO A1 · les nouveaux documents donnent trois choix et seule la réponse e
       const pool=dossierPool(null,{unit,part:'CO',options:{coMode:'document',track,draw:42}})
       const heard=normalize(script.texte)
       assert.equal(pool.questions.length,script.questions.length,script.titre)
+      if (['portrait','dateInvitation','mois','saisons'].includes(unit)) {
+        assert.ok(pool.questions.some(q=>q.images),script.titre)
+      }
+      if (unit==='heureInvitation') {
+        assert.ok(pool.questions.some(q=>q.images?.every(c=>c.image.includes('/heure-horloge/'))),script.titre)
+      }
       for (const [i,q] of pool.questions.entries()) {
         const [prompt,answer]=script.questions[i]
         assert.deepEqual([q.prompt,q.answer],[prompt,answer],script.titre)
@@ -195,7 +203,7 @@ function checkListeningQuestions(units,expected) {
 }
 
 test('CO A1.4 · six pistes TCF, réponses entendues et images associées au libellé',()=>{
-  checkListeningQuestions(['dateInvitation','saisons','heureInvitation'],['co.016','co.017','co.018','co.019','co.020','co.021'])
+  checkListeningQuestions(['dateInvitation','mois','saisons','heureInvitation'],['co.016','co.017','co.018','co.019','co.020','co.021'])
 })
 
 test('CO A1.4 · les aiguilles indiquent les quarts et les demies, sans confondre heure et durée',()=>{

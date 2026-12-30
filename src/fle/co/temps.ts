@@ -1,5 +1,6 @@
 import type { Question } from '../comprehension/questions'
 import { flePicture } from '../vocabulaire/dessins'
+import { timeThemes } from '../vocabulaire/temps'
 
 const hours = ['midi','une','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze',
   'douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf','vingt','vingt et une','vingt-deux','vingt-trois']
@@ -28,6 +29,10 @@ for (const [h,word] of hours.entries()) {
 }
 
 const cards = new Map<string,string>()
+// Reprendre les repères numérotés des fiches de vocabulaire pour les jours et les mois.
+for (const {word,image} of [...timeThemes.dateInvitation.cards,...timeThemes.mois.cards]) {
+  cards.set(word,image)
+}
 for (const [folder,words] of Object.entries({
   'temps-calendrier':['printemps','été','automne','hiver','matin','après-midi','soir','nuit'],
   sports:['basket','tennis','football'],

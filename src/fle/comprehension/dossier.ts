@@ -30,7 +30,7 @@ export function dossierPool(lesson:Course|'B1',face:Face):Pool {
     const makeQuestion=(row:string[])=>{
       const q=question(row,audio.transcription ?? '')
       if (unit==='portrait') return portraitChoices(q)
-      if (unit==='dateInvitation' || unit==='saisons' || unit==='heureInvitation') return timeChoices(q)
+      if (unit==='dateInvitation' || unit==='mois' || unit==='saisons' || unit==='heureInvitation') return timeChoices(q)
       return householdChoices(unit,q)
     }
     if (audio.script) {

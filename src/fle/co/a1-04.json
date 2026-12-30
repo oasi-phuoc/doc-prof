@@ -794,6 +794,668 @@
           "Léon"
         ]
       ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un mardi à deux au musée",
+      "texte": "Au musée du Jouet, le mardi, un billet donne accès au musée à deux personnes ! Venez voir les trains en bois et les poupées anciennes. À trois heures, notre guide fait rouler le grand train dans le jardin. Pensez à réserver votre visite sur Internet.",
+      "questions": [
+        ["Quel jour peut-on venir à deux avec un billet ?", "Mardi", "Jeudi", "Samedi"],
+        ["Dans quel musée ?", "Musée du Jouet", "Musée du Sport", "Musée du Livre"],
+        ["En quoi sont les trains ?", "En bois", "En métal", "En plastique"],
+        ["Où peut-on voir le grand train rouler ?", "Dans le jardin", "Sur le toit", "Au premier étage"],
+        ["Comment réserver ?", "Sur Internet", "Par courrier", "Au guichet"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le pain du dimanche sans sortir",
+      "texte": "Le dimanche matin, dormez un peu plus ! La boulangerie du Pont livre le petit déjeuner devant votre porte. Passez votre commande le vendredi avant midi. Dans votre panier, une tresse au beurre, du miel et une bouteille de jus de pomme. Livraison gratuite dans le village !",
+      "questions": [
+        ["Quel jour reçoit-on le panier ?", "Dimanche", "Samedi", "Lundi"],
+        ["Quand passer commande ?", "Le vendredi", "Le mardi", "Le mercredi"],
+        ["Quel commerce prépare le panier ?", "La boulangerie", "La boucherie", "La pharmacie"],
+        ["Quelle boisson trouve-t-on dedans ?", "Jus de pomme", "Jus d’orange", "Lait"],
+        ["Où laisse-t-on la commande ?", "Devant votre porte", "Au garage", "À la gare"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "La piscine après le travail",
+      "texte": "Le jeudi, on nage sous les étoiles à la piscine du Parc ! Le grand bassin reste ouvert jusqu’à dix heures du soir. Dès huit heures, l’entrée coûte seulement cinq francs. Apportez votre serviette et venez finir la journée dans l’eau.",
+      "questions": [
+        ["Quel jour la piscine ferme-t-elle plus tard ?", "Jeudi", "Samedi", "Lundi"],
+        ["Quelle partie de la piscine reste ouverte ?", "Le grand bassin", "Le petit bassin", "Le plongeoir"],
+        ["À quelle heure ferme-t-elle ?", "Dix heures du soir", "Six heures du soir", "Minuit"],
+        ["Combien coûte l’entrée à partir de huit heures ?", "Cinq francs", "Huit francs", "Dix francs"],
+        ["Que faut-il apporter ?", "Votre serviette", "Votre savon", "Votre ballon"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les mercredis des petits cuisiniers",
+      "texte": "Plus d’école le mercredi après-midi ? À l’atelier du Goût, vos enfants préparent des biscuits au chocolat avec notre chef. Le cours dure deux heures. Le goûter est compris. Inscrivez votre enfant à la boutique avant lundi soir, il reste trois places !",
+      "questions": [
+        ["Quel jour a lieu le cours ?", "Mercredi", "Mardi", "Samedi"],
+        ["Qui va cuisiner ?", "Vos enfants", "Vos parents", "Vos voisins"],
+        ["Que prépare le groupe ?", "Des biscuits au chocolat", "Une salade de fruits", "Du pain"],
+        ["Combien de temps dure le cours ?", "Deux heures", "Une heure", "Trois heures"],
+        ["Combien de places reste-t-il ?", "Trois", "Quatre", "Cinq"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le lundi à petit prix",
+      "texte": "Un film pour commencer la semaine ? Chaque lundi au cinéma du Bourg, toutes les séances sont à neuf francs. Choisissez votre film à l’entrée, même sans réservation. Le soir, profitez aussi du dernier bus gratuit sur présentation de votre billet de cinéma.",
+      "questions": [
+        ["Quel jour profite-t-on du prix réduit ?", "Lundi", "Mardi", "Dimanche"],
+        ["Où peut-on voir le film ?", "Au cinéma du Bourg", "Au théâtre", "Au musée"],
+        ["Quel est le prix de la séance ?", "Neuf francs", "Cinq francs", "Douze francs"],
+        ["Quel transport est gratuit le soir ?", "Dernier bus", "Train", "Taxi"],
+        ["Que faut-il montrer pour voyager gratuitement ?", "Votre billet de cinéma", "Votre passeport", "Votre carte bancaire"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le marché des vélos de seconde main",
+      "texte": "Ce samedi, de neuf heures à midi, trouvez un vélo pour toute la famille sur la place du Marché. Nos vélos d’occasion sont prêts à rouler ! Faites un tour sur la piste derrière la poste avant de choisir. On reprend aussi votre ancien vélo.",
+      "questions": [
+        ["Quel jour a lieu la vente ?", "Samedi", "Jeudi", "Lundi"],
+        ["À quelle heure commence-t-elle ?", "Neuf heures", "Huit heures", "Dix heures"],
+        ["Que peut-on acheter ?", "Un vélo", "Une voiture", "Un scooter"],
+        ["Où faire un essai ?", "Derrière la poste", "Dans le parc", "Devant la gare"],
+        ["Que reprend le vendeur ?", "Votre ancien vélo", "Votre casque", "Votre panier"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Vendredi en musique chez Rosa",
+      "texte": "Chez Rosa, chaque vendredi soir, un groupe du quartier joue de la musique sur la terrasse. Commandez une pizza et recevez une boisson gratuite. Cette semaine, venez écouter les guitares du groupe Soleil. Réservez votre table par téléphone.",
+      "questions": [
+        ["Quel jour peut-on écouter de la musique ?", "Vendredi", "Mardi", "Dimanche"],
+        ["Où jouent les musiciens ?", "Sur la terrasse", "Dans le jardin", "Dans la salle"],
+        ["Que faut-il commander pour recevoir une boisson ?", "Une pizza", "Une salade", "Un gâteau"],
+        ["Quel instrument va-t-on entendre ?", "Guitares", "Pianos", "Violons"],
+        ["Comment réserver une table ?", "Par téléphone", "Par courriel", "Sur place"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le bouquet de la semaine",
+      "texte": "Vous aimez les fleurs fraîches ? Avec la carte Jardin, choisissez un bouquet chaque semaine pendant quatre semaines. Venez le chercher du mardi au samedi, à l’heure qui vous arrange. Pour votre premier passage, notre fleuriste vous offre un vase.",
+      "questions": [
+        ["Que peut-on choisir avec la carte ?", "Un bouquet", "Un arbre", "Une plante en pot"],
+        ["Quel est le premier jour pour venir ?", "Mardi", "Lundi", "Mercredi"],
+        ["Quel est le dernier jour possible ?", "Samedi", "Jeudi", "Dimanche"],
+        ["Combien de temps dure l’offre ?", "Quatre semaines", "Deux mois", "Un an"],
+        ["Quel est le cadeau de bienvenue ?", "Un vase", "Un panier", "Une boîte"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Colorier la semaine de stage",
+      "texte": "Sur votre calendrier, coloriez en vert les trois jours de stage. Vous travaillez le lundi, le mardi et le mercredi. Le jeudi, vous revenez en classe pour parler de votre travail. Dessinez un petit livre dans la case de ce jour.",
+      "questions": [
+        ["Quelle couleur utiliser pour le stage ?", "Vert", "Bleu", "Jaune"],
+        ["Combien de jours dure le stage ?", "Trois", "Deux", "Cinq"],
+        ["Quand commence-t-il ?", "Lundi", "Vendredi", "Samedi"],
+        ["Quel jour revient-on en classe ?", "Jeudi", "Dimanche", "Vendredi"],
+        ["Que dessiner ce jour-là ?", "Un petit livre", "Un crayon", "Un soleil"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Un album pour le week-end",
+      "texte": "Choisissez un album dans la caisse jaune avant de partir ce vendredi. Emportez-le chez vous pour le week-end. Lisez votre page préférée à quelqu’un de votre famille. Rapportez l’album lundi matin et posez-le sur mon bureau.",
+      "questions": [
+        ["Que faut-il choisir ?", "Un album", "Un jeu", "Un magazine"],
+        ["De quelle couleur est la caisse ?", "Jaune", "Rouge", "Blanche"],
+        ["Quel jour emporte-t-on le livre ?", "Vendredi", "Samedi", "Jeudi"],
+        ["Quand le rapporter ?", "Lundi", "Mardi", "Mercredi"],
+        ["Où le poser au retour ?", "Sur mon bureau", "Dans le couloir", "Sur une chaise"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Sortir les bons sacs",
+      "texte": "Dans notre rue, sortez vos sacs pour les ordures le mercredi soir, après dix-huit heures. Posez-les devant le garage. Le camion passe tôt le lendemain matin. Pour le papier, c’est un autre jour. Apportez-le le samedi au point de collecte.",
+      "questions": [
+        ["Quel jour faut-il sortir les ordures ?", "Mercredi", "Lundi", "Mardi"],
+        ["À partir de quelle heure ?", "Dix-huit heures", "Onze heures", "Quinze heures"],
+        ["Où déposer les sacs ?", "Devant le garage", "Derrière l’école", "Sous l’escalier"],
+        ["Quand passe le camion ?", "Le lendemain matin", "Une semaine plus tard", "À midi"],
+        ["Quel jour apporter le papier ?", "Samedi", "Jeudi", "Dimanche"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Avant le départ au chalet",
+      "texte": "Le départ au chalet est prévu dimanche. Pour préparer les repas, notez aujourd’hui sur la liste ce que vous apportez. Nous sommes jeudi, il vous reste deux jours pour faire les courses. Samedi, apportez les boissons au local du club, avant la fermeture à midi.",
+      "questions": [
+        ["Quel jour part le groupe ?", "Dimanche", "Mardi", "Lundi"],
+        ["Quel jour sommes-nous ?", "Jeudi", "Vendredi", "Mercredi"],
+        ["Combien de jours reste-t-il pour les courses ?", "Deux", "Trois", "Cinq"],
+        ["Que faut-il apporter au local samedi ?", "Les boissons", "Les fruits", "Les repas chauds"],
+        ["Quand ferme le local ?", "À midi", "À huit heures", "À quatre heures"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le tableau de la météo",
+      "texte": "Chaque soir, dessinez le temps du jour dans votre tableau. Mettez un soleil pour le beau temps et un nuage pour la pluie. Commencez mardi et continuez pendant sept jours. Le mardi suivant, apportez votre tableau en classe pour comparer vos dessins.",
+      "questions": [
+        ["À quel moment faut-il dessiner ?", "Chaque soir", "Chaque midi", "Chaque matin"],
+        ["Que dessiner pour la pluie ?", "Un nuage", "Un parapluie", "Une goutte"],
+        ["Quel jour commence l’activité ?", "Mardi", "Jeudi", "Dimanche"],
+        ["Pendant combien de jours ?", "Sept", "Cinq", "Dix"],
+        ["Où faut-il apporter le tableau ?", "En classe", "À la maison", "À la bibliothèque"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le linge de l’étage",
+      "texte": "Regardez le planning sur la porte de la buanderie. Au premier étage, votre jour de lessive est le jeudi. Pour le deuxième étage, c’est le vendredi. Finissez avant vingt heures, nettoyez le filtre et remettez la clé dans la boîte.",
+      "questions": [
+        ["Où lire le planning ?", "Sur la porte", "Dans le garage", "À la cave"],
+        ["Quel jour est réservé au premier étage ?", "Jeudi", "Mardi", "Mercredi"],
+        ["Quel jour est réservé au deuxième étage ?", "Vendredi", "Dimanche", "Lundi"],
+        ["À quelle heure faut-il avoir terminé ?", "Vingt heures", "Seize heures", "Dix heures"],
+        ["Où remettre la clé ?", "Dans la boîte", "Sur la table", "Dans la machine"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le rendez-vous de la semaine prochaine",
+      "texte": "Prenez vos agendas. Aujourd’hui, c’est lundi. Tournez la page pour aller à la semaine prochaine. À la date du mercredi, écrivez « dentiste » à huit heures. Juste en dessous, ajoutez le numéro du cabinet. Puis fermez votre agenda.",
+      "questions": [
+        ["Que faut-il prendre ?", "Vos agendas", "Vos cahiers", "Vos téléphones"],
+        ["Quel jour sommes-nous ?", "Lundi", "Samedi", "Jeudi"],
+        ["Quel jour a lieu la visite ?", "Mercredi", "Vendredi", "Mardi"],
+        ["Quelle heure faut-il écrire ?", "Huit heures", "Neuf heures", "Dix heures"],
+        ["Quel mot faut-il noter ?", "Dentiste", "Médecin", "Coiffeur"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le guichet ouvre aussi le soir",
+      "texte": "La commune change ses horaires dès la semaine prochaine. Le guichet ferme le lundi matin. En échange, le mardi, il reste ouvert jusqu’à dix-neuf heures. Pour un nouveau passeport, prenez rendez-vous sur le site de la commune avant de venir.",
+      "questions": [
+        ["Qui change ses horaires ?", "La commune", "La banque", "La pharmacie"],
+        ["Quel jour le guichet ferme-t-il le matin ?", "Lundi", "Vendredi", "Samedi"],
+        ["Quel jour peut-on venir le soir ?", "Mardi", "Jeudi", "Mercredi"],
+        ["À quelle heure ferme le guichet ce soir-là ?", "Dix-neuf heures", "Vingt heures", "Seize heures"],
+        ["Pour quel document faut-il un rendez-vous ?", "Un nouveau passeport", "Une carte de visite", "Un billet de train"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Demain dans la région",
+      "texte": "Vous écoutez Radio Vallée. Aujourd’hui, c’est vendredi et il neige encore à Sierre. Pour samedi, on annonce du soleil et quatre degrés en ville. Dimanche, retour de la pluie. C’est le bon moment pour aller au cinéma en famille !",
+      "questions": [
+        ["Quel jour passe la chronique ?", "Vendredi", "Mardi", "Mercredi"],
+        ["Que se passe-t-il à Sierre aujourd’hui ?", "Il neige", "Il fait chaud", "Il y a du vent"],
+        ["Pour quel jour annonce-t-on du soleil ?", "Samedi", "Jeudi", "Lundi"],
+        ["Quelle température fera-t-il en ville ?", "Quatre degrés", "Cinq degrés", "Neuf degrés"],
+        ["Quelle sortie propose la radio en cas de pluie ?", "Au cinéma", "À la piscine", "Au musée"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le calendrier des sports du village",
+      "texte": "Place au sport sur Radio Village ! Pour cette fin de semaine, retenez deux rendez-vous. Vendredi soir, nos joueurs de basket reçoivent l’équipe de Monthey. Samedi après-midi, c’est le tour du football. Les deux matchs commencent à des heures différentes. Retrouvez les horaires sur notre site.",
+      "questions": [
+        ["De quoi parle la radio ?", "Sport", "Musique", "Cinéma"],
+        ["Combien de rendez-vous annonce-t-on ?", "Deux", "Trois", "Quatre"],
+        ["Quel jour joue l’équipe de basket ?", "Vendredi", "Mercredi", "Dimanche"],
+        ["Quel sport peut-on voir samedi ?", "Football", "Tennis", "Natation"],
+        ["Où lire les heures de début ?", "Sur notre site", "À la poste", "Dans le bus"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Mon travail de nuit",
+      "texte": "Je suis réceptionniste dans un hôtel. Je travaille cinq nuits par semaine, du dimanche au jeudi. J’arrive le soir avec mon repas dans mon sac. Le lendemain, je rentre quand mes enfants partent à l’école. Le samedi, on passe toute la journée ensemble.",
+      "questions": [
+        ["Quel est le métier de cette personne ?", "Réceptionniste", "Cuisinier", "Photographe"],
+        ["Combien de nuits travaille-t-elle ?", "Cinq", "Trois", "Quatre"],
+        ["Quel jour commence-t-elle sa semaine ?", "Dimanche", "Mardi", "Lundi"],
+        ["Que met-elle dans son sac ?", "Repas", "Vêtements", "Livres"],
+        ["Quel jour reste-t-elle en famille ?", "Samedi", "Vendredi", "Mercredi"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Un jour trop tôt pour le match",
+      "texte": "Hier, j’ai mis mon maillot rouge et j’ai couru au stade. La porte était fermée. J’ai regardé mon billet. Le match était pour dimanche ! Hier, c’était samedi. Aujourd’hui, je retourne au stade avec mon frère. Cette fois, la porte est ouverte !",
+      "questions": [
+        ["Qu’a mis la personne pour le match ?", "Maillot rouge", "Manteau bleu", "Bonnet noir"],
+        ["Où a-t-elle couru ?", "Au stade", "Au parc", "À la piscine"],
+        ["Quel jour la porte était-elle fermée ?", "Samedi", "Lundi", "Jeudi"],
+        ["Quel jour a lieu le match ?", "Dimanche", "Mardi", "Mercredi"],
+        ["Avec qui va-t-elle au match ?", "Frère", "Cousin", "Voisin"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Ma place au marché",
+      "texte": "J’ai deux places au marché. Le mardi, je vends mes petits fromages à Vevey, au bord du lac. Le vendredi, je vais à la ferme préparer les commandes. Et le samedi, je retrouve mes clients à Lausanne, près de la fontaine.",
+      "questions": [
+        ["Que vend cette personne ?", "Fromages", "Légumes", "Fleurs"],
+        ["Quel jour est-elle à Vevey ?", "Mardi", "Lundi", "Jeudi"],
+        ["Où va-t-elle le vendredi ?", "À la ferme", "À la poste", "En ville"],
+        ["Quand va-t-elle à Lausanne ?", "Samedi", "Mercredi", "Dimanche"],
+        ["Où ses clients la trouvent-ils à Lausanne ?", "Près de la fontaine", "Sur le pont", "Devant la gare"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Le car qui apporte des livres",
+      "texte": "Je conduis une bibliothèque. Oui, ma bibliothèque roule ! Le mercredi, je conduis un grand car jaune dans les villages. Les enfants montent choisir des livres pour la semaine. Le jeudi, je range les livres et je prépare de nouvelles histoires pour la prochaine tournée.",
+      "questions": [
+        ["Quel jour le chauffeur visite-t-il les villages ?", "Mercredi", "Vendredi", "Lundi"],
+        ["Que conduit-il ?", "Un grand car jaune", "Un camion bleu", "Un train rouge"],
+        ["Qui monte choisir des livres ?", "Les enfants", "Les professeurs", "Les voisins"],
+        ["Pour combien de temps les emprunte-t-on ?", "La semaine", "La journée", "Le mois"],
+        ["Quel jour le chauffeur range-t-il les livres ?", "Jeudi", "Samedi", "Mardi"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "L’omelette du lendemain",
+      "texte": "Lundi, ma voisine m’a donné six œufs de ses poules. Le lendemain, mardi, je l’ai invitée à dîner. On a préparé une grande omelette avec du fromage. Elle a apporté une salade de son jardin. Jeudi, c’est à mon tour d’aller manger chez elle !",
+      "questions": [
+        ["Quel jour la personne a-t-elle reçu les œufs ?", "Lundi", "Vendredi", "Mercredi"],
+        ["Combien y avait-il d’œufs ?", "Six", "Deux", "Huit"],
+        ["Quand les voisins ont-ils préparé l’omelette ?", "Mardi", "Dimanche", "Samedi"],
+        ["Qu’y a-t-il dans l’omelette avec les œufs ?", "Du fromage", "Du jambon", "Des tomates"],
+        ["Que donne la voisine pour le dîner ?", "Une salade", "Une tarte", "Du pain"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Un autre rythme à la retraite",
+      "texte": "Depuis ma retraite, je fais du bénévolat deux jours par semaine. Le lundi, je répare des jouets pour une association. Le vendredi, je livre des repas à des personnes âgées. Je me déplace à vélo, même quand il pleut.",
+      "questions": [
+        ["Combien de jours la personne fait-elle du bénévolat ?", "Deux", "Cinq", "Sept"],
+        ["Quel jour répare-t-elle des objets ?", "Lundi", "Mercredi", "Jeudi"],
+        ["Quels objets répare-t-elle ?", "Des jouets", "Des vélos", "Des téléphones"],
+        ["Que livre-t-elle le vendredi ?", "Des repas", "Des lettres", "Des fleurs"],
+        ["Comment se déplace-t-elle ?", "À vélo", "En voiture", "En train"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Une semaine sur deux",
+      "texte": "Moi, c’est Lina. Je vis une semaine chez papa et une semaine chez maman. Je change de maison le lundi après l’école. Je laisse mes affaires de sport en classe, parce que j’ai gymnastique le mardi matin. Comme ça, je n’oublie rien !",
+      "questions": [
+        ["Qui parle ?", "Lina", "Laura", "Eva"],
+        ["Combien de temps reste-t-elle chez son père ?", "Une semaine", "Deux semaines", "Un mois"],
+        ["Quel jour change-t-elle de maison ?", "Lundi", "Mercredi", "Samedi"],
+        ["Où laisse-t-elle ses affaires de sport ?", "En classe", "Dans la voiture", "À la maison"],
+        ["Quand a lieu le cours de gymnastique ?", "Mardi", "Jeudi", "Vendredi"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Trois jours pour une surprise",
+      "texte": "J’ai préparé une surprise pour les soixante ans de ma mère. Mercredi, j’ai invité ses amies par téléphone. Jeudi, j’ai fait un gâteau aux pommes. Vendredi, tout le monde est arrivé avant elle. Quand ma mère a ouvert la porte, on a chanté !",
+      "questions": [
+        ["Quel âge a la mère ?", "Soixante ans", "Cinquante ans", "Septante ans"],
+        ["Quel jour ont eu lieu les appels ?", "Mercredi", "Mardi", "Dimanche"],
+        ["Quand le gâteau a-t-il été préparé ?", "Jeudi", "Samedi", "Lundi"],
+        ["Quel parfum a le gâteau ?", "Aux pommes", "Au chocolat", "Aux fraises"],
+        ["Que font les invités à l’arrivée de la mère ?", "On a chanté", "On a dansé", "On a mangé"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Le jour sans voiture",
+      "texte": "À la maison, le mercredi est notre jour sans voiture. Les enfants vont au cours de musique à pied. Mon mari va au bureau en bus. Moi, je travaille à la maison. Le soir, on se retrouve pour faire les courses à vélo.",
+      "questions": [
+        ["Quel jour la famille laisse-t-elle la voiture ?", "Mercredi", "Jeudi", "Dimanche"],
+        ["À quel cours vont les enfants ?", "Musique", "Dessin", "Anglais"],
+        ["Comment le mari va-t-il au bureau ?", "En bus", "En métro", "En train"],
+        ["Où travaille la personne qui parle ?", "À la maison", "Au jardin", "À l’école"],
+        ["Que fait toute la famille le soir ?", "Les courses", "La cuisine", "Les devoirs"]
+      ]
+    }
+  ],
+  "mois": [
+    {
+      "type": "Dialogue",
+      "titre": "La carte des anniversaires",
+      "texte": "— Mila, tu écris quoi sur cette carte ?\n— Les anniversaires de la famille. Tu es né en avril, papa ?\n— Non, en mars. Avril, c’est maman !\n— Et mon petit frère, c’est en juillet ?\n— Oui, le premier juillet. Et toi, c’est le dernier jour de l’année !\n— Oui, le trente et un décembre. J’adore cette date !",
+      "questions": [
+        ["Qui écrit sur la carte ?", "Mila", "Lola", "Nina"],
+        ["En quel mois est né le père ?", "Mars", "Mai", "Août"],
+        ["Quel mois correspond à la mère ?", "Avril", "Février", "Octobre"],
+        ["Quelle est la date de naissance du frère ?", "Le premier juillet", "Le premier juin", "Le premier janvier"],
+        ["En quel mois est née la fille ?", "Décembre", "Novembre", "Septembre"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les prix de janvier au magasin de sport",
+      "texte": "En janvier, faites de bonnes affaires chez Sport des Alpes ! Nos vestes de ski sont à moitié prix jusqu’à la fin du mois. Et dès février, vous pourrez aussi louer nos skis pour la journée. Retrouvez-nous en face de la télécabine.",
+      "questions": [
+        ["Quand commence la réduction ?", "Janvier", "Mars", "Mai"],
+        ["Quel vêtement est en promotion ?", "Vestes de ski", "Pulls en laine", "Bonnets"],
+        ["Combien paie-t-on pour une veste ?", "À moitié prix", "Le prix normal", "Le double"],
+        ["Quand pourra-t-on louer des skis ?", "Février", "Avril", "Décembre"],
+        ["Où est le magasin ?", "En face de la télécabine", "Dans la gare", "À côté de la piscine"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un balcon fleuri dès avril",
+      "texte": "Vous rêvez de couleurs sur votre balcon ? En mars, notre jardinier vous aide à planter des fleurs dans de petits pots. Apportez vos pots le samedi matin au marché. Les premières fleurs arrivent en avril ! Réservez votre place par téléphone, c’est gratuit.",
+      "questions": [
+        ["En quel mois peut-on rencontrer le jardinier ?", "Mars", "Février", "Mai"],
+        ["Où veut-on des couleurs ?", "Sur votre balcon", "Dans la cuisine", "Sur la porte"],
+        ["Que faut-il apporter ?", "Vos pots", "Vos outils", "Vos gants"],
+        ["Quand arrivent les premières fleurs ?", "Avril", "Juin", "Juillet"],
+        ["Comment réserver une place ?", "Par téléphone", "Par lettre", "Par courriel"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "La saison des cerises à la ferme",
+      "texte": "Les cerises rouges de la ferme du Moulin sont là ! En juin, venez les cueillir directement sur nos arbres. En juillet, retrouvez nos confitures au marché. Pour la cueillette, prenez un panier. Nous pesons vos fruits à la sortie, à quatre francs le kilo.",
+      "questions": [
+        ["De quels fruits s’agit-il ?", "Cerises", "Pommes", "Poires"],
+        ["En quel mois peut-on les cueillir ?", "Juin", "Mai", "Mars"],
+        ["Quand trouve-t-on les confitures au marché ?", "Juillet", "Août", "Octobre"],
+        ["Que faut-il prendre pour la cueillette ?", "Un panier", "Un chapeau", "Une boîte"],
+        ["Quel est le prix du kilo ?", "Quatre francs", "Cinq francs", "Huit francs"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une sortie en bateau pour les enfants",
+      "texte": "En août, les enfants de moins de douze ans voyagent gratuitement sur le bateau des Îles ! Choisissez le départ de dix heures à Neuchâtel. La promenade dure une heure. Un petit carnet de dessins attend les enfants à bord.",
+      "questions": [
+        ["En quel mois peut-on profiter de cette offre ?", "Août", "Mai", "Octobre"],
+        ["Quel moyen de transport est proposé ?", "Le bateau", "Le train", "Le bus"],
+        ["À quelle heure part-on ?", "Dix heures", "Neuf heures", "Midi"],
+        ["De quelle ville part le bateau ?", "Neuchâtel", "Lausanne", "Genève"],
+        ["Combien de temps dure la promenade ?", "Une heure", "Deux heures", "Trois heures"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un cartable pour la rentrée",
+      "texte": "Votre enfant commence l’école en septembre ? Dès le mois de juillet, venez choisir son cartable à la Papeterie Centrale. Il y a six couleurs et trois tailles. Pour chaque cartable acheté, nous offrons une trousse avec le prénom de votre enfant.",
+      "questions": [
+        ["En quel mois est la rentrée de cet enfant ?", "Septembre", "Août", "Janvier"],
+        ["À partir de quand peut-on venir au magasin ?", "Juillet", "Juin", "Avril"],
+        ["Que peut-on acheter ?", "Cartable", "Cahier", "Livre"],
+        ["Combien de couleurs propose le magasin ?", "Six", "Deux", "Cinq"],
+        ["Quel cadeau reçoit l’enfant ?", "Une trousse", "Un crayon", "Un agenda"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une nuit et deux bains",
+      "texte": "En novembre, faites une pause aux Bains de la Vallée. Notre offre pour deux personnes comprend une nuit à l’hôtel et deux entrées aux bains chauds. Pour avoir une chambre avec balcon, réservez avant la fin du mois d’octobre sur notre site.",
+      "questions": [
+        ["Quand peut-on profiter de l’offre ?", "Novembre", "Décembre", "Septembre"],
+        ["Pour combien de personnes ?", "Deux", "Trois", "Cinq"],
+        ["Combien de nuits passe-t-on à l’hôtel ?", "Une nuit", "Deux nuits", "Quatre nuits"],
+        ["Avant la fin de quel mois faut-il réserver une chambre avec balcon ?", "Octobre", "Août", "Juillet"],
+        ["Où réserver la chambre ?", "Sur notre site", "Au guichet", "À la gare"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un cadeau qui dure douze mois",
+      "texte": "En décembre, offrez un abonnement au journal des animaux. Dès janvier, votre enfant reçoit un numéro dans sa boîte aux lettres chaque mois, pendant un an. Dans le premier numéro, une grande photo du renard et un jeu sur les oiseaux.",
+      "questions": [
+        ["Quand la publicité propose-t-elle de faire ce cadeau ?", "Décembre", "Novembre", "Mars"],
+        ["Quel cadeau peut-on offrir ?", "Un abonnement", "Une peluche", "Un voyage"],
+        ["Quand arrive le premier numéro ?", "Janvier", "Février", "Mai"],
+        ["Combien de temps dure l’abonnement ?", "Un an", "Trois mois", "Deux ans"],
+        ["Quel animal voit-on sur la photo ?", "Renard", "Chat", "Lapin"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Votre portrait au milieu des vignes",
+      "texte": "En octobre, les feuilles de la vigne sont jaunes et rouges. C’est le moment de faire de belles photos ! Le studio Lumière vous propose une promenade avec un photographe à Lavaux. Choisissez cinq photos de votre famille et recevez-les par courrier en novembre.",
+      "questions": [
+        ["Quel mois est conseillé pour la promenade ?", "Octobre", "Juin", "Mars"],
+        ["Qu’est-ce qui devient jaune et rouge ?", "Les feuilles", "Les maisons", "Les fleurs"],
+        ["Qui accompagne la famille ?", "Un photographe", "Un guide", "Un professeur"],
+        ["Combien de photos peut-on choisir ?", "Cinq", "Six", "Quatre"],
+        ["Quand va-t-on recevoir les photos ?", "Novembre", "Août", "Décembre"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Mon premier calendrier en douze pages",
+      "texte": "Prenez douze feuilles de papier. Écrivez janvier sur la première et décembre sur la dernière. Complétez les autres feuilles dans l’ordre des mois. Sur la page de février, dessinez un masque pour le carnaval. Attachez toutes les pages avec un ruban.",
+      "questions": [
+        ["Combien de feuilles faut-il ?", "Douze", "Dix", "Sept"],
+        ["Quel mois est sur la première feuille ?", "Janvier", "Avril", "Juin"],
+        ["Quel mois est sur la dernière ?", "Décembre", "Septembre", "Novembre"],
+        ["Sur quelle page dessiner un masque ?", "Février", "Mars", "Mai"],
+        ["Avec quoi attacher les pages ?", "Un ruban", "Une pince", "Une ficelle"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Mettre les factures dans le bon dossier",
+      "texte": "Sur votre bureau, vous avez trois dossiers. Les factures de mars vont dans le dossier bleu, celles d’avril dans le rouge et celles de mai dans le vert. Lisez la date en haut à droite de chaque facture avant de la ranger.",
+      "questions": [
+        ["Combien de dossiers y a-t-il ?", "Trois", "Cinq", "Deux"],
+        ["À quel mois correspond le dossier bleu ?", "Mars", "Janvier", "Juin"],
+        ["Quel mois va dans le rouge ?", "Avril", "Août", "Décembre"],
+        ["Où mettre les factures de mai ?", "Le vert", "Le jaune", "Le gris"],
+        ["Où lire la date ?", "En haut à droite", "En bas à gauche", "Au milieu"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le mois de naissance au guichet",
+      "texte": "Pour faire votre carte de lecteur, écrivez votre date de naissance en chiffres. Commencez par le jour, puis le mois et enfin l’année. Pour le mois de mai, écrivez zéro cinq. Pour octobre, écrivez dix. Vérifiez votre date avant de signer.",
+      "questions": [
+        ["Quelle carte prépare-t-on ?", "Carte de lecteur", "Carte de transport", "Carte bancaire"],
+        ["Comment faut-il écrire la date ?", "En chiffres", "En lettres", "En couleurs"],
+        ["Par quelle information commencer ?", "Le jour", "Le prénom", "Le nom"],
+        ["Quel mois s’écrit « zéro cinq » ?", "Mai", "Juin", "Mars"],
+        ["Quel mois correspond au nombre dix ?", "Octobre", "Septembre", "Novembre"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les photos des vacances dans l’ordre",
+      "texte": "Ouvrez l’album à la page de juillet. Collez la photo du lac en premier. Pour le mois d’août, choisissez une photo du camping. Sous les deux photos, écrivez le nom du lieu. Laissez la page de septembre vide pour la sortie de classe.",
+      "questions": [
+        ["Quelle page ouvrir pour commencer ?", "Juillet", "Juin", "Décembre"],
+        ["Quelle photo faut-il coller en premier ?", "La photo du lac", "La photo du parc", "La photo de classe"],
+        ["Pour quel mois choisir une photo du camping ?", "Août", "Octobre", "Avril"],
+        ["Que faut-il écrire sous les photos ?", "Le nom du lieu", "La date du jour", "Le prix"],
+        ["Quelle page doit rester vide ?", "Septembre", "Février", "Janvier"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les congés sur le grand tableau",
+      "texte": "Pour les vacances d’été, choisissez deux semaines en juillet ou en août. Inscrivez vos dates sur le grand tableau avant la fin du mois de mars. Si vous préférez partir en septembre, parlez-en directement à votre responsable.",
+      "questions": [
+        ["Combien de semaines choisir ?", "Deux", "Quatre", "Cinq"],
+        ["Quel est le premier mois proposé pour partir ?", "Juillet", "Mai", "Décembre"],
+        ["Où écrire les dates ?", "Sur le grand tableau", "Dans un cahier", "Sur une carte"],
+        ["Avant la fin de quel mois faut-il les écrire ?", "Mars", "Avril", "Juin"],
+        ["Pour quel mois faut-il parler au responsable ?", "Septembre", "Octobre", "Janvier"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Préparer la fête de l’école à temps",
+      "texte": "Pour notre fête de juin, il y a trois choses à faire. En mars, réservez la salle des fêtes. En avril, envoyez les invitations aux parents. En mai, achetez les boissons. Gardez les tickets de caisse dans une enveloppe.",
+      "questions": [
+        ["En quel mois aura lieu la fête ?", "Juin", "Juillet", "Août"],
+        ["Quand faut-il réserver la salle ?", "Mars", "Février", "Septembre"],
+        ["Que faut-il envoyer en avril ?", "Les invitations", "Les photos", "Les programmes"],
+        ["Quand acheter les boissons ?", "Mai", "Octobre", "Décembre"],
+        ["Où garder les tickets ?", "Dans une enveloppe", "Sur une étagère", "Dans un carton"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La marche des mois",
+      "texte": "Chaque élève reçoit une carte avec un mois. Mettez-vous en ligne dans l’ordre du calendrier. La personne avec janvier va devant la porte. Décembre reste près de la fenêtre. Placez juin juste après mai. Lisez ensuite vos cartes à voix haute.",
+      "questions": [
+        ["Que reçoit chaque élève ?", "Une carte", "Un billet", "Un dessin"],
+        ["Comment se placer ?", "En ligne", "En cercle", "À table"],
+        ["Quel mois est devant la porte ?", "Janvier", "Mars", "Juillet"],
+        ["Quel mois est près de la fenêtre ?", "Décembre", "Novembre", "Septembre"],
+        ["Quel mois placer après mai ?", "Juin", "Avril", "Février"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le changement de dates du marché artisanal",
+      "texte": "Le marché artisanal prévu en mai sur la place de la Gare est déplacé au mois de juin. Le lieu ne change pas. Les personnes qui veulent vendre leurs créations peuvent encore demander une table à la commune jusqu’à la fin du mois d’avril.",
+      "questions": [
+        ["Quel événement change de date ?", "Le marché artisanal", "La fête du quartier", "La fête du sport"],
+        ["Quel était le mois annoncé au départ ?", "Mai", "Mars", "Septembre"],
+        ["Quand aura lieu le marché ?", "Juin", "Juillet", "Octobre"],
+        ["Où se trouve le marché ?", "Sur la place de la Gare", "Dans le parc", "Sous le pont"],
+        ["Jusqu’à la fin de quel mois peut-on demander une table ?", "Avril", "Février", "Décembre"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le mois le plus court",
+      "texte": "À la radio des enfants, on regarde le calendrier ! Entre janvier et mars, il y a février. Ce petit mois a souvent vingt-huit jours. Tous les quatre ans, ou presque, il a un jour de plus. Les personnes nées ce jour-là peuvent enfin fêter leur anniversaire le vingt-neuf !",
+      "questions": [
+        ["Quel objet regarde-t-on ?", "Le calendrier", "Le réveil", "Le tableau"],
+        ["Quel mois vient avant février ?", "Janvier", "Avril", "Novembre"],
+        ["Quel est le mois le plus court ?", "Février", "Juin", "Décembre"],
+        ["Combien de jours a-t-il le plus souvent ?", "Vingt-huit", "Trente", "Trente et un"],
+        ["Combien de jours peut-il avoir en plus ?", "Un jour", "Deux jours", "Trois jours"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Nos trois rendez-vous de printemps",
+      "texte": "Sur Radio Jardin, voici le programme du printemps. En mars, on prépare la terre après le froid. En avril, on plante les pommes de terre. Au mois de mai, on s’occupe des tomates. Chaque samedi, vous pouvez poser vos questions à notre jardinier.",
+      "questions": [
+        ["Quelle saison présente cette radio ?", "Printemps", "Automne", "Hiver"],
+        ["Quand prépare-t-on la terre ?", "Mars", "Juin", "Juillet"],
+        ["Que plante-t-on en avril ?", "Les pommes de terre", "Les carottes", "Les fleurs"],
+        ["Quand s’occupe-t-on des tomates ?", "Mai", "Février", "Septembre"],
+        ["Quel jour peut-on poser une question ?", "Samedi", "Mardi", "Mercredi"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Ma première année à Lausanne",
+      "texte": "Je m’appelle Jessica. Je suis arrivée à Lausanne en février. Il faisait très froid. En mars, j’ai trouvé un petit appartement près du lac. J’ai commencé les cours de français en avril. Ma première amie ici, c’est Sara, ma voisine de classe.",
+      "questions": [
+        ["Dans quelle ville habite Jessica ?", "Lausanne", "Genève", "Sierre"],
+        ["Quand est-elle arrivée ?", "Février", "Janvier", "Mai"],
+        ["Où se trouve son appartement ?", "Près du lac", "Près de la forêt", "Près du stade"],
+        ["Quand a-t-elle commencé le français ?", "Avril", "Juin", "Novembre"],
+        ["Qui est sa première amie ?", "Sara", "Samia", "Sonia"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Le vélo rouge de Sam",
+      "texte": "En septembre, Sam a reçu un vélo rouge pour son anniversaire. En octobre, son grand frère lui a appris à rouler dans la cour. En novembre, il est allé à l’école à vélo pour la première fois. Toute la famille l’a applaudi !",
+      "questions": [
+        ["Quand est né Sam ?", "Septembre", "Janvier", "Mars"],
+        ["Qu’a-t-il reçu pour sa fête ?", "Un vélo rouge", "Un livre", "Un téléphone"],
+        ["Qui lui a appris à rouler ?", "Son grand frère", "Sa sœur", "Son voisin"],
+        ["Où s’est-il entraîné ?", "Dans la cour", "Dans le parc", "Au stade"],
+        ["Quand a-t-il pris son vélo pour aller à l’école ?", "Novembre", "Février", "Août"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Deux métiers dans la montagne",
+      "texte": "Je suis monitrice de ski de décembre à mars. Quand les pistes ferment, je prends des vacances en avril. Au mois de mai, je commence mon deuxième travail. Je suis serveuse dans un restaurant à la montagne. Je retrouve souvent les mêmes clients !",
+      "questions": [
+        ["Quel est le premier métier de cette personne ?", "Monitrice de ski", "Guide de montagne", "Enseignante"],
+        ["Quand commence-t-elle à travailler sur les pistes ?", "Décembre", "Septembre", "Octobre"],
+        ["En quel mois prend-elle ses vacances ?", "Avril", "Juin", "Juillet"],
+        ["Quel autre métier fait-elle ?", "Serveuse", "Cuisinière", "Pâtissière"],
+        ["Où se trouve le restaurant ?", "À la montagne", "En ville", "Au bord du lac"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Les fêtes de notre quartier",
+      "texte": "Dans notre quartier, on se retrouve trois fois par an. En janvier, on partage la galette des rois. En juin, on mange dehors ensemble. Et en décembre, les enfants décorent un grand sapin sur la place. Ma fête préférée, c’est celle de juin.",
+      "questions": [
+        ["Combien de fois par an le quartier se retrouve-t-il ?", "Trois", "Deux", "Cinq"],
+        ["Quand mange-t-on la galette des rois ?", "Janvier", "Février", "Mars"],
+        ["Quand les enfants décorent-ils le sapin ?", "Décembre", "Octobre", "Novembre"],
+        ["Où se trouve le sapin ?", "Sur la place", "Dans le jardin", "Dans l’école"],
+        ["Quel mois préfère la personne ?", "Juin", "Juillet", "Mai"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Enfin les clés de notre maison",
+      "texte": "Nous avons visité une maison avec jardin en mai. Il manquait une chambre pour notre fille. En juin, nous avons vu une autre maison, avec trois chambres, près de la rivière. C’était la bonne ! En août, le propriétaire nous a donné les clés.",
+      "questions": [
+        ["En quel mois a eu lieu la première visite ?", "Mai", "Mars", "Avril"],
+        ["Pour qui manquait-il une chambre ?", "Fille", "Fils", "Bébé"],
+        ["Combien de chambres a la deuxième maison ?", "Trois", "Quatre", "Cinq"],
+        ["Où est-elle située ?", "Près de la rivière", "Au centre-ville", "À la montagne"],
+        ["Quand la famille a-t-elle reçu les clés ?", "Août", "Juillet", "Septembre"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "À l’école des adultes",
+      "texte": "Mon cours du soir commence en août et finit en juin. Au mois de décembre, on fait une pause de deux semaines. J’aime beaucoup le mois de mars, parce que nous allons au musée avec notre professeur. Cette année, c’est le musée de la musique.",
+      "questions": [
+        ["Quand commence le cours ?", "Août", "Septembre", "Juillet"],
+        ["Quand se termine-t-il ?", "Juin", "Mai", "Avril"],
+        ["Combien de temps dure la pause en décembre ?", "Deux semaines", "Un mois", "Cinq jours"],
+        ["Quel mois aime cette personne ?", "Mars", "Janvier", "Novembre"],
+        ["Quel est le thème du musée ?", "La musique", "Le sport", "Les animaux"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Le club des cinéphiles",
+      "texte": "Nous sommes douze amis et nous aimons le cinéma. Chaque mois, l’un de nous choisit un film pour tout le groupe. En mai, c’est Léon. En juin, c’est moi. Je vais proposer une comédie italienne. En juillet, on regarde un film dehors au parc.",
+      "questions": [
+        ["Combien de personnes font partie du club ?", "Douze", "Dix", "Quinze"],
+        ["Quand Léon choisit-il le film ?", "Mai", "Avril", "Août"],
+        ["Quand la personne qui parle choisit-elle le film ?", "Juin", "Février", "Octobre"],
+        ["Quel film veut proposer la personne qui parle ?", "Une comédie italienne", "Un film policier", "Un documentaire"],
+        ["Où voit-on le film de juillet ?", "Au parc", "Chez Léon", "À la bibliothèque"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Un long voyage pour une lettre",
+      "texte": "Au mois de novembre, j’ai envoyé une lettre à ma grand-mère au Canada. J’ai oublié le numéro de sa maison ! En décembre, la lettre est revenue chez moi. J’ai ajouté le numéro et elle est enfin arrivée en janvier. Ma grand-mère m’a téléphoné tout de suite.",
+      "questions": [
+        ["Quand la lettre est-elle partie la première fois ?", "Novembre", "Octobre", "Mars"],
+        ["Où habite la grand-mère ?", "Au Canada", "En Suisse", "En Italie"],
+        ["Qu’est-ce qui manquait sur la lettre ?", "Le numéro de sa maison", "Le prénom", "Le timbre"],
+        ["Quand la lettre est-elle arrivée chez la grand-mère ?", "Janvier", "Février", "Avril"],
+        ["Qu’a fait la grand-mère à ce moment-là ?", "Téléphoné", "Écrit", "Voyagé"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Les mois où je nage dans le lac",
+      "texte": "Mon frère nage dans le lac toute l’année, même en janvier ! Moi, j’entre dans l’eau seulement à partir de juin. Je préfère le mois d’août, quand l’eau est chaude. Fin septembre, je range mon maillot et je reprends le vélo.",
+      "questions": [
+        ["Qui va dans le lac toute l’année ?", "Frère", "Cousin", "Père"],
+        ["Quel mois est donné en exemple pour l’hiver ?", "Janvier", "Mars", "Décembre"],
+        ["Quand la personne qui parle commence-t-elle à nager ?", "Juin", "Mai", "Avril"],
+        ["Quel mois préfère-t-elle ?", "Août", "Juillet", "Octobre"],
+        ["Quelle activité reprend-elle fin septembre ?", "Le vélo", "Le ski", "La danse"]
+      ]
     }
   ],
   "saisons": [
@@ -1653,6 +2315,294 @@
           "À côté du parking"
         ]
       ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un panier surprise pour Pâques",
+      "texte": "Au printemps, cachez des surprises dans le jardin ! Pour Pâques, la chocolaterie des Alpes propose un panier avec six œufs et un petit lapin en chocolat blanc. Commandez avant mercredi. Pour chaque panier, un sachet de graines est offert.",
+      "questions": [
+        ["De quelle saison parle la publicité ?", "Printemps", "Été", "Automne"],
+        ["Pour quelle fête est le panier ?", "Pâques", "Noël", "Le Nouvel An"],
+        ["Combien d’œufs y a-t-il ?", "Six", "Dix", "Trois"],
+        ["Quel animal est en chocolat blanc ?", "Un petit lapin", "Un oiseau", "Un chat"],
+        ["Avant quel jour faut-il commander ?", "Mercredi", "Vendredi", "Samedi"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les lampions du premier août",
+      "texte": "Célébrez la fête nationale suisse avec nos lampions rouges et blancs ! Cet été, la papeterie du Lac organise un atelier pour les enfants le matin du premier août. Chaque enfant repart avec un lampion en papier pour le défilé du soir. Inscription au magasin.",
+      "questions": [
+        ["De quelle saison parle la papeterie ?", "Été", "Hiver", "Automne"],
+        ["Quelle fête prépare-t-on ?", "La fête nationale suisse", "Le carnaval", "La Saint-Nicolas"],
+        ["À quelle date a lieu l’atelier ?", "Premier août", "Deux août", "Premier juillet"],
+        ["Avec quelle matière fabrique-t-on le lampion ?", "En papier", "En bois", "En tissu"],
+        ["Où s’inscrire ?", "Au magasin", "À la poste", "Sur Internet"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "En car pour la désalpe",
+      "texte": "Cet automne, venez à la désalpe de Charmey avec les Cars du Léman. Départ de Vevey à huit heures. Vous arrivez à temps pour voir les vaches décorées de fleurs descendre de la montagne. Le billet comprend le trajet de retour et une soupe au fromage.",
+      "questions": [
+        ["En quelle saison a lieu cette sortie ?", "Automne", "Printemps", "Hiver"],
+        ["Dans quel village a lieu la désalpe ?", "Charmey", "Gstaad", "Gruyères"],
+        ["À quelle heure part le car ?", "Huit heures", "Sept heures", "Dix heures"],
+        ["Quels animaux peut-on voir ?", "Les vaches", "Les chèvres", "Les chevaux"],
+        ["Quel plat est compris dans le billet ?", "Une soupe au fromage", "Un sandwich", "Une fondue"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Des cartes de Noël faites à la main",
+      "texte": "Pour Noël, offrez une carte du marché de l’hiver ! Notre dessinatrice prépare votre carte devant vous. Choisissez un sapin, une étoile ou un chalet. Elle ajoute le prénom de votre choix en lettres dorées. Retrouvez-la tous les jeudis à côté de la patinoire.",
+      "questions": [
+        ["Pour quelle fête vend-on les cartes ?", "Noël", "Pâques", "Le Nouvel An"],
+        ["Quelle saison donne son nom au marché ?", "Hiver", "Été", "Printemps"],
+        ["Qui prépare les cartes ?", "Notre dessinatrice", "La vendeuse de fleurs", "Le père Noël"],
+        ["Que peut-on faire écrire en lettres dorées ?", "Le prénom", "Une date", "Une adresse"],
+        ["Quand peut-on acheter une carte ?", "Tous les jeudis", "Tous les mardis", "Tous les samedis"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un réveillon au bord du Rhône",
+      "texte": "Passez le Nouvel An à l’hôtel du Rhône ! Au menu de notre soirée d’hiver, une raclette et un gâteau aux poires. À minuit, tout le monde sort sur la terrasse pour souhaiter la bonne année. Le petit déjeuner du lendemain est servi jusqu’à onze heures.",
+      "questions": [
+        ["Quelle fête propose l’hôtel ?", "Le Nouvel An", "La désalpe", "Le carnaval"],
+        ["En quelle saison se passe la fête ?", "Hiver", "Automne", "Été"],
+        ["Quel plat salé est prévu ?", "Une raclette", "Une pizza", "Une soupe"],
+        ["À quel moment sort-on sur la terrasse ?", "À minuit", "À midi", "À neuf heures"],
+        ["Jusqu’à quelle heure est servi le petit déjeuner ?", "Onze heures", "Dix heures", "Huit heures"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les premières fleurs de la vallée",
+      "texte": "Dès le mois d’avril, découvrez la vallée à vélo ! Notre offre de printemps comprend la location pour une journée, un casque et une carte des chemins. Faites une pause au milieu des cerisiers en fleurs. Les enfants de moins de dix ans roulent gratuitement !",
+      "questions": [
+        ["Quand commence l’offre ?", "Avril", "Mai", "Juin"],
+        ["Comment visiter la vallée ?", "À vélo", "En train", "En bateau"],
+        ["De quelle saison parle-t-on ?", "Printemps", "Hiver", "Automne"],
+        ["Pour combien de temps loue-t-on le matériel ?", "Une journée", "Deux heures", "Une semaine"],
+        ["Au milieu de quels arbres peut-on se reposer ?", "Cerisiers", "Pommiers", "Sapins"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les parfums glacés de l’alpage",
+      "texte": "En été, faites une pause fraîche à la ferme de l’Alpage ! Goûtez nos glaces au lait de chèvre. En juillet, c’est la fraise. En août, découvrez notre glace aux abricots. Nous sommes ouverts tous les jours, sauf le lundi.",
+      "questions": [
+        ["En quelle saison va-t-on à la ferme ?", "Été", "Hiver", "Printemps"],
+        ["Avec quel lait prépare-t-on les glaces ?", "Lait de chèvre", "Lait de vache", "Lait de brebis"],
+        ["Quel est le parfum de juillet ?", "La fraise", "La pomme", "Le citron"],
+        ["Quand peut-on goûter la glace aux abricots ?", "Août", "Mai", "Juin"],
+        ["Quel est le jour de fermeture ?", "Lundi", "Mercredi", "Vendredi"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le grand classement des vêtements",
+      "texte": "Sur la table, vous avez quatre paniers, un pour chaque saison. Rangez le bonnet de laine dans le panier de l’hiver. Mettez le short avec les vêtements pour les jours très chauds. Pour l’automne, gardez la veste de pluie. Comparez ensuite vos choix avec votre voisin.",
+      "questions": [
+        ["Combien de paniers y a-t-il ?", "Quatre", "Deux", "Trois"],
+        ["Dans quel panier mettre le bonnet ?", "Hiver", "Printemps", "Été"],
+        ["Quel vêtement va avec les habits pour les jours très chauds ?", "Le short", "La robe", "Le pull"],
+        ["Que faut-il garder pour l’automne ?", "La veste de pluie", "Le pantalon", "La chemise"],
+        ["Avec qui comparer ses choix ?", "Votre voisin", "Le vendeur", "Votre mère"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Avant le cortège de la Saint-Nicolas",
+      "texte": "À Fribourg, en décembre, il fait déjà froid pour la Saint-Nicolas. Mettez votre manteau d’hiver et vos gants. Pour voir le cortège, restez sur le trottoir avec le groupe. Si vous perdez vos amis, retrouvez-les devant la fontaine.",
+      "questions": [
+        ["Dans quelle ville a lieu le cortège ?", "Fribourg", "Genève", "Sierre"],
+        ["En quel mois est la fête ?", "Décembre", "Novembre", "Janvier"],
+        ["Que faut-il mettre avec les gants ?", "Manteau d’hiver", "Bonnet rouge", "Écharpe verte"],
+        ["Où attendre le cortège ?", "Sur le trottoir", "Dans le parc", "Sous le pont"],
+        ["Où retrouver ses amis si on les perd ?", "Devant la fontaine", "À la gare", "Devant le musée"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les quatre photos du même arbre",
+      "texte": "Dans la cour de l’école, choisissez un arbre. Prenez une photo de cet arbre au début de chaque saison. Commencez au printemps. Sur chaque photo, notez la couleur des feuilles ou des branches. Collez vos photos dans votre cahier. À la fin, vous avez quatre photos du même arbre.",
+      "questions": [
+        ["Que faut-il choisir dans la cour ?", "Un arbre", "Un banc", "Un mur"],
+        ["Quand faut-il commencer ?", "Printemps", "Hiver", "Automne"],
+        ["Que faut-il noter sur la photo quand il y a des feuilles ?", "La couleur des feuilles", "La date du jour", "La température"],
+        ["Où coller les photos ?", "Dans votre cahier", "Dans un livre", "Sur le tableau"],
+        ["Combien de photos aura-t-on à la fin ?", "Quatre", "Deux", "Six"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La chasse aux œufs du quartier",
+      "texte": "Pour la fête de Pâques, apportez un petit panier au parc samedi matin. Les enfants de moins de six ans cherchent les œufs près des fleurs. Les plus grands commencent sous les arbres. Gardez seulement trois œufs par enfant. Partagez les autres !",
+      "questions": [
+        ["Quelle fête est prévue ?", "Pâques", "Noël", "Le Nouvel An"],
+        ["Quel objet faut-il apporter ?", "Un petit panier", "Un sac en papier", "Une cuillère"],
+        ["Quel jour a lieu la fête ?", "Samedi", "Jeudi", "Dimanche"],
+        ["Où cherchent les plus jeunes ?", "Près des fleurs", "Au bord de l’eau", "Devant les jeux"],
+        ["Combien d’œufs peut garder chaque enfant ?", "Trois", "Quatre", "Cinq"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les masques pour le carnaval",
+      "texte": "En février, notre classe prépare le carnaval. Pour le masque, prenez une assiette en carton. Dessinez des yeux et un nez. Avec des crayons, ajoutez les couleurs de votre animal préféré. Apportez votre masque vendredi pour la photo de groupe.",
+      "questions": [
+        ["Quand prépare-t-on le carnaval ?", "Février", "Mars", "Avril"],
+        ["Que faut-il préparer ?", "Le masque", "Le gâteau", "Le repas"],
+        ["En quoi est l’assiette ?", "En carton", "En verre", "En bois"],
+        ["Avec quoi mettre les couleurs ?", "Des crayons", "Des pinceaux", "Des fleurs"],
+        ["Quel jour faut-il apporter le masque ?", "Vendredi", "Lundi", "Jeudi"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le carnet de la rentrée",
+      "texte": "Après les vacances d’été, ouvrez votre carnet à la première page. Écrivez le nom du lieu où vous avez passé le mois de juillet. Ajoutez un souvenir en trois phrases. Sur la page suivante, dessinez un projet pour les vacances d’automne.",
+      "questions": [
+        ["Après quelles vacances commence l’activité ?", "Été", "Hiver", "Printemps"],
+        ["Quelle page ouvrir au début ?", "La première page", "La dernière page", "La deuxième page"],
+        ["De quel mois faut-il parler ?", "Juillet", "Août", "Septembre"],
+        ["Combien de phrases faut-il écrire ?", "Trois", "Quatre", "Deux"],
+        ["Que dessiner ensuite ?", "Un projet", "Un portrait", "Une maison"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La forêt change de couleur",
+      "texte": "Avis aux familles ! La promenade des couleurs d’automne aura lieu dimanche dans la forêt de Bellevue. Départ à deux heures devant l’école. Le guide vous montrera les feuilles rouges et jaunes. Les enfants peuvent apporter une loupe. La balade est gratuite.",
+      "questions": [
+        ["Quelle saison est à l’honneur ?", "Automne", "Été", "Hiver"],
+        ["Quel jour a lieu la balade ?", "Dimanche", "Mercredi", "Vendredi"],
+        ["Où est le rendez-vous ?", "Devant l’école", "À la gare", "Sur le pont"],
+        ["Que va montrer le guide ?", "Les feuilles", "Les animaux", "Les fleurs"],
+        ["Que peuvent apporter les enfants ?", "Une loupe", "Un livre", "Une boîte"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La neige sur les sommets",
+      "texte": "Voici le bulletin des montagnes sur Radio Alpes. C’est le début de l’automne, mais cette nuit, la neige est tombée sur les sommets. En bas, dans les villages, il a plu. Demain samedi, le soleil revient et on attend quinze degrés à midi.",
+      "questions": [
+        ["Quelle saison commence ?", "Automne", "Été", "Printemps"],
+        ["Qu’est-ce qui est tombé sur les sommets ?", "La neige", "La grêle", "Le sable"],
+        ["Où a-t-il plu ?", "Dans les villages", "En ville", "Au bord du lac"],
+        ["Quel jour revient le soleil ?", "Samedi", "Lundi", "Mercredi"],
+        ["Quelle température prévoit-on pour midi ?", "Quinze degrés", "Dix degrés", "Vingt degrés"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les conseils du glacier",
+      "texte": "C’est la minute gourmande de Radio Lac. Chaque été, on demande à Marco son secret pour une bonne glace. Aujourd’hui, il nous présente son parfum préféré, le citron. Il utilise des fruits frais et du sucre. Il prépare la glace le matin et la vend après midi.",
+      "questions": [
+        ["En quelle saison parle-t-on à Marco ?", "Été", "Hiver", "Automne"],
+        ["Quel produit prépare-t-il ?", "Une bonne glace", "Une tarte", "Une boisson"],
+        ["Quel est son parfum préféré ?", "Le citron", "La fraise", "La pomme"],
+        ["Qu’utilise-t-il avec les fruits ?", "Du sucre", "Du sel", "Du miel"],
+        ["Quand fait-il la préparation ?", "Le matin", "Le soir", "La nuit"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "La vie de mon troupeau",
+      "texte": "Je m’appelle Marie et j’ai vingt vaches. En été, je vis avec elles dans un chalet en montagne. Quand arrive l’automne, nous retournons au village. Chez nous, la désalpe est une vraie fête. Tout le monde vient regarder les animaux et écouter les cloches.",
+      "questions": [
+        ["Combien de vaches a Marie ?", "Vingt", "Dix", "Trente"],
+        ["Où vit-elle en été ?", "Dans un chalet", "Dans un hôtel", "Dans une tente"],
+        ["Quand retourne-t-elle au village ?", "Automne", "Printemps", "Hiver"],
+        ["Comment s’appelle cette fête ?", "La désalpe", "Le carnaval", "La Saint-Nicolas"],
+        ["Que vient-on écouter ?", "Les cloches", "La fanfare", "Les chansons"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Une première nuit en montagne",
+      "texte": "Cet hiver, je suis allé dans un village du Valais avec mon frère. C’était en janvier. Le soir, tout était blanc devant la maison. Pour la première fois, j’ai marché dans la neige avec des raquettes. On est rentrés juste avant le repas.",
+      "questions": [
+        ["En quelle saison se passe l’histoire ?", "Hiver", "Automne", "Printemps"],
+        ["Dans quelle région a lieu le séjour ?", "Valais", "Jura", "Tessin"],
+        ["Qui accompagne la personne qui raconte ?", "Frère", "Père", "Cousin"],
+        ["Quand tout était-il blanc devant la maison ?", "Le soir", "Le matin", "La nuit"],
+        ["Avec quoi ont-ils marché sur la neige ?", "Des raquettes", "Des skis", "Des sandales"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Un café au premier soleil",
+      "texte": "Ma saison préférée, c’est le printemps. Je travaille dans un café de la vieille ville. Dès les premiers jours de soleil, on ressort les tables sur la place. J’aime voir les clients lire leur journal dehors. Mon premier client commande toujours un thé au lait.",
+      "questions": [
+        ["Quelle saison cette personne préfère-t-elle ?", "Printemps", "Hiver", "Été"],
+        ["Où travaille-t-elle ?", "Dans un café", "Dans un hôtel", "À la poste"],
+        ["Où met-on les tables ?", "Sur la place", "Sur le toit", "Dans la cour"],
+        ["Que lisent les clients ?", "Leur journal", "Un livre", "Le menu"],
+        ["Que prend le premier client ?", "Un thé au lait", "Un jus d’orange", "Un chocolat chaud"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Le carnaval de ma ville",
+      "texte": "J’habite à Bâle. Ici, pour le carnaval, on se lève en pleine nuit. Le lundi, à quatre heures du matin, les lumières du centre-ville s’éteignent. On voit de grands lampions dans les rues. Moi, je joue du tambour avec mon groupe. Il fait souvent froid en cette fin d’hiver !",
+      "questions": [
+        ["Quelle ville organise ce carnaval ?", "Bâle", "Berne", "Genève"],
+        ["Quel jour les lumières s’éteignent-elles ?", "Lundi", "Mercredi", "Dimanche"],
+        ["À quelle heure ?", "Quatre heures", "Cinq heures", "Sept heures"],
+        ["Quel instrument joue la personne ?", "Tambour", "Piano", "Violon"],
+        ["Quelle saison touche à sa fin ?", "Hiver", "Automne", "Été"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Un premier août sur le lac",
+      "texte": "Pour la fête nationale suisse, le premier août, nous sommes allés au bord du lac de Neuchâtel. Nous avons partagé du pain et du fromage avec nos voisins. Le soir, on a regardé les lumières des bateaux. Quel beau souvenir de l’été !",
+      "questions": [
+        ["En quel mois fête-t-on la Suisse ?", "Août", "Mai", "Juillet"],
+        ["Près de quel lac se passe cette journée ?", "Lac de Neuchâtel", "Lac de Bienne", "Lac de Zurich"],
+        ["Avec qui la famille a-t-elle mangé ?", "Voisins", "Collègues", "Cousins"],
+        ["Qu’a-t-on mangé avec le fromage ?", "Du pain", "Des pommes", "Du riz"],
+        ["En quelle saison se passe cette journée ?", "Été", "Printemps", "Automne"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Des fêtes loin de chez moi",
+      "texte": "Dans ma famille, on fête Noël en été. Je viens du Chili. En décembre, on met une grande table dans le jardin. Ici en Suisse, à la même date, il fait froid. Alors maintenant, je fête Noël deux fois avec mes amis, en vidéo puis à la maison !",
+      "questions": [
+        ["De quel pays vient la personne ?", "Chili", "Brésil", "Canada"],
+        ["Quelle fête est présentée ?", "Noël", "Pâques", "Le carnaval"],
+        ["Quelle saison est-ce au Chili pour cette fête ?", "Été", "Printemps", "Hiver"],
+        ["En quel mois a-t-elle lieu ?", "Décembre", "Janvier", "Novembre"],
+        ["Où la famille installe-t-elle la table ?", "Dans le jardin", "Sur le balcon", "Dans le salon"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Mes courses de saison",
+      "texte": "Je choisis mes fruits au marché. J’attends toujours le mois de juin pour les premières fraises de mon village. Mon fruit de l’été, c’est l’abricot du Valais. En automne, je fais des réserves de pommes. Je les garde au frais dans la cave.",
+      "questions": [
+        ["Où la personne fait-elle ses courses ?", "Au marché", "Au supermarché", "À la ferme"],
+        ["Quel mois attend-elle pour manger des fraises ?", "Juin", "Mars", "Octobre"],
+        ["Quel est son fruit préféré quand il fait chaud ?", "L’abricot", "La banane", "La poire"],
+        ["En quelle saison achète-t-elle des pommes ?", "Automne", "Hiver", "Printemps"],
+        ["Où garde-t-elle ces fruits ?", "Dans la cave", "Dans le salon", "Dehors"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Un jardin plein de surprises",
+      "texte": "En automne, ma fille et moi avons mis des oignons de tulipes dans la terre. Puis nous les avons oubliés. En avril, ma fille a vu une petite fleur rouge près du mur. Quel joli cadeau pour Pâques ! Nous en avons compté douze dans le jardin.",
+      "questions": [
+        ["Quand les tulipes ont-elles été plantées ?", "Automne", "Hiver", "Été"],
+        ["Qui a vu la première fleur ?", "Fille", "Voisin", "Père"],
+        ["En quel mois est-elle apparue ?", "Avril", "Mars", "Juin"],
+        ["Quelle fête arrive à ce moment ?", "Pâques", "Noël", "La Saint-Nicolas"],
+        ["Combien de fleurs la famille a-t-elle comptées ?", "Douze", "Dix", "Cinq"]
+      ]
     }
   ],
   "heureInvitation": [
@@ -2468,6 +3418,366 @@
           "Une lettre",
           "Un appel"
         ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le réveil en douceur",
+      "texte": "Difficile de vous lever à six heures et demie ? Essayez notre nouveau réveil ! À six heures et quart, une lumière douce s’allume. Quinze minutes plus tard, vous entendez le chant des oiseaux. Venez l’essayer au rayon des lampes.",
+      "questions": [
+        ["Quel appareil vend-on ?", "Réveil", "Radio", "Téléphone"],
+        ["À quelle heure faut-il se lever ?", "Six heures et demie", "Sept heures et quart", "Cinq heures"],
+        ["Quand la lumière s’allume-t-elle ?", "Six heures et quart", "Sept heures", "Six heures moins le quart"],
+        ["Qu’entend-on ensuite ?", "Le chant des oiseaux", "Le bruit des vagues", "Une chanson"],
+        ["Dans quel rayon essayer cet appareil ?", "Au rayon des lampes", "Au rayon des livres", "Au rayon des jouets"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les pizzas de midi",
+      "texte": "Pas envie de faire la queue ? Chez Mario, commandez votre pizza avant onze heures et demie. Nous la livrons au bureau entre midi et midi et quart. Pour trois pizzas achetées, une bouteille de jus de pomme est offerte. Appelez-nous !",
+      "questions": [
+        ["Que propose Mario ?", "Pizza", "Salade", "Soupe"],
+        ["Avant quelle heure commander ?", "Onze heures et demie", "Dix heures", "Une heure et quart"],
+        ["Où arrive la commande ?", "Au bureau", "À la gare", "À la piscine"],
+        ["Jusqu’à quelle heure peut-on recevoir la pizza ?", "Midi et quart", "Midi et demi", "Une heure"],
+        ["Pour combien de pizzas reçoit-on un cadeau ?", "Trois", "Deux", "Cinq"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le billet des lève-tôt",
+      "texte": "Vous aimez skier sur une piste toute neuve ? Le samedi, le premier départ en télécabine est à sept heures moins le quart. Avec le billet Matin, profitez des pistes jusqu’à onze heures. Un chocolat chaud est compris dans le prix.",
+      "questions": [
+        ["Quel sport peut-on pratiquer ?", "Skier", "Nager", "Courir"],
+        ["Quel jour peut-on partir tôt ?", "Samedi", "Lundi", "Dimanche"],
+        ["À quelle heure part la première télécabine ?", "Sept heures moins le quart", "Sept heures et quart", "Huit heures"],
+        ["Jusqu’à quelle heure peut-on skier avec ce billet ?", "Onze heures", "Dix heures", "Midi"],
+        ["Quelle boisson est comprise ?", "Un chocolat chaud", "Un thé", "Un jus d’orange"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le coiffeur de la pause",
+      "texte": "Vous avez une demi-heure de libre ? Au salon de Noé, venez sans rendez-vous ! Le jeudi, nous ouvrons aussi pendant la pause de midi. Entrez à midi et demi et repartez à une heure avec votre nouvelle coupe. Le shampoing est offert.",
+      "questions": [
+        ["Quelle durée prévoit le salon ?", "Une demi-heure", "Un quart d’heure", "Deux heures"],
+        ["Quel jour le salon ouvre-t-il à midi ?", "Jeudi", "Mardi", "Samedi"],
+        ["À quelle heure arrive le client dans cet exemple ?", "Midi et demi", "Onze heures", "Deux heures"],
+        ["À quelle heure repart-il ?", "Une heure", "Une heure et demie", "Deux heures et quart"],
+        ["Que reçoit-il gratuitement ?", "Le shampoing", "Une crème", "Un peigne"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une tranche de bonheur à la sortie des cours",
+      "texte": "Dès quatre heures, la boulangerie du Collège sort ses brioches du four. Passez avant cinq heures et demie et recevez une petite confiture pour chaque brioche achetée. Aujourd’hui, vous avez le choix entre fraise et abricot. Le goûter est prêt !",
+      "questions": [
+        ["À quelle heure les brioches sortent-elles du four ?", "Quatre heures", "Trois heures", "Six heures"],
+        ["Où peut-on les acheter ?", "La boulangerie", "Le café", "La ferme"],
+        ["Avant quelle heure venir pour avoir un cadeau ?", "Cinq heures et demie", "Cinq heures et quart", "Six heures et demie"],
+        ["Quel est le cadeau ?", "Une petite confiture", "Un petit pain", "Un verre de lait"],
+        ["Quel fruit est proposé avec l’abricot ?", "Fraise", "Pomme", "Poire"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "L’horloge des enfants",
+      "texte": "Apprenez à lire l’heure en famille ! Sur notre horloge en bois, la petite aiguille est rouge et la grande est verte. Placez la grande aiguille sur le trois pour montrer le quart. Essayez de faire trois heures et quart avec votre enfant. En vente au magasin des Petits !",
+      "questions": [
+        ["En quoi est faite l’horloge ?", "En bois", "En verre", "En plastique"],
+        ["De quelle couleur est la petite aiguille ?", "Rouge", "Bleue", "Jaune"],
+        ["Comment est la grande aiguille ?", "Verte", "Blanche", "Noire"],
+        ["Sur quel nombre est-elle pour le quart ?", "Trois", "Neuf", "Six"],
+        ["Quelle heure faut-il montrer ?", "Trois heures et quart", "Quatre heures et quart", "Trois heures et demie"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "La dernière séance du planétarium",
+      "texte": "Ce soir, venez voir les étoiles au planétarium de la ville. Les portes ouvrent à huit heures moins le quart. La séance commence à huit heures et dure trois quarts d’heure. Réservez avant le début de la séance pour profiter du prix famille.",
+      "questions": [
+        ["Que vient-on regarder ?", "Les étoiles", "Les montagnes", "Les poissons"],
+        ["Quand les portes ouvrent-elles ?", "Huit heures moins le quart", "Sept heures et quart", "Neuf heures"],
+        ["À quelle heure commence la séance ?", "Huit heures", "Huit heures et quart", "Neuf heures et demie"],
+        ["Quelle est sa durée ?", "Trois quarts d’heure", "Une heure", "Une demi-heure"],
+        ["Quel tarif est proposé ?", "Prix famille", "Prix étudiant", "Prix de groupe"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le lavage en trente minutes",
+      "texte": "À la laverie du Centre, votre linge est prêt en trente minutes. Lancez la machine à dix heures et quart et revenez à onze heures moins le quart ! Le savon est compris. Le lundi matin, toutes les machines sont à trois francs.",
+      "questions": [
+        ["Où se passe la publicité ?", "À la laverie", "Au café", "Au garage"],
+        ["Quelle durée annonce-t-on ?", "Trente minutes", "Dix minutes", "Cinq minutes"],
+        ["À quelle heure lancer la machine dans l’exemple ?", "Dix heures et quart", "Dix heures et demie", "Neuf heures"],
+        ["Quand récupérer son linge ?", "Onze heures moins le quart", "Midi", "Onze heures et demie"],
+        ["Quel jour le lavage coûte-t-il trois francs ?", "Lundi", "Mardi", "Vendredi"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les deux aiguilles au départ",
+      "texte": "Prenez le cadran en carton. La grande aiguille indique les minutes. Placez-la sur le douze. Tournez la petite aiguille jusqu’au huit. Maintenant, regardez votre voisin et dites ensemble « Il est huit heures pile ». Recommencez avec la petite aiguille sur le cinq.",
+      "questions": [
+        ["En quoi est le cadran ?", "En carton", "En métal", "En bois"],
+        ["Que montre la grande aiguille ?", "Les minutes", "Les secondes", "La date"],
+        ["Sur quel nombre placer la grande aiguille ?", "Douze", "Trois", "Neuf"],
+        ["Quelle heure faut-il dire ?", "Huit heures", "Sept heures", "Dix heures"],
+        ["Sur quel nombre mettre la petite aiguille à la fin ?", "Cinq", "Quatre", "Six"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le quart d’heure de lecture",
+      "texte": "Il est neuf heures. Ouvrez votre livre à la page dix. Lisez en silence pendant un quart d’heure. Sur la pendule, la grande aiguille va passer du douze au trois. Quand il est neuf heures et quart, fermez le livre et prenez votre cahier.",
+      "questions": [
+        ["À quelle heure commence la lecture ?", "Neuf heures", "Huit heures", "Onze heures"],
+        ["À quelle page ouvrir le livre ?", "Dix", "Cinq", "Six"],
+        ["Quelle est la durée de lecture ?", "Un quart d’heure", "Une demi-heure", "Une heure"],
+        ["À quelle heure fermer le livre ?", "Neuf heures et quart", "Neuf heures et demie", "Dix heures"],
+        ["Que faut-il prendre ensuite ?", "Votre cahier", "Votre sac", "Votre carte"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Faire avancer la petite aiguille",
+      "texte": "Dessinez un cercle sur votre feuille. Pour montrer quatre heures et demie, placez la grande aiguille sur le six. Attention à la petite aiguille ! Elle est déjà entre le quatre et le cinq. Tracez-la en bleu. Effacez le cercle si vous voulez recommencer.",
+      "questions": [
+        ["Quelle forme faut-il dessiner ?", "Un cercle", "Un triangle", "Un carré"],
+        ["Quelle heure doit montrer le dessin ?", "Quatre heures et demie", "Cinq heures et demie", "Quatre heures et quart"],
+        ["Où est la grande aiguille ?", "Sur le six", "Sur le neuf", "Sur le douze"],
+        ["Où est la petite aiguille ?", "Entre le quatre et le cinq", "Entre le trois et le quatre", "Sur le deux"],
+        ["Quelle couleur utiliser pour la petite aiguille ?", "Bleu", "Rouge", "Vert"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le départ pour la visite",
+      "texte": "Notre car part à deux heures. Soyez devant la gare à deux heures moins le quart. Sur votre montre, la grande aiguille doit être sur le neuf. Vous aurez quinze minutes pour ranger vos sacs dans le car et montrer votre billet.",
+      "questions": [
+        ["Quand part le car ?", "Deux heures", "Trois heures", "Une heure"],
+        ["Quand faut-il arriver ?", "Deux heures moins le quart", "Deux heures et quart", "Une heure et demie"],
+        ["Quel est le lieu du rendez-vous ?", "Devant la gare", "Sur le pont", "À la piscine"],
+        ["Sur quel nombre est la grande aiguille au rendez-vous ?", "Neuf", "Six", "Trois"],
+        ["Que faut-il montrer avant de partir ?", "Votre billet", "Votre passeport", "Votre permis"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les heures de la journée",
+      "texte": "Sur la première horloge, les deux aiguilles sont sur le douze. Dessinez un soleil au-dessus pour montrer midi. Sur la deuxième horloge, les aiguilles sont au même endroit. Dessinez une lune pour montrer minuit. Écrivez aussi une activité que vous faites à midi.",
+      "questions": [
+        ["Combien d’aiguilles sont sur le douze ?", "Deux", "Trois", "Quatre"],
+        ["Que dessiner sur la première horloge ?", "Un soleil", "Une maison", "Un arbre"],
+        ["Quelle heure montre la première horloge ?", "Midi", "Une heure", "Six heures"],
+        ["Que dessiner sur la deuxième ?", "Une lune", "Un lit", "Une étoile"],
+        ["Quelle heure montre-t-elle ?", "Minuit", "Deux heures", "Cinq heures"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Compter les minutes sur l’horloge",
+      "texte": "Regardez la grande aiguille. Pour lire les minutes, partez du douze et comptez de cinq en cinq. Sur le un, cela fait cinq minutes. Sur le deux, dix minutes. La petite aiguille est juste après le sept. Lisez « sept heures dix » et écrivez cette heure dans votre carnet.",
+      "questions": [
+        ["Comment faut-il compter ?", "De cinq en cinq", "De deux en deux", "De trois en trois"],
+        ["De quel nombre faut-il partir ?", "Douze", "Six", "Huit"],
+        ["Combien de minutes indique le deux ?", "Dix minutes", "Quinze minutes", "Vingt minutes"],
+        ["Quelle heure faut-il lire ?", "Sept heures dix", "Sept heures cinq", "Sept heures et quart"],
+        ["Sur quoi écrit-on cette heure ?", "Votre carnet", "Une ardoise", "Un billet"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le direct du marché de Sion",
+      "texte": "Bonjour, il est huit heures et quart sur Radio Rhône. Je suis au marché de Sion. Les premiers clients sont déjà devant le stand de fromage. À huit heures et demie, on va rencontrer un vendeur de fruits. Restez avec nous pour entendre son histoire !",
+      "questions": [
+        ["Quelle heure est-il au début du reportage ?", "Huit heures et quart", "Sept heures", "Neuf heures"],
+        ["Dans quelle ville est le marché ?", "Sion", "Bâle", "Lucerne"],
+        ["Devant quel stand sont les clients ?", "Fromage", "Pain", "Poisson"],
+        ["Quand aura lieu la rencontre ?", "Huit heures et demie", "Huit heures moins le quart", "Dix heures"],
+        ["Que vend la personne invitée ?", "Fruits", "Fleurs", "Vêtements"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le dernier train du soir",
+      "texte": "Il est dix heures sur Radio Voyage. Le dernier train pour Fribourg quitte Lausanne à dix heures et demie ce soir. Exceptionnellement, le train s’arrête aussi à Romont. Pour les vélos, les places sont à l’avant du train. Bonne soirée à tous !",
+      "questions": [
+        ["Quelle heure est-il à la radio ?", "Dix heures", "Neuf heures", "Onze heures"],
+        ["Quelle est la destination du train ?", "Fribourg", "Berne", "Zurich"],
+        ["À quelle heure part-il ?", "Dix heures et demie", "Onze heures et quart", "Neuf heures et demie"],
+        ["Quel arrêt est ajouté ce soir ?", "Romont", "Payerne", "Yverdon"],
+        ["Où mettre le vélo ?", "À l’avant du train", "Au milieu du train", "À la gare"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Une heure en moins",
+      "texte": "Cette nuit, nous passons à l’heure d’été en Suisse. À deux heures du matin, il sera déjà trois heures. Nous perdons une heure de sommeil. Sur une montre à aiguilles, pensez à avancer la petite aiguille d’une heure avant de vous coucher.",
+      "questions": [
+        ["À quelle heure change-t-on les montres ?", "Deux heures", "Cinq heures", "Minuit"],
+        ["Quelle heure sera-t-il juste après le changement ?", "Trois heures", "Quatre heures", "Midi"],
+        ["À quelle saison correspond la nouvelle heure ?", "Été", "Hiver", "Automne"],
+        ["Que perd-on cette nuit ?", "Une heure de sommeil", "Un jour de congé", "Une demi-journée"],
+        ["Quelle aiguille faut-il avancer ?", "La petite aiguille", "La grande aiguille", "La trotteuse"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les trains et la grande horloge",
+      "texte": "Sur Radio Patrimoine, regardons l’horloge de la gare. Il est midi moins le quart. La grande aiguille est sur le neuf, la petite approche du douze. Toutes les quinze minutes, une cloche sonne. Quand elle sonne, les voyageurs lèvent la tête !",
+      "questions": [
+        ["Où est l’horloge ?", "Gare", "École", "Mairie"],
+        ["Quelle heure indique-t-elle ?", "Midi moins le quart", "Midi et quart", "Onze heures"],
+        ["Quel nombre montre la grande aiguille ?", "Le neuf", "Le six", "Le trois"],
+        ["Quel nombre la petite aiguille approche-t-elle ?", "Douze", "Un", "Cinq"],
+        ["Qu’est-ce qui sonne ?", "Une cloche", "Un téléphone", "Un réveil"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le tour du lac à la radio",
+      "texte": "Bienvenue sur Radio Sport. Les coureurs sont partis à dix heures cinq pour faire le tour du lac. À dix heures vingt, Julie Martin passe déjà devant le musée. Elle est en tête de la course. Le premier prix, cette année, c’est un vélo !",
+      "questions": [
+        ["Quand commence la course ?", "Dix heures cinq", "Dix heures et demie", "Neuf heures"],
+        ["De quoi les coureurs font-ils le tour ?", "Du lac", "Du village", "Du parc"],
+        ["À quelle heure passe Julie devant le musée ?", "Dix heures vingt", "Dix heures et quart", "Onze heures"],
+        ["Qui est devant les autres ?", "Julie Martin", "Lucie Petit", "Anne Roy"],
+        ["Que gagne la première personne à l’arrivée ?", "Un vélo", "Une montre", "Un voyage"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le pain du matin en direct",
+      "texte": "Cinq heures et demie sur Radio Travail ! À cette heure, dans la boulangerie de José, les premiers pains sont prêts. À six heures moins le quart, sa sœur arrive pour préparer la caisse. Les portes ouvrent à six heures précises. Vous sentez déjà le pain chaud ?",
+      "questions": [
+        ["Quelle heure est-il au début de l’émission ?", "Cinq heures et demie", "Quatre heures", "Sept heures"],
+        ["Où est-on ?", "Dans la boulangerie", "Dans la cuisine", "Au restaurant"],
+        ["Qui vient aider José ?", "Sa sœur", "Son père", "Son cousin"],
+        ["À quelle heure arrive cette personne ?", "Six heures moins le quart", "Cinq heures et quart", "Sept heures moins le quart"],
+        ["Que vient-elle préparer ?", "La caisse", "Le repas", "La salle"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le jeu de la pendule cachée",
+      "texte": "Dans le jeu du mercredi sur Radio École, devinez l’heure ! La grande aiguille est sur le six. La petite est entre le neuf et le dix. Alors, quelle heure est-il ? Il est neuf heures et demie ! Bravo à Lila, qui gagne deux billets pour le cinéma.",
+      "questions": [
+        ["Quel jour a lieu le jeu ?", "Mercredi", "Samedi", "Mardi"],
+        ["Que faut-il deviner ?", "L’heure", "La date", "Le lieu"],
+        ["Sur quel nombre est la grande aiguille ?", "Six", "Trois", "Cinq"],
+        ["Quelle est la réponse ?", "Neuf heures et demie", "Dix heures", "Onze heures"],
+        ["Qui a gagné le jeu ?", "Lila", "Jade", "Maya"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les titres de la soirée",
+      "texte": "Il est dix-huit heures sur Radio Ville. Au programme ce soir, les nouvelles du quartier dans cinq minutes. À dix-huit heures et quart, retrouvez notre cuisinier pour la recette du jour. À dix-neuf heures, c’est votre émission de musique. Vous pouvez déjà choisir une chanson !",
+      "questions": [
+        ["Quelle heure donne la radio au début ?", "Dix-huit heures", "Seize heures", "Vingt heures"],
+        ["Quand passent les nouvelles ?", "Dans cinq minutes", "Dans dix minutes", "Dans une heure"],
+        ["Quand va-t-on parler de cuisine ?", "Dix-huit heures et quart", "Dix-sept heures", "Vingt heures et demie"],
+        ["Quelle émission commence à dix-neuf heures ?", "Musique", "Sport", "Lecture"],
+        ["Que peuvent choisir les personnes qui écoutent ?", "Une chanson", "Un livre", "Un cadeau"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Le repas des patients",
+      "texte": "À l’hôpital, je prépare les plateaux pour les patients. À sept heures et quart, je distribue le petit déjeuner. Nous servons le repas de midi à onze heures et demie. Le soir, le dîner est prêt dès six heures. Les patients mangent dans leur chambre.",
+      "questions": [
+        ["Où travaille la personne ?", "À l’hôpital", "Au magasin", "Au restaurant"],
+        ["Quand sert-on le petit déjeuner ?", "Sept heures et quart", "Huit heures", "Cinq heures et demie"],
+        ["À quelle heure mange-t-on le repas de midi ?", "Onze heures et demie", "Une heure", "Dix heures"],
+        ["Quand le dîner est-il prêt ?", "Six heures", "Sept heures moins le quart", "Quatre heures"],
+        ["Où mangent les patients ?", "Dans leur chambre", "Au jardin", "À la cantine"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Le bus de sept heures et demie",
+      "texte": "Ce matin, j’ai regardé ma montre. Il était sept heures et quart. Mon bus partait à sept heures et demie. J’ai couru jusqu’à l’arrêt. Il n’y avait personne. L’horloge de la pharmacie indiquait huit heures ! Ma montre était arrêtée.",
+      "questions": [
+        ["Quelle heure indiquait la montre ?", "Sept heures et quart", "Huit heures et demie", "Six heures"],
+        ["Quand partait le bus ?", "Sept heures et demie", "Huit heures et quart", "Neuf heures"],
+        ["Où la personne a-t-elle couru ?", "Jusqu’à l’arrêt", "Au bureau", "Devant l’école"],
+        ["Quelle heure indiquait l’horloge ?", "Huit heures", "Dix heures", "Onze heures"],
+        ["Quel objet ne marchait plus ?", "Montre", "Réveil", "Téléphone"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Le quart d’heure rien que pour moi",
+      "texte": "Tous les jours, à cinq heures moins le quart, mes enfants quittent la maison pour le sport. J’ai alors quinze minutes pour moi. Je prépare un café et je lis quelques pages. À cinq heures, je commence mon travail à la maison, devant mon ordinateur.",
+      "questions": [
+        ["À quelle heure sortent les enfants ?", "Cinq heures moins le quart", "Quatre heures et quart", "Six heures"],
+        ["Pourquoi quittent-ils la maison ?", "Le sport", "L’école", "Le cinéma"],
+        ["Combien de temps libre a la personne ?", "Quinze minutes", "Dix minutes", "Trente minutes"],
+        ["Que boit-elle ?", "Un café", "Un thé", "Un jus"],
+        ["À quelle heure commence-t-elle son travail ?", "Cinq heures", "Trois heures", "Six heures et demie"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Mes trois cours de danse",
+      "texte": "Je donne des cours de danse le samedi. Les enfants commencent à neuf heures. Les jeunes arrivent à dix heures et quart. Et ma classe pour adultes commence à onze heures et demie. Entre chaque groupe, je prends un quart d’heure pour boire de l’eau.",
+      "questions": [
+        ["Quel jour ont lieu ces cours ?", "Samedi", "Dimanche", "Mercredi"],
+        ["À quelle heure commencent les enfants ?", "Neuf heures", "Huit heures", "Dix heures et demie"],
+        ["À quelle heure viennent les jeunes ?", "Dix heures et quart", "Neuf heures et quart", "Midi"],
+        ["Quel groupe commence en dernier ?", "Adultes", "Parents", "Débutants"],
+        ["Combien de temps dure la pause ?", "Un quart d’heure", "Une heure", "Une demi-heure"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Une panne au cinéma",
+      "texte": "Hier, ma sœur et moi avons acheté des billets pour la séance de huit heures. À huit heures vingt, l’écran est devenu noir. On a rallumé les lumières. À neuf heures moins le quart, le film a repris. Nous avons eu du pop-corn gratuit !",
+      "questions": [
+        ["Avec qui la personne est-elle allée au cinéma ?", "Sœur", "Frère", "Voisin"],
+        ["À quelle heure devait commencer la séance ?", "Huit heures", "Sept heures", "Neuf heures et demie"],
+        ["Quand l’écran est-il devenu noir ?", "Huit heures vingt", "Huit heures dix", "Huit heures et quart"],
+        ["Quand le film a-t-il repris ?", "Neuf heures moins le quart", "Neuf heures et quart", "Dix heures"],
+        ["Quel cadeau ont reçu les deux personnes ?", "Du pop-corn", "Un billet", "Une boisson"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "J’ai appris à lire l’heure chez ma grand-mère",
+      "texte": "Ma grand-mère m’a appris à lire l’heure avec la pendule de sa cuisine. Quand les deux aiguilles étaient sur le douze, c’était midi. Elle servait la soupe. Quand la grande aiguille arrivait sur le trois, il était midi et quart et on mangeait le fromage.",
+      "questions": [
+        ["Qui lui a appris à lire l’heure ?", "Grand-mère", "Grand-père", "Père"],
+        ["Où se trouvait la pendule ?", "Cuisine", "Salon", "Jardin"],
+        ["Quand mangeait-on la soupe ?", "Midi", "Une heure", "Onze heures"],
+        ["Sur quel nombre était la grande aiguille pour le fromage ?", "Trois", "Neuf", "Six"],
+        ["Quelle heure était-il à ce moment-là ?", "Midi et quart", "Midi et demi", "Une heure et quart"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "La pause des ouvriers",
+      "texte": "Sur notre chantier, la journée commence à sept heures. À neuf heures et demie, tout le monde s’arrête pour une pause de vingt minutes. À dix heures moins dix, le travail reprend. Le responsable vérifie l’heure sur la grande horloge du bureau.",
+      "questions": [
+        ["Où se passe cette journée ?", "Chantier", "Ferme", "École"],
+        ["À quelle heure commence le travail ?", "Sept heures", "Huit heures", "Six heures"],
+        ["Quand la pause commence-t-elle ?", "Neuf heures et demie", "Dix heures et quart", "Onze heures"],
+        ["Combien de temps dure-t-elle ?", "Vingt minutes", "Quinze minutes", "Trente minutes"],
+        ["À quelle heure reprend-on le travail ?", "Dix heures moins dix", "Dix heures dix", "Dix heures moins le quart"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Le cadeau à l’heure exacte",
+      "texte": "Pour mon anniversaire, mes amis m’ont donné un paquet à trois heures et quart. Sur le paquet, il y avait une note. « Attends quatre heures pour ouvrir ! » Une fois la grande aiguille sur le douze, j’ai ouvert le paquet. C’était une montre verte !",
+      "questions": [
+        ["Pour quelle fête la personne a-t-elle reçu un cadeau ?", "Anniversaire", "Noël", "Mariage"],
+        ["Quand les amis ont-ils donné le paquet ?", "Trois heures et quart", "Deux heures", "Cinq heures et quart"],
+        ["Quelle heure fallait-il attendre ?", "Quatre heures", "Cinq heures", "Six heures"],
+        ["Sur quel nombre était la grande aiguille ?", "Douze", "Neuf", "Six"],
+        ["Quel cadeau y avait-il dans le paquet ?", "Une montre verte", "Une bague", "Une écharpe"]
       ]
     }
   ]

@@ -30,6 +30,7 @@ export function portraitChoices(q:Question):Question {
   const trio=coiffure && coupes.find(group=>labels.every(label=>Object.hasOwn(group,label)))
   const paths=labels.map((label,i)=>{
     if (trio) return '/lib/images/grammaire/fle/lectures/a1/'+trio[label]+'.webp'
+    if (coiffure && label==='noirs') return '/lib/images/vocabulaire/corps/cheveux.webp'
     if (coiffure && cheveux[label]) return '/lib/images/grammaire/fle/lexique/'+cheveux[label]+'.webp'
     return q.choices[i].image ?? dessins[label]
   })

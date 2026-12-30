@@ -1,0 +1,103 @@
+import type { Workshop } from './workshop'
+
+export const jardin = {
+  start:'Yara arrive au repas de son voisin Alex. Son amie Jade est libre et aimerait venir. Avant de l’inviter, Yara doit vérifier le nombre de places.',
+  goals:['Je peux demander une place.','Je peux préciser le nombre de personnes.','Je peux dire ce que j’apporte.','Je peux transmettre une invitation.'],
+  priority:'Je veux apprendre à demander si une amie peut venir.',
+  lexicon:[
+    ['une chaise','grammaire/fle/parcours/a2-mot-chaise','On s’assoit dessus.'],
+    ['une assiette','grammaire/fle/parcours/a2-mot-assiette','On pose la nourriture dedans.'],
+    ['du pain','grammaire/fle/parcours/a2-mot-pain','On l’achète à la boulangerie.'],
+    ['un jardin','grammaire/fle/lexique/jardin','Espace avec des plantes près de la maison'],
+  ],
+  document:{
+    title:'Le message de Jade',
+    text:'Coucou Yara ! Je suis à la boulangerie près du parc. Je peux vous rejoindre chez Alex vers midi. Il y a une place pour moi ? Je prends du pain ou un gâteau ? Dis-moi si je dois sonner à la porte ou passer par le jardin. Merci ! Jade',
+    questions:[
+      ['Qui écrit à Yara ?','Jade.'],
+      ['Où est Jade maintenant ?','À la boulangerie près du parc.'],
+      ['Vers quelle heure peut-elle venir ?','Vers midi.'],
+      ['Entre quels aliments hésite-t-elle ?','Du pain et un gâteau.'],
+    ],
+    decision:['Alex s’occupe de la salade. Que demandez-vous à Jade d’acheter ?','Du pain. C’est ce que propose Alex dans le dialogue.'],
+  },
+  languageTitle:'Je précise qui peut venir',
+  language:{
+    title:'Une seule place',
+    rule:'Pour refuser une personne en plus, dites « Je ne peux pas inviter deux amis ». Avec « il reste », dites « Il ne reste pas de place ». On utilise « de » après « pas ».',
+    practice:[
+      ['Je … peux pas venir avec deux amis. (ne / n’)','Je ne peux pas venir avec deux amis.'],
+      ['Je n’ai pas … chaise en plus. (de / une)','Je n’ai pas de chaise en plus.'],
+      ['Il reste … place pour Jade. (de / une)','Il reste une place pour Jade.'],
+      ['Alex ne prépare … de gâteau. (plusieurs / pas)','Alex ne prépare pas de gâteau.'],
+    ],
+    change:['Dites le contraire. « Nous avons une chaise libre. »','Nous n’avons pas de chaise libre.'],
+    speak:['Votre ami veut venir avec deux personnes. Il reste une seule place. Répondez.','Désolé, je ne peux pas inviter deux personnes. Il reste une place.'],
+    tip:'Précisez le nombre de personnes en plus. Yara a déjà sa place.',
+  },
+  writing:{
+    draft:['Jade, apporte un gâteau et viens à deux heures.','Jade, apporte du pain et viens à midi.'],
+    fields:[['Destinataire','Jade'],['Heure','Midi'],['Entrée','Le jardin'],['À apporter','Du pain']],
+    taskTitle:'Je réponds à Jade',
+    task:['Vous êtes Yara. Dites à Jade qu’elle peut venir. Donnez l’heure, indiquez l’entrée du jardin et demandez-lui du pain.',
+      'Coucou Jade, il reste une place pour toi ! Viens à midi. Entre par le jardin. Tu peux apporter du pain ? Merci !'],
+    review:'Jade sait-elle quand venir, par où entrer et quoi apporter ?',
+  },
+  dialogue:{
+    speakers:['Yara','Alex'], order:[4,2,1,3],
+    lines:['Est-ce que mon amie peut venir au repas ?','Oui, il reste une chaise. Comment s’appelle ton amie ?','Elle s’appelle Jade. Elle apporte quelque chose ?','Du pain, merci. Je prépare la salade.'],
+    change:['Alex a déjà du pain. Il préfère un dessert. Modifiez sa dernière réplique.','J’ai déjà du pain. Elle peut apporter un dessert ?'],
+  },
+  forms:[
+    ['Demandez une place pour votre amie.','Mon amie peut venir avec moi ?'],
+    ['Alex pense que vous venez avec deux amis. Précisez.','Non, une seule amie.'],
+    ['Proposez d’apporter quelque chose.','Tu veux du pain pour le repas ?'],
+    ['Indiquez à votre amie l’entrée du jardin.','Passe par le portail du jardin.'],
+  ],
+  help:'Je peux venir avec… ?　·　Il reste…　·　Une seule…　·　Tu apportes… ?',
+  partner:'Jade demande « Je dois prendre du pain pour tout le monde ? »',
+  reply:'Oui, merci. Alex fait la salade.',
+  cards:['Yara','Alex','Observation'],
+  roles:[
+    'Vous êtes Yara. Vous avez déjà une place. Demandez si Jade peut venir aussi. Précisez le nombre de personnes en plus, l’heure et le plat à apporter.',
+    'Vous êtes Alex. Il reste une seule place. Vérifiez combien de personnes viennent en plus. Le repas est à midi. Vous préparez la salade. Il manque du pain.',
+  ],
+  observation:'Comptez les personnes en plus. Qui apporte le pain ? À quelle heure ?',
+  success:'Jade peut venir à midi. Elle apporte du pain pour le repas.',
+  twistFor:'B',
+  twist:'Alex a noté deux amis de plus sur sa liste. Il reste une seule chaise. Vérifiez le nombre avec Yara avant de répondre.',
+  outcome:'Tu viens avec deux amis ? — Non, seulement avec Jade. — Alors, c’est possible !',
+  reuse:[
+    'Au parc, Tom tient une invitation. Léa lui montre la table près du lac.',
+    'Invitez une personne à un pique-nique. Indiquez le lieu et l’heure du rendez-vous. Demandez une réponse.',
+    'On fait un pique-nique au parc dimanche à midi, à la table près du lac. Tu peux venir ?',
+  ],
+  field:'Organisez un goûter avec la classe. Demandez qui vient et comptez les places nécessaires.',
+  fieldQuestion:'Tu viens seul ou avec une autre personne ?',
+  guide:{
+    first:'Comprendre combien de personnes Alex peut encore accueillir.',
+    second:'Demander une place et transmettre la réponse à une amie.',
+    spot:'Comparer la table avant et après le coup de téléphone. Que fait Alex ?',
+    hear:'Lever un ou deux doigts selon le nombre proposé. Écouter la correction.',
+    read:'Distinguer ce que Jade propose et ce qu’Alex a demandé.',
+    teach:'Faire passer de « une place » à « pas de place » en retirant une chaise.',
+    check:'Les élèves expliquent pourquoi Jade peut venir et ce qu’elle apporte.',
+    props:'Trois chaises et une liste des invités.',
+    support:'Mimer le repas. Compter les chaises occupées et libres.',
+    game:'Au second tour, Alex relit sa liste. Yara corrige le nombre d’amis.',
+    challenge:'Ajouter un invité sans chaise disponible et chercher une solution.',
+    result:'Comparer la liste des invités et les places. Relire le message à Jade.',
+  },
+  criteria:['Demande une place.','Précise le nombre de personnes.','Vérifie l’heure.','Transmet la réponse à Jade.'],
+} satisfies Partial<Workshop> & {languageTitle:string}
+
+export const gardenListening: Pick<Workshop['listen'], 'questions' | 'sounds'> = {
+  questions:[
+    ['Où a lieu le repas ?','Dans le jardin.'],
+    ['Comment s’appelle l’amie de Yara ?','Jade.'],
+    ['Combien de places libres reste-t-il ?','Une seule place.'],
+    ['Que peut apporter Jade ?','Du pain.'],
+    ['À quelle heure Alex attend-il Jade ?','À midi.'],
+  ],
+  sounds:[['le jardin / le salon','le jardin'],['du fromage / du pain','du pain'],['à midi / à minuit','à midi']],
+}

@@ -699,6 +699,294 @@
           "De l’eau"
         ]
       ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le carton qui devient une photo",
+      "texte": "Vous invitez votre famille pour un anniversaire ? Chez Papier Bleu, votre photo devient une carte d’invitation ! Apportez une photo au magasin et choisissez la couleur de l’enveloppe. Pour vingt cartes, nous offrons les timbres. Passez commande au moins une semaine avant la fête.",
+      "questions": [
+        ["Pour quelle fête propose-t-on une carte ?", "Un anniversaire", "Un mariage", "Un départ"],
+        ["Que doit-on apporter au magasin ?", "Une photo", "Une lettre", "Un dessin"],
+        ["Que peut-on choisir ?", "La couleur de l’enveloppe", "Le prix du timbre", "La taille du magasin"],
+        ["Combien de cartes faut-il commander pour recevoir un cadeau ?", "Vingt", "Dix", "Trente"],
+        ["Quel est le cadeau ?", "Les timbres", "Les fleurs", "Les ballons"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "J’invite un ami au tennis",
+      "texte": "Ce dimanche, invitez une personne de votre choix au club de tennis des Peupliers. Pour vous, le prix habituel. Pour votre ami, l’entrée est gratuite ! Nous prêtons les raquettes. Réservez votre terrain avant vendredi à l’accueil du club.",
+      "questions": [
+        ["Quel jour peut-on inviter quelqu’un ?", "Dimanche", "Samedi", "Mercredi"],
+        ["Quel sport propose-t-on ?", "Tennis", "Basket", "Football"],
+        ["Qui ne paie pas l’entrée ?", "Votre ami", "Votre équipe", "Votre professeur"],
+        ["Que prête le club ?", "Les raquettes", "Les chaussures", "Les sacs"],
+        ["Où doit-on réserver ?", "À l’accueil du club", "À la gare", "À la mairie"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une table pour se retrouver",
+      "texte": "Vous cherchez un endroit pour inviter vos anciens collègues ? Le restaurant de la Tour propose une salle privée au premier étage. Elle accueille jusqu’à douze personnes. Choisissez le menu ensemble et envoyez-nous le nombre d’invités par courriel. Le café est offert à tout le groupe !",
+      "questions": [
+        ["Qui a-t-on envie d’inviter ?", "Anciens collègues", "Camarades de classe", "Voisins"],
+        ["Où se trouve la salle ?", "Au premier étage", "Au sous-sol", "Dans le jardin"],
+        ["Combien de personnes peut-elle recevoir au maximum ?", "Douze", "Quatre", "Seize"],
+        ["Comment donner le nombre d’invités ?", "Par courriel", "Par téléphone", "Par lettre"],
+        ["Qu’est-ce qui est offert ?", "Le café", "Le dessert", "Le repas"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une boîte pour dire merci",
+      "texte": "On vous invite à dîner ce soir ? Pour remercier vos amis, offrez les chocolats de la maison Martin. Notre petite boîte rouge contient neuf chocolats et une carte pour écrire un mot. Commandez avant midi et passez la chercher après le travail.",
+      "questions": [
+        ["À quel moment est le dîner ?", "Ce soir", "Demain", "Dimanche"],
+        ["Que peut-on offrir aux amis ?", "Les chocolats", "Les pommes", "Les biscuits"],
+        ["De quelle couleur est la boîte ?", "Rouge", "Bleue", "Blanche"],
+        ["Combien de chocolats contient-elle ?", "Neuf", "Six", "Douze"],
+        ["Avant quelle heure faut-il commander ?", "Midi", "Huit heures", "Quatre heures"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Deux places sous une couverture",
+      "texte": "Invitez la personne de votre choix à une soirée de cinéma en plein air ! Le billet pour deux comprend un grand coussin et une couverture. Choisissez votre film sur notre site. En cas de pluie, votre invitation reste valable pour la séance du lendemain.",
+      "questions": [
+        ["Quelle soirée peut-on proposer ?", "Cinéma", "Danse", "Musique"],
+        ["Pour combien de personnes est le billet ?", "Deux", "Trois", "Quatre"],
+        ["Que reçoit-on avec le coussin ?", "Une couverture", "Un parapluie", "Un sac"],
+        ["Où choisir le film ?", "Sur notre site", "À la radio", "Dans le train"],
+        ["Quand peut-on revenir en cas de pluie ?", "La séance du lendemain", "La séance du matin", "La séance du mois prochain"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un goûter à la ferme pour les copains",
+      "texte": "Pour ses huit ans, votre enfant rêve d’inviter sa classe à la ferme ? À la Grange Verte, les invités donnent des graines aux poules et ramassent les œufs. Puis on partage le gâteau dans la cour. Téléphonez le mercredi pour connaître les dates libres.",
+      "questions": [
+        ["Quel âge va avoir l’enfant ?", "Huit ans", "Neuf ans", "Dix ans"],
+        ["Qui veut-il inviter ?", "Sa classe", "Son voisin", "Sa famille"],
+        ["Quels animaux reçoivent des graines ?", "Poules", "Canards", "Chevaux"],
+        ["Où mange-t-on le gâteau ?", "Dans la cour", "Près du lac", "Dans le salon"],
+        ["Quel jour faut-il téléphoner ?", "Mercredi", "Lundi", "Mardi"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le bus de votre mariage",
+      "texte": "Tous vos invités rentrent ensemble après la fête ! Pour votre mariage, les Cars Romands proposent un petit bus de vingt places. Le chauffeur attend vos amis devant la salle à minuit. Il les ramène à leur hôtel. Appelez-nous pour choisir votre trajet.",
+      "questions": [
+        ["Quelle fête prépare-t-on ?", "Mariage", "Anniversaire", "Départ"],
+        ["Combien de places offre le bus ?", "Vingt", "Quinze", "Douze"],
+        ["Où attend le chauffeur ?", "Devant la salle", "À la gare", "À la poste"],
+        ["À quelle heure partent les invités ?", "À minuit", "À midi", "À dix heures"],
+        ["Où rentrent-ils ?", "À leur hôtel", "Au camping", "Chez les parents"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Un message pour la pendaison de crémaillère",
+      "texte": "Vous venez de changer d’appartement. Pour montrer votre nouveau logement à vos amis, écrivez une invitation sur votre téléphone. Donnez votre adresse et le code de la porte. Proposez un goûter samedi vers quatre heures. Demandez une réponse avant jeudi.",
+      "questions": [
+        ["Pourquoi écrire aux amis ?", "Montrer votre nouveau logement", "Présenter votre chien", "Chercher du travail"],
+        ["Que faut-il donner avec l’adresse ?", "Le code de la porte", "Le prix du loyer", "Le numéro du train"],
+        ["Quel jour propose-t-on le goûter ?", "Samedi", "Dimanche", "Mardi"],
+        ["Vers quelle heure ?", "Quatre heures", "Trois heures", "Cinq heures"],
+        ["Avant quel jour faut-il répondre ?", "Jeudi", "Vendredi", "Lundi"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Accepter sans oublier le détail",
+      "texte": "Vous avez reçu une invitation à un pique-nique près du lac. Dans votre réponse, dites merci et acceptez. Expliquez que vous venez avec votre sœur. Proposez d’apporter des fruits. À la fin, demandez si vous pouvez venir avec votre chien.",
+      "questions": [
+        ["Où aura lieu le pique-nique ?", "Près du lac", "En ville", "Dans la forêt"],
+        ["Quel mot pouvez-vous dire pour commencer ?", "Merci", "Pardon", "Adieu"],
+        ["Avec qui allez-vous venir ?", "Votre sœur", "Votre frère", "Votre cousin"],
+        ["Que voulez-vous apporter ?", "Des fruits", "Du pain", "Des boissons"],
+        ["De quel animal faut-il parler ?", "Chien", "Chat", "Lapin"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Dire non sans couper le contact",
+      "texte": "Votre collègue vous propose un café mercredi. Vous avez déjà un rendez-vous chez le dentiste. Appelez votre collègue pour refuser poliment. Donnez la raison et proposez une autre date, par exemple jeudi matin. Laissez votre numéro pour la réponse.",
+      "questions": [
+        ["Qui propose un café ?", "Votre collègue", "Votre voisin", "Votre professeur"],
+        ["Pour quel jour est l’invitation ?", "Mercredi", "Lundi", "Samedi"],
+        ["Où avez-vous rendez-vous ?", "Chez le dentiste", "À la banque", "À la pharmacie"],
+        ["Quelle autre date propose-t-on en exemple ?", "Jeudi matin", "Dimanche soir", "Mardi midi"],
+        ["Quelle information laisser à la fin ?", "Votre numéro", "Votre âge", "Votre adresse"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "L’invitation qu’on entend deux fois",
+      "texte": "Vous allez entendre une invitation à un concert. À la première écoute, trouvez le lieu du concert. À la deuxième écoute, notez l’heure et le prix du billet. Comparez vos notes avec votre voisin. Choisissez ensuite une réponse par personne.",
+      "questions": [
+        ["De quelle activité va-t-on parler ?", "Un concert", "Un repas", "Une visite"],
+        ["Que faut-il trouver à la première écoute ?", "Le lieu", "Le jour", "Le nom du chanteur"],
+        ["Que noter à la deuxième écoute avec l’heure ?", "Le prix du billet", "Le nom de la ville", "Le moyen de transport"],
+        ["Avec qui comparer ses notes ?", "Votre voisin", "Votre famille", "Votre professeur"],
+        ["Combien de réponses faut-il choisir par personne ?", "Une réponse", "Deux réponses", "Trois réponses"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Replacer les cartes d’une conversation",
+      "texte": "Par groupes de trois, prenez les quatre cartes de couleur. La première personne propose une activité et la deuxième pose une question sur le lieu. La troisième accepte la sortie. Ensemble, choisissez la carte avec le message de confirmation et lisez tout le dialogue.",
+      "questions": [
+        ["Combien d’élèves travaillent ensemble ?", "Trois", "Deux", "Cinq"],
+        ["Combien de cartes faut-il prendre ?", "Quatre", "Six", "Huit"],
+        ["Que propose la première personne ?", "Une activité", "Une boisson", "Un repas"],
+        ["Sur quoi porte la question ?", "Le lieu", "L’heure", "Le prix"],
+        ["Quel message faut-il choisir à la fin ?", "Le message de confirmation", "Le message d’excuse", "Le message de départ"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Mon invité a changé de numéro",
+      "texte": "Vous organisez une fête pour le départ de votre professeur. Un camarade a changé de numéro et il n’a pas reçu votre message. Donnez-lui une invitation sur papier demain matin. Écrivez le nom de la salle et l’heure du rendez-vous. Gardez la surprise pour le professeur !",
+      "questions": [
+        ["Qui s’en va ?", "Votre professeur", "Votre frère", "Votre voisin"],
+        ["Qui n’a pas reçu le message ?", "Un camarade", "Un parent", "Un collègue"],
+        ["Qu’est-ce qui a changé ?", "Numéro", "Salle de classe", "Date du cours"],
+        ["Comment donner l’invitation ?", "Sur papier", "Par courriel", "Par téléphone"],
+        ["Quand faut-il la donner ?", "Demain matin", "Ce soir", "Lundi soir"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La liste des réponses de la classe",
+      "texte": "Lisez les réponses des parents à notre invitation pour le spectacle. Écrivez « oui » à côté des noms des personnes qui viennent et « non » pour les absents. Pour les parents qui n’ont pas répondu, laissez la case vide. Comptez les chaises à préparer.",
+      "questions": [
+        ["Qui a reçu l’invitation ?", "Les parents", "Les voisins", "Les élèves"],
+        ["Quel événement prépare-t-on ?", "Le spectacle", "La sortie", "Le repas"],
+        ["Que faut-il écrire pour les absents ?", "Non", "Peut-être", "Demain"],
+        ["Comment doit être la case sans réponse ?", "Vide", "Rouge", "Noire"],
+        ["Que faut-il compter à la fin ?", "Les chaises", "Les tables", "Les lampes"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Nos idées pour la fête des voisins",
+      "texte": "Bienvenue dans notre émission de quartier ! Aujourd’hui, une idée pour inviter vos voisins sans connaître leurs noms. Préparez une petite affiche pour l’entrée de l’immeuble. Ajoutez la date et dessinez une tasse de café. Dans notre rue, vingt personnes sont venues grâce à cette idée !",
+      "questions": [
+        ["Qui veut-on inviter ?", "Vos voisins", "Vos parents", "Vos collègues"],
+        ["Quel support peut-on préparer ?", "Une petite affiche", "Une lettre", "Une carte postale"],
+        ["Où placer cette invitation ?", "L’entrée de l’immeuble", "La cuisine", "Le garage"],
+        ["Que faut-il dessiner ?", "Une tasse de café", "Une fleur", "Un gâteau"],
+        ["Combien de personnes sont venues dans cette rue ?", "Vingt", "Dix", "Douze"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Deux places à gagner sur les ondes",
+      "texte": "Sur Radio Ville, offrez une belle surprise à votre meilleur ami. Nous avons deux places pour le match de hockey de samedi ! Pour gagner, téléphonez au studio avant cinq heures et dites le prénom de votre invité à l’antenne. Les billets seront envoyés par courriel.",
+      "questions": [
+        ["Combien de places peut-on gagner ?", "Deux", "Trois", "Quatre"],
+        ["Quel sport va-t-on voir ?", "Hockey", "Tennis", "Football"],
+        ["Quand a lieu le match ?", "Samedi", "Dimanche", "Lundi"],
+        ["Que faut-il dire à la radio ?", "Le prénom de votre invité", "Votre adresse", "Le nom de votre club"],
+        ["Comment reçoit-on les billets ?", "Par courriel", "Par la poste", "Au guichet"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Nos repas du premier dimanche",
+      "texte": "Chaque premier dimanche du mois, nous invitons une nouvelle famille à la maison. Mon mari prépare un plat de son pays, le Maroc. Les invités peuvent apporter un dessert. Après le repas, les enfants choisissent une chanson pour faire danser les parents.",
+      "questions": [
+        ["Quel jour la famille reçoit-elle ?", "Dimanche", "Jeudi", "Samedi"],
+        ["Qui les parents invitent-ils ?", "Une nouvelle famille", "Un ami", "Le professeur"],
+        ["De quel pays vient le plat ?", "Le Maroc", "La Suisse", "La France"],
+        ["Que peuvent apporter les invités ?", "Un dessert", "Du pain", "Une salade"],
+        ["Que choisissent les enfants après le repas ?", "Une chanson", "Un livre", "Un jeu"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Le concert que j’ai presque manqué",
+      "texte": "Ce matin, j’ai trouvé une invitation dans la poche de mon manteau. Le concert de ma sœur, c’était aujourd’hui ! J’ai vite pris le bus et je suis arrivée à la dernière minute. Au premier rang, ma sœur avait gardé une place pour moi.",
+      "questions": [
+        ["Où était l’invitation ?", "Dans la poche de mon manteau", "Sur la table", "Dans le sac"],
+        ["Qui donnait un concert ?", "Sœur", "Frère", "Cousine"],
+        ["Quel jour avait lieu le concert ?", "Aujourd’hui", "Hier", "Lundi dernier"],
+        ["Quel transport a-t-elle pris ?", "Le bus", "Le train", "Le taxi"],
+        ["Où était la place réservée ?", "Au premier rang", "Au balcon", "Au fond"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Une invitation en deux langues",
+      "texte": "À mon mariage, mes parents parlaient seulement portugais. Les parents de mon mari parlaient français. Nous avons donc fait une invitation en deux langues. À gauche, le texte en français, à droite, le même texte en portugais. Mon frère a dessiné une alliance en haut.",
+      "questions": [
+        ["Quelle fête est présentée ?", "Mariage", "Naissance", "Anniversaire"],
+        ["Quelle langue parlent les parents de la personne qui raconte ?", "Portugais", "Italien", "Espagnol"],
+        ["Combien de langues trouve-t-on sur la carte ?", "Deux", "Trois", "Quatre"],
+        ["Où est le texte en français ?", "À gauche", "Au milieu", "En bas"],
+        ["Que voit-on en haut ?", "Une alliance", "Une fleur", "Un cœur"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Les places de notre chorale",
+      "texte": "Je chante dans la chorale de l’école. Pour notre concert d’hiver, chaque élève reçoit trois invitations. Je vais inviter mon père, ma tante et mon voisin. Mon voisin joue du piano et il nous aide à répéter tous les mercredis.",
+      "questions": [
+        ["Où chante la personne ?", "Dans la chorale de l’école", "Dans un restaurant", "À la radio"],
+        ["En quelle saison aura lieu le concert ?", "Hiver", "Été", "Printemps"],
+        ["Combien d’invitations reçoit un élève ?", "Trois", "Cinq", "Deux"],
+        ["Qui aide la chorale ?", "Voisin", "Professeur", "Frère"],
+        ["De quel instrument joue-t-il ?", "Piano", "Violon", "Tambour"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Une réponse pour le mauvais groupe",
+      "texte": "Hier, ma cousine m’a invitée à son anniversaire dans un restaurant italien. J’ai répondu oui dans notre groupe de sport, au lieu du groupe de la famille ! L’entraîneur m’a appelée pour savoir qui venait. J’ai expliqué mon erreur et tout le monde a ri.",
+      "questions": [
+        ["Qui a envoyé l’invitation ?", "Cousine", "Amie", "Voisine"],
+        ["Où est prévue la fête ?", "Dans un restaurant italien", "Dans une salle", "Au parc"],
+        ["Quelle a été la réponse ?", "Oui", "Peut-être", "Non"],
+        ["Quel groupe a reçu la réponse par erreur ?", "Groupe de sport", "Groupe de musique", "Groupe de classe"],
+        ["Qui a téléphoné ensuite ?", "L’entraîneur", "Le professeur", "Le serveur"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Inviter sans donner mon adresse",
+      "texte": "Pour ma fête, mes invités arrivent en train de plusieurs villes. Mon chalet est difficile à trouver. Alors, sur les invitations, je donne rendez-vous devant la gare à quinze heures. Je vais attendre mes amis avec un parapluie jaune pour qu’ils me voient de loin.",
+      "questions": [
+        ["Comment arrivent les invités ?", "En train", "En bus", "À pied"],
+        ["Quel bâtiment est difficile à trouver ?", "Chalet", "Hôtel", "École"],
+        ["Où les invités ont-ils rendez-vous ?", "Devant la gare", "Sur la place", "Près du pont"],
+        ["À quelle heure se retrouvent-ils ?", "Quinze heures", "Seize heures", "Dix heures"],
+        ["Comment vont-ils reconnaître leur ami ?", "Un parapluie jaune", "Un drapeau rouge", "Un bonnet bleu"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Un dîner plus tard que prévu",
+      "texte": "Mon voisin Alain m’a invité à manger à sept heures. Mais à six heures, mon patron m’a demandé de rester un peu plus longtemps au magasin. J’ai prévenu Alain par téléphone. Il m’a attendu jusqu’à huit heures pour partager une fondue.",
+      "questions": [
+        ["Qui a proposé le repas ?", "Alain", "Paul", "Jules"],
+        ["Quelle était l’heure prévue ?", "Sept heures", "Neuf heures", "Dix heures"],
+        ["Pourquoi la personne arrive-t-elle plus tard ?", "Rester un peu plus longtemps au magasin", "Prendre un autre bus", "Faire les courses"],
+        ["Comment a-t-elle prévenu son voisin ?", "Par téléphone", "Par courriel", "Par lettre"],
+        ["Quel plat partagent les voisins ?", "Une fondue", "Une soupe", "Une raclette"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Un parrain pour les nouveaux membres",
+      "texte": "Dans notre club de marche, chaque nouveau membre reçoit une invitation de son parrain. Le parrain propose une promenade facile le samedi matin. Le premier rendez-vous a lieu au café du village. On fait connaissance et on choisit ensemble le chemin pour la journée.",
+      "questions": [
+        ["Quel type de club est présenté ?", "Club de marche", "Club de natation", "Club de lecture"],
+        ["Qui reçoit une invitation ?", "Chaque nouveau membre", "Le directeur", "Toute la famille"],
+        ["Quel jour a lieu la promenade ?", "Samedi", "Vendredi", "Dimanche"],
+        ["Où a lieu la première rencontre ?", "Au café du village", "À la gare", "Dans la forêt"],
+        ["Que choisit-on ensemble ?", "Le chemin", "Le menu", "Le prix"]
+      ]
     }
   ],
   "buffet": [
@@ -1436,6 +1724,378 @@
           "On sert une petite part",
           "On prépare un sandwich"
         ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le petit déjeuner des voyageurs",
+      "texte": "Avant de prendre votre train, passez au buffet de la gare. Entre six heures et neuf heures, une boisson chaude, un croissant et un fruit vous attendent pour sept francs. Choisissez votre fruit dans la corbeille près de la caisse. Vous pouvez aussi tout emporter !",
+      "questions": [
+        ["Où se trouve le buffet ?", "Gare", "École", "Musée"],
+        ["À quelle heure commence l’offre ?", "Six heures", "Sept heures", "Dix heures"],
+        ["Que reçoit-on avec le fruit et la boisson ?", "Un croissant", "Un sandwich", "Un gâteau"],
+        ["Combien coûte la formule ?", "Sept francs", "Douze francs", "Cinq francs"],
+        ["Où est la corbeille ?", "Près de la caisse", "Sur le comptoir", "Sous la table"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le tour du monde dans votre assiette",
+      "texte": "Vendredi midi, faites le tour du monde au restaurant du Parc ! Au buffet, goûtez la soupe de courge de Suisse, le riz au citron de l’Inde et les petits biscuits du Portugal. Vous payez une fois et vous pouvez revenir vous servir.",
+      "questions": [
+        ["Quel jour est proposé ce repas ?", "Vendredi", "Lundi", "Dimanche"],
+        ["Où peut-on manger ?", "Au restaurant du Parc", "À l’hôtel du Lac", "Au café de la Place"],
+        ["Quel plat vient de Suisse ?", "La soupe de courge", "La tarte aux pommes", "Le fromage"],
+        ["Quel fruit donne son goût au riz ?", "Citron", "Poulet", "Poisson"],
+        ["Combien de fois paie-t-on ?", "Une fois", "Deux fois", "Trois fois"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le coin des desserts sans lait",
+      "texte": "Vous cherchez un buffet de desserts sans lait ? La pâtisserie du Pont propose des salades de fruits, des sorbets à la fraise et de petits gâteaux aux noix. Venez goûter nos spécialités samedi à la boutique. Pour cinq desserts achetés, le sixième est offert !",
+      "questions": [
+        ["Quel ingrédient est absent des desserts ?", "Lait", "Sucre", "Farine"],
+        ["À quoi sont les sorbets ?", "À la fraise", "À la pomme", "Au chocolat"],
+        ["Que met-on dans les petits gâteaux ?", "Noix", "Poires", "Amandes"],
+        ["Quel jour peut-on venir goûter ?", "Samedi", "Jeudi", "Mardi"],
+        ["Combien de desserts faut-il acheter pour en recevoir un de plus ?", "Cinq", "Trois", "Quatre"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les tables du pique-nique",
+      "texte": "Vous n’avez pas assez de tables pour votre buffet ? La maison Martin loue des tables et des bancs en bois. Nous livrons le matériel dans votre jardin le vendredi et nous revenons le lundi. Les nappes blanches sont comprises dans le prix. Appelez-nous pour réserver !",
+      "questions": [
+        ["Que peut-on louer avec les tables ?", "Des bancs", "Des chaises", "Des parasols"],
+        ["En quoi sont les meubles ?", "En bois", "En métal", "En plastique"],
+        ["Quand arrive le matériel ?", "Le vendredi", "Le samedi", "Le jeudi"],
+        ["Que reçoit-on avec les meubles ?", "Les nappes blanches", "Les assiettes", "Les verres"],
+        ["Quel jour la maison Martin reprend-elle le matériel ?", "Le lundi", "Le mardi", "Le dimanche"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les deux côtés du buffet",
+      "texte": "Pour servir tout le monde plus vite, faites deux files. Les personnes qui prennent de la viande passent à droite. Le menu végétarien est à gauche. À la fin du buffet, montrez votre ticket à Clara, puis prenez une serviette et vos couverts.",
+      "questions": [
+        ["Combien de files faut-il faire ?", "Deux", "Trois", "Cinq"],
+        ["De quel côté trouve-t-on la viande ?", "À droite", "Au milieu", "Au fond"],
+        ["Quel menu est à gauche ?", "Le menu végétarien", "Le menu enfant", "Le menu de la semaine"],
+        ["Que faut-il montrer à Clara ?", "Votre ticket", "Votre carte bancaire", "Votre téléphone"],
+        ["Que prend-on avec ses couverts ?", "Une serviette", "Une assiette", "Une bouteille"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Un nom devant chaque plat",
+      "texte": "Avant l’arrivée des invités, pliez les petites cartes en deux. Sur chaque carte, écrivez le nom du plat en grandes lettres. En dessous, ajoutez la liste des ingrédients. Posez les cartes devant les plats. Si vous avez un doute, demandez au cuisinier.",
+      "questions": [
+        ["Que faut-il plier ?", "Les petites cartes", "Les nappes", "Les serviettes"],
+        ["Quelle information écrire en grandes lettres ?", "Le nom du plat", "Le prix", "La date"],
+        ["Que faut-il ajouter en dessous ?", "La liste des ingrédients", "Le temps de cuisson", "Le numéro de la table"],
+        ["Où poser les cartes ?", "Devant les plats", "À l’entrée", "Au milieu de la salle"],
+        ["Qui peut répondre aux questions ?", "Cuisinier", "Directeur", "Client"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les boissons froides du tournoi",
+      "texte": "Remplissez deux grands pichets d’eau et ajoutez des tranches de citron. Pour le thé froid, utilisez le pichet rouge. Mettez les verres à côté des boissons, près du terrain. Au premier arrêt de jeu, apportez de l’eau aux deux équipes.",
+      "questions": [
+        ["Combien de pichets d’eau faut-il préparer ?", "Deux", "Trois", "Quatre"],
+        ["Quel fruit ajouter à l’eau ?", "Citron", "Pomme", "Orange"],
+        ["Quel récipient utiliser pour le thé ?", "Le pichet rouge", "La bouteille verte", "La carafe bleue"],
+        ["Où placer les verres ?", "À côté des boissons", "À la caisse", "Sur les bancs"],
+        ["Quand apporter l’eau aux équipes ?", "Au premier arrêt de jeu", "À la fin du match", "Avant le départ"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Bien séparer les restes à la cantine",
+      "texte": "Après le repas, rapportez votre plateau au chariot. Mettez les restes de nourriture dans le seau vert. Les serviettes en papier vont dans la poubelle grise. Posez les verres dans le panier du haut et laissez les assiettes sur le plateau.",
+      "questions": [
+        ["Que rapporter au chariot ?", "Votre plateau", "Votre chaise", "Votre sac"],
+        ["Où jeter les restes de nourriture ?", "Dans le seau vert", "Dans le carton", "À la cuisine"],
+        ["Où jeter les serviettes ?", "Dans la poubelle grise", "Sous la table", "Dans le tiroir"],
+        ["Où poser les verres ?", "Dans le panier du haut", "À côté de la porte", "Sur une étagère"],
+        ["Que faut-il laisser sur le plateau ?", "Les assiettes", "Les tasses", "Les bols"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Une brochette de fruits pour chacun",
+      "texte": "Pour le buffet des enfants, préparez une brochette par personne. Commencez par un morceau de melon. Ajoutez une fraise, puis un morceau de banane. Terminez avec un autre morceau de melon. Rangez les brochettes sur le plat jaune, près des jus de fruits.",
+      "questions": [
+        ["Pour qui prépare-t-on ces fruits ?", "Enfants", "Clients de l’hôtel", "Professeurs"],
+        ["Combien de brochettes préparer par personne ?", "Une brochette", "Deux brochettes", "Trois brochettes"],
+        ["Quel fruit est au début et à la fin ?", "Melon", "Pomme", "Ananas"],
+        ["Quel fruit vient après la fraise ?", "Banane", "Poire", "Citron"],
+        ["Où mettre les brochettes ?", "Sur le plat jaune", "Dans un verre", "Dans la boîte"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Préparer son bol de salade",
+      "texte": "Prenez un bol en bois au début du buffet. Choisissez quatre légumes et ajoutez un œuf si vous voulez. Servez-vous avec les pinces, une par plat. Pour la sauce, allez à la petite table près de la fenêtre. Puis passez à la caisse.",
+      "questions": [
+        ["Quel récipient faut-il prendre ?", "Un bol en bois", "Un verre", "Une assiette"],
+        ["Combien de légumes choisir ?", "Quatre", "Trois", "Deux"],
+        ["Que peut-on ajouter ?", "Un œuf", "Un gâteau", "Du pain"],
+        ["Avec quoi faut-il se servir ?", "Les pinces", "Les doigts", "Les couteaux"],
+        ["Où se trouve la table des sauces ?", "Près de la fenêtre", "Derrière le mur", "Devant la porte"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La première tournée de soupe",
+      "texte": "Les bénévoles, écoutez bien. Pour la première tournée, préparez dix bols de soupe. Ajoutez une cuillère à côté de chaque bol et une tranche de pain. Servez d’abord les personnes assises au fond de la salle. Gardez la deuxième marmite au chaud.",
+      "questions": [
+        ["À qui parle-t-on ?", "Les bénévoles", "Les clients", "Les directeurs"],
+        ["Combien de bols faut-il préparer ?", "Dix", "Huit", "Six"],
+        ["Quel couvert faut-il poser ?", "Une cuillère", "Une fourchette", "Un couteau"],
+        ["Que sert-on avec la soupe ?", "Une tranche de pain", "Une pomme", "Une part de gâteau"],
+        ["Où servir la soupe en premier ?", "Au fond de la salle", "Dans le jardin", "Près du buffet"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La pause des musiciens",
+      "texte": "Musiciens et musiciennes, pendant la pause, un buffet vous attend dans la cour du théâtre. Les sandwichs au fromage sont sous les parasols. Une bouteille d’eau est prévue pour chaque personne. Le deuxième concert commence dans trente minutes. Bon appétit !",
+      "questions": [
+        ["À qui est destiné le buffet ?", "Musiciens", "Spectateurs", "Enfants"],
+        ["Où se trouve le buffet ?", "Dans la cour du théâtre", "Sur la scène", "Dans le parc"],
+        ["Que trouve-t-on dans les sandwichs ?", "Fromage", "Poulet", "Tomate"],
+        ["Quelle boisson est prévue ?", "Eau", "Jus de fruit", "Limonade"],
+        ["Quand reprend la musique ?", "Dans trente minutes", "Dans une heure", "Dans dix minutes"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Un buffet canadien à la salle des fêtes",
+      "texte": "Samedi, le club de lecture organise un buffet canadien à la salle des fêtes. Chacun apporte un plat à partager. Pour l’instant, nous avons assez de desserts et de pain. Il nous manque surtout des salades. Merci de prévenir Léa par téléphone avant jeudi.",
+      "questions": [
+        ["Quel club organise le buffet ?", "Club de lecture", "Club de football", "Club de danse"],
+        ["Quel jour se retrouve-t-on ?", "Samedi", "Vendredi", "Mardi"],
+        ["Que doit apporter chaque personne ?", "Un plat à partager", "Une chaise", "Une nappe"],
+        ["Qu’est-ce qui manque surtout ?", "Des salades", "Des boissons", "Du fromage"],
+        ["Qui faut-il prévenir ?", "Léa", "Anna", "Jade"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Les nouvelles heures du petit déjeuner",
+      "texte": "Chers clients de l’hôtel, dès demain, le buffet du petit déjeuner ouvre à six heures au lieu de sept heures. Nous servons aussi des œufs chauds sur demande. Pour les familles, des chaises hautes sont disponibles à l’entrée du restaurant. Le prix reste le même.",
+      "questions": [
+        ["Où entend-on l’annonce ?", "Hôtel", "Gare", "Camping"],
+        ["Quand commence le changement ?", "Demain", "Samedi", "Lundi"],
+        ["Quelle est la nouvelle heure d’ouverture ?", "Six heures", "Huit heures", "Neuf heures"],
+        ["Que peut-on demander en plus ?", "Des œufs chauds", "Des croissants", "Des crêpes"],
+        ["Où trouver les chaises hautes ?", "À l’entrée du restaurant", "Près des fenêtres", "Dans le jardin"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Les dernières parts de tartes",
+      "texte": "Le buffet de la fête du village ferme dans quinze minutes. Il reste des parts de tarte aux abricots et des petits pains au chocolat. Vous pouvez les emporter dans un sac en papier. Avec l’argent de la vente, nous achetons des livres pour l’école.",
+      "questions": [
+        ["Quand ferme le buffet ?", "Dans quinze minutes", "Dans deux heures", "À minuit"],
+        ["Quel fruit y a-t-il sur la tarte ?", "Abricots", "Pommes", "Poires"],
+        ["Que peut-on aussi acheter ?", "Des petits pains au chocolat", "Des biscuits", "Des sandwichs"],
+        ["Dans quoi emporter ses achats ?", "Un sac en papier", "Une boîte en verre", "Un panier"],
+        ["Que va-t-on acheter pour l’école ?", "Des livres", "Des jeux", "Des crayons"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le goûter sans plastique",
+      "texte": "Pour le goûter de notre école, pensez à prendre votre tasse de la maison. Cette année, il n’y a plus de gobelets en plastique. Le thé est gratuit pour tout le monde. Les parents de la classe de Nadia tiennent le stand des gâteaux. Rendez-vous à seize heures !",
+      "questions": [
+        ["Quel repas organise l’école ?", "Le goûter", "Le dîner", "Le petit déjeuner"],
+        ["Quel objet apporter ?", "Votre tasse", "Votre assiette", "Votre cuillère"],
+        ["Quelle boisson est gratuite ?", "Le thé", "Le café", "Le chocolat"],
+        ["Qui tient le stand des gâteaux ?", "Les parents", "Les élèves", "Les professeurs"],
+        ["À quelle heure se retrouve-t-on ?", "Seize heures", "Quinze heures", "Quatorze heures"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le plateau réservé aux juges",
+      "texte": "Un message aux participants du concours de cuisine. Gardez une petite part de votre plat pour les juges. Posez-la sur le plateau gris avec votre numéro. Les visiteurs peuvent goûter le reste sur la grande table à partir de midi. Le résultat sera annoncé à deux heures.",
+      "questions": [
+        ["Quel événement est organisé ?", "Concours de cuisine", "Concours de musique", "Concours de danse"],
+        ["Pour qui faut-il garder une petite part ?", "Les juges", "Les enfants", "Les bénévoles"],
+        ["Où la déposer ?", "Sur le plateau gris", "Sur la table rouge", "Dans le panier"],
+        ["À partir de quand les visiteurs peuvent-ils goûter ?", "Midi", "Onze heures", "Une heure"],
+        ["Quand donne-t-on le résultat ?", "À deux heures", "À quatre heures", "À six heures"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La recette du jour pour le buffet",
+      "texte": "Il est onze heures sur Radio Cuisine. Pour votre buffet de ce soir, préparez des tartines au fromage frais. Coupez une baguette en fines tranches, ajoutez le fromage et décorez chaque tartine avec une rondelle de concombre. Une baguette suffit pour six personnes !",
+      "questions": [
+        ["Quelle heure est-il à la radio ?", "Onze heures", "Midi", "Neuf heures"],
+        ["Quand aura lieu le buffet ?", "Ce soir", "Demain matin", "Dimanche midi"],
+        ["Quel pain faut-il couper ?", "Une baguette", "Un pain de seigle", "Un petit pain"],
+        ["Quel légume décore les tartines ?", "Concombre", "Tomate", "Carotte"],
+        ["Combien de personnes peuvent en manger avec une baguette ?", "Six", "Deux", "Dix"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Une cantine sans gaspillage",
+      "texte": "Ce jeudi sur Radio École, nous visitons une cantine à Delémont. Ici, les élèves choisissent la taille de leur assiette. Les plus petites sont vertes, les grandes sont bleues. On peut se servir deux fois. Résultat, à la fin du repas, on jette moins de nourriture !",
+      "questions": [
+        ["Quel jour est diffusé le reportage ?", "Jeudi", "Vendredi", "Samedi"],
+        ["Dans quelle ville sommes-nous ?", "Delémont", "Neuchâtel", "Sion"],
+        ["Quel objet choisissent les élèves ?", "Assiette", "Verre", "Plateau"],
+        ["De quelle couleur sont les petites assiettes ?", "Vertes", "Jaunes", "Blanches"],
+        ["Combien de fois peut-on se servir ?", "Deux fois", "Trois fois", "Une fois"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le tour des fromages suisses",
+      "texte": "C’est l’heure du fromage sur Radio Terroir. Sur le buffet du marché, voici trois fromages suisses. Je commence avec un petit morceau de gruyère. À côté, le vendeur coupe du pain de seigle. Pour finir, il me propose un verre de jus de pomme.",
+      "questions": [
+        ["Où est le buffet ?", "Marché", "Musée", "Hôtel"],
+        ["Combien de fromages sont présentés ?", "Trois", "Quatre", "Cinq"],
+        ["Quel fromage est goûté en premier ?", "Gruyère", "Raclette", "Emmental"],
+        ["Quelle sorte de pain coupe le vendeur ?", "Pain de seigle", "Pain aux noix", "Pain blanc"],
+        ["Quelle boisson est proposée ?", "Jus de pomme", "Eau gazeuse", "Thé froid"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Un buffet pour la bonne cause",
+      "texte": "Nous sommes en direct du stade pour la course du cœur. Derrière moi, vingt bénévoles préparent des sandwichs au poulet. Chaque sandwich coûte quatre francs. À la fin de la journée, l’argent ira à l’hôpital des enfants. Les premiers coureurs arrivent déjà !",
+      "questions": [
+        ["D’où vient le reportage ?", "Stade", "Parc", "Jardin"],
+        ["Combien de bénévoles préparent la nourriture ?", "Vingt", "Douze", "Dix"],
+        ["Que mettent-ils dans les sandwichs ?", "Poulet", "Fromage", "Œufs"],
+        ["Combien coûte un sandwich ?", "Quatre francs", "Six francs", "Cinq francs"],
+        ["Qui va recevoir l’argent ?", "L’hôpital des enfants", "Le club de sport", "La ville"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Un petit déjeuner à la ferme",
+      "texte": "Sur Radio Campagne, suivez-nous à la ferme des Prés. Il est neuf heures et le buffet du premier août est déjà prêt. Au centre de la table, une tresse géante de deux mètres ! Les visiteurs boivent du lait frais et regardent les vaches depuis la terrasse.",
+      "questions": [
+        ["Où se déroule le reportage ?", "À la ferme", "Au restaurant", "À la gare"],
+        ["Quelle est la date du buffet ?", "Premier août", "Premier mai", "Premier avril"],
+        ["Que voit-on au centre de la table ?", "Une tresse géante", "Un panier de fruits", "Un bouquet"],
+        ["Combien mesure-t-elle ?", "Deux mètres", "Un mètre", "Trois mètres"],
+        ["Que boivent les visiteurs ?", "Du lait frais", "Du jus de raisin", "De l’eau"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le verre qui revient",
+      "texte": "Sur Radio Planète, notre idée pour les fêtes d’été, c’est le verre qu’on rapporte. Au premier passage au buffet, vous payez deux francs pour le verre. Vous le gardez toute la soirée. À la fin, rapportez-le au stand et on vous rend les deux francs.",
+      "questions": [
+        ["Pour quelle saison est cette idée ?", "Été", "Automne", "Hiver"],
+        ["Quel objet réutilise-t-on ?", "Le verre", "La fourchette", "L’assiette"],
+        ["Combien paie-t-on pour cet objet ?", "Deux francs", "Un franc", "Trois francs"],
+        ["Combien de temps le garde-t-on ?", "Toute la soirée", "Dix minutes", "Une semaine"],
+        ["Où faut-il le rapporter ?", "Au stand", "À la maison", "À la banque"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le buffet des vacances à la mer",
+      "texte": "Dans notre émission de voyage, nous sommes ce matin au bord de la mer. Au petit déjeuner de l’hôtel, on peut choisir des fruits, des œufs ou même du poisson. Notre journaliste Paul préfère les tartines de confiture. Il en prend trois avec son café !",
+      "questions": [
+        ["Où se trouve l’équipe de la radio ?", "Au bord de la mer", "En montagne", "Dans la forêt"],
+        ["À quel moment se passe le reportage ?", "Ce matin", "Ce soir", "À midi"],
+        ["Quel aliment est proposé avec les fruits et les œufs ?", "Poisson", "Poulet", "Fromage"],
+        ["Que préfère Paul ?", "Les tartines de confiture", "Les gâteaux au chocolat", "Les crêpes"],
+        ["Combien en mange-t-il ?", "Trois", "Deux", "Quatre"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le plat préféré des lecteurs",
+      "texte": "Bienvenue sur Radio Livre. Au salon de la bande dessinée, le buffet propose des plats des histoires pour enfants. Les lecteurs ont choisi leur dessert préféré. C’est le gâteau au miel du petit ours ! La recette est à la page douze du programme.",
+      "questions": [
+        ["Quel événement accueille le buffet ?", "Salon de la bande dessinée", "Marché de printemps", "Festival de musique"],
+        ["Qui choisit le dessert préféré ?", "Les lecteurs", "Les cuisiniers", "Les vendeurs"],
+        ["Quel ingrédient donne son goût au gâteau ?", "Miel", "Citron", "Chocolat"],
+        ["Quel animal est dans l’histoire ?", "Ours", "Renard", "Lapin"],
+        ["À quelle page trouve-t-on la recette ?", "Douze", "Neuf", "Dix"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Une cheffe derrière les fourneaux",
+      "texte": "Sur les ondes de Radio Midi, voici notre invitée, Aïcha. Cette cheffe prépare chaque jour le buffet d’une grande entreprise. Son équipe commence à six heures du matin. Aujourd’hui, cent personnes ont choisi son plat de pâtes aux légumes. Elle va nous expliquer sa recette.",
+      "questions": [
+        ["Qui est l’invitée ?", "Aïcha", "Sarah", "Martine"],
+        ["Où sert-elle ses plats ?", "Entreprise", "Hôpital", "Restaurant"],
+        ["Quand son équipe commence-t-elle ?", "Six heures", "Huit heures", "Cinq heures"],
+        ["Combien de personnes ont choisi le plat ?", "Cent", "Trente", "Quarante"],
+        ["Avec quoi sont servies les pâtes ?", "Légumes", "Champignons", "Poulet"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Mon métier à la gare",
+      "texte": "Je travaille au buffet de la gare de Martigny. Le matin, je prépare les sandwichs et mon collègue fait le café. À midi, nous servons un plat chaud. Pour les voyageurs pressés, nous avons des sacs avec un repas froid, une pomme et une bouteille d’eau.",
+      "questions": [
+        ["Dans quelle ville travaille cette personne ?", "Martigny", "Vevey", "Zurich"],
+        ["Qui fait le café ?", "Collègue", "Directeur", "Client"],
+        ["Quand peut-on manger chaud ?", "À midi", "Le soir", "À dix heures"],
+        ["Pour qui prépare-t-on les sacs ?", "Les voyageurs pressés", "Les enfants", "Les conducteurs"],
+        ["Quel fruit y a-t-il dans le sac ?", "Une pomme", "Une orange", "Une poire"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Les deux saladiers identiques",
+      "texte": "Dimanche, au buffet de ma sœur, il y avait deux grands saladiers blancs. J’ai pris une cuillère de riz pour manger avec mon poulet. Quelle surprise ! C’était du riz au lait avec du sucre. Mon frère a trouvé la salade de riz sur l’autre table.",
+      "questions": [
+        ["Qui organisait le buffet ?", "Sœur", "Mère", "Cousine"],
+        ["De quelle couleur étaient les saladiers ?", "Blancs", "Verts", "Rouges"],
+        ["Que mangeait la personne avec son riz ?", "Poulet", "Poisson", "Veau"],
+        ["Qu’y a-t-il avec le riz et le lait ?", "Sucre", "Miel", "Chocolat"],
+        ["Où était la salade de riz ?", "Sur l’autre table", "Dans la cuisine", "Sous le comptoir"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Un buffet à ma hauteur",
+      "texte": "Je me déplace en fauteuil roulant. Dans ma nouvelle cantine, le buffet est bas. Je vois tous les plats et je peux me servir sans aide. Les couverts sont dans un tiroir sous le pain. Pour moi, le plus pratique, c’est la grande table sans bancs.",
+      "questions": [
+        ["Comment se déplace la personne ?", "En fauteuil roulant", "À vélo", "Avec une canne"],
+        ["Comment est le buffet ?", "Bas", "Haut", "Éloigné"],
+        ["Comment cette personne se sert-elle ?", "Sans aide", "Avec un ami", "Avec le serveur"],
+        ["Où sont les couverts ?", "Dans un tiroir", "Sur le mur", "Sous la table"],
+        ["Quel meuble trouve-t-elle pratique ?", "La grande table", "Le petit banc", "La chaise"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "C’est moi qui fais les courses",
+      "texte": "Nous sommes huit à l’atelier de peinture. Chacun prépare le buffet du vendredi à son tour. Cette fois, c’est moi qui fais les courses. J’ai vingt francs pour le pain, le fromage et les fruits. Le jus de raisin vient du jardin de mon amie Louise.",
+      "questions": [
+        ["Combien de personnes sont à l’atelier ?", "Huit", "Dix", "Six"],
+        ["Quelle activité font-elles ?", "Peinture", "Cuisine", "Musique"],
+        ["Quel jour partagent-elles un buffet ?", "Vendredi", "Samedi", "Jeudi"],
+        ["Combien peut-on dépenser ?", "Vingt francs", "Douze francs", "Trente francs"],
+        ["D’où vient le jus de raisin ?", "Du jardin", "Du magasin", "Du marché"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Des assiettes pour tout le monde",
+      "texte": "Hier, j’ai préparé un buffet pour douze amis. Au dernier moment, trois voisins sont aussi venus. Il manquait des assiettes. Ma voisine du dessus a apporté son service bleu. Pour la remercier, je lui ai donné une part de gâteau aux noix.",
+      "questions": [
+        ["Combien d’amis étaient prévus ?", "Douze", "Huit", "Quinze"],
+        ["Qui arrive en plus ?", "Trois voisins", "Deux cousins", "Une famille"],
+        ["Qu’est-ce qui manque ?", "Des assiettes", "Des verres", "Des cuillères"],
+        ["De quelle couleur est le service de la voisine ?", "Bleu", "Rouge", "Jaune"],
+        ["Que reçoit-elle pour son aide ?", "Une part de gâteau", "Un bouquet", "Une boîte de chocolats"]
       ]
     }
   ]

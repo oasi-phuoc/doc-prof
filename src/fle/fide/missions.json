@@ -266,7 +266,12 @@
       "scenes": ["Sam sort du cinéma avec deux billets.","Au café, Sam invite Nora. Elle doit travailler ce soir.","Nora ouvre son agenda. Ils choisissent une autre date.","Le lendemain, Sam et Nora rient devant le film."],
       "firstClue": "Sam est seul devant le cinéma avec deux billets.",
       "transferAlt": "Une femme présente son amie. L’hôte montre une chaise à la table du jardin."},
-    {"id": "atelier-a1-l03-3", "title": "Vérifier si un accompagnant peut venir", "question": "Puis-je venir avec une amie ?", "answer": "Oui, une personne de plus", "alternative": "Deux personnes de plus", "detail": "Il reste une place"},
+    {"id": "atelier-a1-l03-3", "title": "Vérifier si un accompagnant peut venir", "question": "Puis-je venir avec une amie ?", "answer": "Oui, une personne de plus", "alternative": "Deux personnes de plus", "detail": "Il reste une place",
+      "speakers": ["Yara","Alex"],
+      "exchange": ["Bonjour Alex ! J’ai une question pour le repas dans le jardin. Puis-je venir avec une amie ?","Deux personnes de plus ? Je n’ai pas assez de chaises !","Non, juste une amie. Elle s’appelle Jade.","Oui, une personne de plus, c’est possible. Il reste une place à côté de toi.","Merci ! Je vais lui téléphoner. Elle apporte quelque chose ?","Du pain, si elle veut. Je prépare la salade.","Très bien. Elle arrive à quelle heure ?","À midi. Je vais chercher une assiette."],
+      "scenes": ["Devant le jardin, Yara lit le message de son amie Jade.","Yara demande à Alex si Jade peut venir. Il vérifie les places à table.","Yara téléphone à Jade. Alex ajoute une assiette.","À midi, Jade partage le repas et passe le pain à Alex."],
+      "firstClue": "Yara est encore devant le portail. Elle n’a pas parlé à Alex.",
+      "transferAlt": "Au parc, Tom tient une invitation. Léa lui montre la table près du lac."},
     {"id": "atelier-a1-l03-4", "title": "Écrire une invitation avec un lieu et une heure", "question": "Où se retrouve-t-on pour la fête ?", "answer": "Au parc à midi", "alternative": "Au café à midi", "detail": "La table est près du lac"},
     {"id": "atelier-a1-l03-5", "title": "Annuler une fête et prévenir les invités", "question": "Que dire aux invités ?", "answer": "La fête est annulée", "alternative": "La fête commence plus tôt", "detail": "La salle est fermée"}
   ],
