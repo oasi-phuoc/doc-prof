@@ -18,10 +18,11 @@ const firstIndex = {
   'a1-l03':40, buffet:40,
   adresse:37, logements:37, 'a1-l04':37,
   'a1-l05':33, reparateurs:33, pannes:33,
-  'a1-l06':40,
+  'a1-l06':40, qualites:40,
 }
 const topics = {
   'a1-l06':/immeuble|étage|ascenseur|palier|façade|hall|cave|digicode|entrée|garage|escalier|boîte aux lettres|boîtes aux lettres|appartement|volet|parking|couloir|portail|balcon|cour|logement|bâtiment|studio|cage|interphone|concierge|clés/iu,
+  qualites:/voisin|timide|timidité|sour|bonjour|patien|impatien|discr|calme|paix|silence|poli|génére|gentil|aide|bruit|merci|respect|colère|saluer|bavard|triste|réservé|solidaire|porte|salu/iu,
   pannes:/panne|humidité|répar|cass|bloqu|coinc|fuite|froid|goutte|coupure|grince|clignote|s’arrête|l’arrêt|s’éteint|ne .{1,26} (?:pas|plus)|plus d’eau|abîm|n’a pas sonné|bruit|pluie|problème|bouge|tombe|retarde|revient à zéro|reste éteinte|garde votre argent|mouillées|entends rien/iu,
   reparateurs:/répar|dépann|technicien|plomb|électric|chauffagiste|serrur|menuis|peint|maçon|cordonn|vitri|couvr|artisan|ouvri|couturi|horlog|carreleur|mécanicien/iu,
   'a1-l05':/appareil|machine|lave-linge|sèche-linge|lave-vaisselle|ventilateur|écran|télé|radio|réveil|micro-ondes|four|fer à repasser|mixeur|chauffe-eau|cafetière|bouilloire|grille-pain|congélateur|réfrigérateur|frigo|aspirateur|lampe|imprimante|tablette|ordinateur|robot|enceinte/iu,
