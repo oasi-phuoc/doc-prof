@@ -16,6 +16,7 @@ const units = [
   'a1-l16', 'billets', 'voiture', 'autocar',
   'a1-l17', 'bagages', 'formalites',
   'a1-l18', 'pension', 'chambre', 'paysages', 'meteo',
+  'a1-l19', 'a1-l20', 'musees', 'lieuxCulturels', 'artistes',
 ]
 const prompts = new Set(), models = new Set()
 for (const unit of units) {
@@ -49,3 +50,18 @@ for (const unit of units) {
   }
 }
 console.log(units.length, 'sous-thèmes A1,', prompts.size, 'versions avec corrigé')
+
+// Le seuil s'applique à chaque format de chaque sous-thème, sans compensation entre les leçons.
+const { courses } = load(root + '/src/grammaire/theory/fle/course')
+const { unitTitles } = get('dossier/parcours')
+const a1 = new Set(courses.filter(lesson => lesson.level === 'A1')
+  .flatMap(lesson => unitTitles('fle-' + lesson.id).map(([unit]) => unit)))
+assert.ok(a1.size >= 85)
+for (const unit of a1) {
+  const items = writtenChoices(unit, 'PE')
+  for (const format of ['situation', 'mail', 'sms']) {
+    const titles = items.filter(item => item.genre === format).map(item => item.title)
+    assert.ok(new Set(titles).size >= 10, unit + ' · ' + format)
+  }
+}
+console.log(a1.size, 'sous-thèmes A1 avec au moins 10 situations, 10 courriels et 10 messages')
