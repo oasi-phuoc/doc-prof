@@ -22,10 +22,10 @@ const shopping = ['a2-l01', 'achatA2', 'paiementA2']
 const legacy = {}
 for (const [keys, titles] of [
   [['menuVegetarienA2','a2-l11','saladeA2','coursesA2','a2-l17'], ['Cours de cuisine', 'Pique-nique', 'Faire un gâteau', 'Le repas entre amis', 'Au restaurant']],
-  [['poterieA2','a2-l12'], ['Jeu sur Instagram', 'Théâtre', 'Musée', 'Cours de guitare', 'Blog de l’école de musique', 'Activités', 'La fête de la ville', 'Au théâtre']],
+  [['poterieA2','a2-l12','creationA2'], ['Jeu sur Instagram', 'Théâtre', 'Musée', 'Cours de guitare', 'Blog de l’école de musique', 'Activités', 'La fête de la ville', 'Au théâtre']],
   [['a2-l13','sentierA2','a2-l14'], ['Cet été', 'Journée au ski', 'Vacances…', 'Pique-nique', 'Vacances', 'Le Nouvel An', 'À la montagne', 'Le vélo', 'Le voyage', 'À la montagne']],
   [['gardeA2','a2-l15','parcoursSanteA2','a2-l16','pauseA2','a2-l19'], ['Journée au ski', 'Aide', 'Nouvelles', 'Le sport', 'Le vélo', 'À la montagne']],
-  [['orientationA2','a2-l20','boulangerieA2','a2-l21','candidatureA2','a2-l22'], ['Présentation', 'Blog de l’école de musique', 'Garder des enfants', 'La fête de départ', 'Au restaurant', 'Le nouveau travail', 'Les études']],
+  [['orientationA2','a2-l20','boulangerieA2','a2-l21','candidatureA2','a2-l22','a2-l23'], ['Présentation', 'Blog de l’école de musique', 'Garder des enfants', 'La fête de départ', 'Au restaurant', 'Le nouveau travail', 'Les études']],
   [['venteLivresA2','a2-l09','collecteA2','a2-l10'], ['Devoir de géographie', 'Shopping', 'Aide', 'Garder des enfants', 'Ton cahier de mathématiques', 'Nouvelles', 'La sortie avec les enfants', 'Au magasin de vêtements']],
   [['livraisonA2','savA2'], ['Shopping', 'Au magasin de vêtements', 'L’anniversaire', 'La voiture']],
   [['autoA2','a2-l02','locationAutoA2','a2-l18'], ['La voiture', 'Le voyage', 'Le vélo', 'À la montagne', 'À la montagne']],
