@@ -13,6 +13,16 @@ Le Word contient la transcription enregistrée dans les banques, les consignes, 
 
 [Exemple Word téléchargé pendant le test navigateur](exemple-audio-questions.docx).
 
+## Voix provisoires FLE
+
+Dans `/audios`, filtrer par collection **FLE** et par type **À remplacer**. Le détail indique le moteur utilisé, la transcription et les réponses disponibles. Le lecteur de la fiche assemble automatiquement les deux écoutes des dialogues de mise en situation. Le MP3 du catalogue contient une seule prise.
+
+Les fichiers de `public/lib/audio/fle/provisoires` portent aussi la mention « À remplacer » et la cible ElevenLabs V4 dans leurs métadonnées. Le débit est déjà réglé à 70 %. Lire les fichiers à vitesse normale. Le profil prévu pour la reprise figure dans [le registre des prises](../../src/fle/voix-provisoires.json). Caroline est la voix féminine de référence. Chaque personnage conserve une voix distincte.
+
+Les prises locales utilisent Piper et Kokoro. Le modèle SIWIS s’appuie sur le [corpus SIWIS](https://datashare.is.ed.ac.uk/handle/10283/2353) sous licence CC BY 4.0. La quatrième voix de « L’affiche des métiers » utilise le [corpus UPMC Jessica](https://github.com/marytts/upmc-jessica-data) sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Les crédits figurent dans les MP3 concernés.
+
+Pour faire le point sans appeler de service externe, exécuter `node scripts/fle-voix.mjs`. La commande `node scripts/fle-voix.mjs --kind co --list` recense les textes sans piste. Le registre permet de retrouver les prises déjà disponibles à remplacer. Conserver les identifiants et les codes des QR imprimés lors des reprises.
+
 ## Données disponibles
 
 L’index du 27 novembre 2026 contient **9 079 fichiers audio** servis depuis `public/lib/audio`, répartis entre TCF, grammaire, vocabulaire, soutien français, syllabes et nombres. Il recense :

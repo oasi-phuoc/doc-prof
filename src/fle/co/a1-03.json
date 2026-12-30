@@ -2,7 +2,7 @@
   "descriptionLieu": [{
     "type": "Dialogue",
     "titre": "La cage est ouverte",
-    "texte": "Léa — Sami, tu vois mon oiseau ? Sa cage est ouverte !\nSami — Elle est où, la cage ?\nLéa — Sur la table, à gauche du livre.\nSami — Regarde sous la table ! Ton oiseau est là, entre les deux sacs.\nLéa — Merci ! Je le vois.",
+    "texte": "— Sami, tu vois mon oiseau ? Sa cage est ouverte !\n— Attends, Léa. Elle est où, la cage ?\n— Sur la table, à gauche du livre.\n— Regarde sous la table ! Ton oiseau est là, entre les deux sacs.\n— Merci, Sami ! Je le vois.",
     "questions": [
       ["Que cherche Léa ?", "Son oiseau", "Son livre", "Son sac"],
       ["Où est la cage ?", "Sur la table", "Dans le sac", "Sous la table"],
@@ -14,12 +14,12 @@
   "caractere": [{
     "type": "Dialogue",
     "titre": "Lire à deux",
-    "texte": "Nora — Je cherche quelqu’un pour lire à deux. Je lis lentement.\nLéo — Tu peux lire avec Amir. Il est très patient.\nNora — Ah oui ?\nLéo — Oui, il attend quand tu cherches un mot. Et il a de l’humour !\nNora — Merci, je vais lui parler après le cours.",
+    "texte": "— Léo, je cherche quelqu’un pour lire à deux. Je lis lentement.\n— Nora, tu peux lire avec Amir. Il est très patient.\n— Ah oui ?\n— Oui, il attend quand tu cherches un mot. Et il a de l’humour !\n— Merci, Léo. Je vais lui parler après le cours.",
     "questions": [
       ["Qui cherche un partenaire ?", "Nora", "Léo", "Amir"],
       ["Que veut faire Nora ?", "Lire", "Écrire", "Dessiner"],
       ["Qui propose de lire avec Amir ?", "Léo", "Nora", "Le professeur"],
-      ["Quelle qualité a Amir ?", "La patience", "La curiosité", "Le courage"],
+      ["Comment est Amir ?", "Patient", "Impatient", "Timide"],
       ["Quand Nora va-t-elle parler à Amir ?", "Après le cours", "Avant le cours", "Pendant la pause"]
     ]
   }],

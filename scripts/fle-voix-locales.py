@@ -138,6 +138,12 @@ def dialogue(text, voice, second, inverse, mixed, cast=None):
         words = words.replace("Maya", "Maïa").replace("Sofia ! Tu", "Sofia. Tu")
         words = words.replace("numéro un ?", "numéro 1 ?").replace("une blouse ?", "une blouze ?")
         if mixed:
+            words = re.sub(r"\bRui\b", "Rou-i", words).replace("Lopes", "Lopèsse")
+            words = re.sub(r"\bCarlos\b", "Carlosse", words)
+            words = words.replace("première fête à Sion", "première fête, à Sion")
+            words = words.replace("avec un S à la fin", "avec un, ès, à la fin")
+            words = words.replace("deux N ?", "deux, enne ?").replace("un seul N.", "un seul, enne.")
+            words = re.sub(r"\bAmir\b", "A mir", words)
             words = words.replace("Müller", "Mulère").replace("houmous", "houmousse")
             words = words.replace("Yasmin", "Yassmine")
             words = words.replace("Linh", "Line").replace("1950 Sion", "mille neuf cent cinquante, Sion")
