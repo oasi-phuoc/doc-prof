@@ -28,7 +28,10 @@ export function TrainingPage({face, correction, chapter, words, exerciseNumbers}
       }
       const personnalise = (face.unit==='a1-l02' || face.unit==='parente') && [4,7,8,14].includes(id)
         && Object.keys(face.options.practice?.edits ?? {}).length>0
-      const consigne = grammar && face.options.grammarRevision && !personnalise
+      const cadran = grammar && face.unit==='heureInvitation' && face.options.grammarRevision===2 &&
+        [4,7,16].includes(id) && !Object.keys(face.options.practice?.edits ?? {}).length
+      const consigne = cadran ? 'Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
+        : grammar && face.options.grammarRevision && !personnalise
         ? familyWorkshop(face.unit,id,face.options.grammarRevision)?.[1] : undefined
       const hints = stage < 8 && (help === 'guide' || (help !== 'autonome' && stage < 5))
       const props = {id, correction, draw:face.options.draw ?? 0, hints}

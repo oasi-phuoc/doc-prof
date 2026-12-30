@@ -29,7 +29,7 @@ export const previousFlePracticeBanks = [...data, ...additionalPractice].map<Gra
 function practiceBank(bank:GrammarBank, revision?:1|2): GrammarBank {
   if (bank.level !== 'A1' && bank.level !== 'A2') return bank
   const sheet = bank.activityId.split('-curriculum-fle-')[1]
-  const situations = bank.level === 'A2' ? a2Lesson(sheet,revision) : a1Lesson(sheet)
+  const situations = bank.level === 'A2' ? a2Lesson(sheet,revision) : a1Lesson(sheet,revision)
   if (!situations) throw Error('Série FLE introuvable • '+sheet)
   const prefix = 'fle-'+sheet+'-'+(situations.revision+1)
   return {
@@ -48,5 +48,5 @@ export const flePracticeBanks = previousFlePracticeBanks.map(bank=>practiceBank(
 export const archivedFlePracticeBanks = [
   ...previousFlePracticeBanks,
   ...previousFlePracticeBanks.flatMap((bank,i)=>
-    bank.level==='A2' && flePracticeBanks[i].revision.endsWith('-3') ? [practiceBank(bank,1)] : []),
+    (bank.level==='A2' || bank.level==='A1') && flePracticeBanks[i].revision.endsWith('-3') ? [practiceBank(bank,1)] : []),
 ]

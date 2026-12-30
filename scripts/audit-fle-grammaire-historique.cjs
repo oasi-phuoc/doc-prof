@@ -179,6 +179,8 @@ for(const [unit,id,label,next,why] of [
   ['fle-b1-l04','b1-l04-1/1','Relier deux informations avec dont','b1-l04-1/2','Dans la première version, la réponse était toujours « dont ». Contrôler aussi la suppression de « en » et des possessifs.'],
   ...['salsaA2','a2-l07'].map(unit=>[unit,unit+'/1','Ajouter y devant un verbe',unit+'/2','Récrire le groupe verbal en plaçant y au présent, à la forme négative, avant l’auxiliaire ou devant l’infinitif.']),
   ...['orientationA2','a2-l20'].map(unit=>[unit,unit+'/1','Ajouter en devant un verbe',unit+'/2','Reprendre le nom, placer en et restituer la quantité, y compris au singulier.']),
+  ['dateInvitation','dateInvitation/1','Distinguer le jour du mois ou de l’année','dateInvitation/2','Travailler la semaine et les jours. Employer le pour une date précise ou une habitude. Les mois ont leur propre série.'],
+  ['heureInvitation','heureInvitation/1','Choisir heure ou heures','heureInvitation/2','Lire les aiguilles et annoncer un rendez-vous avec à. Utiliser les quarts, la demie, midi et minuit.'],
   ['monVisage','monVisage/1','Mettre œil au pluriel','monVisage/2','La réponse était « les yeux » dans 47 cas sur 50. Reprendre les parties du visage avec le, la, l’ ou les.'],
   ['saisons','saisons/1','Compléter avec au ou en','saisons/2','Retrouver la saison d’une activité en Suisse à partir du mois, de la saison précédente ou de la saison suivante.'],
   ['etatCivil','etatCivil/1','Accorder le statut à la troisième personne du singulier','etatCivil/2','Changer de point de vue et de nombre. Réunir le verbe et le statut indiqué dans la réponse.'],

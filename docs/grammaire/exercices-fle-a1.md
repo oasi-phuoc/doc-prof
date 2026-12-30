@@ -1,25 +1,17 @@
 # Les exercices de grammaire du FLE A1
 
-[Les 17 consignes avec exemples corrigés](catalogue-exercices-a1.md#grammaire) · [Les deux transformations corrigées de chaque sous-thème](exercices-a1-par-sous-theme.md)
+[Consignes et exemples corrigés](catalogue-exercices-a1.md#grammaire) · [Transformations proposées par sous-thème](exercices-a1-par-sous-theme.md) · [Grammaire en contexte A1 à B1](refonte-a1-b1/README.md)
 
-Dans le générateur, ouvrir un sous-thème puis **Parcours de grammaire**. L’enseignant peut imprimer le parcours, choisir une séance courte ou ne garder que certains exercices. Les numéros sont stables. Les exemples suivent la notion du sous-thème. Le dossier ordinaire garde sa fiche de grammaire courte.
+## Préparer une séance
 
-| Étape | Activités | Ce que fait l’élève |
-| --- | --- | --- |
-| 1 · Je découvre | 01 Règle et exemples · 02 Repérage | Lire le modèle et entourer les formes indiquées dans d’autres phrases. |
-| 2 · Je reconnais | 03 Choix · 04 Associations | Choisir entre deux formes puis relier les phrases à une liste. |
-| 3 · Je comprends | 05 Juste ou faux | Vérifier si la phrase convient et expliquer son choix oralement. |
-| 4 · Je construis | 06 Remise en ordre · 07 Phrases à trous | Reconstituer les phrases puis retrouver les formes. |
-| 5 · J’écris | 08 Réparation · 09 Dictée | Corriger la partie en gras puis écrire des phrases dictées. |
-| 6 · Je repère ce qui change | 10 Comparaison | Comparer le modèle et sa variante. Souligner seulement les mots qui changent. |
-| 7 · Je transforme | 11 Changement guidé · 12 Changement autonome | Adapter la phrase à un autre sujet, un autre nom ou une nouvelle situation. |
-| 8 · J’utilise | 13 Dialogue · 14 Production | Répondre à un interlocuteur puis écrire dans une situation de la vie courante. |
-| 9 · Je mémorise | 15 Mémoire de phrase | Lire, cacher et réécrire les phrases de mémoire. |
-| 10 · Je vérifie | 16 Rappel sans aide · 17 Bilan | Compléter de mémoire puis évaluer ses acquis et écrire un exemple à retravailler. |
+Ouvrir le sous-thème puis la rubrique **Grammaire**. Choisir une activité à partir de la notion visée. Commencer par un exemple de la situation, puis faire repérer la forme qui change. Reprendre le vocabulaire du sous-thème pour que l’élève puisse réutiliser la notion dans une phrase nouvelle.
 
-En découverte, lire les repères avec le groupe. En progression, retirer les aides après les premières étapes. En autonomie, cacher les listes de formes. Pour la dictée, lire chaque phrase du corrigé deux fois. Pour les questions ouvertes, le corrigé donne un exemple possible. Accepter les autres réponses adaptées à la situation.
+- **Découverte** · Lire les repères avec le groupe. Par exemple, comparer « Je travaille lundi » et « Je travaille le lundi ». Demander dans quel cas le travail se répète chaque semaine.
+- **Entraînement** · Retirer progressivement la liste de réponses. Pour la lecture de l’heure, associer les cadrans aux heures (G04), compléter les phrases (G07) puis annoncer le rendez-vous sans aide (G16).
+- **Réemploi** · Remplacer l’heure d’un rendez-vous par un horaire proposé par l’élève. Accepter « à huit heures et quart » ou « à huit heures quinze » si aucune forme n’est imposée.
+- **Correction** · Pour la dictée, lire deux fois chaque phrase du corrigé. Pour une réponse libre, faire justifier le choix de la forme. Conserver la sélection et le tirage en passant de la fiche élève au corrigé.
 
-Chaque fiche conserve la sélection et le tirage pour le corrigé. Pour une nouvelle séance, refaire le tirage, revoir les erreurs puis faire produire un nouvel exemple. Les activités de grammaire et de vocabulaire sont indépendantes.
+Les codes G01 à G16 désignent les formats des ateliers. Les libellés s’adaptent au sous-thème. Les codes à trois chiffres du type G001 identifient les objectifs de la rubrique « Grammaire en contexte ».
 
 ## Comment adapter le même geste à la notion
 
@@ -32,121 +24,238 @@ Chaque fiche conserve la sélection et le tirage pour le corrigé. Pour une nouv
 | Interrogation | Quelle information manque ? | Changer le mot interrogatif puis vérifier la réponse attendue. |
 | Consignes et politesse | À qui parle-t-on ? | Passer de tu à vous, demander ou interdire. |
 
-À la séance suivante, repartir de la ligne du bilan à retravailler. À la fin du thème, confronter deux sous-thèmes qui ont le même geste. Par exemple, reprendre « quel » avec les médicaments en A1.17 puis les billets en A1.19. Noter pour chaque objectif la date, la réussite avec aide, la réussite seul et une phrase produite. Refaire le rappel à une semaine.
+À la séance suivante, reprendre une phrase qui a posé problème. À la fin du thème, confronter deux sous-thèmes qui ont le même geste. Par exemple, reprendre « quel » avec les médicaments en A1.17 puis les billets en A1.19. Noter pour chaque objectif la date, la réussite avec aide, la réussite seul et une phrase produite. Refaire le rappel à une semaine.
 
-## Plan des 81 sous-thèmes
+<!-- plan automatique -->
 
-La dernière colonne donne une consigne de transformation. Le corrigé contient la phrase attendue. Le critère de réussite figure sur la fiche et dans le bilan.
+## Progression des ateliers de grammaire
 
-| Leçon et repère | Notion de la fiche | Critère de réussite | Phrase de départ → changement |
+| Étape | Activités dans le menu |
+| --- | --- |
+| 1 · Je découvre | G01 · La règle en exemples<br>G02 · Repérer les formes |
+| 2 · Je reconnais | G03 · Choisir la bonne forme<br>G04 · Associer les formes et les phrases |
+| 3 · Je comprends | G05 · Vérifier le sens des phrases |
+| 4 · Je construis | G06 · Remettre les groupes dans l’ordre<br>G07 · Compléter les phrases |
+| 5 · J’écris | G08 · Corriger les erreurs<br>G09 · Dictée de phrases |
+| 6 · Je repère ce qui change | G10 · Comparer deux phrases |
+| 7 · Je transforme | G11 · Transformer une phrase<br>G12 · Transformer sans modèle |
+| 8 · J’utilise | G13 · Répondre en situation<br>G14 · Écrire avec la règle |
+| 9 · Je mémorise | G15 · Réécrire de mémoire |
+| 10 · Je vérifie | G16 · Compléter de mémoire |
+
+### Deux parcours particuliers
+
+- **Les salutations** · Comparer deux dialogues → Relier les expressions aux personnes → Remettre les mots dans l’ordre → Compléter les dialogues → Choisir entre tu et vous → Comprendre un dialogue → Compléter avec le pronom sujet → Écrire le pronom sujet → Remplacer les noms par des pronoms.
+
+- **L’identité** · G02 · Le sujet et le verbe → G04 · Associer les formes → G01 · Répondre aux questions → G03 · Trouver la question → G07 · Les mots dans l’ordre.
+
+## Choisir une activité par sous-thème
+
+Les liens ouvrent les exercices de la leçon et les exemples de transformation. La dernière colonne donne un exemple de réponse en situation (G13) pour les ateliers concernés. Une autre formulation est recevable si elle respecte le repère grammatical et le contexte.
+
+### [A1.1 · Faire connaissance](exercices-a1-par-sous-theme.md#a11)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| A1.1 · Identité | Les expressions à retenir | Dire son nom et son âge | Je m’appelle Paul. → Il |
-| A1.1 · Nationalités | Être et la nationalité | Accorder être et la nationalité | Il est italien. → Elle |
-| A1.1 · Métiers | Rappel du verbe être · Dire son métier | Accorder le métier avec la personne | Il est vendeur. → Elle |
-| A1.2 · Famille | Mon, ma et mes | Choisir le possessif selon le nom | Voici mon frère. → sœur |
-| A1.2 · État civil | Je suis, il est, elle est | Accorder être et l’état civil | Ali est marié. → Eva |
-| A1.2 · Parenté | Mon oncle, ma tante, mes cousins | Employer mon devant une voyelle et mes au pluriel | Voici ma tante. → oncle |
-| A1.3 · Portrait | Les adjectifs avec être et avoir | Choisir être ou avoir pour décrire | Elle est grande. → Elles |
-| A1.4 · Date | Dire le jour, le mois et l’année | Distinguer le jour du mois et de l’année | Je pars en juin. → 3 juin |
-| A1.4 · Saisons | Au printemps, en été | Retrouver la saison et choisir au ou en | Je marche au printemps. → été |
-| A1.4 · Heure | Dire l’heure et fixer un rendez-vous | Accorder heure et annoncer un rendez-vous | Il est une heure. → deux |
-| A1.5 · Invitation | Inviter, accepter ou refuser | Mettre une invitation à la forme négative | Je suis libre. → non |
-| A1.5 · Buffet | Apporter et partager au présent | Conjuguer apporter et partager au présent | J’apporte une tarte. → Vous |
-| A1.6 · Adresse | Une rue, puis la rue | Reprendre un nom déjà présenté | Je vois une rue. La rue est calme. → avenue |
-| A1.6 · Logements | Un, une ou des pour présenter un logement | Présenter un logement avec un article indéfini | Je cherche un studio. → maison |
-| A1.6 · Pièces | Le, la, l’ et les pour retrouver une pièce | Accorder l’article défini et élider | Je visite le salon. → entrée |
-| A1.7 · Appareils | Pouvoir et un verbe à l’infinitif | Conjuguer pouvoir et garder l’infinitif | Je peux laver le linge. → Nous |
-| A1.7 · Réparateurs | Venir au présent | Conjuguer venir au présent | Il vient demain. → Ils |
-| A1.7 · Pannes | Prendre rendez-vous au présent | Conjuguer prendre au présent | Je prends rendez-vous. → Nous |
-| A1.8 · Immeuble | Donner une consigne avec vous | Donner une consigne avec vous | Ferme la porte. → vous |
-| A1.8 · Qualités | Décrire un geste et donner un conseil | Accorder une qualité et donner un conseil | Mon voisin est gentil. → Ma voisine |
-| A1.8 · Voisinage | Dire ce qu’il faut faire ou éviter | Passer de la consigne à l’interdiction | Ouvre la porte. → interdire |
-| A1.8 · Animaux | Comprendre une autorisation ou une interdiction | Adapter une consigne au destinataire | Tiens ton chien. → vous |
-| A1.8 · Classe | Passer de tu à vous en classe | Passer de tu à vous à l’impératif | Ouvre ton livre. → vous |
-| A1.9 · Cours | Quand et à quelle heure ? | Interroger sur le moment | Quel jour as-tu cours ? → heure |
-| A1.9 · Campus | Où, dans quelle salle et comment ? | Interroger sur une salle ou un étage | Dans quelle salle est le cours ? → étage |
-| A1.9 · Matériel | Demander un objet ou une explication | Demander un objet ou une personne | Tu cherches quoi ? → une personne |
-| A1.9 · Devoirs | Qui, quoi et pour quand ? | Demander une date ou une quantité | Tu lis combien de pages ? → livres |
-| A1.9 · Inscription | Poser des questions au secrétariat | Choisir le mot interrogatif | Où déposez-vous le dossier ? → moment |
-| A1.10 · Journée | D’abord, ensuite, puis et enfin | Ordonner les actions avec un connecteur | D’abord, je mange. → dernière étape, enfin |
-| A1.10 · Rituels | Se lever, se brosser les dents et se coucher | Accorder le pronom et le verbe | Tu te lèves tôt. → Nous |
-| A1.10 · Toilette | Je me lave et je m’habille | Élider le pronom devant une voyelle ou un h muet | Je me lave. → s’habiller |
-| A1.10 · Repas | Les noms des repas et les heures | Conjuguer se mettre à table | Je me mets à table. → Vous |
-| A1.10 · Habitudes | Dire si une action revient souvent | Passer de toujours à ne… jamais | Je cuisine toujours. → jamais |
-| A1.11 · Bureau | Demander un outil de travail | Dire avoir besoin de et élider | J’ai besoin de la clé. → un écran |
-| A1.11 · Collègues | Présenter un collègue | Accorder l’adjectif avec le sujet | Il est nerveux. → Elle |
-| A1.11 · Entreprise | Accueillir un nouveau collègue | Former le futur proche | Je vais visiter le bureau. → Nous |
-| A1.12 · Vêtements | Demander poliment | Demander poliment avec vouloir | Je voudrais une robe. → Nous |
-| A1.12 · Cadeaux | Demander le prix et la couleur | Accorder coûter avec le cadeau | Combien coûte le collier ? → les bagues |
-| A1.12 · Couleurs | Préciser une couleur | Accorder une couleur | Le pull est blanc. → la robe |
-| A1.12 · Accessoires | Décrire un accessoire perdu | Choisir le démonstratif de l’accessoire | Ce sac est à moi. → montre |
-| A1.12 · Matières | Demander la matière d’un vêtement | Employer être en avec une matière | Ce pull est en laine. → ces pulls |
-| A1.12 · Tenue | Porter et les couleurs | Conjuguer porter et accorder la couleur | Je porte un pull vert. → une jupe |
-| A1.13 · Menu | Du, de la, de l’ ou de | Remplacer le partitif après une négation | Je mange du jambon. → non |
-| A1.13 · Boissons | Avec ou sans | Passer de avec à sans | Un café avec du sucre. → sans |
-| A1.13 · Marché | Acheter au marché | Exprimer la quantité avec de | Je prends trois tomates. → un kilo |
-| A1.14 · Boulangerie | Au fromage ou à la tomate ? | Choisir au, à la ou aux | Un sandwich au poulet. → tomate |
-| A1.14 · Viennoiseries | Vérifier une commande | Remplacer un nom par en et garder la quantité | Je prends deux croissants. → en |
-| A1.14 · Pâtisseries | Choisir un dessert | Conjuguer préférer | Je préfère le flan. → Nous |
-| A1.14 · Recette | Exprimer une quantité | Élider de après une quantité | Un litre de lait. → eau |
-| A1.15 · Corps | Une partie, plusieurs parties | Mettre la partie du corps au pluriel | Je plie le genou. → pluriel |
-| A1.15 · Visage | Le nez, la bouche, les yeux | Choisir le, la, l’ ou les pour les parties du visage | Je ferme l’œil. → pluriel |
-| A1.16 · Douleur | Avoir mal au, à la, à l’, aux | Choisir au, à la, à l’ ou aux | J’ai mal au dos. → tête |
-| A1.16 · Consultation | Proposer un autre moment | Distinguer la personne et l’heure du rendez-vous | Je vais chez le médecin. → la dentiste |
-| A1.16 · Symptômes | Décrire ses symptômes | Choisir être ou avoir | J’ai de la fièvre. → malade |
-| A1.16 · Soignants | Identifier un professionnel de santé | Choisir chez ou à selon la destination | Je vais chez le médecin. → pharmacie |
-| A1.16 · Centres | Se repérer dans un centre de soins | Employer les prépositions de lieu | Je vais au cabinet. → hôpital |
-| A1.17 · Pharmacie | Il faut et l’infinitif | Reformuler avec devoir ou il faut | Il faut signer. → Nous devons |
-| A1.17 · Médicaments | Quel, quelle, quels ou quelles | Accorder quel avec le produit | Quel sirop prenez-vous ? → gélules |
-| A1.17 · Soins | Il y a ou il manque | Dire ce qui est présent ou absent | Il y a un savon. → absent, il manque |
-| A1.17 · Blessures | Expliquer une blessure | Accorder tombé avec le sujet | Il est tombé. → Elle |
-| A1.17 · Garde | Devoir pour demander son chemin | Conjuguer devoir suivi de l’infinitif | Je dois appeler. → Nous |
-| A1.18 · Transports | Aller à un endroit | Conjuguer aller au présent | Je vais à la gare. → Ils |
-| A1.18 · Itinéraire | Pour guider quelqu’un | Adapter l’impératif pour guider | Tourne à droite. → vous |
-| A1.18 · Ville | Je vais au parc ou à la poste ? | Choisir au ou à la | Je vais au marché. → poste |
-| A1.19 · Train | Quel ou quelle | Accorder quel avec le nom du trajet | Quel train arrive ? → voies, sont libres |
-| A1.19 · Billets | Poser une question sur le billet | Accorder quel dans une demande | Quel billet voulez-vous ? → carte |
-| A1.19 · Voiture | Quelle voiture ? Quel parking ? | Interroger sur le véhicule ou la place | Quel parking choisis-tu ? → voiture |
-| A1.19 · Autocar | Quels arrêts ? Quelles villes ? | Accorder quel au pluriel | Quel arrêt est prévu ? → pluriel |
-| A1.20 · Avion | À, en, au ou aux | Choisir la préposition de destination | Je vais à Paris. → Maroc |
-| A1.20 · Bagages | Dire d’où l’on vient | Dire la provenance avec de, d’, du ou des | Je viens du Canada. → Italie |
-| A1.20 · Formalités | D’où viens-tu et où vas-tu ? | Distinguer provenance et destination | Je viens du Maroc. → aller |
-| A1.21 · Hôtel | Demander où | Poser une question de lieu au pluriel | Où est la clé ? → pluriel |
-| A1.21 · Pension | Où et quand prendre les repas | Demander le lieu ou le moment | Où mangez-vous ? → moment |
-| A1.21 · Chambre | Où est l’objet ? | Situer un objet par rapport à un autre | La lampe est à côté du lit. → porte |
-| A1.21 · Paysages | Près du lac ou au bord de la forêt ? | Employer près de et au bord de | Je suis près du lac. → forêt |
-| A1.22 · Météo | Dire le temps qu’il fait | Distinguer il fait et il y a | Il fait beau. → du vent |
-| A1.23 · Sports | Faire du, de la ou de l’ | Choisir du, de la ou de l’ après faire | Je fais du vélo. → natation |
-| A1.24 · Spectacles | Montrer avec ce, cet, cette et ces | Accorder le démonstratif | Ce concert est gratuit. → entrée |
-| A1.24 · Musées | Désigner une œuvre ou une visite | Distinguer ce, cet et cette | Je vois ce portrait. → atelier |
-| A1.24 · Lieux culturels | Ce cinéma ou cette salle ? | Employer cet devant une voyelle | Je connais ce théâtre. → escalier |
-| A1.24 · Artistes | Cet artiste ou cette artiste ? | Accorder le démonstratif avec la personne | Ce chanteur arrive. → artiste, un homme |
+| Les salutations | Choisir entre tu et vous | Le pronom et la formule de politesse conviennent à la personne. | Exemple oral · Vous arrivez en classe le matin. Saluez votre professeur.<br>→ Bonjour, Monsieur ! |
+| L’identité | Dire son nom et son âge | La réponse donne le renseignement demandé sur la personne. | Parcours spécifique · 5 activités, voir « L’identité » en haut de page. |
+| Les nationalités | Accorder être et la nationalité | La nationalité s’accorde avec la personne présentée. | Elle prend la parole. Pays • Congo. Quelle est sa nationalité ?<br>→ Elle prend la parole. Elle est congolaise. |
+| Les métiers | Accorder le métier avec la personne | Le métier et la personne ont le même genre. | Elle relève son filet. Mot • pêcheur. Quel est son métier ?<br>→ Elle relève son filet. Elle est pêcheuse. |
 
-## Suivi des leçons vérifiées
+### [A1.2 · Parler de sa famille](exercices-a1-par-sous-theme.md#a12)
 
-| Leçon | Sous-thèmes | Formats par sous-thème |
-| --- | ---: | ---: |
-| A1.1 · Faire connaissance | 3 | 17 |
-| A1.2 · Parler de sa famille | 3 | 17 |
-| A1.3 · Décrire une personne | 1 | 17 |
-| A1.4 · Le temps | 3 | 17 |
-| A1.5 · Les invitations | 2 | 17 |
-| A1.6 · J’habite dans un appartement. | 3 | 17 |
-| A1.7 · Ça ne marche pas ! | 3 | 17 |
-| A1.8 · Respectons notre immeuble ! | 5 | 17 |
-| A1.9 · Le cours commence à quelle heure ? | 5 | 17 |
-| A1.10 · Je me couche tôt. | 5 | 17 |
-| A1.11 · C’est une collègue sérieuse. | 3 | 17 |
-| A1.12 · Ça me plaît ! | 6 | 17 |
-| A1.13 · Je suis végétarien ! | 3 | 17 |
-| A1.14 · Une tarte pour combien ? | 4 | 17 |
-| A1.15 · Mon corps | 2 | 17 |
-| A1.16 · Chez le médecin | 5 | 17 |
-| A1.17 · À la pharmacie | 5 | 17 |
-| A1.18 · Quel bus va à la mairie ? | 3 | 17 |
-| A1.19 · Tu vas où ? | 4 | 17 |
-| A1.20 · J’ai un vol pour Bruxelles. | 3 | 17 |
-| A1.21 · On voudrait réserver pour 2 nuits. | 4 | 17 |
-| A1.22 · La météo | 1 | 17 |
-| A1.23 · Les activités sportives | 1 | 17 |
-| A1.24 · On va voir ce spectacle ? | 4 | 17 |
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| La famille | Choisir le possessif selon le nom | Le nom du proche détermine mon, ma ou mes. | Album • parents. Quelle légende se termine par « travaillent le soir » ?<br>→ Mes parents travaillent le soir. |
+| La situation familiale | Accorder être et l’état civil | Le verbe et l’adjectif suivent le sujet. « En couple » reste identique. | Deux parents parlent au directeur du collège. Réunions • ensemble. Que disent ces personnes avec « nous » et « divorcé » (une femme et un homme) ?<br>→ Nous sommes divorcés mais nous venons ensemble aux réunions. |
+| La famille élargie | Employer mon devant une voyelle et mes au pluriel | Devant une voyelle au singulier, utilisez mon, même devant amie. Au pluriel, utilisez mes. | Invité • cousines. Qui conduit les invités ?<br>→ Mes cousines conduisent les invités. |
+
+### [A1.3 · La description](exercices-a1-par-sous-theme.md#a13)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| La description du lieu | Nommer, signaler une présence et situer | La réponse nomme un objet, indique sa présence ou le situe. | Que vois-tu au milieu de la place ?<br>→ Au milieu de la place, il y a une fontaine. |
+| La description physique | Choisir être ou avoir pour décrire | Être introduit une qualité, avoir une partie du corps. | Portrait • facile à reconnaître. Comment décrire cette personne avec « Il » ?<br>→ Il est facile à reconnaître. |
+| Le caractère | Décrire le caractère avec être et un adjectif | L’adjectif s’accorde avec la personne ou le groupe décrit. | Ma fille se ronge les ongles avant le contrôle. Comment est ma fille avant le contrôle ?<br>→ Avant le contrôle, ma fille est nerveuse. |
+
+### [A1.4 · Le temps](exercices-a1-par-sous-theme.md#a14)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| Les jours | Distinguer un jour, une habitude et une date | Une habitude ou une date précise prend le. Un jour seul pour une fois se dit sans article. | Cette semaine · jeudi. Un ami vient dormir ici. Que notez-vous dans votre agenda ?<br>→ Un ami vient dormir ici jeudi. |
+| Les mois | Dire le mois avec « en » | En introduit le mois seul. Le précède le jour d’une date précise. | La famille va au musée • 12 mai. Comment indiquer la date précise ?<br>→ La famille va au musée le 12 mai. |
+| Les quatre saisons | Retrouver la saison et choisir au ou en | Le repère de temps permet de choisir au printemps, en été, en automne ou en hiver. | En Suisse · janvier. Il apprend à conduire sur la neige. En quelle saison a lieu cette activité en Suisse ?<br>→ Il apprend à conduire sur la neige en hiver. |
+| Lire l’heure sur un cadran | Lire un cadran et annoncer un rendez-vous | L’heure annoncée correspond aux deux aiguilles. Utilisez à, puis heure ou heures si nécessaire. | Mes collègues font une pause · 10 h 15. Comment annoncer cet horaire ?<br>→ Mes collègues font une pause à dix heures et quart. |
+
+### [A1.5 · Les invitations](exercices-a1-par-sous-theme.md#a15)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| Les invitations | Mettre une invitation à la forme négative | Ne ou n’ et pas encadrent le verbe. | Mes cousins peuvent aussi venir ?<br>→ La salle n’est pas assez grande pour tous. |
+| Le buffet | Conjuguer apporter et partager au présent | La terminaison du verbe apporter ou partager correspond au sujet. | Action • apporter des brochettes de légumes. Que dis-tu avec « il » ?<br>→ Il apporte des brochettes de légumes. |
+
+### [A1.6 · J’habite dans un appartement.](exercices-a1-par-sous-theme.md#a16)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| L’adresse | Reprendre un nom déjà présenté | Le, la, l’ ou les reprend un nom connu et s’accorde avec lui. | Voici des serviettes. « Je plie des serviettes. » Comment reprendre le nom déjà présenté ?<br>→ Voici des serviettes. Je plie les serviettes. |
+| Les types de logement | Présenter un logement avec un article indéfini | Un, une ou des présente le logement pour la première fois. | « On vide le grenier avant le départ. » Comment parler de « grenier » pour la première fois ?<br>→ On vide un grenier avant le départ. |
+| Les pièces et l’extérieur | Accorder l’article défini et élider | Le, la, l’ ou les reprend un nom connu et s’accorde avec lui. | « Je plie des serviettes. » Le lieu ou l’objet est déjà connu. Quel article convient devant « serviettes » ?<br>→ Je plie les serviettes. |
+
+### [A1.7 · Ça ne marche pas !](exercices-a1-par-sous-theme.md#a17)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| Les appareils de la maison | Conjuguer pouvoir et garder l’infinitif | Pouvoir s’accorde avec la personne qui peut intervenir. | Action • pouvoir voir les dégâts. Que dis-tu avec « vous » ?<br>→ Vous pouvez voir les dégâts. |
+| Les réparateurs | Conjuguer venir au présent | Venir s’accorde avec la personne qui fait la réparation. | Action • venir voir les dégâts. Que dis-tu avec « je » ?<br>→ Je viens voir les dégâts. |
+| Les pannes et les problèmes domestiques | Conjuguer prendre au présent | Prendre s’accorde avec la personne qui intervient. | Action • prendre le nom du technicien. Que dis-tu avec « vous » ?<br>→ Vous prenez le nom du technicien. |
+
+### [A1.8 · Respectons notre immeuble !](exercices-a1-par-sous-theme.md#a18)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| L’immeuble | Donner une consigne avec vous | La consigne commence par un impératif adapté au destinataire. | Il faut protéger le parquet. Que dis-tu au groupe ?<br>→ Protégez le parquet ! |
+| Les qualités des voisins | Accorder une qualité et donner un conseil | L’adjectif après sois s’accorde avec la personne à qui on parle. | Un ami règle le problème en cinq minutes. Quel conseil donnes-tu à une voisine ?<br>→ Ton amie règle le problème en cinq minutes. Sois efficace aussi ! |
+| Les règles de voisinage | Passer de la consigne à l’interdiction | Ne ou n’ et pas encadrent le verbe de l’interdiction. | Règlement • cacher la sortie est interdit. Que dis-tu au groupe ?<br>→ Ne cachez pas la sortie ! |
+| Les animaux domestiques | Adapter une consigne au destinataire | La consigne commence par un impératif adapté au destinataire. | Il faut poser une couverture. Que dis-tu à ton ami ?<br>→ Pose une couverture ! |
+| Les règles de la classe | Passer de tu à vous à l’impératif | La consigne commence par un impératif adapté au destinataire. | Il faut coller la fiche. Que dis-tu au groupe ?<br>→ Collez la fiche ! |
+
+### [A1.9 · Le cours commence à quelle heure ?](exercices-a1-par-sous-theme.md#a19)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| Les cours et les horaires | Interroger sur le moment | La question demande le repère indiqué dans la situation. | Ce mot est nouveau. Tu dois utiliser le dictionnaire. Comment demander l’heure ?<br>→ Ce mot est nouveau. À quelle heure faut-il utiliser le dictionnaire ? |
+| Se repérer dans l’école | Interroger sur une salle ou un étage | On demande dans quelle salle ou à quel étage. | Ce mot est nouveau. Tu dois consulter les dictionnaires. Comment demander la salle ?<br>→ Ce mot est nouveau. Dans quelle salle faut-il consulter les dictionnaires ? |
+| Le matériel et les consignes | Demander un objet ou une personne | Qui demande une personne et quoi demande une chose. | Tu dois utiliser le dictionnaire. Comment demander le nom de l’objet ?<br>→ Pour utiliser le dictionnaire, tu cherches quoi ? |
+| Les devoirs et les examens | Demander une date ou une quantité | Combien de temps demande une durée, pour quand une date limite. | Ce mot est nouveau. Tu dois chercher la définition. Comment demander la durée ?<br>→ Ce mot est nouveau. Combien de temps faut-il pour chercher la définition ? |
+| L’inscription et la carte d’étudiant | Choisir le mot interrogatif | Le mot choisi demande le lieu, le moment ou la manière. | Tu dois demander le tarif. Comment demander le moment ?<br>→ Quand faut-il demander le tarif ? |
+
+### [A1.10 · Je me couche tôt.](exercices-a1-par-sous-theme.md#a110)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| Les moments de la journée | Ordonner les actions avec un connecteur | Le mot choisi indique le début, la suite ou la fin. | Je prépare une salade. Comment indiquer cette étape • suite ?<br>→ Puis, je prépare une salade. |
+| Les habitudes du matin et du soir | Accorder le pronom et le verbe | Le pronom et le verbe s’accordent avec le sujet. | « Il s’équipe pour le ski. » Comment le dis-tu avec « Tu » ?<br>→ Tu t’équipes pour le ski. |
+| La toilette et les vêtements | Élider le pronom devant une voyelle ou un h muet | Le pronom perd son e devant la voyelle du verbe. | « Il s’étonne de la couleur. » Comment le dis-tu avec « Tu » ?<br>→ Tu t’étonnes de la couleur. |
+| Les trois repas | Conjuguer se mettre à table | Le pronom et la forme de mettre correspondent au sujet. | La raclette commence. Le fromage est fondu. Qui se met à table ?<br>→ La raclette commence. Le fromage est fondu. Vous vous mettez à table. |
+| Les activités du quotidien | Passer de toujours à ne… jamais | Ne ou n’ et jamais encadrent le verbe. | Une personne dit « je prépare une salade. » Et toi, jamais ?<br>→ Je ne prépare jamais de salade. |
+
+### [A1.11 · C’est une collègue sérieuse.](exercices-a1-par-sous-theme.md#a111)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| Les outils du bureau | Dire avoir besoin de et élider | La demande indique le matériel avec d’un, d’une ou de. | Matériel • un dictionnaire pour traduire une lettre. Comment exprimer le besoin avec « Nous avons » ?<br>→ Nous avons besoin d’un dictionnaire pour traduire une lettre. |
+| Les collègues | Accorder l’adjectif avec le sujet | L’adjectif décrit la personne qui fait le geste. | Elle règle le problème en cinq minutes. Mot • efficace. Quelle qualité vois-tu ?<br>→ Elle règle le problème en cinq minutes. Elle est efficace. |
+| Dans l’entreprise | Former le futur proche | Le sujet commande la forme du verbe aller. L’action reste à l’infinitif. | Action • aller chercher les clés. Que dis-tu avec « vous » ?<br>→ Vous allez chercher les clés. |
+
+### [A1.12 · Ça me plaît !](exercices-a1-par-sous-theme.md#a112)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| Essayer un vêtement | Demander poliment avec vouloir | Je voudrais et nous voudrions indiquent qui fait la demande. | La fermeture est bloquée. Au magasin • ouvrir le sac. Comment faire la demande avec « Je » ?<br>→ La fermeture est bloquée. Je voudrais ouvrir le sac, s’il vous plaît. |
+| Choisir un cadeau | Accorder coûter avec le cadeau | Coûte ou coûtent dépend du nombre de cadeaux. | La fermeture est bloquée. Le sac • 128 francs. Comment annoncer le prix ?<br>→ La fermeture est bloquée. Le sac coûte 128 francs. |
+| Choisir une couleur | Accorder une couleur | La couleur s’accorde avec le nom du vêtement. | Le sac • brun. Comment décrire la couleur ?<br>→ Le sac pour faire les courses est brun. |
+| Les accessoires | Choisir le démonstratif de l’accessoire | Ce, cet, cette ou ces correspond à l’objet montré. | « Je prends le sac pour faire les courses. » Comment montrer « le sac » avec un démonstratif ?<br>→ Je prends ce sac pour faire les courses. |
+| Les matières | Employer être en avec une matière | Être s’accorde avec le nom de l’objet. En introduit la matière. | La fermeture est bloquée. Le sac • toile. Quelle est la matière ?<br>→ La fermeture est bloquée. Le sac est en toile. |
+| Les vêtements et les accessoires | Conjuguer porter et accorder la couleur | Porter s’accorde avec la personne et la couleur avec le vêtement. | Tenue • un sac • brun • pour faire les courses. Comment décrire la tenue avec « Vous » ?<br>→ Vous portez un sac brun pour faire les courses. |
+
+### [A1.13 · Je suis végétarien !](exercices-a1-par-sous-theme.md#a113)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| Commander un plat sans viande | Remplacer le partitif après une négation | Après la négation, on emploie de ou d’ selon le mot suivant. | « Vous prenez des champignons dans la fondue. » Comment refuser ce produit sans changer le sujet ?<br>→ Vous ne prenez pas de champignons dans la fondue. |
+| Choisir une boisson | Passer de avec à sans | Sans introduit l’ingrédient refusé. | Commande • un chocolat blanc. Comment refuser de la chantilly ?<br>→ Je prends un chocolat blanc sans chantilly. |
+| Les fruits et les légumes | Exprimer la quantité avec de | De ou d’ relie la quantité au produit. | Je prends une portion • champignons dans la fondue. Comment préciser la quantité au marché ?<br>→ Je prends une portion de champignons dans la fondue. |
+
+### [A1.14 · Une tarte pour combien ?](exercices-a1-par-sous-theme.md#a114)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| Le pain et les sandwichs | Choisir au, à la ou aux | Le nom de l’ingrédient détermine au, à la ou aux. | Je prends des boules • crème après le spectacle. Comment préciser le goût ?<br>→ Je prends des boules à la crème après le spectacle. |
+| Les viennoiseries | Remplacer un nom par en et garder la quantité | En remplace le produit. Le nombre reste après le verbe. | « Elle vend deux boules à la crème après le spectacle. » Comment éviter de répéter le nom du produit ?<br>→ Elle en vend deux après le spectacle. |
+| Les pâtisseries | Conjuguer préférer | La forme de préférer correspond à la personne qui choisit. | Action • préférer les boules à la crème après le spectacle. Que dis-tu avec « vous » ?<br>→ Vous préférez les boules à la crème après le spectacle. |
+| Les recettes et les quantités | Élider de après une quantité | De ou d’ relie la quantité au produit. | Ajoute une portion • champignons dans la fondue. Comment écrire cette étape de la recette ?<br>→ Ajoute une portion de champignons dans la fondue. |
+
+### [A1.15 · Mon corps](exercices-a1-par-sous-theme.md#a115)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| Les parties du corps | Mettre la partie du corps au pluriel | Le nom et son déterminant indiquent plusieurs parties du corps. | « Je rapproche le talon pour danser. » Comment faire ce geste des deux côtés ?<br>→ Je rapproche les talons pour danser. |
+| Les parties du visage | Choisir le, la, l’ ou les pour les parties du visage | L’article correspond au nom indiqué. Vérifiez en particulier l’œil et les yeux. | Sous la bouche, le père porte une barbe noire. Mot · barbe · féminin singulier. Que pouvez-vous dire ?<br>→ L’enfant dessine la barbe de son père. |
+
+### [A1.16 · Chez le médecin](exercices-a1-par-sous-theme.md#a116)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| Dire où on a mal | Choisir au, à la, à l’ ou aux | La partie du corps détermine au, à la, à l’ ou aux. | Au réveil dans la chambre • talons. Comment indiquer la douleur avec « Je » ?<br>→ Au réveil dans la chambre, j’ai mal aux talons. |
+| Déplacer un rendez-vous médical | Distinguer la personne et l’heure du rendez-vous | Avec qui demande une personne. À quelle heure demande un horaire. | Je prépare le contrôle annuel. Tu dois faire nettoyer les dents. Comment demander la personne ?<br>→ Je prépare le contrôle annuel. Avec qui faut-il faire nettoyer les dents ? |
+| Les symptômes | Choisir être ou avoir | La forme du verbe avoir correspond à la personne malade. | Les dents sensibles au froid. Que dis-tu avec « Vous » ?<br>→ Vous avez les dents sensibles au froid. |
+| Les professionnels de santé | Choisir chez ou à selon la destination | On va chez une personne ou dans un lieu de soins. | Tu dois faire nettoyer les dents. Destination • l’hygiéniste. Où vas-tu ?<br>→ Je vais chez l’hygiéniste pour faire nettoyer les dents. |
+| Les centres de soins | Employer les prépositions de lieu | La préposition à se combine avec le déterminant du lieu. | Pour faire nettoyer les dents • le cabinet. Comment indiquer le lieu avec « vous allez » ?<br>→ Pour faire nettoyer les dents, vous allez au cabinet. |
+
+### [A1.17 · À la pharmacie](exercices-a1-par-sous-theme.md#a117)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| Les documents de la pharmacie | Reformuler avec devoir ou il faut | Devoir s’accorde avec le sujet. Il faut reste fixe. | « Il faut faire nettoyer les dents. » Comment dire cette obligation avec devoir et « Vous » ?<br>→ Vous devez faire nettoyer les dents. |
+| Les médicaments | Accorder quel avec le produit | Quel prend le genre et le nombre du nom qui suit. | Dentifrice • protéger les dents. Comment demander conseil avec quel et choisir ?<br>→ Quel dentifrice choisir pour protéger les dents ? |
+| Les produits de soin et d’hygiène | Dire ce qui est présent ou absent | Il y a annonce le produit. Il n’y a pas de indique son absence. | Protéger les dents • dentifrice en rupture. Comment signaler son absence ?<br>→ Protéger les dents • Il n’y a pas de dentifrice. |
+| Les blessures | Accorder tombé avec le sujet | Avec être, le participe de tomber s’accorde avec le sujet. | Mon père • chute au réveil dans la chambre. Que s’est-il passé ?<br>→ Mon père est tombé au réveil dans la chambre. |
+| Trouver la pharmacie de garde | Conjuguer devoir suivi de l’infinitif | Devoir est conjugué et le second verbe reste à l’infinitif. | Action • devoir protéger les dents. Que dis-tu avec « vous » ?<br>→ Vous devez protéger les dents. |
+
+### [A1.18 · Quel bus va à la mairie ?](exercices-a1-par-sous-theme.md#a118)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| Prendre le bon bus | Conjuguer aller au présent | Aller s’accorde avec la personne qui se déplace. | Action • aller au centre de langues passer le test. Que dis-tu avec « vous » ?<br>→ Vous allez au centre de langues passer le test. |
+| Indiquer un chemin à pied | Adapter l’impératif pour guider | La consigne commence par un impératif adapté au destinataire. | Il faut marcher sur le chemin piéton. Que dis-tu au groupe ?<br>→ Marchez sur le chemin piéton ! |
+| Les lieux en ville | Choisir au ou à la | Le genre du lieu détermine au ou à la. | Passer le test • le centre de langues. Comment préciser le lieu avec « tu vas » ?<br>→ Pour passer le test, tu vas au centre de langues. |
+
+### [A1.19 · Tu vas où ?](exercices-a1-par-sous-theme.md#a119)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| Lire un horaire de train | Accorder quel avec le nom du trajet | L’interrogatif s’accorde avec le nom du transport ou du billet. | La rampe convient aux poussettes. Quelle question commence par une forme de « quel » ?<br>→ Quelle rampe convient aux poussettes ? |
+| Acheter un titre de transport | Accorder quel dans une demande | L’interrogatif s’accorde avec le nom du transport ou du billet. | Donner pour la facture • l’adresse. Quelle question commence par une forme de « quel » ?<br>→ Quelle adresse donner pour la facture ? |
+| Partager un trajet en voiture | Interroger sur le véhicule ou la place | L’interrogatif s’accorde avec le nom du transport ou du billet. | La voiture a les phares allumés. Quelle question commence par une forme de « quel » ?<br>→ Quelle voiture a les phares allumés ? |
+| Partir en car | Accorder quel au pluriel | L’interrogatif s’accorde avec le nom du transport ou du billet. | Les guides parlent français. Quelle question commence par une forme de « quel » ?<br>→ Quels guides parlent français ? |
+
+### [A1.20 · J’ai un vol pour Bruxelles.](exercices-a1-par-sous-theme.md#a120)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| Vérifier un vol | Choisir la préposition de destination | La destination détermine en, au ou aux. | Destination • Pologne. Projet • chercher un logement. Où va-t-on et pour quoi faire ?<br>→ Nous allons en Pologne pour chercher un logement. |
+| Enregistrer et retrouver ses bagages | Dire la provenance avec de, d’, du ou des | Le pays de départ détermine de, du, d’ ou des. | Origine • Pologne. Bagage • un dossier. D’où vient ce bagage ?<br>→ Je rapporte un dossier de Pologne. |
+| Préparer ses documents de voyage | Distinguer provenance et destination | La préposition indique le départ ou la destination. | Origine • Pologne. Bagage • un dossier. De quel pays revient-on et que faut-il montrer ?<br>→ Il revient de Pologne. Je montre un dossier. |
+
+### [A1.21 · On voudrait réserver pour 2 nuits.](exercices-a1-par-sous-theme.md#a121)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| Réserver une chambre | Poser une question de lieu au pluriel | Où porte sur le lieu et sont reprend plusieurs objets. | J’écris à mes amis. Tu cherches les cartes postales. Que demandes-tu ?<br>→ J’écris à mes amis. Les cartes postales sont où ? |
+| Choisir une formule de séjour | Demander le lieu ou le moment | Où demande un lieu et quand demande un moment. | Tu veux imprimer les billets. Comment demander le moment ?<br>→ Quand peut-on imprimer les billets ? |
+| Décrire la chambre | Situer un objet par rapport à un autre | La position correspond au repère donné dans la chambre. | Tu vois les cartes postales près du miroir. Où sont ces objets ?<br>→ Les cartes postales sont près du miroir. |
+| Explorer les paysages suisses | Employer près de et au bord de | Le déterminant du lieu détermine du, de la ou des. | Tu promènes le chien • le canal de Sion. Comment préciser le lieu avec « au bord » ?<br>→ Tu promènes le chien au bord du canal de Sion. |
+
+### [A1.22 · La météo](exercices-a1-par-sous-theme.md#a122)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| Quel temps fait-il ? | Distinguer il fait et il y a | Le phénomène annoncé détermine le choix entre il fait et il y a. | Bulletin • lourd avant la pluie. Que dit la radio ?<br>→ Il fait lourd avant la pluie. |
+
+### [A1.23 · Les activités sportives](exercices-a1-par-sous-theme.md#a123)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| Proposer une activité sportive | Choisir du, de la ou de l’ après faire | Le nom de l’activité détermine du, de la ou de l’. | Vous faites • marche rapide à midi. Comment nommer cette activité avec faire ?<br>→ Vous faites de la marche rapide à midi. |
+
+### [A1.24 · On va voir ce spectacle ?](exercices-a1-par-sous-theme.md#a124)
+
+| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
+| --- | --- | --- | --- |
+| Inviter à un spectacle | Accorder le démonstratif | Le nom, son nombre et son premier son déterminent le démonstratif. | « L’animateur distribue les rôles. » Comment montrer « l’animateur » avec un démonstratif ?<br>→ Cet animateur distribue les rôles. |
+| Organiser une visite au musée | Distinguer ce, cet et cette | Le nom, son nombre et son premier son déterminent le démonstratif. | « La guide porte l’insigne du musée. » Comment montrer « l’insigne » avec un démonstratif ?<br>→ La guide porte cet insigne du musée. |
+| Trouver le lieu de la sortie | Employer cet devant une voyelle | Le nom, son nombre et son premier son déterminent le démonstratif. | La salle du fond est pleine. Dans quelle salle faut-il éviter d’entrer ?<br>→ Cette salle est déjà pleine. |
+| Rencontrer les artistes | Accorder le démonstratif avec la personne | Le nom, son nombre et son premier son déterminent le démonstratif. | « L’invité raconte son voyage. » Comment montrer « l’invité » avec un démonstratif ?<br>→ Cet invité raconte son voyage. |
+
+<!-- Mise à jour avec node scripts/documenter-parcours-fle-a1.cjs --write -->

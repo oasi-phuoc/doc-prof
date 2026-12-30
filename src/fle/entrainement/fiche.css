@@ -51,3 +51,12 @@
 .fle-training[data-step="grammaire"]:is([data-unit="salsaA2"],[data-unit="a2-l07"],[data-unit="orientationA2"],[data-unit="a2-l20"]) .fle-blank {
   min-width:68mm;
 }
+
+.fle-training .ft-cadrans { display:grid; gap:var(--fle-question-padding); }
+.fle-training .ft-cadran {
+  display:grid; grid-template-columns:35mm minmax(0,1fr); align-items:center; gap:5mm;
+  break-inside:avoid;
+}
+.fle-training .ft-cadran > div:first-child { text-align:center; }
+.fle-training .ft-cadran svg { display:block; width:35mm; height:35mm; }
+.fle-training .ft-cadran .fle-line { min-height:var(--fle-writing-space,12mm); height:auto; }

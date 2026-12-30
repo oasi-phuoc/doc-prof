@@ -25,10 +25,10 @@ const targets:[string,string,string][]=[
   ['campus','la question sur la salle ou l’étage','On demande dans quelle salle ou à quel étage.'],
   ['devoirs','la question sur la durée ou le délai','Combien de temps demande une durée, pour quand une date limite.'],
   ['inscription','le mot interrogatif','Le mot choisi demande le lieu, le moment ou la manière.'],
-  ['dateInvitation','le mot devant la date','On emploie le pour une date précise et en pour le mois ou l’année.'],
+  ['dateInvitation','le jour avec ou sans le','Une habitude ou une date précise prend le. Un jour seul pour une fois se dit sans article.'],
   ['mois','le repère du calendrier','En introduit le mois seul. Le précède le jour d’une date précise.'],
   ['saisons','la saison et le mot au ou en','Le repère de temps permet de choisir au printemps, en été, en automne ou en hiver.'],
-  ['heureInvitation','le mot heure au bon nombre','Heure reste au singulier après une et prend un s à partir de deux.'],
+  ['heureInvitation','le groupe qui indique l’heure du rendez-vous','L’heure annoncée correspond aux deux aiguilles. Utilisez à, puis heure ou heures si nécessaire.'],
   ['meteo','la forme du bulletin météo','Le phénomène annoncé détermine le choix entre il fait et il y a.'],
   ['a1-l10','la demande polie au magasin','Je voudrais et nous voudrions indiquent qui fait la demande.'],
   ['cadeaux','le verbe qui annonce le prix','Coûte ou coûtent dépend du nombre de cadeaux.'],
@@ -111,6 +111,8 @@ const byUnit = new Map(targets.flatMap(([units,focus,criterion])=>
 export function grammarTarget(unit:string,revision=2) {
   if (revision===1 && ['salsaA2','a2-l07'].includes(unit)) return {focus:'le pronom de lieu',criterion:'Y remplace le lieu et se place devant le verbe.'}
   if (revision===1 && ['orientationA2','a2-l20'].includes(unit)) return {focus:'le pronom qui reprend la quantité',criterion:'En remplace le nom et le nombre est conservé.'}
+  if (unit==='dateInvitation' && revision===1) return {focus:'le mot devant la date',criterion:'On emploie le pour une date précise et en pour le mois ou l’année.'}
+  if (unit==='heureInvitation' && revision===1) return {focus:'le mot heure au bon nombre',criterion:'Heure reste au singulier après une et prend un s à partir de deux.'}
   if (unit==='monVisage' && revision===1) return {focus:'le groupe avec yeux',criterion:'Le nom œil devient yeux au pluriel.'}
   if (unit==='saisons' && revision===1) return {focus:'le mot devant la saison',criterion:'On dit au printemps, en été, en automne et en hiver.'}
   if (unit==='etatCivil' && revision===1) return {focus:'la situation de famille',criterion:'Le mot qui indique l’état civil s’accorde avec la personne.'}

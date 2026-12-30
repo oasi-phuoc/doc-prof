@@ -32,6 +32,8 @@ const identityTitles:Record<number,string> = {
 export function exerciseTitle(subject:Training['subject'],id:number,unit?:string) {
   if (subject==='grammaire') {
     if (unit==='identite' && identityTitles[id]) return identityTitles[id]
+    if (unit==='heureInvitation' && [4,7,16].includes(id))
+      return id===4 ? 'Associer les heures aux cadrans' : id===7 ? 'Lire les aiguilles et compléter' : 'Donner le rendez-vous sans aide'
     const atelier=unit && familyWorkshop(unit,id)
     if (atelier) return atelier[0]
     const target=unit && grammarTarget(unit)

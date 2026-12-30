@@ -1,3 +1,4 @@
+import { jours, horaires } from './rendez-vous'
 import { shortSeries } from './lecons'
 import { culture } from './culture'
 import { town } from './ville'
@@ -67,6 +68,9 @@ const units: Record<string, string> = {
   'a1-l24': 'meteo',
 }
 
-export function a1Lesson(sheet: string) {
-  return byUnit.get(units[sheet] ?? units[sheet.replace(/-1$/, '')])
+export function a1Lesson(sheet: string, revision?:1|2) {
+  const unit=units[sheet] ?? units[sheet.replace(/-1$/, '')]
+  if (revision!==1 && unit==='dateInvitation') return jours
+  if (revision!==1 && unit==='heureInvitation') return horaires
+  return byUnit.get(unit)
 }

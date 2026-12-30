@@ -204,7 +204,7 @@ test('Les fiches courtes gardent leurs anciennes sélections et renouvellent les
     for (const exercise of ['text','write']) {
       const page = { exerciseType:'fle-'+id+'-'+exercise }
       const draw = generateFle(page,35).items[0].flePage.encounter
-      assert.equal(draw.selection.grammarRevision,['fle-a2-l07','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
+      assert.equal(draw.selection.grammarRevision,['fle-a1-l22','fle-a2-l07','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
       for (const row of draw.selection.rows) {
         assert.ok(!taken.has(row))
         taken.add(row)
@@ -391,7 +391,7 @@ test('A1 · la consigne fournit le sujet, le proche ou le repère de temps du co
   }
   for (const c of cases('outilsBureau')) assert.ok(c.cue.includes('« '+c.full.split(' besoin ')[0]+' »'),c.id)
   for (const c of cases('tenue')) assert.ok(c.cue.includes('« '+c.full.split(' ')[0]+' »'),c.id)
-  for (const c of cases('heureInvitation')) assert.ok(c.cue.includes(c.source.split(' à ').at(-1)),c.id)
+  for (const revision of [1,2]) for (const c of get('grammaire/banks').situationBank('heureInvitation',revision).cases) assert.ok(c.cue.includes(c.source.split(' à ').at(-1)),c.id)
   for (const c of get('grammaire/banks').situationBank('saisons',1).cases) assert.ok(c.cue.includes(c.full.split(' ').at(-1)),c.id)
   for (const c of cases('saisons')) assert.ok(c.hint && c.cue.includes(c.hint) && c.cue.includes(c.full.slice(0,-c.answer.length-2)),c.id)
   for (const c of cases('boissons')) {
@@ -653,4 +653,88 @@ test('Les séances longues se séparent uniquement en cas de débordement. Les n
     }
     assert.equal(JSON.stringify(sheet),stored)
   }
+})
+
+test('Les jours · une invitation, une habitude ou une date précise sans mélanger les années',()=>{
+  const bank=situationBanks.get('dateInvitation')
+  const days=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche']
+  assert.equal(bank.revision,2)
+  assert.equal(bank.cases.length,50)
+  const answers=new Set(bank.cases.map(c=>c.answer))
+  for (const day of days) assert.ok(answers.has(day) && answers.has('le '+day),day)
+  for (const c of bank.cases) {
+    const day=c.answer.replace(/^le /,'').split(' ')[0]
+    const index=days.indexOf(day)
+    assert.notEqual(index,-1)
+    assert.doesNotMatch(c.cue+c.full,/\d{4}|janvier|février|mars|avril|mai\b|juin|juillet|août|septembre|octobre|novembre|décembre/i)
+    if(c.hint.startsWith('La veille')) assert.ok(c.hint.endsWith(days[(index+1)%7]))
+    if(c.hint.startsWith('Le lendemain')) assert.ok(c.hint.endsWith(days[(index+6)%7]))
+    assert.equal(c.answer.startsWith('le '),c.hint.startsWith('Chaque semaine') || /\d/.test(c.hint))
+  }
+})
+
+test('Les cadrans · lire les deux aiguilles, conserver la réponse sur les trois formats et respecter les modifications',()=>{
+  const {situationPractice}=get('grammaire/practice-bank')
+  const bank=situationBanks.get('heureInvitation')
+  const unit=bank.unit
+  const hours=['minuit','une heure','deux heures','trois heures','quatre heures','cinq heures','six heures',
+    'sept heures','huit heures','neuf heures','dix heures','onze heures','midi']
+  assert.equal(bank.revision,2)
+  for(const c of bank.cases) {
+    const [h,m]=c.hint.split(' h').map(Number)
+    const answer='à '+hours[m===45?h+1:h]
+    assert.ok(c.answer.startsWith(answer),c.id)
+    if(m===45)assert.equal(c.answer,answer+' moins le quart')
+    if(m===15)assert.equal(c.answer,answer+' et quart')
+    if(m===30)assert.equal(c.answer,answer+(h%12?' et demie':' et demi'))
+  }
+  const task={unit,revision:2,draw:53,chapter:chapter(unit),quantity:50,hints:false}
+  for(const id of [4,7,16]) {
+    const rows=trainingCases(bank,task.draw,id,50)
+    const html=render(Grammar,{...task,id},false)
+    const key=render(Grammar,{...task,id},true)
+    assert.equal((html.match(/<svg /g)??[]).length,50)
+    for(const c of rows) {
+      const [h,m]=c.hint.split(' h').map(Number)
+      const panel=html.split('data-case="'+c.id+'"')[1].split('</svg>')[0]
+      assert.ok(panel.includes('rotate('+(h%12*30+m/2)+' 60 60)'),c.id)
+      assert.ok(panel.includes('rotate('+(m*6)+' 60 60)'),c.id)
+      assert.ok(key.includes(c.answer),c.id)
+      if(id===16)assert.ok(!html.includes(c.answer))
+    }
+    const {pool}=situationPractice(bank,id,task.draw)
+    const practice={key:pool.key,ids:[0],edits:{0:{values:['Léa appelle ….','à midi','il est midi','à minuit','Le téléphone sonne à midi.']}}}
+    const props={...task,id,practice,quantity:1,batch:{offset:0,total:1,length:1}}
+    const edited=render(Grammar,props,false)
+    assert.ok(edited.includes('Léa appelle') && !edited.includes('ft-cadran'))
+    assert.ok(render(Grammar,props,true).includes('à midi'))
+  }
+})
+
+test('Les jours et les cadrans · conserver les tirages de la première révision et les couleurs des cent phrases',()=>{
+  const {bankOf}=get('enchante/bank')
+  const {situationBank}=get('grammaire/banks')
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  const patterns=get('entrainement/classes-grammaire.json')
+  for(const [unit,sheet] of [['dateInvitation','a1-l22-1'],['heureInvitation','a1-l22-2']]) {
+    for(const revision of [1,2]) {
+      const {cases}=situationBank(unit,revision)
+      const fleSelection={grammarRevision:revision,rows:[4,1,6]}
+      const page={exerciseType:'fle-'+sheet+'-text',fleSelection}
+      const draw=generateFle(page,53).items[0].flePage.encounter
+      assert.deepEqual(draw.selection,fleSelection)
+      assert.deepEqual(bankOf(draw).questionRow(draw,4).slice(0,2),[cases[4].prompt,cases[4].answer])
+      for(const c of cases) {
+        assert.equal(grammarTokens(c.full,c.id).length,patterns[c.id].length,c.id)
+      }
+    }
+  }
+})
+
+test('Classes grammaticales · le nom composé rendez-vous reste un seul mot, les inversions restent distinctes',()=>{
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  const tokens=grammarTokens('Mon rendez-vous tombe le lundi 3.','dateInvitation/2/22')
+  assert.deepEqual(tokens[1],{text:'rendez-vous',category:'nom'})
+  assert.equal(tokens.length,6)
+  assert.deepEqual(grammarTokens('Venez-vous ?').map(t=>t.text),['Venez','-vous'])
 })
