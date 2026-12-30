@@ -7,12 +7,16 @@ import { reuse } from './b1/reemploi'
 import { ordered } from '../dossier/worksheet'
 import type { SituationBank, Situation } from './model'
 
-function Answer({ correction, item, lines = 1, example = false }: {
-  correction: boolean, item: Situation, lines?: number, example?: boolean
+function Answer({ correction, item, lines = 1, example = false, question }: {
+  correction: boolean, item: Situation, lines?: number, example?: boolean, question?:string
 }) {
-  if (!correction) return <>{Array.from({length:lines}, (_,i) => <div key={i} className="fle-line"/>)}</>
-  return <p className="fd-key">{example && 'Exemple de réponse · '}{item.full}
-    {!example && <><br/>{item.reason}</>}</p>
+  return <>
+    {correction ? <p className="fd-key">{example && 'Exemple de réponse · '}{item.full}</p>
+      : Array.from({length:lines}, (_,i) => <div key={i} className="fle-line"/>)}
+    {question && <p><b>Justifiez.</b> {question}</p>}
+    {correction && !example && <p className="fd-key">{item.reason}</p>}
+    {!correction && question && <><div className="fle-line"/><div className="fle-line"/></>}
+  </>
 }
 
 export function Practice({ bank, draw, correction, story = false, batch,practice }: {
@@ -38,7 +42,7 @@ export function Practice({ bank, draw, correction, story = false, batch,practice
       <h3>Transformez la phrase</h3>
       {story && bank.unit === 'b1-l01-1' && <p>{transform.cue}</p>}
       <p>{transform.source}　<b>{transform.change}</b></p>
-      <Answer correction={correction} item={transform} lines={2}/>
+      <Answer correction={correction} item={transform} lines={2} question={brief?.question}/>
     </section>
     <section data-case={production.id}>
       <h3>À vous{brief && ' · '+brief.support}</h3>

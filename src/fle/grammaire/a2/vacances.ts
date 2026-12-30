@@ -45,7 +45,7 @@ function condition(unit: string, items: string[]) {
         'Mettez la deuxième action au futur simple.',
         source + ' Que se passera-t-il ?',
         inf,
-        'Après si, garde le présent. Avec « ' + person + ' », le futur est « ' + verb + ' ».',
+        'Après si, gardez le présent. Avec « ' + person + ' », le futur est « ' + verb + ' ».',
       )
     },
   )

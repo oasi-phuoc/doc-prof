@@ -8,8 +8,8 @@ const tones = [
 ]
 export const shop = series(
   'b1-l05-1',
-  'Le conditionnel permet de demander poliment ou de donner un conseil. Prends la base du futur et la fin de l’imparfait.',
-  'Choisissez le votre demandé. Utilisez le conditionnel présent.',
+  'Le conditionnel permet de demander poliment ou de donner un conseil. Prenez le radical du futur et les terminaisons de l’imparfait.',
+  'Adaptez le ton à la situation. Employez le conditionnel présent.',
   lines(`
 me montrer le fermoir|emballer ce vase|expliquer les frais de port|vérifier le numéro de série|resserrer cette branche de lunettes
 déduire le bon d’achat|livrer le canapé à l’étage|mettre les bottes de côté|tester la pile|reprendre le vieux frigo
@@ -60,7 +60,7 @@ Tu/promets/la livraison/aux mariés|Le garage/facture/les pneus/au conducteur|On
 Nous/réservons/le modèle/aux habitués|Je/rapporte/la veste/à mon fils|Il/fait suivre/les photos/à ses collègues|Le tailleur/conseille/la coupe/au jeune homme|Tu/signales/le retard/aux invités
 On/retourne/les articles/au fabricant|Je/lis/la garantie/à mes parents|La banque/accorde/le prêt/au couple|Ils/apportent/les courses/à leur grand-mère|Vous/transmettez/le devis/aux propriétaires
 La couturière/rend/la robe/à la danseuse|Nous/livrons/les meubles/aux locataires|Tu/commandes/le gâteau/au pâtissier|On/présente/la facture/au comptable|Le magasin/offre/les échantillons/aux passants
-Elle/vend/le casque/à son voisin|Vous/redonnez/la clé/aux mécaniciens|Je/réclame/les pièces/à la casse|Le bijoutier/expédie/la bague/au client|Nous/conseillons/le forfait/aux touristes
+Elle/vend/le casque/à son voisin|Vous/redonnez/la clé/aux mécaniciens|Je/réclame/les pièces/à la garagiste|Le bijoutier/expédie/la bague/au client|Nous/conseillons/le forfait/aux touristes
 Tu/prêtes/les outils/à ton amie|Ils/montrent/le résultat/aux apprentis|Le livreur/tend/la tablette/au gardien|On/envoie/les tarifs/aux écoles|Je/loue/le stand/à la fleuriste
 Vous/expliquez/la procédure/aux stagiaires|La vendeuse/propose/les sandales/à sa cliente|Tu/rends/le tablier/au chef|Le magasin/réserve/la vitrine/aux artistes|Nous/rapportons/les bouteilles/au marchand
 Je/demande/le total/à la caissière|Le site/confirme/la commande/aux clients|On/distribue/les catalogues/aux visiteurs|Elle/prête/la remorque/au jardinier|Tu/remets/le paquet/à la concierge

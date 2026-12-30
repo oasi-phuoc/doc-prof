@@ -38,7 +38,7 @@ const infinitive: Record<string, string> = {
 }
 export const facts = series(
   'b1-l13-1',
-  'Après une certitude, choisis l’indicatif. Après un doute, une crainte ou une possibilité, choisis le subjonctif.',
+  'Après une certitude, choisissez l’indicatif. Après un doute, une crainte ou une possibilité, choisissez le subjonctif.',
   'Présentez une nouvelle. Indiquez si elle est vérifiée ou incertaine. Choisissez le bon mode.',
   lines(`
 le col/est/soit/ouvert|la panne/vient/vienne/du réseau|les écoles/ont/aient/congé|le vote/a/ait/lieu dimanche|les bus/sont/soient/gratuits
@@ -62,14 +62,14 @@ le titre/convient/convienne/au sujet|la rédaction/doit/doive/payer|la signature
       open + ' [' + (sure ? ind : sub) + '] ' + b + '.',
       [sure ? sub : ind, infinitive[ind]],
       cap(s) + ' ' + ind + ' ' + b + '.',
-      'Commencez par « ' + head + ' que ». Choisis le mode.',
+      'Commencez par « ' + head + (vowel(s) ? ' qu’' : ' que') + ' ». Choisissez le mode.',
       cap(s) + ' / ' + infinitive[ind] + ' ' + b + '. Comment continuer « ' + head + ' » ?',
       infinitive[ind],
       '« ' +
         head +
         ' » indique ' +
         (sure ? 'un fait présenté comme sûr' : 'une incertitude') +
-        '. Choisis ' +
+        '. Choisissez ' +
         mode +
         '.',
     )

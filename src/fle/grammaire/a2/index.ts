@@ -39,7 +39,7 @@ export const a2Banks = [
   ),
   makeBank(
     'banqueA2',
-    'Au passé composé, place ne et pas autour de l’auxiliaire. Exemple · Je n’ai pas payé.',
+    'Au passé composé, placez ne et pas autour de l’auxiliaire. Exemple · Je n’ai pas payé.',
     'Dites non. Utilisez le passé composé avec ne … pas.',
     banking,
   ),

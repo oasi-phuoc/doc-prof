@@ -124,7 +124,7 @@ function quantity(unit: string, items: string[]) {
         'Remplacez le nom. Gardez la quantité.',
         source + ' Comment éviter de répéter « ' + name + ' » ?',
         cap(name),
-        'En reprend « ' + name + ' ». Garde « ' + number + ' » après « ' + verb + ' ».',
+        'En reprend « ' + name + ' ». Gardez « ' + number + ' » après « ' + verb + ' ».',
       )
     },
   )

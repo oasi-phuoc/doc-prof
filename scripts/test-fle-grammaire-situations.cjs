@@ -158,6 +158,7 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
 test('B1 · les 22 notions, une réponse guidée, une transformation et une production avec modèle', () => {
   const points = fleTypes.filter(t => t.topic.startsWith('fle-b1-') && t.part === 'point')
   assert.equal(points.length,22)
+  const justifications=new Set()
   for (const activity of points) {
     const page = { topic:activity.topic, exerciseType:activity.id }
     const options = fleMenu(activity,page).current.options
@@ -181,6 +182,12 @@ test('B1 · les 22 notions, une réponse guidée, une transformation et une prod
     }
     const brief=get('grammaire/b1/reemploi').reuse(ordered(bank.cases,variant)[4])
     assert.ok(student.includes(brief.support) && key.includes(brief.criterion))
+    const transform=ordered(bank.cases,variant)[3]
+    assert.ok(brief.question.endsWith('?') && !justifications.has(brief.question),bank.unit)
+    justifications.add(brief.question)
+    assert.ok(student.includes(brief.question) && key.includes(brief.question),bank.unit)
+    assert.ok(key.includes(renderToStaticMarkup(transform.reason)),transform.id)
+    assert.equal((student.match(/<b>Justifiez\.<\/b>/g)??[]).length,1,bank.unit)
     const second=render(LessonPage,{activity,draw:variant+1},false)
     assert.notEqual(second,student)
     assert.doesNotMatch(render(LessonPage,{activity},false),/data-case=/)
@@ -425,5 +432,20 @@ test('A1 · les calendriers et plans justifient plusieurs réponses distinctes e
       assert.ok(render(Dossier,props,true).includes(first.full))
       assert.equal(redrawDossier(options,7,0,undefined,unit).grammarRevision,2)
     }
+  }
+})
+
+test('Les consignes et les explications vouvoient la classe, indépendamment du dialogue',()=>{
+  for(const {rule,action,cases} of situationBanks.values()) {
+    const problems=/(?:^|[.,] )(?:[gG]arde|[cC]hoisis|[pP]lace|[cC]herche|[pP]rends|[pP]ose|[aA]ccorde|[vV]érifie|[eE]mploie|[nN]e répète) |le votre demandé/
+    for(const text of [rule,action,...cases.flatMap(c=>[c.change,c.reason])]) assert.doesNotMatch(text,problems)
+  }
+})
+test('Grammaire · les groupes de quatre ou six formes ont deux rangées égales',()=>{
+  const {Choices}=get('grammaire/Choices')
+  for (const n of [4,6]) {
+    const words=Array.from({length:n},(_,i)=>String(i+1))
+    assert.ok(render(Choices,{words,balanced:true},false).includes('repeat('+n/2+','))
+    assert.ok(render(Choices,{words},false).includes('repeat(4,'))
   }
 })

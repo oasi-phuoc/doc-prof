@@ -19,7 +19,7 @@ function article(n: string) {
 }
 export const dont = series(
   'b1-l04-1',
-  'Cherchez le groupe avec « de ». Remplacez tout ce groupe par « dont ». Ne répète pas « de ».',
+  'Cherchez le groupe avec « de ». Remplacez tout ce groupe par « dont ». Ne répétez pas « de ».',
   'Présentez le lieu ou l’objet avec dont. Ajoutez une précision.',
   lines(`
 le festival de rue|la restauration du retable|les fouilles près du Rhône|la sortie en raquettes|le nouveau parcours tactile
@@ -98,15 +98,15 @@ la cascade/part un tunnel|les statues/on cache les câbles|le décor/les comédi
         clause +
         '.',
       'Reliez avec une forme de « lequel ».',
-      'Guide · ' + n + '. Quel détail donner avec « ' + prep + ' » ?',
+      'Guide · ' + n + '. Indice · ' + clause + '. Comment relier ce détail au lieu ou à l’objet avec « ' + prep + ' » ?',
       prep,
       '« ' +
         n +
         ' » est ' +
         ['masculin singulier', 'féminin singulier', 'masculin pluriel', 'féminin pluriel'][f] +
-        '. Garde « ' +
+        '. Gardez « ' +
         prep +
-        ' » et accorde le pronom.',
+        ' » et accordez le pronom.',
     )
   },
 )

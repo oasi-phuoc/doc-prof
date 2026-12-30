@@ -19,6 +19,33 @@ const supports: Record<string, string[]> = {
   'b1-l14': ['Réunion de quartier', 'Message aux bénévoles', 'Courrier des lecteurs'],
   'b1-l15': ['Avis à la commune', 'Conversation avec un voisin', 'Message aux voyageurs'],
 }
+// Une question de justification pour la transformation. Elle doit permettre
+// d’expliquer la décision de l’élève sans dévoiler la forme attendue.
+const questions: Record<string,string> = {
+  'b1-l01-1':'Quel temps marque l’action la plus ancienne ?',
+  'b1-l01-2':'Où se trouve le complément direct ? Quel effet a sa place sur l’accord ?',
+  'b1-l02-1':'Quelle préposition demande le premier verbe ?',
+  'b1-l02-2':'Le verbe a-t-il un complément direct ? Quel auxiliaire convient ?',
+  'b1-l03-1':'Quelle étape est déjà terminée ? Comment le verbe l’indique-t-il ?',
+  'b1-l03-2':'Quels temps expriment l’hypothèse et son résultat ?',
+  'b1-l04-1':'Quel groupe de mots le pronom remplace-t-il ?',
+  'b1-l04-2':'Quel nom le pronom reprend-il ? Quels sont son genre et son nombre ?',
+  'b1-l05-1':'Quel effet produit le conditionnel dans cette situation ?',
+  'b1-l05-2':'Que reprend chaque pronom ? Dans quel ordre les placez-vous ?',
+  'b1-l06-1':'Qui fait chaque action ? Quel effet cela a-t-il sur le second verbe ?',
+  'b1-l07-1':'Quelle relation unit les deux faits ? Quel élément suit le mot de liaison ?',
+  'b1-l08-1':'Quelle expression détermine le mode du second verbe ?',
+  'b1-l09-1':'Quel type de parole rapportez-vous ? Quel mot sert à l’introduire ?',
+  'b1-l10-1':'Qui fait les deux actions ? Comment formez-vous le gérondif ?',
+  'b1-l10-2':'Comment la forme du verbe exprime-t-elle le regret ?',
+  'b1-l11-1':'Quel rapport le mot de liaison établit-il entre les deux faits ?',
+  'b1-l12-1':'Quel est le nouveau sujet ? Comment commande-t-il l’accord ?',
+  'b1-l13-1':'Quel indice de certitude ou de doute justifie le mode choisi ?',
+  'b1-l13-2':'Quelle est la fonction du groupe mis en valeur ?',
+  'b1-l14-1':'Quel fait est terminé ? Comment le temps choisi le montre-t-il ?',
+  'b1-l15-1':'Quelle forme suit le mot de liaison ? Pourquoi convient-elle ?',
+}
+
 const criteria: Record<string, string> = {
   'b1-l01-1': 'Le fait le plus ancien est au plus-que-parfait.',
   'b1-l01-2': 'L’accord tient compte de la place du complément direct.',
@@ -46,5 +73,5 @@ const criteria: Record<string, string> = {
 
 export function reuse(item: Situation) {
   const [unit, , position] = item.id.split('/')
-  return { support: supports[unit.slice(0, -2)][(Number(position) - 1) % 3], criterion: criteria[unit] }
+  return { question: questions[unit], support: supports[unit.slice(0, -2)][(Number(position) - 1) % 3], criterion: criteria[unit] }
 }

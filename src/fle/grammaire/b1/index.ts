@@ -20,7 +20,7 @@ export const b1Banks = [
   ),
   makeBank(
     'b1-l01-2',
-    'Avec avoir, cherche le complément direct. Pose la question « qui ? » ou « quoi ? ». Accorde le participe si le complément est placé avant le verbe.',
+    'Avec avoir, cherchez le complément direct. Posez la question « qui ? » ou « quoi ? ». Accordez le participe si ce complément précède le verbe.',
     'Répondez au passé composé avec avoir. Vérifiez l’accord du participe.',
     agreements,
   ),

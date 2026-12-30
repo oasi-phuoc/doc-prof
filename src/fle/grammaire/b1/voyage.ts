@@ -62,7 +62,7 @@ les valises/*passées au contrôle/prenez un chariot|la cheffe/*montée à bord/
       [past + ' ' + pp, (n === 4 ? aux.slice(0, -1) + 'ont' : aux) + ' ' + pp],
       first + '. Puis ' + b + '.',
       'Commencez par « ' + prefix + ' ». Utilisez le futur antérieur.',
-      first + '. Et après ?',
+      first + '. Puis ' + b + '. Quelle étape sera terminée avant l’autre ?',
       infinitives[i],
       'Avec « ' +
         s +

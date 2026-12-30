@@ -215,7 +215,7 @@ export const instructions = [
   ),
   series(
     'a1-l05',
-    'Je peux ouvrir. Nous pouvons ouvrir. Après pouvoir, garde le deuxième verbe à l’infinitif.',
+    'Je peux ouvrir. Nous pouvons ouvrir. Après pouvoir, gardez le deuxième verbe à l’infinitif.',
     'Expliquez ce que vous pouvez faire à la maison.',
     repairs,
     (s, i) => conjugate('peux peux peut pouvons pouvez peuvent', 'pouvoir', s, i),

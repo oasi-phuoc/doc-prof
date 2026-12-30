@@ -64,7 +64,7 @@ montrer la cicatrice|lire la notice|parler moins vite|remplir la gourde|montrer 
         ? 'La personne donne une consigne. Utilisez « de » et un infinitif.'
         : q
           ? 'On peut répondre oui ou non. Utilisez « si » sans « est-ce que ».'
-          : 'La personne donne une information. Emploie « que » ou « qu’ » devant une voyelle.',
+          : 'La personne donne une information. Employez « que » ou « qu’ » devant une voyelle.',
     )
   },
 )
@@ -92,7 +92,7 @@ Elles se font des amis/danser/dansant/le jeudi|Je mange moins vite/mâcher/mâch
       ['en ' + v, 'en ' + g + 's'],
       a + '. Moyen · ' + v + ' ' + b + '.',
       'Reliez avec un gérondif.',
-      a + '. Comment faire avec « ' + v + ' » ?',
+      a + '. Moyen · ' + v + ' ' + b + '. Comment relier les deux actions ?',
       v,
       'Les deux actions ont le même sujet. « Nous ' + g.slice(0, -3) + 'ons » donne « en ' + g + ' ».',
     )

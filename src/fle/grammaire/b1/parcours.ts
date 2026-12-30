@@ -87,7 +87,7 @@ la feuille du test|le pneu usé|le sablier de l’épreuve|le pot de terre cuite
       subject + ' ' + verb + ' ' + row + '. Et hier ?',
       verb,
       direct
-        ? 'Demandez « quoi ? » après « ' + verb + ' ». Il y a un objet direct. Choisis « avoir ».'
+        ? 'Demandez « quoi ? » après « ' + verb + ' ». Il y a un objet direct. Choisissez « avoir ».'
         : 'La personne se déplace sans objet direct. Avec « être », le participe s’accorde avec le sujet.',
     )
   },

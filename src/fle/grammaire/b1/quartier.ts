@@ -75,7 +75,7 @@ on/a/trié le verre|les chevreuils/sont/rentrés dans le bois|la commune/a/limit
         aux +
         ' » devient « ' +
         sub +
-        ' ». Garde le participe « ' +
+        ' ». Gardez le participe « ' +
         pp +
         ' ».',
     )
@@ -84,7 +84,7 @@ on/a/trié le verre|les chevreuils/sont/rentrés dans le bois|la commune/a/limit
 
 export const concession = series(
   'b1-l15-1',
-  'Après bien que, utilisez le subjonctif. Après même si, utilisez l’indicatif. Après malgré, place un nom.',
+  'Après bien que, utilisez le subjonctif. Après même si, utilisez l’indicatif. Après malgré, placez un groupe nominal.',
   'Exprimez un obstacle et un résultat inattendu. Vérifiez la forme après le lien.',
   lines(`
 le passage soit étroit/le fauteuil passe|le bus ait du retard/je suis à l’heure|la pente soit raide/elle monte à vélo|les quais soient loin/on entend le train|le moteur fasse du bruit/le bébé dort

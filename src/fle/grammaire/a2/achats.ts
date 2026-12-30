@@ -109,7 +109,7 @@ function agreement(unit: string, items: string[]) {
         who + ' ' + name + ' [' + word + '].',
         [other, wrong],
         source,
-        'Ajoutez « ' + other + ' ». Vérifie la fin du mot.',
+        'Ajoutez « ' + other + ' ». Vérifiez l’accord avec le nom.',
         source + ' Mot à adapter • ' + other + '. Comment préciser ?',
         other,
         '« ' + name + ' » est au ' + (plural ? 'pluriel' : 'singulier') + '. Écrivez « ' + word + ' ».',

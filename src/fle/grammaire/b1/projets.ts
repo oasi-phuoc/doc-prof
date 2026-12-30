@@ -27,7 +27,7 @@ Le comité vote un budget/chaque équipe ait du matériel|Il prête son casque/l
       a + '. Dans quel but ?',
       undefined,
       same
-        ? 'Le sujet fait les deux actions. Après « pour », garde l’infinitif.'
+        ? 'Le sujet fait les deux actions. Après « pour », gardez l’infinitif.'
         : 'Le sujet change. Après « pour que », mettez le second verbe au subjonctif.',
     )
   },
@@ -35,7 +35,7 @@ Le comité vote un budget/chaque équipe ait du matériel|Il prête son casque/l
 
 export const housing = series(
   'b1-l07-1',
-  'Pour opposer deux faits, relie deux phrases avec alors que ou tandis que. Avec contrairement à, indique qui ou quoi sert de comparaison.',
+  'Pour opposer deux faits, reliez deux phrases avec alors que ou tandis que. Après contrairement à, nommez la personne ou la chose comparée.',
   'Opposez les deux éléments du logement. Utilisez un lien d’opposition.',
   lines(`
 La cuisine donne au sud/le séjour reste sombre|Je préfère le centre/mon frère veut du calme|L’ancien bail incluait le chauffage/le nouveau le facture à part|Les locataires réclament une douche/la régie propose une baignoire|Le balcon sèche vite/la cave reste humide
@@ -144,7 +144,7 @@ la porte/soit/est/ouverte|tu/attendes/attends/le signal|les enfants/puissent/peu
       prefix + ' [' + a + '] ' + tail + '.',
       [b, verbs[b]],
       cap(s) + ' ' + b + ' ' + tail + '.',
-      'Commencez par « ' + start + ' que ».',
+      'Commencez par « ' + start + (vowel(s) ? ' qu’' : ' que') + ' ».',
       'Projet · ' + s + ' / ' + verbs[b] + ' ' + tail + '. Comment poursuivre « ' + start + ' » ?',
       undefined,
       '« ' + start + ' » demande le subjonctif. Avec « ' + s + ' », écrivez « ' + a + ' ».',

@@ -8,7 +8,7 @@ const links = [
 ]
 export const meal = series(
   'b1-l11-1',
-  'Choisissez le lien selon le sens. Car explique. Donc donne le résultat. Pourtant signale une surprise. Puis donnez la suite. En revanche oppose deux points.',
+  'Choisissez le lien selon le sens. « Car » explique. « Donc » donne le résultat. « Pourtant » signale une surprise. « Puis » annonce la suite. « En revanche » oppose deux idées.',
   'Reliez les faits. Choisissez un mot qui exprime le lien demandé.',
   lines(`
 Je refuse le dessert/je dois partir|Tu vérifies le paquet/ton fils est allergique|Nous mangeons dedans/le vent se lève|Le café ferme/la machine est en panne|Elle choisit le tofu/elle évite la viande
@@ -79,7 +79,7 @@ Un code/verrouille/la tablette/verrouillé|Le système/sauvegarde/les photos/sau
         ' » est ' +
         (fem ? 'féminin' : 'masculin') +
         (pl ? ' pluriel.' : ' singulier.') +
-        ' Accorde « être » et le participe avec lui.',
+        ' Accordez « être » et le participe avec lui.',
     )
   },
 )
