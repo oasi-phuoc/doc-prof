@@ -19,8 +19,8 @@ test('A1 · des salutations au concert, au moins dix cas par objectif', () => {
   }
 })
 
-test('A2 · des achats aux réservations de salle, dix cas par objectif', () => {
-  for (const {id} of objectifs.filter(o => o.bank.startsWith('GR-A2-') && o.id <= 'G129'))
+test('A2 · des achats aux sorties sur le lac, dix cas par objectif', () => {
+  for (const {id} of objectifs.filter(o => o.bank.startsWith('GR-A2-') && o.id <= 'G143'))
     assert.equal(variantesA2[id]?.length,8,id)
 })
 
@@ -207,4 +207,16 @@ test('A2 · auxiliaires, participe passé et pronom de lieu dans les démarches 
       assert.doesNotMatch(réponse, /\b(?:ai|as|a|avons|avez|ont) (?:arrivé|reparti|resté|revenu)/iu)
   for (const [, , réponse] of variantesA2.G126.slice(2))
     assert.match(réponse, /(?:vais|va|allez|allons)(?: pas)? y /iu)
+})
+
+test('A2 · pronoms et conditions pour les dons et les loisirs', () => {
+  for (const cas of [variantesA2.G130,variantesA2.G131])
+    for (const [, , réponse] of cas)
+      assert.doesNotMatch(réponse, /\bque (?:elle|il|intéresse)|\bqui (?:tu|je|nous) /iu)
+  for (const cas of [variantesA2.G140,variantesA2.G141])
+    for (const [, , réponse] of cas)
+      assert.doesNotMatch(réponse, /\bleurs (?:donne|envoie|montre)|\b(?:leur|lui) vais /iu)
+  for (const cas of [variantesA2.G142,variantesA2.G143])
+    for (const [, , réponse] of cas)
+      assert.doesNotMatch(réponse, /\bsi il |\bs’il (?:pleuvra|fera)|\bsi le (?:bateau|sentier) (?:arrivera|sera|partira)/iu)
 })
