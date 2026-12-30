@@ -1,3 +1,4 @@
+import { contextsFor } from './grammaire/contextes'
 import { oralLabels } from './co/media'
 import { identityOrder } from './entrainement/plan'
 import { originLabels } from './dossier/parcours'
@@ -233,6 +234,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
 
 function activeChoice(items:FleOption[], block:ExerciseBlock) {
   const d = block.fleDossier
+  if (d?.context) return items.find(item=>item.options?.context===d.context)
   if (d?.part==='CO' && d.coMode) return items.find(item=>item.options?.coMode===d.coMode)
   if (d?.part==='PO' && d.poMode==='scenes') return items.find(item=>item.id==='PO2')
   if (d?.notion || d?.step?.notion) return items.find(i=>i.options?.notion===(d.notion ?? d.step?.notion))
@@ -300,6 +302,15 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
   }
   const legacy = activeChoice(original,block)
   const items = original.filter(i=>i.category!==situationCategory)
+  if (!specific) {
+    const anchor=firstInUnit(topic,unit,'Grammaire')!
+    for (const objective of contextsFor(unit || topic)) {
+      items.push({
+        id:'contexte-'+objective.id, type:anchor, category:'Grammaire', section:'Grammaire en contexte',
+        label:objective.title, options:{part:'grammaire',context:objective.id},
+      })
+    }
+  }
   const published = ready[unit || topic] ?? []
   const ideas = situationsFor(unit || topic,units.get(unit) ?? topic)
   const pending = ideas.planned[0]

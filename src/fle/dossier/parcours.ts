@@ -1,3 +1,4 @@
+import { contextTitle } from '../grammaire/contextes'
 import { notions } from '../theorie'
 import { appearance, character, feminine, positions } from '../vocabulaire/description'
 import { verbLabel, type EtreFormat } from '../grammaire/etre'
@@ -32,6 +33,7 @@ export const parts = {
 }
 export type Part = keyof typeof parts
 export type Options = {
+  context?: string
   notion?: string
   fide?: import('../fide/catalogue').Parcours
   fideTwist?:number
@@ -64,6 +66,7 @@ export const originLabels = {
 }
 
 export function stepTitle(step: Step & {options?:Options,unit?:string}) {
+  if (step.options?.context) return contextTitle(step.options.context) ?? parts.grammaire
   if (step.notion && step.unit) return notions(step.unit).find(n=>n.id===step.notion)?.title ?? parts.theorie
   if (step.options?.origin) return originLabels[step.options.origin]
   if (step.options?.etre) return verbLabel(step.options.etre,step.unit)

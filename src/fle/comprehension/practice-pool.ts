@@ -1,3 +1,4 @@
+import { contextPractice } from '../grammaire/contextes'
 import { oralPractice,writtenPractice } from '../scenarios/production-practice'
 import { vocabulary, type Face, type Options } from '../dossier/parcours'
 import type { Course } from '@/grammaire/theory/fle/course'
@@ -26,6 +27,7 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
     return vocabularyPractice(unit,cards,id,training,draw,options.practice?.initialCount)?.pool
   }
   if(face.part!=='grammaire')return
+  if(options.context)return contextPractice(options.context,count)?.pool
   if(options.greeting)return greetingPractice(options.greeting,draw,count)
   if(options.etre)return verbs(options.etre,draw,unit==='metiers',count).pool
   if(options.origin==='pays')return countryPractice(draw,count).pool
@@ -43,6 +45,6 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
 
 export function withPractice(options:Options,face:Face,practice:Picked,initialCount?:number):Options {
   const quantity=practice.ids.length
-  return {...options,draw:face.options.draw,draws:undefined,practice:{...practice,initialCount:options.practice?.initialCount??face.options.training?.quantity??initialCount},
+  return {...options,draw:options.context ? undefined : face.options.draw,draws:undefined,practice:{...practice,initialCount:options.practice?.initialCount??face.options.training?.quantity??initialCount},
     ...(options.training?{training:{...options.training,quantity}}:{practiceQuantity:quantity})}
 }

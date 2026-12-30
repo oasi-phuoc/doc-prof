@@ -77,7 +77,8 @@ const identityTheory = renderFace(identity.lesson, {unit:'identite',part:'theori
 const layout = html => html.match(/<h[23]>.*?<\/h[23]>|class="fd-(?:note|table)"/g).map(tag=>tag.replace(/<h2>.*<\/h2>/,'<h2>'))
 assert.deepEqual(layout(theory),layout(identityTheory))
 
-const grammar = menu.items.filter(item=>item.category==='Grammaire')
+assert.deepEqual(menu.items.filter(item=>item.options?.context).map(item=>item.options.context),['G001','G002'])
+const grammar = menu.items.filter(item=>item.category==='Grammaire' && !item.options?.context)
 const configs = selectedFlePages('fle-a1',{...defaultPage('fle-a1'),...block},grammar.map(({id})=>({id})),()=>({}))
 const sheets = buildWorksheets(configs,52)
 const headings = sheets.filter(s=>!s.isContinuation).map(s=>s.fleNumbering?.title ?? s.blocks[0].title)

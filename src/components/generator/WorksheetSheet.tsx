@@ -4,6 +4,7 @@ import { Ecoute } from '@/fle/dossier/Ecoute'
 import { groupUrl, comprehension } from '@/fle/vocabulaire/groupe'
 import { supportCO } from '@/fle/co/banque'
 import { flePadding } from '@/fle/layout'
+import { ContextSheet } from '@/fle/grammaire/contextes/ContextSheet'
 import { FideSheet } from '@/fle/fide/FideSheet'
 import { Salutations } from '@/fle/Salutations'
 import { FleForms } from '@/fle/comprehension/forms'
@@ -534,6 +535,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
         support={dossier.options.fideSupport}
         hasTitle={showHeader && (!institutional.documentTitle.trim() || institutional.documentTitle.trim()===lessonTitle)}
         correction={mode==='answers'}/>
+      : dossier?.options.context ? <ContextSheet face={dossier} correction={mode==='answers'}/>
       : dossier?.part==='CO' && dossier.options.coMode ? <Listening face={dossier} correction={mode==='answers'}/>
       : pairedLesson && dossier && second ? <article className="fle-paired">
         {[dossier,second].map((face,index)=>{

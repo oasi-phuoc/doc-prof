@@ -1,3 +1,4 @@
+import { renewContext } from '../grammaire/contextes'
 import { listeningOrder } from '../co/media'
 import { notions } from '../theorie'
 import { originRange } from '../grammaire/origine'
@@ -231,6 +232,7 @@ function editGroup(pages: PageConfig[], index: number, next: Options) {
 
 export function canDraw(options: Options) {
   const { part, step } = options
+  if (options.context && options.practice && options.draw===undefined) return options.practice.ids.length>1
   return !step?.map && !['guide', 'objectifs', 'theorie', 'bilan'].includes(part)
 }
 
@@ -238,6 +240,7 @@ export function canDraw(options: Options) {
 // Revenir sur une page ou afficher le corrigé ne doit pas modifier les réponses.
 export function redrawDossier(options: Options, seed: number, trackCount: number, target?: string, unit = '') {
   if (!canDraw(options)) return options
+  if (options.context && (!options.practice || options.draw!==undefined)) return renewContext(options,seed)
   if(options.practice && options.scenario==null){
     if(options.practice.ids.length<2)return options
     const {ids}=options.practice

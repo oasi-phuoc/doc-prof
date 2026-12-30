@@ -1,3 +1,4 @@
+import { contextItems, contextsFor } from './grammaire/contextes'
 import { greetingTheory } from './salutations'
 import { greetingRange } from './salutations-bank'
 import { titles } from './fide/catalogue'
@@ -63,6 +64,21 @@ export function generateFle(page: PageConfig, seed: number): {
 } {
   const activity = fleActivity(page.exerciseType)
   const optionsFide = page.fleDossier
+  if (activity && optionsFide?.part==='grammaire' && optionsFide.context) {
+    const unit=unitFor(activity) || activity.topic
+    const objective=contextsFor(unit).find(o=>o.id===optionsFide.context)
+    if (objective) {
+      const title=objective.title
+      const total=contextItems(optionsFide).length
+      return {title,instruction:'',items:[{
+        layout:'theory', noPoints:true, answer:'', prompt:title,
+        flePage:{typeId:activity.id, variant:0, dossier:{
+          unit:objective.unit, part:'grammaire', index:0, count:1, options:optionsFide,
+          grammarBatch:{offset:0,length:total,total},
+        }},
+      }]}
+    }
+  }
   if (activity && optionsFide?.part==='CO' && optionsFide.coMode) {
     const unit=unitFor(activity)||activity.topic
     const title=activity.label

@@ -27,7 +27,8 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
   const fleDossier = initial && {
     ...initial, words, track:initial.coMode!==before?.coMode ? undefined : before?.track, advanced:before?.advanced,
     ...((initial.origin || initial.etre || initial.greeting || initial.coMode) && {draw:randomSeed()}),
-    ...(initial.part==='grammaire' && !initial.training && initial.greeting===before?.greeting && initial.origin===before?.origin && initial.etre===before?.etre && {practiceQuantity:before?.practiceQuantity}),
+    ...(initial.context && initial.context===before?.context && {practice:before.practice,practiceQuantity:before.practiceQuantity,draw:before.draw}),
+    ...(initial.part==='grammaire' && !initial.context && !before?.context && !initial.training && initial.greeting===before?.greeting && initial.origin===before?.origin && initial.etre===before?.etre && {practiceQuantity:before?.practiceQuantity}),
     questions: before?.part === initial.part && before.coMode===initial.coMode ? before.questions : undefined,
     ...(initial.scenario != null && {scenario:initial.poMode==='scenes' ? (before?.poMode ? before.scenario ?? 0 : 0) :
       initial.part === 'CO' ? before?.track ?? 0 :
@@ -62,6 +63,9 @@ export function selectionFor(domain:Domain,block:ExerciseBlock) {
 
 // Une page de règle par sous-thème A1/A2 ou par notion B1.
 export function theoryFor(items:FleOption[], exercise:FleOption) {
+  // Les notions complémentaires n’ont pas toutes une théorie dédiée.
+  // Ne pas joindre automatiquement la première règle de la leçon.
+  if (exercise.options?.context) return
   if (exercise.category==='Grammaire' && (exercise.options?.greeting && exercise.options.part==='grammaire' || exercise.options?.origin || exercise.options?.etre || !exercise.options && !exercise.supplement))
     return items.find(i=>i.options?.part==='theorie' && i.section===exercise.section)
   if (exercise.options?.part==='grammaire') return items.find(i=>i.options?.part==='theorie' && !i.options.origin && !!i.options.step?.verb===!!exercise.options?.step?.verb)
@@ -89,11 +93,11 @@ export function fleExerciseChoices(menu:FleMenu) {
     initial.add(objectives.id)
     if (review) initial.add(review.id)
     if (menu.unit === 'salutations') {
-      for (const item of items) if (item.category === 'Grammaire' || item.category === 'Communication') initial.add(item.id)
+      for (const item of items) if (item.category === 'Grammaire' && !item.options?.context || item.category === 'Communication') initial.add(item.id)
     }
     for (const item of vocabulary) initial.add(item.id)
     for (const item of items) {
-      if (item.options?.part==='theorie' || item.options?.part==='grammaire') initial.add(item.id)
+      if (item.options?.part==='theorie' || item.options?.part==='grammaire' && !item.options.context) initial.add(item.id)
     }
   }
   // Les compteurs fournissent déjà les compétences à l’ouverture.
@@ -182,7 +186,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     // Un onglet par activité, avec toutes ses feuilles et un tirage commun.
     if (options.part==='theorie' && (menu.unit==='nationalites' || menu.unit==='metiers'))
       return [{...config,fleDossier:options}]
-    if (options.origin || options.etre || options.greeting || options.fide || training?.subject==='vocabulaire' || options.view==='explanation' || options.view==='lexique')
+    if (options.context || options.origin || options.etre || options.greeting || options.fide || training?.subject==='vocabulaire' || options.view==='explanation' || options.view==='lexique')
       return [{...config,fleDossier:options}]
     return dossierSteps(activity.lesson,unitFor(activity),options).filter(step=>!step.cardSide).map(step=>({
       ...config, fleDossier:{...options,step},

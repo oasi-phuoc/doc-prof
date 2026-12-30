@@ -1,0 +1,37 @@
+.fle-dossier.fc-sheet h2 { color:var(--fle-ink); font-size:16pt; margin-bottom:3mm; }
+.fle-dossier .fc-task {
+  padding:4mm 5mm;
+  border:1px solid color-mix(in srgb,var(--fle-ink) 35%,white);
+  border-radius:2mm;
+  overflow-wrap:anywhere;
+}
+.fle-dossier .fc-task h3 { margin-bottom:2mm; font-size:14pt; }
+.fle-dossier .fc-task .fc-prompt, .fle-dossier .fc-task .fd-key { white-space:pre-line; }
+.fle-dossier .fc-task > :is(.fd-key,.fo-profiles,.fo-countries) { margin-top:3mm; }
+.fle-dossier .fc-note { margin-top:2mm; color:#33465a; font-size:12pt; }
+.fc-labels {
+  display:flex;
+  flex-wrap:wrap;
+  gap:2mm;
+  justify-content:center;
+  margin:3mm auto;
+}
+.fc-labels > span {
+  border:1px solid var(--fle-ink);
+  border-radius:1.5mm;
+  padding:1mm 3mm;
+  max-width:100%;
+  text-align:center;
+}
+.fc-labels[data-count="6"] { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.fc-card {
+  display:grid;
+  grid-template-columns:auto auto;
+  gap:1mm 6mm;
+  margin:3mm 0 0;
+  padding:3mm 5mm;
+  width:fit-content;
+  background:var(--fd-soft);
+  border-radius:2mm;
+}
+.fc-card dd { margin:0; font-weight:700; }

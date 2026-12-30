@@ -55,7 +55,7 @@ export function Origine({mode,seed,batch,correction,practice}:{
   </>
 }
 
-function CountryLine({card,number,correction}:{card:Country,number?:number,correction:boolean}) {
+export function CountryLine({card,number,correction}:{card:Country,number?:number,correction:boolean}) {
   return <section data-model={!number || undefined}>
     <div className="fo-country">
       <b className="fle-num">{number ? number+'.' : 'Ex.'}</b>
@@ -68,7 +68,7 @@ function CountryLine({card,number,correction}:{card:Country,number?:number,corre
   </section>
 }
 
-function ProfileCard({person,number,correction}:{person:OriginProfile,number?:number,correction:boolean}) {
+export function ProfileCard({person,number,correction}:{person:OriginProfile,number?:number,correction:boolean}) {
   const {name,image,card,subject}=person
   const nationality=subject==='Elle' ? card.female : card.male
   const answers=[subject+' s’appelle '+name+'.',subject+' vient '+card.origin+'.',subject+' est '+nationality+'.']

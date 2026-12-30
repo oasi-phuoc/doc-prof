@@ -91,7 +91,7 @@ function series(block:WorksheetBlock) {
       itemOffset:page ? block.itemOffset : (block.itemOffset??0)+start}
   }
   const support=!!questions || !!oralOrWritten || face?.options.greeting==='observer' ||
-    (face?.part==='grammaire' && !!batch && !!page && fleActivity(page.typeId)?.kind==='b1')
+    (face?.part==='grammaire' && !face.options.context && !!batch && !!page && fleActivity(page.typeId)?.kind==='b1')
   return {requested,min,take,questions,support}
 }
 

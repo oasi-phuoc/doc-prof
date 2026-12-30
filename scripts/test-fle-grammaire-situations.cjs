@@ -97,7 +97,8 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
     if (unit.startsWith('b1-')) continue
     const activity = fleTypes.find(t => unitFor(t) === unit)
     const menu = fleMenu(activity,{topic:activity.topic, exerciseType:activity.id})
-    const choices = menu.items.filter(t => t.options?.part === 'grammaire')
+    assert.ok(menu.items.some(t=>t.options?.context),unit)
+    const choices = menu.items.filter(t => t.options?.part === 'grammaire' && !t.options.context)
     if (unit==='identite') {
       assert.deepEqual(choices.map(t=>t.options.training?.ids[0] ?? 0),[0,2,4,1,3,7])
       continue
