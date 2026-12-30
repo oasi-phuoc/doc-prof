@@ -1,4 +1,630 @@
 {
+  "salutations": [
+    {
+      "type": "Dialogue",
+      "titre": "Le journal du voisin",
+      "texte": "— Bonjour, Madame ! Ce journal est à vous ?\n— Oui, merci ! Vous habitez ici ?\n— Oui, au troisième étage. Je m’appelle Ali.\n— Enchantée ! Moi, c’est Rose. Vous voulez un café ?\n— Non, merci. Mon bus arrive !\n— Alors, bonne journée, Ali !\n— Au revoir, Rose !",
+      "questions": [
+        ["Que dit Ali pour saluer sa voisine ?", "Bonjour, Madame", "Salut, Rose", "Bonsoir, Madame"],
+        ["Que rapporte-t-il ?", "Journal", "Colis", "Sac"],
+        ["À quel étage habite Ali ?", "Au troisième étage", "Au premier étage", "Au deuxième étage"],
+        ["Que propose Rose ?", "Un café", "Un thé", "Un jus"],
+        ["Que répond Ali à cette invitation ?", "Non, merci", "Oui, volontiers", "Avec plaisir"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un mot sur la mousse",
+      "texte": "Bonjour, les voisins ! Au café des Lilas, nous écrivons « Salut » sur votre chocolat chaud. Avec quoi ? Avec du lait ! Ce samedi matin, venez avec un ami. Pour deux chocolats, nous vous offrons une brioche. À bientôt au café des Lilas !",
+      "questions": [
+        ["Qui entend « Bonjour » au début ?", "Les voisins", "Les enfants", "Les voyageurs"],
+        ["Quel mot peut-on lire sur la boisson ?", "Salut", "Merci", "Bienvenue"],
+        ["Avec quoi écrit-on ce mot ?", "Avec du lait", "Avec du sucre", "Avec du café"],
+        ["Quand profiter de cette offre ?", "Samedi matin", "Dimanche matin", "Samedi soir"],
+        ["Quel est le cadeau ?", "Une brioche", "Un croissant", "Une pomme"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les cartes qui parlent",
+      "texte": "Mamie habite loin ? Dis-lui bonjour avec une carte de chez Plume ! Appuie sur le bouton rouge et parle. Quand mamie ouvre la carte, elle entend ta voix. Choisis un dessin de chat ou de fleur. En vente à la poste pour quatre francs.",
+      "questions": [
+        ["À qui envoyer la carte ?", "Mamie", "Papa", "Tonton"],
+        ["Que peut-on lui dire ?", "Bonjour", "Bonne nuit", "Bon voyage"],
+        ["De quelle couleur est le bouton ?", "Rouge", "Bleu", "Vert"],
+        ["Qu’entend mamie en ouvrant la carte ?", "Ta voix", "Une chanson", "Une sonnerie"],
+        ["Où acheter la carte ?", "À la poste", "À la gare", "À la pharmacie"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "La première scène",
+      "texte": "« Bonsoir, Madame ! » Vous parlez déjà comme au théâtre ! Venez jouer avec nous le jeudi à Vevey. Ici, pas de long texte. Vous rencontrez un voisin, vous saluez une amie, vous dites au revoir. Essayez notre premier cours gratuit à la salle du Lac.",
+      "questions": [
+        ["Comment commence la publicité ?", "Bonsoir, Madame", "Bonjour, Monsieur", "Salut, Julie"],
+        ["Quelle activité propose-t-on ?", "Théâtre", "Danse", "Cuisine"],
+        ["Quel jour a lieu le cours ?", "Le jeudi", "Le mardi", "Le vendredi"],
+        ["Qui rencontre-t-on dans la scène ?", "Un voisin", "Un médecin", "Un vendeur"],
+        ["Où peut-on essayer le cours ?", "À la salle du Lac", "Au parc du Lac", "Au café du Lac"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une tasse pour le réveil",
+      "texte": "Le matin, papa dit toujours « Ça va ? ». Et vous, que lui répondez-vous ? Chez Léon, trouvez la tasse avec les mots « Très bien, merci ! ». En jaune ou en blanc, elle coûte six francs. Passez à la boutique, juste en face du marché !",
+      "questions": [
+        ["Quand papa pose-t-il sa question ?", "Le matin", "À midi", "Le soir"],
+        ["Quelle question pose-t-il ?", "Ça va ?", "Tu as faim ?", "Tu viens ?"],
+        ["Quel objet est en vente ?", "La tasse", "Le bol", "Le verre"],
+        ["Quelle réponse est écrite dessus ?", "Très bien, merci", "Pas mal", "Oui, ça va"],
+        ["Combien coûte cet objet ?", "Six francs", "Dix francs", "Seize francs"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Au revoir en musique",
+      "texte": "Un collègue quitte votre équipe ? Pour lui dire au revoir, invitez les trois musiciens du groupe Soleil. Ils viennent au bureau avec une guitare et deux violons. Choisissez une chanson pour votre collègue. Appelez dès lundi pour réserver votre concert !",
+      "questions": [
+        ["À qui veut-on dire au revoir ?", "Un collègue", "Un client", "Un cousin"],
+        ["Combien de musiciens viennent jouer ?", "Trois", "Quatre", "Cinq"],
+        ["Où jouent-ils ?", "Au bureau", "Dans la rue", "Au restaurant"],
+        ["Quel instrument apportent-ils en double ?", "Violons", "Pianos", "Tambours"],
+        ["Que pouvez-vous choisir ?", "Une chanson", "Un poème", "Une danse"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le tapis de la porte",
+      "texte": "Vous aimez recevoir des amis ? Dites-leur bienvenue dès la porte ! Chez Maison Verte, découvrez notre nouveau tapis. On lit « Bonjour » quand on arrive et « À bientôt » quand on part. Cette semaine, le petit modèle est à douze francs. Venez le voir en magasin !",
+      "questions": [
+        ["Qui vient en visite ?", "Des amis", "Des élèves", "Des clients"],
+        ["Que vend Maison Verte ?", "Tapis", "Table", "Lampe"],
+        ["Que lit-on en arrivant ?", "Bonjour", "Bonsoir", "Coucou"],
+        ["Que lit-on en partant ?", "À bientôt", "À demain", "Bonne route"],
+        ["Combien coûte le petit modèle ?", "Douze francs", "Deux francs", "Vingt francs"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le bouquet du merci",
+      "texte": "Elle garde votre chat pendant les vacances ? Dites merci à votre voisine avec des fleurs ! Chez Iris, commandez un bouquet de roses par téléphone. Nous ajoutons une carte avec votre message. Livraison gratuite à Fribourg, même le dimanche !",
+      "questions": [
+        ["Quel animal est resté à la maison ?", "Chat", "Chien", "Lapin"],
+        ["Quel mot accompagne les fleurs ?", "Merci", "Pardon", "Bonsoir"],
+        ["Pour qui est le bouquet ?", "Votre voisine", "Votre amie", "Votre tante"],
+        ["Comment passer commande ?", "Par téléphone", "Par courrier", "Sur Internet"],
+        ["Dans quelle ville la livraison est-elle gratuite ?", "Fribourg", "Genève", "Lausanne"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le jeu du perroquet",
+      "texte": "Salut, les enfants ! Voici Paco, le perroquet qui parle français. Tirez une carte et posez une question. « Comment vas-tu, Paco ? » Écoutez sa réponse. « Je vais bien ! » Trouvez le jeu chez Jouet Bleu, près de la gare. Aujourd’hui, les piles sont offertes !",
+      "questions": [
+        ["Quels mots entend-on au début ?", "Salut, les enfants", "Bonjour, les amis", "Coucou, les parents"],
+        ["Quel animal parle ?", "Le perroquet", "Le singe", "Le chien"],
+        ["Quelle consigne entend-on en premier ?", "Tirez une carte", "Tournez la roue", "Lancez le dé"],
+        ["Que répond Paco ?", "Je vais bien", "Oui, merci", "Comme ci, comme ça"],
+        ["Où se trouve le magasin ?", "Près de la gare", "Devant l’école", "Sous le pont"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les mots de la nuit",
+      "texte": "C’est l’heure de dormir ? Ouvrez le livre Bonne nuit, Lili. Sur chaque page, une petite fille dit bonsoir à un animal de la ferme. Son dernier ami est un lapin blanc. Ce mois-ci, pour l’achat du livre, la librairie du Pont vous offre un joli sac.",
+      "questions": [
+        ["Que propose-t-on pour le coucher ?", "Livre", "Film", "Chanson"],
+        ["Comment s’appelle la petite fille ?", "Lili", "Lola", "Lina"],
+        ["Que dit-elle aux animaux ?", "Bonsoir", "Bonjour", "Merci"],
+        ["Quel animal voit-on à la fin ?", "Un lapin blanc", "Un chat noir", "Un cheval gris"],
+        ["Quel cadeau reçoit-on ?", "Un joli sac", "Une petite lampe", "Un crayon rouge"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les voix du train",
+      "texte": "« Bonjour, Monsieur ! Un billet pour Berne, s’il vous plaît. » Vous aussi, parlez français en voyage ! Avec l’application En route, écoutez de petites conversations dans le train. Répétez chaque phrase à votre rythme. Les cinq premières leçons sont gratuites. Téléchargez En route sur votre téléphone !",
+      "questions": [
+        ["Quels mots entend-on au guichet ?", "Bonjour, Monsieur", "Bonjour, Madame", "Salut, les enfants"],
+        ["Pour quelle ville faut-il un billet ?", "Berne", "Bâle", "Sion"],
+        ["Que propose-t-on pour apprendre le français ?", "Application", "Journal", "Cours du soir"],
+        ["Que peut-on écouter ?", "De petites conversations", "Des histoires longues", "Des chansons"],
+        ["Combien de leçons sont gratuites ?", "Cinq", "Six", "Dix"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le ballon des prénoms",
+      "texte": "Mettez-vous en cercle. Lina, prends le ballon et dis « Salut, Tom ! ». Lance le ballon à Tom. Tom, réponds « Salut, Lina ! » puis choisis une autre personne. Attention, le ballon doit passer dans toutes les mains avant de revenir à Lina.",
+      "questions": [
+        ["Comment se place le groupe ?", "En cercle", "En ligne", "Par deux"],
+        ["Qui commence le jeu ?", "Lina", "Mila", "Léa"],
+        ["Quel objet passe de main en main ?", "Le ballon", "Le livre", "Le chapeau"],
+        ["Que dit la première personne ?", "Salut, Tom", "Merci, Tom", "Bonjour, Paul"],
+        ["Que répond la deuxième personne ?", "Salut, Lina", "À demain, Lina", "Coucou, Sara"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Une visite au bureau",
+      "texte": "Le directeur vous attend dans son bureau. Frappez deux fois à la porte. Quand vous entendez « Entrez », ouvrez la porte. Dites « Bonjour, Monsieur » et donnez votre nom. Pour finir la visite, dites « Au revoir » et fermez la porte doucement.",
+      "questions": [
+        ["Qui allez-vous voir ?", "Le directeur", "Le médecin", "Le voisin"],
+        ["Combien de fois faut-il frapper ?", "Deux fois", "Une fois", "Trois fois"],
+        ["Quel mot faut-il attendre ?", "Entrez", "Sortez", "Asseyez-vous"],
+        ["Comment saluer cette personne en arrivant ?", "Bonjour, Monsieur", "Salut, Paul", "Bonsoir, Madame"],
+        ["Que dire avant de partir ?", "Au revoir", "Bienvenue", "Bonne nuit"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La photo des deux amis",
+      "texte": "Regardez la photo à gauche. Les deux amis arrivent au parc. Écrivez « Salut ! » dans la bulle de Max. Dans la bulle de Zoé, ajoutez « Ça va ? ». Maintenant, regardez la photo de droite. Les amis rentrent chez eux. Entourez les mots « À demain ! » en bleu.",
+      "questions": [
+        ["Quelle photo faut-il regarder en premier ?", "La photo à gauche", "La photo en haut", "La photo du milieu"],
+        ["Où arrivent les amis ?", "Au parc", "Au marché", "Au cinéma"],
+        ["Que dit Max ?", "Salut", "Merci", "Pardon"],
+        ["Quelle question pose Zoé ?", "Ça va ?", "Tu pars ?", "Il est tard ?"],
+        ["Quels mots faut-il entourer ?", "À demain", "À lundi", "À ce soir"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "L’accueil du concert",
+      "texte": "Ce soir, vous êtes à l’entrée du concert. Ouvrez les portes à dix-neuf heures. Saluez les visiteurs avec un sourire. Dites « Bonsoir et bienvenue ! ». Demandez les billets, puis montrez les places. À la fin du concert, souhaitez une bonne soirée aux visiteurs.",
+      "questions": [
+        ["Où travaille l’équipe ?", "À l’entrée du concert", "À la gare", "Au café"],
+        ["À quelle heure ouvre-t-on les portes ?", "Dix-neuf heures", "Dix-huit heures", "Vingt heures"],
+        ["Quels mots disent les personnes à l’entrée ?", "Bonsoir et bienvenue", "Bonne nuit à tous", "Bonjour les amis"],
+        ["Que faut-il demander ?", "Les billets", "Les passeports", "Les manteaux"],
+        ["Que souhaite-t-on aux visiteurs à la fin ?", "Une bonne soirée", "Une bonne journée", "Un bon voyage"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La voix de votre messagerie",
+      "texte": "Pour changer le message de votre téléphone, tapez trois. Après le signal, dites « Bonjour », puis votre prénom. Demandez à la personne de laisser son numéro. Terminez par « Merci et à bientôt ! ». Pour écouter votre message, tapez un.",
+      "questions": [
+        ["Sur quelle touche appuyer pour commencer ?", "Trois", "Deux", "Quatre"],
+        ["Quand peut-on parler ?", "Après le signal", "Avant le signal", "Pendant la musique"],
+        ["Quel est le premier mot du message ?", "Bonjour", "Allô", "Bonsoir"],
+        ["Que doit laisser la personne ?", "Son numéro", "Son adresse", "Sa date de naissance"],
+        ["Comment terminer le message ?", "Merci et à bientôt", "À la semaine prochaine", "Au revoir et bonne nuit"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Dans la boutique de jeux",
+      "texte": "Nous allons jouer au magasin. Sara, tu es la vendeuse. Jules, tu entres et tu dis « Bonjour, Madame ». Demande un puzzle. Sara, propose un sac à Jules. Jules, tu as déjà un sac, alors réponds « Non, merci ». Maintenant, changez de rôle.",
+      "questions": [
+        ["Où se passe la scène ?", "Au magasin", "À la maison", "À l’école"],
+        ["Qui joue le rôle de la vendeuse au début ?", "Sara", "Nora", "Marie"],
+        ["Que dit Jules en entrant ?", "Bonjour, Madame", "Salut, Sara", "Bonsoir, Monsieur"],
+        ["Que veut-il acheter ?", "Un puzzle", "Une poupée", "Un ballon"],
+        ["Que répond-il pour le sac ?", "Non, merci", "Oui, merci", "Deux, s’il vous plaît"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le dessin du soleil",
+      "texte": "Prenez une feuille. En haut, dessinez un soleil pour le matin. Juste à côté, écrivez « Bonjour ». En bas, dessinez la lune pour le soir. Écrivez « Bonsoir » sous la lune. Montrez votre dessin à la personne près de vous et lisez ensemble les deux mots.",
+      "questions": [
+        ["Que faut-il prendre ?", "Une feuille", "Une photo", "Un livre"],
+        ["Que dessine-t-on en haut ?", "Un soleil", "Un arbre", "Un nuage"],
+        ["Quel mot va avec le matin ?", "Bonjour", "Bonne nuit", "Merci"],
+        ["Où dessine-t-on la lune ?", "En bas", "Au milieu", "Au dos"],
+        ["Que faut-il écrire sous la lune ?", "Bonsoir", "Coucou", "Au revoir"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les bagages de tante Lou",
+      "texte": "Léo, tante Lou arrive à la gare à midi. Attends-la devant le kiosque. Quand tu la vois, fais un signe de la main et dis « Coucou, Lou ! ». Aide-la avec sa valise. Avant de monter dans le taxi, dis bonjour au chauffeur.",
+      "questions": [
+        ["Qui arrive à midi ?", "Tante Lou", "Mamie Rose", "Oncle Marc"],
+        ["Où faut-il attendre ?", "Devant le kiosque", "Sur le pont", "Dans le café"],
+        ["Comment Léo va-t-il saluer sa tante de loin ?", "Un signe de la main", "Un coup de téléphone", "Un message"],
+        ["Que doit-il lui dire ?", "Coucou, Lou", "Bonsoir, Lou", "Bienvenue, Léa"],
+        ["À qui faut-il dire bonjour ensuite ?", "Au chauffeur", "Au vendeur", "Au contrôleur"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Trois gestes pour trois mots",
+      "texte": "Écoutez la chanson et restez debout. À chaque « Bonjour », levez les deux bras. Au mot « Merci », posez une main sur le cœur. Quand vous entendez « Au revoir », faites un petit signe de la main. À la fin de la musique, asseyez-vous en silence.",
+      "questions": [
+        ["Que faut-il écouter ?", "La chanson", "Le dialogue", "La météo"],
+        ["Comment commence-t-on ?", "Debout", "Assis", "Couché"],
+        ["Quel mot invite à lever les bras ?", "Bonjour", "Bonsoir", "Salut"],
+        ["Où poser la main pour dire merci ?", "Sur le cœur", "Sur le front", "Sur le genou"],
+        ["Quels mots indiquent de faire un signe ?", "Au revoir", "À bientôt", "Bonne route"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La vidéo pour le départ de Rita",
+      "texte": "Nous préparons une vidéo pour Rita. Elle part vivre au Canada. Regardez la caméra. Chacun dit « Au revoir, Rita ! » dans sa langue. Ensuite, tous ensemble, dites « Bon voyage ! » en français. N’oubliez pas de sourire et de montrer le dessin de notre classe.",
+      "questions": [
+        ["Pour qui prépare-t-on la vidéo ?", "Rita", "Rosa", "Rania"],
+        ["Où part cette personne ?", "Au Canada", "En Espagne", "En Italie"],
+        ["Que dit chaque personne dans sa langue ?", "Au revoir, Rita", "Bonjour, Rita", "Merci, Rita"],
+        ["Quels mots faut-il dire en groupe ?", "Bon voyage", "Bon courage", "Bonne journée"],
+        ["Que faut-il montrer à la caméra ?", "Le dessin", "La photo", "La carte"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le premier matin au centre",
+      "texte": "Bonjour à toutes et à tous ! Bienvenue au centre de langues. Ce matin, votre professeur, Monsieur Blanc, vous attend au premier étage. Vous avez encore dix minutes pour prendre un thé dans la cour et dire bonjour aux autres élèves. Bon cours !",
+      "questions": [
+        ["Quels mots ouvrent cette annonce ?", "Bonjour à toutes et à tous", "Bonsoir à tous", "Salut, les amis"],
+        ["Où arrive le groupe ?", "Au centre de langues", "Au centre sportif", "Au centre médical"],
+        ["Comment s’appelle le professeur ?", "Monsieur Blanc", "Monsieur Brun", "Monsieur Roux"],
+        ["Où attend-il ?", "Au premier étage", "Au deuxième étage", "Au rez-de-chaussée"],
+        ["Quelle boisson est proposée ?", "Un thé", "Un café", "Un jus"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Après la dernière séance",
+      "texte": "Merci à tous les spectateurs pour leurs applaudissements ! Ce soir, les acteurs du film sont avec nous. Ils viennent vous dire bonsoir dans la salle après le générique. Vous pouvez rester à votre place pour leur poser des questions. La rencontre dure vingt minutes.",
+      "questions": [
+        ["Qui remercie-t-on ?", "Les spectateurs", "Les musiciens", "Les élèves"],
+        ["Qui vient saluer le public ?", "Les acteurs", "Les chanteurs", "Les sportifs"],
+        ["Quel mot vont-ils dire ?", "Bonsoir", "Bonjour", "Bienvenue"],
+        ["Où peut-on rester pour la rencontre ?", "À votre place", "Dans le hall", "Au bar"],
+        ["Combien de temps dure la rencontre ?", "Vingt minutes", "Dix minutes", "Trente minutes"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Un dernier signe du quai",
+      "texte": "Votre attention, s’il vous plaît ! Le bateau pour Lausanne part dans cinq minutes. Les familles des voyageurs doivent rester sur le quai. Pour dire au revoir à vos proches, placez-vous près du drapeau rouge. De là, on vous voit bien. Bonne traversée !",
+      "questions": [
+        ["Quel moyen de transport va partir ?", "Le bateau", "Le train", "Le car"],
+        ["Où va-t-il ?", "Lausanne", "Montreux", "Genève"],
+        ["Quand part-il ?", "Dans cinq minutes", "Dans quinze minutes", "Dans une heure"],
+        ["Que peuvent dire les familles avant le départ ?", "Au revoir", "Bienvenue", "Bonne arrivée"],
+        ["Où faut-il se placer pour saluer les voyageurs ?", "Près du drapeau rouge", "Derrière le kiosque", "À côté du banc"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La surprise du jardin",
+      "texte": "Bonjour, les enfants ! Aujourd’hui, c’est la fête du jardin. La mascotte de notre école, Oscar le renard, arrive à onze heures. Venez lui dire salut sous le grand arbre ! Vos parents peuvent prendre une photo avec vous. À tout à l’heure !",
+      "questions": [
+        ["Qui entend « Bonjour » ?", "Les enfants", "Les voisins", "Les touristes"],
+        ["Quel animal représente l’école ?", "Le renard", "Le chat", "Le lion"],
+        ["À quelle heure arrive Oscar ?", "À onze heures", "À neuf heures", "À deux heures"],
+        ["Quel mot peut-on lui dire ?", "Salut", "Pardon", "Bonne nuit"],
+        ["Où peut-on retrouver Oscar ?", "Sous le grand arbre", "Près du portail", "Devant la classe"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La fermeture de la patinoire",
+      "texte": "Bonsoir, tout le monde ! La patinoire ferme dans un quart d’heure. Merci de rapporter vos patins à l’accueil. Demain, nous ouvrons à neuf heures pour les familles. Toute l’équipe vous dit au revoir et vous souhaite une bonne fin de semaine !",
+      "questions": [
+        ["Comment l’équipe salue-t-elle le public ?", "Bonsoir, tout le monde", "Bonjour, les amis", "Salut, les jeunes"],
+        ["Quel lieu va fermer ?", "La patinoire", "La piscine", "Le stade"],
+        ["Que faut-il rapporter ?", "Vos patins", "Vos gants", "Vos clés"],
+        ["Quand ouvre-t-on demain ?", "À neuf heures", "À dix heures", "À huit heures"],
+        ["Que souhaite l’équipe au public ?", "Une bonne fin de semaine", "De bonnes vacances", "Un bon retour"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Les coureurs de retour au village",
+      "texte": "Mesdames et Messieurs, les premiers coureurs arrivent au village ! Venez les accueillir devant la mairie. Les enfants ont préparé une grande affiche avec un seul mot, « Bravo ! ». Pour saluer le dernier coureur, nous levons tous nos chapeaux. Merci de participer !",
+      "questions": [
+        ["Quels mots entend-on au début ?", "Mesdames et Messieurs", "Bonjour, les enfants", "Chers collègues"],
+        ["Qui arrive au village ?", "Les premiers coureurs", "Les joueurs de foot", "Les cyclistes"],
+        ["Où le public se retrouve-t-il ?", "Devant la mairie", "Derrière la gare", "Dans la cour"],
+        ["Quel mot est écrit sur l’affiche ?", "Bravo", "Salut", "Bienvenue"],
+        ["Que lève le public à la fin ?", "Chapeaux", "Drapeaux", "Fleurs"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Une collègue prend sa retraite",
+      "texte": "Bonjour à toute l’équipe ! Après trente ans à l’hôpital, Madame Favre prend sa retraite. Pour lui dire au revoir et merci, rendez-vous vendredi à la cafétéria. Le gâteau est prêt. Vous pouvez encore écrire un petit mot dans le livre bleu à l’accueil.",
+      "questions": [
+        ["À qui s’adresse le bonjour ?", "À toute l’équipe", "Aux patients", "Aux familles"],
+        ["Qui quitte l’hôpital ?", "Madame Favre", "Madame Simon", "Madame Legrand"],
+        ["Quels mots veut-on lui dire ?", "Au revoir et merci", "Bonjour et bienvenue", "À demain"],
+        ["Quel jour est le rendez-vous ?", "Vendredi", "Mardi", "Samedi"],
+        ["Où écrire un petit mot ?", "Dans le livre bleu", "Sur une carte jaune", "Sur le tableau noir"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le retour du car scolaire",
+      "texte": "À tous les parents, bonsoir ! Le car de la classe de Madame Rey arrive à la place du Marché à dix-huit heures. Pour accueillir les enfants, merci d’attendre près de la fontaine. Le chauffeur ouvre les portes côté parc. Bonne soirée en famille !",
+      "questions": [
+        ["Qui entend « Bonsoir » ?", "Les parents", "Les professeurs", "Les commerçants"],
+        ["Comment rentre la classe ?", "Car", "Train", "Tram"],
+        ["À quelle heure les enfants arrivent-ils ?", "À dix-huit heures", "À dix-sept heures", "À vingt heures"],
+        ["Où faut-il attendre les enfants ?", "Près de la fontaine", "Près de l’église", "Devant le cinéma"],
+        ["Quels mots terminent l’annonce ?", "Bonne soirée en famille", "Bonne journée à tous", "Bon week-end"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Les clés de l’immeuble",
+      "texte": "Bonjour, je m’appelle Farid. Je suis le nouveau concierge. Vous me voyez le matin près des boîtes aux lettres. Si vous avez un problème de clés, sonnez chez moi, à gauche de l’entrée. Et si tout va bien, passez juste me dire bonjour !",
+      "questions": [
+        ["Comment s’appelle la personne qui parle ?", "Farid", "Samir", "Karim"],
+        ["Quel est son métier ?", "Concierge", "Facteur", "Jardinier"],
+        ["Quand peut-on la voir dans l’immeuble ?", "Le matin", "À midi", "Le soir"],
+        ["Où habite-t-elle ?", "À gauche de l’entrée", "Au dernier étage", "À droite de la cour"],
+        ["Que peut-on lui dire en passant ?", "Bonjour", "Bonne nuit", "À table"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "La dame du banc jaune",
+      "texte": "Chaque mardi, je vais au marché à pied. Sur un banc jaune, il y a une dame avec son chien. Au début, je dis seulement « Bonjour, Madame ». Un jour, elle me demande mon prénom. Maintenant, elle m’appelle de loin. « Salut, Nora ! »",
+      "questions": [
+        ["Quel jour a lieu la promenade ?", "Mardi", "Samedi", "Jeudi"],
+        ["Où va la personne qui raconte ?", "Au marché", "À la gare", "À la banque"],
+        ["Quel animal accompagne la dame ?", "Chien", "Chat", "Oiseau"],
+        ["Au début, comment Nora salue-t-elle la dame ?", "Bonjour, Madame", "Coucou, Léa", "Bonsoir, Madame"],
+        ["Que dit la dame maintenant ?", "Salut, Nora", "Bonjour, Nina", "À demain, Nora"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Deux horaires à la boulangerie",
+      "texte": "Je travaille la nuit dans une boulangerie. À quatre heures du matin, je prépare le pain. Mon collègue finit son travail et me dit « Bonne nuit ! ». Moi, je commence ma journée. Je lui réponds « Bonjour ! ». On rit tous les deux.",
+      "questions": [
+        ["Où travaille la personne ?", "Dans une boulangerie", "Dans une pharmacie", "Dans un hôtel"],
+        ["À quelle heure prépare-t-elle le pain ?", "À quatre heures", "À six heures", "À huit heures"],
+        ["Qui finit de travailler ?", "Collègue", "Sœur", "Chef"],
+        ["Que dit la personne qui part ?", "Bonne nuit", "Bonne chance", "Bon appétit"],
+        ["Quelle réponse fait rire les deux personnes ?", "Bonjour", "Bonsoir", "Au revoir"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Le salut sous la pluie",
+      "texte": "Il pleut à la sortie de l’école. Une voisine me voit sans manteau. Elle ouvre son grand parapluie et me demande « Tu viens ? ». Je réponds « Oui, merci ! ». On rentre ensemble. Devant ma porte, je lui dis « À demain, Julie ! ».",
+      "questions": [
+        ["Où commence l’histoire ?", "À la sortie de l’école", "Devant la poste", "Près du musée"],
+        ["Qui propose son aide ?", "Une voisine", "Une amie", "Une cousine"],
+        ["Qu’ouvre cette personne ?", "Son grand parapluie", "Son sac rouge", "Sa voiture"],
+        ["Comment l’autre personne accepte-t-elle ?", "Oui, merci", "Avec plaisir", "D’accord, Julie"],
+        ["Quels mots terminent l’histoire ?", "À demain, Julie", "À bientôt, Lucie", "Bonne nuit, Julie"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "La tournée de Lucie",
+      "texte": "Moi, c’est Lucie. Je suis factrice à Bulle. Ma première visite est pour Monsieur Roy. Il a quatre-vingts ans. Je lui donne son journal et je demande « Comment allez-vous ? ». Il me répond toujours « Très bien, et vous ? ». J’aime ce petit bonjour du matin.",
+      "questions": [
+        ["Quel métier fait Lucie ?", "Factrice", "Vendeuse", "Fleuriste"],
+        ["Qui voit-elle en premier ?", "Monsieur Roy", "Madame Roy", "Monsieur Rey"],
+        ["Que donne-t-elle à cette personne ?", "Son journal", "Une lettre", "Un colis"],
+        ["Quelle question pose Lucie ?", "Comment allez-vous ?", "Tu vas bien ?", "Comment tu t’appelles ?"],
+        ["Que répond le monsieur ?", "Très bien, et vous ?", "Pas mal, merci", "Bien, et toi ?"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Un signe de la fenêtre",
+      "texte": "Quand je prends le train de sept heures, je regarde la maison blanche après le pont. Ma fille est à la fenêtre, en pyjama. Elle me dit au revoir de la main. Moi, je lève mon écharpe rouge. Comme ça, elle me voit !",
+      "questions": [
+        ["Quel train prend cette personne ?", "Le train de sept heures", "Le train de six heures", "Le train de huit heures"],
+        ["De quelle couleur est la maison ?", "Blanche", "Bleue", "Jaune"],
+        ["Quels mots désignent l’enfant à la fenêtre ?", "Ma fille", "Ma nièce", "Ma sœur"],
+        ["Comment l’enfant dit-elle au revoir ?", "De la main", "Avec un dessin", "Par téléphone"],
+        ["Que lève la personne dans le train ?", "Écharpe rouge", "Bonnet noir", "Veste verte"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Le premier mot de ma sœur",
+      "texte": "Ma petite sœur a un an. Ce dimanche, toute la famille mange chez mes parents. Après le repas, papi prend son manteau. Et là, ma sœur dit « Salut ! ». C’est son premier mot ! Papi enlève son manteau et recommence. Elle rit, mais elle ne dit plus rien.",
+      "questions": [
+        ["Quel âge a la petite sœur ?", "Un an", "Deux ans", "Trois ans"],
+        ["Où la famille mange-t-elle ?", "Chez mes parents", "Chez mes cousins", "Au restaurant"],
+        ["Qui va partir après le repas ?", "Papi", "Mamie", "Tonton"],
+        ["Quel est le premier mot de la petite sœur ?", "Salut", "Maman", "Encore"],
+        ["Que fait-elle à la fin ?", "Elle rit", "Elle pleure", "Elle dort"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les réveils de Radio Lac",
+      "texte": "Il est sept heures sur Radio Lac. C’est le moment des petits bonjours ! Ce matin, Éva salue les boulangers de sa rue. Ils travaillent depuis trois heures du matin. Éva leur dit aussi merci pour le pain chaud ! Et vous, qui voulez-vous saluer demain ?",
+      "questions": [
+        ["Quelle heure est-il au début ?", "Sept heures", "Six heures", "Huit heures"],
+        ["Quelle radio écoute-t-on ?", "Radio Lac", "Radio Ville", "Radio Nord"],
+        ["Qui envoie un bonjour ?", "Éva", "Anna", "Emma"],
+        ["À qui s’adresse ce bonjour ?", "Les boulangers", "Les vendeurs", "Les voisins"],
+        ["Pourquoi Éva remercie-t-elle les boulangers ?", "Pour le pain chaud", "Pour les croissants", "Pour le gâteau"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Un mot pour deux moments",
+      "texte": "Vous écoutez Le français en une minute. Le mot du jour, c’est « Salut ». Vous arrivez au foot et vous voyez un copain. Vous dites « Salut, Hugo ! ». Le match est fini, vous partez ? Vous pouvez dire encore « Salut ! ». Un seul mot pour dire bonjour et au revoir !",
+      "questions": [
+        ["Quel est le nom de l’émission ?", "Le français en une minute", "Les mots de la semaine", "La classe du soir"],
+        ["Quel mot apprend-on ?", "Salut", "Merci", "Pardon"],
+        ["Quel sport sert d’exemple ?", "Foot", "Tennis", "Vélo"],
+        ["Qui est Hugo ?", "Un copain", "Un voisin", "Un professeur"],
+        ["Quelles expressions peut-on remplacer par ce mot ?", "Bonjour et au revoir", "Oui et non", "Merci et bravo"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La météo des bonjours",
+      "texte": "Bonsoir à tous ! Ici Radio Jura. Aujourd’hui, une question pour vous. Comment saluer un voisin quand il neige ? À Delémont, Nadia écrit « Bonjour » dans la neige avec ses bottes. Son voisin répond avec un grand dessin de soleil. Vous pouvez voir la photo sur notre site.",
+      "questions": [
+        ["Quelle salutation ouvre l’émission ?", "Bonsoir à tous", "Salut les amis", "Bonjour à tous"],
+        ["Quelle radio parle de Nadia ?", "Radio Jura", "Radio Neige", "Radio Centre"],
+        ["Quel temps fait-il ?", "Il neige", "Il pleut", "Il fait chaud"],
+        ["Avec quoi Nadia écrit-elle ?", "Ses bottes", "Son doigt", "Un bâton"],
+        ["Que dessine son voisin ?", "Soleil", "Nuage", "Cœur"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le micro de la gare",
+      "texte": "Bienvenue dans « Ma ville à pied ». Ce vendredi, notre micro est à la gare de Sion. Écoutez bien le matin. Ici, beaucoup de gens disent « Bonjour ». Mais entre amis, on entend aussi « Salut, ça va ? ». Demain, on va au marché. À demain sur nos ondes !",
+      "questions": [
+        ["Comment le journaliste accueille-t-il le public ?", "Bienvenue", "Bonsoir", "Allô"],
+        ["Où se trouve le micro ?", "À la gare de Sion", "À la poste de Sion", "À la gare de Bâle"],
+        ["À quel moment écoute-t-on les voyageurs ?", "Le matin", "Le soir", "À midi"],
+        ["Que disent les amis ?", "Salut, ça va ?", "Bonjour, Monsieur", "Coucou, tout va bien ?"],
+        ["Où se passe la prochaine émission ?", "Au marché", "Au parc", "Au stade"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La question de Salma",
+      "texte": "C’est l’heure du courrier sur Radio Cité. Salma demande comment saluer une cliente à vingt heures. Dans votre restaurant, Salma, dites « Bonsoir, Madame ». Et quand la cliente part ? Vous pouvez dire « Au revoir, bonne soirée ! ». Merci pour votre question et à lundi !",
+      "questions": [
+        ["Comment s’appelle cette partie de l’émission ?", "L’heure du courrier", "L’heure des informations", "L’heure de la météo"],
+        ["Qui pose la question ?", "Salma", "Sonia", "Sandra"],
+        ["Où travaille cette personne ?", "Restaurant", "Magasin", "Cinéma"],
+        ["Que dire à la cliente qui arrive ?", "Bonsoir, Madame", "Bonjour, Monsieur", "Salut, Madame"],
+        ["Que lui dire quand elle part ?", "Au revoir, bonne soirée", "Merci, bon dimanche", "Bonne nuit et à demain"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Un prénom à l’antenne",
+      "texte": "Vous êtes sur Radio Parc, avec Malik. Comme chaque mercredi, on écoute vos messages pour les amis. Aujourd’hui, un petit mot de Jo à Sam. « Coucou, Sam ! Comment vas-tu à Paris ? Ici, à Genève, le café est bien calme sans toi. À très vite ! »",
+      "questions": [
+        ["Qui présente l’émission ?", "Malik", "Sami", "Marc"],
+        ["Quel jour passent les messages ?", "Mercredi", "Mardi", "Samedi"],
+        ["Qui écrit à Sam ?", "Jo", "Léo", "Luc"],
+        ["Comment commence le message ?", "Coucou, Sam", "Salut, Sam", "Bonjour, Paul"],
+        ["Où est Sam ?", "À Paris", "À Lyon", "À Rome"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les mains dans la danse",
+      "texte": "Place à la culture sur Radio Sud ! Aujourd’hui, direction le théâtre de Nyon. Dans le nouveau spectacle, six danseurs se disent bonjour sans parler. Ils lèvent une main, puis les deux. Et pour dire au revoir, ils tournent le dos au public. C’est drôle et très joli !",
+      "questions": [
+        ["Quelle rubrique commence ?", "La culture", "Le sport", "La météo"],
+        ["Dans quelle ville a lieu le spectacle ?", "Nyon", "Bulle", "Berne"],
+        ["Combien de danseurs sont sur scène ?", "Six", "Dix", "Douze"],
+        ["Comment se disent-ils bonjour ?", "Sans parler", "En chantant", "En criant"],
+        ["Que font-ils pour dire au revoir ?", "Ils tournent le dos", "Ils ferment les yeux", "Ils sautent en l’air"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La minute du téléphone",
+      "texte": "Allô ? Ici Léa pour la minute du téléphone sur Radio Plus ! Au travail, je réponds « Bonjour, Léa Martin à l’appareil ». À la maison, quand ma sœur appelle, je dis « Salut, toi ! ». Et vous, comment répondez-vous au téléphone ? Envoyez vos idées par message !",
+      "questions": [
+        ["Quel mot entend-on en premier ?", "Allô", "Bonsoir", "Coucou"],
+        ["Comment s’appelle la personne à la radio ?", "Léa Martin", "Léa Morel", "Lucie Martin"],
+        ["Où donne-t-elle son nom complet ?", "Au travail", "Au marché", "À l’école"],
+        ["Qui appelle Léa à la maison ?", "Sœur", "Fille", "Mère"],
+        ["Comment Léa salue-t-elle cette personne ?", "Salut, toi", "Bonjour, toi", "Ça va ?"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Un coucou de l’école de danse",
+      "texte": "Bonjour, c’est l’heure du sport sur Radio Ville ! Aujourd’hui, un grand bravo à l’équipe de danse de Morges. Les filles gagnent leur premier prix à Zurich. Dans le train du retour, elles envoient un « Coucou ! » à leur professeur, Madame Benali. On les retrouve demain au studio.",
+      "questions": [
+        ["Quelle rubrique entend-on ?", "Sport", "Cuisine", "Cinéma"],
+        ["Quel mot félicite les filles ?", "Bravo", "Bienvenue", "Merci"],
+        ["D’où vient l’équipe ?", "Morges", "Sion", "Lausanne"],
+        ["Comment les filles rentrent-elles ?", "Train", "Bus", "Avion"],
+        ["À qui envoient-elles un coucou ?", "Madame Benali", "Monsieur Rossi", "Madame Blanc"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Le cahier chez Ana",
+      "texte": "Salut, Louise, c’est Ana. Tu vas bien ? Tu as oublié ton cahier de français chez moi, sur la table de la cuisine. Je le mets dans mon sac pour demain. On se voit devant la classe à huit heures. Bonne soirée et à demain !",
+      "questions": [
+        ["Qui reçoit le message ?", "Louise", "Lisa", "Lucie"],
+        ["Quelle question pose Ana ?", "Tu vas bien ?", "Tu viens ce soir ?", "Tu travailles ?"],
+        ["Quel objet est resté chez Ana ?", "Cahier de français", "Livre de lecture", "Stylo noir"],
+        ["Où les deux personnes vont-elles se voir ?", "Devant la classe", "À la gare", "Près du gymnase"],
+        ["Comment finit le message ?", "Bonne soirée et à demain", "Bon week-end", "Bonne nuit et à lundi"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Un merci pour les plantes",
+      "texte": "Bonjour, Monsieur Girard. C’est votre voisine, Fatou. Je rentre de vacances ce soir. Merci beaucoup pour mes plantes ! Pour reprendre ma clé, je passe chez vous demain vers midi. Est-ce que ça va pour vous ? Vous pouvez me rappeler. Au revoir, Monsieur Girard.",
+      "questions": [
+        ["À qui Fatou dit-elle bonjour ?", "Monsieur Girard", "Monsieur Bernard", "Monsieur Vidal"],
+        ["Comment Fatou se présente-t-elle ?", "Votre voisine", "Votre collègue", "Votre cousine"],
+        ["Pourquoi dit-elle merci ?", "Pour mes plantes", "Pour mon chien", "Pour mon courrier"],
+        ["Que veut-elle reprendre ?", "Clé", "Livre", "Sac"],
+        ["Quand va-t-elle passer ?", "Demain vers midi", "Dimanche soir", "Lundi matin"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Un appel depuis le quai",
+      "texte": "Coucou, papi ! C’est Jules. Le train est là, je monte avec maman. Je te vois encore près de l’horloge ! Regarde la dernière fenêtre, je te fais un signe. Merci pour ces belles vacances à la montagne. Gros bisous et à Noël !",
+      "questions": [
+        ["Qui reçoit le message de Jules ?", "Papi", "Papa", "Tonton"],
+        ["Avec qui voyage Jules ?", "Maman", "Mamie", "Lucie"],
+        ["Où est la personne sur le quai ?", "Près de l’horloge", "Derrière le banc", "Devant le café"],
+        ["Pourquoi Jules dit-il merci ?", "Pour ces belles vacances", "Pour ce nouveau vélo", "Pour cette jolie carte"],
+        ["Quand espère-t-il revoir cette personne ?", "À Noël", "À Pâques", "En été"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "La chambre de l’hôtel",
+      "texte": "Bonsoir, Madame Rossi. Ici Paul, à la réception de l’hôtel des Alpes. Bienvenue à Montreux ! Votre chambre est prête. À votre arrivée, sonnez à la porte verte. Je viens vous ouvrir avec la clé. À tout à l’heure, Madame Rossi !",
+      "questions": [
+        ["Comment Paul salue-t-il sa cliente ?", "Bonsoir, Madame Rossi", "Bonjour, Madame Blanc", "Salut, Rosa"],
+        ["Où travaille Paul ?", "À la réception", "À la cuisine", "Au restaurant"],
+        ["Dans quelle ville souhaite-t-il la bienvenue ?", "Montreux", "Vevey", "Genève"],
+        ["De quelle couleur est la porte ?", "Verte", "Blanche", "Rouge"],
+        ["Que dit Paul à la fin ?", "À tout à l’heure", "À demain", "Bonne nuit"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "La voix de l’autre côté du lac",
+      "texte": "Allô, ma petite sœur ? C’est Noé. Je vais bien, merci pour ton message. Ici, au camping, il fait beau. Je pars nager avec Fred. Dis bonjour à maman pour moi. Je vous appelle dimanche après le repas. À bientôt !",
+      "questions": [
+        ["Comment Noé appelle-t-il la personne ?", "Ma petite sœur", "Mon grand frère", "Ma cousine"],
+        ["Comment va Noé ?", "Bien", "Mal", "Comme ci, comme ça"],
+        ["Où est-il ?", "Au camping", "À l’hôtel", "Au travail"],
+        ["À qui veut-il dire bonjour ?", "Maman", "Papa", "Mamie"],
+        ["Quel jour va-t-il appeler ?", "Dimanche", "Lundi", "Vendredi"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Des nouvelles après le cours",
+      "texte": "Bonjour, c’est Aïcha du cours de français. Je cherche Hugo. Tu es parti très vite ce matin ! Je voulais te dire au revoir avant ton voyage au Portugal. Tu vas me manquer en classe. Envoie une photo de la mer ! Bon voyage, Hugo !",
+      "questions": [
+        ["Qui laisse le message ?", "Aïcha", "Alma", "Anna"],
+        ["De quel cours parle Aïcha ?", "Cours de français", "Club de tennis", "Cours de dessin"],
+        ["Que voulait dire Aïcha avant le départ ?", "Au revoir", "Merci beaucoup", "À ce soir"],
+        ["Où va Hugo ?", "Au Portugal", "En Espagne", "En France"],
+        ["Que souhaite Aïcha à la fin ?", "Bon voyage", "Bon retour", "Bonne fête"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Le pain sur la poignée",
+      "texte": "Salut, mon grand, c’est maman. Tu dors encore ? Je pars travailler. Je laisse du pain frais dans un sac à ta porte. Passe une bonne journée ! Ce soir, viens manger à la maison avec Inès. Dis-lui bonjour de ma part. À ce soir !",
+      "questions": [
+        ["Qui dit « Salut, mon grand » ?", "Maman", "Papa", "Mamie"],
+        ["Quelle question pose cette personne ?", "Tu dors encore ?", "Tu es déjà parti ?", "Tu as faim ?"],
+        ["Que contient le sac ?", "Du pain frais", "Des pommes", "Du fromage"],
+        ["Qui est aussi invité à manger ?", "Inès", "Julie", "Maëlle"],
+        ["Quels mots terminent l’appel ?", "À ce soir", "À demain", "À samedi"]
+      ]
+    }
+  ],
   "identite": [
     {
       "type": "Annonce",
@@ -500,6 +1126,582 @@
           "Âge",
           "Adresse"
         ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Quatre portraits en dix minutes",
+      "texte": "Une nouvelle carte d’identité ? Passez au studio de Zoé, en face de la poste. En dix minutes, vous repartez avec quatre photos sur fond blanc. Le samedi, nous ouvrons aussi l’après-midi. Pas besoin de rendez-vous !",
+      "questions": [
+        ["Pour quel document faut-il des photos ?", "Carte d’identité", "Badge", "Permis de conduire"],
+        ["Où se trouve le studio ?", "En face de la poste", "Près du cinéma", "À côté de l’école"],
+        ["Combien de temps faut-il attendre ?", "Dix minutes", "Cinq minutes", "Vingt minutes"],
+        ["Combien de photos reçoit-on ?", "Quatre", "Deux", "Six"],
+        ["Quel jour peut-on venir l’après-midi ?", "Le samedi", "Le lundi", "Le mercredi"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "À chacun son bonnet",
+      "texte": "Deux enfants, deux bonnets rouges ! Lequel est à qui ? Chez Filou, nous écrivons le prénom de votre enfant sur une petite étiquette en tissu. Elle se colle à l’intérieur du bonnet avec un fer à repasser. Le paquet de vingt étiquettes coûte huit francs.",
+      "questions": [
+        ["De quelle couleur sont les bonnets ?", "Rouges", "Verts", "Gris"],
+        ["Que peut-on faire écrire ?", "Le prénom", "L’adresse", "La date de naissance"],
+        ["En quelle matière est l’étiquette ?", "En tissu", "En papier", "En plastique"],
+        ["Avec quoi la colle-t-on ?", "Un fer à repasser", "Un sèche-cheveux", "Un stylo"],
+        ["Combien coûte le paquet ?", "Huit francs", "Dix francs", "Dix-huit francs"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "En voyage avec mes papiers",
+      "texte": "Vous cherchez encore votre passeport au fond du sac ? Avec la pochette Voyage, tout est à sa place ! Le passeport à gauche, la carte d’identité à droite, les billets au milieu. Choisissez votre couleur préférée parmi nos quatre modèles au magasin de la gare.",
+      "questions": [
+        ["Que cherche la personne dans son sac ?", "Passeport", "Porte-monnaie", "Téléphone"],
+        ["Quel article propose le magasin ?", "La pochette", "La valise", "Le sac à dos"],
+        ["Où ranger la carte d’identité ?", "À droite", "En bas", "En haut"],
+        ["Que met-on au milieu ?", "Les billets", "Les clés", "Les photos"],
+        ["Combien de modèles existe-t-il ?", "Quatre", "Trois", "Cinq"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Votre nom sur la porte",
+      "texte": "Vous changez de logement ? Chez Clé Minute, nous préparons une plaque avec votre nom de famille pour votre boîte aux lettres. Lettres noires sur fond doré, pour quinze francs seulement ! Apportez votre nom écrit sur un papier et repartez avec votre plaque le jour même.",
+      "questions": [
+        ["Que propose Clé Minute ?", "Une plaque", "Une serrure", "Une enveloppe"],
+        ["Que peut-on lire dessus ?", "Votre nom de famille", "Votre numéro de téléphone", "Votre adresse"],
+        ["Où la placer ?", "Boîte aux lettres", "Porte du garage", "Fenêtre"],
+        ["De quelle couleur sont les lettres ?", "Noires", "Grises", "Blanches"],
+        ["Quand reçoit-on sa commande ?", "Le jour même", "Le lendemain", "Dans une semaine"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les badges de la course",
+      "texte": "Vous organisez une course à pied ? Pensez aux badges de Sport Plus ! Chaque coureur porte sa photo, son prénom et son numéro sur le maillot. Pour votre groupe, commandez en ligne avant vendredi. Le club reçoit les badges par la poste. Le port est gratuit !",
+      "questions": [
+        ["Pour quel événement faut-il des badges ?", "Une course à pied", "Un concert", "Une fête d’école"],
+        ["Que voit-on à côté de la photo et du prénom ?", "Son numéro", "Son adresse", "Son âge"],
+        ["Où porte-t-on le badge ?", "Sur le maillot", "Sur le sac", "Sur la casquette"],
+        ["Comment commander ?", "En ligne", "Par téléphone", "En magasin"],
+        ["Qui reçoit les badges ?", "Le club", "La mairie", "La piscine"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Mon prénom en bois",
+      "texte": "Zoé, Samir ou Anna ? Offrez un prénom en bois pour la chambre d’un bébé ! Chez Petit Pin, chaque lettre coûte deux francs. Vous choisissez la couleur. Nous ajoutons une étoile avec la date de naissance. Venez nous voir au marché de Noël !",
+      "questions": [
+        ["Quel prénom entend-on en premier ?", "Zoé", "Lucie", "Inès"],
+        ["En quoi sont faites les lettres ?", "En bois", "En verre", "En métal"],
+        ["Combien coûte une lettre ?", "Deux francs", "Trois francs", "Cinq francs"],
+        ["Quelle information figure sur l’étoile ?", "La date de naissance", "Le poids", "Le nom de famille"],
+        ["Où rencontrer les vendeurs ?", "Au marché de Noël", "À la gare", "Au parc"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une valise facile à trouver",
+      "texte": "Toutes les valises sont noires ? Trouvez la vôtre avec notre étiquette orange ! Devant, écrivez vos initiales, les premières lettres de votre prénom et de votre nom. Derrière, notez votre numéro de téléphone. Deux étiquettes pour cinq francs, au kiosque de l’aéroport !",
+      "questions": [
+        ["Quels bagages peut-on retrouver ?", "Les valises", "Les sacs à dos", "Les paniers"],
+        ["De quelle couleur est l’étiquette ?", "Orange", "Rose", "Jaune"],
+        ["Que faut-il écrire devant ?", "Vos initiales", "Votre âge", "Votre adresse"],
+        ["Que faut-il noter au dos ?", "Votre numéro de téléphone", "Votre lieu de naissance", "Votre profession"],
+        ["Où trouver cette offre ?", "Au kiosque de l’aéroport", "À la poste", "Dans le train"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les cartes de l’atelier",
+      "texte": "Vous donnez souvent votre adresse à vos clients ? Gagnez du temps avec nos cartes de visite ! Sur notre site, choisissez une image, ajoutez vos coordonnées et votre métier. Nous imprimons cinquante cartes pour vingt francs. Passez les chercher à l’atelier du Moulin dès demain !",
+      "questions": [
+        ["À qui donne-t-on son adresse ?", "Clients", "Amis", "Voisins"],
+        ["Quel produit est proposé ?", "Cartes de visite", "Cartes postales", "Cartes de bus"],
+        ["Que peut-on ajouter en plus des coordonnées ?", "Votre métier", "Votre nationalité", "Votre âge"],
+        ["Combien de cartes sont proposées ?", "Cinquante", "Vingt-cinq", "Cent"],
+        ["Où les récupérer ?", "À l’atelier du Moulin", "À l’hôtel du Moulin", "À la gare du Moulin"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une place dans l’album",
+      "texte": "Votre famille s’agrandit ? Avec notre album Les Cousins, gardez un souvenir de chaque naissance. Une page par enfant, avec une place pour la photo, le nom complet et la ville de naissance. Cet été, la librairie du Parc vous offre un stylo pour chaque album acheté !",
+      "questions": [
+        ["Pour qui est prévue chaque page ?", "Enfant", "Parent", "Voisin"],
+        ["Que peut-on coller sur la page ?", "La photo", "Le billet", "Le timbre"],
+        ["Quel nom faut-il inscrire ?", "Le nom complet", "Le nom du médecin", "Le nom de l’école"],
+        ["Quel lieu peut-on écrire ?", "La ville de naissance", "Le pays des parents", "Le village des vacances"],
+        ["Quel cadeau offre la librairie ?", "Un stylo", "Un carnet", "Un sac"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une médaille très utile",
+      "texte": "Mon chien s’appelle Milo. Quand il se perd, on me téléphone ! Son secret ? Une médaille du magasin Patte Blanche. Sur la médaille, il y a son nom et mon numéro de portable. Pour dix francs, votre chien aussi peut avoir la sienne, en forme de cœur ou d’os !",
+      "questions": [
+        ["Comment s’appelle le chien ?", "Milo", "Max", "Miki"],
+        ["Comment la personne explique-t-elle le retour de Milo ?", "On me téléphone", "On m’écrit", "On sonne chez moi"],
+        ["Quel objet présente le magasin ?", "Une médaille", "Une laisse", "Un manteau"],
+        ["Quel numéro est écrit dessus ?", "Numéro de portable", "Numéro de maison", "Numéro de client"],
+        ["Combien coûte cet objet ?", "Dix francs", "Six francs", "Douze francs"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La ligne du nom de famille",
+      "texte": "Prenez le formulaire vert et un stylo noir. Sur la première ligne, écrivez votre nom de famille en grandes lettres. À la ligne suivante, indiquez tous vos prénoms. Laissez la dernière case vide. Elle est pour le secrétariat.",
+      "questions": [
+        ["Quelle feuille faut-il prendre ?", "Le formulaire vert", "Le formulaire blanc", "Le formulaire bleu"],
+        ["Quel objet faut-il utiliser ?", "Un stylo noir", "Un crayon gris", "Un feutre rouge"],
+        ["Que faut-il écrire en premier ?", "Votre nom de famille", "Votre âge", "Votre adresse"],
+        ["Que faut-il indiquer juste après ?", "Tous vos prénoms", "Votre numéro", "Votre ville"],
+        ["Qui doit remplir la dernière case ?", "Le secrétariat", "Le professeur", "Le directeur"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Un badge pour le repas",
+      "texte": "Avant de passer à table, prenez un badge dans la boîte. Écrivez votre prénom avec le feutre bleu. Sous votre prénom, dessinez un plat que vous aimez. Accrochez le badge sur votre veste. Trouvez maintenant une personne avec le même dessin !",
+      "questions": [
+        ["Que faut-il prendre dans la boîte ?", "Un badge", "Une clé", "Une carte"],
+        ["Quelle information doit apparaître ?", "Votre prénom", "Votre âge", "Votre adresse"],
+        ["Avec quoi faut-il écrire ?", "Le feutre bleu", "Le stylo noir", "Le crayon rouge"],
+        ["Que doit montrer le dessin ?", "Un plat", "Un sport", "Un animal"],
+        ["Où porter le badge ?", "Sur votre veste", "Sur votre sac", "Sur votre pull"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Mon voisin se présente",
+      "texte": "Travaillez par deux. Demandez à votre voisin comment il s’appelle et quel âge il a. Écoutez bien. Sur votre cahier, notez son prénom et son âge. Demandez-lui ensuite où il habite. Pour finir, présentez votre voisin à la classe.",
+      "questions": [
+        ["À combien travaille-t-on ?", "Par deux", "Par trois", "Par quatre"],
+        ["Que faut-il demander au voisin en premier ?", "Comment il s’appelle", "Où il travaille", "Quelles langues il parle"],
+        ["Où noter les réponses ?", "Sur votre cahier", "Au tableau", "Sur une affiche"],
+        ["Quel nombre faut-il écrire ?", "Son âge", "Son numéro de téléphone", "Son code postal"],
+        ["À qui présente-t-on son voisin ?", "À la classe", "Aux parents", "Au directeur"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La fiche de la bibliothèque",
+      "texte": "Pour recevoir une carte de bibliothèque, complétez les deux côtés de la fiche. Devant, indiquez votre prénom et votre date de naissance. Au dos, écrivez votre rue, le numéro de la maison et le code postal. Signez en bas à droite.",
+      "questions": [
+        ["Quelle carte demande-t-on ?", "Une carte de bibliothèque", "Une carte de bus", "Une carte de piscine"],
+        ["Combien de côtés faut-il remplir ?", "Deux", "Un seul", "Trois"],
+        ["Quelle date faut-il indiquer ?", "Votre date de naissance", "La date du jour", "La date du cours"],
+        ["Que faut-il ajouter après le numéro de la maison ?", "Le code postal", "Le numéro de téléphone", "Le nom du voisin"],
+        ["Où faut-il signer ?", "En bas à droite", "En haut à gauche", "Au milieu"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les portraits des joueurs",
+      "texte": "Voici les photos des joueurs. Retrouvez Arthur. Son nom de famille est Petit. Il a douze ans et porte le maillot numéro neuf. Sous sa photo, écrivez son nom complet. Puis mettez la photo dans le dossier de l’équipe de football.",
+      "questions": [
+        ["Quel prénom faut-il chercher ?", "Arthur", "Albert", "Adam"],
+        ["Quel est son nom de famille ?", "Petit", "Martin", "Grand"],
+        ["Quel âge a le joueur ?", "Douze ans", "Dix ans", "Treize ans"],
+        ["Quel numéro porte-t-il ?", "Neuf", "Huit", "Dix-sept"],
+        ["De quel sport s’agit-il ?", "Football", "Basket", "Tennis"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La liste des chambres",
+      "texte": "Sur la liste de l’hôtel, cherchez votre nom. Il y a deux personnes qui s’appellent Martin. Regardez bien le prénom ! Paul Martin a la chambre onze et Léa Martin la chambre quinze. Pour recevoir votre clé, montrez votre passeport à la réception.",
+      "questions": [
+        ["Quel document faut-il consulter ?", "La liste de l’hôtel", "Le plan de la ville", "Le journal"],
+        ["Quel nom figure deux fois ?", "Martin", "Morel", "Maurin"],
+        ["Quelle information permet de choisir la bonne ligne ?", "Le prénom", "L’âge", "La profession"],
+        ["Quelle chambre est pour Léa ?", "Quinze", "Cinq", "Seize"],
+        ["Que faut-il montrer pour avoir la clé ?", "Votre passeport", "Votre billet", "Votre badge"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le mois en lettres",
+      "texte": "Pour le jeu des anniversaires, prenez une carte blanche. Écrivez le jour de votre naissance en chiffres. Pour le mois, utilisez des lettres. L’année reste un secret ! Ajoutez seulement votre prénom et collez la carte près du calendrier.",
+      "questions": [
+        ["Que prépare le groupe ?", "Le jeu des anniversaires", "La liste des courses", "Le repas de Noël"],
+        ["Quelle carte faut-il prendre ?", "Une carte blanche", "Une carte verte", "Une carte bleue"],
+        ["Comment écrire le jour ?", "En chiffres", "En lettres rouges", "En images"],
+        ["Quelle information reste secrète ?", "L’année", "Le métier", "La ville"],
+        ["Où coller la carte ?", "Près du calendrier", "Sous la fenêtre", "Sur la porte"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Un numéro à vérifier",
+      "texte": "Lina, vérifie ta fiche de danse. En haut, il y a ton prénom avec deux lettres « n ». Barre une lettre. En bas, regarde ton numéro de téléphone. Il finit par vingt-deux ? Si le numéro est bon, signe avec le stylo sur le bureau.",
+      "questions": [
+        ["Qui doit vérifier la fiche ?", "Lina", "Lise", "Lydia"],
+        ["Pour quelle activité ?", "Danse", "Yoga", "Natation"],
+        ["Où se trouve le prénom ?", "En haut", "Au milieu", "Au dos"],
+        ["Que faut-il barrer ?", "Une lettre", "Un chiffre", "Une ligne"],
+        ["Par quel nombre le numéro doit-il finir ?", "Vingt-deux", "Douze", "Trente-deux"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le dossier du nouveau cours",
+      "texte": "Apportez lundi votre dossier pour le cours du soir. Mettez une copie de votre carte d’identité dans la partie jaune. Dans la partie bleue, placez votre attestation de français. Sur la couverture, écrivez votre nom et votre numéro d’élève.",
+      "questions": [
+        ["Quand apporter le dossier ?", "Lundi", "Mercredi", "Vendredi"],
+        ["De quel cours s’agit-il ?", "Cours du soir", "Cours du matin", "Cours du samedi"],
+        ["Quel document faut-il copier ?", "Votre carte d’identité", "Votre passeport", "Votre permis"],
+        ["Où mettre l’attestation ?", "Dans la partie bleue", "Dans la poche verte", "Sous la couverture"],
+        ["Quel numéro faut-il écrire ?", "Votre numéro d’élève", "Votre numéro de téléphone", "Votre numéro de maison"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Un sac rouge au vestiaire des joueurs",
+      "texte": "Avis aux joueurs du club de tennis. Un sac rouge est resté sur le banc du vestiaire. À l’intérieur, un badge au nom de Bruno Meyer. Monsieur Meyer, demandez votre sac à la buvette avant le prochain match. Merci !",
+      "questions": [
+        ["Quel sport pratique le club ?", "Tennis", "Football", "Basket"],
+        ["Quel objet reste au vestiaire ?", "Un sac rouge", "Un pull bleu", "Une veste noire"],
+        ["Quel document donne le nom du joueur ?", "Un badge", "Une carte de bus", "Un passeport"],
+        ["Quel nom entend-on ?", "Bruno Meyer", "Bruno Michel", "Boris Meyer"],
+        ["Où peut-on reprendre le sac ?", "À la buvette", "Au bureau", "À l’entrée"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Deux personnes pour le même billet",
+      "texte": "Nous cherchons Madame Élise Roux, née en mai. Deux personnes portent le même nom sur la liste du voyage à Berne. Madame Roux, venez à la porte quatre avec votre pièce d’identité. Le départ est prévu à midi.",
+      "questions": [
+        ["Quel est le prénom de la personne appelée ?", "Élise", "Elsa", "Alice"],
+        ["Quel est son mois de naissance ?", "Mai", "Mars", "Juin"],
+        ["Combien de personnes portent le même nom ?", "Deux", "Trois", "Cinq"],
+        ["Où est prévu le voyage ?", "À Berne", "À Bâle", "À Sion"],
+        ["Que doit apporter cette personne ?", "Pièce d’identité", "Billet", "Bagage"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La photo des nageurs",
+      "texte": "Bonjour à tous ! Pour la nouvelle carte de piscine, nous prenons les photos aujourd’hui dans la salle bleue. Ayez votre numéro de membre avec vous. Les enfants de moins de douze ans viennent avec un parent. La séance se termine à seize heures.",
+      "questions": [
+        ["Pour quel document prend-on les photos ?", "Carte de piscine", "Permis de conduire", "Carte de bibliothèque"],
+        ["Où va-t-on faire la photo ?", "Dans la salle bleue", "Dans le couloir", "Dans la cour"],
+        ["Quel numéro faut-il connaître ?", "Votre numéro de membre", "Votre numéro de rue", "Votre numéro de téléphone"],
+        ["Qui accompagne les jeunes enfants ?", "Un parent", "Un professeur", "Un ami"],
+        ["Quand la séance se termine-t-elle ?", "À seize heures", "À midi", "À dix heures"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Les changements d’adresse au guichet",
+      "texte": "Attention, le guichet des changements d’adresse ferme à dix-sept heures. Pour donner votre nouvelle adresse, préparez une pièce d’identité et votre contrat de location. Prenez un ticket jaune à l’entrée et attendez votre numéro près de l’écran.",
+      "questions": [
+        ["Que veut-on changer ?", "Adresse", "Nom", "Nationalité"],
+        ["Quand le guichet ferme-t-il ?", "À dix-sept heures", "À dix-huit heures", "À dix heures"],
+        ["Que faut-il avec la pièce d’identité ?", "Votre contrat de location", "Votre photo", "Votre acte de naissance"],
+        ["Quel ticket faut-il prendre ?", "Un ticket jaune", "Un ticket vert", "Un ticket bleu"],
+        ["Où faut-il attendre ?", "Près de l’écran", "Dans la cour", "Au premier étage"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Les diplômes de fin de cours",
+      "texte": "Chers élèves, vos diplômes sont prêts. Allez au bureau de Madame André, à côté de la salle six. Vérifiez votre prénom et votre nom de famille sur le diplôme. Pour corriger une erreur, montrez votre passeport. Le bureau reste ouvert jusqu’à vendredi.",
+      "questions": [
+        ["Que vont chercher les élèves ?", "Diplômes", "Cahiers", "Badges"],
+        ["À qui faut-il s’adresser ?", "Madame André", "Madame René", "Monsieur Dupré"],
+        ["Où est le bureau ?", "À côté de la salle six", "Devant la salle sept", "Au deuxième étage"],
+        ["Que doit-on montrer en cas d’erreur ?", "Votre passeport", "Votre badge", "Votre photo"],
+        ["Jusqu’à quel jour le bureau est-il ouvert ?", "Vendredi", "Mardi", "Mercredi"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le concours de dessin de la ville",
+      "texte": "Vous avez entre huit et douze ans ? Participez au concours de dessin sur le thème du lac ! Au dos de votre dessin, indiquez votre prénom, votre âge et le nom de votre école. Déposez le dessin à la mairie avant jeudi.",
+      "questions": [
+        ["Quel est l’âge minimum ?", "Huit", "Six", "Sept"],
+        ["Quelle activité est proposée ?", "Dessin", "Danse", "Lecture"],
+        ["Où écrire son prénom ?", "Au dos", "Sur l’enveloppe", "Sur une feuille à part"],
+        ["Quel nom ajouter après son âge ?", "Le nom de votre école", "Le nom de votre père", "Le nom du professeur"],
+        ["Où déposer son travail ?", "À la mairie", "À la poste", "À la bibliothèque"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le départ de la marche du dimanche",
+      "texte": "Marcheurs, votre attention ! Cette année, votre prénom est imprimé sur votre numéro de départ. Pour le retirer, présentez votre carte d’identité à la tente blanche. Les personnes inscrites hier doivent aussi apporter le reçu du paiement. Bon départ à tous !",
+      "questions": [
+        ["À qui s’adresse l’annonce ?", "Marcheurs", "Danseurs", "Cyclistes"],
+        ["Quelle information est imprimée sur le numéro ?", "Votre prénom", "Votre âge", "Votre ville"],
+        ["Quel document doit-on présenter ?", "Votre carte d’identité", "Votre permis", "Votre billet"],
+        ["Où faut-il aller ?", "À la tente blanche", "Au bâtiment rouge", "À la porte bleue"],
+        ["Qui doit aussi montrer un reçu ?", "Les personnes inscrites hier", "Les enfants", "Les visiteurs"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Une nouvelle personne au club de lecture",
+      "texte": "Je m’appelle Lucie Perrin et j’ai trente-six ans. Je suis née à Vevey. Depuis quatre ans, je vis à Lausanne avec ma fille. J’adore les romans et je voudrais lire avec vous le mardi. Sur ma carte de membre, mon numéro est le douze.",
+      "questions": [
+        ["Quel est le nom de famille de Lucie ?", "Perrin", "Perrot", "Perrier"],
+        ["Quel âge a-t-elle ?", "Trente-six ans", "Vingt-six ans", "Seize ans"],
+        ["Où est-elle née ?", "À Vevey", "À Berne", "À Genève"],
+        ["Avec quel membre de sa famille vit-elle ?", "Fille", "Mère", "Frère"],
+        ["Quel est son numéro au club ?", "Douze", "Deux", "Dix"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Le prénom de mon grand-père",
+      "texte": "À l’école, tout le monde m’appelle Léo. Sur ma carte d’identité, il y a deux prénoms. Le deuxième, c’est André. C’est aussi le prénom de mon grand-père. Pour mon anniversaire, il écrit toujours sur l’enveloppe « Pour Léo André ».",
+      "questions": [
+        ["Où appelle-t-on le garçon Léo ?", "À l’école", "Au travail", "Au club de foot"],
+        ["Sur quel document trouve-t-on les prénoms ?", "Carte d’identité", "Permis", "Badge"],
+        ["Combien de prénoms a-t-il ?", "Deux", "Trois", "Cinq"],
+        ["Quel est le second prénom ?", "André", "Antoine", "Adrien"],
+        ["Qui porte aussi ce prénom dans la famille ?", "Grand-père", "Oncle", "Frère"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Une erreur sur mon billet",
+      "texte": "Je prépare mon premier voyage en avion. Sur le billet, je lis « Anne ». Mais je m’appelle Anna, avec un « a » à la fin ! J’appelle tout de suite l’agence de voyages. La dame vérifie mon passeport et m’envoie le nouveau billet par courriel.",
+      "questions": [
+        ["Comment va voyager cette personne ?", "En avion", "En bateau", "En train"],
+        ["Quel prénom est écrit sur le premier billet ?", "Anne", "Aline", "Anaïs"],
+        ["Quel est le vrai prénom ?", "Anna", "Emma", "Alma"],
+        ["Quel document vérifie la dame ?", "Passeport", "Permis", "Formulaire"],
+        ["Comment arrive le nouveau billet ?", "Par courriel", "Par la poste", "Par message vocal"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Mon premier badge de stagiaire",
+      "texte": "Bonjour, moi c’est Hugo Legrand. J’ai dix-neuf ans. Je fais un stage dans un garage à Yverdon. Sur mon badge, vous voyez ma photo, mon nom et le mot « Stagiaire » en rouge. Aujourd’hui, c’est mon premier jour !",
+      "questions": [
+        ["Comment s’appelle le stagiaire ?", "Hugo Legrand", "Hugo Lenoir", "Hubert Legrand"],
+        ["Quel âge a-t-il ?", "Dix-neuf ans", "Dix-huit ans", "Vingt ans"],
+        ["Où fait-il son stage ?", "Dans un garage", "Dans un hôtel", "Dans un bureau"],
+        ["Dans quelle ville ?", "À Yverdon", "À Lausanne", "À Neuchâtel"],
+        ["Quel mot voit-on en rouge ?", "Stagiaire", "Directeur", "Client"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Une adresse sur un vieux cahier",
+      "texte": "Dans un carton, je retrouve mon cahier de première année. Sur la couverture, je lis mon nom, Jade Robin, et mon ancienne adresse, rue des Roses, à Nyon. J’ai sept ans sur la photo. Aujourd’hui, j’en ai trente et j’habite toujours dans la même rue !",
+      "questions": [
+        ["Où se trouve le cahier ?", "Dans un carton", "Sous le lit", "Sur une table"],
+        ["Quel nom lit-on sur le cahier ?", "Jade Robin", "Jeanne Robin", "Jade Robert"],
+        ["Quel est le nom de la rue ?", "Rue des Roses", "Rue du Marché", "Rue des Lilas"],
+        ["Dans quelle ville habite Jade ?", "À Nyon", "À Sion", "À Bulle"],
+        ["Quel âge a-t-elle sur la photo ?", "Sept ans", "Huit ans", "Dix ans"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Un seul numéro pour les urgences de l’école",
+      "texte": "Je m’appelle Sofia. Pour l’école de mon fils, je remplis une fiche. On me demande un contact pour les urgences. Je donne le nom de ma sœur, Maria Costa, et son numéro de portable. Elle habite à deux minutes de l’école.",
+      "questions": [
+        ["Qui remplit la fiche ?", "Sofia", "Sonia", "Sandra"],
+        ["De quel enfant Sofia parle-t-elle ?", "Fils", "Fille", "Neveu"],
+        ["Qui peut-on appeler en cas d’urgence ?", "Sœur", "Voisine", "Mère"],
+        ["Comment s’appelle ce contact ?", "Maria Costa", "Maria Castro", "Marta Costa"],
+        ["Quel numéro donne Sofia ?", "Son numéro de portable", "Son numéro de bureau", "Son numéro de maison"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Les deux noms de notre équipe",
+      "texte": "Nous sommes les deux capitaines du club de basket. Moi, c’est Jeanne Moulin et voici Camille Dubois. Nous avons le même âge, quinze ans, et le même mois de naissance, février. Pour nous reconnaître de loin, regardez nos maillots. Je porte le six et Camille le huit.",
+      "questions": [
+        ["Quel sport font les capitaines ?", "Basket", "Tennis", "Football"],
+        ["Qui se présente en premier ?", "Jeanne Moulin", "Jeanne Martin", "Julie Moulin"],
+        ["Quel âge ont les deux capitaines ?", "Quinze ans", "Treize ans", "Seize ans"],
+        ["Quel est leur mois de naissance ?", "Février", "Janvier", "Avril"],
+        ["Quel numéro porte Camille ?", "Huit", "Trois", "Sept"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les prénoms des bébés de la semaine",
+      "texte": "Bonjour sur Radio Bourg ! Trois bébés sont nés dans notre village cette semaine. Le premier s’appelle Malo. Il est né lundi. Puis, jeudi, deux petites filles sont arrivées. Elles s’appellent Léa et Zoé. Félicitations aux parents de la part de toute la radio !",
+      "questions": [
+        ["Quelle radio écoute-t-on ?", "Radio Bourg", "Radio Sud", "Radio Ville"],
+        ["Combien de naissances annonce-t-on ?", "Trois", "Quatre", "Cinq"],
+        ["Comment s’appelle le premier bébé ?", "Malo", "Max", "Marc"],
+        ["Quel est son jour de naissance ?", "Lundi", "Mardi", "Mercredi"],
+        ["Quels sont les prénoms des filles ?", "Léa et Zoé", "Léa et Lucie", "Zoé et Rose"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les adresses autrefois",
+      "texte": "Bienvenue dans « La ville avant et maintenant ». Nous sommes rue du Château. Sur la porte de cette maison, on voit un numéro, le quinze. Avant, on donnait le nom de la maison pour recevoir le courrier. Ici, c’était « La Maison des chats ». Drôle d’adresse !",
+      "questions": [
+        ["De quelle rue parle-t-on ?", "Rue du Château", "Rue du Marché", "Rue de la Gare"],
+        ["Où voit-on le numéro ?", "Sur la porte", "Sur le toit", "Sur la fenêtre"],
+        ["Quel est ce numéro ?", "Quinze", "Cinq", "Cinquante"],
+        ["Que donnait-on avant pour le courrier ?", "Le nom de la maison", "Le numéro du bus", "Le prénom du voisin"],
+        ["Quel animal entend-on dans cette ancienne adresse ?", "Chats", "Chiens", "Lions"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Un jeu sur les noms d’auteur",
+      "texte": "Vous écoutez Radio Midi. Qui signe ses livres du nom de « Rose Bleue » ? Un indice pour notre jeu ! Son prénom est Lucie et son nom de famille commence par la lettre B. Elle est née en avril à Genève. La réponse après la chanson !",
+      "questions": [
+        ["Sous quel nom l’auteur signe-t-il ses livres ?", "Rose Bleue", "Fleur Blanche", "Tulipe Rose"],
+        ["Quel est son vrai prénom ?", "Lucie", "Louise", "Léa"],
+        ["Quelle est la première lettre de son nom de famille ?", "B", "R", "C"],
+        ["Quel est son mois de naissance ?", "Avril", "Juin", "Mai"],
+        ["Quand va-t-on donner la réponse ?", "Après la chanson", "Après les informations", "Demain matin"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les jumeaux de la chorale",
+      "texte": "À huit heures sur Radio Matin, on découvre deux voix de la chorale de Morges. Tom et Tim Blanc sont jumeaux. Ils ont vingt ans. Comment les reconnaître ? Tom a une barbe et Tim porte des lunettes. Retrouvez leur photo sur notre site !",
+      "questions": [
+        ["À quelle heure passe cette émission ?", "À huit heures", "À neuf heures", "À sept heures"],
+        ["Quels sont les prénoms des jumeaux ?", "Tom et Tim", "Tom et Sam", "Tim et Léo"],
+        ["Quel est leur nom de famille ?", "Blanc", "Brun", "Bleu"],
+        ["Quel âge ont-ils ?", "Vingt ans", "Dix ans", "Trente ans"],
+        ["Que porte Tim ?", "Des lunettes", "Un chapeau", "Une écharpe"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Des nouvelles du bureau des objets trouvés",
+      "texte": "C’est la minute pratique sur Radio Centre. Si vous trouvez un passeport dans la rue, où allez-vous ? Ici, dans notre ville, on peut le déposer au poste de police. Ne partagez pas la photo du passeport sur Internet. Gardez les informations de la personne pour vous !",
+      "questions": [
+        ["Quelle rubrique écoute-t-on ?", "La minute pratique", "La météo", "Les sports"],
+        ["De quel document parle-t-on ?", "Un passeport", "Une carte de bus", "Un billet"],
+        ["Où la personne le trouve-t-elle ?", "Dans la rue", "Dans le train", "Au cinéma"],
+        ["Où peut-on le déposer ?", "Au poste de police", "À la pharmacie", "À la gare"],
+        ["Que faut-il garder pour soi ?", "La photo du passeport", "La carte de la ville", "Le message de la radio"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Un siècle à la ferme",
+      "texte": "Chaque matin, Radio Prairie fête un anniversaire. Aujourd’hui, les cent ans de Suzanne Monnier ! Elle est née un premier mars dans une ferme à Bulle. Tout le monde ici l’appelle Suzy. Ses petits-enfants lui offrent une chanson à la radio. Bon anniversaire, Suzy !",
+      "questions": [
+        ["Que fête la radio ?", "Un anniversaire", "Un mariage", "Une naissance"],
+        ["Quel âge a Suzanne ?", "Cent ans", "Soixante ans", "Cinquante ans"],
+        ["Quel est son nom de famille ?", "Monnier", "Meunier", "Mercier"],
+        ["Où est-elle née ?", "À Bulle", "À Bâle", "À Berne"],
+        ["Comment ses voisins l’appellent-ils ?", "Suzy", "Suzette", "Sophie"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Écrire une adresse sur l’enveloppe",
+      "texte": "Bonjour et bienvenue dans « Écrire en français ». Aujourd’hui, préparons une enveloppe pour notre ami Alain Duval. D’abord, son prénom et son nom. Ensuite, la rue et le numéro de la maison. Et pour finir, le code postal et la ville. N’oubliez pas le timbre !",
+      "questions": [
+        ["Que prépare-t-on à la radio ?", "Une enveloppe", "Un colis", "Une carte de visite"],
+        ["Quel est le nom complet de l’ami ?", "Alain Duval", "Alain Dupont", "André Duval"],
+        ["Que faut-il écrire juste après le nom ?", "La rue", "Le pays", "La date"],
+        ["Quelle information vient avec la ville ?", "Le code postal", "Le téléphone", "Le métier"],
+        ["Que ne faut-il pas oublier ?", "Le timbre", "La signature", "La photo"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Une famille de sportifs à l’antenne",
+      "texte": "Dans notre émission de sport, voici la famille Carrel. Le père s’appelle Marc, la mère Sara. Leur fille Nina entre dans l’équipe de ski à douze ans. Son grand frère Hugo a déjà trois médailles ! Dans un instant, Nina répond à vos questions.",
+      "questions": [
+        ["Quel est le nom de famille des sportifs ?", "Carrel", "Carron", "Caron"],
+        ["Quel est le prénom du père ?", "Marc", "Martin", "Luc"],
+        ["Quel âge a la fille ?", "Douze ans", "Dix ans", "Treize ans"],
+        ["Qui a déjà des médailles ?", "Hugo", "Victor", "Éric"],
+        ["Qui va répondre aux questions ?", "Nina", "Lina", "Tina"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Une nouvelle rue près de l’école",
+      "texte": "Ici Radio Rive. À midi, une nouvelle rue ouvre près de l’école. Elle porte le nom de la première directrice de l’école, Diane Petit. Sur la plaque, on peut aussi lire son année de naissance et le nom de son village. Notre journaliste est sur place.",
+      "questions": [
+        ["Quand ouvre la rue ?", "À midi", "À dix heures", "Ce soir"],
+        ["Où se trouve cette rue ?", "Près de l’école", "Devant la mairie", "Derrière la poste"],
+        ["Quel était le métier de Diane ?", "Directrice", "Infirmière", "Journaliste sportive"],
+        ["Quel est son nom de famille ?", "Petit", "Leroy", "Grand"],
+        ["Quelle date figure sur la plaque ?", "Son année de naissance", "La date du jour", "La date du mariage"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Le colis de Monsieur Colin",
+      "texte": "Bonjour, Monsieur Colin, ici Nora de la poste. Votre colis est arrivé. Vous avez écrit « Pierre Colin » sur le paquet et « Paul Colin » sur la fiche. Merci de passer avec votre carte d’identité. Nous sommes ouverts jusqu’à dix-huit heures.",
+      "questions": [
+        ["Qui appelle ?", "Nora", "Cora", "Nina"],
+        ["Quel objet est arrivé ?", "Colis", "Journal", "Courrier de la banque"],
+        ["Quel prénom est sur le paquet ?", "Pierre", "Philippe", "Patrice"],
+        ["Quel prénom est sur la fiche ?", "Paul", "Pascal", "Paolo"],
+        ["Quel document faut-il apporter ?", "Votre carte d’identité", "Votre permis de conduire", "Votre carte de membre"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Une faute sur le badge de Salomé",
+      "texte": "Bonjour, je suis Salomé Martin, du groupe de danse. Sur mon badge, mon prénom est écrit sans accent. Il y a un accent sur la dernière lettre. Pouvez-vous refaire mon badge pour le spectacle de samedi ? Je vous remercie !",
+      "questions": [
+        ["Quel est le prénom de la personne ?", "Salomé", "Mélanie", "Sonia"],
+        ["De quel groupe fait-elle partie ?", "Danse", "Chant", "Théâtre"],
+        ["Quel document faut-il refaire ?", "Badge", "Passeport", "Carte de bus"],
+        ["Où manque-t-il un accent ?", "Sur la dernière lettre", "Sur la première lettre", "Sur deux lettres"],
+        ["Quel jour a lieu le spectacle ?", "Samedi", "Dimanche", "Jeudi"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Le nouveau numéro de papa",
+      "texte": "Coucou, Amélie, c’est papa. J’ai un nouveau téléphone pour le travail. Mon numéro de bureau change. Les quatre derniers chiffres sont maintenant trois, huit, zéro, cinq. Garde aussi mon ancien numéro pour la maison. Je passe te voir mardi. Bisous !",
+      "questions": [
+        ["À qui parle papa ?", "Amélie", "Aurélie", "Émilie"],
+        ["Quel appareil est nouveau ?", "Téléphone", "Ordinateur", "Écran"],
+        ["Quel numéro change ?", "Numéro de bureau", "Numéro de rue", "Numéro de client"],
+        ["Quels sont les derniers chiffres ?", "Trois, huit, zéro, cinq", "Trois, huit, cinq, zéro", "Trois, six, zéro, cinq"],
+        ["Quand papa vient-il ?", "Mardi", "Lundi", "Samedi"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Le voyage de la classe de français",
+      "texte": "Allô, Samir, c’est Lila. Pour le voyage en Italie, le professeur demande une copie de ton passeport. Vérifie la date en bas de la page. Apporte la copie demain à l’école. Si tu as une question, appelle-moi avant vingt heures.",
+      "questions": [
+        ["Qui téléphone à Samir ?", "Lila", "Lisa", "Lina"],
+        ["Dans quel pays va la classe ?", "En Italie", "En France", "En Espagne"],
+        ["De quel document faut-il une copie ?", "Ton passeport", "Ton billet", "Ta carte de bus"],
+        ["Où est la date à vérifier ?", "En bas de la page", "Sur la couverture", "Au dos de la photo"],
+        ["Quand apporter la copie ?", "Demain", "Ce soir", "La semaine prochaine"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Un formulaire pour le camp",
+      "texte": "Bonjour, Madame Meyer. C’est Luc, du camp des Sapins. Il manque la date de naissance de votre fils sur le formulaire. Pouvez-vous me rappeler cet après-midi ? Merci de me donner aussi le nom de son médecin. À bientôt !",
+      "questions": [
+        ["À qui s’adresse le message ?", "Madame Meyer", "Madame Morel", "Madame Muller"],
+        ["Qui appelle ?", "Luc", "Louis", "Léo"],
+        ["Quelle information manque sur le formulaire ?", "La date de naissance", "Le lieu de naissance", "L’âge des parents"],
+        ["Quand faut-il rappeler ?", "Cet après-midi", "Ce soir", "Demain matin"],
+        ["Quel nom faut-il aussi donner ?", "Le nom de son médecin", "Le nom de son professeur", "Le nom de son père"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "La bonne boîte aux lettres",
+      "texte": "Salut, Victor, c’est Inès. Tu cherches mon immeuble ? C’est le douze, rue de la Poste, à côté du fleuriste. Sur la boîte aux lettres, il y a seulement mon nom de famille, Lopez. Sonne au troisième étage. Je t’attends !",
+      "questions": [
+        ["Qui doit trouver l’immeuble ?", "Victor", "Vincent", "Valentin"],
+        ["Quel est le numéro de l’immeuble ?", "Douze", "Deux", "Vingt"],
+        ["Dans quelle rue habite Inès ?", "Rue de la Poste", "Rue des Fleurs", "Rue du Parc"],
+        ["Quel nom faut-il chercher ?", "Lopez", "Ramos", "Diaz"],
+        ["À quel étage faut-il sonner ?", "Au troisième étage", "Au premier étage", "Au deuxième étage"]
       ]
     }
   ],
@@ -1026,6 +2228,570 @@
           "Espagnol"
         ]
       ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une balade avec Sofia",
+      "texte": "Visitez Genève en espagnol ! Sofia, notre guide espagnole, vous attend samedi à la gare. Elle vous montre la vieille ville à pied. La visite dure une heure et se termine au bord du lac. Réservez vos places à l’office du tourisme !",
+      "questions": [
+        ["Quelle ville peut-on visiter ?", "Genève", "Neuchâtel", "Berne"],
+        ["Dans quelle langue se fait la visite ?", "En espagnol", "En anglais", "En français"],
+        ["Quelle est la nationalité de Sofia ?", "Espagnole", "Portugaise", "Italienne"],
+        ["Où retrouve-t-on la guide ?", "À la gare", "Au musée", "À la poste"],
+        ["Comment se déplace le groupe ?", "À pied", "À vélo", "En bus"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les histoires de Damas",
+      "texte": "Vous cherchez un livre en deux langues ? Découvrez les histoires de Nour, une écrivaine syrienne. Elle raconte son enfance à Damas. À gauche, le texte en arabe. À droite, la même histoire en français. Achetez le livre à la librairie du Cèdre pour dix-huit francs.",
+      "questions": [
+        ["Quel est le prénom de l’écrivaine ?", "Nour", "Noa", "Nina"],
+        ["Quelle est sa nationalité ?", "Syrienne", "Somalienne", "Suisse"],
+        ["Dans quelle ville se passe son enfance ?", "Damas", "Paris", "Lisbonne"],
+        ["Dans quelle langue est la page de gauche ?", "En arabe", "En allemand", "En italien"],
+        ["Combien coûte le livre ?", "Dix-huit francs", "Dix francs", "Seize francs"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les mots de Lisbonne",
+      "texte": "Un voyage au Portugal cet été ? Apprenez à commander un café en portugais ! À l’école du Pont, Rui, professeur portugais de Lisbonne, donne cinq cours pour débutants. Les cours ont lieu le soir, après le travail. Inscrivez-vous dès aujourd’hui !",
+      "questions": [
+        ["Pour quel pays prépare-t-on le voyage ?", "Portugal", "Brésil", "Pérou"],
+        ["Que va-t-on apprendre à commander ?", "Un café", "Un repas", "Un billet"],
+        ["Qui donne les cours ?", "Rui", "Luis", "João"],
+        ["De quelle ville vient le professeur ?", "Lisbonne", "Porto", "Madrid"],
+        ["Quand ont lieu les cours ?", "Le soir", "Le matin", "À midi"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Des vacances au bord de la mer",
+      "texte": "Envie de soleil en Italie ? À Rimini, l’hôtel Marin vous ouvre ses portes à deux pas de la plage. À l’accueil, Anna est italienne et parle aussi français. Réservez trois nuits en juin, nous vous offrons le petit déjeuner !",
+      "questions": [
+        ["Dans quel pays se trouve l’hôtel ?", "Italie", "France", "Espagne"],
+        ["Qu’y a-t-il près de l’hôtel ?", "La plage", "La forêt", "La gare"],
+        ["Quelle est la nationalité d’Anna ?", "Italienne", "Suisse", "Allemande"],
+        ["Quelle autre langue parle-t-elle ?", "Français", "Anglais", "Arabe"],
+        ["Quel repas est offert ?", "Le petit déjeuner", "Le repas de midi", "Le dîner"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une voix de Vienne",
+      "texte": "Le piano vous plaît ? Venez écouter Lukas, un musicien autrichien de Vienne, pour son premier concert en Suisse. Il joue dimanche à la salle des Fêtes de Bulle. À la pause, rencontrez Lukas et parlez avec lui en allemand ! Billets en vente à l’entrée.",
+      "questions": [
+        ["De quel instrument joue Lukas ?", "Piano", "Violon", "Tambour"],
+        ["Quelle est sa nationalité ?", "Autrichien", "Espagnol", "Italien"],
+        ["De quelle ville vient-il ?", "Vienne", "Berlin", "Bruxelles"],
+        ["Dans quel pays a lieu le concert ?", "Suisse", "France", "Autriche"],
+        ["Dans quelle langue peut-on lui parler ?", "En allemand", "En anglais", "En espagnol"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un cours avec deux cuisinières",
+      "texte": "Voyagez sans quitter votre cuisine ! Avec notre vidéo, préparez une soupe avec deux sœurs ukrainiennes. Iryna parle ukrainien et Olena explique la recette en français. Les deux sœurs habitent maintenant à Sion. Retrouvez leur cours gratuit sur le site de la ville.",
+      "questions": [
+        ["Quel plat va-t-on préparer ?", "Une soupe", "Une pizza", "Une salade"],
+        ["De quelle nationalité sont les deux sœurs ?", "Ukrainiennes", "Russes", "Turques"],
+        ["Quelle langue parle Iryna dans la vidéo ?", "Ukrainien", "Italien", "Portugais"],
+        ["Qui explique la recette en français ?", "Olena", "Oksana", "Anna"],
+        ["Où habitent-elles maintenant ?", "À Sion", "À Berne", "À Lausanne"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un match entre voisins",
+      "texte": "Ce mercredi à Bâle, venez voir un match de football entre deux équipes voisines ! Les joueuses suisses en rouge rencontrent les joueuses allemandes en blanc. Le match commence à dix-huit heures. Pour une place adulte achetée, recevez une place enfant gratuite !",
+      "questions": [
+        ["Dans quelle ville joue-t-on ?", "Bâle", "Lucerne", "Zurich"],
+        ["De quel sport s’agit-il ?", "Football", "Basket", "Tennis"],
+        ["Quelles joueuses portent du rouge ?", "Les joueuses suisses", "Les joueuses françaises", "Les joueuses italiennes"],
+        ["De quelle couleur est la deuxième équipe ?", "En blanc", "En noir", "En bleu"],
+        ["Qui peut entrer gratuitement avec un adulte ?", "Enfant", "Étudiant", "Retraité"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le cinéma des deux rives",
+      "texte": "Jeudi au cinéma du Port, découvrez Istanbul avec un film de Deniz Kaya. Cette jeune réalisatrice turque habite à Lausanne. Écoutez les voix en turc et lisez les mots en français en bas de l’écran. Après le film, restez pour un thé avec Deniz !",
+      "questions": [
+        ["Quelle ville découvre-t-on à l’écran ?", "Istanbul", "Ankara", "Athènes"],
+        ["Quelle est la nationalité de Deniz ?", "Turque", "Syrienne", "Espagnole"],
+        ["Où vit-elle ?", "À Lausanne", "À Fribourg", "À Lyon"],
+        ["Dans quelle langue parle-t-on dans le film ?", "En turc", "En anglais", "En arabe"],
+        ["Que peut-on boire avec Deniz ?", "Un thé", "Un jus", "Un café"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le tour du monde en cartes",
+      "texte": "Où se trouve l’Érythrée ? Et quelle est sa capitale ? Avec le jeu « Cartes en main », découvrez trente pays en famille. Retournez la carte de l’Érythrée pour voir la réponse, Asmara ! Une photo de la ville accompagne chaque réponse. Le jeu vous attend chez Jouets du Monde !",
+      "questions": [
+        ["Quel pays sert d’exemple ?", "L’Érythrée", "L’Espagne", "L’Autriche"],
+        ["Quel jeu est présenté ?", "Cartes en main", "Départ en voyage", "Villes et pays"],
+        ["Combien de pays peut-on découvrir ?", "Trente", "Treize", "Quarante"],
+        ["Quelle capitale entend-on ?", "Asmara", "Rome", "Berne"],
+        ["Que trouve-t-on avec chaque réponse ?", "Une photo", "Un drapeau", "Un dessin"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Deux villes en un week-end",
+      "texte": "Partez en car avec Voyages Léman ! Samedi, visitez Strasbourg en France avec Pierre, notre guide français. Dimanche, traversez le Rhin pour découvrir Fribourg en Allemagne avec Greta, notre guide allemande. Le voyage comprend une nuit d’hôtel. Départ de Lausanne à huit heures !",
+      "questions": [
+        ["Comment voyage-t-on ?", "En car", "En train", "En avion"],
+        ["Quelle ville visite-t-on samedi ?", "Strasbourg", "Paris", "Lyon"],
+        ["Quelle est la nationalité de Pierre ?", "Français", "Suisse", "Belge"],
+        ["Dans quel pays va-t-on dimanche ?", "En Allemagne", "En Autriche", "En Italie"],
+        ["Qui accompagne le groupe le deuxième jour ?", "Greta", "Hélène", "Lisa"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les deux couleurs de Marta",
+      "texte": "Prenez deux crayons. Écoutez bien. Marta est portugaise. Elle habite en France depuis trois ans. Sur la carte, coloriez le Portugal en vert. Pour le pays où Marta habite aujourd’hui, utilisez le bleu. Ensuite, écrivez son prénom au-dessus de la carte.",
+      "questions": [
+        ["Combien de crayons faut-il prendre ?", "Deux", "Cinq", "Quatre"],
+        ["Quelle est la nationalité de Marta ?", "Portugaise", "Espagnole", "Italienne"],
+        ["Où vit-elle aujourd’hui ?", "En France", "En Suisse", "En Belgique"],
+        ["De quelle couleur est le Portugal sur la carte ?", "En vert", "En rouge", "En jaune"],
+        ["Que faut-il écrire au-dessus de la carte ?", "Son prénom", "Son âge", "Son adresse"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le billet pour Kaboul",
+      "texte": "Par deux, jouez la scène de l’aéroport. Sara, tu travailles au guichet. Ali, tu veux un billet pour Kaboul, en Afghanistan. Demande le prix en français. Sara, montre le prix et demande le passeport. Puis cherchez ensemble la ville sur la carte.",
+      "questions": [
+        ["Où se passe la scène ?", "Aéroport", "Gare", "Hôtel"],
+        ["Qui travaille au guichet ?", "Sara", "Sofia", "Mila"],
+        ["Dans quel pays veut aller Ali ?", "En Afghanistan", "En Syrie", "En Turquie"],
+        ["Dans quelle langue demande-t-il le prix ?", "En français", "En allemand", "En italien"],
+        ["Quel document doit demander Sara ?", "Le passeport", "Le permis", "La carte d’élève"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Un drapeau pour les visiteurs",
+      "texte": "Nous attendons un groupe de visiteurs suisses à Paris. Fabriquez un petit drapeau pour les accueillir. Prenez un carré rouge. Au centre, collez une croix blanche. Au dos, écrivez « Bienvenue en France ! ». Apportez vos drapeaux à la gare demain matin.",
+      "questions": [
+        ["De quelle nationalité sont les visiteurs ?", "Suisses", "Italiens", "Allemands"],
+        ["Dans quelle ville arrivent-ils ?", "Paris", "Nice", "Lyon"],
+        ["Quelle forme faut-il préparer ?", "Un carré rouge", "Un rond bleu", "Un carré vert"],
+        ["Que colle-t-on au centre ?", "Une croix blanche", "Une étoile jaune", "Une fleur rose"],
+        ["Quel message écrire au dos ?", "Bienvenue en France", "Bienvenue en Suisse", "Bonjour à tous"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le train des capitales",
+      "texte": "Posez les cartes des villes sur la table. Je donne un pays, vous prenez sa capitale. On essaie avec l’Espagne. Cherchez la carte de Madrid. Posez-la près du train rouge. Le groupe suivant joue avec l’Italie. À vous de trouver !",
+      "questions": [
+        ["Où poser les cartes au début ?", "Sur la table", "Sur le sol", "Sur le banc"],
+        ["Que doit-on trouver pour chaque pays ?", "Sa capitale", "Son drapeau", "Sa langue"],
+        ["Quel est le premier pays du jeu ?", "L’Espagne", "La France", "Le Portugal"],
+        ["Quelle ville sert d’exemple ?", "Madrid", "Lisbonne", "Berne"],
+        ["Avec quel pays joue le groupe suivant ?", "L’Italie", "La Suisse", "L’Allemagne"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La fiche du chanteur",
+      "texte": "Écoutez la présentation du chanteur et complétez sa fiche. Il s’appelle Abdi. Il est somalien et il vient de Mogadiscio. À la maison, il parle somali. Sur scène, il chante en anglais. Soulignez la langue de ses chansons.",
+      "questions": [
+        ["Quel est le prénom du chanteur ?", "Abdi", "Ali", "Amir"],
+        ["Quelle est sa nationalité ?", "Somalien", "Syrien", "Érythréen"],
+        ["De quelle ville vient-il ?", "Mogadiscio", "Damas", "Asmara"],
+        ["Quelle langue parle-t-il chez lui ?", "Somali", "Arabe", "Italien"],
+        ["Quelle langue faut-il souligner ?", "Anglais", "Espagnol", "Français"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les voisins de la Suisse",
+      "texte": "Avec votre doigt, montrez la Suisse sur la carte. Montez vers le nord et arrêtez-vous en Allemagne. Revenez en Suisse, puis descendez vers le sud. Vous arrivez en Italie. Écrivez les noms des deux pays voisins dans le cahier.",
+      "questions": [
+        ["Avec quoi faut-il montrer la Suisse ?", "Votre doigt", "Un crayon", "Une règle"],
+        ["Dans quel pays commence le trajet ?", "La Suisse", "La Belgique", "La France"],
+        ["Quelle direction prend-on d’abord ?", "Vers le nord", "Vers l’ouest", "Vers l’est"],
+        ["Dans quel pays arrive-t-on à la fin ?", "En Italie", "En Espagne", "En Autriche"],
+        ["Où faut-il écrire les noms ?", "Dans le cahier", "Au tableau", "Sur la feuille"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les langues de la classe",
+      "texte": "Faites un cercle. À tour de rôle, dites votre prénom et les langues que vous parlez. Voici un exemple. « Je m’appelle Nadia. Je suis russe. Je parle russe et un peu français. » Si vous parlez une des mêmes langues, levez la main.",
+      "questions": [
+        ["Quelle forme doit faire le groupe ?", "Un cercle", "Deux lignes", "Un carré"],
+        ["Quelle information donner en premier ?", "Votre prénom", "Votre âge", "Votre métier"],
+        ["Quelle est la nationalité de Nadia ?", "Russe", "Polonaise", "Ukrainienne"],
+        ["Quelle langue parle-t-elle un peu ?", "Français", "Espagnol", "Portugais"],
+        ["Que faire si on parle la même langue ?", "Levez la main", "Fermez les yeux", "Changez de place"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le timbre de Vaduz",
+      "texte": "Observez la carte postale de Vaduz. Cette ville est la capitale du Liechtenstein. Entourez le nom du pays sur le timbre. En dessous, lisez le message en allemand. Repérez le prénom Martin et copiez-le sur votre feuille.",
+      "questions": [
+        ["Quel document faut-il regarder ?", "La carte postale", "La photo", "Le billet"],
+        ["Quel pays figure sur le timbre ?", "Liechtenstein", "Luxembourg", "Portugal"],
+        ["Où faut-il entourer son nom ?", "Sur le timbre", "Sur la carte du monde", "Sur le tableau"],
+        ["Quelle est la langue du message ?", "Allemand", "Anglais", "Français"],
+        ["Quel prénom faut-il copier ?", "Martin", "Marvin", "Mario"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Une rencontre à la cantine",
+      "texte": "Imaginez un repas à la cantine. Vous êtes à côté de Rita. Elle est italienne, mais elle habite à Genève. Demandez-lui d’où elle vient en Italie. Écoutez sa réponse et écrivez la ville sur le menu. Ensuite, présentez votre pays à Rita.",
+      "questions": [
+        ["Où imagine-t-on la rencontre ?", "À la cantine", "Au marché", "À la plage"],
+        ["Qui est à côté de vous ?", "Rita", "Rosa", "Rania"],
+        ["Quelle est sa nationalité ?", "Italienne", "Française", "Portugaise"],
+        ["Où habite-t-elle ?", "À Genève", "À Berne", "À Bâle"],
+        ["Où faut-il noter la réponse de Rita ?", "Sur le menu", "Dans le cahier", "Sur le tableau"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les valises des deux amis",
+      "texte": "Reliez chaque valise à un prénom sur votre feuille. Paul est français et va en Autriche avec une valise noire. Isabel est espagnole et rentre à Madrid avec une valise jaune. Pour chaque personne, écrivez aussi la nationalité sous le prénom.",
+      "questions": [
+        ["Quelle est la nationalité de Paul ?", "Français", "Portugais", "Italien"],
+        ["Dans quel pays va Paul ?", "En Autriche", "En Allemagne", "En Suisse"],
+        ["Quelle valise est à Paul ?", "Une valise noire", "Une valise grise", "Une valise bleue"],
+        ["Dans quelle ville rentre Isabel ?", "Madrid", "Barcelone", "Lisbonne"],
+        ["Que faut-il écrire sous le prénom ?", "La nationalité", "L’adresse", "L’âge"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La visite du château en deux langues",
+      "texte": "Bienvenue au château ! Les visiteurs qui parlent français partent avec Julie, notre guide suisse. Le groupe de langue allemande attend Karl, notre guide autrichien, près du puits. Les deux groupes se retrouvent dans la cour après la visite.",
+      "questions": [
+        ["Quel lieu va-t-on visiter ?", "Château", "Musée", "Parc"],
+        ["Quelle langue parle le groupe de Julie ?", "Français", "Italien", "Anglais"],
+        ["Quelle est la nationalité de Julie ?", "Suisse", "Française", "Portugaise"],
+        ["Où faut-il attendre Karl ?", "Près du puits", "Devant le pont", "Sous un arbre"],
+        ["Quelle est la nationalité du deuxième guide ?", "Autrichien", "Espagnol", "Portugais"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le train pour Milan en retard",
+      "texte": "Mesdames et Messieurs, le train pour Milan, en Italie, a vingt minutes de retard. Pour les voyageurs en direction de la France, le train de Paris part à l’heure, voie six. Vous allez maintenant entendre cette annonce en italien.",
+      "questions": [
+        ["Quelle est la destination du train en retard ?", "Milan", "Rome", "Turin"],
+        ["Dans quel pays va ce train ?", "En Italie", "En Suisse", "En Autriche"],
+        ["Quel est le retard annoncé ?", "Vingt minutes", "Dix minutes", "Trente minutes"],
+        ["Quelle ville française entend-on ?", "Paris", "Lyon", "Nice"],
+        ["Quelle est la langue de la prochaine annonce ?", "Italien", "Allemand", "Anglais"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le repas des familles au parc",
+      "texte": "Chers voisins, le repas des familles commence ! À la table verte, une famille afghane vous présente un plat de riz. À la table bleue, nos invités italiens préparent des pâtes. À midi, tout le monde se retrouve sous les arbres. Bon appétit !",
+      "questions": [
+        ["Qui est invité à ce repas ?", "Voisins", "Élèves", "Sportifs"],
+        ["De quelle nationalité est la famille de la table verte ?", "Afghane", "Syrienne", "Érythréenne"],
+        ["Que propose cette famille ?", "Un plat de riz", "Une salade", "Une soupe"],
+        ["Qui prépare les pâtes ?", "Invités italiens", "Invités français", "Invités espagnols"],
+        ["Où se retrouve-t-on à midi ?", "Sous les arbres", "Dans la salle", "À la plage"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Les livres de retour à la bibliothèque",
+      "texte": "Votre attention, s’il vous plaît. La bibliothèque reçoit de nouveaux livres en arabe et en turc. Les histoires pour enfants sont au rez-de-chaussée. Au premier étage, un écrivain syrien de Damas présente son roman en français à quinze heures. La rencontre est ouverte à tous.",
+      "questions": [
+        ["Quelles langues trouve-t-on dans les nouveaux livres ?", "En arabe et en turc", "En italien et en russe", "En français et en allemand"],
+        ["Où sont les livres pour enfants ?", "Au rez-de-chaussée", "Au deuxième étage", "Au sous-sol"],
+        ["Quelle est la nationalité de l’écrivain ?", "Syrien", "Somalien", "Suisse"],
+        ["De quelle ville vient-il ?", "Damas", "Istanbul", "Tunis"],
+        ["En quelle langue présente-t-il son livre ?", "En français", "En espagnol", "En anglais"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Les jeunes du club de ski",
+      "texte": "Attention, le départ de la course de ski est dans dix minutes ! La première à partir est Emma, de Suisse. Puis nous verrons les deux jeunes Autrichiennes, Lisa et Eva. Pour finir, Clara, la championne allemande, porte le numéro quatre. Bonne course !",
+      "questions": [
+        ["De quel sport parle-t-on ?", "Ski", "Vélo", "Tennis"],
+        ["Qui part en premier ?", "Emma", "Elsa", "Alma"],
+        ["Quel pays représente la première sportive ?", "Suisse", "France", "Italie"],
+        ["De quelle nationalité sont Lisa et Eva ?", "Autrichiennes", "Italiennes", "Espagnoles"],
+        ["Quelle est la nationalité de Clara ?", "Allemande", "Portugaise", "Française"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le clavier de la salle informatique",
+      "texte": "Aux élèves du cours du soir, la salle informatique est ouverte. Les ordinateurs près de la fenêtre ont un clavier français. Au fond, vous pouvez écrire en russe ou en ukrainien. Si vous avez une question, demandez Alex, notre collègue ukrainien.",
+      "questions": [
+        ["À quel groupe s’adresse cette annonce ?", "Aux élèves du cours du soir", "Aux élèves du matin", "Aux professeurs"],
+        ["Quelle salle est ouverte ?", "La salle informatique", "La salle de dessin", "La salle de sport"],
+        ["Où sont les claviers français ?", "Près de la fenêtre", "À côté de la porte", "À droite du bureau"],
+        ["Dans quelles langues peut-on écrire au fond ?", "En russe ou en ukrainien", "En arabe ou en turc", "En italien ou en anglais"],
+        ["Qui peut aider les élèves ?", "Alex", "Axel", "Alain"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le car des correspondants arrive",
+      "texte": "Bonjour à toute l’école ! Le car de nos amis portugais arrive de Porto dans une demi-heure. Ils parlent portugais et apprennent le français. Les élèves de la classe de Madame Lenoir les attendent dans la cour avec les petits drapeaux des deux pays.",
+      "questions": [
+        ["Quelle est la nationalité des visiteurs ?", "Portugais", "Espagnols", "Autrichiens"],
+        ["De quelle ville viennent-ils ?", "Porto", "Lisbonne", "Madrid"],
+        ["Quand arrivent-ils ?", "Dans une demi-heure", "Dans deux heures", "Demain matin"],
+        ["Quelle langue apprennent-ils ?", "Le français", "L’anglais", "L’allemand"],
+        ["Où la classe les attend-elle ?", "Dans la cour", "À la gare", "Au parc"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Une équipe pour le festival des langues",
+      "texte": "Nous cherchons une personne qui parle somali et français pour le festival de samedi. Notre invitée, Madame Ali, est somalienne. Elle arrive de Mogadiscio à huit heures. Il faut l’accompagner de la gare au théâtre. Merci de vous présenter au bureau du festival.",
+      "questions": [
+        ["Quelles langues doit-on parler ?", "Somali et français", "Arabe et anglais", "Français et italien"],
+        ["Quel jour a lieu le festival ?", "Samedi", "Dimanche", "Lundi"],
+        ["Quelle est la nationalité de Madame Ali ?", "Somalienne", "Afghane", "Syrienne"],
+        ["De quelle ville arrive-t-elle ?", "Mogadiscio", "Asmara", "Damas"],
+        ["Où va-t-elle après la gare ?", "Au théâtre", "À la mairie", "À la bibliothèque"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Deux pays pour Léonie",
+      "texte": "Je m’appelle Léonie. Ma mère est suisse et mon père est français. Moi, j’ai les deux nationalités. Je suis née à Lyon, en France, mais maintenant j’habite à Neuchâtel. Avec mon frère, je parle français et j’apprends l’allemand à l’école.",
+      "questions": [
+        ["Quelle est la nationalité de la mère ?", "Suisse", "Allemande", "Italienne"],
+        ["Combien de nationalités a Léonie ?", "Deux", "Une seule", "Trois"],
+        ["Où est-elle née ?", "À Lyon", "À Paris", "À Lausanne"],
+        ["Dans quelle ville vit-elle aujourd’hui ?", "À Neuchâtel", "À Genève", "À Bâle"],
+        ["Quelle langue apprend-elle à l’école ?", "L’allemand", "L’anglais", "L’espagnol"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Le premier hiver de Sami",
+      "texte": "Je suis Sami. Je suis érythréen, je viens d’Asmara. Ma première année en Suisse, j’habite à la montagne avec ma tante. Elle parle tigrigna avec moi et français avec les voisins. En hiver, un voisin m’apprend à skier. Maintenant, j’adore ça !",
+      "questions": [
+        ["Quelle est la nationalité de Sami ?", "Érythréen", "Syrien", "Somalien"],
+        ["De quelle ville vient-il ?", "Asmara", "Damas", "Mogadiscio"],
+        ["Avec quel membre de sa famille Sami habite-t-il ?", "Tante", "Mère", "Sœur"],
+        ["Quelle langue sa tante parle-t-elle avec les voisins ?", "Français", "Allemand", "Italien"],
+        ["Qui apprend à Sami à skier ?", "Un voisin", "Un professeur", "Un cousin"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "La tour sur la carte postale",
+      "texte": "Je reçois une carte de Sofia, mon amie espagnole. Sur la photo, je vois la tour Eiffel. Je pense à Paris, bien sûr ! Mais Sofia est à Las Vegas, aux États-Unis. Là-bas aussi, il y a une petite tour Eiffel !",
+      "questions": [
+        ["Que reçoit la personne ?", "Une carte", "Un livre", "Un colis"],
+        ["Quelle est la nationalité de Sofia ?", "Espagnole", "Américaine", "Française"],
+        ["Que voit-on sur la photo ?", "La tour Eiffel", "La mer", "Un bateau"],
+        ["À quelle ville pense la personne ?", "À Paris", "À Madrid", "À Londres"],
+        ["Dans quel pays est Sofia ?", "Aux États-Unis", "En France", "En Espagne"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Une classe près du Rhin",
+      "texte": "Bonjour, je m’appelle Félix, je suis allemand. Ma maison est à côté du Rhin. Chaque matin, je traverse le fleuve à vélo pour venir étudier en Suisse, à Bâle. Au lycée, mon meilleur ami est italien et nous parlons allemand ensemble.",
+      "questions": [
+        ["Quelle est la nationalité de Félix ?", "Allemand", "Autrichien", "Français"],
+        ["Comment va-t-il au lycée ?", "À vélo", "En bus", "À pied"],
+        ["Dans quel pays étudie-t-il ?", "En Suisse", "En Italie", "En Allemagne"],
+        ["Dans quelle ville ?", "À Bâle", "À Zurich", "À Berne"],
+        ["Quelle est la nationalité de son ami ?", "Italien", "Espagnol", "Portugais"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Le carnet de ma grand-mère",
+      "texte": "Ma grand-mère est turque. À Ankara, elle écrit ses recettes en turc dans un carnet vert. Moi, j’habite à Fribourg. Quand elle vient chez nous, on cuisine ensemble et j’écris les recettes en français sur la page de droite. Mon frère fait les dessins.",
+      "questions": [
+        ["Quelle est la nationalité de la grand-mère ?", "Turque", "Syrienne", "Italienne"],
+        ["Dans quelle ville écrit-elle ses recettes ?", "À Ankara", "À Istanbul", "À Genève"],
+        ["De quelle couleur est le carnet ?", "Vert", "Rouge", "Bleu"],
+        ["Dans quelle langue sont les recettes à droite ?", "En français", "En anglais", "En russe"],
+        ["Qui fait les dessins dans la famille ?", "Frère", "Père", "Cousin"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Une minute en Suisse",
+      "texte": "Vous écoutez Radio Escale. En une minute, découvrons les langues de la Suisse. Il y a quatre langues nationales. Vous connaissez le français, l’allemand et l’italien. La quatrième s’appelle le romanche. Pour l’entendre, rendez-vous demain matin sur notre radio !",
+      "questions": [
+        ["Quelle radio écoute-t-on ?", "Radio Escale", "Radio École", "Radio Jura"],
+        ["De quel pays parle-t-on ?", "La Suisse", "La Belgique", "La France"],
+        ["Combien de langues nationales ce pays a-t-il ?", "Quatre", "Trois", "Deux"],
+        ["Quelle est la dernière langue citée ?", "Le romanche", "Le russe", "Le portugais"],
+        ["Quand pourra-t-on l’entendre à la radio ?", "Demain matin", "Ce soir", "Samedi soir"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La valise de Vera",
+      "texte": "C’est l’heure du jeu des voyageurs ! Dans la valise de Vera, notre invitée russe, il y a un billet de train pour Vienne et un guide en anglais. Dans quel pays va-t-elle ? Bravo à Lucas, de Genève ! La bonne réponse est l’Autriche.",
+      "questions": [
+        ["Quelle est la nationalité de Vera ?", "Russe", "Ukrainienne", "Polonaise"],
+        ["Comment va-t-elle voyager ?", "Train", "Avion", "Car"],
+        ["Quelle ville figure sur le billet ?", "Vienne", "Berlin", "Madrid"],
+        ["Dans quelle langue est le guide ?", "En anglais", "En italien", "En allemand"],
+        ["Dans quel pays va Vera ?", "L’Autriche", "La Suisse", "L’Allemagne"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les images d’Ukraine",
+      "texte": "Bienvenue dans « Photo du jour ». Sur notre site, découvrez une photo de Kyiv, en Ukraine. Olena, photographe ukrainienne, nous montre le grand fleuve de sa ville avec ses bateaux. Cette semaine, elle expose ses photos à Genève, à la maison de quartier.",
+      "questions": [
+        ["Comment s’appelle l’émission ?", "Photo du jour", "Reportage du soir", "Tour de Suisse"],
+        ["Quelle ville voit-on sur la photo ?", "Kyiv", "Berlin", "Varsovie"],
+        ["Quelle est la nationalité de la photographe ?", "Ukrainienne", "Russe", "Suisse"],
+        ["Que voit-on sur le fleuve ?", "Bateaux", "Oiseaux", "Pêcheurs"],
+        ["Où peut-on voir les autres photos ?", "À Genève", "À Sion", "À Paris"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les voisins du Portugal",
+      "texte": "Bonjour, c’est votre rendez-vous du jeudi sur Radio Carte. Aujourd’hui, direction le Portugal ! À l’ouest, il y a l’océan. À l’est, un seul pays voisin, l’Espagne. À Lisbonne, notre journaliste apprend le portugais. Écoutons ses premiers mots après la pause !",
+      "questions": [
+        ["Quel jour passe cette émission ?", "Jeudi", "Mardi", "Samedi"],
+        ["Quel pays découvre-t-on ?", "Le Portugal", "Le Maroc", "Le Brésil"],
+        ["Qu’y a-t-il à l’ouest ?", "L’océan", "Le désert", "La montagne"],
+        ["Quel pays voisin entend-on ?", "L’Espagne", "La France", "L’Italie"],
+        ["Quelle langue apprend le journaliste ?", "Le portugais", "Le français", "L’anglais"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Trois amis au bord du lac",
+      "texte": "Au micro de Radio Lac, on parle de natation. Ce matin, trois amis traversent le lac à la nage. Paolo est italien, Bruno est allemand et Alain est suisse. Pour se parler sur le bateau du retour, ils utilisent une langue commune, le français !",
+      "questions": [
+        ["De quel sport parle la radio ?", "Natation", "Ski", "Tennis"],
+        ["Quelle est la nationalité de Paolo ?", "Italien", "Espagnol", "Portugais"],
+        ["Quelle est la nationalité de Bruno ?", "Allemand", "Autrichien", "Belge"],
+        ["Comment les trois amis reviennent-ils ?", "Bateau", "Train", "Bus"],
+        ["Quelle langue parlent-ils ensemble ?", "Le français", "L’anglais", "Le russe"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les langues du marché du mercredi",
+      "texte": "Nous sommes en direct du marché pour Radio Ouest. Devant les pommes, j’entends deux clients parler italien. Plus loin, le vendeur de pain me salue en français. Il s’appelle Luis et il est portugais. Chez lui, avec sa famille, il parle portugais.",
+      "questions": [
+        ["Où est la personne qui parle ?", "Marché", "Gare", "Restaurant"],
+        ["Quelle langue parlent les deux clients ?", "Italien", "Allemand", "Anglais"],
+        ["Que vend Luis ?", "Pain", "Poisson", "Fromage"],
+        ["Dans quelle langue salue-t-il la personne de la radio ?", "En français", "En arabe", "En russe"],
+        ["Quelle est la nationalité du vendeur ?", "Portugais", "Espagnol", "Brésilien"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La découverte du dimanche sur Radio Pont",
+      "texte": "Aujourd’hui, dans notre émission de voyage, on va au Liechtenstein. Ce petit pays se trouve entre la Suisse et l’Autriche. Sa capitale est Vaduz. Notre guide s’appelle Lena. Elle parle allemand avec ses amis et français avec nous. Bonne visite !",
+      "questions": [
+        ["Quel pays visite-t-on ?", "Liechtenstein", "Luxembourg", "Portugal"],
+        ["Quels sont ses deux voisins ?", "La Suisse et l’Autriche", "La France et l’Espagne", "L’Italie et l’Allemagne"],
+        ["Quelle est sa capitale ?", "Vaduz", "Berne", "Vienne"],
+        ["Comment s’appelle la guide ?", "Lena", "Lisa", "Lara"],
+        ["Quelle langue utilise-t-elle avec ses amis ?", "Allemand", "Anglais", "Espagnol"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "La visite de mon amie de Madrid",
+      "texte": "Salut, Louis, c’est Emma. Mon amie espagnole arrive de Madrid ce matin. Elle s’appelle Julia. Elle parle espagnol et anglais, mais très peu français. Tu viens manger avec nous ce soir ? On va au restaurant près du cinéma. À bientôt !",
+      "questions": [
+        ["Qui appelle Louis ?", "Emma", "Eva", "Anna"],
+        ["Quelle est la nationalité de son amie ?", "Espagnole", "Portugaise", "Italienne"],
+        ["D’où vient cette amie ?", "Madrid", "Barcelone", "Lisbonne"],
+        ["Quelle langue parle-t-elle très peu ?", "Français", "Allemand", "Russe"],
+        ["Quand est le repas ?", "Ce soir", "À midi", "Demain soir"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Le cours d’allemand déplacé",
+      "texte": "Bonjour, c’est Monsieur Keller, votre professeur d’allemand. Ce jeudi, je suis à Berlin, en Allemagne. Le cours de Lausanne a donc lieu vendredi. Ma collègue autrichienne, Madame Weber, sera avec vous pour un jeu sur les villes d’Autriche. Bonne semaine !",
+      "questions": [
+        ["Quelle langue enseigne Monsieur Keller ?", "Allemand", "Français", "Italien"],
+        ["Dans quelle ville est-il jeudi ?", "À Berlin", "À Vienne", "À Zurich"],
+        ["Quel jour a lieu le cours ?", "Vendredi", "Mardi", "Mercredi"],
+        ["Quelle est la nationalité de Madame Weber ?", "Autrichienne", "Suisse", "Française"],
+        ["Que propose-t-elle à la classe ?", "Un jeu", "Un film", "Une chanson"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Une émission pour grand-père",
+      "texte": "Coucou, papa, c’est Lina. Tu peux dire à grand-père que le reportage sur son pays passe ce soir à la télévision ? On va voir Asmara, la capitale de l’Érythrée. Le journaliste est érythréen et parle tigrigna. Il y a le texte en français. Merci !",
+      "questions": [
+        ["À qui Lina laisse-t-elle le message ?", "Papa", "Maman", "Tonton"],
+        ["Quand passe le reportage ?", "Ce soir", "Demain soir", "À midi"],
+        ["De quel pays parle-t-on ?", "L’Érythrée", "La Somalie", "La Turquie"],
+        ["Quelle ville va-t-on voir ?", "Asmara", "Damas", "Ankara"],
+        ["Quelle langue parle le journaliste ?", "Tigrigna", "Arabe", "Anglais"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Une soirée en deux langues",
+      "texte": "Bonjour, André, c’est Samira. Pour la soirée de quartier, je viens avec mon voisin afghan. Il s’appelle Amir et vient de Kaboul. Il va raconter une histoire en dari. Je vais la raconter en français après lui. On se voit samedi !",
+      "questions": [
+        ["Qui appelle André ?", "Samira", "Sonia", "Sara"],
+        ["Quelle est la nationalité du voisin ?", "Afghan", "Syrien", "Turc"],
+        ["De quelle ville vient Amir ?", "Kaboul", "Damas", "Istanbul"],
+        ["Dans quelle langue entend-on l’histoire en premier ?", "En dari", "En arabe", "En russe"],
+        ["Quel jour les personnes ont-elles rendez-vous ?", "Samedi", "Vendredi", "Lundi"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Des nouvelles de Rome",
+      "texte": "Salut, les amis, c’est Marc. Je suis bien arrivé en Italie. À Rome, je partage une chambre avec un étudiant suisse du Tessin. Il parle italien avec moi et français avec ses parents. Je vous envoie une photo de la ville ce soir.",
+      "questions": [
+        ["Dans quel pays est Marc ?", "En Italie", "En France", "En Espagne"],
+        ["Dans quelle ville ?", "À Rome", "À Milan", "À Florence"],
+        ["Quelle est la nationalité de son voisin de chambre ?", "Suisse", "Belge", "Portugais"],
+        ["Quelle langue utilisent les deux étudiants ?", "Italien", "Anglais", "Espagnol"],
+        ["Que va envoyer Marc ?", "Une photo", "Une lettre", "Un cadeau"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Le stand de notre école",
+      "texte": "Allô, Sofia, c’est Daria, ton amie ukrainienne. Pour la fête de l’école, j’apporte la carte de mon pays et les photos de ma ville, Odessa. Tu peux apporter ton drapeau portugais ? Notre stand est à côté de celui de la Grèce. À demain !",
+      "questions": [
+        ["Qui téléphone ?", "Daria", "Maria", "Sonia"],
+        ["Quelle est sa nationalité ?", "Ukrainienne", "Italienne", "Allemande"],
+        ["De quelle ville sont les photos ?", "Odessa", "Kyiv", "Vienne"],
+        ["Quel drapeau Sofia doit-elle apporter ?", "Portugais", "Espagnol", "Français"],
+        ["Quel pays présente le stand voisin ?", "La Grèce", "La Turquie", "La Suisse"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Bienvenue chez nous à Lyon",
+      "texte": "Bonjour, c’est Paul, de votre famille d’accueil française. Nous habitons à Lyon. Pour venir de Genève, prenez le train à neuf heures. À votre arrivée, cherchez ma fille Lucie. Elle parle arabe et français. Elle porte un sac vert. Bon voyage !",
+      "questions": [
+        ["Comment s’appelle la personne qui téléphone ?", "Paul", "Pierre", "Philippe"],
+        ["Quelle est la nationalité de la famille d’accueil ?", "Française", "Suisse", "Belge"],
+        ["Où habite la famille ?", "À Lyon", "À Paris", "À Nice"],
+        ["Qui vient chercher les visiteurs ?", "Lucie", "Marie", "Julie"],
+        ["Quelles langues parle cette personne ?", "Arabe et français", "Italien et anglais", "Allemand et portugais"]
+      ]
     }
   ],
   "metiers": [
@@ -1528,6 +3294,462 @@
           "Que doit-on mettre ?",
           "Une blouse blanche"
         ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un ourlet pendant vos courses",
+      "texte": "Votre pantalon est trop long ? Confiez-le à Sara, la couturière de la galerie des Arcades. Elle prend les mesures et coupe le tissu. Faites vos courses ! En trente minutes, votre pantalon est prêt. Son atelier est juste à côté de la pharmacie.",
+      "questions": [
+        ["Quel vêtement pose problème ?", "Pantalon", "Manteau", "Pull"],
+        ["Quel est le métier de Sara ?", "Couturière", "Vendeuse", "Coiffeuse"],
+        ["Que fait Sara après les mesures ?", "Coupe le tissu", "Lave le tissu", "Repasse le tissu"],
+        ["Combien de temps faut-il attendre ?", "Trente minutes", "Treize minutes", "Vingt minutes"],
+        ["Où est son atelier ?", "À côté de la pharmacie", "En face de la banque", "Près de la piscine"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le garage vient chez vous",
+      "texte": "Votre voiture ne démarre pas ? Appelez le garage du Centre ! Noé, notre mécanicien, se déplace chez vous à vélo avec ses outils. Il vérifie la batterie et vous donne le prix avant la réparation. Service disponible tous les matins, sauf le dimanche.",
+      "questions": [
+        ["Quel véhicule est en panne ?", "Voiture", "Moto", "Camion"],
+        ["Quel est le métier de Noé ?", "Mécanicien", "Électricien", "Vendeur"],
+        ["Comment vient Noé ?", "À vélo", "En bus", "À pied"],
+        ["Que vérifie-t-il ?", "La batterie", "La roue", "Le frein"],
+        ["Quel jour le service est-il fermé ?", "Le dimanche", "Le lundi", "Le samedi"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une matinée dans le fournil",
+      "texte": "Qui prépare les croissants pendant votre sommeil ? Samedi, retrouvez Karim, notre boulanger, dans son atelier à six heures du matin. Préparez votre pain avec lui et mangez ensemble au petit déjeuner ! L’atelier coûte douze francs par personne. Réservez à la boulangerie du Rond-Point.",
+      "questions": [
+        ["Que prépare Karim la nuit ?", "Les croissants", "Les sandwichs", "Les biscuits"],
+        ["Quel est son métier ?", "Boulanger", "Cuisinier", "Serveur"],
+        ["Quel jour peut-on travailler avec lui ?", "Samedi", "Dimanche", "Mercredi"],
+        ["À quelle heure commence la visite ?", "À six heures", "À cinq heures", "À sept heures"],
+        ["Que prépare chaque personne ?", "Pain", "Soupe", "Pizza"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Du vert à votre fenêtre",
+      "texte": "Vous aimeriez des fleurs sur votre balcon ? Eva, notre jardinière, vient chez vous avec des plantes de saison. Elle choisit la bonne place pour vos fleurs et vous montre comment les arroser. Pour deux grandes plantes achetées, nous offrons un petit arrosoir !",
+      "questions": [
+        ["Où veut-on mettre des fleurs ?", "Sur votre balcon", "Dans votre cuisine", "Devant votre porte"],
+        ["Quel est le métier d’Eva ?", "Jardinière", "Fleuriste", "Architecte"],
+        ["Qu’apporte-t-elle ?", "Des plantes de saison", "Des outils de jardin", "Des graines de légumes"],
+        ["Que montre Eva ?", "Comment les arroser", "Comment les couper", "Comment les transporter"],
+        ["Que reçoit-on en cadeau ?", "Un petit arrosoir", "Une pelle", "Un pot jaune"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un portrait avec votre chien",
+      "texte": "Des photos de toute la famille avec votre chien ? C’est possible chez Léo ! Notre photographe vous retrouve au parc le dimanche matin. Il apporte un ballon pour jouer avec votre animal. Vous choisissez vos trois photos préférées. Réservez par téléphone au studio Photo Soleil.",
+      "questions": [
+        ["Quel animal peut venir avec la famille ?", "Chien", "Chat", "Lapin"],
+        ["Quel métier fait Léo ?", "Photographe", "Vétérinaire", "Journaliste"],
+        ["Où prend-il les photos ?", "Au parc", "À la plage", "À la maison"],
+        ["Quel jouet apporte-t-il ?", "Un ballon", "Un bateau", "Une corde"],
+        ["Combien de photos peut-on choisir ?", "Trois", "Deux", "Cinq"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "La boutique des premiers pas",
+      "texte": "Votre enfant commence à marcher ? À la boutique Petit Pied, Lina, notre vendeuse, mesure les pieds de votre enfant. Elle vous aide à choisir des chaussures pour la pluie. Cette semaine, pour chaque paire achetée, repartez avec des chaussettes de couleur !",
+      "questions": [
+        ["Qui commence à marcher ?", "Votre enfant", "Votre frère", "Votre voisin"],
+        ["Quel est le travail de Lina ?", "Vendeuse", "Couturière", "Infirmière"],
+        ["Que mesure-t-elle ?", "Les pieds", "Les mains", "Les jambes"],
+        ["Pour quel temps choisit-on des chaussures ?", "La pluie", "La neige", "Le soleil"],
+        ["Que reçoit-on en plus ?", "Des chaussettes", "Des gants", "Des lunettes"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "À la rencontre des soignants",
+      "texte": "Vous aimez aider les autres ? Découvrez le métier d’infirmier à la journée des portes ouvertes de notre école ! Vendredi, à dix heures, Mila, infirmière à l’hôpital, vous montre comment prendre la température d’un patient. Visite gratuite, sur inscription au secrétariat.",
+      "questions": [
+        ["Quel lieu ouvre ses portes ?", "École", "Pharmacie", "Cabinet"],
+        ["Quel jour a lieu l’activité ?", "Vendredi", "Lundi", "Mercredi"],
+        ["Quel est le métier de Mila ?", "Infirmière", "Médecin", "Ambulancière"],
+        ["Que peut-on apprendre à prendre ?", "La température", "La tension", "Le poids"],
+        ["Où s’inscrire ?", "Au secrétariat", "À la bibliothèque", "Sur Internet"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une fuite dans la cuisine",
+      "texte": "Un robinet qui coule le soir ou le dimanche ? Chez Eau Claire, un plombier répond au téléphone jour et nuit. Il vient avec les pièces pour réparer votre robinet. À Lausanne, le déplacement est gratuit pour votre première réparation. Gardez notre numéro dans votre cuisine !",
+      "questions": [
+        ["Qu’est-ce qui coule ?", "Un robinet", "Un tuyau", "Une douche"],
+        ["À quel professionnel peut-on téléphoner ?", "Un plombier", "Un peintre", "Un mécanicien"],
+        ["Quand peut-on appeler ?", "Jour et nuit", "Le matin seulement", "Du lundi au vendredi"],
+        ["Qu’apporte le professionnel ?", "Les pièces", "Le plan", "La facture"],
+        ["Dans quelle ville le premier déplacement est-il offert ?", "À Lausanne", "À Genève", "À Fribourg"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les ciseaux du lundi",
+      "texte": "Votre salon est fermé le lundi ? Marie, coiffeuse à domicile, arrive chez vous avec ses ciseaux et son miroir. Elle coupe les cheveux de toute la famille dans la matinée. Pour trois coupes, la quatrième est gratuite. Un appel suffit pour réserver !",
+      "questions": [
+        ["Quel jour propose-t-on ce service ?", "Le lundi", "Le mardi", "Le jeudi"],
+        ["Quel métier fait Marie ?", "Coiffeuse", "Couturière", "Esthéticienne"],
+        ["Où travaille-t-elle ?", "À domicile", "À l’hôtel", "Au bureau"],
+        ["Que prend-elle avec ses ciseaux ?", "Son miroir", "Sa lampe", "Son appareil photo"],
+        ["Quelle coupe est gratuite ?", "La quatrième", "La première", "La troisième"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "La table près du lac",
+      "texte": "Vous cherchez un restaurant près du lac ? Chez Marinette, Jules, notre cuisinier, prépare chaque midi du poisson avec des légumes du marché. Inès, notre serveuse, vous apporte le plat sur la terrasse. Aujourd’hui, le dessert est offert aux enfants ! Venez en famille.",
+      "questions": [
+        ["Que propose Marinette ?", "Un restaurant", "Une épicerie", "Une boulangerie"],
+        ["Quel est le métier de Jules ?", "Cuisinier", "Pêcheur", "Vendeur"],
+        ["Que prépare-t-il avec les légumes ?", "Du poisson", "Du poulet", "Du riz"],
+        ["Qui apporte le plat ?", "Inès", "Agnès", "Iris"],
+        ["Où peut-on manger ?", "Sur la terrasse", "Dans le jardin", "Dans le bateau"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le tablier blanc du boulanger",
+      "texte": "Avant de préparer le pain, lavez-vous les mains. Mettez le tablier blanc de la boulangerie. Demandez au boulanger un kilo de farine. Versez la farine dans le grand bol. Écoutez bien le boulanger avant d’ajouter l’eau !",
+      "questions": [
+        ["Que va-t-on préparer ?", "Le pain", "Le gâteau", "La pizza"],
+        ["Que faut-il laver au début ?", "Les mains", "La table", "Les assiettes"],
+        ["Quel vêtement faut-il mettre ?", "Le tablier blanc", "La blouse bleue", "Le pull rouge"],
+        ["À qui demander la farine ?", "Au boulanger", "Au vendeur", "Au serveur"],
+        ["Quelle quantité faut-il demander ?", "Un kilo", "Deux kilos", "Trois kilos"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La livraison des fleurs",
+      "texte": "Alex, tu accompagnes la fleuriste ce matin. Dans la camionnette, mets les roses à droite. Nous allons chez une cliente pour son anniversaire. Donne-lui le bouquet jaune et la carte. Puis retourne au magasin avec les vases vides.",
+      "questions": [
+        ["Qui Alex accompagne-t-il ?", "La fleuriste", "La factrice", "La jardinière"],
+        ["Où faut-il placer les roses ?", "À droite", "À gauche", "Au fond"],
+        ["Quelle fête prépare la cliente ?", "Son anniversaire", "Son mariage", "Sa retraite"],
+        ["Quel bouquet doit-elle recevoir ?", "Le bouquet jaune", "Le bouquet rouge", "Le bouquet blanc"],
+        ["Que rapporte Alex au magasin ?", "Les vases vides", "Les boîtes de fleurs", "Les cartes"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La veste de travail de Noé",
+      "texte": "Aujourd’hui, vous dessinez Noé au garage. C’est un mécanicien. Donnez-lui une veste bleue. Dans sa main droite, dessinez un outil pour changer une roue. Ajoutez une voiture derrière lui. Enfin, écrivez le nom de son métier sous le dessin.",
+      "questions": [
+        ["Où travaille Noé ?", "Au garage", "À la poste", "Au magasin"],
+        ["Quel est son métier ?", "Mécanicien", "Jardinier", "Chauffeur"],
+        ["Que porte-t-il ?", "Une veste bleue", "Un pantalon blanc", "Un manteau noir"],
+        ["Que faut-il changer avec l’outil ?", "Une roue", "Une porte", "Une lampe"],
+        ["Où placer la voiture ?", "Derrière lui", "À sa gauche", "Devant lui"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La blouse et le carnet",
+      "texte": "Vous êtes en stage à l’hôpital. À huit heures, retrouvez Mila, l’infirmière, au deuxième étage. Mettez votre blouse. Accompagnez Mila dans les chambres. Sur votre carnet, notez les questions à poser après la visite. Gardez votre téléphone dans votre sac.",
+      "questions": [
+        ["Où se passe le stage ?", "À l’hôpital", "À la pharmacie", "Au cabinet"],
+        ["À quelle heure commence-t-on ?", "À huit heures", "À dix heures", "À midi"],
+        ["Que fait Mila dans la vie ?", "Infirmière", "Secrétaire", "Médecin"],
+        ["À quel étage faut-il aller ?", "Au deuxième étage", "Au premier étage", "Au troisième étage"],
+        ["Où noter les questions ?", "Sur votre carnet", "Sur le tableau", "Sur une affiche"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Qui utilise ces outils ?",
+      "texte": "Ouvrez le livre à la page onze. Regardez la photo de la couturière. Entourez ses ciseaux en vert. Puis cherchez le jardinier sur la page de droite. Coloriez son arrosoir en bleu. Comparez vos réponses avec celles de votre voisin.",
+      "questions": [
+        ["À quelle page ouvrir le livre ?", "Onze", "Douze", "Treize"],
+        ["Quel métier voit-on sur la première photo ?", "Couturière", "Coiffeuse", "Infirmière"],
+        ["Quel objet faut-il entourer ?", "Ciseaux", "Crayon", "Tissu"],
+        ["Qui se trouve sur la page de droite ?", "Le jardinier", "Le boulanger", "Le mécanicien"],
+        ["Que faut-il colorier en bleu ?", "Son arrosoir", "Son chapeau", "Son tablier"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La première commande du serveur",
+      "texte": "Au restaurant, vous jouez le rôle du serveur. Allez à la table quatre. Demandez aux clients ce qu’ils veulent boire. Notez les boissons sur le petit carnet. Ensuite, apportez la commande au bar et donnez un menu à chaque client.",
+      "questions": [
+        ["Quel rôle jouez-vous ?", "Serveur", "Cuisinier", "Client de passage"],
+        ["À quelle table faut-il aller ?", "La table quatre", "La table trois", "La table sept"],
+        ["Que faut-il noter ?", "Les boissons", "Les plats", "Les prix"],
+        ["Où apporter la commande ?", "Au bar", "À la caisse", "À l’entrée"],
+        ["Que reçoit chaque client ?", "Un menu", "Une facture", "Un ticket"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le prix des pulls en vitrine",
+      "texte": "Lina, aujourd’hui tu travailles avec la vendeuse du rayon enfants. Pour commencer, range les pulls par taille. Mets les petits devant. Demande le prix à la vendeuse. Écris ce prix sur les étiquettes et place un pull rouge dans la vitrine.",
+      "questions": [
+        ["Avec qui Lina va-t-elle travailler ?", "La vendeuse", "La couturière", "La directrice"],
+        ["Dans quelle partie du magasin ?", "Rayon enfants", "Rayon sport", "Rayon chaussures"],
+        ["Comment ranger les pulls ?", "Par taille", "Par couleur", "Par prix"],
+        ["Où faut-il écrire le prix ?", "Sur les étiquettes", "Sur la porte", "Sur le mur"],
+        ["Quel vêtement faut-il exposer ?", "Un pull rouge", "Une veste verte", "Un pull jaune"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le jeu du métier caché",
+      "texte": "Prenez une carte sans la montrer. Lisez le nom du métier. Faites les gestes de cette personne sans parler. Par exemple, pour le métier de peintre, faites semblant de peindre un mur. Les autres lèvent la main pour répondre. Passez la carte à la personne qui trouve !",
+      "questions": [
+        ["Que faut-il prendre ?", "Une carte", "Une photo", "Un livre"],
+        ["Quelle information faut-il lire ?", "Le nom du métier", "Le lieu de travail", "Le prénom"],
+        ["Comment faire les gestes ?", "Sans parler", "En chantant", "En courant"],
+        ["Quel métier sert d’exemple ?", "Peintre", "Maçon", "Plombier"],
+        ["Que font les autres pour répondre ?", "Les autres lèvent la main", "Les autres écrivent", "Les autres applaudissent"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Un appel à la caisse trois",
+      "texte": "Votre attention, s’il vous plaît ! Nous cherchons une vendeuse du rayon chaussures. Un client attend à la caisse trois. Il veut changer ses bottes. La responsable du magasin est déjà sur place avec le ticket de caisse. Merci de venir rapidement.",
+      "questions": [
+        ["Quel métier fait la personne appelée ?", "Vendeuse", "Secrétaire", "Comptable"],
+        ["De quel rayon vient-elle ?", "Chaussures", "Sacs", "Vêtements"],
+        ["Où doit-elle aller ?", "À la caisse trois", "À la porte deux", "Au premier étage"],
+        ["Que veut changer le client ?", "Ses bottes", "Ses gants", "Ses lunettes"],
+        ["Qui est déjà sur place ?", "La responsable du magasin", "Le directeur", "La mère du client"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La visite des écoliers à la ferme",
+      "texte": "Bonjour, les enfants ! L’agriculteur vous attend devant la ferme à neuf heures. Il vous montre son tracteur et vous présente ses vaches. Après la visite, la fromagère explique son travail dans la petite maison en bois. Gardez vos bottes !",
+      "questions": [
+        ["Qui attend les enfants ?", "L’agriculteur", "Le jardinier", "Le vétérinaire"],
+        ["À quelle heure commence la visite ?", "À neuf heures", "À dix heures", "À midi"],
+        ["Quelle machine verra la classe ?", "Tracteur", "Camion", "Grue"],
+        ["Quels animaux verra-t-elle ?", "Vaches", "Chevaux", "Moutons"],
+        ["Qui va expliquer son métier après la visite ?", "La fromagère", "La boulangère", "La cuisinière"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Les réparations dans l’escalier",
+      "texte": "Avis aux locataires. Demain matin, un électricien vient réparer les lampes dans l’escalier. Il commence par le quatrième étage. Pendant les travaux, prenez l’ascenseur. Pour toute question, le concierge est dans son bureau jusqu’à midi.",
+      "questions": [
+        ["Quand commencent les travaux ?", "Demain matin", "Ce soir", "Lundi soir"],
+        ["Qui vient faire les réparations ?", "Un électricien", "Un plombier", "Un peintre"],
+        ["Que faut-il réparer ?", "Les lampes", "Les fenêtres", "Les portes"],
+        ["Par quel étage commence le travail ?", "Le quatrième étage", "Le premier étage", "Le deuxième étage"],
+        ["Qui répond aux questions ?", "Le concierge", "Le propriétaire", "Le voisin"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La cantine cherche de l’aide",
+      "texte": "La cantine de l’école cherche un cuisinier ou une cuisinière pour les repas de midi. Le travail commence en septembre, trois jours par semaine. Pour rencontrer la directrice, venez mardi à quatorze heures avec votre dossier. Entrée par la cour.",
+      "questions": [
+        ["Où se trouve le poste ?", "La cantine de l’école", "Le restaurant du port", "Le café de la gare"],
+        ["Quel métier est demandé ?", "Un cuisinier ou une cuisinière", "Un serveur ou une serveuse", "Un vendeur ou une vendeuse"],
+        ["Quel mois commence le travail ?", "Septembre", "Octobre", "Novembre"],
+        ["Combien de jours travaille-t-on par semaine ?", "Trois jours", "Deux jours", "Cinq jours"],
+        ["Qui peut-on rencontrer mardi ?", "La directrice", "Le professeur", "Le responsable du sport"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Les ambulanciers sur la place",
+      "texte": "Mesdames et Messieurs, les ambulanciers de la ville vous invitent à découvrir leur métier cet après-midi. Rendez-vous sur la place du Marché. Les enfants peuvent monter dans une ambulance avec un adulte. Une infirmière répond à vos questions sous la tente rouge.",
+      "questions": [
+        ["Qui présente son métier ?", "Les ambulanciers", "Les pompiers", "Les policiers"],
+        ["Quand a lieu la rencontre ?", "Cet après-midi", "Demain matin", "Ce soir"],
+        ["Où faut-il aller ?", "Sur la place du Marché", "À l’hôpital", "À la gare"],
+        ["Dans quoi les enfants peuvent-ils monter ?", "Une ambulance", "Un camion", "Un bus"],
+        ["Qui répond aux questions ?", "Une infirmière", "Une secrétaire", "Une médecin"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Changement de conducteur à l’arrêt du Pont",
+      "texte": "Chers voyageurs, le bus va rester cinq minutes à l’arrêt du Pont. Notre chauffeur termine son service. Une conductrice prend le volant pour la suite du trajet vers le centre sportif. Merci de rester assis et bon voyage !",
+      "questions": [
+        ["Quel véhicule s’arrête ?", "Le bus", "Le train", "Le bateau"],
+        ["Combien de temps dure l’arrêt ?", "Cinq minutes", "Dix minutes", "Quinze minutes"],
+        ["Qui finit son travail ?", "Notre chauffeur", "Notre guide", "Notre contrôleur"],
+        ["Qui va conduire ensuite ?", "Une conductrice", "Un mécanicien", "Une voyageuse"],
+        ["Quelle direction va prendre le véhicule ?", "Le centre sportif", "Le centre commercial", "La gare"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Une aide pour les vêtements abîmés",
+      "texte": "Bonne nouvelle pour les familles ! À partir de vendredi, une couturière travaille à la maison de quartier. Elle répare vos vêtements le matin de neuf heures à midi. Apportez vos pulls et vos pantalons propres. Les inscriptions se font à la bibliothèque.",
+      "questions": [
+        ["Quel jour commence ce service ?", "Vendredi", "Mercredi", "Samedi"],
+        ["Quel métier fait la personne ?", "Couturière", "Vendeuse", "Coiffeuse"],
+        ["Où travaille-t-elle ?", "À la maison de quartier", "Au marché", "À la mairie"],
+        ["Quand fait-elle les réparations ?", "Le matin", "Le soir", "L’après-midi"],
+        ["Où doit-on s’inscrire ?", "À la bibliothèque", "À la gare", "À la poste"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La dernière tournée de notre factrice",
+      "texte": "Chers habitants de la rue des Fleurs, aujourd’hui, notre factrice Aline apporte le courrier pour la dernière fois. Elle part à la retraite après vingt ans dans le quartier. Venez lui dire merci devant la poste à seize heures. Le boulanger apporte un gâteau !",
+      "questions": [
+        ["Quel est le métier d’Aline ?", "Factrice", "Fleuriste", "Infirmière"],
+        ["Que distribue-t-elle ?", "Le courrier", "Le pain", "Le journal du club"],
+        ["Depuis combien de temps travaille-t-elle dans le quartier ?", "Vingt ans", "Dix ans", "Trente ans"],
+        ["Où peut-on la remercier ?", "Devant la poste", "À la mairie", "Au restaurant"],
+        ["Qui offre un gâteau ?", "Le boulanger", "Le boucher", "Le facteur"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Le jardin de l’hôpital",
+      "texte": "Moi, c’est Alex, je suis jardinier. Je travaille à l’hôpital de Sion. Le matin, je coupe l’herbe et l’après-midi je plante des fleurs. Je préfère les roses. Près de l’entrée, je prépare un petit jardin pour les enfants.",
+      "questions": [
+        ["Quel est le métier d’Alex ?", "Jardinier", "Infirmier", "Médecin"],
+        ["Où travaille-t-il ?", "À l’hôpital", "À l’école", "À la mairie"],
+        ["Comment décrit-il son travail du matin ?", "Je coupe l’herbe", "Je taille les arbres", "Je lave les bancs"],
+        ["Quelles fleurs préfère-t-il ?", "Les roses", "Les tulipes", "Les marguerites"],
+        ["Pour qui prépare-t-il un jardin ?", "Les enfants", "Les visiteurs", "Les médecins"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Mes premiers pas de mécanicienne",
+      "texte": "Je m’appelle Nina et j’apprends le métier de mécanicienne avec mon oncle. Dans son garage, je commence par ranger les outils. Aujourd’hui, je change une roue toute seule pour la première fois. Mon oncle vérifie mon travail. Tout va bien !",
+      "questions": [
+        ["Quel métier apprend Nina ?", "Mécanicienne", "Couturière", "Vendeuse"],
+        ["Qui lui apprend le métier ?", "Oncle", "Frère", "Père"],
+        ["Où apprend-elle ?", "Garage", "École", "Magasin"],
+        ["Que range-t-elle en premier ?", "Les outils", "Les pièces", "Les clés"],
+        ["Que change-t-elle aujourd’hui ?", "Une roue", "Une lampe", "Une batterie"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "La robe du spectacle de danse",
+      "texte": "Ce matin, une danseuse entre dans mon atelier avec une robe trop grande. Je suis couturière. Je prends mes ciseaux et mon fil bleu. Une heure après, elle essaie la robe et fait trois petits pas de danse devant le miroir. La robe lui va bien !",
+      "questions": [
+        ["Qui entre dans l’atelier ?", "Une danseuse", "Une actrice", "Une chanteuse"],
+        ["Quel est le problème de la robe ?", "Trop grande", "Trop courte", "Trop petite"],
+        ["Quel est le métier de la personne qui raconte ?", "Couturière", "Coiffeuse", "Vendeuse"],
+        ["Quelle est la couleur du fil ?", "Bleu", "Rouge", "Vert"],
+        ["Où la cliente danse-t-elle ?", "Devant le miroir", "Près de la porte", "Dans la rue"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "La pause du chauffeur de tram",
+      "texte": "Je suis Paul, chauffeur de tram à Genève. Je commence à cinq heures. Sur la ligne douze, je vois souvent les mêmes voyageurs. À neuf heures, j’ai une pause. Je prends un café avec une collègue qui conduit un bus.",
+      "questions": [
+        ["Que conduit Paul ?", "Tram", "Train", "Taxi"],
+        ["Dans quelle ville travaille-t-il ?", "À Genève", "À Nyon", "À Lausanne"],
+        ["À quelle heure commence-t-il ?", "À cinq heures", "À huit heures", "À dix heures"],
+        ["Quel est le numéro de sa ligne ?", "Douze", "Deux", "Vingt"],
+        ["Avec qui prend-il un café ?", "Une collègue", "Un voyageur", "Un voisin"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La devinette du pain chaud",
+      "texte": "C’est l’heure de notre jeu sur Radio Matin ! Qui suis-je ? Je porte un tablier. Je travaille avec de la farine et de l’eau. Je prépare le pain avant le lever du soleil. Vous avez trouvé ? Bravo à Lise, de Bulle ! Je suis boulanger.",
+      "questions": [
+        ["Que propose Radio Matin ?", "Jeu", "Visite", "Concert"],
+        ["Quel vêtement porte cette personne ?", "Un tablier", "Une blouse", "Un uniforme"],
+        ["Quels produits utilise-t-elle ?", "De la farine et de l’eau", "Du lait et du sucre", "Du sel et de l’huile"],
+        ["Qui a trouvé la réponse ?", "Lise", "Louise", "Lina"],
+        ["Quel métier faut-il deviner ?", "Boulanger", "Cuisinier", "Pâtissier"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les mains de la potière",
+      "texte": "Vous écoutez « Les métiers du village ». Ce samedi, nous sommes dans l’atelier de Nora, potière à Nyon. Avec ses mains, elle fait des bols en terre pour un restaurant. Écoutez ce bruit ! C’est la porte du four. Les bols sont prêts.",
+      "questions": [
+        ["Où se passe l’émission ?", "Dans l’atelier de Nora", "Dans la cuisine de Nora", "Au marché du village"],
+        ["Quel métier fait Nora ?", "Potière", "Boulangère", "Peintre"],
+        ["Dans quelle ville travaille-t-elle ?", "À Nyon", "À Sion", "À Berne"],
+        ["Que fabrique-t-elle ?", "Des bols", "Des assiettes", "Des verres"],
+        ["Pour quel client ?", "Un restaurant", "Un hôtel", "Une école"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La nuit du journaliste",
+      "texte": "Il est minuit à Radio Est. Qui travaille encore ? À côté de moi, le journaliste prépare les nouvelles du matin. Il téléphone à un collègue à Paris. Ensuite, il écrit son texte sur l’ordinateur. Vous allez entendre sa voix à six heures.",
+      "questions": [
+        ["Quelle heure est-il maintenant ?", "Minuit", "Midi", "Neuf heures"],
+        ["Qui prépare les nouvelles du matin ?", "Journaliste", "Comptable", "Traducteur"],
+        ["Où est son collègue ?", "À Paris", "À Rome", "À Genève"],
+        ["Avec quoi écrit-il son texte ?", "Ordinateur", "Crayon", "Stylo"],
+        ["Quand peut-on entendre sa voix ?", "À six heures", "À sept heures", "À huit heures"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Au volant du camion de livres",
+      "texte": "Sur Radio Vallée, chaque lundi, nous suivons une personne au travail. Ce matin, voici Lucie. Elle est bibliothécaire. Elle conduit un camion plein de livres dans trois villages. Devant l’école, une petite fille lui demande déjà une histoire de chevaux !",
+      "questions": [
+        ["Quel jour passe l’émission ?", "Lundi", "Mardi", "Jeudi"],
+        ["Quel est le métier de Lucie ?", "Bibliothécaire", "Libraire", "Professeure"],
+        ["Que conduit-elle ?", "Un camion", "Un bus", "Un train"],
+        ["Combien de villages visite-t-elle ?", "Trois", "Quatre", "Deux"],
+        ["De quels animaux parle l’histoire demandée ?", "Chevaux", "Chiens", "Chats"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Une heure avec les pompiers",
+      "texte": "Bienvenue dans « Une heure avec vous ». Nous sommes à la caserne de Vevey. Ce matin, les pompiers s’entraînent dans la cour. En une minute, ils mettent leur veste et leur casque. Puis ils montent dans le camion rouge. Le chef regarde sa montre.",
+      "questions": [
+        ["Où se trouve la radio ?", "À la caserne", "À l’école", "À l’hôpital"],
+        ["Dans quelle ville ?", "Vevey", "Lausanne", "Bulle"],
+        ["Qui s’entraîne dans la cour ?", "Les pompiers", "Les infirmiers", "Les policiers"],
+        ["Quel objet mettent-ils avec leur veste ?", "Leur casque", "Leur chapeau", "Leur sac"],
+        ["Que regarde le chef ?", "Sa montre", "Son téléphone", "Le ciel"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Derrière le rideau du théâtre",
+      "texte": "Au programme de Radio Scène aujourd’hui, les métiers du théâtre ! Une heure avant le spectacle, la coiffeuse prépare les acteurs. À côté, un électricien vérifie les lampes. Dans la salle, les musiciens accordent leurs instruments. Tout commence à vingt heures !",
+      "questions": [
+        ["De quel lieu parle l’émission ?", "Théâtre", "Cinéma", "Musée"],
+        ["Qui prépare les acteurs ?", "La coiffeuse", "La couturière", "La danseuse"],
+        ["Qui s’occupe des lampes ?", "Un électricien", "Un peintre", "Un mécanicien"],
+        ["Où sont les musiciens ?", "Dans la salle", "Dans la rue", "Dans la cour"],
+        ["À quelle heure commence le spectacle ?", "À vingt heures", "À dix-neuf heures", "À vingt-deux heures"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le trajet d’une lettre",
+      "texte": "Comment arrive votre courrier ? C’est la question du jour sur Radio Poste. Hier, à Fribourg, un employé a mis notre lettre dans un sac. Cette nuit, une conductrice a transporté le sac à Berne. Maintenant, le facteur est devant la porte avec notre lettre !",
+      "questions": [
+        ["Quel objet suit la radio ?", "Lettre", "Colis", "Carte d’identité"],
+        ["Dans quelle ville commence le trajet ?", "À Fribourg", "À Bâle", "À Sion"],
+        ["Où l’employé met-il le courrier ?", "Dans un sac", "Dans une boîte", "Dans un panier"],
+        ["Qui a transporté le sac cette nuit ?", "Une conductrice", "Une vendeuse", "Une secrétaire"],
+        ["Qui arrive à la porte ?", "Le facteur", "Le concierge", "Le voisin"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Au marché avec la vendeuse de fruits",
+      "texte": "Bonjour, ici Radio Place ! Il est cinq heures, le marché est encore vide. Mais Maya, vendeuse de fruits, est déjà là. Elle sort les pommes du camion et pose les poires sur la table. Son premier client est un cuisinier du quartier. Il arrive à six heures.",
+      "questions": [
+        ["Quelle heure est-il au début ?", "Cinq heures", "Sept heures", "Huit heures"],
+        ["Quel métier fait Maya ?", "Vendeuse de fruits", "Vendeuse de pain", "Vendeuse de fleurs"],
+        ["Quels fruits sortent du camion ?", "Les pommes", "Les bananes", "Les abricots"],
+        ["Où Maya pose-t-elle les poires ?", "Sur la table", "Dans une caisse", "Sous le banc"],
+        ["Quel est le métier du premier client ?", "Cuisinier", "Boulanger", "Jardinier"]
       ]
     }
   ]

@@ -6,6 +6,7 @@ import { describe } from '../entrainement/lexique'
 import { objectives } from '../entrainement/plan'
 import { missions, type MissionId, type Mission } from './catalogue'
 import type { Workshop } from './workshop'
+import { dinnerListening, invitationDiner } from './invitation'
 
 type Pair = [string,string]
 type Prepared = Workshop & {theme:string,languageTitle:string}
@@ -124,7 +125,7 @@ export function prepareMission(id:MissionId):Prepared {
     'Si je comprends bien…　·　Je pensais que…　·　Pourriez-vous préciser ?　·　Nous retenons donc…'
   const [first,second,third,last] = item.scenes ?? []
   const grammar=language(sourceUnit,i,['Posez la question « '+question+' » et donnez une réponse précise.',question+' — '+confirm],item)
-  return {
+  const workshop:Prepared={
     level,theme,languageTitle:'Je choisis la bonne forme',language:grammar,
     readFirst:i===1 || i===3, dialogueFirst:i%2===0,
     titles:{listening:'J’écoute '+a+' et '+b,read:'Je vérifie les informations',dialogue:'Je retrouve le fil du dialogue',writing:'Je confirme par écrit'},
@@ -185,4 +186,8 @@ export function prepareMission(id:MissionId):Prepared {
     criteria:['Pose la question utile.','Repère la confusion.',argument?'Justifie sa position et répond à une objection.':'Demande une précision.','Transmet la réponse vérifiée.'],
     follow:'Rejouer sans les notes, avec un nouveau partenaire. Commencer par « '+question+' ».',
   }
+  if(id==='atelier-a1-l03-1') {
+    return {...workshop,...invitationDiner,listen:{...workshop.listen,...dinnerListening}}
+  }
+  return workshop
 }

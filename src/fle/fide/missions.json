@@ -255,7 +255,11 @@
       "transferAlt": "À l’arrêt du bus, une femme regarde sa montre et téléphone à une amie."}
   ],
   "a1-l03": [
-    {"id": "atelier-a1-l03-1", "title": "Inviter un voisin à dîner et confirmer sa venue", "question": "Tu viens dîner samedi ?", "answer": "Oui, vers sept heures", "alternative": "Dimanche à midi", "detail": "J’apporte le dessert"},
+    {"id": "atelier-a1-l03-1", "title": "Inviter un voisin à dîner et confirmer sa venue", "question": "Tu viens dîner samedi ?", "answer": "Oui, vers sept heures", "alternative": "Dimanche à midi", "detail": "J’apporte le dessert",
+      "exchange": ["Salut Léo ! Tu viens dîner samedi ? Je prépare des pâtes.","Oui, vers sept heures. Ça te va ?","Je vérifie mon agenda… Dimanche à midi ? Ah, je crois que je me suis trompée de jour !","Non, samedi soir, c’est très bien. J’apporte le dessert.","Ta tarte aux pommes ? Super ! Tu me confirmes ce soir ?","Oui, par un SMS. Je t’écris tout à l’heure.","Merci, Léo ! À samedi !"],
+      "scenes": ["Inès attend devant une porte fermée avec son panier de courses.","Léo ouvre la porte. Sur le palier, Inès l’invite à dîner.","Dans sa cuisine, Léo envoie un SMS à côté de sa tarte aux pommes.","Chez Inès, le repas est prêt. Léo apporte la tarte."],
+      "firstClue": "La porte est encore fermée. Inès est seule avec son panier.",
+      "transferAlt": "Devant le cinéma, Sam montre deux billets à Nora. Elle regarde sa montre."},
     {"id": "atelier-a1-l03-2", "title": "Refuser une sortie et proposer une autre date", "question": "On sort ce soir ?", "answer": "Demain plutôt", "alternative": "Ce soir", "detail": "Je travaille ce soir"},
     {"id": "atelier-a1-l03-3", "title": "Vérifier si un accompagnant peut venir", "question": "Puis-je venir avec une amie ?", "answer": "Oui, une personne de plus", "alternative": "Deux personnes de plus", "detail": "Il reste une place"},
     {"id": "atelier-a1-l03-4", "title": "Écrire une invitation avec un lieu et une heure", "question": "Où se retrouve-t-on pour la fête ?", "answer": "Au parc à midi", "alternative": "Au café à midi", "detail": "La table est près du lac"},

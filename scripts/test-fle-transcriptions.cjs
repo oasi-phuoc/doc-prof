@@ -15,7 +15,7 @@ const {renderToStaticMarkup}=require('react-dom/server')
 const render=(component,props)=>renderToStaticMarkup(createElement(component,props))
 
 test('CO · les banques A1 et A2 ont des titres uniques et des réponses distinctes',()=>{
-  assert.deepEqual(Object.keys(scripts).sort(),[...Object.keys(tracks),'caractere','descriptionLieu'].sort())
+  assert.deepEqual(Object.keys(scripts).sort(),[...Object.keys(tracks),'salutations','caractere','descriptionLieu'].sort())
   const titles=new Set()
   const identifiers=new Set()
   const seen=new Set()
@@ -67,14 +67,40 @@ test('CO · les banques A1 et A2 ont des titres uniques et des réponses distinc
   }
 })
 
-test('CO · les trois sous-thèmes de la famille proposent sept genres et des enregistrements utilisables',()=>{
+const firstUnits=['salutations','identite','nationalites','metiers']
+
+test('CO A1.1 et A1.2 · chaque sous-thème propose dix écoutes par genre après dédoublonnage',()=>{
   const {documentsFor,listeningOrder}=get('fle/co/media')
-  for (const unit of ['a1-l02','etatCivil','parente']) {
+  for (const unit of [...firstUnits,'a1-l02','etatCivil','parente']) {
     const bank=documentsFor(unit)
     const genres=listeningOrder(unit).map(i=>bank[i].genre)
     for(const genre of ['Dialogue','Annonce','Présentation et récit','Émission de radio','Publicité','Message vocal','Consignes'])
       assert.ok(genres.filter(g=>g===genre).length>=10,unit+' · '+genre)
     assert.ok(scripts[unit].every(s=>s.src && require('node:fs').existsSync(root+'/public'+s.src)),unit)
+  }
+})
+
+test('CO A1.1 · les nouveaux documents donnent trois choix et seule la réponse entendue est correcte',()=>{
+  const {documentsFor,listeningOrder}=get('fle/co/media')
+  const normalize=s=>' '+s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' '
+  for (const unit of firstUnits) {
+    const bank=documentsFor(unit)
+    const indices=new Map(listeningOrder(unit).map(i=>[bank[i].src,i]))
+    // Les trois banques historiques commencent par dix manuscrits, dont des réponses libres.
+    for (const script of scripts[unit].slice(unit==='salutations'?0:10)) {
+      const track=indices.get(script.src)
+      assert.ok(track!=null,script.titre)
+      const pool=dossierPool(null,{unit,part:'CO',options:{coMode:'document',track,draw:42}})
+      const heard=normalize(script.texte)
+      assert.equal(pool.questions.length,script.questions.length,script.titre)
+      for (const [i,q] of pool.questions.entries()) {
+        const [prompt,answer]=script.questions[i]
+        assert.deepEqual([q.prompt,q.answer],[prompt,answer],script.titre)
+        assert.equal(new Set(q.choices.map(c=>normalize(c.text))).size,3,prompt)
+        assert.deepEqual(q.choices.filter(c=>c.correct).map(c=>c.text),[answer],prompt)
+        assert.deepEqual(q.choices.filter(c=>heard.includes(normalize(c.text))).map(c=>c.text),[answer],prompt)
+      }
+    }
   }
 })
 
