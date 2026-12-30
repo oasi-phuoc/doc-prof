@@ -1,3 +1,4 @@
+import { formationEmploi } from './variantes-formation-emploi'
 import { santeComparaisons } from './variantes-sante-comparaisons'
 import { collecteSorties } from './variantes-collecte-sorties'
 import { demarchesSorties } from './variantes-demarches-sorties'
@@ -11,6 +12,7 @@ export const variantesA2: Variantes = {
   ...demarchesSorties,
   ...collecteSorties,
   ...santeComparaisons,
+  ...formationEmploi,
 }
 
 export const variantes: Variantes = {

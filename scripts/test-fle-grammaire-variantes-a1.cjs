@@ -19,8 +19,8 @@ test('A1 · des salutations au concert, au moins dix cas par objectif', () => {
   }
 })
 
-test('A2 · des achats à la vie au bureau, dix cas par objectif', () => {
-  for (const {id} of objectifs.filter(o => o.bank.startsWith('GR-A2-') && o.id <= 'G156'))
+test('A2 · des achats au planning de travail, dix cas par objectif', () => {
+  for (const {id} of objectifs.filter(o => o.bank.startsWith('GR-A2-')))
     assert.equal(variantesA2[id]?.length,8,id)
 })
 
@@ -230,4 +230,14 @@ test('A2 · obligation, comparaison et prépositions avant un infinitif', () => 
   for (const cas of [variantesA2.G155,variantesA2.G156])
     for (const [, , réponse] of cas)
       assert.doesNotMatch(réponse, /(?:décide|essaie|accepte|propose) à \p{L}+er\b|apprends de \p{L}+er\b/iu)
+})
+
+test('A2 · quantités, place de la négation et actions successives en formation et au travail', () => {
+  for (const cas of [variantesA2.G157,variantesA2.G159])
+    for (const [, , réponse] of cas.slice(2))
+      assert.match(réponse, /\ben /iu)
+  for (const [, , réponse] of variantesA2.G161.slice(2))
+    assert.match(réponse, /\bn’(?:ai|a|avons) (?:pas|plus|jamais) /iu)
+  for (const [, , réponse] of variantesA2.G166.slice(2))
+    assert.doesNotMatch(réponse, /après avoir (?:coudre|choisir|découper|mesurer)\b/iu)
 })
