@@ -1,6 +1,8 @@
-import type { AccessAccount } from '@/access'
-import { fullDomainAllowed, isAdditionActivity } from '@/fiches/full-access'
-import { canAccessLogistiquePq } from '@/logistique/domains'
+import { fullDomainAllowed, isAdditionActivity } from '../../fiches/full-access'
+import { canAccessLogistiquePq } from '../../logistique/domains'
+// Shared with the room Worker. Keep the access shape independent of
+// browser resources and the full generator's dependency graph.
+export const ROOM_FEATURE = 'figaro-classroom-v1'
 export const labels = {
   'fle-a1': 'FLE A1', 'fle-a2': 'FLE A2', 'fle-b1': 'FLE B1',
   'logistique-eva': 'Logistique EVA', 'logistique-pq': 'Logistique PQ',
@@ -11,7 +13,7 @@ export const labels = {
 
 export type Subject = keyof typeof labels
 
-export type Access = { account: AccessAccount | null; domains: readonly string[] }
+export type Access = { account: 'admin' | 'full' | 'partial' | 'log' | null; domains: readonly string[] }
 type Activity = { domain: string; topic?: string; exerciseType?: string }
 
 export function subject(domain: string): domain is Subject {

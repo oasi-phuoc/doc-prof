@@ -1,4 +1,6 @@
 import { CompetitionError, competitionStep, competitionView, createCompetition, parseCompetitionQuiz, parseCompetitionSettings, type CompetitionRoom } from '../../../src/interactive/competition/core'
+import { figaroRoom, type VerifyAccount } from './figaro'
+import { ROOM_FEATURE } from '../../../src/interactive/figaro/policy'
 import { validAvatar } from '../../../src/interactive/competition/avatars'
 import type { ShapeId } from '../../../src/interactive/domain/palette'
 import { issueTeacherAccess, verifyTeacherAccess } from './competition-teacher-access'
@@ -39,13 +41,13 @@ async function body(request: Request, maximum = 600_000): Promise<Record<string,
 }
 
 /** No query-string credentials, names, arbitrary actions, or permissive origin reflection. */
-export async function handleCompetitionRequest(request: Request, env: CompetitionEnv): Promise<Response> {
+export async function handleCompetitionRequest(request: Request, env: CompetitionEnv, account?: VerifyAccount): Promise<Response> {
   const origin = request.headers.get('Origin'), allowed = (env.COMPETITION_ORIGINS ?? '').split(',').map((value) => value.trim()).filter(Boolean)
   if (origin && !allowed.includes(origin)) return json(403, { error: 'Cette origine n’est pas autorisée pour les salles.' })
   const respond = (response: Response) => {
     const headers = new Headers(response.headers)
     if (origin) headers.set('Access-Control-Allow-Origin', origin)
-    headers.set('Vary', 'Origin'); headers.set('Access-Control-Allow-Headers', 'Authorization, Content-Type'); headers.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+    headers.set('Vary', 'Origin'); headers.set('Access-Control-Allow-Headers', 'Authorization, Content-Type, X-Clairfle-Account'); headers.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
     return new Response(response.body, { status: response.status, headers })
   }
   if (request.method === 'OPTIONS') return respond(new Response(null, { status: 204 }))
@@ -53,21 +55,25 @@ export async function handleCompetitionRequest(request: Request, env: Competitio
     if (!env.COMPETITION_ROOMS || !env.COMPETITION_HOST_KEY || env.COMPETITION_HOST_KEY.length < 16 || !allowed.length) return respond(json(503, { error: 'Les salles en ligne ne sont pas encore activées sur ce site. Le défi local reste disponible.' }))
     const url = new URL(request.url), parts = url.pathname.replace(/^\/competition\/?/, '').split('/').filter(Boolean)
     if (url.search) throw new CompetitionError('Les identifiants ne doivent pas figurer dans l’adresse.', 400)
-    if (parts.length === 1 && parts[0] === 'status' && request.method === 'GET') return respond(json(200, { available: true, features: [FRACTION_FIGURE_FEATURE] }))
+    if (parts.length === 1 && parts[0] === 'status' && request.method === 'GET') return respond(json(200, { available: true, features: [FRACTION_FIGURE_FEATURE, ...(account ? [ROOM_FEATURE] : [])] }))
     if (parts[0] !== 'rooms') return respond(json(404, { error: 'Adresse inconnue.' }))
-    const gateKind = request.method === 'POST' && parts.length === 1 ? 'create' : request.method === 'POST' && parts[2] === 'join' ? 'join' : null
+    const pilot = parts.length === 2 && parts[1] === 'figaro'
+    const create = request.method === 'POST' && (parts.length === 1 || pilot)
+    const gateKind = create ? 'create' : request.method === 'POST' && parts[2] === 'join' ? 'join' : null
     if (gateKind) {
       const ipHash = await digest(request.headers.get('CF-Connecting-IP') ?? 'local-adapter')
       const gate = env.COMPETITION_ROOMS.get(env.COMPETITION_ROOMS.idFromName(`gate:${ipHash}`))
       const permission = await gate.fetch(new Request('https://room/gate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: gateKind }) }))
       if (!permission.ok) return respond(permission)
     }
-    if (parts.length === 1 && request.method === 'POST') {
+    if (create) {
       const provided = bearer(request), site = origin ?? allowed[0]!
       const rootAccess = !!provided && equal(await digest(provided), await digest(env.COMPETITION_HOST_KEY))
       const teacherAccess = rootAccess ? null : await verifyTeacherAccess(provided, env.COMPETITION_HOST_KEY, site)
       if (!rootAccess && !teacherAccess) throw new CompetitionError('L’accès enseignant aux salles est refusé. Saisissez de nouveau votre clé.', 401)
-      const data = await body(request)
+      const payload = await body(request)
+      const credential = request.headers.get('X-Clairfle-Account')
+      const data = pilot ? figaroRoom(credential && credential.length <= 512 ? await account?.(credential) : undefined, payload, site) : payload
       if (!only(data, ['quiz', 'settings', 'colors', 'shapes'])) throw new CompetitionError('Champs de salle invalides.', 400)
       // Only this authenticated path can initialize a room object.
       for (let attempt = 0; attempt < 8; attempt++) {
@@ -82,6 +88,7 @@ export async function handleCompetitionRequest(request: Request, env: Competitio
       }
       throw new CompetitionError('Impossible de créer une salle pour le moment. Réessayez.', 503)
     }
+    if (request.headers.has('X-Clairfle-Account')) throw new CompetitionError('En-tête inattendu.', 400)
     if (!/^\d{6}$/.test(parts[1] ?? '') || parts.length > 3 || !['', 'join', 'answer', 'host'].includes(parts[2] ?? '') || !['GET', 'POST'].includes(request.method)) return respond(json(404, { error: 'Adresse inconnue.' }))
     // Complete bounded uploads before entering the serialized room, so a slow
     // sender cannot block its alarm or backdate an answer to its first byte.

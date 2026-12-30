@@ -8,7 +8,7 @@ import { validFractionFigure } from '../domain/fraction-figure'
 
 export type CompetitionQuestion = Pick<Question, 'id' | 'prompt' | 'context' | 'numberSequence' | 'wordClassification' | 'matchingGroup' | 'audio' | 'audioParts' | 'images' | 'choices' | 'figure' | 'fractionFigure'>
 export type CompetitionQuiz = { id: string; title: string; items: { question: CompetitionQuestion; correctChoiceId: string; transcript?: string }[] }
-export type CompetitionSettings = { enabled: boolean; seconds: number; feedbackSeconds: number; speedPoints: boolean; showTranscripts?: boolean }
+export type CompetitionSettings = { enabled: boolean; seconds: number; feedbackSeconds: number; speedPoints: boolean; showTranscripts?: boolean; manualReview?: boolean }
 export type CompetitionPhase = 'lobby' | 'handoff' | 'question' | 'correction' | 'finished'
 type Answer = { questionId: string; choiceId?: string; elapsedMs: number }
 export type CompetitionPlayer = { id: string; seat: number; avatarId: CompetitionAvatar; score: number; lastPoints: number; lastCorrect?: boolean; scoredThrough: number; answers: Answer[] }
@@ -28,6 +28,9 @@ export type RoomView = {
   paused: boolean; deadline?: number; remainingMs?: number; serverNow: number; revision: number;
   settings: CompetitionSettings; colors: string[]; shapes: ShapeId[]; question?: CompetitionQuestion; correctChoiceId?: string;
   unavailableChoiceIds?: string[];
+  counts?: number[];
+  omissions?: number;
+  summary?: { correct: number; incorrect: number; skipped: number }[];
   transcript?: string;
   turnPlayerId?: string; answered: number;
   players: { id: string; seat: number; avatarId: CompetitionAvatar; score: number; lastPoints: number; lastCorrect?: boolean; rank: number }[];
@@ -182,7 +185,7 @@ function usedCompetitionChoices(room: CompetitionRoom): string[] {
 export function parseCompetitionSettings(value: unknown): CompetitionSettings {
   if (!record(value) || typeof value.enabled !== 'boolean' || typeof value.speedPoints !== 'boolean' || !Number.isInteger(value.seconds) || Number(value.seconds) < 5 || Number(value.seconds) > 600 || !Number.isInteger(value.feedbackSeconds) || Number(value.feedbackSeconds) < 1 || Number(value.feedbackSeconds) > 10) throw new CompetitionError('Réglages de la compétition invalides.', 400)
   if (value.showTranscripts !== undefined && typeof value.showTranscripts !== 'boolean') throw new CompetitionError('Réglage des transcriptions invalide.', 400)
-  return { enabled: value.enabled, seconds: Number(value.seconds), feedbackSeconds: Number(value.feedbackSeconds), speedPoints: value.speedPoints, ...(value.showTranscripts !== undefined ? { showTranscripts: value.showTranscripts } : {}) }
+  return { enabled: value.enabled, seconds: Number(value.seconds), feedbackSeconds: Number(value.feedbackSeconds), speedPoints: value.speedPoints, ...(value.manualReview === true ? { manualReview: true } : {}), ...(value.showTranscripts !== undefined ? { showTranscripts: value.showTranscripts } : {}) }
 }
 export function createCompetition(quiz: CompetitionQuiz, settings: CompetitionSettings, mode: CompetitionRoom['mode'], code: string, now: number, colors: string[] = PALETTE.map((entry) => entry.color), shapes = defaultShapes): CompetitionRoom {
   if (!Array.isArray(colors) || colors.length !== 6 || colors.some((color) => typeof color !== 'string' || !/^#[0-9a-f]{6}$/i.test(color)) || !Array.isArray(shapes) || shapes.length !== 6 || shapes.some((shape) => !SHAPES.some((entry) => entry.id === shape))) throw new CompetitionError('Palette invalide.', 400)
@@ -207,7 +210,7 @@ function correctQuestion(room: CompetitionRoom, now: number) {
     player.lastPoints = pointsFor(player.lastCorrect, answer?.elapsedMs ?? room.settings.seconds * 1000, room.settings)
     player.score += player.lastPoints; player.scoredThrough = room.index
   }
-  room.phase = 'correction'; room.paused = false; room.remainingMs = undefined; room.deadline = now + room.settings.feedbackSeconds * 1000
+  room.phase = 'correction'; room.paused = false; room.remainingMs = undefined; room.deadline = room.settings.manualReview ? undefined : now + room.settings.feedbackSeconds * 1000
 }
 function answeredTurn(room: CompetitionRoom, now: number) {
   if (room.mode === 'local' && room.turn < room.players.length - 1) { room.turn++; room.phase = 'handoff'; room.deadline = undefined; room.paused = false }
@@ -307,7 +310,30 @@ export function competitionView(room: CompetitionRoom, now: number, playerId?: s
     ...(revealed || room.phase === 'finished' ? { lastCorrect: player.lastCorrect } : {}), rank: ranked.findIndex((other) => other.score === player.score) + 1 || index + 1 }))
   const self = room.players.find((player) => player.id === playerId)
   const answer = self?.answers.find((answer) => answer.questionId === item.question.id)
-  return { code: room.code, title: room.quiz.title, mode: room.mode, phase: room.phase, index: room.index, total: room.quiz.items.length,
+  // Publish anonymous counts only once the teacher closes the question.
+  // A skipped turn is distinct from a wrong answer. A shortened game has
+  // no record for questions that were never presented.
+  const aggregate = (index: number) => {
+    const { question, correctChoiceId } = room.quiz.items[index]!
+    const counts = question.choices.map(() => 0)
+    let skipped = 0
+    for (const player of room.players) {
+      const choice = player.answers.find(a => a.questionId === question.id)?.choiceId
+      const slot = question.choices.findIndex(c => c.id === choice)
+      if (slot < 0) skipped++
+      else counts[slot]++
+    }
+    const correct = counts[question.choices.findIndex(c => c.id === correctChoiceId)]!
+    return { counts, skipped, correct, incorrect: room.players.length - correct - skipped }
+  }
+  const votes = room.settings.manualReview && revealed ? aggregate(room.index) : undefined
+  const summary = room.settings.manualReview && room.phase === 'finished'
+    ? Array.from({ length: (room.players[0]?.scoredThrough ?? -1) + 1 }, (_, index) => {
+      const { correct, incorrect, skipped } = aggregate(index)
+      return { correct, incorrect, skipped }
+    }) : undefined
+  return { ...(votes ? { counts: votes.counts, omissions: votes.skipped } : {}), ...(summary ? { summary } : {}),
+    code: room.code, title: room.quiz.title, mode: room.mode, phase: room.phase, index: room.index, total: room.quiz.items.length,
     paused: room.paused, deadline: room.deadline, remainingMs: room.remainingMs, serverNow: now, revision: room.revision, settings: { ...room.settings }, colors: [...room.colors], shapes: [...room.shapes],
     ...(['question', 'correction'].includes(room.phase) ? { question: structuredClone(item.question), ...(item.question.matchingGroup ? { unavailableChoiceIds: usedCompetitionChoices(room) } : {}) } : {}), ...(revealed ? { correctChoiceId: item.correctChoiceId } : {}),
     ...(transcript ? { transcript } : {}),

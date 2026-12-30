@@ -60,7 +60,15 @@ function RoomGame({ view, host, local = false, busy = false, now, command, answe
     <p role="status">{view.players.length} joueur(s) dans la salle</p><Scores view={view} remove={host ? (id) => command('remove', id) : undefined} />
     {host && <button className="ci-primary ci-competition-start" disabled={!view.players.length || busy} onClick={() => command('start')}>Commencer la compétition</button>}
   </main>
-  if (view.phase === 'finished') return <main className="ci-container ci-competition-finished"><h1 tabIndex={-1}>Bravo à tous !</h1><p>{view.title}</p><Scores view={view} /><p>Les égalités gardent le même rang.</p></main>
+  if (view.phase === 'finished') return <main className="ci-container ci-competition-finished"><h1 tabIndex={-1}>Bravo à tous !</h1><p>{view.title}</p>
+    {view.summary && <>
+      <h2>Bilan de la classe</h2>
+      <ol>{view.summary.map(({ correct, incorrect, skipped }, index) => <li key={index}>
+        Question {index + 1} · {correct} juste(s) · {incorrect} erreur(s) · {skipped} sans réponse
+      </li>)}</ol>
+    </>}
+    {view.settings.manualReview ? <details><summary>Voir le classement</summary><Scores view={view} /></details> : <Scores view={view} />}
+    <p>Les égalités gardent le même rang.</p></main>
   if (view.phase === 'handoff' && turn) return <main className="ci-container ci-competition-handoff"><h1 tabIndex={-1}>À toi !</h1><CompetitionPortrait avatarId={turn.avatarId} seat={turn.seat} /><p>Passez l’appareil à cette mascotte.</p><p className="ci-handoff-progress">Question {view.index + 1} / {view.total}</p><button className="ci-primary" onClick={() => command('begin-turn')}>Je suis prêt</button></main>
   return <main className="ci-competition-main">
     <div className="ci-competition-round-head"><span>Question {view.index + 1} / {view.total}</span><span>{view.answered} / {view.players.length} réponse(s)</span></div>
@@ -70,8 +78,9 @@ function RoomGame({ view, host, local = false, busy = false, now, command, answe
         {self && <CompetitionPortrait avatarId={self.avatarId} seat={self.seat} outcome={revealed ? view.self?.correct : undefined} />}
         <div>{seconds !== null && <output role="timer" aria-live="off" aria-label={revealed ? 'Temps avant la question suivante' : 'Temps restant'} className="ci-competition-clock">{seconds}</output>}
           {!view.settings.enabled && !revealed && <span>À ton rythme</span>}
-          <p role="status">{revealed && view.self ? `${view.self.correct ? 'Félicitations !' : 'À réessayer'} · +${view.self.points ?? 0} points` : view.self?.answered ? <>Réponse envoyée. <strong>Attendez</strong> la correction.</> : revealed ? 'Correction' : host && !local ? 'Les joueurs choisissent sur leur appareil.' : <><strong>Choisissez</strong> une carte.</>}</p>
+          <p role="status">{revealed && view.self && !view.self.selected ? 'Sans réponse · 0 point' : revealed && view.self ? `${view.self.correct ? 'Félicitations !' : 'À réessayer'} · +${view.self.points ?? 0} points` : view.self?.answered ? <>Réponse envoyée. <strong>Attendez</strong> la correction.</> : revealed ? 'Correction' : host && !local ? 'Les joueurs choisissent sur leur appareil.' : <><strong>Choisissez</strong> une carte.</>}</p>
         </div>
+        {revealed && view.counts && <p>{view.counts.map((n, i) => String.fromCharCode(65 + i) + ' · ' + n).join(' / ')} — sans réponse · {view.omissions}</p>}
         {revealed && <button onClick={() => setScoresAt(view.index)}>Voir le classement</button>}
       </div>
       {q?.audio && <div className="ci-competition-audio"><AudioPlayer key={`${q.id}:${view.turnPlayerId ?? ''}`} src={q.audio} parts={q.audioParts} paused={view.paused || revealed} /></div>}
@@ -118,7 +127,7 @@ function LocalGame({ quiz, settings, colors, shapes, onExit, onNewPart }: { quiz
     {view.phase === 'finished' && <button className="ci-primary ci-competition-restart" onClick={onNewPart ?? reset}>Nouvelle compétition</button>}
   </CompetitionShell>
 }
-function LocalPreparation(props: Parameters<typeof LocalGame>[0]) {
+export function LocalPreparation(props: Parameters<typeof LocalGame>[0]) {
   const [loaded, setLoaded] = useState<Awaited<ReturnType<typeof prepareLocalCompetition>> | null>(null), [error, setError] = useState('')
   useEffect(() => {
     const controller = new AbortController(); let prepared: Awaited<ReturnType<typeof prepareLocalCompetition>> | undefined
@@ -128,7 +137,7 @@ function LocalPreparation(props: Parameters<typeof LocalGame>[0]) {
   if (!loaded) return <CompetitionShell onExit={props.onExit}><main className="ci-container"><h1>Préparer le défi local</h1>{error ? <p role="alert">{error}</p> : <LoadingScreen variant="panel" title="Préparation du défi" description="Vos questions, audios et mascottes arrivent…" />}<p>Une fois prêt, ce défi continue sur cet appareil sans connexion.</p></main></CompetitionShell>
   return <CompetitionArt value={loaded.artwork}><LocalGame {...props} quiz={loaded.quiz} /></CompetitionArt>
 }
-function RemoteGame({ access, onExit }: { access: RoomCapability; onExit: () => void }) {
+export function RemoteGame({ access, onExit }: { access: RoomCapability; onExit: () => void }) {
   const [sample, setSample] = useState<{ view: RoomView; receivedAt: number } | null>(null), [warning, setWarning] = useState(''), [busy, setBusy] = useState(false), [clock, setClock] = useState(() => performance.now())
   const latest = useRef<RoomView | null>(null), view = sample?.view
   const accept = useCallback((next: RoomView) => { if (latest.current && (next.revision < latest.current.revision || next.serverNow < latest.current.serverNow)) return; latest.current = next; setSample({ view: next, receivedAt: performance.now() }); setWarning('') }, [])

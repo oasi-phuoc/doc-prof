@@ -1,3 +1,5 @@
+import { ROOM_FEATURE } from '../figaro/policy'
+import type { ProgrammeQuiz } from '../figaro/room'
 import type { CompetitionQuiz, CompetitionSettings, RoomView } from './core'
 import type { ShapeId } from '../domain/palette'
 import type { CompetitionAvatar } from './avatars'
@@ -58,4 +60,42 @@ const capabilityKey = (role: RoomCapability['role'], code: string) => `clairfle.
 export function saveRoomCapability(value: RoomCapability) { try { sessionStorage.setItem(capabilityKey(value.role, value.code), JSON.stringify(value)) } catch { /* The current page can still use its capability. */ } }
 export function readRoomCapability(role: RoomCapability['role'], code: string): RoomCapability | null {
   try { const value = JSON.parse(sessionStorage.getItem(capabilityKey(role, code)) ?? 'null'); return value && value.role === role && value.code === code && /^[0-9a-f]{64}$/.test(value.token) ? value : null } catch { return null }
+}
+
+// Never send the worksheet credential to the historical fallback, an
+// alternate competition provider or a redirected host.
+function sameFicheService() {
+  const configured = import.meta.env.VITE_FICHES_API_URL?.trim().replace(/\/+$/, '')
+  return Boolean(configured && base() === configured + '/competition')
+}
+
+export async function programmeRoomsAvailable(signal: AbortSignal) {
+  if (!sameFicheService()) return false
+  try {
+    const response = await fetch(base() + '/status', {
+      redirect: 'error', credentials: 'omit', cache: 'no-store',
+      signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
+    })
+    const data = await response.json()
+    return response.ok && data?.available === true && Array.isArray(data.features) && data.features.includes(ROOM_FEATURE)
+  } catch { return false }
+}
+
+export async function createProgrammeRoom(quiz: CompetitionQuiz, settings: CompetitionSettings, programme: ProgrammeQuiz,
+  teacherKey: string, account: string): Promise<RoomReply> {
+  if (!sameFicheService() || !teacherKey.trim() || !account) throw Error('Accès enseignant indisponible.')
+  let response: Response
+  try {
+    response = await fetch(base() + '/rooms/figaro', {
+      method: 'POST', credentials: 'omit', cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(15000),
+      headers: { Authorization: 'Bearer ' + teacherKey.trim(), 'Content-Type': 'application/json', 'X-Clairfle-Account': account },
+      body: JSON.stringify({ quiz: { ...quiz, id: 'classroom' }, programme, settings }),
+    })
+  } catch { throw Error('Connexion interrompue. Le quiz reste disponible au tableau.') }
+  const reply = await response.json().catch(() => null)
+  if (!response.ok || typeof reply?.code !== 'string' || !/^\d{6}$/.test(reply.code) ||
+    typeof reply.token !== 'string' || !/^[0-9a-f]{64}$/.test(reply.token)) {
+    throw Error(typeof reply?.error === 'string' ? reply.error : 'Salle indisponible. Vérifie la connexion et la clé enseignant.')
+  }
+  return reply
 }

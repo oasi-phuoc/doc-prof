@@ -1,7 +1,7 @@
 import { createServer as httpServer } from 'node:http'
 
 /** Local adapter around the real Worker router and room objects, not API stubs. */
-export async function serveCompetition(vite, { port = 5193, origin, teacherKey }) {
+export async function serveCompetition(vite, { port = 5193, origin, teacherKey, verify }) {
   const { handleCompetitionRequest, ClassroomCompetitionRoom } = await vite.ssrLoadModule('/api/fiches/src/competition.ts')
   const records = new Map(), instances = new Map(), alarms = new Map()
   const context = (code) => {
@@ -20,7 +20,7 @@ export async function serveCompetition(vite, { port = 5193, origin, teacherKey }
     try {
       const chunks = []; for await (const chunk of incoming) chunks.push(chunk)
       const request = new Request(`http://127.0.0.1:${port}${incoming.url}`, { method: incoming.method, headers: incoming.headers, ...(!['GET', 'HEAD'].includes(incoming.method) ? { body: Buffer.concat(chunks) } : {}) })
-      const response = await handleCompetitionRequest(request, env)
+      const response = await handleCompetitionRequest(request, env, verify)
       outgoing.writeHead(response.status, Object.fromEntries(response.headers)); outgoing.end(Buffer.from(await response.arrayBuffer()))
     } catch { outgoing.writeHead(500, { 'Content-Type': 'application/json' }); outgoing.end(JSON.stringify({ error: 'Local room adapter failed.' })) }
   })

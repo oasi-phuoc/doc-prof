@@ -1,0 +1,92 @@
+import { useEffect, useState } from 'react'
+import { readAccessPassword } from '@/fiches/password'
+import { PALETTE, defaultShapes } from '../domain/palette'
+import { LocalPreparation, RemoteGame } from '../competition/CompetitionPage'
+import { createProgrammeRoom, programmeRoomsAvailable, saveRoomCapability, type RoomCapability } from '../competition/client'
+import { hasLocalCompetition } from '../competition/storage-key'
+import type { CompetitionQuiz } from '../competition/core'
+import type { ProgrammeQuiz } from './room'
+import { sessionKey } from './current'
+import '../interactive.css'
+
+export type Shared = {
+  scope: string
+  quiz: CompetitionQuiz
+  programme?: ProgrammeQuiz
+  verify: () => Promise<boolean>
+}
+
+const colors = PALETTE.map(c => c.color)
+export default function SharedPage({ copy, exit }: { copy: Shared; exit: () => void }) {
+  const [local, setLocal] = useState(false)
+  const [host, setHost] = useState<RoomCapability>()
+  const [seconds, duration] = useState(0)
+  const [speed, setSpeed] = useState(false)
+  const [credential, setCredential] = useState('')
+  const [busy, pending] = useState(false)
+  const [failure, warn] = useState('')
+  const [service, ready] = useState<boolean>()
+  const { scope, quiz, programme } = copy
+  const active = programme && !!readAccessPassword()
+  useEffect(() => {
+    if (!active) return
+    const controller = new AbortController()
+    void programmeRoomsAvailable(controller.signal).then(ok => { if (!controller.signal.aborted) ready(ok) })
+    return () => controller.abort()
+  }, [active])
+
+  const settings = { enabled: seconds !== 0, seconds: seconds || 30, speedPoints: seconds > 0 && speed,
+    feedbackSeconds: 5, manualReview: true }
+  async function launch(remote: boolean) {
+    if (busy) return
+    pending(true)
+    warn('')
+    try {
+      if (!await copy.verify() || sessionKey() !== scope) { exit(); return }
+      if (!remote) { setCredential(''); setLocal(true); return }
+      const token = readAccessPassword()
+      if (!programme || !token || !credential.trim() || !service) return
+      const { code, token: hostToken } = await createProgrammeRoom(quiz, settings, programme, credential, token)
+      if (sessionKey() !== scope) return
+      const access = { code, token: hostToken, role: 'host' as const, returnTo: '/interactif/figaro' }
+      saveRoomCapability(access)
+      setHost(access)
+    } catch (error) {
+      warn(error instanceof Error && error.message ? error.message : 'Création impossible. Vérifie la connexion et le compte.')
+    } finally { pending(false); setCredential('') }
+  }
+  if (host) return <RemoteGame access={host} onExit={exit} />
+  if (local) return <LocalPreparation quiz={quiz} settings={settings} colors={colors} shapes={defaultShapes} onExit={exit} />
+  return <div className="fg-page"><main className="fg-stack">
+    <div className="fg-row"><h1>Quiz en classe</h1><button disabled={busy} onClick={exit}>Retour au tableau</button></div>
+    <p>{quiz.title} · {quiz.items.length} question(s) · Une mascotte par joueur, sans nom.</p>
+    <section className="fg-panel">
+      <label>Temps par question<select disabled={busy} value={seconds} onChange={e => duration(Number(e.target.value))}>
+        <option value="0">Sans chrono</option>
+        {[15, 30, 60, 90, 120].map(n => <option key={n} value={n}>{n} secondes</option>)}
+      </select></label>
+      {seconds > 0 && <label className="fg-unit"><input type="checkbox" disabled={busy} checked={speed}
+        onChange={e => setSpeed(e.target.checked)} /> Bonus de rapidité</label>}
+      <p>Réponse juste · {seconds > 0 && speed ? '500 à 1 000' : '1 000'} points. L’enseignant décide quand passer à la question suivante.</p>
+    </section>
+    <section className="fg-panel">
+      <h2>Sur les téléphones</h2>
+      {!programme ? <p>Seuls les QCM du programme sans ajout personnel ni fichier joint peuvent rejoindre une salle.</p>
+        : !active ? <p>Reconnecte ton compte pour ouvrir une salle.</p>
+        : service === undefined ? <p role="status">Vérification des salles…</p>
+        : !service ? <p role="status">Salles indisponibles. Garde le même quiz au tableau ou sur cet appareil.</p>
+        : <>
+          <p>Les élèves voient chaque question et ses choix. Ils rejoignent la salle avec un code ou le QR.</p>
+          <label>Clé enseignant<input type="password" autoComplete="off" disabled={busy}
+            value={credential} onChange={e => setCredential(e.target.value)} /></label>
+          <button disabled={!credential.trim() || busy} className="fg-primary" onClick={() => launch(true)}>Créer la salle</button>
+        </>}
+      {failure && <p role="alert">{failure}</p>}
+    </section>
+    <section className="fg-panel">
+      <h2>Sur cet appareil</h2>
+      <p>Passez-vous l’appareil à tour de rôle. Après le chargement, le défi fonctionne hors connexion.</p>
+      <button disabled={busy} onClick={() => launch(false)}>{hasLocalCompetition(quiz.id) ? 'Reprendre le défi local' : 'Préparer le défi local'}</button>
+    </section>
+  </main></div>
+}

@@ -445,7 +445,16 @@ function isResponse(value: unknown): value is Response {
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    if (new URL(request.url).pathname.startsWith('/competition')) return handleCompetitionRequest(request, env)
+    if (new URL(request.url).pathname.startsWith('/competition')) return handleCompetitionRequest(request, env, async token => {
+      if (token.startsWith('cfl_')) {
+        if (!await logistiqueSession(token, env)) return
+        return { account: 'log', domains: [...allowedDomains('log', env)] }
+      }
+      const user = await personalUser(token, env)
+      const account = user?.account ?? accountFromPassword(token, env)
+      if (!account) return
+      return { account, domains: user?.domains ?? [...allowedDomains(account, env)] }
+    })
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: corsHeaders(request) })
     }

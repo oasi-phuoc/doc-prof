@@ -10,7 +10,7 @@ try {
   const origin = 'https://class.example', teacherKey = `test-only-${crypto.randomUUID()}`
   const quiz = { id: 'fixture', title: 'Quiz', items: [{ question: { id: 'q1', prompt: '2 + 2 = ?', images: [], choices: [{ id: 'c0', text: '4' }, { id: 'c1', text: '5' }] }, correctChoiceId: 'c0' }, { question: { id: 'q2', prompt: '3 + 3 = ?', images: [], choices: [{ id: 'c0', text: '6' }, { id: 'c1', text: '7' }] }, correctChoiceId: 'c0' }] }
   const settings = { enabled: true, seconds: 10, feedbackSeconds: 5, speedPoints: true }
-  function harness() {
+  function harness(verify) {
     const objects = new Map(), stores = new Map()
     function instance(code) {
       if (!stores.has(code)) stores.set(code, { data: new Map(), alarm: undefined, get value() { const parts = this.data.get('room-parts')?.parts; return parts ? JSON.parse(Array.from({ length: parts }, (_, i) => this.data.get(`room-${i}`)).join('')) : undefined } })
@@ -18,13 +18,56 @@ try {
       return new ClassroomCompetitionRoom({ storage: { get: async (key) => structuredClone(entry.data.get(key)), put: async (key, value) => { if (typeof key === 'string') entry.data.set(key, structuredClone(value)); else for (const [name, item] of Object.entries(key)) entry.data.set(name, structuredClone(item)) }, deleteAll: async () => { entry.data.clear() }, setAlarm: async (at) => { entry.alarm = at } }, blockConcurrencyWhile: (fn) => fn() })
     }
     const env = { COMPETITION_HOST_KEY: teacherKey, COMPETITION_ORIGINS: origin, COMPETITION_ROOMS: { idFromName: (name) => name, get: (code) => ({ fetch: (request) => { if (!objects.has(code)) objects.set(code, instance(code)); return objects.get(code).fetch(request) } }) } }
-    async function request(path, method = 'GET', data, token, requestOrigin = origin) {
-      const headers = { Origin: requestOrigin, ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(data === undefined ? {} : { 'Content-Type': 'application/json' }) }
-      const response = await handleCompetitionRequest(new Request(`https://api.example/competition${path}`, { method, headers, ...(data === undefined ? {} : { body: JSON.stringify(data) }) }), env)
+    async function request(path, method = 'GET', data, token, requestOrigin = origin, account) {
+      const headers = { Origin: requestOrigin, ...(account ? { 'X-Clairfle-Account': account } : {}), ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(data === undefined ? {} : { 'Content-Type': 'application/json' }) }
+      const response = await handleCompetitionRequest(new Request(`https://api.example/competition${path}`, { method, headers, ...(data === undefined ? {} : { body: JSON.stringify(data) }) }), env, verify)
       return { status: response.status, headers: response.headers, body: await response.json() }
     }
     return { env, stores, objects, request, restart: (code) => objects.set(code, instance(code)) }
   }
+  await test('Figaro vérifie les deux accès, chaque activité et le contenu envoyé à la salle', async () => {
+    const account = 'compte-prive'
+    const h = harness(async token => token === account ? { account: 'full', domains: ['algèbre', 'logistique-eva'] } : undefined)
+    const programme = { domain: 'algèbre', topic: 'comparaison', exerciseTypes: ['nombres-comparer', 'nombres-comparer'] }
+    const create = (source = programme, data = quiz, key = teacherKey, access = account) =>
+      h.request('/rooms/figaro', 'POST', { programme: source, settings, quiz: data }, key, origin, access)
+    assert.ok((await h.request('/status')).body.features.includes('figaro-classroom-v1'))
+    assert.equal((await create(undefined, undefined, 'clé-invalide')).status, 401)
+    assert.equal((await create(undefined, undefined, teacherKey, 'autre')).status, 403)
+    for (const source of [
+      { ...programme, domain: 'français' },
+      { ...programme, domain: 'logistique-eva', topic: 'log-afp-theme-300', exerciseTypes: Array(2).fill('log-afp-307-verification') },
+      { ...programme, topic: 'addition', exerciseTypes: Array(2).fill('addition-ligne') },
+      { ...programme, exerciseTypes: ['nombres-comparer', 'addition-ligne'] },
+      { ...programme, exerciseTypes: ['nombres-comparer'] },
+      { ...programme, extraBlocks: [] },
+    ]) assert.equal((await create(source)).status, 403)
+    const files = structuredClone(quiz)
+    files.items[0].question.images = [origin + '/media/privé']
+    assert.equal((await create(undefined, files)).status, 403)
+    const { status, body } = await create()
+    assert.equal(status, 201)
+    const { code, token } = body
+    const saved = JSON.stringify(h.stores.get(code).value)
+    assert.doesNotMatch(saved, /compte-prive|nombres-comparer|fixture|Quiz/)
+    const url = '/rooms/' + code
+    const a = (await h.request(url + '/join', 'POST', { avatarId: 'panda' })).body
+    await h.request(url + '/join', 'POST', { avatarId: 'fox' })
+    const command = (action, phase) => h.request(url + '/host', 'POST', { action, phase, index: 0 }, token)
+    await command('start', 'lobby')
+    const vote = await h.request(url + '/answer', 'POST', { questionId: 'q1', choiceId: 'c0' }, a.token)
+    assert.doesNotMatch(JSON.stringify(vote.body), /counts|summary|correctChoiceId|omissions/)
+    const close = await command('next', 'question')
+    assert.deepEqual(close.body.view.counts, [1, 0])
+    assert.equal(close.body.view.omissions, 1)
+    assert.equal(close.body.view.deadline, undefined)
+    h.restart(code)
+    const back = (await h.request(url, 'GET', undefined, a.token)).body.view
+    assert.equal(back.self.points, 1000)
+    assert.equal(back.self.answered, true)
+    const finished = await command('finish', 'correction')
+    assert.deepEqual(finished.body.view.summary, [{ correct: 1, incorrect: 0, skipped: 1 }])
+  })
   async function room() {
     const h = harness(), created = await h.request('/rooms', 'POST', { quiz, settings }, teacherKey)
     assert.equal(created.status, 201)

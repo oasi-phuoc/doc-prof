@@ -9,10 +9,12 @@ import { Mascot, Match } from './Match'
 import { Editor } from './Editor'
 import { subject as gameSubject } from './policy'
 import type { Reference, WorksheetCopy } from './worksheet'
+import type { Shared } from './Shared'
 import type { BankCopy } from './programmes'
 import { checkpoint, checkpointKey, loadCheckpoint, saveCheckpoint, resumeGame, type Checkpoint, type Decision, type ResumeSource } from './checkpoint'
 import './figaro.css'
 
+const SharedPage = lazy(() => import('./Shared'))
 const Workshop = lazy(() => import('./Workshop'))
 const MediaGate = lazy(() => import('./MediaGate'))
 const BankPicker = lazy(() => import('./BankPicker'))
@@ -114,8 +116,11 @@ export default function FigaroPage() {
   const scope = sessionKey()
   const ok = path === '/interactif/figaro' && !location.search && !location.hash &&
     domainsForAccount(readAccessAccount()).some(gameSubject)
+  const [shared, share] = useState<Shared>()
+  const active = ok && shared?.scope === scope ? shared : undefined
+  if (shared && !active) share(undefined)
   const last = useRef<{ x: number; y: number; at: number } | undefined>(undefined)
-  return <div className="fg-page" onClickCapture={event => {
+  return <><div className="fg-page" hidden={!!active} onClickCapture={event => {
     // Une réponse peut laisser une action ou « Suivant » sous le pointeur.
     // Le second clic physique n'engage jamais cette nouvelle commande.
     if (!event.detail || !(event.target instanceof Element) || !event.target.closest('.fg-turn button')) return
@@ -128,14 +133,18 @@ export default function FigaroPage() {
     }
   }}>
     <header><nav><b>ClairFLE</b><span>Essai Figaro</span><a href="/">Accueil</a></nav></header>
-    <main>{ok ? <Pilot key={scope} scope={scope} chapters={chapters} /> : <>
+    <main>{ok ? <Pilot key={scope} scope={scope} share={share} chapters={chapters} /> : <>
       <h1>Jeu indisponible</h1><p>Cette sélection n’est pas accessible.</p>
       <a href={chapters.length ? '/interactif/figaro' : '/'}>Retour</a>
     </>}</main>
   </div>
+    {active && <Suspense fallback={<p role="status">Ouverture du quiz en classe…</p>}>
+      <SharedPage copy={active} exit={() => share(undefined)} />
+    </Suspense>}
+  </>
 }
 
-function Pilot({ chapters, scope }: { chapters: Chapter[]; scope: string }) {
+function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string; share: (copy: Shared) => void }) {
   const [handoff] = useState(() => currentCopy(scope))
   useEffect(() => { clearCurrent() }, [])
   const [screen, setScreen] = useState<'home' | 'theme' | 'fiche' | 'create' | 'prepare' | 'editor' | 'modify' | 'bank' | 'bankModify' | 'workshop'>(handoff ? 'prepare' : 'home')
@@ -143,6 +152,7 @@ function Pilot({ chapters, scope }: { chapters: Chapter[]; scope: string }) {
   const [kind, setKind] = useState<Kind>(handoff ? 'quiz' : 'figaro')
   const [draft, setDraft] = useState<Draft | undefined>(handoff)
   const [candidate, preview] = useState<Draft>()
+  const [shareError, setShareError] = useState('')
   const [drawFailed, rejectDraw] = useState(false)
   const [run, setRun] = useState<{ copy: Draft; game: Game; restored?: Game; checkpoint?: Checkpoint }>()
   const storageKey = checkpointKey(scope)
@@ -168,6 +178,7 @@ function Pilot({ chapters, scope }: { chapters: Chapter[]; scope: string }) {
     } else if (additions.length && (screen !== 'modify' || next.chapter !== draft?.chapter) &&
       !confirm('Remplacer la préparation et ses questions ajoutées ?')) return
     setDraft(next)
+    setShareError('')
     rejectDraw(false)
     confirmSelection(false)
     if (next.source || next.bank) setKind('quiz')
@@ -267,6 +278,17 @@ function Pilot({ chapters, scope }: { chapters: Chapter[]; scope: string }) {
       } catch { storageFailure() }
     }
     setRun({ copy, game, checkpoint: data })
+  })
+  const openShared = (copy: Draft) => guarded(async () => {
+    setShareError('')
+    if (!await verify(copy)) return
+    const { sharedQuiz, publishedSelection } = await import('./room')
+    if (sessionKey() !== scope) throw Error()
+    try {
+      const quiz = sharedQuiz(scope, copy.chapter.domain, copy.questions, location.origin)
+      const programme = copy.modified ? undefined : publishedSelection(copy.bank, copy.questions)
+      share({ scope, quiz, programme, verify: () => verify(copy) })
+    } catch { setShareError('Ce support est réservé au tableau. La sélection reste inchangée.') }
   })
   const redraw = (previous: Draft) => guarded(async () => {
     rejectDraw(false)
@@ -471,6 +493,11 @@ function Pilot({ chapters, scope }: { chapters: Chapter[]; scope: string }) {
         <button disabled={listening || !sizes.length || missing >= 0} aria-pressed={kind === 'figaro'} onClick={() => setKind('figaro')}><Icon name="mascot" />
           <span>Figaro<small>{solo ? 'Défie le dragon.' : 'Unissez vos forces contre le dragon.'}</small></span></button>
       </div>
+      {!solo && kind === 'quiz' && !listening && !pq && (draft.bank || draft.source || draft.origin === 'create') &&
+        (count > 100 ? <p>Pour les téléphones ou le défi local, limite la sélection à 100 questions.</p>
+          : <><button disabled={checking || Boolean(issues.length && !confirmed)} onClick={() => openShared(draft)}>
+            Sur les téléphones ou en défi local</button>
+            {shareError && <p role="alert">{shareError}</p>}</>)}
       <div className="fg-row">
         <button onClick={home}>Retour</button>
         <span>{kind === 'figaro' && (count < 3 ? 'Entraînement sans combat' : 'Manches · ' + sizes.join(' + '))}</span>
