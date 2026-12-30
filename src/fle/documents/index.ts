@@ -112,7 +112,11 @@ const supplements:Record<string,Support[]> = {
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)
 const assignments:Record<string,Assignment[]>={salutations:greetings,metiers:occupations,...introductions,...descriptionTasks,...timeTasks,...invitationTasks,...homeTasks,...correspondenceTasks}
-const additions=(unit:string)=>[...writingList(unit),...(assignments[unit] ?? [])]
+// Séparer les réponses écrites pour la leçon des anciens renvois au TCF.
+export function dedicatedReplies(unit:string):readonly Assignment[] {
+  return assignments[unit] ?? []
+}
+const additions=(unit:string)=>[...writingList(unit),...dedicatedReplies(unit)]
 export function extraReading(unit:string,index:number) {
   const offset=index-(readingBank(unit) ?? scenarios(unit)).length
   return offset<0 ? undefined : readingList(unit)[offset]

@@ -10,7 +10,7 @@ const { fleTypes } = get('catalog')
 const { fleMenu } = get('activity-menu')
 const { defaultPage } = load(root + '/src/math/catalog')
 const { comprehensionPicks } = load(root + '/src/components/generator/fle-selection')
-const { labels, writtenChoices } = get('documents')
+const { labels, writtenChoices, dedicatedReplies } = get('documents')
 const { chapter } = get('dossier/parcours')
 const { lessonB1 } = get('b1/programme')
 const { documentsFor } = get('co/media')
@@ -67,6 +67,7 @@ for (const type of fleTypes) {
   data.push({
     level, unit, label: chapter(unit)?.title ?? lessonB1(unit)?.title ?? missionsById[ready[unit]?.[0]]?.theme ?? unit,
     ce: count(read, Object.keys(labels)), co, pe: count(write, ['situation', 'mail', 'sms']),
+    replies: count(dedicatedReplies(unit), ['mail', 'sms']),
     peArt, po1: games.length, goals: goals.size, po2: stories.length, poArt,
     coScenes: listeningScenes.filter(x => priorities.has(x.code)).length,
   })

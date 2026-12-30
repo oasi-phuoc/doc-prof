@@ -167,7 +167,7 @@ brief = [
         total,
         deficit(lessons, "pe"),
         "Sujets",
-        "Dix situations, dix réponses à un courriel et dix réponses à un message.",
+        "Dix situations, dix courriels et dix messages, emprunts compris. La feuille Correspondance distingue les sujets propres à la leçon.",
     ],
     [
         "Production écrite · images",
@@ -331,6 +331,26 @@ for k, name in [
         ],
     )
     color(s, range(3, 3 + len(cats)))
+specific = ready(lessons, "replies")
+s = make(
+    "Correspondance",
+    "Production écrite   /   Répondre à un courriel ou à un message",
+    f"{specific} leçons sur {total} ont au moins dix sujets de chaque type hors emprunts. Les deux niveaux d’un sujet comptent une fois. Les emprunts TCF restent accessibles dans le menu.",
+    [
+        "Niveau", "Leçon", "Courriels propres", "Messages propres", "Courriels TCF", "Messages TCF",
+        "Courriels propres à ajouter", "Messages propres à ajouter", "Code",
+    ],
+    [13, 43, 19, 19, 18, 18, 23, 23, 27],
+    [
+        [
+            x["level"], x["label"], *x["replies"],
+            *(available - own for available, own in zip(x["pe"][1:], x["replies"], strict=True)),
+            *(max(10 - n, 0) for n in x["replies"]), x["unit"],
+        ]
+        for x in lessons
+    ],
+)
+color(s, [7, 8])
 s = make(
     "Oral par leçon",
     "Cartes, récits et dialogues   /   Contenus disponibles",

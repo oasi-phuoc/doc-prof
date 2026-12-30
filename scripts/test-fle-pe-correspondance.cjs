@@ -26,7 +26,7 @@ for (const [keys, titles] of [
   [['a2-l03','visiteA2','demenagementA2','a2-l04'], ['Déménagement samedi', 'Je viens habiter dans ta ville !', 'Le logement', 'L’anniversaire', 'Chat']],
   [['sejourA2','banqueA2','forfaitA2'], ['Je viens habiter dans ta ville !', 'Invitation', 'Présentation', 'Le voyage']],
   [['reportageA2','a2-l05'], ['Fête de la musique', 'Jeu sur Instagram', 'Musée', 'La fête de la ville', 'Au théâtre', 'Les nouvelles', 'Concert']],
-  [['piqueNiqueA2', 'a2-l06', 'salsaA2'], [
+  [['piqueNiqueA2', 'a2-l06', 'salsaA2', 'a2-l07', 'preparatifsA2', 'a2-l08'], [
     'Invitation', 'Invitation', 'Invitation', 'Invitation', 'Fête de la musique', 'Invitation', 'Concert', 'Pique-nique',
     'Mariage', 'Présentation', 'Le Nouvel An', 'Le repas entre amis', 'L’anniversaire', 'La soirée jeux',
     'La sortie avec les enfants', 'La fête de départ', 'Invitation', 'Le sport', 'Mariage', 'La fête de la ville',
@@ -69,8 +69,7 @@ for (const unit of [...units, ...a2]) {
         assert.ok(key.includes(model) && !key.includes(row[advanced ? 4 : 6]), label)
       }
     })
-    const minimum = !shopping.includes(unit) ? 10 : (format === 'mail' ? 9 : 7)
-    assert.ok(titles.size >= minimum, unit + ' · ' + format)
+    assert.ok(titles.size >= 10, unit + ' · ' + format)
   }
 }
 console.log(units.length, 'sous-thèmes A1,', a2.length, 'sous-thèmes A2,', prompts.size, 'versions avec corrigé')
