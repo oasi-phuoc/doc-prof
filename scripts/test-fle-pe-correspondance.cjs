@@ -12,6 +12,7 @@ const units = [
   'a1-l12', 'viennoiseries', 'patisseries', 'recette',
   'monCorps', 'monVisage', 'a1-l13', 'consultation', 'symptomes', 'soignants', 'centres',
   'a1-l14', 'medicaments', 'soins', 'blessures', 'garde',
+  'a1-l15', 'itineraire', 'lieuxVille',
 ]
 const prompts = new Set(), models = new Set()
 for (const unit of units) {

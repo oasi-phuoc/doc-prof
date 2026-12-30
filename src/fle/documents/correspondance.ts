@@ -5,6 +5,7 @@ import { boulangerieTasks } from './boulangerie'
 import { bodyTasks } from './corps'
 import { healthTasks } from './sante'
 import { pharmacyTasks } from './pharmacie'
+import { cityTasks } from './ville'
 import { workplaceTasks } from './travail'
 import { dailyTasks } from './journee'
 import { schoolTasks } from './ecole'
@@ -21,6 +22,7 @@ export const correspondenceTasks:Record<string,Assignment[]>={
   ...bodyTasks,
   ...healthTasks,
   ...pharmacyTasks,
+  ...cityTasks,
   'a1-l06':[
     {genre:'mail',from:'Le bureau de la résidence',row:[
       'La remise des clés',
