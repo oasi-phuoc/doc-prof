@@ -46,6 +46,7 @@
 .gs-audio-instruction { white-space:pre-line; }
 .gs-scenes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3mm; }
 .fle-activity .gs-scenes img { height:47mm; object-fit:contain; }
+.doc-header ~ .fle-sheet-content .gs-scenes img { height:39mm; }
 .fle-scenario[data-unit="salutations"] .fd-note.fd-text { gap:4mm; align-items:center; }
 .fle-scenario[data-unit="salutations"] img.fd-reading-scene { width:39%; height:auto; max-height:88mm; }
 .gs-speakers { display:grid; grid-template-columns:auto 1em 1fr; gap:1mm; align-items:baseline; }

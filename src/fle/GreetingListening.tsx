@@ -1,7 +1,7 @@
 import { listeningSet } from './salutations-bank'
 
-export function GreetingListening({seed,unit,correction}:{seed?:number,unit?:string,correction:boolean}) {
-  const {clips,pictures}=listeningSet(seed,unit)
+export function GreetingListening({seed,unit,correction,revision}:{seed?:number,unit?:string,correction:boolean,revision?:1}) {
+  const {clips,pictures}=listeningSet(seed,unit,revision)
   return <>
     <p className="fle-instruction gs-audio-instruction"><b>Écoutez</b> et notez le numéro sous la bonne image.</p>
     <div className="gs-scenes">{pictures.map((art,i)=>{

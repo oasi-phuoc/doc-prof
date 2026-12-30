@@ -9,7 +9,12 @@ const { documentPool } = load(root + '/src/fle/co/document')
 const { scripts } = load(root + '/src/fle/co/banque')
 const bySource=new Map(Object.values(scripts).flat().filter(s=>s.src).map(s=>[s.src,s]))
 const { audioGroup } = load(root + '/src/fle/vocabulaire/groupe')
-const { listeningSet } = load(root + '/src/fle/listening-set')
+const { listeningSet, priorityScenes, listeningScenes } = load(root + '/src/fle/listening-set')
+const { sceneTopics } = load(root + '/src/fle/co/scenes-missions')
+const { listeningCode, Listening } = load(root + '/src/fle/co/Listening')
+const { redrawDossier } = load(root + '/src/fle/dossier/worksheet')
+const { createElement } = require('react')
+const { renderToStaticMarkup } = require('react-dom/server')
 const { selectedFlePages, comprehensionPicks, selectionFor } = load(root + '/src/components/generator/fle-selection')
 const { defaultPage } = load(root + '/src/math/catalog')
 const { buildWorksheets } = load(root + '/src/math/generate')
@@ -43,6 +48,7 @@ for (const activity of fleTypes) {
   assert.deepEqual(pages.map(p=>selectionFor(domain,p).current.id),['CO','CO2'],unit)
   const sheets=buildWorksheets(pages,42)
   assert.deepEqual(sheets.map(p=>p.items[0].flePage.dossier.options.coMode),['document','scenes'],unit)
+  assert.equal(sheets[1].items[0].flePage.dossier.options.sceneRevision,1,unit)
   const bank=documentsFor(unit)
   assert.ok(bank.every(d=>d && formats.includes(d.genre)),unit)
   assert.equal(new Set(bank.map(d=>d.src)).size,bank.length,unit)
@@ -80,7 +86,7 @@ for (const activity of fleTypes) {
     for(const t of tracks)assert.ok(existsSync(root+'/public'+t),t)
   }
   for (let seed=0;seed<12;seed++){
-    const {clips,pictures,selection}=listeningSet(seed,unit)
+    const {clips,pictures,selection}=listeningSet(seed,unit,1)
     const {tracks}=audioGroup(selection)
     assert.equal(new Set(pictures).size,6)
     assert.equal(new Set(clips.map(c=>c.src)).size,4)
@@ -112,3 +118,51 @@ for (const format of formats) {
   console.log(format,coverage.filter(row=>row[format]>0).length,'sous-thèmes couverts, dont',
     coverage.filter(row=>row[format]>=10).length,'avec au moins 10 documents')
 }
+
+
+// Les mêmes graines doivent rouvrir les mêmes pistes sur les fiches existantes.
+for(const [unit,qr] of Object.entries({
+  salutations:'35-112-110-49',metiers:'110-43-202-138','a1-l03':'125-43-202-134',
+  'a1-l05':'61-105-138-110','fle-b1-l09':'42-108-0-133',
+})){
+  const old={part:'CO',coMode:'scenes',draw:111}
+  assert.equal(listeningCode(unit,old),'scenes.'+qr,unit)
+  const next=redrawDossier(old,80,1,undefined,unit)
+  assert.equal(next.sceneRevision,1)
+  assert.equal(listeningCode(unit,next),listeningSet(112,unit,1).selection)
+  if(!sceneTopics[unit])assert.deepEqual(listeningSet(111,unit,1),listeningSet(111,unit))
+}
+assert.equal(new Set(listeningScenes.map(s=>s.code)).size,listeningScenes.length)
+for(const clip of listeningScenes)for(const file of [clip.src,clip.image])assert.ok(existsSync(root+'/public'+file),file)
+for(const [unit,{focus}] of Object.entries(sceneTopics)){
+  const ids=priorityScenes(unit), available=new Set(ids), heard=new Set()
+  assert.ok(available.size>=10,unit)
+  assert.equal(ids.length,available.size,unit)
+  for(let draw=0;draw<200;draw++){
+    const {clips,pictures,selection}=listeningSet(draw,unit,1)
+    assert.equal(new Set(pictures).size,6,unit)
+    assert.equal(new Set(clips.map(c=>c.group)).size,4,unit)
+    assert.ok(clips.filter(c=>focus.includes(c.code)).length>=2,unit)
+    const options={part:'CO',coMode:'scenes',draw,sceneRevision:1}
+    assert.equal(listeningCode(unit,options),selection)
+    const {tracks}=audioGroup(selection)
+    for(const clip of clips){
+      heard.add(clip.code)
+      assert.equal(tracks.filter(s=>s===clip.src).length,2,unit)
+    }
+    if(draw===0){
+      for(const correction of [true,false]){
+        const html=renderToStaticMarkup(createElement(Listening,{face:{unit,options},correction}))
+        const figures=html.match(/<figure>.*?<\/figure>/g)
+        assert.equal(figures.length,6,unit)
+        for(const [i,image] of pictures.entries()){
+          const n=clips.findIndex(c=>c.image===image)
+          assert.ok(figures[i].includes(image))
+          assert.ok(figures[i].includes(correction ? n<0 ? 'Sans numéro' : 'Dialogue '+(n+1) : 'N° ………'))
+        }
+      }
+    }
+  }
+  assert.deepEqual(heard,available,unit)
+}
+console.log('Tirages thématiques, images, anciens QR et corrigés vérifiés sur',Object.keys(sceneTopics).length,'sous-thèmes.')

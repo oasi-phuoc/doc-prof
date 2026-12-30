@@ -33,7 +33,7 @@ L’enseignant sélectionne **FLE A1 → Faire connaissance → Les nationalité
 
 **Imprévus** · B oublie le français, A demande une publication sans prénom ou B mélange les portraits de Nino et Sofia. Ne donner qu’une variante. Accepter une nouvelle demande de vérification si le doute subsiste.
 
-**Médias** · Quatre scènes de classe, trois portraits de rôle et un transfert au club ont été générés séparément. La fiche à bord orange permet de suivre l’action. Les quatre images de pays sont reprises du lexique. L’enregistrement à deux voix reste à terminer. Conserver les prises existantes avant toute nouvelle synthèse.
+**Médias** · Quatre scènes de classe, trois portraits de rôle et un transfert au club ont été générés séparément. La fiche à bord orange permet de suivre l’action. Les quatre images de pays sont reprises du lexique. L’enregistrement provisoire à deux voix est accessible par le QR de la fiche. Conserver les prises existantes avant toute nouvelle synthèse.
 
 **Points d’entrée** · Le contenu, les deux séances et le script se trouvent dans [portraits.ts](../../src/fle/fide/nationalites/portraits.ts). L’ordre des feuilles et les références du guide sont calculés dans [workshop.ts](../../src/fle/fide/workshop.ts). Déclarer les parcours dans [parcours.ts](../../src/fle/fide/parcours.ts) et [catalogue.ts](../../src/fle/fide/catalogue.ts). Ajouter les variantes dans [imprevus.ts](../../src/fle/fide/imprevus.ts) et leur intitulé initial dans [variants.ts](../../src/fle/fide/variants.ts). Retirer uniquement la tâche publiée des propositions. Vérifier la ligne correspondante dans le catalogue.
 
@@ -74,4 +74,4 @@ Les cinq missions sont accessibles dans le générateur. Les liens du tableau do
 - Dans le générateur, sélectionner **Les nationalités**, puis **Mise en situation**. Les cinq titres du tableau doivent apparaître dans cet ordre. Sélectionner les cinq crée cinq onglets.
 - Pour chaque mission, vérifier les trois modes avec des imprévus différents. Les feuilles 2 et 10 reprennent les mêmes objectifs. L’observateur conserve le volet de la feuille 9. Le corrigé et le guide suivent l’imprévu retenu.
 - Vérifier les 10 pages élève, les 10 pages de correction et les 3 pages de guide. Le contrôle des cinq missions dans les trois modes couvre 345 pages. La carte de la feuille 6 doit garder A en Suisse, B en Italie et les trois champs à droite.
-- Relancer `node scripts/test-fle-menu-situations.cjs` pour contrôler les menus, les renvois, les visuels et les corrigés. Les dialogues sont disponibles en texte pour une lecture à deux voix. Les enregistrements ne sont pas encore disponibles dans ces parcours.
+- Relancer `node scripts/test-fle-menu-situations.cjs` pour contrôler les menus, les renvois, les visuels et les corrigés. Les dialogues sont disponibles en texte pour une lecture à deux voix. Les cinq parcours proposent aussi une piste provisoire à remplacer lors de la production audio définitive.
