@@ -38,7 +38,7 @@ export type Options = {
   fide?: import('../fide/catalogue').Parcours
   fideTwist?:number
   fideSupport?:import('../fide/parcours').Accompagnement
-  grammarRevision?: 1
+  grammarRevision?: 1 | 2
   greeting?: GreetingPage
   // Clé historique des quatre formats de conjugaison. Le sous-thème détermine le verbe.
   etre?: EtreFormat
@@ -68,7 +68,7 @@ export const originLabels = {
 
 export function stepTitle(step: Step & {options?:Options,unit?:string}) {
   if (step.options?.context) return contextTitle(step.options.context) ?? parts.grammaire
-  if (step.notion && step.unit) return notions(step.unit).find(n=>n.id===step.notion)?.title ?? parts.theorie
+  if (step.notion && step.unit) return notions(step.unit,step.notion).find(n=>n.id===step.notion)?.title ?? parts.theorie
   if (step.options?.origin) return originLabels[step.options.origin]
   if (step.options?.etre) return verbLabel(step.options.etre,step.unit)
   if (step.options?.greeting) return greetingPages.find(([key])=>key===step.options!.greeting)![1]
@@ -150,7 +150,7 @@ export function dossierActivity(topic: string, id: string) {
   if (topic === 'fle-a2-l04' && (id === 'gram-parcours-lettre-recommandee-a2' || id === 'gram-ex-a-la-poste-vocab-illustre')) {
     return fleActivity(topic + '-sejourA2Words')
   }
-  if (topic === 'fle-a1-l01' && id === 'gram-ex-a6-prov-pays') return fleActivity(topic + '-nationalites-words')
+  if (topic === 'fle-a1-l01' && ['gram-ex-a6-prov-pays','gram-ex-a3-nat-pluriel'].includes(id)) return fleActivity(topic + '-nationalites-words')
   if (topic === 'fle-a1-l21' && id.startsWith('gram-') && id.includes('f5-')) return fleActivity(topic+'-descriptionLieuWords')
   if (topic === 'fle-a1-l03') return fleActivity('fle-a1-l03-a1-l03Words')
   if (topic === 'fle-a1-l04') return fleActivity('fle-a1-l04-a1-l04Words')

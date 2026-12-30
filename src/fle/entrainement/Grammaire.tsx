@@ -6,7 +6,7 @@ import { GoodForm } from '../grammaire/GoodForm'
 import { Choices } from '../grammaire/Choices'
 import type { Lesson } from '../dossier/debut'
 import { ordered } from '../dossier/worksheet'
-import { situationBanks } from '../grammaire/banks'
+import { situationBank } from '../grammaire/banks'
 import type { SituationBank } from '../grammaire/model'
 import { grammarRange, grammarStart, type GrammarBatch } from '../grammaire/questions'
 import { objectives } from './plan'
@@ -32,9 +32,9 @@ export function trainingCases(bank: SituationBank, draw: number, id: number, qua
   return Array.from({length:Math.min(value,cases.length)},(_,i)=>cases[(start+i)%cases.length])
 }
 
-export function Grammar({id, correction, draw, hints, chapter, unit, revision,quantity,batch,start,practice}: ExerciseProps & {practice?:Picked,chapter:Lesson,unit:string,revision?:1,quantity?:number,batch?:GrammarBatch,start?:number}) {
+export function Grammar({id, correction, draw, hints, chapter, unit, revision,quantity,batch,start,practice}: ExerciseProps & {practice?:Picked,chapter:Lesson,unit:string,revision?:1|2,quantity?:number,batch?:GrammarBatch,start?:number}) {
   const { changes: models } = objectives.get(unit)!
-  const bank = revision && situationBanks.get(unit)
+  const bank = revision && situationBank(unit,revision)
   const offset = batch?.offset ?? 0
   const cases = bank && (practice?situationPractice(bank,id,draw,quantity,start).select(practice):trainingCases(bank,draw,id,quantity,start)).slice(offset,batch && offset+batch.length)
   const changes = cases ? cases.map(c => [c.source, c.change, c.full]) : ordered(models,draw).slice(0,id===10 ? quantity : undefined)

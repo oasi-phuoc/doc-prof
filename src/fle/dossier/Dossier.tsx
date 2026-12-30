@@ -35,7 +35,7 @@ import { comprehension, groupUrl } from '../vocabulaire/groupe'
 import { Ecoute } from './Ecoute'
 import { DossierScene } from '../a2/DossierScene'
 import { PersonalGrammar } from './PersonalGrammar'
-import { lessonSituations, situationBanks } from '../grammaire/banks'
+import { lessonSituations, situationBank } from '../grammaire/banks'
 import { IdentityVerbs } from '../grammaire/ExercicesIdentite'
 import { Practice } from '../grammaire/Practice'
 import './dossier.css'
@@ -73,7 +73,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   const play = part === 'PO' ? rolePlay(lesson,face) : undefined
   const { draw } = options
   const bank = face.verb ? lessonSituations(unit === 'nationalites' ? 'fle-a1-l01-1' : 'fle-a1-l01-2')
-    : options.grammarRevision && situationBanks.get(unit)
+    : options.grammarRevision && situationBank(unit,options.grammarRevision)
   const words = options.words?.length ? options.words.map(w=>illustratedCard(unit==='descriptionLieu' ? refreshPosition(w) : w)) : vocabulary(lesson, unit)
   const name = unit === 'salutations' ? 'Les salutations' : first?.title ?? lesson.title
   const key = correction && ['vocabulaire','grammaire','CO','CE','PO','PE'].includes(part)
@@ -87,7 +87,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
     </article>
   }
   if(part==='theorie' && face.notion) {
-    const page=notions(unit).find(n=>n.id===face.notion)
+    const page=notions(unit,face.notion).find(n=>n.id===face.notion)
     if(page) return frame(<NotionPage page={page}/>)
   }
   if (options.origin) return frame(<Origine practice={options.practice} mode={options.origin} seed={draw ?? 0} batch={face.grammarBatch} correction={correction}/>)

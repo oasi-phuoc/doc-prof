@@ -82,8 +82,9 @@ export function trainingPlan(words: Word[], training: Training, unit?:string): S
       const tasks = active.filter(t => batch < t.count).map(({id}) => ({id,batch}))
       for (let i = 0; i < tasks.length;) {
         // Ne pas mettre sur la même page les deux sens d’une transformation,
-        // ni une dictée et sa liste de mots.
-        const separate = (part==='grammaire' && unit==='identite') ||
+        // ni une dictée et sa liste de mots. La remise en ordre demande
+        // à elle seule une feuille entière avec les sept phrases par défaut.
+        const separate = (part==='grammaire' && (unit==='identite' || tasks[i].id===6)) ||
           (part === 'vocabulaire' && [31,32,33,34,43,44,45,48].includes(tasks[i].id))
         const length = separate ? 1 : 2
         sessions.push({stage, tasks:tasks.slice(i,i+length)})

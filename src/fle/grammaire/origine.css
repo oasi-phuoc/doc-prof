@@ -1,7 +1,7 @@
 .fo-countries, .fo-profiles {
   display:grid;
   gap:3mm;
-  font-size:13pt;
+  font-size:14pt;
 }
 .fo-countries > section, .fo-profiles > section { break-inside:avoid; }
 .fo-countries > section {

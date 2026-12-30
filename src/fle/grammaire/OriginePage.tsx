@@ -22,6 +22,7 @@ export function Origine({mode,seed,batch,correction,practice}:{
       <p>Féminin avec « la »　<b>de</b> Suisse.</p>
       <p>Masculin avec « le »　<b>du</b> Portugal.</p>
       <p>Devant une voyelle, je dis <b>d’</b>Italie.</p>
+      <p>Un lieu garde parfois son article. Je viens <b>de la</b> gare.</p>
     </div>
   </div>
   const {offset=0,length=originRange(undefined,mode).value}=batch ?? {}

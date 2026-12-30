@@ -1064,7 +1064,7 @@ test('La description · ordre, images, sélection indépendante des sept notions
   const expected={
     descriptionLieu:['identifier','presence','situer'],
     portrait:['apparence','cheveux'],
-    caractere:['qualite','avoir-qualite'],
+    caractere:['qualite','accord-qualite'],
   }
   assert.deepEqual(subthemes[topic],Object.keys(expected))
   assert.deepEqual([...new Set(fleTypes.filter(t=>t.topic===topic).map(unitFor))].filter(id=>id in expected),Object.keys(expected))

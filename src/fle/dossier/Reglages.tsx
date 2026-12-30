@@ -375,9 +375,9 @@ export function Reglages({ lesson, unit, options, update, peer, picker }: {
   }
   return <>
     {!training && part==='grammaire' && <PracticeSettings unit={unit} quantity={options.practiceQuantity}
-      update={practiceQuantity=>update({...options,practiceQuantity,grammarRevision:1})}/>}
+      update={practiceQuantity=>update({...options,practiceQuantity,grammarRevision:options.grammarRevision ?? 1})}/>}
     {training && <TrainingSettings picker={picker} unit={unit} draw={options.draw} training={{...training,peer}} words={options.words ?? vocabulary(lesson,unit)}
-      update={patch=>update({...options,...(training.subject==='grammaire' && {grammarRevision:1}),training:{...training,...patch}})}/>}
+      update={patch=>update({...options,...(training.subject==='grammaire' && {grammarRevision:options.grammarRevision ?? 1}),training:{...training,...patch}})}/>}
     {(part==='all' || part==='PO' && !options.poMode) && (unit==='salutations' || oralArt(unit)) &&
       <CardOptions lesson={lesson} unit={unit} options={options}/>}
     {audio && <>

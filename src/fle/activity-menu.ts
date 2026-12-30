@@ -138,6 +138,9 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   for (const entry of lessonSupplements(topic)) {
     if (unitFor(dossierActivity(topic,entry.type.id) ?? anchor) !== unit) continue
     const {category,notion,type,label} = entry
+    // G053 travaille maintenant l’accord sur le matériel du bureau. Seul
+    // un document déjà enregistré à cet emplacement garde les nationalités.
+    if (topic==='fle-a1-l09' && type.id==='gram-ex-a3-nat-pluriel' && block.exerciseType!==type.id) continue
     const section = category === 'Grammaire'
       ? (lesson === 'B1' ? notion : lesson.sheets.find(s => s.id === notion)?.titre ?? notion)
       : category === 'Vocabulaire' ? 'Exercices' : situations
@@ -185,7 +188,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   if (plan(lesson,unit,{part:'vocabulaire'}).some(s => s.application)) {
     add('application','Application en situation',situationCategory,'Application du vocabulaire',{part:'vocabulaire',view:'application'})
   }
-  const lessons=notions(unit)
+  const lessons=notions(unit,block.fleDossier?.notion ?? block.fleDossier?.step?.notion)
   if (lessons.length) {
     for(const [i,n] of lessons.entries()) add(i?'theorie-'+n.id:'theorie',n.title,'Grammaire',heading,{part:'theorie',notion:n.id})
   } else add('theorie',verb ? 'Le masculin et le féminin' : parts.theorie,'Grammaire',heading,{part:'theorie',...grammarVersion(unit)})

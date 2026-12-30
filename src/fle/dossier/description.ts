@@ -19,7 +19,7 @@ export const descriptionLessons:Record<'descriptionLieu'|'caractere',Lesson>={
     model:'Il y a un sac. Il est sous la table. La table est devant la fenêtre.',
   },
   caractere:{
-    title:'Le caractère', heading:'Le caractère avec être et avoir',
+    title:'Le caractère', heading:'Le caractère avec être et un adjectif',
     goal:'Je peux décrire le caractère d’une personne.',
     situation:'Vous cherchez un camarade pour travailler à deux. Vous expliquez votre choix.',
     material:'Faire jouer deux façons d’attendre son tour. Partir des actions, sans juger les élèves.',
@@ -30,7 +30,7 @@ export const descriptionLessons:Record<'descriptionLieu'|'caractere',Lesson>={
     roles:['Vous cherchez un partenaire pour lire. Expliquez que vous avez besoin de temps.','Présentez une personne patiente. Donnez un exemple de ce qu’elle fait.'],
     example:'Lina est patiente. Elle attend quand je cherche un mot.',
     dialogue:['Avec qui veux-tu lire ?','Avec Lina.','Pourquoi ?','Elle est patiente. Elle me laisse le temps de lire.','Oui, elle a beaucoup de patience.'],
-    check:['Je nomme une qualité.','Je choisis entre être et avoir.','Je donne un exemple pour expliquer mon choix.'],
+    check:['Je nomme une qualité.','J’accorde l’adjectif avec la personne.','Je donne un exemple pour expliquer mon choix.'],
     transfer:'Présentez une personne que vous connaissez. Donnez une qualité et un exemple.',
     model:'Sami est gentil. Il aide les nouveaux élèves. Il a de la patience.',
   },

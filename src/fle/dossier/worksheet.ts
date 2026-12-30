@@ -75,7 +75,7 @@ export function dossierSteps(lesson: Course, unit: string, options: Options) {
     const stage = progression.findIndex(([,items])=>items.some(([id])=>id===current[0].id))
     return [{...options.step,session:{stage,tasks:current}}]
   }
-  const pages=notions(unit)
+  const pages=notions(unit,options.notion ?? options.step?.notion)
   const source = (options.step ? [options.step] : plan(lesson, unit, options)).flatMap(step=>{
     if (step.part!=='theorie' || !pages.length) return [step]
     const id=options.notion ?? step.notion

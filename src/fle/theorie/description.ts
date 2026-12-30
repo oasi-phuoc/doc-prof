@@ -75,6 +75,17 @@ export const description:Record<string,Notion[]>={
       remember:'Je donne un exemple. Nora [est patiente]. Elle me laisse finir ma phrase.',
     },
     {
+      id:'accord-qualite',title:'Le caractère au singulier et au pluriel',
+      image:lexique+'timide',alt:'Un jeune homme est timide.',
+      scene:['Comment sont tes voisines ?','Elles [sont gentilles].','Elles aident les nouveaux voisins.'],
+      rule:'Je regarde qui je décris. Pour plusieurs personnes, je dis « sont » et je vérifie la fin de l’adjectif.',
+      head:['Une personne','Plusieurs personnes'],
+      rows:[['Il est patient.','Ils [sont patients].'],['Elle est joyeuse.','Elles [sont joyeuses].'],['Elle est calme.','Elles [sont calmes].'],['Il est nerveux.','Ils [sont nerveux].']],
+      change:'Je décris deux amies',why:'Au féminin pluriel, je pars de la forme féminine et j’ajoute un s.',
+      pairs:[['Lina est polie.','Lina et Chloé [sont polies].'],['Elle est timide.','Elles [sont timides].']],
+      remember:'Quand le mot se termine déjà par x, je garde ce x. Ils sont [joyeux].',
+    },
+    {
       id:'avoir-qualite',title:'Avoir et le nom d’une qualité',
       image:lexique+'patient',alt:'Un homme attend tranquillement près d’une horloge.',
       scene:['Il attend depuis longtemps ?','Oui, mais il reste calme.','Il [a de la patience].'],

@@ -2,7 +2,7 @@ import { contextPractice } from '../grammaire/contextes'
 import { oralPractice,writtenPractice } from '../scenarios/production-practice'
 import { vocabulary, type Face, type Options } from '../dossier/parcours'
 import type { Course } from '@/grammaire/theory/fle/course'
-import { situationBanks } from '../grammaire/banks'
+import { situationBank } from '../grammaire/banks'
 import { identityChoices,identityPairs,identityGaps,identityPhrases,origins,countryPractice,profilePractice,verbs,situationPractice } from '../grammaire/practice-bank'
 import { describe } from '../entrainement/lexique'
 import { additionalPractice } from '../entrainement/additional-practice'
@@ -39,7 +39,7 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
     if(id===4||id===17)return identityGaps(id,draw,count).pool
     if(!id)return identityChoices(draw,count).pool
   }
-  const bank=options.grammarRevision && situationBanks.get(unit)
+  const bank=options.grammarRevision && situationBank(unit,options.grammarRevision)
   if(bank)return situationPractice(bank,id,draw,count,options.grammarOffset).pool
 }
 

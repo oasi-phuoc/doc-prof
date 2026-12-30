@@ -104,7 +104,7 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
       continue
     }
     assert.equal(choices.filter(t=>!t.options.step?.verb && !t.options.etre && !t.options.origin).length,17,unit)
-    assert.ok(choices.every(t => t.options.etre || t.options.origin || t.options.grammarRevision === 1))
+    assert.ok(choices.every(t => t.options.etre || t.options.origin || t.options.grammarRevision === bank.revision))
     const compact = choices.find(t => !t.options.training && !t.options.step?.verb && !t.options.etre && !t.options.origin)
     const page = { exerciseType:compact.type.id, fleDossier:compact.options }
     const face = generateFle(page, 42).items[0].flePage.dossier
@@ -121,7 +121,7 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
     }
     const used = new Set(picked.map(c => c.id))
     for (let id = 1; id <= 16; id++) {
-      const task = { id, draw:42, unit, chapter:chapter(unit), hints:true, revision:1 }
+      const task = { id, draw:42, unit, chapter:chapter(unit), hints:true, revision:bank.revision }
       const cases = trainingCases(bank,42,id)
       assert.ok(cases.length)
       const sheet = render(Grammar,task,false)
@@ -262,4 +262,60 @@ test('Les questions du catalogue choisies avant la refonte gardent leur texte et
     const current = generateFle(page,54).items
     assert.ok(current.every(item=>item.grammar.id.startsWith('fle-'+sheet+'-2-')),sheet)
   }
+})
+
+test('Le caractère · deux leçons et cinquante situations sur les quinze adjectifs, anciennes fiches lisibles',()=>{
+  const {situationBank,grammarVersion}=get('grammaire/banks')
+  const {character}=get('vocabulaire/description')
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  const patterns=get('entrainement/classes-grammaire.json')
+  const {dossierSteps}=get('dossier/worksheet')
+  const {practicePool}=get('comprehension/practice-pool')
+  const unit='caractere'
+  const activity=fleTypes.find(t=>unitFor(t)===unit)
+  const block={topic:activity.topic,exerciseType:activity.id}
+  const fresh=fleMenu(activity,block)
+  assert.deepEqual(fresh.items.filter(i=>i.options?.notion).map(i=>i.options.notion),['qualite','accord-qualite'])
+  assert.deepEqual(grammarVersion(unit),{grammarRevision:2})
+  const bank=situationBanks.get(unit)
+  assert.equal(bank.cases.length,50)
+  assert.deepEqual(new Set(bank.cases.map(c=>c.hint)),new Set(character.map(c=>c.word)))
+  for(const c of bank.cases) {
+    assert.match(c.id,/^caractere\/2\//)
+    assert.match(c.full,/\b(est|sont)\b/)
+    assert.doesNotMatch(JSON.stringify(c),/patience|du courage|du talent|de la mémoire/)
+    const tokens=grammarTokens(c.full,c.id)
+    assert.equal(patterns[c.id].length,tokens.length,c.id)
+    assert.ok(tokens.some(t=>t.category==='adjectif') && tokens.some(t=>t.category==='verbe'),c.id)
+  }
+  const legacy=situationBank(unit,1)
+  assert.match(legacy.cases[3].full,/de la patience/)
+  const old={part:'theorie',notion:'avoir-qualite'}
+  assert.equal(fleMenu(activity,{...block,fleDossier:old}).current.options.notion,'avoir-qualite')
+  const [step]=dossierSteps(activity.lesson,unit,old)
+  assert.equal(step.notion,'avoir-qualite')
+  assert.match(render(Dossier,{lesson:activity.lesson,face:{...step,unit,options:old}},false),/de la patience/)
+  for(const revision of [1,2]) {
+    const options={part:'grammaire',grammarRevision:revision,draw:11}
+    const face=generateFle({...block,fleDossier:options},11).items[0].flePage.dossier
+    const first=ordered(situationBank(unit,revision).cases,11)[0]
+    const props={lesson:activity.lesson,face}
+    assert.ok(render(Dossier,props,false).includes(first.id))
+    assert.ok(render(Dossier,props,true).includes(first.full))
+    assert.ok(JSON.stringify(practicePool(activity.lesson,face)).includes(first.prompt))
+    assert.equal(redrawDossier(options,15,0,undefined,unit).grammarRevision,2)
+  }
+})
+
+test('L’accord de nationalité reste dans « Les nationalités » et celui du matériel dans « Les outils du bureau »',()=>{
+  const id='gram-ex-a3-nat-pluriel'
+  const open=(unit,saved)=>{
+    const anchor=fleTypes.find(t=>unitFor(t)===unit)
+    return fleMenu(anchor,{topic:anchor.topic,exerciseType:saved ?? anchor.id})
+  }
+  const desk=open('outilsBureau')
+  assert.ok(!desk.items.some(i=>i.id===id))
+  assert.ok(desk.items.some(i=>i.options?.context==='G053'))
+  assert.ok(open('nationalites').items.some(i=>i.id===id))
+  assert.equal(open('outilsBureau',id).current.id,id)
 })

@@ -66,7 +66,7 @@ export function agreement(rows: [string, string, string, string, string?][]): Ex
   })
 }
 
-export function makeBank(unit: string, rule: string, action: string, rows: ExerciseCase[]) {
+export function makeBank(unit: string, rule: string, action: string, rows: ExerciseCase[], revision:1|2=1) {
   // La révision 1 garde l’ordre des cas. Une autre série ou un réordonnancement
   // exige une nouvelle révision pour pouvoir relire les fiches enregistrées.
   const cases = rows.map(([cue, marked, wrong, other, source, change, hint, reason], index) => {
@@ -74,10 +74,10 @@ export function makeBank(unit: string, rule: string, action: string, rows: Exerc
     const gap = marked.replace(target, '…')
     const prompt = hint ? hint + ' → ' + gap : gap
     const full = clean(marked)
-    return { id: unit + '/1/' + (index+1), cue, marked, full, answer, wrong, other, source, change,
+    return { id: unit + '/' + revision + '/' + (index+1), cue, marked, full, answer, wrong, other, source, change,
       prompt, gap, hint, reason: reason ?? rule, production: cue + ' ' + action }
   })
-  return { unit, rule, action, cases }
+  return { unit, rule, action, cases, revision }
 }
 export type SituationBank = ReturnType<typeof makeBank>
 export type Situation = SituationBank['cases'][number]

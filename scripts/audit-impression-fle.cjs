@@ -78,8 +78,8 @@ function* grammarExercises(lesson) {
     for (const config of [...selected, ...sessions]) {
       const d = config.fleDossier
       if (d.part !== 'grammaire') continue
-      assert.equal(d.grammarRevision,1)
-      const ids = d.step.session?.tasks.map(t => t.id).join('-') ?? 'fiche'
+      if (!d.context && !d.origin && !d.etre && !d.step?.verb) assert.equal(d.grammarRevision,situationBanks.get(unit).revision)
+      const ids = d.context ?? d.origin ?? d.etre ?? d.step?.session?.tasks.map(t => t.id).join('-') ?? 'fiche'
       yield [unit + '/' + ids, [{...config, fleDossier:{...d, draw:seed}}]]
     }
   }

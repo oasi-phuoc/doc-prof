@@ -6,7 +6,7 @@
   "etatCivil": {"goal": "Accorder être et l’état civil", "changes": [["Ali est marié.", "Eva", "Eva est mariée."], ["Elle est célibataire.", "Ils", "Ils sont célibataires."]]},
   "parente": {"goal": "Employer mon devant une voyelle et mes au pluriel", "changes": [["Voici ma tante.", "oncle", "Voici mon oncle."], ["Voici mon cousin.", "cousines", "Voici mes cousines."]]},
   "descriptionLieu": {"goal": "Nommer, signaler une présence et situer", "changes": [["C’est une cage.", "deux cages", "Ce sont deux cages."], ["La cage est ici.", "elle", "Elle est ici."]]},
-  "caractere": {"goal": "Décrire le caractère avec être et avoir", "changes": [["Il est patient.", "elle", "Elle est patiente."], ["Elle est courageuse.", "du courage", "Elle a du courage."]]},
+  "caractere": {"goal": "Décrire le caractère avec être et un adjectif", "changes": [["Il est patient.", "elle", "Elle est patiente."], ["Elle est courageuse.", "du courage", "Elle a du courage."]]},
   "portrait": {"goal": "Choisir être ou avoir pour décrire", "changes": [["Elle est grande.", "Elles", "Elles sont grandes."], ["Il a les yeux verts.", "Nous", "Nous avons les yeux verts."]]},
   "dateInvitation": {"goal":"Dire le jour de la semaine","changes":[["Je viens lundi.","mardi","Je viens mardi."],["Le cours est jeudi.","samedi","Le cours est samedi."]]},
   "mois": {"goal":"Dire le mois avec « en »","changes":[["Je pars en juin.","août","Je pars en août."],["Le cours commence en mai.","septembre","Le cours commence en septembre."]]},

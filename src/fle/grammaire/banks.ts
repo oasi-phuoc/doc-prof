@@ -1,6 +1,7 @@
 import { b1Banks } from './b1'
 import { a2Banks, a2Lesson } from './a2'
 import { a1Banks, a1Lesson } from './a1'
+import { caractere } from './a1/caractere'
 import { makeBank, type SituationBank } from './model'
 import { identity } from './identite'
 import { invitations } from './invitations'
@@ -12,10 +13,19 @@ const banks = [
   ...a2Banks,
   ...b1Banks,
 ]
-export const situationBanks = new Map(banks.map(bank => [bank.unit, bank]))
+// Les positions des exercices et des corrections sont liées à la révision
+// enregistrée. Seul un nouveau tirage adopte la révision courante.
+const originalBanks = new Map(banks.map(bank => [bank.unit, bank]))
+export const situationBanks = new Map(originalBanks)
+situationBanks.set(caractere.unit, caractere)
+
+export function situationBank(unit:string, revision:1|2) {
+  return revision===1 ? originalBanks.get(unit) : situationBanks.get(unit)
+}
 
 export function grammarVersion(unit: string) {
-  return situationBanks.has(unit) ? { grammarRevision: 1 as const } : {}
+  const bank=situationBanks.get(unit)
+  return bank ? { grammarRevision:bank.revision } : {}
 }
 
 export function lessonSituations(series: string): SituationBank | undefined {
