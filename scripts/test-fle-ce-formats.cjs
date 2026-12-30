@@ -25,8 +25,10 @@ const firstIndex = {
   materiel:42,
   devoirs:42,
   inscription:42,
+  tempsJournee:39,
 }
 const topics = {
+  tempsJournee:/journée|matin|midi|soir|nuit|semaine|week-end|lever du soleil|coucher du soleil|jour|heure|crépuscule|aurore|horloge/iu,
   inscription:/inscri|s’inscr|carte|badge|guichet|étudiant|formulaire|dossier|passeport|courriel|signature|inscription|place|attestation|pièce d’identité/iu,
   devoirs:/devoir|examen|exposé|test|révis|diplôme|épreuve|corrig|réponse|exercic|copie|apprend|dictée|apprenez|apprends|cahier|fiche|oral|résultat|prépar|note|convocation|lecture|professeur|consigne/iu,
   materiel:/matériel|consigne|gomme|feutr|crayon|agrafe|ciseaux|surligneur|feuill|papier|fiche|ca(?:rte|hier|rton)|livre|trousse|sac|stylo|colle|collez|classeur|règle|taille-crayon|équerre|pinceau|découp|tableau|compas|calculatrice|pochette|tablette|photocopie|imprimante|dossier|couverture|carnet|dictionnaire|correcteur|intercalaire|étiquette/iu,
