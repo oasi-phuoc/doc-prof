@@ -44,16 +44,21 @@ for (const [name,file] of Object.entries({
   stade:'stade', cinéma:'cinema', lac:'lac', jouets:'jouet', chaussures:'chaussures', livres:'livre',
   piano:'piano', violon:'violon', 'de la guitare':'guitare', mariage:'maries', anniversaire:'fete', départ:'depart',
   'votre ordinateur':'ordinateur', 'votre tablette':'tablette', fenêtre:'fenetre',
+  'en train':'train', 'en bus':'bus', 'à vélo':'velo', 'en voiture':'voiture',
+  commune:'mairie',
 })) pictures.set(name,'/lib/images/grammaire/fle/parcours/a2-mot-'+file+'.webp')
 // Pour une adresse, l’apprenant choisit le numéro entendu parmi trois chiffres.
-const numbers=new Set(['deux','trois','quatre','cinq','six','sept','huit','neuf','dix','douze','seize','vingt','trente','cent'])
+const numbers=new Set(['deux','trois','quatre','cinq','six','sept','huit','neuf','dix','douze','treize','seize','vingt','trente','cent'])
 pictures.set('couturière','/lib/images/tcf/catalogue/metiers/couturiere.webp')
 pictures.set('serrurier','/lib/images/tcf/catalogue/metiers/serrurier.webp')
 
+// Le lexique de lecture illustre « batterie » avec un instrument de musique
+// et « bruit » avec un casque. Un portrait seul ne montre pas un lien familial.
+const textOnly=new Set(['bouton','batterie','bruit','sœur','mère','tante'])
+
 export function householdChoices(unit:string, q:Question):Question {
   if (!keys.some(key=>key===unit) || q.images || q.choices.length!==3) return q
-  // Un bouton de chasse d’eau n’est pas le bouton de vêtement de la banque.
-  if(q.choices.some(c=>noun(c.text)==='bouton')) return q
+  if(q.choices.some(c=>textOnly.has(noun(c.text)))) return q
   const images=q.choices.map(c=>{
     const name=noun(c.text)
     const image=unit==='adresse' && numbers.has(name) ? '/lib/images/vocabulaire/nombres-mesures/'+name+'.webp' : pictures.get(name)

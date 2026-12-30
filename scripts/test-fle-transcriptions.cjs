@@ -284,6 +284,12 @@ test('CO A1.7 · les images suivent les trois propositions et les cadrans montre
   assert.equal(householdChoices('salutations',appareils),appareils)
   const trio=householdChoices('a1-l05',appareils)
   assert.match(trio.images.find(c=>c.correct).image,/aspirateur\.webp$/)
+  const trajet=householdChoices('reparateurs',question(['Comment se déplace-t-il ?','À vélo','En voiture','En train'],''))
+  assert.match(trajet.images.find(c=>c.text==='En train').image,/a2-mot-train\.webp$/)
+  const ecran=householdChoices('reparateurs',question(['Que remplace-t-il ?','L’écran','La batterie','La carte'],''))
+  assert.equal(ecran.images,undefined)
+  const famille=householdChoices('adresse',question(['Qui appelle Sami ?','Sœur','Mère','Tante'],''))
+  assert.equal(famille.images,undefined)
   const heure=(prompt,choices)=>householdChoices('pannes',question([prompt,...choices],'')).images
   assert.equal(heure('À quelle heure ?', ['Huit heures','Vingt heures','Midi']),undefined)
   assert.equal(heure('Combien de temps ?', ['Une heure','Deux heures','Trois heures']),undefined)
