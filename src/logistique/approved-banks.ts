@@ -488,7 +488,7 @@ type ReferenceBlock = Exclude<GrammarTheoryBlock, { kind: 'page' }>
 type UnitContent =
   | { kind: 'objectifs-apercu'; blocks: ReferenceBlock[] }
   | { kind: 'glossaire'; blocks: ReferenceBlock[]; illustrations?: Record<string, LogistiqueGlossaryFigure>; illustrationsVersioned?: true }
-  | { kind: 'theorie'; falcLayout?: 'illustre'; blocks: ReferenceBlock[]; summaryBlocks?: ReferenceBlock[];
+  | { kind: 'theorie'; falcLayout?: 'illustre' | 'bureautique'; blocks: ReferenceBlock[]; summaryBlocks?: ReferenceBlock[];
       falcBlocks?: Partial<Record<LogistiqueDiploma, ReferenceBlock[]>>;
       optionBlocks?: Partial<Record<LogistiqueTheoryOption, ReferenceBlock[]>> }
   | { kind: 'maths'; prompt: string; calculation: string; answer: string; theorySection?: string; table?: LogistiqueExerciseTable }
@@ -1823,6 +1823,13 @@ const illustratedCoursePublication: LogistiquePublication = {
 const foundationPublication = reviewQuestions(illustratedCoursePublication, 'logistique-verifications-bases-v154', foundationQuestions)
 const flowPublication = reviewQuestions(foundationPublication, 'logistique-verifications-flux-v155', flowQuestions)
 
+const decisions = practicePublication(flowPublication)
+const officePublication: LogistiquePublication = {
+  revision: 'logistique-bureautique-falc-v157',
+  units: decisions.units.map(unit => unit.kind === 'theorie' && /^80[4-8]$/.test(unit.module)
+    ? { ...unit, falcLayout: 'bureautique' } : unit),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -2058,7 +2065,8 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   illustratedCoursePublication,
   foundationPublication,
   flowPublication,
-  practicePublication(flowPublication),
+  decisions,
+  officePublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

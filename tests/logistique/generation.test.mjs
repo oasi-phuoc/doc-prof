@@ -3841,7 +3841,8 @@ test('le cours illustré conserve les notions et les schémas des cours par dipl
     const option = logistiqueHasTheoryOption(id, 'falc-stockage') ? ['falc-stockage'] : []
     for (const logistiqueTheoryView of ['complet', 'falc', ...option]) {
       const page = { ...config(diploma, module, kind), logistiqueTheoryView }
-      const current = generateLogistique(page, 4).items
+      // Conserver le contrôle des 529 pages de la dernière édition avant les guides de bureautique.
+      const current = generateLogistique({ ...page, logistiqueBankRevision: 'logistique-decisions-metier-v156' }, 4).items
       const archived = generateLogistique({ ...page, logistiqueBankRevision: previous }, 4).items
       if (!logistiqueTheoryView.startsWith('falc')) {
         assert.deepEqual(current, archived, id)
@@ -4025,5 +4026,43 @@ test('les numéros du schéma suivent la question jusque dans le corrigé, l’�
     }
     const previous = logistiqueQuestionItems(type, [code], 'logistique-verifications-bases-v154', 'tous')
     assert(!previous.some(item => item.logistiqueResponseLines?.markers))
+  }
+})
+
+test('le guide de bureautique ne modifie que les cinq théories FALC et respecte les fiches archivées', () => {
+  const prior = logistiquePublications.find(p => p.revision === 'logistique-decisions-metier-v156')
+  const next = logistiquePublications.find(p => p.revision === 'logistique-bureautique-falc-v157')
+  const sizes = {804:24, 805:20, 806:18, 807:16, 808:10}
+  assert.equal(prior.units.length, next.units.length)
+  assert.deepEqual(next.units.filter((u, i) => u !== prior.units[i]).map(u => u.module).sort(), Object.keys(sizes))
+  const { createElement } = require('react')
+  const { renderToStaticMarkup } = require('react-dom/server')
+  const { LogistiqueLessonView } = load(root + '/src/components/item-view/logistique-lesson.tsx')
+  for (const [module, size] of Object.entries(sizes)) {
+    const course = next.units.find(u => u.module === module && u.kind === 'theorie')
+    for (const diploma of course.approvedFor) {
+      const cfg = config(diploma, module, 'theorie')
+      const items = (p, view) => generateLogistique({ ...cfg, logistiqueBankRevision: p.revision, logistiqueTheoryView: view }, 24).items
+      assert.deepEqual(items(next, 'complet'), items(prior, 'complet'))
+      assert(items(prior, 'falc').every(i => !i.logistiqueLesson.guide))
+      const guides = items(next, 'falc')
+      assert.equal(guides.length, size)
+      assert.equal(new Set(guides.map(i => i.logistiqueLesson.subtitle)).size, size)
+      for (const [idx, { logistiqueLesson: page, layout, answer }] of guides.entries()) {
+        assert.equal(layout, 'theory')
+        assert.equal(answer, '')
+        assert.equal(page.guide.index, idx + 1)
+        assert.equal(page.guide.count, size)
+        assert.equal(page.guide.actions.length, 3)
+        assert(page.guide.actions.every(([label, text]) => label && text.length > 10))
+        const markup = renderToStaticMarkup(createElement(LogistiqueLessonView, { page }))
+        assert.doesNotMatch(markup, /undefined|\[object Object\]|<input|<button/)
+        assert.deepEqual([...markup.matchAll(/class="og-marker"[^>]*>(\d)/g)].map(m => m[1]), ['1','2','3','1','2','3'])
+        if (module === '806' && idx === 2) {
+          assert.match(markup, /=C2-B2/)
+          assert.match(markup, /data-selected="true">−2/)
+        }
+      }
+    }
   }
 })

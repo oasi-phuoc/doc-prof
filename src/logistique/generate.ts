@@ -45,7 +45,7 @@ function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheor
   switch (unit.kind) {
     case 'objectifs-apercu':
     case 'theorie': {
-      if (unit.kind === 'theorie' && unit.falcLayout === 'illustre' && (view === 'falc' || view === 'falc-stockage')) {
+      if (unit.kind === 'theorie' && unit.falcLayout && (view === 'falc' || view === 'falc-stockage')) {
         return illustratedLessons(unit, diploma, view).map((logistiqueLesson, index) => ({
           layout: 'theory', prompt: `${unit.id}:${index}`, answer: '', noPoints: true, logistiqueLesson,
         }))

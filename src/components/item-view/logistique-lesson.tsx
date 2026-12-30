@@ -1,3 +1,4 @@
+import { OfficeLesson } from './logistique-bureautique'
 import { Fragment } from 'react'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import type { LogistiqueLesson } from '@/logistique/illustrated-course'
@@ -165,6 +166,7 @@ function Topic({ page }: { page: LogistiqueLesson }) {
 }
 
 export function LogistiqueLessonView({ page }: { page: LogistiqueLesson }) {
+  if (page.guide) return <OfficeLesson page={page} guide={page.guide} />
   const history = Boolean(page.rows || page.comparison)
   const density = [
     page.title,

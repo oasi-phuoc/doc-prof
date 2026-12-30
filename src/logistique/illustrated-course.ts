@@ -1,3 +1,4 @@
+import { officeLessons, type Guide } from './bureautique'
 import type { TheoryImageCell } from '@/francais/grammar-theory'
 import type { LogistiqueUnit } from './approved-banks'
 import type { LogistiqueDiploma } from './catalog'
@@ -30,6 +31,7 @@ export type LogistiqueLesson = Pick<Example, 'flow' | 'groups' | 'compare'> & {
   pictures: TheoryImageCell[]
   paragraphs?: string[]
   terms?: string[][]
+  guide?: Guide
   lead?: string
   diagram?: string
   comparison?: Comparison[]
@@ -65,6 +67,7 @@ export function illustratedLessons(
   const blocks = view === 'falc-stockage' ? unit.optionBlocks?.[view] : unit.falcBlocks?.[diploma]
   if (!blocks?.length) return []
   const code = unit.module
+  if (unit.falcLayout === 'bureautique') return officeLessons(code, diploma)
   const records = new Map<string, TheoryImageCell>()
   for (const block of unit.blocks) {
     const figures = block.kind === 'image-row' ? block.cells : block.kind === 'image' ? [block] : []

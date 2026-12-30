@@ -1,0 +1,120 @@
+.has-log-lesson .log-lesson.office-guide {
+  font-size: min(2.82cqw, 1.94cqh);
+  line-height: 1.31;
+  gap: .72em;
+  --blue: var(--office);
+  overflow-wrap: anywhere;
+}
+.office-guide .lesson-top { color: var(--office); font-size: .87em; }
+.office-guide .lesson-heading h2 { font-size: 1.62em; text-wrap: balance; }
+.office-guide .og-purpose { font-size: 1.06em; }
+.office-guide .og-screen {
+  border: .08em solid var(--office);
+  border-radius: .36em;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 10.5em;
+  max-height: 17em;
+  background: #e9eef4;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+.og-window {
+  padding: .48em .8em;
+  background: var(--office);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  font-size: .92em;
+  font-weight: bold;
+}
+.og-window b {
+  background: white;
+  color: var(--office);
+  border-radius: .17em;
+  padding: .12em .38em;
+}
+.og-window span { margin-left: auto; font-size: .86em; font-weight: 400; }
+.og-workspace {
+  display: grid;
+  grid-template-columns: 39% 1fr;
+  flex: 1;
+}
+.og-targets {
+  display: grid;
+  grid-template-rows: repeat(3,1fr);
+  background: #fff;
+  color: #152640;
+  border-right: 1px solid #abc0d1;
+}
+.og-targets > div {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  padding: .26em .62em;
+  font-size: .86em;
+  font-weight: 600;
+}
+.og-targets > div + div { border-top: 1px solid #cad6e2; }
+.office-guide .og-marker {
+  flex: none;
+  align-self: center;
+  display: grid;
+  place-content: center;
+  width: 1.63em;
+  height: 1.63em;
+  background: #b52028;
+  color: #fff;
+  font: 700 1em/1 Arial, sans-serif;
+  border-radius: 50%;
+  outline: 1px solid #8b161c;
+  outline-offset: -1px;
+}
+.og-preview { align-content: center; padding: .85em; font-size: .85em; white-space: pre-wrap; }
+.og-preview > div, .og-preview > table { border: 1px solid #b6c6d4; background: white; padding: .66em; }
+.og-preview .og-slides, .og-preview .og-photo { display: grid; align-items: center; gap: .7em; grid-template-columns: 23% 1fr; }
+.og-preview .og-photo { grid-template-columns: 34% 1fr; }
+.og-photo svg { width: 100%; }
+.og-paper div:first-child, .og-slides > div:nth-child(2) > div:first-child, .og-desktop > div:first-child {
+  font-weight: bold;
+  color: var(--office);
+  margin-bottom: .4em;
+  font-size: 1.08em;
+}
+.og-preview .og-notes { border-left: .5em solid var(--office); }
+.og-paper i { display: block; background: #d5dfe9; height: .22em; margin-top: .45em; }
+.og-paper i:last-child { width: 62%; }
+.og-slides i { display: block; border: 1px solid #a8b7c6; margin: .24em; height: 1.48em; background: linear-gradient(#d5dfe9 25%,white 25%); }
+.og-slides i:first-child { border: .15em solid var(--office); }
+.og-preview .og-grid, .og-preview .og-table { padding: 0; width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.office-guide .og-table td, .og-grid :is(td, th), .og-formula > * {
+  padding: .21em .34em;
+  border: 1px solid #b0bfce;
+  text-align: center;
+}
+.og-grid .og-formula { display: grid; grid-template-columns: 2.6em 2em 1fr; align-items: stretch; }
+.og-grid .og-formula span { text-align: left; word-break: break-word; }
+.og-grid th, .og-grid i, .og-grid b, .office-guide .og-table tr:first-child td {
+  background: #dfebef;
+  color: var(--office);
+  font-weight: bold;
+}
+.og-grid table { border-collapse: collapse; width: 100%; font-size: 1em; }
+.og-grid table th:first-child { width: 2em; }
+.og-grid td[data-selected=true] { outline: .14em solid var(--office); outline-offset: -.12em; font-weight: bold; background: #ebfff0; }
+.og-preview .og-caption { color: #415771; background: transparent; border: none; padding: 0 0 .4em; font-size: .92em; font-weight: 600; }
+.og-folders i.is-file { background: #fff; border: 1px solid #355574; width: .82em; height: 1em; vertical-align: middle; }
+.og-chart > div { display: grid; grid-template-columns: 44% auto; align-items: center; padding-block: .46em; }
+.og-chart span { background: var(--office); height: 1.2em; }
+.og-preview .og-desktop { border-top: .29em solid var(--office); }
+.og-mailbar, .og-folderbar { border-bottom: 1px solid #b4c4d7; margin-bottom: .42em; padding-bottom: .28em; color: var(--office); font-weight: 600; }
+.og-mailbar span { float: right; }
+.og-folders i { display: inline-block; height: .78em; width: 1.06em; background: #fec454; border-left: .22em solid #dd8d1e; margin: .12em .38em 0 0; }
+.office-guide .og-steps { list-style: none; display: grid; gap: .8em; }
+.office-guide .og-steps li { display: flex; gap: .72em; }
+.og-steps .og-marker { align-self: start; }
+.og-steps h3 { font-weight: bold; color: var(--office); margin-bottom: .15em; }
+.office-guide .lesson-warning { font-size: .97em; margin-top: auto; }
+.office-guide .lesson-warning h4 { color: #813d0c; }
