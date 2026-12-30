@@ -2,6 +2,7 @@ import { reprises } from '@/fle/grammaire/b1/reprises'
 import { programme } from '@/fle/b1/programme'
 import paths from '@/fle/grammar-paths.json'
 import { b1Banks } from '@/fle/grammaire/b1'
+import { relatives } from '@/fle/grammaire/b1/relatives'
 import type { Situation, SituationBank } from '@/fle/grammaire/model'
 import type { GrammarBank, GrammarUnit } from './types'
 
@@ -75,9 +76,11 @@ function practice(typeId: string, kind: GrammarUnit['kind'], c: Situation, posit
           : ['intransitive', 'transitive directe', 'pronominale']
       } else if (typeId === 'gram-ex-i8-qcm-verbe') {
         // La réponse attendue dans cette banque est toute la proposition relative.
-        const [first, end] = prompt.split('___')
-        prompt = first + '___.'
-        choices = choices.map((v) => v + end.slice(0, -1))
+        if (c.id.startsWith('b1-l04-1/1/')) {
+          const [first, end] = prompt.split('___')
+          prompt = first + '___.'
+          choices = choices.map((v) => v + end.slice(0, -1))
+        }
         cue = c.source
       } else if (typeId === 'gram-ex-k6-qcm-verbe') {
         cue =
@@ -112,9 +115,19 @@ function practice(typeId: string, kind: GrammarUnit['kind'], c: Situation, posit
 }
 
 export function contextualB1(bank: GrammarBank): GrammarBank {
-  if (bank.level !== 'B1') return bank
-  const story = activities.get(bank.activityId)
-  if (!story) return bank
+  const original = bank.level === 'B1' && activities.get(bank.activityId)
+  if (!original) return bank
+  return withStory(bank, original.unit === relatives.unit ? relatives : original)
+}
+
+// Les trois exercices sur « dont » partagent le même jeu de données. Une
+// ancienne fiche enregistre la révision ou les identifiants des cas choisis.
+export function archivedB1(bank: GrammarBank): GrammarBank[] {
+  const original = bank.level === 'B1' && activities.get(bank.activityId)
+  return original && original.unit === relatives.unit ? [withStory(bank,original)] : []
+}
+
+function withStory(bank: GrammarBank, story: SituationBank): GrammarBank {
   const kind = bank.units[0].kind
   const additions: GrammarUnit[] =
     bank.activityId === 'gram-ex-k11-curriculum-t'
@@ -152,7 +165,7 @@ export function contextualB1(bank: GrammarBank): GrammarBank {
   }
   return {
     ...bank,
-    revision: bank.revision + '-situations-b1-1',
+    revision: bank.revision + '-situations-b1-' + story.revision,
     instructions,
     units: replace ? additions : [...bank.units, ...additions],
   }

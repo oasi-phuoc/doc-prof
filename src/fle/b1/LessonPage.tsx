@@ -2,7 +2,8 @@ import type { FleActivity } from '../catalog'
 import { WordCards } from '../dossier/WordCards'
 import { cards } from '../dossier/a2/model'
 import { lessonB1 } from './programme'
-import { situationBanks } from '../grammaire/banks'
+import { situationBank, situationBanks } from '../grammaire/banks'
+import { grammarUnit } from '../grammaire/questions'
 import { Practice } from '../grammaire/Practice'
 import scenes from './dossier-images.json'
 import './lesson.css'
@@ -18,7 +19,8 @@ function Response({ correction, text, lines }: { correction: boolean, text: stri
     <div>{Array.from({ length: lines }, (_, i) => <div className="fle-line" key={i}/>)}</div>
 }
 
-export function LessonPage({ activity, correction, draw, batch,practice, support }: {
+export function LessonPage({ activity, correction, draw, batch,practice, support, revision }: {
+  revision?:1|2
   support?:'only'|'after'
   practice?:import('../comprehension/questions').Picked
   batch?: import('../grammaire/questions').GrammarBatch
@@ -68,7 +70,8 @@ export function LessonPage({ activity, correction, draw, batch,practice, support
         const [name, rule, phrase, answer, example] = points[activity.index]
         const intro=!batch?.offset && support!=='after'
         const last=!batch || batch.offset+batch.length===batch.total
-        const bank = draw != null && situationBanks.get(activity.topic.slice(4) + '-' + (activity.index + 1))
+        const unit = grammarUnit(activity,'')
+        const bank = draw != null && (revision ? situationBank(unit,revision) : situationBanks.get(unit))
         return <>
           {intro && <p className="fle-instruction"><b>Lisez</b> la règle et <b>observez</b> l’exemple.</p>}
           <h2>{name}</h2>

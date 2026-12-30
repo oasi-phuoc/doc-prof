@@ -449,3 +449,33 @@ test('Grammaire · les groupes de quatre ou six formes ont deux rangées égales
     assert.ok(render(Choices,{words},false).includes('repeat(4,'))
   }
 })
+
+test('Sorties et patrimoine · vérifier tout le groupe avec dont et rouvrir la première série', () => {
+  const { situationBank,grammarVersion } = get('grammaire/banks')
+  const { practicePool } = get('comprehension/practice-pool')
+  const activity=fleTypes.find(t=>t.topic==='fle-b1-l04' && t.part==='point' && t.index===0)
+  const unit='b1-l04-1'
+  assert.deepEqual(grammarVersion(unit),{grammarRevision:2})
+  assert.equal(fleMenu(activity,{topic:activity.topic,exerciseType:activity.id}).current.options.grammarRevision,2)
+  const bank=situationBank(unit,2)
+  assert.equal(new Set(bank.cases.map(c=>c.answer)).size,50)
+  for(const c of bank.cases) {
+    assert.match(c.answer,/^dont .+/)
+    assert.match(c.reason,/« Dont » remplace « (?:de |du |des )/)
+    assert.ok(c.source.includes(c.reason.split('« ')[2].split(' »')[0]),c.id)
+    assert.match(c.other+' '+c.wrong,/dont|de |à qui/)
+    assert.doesNotMatch(c.full,/dont (?:son|sa|ses|leur|leurs|en) /)
+  }
+  for(const revision of [1,2]) {
+    const options={part:'grammaire',grammarRevision:revision,draw:15}
+    const saved=JSON.stringify({topic:activity.topic,exerciseType:activity.id,fleDossier:options})
+    const face=generateFle(JSON.parse(saved),15).items[0].flePage.dossier
+    const exercise=practicePool('B1',face)
+    const page=render(LessonPage,{activity,revision:face.options.grammarRevision,draw:15},true)
+    const first=ordered(situationBank(unit,revision).cases,15)[0]
+    assert.equal(exercise.values[0][1],first.answer)
+    assert.ok(page.includes(first.id) && page.includes(first.full))
+    assert.equal(first.answer==='dont',revision===1)
+    assert.equal(redrawDossier(options,88,0,undefined,unit).grammarRevision,2)
+  }
+})

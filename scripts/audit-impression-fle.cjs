@@ -44,7 +44,8 @@ function* grammarExercises(lesson) {
   if (lesson.level === 'B1') {
     for (const t of types.filter(t => t.part === 'point')) {
       const configs = selectedFlePages(domain, {...base, exerciseType:t.id}, [{id:t.id}], () => ({}))
-      assert.equal(configs[0].fleDossier.grammarRevision,1)
+      const unit = topic.slice(4)+'-'+(t.index+1)
+      assert.equal(configs[0].fleDossier.grammarRevision,situationBanks.get(unit).revision)
       configs[0].fleDossier.draw=seed
       yield [t.id, configs]
     }

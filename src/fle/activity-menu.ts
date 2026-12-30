@@ -1,3 +1,4 @@
+import { grammarUnit } from './grammaire/questions'
 import { contextsFor } from './grammaire/contextes'
 import { oralLabels } from './co/media'
 import { identityOrder } from './entrainement/plan'
@@ -116,7 +117,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     t.category!=='Grammaire' || t.kind==='page' && (t.accord || t.page==='theory' || t.page==='verbs')).map(type => ({
     id:type.id, label:type.label, type, category:type.category, section:sectionFor(type,heading),
     options: type.kind === 'b1' && type.part === 'point'
-      ? { part:'grammaire', grammarRevision:1 } : individualVocabulary(type),
+      ? { part:'grammaire', ...grammarVersion(grammarUnit(type,'')) } : individualVocabulary(type),
     guide:type.kind === 'b1' && type.part === 'guide',
     skill:type.kind === 'skill' && (type.skill === 'CO' || type.skill === 'CE' || type.skill === 'PO' || type.skill === 'PE') ? type.skill : undefined,
   }))

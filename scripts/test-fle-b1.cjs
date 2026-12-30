@@ -216,7 +216,7 @@ test('B1 · les 15 jeux de rôles associent les portraits, les missions et le di
 })
 
 test('B1 · 55 banques, un tirage par les deux accès, corrigés et révisions conservés', () => {
-  const { grammarBankFor, defaultGrammarPilot } = get('grammaire/curriculum/registry')
+  const { grammarBankFor, defaultGrammarPilot, selectedPracticeBank } = get('grammaire/curriculum/registry')
   const { generateGrammarSelection, rerollGrammarSelection } = get('grammaire/curriculum/generate')
   const { isGrammarSnapshot } = get('grammaire/curriculum/validation')
   const { situationBanks } = get('fle/grammaire/banks')
@@ -230,8 +230,16 @@ test('B1 · 55 banques, un tirage par les deux accès, corrigés et révisions c
       assert.equal(library.get(id),bank)
       const index=programme[topic].points.findIndex(([title])=>title===notion)
       const cases=situationBanks.get(topic.slice(4)+'-'+(index+1)).cases
-      const previous=grammarBankFor(id,'B1',bank.revision.replace(/-situations-b1-1$/,''))
+      const previous=grammarBankFor(id,'B1',bank.revision.replace(/-situations-b1-[12]$/,''))
       assert.ok(previous && previous!==bank,id)
+      if (cases[0].id.startsWith('b1-l04-1/2/')) {
+        const legacy=grammarBankFor(id,'B1',previous.revision+'-situations-b1-1')
+        assert.ok(legacy && legacy!==previous && legacy!==bank,id)
+        const last=legacy.units.at(-1)
+        assert.equal(last.source.partition,'b1-l04-1/1/50')
+        assert.equal(selectedPracticeBank(bank,[legacy.units[0].id,last.id]),legacy)
+        assert.equal(selectedPracticeBank(bank,[bank.units.at(-1).id]),bank)
+      }
       const additions=bank.units.slice(-50)
       assert.equal(new Set(additions.map(u=>u.id)).size,50)
       for (const [i,u] of additions.entries()) {
@@ -290,7 +298,9 @@ test('B1 · le dossier renouvelle chaque règle et les sauts manuels restent pri
     for(const {type,options} of points){
       const first=options.fleDossier
       const next=redrawDossier(first,17,0)
-      assert.equal(next.grammarRevision,1)
+      const expected=topic==='fle-b1-l04' && type.index===0 ? 2 : 1
+      assert.equal(first.grammarRevision,expected)
+      assert.equal(next.grammarRevision,expected)
       assert.notEqual(first.draw,next.draw)
       const fresh=generateFle({topic,exerciseType:type.id,fleDossier:next},10).items[0].flePage
       assert.equal(fresh.dossier.options.draw,next.draw)

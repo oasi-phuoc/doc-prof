@@ -3,7 +3,7 @@ const fs = require('node:fs')
 const assert = require('node:assert/strict')
 const { root, load } = require('./gattegno-loader.cjs')
 const { programme } = load('src/fle/b1/programme')
-const { b1Banks } = load('src/fle/grammaire/b1')
+const { situationBanks } = load('src/fle/grammaire/banks')
 const { reuse } = load('src/fle/grammaire/b1/reemploi')
 const { lessonSupplements } = load('src/fle/grammar')
 const { grammarBankFor } = load('src/grammaire/curriculum/registry')
@@ -24,7 +24,7 @@ for (const [topic, lesson] of Object.entries(programme)) {
   const entries = lessonSupplements(topic)
   for (const [i, [notion]] of lesson.points.entries()) {
     const unit = topic.slice(4) + '-' + (i + 1)
-    const story = b1Banks.find((b) => b.unit === unit)
+    const story = situationBanks.get(unit)
     assert.equal(story.cases.length, 50)
     for (const c of story.cases) {
       assert.ok(!sample.has(c.id))
@@ -54,7 +54,7 @@ for (const [topic, lesson] of Object.entries(programme)) {
     for (const { bank } of entries.filter((e) => e.bank && e.notion === notion)) {
       const id = bank.activityId
       assert.equal(library.get(id), bank)
-      const old = grammarBankFor(id, 'B1', bank.revision.replace(/-situations-b1-1$/, ''))
+      const old = grammarBankFor(id, 'B1', bank.revision.replace(/-situations-b1-[12]$/, ''))
       assert.notEqual(old, bank)
       previous += old.units.length
       current += bank.units.length
@@ -82,7 +82,7 @@ const report = [
   'Dans **FLE B1**, ouvre la leçon puis **Grammaire → La règle en situation**. La fiche propose trois situations différentes. Le bouton de régénération renouvelle les questions. Dans le corrigé, accepte aussi une autre formulation qui respecte le contexte et le critère indiqué.',
   '',
   '**' +
-    b1Banks.length +
+    Array.from(situationBanks.keys()).filter(k=>k.startsWith('b1-')).length +
     ' notions et ' +
     sample.size +
     ' situations** dans les leçons. La bibliothèque et les leçons donnent accès aux mêmes **' +
