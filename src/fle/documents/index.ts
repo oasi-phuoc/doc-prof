@@ -44,6 +44,7 @@ import { cadeaux } from './lectures/cadeaux'
 import { couleurs } from './lectures/couleurs'
 import { accessoires } from './lectures/accessoires'
 import { matieres } from './lectures/matieres'
+import { tenue } from './lectures/tenue'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -146,6 +147,7 @@ const supplements:Record<string,Support[]> = {
   couleurs,
   accessoires,
   matieres,
+  tenue,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)

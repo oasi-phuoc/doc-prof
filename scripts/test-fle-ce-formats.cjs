@@ -38,8 +38,10 @@ const firstIndex = {
   couleurs:39,
   accessoires:39,
   matieres:39,
+  tenue:39,
 }
 const topics = {
+  tenue:/tenue|vêtement|habit|pantalon|jupe|robe|casquette|veste|chemise|chapeau|maillot|casque|chaussette|short|bonnet|gilet|manteau|sac|gants?|pyjama|pull|bouton|bottes?|foulard|lunettes?|chaussures?|blouse|sandales?|cravates?|costume|écharpe|baskets?|tablier|kimono|tee-shirt|jean|chaussure|badge/iu,
   matieres:/matière|laine|lin\b|toile|soie|cuir|coton|carton|tissu|papier|métal|verre|plastique|bois|velours|caoutchouc|feutre|polyester|daim/iu,
   accessoires:/gants?|lunettes|montre|bague|bonnet|foulard|cravate|sac|casque|portefeuille|parapluie|casquette|valise|accessoire|portemonnaie|porte-monnaie|panier|ceinture|écharpe|clé|boucle|bijou|collier|chaîne|barrette|élastique|pince|chapeau|bracelet|étui|lacet|bretelle|gourde|sangle|fermoir|broche|tour de cou|pochette/iu,
   couleurs:/couleur|bleu|rouge|orange|jaune|vert|gris|brun|violet|rose|blanc|noir|doré|clair|foncé|beige/iu,
