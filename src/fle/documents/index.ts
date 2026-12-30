@@ -45,6 +45,7 @@ import { couleurs } from './lectures/couleurs'
 import { accessoires } from './lectures/accessoires'
 import { matieres } from './lectures/matieres'
 import { tenue } from './lectures/tenue'
+import { sansViande } from './lectures/a1-l11'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -148,6 +149,7 @@ const supplements:Record<string,Support[]> = {
   accessoires,
   matieres,
   tenue,
+  'a1-l11': sansViande,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)
