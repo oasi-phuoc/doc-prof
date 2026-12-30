@@ -26,6 +26,11 @@ for (const [keys, titles] of [
   [['a2-l03','visiteA2','demenagementA2','a2-l04'], ['Déménagement samedi', 'Je viens habiter dans ta ville !', 'Le logement', 'L’anniversaire', 'Chat']],
   [['sejourA2','banqueA2','forfaitA2'], ['Je viens habiter dans ta ville !', 'Invitation', 'Présentation', 'Le voyage']],
   [['reportageA2','a2-l05'], ['Fête de la musique', 'Jeu sur Instagram', 'Musée', 'La fête de la ville', 'Au théâtre', 'Les nouvelles', 'Concert']],
+  [['piqueNiqueA2', 'a2-l06', 'salsaA2'], [
+    'Invitation', 'Invitation', 'Invitation', 'Invitation', 'Fête de la musique', 'Invitation', 'Concert', 'Pique-nique',
+    'Mariage', 'Présentation', 'Le Nouvel An', 'Le repas entre amis', 'L’anniversaire', 'La soirée jeux',
+    'La sortie avec les enfants', 'La fête de départ', 'Invitation', 'Le sport', 'Mariage', 'La fête de la ville',
+  ]],
 ]) {
   for (const unit of keys) legacy[unit] = titles
 }
