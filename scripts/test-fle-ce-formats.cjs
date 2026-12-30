@@ -20,8 +20,10 @@ const firstIndex = {
   'a1-l05':33, reparateurs:33, pannes:33,
   'a1-l06':40, qualites:40, voisinage:40, animaux:40,
   vieClasse:40,
+  'a1-l07':42,
 }
 const topics = {
+  'a1-l07':/heure|h |h$|leçon|cours|semaine|agenda|soir|matin|horaire|calendrier|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|horloge|midi/iu,
   vieClasse:/classe|élève|prof|règle|cours|casier|tableau|cahier|chaise|école|bureau|livre|lecture|écrire|sonnerie|récréation|secrétariat|matériel|pédagogie|enseign|leçon|groupe|main|voisin|concierge|dictée|ardoise|stylo|consigne/iu,
   'a1-l06':/immeuble|étage|ascenseur|palier|façade|hall|cave|digicode|entrée|garage|escalier|boîte aux lettres|boîtes aux lettres|appartement|volet|parking|couloir|portail|balcon|cour|logement|bâtiment|studio|cage|interphone|concierge|clés/iu,
   qualites:/voisin|timide|timidité|sour|bonjour|patien|impatien|discr|calme|paix|silence|poli|génére|gentil|aide|bruit|merci|respect|colère|saluer|bavard|triste|réservé|solidaire|porte|salu/iu,
