@@ -1,3 +1,4 @@
+import { grammarTarget } from '../grammaire/cibles'
 import { situationPractice } from '../grammaire/practice-bank'
 import type { Picked } from '../comprehension/questions'
 import { OrderedSentence } from './SentenceOrder'
@@ -36,11 +37,18 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   const { changes: models } = objectives.get(unit)!
   const bank = revision && situationBank(unit,revision)
   const offset = batch?.offset ?? 0
-  const cases = bank && (practice?situationPractice(bank,id,draw,quantity,start).select(practice):trainingCases(bank,draw,id,quantity,start)).slice(offset,batch && offset+batch.length)
+  const target = bank && grammarTarget(unit,revision)
+  const selected = bank && (practice ? situationPractice(bank,id,draw,quantity,start).select(practice) : trainingCases(bank,draw,id,quantity,start))
+  const cases = selected?.slice(offset,batch && offset+batch.length)
+  // Rappeler une observation de l’étape 1, jamais la solution d’une des
+  // transformations sélectionnées, y compris celles des pages suivantes.
+  const example = id===11 && bank && !offset && trainingCases(bank,draw,1).find(c=>
+    !selected?.some(item=>item.id===c.id || item.full===c.full))
+  const criterion = correction && target && <p className="fd-key">Accepter aussi toute réponse qui garde le sens. {target.criterion}</p>
   const changes = cases ? cases.map(c => [c.source, c.change, c.full]) : ordered(models,draw).slice(0,id===10 ? quantity : undefined)
   const key = (text:string) => correction ? text : undefined
   const rows = ordered(chapter.exercises,draw)
-  const forms = (list:typeof rows) => <Choices words={mix([...new Set(list.map(r => r[1]))],draw+id)}/>
+  const forms = (list:typeof rows) => <Choices balanced words={mix([...new Set(list.map(r => r[1]))],draw+id)}/>
   const half = Math.floor(rows.length/2)
   const rowsForExercise: typeof rows = cases ? cases.map(c => [c.prompt,c.answer,c.wrong])
     : [1,3,6,8].includes(id) ? rows.slice(0,half) : [2,4,7,9].includes(id) ? rows.slice(half) : rows
@@ -56,14 +64,16 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
     const item=cases?.[i]
     const choices=item ? [a,b,item.other] : [a,b]
     return <GoodForm key={i} number={offset+i+1} prompt={q} answer={a} full={item?.full ?? complete(q,a)}
-      words={ordered(choices,draw+offset+i)} correction={correction}/>
+      words={ordered(choices,draw+offset+i)} correction={correction} reason={item?.reason}/>
   })}</div>
   if (id === 10) return <>
     {changes.map(([a,,b],i) => <div className="ft-pair" key={i}>
       <p>{compare(a,b,correction)}</p><p>{compare(b,a,correction)}</p>
     </div>)}
   </>
-  if ((id === 11 || id === 12) && cases) return <>{cases.map((c,i)=>
+  if ((id === 11 || id === 12) && cases) return <>
+    {example && <div className="ft-model"><b>Exemple</b> · {example.source}　<b>{example.change}</b><p>→ {example.full}</p></div>}
+    {cases.map((c,i)=>
     <div key={c.id} className="ft-transformation">
       <div className="ft-model"><b className="fle-num">{offset+i+1}.</b> {c.source}　→　<b>{c.change}</b></div>
       <Line long answer={key(c.full)}/>{correction && <p>{c.reason}</p>}
@@ -76,40 +86,50 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   }
   if (id === 13 && cases && bank) return <>
     <p>{bank.action}</p>
-    {cases.map(c => <Line key={c.id} long answer={key('Exemple · '+c.full)}>{c.cue}</Line>)}
+    {cases.map(c => <Line key={c.id} long answer={key('Exemple de réponse · '+c.full)}>{c.cue}</Line>)}
+    {criterion}
   </>
   if (id === 13) return <>{ordered(chapter.phrases,draw).slice(0,quantity ?? 3).slice(offset,batch && offset+batch.length).map(([q,a],i) =>
     <Line key={i} long answer={key(a)}>{q}</Line>)}</>
   if (id === 14) return <>{(cases || [{production:chapter.transfer,full:chapter.model}]).map((c,i)=>
     <div key={i} className="ft-production">
       <p><b className="fle-num">{offset+i+1}.</b> {c.production}</p>
-      {correction ? <div className="ft-model">Exemple · {c.full}</div>
+      {correction ? <div className="ft-model">Exemple de réponse · {c.full}</div>
         : <><Line/><Line/>{(!batch || batch.length===1) && <><Line/><Line/></>}</>}
-    </div>)}</>
+    </div>)}{criterion}</>
   if (id === 17) return <>
     <p>□ seul　□ avec aide　□ à revoir</p>
-    {cases ? cases.map((c,i)=><Line key={c.id} long answer={key('Exemple · '+c.full)}>
+    {cases ? cases.map((c,i)=><Line key={c.id} long answer={key('Exemple de réponse · '+c.full)}>
       <b className="fle-num">{offset+i+1}.</b> {batch && batch.total>1 ? c.cue : 'Une phrase que je sais faire'}
     </Line>) : <Line long answer={key(complete(rows[0][0],rows[0][1]))}>Une phrase que je sais faire</Line>}
+    {criterion}
     <Line>À retravailler le</Line>
   </>
   return <>
+    {target && id===2 && <p>Repérez {target.focus}.</p>}
+    {target && [9,15].includes(id) && <p>À vérifier · {target.focus}</p>}
     {(id === 2 || id === 4 || (id === 7 && hints)) && forms(list)}
     {list.map(([q,a,b],i) => {
       const item = cases?.[i]
       const sentence = item?.full ?? complete(q,a)
+      const [before,after] = (item?.gap ?? q.replace(cuePattern,'')).split('…')
+      const explained = sentence + (item ? ' · '+item.reason : '')
       const good = (draw+offset+i)%2 === 0
       // Garder un espace après un distracteur non élidé devant une voyelle.
       const space = a.endsWith('’') && !b.endsWith('’') ? ' ' : ''
       switch (id) {
-        case 2: return <div className="ft-line" key={i}>{correction ? <b>{sentence} · {a}</b> : sentence}</div>
+        case 2: return <div className="ft-line" key={i}>{correction ? <span>{before}<u>{a}</u>{after}</span> : sentence}</div>
         case 5: return <Line key={i} long answer={key((good ? 'Oui' : 'Non · ' + sentence) + (item ? ' · '+item.reason : ''))}>
           {item?.hint && item.hint + ' → '}
           {good ? sentence : complete(item?.gap ?? q,b + space)}{q.match(cuePattern)?.[0]}</Line>
-        case 8: return <Line key={i} long answer={key(sentence)}>{q.split('…')[0]}<b>{b}</b>{space}{q.split('…')[1]}</Line>
-        case 9: return <Line key={i} long answer={key(sentence)}/>
-        case 15: return <Line key={i} long answer={key(sentence)}>{sentence}</Line>
-        default: return <Line key={i} answer={key(a)}><span>{q.split('…')[0]}<span className="fle-blank"/>{q.split('…')[1]}</span></Line>
+        case 8: return <Line key={i} long answer={key(explained)}>{q.split('…')[0]}<b>{b}</b>{space}{q.split('…')[1]}</Line>
+        case 9: return <Line key={i} long answer={key(explained)}/>
+        case 15: return <Line key={i} long answer={key(explained)}>{sentence}</Line>
+        default: return <div className="ft-line" key={i}>
+          {item?.hint && item.hint + ' → '}
+          {before}<span className="fle-blank">{correction && <b className="fd-key">{a}</b>}</span>{after}
+          {!item && q.match(cuePattern)?.[0]}
+        </div>
       }
     })}
   </>

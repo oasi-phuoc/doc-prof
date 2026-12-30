@@ -17,16 +17,16 @@ export type Training = {
 export type Session = { stage: number, tasks: { id: number, batch: number }[] }
 
 const grammar = [
-  ['Je découvre', 'Lisez les exemples à voix haute.', 'Entourez le verbe et soulignez le sujet.'],
-  ['Je reconnais', 'Choisissez la bonne forme et réécrivez la phrase.', 'Associez chaque phrase à une forme de la liste.'],
+  ['Je découvre', 'Lisez les exemples à voix haute.', 'Dans chaque phrase, soulignez la forme de la liste.'],
+  ['Je reconnais', 'Choisissez la bonne forme et réécrivez la phrase.', 'Complétez avec les formes proposées. Une forme peut servir plusieurs fois.'],
   ['Je comprends', 'La phrase convient-elle ? Écrivez oui ou non et expliquez votre choix.'],
   ['Je construis', 'Remettez les groupes dans l’ordre.', 'Complétez chaque phrase.'],
-  ['J’écris', 'Corrigez la partie en gras et réécrivez la phrase.', 'Écrivez les phrases dictées par votre professeur.'],
+  ['J’écris', 'Corrigez la partie en gras et réécrivez la phrase.', 'Écrivez les phrases dictées. Vérifiez la forme indiquée.'],
   ['Je repère ce qui change', 'Comparez chaque paire. Soulignez les mots qui changent.'],
   ['Je transforme', 'Réécrivez la phrase en faisant le changement indiqué.', 'Transformez la phrase selon l’indication.'],
-  ['J’utilise', 'Jouez le dialogue et écrivez vos réponses.', 'Écrivez à votre tour. Utilisez la règle de la leçon.'],
+  ['J’utilise', 'Lisez chaque situation. Répondez par une phrase.', 'Écrivez à votre tour. Utilisez la règle de la leçon.'],
   ['Je mémorise', 'Lisez, cachez puis réécrivez les phrases de mémoire.'],
-  ['Je vérifie', 'Complétez de mémoire. Plusieurs réponses sont parfois possibles.'],
+  ['Je vérifie', 'Complétez sans la liste de mots.'],
 ]
 const vocabulary = [
   ['Je découvre', 'Observez chaque image et dites le mot.', 'Lisez chaque mot à voix haute.', 'Répétez les syllabes.', 'Entourez toutes les lettres demandées.', 'Recopiez les mots sous les images.'],

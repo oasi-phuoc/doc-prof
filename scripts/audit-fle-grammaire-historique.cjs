@@ -10,6 +10,7 @@ const {defaultPage}=get('math/catalog')
 const {unitTitles,unitFor,vocabulary}=get('fle/dossier/parcours')
 const {lessonActivities}=get('fle/curriculum')
 const {lessonB1}=get('fle/b1/programme')
+const {grammarTarget}=get('fle/grammaire/cibles')
 const {grammarRange,grammarUnit}=get('fle/grammaire/questions')
 const {situationBanks,lessonSituations}=get('fle/grammaire/banks')
 const {shortSeries}=get('fle/grammaire/a1/lecons')
@@ -102,10 +103,14 @@ function review(item,unit,topic,objectives) {
     if(unit==='identite') return note('identite/'+identity[code],section,'Conserver les consignes spécifiques et le sens de l’échange.',
       grammarRange(unit,code).max,label)
     const bank=situationBanks.get(grammarUnit(type,unit))
-    if(!code)return situation(bank,three,'La fiche associe choix, transformation et production. Vérifier les trois corrigés.')
+    const target=grammarTarget(bank.unit,bank.revision)
+    if(!code)return situation(bank,three,'La fiche associe choix, transformation et production. '+(target?.criterion ?? 'Vérifier les trois corrigés.'))
     const [stage,title]=actions.get(code)
-    const adapt=[2,4,5,8,9,11,12,13,14,15,16].includes(code)
-    return situation(bank,stage+' · '+title,verdicts[code],adapt?'Adapter':'Conserver',adapt?related:'')
+    // La validation des demandes ouvertes et des distracteurs dépend
+    // toujours de l'adéquation de chaque cas à la consigne.
+    const adapt=[5,8,13,14].includes(code)
+    assert.ok(target,unit)
+    return situation(bank,stage+' · '+title,verdicts[code]+' '+target.criterion,adapt?'Adapter':'Conserver',adapt?related:'')
   }
   if(type.kind==='drill') {
     const resources=fleResources(type)

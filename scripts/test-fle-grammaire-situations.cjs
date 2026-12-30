@@ -5,6 +5,7 @@ const { renderToStaticMarkup } = require('react-dom/server')
 const { root, load } = require('./gattegno-loader.cjs')
 const get = file => load(root + '/src/fle/' + file)
 const { situationBanks } = get('grammaire/banks')
+const { grammarTarget } = get('grammaire/cibles')
 const { trainingCases, Grammar } = get('entrainement/Grammaire')
 const { chapter, unitFor } = get('dossier/parcours')
 const { ordered, redrawDossier } = get('dossier/worksheet')
@@ -99,6 +100,8 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
     const menu = fleMenu(activity,{topic:activity.topic, exerciseType:activity.id})
     assert.ok(menu.items.some(t=>t.options?.context),unit)
     const choices = menu.items.filter(t => t.options?.part === 'grammaire' && !t.options.context)
+    const target = grammarTarget(unit,bank.revision)
+    assert.ok(target?.focus && target.criterion,unit)
     if (unit==='identite') {
       assert.deepEqual(choices.map(t=>t.options.training?.ids[0] ?? 0),[0,2,4,1,3,7])
       continue
@@ -119,6 +122,10 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
       assert.ok(student.includes(c.id) && key.includes(c.full), c.id)
       assert.ok(!student.includes(c.full), c.id)
     }
+    assert.ok(key.includes(target.criterion),unit)
+    assert.ok(!student.includes(target.criterion),unit)
+    assert.ok(choices.some(c=>c.label==='Repérer '+target.focus),unit)
+    assert.ok(choices.some(c=>c.label==='Dictée · '+target.focus),unit)
     const used = new Set(picked.map(c => c.id))
     for (let id = 1; id <= 16; id++) {
       const task = { id, draw:42, unit, chapter:chapter(unit), hints:true, revision:bank.revision }
@@ -126,7 +133,16 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
       assert.ok(cases.length)
       const sheet = render(Grammar,task,false)
       const answers = render(Grammar,task,true)
+      if ([2,9,15].includes(id)) assert.ok(sheet.includes(target.focus),unit)
+      if (id===11 || id===12) assert.equal(sheet.includes('<b>Exemple</b>'),id===11,unit)
+      if (id===13 || id===14) {
+        assert.ok(answers.includes(target.criterion) && answers.includes('Exemple de réponse'),unit)
+        assert.ok(!sheet.includes(target.criterion),unit)
+      }
       for (const c of cases) {
+        if (id===2) assert.ok(answers.includes('<u>'+c.answer+'</u>'),c.id)
+        if ([3,5,8,9,11,12,15].includes(id)) assert.ok(answers.includes(renderToStaticMarkup(c.reason)),c.id)
+        if ([4,7,16].includes(id)) assert.ok(answers.includes('<b class="fd-key">'+c.answer+'</b>'),c.id)
         assert.ok(!used.has(c.id), c.id)
         used.add(c.id)
         if ([6,8,9,11,12,13,14,15,17].includes(id)) assert.ok(answers.includes(c.full),c.id)
@@ -344,4 +360,16 @@ test('Le travail · les cinquante portraits du catalogue ciblent les qualités p
   assert.deepEqual(saved.items.map(item=>item.grammar.unit.answers),picked.map(u=>u.answers))
   const national=fleTypes.find(t=>unitFor(t)==='nationalites')
   assert.ok(fleMenu(national,{topic:national.topic,exerciseType:national.id}).items.some(x=>x.id===previous))
+})
+
+test('Une série de transformations ne peut pas fournir son propre exemple',()=>{
+  const unit='caractere'
+  const bank=situationBanks.get(unit)
+  const props={id:11,draw:42,unit,chapter:chapter(unit),hints:true,revision:2,quantity:50}
+  const first=render(Grammar,{...props,batch:{total:50,length:3,offset:0}},false)
+  assert.doesNotMatch(first,/<b>Exemple<\/b>/)
+  assert.ok(!bank.cases.some(c=>first.includes(c.full)))
+  const last=render(Grammar,{...props,quantity:6,batch:{total:6,length:3,offset:3}},false)
+  assert.doesNotMatch(last,/<b>Exemple<\/b>/)
+  assert.ok(!bank.cases.some(c=>last.includes(c.full)))
 })

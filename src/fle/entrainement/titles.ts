@@ -1,10 +1,11 @@
+import { grammarTarget } from '../grammaire/cibles'
 import { catalogue, type Session, type Training } from './catalogue'
 
 const grammar = [
   'La règle en exemples', 'Repérer les formes', 'Choisir la bonne forme', 'Associer les formes et les phrases',
   'Vérifier le sens des phrases', 'Remettre les groupes dans l’ordre', 'Compléter les phrases',
   'Corriger les erreurs', 'Dictée de phrases', 'Comparer deux phrases', 'Transformer une phrase',
-  'Transformer une autre phrase', 'Dialogue à deux', 'Écrire avec la règle', 'Réécrire de mémoire',
+  'Transformer sans modèle', 'Répondre en situation', 'Écrire avec la règle', 'Réécrire de mémoire',
   'Compléter de mémoire',
 ]
 const vocabulary:Record<number,string> = {
@@ -28,7 +29,13 @@ const identityTitles:Record<number,string> = {
 }
 
 export function exerciseTitle(subject:Training['subject'],id:number,unit?:string) {
-  if (subject==='grammaire') return (unit==='identite' && identityTitles[id]) || grammar[id-1]
+  if (subject==='grammaire') {
+    if (unit==='identite' && identityTitles[id]) return identityTitles[id]
+    const target=unit && grammarTarget(unit)
+    if (target && id===2) return 'Repérer '+target.focus
+    if (target && id===9) return 'Dictée · '+target.focus
+    return grammar[id-1]
+  }
   return vocabulary[id]
 }
 

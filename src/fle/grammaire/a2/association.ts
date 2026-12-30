@@ -64,7 +64,7 @@ function relative(unit: string, items: string[]) {
         first + ' [' + pronoun + ']' + (pronoun === 'qu’' ? '' : ' ') + rest + end,
         [subject ? 'que' : 'qui', 'où'],
         source,
-        'Reliez les deux phrases. Ne répète pas « ' + name + ' ».',
+        'Reliez les deux phrases. Ne répétez pas « ' + name + ' ».',
         source + ' Comment éviter la répétition ?',
         undefined,
         reason,

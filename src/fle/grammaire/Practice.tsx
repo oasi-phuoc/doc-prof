@@ -1,3 +1,4 @@
+import { grammarTarget } from './cibles'
 import { situationPractice } from './practice-bank'
 import type { Picked } from '../comprehension/questions'
 import { GoodForm } from './GoodForm'
@@ -10,7 +11,7 @@ function Answer({ correction, item, lines = 1, example = false }: {
   correction: boolean, item: Situation, lines?: number, example?: boolean
 }) {
   if (!correction) return <>{Array.from({length:lines}, (_,i) => <div key={i} className="fle-line"/>)}</>
-  return <p className="fd-key">{example && 'Exemple · '}{item.full}
+  return <p className="fd-key">{example && 'Exemple de réponse · '}{item.full}
     {!example && <><br/>{item.reason}</>}</p>
 }
 
@@ -26,6 +27,7 @@ export function Practice({ bank, draw, correction, story = false, batch,practice
   const transform = cases[Math.max(3,total)]
   const production = cases[Math.max(3,total)+1]
   const brief = story ? reuse(production) : undefined
+  const criterion = brief?.criterion ?? grammarTarget(bank.unit,bank.revision)?.criterion
   return <>
     <div className="fd-good-forms">{questions.map((item,i)=>
       <GoodForm key={item.id} caseId={item.id} number={offset+i+1} prompt={item.prompt} full={item.full}
@@ -42,7 +44,7 @@ export function Practice({ bank, draw, correction, story = false, batch,practice
       <h3>À vous{brief && ' · '+brief.support}</h3>
       <p>{production.production}</p>
       <Answer correction={correction} item={production} lines={2} example/>
-      {correction && brief && <p className="fd-key">Accepter aussi toute réponse qui garde le sens. {brief.criterion}</p>}
+      {correction && criterion && <p className="fd-key">Accepter aussi toute réponse qui garde le sens. {criterion}</p>}
     </section>
     </>}
   </>

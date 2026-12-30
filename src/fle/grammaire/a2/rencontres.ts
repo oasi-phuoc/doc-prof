@@ -98,7 +98,7 @@ function place(unit: string, items: string[]) {
   return series(
     unit,
     'Le mot y remplace un lieu. Il va au cours. Il y va. Je vais au cours. J’y vais.',
-    'Répondez avec y. Ne répète pas le lieu.',
+    'Répondez avec y. Ne répétez pas le lieu.',
     items,
     (row) => {
       const [where, phrase] = row.split('/')

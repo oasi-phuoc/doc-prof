@@ -69,7 +69,7 @@ export function IdentityTraining({id,correction,draw,batch,quantity,practice}:{
   }
   return <section data-format={id}>
     {!offset && <Consigne text={instructions[id]}/>}
-    {(id===4 || id===5) && <Choices words={choices}/>}
+    {(id===4 || id===5) && <Choices balanced words={choices}/>}
     <div className="fd-identity-lines">{Array.from({length},(_,j)=>
       <div key={j}><b className="fle-num">{offset+j+1}.</b><div>{row(offset+j)}</div></div>)}</div>
   </section>

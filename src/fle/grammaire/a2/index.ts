@@ -22,7 +22,7 @@ import { contrasts } from './contraste'
 
 const directRule =
   'Remplacez le nom par le, la ou les. Devant une voyelle ou un h muet, le et la deviennent l’. Je prends la tasse → Je la prends.'
-const reuse = 'Répondez avec le, la, l’ ou les. Ne répète pas le nom.'
+const reuse = 'Répondez avec le, la, l’ ou les. Ne répétez pas le nom.'
 const past = 'Racontez ce qui s’est passé. Utilisez le passé composé avec avoir.'
 export const a2Banks = [
   makeBank(
