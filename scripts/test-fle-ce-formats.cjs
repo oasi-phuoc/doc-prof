@@ -24,8 +24,10 @@ const firstIndex = {
   campus:42,
   materiel:42,
   devoirs:42,
+  inscription:42,
 }
 const topics = {
+  inscription:/inscri|s’inscr|carte|badge|guichet|étudiant|formulaire|dossier|passeport|courriel|signature|inscription|place|attestation|pièce d’identité/iu,
   devoirs:/devoir|examen|exposé|test|révis|diplôme|épreuve|corrig|réponse|exercic|copie|apprend|dictée|apprenez|apprends|cahier|fiche|oral|résultat|prépar|note|convocation|lecture|professeur|consigne/iu,
   materiel:/matériel|consigne|gomme|feutr|crayon|agrafe|ciseaux|surligneur|feuill|papier|fiche|ca(?:rte|hier|rton)|livre|trousse|sac|stylo|colle|collez|classeur|règle|taille-crayon|équerre|pinceau|découp|tableau|compas|calculatrice|pochette|tablette|photocopie|imprimante|dossier|couverture|carnet|dictionnaire|correcteur|intercalaire|étiquette/iu,
   campus:/école|campus|classe|bureau|gymnase|cour|couloir|hall|collège|secrétariat|bibliothèque|cantine|université|bâtiment|étage|salle|escalier|professeur|élève|entr[ée]|laboratoire/iu,

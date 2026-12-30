@@ -30,6 +30,7 @@ import { horaires } from './lectures/a1-l07'
 import { campus } from './lectures/campus'
 import { materiel } from './lectures/materiel'
 import { devoirs } from './lectures/devoirs'
+import { inscription } from './lectures/inscription'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -118,6 +119,7 @@ const supplements:Record<string,Support[]> = {
   campus,
   materiel,
   devoirs,
+  inscription,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)
