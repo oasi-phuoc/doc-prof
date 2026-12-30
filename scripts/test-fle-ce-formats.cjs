@@ -16,9 +16,10 @@ const firstIndex = {
   descriptionLieu:29, portrait:31, caractere:28,
   dateInvitation:44, mois:39, saisons:44, heureInvitation:44,
   'a1-l03':40, buffet:40,
-  adresse:37, logements:37,
+  adresse:37, logements:37, 'a1-l04':37,
 }
 const topics = {
+  'a1-l04':/salon|chambre|cuisine|bureau|escalier|buanderie|cave|salle|garage|hall|jardin|cour|entrée|toit|couloir|terrasse|véranda|balcon|fenêtre/iu,
   logements:/appart|résidence|chambre|maison|chalet|logement|loyer|villa|colocat|studio|immeuble|hôtel|dortoir|gîte|tour|ferme|camping|caravane|tente|auberge|foyer|refuge|cabane|duplex|château/iu,
   adresse:/adresse|rue|avenue|numéro|localité|code postal|guichet|route|chemin|place du|passage des|NPA|allée des|case postale|quai du|portail|nom de famille/iu,
   mois:/\b(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\b/iu,

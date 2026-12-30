@@ -17,6 +17,7 @@ import { invitations } from './lectures/invitations'
 import { buffet } from './lectures/buffet'
 import { adresse } from './lectures/adresse'
 import { logements } from './lectures/logements'
+import { pieces } from './lectures/pieces'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -97,7 +98,7 @@ const supplements:Record<string,Support[]> = {
   descriptionLieu, portrait, caractere,
   dateInvitation, mois, saisons, heureInvitation,
   'a1-l03': invitations, buffet,
-  adresse, logements,
+  adresse, logements, 'a1-l04': pieces,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)

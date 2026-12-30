@@ -424,7 +424,7 @@ export const adresse:Support[] = [
   [['announcement'],'Une enveloppe dans le tram',
     'Trouvé ce matin dans le tram 12, une enveloppe blanche avec une adresse à Carouge. Le nom est difficile à lire. Son propriétaire peut la chercher au kiosque de la gare avant la fermeture à dix-huit heures.',
     ['Quel objet est au kiosque ?','Une enveloppe','Une montre','Un billet'],
-    ['Où était cet objet ?','Dans le tram','Dans le train','Sur un banc'],
+    ['Où a-t-on trouvé l’enveloppe ?','Dans le tram','Dans le train','Sur un banc'],
     ['Quelle ville figure sur l’adresse ?','Carouge','Genève','Nyon'],
     ['Quand ferme le kiosque ?','À 18 h','À 12 h','À 20 h']],
   [['announcement'],'Un voisin connaît-il cette personne ?',
