@@ -539,7 +539,7 @@ function Pilot({ chapters, scope, share }: { chapters: Chapter[]; scope: string;
         </>}
       </section>}
     </>}
-    {screen === 'editor' && draft && <Editor practical={pq} editing={editing} questions={draft.questions}
+    {screen === 'editor' && draft && <Editor domain={draft.chapter.domain} practical={pq} editing={editing} questions={draft.questions}
       cancel={() => { edit(undefined); setScreen('prepare') }}
       save={q => {
         const next = pq ? { ...q, group: 'mission' } : q

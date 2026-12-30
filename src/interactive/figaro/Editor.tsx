@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import { invalidQuestion, type Question } from './catalog'
+import { Attachments } from './Attachments'
+import { PictureField } from './PictureField'
+import type { Subject } from './policy'
 import { Choices } from './Match'
 
-export function Editor({ questions, cancel, save, practical = false, editing }: {
-  practical?: boolean; editing?: number; questions: Question[]; cancel: () => void; save: (q: Question) => void
+export function Editor({ domain, questions, cancel, save, practical = false, editing }: {
+  domain: Subject; practical?: boolean; editing?: number; questions: Question[]; cancel: () => void; save: (q: Question) => void
 }) {
   const [q, set] = useState<Question>(editing === undefined ? { unit: 'Questions ajoutées', prompt: '', correct: -1,
     choices: ['', '', '', ''], hint: '', explanation: '' } : questions[editing])
@@ -21,7 +24,7 @@ export function Editor({ questions, cancel, save, practical = false, editing }: 
   if (preview) return <>
     <h1>Aperçu élève</h1>
     <section className="fg-panel">
-      <h2>{q.prompt}</h2><Choices q={q} /><button onClick={() => show(false)}>Retour à la question</button>
+      <h2>{q.prompt}</h2><Attachments q={q} /><Choices q={q} /><button onClick={() => show(false)}>Retour à la question</button>
     </section>
   </>
   const n = q.choices.length
@@ -30,6 +33,9 @@ export function Editor({ questions, cancel, save, practical = false, editing }: 
     {practical && <p>Demande une décision concrète. Justifie la bonne réponse à partir d’un fait, d’un document ou d’une consigne de travail.</p>}
     <form className="fg-panel" onSubmit={e => { e.preventDefault(); submit(true) }}>
       <label>Question<input maxLength={260} value={q.prompt} onChange={e => set({ ...q, prompt: e.target.value })} /></label>
+      <PictureField domain={domain} value={q.images?.[0]} change={src => set(previous => ({
+        ...previous, images: src ? [src] : undefined,
+      }))} />
       <strong>Cochez la bonne réponse.</strong>
       {q.choices.map((c, i) => <div className="fg-line" key={i}>
         <input type="radio" name="answer" aria-label={'Réponse ' + (i + 1)} checked={q.correct === i}

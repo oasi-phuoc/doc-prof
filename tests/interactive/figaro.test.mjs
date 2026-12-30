@@ -50,7 +50,7 @@ try {
   const wrong = g => answer(g, (g.questions[g.index].correct + 1) % g.questions[g.index].choices.length)
   const success = (g, move) => advance(act(right(g), move))
 
-  await test('Jeux personnels par compte, données strictement textuelles et étapes PQ liées', async () => {
+  await test('Jeux personnels par compte, images autorisées et étapes PQ liées', async () => {
     const { readShelf, authors, openAuthored, shelfKey } = await load('authored')
     const access = { account: 'admin', domains: Object.keys(labels) }
     const allowed = authors(samples, access)
@@ -80,12 +80,22 @@ try {
     assert.throws(() => readShelf(raw({ ...game, questions: [first, first] }), allowed))
     assert.throws(() => readShelf(raw({ ...game, questions: [{ ...first, correct: -1 }] }), allowed))
     assert.throws(() => readShelf(raw({ ...game, questions: [{ ...first, images: ['https://example.org'] }] }), allowed))
+    const { pictures } = await load('pictures')
+    const src = '/lib/images/vocabulaire/transports/camion.webp'
+    const picture = { ...game, questions: [{ ...first, images: [src] }] }
+    assert.deepEqual(readShelf(raw(picture), allowed), [picture])
+    const languageOnly = [...pictures('fle-a1').keys()].find(image => !pictures('logistique-pq').has(image))
+    assert.ok(languageOnly)
+    for (const images of [[src, src], [src + '?x=1'], ['data:image/webp;base64,AAA='], ['/lib/images/tcf/private.webp']]) {
+      assert.throws(() => openAuthored({ ...game, questions:[{ ...first, images }] }, allowed))
+    }
     const pq = { ...game, domain: 'logistique-pq', topic: 'sta1', context: 'Un colis est endommagé.' }
     assert.throws(() => readShelf(raw(pq), allowed))
     pq.questions = [{ ...first, group: 'mission', prompt: 'Quel geste faut-il faire en premier ?',
       choices: ['Signaler le dommage', 'Ranger le colis'], correct: 0, hint: 'Le dommage doit rester visible.',
       explanation: 'Il faut garder une trace du dommage avant le rangement.' }]
     assert.equal(openAuthored(pq, allowed).chapter.context, pq.context)
+    assert.throws(() => openAuthored({ ...pq, questions: [{ ...pq.questions[0], images:[languageOnly] }] }, allowed))
     assert.throws(() => openAuthored(pq, restricted))
     assert.throws(() => openAuthored({ ...pq, context: '' }, allowed))
   })

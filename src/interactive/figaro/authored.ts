@@ -1,4 +1,5 @@
 import { invalidQuestion, permitted, type Chapter, type Question } from './catalog'
+import { pictures } from './pictures'
 import { hash } from '../domain/seeds'
 import { allows, labels, type Access, type Subject } from './policy'
 
@@ -10,8 +11,8 @@ const text = (v: unknown, max: number): v is string => typeof v === 'string' && 
 const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
 const only = (v: object, keys: string[]) => Object.keys(v).every(k => keys.includes(k))
 
-/** Only deliberately authored text can be retained. Never copy or import
- * a bank, an exam, a personal sheet, an attachment or its metadata here. */
+/** Retain teacher text and at most one approved course illustration per question.
+ * Never import exam content, a private sheet, arbitrary uploads or external URLs. */
 function validate(input: unknown, choices: Chapter[]): SavedGame {
   const invalid = () => new Error('Ce jeu personnel ne peut pas être ouvert avec ce compte.')
   if (!record(input) || !only(input, ['id', 'title', 'domain', 'topic', 'context', 'questions']) ||
@@ -23,11 +24,13 @@ function validate(input: unknown, choices: Chapter[]): SavedGame {
   if (practical ? !text(input.context, 800) || input.questions.length > 6 : input.context !== undefined) throw invalid()
   const questions: Question[] = []
   for (const q of input.questions) {
-    if (!record(q) || !only(q, ['prompt', 'choices', 'hint', 'explanation', 'correct', 'unit', 'group']) ||
+    if (!record(q) || !only(q, ['prompt', 'choices', 'hint', 'explanation', 'correct', 'unit', 'group', 'images']) ||
       !text(q.prompt, 260) || !Array.isArray(q.choices) || q.choices.some(c => !text(c, 140)) ||
       typeof q.hint !== 'string' || q.hint.length > 180 || typeof q.explanation !== 'string' || q.explanation.length > 240 || typeof q.correct !== 'number' ||
       q.unit !== 'Questions ajoutées' || (practical ? q.group !== 'mission' : q.group !== undefined)) throw invalid()
-    const question: Question = { unit: q.unit, prompt: q.prompt, choices: [...q.choices], correct: q.correct,
+    if (q.images !== undefined && (!Array.isArray(q.images) || q.images.length !== 1 ||
+      !pictures(chapter.domain).has(q.images[0]))) throw invalid()
+    const question: Question = { ...(q.images ? { images: [q.images[0]] } : {}), unit: q.unit, prompt: q.prompt, choices: [...q.choices], correct: q.correct,
       hint: q.hint, explanation: q.explanation, ...(practical ? { group: 'mission' } : {}) }
     if (invalidQuestion(question, questions, practical) || question.hint.trim().toLocaleLowerCase('fr') === question.choices[question.correct].trim().toLocaleLowerCase('fr')) throw invalid()
     questions.push(question)
