@@ -11,15 +11,15 @@ const { ContextSheet } = load(root + '/src/fle/grammaire/contextes/ContextSheet'
 const objectifs = require('../src/fle/grammaire/contextes/objectifs.json')
 const mots = texte => texte.toLocaleLowerCase('fr').match(/\p{L}+/gu) ?? []
 
-test('A1 · des salutations au centre de soins, au moins dix cas par objectif', () => {
-  for (let i = 1; i <= 76; i++) {
+test('A1 · des salutations au voyage en autocar, au moins dix cas par objectif', () => {
+  for (let i = 1; i <= 89; i++) {
     const code = 'G' + String(i).padStart(3, '0')
     assert.ok(variantesA1[code]?.length >= 8, code)
   }
 })
 
 test('Les séries A1 à partir des jours gardent les exemples A et B puis leurs huit variantes', () => {
-  for (const {id: context, unit, first, second} of objectifs.filter(o => o.id >= 'G019' && o.id <= 'G076')) {
+  for (const {id: context, unit, first, second} of objectifs.filter(o => o.id >= 'G019' && o.id <= 'G089')) {
     const options = {context, practiceQuantity:10}
     const cases = contextItems(options)
     assert.deepEqual(cases.map(t => t.id), ['A','B',3,4,5,6,7,8,9,10].map(s => context+'-'+s))
@@ -160,4 +160,14 @@ test('Au comptoir et au cabinet, les corrigés conservent les articles et les pr
     assert.doesNotMatch(réponse, /à le(?:s)? |à la (?:oreille|épaule|genou)|au cheville/iu)
   for (const [, , réponse] of variantesA1.G075)
     assert.match(réponse, /\bchez /iu)
+})
+
+test('Après une chute ou en voyage, les accords suivent la personne et le nom', () => {
+  for (const [, , réponse] of variantesA1.G081) {
+    assert.match(réponse, /(?:suis|est|sont) tombée?s?(?!\p{L})/iu)
+    assert.doesNotMatch(réponse, /\b(?:ai|a|ont) tombé|elles sont tombés\b/iu)
+  }
+  for (const cas of [variantesA1.G079,variantesA1.G086,variantesA1.G087,variantesA1.G088,variantesA1.G089])
+    for (const [, , réponse] of cas)
+      assert.doesNotMatch(réponse, /\b(?:quel (?:sortie|voie|voiture|boîte)|quelle (?:parking|billet|train|sirop)|quels (?:zones|routes|villes)|quelles (?:tunnels|comprimés|tarifs))\b/iu)
 })

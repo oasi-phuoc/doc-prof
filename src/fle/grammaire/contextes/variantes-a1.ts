@@ -1,3 +1,4 @@
+import { pharmacieDeplacements } from './variantes-pharmacie-deplacements'
 import { repasSante } from './variantes-repas-sante'
 import { journeeTravailAchats } from './variantes-journee-travail-achats'
 import { logementEcole } from './variantes-logement-ecole'
@@ -1575,4 +1576,5 @@ export const variantesA1: Variantes = {
   ...logementEcole,
   ...journeeTravailAchats,
   ...repasSante,
+  ...pharmacieDeplacements,
 }
