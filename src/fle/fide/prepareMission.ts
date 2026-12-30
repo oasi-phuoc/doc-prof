@@ -7,6 +7,7 @@ import { objectives } from '../entrainement/plan'
 import { missions, type MissionId, type Mission } from './catalogue'
 import type { Workshop } from './workshop'
 import { dinnerListening, invitationDiner } from './invitation'
+import { cinema, cinemaListening } from './cinema'
 
 type Pair = [string,string]
 type Prepared = Workshop & {theme:string,languageTitle:string}
@@ -188,6 +189,9 @@ export function prepareMission(id:MissionId):Prepared {
   }
   if(id==='atelier-a1-l03-1') {
     return {...workshop,...invitationDiner,listen:{...workshop.listen,...dinnerListening}}
+  }
+  if(id==='atelier-a1-l03-2') {
+    return {...workshop,...cinema,listen:{...workshop.listen,...cinemaListening}}
   }
   return workshop
 }

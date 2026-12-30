@@ -41,7 +41,7 @@ for (const id of published) {
   assert.equal(listening.questions.length,5,id)
   assert.ok(scenarios[id].scenes[listening.scene-1]?.trim(),id)
   assert.ok(listening.script.trim(),id)
-  if (id.startsWith('atelier-heureInvitation-') || id === 'atelier-a1-l03-1') {
+  if (id.startsWith('atelier-heureInvitation-') || id === 'atelier-a1-l03-1' || id === 'atelier-a1-l03-2') {
     assert.ok(!withoutArt.has(id),id)
     const text=listening.script.toLowerCase()
     listening.choices.forEach((pair,i)=>{

@@ -67,11 +67,15 @@ test('CO · les banques A1 et A2 ont des titres uniques et des réponses distinc
   }
 })
 
-const firstUnits=['salutations','identite','nationalites','metiers']
+// Nombre de manuscrits historiques avant l’ajout des nouvelles séries de QCM.
+const firstQcm={
+  salutations:0, identite:10, nationalites:10, metiers:10,
+  descriptionLieu:1, portrait:10, caractere:1,
+}
 
-test('CO A1.1 et A1.2 · chaque sous-thème propose dix écoutes par genre après dédoublonnage',()=>{
+test('CO A1.1 à A1.3 · chaque sous-thème propose dix écoutes par genre après dédoublonnage',()=>{
   const {documentsFor,listeningOrder}=get('fle/co/media')
-  for (const unit of [...firstUnits,'a1-l02','etatCivil','parente']) {
+  for (const unit of [...Object.keys(firstQcm),'a1-l02','etatCivil','parente']) {
     const bank=documentsFor(unit)
     const genres=listeningOrder(unit).map(i=>bank[i].genre)
     for(const genre of ['Dialogue','Annonce','Présentation et récit','Émission de radio','Publicité','Message vocal','Consignes'])
@@ -80,14 +84,13 @@ test('CO A1.1 et A1.2 · chaque sous-thème propose dix écoutes par genre aprè
   }
 })
 
-test('CO A1.1 · les nouveaux documents donnent trois choix et seule la réponse entendue est correcte',()=>{
+test('CO A1 · les nouveaux documents donnent trois choix et seule la réponse entendue est correcte',()=>{
   const {documentsFor,listeningOrder}=get('fle/co/media')
   const normalize=s=>' '+s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' '
-  for (const unit of firstUnits) {
+  for (const [unit,first] of Object.entries(firstQcm)) {
     const bank=documentsFor(unit)
     const indices=new Map(listeningOrder(unit).map(i=>[bank[i].src,i]))
-    // Les trois banques historiques commencent par dix manuscrits, dont des réponses libres.
-    for (const script of scripts[unit].slice(unit==='salutations'?0:10)) {
+    for (const script of scripts[unit].slice(first)) {
       const track=indices.get(script.src)
       assert.ok(track!=null,script.titre)
       const pool=dossierPool(null,{unit,part:'CO',options:{coMode:'document',track,draw:42}})

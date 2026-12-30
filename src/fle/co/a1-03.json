@@ -1,28 +1,1136 @@
 {
-  "descriptionLieu": [{
-    "type": "Dialogue",
-    "titre": "La cage est ouverte",
-    "texte": "— Sami, tu vois mon oiseau ? Sa cage est ouverte !\n— Attends, Léa. Elle est où, la cage ?\n— Sur la table, à gauche du livre.\n— Regarde sous la table ! Ton oiseau est là, entre les deux sacs.\n— Merci, Sami ! Je le vois.",
-    "questions": [
-      ["Que cherche Léa ?", "Son oiseau", "Son livre", "Son sac"],
-      ["Où est la cage ?", "Sur la table", "Dans le sac", "Sous la table"],
-      ["Qu’y a-t-il à droite de la cage ?", "Un livre", "Une lampe", "Une clé"],
-      ["Qui trouve l’oiseau ?", "Sami", "Léa", "La voisine"],
-      ["Où est l’oiseau ?", "Entre les sacs", "Sur le livre", "Dans la cage"]
-    ]
-  }],
-  "caractere": [{
-    "type": "Dialogue",
-    "titre": "Lire à deux",
-    "texte": "— Léo, je cherche quelqu’un pour lire à deux. Je lis lentement.\n— Nora, tu peux lire avec Amir. Il est très patient.\n— Ah oui ?\n— Oui, il attend quand tu cherches un mot. Et il a de l’humour !\n— Merci, Léo. Je vais lui parler après le cours.",
-    "questions": [
-      ["Qui cherche un partenaire ?", "Nora", "Léo", "Amir"],
-      ["Que veut faire Nora ?", "Lire", "Écrire", "Dessiner"],
-      ["Qui propose de lire avec Amir ?", "Léo", "Nora", "Le professeur"],
-      ["Comment est Amir ?", "Patient", "Impatient", "Timide"],
-      ["Quand Nora va-t-elle parler à Amir ?", "Après le cours", "Avant le cours", "Pendant la pause"]
-    ]
-  }],
+  "descriptionLieu": [
+    {
+      "type": "Dialogue",
+      "titre": "La cage est ouverte",
+      "texte": "— Sami, tu vois mon oiseau ? Sa cage est ouverte !\n— Attends, Léa. Elle est où, la cage ?\n— Sur la table, à gauche du livre.\n— Regarde sous la table ! Ton oiseau est là, entre les deux sacs.\n— Merci, Sami ! Je le vois.",
+      "questions": [
+        ["Que cherche Léa ?", "Son oiseau", "Son livre", "Son sac"],
+        ["Où est la cage ?", "Sur la table", "Dans le sac", "Sous la table"],
+        ["Qu’y a-t-il à droite de la cage ?", "Un livre", "Une lampe", "Une clé"],
+        ["Qui trouve l’oiseau ?", "Sami", "Léa", "La voisine"],
+        ["Où est l’oiseau ?", "Entre les sacs", "Sur le livre", "Dans la cage"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Pause au bord du lac",
+      "texte": "Un café les pieds dans le sable ? Bienvenue à la Plage bleue ! Notre terrasse se trouve entre le port et la piscine. À gauche du bar, des chaises longues vous attendent. Ce matin, le croissant est offert avec chaque boisson chaude.",
+      "questions": [
+        ["Comment s’appelle le café ?", "La Plage bleue", "Le Petit Pont", "Le Beau Rivage"],
+        ["Où est la terrasse ?", "Entre le port et la piscine", "Devant la gare", "Près de la forêt"],
+        ["Que trouve-t-on à gauche du bar ?", "Des chaises longues", "Des vélos", "Des bateaux"],
+        ["Qu’est-ce qui est offert ?", "Le croissant", "Le jus de pomme", "La glace"],
+        ["Quand peut-on profiter de cette offre ?", "Ce matin", "Ce soir", "Demain"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Des chaussures bien rangées",
+      "texte": "Des chaussures partout dans votre entrée ? Essayez le meuble Léon ! Il se place derrière la porte. En bas, il y a de la place pour six paires. En haut, un tiroir pour vos clés. Venez le voir au magasin du centre.",
+      "questions": [
+        ["Dans quelle pièce place-t-on ce meuble ?", "Votre entrée", "Votre cuisine", "Votre chambre"],
+        ["Où peut-on le mettre ?", "Derrière la porte", "Sous la fenêtre", "À côté du lit"],
+        ["Que range-t-on en bas ?", "Des chaussures", "Des sacs", "Des livres"],
+        ["Combien de paires peut-on ranger ?", "Six", "Huit", "Dix"],
+        ["Qu’y a-t-il en haut ?", "Un tiroir", "Une lampe", "Un miroir"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une nuit dans les arbres",
+      "texte": "Envie de dormir dans la forêt ? Réservez notre petite maison en bois, à trois mètres du sol ! Depuis votre lit, regardez les oiseaux. Le matin, un panier avec du pain frais vous attend en haut de l’escalier. Appelez le camping des Pins !",
+      "questions": [
+        ["Où peut-on dormir ?", "Dans la forêt", "Sur une île", "Au bord de la mer"],
+        ["En quelle matière est la maison ?", "En bois", "En pierre", "En verre"],
+        ["Que peut-on regarder depuis le lit ?", "Les oiseaux", "Les bateaux", "Les trains"],
+        ["Que trouve-t-on dans le panier ?", "Du pain frais", "Des fleurs", "Des pommes"],
+        ["Où est posé le panier ?", "En haut de l’escalier", "Devant le garage", "Sous le lit"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le coin des petits lecteurs",
+      "texte": "Vous cherchez une histoire pour ce soir ? À la librairie du Chat, les albums pour enfants sont au fond du magasin, derrière les bandes dessinées. Asseyez-vous sur le tapis vert pour lire ensemble. Cette semaine, pour deux albums achetés, choisissez une affiche gratuite !",
+      "questions": [
+        ["Que vend la librairie pour les enfants ?", "Les albums", "Les jouets", "Les cahiers"],
+        ["Où sont les albums dans la librairie ?", "Au fond du magasin", "Près de la caisse", "À l’entrée"],
+        ["Qu’y a-t-il devant les albums ?", "Les bandes dessinées", "Les journaux", "Les dictionnaires"],
+        ["Où peut-on s’asseoir ?", "Sur le tapis vert", "Sur le canapé gris", "Sur le banc blanc"],
+        ["Quel cadeau peut-on choisir ?", "Une affiche", "Une carte", "Une peluche"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le marché sur deux roues",
+      "texte": "Aujourd’hui, les légumes viennent chez vous ! Le vélo rouge de la ferme s’arrête devant la mairie à midi et sur la place du village à cinq heures. Regardez dans les caisses à l’arrière du vélo. Les tomates sont à deux francs le kilo !",
+      "questions": [
+        ["Que vend la ferme ?", "Les légumes", "Les œufs", "Les fromages"],
+        ["De quelle couleur est le vélo ?", "Rouge", "Bleu", "Jaune"],
+        ["Où est le vélo à midi ?", "Devant la mairie", "Derrière le stade", "Sous le pont"],
+        ["Où sont les caisses ?", "À l’arrière du vélo", "À côté du banc", "Dans une voiture"],
+        ["Combien coûte un kilo de tomates ?", "Deux francs", "Trois francs", "Cinq francs"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Des fleurs à la fenêtre",
+      "texte": "Votre balcon est petit ? Chez Rose et Lilas, nous avons des pots pour le bord de la fenêtre. Plantez des fleurs à l’extérieur et profitez des couleurs depuis votre salon ! Rendez-vous samedi sous la grande tente du marché. Nos pots sont à moitié prix.",
+      "questions": [
+        ["Quelle partie du logement est petite ?", "Votre balcon", "Votre terrasse", "Votre cuisine"],
+        ["Que propose le magasin ?", "Des pots", "Des rideaux", "Des tableaux"],
+        ["Où planter les fleurs ?", "À l’extérieur", "Dans le couloir", "Dans le garage"],
+        ["Depuis quelle pièce peut-on les voir ?", "Votre salon", "Votre chambre", "Votre bureau"],
+        ["Où retrouver le vendeur samedi ?", "Sous la grande tente", "À la poste", "Devant le cinéma"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "La piste des étoiles",
+      "texte": "Faites du patin à glace en famille à la patinoire des Étoiles ! L’entrée est en face de la gare. Louez vos patins au guichet de droite et laissez vos sacs dans les casiers derrière vous. Le mercredi, les enfants entrent gratuitement.",
+      "questions": [
+        ["Quelle activité propose-t-on ?", "Du patin à glace", "Du ski", "Du vélo"],
+        ["Où est l’entrée ?", "En face de la gare", "Derrière le musée", "À côté du lac"],
+        ["Où louer le matériel ?", "Au guichet de droite", "À l’étage", "Au café"],
+        ["Où laisser les sacs ?", "Dans les casiers", "Sur les bancs", "Dans le bus"],
+        ["Quel jour les enfants entrent-ils gratuitement ?", "Le mercredi", "Le dimanche", "Le mardi"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le bureau qui disparaît",
+      "texte": "Pas de place pour travailler à la maison ? Avec le bureau Pliant, c’est facile ! Ouvrez les portes de cette armoire. Au milieu, il y a une table pour votre ordinateur. Au-dessus, trois étagères pour les dossiers. Fermez les portes après le travail, et tout est rangé !",
+      "questions": [
+        ["Quel meuble faut-il ouvrir ?", "Cette armoire", "Ce coffre", "Ce canapé"],
+        ["Où est la table ?", "Au milieu", "Tout en bas", "Sur le côté"],
+        ["Que peut-on poser sur la table ?", "Votre ordinateur", "Votre valise", "Votre manteau"],
+        ["Combien d’étagères y a-t-il ?", "Trois", "Deux", "Quatre"],
+        ["Que peut-on mettre au-dessus de la table ?", "Les dossiers", "Les assiettes", "Les chaussures"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un jardin sur le toit",
+      "texte": "Au restaurant du Soleil, mangez au-dessus de la ville ! Prenez l’ascenseur jusqu’au dernier étage de l’hôtel. Notre jardin est sur le toit. Installez-vous à l’ombre des citronniers et goûtez notre pizza aux champignons. Le menu de midi coûte quinze francs.",
+      "questions": [
+        ["Dans quel bâtiment est le restaurant ?", "L’hôtel", "Le théâtre", "La banque"],
+        ["Comment monter au restaurant ?", "L’ascenseur", "Le train", "Le bus"],
+        ["Où est le jardin ?", "Sur le toit", "Derrière la maison", "Près du parking"],
+        ["Quel plat est proposé ?", "Pizza aux champignons", "Poulet au citron", "Salade de riz"],
+        ["Quel est le prix du menu ?", "Quinze francs", "Vingt francs", "Dix francs"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une balade au fil de l’eau",
+      "texte": "Dimanche, découvrez Fribourg en petit train ! Départ devant la cathédrale. Nous passons sous le grand pont, puis nous suivons la rivière. À la fin du voyage, une surprise attend les enfants à la fontaine. Les billets sont en vente à l’office du tourisme.",
+      "questions": [
+        ["Quelle ville peut-on découvrir ?", "Fribourg", "Sion", "Genève"],
+        ["Comment se fait la balade ?", "En petit train", "En bateau", "En car"],
+        ["Où commence la balade ?", "Devant la cathédrale", "Sur la place du marché", "Derrière la gare"],
+        ["Où passe-t-on ensuite ?", "Sous le grand pont", "Dans la forêt", "Entre les maisons"],
+        ["Où acheter les billets ?", "À l’office du tourisme", "À la boulangerie", "À la piscine"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Un chat à la fenêtre",
+      "texte": "Prenez une feuille blanche. Au milieu de la feuille, dessinez une maison. Sur le toit, ajoutez une cheminée. Placez un chat derrière la fenêtre de gauche et un arbre à droite de la maison. Pour finir, coloriez la porte en bleu.",
+      "questions": [
+        ["Que faut-il prendre ?", "Une feuille blanche", "Un carton jaune", "Un cahier noir"],
+        ["Que faut-il dessiner au milieu ?", "Une maison", "Une voiture", "Une école"],
+        ["Que faut-il ajouter sur le toit ?", "Une cheminée", "Un drapeau", "Une antenne"],
+        ["Où placer le chat ?", "Derrière la fenêtre de gauche", "Devant la porte", "Sous le lit"],
+        ["De quelle couleur sera la porte ?", "En bleu", "En vert", "En rouge"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Pour le repas de midi",
+      "texte": "Vous allez mettre la table pour quatre personnes. Posez une assiette devant chaque chaise. La fourchette va à gauche de l’assiette et le couteau à droite. Placez le verre au-dessus du couteau. Laissez le centre de la table libre pour le grand plat.",
+      "questions": [
+        ["Pour combien de personnes prépare-t-on la table ?", "Quatre", "Deux", "Six"],
+        ["Que place-t-on devant chaque chaise ?", "Une assiette", "Une tasse", "Une bouteille"],
+        ["Où va la fourchette ?", "À gauche de l’assiette", "Sur la serviette", "Dans le bol"],
+        ["Où mettre le verre ?", "Au-dessus du couteau", "Derrière la chaise", "Sous la table"],
+        ["Que va-t-on apporter au centre ?", "Le grand plat", "Le pain", "Le vase"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Retrouver son casier à la piscine",
+      "texte": "Pour les vestiaires, passez à droite après les douches. Votre groupe a les casiers jaunes, près du mur du fond. Rangez vos affaires à l’intérieur. Gardez la clé au poignet. Nous nous retrouvons dans dix minutes au bord du petit bassin.",
+      "questions": [
+        ["De quel côté faut-il passer ?", "À droite", "À gauche", "Au milieu"],
+        ["Quels casiers faut-il utiliser ?", "Les casiers jaunes", "Les casiers bleus", "Les casiers verts"],
+        ["Où sont ces casiers ?", "Près du mur du fond", "Devant l’entrée", "Sous l’escalier"],
+        ["Où garder la clé ?", "Au poignet", "Dans une poche", "Autour du cou"],
+        ["Où se retrouve le groupe ?", "Au bord du petit bassin", "À la sortie", "Au café"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Une photo pour la classe",
+      "texte": "Pour la photo de classe, mettez les chaises devant le tableau. Les personnes assises forment la première ligne. Les autres, restez debout derrière les chaises. Monsieur Brun, venez au centre du groupe, s’il vous plaît. Maintenant, tout le monde regarde l’appareil !",
+      "questions": [
+        ["Que prépare le groupe ?", "La photo de classe", "Un repas", "Un concert"],
+        ["Où mettre les chaises ?", "Devant le tableau", "Dans le couloir", "Sous les arbres"],
+        ["Qui forme la première ligne ?", "Les personnes assises", "Les parents", "Les visiteurs"],
+        ["Qui vient au centre ?", "Monsieur Brun", "Madame Blanc", "Monsieur Roux"],
+        ["Que doit regarder le groupe ?", "L’appareil", "La porte", "Le sol"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le sac pour la marche",
+      "texte": "Avant de partir en montagne, préparez votre sac à dos. Mettez le pull au fond du sac, le pique-nique au milieu et la veste de pluie tout en haut. La gourde va dans la poche sur le côté. Vérifiez que le sac est bien fermé.",
+      "questions": [
+        ["Où va le groupe ?", "En montagne", "En ville", "À la plage"],
+        ["Quel vêtement va au fond du sac ?", "Le pull", "Le pantalon", "Le bonnet"],
+        ["Où placer le pique-nique ?", "Au milieu", "Dans la main", "Sur le sac"],
+        ["Que doit-on trouver tout en haut ?", "La veste de pluie", "La serviette", "La carte"],
+        ["Où mettre la gourde ?", "Dans la poche sur le côté", "Dans le panier", "Sous le siège"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le départ du relais",
+      "texte": "Écoutez bien avant la course. L’équipe rouge se place derrière la ligne blanche. L’équipe verte attend de l’autre côté du terrain, près du banc. Au coup de sifflet, courez jusqu’au drapeau. Faites le tour du drapeau et revenez par la gauche.",
+      "questions": [
+        ["Quelle équipe part derrière la ligne ?", "L’équipe rouge", "L’équipe bleue", "L’équipe jaune"],
+        ["De quelle couleur est la ligne ?", "Blanche", "Noire", "Orange"],
+        ["Où attend l’équipe verte ?", "Près du banc", "Sous le panier", "À côté du mur"],
+        ["Jusqu’où faut-il courir ?", "Jusqu’au drapeau", "Jusqu’au lac", "Jusqu’au parking"],
+        ["Par où faut-il revenir ?", "Par la gauche", "Par la droite", "Par le centre"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Les lettres de la résidence",
+      "texte": "Pour distribuer le courrier, entrez dans le hall par la porte vitrée. Les boîtes aux lettres sont sur le mur de gauche. Les noms se lisent en haut des boîtes. Pour les gros colis, sonnez chez le concierge, au rez-de-chaussée.",
+      "questions": [
+        ["Que faut-il distribuer ?", "Le courrier", "Les repas", "Les clés"],
+        ["Quelle porte faut-il prendre ?", "La porte vitrée", "La porte en bois", "La porte rouge"],
+        ["Où se trouvent les boîtes aux lettres ?", "Sur le mur de gauche", "Au fond du jardin", "À droite de l’escalier"],
+        ["Où peut-on lire les noms ?", "En haut des boîtes", "Sur un écran", "Sous les fenêtres"],
+        ["Chez qui faut-il sonner pour les gros colis ?", "Le concierge", "Le directeur", "Le voisin"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "À la recherche du trésor",
+      "texte": "Voici les règles du jeu. Partez à deux depuis le portail. Marchez jusqu’au grand chêne. Derrière le tronc, vous trouverez une enveloppe. Ouvrez-la et lisez le message. Il vous indique où se cache le trésor. Ne dites rien aux autres équipes !",
+      "questions": [
+        ["Combien de personnes jouent ensemble ?", "Deux", "Trois", "Quatre"],
+        ["D’où faut-il partir ?", "Le portail", "La fontaine", "La cour"],
+        ["Quel arbre faut-il chercher ?", "Grand chêne", "Petit sapin", "Vieux pommier"],
+        ["Où se trouve l’enveloppe ?", "Derrière le tronc", "Sous une pierre", "Dans le sable"],
+        ["Que faut-il lire ?", "Le message", "Le journal", "Le menu"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La maquette du quartier",
+      "texte": "Posez la maquette sur la grande table. La route traverse le quartier de gauche à droite. Installez l’école d’un côté de la route et le parc juste en face. Placez la poste entre la banque et le cinéma. Comparez avec le plan au mur.",
+      "questions": [
+        ["Où poser la maquette ?", "Sur la grande table", "Sur le tapis", "Par terre"],
+        ["Qu’est-ce qui traverse le quartier ?", "La route", "La rivière", "Le chemin de fer"],
+        ["Qu’y a-t-il en face de l’école ?", "Le parc", "La piscine", "Le stade"],
+        ["Que placer entre la banque et le cinéma ?", "La poste", "Le magasin", "La crèche"],
+        ["Avec quoi comparer la maquette ?", "Le plan", "Une photo", "Une carte postale"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le quai des départs pour le lac",
+      "texte": "Avis aux voyageurs pour Lausanne. Votre train part aujourd’hui de la voie six. Pour y aller, prenez le passage sous les voies. L’escalier pour la voie six est le dernier à droite. Un ascenseur est à votre disposition juste en face de cet escalier.",
+      "questions": [
+        ["Quelle est la destination du train ?", "Lausanne", "Berne", "Montreux"],
+        ["De quelle voie part le train ?", "La voie six", "La voie neuf", "La voie trois"],
+        ["Où se trouve le passage ?", "Sous les voies", "Au-dessus des voies", "Dans le parking"],
+        ["Quel escalier faut-il prendre ?", "Le dernier à droite", "Le premier à gauche", "Le deuxième à droite"],
+        ["Que trouve-t-on en face de cet escalier ?", "Un ascenseur", "Un café", "Un guichet"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le vestiaire du concert",
+      "texte": "Mesdames et messieurs, bienvenue au concert de ce soir ! Le vestiaire est ouvert à gauche de l’entrée. Il est gratuit. Les toilettes sont au sous-sol. Pour les personnes en fauteuil roulant, des places sont libres au premier rang, près de la scène.",
+      "questions": [
+        ["À quel événement assiste le public ?", "Au concert", "Au match", "Au spectacle de danse"],
+        ["Où est le vestiaire ?", "À gauche de l’entrée", "Derrière la scène", "Sur la terrasse"],
+        ["Quel est le prix du vestiaire ?", "Gratuit", "Deux francs", "Un franc"],
+        ["Où sont les toilettes ?", "Au sous-sol", "Au dernier étage", "Dans la cour"],
+        ["Où sont les places pour les fauteuils roulants ?", "Au premier rang", "Sur le balcon", "Au fond de la salle"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "De la pluie pour la fête des voisins",
+      "texte": "Il pleut depuis ce matin. La fête des voisins aura lieu dans la salle commune, au rez-de-chaussée du bâtiment jaune. Les jeux pour les enfants restent dehors, sous le préau. Pour le repas, rendez-vous à midi devant le buffet.",
+      "questions": [
+        ["Quel temps fait-il ?", "Il pleut", "Il neige", "Il fait beau"],
+        ["Quelle fête est prévue ?", "La fête des voisins", "La fête de l’école", "La fête du village"],
+        ["Où aura lieu la fête ?", "Dans la salle commune", "À la bibliothèque", "Dans le jardin"],
+        ["Où se trouvent les jeux pour les enfants ?", "Sous le préau", "Sur le parking", "Dans le hall"],
+        ["À quelle heure commence le repas ?", "À midi", "À onze heures", "À sept heures"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Un doudou près des caisses",
+      "texte": "À l’attention de notre clientèle. Nous avons trouvé un lapin en tissu sous un chariot, près des caisses. Il porte un ruban bleu autour du cou. Son propriétaire peut venir le chercher au bureau des objets trouvés, à côté de la pharmacie.",
+      "questions": [
+        ["Quel animal en tissu a été trouvé ?", "Un lapin", "Un chat", "Un chien"],
+        ["Sous quel objet était-il ?", "Un chariot", "Un banc", "Un parasol"],
+        ["Où était ce chariot ?", "Près des caisses", "Dans le parking", "Au rayon des jouets"],
+        ["De quelle couleur est le ruban ?", "Bleu", "Rouge", "Vert"],
+        ["Où est le bureau des objets trouvés ?", "À côté de la pharmacie", "Entre les ascenseurs", "Derrière la boulangerie"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "À pied jusqu’à l’arrêt provisoire",
+      "texte": "Attention, travaux dans la rue des Fleurs ! Pendant trois jours, le bus numéro huit ne passe plus devant la poste. L’arrêt provisoire se trouve cent mètres plus loin, de l’autre côté du carrefour. Un panneau orange indique le nouvel arrêt.",
+      "questions": [
+        ["Que se passe-t-il dans la rue ?", "Travaux", "Marché", "Accident"],
+        ["Quelle ligne de bus est concernée ?", "Numéro huit", "Numéro neuf", "Numéro sept"],
+        ["Où était l’arrêt habituel ?", "Devant la poste", "Derrière le parc", "À côté du stade"],
+        ["À quelle distance est le nouvel arrêt ?", "Cent mètres", "Cinquante mètres", "Deux cents mètres"],
+        ["Comment reconnaître le nouvel arrêt ?", "Un panneau orange", "Une flèche verte", "Une affiche blanche"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le départ de la traversée",
+      "texte": "Bienvenue à la traversée du lac. Le départ de la course est sur la plage, à droite du ponton. Les familles peuvent suivre les nageurs depuis la promenade. À l’arrivée, les boissons sont sur les tables devant le club de voile.",
+      "questions": [
+        ["Que vont traverser les nageurs ?", "Lac", "Rivière", "Port"],
+        ["Où est le départ de la course ?", "Sur la plage", "Dans le parc", "Sous le pont"],
+        ["De quel côté du ponton faut-il aller ?", "À droite", "À gauche", "Derrière"],
+        ["D’où les familles peuvent-elles voir la course ?", "Depuis la promenade", "Depuis le train", "Depuis la montagne"],
+        ["Où sont les boissons ?", "Devant le club de voile", "À la gare", "Sous la tente"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La nouvelle salle du cours du soir",
+      "texte": "Un message pour les élèves du cours de français du soir. Dès lundi, votre cours a lieu dans le bâtiment principal, au deuxième étage. Votre salle est juste avant la bibliothèque. Vous pouvez laisser vos manteaux dans le couloir, en face de la porte.",
+      "questions": [
+        ["Quel cours change de salle ?", "Cours de français", "Cours de sport", "Cours de dessin"],
+        ["Quand commence ce changement ?", "Dès lundi", "Dès mardi", "Dès jeudi"],
+        ["À quel étage est la salle ?", "Au deuxième étage", "Au premier étage", "Au troisième étage"],
+        ["Où trouver la nouvelle salle ?", "Juste avant la bibliothèque", "Après le bureau", "Au-dessus du préau"],
+        ["Où laisser les manteaux ?", "Dans le couloir", "Au secrétariat", "Dans la cantine"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Les vélos dans la cour des Lilas",
+      "texte": "Bonjour à tous les locataires. Le local à vélos est prêt ! Il se trouve au fond de la cour, entre les deux garages. La clé de l’immeuble ouvre aussi ce local. Merci de ne plus laisser vos vélos sous les escaliers.",
+      "questions": [
+        ["À qui s’adresse le message ?", "Les locataires", "Les élèves", "Les clients"],
+        ["Qu’est-ce qui est prêt ?", "Le local à vélos", "La salle de jeux", "Le parking"],
+        ["Où se trouve ce local ?", "Entre les deux garages", "Devant le jardin", "À côté de la cuisine"],
+        ["Que faut-il pour ouvrir le local ?", "La clé de l’immeuble", "Une carte", "Un code"],
+        ["Où ne faut-il plus laisser les vélos ?", "Sous les escaliers", "Sur le trottoir", "Dans le parc"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Mon atelier dans le garage",
+      "texte": "Je m’appelle Dora et je fabrique des bijoux dans mon garage. Mon établi, c’est ma grande table, sous la fenêtre. À ma droite, je garde mes outils. En face de moi, sur le mur, il y a des photos de mes premières bagues.",
+      "questions": [
+        ["Que fabrique Dora ?", "Des bijoux", "Des meubles", "Des chaussures"],
+        ["Où travaille-t-elle ?", "Garage", "Chambre", "Jardin"],
+        ["Où est la table ?", "Sous la fenêtre", "Derrière la porte", "Au milieu de la pièce"],
+        ["Qu’y a-t-il à droite de Dora ?", "Outils", "Plantes", "Magazines"],
+        ["Que voit-on sur les photos ?", "Bagues", "Enfants", "Paysages"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Une surprise sous le coussin",
+      "texte": "Hier, je cherchais mes lunettes dans tout le salon. Rien sur le canapé, rien dans mon sac ! Mon chien dormait dans son panier, près du radiateur. Quand il est sorti, j’ai vu une branche de mes lunettes sous le coussin. Elles sont encore en bon état !",
+      "questions": [
+        ["Que cherchait la personne ?", "Lunettes", "Clés", "Chaussures"],
+        ["Dans quelle pièce se passe l’histoire ?", "Le salon", "La chambre", "La cuisine"],
+        ["Quel animal dormait ?", "Chien", "Chat", "Lapin"],
+        ["Où était le panier ?", "Près du radiateur", "Derrière le buffet", "Devant la porte"],
+        ["Où étaient les lunettes ?", "Sous le coussin", "Sous le lit", "Sur la chaise"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Mon endroit préféré à la bibliothèque",
+      "texte": "Quand mes enfants jouent à la maison, je n’arrive pas à étudier. Alors, je vais à la bibliothèque. Je monte tout en haut, sous le toit. Au bout de la salle, entre deux fenêtres, il y a un fauteuil jaune. C’est ma place préférée.",
+      "questions": [
+        ["Qui joue à la maison ?", "Enfants", "Voisins", "Amis"],
+        ["Que veut faire la personne ?", "Étudier", "Dormir", "Cuisiner"],
+        ["Où va-t-elle ?", "À la bibliothèque", "Au bureau", "Au jardin"],
+        ["À quel endroit de la salle s’installe-t-elle ?", "Entre deux fenêtres", "Devant la porte", "Près des escaliers"],
+        ["Sur quoi s’assoit-elle ?", "Un fauteuil jaune", "Une chaise bleue", "Un canapé gris"]
+      ]
+    },
+    {
+      "type": "Présentation",
+      "titre": "Le village de ma grand-mère",
+      "texte": "Ma grand-mère habite un petit village à la montagne. Sur la place, il y a une ancienne fontaine. À côté de la fontaine, la boulangerie vend du pain de seigle. La maison de ma grand-mère est plus haut, derrière l’église. On voit toute la vallée depuis son balcon.",
+      "questions": [
+        ["Où est le village ?", "À la montagne", "Au bord de la mer", "Dans la plaine"],
+        ["Qu’y a-t-il sur la place ?", "Une ancienne fontaine", "Une grande gare", "Un lac"],
+        ["Quel pain peut-on acheter ?", "Du pain de seigle", "Du pain aux noix", "Du pain au lait"],
+        ["Où est la maison ?", "Derrière l’église", "Devant la mairie", "Sous le pont"],
+        ["D’où voit-on la vallée ?", "Depuis son balcon", "Depuis sa cave", "Depuis son garage"]
+      ]
+    },
+    {
+      "type": "Récit",
+      "titre": "Un match vu de la fenêtre",
+      "texte": "Dimanche, mes amis avaient des places pour le match de football. Moi, je n’avais pas de billet. Heureusement, mon cousin habite juste à côté du stade. Nous avons regardé le match depuis sa cuisine, au quatrième étage. On voyait même le ballon !",
+      "questions": [
+        ["Quel jour a lieu le match ?", "Dimanche", "Lundi", "Mercredi"],
+        ["De quel sport s’agit-il ?", "Football", "Tennis", "Hockey"],
+        ["Qu’est-ce qui manque à la personne qui parle ?", "Billet", "Écharpe", "Téléphone"],
+        ["Qui habite près du stade ?", "Cousin", "Frère", "Copain"],
+        ["D’où les deux personnes voient-elles le match ?", "Depuis sa cuisine", "Depuis sa chambre", "Depuis sa terrasse"]
+      ]
+    },
+    {
+      "type": "Témoignage",
+      "titre": "Des voisins très proches",
+      "texte": "J’habite sur un bateau à Genève. C’est petit, mais j’ai tout ce qu’il faut. Mon lit se cache sous le banc du salon et la cuisine est à l’arrière. Le matin, quand j’ouvre la fenêtre, je vois mes voisins sur l’eau. Ce sont des canards !",
+      "questions": [
+        ["Où vit la personne ?", "Sur un bateau", "Dans une maison", "Dans un camion"],
+        ["Dans quelle ville ?", "Genève", "Vevey", "Neuchâtel"],
+        ["Qu’y a-t-il sous le banc du salon ?", "Lit", "Vélo", "Bureau"],
+        ["Où se trouve la cuisine ?", "À l’arrière", "À l’avant", "Sur le toit"],
+        ["Qui sont les voisins ?", "Des canards", "Des chiens", "Des chats"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les bancs de notre ville",
+      "texte": "Sur Radio Cité, voici notre coin tranquille du jour. Rue du Rhône, derrière le musée, un petit jardin est ouvert à tous. Un banc en pierre se trouve à l’ombre, entre deux arbres. On peut y lire le journal, loin du bruit des voitures.",
+      "questions": [
+        ["Quelle radio écoute-t-on ?", "Radio Cité", "Radio Soleil", "Radio Lac"],
+        ["Quel lieu présente-t-on ?", "Un petit jardin", "Une cour", "Une salle de lecture"],
+        ["Où est ce lieu ?", "Derrière le musée", "Sous la gare", "Devant l’école"],
+        ["En quoi est fait le banc ?", "En pierre", "En métal", "En bois"],
+        ["Où trouver le banc ?", "Entre deux arbres", "À côté du garage", "Devant la fontaine"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La météo des pistes",
+      "texte": "Bonjour, c’est la météo des pistes sur Radio Neige. Ce matin, le soleil brille au-dessus des nuages. En bas, dans la vallée, on ne voit presque rien. En haut du télésiège, la vue sur les montagnes est magnifique. Il fait moins trois degrés.",
+      "questions": [
+        ["De quoi parle cette émission ?", "La météo des pistes", "La vie des animaux", "Les horaires de train"],
+        ["À quel moment de la journée sommes-nous ?", "Ce matin", "Ce soir", "À midi"],
+        ["Où brille le soleil ?", "Au-dessus des nuages", "Sous les nuages", "Près du lac"],
+        ["Où voit-on mal ?", "Dans la vallée", "Sur la route du col", "Au bord de la mer"],
+        ["Quelle est la température annoncée ?", "Moins trois degrés", "Zéro degré", "Deux degrés"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "D’où vient ce bruit ?",
+      "texte": "Voici le jeu des sons de Radio École. Aujourd’hui, vous entendez des cloches. Je suis dehors, à côté d’une ferme. Le bruit vient de l’autre côté de la barrière. Dans le pré, derrière moi, il y a dix vaches. Vous avez trouvé le bon animal ?",
+      "questions": [
+        ["Quel jeu propose la radio ?", "Le jeu des sons", "Le jeu des couleurs", "Le jeu des noms"],
+        ["Qu’entend-on ?", "Des cloches", "Un tracteur", "Des oiseaux"],
+        ["Où est la personne qui parle ?", "À côté d’une ferme", "Devant une église", "Dans un bus"],
+        ["Où sont les animaux ?", "Dans le pré", "Sur la route", "Dans la forêt"],
+        ["Combien y a-t-il de vaches ?", "Dix", "Deux", "Cinq"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le tableau du vendredi",
+      "texte": "C’est l’heure des arts sur Radio Culture ! Fermez les yeux et imaginez le tableau du jour. Au premier plan, une femme en rouge tient un livre. À ses pieds, un petit chien dort. Au fond, on voit la mer et, tout à droite, un bateau blanc.",
+      "questions": [
+        ["Que décrit la radio ?", "Le tableau du jour", "Le film du soir", "Le livre du mois"],
+        ["Qui est au premier plan ?", "Une femme en rouge", "Un garçon en vert", "Un homme en bleu"],
+        ["Que fait le chien ?", "Dort", "Court", "Mange"],
+        ["Que voit-on au fond ?", "La mer", "La ville", "La montagne"],
+        ["Qu’y a-t-il tout à droite ?", "Un bateau blanc", "Une plage", "Une voiture"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le dessous de la gare",
+      "texte": "Sur les ondes de Radio Voyage, on visite aujourd’hui la gare de Lucerne. Vous connaissez ses quais, mais connaissez-vous l’étage en dessous ? On y trouve des magasins et des cafés. Au milieu de ce grand espace, un escalier vous conduit vers les trains.",
+      "questions": [
+        ["Quelle radio propose cette visite ?", "Radio Voyage", "Radio Musique", "Radio Sport"],
+        ["Quelle ville est présentée ?", "Lucerne", "Bâle", "Zurich"],
+        ["Quel étage visite-t-on ?", "L’étage en dessous", "Le dernier étage", "Le premier étage"],
+        ["Que trouve-t-on à cet étage en plus des cafés ?", "Des magasins", "Des hôtels", "Des salles de sport"],
+        ["Qu’y a-t-il au milieu de cet espace ?", "Un escalier", "Un arrêt de bus", "Un lac"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Un balcon pour les oiseaux",
+      "texte": "Bonjour aux amis des animaux ! Dans la minute nature de ce lundi, parlons des oiseaux en hiver. Sur votre balcon, posez une petite coupelle d’eau. Placez-la sur une table, loin du bord et à l’abri du vent. Changez l’eau tous les jours.",
+      "questions": [
+        ["Quel jour passe cette émission ?", "Lundi", "Jeudi", "Dimanche"],
+        ["De quelle saison parle-t-on ?", "Hiver", "Automne", "Été"],
+        ["Que conseille-t-on de mettre sur le balcon ?", "Une petite coupelle d’eau", "Un bouquet", "Un coussin"],
+        ["Où la poser ?", "Sur une table", "Sous un banc", "Par terre"],
+        ["Quand changer l’eau ?", "Tous les jours", "Une fois par semaine", "Tous les mois"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le point circulation au centre",
+      "texte": "Voici les nouvelles de la circulation. À Sion, un camion est en panne sous le pont du chemin de fer. Les voitures attendent devant le tunnel. Pour aller au centre-ville, passez par la route du stade, au sud de la gare. Bonne route à tous !",
+      "questions": [
+        ["De quoi parle la radio ?", "La circulation", "La météo", "La musique"],
+        ["Où se passe le problème ?", "À Sion", "À Martigny", "À Genève"],
+        ["Quel véhicule est en panne ?", "Un camion", "Un bus", "Un taxi"],
+        ["Où attendent les voitures ?", "Devant le tunnel", "Sur la place", "Au parking"],
+        ["Quelle route est conseillée ?", "La route du stade", "La route du lac", "La route de la forêt"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La scène derrière le rideau",
+      "texte": "En direct sur Radio Spectacle, nous sommes au théâtre, juste avant le début de la pièce. Derrière le rideau, une grande porte s’ouvre sur un salon. Au plafond, une lampe descend tout doucement. À gauche du canapé, un acteur attend dans le noir.",
+      "questions": [
+        ["Où est la personne qui parle ?", "Au théâtre", "Au cinéma", "Au musée"],
+        ["Quand a lieu le reportage ?", "Avant le début de la pièce", "Pendant la pause", "Après le spectacle"],
+        ["Sur quelle pièce la porte s’ouvre-t-elle ?", "Un salon", "Un bureau", "Une chambre"],
+        ["Quel objet descend du plafond ?", "Une lampe", "Une corde", "Un ballon"],
+        ["Où est l’acteur ?", "À gauche du canapé", "Sous la table", "Près de la fenêtre"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "La clé dans le jardin",
+      "texte": "Salut Éric, c’est Julie. Je dois partir avant ton arrivée. J’ai laissé la clé de la cabane dans le jardin. Regarde sous le pot de fleurs, à droite du banc. La tondeuse est à l’intérieur de la cabane, derrière les vélos. Merci de couper l’herbe !",
+      "questions": [
+        ["Qui laisse ce message ?", "Julie", "Laura", "Zoé"],
+        ["Que cherche Éric pour ouvrir la cabane ?", "La clé", "Un code", "Une carte"],
+        ["Où faut-il regarder ?", "Sous le pot de fleurs", "Sur la chaise", "Dans le garage"],
+        ["De quel côté du banc est le pot ?", "À droite du banc", "À gauche du banc", "Derrière le banc"],
+        ["Où se trouve la tondeuse dans la cabane ?", "Derrière les vélos", "Entre les sacs", "Devant les cartons"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Le train entre en gare",
+      "texte": "Papa, c’est Anna. On arrive à la gare dans cinq minutes. Je suis dans la dernière voiture du train, tout à l’arrière. Attends-moi sur le quai, près de l’horloge. J’ai deux grosses valises. Tu peux prendre un chariot ? Merci !",
+      "questions": [
+        ["À qui Anna téléphone-t-elle ?", "Papa", "Maman", "Léo"],
+        ["Quand arrive le train ?", "Dans cinq minutes", "Dans dix minutes", "Dans une heure"],
+        ["Où se trouve Anna ?", "Dans la dernière voiture", "Dans le premier wagon", "Dans le bus"],
+        ["Où donne-t-elle rendez-vous sur le quai ?", "Près de l’horloge", "Devant le kiosque", "Sur le banc"],
+        ["Que demande-t-elle de prendre ?", "Un chariot", "Un taxi", "Un sac"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Le colis du troisième",
+      "texte": "Bonjour Madame Roy, c’est Paul, votre voisin du troisième. Le facteur a laissé un colis pour vous chez moi. Je suis dans l’appartement au bout du couloir, à gauche de l’ascenseur. Vous pouvez passer après six heures ce soir. À bientôt !",
+      "questions": [
+        ["Qui appelle Madame Roy ?", "Paul", "Jean", "Louis"],
+        ["À quel étage habite le voisin ?", "Troisième", "Premier", "Deuxième"],
+        ["Qui a apporté le colis ?", "Le facteur", "Le concierge", "Le boulanger"],
+        ["Où est l’appartement ?", "À gauche de l’ascenseur", "En face de l’escalier", "Près de l’entrée"],
+        ["Quand peut-elle venir ?", "Après six heures", "À midi", "Avant quatre heures"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Le pique-nique des collègues",
+      "texte": "Salut Luc ! C’est Nora. On a trouvé un bon coin pour manger au parc. Entre par la petite porte, traverse le pont et tourne à gauche. On est assis dans l’herbe, en face des jeux pour enfants. Tu verras notre couverture à carreaux.",
+      "questions": [
+        ["Où est le groupe ?", "Au parc", "À la plage", "En forêt"],
+        ["Par où doit passer Luc pour entrer ?", "La petite porte", "La grande grille", "Le parking"],
+        ["Que doit-il traverser ?", "Le pont", "La rue", "Le terrain"],
+        ["De quel côté doit-il tourner ?", "À gauche", "À droite", "En arrière"],
+        ["Où les amis de Luc sont-ils assis ?", "Dans l’herbe", "Sur un banc", "Sur le sable"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Les courses sont là",
+      "texte": "Coucou, c’est moi ! J’ai fini les courses. Le lait est dans le frigo, sur l’étagère du haut. Les pommes sont dans le panier près de l’évier. J’ai laissé le pain sur la table de la cuisine. Tu peux le couper pour le repas ? Merci !",
+      "questions": [
+        ["Qu’est-ce qui est terminé ?", "Les courses", "Le ménage", "La lessive"],
+        ["Où est le lait dans le frigo ?", "Sur l’étagère du haut", "Dans la porte", "Au fond du tiroir"],
+        ["Quels fruits sont dans le panier ?", "Les pommes", "Les poires", "Les abricots"],
+        ["Où est le panier ?", "Près de l’évier", "Sous la chaise", "Sur la terrasse"],
+        ["Que faut-il couper ?", "Le pain", "Le fromage", "La viande"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "La répétition dans le gymnase",
+      "texte": "Allô, Célia ? Ici Malik. Notre répétition de danse est dans le petit gymnase. Il est derrière la piscine. Pour entrer, utilise la porte sur le côté, près des arbres. Je t’attends sur les marches avec la musique. À tout de suite !",
+      "questions": [
+        ["Qui appelle Célia ?", "Malik", "Ali", "Noé"],
+        ["Quelle activité est prévue ?", "Danse", "Chant", "Natation"],
+        ["Où est le petit gymnase ?", "Derrière la piscine", "En face de la banque", "À côté de la gare"],
+        ["Quelle porte faut-il prendre ?", "La porte sur le côté", "La porte du fond", "La porte principale"],
+        ["Où attend la personne qui appelle ?", "Sur les marches", "Dans les vestiaires", "Près du terrain"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Tout pour le gâteau",
+      "texte": "Mamie, c’est Léa. Je prépare ton gâteau au chocolat et je ne trouve pas le moule rond. J’ai regardé dans le four et sous l’évier. Il est peut-être dans le placard au-dessus du frigo ? Rappelle-moi dès que tu peux !",
+      "questions": [
+        ["Qui laisse le message à sa grand-mère ?", "Léa", "Émilie", "Clara"],
+        ["Que prépare-t-elle ?", "Gâteau au chocolat", "Soupe de légumes", "Salade de fruits"],
+        ["Quel objet cherche-t-elle ?", "Le moule rond", "La casserole", "Le rouleau"],
+        ["Où a-t-elle regardé après le four ?", "Sous l’évier", "Près de la fenêtre", "Dans le tiroir"],
+        ["Où est le placard dont elle parle ?", "Au-dessus du frigo", "À côté de la porte", "Derrière la table"]
+      ]
+    }
+  ],
+  "caractere": [
+    {
+      "type": "Dialogue",
+      "titre": "Lire à deux",
+      "texte": "— Léo, je cherche quelqu’un pour lire à deux. Je lis lentement.\n— Nora, tu peux lire avec Amir. Il est très patient.\n— Ah oui ?\n— Oui, il attend quand tu cherches un mot. Et il a de l’humour !\n— Merci, Léo. Je vais lui parler après le cours.",
+      "questions": [
+        ["Qui cherche un partenaire ?", "Nora", "Léo", "Amir"],
+        ["Que veut faire Nora ?", "Lire", "Écrire", "Dessiner"],
+        ["Qui propose de lire avec Amir ?", "Léo", "Nora", "Le professeur"],
+        ["Comment est Amir ?", "Patient", "Impatient", "Timide"],
+        ["Quand Nora va-t-elle parler à Amir ?", "Après le cours", "Avant le cours", "Pendant la pause"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "La scène pour les débutants",
+      "texte": "Vous êtes timide et vous aimez le théâtre ? Au club du Rideau, on commence par des jeux à deux. Notre professeur est très patient. Vous pouvez regarder le premier cours avant de jouer. Vendredi soir, venez faire un essai gratuit à la maison de quartier !",
+      "questions": [
+        ["Quel mot décrit la personne visée par la publicité ?", "Timide", "Impatient", "Extraverti"],
+        ["Quelle activité propose le club ?", "Le théâtre", "La peinture", "La danse"],
+        ["Comment commence le cours ?", "Des jeux à deux", "Une lecture en groupe", "Une chanson"],
+        ["Comment est le professeur ?", "Patient", "Nerveux", "Pressé"],
+        ["Quand peut-on faire un essai ?", "Vendredi soir", "Lundi matin", "Samedi après-midi"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Rire en famille au cinéma",
+      "texte": "Dès mercredi au cinéma, découvrez les aventures de Polo, un chat paresseux. Il dort toute la journée ! Sa voisine, une souris très travailleuse, prépare une fête dans la cuisine. Polo va-t-il enfin l’aider ? Venez voir le film en famille et profitez du tarif enfant à huit francs.",
+      "questions": [
+        ["Quel jour commence le film au cinéma ?", "Mercredi", "Mardi", "Dimanche"],
+        ["Quel animal est Polo ?", "Un chat", "Un chien", "Un lapin"],
+        ["Comment est Polo ?", "Paresseux", "Nerveux", "Timide"],
+        ["Que prépare la souris ?", "Une fête", "Une sortie", "Un voyage"],
+        ["Quel est le prix pour un enfant ?", "Huit francs", "Six francs", "Dix francs"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le taxi des sourires",
+      "texte": "Vous devez prendre le train tôt le matin ? Réservez un Taxi Soleil ! Nos chauffeurs sont polis et souriants. Ils vous disent bonjour et vous aident à porter vos bagages. Appelez-nous la veille et votre taxi vous attendra devant votre porte.",
+      "questions": [
+        ["Quel transport propose Taxi Soleil ?", "Taxi", "Avion", "Bateau"],
+        ["Quand la personne doit-elle prendre son train ?", "Tôt le matin", "Tard le soir", "À midi"],
+        ["Quels mots décrivent les chauffeurs ?", "Polis et souriants", "Calmes et réservés", "Timides et doux"],
+        ["Que vous aident-ils à porter ?", "Vos bagages", "Vos chaussures", "Vos enfants"],
+        ["Quand faut-il appeler ?", "La veille", "Le jour même", "Après le retour"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Mes premières longueurs",
+      "texte": "Votre enfant est nerveux avant d’entrer dans l’eau ? À la piscine des Dauphins, notre équipe douce et calme prend le temps de jouer avec lui. Les cours de natation commencent dans le petit bassin, par groupes de quatre. Première leçon à moitié prix !",
+      "questions": [
+        ["Comment se sent l’enfant au début ?", "Nerveux", "Joyeux", "Impatient"],
+        ["Quelle activité va-t-il apprendre ?", "Natation", "Gymnastique", "Danse"],
+        ["Comment est l’équipe ?", "Douce et calme", "Drôle et bruyante", "Timide et sérieuse"],
+        ["Où commence le cours ?", "Dans le petit bassin", "Dans le lac", "Sur la plage"],
+        ["Combien d’enfants y a-t-il par groupe ?", "Quatre", "Six", "Huit"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "À chacun sa fête",
+      "texte": "Pour votre anniversaire, choisissez l’ambiance ! Vous êtes extraverti ? Notre animateur Bruno vous fait chanter et danser avec vos amis. Vous préférez une soirée calme ? Léa vous propose des jeux de société. Demandez notre programme gratuit à la réception de l’hôtel.",
+      "questions": [
+        ["Pour quelle occasion est-ce une offre ?", "Votre anniversaire", "Votre mariage", "Votre départ"],
+        ["Quel mot utilise la publicité pour les personnes qui aiment faire la fête ?", "Extraverti", "Timide", "Nerveux"],
+        ["Quel est le prénom de l’animateur ?", "Bruno", "Paul", "Sylvain"],
+        ["Que propose Léa ?", "Des jeux de société", "Un film", "Un concert"],
+        ["Où demander le programme ?", "À la réception de l’hôtel", "À la mairie", "Au restaurant"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les pages du soir",
+      "texte": "À lire avant de dormir ! Le nouveau livre de Lucie Blanc raconte l’histoire d’un loup que tout le monde trouve méchant. Un soir, il aide une petite fille à rentrer chez elle. Est-il si méchant que ça ? Retrouvez ce livre illustré à la librairie des Enfants.",
+      "questions": [
+        ["Quand peut-on lire cette histoire ?", "Avant de dormir", "Après le déjeuner", "Pendant la récréation"],
+        ["Qui a écrit le livre ?", "Lucie Blanc", "Lina Brun", "Louise Petit"],
+        ["Quel animal découvre-t-on ?", "Un loup", "Un renard", "Un ours"],
+        ["Comment les autres le trouvent-ils ?", "Méchant", "Gentil", "Joyeux"],
+        ["Qui reçoit de l’aide ?", "Une petite fille", "Un garçon", "Un vieil homme"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Le plaisir de faire du pain",
+      "texte": "Vous êtes impatient de goûter votre premier pain ? Chez Farine et Compagnie, notre atelier commence par une surprise. On mange un petit pain encore chaud avant de mettre les mains dans la farine. Notre boulangère joyeuse chante en travaillant ! Inscrivez-vous en ligne pour dimanche prochain.",
+      "questions": [
+        ["Comment est la personne qui veut goûter tout de suite ?", "Impatient", "Calme", "Timide"],
+        ["Que mange-t-on au début ?", "Un petit pain", "Un fruit", "Un biscuit"],
+        ["Comment est la boulangère ?", "Joyeuse", "Nerveuse", "Fâchée"],
+        ["Que fait-elle en travaillant ?", "Chante", "Téléphone", "Danse"],
+        ["Comment faut-il s’inscrire ?", "En ligne", "Par courrier", "Sur place"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un chien bien accueilli",
+      "texte": "Vous partez en vacances sans votre chien ? Chez Patte Douce, Marc s’occupe de lui dans une maison avec jardin. Marc est gentil avec les animaux. Il donne à chaque chien son repas préféré et fait deux promenades par jour. La visite de la maison est gratuite !",
+      "questions": [
+        ["Quel animal peut-on laisser chez Marc ?", "Chien", "Chat", "Lapin"],
+        ["Où Marc accueille-t-il le chien ?", "Dans une maison avec jardin", "Dans une ferme", "Dans un appartement"],
+        ["Comment est Marc avec les animaux ?", "Gentil", "Impatient", "Méchant"],
+        ["Combien de promenades fait-il par jour ?", "Deux", "Trois", "Quatre"],
+        ["Qu’est-ce qui est gratuit ?", "La visite de la maison", "Le séjour", "Le repas du soir"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un jeu pour dire merci",
+      "texte": "Chez Jouets du Monde, voici un jeu de cartes pour apprendre à être poli. Une personne vous ouvre la porte ? Dites merci et gagnez une étoile. Vous coupez la parole ? C’est impoli, vous perdez un tour ! La boîte coûte douze francs.",
+      "questions": [
+        ["Quel produit est présenté ?", "Un jeu de cartes", "Un livre de cuisine", "Un ballon"],
+        ["Comment apprend-on à être ?", "Poli", "Patient", "Travailleur"],
+        ["Que faut-il dire quand on vous ouvre la porte ?", "Merci", "Pardon", "Au revoir"],
+        ["Que gagne-t-on avec cette réponse ?", "Une étoile", "Un point", "Une image"],
+        ["Combien coûte la boîte ?", "Douze francs", "Cinq francs", "Vingt francs"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Se faire des amis en montagne",
+      "texte": "Envie de rencontrer des gens en marchant ? Avec nos sorties du samedi, même les personnes timides trouvent une place. À chaque pause, notre guide souriante propose une question facile pour faire connaissance. La sortie de cette semaine passe par un petit lac. Le pique-nique est compris !",
+      "questions": [
+        ["Quand ont lieu les sorties ?", "Samedi", "Lundi", "Jeudi"],
+        ["Quelles personnes sont aussi les bienvenues ?", "Timides", "Impatientes", "Nerveuses"],
+        ["Comment est la guide ?", "Souriante", "Réservée", "Sérieuse"],
+        ["Que propose-t-elle à chaque pause ?", "Une question facile", "Une chanson", "Une course"],
+        ["Qu’est-ce qui est compris dans la sortie ?", "Le pique-nique", "Le billet de train", "La nuit à l’hôtel"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le tour de parole avec une balle",
+      "texte": "Asseyez-vous en cercle pour la discussion. La personne qui tient la balle peut parler. Les autres, soyez patients ! Écoutez jusqu’au bout. Couper la parole, c’est impoli. Quand vous avez fini, passez la balle à votre voisin de gauche.",
+      "questions": [
+        ["Comment faut-il s’asseoir ?", "En cercle", "En ligne", "À deux"],
+        ["Quel objet donne le droit de parler ?", "La balle", "Un bâton", "Un livre"],
+        ["Comment doivent être les autres ?", "Patients", "Impatients", "Joyeux"],
+        ["Que dit-on de quelqu’un qui coupe la parole ?", "Impoli", "Gentil", "Travailleur"],
+        ["À qui passer la balle ?", "À votre voisin de gauche", "Au professeur", "À votre voisin de droite"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Un client pressé au guichet",
+      "texte": "Pour ce jeu de rôle, vous êtes à la poste. Un élève joue un client impatient. Il regarde sa montre et demande trois fois si c’est son tour. Son partenaire joue une employée calme. Elle parle doucement et montre le numéro sur le ticket.",
+      "questions": [
+        ["Où se passe le jeu de rôle ?", "À la poste", "À la banque", "Au cinéma"],
+        ["Comment est le client ?", "Impatient", "Timide", "Souriant"],
+        ["Que regarde le client ?", "Sa montre", "Son téléphone", "Sa main"],
+        ["Combien de fois pose-t-il sa question ?", "Trois fois", "Deux fois", "Une fois"],
+        ["Qu’est-ce que l’employée montre ?", "Le numéro sur le ticket", "La porte de sortie", "Une lettre"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Une phrase pour faire plaisir",
+      "texte": "Écrivez le prénom d’un camarade au milieu d’une carte. Au-dessous, notez une qualité. Par exemple, il est gentil ou elle est travailleuse. Ajoutez un exemple de ce qu’il fait en classe. Vendredi, donnez la carte à cette personne. Gardez le secret jusque-là !",
+      "questions": [
+        ["Que faut-il écrire au milieu ?", "Le prénom", "Le nom de la rue", "La date"],
+        ["Sur quoi faut-il écrire ?", "Une carte", "Une enveloppe", "Un cahier"],
+        ["Que faut-il noter au-dessous ?", "Une qualité", "Un âge", "Une adresse"],
+        ["Quel exemple de qualité entend-on ?", "Gentil", "Souriant", "Patient"],
+        ["Quand offrir le travail ?", "Vendredi", "Mardi", "Lundi"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le calme avant l’oral",
+      "texte": "Vous êtes nerveux avant l’examen oral ? Posez les deux pieds par terre. Fermez les yeux un moment et respirez lentement. Pensez à un lieu calme, par exemple une plage. Ouvrez les yeux et dites votre prénom à voix haute.",
+      "questions": [
+        ["Quel examen va commencer ?", "Examen oral", "Examen écrit", "Examen de conduite"],
+        ["Comment se sentent les élèves avant cet examen ?", "Nerveux", "Joyeux", "Fâchés"],
+        ["Où poser les pieds ?", "Par terre", "Sur une chaise", "Sous un coussin"],
+        ["Quel lieu calme est donné en exemple ?", "Une plage", "Un jardin", "Un lac"],
+        ["Que faut-il dire à la fin ?", "Votre prénom", "Votre âge", "Votre adresse"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Un visage sans paroles",
+      "texte": "Choisissez une carte avec un adjectif. Gardez le mot pour vous. Si vous lisez « joyeux », souriez et levez les bras. Si vous lisez « timide », baissez les yeux. Votre équipe doit trouver le mot en une minute, sans aucune parole de votre part.",
+      "questions": [
+        ["Que faut-il choisir au début ?", "Une carte", "Un objet", "Un partenaire"],
+        ["Pour quel mot faut-il lever les bras ?", "Joyeux", "Fatigué", "Triste"],
+        ["Que faut-il baisser pour montrer le mot « timide » ?", "Les yeux", "Les épaules", "Les mains"],
+        ["Qui cherche le mot ?", "Votre équipe", "Le professeur", "La famille"],
+        ["Combien de temps a-t-on pour deviner ?", "Une minute", "Trois minutes", "Dix secondes"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "La première visite au chat",
+      "texte": "Au refuge, approchez le nouveau chat avec un geste doux. Il est encore très timide. Asseyez-vous près de sa couverture et laissez-le venir vers vous. Soyez patient, cela peut prendre du temps. Donnez-lui un peu d’eau dans le bol bleu.",
+      "questions": [
+        ["Où a lieu l’activité ?", "Au refuge", "À la ferme", "À l’école"],
+        ["Comment est le nouveau chat ?", "Timide", "Méchant", "Extraverti"],
+        ["Où s’asseoir ?", "Près de sa couverture", "Au fond de la pièce", "Sur le canapé"],
+        ["Quelle qualité faut-il avoir pour attendre ?", "Patient", "Souriant", "Joyeux"],
+        ["Que donner au chat ?", "Un peu d’eau", "Du lait", "Du pain"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Accueillir les nouveaux élèves",
+      "texte": "Demain matin, vous recevez les nouveaux élèves. Soyez polis et souriants. Dites « bonjour » à chacun et demandez son prénom. Si une personne est timide, proposez-lui une visite de l’école à deux. Commencez par la bibliothèque.",
+      "questions": [
+        ["Quand arrivent les nouveaux élèves ?", "Demain matin", "Ce soir", "Cet après-midi"],
+        ["Comment faut-il être avec eux ?", "Polis et souriants", "Calmes et silencieux", "Sérieux et discrets"],
+        ["Que faut-il demander à chaque personne ?", "Son prénom", "Son adresse", "Son numéro"],
+        ["Que proposer à une personne timide ?", "Une visite de l’école", "Un goûter", "Une photo"],
+        ["Par quel lieu commencer ?", "La bibliothèque", "La cantine", "La cour"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le contraire sur le tableau",
+      "texte": "Regardez les mots au tableau. Cherchez le contraire de chaque adjectif. Par exemple, pour « travailleur », vous écrivez « paresseux ». Faites la première colonne tout seul. Ensuite, comparez vos réponses en petits groupes et corrigez les erreurs avec un stylo vert.",
+      "questions": [
+        ["Où sont les mots ?", "Au tableau", "Sur le mur", "Dans le livre"],
+        ["Que faut-il chercher ?", "Le contraire", "La traduction", "Le féminin"],
+        ["Que faut-il écrire pour « travailleur » ?", "Paresseux", "Calme", "Joyeux"],
+        ["Comment faire la première colonne ?", "Tout seul", "À deux", "Avec le professeur"],
+        ["Avec quoi corriger les erreurs ?", "Un stylo vert", "Un feutre rouge", "Un crayon noir"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Deux personnes pour une histoire",
+      "texte": "Imaginez deux voisins très différents. Le premier est extraverti et invite tout le quartier à manger. La deuxième est calme et aime lire seule. Écrivez trois phrases sur leur première rencontre dans l’escalier. Lisez ensuite votre histoire à la classe.",
+      "questions": [
+        ["Quels personnages faut-il imaginer ?", "Deux voisins", "Deux frères", "Deux collègues"],
+        ["Comment est le premier personnage ?", "Extraverti", "Impatient", "Timide"],
+        ["Que fait la voisine pour se détendre ?", "Lire", "Courir", "Chanter"],
+        ["Combien de phrases faut-il écrire ?", "Trois", "Quatre", "Cinq"],
+        ["Où se passe la rencontre ?", "Dans l’escalier", "Devant le parc", "Dans le bus"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Un sourire au stand des boissons",
+      "texte": "Le comité de la fête cherche deux personnes souriantes pour servir des boissons. Vous aimez parler avec les visiteurs ? Venez nous aider samedi de quinze heures à dix-huit heures. Présentez-vous à la tente rouge avec votre tablier. Le repas est offert aux bénévoles.",
+      "questions": [
+        ["Combien de personnes cherche le comité ?", "Deux", "Trois", "Quatre"],
+        ["Comment doivent-elles être ?", "Souriantes", "Timides", "Silencieuses"],
+        ["Que vont-elles servir ?", "Des boissons", "Des sandwichs", "Des gâteaux"],
+        ["Où faut-il se présenter ?", "À la tente rouge", "À la gare", "À la cuisine"],
+        ["Quel objet faut-il apporter ?", "Votre tablier", "Votre sac", "Votre montre"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le prix du bon camarade",
+      "texte": "Voici le résultat du vote de la classe. Cette année, le prix du bon camarade va à Julie. Elle est gentille avec tout le monde et aide les élèves absents à retrouver leurs devoirs. Bravo, Julie ! Viens recevoir ton cadeau, un livre de bandes dessinées.",
+      "questions": [
+        ["Qui a voté ?", "La classe", "Les parents", "Le directeur"],
+        ["Qui gagne le prix ?", "Julie", "Louise", "Emma"],
+        ["Comment est cette élève ?", "Gentille", "Impatiente", "Timide"],
+        ["Qui aide-t-elle ?", "Les élèves absents", "Les voisins", "Les enfants malades"],
+        ["Que reçoit-elle ?", "Un livre de bandes dessinées", "Un ballon", "Un billet de cinéma"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le chien du chemin des Roses",
+      "texte": "Les voisins du chemin des Roses ont trouvé un petit chien noir ce matin. Il est doux avec les enfants, mais il devient nerveux près des voitures. Il porte un collier vert sans nom. Son propriétaire peut venir le chercher chez Madame Martin.",
+      "questions": [
+        ["Quel animal a été trouvé ?", "Un petit chien", "Un chat", "Un lapin"],
+        ["Quand a-t-il été trouvé ?", "Ce matin", "Hier soir", "Cette nuit"],
+        ["Comment est-il avec les enfants ?", "Doux", "Joyeux", "Impatient"],
+        ["Quand devient-il nerveux ?", "Près des voitures", "Dans le jardin", "Devant les chats"],
+        ["Que porte-t-il ?", "Un collier vert", "Un ruban noir", "Un manteau rouge"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Un appartement pour deux à Bienne",
+      "texte": "Étudiante en musique à Bienne, je partage mon appartement dès septembre. Je cherche une personne calme qui aime les chats. Je suis plutôt timide au début, mais j’aime cuisiner avec les autres le dimanche. Pour visiter la chambre, envoyez-moi un message.",
+      "questions": [
+        ["Qu’étudie la personne ?", "Musique", "Dessin", "Français"],
+        ["Quand la chambre est-elle libre ?", "Septembre", "Juin", "Janvier"],
+        ["Quelle personne recherche-t-elle ?", "Calme", "Extravertie", "Nerveuse"],
+        ["Comment est l’étudiante au début ?", "Timide", "Joyeuse", "Impatiente"],
+        ["Qu’aime-t-elle faire le dimanche ?", "Cuisiner", "Nager", "Marcher"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Un partenaire pour le jardin partagé",
+      "texte": "Au jardin du quartier, René cherche une personne pour planter des légumes le mardi matin. René est travailleur et connaît bien les plantes. Il est aussi très patient avec les débutants. Pour rejoindre son équipe, laissez votre prénom sur la liste près du portail.",
+      "questions": [
+        ["Quelle personne cherche de l’aide ?", "René", "Raoul", "Robin"],
+        ["Que veut-elle planter ?", "Des légumes", "Des fleurs", "Des arbres"],
+        ["Quand a lieu l’activité ?", "Le mardi matin", "Le samedi matin", "Le jeudi soir"],
+        ["Comment est René avec les débutants ?", "Patient", "Impoli", "Nerveux"],
+        ["Où est la liste ?", "Près du portail", "Au café", "Sur le banc"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Silence dans la salle de lecture",
+      "texte": "Chers lecteurs, plusieurs personnes préparent leurs examens dans cette salle. Merci de rester calmes et de parler à voix basse. Pour répondre au téléphone, sortez dans la cour. Une salle pour les travaux de groupe est libre au premier étage jusqu’à seize heures.",
+      "questions": [
+        ["Que préparent les personnes dans la salle ?", "Leurs examens", "Un spectacle", "Le déjeuner"],
+        ["Comment faut-il rester ?", "Calmes", "Joyeux", "Souriants"],
+        ["Comment peut-on parler ?", "À voix basse", "À voix haute", "En chantant"],
+        ["Où téléphoner ?", "Dans la cour", "Dans le bureau", "À la cantine"],
+        ["À quel étage peut-on travailler en groupe ?", "Au premier étage", "Au deuxième étage", "Au troisième étage"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Un nouveau conducteur pour le pédibus",
+      "texte": "À partir de lundi, Hugo accompagne les enfants à pied jusqu’à l’école. Ce papa joyeux connaît beaucoup de chansons. Il est très attentif quand le groupe traverse la route. Il attend les familles à huit heures devant la fontaine, avec un gilet jaune.",
+      "questions": [
+        ["Qui va accompagner les enfants ?", "Hugo", "Pierre", "Léo"],
+        ["Comment vont-ils à l’école ?", "À pied", "En voiture", "À vélo"],
+        ["Quel mot décrit ce papa qui connaît beaucoup de chansons ?", "Joyeux", "Timide", "Paresseux"],
+        ["À quelle heure commence le trajet ?", "À huit heures", "À neuf heures", "À sept heures"],
+        ["Où est le rendez-vous ?", "Devant la fontaine", "Près du garage", "Derrière le marché"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La journée des métiers à l’école",
+      "texte": "Jeudi, pour la journée des métiers, notre école reçoit un boulanger. C’est un homme calme, très travailleur. Il commence sa journée à trois heures du matin. Il va nous montrer comment faire une tresse. Les élèves peuvent préparer une question à la maison.",
+      "questions": [
+        ["Quand a lieu la journée des métiers ?", "Jeudi", "Mardi", "Lundi"],
+        ["Qui vient à l’école ?", "Un boulanger", "Une fleuriste", "Un médecin"],
+        ["Comment décrit-on cet homme ?", "Calme", "Joyeux", "Nerveux"],
+        ["À quelle heure commence-t-il son travail ?", "À trois heures", "À cinq heures", "À six heures"],
+        ["Que va-t-il apprendre aux élèves à préparer ?", "Une tresse", "Une tarte", "Un sandwich"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Oser parler au café de la gare",
+      "texte": "Avis aux personnes timides ! Un groupe de conversation se réunit le jeudi dans le café de la gare. Nous sommes six et nous parlons français autour d’une tasse de thé. La première fois, vous pouvez simplement écouter. Le rendez-vous est à dix-sept heures.",
+      "questions": [
+        ["À qui s’adresse cette annonce ?", "Personnes timides", "Personnes impatientes", "Personnes extraverties"],
+        ["Où se réunit le groupe ?", "Dans le café de la gare", "Au musée", "Sur la place"],
+        ["Combien de personnes sont déjà dans le groupe ?", "Six", "Huit", "Cinq"],
+        ["Quelle langue parle le groupe ?", "Français", "Allemand", "Italien"],
+        ["Que peut-on faire la première fois ?", "Simplement écouter", "Passer un examen", "Jouer aux cartes"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le retour de l’infirmière scolaire",
+      "texte": "L’infirmière de l’école est de retour mardi. Vous la connaissez déjà. Elle s’appelle Nadia. Elle est douce et prend le temps d’écouter les enfants. Son bureau est maintenant à côté du secrétariat. Les parents peuvent lui téléphoner le matin.",
+      "questions": [
+        ["Qui revient mardi ?", "L’infirmière", "La directrice", "La secrétaire"],
+        ["Comment s’appelle-t-elle ?", "Nadia", "Nina", "Noémie"],
+        ["Quelle qualité entend-on ?", "Douce", "Joyeuse", "Extravertie"],
+        ["Où est son bureau ?", "À côté du secrétariat", "Derrière la cantine", "Dans la cour"],
+        ["Quand les parents peuvent-ils appeler ?", "Le matin", "Le soir", "À midi"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le mot gentil du matin",
+      "texte": "Sur Radio Bonjour, voici votre mot du jour. Aujourd’hui, c’est « gentil ». Ce matin, Émile a porté le sac de sa voisine jusqu’au troisième étage. Sa voisine lui a dit « Vous êtes vraiment gentil ! » Et vous, quel geste gentil avez-vous fait aujourd’hui ?",
+      "questions": [
+        ["Comment s’appelle la radio ?", "Radio Bonjour", "Radio Midi", "Radio Nature"],
+        ["Quel adjectif présente-t-on ?", "Gentil", "Poli", "Doux"],
+        ["Qui a aidé sa voisine ?", "Émile", "Éric", "Élie"],
+        ["Quel objet a-t-il porté ?", "Le sac", "Le carton", "Le panier"],
+        ["Jusqu’à quel étage est-il monté ?", "Au troisième étage", "Au premier étage", "Au deuxième étage"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Au soleil levant avec Henri",
+      "texte": "Il est six heures sur Radio Lac. Nous retrouvons Henri au bord de l’eau. Voilà deux heures qu’il attend son premier poisson. Ce pêcheur est vraiment patient ! Pour lui, le meilleur moment de la journée, c’est le lever du soleil, loin du bruit de la ville.",
+      "questions": [
+        ["Quelle heure est-il à la radio ?", "Six heures", "Sept heures", "Huit heures"],
+        ["Que veut attraper Henri ?", "Poisson", "Papillon", "Oiseau"],
+        ["Depuis combien de temps attend-il ?", "Deux heures", "Une heure", "Trois heures"],
+        ["Comment est Henri ?", "Patient", "Impoli", "Méchant"],
+        ["Quel moment préfère-t-il ?", "Le lever du soleil", "Le soir", "La pause de midi"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Les enfants et le téléphone",
+      "texte": "À la radio des parents, on parle aujourd’hui des bonnes manières. Quand le téléphone sonne, Noé répond toujours « Allô, bonjour ! ». C’est poli. Mais hier, il a raccroché sans dire au revoir. Sa sœur trouve ça impoli. Et dans votre famille, comment ça se passe ?",
+      "questions": [
+        ["Quel appareil est au centre de l’émission ?", "Le téléphone", "La télévision", "L’ordinateur"],
+        ["Qui répond habituellement ?", "Noé", "Léo", "Tom"],
+        ["Que dit-il pour commencer ?", "Allô, bonjour", "Salut", "Bonsoir"],
+        ["Quand a-t-il oublié de dire au revoir ?", "Hier", "Ce matin", "Dimanche"],
+        ["Qui trouve ce geste impoli ?", "Sa sœur", "Son père", "Sa mère"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le gardien qui sourit",
+      "texte": "C’est notre portrait sportif de la semaine. Luca est gardien de but au club de football de Morges. Même après un match difficile, il reste souriant. Après chaque entraînement, ce garçon travailleur passe encore vingt minutes à attraper les ballons de son frère.",
+      "questions": [
+        ["De quel sport parle-t-on ?", "Football", "Tennis", "Basket"],
+        ["Quel est le rôle de Luca ?", "Gardien de but", "Arbitre", "Entraîneur"],
+        ["Comment reste-t-il après un match difficile ?", "Souriant", "Fâché", "Triste"],
+        ["Combien de minutes joue-t-il encore après l’entraînement ?", "Vingt minutes", "Dix minutes", "Trente minutes"],
+        ["Avec qui travaille-t-il encore ?", "Son frère", "Son père", "Son voisin"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Un escargot très pressé",
+      "texte": "Aujourd’hui, dans notre émission pour les enfants, écoutez l’histoire de Gaston. C’est un escargot très impatient. Il veut arriver le premier à la salade du jardin ! Sa copine la tortue avance tranquillement. Elle est calme, même quand Gaston lui crie « Plus vite ! »",
+      "questions": [
+        ["Pour qui est l’émission ?", "Les enfants", "Les parents", "Les professeurs"],
+        ["Quel animal est Gaston ?", "Un escargot", "Un lapin", "Un chat"],
+        ["Comment est Gaston ?", "Impatient", "Paresseux", "Nerveux"],
+        ["Que veut-il manger ?", "La salade", "Les tomates", "Les carottes"],
+        ["Quel animal avance tranquillement ?", "La tortue", "La souris", "La poule"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le voisin qui fait chanter la rue",
+      "texte": "Ce soir sur Radio Quartier, nous parlons de Pablo. Ce voisin extraverti connaît tout le monde dans sa rue. Chaque vendredi, il sort sa guitare sur le balcon. En bas, les enfants chantent avec lui et les parents dansent sur le trottoir.",
+      "questions": [
+        ["Quand passe cette chronique ?", "Ce soir", "Ce matin", "À midi"],
+        ["Quel mot décrit Pablo ?", "Extraverti", "Timide", "Paresseux"],
+        ["Quel jour joue-t-il de la musique ?", "Vendredi", "Samedi", "Lundi"],
+        ["De quel instrument joue-t-il ?", "Guitare", "Piano", "Violon"],
+        ["Qui danse sur le trottoir ?", "Les parents", "Les voisins du haut", "Les musiciens"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Un merci pour le déménagement",
+      "texte": "Salut Karim, c’est Lise. Merci d’être venu hier avec ton frère pour le déménagement. Il est vraiment gentil ! Il a porté tous les cartons de livres sans se plaindre. Je vous invite tous les deux à manger une pizza demain soir pour vous remercier.",
+      "questions": [
+        ["Qui téléphone à Karim ?", "Lise", "Lina", "Lisa"],
+        ["Quel événement a eu lieu hier ?", "Le déménagement", "Le mariage", "La fête"],
+        ["Comment Lise décrit-elle le frère de Karim ?", "Gentil", "Timide", "Calme"],
+        ["Que contenaient les cartons ?", "Livres", "Jouets", "Vêtements"],
+        ["Que propose Lise pour demain soir ?", "Manger une pizza", "Voir un film", "Jouer au tennis"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Une nouvelle amie à la crèche",
+      "texte": "Maman, je viens de chercher Yanis à la crèche. Au début, il était timide. Il ne voulait pas quitter son doudou. Puis une petite fille souriante lui a donné un camion rouge. Maintenant, il veut déjà retourner jouer avec elle demain !",
+      "questions": [
+        ["Où était Yanis ?", "À la crèche", "À l’école", "Au parc"],
+        ["Comment était-il au début ?", "Timide", "Joyeux", "Impatient"],
+        ["Que voulait-il garder ?", "Son doudou", "Sa veste", "Son biberon"],
+        ["Comment était la petite fille ?", "Souriante", "Nerveuse", "Triste"],
+        ["Quel jouet a-t-elle donné à Yanis ?", "Un camion rouge", "Un train bleu", "Un ballon jaune"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Pardon pour la réunion",
+      "texte": "Bonjour Madame Lopez, c’est Julien. Hier, pendant la réunion, je vous ai coupé la parole. C’était impoli et je suis désolé. Je voudrais écouter la fin de votre idée pour la sortie à la ferme. Pouvez-vous me rappeler après le cours ?",
+      "questions": [
+        ["Qui laisse le message ?", "Julien", "Jordan", "Jules"],
+        ["Quand a eu lieu la réunion ?", "Hier", "Ce matin", "Samedi"],
+        ["Comment Julien décrit-il son geste ?", "Impoli", "Gentil", "Poli"],
+        ["Où est prévue la sortie ?", "À la ferme", "À la piscine", "Au zoo"],
+        ["Quand Madame Lopez peut-elle rappeler ?", "Après le cours", "Avant la réunion", "À midi"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Un problème avec mon vélo",
+      "texte": "Salut Anna, mon vélo est encore en panne. Tu connais un bon réparateur ? Celui de ma rue est impatient. Il regarde toujours sa montre quand je lui explique le problème. Je cherche quelqu’un de plus calme. Tu peux m’envoyer une adresse ?",
+      "questions": [
+        ["Quel objet est en panne ?", "Vélo", "Téléphone", "Ordinateur"],
+        ["Comment est le réparateur de la rue ?", "Impatient", "Doux", "Souriant"],
+        ["Que regarde-t-il souvent ?", "Sa montre", "Son écran", "Sa voiture"],
+        ["Quelle qualité recherche la personne ?", "Calme", "Joyeux", "Travailleur"],
+        ["Qu’est-ce qu’Anna peut envoyer ?", "Une adresse", "Un cadeau", "Une photo"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "La nouvelle aide aux devoirs",
+      "texte": "Coucou, c’est Yasmine. J’ai trouvé une personne pour aider Paul en maths. Elle s’appelle Irène et elle est très patiente. Elle explique plusieurs fois le même calcul avec des dessins. Elle est libre mardi après le goûter. Tu peux amener Paul chez nous ?",
+      "questions": [
+        ["Qui laisse ce message ?", "Yasmine", "Émilie", "Pauline"],
+        ["Qui a besoin d’aide ?", "Paul", "Louis", "Marc"],
+        ["Dans quelle matière ?", "Maths", "Français", "Musique"],
+        ["Quelle qualité a la personne qui aide ?", "Patiente", "Impatiente", "Extravertie"],
+        ["Que fait Irène pour expliquer le calcul ?", "Des dessins", "Des chansons", "Des gestes"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Deux amis qui arrivent ensemble",
+      "texte": "Salut, c’est Max. Je viens à ta fête avec Hugo et Luc. Hugo est extraverti, il va parler à tout le monde. Luc est plus timide. Tu peux lui présenter quelqu’un qui aime les jeux vidéo ? Il va se sentir mieux. À ce soir !",
+      "questions": [
+        ["Qui laisse le message ?", "Max", "Léo", "Jean"],
+        ["Quel événement est prévu ?", "Fête", "Match", "Concert"],
+        ["Comment est Hugo ?", "Extraverti", "Impatient", "Méchant"],
+        ["Qui est plus timide ?", "Luc", "Alain", "Tom"],
+        ["Quelle activité intéresse Luc ?", "Les jeux vidéo", "Les échecs", "Le jardinage"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Une conductrice plus tranquille",
+      "texte": "Papa, j’ai fini ma première leçon de conduite. J’étais très nerveuse au début. Mon moniteur, lui, est calme. Il m’a montré comment démarrer sur le parking. À la fin, j’ai même conduit jusqu’à la gare ! Je te raconte tout ce soir.",
+      "questions": [
+        ["Qui reçoit cet appel ?", "Papa", "Maman", "Mamie"],
+        ["Comment se sentait-elle au début ?", "Nerveuse", "Joyeuse", "Fâchée"],
+        ["Comment est le moniteur ?", "Calme", "Timide", "Impatient"],
+        ["Où a commencé la leçon ?", "Sur le parking", "Dans un garage", "Sur la place"],
+        ["Jusqu’où a-t-elle conduit ?", "Jusqu’à la gare", "Jusqu’au stade", "Jusqu’à la piscine"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Le ballon de la cour",
+      "texte": "Bonjour, c’est Monsieur Blanc, le maître de Théo. À la récréation, Théo a dit des mots méchants à un camarade et il a pris son ballon. Après la pause, il a rendu le ballon et il a dit pardon. Pouvez-vous en parler avec lui ce soir ?",
+      "questions": [
+        ["Qui appelle ?", "Le maître de Théo", "Le frère de Théo", "Le voisin de Théo"],
+        ["Quand a commencé le problème ?", "À la récréation", "Avant l’école", "Au repas"],
+        ["Comment étaient les mots de Théo ?", "Méchants", "Gentils", "Drôles"],
+        ["Quel objet a-t-il pris ?", "Ballon", "Cartable", "Crayon"],
+        ["Quel mot a-t-il dit après la pause ?", "Pardon", "Merci", "Bonsoir"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Surprise pour la chorale",
+      "texte": "C’est Rosa ! Tu sais que le directeur de notre chorale part bientôt ? C’est un homme si joyeux, toujours prêt à rire. Pour son dernier concert, on prépare une surprise. On va chanter une chanson sur lui. Tu veux écrire les paroles avec moi ?",
+      "questions": [
+        ["Qui téléphone ?", "Rosa", "Joëlle", "Myriam"],
+        ["Qui va partir ?", "Le directeur", "Le pianiste", "Le chanteur"],
+        ["Quel mot décrit cet homme ?", "Joyeux", "Paresseux", "Impoli"],
+        ["Quand aura lieu la surprise ?", "Pour son dernier concert", "À la prochaine répétition", "Au repas de Noël"],
+        ["Quelle aide demande Rosa ?", "Écrire les paroles", "Faire un gâteau", "Prendre des photos"]
+      ]
+    }
+  ],
   "portrait": [
     {
       "type": "Annonce",
@@ -934,6 +2042,510 @@
           "Raides",
           "Rasés"
         ]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Les boucles après la pluie",
+      "texte": "Vos cheveux bouclés sont difficiles à coiffer après la pluie ? Découvrez notre peigne en bois, avec de grandes dents. Essayez-le sur les cheveux mouillés. Il existe en deux tailles, pour la maison ou pour le sac. Demandez un essai gratuit au salon des Arcades.",
+      "questions": [
+        ["Comment sont les cheveux dans la publicité ?", "Bouclés", "Raides", "Rasés"],
+        ["Quand ces cheveux sont-ils difficiles à coiffer ?", "Après la pluie", "Avant la nuit", "Après un bain de soleil"],
+        ["En quoi est le peigne ?", "En bois", "En métal", "En plastique"],
+        ["Sur quels cheveux faut-il l’essayer ?", "Les cheveux mouillés", "Les cheveux secs", "Les cheveux attachés"],
+        ["Que propose le salon ?", "Un essai gratuit", "Une coupe gratuite", "Une entrée gratuite"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Un menton tout doux",
+      "texte": "Vous avez une barbe courte et des joues qui piquent ? Venez chez Jules, le barbier de la place du Marché. Jules taille votre barbe aux ciseaux. Pour finir, une serviette chaude sur le visage et une crème au citron. Tout cela pour vingt francs !",
+      "questions": [
+        ["Quelle barbe décrit-on au début ?", "Une barbe courte", "Une barbe longue", "Une barbe rousse"],
+        ["Quelle partie du visage pique ?", "Joues", "Nez", "Menton"],
+        ["Quel outil utilise le barbier ?", "Ciseaux", "Rasoir", "Peigne"],
+        ["Que pose-t-il sur le visage avant la crème ?", "Une serviette chaude", "Un linge froid", "Une éponge"],
+        ["Combien coûte ce soin ?", "Vingt francs", "Douze francs", "Trente francs"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Des lunettes qui me vont bien",
+      "texte": "Un visage rond, long ou carré ? Chez Optique du Lac, on vous aide à choisir vos lunettes. Notre modèle Papillon, léger et bleu, va très bien aux visages ronds. Venez avec une photo de vous. Notre équipe vous montre trois modèles sur la photo !",
+      "questions": [
+        ["Que vend le magasin ?", "Lunettes", "Chapeaux", "Bijoux"],
+        ["Comment s’appelle le modèle présenté ?", "Papillon", "Hirondelle", "Soleil"],
+        ["Quelle est sa couleur ?", "Bleu", "Rose", "Noir"],
+        ["À quels visages va-t-il très bien ?", "Visages ronds", "Visages fins", "Visages ovales"],
+        ["Que faut-il apporter ?", "Une photo", "Une facture", "Un livre"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Dans la peau d’un pirate",
+      "texte": "Une fête costumée samedi ? À la Malle aux trésors, devenez pirate en cinq minutes ! Avec une longue moustache noire et une cicatrice sur la joue, vos amis vont avoir une surprise. Le maquillage est compris dans le prix du costume. Retrouvez-nous près du cinéma.",
+      "questions": [
+        ["Quel jour est la fête ?", "Samedi", "Vendredi", "Lundi"],
+        ["En quoi peut-on se déguiser ?", "Pirate", "Clown", "Marin"],
+        ["De quelle couleur est la moustache ?", "Noire", "Blonde", "Grise"],
+        ["Où se trouve la cicatrice ?", "Sur la joue", "Sur le menton", "Sur le nez"],
+        ["Qu’est-ce qui est compris dans le prix ?", "Le maquillage", "Le repas", "Le transport"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une veste à la bonne taille",
+      "texte": "Vous êtes grand et les manches de vos vestes sont toujours trop courtes ? À l’atelier du Pont, Lina mesure vos bras et allonge vos manches. Apportez votre veste le matin. Elle est prête le lendemain. L’atelier est ouvert du mardi au samedi.",
+      "questions": [
+        ["Quelle est la taille de la personne dans cette publicité ?", "Grand", "Petit", "De taille moyenne"],
+        ["Qu’est-ce qui est trop court ?", "Les manches", "Les pantalons", "Les cheveux"],
+        ["Que mesure Lina ?", "Bras", "Dos", "Tête"],
+        ["Quand faut-il apporter la veste ?", "Le matin", "Le soir", "À midi"],
+        ["Quand est-elle prête ?", "Le lendemain", "Le jour même", "Dans une semaine"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une photo avec trois générations",
+      "texte": "Sur votre mur, réunissez trois générations ! Un grand-père aux cheveux blancs, sa fille aux cheveux bruns et le bébé avec sa première boucle blonde… Au studio du Sourire, on vient chez vous pour une photo de famille. La première photo sur papier est offerte.",
+      "questions": [
+        ["Combien de générations sont réunies ?", "Trois", "Deux", "Quatre"],
+        ["Qui a les cheveux blancs ?", "Un grand-père", "Une grand-mère", "Un oncle"],
+        ["De quelle couleur sont les cheveux de sa fille ?", "Bruns", "Roux", "Blonds"],
+        ["Qui a une boucle blonde ?", "Le bébé", "Le voisin", "Le photographe"],
+        ["Où le studio fait-il la photo ?", "Chez vous", "Dans un parc", "À l’école"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "La tresse du samedi",
+      "texte": "Vous avez de longs cheveux ? Venez au stand de Maya ! Une tresse, deux tresses ou une couronne sur la tête ? À vous de choisir ! Tous les samedis au marché, Maya ajoute un ruban de votre couleur préférée pour un franc de plus.",
+      "questions": [
+        ["Quelle longueur de cheveux est indiquée ?", "Longs", "Courts", "Mi-longs"],
+        ["Qui fait les coiffures ?", "Maya", "Mila", "Marie"],
+        ["Quand peut-on venir ?", "Tous les samedis", "Tous les jeudis", "Tous les dimanches"],
+        ["Que peut-on ajouter à la coiffure ?", "Un ruban", "Un chapeau", "Une fleur"],
+        ["Combien coûte ce petit plus ?", "Un franc", "Trois francs", "Cinq francs"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "Une poupée à mon image",
+      "texte": "Et si votre enfant avait une poupée qui lui ressemble ? Chez Lola, vous choisissez la couleur des yeux et la forme du nez. Cheveux roux, blonds ou noirs, tout est possible ! Faites votre choix sur notre site et recevez la poupée à la maison dans une semaine.",
+      "questions": [
+        ["Quel jouet peut-on commander ?", "Une poupée", "Une peluche", "Une voiture"],
+        ["Quelle partie du visage peut changer de forme ?", "Nez", "Menton", "Bouche"],
+        ["Quelle couleur de cheveux est proposée ?", "Roux", "Gris", "Blancs"],
+        ["Où fait-on le choix ?", "Sur notre site", "En magasin", "Au marché"],
+        ["Quand reçoit-on le jouet ?", "Dans une semaine", "Demain", "Dans un mois"]
+      ]
+    },
+    {
+      "type": "Publicité",
+      "titre": "De grandes chaussures de marche",
+      "texte": "Vous avez de grands pieds ? Essayez nos chaussures de marche pour toutes les tailles, jusqu’au numéro cinquante ! Chez Montagne Sport, vous pouvez marcher sur un petit chemin de pierres dans le magasin pour tester les chaussures. Une paire de chaussettes est offerte aujourd’hui.",
+      "questions": [
+        ["De quelle partie du corps parle-t-on ?", "Pieds", "Mains", "Bras"],
+        ["Qu’est-ce qu’on peut essayer ?", "Chaussures de marche", "Patins à glace", "Bottes de pluie"],
+        ["Quel est le plus grand numéro ?", "Cinquante", "Quarante", "Quarante-cinq"],
+        ["Où peut-on faire un essai ?", "Dans le magasin", "Dans la rue", "En forêt"],
+        ["Que reçoit-on en cadeau ?", "Une paire de chaussettes", "Un sac à dos", "Un bonnet"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Pas de cheveux devant les yeux",
+      "texte": "Pour jouer au volley, attachez vos cheveux longs. Utilisez un élastique souple, sans métal. Les cheveux courts ne doivent pas cacher les yeux. Retirez aussi vos boucles d’oreilles avant le match. Vous pouvez les ranger dans la petite boîte au vestiaire.",
+      "questions": [
+        ["Quel sport va-t-on pratiquer ?", "Volley", "Tennis", "Ski"],
+        ["Que faut-il attacher ?", "Vos cheveux longs", "Vos chaussures", "Vos manches"],
+        ["Que faut-il utiliser ?", "Un élastique souple", "Une pince", "Un ruban"],
+        ["Quelle partie du visage doit rester visible ?", "Les yeux", "Le menton", "La bouche"],
+        ["Que faut-il retirer avant le match ?", "Vos boucles d’oreilles", "Vos chaussettes", "Vos lunettes"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Un portrait les yeux fermés",
+      "texte": "Voici le jeu du portrait. Fermez les yeux et dessinez une tête ronde sur votre feuille. Ajoutez un petit nez et une grande bouche. Faites deux oreilles et trois cheveux sur le haut de la tête. Ouvrez les yeux et comparez votre dessin avec celui de votre voisin.",
+      "questions": [
+        ["Que faut-il fermer pour dessiner ?", "Les yeux", "La porte", "Le livre"],
+        ["Comment est la tête ?", "Ronde", "Carrée", "Longue"],
+        ["Comment est le nez ?", "Petit", "Long", "Gros"],
+        ["Combien de cheveux faut-il dessiner ?", "Trois", "Cinq", "Six"],
+        ["Avec qui comparer son dessin ?", "Votre voisin", "Votre sœur", "Votre professeur"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Choisir un casque à vélo",
+      "texte": "Pour choisir un casque, mesurez le tour de votre tête avec un ruban. Passez le ruban juste au-dessus des sourcils. Lisez le nombre de centimètres dans le miroir. Cherchez ce nombre sur l’étiquette à l’intérieur du casque. Essayez le casque avant de l’acheter.",
+      "questions": [
+        ["Que veut-on acheter ?", "Un casque", "Une casquette", "Un chapeau"],
+        ["Que faut-il mesurer ?", "Le tour de votre tête", "La longueur des bras", "La taille des pieds"],
+        ["Où placer le ruban ?", "Au-dessus des sourcils", "Sous les yeux", "Sur le menton"],
+        ["Où lire le nombre de centimètres ?", "Dans le miroir", "Sur une feuille", "Sur un écran"],
+        ["Où est l’étiquette ?", "À l’intérieur du casque", "Sous la boîte", "Sur le vélo"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Du jeune homme au vieux monsieur",
+      "texte": "Pour la dernière scène, Hugo joue un homme âgé. Enlevez sa casquette. Mettez un peu de poudre blanche dans ses cheveux noirs. Avec un crayon brun, dessinez des rides sur son front. Ajoutez une paire de lunettes rondes. Il peut entrer sur scène !",
+      "questions": [
+        ["Qui doit changer d’apparence ?", "Hugo", "Lucas", "Simon"],
+        ["Quel personnage joue-t-il ?", "Un homme âgé", "Un étudiant", "Un enfant"],
+        ["De quelle couleur sont ses cheveux avant la poudre ?", "Noirs", "Blonds", "Roux"],
+        ["Où dessiner les rides ?", "Front", "Nez", "Menton"],
+        ["Que doit-il porter à la fin ?", "Une paire de lunettes rondes", "Un masque", "Une écharpe"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "À côté du plus grand",
+      "texte": "Pour cette activité, mettez-vous en ligne, du plus petit au plus grand. Enlevez vos chaussures pour comparer vos tailles. Si vous avez la même taille, restez côte à côte. Ensuite, comptez les personnes qui mesurent plus d’un mètre soixante.",
+      "questions": [
+        ["Comment le groupe doit-il se placer ?", "En ligne", "En cercle", "En équipe"],
+        ["Qui vient en premier ?", "Plus petit", "Plus jeune", "Plus âgé"],
+        ["Que faut-il enlever ?", "Chaussures", "Gants", "Lunettes"],
+        ["Comment se placer si on a la même taille ?", "Côte à côte", "Loin des autres", "Dos à dos"],
+        ["Quelle taille est donnée à la fin ?", "Un mètre soixante", "Un mètre cinquante", "Un mètre quatre-vingts"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le visage en deux moitiés",
+      "texte": "Prenez un magazine et choisissez une photo de visage de face. Coupez la photo en deux, du front au menton. Collez la moitié gauche sur une feuille. Avec un crayon, dessinez la moitié droite. Regardez bien la couleur des yeux et la longueur des cheveux.",
+      "questions": [
+        ["Dans quoi choisir une photo ?", "Un magazine", "Un album", "Un dictionnaire"],
+        ["Comment voit-on le visage ?", "De face", "De dos", "De profil"],
+        ["Où doit finir la ligne de coupe ?", "Au menton", "Aux oreilles", "Au nez"],
+        ["Quelle moitié faut-il coller ?", "La moitié gauche", "La moitié du haut", "La moitié du bas"],
+        ["Avec quoi dessiner la partie qui manque ?", "Un crayon", "Un feutre", "Un pinceau"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Avant de prendre le bus du club",
+      "texte": "Au parking, cherchez notre chauffeur. Il est grand, avec des cheveux gris très courts et une barbe blanche. Il porte des lunettes de soleil. Montrez-lui votre carte du club avant de monter. Le bus part à neuf heures précises.",
+      "questions": [
+        ["Qui faut-il trouver ?", "Notre chauffeur", "Notre entraîneur", "Notre guide"],
+        ["Comment sont ses cheveux ?", "Gris très courts", "Noirs et longs", "Roux et bouclés"],
+        ["De quelle couleur est sa barbe ?", "Blanche", "Noire", "Rouge"],
+        ["Que faut-il lui montrer ?", "Votre carte du club", "Votre photo", "Votre billet"],
+        ["À quelle heure part le bus ?", "À neuf heures", "À dix heures", "À huit heures"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Chercher les différences sur les photos",
+      "texte": "Regardez les deux photos de Lisa. Commencez par la photo de gauche, quand elle était petite. Comparez la longueur de ses cheveux avec celle d’aujourd’hui. Entourez les différences en rouge. Puis écrivez une phrase sur ce qui ne change pas.",
+      "questions": [
+        ["Qui est sur les photos ?", "Lisa", "Éva", "Sara"],
+        ["Par quelle photo faut-il commencer ?", "La photo de gauche", "La photo du haut", "La photo de droite"],
+        ["Que faut-il comparer ?", "La longueur de ses cheveux", "La taille de ses pieds", "La couleur de ses yeux"],
+        ["Quelle couleur faut-il utiliser ?", "Rouge", "Vert", "Bleu"],
+        ["Que faut-il écrire à la fin ?", "Une phrase", "Un prénom", "Une date"]
+      ]
+    },
+    {
+      "type": "Consigne",
+      "titre": "Le badge pour les visiteurs",
+      "texte": "Pour la photo du badge, retirez votre chapeau et placez votre visage dans le cadre vert. Gardez la tête droite. Vos deux yeux doivent être ouverts. Appuyez sur le bouton rond, puis attendez trois secondes sans bouger. Votre photo apparaît à l’écran.",
+      "questions": [
+        ["Pour quel objet prend-on une photo ?", "Badge", "Passeport", "Livre"],
+        ["Que faut-il retirer ?", "Votre chapeau", "Votre pull", "Votre montre"],
+        ["De quelle couleur est le cadre ?", "Vert", "Bleu", "Rose"],
+        ["Comment tenir la tête ?", "Droite", "Penchée", "Baissée"],
+        ["Combien de temps faut-il attendre sans bouger ?", "Trois secondes", "Cinq secondes", "Dix secondes"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La guide des jardins",
+      "texte": "Chers visiteurs, la visite des jardins commence dans cinq minutes. Votre guide s’appelle Pauline. C’est une petite femme aux cheveux roux, avec des lunettes vertes. Elle vous attend sous le grand arbre, près du portail. Préparez vos billets, s’il vous plaît.",
+      "questions": [
+        ["Quel est le sujet de la visite ?", "Jardins", "Ville", "Château"],
+        ["Comment s’appelle la guide ?", "Pauline", "Lucie", "Aline"],
+        ["De quelle couleur sont ses cheveux ?", "Roux", "Bruns", "Blonds"],
+        ["Comment sont ses lunettes ?", "Vertes", "Rouges", "Bleues"],
+        ["Où attend la guide ?", "Sous le grand arbre", "Devant les caisses", "Dans le café"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Une petite danseuse attend sa maman",
+      "texte": "Un appel à la maman de Lou. Votre fille vous attend à l’accueil de l’école de danse. Lou a cinq ans, de grands yeux bleus et deux petites tresses blondes. Elle porte encore sa robe de spectacle rose. Merci de venir la chercher.",
+      "questions": [
+        ["À qui s’adresse ce message ?", "La maman de Lou", "La voisine", "La directrice"],
+        ["Où est Lou ?", "À l’accueil", "À la gare", "Au jardin"],
+        ["Quel âge a-t-elle ?", "Cinq ans", "Six ans", "Sept ans"],
+        ["Comment sont ses yeux ?", "Bleus", "Verts", "Noirs"],
+        ["Comment sont ses cheveux ?", "Deux petites tresses blondes", "Une longue tresse noire", "Des boucles rousses"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Un modèle pour le cours de dessin",
+      "texte": "L’école d’art cherche une personne pour le cours de dessin de jeudi. Nous voulons dessiner un visage de profil avec un long nez et une moustache. Le modèle reste assis sur une chaise pendant vingt minutes. Inscription au secrétariat avant mardi.",
+      "questions": [
+        ["Quel jour a lieu le cours ?", "Jeudi", "Mercredi", "Vendredi"],
+        ["Comment va-t-on dessiner le visage ?", "De profil", "De face", "De dos"],
+        ["Que porte le modèle sur le visage ?", "Une moustache", "Des lunettes", "Un chapeau"],
+        ["Combien de temps faut-il rester assis ?", "Vingt minutes", "Une heure", "Trente minutes"],
+        ["Où s’inscrire ?", "Au secrétariat", "En ligne", "À la mairie"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La relève au bord du bassin",
+      "texte": "À partir de quatorze heures, c’est Ivan qui surveille la piscine. Il est grand et mince, avec des cheveux noirs très courts. Il porte un tee-shirt jaune. En cas de problème, allez le voir sur sa chaise haute, à côté du grand bassin.",
+      "questions": [
+        ["À quelle heure le changement a-t-il lieu ?", "Quatorze heures", "Treize heures", "Seize heures"],
+        ["Qui surveille la piscine ?", "Ivan", "Kevin", "Robin"],
+        ["Comment est cette personne ?", "Grand et mince", "Petit et musclé", "De taille moyenne"],
+        ["Comment sont ses cheveux ?", "Noirs très courts", "Gris et longs", "Blonds et bouclés"],
+        ["De quelle couleur est son tee-shirt ?", "Jaune", "Bleu", "Vert"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Les inscriptions au concours de moustaches",
+      "texte": "Le village organise un concours de moustaches le premier dimanche du mois de juin. Moustache fine, épaisse ou très longue, tout le monde peut participer ! Pour vous inscrire, envoyez une photo de votre visage avec votre prénom à la mairie. Les enfants choisissent le gagnant.",
+      "questions": [
+        ["Quel concours annonce-t-on ?", "Concours de moustaches", "Concours de danse", "Concours de photos"],
+        ["En quel mois a lieu le concours ?", "Juin", "Mars", "Mai"],
+        ["Quelle forme de moustache est citée ?", "Fine", "Carrée", "Ronde"],
+        ["Que faut-il envoyer avec son prénom ?", "Une photo", "Une enveloppe", "Un passeport"],
+        ["Qui choisit le gagnant ?", "Les enfants", "Les voisins", "Les parents"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "La lecture des contes pour enfants",
+      "texte": "Parents, les contes commencent à seize heures à la médiathèque. Monsieur Léon raconte l’histoire du géant malade. Vous le reconnaîtrez facilement à sa grande barbe grise et à son chapeau violet. Il est assis sur un coussin au milieu des enfants.",
+      "questions": [
+        ["À quelle heure commencent les contes ?", "Seize heures", "Dix heures", "Quinze heures"],
+        ["Qui raconte l’histoire ?", "Monsieur Léon", "Monsieur Paul", "Madame Jade"],
+        ["De qui parle le conte ?", "Géant malade", "Petit cheval", "Prince triste"],
+        ["Comment est la barbe du lecteur ?", "Grise", "Noire", "Blanche"],
+        ["Sur quoi est-il assis ?", "Sur un coussin", "Sur une chaise", "Sur un banc"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Le maillot du capitaine",
+      "texte": "Avant le match, merci d’applaudir notre nouveau capitaine, Milan ! Il entre sur le terrain avec le numéro neuf. C’est le joueur aux épaules larges et aux cheveux rasés, entre les deux gardiens. Il nous arrive du club de Neuchâtel. Bienvenue à lui !",
+      "questions": [
+        ["Quel est le rôle de Milan ?", "Capitaine", "Entraîneur", "Arbitre"],
+        ["Quel est son numéro ?", "Neuf", "Trois", "Huit"],
+        ["Comment sont ses épaules ?", "Larges", "Fines", "Étroites"],
+        ["Quelle est sa coupe de cheveux ?", "Rasés", "Raides", "Frisés"],
+        ["Où est Milan sur le terrain ?", "Entre les deux gardiens", "Devant le banc", "Près de la sortie"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Les photos du centre de loisirs",
+      "texte": "Aux familles du centre de loisirs, la photo de groupe est prête. Il manque un prénom sur notre liste. C’est celui de la fille aux cheveux châtains, avec une tache de naissance sur la joue. Elle tient un ballon vert. Ses parents peuvent appeler la directrice ce matin.",
+      "questions": [
+        ["Qu’est-ce qui est prêt ?", "La photo de groupe", "Le repas", "Le bus"],
+        ["Quelle est la couleur des cheveux de l’enfant ?", "Châtains", "Blonds", "Roux"],
+        ["Où a-t-elle une tache de naissance ?", "Sur la joue", "Sur le menton", "Sur le bras"],
+        ["Quel objet tient-elle ?", "Un ballon vert", "Un vélo bleu", "Un livre jaune"],
+        ["Qui les parents peuvent-ils appeler ?", "La directrice", "Le professeur", "Le médecin"]
+      ]
+    },
+    {
+      "type": "Annonce",
+      "titre": "Un comédien pour un court film",
+      "texte": "Pour un film tourné à Vevey cet été, nous cherchons un jeune homme de petite taille. Il joue un cuisinier avec des cheveux bruns et des sourcils épais. Le tournage dure une journée. Présentez-vous lundi à la salle du quartier.",
+      "questions": [
+        ["Dans quelle ville fait-on le film ?", "Vevey", "Bienne", "Lausanne"],
+        ["Quelle personne cherche-t-on ?", "Un jeune homme", "Une femme âgée", "Un enfant"],
+        ["Quel métier a le personnage ?", "Cuisinier", "Boulanger", "Photographe"],
+        ["Comment sont ses sourcils ?", "Épais", "Fins", "Blancs"],
+        ["Combien de temps dure le tournage ?", "Une journée", "Une semaine", "Un mois"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le visage du billet de banque",
+      "texte": "C’est notre minute histoire sur Radio Ville. Sur un vieux billet de dix francs, on voit le visage d’un homme âgé. Il a le crâne presque chauve et des lunettes rondes très foncées. Cet homme, c’est Le Corbusier, un architecte suisse.",
+      "questions": [
+        ["Quel objet décrit la radio ?", "Un vieux billet", "Une pièce", "Un timbre"],
+        ["Quelle est sa valeur ?", "Dix francs", "Cinq francs", "Vingt francs"],
+        ["Qui voit-on sur ce billet ?", "Un homme âgé", "Une jeune femme", "Un garçon"],
+        ["Quelle est la forme de ses lunettes ?", "Rondes", "Carrées", "Rectangulaires"],
+        ["Quel métier fait cet homme ?", "Architecte", "Musicien", "Écrivain"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Couleurs dans le salon de coiffure",
+      "texte": "Dans notre émission du matin, nous sommes chez Nina, coiffeuse à Sion. La mode de cet automne, c’est le roux ! Sur les cheveux longs, Nina ajoute quelques mèches plus claires autour du visage. Pour les cheveux courts, elle propose une couleur plus foncée.",
+      "questions": [
+        ["Quand passe l’émission ?", "Matin", "Midi", "Soir"],
+        ["Où travaille Nina ?", "À Sion", "À Berne", "À Lausanne"],
+        ["Quelle couleur de cheveux est à la mode cet automne ?", "Le roux", "Le blond", "Le brun"],
+        ["Où Nina ajoute-t-elle des mèches claires ?", "Autour du visage", "Sur le cou", "Derrière les oreilles"],
+        ["Quelle couleur conseille-t-elle pour les cheveux courts ?", "Plus foncée", "Plus vive", "Blanche"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le dernier kilomètre",
+      "texte": "Nous sommes en direct de la course de Genève. Le premier coureur arrive déjà sur le pont. Il est petit, très mince et porte un bandeau noir sur le front. Juste derrière lui, un grand coureur aux cheveux bouclés accélère. Il reste un kilomètre !",
+      "questions": [
+        ["Dans quelle ville se passe la course ?", "Genève", "Fribourg", "Bâle"],
+        ["Où arrive le premier coureur ?", "Sur le pont", "Au stade", "Au parc"],
+        ["Quelle est la taille du premier coureur ?", "Petit", "De taille moyenne", "Très grand"],
+        ["Que porte-t-il sur le front ?", "Un bandeau noir", "Une lampe", "Des lunettes rouges"],
+        ["Comment sont les cheveux du deuxième coureur ?", "Bouclés", "Raides", "Rasés"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Quand les bébés grandissent",
+      "texte": "Au micro de Radio Famille, parlons des premiers cheveux de bébé. À la naissance, certains bébés ont déjà beaucoup de cheveux. D’autres sont presque chauves. Et parfois, surprise ! Les premiers cheveux bruns tombent et les nouveaux cheveux sont blonds. C’est le cas du petit Paul.",
+      "questions": [
+        ["Comment s’appelle la radio ?", "Radio Famille", "Radio Jardin", "Radio Voiture"],
+        ["De quelle partie du corps parle-t-on ?", "Cheveux", "Yeux", "Mains"],
+        ["Comment sont certains bébés à la naissance ?", "Presque chauves", "Très grands", "Très bronzés"],
+        ["Quelle est la nouvelle couleur des cheveux de Paul ?", "Blonds", "Roux", "Noirs"],
+        ["Que font ses premiers cheveux ?", "Tombent", "Poussent encore", "Changent de longueur"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "La chanteuse au ruban vert",
+      "texte": "Voici notre invitée du jour sur Radio Chanson. C’est une jeune chanteuse de Lausanne. Ses fans aiment sa longue tresse noire et le petit ruban vert qu’elle porte toujours dans les cheveux. Elle nous présente son deuxième album. Écoutons ensemble sa nouvelle chanson !",
+      "questions": [
+        ["Quel est le métier de l’invitée ?", "Chanteuse", "Danseuse", "Actrice"],
+        ["De quelle ville vient-elle ?", "Lausanne", "Genève", "Sion"],
+        ["Quelle est sa coiffure ?", "Longue tresse noire", "Coupe très courte", "Boucles blondes"],
+        ["De quelle couleur est le ruban ?", "Vert", "Jaune", "Bleu"],
+        ["Qu’est-ce qu’elle présente ?", "Son deuxième album", "Son premier film", "Son nouveau livre"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Le héros de la semaine en dessin",
+      "texte": "Dans notre émission de cinéma, voici un nouveau dessin animé. Le héros est un petit garçon aux oreilles décollées. Il porte des lunettes rouges et il a une tache de rousseur sur le nez. Son rêve ? Devenir pilote et voler au-dessus des montagnes.",
+      "questions": [
+        ["Quel type de film présente la radio ?", "Dessin animé", "Film policier", "Documentaire"],
+        ["Qui est le héros ?", "Un petit garçon", "Un jeune homme", "Une petite fille"],
+        ["Comment sont ses oreilles ?", "Décollées", "Rondes", "Pointues"],
+        ["Où a-t-il une tache de rousseur ?", "Sur le nez", "Sur la bouche", "Sur la joue"],
+        ["Quel métier veut-il faire ?", "Pilote", "Mécanicien", "Pompier"]
+      ]
+    },
+    {
+      "type": "Chronique",
+      "titre": "Une photo ancienne au musée",
+      "texte": "À la radio du quartier, on découvre les photos du musée de la ville. Aujourd’hui, regardez avec moi cette photo en noir et blanc. Trois sœurs regardent l’appareil. La plus grande a des cheveux très longs, jusqu’aux genoux. La plus jeune a une frange au-dessus des yeux.",
+      "questions": [
+        ["D’où viennent les photos ?", "Du musée", "De la mairie", "De l’école"],
+        ["Comment est la photo du jour ?", "En noir et blanc", "En couleurs", "En bleu"],
+        ["Qui regarde l’appareil ?", "Trois sœurs", "Deux cousines", "Quatre amies"],
+        ["Jusqu’où vont les cheveux de la plus grande ?", "Jusqu’aux genoux", "Jusqu’aux épaules", "Jusqu’au dos"],
+        ["Qui a une frange ?", "La plus jeune", "La mère", "La voisine"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Le nouveau professeur de ski",
+      "texte": "Salut Emma, c’est ton frère. Le professeur de ski qui vient te chercher s’appelle Alex. Il est grand, avec une petite barbe blonde et les yeux verts. Il porte une veste rouge. Il t’attend devant le magasin de sport, avec les skis.",
+      "questions": [
+        ["Qui téléphone à Emma ?", "Frère", "Père", "Voisin"],
+        ["Comment s’appelle le professeur ?", "Alex", "Éric", "Yvan"],
+        ["Comment est sa barbe ?", "Blonde", "Grise", "Brune"],
+        ["De quelle couleur sont ses yeux ?", "Verts", "Bleus", "Noirs"],
+        ["Où attend-il ?", "Devant le magasin de sport", "Derrière l’hôtel", "À l’arrêt du bus"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Dans la file de la boulangerie",
+      "texte": "Coucou Léa, c’est Sarah ! J’ai enfin vu ton père à la boulangerie. Avec sa moustache et ses sourcils noirs, il te ressemble beaucoup. Il a oublié ses lunettes sur le comptoir. Je les ai prises. Tu peux passer chez moi ce soir ?",
+      "questions": [
+        ["Qui a vu le père de Léa ?", "Sarah", "Lucie", "Inès"],
+        ["Où a lieu la rencontre ?", "À la boulangerie", "Au restaurant", "À la gare"],
+        ["Comment sont les sourcils du père ?", "Noirs", "Blonds", "Gris"],
+        ["Qu’a-t-il oublié ?", "Ses lunettes", "Son sac", "Ses clés"],
+        ["Quand Léa peut-elle passer ?", "Ce soir", "Demain", "À midi"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Deux demandes au salon de coiffure",
+      "texte": "Bonjour, ici Manon. J’ai rendez-vous dans votre salon samedi pour couper ma frange. Maintenant, je voudrais aussi faire des boucles. Mes cheveux sont raides et ils arrivent aux épaules. Est-ce que vous avez assez de temps pour les deux ? Merci de me rappeler !",
+      "questions": [
+        ["Qui laisse le message ?", "Manon", "Rose", "Cécile"],
+        ["Quand est le rendez-vous ?", "Samedi", "Mardi", "Mercredi"],
+        ["Que veut-elle couper ?", "Frange", "Tresse", "Pointes"],
+        ["Que demande-t-elle en plus ?", "Faire des boucles", "Changer de couleur", "Faire deux tresses"],
+        ["Jusqu’où arrivent ses cheveux ?", "Épaules", "Oreilles", "Menton"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "La photo pour ton anniversaire",
+      "texte": "Grand-papa, je cherche une photo pour tes quatre-vingts ans. Maman dit que tu avais une grande barbe rousse quand tu étais jeune. Sur la photo du mariage, tu as juste une petite moustache. Tu peux m’envoyer une photo avec ta barbe ?",
+      "questions": [
+        ["À qui s’adresse le message ?", "Grand-papa", "Mon frère", "Mon oncle"],
+        ["Quel âge fête cette personne ?", "Quatre-vingts ans", "Septante ans", "Soixante ans"],
+        ["De quelle couleur était la barbe ?", "Rousse", "Noire", "Blonde"],
+        ["Quel événement voit-on sur la photo ?", "Mariage", "Baptême", "Noël"],
+        ["Que porte la personne sur cette photo ?", "Une petite moustache", "Des lunettes", "Un chapeau"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Les jumelles sur le quai",
+      "texte": "Maman, c’est Julie. Mes deux amies arrivent par le train de huit heures. Attention, elles sont jumelles ! Éva a les cheveux courts et porte des lunettes. Sa sœur a les cheveux longs et une petite cicatrice au menton. Je suis dans le bus, j’arrive bientôt.",
+      "questions": [
+        ["Combien d’amies arrivent ?", "Deux", "Trois", "Quatre"],
+        ["Par quel moyen arrivent-elles ?", "Le train", "Le métro", "Le bateau"],
+        ["Comment sont les cheveux d’Éva ?", "Courts", "Mi-longs", "Très longs"],
+        ["Que porte Éva ?", "Des lunettes", "Des gants", "Un chapeau"],
+        ["Où sa sœur a-t-elle une cicatrice ?", "Au menton", "À la joue", "Au nez"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Mon costume de clown",
+      "texte": "Allô José, j’ai besoin de ton aide pour la fête de demain. Je joue le clown. J’ai déjà un gros nez rouge, mais il me manque une perruque. Tu as encore celle avec les boucles jaunes et la fleur bleue sur le côté ? Apporte-la, s’il te plaît !",
+      "questions": [
+        ["Quand est la fête ?", "Demain", "Ce soir", "Dimanche prochain"],
+        ["Quel personnage joue la personne ?", "Le clown", "Le roi", "Le médecin"],
+        ["Qu’a-t-elle déjà ?", "Un gros nez rouge", "Des chaussures vertes", "Une veste blanche"],
+        ["Que lui manque-t-il ?", "Une perruque", "Un bonnet", "Un pantalon"],
+        ["De quelle couleur sont les boucles ?", "Jaunes", "Vertes", "Noires"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "La photo de la nouvelle coupe",
+      "texte": "Salut Mamie, c’est Zoé ! Je sors de chez le coiffeur avec une coupe très courte. Avant, mes cheveux cachaient mes oreilles. Maintenant, on voit même mes petites boucles d’oreilles en argent. Je t’envoie une photo tout de suite. Dis-moi si tu aimes !",
+      "questions": [
+        ["Qui laisse un message ?", "Zoé", "Sophie", "Nina"],
+        ["D’où sort-elle ?", "De chez le coiffeur", "Du cinéma", "De la piscine"],
+        ["Comment est sa nouvelle coupe ?", "Très courte", "Longue", "Mi-longue"],
+        ["Que cachaient ses cheveux avant ?", "Oreilles", "Yeux", "Joues"],
+        ["Que va-t-elle envoyer ?", "Une photo", "Une lettre", "Une carte"]
+      ]
+    },
+    {
+      "type": "Message",
+      "titre": "Les deux chiens de Sophie",
+      "texte": "Bonjour Max, c’est Sophie. Au refuge, demande à voir le chien que j’ai choisi. Il est petit et blanc, avec une oreille noire et de grands yeux marron. L’autre chien est gris, avec une longue queue. Appelle-moi après la visite, d’accord ?",
+      "questions": [
+        ["Qui appelle Max ?", "Sophie", "Amélie", "Nora"],
+        ["Où Max doit-il aller ?", "Au refuge", "Au marché", "Au stade"],
+        ["Quelle est la taille du chien choisi ?", "Petit", "Grand", "Moyen"],
+        ["Qu’est-ce qui est noir chez ce chien ?", "Une oreille", "La patte", "La queue"],
+        ["De quelle couleur sont ses yeux ?", "Marron", "Bleus", "Verts"]
       ]
     }
   ]
