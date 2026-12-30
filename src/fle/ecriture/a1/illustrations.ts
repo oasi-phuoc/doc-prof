@@ -14,6 +14,30 @@ const scenes: Record<string, Record<string, Illustration>> = {
     'Sans photo de la classe': ['lexique/telephone-portable', 'Une personne tient son téléphone devant elle.'],
     'Le bruit des chaises': ['lectures/a1/scenes/vieClasse-11', 'Les élèves déplacent les chaises pour former un cercle.'],
   },
+  'a1-l07': {
+    'Deux messages à Sierre': ['lexique/telephone-portable', 'Une personne consulte son téléphone.'],
+    'Le cours à la radio': ['parcours/a2-mot-radio', 'Une radio avec son antenne dépliée.'],
+    'La piscine une semaine sur deux': ['lexique/piscine', 'Une piscine couverte avec des lignes de nage.'],
+    'Un retard sur la ligne 4': ['parcours/a2-mot-bus', 'Un bus de ville.'],
+    'Une visite avant midi': ['parcours/a2-mot-musee', 'Un squelette de dinosaure et des fossiles dans une salle du musée.'],
+    'Le lien de la visioconférence': ['parcours/a2-mot-ordinateur', 'Un ordinateur portable ouvert.'],
+    'Le calendrier des vacances': ['lexique/agenda', 'Un agenda ouvert avec un ruban entre les pages.'],
+    'Deux cours à la même heure': ['lectures/a1/scenes/horaires-08', 'Une élève consulte son téléphone près de la voiture de son moniteur de conduite.'],
+    'La salle à libérer': ['parcours/a2-mot-danse', 'Deux personnes dansent ensemble.'],
+    'La fiche de présence': ['lectures/a1/scenes/horaires-07', 'Un lecteur note des dates à côté de son livre ouvert.'],
+  },
+  campus: {
+    'L’italien en salle 12': ['parcours/a2-mot-escalier', 'Un escalier mène à l’étage.'],
+    'Le bureau du professeur Martin': ['lectures/a1/scenes/campus-02', 'Deux élèves discutent près d’un guichet de l’école.'],
+    'L’ascenseur derrière les plantes': ['parcours/a2-mot-ascenseur', 'Les portes de l’ascenseur sont ouvertes.'],
+    'Une table pour midi': ['lexique/cantine', 'Des élèves déjeunent à la cantine.'],
+    'Le ballon oublié': ['lexique/gymnase', 'Un banc, un panier de basket et des ballons dans le gymnase.'],
+    'La cour des vélos': ['parcours/a2-mot-velo', 'Un vélo bleu avec un panier.'],
+    'Le bâtiment vu du tram': ['parcours/a2-mot-ecole', 'Une école avec une grande horloge au-dessus de l’entrée.'],
+    'Deux salles numéro 6': ['lectures/a1/scenes/campus-12', 'Une élève regarde un papier entre deux bâtiments de l’école.'],
+    'Le silence à l’étage': ['lectures/a1/scenes/campus-18', 'Des étudiants lisent à des tables sur deux étages.'],
+    'Une nouvelle salle de prière': ['parcours/a2-mot-couloir', 'Plusieurs portes donnent sur un couloir.'],
+  },
 }
 
 export function writingImage(unit: string, title: string): Illustration | undefined {

@@ -130,7 +130,7 @@ export const campus: Ecrit[] = [
   [
     "Deux salles numéro 6",
     "Il y a une salle 6 dans chaque bâtiment. Vous avez cours en salle 6. Le bâtiment manque sur votre horaire.",
-    "Ton horaire indique « Informatique, B6 ». Dans le bâtiment A, la salle 6 est une salle de musique. Dans le bâtiment B, la salle 6 est au rez-de-chaussée. Ton groupe entend un piano derrière la porte.",
+    "Votre horaire indique « Informatique, B6 ». Dans le bâtiment A, la salle 6 est une salle de musique. Dans le bâtiment B, la salle 6 est au rez-de-chaussée. Votre groupe entend un piano derrière la porte.",
     "Écrivez au responsable. Expliquez le problème et demandez le nom du bâtiment.",
     "J’ai cours en salle 6. Il y a deux salles 6. Dans quel bâtiment est mon cours ?",
     "Écrivez au groupe qui attend devant la mauvaise porte. Utilisez le bruit comme indice et donnez la bonne adresse dans l’école.",

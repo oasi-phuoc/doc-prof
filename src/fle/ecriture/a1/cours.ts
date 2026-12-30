@@ -12,7 +12,7 @@ export const cours: Ecrit[] = [
   ],
   [
     "Le modèle de dessin",
-    "Le cours de dessin commence à 14 h et dure une heure. Une amie vient te chercher à la fin.",
+    "Le cours de dessin commence à 14 h et dure une heure. Une amie vient vous chercher à la fin.",
     "À 14 h, la classe dessine un visage pendant 45 minutes. Ensuite, il faut 15 minutes pour ranger. Votre amie propose de vous retrouver à 14 h 45 devant l’école.",
     "Indiquez à votre amie à quelle heure elle peut venir vous chercher.",
     "Mon cours de dessin finit à 15 h. Tu peux venir à 15 h.",
@@ -202,7 +202,7 @@ export const cours: Ecrit[] = [
   [
     "La fiche de présence",
     "Vous avez suivi le cours de lecture de 9 h à 11 h. La fiche demande l’activité et les heures.",
-    "Sur la fiche de présence, le professeur a écrit « Lecture de 9 h à 11 h ». Tu es parti à 10 h 30 pour un rendez-vous. Il faut signaler les erreurs avant de signer.",
+    "Sur la fiche de présence, le professeur a écrit « Lecture de 9 h à 11 h ». Vous avez quitté le cours à 10 h 30 pour un rendez-vous. Il faut signaler les erreurs avant de signer.",
     "Remplissez la ligne de présence pour le cours de lecture.",
     "Lecture – arrivée à 9 h, départ à 11 h.",
     "Demandez une correction avant de signer. Indiquez l’heure de départ, la durée réelle du cours pour vous et la raison de votre départ.",
