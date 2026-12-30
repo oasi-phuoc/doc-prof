@@ -1,5 +1,7 @@
 # ClairFLE — jouer avec la classe
 
+**Proposition de refonte** · [Menu, quiz, Figaro et parcours solo](../jouer-en-classe/cahier-des-charges.md) · [Inventaire et plan de livraison](../jouer-en-classe/suivi.md). La maquette est indépendante de l’application.
+
 Le [rayon ×4 arrondi et l’avertissement de coup de grâce](adr-0067-rayon-arrondi-et-danger.md) ajoutent un bout courbe au tir et deux ondes animées autour de la mascotte menacée, en plus de sa brillance et dans sa couleur d’attaque.
 
 Les [duels à vie infinie](adr-0066-vie-infinie-et-questions.md) complètent les choix de vie **100** et **200**. En choisissant **∞**, réglez le nombre de questions : chaque bonne réponse vaut un point, et le meilleur score gagne après la dernière question. Les critiques gardent leurs animations sans multiplier le score.
