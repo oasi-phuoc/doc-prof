@@ -1,151 +1,2089 @@
 <!doctype html>
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClairFLE · Jouer en classe · Maquette</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f6f6fc;color:#211e39;font:16px/1.5 system-ui,sans-serif}header{background:white;border-bottom:1px solid #dcdaef}
-nav,main,footer{width:min(1010px,calc(100% - 32px));margin:auto}nav,.row,footer,.split{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav,.split{justify-content:space-between}nav{min-height:76px;padding:8px 0}.brand{font-size:23px;letter-spacing:-1px;color:#5625ca;font-weight:750}.tag,small{font-size:14px;color:#555371}.tag{font-weight:700;padding:5px 10px;background:#f4f3fa;border-radius:9px;letter-spacing:0}.tint{background:#f0eafb;color:#5524cc}main{margin-top:40px}h1,h2,p{margin:0}h1{font-size:clamp(32px,4vw,44px);letter-spacing:-1.3px;line-height:1.14}h2{font-size:22px;line-height:1.3}small,.hint{display:block}.muted,footer,small{color:#575478}.over{font-size:14px;color:#5524cd;font-weight:700;margin-bottom:6px}
-button,select,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #d6d4ef;min-height:50px;padding:11px 17px;border-radius:13px;max-width:100%;font-size:17px}button,summary{font-weight:700;cursor:pointer}button:hover:not(:disabled),summary:hover{background-color:#f1edff;color:#4019a6}button:disabled{opacity:.55;cursor:default}button:focus-visible,:focus-visible{outline:3px solid #147967;outline-offset:3px}h1:focus{outline:none}.primary,.tabs button.on{color:white;background:#532bb4;border-color:transparent}.primary:hover:not(:disabled){background:#442093;color:#fff}
-.tabs{border-radius:16px;display:flex;padding:4px;background:#e9e8f2;gap:3px}.tabs button{border:0;background:none}.card,.panel,.arena,.hero{border-radius:20px;padding:24px}.panel,.card{background:#fff;border:1px solid #dcdaef;box-shadow:0 4px 13px #23205005}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.grid>*{min-width:0}.card{display:flex;align-items:center;gap:20px;text-align:left}.card strong{display:block;font-size:22px;margin-bottom:3px}.card small{font-weight:400;font-size:15px}.icon{display:grid;place-items:center;min-width:66px;height:66px;background:#eee9ff;color:#5727c7;border-radius:18px;font-size:29px}.mint{background:#d9f6ef;color:#076960}.arrow{margin-left:auto;color:#5524cd}.hero,.arena{background:#ede8fd;display:flex;align-items:center;justify-content:center;gap:26px}.hero{min-height:205px;padding:28px}.hero h2{font-size:24px}.hero p{margin:7px 0 20px;font-size:17px}.sprite{height:100px;width:100px;flex-shrink:0;display:block;background-size:300% 200%;background-position:0 0}.owl{background-image:url('../../public/lib/images/interactive/owl-mascot-transparent.png')}.dragon{background-image:url('../../public/lib/images/interactive/dragon-mascot-transparent.png')}.hero .sprite{width:150px;height:150px;background-position:0 100%}
-main>*+*,.stack>*+*{margin-top:20px}footer{padding:16px 0 48px;border-top:1px solid #dcdaf0;margin-top:20px}.link{color:#5524c9;background:none;border:0;padding:8px;border-radius:7px}footer span{font-size:15px;margin-left:auto}.notice,.good,.info{padding:16px;border-radius:14px;background:#fff1d9;color:#713612}.good{background:#d9f6ed;color:#125744}.info{background:#f0ecff;color:#403770}.notice .link{background:#f8f5ff;min-height:42px}.arena{background:#edeafb;gap:12px}.player{flex:1;display:flex;align-items:center;gap:10px;font-size:17px;min-width:0}.vitals{flex:1;width:100%}.track{height:13px;background:#d3cee5;border-radius:12px;overflow:hidden;margin:7px 0}.track div{background:#197660;height:100%}.intent{border-radius:14px;background:#ffffffdf;text-align:center;padding:15px;width:24%;color:#922f12;font-size:17px}.prompt{font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.32;margin:13px 0}.answers{gap:12px}.answers button{text-align:left;display:flex;align-items:center;gap:14px}.choice{font-weight:750;color:#502bb6;background:#ede9fc;border-radius:10px;padding:6px 13px}.answers button:nth-child(2) .choice{background:#d9f4ed;color:#075b4a}.answers button:nth-child(3) .choice{background:#ffe9c8;color:#824111}.answers button:nth-child(4) .choice{background:#dfeeff;color:#264c88}.act{gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.act small{font-weight:400;font-size:15px}.actiontitle{font-size:19px}label,legend{display:block;font-weight:700}label input,select,textarea{display:block;width:100%;margin-top:7px;font-weight:400}fieldset{border:0;padding:0;margin:0;min-width:0}summary{padding:8px 0;color:#5026b6}li+li{margin-top:12px}dialog{padding:25px;border:1px solid #dcdaef;color:inherit;width:min(440px,90vw);border-radius:18px}dialog::backdrop{background:#18163466}#cards{display:none}.card,.panel,li,button,p,h1,h2{overflow-wrap:anywhere}
-@media(max-width:800px){.grid:not(.act){grid-template-columns:1fr;gap:12px}.player{flex-direction:column}.player .sprite{order:-1}.arena{flex-wrap:wrap;padding:14px}.intent{order:3;width:100%;padding:9px}.intent small{display:inline}.hero{gap:16px}.hero .sprite{width:98px;height:98px}.hero h2{font-size:21px}.panel,.card{padding:17px}main{margin-top:24px}.split{align-items:flex-start}h1{font-size:36px}footer span{margin:0}}
-@media(max-width:530px){.hero{display:block;padding:18px}.hero .sprite{float:right;width:76px;height:76px}.player .sprite{width:81px;height:81px}.panel,.card{padding:16px}.card{gap:13px}.card strong{font-size:18px}.icon{min-width:48px;height:52px;border-radius:12px}.act{grid-template-columns:1fr 1fr}.act button:last-child{grid-column:1/-1}.act button{padding:10px 7px}.arena{gap:10px}.row{gap:9px}.prompt{font-size:22px}main>*+*,.stack>*+*{margin-top:16px}footer{gap:5px}button{padding:10px 14px}.tabs{width:100%}.tabs button{flex:1}nav{min-height:79px}.tag{padding:4px 8px}.player{gap:6px}.brand{font-size:22px}}
-@media print{body>*{display:none!important}body #cards{display:grid!important;grid-template:1fr 1fr / 1fr 1fr;height:250mm}#cards div{display:grid;place-items:center;border:1px dashed #444;font-size:116pt}}
-</style></head>
-<body>
-<header><nav><div class="row"><span class="brand">ClairFLE</span><span class="tag">Maquette</span></div><button data-op="home">Accueil</button></nav></header>
-<main id="screen"></main><footer id="links"></footer>
-<dialog id="popup" aria-labelledby="heading"></dialog>
-<div id="cards"><div>A</div><div>B</div><div>C</div><div>D</div></div>
-<script>
-const $=id=>document.getElementById(id)
-const button=(id,label,style='')=>'<button type="button" class="'+style+'" data-op="'+id+'">'+label+'</button>'
-const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const bank=[
-['Il est 8 h. Tu salues ton professeur.',['Bonjour, Monsieur !','Bonne nuit !','À demain !','Au revoir !'],0,'La journée commence.','Le matin, on dit « bonjour ».'],
-['Tu quittes le cours. Tu revois le groupe demain.',['Enchanté !','À demain !','Bienvenue !','Bonjour !'],1,'Quand revois-tu tes camarades ?','« À demain » annonce qu’on se revoit le lendemain.'],
-['Tu parles à un ami. Comment le tutoyer ?',['Comment allez-vous ?','Vous allez bien ?','Comment vas-tu ?','Et vous ?'],2,'Cherche le mot « tu ».','Avec un ami, tu peux dire « tu ».'],
-['Il est 19 h. Tu arrives au restaurant.',['Bonne nuit !','À lundi !','Bon voyage !','Bonsoir !'],3,'Tu arrives en début de soirée.','Le soir, on peut saluer quelqu’un avec « bonsoir ».'],
-['Une collègue te présente son amie. Que lui dis-tu ?',['À plus tard !','Enchanté de vous rencontrer !','Bonne nuit !','Bon retour !'],1,'C’est votre première rencontre.','« Enchanté » exprime le plaisir de faire connaissance.'],
-['Tu quittes la boulangerie le matin.',['Au revoir et bonne journée !','Bienvenue chez moi !','À tout de suite, j’arrive !','Bonsoir, Madame !'],0,'Tu pars et tu souhaites une belle journée.','« Au revoir » permet de prendre congé.']
-]
-const icon=(p)=>'<svg width="31" height="31" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="'+p+'"/></svg>'
-const glyph={sheet:'M5 2h9l5 5v15H5zM13 2v6h6M9 12h6m-6 4h4',create:'M12 3v18M3 12h18',quiz:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',figaro:'M3 3l5 1 13 15m-5 1 5-5M21 3l-5 1L3 19m5 1-5-5'}
-const card=(id,title,copy,mint=false)=>button(id,'<span class="icon '+(mint?'mint':'')+'">'+icon(glyph[id])+'</span><span><strong>'+title+'</strong><small>'+copy+'</small></span><span class="arrow">→</span>','card')
-let solo=false, list=[], title, source, turn, hp, enemy, energy, twice, quiz, score, stage, pending, playing=false, review=false
-const mode=()=>solo?'En solo':'En classe'
-const link=(op,s)=>button(op,s,'link')
-const label=()=>'<div class="over">'+safe(title)+'</div>'
-function display(content,links=link('home','Retour'),note='Maquette · Série de démonstration'){
- $('screen').innerHTML=content
- $('links').innerHTML=links+'<span>'+note+'</span>'
- const el=document.querySelector('main h1')
- el.tabIndex=-1;el.focus({preventScroll:true});scrollTo(0,0)
-}
-function home(){
- playing=false;list=[];source='';review=false;title='FLE A1 · Les salutations'
- display('<div class="split"><h1>Jouer en classe</h1><div class="tabs">'+['En classe','En solo'].map((n,i)=>'<button data-op="mode'+i+'" aria-pressed="'+(n===mode())+'" class="'+(n===mode()?'on':'')+'">'+n+'</button>').join('')+'</div></div><div class="grid">'+card('sheet','Utiliser une fiche','Retrouve les questions déjà préparées.')+card('create','Créer un jeu','Choisis un thème ou écris tes questions.',true)+'</div><section class="hero"><span class="owl sprite"></span><div><div class="over">Essai rapide · FLE A1</div><h2>Figaro · Les salutations</h2><p>'+(solo?'Affronte le dragon à ton rythme.':'Toute la classe affronte le dragon.')+' Six questions, sans chrono.</p>'+button('demo','Essayer Figaro','primary')+'</div></section>',solo?'':link('join','Rejoindre avec un code')+link('print','Imprimer les cartes'),'Données fictives · Aucun enregistrement')
-}
-function popup(title,txt,go=''){
- $('popup').innerHTML='<div class="stack"><h2 id="heading">'+title+'</h2><p>'+txt+'</p><div class="row">'+button('close',go?'Annuler':'Fermer')+go+'</div></div>'
- $('popup').showModal()
-}
-function prep(){
- playing=false
- display('<div class="split"><div><div class="over">'+mode()+' · '+source+'</div><h1>'+safe(title)+'</h1></div>'+button('home','Retour')+'</div><div class="panel stack"><p><strong>'+list.length+' question'+(list.length>1?'s':'')+' à choix</strong> · Sans chrono</p>'+(source==='Copie de la fiche'?'<div class="notice">1 dialogue libre à travailler à part. Il reste dans la fiche. '+link('dialog','Voir le dialogue')+'</div>':'')+'<details><summary>Voir les questions</summary><ol>'+list.map((q,i)=>'<li>'+safe(q[0])+'<small>Réponse attendue · '+safe(q[1][q[2]])+'</small>'+link('remove'+i,'Retirer du jeu')+'</li>').join('')+'</ol></details>'+button('add','+ Ajouter une question')+'</div><h2>Comment jouer ?</h2><div class="grid">'+card('quiz','Quiz',solo?'À ton rythme.':'Au tableau ou sur les téléphones.')+card('figaro','Figaro',solo?'Affronte le dragon.':'Unissez vos forces contre le dragon.',true)+'</div>',link('home','Accueil'),'Démonstration locale · Aucun enregistrement')
-}
-function form(create){
- const field=(n,l)=>'<label>'+l+'<input name="'+n+'" required maxlength="120" autocomplete="off"></label>'
- display('<h1>'+(create?'Créer un jeu':'Ajouter une question')+'</h1><form class="panel stack">'+(create?'<label>Domaine<select name="area">'+['FLE','TCF','Maths · Algèbre','Maths · Géométrie','TCM','Logistique AFP','Logistique CFC'].map(s=>'<option>'+s+'</option>').join('')+'</select></label>'+field('name','Thème'):'')+field('q','Question')+'<div class="grid">'+field('yes','Bonne réponse')+field('no','Autre proposition')+'</div>'+field('hint','Indice pour le second essai')+field('why','Explication')+'<div class="row"><button class="primary">Ajouter au jeu</button>'+button(create?'home':'back','Annuler')+'</div></form>',link(create?'home':'back','Retour'),'Essai de création manuelle · Deux choix')
- document.querySelector('form').onsubmit=e=>{
-  e.preventDefault()
-  const v=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,v.trim()]))
-  if(Object.values(v).includes('')||v.yes.toLowerCase()===v.no.toLowerCase()||list.some(q=>q[0].toLowerCase()===v.q.toLowerCase()))return popup('À vérifier','Renseigne chaque champ et choisis une question et des réponses distinctes.')
-  if(create){source='Création manuelle';title=v.area+' · '+v.name;list=[]}
-  const pos=Math.random()<.5?0:1
-  list.push([v.q,pos?[v.no,v.yes]:[v.yes,v.no],pos,v.hint,v.why]);prep()
- }
-}
-function start(isQuiz=false){
- quiz=isQuiz;playing=true;turn=0;hp=enemy=100;energy=0;score=[];twice=false;stage='question';play()
-}
-const damage=()=>[10,10,0,20,30,30][turn%6]
-const ended=()=>hp===0||enemy===0
-function player(kind,name,value){
- const bar='<div class="vitals"><strong>'+name+'</strong><div class="track"><div style="width:'+value+'%"></div></div><small>'+value+' / 100 PV</small></div>'
- const pic='<span class="'+kind+' sprite"></span>'
- return '<div class="player">'+(kind==='owl'?pic+bar:bar+pic)+'</div>'
-}
-function play(){
- const [q,choices,right,hint,why]=list[turn]
- let content='<div class="split"><div>'+label()+'<h1>'+(quiz?'Quiz':'Figaro')+' · '+(solo?'Solo':'Classe')+'</h1></div><span class="tag tint">Question '+(turn+1)+' sur '+list.length+'</span></div>'
- if(!quiz&&!ended())content+='<div class="arena">'+player('owl',solo?'Toi':'La classe',hp)+'<div class="intent"><small>Le dragon </small><b>'+(damage()?'attaque · −'+damage()+' PV':'se repose')+'</b></div>'+player('dragon','Dragon',enemy)+'</div>'
- if(ended())content+='<div class="info">Combat terminé. Les questions restantes servent à s’entraîner.</div>'
- content+='<section class="panel stack"><small><b>'+(stage==='question'?(solo?'Choisis une réponse.':'Indique la réponse de la classe.'):'Correction')+'</b></small><h2 class="prompt">'+safe(q)+'</h2>'
- if(stage==='question'){
-  if(twice)content+='<div role="status" class="notice"><b>Essaie encore.</b> '+safe(hint)+'</div>'
-  content+='<div class="answers grid">'+choices.map((c,i)=>'<button data-op="answer'+i+'" '+(twice&&pending===i?'disabled':'')+'><span class="choice">'+'ABCD'[i]+'</span>'+safe(c)+'</button>').join('')+'</div>'
- }else{
-  const ok=score[turn]!==2
-  content+='<div role="status" class="'+(ok?'good':'notice')+'"><b>'+(ok?'Bravo !':'À revoir')+'</b> · '+safe(choices[right])+'<br>'+safe(why)+'</div>'
-  if(ok&&!quiz&&!ended())content+='<h2 class="actiontitle">'+(solo?'Choisis ton action':'Action de la classe')+' · Énergie '+energy+' / 2</h2><div class="grid act">'+button('attack','Attaquer<small>20 dégâts</small>')+button('shield','Se protéger<small>10 dégâts et protection</small>')+'<button data-op="power" '+(energy<2?'disabled':'')+'>Pouvoir<small>40 dégâts · 2 énergies</small></button></div>'
-  else content+=button('next',!ok&&!quiz&&!ended()?'Résoudre le tour':turn===list.length-1?'Voir le bilan':'Continuer','primary')
- }
- display(content+'</section>',link('home','Quitter l’essai'),solo?'Maquette · Série de démonstration':'Maquette · Réponse commune au tableau')
-}
-function resolve(move){
- if(!quiz&&!ended()){
-  if(move==='power'&&energy<2)return
-  if(move==='power')energy=0
-  enemy=Math.max(0,enemy-({shield:10,attack:20,power:40}[move]||0))
-  if(enemy>0)hp=Math.max(0,hp-Math.max(0,damage()-(move==='shield'?10:0)))
- }
- twice=false;turn++
- if(turn===list.length)return result()
- stage='question';play()
-}
-function result(){
- playing=false
- const counts=[0,1,2].map(n=>score.filter(s=>s===n).length)
- const outcome=quiz?'Fin du quiz':enemy===0?'Victoire !':hp===0?'Le dragon gagne la manche':'Défi à reprendre'
- const mistakes=score.map((s,i)=>s?i:-1).filter(i=>i>=0)
- display(label()+'<h1>'+outcome+'</h1><section class="panel stack"><h2>Bilan des '+list.length+' questions</h2><div class="good">Du premier coup · <b>'+counts[0]+'</b></div><div class="info">Avec un indice · <b>'+counts[1]+'</b></div><div class="notice">À revoir · <b>'+counts[2]+'</b></div>'+(quiz?'':'<p>'+(solo?'Toi':'Classe')+' · '+hp+' PV &nbsp; Dragon · '+enemy+' PV</p>')+(mistakes.length?'<details><summary>'+(solo?'Revoir mes erreurs':'Revoir les erreurs')+'</summary><ol>'+mistakes.map(i=>'<li>'+safe(list[i][0])+'<br><strong>'+safe(list[i][1][list[i][2]])+'</strong> · '+safe(list[i][4])+'</li>').join('')+'</ol></details>':'')+'<div class="row">'+button('replay','Rejouer','primary')+button('home','Quitter')+'</div></section>',link('back','Retour à la série'))
-}
-document.addEventListener('click',e=>{
- const op=e.target.closest('button')?.dataset.op
- if(!op)return
- if(op==='close')return $('popup').close()
- if(op==='leave'){$('popup').close();home();return}
- if(op==='home'){
-  if(playing)return popup('Quitter l’essai ?','La progression de cet essai sera perdue.',button('leave','Quitter','primary'))
-  return home()
- }
- if(op==='print')return window.print()
- if(op==='join')return popup('Rejoindre avec un code','Dans le service prévu, le professeur donnera un code à la classe. La maquette locale fonctionne au tableau sans connexion à une salle.')
- if(op==='dialog')return popup('Dialogue libre','À deux, jouez la scène. Vous arrivez au cours, vous saluez le professeur puis un camarade. Changez de rôle. Ce dialogue reste dans la fiche d’origine.')
- if(op.startsWith('mode')){solo=op==='mode1';return home()}
- if(op==='sheet'||op==='demo'){source='Copie de la fiche';list=bank.slice();return op==='sheet'?prep():start()}
- if(op==='create'||op==='add')return form(op==='create')
- if(op==='back')return prep()
- if(op.startsWith('remove')){list.splice(Number(op.slice(6)),1);return prep()}
- if(op==='replay')return start(quiz)
- if(op==='quiz'||op==='figaro'){
-  if(!list.length)return popup('Série vide','Ajoute une question pour commencer.')
-  if(op==='figaro'&&list.length!==6)return popup('Six questions pour l’essai','La démonstration de Figaro utilise exactement six questions. Ajuste ta série ou essaie le quiz.')
-  return start(op==='quiz')
- }
- if(!playing)return
- if(op.startsWith('answer')&&stage==='question'){
-  const i=Number(op.slice(6))
-  if(i!==list[turn][2]&&!twice){twice=true;pending=i;return play()}
-  const rank=i!==list[turn][2]?2:twice?1:0
-  score.push(rank)
-  if(!quiz&&!ended()&&rank===0)energy=Math.min(2,energy+1)
-  stage='correction';return play()
- }
- if(stage==='correction'&&['attack','shield','power','next'].includes(op))resolve(op)
-})
-home()
-</script></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ClairFLE · Jouer en classe · Figaro · Maquette V2</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #211d37;
+        background: #f6f6fb;
+        font:
+          17px/1.48 system-ui,
+          sans-serif;
+        --ink: #542bb3;
+        --line: #deddea;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      nav,
+      main {
+        width: min(1010px, 92%);
+        margin: auto;
+      }
+      nav,
+      section,
+      .line,
+      .tabs {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      nav {
+        min-height: 76px;
+        padding: 12px 0;
+      }
+      nav b {
+        color: var(--ink);
+        font-size: 23px;
+        letter-spacing: -1px;
+      }
+      nav button:first-of-type,
+      .end {
+        margin-left: auto;
+      }
+      main {
+        padding: 40px 0;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1[tabindex='-1']:focus {
+        outline: none;
+      }
+      h1 {
+        font-size: clamp(29px, 4vw, 43px);
+        line-height: 1.16;
+        letter-spacing: -1.2px;
+      }
+      h2 {
+        font-size: 24px;
+        line-height: 1.28;
+        margin-bottom: 8px;
+      }
+      h3 {
+        font-size: 19px;
+      }
+      small,
+      .muted {
+        color: #595570;
+        font-size: 15px;
+      }
+      .tag,
+      .badge {
+        display: inline-block;
+        background: #f0eafa;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 700;
+        padding: 5px 11px;
+        border-radius: 8px;
+      }
+      .tag {
+        color: #51506b;
+        background: #f4f3fa;
+      }
+      .label {
+        font-weight: 700;
+        color: var(--ink);
+        font-size: 15px;
+        margin: 0 0 6px;
+      }
+      button,
+      input {
+        border: 1px solid #d6d3e3;
+        border-radius: 12px;
+        background: white;
+        padding: 12px 18px;
+        font: inherit;
+        font-weight: 620;
+        color: inherit;
+        min-height: 48px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #f8f5ff;
+        border-color: #7355bf;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 4px solid #008673;
+        outline-offset: 3px;
+      }
+      button:disabled {
+        opacity: 0.58;
+        cursor: default;
+      }
+      button.primary,
+      .tabs button[aria-pressed='true'] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: white;
+      }
+      button.primary:hover {
+        background: #432293;
+      }
+      .tabs {
+        padding: 4px;
+        background: #eae8f2;
+        border-radius: 15px;
+        gap: 3px;
+      }
+      .tabs button {
+        background: transparent;
+        border-color: transparent;
+        padding: 9px 19px;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .box,
+      .choice {
+        padding: 25px;
+        border-radius: 19px;
+        background: white;
+        border: 1px solid var(--line);
+        box-shadow: 0 4px 14px #261d5305;
+      }
+      .choice {
+        text-align: left;
+        line-height: 1.4;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+      }
+      .choice strong {
+        display: block;
+        font-size: 22px;
+        margin-bottom: 6px;
+      }
+      .choice small {
+        font-weight: 400;
+        display: block;
+      }
+      .choice i {
+        font-style: normal;
+        color: var(--ink);
+        font-size: 26px;
+        margin-left: auto;
+      }
+      .top {
+        margin-bottom: 24px;
+        justify-content: space-between;
+      }
+      .space {
+        margin-top: 23px;
+      }
+      .tile {
+        display: grid;
+        place-items: center;
+        flex: none;
+        background: #eee8ff;
+        color: var(--ink);
+        border-radius: 18px;
+        width: 66px;
+        height: 66px;
+      }
+      .tile.green {
+        color: #00665b;
+        background: #d8f6ee;
+      }
+      .tile svg {
+        width: 33px;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .hero {
+        background: #ece7fe;
+        position: relative;
+        min-height: 202px;
+        overflow: hidden;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        padding: 28px 25px;
+        gap: 25px;
+        justify-content: center;
+      }
+      .hero p {
+        max-width: 520px;
+      }
+      .hero .sprite {
+        width: 155px;
+      }
+      .sprite {
+        display: block;
+        flex: none;
+        width: 115px;
+        aspect-ratio: 1;
+        background: url('../../public/lib/images/interactive/owl-mascot-transparent.png') 0% 0%/300% 200%
+          no-repeat;
+      }
+      .dragon {
+        background-image: url('../../public/lib/images/interactive/dragon-mascot-transparent.png');
+      }
+      .happy {
+        background-position: 0 100%;
+      }
+      .bar {
+        border-top: 1px solid var(--line);
+        padding-top: 17px;
+        margin-top: 21px;
+      }
+      .row {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .summary {
+        display: grid;
+        gap: 15px;
+      }
+      .eyebrow {
+        font-size: 14px;
+        color: #595570;
+        font-weight: 700;
+      }
+      .stack {
+        display: grid;
+        gap: 13px;
+      }
+      .stack > button {
+        text-align: left;
+      }
+      .answers {
+        display: grid;
+        gap: 13px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .answers button {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        text-align: left;
+        overflow-wrap: anywhere;
+      }
+      .answers b {
+        display: grid;
+        place-items: center;
+        background: #ede6fc;
+        color: #5128a6;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        flex-shrink: 0;
+      }
+      .answers button:nth-child(2) b {
+        background: #d6f4ed;
+        color: #14634c;
+      }
+      .answers button:nth-child(3) b {
+        background: #ffe6c7;
+        color: #813700;
+      }
+      .answers button:nth-child(4) b {
+        background: #dceeff;
+        color: #234b8d;
+      }
+      .arena {
+        display: grid;
+        grid-template-columns: 1fr minmax(140px, 24%) 1fr;
+        align-items: center;
+        gap: 12px;
+        background: #edeafc;
+        border-radius: 20px;
+        padding: 20px;
+      }
+      .fighter {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .fighter:last-child {
+        flex-direction: row-reverse;
+      }
+      .life {
+        flex: 1;
+      }
+      .health {
+        height: 13px;
+        background: #d3cee4;
+        overflow: hidden;
+        border-radius: 8px;
+        margin: 7px 0 4px;
+      }
+      .health div {
+        height: 100%;
+        background: #18755e;
+      }
+      .intent {
+        background: #ffffffd9;
+        border-radius: 14px;
+        padding: 13px;
+        text-align: center;
+      }
+      .intent b {
+        display: block;
+        color: #853318;
+      }
+      .arena .sprite {
+        width: 105px;
+      }
+      .arena small {
+        font-size: 14px;
+      }
+      .question {
+        margin: 20px 0;
+      }
+      .question h2 {
+        font-size: clamp(22px, 3vw, 30px);
+        margin-bottom: 19px;
+        overflow-wrap: anywhere;
+      }
+      .hint {
+        padding: 16px;
+        background: #fff1db;
+        color: #623405;
+        border-radius: 12px;
+      }
+      .ok {
+        background: #daf5ea;
+        color: #0e5641;
+      }
+      .result {
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      label {
+        display: grid;
+        gap: 4px;
+        font-weight: 600;
+      }
+      input {
+        font-weight: 400;
+        width: 100%;
+        cursor: text;
+      }
+      details {
+        padding: 15px 0;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--ink);
+        font-weight: 650;
+      }
+      li {
+        padding: 5px;
+        overflow-wrap: anywhere;
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .actions button {
+        flex: 1;
+        min-width: 145px;
+      }
+      .actions small {
+        display: block;
+        font-weight: 400;
+      }
+      .plain {
+        border: none;
+        background: none;
+        color: var(--ink);
+        padding-inline: 8px;
+      }
+      @media (max-width: 780px) {
+        main {
+          padding: 22px 0;
+        }
+        .split,
+        .answers {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding: 18px;
+          display: block;
+        }
+        .hero .sprite {
+          float: right;
+          width: 88px;
+        }
+        .choice,
+        .box {
+          padding: 17px;
+        }
+        .arena {
+          grid-template-columns: 1fr 1fr;
+          padding: 14px;
+        }
+        .intent {
+          grid-column: 1/-1;
+          grid-row: 2;
+          padding: 8px;
+        }
+        .intent b {
+          display: inline;
+        }
+        .fighter,
+        .fighter:last-child {
+          display: grid;
+          gap: 0;
+        }
+        .arena .sprite {
+          width: 75px;
+          margin: auto;
+        }
+        .end {
+          margin-left: 0;
+        }
+        .choice {
+          gap: 12px;
+        }
+        .tile {
+          width: 50px;
+          height: 50px;
+        }
+        .choice strong {
+          font-size: 19px;
+        }
+        .top {
+          gap: 18px;
+        }
+        .tabs {
+          flex-wrap: nowrap;
+        }
+        .tabs button {
+          padding-inline: 12px;
+        }
+        .hero p {
+          margin-bottom: 8px;
+        }
+        nav {
+          gap: 8px;
+        }
+        nav .tag {
+          font-size: 12px;
+        }
+        nav button {
+          font-size: 15px;
+          padding-inline: 10px;
+        }
+        .row {
+          gap: 10px;
+        }
+        .question {
+          margin: 14px 0;
+        }
+      }
+      .dragon {
+        transform: scaleX(-1);
+      }
+      .actions button:disabled {
+        background: #f4f4fa;
+        color: #51506b;
+        opacity: 1;
+      }
+      select {
+        font: inherit;
+        color: inherit;
+        background: white;
+        border: 1px solid #d6d3e3;
+        border-radius: 12px;
+        padding: 11px;
+        width: 100%;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .answers b,
+      .answers button:nth-child(n) b {
+        width: 63px;
+        background: var(--paper);
+        color: #182238;
+      }
+      .answers .answer {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 18px;
+      }
+      .answers b {
+        font-size: 18px;
+      }
+      .answers .answer,
+      .answers button {
+        min-width: 0;
+      }
+      .answers .answer,
+      .box,
+      .choice,
+      main h1,
+      summary {
+        overflow-wrap: anywhere;
+      }
+      .tabs {
+        width: fit-content;
+        max-width: 100%;
+      }
+      .tabs button {
+        min-height: 44px;
+      }
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .tools button {
+        font-size: 15px;
+        min-height: 44px;
+        min-width: 44px;
+        padding: 6px 9px;
+      }
+      .item {
+        border-top: 1px solid var(--line);
+        padding: 13px 0;
+      }
+      .item span {
+        flex: 1;
+        min-width: min(100%, 280px);
+      }
+      .result {
+        line-height: 1.1;
+      }
+      .arena .life {
+        min-width: 94px;
+      }
+      .launch {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+      .pale {
+        background: #eeeafa;
+        padding: 13px 16px;
+        border-radius: 12px;
+      }
+      .big {
+        padding: 16px;
+        font-size: 19px;
+        text-align: center !important;
+      }
+      .eyebrow {
+        font-size: 15px;
+      }
+      .fight-top h1 {
+        font-size: clamp(22px, 3vw, 32px);
+      }
+      .fight-top {
+        margin-bottom: 16px;
+      }
+      .no {
+        color: #872720;
+      }
+      .hero .sprite.dragon {
+        width: 130px;
+      }
+      .form {
+        max-width: 750px;
+        margin: auto;
+      }
+      input[type='radio'] {
+        width: 25px;
+        accent-color: var(--ink);
+        margin: 0;
+        cursor: pointer;
+      }
+      .option {
+        display: grid;
+        grid-template-columns: 30px 1fr;
+        align-items: center;
+        gap: 12px;
+      }
+      .answers .sample {
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      .answers b,
+      .answers button:nth-child(n) b {
+        flex: none;
+      }
+      dialog {
+        width: min(90%, 570px);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        color: inherit;
+        padding: 26px;
+      }
+      dialog::backdrop {
+        background: #18143299;
+      }
+      #paper {
+        display: none;
+      }
+      @media (max-width: 950px) {
+        .launch {
+          grid-template-columns: 1fr;
+        }
+        .arena .sprite {
+          width: 70px;
+        }
+      }
+      @media (max-width: 780px) {
+        nav {
+          min-height: 60px;
+          padding: 7px 0;
+        }
+        main {
+          padding: 17px 0;
+        }
+        .hero .dragon {
+          display: none;
+        }
+        .arena {
+          gap: 8px;
+        }
+        .fighter {
+          justify-items: center;
+        }
+        .life {
+          width: 100%;
+          text-align: center;
+        }
+        .actions {
+          gap: 7px;
+        }
+        .actions button {
+          min-width: 100%;
+          display: flex;
+          gap: 8px;
+          align-items: center;
+          justify-content: space-between;
+          padding: 10px 12px;
+        }
+        .actions small {
+          text-align: right;
+          max-width: 58%;
+          font-size: 14px;
+        }
+        .intent {
+          font-size: 15px;
+        }
+        .question h2 {
+          margin-bottom: 3px;
+        }
+        .question {
+          gap: 12px;
+        }
+        .fight-top {
+          gap: 8px;
+        }
+        .fight-top .label {
+          font-size: 14px;
+        }
+        .fight-top h1 {
+          font-size: 21px;
+        }
+        .fight-top button {
+          font-size: 15px;
+          padding: 8px 11px;
+          min-height: 44px;
+        }
+        .tabs {
+          flex-wrap: wrap;
+        }
+        .tabs button {
+          font-size: 16px;
+        }
+        .hint {
+          padding: 12px;
+        }
+        .arena .sprite {
+          width: 58px;
+        }
+      }
+      .fight-top {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+      .fight-top .label {
+        overflow-wrap: anywhere;
+      }
+      @media (min-width: 960px) and (max-height: 830px) {
+        main:has(.fight-top) {
+          padding: 15px 0;
+        }
+        .fight-top {
+          margin-bottom: 12px;
+        }
+        .arena {
+          padding: 12px 18px;
+        }
+        .arena .sprite {
+          width: 88px;
+        }
+        .arena + .space {
+          margin-top: 12px;
+        }
+        .question {
+          margin: 12px 0;
+          padding: 18px 22px;
+          gap: 10px;
+        }
+        .question h2 {
+          margin-bottom: 5px;
+        }
+        .answers button,
+        .answers .answer {
+          padding-block: 8px;
+        }
+        .answers {
+          gap: 11px;
+        }
+      }
+      @media (max-width: 780px) {
+        .question .answers {
+          gap: 8px;
+        }
+        .answers button,
+        .answers .answer {
+          padding: 8px 12px;
+          gap: 10px;
+        }
+        .arena + .space {
+          margin-top: 12px;
+        }
+        .arena {
+          padding: 10px;
+        }
+        .fighter {
+          gap: 1px;
+        }
+        .arena .sprite {
+          width: 52px;
+        }
+      }
+      @media print {
+        @page {
+          size: A4 portrait;
+          margin: 12mm;
+        }
+        header,
+        main,
+        dialog {
+          display: none !important;
+        }
+        body {
+          background: white;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+        #paper {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        #paper div {
+          display: grid;
+          place-content: center;
+          background: var(--paper);
+          font: bold 62pt system-ui;
+          border: 1px dashed black;
+          height: 87mm;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <b>ClairFLE</b><span class="tag">Maquette V2</span><button data-do="home" id="home">Accueil</button>
+      </nav>
+    </header>
+    <main></main>
+    <dialog aria-labelledby="modal-title"></dialog>
+    <div id="paper"></div>
+    <script>
+      // Prototype autonome. Seules les deux feuilles de sprites du dépôt sont chargées.
+      const main = document.querySelector('main'),
+        modal = document.querySelector('dialog')
+      const esc = (s) =>
+        String(s)
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;')
+          .replaceAll('"', '&quot;')
+      const button = (op, text, css = '', off = false) =>
+        '<button type="button" data-do="' +
+        op +
+        '" class="' +
+        css +
+        '" ' +
+        (off ? 'disabled' : '') +
+        '>' +
+        text +
+        '</button>'
+      const fle = [
+        [
+          'Il est 8 h. Tu salues ton professeur.',
+          ['Bonjour, Monsieur !', 'Bonne nuit !', 'À demain !', 'Au revoir !'],
+          0,
+          'La journée commence.',
+          'Le matin, on dit « bonjour ».',
+        ],
+        [
+          'Tu quittes le cours. Tu revois le groupe demain.',
+          ['Enchanté !', 'À demain !', 'Bienvenue !', 'Bonjour !'],
+          1,
+          'Quand revois-tu tes camarades ?',
+          '« À demain » annonce qu’on se revoit le lendemain.',
+        ],
+        [
+          'Tu parles à un ami. Comment le tutoyer ?',
+          ['Comment allez-vous ?', 'Vous allez bien ?', 'Comment vas-tu ?', 'Et vous ?'],
+          2,
+          'Entre amis, on peut parler de façon familière.',
+          'Avec un ami, tu peux dire « tu ».',
+        ],
+        [
+          'Il est 19 h. Tu arrives au restaurant.',
+          ['Bonne nuit !', 'À lundi !', 'Bon voyage !', 'Bonsoir !'],
+          3,
+          'Tu arrives en début de soirée.',
+          'Le soir, on peut saluer quelqu’un avec « bonsoir ».',
+        ],
+        [
+          'Une collègue te présente son amie. Que lui dis-tu ?',
+          ['À plus tard !', 'Enchanté de vous rencontrer !', 'Bonne nuit !', 'Bon retour !'],
+          1,
+          'C’est votre première rencontre.',
+          '« Enchanté » exprime le plaisir de faire connaissance.',
+        ],
+        [
+          'Tu quittes la boulangerie le matin.',
+          [
+            'Au revoir et bonne journée !',
+            'Bienvenue chez moi !',
+            'À tout de suite, j’arrive !',
+            'Bonsoir, Madame !',
+          ],
+          0,
+          'Tu pars et tu souhaites une belle journée.',
+          '« Au revoir » permet de prendre congé.',
+        ],
+      ].map(([p, c, k, h, e]) => [p, c, k, e, h])
+      const examples = {
+        eva: {
+          title: 'Logistique EVA · La réception',
+          context:
+            'Le bon de livraison indique 8 cartons de 12 pièces. À la réception, tu trouves 7 cartons intacts et un carton vide.',
+          detail: 'Fiche de test · 2 questions de théorie, 2 calculs et 2 décisions en situation.',
+          bank: [
+            [
+              'Quel document indique ce que le fournisseur déclare avoir envoyé ?',
+              ['La fiche de stock', 'Le bon de livraison', 'Le plan de rangement', 'La liste des prix'],
+              1,
+              'Cherche le document qui accompagne la marchandise.',
+              'Le bon de livraison décrit le contenu annoncé de cet envoi.',
+            ],
+            [
+              'Quel contrôle porte sur le nombre de pièces reçues ?',
+              [
+                'Le contrôle quantitatif',
+                'Le contrôle des couleurs',
+                'Le contrôle de la température',
+                'Le contrôle des défauts',
+              ],
+              0,
+              'Pense au mot « quantité ».',
+              'Le contrôle quantitatif compare les quantités reçues et annoncées.',
+            ],
+            [
+              'Combien de pièces le bon annonce-t-il ?',
+              ['20 pièces', '84 pièces', '96 pièces', '108 pièces'],
+              2,
+              'Multiplie le nombre de cartons annoncés par leur contenu.',
+              '8 × 12 = 96 pièces annoncées.',
+            ],
+            [
+              'Chaque carton intact contient 12 pièces. Combien de pièces as-tu reçues ?',
+              ['96 pièces', '12 pièces', '72 pièces', '84 pièces'],
+              3,
+              'Seuls les cartons pleins comptent.',
+              '7 × 12 = 84 pièces reçues. Le carton vide ne contient aucune pièce.',
+            ],
+            [
+              'Le livreur attend. Quelle remarque notes-tu sur le bon avant de signer ?',
+              [
+                'Livraison complète',
+                'Un carton vide, 12 pièces manquantes',
+                'Huit cartons manquants',
+                'Sept cartons vides',
+              ],
+              1,
+              'Décris précisément le constat.',
+              'Le nombre de cartons est correct. Il manque le contenu d’un carton.',
+            ],
+            [
+              'Ton responsable a validé les 84 pièces reçues. Quelle opération fais-tu ?',
+              [
+                'Entrer 84 pièces et signaler l’écart',
+                'Entrer 96 pièces',
+                'Retirer 12 pièces du stock précédent',
+                'Supprimer la commande',
+              ],
+              0,
+              'Enregistre la quantité réellement acceptée.',
+              'Le stock reflète les 84 pièces admises. La différence reste documentée.',
+            ],
+          ],
+        },
+        pq: {
+          title: 'Logistique PQ · La palette abîmée',
+          context:
+            'Au quai 2, une palette stable de cahiers arrive. Un carton est déchiré. Le site exige de bloquer les colis endommagés avant toute mise en stock.',
+          detail:
+            'Une mise en situation pratique · 6 décisions dans l’ordre. Le geste de mise à l’écart sera observé en atelier.',
+          bank: [
+            [
+              'Le carton est déchiré. Que fais-tu en premier ?',
+              [
+                'Tu ranges le lot',
+                'Tu masques la déchirure',
+                'Tu arrêtes le rangement et signales le défaut',
+                'Tu jettes le carton',
+              ],
+              2,
+              'Le site impose un blocage en cas de dommage.',
+              'Suspendre le rangement évite de distribuer un colis non contrôlé.',
+            ],
+            [
+              'Le quai est sécurisé. Quel repère relèves-tu pour retrouver ce carton ?',
+              [
+                'La couleur du camion',
+                'Le numéro du colis sur son étiquette',
+                'Le prénom du chauffeur',
+                'La marque du transpalette',
+              ],
+              1,
+              'Il faut pouvoir relier le défaut à un colis précis.',
+              'Le numéro du colis relie la réserve au bon en cause.',
+            ],
+            [
+              'L’étiquette porte le numéro C17. Les cahiers sont visibles. Que notes-tu ?',
+              [
+                'C17 déchiré, cahiers visibles',
+                'Tous les cahiers sont perdus',
+                'Le conducteur a déchiré C17',
+                'Commande incomplète',
+              ],
+              0,
+              'Reste sur les faits observés.',
+              'On ignore encore la cause du dommage et l’état des cahiers.',
+            ],
+            [
+              'Le responsable autorise le déplacement de C17. Quelle destination choisis-tu ?',
+              [
+                'Le stock disponible',
+                'Le départ des commandes',
+                'Le rayon des cahiers',
+                'La zone des colis bloqués',
+              ],
+              3,
+              'C17 attend un contrôle.',
+              'Le colis reste à part tant que le responsable ne l’a pas libéré.',
+            ],
+            [
+              'C17 est isolé. Le logiciel te propose quatre statuts. Lequel sélectionnes-tu ?',
+              ['Disponible', 'Bloqué pour contrôle', 'Expédié', 'Détruit'],
+              1,
+              'La décision finale sur C17 reste à prendre.',
+              'Le statut bloqué empêche une allocation à une commande.',
+            ],
+            [
+              'Tu passes le relais. Quel message envoies-tu à l’équipe suivante ?',
+              [
+                'Tout est en stock.',
+                'La palette est perdue.',
+                'C17 déchiré, en zone bloquée, contrôle à faire.',
+                'Le fournisseur a remplacé C17.',
+              ],
+              2,
+              'Ton collègue doit localiser le colis et connaître la suite.',
+              'La référence, le défaut, le lieu et le contrôle en attente permettent de reprendre le travail.',
+            ],
+          ],
+        },
+      }
+      const banks = {
+        'FLE A1 · Les salutations': fle,
+        'Algèbre · Comparer': [
+          [
+            'Quel nombre est supérieur à 36 ?',
+            ['29', '36', '42'],
+            2,
+            '42 est plus grand que 36.',
+            'Compare les dizaines.',
+          ],
+          [
+            'Quel nombre est inférieur à 58 ?',
+            ['48', '58', '68'],
+            0,
+            '48 a une dizaine de moins que 58.',
+            'Compare les chiffres des dizaines.',
+          ],
+          [
+            'Lequel est le plus grand ?',
+            ['91', '97', '94'],
+            1,
+            'Les trois nombres ont 9 dizaines. 7 est le plus grand chiffre des unités.',
+            'Regarde les unités.',
+          ],
+        ],
+        'Géométrie · Les figures': [
+          [
+            'Quelle figure a trois côtés ?',
+            ['Le rectangle', 'Le triangle', 'Le carré'],
+            1,
+            'Un triangle a trois côtés.',
+            'Le nom commence par « tri ».',
+          ],
+          [
+            'Quelle figure a quatre côtés égaux et quatre angles droits ?',
+            ['Un cercle', 'Un triangle', 'Un carré'],
+            2,
+            'Un carré a quatre côtés égaux et quatre angles droits.',
+            'Cherche une forme comme une case de quadrillage.',
+          ],
+          [
+            'Quelle figure n’a aucun sommet ?',
+            ['Un cercle', 'Un carré', 'Un triangle'],
+            0,
+            'La ligne du cercle tourne sans faire de coin.',
+            'Cherche la figure toute ronde.',
+          ],
+        ],
+        'TCF · Lire une annonce': [
+          [
+            '« Le cours est reporté à vendredi. » Quel jour a lieu le cours ?',
+            ['Mardi', 'Vendredi', 'Jeudi'],
+            1,
+            'Le nouveau jour est vendredi.',
+            'Lis la fin de la phrase.',
+          ],
+          [
+            '« Bibliothèque fermée le lundi. » Quel jour faut-il éviter ?',
+            ['Lundi', 'Mardi', 'Mercredi'],
+            0,
+            'Le lundi, la bibliothèque est fermée.',
+            'Repère le jour de fermeture.',
+          ],
+          [
+            '« Rendez-vous au guichet à 8 h 15. » Où faut-il aller ?',
+            ['Au quai', 'Au café', 'Au guichet'],
+            2,
+            'Le lieu annoncé est le guichet.',
+            'Cherche le lieu, puis vérifie l’heure.',
+          ],
+        ],
+        'TCM · Les suites': [
+          [
+            'Continue de 5 en 5. Après 5, 10 et 15, quel nombre vient ensuite ?',
+            ['16', '18', '20'],
+            2,
+            'On ajoute 5 à chaque nombre.',
+            'Calcule 10 moins 5.',
+          ],
+          [
+            'Continue de 2 en 2. Après 12, 14 et 16, quel nombre vient ensuite ?',
+            ['18', '19', '20'],
+            0,
+            '16 + 2 = 18.',
+            'Ajoute deux unités.',
+          ],
+          [
+            'Recule de 10 en 10. Après 60, 50 et 40, quel nombre vient ensuite ?',
+            ['20', '30', '50'],
+            1,
+            '40 − 10 = 30.',
+            'Enlève une dizaine.',
+          ],
+        ],
+        [examples.eva.title]: examples.eva.bank.map(([p, c, k, h, e]) => [p, c, k, e, h]),
+        [examples.pq.title]: examples.pq.bank.map(([p, c, k, h, e]) => [p, c, k, e, h]),
+      }
+      const icons = {
+        sheet: 'M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h5',
+        create: 'M12 4v16 M4 12h16',
+        quiz: 'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z',
+        fight: 'M4 3l16 16 M20 3L4 19 M3 15l5 5 M21 15l-5 5 M3 3l1 5 M21 3l-1 5',
+      }
+      function card(action, icon, title, note, green = false) {
+        return button(
+          action,
+          '<span class="tile ' +
+            (green ? 'green' : '') +
+            '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' +
+            icons[icon] +
+            '"/></svg></span><span><strong>' +
+            title +
+            '</strong><small>' +
+            note +
+            '</small></span><i aria-hidden="true">→</i>',
+          'choice',
+        )
+      }
+      function show(html) {
+        main.innerHTML = html
+        const h = main.querySelector('h1')
+        h.tabIndex = -1
+        h.focus()
+        window.scrollTo(0, 0)
+      }
+      const palette = ['#F6E5A2', '#F2C3D0', '#F7D3B1', '#BFD7F2', '#BDE3D5', '#D6C9F1']
+      const mark = (i) => 'ABCDEF'[i] + ' ' + '●■▲◆★✚'[i]
+      document.querySelector('#paper').innerHTML = palette
+        .map((c, i) => '<div style="--paper:' + c + '">' + mark(i) + '</div>')
+        .join('')
+      const titles = Object.keys(banks)
+      let solo = false,
+        draft = null,
+        undo = null,
+        game = null,
+        edit = null,
+        view = 'home'
+      const mode = () => (solo ? 'En solo' : 'En classe')
+      const tabs = (pairs, current) =>
+        '<div class="tabs">' +
+        pairs
+          .map(
+            ([id, text]) =>
+              '<button data-do="' + id + '" aria-pressed="' + (id === current) + '">' + text + '</button>',
+          )
+          .join('') +
+        '</div>'
+      const modes = () =>
+        tabs(
+          [
+            ['class', 'En classe'],
+            ['solo', 'En solo'],
+          ],
+          solo ? 'solo' : 'class',
+        )
+      function pop(title, html, controls = button('close', 'Fermer')) {
+        modal.innerHTML =
+          '<h2 id="modal-title">' + title + '</h2>' + html + '<div class="row space">' + controls + '</div>'
+        modal.showModal()
+      }
+      function head(note, title, extra = '') {
+        return (
+          '<section class="top"><div><p class="label">' +
+          note +
+          '</p><h1>' +
+          esc(title) +
+          '</h1></div>' +
+          extra +
+          '</section>'
+        )
+      }
+      function home() {
+        view = 'home'
+        show(
+          '<section class="top"><h1>Jouer en classe</h1>' +
+            modes() +
+            '</section>' +
+            (draft
+              ? '<div class="row box top"><b>' +
+                esc(draft.title) +
+                '</b>' +
+                button('prep', 'Reprendre la préparation', 'end') +
+                '</div>'
+              : '') +
+            '<div class="split">' +
+            card('saved', 'sheet', 'Utiliser une fiche', 'Retrouve les questions de ta fiche.') +
+            card('new', 'create', 'Créer un jeu', 'Choisis des exercices ou écris tes questions.', true) +
+            '</div>' +
+            '<div class="hero space"><span class="sprite happy" role="img" aria-label="Chouette"></span><div><p class="label">Essai rapide · FLE A1</p><h2>Figaro · Les salutations</h2><p>' +
+            (solo ? 'Affronte le dragon à ton rythme.' : 'Toute la classe affronte le dragon.') +
+            ' Six questions, sans chrono.</p><div class="space">' +
+            button('demo', 'Essayer Figaro', 'primary') +
+            '</div></div><span class="sprite dragon" role="img" aria-label="Dragon"></span></div>' +
+            '<div class="line bar">' +
+            (solo
+              ? ''
+              : button('join', 'Rejoindre avec un code', 'plain') +
+                button('cards', 'Imprimer les cartes', 'plain')) +
+            '<small class="end">Données fictives · Aucun enregistrement</small></div>',
+        )
+      }
+      function pick(type) {
+        view = type
+        const saved = type === 'saved',
+          add = type === 'append'
+        show(
+          head(
+            mode(),
+            saved ? 'Utiliser une fiche' : add ? 'Ajouter des exercices' : 'Créer un jeu',
+            button(add ? 'prep' : 'home', 'Retour'),
+          ) +
+            '<div class="box stack">' +
+            (saved
+              ? '<p>Fiches de démonstration</p>'
+              : (add ? '' : button('blank', '+ Écrire mes questions')) + '<h2>Choisir des exercices</h2>') +
+            titles
+              .map((name, i) =>
+                add && i >= 5 ? '' : button('bank:' + i, name + ' · ' + banks[name].length + ' questions'),
+              )
+              .join('') +
+            '</div>',
+        )
+      }
+      function replaceDraft(i) {
+        const name = titles[i] || 'Mon jeu'
+        const support = i === 5 ? examples.eva : i === 6 ? examples.pq : null
+        draft = {
+          area: i,
+          context: support?.context || '',
+          title: name,
+          questions: [...(banks[name] || [])],
+          guided: view === 'saved' && i === 0,
+          saved: view === 'saved',
+          kind: 'quiz',
+        }
+        undo = null
+        if (i < 0) editor(-1)
+        else prepare()
+      }
+      function checkpoint() {
+        undo = { ...draft, questions: [...draft.questions] }
+      }
+      function distribution(n) {
+        if (!n) return []
+        const count = Math.ceil(n / 6)
+        return Array.from({ length: count }, (_, i) => Math.floor(n / count) + (i < n % count ? 1 : 0))
+      }
+      function summary(n) {
+        const sizes = distribution(n)
+        if (n < 3) return 'Entraînement avec indice · sans combat'
+        return sizes.length === 1
+          ? '1 manche · ' + n + ' questions'
+          : sizes.length + ' manches · ' + sizes.join(' + ') + ' questions'
+      }
+      function prepare(open = false) {
+        view = 'prepare'
+        const { title, questions, kind, guided, saved } = draft,
+          n = questions.length,
+          fight = kind === 'fight'
+        const linked = draft.area >= 5,
+          over = linked && n > 6
+        const launch = fight ? (n < 3 ? 'Commencer l’entraînement' : 'Lancer Figaro') : 'Lancer le quiz'
+        show(
+          head(
+            saved ? 'Copie de la fiche · Original intact' : 'Création · Données de démonstration',
+            title,
+            modes(),
+          ) +
+            '<div class="launch"><div class="box"><h2>' +
+            n +
+            ' question' +
+            (n === 1 ? '' : 's') +
+            ' à choix</h2>' +
+            (linked
+              ? '<div class="pale"><b>' +
+                (draft.area === 6 ? 'PQ · Situation pratique' : 'EVA · Test mixte') +
+                '</b><p>' +
+                esc(draft.context) +
+                '</p><small>' +
+                (draft.area === 6
+                  ? 'Ordre protégé. Le geste sera observé en atelier.'
+                  : 'Théorie, calculs et décisions en situation.') +
+                '</small></div>'
+              : '') +
+            (n
+              ? '<details ' +
+                (open ? 'open' : '') +
+                '><summary>Voir les questions</summary>' +
+                questions
+                  .map(
+                    ([p], i) =>
+                      '<div class="row item"><span><b>' +
+                      (i + 1) +
+                      '.</b> ' +
+                      esc(p) +
+                      '</span><div class="tools">' +
+                      button('preview:' + i, 'Aperçu') +
+                      button('edit:' + i, 'Modifier') +
+                      (linked
+                        ? ''
+                        : button('up:' + i, '↑ <span class="muted">Monter</span>', '', i === 0) +
+                          button('down:' + i, '↓ <span class="muted">Descendre</span>', '', i === n - 1) +
+                          button('remove:' + i, 'Retirer')) +
+                      '</div></div>',
+                  )
+                  .join('') +
+                '</details>'
+              : '<p>Ajoute une première question.</p>') +
+            '<div class="row">' +
+            button('edit:-1', '+ Ajouter une question') +
+            (linked ? '' : button('append', 'Choisir des exercices', 'plain')) +
+            '</div>' +
+            (undo ? button('undo', 'Annuler la dernière modification', 'plain') : '') +
+            (guided
+              ? '<div class="pale space"><b>1 dialogue libre à travailler à part</b><p>Il reste dans la fiche.</p>' +
+                button('guided', 'Voir le dialogue', 'plain') +
+                '</div>'
+              : '') +
+            '</div><div class="box stack"><h2>Comment jouer ?</h2>' +
+            tabs(
+              [
+                ['quiz', 'Quiz'],
+                ['fight', 'Figaro'],
+              ],
+              kind,
+            ) +
+            '<p>' +
+            (fight
+              ? solo
+                ? 'Toi contre le dragon'
+                : 'La classe contre le dragon'
+              : solo
+                ? 'Quiz individuel'
+                : 'Quiz au tableau') +
+            '</p>' +
+            '<small>' +
+            (fight
+              ? (over
+                  ? 'Ce cas dépasse six étapes. Joue en quiz pour garder la situation entière.'
+                  : summary(n)) + '<br>'
+              : '') +
+            'Sans chrono · ' +
+            (solo ? 'Sur cet appareil' : 'Sur un écran partagé') +
+            '</small>' +
+            button('launch', launch, 'primary big', !n || (fight && over)) +
+            (!solo && !fight ? button('room', 'Jouer sur les téléphones', 'plain') : '') +
+            '</div></div>' +
+            '<div class="row bar">' +
+            button('home', 'Retour', 'plain') +
+            button('rename', 'Renommer la copie', 'plain') +
+            '<small class="end">La préparation reste ici jusqu’à la fermeture.</small></div>',
+        )
+      }
+      function choices(q, interactive) {
+        return (
+          '<div class="answers">' +
+          q[1]
+            .map((v, i) => {
+              const content = '<b style="--paper:' + palette[i] + '">' + mark(i) + '</b>' + esc(v)
+              return interactive
+                ? button('answer:' + i, content)
+                : '<div class="answer">' + content + '</div>'
+            })
+            .join('') +
+          '</div>'
+        )
+      }
+      function preview(q) {
+        const context = main.querySelector('[name=case]')?.value || draft.context
+        pop(esc(q[0]), (context ? '<p class="pale">' + esc(context) + '</p>' : '') + choices(q, false))
+      }
+      function editor(index) {
+        view = 'editor'
+        const q = draft.questions[index] || ['', ['', '', '', ''], -1, '', '']
+        edit = {
+          index,
+          area: draft.area < 0 ? 0 : draft.area,
+          context: draft.context,
+          q: [q[0], [...q[1]], ...q.slice(2)],
+        }
+        renderEditor()
+      }
+      const subjects = ['FLE', 'Algèbre', 'Géométrie', 'TCF', 'TCM', 'Logistique EVA', 'Logistique PQ']
+      function setArea(area) {
+        edit.area = area
+        const pq = area === 6,
+          context = main.querySelector('[name=case]')
+        if (context) {
+          context.parentElement.hidden = area < 5
+          context.required = area >= 5
+        }
+        main.querySelector('[name=prompt]').parentElement.firstChild.textContent = pq
+          ? 'Décision à prendre dans le cas pratique'
+          : 'Question'
+        main.querySelector('#notice').textContent = pq
+          ? 'Relie chaque décision à la mission. Le geste est évalué en atelier.'
+          : area === 5
+            ? 'EVA peut combiner théorie, calculs et décisions.'
+            : ''
+      }
+      main.addEventListener('change', (e) => {
+        if (e.target.name === 'area') setArea(Number(e.target.value))
+      })
+      function renderEditor() {
+        const [p, opts, k, why, hint] = edit.q
+        const field = (l, n, v) =>
+          '<label>' + l + '<input name="' + n + '" value="' + esc(v) + '" maxlength="240" required></label>'
+        show(
+          '<div class="form">' +
+            head(
+              'Copie du jeu',
+              edit.index < 0 ? 'Ajouter une question' : 'Modifier la question',
+              button('cancel', 'Annuler'),
+            ) +
+            '<form class="box stack">' +
+            (draft.area < 0
+              ? '<label>Matière<select name="area">' +
+                subjects
+                  .map(
+                    (t, i) =>
+                      '<option value="' +
+                      i +
+                      '" ' +
+                      (i === edit.area ? 'selected' : '') +
+                      '>' +
+                      t +
+                      '</option>',
+                  )
+                  .join('') +
+                '</select></label>' +
+                field('Situation de travail', 'case', edit.context)
+              : draft.context
+                ? '<p class="pale">' + esc(draft.context) + '</p>'
+                : '') +
+            '<small id="notice"></small>' +
+            field('Question', 'prompt', p) +
+            '<b>Coche la bonne réponse.</b>' +
+            opts
+              .map(
+                (v, i) =>
+                  '<div class="option"><input type="radio" name="right" aria-label="Réponse ' +
+                  mark(i) +
+                  ' correcte" value="' +
+                  i +
+                  '" ' +
+                  (i === k ? 'checked' : '') +
+                  ' required><input name="choice" aria-label="Proposition ' +
+                  mark(i) +
+                  '" placeholder="Choix ' +
+                  mark(i) +
+                  '" value="' +
+                  esc(v) +
+                  '" required maxlength="130"></div>',
+              )
+              .join('') +
+            '<div class="tools">' +
+            button('less', '− Retirer le dernier choix', '', opts.length === 2) +
+            button('more', '+ Un choix', '', opts.length === 6) +
+            '</div>' +
+            field('Indice pour Figaro', 'hint', hint) +
+            field('Explication', 'why', why) +
+            '<p role="alert" class="no"></p><div class="row">' +
+            button('preview-edit', 'Aperçu élève') +
+            '<button class="primary">' +
+            (edit.index < 0 ? 'Ajouter' : 'Enregistrer') +
+            '</button></div></form></div>',
+        )
+        setArea(edit.area)
+      }
+      function readForm() {
+        const f = new FormData(main.querySelector('form'))
+        if (f.has('case')) edit.context = f.get('case').trim()
+        edit.q = [
+          f.get('prompt').trim(),
+          f.getAll('choice').map((s) => s.trim()),
+          Number(f.get('right') ?? -1),
+          f.get('why').trim(),
+          f.get('hint').trim(),
+        ]
+        return edit.q
+      }
+      main.addEventListener('submit', (e) => {
+        e.preventDefault()
+        const q = readForm(),
+          key = (s) => s.toLocaleLowerCase('fr').normalize().replace(/\s+/g, ' ')
+        if (![q[0], ...q[1], q[3], q[4]].every(Boolean) || new Set(q[1].map(key)).size !== q[1].length) {
+          main.querySelector('[role=alert]').textContent =
+            'Complète les champs et choisis des réponses différentes.'
+          return
+        }
+        if (draft.questions.some((v, i) => i !== edit.index && key(v[0]) === key(q[0]))) {
+          main.querySelector('[role=alert]').textContent = 'Cette question est déjà dans la série.'
+          return
+        }
+        if (edit.area >= 5 && !edit.context) {
+          main.querySelector('[role=alert]').textContent = 'Décris la situation de travail.'
+          return
+        }
+        checkpoint()
+        if (draft.area < 0) {
+          draft.area = edit.area
+          draft.context = edit.area >= 5 ? edit.context : ''
+          draft.title = subjects[edit.area] + ' · Mon jeu'
+        }
+        if (edit.index < 0) draft.questions.push(q)
+        else draft.questions[edit.index] = q
+        prepare(true)
+      })
+
+      // Une manche ne remplace ni le bilan des apprentissages ni l’ordre des questions.
+      const threats = {
+        3: [10, 30, 20],
+        4: [10, 10, 40, 20],
+        5: [10, 10, 20, 40, 30],
+        6: [10, 10, 0, 20, 60, 30],
+      }
+      function start(demo = false, base = null) {
+        const source = base || (demo ? { questions: fle, kind: 'fight', title: titles[0] } : draft)
+        const { questions, kind, title } = source
+        game = {
+          demo,
+          area: source.area,
+          context: source.context || '',
+          questions: [...questions],
+          kind,
+          title,
+          solo,
+          history: [],
+          results: [],
+          sizes: distribution(questions.length),
+          round: -1,
+          index: 0,
+        }
+        beginRound()
+      }
+      function beginRound() {
+        const g = game,
+          n = g.sizes[++g.round]
+        g.limit = g.hp = g.enemy = 20 * (n - 1)
+        g.energy = 0
+        g.turn = 0
+        g.combat = g.kind === 'fight' && n >= 3
+        g.status = ''
+        question()
+      }
+      function question() {
+        const g = game
+        g.phase = 'answer'
+        g.retry = false
+        g.effect = ''
+        g.threat = g.combat ? threats[g.sizes[g.round]][g.turn] : 0
+        renderGame()
+      }
+      function fighter(label, hp, dragon) {
+        return (
+          '<div class="fighter"><span class="sprite ' +
+          (dragon ? 'dragon' : 'happy') +
+          '" aria-hidden="true"></span><div class="life"><b>' +
+          label +
+          '</b><div class="health"><div style="width:' +
+          (hp / game.limit) * 100 +
+          '%"></div></div><small>' +
+          hp +
+          ' / ' +
+          game.limit +
+          ' PV</small></div></div>'
+        )
+      }
+      function arena() {
+        const g = game
+        const danger =
+          g.phase === 'resolved' ? 'Tour terminé' : g.threat ? 'attaque · −' + g.threat + ' PV' : 'se repose'
+        return (
+          '<div class="arena">' +
+          fighter(g.solo ? 'Toi' : 'La classe', g.hp, false) +
+          '<div class="intent"><small>' +
+          (g.phase === 'resolved' ? 'Énergie ' + g.energy + ' / 2' : 'Le dragon') +
+          ' </small><b>' +
+          danger +
+          '</b></div>' +
+          fighter('Dragon', g.enemy, true) +
+          '</div>'
+        )
+      }
+      const damages = () => (game.history.at(-1).aided ? [10, 0, 30] : [20, 10, 40])
+      function actions() {
+        const g = game,
+          [hit, guard, special] = damages()
+        return (
+          '<h3>' +
+          (g.solo ? 'Choisis ton action' : 'Choisissez une action') +
+          ' · Énergie ' +
+          g.energy +
+          ' / 2</h3><div class="actions">' +
+          button('hit', 'Attaquer<small>' + hit + ' dégâts</small>') +
+          button(
+            'guard',
+            'Se protéger<small>' +
+              (g.threat
+                ? (guard ? guard + ' dégâts · ' : '') + 'Bloque ' + g.threat + ' PV'
+                : 'Dragon au repos') +
+              '</small>',
+            '',
+            !g.threat,
+          ) +
+          button(
+            'special',
+            'Pouvoir<small>' +
+              special +
+              ' dégâts · ' +
+              (g.energy === 2 ? 'Coût 2' : 'Il manque ' + (2 - g.energy)) +
+              '</small>',
+            '',
+            g.energy < 2,
+          ) +
+          '</div>'
+        )
+      }
+      function renderGame() {
+        view = 'play'
+        const g = game,
+          q = g.questions[g.index],
+          fig = g.kind === 'fight',
+          board = !g.solo && !fig && !g.review
+        const inRound = g.combat && !g.status
+        const nextThreat = inRound && threats[g.sizes[g.round]][g.turn + 1]
+        const name = g.review
+          ? 'Révision'
+          : fig
+            ? inRound
+              ? 'Figaro'
+              : 'Entraînement'
+            : board
+              ? 'Quiz au tableau'
+              : 'Quiz solo'
+        const progress =
+          (fig && g.sizes.length > 1 ? 'Manche ' + (g.round + 1) + ' / ' + g.sizes.length + ' · ' : '') +
+          'Question ' +
+          (g.index + 1) +
+          ' sur ' +
+          g.questions.length
+        let html =
+          '<section class="top fight-top"><div><p class="label">' +
+          name +
+          ' · ' +
+          esc(g.title) +
+          '</p><h1>' +
+          progress +
+          '</h1></div>' +
+          button('pause', 'Pause') +
+          '</section>'
+        if (inRound) html += arena()
+        else if (g.status)
+          html +=
+            '<p class="pale"><b>' +
+            g.status +
+            '</b> · ' +
+            (g.turn + 1 < g.sizes[g.round] ? 'La suite se fait sans combat.' : 'Fin de la manche.') +
+            '</p>'
+        const info =
+          g.phase !== 'answer'
+            ? 'Correction'
+            : g.solo
+              ? 'Choisis une réponse.'
+              : board
+                ? 'Votez avec vos cartes.'
+                : 'Votez ensemble. Le professeur indique le choix de la classe.'
+        if (g.context) html += '<p class="pale space">' + esc(g.context) + '</p>'
+        if (g.review && g.area === 6) {
+          const previous = g.review.questions.slice(0, g.review.questions.indexOf(q))
+          if (previous.length)
+            html +=
+              '<details><summary>Étapes précédentes</summary><ol>' +
+              previous
+                .map((item) => '<li>' + esc(item[0]) + '<br>' + esc(item[1][item[2]]) + '</li>')
+                .join('') +
+              '</ol></details>'
+        }
+        html +=
+          '<div class="box question stack"><p class="eyebrow">' + info + '</p><h2>' + esc(q[0]) + '</h2>'
+        if (g.phase === 'answer') {
+          if (g.retry)
+            html += '<p class="hint" role="status"><b>Un indice</b> · ' + esc(q[4]) + ' Réessaie.</p>'
+          html += choices(q, !board)
+          if (board) html += button('reveal', 'Révéler la réponse', 'primary')
+        } else {
+          const r = g.history.at(-1)
+          const label = board
+            ? 'Réponse'
+            : r.right
+              ? r.aided
+                ? 'Réussi avec un indice'
+                : 'Bravo !'
+              : 'À revoir'
+          html +=
+            '<div role="status" class="hint ' +
+            (r.right || board ? 'ok' : '') +
+            '"><b>' +
+            label +
+            ' · ' +
+            mark(q[2]) +
+            '</b> ' +
+            esc(q[1][q[2]]) +
+            '<br>' +
+            esc(q[3]) +
+            '</div>'
+          if (g.phase === 'action') html += actions()
+          else {
+            if (g.effect) html += '<p>' + g.effect + '</p>'
+            if (board) html += button('toggle-review', r.flag ? '✓ À revoir · Annuler' : 'Marquer à revoir')
+            const label =
+              g.index + 1 === g.questions.length
+                ? 'Voir le bilan'
+                : fig && g.turn + 1 === g.sizes[g.round]
+                  ? 'Manche suivante'
+                  : 'Question suivante'
+            html += button('next', label, 'primary big')
+          }
+        }
+        if (inRound && g.threat >= g.hp && g.phase !== 'resolved')
+          html += '<b class="no">La riposte peut faire perdre la manche.</b>'
+        if (nextThreat >= 40)
+          html += '<small>Au prochain tour, le dragon attaquera à −' + nextThreat + ' PV.</small>'
+        show(
+          html +
+            '</div><div class="row">' +
+            button('leave', g.demo ? 'Quitter l’essai' : 'Quitter', 'plain') +
+            (inRound ? button('rules', 'Règles de Figaro', 'plain') : '') +
+            '<small class="end">' +
+            mode() +
+            ' · Sans chrono</small></div>',
+        )
+      }
+      function answer(i) {
+        const g = game
+        if (g.phase !== 'answer') return
+        const q = g.questions[g.index],
+          right = i === q[2],
+          fig = g.kind === 'fight'
+        if (fig && !right && !g.retry) {
+          g.retry = true
+          return renderGame()
+        }
+        g.history.push({ q, right, aided: g.retry, flag: i !== null && (!right || g.retry) })
+        if (g.combat && !g.status) {
+          if (!right) return resolve('none')
+          if (!g.retry) g.energy = Math.min(2, g.energy + 1)
+          g.phase = 'action'
+        } else g.phase = 'resolved'
+        renderGame()
+      }
+      function resolve(move) {
+        const g = game
+        if (move !== 'none' && g.phase !== 'action') return
+        if ((move === 'guard' && !g.threat) || (move === 'special' && g.energy < 2)) return
+        const [hit, guard, special] = damages()
+        const damage = Math.min(g.enemy, { hit, guard, special, none: 0 }[move])
+        g.enemy -= damage
+        if (move === 'special') g.energy -= 2
+        const lost = g.enemy && move !== 'guard' ? Math.min(g.hp, g.threat) : 0
+        g.hp -= lost
+        g.effect =
+          (move === 'guard' ? 'Riposte bloquée. ' : '') +
+          'Dragon −' +
+          damage +
+          ' PV · Chouette −' +
+          lost +
+          ' PV.'
+        if (!g.enemy || !g.hp || g.turn + 1 === g.sizes[g.round]) {
+          g.status = !g.enemy ? 'Victoire !' : !g.hp ? 'Le dragon gagne la manche.' : 'Défi à reprendre.'
+          g.results.push(g.status)
+        }
+        g.phase = 'resolved'
+        renderGame()
+      }
+      function next() {
+        const g = game
+        if (g.phase !== 'resolved') return
+        if (g.index === g.questions.length - 1) return finish()
+        g.index++
+        if (++g.turn === g.sizes[g.round]) return beginRound()
+        question()
+      }
+      function finish() {
+        view = 'result'
+        const g = game,
+          board = !g.solo && g.kind === 'quiz' && !g.review
+        const count = (f) => g.history.filter(f).length,
+          revisit = g.history.filter((r) => r.flag)
+        const measure = (n, t) => '<div><p class="result">' + n + '</p><p>' + t + '</p></div>'
+        let content = board
+          ? '<p>' + g.history.length + ' questions présentées à la classe. Aucun score individuel.</p>'
+          : '<div class="row">' +
+            measure(
+              count((r) => r.right && !r.aided),
+              'Du premier coup',
+            ) +
+            (g.kind === 'fight'
+              ? measure(
+                  count((r) => r.right && r.aided),
+                  'Avec un indice',
+                )
+              : '') +
+            measure(
+              count((r) => !r.right),
+              'À retravailler',
+            ) +
+            '</div>'
+        if (g.context) content += '<p class="pale space">' + esc(g.context) + '</p>'
+        if (g.area === 6)
+          content += '<p class="space">Le jeu vérifie les décisions. Le geste reste à montrer en atelier.</p>'
+        if (!g.review && g.results.length)
+          content +=
+            '<div class="bar"><b>Figaro</b>' +
+            g.results.map((r, i) => '<p>Manche ' + (i + 1) + ' · ' + r + '</p>').join('') +
+            '</div>'
+        if (revisit.length)
+          content +=
+            '<details><summary>À revoir · ' +
+            revisit.length +
+            '</summary><ol>' +
+            revisit
+              .map(
+                ({ q }) => '<li>' + esc(q[0]) + '<br><b>' + esc(q[1][q[2]]) + '</b> · ' + esc(q[3]) + '</li>',
+              )
+              .join('') +
+            '</ol></details>'
+        const controls = g.review
+          ? button('original', 'Retour au bilan initial', 'primary')
+          : (revisit.length ? button('review', 'Revoir les questions', 'primary') : '') +
+            button('replay', 'Rejouer', revisit.length ? '' : 'primary') +
+            (!g.demo
+              ? button('prep', 'Retour à la préparation') +
+                (draft.guided ? button('guided', 'Jouer le dialogue') : '')
+              : '') +
+            button('home', g.demo ? 'Quitter l’essai' : 'Accueil', 'plain')
+        show(
+          head(esc(g.title), g.review ? 'Bilan de révision' : 'Bilan') +
+            '<div class="box">' +
+            content +
+            '<div class="row bar">' +
+            controls +
+            '</div></div>',
+        )
+      }
+      function review() {
+        const original = game
+        const questions = original.history.filter((r) => r.flag).map((r) => r.q)
+        game = {
+          ...original,
+          questions,
+          sizes: distribution(questions.length),
+          index: 0,
+          round: -1,
+          results: [],
+          kind: 'review',
+          history: [],
+          review: original,
+        }
+        beginRound()
+      }
+      function quit() {
+        const dest = game.demo ? 'home' : 'prep'
+        pop(
+          'Quitter cette partie ?',
+          '<p>La progression de cet essai sera perdue.</p>',
+          button('close', 'Continuer', 'primary') + button('exit:' + dest, 'Quitter'),
+        )
+      }
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-do]')
+        if (!b || !b.isConnected || b.disabled) return
+        const [id, arg] = b.dataset.do.split(':'),
+          i = Number(arg)
+        if (modal.open) modal.close()
+        if (id === 'home' && view === 'play') return quit()
+        if (id === 'home' && view === 'editor' && !confirm('Abandonner la saisie en cours ?')) return
+        switch (id) {
+          case 'home':
+            game = null
+            home()
+            break
+          case 'class':
+          case 'solo':
+            solo = id === 'solo'
+            if (view === 'prepare') prepare(main.querySelector('details')?.open)
+            else home()
+            break
+          case 'saved':
+          case 'new':
+          case 'append':
+            pick(id)
+            break
+          case 'bank':
+          case 'blank':
+            if (view === 'append') {
+              if (banks[titles[i]].every((q) => draft.questions.some((v) => v[0] === q[0]))) {
+                pop('Déjà dans la série', '<p>Toutes ces questions sont déjà sélectionnées.</p>')
+                return
+              }
+              checkpoint()
+              draft.questions.push(
+                ...banks[titles[i]].filter((q) => !draft.questions.some((v) => v[0] === q[0])),
+              )
+              prepare(true)
+            } else if (draft)
+              pop(
+                'Remplacer la préparation ?',
+                '<p>La préparation actuelle sera remplacée.</p>',
+                button('prep', 'Garder la copie') +
+                  button('replace:' + (id === 'blank' ? -1 : i), 'Remplacer', 'primary'),
+              )
+            else replaceDraft(id === 'blank' ? -1 : i)
+            break
+          case 'replace':
+            replaceDraft(i)
+            break
+          case 'prep':
+            game = null
+            prepare()
+            break
+          case 'rename': {
+            const name = prompt('Titre de la copie', draft.title)?.trim()
+            if (name) {
+              checkpoint()
+              draft.title = name.slice(0, 90)
+              prepare()
+            }
+            break
+          }
+          case 'edit':
+            editor(i)
+            break
+          case 'cancel':
+            prepare(true)
+            break
+          case 'preview':
+            preview(draft.questions[i])
+            break
+          case 'preview-edit':
+            if (main.querySelector('form').reportValidity()) preview(readForm())
+            break
+          case 'less':
+          case 'more': {
+            const q = readForm()
+            if (id === 'less') {
+              q[1].pop()
+              if (q[2] === q[1].length) q[2] = -1
+            } else q[1].push('')
+            renderEditor()
+            break
+          }
+          case 'up':
+          case 'down':
+          case 'remove': {
+            checkpoint()
+            const qs = draft.questions,
+              [v] = qs.splice(i, 1)
+            if (id !== 'remove') qs.splice(i + (id === 'up' ? -1 : 1), 0, v)
+            prepare(true)
+            break
+          }
+          case 'undo':
+            draft = undo
+            undo = null
+            prepare(true)
+            break
+          case 'guided':
+            pop(
+              'Dialogue libre',
+              '<p><b>Rôle A</b> · Tu arrives en classe. Salue ton professeur et demande comment il va.</p><p class="space"><b>Rôle B</b> · Tu es le professeur. Réponds et présente un nouvel élève. La classe le salue.</p>',
+            )
+            break
+          case 'quiz':
+          case 'fight':
+            draft.kind = id
+            prepare(main.querySelector('details')?.open)
+            break
+          case 'cards':
+            window.print()
+            break
+          case 'room':
+          case 'join':
+            pop(
+              'Quiz sur les téléphones',
+              '<p>La maquette fonctionne sur un seul appareil. Dans l’application, le professeur ouvrira une salle. Les élèves pourront scanner un QR ou entrer un code à six chiffres.</p>',
+              button('close', id === 'room' ? 'Rester au tableau' : 'Retour', 'primary'),
+            )
+            break
+          case 'demo':
+            start(true)
+            break
+          case 'launch':
+            start()
+            break
+          case 'pause':
+            pop(
+              'Pause',
+              '<p>Le tour est conservé.</p>',
+              button('resume', 'Reprendre', 'primary') + button('leave', 'Quitter'),
+            )
+            break
+          case 'rules':
+            pop(
+              'Règles de Figaro',
+              '<p>Les points de vie (PV) indiquent ce qu’il reste à chaque camp. Fais tomber le dragon à zéro. Agis avant sa riposte.</p><p class="space">Une bonne réponse du premier coup donne 1 énergie. À 2, le pouvoir est disponible. Avec un indice, tu gagnes le droit de jouer, avec 10 dégâts de moins.</p><p class="space">Protège-toi pour bloquer toute la riposte. Les questions continuent même si la manche est finie.</p>',
+            )
+            break
+          case 'answer':
+            answer(i)
+            break
+          case 'reveal':
+            answer(null)
+            break
+          case 'hit':
+          case 'guard':
+          case 'special':
+            resolve(id)
+            break
+          case 'toggle-review':
+            game.history.at(-1).flag = !game.history.at(-1).flag
+            renderGame()
+            break
+          case 'next':
+            next()
+            break
+          case 'leave':
+            quit()
+            break
+          case 'exit':
+            game = null
+            arg === 'home' ? home() : prepare()
+            break
+          case 'review':
+            review()
+            break
+          case 'original':
+            game = game.review
+            finish()
+            break
+          case 'replay':
+            start(game.demo, game)
+            break
+        }
+      })
+      home()
+    </script>
+  </body>
+</html>

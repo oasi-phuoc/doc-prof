@@ -1,5 +1,12 @@
-# Figaro • révision logistique
+# Figaro · Version 2
 
-Le [cahier illustré](Figaro-EVA-PQ.pdf), sa [version modifiable](Figaro-EVA-PQ.docx) et la [maquette autonome](Maquette-EVA-PQ.html) reprennent les dernières décisions de conception. Ouvrir la maquette dans un navigateur après téléchargement. Pour la logistique, EVA regroupe les tests de théorie, les situations et les calculs. PQ propose exclusivement des situations pratiques. Les mascottes se regardent pendant le combat.
+[Lire le cahier illustré en PDF](Figaro-EVA-PQ.pdf) · [Ouvrir la version Word](Figaro-EVA-PQ.docx) · [Télécharger la maquette autonome](Maquette-EVA-PQ.html)
 
-[Aperçu face à face](Figaro-face-a-face.png) · [Aperçu mobile](Figaro-mobile.png)
+Télécharger le fichier HTML avec le bouton de téléchargement de GitHub. L’ouvrir dans un navigateur. Les deux mascottes sont intégrées. La maquette utilise des données fictives et oublie la session à la fermeture.
+
+- **Jouer seul** — choisir **En solo**, puis **Essayer Figaro**. Pour reproduire le troisième tour, répondre A et attaquer, répondre B et se protéger, puis répondre C.
+- **Préparer en classe** — ouvrir **Utiliser une fiche**, choisir les salutations et ajouter une question. Passer à Figaro pour voir les manches de quatre et trois questions.
+- **Créer** — choisir une matière ou rédiger un QCM de deux à six propositions. Essayer l’aperçu élève, puis le quiz au tableau.
+- **Logistique** — EVA combine théorie, calculs et décisions dans une réception de marchandises. PQ conserve une seule mission pratique dans l’ordre de travail. Les mascottes se regardent sur téléphone et au tableau.
+
+[Face à face au quai](Figaro-face-a-face.png) · [Version mobile](Figaro-mobile.png) · [Cahier de référence](../cahier-des-charges.md) · [Suivi, lots et vérifications](../suivi.md)
