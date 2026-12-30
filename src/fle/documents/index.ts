@@ -27,6 +27,7 @@ import { voisinage } from './lectures/voisinage'
 import { animaux } from './lectures/animaux'
 import { vieClasse } from './lectures/vieClasse'
 import { horaires } from './lectures/a1-l07'
+import { campus } from './lectures/campus'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -112,6 +113,7 @@ const supplements:Record<string,Support[]> = {
   'a1-l06': immeuble, qualites, voisinage, animaux,
   vieClasse,
   'a1-l07': horaires,
+  campus,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)

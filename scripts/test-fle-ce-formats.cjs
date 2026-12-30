@@ -21,8 +21,10 @@ const firstIndex = {
   'a1-l06':40, qualites:40, voisinage:40, animaux:40,
   vieClasse:40,
   'a1-l07':42,
+  campus:42,
 }
 const topics = {
+  campus:/école|campus|classe|bureau|gymnase|cour|couloir|hall|collège|secrétariat|bibliothèque|cantine|université|bâtiment|étage|salle|escalier|professeur|élève|entr[ée]|laboratoire/iu,
   'a1-l07':/heure|h |h$|leçon|cours|semaine|agenda|soir|matin|horaire|calendrier|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|horloge|midi/iu,
   vieClasse:/classe|élève|prof|règle|cours|casier|tableau|cahier|chaise|école|bureau|livre|lecture|écrire|sonnerie|récréation|secrétariat|matériel|pédagogie|enseign|leçon|groupe|main|voisin|concierge|dictée|ardoise|stylo|consigne/iu,
   'a1-l06':/immeuble|étage|ascenseur|palier|façade|hall|cave|digicode|entrée|garage|escalier|boîte aux lettres|boîtes aux lettres|appartement|volet|parking|couloir|portail|balcon|cour|logement|bâtiment|studio|cage|interphone|concierge|clés/iu,
