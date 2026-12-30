@@ -10,7 +10,8 @@ const { writingBank, writingVersion } = get('ecriture/bank')
 const { writingImage } = get('ecriture/a1/illustrations')
 const { ScenarioPage } = get('scenarios/ScenarioPage')
 
-for (const unit of ['portrait', 'caractere', 'descriptionLieu', 'dateInvitation', 'saisons', 'heureInvitation', 'a1-l03', 'buffet']) {
+for (const unit of ['portrait', 'caractere', 'descriptionLieu', 'dateInvitation', 'saisons', 'heureInvitation', 'a1-l03', 'buffet',
+  'adresse', 'logements', 'a1-l04', 'a1-l05', 'reparateurs', 'pannes']) {
   test('Production écrite illustrée en A1 · ' + unit, () => {
     const images = new Set()
     for (const [scenario, row] of writingBank(unit).entries()) {
