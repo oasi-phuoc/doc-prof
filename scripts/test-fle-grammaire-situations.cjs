@@ -204,7 +204,7 @@ test('Les fiches courtes gardent leurs anciennes sélections et renouvellent les
     for (const exercise of ['text','write']) {
       const page = { exerciseType:'fle-'+id+'-'+exercise }
       const draw = generateFle(page,35).items[0].flePage.encounter
-      assert.equal(draw.selection.grammarRevision,['a1-l11-2','a1-l12-1','a1-l19-2'].includes(id) || ['fle-a1-l10','fle-a1-l17','fle-a1-l21','fle-a1-l22','fle-a1-l24','fle-a2-l01','fle-a2-l02','fle-a2-l03','fle-a2-l04','fle-a2-l05','fle-a2-l06','fle-a2-l07','fle-a2-l08','fle-a2-l09','fle-a2-l18','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
+      assert.equal(draw.selection.grammarRevision,['a1-l11-2','a1-l12-1','a1-l19-2'].includes(id) || ['fle-a1-l10','fle-a1-l17','fle-a1-l21','fle-a1-l22','fle-a1-l24','fle-a2-l01','fle-a2-l02','fle-a2-l03','fle-a2-l04','fle-a2-l05','fle-a2-l06','fle-a2-l07','fle-a2-l08','fle-a2-l09','fle-a2-l10','fle-a2-l18','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
       for (const row of draw.selection.rows) {
         assert.ok(!taken.has(row))
         taken.add(row)
@@ -821,7 +821,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   const {stepTitle}=get('dossier/parcours')
   const {exerciseTitle}=get('entrainement/titles')
   let count=0
-  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2','reportageA2','a2-l05','piqueNiqueA2','a2-l06','preparatifsA2','a2-l08','venteLivresA2','a2-l09']) {
+  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2','reportageA2','a2-l05','piqueNiqueA2','a2-l06','preparatifsA2','a2-l08','venteLivresA2','a2-l09','collecteA2','a2-l10']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
     for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
@@ -847,7 +847,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,186)
+  assert.equal(count,194)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{
@@ -1813,5 +1813,26 @@ test('Relatives · deux faits reliés, fonction du nom et élision dans le corri
       assert.ok(grammarTokens(c.full,c.id).some(t=>t.category==='pronom' && t.text===c.answer),c.id)
     }
     assert.equal(formes.size,3)
+  })
+})
+
+test('Collecte · mettre se renseigner au passé composé, y compris avec vous au singulier et au pluriel',()=>{
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  for(const unit of ['collecteA2','a2-l10']) verifierAteliersA2(unit,[0,21,49],(c,panel,id)=>{
+    assert.ok(panel.includes(c.gap.split('. ')[0]),c.id)
+    if(id===8) assert.ok(panel.includes('<b>'+c.wrong+'</b>'),c.id)
+  },cases=>{
+    const formes=new Set()
+    for(const c of cases) {
+      assert.equal(c.full.endsWith(' ?'),unit==='a2-l10',c.id)
+      assert.ok(/Est-ce qu(?:e |’)/.test(c.full)=== (unit==='a2-l10'),c.id)
+      assert.ok(c.source.includes(c.other),c.id)
+      assert.equal(c.source.replace(c.other+' sur ',c.answer+' sur '),c.full,c.id)
+      assert.match(c.answer,/^(me suis|t’es|s’est|se sont|nous sommes|vous êtes) renseignée?s?$/u,c.id)
+      assert.notEqual(c.answer,c.wrong)
+      if(c.answer.startsWith('vous êtes ')) formes.add(c.answer)
+      assert.ok(grammarTokens(c.full,c.id).some(t=>t.category==='verbe' && t.text.startsWith('renseign')),c.id)
+    }
+    assert.equal(formes.size,4)
   })
 })

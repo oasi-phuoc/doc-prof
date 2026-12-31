@@ -459,9 +459,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Conjuguer se renseigner au passé composé · 50 situations
 
-- G11 · La boutique ouvre lundi. Elle se renseigne sur la mise en rayon. (**Mettez « se renseigner » au passé composé.**) → La boutique ouvre lundi. Elle s’est renseignée sur la mise en rayon.
-- G12 · Un carton bloque la porte. Nous nous renseignons sur les consignes de sécurité. (**Mettez « se renseigner » au passé composé. (Luc et moi)**) → Un carton bloque la porte. Nous nous sommes renseignés sur les consignes de sécurité.
-- G14 · **La couture du drap a lâché. Tu (Hugo) • les draps déchirés. Quelle démarche a été faite ? Dites ce qui a été fait. Utilisez le passé composé.** → La couture du drap a lâché. Tu t’es renseigné sur les draps déchirés.
+- G04 · **Identifier la démarche de chaque bénévole** · Lisez le contexte. Choisissez la forme de se renseigner au passé composé.
+- G07 · **Rapporter les démarches de tri** · Complétez avec se renseigner au passé composé. Accordez le participe avec le sujet.
+- G08 · **Rectifier les notes du vestiaire** · Corrigez l’accord du groupe en gras. Recopiez le contexte et la phrase corrigée.
+- G16 · **Préciser qui a cherché les informations** · Sans modèle, conjuguez se renseigner au passé composé.
+- G11 · Les donateurs demandent une confirmation. La secrétaire se renseigne sur les réponses à envoyer. (**Mettez se renseigner au passé composé.**) → Les donateurs demandent une confirmation. La secrétaire s’est renseignée sur les réponses à envoyer.
+- G12 · Nous sommes deux amis du club. Nous nous renseignons sur le prêt de caisses solides. (**Mettez se renseigner au passé composé.**) → Nous sommes deux amis du club. Nous nous sommes renseignés sur le prêt de caisses solides.
+- G14 · **Tu as trouvé un téléphone dans la poche, Nadia. Tu • la procédure des objets trouvés. Quelle démarche a été faite ? Indiquez la démarche avec se renseigner au passé composé.** → Tu as trouvé un téléphone dans la poche, Nadia. Tu t’es renseignée sur la procédure des objets trouvés.
 
 ### Proposer un don
 
@@ -469,9 +473,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Demander si quelqu’un s’est renseigné sur un don · 50 situations
 
-- G11 · Il faudra porter le frigo. Elle se renseigne sur le poids du frigo ? (**Mettez « se renseigner » au passé composé.**) → Il faudra porter le frigo. Elle s’est renseignée sur le poids du frigo ?
-- G12 · Le refuge accueille plus de chiens. Nous nous renseignons sur les besoins du refuge ? (**Mettez « se renseigner » au passé composé. (Luc et moi)**) → Le refuge accueille plus de chiens. Nous nous sommes renseignés sur les besoins du refuge ?
-- G14 · **Une classe veut aider. Tu (Hugo) • la participation des écoles. Quelle question poses-tu ? Posez la question au passé composé.** → Une classe veut aider. Tu t’es renseigné sur la participation des écoles ?
+- G04 · **Interroger les personnes qui font un don** · Choisissez la forme de se renseigner au passé composé. Repérez à qui vous parlez.
+- G07 · **Vérifier la démarche avant le don** · Dans chaque question, conjuguez se renseigner au passé composé.
+- G08 · **Corriger la question adressée au donateur** · Rectifiez le groupe en gras. Recopiez le contexte et la question corrigée.
+- G16 · **Poser une question au sujet du don** · Retrouvez sans aide le passé composé de se renseigner. Vérifiez la personne et l’accord.
+- G11 · Vous pouvez venir le soir, mesdames. Est-ce que vous vous renseignez sur les horaires du local ? (**Gardez la question et mettez se renseigner au passé composé.**) → Vous pouvez venir le soir, mesdames. Est-ce que vous vous êtes renseignées sur les horaires du local ?
+- G12 · Le marché solidaire change de date. Est-ce que la secrétaire se renseigne sur le nouveau délai de dépôt ? (**Gardez la question et mettez se renseigner au passé composé.**) → Le marché solidaire change de date. Est-ce que la secrétaire s’est renseignée sur le nouveau délai de dépôt ?
+- G14 · **Il manque une roue à la poussette. Un bénévole • les pièces de rechange. Quelle question posez-vous ? Posez la question avec se renseigner au passé composé.** → Il manque une roue à la poussette. Est-ce qu’un bénévole s’est renseigné sur les pièces de rechange ?
 
 ## A2.11
 

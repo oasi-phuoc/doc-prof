@@ -2,6 +2,18 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  collecteA2:{
+    4:['Identifier la démarche de chaque bénévole','Lisez le contexte. Choisissez la forme de se renseigner au passé composé.'],
+    7:['Rapporter les démarches de tri','Complétez avec se renseigner au passé composé. Accordez le participe avec le sujet.'],
+    8:['Rectifier les notes du vestiaire','Corrigez l’accord du groupe en gras. Recopiez le contexte et la phrase corrigée.'],
+    16:['Préciser qui a cherché les informations','Sans modèle, conjuguez se renseigner au passé composé.'],
+  },
+  'a2-l10':{
+    4:['Interroger les personnes qui font un don','Choisissez la forme de se renseigner au passé composé. Repérez à qui vous parlez.'],
+    7:['Vérifier la démarche avant le don','Dans chaque question, conjuguez se renseigner au passé composé.'],
+    8:['Corriger la question adressée au donateur','Rectifiez le groupe en gras. Recopiez le contexte et la question corrigée.'],
+    16:['Poser une question au sujet du don','Retrouvez sans aide le passé composé de se renseigner. Vérifiez la personne et l’accord.'],
+  },
   venteLivresA2:{
     4:['Identifier un livre ou un stand','Retrouvez le nom répété dans les deux phrases. Choisissez le pronom qui le remplace.'],
     7:['Relier les informations de la kermesse','Complétez avec qui, que ou qu’ pour éviter la répétition.'],
