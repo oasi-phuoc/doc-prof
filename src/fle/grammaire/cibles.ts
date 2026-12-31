@@ -111,6 +111,8 @@ const byUnit = new Map(targets.flatMap(([units,focus,criterion])=>
 export function grammarTarget(unit:string,revision=2) {
   if (revision===1 && ['salsaA2','a2-l07'].includes(unit)) return {focus:'le pronom de lieu',criterion:'Y remplace le lieu et se place devant le verbe.'}
   if (revision===1 && ['orientationA2','a2-l20'].includes(unit)) return {focus:'le pronom qui reprend la quantité',criterion:'En remplace le nom et le nombre est conservé.'}
+  if (unit==='a1-l11' && revision===2) return {focus:'le refus d’un aliment au restaurant',criterion:'Le sujet ne change pas. Le verbe est encadré par ne ou n’ et pas. L’article devient de ou d’ devant le produit refusé.'}
+  if (unit==='boissons' && revision===2) return {focus:'le supplément à ajouter ou à retirer',criterion:'Pour ajouter, utilisez avec et un article adapté à l’ingrédient. Pour retirer, utilisez sans suivi du nom seul.'}
   if (unit==='a1-l10' && revision===2) return {focus:'la demande polie en cabine',criterion:'Acceptez une demande polie qui respecte la personne indiquée. Avec je, dites voudrais ou pourrais. Avec nous, dites voudrions ou pourrions.'}
   if (unit==='tenue' && revision===2) return {focus:'le verbe porter et la couleur du vêtement',criterion:'Le verbe porter dépend de la personne. La couleur s’accorde avec le vêtement ou l’accessoire.'}
   if (unit==='accessoires' && revision===2) return {focus:'le démonstratif aux objets trouvés',criterion:'Vérifiez le nombre puis le genre. Devant un nom masculin singulier, dites ce sac et cet étui.'}

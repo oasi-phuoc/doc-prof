@@ -8,6 +8,16 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  'a1-l11':{
+    4:['Corriger une commande au restaurant','Refusez le produit. Complétez avec ne … pas de ou d’ et gardez le même sujet.'],
+    7:['Refuser un ingrédient','Transformez le verbe et l’article pour dire le contraire. Écrivez aussi le nom de l’aliment.'],
+    16:['Une commande à rectifier','Écrivez la partie manquante de chaque phrase à la forme négative.'],
+  },
+  boissons:{
+    4:['Ajouter ou retirer un supplément','Lisez la modification. Choisissez le groupe qui commence par « avec » ou « sans ».'],
+    7:['Modifier la commande au café','Employez « avec » et un article ou « sans » suivi du nom du supplément.'],
+    16:['Servir la bonne boisson','Écrivez la fin de la commande en respectant chaque modification.'],
+  },
   'a1-l10':{
     4:['Demander un article ou une permission','Complétez la demande avec la forme polie du verbe indiqué.'],
     7:['Je parle pour moi ou pour nous','Choisissez la forme polie selon la personne et le verbe.'],

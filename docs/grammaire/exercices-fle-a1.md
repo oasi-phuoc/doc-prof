@@ -219,9 +219,18 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| Commander un plat sans viande | Remplacer le partitif après une négation | Après la négation, on emploie de ou d’ selon le mot suivant. | « Vous prenez des champignons dans la fondue. » Comment refuser ce produit sans changer le sujet ?<br>→ Vous ne prenez pas de champignons dans la fondue. |
-| Choisir une boisson | Passer de avec à sans | Sans introduit l’ingrédient refusé. | Commande • un chocolat blanc. Comment refuser de la chantilly ?<br>→ Je prends un chocolat blanc sans chantilly. |
+| Commander un plat sans viande | Refuser un aliment avec ne … pas de ou d’ | Le sujet ne change pas. Le verbe est encadré par ne ou n’ et pas. L’article devient de ou d’ devant le produit refusé. | « Vous mangez des moules à la cantine ? » Commande à corriger • Nous mangeons des moules à la cantine. Comment dire le contraire avec ne … pas ?<br>→ Nous ne mangeons pas de moules à la cantine. |
+| Choisir une boisson | Choisir « avec » ou « sans » pour modifier une boisson | Pour ajouter, utilisez avec et un article adapté à l’ingrédient. Pour retirer, utilisez sans suivi du nom seul. | Je ne mélange pas les fruits et le lait. Retirer • lait. Comment modifier « Ma boisson à la banane est avec du lait. » ?<br>→ Ma boisson à la banane est sans lait. |
 | Les fruits et les légumes | Exprimer la quantité avec de | De ou d’ relie la quantité au produit. | Je prends une portion • champignons dans la fondue. Comment préciser la quantité au marché ?<br>→ Je prends une portion de champignons dans la fondue. |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| Commander un plat sans viande | G04 · Corriger une commande au restaurant | Refusez le produit. Complétez avec ne … pas de ou d’ et gardez le même sujet. |
+| Commander un plat sans viande | G07 · Refuser un ingrédient | Transformez le verbe et l’article pour dire le contraire. Écrivez aussi le nom de l’aliment. |
+| Commander un plat sans viande | G16 · Une commande à rectifier | Écrivez la partie manquante de chaque phrase à la forme négative. |
+| Choisir une boisson | G04 · Ajouter ou retirer un supplément | Lisez la modification. Choisissez le groupe qui commence par « avec » ou « sans ». |
+| Choisir une boisson | G07 · Modifier la commande au café | Employez « avec » et un article ou « sans » suivi du nom du supplément. |
+| Choisir une boisson | G16 · Servir la bonne boisson | Écrivez la fin de la commande en respectant chaque modification. |
 
 ### [A1.14 · Une tarte pour combien ?](exercices-a1-par-sous-theme.md#a114)
 

@@ -1,3 +1,4 @@
+import { carte } from './menu'
 import { essayage } from './essayage'
 import { meteo } from './meteo'
 import { portraitsPhysiques } from './portraits'
@@ -73,6 +74,7 @@ const units: Record<string, string> = {
 
 export function a1Lesson(sheet: string, revision?:1|2) {
   const unit=units[sheet] ?? units[sheet.replace(/-1$/, '')]
+  if (revision!==1 && unit==='a1-l11') return carte
   if (revision!==1 && unit==='a1-l10') return essayage
   if (revision!==1 && unit==='meteo') return meteo
   if (revision!==1 && unit==='portrait') return portraitsPhysiques

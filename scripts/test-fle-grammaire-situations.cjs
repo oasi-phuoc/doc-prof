@@ -204,7 +204,7 @@ test('Les fiches courtes gardent leurs anciennes sélections et renouvellent les
     for (const exercise of ['text','write']) {
       const page = { exerciseType:'fle-'+id+'-'+exercise }
       const draw = generateFle(page,35).items[0].flePage.encounter
-      assert.equal(draw.selection.grammarRevision,['fle-a1-l10','fle-a1-l21','fle-a1-l22','fle-a1-l24','fle-a2-l07','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
+      assert.equal(draw.selection.grammarRevision,id==='a1-l11-2' || ['fle-a1-l10','fle-a1-l21','fle-a1-l22','fle-a1-l24','fle-a2-l07','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
       for (const row of draw.selection.rows) {
         assert.ok(!taken.has(row))
         taken.add(row)
@@ -712,12 +712,12 @@ test('Les cadrans · lire les deux aiguilles, conserver la réponse sur les troi
   }
 })
 
-test('Boutique, portrait, jours, cadrans et météo · conserver les tirages de la première révision et les couleurs des phrases',()=>{
+test('Restaurant, boutique, portrait, jours, cadrans et météo · conserver les tirages de la première révision et les couleurs des phrases',()=>{
   const {bankOf}=get('enchante/bank')
   const {situationBank}=get('grammaire/banks')
   const {grammarTokens}=get('entrainement/grammar-tokens')
   const patterns=get('entrainement/classes-grammaire.json')
-  for(const [unit,sheet] of [['a1-l10','a1-l10-1'],['meteo','a1-l24-1'],['portrait','a1-l21-1'],['dateInvitation','a1-l22-1'],['heureInvitation','a1-l22-2']]) {
+  for(const [unit,sheet] of [['a1-l11','a1-l11-2'],['a1-l10','a1-l10-1'],['meteo','a1-l24-1'],['portrait','a1-l21-1'],['dateInvitation','a1-l22-1'],['heureInvitation','a1-l22-2']]) {
     for(const revision of [1,2]) {
       const {cases}=situationBank(unit,revision)
       const fleSelection={grammarRevision:revision,rows:[4,1,6]}
@@ -821,7 +821,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   const {stepTitle}=get('dossier/parcours')
   const {exerciseTitle}=get('entrainement/titles')
   let count=0
-  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue']) {
+  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
     for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
@@ -847,7 +847,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,47)
+  assert.equal(count,53)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{
@@ -975,4 +975,42 @@ test('En cabine et au vestiaire · distinguer les demandes et accorder la tenue 
       assert.ok(key.includes('>'+c.answer+'</b>'),c.id)
     }
   }
+})
+
+test('Restaurant · nier toute la commande, ajouter ou retirer un supplément au comptoir',()=>{
+  const {situationBank}=get('grammaire/banks')
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  const patterns=get('entrainement/classes-grammaire.json')
+  for (const unit of ['a1-l11','boissons']) {
+    const bank=situationBanks.get(unit)
+    assert.equal(bank.revision,2)
+    assert.equal(bank.cases.length,50)
+    assert.notEqual(situationBank(unit,1).cases[0].full,bank.cases[0].full)
+    for(const c of bank.cases) {
+      assert.equal(patterns[c.id].length,grammarTokens(c.full,c.id).length,c.id)
+      assert.ok(c.cue.includes(c.source))
+      if(unit==='a1-l11') {
+        assert.match(c.answer,/^n(e |’)[^ ]+ pas d(e |’)/)
+        assert.equal(c.answer.includes(' pas d’'),/pas d.[aàeéhiouœ]/u.test(c.answer))
+        assert.equal(c.answer.startsWith('n’'),/n.[aeiou]/.test(c.answer.slice(0,3)))
+        assert.ok(c.source.includes(c.hint.split(' • ').join(' ')))
+      } else {
+        assert.equal(c.hint.startsWith('Ajouter'),c.answer.startsWith('avec '))
+        assert.ok(c.answer.endsWith(c.hint.split(' • ')[1]))
+        assert.equal(c.source.includes(' sans '),c.answer.startsWith('avec '))
+      }
+    }
+    const task={unit,revision:2,draw:15,chapter:{exercises:[]},quantity:50,hints:false}
+    for(const id of [4,7,16]) {
+      const html=render(Grammar,{...task,id},false)
+      const key=render(Grammar,{...task,id},true)
+      for(const c of bank.cases) {
+        const panel=html.split('data-case="'+c.id+'"')[1].split('data-case=')[0]
+        assert.ok(panel.includes(unit==='boissons'?c.hint:c.source),c.id)
+        assert.ok(!panel.includes('fd-key'),c.id)
+        assert.ok(key.includes('>'+c.answer),c.id)
+      }
+    }
+  }
+  assert.equal(situationBanks.get('boissons').cases.filter(c=>c.answer.startsWith('avec ')).length,25)
 })

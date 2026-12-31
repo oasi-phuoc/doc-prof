@@ -1,3 +1,4 @@
+import { Refus, Supplements } from '../grammaire/a1/Commandes'
 import { Etiquettes, Prix, Nuancier, Tenues } from '../grammaire/a1/Boutique'
 import { BulletinMeteo } from '../grammaire/a1/BulletinMeteo'
 import { LegendesPhysiques } from '../grammaire/a1/PortraitsPhysiques'
@@ -71,6 +72,8 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
     if ([4,7,16].includes(id)) {
       if (unit==='matieres') return <Etiquettes {...atelier}/>
       if (unit==='couleurs') return <Nuancier {...atelier}/>
+      if (unit==='a1-l11') return <Refus {...atelier}/>
+      if (unit==='boissons') return <Supplements {...atelier}/>
       if (unit==='tenue') return <Tenues {...atelier}/>
       if (unit==='meteo') return <BulletinMeteo {...atelier}/>
       if (unit==='portrait') return <LegendesPhysiques {...atelier}/>

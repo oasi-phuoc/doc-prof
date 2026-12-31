@@ -179,6 +179,8 @@ for(const [unit,id,label,next,why] of [
   ['fle-b1-l04','b1-l04-1/1','Relier deux informations avec dont','b1-l04-1/2','Dans la première version, la réponse était toujours « dont ». Contrôler aussi la suppression de « en » et des possessifs.'],
   ...['salsaA2','a2-l07'].map(unit=>[unit,unit+'/1','Ajouter y devant un verbe',unit+'/2','Récrire le groupe verbal en plaçant y au présent, à la forme négative, avant l’auxiliaire ou devant l’infinitif.']),
   ...['orientationA2','a2-l20'].map(unit=>[unit,unit+'/1','Ajouter en devant un verbe',unit+'/2','Reprendre le nom, placer en et restituer la quantité, y compris au singulier.']),
+  ['a1-l11','a1-l11/1','De ou d’ après une négation','a1-l11/2','Remplacer les listes de courses par des commandes précises. Transformer le groupe verbal et le partitif pour refuser un produit.'],
+  ['boissons','boissons/1','Passer de avec à sans','boissons/2','Rétablir les deux directions de la transformation. Distinguer ce que le client souhaite ajouter et ce qu’il retire de sa boisson.'],
   ['a1-l10','a1-l10/1','Une demande avec je voudrais ou nous voudrions','a1-l10/2','Préciser qui parle et distinguer la demande d’un article de la permission de faire une action. Employer vouloir et pouvoir.'],
   ['tenue','tenue/1','Décrire le vêtement porté','tenue/2','Accorder porter avec des personnes ou un groupe puis accorder la couleur au vêtement. Décrire les tenues dans les situations de la vie courante.'],
   ['accessoires','accessoires/1','Montrer un article au magasin','accessoires/2','Identifier les accessoires oubliés, les personnes qui les trouvent et les indices utiles au guichet. Distinguer ce, cet, cette et ces.'],
