@@ -34,9 +34,9 @@ export function familyWorkshop(unit:string,id:number,revision=2) {
 
 const photos:Record<string,[string,string]>={
   père:['la grand-mère','Voici ma grand-mère.'],
-  mère:['le bébé','Voici mon bébé.'],
+  mère:['le petit-fils','Voici mon petit-fils.'],
   sœur:['les parents','Ce sont mes parents.'],
-  frère:['les jumeaux','Voici mes jumeaux.'],
+  frère:['les grands-parents','Voici mes grands-parents.'],
   fils:['la fille','C’est ma fille.'],
   fille:['le fils','C’est mon fils.'],
   enfants:['la mère','Voici ma mère.'],

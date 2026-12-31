@@ -32,7 +32,7 @@ function possessive(person:keyof typeof forms) {
     const [article,noun]=group.split(' ')
     const index=['le','la','les'].indexOf(article)
     const answer=forms[person][index]
-    const choices=person ==='notre' ? ['notre','nos','mon'] : person==='votre' ? ['votre','vos','ton'] :
+    const choices=person==='notre' ? ['notre','nos','mon'] : person==='votre' ? ['votre','vos','ton'] :
       person==='leur' ? ['leur','leurs','son'] : forms[person]
     const agreement=['masculin singulier','féminin singulier','au pluriel'][index]
     return exercise(role+' Utilisez « '+noun+' » dans une phrase.',
@@ -65,9 +65,9 @@ function situation() {
 
 function agreement(plural:boolean) {
   const from=plural ? ['Il','Elle','Paul','Lina','Mon frère','Ma sœur','Luc','Anne','Ton fils','Sa fille']
-    : ['Il','Luc','Mon frère','Mon fils','Paul','Ton père','Son frère','Mon mari','Marc','Ton fils']
+    : ['Il','Luc','Mon frère','Mon fils','Paul','Ton père','Son frère','Hugo','Marc','Ton fils']
   const to=plural ? ['Ils','Elles','Paul et Tom','Lina et Léa','Mes frères','Mes sœurs','Luc et Nina','Anne et Eva','Tes fils','Ses filles']
-    : ['Elle','Léa','Ma sœur','Ma fille','Nina','Ta mère','Sa sœur','Mon épouse','Sara','Ta fille']
+    : ['Elle','Léa','Ma sœur','Ma fille','Nina','Ta mère','Sa sœur','Jade','Sara','Ta fille']
   return states.flatMap(state=>to.map((subject,i)=>{
     const female=!plural || i%2===1
     const before=statusForm(state,plural && female,false)

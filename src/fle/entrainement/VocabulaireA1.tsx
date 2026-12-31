@@ -21,7 +21,37 @@ function Pieces({parts}:{parts:string[]}) {
     <span key={i}>{part}</span>)}</span>
 }
 
-function Review({greetings}:{greetings:boolean}) {
+const familySkills:Record<string,string[]> = {
+  'a1-l02': [
+    'Je nomme les personnes de ma famille.',
+    'Je choisis entre mon, ma et mes.',
+    'Je reconnais les membres d’une famille dans un dialogue.',
+    'Je retrouve les parents et les enfants sur un arbre.',
+    'Je présente ma famille à une autre personne.',
+    'J’écris deux phrases sur ma famille.',
+    'Je montre une photo et je présente les personnes.',
+  ],
+  etatCivil: [
+    'Je comprends les mots de la situation familiale.',
+    'Je choisis entre ton, ta, tes et son, sa, ses.',
+    'Je comprends si une personne est en couple.',
+    'Je repère la situation familiale dans un message.',
+    'Je parle de ma situation avec le verbe être.',
+    'J’accorde marié au féminin et au pluriel.',
+    'Je demande des nouvelles de la famille d’un ami.',
+  ],
+  parente: [
+    'Je nomme les membres de la famille élargie.',
+    'Je choisis entre notre et nos, votre et vos, leur et leurs.',
+    'Je comprends de qui on parle dans une famille.',
+    'Je retrouve les liens de parenté sur un arbre.',
+    'Je présente des personnes avec c’est et ce sont.',
+    'Je relie deux personnes avec de ou d’.',
+    'Je présente deux branches de ma famille.',
+  ],
+}
+function Review({unit}:{unit:string}) {
+  const greetings=unit==='salutations'
   const skills = [
     ['Vocabulaire', greetings ? 'Je salue une personne et je dis au revoir.' : 'Je comprends et je réutilise les mots du cours.'],
     ['Grammaire', greetings ? 'Je choisis « tu » ou « vous ».' : 'Je construis une phrase avec la règle du cours.'],
@@ -34,8 +64,8 @@ function Review({greetings}:{greetings:boolean}) {
   return <>
     <p>Pour chaque ligne, <b>cochez</b> une case.</p>
     <table><thead><tr><th>Je fais le point</th><th>Seul</th><th>Avec de l’aide</th><th>À revoir</th></tr></thead>
-      <tbody>{skills.map(([title,skill])=>
-        <tr key={title}><td><b>{title}</b><br/>{skill}</td><td><AnswerBox/></td><td><AnswerBox/></td><td><AnswerBox/></td></tr>)}</tbody>
+      <tbody>{skills.map(([title,skill],i)=>
+        <tr key={title}><td><b>{title}</b><br/>{familySkills[unit]?.[i] ?? skill}</td><td><AnswerBox/></td><td><AnswerBox/></td><td><AnswerBox/></td></tr>)}</tbody>
     </table>
     {['Une phrase que je sais dire','Ce que je veux encore travailler'].map(p=>
       <div className="va-review" key={p}><b>{p}</b><div/><div/></div>)}
@@ -50,7 +80,7 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
   const key = (s:string)=>correction ? <b className="fd-key">{s}</b> : null
   const family=['a1-l02','etatCivil','parente'].includes(face.unit)
   const labelOf=(c:Card)=>familyWords.has(c.word) && c.word.includes(' / ') ? c.word : c.label
-  if (id===50) return <Review greetings={face.unit==="salutations"}/>
+  if (id===50) return <Review unit={face.unit}/>
   if (id===51) return <div className="va-situations">{rows.map(({word,custom},i)=>{
     const [line,x,y]=greetingSituations[word]
     const [prompt,answer,a,b]=custom??[line,word[0].toUpperCase()+word.slice(1),x,y]

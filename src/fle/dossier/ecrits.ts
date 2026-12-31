@@ -62,12 +62,12 @@ const first: Record<Intro, [Text, Text]> = {
   ],
   'a1-l02': [
     ['Légende d’une photo de famille', 'Je m’appelle Mila. Voici ma mère Nina et mon père Marc. Entre eux, il y a ma sœur Inès. Mon frère Léo prend la photo.',
-      [['Qui est Nina pour Mila ?', 'Sa mère.'], ['Qui est entre les parents ?', 'Inès.'], ['Pourquoi Léo n’est-il pas sur la photo ?', 'Il prend la photo.']],
+      [['Qui est Nina pour Mila ?', 'La mère de Mila.'], ['Qui est entre les parents ?', 'Inès.'], ['Pourquoi Léo n’est-il pas sur la photo ?', 'Il prend la photo.']],
       'Écrivez la légende d’une photo de famille imaginaire. Présentez deux personnes avec leur prénom et leur lien avec vous.',
       'Voici mon frère Léo. À côté de lui, c’est ma sœur Inès.'],
-    ['Invitation de Léo à sa grand-mère', 'Dimanche, nous préparons une surprise pour les trente ans de ma sœur Inès. Mon père Marc vient te chercher à onze heures. À midi, nous mangeons chez ma mère Nina. Ma sœur Mila apporte le gâteau. Inès pense que nous sommes tous au travail. Elle arrive chez maman à une heure. Appelle Marc si tu as un problème et ne dis rien à Inès !',
-      [['Qui fête son anniversaire ?', 'Inès.'], ['Quel est le lien entre Mila et Inès ?', 'Elles sont sœurs.'], ['Qui accompagne la grand-mère et à quelle heure ?', 'Marc, à 11 h.'], ['Pourquoi faut-il appeler Marc et non Inès ?', 'Pour garder la surprise.']],
-      'Répondez à Léo à la place de sa grand-mère. Confirmez votre venue, dites qui vient vous chercher, proposez une aide à Mila et expliquez comment garder le secret.',
+    ['Léo invite Rosa, la grand-mère de Mila', 'Dimanche, nous préparons une surprise pour les trente ans de ma sœur Inès. Mon père Marc vient te chercher à onze heures. À midi, nous mangeons chez ma mère Nina. Ma sœur Mila apporte le gâteau. Inès pense que nous sommes tous au travail. Elle arrive chez maman à une heure. Appelle Marc si tu as un problème et ne dis rien à Inès !',
+      [['Qui fête un anniversaire ?', 'Inès.'], ['Quel est le lien entre Mila et Inès ?', 'Elles sont sœurs.'], ['Qui accompagne la grand-mère et à quelle heure ?', 'Marc, à 11 h.'], ['Pourquoi faut-il appeler Marc et non Inès ?', 'Pour garder la surprise.']],
+      'Répondez à Léo à la place de Rosa. Dites que vous venez, précisez qui vient vous chercher, proposez une aide à Mila et expliquez comment garder le secret.',
       'Merci Léo, je viens dimanche. Marc passe me chercher à onze heures. Je peux aider Mila à préparer le gâteau. Je ne vais pas appeler Inès parce que c’est une surprise. À dimanche !'],
   ],
   portrait: [
