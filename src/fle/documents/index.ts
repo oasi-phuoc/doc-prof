@@ -66,6 +66,7 @@ import { blessures } from './lectures/blessures'
 import { garde } from './lectures/garde'
 import { bus } from './lectures/a1-l15'
 import { itineraire } from './lectures/itineraire'
+import { lieuxVille } from './lectures/lieuxVille'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -191,6 +192,7 @@ const supplements:Record<string,Support[]> = {
   garde,
   'a1-l15': bus,
   itineraire,
+  lieuxVille,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)
