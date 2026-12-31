@@ -1,9 +1,10 @@
+import {quantitesPain} from './boulangerie'
 import { lines, series, task, part, noun, join } from './support'
 import { conjugate } from './actions'
 import { groceries } from './table'
 import { sports } from './culture'
 
-// Ces quatre fiches portent sur une autre opération que celle du parcours
+// Ces cinq fiches portent sur une autre opération que celle du parcours
 // de leur sous-thème. Elles gardent donc leur propre série.
 const introductions = lines(`
 à Sion pour mon premier cours|dans le groupe du jeudi|nouveau dans la classe|ici pour apprendre à lire|à la bonne adresse
@@ -28,6 +29,7 @@ des lunettes sur la photo|un exemple de signature|un contact à la commune|une a
 un document à présenter|une grande famille|un accent du sud|un deuxième prénom|un emploi à temps partiel
 un code pour entrer|un permis de conduire|un atelier en commun|une chambre chez des amis|un ami dans la classe`)
 export const shortSeries = [
+  quantitesPain,
   series(
     'etreA1',
     'Je suis, tu es, il est, nous sommes, vous êtes, elles sont.',

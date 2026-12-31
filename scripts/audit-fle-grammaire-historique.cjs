@@ -179,6 +179,9 @@ for(const [unit,id,label,next,why] of [
   ['fle-b1-l04','b1-l04-1/1','Relier deux informations avec dont','b1-l04-1/2','Dans la première version, la réponse était toujours « dont ». Contrôler aussi la suppression de « en » et des possessifs.'],
   ...['salsaA2','a2-l07'].map(unit=>[unit,unit+'/1','Ajouter y devant un verbe',unit+'/2','Récrire le groupe verbal en plaçant y au présent, à la forme négative, avant l’auxiliaire ou devant l’infinitif.']),
   ...['orientationA2','a2-l20'].map(unit=>[unit,unit+'/1','Ajouter en devant un verbe',unit+'/2','Reprendre le nom, placer en et restituer la quantité, y compris au singulier.']),
+  ['marche','marche/1','Les quantités dans la liste de courses','marche/2','Recomposer les achats avec les fruits et les légumes du marché. Garder les autres ingrédients dans les recettes.'],
+  ['recette','recette/1','Une mesure de la liste de courses','recette/2','Suivre une recette et préciser l’ingrédient après la quantité. Préserver la mesure et faire l’élision.'],
+  ['a1-l12','a1-l12-1/1','La fiche courte de boulangerie empruntait la banque du marché','quantitesPain/2','Garder les tirages enregistrés, créer une série de quantités pour les pains, les sandwichs et les pâtisseries.'],
   ['a1-l11','a1-l11/1','De ou d’ après une négation','a1-l11/2','Remplacer les listes de courses par des commandes précises. Transformer le groupe verbal et le partitif pour refuser un produit.'],
   ['boissons','boissons/1','Passer de avec à sans','boissons/2','Rétablir les deux directions de la transformation. Distinguer ce que le client souhaite ajouter et ce qu’il retire de sa boisson.'],
   ['a1-l10','a1-l10/1','Une demande avec je voudrais ou nous voudrions','a1-l10/2','Préciser qui parle et distinguer la demande d’un article de la permission de faire une action. Employer vouloir et pouvoir.'],
@@ -219,7 +222,7 @@ const retained=identityBank.cases.filter(c=>identityForms.includes(c.marked))
 assert.ok(retained.length)
 rows.push([...associated.slice(0,7),'Source associée',...associated.slice(8,10),...situation(identityBank,'Associer les formes',
   'Sur les '+identityBank.cases.length+' entrées de la source, '+retained.length+' phrases apparaissent dans la liste spécialisée après regroupement par forme. Ne pas additionner les deux séries.')])
-assert.equal(usedCases.size,8050+200)
+assert.equal(usedCases.size,8050+250)
 const visible=rows.filter(r=>!['Archive','Ressource','Série courte','Source associée'].includes(r[7]))
 assert.equal(new Set(visible.map(r=>[r[1],r[2],r[5]].join('/'))).size,visible.length)
 assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,191)

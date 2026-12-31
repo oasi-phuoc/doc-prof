@@ -8,6 +8,16 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  marche:{
+    4:['Composer le panier du marché','Lisez la liste de courses et trouvez le groupe qui convient à chaque achat.'],
+    7:['Commander un fruit ou un légume','Reprenez la mesure de la liste puis écrivez de ou d’ et le produit.'],
+    16:['Du panier à la phrase','Complétez les achats avec la quantité et le produit indiqués.'],
+  },
+  recette:{
+    4:['Retrouver les ingrédients','Utilisez le nom proposé pour compléter la recette avec de ou d’ et cet ingrédient.'],
+    7:['Une mesure pour chaque ingrédient','Lisez la mesure et ajoutez de ou d’ devant le nom de l’ingrédient.'],
+    16:['Compléter les étapes de cuisine','Écrivez le groupe manquant après la quantité indiquée.'],
+  },
   'a1-l11':{
     4:['Corriger une commande au restaurant','Refusez le produit. Complétez avec ne … pas de ou d’ et gardez le même sujet.'],
     7:['Refuser un ingrédient','Transformez le verbe et l’article pour dire le contraire. Écrivez aussi le nom de l’aliment.'],

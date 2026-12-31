@@ -221,7 +221,7 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | --- | --- | --- | --- |
 | Commander un plat sans viande | Refuser un aliment avec ne … pas de ou d’ | Le sujet ne change pas. Le verbe est encadré par ne ou n’ et pas. L’article devient de ou d’ devant le produit refusé. | « Vous mangez des moules à la cantine ? » Commande à corriger • Nous mangeons des moules à la cantine. Comment dire le contraire avec ne … pas ?<br>→ Nous ne mangeons pas de moules à la cantine. |
 | Choisir une boisson | Choisir « avec » ou « sans » pour modifier une boisson | Pour ajouter, utilisez avec et un article adapté à l’ingrédient. Pour retirer, utilisez sans suivi du nom seul. | Je ne mélange pas les fruits et le lait. Retirer • lait. Comment modifier « Ma boisson à la banane est avec du lait. » ?<br>→ Ma boisson à la banane est sans lait. |
-| Les fruits et les légumes | Exprimer la quantité avec de | De ou d’ relie la quantité au produit. | Je prends une portion • champignons dans la fondue. Comment préciser la quantité au marché ?<br>→ Je prends une portion de champignons dans la fondue. |
+| Les fruits et les légumes | Acheter des fruits et légumes avec la bonne quantité | La commande reprend la quantité demandée et relie le fruit ou le légume à cette mesure avec de ou d’. | Au marché • Ma tante vend des sachets • raisins secs au kiosque. Comment préciser la quantité de fruits ou de légumes ?<br>→ Ma tante vend des sachets de raisins secs au kiosque. |
 
 | Sous-thème | Activité spécifique | Consigne imprimée |
 | --- | --- | --- |
@@ -231,6 +231,9 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | Choisir une boisson | G04 · Ajouter ou retirer un supplément | Lisez la modification. Choisissez le groupe qui commence par « avec » ou « sans ». |
 | Choisir une boisson | G07 · Modifier la commande au café | Employez « avec » et un article ou « sans » suivi du nom du supplément. |
 | Choisir une boisson | G16 · Servir la bonne boisson | Écrivez la fin de la commande en respectant chaque modification. |
+| Les fruits et les légumes | G04 · Composer le panier du marché | Lisez la liste de courses et trouvez le groupe qui convient à chaque achat. |
+| Les fruits et les légumes | G07 · Commander un fruit ou un légume | Reprenez la mesure de la liste puis écrivez de ou d’ et le produit. |
+| Les fruits et les légumes | G16 · Du panier à la phrase | Complétez les achats avec la quantité et le produit indiqués. |
 
 ### [A1.14 · Une tarte pour combien ?](exercices-a1-par-sous-theme.md#a114)
 
@@ -239,7 +242,13 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | Le pain et les sandwichs | Choisir au, à la ou aux | Le nom de l’ingrédient détermine au, à la ou aux. | Je prends des boules • crème après le spectacle. Comment préciser le goût ?<br>→ Je prends des boules à la crème après le spectacle. |
 | Les viennoiseries | Remplacer un nom par en et garder la quantité | En remplace le produit. Le nombre reste après le verbe. | « Elle vend deux boules à la crème après le spectacle. » Comment éviter de répéter le nom du produit ?<br>→ Elle en vend deux après le spectacle. |
 | Les pâtisseries | Conjuguer préférer | La forme de préférer correspond à la personne qui choisit. | Action • préférer les boules à la crème après le spectacle. Que dis-tu avec « vous » ?<br>→ Vous préférez les boules à la crème après le spectacle. |
-| Les recettes et les quantités | Élider de après une quantité | De ou d’ relie la quantité au produit. | Ajoute une portion • champignons dans la fondue. Comment écrire cette étape de la recette ?<br>→ Ajoute une portion de champignons dans la fondue. |
+| Les recettes et les quantités | Relier la mesure à l’ingrédient de la recette | L’élève conserve la mesure et place de devant une consonne ou d’ devant une voyelle ou un h muet. | Tarte aux fraises • Dispose une barquette • fraises sur la crème. Quelle instruction donnez-vous en cuisine ?<br>→ Dispose une barquette de fraises sur la crème. |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| Les recettes et les quantités | G04 · Retrouver les ingrédients | Utilisez le nom proposé pour compléter la recette avec de ou d’ et cet ingrédient. |
+| Les recettes et les quantités | G07 · Une mesure pour chaque ingrédient | Lisez la mesure et ajoutez de ou d’ devant le nom de l’ingrédient. |
+| Les recettes et les quantités | G16 · Compléter les étapes de cuisine | Écrivez le groupe manquant après la quantité indiquée. |
 
 ### [A1.15 · Mon corps](exercices-a1-par-sous-theme.md#a115)
 
