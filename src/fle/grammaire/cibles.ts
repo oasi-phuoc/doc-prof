@@ -3,7 +3,7 @@
 const targets:[string,string,string][]=[
   ['nationalites','l’adjectif de nationalité','La nationalité s’accorde avec la personne présentée.'],
   ['metiers','le nom du métier','Le métier et la personne ont le même genre.'],
-  ['a1-l02','le possessif de la famille','Le nom du proche détermine mon, ma ou mes.'],
+  ['a1-l02','les déterminants possessifs','Le déterminant correspond à la personne et au nom qui suit.'],
   ['parente','le possessif devant le nom de chaque invité','Devant une voyelle au singulier, utilisez mon, même devant amie. Au pluriel, utilisez mes.'],
   ['a1-l09','la qualité du collègue','L’adjectif décrit la personne qui fait le geste.'],
   ['qualites','la qualité conseillée','L’adjectif après sois s’accorde avec la personne à qui on parle.'],

@@ -4,7 +4,7 @@ import type { Intro } from './debut'
 // peuvent changer sans déplacer une leçon déjà choisie.
 const lessons = {
   'a1-l02': [
-    ['mon', 'Les déterminants possessifs'],
+    ['mon', 'Déterminants possessifs'],
   ],
   etatCivil: [
     ['ton', 'Ton, ta et tes'],

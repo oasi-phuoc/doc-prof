@@ -21,7 +21,7 @@ function Pieces({parts}:{parts:string[]}) {
 const familySkills:Record<string,string[]> = {
   'a1-l02': [
     'Je nomme les personnes de ma famille.',
-    'Je choisis entre mon, ma et mes.',
+    'Je choisis le bon déterminant possessif.',
     'Je reconnais les membres d’une famille dans un dialogue.',
     'Je retrouve les parents et les enfants sur un arbre.',
     'Je présente ma famille à une autre personne.',

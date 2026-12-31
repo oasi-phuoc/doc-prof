@@ -16,9 +16,10 @@ function Mon() {
       ['une sœur (féminin)', <>C’est <b>ma</b> sœur.</>],
       ['des parents (pluriel)', <>Ce sont <b>mes</b> parents.</>],
     ]}/>
-    <Change title="Une personne ou plusieurs ?" rule="Au pluriel, je dis « mes » au masculin et au féminin." rows={[
-      [<><b>mon</b> grand-père</>, <><b>mes</b> grands-pères</>],
-      [<><b>ma</b> grand-mère</>, <><b>mes</b> grands-mères</>],
+    <Change title="Qui parle de sa famille ?" rule="Je change de personne. Je garde le même nom." rows={[
+      [<>Je présente <b>mon</b> père.</>,<>Nous présentons <b>notre</b> père.</>],
+      [<>Tu présentes <b>ta</b> mère.</>,<>Vous présentez <b>votre</b> mère.</>],
+      [<>Elle présente <b>ses</b> parents.</>,<>Ils présentent <b>leurs</b> parents.</>],
     ]}/>
     <Remember>Je regarde le nom qui suit. Je dis <b>mon</b> père et <b>ma</b> mère.<br/>
       « Amie » commence par une voyelle. Je dis <b>mon</b> amie.</Remember>
@@ -242,6 +243,8 @@ export function PossessiveReference(){
       ['Mila présente Inès.',<>C’est <b>sa</b> sœur.</>],
       ['Léo et Mila présentent Inès.',<>Voici <b>notre</b> sœur.</>],
     ]}/>
-    <Remember>Devant une voyelle ou un h muet, je dis <b>mon</b> amie, <b>ton</b> école, <b>son</b> histoire.</Remember>
+    <Remember>Un seul parent ? Je dis <b>leur</b> père ou <b>leur</b> mère.<br/>
+      Plusieurs parents ? Je dis <b>leurs</b> parents.<br/>
+      Devant une voyelle ou un h muet, je dis <b>mon</b> amie, <b>ton</b> école, <b>son</b> histoire.</Remember>
   </div>
 }

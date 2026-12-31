@@ -15,7 +15,7 @@ const { fleExerciseChoices, selectedFlePages, selectionFor, theoryFor } = get('c
 
 const expected = {
   'a1-l02': [
-    ['mon', 'Les déterminants possessifs', 'mon amie'],
+    ['mon', 'Déterminants possessifs', 'mon amie'],
   ],
   etatCivil: [
     ['ton', 'Ton, ta et tes', 'Tes parents sont mariés ?'],
