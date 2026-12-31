@@ -2,6 +2,12 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  banqueA2:{
+    4:['Choisir la réponse au guichet','Lisez chaque situation. Complétez les réponses avec les formes proposées. Une forme peut servir plusieurs fois.'],
+    7:['Répondre au conseiller','Complétez chaque réponse à la forme négative. Placez la négation autour de l’auxiliaire.'],
+    8:['Rectifier les réponses à la banque','La négation est incomplète. Corrigez le groupe en gras et réécrivez la réponse.'],
+    16:['Répondre sans aide à la banque','Lisez chaque échange. Complétez la réponse au passé composé négatif.'],
+  },
   loyersA2:{
     4:['Lire deux annonces','Lisez les deux offres. Choisissez plus, moins ou aussi.'],
     7:['Comparer les logements','Lisez les prix et les mesures. Complétez la comparaison.'],

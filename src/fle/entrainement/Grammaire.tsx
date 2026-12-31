@@ -1,3 +1,4 @@
+import { Guichet } from '../grammaire/a2/Guichet'
 import { Comparaisons } from '../grammaire/a2/Comparaisons'
 import { ProgrammeSportif } from '../grammaire/a1/ProgrammeSportif'
 import { Trajets } from '../grammaire/a1/Trajets'
@@ -72,6 +73,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   const visuel=revision===2 && cases && !Object.keys(practice?.edits ?? {}).length
   if (visuel && cases) {
     const atelier={id,cases,draw,correction,offset,hints}
+    if (unit==='banqueA2' && [4,7,8,16].includes(id)) return <Guichet {...atelier}/>
     if ((unit==='loyersA2' || unit==='a2-l18') && [4,7,8,16].includes(id)) {
       return <Comparaisons {...atelier} trajet={unit==='a2-l18'}/>
     }

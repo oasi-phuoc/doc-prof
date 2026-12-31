@@ -193,9 +193,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Nier une action au passé composé · 50 situations
 
-- G11 · J’ai installé la nouvelle application. (**Dites le contraire avec « ne … pas ».**) → Je n’ai pas installé la nouvelle application.
-- G12 · Nous avons signalé le changement d’adresse. (**Dites le contraire avec « ne … pas ».**) → Nous n’avons pas signalé le changement d’adresse.
-- G14 · **Vous avez choisi la date du prélèvement ? Dites non. Utilisez le passé composé avec ne … pas.** → Nous n’avons pas choisi le jour du prélèvement.
+- G04 · **Choisir la réponse au guichet** · Lisez chaque situation. Complétez les réponses avec les formes proposées. Une forme peut servir plusieurs fois.
+- G07 · **Répondre au conseiller** · Complétez chaque réponse à la forme négative. Placez la négation autour de l’auxiliaire.
+- G08 · **Rectifier les réponses à la banque** · La négation est incomplète. Corrigez le groupe en gras et réécrivez la réponse.
+- G16 · **Répondre sans aide à la banque** · Lisez chaque échange. Complétez la réponse au passé composé négatif.
+- G11 · Les frais ont changé cette semaine. (**Rectifiez cette information avec « ne … pas ».**) → Les frais n’ont pas changé cette semaine.
+- G12 · Nous avons choisi le paiement automatique. (**Rectifiez cette information avec « ne … pas ».**) → Nous n’avons pas choisi le paiement automatique.
+- G14 · **Le retrait dépasse la limite du jour. L’appareil a donné les billets ? Répondez par une phrase négative au passé composé.** → L’appareil n’a pas donné les billets.
 
 ### Choisir un abonnement de téléphone
 

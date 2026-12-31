@@ -821,7 +821,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   const {stepTitle}=get('dossier/parcours')
   const {exerciseTitle}=get('entrainement/titles')
   let count=0
-  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18']) {
+  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
     for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
@@ -847,7 +847,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,94)
+  assert.equal(count,98)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{
@@ -1278,6 +1278,43 @@ test('Comparaisons A2 · associer les deux mesures, respecter le sens et conserv
       for (const row of fleSelection.rows) {
         assert.deepEqual(bankOf(draw).questionRow(draw,row).slice(0,2),[cases[row].prompt,cases[row].answer])
       }
+    }
+  }
+})
+
+test('À la banque · justifier le refus et encadrer l’auxiliaire, de la reconnaissance à la réponse sans aide',()=>{
+  const {situationBank}=get('grammaire/banks')
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  const unit='banqueA2'
+  const actuel=situationBank(unit,2)
+  assert.equal(actuel.revision,2)
+  assert.equal(actuel.cases.length,50)
+  assert.deepEqual(new Set(actuel.cases.map(c=>c.answer)),new Set(['ai','as','a','avons','avez','ont'].map(v=>'n’'+v+' pas')))
+  assert.equal(situationBank(unit,1).cases[0].full,'Je n’ai pas signé le contrat.')
+  for(const c of actuel.cases) {
+    const aux=c.answer.slice(2,-4)
+    assert.ok(c.cue.startsWith(c.hint+' '),c.id)
+    assert.ok(c.cue.endsWith('?'),c.id)
+    assert.equal(c.wrong,'n’'+aux,c.id)
+    assert.equal(c.source,c.full.replace(c.answer,aux).replace('Je ai ','J’ai '),c.id)
+    assert.ok(!c.cue.includes(c.full))
+    const tokens=grammarTokens(c.full,c.id)
+    const i=tokens.findIndex(t=>t.text==='n’')
+    assert.deepEqual(tokens.slice(i,i+4).map(t=>t.category),['negation','verbe','negation','verbe'])
+  }
+  for(const id of [4,7,8,16]) {
+    const task={unit,id,revision:2,draw:27,chapter:{exercises:[]},quantity:50,hints:false}
+    const page=render(Grammar,task,false)
+    const key=render(Grammar,task,true)
+    assert.equal(page.includes('fd-word-choices'),id===4)
+    assert.ok(!render(Grammar,{...task,revision:1},false).includes('ft-guichet'))
+    for(const c of actuel.cases) {
+      const panel=page.split('data-case="'+c.id+'"')[1].split('data-case=')[0]
+      assert.ok(panel.includes(c.hint) && panel.includes(c.cue.slice(c.hint.length).trim()),c.id)
+      assert.ok(!panel.includes(c.full),c.id)
+      if(id===8) assert.ok(panel.includes('<b>'+c.wrong+'</b>'),c.id)
+      assert.ok(key.includes('>'+(id===8?c.full:c.answer)+'</b>'),c.id)
+      assert.ok(key.includes(c.reason),c.id)
     }
   }
 })
