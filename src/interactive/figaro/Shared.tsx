@@ -1,20 +1,22 @@
 import { useEffect, useState } from 'react'
-import { readAccessPassword } from '@/fiches/password'
+import { accessSessionId, readAccessPassword } from '@/fiches/password'
 import { PALETTE, defaultShapes } from '../domain/palette'
 import { DisplayThemeProvider } from '../display-theme'
 import { loadLegacyPreferences } from '../legacy-preferences'
 import { readClassroomPreferences } from '../preferences'
 import { LocalPreparation, RemoteGame } from '../competition/CompetitionPage'
-import { createProgrammeRoom, programmeRoomsAvailable, saveRoomCapability, type RoomCapability } from '../competition/client'
+import { createProgrammeRoom, programmeRoomsAvailable, type RoomCapability } from '../competition/client'
 import { hasLocalCompetition } from '../competition/storage-key'
 import type { CompetitionQuiz } from '../competition/core'
 import type { ProgrammeQuiz } from './room'
 import type { Palette } from './printed'
 import { sessionKey } from './current'
+import { rememberConsole, type ConsoleGrant } from './host'
 import '../interactive.css'
 
 export type Shared = {
   scope: string
+  session: string | null
   round?: string
   quiz: CompetitionQuiz
   programme?: ProgrammeQuiz
@@ -24,7 +26,7 @@ export type Shared = {
 }
 
 const colors = PALETTE.map(c => c.color)
-export default function SharedPage({ copy, exit }: { copy: Shared; exit: () => void }) {
+function usePreferences() {
   const [preferences, setPreferences] = useState(loadLegacyPreferences)
   useEffect(() => {
     let active = true
@@ -33,8 +35,21 @@ export default function SharedPage({ copy, exit }: { copy: Shared; exit: () => v
     }, () => {})
     return () => { active = false }
   }, [])
+  return preferences
+}
+
+export function ReopenedRoom({ access, exit }: { access: ConsoleGrant; exit: () => void }) {
+  const preferences = usePreferences()
+  return <DisplayThemeProvider preferences={preferences}>
+    <RemoteGame access={access} onExit={exit} />
+  </DisplayThemeProvider>
+}
+
+export default function SharedPage({ copy, exit }: { copy: Shared; exit: () => void }) {
+  const preferences = usePreferences()
   const [local, setLocal] = useState(false)
   const [host, setHost] = useState<RoomCapability>()
+  const [temporary, setTemporary] = useState(false)
   const [seconds, duration] = useState(0)
   const [speed, setSpeed] = useState(false)
   const [credential, setCredential] = useState('')
@@ -61,16 +76,18 @@ export default function SharedPage({ copy, exit }: { copy: Shared; exit: () => v
       if (!remote) { setCredential(''); setLocal(true); return }
       const token = readAccessPassword()
       if (!programme || !token || !credential.trim() || !service) return
+      const session = accessSessionId(true)
       const { code, token: hostToken } = await createProgrammeRoom(quiz, settings, programme, credential, token, copy.palette)
-      if (sessionKey() !== scope) return
-      const access = { code, token: hostToken, role: 'host' as const, returnTo: '/interactif/figaro' }
-      saveRoomCapability(access)
+      if (sessionKey() !== scope || token !== readAccessPassword() || session !== accessSessionId()) { exit(); return }
+      const access = { code, token: hostToken, role: 'host' as const }
+      setTemporary(!rememberConsole(scope, access))
       setHost(access)
     } catch (error) {
       warn(error instanceof Error && error.message ? error.message : 'Création impossible. Vérifie la connexion et le compte.')
     } finally { pending(false); setCredential('') }
   }
   if (host || local) return <DisplayThemeProvider preferences={copy.contrast ? { ...preferences, theme: 'high-contrast' } : preferences}>
+    {temporary && <p role="status">La salle reste ouverte. Cet onglet ne pourra pas la reprendre après actualisation.</p>}
     {host ? <RemoteGame access={host} onExit={exit} />
       : <LocalPreparation quiz={quiz} settings={settings} colors={copy.palette?.colors ?? colors} shapes={copy.palette?.shapes ?? defaultShapes} onExit={exit} />}
   </DisplayThemeProvider>

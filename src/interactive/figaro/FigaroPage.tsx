@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useReducer, useRef, useState } from 'react'
 import { domainsForAccount, readAccessAccount } from '@/access'
 import { clearCurrent, currentCopy, sessionKey } from './current'
+import { accessSessionId, readAccessPassword } from '@/fiches/password'
+import { forgetConsole, readConsole, type ConsoleGrant } from './host'
 import { Icon } from '../components/Icons'
 import { labels, permitted, questionsFor, type Chapter, type Question } from './catalog'
 import { samples } from './samples'
@@ -24,6 +26,7 @@ import { initialOptions, secondsOptions, type PlayOptions, checkpoint, checkpoin
 import './figaro.css'
 
 const SharedPage = lazy(() => import('./Shared'))
+const ReopenedRoom = lazy(() => import('./Shared').then(module => ({ default: module.ReopenedRoom })))
 const Workshop = lazy(() => import('./Workshop'))
 const MediaGate = lazy(() => import('./MediaGate'))
 const BankPicker = lazy(() => import('./BankPicker'))
@@ -125,12 +128,19 @@ function allowed() {
 export default function FigaroPage() {
   const [, refresh] = useReducer(n => n + 1, 0)
   const scope = sessionKey()
+  const session = accessSessionId()
+  const signedIn = !!readAccessPassword()
+  const grant = readConsole(scope)
+  const [reopened, reopen] = useState<ConsoleGrant>()
   useEffect(() => {
     window.addEventListener('storage', refresh)
     window.addEventListener('focus', refresh)
     window.addEventListener('pageshow', refresh)
     document.addEventListener('visibilitychange', refresh)
-    const timer = window.setInterval(() => { if (sessionKey() !== scope) refresh() }, 1000)
+    const timer = window.setInterval(() => {
+      if (sessionKey() !== scope || session !== accessSessionId() || signedIn !== !!readAccessPassword() ||
+        (grant && !readConsole(scope))) refresh()
+    }, 1000)
     return () => {
       window.removeEventListener('storage', refresh)
       window.removeEventListener('focus', refresh)
@@ -138,16 +148,19 @@ export default function FigaroPage() {
       document.removeEventListener('visibilitychange', refresh)
       window.clearInterval(timer)
     }
-  }, [scope])
+  }, [scope, session, signedIn, grant])
   const chapters = allowed()
   const path = location.pathname.replace(/\/+$/, '')
   const ok = !!scope && path === '/interactif/figaro' && !location.search && !location.hash &&
     domainsForAccount(readAccessAccount()).some(gameSubject)
   const [shared, share] = useState<Shared>()
-  const active = ok && shared?.scope === scope ? shared : undefined
+  const active = ok && shared?.scope === scope &&
+    (!shared.session || (signedIn && session === shared.session)) ? shared : undefined
+  const resuming = ok && reopened && grant?.token === reopened.token && grant.code === reopened.code
+  if (reopened && !resuming) reopen(undefined)
   if (shared && !active) share(undefined)
   const last = useRef<{ x: number; y: number; at: number } | undefined>(undefined)
-  return <><div className="fg-page" hidden={!!active} onClickCapture={event => {
+  return <><div className="fg-page" hidden={!!active || !!resuming} onClickCapture={event => {
     if (sessionKey() !== scope) {
       event.preventDefault()
       event.stopPropagation()
@@ -166,18 +179,29 @@ export default function FigaroPage() {
     }
   }}>
     <header><nav><b>ClairFLE</b><span>Essai Figaro</span><a href="/">Accueil</a></nav></header>
-    <main>{ok ? <Pilot suspended={!!active} key={scope} scope={scope} share={share} chapters={chapters} /> : <>
+    <main>{ok ? <Pilot suspended={!!active} key={scope} scope={scope} share={share} chapters={chapters}
+      closeRoom={resuming ? () => reopen(undefined) : undefined}
+      room={grant ? <div className="fg-row">
+        <button onClick={() => { if (readConsole(scope)?.token === grant.token) reopen(grant) }}>Reprendre la salle {grant.code}</button>
+        <small>Dans cet onglet · deux heures maximum</small>
+        <button onClick={() => {
+          if (confirm('Retirer cet accès de l’onglet ? La salle restera ouverte.')) { forgetConsole(scope, grant.code); refresh() }
+        }}>Oublier la salle</button>
+      </div> : undefined} /> : <>
       <h1>Jeu indisponible</h1><p>Cette sélection n’est pas accessible.</p>
       <a href={chapters.length ? '/interactif/figaro' : '/'}>Retour</a>
     </>}</main>
   </div>
+    {resuming && <Suspense fallback={<p role="status">Reprise de la console…</p>}>
+      <ReopenedRoom access={reopened} exit={() => reopen(undefined)} />
+    </Suspense>}
     {active && <Suspense fallback={<p role="status">Ouverture du quiz en classe…</p>}>
       <SharedPage copy={active} exit={() => share(undefined)} />
     </Suspense>}
   </>
 }
 
-function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chapters: Chapter[]; scope: string; share: (copy: Shared) => void }) {
+function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRoom?: () => void; room?: React.ReactNode; suspended: boolean; chapters: Chapter[]; scope: string; share: (copy: Shared) => void }) {
   const account = readAccessAccount()
   const create = authors(chapters, { account, domains: domainsForAccount(account) })
   const [handoff] = useState(() => currentCopy(scope))
@@ -392,7 +416,7 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
       const round = groups.length > 1 ? 'Manche ' + (index + 1) + ' sur ' + groups.length : undefined
       const quiz = sharedQuiz(round ? scope + '/' + round : scope, copy.chapter.domain, part.questions, location.origin)
       const programme = copy.modified ? undefined : publishedSelection(copy.bank, part.questions)
-      share({ scope, round, quiz, programme, palette, contrast: options.contrast, verify: () => verify(copy) })
+      share({ scope, session: programme ? accessSessionId(true) : null, round, quiz, programme, palette, contrast: options.contrast, verify: () => verify(copy) })
     } catch { setShareError('Ce support est réservé au tableau. La sélection reste inchangée.') }
   })
   const mixQuestions = (previous: Draft) => guarded(async () => {
@@ -443,7 +467,8 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
     if (!draft?.modified || confirm('Quitter la préparation modifiée et revenir à ' + target + ' ?')) returnToWorksheet()
   }
   const back = useRef<(() => void) | null>(null)
-  useGameBack(screen !== 'home' || !!run || !!candidate, () => {
+  useGameBack(screen !== 'home' || !!run || !!candidate || !!closeRoom, () => {
+    if (closeRoom) { closeRoom(); return }
     if (suspended || checking || scope !== sessionKey()) return
     if (error) { setError(''); home(); setDraft(undefined); return }
     if (candidate) { preview(undefined); return }
@@ -553,6 +578,7 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
         {create.length > 0 && <button onClick={() => setScreen('create')}><Icon name="plus" />
           <span>Créer un jeu<small>Écris tes propres questions.</small></span></button>}
       </div>
+      {room}
       {lastGame && <div className="fg-row">
         <button onClick={resumeLast}>{lastGame.finished ? 'Revoir le dernier bilan' : 'Reprendre la dernière partie'}</button>
         <small>Sur cet appareil · sept jours maximum</small>

@@ -59,7 +59,7 @@ export async function createRoom(quiz: CompetitionQuiz, settings: CompetitionSet
 const capabilityKey = (role: RoomCapability['role'], code: string) => `clairfle.competition.${role}.${code}`
 export function saveRoomCapability(value: RoomCapability) { try { sessionStorage.setItem(capabilityKey(value.role, value.code), JSON.stringify(value)) } catch { /* The current page can still use its capability. */ } }
 export function readRoomCapability(role: RoomCapability['role'], code: string): RoomCapability | null {
-  try { const value = JSON.parse(sessionStorage.getItem(capabilityKey(role, code)) ?? 'null'); return value && value.role === role && value.code === code && /^[0-9a-f]{64}$/.test(value.token) ? value : null } catch { return null }
+  try { const value = JSON.parse(sessionStorage.getItem(capabilityKey(role, code)) ?? 'null'); return value && value.returnTo !== '/interactif/figaro' && value.role === role && value.code === code && /^[0-9a-f]{64}$/.test(value.token) ? value : null } catch { return null }
 }
 
 // Never send the worksheet credential to the historical fallback, an
