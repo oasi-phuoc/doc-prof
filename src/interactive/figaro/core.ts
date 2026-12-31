@@ -47,6 +47,7 @@ function initRound(size: number) {
 export function start(questions: Question[], kind: Kind, mode: Mode, revision = false): Game {
   if (!questions.length) throw Error('Sélectionnez au moins une question.')
   if (kind === 'figaro' && questions.some(q => q.audio)) throw Error('Cette écoute demande une correction groupée en quiz.')
+  if (kind === 'figaro' && questions.some(q => q.delayed)) throw Error('Ces questions liées demandent une correction groupée en quiz.')
   const sizes = kind === 'figaro' && !revision ? seriesRounds(questions) : [questions.length]
   if (!sizes.length) throw Error('Le support ne peut pas être coupé entre deux manches.')
   return {
@@ -115,9 +116,9 @@ export function act(g: Game, move: Move) {
 }
 
 function observing(g: Game, index: number) {
-  if (g.phase !== 'feedback' || sameAudio(g) || g.results[index]?.verdict !== 'observed') return false
+  if (g.phase !== 'feedback' || waitingForGroup(g) || g.results[index]?.verdict !== 'observed') return false
   const current = g.questions[g.index]
-  return index === g.index || Boolean(current.audio && current.group && current.group === g.results[index].question.group)
+  return index === g.index || Boolean((current.audio || current.delayed) && current.group && current.group === g.results[index].question.group)
 }
 
 export function tally(g: Game, index: number, counts: number[]) {
@@ -197,6 +198,11 @@ export function seriesRounds(questions: Question[]) {
 export function sameAudio(g: Game) {
   const q = g.questions[g.index]
   return Boolean(q.audio && q.group && q.group === g.questions[g.index + 1]?.group)
+}
+
+export function waitingForGroup(g: Game) {
+  const q = g.questions[g.index]
+  return sameAudio(g) || Boolean(q.delayed && q.group && q.group === g.questions[g.index + 1]?.group)
 }
 
 export function listen(g: Game): Game {

@@ -19,6 +19,7 @@ export type Checkpoint = {
   kind: Kind
   source: ResumeSource
   fingerprint: number
+  supportVersion?: 1
   events: Event[]
   options?: PlayOptions
   order?: number[]
@@ -47,6 +48,7 @@ export function readCheckpoint(raw: string, now = Date.now()): Checkpoint | null
     throw Error('Version de sauvegarde inconnue.')
   }
   if (data.finished !== undefined && data.finished !== true) throw Error('État incompatible.')
+  if (data.supportVersion !== undefined && data.supportVersion !== 1) throw Error('Version des supports incompatible.')
   if (data.order !== undefined && (!Array.isArray(data.order) || data.order.some((i: unknown) => !Number.isInteger(i)))) {
     throw Error('Ordre incompatible.')
   }

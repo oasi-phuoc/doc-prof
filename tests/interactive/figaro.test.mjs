@@ -239,6 +239,28 @@ try {
     assert.ok(invalidQuestion({ ...q, correct: -1 }, []))
   })
 
+  await test('La correction des propriétés attend la dernière question de la figure, sans ouvrir de vote en salle', async () => {
+    const { waitingForGroup } = await load('core')
+    const { sharedQuiz, publishedSelection } = await load('room')
+    const data = questions.slice(0,3).map((q,i) => ({ ...q, group:'figure', delayed:true, origin:{ id:String(i), source:{ exerciseType:'figures-proprietes' } } }))
+    assert.throws(() => start(data,'figaro','solo'))
+    assert.throws(() => sharedQuiz('local','géométrie',data,'https://local.test'))
+    assert.equal(publishedSelection({ domain:'géométrie', ids:['figures-proprietes'] },data),undefined)
+    let game = start(data,'quiz','classe')
+    for (let i = 0; i < data.length; i++) {
+      assert.equal(waitingForGroup(game),i<2)
+      assert.equal(sameAudio(game),false)
+      game = answer(game,'reveal')
+      if (i<2) {
+        assert.equal(mark(game,0),game)
+        game = advance(game)
+      }
+    }
+    const final = tally(mark(game,0),0,[1,2,3,4])
+    assert.ok(final.results[0].review)
+    assert.deepEqual(final.results[0].counts,[1,2,3,4])
+  })
+
   await test('Écoute indivisible, quota partagé, bilan au tableau et reprise sans nouvelle écoute', async () => {
     const { checkpoint, resumeGame } = await load('checkpoint')
     const qs = questions.slice(0, 3).map((q, i) => ({
@@ -377,6 +399,9 @@ try {
     assert.throws(() => resumeGame(read, saved.slice(1)))
     assert.equal(readCheckpoint(text, source.expires), null)
     assert.throws(() => readCheckpoint(JSON.stringify({ ...source, version: 2 })))
+    assert.equal(read.supportVersion, undefined)
+    assert.deepEqual(resumeGame(readCheckpoint(JSON.stringify({ ...source, supportVersion: 1 })), saved), expected)
+    assert.throws(() => readCheckpoint(JSON.stringify({ ...source, supportVersion: 2 })))
     assert.notEqual(checkpointKey('user1'), checkpointKey('user2'))
   })
 

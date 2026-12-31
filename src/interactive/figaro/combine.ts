@@ -14,6 +14,7 @@ export type Draft = Partial<Pick<BankCopy, 'issues' | 'bank' | 'tasks'>> & {
   current?: CurrentCopy['current']
   order?: number[]
   modified?: boolean
+  legacySupport?: boolean
   authoredId?: string
   parts?: Draft[]
 }

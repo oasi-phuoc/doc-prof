@@ -1,4 +1,5 @@
-import type { ExerciseBlock } from '@/math/types'
+import type { ExerciseBlock, MathItem } from '@/math/types'
+import { mathSupport } from './math-support'
 import type { SavedFiche } from '@/fiches/recipe'
 import { distributeGrammar } from '@/fle/grammaire/questions'
 import { convertRecipe } from '../domain/convert'
@@ -75,7 +76,7 @@ function pinned(block: ExerciseBlock) {
 /** Keep the source indices, including skipped pages. Filtering before generation
  * would silently change the seeds of all subsequent activities. */
 export function copyWorksheet(access: Access, sheet: SavedFiche, seed = sheet.recipe.seed,
-  legacyRedraw = false): WorksheetCopy {
+  legacyRedraw = false, legacySupport = false): WorksheetCopy {
   if (!accessibleWorksheet(access, sheet)) throw new Error('Fiche inaccessible.')
   const recipe = structuredClone(sheet.recipe)
   if (!Number.isSafeInteger(seed)) throw Error('Tirage invalide.')
@@ -98,9 +99,13 @@ export function copyWorksheet(access: Access, sheet: SavedFiche, seed = sheet.re
   const chapter = { domain, topic: page.topic, name: labels[domain], units: [] }
   const workshops = new Map<number, Task[]>()
   const fle = new Map<number, NonNullable<ReturnType<typeof fleSheet>>>()
+  const math = new Map<string, MathItem[]>()
   const result = convertRecipe(recipe, sheet.name, (block, page, index) => {
     if (block.items.some(item => item.libreError)) return false
     const config = recipe.pages[page]
+    if (!legacySupport && ['algèbre', 'géométrie', 'tcm-csc', 'tcm-cfr'].includes(config.domain)) {
+      math.set(page + '/' + index, block.items)
+    }
     if (config.domain.startsWith('fle-')) {
       const copy = fleSheet(block, page, index, block.tcfFormModes ?? config.tcfFormModes, recipe.imageOverrides)
       if (!copy) return false
@@ -159,7 +164,11 @@ export function copyWorksheet(access: Access, sheet: SavedFiche, seed = sheet.re
       const q = adapt(item, result.corrections[item.id])
       if (typeof q === 'string') {
         issues.push({ source: [i + 1, item.source.block + 1, item.source.item + 1].join('/'), reason: q })
-      } else questions.push(q)
+      } else {
+        const items = math.get(i + '/' + item.source.block)
+        if (items) mathSupport(q, items[item.source.item])
+        questions.push(q)
+      }
     }
     if (questions.length + tasks.length === before && issues.length === start) issues.push({ source, reason: 'Support à travailler séparément.' })
   }

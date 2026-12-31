@@ -96,6 +96,24 @@ test('Chaque sous-thème FLE, chaque module de vérification EVA et chaque rubri
         const selection = { domain, topic:branch.topic, ids:[unit.id], seed:19 }
         const series = await prepareSelection(access,domain === 'logistique-eva'
           ? { ...selection, evaKinds:['verification','maths','situation'] } : selection)
+        if (domain === 'algèbre' || domain === 'géométrie') {
+          const legacy = await prepareSelection(access, selection, true)
+          const key = q => [q.origin?.source, q.choices[q.correct], q.correct]
+          assert.deepEqual(series.questions.map(key), legacy.questions.map(key), unit.id)
+          for (const q of series.questions) assert.ok(q.hint && q.explanation, unit.id + ' ' + q.prompt)
+          if (unit.id === 'figures-proprietes') {
+            assert.deepEqual(series.distribution.totals, [5, 10, 15, 20, 25])
+            assert.ok(legacy.questions.every(q => !q.delayed))
+            assert.ok(series.questions.every(q => q.group && q.delayed))
+            const first = series.questions.slice(0, 5)
+            assert.equal(new Set(first.map(q => q.prompt)).size, 5)
+            assert.equal(new Set(first.map(q => q.group)).size, 1)
+            assert.match(first[2].prompt, /paires de côtés parallèles/)
+            assert.equal(first[3].figure.type, 'circle')
+            assert.equal(first[3].choices[first[3].correct], 'Une infinité')
+            assert.ok(first[3].choices.every(text => /^(?:\d|Une infinité)$/.test(text)))
+          }
+        }
         if (domain === 'logistique-eva') {
           assert.equal(series.tasks.length, 2, unit.id)
           for (const task of series.tasks) assert.ok(task.prompt && task.model, unit.id)
@@ -211,7 +229,10 @@ test('Les deux épreuves TCM gardent leurs supports et les quatre figures de CSC
     for (const { topic, units } of topics) for (const { id } of units) {
       const series = await prepareSelection(access,{ domain, topic, ids:[id], seed:19 })
       assert.ok(series.questions.length,id)
-      for (const q of series.questions) assert.ok(q.choices[q.correct],id)
+      for (const q of series.questions) {
+        assert.ok(q.choices[q.correct],id)
+        assert.ok(q.audio || (q.hint && q.explanation), id + ' ' + q.prompt)
+      }
       if (id === 'tcm-csc-ex17') {
         assert.equal(series.questions.length,4)
         assert.equal(new Set(series.questions.map(q => q.figure.type)).size,4)

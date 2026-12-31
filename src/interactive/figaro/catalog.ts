@@ -17,6 +17,7 @@ export type Chapter = {
 export type Question = {
   clock?: ClockFace
   group?: string
+  delayed?: boolean
   audio?: string
   audioParts?: string[]
   maxListens?: number

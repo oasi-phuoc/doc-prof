@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useImperativeHandle, useRef, useState, type 
 import { Card } from './Cards'
 import { PALETTE } from '../domain/palette'
 import { mascotStyle, type MascotKind } from '../domain/mascot'
-import { act, timedOut, active, advance, answer, endOfRound, listen, sameAudio, mark, tally, moves, start, summary, threat, type Game } from './core'
+import { act, timedOut, active, advance, answer, endOfRound, listen, waitingForGroup, mark, tally, moves, start, summary, threat, type Game } from './core'
 import type { Question } from './catalog'
 import { QuizClock } from './QuizClock'
 import type { Decision, PlayOptions } from './checkpoint'
@@ -104,8 +104,8 @@ function Turn({ game: g, change, context, previous, hero, onZoom, paused }: Upda
   const asking = g.phase === 'question' || g.phase === 'hint'
   const board = g.kind === 'quiz' && g.mode === 'classe'
   const last = g.results.at(-1)
-  const waiting = sameAudio(g)
-  const group = q.audio && q.group ? g.questions.filter(item => item.group === q.group) : [q]
+  const waiting = waitingForGroup(g)
+  const group = (q.audio || q.delayed) && q.group ? g.questions.filter(item => item.group === q.group) : [q]
   const ended = !active(g) && !g.effect
   const prior = previous && context ? previous.questions.slice(0, previous.questions.indexOf(q)) : []
   const prompt = board ? 'Montrez votre carte.' : g.mode === 'classe'
@@ -116,6 +116,7 @@ function Turn({ game: g, change, context, previous, hero, onZoom, paused }: Upda
     {g.kind === 'figaro' && (ended ? <div className="fg-note">Entraînement sans combat</div> : <Arena game={g} hero={hero} />)}
     <section className="fg-panel fg-turn">
       <small>{asking ? prompt : waiting ? 'Réponse enregistrée' : 'Correction'}</small>
+      {q.delayed && <p>Exercice · Question {group.indexOf(q) + 1} sur {group.length}</p>}
       {q.audio && <div>
         <p>Écoute · Question {group.indexOf(q) + 1} sur {group.length}</p>
         <Suspense fallback={<p role="status">Chargement de l’écoute…</p>}>

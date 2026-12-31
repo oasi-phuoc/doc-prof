@@ -200,7 +200,7 @@ export async function formatInventory(access: Access, domain: Subject, topic: st
   return new Map(branch.units.map(unit => [unit.id, formatCounts(unit.id, activity)]))
 }
 
-export async function prepareSelection(access: Access, selection: Selection): Promise<BankCopy> {
+export async function prepareSelection(access: Access, selection: Selection, legacySupport = false): Promise<BankCopy> {
   const { domain, seed, ids, topic, limit } = selection
   if (!Array.isArray(ids) || !Number.isSafeInteger(seed) || seed < 0 || seed > 0xffffffff ||
     (limit !== undefined && (domain === 'logistique-pq' || !Number.isSafeInteger(limit) || limit < 1))) {
@@ -273,7 +273,8 @@ export async function prepareSelection(access: Access, selection: Selection): Pr
     const recipe: FicheRecipe = { version: 1, pages, seed: (seed ^ hash(unit.id)) >>> 0,
       institutional: {} as FicheRecipe['institutional'], evalMode: domain === 'logistique-eva',
       pointsPerQuestion: 1, libreMode: false, libreSnapshot: null }
-    const copy = copyWorksheet(access, { id: unit.id, name, domains: [domain], updatedAt: '', createdAt: '', recipe })
+    const copy = copyWorksheet(access, { id: unit.id, name, domains: [domain], updatedAt: '', createdAt: '', recipe },
+      recipe.seed, false, legacySupport)
     if (domain === 'tcf-cfr' && unit.id === 'tcf-pe-ex-2' && !copy.questions.length && !copy.tasks.length &&
       copy.source.issues.some(issue => issue.reason.includes('Aucun exercice dans la banque'))) {
       tasks.push(writingWithPictures(seed))

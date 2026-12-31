@@ -269,7 +269,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
     setShareError('')
     rejectDraw(false)
     confirmSelection(false)
-    if (next.source || next.bank || next.questions.some(q => !q.hint.trim() || !q.explanation.trim())) setKind('quiz')
+    if (next.source || next.bank || next.questions.some(q => q.audio || q.delayed || !q.hint.trim() || !q.explanation.trim())) setKind('quiz')
     setScreen('prepare')
   }
   async function verify(copy: Draft): Promise<boolean> {
@@ -332,12 +332,12 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
       const { access, currentSheet } = await import('./library')
       if ('bank' in data.source) {
         const { prepareSelection } = await import('./programmes')
-        copy = await prepareSelection(access(), data.source.bank)
+        copy = await prepareSelection(access(), data.source.bank, !data.supportVersion)
       } else {
         const { copyWorksheet } = await import('./worksheet')
         const sheet = await currentSheet(data.source.source)
         if (!sheet) { setError('La fiche a changé. Rouvre sa nouvelle version depuis la bibliothèque.'); return }
-        copy = copyWorksheet(access(), sheet, data.source.source.seed, !data.source.source.localDraw)
+        copy = copyWorksheet(access(), sheet, data.source.source.seed, !data.source.source.localDraw, !data.supportVersion)
       }
     }
     if (scope !== sessionKey()) throw Error()
@@ -350,6 +350,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
     const restored = resumeGame(data, copy.questions)
     setStorageError('')
     setLastGame(data)
+    if (!data.supportVersion) copy = { ...copy, legacySupport: true }
     setDraft(copy)
     confirmSelection(true)
     setMode(data.mode)
@@ -392,7 +393,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
   }
   const launch = (copy: Draft, instant = false) => guarded(async () => {
     if ((copy.source?.issues ?? copy.issues)?.length && !confirmed) return
-    if (!instant && kind === 'figaro' && copy.questions.some(q => q.audio || !q.hint.trim() || !q.explanation.trim())) return
+    if (!instant && kind === 'figaro' && copy.questions.some(q => q.audio || q.delayed || !q.hint.trim() || !q.explanation.trim())) return
     if (!await verify(copy)) return
     const game = start(copy.questions, instant ? 'figaro' : kind, mode)
     const settings = instant ? initialOptions : options
@@ -407,7 +408,8 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
         const previous = loadCheckpoint(storageKey)
         if (previous && !confirm(previous.finished ? 'Remplacer le dernier bilan enregistré sur cet appareil ?'
           : 'Remplacer la dernière partie enregistrée sur cet appareil ?')) return
-        const next = { ...checkpoint(source, game, settings), order: copy.order }
+        const next: Checkpoint = { ...checkpoint(source, game, settings), order: copy.order,
+          supportVersion: copy.legacySupport ? undefined : 1 }
         replaceCheckpoint(storageKey, previous, next)
         data = next
         setLastGame(next)
@@ -555,10 +557,11 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
   const count = draft?.questions.length ?? 0
   const sizes = seriesRounds(draft?.questions ?? [])
   const listening = draft?.questions.some(q => q.audio)
+  const delayed = draft?.questions.some(q => q.delayed)
   const missing = draft?.questions.findIndex(q => !q.hint.trim() || !q.explanation.trim()) ?? -1
   const issues = draft?.source?.issues ?? draft?.issues ?? []
   const pq = draft?.chapter.domain === 'logistique-pq'
-  const canShare = draft && !solo && kind === 'quiz' && !listening && !pq && !draft.questions.some(q => q.clock)
+  const canShare = draft && !solo && kind === 'quiz' && !listening && !delayed && !pq && !draft.questions.some(q => q.clock)
     && (draft.bank || draft.source || draft.origin === 'create')
   const batches = canShare ? sharedRounds(draft.questions) : []
   const saved = (copy: WorksheetCopy | BankCopy) => {
@@ -682,7 +685,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
         </>}
         {undo?.after === draft && <button onClick={() => {
           setDraft(undo.before)
-          if (undo.before.questions.some(q => q.audio || !q.hint.trim() || !q.explanation.trim())) setKind('quiz')
+          if (undo.before.questions.some(q => q.audio || q.delayed || !q.hint.trim() || !q.explanation.trim())) setKind('quiz')
           setUndo(undefined)
           setShareError('')
           confirmSelection(false)
@@ -727,7 +730,8 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
       </section>
       {count > 0 && <><h2>Comment jouer ?</h2>
       {listening && <p className="fg-note">Les questions d’écoute se jouent en quiz. La correction arrive après la dernière question du document.</p>}
-      {!listening && (draft.source || draft.bank || draft.parts || missing >= 0 || authoring) && count > 0 && <div className="fg-note">
+      {delayed && <p className="fg-note">Les réponses de cet exercice sont liées. Joue au tableau ou en solo. La correction attend la dernière question du groupe.</p>}
+      {!listening && !delayed && (draft.source || draft.bank || draft.parts || missing >= 0 || authoring) && count > 0 && <div className="fg-note">
         {missing >= 0 && <p>Pour jouer à Figaro, complète l’indice et l’explication de la question {missing + 1} ou lance le quiz.</p>}
         <details><summary>Compléter les questions pour Figaro</summary>
           {draft.questions.map((q, i) => <div key={i} className="fg-panel">
@@ -744,7 +748,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
       <div className="fg-cards">
         <button aria-pressed={kind === 'quiz'} onClick={() => setKind('quiz')}><Icon name="card" />
           <span>Quiz<small>{solo ? 'Une réponse par question.' : 'Révèle la réponse au tableau.'}</small></span></button>
-        <button disabled={listening || !sizes.length || missing >= 0} aria-pressed={kind === 'figaro'} onClick={() => setKind('figaro')}><Icon name="mascot" />
+        <button disabled={listening || delayed || !sizes.length || missing >= 0} aria-pressed={kind === 'figaro'} onClick={() => setKind('figaro')}><Icon name="mascot" />
           <span>Figaro<small>{solo ? 'Défie le dragon.' : 'Unissez vos forces contre le dragon.'}</small></span></button>
       </div>
       <details>
@@ -788,7 +792,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
       <div className="fg-row">
         <button onClick={home}>Retour</button>
         <span>{kind === 'figaro' && (count < 3 ? 'Entraînement sans combat' : 'Manches · ' + sizes.join(' + '))}</span>
-        <button className="fg-primary" disabled={!count || (pq && !draft.chapter.context?.trim()) || checking || Boolean(issues.length && !confirmed) || (kind === 'figaro' && (listening || !sizes.length || missing >= 0))} onClick={() => launch(draft)}>
+        <button className="fg-primary" disabled={!count || (pq && !draft.chapter.context?.trim()) || checking || Boolean(issues.length && !confirmed) || (kind === 'figaro' && (listening || delayed || !sizes.length || missing >= 0))} onClick={() => launch(draft)}>
           {kind === 'quiz' ? 'Lancer le quiz' : count < 3 ? 'Commencer l’entraînement' : 'Lancer Figaro'}
         </button>
       </div></>}

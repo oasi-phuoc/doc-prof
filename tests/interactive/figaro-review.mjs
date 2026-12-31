@@ -54,7 +54,7 @@ for (const mode of modes) {
       'tests/interactive/figaro-sources.test.cjs', 'tests/interactive/fiches-access.test.mjs',
       ...['api','core','local','teacher-access','transcripts'].map(name=>'tests/interactive/competition-'+name+'.test.mjs')])
   }
-  if (mode === 'classe') await browsers(5220, ['','-options','-listening','-skills','-print','-timing'])
+  if (mode === 'classe') await browsers(5220, ['','-options','-listening','-skills','-math','-print','-timing'])
   if (mode === 'bibliotheque') await browsers(5221, ['-access','-library','-current'], true)
   if (mode === 'salle') {
     await run(['tests/interactive/figaro-room-browser.mjs'])
