@@ -1,3 +1,4 @@
+import { LimitesPoste } from '../grammaire/a2/LimitesPoste'
 import { FilMetier } from '../grammaire/a2/FilMetier'
 import { JustifierEmploi } from '../grammaire/a2/JustifierEmploi'
 import { NegationStage } from '../grammaire/a2/NegationStage'
@@ -96,6 +97,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   const visuel=revision===2 && cases && !Object.keys(practice?.edits ?? {}).length
   if (visuel && cases) {
     const atelier={id,cases,draw,correction,offset,hints}
+    if (['depotA2','a2-l24'].includes(unit) && [4,7,8,16].includes(id)) return <LimitesPoste {...atelier} unit={unit}/>
     if (['creationA2','a2-l23'].includes(unit) && [4,7,8,16].includes(id)) return <FilMetier {...atelier} unit={unit}/>
     if (['candidatureA2','a2-l22'].includes(unit) && [4,7,8,16].includes(id)) return <JustifierEmploi {...atelier} unit={unit}/>
     if (['boulangerieA2','a2-l21'].includes(unit) && [4,7,8,16].includes(id)) return <NegationStage {...atelier} unit={unit}/>

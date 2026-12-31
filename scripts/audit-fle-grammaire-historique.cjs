@@ -177,6 +177,8 @@ for(const [unit,id,label,next,why] of [
   ['outilsBureau','gram-ex-f7-curriculum-t','Accorder l’adjectif avec le nouveau nom','G053','Le matériel remplace les sujets généraux de l’ancienne série.'],
   ['caractere','theorie-avoir-qualite','Avoir et le nom d’une qualité','theorie-accord-qualite','Le lexique actif contient des adjectifs.'],
   ['fle-b1-l04','b1-l04-1/1','Relier deux informations avec dont','b1-l04-1/2','Dans la première version, la réponse était toujours « dont ». Contrôler aussi la suppression de « en » et des possessifs.'],
+  ['depotA2','depotA2/1','Premier jour au dépôt','depotA2/2','Comparer les emplacements et les équipements ou signaler la limite d’une autorisation.'],
+  ['a2-l24','a2-l24/1','Échanger un horaire','a2-l24/2','Expliquer un changement de planning ou une différence entre deux horaires en une ou deux phrases.'],
   ['creationA2','creationA2/1','Présenter une création','creationA2/2','Repérer un geste dans les trois étapes de confection d’un vêtement ou d’un accessoire.'],
   ['a2-l23','a2-l23/1','Comprendre son salaire','a2-l23/2','Situer une vérification, un calcul ou une démarche dans le déroulement des opérations sur la paie.'],
   ['candidatureA2','candidatureA2/1','Envoyer son CV','candidatureA2/2','Justifier la modification du dossier ou identifier le motif du rejet d’un document.'],

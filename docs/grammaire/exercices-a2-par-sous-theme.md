@@ -969,9 +969,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Opposer deux consignes au dépôt · 50 situations
 
-- G11 · La livraison est arrivée • la signature manque (**Reliez avec « mais » dans une phrase.**) → La livraison est arrivée, mais la signature manque.
-- G12 · Le vestiaire ferme à six heures • la sortie reste ouverte (**Écrivez deux phrases avec « en revanche ».**) → Le vestiaire ferme à six heures. En revanche, la sortie reste ouverte.
-- G14 · **Deux phrases • Le chef parle français • le conducteur parle italien. Quelle différence vois-tu ? Montrez la différence. Respectez le nombre de phrases.** → Le chef parle français. En revanche, le conducteur parle italien.
+- G04 · **Comparer le matériel du dépôt** · Lisez les deux informations et choisissez le lien qui marque une différence.
+- G07 · **Préciser une limite au quai** · Complétez chaque constat. Respectez le point ou la virgule.
+- G08 · **Corriger le rapport de visite** · Le lien en gras change le sens du rapport. Rétablissez le contraste et réécrivez le texte.
+- G16 · **Signaler une difficulté au dépôt** · Utilisez mais ou en revanche sans modèle. Vérifiez le nombre de phrases.
+- G11 · Le chef montre le chemin • les apprentis se trompent de rangée (**Exprimez la différence. Une phrase.**) → Le chef montre le chemin, mais les apprentis se trompent de rangée.
+- G12 · Les chaussures sont solides • les lacets sont fragiles (**Exprimez la différence. Deux phrases.**) → Les chaussures sont solides. En revanche, les lacets sont fragiles.
+- G14 · **Une phrase • Le fourgon est vide • il dépasse la hauteur de la porte. Comment montrer le contraste ? Montrez le contraste entre les deux informations.** → Le fourgon est vide, mais il dépasse la hauteur de la porte.
 
 ### Échanger un horaire
 
@@ -979,8 +983,12 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Exprimer une réserve lors d’un échange d’horaires · 50 situations
 
-- G11 · On peut déplacer la pause • il faut respecter sa durée (**Reliez avec « mais » dans une phrase.**) → On peut déplacer la pause, mais il faut respecter sa durée.
-- G12 · Le stage finit en juin • le contrat commence en août (**Écrivez deux phrases avec « en revanche ».**) → Le stage finit en juin. En revanche, le contrat commence en août.
-- G14 · **Deux phrases • Les horaires du dépôt changent • ceux du magasin restent fixes. Quelle différence vois-tu ? Montrez la différence. Respectez le nombre de phrases.** → Les horaires du dépôt changent. En revanche, ceux du magasin restent fixes.
+- G04 · **Négocier un changement d’horaire** · Repérez ce qui change entre les deux horaires. Choisissez le lien d’opposition.
+- G07 · **Comparer les disponibilités de l’équipe** · Complétez en respectant le nombre de phrases annoncé.
+- G08 · **Revoir une demande d’échange** · Corrigez le lien en gras. Recopiez le message en gardant sa ponctuation.
+- G16 · **Expliquer une contrainte de planning** · Retrouvez le lien qui permet de présenter deux idées opposées en une ou deux phrases.
+- G11 · Les horaires changent cette semaine • les jours de congé restent fixes (**Exprimez la différence. Deux phrases.**) → Les horaires changent cette semaine. En revanche, les jours de congé restent fixes.
+- G12 · Le service de nuit me convient • il me faut un jour de repos après (**Exprimez la différence. Une phrase.**) → Le service de nuit me convient, mais il me faut un jour de repos après.
+- G14 · **Deux phrases • Vous commencez plus tard • nous finissons plus tôt. Comment montrer le contraste ? Montrez le contraste entre les deux informations.** → Vous commencez plus tard. En revanche, nous finissons plus tôt.
 
 <!-- node scripts/documenter-parcours-fle-a2.cjs --write -->

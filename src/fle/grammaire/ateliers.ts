@@ -2,6 +2,18 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  depotA2:{
+    4:['Comparer le matériel du dépôt','Lisez les deux informations et choisissez le lien qui marque une différence.'],
+    7:['Préciser une limite au quai','Complétez chaque constat. Respectez le point ou la virgule.'],
+    8:['Corriger le rapport de visite','Le lien en gras change le sens du rapport. Rétablissez le contraste et réécrivez le texte.'],
+    16:['Signaler une difficulté au dépôt','Utilisez mais ou en revanche sans modèle. Vérifiez le nombre de phrases.'],
+  },
+  'a2-l24':{
+    4:['Négocier un changement d’horaire','Repérez ce qui change entre les deux horaires. Choisissez le lien d’opposition.'],
+    7:['Comparer les disponibilités de l’équipe','Complétez en respectant le nombre de phrases annoncé.'],
+    8:['Revoir une demande d’échange','Corrigez le lien en gras. Recopiez le message en gardant sa ponctuation.'],
+    16:['Expliquer une contrainte de planning','Retrouvez le lien qui permet de présenter deux idées opposées en une ou deux phrases.'],
+  },
   creationA2:{
     4:['Repérer les étapes de couture','Suivez les flèches et retrouvez le geste demandé. Choisissez d’abord, ensuite ou enfin.'],
     7:['Présenter une création à l’atelier','Lisez les trois gestes. Complétez la phrase selon la place du geste dans la série.'],
