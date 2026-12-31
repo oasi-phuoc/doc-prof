@@ -64,3 +64,21 @@ export function Nuancier({cases,offset,correction,id,hints,draw}:Props) {
     </table>
   </>
 }
+
+export function Tenues({cases,offset,correction,id,hints,draw}:Props) {
+  const tenues=[...new Set(cases.map(c=>c.answer))]
+  return <>
+    {!offset && id!==16 && <div className="ft-model">Exemple · une chemise • blanc → Il porte une chemise blanche au bureau.</div>}
+    {(id===4 || id===7 && hints) && tenues.length>1 && <Choices words={ordered(tenues,draw)} balanced/>}
+    <table className="ft-album">
+      <thead><tr><th>Tenue</th><th>Phrase à compléter</th></tr></thead>
+      <tbody>{cases.map((c,i)=>{
+        const [sujet,fin]=c.gap.split('…')
+        return <tr key={c.id} data-case={c.id}>
+          <td><b>{offset+i+1}.</b> {c.hint}</td>
+          <td>{sujet}<div className="fle-line">{correction && <b className="fd-key">{c.answer}</b>}</div>{fin}</td>
+        </tr>
+      })}</tbody>
+    </table>
+  </>
+}

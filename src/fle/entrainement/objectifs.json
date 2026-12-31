@@ -38,7 +38,7 @@
   "outilsBureau": {"goal": "Dire avoir besoin de et élider", "changes": [["J’ai besoin de la clé.", "un écran", "J’ai besoin d’un écran."], ["Tu as besoin d’un stylo.", "Vous", "Vous avez besoin d’un stylo."]]},
   "a1-l09": {"goal": "Accorder l’adjectif avec le sujet", "changes": [["Il est nerveux.", "Elle", "Elle est nerveuse."], ["Elle est gentille.", "Elles", "Elles sont gentilles."]]},
   "entreprise": {"goal": "Former le futur proche", "changes": [["Je vais visiter le bureau.", "Nous", "Nous allons visiter le bureau."], ["Ils vont arriver.", "Tu", "Tu vas arriver."]]},
-  "a1-l10": {"goal": "Demander poliment avec vouloir", "changes": [["Je voudrais une robe.", "Nous", "Nous voudrions une robe."], ["Nous voudrions essayer.", "Je", "Je voudrais essayer."]]},
+  "a1-l10": {"goal": "Demander un article ou la permission d’essayer", "changes": [["Je voudrais une robe.", "Nous", "Nous voudrions une robe."], ["Nous voudrions essayer.", "Je", "Je voudrais essayer."]]},
   "cadeaux": {"goal": "Demander ou annoncer le prix du cadeau", "changes": [["Combien coûte le collier ?", "les bagues", "Combien coûtent les bagues ?"], ["Les montres coûtent dix francs.", "le bracelet", "Le bracelet coûte dix francs."]]},
   "couleurs": {"goal": "Accorder la couleur du vêtement", "changes": [["Le pull est blanc.", "la robe", "La robe est blanche."], ["La jupe est verte.", "les pantalons", "Les pantalons sont verts."]]},
   "accessoires": {"goal": "Montrer un accessoire aux objets trouvés", "changes": [["Ce sac est à moi.", "montre", "Cette montre est à moi."], ["Je cherche cette bague.", "lunettes", "Je cherche ces lunettes."]]},

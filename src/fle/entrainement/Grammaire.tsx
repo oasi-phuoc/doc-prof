@@ -1,4 +1,4 @@
-import { Etiquettes, Prix, Nuancier } from '../grammaire/a1/Boutique'
+import { Etiquettes, Prix, Nuancier, Tenues } from '../grammaire/a1/Boutique'
 import { BulletinMeteo } from '../grammaire/a1/BulletinMeteo'
 import { LegendesPhysiques } from '../grammaire/a1/PortraitsPhysiques'
 import { Cadrans } from '../grammaire/a1/Cadrans'
@@ -71,6 +71,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
     if ([4,7,16].includes(id)) {
       if (unit==='matieres') return <Etiquettes {...atelier}/>
       if (unit==='couleurs') return <Nuancier {...atelier}/>
+      if (unit==='tenue') return <Tenues {...atelier}/>
       if (unit==='meteo') return <BulletinMeteo {...atelier}/>
       if (unit==='portrait') return <LegendesPhysiques {...atelier}/>
       if (unit==='heureInvitation') return <Cadrans {...atelier} guide={id===4 || (id===7 && hints)}/>

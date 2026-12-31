@@ -8,6 +8,16 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  'a1-l10':{
+    4:['Demander un article ou une permission','Complétez la demande avec la forme polie du verbe indiqué.'],
+    7:['Je parle pour moi ou pour nous','Choisissez la forme polie selon la personne et le verbe.'],
+    13:['Dans la cabine d’essayage','Adressez-vous au personnel avec la personne et le verbe indiqués.'],
+  },
+  tenue:{
+    4:['Associer la tenue et la personne','Complétez la phrase avec la tenue indiquée. Observez le sujet.'],
+    7:['Que porte chaque personne ?','Utilisez porter au présent. Accordez la couleur avec le vêtement.'],
+    16:['Décrire une tenue sans modèle','Complétez chaque phrase avec porter, le nom et la couleur.'],
+  },
   accessoires:{
     4:['Au guichet des objets trouvés','Complétez avec ce, cet, cette ou ces pour montrer la personne ou l’objet.'],
     7:['Reconnaître un accessoire perdu','Écrivez le démonstratif qui convient. Observez le mot qui suit.'],

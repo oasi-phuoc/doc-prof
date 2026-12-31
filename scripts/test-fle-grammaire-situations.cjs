@@ -204,7 +204,7 @@ test('Les fiches courtes gardent leurs anciennes sélections et renouvellent les
     for (const exercise of ['text','write']) {
       const page = { exerciseType:'fle-'+id+'-'+exercise }
       const draw = generateFle(page,35).items[0].flePage.encounter
-      assert.equal(draw.selection.grammarRevision,['fle-a1-l21','fle-a1-l22','fle-a1-l24','fle-a2-l07','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
+      assert.equal(draw.selection.grammarRevision,['fle-a1-l10','fle-a1-l21','fle-a1-l22','fle-a1-l24','fle-a2-l07','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
       for (const row of draw.selection.rows) {
         assert.ok(!taken.has(row))
         taken.add(row)
@@ -390,7 +390,8 @@ test('A1 · la consigne fournit le sujet, le proche ou le repère de temps du co
     assert.ok(c.cue.includes(relative),c.id)
   }
   for (const c of cases('outilsBureau')) assert.ok(c.cue.includes('« '+c.full.split(' besoin ')[0]+' »'),c.id)
-  for (const c of cases('tenue')) assert.ok(c.cue.includes('« '+c.full.split(' ')[0]+' »'),c.id)
+  for (const c of get('grammaire/banks').situationBank('tenue',1).cases) assert.ok(c.cue.includes('« '+c.full.split(' ')[0]+' »'),c.id)
+  for (const c of cases('tenue')) assert.ok(c.cue.includes('« '+c.gap.split('…')[0].trim()+' »'),c.id)
   for (const revision of [1,2]) for (const c of get('grammaire/banks').situationBank('heureInvitation',revision).cases) assert.ok(c.cue.includes(c.source.split(' à ').at(-1)),c.id)
   for (const c of get('grammaire/banks').situationBank('saisons',1).cases) assert.ok(c.cue.includes(c.full.split(' ').at(-1)),c.id)
   for (const c of cases('saisons')) assert.ok(c.hint && c.cue.includes(c.hint) && c.cue.includes(c.full.slice(0,-c.answer.length-2)),c.id)
@@ -711,12 +712,12 @@ test('Les cadrans · lire les deux aiguilles, conserver la réponse sur les troi
   }
 })
 
-test('Portrait, jours, cadrans et météo · conserver les tirages de la première révision et les couleurs des phrases',()=>{
+test('Boutique, portrait, jours, cadrans et météo · conserver les tirages de la première révision et les couleurs des phrases',()=>{
   const {bankOf}=get('enchante/bank')
   const {situationBank}=get('grammaire/banks')
   const {grammarTokens}=get('entrainement/grammar-tokens')
   const patterns=get('entrainement/classes-grammaire.json')
-  for(const [unit,sheet] of [['meteo','a1-l24-1'],['portrait','a1-l21-1'],['dateInvitation','a1-l22-1'],['heureInvitation','a1-l22-2']]) {
+  for(const [unit,sheet] of [['a1-l10','a1-l10-1'],['meteo','a1-l24-1'],['portrait','a1-l21-1'],['dateInvitation','a1-l22-1'],['heureInvitation','a1-l22-2']]) {
     for(const revision of [1,2]) {
       const {cases}=situationBank(unit,revision)
       const fleSelection={grammarRevision:revision,rows:[4,1,6]}
@@ -820,7 +821,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   const {stepTitle}=get('dossier/parcours')
   const {exerciseTitle}=get('entrainement/titles')
   let count=0
-  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires']) {
+  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
     for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
@@ -846,7 +847,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,41)
+  assert.equal(count,47)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{
@@ -930,6 +931,48 @@ test('Objets trouvés et commandes de couleurs · banques distinctes et indices 
       assert.ok(!panel.includes('fd-key'),c.id)
       assert.ok(key.includes('>'+c.answer+'</b>'),c.id)
       if(c.hint==='bleu')assert.ok(panel.includes('/couleur-bleue.webp'))
+    }
+  }
+})
+
+test('En cabine et au vestiaire · distinguer les demandes et accorder la tenue avec le sujet et la couleur',()=>{
+  const {situationBank}=get('grammaire/banks')
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  const patterns=get('entrainement/classes-grammaire.json')
+  const phrases=new Set()
+  const indices=new Set()
+  for(const unit of ['a1-l10','tenue','accessoires','couleurs','matieres','cadeaux']) {
+    const bank=situationBanks.get(unit)
+    assert.equal(bank.revision,2)
+    assert.equal(bank.cases.length,50)
+    assert.notEqual(situationBank(unit,1).cases[0].full,bank.cases[0].full)
+    for(const c of bank.cases) {
+      assert.ok(!phrases.has(c.full),c.id)
+      phrases.add(c.full)
+      assert.ok(!indices.has(c.cue),c.id)
+      indices.add(c.cue)
+      assert.equal(patterns[c.id].length,grammarTokens(c.full,c.id).length,c.id)
+    }
+  }
+  const demandes=situationBanks.get('a1-l10').cases
+  assert.deepEqual(new Set(demandes.map(c=>c.answer)),new Set(['voudrais','pourrais','voudrions','pourrions']))
+  for(const c of demandes) {
+    assert.equal(c.answer.startsWith('pour'),c.full.endsWith('?'))
+    assert.equal(c.answer.endsWith('ions'),c.full.startsWith('Nous '))
+  }
+  const tenues=situationBanks.get('tenue').cases
+  assert.deepEqual(new Set(tenues.map(c=>c.answer.split(' ')[0])),new Set(['porte','portes','portez','portons','portent']))
+  assert.equal(new Set(tenues.map(c=>c.answer)).size,50)
+  const task={unit:'tenue',revision:2,draw:15,chapter:{exercises:[]},quantity:50,hints:false}
+  for(const id of [4,7,16]) {
+    const html=render(Grammar,{...task,id},false)
+    const key=render(Grammar,{...task,id},true)
+    assert.equal(html.includes('fd-word-choices'),id===4)
+    for(const c of tenues) {
+      const panel=html.split('data-case="'+c.id+'"')[1].split('data-case=')[0]
+      assert.ok(panel.includes(c.hint),c.id)
+      assert.ok(!panel.includes('fd-key'),c.id)
+      assert.ok(key.includes('>'+c.answer+'</b>'),c.id)
     }
   }
 })

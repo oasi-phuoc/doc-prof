@@ -187,15 +187,18 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| Essayer un vêtement | Demander poliment avec vouloir | Je voudrais et nous voudrions indiquent qui fait la demande. | La fermeture est bloquée. Au magasin • ouvrir le sac. Comment faire la demande avec « Je » ?<br>→ La fermeture est bloquée. Je voudrais ouvrir le sac, s’il vous plaît. |
+| Essayer un vêtement | Demander un article ou la permission d’essayer | Acceptez une demande polie qui respecte la personne indiquée. Avec je, dites voudrais ou pourrais. Avec nous, dites voudrions ou pourrions. | Deux personnes cherchent une tenue pour un mariage civil. Demande • une robe simple et une veste claire. Que dites-vous avec « nous » et « vouloir » ?<br>→ Nous voudrions une robe simple et une veste claire. |
 | Choisir un cadeau | Demander ou annoncer le prix du cadeau | Le cadeau commande coûte ou coûtent. Dans la question, cherchez le sujet après le verbe. | Vous cherchez un petit bijou pour un bébé. Quelle question poser pour connaître le prix de « le bracelet pour bébé » ?<br>→ Combien coûte le bracelet pour bébé ? |
 | Choisir une couleur | Accorder la couleur du vêtement | La couleur suit le nom et s’accorde avec lui. Au féminin, écrivez verte, blanche ou bleue. | Sous la pluie, son imperméable de couleur jaune attire le regard. Comment écrire la phrase avec « jaune » ?<br>→ On voit bien son imperméable jaune sous la pluie. |
 | Les accessoires | Montrer un accessoire aux objets trouvés | Vérifiez le nombre puis le genre. Devant un nom masculin singulier, dites ce sac et cet étui. | Le vendeur a une copie du reçu de votre bracelet. À quel accessoire correspond le reçu ?<br>→ Le reçu correspond à ce bracelet. |
 | Les matières | Lire une étiquette et présenter la matière avec être en | Choisissez est ou sont selon le nombre d’articles. N’ajoutez aucun article entre en et la matière. | Votre cousin veut entrer dans l’eau sans se mouiller. Étiquette • le pantalon pour la pêche, caoutchouc. Comment présenter la matière ?<br>→ Le pantalon pour la pêche est en caoutchouc. |
-| Les vêtements et les accessoires | Conjuguer porter et accorder la couleur | Porter s’accorde avec la personne et la couleur avec le vêtement. | Tenue • un sac • brun • pour faire les courses. Comment décrire la tenue avec « Vous » ?<br>→ Vous portez un sac brun pour faire les courses. |
+| Les vêtements et les accessoires | Conjuguer porter et accorder la couleur | Le verbe porter dépend de la personne. La couleur s’accorde avec le vêtement ou l’accessoire. | Les employés de l’hôtel décrivent leur uniforme. « Nous » • une cravate • bleu. Comment décrire la tenue à la réception ?<br>→ Nous portons une cravate bleue à la réception. |
 
 | Sous-thème | Activité spécifique | Consigne imprimée |
 | --- | --- | --- |
+| Essayer un vêtement | G04 · Demander un article ou une permission | Complétez la demande avec la forme polie du verbe indiqué. |
+| Essayer un vêtement | G07 · Je parle pour moi ou pour nous | Choisissez la forme polie selon la personne et le verbe. |
+| Essayer un vêtement | G13 · Dans la cabine d’essayage | Adressez-vous au personnel avec la personne et le verbe indiqués. |
 | Choisir un cadeau | G04 · Un cadeau ou plusieurs ? | Complétez la question ou la réponse avec coûte ou coûtent. |
 | Choisir un cadeau | G07 · Au comptoir des cadeaux | Complétez avec coûter au présent. Repérez le sujet avant ou après le verbe. |
 | Choisir un cadeau | G13 · Un échange sur le prix | Posez la question ou annoncez le prix avec le nom du cadeau. |
@@ -208,6 +211,9 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | Les matières | G04 · Les étiquettes de la boutique | Choisissez la forme qui correspond à la matière et au nombre de vêtements. |
 | Les matières | G07 · La composition des vêtements | Utilisez le nom de la matière. Complétez avec être et en. |
 | Les matières | G16 · Présenter un vêtement sans modèle | Écrivez la composition à partir du renseignement de chaque étiquette. |
+| Les vêtements et les accessoires | G04 · Associer la tenue et la personne | Complétez la phrase avec la tenue indiquée. Observez le sujet. |
+| Les vêtements et les accessoires | G07 · Que porte chaque personne ? | Utilisez porter au présent. Accordez la couleur avec le vêtement. |
+| Les vêtements et les accessoires | G16 · Décrire une tenue sans modèle | Complétez chaque phrase avec porter, le nom et la couleur. |
 
 ### [A1.13 · Je suis végétarien !](exercices-a1-par-sous-theme.md#a113)
 
