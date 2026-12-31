@@ -227,10 +227,10 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Rédiger les consignes pour sortir les poubelles | Disponible |
 | | | Organiser le nettoyage de l’escalier | Disponible |
 | | | Expliquer comment ouvrir la porte avec l’interphone | Disponible |
-| 2. Les qualités des voisins | Accorder une qualité et donner un conseil | Présenter un nouveau voisin à la concierge | Texte prêt |
-| | | Recommander une personne fiable pour garder les clés | Texte prêt |
-| | | Trouver un voisin patient pour aider un débutant | Texte prêt |
-| | | Composer un mot de remerciement pour une voisine serviable | Texte prêt |
+| 2. Les qualités des voisins | Accorder une qualité et donner un conseil | Présenter un nouveau voisin à la concierge | Disponible |
+| | | Recommander une personne fiable pour garder les clés | Disponible |
+| | | Trouver un voisin patient pour aider un débutant | Disponible |
+| | | Composer un mot de remerciement pour une voisine serviable | Disponible |
 | 3. Les règles de voisinage | Passer de la consigne à l’interdiction | Demander à un voisin de baisser la musique | Texte prêt |
 | | | Libérer une sortie encombrée de vélos | Texte prêt |
 | | | Établir les règles du jardin commun | Texte prêt |
