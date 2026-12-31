@@ -51,8 +51,10 @@ const firstIndex = {
   monVisage:30,
   'a1-l13':30,
   consultation:30,
+  symptomes:30,
 }
 const topics = {
+  symptomes:/symptôme|fièvre|toux|touss|éternu|mouch|frisson|gorge|nausée|fatigu|mal\b|bouton|température|gonfl|gratt|rougeur|taches rouges|tête (qui )?tourn|voix|gencive|trembl|vertige|nez|yeux|rhume|vomir/iu,
   consultation:/rendez-vous|consultation|cabinet|médecin|médical|visite|contrôle|examen|dentiste|séance|soins|clinique|hôpital/iu,
   'a1-l13':/mal\b|douleur|douloureu|maux/iu,
   monVisage:/visage|œil|yeux|nez|bouche|joue|menton|oreille|front|dent|sourcil|lèvre|cheveu|moustache|barbe|lunette|cils?/iu,
