@@ -64,8 +64,10 @@ const firstIndex = {
   lieuxVille:34,
   'a1-l16':34,
   billets:34,
+  voiture:34,
 }
 const topics = {
+  voiture:/voiture|covoiturage|parking|passager|véhicule|conductrice|conducteur|station-service|trajet|rouler|ceinture|clignotant|pneu|garage|condui|carburant|essence|volant|camionnette/iu,
   billets:/billet|ticket|abonnement|cartes? de (?:bus|transport)|aller-retour|titre de transport|valideur|cartes? journalières?|tarif|tram|métro|zone|automate|carte de dix|carte pour le mois/iu,
   'a1-l16':/train|horaire|gare|voie|quai|wagon|départ|correspondance|contrôleur|arrivée/iu,
   lieuxVille:/gare|marché|mairie|parc|piscine|bibliothèque|restaurant|pharmacie|cinéma|théâtre|hôtel|magasin|école|musée|centre|poste|banque|hôpital|stade|librairie|patinoire|gymnase|marchand|épicerie|boulangerie|jardin municipal|maison de quartier|laverie|office de tourisme/iu,
