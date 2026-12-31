@@ -60,8 +60,10 @@ const firstIndex = {
   blessures:30,
   garde:30,
   'a1-l15':34,
+  itineraire:34,
 }
 const topics = {
+  itineraire:/chemin|pied|rue|trottoir|avenue|passage|tourne|tourné|carrefour|rond-point|piéton|à gauche|à droite|tout droit|marche|sentier|direction|trajet|promenade|flèche|plan|longe|traverse|balade/iu,
   'a1-l15':/bus|transport|arrêt|trajet|tram|ligne|chauffeur|navette/iu,
   garde:/pharmac|garde|guichet|liste des gardes/iu,
   blessures:/bless|chute|tomb|cass|fracture|béquille|coup|accident|pansement|plâtre|bandage|mal au|mal à/iu,
