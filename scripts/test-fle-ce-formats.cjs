@@ -59,8 +59,10 @@ const firstIndex = {
   soins:30,
   blessures:30,
   garde:30,
+  'a1-l15':34,
 }
 const topics = {
+  'a1-l15':/bus|transport|arrêt|trajet|tram|ligne|chauffeur|navette/iu,
   garde:/pharmac|garde|guichet|liste des gardes/iu,
   blessures:/bless|chute|tomb|cass|fracture|béquille|coup|accident|pansement|plâtre|bandage|mal au|mal à/iu,
   soins:/soin|hygiène|toilette|trousse|pansement|masque|savon|shampoing|dentifrice|brosse|thermomètre|crème solaire|serviette/iu,
