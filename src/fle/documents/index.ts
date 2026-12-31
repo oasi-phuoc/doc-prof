@@ -57,6 +57,7 @@ import { monVisage } from './lectures/monVisage'
 import { douleurs } from './lectures/a1-l13'
 import { consultation } from './lectures/consultation'
 import { symptomes } from './lectures/symptomes'
+import { soignants } from './lectures/soignants'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -173,6 +174,7 @@ const supplements:Record<string,Support[]> = {
   'a1-l13': douleurs,
   consultation,
   symptomes,
+  soignants,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)
