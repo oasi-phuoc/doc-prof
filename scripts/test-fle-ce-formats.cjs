@@ -68,8 +68,10 @@ const firstIndex = {
   autocar:34,
   'a1-l17':38,
   bagages:38,
+  formalites:38,
 }
 const topics = {
+  formalites:/passeport|identité|visa|formulaire|signature|guichet|embarquement|billet|réservation|document|papiers|carte|dossier|liste des passagers|train scolaire|lettre de stage/iu,
   bagages:/bagage|valise|soute|sac|tapis|douane|enregistrement|étiquette|cabine|poussette|souvenir|contrôle/iu,
   'a1-l17':/\bvols?\b|avion|aéroport|terminal|terminaux|escale|embarquement|décoll|compagnie aérienne/iu,
   autocar:/autocars?|\bcars?\b|soute|gare routière|conductrice|chauffeur/iu,
