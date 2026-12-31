@@ -2,6 +2,18 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  candidatureA2:{
+    4:['Expliquer une correction sur le CV','Lisez le motif. Choisissez le lien qui introduit le nom ou la phrase.'],
+    7:['Justifier les choix du candidat','Reliez le fait et sa cause. Vérifiez les articles devant les noms.'],
+    8:['Rectifier un problème dans le dossier','Corrigez le lien en gras et recopiez toute la phrase sur la candidature.'],
+    16:['Expliquer les difficultés d’envoi','Complétez sans modèle. Pensez aux élisions et aux articles contractés.'],
+  },
+  'a2-l22':{
+    4:['Expliquer un imprévu à l’accueil','Lisez le motif et choisissez le lien de cause qui convient.'],
+    7:['Préciser les raisons du candidat','Reliez les informations avec parce que ou à cause de. Adaptez la forme si nécessaire.'],
+    8:['Corriger les notes de la réception','Remplacez le lien en gras et réécrivez la phrase sur la ligne.'],
+    16:['Justifier une décision à l’entretien','Indiquez la cause sans liste de réponses. Vérifiez le mot qui suit le lien.'],
+  },
   boulangerieA2:{
     4:['Vérifier les nouvelles du fournil','Lisez la situation et les paroles du collègue. Choisissez pas, plus ou jamais pour le corriger.'],
     7:['Expliquer le travail des apprentis','Rectifiez ce que dit le collègue. Regardez si le travail est terminé ou si personne ne le fait.'],

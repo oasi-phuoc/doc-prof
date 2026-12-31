@@ -895,9 +895,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Expliquer un problème lors de l’envoi du CV · 50 situations
 
-- G11 · Tu joins deux lettres. Raison • on demande des références. (**Reliez les deux idées avec parce que ou à cause de.**) → Tu joins deux lettres parce qu’on demande des références.
-- G12 · La demande reste en attente. Raison • le formulaire incomplet. (**Reliez les deux idées avec parce que ou à cause de.**) → La demande reste en attente à cause du formulaire incomplet.
-- G14 · **Les lignes bougent. La police choisie. Pourquoi ? Expliquez la raison.** → Les lignes bougent à cause de la police choisie.
+- G04 · **Expliquer une correction sur le CV** · Lisez le motif. Choisissez le lien qui introduit le nom ou la phrase.
+- G07 · **Justifier les choix du candidat** · Reliez le fait et sa cause. Vérifiez les articles devant les noms.
+- G08 · **Rectifier un problème dans le dossier** · Corrigez le lien en gras et recopiez toute la phrase sur la candidature.
+- G16 · **Expliquer les difficultés d’envoi** · Complétez sans modèle. Pensez aux élisions et aux articles contractés.
+- G11 · Les recruteurs confondent deux candidats • leurs noms identiques (**Expliquez le fait en ajoutant le lien qui convient.**) → Les recruteurs confondent deux candidats à cause de leurs noms identiques.
+- G12 · Tu modifies le nom du document • on ne sait pas à qui il appartient (**Expliquez le fait en ajoutant le lien qui convient.**) → Tu modifies le nom du document parce qu’on ne sait pas à qui il appartient.
+- G14 · **Vous mentionnez le bénévolat • cette expérience montre votre sens du contact. Comment indiquer la cause ? Reliez le fait et sa cause.** → Vous mentionnez le bénévolat parce que cette expérience montre votre sens du contact.
 
 ### Postuler à l’accueil
 
@@ -905,9 +909,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Donner la raison d’une candidature ou d’un retard · 50 situations
 
-- G11 · Je choisis ce poste. Raison • les horaires me conviennent. (**Reliez les deux idées avec parce que ou à cause de.**) → Je choisis ce poste parce que les horaires me conviennent.
-- G12 · Nous changeons de route. Raison • la course en ville. (**Reliez les deux idées avec parce que ou à cause de.**) → Nous changeons de route à cause de la course en ville.
-- G14 · **La date est fausse. Mon erreur. Pourquoi ? Expliquez la raison.** → La date est fausse à cause de mon erreur.
+- G04 · **Expliquer un imprévu à l’accueil** · Lisez le motif et choisissez le lien de cause qui convient.
+- G07 · **Préciser les raisons du candidat** · Reliez les informations avec parce que ou à cause de. Adaptez la forme si nécessaire.
+- G08 · **Corriger les notes de la réception** · Remplacez le lien en gras et réécrivez la phrase sur la ligne.
+- G16 · **Justifier une décision à l’entretien** · Indiquez la cause sans liste de réponses. Vérifiez le mot qui suit le lien.
+- G11 · Le chef raccourcit la visite • son prochain rendez-vous (**Expliquez le fait en ajoutant le lien qui convient.**) → Le chef raccourcit la visite à cause de son prochain rendez-vous.
+- G12 · Nous préparons un plan du quartier • les visiteurs cherchent souvent la gare (**Expliquez le fait en ajoutant le lien qui convient.**) → Nous préparons un plan du quartier parce que les visiteurs cherchent souvent la gare.
+- G14 · **La ligne est occupée • les appels du matin. Comment indiquer la cause ? Reliez le fait et sa cause.** → La ligne est occupée à cause des appels du matin.
 
 ## A2.23
 

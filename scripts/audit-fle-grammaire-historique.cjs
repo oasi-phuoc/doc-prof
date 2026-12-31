@@ -177,6 +177,8 @@ for(const [unit,id,label,next,why] of [
   ['outilsBureau','gram-ex-f7-curriculum-t','Accorder l’adjectif avec le nouveau nom','G053','Le matériel remplace les sujets généraux de l’ancienne série.'],
   ['caractere','theorie-avoir-qualite','Avoir et le nom d’une qualité','theorie-accord-qualite','Le lexique actif contient des adjectifs.'],
   ['fle-b1-l04','b1-l04-1/1','Relier deux informations avec dont','b1-l04-1/2','Dans la première version, la réponse était toujours « dont ». Contrôler aussi la suppression de « en » et des possessifs.'],
+  ['candidatureA2','candidatureA2/1','Envoyer son CV','candidatureA2/2','Justifier la modification du dossier ou identifier le motif du rejet d’un document.'],
+  ['a2-l22','a2-l22/1','Postuler à l’accueil','a2-l22/2','Relier la décision ou l’imprévu à sa cause en contrôlant les articles et l’élision.'],
   ['boulangerieA2','boulangerieA2/1','Le stage au fournil','boulangerieA2/2','Corriger les paroles d’un collègue sur la cuisson, la vente ou le service.'],
   ['a2-l21','a2-l21/1','Les conditions de travail','a2-l21/2','Relire les notes d’entretien et distinguer les refus, les habitudes et les activités terminées.'],
   ['pauseA2','pauseA2/1','Dire son besoin de pause','pauseA2/2','Relier les verbes selon le geste choisi pour reprendre la parole en classe ou au travail.'],
