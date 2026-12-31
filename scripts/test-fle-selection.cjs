@@ -759,7 +759,7 @@ test('FLE · les fiches de référence et les consignes correspondent aux exerci
     lesson:activity.lesson,face,correction:false,exerciseNumbers:sheets[i].fleNumbering.exercises,
   })))
   assert.equal(sheets[0].fleNumbering.title,'Vocabulaire')
-  assert.match(markup[0],/<b>Apprends<\/b> les mots\./)
+  assert.match(markup[0],/<b>Apprenez<\/b> les mots\./)
   assert.doesNotMatch(markup[0],/J’apprends les mots/)
   const explanations=markup.filter((_,i)=>faces[i].options.view==='explanation')
   assert.ok(explanations.length>1)
@@ -771,7 +771,7 @@ test('FLE · les fiches de référence et les consignes correspondent aux exerci
     const html=markup[i]
     if(face.options.view==='explanation') {
       assert.equal(title,'Les mots en situation')
-      assert.match(html,/<b>Apprends<\/b> la définition des mots\./)
+      assert.match(html,/<b>Apprenez<\/b> la définition des mots\./)
     }
     if(face.part==='theorie') assert.equal(title,'Notion de grammaire')
     if(face.part==='grammaire') assert.equal(title,'Exercice 1')
@@ -936,6 +936,56 @@ test('La bordure est désactivée par défaut et reste réglable par famille',()
     if (saved===undefined) delete global.window
     else global.window=saved
   }
+})
+
+test('FLE · espacement des doubles exercices, sans modifier les questions ou les réglages',()=>{
+  const {fitFleSheet}=get('fle/pagination')
+  const {pairs}=get('fle/entrainement/blocs')
+  const {flePadding}=get('fle/layout')
+  for (const ids of pairs) {
+    const {generate}=setup('fle-a1-l01',[21,31].includes(ids[0])?'nationalites':'identite')
+    const [sheet]=buildWorksheets(generate(ids.map(id=>({id:'vocabulaire-'+id}))),51)
+    assert.deepEqual(sheet.items.map(i=>i.flePage.dossier.session.tasks[0].id),ids)
+    const gaps=p=>p.blocks.map(b=>flePadding(b.questionPaddingPx,b.items[0].flePage.dossier))
+    for (const limit of [25,20,15,10]) {
+      const [page,...rest]=fitFleSheet(sheet,p=>Math.max(...gaps(p))<=limit)
+      assert.equal(rest.length,0)
+      assert.deepEqual(gaps(page),[limit,limit])
+      assert.deepEqual(page.fleNumbering.exercises,[1,2])
+      assert.equal(page.items,sheet.items)
+    }
+    const fixed={...sheet,blocks:[{...sheet.blocks[0],questionPaddingPx:30},sheet.blocks[1]]}
+    const [custom]=fitFleSheet(fixed,p=>gaps(p)[1]<=15)
+    assert.deepEqual(gaps(custom),[30,15])
+    const separate=fitFleSheet(sheet,p=>p.blocks.length===1)
+    assert.deepEqual(separate.map(p=>p.fleNumbering.title),['Exercice 1','Exercice 2'])
+    assert.equal(separate[1].isContinuation,true)
+    assert.equal(separate.filter(p=>!p.isContinuation).length,1)
+    assert.deepEqual(separate.flatMap(p=>p.items),sheet.items)
+    assert.deepEqual(separate.flatMap(gaps),[25,25])
+    assert.deepEqual(gaps(sheet),[25,25])
+  }
+})
+
+test('FLE · les accords et les anciennes séances en un seul bloc gardent les deux parties',()=>{
+  const {fitFleSheet}=get('fle/pagination')
+  const {generate}=setup('fle-a1-l01','metiers')
+  for (const mode of ['genre','nombre','articles']) {
+    const [sheet]=buildWorksheets(generate([{id:'accord-'+mode}]),51)
+    const [page,...rest]=fitFleSheet(sheet,p=>p.blocks[0].questionPaddingPx===15)
+    assert.equal(rest.length,0)
+    assert.equal(page.blocks[0].questionPaddingPx,15)
+    assert.equal(page.items[0].flePage.dossier.grammarBatch.length,6)
+  }
+  const [sheet]=buildWorksheets(setup('fle-a1-l01','identite').generate([{id:'vocabulaire-27'}]),51)
+  const [item]=sheet.items
+  const face=item.flePage.dossier
+  const dossier={...face,vocabularyBatch:undefined,session:{...face.session,tasks:[{id:27,batch:0},{id:28,batch:0}]}}
+  const items=[{...item,flePage:{...item.flePage,dossier}}]
+  const legacy={...sheet,items,blocks:[{...sheet.blocks[0],items}]}
+  const [single]=fitFleSheet(legacy,p=>p.blocks[0].questionPaddingPx===20)
+  assert.equal(single.items[0].flePage.dossier.session.tasks.length,2)
+  assert.equal(single.blocks[0].questionPaddingPx,20)
 })
 
 test('FLE · les cinq paires sont sélectionnables et réglables séparément',()=>{

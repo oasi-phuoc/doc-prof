@@ -542,7 +542,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
           const block=blocks[index]
           const width=widthFor(block)
           return <div key={index} style={{'--worksheet-answer-line-width':width,
-            '--fle-question-padding':flePadding(block.questionPaddingPx)+'px'} as CSSProperties}
+            '--fle-question-padding':flePadding(block.questionPaddingPx,face)+'px'} as CSSProperties}
             data-answer-line-sizing={width ? 'fixed' : undefined}>
             {index===1 && renderHeading(block.sourceBlockIndex ?? 1,'Exercice '+number?.exercises?.[1])}
             <Dossier lesson={pairedLesson} face={face} correction={mode==='answers'}/>

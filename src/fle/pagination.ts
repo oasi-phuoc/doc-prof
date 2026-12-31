@@ -7,6 +7,7 @@ import { picked } from './comprehension/questions'
 import { greetingRange } from './salutations-bank'
 import { lessonB1 } from './b1/programme'
 import { vocabulary, wordsPerPage } from './dossier/parcours'
+import { paired as pairedAgreement } from './grammaire/accords-a1'
 import { grammarPages } from './grammaire/questions'
 import { minimumQuestions } from './entrainement/plan'
 
@@ -149,34 +150,48 @@ type Fits=(candidate:WorksheetPage,offset:number)=>boolean
 // Une séance peut regrouper deux exercices dans un seul bloc. Ne les séparer
 // que si la fiche ou son corrigé déborde. Garder le tirage et les positions
 // du document source pour l’édition et pour les fiches déjà enregistrées.
-function groupedGrammar(block:WorksheetBlock) {
+function groupedTraining(block:WorksheetBlock) {
   const face=block.items[0]?.flePage?.dossier
-  return block.items.length===1 && face?.part==='grammaire' && face.options.grammarRevision &&
-    face.session && face.session.tasks.length>1 && !face.grammarBatch
+  return block.items.length===1 && (face?.part==='grammaire' || face?.part==='vocabulaire') &&
+    face.session && face.session.tasks.length>1 && !face.grammarBatch && !face.vocabularyBatch
 }
 
-function splitGrammar(block:WorksheetBlock):WorksheetBlock[] {
-  if (!groupedGrammar(block)) return [block]
+function splitTraining(block:WorksheetBlock):WorksheetBlock[] {
+  if (!groupedTraining(block)) return [block]
   const item=block.items[0], page=item.flePage!, face=page.dossier!, session=face.session!
   return session.tasks.map(task=>{
     const step={...face,session:{...session,tasks:[task]}}
-    const [{grammarBatch}]=grammarPages(step,face.unit,face.options.training?.quantity)
-    const dossier={...step,grammarBatch}
+    const dossier=step.part==='grammaire' && face.options.grammarRevision
+      ? {...step,grammarBatch:grammarPages(step,face.unit,face.options.training?.quantity)[0].grammarBatch}
+      : step
     return {...block,items:[{...item,flePage:{...page,dossier}}]}
   })
 }
 
 export function fitFleSheet(sheet:WorksheetPage,fits:Fits):WorksheetPage[] {
   const parts=sheet.blocks.map(series)
-  if ((!parts.some(p=>p.requested) && !sheet.blocks.some(groupedGrammar)) || fits(sheet,0)) return [sheet]
+  const grouped=sheet.blocks.some(groupedTraining)
+  if ((!parts.some(p=>p.requested) && !grouped) || fits(sheet,0)) return [sheet]
+  // Essayer d’abord de garder les deux consignes et toutes les réponses ensemble.
+  // Seule la copie destinée au rendu change. Les réglages manuels restent prioritaires.
+  const paired=sheet.blocks.length===2 && sheet.blocks.every(b=>b.items[0]?.flePage?.dossier?.options.training?.sequence)
+  const face=sheet.items[0]?.flePage?.dossier
+  const accord=face?.accordA1 ?? face?.options.accordA1
+  if ((paired || grouped || accord && pairedAgreement(accord)) && sheet.blocks.some(b=>b.questionPaddingPx==null)) {
+    for (const questionPaddingPx of [20,15,10]) {
+      const blocks=sheet.blocks.map(b=>b.questionPaddingPx==null ? {...b,questionPaddingPx} : b)
+      const compact={...sheet,blocks}
+      if (fits(compact,0)) return [compact]
+    }
+  }
   const pages:WorksheetPage[]=[]
-  const blocks=sheet.blocks.flatMap(splitGrammar)
+  const blocks=sheet.blocks.flatMap(splitTraining)
   // Si deux exercices ne tiennent plus ensemble, chacun garde son numéro
   // et son bloc source pour les commandes d’édition et de rafraîchissement.
   if (blocks.length>1) {
     blocks.forEach((block,i)=>{
       const number=sheet.fleNumbering?.exercises?.[i]
-      const single={...sheet,blocks:[block],items:block.items,
+      const single={...sheet,isContinuation:i>0 || sheet.isContinuation,blocks:[block],items:block.items,
         fleNumbering:number ? {title:'Exercice '+number,exercises:[number]} : sheet.fleNumbering}
       pages.push(...fitFleSheet(single,(p,n)=>fits(p,pages.length+n)))
     })

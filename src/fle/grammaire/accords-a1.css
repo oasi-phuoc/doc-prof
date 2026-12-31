@@ -7,7 +7,7 @@
 .fa-agreement tr, .fa-items section, .fa-transform { break-inside:avoid; }
 .fa-paired { display:grid; gap:6mm; font-size:13pt; }
 .fa-paired .fle-instruction { margin:0 0 2mm; }
-.fa-transform { display:grid; grid-template-columns:7mm minmax(0,43%) 1fr; align-items:end; gap:2mm; padding:1.6mm 0; }
+.fa-transform { display:grid; grid-template-columns:7mm minmax(0,43%) 1fr; align-items:end; gap:2mm; padding-bottom:var(--fle-question-padding,12px); }
 .fa-transform .fle-line { display:flex; align-items:end; height:auto; min-height:10mm; }
 .fa-items { display:grid; gap:4mm; font-size:14pt; }
 .fa-items section { display:grid; grid-template-columns:8mm 1fr; align-items:baseline; gap:2mm; min-height:11mm; }
