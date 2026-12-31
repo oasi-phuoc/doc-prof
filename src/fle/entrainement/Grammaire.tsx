@@ -1,3 +1,4 @@
+import { Destinataire } from '../grammaire/a2/Destinataire'
 import { AteliersArts } from '../grammaire/a2/AteliersArts'
 import { ServiceMidi } from '../grammaire/a2/ServiceMidi'
 import { Permanence } from '../grammaire/a2/Permanence'
@@ -87,6 +88,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   const visuel=revision===2 && cases && !Object.keys(practice?.edits ?? {}).length
   if (visuel && cases) {
     const atelier={id,cases,draw,correction,offset,hints}
+    if (['saladeA2','a2-l13'].includes(unit) && [4,7,8,16].includes(id)) return <Destinataire {...atelier} unit={unit}/>
     if (['poterieA2','a2-l12'].includes(unit) && [4,7,8,16].includes(id)) return <AteliersArts {...atelier} unit={unit}/>
     if (['menuVegetarienA2','a2-l11'].includes(unit) && [4,7,8,16].includes(id)) return <ServiceMidi {...atelier} unit={unit}/>
     if (['collecteA2','a2-l10'].includes(unit) && [4,7,8,16].includes(id)) return <Permanence {...atelier} unit={unit}/>

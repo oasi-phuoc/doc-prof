@@ -570,9 +570,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Remplacer la personne à qui on donne quelque chose · 50 situations
 
-- G11 · On fait une place à mon ami. (**Remplacez « à mon ami » par un pronom.**) → On lui fait une place.
-- G12 · Nous offrons des biscuits à mes parents. (**Remplacez « à mes parents » par un pronom.**) → Nous leur offrons des biscuits.
-- G14 · **On verse de l’eau aux collègues. Comment reprendre le destinataire ? Répondez avec lui ou leur.** → On leur verse de l’eau.
+- G04 · **Identifier le destinataire en cuisine** · À qui va le plat ou l’outil ? Choisissez le pronom qui désigne cette personne ou ce groupe.
+- G07 · **Partager le matériel du repas** · Complétez avec lui ou leur. Comptez les personnes qui reçoivent quelque chose.
+- G08 · **Rectifier le partage des ingrédients** · Le pronom en gras désigne le mauvais nombre de personnes. Corrigez-le et recopiez la phrase.
+- G16 · **Transmettre les demandes des cuisiniers** · Retrouvez sans modèle le pronom qui remplace le destinataire.
+- G11 · Vous achetez du poivre en grains à votre amie. (**Remplacez « à votre amie » par un pronom.**) → Vous lui achetez du poivre en grains.
+- G12 · Le vendeur présente trois huiles différentes aux clientes. (**Remplacez « aux clientes » par un pronom.**) → Le vendeur leur présente trois huiles différentes.
+- G14 · **La pâtissière montre le zeste de citron aux apprentis. Comment éviter de répéter « aux apprentis » ? Reformulez la phrase avec lui ou leur.** → La pâtissière leur montre le zeste de citron.
 
 ### Une sortie au calme
 
@@ -580,9 +584,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Choisir lui ou leur pour proposer une activité · 50 situations
 
-- G11 · Nous racontons notre sortie à mon ami. (**Remplacez « à mon ami » par un pronom.**) → Nous lui racontons notre sortie.
-- G12 · Je lis les horaires à mes parents. (**Remplacez « à mes parents » par un pronom.**) → Je leur lis les horaires.
-- G14 · **Il parle du sentier facile aux collègues. Comment reprendre le destinataire ? Répondez avec lui ou leur.** → Il leur parle du sentier facile.
+- G04 · **Choisir à qui proposer une sortie** · Repérez la personne ou le groupe invité. Choisissez le pronom qui convient.
+- G07 · **Parler des activités proposées** · Complétez avec lui ou leur pour éviter de répéter le nom des personnes.
+- G08 · **Corriger les propositions du club** · Vérifiez à qui s’adresse la proposition. Corrigez le pronom en gras et recopiez la phrase.
+- G16 · **Raconter les échanges du club** · Écrivez le pronom qui désigne la personne ou le groupe sans répéter son nom.
+- G11 · La commune prête une parcelle de jardin aux habitants. (**Remplacez « aux habitants » par un pronom.**) → La commune leur prête une parcelle de jardin.
+- G12 · Je donne mes partitions de piano à mon professeur. (**Remplacez « à mon professeur » par un pronom.**) → Je lui donne mes partitions de piano.
+- G14 · **Je montre une photo de mon premier violon à mes enfants. Comment éviter de répéter « à mes enfants » ? Reformulez la phrase avec lui ou leur.** → Je leur montre une photo de mon premier violon.
 
 ## A2.14
 

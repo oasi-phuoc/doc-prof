@@ -2,6 +2,18 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  saladeA2:{
+    4:['Identifier le destinataire en cuisine','À qui va le plat ou l’outil ? Choisissez le pronom qui désigne cette personne ou ce groupe.'],
+    7:['Partager le matériel du repas','Complétez avec lui ou leur. Comptez les personnes qui reçoivent quelque chose.'],
+    8:['Rectifier le partage des ingrédients','Le pronom en gras désigne le mauvais nombre de personnes. Corrigez-le et recopiez la phrase.'],
+    16:['Transmettre les demandes des cuisiniers','Retrouvez sans modèle le pronom qui remplace le destinataire.'],
+  },
+  'a2-l13':{
+    4:['Choisir à qui proposer une sortie','Repérez la personne ou le groupe invité. Choisissez le pronom qui convient.'],
+    7:['Parler des activités proposées','Complétez avec lui ou leur pour éviter de répéter le nom des personnes.'],
+    8:['Corriger les propositions du club','Vérifiez à qui s’adresse la proposition. Corrigez le pronom en gras et recopiez la phrase.'],
+    16:['Raconter les échanges du club','Écrivez le pronom qui désigne la personne ou le groupe sans répéter son nom.'],
+  },
   poterieA2:{
     4:['Désigner les objets de la poterie','Lisez la question. Choisissez le pronom qui remplace l’objet dans la réponse.'],
     7:['Expliquer chaque geste du potier','Complétez les réponses avec le, la, l’ ou les. Vérifiez le début du verbe.'],
