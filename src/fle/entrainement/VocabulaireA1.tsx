@@ -1,3 +1,4 @@
+import { familyPicture, FamilyPicture } from '../dossier/FamilyPictures'
 import { AnswerBox } from '@/fle/AnswerBox'
 import { familyWords } from './famille'
 import { vocabularyPractice, storyPractice, sentenceOf, type ExerciseCard } from './practice'
@@ -11,10 +12,6 @@ import { cloze, example } from './textes'
 import { letter } from './plan'
 import { mix } from './Exercices'
 import './vocabulaire-a1.css'
-
-function picture(c:Card) {
-  return <img src={c.image} alt=""/>
-}
 
 function Pieces({parts}:{parts:string[]}) {
   return <span className="va-puzzle">{parts.map((part,i)=>
@@ -79,6 +76,10 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
   const other = mix(rows,draw+171)
   const key = (s:string)=>correction ? <b className="fd-key">{s}</b> : null
   const family=['a1-l02','etatCivil','parente'].includes(face.unit)
+  function picture(c:Card, hint=true) {
+    const visual = familyPicture(face.unit,c)
+    return visual ? <FamilyPicture picture={visual} hint={hint}/> : <img src={c.image} alt=""/>
+  }
   const labelOf=(c:Card)=>familyWords.has(c.word) && c.word.includes(' / ') ? c.word : c.label
   if (id===50) return <Review unit={face.unit}/>
   if (id===51) return <div className="va-situations">{rows.map(({word,custom},i)=>{
@@ -101,6 +102,7 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
         bank[i]=labels[i]
       })
     }
+    const byImage = new Map(cards.map(c=>[c.image,c]))
     const start=face.vocabularyBatch?.offset??0
     const end=start+(face.vocabularyBatch?.length??answers.length)
     return <div className="va-story">
@@ -112,14 +114,14 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
       {paragraphs.map(lines=>lines.filter(g=>g.index>=start && g.index<end)).map((lines,i)=>lines.length>0 && <p key={i}>{i===1 && lines[0]===paragraphs[1][0] && transition && <>{transition} </>}{lines.map(({before,after,index,image},j)=>
         <span key={j}>{before}<span className="va-gap">
           <strong>({index+1})</strong>
-          {image && <img src={image} alt=""/>}
+          {image && (family && byImage.has(image) ? picture(byImage.get(image)!,false) : <img src={image} alt=""/>)}
           <span className="fle-blank">{key(answers[index])}</span>
         </span>{after} </span>)}</p>)}
       {end>=answers.length && <p>{ending}</p>}
     </div>
   }
   if (id===5) return <div className="va-copy">{rows.map((c,i)=><div key={i}>
-    {picture(c)}<span>{num(i)} {labelOf(c)}</span><span className="va-write">{key(labelOf(c))}</span>
+    {picture(c,false)}<span>{num(i)} {labelOf(c)}</span><span className="va-write">{key(labelOf(c))}</span>
   </div>)}</div>
   if (id===9) return <>
     {correction && <p className="va-bank"><b>À dicter</b>　{other.map((c,i)=>letter(i)+'. '+c.label).join('　')}</p>}
@@ -174,7 +176,7 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
           <span>{id===33 ? c.singular : c.plural}</span>
           <span className="va-write">{key(id===33 ? c.plural : c.singular)}</span>
         </>
-        case 36: return <>{help!=='autonome' && c.image && <img src={c.image} alt=""/>}
+        case 36: return <>{help!=='autonome' && c.image && picture(c,false)}
           <span>{phrase.split('~')[0]}{key(custom?.[1]??bare) ?? <span className="fle-blank"/>}{phrase.split('~')[1]}
             {family && !custom && ['fils','enfant','ami','copain','petit ami'].includes(bare) &&
               <small> ({bare.replaceAll(' ','').length} lettres)</small>}</span></>

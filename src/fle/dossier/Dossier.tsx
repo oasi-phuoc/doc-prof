@@ -146,7 +146,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
         grammar={objectives.get(unit)?.goal ?? grammar} phrases={phrases}/>
       case 'lexique': return <Lexicon face={face} words={words} lexiconHeading={lexiconHeading}/>
       case 'vocabulaire':
-        if (face.practice && (face.adapted || (draw && lesson.level !== 'A2'))) return <SelectedPractice range={face.vocabularyBatch} words={words}
+        if (face.practice && (face.adapted || (draw && lesson.level !== 'A2'))) return <SelectedPractice unit={unit} range={face.vocabularyBatch} words={words}
           quiz={face.practice === 'task'} draw={draw} correction={correction}/>
         if (face.application) {
           if (isInvitationUnit(face.application)) return <InvitationTask unit={face.application} correction={correction}/>
@@ -160,7 +160,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
           </>
         }
         return !face.practice && list.length ? <>
-          <WordCards range={face.vocabularyBatch} list={list} words={words} draw={draw} exercise correction={correction}/>
+          <WordCards unit={unit} range={face.vocabularyBatch} list={list} words={words} draw={draw} exercise correction={correction}/>
       </> : <>
         <p className="fle-instruction"><b>Lisez</b> chaque phrase et <b>écrivez</b> votre réponse.</p>
         <Questions rows={ordered(first!.practice, draw)} correction={correction}/>

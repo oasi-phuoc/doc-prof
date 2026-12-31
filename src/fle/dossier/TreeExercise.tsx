@@ -1,4 +1,5 @@
 import { Consigne } from '../entrainement/Consigne'
+import { babyPortrait } from './FamilyPictures'
 import { FamilyDiagram } from './FamilyTree'
 import { treeQuestions } from './tree-reading'
 import type { Face, Word } from './parcours'
@@ -11,7 +12,7 @@ export function TreeExercise({face,words,correction}:{face:Face,words:Word[],cor
   const seed=options.draw ?? 0
   const pool=treeQuestions(unit,words,kind)
   const rows=ordered(pool,seed).slice(0,Math.min(6,Math.max(1,options.practiceQuantity ?? 5)))
-  const baby=rows.some(r=>r.word==='le bébé') && words.find(w=>w.word==='le bébé')?.image
+  const baby=rows.some(r=>r.word==='le bébé') && babyPortrait(words)
   const sponsors=rows.some(r=>r.word==='le parrain' || r.word==='la marraine')
   const choices=ordered(rows,seed+137)
   if (choices.length>1 && choices.every((row,i)=>row===rows[i])) choices.push(choices.shift()!)

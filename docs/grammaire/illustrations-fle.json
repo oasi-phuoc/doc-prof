@@ -278,6 +278,12 @@
       "sha256WebP": "91f88db756e104c73f0845a94c616b2926f09cd16218ed6cedbad336418322de"
     }
   },
+  "familleA1": {
+    "claire": "95316f3865dedb86b172a16e80fb4ed214ab16c58a59ba7a57a3d51bc0888fbf",
+    "enfant-duo": "a28ea42d8666ce5339371264dcd0bbcf3789ae7fbf92ae16a5c5b3c8b99d6abd",
+    "mila-bebe": "111c6d32fb1ea2d591707500bcc4fc70e4739779326d650e8a74f4b1386232b7",
+    "mila-enfant": "809df2b885274079af6954cf997eed4f962468e08e0dfd4c429f156a1206b23d"
+  },
   "vocabulaireA1": {
     "amis": "d37a57d4aa0042403aa901f8fae52dac82f02a7067b2824140017f477b5ff296",
     "beau-frere": "70a911d0212a84d4fa90ccd97b0fc221c92369a68e8fd065b36b76375be4932c",

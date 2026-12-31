@@ -4,13 +4,13 @@ import { CarteSuisse } from '../vocabulaire/CarteSuisse'
 import { GroupQr } from '../vocabulaire/AudioGroupe'
 import { definitionsPerPage, wordsPerPage, type Face, type Word } from './parcours'
 import { lexiconOrder, ordered } from './worksheet'
+import { babyPortrait, familyPicture, FamilyPicture } from './FamilyPictures'
 import { FamilyTree } from './FamilyTree'
 import { WordCards } from './WordCards'
 
 export function Lexicon({face,words,lexiconHeading}:{face:Face; words:Word[]; lexiconHeading?:React.ReactNode}) {
   const {unit,index,options} = face
-  if (face.tree) return <FamilyTree extended={unit==='parente'} heading={lexiconHeading}
-    baby={words.find(w=>w.word==='le bébé')?.image}/>
+  if (face.tree) return <FamilyTree extended={unit==='parente'} heading={lexiconHeading} baby={babyPortrait(words)}/>
   const recorded = words.filter(w => w.audio).length
   const {draw} = options
   const size = options.view==='explanation' && !options.step ? definitionsPerPage : wordsPerPage
@@ -24,11 +24,14 @@ export function Lexicon({face,words,lexiconHeading}:{face:Face; words:Word[]; le
   </>
   return options.view === 'explanation' ? <>
     <p><b>Apprenez</b> la définition des mots.</p>
-    <div className="fd-definitions">{ordered(list,draw).map(describe).map(card=><section key={card.word}>
-      {card.image ? <img src={card.image} alt=""/> : <span/>}
-      <h3>{card.literal ? card.word : libelleMot(card.word)}{card.feminine && <><br/>{card.feminine}</>}</h3>
-      <p>{definition(card)}</p>
-    </section>)}</div>
+    <div className="fd-definitions">{ordered(list,draw).map(describe).map(card=>{
+      const picture = familyPicture(unit,card)
+      return <section key={card.word}>
+        {picture ? <FamilyPicture picture={picture}/> : card.image ? <img src={card.image} alt=""/> : <span/>}
+        <h3>{card.literal ? card.word : libelleMot(card.word)}{card.feminine && <><br/>{card.feminine}</>}</h3>
+        <p>{definition(card)}</p>
+      </section>
+    })}</div>
   </> : face.map || (!list.length && unit === 'nationalites') ? <>
     <CarteSuisse className="fd-map"/>
     <div className="fd-table">{[['la Suisse','Je viens de Suisse.'],['la France','Je viens de France.'],['l’Allemagne','Je viens d’Allemagne.'],
@@ -42,6 +45,6 @@ export function Lexicon({face,words,lexiconHeading}:{face:Face; words:Word[]; le
         <small> · Audio pour {recorded} mots sur {words.length}</small>}</p>
       {index === 0 && <GroupQr unit={unit} words={lexiconOrder(words,options)}/>}
     </div>
-    <WordCards list={list} words={words} draw={draw}/>
+    <WordCards unit={unit} list={list} words={words} draw={draw}/>
   </>
 }

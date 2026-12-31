@@ -1,15 +1,8 @@
 import type { ReactNode } from 'react'
-import { portrait, portraits, type Person } from '../vocabulaire/famille'
-import { entourage, guestImage } from '../vocabulaire/famille-cartes'
+import { member, type FamilyMember } from './FamilyPictures'
 import './family-tree.css'
 
-const imageFolder = '/lib/images/grammaire/fle/vocabulaire/'
-const guests = {
-  emma: [entourage.emma[0], guestImage('emma')], paul: [entourage.paul[0], guestImage('paul')],
-  ali: ['Ali', imageFolder+'cousin.webp'], eva: ['Eva', imageFolder+'cousine.webp'],
-} as const
-
-type Member = [id: Person | keyof typeof guests, x: number, relation: string]
+type Member = [id: FamilyMember, x: number, relation: string]
 type Branch = { row: Member[], lines?: string }
 const close: Branch[] = [
   { row:[['jean',25,'mon grand-père'],['rosa',50,'ma grand-mère']], lines:'M25 0 V4 H50 V0 M37.5 4 V12' },
@@ -27,7 +20,7 @@ const extendedFamily: Branch[] = [
 function Generation({ row,lines,exercise }: Branch & {exercise:boolean}) {
   return <div>
     <div className="ft-generation">{row.map(([id,x,relation]) => {
-      const [name,src] = id==='emma' || id==='paul' || id==='ali' || id==='eva' ? guests[id] : [portraits[id],portrait(id)]
+      const [name,src] = member(id)
       return <figure key={id} style={{left:x+'%'}} data-person={id}>
         <img src={src} alt=""/><figcaption><b>{name}</b>{!exercise && <span>{relation}</span>}</figcaption>
       </figure>
@@ -38,10 +31,24 @@ function Generation({ row,lines,exercise }: Branch & {exercise:boolean}) {
   </div>
 }
 
+// Claire ne fait pas partie de l’arbre muet utilisé dans les exercices.
+const withClaire: Branch[] = [
+  { row:[...extendedFamily[0].row,['claire',85,'mère de Paul']], lines:extendedFamily[0].lines+' M85 0 V12' },
+  ...extendedFamily.slice(1),
+]
+
 export function FamilyDiagram({extended,exercise=false}:{extended:boolean,exercise?:boolean}) {
   return <div className="ft-diagram" role="group" aria-label="Les liens de famille de Mila">
-      {(extended ? extendedFamily : close).map(branch=><Generation exercise={exercise} key={branch.row[0][0]} {...branch}/>)}
+      {(extended ? (exercise ? extendedFamily : withClaire) : close).map(branch=><Generation exercise={exercise} key={branch.row[0][0]} {...branch}/>)}
     </div>
+}
+
+function Voice({id,role,children}:{id:FamilyMember,role:string,children:ReactNode}) {
+  const [name,src] = member(id)
+  return <section className="ft-voice">
+    <h3><img src={src} alt=""/><span>{name}<small>{role}</small></span></h3>
+    {children}
+  </section>
 }
 
 export function FamilyTree({extended,heading,baby}:{extended:boolean,heading?:ReactNode,baby?:string}) {
@@ -51,30 +58,43 @@ export function FamilyTree({extended,heading,baby}:{extended:boolean,heading?:Re
     <p>« Je m’appelle <b>Mila</b>. Voici mon arbre généalogique. »</p>
     <FamilyDiagram extended={extended}/>
     {extended ? <>
-      <section><h3>Mila et sa tante Emma</h3>
-        <p>Nina et Emma sont sœurs. Emma est la <b>tante</b> de Mila. Paul est son <b>oncle</b>.</p>
-        <p>Pour Emma, Mila est sa <b>nièce</b> et Léo est son <b>neveu</b>.</p>
-        <p>Ali et Eva sont les enfants d’Emma et de Paul. Ce sont les <b>cousins</b> de Mila.</p>
+      <div className="ft-voices">
+        <Voice id="jean" role="Père d’Emma">
+          <p>Emma est ma <b>fille</b>.</p>
+          <p>Paul est son mari.</p>
+          <p>Paul est mon <b>gendre</b>.</p>
+        </Voice>
+        <Voice id="claire" role="Mère de Paul">
+          <p>Paul est mon <b>fils</b>.</p>
+          <p>Emma est sa femme.</p>
+          <p>Emma est ma <b>belle-fille</b>.</p>
+        </Voice>
+      </div>
+      <section><h3>Paul présente sa belle-famille</h3>
+        <p>Jean est mon <b>beau-père</b>. Rosa est ma <b>belle-mère</b>.</p>
+        <p>Nina est la sœur d’Emma. C’est ma <b>belle-sœur</b>. Je suis son <b>beau-frère</b>.</p>
       </section>
-      <section><h3>La belle-famille de Paul</h3>
-        <p>Paul est marié à Emma. Il est le <b>beau-frère</b> de Nina. Nina est sa <b>belle-sœur</b>.</p>
-        <p>Jean est le <b>beau-père</b> de Paul. Rosa est sa <b>belle-mère</b>.</p>
-        <p>Paul est le <b>gendre</b> de Jean et Rosa. Pour les parents de Paul, Emma est leur <b>belle-fille</b>.</p>
-      </section>
-      <section><h3>Mila présente son parrain et sa marraine</h3>
-        <p>« À ma naissance, mes parents ont choisi Paul comme <b>parrain</b> et Emma comme <b>marraine</b>. Ils m’aident à grandir. »</p>
+      <section><h3>Emma parle de la famille de Nina</h3>
+        <p>Léo est mon <b>neveu</b>. Mila et Inès sont mes <b>nièces</b>.</p>
+        <p>Je suis aussi la <b>marraine</b> de Mila. Paul est son <b>parrain</b>.</p>
       </section>
     </> : <>
-      <section><h3>Les parents et les enfants</h3>
-        <p>Nina et Marc sont les <b>parents</b> de Léo, de Mila et d’Inès.</p>
-        <p>Léo est le <b>fils</b> de Nina et de Marc. Mila et Inès sont les <b>filles</b> de Nina et de Marc.</p>
-        <p>Mila est la <b>sœur</b> de Léo. Léo est le <b>frère</b> de Mila.</p>
-        {baby && <p className="ft-baby"><img src={baby} alt=""/><b>un bébé</b> · Ici, Mila a trois mois.</p>}
-      </section>
-      <section><h3>Les grands-parents et les petits-enfants</h3>
-        <p>Jean et Rosa sont les parents de Nina. Ils sont les <b>grands-parents</b> de Mila.</p>
-        <p>Léo est le <b>petit-fils</b> de Rosa. Mila est la <b>petite-fille</b> de Jean.</p>
-        <p>Léo, Mila et Inès sont les <b>petits-enfants</b> de Jean et de Rosa.</p>
+      <div className="ft-voices">
+        <Voice id="nina" role="Mère de Mila">
+          <p>Léo est mon <b>fils</b>.</p>
+          <p>Mila est ma <b>fille</b>.</p>
+          <p>Léo, Mila et Inès<br/>sont mes <b>enfants</b>.</p>
+        </Voice>
+        <Voice id="jean" role="Grand-père de Mila">
+          <p>Léo est mon <b>petit-fils</b>.</p>
+          <p>Mila est ma <b>petite-fille</b>.</p>
+          <p>Léo, Mila et Inès<br/>sont mes <b>petits-enfants</b>.</p>
+        </Voice>
+      </div>
+      <section><h3>Mila présente sa famille</h3>
+        <p>Nina et Marc sont mes <b>parents</b>.</p>
+        <p>Jean et Rosa sont les parents de ma mère. Ce sont mes <b>grands-parents</b>.</p>
+        {baby && <p className="ft-baby"><img src={baby} alt=""/><span>Ici, j’ai 3 mois. Je suis <b>un bébé</b>.</span></p>}
       </section>
     </>}
   </div>
