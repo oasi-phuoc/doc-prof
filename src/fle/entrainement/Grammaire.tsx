@@ -1,3 +1,4 @@
+import { BulletinMeteo } from '../grammaire/a1/BulletinMeteo'
 import { LegendesPhysiques } from '../grammaire/a1/PortraitsPhysiques'
 import { Cadrans } from '../grammaire/a1/Cadrans'
 import { ClasserProches, PresenterProches, CorrigerProches } from '../grammaire/a1/Album'
@@ -62,6 +63,9 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   // Les anciennes fiches personnalisées peuvent contenir une autre forme de phrase.
   // Ne jamais déduire un nom ou un article en ignorant une modification.
   const original=famille && bank && !Object.keys(practice?.edits ?? {}).length
+  if (unit==='meteo' && revision===2 && cases && [4,7,16].includes(id) &&
+      !Object.keys(practice?.edits ?? {}).length) return <BulletinMeteo id={id} cases={cases} draw={draw}
+        correction={correction} offset={offset} hints={hints}/>
   if (unit==='portrait' && revision===2 && cases && [4,7,16].includes(id) &&
       !Object.keys(practice?.edits ?? {}).length) return <LegendesPhysiques id={id} cases={cases} draw={draw}
         correction={correction} offset={offset} hints={hints}/>

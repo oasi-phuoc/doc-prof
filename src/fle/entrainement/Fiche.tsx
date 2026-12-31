@@ -32,7 +32,11 @@ export function TrainingPage({face, correction, chapter, words, exerciseNumbers}
         [4,7,16].includes(id) && !Object.keys(face.options.practice?.edits ?? {}).length
       const portrait = grammar && face.unit==='portrait' && face.options.grammarRevision===2 &&
         [4,7,16].includes(id) && !Object.keys(face.options.practice?.edits ?? {}).length
-      const consigne = portrait ? id===4 ? 'Écrivez le verbe conjugué dans la bonne colonne.'
+      const bulletin = grammar && face.unit==='meteo' && face.options.grammarRevision===2 &&
+        [4,7,16].includes(id) && !Object.keys(face.options.practice?.edits ?? {}).length
+      const consigne = bulletin ? id===4 ? 'Choisissez une formule pour chaque bulletin. Une formule peut servir plusieurs fois.'
+        : 'Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
+        : portrait ? id===4 ? 'Écrivez le verbe conjugué dans la bonne colonne.'
         : 'Écrivez chaque légende avec être ou avoir au présent.'
         : cadran ? 'Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
         : grammar && face.options.grammarRevision && !personnalise

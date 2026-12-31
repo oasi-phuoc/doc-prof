@@ -241,7 +241,7 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| Quel temps fait-il ? | Distinguer il fait et il y a | Le phénomène annoncé détermine le choix entre il fait et il y a. | Bulletin • lourd avant la pluie. Que dit la radio ?<br>→ Il fait lourd avant la pluie. |
+| Quel temps fait-il ? | Annoncer le temps dans un bulletin météo | Distinguez il fait beau, il y a du soleil, le ciel est couvert et les verbes il neige ou il pleut. | Les voiliers avancent bien au port de Neuchâtel. Que dites-vous aux élèves qui attendent du vent ?<br>→ Au port de Neuchâtel, il y a du vent. |
 
 ### [A1.23 · Les activités sportives](exercices-a1-par-sous-theme.md#a123)
 

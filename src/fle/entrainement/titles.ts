@@ -32,6 +32,8 @@ const identityTitles:Record<number,string> = {
 export function exerciseTitle(subject:Training['subject'],id:number,unit?:string) {
   if (subject==='grammaire') {
     if (unit==='identite' && identityTitles[id]) return identityTitles[id]
+    if (unit==='meteo' && [4,7,16].includes(id))
+      return id===4 ? 'Associer les formules météo' : id===7 ? 'Compléter les bulletins' : 'Annoncer le temps sans aide'
     if (unit==='portrait' && [4,7,16].includes(id))
       return id===4 ? 'Classer les détails du portrait' : id===7 ? 'Écrire les légendes' : 'Décrire une personne sans aide'
     if (unit==='heureInvitation' && [4,7,16].includes(id))

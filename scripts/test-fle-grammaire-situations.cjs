@@ -204,7 +204,7 @@ test('Les fiches courtes gardent leurs anciennes sélections et renouvellent les
     for (const exercise of ['text','write']) {
       const page = { exerciseType:'fle-'+id+'-'+exercise }
       const draw = generateFle(page,35).items[0].flePage.encounter
-      assert.equal(draw.selection.grammarRevision,['fle-a1-l21','fle-a1-l22','fle-a2-l07','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
+      assert.equal(draw.selection.grammarRevision,['fle-a1-l21','fle-a1-l22','fle-a1-l24','fle-a2-l07','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
       for (const row of draw.selection.rows) {
         assert.ok(!taken.has(row))
         taken.add(row)
@@ -711,12 +711,12 @@ test('Les cadrans · lire les deux aiguilles, conserver la réponse sur les troi
   }
 })
 
-test('Portrait, jours et cadrans · conserver les tirages de la première révision et les couleurs des phrases',()=>{
+test('Portrait, jours, cadrans et météo · conserver les tirages de la première révision et les couleurs des phrases',()=>{
   const {bankOf}=get('enchante/bank')
   const {situationBank}=get('grammaire/banks')
   const {grammarTokens}=get('entrainement/grammar-tokens')
   const patterns=get('entrainement/classes-grammaire.json')
-  for(const [unit,sheet] of [['portrait','a1-l21-1'],['dateInvitation','a1-l22-1'],['heureInvitation','a1-l22-2']]) {
+  for(const [unit,sheet] of [['meteo','a1-l24-1'],['portrait','a1-l21-1'],['dateInvitation','a1-l22-1'],['heureInvitation','a1-l22-2']]) {
     for(const revision of [1,2]) {
       const {cases}=situationBank(unit,revision)
       const fleSelection={grammarRevision:revision,rows:[4,1,6]}
@@ -773,5 +773,44 @@ test('Le portrait physique · choisir être ou avoir, classer et rédiger des l�
     const props={...task,id,practice,quantity:1,batch:{offset:0,total:1,length:1}}
     assert.ok(render(Grammar,props,false).includes('Les voisines'))
     assert.ok(render(Grammar,props,true).includes('sont'))
+  }
+})
+
+test('Le bulletin météo · lire les indices et produire les douze expressions avec ou sans aide',()=>{
+  const {existsSync}=require('node:fs')
+  const {imagesBulletin}=get('grammaire/a1/meteo')
+  const {situationPractice}=get('grammaire/practice-bank')
+  const unit='meteo'
+  const bank=situationBanks.get(unit)
+  assert.equal(bank.revision,2)
+  const answers=new Set(bank.cases.map(c=>c.answer))
+  assert.equal(answers.size,12)
+  for(const item of bank.cases) {
+    assert.ok(existsSync(root+'/public'+imagesBulletin.get(item.hint)),item.hint)
+    assert.ok(!item.prompt.includes(item.answer),item.id)
+    assert.ok(item.source!==item.full && item.change.includes(item.hint))
+    assert.match(item.answer,/^(il (fait |y a |pleut$|neige$)|le ciel est couvert$)/)
+    assert.ok(!answers.has(item.wrong) && !answers.has(item.other))
+  }
+  const task={unit,revision:2,draw:13,chapter:{exercises:[]},quantity:50,hints:false}
+  for(const id of [4,7,16]) {
+    const html=render(Grammar,{...task,id},false)
+    const key=render(Grammar,{...task,id},true)
+    assert.equal((html.match(/<img /g)??[]).length,50)
+    assert.equal(html.includes('fd-word-choices'),id===4)
+    assert.ok(!html.includes('fd-key'))
+    for(const c of bank.cases) {
+      const panel=key.split('data-case="'+c.id+'"')[1].split('data-case=')[0]
+      assert.ok(panel.replace(/<[^>]+>/g,'').includes(c.full),c.id)
+      assert.ok(panel.includes(imagesBulletin.get(c.hint)),c.id)
+      assert.ok(!html.includes(c.full),c.id)
+      if(id===16) assert.ok(!html.includes(c.answer))
+    }
+    const {pool}=situationPractice(bank,id,task.draw)
+    const practice={key:pool.key,ids:[0],edits:{0:{values:['Au chalet, ….','il neige','il pluie','il neiges','Les flocons tombent.']}}}
+    const props={...task,id,practice,quantity:1,batch:{offset:0,total:1,length:1}}
+    const edited=render(Grammar,props,false)
+    assert.ok(edited.includes('Au chalet') && !edited.includes('ft-meteo'))
+    assert.ok(render(Grammar,props,true).includes('il neige'))
   }
 })

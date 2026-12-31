@@ -60,3 +60,10 @@
 .fle-training .ft-cadran > div:first-child { text-align:center; }
 .fle-training .ft-cadran svg { display:block; width:35mm; height:35mm; }
 .fle-training .ft-cadran .fle-line { min-height:var(--fle-writing-space,12mm); height:auto; }
+.fle-training .ft-meteo {
+  display:grid; grid-template-columns:24mm minmax(0,1fr); gap:4mm; align-items:center;
+  padding-block:var(--fle-question-padding); break-inside:avoid;
+}
+.fle-training .ft-meteo img { width:24mm; height:24mm; object-fit:contain; }
+.fle-training .ft-meteo .fle-line { min-height:var(--fle-writing-space,12mm); height:auto; }
+.fle-training[data-unit="meteo"] .fle-blank { min-width:56mm; }

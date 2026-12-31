@@ -250,7 +250,7 @@
 
 | Sous-thème | Vocabulaire · départ | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Quel temps fait-il ? | 15 mots<br>**19** · sauf V31, V32, V51 | 15 mots<br>**19** · sauf V31, V32, V51 | Distinguer il fait et il y a · 50 situations<br>G11 · Météo • assez froid pour skier. (**Faites une phrase avec « Il fait » ou « Il y a ».**) → Il fait assez froid pour skier.<br>G12 · Météo • du givre au jardin. (**Faites une phrase avec « Il fait » ou « Il y a ».**) → Il y a du givre au jardin. |
+| Quel temps fait-il ? | 15 mots<br>**19** · sauf V31, V32, V51 | 15 mots<br>**19** · sauf V31, V32, V51 | Annoncer le temps dans un bulletin météo · 50 situations<br>G11 · Aux fenêtres exposées au sud, il pleut. (**Nouveau bulletin • le soleil. Utilisez il y a.**) → Aux fenêtres exposées au sud, il y a du soleil.<br>G12 · Sur le chemin du retour, il y a du vent. (**Nouveau bulletin • la pluie. Utilisez le verbe de la météo.**) → Sur le chemin du retour, il pleut. |
 
 ## A1.23
 
