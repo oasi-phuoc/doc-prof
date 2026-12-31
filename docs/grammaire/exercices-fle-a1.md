@@ -273,8 +273,17 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | Dire où on a mal | Choisir au, à la, à l’ ou aux | La partie du corps détermine au, à la, à l’ ou aux. | Au réveil dans la chambre • talons. Comment indiquer la douleur avec « Je » ?<br>→ Au réveil dans la chambre, j’ai mal aux talons. |
 | Déplacer un rendez-vous médical | Distinguer la personne et l’heure du rendez-vous | Avec qui demande une personne. À quelle heure demande un horaire. | Je prépare le contrôle annuel. Tu dois faire nettoyer les dents. Comment demander la personne ?<br>→ Je prépare le contrôle annuel. Avec qui faut-il faire nettoyer les dents ? |
 | Les symptômes | Choisir être ou avoir | La forme du verbe avoir correspond à la personne malade. | Les dents sensibles au froid. Que dis-tu avec « Vous » ?<br>→ Vous avez les dents sensibles au froid. |
-| Les professionnels de santé | Choisir chez ou à selon la destination | On va chez une personne ou dans un lieu de soins. | Tu dois faire nettoyer les dents. Destination • l’hygiéniste. Où vas-tu ?<br>→ Je vais chez l’hygiéniste pour faire nettoyer les dents. |
-| Les centres de soins | Employer les prépositions de lieu | La préposition à se combine avec le déterminant du lieu. | Pour faire nettoyer les dents • le cabinet. Comment indiquer le lieu avec « vous allez » ?<br>→ Pour faire nettoyer les dents, vous allez au cabinet. |
+| Les professionnels de santé | Choisir chez ou à selon le rendez-vous | Conservez l’article après chez devant une personne. Pour un lieu, employez au, à la, à l’ ou aux. | Le couple va • la spécialiste • pour les résultats. Comment indiquer la personne dans cette phrase ?<br>→ Le couple va chez la spécialiste pour les résultats. |
+| Les centres de soins | Nommer le lieu de soins avec au, à la, à l’ ou aux | Vérifiez l’article du lieu indiqué. Avec à, le devient au et les devient aux. On conserve la et l’. | Vous patientez • l’extérieur • pendant les travaux. Comment indiquer le lieu dans cette phrase ?<br>→ Vous patientez à l’extérieur pendant les travaux. |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| Les professionnels de santé | G04 · Chez qui ou à quel endroit ? | Lisez la fiche du rendez-vous et choisissez le groupe qui convient à chaque phrase. |
+| Les professionnels de santé | G07 · Un professionnel ou un lieu ? | Écrivez le groupe complet avec chez ou avec la forme correcte de à. |
+| Les professionnels de santé | G16 · Indiquer un rendez-vous de santé | Complétez la phrase avec le nom et la préposition qui convient. |
+| Les centres de soins | G04 · Se repérer au centre de soins | Associez chaque lieu au bon groupe avec au, à la, à l’ ou aux. |
+| Les centres de soins | G07 · Trouver le bon service | Complétez la phrase avec au, à la, à l’ ou aux et le nom du lieu. |
+| Les centres de soins | G16 · Donner un lieu de rendez-vous | Écrivez le groupe manquant en reprenant le lieu indiqué. |
 
 ### [A1.17 · À la pharmacie](exercices-a1-par-sous-theme.md#a117)
 

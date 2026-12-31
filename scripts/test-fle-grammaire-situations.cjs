@@ -821,7 +821,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   const {stepTitle}=get('dossier/parcours')
   const {exerciseTitle}=get('entrainement/titles')
   let count=0
-  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries']) {
+  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
     for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
@@ -847,7 +847,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,68)
+  assert.equal(count,74)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{
@@ -1106,4 +1106,37 @@ test('Du pain au dessert · vérifier la garniture, les quantités reprises et l
     }
   }
   assert.equal(produits.size,50)
+})
+
+test('Rendez-vous médicaux · distinguer les professionnels des lieux de soins sans reprendre la même demande',()=>{
+  const {situationBank}=get('grammaire/banks')
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  const patterns=get('entrainement/classes-grammaire.json')
+  const reperes=new Set()
+  for(const unit of ['soignants','centres']) {
+    const bank=situationBanks.get(unit)
+    assert.equal(bank.revision,2)
+    assert.equal(bank.cases.length,50)
+    assert.notEqual(situationBank(unit,1).cases[0].source,bank.cases[0].source)
+    assert.equal(bank.cases.filter(c=>c.answer.startsWith('chez ')).length,unit==='centres'?0:25)
+    for(const c of bank.cases) {
+      assert.equal(patterns[c.id].length,grammarTokens(c.full,c.id).length,c.id)
+      assert.ok(!reperes.has(c.source),c.id)
+      reperes.add(c.source)
+      if(c.answer.startsWith('chez '))assert.equal(c.answer,'chez '+c.hint)
+      else assert.equal(c.answer,('à '+c.hint).replace(/^à le /,'au ').replace(/^à les /,'aux '))
+      assert.ok(c.cue.includes(c.hint))
+    }
+    for(const id of [4,7,16]) {
+      const task={unit,revision:2,draw:19,chapter:{exercises:[]},quantity:50,hints:false,id}
+      const html=render(Grammar,task,false)
+      const key=render(Grammar,task,true)
+      for(const c of bank.cases) {
+        const panel=html.split('data-case="'+c.id+'"')[1].split('data-case=')[0]
+        assert.ok(panel.includes(c.hint),c.id)
+        assert.ok(!panel.includes('fd-key'),c.id)
+        assert.ok(key.includes('>'+c.answer+'</b>'),c.id)
+      }
+    }
+  }
 })

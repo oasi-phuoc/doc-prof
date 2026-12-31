@@ -8,6 +8,16 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  soignants:{
+    4:['Chez qui ou à quel endroit ?','Lisez la fiche du rendez-vous et choisissez le groupe qui convient à chaque phrase.'],
+    7:['Un professionnel ou un lieu ?','Écrivez le groupe complet avec chez ou avec la forme correcte de à.'],
+    16:['Indiquer un rendez-vous de santé','Complétez la phrase avec le nom et la préposition qui convient.'],
+  },
+  centres:{
+    4:['Se repérer au centre de soins','Associez chaque lieu au bon groupe avec au, à la, à l’ ou aux.'],
+    7:['Trouver le bon service','Complétez la phrase avec au, à la, à l’ ou aux et le nom du lieu.'],
+    16:['Donner un lieu de rendez-vous','Écrivez le groupe manquant en reprenant le lieu indiqué.'],
+  },
   'a1-l12':{
     4:['Associer le pain et sa garniture','Complétez les commandes avec au, à la ou aux. Aidez-vous de l’article du nom.'],
     7:['Préciser le goût du pain','Regardez le nom de l’ingrédient et choisissez au, à la ou aux.'],
