@@ -932,9 +932,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Présenter les étapes de fabrication dans l’ordre · 50 situations
 
-- G11 · On taille le savon. On grave une fleur. On emballe le cadeau. (**Ajoutez d’abord, ensuite et enfin.**) → D’abord, on taille le savon. Ensuite, on grave une fleur. Enfin, on emballe le cadeau.
-- G12 · Tu traces les rues. Tu places les maisons. Tu présentes la maquette. (**Ajoutez d’abord, ensuite et enfin.**) → D’abord, tu traces les rues. Ensuite, tu places les maisons. Enfin, tu présentes la maquette.
-- G14 · **Nous prenons une empreinte. Nous versons le plâtre. Nous retirons le moule. Quels mots montrent l’ordre ? Racontez les trois étapes dans l’ordre.** → D’abord, nous prenons une empreinte. Ensuite, nous versons le plâtre. Enfin, nous retirons le moule.
+- G04 · **Repérer les étapes de couture** · Suivez les flèches et retrouvez le geste demandé. Choisissez d’abord, ensuite ou enfin.
+- G07 · **Présenter une création à l’atelier** · Lisez les trois gestes. Complétez la phrase selon la place du geste dans la série.
+- G08 · **Corriger les étapes de fabrication** · Le mot en gras place le geste au mauvais moment. Réécrivez la phrase avec le bon repère.
+- G16 · **Raconter le travail de couture** · Suivez les étapes et retrouvez le mot manquant sans liste de réponses.
+- G11 · Je vide mon sac → Je retourne le tissu → Je renforce la couture (**Racontez ces trois étapes avec d’abord, ensuite et enfin.**) → D’abord, je vide mon sac.
+- G12 · Vous coupez une bande de soie → Vous faites un nœud → Vous décorez le chapeau (**Racontez ces trois étapes avec d’abord, ensuite et enfin.**) → Ensuite, vous faites un nœud.
+- G14 · **Tu essayes la robe → Tu marques la longueur → Tu ajustes la jupe. Où placer « tu ajustes la jupe » ? Nommez l’étape et expliquez ce qui la précède ou la suit.** → Enfin, tu ajustes la jupe.
 
 ### Comprendre son salaire
 
@@ -942,9 +946,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Organiser les étapes d’un entretien sur le salaire · 50 situations
 
-- G11 · Il relève les kilomètres. Il remplit la demande. Il reçoit ses frais. (**Ajoutez d’abord, ensuite et enfin.**) → D’abord, il relève les kilomètres. Ensuite, il remplit la demande. Enfin, il reçoit ses frais.
-- G12 · Vous notez la correction. Vous contrôlez la nouvelle fiche. Vous remerciez le service. (**Ajoutez d’abord, ensuite et enfin.**) → D’abord, vous notez la correction. Ensuite, vous contrôlez la nouvelle fiche. Enfin, vous remerciez le service.
-- G14 · **Ils reçoivent une offre. Ils discutent des conditions. Ils donnent leur réponse. Quels mots montrent l’ordre ? Racontez les trois étapes dans l’ordre.** → D’abord, ils reçoivent une offre. Ensuite, ils discutent des conditions. Enfin, ils donnent leur réponse.
+- G04 · **Lire une fiche de paie dans l’ordre** · Lisez les opérations de gauche à droite. Choisissez le mot qui indique quand agir.
+- G07 · **Expliquer ses calculs de salaire** · Repérez l’opération dans la suite. Complétez avec d’abord, ensuite ou enfin.
+- G08 · **Vérifier la chronologie des contrôles** · Remplacez le repère en gras puis recopiez la phrase en respectant l’ordre des actions.
+- G16 · **Expliquer ses démarches sans modèle** · Retrouvez seul le mot qui situe la démarche dans la série.
+- G11 · Nous relisons les heures de nuit → Nous vérifions le supplément → Nous signons le relevé (**Racontez ces trois étapes avec d’abord, ensuite et enfin.**) → D’abord, nous relisons les heures de nuit.
+- G12 · Tu reçois deux fiches → Tu repères la version corrigée → Tu ranges le bon document (**Racontez ces trois étapes avec d’abord, ensuite et enfin.**) → Ensuite, tu repères la version corrigée.
+- G14 · **Nous recevons un avis de paiement → Nous contrôlons la date → Nous attendons le virement. Où placer « nous attendons le virement » ? Nommez l’étape et expliquez ce qui la précède ou la suit.** → Enfin, nous attendons le virement.
 
 ## A2.24
 

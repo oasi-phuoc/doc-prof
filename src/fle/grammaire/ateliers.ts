@@ -2,6 +2,18 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  creationA2:{
+    4:['Repérer les étapes de couture','Suivez les flèches et retrouvez le geste demandé. Choisissez d’abord, ensuite ou enfin.'],
+    7:['Présenter une création à l’atelier','Lisez les trois gestes. Complétez la phrase selon la place du geste dans la série.'],
+    8:['Corriger les étapes de fabrication','Le mot en gras place le geste au mauvais moment. Réécrivez la phrase avec le bon repère.'],
+    16:['Raconter le travail de couture','Suivez les étapes et retrouvez le mot manquant sans liste de réponses.'],
+  },
+  'a2-l23':{
+    4:['Lire une fiche de paie dans l’ordre','Lisez les opérations de gauche à droite. Choisissez le mot qui indique quand agir.'],
+    7:['Expliquer ses calculs de salaire','Repérez l’opération dans la suite. Complétez avec d’abord, ensuite ou enfin.'],
+    8:['Vérifier la chronologie des contrôles','Remplacez le repère en gras puis recopiez la phrase en respectant l’ordre des actions.'],
+    16:['Expliquer ses démarches sans modèle','Retrouvez seul le mot qui situe la démarche dans la série.'],
+  },
   candidatureA2:{
     4:['Expliquer une correction sur le CV','Lisez le motif. Choisissez le lien qui introduit le nom ou la phrase.'],
     7:['Justifier les choix du candidat','Reliez le fait et sa cause. Vérifiez les articles devant les noms.'],
