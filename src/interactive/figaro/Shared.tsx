@@ -24,6 +24,7 @@ export type Shared = {
   palette?: Palette
   contrast?: boolean
   verify: () => Promise<boolean>
+  playBoard: (seconds: number) => void
 }
 
 const colors = PALETTE.map(c => c.color)
@@ -57,6 +58,7 @@ export default function SharedPage({ copy, exit }: { copy: Shared; exit: () => v
   const [busy, pending] = useState(false)
   const [failure, warn] = useState('')
   const [service, ready] = useState<boolean>()
+  const [attempt, retry] = useState(0)
   const { scope, quiz, programme } = copy
   const localQuiz = useMemo(() => ({ ...quiz, reviewLabels: copy.localLabels }), [quiz, copy.localLabels])
   const active = programme && !!readAccessPassword()
@@ -65,7 +67,7 @@ export default function SharedPage({ copy, exit }: { copy: Shared; exit: () => v
     const controller = new AbortController()
     void programmeRoomsAvailable(controller.signal).then(ok => { if (!controller.signal.aborted) ready(ok) })
     return () => controller.abort()
-  }, [active])
+  }, [active, attempt])
 
   const settings = { enabled: seconds !== 0, seconds: seconds || 30, speedPoints: seconds > 0 && speed,
     feedbackSeconds: 5, manualReview: true }
@@ -110,7 +112,10 @@ export default function SharedPage({ copy, exit }: { copy: Shared; exit: () => v
       {!programme ? <p>Seuls les QCM du programme sans ajout personnel ni fichier joint peuvent rejoindre une salle.</p>
         : !active ? <p>Reconnecte ton compte pour ouvrir une salle.</p>
         : service === undefined ? <p role="status">Vérification des salles…</p>
-        : !service ? <p role="status">Salles indisponibles. Garde le même quiz au tableau ou sur cet appareil.</p>
+        : !service ? <>
+          <p role="status">Les téléphones ne peuvent pas se connecter. Le même quiz reste disponible au tableau ou sur cet appareil.</p>
+          <button disabled={busy} onClick={() => { ready(undefined); retry(attempt + 1) }}>Réessayer la connexion</button>
+        </>
         : <>
           <p>Vérifie le contenu avant le partage. Le serveur contrôle les droits sur les activités déclarées. Les élèves voient les questions proposées par l’enseignant et les choix. Ils rejoignent la salle avec un code ou le QR.</p>
           <label>Clé enseignant<input type="password" autoComplete="off" disabled={busy}
@@ -118,6 +123,8 @@ export default function SharedPage({ copy, exit }: { copy: Shared; exit: () => v
           <button disabled={!credential.trim() || busy} className="fg-primary" onClick={() => launch(true)}>Créer la salle</button>
         </>}
       {failure && <p role="alert">{failure}</p>}
+      {(!active || service === false || failure) &&
+        <button disabled={busy} onClick={() => { exit(); copy.playBoard(seconds) }}>Jouer au tableau</button>}
     </section>
     <section className="fg-panel">
       <h2>Sur cet appareil</h2>

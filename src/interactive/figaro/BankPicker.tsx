@@ -7,6 +7,8 @@ import { activities, genres, type Activity } from './fle-sheet'
 import { selectedSize, sizeOf } from './quantity'
 import { nextGameSeed } from '../game-run'
 
+const normalized = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('fr').trim()
+
 export default function BankPicker({ previous, done, cancel, append }: {
   append?: boolean;
   previous?: Selection; done: (copy: BankCopy) => void; cancel: () => void
@@ -55,7 +57,7 @@ export default function BankPicker({ previous, done, cancel, append }: {
   const [busy, setBusy] = useState(false)
   const [failed, warn] = useState(false)
   const [prepared, store] = useState<{ key: string; copy: BankCopy; limit?: number }>()
-  const key = JSON.stringify([domain, topic, ids, skill, genre, kinds])
+  const key = JSON.stringify([domain, topic, ids, skill, genre, kinds, decisions])
   const current = prepared?.key === key ? prepared : undefined
   const original = previous?.domain === domain && previous.topic === topic &&
     previous.activity === activity && (previous.genre ?? '') === genre && !!previous.listening === listening && JSON.stringify(previous.evaKinds ?? ['verification']) === JSON.stringify(kinds) &&
@@ -64,10 +66,20 @@ export default function BankPicker({ previous, done, cancel, append }: {
   const sizes = current && sizeOf(current.copy.distribution, current.limit)
   const matchingBranches = choices.filter(branch => !eva || !diploma || branch.name.startsWith(diploma))
   const byYear = units.filter(u => !year || String(u.year) === year)
-  const visible = byYear.filter(u => u.name.toLocaleLowerCase('fr').includes(search.trim().toLocaleLowerCase('fr')))
+  const query = normalized(search)
+  const visible = byYear.filter(u => normalized(u.name).includes(query))
+  const hidden = byYear.filter(u => ids.includes(u.id) && !visible.includes(u))
+  const related = eva && query ? matchingBranches.filter(b => b.topic !== topic).flatMap(b =>
+    b.units.filter(u => (!year || String(u.year) === year) && normalized(u.name).includes(query))
+      .map(unit => ({ branch: b, unit }))) : []
+  const [selections, remember] = useState<Record<string,{ ids:string[]; year:string }>>({})
+  const selectionKey = (d: Subject, topic: string) => d + '/' + topic
   function change(d: Subject, key?: string) {
     const topics = branches(rights, d)
     const next = topics.find(b => b.topic === key) ?? topics[0]
+    if (next?.topic === topic && d === domain) return
+    const last = next && selections[selectionKey(d, next.topic)]
+    if (branch) remember({ ...selections, [selectionKey(domain, branch.topic)]: { ids, year } })
     if (domain !== d) {
       chooseSkill('all')
       setGenre('')
@@ -75,10 +87,10 @@ export default function BankPicker({ previous, done, cancel, append }: {
       setDiploma('')
       setKinds(['verification'])
     }
-    setYear('')
+    setYear(last?.year ?? '')
     setDomain(d)
     setTopic(next?.topic)
-    check(next?.units.slice(0, d === 'logistique-pq' ? 1 : undefined).map(u => u.id) ?? [])
+    check(last?.ids ?? next?.units.slice(0, d === 'logistique-pq' ? 1 : undefined).map(u => u.id) ?? [])
     filter('')
     warn(false)
   }
@@ -114,7 +126,7 @@ export default function BankPicker({ previous, done, cancel, append }: {
         </select></label>}
         {eva && <label>Diplôme<select value={diploma} disabled={busy} onChange={e => {
           setDiploma(e.target.value)
-          change(domain, choices.find(c => c.name.startsWith(e.target.value))?.topic)
+          if (!branch?.name.startsWith(e.target.value)) change(domain, choices.find(c => c.name.startsWith(e.target.value))?.topic)
         }}>
           <option value="">Tous les diplômes</option>
           <option>AFP</option><option>CFC</option>
@@ -148,9 +160,24 @@ export default function BankPicker({ previous, done, cancel, append }: {
           onChange={e => play(e.target.checked)} /> Ajouter un cas d’entraînement · trois décisions à prendre dans l’ordre</label>
         <small>Le cas fictif permet de jouer au quiz ou à Figaro. Le formateur évalue les gestes en atelier.</small>
       </div>}
-      {units.length > 4 && <label>Rechercher dans le thème<input type="search" value={search} onChange={e => filter(e.target.value)} /></label>}
+      {(eva || units.length > 4) && <label>{eva ? 'Rechercher un module par numéro ou par titre' : 'Rechercher dans le thème'}
+        <input type="search" value={search} disabled={busy} onChange={e => filter(e.target.value)} /></label>}
+      {query && <div className="fg-line">
+        <button disabled={busy} onClick={() => filter('')}>Effacer la recherche</button>
+        <small role="status">{visible.length} résultat{visible.length !== 1 && 's'} dans ce thème</small>
+      </div>}
+      {!!hidden.length && <details>
+        <summary>{hidden.length} rubrique{hidden.length > 1 ? 's cochées' : ' cochée'} hors recherche</summary>
+        <ul>{hidden.map(u => <li key={u.id}>{u.name}</li>)}</ul>
+      </details>}
       {!pq && <div className="fg-line">
-        <button disabled={busy} onClick={() => check(byYear.map(u => u.id))}>Tout sélectionner</button>
+        <button disabled={busy || !visible.length} onClick={() => check(byYear.filter(u =>
+          !query || ids.includes(u.id) || visible.includes(u)).map(u => u.id))}>
+          {query ? 'Cocher les résultats' : 'Tout sélectionner'}
+        </button>
+        {query && <button disabled={busy || !visible.length} onClick={() => check(visible.map(u => u.id))}>
+          Garder seulement les résultats
+        </button>}
         <button disabled={busy} onClick={() => check([])}>Tout retirer</button>
       </div>}
       {visible.map(u => <label className="fg-unit" key={u.id}>
@@ -160,6 +187,17 @@ export default function BankPicker({ previous, done, cancel, append }: {
           {genre && counts && <small>{available(u.id) || 'Aucun'} support{(available(u.id) ?? 0) > 1 ? 's' : ''} dans ce format</small>}
         </span>
       </label>)}
+      {!!related.length && <section className="fg-stack fg-note">
+        <h2>Dans les autres thèmes</h2>
+        <p>Ouvre un module seul. En revenant au thème actuel, tu retrouveras les cases cochées.</p>
+        {related.map(({ branch: b, unit }) => <button disabled={busy} key={b.topic + '/' + unit.id} onClick={() => {
+          change(domain, b.topic)
+          setYear(year)
+          check([unit.id])
+        }}>
+          {unit.name}<small>{b.name} · Année {unit.year}</small>
+        </button>)}
+      </section>}
       {!!absent.length && <div className="fg-warn" role="status">
         <p>{empty ? 'Aucun support dans les rubriques cochées.' :
           'Ce format manque dans certaines rubriques cochées.'} Choisis un autre format ou change les rubriques.</p>
@@ -167,7 +205,7 @@ export default function BankPicker({ previous, done, cancel, append }: {
           Garder les rubriques disponibles
         </button>}
       </div>}
-      {!empty && !pq && ids.length > 0 && (!eva || kinds.length > 0) && (current && sizes ? <section className="fg-stack fg-note">
+      {!!visible.length && !empty && !pq && ids.length > 0 && (!eva || kinds.length > 0) && (current && sizes ? <section className="fg-stack fg-note">
         <h2>Questions par rubrique</h2>
         <ul>{sizes.sections.map((unit, i) => <li key={i}>
           <strong>{unit.name} · {unit.count} sur {unit.length}</strong>
@@ -189,8 +227,9 @@ export default function BankPicker({ previous, done, cancel, append }: {
       {failed && <div role="alert" className="fg-warn">Impossible de charger cette sélection. Réessaie ou choisis une autre rubrique.</div>}
       <div className="fg-row">
         <strong role="status">{busy ? 'Préparation…' : !visible.length ? 'Aucune rubrique trouvée.'
+          : eva && !kinds.length ? 'Coche au moins une activité du test.'
           : ids.length ? ids.length + (ids.length === 1 ? ' rubrique' : ' rubriques') : 'Coche au moins une rubrique.'}</strong>
-        <button disabled={busy || empty || !ids.length || (eva && !kinds.length)} className="fg-primary" onClick={() => submit()}>Préparer le jeu</button>
+        <button disabled={busy || !visible.length || empty || !ids.length || (eva && !kinds.length)} className="fg-primary" onClick={() => submit()}>Préparer le jeu</button>
       </div>
     </section>
   </>

@@ -420,12 +420,11 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
     if (lastGame && source && (('compositionId' in source && source.compositionId === id) ||
       ('authoredId' in source && source.authoredId === id))) forget(lastGame)
   }
-  const launch = (copy: Draft, instant = false) => guarded(async () => {
+  const launch = (copy: Draft, instant = false, settings = instant ? initialOptions : options) => guarded(async () => {
     if ((copy.source?.issues ?? copy.issues)?.length && !confirmed) return
     if (!instant && kind === 'figaro' && copy.questions.some(q => q.audio || q.delayed || !q.hint.trim() || !q.explanation.trim())) return
     if (!await verify(copy)) return
     const game = start(copy.questions, instant ? 'figaro' : kind, mode)
-    const settings = instant ? initialOptions : options
     let data: Checkpoint | undefined
     const reference = copy.source
     const source: ResumeSource | undefined = copy.compositionId ? { compositionId: copy.compositionId } :
@@ -459,7 +458,13 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
       const quiz = sharedQuiz(round ? scope + '/' + round : scope, copy.chapter.domain, part.questions, location.origin)
       const programme = copy.modified || copy.compositionId ? undefined : publishedSelection(copy.bank, part.questions)
       share({ scope, session: programme ? accessSessionId(true) : null, round, quiz, programme, palette,
-        localLabels: part.questions.map(q => q.unit), contrast: options.contrast, verify: () => verify(copy) })
+        localLabels: part.questions.map(q => q.unit), contrast: options.contrast, verify: () => verify(copy),
+        playBoard: seconds => {
+          // An individual batch must never overwrite the journal of the full series.
+          const selection = round ? { ...copy, questions: part.questions, title: copy.title + ' · ' + round, modified: true } : copy
+          void launch(selection, false, { ...options, seconds })
+        },
+      })
     } catch { setShareError('Ce support est réservé au tableau. La sélection reste inchangée.') }
   })
   const mixQuestions = (previous: Draft) => guarded(async () => {
