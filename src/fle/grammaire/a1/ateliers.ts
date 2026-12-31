@@ -8,6 +8,24 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  logements:{
+    4:['Découvrir les types de logements','Observez le logement. Choisissez un, une ou des pour le présenter.'],
+    7:['Présenter une annonce de logement','Écrivez l’article indéfini devant le nom. Regardez le genre et le nombre.'],
+    8:['Corriger les annonces de location','Remplacez le mot en gras et recopiez la phrase avec un, une ou des.'],
+    16:['Parler d’un nouveau logement','Présentez le logement avec le bon article sans liste de mots.'],
+  },
+  'a1-l04':{
+    4:['Visiter les pièces de la maison','Retrouvez le nom de la pièce dans la première phrase. Choisissez le, la, l’ ou les.'],
+    7:['Reprendre le nom d’une pièce','Ajoutez l’article défini. Regardez la première lettre du nom au singulier.'],
+    8:['Corriger les notes de visite','Corrigez l’article en gras et recopiez la deuxième phrase.'],
+    16:['Décrire la maison sans modèle','Complétez chaque phrase avec l’article défini qui convient.'],
+  },
+  adresse:{
+    4:['Lire les indications du facteur','Reprenez le nom déjà cité. Choisissez le bon article devant le nom.'],
+    7:['Compléter une adresse ou une livraison','Ajoutez le, la, l’ ou les pour désigner ce qui est déjà connu.'],
+    8:['Rectifier les messages de la poste','Remplacez l’article en gras. Réécrivez la deuxième phrase.'],
+    16:['Retrouver les repères du quartier','Complétez chaque message sans modèle. Respectez le singulier et le pluriel.'],
+  },
   'a1-l05':{
     4:['Choisir une solution avec pouvoir','Lisez la situation et choisissez la forme de pouvoir qui convient au sujet.'],
     7:['Expliquer comment utiliser un appareil','Conjuguez pouvoir. Gardez le verbe suivant à l’infinitif.'],

@@ -133,9 +133,24 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| L’adresse | Reprendre un nom déjà présenté | Le, la, l’ ou les reprend un nom connu et s’accorde avec lui. | Voici des serviettes. « Je plie des serviettes. » Comment reprendre le nom déjà présenté ?<br>→ Voici des serviettes. Je plie les serviettes. |
-| Les types de logement | Présenter un logement avec un article indéfini | Un, une ou des présente le logement pour la première fois. | « On vide le grenier avant le départ. » Comment parler de « grenier » pour la première fois ?<br>→ On vide un grenier avant le départ. |
-| Les pièces et l’extérieur | Accorder l’article défini et élider | Le, la, l’ ou les reprend un nom connu et s’accorde avec lui. | « Je plie des serviettes. » Le lieu ou l’objet est déjà connu. Quel article convient devant « serviettes » ?<br>→ Je plie les serviettes. |
+| L’adresse | Reprendre un nom déjà présenté | Le, la, l’ ou les reprend un nom connu et s’accorde avec lui. | Il reste un hameau à visiter. Nous rejoignons • hameau à pied. Quel article faut-il ?<br>→ Nous rejoignons le hameau à pied. |
+| Les types de logement | Présenter un logement avec un article indéfini | Un, une ou des présente le logement pour la première fois. | La bibliothèque change de place. Elle occupe • bâtiment très ancien. Quel article faut-il ?<br>→ Elle occupe un bâtiment très ancien. |
+| Les pièces et l’extérieur | Accorder l’article défini et élider | Le, la, l’ ou les reprend un nom connu et s’accorde avec lui. | Nous louons un balcon pour le défilé. Vous décorez • balcon avec des drapeaux. Quel article faut-il ?<br>→ Vous décorez le balcon avec des drapeaux. |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| L’adresse | G04 · Lire les indications du facteur | Reprenez le nom déjà cité. Choisissez le bon article devant le nom. |
+| L’adresse | G07 · Compléter une adresse ou une livraison | Ajoutez le, la, l’ ou les pour désigner ce qui est déjà connu. |
+| L’adresse | G08 · Rectifier les messages de la poste | Remplacez l’article en gras. Réécrivez la deuxième phrase. |
+| L’adresse | G16 · Retrouver les repères du quartier | Complétez chaque message sans modèle. Respectez le singulier et le pluriel. |
+| Les types de logement | G04 · Découvrir les types de logements | Observez le logement. Choisissez un, une ou des pour le présenter. |
+| Les types de logement | G07 · Présenter une annonce de logement | Écrivez l’article indéfini devant le nom. Regardez le genre et le nombre. |
+| Les types de logement | G08 · Corriger les annonces de location | Remplacez le mot en gras et recopiez la phrase avec un, une ou des. |
+| Les types de logement | G16 · Parler d’un nouveau logement | Présentez le logement avec le bon article sans liste de mots. |
+| Les pièces et l’extérieur | G04 · Visiter les pièces de la maison | Retrouvez le nom de la pièce dans la première phrase. Choisissez le, la, l’ ou les. |
+| Les pièces et l’extérieur | G07 · Reprendre le nom d’une pièce | Ajoutez l’article défini. Regardez la première lettre du nom au singulier. |
+| Les pièces et l’extérieur | G08 · Corriger les notes de visite | Corrigez l’article en gras et recopiez la deuxième phrase. |
+| Les pièces et l’extérieur | G16 · Décrire la maison sans modèle | Complétez chaque phrase avec l’article défini qui convient. |
 
 ### [A1.7 · Ça ne marche pas !](exercices-a1-par-sous-theme.md#a17)
 
