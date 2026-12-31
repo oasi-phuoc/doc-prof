@@ -164,6 +164,8 @@ def dialogue(text, voice, second, inverse, mixed, cast=None):
             words = words.replace("Où est la laisse bleue", "Où, est la laisse bleue").replace("Signez en bas", "Signez, en bas")
             words = words.replace("Dans le placard du bas", "Dans le [[plakˈaʁ]] du bas")
             words = words.replace("Un groupe écoute un texte", "Un groupe [[ekˈutœ̃]] texte")
+            words = words.replace("On monte au premier", "On [[mˈɔ̃to]] premier").replace("ma case est vide", "ma [[kˈazɛ]] vide")
+            words = words.replace("Je finis à seize heures", "Je finis, à seize heures").replace("Je note. Je dois", "Je [[nˈot]]. Je dois")
         if cast:
             words = re.sub(r"\bLin\b", "Lyne", words).replace("Diaz", "Diaze")
             words = spoken(words).replace("À demain, Nora", "A demain, Nora")

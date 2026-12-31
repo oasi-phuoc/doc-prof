@@ -251,11 +251,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Les cours et les horaires | Interroger sur le moment | Vérifier un changement de salle | Texte prêt |
-| | | Choisir un cours compatible avec son travail | Texte prêt |
-| | | Demander quand rattraper une leçon annulée | Texte prêt |
-| | | Prévenir le groupe d’une pause déplacée | Texte prêt |
-| | | Compléter un horaire incomplet avec un camarade | Texte prêt |
+| 1. Les cours et les horaires | Interroger sur le moment | Vérifier un changement de salle | Disponible |
+| | | Choisir un cours compatible avec son travail | Disponible |
+| | | Demander quand rattraper une leçon annulée | Disponible |
+| | | Prévenir le groupe d’une pause déplacée | Disponible |
+| | | Compléter un horaire incomplet avec un camarade | Disponible |
 | 2. Se repérer dans l’école | Interroger sur une salle ou un étage | Trouver le secrétariat le premier jour | Texte prêt |
 | | | Orienter un visiteur vers la salle de réunion | Texte prêt |
 | | | Placer les services sur le plan de l’école | Texte prêt |
