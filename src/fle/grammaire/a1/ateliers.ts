@@ -8,6 +8,24 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  'a1-l05':{
+    4:['Choisir une solution avec pouvoir','Lisez la situation et choisissez la forme de pouvoir qui convient au sujet.'],
+    7:['Expliquer comment utiliser un appareil','Conjuguez pouvoir. Gardez le verbe suivant à l’infinitif.'],
+    8:['Vérifier les conseils pour la maison','Le mot en gras ne correspond pas au sujet. Corrigez pouvoir puis réécrivez la phrase.'],
+    16:['Dire ce qu’on peut faire','Complétez sans modèle avec pouvoir au présent.'],
+  },
+  reparateurs:{
+    4:['Annoncer qui vient réparer','Repérez la personne qui se déplace. Choisissez la forme de venir.'],
+    7:['Compléter le carnet des interventions','Écrivez venir au présent avec le sujet indiqué.'],
+    8:['Corriger les messages des artisans','Accordez le verbe en gras avec le sujet et recopiez le message.'],
+    16:['Présenter une visite de dépannage','Conjuguez venir sans liste de réponses.'],
+  },
+  pannes:{
+    4:['Choisir quoi prendre en cas de panne','Lisez le problème et choisissez la forme de prendre qui convient.'],
+    7:['Préparer le matériel et les démarches','Complétez chaque réponse avec prendre au présent.'],
+    8:['Revoir les messages au concierge','Changez le verbe en gras et réécrivez toute la phrase au présent.'],
+    16:['Réagir à un problème à la maison','Écrivez la forme de prendre sans modèle. Regardez le sujet.'],
+  },
   'a1-l06':{
     4:['Lire les consignes du hall','Choisissez la forme du verbe pour parler à tous les habitants.'],
     7:['Compléter les affiches de l’immeuble','Mettez le verbe indiqué à l’impératif avec vous.'],

@@ -141,9 +141,24 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| Les appareils de la maison | Conjuguer pouvoir et garder l’infinitif | Pouvoir s’accorde avec la personne qui peut intervenir. | Action • pouvoir voir les dégâts. Que dis-tu avec « vous » ?<br>→ Vous pouvez voir les dégâts. |
-| Les réparateurs | Conjuguer venir au présent | Venir s’accorde avec la personne qui fait la réparation. | Action • venir voir les dégâts. Que dis-tu avec « je » ?<br>→ Je viens voir les dégâts. |
-| Les pannes et les problèmes domestiques | Conjuguer prendre au présent | Prendre s’accorde avec la personne qui intervient. | Action • prendre le nom du technicien. Que dis-tu avec « vous » ?<br>→ Vous prenez le nom du technicien. |
+| Les appareils de la maison | Conjuguer pouvoir et garder l’infinitif | Pouvoir s’accorde avec la personne qui peut intervenir. | Le minuteur a sonné. Vous • pouvoir sortir le bol du micro-ondes. Comment former la phrase ?<br>→ Vous pouvez sortir le bol du micro-ondes. |
+| Les réparateurs | Conjuguer venir au présent | Venir s’accorde avec la personne qui fait la réparation. | Il faut monter le petit meuble. Je • venir avec ma boîte à outils. Comment former la phrase ?<br>→ Je viens avec ma boîte à outils. |
+| Les pannes et les problèmes domestiques | Conjuguer prendre au présent | Prendre s’accorde avec la personne qui intervient. | La nouvelle prise arrive demain. Vous • prendre la commande au magasin. Comment former la phrase ?<br>→ Vous prenez la commande au magasin. |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| Les appareils de la maison | G04 · Choisir une solution avec pouvoir | Lisez la situation et choisissez la forme de pouvoir qui convient au sujet. |
+| Les appareils de la maison | G07 · Expliquer comment utiliser un appareil | Conjuguez pouvoir. Gardez le verbe suivant à l’infinitif. |
+| Les appareils de la maison | G08 · Vérifier les conseils pour la maison | Le mot en gras ne correspond pas au sujet. Corrigez pouvoir puis réécrivez la phrase. |
+| Les appareils de la maison | G16 · Dire ce qu’on peut faire | Complétez sans modèle avec pouvoir au présent. |
+| Les réparateurs | G04 · Annoncer qui vient réparer | Repérez la personne qui se déplace. Choisissez la forme de venir. |
+| Les réparateurs | G07 · Compléter le carnet des interventions | Écrivez venir au présent avec le sujet indiqué. |
+| Les réparateurs | G08 · Corriger les messages des artisans | Accordez le verbe en gras avec le sujet et recopiez le message. |
+| Les réparateurs | G16 · Présenter une visite de dépannage | Conjuguez venir sans liste de réponses. |
+| Les pannes et les problèmes domestiques | G04 · Choisir quoi prendre en cas de panne | Lisez le problème et choisissez la forme de prendre qui convient. |
+| Les pannes et les problèmes domestiques | G07 · Préparer le matériel et les démarches | Complétez chaque réponse avec prendre au présent. |
+| Les pannes et les problèmes domestiques | G08 · Revoir les messages au concierge | Changez le verbe en gras et réécrivez toute la phrase au présent. |
+| Les pannes et les problèmes domestiques | G16 · Réagir à un problème à la maison | Écrivez la forme de prendre sans modèle. Regardez le sujet. |
 
 ### [A1.8 · Respectons notre immeuble !](exercices-a1-par-sous-theme.md#a18)
 
