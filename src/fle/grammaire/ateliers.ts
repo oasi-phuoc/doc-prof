@@ -2,6 +2,18 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  parcoursSanteA2:{
+    4:['Retrouver les habitudes de course','Lisez ce qui a changé. Choisissez la forme de l’imparfait qui convient dans la deuxième colonne.'],
+    7:['Raconter ses anciennes sorties au parc','Conjuguez le verbe indiqué à l’imparfait pour décrire la routine passée.'],
+    8:['Corriger les souvenirs du parcours santé','Corrigez le verbe en gras et recopiez la phrase qui commence par « Avant ».'],
+    16:['Évoquer le parcours sans modèle','Complétez à l’imparfait la colonne des anciennes habitudes.'],
+  },
+  'a2-l16':{
+    4:['Comparer deux entraînements','À gauche, l’activité actuelle. À droite, choisissez le verbe qui exprime l’ancienne habitude.'],
+    7:['Décrire un ancien rythme sportif','Dans la colonne de droite, mettez le verbe indiqué à l’imparfait.'],
+    8:['Rectifier le carnet d’entraînement','Corrigez la forme en gras puis recopiez la phrase sur l’entraînement passé.'],
+    16:['Raconter son ancien sport','Retrouvez l’imparfait du verbe sans liste de réponses.'],
+  },
   gardeA2:{
     4:['Identifier une démarche au cabinet','Lisez la situation. Choisissez la forme du verbe après il faut que.'],
     7:['Préciser la démarche à l’accueil','Après il faut que, mettez le verbe proposé au subjonctif.'],

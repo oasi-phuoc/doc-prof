@@ -681,9 +681,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Décrire une habitude sportive à l’imparfait · 50 situations
 
-- G11 · À l’époque • il • poser le sac au vestiaire (**Écrivez à l’imparfait.**) → À l’époque, il posait le sac au vestiaire.
-- G12 · Le soir • nous • choisir un chemin plat (**Écrivez à l’imparfait.**) → Le soir, nous choisissions un chemin plat.
-- G14 · **Chaque saison • tu • rentrer en bus. Quelle était la routine ? Racontez une ancienne habitude.** → Chaque saison, tu rentrais en bus.
+- G04 · **Retrouver les habitudes de course** · Lisez ce qui a changé. Choisissez la forme de l’imparfait qui convient dans la deuxième colonne.
+- G07 · **Raconter ses anciennes sorties au parc** · Conjuguez le verbe indiqué à l’imparfait pour décrire la routine passée.
+- G08 · **Corriger les souvenirs du parcours santé** · Corrigez le verbe en gras et recopiez la phrase qui commence par « Avant ».
+- G16 · **Évoquer le parcours sans modèle** · Complétez à l’imparfait la colonne des anciennes habitudes.
+- G11 · Avant • tu • attendre les vacances pour courir (**Exprimez cette habitude à l’imparfait.**) → Avant, tu attendais les vacances pour courir.
+- G12 · Avant • vous • poser vos sacs derrière la grille (**Exprimez cette habitude à l’imparfait.**) → Avant, vous posiez vos sacs derrière la grille.
+- G14 · **Nous arrivons ensemble. Avant • nous • partir à des heures différentes. Quelle était la routine ? Racontez la pratique passée à l’imparfait.** → Avant, nous partions à des heures différentes.
 
 ### Changer d’entraînement
 
@@ -691,9 +695,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Raconter un ancien rythme d’entraînement · 50 situations
 
-- G11 · À l’époque • il • courir sur place (**Écrivez à l’imparfait.**) → À l’époque, il courait sur place.
-- G12 · Le soir • nous • accompagner les juniors (**Écrivez à l’imparfait.**) → Le soir, nous accompagnions les juniors.
-- G14 · **Chaque saison • tu • demander conseil au médecin. Quelle était la routine ? Racontez une ancienne habitude.** → Chaque saison, tu demandais conseil au médecin.
+- G04 · **Comparer deux entraînements** · À gauche, l’activité actuelle. À droite, choisissez le verbe qui exprime l’ancienne habitude.
+- G07 · **Décrire un ancien rythme sportif** · Dans la colonne de droite, mettez le verbe indiqué à l’imparfait.
+- G08 · **Rectifier le carnet d’entraînement** · Corrigez la forme en gras puis recopiez la phrase sur l’entraînement passé.
+- G16 · **Raconter son ancien sport** · Retrouvez l’imparfait du verbe sans liste de réponses.
+- G11 · Avant • vous • poser vos tapis près des fenêtres (**Exprimez cette habitude à l’imparfait.**) → Avant, vous posiez vos tapis près des fenêtres.
+- G12 · Avant • les bénévoles • ouvrir le vestiaire avec une seule clé (**Exprimez cette habitude à l’imparfait.**) → Avant, les bénévoles ouvraient le vestiaire avec une seule clé.
+- G14 · **Les joueurs se répartissent le travail. Avant • le capitaine • choisir les exercices de basketball. Quelle était la routine ? Racontez la pratique passée à l’imparfait.** → Avant, le capitaine choisissait les exercices de basketball.
 
 ## A2.17
 

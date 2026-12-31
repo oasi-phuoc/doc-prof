@@ -1,3 +1,4 @@
+import { SouvenirsSportifs } from '../grammaire/a2/SouvenirsSportifs'
 import { AuCabinet } from '../grammaire/a2/AuCabinet'
 import { Excursions } from '../grammaire/a2/Excursions'
 import { Destinataire } from '../grammaire/a2/Destinataire'
@@ -90,6 +91,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   const visuel=revision===2 && cases && !Object.keys(practice?.edits ?? {}).length
   if (visuel && cases) {
     const atelier={id,cases,draw,correction,offset,hints}
+    if (['parcoursSanteA2','a2-l16'].includes(unit) && [4,7,8,16].includes(id)) return <SouvenirsSportifs {...atelier} unit={unit}/>
     if (['gardeA2','a2-l15'].includes(unit) && [4,7,8,16].includes(id)) return <AuCabinet {...atelier} unit={unit}/>
     if (['sentierA2','a2-l14'].includes(unit) && [4,7,8,16].includes(id)) return <Excursions {...atelier} unit={unit}/>
     if (['saladeA2','a2-l13'].includes(unit) && [4,7,8,16].includes(id)) return <Destinataire {...atelier} unit={unit}/>
