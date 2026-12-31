@@ -261,11 +261,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Placer les services sur le plan de l’école | Disponible |
 | | | Trouver un ascenseur pour rejoindre la bibliothèque | Disponible |
 | | | Organiser un point de rencontre à la sortie | Disponible |
-| 3. Le matériel et les consignes | Demander un objet ou une personne | Emprunter le matériel oublié pour un cours | Texte prêt |
-| | | Distribuer le matériel demandé pour un atelier | Texte prêt |
-| | | Demander de répéter une consigne avant de commencer | Texte prêt |
-| | | Signaler le matériel manquant dans une trousse | Texte prêt |
-| | | Identifier la personne qui prête les tablettes | Texte prêt |
+| 3. Le matériel et les consignes | Demander un objet ou une personne | Emprunter le matériel oublié pour un cours | Disponible |
+| | | Distribuer le matériel demandé pour un atelier | Disponible |
+| | | Demander de répéter une consigne avant de commencer | Disponible |
+| | | Signaler le matériel manquant dans une trousse | Disponible |
+| | | Identifier la personne qui prête les tablettes | Disponible |
 | 4. Les devoirs et les examens | Demander une date ou une quantité | Récupérer les devoirs après une absence | Texte prêt |
 | | | Préparer un calendrier de révisions | Texte prêt |
 | | | Vérifier combien de pages rendre | Texte prêt |
