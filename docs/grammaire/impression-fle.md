@@ -58,7 +58,25 @@ node scripts/audit-impression-fle.cjs --complet --pdf
 node --test --test-name-pattern='^Impression FLE' scripts/test-grammar-fle.cjs
 ```
 
-La graine de tirage par défaut vaut 27. La variable `FLE_SEED` permet de la changer. Un échec indique la leçon, le support, la page et la version concernée. Les PDF de contrôle sont produits en mémoire. Pour examiner une page, ouvrir la même activité dans le générateur et choisir l’aperçu avant impression. Le classeur s’imprime séparément depuis la leçon.
+La graine de tirage par défaut vaut 27. La variable `FLE_SEED` permet de la changer. Un échec indique la leçon, le support, la page et la version concernée. Par défaut, les PDF de contrôle sont produits en mémoire. Pour examiner une page, ouvrir la même activité dans le générateur et choisir l’aperçu avant impression. Le classeur s’imprime séparément depuis la leçon.
+
+## Constituer un dossier de fiches témoins
+
+Pour une relecture rapide des trois niveaux, l’option `--temoins` sélectionne 18 exercices dans les menus de 14 leçons. On trouve entre autres les dialogues des salutations, les deux exercices de provenance, la lecture de l’heure, les comparaisons et les relatives. Chaque page élève est suivie de son corrigé.
+
+```sh
+# Conserver les épreuves dans un dossier neuf
+export FLE_DOSSIER_PDF="$(mktemp -d)"
+node scripts/audit-impression-fle.cjs --situations --pdf --temoins
+FLE_SEED=83 node scripts/audit-impression-fle.cjs --situations --pdf --temoins
+# En option, conversion en niveaux de gris avec Ghostscript (commande gs)
+node scripts/audit-impression-fle.cjs --situations --pdf --temoins --monochrome
+unset FLE_DOSSIER_PDF
+```
+
+Le nom du PDF contient la leçon, le tirage, le mode d’impression et le numéro de sa première page dans le contrôle. Le fichier texte associé indique pour chaque page le sous-thème, l’exercice et la face. L’export refuse d’écraser une épreuve existante. Utiliser un dossier neuf pour répéter les mêmes tirages. Les deux options d’export fonctionnent aussi sur une leçon complète en retirant `--temoins`.
+
+Relire les images et les indices en niveaux de gris. Par exemple, les échantillons de tissu restent identifiables grâce au mot de couleur imprimé à côté. Vérifier sur un exemplaire papier que les traits de réponse et les repères restent perceptibles.
 
 ## Charte commune des exercices
 

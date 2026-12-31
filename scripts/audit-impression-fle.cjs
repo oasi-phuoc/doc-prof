@@ -1,5 +1,6 @@
 /** Contrôle A4 hors ligne. Exemples dans docs/grammaire/impression-fle.md. */
 const fs = require('node:fs')
+const { execFileSync } = require('node:child_process')
 const path = require('node:path')
 const assert = require('node:assert/strict')
 const { chromium } = require('playwright')
@@ -34,6 +35,30 @@ const full = process.argv.includes('--complet')
 const pdf = process.argv.includes('--pdf')
 const grammarOnly = process.argv.includes('--situations')
 const seed = Number(process.env.FLE_SEED ?? 27)
+// Les témoins sont choisis dans les menus réels, en conservant les deux
+// faces et les coupures qu'impose la fiche. Leur export est facultatif.
+const temoin = process.argv.includes('--temoins')
+const destination = process.env.FLE_DOSSIER_PDF
+const monochrome = process.argv.includes('--monochrome')
+if (temoin) assert.ok(grammarOnly && pdf, 'Utiliser --temoins avec --situations et --pdf.')
+if (monochrome || destination) assert.ok(pdf, 'Ajouter --pdf pour imprimer les épreuves.')
+const epreuves = new Map([
+  ['a1-l01',[['salutations','fle-a1-l01-salutations-completer'],['identite','grammaire-4'],
+    ['nationalites','origine-pays'],['nationalites','origine-portrait']]],
+  ['a1-l02',[['a1-l02','grammaire-7']]],
+  ['a1-l10',[['couleurs','grammaire-4'],['tenue','grammaire-7']]],
+  ['a1-l11',[['boissons','grammaire-7']]],
+  ['a1-l12',[['recette','grammaire-7']]],
+  ['a1-l13',[['soignants','grammaire-4']]],
+  ['a1-l17',[['formalites','grammaire-7']]],
+  ['a1-l19',[['a1-l19','grammaire-4']]],
+  ['a1-l22',[['heureInvitation','grammaire-4']]],
+  ['a1-l24',[['meteo','grammaire-7']]],
+  ['a2-l07',[['a2-l07','grammaire-11']]],
+  ['a2-l18',[['a2-l18','grammaire-4']]],
+  ['a2-l20',[['a2-l20','grammaire-13']]],
+  ['b1-l04',[['','fle-b1-l04-point-1']]],
+])
 const institutional = { ...DEFAULT_INSTITUTIONAL, course: 'Français' }
 
 function* grammarExercises(lesson) {
@@ -41,6 +66,18 @@ function* grammarExercises(lesson) {
   const domain = 'fle-' + lesson.level.toLowerCase()
   const types = fleTypes.filter(t => t.topic === topic)
   const base = { ...defaultPage(domain), topic, contentSeed:seed }
+  if (temoin) {
+    for(const [unit,id] of epreuves.get(lesson.id)) {
+      const type=unit ? types.find(t=>unitFor(t)===unit) : types.find(t=>t.id===id)
+      assert.ok(type,lesson.id+' · '+unit+' · '+id)
+      const page={...base,exerciseType:type.id}
+      const configs=selectedFlePages(domain,page,[{id}],()=>({}))
+      assert.ok(configs.length && configs.every(c=>c.fleDossier?.part==='grammaire'),id)
+      for(const c of configs) c.fleDossier.draw=seed
+      yield [[unit,id].filter(Boolean).join('/'),configs]
+    }
+    return
+  }
   if (lesson.level === 'B1') {
     for (const t of types.filter(t => t.part === 'point')) {
       const configs = selectedFlePages(domain, {...base, exerciseType:t.id}, [{id:t.id}], () => ({}))
@@ -292,9 +329,12 @@ async function inspect(group) {
 async function main() {
   const lessons = grammarOnly ? [...courses.filter(c => unitTitles('fle-' + c.id)?.some(([unit]) => situationBanks.has(unit))),
     ...Object.entries(programme).map(([topic,l],i)=>({id:topic.slice(4),level:'B1',n:i+1,title:l.title}))] : courses
-  const selected = lessons.filter(c => (!process.env.FLE_LEVEL || c.level === process.env.FLE_LEVEL) &&
+  const selected = lessons.filter(c => (!temoin || epreuves.has(c.id)) && (!process.env.FLE_LEVEL || c.level === process.env.FLE_LEVEL) &&
     (!process.env.FLE_LESSON || c.id === process.env.FLE_LESSON))
   assert.ok(selected.length, 'Identifiant de leçon inconnu')
+  if (temoin && !process.env.FLE_LEVEL && !process.env.FLE_LESSON) {
+    assert.equal(selected.length, epreuves.size, 'Une leçon témoin a disparu')
+  }
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
   let count = 0, failures = 0
   try {
@@ -313,15 +353,28 @@ async function main() {
       return fs.existsSync(target) ? route.fulfill({ path: target }) : route.abort()
     })
     await page.goto('http://fle.test/')
+    if (destination) fs.mkdirSync(destination,{recursive:true})
     await page.addScriptTag({ content: 'window.fitFleContent = ' + fitFleContent.toString() })
     async function check(group, knownErrors) {
       const errors = knownErrors ?? await page.evaluate(inspect, group)
       for (const [id, reason] of errors) console.error(id, reason)
       failures += errors.length
       if (pdf) {
-        const bytes = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: false })
+        const original = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: false })
+        // Un filtre CSS sur chaque page aplatirait son texte en image.
+        const bytes = monochrome ? execFileSync('gs', [
+          '-dSAFER', '-dNOPAUSE', '-dBATCH', '-dQUIET', '-sDEVICE=pdfwrite',
+          '-dAutoRotatePages=/None', '-sColorConversionStrategy=Gray', '-dProcessColorModel=/DeviceGray',
+          '-sOutputFile=-', '-',
+        ], { input: original, maxBuffer: 256 * 1024 * 1024 }) : original
         const n = bytes.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length
         assert.equal(n, group.length, 'Pages PDF inattendues à partir de ' + group[0].id)
+        if (destination) {
+          const nom = [group[0].id.split('/')[0], seed, monochrome ? 'gris' : 'couleur', count + 1].join('-')
+          const chemin = path.join(destination, nom)
+          fs.writeFileSync(chemin + '.pdf', bytes, { flag: 'wx' })
+          fs.writeFileSync(chemin + '.txt', group.map((p, i) => [i+1, p.id].join(' · ')).join('\n')+'\n', { flag: 'wx' })
+        }
       }
       count += group.length
     }
