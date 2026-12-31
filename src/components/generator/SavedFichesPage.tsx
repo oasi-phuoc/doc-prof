@@ -1,5 +1,7 @@
 import { openInteractive } from '@/interactive/navigation'
-import { useEffect, useMemo, useState } from 'react'
+import { openCurrent, sessionKey } from '@/interactive/figaro/current'
+import { subject } from '@/interactive/figaro/policy'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ACCESS_DOMAIN_OPTIONS } from '@/access'
 import { Header } from '@/components/generator/Header'
 import { SelectBox } from '@/components/generator/SelectBox'
@@ -21,6 +23,21 @@ import { LoadingScreen } from '@/components/LoadingScreen'
 import { isTpfFamilyDomain } from '@/tcf/catalog'
 
 type Library = 'fiches' | 'tcf' | 'tpm' | 'alpha' | 'soutien'
+
+type LibraryView = {
+  scope: string
+  entry: string
+  library: Library
+  query: string
+  domainFilter: Domain | 'tous'
+  sort: 'domaine' | 'nom' | 'date'
+  position: number
+}
+
+// Only an opaque history marker survives outside this component. Neither
+// the search text nor the source fiche belongs in the URL or game history.
+let lastView: LibraryView | undefined
+const pilot = import.meta.env.VITE_FIGARO_PILOT === 'true'
 
 const TPM_DOMAINS = new Set<Domain>(['tpm', 'tcm-csc', 'tcm-cfr'])
 
@@ -69,10 +86,15 @@ export function SavedFichesPage({
 }) {
   const [configured] = useState(fichesApiConfigured)
   const [fiches, setFiches] = useState<LibraryFiche[]>([])
-  const [query, setQuery] = useState('')
-  const [domainFilter, setDomainFilter] = useState<Domain | 'tous'>('tous')
-  const [sort, setSort] = useState<'domaine' | 'nom' | 'date'>('domaine')
-  const [library, setLibrary] = useState<Library>('fiches')
+  const [view] = useState(() => pilot && lastView && history.state?.figaroLibrary === lastView.entry &&
+    sessionKey() === lastView.scope ? lastView : undefined)
+  const [query, setQuery] = useState(view?.query ?? '')
+  const [selectedDomain, setDomainFilter] = useState<LibraryView['domainFilter']>(view?.domainFilter ?? 'tous')
+  const [sort, setSort] = useState<LibraryView['sort']>(view?.sort ?? 'domaine')
+  const [library, setLibrary] = useState<Library>(view?.library ?? 'fiches')
+  const [opening, setOpening] = useState<string>()
+  const mounted = useRef(false)
+  const restored = useRef(false)
   const [bookRequest, setBookRequest] = useState<BookRequest | null>(null)
   const [loading, setLoading] = useState(configured)
   const [listRevision, setListRevision] = useState(0)
@@ -82,11 +104,22 @@ export function SavedFichesPage({
   const [loginHref, setLoginHref] = useState<string | null>(null)
 
   useEffect(() => {
+    mounted.current = true
+    lastView = undefined
+    return () => { mounted.current = false }
+  }, [])
+
+  useEffect(() => {
+    if (!loading && view && !restored.current) {
+      restored.current = true
+      window.scrollTo({ top: view.position, behavior: 'instant' })
+    }
+  }, [view, loading])
+
+  useEffect(() => {
     if (!configured) return
     const reconnect = ficheLoginHref('fiches')
     let cancelled = false
-    setLoading(true)
-    setError(null)
     void listLibraryFiches()
       .then(rows => {
         if (!cancelled) setFiches(rows)
@@ -112,10 +145,7 @@ export function SavedFichesPage({
     return ACCESS_DOMAIN_OPTIONS.filter((option) => present.has(option.id))
   }, [fiches, library])
 
-  useEffect(() => {
-    if (domainFilter === 'tous') return
-    if (!domainOptions.some((option) => option.id === domainFilter)) setDomainFilter('tous')
-  }, [domainFilter, domainOptions])
+  const domainFilter = domainOptions.some(option => option.id === selectedDomain) ? selectedDomain : 'tous'
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase()
@@ -140,6 +170,31 @@ export function SavedFichesPage({
   const chooseLibrary = (next: Library) => {
     setLibrary(next)
     setDomainFilter('tous')
+  }
+
+  const play = async (fiche: SavedFiche) => {
+    if (!pilot || !(fiche.domains.some(subject) || fiche.recipe.pages.some(page => subject(page.domain)))) {
+      return openInteractive(fiche.recipe, fiche.name, fiche.id)
+    }
+    if (opening) return
+    setOpening(fiche.id)
+    setModelError(null)
+    const scope = sessionKey()
+    try {
+      const { prepareSaved } = await import('@/interactive/figaro/transfer')
+      if (!mounted.current) return
+      const copy = await prepareSaved(fiche, scope)
+      if (!mounted.current || scope !== sessionKey()) return
+      const entry = crypto.getRandomValues(new Uint32Array(2)).join('-')
+      lastView = { scope, entry, library, query, sort, domainFilter, position: window.scrollY }
+      history.replaceState({ ...history.state, figaroLibrary: entry }, '')
+      openCurrent(copy)
+    } catch {
+      lastView = undefined
+      if (mounted.current) setModelError({ id: fiche.id, message: 'Impossible d’ouvrir cette copie. Actualisez la liste et vérifiez vos droits.' })
+    } finally {
+      if (mounted.current) setOpening(undefined)
+    }
   }
 
   const openFiche = (fiche: SavedFiche) => {
@@ -266,7 +321,11 @@ export function SavedFichesPage({
             {error ? (
               <p className="access-error" role="alert">
                 {error}{' '}
-                <button className="text-link" type="button" onClick={() => setListRevision(current => current + 1)}>
+                <button className="text-link" type="button" onClick={() => {
+                  setLoading(true)
+                  setError(null)
+                  setListRevision(current => current + 1)
+                }}>
                   Réessayer
                 </button>
               </p>
@@ -331,7 +390,9 @@ export function SavedFichesPage({
                             Nouveau tirage
                           </button>
                         )}
-                        {fiche.recipe && <button className="button small" type="button" onClick={() => openInteractive(fiche.recipe, fiche.name, fiche.id)}>Jouer cette fiche</button>}
+                        {fiche.recipe && <button className="button small" type="button" disabled={!!opening} onClick={() => void play(fiche)}>
+                          {opening === fiche.id ? 'Vérification de la fiche…' : 'Jouer cette fiche'}
+                        </button>}
                         {!fiche.readOnly && (
                           <button className="topbar-text-btn" type="button" onClick={() => setPendingDelete(fiche.id)}>
                             Supprimer

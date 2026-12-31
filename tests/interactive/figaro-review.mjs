@@ -27,6 +27,9 @@ async function browsers(port, names, fiches = false) {
   const base = 'http://' + host + ':' + port
   const vite = await createServer({
     server: { watch: null, hmr: false, strictPort: true, host, port },
+    // The saved list loads the print module lazily. Pre-bundle its dependencies
+    // so the first navigation does not invalidate imports on a cold checkout.
+    ...(fiches && { cacheDir:'node_modules/.vite-figaro-test', optimizeDeps: { include: ['jspdf','modern-screenshot'] } }),
     define: {
       'import.meta.env.VITE_FIGARO_PILOT': JSON.stringify('true'),
       'import.meta.env.VITE_FICHES_API_URL': JSON.stringify(fiches ? base : ''),

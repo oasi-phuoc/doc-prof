@@ -13,7 +13,7 @@ const migrations = await Promise.all(['0001_fiches.sql', '0002_personal_accounts
 const originalTimingSafeEqual = Object.getOwnPropertyDescriptor(crypto.subtle, 'timingSafeEqual')
 Object.defineProperty(crypto.subtle, 'timingSafeEqual', { value: timingSafeEqual, configurable: true })
 const vite = await createServer({
-  server: { middlewareMode: true, hmr: false, ws: false },
+  server: { middlewareMode: true, hmr: false, ws: false, watch: null },
   appType: 'custom',
   optimizeDeps: { noDiscovery: true, include: [] },
   define: {
@@ -27,7 +27,7 @@ async function clientAccess(domains) {
   const server = await createServer({
     configFile: false,
     resolve: { alias: { '@': resolve('src') } },
-    server: { middlewareMode: true, hmr: false, ws: false },
+    server: { middlewareMode: true, hmr: false, ws: false, watch: null },
     appType: 'custom',
     optimizeDeps: { noDiscovery: true, include: [] },
     define: {
@@ -100,8 +100,16 @@ try {
     for (const domain of ['grammaire', 'vie-scolaire', 'société', 'santé']) {
       assert.ok(!ACTIVE_DOMAIN_OPTIONS.some(option => option.id === domain))
     }
-    const { fleSections } = await vite.ssrLoadModule('/src/fle/domains.ts')
-    assert.deepEqual(fleSections.map(section => section.id).sort(), ['santé', 'société', 'vie-scolaire'])
+    const { fleSections, fleSourceDomain } = await vite.ssrLoadModule('/src/fle/domains.ts')
+    // Santé et vie scolaire sont dans les leçons. Les anciens exercices
+    // continuent à charger leurs banques sous les droits du niveau FLE.
+    assert.deepEqual(fleSections.map(section => section.id), ['société'])
+    for (const domain of fle) {
+      assert.equal(fleSourceDomain(domain, 'sante-exemple'), 'santé')
+      assert.equal(fleSourceDomain(domain, 'vie-scolaire-exemple'), 'vie-scolaire')
+      assert.equal(fleSourceDomain(domain, 'gram-exemple'), 'grammaire')
+      assert.equal(fleSourceDomain(domain, 'societe-exemple'), 'société')
+    }
     for (const role of ['admin', 'full']) {
       const allowed = domainsForAccount(role)
       for (const domain of [...fle, 'grammaire']) {

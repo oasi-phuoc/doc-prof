@@ -23,6 +23,7 @@ try {
   let calls = 0
   const history = []
   await page.route('**/fiches', route => {
+    if (route.request().isNavigationRequest()) return route.continue()
     history.push(route.request().method())
     calls++
     return route.fulfill({ json:{ fiches:[
@@ -32,6 +33,10 @@ try {
   const click = name => page.getByRole('button', { name:new RegExp('^'+name) }).first().click()
   await page.goto(url, { waitUntil:'domcontentloaded' })
   await click('Utiliser une fiche')
+  const filter = page.getByLabel('Matière et niveau de la fiche')
+  await filter.selectOption('algèbre')
+  assert.deepEqual(await filter.locator('option').allTextContents(),['Toutes les matières','Algèbre'])
+  await page.getByRole('searchbox').fill('mes comparaisons')
   await click(sheet.name)
   assert.equal(calls,1)
   await page.getByText('12 questions · Sans chrono').waitFor()
@@ -76,6 +81,28 @@ try {
   assert.equal(await page.getByLabel('Clé enseignant').count(),0)
   await click('Retour au tableau')
   assert.deepEqual(await page.locator('ol li').allTextContents(),all)
+  // Direct handoff from the saved list must preserve the exact first draw
+  // and return to the search. Stale rows never start a replacement game.
+  sheet.recipe = recipe
+  sheet.readOnly = true
+  await page.goto(base+'/fiches',{ waitUntil:'domcontentloaded' })
+  const search = page.getByRole('searchbox')
+  await search.fill('mes comparaisons')
+  await page.getByText('Partagée en lecture').waitFor()
+  await click('Jouer cette fiche')
+  await page.waitForURL(url)
+  await page.getByText('12 questions · Sans chrono').waitFor()
+  await page.getByText('Voir les questions').click()
+  assert.deepEqual(await page.locator('ol li').allTextContents(),prompts)
+  assert.equal(await page.evaluate(() => JSON.stringify(window.history.state).includes('comparaisons')),false)
+  await click('Retour à la bibliothèque')
+  await page.waitForURL(base+'/fiches')
+  await page.getByText('Partagée en lecture').waitFor()
+  assert.equal(await search.inputValue(),'mes comparaisons')
+  sheet.updatedAt = 'v3'
+  await click('Jouer cette fiche')
+  await page.getByText('Impossible d’ouvrir cette copie.',{exact:false}).waitFor()
+  assert.equal(page.url(),base+'/fiches')
   assert.ok(history.every(method => method === 'GET'))
   assert.deepEqual(errors,[])
   console.log('Bibliothèque simulée, conservation du tirage, lecture seule et contrôle de révision vérifiés.')

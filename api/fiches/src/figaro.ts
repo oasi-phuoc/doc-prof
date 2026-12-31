@@ -8,7 +8,7 @@ export type VerifyAccount = (token: string) => Promise<Access | undefined>
  * to a course. Check every activity before creating any durable room. */
 export function figaroRoom(access: Access | undefined, data: Record<string, unknown>, origin: string) {
   const denied = () => new CompetitionError('Cette sélection ne peut pas être partagée avec ce compte.', 403)
-  if (!access || Object.keys(data).some(k => !['programme', 'quiz', 'settings'].includes(k)) ||
+  if (!access || Object.keys(data).some(k => !['programme', 'quiz', 'settings', 'colors', 'shapes'].includes(k)) ||
     !data.programme || typeof data.programme !== 'object' || Array.isArray(data.programme) ||
     Object.keys(data.programme).some(k => !['domain', 'topic', 'exerciseTypes'].includes(k))) throw denied()
   const { domain, topic, exerciseTypes } = data.programme as Record<string, unknown>
@@ -25,5 +25,9 @@ export function figaroRoom(access: Access | undefined, data: Record<string, unkn
   quiz.title = labels[domain] + ' · Quiz proposé par l’enseignant'
   quiz.id = 'classroom'
   const settings = parseCompetitionSettings(data.settings)
-  return { quiz, settings: { ...settings, manualReview: true } }
+  // Keep the same A–F cards at the board and on each device. The room
+  // constructor validates each hex code and shape against the common list.
+  const { colors, shapes } = data
+  if (shapes !== undefined && (!Array.isArray(shapes) || new Set(shapes).size !== 6)) throw denied()
+  return { quiz, settings: { ...settings, manualReview: true }, colors, shapes }
 }

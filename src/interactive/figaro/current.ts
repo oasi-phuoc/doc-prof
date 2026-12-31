@@ -14,12 +14,12 @@ export function sessionKey() {
 }
 
 export type CurrentCopy = WorksheetCopy & { current: SavedFiche }
-type Transfer = { scope: string; copy: CurrentCopy }
+type Transfer = { scope: string; copy: CurrentCopy | WorksheetCopy }
 let pending: Transfer | undefined
 
 // A one-time, same-document transfer. No private material in the URL or the
 // history entry of the game. A fresh load always opens the ordinary pilot.
-export function openCurrent(copy: CurrentCopy) {
+export function openCurrent(copy: Transfer['copy']) {
   pending = { scope: sessionKey(), copy }
   try {
     window.history.pushState(null, '', '/interactif/figaro')

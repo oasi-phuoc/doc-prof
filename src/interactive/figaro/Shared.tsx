@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react'
 import { readAccessPassword } from '@/fiches/password'
 import { PALETTE, defaultShapes } from '../domain/palette'
+import { DisplayThemeProvider } from '../display-theme'
+import { loadLegacyPreferences } from '../legacy-preferences'
+import { readClassroomPreferences } from '../preferences'
 import { LocalPreparation, RemoteGame } from '../competition/CompetitionPage'
 import { createProgrammeRoom, programmeRoomsAvailable, saveRoomCapability, type RoomCapability } from '../competition/client'
 import { hasLocalCompetition } from '../competition/storage-key'
 import type { CompetitionQuiz } from '../competition/core'
 import type { ProgrammeQuiz } from './room'
+import type { Palette } from './printed'
 import { sessionKey } from './current'
 import '../interactive.css'
 
@@ -14,11 +18,21 @@ export type Shared = {
   round?: string
   quiz: CompetitionQuiz
   programme?: ProgrammeQuiz
+  palette?: Palette
+  contrast?: boolean
   verify: () => Promise<boolean>
 }
 
 const colors = PALETTE.map(c => c.color)
 export default function SharedPage({ copy, exit }: { copy: Shared; exit: () => void }) {
+  const [preferences, setPreferences] = useState(loadLegacyPreferences)
+  useEffect(() => {
+    let active = true
+    void readClassroomPreferences(loadLegacyPreferences()).then(value => {
+      if (active) setPreferences(value)
+    }, () => {})
+    return () => { active = false }
+  }, [])
   const [local, setLocal] = useState(false)
   const [host, setHost] = useState<RoomCapability>()
   const [seconds, duration] = useState(0)
@@ -47,7 +61,7 @@ export default function SharedPage({ copy, exit }: { copy: Shared; exit: () => v
       if (!remote) { setCredential(''); setLocal(true); return }
       const token = readAccessPassword()
       if (!programme || !token || !credential.trim() || !service) return
-      const { code, token: hostToken } = await createProgrammeRoom(quiz, settings, programme, credential, token)
+      const { code, token: hostToken } = await createProgrammeRoom(quiz, settings, programme, credential, token, copy.palette)
       if (sessionKey() !== scope) return
       const access = { code, token: hostToken, role: 'host' as const, returnTo: '/interactif/figaro' }
       saveRoomCapability(access)
@@ -56,8 +70,10 @@ export default function SharedPage({ copy, exit }: { copy: Shared; exit: () => v
       warn(error instanceof Error && error.message ? error.message : 'Création impossible. Vérifie la connexion et le compte.')
     } finally { pending(false); setCredential('') }
   }
-  if (host) return <RemoteGame access={host} onExit={exit} />
-  if (local) return <LocalPreparation quiz={quiz} settings={settings} colors={colors} shapes={defaultShapes} onExit={exit} />
+  if (host || local) return <DisplayThemeProvider preferences={copy.contrast ? { ...preferences, theme: 'high-contrast' } : preferences}>
+    {host ? <RemoteGame access={host} onExit={exit} />
+      : <LocalPreparation quiz={quiz} settings={settings} colors={copy.palette?.colors ?? colors} shapes={copy.palette?.shapes ?? defaultShapes} onExit={exit} />}
+  </DisplayThemeProvider>
   return <div className="fg-page"><main className="fg-stack">
     <div className="fg-row"><h1>Quiz en classe</h1><button disabled={busy} onClick={exit}>Retour au tableau</button></div>
     <p>{copy.round && <strong>{copy.round} · </strong>}{quiz.title} · {quiz.items.length} question(s) · Une mascotte par joueur, sans nom.</p>

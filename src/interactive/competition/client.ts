@@ -82,14 +82,15 @@ export async function programmeRoomsAvailable(signal: AbortSignal) {
 }
 
 export async function createProgrammeRoom(quiz: CompetitionQuiz, settings: CompetitionSettings, programme: ProgrammeQuiz,
-  teacherKey: string, account: string): Promise<RoomReply> {
+  teacherKey: string, account: string, palette?: { colors: string[]; shapes: ShapeId[] }): Promise<RoomReply> {
   if (!sameFicheService() || !teacherKey.trim() || !account) throw Error('Accès enseignant indisponible.')
   let response: Response
   try {
     response = await fetch(base() + '/rooms/figaro', {
       method: 'POST', credentials: 'omit', cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(15000),
       headers: { Authorization: 'Bearer ' + teacherKey.trim(), 'Content-Type': 'application/json', 'X-Clairfle-Account': account },
-      body: JSON.stringify({ quiz: { ...quiz, id: 'classroom' }, programme, settings }),
+      body: JSON.stringify({ quiz: { ...quiz, id: 'classroom' }, programme, settings,
+        colors: palette?.colors, shapes: palette?.shapes }),
     })
   } catch { throw Error('Connexion interrompue. Le quiz reste disponible au tableau.') }
   const reply = await response.json().catch(() => null)

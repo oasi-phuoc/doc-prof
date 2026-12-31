@@ -392,7 +392,7 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
       const round = groups.length > 1 ? 'Manche ' + (index + 1) + ' sur ' + groups.length : undefined
       const quiz = sharedQuiz(round ? scope + '/' + round : scope, copy.chapter.domain, part.questions, location.origin)
       const programme = copy.modified ? undefined : publishedSelection(copy.bank, part.questions)
-      share({ scope, round, quiz, programme, verify: () => verify(copy) })
+      share({ scope, round, quiz, programme, palette, contrast: options.contrast, verify: () => verify(copy) })
     } catch { setShareError('Ce support est réservé au tableau. La sélection reste inchangée.') }
   })
   const mixQuestions = (previous: Draft) => guarded(async () => {
@@ -437,6 +437,11 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
     if (!run) body.current?.focus({ preventScroll: true })
   }, [screen, run, candidate])
 
+  const fromLibrary = handoff && !('current' in handoff)
+  const returnToSource = () => {
+    const target = fromLibrary ? 'la bibliothèque' : 'la fiche'
+    if (!draft?.modified || confirm('Quitter la préparation modifiée et revenir à ' + target + ' ?')) returnToWorksheet()
+  }
   const back = useRef<(() => void) | null>(null)
   useGameBack(screen !== 'home' || !!run || !!candidate, () => {
     if (suspended || checking || scope !== sessionKey()) return
@@ -444,10 +449,7 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
     if (candidate) { preview(undefined); return }
     if (back.current) { back.current(); return }
     if (run) { setRun(undefined); return }
-    if (screen === 'prepare' && draft?.current) {
-      if (!draft.modified || confirm('Quitter la préparation modifiée et revenir à la fiche ?')) returnToWorksheet()
-      return
-    }
+    if (screen === 'prepare' && (draft?.current || fromLibrary)) return returnToSource()
     if (screen === 'editor') edit(undefined)
     if (screen === 'theme') setScreen('fiche')
     else if (['modify', 'editor', 'bankModify', 'workshop', 'appendSheet', 'appendBank'].includes(screen)) setScreen('prepare')
@@ -638,9 +640,9 @@ function Pilot({ chapters, scope, share, suspended }: { suspended: boolean; chap
           <button onClick={() => { setAppendError(''); setScreen('appendBank') }}>Ajouter un thème ou module</button>
           {configured && <button onClick={() => { setAppendError(''); setScreen('appendSheet') }}>Ajouter une fiche</button>}
         </div>}
-        {draft.current && <button onClick={() => {
-          if (!draft.modified || confirm('Quitter la préparation modifiée et revenir à la fiche ?')) returnToWorksheet()
-        }}>Retour à la fiche</button>}
+        {(draft.current || fromLibrary) && <button onClick={returnToSource}>
+          {fromLibrary ? 'Retour à la bibliothèque' : 'Retour à la fiche'}
+        </button>}
         {draft.source && <>
           <p>Copie de la fiche · L’original reste inchangé.</p>
         </>}
