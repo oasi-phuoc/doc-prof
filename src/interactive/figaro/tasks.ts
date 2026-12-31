@@ -13,6 +13,7 @@ export type Task = {
   images?: string[]
   labels?: string[]
   audio?: string[]
+  maxListens?: number
   playlist?: string[]
   actions?: WorksheetDocument['actions']
   skill?: 'PE' | 'PO' | 'CE' | 'CO'

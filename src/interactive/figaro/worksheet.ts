@@ -11,6 +11,7 @@ import { currentSupport, type SupportVersion, invalidQuestion, labels, type Chap
 import { subject, type Access } from './policy'
 import { fleSheet } from './fle-sheet'
 import { tcfTasks } from './tcf-tasks'
+import { tcfSheet } from './tcf-sheet'
 import { tcfAudioSrc, tcfImageSrc } from '@/tcf/media'
 import { practicalTask, guidedTask, type Task } from './tasks'
 import { accessibleWorksheet } from './worksheet-access'
@@ -99,7 +100,7 @@ export function copyWorksheet(access: Access, sheet: SavedFiche, seed = sheet.re
   if (!subject(domain)) throw new Error('Domaine indisponible.')
   const chapter = { domain, topic: page.topic, name: labels[domain], units: [] }
   const workshops = new Map<number, Task[]>()
-  const fle = new Map<number, NonNullable<ReturnType<typeof fleSheet>>>()
+  const documents = new Map<number, NonNullable<ReturnType<typeof fleSheet>>>()
   const originals = new Map<string, MathItem[]>()
   const result = convertRecipe(recipe, sheet.name, (block, page, index) => {
     if (block.items.some(item => item.libreError)) return false
@@ -108,11 +109,12 @@ export function copyWorksheet(access: Access, sheet: SavedFiche, seed = sheet.re
         (support >= 2 && config.domain === 'logistique-eva')) {
       originals.set(page + '/' + index, block.items)
     }
-    if (config.domain.startsWith('fle-')) {
-      const copy = fleSheet(block, page, index, block.tcfFormModes ?? config.tcfFormModes, recipe.imageOverrides)
-      if (!copy) return false
-      const previous = fle.get(page)
-      if (!previous) fle.set(page, copy)
+    const copy = config.domain.startsWith('fle-')
+      ? fleSheet(block, page, index, block.tcfFormModes ?? config.tcfFormModes, recipe.imageOverrides)
+      : support >= 3 && config.domain.startsWith('tcf-') ? tcfSheet(block, page, index, recipe.imageOverrides) : undefined
+    if (copy) {
+      const previous = documents.get(page)
+      if (!previous) documents.set(page, copy)
       else {
         previous.questions.push(...copy.questions)
         previous.tasks.push(...copy.tasks)
@@ -143,7 +145,7 @@ export function copyWorksheet(access: Access, sheet: SavedFiche, seed = sheet.re
     }
     const start = issues.length
     const before = questions.length + tasks.length
-    const contents = fle.get(i)
+    const contents = documents.get(i)
     if (contents) {
       tasks.push(...contents.tasks)
       questions.push(...contents.questions)

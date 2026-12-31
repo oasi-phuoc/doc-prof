@@ -1,7 +1,7 @@
 import type { Question } from './types'
 
 /** Only an explicit listening instruction sets a quota; ordinary audio stays unlimited. */
-export function maxListensFor(questions: Question[]): number | undefined {
+export function maxListensFor(questions: Pick<Question, 'audioMaxListens' | 'instruction'>[]): number | undefined {
   const limits = questions.flatMap((question) => {
     if (question.audioMaxListens !== undefined) return [question.audioMaxListens]
     const text = (question.instruction ?? '').replace(/\[\[[^\]]*\]\]/g, '').normalize('NFC')

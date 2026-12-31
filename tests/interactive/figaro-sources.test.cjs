@@ -217,15 +217,86 @@ test('Les quatre compétences TCF gardent leurs supports et leurs réponses sous
         count++
         for (const task of series.tasks) {
           assert.ok(task.model && task.prompt,key)
-          if (topic === 'tcf-co') assert.ok(task.images.length && task.audio.length,key)
+          if (topic === 'tcf-co') assert.ok(task.audio.length && (task.skill === 'CO' || task.images.length),key)
         }
         if (topic === 'tcf-co') for (const q of series.questions) {
-          assert.ok(q.audio && q.group,key)
+          assert.ok(q.audio && q.group && q.maxListens === 2,key)
+        }
+        if (topic === 'tcf-ce') for (const q of series.questions) {
+          assert.ok(q.context && q.group && q.hint,key)
+          assert.ok(q.delayed || q.explanation || series.questions.length === 1,key)
+          assert.equal(q.choiceImages, undefined, key)
         }
       }
       assert.ok(count, domain + ' ' + topic)
     }
   }
+})
+
+test('TCF · la fiche garde sa forme active, le document, les adresses et les modèles hors score', async () => {
+  const { branches, prepareSelection } = figaro('programmes')
+  const { copyWorksheet } = figaro('worksheet')
+  const { hash } = load(root + '/src/interactive/domain/seeds')
+  const domain = 'tcf-csc'
+  const topic = 'tcf-ce'
+  const id = 'tcf-ce-ex-1'
+  const page = branches(access,domain).find(t => t.topic === topic).units.find(u => u.id === id).page
+  const options = { seed: (19 ^ hash(id)) >>> 0 }
+  const selection = { domain, topic, ids: [id], seed: 19 }
+  const previous = await prepareSelection(access, selection, 2)
+  const reading = copyWorksheet(access,sheet([page],options))
+  const images = previous.questions[0].choiceImages
+  assert.equal(images.length,3)
+  assert.equal(reading.questions.length,6)
+  assert.equal(reading.questions[0].choiceImages,undefined)
+  assert.ok(reading.questions[0].context.includes('Comment retirer votre certificat ?'))
+  const image = copyWorksheet(access,sheet([{...page,tcfFormModes:[undefined,'qcm_image']}],options))
+  assert.deepEqual(image.questions[0].choiceImages,images)
+  const changed = copyWorksheet(access,sheet([{...page,tcfFormModes:[undefined,'qcm_image','lignes']}],{
+    ...options, imageOverrides: { [images[1]]: '/lib/images/copied.png' },
+  }))
+  assert.equal(changed.questions.length,0)
+  assert.equal(changed.tasks.length,1)
+  assert.equal(changed.tasks[0].skill,'CE')
+  assert.equal(changed.tasks[0].images[1],'/lib/images/copied.png')
+  assert.ok(changed.tasks[0].model.includes('A5'))
+  assert.ok(changed.tasks[0].prompt.includes(reading.questions[1].prompt))
+  const email = await prepareSelection(access, { domain:'tcf-cfr', topic, ids:['tcf-ce-ex-3'], seed:19 })
+  assert.match(email.questions[0].context,/^De · .+\nÀ · .+\nObjet · Vacances/)
+  const audio = branches(access,domain).find(t => t.topic === 'tcf-co').units.find(u => u.id === 'tcf-co-ex-2').page
+  const listening = copyWorksheet(access,sheet([{...audio,tcfFormModes:[undefined,'lignes']}],{
+    seed: (19 ^ hash('tcf-co-ex-2')) >>> 0,
+  }))
+  assert.equal(listening.questions.length,0)
+  assert.equal(listening.tasks[0].skill,'CO')
+  assert.equal(listening.tasks[0].audio.length,3)
+  assert.match(listening.tasks[0].prompt,/Piste 1[\s\S]+Piste 2[\s\S]+Piste 3/)
+})
+
+test('TCF · supports par piste, repères du corrigé et tableaux de lecture', () => {
+  const { tcfSheet } = figaro('tcf-sheet')
+  const forms = ['Quand part le train ?', 'Où va le train ?'].map((enonce,i) => ({
+    kind:'qcm', enonce, choix:[{texte:'A',correct:true},{texte:'B',correct:false}], audioSrc:'/lib/audio/test'+i+'.mp3',
+  }))
+  const exercise = { id:'test', competence:'CO', type_exercice:'complet',
+    support:{ audios:forms.map(f=>f.audioSrc), images:['gare.png','train.png'], transcription:['À midi.','À Berne.'] },
+    questions:forms.map((f,i)=>({enonce:f.enonce,ecoute:{preuve:i===0?'midi':'Berne'}})) }
+  const block = { title:'Trajet', instruction:'Il y a 3 écoutes.', exerciseType:'tcf-co-ex-3',
+    items:[{tcf:{kind:'support',exercise}},...forms.map(tcf=>({tcf}))] }
+  const listening = tcfSheet(block,0,0)
+  assert.deepEqual(listening.questions.map(q=>q.maxListens),[3,3])
+  assert.deepEqual(listening.questions.map(q=>q.explanation),['« midi »','« Berne »'])
+  assert.deepEqual(listening.questions.map(q=>q.images[0]),['/lib/images/gare.png','/lib/images/train.png'])
+  assert.deepEqual(listening.questions.map(q=>q.transcript),exercise.support.transcription)
+  assert.notEqual(listening.questions[0].group,listening.questions[1].group)
+  exercise.questions[1].correctionARevoir = true
+  assert.match(tcfSheet(block,0,0).issues[0].reason,/vérifier/)
+  const article = { id:'avis', competence:'CE', type_exercice:'annonce',
+    support:{ titre:'Avis', texte:'Le train part de Vevey à midi.', tableau_vrai_faux:true }, questions:[] }
+  const table = [{text:'Départ le matin.',correct:false,evidence:'Le train part à midi.'}]
+  const ce = tcfSheet({ ...block, items:[{tcf:{kind:'support',exercise:article}},{grammarCoTrueFalse:table}] },0,0)
+  assert.equal(ce.questions[0].correct,1)
+  assert.deepEqual(ce.questions[0].choices,['Vrai','Faux'])
 })
 
 test('Indices EVA · 1 111 QCM vérifiés au mot près, hors copies privées modifiées', () => {

@@ -6,8 +6,8 @@ import { exactExpression } from '../domain/exact-math'
 export { labels, type Subject } from './policy'
 
 // Zero denotes journals created before pedagogical annotations were versioned.
-export const currentSupport = 2
-export type SupportVersion = 0 | 1 | typeof currentSupport
+export const currentSupport = 3
+export type SupportVersion = 0 | 1 | 2 | typeof currentSupport
 
 type Item = [prompt: string, choices: string[], correct: number, explanation: string, hint: string]
 export type Chapter = {
