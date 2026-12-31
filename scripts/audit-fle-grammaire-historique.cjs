@@ -177,6 +177,8 @@ for(const [unit,id,label,next,why] of [
   ['outilsBureau','gram-ex-f7-curriculum-t','Accorder l’adjectif avec le nouveau nom','G053','Le matériel remplace les sujets généraux de l’ancienne série.'],
   ['caractere','theorie-avoir-qualite','Avoir et le nom d’une qualité','theorie-accord-qualite','Le lexique actif contient des adjectifs.'],
   ['fle-b1-l04','b1-l04-1/1','Relier deux informations avec dont','b1-l04-1/2','Dans la première version, la réponse était toujours « dont ». Contrôler aussi la suppression de « en » et des possessifs.'],
+  ['reportageA2','reportageA2/1','Accorder le participe dans une nouvelle','reportageA2/2','Passer des notes de la rédaction à la phrase à diffuser en partant de l’infinitif.'],
+  ['a2-l05','a2-l05/1','Rapporter la vie du musée','a2-l05/2','Former le participe à partir de l’infinitif puis l’accorder avec le sujet du déplacement.'],
   ['a2-l03','a2-l03/1','Annoncer une démarche de location','a2-l03/2','Relier une pièce du dossier à une prochaine démarche au futur proche.'],
   ['visiteA2','visiteA2/1','Interroger pendant la visite','visiteA2/2','Partir d’un problème observé et former une question au futur proche.'],
   ['demenagementA2','demenagementA2/1','Annoncer une action à faire ou à éviter','demenagementA2/2','Déduire la décision du plan de déménagement et encadrer aller pour la négation.'],

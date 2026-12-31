@@ -282,9 +282,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Accorder le participe passé avec la personne qui se déplace · 50 situations
 
-- G11 · Le poissonnier • reparti • avec ses caisses (**Écrivez au passé composé avec être.**) → Le poissonnier est reparti avec ses caisses.
-- G12 · Des passants • venu • goûter le pain (**Écrivez au passé composé avec être.**) → Des passants sont venus goûter le pain.
-- G14 · **La pluie • arrivé • pendant le direct. Que racontes-tu ? Racontez cet événement au passé composé.** → La pluie est arrivée pendant le direct.
+- G04 · **Préparer le journal du marché** · Repérez qui fait l’action et choisissez le participe passé qui convient.
+- G07 · **Terminer les nouvelles du marché** · Mettez le verbe entre parenthèses au participe passé et accordez-le avec le sujet.
+- G08 · **Relire le reportage avant diffusion** · L’accord en gras est faux. Corrigez-le et réécrivez la phrase.
+- G16 · **Passer des notes au reportage** · Complétez chaque phrase du reportage avec le participe passé accordé.
+- G11 · L’animatrice • revenir • à temps pour la météo (**Utilisez être au passé composé. Accordez le participe passé.**) → L’animatrice est revenue à temps pour la météo.
+- G12 · Les fourgons • sortir • du parking couvert (**Utilisez être au passé composé. Accordez le participe passé.**) → Les fourgons sont sortis du parking couvert.
+- G14 · **Le public cherche une sortie. Les familles • passer • par la cour de l’école. Quelle nouvelle annoncez-vous ? Pour le journal, écrivez une phrase au passé composé avec être.** → Les familles sont passées par la cour de l’école.
 
 ### L’exposition déplacée
 
@@ -292,9 +296,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Raconter un déplacement avec être au passé composé · 50 situations
 
-- G11 · La file • arrivé • dans la rue (**Écrivez au passé composé avec être.**) → La file est arrivée dans la rue.
-- G12 · Trois danseuses • arrivé • pour le spectacle (**Écrivez au passé composé avec être.**) → Trois danseuses sont arrivées pour le spectacle.
-- G14 · **Un taxi • venu • chercher la doyenne. Que racontes-tu ? Racontez cet événement au passé composé.** → Un taxi est venu chercher la doyenne.
+- G04 · **Suivre les déplacements au musée** · Lisez le fait observé et choisissez le participe qui s’accorde avec le sujet.
+- G07 · **Compléter le récit de la visite** · Utilisez le verbe entre parenthèses. Ajoutez le participe passé avec la bonne terminaison.
+- G08 · **Corriger le compte rendu du musée** · Observez le genre et le nombre du sujet. Corrigez le mot en gras et recopiez la phrase.
+- G16 · **Raconter le changement de lieu** · Complétez chaque déplacement. Accordez le participe passé sans modèle.
+- G11 · Un petit cadre • tomber • de la table (**Utilisez être au passé composé. Accordez le participe passé.**) → Un petit cadre est tombé de la table.
+- G12 · L’invitation au musée • parvenir • aux artistes (**Utilisez être au passé composé. Accordez le participe passé.**) → L’invitation au musée est parvenue aux artistes.
+- G14 · **Une gardienne termine son service. La gardienne • rentrer • à pied après la fermeture. Que racontez-vous sur le musée ? Racontez ce déplacement au passé composé avec être.** → La gardienne est rentrée à pied après la fermeture.
 
 ## A2.6
 

@@ -204,7 +204,7 @@ test('Les fiches courtes gardent leurs anciennes sélections et renouvellent les
     for (const exercise of ['text','write']) {
       const page = { exerciseType:'fle-'+id+'-'+exercise }
       const draw = generateFle(page,35).items[0].flePage.encounter
-      assert.equal(draw.selection.grammarRevision,['a1-l11-2','a1-l12-1','a1-l19-2'].includes(id) || ['fle-a1-l10','fle-a1-l17','fle-a1-l21','fle-a1-l22','fle-a1-l24','fle-a2-l01','fle-a2-l02','fle-a2-l03','fle-a2-l04','fle-a2-l07','fle-a2-l18','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
+      assert.equal(draw.selection.grammarRevision,['a1-l11-2','a1-l12-1','a1-l19-2'].includes(id) || ['fle-a1-l10','fle-a1-l17','fle-a1-l21','fle-a1-l22','fle-a1-l24','fle-a2-l01','fle-a2-l02','fle-a2-l03','fle-a2-l04','fle-a2-l05','fle-a2-l07','fle-a2-l18','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
       for (const row of draw.selection.rows) {
         assert.ok(!taken.has(row))
         taken.add(row)
@@ -821,7 +821,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   const {stepTitle}=get('dossier/parcours')
   const {exerciseTitle}=get('entrainement/titles')
   let count=0
-  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2']) {
+  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2','reportageA2','a2-l05']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
     for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
@@ -847,7 +847,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,154)
+  assert.equal(count,162)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{
@@ -1633,6 +1633,58 @@ test('Logement · annoncer les démarches, interroger sur place et distinguer le
       const rows=[1,16,47]
       const cases=situationBank(unit,revision).cases
       const page=fleTypes.find(t=>t.topic==='fle-a2-l03' && t.page==='text')
+      const draw=generateFle({exerciseType:page.id,fleSelection:{grammarRevision:revision,rows}},71).items[0].flePage.encounter
+      for (const row of rows) {
+        assert.deepEqual(bankOf(draw).questionRow(draw,row).slice(0,2),[cases[row].prompt,cases[row].answer])
+      }
+    }
+  }
+})
+
+test('Reportages · partir de l’infinitif, vérifier les quatre accords avec être et garder les notes de terrain',()=>{
+  const {situationBank}=get('grammaire/banks')
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  const {bankOf}=get('enchante/bank')
+  for(const unit of ['reportageA2','a2-l05']) {
+    const bank=situationBank(unit,2)
+    assert.equal(bank.revision,2)
+    assert.equal(bank.cases.length,50)
+    const genres=new Set()
+    const irreguliers={venir:'venu',sortir:'sorti',devenir:'devenu',descendre:'descendu',revenir:'revenu',partir:'parti',
+      naître:'né',intervenir:'intervenu',repartir:'reparti',apparaître:'apparu',parvenir:'parvenu'}
+    for(const c of bank.cases) {
+      const [sujet,infinitif,fin]=c.source.split(' • ')
+      assert.ok(c.cue.includes(c.source) && c.hint===infinitif,c.id)
+      const accord=c.reason.match(/est (masculin|féminin) (singulier|pluriel)/)
+      genres.add(accord[0])
+      const pluriel=accord[2]==='pluriel'
+      const participe=(irreguliers[infinitif] || infinitif.replace(/er$/,'é'))+
+        (accord[1]==='féminin'?'e':'')+(pluriel?'s':'')
+      assert.equal(c.answer,participe,c.id)
+      assert.equal(c.full,sujet+(pluriel?' sont ':' est ')+participe+' '+fin+'.',c.id)
+      assert.ok(grammarTokens(c.full,c.id).filter(t=>t.category==='verbe').length>=2,c.id)
+    }
+    assert.equal(genres.size,4)
+    for (const id of [4,7,8,16]) {
+      const task={unit,id,revision:2,draw:83,chapter:{exercises:[]},quantity:50,hints:false}
+      const page=render(Grammar,task,false)
+      const key=render(Grammar,task,true)
+      assert.ok(!render(Grammar,{...task,revision:1},false).includes('data-case='))
+      for (const c of bank.cases) {
+        const panel=page.split('data-case="'+c.id+'"')[1].split('data-case=')[0]
+        assert.ok(panel.includes(c.cue.split(' '+c.source)[0]),c.id)
+        assert.ok(!panel.includes(c.full),c.id)
+        assert.equal(panel.includes('fd-word-choices'),id===4)
+        if(id===8) assert.ok([c.other,c.wrong].some(v=>panel.includes('<b>'+v+'</b>')),c.id)
+        else assert.ok(panel.includes('('+c.hint+')'),c.id)
+        assert.ok(key.includes('>'+(id===8?c.full:c.answer)+'</b>'),c.id)
+        assert.ok(key.includes(c.reason),c.id)
+      }
+    }
+    if(unit==='a2-l05') for(const revision of [1,2]) {
+      const rows=[3,15,48]
+      const cases=situationBank(unit,revision).cases
+      const page=fleTypes.find(t=>t.topic==='fle-a2-l05' && t.page==='text')
       const draw=generateFle({exerciseType:page.id,fleSelection:{grammarRevision:revision,rows}},71).items[0].flePage.encounter
       for (const row of rows) {
         assert.deepEqual(bankOf(draw).questionRow(draw,row).slice(0,2),[cases[row].prompt,cases[row].answer])

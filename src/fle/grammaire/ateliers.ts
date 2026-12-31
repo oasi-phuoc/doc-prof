@@ -2,6 +2,18 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  reportageA2:{
+    4:['Préparer le journal du marché','Repérez qui fait l’action et choisissez le participe passé qui convient.'],
+    7:['Terminer les nouvelles du marché','Mettez le verbe entre parenthèses au participe passé et accordez-le avec le sujet.'],
+    8:['Relire le reportage avant diffusion','L’accord en gras est faux. Corrigez-le et réécrivez la phrase.'],
+    16:['Passer des notes au reportage','Complétez chaque phrase du reportage avec le participe passé accordé.'],
+  },
+  'a2-l05':{
+    4:['Suivre les déplacements au musée','Lisez le fait observé et choisissez le participe qui s’accorde avec le sujet.'],
+    7:['Compléter le récit de la visite','Utilisez le verbe entre parenthèses. Ajoutez le participe passé avec la bonne terminaison.'],
+    8:['Corriger le compte rendu du musée','Observez le genre et le nombre du sujet. Corrigez le mot en gras et recopiez la phrase.'],
+    16:['Raconter le changement de lieu','Complétez chaque déplacement. Accordez le participe passé sans modèle.'],
+  },
   'a2-l03':{
     4:['Annoncer une démarche de location','Repérez qui prépare le dossier. Choisissez la forme du verbe aller.'],
     7:['Planifier la candidature','Complétez chaque projet au futur proche.'],
