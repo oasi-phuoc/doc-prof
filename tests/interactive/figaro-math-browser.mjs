@@ -17,11 +17,11 @@ try {
   const click = name => button(name).click()
   await page.goto(base + '/interactif/figaro', { waitUntil: 'domcontentloaded' })
   await click('Par thème')
-  // The first visit to the selector loads all subject catalogues under Vite.
-  await page.locator('select').first().selectOption('géométrie', { timeout: 240000 })
+  await page.locator('select').first().selectOption('géométrie')
   await page.locator('select').last().selectOption('proprietes-formes')
   await click('Préparer le jeu')
-  await page.getByText(/^Les réponses de cet exercice sont liées/).waitFor()
+  // Full course data is fetched only when preparing the first selection.
+  await page.getByText(/^Les réponses de cet exercice sont liées/).waitFor({ timeout: 240000 })
   assert.ok(await button('Figaro').isDisabled())
   await click('Lancer le quiz')
   const prompts = new Set()

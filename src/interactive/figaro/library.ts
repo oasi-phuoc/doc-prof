@@ -1,12 +1,9 @@
-import { domainsForAccount, readAccessAccount } from '@/access'
+import { access } from './current'
 import { listFiches } from '@/fiches/api'
 import { accessibleWorksheet } from './worksheet-access'
 import { versionOf, type Reference } from './worksheet'
 
-export function access() {
-  const account = readAccessAccount()
-  return { account, domains: domainsForAccount(account) }
-}
+export { access }
 
 export async function library() {
   const sheets = await listFiches()

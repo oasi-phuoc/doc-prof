@@ -224,6 +224,8 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
     setScreen('prepare')
   }
   const [candidate, preview] = useState<Draft>()
+  const feedback = useRef<HTMLDetailsElement>(null)
+  const quizButton = useRef<HTMLButtonElement>(null)
   const [mix, setMix] = useState(false)
   const [appendError, setAppendError] = useState('')
   const [shareError, setShareError] = useState('')
@@ -342,6 +344,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
   const resumeLast = () => guarded(async () => {
     const data = loadCheckpoint(storageKey)
     if (!data) { setLastGame(null); return }
+    if (draft?.modified && !confirm('Reprendre cette partie et remplacer la préparation modifiée de cet onglet ?')) return
     let copy: Draft
     if ('compositionId' in data.source) {
       copy = await openEdition(scope, create, data.source.compositionId)
@@ -622,6 +625,16 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
   const listening = draft?.questions.some(q => q.audio)
   const delayed = draft?.questions.some(q => q.delayed)
   const missing = draft?.questions.findIndex(needsFeedback) ?? -1
+  const help = draft?.questions[missing]
+  const target = help && (!help.hint.trim() || revealsAnswer(help)) ? 'hint' : 'explanation'
+  function editFeedback() {
+    const panel = feedback.current
+    if (!panel) return
+    panel.open = true
+    const field = panel.querySelector<HTMLInputElement>('[data-help="' + target + '-' + missing + '"]')
+    field?.focus()
+    field?.scrollIntoView({ block:'center' })
+  }
   const issues = draft?.source?.issues ?? draft?.issues ?? []
   const pq = draft?.chapter.domain === 'logistique-pq'
   const canShare = draft && !solo && kind === 'quiz' && !listening && !delayed && !pq && !draft.questions.some(q => q.clock)
@@ -811,15 +824,22 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
       {listening && <p className="fg-note">Les questions d’écoute se jouent en quiz. La correction arrive après la dernière question du document.</p>}
       {delayed && <p className="fg-note">Les réponses de cet exercice sont liées. Joue au tableau ou en solo. La correction attend la dernière question du groupe.</p>}
       {!listening && !delayed && (draft.source || draft.bank || draft.parts || missing >= 0 || authoring) && count > 0 && <div className="fg-note">
-        {missing >= 0 && <p role="status">{revealsAnswer(draft.questions[missing])
-          ? 'L’indice de la question ' + (missing + 1) + ' donne la réponse. Propose une piste ou lance le quiz.'
-          : 'Pour jouer à Figaro, complète l’indice et l’explication de la question ' + (missing + 1) + ' ou lance le quiz.'}</p>}
-        <details><summary>Compléter les questions pour Figaro</summary>
+        {help && <>
+          <p role="status">{revealsAnswer(help)
+            ? 'L’indice de la question ' + (missing + 1) + ' donne la réponse.'
+            : 'Il manque ' + (target === 'hint' ? 'un indice' : 'une explication') + ' pour la question ' + (missing + 1) + '.'}</p>
+          <div className="fg-line">
+            <button onClick={editFeedback}>{target === 'explanation' ? 'Ajouter une explication'
+              : revealsAnswer(help) ? 'Modifier l’indice' : 'Ajouter un indice'}</button>
+            <button onClick={() => { setKind('quiz'); quizButton.current?.focus() }}>Jouer en quiz</button>
+          </div>
+        </>}
+        <details ref={feedback}><summary>Compléter les questions pour Figaro</summary>
           {draft.questions.map((q, i) => <div key={i} className="fg-panel">
             <strong>{i + 1}. {q.prompt}</strong>
             {(['hint', 'explanation'] as const).map(field => <label key={field}>
               {field === 'hint' ? 'Indice' : 'Explication'} {i + 1}
-              <input value={q[field]} aria-invalid={field === 'hint' && revealsAnswer(q) || undefined}
+              <input value={q[field]} data-help={field + '-' + i} aria-invalid={field === 'hint' && revealsAnswer(q) || undefined}
                 maxLength={q.unit === 'Questions ajoutées' ? field === 'hint' ? 180 : 240 : 350} onChange={e => setDraft({ ...draft, modified: true, questions: draft.questions.map((item, j) =>
                 i === j ? editCopy(item, { ...item, [field]: e.target.value }) : item) })} />
             </label>)}
@@ -828,7 +848,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
       </div>}
       {!sizes.length && <p className="fg-note">Les documents liés doivent rester entiers. Choisis le quiz ou modifie la sélection.</p>}
       <div className="fg-cards">
-        <button aria-pressed={kind === 'quiz'} onClick={() => setKind('quiz')}><Icon name="card" />
+        <button ref={quizButton} aria-pressed={kind === 'quiz'} onClick={() => setKind('quiz')}><Icon name="card" />
           <span>Quiz<small>{solo ? 'Une réponse par question.' : 'Révèle la réponse au tableau.'}</small></span></button>
         <button disabled={listening || delayed || !sizes.length || missing >= 0} aria-pressed={kind === 'figaro'} onClick={() => setKind('figaro')}><Icon name="mascot" />
           <span>Figaro<small>{solo ? 'Défie le dragon.' : 'Unissez vos forces contre le dragon.'}</small></span></button>

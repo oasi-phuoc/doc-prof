@@ -1,11 +1,10 @@
-import { useEffect, useState } from 'react'
-import { labels, type Subject } from './catalog'
-import { allows } from './policy'
-import { access } from './library'
-import { branches, formatInventory, prepareSelection, type BankCopy, type EvaKind, type Selection } from './programmes'
-import { activities, genres, type Activity } from './fle-sheet'
+import { useEffect, useRef, useState } from 'react'
+import { allows, labels, type Subject } from './policy'
+import { access, sessionKey } from './current'
+import { menuFor } from './menu'
+import type { BankCopy, EvaKind, Selection, formatInventory } from './programmes'
+import { activities, genres, type Activity } from './activities'
 import { selectedSize, sizeOf } from './quantity'
-import { nextGameSeed } from '../game-run'
 
 const normalized = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('fr').trim()
 
@@ -16,7 +15,7 @@ export default function BankPicker({ previous, done, cancel, append }: {
   const rights = access()
   const domains = (Object.keys(labels) as Subject[]).filter(domain => (!append || domain !== 'logistique-pq') && allows(rights, { domain }))
   const [domain, setDomain] = useState(previous?.domain ?? domains[0])
-  const choices = branches(rights, domain)
+  const choices = menuFor(rights, domain)
   const [topic, setTopic] = useState(previous?.topic ?? choices[0]?.topic)
   const branch = choices.find(c => c.topic === topic) ?? choices[0]
   const units = branch?.units ?? []
@@ -32,7 +31,7 @@ export default function BankPicker({ previous, done, cancel, append }: {
   useEffect(() => {
     if (skill !== 'ce' && skill !== 'pe' && skill !== 'co') return
     let cancelled = false
-    void formatInventory(access(), domain, topic, skill)
+    void import('./programmes').then(({ formatInventory }) => formatInventory(access(), domain, topic, skill))
       .then(counts => { if (!cancelled) show({ domain, topic, skill, counts }) })
       .catch(() => { if (!cancelled) show(undefined) })
     return () => { cancelled = true }
@@ -55,6 +54,8 @@ export default function BankPicker({ previous, done, cancel, append }: {
   const empty = ids.length > 0 && absent.length === ids.length
   const [search, filter] = useState('')
   const [busy, setBusy] = useState(false)
+  const attempt = useRef(0)
+  useEffect(() => () => { attempt.current++ }, [])
   const [failed, warn] = useState(false)
   const [prepared, store] = useState<{ key: string; copy: BankCopy; limit?: number }>()
   const key = JSON.stringify([domain, topic, ids, skill, genre, kinds, decisions])
@@ -75,7 +76,7 @@ export default function BankPicker({ previous, done, cancel, append }: {
   const [selections, remember] = useState<Record<string,{ ids:string[]; year:string }>>({})
   const selectionKey = (d: Subject, topic: string) => d + '/' + topic
   function change(d: Subject, key?: string) {
-    const topics = branches(rights, d)
+    const topics = menuFor(rights, d)
     const next = topics.find(b => b.topic === key) ?? topics[0]
     if (next?.topic === topic && d === domain) return
     const last = next && selections[selectionKey(d, next.topic)]
@@ -95,20 +96,36 @@ export default function BankPicker({ previous, done, cancel, append }: {
     warn(false)
   }
   async function submit(inspect = false) {
+    if (busy) return
+    const id = ++attempt.current
+    const scope = sessionKey()
     setBusy(true)
     warn(false)
     try {
-      const seed = previous?.domain === domain && previous.topic === topic ? previous.seed : nextGameSeed(0)
-      const copy = current?.copy ?? await prepareSelection(access(), {
-        domain, topic, ids, seed, listening, activity, genre: genre || undefined, decisions: pq && decisions, evaKinds: eva ? kinds : undefined,
-      })
+      const [{ prepareSelection, selectedUnits }, { nextGameSeed }] = await Promise.all([
+        import('./programmes'), import('../game-run'),
+      ])
+      if (id !== attempt.current || sessionKey() !== scope) return
+      let copy = current?.copy
+      if (copy) selectedUnits(access(), copy.bank)
+      else {
+        const seed = previous?.domain === domain && previous.topic === topic ? previous.seed : nextGameSeed(0)
+        copy = await prepareSelection(access(), {
+          domain, topic, ids, seed, listening, activity, genre: genre || undefined, decisions: pq && decisions, evaKinds: eva ? kinds : undefined,
+        })
+      }
+      if (id !== attempt.current || sessionKey() !== scope) return
       if (inspect) store({ key, copy, limit: limit && copy.distribution.totals.includes(limit) ? limit : undefined })
       else done(selectedSize(copy, limit))
-    } catch { warn(true) }
-    finally { setBusy(false) }
+    } catch { if (id === attempt.current) warn(true) }
+    finally { if (id === attempt.current) setBusy(false) }
   }
   return <>
     <div className="fg-row"><h1>Par thème ou module</h1><button onClick={cancel} disabled={busy}>Retour</button></div>
+    {busy && <div className="fg-note fg-row">
+      <strong role="status">Chargement des questions de {branch.name}…</strong>
+      <button onClick={() => { attempt.current++; setBusy(false) }}>Annuler la préparation</button>
+    </div>}
     <section className="fg-panel" aria-busy={busy}>
       <div className="fg-filters">
         <label>Matière et niveau<select disabled={busy} value={domain} onChange={e => change(e.target.value as Subject)}>

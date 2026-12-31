@@ -84,6 +84,25 @@ test('Douze comparaisons sur plusieurs pages, une saisie libre et le même tirag
   assert.throws(() => copyWorksheet(full, sheet([plus])))
 })
 
+test('Menu léger · même périmètre, ordre et libellés que le programme pour chaque droit', () => {
+  const { branches } = figaro('programmes')
+  const { menuFor } = figaro('menu')
+  const profiles = [access, full, {...access, account:null}, {...access, account:'partial'},
+    {account:'log', domains:['logistique-pq','logistique-eva','logistique-afp','logistique-cfc']}]
+  for (const rights of profiles) {
+    for (const domain of Object.keys(labels)) {
+      const expected = branches(rights,domain).map(({topic,name,units}) => ({
+        topic,name,units:units.map(({id,name,year}) => ({id,name,...(year === undefined ? {} : {year})})),
+      }))
+      assert.deepEqual(menuFor(rights,domain),expected,String(rights.account)+' · '+domain)
+      assert.deepEqual(menuFor({...rights, domains:rights.domains.filter(d=>d!==domain)},domain),[])
+    }
+    for (const other of ['logistique-afp','logistique-cfc','français','sciences']) {
+      assert.deepEqual(menuFor(rights,other),[])
+    }
+  }
+})
+
 test('Chaque sous-thème FLE, chaque module de vérification EVA et chaque rubrique de mathématiques fournit un tirage vérifié', async () => {
   const { branches, prepareSelection, selectedUnits } = figaro('programmes')
   const decisions = new Set()

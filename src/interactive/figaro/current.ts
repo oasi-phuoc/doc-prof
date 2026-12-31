@@ -6,6 +6,11 @@ import type { WorksheetCopy } from './worksheet'
 
 export const PlayCurrentContext = createContext<(() => void) | undefined>(undefined)
 
+export function access() {
+  const account = readAccessAccount()
+  return { account, domains: domainsForAccount(account) }
+}
+
 export function sessionKey() {
   const account = readAccessAccount()
   const profile = account === 'log' ? logisticsGameProfile() : readSessionUser()?.id

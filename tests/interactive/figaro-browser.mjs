@@ -42,12 +42,16 @@ try {
     await blocked.context().close()
   }
   const restricted = await open('full')
+  const loaded = new Set()
+  restricted.on('request', request => loaded.add(new URL(request.url()).pathname))
   await click(restricted, 'Par thème')
   assert.doesNotMatch(await restricted.locator('select').first().textContent(), /Logistique/)
   await restricted.locator('select').first().selectOption('algèbre')
   assert.doesNotMatch(await restricted.locator('select').last().textContent(), /Additions/)
+  assert.ok(loaded.has('/src/interactive/figaro/menu.generated.json'))
+  assert.ok(![...loaded].some(path => /\/figaro\/(programmes|worksheet|fle-sheet)\.ts$/.test(path)))
   await restricted.context().close()
-  console.log('Accès directs et compte restreint vérifiés')
+  console.log('Accès directs, compte restreint et sélection sans charger les banques vérifiés')
 
   // Chromium CSS zoom at 200 % leaves 360 CSS px for the page. Reach every
   // command using Tab / Enter, including the hint and the pause controls.
@@ -129,6 +133,14 @@ try {
   await page.getByText('Tout retirer').click()
   assert.ok(await button(page, 'Préparer le jeu').isDisabled())
   await page.getByText('Les salutations', { exact: true }).click()
+  const pending = Promise.withResolvers()
+  const programmes = /\/figaro\/programmes\.ts(?:\?.*)?$/
+  await page.route(programmes, async route => { await pending.promise; await route.continue() }, { times:1 })
+  await click(page, 'Préparer le jeu')
+  await click(page, 'Annuler la préparation')
+  assert.equal(await page.locator('input[name=rubrique]:checked').count(),1)
+  assert.equal(await button(page, 'Préparer le jeu').isEnabled(),true)
+  pending.resolve()
   await click(page, 'Préparer le jeu')
   await click(page, 'En solo')
   await click(page, 'Figaro')
