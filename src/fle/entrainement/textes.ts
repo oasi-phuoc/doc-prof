@@ -2,6 +2,7 @@ import { contexts } from './contextes-mots'
 import { createRng, shuffle } from '@/math/rng'
 import { describe, type Card } from './lexique'
 import { contextes } from '../scenarios/contextes'
+import { familyStory } from './textes-famille'
 import { identityStories } from './textes-identite'
 import { familyWords } from './famille'
 import examples from './exemples-a1.json'
@@ -104,12 +105,13 @@ function classroom(unit:string,cards:Card[],seed:number,variant:number,quantity:
 // Lorsqu’une sélection personnalisée ne couvre pas un récit, le sélecteur
 // doit annoncer le titre du texte de remplacement réellement imprimé.
 export function clozeTitles(unit:string,cards:Card[]) {
-  return frames.map(([title],i)=>unit==='identite' ? identityStories(cards,i,0)?.title ?? title : title)
+  return frames.map(([title],i)=>unit==='identite' ? identityStories(cards,i,0)?.title ?? title : familyStory(unit,cards,i,0,8,example)?.title ?? title)
 }
 
 export function cloze(unit:string,cards:Card[],seed:number,choice?:number,quantity=8) {
   const variant = choice != null && frames[choice] ? choice : seed%frames.length
-  const story = (unit==='identite' && identityStories(cards,variant,seed,quantity)) || classroom(unit,cards,seed,variant,quantity)
+  const story = (unit==='identite' && identityStories(cards,variant,seed,quantity)) ||
+    familyStory(unit,cards,variant,seed,quantity,example) || classroom(unit,cards,seed,variant,quantity)
   const {title,opening,transition,ending,lines} = story
   const gaps = lines.map(({phrase,card},index)=>{
     const [before,after] = phrase.split('~')

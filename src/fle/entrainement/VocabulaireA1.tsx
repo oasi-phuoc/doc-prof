@@ -74,10 +74,11 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
     const start=face.vocabularyBatch?.offset??0
     const end=start+(face.vocabularyBatch?.length??answers.length)
     return <div className="va-story">
-      <p><b>Choisissez</b> les mots. <b>Regardez</b> les articles pour écrire le singulier ou le pluriel.</p>
+      {family ? <p><b>Choisissez</b> un mot de la liste pour chaque image. Écrivez-le sans l’article.</p>
+        : <p><b>Choisissez</b> les mots. <b>Regardez</b> les articles pour écrire le singulier ou le pluriel.</p>}
       <div className="va-bank">{bank.map((word,i)=><b key={i}>{word}</b>)}</div>
       <h3>{title}</h3>
-      {!start && <p>{opening}</p>}
+      {!start && opening && <p>{opening}</p>}
       {paragraphs.map(lines=>lines.filter(g=>g.index>=start && g.index<end)).map((lines,i)=>lines.length>0 && <p key={i}>{i===1 && lines[0]===paragraphs[1][0] && transition && <>{transition} </>}{lines.map(({before,after,index,image},j)=>
         <span key={j}>{before}<span className="va-gap">
           <strong>({index+1})</strong>
