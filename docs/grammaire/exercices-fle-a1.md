@@ -316,9 +316,21 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| Vérifier un vol | Choisir la préposition de destination | La destination détermine en, au ou aux. | Destination • Pologne. Projet • chercher un logement. Où va-t-on et pour quoi faire ?<br>→ Nous allons en Pologne pour chercher un logement. |
-| Enregistrer et retrouver ses bagages | Dire la provenance avec de, d’, du ou des | Le pays de départ détermine de, du, d’ ou des. | Origine • Pologne. Bagage • un dossier. D’où vient ce bagage ?<br>→ Je rapporte un dossier de Pologne. |
-| Préparer ses documents de voyage | Distinguer provenance et destination | La préposition indique le départ ou la destination. | Origine • Pologne. Bagage • un dossier. De quel pays revient-on et que faut-il montrer ?<br>→ Il revient de Pologne. Je montre un dossier. |
+| Vérifier un vol | Indiquer la destination du vol | Pour le pays d’arrivée, écrivez au devant un pays masculin qui commence par une consonne, aux devant un pluriel et en dans les autres cas de la série. | Destination • la Grèce. La famille embarque pour aller • la Grèce • par avion. Quelle expression indique la destination ?<br>→ La famille embarque pour aller en Grèce par avion. |
+| Enregistrer et retrouver ses bagages | Indiquer la provenance d’un bagage avec de, d’, du ou des | Indiquez la provenance du bagage avec de, d’, du ou des, puis le nom du pays. | Provenance • la Pologne. Un musicien revient • la Pologne • avec son violon. Quelle expression indique la provenance ?<br>→ Un musicien revient de Pologne avec son violon. |
+| Préparer ses documents de voyage | Lire la provenance et la destination sur les documents de voyage | La provenance se dit avec de, d’, du ou des. La destination se dit avec en, au ou aux selon le pays. | Provenance • le Luxembourg. Les enfants rentrent • le Luxembourg • avec leurs cartes scolaires. Quelle expression indique la provenance ?<br>→ Les enfants rentrent du Luxembourg avec leurs cartes scolaires. |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| Vérifier un vol | G04 · Retrouver la destination du vol | Choisissez le pays d’arrivée avec en, au ou aux. |
+| Vérifier un vol | G07 · Où arrive cet avion ? | Complétez la phrase avec en, au ou aux et le pays de destination. |
+| Vérifier un vol | G16 · Lire les vols au départ | Écrivez le pays et sa préposition pour chaque vol. |
+| Enregistrer et retrouver ses bagages | G04 · Lire une étiquette de bagage | Retrouvez la provenance indiquée sur l’étiquette avec de, d’, du ou des. |
+| Enregistrer et retrouver ses bagages | G07 · Retrouver le pays de départ | Complétez chaque phrase avec le nom du pays et la préposition de provenance. |
+| Enregistrer et retrouver ses bagages | G16 · Signaler la provenance du bagage | Indiquez le pays de départ de chaque bagage avec la préposition correcte. |
+| Préparer ses documents de voyage | G04 · Relier le document au trajet | Lisez le sens du trajet et choisissez le groupe qui convient au pays indiqué. |
+| Préparer ses documents de voyage | G07 · Provenance ou destination ? | Observez le sens du voyage. Écrivez la préposition puis le pays. |
+| Préparer ses documents de voyage | G16 · Préciser le trajet sur les documents | Complétez chaque phrase avec le pays et la préposition qui indique le bon sens du trajet. |
 
 ### [A1.21 · On voudrait réserver pour 2 nuits.](exercices-a1-par-sous-theme.md#a121)
 

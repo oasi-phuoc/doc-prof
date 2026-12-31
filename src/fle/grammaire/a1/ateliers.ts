@@ -8,6 +8,21 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  'a1-l17':{
+    4:['Retrouver la destination du vol','Choisissez le pays d’arrivée avec en, au ou aux.'],
+    7:['Où arrive cet avion ?','Complétez la phrase avec en, au ou aux et le pays de destination.'],
+    16:['Lire les vols au départ','Écrivez le pays et sa préposition pour chaque vol.'],
+  },
+  bagages:{
+    4:['Lire une étiquette de bagage','Retrouvez la provenance indiquée sur l’étiquette avec de, d’, du ou des.'],
+    7:['Retrouver le pays de départ','Complétez chaque phrase avec le nom du pays et la préposition de provenance.'],
+    16:['Signaler la provenance du bagage','Indiquez le pays de départ de chaque bagage avec la préposition correcte.'],
+  },
+  formalites:{
+    4:['Relier le document au trajet','Lisez le sens du trajet et choisissez le groupe qui convient au pays indiqué.'],
+    7:['Provenance ou destination ?','Observez le sens du voyage. Écrivez la préposition puis le pays.'],
+    16:['Préciser le trajet sur les documents','Complétez chaque phrase avec le pays et la préposition qui indique le bon sens du trajet.'],
+  },
   soignants:{
     4:['Chez qui ou à quel endroit ?','Lisez la fiche du rendez-vous et choisissez le groupe qui convient à chaque phrase.'],
     7:['Un professionnel ou un lieu ?','Écrivez le groupe complet avec chez ou avec la forme correcte de à.'],
