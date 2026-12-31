@@ -385,9 +385,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Répartir les préparatifs au futur simple · 50 situations
 
-- G11 · Ce soir • il • commander les pizzas (**Écrivez au futur simple.**) → Ce soir, il commandera les pizzas.
-- G12 · La semaine prochaine • nous • placer les invités (**Écrivez au futur simple.**) → La semaine prochaine, nous placerons les invités.
-- G14 · **Jeudi • tu • laver les verres. Qui fera quoi ? Annoncez le projet au futur simple.** → Jeudi, tu laveras les verres.
+- G04 · **Répartir les préparatifs de la fête** · Repérez la personne responsable et choisissez le verbe au futur simple.
+- G07 · **Annoncer les tâches de chacun** · Mettez chaque verbe au futur simple. Choisissez la terminaison qui convient au sujet.
+- G08 · **Rectifier la liste des préparatifs** · Corrigez le verbe en gras et réécrivez chaque tâche au futur simple.
+- G16 · **Dire qui fera quoi le jour de la fête** · Complétez chaque tâche au futur simple avec le verbe proposé.
+- G11 · Vous • chercher une chanson pour la fin (**Conjuguez le verbe au futur simple.**) → Vous chercherez une chanson pour la fin.
+- G12 · La classe • offrir le cadeau à la professeure (**Conjuguez le verbe au futur simple.**) → La classe offrira le cadeau à la professeure.
+- G14 · **La fête se termine à vingt heures. Vous • annoncer la dernière danse. Qui fera quoi ? Annoncez la tâche au futur simple.** → Vous annoncerez la dernière danse.
 
 ### Réserver une salle
 
@@ -395,9 +399,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Annoncer une réservation au futur simple · 50 situations
 
-- G11 · Ce soir • il • faire un état des lieux (**Écrivez au futur simple.**) → Ce soir, il fera un état des lieux.
-- G12 · La semaine prochaine • nous • définir une heure de fin (**Écrivez au futur simple.**) → La semaine prochaine, nous définirons une heure de fin.
-- G14 · **Jeudi • tu • ajouter une répétition. Qui fera quoi ? Annoncez le projet au futur simple.** → Jeudi, tu ajouteras une répétition.
+- G04 · **Préparer la réservation de la salle** · Lisez la décision et choisissez la forme au futur simple.
+- G07 · **Prévoir le matériel et les accès** · Complétez les actions prévues avec le verbe indiqué au futur simple.
+- G08 · **Corriger le programme de la réservation** · Rectifiez la forme en gras et recopiez la décision au futur simple.
+- G16 · **Annoncer les décisions au responsable** · Retrouvez le futur simple des verbes sans modèle.
+- G11 · Tu • attacher les rideaux sur les côtés (**Conjuguez le verbe au futur simple.**) → Tu attacheras les rideaux sur les côtés.
+- G12 · Les bénévoles • remettre les chaises dans l’ordre (**Conjuguez le verbe au futur simple.**) → Les bénévoles remettront les chaises dans l’ordre.
+- G14 · **Le gardien repart tôt. Nous • rendre les clés dans la boîte prévue. Quelle décision annoncez-vous ? Écrivez la décision au futur simple.** → Nous rendrons les clés dans la boîte prévue.
 
 ## A2.9
 

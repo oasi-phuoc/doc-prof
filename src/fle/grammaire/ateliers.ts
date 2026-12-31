@@ -2,6 +2,18 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  preparatifsA2:{
+    4:['Répartir les préparatifs de la fête','Repérez la personne responsable et choisissez le verbe au futur simple.'],
+    7:['Annoncer les tâches de chacun','Mettez chaque verbe au futur simple. Choisissez la terminaison qui convient au sujet.'],
+    8:['Rectifier la liste des préparatifs','Corrigez le verbe en gras et réécrivez chaque tâche au futur simple.'],
+    16:['Dire qui fera quoi le jour de la fête','Complétez chaque tâche au futur simple avec le verbe proposé.'],
+  },
+  'a2-l08':{
+    4:['Préparer la réservation de la salle','Lisez la décision et choisissez la forme au futur simple.'],
+    7:['Prévoir le matériel et les accès','Complétez les actions prévues avec le verbe indiqué au futur simple.'],
+    8:['Corriger le programme de la réservation','Rectifiez la forme en gras et recopiez la décision au futur simple.'],
+    16:['Annoncer les décisions au responsable','Retrouvez le futur simple des verbes sans modèle.'],
+  },
   piqueNiqueA2:{
     4:['Inviter au pique-nique','Lisez à qui vous parlez et choisissez le début de la question.'],
     7:['Préparer le repas entre amis','Formez le début de chaque question avec le pronom et le verbe indiqués.'],
