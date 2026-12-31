@@ -14,14 +14,13 @@ export function grammarUnit(activity:FleActivity|undefined,unit:string) {
   return activity?.kind==='b1' && activity.part==='point' ? activity.topic.slice(4)+'-'+(activity.index+1) : unit
 }
 
-export function grammarRange(unit:string,id:number,requested?:number) {
+export function grammarRange(unit:string,id:number,requested?:number,bank=situationBanks.get(unit)) {
   if (unit==='identite' && [0,1,2,3,4,7,17].includes(id)) {
     const max = id===0 ? identityVerbs.length : id===4 ? identityForms.length : id===17 ? identityCloze.length
       : id===2 || id===7 ? identitySentences.length : identityQuestions.length
     const initial=id===2 ? 10 : id===7 ? 7 : id===1 || id===3 ? max : 8
     return {min:1,max,value:Math.max(1,Math.min(max,Math.round(requested || initial)))}
   }
-  const bank = situationBanks.get(unit)
   const initial = id===0 && unit.startsWith('b1-') ? 1 : defaults[id]
   const max = bank ? bank.cases.length-(id===0 ? 2 : 0) : initial
   const value = Math.max(1,Math.min(max,Math.round(requested || initial)))
@@ -44,13 +43,14 @@ export function grammarPages(step:Step,unit:string,requested?:number):Step[] {
 // Quand les quantités changent, distribuer une même permutation entre les
 // exercices générés ensemble. Épuiser la banque avant de réutiliser un cas.
 export function distributeGrammar(pages:PageConfig[]) {
-  const groups = new Map<number,number[]>()
+  const groups = new Map<string,number[]>()
   pages.forEach((page,i)=>{
     const d=page.fleDossier
     if (!d?.grammarRevision || d.part!=='grammaire' || d.draw==null || page.domain==='fle-b1') return
-    const group=groups.get(d.draw) ?? []
+    const key=d.draw+'/'+(d.grammarNotion ?? '')
+    const group=groups.get(key) ?? []
     group.push(i)
-    groups.set(d.draw,group)
+    groups.set(key,group)
   })
   let result=pages
   for (const indexes of groups.values()) {

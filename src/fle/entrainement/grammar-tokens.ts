@@ -6,15 +6,30 @@ import patterns from './classes-grammaire.json'
 // Préannotation hors ligne (UDPipe, français GSD). Les élisions et inversions
 // gardent deux couleurs, comme « vas » et « -tu » dans les salutations.
 const byCase:Record<string,string>=patterns
+
+// Les phrases de la famille sont composées à partir de groupes nominaux.
+// La couleur dépend du mot et reste la même quand le tirage change.
+function familyClass(word:string,next?:string) {
+  if (word==='ce' && next==='sont') return 'p'
+  if (/^(?:je|tu|il|elle|nous|vous|ils|elles|on|y|c’)$/.test(word)) return 'p'
+  if (/^(?:suis|es|est|sommes|êtes|sont|voit|présente|invite|a|cherche)$/.test(word)) return 'v'
+  if (/^(?:le|la|les|l’|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs)$/.test(word)) return 'd'
+  if (/^(?:célibataires?|(?:fiancé|marié|divorcé|séparé)e?s?|ancienne|meilleure)$/.test(word)) return 'a'
+  if (/^(?:aujourd|hui|aujourd’|ici|voici)$/.test(word)) return 'r'
+  if (word==='devant') return 's'
+  if (word==='et') return 'c'
+  return 'n'
+}
 export function grammarTokens(sentence:string,id?:string):PhraseToken[] {
   const pattern=id ? byCase[id] : ''
   const words=sentence.replace(/[.!?…]+$/,'').match(/[^\s’']+[’']?/gu) ?? []
   // Le nom composé « rendez-vous » garde une seule couleur dans la phrase.
+  const family=id?.startsWith('famille-')
   return words.flatMap(word=>/^rendez-vous$/i.test(word) ? [word] : word.split(/(?=-(?:t-)?(?:il|elle|on|ils|elles|tu|vous|nous|je|ce)$)/i))
     .filter(text=>/[\p{L}\p{N}]/u.test(text)).map((text,i)=>{
       const word=text.toLowerCase().replace(/[,.!?]+$/,'')
       const category=['au','aux','du','à','de','d’','dans','sur','pour','avec','sans'].includes(word) ? 'preposition'
-        : classes[pattern?.[i] ?? ''] ?? 'nom'
+        : classes[family ? familyClass(word,words[i+1]) : pattern?.[i] ?? ''] ?? 'nom'
       return {text,category}
     })
 }

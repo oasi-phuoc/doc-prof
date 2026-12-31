@@ -38,3 +38,14 @@ export function notionFor(unit: string, notion: string | undefined = mainNotions
   const pages = notionsFor(unit)
   return pages?.find(([key]) => key === notion) ?? pages?.[0]
 }
+
+// Les identifiants des formats restent stables dans les dossiers enregistrés.
+const practiceOrder:Partial<Record<Intro,readonly Notion[]>> = {
+  etatCivil: ['ton','ton','ton','son','son','son','son','situation','situation','situation',
+    'feminin','feminin','feminin','pluriel','pluriel','pluriel'],
+  parente: ['notre','notre','notre','votre','votre','votre','leur','leur','leur',
+    'lien','lien','voyelle','voyelle','voyelle','presentation','presentation'],
+}
+export function practiceNotion(unit:string,id:number) {
+  return notionFor(unit,practiceOrder[unit as Intro]?.[id-1])
+}

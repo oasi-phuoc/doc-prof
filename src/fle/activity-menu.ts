@@ -5,7 +5,7 @@ import { oralLabels } from './co/media'
 import { identityOrder } from './entrainement/plan'
 import { originLabels } from './dossier/parcours'
 import { treeQuestions, treeTitles } from './dossier/tree-reading'
-import { notionFor, notionsFor } from './dossier/notions'
+import { notionFor, notionsFor, practiceNotion } from './dossier/notions'
 import { etreFormats, verbLabel, type EtreFormat } from './grammaire/etre'
 import { ready, titles as fideTitles, situationsFor } from './fide/catalogue'
 import { notions as otherNotions } from './theorie'
@@ -217,7 +217,12 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     const position=items.findIndex(i=>i.category==='Grammaire' && i.section===heading)
     items.splice(position,0,items.pop()!)
   }
-  add('grammaire',unit==='identite' ? 'La bonne forme' : 'Choisir et réécrire la phrase','Grammaire',heading,{part:'grammaire',...grammarVersion(unit)})
+  if (notions) {
+    for (const [grammarNotion,section] of notions) {
+      const id=grammarNotion===notionFor(unit)?.[0] ? 'grammaire' : 'grammaire-'+grammarNotion
+      add(id,'Choisir, transformer et écrire','Grammaire',section,{part:'grammaire',grammarNotion,...grammarVersion(unit)})
+    }
+  } else add('grammaire',unit==='identite' ? 'La bonne forme' : 'Choisir et réécrire la phrase','Grammaire',heading,{part:'grammaire',...grammarVersion(unit)})
   if (objectives.has(unit)) {
     for (const subject of ['vocabulaire','grammaire'] as Subject[]) {
       const grammar = subject === 'grammaire'
@@ -239,10 +244,13 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
       if (grammar && unit==='identite') tasks.sort((a,b)=>identityOrder.indexOf(a.id)-identityOrder.indexOf(b.id))
       for (const { stage,id } of tasks) {
         if (core.has(id) || !available.has(id)) continue
+        const saved=block.fleDossier
+        const target=grammar && notions && (saved?.training?.subject==='grammaire' && saved.training.ids?.[0]===id && saved.grammarNotion
+          ? notionFor(unit,saved.grammarNotion) : practiceNotion(unit,id))
         items.push({
-          id:subject+'-'+id, label:exerciseTitle(subject,id,unit), stage:grammar ? verb || unit==='identite' ? heading : stage.name : 'En plus · '+stage.name, type:anchor,
-          category:grammar?'Grammaire':'Vocabulaire', section:grammar?heading:'Exercices',
-          options:{part:subject,training:{subject,ids:[id]},...(grammar && grammarVersion(unit))},
+          id:subject+'-'+id, label:exerciseTitle(subject,id,target ? undefined : unit), stage:grammar ? verb || unit==='identite' ? heading : stage.name : 'En plus · '+stage.name, type:anchor,
+          category:grammar?'Grammaire':'Vocabulaire', section:target ? target[1] : grammar?heading:'Exercices',
+          options:{part:subject,training:{subject,ids:[id]},...(grammar && grammarVersion(unit)),...(target && {grammarNotion:target[0]})},
         })
       }
     }
@@ -258,6 +266,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
 
 function activeChoice(items:FleOption[], block:ExerciseBlock) {
   const d = block.fleDossier
+  if (d?.grammarNotion && !d.training) return items.find(item=>item.options?.grammarNotion===d.grammarNotion && !item.options?.training)
   if (d?.treeReading) return items.find(item=>item.options?.treeReading===d.treeReading)
   if (d?.context) return items.find(item=>item.options?.context===d.context)
   if (d?.part==='CO' && d.coMode) return items.find(item=>item.options?.coMode===d.coMode)

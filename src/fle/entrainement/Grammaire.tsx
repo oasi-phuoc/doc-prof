@@ -47,6 +47,8 @@ import { GoodForm } from '../grammaire/GoodForm'
 import { Choices } from '../grammaire/Choices'
 import type { Lesson } from '../dossier/debut'
 import { ordered } from '../dossier/worksheet'
+import type { Notion } from '../dossier/notions'
+import { familyGrammarBanks } from '../grammaire/famille'
 import { situationBank } from '../grammaire/banks'
 import type { SituationBank } from '../grammaire/model'
 import { grammarRange, grammarStart, type GrammarBatch } from '../grammaire/questions'
@@ -69,18 +71,18 @@ function complete(q:string,a:string) {
 // sa position même quand le professeur ne sélectionne qu'une partie du parcours.
 export function trainingCases(bank: SituationBank, draw: number, id: number, quantity?:number, start=grammarStart(id)) {
   const cases = ordered(bank.cases,draw)
-  const {value} = grammarRange(bank.unit,id,quantity)
+  const {value} = grammarRange(bank.unit,id,quantity,bank)
   return Array.from({length:Math.min(value,cases.length)},(_,i)=>cases[(start+i)%cases.length])
 }
 
-export function Grammar({id, correction, draw, hints, chapter, unit, revision,quantity,batch,start,practice}: ExerciseProps & {practice?:Picked,chapter:Lesson,unit:string,revision?:1|2,quantity?:number,batch?:GrammarBatch,start?:number}) {
+export function Grammar({id, correction, draw, hints, chapter, unit, revision,quantity,batch,start,practice,notion}: ExerciseProps & {notion?:Notion,practice?:Picked,chapter:Lesson,unit:string,revision?:1|2,quantity?:number,batch?:GrammarBatch,start?:number}) {
   const { changes: models } = objectives.get(unit)!
-  const bank = revision && situationBank(unit,revision)
+  const bank = notion ? familyGrammarBanks[notion] : revision && situationBank(unit,revision)
   const offset = batch?.offset ?? 0
-  const target = bank && grammarTarget(unit,revision)
+  const target = !notion && bank && grammarTarget(unit,revision)
   const selected = bank && (practice ? situationPractice(bank,id,draw,quantity,start).select(practice) : trainingCases(bank,draw,id,quantity,start))
   const slice = selected?.slice(offset,batch && offset+batch.length)
-  const cases = id===14 && !practice ? slice?.map(c=>familyProduction(unit,c)) : slice
+  const cases = id===14 && !notion && !practice ? slice?.map(c=>familyProduction(unit,c)) : slice
   // Rappeler une observation de l’étape 1, jamais la solution d’une des
   // transformations sélectionnées, y compris celles des pages suivantes.
   const example = id===11 && bank && !offset && trainingCases(bank,draw,1).find(c=>
@@ -94,11 +96,11 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   const rowsForExercise: typeof rows = cases ? cases.map(c => [c.prompt,c.answer,c.wrong])
     : [1,3,6,8].includes(id) ? rows.slice(0,half) : [2,4,7,9].includes(id) ? rows.slice(half) : rows
   const list = cases ? rowsForExercise : rowsForExercise.slice(0,quantity).slice(offset,batch && offset+batch.length)
-  const famille=unit==='a1-l02' || unit==='parente'
+  const famille=!notion && (unit==='a1-l02' || unit==='parente')
   // Les anciennes fiches personnalisées peuvent contenir une autre forme de phrase.
   // Ne jamais déduire un nom ou un article en ignorant une modification.
   const original=famille && bank && !Object.keys(practice?.edits ?? {}).length
-  const visuel=revision===2 && cases && !Object.keys(practice?.edits ?? {}).length
+  const visuel=!notion && revision===2 && cases && !Object.keys(practice?.edits ?? {}).length
   if (visuel && cases) {
     const atelier={id,cases,draw,correction,offset,hints}
     if (['salsaA2','a2-l07','orientationA2','a2-l20'].includes(unit) && [4,7,8,16].includes(id)) return <PronomReprise {...atelier} unit={unit}/>
@@ -157,6 +159,10 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   if (original && cases && id===4 && unit==='a1-l02') return <ClasserProches cases={cases} offset={offset} correction={correction}/>
   if (original && cases && id===7) return <PresenterProches cases={cases} offset={offset} correction={correction} album={unit==='a1-l02'}/>
   if (original && cases && id===8) return <CorrigerProches cases={cases} offset={offset} correction={correction} album={unit==='a1-l02'}/>
+  if (id===1 && notion && cases && bank) return <>
+    <p className="ft-model">{bank.rule}</p>
+    {cases.map(c=><div className="ft-line" key={c.id}>{c.marked.split(/\[([^\]]+)\]/).map((s,i)=>i===1?<b key={i}>{s}</b>:s)}</div>)}
+  </>
   if (id === 1) return <>
     {list.map(([q,a],i) => <div className="ft-line" key={i}>{cases?.[i].full ?? complete(q,a)}</div>)}</>
   if (id === 6) return <div className="fd-identity-lines">{list.map(([q,a],i)=>{
@@ -189,7 +195,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
       <Line long answer={key(b)}/><Line>Autre exemple</Line></>
   }
   if (id === 13 && cases && bank) return <>
-    {!famille && unit!=='etatCivil' && <p>{bank.action}</p>}
+    {(notion || (!famille && unit!=='etatCivil')) && <p>{bank.action}</p>}
     {cases.map(c => <Line key={c.id} long answer={key('Exemple de réponse · '+c.full)}>{c.cue}</Line>)}
     {criterion}
   </>

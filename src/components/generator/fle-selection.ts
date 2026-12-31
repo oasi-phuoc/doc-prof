@@ -66,6 +66,8 @@ export function theoryFor(items:FleOption[], exercise:FleOption) {
   // Les notions complémentaires n’ont pas toutes une théorie dédiée.
   // Ne pas joindre automatiquement la première règle de la leçon.
   if (exercise.options?.context) return
+  if (exercise.options?.grammarNotion)
+    return items.find(i=>i.options?.part==='theorie' && i.options.step?.notion===exercise.options?.grammarNotion)
   if (exercise.category==='Grammaire' && (exercise.options?.greeting && exercise.options.part==='grammaire' || exercise.options?.origin || exercise.options?.etre || !exercise.options && !exercise.supplement))
     return items.find(i=>i.options?.part==='theorie' && i.section===exercise.section)
   if (exercise.options?.part==='grammaire') return items.find(i=>i.options?.part==='theorie' && !i.options.origin &&

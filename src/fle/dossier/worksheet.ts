@@ -2,6 +2,7 @@ import { sceneRevisionFor } from '../co/scene-revision'
 import { renewContext } from '../grammaire/contextes'
 import { listeningOrder } from '../co/media'
 import { treeQuestions } from './tree-reading'
+import { notionFor } from './notions'
 import { notions } from '../theorie'
 import { originRange } from '../grammaire/origine'
 import { etreRange } from '../grammaire/etre'
@@ -25,7 +26,7 @@ export function dossierPages(base: PageConfig, lesson: Course, unit: string, set
   const options = { words, advanced, track, training, group: randomSeed(), part: 'all' } as const
   return plan(lesson, unit, options).map(step => ({
     ...base, tcfFormModes:settings?.part===step.part ? base.tcfFormModes : undefined,
-    fleDossier: { ...options, part: step.part, step, ...((step.part === 'theorie' || step.part === 'grammaire') && grammarVersion(unit)),
+    fleDossier: { ...options, part: step.part, step, ...(step.part==='grammaire' && step.notion && {grammarNotion:notionFor(unit,step.notion)?.[0]}), ...((step.part === 'theorie' || step.part === 'grammaire') && grammarVersion(unit)),
       questions:settings?.part===step.part ? settings.questions : undefined },
   }))
 }

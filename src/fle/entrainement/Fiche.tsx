@@ -10,6 +10,7 @@ import { describe } from './lexique'
 import { Vocabulary } from './Exercices'
 import { VocabulaireA1, VocabularyExercise } from './VocabulaireA1'
 import { atelierGrammaire } from '../grammaire/ateliers'
+import { notionFor } from '../dossier/notions'
 import { Grammar } from './Grammaire'
 import './fiche.css'
 
@@ -27,7 +28,7 @@ export function TrainingPage({face, correction, chapter, words, exerciseNumbers}
           quantity={quantity} draw={face.options.draw ?? 0}/>
       }
       const edite=Object.keys(face.options.practice?.edits ?? {}).length>0
-      const consigne=grammar && face.options.grammarRevision
+      const consigne=grammar && !face.options.grammarNotion && face.options.grammarRevision
         ? atelierGrammaire(face.unit,id,face.options.grammarRevision,edite)?.[1] : undefined
       const hints = stage < 8 && (help === 'guide' || (help !== 'autonome' && stage < 5))
       const props = {id, correction, draw:face.options.draw ?? 0, hints}
@@ -43,8 +44,9 @@ export function TrainingPage({face, correction, chapter, words, exerciseNumbers}
       const sets=id===13 ? groups.slice(offset,end) : groups.map(group=>
         (chosen || shared ? group : ordered(group,props.draw)).slice(offset,end))
       return <section key={id} className={shared?'va-sheet':undefined} data-format={id} style={face.grammarBatch ? {counterReset:'question '+face.grammarBatch.offset} : undefined}>
+        {face.options.grammarNotion && <h3>{notionFor(face.unit,face.options.grammarNotion)?.[1]}</h3>}
         <Consigne number={i ? exerciseNumbers?.[i] : undefined} text={consigne ?? titles.find(t => t.id === id)?.title ?? ''}/>
-        {grammar ? <Grammar practice={face.options.practice} {...props} batch={face.grammarBatch} start={face.options.grammarOffset} quantity={quantity} chapter={chapter} unit={face.unit} revision={face.options.grammarRevision}/>
+        {grammar ? <Grammar notion={face.options.grammarNotion} practice={face.options.practice} {...props} batch={face.grammarBatch} start={face.options.grammarOffset} quantity={quantity} chapter={chapter} unit={face.unit} revision={face.options.grammarRevision}/>
           : shared ? <VocabularyExercise {...props} face={face} offset={face.vocabularyBatch?.offset ?? 0} cards={sets[batch] ?? sets[0] ?? []}/>
           : id===13 ? sets.map((group,j)=><Vocabulary selected offset={offset} {...props} key={j} cards={group}/>)
           : <Vocabulary selected offset={offset} {...props} cards={sets[batch] ?? sets[0]}/>}

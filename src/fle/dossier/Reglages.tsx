@@ -18,6 +18,7 @@ import { createPortal } from 'react-dom'
 import { ContentFields } from '../comprehension/ContentFields'
 import { QuestionEditorPanel } from '../comprehension/forms'
 import { treeQuestions } from './tree-reading'
+import { notionsFor, type Notion } from './notions'
 import { SelectBox } from '@/components/generator/SelectBox'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { NumberEntry } from '@/components/generator/NumberEntry'
@@ -374,7 +375,7 @@ export function Reglages({ lesson, unit, options, update, peer, picker }: {
       {Array.from({length:max},(_,i)=><option key={i} value={i+1}>{i+1}</option>)}
     </SelectBox></div>
   }
-  if (picker && !training && part==='grammaire') return null
+  if (picker && !training && part==='grammaire' && !options.grammarNotion) return null
   if (options.origin) return options.origin==='theorie' ? null : <EtreSettings format="origine" origin={options.origin} label="Pays d’origine" quantity={options.practiceQuantity}
     update={practiceQuantity=>update({...options,practiceQuantity})}/>
   if (options.etre) return <EtreSettings format={options.etre} label={unit==='metiers'?'Avoir au présent':'Être au présent'} quantity={options.practiceQuantity}
@@ -384,6 +385,10 @@ export function Reglages({ lesson, unit, options, update, peer, picker }: {
     return <GreetingSettings greeting={greeting} quantity={options.practiceQuantity} update={practiceQuantity=>update({...options,practiceQuantity})}/>
   }
   return <>
+    {part==='grammaire' && options.grammarNotion && <SelectBox label="Notion travaillée" value={options.grammarNotion}
+      onChange={v=>update({...options,grammarNotion:v as Notion,practice:undefined,grammarOffset:undefined})}>
+      {notionsFor(unit)?.map(([key,label])=><option key={key} value={key}>{label}</option>)}
+    </SelectBox>}
     {!training && part==='grammaire' && <PracticeSettings unit={unit} quantity={options.practiceQuantity}
       update={practiceQuantity=>update({...options,practiceQuantity,grammarRevision:options.grammarRevision ?? 1})}/>}
     {training && <TrainingSettings picker={picker} unit={unit} draw={options.draw} training={{...training,peer}} words={options.words ?? vocabulary(lesson,unit)}

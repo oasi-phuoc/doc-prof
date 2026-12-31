@@ -36,6 +36,7 @@ import { Ecoute } from './Ecoute'
 import { DossierScene } from '../a2/DossierScene'
 import { PersonalGrammar } from './PersonalGrammar'
 import { TreeExercise } from './TreeExercise'
+import { familyGrammarBanks } from '../grammaire/famille'
 import { FamilyGrammar } from './FamilyGrammar'
 import { notionFor } from './notions'
 import { lessonSituations, situationBank } from '../grammaire/banks'
@@ -76,6 +77,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   const play = part === 'PO' ? rolePlay(lesson,face) : undefined
   const { draw } = options
   const bank = face.verb ? lessonSituations(unit === 'nationalites' ? 'fle-a1-l01-1' : 'fle-a1-l01-2')
+    : options.grammarNotion ? familyGrammarBanks[options.grammarNotion]
     : options.grammarRevision && situationBank(unit,options.grammarRevision)
   const words = options.words?.length ? options.words.map(w=>illustratedCard(unit==='descriptionLieu' ? refreshPosition(w) : w)) : vocabulary(lesson, unit)
   const name = unit === 'salutations' ? 'Les salutations' : first?.title ?? lesson.title
@@ -174,6 +176,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
         {!first && <div className="fd-media"><img src={sheet.image} alt={sheet.alt}/><p>{sheet.situation}</p></div>}
       </GrammarTheory>
       case 'grammaire': return unit==='identite' ? <IdentityVerbs practice={options.practice} draw={draw ?? 0} correction={correction} batch={face.grammarBatch}/> : <>
+        {options.grammarNotion && <h3>{notionFor(unit,options.grammarNotion)?.[1]}</h3>}
         {!face.grammarBatch?.offset && <Consigne text="Choisissez la bonne forme et réécrivez la phrase."/>}
         {bank ? <Practice practice={options.practice} bank={bank} batch={face.grammarBatch} correction={correction} draw={draw ?? 0}/> : <>
         <div className="fd-good-forms">{exercises.map(([prompt,answer,...rest],i)=>{

@@ -15,7 +15,7 @@ const skills = ['CO','CO2','CE','PO','PO2','PE'] as const
 function groupItems(items:FleOption[]) {
   const groups = new Map<string,FleOption[]>()
   for (const item of items) {
-    const name = item.stage ?? item.section
+    const name = item.options?.grammarNotion ? item.section : item.stage ?? item.section
     if (!groups.has(name)) groups.set(name,[])
     groups.get(name)!.push(item)
   }
@@ -175,7 +175,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
               <strong>{name}</strong>
               {group.map(item=><label key={item.id}>
                   <input type="checkbox" checked={checked.has(item.id)} onChange={e=>toggle([item],e.target.checked)}/>
-                  <span>{item.label}</span>
+                  <span>{item.options?.step?.notion && item.label===item.section ? 'Fiche de théorie' : item.label}</span>
               </label>)}
             </div>
           })}

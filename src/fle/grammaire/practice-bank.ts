@@ -69,7 +69,7 @@ export function situationPractice(bank:SituationBank,id:number,draw:number,n?:nu
   const order=ordered(bank.cases,draw)
   const offset=id===0?0:(start??grammarStart(id))%order.length
   const rows=[...order.slice(offset),...order.slice(0,offset)]
-  const count=grammarRange(bank.unit,id,n).value
+  const count=grammarRange(bank.unit,id,n,bank).value
   const key=bank.unit+'-g'+id
   if (id===0) rows.splice(-2)
   if ([10,11,12].includes(id)) return series(key,rows,count,['Phrase de départ','Réponse','Transformation','Explication'],
