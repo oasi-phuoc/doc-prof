@@ -67,8 +67,10 @@ const firstIndex = {
   voiture:34,
   autocar:34,
   'a1-l17':38,
+  bagages:38,
 }
 const topics = {
+  bagages:/bagage|valise|soute|sac|tapis|douane|enregistrement|étiquette|cabine|poussette|souvenir|contrôle/iu,
   'a1-l17':/\bvols?\b|avion|aéroport|terminal|terminaux|escale|embarquement|décoll|compagnie aérienne/iu,
   autocar:/autocars?|\bcars?\b|soute|gare routière|conductrice|chauffeur/iu,
   voiture:/voiture|covoiturage|parking|passager|véhicule|conductrice|conducteur|station-service|trajet|rouler|ceinture|clignotant|pneu|garage|condui|carburant|essence|volant|camionnette/iu,
