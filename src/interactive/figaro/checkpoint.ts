@@ -1,5 +1,5 @@
 import { hash, canonicalJson } from '../domain/seeds'
-import { invalidQuestion, type Question } from './catalog'
+import { currentSupport, invalidQuestion, type Question, type SupportVersion } from './catalog'
 import { MASCOTS, type MascotKind } from '../domain/mascot'
 import { act, timedOut, advance, answer, listen, mark, tally, start, type Game, type Kind, type Mode } from './core'
 import type { Selection } from './programmes'
@@ -19,7 +19,7 @@ export type Checkpoint = {
   kind: Kind
   source: ResumeSource
   fingerprint: number
-  supportVersion?: 1
+  supportVersion?: SupportVersion
   events: Event[]
   options?: PlayOptions
   order?: number[]
@@ -48,7 +48,7 @@ export function readCheckpoint(raw: string, now = Date.now()): Checkpoint | null
     throw Error('Version de sauvegarde inconnue.')
   }
   if (data.finished !== undefined && data.finished !== true) throw Error('État incompatible.')
-  if (data.supportVersion !== undefined && data.supportVersion !== 1) throw Error('Version des supports incompatible.')
+  if (data.supportVersion !== undefined && (!Number.isInteger(data.supportVersion) || data.supportVersion < 0 || data.supportVersion > currentSupport)) throw Error('Version des supports incompatible.')
   if (data.order !== undefined && (!Array.isArray(data.order) || data.order.some((i: unknown) => !Number.isInteger(i)))) {
     throw Error('Ordre incompatible.')
   }

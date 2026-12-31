@@ -1,5 +1,5 @@
 import { canonicalJson } from '../domain/seeds'
-import type { Chapter, Question } from './catalog'
+import type { Chapter, Question, SupportVersion } from './catalog'
 import type { BankCopy } from './programmes'
 import type { CurrentCopy } from './current'
 import type { Reference } from './worksheet'
@@ -14,7 +14,7 @@ export type Draft = Partial<Pick<BankCopy, 'issues' | 'bank' | 'tasks'>> & {
   current?: CurrentCopy['current']
   order?: number[]
   modified?: boolean
-  legacySupport?: boolean
+  supportVersion?: SupportVersion
   authoredId?: string
   parts?: Draft[]
 }

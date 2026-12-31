@@ -1,12 +1,13 @@
 import type { ExerciseBlock, MathItem } from '@/math/types'
 import { mathSupport } from './math-support'
+import { evaSupport } from './eva-support'
 import type { SavedFiche } from '@/fiches/recipe'
 import { distributeGrammar } from '@/fle/grammaire/questions'
 import { convertRecipe } from '../domain/convert'
 import { maxListensFor } from '../domain/listening'
 import { hash, canonicalJson, CONVERSION_VERSION } from '../domain/seeds'
 import type { Issue, Question as Original, Correction } from '../domain/types'
-import { invalidQuestion, labels, type Chapter, type Question } from './catalog'
+import { currentSupport, type SupportVersion, invalidQuestion, labels, type Chapter, type Question } from './catalog'
 import { subject, type Access } from './policy'
 import { fleSheet } from './fle-sheet'
 import { tcfTasks } from './tcf-tasks'
@@ -76,7 +77,7 @@ function pinned(block: ExerciseBlock) {
 /** Keep the source indices, including skipped pages. Filtering before generation
  * would silently change the seeds of all subsequent activities. */
 export function copyWorksheet(access: Access, sheet: SavedFiche, seed = sheet.recipe.seed,
-  legacyRedraw = false, legacySupport = false): WorksheetCopy {
+  legacyRedraw = false, support: SupportVersion = currentSupport): WorksheetCopy {
   if (!accessibleWorksheet(access, sheet)) throw new Error('Fiche inaccessible.')
   const recipe = structuredClone(sheet.recipe)
   if (!Number.isSafeInteger(seed)) throw Error('Tirage invalide.')
@@ -99,12 +100,13 @@ export function copyWorksheet(access: Access, sheet: SavedFiche, seed = sheet.re
   const chapter = { domain, topic: page.topic, name: labels[domain], units: [] }
   const workshops = new Map<number, Task[]>()
   const fle = new Map<number, NonNullable<ReturnType<typeof fleSheet>>>()
-  const math = new Map<string, MathItem[]>()
+  const originals = new Map<string, MathItem[]>()
   const result = convertRecipe(recipe, sheet.name, (block, page, index) => {
     if (block.items.some(item => item.libreError)) return false
     const config = recipe.pages[page]
-    if (!legacySupport && ['algèbre', 'géométrie', 'tcm-csc', 'tcm-cfr'].includes(config.domain)) {
-      math.set(page + '/' + index, block.items)
+    if ((support >= 1 && ['algèbre', 'géométrie', 'tcm-csc', 'tcm-cfr'].includes(config.domain)) ||
+        (support >= 2 && config.domain === 'logistique-eva')) {
+      originals.set(page + '/' + index, block.items)
     }
     if (config.domain.startsWith('fle-')) {
       const copy = fleSheet(block, page, index, block.tcfFormModes ?? config.tcfFormModes, recipe.imageOverrides)
@@ -165,8 +167,11 @@ export function copyWorksheet(access: Access, sheet: SavedFiche, seed = sheet.re
       if (typeof q === 'string') {
         issues.push({ source: [i + 1, item.source.block + 1, item.source.item + 1].join('/'), reason: q })
       } else {
-        const items = math.get(i + '/' + item.source.block)
-        if (items) mathSupport(q, items[item.source.item])
+        const items = originals.get(i + '/' + item.source.block)
+        if (items && p.domain === 'logistique-eva') {
+          const block = item.source.block ? p.extraBlocks?.[item.source.block - 1] : p
+          evaSupport(q, items[item.source.item], block?.logistiqueBankRevision)
+        } else if (items) mathSupport(q, items[item.source.item])
         questions.push(q)
       }
     }

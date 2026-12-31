@@ -5,6 +5,10 @@ import { allows, type Subject } from './policy'
 import { exactExpression } from '../domain/exact-math'
 export { labels, type Subject } from './policy'
 
+// Zero denotes journals created before pedagogical annotations were versioned.
+export const currentSupport = 2
+export type SupportVersion = 0 | 1 | typeof currentSupport
+
 type Item = [prompt: string, choices: string[], correct: number, explanation: string, hint: string]
 export type Chapter = {
   domain: Subject

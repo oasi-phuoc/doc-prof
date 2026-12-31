@@ -107,6 +107,14 @@ try {
   await page.getByText(/^308 —/).click()
   await click(page, 'Préparer le jeu')
   await page.getByText('12 questions · Sans chrono').waitFor()
+  assert.ok(await button(page, 'Figaro').isEnabled())
+  await page.getByText('Compléter les questions pour Figaro').click()
+  for (const number of [1, 7, 12]) {
+    for (const field of ['Indice', 'Explication']) {
+      assert.ok((await page.getByLabel(field + ' ' + number, { exact: true }).inputValue()).trim())
+    }
+  }
+  await page.getByText('Compléter les questions pour Figaro').click()
   await click(page, 'Modifier la sélection')
   await click(page, 'Choisir le nombre de questions')
   await page.getByLabel('Nombre de questions').selectOption('5')

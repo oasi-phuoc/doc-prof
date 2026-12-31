@@ -401,7 +401,7 @@ try {
     assert.throws(() => readCheckpoint(JSON.stringify({ ...source, version: 2 })))
     assert.equal(read.supportVersion, undefined)
     assert.deepEqual(resumeGame(readCheckpoint(JSON.stringify({ ...source, supportVersion: 1 })), saved), expected)
-    assert.throws(() => readCheckpoint(JSON.stringify({ ...source, supportVersion: 2 })))
+    assert.throws(() => readCheckpoint(JSON.stringify({ ...source, supportVersion: 3 })))
     assert.notEqual(checkpointKey('user1'), checkpointKey('user2'))
   })
 

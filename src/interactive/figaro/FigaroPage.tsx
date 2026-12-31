@@ -4,7 +4,7 @@ import { clearCurrent, currentCopy, sessionKey } from './current'
 import { accessSessionId, readAccessPassword } from '@/fiches/password'
 import { forgetConsole, readConsole, type ConsoleGrant } from './host'
 import { Icon } from '../components/Icons'
-import { labels, permitted, questionsFor, type Chapter, type Question } from './catalog'
+import { currentSupport, labels, permitted, questionsFor, type Chapter, type Question } from './catalog'
 import { samples } from './samples'
 import { seriesRounds, start, type Game, type Kind, type Mode } from './core'
 import { PrintedCards, CardSettings } from './Cards'
@@ -332,12 +332,12 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
       const { access, currentSheet } = await import('./library')
       if ('bank' in data.source) {
         const { prepareSelection } = await import('./programmes')
-        copy = await prepareSelection(access(), data.source.bank, !data.supportVersion)
+        copy = await prepareSelection(access(), data.source.bank, data.supportVersion ?? 0)
       } else {
         const { copyWorksheet } = await import('./worksheet')
         const sheet = await currentSheet(data.source.source)
         if (!sheet) { setError('La fiche a changé. Rouvre sa nouvelle version depuis la bibliothèque.'); return }
-        copy = copyWorksheet(access(), sheet, data.source.source.seed, !data.source.source.localDraw, !data.supportVersion)
+        copy = copyWorksheet(access(), sheet, data.source.source.seed, !data.source.source.localDraw, data.supportVersion ?? 0)
       }
     }
     if (scope !== sessionKey()) throw Error()
@@ -350,7 +350,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
     const restored = resumeGame(data, copy.questions)
     setStorageError('')
     setLastGame(data)
-    if (!data.supportVersion) copy = { ...copy, legacySupport: true }
+    copy = { ...copy, supportVersion: data.supportVersion ?? 0 }
     setDraft(copy)
     confirmSelection(true)
     setMode(data.mode)
@@ -409,7 +409,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
         if (previous && !confirm(previous.finished ? 'Remplacer le dernier bilan enregistré sur cet appareil ?'
           : 'Remplacer la dernière partie enregistrée sur cet appareil ?')) return
         const next: Checkpoint = { ...checkpoint(source, game, settings), order: copy.order,
-          supportVersion: copy.legacySupport ? undefined : 1 }
+          supportVersion: copy.supportVersion ?? currentSupport }
         replaceCheckpoint(storageKey, previous, next)
         data = next
         setLastGame(next)

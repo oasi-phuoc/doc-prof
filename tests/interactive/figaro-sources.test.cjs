@@ -97,7 +97,7 @@ test('Chaque sous-thème FLE, chaque module de vérification EVA et chaque rubri
         const series = await prepareSelection(access,domain === 'logistique-eva'
           ? { ...selection, evaKinds:['verification','maths','situation'] } : selection)
         if (domain === 'algèbre' || domain === 'géométrie') {
-          const legacy = await prepareSelection(access, selection, true)
+          const legacy = await prepareSelection(access, selection, 0)
           const key = q => [q.origin?.source, q.choices[q.correct], q.correct]
           assert.deepEqual(series.questions.map(key), legacy.questions.map(key), unit.id)
           for (const q of series.questions) assert.ok(q.hint && q.explanation, unit.id + ' ' + q.prompt)
@@ -117,6 +117,13 @@ test('Chaque sous-thème FLE, chaque module de vérification EVA et chaque rubri
         if (domain === 'logistique-eva') {
           assert.equal(series.tasks.length, 2, unit.id)
           for (const task of series.tasks) assert.ok(task.prompt && task.model, unit.id)
+          for (const q of series.questions) assert.ok(q.hint && q.explanation, unit.id + ' ' + q.prompt)
+          if (unit.id === 'log-afp-100-verification') {
+            const previous = await prepareSelection(access, selection, 1)
+            assert.equal(previous.questions[0].hint, '')
+            assert.deepEqual(previous.questions.map(q => [q.prompt, q.choices, q.correct]),
+              series.questions.map(q => [q.prompt, q.choices, q.correct]))
+          }
         }
         if (domain.startsWith('fle-')) {
           assert.ok(series.tasks.some(t => t.skill === 'PE' && t.prompt && t.model), unit.id)
@@ -219,6 +226,38 @@ test('Les quatre compétences TCF gardent leurs supports et leurs réponses sous
       assert.ok(count, domain + ' ' + topic)
     }
   }
+})
+
+test('Indices EVA · 1 111 QCM vérifiés au mot près, hors copies privées modifiées', () => {
+  const { currentLogistiquePublication } = load(root + '/src/logistique/approved-banks')
+  const { evaSupport } = figaro('eva-support')
+  const ids = new Set()
+  for (const unit of currentLogistiquePublication.units) {
+    if (unit.kind !== 'verification' || unit.choice || !unit.options?.includes(unit.answer)) continue
+    const { module, revision, id, answer, prompt } = unit
+    const logistiqueSource = { id, module, revision }
+    const choices = [...unit.options].reverse()
+    const item = { logistiqueSource, answer }
+    const q = { prompt, choices, correct: choices.indexOf(answer) }
+    for (const form of new Set([prompt,unit.wording?.falc ?? prompt])) {
+      const candidate = { ...q, prompt: form }
+      evaSupport(candidate, item)
+      assert.ok(candidate.hint?.trim() && candidate.explanation?.trim(), id)
+      assert.notEqual(candidate.hint, candidate.explanation, id)
+      assert.equal(candidate.choices[candidate.correct], answer, id)
+    }
+    for (const changes of [{ prompt: prompt + ' ?' }, { choices: choices.map((v, i) => i === 0 ? 'Texte privé' : v) }]) {
+      const candidate = { ...q, ...changes }
+      evaSupport(candidate, item)
+      assert.equal(candidate.hint, undefined)
+    }
+    evaSupport(q, { ...item, logistiqueSource: { ...logistiqueSource, revision: 'autre' } })
+    evaSupport(q, { ...item, logistiqueManual: true })
+    evaSupport(q, item, 'inconnue')
+    assert.equal(q.explanation, undefined)
+    ids.add(id)
+  }
+  assert.equal(ids.size, 1111)
 })
 
 test('Les deux épreuves TCM gardent leurs supports et les quatre figures de CSC 17', async () => {

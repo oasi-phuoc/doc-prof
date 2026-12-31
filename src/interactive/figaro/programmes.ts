@@ -21,7 +21,7 @@ import { tcfMenuLabel, tcfSlotShownInMenu, tpfNiveauxForDomain } from '@/tcf/cat
 import { canonicalJson, hash } from '../domain/seeds'
 import type { Issue } from '../domain/types'
 import { newPoolEntry, POOL_TYPES } from '../pools/config'
-import { invalidQuestion, type Chapter, type Question } from './catalog'
+import { currentSupport, type SupportVersion, invalidQuestion, type Chapter, type Question } from './catalog'
 import { allows, inventory, labels, type Access, type Subject } from './policy'
 import { distribute, selectedSize, type Distribution } from './quantity'
 import { copyWorksheet } from './worksheet'
@@ -200,7 +200,7 @@ export async function formatInventory(access: Access, domain: Subject, topic: st
   return new Map(branch.units.map(unit => [unit.id, formatCounts(unit.id, activity)]))
 }
 
-export async function prepareSelection(access: Access, selection: Selection, legacySupport = false): Promise<BankCopy> {
+export async function prepareSelection(access: Access, selection: Selection, support: SupportVersion = currentSupport): Promise<BankCopy> {
   const { domain, seed, ids, topic, limit } = selection
   if (!Array.isArray(ids) || !Number.isSafeInteger(seed) || seed < 0 || seed > 0xffffffff ||
     (limit !== undefined && (domain === 'logistique-pq' || !Number.isSafeInteger(limit) || limit < 1))) {
@@ -274,7 +274,7 @@ export async function prepareSelection(access: Access, selection: Selection, leg
       institutional: {} as FicheRecipe['institutional'], evalMode: domain === 'logistique-eva',
       pointsPerQuestion: 1, libreMode: false, libreSnapshot: null }
     const copy = copyWorksheet(access, { id: unit.id, name, domains: [domain], updatedAt: '', createdAt: '', recipe },
-      recipe.seed, false, legacySupport)
+      recipe.seed, false, support)
     if (domain === 'tcf-cfr' && unit.id === 'tcf-pe-ex-2' && !copy.questions.length && !copy.tasks.length &&
       copy.source.issues.some(issue => issue.reason.includes('Aucun exercice dans la banque'))) {
       tasks.push(writingWithPictures(seed))
