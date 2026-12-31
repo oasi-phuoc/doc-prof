@@ -1,9 +1,10 @@
 import { shuffle, type Rng } from '@/math/rng'
 import type { Question } from './catalog'
+import type { Draft } from './combine'
 
 /** Documents travel as a whole. If a source repeats the same identifier in
  * separate runs, its references are ambiguous and its order stays fixed. */
-function series(questions: Question[]) {
+export function series(questions: Question[]) {
   const groups: number[][] = []
   const seen = new Set<string>()
   for (const [i, q] of questions.entries()) {
@@ -33,8 +34,13 @@ export function shuffledOrder(questions: Question[], random: Rng = Math.random) 
 }
 
 export function reorder(questions: Question[], order: number[]) {
+  if (!Array.isArray(order) || order.length !== questions.length) throw Error('Ordre incompatible.')
+  return select(questions, order)
+}
+
+function select(questions: Question[], order: number[]) {
   const groups = new Map(series(questions).map(group => [group[0], group]))
-  if (!Array.isArray(order) || order.length !== questions.length || groups.size < 2) throw Error('Ordre incompatible.')
+  if (!Array.isArray(order) || !order.length || groups.size < 2) throw Error('Ordre incompatible.')
   for (let i = 0; i < order.length;) {
     const group = groups.get(order[i])
     if (!group || !group.every((n, j) => n === order[i + j])) throw Error('Document incomplet.')
@@ -42,6 +48,15 @@ export function reorder(questions: Question[], order: number[]) {
     i += group.length
   }
   return order.map(i => questions[i])
+}
+
+/** An intact permutation can still be replayed from its seed. Once a block
+ * is removed, keep the selection in the current tab, like a private edit. */
+export function arrange(copy: Draft, order: number[]): Draft {
+  if (copy.chapter.domain === 'logistique-pq' || copy.chapter.context) throw Error('Ordre protégé.')
+  const questions = select(copy.questions, order)
+  if (questions.length !== copy.questions.length) return { ...copy, questions, order: undefined, modified: true }
+  return { ...copy, questions, order: order.map(i => copy.order?.[i] ?? i) }
 }
 
 /** A missing picture in a choice can invalidate an entire listening passage.

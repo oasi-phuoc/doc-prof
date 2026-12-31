@@ -12,7 +12,8 @@ import { readCards, type Palette } from './printed'
 import { Attachments } from './Attachments'
 import { Mascot, Match, Choices } from './Match'
 import { canCombine, combine, keepEdits, sameMaterial, type Draft } from './combine'
-import { canShuffle, reorder, sharedRounds, shuffledOrder } from './order'
+import { arrange, canShuffle, reorder, sharedRounds, shuffledOrder } from './order'
+import { Arrange, Origin } from './Arrange'
 import { authors, localGame } from './authored'
 import { MyGames, SaveGame } from './MyGames'
 import { returnToWorksheet, useGameBack } from './navigation'
@@ -54,14 +55,15 @@ function PreviewQuestions({ questions, edit, remove }: {
     <ol>{questions.map((q, i) => <li key={i}>
       <button aria-expanded={shown === i} onClick={() => setShown(shown === i ? undefined : i)}>{q.prompt}</button>
       {shown === i && <div className="fg-panel">
-        <small>{q.unit}</small>
+        <Origin q={q} />
         {q.context && <p className="fg-document">{q.context}</p>}
         {q.audio && <p>Écoute limitée à {q.maxListens ?? 2} passages pendant la partie.</p>}
         <Attachments q={q} />
         <Choices q={q} />
-        {q.unit === 'Questions ajoutées' && !q.origin && edit && remove && <div className="fg-line">
+        {edit && <div className="fg-line">
           <button onClick={() => edit(i)}>Modifier cette question</button>
-          <button onClick={() => { if (confirm('Retirer cette question de la préparation ?')) { remove(i); setShown(undefined) } }}>Retirer cette question</button>
+          {q.unit === 'Questions ajoutées' && !q.origin && remove &&
+            <button onClick={() => { if (confirm('Retirer cette question de la préparation ?')) { remove(i); setShown(undefined) } }}>Retirer cette question</button>}
         </div>}
       </div>}
     </li>)}</ol>
@@ -206,11 +208,19 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
   const create = authors(chapters, { account, domains: domainsForAccount(account) })
   const [handoff] = useState(() => currentCopy(scope))
   useEffect(() => { clearCurrent() }, [])
-  const [screen, setScreen] = useState<'home' | 'theme' | 'fiche' | 'create' | 'prepare' | 'editor' | 'modify' | 'bank' | 'bankModify' | 'appendBank' | 'appendSheet' | 'workshop'>(handoff ? 'prepare' : 'home')
+  const [screen, setScreen] = useState<'home' | 'theme' | 'fiche' | 'create' | 'prepare' | 'editor' | 'arrange' | 'modify' | 'bank' | 'bankModify' | 'appendBank' | 'appendSheet' | 'workshop'>(handoff ? 'prepare' : 'home')
   const [mode, setMode] = useState<Mode>('classe')
   const [kind, setKind] = useState<Kind>(handoff ? 'quiz' : 'figaro')
   const [editing, edit] = useState<number>()
   const [draft, setDraft] = useState<Draft | undefined>(handoff)
+  const [undo, setUndo] = useState<{ before: Draft; after: Draft }>()
+  const changeDraft = (next: Draft) => {
+    if (draft) setUndo({ before: draft, after: next })
+    setDraft(next)
+    setShareError('')
+    confirmSelection(false)
+    setScreen('prepare')
+  }
   const [candidate, preview] = useState<Draft>()
   const [mix, setMix] = useState(false)
   const [appendError, setAppendError] = useState('')
@@ -423,8 +433,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
     if (previous.chapter.domain === 'logistique-pq' || previous.chapter.context || !await verify(previous)) return
     const order = shuffledOrder(previous.questions)
     setMix(true)
-    preview({ ...previous, questions: reorder(previous.questions, order),
-      order: previous.order ? order.map(i => previous.order![i]) : order })
+    preview(arrange(previous, order))
   })
   const redraw = (previous: Draft) => guarded(async () => {
     setMix(false)
@@ -477,7 +486,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
     if (screen === 'prepare' && (draft?.current || fromLibrary)) return returnToSource()
     if (screen === 'editor') edit(undefined)
     if (screen === 'theme') setScreen('fiche')
-    else if (['modify', 'editor', 'bankModify', 'workshop', 'appendSheet', 'appendBank'].includes(screen)) setScreen('prepare')
+    else if (['modify', 'editor', 'arrange', 'bankModify', 'workshop', 'appendSheet', 'appendBank'].includes(screen)) setScreen('prepare')
     else home()
   })
 
@@ -499,12 +508,10 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
     {!!candidate.questions.length && <PreviewQuestions questions={candidate.questions} />}
     {candidate.tasks?.map((task, i) => <p key={i}>{task.prompt}</p>)}
     {(candidate.source?.issues ?? candidate.issues)?.map((issue, i) => <p className="fg-warn" key={i}>{issue.source} · {issue.reason}</p>)}
-    {!appending && !mix && draft?.modified && <p>Les questions ajoutées sont conservées. Les indices et explications suivent les questions restées identiques.</p>}
+    {!appending && !mix && draft?.modified && <p>Le tirage remplace la sélection et les corrections de la copie. Les questions ajoutées sont conservées. Les indices et explications suivent les questions restées identiques.</p>}
     <div className="fg-line">
       <button className="fg-primary" disabled={!candidate.questions.length && !candidate.tasks?.length} onClick={() => {
-        setDraft(candidate)
-        setScreen('prepare')
-        confirmSelection(false)
+        changeDraft(candidate)
         if (!mix) setKind('quiz')
         preview(undefined)
       }}>{appending ? 'Ajouter cette sélection' : mix ? 'Utiliser cet ordre' : 'Utiliser ce tirage'}</button>
@@ -640,15 +647,15 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
         </>}
       </section>}
     </>}
+    {screen === 'arrange' && draft && <Arrange draft={draft} apply={changeDraft} cancel={() => setScreen('prepare')} />}
     {screen === 'editor' && draft && <Editor back={back} domain={draft.chapter.domain} practical={pq} editing={editing} questions={draft.questions}
       cancel={() => { edit(undefined); setScreen('prepare') }}
       save={q => {
         const next = pq ? { ...q, group: 'mission' } : q
         const questions = editing === undefined ? [...draft.questions, next] : draft.questions.map((item, i) => i === editing ? next : item)
-        setDraft({ ...draft, modified: true, order: undefined, questions })
+        changeDraft({ ...draft, modified: true, order: undefined, questions })
         if (!q.hint.trim() || !q.explanation.trim()) setKind('quiz')
         edit(undefined)
-        setScreen('prepare')
       }} />}
     {screen === 'prepare' && draft && <>
       <div className="fg-row"><h1>{draft.title}</h1>{modes}</div>
@@ -672,6 +679,13 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
         {draft.source && <>
           <p>Copie de la fiche · L’original reste inchangé.</p>
         </>}
+        {undo?.after === draft && <button onClick={() => {
+          setDraft(undo.before)
+          if (undo.before.questions.some(q => q.audio || !q.hint.trim() || !q.explanation.trim())) setKind('quiz')
+          setUndo(undefined)
+          setShareError('')
+          confirmSelection(false)
+        }}>Annuler la modification</button>}
         {(draft.source?.redraw || draft.bank && !pq) && <button disabled={checking} onClick={() => redraw(draft)}>
           Nouveau tirage <small>Voir les nouvelles questions avant de remplacer la série.</small></button>}
         {!pq && !draft.chapter.context && canShuffle(draft.questions) &&
@@ -698,9 +712,11 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
           <p>Vous arrivez en cours. Saluez votre professeur, puis présentez un ami à la classe. Jouez les deux rôles.</p>
         </details>}
         {count > 0 && <details><summary>Voir les questions</summary>
+          {!pq && !draft.chapter.context && canShuffle(draft.questions) &&
+            <button onClick={() => setScreen('arrange')}>Organiser les questions</button>}
           <PreviewQuestions questions={draft.questions}
-            edit={i => { edit(i); setScreen('editor') }}
-            remove={i => setDraft({ ...draft, modified: true, order: undefined, questions: draft.questions.filter((_, j) => i !== j) })} />
+            edit={(pq || draft.chapter.context) && !authoring ? undefined : i => { edit(i); setScreen('editor') }}
+            remove={i => changeDraft({ ...draft, modified: true, order: undefined, questions: draft.questions.filter((_, j) => i !== j) })} />
         </details>}
         {!draft.chapter.context && !pq && <button disabled={authoring && count >= 100} onClick={() => setScreen('editor')}>+ Ajouter une question</button>}
         {authoring && pq && <button disabled={!draft.chapter.context?.trim() || count >= 6} onClick={() => setScreen('editor')}>

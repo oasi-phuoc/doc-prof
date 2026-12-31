@@ -43,6 +43,26 @@ try {
     assert.throws(() => shuffledOrder(series.slice(0,3)))
   })
 
+  await test('Une copie se réorganise par blocs entiers, sans modifier la fiche ni permettre le retrait d’une décision PQ', async () => {
+    const { arrange, reorder } = await load('order')
+    const first = { chapter: samples[0], questions: questions.map((q,i) => ({ ...q, group: i < 3 ? 'a' : i < 5 ? 'b' : undefined })) }
+    const snapshot = structuredClone(first)
+    const second = arrange(first, [3,4,5,0,1,2])
+    const third = arrange(second, [2,0,1,3,4,5])
+    assert.deepEqual(third.order, [5,3,4,0,1,2])
+    assert.deepEqual(reorder(first.questions, third.order), third.questions)
+    assert.equal(third.modified, undefined)
+    const short = arrange(third, [3,4,5,0])
+    assert.equal(short.modified, true)
+    assert.equal(short.order, undefined)
+    assert.deepEqual(short.questions, [...first.questions.slice(0,3),first.questions[5]])
+    for (const order of [[],[1],[3,4,3,4],[5,4],[8,9]]) assert.throws(() => arrange(first,order))
+    assert.throws(() => reorder(first.questions,[3,4]))
+    assert.throws(() => arrange({ ...first, chapter: { domain:'logistique-pq' } },[5]))
+    assert.throws(() => arrange({ ...first, chapter: { context:'Récit' } },[5]))
+    assert.deepEqual(first,snapshot)
+  })
+
   await test('Combiner les copies isole les groupes liés, évite les doublons et refuse les missions PQ', async () => {
     const { combine } = await load('combine')
     const sheet = { origin:'saved',chapter:samples[0],source:{id:'a',issues:[{source:'Page 2',reason:'À revoir'}]},
