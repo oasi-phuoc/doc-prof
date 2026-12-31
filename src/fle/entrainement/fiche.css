@@ -67,3 +67,5 @@
 .fle-training .ft-meteo img { width:24mm; height:24mm; object-fit:contain; }
 .fle-training .ft-meteo .fle-line { min-height:var(--fle-writing-space,12mm); height:auto; }
 .fle-training[data-unit="meteo"] .fle-blank { min-width:56mm; }
+.fle-training .ft-etiquettes td:first-child > div { display:flex; align-items:center; gap:3mm; }
+.fle-training .ft-etiquettes img { width:17mm; height:17mm; object-fit:contain; }

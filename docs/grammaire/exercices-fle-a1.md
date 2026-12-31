@@ -188,11 +188,20 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
 | Essayer un vêtement | Demander poliment avec vouloir | Je voudrais et nous voudrions indiquent qui fait la demande. | La fermeture est bloquée. Au magasin • ouvrir le sac. Comment faire la demande avec « Je » ?<br>→ La fermeture est bloquée. Je voudrais ouvrir le sac, s’il vous plaît. |
-| Choisir un cadeau | Accorder coûter avec le cadeau | Coûte ou coûtent dépend du nombre de cadeaux. | La fermeture est bloquée. Le sac • 128 francs. Comment annoncer le prix ?<br>→ La fermeture est bloquée. Le sac coûte 128 francs. |
+| Choisir un cadeau | Demander ou annoncer le prix du cadeau | Le cadeau commande coûte ou coûtent. Dans la question, cherchez le sujet après le verbe. | Vous cherchez un petit bijou pour un bébé. Quelle question poser pour connaître le prix de « le bracelet pour bébé » ?<br>→ Combien coûte le bracelet pour bébé ? |
 | Choisir une couleur | Accorder une couleur | La couleur s’accorde avec le nom du vêtement. | Le sac • brun. Comment décrire la couleur ?<br>→ Le sac pour faire les courses est brun. |
 | Les accessoires | Choisir le démonstratif de l’accessoire | Ce, cet, cette ou ces correspond à l’objet montré. | « Je prends le sac pour faire les courses. » Comment montrer « le sac » avec un démonstratif ?<br>→ Je prends ce sac pour faire les courses. |
-| Les matières | Employer être en avec une matière | Être s’accorde avec le nom de l’objet. En introduit la matière. | La fermeture est bloquée. Le sac • toile. Quelle est la matière ?<br>→ La fermeture est bloquée. Le sac est en toile. |
+| Les matières | Lire une étiquette et présenter la matière avec être en | Choisissez est ou sont selon le nombre d’articles. N’ajoutez aucun article entre en et la matière. | Votre cousin veut entrer dans l’eau sans se mouiller. Étiquette • le pantalon pour la pêche, caoutchouc. Comment présenter la matière ?<br>→ Le pantalon pour la pêche est en caoutchouc. |
 | Les vêtements et les accessoires | Conjuguer porter et accorder la couleur | Porter s’accorde avec la personne et la couleur avec le vêtement. | Tenue • un sac • brun • pour faire les courses. Comment décrire la tenue avec « Vous » ?<br>→ Vous portez un sac brun pour faire les courses. |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| Choisir un cadeau | G04 · Un cadeau ou plusieurs ? | Complétez la question ou la réponse avec coûte ou coûtent. |
+| Choisir un cadeau | G07 · Au comptoir des cadeaux | Complétez avec coûter au présent. Repérez le sujet avant ou après le verbe. |
+| Choisir un cadeau | G13 · Un échange sur le prix | Posez la question ou annoncez le prix avec le nom du cadeau. |
+| Les matières | G04 · Les étiquettes de la boutique | Choisissez la forme qui correspond à la matière et au nombre de vêtements. |
+| Les matières | G07 · La composition des vêtements | Utilisez le nom de la matière. Complétez avec être et en. |
+| Les matières | G16 · Présenter un vêtement sans modèle | Écrivez la composition à partir du renseignement de chaque étiquette. |
 
 ### [A1.13 · Je suis végétarien !](exercices-a1-par-sous-theme.md#a113)
 

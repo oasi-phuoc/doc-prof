@@ -111,6 +111,8 @@ const byUnit = new Map(targets.flatMap(([units,focus,criterion])=>
 export function grammarTarget(unit:string,revision=2) {
   if (revision===1 && ['salsaA2','a2-l07'].includes(unit)) return {focus:'le pronom de lieu',criterion:'Y remplace le lieu et se place devant le verbe.'}
   if (revision===1 && ['orientationA2','a2-l20'].includes(unit)) return {focus:'le pronom qui reprend la quantité',criterion:'En remplace le nom et le nombre est conservé.'}
+  if (unit==='cadeaux' && revision===2) return {focus:'le verbe coûter dans la boutique',criterion:'Le cadeau commande coûte ou coûtent. Dans la question, cherchez le sujet après le verbe.'}
+  if (unit==='matieres' && revision===2) return {focus:'le groupe avec être et la matière',criterion:'Choisissez est ou sont selon le nombre d’articles. N’ajoutez aucun article entre en et la matière.'}
   if (unit==='meteo' && revision===2) return {focus:'la formule du bulletin météo',criterion:'Distinguez il fait beau, il y a du soleil, le ciel est couvert et les verbes il neige ou il pleut.'}
   if (unit==='portrait' && revision===2) return {focus:'le verbe du portrait',criterion:'Vérifiez le sujet. Employez être avec grand ou jeune et avoir avec les cheveux, une barbe ou une moustache.'}
   if (unit==='dateInvitation' && revision===1) return {focus:'le mot devant la date',criterion:'On emploie le pour une date précise et en pour le mois ou l’année.'}

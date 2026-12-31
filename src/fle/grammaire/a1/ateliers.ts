@@ -8,6 +8,16 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  cadeaux:{
+    4:['Un cadeau ou plusieurs ?','Complétez la question ou la réponse avec coûte ou coûtent.'],
+    7:['Au comptoir des cadeaux','Complétez avec coûter au présent. Repérez le sujet avant ou après le verbe.'],
+    13:['Un échange sur le prix','Posez la question ou annoncez le prix avec le nom du cadeau.'],
+  },
+  matieres:{
+    4:['Les étiquettes de la boutique','Choisissez la forme qui correspond à la matière et au nombre de vêtements.'],
+    7:['La composition des vêtements','Utilisez le nom de la matière. Complétez avec être et en.'],
+    16:['Présenter un vêtement sans modèle','Écrivez la composition à partir du renseignement de chaque étiquette.'],
+  },
   dateInvitation:{
     4:['Les jours de mon agenda','Complétez avec le jour proposé, avec ou sans « le ». Observez les indices de fréquence.'],
     7:['Un rendez-vous ou une habitude ?','Pour chaque activité, indiquez le jour ou la date. Vérifiez si « le » est nécessaire.'],

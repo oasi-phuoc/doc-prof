@@ -820,7 +820,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   const {stepTitle}=get('dossier/parcours')
   const {exerciseTitle}=get('entrainement/titles')
   let count=0
-  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo']) {
+  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
     for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
@@ -846,5 +846,50 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,29)
+  assert.equal(count,35)
+})
+
+test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{
+  const {situationBank}=get('grammaire/banks')
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  const patterns=get('entrainement/classes-grammaire.json')
+  const prix=situationBanks.get('cadeaux').cases
+  const tissus=situationBanks.get('matieres').cases
+  const present=new Set()
+  for(const unit of ['cadeaux','matieres']) {
+    const bank=situationBanks.get(unit)
+    assert.equal(bank.revision,2)
+    assert.notEqual(situationBank(unit,1).cases[0].full,bank.cases[0].full)
+    for (const c of bank.cases) {
+      assert.ok(!present.has(c.cue))
+      present.add(c.cue)
+      assert.equal(patterns[c.id].length,grammarTokens(c.full,c.id).length,c.id)
+    }
+    const task={unit,revision:2,draw:17,chapter:{exercises:[]},quantity:50,hints:false}
+    for(const id of unit==='cadeaux'?[4,7]:[4,7,16]) {
+      const html=render(Grammar,{...task,id},false)
+      const key=render(Grammar,{...task,id},true)
+      assert.equal((html.match(/data-case=/g)??[]).length,50)
+      assert.ok(!html.includes('fd-key'))
+      if(unit==='matieres') assert.equal((html.match(/<img /g)??[]).length,50)
+      for(const c of bank.cases) {
+        assert.ok(!html.includes(c.full),c.id)
+        const panel=key.split('data-case="'+c.id+'"')[1].split('data-case=')[0]
+        assert.ok(panel.includes('>'+c.answer+'</b>'),c.id)
+      }
+    }
+  }
+  assert.equal(prix.filter(c=>c.full.startsWith('Combien')).length,25)
+  for(const c of prix) {
+    assert.match(c.answer,/^coûte(nt)?$/)
+    assert.equal(c.full.endsWith('?'),!c.full.includes('francs.'))
+    if(c.full.includes(' et la carte'))assert.equal(c.answer,'coûtent')
+    if(c.full.includes('paire de'))assert.equal(c.answer,'coûte')
+  }
+  for(const c of tissus) {
+    assert.ok(require('node:fs').existsSync(root+'/public/lib/images/grammaire/fle/lexique/'+c.hint+'.webp'))
+    assert.equal(c.answer,(/^(Les|Ces|Nos) /.test(c.gap)?'sont':'est')+' en '+c.hint)
+    assert.match(c.other,/ en (le|la) /)
+  }
+  assert.equal(new Set(tissus.map(c=>c.answer)).size,12)
 })
