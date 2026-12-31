@@ -231,11 +231,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Recommander une personne fiable pour garder les clés | Disponible |
 | | | Trouver un voisin patient pour aider un débutant | Disponible |
 | | | Composer un mot de remerciement pour une voisine serviable | Disponible |
-| 3. Les règles de voisinage | Passer de la consigne à l’interdiction | Demander à un voisin de baisser la musique | Texte prêt |
-| | | Libérer une sortie encombrée de vélos | Texte prêt |
-| | | Établir les règles du jardin commun | Texte prêt |
-| | | Expliquer les horaires autorisés pour les travaux | Texte prêt |
-| | | Faire respecter le tri des déchets sans créer de conflit | Texte prêt |
+| 3. Les règles de voisinage | Passer de la consigne à l’interdiction | Demander à un voisin de baisser la musique | Disponible |
+| | | Libérer une sortie encombrée de vélos | Disponible |
+| | | Établir les règles du jardin commun | Disponible |
+| | | Expliquer les horaires autorisés pour les travaux | Disponible |
+| | | Faire respecter le tri des déchets sans créer de conflit | Disponible |
 | 4. Les animaux domestiques | Adapter une consigne au destinataire | Faire garder son chat pendant les vacances | Texte prêt |
 | | | Préparer une fiche de promenade pour un chien | Texte prêt |
 | | | Faire une annonce pour retrouver un animal perdu | Texte prêt |

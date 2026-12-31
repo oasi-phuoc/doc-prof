@@ -158,6 +158,9 @@ def dialogue(text, voice, second, inverse, mixed, cast=None):
             words = words.replace("moi samedi", "moi sameudi")
             words = words.replace("Le sol de la cuisine", "Le [[sˈɔl]] de la cuisine")
             words = words.replace("grand bac gris", "grand [[bˈak]], gris").replace("Qui nettoie le premier étage", "[[kˈi]] nettoie le premier étage")
+            words = words.replace("du hall ?", "du [[ˈɔl]] ?").replace("je plie la nappe", "je [[plˈi]] la nappe")
+            words = words.replace("éloignez les livres", "[[elwaɲˈe]] les livres").replace("le bac à verre", "le [[bˈak]] à verre")
+            words = words.replace("Le bac vert", "Le [[bˈak]], vert").replace("la musique dans la chambre", "la musique, dans la chambre")
         if cast:
             words = re.sub(r"\bLin\b", "Lyne", words).replace("Diaz", "Diaze")
             words = spoken(words).replace("À demain, Nora", "A demain, Nora")
