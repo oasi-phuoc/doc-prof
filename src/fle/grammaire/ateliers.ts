@@ -2,6 +2,24 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  'a2-l03':{
+    4:['Annoncer une démarche de location','Repérez qui prépare le dossier. Choisissez la forme du verbe aller.'],
+    7:['Planifier la candidature','Complétez chaque projet au futur proche.'],
+    8:['Rectifier le projet du locataire','Corrigez le verbe en gras et recopiez la phrase.'],
+    16:['Préparer les prochaines démarches','Sans modèle, complétez chaque démarche au futur proche.'],
+  },
+  visiteA2:{
+    4:['Choisir une question pendant la visite','Lisez le problème. Choisissez la forme du verbe aller qui convient dans la question.'],
+    7:['Interroger le propriétaire','Complétez les questions au futur proche. Repérez le sujet de chaque question.'],
+    8:['Corriger les questions sur le logement','Corrigez le verbe en gras puis réécrivez chaque question.'],
+    16:['Poser ses questions sur place','Sans modèle, complétez la question au futur proche.'],
+  },
+  demenagementA2:{
+    4:['Décider quoi faire des meubles','Lisez chaque décision. Choisissez la forme affirmative ou négative qui convient.'],
+    7:['Préciser les consignes du déménagement','Complétez au futur proche. Pour une action à éviter, placez la négation autour du verbe aller.'],
+    8:['Rétablir le plan de déménagement','La phrase dit le contraire de la décision. Corrigez le groupe en gras et réécrivez la phrase.'],
+    16:['Annoncer une décision sans aide','Complétez au futur proche. Suivez le repère « À faire » ou « À éviter ».'],
+  },
   autoA2:{
     4:['Décrire l’incident sur la route','Lisez les indices. Choisissez la forme de venir et ajoutez de ou d’.'],
     7:['Expliquer ce qui vient de se passer','Complétez le récit au passé récent. Regardez le sujet et le début de l’infinitif.'],

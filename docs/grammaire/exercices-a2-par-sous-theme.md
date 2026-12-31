@@ -164,9 +164,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Annoncer ses démarches au futur proche · 50 situations
 
-- G11 · Il • mesurer la distance au collège (**Utilisez le futur proche.**) → Il va mesurer la distance au collège.
-- G12 · Nous • photocopier le permis (**Utilisez le futur proche.**) → Nous allons photocopier le permis.
-- G14 · **Projet • tu • signaler la présence du chat. Quelle question poser sur cette action ? Écrivez une phrase. Respectez le moment indiqué.** → Est-ce que tu vas signaler la présence du chat ?
+- G04 · **Annoncer une démarche de location** · Repérez qui prépare le dossier. Choisissez la forme du verbe aller.
+- G07 · **Planifier la candidature** · Complétez chaque projet au futur proche.
+- G08 · **Rectifier le projet du locataire** · Corrigez le verbe en gras et recopiez la phrase.
+- G16 · **Préparer les prochaines démarches** · Sans modèle, complétez chaque démarche au futur proche.
+- G11 · Ma banque • ouvrir un compte de garantie (**Présentez ce projet au futur proche.**) → Ma banque va ouvrir un compte de garantie.
+- G12 · Vous • joindre le certificat demandé (**Présentez ce projet au futur proche.**) → Vous allez joindre le certificat demandé.
+- G14 · **La date limite approche. Nous • terminer notre demande ce soir. Quelle démarche annoncez-vous ? Écrivez la décision au futur proche.** → Nous allons terminer notre demande ce soir.
 
 ### Visiter un appartement
 
@@ -174,9 +178,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Poser une question au futur proche · 50 situations
 
-- G11 · Il • comparer les deux chambres (**Utilisez le futur proche. Posez une question.**) → Il va comparer les deux chambres ?
-- G12 · Nous • chercher une place pour le bureau (**Utilisez le futur proche. Posez une question.**) → Est-ce que nous allons chercher une place pour le bureau ?
-- G14 · **Projet • tu • examiner les joints. Quelle question poser sur cette action ? Écrivez une phrase. Respectez le moment indiqué.** → Est-ce que tu vas examiner les joints ?
+- G04 · **Choisir une question pendant la visite** · Lisez le problème. Choisissez la forme du verbe aller qui convient dans la question.
+- G07 · **Interroger le propriétaire** · Complétez les questions au futur proche. Repérez le sujet de chaque question.
+- G08 · **Corriger les questions sur le logement** · Corrigez le verbe en gras puis réécrivez chaque question.
+- G16 · **Poser ses questions sur place** · Sans modèle, complétez la question au futur proche.
+- G11 · Qui • noter les rayures dans le rapport (**Posez la question au futur proche.**) → Qui va noter les rayures dans le rapport ?
+- G12 · Laquelle est-ce que tu • ouvrir en premier (**Posez la question au futur proche.**) → Laquelle est-ce que tu vas ouvrir en premier ?
+- G14 · **Les enfants ont des vélos. Où est-ce qu’ils • mettre les vélos. Quelle question posez-vous ? Posez la question au futur proche.** → Où est-ce qu’ils vont mettre les vélos ?
 
 ### Organiser un déménagement
 
@@ -184,9 +192,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Dire ce qu’on va faire ou éviter · 50 situations
 
-- G11 · Il • conduire de nuit (**Utilisez le futur proche avec « ne … pas ».**) → Il ne va pas conduire de nuit.
-- G12 · Nous • emprunter un chariot (**Utilisez le futur proche.**) → Nous allons emprunter un chariot.
-- G14 · **À éviter • tu • oublier de dégivrer le congélateur. Comment confirmer que cette action est exclue ? Écrivez une phrase. Respectez le moment indiqué.** → Tu ne vas pas oublier de dégivrer le congélateur.
+- G04 · **Décider quoi faire des meubles** · Lisez chaque décision. Choisissez la forme affirmative ou négative qui convient.
+- G07 · **Préciser les consignes du déménagement** · Complétez au futur proche. Pour une action à éviter, placez la négation autour du verbe aller.
+- G08 · **Rétablir le plan de déménagement** · La phrase dit le contraire de la décision. Corrigez le groupe en gras et réécrivez la phrase.
+- G16 · **Annoncer une décision sans aide** · Complétez au futur proche. Suivez le repère « À faire » ou « À éviter ».
+- G11 · Ma tante • arroser les plantes à l’arrivée (**Présentez ce projet au futur proche.**) → Ma tante va arroser les plantes à l’arrivée.
+- G12 · Je • soulever le buffet sans aide (**Refusez cette idée au futur proche avec ne … pas.**) → Je ne vais pas soulever le buffet sans aide.
+- G14 · **Les cartons servent une deuxième fois. À éviter • Mes amis • déchirer les cartons. Quelle décision annoncez-vous ? Écrivez la décision au futur proche.** → Mes amis ne vont pas déchirer les cartons.
 
 ## A2.4
 
