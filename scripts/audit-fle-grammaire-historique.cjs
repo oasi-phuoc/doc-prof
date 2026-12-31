@@ -177,6 +177,8 @@ for(const [unit,id,label,next,why] of [
   ['outilsBureau','gram-ex-f7-curriculum-t','Accorder l’adjectif avec le nouveau nom','G053','Le matériel remplace les sujets généraux de l’ancienne série.'],
   ['caractere','theorie-avoir-qualite','Avoir et le nom d’une qualité','theorie-accord-qualite','Le lexique actif contient des adjectifs.'],
   ['fle-b1-l04','b1-l04-1/1','Relier deux informations avec dont','b1-l04-1/2','Dans la première version, la réponse était toujours « dont ». Contrôler aussi la suppression de « en » et des possessifs.'],
+  ['a2-l01','a2-l01/1','La place des deux adjectifs','a2-l01/2','Comparer deux appareils à partir des prix. Accorder la taille et la couleur du modèle choisi.'],
+  ['savA2','savA2/1','Réclamer un remplacement','savA2/2','Relier les solutions aux pannes en distinguant nouveau, nouvel et nouvelle.'],
   ['achatA2','achatA2/1','Accorder le dernier mot des achats','achatA2/2','Employer des formes attestées, y compris les accords de neuf, blanc et régional.'],
   ['paiementA2','paiementA2/1','Décrire un paiement','paiementA2/2','Éviter les terminaisons inventées. Associer le genre et le nombre à la transaction.'],
   ['livraisonA2','livraisonA2/1','Décrire un colis','livraisonA2/2','Faire choisir entre des formes existantes dans des notes de réception ou des rapports de livraison.'],

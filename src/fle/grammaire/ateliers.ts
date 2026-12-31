@@ -2,6 +2,18 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  'a2-l01':{
+    4:['Comparer les deux modèles','Repérez le prix payé. Écrivez la taille, le nom et la couleur du modèle acheté.'],
+    7:['Décrire l’appareil choisi','Repérez le modèle grâce au prix. Accordez la taille et la couleur avec le nom.'],
+    8:['Corriger la commande','Lisez le prix payé. Corrigez le groupe en gras et réécrivez la phrase.'],
+    16:['Noter le modèle acheté','Retrouvez le modèle au prix indiqué. Complétez avec le nom, la taille et la couleur dans le bon ordre.'],
+  },
+  savA2:{
+    4:['Demander un remplacement','Lisez chaque problème. Choisissez nouveau, nouvel ou nouvelle.'],
+    7:['Proposer une solution au client','Complétez la solution avec la forme de nouveau qui convient au nom.'],
+    8:['Corriger le bon de retour','Réécrivez la solution. Corrigez la forme en gras.'],
+    16:['Compléter les échanges sans aide','Ajoutez la forme de nouveau qui convient. Vérifiez le genre et le premier son du nom.'],
+  },
   achatA2:{
     4:['Lire les étiquettes','Choisissez l’adjectif qui convient à chaque article. Recopiez-le sur le trait.'],
     7:['Compléter les descriptions','Accordez l’adjectif avec le nom de l’article.'],

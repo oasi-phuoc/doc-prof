@@ -32,9 +32,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Placer et accorder la taille et la couleur · 50 situations
 
-- G11 · Nous cherchons un vase pour les roses. (**Ajoutez « petit » et « gris ».**) → Nous cherchons un petit vase gris pour les roses.
-- G12 · Vous choisissez une gourde pour la montagne. (**Ajoutez « grand » et « noir ».**) → Vous choisissez une grande gourde noire pour la montagne.
-- G14 · **Elle choisit un cadenas pour le casier. Taille • petit. Couleur • noir. Quel est ton choix ? Décrivez l’objet avec sa taille et sa couleur.** → Elle choisit un petit cadenas noir pour le casier.
+- G04 · **Comparer les deux modèles** · Repérez le prix payé. Écrivez la taille, le nom et la couleur du modèle acheté.
+- G07 · **Décrire l’appareil choisi** · Repérez le modèle grâce au prix. Accordez la taille et la couleur avec le nom.
+- G08 · **Corriger la commande** · Lisez le prix payé. Corrigez le groupe en gras et réécrivez la phrase.
+- G16 · **Noter le modèle acheté** · Retrouvez le modèle au prix indiqué. Complétez avec le nom, la taille et la couleur dans le bon ordre.
+- G11 · Le gérant équipe la salle avec un climatiseur. (**Ajoutez « grand » et « blanc ».**) → Le gérant équipe la salle avec un grand climatiseur blanc.
+- G12 · Le client demande une minuterie. (**Ajoutez « petit » et « blanc ».**) → Le client demande une petite minuterie blanche.
+- G14 · **48 CHF • petit • gris. 74 CHF • grand • rouge. Nous testons une crêpière à 74 CHF. Quel modèle correspond au prix ? Décrivez le modèle choisi en une phrase avec sa taille et sa couleur.** → Nous testons une grande crêpière rouge.
 
 ### Acheter en magasin
 
@@ -84,9 +88,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Choisir entre nouveau, nouvel et nouvelle · 50 situations
 
-- G11 · Je rapporte un pneu crevé. (**Demandez le même objet avec « nouveau ».**) → Je rapporte un pneu crevé. Je demande un nouveau pneu.
-- G12 · Je rapporte une montre qui retarde. (**Demandez le même objet avec « nouveau ».**) → Je rapporte une montre qui retarde. Je demande une nouvelle montre.
-- G14 · **Je rapporte un éclairage faible. Que demandes-tu en échange ? Utilisez nouveau, nouvel ou nouvelle.** → Je rapporte un éclairage faible. Je demande un nouvel éclairage.
+- G04 · **Demander un remplacement** · Lisez chaque problème. Choisissez nouveau, nouvel ou nouvelle.
+- G07 · **Proposer une solution au client** · Complétez la solution avec la forme de nouveau qui convient au nom.
+- G08 · **Corriger le bon de retour** · Réécrivez la solution. Corrigez la forme en gras.
+- G16 · **Compléter les échanges sans aide** · Ajoutez la forme de nouveau qui convient. Vérifiez le genre et le premier son du nom.
+- G11 · La boutique commande une batterie. (**Ajoutez la forme correcte de « nouveau ».**) → La boutique commande une nouvelle batterie.
+- G12 · Le vendeur installe une lame sur le mixeur. (**Ajoutez la forme correcte de « nouveau ».**) → Le vendeur installe une nouvelle lame sur le mixeur.
+- G14 · **La boîte ne contient plus la notice. Mot à utiliser · un mode. Quelle solution est possible ? Décrivez la solution avec nouveau, nouvel ou nouvelle.** → Tu réclames un nouveau mode d’emploi.
 
 ## A2.2
 
