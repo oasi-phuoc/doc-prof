@@ -718,9 +718,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Exprimer le but et la conséquence en faisant les courses · 50 situations
 
-- G11 · On garde la monnaie. But • utiliser le chariot. (**Reliez les idées. Utilisez pour ou donc.**) → On garde la monnaie pour utiliser le chariot.
-- G12 · Le beurre est en promotion. Conséquence • je prends deux paquets. (**Reliez les idées. Utilisez pour ou donc.**) → Le beurre est en promotion, donc je prends deux paquets.
-- G14 · **Le repas coûte trop cher. Conséquence • tu changes le dessert. Que se passe-t-il alors ? Reliez les deux idées avec pour ou donc.** → Le repas coûte trop cher, donc tu changes le dessert.
+- G04 · **Comprendre les choix du panier** · Relisez les deux idées. Choisissez pour si la deuxième exprime le but et donc si elle donne le résultat.
+- G07 · **Expliquer ses choix au supermarché** · Reliez les idées avec pour ou donc. Ajoutez une virgule avant donc.
+- G08 · **Rétablir la logique des achats** · Corrigez le mot en gras. Recopiez la phrase en ajoutant une virgule si nécessaire.
+- G16 · **Justifier ses courses sans modèle** · Exprimez le but ou la conséquence en un seul mot. Ajoutez la virgule si nécessaire.
+- G11 · Mon père achète quatre petites aubergines. But • préparer des légumes farcis. (**Reliez les deux idées avec pour ou donc.**) → Mon père achète quatre petites aubergines pour préparer des légumes farcis.
+- G12 · Le rayon des ananas est fermé. Conséquence • les clients prennent du melon. (**Reliez les deux idées avec pour ou donc.**) → Le rayon des ananas est fermé, donc les clients prennent du melon.
+- G14 · **La carte du magasin donne une réduction. Conséquence • je la présente à la caissière. Quel lien exprimez-vous ? Reliez les idées avec pour ou donc.** → La carte du magasin donne une réduction, donc je la présente à la caissière.
 
 ### Vérifier les ingrédients
 
@@ -728,9 +732,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Expliquer une précaution ou une décision au restaurant · 50 situations
 
-- G11 · Vous notez le numéro du plat. But • éviter une confusion. (**Reliez les idées. Utilisez pour ou donc.**) → Vous notez le numéro du plat pour éviter une confusion.
-- G12 · Le pain manque. Conséquence • elle apporte une corbeille. (**Reliez les idées. Utilisez pour ou donc.**) → Le pain manque, donc elle apporte une corbeille.
-- G14 · **Le fromage est très salé. Conséquence • nous en prenons peu. Que se passe-t-il alors ? Reliez les deux idées avec pour ou donc.** → Le fromage est très salé, donc nous en prenons peu.
+- G04 · **Choisir le lien entre la précaution et le plat** · Lisez les deux informations sur le repas et choisissez le mot qui les relie.
+- G07 · **Expliquer une décision au restaurant** · Écrivez pour devant le but ou donc devant la conséquence. Ajoutez une virgule avant donc.
+- G08 · **Corriger une explication sur le menu** · Remplacez le mot en gras et recopiez la phrase complète avec sa ponctuation.
+- G16 · **Relier la demande et la décision** · Lisez les deux idées et ajoutez le bon mot de liaison avec la ponctuation nécessaire.
+- G11 · Je compare les deux chocolats. But • repérer la présence de lait. (**Reliez les deux idées avec pour ou donc.**) → Je compare les deux chocolats pour repérer la présence de lait.
+- G12 · Le groupe a des besoins différents. Conséquence • le restaurant prépare plusieurs plats. (**Reliez les deux idées avec pour ou donc.**) → Le groupe a des besoins différents, donc le restaurant prépare plusieurs plats.
+- G14 · **La cuisine a reçu la réponse du fournisseur. Conséquence • la serveuse revient à notre table. Quel lien exprimez-vous ? Reliez les idées avec pour ou donc.** → La cuisine a reçu la réponse du fournisseur, donc la serveuse revient à notre table.
 
 ## A2.18
 

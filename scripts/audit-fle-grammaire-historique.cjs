@@ -177,6 +177,8 @@ for(const [unit,id,label,next,why] of [
   ['outilsBureau','gram-ex-f7-curriculum-t','Accorder l’adjectif avec le nouveau nom','G053','Le matériel remplace les sujets généraux de l’ancienne série.'],
   ['caractere','theorie-avoir-qualite','Avoir et le nom d’une qualité','theorie-accord-qualite','Le lexique actif contient des adjectifs.'],
   ['fle-b1-l04','b1-l04-1/1','Relier deux informations avec dont','b1-l04-1/2','Dans la première version, la réponse était toujours « dont ». Contrôler aussi la suppression de « en » et des possessifs.'],
+  ['coursesA2','coursesA2/1','Expliquer les choix au supermarché','coursesA2/2','Distinguer le but et la conséquence à partir de deux idées liées aux achats pour quatre.'],
+  ['a2-l17','a2-l17/1','Vérifier les ingrédients du repas','a2-l17/2','Relier une demande ou une précaution au choix du plat. La ponctuation est rétablie dans le corrigé.'],
   ['parcoursSanteA2','parcoursSanteA2/1','Retrouver une habitude au parc','parcoursSanteA2/2','Mettre en regard la nouvelle routine et les anciennes habitudes de course à pied.'],
   ['a2-l16','a2-l16/1','Comparer deux entraînements','a2-l16/2','Rapprocher les sports pratiqués aujourd’hui et les anciennes habitudes à décrire à l’imparfait.'],
   ['gardeA2','gardeA2/1','Présenter une démarche à la permanence','gardeA2/2','À partir d’un besoin exprimé au cabinet, choisir la personne du subjonctif après il faut que.'],

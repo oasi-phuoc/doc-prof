@@ -2,6 +2,18 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  coursesA2:{
+    4:['Comprendre les choix du panier','Relisez les deux idées. Choisissez pour si la deuxième exprime le but et donc si elle donne le résultat.'],
+    7:['Expliquer ses choix au supermarché','Reliez les idées avec pour ou donc. Ajoutez une virgule avant donc.'],
+    8:['Rétablir la logique des achats','Corrigez le mot en gras. Recopiez la phrase en ajoutant une virgule si nécessaire.'],
+    16:['Justifier ses courses sans modèle','Exprimez le but ou la conséquence en un seul mot. Ajoutez la virgule si nécessaire.'],
+  },
+  'a2-l17':{
+    4:['Choisir le lien entre la précaution et le plat','Lisez les deux informations sur le repas et choisissez le mot qui les relie.'],
+    7:['Expliquer une décision au restaurant','Écrivez pour devant le but ou donc devant la conséquence. Ajoutez une virgule avant donc.'],
+    8:['Corriger une explication sur le menu','Remplacez le mot en gras et recopiez la phrase complète avec sa ponctuation.'],
+    16:['Relier la demande et la décision','Lisez les deux idées et ajoutez le bon mot de liaison avec la ponctuation nécessaire.'],
+  },
   parcoursSanteA2:{
     4:['Retrouver les habitudes de course','Lisez ce qui a changé. Choisissez la forme de l’imparfait qui convient dans la deuxième colonne.'],
     7:['Raconter ses anciennes sorties au parc','Conjuguez le verbe indiqué à l’imparfait pour décrire la routine passée.'],
