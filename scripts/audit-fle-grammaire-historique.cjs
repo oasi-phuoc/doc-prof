@@ -177,6 +177,8 @@ for(const [unit,id,label,next,why] of [
   ['outilsBureau','gram-ex-f7-curriculum-t','Accorder l’adjectif avec le nouveau nom','G053','Le matériel remplace les sujets généraux de l’ancienne série.'],
   ['caractere','theorie-avoir-qualite','Avoir et le nom d’une qualité','theorie-accord-qualite','Le lexique actif contient des adjectifs.'],
   ['fle-b1-l04','b1-l04-1/1','Relier deux informations avec dont','b1-l04-1/2','Dans la première version, la réponse était toujours « dont ». Contrôler aussi la suppression de « en » et des possessifs.'],
+  ['venteLivresA2','venteLivresA2/1','Présenter les articles de la kermesse','venteLivresA2/2','Rapprocher les deux faits sur les livres ou les exposants en évitant la répétition.'],
+  ['a2-l09','a2-l09/1','Préciser les devoirs et les outils scolaires','a2-l09/2','Repérer le sujet du second verbe pour choisir entre qui, que et qu’.'],
   ['preparatifsA2','preparatifsA2/1','Répartir les préparatifs de la fête','preparatifsA2/2','Faire correspondre les tâches à leurs responsables et conjuguer les verbes au futur simple.'],
   ['a2-l08','a2-l08/1','Annoncer les décisions de réservation','a2-l08/2','À partir des demandes de matériel et des contraintes de la salle, exprimer chaque décision au futur simple.'],
   ['piqueNiqueA2','piqueNiqueA2/1','Questionner les invités du pique-nique','piqueNiqueA2/2','Choisir le bon registre et changer aussi les possessifs lors du passage de tu à vous.'],

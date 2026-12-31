@@ -2,6 +2,18 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  venteLivresA2:{
+    4:['Identifier un livre ou un stand','Retrouvez le nom répété dans les deux phrases. Choisissez le pronom qui le remplace.'],
+    7:['Relier les informations de la kermesse','Complétez avec qui, que ou qu’ pour éviter la répétition.'],
+    8:['Rectifier la présentation des livres','Corrigez le pronom en gras puis recopiez la phrase qui réunit les deux informations.'],
+    16:['Présenter la vente sans répétition','Retrouvez le pronom relatif qui relie les deux informations.'],
+  },
+  'a2-l09':{
+    4:['Repérer le rôle de chaque mot de la classe','Qui fait la deuxième action ? Choisissez le pronom qui convient.'],
+    7:['Préciser de quel matériel on parle','Reliez les deux phrases avec qui, que ou qu’.'],
+    8:['Relire le travail de la classe','Remplacez le pronom en gras et réécrivez la phrase complète.'],
+    16:['Expliquer les devoirs en une phrase','Complétez chaque phrase avec un pronom relatif, sans répéter le nom.'],
+  },
   preparatifsA2:{
     4:['Répartir les préparatifs de la fête','Repérez la personne responsable et choisissez le verbe au futur simple.'],
     7:['Annoncer les tâches de chacun','Mettez chaque verbe au futur simple. Choisissez la terminaison qui convient au sujet.'],

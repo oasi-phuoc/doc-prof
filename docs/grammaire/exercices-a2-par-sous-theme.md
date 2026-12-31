@@ -422,9 +422,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Relier deux phrases avec qui ou que · 50 situations
 
-- G11 · Voilà le plan. Le plan indique les rayons. (**Reliez les deux phrases. Ne répétez pas « le plan ».**) → Voilà le plan qui indique les rayons.
-- G12 · Tu connais la poésie ? Je récite la poésie au micro. (**Reliez les deux phrases. Ne répétez pas « la poésie ».**) → Tu connais la poésie que je récite au micro ?
-- G14 · **Regardez les chaises. Nous sortons les chaises pour la lecture. Comment éviter la répétition ? Reliez les phrases avec qui, que ou qu’.** → Regardez les chaises que nous sortons pour la lecture.
+- G04 · **Identifier un livre ou un stand** · Retrouvez le nom répété dans les deux phrases. Choisissez le pronom qui le remplace.
+- G07 · **Relier les informations de la kermesse** · Complétez avec qui, que ou qu’ pour éviter la répétition.
+- G08 · **Rectifier la présentation des livres** · Corrigez le pronom en gras puis recopiez la phrase qui réunit les deux informations.
+- G16 · **Présenter la vente sans répétition** · Retrouvez le pronom relatif qui relie les deux informations.
+- G11 · Je recopie le titre. Tu proposes le titre pour la gazette. (**Reliez les phrases sans répéter « le titre ».**) → Je recopie le titre que tu proposes pour la gazette.
+- G12 · Les élèves présentent la carte. La carte montre le chemin des stands. (**Reliez les phrases sans répéter « la carte ».**) → Les élèves présentent la carte qui montre le chemin des stands.
+- G14 · **La vendeuse cherche la personne. La personne connaît les livres anciens. Comment éviter la répétition ? Faites une seule phrase avec qui, que ou qu’.** → La vendeuse cherche la personne qui connaît les livres anciens.
 
 ### L’aide aux devoirs
 
@@ -432,9 +436,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Distinguer le sujet qui du complément que · 50 situations
 
-- G11 · Voilà les réponses. Tu compares les réponses au modèle. (**Reliez les deux phrases. Ne répétez pas « les réponses ».**) → Voilà les réponses que tu compares au modèle.
-- G12 · Tu connais le banc ? Le banc se trouve près de la fenêtre. (**Reliez les deux phrases. Ne répétez pas « le banc ».**) → Tu connais le banc qui se trouve près de la fenêtre ?
-- G14 · **Regardez les voisins. Les voisins gardent le petit frère. Comment éviter la répétition ? Reliez les phrases avec qui, que ou qu’.** → Regardez les voisins qui gardent le petit frère.
+- G04 · **Repérer le rôle de chaque mot de la classe** · Qui fait la deuxième action ? Choisissez le pronom qui convient.
+- G07 · **Préciser de quel matériel on parle** · Reliez les deux phrases avec qui, que ou qu’.
+- G08 · **Relire le travail de la classe** · Remplacez le pronom en gras et réécrivez la phrase complète.
+- G16 · **Expliquer les devoirs en une phrase** · Complétez chaque phrase avec un pronom relatif, sans répéter le nom.
+- G11 · Choisis la couleur. La couleur correspond à chaque opération. (**Reliez les phrases sans répéter « la couleur ».**) → Choisis la couleur qui correspond à chaque opération.
+- G12 · La maîtresse ouvre le dossier. On partage le dossier avec les familles. (**Reliez les phrases sans répéter « le dossier ».**) → La maîtresse ouvre le dossier qu’on partage avec les familles.
+- G14 · **Un parent signe la feuille. Elle rapporte la feuille chaque vendredi. Comment éviter la répétition ? Faites une seule phrase avec qui, que ou qu’.** → Un parent signe la feuille qu’elle rapporte chaque vendredi.
 
 ## A2.10
 
