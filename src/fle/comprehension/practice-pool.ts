@@ -1,5 +1,5 @@
 import { pronounPractice } from '../grammaire/exercices-pronoms'
-import { familyGrammarBanks } from '../grammaire/famille'
+import { familyTrainingBank } from '../grammaire/famille'
 import { notionFor } from '../dossier/notions'
 import { possessivePractice } from '../grammaire/possessifs'
 import { treePractice } from '../dossier/tree-reading'
@@ -48,7 +48,7 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
     if(!id)return identityChoices(draw,count).pool
   }
   const notion=options.grammarNotion && notionFor(unit,options.grammarNotion)
-  const bank=notion ? familyGrammarBanks[notion[0]] : options.grammarRevision && situationBank(unit,options.grammarRevision)
+  const bank=notion ? familyTrainingBank(notion[0],id) : options.grammarRevision && situationBank(unit,options.grammarRevision)
   if(bank)return situationPractice(bank,id,draw,count,options.grammarOffset).pool
 }
 

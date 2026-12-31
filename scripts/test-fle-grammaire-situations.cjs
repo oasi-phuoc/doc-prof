@@ -483,7 +483,7 @@ test('Sorties et patrimoine · vérifier tout le groupe avec dont et rouvrir la 
   }
 })
 
-test('Famille · classer les noms, corriger deux légendes et conserver une modification du professeur',()=>{
+test('Famille · les anciens ateliers hors menu gardent leurs corrigés et les modifications du professeur',()=>{
   const {situationPractice}=get('grammaire/practice-bank')
   const {familyWorkshop}=get('grammaire/a1/famille')
   for (const unit of ['a1-l02','parente']) {
@@ -495,7 +495,8 @@ test('Famille · classer les noms, corriger deux légendes et conserver une modi
     const album=unit==='a1-l02'
     for (const id of [4,7,8,13,14]) {
       const item=menu.items.find(t=>t.id==='grammaire-'+id)
-      assert.equal(item.label,familyWorkshop(unit,id)[0])
+      assert.equal(item,undefined)
+      assert.ok(familyWorkshop(unit,id)[0])
       const sheet=render(Grammar,{...task,id},false)
       const key=render(Grammar,{...task,id},true)
       if (id===4) {

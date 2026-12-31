@@ -1,3 +1,4 @@
+import { forms as determinants } from './possessifs'
 import { agreement as genders, examples, pronouns } from './pronoms-possessifs'
 import { makeBank, type ExerciseCase, type SituationBank } from './model'
 import type { Notion } from '../dossier/notions'
@@ -132,4 +133,29 @@ export const familyGrammarBanks:Record<Notion,SituationBank> = {
     'Indiquez le lien de famille.',links()),
   presentation:makeBank('famille-presentation','C’est la tante de Mila. Ce sont les cousins de Mila.',
     'Présentez les personnes par écrit.',presentation()),
+}
+
+// Le même tirage alimente les groupes colorés, la liste dans Contenu et le corrigé.
+// Conserver la banque « mon » des anciens formats séparément.
+const orderVerbs=[
+  ['présente','présentes','présente','présentons','présentez','présentent'],
+  ['cherche','cherches','cherche','cherchons','cherchez','cherchent'],
+  ['retrouve','retrouves','retrouve','retrouvons','retrouvez','retrouvent'],
+]
+const orderBank=makeBank('famille-determinants','Le déterminant accompagne le nom.',
+  'Remettez les groupes dans l’ordre.',determinants.flatMap(([subject,m,f,p],i)=>
+    // Dix noms, cinq personnes différentes par nom, soit les 50 phrases du format.
+    close.filter((_,j)=>j%determinants.length!==i).map((group,j):ExerciseCase=>{
+      const [article,name]=group.split(' ')
+      const pronoun=subject.split(' / ')[j%2] ?? subject
+      const start=pronoun+' '+orderVerbs[(i+j)%orderVerbs.length][i]
+      const answer=article==='le'?m:article==='la'?f:p
+      const choices=[...new Set([m,f,p,'mon','ton'])]
+      return exercise('Présentez votre famille.',start+' ['+answer+'] '+name+'.',choices,
+        start+' '+group+'.','Ajoutez le déterminant possessif.',pronoun,
+        'Avec « '+pronoun.toLowerCase()+' », on écrit « '+answer+' '+name+' ».')
+    })))
+
+export function familyTrainingBank(notion:Notion,id:number) {
+  return notion==='mon' && id===6 ? orderBank : familyGrammarBanks[notion]
 }

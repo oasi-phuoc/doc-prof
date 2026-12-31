@@ -369,6 +369,19 @@ for(const [unit,lessons] of Object.entries(expected)) {
     if(unit==='a1-l02') {
       assert.deepEqual(formats.map(i=>i.id),['grammaire-6'])
       const {modes,possessivePractice,story,storyTitles,matchingSets}=get('fle/grammaire/possessifs')
+      const order=get('fle/grammaire/famille').familyTrainingBank('mon',6)
+      const {grammarTokens}=get('fle/entrainement/grammar-tokens')
+      const allForms=get('fle/grammaire/possessifs').forms.flatMap(r=>r.slice(1))
+      assert.deepEqual(new Set(order.cases.map(c=>c.answer)),new Set(allForms))
+      assert.equal(new Set(order.cases.map(c=>c.full)).size,50)
+      const [gattegno]=faces(generate([{id:'grammaire-6',quantity:50}]))
+      assert.equal(gattegno.grammarBatch.total,50)
+      assert.equal(get('fle/comprehension/practice-pool').practicePool(activity.lesson,gattegno).questions.length,50)
+      for(const c of order.cases) {
+        const words=grammarTokens(c.full,c.id)
+        assert.equal(words[1].category,'verbe')
+        assert.equal(words[2].category,'determinant')
+      }
       const choices=exercises.filter(i=>i.options.possessive)
       assert.deepEqual(choices.map(i=>i.options.possessive),modes)
       assert.equal(exercises.length,21)
