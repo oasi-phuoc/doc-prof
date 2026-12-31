@@ -1,4 +1,5 @@
 import { greetingSituations } from '../salutations'
+import { partnerWord } from './famille'
 import { pairs, pairedWith } from './blocs'
 import { createRng, shuffle } from '@/math/rng'
 import type { Step, Word } from '../dossier/parcours'
@@ -88,6 +89,10 @@ function poolFor(cards:Card[],id:number,training:Training) {
   const min = id===7 || id===9 ? 2 : 1
   // Ne compter qu’une fois les deux formes d’un même groupe.
   if ([31,32,33,34].includes(id)) {
+    if (id===31 || id===32) {
+      const checked = new Set(cards.map(c=>c.word))
+      pool = pool.filter(c=>!partnerWord.has(c.word) || checked.has(partnerWord.get(c.word)!))
+    }
     const key = (c:Card)=>id===31 || id===32 ? c.pair!.masculine : c.singular
     pool = [...new Map(pool.map(c=>[key(c),c])).values()]
   }

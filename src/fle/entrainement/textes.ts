@@ -3,6 +3,7 @@ import { createRng, shuffle } from '@/math/rng'
 import { describe, type Card } from './lexique'
 import { contextes } from '../scenarios/contextes'
 import { identityStories } from './textes-identite'
+import { familyWords } from './famille'
 import examples from './exemples-a1.json'
 import targeted from './exemples-temps.json'
 import complements from './complements.json'
@@ -39,6 +40,7 @@ for(const w of ['courts','longs','bouclés','frisés']) descriptionPhrases['les 
 // Choisir le contexte du sous-thème avant d’appliquer les règles générales.
 const themed=new Map(Object.entries(targeted))
 export function phrases(c:Card):string[] {
+  if (familyWords.has(c.word) && c.phrase) return [c.phrase,...(alternatives.get(c.word) ?? [])]
   const examples=themed.get(c.word)
   if (examples) return examples
   if (c.example) {

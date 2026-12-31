@@ -1,4 +1,5 @@
 import { AnswerBox } from '@/fle/AnswerBox'
+import { familyWords } from './famille'
 import { vocabularyPractice, storyPractice, sentenceOf, type ExerciseCard } from './practice'
 import { greetingSituations } from '../salutations'
 import { Consigne } from './Consigne'
@@ -47,6 +48,8 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
   const num = (i:number)=><b className="fle-num">{offset+i+1}.</b>
   const other = mix(rows,draw+171)
   const key = (s:string)=>correction ? <b className="fd-key">{s}</b> : null
+  const family=['a1-l02','etatCivil','parente'].includes(face.unit)
+  const labelOf=(c:Card)=>familyWords.has(c.word) && c.word.includes(' / ') ? c.word : c.label
   if (id===50) return <Review greetings={face.unit==="salutations"}/>
   if (id===51) return <div className="va-situations">{rows.map(({word,custom},i)=>{
     const [line,x,y]=greetingSituations[word]
@@ -85,7 +88,7 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
     </div>
   }
   if (id===5) return <div className="va-copy">{rows.map((c,i)=><div key={i}>
-    {picture(c)}<span>{num(i)} {c.label}</span><span className="va-write">{key(c.label)}</span>
+    {picture(c)}<span>{num(i)} {labelOf(c)}</span><span className="va-write">{key(labelOf(c))}</span>
   </div>)}</div>
   if (id===9) return <>
     {correction && <p className="va-bank"><b>À dicter</b>　{other.map((c,i)=>letter(i)+'. '+c.label).join('　')}</p>}
@@ -97,7 +100,7 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
     {num(i)}<Pieces parts={c.custom?.[0].split(/\s*\/\s*/)??groups(c)}/>
   </div>)}</div>
   if (id===7) return <div className="va-match">{rows.map((c,i)=><div key={i}>
-    <span>{num(i)} {c.label}</span>
+    <span>{num(i)} {labelOf(c)}</span>
     <strong>•</strong><span>{key(letter(other.indexOf(c)))}</span><strong>•</strong>
     <span><b className="fle-num">{letter(i)}.</b> {picture(other[i])}</span>
   </div>)}</div>
@@ -141,7 +144,9 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
           <span className="va-write">{key(id===33 ? c.plural : c.singular)}</span>
         </>
         case 36: return <>{help!=='autonome' && c.image && <img src={c.image} alt=""/>}
-          <span>{phrase.split('~')[0]}{key(custom?.[1]??bare) ?? <span className="fle-blank"/>}{phrase.split('~')[1]}</span></>
+          <span>{phrase.split('~')[0]}{key(custom?.[1]??bare) ?? <span className="fle-blank"/>}{phrase.split('~')[1]}
+            {family && !custom && ['fils','enfant','ami','copain','petit ami'].includes(bare) &&
+              <small> ({bare.replaceAll(' ','').length} lettres)</small>}</span></>
         case 38: return <SentenceOrder sentence={answer} card={c} seed={seed} correction={correction} proposals={proposals}/>
         case 40: return <div>{custom?.[0]??label}<p className="va-write">{answer && key('Ex. '+answer)}</p></div>
       }

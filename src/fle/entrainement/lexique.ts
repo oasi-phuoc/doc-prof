@@ -3,6 +3,7 @@ import { feminine, libelleMot } from '../vocabulaire/articles'
 import type { Word } from '../dossier/parcours'
 import { accordEntries } from '../enchante/accords'
 import { syllabifyFr } from '@/francais/soutien/syllabify-fr'
+import { familyPairs } from './famille'
 import entries from './mots.json'
 import entriesA2 from './mots-a2.json'
 import complements from './complements.json'
@@ -11,7 +12,7 @@ import complements from './complements.json'
 const syllables = new Map((
   'al-ler ap-pa-reil ar-rêt as-su-rance at-tente au-dio bi-blio-thèque bil-lets chauf-feur chaus-sée es-sa-yage ' +
   'mail-lot pa-res-seux pas-sage ra-dio-gra-phie re-pas-ser tra-vail-leur vais-selle vio-let pa-ys U-S-B ' +
-  'bal-lon mé-de-cin ta-xi mi-xeur sa-xo-phone ' +
+  'bal-lon mé-de-cin ta-xi mi-xeur sa-xo-phone par-rain mar-raine ' +
   'na-tio-na-li-té pro-fes-sion passe-port pa-rents ju-meaux poi-gnet mon-naie té-lé-com-mande tic-ket bil-let fer-ry com-mode cuil-lère cas-se-role as-siette ya-ourt pro-me-nade ' +
   'bil-lard puz-zle bat-te-rie ac-cor-dé-on piz-za ad-di-tion ta-blier hoc-key trot-ti-nette bouil-lotte cous-sin pan-neau ' +
   'col-line brouil-lard ten-nis ran-don-née des-sin al-ler-gie li-mo-nade ci-tron-nade vio-let mar-ron ma-riés sand-wich crois-sant son-nette vil-lage as-cen-seur im-meuble ap-par-te-ment pa-vil-lon ter-rasse bouil-loire ' +
@@ -53,7 +54,7 @@ const pairs = [
     'chanteur/chanteuse','danseur/danseuse','acteur/actrice','photographe','médecin','urgentiste',
     'joyeux/joyeuse','paresseux/paresseuse','méchant/méchante','petit/petite','grand/grande','blond/blonde','brun/brune','jeune','malade','turquoise','kaki','content/contente','triste','gris/grise','rose','violet/violette','beige','marron','poli/polie','impoli/impolie','patient/patiente','impatient/impatiente','calme','gentil/gentille',
     'sociable','timide','travailleur/travailleuse','nerveux/nerveuse','rouge','bleu/bleue','jaune',
-    'vert/verte','noir/noire','blanc/blanche','célibataire','fiancé/fiancée','marié/mariée','divorcé/divorcée',
+    'vert/verte','noir/noire','blanc/blanche','célibataire','fiancé/fiancée','marié/mariée','séparé/séparée','divorcé/divorcée',
     'voisin/voisine','cousin/cousine','ami/amie','voyageur/voyageuse','journaliste','secrétaire','élève','collègue',
   ].map(pair => {
     const [masculine, feminine = masculine] = pair.split('/')
@@ -64,6 +65,7 @@ const either = new Set(['artiste','enfant','élève','urgentiste','collègues','
 const mass = new Set('eau bruit silence colle satin coton nylon plastique dentelle viande mayonnaise moutarde ketchup thon huile ail vinaigre sel poivre sang shampoing argile céramique gouache vaisselle miel fromage bois givre grêle colle papier raisin peinture neige musique lessive dentifrice lait riz soupe confiture pain chocolat grenadine café sucre jambon beurre farine crème coton cuir laine soie velours caoutchouc pluie vent brouillard'.split(' ').concat(['jus d’orange','eau gazeuse','café au lait','thé glacé','fromage de chèvre','crème solaire','thé','chocolat chaud','citronnade','limonade']))
 const noNumber = new Set(['amour','colère','crépuscule','minuit','recyclage','presse','épargne','respiration','concentration','salsa','calme','matériel','monnaie','pâtes','lunettes','ciseaux','lecture','couture','jardinage','tricot','bricolage','photographie','cyclisme','gymnastique','boxe','hockey','basketball','rugby','karaté','parents','grands-parents','toilettes','lunettes de soleil','devoirs','béquilles','midi','poste','mairie','toux','grippe','fièvre','nausée','douane','sécurité','natation','tennis','escalade','yoga','football','judo','patinage','ciel couvert'])
 const numbers = new Map([
+  ['parents','parent'],['grands-parents','grand-parent'],['petits-enfants','petit-enfant'],
   ['bottes','botte'],['chaussettes','chaussette'],['sandales','sandale'],['lèvres','lèvre'],
   ['gouttes','goutte'],['mouchoirs','mouchoir'],['heures supplémentaires','heure supplémentaire'],
   ['chaussures de sécurité','chaussure de sécurité'],['frites','frite'],['cheveux','cheveu'],['yeux','œil'],['jumeaux','jumeau'],['gants','gant'],['chaussures','chaussure'],
@@ -72,6 +74,9 @@ const numbers = new Map([
   ['boucles d’oreilles','boucle d’oreille'],['billets de spectacle','billet de spectacle'],
 ])
 const irregular = new Map([
+  ['petit-fils','petits-fils'], ['petite-fille','petites-filles'], ['petit ami','petits amis'],
+  ['beau-frère','beaux-frères'], ['belle-sœur','belles-sœurs'], ['beau-père','beaux-pères'],
+  ['belle-mère','belles-mères'], ['belle-fille','belles-filles'], ['belle-famille','belles-familles'],
   ['terminal de paiement','terminaux de paiement'],['bail','baux'],['signal','signaux'],
   ['gâteau','gâteaux'],['lieu','lieux'],['neveu','neveux'],['vœu','vœux'],['jeu','jeux'],
   ['tuyau','tuyaux'],['cheval','chevaux'],['arc-en-ciel','arcs-en-ciel'],['mal de tête','maux de tête'],['mal de ventre','maux de ventre'],
@@ -115,7 +120,7 @@ export function describe(w: Word) {
   const bare = label.slice(prefix.length)
   const many = prefix === 'les ' || prefix === 'des '
   const one = many ? numbers.get(bare) : bare
-  const pair = country ?? (w.feminine ? {masculine:w.word,feminine:w.feminine} : known && pairs.find(p => p.masculine === one || p.feminine === one))
+  const pair = country ?? familyPairs.get(w.word) ?? (w.feminine ? {masculine:w.word,feminine:w.feminine} : known && pairs.find(p => p.masculine === one || p.feminine === one))
   const job = !prefix && pair && ['couturière','mécanicien','vendeuse','boulanger','infirmière','jardinier'].includes(bare)
   const noun = !!prefix || job
   const female = /^(la|une) /.test(prefix) || (prefix === 'l’' && (feminine.has(bare) || bare === 'eau gazeuse' || bare === 'aire de repos')) ||
