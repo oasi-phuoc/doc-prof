@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { accessSessionId, readAccessPassword } from '@/fiches/password'
 import { PALETTE, defaultShapes } from '../domain/palette'
 import { DisplayThemeProvider } from '../display-theme'
@@ -19,6 +19,7 @@ export type Shared = {
   session: string | null
   round?: string
   quiz: CompetitionQuiz
+  localLabels: string[]
   programme?: ProgrammeQuiz
   palette?: Palette
   contrast?: boolean
@@ -57,6 +58,7 @@ export default function SharedPage({ copy, exit }: { copy: Shared; exit: () => v
   const [failure, warn] = useState('')
   const [service, ready] = useState<boolean>()
   const { scope, quiz, programme } = copy
+  const localQuiz = useMemo(() => ({ ...quiz, reviewLabels: copy.localLabels }), [quiz, copy.localLabels])
   const active = programme && !!readAccessPassword()
   useEffect(() => {
     if (!active) return
@@ -89,7 +91,7 @@ export default function SharedPage({ copy, exit }: { copy: Shared; exit: () => v
   if (host || local) return <DisplayThemeProvider preferences={copy.contrast ? { ...preferences, theme: 'high-contrast' } : preferences}>
     {temporary && <p role="status">La salle reste ouverte. Cet onglet ne pourra pas la reprendre après actualisation.</p>}
     {host ? <RemoteGame access={host} onExit={exit} />
-      : <LocalPreparation quiz={quiz} settings={settings} colors={copy.palette?.colors ?? colors} shapes={copy.palette?.shapes ?? defaultShapes} onExit={exit} />}
+      : <LocalPreparation quiz={localQuiz} settings={settings} colors={copy.palette?.colors ?? colors} shapes={copy.palette?.shapes ?? defaultShapes} onExit={exit} />}
   </DisplayThemeProvider>
   return <div className="fg-page"><main className="fg-stack">
     <div className="fg-row"><h1>Quiz en classe</h1><button disabled={busy} onClick={exit}>Retour au tableau</button></div>

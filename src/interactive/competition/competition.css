@@ -14,6 +14,10 @@
 @media (max-width:700px) { .ci-competition-avatars { grid-template-columns: repeat(3,minmax(0,1fr)); } }
 .ci-competition-join, .ci-competition-lobby, .ci-competition-setup, .ci-competition-finished { text-align: center; width: 100%; }
 .ci-competition-join { max-width: 600px; }
+.ci-competition-report { max-width: 740px; margin: 20px auto; padding: 16px; border: 2px solid #c6ccda; border-radius: 18px; background: var(--ci-paper); overflow-wrap: anywhere; }
+.ci-competition-report :is(ul,ol) { text-align: left; padding-inline-start: 22px; }
+.ci-competition-report li { padding-block: 6px; }
+.ci-competition-finished summary { min-height: 44px; cursor: pointer; padding: 12px; font-weight: 700; }
 .ci-competition-join > label, .ci-competition-modes label { display: flex; flex-direction: column; gap: 8px; max-width: 400px; margin: 16px auto; }
 .ci-competition-join input { text-align: center; font-size: 32px; font-weight: 800; letter-spacing: .15em; width: 100%; }
 .ci-competition-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 24px 0; }

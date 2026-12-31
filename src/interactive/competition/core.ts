@@ -7,7 +7,7 @@ import { matchingTextKey } from '../domain/matching'
 import { validFractionFigure } from '../domain/fraction-figure'
 
 export type CompetitionQuestion = Pick<Question, 'id' | 'prompt' | 'context' | 'numberSequence' | 'wordClassification' | 'matchingGroup' | 'audio' | 'audioParts' | 'images' | 'choices' | 'figure' | 'fractionFigure'>
-export type CompetitionQuiz = { id: string; title: string; items: { question: CompetitionQuestion; correctChoiceId: string; transcript?: string }[] }
+export type CompetitionQuiz = { id: string; title: string; reviewLabels?: string[]; items: { question: CompetitionQuestion; correctChoiceId: string; transcript?: string }[] }
 export type CompetitionSettings = { enabled: boolean; seconds: number; feedbackSeconds: number; speedPoints: boolean; showTranscripts?: boolean; manualReview?: boolean }
 export type CompetitionPhase = 'lobby' | 'handoff' | 'question' | 'correction' | 'finished'
 type Answer = { questionId: string; choiceId?: string; elapsedMs: number }
@@ -31,6 +31,8 @@ export type RoomView = {
   counts?: number[];
   omissions?: number;
   summary?: { correct: number; incorrect: number; skipped: number }[];
+  review?: { label: string; numbers: number[] }[];
+  personal?: { correct: number; incorrect: number; skipped: number };
   transcript?: string;
   turnPlayerId?: string; answered: number;
   players: { id: string; seat: number; avatarId: CompetitionAvatar; score: number; lastPoints: number; lastCorrect?: boolean; rank: number }[];
@@ -282,7 +284,9 @@ export function competitionStep(original: CompetitionRoom, action: CompetitionAc
       else throw new CompetitionError('Cette étape n’est pas disponible.')
       break
     case 'finish':
-      if (room.phase === 'question' || room.phase === 'handoff') correctQuestion(room, now)
+      // Cancelling before the first player has seen the next question must
+      // not turn that unplayed question into an omission for every seat.
+      if (room.phase === 'question' || (room.phase === 'handoff' && (!room.settings.manualReview || room.turn > 0))) correctQuestion(room, now)
       room.phase = 'finished'; room.deadline = undefined; room.paused = false; break
   }
   room.revision++
@@ -332,7 +336,24 @@ export function competitionView(room: CompetitionRoom, now: number, playerId?: s
       const { correct, incorrect, skipped } = aggregate(index)
       return { correct, incorrect, skipped }
     }) : undefined
-  return { ...(votes ? { counts: votes.counts, omissions: votes.skipped } : {}), ...(summary ? { summary } : {}),
+  const personal = summary && self && room.mode === 'online' ? { correct: 0, incorrect: 0, skipped: 0 } : undefined
+  const grouped = new Map<string, number[]>()
+  summary?.forEach(({ incorrect, skipped }, i) => {
+    const { question, correctChoiceId } = room.quiz.items[i]!
+    let review = incorrect + skipped > 0
+    if (personal && self) {
+      const choice = self.answers.find(a => a.questionId === question.id)?.choiceId
+      personal[!choice ? 'skipped' : choice === correctChoiceId ? 'correct' : 'incorrect']++
+      review = choice !== correctChoiceId
+    }
+    if (!review) return
+    const name = room.quiz.reviewLabels?.[i] || room.quiz.title
+    if (!grouped.has(name)) grouped.set(name, [])
+    grouped.get(name)!.push(i + 1)
+  })
+  return { ...(votes ? { counts: votes.counts, omissions: votes.skipped } : {}),
+    ...(summary ? { summary, review: Array.from(grouped, ([label, numbers]) => ({ label, numbers })) } : {}),
+    ...(personal && { personal }),
     code: room.code, title: room.quiz.title, mode: room.mode, phase: room.phase, index: room.index, total: room.quiz.items.length,
     paused: room.paused, deadline: room.deadline, remainingMs: room.remainingMs, serverNow: now, revision: room.revision, settings: { ...room.settings }, colors: [...room.colors], shapes: [...room.shapes],
     ...(['question', 'correction'].includes(room.phase) ? { question: structuredClone(item.question), ...(item.question.matchingGroup ? { unavailableChoiceIds: usedCompetitionChoices(room) } : {}) } : {}), ...(revealed ? { correctChoiceId: item.correctChoiceId } : {}),

@@ -45,19 +45,21 @@ try {
     const files = structuredClone(quiz)
     files.items[0].question.images = [origin + '/media/privé']
     assert.equal((await create(undefined, files)).status, 403)
-    const { status, body } = await create()
+    const legacy = harness()
+    assert.equal((await legacy.request('/rooms', 'POST', { quiz, settings, reviewLabels:['privé'] }, teacherKey)).status,400)
+    const { status, body } = await create(programme, { ...quiz, reviewLabels:['privé','privé'] })
     assert.equal(status, 201)
     const { code, token } = body
     const saved = JSON.stringify(h.stores.get(code).value)
-    assert.doesNotMatch(saved, /compte-prive|nombres-comparer|fixture/)
+    assert.doesNotMatch(saved, /compte-prive|nombres-comparer|fixture|privé/)
     assert.equal(body.view.title, 'Algèbre · Quiz proposé par l’enseignant')
     const url = '/rooms/' + code
     const a = (await h.request(url + '/join', 'POST', { avatarId: 'panda' })).body
-    await h.request(url + '/join', 'POST', { avatarId: 'fox' })
+    const b = (await h.request(url + '/join', 'POST', { avatarId: 'fox' })).body
     const command = (action, phase) => h.request(url + '/host', 'POST', { action, phase, index: 0 }, token)
     await command('start', 'lobby')
     const vote = await h.request(url + '/answer', 'POST', { questionId: 'q1', choiceId: 'c0' }, a.token)
-    assert.doesNotMatch(JSON.stringify(vote.body), /counts|summary|correctChoiceId|omissions/)
+    assert.doesNotMatch(JSON.stringify(vote.body), /counts|summary|correctChoiceId|omissions|Comparer|personal/)
     const close = await command('next', 'question')
     assert.deepEqual(close.body.view.counts, [1, 0])
     assert.equal(close.body.view.omissions, 1)
@@ -68,6 +70,17 @@ try {
     assert.equal(back.self.answered, true)
     const finished = await command('finish', 'correction')
     assert.deepEqual(finished.body.view.summary, [{ correct: 1, incorrect: 0, skipped: 1 }])
+    assert.deepEqual(finished.body.view.review, [{ label: 'Comparer', numbers: [1] }])
+    assert.equal(finished.body.view.personal, undefined)
+    h.restart(code)
+    const first = (await h.request(url, 'GET', undefined, a.token)).body.view
+    const second = (await h.request(url, 'GET', undefined, b.token)).body.view
+    assert.deepEqual(first.personal,{ correct: 1, incorrect: 0, skipped: 0 })
+    assert.deepEqual(first.review,[])
+    assert.deepEqual(second.personal,{ correct: 0, incorrect: 0, skipped: 1 })
+    assert.deepEqual(second.review,[{ label: 'Comparer', numbers: [1] }])
+    assert.equal(second.total,2)
+    assert.doesNotMatch(JSON.stringify(second), /3 \+ 3|correctChoiceId/)
   })
   async function room() {
     const h = harness(), created = await h.request('/rooms', 'POST', { quiz, settings }, teacherKey)

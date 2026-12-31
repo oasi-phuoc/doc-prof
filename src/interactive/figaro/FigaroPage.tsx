@@ -426,7 +426,8 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
       const round = groups.length > 1 ? 'Manche ' + (index + 1) + ' sur ' + groups.length : undefined
       const quiz = sharedQuiz(round ? scope + '/' + round : scope, copy.chapter.domain, part.questions, location.origin)
       const programme = copy.modified ? undefined : publishedSelection(copy.bank, part.questions)
-      share({ scope, session: programme ? accessSessionId(true) : null, round, quiz, programme, palette, contrast: options.contrast, verify: () => verify(copy) })
+      share({ scope, session: programme ? accessSessionId(true) : null, round, quiz, programme, palette,
+        localLabels: part.questions.map(q => q.unit), contrast: options.contrast, verify: () => verify(copy) })
     } catch { setShareError('Ce support est réservé au tableau. La sélection reste inchangée.') }
   })
   const mixQuestions = (previous: Draft) => guarded(async () => {

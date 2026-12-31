@@ -14,9 +14,12 @@ export function figaroRoom(access: Access | undefined, data: Record<string, unkn
   const { domain, topic, exerciseTypes } = data.programme as Record<string, unknown>
   if (typeof domain !== 'string' || !subject(domain) || domain === 'logistique-pq' ||
     typeof topic !== 'string' || !Array.isArray(exerciseTypes)) throw denied()
-  const units = catalogue.find(([d, t]) => domain === d && topic === t)?.[2]
+  const branch = catalogue.find(([d, t]) => domain === d && topic === t)
+  const units = branch?.[2]
+  const names = branch?.[3]
   const quiz = parseCompetitionQuiz(data.quiz, [origin])
-  if (!Array.isArray(units) || exerciseTypes.length !== quiz.items.length || new Set(exerciseTypes).size > 16 ||
+  if (!Array.isArray(units) || !Array.isArray(names) || names.length !== units.length ||
+    exerciseTypes.length !== quiz.items.length || new Set(exerciseTypes).size > 16 ||
     exerciseTypes.some(exerciseType => typeof exerciseType !== 'string' || !units.includes(exerciseType) ||
       !allows(access, { domain, topic, exerciseType }))) throw denied()
   if (quiz.items.some(({ question: q, transcript }) =>
@@ -29,5 +32,8 @@ export function figaroRoom(access: Access | undefined, data: Record<string, unkn
   // constructor validates each hex code and shape against the common list.
   const { colors, shapes } = data
   if (shapes !== undefined && (!Array.isArray(shapes) || new Set(shapes).size !== 6)) throw denied()
-  return { quiz, settings: { ...settings, manualReview: true }, colors, shapes }
+  // Never accept worksheet names or free labels from the client. Only expose
+  // the menu labels of questions already seen, when producing the final report.
+  const reviewLabels = exerciseTypes.map(id => names[units.indexOf(id)])
+  return { quiz, settings: { ...settings, manualReview: true }, colors, shapes, reviewLabels }
 }

@@ -38,6 +38,33 @@ function RoomJoinLink({ code }: { code: string }) {
   useEffect(() => { let active = true; void import('qrcode').then((module) => module.default.toDataURL(url, { width: 220, margin: 2 })).then((value) => { if (active) setQr(value) }, () => {}); return () => { active = false } }, [url])
   return <div className="ci-competition-join-link">{qr && <img src={qr} width="220" height="220" alt={`Scanner pour rejoindre la salle ${code}`} />}<p><a href={url} target="_blank" rel="noreferrer">Ouvrir la page pour rejoindre</a></p><button onClick={() => { void navigator.clipboard?.writeText(url).then(() => setCopied(true), () => setCopied(false)) }}>{copied ? 'Lien copié' : 'Copier le lien'}</button></div>
 }
+function ClassReport({ view }: { view: RoomView }) {
+  const { summary, review, personal } = view
+  if (!summary) return null
+  const total = summary.length * view.players.length
+  const right = summary.reduce((n, line) => n + line.correct, 0)
+  return <section className="ci-competition-report">
+    <h2>{personal ? 'Ton bilan' : 'Bilan de la classe'}</h2>
+    {personal ? <>
+      <strong>Réponses justes · {personal.correct} sur {summary.length}</strong>
+      <p>Erreurs · {personal.incorrect} &nbsp; Sans réponse · {personal.skipped}</p>
+    </> : <strong>Réponses justes du groupe · {right} sur {total}</strong>}
+    <p>Questions présentées · {summary.length} sur {view.total}
+      {summary.length < view.total && <> · Non présentées · {view.total - summary.length}</>}</p>
+    {!!review?.length && <>
+      <h3>À revoir</h3>
+      <ul>{review.map(({ label, numbers }) => <li key={label}>
+        <strong>{label}</strong> · {numbers.length > 1 ? 'Questions' : 'Question'} {numbers.join(', ')}
+      </li>)}</ul>
+    </>}
+    {!personal && !!summary.length && <details>
+      <summary>Résultats par question</summary>
+      <ol>{summary.map(({ correct, incorrect, skipped }, index) => <li key={index}>
+        Question {index + 1} · {correct} juste(s) · {incorrect} erreur(s) · {skipped} sans réponse
+      </li>)}</ol>
+    </details>}
+  </section>
+}
 function RoomGame({ view, host, local = false, busy = false, now, command, answer, addPlayer }: { view: RoomView; host: boolean; local?: boolean; busy?: boolean; now: number; command: (action: string, playerId?: string) => void; answer: (choiceId?: string) => void; addPlayer?: (avatar: CompetitionAvatar) => void }) {
   const [avatar, setAvatar] = useState<CompetitionAvatar>('panda'), [scoresAt, setScoresAt] = useState<number | null>(null), [finishAt, setFinishAt] = useState<number | null>(null)
   const [readingAt, setReadingAt] = useState<number | null>(null)
@@ -61,12 +88,7 @@ function RoomGame({ view, host, local = false, busy = false, now, command, answe
     {host && <button className="ci-primary ci-competition-start" disabled={!view.players.length || busy} onClick={() => command('start')}>Commencer la compétition</button>}
   </main>
   if (view.phase === 'finished') return <main className="ci-container ci-competition-finished"><h1 tabIndex={-1}>Bravo à tous !</h1><p>{view.title}</p>
-    {view.summary && <>
-      <h2>Bilan de la classe</h2>
-      <ol>{view.summary.map(({ correct, incorrect, skipped }, index) => <li key={index}>
-        Question {index + 1} · {correct} juste(s) · {incorrect} erreur(s) · {skipped} sans réponse
-      </li>)}</ol>
-    </>}
+    <ClassReport view={view} />
     {view.settings.manualReview ? <details><summary>Voir le classement</summary><Scores view={view} /></details> : <Scores view={view} />}
     <p>Les égalités gardent le même rang.</p></main>
   if (view.phase === 'handoff' && turn) return <main className="ci-container ci-competition-handoff"><h1 tabIndex={-1}>À toi !</h1><CompetitionPortrait avatarId={turn.avatarId} seat={turn.seat} /><p>Passez l’appareil à cette mascotte.</p><p className="ci-handoff-progress">Question {view.index + 1} / {view.total}</p><button className="ci-primary" onClick={() => command('begin-turn')}>Je suis prêt</button></main>
@@ -95,13 +117,13 @@ function RoomGame({ view, host, local = false, busy = false, now, command, answe
     {!host && reviewButton && <div className="ci-competition-review-controls">{reviewButton}</div>}
     {readingAt === view.index && transcript && (!host || view.paused) && <TextReadingDialog title="Transcription de l’écoute" text={transcript} onClose={() => setReadingAt(null)} />}
     {scoresAt === view.index && revealed && <ScoresDialog view={view} close={() => setScoresAt(null)} />}
-    {finishAt === view.index && <ConfirmFinish confirm={() => { setFinishAt(null); command('finish') }} close={() => setFinishAt(null)} />}
+    {finishAt === view.index && <ConfirmFinish review={view.settings.manualReview} confirm={() => { setFinishAt(null); command('finish') }} close={() => setFinishAt(null)} />}
   </main>
 }
-function ConfirmFinish({ confirm, close }: { confirm: () => void; close: () => void }) {
+function ConfirmFinish({ confirm, close, review }: { confirm: () => void; close: () => void; review?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => { const previous = document.activeElement, element = dialog.current; element?.showModal(); return () => { element?.close(); if (previous instanceof HTMLElement && previous.isConnected) previous.focus() } }, [])
-  return <dialog className="ci-competition-dialog" ref={dialog} aria-label="Terminer la compétition" onCancel={(event) => { event.preventDefault(); close() }}><h2>Terminer la compétition ?</h2><p>Le classement gardera les points obtenus.</p><button onClick={close}>Continuer à jouer</button><button onClick={confirm}>Terminer et voir le classement</button></dialog>
+  return <dialog className="ci-competition-dialog" ref={dialog} aria-label="Terminer la compétition" onCancel={(event) => { event.preventDefault(); close() }}><h2>Terminer la compétition ?</h2><p>Le classement gardera les points obtenus.</p><button onClick={close}>Continuer à jouer</button><button onClick={confirm}>Terminer et voir le {review ? 'bilan' : 'classement'}</button></dialog>
 }
 function LocalGame({ quiz, settings, colors, shapes, onExit, onNewPart }: { quiz: CompetitionQuiz; settings: CompetitionSettings; colors: string[]; shapes: ShapeId[]; onExit: () => void; onNewPart?: () => void }) {
   const [state, setState] = useState(() => readLocalCompetition(quiz, settings, colors, shapes)), current = useRef(state), [now, setNow] = useState(Date.now)

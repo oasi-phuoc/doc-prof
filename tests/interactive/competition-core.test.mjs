@@ -13,6 +13,30 @@ try {
     room = step(room, { type: 'join', avatarId: 'panda' }, startAt)
     return step(room, { type: 'start' }, startAt)
   }
+  await test('Le bilan pédagogique distingue la classe, les réponses individuelles et les questions non vues', () => {
+    const initial = ready('local',{ manualReview:true })
+    assert.deepEqual(view(step(initial,{ type:'finish' },startAt),startAt).summary,[])
+    const legacy = ready('online')
+    assert.equal(view(step(legacy,{type:'finish'},startAt),startAt,'p1').summary,undefined)
+    const previous = ready('online',{ manualReview:true })
+    assert.deepEqual(view(step(previous,{type:'finish'},startAt),startAt,'p2').review,[{ label:'Calculons', numbers:[1] }])
+    let room = ready('online',{ manualReview:true })
+    room.quiz.reviewLabels = ['Accord','Accord']
+    for (const questionId of ['q1','q2']) {
+      for (const player of room.players) {
+        room = step(room, { type:'answer', playerId:player.id, questionId, choiceId:player.seat === 1 ? 'c1':'c0' },startAt)
+      }
+      assert.equal(view(room,startAt,'p1').personal,undefined)
+      assert.equal(view(room,startAt,'p1').review,undefined)
+      room = step(room,{type:'next'},startAt)
+    }
+    const report = view(room,startAt)
+    assert.deepEqual(report.review,[{ label:'Accord', numbers:[1,2] }])
+    assert.deepEqual(view(room,startAt,'p1').personal,{ correct:0, incorrect:2, skipped:0 })
+    assert.deepEqual(view(room,startAt,'p2').personal,{ correct:2, incorrect:0, skipped:0 })
+    assert.deepEqual(view(room,startAt,'p2').review,[])
+    assert.equal(report.personal,undefined)
+  })
   await test('competition accepts measured figures and missing dimensions without mutating or sharing source metadata', () => {
     const figures = [
       { type: 'square', dims: { side: 349, unit: 'cm' } },

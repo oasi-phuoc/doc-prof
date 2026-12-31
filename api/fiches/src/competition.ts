@@ -74,7 +74,7 @@ export async function handleCompetitionRequest(request: Request, env: Competitio
       const payload = await body(request)
       const credential = request.headers.get('X-Clairfle-Account')
       const data = pilot ? figaroRoom(credential && credential.length <= 512 ? await account?.(credential) : undefined, payload, site) : payload
-      if (!only(data, ['quiz', 'settings', 'colors', 'shapes'])) throw new CompetitionError('Champs de salle invalides.', 400)
+      if (!only(data, ['quiz', 'settings', 'colors', 'shapes', ...(pilot ? ['reviewLabels'] : [])])) throw new CompetitionError('Champs de salle invalides.', 400)
       // Only this authenticated path can initialize a room object.
       for (let attempt = 0; attempt < 8; attempt++) {
         const bytes = crypto.getRandomValues(new Uint32Array(1)), code = String(100_000 + bytes[0]! % 900_000)
@@ -166,6 +166,8 @@ export class ClassroomCompetitionRoom {
         const data = requestData!, origin = request.headers.get('X-Room-Origin')
         if (!origin) throw new CompetitionError('Origine manquante.', 400)
         const quiz = parseCompetitionQuiz(data.quiz, [origin]), settings = parseCompetitionSettings(data.settings)
+        if (Array.isArray(data.reviewLabels) && data.reviewLabels.length === quiz.items.length &&
+          data.reviewLabels.every(name => typeof name === 'string')) quiz.reviewLabels = data.reviewLabels
         const hostToken = token(), room = createCompetition(quiz, settings, 'online', url.pathname.split('/')[2]!, now, data.colors as string[] | undefined, data.shapes as ShapeId[] | undefined)
         this.stored = { room, hostHash: await digest(hostToken), playerHashes: {} }; await this.save()
         return json(201, { code: room.code, token: hostToken, view: competitionView(room, now) })
