@@ -183,9 +183,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Employer reçu, fait et envoyé au passé composé · 50 situations
 
-- G11 · Nous expliquons la raison de notre absence. (**Racontez cette action au passé composé.**) → Nous avons expliqué la raison de notre absence.
-- G12 · Mon père transmet la copie à la directrice. (**Racontez cette action au passé composé.**) → Mon père a transmis la copie à la directrice.
-- G14 · **Que faire du double de la demande ? Racontez ce qui s’est passé. Utilisez le passé composé avec avoir.** → J’ai laissé le double chez mon frère.
+- G04 · **Associer les participes aux démarches** · Choisissez le participe. Ajoutez le verbe avoir au présent pour compléter la phrase.
+- G07 · **Raconter le renouvellement du permis** · Mettez le verbe indiqué au passé composé. Écrivez les deux mots.
+- G08 · **Corriger les déclarations du dossier** · Remplacez l’infinitif par le participe passé. Réécrivez la phrase complète.
+- G16 · **Retrouver les démarches accomplies** · Lisez les indices. Complétez avec recevoir, faire ou envoyer au passé composé.
+- G11 · Nous envoyons la preuve de notre droit de séjour. (**Racontez la démarche terminée au passé composé.**) → Nous avons envoyé la preuve de notre droit de séjour.
+- G12 · Je reçois les raisons du refus par écrit. (**Racontez la démarche terminée au passé composé.**) → J’ai reçu les raisons du refus par écrit.
+- G14 · **Votre liste indique le total des frais du dossier. Sujet · Je. Comment raconter cette étape avec « faire » ? Écrivez une phrase au passé composé avec le sujet indiqué.** → J’ai fait le calcul des frais de dossier.
 
 ### Ouvrir et utiliser un compte
 

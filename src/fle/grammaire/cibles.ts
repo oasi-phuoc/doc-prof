@@ -109,6 +109,10 @@ const targets:[string,string,string][]=[
 const byUnit = new Map(targets.flatMap(([units,focus,criterion])=>
   units.split(' ').map(unit=>[unit,{focus,criterion}] as const)))
 export function grammarTarget(unit:string,revision=2) {
+  if (unit==='sejourA2' && revision===2) return {
+    focus:'l’auxiliaire avoir et le participe reçu, fait ou envoyé',
+    criterion:'Vérifiez la personne de l’auxiliaire et le sens de la démarche. Pour une lettre, identifiez qui écrit et qui la reçoit.',
+  }
   if (revision===1 && ['salsaA2','a2-l07'].includes(unit)) return {focus:'le pronom de lieu',criterion:'Y remplace le lieu et se place devant le verbe.'}
   if (revision===1 && ['orientationA2','a2-l20'].includes(unit)) return {focus:'le pronom qui reprend la quantité',criterion:'En remplace le nom et le nombre est conservé.'}
   if (unit==='a1-l19' && revision===2) return {focus:'la forme du nom de sport après faire',criterion:'Le sport reste après faire avec du, de la ou de l’. Vérifiez le genre et la première lettre du nom du sport.'}

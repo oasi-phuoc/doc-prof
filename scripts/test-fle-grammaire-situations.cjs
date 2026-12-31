@@ -821,7 +821,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   const {stepTitle}=get('dossier/parcours')
   const {exerciseTitle}=get('entrainement/titles')
   let count=0
-  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2']) {
+  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
     for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
@@ -847,7 +847,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,98)
+  assert.equal(count,102)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{
@@ -1311,6 +1311,45 @@ test('À la banque · justifier le refus et encadrer l’auxiliaire, de la recon
     for(const c of actuel.cases) {
       const panel=page.split('data-case="'+c.id+'"')[1].split('data-case=')[0]
       assert.ok(panel.includes(c.hint) && panel.includes(c.cue.slice(c.hint.length).trim()),c.id)
+      assert.ok(!panel.includes(c.full),c.id)
+      if(id===8) assert.ok(panel.includes('<b>'+c.wrong+'</b>'),c.id)
+      assert.ok(key.includes('>'+(id===8?c.full:c.answer)+'</b>'),c.id)
+      assert.ok(key.includes(c.reason),c.id)
+    }
+  }
+})
+
+test('Permis de séjour · conjuguer recevoir, faire et envoyer à partir de 50 démarches distinctes',()=>{
+  const {situationBank}=get('grammaire/banks')
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  const unit='sejourA2'
+  const bank=situationBank(unit,2)
+  assert.equal(bank.revision,2)
+  assert.equal(bank.cases.length,50)
+  assert.ok(situationBank(unit,1).cases.some(c=>c.answer==='avons compris'))
+  const participes={recevoir:'reçu',faire:'fait',envoyer:'envoyé'}
+  for(const [v,p] of Object.entries(participes)) {
+    const phrases=bank.cases.filter(c=>c.hint===v)
+    assert.ok(phrases.length>=15,v)
+    assert.deepEqual(new Set(phrases.map(c=>c.answer.split(' ')[0])),new Set(['ai','as','a','avons','avez','ont']))
+    for(const c of phrases) {
+      assert.equal(c.answer.split(' ')[1],p,c.id)
+      assert.equal(c.wrong.split(' ')[1],v,c.id)
+      assert.ok(c.cue.includes(' Sujet · ') && c.cue.includes('« '+v+' »'),c.id)
+      const tokens=grammarTokens(c.full,c.id)
+      assert.ok(tokens.some(t=>t.text===p && t.category==='verbe'),c.id)
+    }
+  }
+  for(const id of [4,7,8,16]) {
+    const task={unit,id,revision:2,draw:83,chapter:{exercises:[]},quantity:50,hints:false}
+    const page=render(Grammar,task,false)
+    const key=render(Grammar,task,true)
+    assert.equal(page.includes('fd-word-choices'),id===4)
+    assert.ok(!render(Grammar,{...task,revision:1},false).includes('ft-album'))
+    for(const c of bank.cases) {
+      const panel=page.split('data-case="'+c.id+'"')[1].split('data-case=')[0]
+      assert.ok(panel.includes(c.cue.split(' Sujet · ')[0]),c.id)
+      assert.equal(panel.includes('Verbe · '+c.hint),id!==16,c.id)
       assert.ok(!panel.includes(c.full),c.id)
       if(id===8) assert.ok(panel.includes('<b>'+c.wrong+'</b>'),c.id)
       assert.ok(key.includes('>'+(id===8?c.full:c.answer)+'</b>'),c.id)

@@ -17,6 +17,7 @@ import { holidays } from './vacances'
 import { food } from './repas'
 import { work } from './emploi'
 import { comparisons } from './comparaison'
+import { permis } from './permis'
 import { guichet } from './operations'
 import { offres } from './offres'
 import { timelines } from './etapes'
@@ -70,7 +71,7 @@ export const originalA2 = [
   ...contrasts,
 ]
 
-const revisions = new Map([...reprises,...offres,guichet].map(bank=>[bank.unit,bank]))
+const revisions = new Map([...reprises,...offres,guichet,permis].map(bank=>[bank.unit,bank]))
 export const a2Banks = originalA2.map(bank=>revisions.get(bank.unit) ?? bank)
 const byUnit = new Map(a2Banks.map((bank) => [bank.unit, bank]))
 
