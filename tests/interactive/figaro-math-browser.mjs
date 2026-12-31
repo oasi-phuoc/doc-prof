@@ -17,7 +17,8 @@ try {
   const click = name => button(name).click()
   await page.goto(base + '/interactif/figaro', { waitUntil: 'domcontentloaded' })
   await click('Par thème')
-  await page.locator('select').first().selectOption('géométrie')
+  // The first visit to the selector loads all subject catalogues under Vite.
+  await page.locator('select').first().selectOption('géométrie', { timeout: 240000 })
   await page.locator('select').last().selectOption('proprietes-formes')
   await click('Préparer le jeu')
   await page.getByText(/^Les réponses de cet exercice sont liées/).waitFor()

@@ -111,13 +111,13 @@ export function MyGames({ allowed, scope, choose, removed }: Library & Removed &
 export function SaveGame({ scope, allowed, chapter, title, questions, rename }: Library & {
   chapter: Chapter; title: string; questions: Question[]; rename: (title: string, id: string) => void
 }) {
-  const [message, notify] = useState('')
-  const [name, set] = useState(title)
+  const [notice, show] = useState<{ title: string; text: string }>()
+  const notify = (text: string) => show({ title, text })
   const save = (draft: boolean) => {
     try {
       if (scope !== sessionKey()) throw Error()
       const game: SavedGame = {
-        id: crypto.randomUUID(), title: name.trim() || labels[chapter.domain] + ' · Mon jeu',
+        id: crypto.randomUUID(), title: title.trim() || labels[chapter.domain] + ' · Mon jeu',
         domain: chapter.domain, topic: chapter.topic, questions, context: chapter.context,
       }
       if (draft) {
@@ -135,10 +135,9 @@ export function SaveGame({ scope, allowed, chapter, title, questions, rename }: 
     <summary>Enregistrer le jeu sur cet appareil</summary>
     <div className="fg-stack">
       <p>Chaque enregistrement conserve une nouvelle version avec son corrigé dans ce navigateur. À éviter sur un poste partagé.</p>
-      <label>Titre du jeu<input maxLength={100} value={name} onChange={e => { set(e.target.value); notify('') }} /></label>
       <button onClick={() => save(false)}>Enregistrer une version</button>
       <button onClick={() => save(true)}>Garder un brouillon pendant 24 heures</button>
-      {message && <p role="status">{message}</p>}
+      {notice?.title === title && <p role="status">{notice.text}</p>}
     </div>
   </details>
 }

@@ -11,7 +11,7 @@ import { PrintedCards, CardSettings } from './Cards'
 import { readCards, type Palette } from './printed'
 import { Attachments } from './Attachments'
 import { Mascot, Match, Choices } from './Match'
-import { canCombine, combine, keepEdits, sameMaterial, type Draft } from './combine'
+import { canCombine, combine, editCopy, keepEdits, sameMaterial, type Draft } from './combine'
 import { arrange, canShuffle, reorder, sharedRounds, shuffledOrder } from './order'
 import { Arrange, Origin } from './Arrange'
 import { authors, localGame } from './authored'
@@ -112,8 +112,7 @@ function Picker({ choices, previous, done, cancel }: {
         <strong role="status">{total ? total + ' questions sélectionnées' : 'Cochez au moins une ligne.'}</strong>
         <button className="fg-primary" disabled={!total} onClick={() => {
           const draft = prepare(chapter, ids, 'theme')
-          if (previous?.chapter === chapter) draft.questions.push(...previous.questions.filter(q => q.unit === 'Questions ajoutées'))
-          done(draft)
+          done(previous?.chapter === chapter ? keepEdits(previous, draft, 'selection') : draft)
         }}>Préparer le jeu</button>
       </div>
     </section>
@@ -264,7 +263,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
     if (draft && next.bank && screen === 'bankModify' && draft.bank?.domain === next.bank.domain &&
       draft.bank.topic === next.bank.topic && draft.bank.listening === next.bank.listening &&
       draft.bank.activity === next.bank.activity && draft.bank.genre === next.bank.genre) {
-      next = keepEdits(draft, next)
+      next = keepEdits(draft, next, 'selection')
     } else if (draft?.modified && (screen !== 'modify' || next.chapter !== draft?.chapter) &&
       !confirm('Remplacer la préparation et ses questions ajoutées ?')) return
     setDraft(next)
@@ -719,14 +718,18 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
       cancel={() => { edit(undefined); setScreen('prepare') }}
       save={q => {
         const next = pq ? { ...q, group: 'mission' } : q
-        const questions = editing === undefined ? [...draft.questions, next] : draft.questions.map((item, i) => i === editing ? next : item)
+        const questions = editing === undefined ? [...draft.questions, next] : draft.questions.map((item, i) => i === editing ? editCopy(item, next) : item)
         changeDraft({ ...draft, modified: true, order: undefined, questions })
         if (!q.hint.trim() || !q.explanation.trim()) setKind('quiz')
         edit(undefined)
       }} />}
     {screen === 'prepare' && draft && <>
-      <div className="fg-row"><h1>{draft.title}</h1>{modes}</div>
+      <div className="fg-row"><h1>{draft.title.trim() || labels[draft.chapter.domain] + ' · Mon jeu'}</h1>{modes}</div>
       <section className="fg-panel">
+        {authoring && <label>Titre du jeu<input maxLength={100} value={draft.title}
+          placeholder={labels[draft.chapter.domain] + ' · Mon jeu'}
+          onChange={e => setDraft({ ...draft, title:e.target.value, modified:true })}
+          onBlur={e => setDraft({ ...draft, title:e.target.value.trim() || labels[draft.chapter.domain] + ' · Mon jeu' })} /></label>}
         <div className="fg-row"><strong>{count} question{count !== 1 && 's'} · {kind === 'quiz' && !listening && options.seconds > 0 ? options.seconds + ' s par question' : 'Sans chrono'}</strong>
           {draft.bank && <button onClick={() => setScreen('bankModify')}>Modifier la sélection</button>}
           {draft.origin === 'theme' && <button onClick={() => setScreen('modify')}>Modifier la sélection</button>}
@@ -805,7 +808,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
             {(['hint', 'explanation'] as const).map(field => <label key={field}>
               {field === 'hint' ? 'Indice' : 'Explication'} {i + 1}
               <input value={q[field]} maxLength={q.unit === 'Questions ajoutées' ? field === 'hint' ? 180 : 240 : 350} onChange={e => setDraft({ ...draft, modified: true, questions: draft.questions.map((item, j) =>
-                i === j ? { ...item, [field]: e.target.value } : item) })} />
+                i === j ? editCopy(item, { ...item, [field]: e.target.value }) : item) })} />
             </label>)}
           </div>)}
         </details>

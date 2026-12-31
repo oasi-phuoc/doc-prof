@@ -38,18 +38,32 @@ const identity = (q: Question) => canonicalJson([
   q.clock, q.figure, q.fractionFigure, q.numberSequence, q.choices, q.choiceImages, q.correct,
 ])
 
-/** Only annotations may be carried over. The same local source ID can be
- * assigned to another document when a neighbouring unit is unchecked. */
-export function keepEdits(previous: Draft, next: Draft): Draft {
+// The baseline lives only as long as the edited copy in this tab. Never put
+// the source answers or document contents into storage to track an edit.
+const originals = new WeakMap<Question, Question>()
+export function editCopy(previous: Question, next: Question) {
+  if (previous !== next && (previous.origin || previous.unit !== 'Questions ajoutées')) {
+    originals.set(next, originals.get(previous) ?? previous)
+  }
+  return next
+}
+
+/** Checkbox changes keep edits only on exact source matches. A new draw
+ * carries annotations alone. The same local ID can refer to another document. */
+export function keepEdits(previous: Draft, next: Draft, action: 'draw' | 'selection' = 'draw'): Draft {
   if (!previous.modified) return next
-  const notes = new Map(previous.questions.filter(q => q.origin).map(q => [identity(q), q]))
+  const notes = new Map(previous.questions.filter(q => q.origin || q.unit !== 'Questions ajoutées')
+    .map(q => [identity(originals.get(q) ?? q), q]))
   const additions = previous.questions.filter(q => !q.origin && q.unit === 'Questions ajoutées')
   let edited = !!additions.length
   const questions = next.questions.map(q => {
     const old = notes.get(identity(q))
-    if (!old || (q.hint === old.hint && q.explanation === old.explanation)) return q
+    if (!old) return q
+    const changed = identity(old) !== identity(q)
+    if (changed ? action === 'draw' : q.hint === old.hint && q.explanation === old.explanation) return q
     edited = true
-    return { ...q, hint: old.hint, explanation: old.explanation }
+    return editCopy(q, { ...q, hint: old.hint, explanation: old.explanation,
+      ...(changed && { prompt: old.prompt, choices: old.choices.slice(), correct: old.correct }) })
   })
   return { ...next, questions: [...questions, ...additions], modified: edited }
 }

@@ -150,6 +150,25 @@ try {
     assert.deepEqual(keepEdits(previous,{questions:[moved]}).questions[0],{...previous.questions[0],group:moved.group})
   })
 
+  await test('Cases cochées · conserver les corrections sur les seuls supports identiques', async () => {
+    const { keepEdits, editCopy } = await load('combine')
+    for (const origin of [undefined, { id:'1',source:{exerciseType:'test'} }]) {
+      const q = { ...questions[0], origin }
+      let corrected = editCopy(q, { ...q, prompt:'Nouveau texte', choices:['Oui','Non'], correct:1 })
+      corrected = editCopy(corrected, { ...corrected, hint:'Mon indice', explanation:'Mon explication' })
+      const previous = { modified:true, questions:[corrected] }
+      const fresh = { questions:[{...q,group:'nouvelle position'}] }
+      const updated = keepEdits(previous, fresh, 'selection')
+      assert.deepEqual(updated.questions,[{...corrected,group:'nouvelle position'}])
+      assert.equal(updated.modified,true)
+      assert.deepEqual(keepEdits(updated,fresh,'selection'),updated)
+      assert.deepEqual(keepEdits(updated,fresh).questions,fresh.questions)
+      for (const other of [{...q,context:'Un autre document'},{...q,correct:q.correct+1},{...q,unit:'Autre rubrique'}]) {
+        assert.deepEqual(keepEdits(updated,{questions:[other]},'selection').questions,[other])
+      }
+    }
+  })
+
   await test('Manches de partage · 100 questions et 16 types, sans couper de document', async () => {
     const { sharedRounds } = await load('order')
     const rows = Array.from({ length:201 },(_,i)=>({...questions[0], prompt:'Question '+i}))
