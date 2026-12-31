@@ -31,7 +31,7 @@ Le [plan précédent](plan-refonte-exercices-grammaire-fle.md) documente un éta
 | B1 | 22 notions | 1 100 |
 | Ensemble | 161 banques | 8 050 |
 
-Ce décompte mesure des entrées sources. Une même situation peut fournir plusieurs exercices. Inventorier séparément les salutations, les quatre séries courtes A1, les formats spécialisés et les compléments réellement visibles dans le menu. Une fiche accessible sous deux rubriques garde une seule référence de contenu. La validation pédagogique reste à faire.
+Ce décompte mesure des entrées sources. Une même situation peut fournir plusieurs exercices. Inventorier séparément les salutations, les cinq séries courtes A1, les formats spécialisés et les compléments réellement visibles dans le menu. Une fiche accessible sous deux rubriques garde une seule référence de contenu. La validation pédagogique reste à faire.
 
 ### Quatre modèles de départ
 

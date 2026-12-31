@@ -821,7 +821,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   const {stepTitle}=get('dossier/parcours')
   const {exerciseTitle}=get('entrainement/titles')
   let count=0
-  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette']) {
+  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
     for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
@@ -847,7 +847,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,59)
+  assert.equal(count,68)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{
@@ -1063,4 +1063,47 @@ test('Les quantités · dissocier le marché, la recette et le comptoir de boula
       assert.ok(key.includes('>'+c.answer+'</b>'),c.id)
     }
   }
+})
+
+test('Du pain au dessert · vérifier la garniture, les quantités reprises et les accents de préférer',()=>{
+  const {situationBank}=get('grammaire/banks')
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  const patterns=get('entrainement/classes-grammaire.json')
+  const sujets={Je:'préfère',Tu:'préfères',Il:'préfère',Elle:'préfère',Nous:'préférons',Vous:'préférez',Ils:'préfèrent',Elles:'préfèrent'}
+  const produits=new Set()
+  for(const unit of ['a1-l12','viennoiseries','patisseries']) {
+    const bank=situationBanks.get(unit)
+    assert.equal(bank.revision,2)
+    assert.equal(bank.cases.length,50)
+    assert.notEqual(situationBank(unit,1).cases[0].full,bank.cases[0].full)
+    for(const c of bank.cases) {
+      assert.equal(patterns[c.id].length,grammarTokens(c.full,c.id).length,c.id)
+      if(unit==='a1-l12') {
+        assert.equal(c.answer,({le:'au',la:'à la',les:'aux'})[c.hint.split(' ')[0]])
+        assert.match(c.full,/pain|toast|tartine|sandwich|flûte|baguette|miche|croûton|panini|bretzel|fougasse|galette|croque|canapé|biscotte|focaccia/i)
+      } else if(unit==='viennoiseries') {
+        const [verbe,nombre]=c.hint.split(' • ')
+        assert.equal(c.answer,'en '+verbe+' '+nombre)
+        assert.ok(c.source.includes(verbe+' '+nombre))
+        assert.equal(c.full.startsWith('J’en '),c.source.startsWith('Je '))
+      } else {
+        assert.equal(c.answer,sujets[c.full.split(' ')[0]])
+        assert.ok(c.cue.includes(c.hint))
+        produits.add(c.full.split(c.answer)[1])
+      }
+    }
+    if(unit==='a1-l12')continue
+    for(const id of [4,7,16]) {
+      const task={unit,revision:2,draw:19,chapter:{exercises:[]},quantity:50,hints:false,id}
+      const html=render(Grammar,task,false)
+      const key=render(Grammar,task,true)
+      for(const c of bank.cases) {
+        const panel=html.split('data-case="'+c.id+'"')[1].split('data-case=')[0]
+        assert.ok(panel.includes(unit==='patisseries'?c.hint:c.source),c.id)
+        assert.ok(!panel.includes('fd-key'),c.id)
+        assert.ok(key.includes('>'+c.answer+'</b>'),c.id)
+      }
+    }
+  }
+  assert.equal(produits.size,50)
 })

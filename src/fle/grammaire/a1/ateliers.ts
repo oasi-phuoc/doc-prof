@@ -8,6 +8,21 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  'a1-l12':{
+    4:['Associer le pain et sa garniture','Complétez les commandes avec au, à la ou aux. Aidez-vous de l’article du nom.'],
+    7:['Préciser le goût du pain','Regardez le nom de l’ingrédient et choisissez au, à la ou aux.'],
+    13:['Au comptoir des sandwichs','Écrivez la phrase entière avec au, à la ou aux et la garniture indiquée.'],
+  },
+  viennoiseries:{
+    4:['Vérifier la commande de viennoiseries','Retrouvez la réponse qui remplace le produit par en et garde le bon nombre.'],
+    7:['Combien en voulez-vous ?','Utilisez en avant le verbe et conservez le nombre après le verbe.'],
+    16:['Confirmer la quantité','Complétez la réponse sans répéter le nom des viennoiseries. Gardez le nombre.'],
+  },
+  patisseries:{
+    4:['Les goûts à la pâtisserie','Choisissez la forme de préférer qui correspond à la personne.'],
+    7:['Quel dessert choisir ?','Complétez chaque choix avec le verbe préférer au présent. Vérifiez les accents.'],
+    16:['Exprimer une préférence','Écrivez la forme de préférer qui convient à chaque personne.'],
+  },
   marche:{
     4:['Composer le panier du marché','Lisez la liste de courses et trouvez le groupe qui convient à chaque achat.'],
     7:['Commander un fruit ou un légume','Reprenez la mesure de la liste puis écrivez de ou d’ et le produit.'],

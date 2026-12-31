@@ -70,3 +70,36 @@ export function EtapesRecette({cases,offset,correction,id,hints,draw}:Props) {
     })}
   </>
 }
+
+export function BonDeCommande({cases,offset,correction,id,hints,draw}:Props) {
+  const mots=[...new Set(cases.map(c=>c.answer))]
+  return <>
+    {!offset && id!==16 && <div className="ft-model">Exemple · Tu réserves deux brioches. → Tu en réserves deux.</div>}
+    {(id===4 || id===7 && hints) && mots.length>1 && <Choices words={ordered(mots,draw)} balanced/>}
+    {cases.map((c,i)=>{
+      const [debut,fin]=c.gap.split('…')
+      return <div key={c.id} data-case={c.id} className="ft-pair">
+        <p><b className="fle-num">{offset+i+1}.</b> {c.source}</p>
+        <div>{debut}<div className="fle-line">{correction && <b className="fd-key">{c.answer}</b>}</div>{fin}</div>
+      </div>
+    })}
+  </>
+}
+
+export function Vitrine({cases,offset,correction,id,hints,draw}:Props) {
+  const formes=['préfère','préfères','préférons','préférez','préfèrent']
+  return <>
+    {!offset && id!==16 && <div className="ft-model">Exemple · J’adore les framboises. → Je préfère le sorbet aux framboises.</div>}
+    {(id===4 || id===7 && hints) && <Choices words={ordered(formes,draw)} balanced/>}
+    <table className="ft-album">
+      <thead><tr><th>Pourquoi ce choix ?</th><th>Le dessert préféré</th></tr></thead>
+      <tbody>{cases.map((c,i)=>{
+        const [debut,fin]=c.gap.split('…')
+        return <tr key={c.id} data-case={c.id}>
+          <td><b>{offset+i+1}.</b> {c.hint}</td>
+          <td>{debut}<span className="fle-blank">{correction && <b className="fd-key">{c.answer}</b>}</span>{fin}</td>
+        </tr>
+      })}</tbody>
+    </table>
+  </>
+}

@@ -239,13 +239,22 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| Le pain et les sandwichs | Choisir au, à la ou aux | Le nom de l’ingrédient détermine au, à la ou aux. | Je prends des boules • crème après le spectacle. Comment préciser le goût ?<br>→ Je prends des boules à la crème après le spectacle. |
-| Les viennoiseries | Remplacer un nom par en et garder la quantité | En remplace le produit. Le nombre reste après le verbe. | « Elle vend deux boules à la crème après le spectacle. » Comment éviter de répéter le nom du produit ?<br>→ Elle en vend deux après le spectacle. |
-| Les pâtisseries | Conjuguer préférer | La forme de préférer correspond à la personne qui choisit. | Action • préférer les boules à la crème après le spectacle. Que dis-tu avec « vous » ?<br>→ Vous préférez les boules à la crème après le spectacle. |
+| Le pain et les sandwichs | Indiquer la garniture avec au, à la ou aux | Le nom de la garniture détermine au, à la ou aux. Respectez le genre et le nombre de ce nom. | Au rayon du pain • Le prix du sandwich • rôti augmente en juin. Quelle forme relie le produit à sa garniture ?<br>→ Le prix du sandwich au rôti augmente en juin. |
+| Les viennoiseries | Remplacer un nom par en et garder la quantité | En remplace le nom du produit avant le verbe. Le nombre reste après le verbe, y compris un et une. | « Tu rapportes deux croissants de la boulangerie. » Comment vérifier la quantité sans répéter « croissants » ?<br>→ Tu en rapportes deux de la boulangerie. |
+| Les pâtisseries | Conjuguer préférer pour choisir un dessert | La personne qui choisit détermine le verbe. Nous et vous gardent le deuxième é. Les autres personnes prennent un è. | « Elles ont envie de fruits. » Choix • les crêpes aux bananes. Que dire avec « Elles » ?<br>→ Elles préfèrent les crêpes aux bananes. |
 | Les recettes et les quantités | Relier la mesure à l’ingrédient de la recette | L’élève conserve la mesure et place de devant une consonne ou d’ devant une voyelle ou un h muet. | Tarte aux fraises • Dispose une barquette • fraises sur la crème. Quelle instruction donnez-vous en cuisine ?<br>→ Dispose une barquette de fraises sur la crème. |
 
 | Sous-thème | Activité spécifique | Consigne imprimée |
 | --- | --- | --- |
+| Le pain et les sandwichs | G04 · Associer le pain et sa garniture | Complétez les commandes avec au, à la ou aux. Aidez-vous de l’article du nom. |
+| Le pain et les sandwichs | G07 · Préciser le goût du pain | Regardez le nom de l’ingrédient et choisissez au, à la ou aux. |
+| Le pain et les sandwichs | G13 · Au comptoir des sandwichs | Écrivez la phrase entière avec au, à la ou aux et la garniture indiquée. |
+| Les viennoiseries | G04 · Vérifier la commande de viennoiseries | Retrouvez la réponse qui remplace le produit par en et garde le bon nombre. |
+| Les viennoiseries | G07 · Combien en voulez-vous ? | Utilisez en avant le verbe et conservez le nombre après le verbe. |
+| Les viennoiseries | G16 · Confirmer la quantité | Complétez la réponse sans répéter le nom des viennoiseries. Gardez le nombre. |
+| Les pâtisseries | G04 · Les goûts à la pâtisserie | Choisissez la forme de préférer qui correspond à la personne. |
+| Les pâtisseries | G07 · Quel dessert choisir ? | Complétez chaque choix avec le verbe préférer au présent. Vérifiez les accents. |
+| Les pâtisseries | G16 · Exprimer une préférence | Écrivez la forme de préférer qui convient à chaque personne. |
 | Les recettes et les quantités | G04 · Retrouver les ingrédients | Utilisez le nom proposé pour compléter la recette avec de ou d’ et cet ingrédient. |
 | Les recettes et les quantités | G07 · Une mesure pour chaque ingrédient | Lisez la mesure et ajoutez de ou d’ devant le nom de l’ingrédient. |
 | Les recettes et les quantités | G16 · Compléter les étapes de cuisine | Écrivez le groupe manquant après la quantité indiquée. |

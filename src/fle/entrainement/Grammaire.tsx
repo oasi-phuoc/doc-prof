@@ -1,4 +1,4 @@
-import { Refus, Supplements, ListeDuMarche, EtapesRecette } from '../grammaire/a1/Commandes'
+import { Refus, Supplements, ListeDuMarche, EtapesRecette, BonDeCommande, Vitrine } from '../grammaire/a1/Commandes'
 import { Etiquettes, Prix, Nuancier, Tenues } from '../grammaire/a1/Boutique'
 import { BulletinMeteo } from '../grammaire/a1/BulletinMeteo'
 import { LegendesPhysiques } from '../grammaire/a1/PortraitsPhysiques'
@@ -72,6 +72,8 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
     if ([4,7,16].includes(id)) {
       if (unit==='matieres') return <Etiquettes {...atelier}/>
       if (unit==='couleurs') return <Nuancier {...atelier}/>
+      if (unit==='viennoiseries') return <BonDeCommande {...atelier}/>
+      if (unit==='patisseries') return <Vitrine {...atelier}/>
       if (unit==='marche') return <ListeDuMarche {...atelier}/>
       if (unit==='recette') return <EtapesRecette {...atelier}/>
       if (unit==='a1-l11') return <Refus {...atelier}/>

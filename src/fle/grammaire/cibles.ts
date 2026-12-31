@@ -111,6 +111,9 @@ const byUnit = new Map(targets.flatMap(([units,focus,criterion])=>
 export function grammarTarget(unit:string,revision=2) {
   if (revision===1 && ['salsaA2','a2-l07'].includes(unit)) return {focus:'le pronom de lieu',criterion:'Y remplace le lieu et se place devant le verbe.'}
   if (revision===1 && ['orientationA2','a2-l20'].includes(unit)) return {focus:'le pronom qui reprend la quantité',criterion:'En remplace le nom et le nombre est conservé.'}
+  if (unit==='a1-l12' && revision===2) return {focus:'la garniture du sandwich ou le goût du pain',criterion:'Le nom de la garniture détermine au, à la ou aux. Respectez le genre et le nombre de ce nom.'}
+  if (unit==='viennoiseries' && revision===2) return {focus:'la reprise du produit par en',criterion:'En remplace le nom du produit avant le verbe. Le nombre reste après le verbe, y compris un et une.'}
+  if (unit==='patisseries' && revision===2) return {focus:'la personne et les accents du verbe préférer',criterion:'La personne qui choisit détermine le verbe. Nous et vous gardent le deuxième é. Les autres personnes prennent un è.'}
   if (unit==='marche' && revision===2) return {focus:'la mesure et le produit du marché',criterion:'La commande reprend la quantité demandée et relie le fruit ou le légume à cette mesure avec de ou d’.'}
   if (unit==='recette' && revision===2) return {focus:'le lien entre la mesure et l’ingrédient',criterion:'L’élève conserve la mesure et place de devant une consonne ou d’ devant une voyelle ou un h muet.'}
   if (unit==='a1-l11' && revision===2) return {focus:'le refus d’un aliment au restaurant',criterion:'Le sujet ne change pas. Le verbe est encadré par ne ou n’ et pas. L’article devient de ou d’ devant le produit refusé.'}
