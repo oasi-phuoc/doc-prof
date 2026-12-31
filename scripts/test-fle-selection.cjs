@@ -431,7 +431,7 @@ test('FLE · une édition suit la question, reste sur sa fiche et corrige le bon
   }}
   const render=(correction,key=pool.key)=>renderToStaticMarkup(createElement(FleForms.Provider,{value:{start:0,modes}},
     createElement(FleQuestions,{pool,selection:{...selection,key},correction})))
-  assert.match(render(true),/1\. Où habite-t-elle \?.*Yverdon.*data-format="qcm_texte".*2\. Quel est son métier \?.*Dentiste.*fle-answer-box is-filled/)
+  assert.match(render(true),/1\. Où habite-t-elle \?.*Yverdon.*data-format="qcm_texte".*2\. Quel est son métier \?.*fle-answer-box is-filled[^<]*<\/span><span class="tcf-lettre">[A-Z]<\/span><span class="fd-key">Dentiste<\/span>/)
   assert.doesNotMatch(render(false),/Yverdon|is-filled|<img /)
   assert.doesNotMatch(render(true,'autre'),/Dentiste|Yverdon/)
   assert.equal(JSON.stringify(pool),before)

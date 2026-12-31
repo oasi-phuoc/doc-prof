@@ -199,9 +199,6 @@ export function FleQuestion({q,slot,number,correction}:{q:Question,slot:number,n
   const active=saved && filled.includes(saved) ? saved
     : saved==='qcm_image' && filled.includes('qcm_texte') ? 'qcm_texte'
     : filled.includes(q.initial) ? q.initial : 'lignes'
-  const image=active==='qcm_image'
-  const choices=image?q.images!:q.choices
-  const stacked=choices.some(c=>c.text.length>32) && !image
   return <section className="fq-question" data-format={active} data-question-slot={slot}>
     {controls?.toggleBreak && !correction && number!=null && number>1 &&
       <QuestionPageBreak question={number} active={!!controls.manualStart && number===1+(controls.questionStart??0)}
@@ -211,9 +208,16 @@ export function FleQuestion({q,slot,number,correction}:{q:Question,slot:number,n
     <h3>{number!=null && number+'. '}{q.prompt}</h3>
     {q.image && <img className="fq-support-image" src={tcfImageSrc(q.image)} alt="" />}
     {active==='lignes' ? <div className={'fq-write'+(correction?' fd-key':'')}>{correction?q.answer:' '}</div>
-      : <div className={'fq-options'+(image?' fq-images':stacked?' fq-stack':'')}>
-        {choices.map((c,i)=><div key={i} className={correction&&c.correct?'fd-key':''}>
-          {image ? <img className="tcf-image" src={tcfImageSrc(c.image)} alt={c.text}/> : <span>{c.text}</span>}
+      : active==='qcm_texte' ? <ul className="fq-options tcf-qcm-texte" aria-label="Propositions">
+        {q.choices.map((c,i)=><li key={i}>
+          <AnswerBox checked={correction && c.correct}/>
+          <span className="tcf-lettre">{String.fromCharCode(65+i)}</span>
+          <span className={correction && c.correct ? 'fd-key' : undefined}>{c.text}</span>
+        </li>)}
+      </ul>
+      : <div className="fq-options fq-images">
+        {q.images!.map((c,i)=><div key={i} className={correction&&c.correct?'fd-key':''}>
+          <img className="tcf-image" src={tcfImageSrc(c.image)} alt={c.text}/>
           <span className="tcf-qcm-image-foot">
             <span className="tcf-lettre">{String.fromCharCode(65+i)}</span>
             <AnswerBox checked={correction && c.correct}/>

@@ -24,20 +24,36 @@
 .fq-question h3 { font:inherit; font-weight:700; margin:0 0 1.3mm; }
 .fq-list .fq-question { font-size:14pt; line-height:1.28; }
 .fq-question .fq-write { min-height:var(--fle-writing-space,11mm); padding:1mm 0; border-bottom:1px solid var(--theme-color,#67529a); }
-.fq-question .fq-options { display:grid; grid-auto-columns:minmax(0,1fr); grid-auto-flow:column; gap:1.5mm 4mm; }
-.fq-question .fq-stack { grid-auto-flow:row; gap:.6mm; }
 .fq-question .fq-support-image { display:block; max-width:100%; max-height:45mm; object-fit:contain; margin:1.5mm 0; }
 .fq-question .fd-key { color:#116052; font-weight:700; }
 .fq-question .tcf-margin-form-icons.is-cadre-q { position:absolute; top:0; left:-10mm; right:auto; transform:none; display:flex; flex-direction:column; gap:1px; }
 .fq-question .tcf-form-icon-btn { box-sizing:border-box; width:20px; height:20px; padding:2px; }
 @media print { .fq-question .tcf-margin-form-icons.is-cadre-q {display:none} }
 
+/* CE et CO, y compris les pistes issues des banques TCF. Chaque choix
+   commence sur sa ligne et le texte long reste dans la troisième colonne. */
+:is(.fq-question, .worksheet-sheet[data-worksheet-domain^="fle-"], .a5-half[data-worksheet-domain^="fle-"]) ul.tcf-qcm-texte {
+  display:flex; flex-flow:column nowrap; gap:4px; padding:0; margin:0; list-style:none;
+
+  & > li {
+    display:grid; grid-template-columns:5mm 1.5em minmax(0,1fr); gap:8px;
+    align-items:start; text-align:left; overflow-wrap:anywhere; break-inside:avoid;
+  }
+  .tcf-case {
+    box-sizing:border-box; width:5mm; height:5mm; color:#000; background:white;
+    border:.45mm solid #000; border-radius:1mm; font-size:inherit; line-height:inherit;
+    margin-top:max(0px, calc((1lh - 5mm) / 2));
+  }
+  .tcf-case.is-filled:empty::after { content:"✓"; }
+  .tcf-lettre { height:auto; color:#000; font-weight:700; }
+}
+
 /* Même hauteur et même pied de réponse que dans le QCM TCF. */
-.fq-question .fq-options > div { display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; }
+.fq-question .fq-images > div { display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; }
 .fq-question .tcf-qcm-image-foot { margin-top:auto; }
-.fq-question .tcf-lettre { color:var(--fle-ink,var(--theme-color,var(--purple))); }
+.fq-question .fq-images .tcf-lettre { color:var(--fle-ink,var(--theme-color,var(--purple))); }
 .fq-question .fq-images img.tcf-image { width:100%; height:28mm; max-width:none; }
-.fq-question .fq-options.fq-images { gap:10px; }
+.fq-question .fq-images { display:grid; grid-auto-columns:minmax(0,1fr); grid-auto-flow:column; gap:10px; }
 
 .fd-editor.fq-picker .fq-edit,
 .fd-editor.fq-picker .fq-grip {

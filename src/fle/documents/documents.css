@@ -53,30 +53,12 @@
 .is-fle-page .doc-header ~ .fle-sheet-content .fle-scenario .fd-document { line-height:1.18; font-size:11pt; }
 .is-fle-page .doc-header ~ .fle-sheet-content .fle-scenario .fd-document ~ .fq-list { row-gap:2mm; }
 .is-fle-page .doc-header ~ .fle-sheet-content .fle-scenario .fd-document ~ .fq-list .fq-question { min-height:0; }
-.is-fle-page .fle-scenario .fd-document ~ .fq-list .fq-options:not(.fq-images) > div {
-  flex-direction:row-reverse;
-  justify-content:flex-end;
-  align-items:center;
-  text-align:left;
-}
-.is-fle-page .fle-scenario .fd-document ~ .fq-list .fq-options:not(.fq-images) .tcf-qcm-image-foot { margin-top:0; flex:none; }
 .fd-document-heading { display:flex; gap:3mm; align-items:baseline; justify-content:space-between; }
 .fd-document-heading .fd-level { flex:none; font-size:10.5pt; }
 .is-fle-page .doc-header ~ .fle-sheet-content .fle-scenario[data-document] .fd-body { padding:2mm 3mm; }
 .is-fle-page .doc-header ~ .fle-sheet-content .fle-scenario[data-document] .fd-reading-scene { width:34mm; height:26mm; }
 .is-fle-page .doc-header ~ .fle-sheet-content .fle-scenario[data-document] .fq-question h3 { margin-bottom:.6mm; }
 .is-fle-page .doc-header ~ .fle-sheet-content .fle-scenario[data-document] > .fle-instruction { padding-bottom:0; }
-/* Sur la première feuille, répartir aussi les réponses longues sur trois colonnes. */
-.is-fle-page .doc-header ~ .fle-sheet-content .fle-scenario[data-document] .fq-options.fq-stack {
-  grid-auto-flow:column;
-  column-gap:2.5mm;
-}
-.is-fle-page .doc-header ~ .fle-sheet-content .fle-scenario[data-document] .fq-options.fq-stack > div {
-  align-items:start;
-  font-size:10.5pt;
-  line-height:1.15;
-}
-.is-fle-page .doc-header ~ .fle-sheet-content .fle-scenario[data-document] .fq-stack .tcf-qcm-image-foot { gap:2px; }
 
 .fd-document .fd-bubble[data-outgoing] { margin-block:1.5mm; padding:1.2mm 2mm; }
 .fd-document .fd-bubble[data-outgoing="true"] {
