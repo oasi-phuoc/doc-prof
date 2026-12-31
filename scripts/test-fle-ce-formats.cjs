@@ -45,8 +45,10 @@ const firstIndex = {
   marche:34,
   'a1-l12':34,
   viennoiseries:34,
+  patisseries:34,
 }
 const topics = {
+  patisseries:/pâtiss|gâteau|biscuit|tarte|éclair|dessert|macaron|muffin|flan/iu,
   viennoiseries:/viennoiserie|croissant|brioche|pains? aux? (?:chocolat|lait|raisins)|chausson/iu,
   'a1-l12':/pain|baguette|sandwich|boulanger|fournil|tartine|tresse/iu,
   marche:/fruit|légume|pomme|poire|pêche|prune|raisin|orange|citron|banane|abricot|cerise|fraise|framboise|melon|kiwi|avocat|courgette|courge|salade|tomate|patate|poireau|carotte|épinard|chou|concombre|radis|oignon|poivron|brocoli|aubergine|champignon|pois|haricot/iu,
