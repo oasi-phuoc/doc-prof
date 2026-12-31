@@ -61,6 +61,7 @@ import { soignants } from './lectures/soignants'
 import { centres } from './lectures/centres'
 import { pharmacie } from './lectures/a1-l14'
 import { medicaments } from './lectures/medicaments'
+import { soins } from './lectures/soins'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -181,6 +182,7 @@ const supplements:Record<string,Support[]> = {
   centres,
   'a1-l14': pharmacie,
   medicaments,
+  soins,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)

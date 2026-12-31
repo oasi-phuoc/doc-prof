@@ -56,8 +56,10 @@ const firstIndex = {
   centres:30,
   'a1-l14':30,
   medicaments:30,
+  soins:30,
 }
 const topics = {
+  soins:/soin|hygiène|toilette|trousse|pansement|masque|savon|shampoing|dentifrice|brosse|thermomètre|crème solaire|serviette/iu,
   medicaments:/médicament|comprimé|gélule|sirop|pommade|pilulier|flacon|tube|pharmac/iu,
   'a1-l14':/pharmac|ordonnance|étiquette|assurance|caisse maladie|reçu|notice|ticket|bon de retrait|facture|quittance|carnet de vaccination|bulletin de livraison/iu,
   centres:/centre|maison de santé|hôpital|hospitali|maternité|soins|urgence|cabinet|clinique|pharmaci|dentiste|médecin|permanence|radiologie|laboratoire|médical|pédiatre|pédiatrie/iu,
