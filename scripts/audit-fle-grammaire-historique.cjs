@@ -179,6 +179,8 @@ for(const [unit,id,label,next,why] of [
   ['fle-b1-l04','b1-l04-1/1','Relier deux informations avec dont','b1-l04-1/2','Dans la première version, la réponse était toujours « dont ». Contrôler aussi la suppression de « en » et des possessifs.'],
   ...['salsaA2','a2-l07'].map(unit=>[unit,unit+'/1','Ajouter y devant un verbe',unit+'/2','Récrire le groupe verbal en plaçant y au présent, à la forme négative, avant l’auxiliaire ou devant l’infinitif.']),
   ...['orientationA2','a2-l20'].map(unit=>[unit,unit+'/1','Ajouter en devant un verbe',unit+'/2','Reprendre le nom, placer en et restituer la quantité, y compris au singulier.']),
+  ['accessoires','accessoires/1','Montrer un article au magasin','accessoires/2','Identifier les accessoires oubliés, les personnes qui les trouvent et les indices utiles au guichet. Distinguer ce, cet, cette et ces.'],
+  ['couleurs','couleurs/1','Compléter la couleur du vêtement','couleurs/2','Associer la commande et la couleur à accorder. Les six teintes du lexique sont repérées sans dépendre de la couleur d’impression.'],
   ['cadeaux','cadeaux/1','Annoncer le prix des vêtements','cadeaux/2','La série partageait les mêmes contextes que celle des matières. Demander un prix ou répondre dans une boutique de cadeaux en distinguant un ou plusieurs objets.'],
   ['matieres','matieres/1','Employer est en ou sont en','matieres/2','Remplacer la liste commune aux cadeaux par la lecture de compositions. Faire accorder être et restituer la matière sans article.'],
   ['meteo','meteo/1','Choisir entre fait et y a','meteo/2','Présenter un bulletin à partir d’indices de pluie, neige, température et ciel. Utiliser il fait, il y a, il pleut, il neige et le ciel est couvert.'],

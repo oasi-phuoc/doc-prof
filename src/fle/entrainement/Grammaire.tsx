@@ -1,4 +1,4 @@
-import { Etiquettes, Prix } from '../grammaire/a1/Boutique'
+import { Etiquettes, Prix, Nuancier } from '../grammaire/a1/Boutique'
 import { BulletinMeteo } from '../grammaire/a1/BulletinMeteo'
 import { LegendesPhysiques } from '../grammaire/a1/PortraitsPhysiques'
 import { Cadrans } from '../grammaire/a1/Cadrans'
@@ -64,21 +64,18 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   // Les anciennes fiches personnalisées peuvent contenir une autre forme de phrase.
   // Ne jamais déduire un nom ou un article en ignorant une modification.
   const original=famille && bank && !Object.keys(practice?.edits ?? {}).length
-  if (unit==='matieres' && revision===2 && cases && [4,7,16].includes(id) &&
-      !Object.keys(practice?.edits ?? {}).length) return <Etiquettes id={id} cases={cases} draw={draw}
-        correction={correction} offset={offset} hints={hints}/>
-  if (unit==='cadeaux' && revision===2 && cases && [4,7].includes(id) &&
-      !Object.keys(practice?.edits ?? {}).length) return <Prix id={id} cases={cases} draw={draw}
-        correction={correction} offset={offset} hints={hints}/>
-  if (unit==='meteo' && revision===2 && cases && [4,7,16].includes(id) &&
-      !Object.keys(practice?.edits ?? {}).length) return <BulletinMeteo id={id} cases={cases} draw={draw}
-        correction={correction} offset={offset} hints={hints}/>
-  if (unit==='portrait' && revision===2 && cases && [4,7,16].includes(id) &&
-      !Object.keys(practice?.edits ?? {}).length) return <LegendesPhysiques id={id} cases={cases} draw={draw}
-        correction={correction} offset={offset} hints={hints}/>
-  if (unit==='heureInvitation' && revision===2 && cases && [4,7,16].includes(id) &&
-      !Object.keys(practice?.edits ?? {}).length) return <Cadrans cases={cases} offset={offset} draw={draw}
-        correction={correction} guide={id===4 || (id===7 && hints)}/>
+  const visuel=revision===2 && cases && !Object.keys(practice?.edits ?? {}).length
+  if (visuel && cases) {
+    const atelier={id,cases,draw,correction,offset,hints}
+    if (unit==='cadeaux' && [4,7].includes(id)) return <Prix {...atelier}/>
+    if ([4,7,16].includes(id)) {
+      if (unit==='matieres') return <Etiquettes {...atelier}/>
+      if (unit==='couleurs') return <Nuancier {...atelier}/>
+      if (unit==='meteo') return <BulletinMeteo {...atelier}/>
+      if (unit==='portrait') return <LegendesPhysiques {...atelier}/>
+      if (unit==='heureInvitation') return <Cadrans {...atelier} guide={id===4 || (id===7 && hints)}/>
+    }
+  }
   if (original && cases && id===4 && unit==='a1-l02') return <ClasserProches cases={cases} offset={offset} correction={correction}/>
   if (original && cases && id===7) return <PresenterProches cases={cases} offset={offset} correction={correction} album={unit==='a1-l02'}/>
   if (original && cases && id===8) return <CorrigerProches cases={cases} offset={offset} correction={correction} album={unit==='a1-l02'}/>

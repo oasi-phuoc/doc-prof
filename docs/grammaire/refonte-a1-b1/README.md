@@ -60,7 +60,7 @@ Les compléments sont regroupés dans `src/fle/grammaire/contextes/variantes.ts`
 Dans [Acces-grammaire.csv](Acces-grammaire.csv), filtrer d’abord le niveau puis le sous-thème. « Sélecteur » indique si l’entrée est incluse par défaut, proposée dans le dossier ou uniquement dans l’éditeur individuel. La référence commune permet de retrouver les activités qui partagent les mêmes questions. Chaque ligne précise les théories associées, le lexique disponible, le point de contrôle, la décision proposée et, pour une archive, le renvoi utile.
 
 - Les 3 220 accès comprennent les 2 973 entrées historiques, les 191 objectifs en contexte, leurs 22 renvois dans la bibliothèque B1 et 34 compléments des parcours santé et école.
-- Les 79 ressources des sélecteurs, les 45 archives, deux séries courtes et la source associée à « Associer les formes » sont détaillées séparément.
+- Les 79 ressources des sélecteurs, les 47 archives, deux séries courtes et la source associée à « Associer les formes » sont détaillées séparément.
 - Les 8 050 cas du registre et les 200 cas des quatre séries courtes sont des entrées sources. La fiche d’identité retient par exemple 28 phrases sur 50 après regroupement par forme et ajoute des phrases de sa propre série. Additionner les quantités ligne par ligne compterait plusieurs fois la même phrase.
 
 Les décisions portent sur le rattachement de chaque accès et le travail demandé. « Conserver » laisse à l’enseignant la relecture de chaque phrase et l’essai en classe. Pour mettre à jour ce relevé après un changement de menu, de consigne ou de banque, lancer `node scripts/audit-fle-grammaire-historique.cjs` puis relancer avec `--check`.

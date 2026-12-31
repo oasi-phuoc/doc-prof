@@ -820,7 +820,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   const {stepTitle}=get('dossier/parcours')
   const {exerciseTitle}=get('entrainement/titles')
   let count=0
-  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres']) {
+  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
     for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
@@ -846,7 +846,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,35)
+  assert.equal(count,41)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{
@@ -892,4 +892,44 @@ test('Boutique · distinguer le prix des cadeaux et la composition des vêtement
     assert.match(c.other,/ en (le|la) /)
   }
   assert.equal(new Set(tissus.map(c=>c.answer)).size,12)
+})
+
+test('Objets trouvés et commandes de couleurs · banques distinctes et indices lisibles en noir et blanc',()=>{
+  const {situationBank}=get('grammaire/banks')
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  const patterns=get('entrainement/classes-grammaire.json')
+  const cues=new Set()
+  for(const unit of ['accessoires','couleurs']) {
+    const bank=situationBanks.get(unit)
+    assert.equal(bank.revision,2)
+    assert.notEqual(situationBank(unit,1).cases[0].full,bank.cases[0].full)
+    for(const c of bank.cases) {
+      assert.ok(!cues.has(c.cue))
+      cues.add(c.cue)
+      assert.equal(patterns[c.id].length,grammarTokens(c.full,c.id).length,c.id)
+    }
+  }
+  const objets=situationBanks.get('accessoires').cases
+  assert.deepEqual(new Set(objets.map(c=>c.answer.toLowerCase())),new Set(['ce','cet','cette','ces']))
+  for(const c of objets) {
+    if(c.answer.toLowerCase()==='cet') assert.match(c.marked,/\] [aéèeiouh]/i)
+    assert.doesNotMatch(c.source,/ de (un|des|une) /)
+  }
+  const bank=situationBanks.get('couleurs')
+  assert.deepEqual(new Set(bank.cases.map(c=>c.hint)),new Set(['noir','bleu','rouge','blanc','vert','jaune']))
+  assert.equal(new Set(bank.cases.map(c=>c.answer)).size,20)
+  const task={unit:'couleurs',revision:2,draw:15,chapter:{exercises:[]},quantity:50,hints:false}
+  for (const id of [4,7,16]) {
+    const html=render(Grammar,{...task,id},false)
+    const key=render(Grammar,{...task,id},true)
+    assert.equal((html.match(/<img /g)??[]).length,50)
+    assert.equal(html.includes('fd-word-choices'),id===4)
+    for(const c of bank.cases) {
+      const panel=html.split('data-case="'+c.id+'"')[1].split('data-case=')[0]
+      assert.ok(panel.includes(c.hint),c.id)
+      assert.ok(!panel.includes('fd-key'),c.id)
+      assert.ok(key.includes('>'+c.answer+'</b>'),c.id)
+      if(c.hint==='bleu')assert.ok(panel.includes('/couleur-bleue.webp'))
+    }
+  }
 })

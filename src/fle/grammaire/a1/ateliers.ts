@@ -8,6 +8,16 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  accessoires:{
+    4:['Au guichet des objets trouvés','Complétez avec ce, cet, cette ou ces pour montrer la personne ou l’objet.'],
+    7:['Reconnaître un accessoire perdu','Écrivez le démonstratif qui convient. Observez le mot qui suit.'],
+    13:['Signaler un objet perdu','Répondez à chaque interlocuteur. Montrez l’objet ou la personne avec ce, cet, cette ou ces.'],
+  },
+  couleurs:{
+    4:['Les commandes de couleurs','Complétez avec la couleur de la commande. Accordez avec le nom.'],
+    7:['Préciser la couleur','Écrivez la couleur indiquée. Vérifiez le genre et le nombre du nom.'],
+    16:['Lire une commande sans modèle','Ajoutez la couleur dans chaque phrase. Faites les accords.'],
+  },
   cadeaux:{
     4:['Un cadeau ou plusieurs ?','Complétez la question ou la réponse avec coûte ou coûtent.'],
     7:['Au comptoir des cadeaux','Complétez avec coûter au présent. Repérez le sujet avant ou après le verbe.'],

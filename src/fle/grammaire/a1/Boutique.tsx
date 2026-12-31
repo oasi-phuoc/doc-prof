@@ -42,3 +42,25 @@ export function Prix({cases,offset,correction,id}:Props) {
     })}
   </>
 }
+
+export function Nuancier({cases,offset,correction,id,hints,draw}:Props) {
+  const formes=[...new Set(cases.map(c=>c.answer))]
+  return <>
+    {!offset && id!==16 && <div className="ft-model">Exemple · blanc → une chemise blanche.</div>}
+    {(id===4 || id===7 && hints) && formes.length>1 && <Choices words={ordered(formes,draw)} balanced/>}
+    <table className="ft-album ft-etiquettes">
+      <thead><tr><th>Couleur demandée</th><th>Commande à compléter</th></tr></thead>
+      <tbody>{cases.map((c,i)=>{
+        const [avant,apres]=c.gap.split('…')
+        const image=c.hint==='bleu'?'couleur-bleue':c.hint
+        return <tr key={c.id} data-case={c.id}>
+          <td><div>
+            <img src={'/lib/images/grammaire/fle/lexique/'+image+'.webp'} alt=""/>
+            <span><b>{offset+i+1}.</b> {c.hint}</span>
+          </div></td>
+          <td>{avant}<span className="fle-blank">{correction && <b className="fd-key">{c.answer}</b>}</span>{apres}</td>
+        </tr>
+      })}</tbody>
+    </table>
+  </>
+}
