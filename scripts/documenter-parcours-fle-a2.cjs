@@ -8,6 +8,7 @@ const { fleMenu } = load(root+'/src/fle/activity-menu')
 const { unitTitles, unitFor, vocabulary, wordBank } = load(root+'/src/fle/dossier/parcours')
 const { situationBanks } = load(root+'/src/fle/grammaire/banks')
 const { trainingCases } = load(root+'/src/fle/entrainement/Grammaire')
+const { atelierGrammaire } = load(root+'/src/fle/grammaire/ateliers')
 const { objectives } = load(root+'/src/fle/entrainement/plan')
 const { catalogue } = load(root+'/src/fle/entrainement/catalogue')
 const { progression } = load(root+'/src/fle/entrainement/progression')
@@ -77,6 +78,10 @@ for(const lesson of lessons) {
     const [{production,full:model}]=trainingCases(situations,0,14)
     assert.ok(production && model && changes.every(c=>c.source && c.change && c.full),unit)
     examples.push('### '+title,'','**15 mots** · '+initial.map(w=>w.word).join(' · '),'','**Objectif** · '+goal+' · '+situations.cases.length+' situations','',
+      ...[4,7,8,16].flatMap(id=>{
+        const atelier=atelierGrammaire(unit,id,situations.revision)
+        return atelier?['- '+code('G',id)+' · **'+atelier[0]+'** · '+atelier[1]]:[]
+      }),
       ...changes.map(({source:a,change:b,full:c},i)=>'- G'+(11+i)+' · '+a+' (**'+b+'**) → '+c),
       '- G14 · **'+production+'** → '+model,'')
   }

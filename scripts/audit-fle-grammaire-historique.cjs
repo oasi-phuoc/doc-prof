@@ -10,7 +10,7 @@ const {defaultPage}=get('math/catalog')
 const {unitTitles,unitFor,vocabulary}=get('fle/dossier/parcours')
 const {lessonActivities}=get('fle/curriculum')
 const {lessonB1}=get('fle/b1/programme')
-const {atelierA1}=get('fle/grammaire/a1/ateliers')
+const {atelierGrammaire}=get('fle/grammaire/ateliers')
 const {grammarTarget}=get('fle/grammaire/cibles')
 const {grammarRange,grammarUnit}=get('fle/grammaire/questions')
 const {situationBanks,lessonSituations}=get('fle/grammaire/banks')
@@ -107,7 +107,7 @@ function review(item,unit,topic,objectives) {
     const target=grammarTarget(bank.unit,bank.revision)
     if(!code)return situation(bank,three,'La fiche associe choix, transformation et production. '+(target?.criterion ?? 'Vérifier les trois corrigés.'))
     const [stage,title]=actions.get(code)
-    const atelier=atelierA1(unit,code,bank.revision)
+    const atelier=atelierGrammaire(unit,code,bank.revision)
     if (atelier) return situation(bank,stage+' · '+atelier[1],verdicts[code]+' '+target.criterion)
     // La validation des demandes ouvertes et des distracteurs dépend
     // toujours de l'adéquation de chaque cas à la consigne.

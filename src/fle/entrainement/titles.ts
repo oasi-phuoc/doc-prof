@@ -1,4 +1,4 @@
-import { atelierA1 } from '../grammaire/a1/ateliers'
+import { atelierGrammaire } from '../grammaire/ateliers'
 import { grammarTarget } from '../grammaire/cibles'
 import { catalogue, type Session, type Training } from './catalogue'
 
@@ -32,7 +32,7 @@ const identityTitles:Record<number,string> = {
 export function exerciseTitle(subject:Training['subject'],id:number,unit?:string,revision=2,edite=false) {
   if (subject==='grammaire') {
     if (unit==='identite' && identityTitles[id]) return identityTitles[id]
-    const atelier=unit && atelierA1(unit,id,revision,edite)
+    const atelier=unit && atelierGrammaire(unit,id,revision,edite)
     if (atelier) return atelier[0]
     const target=unit && grammarTarget(unit,revision)
     if (target && id===2) return 'Repérer '+target.focus

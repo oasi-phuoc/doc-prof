@@ -599,9 +599,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Comparer les loyers et les logements · 50 situations
 
-- G11 · La facture de nettoyage • 300 CHF. Le devis • 300 CHF. (**Comparez avec « élevée ».**) → La facture de nettoyage est aussi élevée que le devis.
-- G12 · Le matelas • 25 kg. Le canapé • 70 kg. (**Comparez avec « lourd ».**) → Le matelas est moins lourd que le canapé.
-- G14 · **La terrasse en bois • 3 m. Le balcon • 3 m. Que dis-tu avec « large » ? Comparez les deux éléments dans cet ordre. Utilisez que.** → La terrasse en bois est aussi large que le balcon.
+- G04 · **Lire deux annonces** · Lisez les deux offres. Choisissez plus, moins ou aussi.
+- G07 · **Comparer les logements** · Lisez les prix et les mesures. Complétez la comparaison.
+- G08 · **Corriger le descriptif** · Le mot en gras est faux. Réécrivez la phrase en respectant les deux offres.
+- G16 · **Vérifier le logement choisi** · Comparez les offres sans la liste de mots. Gardez le même ordre.
+- G11 · La chambre du fond • 33 dB. La pièce près de l’entrée • 30 dB. (**Comparez avec « calme ».**) → La chambre du fond est moins calme que la pièce près de l’entrée.
+- G12 · Le forfait internet de la résidence • 35 CHF par mois. L’offre du quartier • 35 CHF par mois. (**Comparez avec « cher ».**) → Le forfait internet de la résidence est aussi cher que l’offre du quartier.
+- G14 · **La chambre avec balcon • 21 m². La pièce mansardée • 14 m². Que dites-vous avec « spacieuse » ? Comparez les deux offres en une phrase. Commencez par la première.** → La chambre avec balcon est plus spacieuse que la pièce mansardée.
 
 ### Le temps de trajet
 
@@ -609,9 +613,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Comparer deux temps de trajet · 50 situations
 
-- G11 · Le trajet avec travaux • 29 min. Celui de lundi • 25 min. (**Comparez avec « court ».**) → Le trajet avec travaux est moins court que celui de lundi.
-- G12 · Le vol pour Genève • 65 min. La liaison ferroviaire • 180 min. (**Comparez avec « rapide ».**) → Le vol pour Genève est plus rapide que la liaison ferroviaire.
-- G14 · **Le retour du dimanche • 32 min. Celui du vendredi • 47 min. Que dis-tu avec « long » ? Comparez les deux éléments dans cet ordre. Utilisez que.** → Le retour du dimanche est moins long que celui du vendredi.
+- G04 · **Lire les temps de trajet** · Comparez les durées. Choisissez plus, moins ou aussi.
+- G07 · **Expliquer une différence de durée** · Lisez les minutes. Complétez la phrase en tenant compte de l’adjectif.
+- G08 · **Rectifier un conseil de trajet** · Vérifiez les temps de trajet. Corrigez le mot en gras et réécrivez la phrase.
+- G16 · **Comparer deux parcours sans aide** · Lisez les deux durées. Complétez chaque phrase sans la liste de mots.
+- G11 · Le retour après le concert • 41 min. Le trajet avant le spectacle • 39 min. (**Comparez avec « court ».**) → Le retour après le concert est moins court que le trajet avant le spectacle.
+- G12 · La descente sous la pluie • 27 min. La montée par beau temps • 27 min. (**Comparez avec « lente ».**) → La descente sous la pluie est aussi lente que la montée par beau temps.
+- G14 · **Le passage à la douane • 21 min. Le contrôle des billets • 5 min. Que dites-vous avec « long » ? Comparez les durées en une phrase. Commencez par le premier trajet.** → Le passage à la douane est plus long que le contrôle des billets.
 
 ## A2.19
 

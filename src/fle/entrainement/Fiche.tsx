@@ -9,7 +9,7 @@ import { batches } from './plan'
 import { describe } from './lexique'
 import { Vocabulary } from './Exercices'
 import { VocabulaireA1, VocabularyExercise } from './VocabulaireA1'
-import { atelierA1 } from '../grammaire/a1/ateliers'
+import { atelierGrammaire } from '../grammaire/ateliers'
 import { Grammar } from './Grammaire'
 import './fiche.css'
 
@@ -28,7 +28,7 @@ export function TrainingPage({face, correction, chapter, words, exerciseNumbers}
       }
       const edite=Object.keys(face.options.practice?.edits ?? {}).length>0
       const consigne=grammar && face.options.grammarRevision
-        ? atelierA1(face.unit,id,face.options.grammarRevision,edite)?.[1] : undefined
+        ? atelierGrammaire(face.unit,id,face.options.grammarRevision,edite)?.[1] : undefined
       const hints = stage < 8 && (help === 'guide' || (help !== 'autonome' && stage < 5))
       const props = {id, correction, draw:face.options.draw ?? 0, hints}
       const saved=face.options.practice
