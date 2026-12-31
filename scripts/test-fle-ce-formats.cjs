@@ -62,8 +62,10 @@ const firstIndex = {
   'a1-l15':34,
   itineraire:34,
   lieuxVille:34,
+  'a1-l16':34,
 }
 const topics = {
+  'a1-l16':/train|horaire|gare|voie|quai|wagon|départ|correspondance|contrôleur|arrivée/iu,
   lieuxVille:/gare|marché|mairie|parc|piscine|bibliothèque|restaurant|pharmacie|cinéma|théâtre|hôtel|magasin|école|musée|centre|poste|banque|hôpital|stade|librairie|patinoire|gymnase|marchand|épicerie|boulangerie|jardin municipal|maison de quartier|laverie|office de tourisme/iu,
   itineraire:/chemin|pied|rue|trottoir|avenue|passage|tourne|tourné|carrefour|rond-point|piéton|à gauche|à droite|tout droit|marche|sentier|direction|trajet|promenade|flèche|plan|longe|traverse|balade/iu,
   'a1-l15':/bus|transport|arrêt|trajet|tram|ligne|chauffeur|navette/iu,
