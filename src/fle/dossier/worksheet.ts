@@ -16,7 +16,7 @@ import { fleActivity, type FleActivity } from '../catalog'
 import { isThemePage, themeActivity } from '../vocabulaire/themes'
 import { lessonBank } from '../enchante/bank'
 import { oralArt } from './oral-art'
-import { plan, unitFor, wordBank, wordsPerPage, type Word, type Options, type Step } from './parcours'
+import { babyOnTree, hasFamilyTree, plan, unitFor, wordBank, wordsPerPage, type Word, type Options, type Step } from './parcours'
 
 /** Une configuration par page. Le lien entre pages survit à la sauvegarde de la fiche. */
 export function dossierPages(base: PageConfig, lesson: Course, unit: string, settings?: Options): PageConfig[] {
@@ -30,7 +30,8 @@ export function dossierPages(base: PageConfig, lesson: Course, unit: string, set
 }
 
 export function stepId(step: Step) {
-  if (step.notion) return 'theorie-'+step.notion
+  if (step.tree) return 'lexique-tree'
+  if (step.notion) return step.part + '-' + step.notion
   if (step.verb) return step.part + '-verb'
   if (step.session) return step.part + '-session-' + step.session.tasks.map(t => t.id + '.' + t.batch).join('-')
   return step.part + '-' + (step.map ? 'map' : step.practice ?? step.index)
@@ -86,9 +87,20 @@ export function dossierSteps(lesson: Course, unit: string, options: Options) {
   })
   // Un seul onglet et une seule sélection pour les deux feuilles de théorie,
   // y compris quand l’ancienne fiche mémorise seulement l’étape de départ.
-  const steps = unit==='nationalites' || unit==='metiers'
+  const expanded = unit==='nationalites' || unit==='metiers'
     ? source.flatMap(step=>step.part==='theorie' ? [0,1].map(index=>({...step,index,count:2})) : [step])
     : source
+  // La deuxième feuille est un repère illustré du même onglet. Les indices
+  // des lots de cartes restent stables pour les tirages et les QR déjà imprimés.
+  const steps = hasFamilyTree(unit) && (!options.view || options.view==='lexique')
+    ? expanded.flatMap<Step>(step => {
+      if (step.part!=='lexique' || step.tree) return step
+      const extra = babyOnTree(unit, options.words)
+      if (extra && step.index===1) return []
+      const count = extra ? 2 : step.count+1
+      return step.index===0 ? [{...step,count},{...step,count,index:1,tree:true}] : {...step,count}
+    })
+    : expanded
   // La fiche et les deux faces partagent la même configuration de PO.
   if (options.training || options.view && options.step || options.poMode==='scenes') return steps
   if (!options.view) return (unit==='salutations' || oralArt(unit)) ? withRoleCards(steps) : steps

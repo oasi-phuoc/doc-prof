@@ -4,9 +4,10 @@ import { contextsFor } from './grammaire/contextes'
 import { oralLabels } from './co/media'
 import { identityOrder } from './entrainement/plan'
 import { originLabels } from './dossier/parcours'
+import { notionFor, notionsFor } from './dossier/notions'
 import { etreFormats, verbLabel, type EtreFormat } from './grammaire/etre'
 import { ready, titles as fideTitles, situationsFor } from './fide/catalogue'
-import { notions } from './theorie'
+import { notions as otherNotions } from './theorie'
 import { greetingExercises, greetingUnit, greetingTheory, subjectPage } from './salutations'
 import { exerciseTitle } from './entrainement/titles'
 import { writingVersion } from './ecriture/bank'
@@ -108,12 +109,16 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     return items
   }
   const first = chapter(unit)
+  const notions = notionsFor(unit)
   const heading = first?.heading === 'Les expressions à retenir' ? objectives.get(unit)?.goal ?? first.heading : first?.heading ?? 'Grammaire'
   const courseB1 = lessonB1(topic)
   // Dans les leçons, le compteur PO est le seul accès aux jeux illustrés.
   // Conserver l’ancien support quand on rouvre une fiche qui l’utilisait.
-  const visible = types.filter(t => !(first || courseB1) || t.kind !== 'skill' || t.skill !== 'PO'
-    || (!block.fleDossier && t.id === block.exerciseType))
+  const visible = types.filter(t => {
+    if (!block.fleDossier && t.id === block.exerciseType) return true
+    if (notions && t.kind === 'page' && t.page === 'theory') return false
+    return !(first || courseB1) || t.kind !== 'skill' || t.skill !== 'PO'
+  })
   const items: FleOption[] = visible.filter(t=>!['nationalites','metiers'].includes(unit) ||
     t.category!=='Grammaire' || t.kind==='page' && (t.accord || t.page==='theory' || t.page==='verbs')).map(type => ({
     id:type.id, label:type.label, type, category:type.category, section:sectionFor(type,heading),
@@ -190,8 +195,17 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   if (plan(lesson,unit,{part:'vocabulaire'}).some(s => s.application)) {
     add('application','Application en situation',situationCategory,'Application du vocabulaire',{part:'vocabulaire',view:'application'})
   }
-  const lessons=notions(unit,block.fleDossier?.notion ?? block.fleDossier?.step?.notion)
-  if (lessons.length) {
+  const lessons=otherNotions(unit,block.fleDossier?.notion ?? block.fleDossier?.step?.notion)
+  if (notions) {
+    const start = items.length
+    const main = notionFor(unit)?.[0]
+    notions.forEach(([notion,label]) => {
+      add(notion === main ? 'theorie' : 'theorie-'+notion,label,'Grammaire',label,
+        {part:'theorie',step:{part:'theorie',notion,index:0,count:1}})
+    })
+    const position = items.findIndex(i => i.category === 'Grammaire')
+    items.splice(position,0,...items.splice(start))
+  } else if (lessons.length) {
     for(const [i,n] of lessons.entries()) add(i?'theorie-'+n.id:'theorie',n.title,'Grammaire',heading,{part:'theorie',notion:n.id})
   } else add('theorie',verb ? 'Le masculin et le féminin' : parts.theorie,'Grammaire',heading,{part:'theorie',...grammarVersion(unit)})
   if (verb) {
@@ -242,6 +256,8 @@ function activeChoice(items:FleOption[], block:ExerciseBlock) {
   if (d?.context) return items.find(item=>item.options?.context===d.context)
   if (d?.part==='CO' && d.coMode) return items.find(item=>item.options?.coMode===d.coMode)
   if (d?.part==='PO' && d.poMode==='scenes') return items.find(item=>item.id==='PO2')
+  if (d?.step?.notion && d.part==='theorie' && items.some(i=>i.options?.step?.notion===d.step?.notion))
+    return items.find(i=>i.options?.step?.notion===d.step?.notion)
   if (d?.notion || d?.step?.notion) return items.find(i=>i.options?.notion===(d.notion ?? d.step?.notion))
   if (d?.origin) return items.find(i=>i.options?.origin===d.origin)
   if (d?.etre) return items.find(i=>i.options?.etre===d.etre)

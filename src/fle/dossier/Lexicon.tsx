@@ -4,10 +4,14 @@ import { CarteSuisse } from '../vocabulaire/CarteSuisse'
 import { GroupQr } from '../vocabulaire/AudioGroupe'
 import { definitionsPerPage, wordsPerPage, type Face, type Word } from './parcours'
 import { lexiconOrder, ordered } from './worksheet'
+import { FamilyTree } from './FamilyTree'
 import { WordCards } from './WordCards'
 
 export function Lexicon({face,words,lexiconHeading}:{face:Face; words:Word[]; lexiconHeading?:React.ReactNode}) {
   const {unit,index,options} = face
+  if (face.tree) return <FamilyTree extended={unit==='parente'} heading={lexiconHeading}
+    baby={words.find(w=>w.word==='le bébé')?.image}/>
+  const recorded = words.filter(w => w.audio).length
   const {draw} = options
   const size = options.view==='explanation' && !options.step ? definitionsPerPage : wordsPerPage
   const list = words.slice(index * size, (index + 1) * size)
@@ -19,7 +23,7 @@ export function Lexicon({face,words,lexiconHeading}:{face:Face; words:Word[]; le
     </section>)}</div>
   </>
   return options.view === 'explanation' ? <>
-    <p><b>Apprends</b> la définition des mots.</p>
+    <p><b>Apprenez</b> la définition des mots.</p>
     <div className="fd-definitions">{ordered(list,draw).map(describe).map(card=><section key={card.word}>
       {card.image ? <img src={card.image} alt=""/> : <span/>}
       <h3>{card.literal ? card.word : libelleMot(card.word)}{card.feminine && <><br/>{card.feminine}</>}</h3>
@@ -34,7 +38,8 @@ export function Lexicon({face,words,lexiconHeading}:{face:Face; words:Word[]; le
   </> : <>
     <div className="fd-lexicon-title">
       {lexiconHeading}
-      <p><b>Apprends</b> les mots.</p>
+      <p><b>Apprenez</b> les mots.{index === 0 && recorded > 0 && recorded < words.length &&
+        <small> · Audio pour {recorded} mots sur {words.length}</small>}</p>
       {index === 0 && <GroupQr unit={unit} words={lexiconOrder(words,options)}/>}
     </div>
     <WordCards list={list} words={words} draw={draw}/>

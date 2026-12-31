@@ -61,14 +61,15 @@ export function selectionFor(domain:Domain,block:ExerciseBlock) {
   return activity && fleMenu(activity,block)
 }
 
-// Une page de règle par sous-thème A1/A2 ou par notion B1.
+// Associer chaque exercice à sa règle, même après plusieurs fiches préparatoires.
 export function theoryFor(items:FleOption[], exercise:FleOption) {
   // Les notions complémentaires n’ont pas toutes une théorie dédiée.
   // Ne pas joindre automatiquement la première règle de la leçon.
   if (exercise.options?.context) return
   if (exercise.category==='Grammaire' && (exercise.options?.greeting && exercise.options.part==='grammaire' || exercise.options?.origin || exercise.options?.etre || !exercise.options && !exercise.supplement))
     return items.find(i=>i.options?.part==='theorie' && i.section===exercise.section)
-  if (exercise.options?.part==='grammaire') return items.find(i=>i.options?.part==='theorie' && !i.options.origin && !!i.options.step?.verb===!!exercise.options?.step?.verb)
+  if (exercise.options?.part==='grammaire') return items.find(i=>i.options?.part==='theorie' && !i.options.origin &&
+    (!i.options.step?.notion || i.id==='theorie') && !!i.options.step?.verb===!!exercise.options?.step?.verb)
   if (exercise.category==='Grammaire' && exercise.supplement) {
     return items.find(i => {
       const type = fleActivity(i.id)

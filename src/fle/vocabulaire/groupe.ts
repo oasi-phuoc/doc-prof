@@ -1,3 +1,4 @@
+import archives from './archives-famille.json'
 import { months, timeThemes } from './temps'
 import { localDocuments, localMissions } from '../voix-provisoires'
 import titles from '../dossier/titres-ecoutes.json'
@@ -9,6 +10,11 @@ import { audioMot, libelleAudio } from './voix'
 
 type Entry = { code: string, word: string, audio?: string }
 const lists = new Map<string, Entry[]>(Object.entries(banks))
+
+// Les cartes retirées restent accessibles uniquement via les anciens QR imprimés.
+for (const [unit, retired] of Object.entries(archives)) {
+  lists.set(unit, [...(lists.get(unit) ?? []), ...retired])
+}
 
 // Conserver A à O pour les portraits déjà imprimés. Un mot garde son code
 // si l’ordre change sur la fiche ou si sa piste devient disponible plus tard.
@@ -70,7 +76,7 @@ export const oralPauses = 2
 export function audioSelection(unit: string, words: { word: string }[]) {
   const entries = lists.get(unit)
   if (!entries) return
-  const codes = new Map(entries.map(w => [w.word, w.code]))
+  const codes = new Map(entries.filter(w => audioMot(w.word, w.audio || undefined, unit)).map(w => [w.word, w.code]))
   const selected = words.flatMap(w => codes.get(w.word) ?? [])
   // Les ajouts personnels sans code sont annoncés dans GroupDownload. Les mots
   // du catalogue, eux, doivent tous être lus dans l’ordre de la fiche.

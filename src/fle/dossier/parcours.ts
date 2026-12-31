@@ -23,8 +23,9 @@ import { isTask, type PracticeUnit } from './pratique'
 import { isInvitationUnit, type InvitationUnit } from './invitations'
 import { homeLessons, type HomeUnit } from './logement'
 import { intro, subthemes, type Intro } from './debut'
+import { notionFor, notionsFor } from './notions'
 
-export type Word = { feminine?:string, word: string, example?:string, definition?:string, literal?: boolean, image?: string, audio?: string, note?: string, clue?: string, question?: string }
+export type Word = { optional?: boolean, feminine?:string, word: string, example?:string, definition?:string, literal?: boolean, image?: string, audio?: string, note?: string, clue?: string, question?: string }
 export const parts = {
   guide: 'Guide pédagogique', objectifs: 'Objectifs du cours',
   lexique: 'Les mots à apprendre', vocabulaire: 'Exercices de vocabulaire',
@@ -55,7 +56,7 @@ export type Options = {
   lexiconGroup?: number, group?: number, step?: Step, draw?: number, draws?: Record<string, number>,
   training?: Training, view?: 'explanation' | 'lexique' | 'match' | 'practice' | 'application' | 'map',
 }
-export type Step = { notion?:string, vocabularyBatch?: import('../grammaire/questions').GrammarBatch, verb?: boolean, grammarBatch?: import('../grammaire/questions').GrammarBatch, cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
+export type Step = { tree?:boolean, notion?:string, vocabularyBatch?: import('../grammaire/questions').GrammarBatch, verb?: boolean, grammarBatch?: import('../grammaire/questions').GrammarBatch, cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
 export type Face = Step & { unit: string, options: Options }
 
 export const originLabels = {
@@ -67,6 +68,13 @@ export const originLabels = {
 }
 
 export function stepTitle(step: Step & {options?:Options,unit?:string}) {
+  if (step.part==='lexique' && step.unit && !step.tree && step.options?.view!=='explanation' &&
+      (hasFamilyTree(step.unit) || step.unit==='etatCivil')) return 'Vocabulaire · ' + chapter(step.unit)?.title
+  if (step.tree) return 'Vocabulaire · L’arbre généalogique'
+  if (step.part === 'theorie' && step.unit) {
+    const notion = notionFor(step.unit, step.notion)
+    if (notion) return notion[1]
+  }
   if (step.options?.context) return contextTitle(step.options.context) ?? parts.grammaire
   if (step.notion && step.unit) return notions(step.unit,step.notion).find(n=>n.id===step.notion)?.title ?? parts.theorie
   if (step.options?.origin) return originLabels[step.options.origin]
@@ -239,8 +247,16 @@ export { wordsPerPage }
 const banks: Readonly<Record<string, readonly Word[]>> = vocabularyBanks
 export const definitionsPerPage = 8
 
-// Les quinze premières entrées forment la fiche initiale. Les options suivantes
-// appartiennent au même sous-thème, sans ajout automatique de révisions.
+export function hasFamilyTree(unit:string) {
+  return unit==='a1-l02' || unit==='parente'
+}
+
+// Si la seule carte en plus est le bébé, elle tient sous l’arbre des parents et des enfants.
+export function babyOnTree(unit:string, words?:Word[]) {
+  return unit==='a1-l02' && words?.length===wordsPerPage+1 && words.at(-1)?.word==='le bébé'
+}
+
+// Toutes les cartes restent proposées dans l’éditeur, même celles qui sont facultatives.
 export function wordBank(lesson: Course, unit: string): Word[] {
   const cards = unit==='descriptionLieu' ? positions : unit==='caractere' ? character.map(c=>({...c,feminine:feminine[c.word]})) :
     unit==='portrait' ? [...appearance,...banks.portrait.filter(c=>['la barbe','la moustache'].includes(c.word))] :
@@ -255,7 +271,7 @@ export function wordBank(lesson: Course, unit: string): Word[] {
 
 export function vocabulary(lesson: Course, unit: string): Word[] {
   const bank = wordBank(lesson,unit)
-  return bank.slice(0,unit==='portrait'?12:wordsPerPage)
+  return bank.filter(card=>!card.optional).slice(0,unit==='portrait'?12:wordsPerPage)
 }
 
 export function resizeWords(words: Word[], pool: Word[], count: number) {
@@ -282,6 +298,10 @@ export function plan(lesson: Course, unit: string, options: Options): Step[] {
   const application = isTask(unit) || isInvitationUnit(unit) ? unit
     : Object.hasOwn(homeLessons, unit) ? unit as HomeUnit : undefined
   return (Object.keys(parts) as Part[]).filter(p => options.part === 'all' || p === options.part).flatMap(part => {
+    if (part === 'theorie' && options.part === 'all') {
+      const pages = notionsFor(unit)
+      if (pages) return pages.map(([notion]): Step => ({ part, notion, index:0, count:1 }))
+    }
     if (options.part === 'all' && (unit === 'nationalites' || unit === 'metiers') &&
         (part === 'theorie' || part === 'grammaire')) {
       // Les deux passages produisent chacun la règle puis sa mise en pratique.

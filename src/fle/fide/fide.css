@@ -157,3 +157,27 @@
   padding-bottom:0;
   row-gap:2mm;
 }
+
+.fide .fide-rule {
+  display:grid; grid-template-columns:35mm 1fr; align-items:center; gap:4mm;
+}
+.fide .fide-rule img { width:35mm; height:26mm; object-fit:contain; }
+.fide .fide-rule p { white-space:pre-line; }
+
+/* Garder la taille du texte et les lignes d’écriture des missions sur la famille. */
+.fle-activity.fle-dossier.fide[data-family]:is([data-fide="story"],[data-fide="language"]) {
+  gap:2.5mm;
+  line-height:1.25;
+}
+.fide[data-family] .fide-grid figure { gap:1mm; }
+.fle-activity.fide[data-family] .fide-grid img { height:32mm; }
+.fide[data-family][data-fide="language"] .fd-note { padding:1.5mm 3mm; }
+.fle-activity.fle-dossier.fide[data-family]:is([data-fide="listening"],[data-fide="review"]) {
+  gap:3mm;
+  line-height:1.3;
+}
+.is-fle-page .fle-sheet-content .fide[data-family][data-fide="language"] .fd-questions {
+  padding-top:0;
+  row-gap:1mm;
+}
+

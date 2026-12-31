@@ -7,7 +7,10 @@ import type { Word } from '../dossier/parcours'
 export function GroupQr({ unit, words }: { unit: string, words: Word[] }) {
   const selection = audioSelection(unit, words)
   if (!selection) return null
-  return <Ecoute key={selection} src={groupUrl(selection)} label="Tout le vocabulaire" selection={selection}/>
+  const count = audioGroup(selection)?.labels.length
+  if (!count) return null
+  const label = count === words.length ? 'Tout le vocabulaire' : `Audio · ${count} mots sur ${words.length}`
+  return <Ecoute key={selection} src={groupUrl(selection)} label={label} selection={selection}/>
 }
 
 export function GroupDownload({ unit, words = [], source, selection:given }: { unit: string, words?: Word[], source?: string, selection?:string }) {

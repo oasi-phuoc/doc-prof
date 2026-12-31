@@ -83,6 +83,12 @@ for (const id of published) {
   }
 }
 assert.deepEqual(ready.nationalites,['portraits','cafe','binomes','interprete','carte'])
+const familyUnits = {
+  'a1-l02':['voisin','sortie','album','affaires','accueilfrere'],
+  etatCivil:['commune','assurance','profils','foyer'],
+  parente:['grandsparents','arbre','mariage','urgence','souvenir'],
+}
+for (const [unit,ids] of Object.entries(familyUnits)) assert.deepEqual(ready[unit],ids)
 assert.deepEqual(ready.metiers,['boulangerie','horlogere','affichepro','menuisier','jardinage'])
 assert.equal(activities.menuisier[2],'read')
 assert.equal(activities.menuisier[5],'dialogue')
@@ -130,7 +136,7 @@ for (const type of fleTypes) {
   if (['a1-l02','etatCivil','parente'].includes(unit)) {
     assert.equal(ids.length,unit==='etatCivil'?4:5)
     assert.deepEqual(menu.situations.planned,[])
-    for (const id of ids) {
+    for (const id of require('../src/fle/fide/missions.json')[unit].map(entry=>entry.id)) {
       const {item}=missions.get(id)
       assert.equal(item.exchange.length,7,id)
       assert.equal(new Set(item.scenes).size,4,id)
@@ -236,6 +242,12 @@ for (const type of fleTypes) {
           }
         }
         const language=printed[sequence.indexOf('language')]
+        if (Object.hasOwn(familyUnits,unit)) {
+          assert.equal(sequence[4],'language',id)
+          assert.ok(language.includes('fide-rule'),id)
+          assert.ok(language.includes('/lib/images/fle/fide/'+id+'-'+scenarios[id].listening.scene+'.webp'),id)
+          assert.equal(scenarios[id].sessions.length,2,id)
+        }
         assert.ok(printed[readPage-1].includes(renderToStaticMarkup(lesson.document.title)),id)
         assert.ok(printed[listeningPage-1].includes('Les mots à l’oreille'),id)
         assert.ok(language.includes(renderToStaticMarkup(lesson.languageTitle)),id)

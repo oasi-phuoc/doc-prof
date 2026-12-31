@@ -29,6 +29,20 @@ const named = {
   affichepro: 'L’affiche des métiers',
   menuisier: 'Le portrait du menuisier',
   jardinage: 'Un atelier pour deux',
+  voisin: 'Présenter sa famille à un voisin',
+  sortie: 'La sortie de l’école',
+  album: 'La légende de l’album',
+  affaires: 'Les objets trouvés',
+  accueilfrere: 'Accueillir mon frère à la gare',
+  commune: 'La fiche de la commune',
+  assurance: 'Prévenir mon assurance',
+  profils: 'Vérifier deux inscriptions',
+  foyer: 'Un panier pour mon foyer',
+  grandsparents: 'La visite aux grands-parents',
+  arbre: 'Notre arbre de famille',
+  mariage: 'Les invités du mariage',
+  urgence: 'Qui prévenir en cas de besoin ?',
+  souvenir: 'Le souvenir enregistré',
   canari:'Aider un ami à retrouver son oiseau',
   retour: 'Retourner un article',
   vue: 'Passer le test de vue',
@@ -41,6 +55,9 @@ export const ready: Partial<Record<string,Parcours[]>> = {
   identite:['cartecours','retrait','homonymes','agesport','attestation'],
   nationalites:['portraits','cafe','binomes','interprete','carte'],
   metiers:['boulangerie','horlogere','affichepro','menuisier','jardinage'],
+  'a1-l02':['voisin','sortie','album','affaires','accueilfrere'],
+  'etatCivil':['commune','assurance','profils','foyer'],
+  'parente':['grandsparents','arbre','mariage','urgence','souvenir'],
   descriptionLieu:['canari'],
   'a1-l10':['retour'], tenue:['retour'], voiture:['vue'],
   savA2:['retour'], autoA2:['vue'],
@@ -52,7 +69,8 @@ for (const [unit,group] of Object.entries(records)) {
   group.forEach((item,position)=>{
     const id=item.id as MissionId
     titles[id]=item.title
-    ids.push(id)
+    // Les anciens identifiants restent lisibles dans les dossiers enregistrés.
+    if (!['a1-l02','etatCivil','parente'].includes(unit)) ids.push(id)
     missions.set(id,{unit,position,item,transfer:group[(position+1)%group.length]})
   })
   ready[unit]=ids
