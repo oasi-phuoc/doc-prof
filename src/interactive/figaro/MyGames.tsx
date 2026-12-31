@@ -3,7 +3,7 @@ import { changeShelf, draftKey, personalDraft, saveDraft, openAuthored, readShel
 import { sessionKey } from './current'
 import { deleteEdition, editions, saveEdition } from './composition'
 import type { Draft } from './combine'
-import { labels, type Chapter, type Question } from './catalog'
+import { labels, revealsAnswer, type Chapter, type Question } from './catalog'
 
 type Library = { allowed: Chapter[]; scope: string }
 
@@ -113,6 +113,8 @@ export function SaveGame({ scope, allowed, chapter, title, questions, rename }: 
 }) {
   const [notice, show] = useState<{ title: string; text: string }>()
   const notify = (text: string) => show({ title, text })
+  const invalid = questions.findIndex(q => revealsAnswer(q) ||
+    (chapter.domain === 'logistique-pq' && (!q.hint.trim() || !q.explanation.trim())))
   const save = (draft: boolean) => {
     try {
       if (scope !== sessionKey()) throw Error()
@@ -135,8 +137,9 @@ export function SaveGame({ scope, allowed, chapter, title, questions, rename }: 
     <summary>Enregistrer le jeu sur cet appareil</summary>
     <div className="fg-stack">
       <p>Chaque enregistrement conserve une nouvelle version avec son corrigé dans ce navigateur. À éviter sur un poste partagé.</p>
-      <button onClick={() => save(false)}>Enregistrer une version</button>
-      <button onClick={() => save(true)}>Garder un brouillon pendant 24 heures</button>
+      {invalid >= 0 && <p role="status">Vérifie l’indice et l’explication de la question {invalid + 1} avant d’enregistrer.</p>}
+      <button disabled={invalid >= 0} onClick={() => save(false)}>Enregistrer une version</button>
+      <button disabled={invalid >= 0} onClick={() => save(true)}>Garder un brouillon pendant 24 heures</button>
       {notice?.title === title && <p role="status">{notice.text}</p>}
     </div>
   </details>

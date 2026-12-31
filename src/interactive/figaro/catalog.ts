@@ -58,15 +58,34 @@ function key(text: string) {
   return value ? value.numerator + '/' + value.denominator : fold(text)
 }
 
-export function invalidQuestion(q: Question, existing: Question[], combat = true) {
-  if (!q.prompt.trim()) return 'Écrivez une question.'
-  if (existing.some(other => fold(other.prompt) === fold(q.prompt))) return 'Cette question figure déjà dans le jeu.'
-  if (q.choices.length < 2 || q.choices.length > 6 || q.choices.some((c, i) => !c.trim() && !q.choiceImages?.[i])) {
-    return 'Complétez les propositions ou retirez les champs en trop.'
+export type QuestionIssue = { field: 'prompt' | 'answer' | 'hint' | 'explanation' | number; message: string }
+
+export function revealsAnswer(q: Question) {
+  const answer = q.choices[q.correct]?.trim()
+  return !!answer && !!q.hint.trim() && key(q.hint) === key(answer)
+}
+
+export function questionIssue(q: Question, existing: Question[], combat: boolean): QuestionIssue | undefined {
+  if (!q.prompt.trim()) return { field: 'prompt', message: 'Écris une question.' }
+  if (existing.some(other => fold(other.prompt) === fold(q.prompt))) {
+    return { field: 'prompt', message: 'Cette question figure déjà dans le jeu.' }
   }
+  if (q.choices.length < 2 || q.choices.length > 6) return { field:'answer', message:'Prévois de deux à six propositions.' }
+  const empty = q.choices.findIndex((c, i) => !c.trim() && !q.choiceImages?.[i])
+  if (empty !== -1) return { field:empty, message:'Complète la proposition ' + (empty + 1) + ' ou retire les champs en trop.' }
   const keys = q.choices.map((text, i) => q.choiceImages?.[i] ?? key(text))
-  if (new Set(keys).size !== q.choices.length) return 'Deux propositions sont identiques ou équivalentes.'
-  if (!Number.isInteger(q.correct) || q.correct < 0 || q.correct >= q.choices.length) return 'Cochez la bonne réponse.'
-  if (combat && (!q.hint.trim() || !q.explanation.trim())) return 'Ajoutez un indice et une explication.'
-  return ''
+  const repeated = keys.findIndex((value, i) => keys.indexOf(value) !== i)
+  if (repeated !== -1) return {
+    field:repeated,
+    message:'Les propositions ' + (keys.indexOf(keys[repeated]) + 1) + ' et ' + (repeated + 1) + ' sont identiques ou équivalentes.',
+  }
+  if (!Number.isInteger(q.correct) || q.correct < 0 || q.correct >= q.choices.length) {
+    return { field:'answer', message:'Coche la bonne réponse.' }
+  }
+  if (combat && !q.hint.trim()) return { field:'hint', message:'Ajoute un indice sans donner la réponse.' }
+  if (combat && !q.explanation.trim()) return { field:'explanation', message:'Explique la bonne réponse.' }
+}
+
+export function invalidQuestion(q: Question, existing: Question[], combat = true) {
+  return questionIssue(q, existing, combat)?.message ?? ''
 }

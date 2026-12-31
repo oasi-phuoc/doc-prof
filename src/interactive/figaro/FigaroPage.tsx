@@ -4,7 +4,7 @@ import { clearCurrent, currentCopy, sessionKey } from './current'
 import { accessSessionId, readAccessPassword } from '@/fiches/password'
 import { forgetConsole, readConsole, type ConsoleGrant } from './host'
 import { Icon } from '../components/Icons'
-import { currentSupport, labels, permitted, questionsFor, type Chapter, type Question } from './catalog'
+import { currentSupport, labels, permitted, questionsFor, revealsAnswer, type Chapter, type Question } from './catalog'
 import { samples } from './samples'
 import { seriesRounds, start, type Game, type Kind, type Mode } from './core'
 import { PrintedCards, CardSettings } from './Cards'
@@ -34,6 +34,8 @@ const MediaGate = lazy(() => import('./MediaGate'))
 const BankPicker = lazy(() => import('./BankPicker'))
 const SavedCopies = lazy(() => import('./SavedCopies'))
 const configured = Boolean(import.meta.env.VITE_FICHES_API_URL?.trim())
+const needsFeedback = (q: Question) => !q.hint.trim() || !q.explanation.trim() || revealsAnswer(q)
+const quizOnly = (q: Question) => q.audio || q.delayed || needsFeedback(q)
 
 
 function prepare(chapter: Chapter, ids: string[], origin: Draft['origin']): Draft {
@@ -270,7 +272,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
     setShareError('')
     rejectDraw(false)
     confirmSelection(false)
-    if (next.source || next.bank || next.parts || next.questions.some(q => q.audio || q.delayed || !q.hint.trim() || !q.explanation.trim())) setKind('quiz')
+    if (next.source || next.bank || next.parts || next.questions.some(quizOnly)) setKind('quiz')
     setScreen('prepare')
   }
   async function verify(copy: Draft): Promise<boolean> {
@@ -421,7 +423,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
   }
   const launch = (copy: Draft, instant = false, settings = instant ? initialOptions : options) => guarded(async () => {
     if ((copy.source?.issues ?? copy.issues)?.length && !confirmed) return
-    if (!instant && kind === 'figaro' && copy.questions.some(q => q.audio || q.delayed || !q.hint.trim() || !q.explanation.trim())) return
+    if (!instant && kind === 'figaro' && copy.questions.some(quizOnly)) return
     if (!await verify(copy)) return
     const game = start(copy.questions, instant ? 'figaro' : kind, mode)
     let data: Checkpoint | undefined
@@ -619,7 +621,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
   const sizes = seriesRounds(draft?.questions ?? [])
   const listening = draft?.questions.some(q => q.audio)
   const delayed = draft?.questions.some(q => q.delayed)
-  const missing = draft?.questions.findIndex(q => !q.hint.trim() || !q.explanation.trim()) ?? -1
+  const missing = draft?.questions.findIndex(needsFeedback) ?? -1
   const issues = draft?.source?.issues ?? draft?.issues ?? []
   const pq = draft?.chapter.domain === 'logistique-pq'
   const canShare = draft && !solo && kind === 'quiz' && !listening && !delayed && !pq && !draft.questions.some(q => q.clock)
@@ -728,7 +730,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
         const next = pq ? { ...q, group: 'mission' } : q
         const questions = editing === undefined ? [...draft.questions, next] : draft.questions.map((item, i) => i === editing ? editCopy(item, next) : item)
         changeDraft({ ...draft, modified: true, order: undefined, questions })
-        if (!q.hint.trim() || !q.explanation.trim()) setKind('quiz')
+        if (quizOnly(q)) setKind('quiz')
         edit(undefined)
       }} />}
     {screen === 'prepare' && draft && <>
@@ -759,7 +761,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
         </>}
         {undo?.after === draft && <button onClick={() => {
           setDraft(undo.before)
-          if (undo.before.questions.some(q => q.audio || q.delayed || !q.hint.trim() || !q.explanation.trim())) setKind('quiz')
+          if (undo.before.questions.some(quizOnly)) setKind('quiz')
           setUndo(undefined)
           setShareError('')
           confirmSelection(false)
@@ -809,13 +811,16 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
       {listening && <p className="fg-note">Les questions d’écoute se jouent en quiz. La correction arrive après la dernière question du document.</p>}
       {delayed && <p className="fg-note">Les réponses de cet exercice sont liées. Joue au tableau ou en solo. La correction attend la dernière question du groupe.</p>}
       {!listening && !delayed && (draft.source || draft.bank || draft.parts || missing >= 0 || authoring) && count > 0 && <div className="fg-note">
-        {missing >= 0 && <p>Pour jouer à Figaro, complète l’indice et l’explication de la question {missing + 1} ou lance le quiz.</p>}
+        {missing >= 0 && <p role="status">{revealsAnswer(draft.questions[missing])
+          ? 'L’indice de la question ' + (missing + 1) + ' donne la réponse. Propose une piste ou lance le quiz.'
+          : 'Pour jouer à Figaro, complète l’indice et l’explication de la question ' + (missing + 1) + ' ou lance le quiz.'}</p>}
         <details><summary>Compléter les questions pour Figaro</summary>
           {draft.questions.map((q, i) => <div key={i} className="fg-panel">
             <strong>{i + 1}. {q.prompt}</strong>
             {(['hint', 'explanation'] as const).map(field => <label key={field}>
               {field === 'hint' ? 'Indice' : 'Explication'} {i + 1}
-              <input value={q[field]} maxLength={q.unit === 'Questions ajoutées' ? field === 'hint' ? 180 : 240 : 350} onChange={e => setDraft({ ...draft, modified: true, questions: draft.questions.map((item, j) =>
+              <input value={q[field]} aria-invalid={field === 'hint' && revealsAnswer(q) || undefined}
+                maxLength={q.unit === 'Questions ajoutées' ? field === 'hint' ? 180 : 240 : 350} onChange={e => setDraft({ ...draft, modified: true, questions: draft.questions.map((item, j) =>
                 i === j ? editCopy(item, { ...item, [field]: e.target.value }) : item) })} />
             </label>)}
           </div>)}

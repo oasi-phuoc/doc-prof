@@ -6,7 +6,7 @@ const vite = await createServer({ server: { middlewareMode: true, hmr: false, wa
 try {
   const load = file => vite.ssrLoadModule('/src/interactive/figaro/' + file + '.ts')
   const { start, answer, act, threat, advance, summary, rounds, seriesRounds, mark, tally, moves, sameAudio, listen } = await load('core')
-  const { labels, permitted, questionsFor, invalidQuestion } = await load('catalog')
+  const { labels, permitted, questionsFor, invalidQuestion, questionIssue, revealsAnswer } = await load('catalog')
   const { samples } = await load('samples')
   const questions = questionsFor(samples[0], ['salutations'])
   await test('Composition locale · références, ordre, droits, journal et aucune question de la source en clair', async () => {
@@ -305,6 +305,12 @@ try {
     }
     assert.ok(invalidQuestion(q, questions))
     assert.ok(invalidQuestion({ ...q, correct: -1 }, []))
+    assert.equal(questionIssue({...q,choices:['A','B','a']},[],false).field,2)
+    assert.equal(questionIssue({...q,correct:-1},[],false).field,'answer')
+    assert.equal(questionIssue({...q,hint:''},[],true).field,'hint')
+    assert.equal(questionIssue({...q,explanation:''},[],true).field,'explanation')
+    assert.ok(revealsAnswer({...q,choices:['0,5','1'],correct:0,hint:'1/2'}))
+    assert.ok(!revealsAnswer({...q,choices:['0,5','1'],correct:0,hint:'Compare les fractions.'}))
   })
 
   await test('La correction des propriétés attend la dernière question de la figure, sans ouvrir de vote en salle', async () => {

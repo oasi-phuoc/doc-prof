@@ -1,5 +1,5 @@
-import { useEffect, useImperativeHandle, useState, useRef, type Ref } from 'react'
-import { invalidQuestion, type Question } from './catalog'
+import { useEffect, useId, useImperativeHandle, useState, useRef, type Ref } from 'react'
+import { questionIssue, revealsAnswer, type Question, type QuestionIssue } from './catalog'
 import { Attachments, Picture } from './Attachments'
 import { PictureField } from './PictureField'
 import type { Subject } from './policy'
@@ -12,7 +12,16 @@ export function Editor({ back, domain, questions, cancel, save, practical = fals
     choices: ['', '', '', ''], hint: '', explanation: '' } : questions[editing])
   const original = editing === undefined ? undefined : questions[editing]
   const copied = !!original && (original.unit !== 'Questions ajoutées' || !!original.origin)
-  const [error, warn] = useState('')
+  const [error, warn] = useState<QuestionIssue>()
+  const feedbackId = useId()
+  const form = useRef<HTMLFormElement>(null)
+  useEffect(() => {
+    if (error) form.current?.querySelector<HTMLInputElement>('input[aria-invalid=true]')?.focus()
+  }, [error])
+  const invalid = (field: QuestionIssue['field']) => error?.field === field
+    ? { 'aria-invalid': true, 'aria-describedby': feedbackId } : undefined
+  const feedback = (field: QuestionIssue['field']) => error?.field === field &&
+    <p id={feedbackId} role="alert" className="fg-warn">{error.message}</p>
   const [preview, show] = useState(false)
   const previewButton = useRef<HTMLButtonElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
@@ -26,10 +35,11 @@ export function Editor({ back, domain, questions, cancel, save, practical = fals
   function submit(accept: boolean) {
     // Two figures or two source documents can legitimately have the same prompt.
     const compare = copied && original?.prompt === q.prompt ? [] : questions.filter((_, i) => i !== editing)
-    const message = invalidQuestion(q, compare, practical) || (q.hint.trim() && q.hint.trim().toLocaleLowerCase('fr') === q.choices[q.correct].trim().toLocaleLowerCase('fr')
-      ? 'Donne un indice sans recopier la réponse.' : '')
-    warn(message)
-    if (!message) {
+    const problem = questionIssue(q, compare, practical)
+    if (problem) warn(problem)
+    else if (revealsAnswer(q)) warn({ field:'hint', message:'Donne un indice sans recopier la réponse.' })
+    else {
+      warn(undefined)
       if (accept) save(q)
       else show(true)
     }
@@ -51,18 +61,24 @@ export function Editor({ back, domain, questions, cancel, save, practical = fals
       <Attachments q={q} />
     </>}
     {practical && <p>Demande une décision concrète. Justifie la bonne réponse à partir d’un fait, d’un document ou d’une consigne de travail.</p>}
-    <form className="fg-panel" onSubmit={e => { e.preventDefault(); submit(true) }}>
-      <label>Question<input maxLength={260} value={q.prompt} onChange={e => set({ ...q, prompt: e.target.value })} /></label>
+    <form ref={form} className="fg-panel" onChange={() => warn(undefined)} onSubmit={e => { e.preventDefault(); submit(true) }}>
+      <label>Question<input {...invalid('prompt')} maxLength={260} value={q.prompt} onChange={e => set({ ...q, prompt: e.target.value })} /></label>
+      {feedback('prompt')}
       {!copied && <PictureField domain={domain} value={q.images?.[0]} change={src => set(previous => ({
         ...previous, images: src ? [src] : undefined,
       }))} />}
-      <strong>Cochez la bonne réponse.</strong>
-      {q.choices.map((c, i) => <div className="fg-line" key={i}>
-        <input type="radio" name="answer" aria-label={'Réponse ' + (i + 1)} checked={q.correct === i}
+      <strong>Coche la bonne réponse.</strong>
+      {feedback('answer')}
+      {q.choices.map((c, i) => <div key={i}>
+        <div className="fg-line">
+        <input {...invalid(q.choiceImages?.[i] && error?.field === i ? i : 'answer')}
+          type="radio" name="answer" aria-label={'Réponse ' + (i + 1)} checked={q.correct === i}
           onChange={() => set({ ...q, correct: i })} />
         {q.choiceImages?.[i] ? <Picture src={q.choiceImages[i]} alt={'Proposition ' + (i + 1)} /> :
-          <input aria-label={'Proposition ' + (i + 1)} maxLength={140} value={c}
+          <input {...invalid(i)} aria-label={'Proposition ' + (i + 1)} maxLength={140} value={c}
             onChange={e => set({ ...q, choices: q.choices.map((v, j) => i === j ? e.target.value : v) })} />}
+        </div>
+        {feedback(i)}
       </div>)}
       {!copied && <div className="fg-line">
         <button type="button" disabled={n >= 6} onClick={() => set({ ...q, choices: [...q.choices, ''] })}>Ajouter un choix</button>
@@ -70,9 +86,10 @@ export function Editor({ back, domain, questions, cancel, save, practical = fals
           choices: q.choices.slice(0, -1) })}>Retirer le dernier choix</button>
       </div>}
       {!practical && <p>Pour jouer à Figaro, ajoute aussi un indice et une explication. Ces deux champs sont facultatifs pour le quiz.</p>}
-      <label>Indice<input maxLength={180} value={q.hint} onChange={e => set({ ...q, hint: e.target.value })} /></label>
-      <label>Explication<input maxLength={240} value={q.explanation} onChange={e => set({ ...q, explanation: e.target.value })} /></label>
-      {error && <p role="alert" className="fg-warn">{error}</p>}
+      <label>Indice<input {...invalid('hint')} maxLength={180} value={q.hint} onChange={e => set({ ...q, hint: e.target.value })} /></label>
+      {feedback('hint')}
+      <label>Explication<input {...invalid('explanation')} maxLength={240} value={q.explanation} onChange={e => set({ ...q, explanation: e.target.value })} /></label>
+      {feedback('explanation')}
       <div className="fg-line">
         <button type="button" onClick={cancel}>Annuler</button>
         <button ref={previewButton} type="button" onClick={() => submit(false)}>Aperçu élève</button>
