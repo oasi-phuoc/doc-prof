@@ -256,11 +256,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Demander quand rattraper une leçon annulée | Disponible |
 | | | Prévenir le groupe d’une pause déplacée | Disponible |
 | | | Compléter un horaire incomplet avec un camarade | Disponible |
-| 2. Se repérer dans l’école | Interroger sur une salle ou un étage | Trouver le secrétariat le premier jour | Texte prêt |
-| | | Orienter un visiteur vers la salle de réunion | Texte prêt |
-| | | Placer les services sur le plan de l’école | Texte prêt |
-| | | Trouver un ascenseur pour rejoindre la bibliothèque | Texte prêt |
-| | | Organiser un point de rencontre à la sortie | Texte prêt |
+| 2. Se repérer dans l’école | Interroger sur une salle ou un étage | Trouver le secrétariat le premier jour | Disponible |
+| | | Orienter un visiteur vers la salle de réunion | Disponible |
+| | | Placer les services sur le plan de l’école | Disponible |
+| | | Trouver un ascenseur pour rejoindre la bibliothèque | Disponible |
+| | | Organiser un point de rencontre à la sortie | Disponible |
 | 3. Le matériel et les consignes | Demander un objet ou une personne | Emprunter le matériel oublié pour un cours | Texte prêt |
 | | | Distribuer le matériel demandé pour un atelier | Texte prêt |
 | | | Demander de répéter une consigne avant de commencer | Texte prêt |
