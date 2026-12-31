@@ -87,7 +87,7 @@ export function fleExerciseChoices(menu:FleMenu) {
     : menu.items
   const items = available.filter(item=>item.category!=='Mise en situation' || item.options?.fide)
   const review = items.find(item=>item.id==='vocabulaire-50')
-  const vocabulary = items.filter(item=>item.options?.view==='lexique' || item.explanation ||
+  const vocabulary = items.filter(item=>item.options?.view==='lexique' || item.explanation || item.options?.treeReading ||
     (item.options?.training?.sequence && item!==review))
   const initial = new Set<string>()
   if (objectives) {
@@ -134,6 +134,10 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     }
     const training = patch.fleDossier?.training
     if (patch.fleDossier?.grammarRevision) patch.fleDossier.draw = grammarDraw
+    if (patch.fleDossier?.treeReading) {
+      patch.fleDossier.draw=randomSeed()
+      patch.fleDossier.practiceQuantity=quantity
+    }
     if (training && quantity != null) training.quantity = quantity
     if (!training && patch.fleDossier?.part==='grammaire' && quantity!=null) patch.fleDossier.practiceQuantity = quantity
     if (training?.sequence) {
@@ -187,7 +191,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     // Un onglet par activité, avec toutes ses feuilles et un tirage commun.
     if (options.part==='theorie' && (menu.unit==='nationalites' || menu.unit==='metiers'))
       return [{...config,fleDossier:options}]
-    if (options.context || options.origin || options.etre || options.greeting || options.fide || training?.subject==='vocabulaire' || options.view==='explanation' || options.view==='lexique')
+    if (options.treeReading || options.context || options.origin || options.etre || options.greeting || options.fide || training?.subject==='vocabulaire' || options.view==='explanation' || options.view==='lexique')
       return [{...config,fleDossier:options}]
     return dossierSteps(activity.lesson,unitFor(activity),options).filter(step=>!step.cardSide).map(step=>({
       ...config, fleDossier:{...options,step},

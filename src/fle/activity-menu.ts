@@ -4,6 +4,7 @@ import { contextsFor } from './grammaire/contextes'
 import { oralLabels } from './co/media'
 import { identityOrder } from './entrainement/plan'
 import { originLabels } from './dossier/parcours'
+import { treeQuestions, treeTitles } from './dossier/tree-reading'
 import { notionFor, notionsFor } from './dossier/notions'
 import { etreFormats, verbLabel, type EtreFormat } from './grammaire/etre'
 import { ready, titles as fideTitles, situationsFor } from './fide/catalogue'
@@ -179,6 +180,10 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   else items.find(i=>i.options?.view === 'lexique')!.label = 'J’apprends les mots'
   add('explanation','Les mots en situation','Vocabulaire',pages,{part:'lexique',view:'explanation'})
   items[items.length-1].explanation = true
+  for (const treeReading of ['names','links'] as const) {
+    if (treeQuestions(unit,words,treeReading).length)
+      add('arbre-'+treeReading,treeTitles[treeReading],'Vocabulaire','Je lis un arbre généalogique',{part:'vocabulaire',treeReading})
+  }
   if (!views.has('match')) add('match','Je retrouve les mots','Vocabulaire','Fiches',{part:'vocabulaire',view:'match'})
   if (!views.has('practice')) add('practice','Je complète les mots','Vocabulaire','Exercices',{part:'vocabulaire',view:'practice'})
   add('guide',parts.guide,'Vocabulaire',pages,{part:'guide'})
@@ -248,11 +253,12 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   // Les anciens formats restent lisibles dans les documents déjà enregistrés.
   return items.filter(i=>!lessons.length || i.options || !(i.id.endsWith('-theory') || i.id.endsWith('-theorie')))
     .filter(i=>lesson.level !== 'A1' || i.category !== 'Vocabulaire' ||
-    i.section === pages || i.options?.training?.sequence === 'a1').sort((a,b) => rank(a)-rank(b))
+    i.section === pages || i.options?.treeReading || i.options?.training?.sequence === 'a1').sort((a,b) => rank(a)-rank(b))
 }
 
 function activeChoice(items:FleOption[], block:ExerciseBlock) {
   const d = block.fleDossier
+  if (d?.treeReading) return items.find(item=>item.options?.treeReading===d.treeReading)
   if (d?.context) return items.find(item=>item.options?.context===d.context)
   if (d?.part==='CO' && d.coMode) return items.find(item=>item.options?.coMode===d.coMode)
   if (d?.part==='PO' && d.poMode==='scenes') return items.find(item=>item.id==='PO2')

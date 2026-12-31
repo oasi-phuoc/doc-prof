@@ -24,3 +24,12 @@
 .fd-family-tree[data-extended="true"] .ft-generation { height:32mm; }
 .fd-family-tree[data-extended="true"] .ft-generation img { height:17mm; width:17mm; }
 .fd-family-tree[data-extended="true"] .ft-generation span { font-size:11pt; }
+
+.fle-dossier .fd-family-tree.ft-exercise { gap:2mm; }
+.fd-family-tree.ft-exercise .ft-generation { height:25mm; }
+.fd-family-tree.ft-exercise .ft-generation img { width:17mm; height:17mm; }
+.ft-exercise .ft-diagram svg { height:6mm; }
+.ft-exercise ol { display:grid; gap:2mm; padding:0; }
+.ft-exercise li { display:flex; align-items:baseline; gap:2mm; min-height:9mm; }
+.ft-exercise .ft-wordlist { border:1px solid var(--branch); padding:2mm; text-align:center; }
+.ft-exercise .ft-write { display:inline-block; min-width:38mm; padding-inline:1mm; border-bottom:1px dotted currentColor; }

@@ -35,6 +35,7 @@ import { comprehension, groupUrl } from '../vocabulaire/groupe'
 import { Ecoute } from './Ecoute'
 import { DossierScene } from '../a2/DossierScene'
 import { PersonalGrammar } from './PersonalGrammar'
+import { TreeExercise } from './TreeExercise'
 import { FamilyGrammar } from './FamilyGrammar'
 import { notionFor } from './notions'
 import { lessonSituations, situationBank } from '../grammaire/banks'
@@ -88,6 +89,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
       {content}
     </article>
   }
+  if(options.treeReading) return frame(<TreeExercise face={face} words={words} correction={correction}/>)
   if(part==='theorie' && face.notion) {
     const page=notions(unit,face.notion).find(n=>n.id===face.notion)
     if(page) return frame(<NotionPage page={page}/>)

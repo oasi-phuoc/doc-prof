@@ -23,6 +23,7 @@ import { isTask, type PracticeUnit } from './pratique'
 import { isInvitationUnit, type InvitationUnit } from './invitations'
 import { homeLessons, type HomeUnit } from './logement'
 import { intro, subthemes, type Intro } from './debut'
+import { treeTitles, type TreeReading } from './tree-reading'
 import { notionFor, notionsFor } from './notions'
 
 export type Word = { optional?: boolean, feminine?:string, word: string, example?:string, definition?:string, literal?: boolean, image?: string, audio?: string, note?: string, clue?: string, question?: string }
@@ -34,6 +35,7 @@ export const parts = {
 }
 export type Part = keyof typeof parts
 export type Options = {
+  treeReading?:TreeReading
   context?: string
   notion?: string
   fide?: import('../fide/catalogue').Parcours
@@ -70,6 +72,7 @@ export const originLabels = {
 export function stepTitle(step: Step & {options?:Options,unit?:string}) {
   if (step.part==='lexique' && step.unit && !step.tree && step.options?.view!=='explanation' &&
       (hasFamilyTree(step.unit) || step.unit==='etatCivil')) return 'Vocabulaire · ' + chapter(step.unit)?.title
+  if (step.options?.treeReading) return treeTitles[step.options.treeReading]
   if (step.tree) return 'Vocabulaire · L’arbre généalogique'
   if (step.part === 'theorie' && step.unit) {
     const notion = notionFor(step.unit, step.notion)
@@ -283,6 +286,7 @@ export function resizeWords(words: Word[], pool: Word[], count: number) {
 export function plan(lesson: Course, unit: string, options: Options): Step[] {
   const defaults = vocabulary(lesson, unit)
   const words = options.words?.length ? options.words : defaults
+  if (options.treeReading) return [{part:'vocabulaire',index:0,count:1}]
   if (options.training && (unit === greetingUnit || objectives.has(unit) || options.training.sequence)) return trainingPlan(words, options.training, unit)
   const pages = Math.ceil(words.length / (options.view==='explanation' ? definitionsPerPage : wordsPerPage))
   const complete = coreWords(lesson,unit).every(item => words.some(w => w.word === item.word))

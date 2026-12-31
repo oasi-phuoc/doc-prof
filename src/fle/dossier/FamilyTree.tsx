@@ -24,12 +24,12 @@ const extendedFamily: Branch[] = [
   { row:[['leo',8,'mon frère'],['mila',24,'moi'],['ines',40,'ma sœur'],['ali',65,'mon cousin'],['eva',83,'ma cousine']] },
 ]
 
-function Generation({ row,lines }: Branch) {
+function Generation({ row,lines,exercise }: Branch & {exercise:boolean}) {
   return <div>
     <div className="ft-generation">{row.map(([id,x,relation]) => {
       const [name,src] = id==='emma' || id==='paul' || id==='ali' || id==='eva' ? guests[id] : [portraits[id],portrait(id)]
       return <figure key={id} style={{left:x+'%'}} data-person={id}>
-        <img src={src} alt=""/><figcaption><b>{name}</b><span>{relation}</span></figcaption>
+        <img src={src} alt=""/><figcaption><b>{name}</b>{!exercise && <span>{relation}</span>}</figcaption>
       </figure>
     })}</div>
     {lines && <svg aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none">
@@ -38,14 +38,18 @@ function Generation({ row,lines }: Branch) {
   </div>
 }
 
+export function FamilyDiagram({extended,exercise=false}:{extended:boolean,exercise?:boolean}) {
+  return <div className="ft-diagram" role="group" aria-label="Les liens de famille de Mila">
+      {(extended ? extendedFamily : close).map(branch=><Generation exercise={exercise} key={branch.row[0][0]} {...branch}/>)}
+    </div>
+}
+
 export function FamilyTree({extended,heading,baby}:{extended:boolean,heading?:ReactNode,baby?:string}) {
   return <div className="fd-family-tree" data-extended={extended}>
     {heading}
     <h2>{extended ? 'La famille élargie de Mila' : 'La famille de Mila'}</h2>
     <p>« Je m’appelle <b>Mila</b>. Voici mon arbre généalogique. »</p>
-    <div className="ft-diagram" role="group" aria-label="Les liens de famille de Mila">
-      {(extended ? extendedFamily : close).map(branch=><Generation key={branch.row[0][0]} {...branch}/>)}
-    </div>
+    <FamilyDiagram extended={extended}/>
     {extended ? <>
       <section><h3>Mila et sa tante Emma</h3>
         <p>Nina et Emma sont sœurs. Emma est la <b>tante</b> de Mila. Paul est son <b>oncle</b>.</p>
@@ -63,14 +67,14 @@ export function FamilyTree({extended,heading,baby}:{extended:boolean,heading?:Re
     </> : <>
       <section><h3>Les parents et les enfants</h3>
         <p>Nina et Marc sont les <b>parents</b> de Léo, de Mila et d’Inès.</p>
-        <p>Léo est leur <b>fils</b>. Mila et Inès sont leurs <b>filles</b>.</p>
+        <p>Léo est le <b>fils</b> de Nina et de Marc. Mila et Inès sont les <b>filles</b> de Nina et de Marc.</p>
         <p>Mila est la <b>sœur</b> de Léo. Léo est le <b>frère</b> de Mila.</p>
         {baby && <p className="ft-baby"><img src={baby} alt=""/><b>un bébé</b> · Ici, Mila a trois mois.</p>}
       </section>
       <section><h3>Les grands-parents et les petits-enfants</h3>
         <p>Jean et Rosa sont les parents de Nina. Ils sont les <b>grands-parents</b> de Mila.</p>
-        <p>Léo est leur <b>petit-fils</b>. Mila est leur <b>petite-fille</b>.</p>
-        <p>Léo, Mila et Inès sont leurs <b>petits-enfants</b>.</p>
+        <p>Léo est le <b>petit-fils</b> de Rosa. Mila est la <b>petite-fille</b> de Jean.</p>
+        <p>Léo, Mila et Inès sont les <b>petits-enfants</b> de Jean et de Rosa.</p>
       </section>
     </>}
   </div>

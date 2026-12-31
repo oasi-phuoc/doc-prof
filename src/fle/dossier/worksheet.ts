@@ -1,6 +1,7 @@
 import { sceneRevisionFor } from '../co/scene-revision'
 import { renewContext } from '../grammaire/contextes'
 import { listeningOrder } from '../co/media'
+import { treeQuestions } from './tree-reading'
 import { notions } from '../theorie'
 import { originRange } from '../grammaire/origine'
 import { etreRange } from '../grammaire/etre'
@@ -152,7 +153,8 @@ export function editDossier(pages: PageConfig[], index: number, next: Options) {
     const settings = result[position].fleDossier!
     const updated = {...settings,practice:undefined,words:next.words}
     const type = fleActivity(result[position].exerciseType)
-    if (settings.training && type && type.lesson !== 'B1' && !plan(type.lesson,unitFor(type),updated).length) {
+    const emptyTree = settings.treeReading && type && next.words && !treeQuestions(unitFor(type),next.words,settings.treeReading).length
+    if (emptyTree || (settings.training && type && type.lesson !== 'B1' && !plan(type.lesson,unitFor(type),updated).length)) {
       result = result.filter(page=>page.fleDossier?.group!==group)
     } else result = editGroup(result,position,updated).pages
   }
