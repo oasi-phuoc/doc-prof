@@ -1,3 +1,4 @@
+import { pratiqueSportive } from './a1/sports'
 import { vol, formalites, valises } from './a1/aeroport'
 import { soignants, centres } from './a1/soins'
 import { sandwichs } from './a1/sandwichs'
@@ -40,7 +41,7 @@ const banks = [
 // enregistrée. Seul un nouveau tirage adopte la révision courante.
 const originalBanks = new Map(banks.map(bank => [bank.unit, bank]))
 export const situationBanks = new Map(originalBanks)
-for (const current of [caractere, mois, lieuxCulturels, relatives, etatCivil, visage, saisons, jours, horaires, portraitsPhysiques, meteo, cadeaux, matieres, trouves, teintes, essayage, tenues, carte, boissons, marche, recette, sandwichs, viennoiseries, patisseries, soignants, centres, vol, formalites, valises, ...a2Banks]) situationBanks.set(current.unit,current)
+for (const current of [caractere, mois, lieuxCulturels, relatives, etatCivil, visage, saisons, jours, horaires, portraitsPhysiques, meteo, cadeaux, matieres, trouves, teintes, essayage, tenues, carte, boissons, marche, recette, sandwichs, viennoiseries, patisseries, soignants, centres, vol, formalites, valises, pratiqueSportive, ...a2Banks]) situationBanks.set(current.unit,current)
 
 export function situationBank(unit:string, revision:1|2) {
   return revision===1 ? originalBanks.get(unit) : situationBanks.get(unit)

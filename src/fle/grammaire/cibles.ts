@@ -111,6 +111,7 @@ const byUnit = new Map(targets.flatMap(([units,focus,criterion])=>
 export function grammarTarget(unit:string,revision=2) {
   if (revision===1 && ['salsaA2','a2-l07'].includes(unit)) return {focus:'le pronom de lieu',criterion:'Y remplace le lieu et se place devant le verbe.'}
   if (revision===1 && ['orientationA2','a2-l20'].includes(unit)) return {focus:'le pronom qui reprend la quantité',criterion:'En remplace le nom et le nombre est conservé.'}
+  if (unit==='a1-l19' && revision===2) return {focus:'la forme du nom de sport après faire',criterion:'Le sport reste après faire avec du, de la ou de l’. Vérifiez le genre et la première lettre du nom du sport.'}
   if (unit==='a1-l17' && revision===2) return {focus:'la destination du vol',criterion:'Pour le pays d’arrivée, écrivez au devant un pays masculin qui commence par une consonne, aux devant un pluriel et en dans les autres cas de la série.'}
   if (unit==='bagages' && revision===2) return {focus:'le pays de départ du bagage',criterion:'Indiquez la provenance du bagage avec de, d’, du ou des, puis le nom du pays.'}
   if (unit==='formalites' && revision===2) return {focus:'le sens du trajet sur le document',criterion:'La provenance se dit avec de, d’, du ou des. La destination se dit avec en, au ou aux selon le pays.'}

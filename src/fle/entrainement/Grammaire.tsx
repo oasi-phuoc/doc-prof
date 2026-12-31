@@ -1,3 +1,4 @@
+import { ProgrammeSportif } from '../grammaire/a1/ProgrammeSportif'
 import { Trajets } from '../grammaire/a1/Trajets'
 import { RendezVous, Itineraire } from '../grammaire/a1/SoinsFiche'
 import { Refus, Supplements, ListeDuMarche, EtapesRecette, BonDeCommande, Vitrine } from '../grammaire/a1/Commandes'
@@ -74,6 +75,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
     if ([4,7,16].includes(id)) {
       if (unit==='matieres') return <Etiquettes {...atelier}/>
       if (unit==='couleurs') return <Nuancier {...atelier}/>
+      if (unit==='a1-l19') return <ProgrammeSportif {...atelier}/>
       if (unit==='a1-l17' || unit==='formalites' || unit==='bagages') return <Trajets {...atelier} unit={unit}/>
       if (unit==='soignants') return <RendezVous {...atelier}/>
       if (unit==='centres') return <Itineraire {...atelier}/>

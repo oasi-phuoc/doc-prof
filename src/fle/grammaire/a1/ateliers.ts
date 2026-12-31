@@ -8,6 +8,11 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  'a1-l19':{
+    4:['Au programme du club','Retrouvez le nom du sport avec du, de la ou de l’ après le verbe faire.'],
+    7:['Quel sport pour ce rendez-vous ?','Reprenez le nom de l’activité avec le bon article. Aidez-vous du nom du sport.'],
+    16:['Présenter son activité sportive','Complétez chaque proposition avec le nom du sport et son article après faire.'],
+  },
   'a1-l17':{
     4:['Retrouver la destination du vol','Choisissez le pays d’arrivée avec en, au ou aux.'],
     7:['Où arrive cet avion ?','Complétez la phrase avec en, au ou aux et le pays de destination.'],

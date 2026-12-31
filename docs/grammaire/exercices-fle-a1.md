@@ -357,7 +357,13 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| Proposer une activité sportive | Choisir du, de la ou de l’ après faire | Le nom de l’activité détermine du, de la ou de l’. | Vous faites • marche rapide à midi. Comment nommer cette activité avec faire ?<br>→ Vous faites de la marche rapide à midi. |
+| Proposer une activité sportive | Présenter un sport avec faire du, de la ou de l’ | Le sport reste après faire avec du, de la ou de l’. Vérifiez le genre et la première lettre du nom du sport. | Au club • Tu fais • la planche à voile • avec ton cousin. Comment proposer ce sport avec faire ?<br>→ Tu fais de la planche à voile avec ton cousin. |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| Proposer une activité sportive | G04 · Au programme du club | Retrouvez le nom du sport avec du, de la ou de l’ après le verbe faire. |
+| Proposer une activité sportive | G07 · Quel sport pour ce rendez-vous ? | Reprenez le nom de l’activité avec le bon article. Aidez-vous du nom du sport. |
+| Proposer une activité sportive | G16 · Présenter son activité sportive | Complétez chaque proposition avec le nom du sport et son article après faire. |
 
 ### [A1.24 · On va voir ce spectacle ?](exercices-a1-par-sous-theme.md#a124)
 

@@ -204,7 +204,7 @@ test('Les fiches courtes gardent leurs anciennes sélections et renouvellent les
     for (const exercise of ['text','write']) {
       const page = { exerciseType:'fle-'+id+'-'+exercise }
       const draw = generateFle(page,35).items[0].flePage.encounter
-      assert.equal(draw.selection.grammarRevision,['a1-l11-2','a1-l12-1'].includes(id) || ['fle-a1-l10','fle-a1-l17','fle-a1-l21','fle-a1-l22','fle-a1-l24','fle-a2-l07','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
+      assert.equal(draw.selection.grammarRevision,['a1-l11-2','a1-l12-1','a1-l19-2'].includes(id) || ['fle-a1-l10','fle-a1-l17','fle-a1-l21','fle-a1-l22','fle-a1-l24','fle-a2-l07','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
       for (const row of draw.selection.rows) {
         assert.ok(!taken.has(row))
         taken.add(row)
@@ -712,12 +712,12 @@ test('Les cadrans · lire les deux aiguilles, conserver la réponse sur les troi
   }
 })
 
-test('Vols, restaurant, boutique, portrait, jours, cadrans et météo · conserver les tirages de la première révision et les couleurs des phrases',()=>{
+test('Sport, vols, restaurant, boutique, portrait, jours, cadrans et météo · conserver les tirages de la première révision et les couleurs des phrases',()=>{
   const {bankOf}=get('enchante/bank')
   const {situationBank}=get('grammaire/banks')
   const {grammarTokens}=get('entrainement/grammar-tokens')
   const patterns=get('entrainement/classes-grammaire.json')
-  for(const [unit,sheet] of [['a1-l17','a1-l17-1'],['a1-l11','a1-l11-2'],['a1-l10','a1-l10-1'],['meteo','a1-l24-1'],['portrait','a1-l21-1'],['dateInvitation','a1-l22-1'],['heureInvitation','a1-l22-2']]) {
+  for(const [unit,sheet] of [['a1-l19','a1-l19-2'],['a1-l17','a1-l17-1'],['a1-l11','a1-l11-2'],['a1-l10','a1-l10-1'],['meteo','a1-l24-1'],['portrait','a1-l21-1'],['dateInvitation','a1-l22-1'],['heureInvitation','a1-l22-2']]) {
     for(const revision of [1,2]) {
       const {cases}=situationBank(unit,revision)
       const fleSelection={grammarRevision:revision,rows:[4,1,6]}
@@ -821,7 +821,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   const {stepTitle}=get('dossier/parcours')
   const {exerciseTitle}=get('entrainement/titles')
   let count=0
-  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites']) {
+  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
     for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
@@ -847,7 +847,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,83)
+  assert.equal(count,86)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{
@@ -1175,6 +1175,58 @@ test('Vols, bagages et formalités · faire lire le bon sens du trajet sans part
         assert.ok(!panel.includes('fd-key'),c.id)
         assert.ok(key.includes('>'+c.answer+'</b>'),c.id)
       }
+    }
+  }
+})
+
+test('Banques de grammaire · séparer les formulations communes entre plusieurs sous-thèmes',()=>{
+  const series=[...situationBanks.values(),...get('grammaire/a1/lecons').shortSeries]
+  // Ce contrôle de proximité lexical complète les doublons exacts sans
+  // interdire deux activités sur le même sujet ou un mot de vocabulaire.
+  for(const champ of ['full','source','cue','prompt']) {
+    const dejaVu=new Map(),liens=new Map()
+    for(const {unit,cases} of series)for(const c of cases) {
+      const mots=c[champ].toLowerCase().match(/\p{L}+/gu).filter(m=>m.length>3)
+      if(mots.length<2)continue
+      const signature=mots.join(' ')
+      if(!dejaVu.has(signature))dejaVu.set(signature,new Set())
+      const autres=dejaVu.get(signature)
+      if(autres.has(unit))continue
+      for(const precedent of autres) {
+        const cle=precedent+' et '+unit
+        if (!liens.has(cle))liens.set(cle,[])
+        liens.get(cle).push(signature)
+      }
+      autres.add(unit)
+    }
+    for (const [cle,formes] of liens) assert.ok(formes.length<3,champ+' · '+cle+' · '+formes.join(' / '))
+  }
+})
+
+test('Sport · garder deux fiches indépendantes pour la conjugaison et le choix du partitif',()=>{
+  const {lessonSituations}=get('grammaire/banks')
+  const verbe=lessonSituations('fle-a1-l19-1')
+  const sport=lessonSituations('fle-a1-l19-2')
+  assert.equal(verbe.unit,'faireA1')
+  assert.equal(verbe.revision,1)
+  assert.equal(sport.revision,2)
+  assert.equal(sport,situationBanks.get('a1-l19'))
+  assert.equal(sport.cases.length,50)
+  assert.ok(new Set(sport.cases.map(c=>c.answer)).size>=45)
+  for(const c of sport.cases) {
+    assert.equal(c.answer,c.hint.replace(/^le /,'du ').replace(/^la /,'de la ').replace(/^l’/,'de l’'))
+    assert.ok(c.cue.includes(c.hint))
+    assert.ok(!verbe.cases.some(v=>v.full===c.full))
+  }
+  for(const id of [4,7,16]) {
+    const task={unit:sport.unit,revision:2,draw:13,chapter:{exercises:[]},quantity:50,hints:false,id}
+    const html=render(Grammar,task,false)
+    const key=render(Grammar,task,true)
+    for(const c of sport.cases) {
+      const panel=html.split('data-case="'+c.id+'"')[1].split('data-case=')[0]
+      assert.ok(panel.includes(c.hint),c.id)
+      assert.ok(!panel.includes('fd-key'),c.id)
+      assert.ok(key.includes('>'+c.answer+'</b>'),c.id)
     }
   }
 })

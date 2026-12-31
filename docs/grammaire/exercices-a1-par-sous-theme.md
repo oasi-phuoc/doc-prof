@@ -258,7 +258,7 @@
 
 | Sous-thème | Vocabulaire · départ | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Proposer une activité sportive | 15 mots<br>**19** · sauf V31, V32, V51 | 15 mots<br>**19** · sauf V31, V32, V51 | Choisir du, de la ou de l’ après faire · 50 situations<br>G11 · Il fait • aquagym à la piscine. (**Ajoutez du, de la ou de l’.**) → Il fait de l’aquagym à la piscine.<br>G12 · Nous faisons • curling sur la glace. (**Ajoutez du, de la ou de l’.**) → Nous faisons du curling sur la glace. |
+| Proposer une activité sportive | 15 mots<br>**19** · sauf V31, V32, V51 | 15 mots<br>**19** · sauf V31, V32, V51 | Présenter un sport avec faire du, de la ou de l’ · 50 situations<br>G11 · Le dimanche, nous faisons • la danse moderne • en famille. (**Mettez le sport après faire.**) → Le dimanche, nous faisons de la danse moderne en famille.<br>G12 · Les deux amies font • le vélo de course • sur la route du lac. (**Mettez le sport après faire.**) → Les deux amies font du vélo de course sur la route du lac. |
 
 ## A1.24
 
