@@ -50,7 +50,7 @@ function series(block:WorksheetBlock) {
   const id=face?.session?.tasks[0]?.id
   const min=face?.vocabularyBatch && id!==undefined
     ? face.options.training?.sequence ? ([7,9].includes(id)?2:1) : minimumQuestions(id)
-    : face?.options.greeting==='relier' || face?.options.pronoun==='relier' ? 2 : 1
+    : face?.options.greeting==='relier' || face?.options.possessive==='relier' || face?.options.pronoun==='relier' ? 2 : 1
   const encounter=page?.encounter
   const skill=encounter?.skill
   const oralOrWritten=skill==='CE' || skill==='CO' ? encounter?.selection[skill]?.length : undefined

@@ -19,6 +19,12 @@ import './questions.css'
 function preview(bank:Practice,values:string[],index:number) {
   if(bank.preview)return bank.preview(values,index)
   const [start,verb,rest]=values
+  if(bank.key.startsWith('possessifs/')){
+    if(bank.key.includes('/choix/'))return start.replace('…','('+values.slice(1,4).join(' / ')+')')
+    if(bank.key.includes('/classer/') || bank.key.includes('/tableau/')) return values.join(' · ')
+    if(bank.key.includes('/intrus/'))return values.slice(0,4).join(' – ')
+    return values.slice(0,-1).join(' · ')
+  }
   if(bank.fields[0]==='Sujet')return [start,bank.fields[1]==='Verbe'?verb:'…',rest].join(' ')
   if(bank.key==='origins')return start+' … '+rest
   if(bank.key==='subjects')return start+' · … '+verb

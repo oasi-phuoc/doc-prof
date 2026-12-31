@@ -218,6 +218,12 @@ for (const [level,count,wordsCount] of [['a1',84,1273],['a2',55,830]]) test(leve
     if (unit==='nationalites'||unit==='metiers') {
       assert.equal(grammar.length,0,unit)
       assert.equal(menu.items.filter(i=>i.options?.accordA1).length,unit==='metiers'?9:7,unit)
+    } else if(unit==='parente'){
+      assert.deepEqual(grammar.map(i=>i.id),[10,11,15,16].map(id=>'grammaire-'+id))
+      assert.equal(menu.items.filter(i=>i.options?.pronoun).length,Object.keys(get('fle/grammaire/pronoms-possessifs').pronounModes).length)
+    } else if(unit==='a1-l02'){
+      assert.deepEqual(grammar.map(i=>i.id),['grammaire-6'])
+      assert.equal(menu.items.filter(i=>i.options?.possessive).length,20)
     } else {
       assert.equal(new Set(grammar.map(i=>i.stage)).size,unit==='identite'?1:10,unit)
       assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),unit==='identite'?[2,4,1,3,7]:Array.from({length:16},(_,i)=>i+1),unit)
@@ -546,7 +552,8 @@ test('A1 et A2 · le dossier proposé commence par les objectifs puis les cartes
     assert.ok(words.every(w=>w.image),unit)
     assert.ok(items.every(item=>item.category==='Communication' || unitFor(item.supplement ? dossierActivity(topic,item.id) : item.type)===unit),unit)
     const contexts = items.filter(item=>item.options?.context)
-    assert.ok(contexts.length && contexts.every(item=>!initial.has(item.id)),unit)
+    if(unit==='a1-l02'||unit==='parente')assert.equal(contexts.length,0)
+    else assert.ok(contexts.length && contexts.every(item=>!initial.has(item.id)),unit)
     const grammar = items.filter(item=>item.options?.part==='grammaire' && !item.options.context)
     assert.equal(initial.has('grammaire-17'),false)
     assert.ok(initial.has('vocabulaire-50'))

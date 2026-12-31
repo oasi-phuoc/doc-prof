@@ -1,3 +1,4 @@
+import { matchingSets, storyTitles } from '../grammaire/possessifs'
 import { accordRange, paired } from '../grammaire/accords-a1'
 import { originRange } from '../grammaire/origine'
 import { lexiconOrder } from './worksheet'
@@ -379,6 +380,18 @@ export function Reglages({ lesson, unit, options, update, peer, picker }: {
       </SelectBox>
     </div></ContentFields>
   }
+  if (options.possessive==='relier') return <ContentFields>
+    <div className="fd-editor"><SelectBox label="Groupes à relier" value={String(Math.abs(options.draw??0)%matchingSets.length)}
+      onChange={v=>update({...options,draw:Number(v),practice:undefined})}>
+      {matchingSets.map(([first,second],i)=><option key={i} value={i}>{i+1} · {first.answer}, {second.answer}…</option>)}
+    </SelectBox></div>
+  </ContentFields>
+  if (options.possessive) return options.possessive==='texte' ? <ContentFields>
+    <div className="fd-editor"><SelectBox label="Texte à compléter" value={String(Math.abs(options.draw??0)%storyTitles.length)}
+      onChange={v=>update({...options,draw:Number(v)})}>
+      {storyTitles.map((title,i)=><option key={i} value={i}>{i+1} · {title}</option>)}
+    </SelectBox></div>
+  </ContentFields> : null
   if (options.accordA1) {
     const {max,value}=accordRange(options.accordA1,options.practiceQuantity)
     return <div className="fd-editor"><SelectBox label={paired(options.accordA1)?'Questions par exercice':'Nombre de questions'} value={String(value)}

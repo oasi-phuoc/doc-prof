@@ -1,3 +1,4 @@
+import { possessivePractice } from '../grammaire/possessifs'
 import { sceneRevisionFor } from '../co/scene-revision'
 import { renewContext } from '../grammaire/contextes'
 import { listeningOrder } from '../co/media'
@@ -63,6 +64,10 @@ export function dossierSteps(lesson: Course, unit: string, options: Options) {
     const total=pronounPractice(options.pronoun,options.draw,options.practiceQuantity).pool.defaults!.length
     return [{part:'grammaire',index:0,count:1,grammarBatch:{offset:0,length:total,total}} as Step]
   }
+  if(options.possessive){
+    const total=options.possessive==='texte'?1:possessivePractice(options.possessive,options).pool.defaults!.length
+    return [{part:'grammaire',index:0,count:1,grammarBatch:{offset:0,length:total,total}} as Step]
+  }
   if (options.treeReading) {
     const words=options.words ?? vocabulary(lesson,unit)
     const available=treeQuestions(unit,words,options.treeReading,options.familyIndex).length
@@ -108,7 +113,7 @@ export function dossierSteps(lesson: Course, unit: string, options: Options) {
   })
   // Un seul onglet et une seule sélection pour les deux feuilles de théorie,
   // y compris quand l’ancienne fiche mémorise seulement l’étape de départ.
-  const expanded = unit==='nationalites' || unit==='metiers'
+  const expanded = unit==='nationalites' || unit==='metiers' || unit==='a1-l02'
     ? source.flatMap(step=>step.part==='theorie' ? [0,1].map(index=>({...step,index,count:2})) : [step])
     : source
   // L’arbre et les cartes explicatives suivent le premier lot de mots.
@@ -289,6 +294,7 @@ export function redrawDossier(options: Options, seed: number, trackCount: number
     return {...options,practice:{...options.practice,ids:next}}
   }
   const single = options.training?.subject!=='vocabulaire' && !options.step && target?.startsWith('fle:') ? target.slice(4) : undefined
+  if(options.possessive || options.treeReading) return {...options,draw:(options.draw??0)+1,draws:undefined}
   if(options.coMode==='document'){
     const available=listeningOrder(unit,options.track)
     const track=available[1+Math.abs(seed)%Math.max(1,available.length-1)] ?? available[0]

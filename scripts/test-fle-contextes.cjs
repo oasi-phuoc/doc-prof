@@ -34,7 +34,7 @@ const faceOf=page=>generateFle(page,0).items[0].flePage.dossier
 const render=(face,correction=false)=>renderToStaticMarkup(createElement(ContextSheet,{face,correction}))
 const cases=html=>Array.from(html.matchAll(/data-case="([^"]+)"/g),m=>m[1])
 
-test('A1 à B1 · 191 objectifs indépendants dans les 155 sous-thèmes et leçons',()=>{
+test('A1 à B1 · 189 objectifs indépendants dans les 153 sous-thèmes et leçons',()=>{
   const seen=new Set(),banks=new Set(),prompts=new Set()
   const totals={}
   for(const {id:topic} of fleTopics) {
@@ -42,6 +42,11 @@ test('A1 à B1 · 191 objectifs indépendants dans les 155 sous-thèmes et leço
     for(const [unit] of unitTitles(topic)??[['']]) {
       const {domain,activity,contexts,initial,make}=lesson(topic,unit)
       const expected=goals.filter(g=>g.unit===(unit||topic))
+      if(unit==='a1-l02'||unit==='parente'){
+        assert.deepEqual(contexts,[])
+        assert.equal(expected[0].id,unit==='parente'?'G013':'G012')
+        continue
+      }
       assert.ok(expected.length,unit||topic)
       assert.deepEqual(contexts.map(x=>x.options.context),expected.map(g=>g.id))
       assert.ok(contexts.every(x=>x.category==='Grammaire' && !initial.has(x.id)))
@@ -85,10 +90,10 @@ test('A1 à B1 · 191 objectifs indépendants dans les 155 sous-thèmes et leço
       }
     }
   }
-  assert.deepEqual(totals,{'fle-a1':103,'fle-a2':66,'fle-b1':22})
-  assert.equal(seen.size,155)
-  assert.equal(banks.size,191)
-  assert.equal(prompts.size,382+Object.values(variantes).flat().length)
+  assert.deepEqual(totals,{'fle-a1':101,'fle-a2':66,'fle-b1':22})
+  assert.equal(seen.size,153)
+  assert.equal(banks.size,189)
+  assert.equal(prompts.size,378+Object.values(variantes).flat().length-variantes.G012.length-variantes.G013.length)
 })
 
 test('B1 · la bibliothèque propose des renvois aux 22 séries, sans recopier les banques',()=>{

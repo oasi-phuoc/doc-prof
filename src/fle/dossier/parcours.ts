@@ -1,3 +1,4 @@
+import { formats as possessiveFormats, type Possessive } from '../grammaire/possessifs'
 import { accordMenu, accordTitle, type AccordMode } from '../grammaire/accords-a1'
 import { contextTitle } from '../grammaire/contextes'
 import { notions } from '../theorie'
@@ -39,6 +40,7 @@ export type Options = {
   accordA1?: AccordMode
   grammarNotion?:Notion
   pronoun?:PronounMode
+  possessive?:Possessive
   treeReading?:TreeReading
   familyIndex?:number
   context?: string
@@ -80,6 +82,7 @@ export function stepTitle(step: Step & {options?:Options,unit?:string}) {
   if (step.part==='lexique' && step.unit && !step.tree && step.options?.view!=='explanation' &&
       (hasFamilyTree(step.unit) || step.unit==='etatCivil')) return 'Vocabulaire · ' + chapter(step.unit)?.title
   if (step.options?.pronoun) return pronounModes[step.options.pronoun][0]
+  if (step.options?.possessive) return possessiveFormats[step.options.possessive][0]
   if (step.options?.treeReading) return treeTitles[step.options.treeReading]
   if (step.part==='grammaire' && step.unit && step.options?.grammarNotion) {
     const title=notionFor(step.unit,step.options.grammarNotion)?.[1]

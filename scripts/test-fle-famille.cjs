@@ -15,7 +15,7 @@ const { fleExerciseChoices, selectedFlePages, selectionFor, theoryFor } = get('c
 
 const expected = {
   'a1-l02': [
-    ['mon', 'Mon, ma et mes', 'mon amie'],
+    ['mon', 'Les déterminants possessifs', 'mon amie'],
   ],
   etatCivil: [
     ['ton', 'Ton, ta et tes', 'Tes parents sont mariés ?'],
@@ -56,9 +56,15 @@ for (const [unit,lessons] of Object.entries(expected)) test('A1.2 · '+unit+' ·
     assert.equal(selection.length,1)
     assert.equal(selectionFor('fle-a1',JSON.parse(JSON.stringify(selection[0]))).current.id,theories[i].id)
     const sheets = faces(selection)
-    assert.equal(sheets.length,1)
+    assert.equal(sheets.length,unit==='a1-l02'?2:1)
+    if(unit==='a1-l02'){
+      const html=render(sheets[1])
+      for(const det of get('fle/grammaire/possessifs').forms.flatMap(f=>f.slice(1)))
+        assert.ok(html.includes('<b>'+det+'</b>'),det)
+      assert.ok(html.includes('h muet'))
+    }
     const [face] = sheets
-    assert.deepEqual([face.unit,face.notion,face.index,face.count],[unit,name,0,1])
+    assert.deepEqual([face.unit,face.notion,face.index,face.count],[unit,name,0,sheets.length])
     assert.equal(stepTitle(face),title)
     const html = render(face)
     assert.equal(render(face,true),html)
@@ -72,9 +78,9 @@ for (const [unit,lessons] of Object.entries(expected)) test('A1.2 · '+unit+' ·
   }
 
   const selected = faces(generate([...theories].reverse()))
-  assert.deepEqual(selected.map(face=>face.notion),[...names].reverse())
+  assert.deepEqual(selected.filter(f=>!f.index).map(face=>face.notion),[...names].reverse())
   const full = dossierPages(block,activity.lesson,unit).filter(p=>p.fleDossier.part==='theorie')
-  assert.deepEqual(faces(full).map(face=>face.notion),names)
+  assert.deepEqual(faces(full).filter(f=>!f.index).map(face=>face.notion),names)
   assert.equal(new Set(full.map(page=>stepId(page.fleDossier.step))).size,lessons.length)
   const legacy = {...block,fleDossier:{part:'theorie',step:{part:'theorie',index:0,count:1}}}
   assert.equal(selectionFor('fle-a1',legacy).current.id,'theorie')
@@ -360,6 +366,50 @@ for(const [unit,lessons] of Object.entries(expected)) {
     const {familyGrammarBanks}=get('fle/grammaire/famille')
     const exercises=items.filter(i=>i.options?.grammarNotion)
     const formats=exercises.filter(i=>i.options.training)
+    if(unit==='a1-l02') {
+      assert.deepEqual(formats.map(i=>i.id),['grammaire-6'])
+      const {modes,possessivePractice,story,storyTitles,matchingSets}=get('fle/grammaire/possessifs')
+      const choices=exercises.filter(i=>i.options.possessive)
+      assert.deepEqual(choices.map(i=>i.options.possessive),modes)
+      assert.equal(exercises.length,21)
+      assert.equal(new Set(matchingSets.flat().map(r=>r.answer)).size,60)
+      assert.equal(storyTitles.length,10)
+      assert.equal(new Set(storyTitles.map((_,i)=>story(i).join(' '))).size,10)
+      for(const item of choices){
+        const mode=item.options.possessive
+        const pages=generate([item])
+        assert.equal(pages.length,1,mode)
+        assert.equal(selectionFor('fle-a1',pages[0]).current.id,item.id)
+        assert.equal(theoryFor(items,item).options.step.notion,'mon',mode)
+        const [face]=faces(pages)
+        const student=render(face),answer=render(face,true)
+        assert.ok(student.includes('data-kind="'+mode+'"'),mode)
+        assert.ok(!student.includes('fd-key') && answer.includes('fd-key'),mode)
+        assert.ok(!/undefined|NaN|filss|\[object Object\]|\{\w+\}/.test(student+answer),mode)
+        if(mode==='texte')continue
+        const bank=possessivePractice(mode,face.options)
+        const rows=bank.select()
+        assert.equal(face.grammarBatch.total,bank.pool.defaults.length,mode)
+        if(!['relier','classer','tableau'].includes(mode))assert.ok(rows.length>=50,mode)
+        if(mode==='classer')assert.ok(new Set(rows.flatMap(r=>r.columns)).size>=50)
+        if(mode==='choix'){
+          assert.deepEqual(rows[0].choices,['mon','ma','mes'])
+          assert.equal(rows[0].prompt,'Sur la photo, on voit … mère.')
+          assert.equal(rows[0].answer,'ma')
+        }
+        const last=rows.length-1
+        assert.equal(bank.select({key:bank.pool.key,ids:[last]})[0],rows[last])
+        for(const r of rows){
+          assert.ok(r.prompt && r.answer && !/filss|undefined/.test(JSON.stringify(r)),mode)
+          if(r.image)assert.ok(existsSync(root+'/public'+r.image),r.image)
+          if(mode==='choix'){
+            assert.equal(new Set(r.choices).size,3)
+            assert.ok(r.choices.includes(r.answer))
+          }
+        }
+      }
+      return
+    }
     if(unit==='parente'){
       const {pronounModes,pronouns}=get('fle/grammaire/pronoms-possessifs')
       const {pronounPractice}=get('fle/grammaire/exercices-pronoms')

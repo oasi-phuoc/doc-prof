@@ -1,3 +1,4 @@
+import { formats, modes } from './grammaire/possessifs'
 import { sceneRevisionFor } from './co/scene-revision'
 import { grammarUnit } from './grammaire/questions'
 import { contextsFor } from './grammaire/contextes'
@@ -237,6 +238,11 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
         continue
       }
       const id=grammarNotion===notionFor(unit)?.[0] ? 'grammaire' : 'grammaire-'+grammarNotion
+      if(unit==='a1-l02'){
+        for(const possessive of modes) add(possessive==='phrases'?id:'possessif-'+possessive,
+          formats[possessive][0],'Grammaire',section,{part:'grammaire',grammarNotion,possessive})
+        continue
+      }
       add(id,unit==='parente' ? grammarNotion==='lien'?'Relier deux noms':'Présenter une ou plusieurs personnes'
         :'Choisir, transformer et écrire','Grammaire',section,{part:'grammaire',grammarNotion,...grammarVersion(unit)})
     }
@@ -263,7 +269,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
       const tasks=catalogue(subject).flatMap(stage=>stage.titles.map(({id})=>({stage,id})))
       if (grammar && unit==='identite') tasks.sort((a,b)=>identityOrder.indexOf(a.id)-identityOrder.indexOf(b.id))
       for (const { stage,id } of tasks) {
-        if (core.has(id) || !available.has(id)) continue
+        if (core.has(id) || !available.has(id) || grammar && unit==='a1-l02' && id!==6) continue
         const saved=block.fleDossier
         const target=grammar && notions && (saved?.training?.subject==='grammaire' && saved.training.ids?.[0]===id && saved.grammarNotion
           ? notionFor(unit,saved.grammarNotion) : practiceNotion(unit,id))
@@ -280,7 +286,8 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   // Dans l’éditeur de mots, proposer d’abord le lexique et ses définitions.
   const rank = (item:FleOption) => item.options?.treeReading ? 3 : item.category==='Grammaire' && (unit==='a1-l02' || unit==='parente') ? 4 : item.options?.view === 'lexique' ? 0 : item.explanation ? 1 : 2
   // Les anciens formats restent lisibles dans les documents déjà enregistrés.
-  return items.filter(i=>!lessons.length || i.options || !(i.id.endsWith('-theory') || i.id.endsWith('-theorie')))
+  return items.filter(i=>unit!=='a1-l02' || i.category!=='Grammaire' || i.options)
+    .filter(i=>!lessons.length || i.options || !(i.id.endsWith('-theory') || i.id.endsWith('-theorie')))
     .filter(i=>lesson.level !== 'A1' || i.category !== 'Vocabulaire' ||
     i.section === pages || i.options?.treeReading || i.options?.training?.sequence === 'a1').sort((a,b) => rank(a)-rank(b))
 }
@@ -288,6 +295,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
 function activeChoice(items:FleOption[], block:ExerciseBlock) {
   const d = block.fleDossier
   if (d?.pronoun) return items.find(item=>item.options?.pronoun===d.pronoun)
+  if (d?.possessive) return items.find(item=>item.options?.possessive===d.possessive)
   if (d?.grammarNotion && !d.training) return items.find(item=>item.options?.grammarNotion===d.grammarNotion && !item.options?.training)
   if (d?.treeReading) return items.find(item=>item.options?.treeReading===d.treeReading)
   if (d?.context) return items.find(item=>item.options?.context===d.context)
@@ -366,6 +374,8 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
     for (const objective of contextsFor(unit || topic)) {
       // G013 entraîne les déterminants. Garder la lecture des anciennes fiches.
       if (unit==='parente' && objective.id==='G013' && block.fleDossier?.context!==objective.id) continue
+      // La nouvelle progression remplace aussi l’ancienne série « Mon, ma et mes ».
+      if (objective.id==='G012' && block.fleDossier?.context!=='G012') continue
       items.push({
         id:'contexte-'+objective.id, type:anchor, category:'Grammaire', section:'Grammaire en contexte',
         label:objective.title, options:{part:'grammaire',context:objective.id},

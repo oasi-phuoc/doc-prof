@@ -1,3 +1,5 @@
+import { Possessifs } from '../grammaire/Possessifs'
+import { PossessiveReference } from './FamilyGrammar'
 import { notions } from '../theorie'
 import { NotionPage } from '../theorie/NotionPage'
 import { AnswerBox } from '@/fle/AnswerBox'
@@ -95,6 +97,8 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
     </article>
   }
   if(options.pronoun) return frame(<PronomsPossessifs mode={options.pronoun} face={face} correction={correction}/>)
+  if(options.possessive)return frame(<Possessifs face={face} correction={correction}/>)
+  if(unit==='a1-l02' && part==='theorie' && index===1)return frame(<PossessiveReference/>)
   if(options.treeReading) return frame(<TreeExercise face={face} words={words} correction={correction}/>)
   if(part==='theorie' && face.notion) {
     const page=notions(unit,face.notion).find(n=>n.id===face.notion)

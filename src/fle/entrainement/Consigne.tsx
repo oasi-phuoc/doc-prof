@@ -1,7 +1,7 @@
 // Mettre en évidence chaque action de la consigne, y compris après « et ».
 const actions = new Set((
   'accordez ajoutez associez barrez cachez choisissez classez cochez comparez complétez corrigez dites écoutez écrivez ' +
-  'entourez expliquez faites jouez lisez numérotez observez passez recopiez réécrivez regardez reliez remettez remplacez ' +
+  'entourez expliquez faites identifiez jouez lisez numérotez observez passez recopiez réécrivez regardez reliez remettez remplacez ' +
   'répétez répondez retrouvez séparez soulignez transformez trouvez utilisez'
 ).split(' '))
 

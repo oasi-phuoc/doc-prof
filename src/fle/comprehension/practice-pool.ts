@@ -1,6 +1,7 @@
 import { pronounPractice } from '../grammaire/exercices-pronoms'
 import { familyGrammarBanks } from '../grammaire/famille'
 import { notionFor } from '../dossier/notions'
+import { possessivePractice } from '../grammaire/possessifs'
 import { treePractice } from '../dossier/tree-reading'
 import { contextPractice } from '../grammaire/contextes'
 import { oralPractice,writtenPractice } from '../scenarios/production-practice'
@@ -21,6 +22,7 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
   const count=training?.quantity??practiceQuantity
   const id=face.session?.tasks[0]?.id??training?.ids?.[0]??0
   if(options.pronoun)return pronounPractice(options.pronoun,draw,count).pool
+  if(options.possessive)return options.possessive==='texte'?undefined:possessivePractice(options.possessive,options).pool
   if(options.treeReading && lesson!=='B1')return treePractice(unit,options.words ?? vocabulary(lesson,unit),options).pool
   if(options.scenario!=null) {
     if(face.part==='PE')return writtenPractice(face).pool

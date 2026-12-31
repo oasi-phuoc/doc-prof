@@ -31,7 +31,7 @@
 .fd-family-tree.ft-exercise .ft-generation img { width:17mm; height:17mm; }
 .ft-exercise .ft-diagram svg { height:6mm; }
 .ft-exercise .ft-diagram { margin:0; padding-bottom:25px; }
-.fle-dossier .ft-exercise > .fd-word-choices { margin-bottom:25px; }
+.fle-activity .fd-family-tree.ft-exercise > .fd-word-choices { padding-bottom:25px; }
 .ft-exercise > .ft-baby { padding-bottom:12px; }
 .ft-exercise ol { display:grid; gap:var(--fle-question-padding,25px); margin:0; padding:0; }
 .ft-exercise li { display:grid; grid-template-columns:8mm 1fr; align-items:baseline; gap:2mm; min-height:9mm; }

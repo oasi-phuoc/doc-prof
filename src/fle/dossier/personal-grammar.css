@@ -8,6 +8,8 @@
 .fg-lesson .fg-scene p + p { margin-top:1mm; }
 .fle-dossier .fg-lesson .fg-forms { font-size:inherit; table-layout:fixed; }
 .fle-dossier .fg-lesson .fg-forms :is(td,th) { text-align:left; width:50%; padding:2.4mm 3mm; }
+.fle-dossier .fg-lesson[data-notion="determinants"] { gap:3mm; }
+.fle-dossier .fg-lesson[data-notion="determinants"] .fg-forms :is(th,td) { width:25%; padding:1.6mm 2mm; }
 .fg-lesson .fg-forms thead { background:var(--fd-soft); color:var(--fle-ink); }
 .fg-lesson .fg-forms tbody th { font-weight:400; }
 .fg-lesson .fg-forms td { border-left:.3mm solid #c8ced4; }

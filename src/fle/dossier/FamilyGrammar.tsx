@@ -1,4 +1,5 @@
 import { persons, pronouns } from '../grammaire/pronoms-possessifs'
+import { forms } from '../grammaire/possessifs'
 import { guestImage, scenes } from '../vocabulaire/famille-cartes'
 import { Change, Forms, Remember, Scene } from './TheorySections'
 import type { Notion } from './notions'
@@ -218,5 +219,29 @@ export function FamilyGrammar({notion,title}:{notion:Notion,title:string}) {
   return <div className="fg-lesson" data-page="1" data-notion={notion}>
     <h2>{title}</h2>
     <Lesson/>
+  </div>
+}
+
+export function PossessiveReference(){
+  return <div className="fg-lesson" data-page="2" data-notion="determinants">
+    <h2>Les six personnes</h2>
+    <Scene src={scenes.siblings} alt="Léo, Mila et Inès ensemble.">
+      <p>Mila dit « Voici <b>mon</b> frère. »</p>
+      <p>Inès dit « C’est aussi <b>mon</b> frère. »</p>
+      <p>Les deux sœurs disent « C’est <b>notre</b> frère. »</p>
+    </Scene>
+    <section><h3>Qui parle ? De qui parle-t-on ?</h3>
+      <table className="fg-forms"><thead><tr><th>Personne</th><th>Masculin</th><th>Féminin</th><th>Pluriel</th></tr></thead>
+        <tbody>{forms.map(([person,m,f,p])=><tr key={person}>
+          <th scope="row">{person}</th><td><b>{m}</b> père</td><td><b>{f}</b> mère</td><td><b>{p}</b> parents</td>
+        </tr>)}</tbody>
+      </table>
+    </section>
+    <Change title="Je regarde le nom qui suit." rule="Le nom « sœur » est féminin. On dit « sa sœur »." rows={[
+      ['Léo présente Inès.',<>C’est <b>sa</b> sœur.</>],
+      ['Mila présente Inès.',<>C’est <b>sa</b> sœur.</>],
+      ['Léo et Mila présentent Inès.',<>Voici <b>notre</b> sœur.</>],
+    ]}/>
+    <Remember>Devant une voyelle ou un h muet, je dis <b>mon</b> amie, <b>ton</b> école, <b>son</b> histoire.</Remember>
   </div>
 }

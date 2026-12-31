@@ -28,7 +28,7 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
     ...initial, words, track:initial.coMode!==before?.coMode ? undefined : before?.track, advanced:before?.advanced,
     ...((initial.pronoun || initial.accordA1 || initial.origin || initial.etre || initial.greeting || initial.coMode) && {draw:randomSeed()}),
     ...(initial.context && initial.context===before?.context && {practice:before.practice,practiceQuantity:before.practiceQuantity,draw:before.draw}),
-    ...(initial.part==='grammaire' && !initial.context && !before?.context && !initial.training && initial.pronoun===before?.pronoun && initial.greeting===before?.greeting && initial.accordA1===before?.accordA1 && initial.origin===before?.origin && initial.etre===before?.etre && {practiceQuantity:before?.practiceQuantity}),
+    ...(initial.part==='grammaire' && !initial.context && !before?.context && !initial.training && initial.possessive===before?.possessive && initial.pronoun===before?.pronoun && initial.greeting===before?.greeting && initial.accordA1===before?.accordA1 && initial.origin===before?.origin && initial.etre===before?.etre && {practiceQuantity:before?.practiceQuantity}),
     questions: before?.part === initial.part && before.coMode===initial.coMode ? before.questions : undefined,
     ...(initial.scenario != null && {scenario:initial.poMode==='scenes' ? (before?.poMode ? before.scenario ?? 0 : 0) :
       initial.part === 'CO' ? before?.track ?? 0 :
@@ -136,6 +136,10 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     }
     const training = patch.fleDossier?.training
     if (patch.fleDossier?.grammarRevision) patch.fleDossier.draw = grammarDraw
+    if (patch.fleDossier?.possessive) {
+      patch.fleDossier.draw=patch.fleDossier.possessive==='tableau'?0:randomSeed()
+      patch.fleDossier.practiceQuantity=quantity
+    }
     if (patch.fleDossier?.treeReading) {
       patch.fleDossier.draw=randomSeed()
       patch.fleDossier.practiceQuantity=quantity
@@ -191,9 +195,9 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     const options:Options = {...patch.fleDossier, group:randomSeed(),
       track:track ?? patch.fleDossier.track, advanced:advanced ?? patch.fleDossier.advanced}
     // Un onglet par activité, avec toutes ses feuilles et un tirage commun.
-    if (options.part==='theorie' && (menu.unit==='nationalites' || menu.unit==='metiers'))
+    if (options.part==='theorie' && (menu.unit==='a1-l02' || menu.unit==='nationalites' || menu.unit==='metiers'))
       return [{...config,fleDossier:options}]
-    if (options.pronoun || options.treeReading || options.context || options.accordA1 || options.origin || options.etre || options.greeting || options.fide || training?.subject==='vocabulaire' || options.view==='explanation' || options.view==='lexique')
+    if (options.possessive || options.pronoun || options.treeReading || options.context || options.accordA1 || options.origin || options.etre || options.greeting || options.fide || training?.subject==='vocabulaire' || options.view==='explanation' || options.view==='lexique')
       return [{...config,fleDossier:options}]
     return dossierSteps(activity.lesson,unitFor(activity),options).filter(step=>!step.cardSide).map(step=>({
       ...config, fleDossier:{...options,step},
