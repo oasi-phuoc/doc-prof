@@ -143,7 +143,7 @@ for (const [unit,[labels,optional]] of Object.entries(familyLists)) test('A1.2 �
     assert.ok(faces.every(f=>f.count===3))
     assert.equal(stepTitle(faces[2]),'Vocabulaire · Les liens de famille')
     const roles=render(faces[2])
-    const speakers=unit==='parente' ? ['jean','claire','paul','emma'] : ['nina','leo','mila','jean']
+    const speakers=unit==='parente' ? ['jean','claire','emma','paul'] : ['nina','leo','mila','jean']
     assert.deepEqual([...roles.matchAll(/data-speaker="([^"]+)"/g)].map(m=>m[1]),speakers)
     const cards=roles.match(/<section class="ft-voice"[\s\S]*?<\/section>/g)
     assert.equal(cards.length,speakers.length)
@@ -166,26 +166,52 @@ for (const [unit,[labels,optional]] of Object.entries(familyLists)) test('A1.2 �
       const image=familyPicture(unit,card)
       assert.ok(image,card.word)
       assert.equal(familyPicture(unit,{...card,image:'/mon-portrait.webp'}),undefined)
-      const view=[image.people.join(','),image.cue].join('-')
+      assert.ok(existsSync(root+'/public'+image.src),image.src)
+      const view=[image.src,image.cue].join('-')
       assert.ok(!views.has(view),'Deux réponses possibles pour '+view)
       views.add(view)
       for (const id of image.people) assert.ok(existsSync(root+'/public'+member(id)[1]),id)
     }
+    const groups=unit==='parente'
+      ? ['une belle-famille','un parrain','une marraine']
+      : ['des parents','une famille','des grands-parents','des petits-enfants']
+    const sources=groups.map(label=>{
+      const figure=figures[labels.indexOf(label)]
+      assert.equal((figure.match(/<img /g)??[]).length,1,label)
+      const src=figure.match(/src="([^"]+)"/)[1]
+      assert.equal(src,words[labels.indexOf(label)].image)
+      assert.match(src,/\/famille\/groupe-[a-z-]+\.png$/)
+      return src
+    })
+    assert.equal(new Set(sources).size,groups.length)
+    const picture=word=>familyPicture(unit,words.find(w=>w.word===word))
     if(unit==='parente') {
       assert.deepEqual(people('un neveu'),['leo'])
       assert.deepEqual(people('une nièce'),['mila'])
       assert.deepEqual(people('un gendre'),['paul'])
       assert.deepEqual(people('une belle-fille'),['emma'])
-      assert.deepEqual(people('un parrain'),['paul','petite'])
-      assert.deepEqual(people('une marraine'),['emma','petite'])
-      assert.match(roles,/Claire.*Mère de Paul.*Emma est ma <b>belle-fille/)
-      assert.match(roles,/Jean.*Père d’Emma.*Paul est mon <b>gendre/)
-      assert.match(roles,/Paul.*ma <b>belle-famille.*Emma.*mon <b>neveu/)
+      assert.deepEqual(picture('le parrain').people,['paul','mila'])
+      assert.deepEqual(picture('la marraine').people,['emma','mila'])
+      const previous={word:'la marraine',image:'/lib/images/vocabulaire/famille-personnes/femme.webp'}
+      assert.deepEqual(familyPicture(unit,previous),picture('la marraine'))
+      assert.equal(picture('le gendre').cue,'Pour Claire')
+      assert.equal(picture('la belle-fille').cue,'Pour Jean')
+      assert.match(tree,/mère d’Emma.*data-person="nina".*data-person="paul".*data-person="emma"/)
+      assert.match(cards[0],/Jean.*Père de Paul.*Paul est mon <b>fils.*Emma est ma <b>belle-fille/)
+      assert.match(cards[1],/Claire.*Mère d’Emma.*Emma est ma <b>fille.*Paul est mon <b>gendre/)
+      assert.match(cards[2],/Emma.*La famille de Paul est ma <b>belle-famille.*Nina est ma <b>belle-sœur/)
+      assert.match(cards[3],/Paul.*Frère de Nina.*Marc est mon <b>beau-frère.*Léo est mon <b>neveu/)
     } else {
       for (const label of ['un fils','un frère','un petit-fils']) assert.deepEqual(people(label),['leo'])
-      for (const label of ['une fille','une petite-fille']) assert.deepEqual(people(label),['mila'])
+      for (const label of ['une fille','une sœur']) assert.deepEqual(people(label),['ines'])
+      assert.equal(picture('la fille').src,picture('la sœur').src)
+      const previous={word:'la fille',image:'/lib/images/grammaire/fle/famille/mila.webp'}
+      assert.deepEqual(familyPicture(unit,previous),picture('la fille'))
+      assert.equal(picture('la fille').cue,'Pour Nina')
+      assert.equal(picture('la sœur').cue,'Pour Mila')
+      assert.deepEqual(people('une petite-fille'),['mila'])
       assert.deepEqual(people('un enfant'),['enfant'])
-      assert.deepEqual(people('des petits-enfants'),['leo','mila','ines'])
+      assert.deepEqual(picture('les petits-enfants').people,['leo','mila','ines'])
       assert.equal(member('enfant')[1],member('mila')[1])
       assert.doesNotMatch(html,/enfant-duo/)
       assert.match(roles,/Nina.*Léo est mon <b>fils.*Jean.*Léo est mon <b>petit-fils/)
@@ -258,6 +284,15 @@ for(const [unit,lessons] of Object.entries(expected)) {
 
   test('A1.2 · '+unit+' · arbre et corrigé suivent les cartes',()=>{
     const {treeQuestions}=get('fle/dossier/tree-reading')
+    if(unit==='parente') {
+      const byWord=new Map(treeQuestions(unit,all,'names').map(row=>[row.word,row]))
+      assert.equal(byWord.get('le beau-frère').answer,'Paul')
+      assert.match(byWord.get('le beau-frère').prompt,/de Marc/)
+      assert.equal(byWord.get('la belle-sœur').answer,'Nina')
+      assert.match(byWord.get('la belle-sœur').prompt,/d’Emma/)
+      assert.equal(byWord.get('le gendre').answer,'Marc')
+      assert.equal(byWord.get('la belle-fille').answer,'Emma')
+    }
     const trees=items.filter(t=>t.options?.treeReading)
     assert.equal(trees.length,unit==='etatCivil'?0:2)
     for(const tree of trees) {

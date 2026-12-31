@@ -203,7 +203,7 @@ function Lien() {
       <p>Mila est la nièce <b>d’</b>Emma.</p>
     </Scene>
     <Forms head={['La question', 'Le lien de famille']} rows={[
-      ['La sœur de qui ?', <>Emma est la sœur <b>de</b> Nina.</>],
+      ['La sœur de qui ?', <>Nina est la sœur <b>de</b> Paul.</>],
       ['La mère de qui ?', <>Emma est la mère <b>d’</b>Eva.</>],
       ['Le fils de qui ?', <>Ali est le fils <b>d’</b>Emma.</>],
       ['La cousine de qui ?', <>Eva est la cousine <b>de</b> Mila.</>],

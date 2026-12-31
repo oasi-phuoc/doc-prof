@@ -55,10 +55,10 @@ export const objectImage = (word: ObjectWord) => objects[word][0] + '.webp'
 
 // Les cartes imprimées et les QCM utilisent le même fichier pour chaque groupe.
 export const scenes = {
-  parents: local + 'parents.webp',
-  grandparents: local + 'grands-parents.webp',
+  parents: local + 'groupe-parents.png',
+  grandparents: local + 'groupe-grands-parents.png',
   couple: local + 'couple.webp',
-  siblings: local + 'famille.webp',
+  siblings: local + 'groupe-petits-enfants.png',
   framed: local + 'portrait.webp',
   engagement: local + 'fiancee.webp',
 }
@@ -66,7 +66,7 @@ const people: Record<string, [string, string, string]> = {
   'la tante': [guestImage('emma'), 'proches', 'Emma est la tante de Mila.'],
   'l’oncle': [guestImage('paul'), 'proches', 'Paul est l’oncle de Mila.'],
   'l’amie': [guestImage('ana'), 'proches', 'Ana est une amie de Mila.'],
-  'la fille': [portrait('mila'), 'proches', 'Mila est la fille de Nina et de Marc.'],
+  'la fille': [portrait('ines'), 'proches', 'Inès est la fille de Nina et de Marc.'],
   'l’enfant': [guestImage('enfant'), 'proches', 'Tom est encore un enfant. Il a sept ans.'],
   'les jumeaux': [guestImage('twins'), 'groupes', 'Adam et Sami sont des frères jumeaux.'],
   'les cousins': [guestImage('cousins'), 'groupes', 'Eva et Ali sont les cousins de Mila.'],
@@ -75,7 +75,7 @@ const people: Record<string, [string, string, string]> = {
   'le couple': [scenes.couple, 'groupes', 'Léo et Ana forment un couple.'],
   'les mariés': [guestImage('maries'), 'entourage', 'Les mariés posent ensemble le jour du mariage.'],
   'les voisins': [guestImage('voisins'), 'entourage', 'Les voisins habitent sur le même palier.'],
-  'la famille': [scenes.siblings, 'entourage', 'Voici trois enfants de la même famille.'],
+  'la famille': [local + 'groupe-famille.png', 'entourage', 'Voici Mila avec ses parents, son frère et sa sœur.'],
   'le portrait': [scenes.framed, 'entourage', 'C’est le portrait de Mila dans un cadre.'],
   'la barbe': [portrait('marc'), 'visage', 'Marc a une barbe.'],
   'la moustache': [portrait('jean'), 'visage', 'Jean a une moustache blanche.'],

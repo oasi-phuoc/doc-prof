@@ -22,7 +22,7 @@ export function TreeExercise({face,words,correction}:{face:Face,words:Word[],cor
       'Observez l’arbre. Complétez chaque phrase avec un mot de la liste.'}/>
     <FamilyDiagram extended={extended} exercise/>
     {extended && <div>
-      <p>Marc est marié à Nina. Emma est mariée à Paul.</p>
+      <p>Nina est mariée à Marc. Paul est marié à Emma.</p>
       {sponsors && <p>À la naissance de Mila, ses parents ont choisi Paul et Emma pour l’accompagner toute sa vie.</p>}
     </div>}
     {baby && <p className="ft-baby"><img src={baby} alt=""/>Sur cette photo, Mila a trois mois.</p>}

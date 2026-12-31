@@ -13,7 +13,6 @@ const guests = {
   eva: ['Eva', folder+'vocabulaire/cousine.webp'],
   claire: ['Claire', folder+'famille/claire.webp'],
   enfant: ['Mila à 6 ans', child],
-  petite: ['Mila à 6 ans', child],
   bebe: ['Mila à 3 mois', folder+'famille/mila-bebe.webp'],
 } as const
 
@@ -34,10 +33,10 @@ const pictures: Record<string, Picture> = {
   'la mère': {people:['nina']},
   'les parents': {people:['marc','nina']},
   'le fils': {people:['leo'], cue:'Pour Nina'},
-  'la fille': {people:['mila'], cue:'Pour Nina'},
+  'la fille': {people:['ines'], cue:'Pour Nina'},
   'l’enfant': {people:['enfant'], cue:'À 6 ans'},
   'le frère': {people:['leo'], cue:'Pour Mila'},
-  'la sœur': {people:['ines']},
+  'la sœur': {people:['ines'], cue:'Pour Mila'},
   'la famille': {people:['marc','nina','leo','mila','ines']},
   'le grand-père': {people:['jean']},
   'la grand-mère': {people:['rosa']},
@@ -52,23 +51,42 @@ const pictures: Record<string, Picture> = {
   'le neveu': {people:['leo']},
   'la nièce': {people:['mila']},
   'la tante': {people:['emma'], cue:'Pour Mila'},
-  'le beau-frère': {people:['paul'], cue:'Pour Nina'},
-  'la belle-sœur': {people:['nina']},
-  'le beau-père': {people:['jean']},
-  'le gendre': {people:['paul'], cue:'Pour Jean'},
-  'la belle-fille': {people:['emma'], cue:'Pour Claire'},
-  'la belle-mère': {people:['rosa']},
-  'la belle-famille': {people:['jean','rosa','nina']},
-  'le parrain': {people:['paul','petite']},
-  'la marraine': {people:['emma','petite']},
+  'le beau-frère': {people:['paul'], cue:'Pour Marc'},
+  'la belle-sœur': {people:['nina'], cue:'Pour Emma'},
+  'le beau-père': {people:['jean'], cue:'Pour Emma'},
+  'le gendre': {people:['paul'], cue:'Pour Claire'},
+  'la belle-fille': {people:['emma'], cue:'Pour Jean'},
+  'la belle-mère': {people:['rosa'], cue:'Pour Emma'},
+  'la belle-famille': {people:['jean','rosa','nina'], cue:'Pour Emma'},
+  'le parrain': {people:['paul','mila']},
+  'la marraine': {people:['emma','mila']},
+}
+
+// Anciens visuels par défaut des sélections enregistrées.
+const previous: Record<string,string> = {
+  'les parents':'famille/parents',
+  'la fille':'famille/mila',
+  'l’enfant':'famille/enfant',
+  'la famille':'famille/famille',
+  'les grands-parents':'famille/grands-parents',
+  'les petits-enfants':'vocabulaire/petits-enfants',
+  'la belle-famille':'vocabulaire/belle-famille',
+  'le parrain':'vocabulaire/parrain',
+  'la marraine':'vocabulaire/marraine',
 }
 
 // Une image remplacée par l’enseignant doit toujours rester prioritaire.
 export function familyPicture(unit: string | undefined, card: Word) {
   if (unit !== 'a1-l02' && unit !== 'parente') return
   const original = banks[unit].find(w=>w.word===card.word)
-  if (unit==='a1-l02' && card.word==='l’enfant' && card.image===folder+'famille/enfant.webp') return pictures[card.word]
-  if (original && card.image===illustratedCard(original).image) return pictures[card.word]
+  if (!original || !card.image) return
+  const src = illustratedCard(original).image
+  const old = previous[card.word]
+  const selected = illustratedCard(card).image
+  if (selected!==src && (!old || selected!==folder+old+'.webp')) return
+  const picture = pictures[card.word]
+  const [id] = picture.people
+  return { ...picture, src:picture.people.length===1 ? member(id)[1] : src }
 }
 
 export function babyPortrait(words: Word[]) {
@@ -76,14 +94,10 @@ export function babyPortrait(words: Word[]) {
   return card && familyPicture('a1-l02',card) ? member('bebe')[1] : card?.image
 }
 
-export function FamilyPicture({picture, hint=false}: {picture: Picture, hint?:boolean}) {
+export function FamilyPicture({picture, hint=false}: {picture: Picture & {src:string}, hint?:boolean}) {
   return <span className="ft-picture">
-    <span className="ft-people" data-count={picture.people.length}>
-      {picture.people.map(id=>{
-        const [name,src] = member(id)
-        return <img key={id} data-member={id} src={src} alt={hint ? '' : name}/>
-      })}
-    </span>
+    <img data-member={picture.people.length===1 ? picture.people[0] : undefined}
+      src={picture.src} alt={hint ? '' : picture.people.map(id=>member(id)[0]).join(', ')}/>
     {hint && picture.cue && <small>{picture.cue}</small>}
   </span>
 }

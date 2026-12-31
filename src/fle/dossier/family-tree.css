@@ -68,21 +68,13 @@
 .ft-roles .ft-story b { color:var(--accent); white-space:nowrap; }
 .ft-roles .ft-baby img { height:9mm; width:10mm; }
 
-/* Un seul portrait par personne, y compris dans les groupes et les deux cartes de Mila à 6 ans. */
 .ft-picture {
   display:inline-flex; flex-direction:column; width:100%; height:100%; min-width:0; min-height:0;
   align-items:center; justify-content:center; vertical-align:middle;
 }
-.ft-people {
-  display:flex; height:100%; min-height:0; width:100%;
-  justify-content:center; align-items:flex-end;
+.fle-activity .ft-picture > img {
+  flex:0 1 auto; min-width:0; min-height:0; width:100%; height:100%; object-fit:contain;
 }
-.fle-activity .ft-picture .ft-people img {
-  flex:0 1 auto; min-width:0; max-width:100%; width:auto; height:100%; object-fit:contain;
-}
-.ft-people:not([data-count="1"]) img { object-position:bottom; }
-.ft-people[data-count="5"] img + img { margin-left:-5%; }
-.fle-activity .ft-picture .ft-people img[data-member="petite"] { height:78%; }
 .fle-activity .ft-picture small {
   display:block; color:#294861; font-size:11pt; line-height:1.22; text-align:center;
 }

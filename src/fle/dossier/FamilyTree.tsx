@@ -12,7 +12,7 @@ const close: Branch[] = [
 const extendedFamily: Branch[] = [
   { row:[['jean',36,'mon grand-père'],['rosa',64,'ma grand-mère']],
     lines:'M36 0 V4 H64 V0 M50 4 V8 M37 12 V8 H63 V12' },
-  { row:[['marc',11,'mon père'],['nina',37,'ma mère'],['emma',63,'ma tante'],['paul',85,'mon oncle']],
+  { row:[['marc',11,'mon père'],['nina',37,'ma mère'],['paul',63,'mon oncle'],['emma',85,'ma tante']],
     lines:'M11 0 V4 H37 V0 M24 4 V12 M8 12 V8 H40 V12 M63 0 V4 H85 V0 M74 4 V8 M65 12 V8 H83 V12' },
   { row:[['leo',8,'mon frère'],['mila',24,'Moi'],['ines',40,'ma sœur'],['ali',65,'mon cousin'],['eva',83,'ma cousine']] },
 ]
@@ -40,7 +40,7 @@ function Generation({row,lines,speaker,mode}:Branch & DiagramProps) {
 
 // Claire ne fait pas partie de l’arbre muet utilisé dans les exercices.
 const withClaire: Branch[] = [
-  { row:[...extendedFamily[0].row,['claire',85,'mère de Paul']], lines:extendedFamily[0].lines+' M85 0 V12' },
+  { row:[...extendedFamily[0].row,['claire',85,'mère d’Emma']], lines:extendedFamily[0].lines+' M85 0 V12' },
   ...extendedFamily.slice(1),
 ]
 
@@ -65,16 +65,16 @@ export function FamilyTree({extended,heading}:{extended:boolean,heading?:ReactNo
 }
 
 // Chaque carte reprend uniquement les branches nécessaires au récit.
-const emmaAndPaul:Branch={row:[['emma',32],['paul',68]],lines:'M32 0 V4 H68 V0'}
-const emmaParents:Branch[]=[
+const paulAndEmma:Branch={row:[['paul',32],['emma',68]],lines:'M32 0 V4 H68 V0'}
+const paulParents:Branch[]=[
   {row:[['jean',14],['rosa',50]],lines:'M14 0 V4 H50 V0 M32 4 V12'},
-  emmaAndPaul,
+  paulAndEmma,
 ]
-const paulMother:Branch[]=[
+const emmaMother:Branch[]=[
   {row:[['claire',68]],lines:'M68 0 V12'},
-  emmaAndPaul,
+  paulAndEmma,
 ]
-const sisters:Branch[]=[
+const siblings:Branch[]=[
   extendedFamily[0],
   {row:extendedFamily[1].row,lines:'M11 0 V4 H37 V0 M63 0 V4 H85 V0'},
 ]
@@ -99,33 +99,33 @@ export function FamilyRoles({extended,heading,baby}:{extended:boolean,heading?:R
     <p>Sur chaque carte, <b>« Moi »</b> indique la personne qui parle.</p>
     <div className="ft-voices">
       {extended ? <>
-        <Voice id="jean" role="Père d’Emma" branches={emmaParents}>
+        <Voice id="jean" role="Père de Paul" branches={paulParents}>
+          <p>Paul est mon <b>fils</b>. Rosa est sa <b>mère</b>.</p>
+          <p>Emma est la femme de Paul.</p>
+          <p>Emma est ma <b>belle-fille</b>.</p>
+        </Voice>
+        <Voice id="claire" role="Mère d’Emma" branches={emmaMother}>
           <p>Emma est ma <b>fille</b>.</p>
           <p>Paul est le mari d’Emma.</p>
           <p>Paul est mon <b>gendre</b>.</p>
         </Voice>
-        <Voice id="claire" role="Mère de Paul" branches={paulMother}>
-          <p>Paul est mon <b>fils</b>.</p>
-          <p>Emma est la femme de Paul.</p>
-          <p>Emma est ma <b>belle-fille</b>.</p>
-        </Voice>
-        <Voice id="paul" role="Mari d’Emma" branches={sisters}>
-          <p>La famille d’Emma est ma <b>belle-famille</b>.</p>
+        <Voice id="emma" role="Femme de Paul" branches={siblings}>
+          <p>La famille de Paul est ma <b>belle-famille</b>.</p>
           <p>Jean est mon <b>beau-père</b>.</p>
           <p>Rosa est ma <b>belle-mère</b>.</p>
           <p>Nina est ma <b>belle-sœur</b>.</p>
-          <p>Je suis le <b>beau-frère</b> de Nina.</p>
+          <p>Je suis la <b>marraine</b> de Mila.</p>
         </Voice>
-        <Voice id="emma" role="Sœur de Nina" branches={niecesAndNephew}>
+        <Voice id="paul" role="Frère de Nina" branches={niecesAndNephew}>
+          <p>Marc est mon <b>beau-frère</b>.</p>
           <p>Léo est mon <b>neveu</b>.</p>
           <p>Mila et Inès sont mes <b>nièces</b>.</p>
-          <p>Je suis aussi la <b>marraine</b> de Mila.</p>
-          <p>Paul est le <b>parrain</b> de Mila.</p>
+          <p>Je suis le <b>parrain</b> de Mila.</p>
         </Voice>
       </> : <>
         <Voice id="nina" role="Mère de Mila" branches={close.slice(1)}>
           <p>Léo est mon <b>fils</b>.</p>
-          <p>Mila et Inès sont mes <b>filles</b>.</p>
+          <p>Inès est ma <b>fille</b>. Mila aussi.</p>
           <p>Léo, Mila et Inès sont mes <b>enfants</b>.</p>
         </Voice>
         <Voice id="leo" role="Frère de Mila" branches={close.slice(1)}>

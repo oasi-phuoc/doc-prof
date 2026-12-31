@@ -92,19 +92,19 @@
   "a1-l02": [
     {"code": "C", "word": "le père", "image": "/lib/images/grammaire/fle/famille/marc.webp"},
     {"code": "D", "word": "la mère", "image": "/lib/images/grammaire/fle/famille/nina.webp"},
-    {"code": "H", "word": "les parents", "image": "/lib/images/grammaire/fle/famille/parents.webp"},
+    {"code": "H", "word": "les parents", "image": "/lib/images/grammaire/fle/famille/groupe-parents.png"},
     {"code": "P", "word": "le fils", "image": "/lib/images/grammaire/fle/vocabulaire/fils.webp", "audio": "/lib/audio/vocabulaire/famille/fils.mp3"},
-    {"code": "M", "word": "la fille", "image": "/lib/images/grammaire/fle/famille/mila.webp"},
+    {"code": "M", "word": "la fille", "image": "/lib/images/grammaire/fle/famille/ines.webp"},
     {"code": "I", "word": "l’enfant", "image": "/lib/images/grammaire/fle/famille/mila-enfant.webp"},
     {"code": "E", "word": "le frère", "image": "/lib/images/grammaire/fle/famille/leo.webp"},
     {"code": "F", "word": "la sœur", "image": "/lib/images/grammaire/fle/famille/ines.webp"},
-    {"code": "J", "word": "la famille", "image": "/lib/images/grammaire/fle/famille/famille.webp"},
+    {"code": "J", "word": "la famille", "image": "/lib/images/grammaire/fle/famille/groupe-famille.png"},
     {"code": "A", "word": "le grand-père", "image": "/lib/images/grammaire/fle/famille/jean.webp"},
     {"code": "B", "word": "la grand-mère", "image": "/lib/images/grammaire/fle/famille/rosa.webp"},
-    {"code": "Q", "word": "les grands-parents", "image": "/lib/images/grammaire/fle/famille/grands-parents.webp"},
+    {"code": "Q", "word": "les grands-parents", "image": "/lib/images/grammaire/fle/famille/groupe-grands-parents.png"},
     {"code": "R", "word": "le petit-fils", "image": "/lib/images/vocabulaire/famille-personnes/garçon.webp"},
     {"code": "S", "word": "la petite-fille", "image": "/lib/images/grammaire/fle/vocabulaire/petite-fille.webp"},
-    {"code": "T", "word": "les petits-enfants", "image": "/lib/images/grammaire/fle/vocabulaire/petits-enfants.webp"},
+    {"code": "T", "word": "les petits-enfants", "image": "/lib/images/grammaire/fle/famille/groupe-petits-enfants.png"},
     {"code": "K", "word": "le bébé", "image": "/lib/images/vocabulaire/famille-personnes/bébé.webp", "optional": true}
   ],
   "etatCivil": [
@@ -137,9 +137,9 @@
     {"code": "U", "word": "le gendre", "image": "/lib/images/grammaire/fle/vocabulaire/gendre.webp"},
     {"code": "V", "word": "la belle-fille", "image": "/lib/images/grammaire/fle/vocabulaire/belle-fille.webp"},
     {"code": "W", "word": "la belle-mère", "image": "/lib/images/grammaire/fle/famille/rosa.webp"},
-    {"code": "X", "word": "la belle-famille", "image": "/lib/images/grammaire/fle/vocabulaire/belle-famille.webp"},
-    {"code": "Y", "word": "le parrain", "image": "/lib/images/grammaire/fle/vocabulaire/parrain.webp"},
-    {"code": "M", "word": "la marraine", "image": "/lib/images/vocabulaire/famille-personnes/femme.webp"}
+    {"code": "X", "word": "la belle-famille", "image": "/lib/images/grammaire/fle/famille/groupe-belle-famille.png"},
+    {"code": "Y", "word": "le parrain", "image": "/lib/images/grammaire/fle/famille/groupe-parrain.png"},
+    {"code": "M", "word": "la marraine", "image": "/lib/images/grammaire/fle/famille/groupe-marraine.png"}
   ],
   "portrait": [
     {"code": "A", "word": "les cheveux", "image": "/lib/images/vocabulaire/corps/cheveux.webp"},

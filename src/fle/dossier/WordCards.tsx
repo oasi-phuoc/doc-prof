@@ -39,7 +39,7 @@ export function WordCards({ unit, range, list, words, exercise, draw, correction
       return <figure key={i}>
         {exercise && (w.question || w.clue) ? <IllustratedClue card={w}/> : picture ? <FamilyPicture picture={picture} hint={exercise}/> : w.image ?
           <img src={w.image} alt={exercise ? '' : label}/> : <p className="fd-clue">{exercise ? prompt(libelleMot(w.word)) : label}</p>}
-        {exercise && ambiguous && w.image && <small>{prompt(libelleMot(w.word))}</small>}
+        {exercise && ambiguous && !picture?.cue && w.image && <small>{prompt(libelleMot(w.word))}</small>}
         {exercise ? <figcaption>{String.fromCharCode(65+offset+i)}　{correction ?
           <b className="fd-key">{choices.indexOf(w)+1}. {libelleMot(w.word)}</b> : <span className="fle-blank"/>}</figcaption>
           : <figcaption><div><b>{label}</b>{w.feminine && <><br/>{w.feminine}</>}</div></figcaption>}
@@ -66,7 +66,7 @@ export function SelectedPractice({ unit, range, words, draw, correction, quiz }:
       return <section className="fd-practice" key={i}>
         {w.question || w.clue ? <IllustratedClue card={w}/> : picture ? <FamilyPicture picture={picture} hint/> : w.image ? <img src={w.image} alt=""/> : <p className="fle-num">{offset+i+1}.</p>}
         <div>
-          {choose && (!w.image || sameImage) && !w.question && !w.clue && <p>{prompt(libelleMot(w.word))}</p>}
+          {choose && (!w.image || (sameImage && !picture?.cue)) && !w.question && !w.clue && <p>{prompt(libelleMot(w.word))}</p>}
           {choose ? ordered([w,...others],seed+57).map(option =>
             <p className={correction && w === option ? 'fd-key' : undefined} key={option.word}>
               {libelleMot(option.word)}<AnswerBox checked={correction && w===option}/></p>)
