@@ -1,5 +1,7 @@
 # Logistique AFP et CFC
 
+[Suivi des élèves par module](suivi-eleves/README.md) · Cahier des charges, maquette interactive et plan de test pour attribuer les fiches, suivre les réponses et vérifier les acquis.
+
 Le [cahier des charges consolidé](cahier-des-charges.md) reprend la v2.10 fournie et les décisions de reprise jusqu’à la v2.16 au §0. Le gabarit de fiche, le générateur et les actions communes servent de référence de recette.
 
 Pour continuer l’implémentation, ouvrir le [point de reprise du chantier](avancement-cahier-des-charges-20261126.md#reprise-du-chantier). Il indique le prochain module à illustrer, les énoncés encore à relire et les commandes qui recalculent les compteurs depuis la banque active.

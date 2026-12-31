@@ -1,0 +1,1905 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'"
+    />
+    <title>ClairFLE · Suivi des élèves de logistique</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        color: #1e2640;
+        background: #f6f7fb;
+        --purple: #572cb5;
+        --green: #06705a;
+        --line: #dfe3ed;
+        --grey: #56617a;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      main,
+      .wrap {
+        width: min(1150px, 94%);
+        margin: auto;
+      }
+      main {
+        padding: 26px 0 50px;
+      }
+      .row,
+      nav,
+      .spread,
+      .legend {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .spread {
+        justify-content: space-between;
+      }
+      .wrap {
+        min-height: 72px;
+        padding: 12px 0;
+      }
+      .brand {
+        font-weight: 800;
+        letter-spacing: -1px;
+        font-size: 24px;
+      }
+      .brand b,
+      .accent,
+      .score {
+        color: var(--purple);
+      }
+      h1 {
+        font-size: clamp(26px, 3.5vw, 35px);
+        letter-spacing: -1.1px;
+        line-height: 1.14;
+      }
+      h2 {
+        font-size: 21px;
+        letter-spacing: -0.3px;
+      }
+      h3 {
+        font-size: 17px;
+      }
+      small,
+      .muted {
+        color: var(--grey);
+        font-size: 14px;
+      }
+      small {
+        display: block;
+      }
+      .caption {
+        color: var(--purple);
+        font-weight: 720;
+        margin-bottom: 4px;
+        font-size: 14px;
+      }
+      button,
+      select,
+      input,
+      textarea {
+        font: inherit;
+        min-height: 44px;
+        border-radius: 10px;
+        background: white;
+        color: inherit;
+        border: 1px solid #ccd1e2;
+        padding: 9px 14px;
+        max-width: 100%;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button {
+        font-weight: 650;
+      }
+      button:hover {
+        background: #f2efff;
+        color: var(--purple);
+        border-color: var(--purple);
+      }
+      button.primary {
+        background: var(--purple);
+        color: white;
+        border-color: var(--purple);
+      }
+      button.primary:hover {
+        background: #3b1a89;
+      }
+      button.link {
+        padding: 5px 0;
+        color: var(--purple);
+        background: none;
+        border: none;
+        text-align: left;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 3px solid #087861;
+        outline-offset: 3px;
+      }
+      h1:focus {
+        outline: 0;
+      }
+      label {
+        font-size: 14px;
+        color: var(--grey);
+        font-weight: 620;
+        display: grid;
+        gap: 5px;
+      }
+      select,
+      textarea,
+      input {
+        font-size: 16px;
+        font-weight: 480;
+        color: #1e2640;
+        min-width: 0;
+      }
+      textarea {
+        width: 100%;
+        resize: vertical;
+      }
+      nav {
+        margin: 20px 0;
+        gap: 6px;
+        border-bottom: 1px solid var(--line);
+      }
+      nav button {
+        border: 0;
+        background: none;
+        color: var(--grey);
+        border-bottom: 3px solid transparent;
+        border-radius: 0;
+        padding: 9px 13px;
+      }
+      nav button[aria-current] {
+        border-color: var(--purple);
+        color: var(--purple);
+      }
+      .panel,
+      .metric {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: white;
+        padding: 21px;
+      }
+      .stack {
+        grid-template-columns: minmax(0, 1fr);
+        display: grid;
+        gap: 16px;
+        min-width: 0;
+      }
+      .space {
+        margin-top: 18px;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .filters {
+        display: flex;
+        gap: 12px;
+        align-items: end;
+        flex-wrap: wrap;
+      }
+      .filters label {
+        flex: 1;
+        min-width: min(210px, 100%);
+      }
+      .filters label:nth-child(2) {
+        flex: 1.6;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin: 18px 0;
+      }
+      .metric {
+        padding: 15px 19px;
+        line-height: 1.4;
+      }
+      .metric strong {
+        display: block;
+        font-size: 29px;
+        letter-spacing: -0.8px;
+      }
+      .metric small {
+        font-weight: 600;
+      }
+      .metric:nth-child(2) strong {
+        color: #2053a1;
+      }
+      .metric:nth-child(3) strong {
+        color: var(--green);
+      }
+      .metric:nth-child(4) strong {
+        color: #94420d;
+      }
+      .pill,
+      .dot {
+        font-size: 14px;
+        line-height: 1.4;
+        font-weight: 670;
+        border-radius: 9px;
+        background: #edf0f6;
+        color: #515c73;
+        padding: 5px 10px;
+        display: inline-block;
+      }
+      .go {
+        background: #e2edff;
+        color: #194c99;
+      }
+      .yes {
+        background: #dbf4eb;
+        color: #00634c;
+      }
+      .alert {
+        background: #ffedda;
+        color: #8d3c08;
+      }
+      .wait {
+        background: #eee7ff;
+        color: #5532a6;
+      }
+      .bad {
+        background: #fbe2e6;
+        color: #9c223e;
+      }
+      .box {
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 15px;
+      }
+      .note {
+        padding: 13px 16px;
+        border-radius: 11px;
+        background: #f0ecfc;
+        color: #40257f;
+      }
+      .grid {
+        overflow: auto;
+        margin: 10px -4px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: left;
+        font-size: 15px;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #e7e8f0;
+        padding: 10px 8px;
+        vertical-align: middle;
+      }
+      th {
+        background: #f4f6fa;
+        color: #45506b;
+        font-size: 14px;
+        font-weight: 660;
+      }
+      tbody tr:hover {
+        background: #fbfaff;
+      }
+      .center {
+        text-align: center;
+      }
+      .dot {
+        min-width: 33px;
+        text-align: center;
+        font-size: 17px;
+        font-weight: 740;
+        padding: 5px 7px;
+      }
+      .track {
+        background: #e9e9f5;
+        height: 7px;
+        min-width: 90px;
+        overflow: hidden;
+        border-radius: 20px;
+        margin-top: 5px;
+      }
+      .track span {
+        display: block;
+        height: 100%;
+        background: #7448d7;
+        border-radius: 20px;
+      }
+      .legend {
+        font-size: 14px;
+        color: var(--grey);
+        gap: 16px;
+      }
+      .legend span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .legend .dot {
+        font-size: 14px;
+        min-width: 24px;
+        padding: 1px;
+      }
+      .tiny {
+        font-size: 14px;
+        padding: 6px 10px;
+      }
+      .tint {
+        background: #f7f5ff;
+      }
+      .end {
+        margin-left: auto;
+      }
+      input[type='checkbox'],
+      input[type='radio'] {
+        accent-color: var(--purple);
+        min-height: 20px;
+        height: 20px;
+        width: 20px;
+        flex: none;
+      }
+      .pick {
+        display: flex;
+        align-items: center;
+        padding: 11px;
+        gap: 11px;
+        cursor: pointer;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        font-weight: 540;
+        color: #273047;
+        font-size: 16px;
+      }
+      .pick:has(:checked) {
+        background: #f3f0ff;
+        border-color: #7457c7;
+      }
+      .pick small {
+        margin-left: auto;
+      }
+      dialog {
+        width: min(720px, 94vw);
+        max-height: 88vh;
+        color: inherit;
+        padding: 24px;
+        border: none;
+        border-radius: 18px;
+      }
+      dialog::backdrop {
+        background: #181a35a3;
+      }
+      summary {
+        color: var(--purple);
+        font-weight: 630;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--line);
+        margin: 3px 0;
+      }
+      .narrow {
+        max-width: 780px;
+        margin: auto;
+      }
+      @media (max-width: 830px) {
+        .split,
+        .metrics {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .split {
+          grid-template-columns: 1fr;
+        }
+        .filters label {
+          min-width: 100%;
+        }
+        .panel,
+        dialog {
+          padding: 15px;
+        }
+        .wrap,
+        main {
+          width: 93%;
+        }
+        .metric {
+          padding: 12px;
+        }
+        .metrics {
+          gap: 8px;
+        }
+        .grid {
+          margin: 5px -4px;
+        }
+        .grid table {
+          min-width: 710px;
+        }
+        .grid tbody td:first-child,
+        .grid thead th:first-child {
+          position: sticky;
+          left: 0;
+          background: white;
+          box-shadow: 2px 0 1px #1824480d;
+          max-width: 112px;
+        }
+        .legend {
+          gap: 7px;
+        }
+        .spread {
+          gap: 10px;
+        }
+        .wrap .caption {
+          display: none;
+        }
+        .wrap .row {
+          gap: 7px;
+        }
+        nav {
+          gap: 3px;
+        }
+        nav button {
+          padding: 8px;
+          font-size: 15px;
+        }
+        .pick {
+          flex-wrap: wrap;
+        }
+        .pick small {
+          margin-left: 33px;
+        }
+        h1 {
+          overflow-wrap: anywhere;
+        }
+        button {
+          overflow-wrap: anywhere;
+        }
+        .end {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap spread">
+        <div class="row">
+          <span class="brand">Clair<b>FLE</b></span
+          ><span class="caption">Logistique</span><span class="pill wait">Démo locale</span>
+        </div>
+        <div class="row" id="tools"></div>
+      </div>
+    </header>
+    <main></main>
+    <dialog aria-labelledby="dialog-title"></dialog>
+    <script>
+      const modules = {
+        308: {
+          name: 'Les contrôles de quantités',
+          title: 'Compter, mesurer et peser',
+          objectives: [
+            {
+              name: 'Compter des pièces par lots',
+              criterion: 'L’élève calcule le total des lots complets et ajoute les pièces restantes.',
+              practical: false,
+            },
+            {
+              name: 'Choisir un outil de mesure',
+              criterion: 'L’élève choisit un outil adapté à la grandeur mesurée et à la précision demandée.',
+              practical: false,
+            },
+            {
+              name: 'Tarer une balance avant la pesée',
+              criterion:
+                'En atelier, l’élève pose le bac vide sur la balance, fait la tare et vérifie le zéro avant de verser les pièces.',
+              practical: true,
+            },
+          ],
+          questions: [
+            {
+              prompt: 'Vous recevez 6 cartons de 12 pièces chacun. Combien de pièces recevez-vous ?',
+              choices: ['18 pièces', '72 pièces', '60 pièces'],
+              right: 1,
+              why: 'Chaque carton contient 12 pièces. 6 × 12 = 72 pièces.',
+              goal: 0,
+            },
+            {
+              prompt: 'Vous comptez 4 lots de 25 vis et 7 vis en vrac. Quel total inscrivez-vous ?',
+              choices: ['100 vis', '128 vis', '107 vis'],
+              right: 2,
+              why: 'Les 4 lots contiennent 100 vis. Avec les 7 vis en vrac, le total est de 107 vis.',
+              goal: 0,
+            },
+            {
+              prompt:
+                'Vous devez mesurer le diamètre d’une vis au dixième de millimètre. Quel outil choisissez-vous ?',
+              choices: [
+                'Un pied à coulisse gradué au dixième',
+                'Une règle graduée au millimètre',
+                'Un mètre ruban gradué au centimètre',
+              ],
+              right: 0,
+              why: 'Le pied à coulisse permet de lire le diamètre avec la précision demandée.',
+              goal: 1,
+            },
+            {
+              prompt:
+                'Vous devez prélever 350 mL d’eau en une seule fois. Quel récipient permet de lire directement ce volume ?',
+              choices: [
+                'Un verre de 250 mL',
+                'Une éprouvette de 500 mL graduée tous les 10 mL',
+                'Une bouteille de 1 L sans graduations',
+              ],
+              right: 1,
+              why: 'L’éprouvette contient plus de 350 mL et possède une graduation à 350 mL.',
+              goal: 1,
+            },
+            {
+              prompt:
+                'Vous voulez peser uniquement les pièces. À quel moment appuyez-vous sur la touche de tare ?',
+              choices: [
+                'Quand le bac vide est sur la balance',
+                'Quand le bac est déjà plein',
+                'Quand le plateau est vide, avant de poser le bac',
+              ],
+              right: 0,
+              why: 'La tare retire la masse du bac vide. La balance indiquera ensuite la masse des pièces seules.',
+              goal: 2,
+            },
+            {
+              prompt:
+                'Le bac vide reste sur la balance après la tare. Quelle valeur vérifiez-vous avant d’ajouter les pièces ?',
+              choices: ['La masse du bac', 'La masse prévue des pièces', '0 g'],
+              right: 2,
+              why: 'La balance doit indiquer zéro avec le bac vide en place.',
+              goal: 2,
+            },
+          ],
+        },
+        307: {
+          name: 'Contrôle sommaire et traitement des dommages',
+          title: 'Repérer et signaler un dommage',
+          objectives: [
+            {
+              name: 'Repérer une erreur de livraison',
+              criterion:
+                'L’élève compare les références et les quantités reçues avec le bon de livraison et nomme l’écart.',
+              practical: false,
+            },
+            {
+              name: 'Distinguer les emballages endommagés',
+              criterion:
+                'L’élève indique si le dommage visible touche le suremballage de transport ou l’emballage de vente.',
+              practical: false,
+            },
+            {
+              name: 'Documenter un dommage à la réception',
+              criterion:
+                'En atelier, l’élève identifie le colis, photographie le défaut et rédige un constat daté qui décrit les faits observés.',
+              practical: true,
+            },
+          ],
+          questions: [
+            {
+              prompt:
+                'Le bon annonce 18 cartons. Vous en comptez 16 sur le quai. Quel écart constatez-vous ?',
+              choices: ['2 cartons en trop', '16 cartons manquants', '2 cartons manquants'],
+              right: 2,
+              why: '18 − 16 = 2. Il manque 2 cartons par rapport au bon.',
+              goal: 0,
+            },
+            {
+              prompt:
+                'Le bon indique 5 boîtes de référence A45. Vous recevez 5 boîtes A54. Quelle erreur relevez-vous ?',
+              choices: [
+                'La référence est différente.',
+                'La quantité est différente.',
+                'La livraison correspond au bon.',
+              ],
+              right: 0,
+              why: 'Il y a bien 5 boîtes. La référence reçue est A54 au lieu de A45.',
+              goal: 0,
+            },
+            {
+              prompt:
+                'Le film qui entoure la palette est déchiré. Les boîtes vendues aux clients sont intactes. Quel emballage est touché ?',
+              choices: [
+                'L’emballage de vente uniquement',
+                'Le suremballage de transport uniquement',
+                'Les deux emballages',
+              ],
+              right: 1,
+              why: 'Le film regroupe les boîtes pendant le transport. Seul ce film est déchiré.',
+              goal: 1,
+            },
+            {
+              prompt:
+                'Le carton de transport est intact. À l’intérieur, une boîte vendue avec le produit est écrasée. Où se trouve le dommage ?',
+              choices: [
+                'Sur les deux emballages',
+                'Sur le carton de transport uniquement',
+                'Sur l’emballage de vente uniquement',
+              ],
+              right: 2,
+              why: 'La boîte remise au client avec le produit est l’emballage de vente.',
+              goal: 1,
+            },
+            {
+              prompt:
+                'À la réception, le coin du carton B4 est mouillé. Le carton reste fermé. Quelle phrase inscrivez-vous dans le constat ?',
+              choices: [
+                'Le chauffeur a renversé de l’eau.',
+                'Un coin du carton B4 est mouillé.',
+                'Tout le contenu du carton B4 est inutilisable.',
+              ],
+              right: 1,
+              why: 'Le constat identifie le colis et décrit le dommage visible. La cause et l’état du contenu restent inconnus.',
+              goal: 2,
+            },
+            {
+              prompt:
+                'Le site demande une photo qui relie la déchirure au colis P7. Quel cliché choisissez-vous ?',
+              choices: [
+                'Le colis avec la référence P7 et la déchirure visibles',
+                'La déchirure seule, sans référence',
+                'L’étiquette P7 seule, sans le défaut',
+              ],
+              right: 0,
+              why: 'La référence et la déchirure visibles ensemble permettent de retrouver le colis concerné.',
+              goal: 2,
+            },
+          ],
+        },
+        304: {
+          name: "L'identification de la livraison",
+          title: 'Identifier et réceptionner une livraison',
+          objectives: [
+            {
+              name: 'Distinguer identification globale et détaillée',
+              criterion:
+                'L’élève distingue la vérification du destinataire du contrôle des références et quantités de chaque article.',
+              practical: false,
+            },
+            {
+              name: 'Reconnaître les documents de livraison',
+              criterion:
+                'L’élève choisit le document qui donne les références livrées et celui qui décrit le transport international par route.',
+              practical: false,
+            },
+            {
+              name: 'Formuler une réserve à la réception',
+              criterion:
+                'En atelier, l’élève inscrit sur le document prévu la référence du colis, le défaut observé et le contrôle restant à faire.',
+              practical: true,
+            },
+          ],
+          questions: [
+            {
+              prompt:
+                'Le camion arrive au quai. Vous vérifiez si le nom et l’adresse du destinataire correspondent à votre site. Quelle opération réalisez-vous ?',
+              choices: [
+                'L’identification globale',
+                'Le contrôle détaillé de chaque article',
+                'L’inventaire du stock',
+              ],
+              right: 0,
+              why: 'L’identification globale permet de vérifier à qui la livraison est destinée.',
+              goal: 0,
+            },
+            {
+              prompt:
+                'La livraison est bien pour votre site. Quelle action relève maintenant de l’identification détaillée ?',
+              choices: [
+                'Lire le nom du destinataire',
+                'Repérer l’adresse du quai',
+                'Comparer la référence et la quantité de chaque article avec le bon',
+              ],
+              right: 2,
+              why: 'Le contrôle détaillé porte sur chaque article de la livraison.',
+              goal: 0,
+            },
+            {
+              prompt:
+                'Quel document du fournisseur indique les références et les quantités qu’il déclare avoir livrées ?',
+              choices: ['Le plan des quais', 'Le bon de livraison', 'Le planning du personnel'],
+              right: 1,
+              why: 'Le bon de livraison décrit les articles et les quantités annoncées par le fournisseur.',
+              goal: 1,
+            },
+            {
+              prompt:
+                'Un camion transporte des marchandises de France en Suisse. Quel document sert de lettre de voiture internationale pour ce transport routier ?',
+              choices: ['La lettre de voiture CMR', 'Le bon de préparation interne', 'La fiche de stock'],
+              right: 0,
+              why: 'La lettre de voiture CMR accompagne le transport international de marchandises par route.',
+              goal: 1,
+            },
+            {
+              prompt:
+                'Le carton D2 est enfoncé. Vous devez inscrire une réserve avant de vérifier son contenu. Quel texte choisissez-vous ?',
+              choices: [
+                'Sous réserve.',
+                'Tous les articles sont cassés.',
+                'Carton D2 enfoncé. Contenu à contrôler.',
+              ],
+              right: 2,
+              why: 'La réserve précise le colis, le défaut visible et ce qui reste à contrôler.',
+              goal: 2,
+            },
+            {
+              prompt:
+                'Le carton F8 est ouvert. Sa réserve indique déjà « Carton F8 ouvert ». Vous devez encore compter les pièces. Quelle précision ajoutez-vous ?',
+              choices: [
+                'Aucun contrôle nécessaire.',
+                'Quantité de pièces à vérifier.',
+                'Toutes les pièces sont perdues.',
+              ],
+              right: 1,
+              why: 'La quantité reste à vérifier. Le carton ouvert ne prouve pas qu’il manque des pièces.',
+              goal: 2,
+            },
+          ],
+        },
+      }
+
+      const students = ['Lina A.', 'Noé B.', 'Sara C.', 'Elias D.', 'Mia E.', 'Sami F.']
+      const ids = students.map((_, i) => i)
+      const groups = [ids, [0, 1, 2], [3, 4, 5]]
+      const main = document.querySelector('main'),
+        modal = document.querySelector('dialog')
+      const $ = (id) => document.getElementById(id)
+      const esc = (x) =>
+        String(x)
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;')
+          .replaceAll('"', '&quot;')
+      const btn = (action, text, style = '', disabled = false) =>
+        '<button type="button" data-op="' +
+        action +
+        '" class="' +
+        style +
+        '" ' +
+        (disabled ? 'disabled' : '') +
+        '>' +
+        text +
+        '</button>'
+      const pill = (text, style = '') => '<span class="pill ' + style + '">' + text + '</span>'
+      const options = (items, selected) =>
+        items
+          .map(
+            ([v, t]) =>
+              '<option value="' +
+              v +
+              '" ' +
+              (String(selected) === String(v) ? 'selected' : '') +
+              '>' +
+              esc(t) +
+              '</option>',
+          )
+          .join('')
+      const choose = (id, label, values, current) =>
+        '<label>' + label + '<select id="' + id + '">' + options(values, current) + '</select></label>'
+      const moduleName = (m) => m + ' · ' + modules[m].name
+      const tasks = []
+      let current = 0,
+        learner = 0,
+        screen = 'live',
+        message = '',
+        filter = 'all',
+        newTask,
+        questionView
+      const states = {
+        todo: ['À commencer', ''],
+        active: ['En cours', 'go'],
+        sent: ['À corriger', 'wait'],
+        valid: ['Validée', 'yes'],
+      }
+      function addTask(m, who, title = modules[m].title, mode = 'Entraînement', due = '', goals = [0, 1, 2]) {
+        const questions = modules[m].questions.filter((q) => goals.includes(q.goal))
+        const rows = who.map((id) => ({
+          id,
+          answers: questions.map(() => null),
+          state: 'todo',
+          obs: null,
+          feedback: '',
+        }))
+        const task = { m, who, title, mode, due, questions, rows, goals }
+        tasks.push(task)
+        return task
+      }
+      function seed() {
+        tasks.length = 0
+        const t = addTask('308', ids)
+        const plan = [
+          ['valid', 6, [], true],
+          ['sent', 6, [2]],
+          ['active', 4, []],
+          ['valid', 6, [1, 3]],
+          ['todo', 0, []],
+          ['active', 2, []],
+        ]
+        plan.forEach(([state, count, errors, obs], i) => {
+          const row = t.rows[i]
+          row.state = state
+          row.order = 0
+          row.obs = obs ?? null
+          row.answers = t.questions.map((q, j) =>
+            j >= count ? null : errors.includes(j) ? (q.right + 1) % q.choices.length : q.right,
+          )
+        })
+        t.rows[0].feedback = 'Tu as vérifié le zéro de la balance avant la pesée.'
+        t.rows[3].feedback = 'Reprends les lots un par un. Vérifie l’unité demandée.'
+        const a = addTask('307', groups[1])
+        a.rows[1].state = 'active'
+        a.rows[1].answers[0] = 1
+        current = 0
+        filter = 'all'
+        learner = 0
+      }
+      const selected = () => tasks[current]
+      const answered = (r) => r.answers.filter((a) => a !== null).length
+      const earned = (t, r) => r.answers.filter((a, j) => a === t.questions[j].right).length
+      function scoreLabel(t, r) {
+        const points = earned(t, r)
+        const total = t.questions.length
+        const label = points + ' / ' + total + ' points'
+        if (t.mode !== 'Évaluation') return label
+        const note = (1 + (5 * points) / total).toLocaleString('fr-CH', { maximumFractionDigits: 2 })
+        return label + ' · Note ' + note + ' / 6'
+      }
+      const progress = (v, n) => '<div class="track"><span style="width:' + (100 * v) / n + '%"></span></div>'
+      const meta = (t) =>
+        t.mode +
+        ' · ' +
+        t.questions.length +
+        ' questions' +
+        (t.due ? ' · Échéance indicative le ' + t.due.split('-').reverse().join('.') : '')
+      function propose(t, r, goal) {
+        if (!r || r.state !== 'valid' || !t.goals.includes(goal)) return ['Non évalué', '']
+        const proof = t.questions
+          .map((q, j) => [q, r.answers[j]])
+          .filter(([q, a]) => q.goal === goal && a !== null)
+        if (proof.length < 2) return ['Non évalué', '']
+        const points = proof.filter(([q, a]) => q.right === a).length
+        if (points === 0) return ['À renforcer', 'bad']
+        if (points === 1 || (modules[t.m].objectives[goal].practical && r.obs === false))
+          return ['En cours', 'alert']
+        if (modules[t.m].objectives[goal].practical && r.obs !== true) return ['À observer', 'wait']
+        return ['Acquis', 'yes']
+      }
+      function paint(html) {
+        main.innerHTML =
+          html +
+          '<p class="space muted">Simulation sur cet appareil · Élèves fictifs · Aucun envoi ni connexion. Actualiser la page efface les changements.</p>'
+        const h = main.querySelector('h1')
+        h.tabIndex = -1
+        h.focus()
+        scrollTo(0, 0)
+        refreshMonitor()
+      }
+      function popup(title, inner) {
+        modal.innerHTML =
+          '<div class="spread"><h2 id="dialog-title">' +
+          esc(title) +
+          '</h2>' +
+          btn('close', 'Fermer', 'tiny') +
+          '</div><div class="stack space">' +
+          inner +
+          '</div>'
+        if (!modal.open) modal.showModal()
+        modal.scrollTop = 0
+      }
+      function tabs() {
+        return (
+          '<nav>' +
+          [
+            ['live', 'Suivi de la fiche'],
+            ['skills', 'Compétences'],
+            ['list', 'Attributions'],
+          ]
+            .map(
+              ([op, text]) =>
+                '<button data-op="' +
+                op +
+                '" ' +
+                (op === screen ? 'aria-current="page"' : '') +
+                '>' +
+                text +
+                '</button>',
+            )
+            .join('') +
+          '</nav>'
+        )
+      }
+      function teacher(tab = 'live') {
+        screen = tab
+        const t = selected()
+        $('tools').innerHTML =
+          btn('project', 'Projeter', 'tiny') +
+          btn('student', 'Vue élève', 'tiny') +
+          btn('reset', 'Réinitialiser', 'link tiny')
+        const banner = message ? '<div role="status" class="note space">' + esc(message) + '</div>' : ''
+        message = ''
+        const picker = choose(
+          'task',
+          'Fiche attribuée',
+          tasks.flatMap((a, i) => (a.m === t.m ? [[i, 'N° ' + (i + 1) + ' · ' + a.title]] : [])),
+          current,
+        )
+        const selector = choose(
+          'module',
+          'Module',
+          Array.from(new Set(tasks.map((a) => a.m))).map((m) => [m, moduleName(m)]),
+          t.m,
+        )
+        const tool =
+          tab === 'live'
+            ? choose(
+                'filter',
+                'Afficher',
+                [
+                  ['all', 'Tous les destinataires'],
+                  ...Object.entries(states).map(([v, [title]]) => [v, title]),
+                ],
+                filter,
+              )
+            : ''
+        paint(
+          '<div class="spread"><div><p class="caption">CFC · 1ʳᵉ année · Classe L1</p><h1>Suivi des élèves</h1></div>' +
+            btn('new', '+ Attribuer une fiche', 'primary') +
+            '</div>' +
+            tabs() +
+            banner +
+            (tab === 'list'
+              ? assignments()
+              : '<div class="filters space">' +
+                selector +
+                (tab === 'live'
+                  ? picker
+                  : choose(
+                      'person',
+                      'Élève',
+                      [
+                        [-1, 'Tous les destinataires'],
+                        ...ids
+                          .filter((i) => tasks.some((a) => a.m === t.m && a.who.includes(i)))
+                          .map((i) => [i, students[i]]),
+                      ],
+                      -1,
+                    )) +
+                tool +
+                '</div>' +
+                (tab === 'skills' ? skills(-1) : live())),
+        )
+      }
+      function assignments() {
+        return (
+          '<div class="stack space">' +
+          tasks
+            .map((t, i) => {
+              const done = t.rows.filter((r) => r.state === 'valid' || r.state === 'sent').length
+              return (
+                '<section class="panel spread"><div><p class="caption">N° ' +
+                (i + 1) +
+                ' · ' +
+                moduleName(t.m) +
+                '</p><h2>' +
+                esc(t.title) +
+                '</h2><p>' +
+                meta(t) +
+                '</p><small>' +
+                done +
+                ' / ' +
+                t.rows.length +
+                ' copies rendues</small></div>' +
+                btn('open:' + i, 'Voir le suivi') +
+                '</section>'
+              )
+            })
+            .reverse()
+            .join('') +
+          '</div>'
+        )
+      }
+      function progressTotals(t) {
+        const n = t.rows.length,
+          started = t.rows.filter((r) => r.state !== 'todo').length
+        const submit = t.rows.filter((r) => r.state === 'valid' || r.state === 'sent').length
+        const count = t.rows.reduce((sum, r) => sum + answered(r), 0)
+        return (
+          '<div class="metrics">' +
+          [
+            ['Destinataires', n],
+            ['Réponses enregistrées', count + ' / ' + n * t.questions.length],
+            ['Copies rendues', submit + ' / ' + n],
+            ['À commencer', n - started],
+          ]
+            .map(
+              ([name, v]) =>
+                '<div class="metric"><small>' + name + '</small><strong>' + v + '</strong></div>',
+            )
+            .join('') +
+          '</div>'
+        )
+      }
+      function cell(q, a, state) {
+        const [label, css, hint] =
+          a === null
+            ? ['–', '', 'Sans réponse']
+            : state !== 'valid'
+              ? ['●', 'go', 'Réponse enregistrée']
+              : a === q.right
+                ? ['✓', 'yes', 'Réponse juste']
+                : ['×', 'bad', 'À reprendre']
+        return (
+          '<span class="dot ' +
+          css +
+          '" role="img" aria-label="' +
+          hint +
+          '" title="' +
+          hint +
+          '">' +
+          label +
+          '</span>'
+        )
+      }
+      function live(t = selected(), mirror = false) {
+        const n = t.questions.length,
+          rows = t.rows.filter((r) => mirror || filter === 'all' || r.state === filter)
+        return (
+          progressTotals(t) +
+          '<section class="panel"><div class="spread"><div><h2>' +
+          esc(t.title) +
+          '</h2><small>' +
+          meta(t) +
+          '</small></div>' +
+          pill(rows.length + ' sur ' + t.rows.length + ' élèves', 'go') +
+          '</div>' +
+          '<div class="grid" tabindex="0" role="region" aria-label="Progression par question"><table><thead><tr><th>Élève</th><th>État</th><th>Progression</th>' +
+          t.questions
+            .map(
+              (q, i) =>
+                '<th class="center" scope="col" title="' +
+                esc(q.prompt) +
+                '">' +
+                (mirror
+                  ? 'Q' + (i + 1)
+                  : '<button class="link tiny" data-op="question:' +
+                    i +
+                    '" aria-label="Analyser la question ' +
+                    (i + 1) +
+                    '">Q' +
+                    (i + 1) +
+                    '</button>') +
+                '</th>',
+            )
+            .join('') +
+          '<th>Points</th>' +
+          (mirror ? '' : '<th>Copie</th>') +
+          '</tr></thead><tbody>' +
+          rows
+            .map(
+              (r) =>
+                '<tr><td><b>' +
+                students[r.id] +
+                '</b></td><td>' +
+                pill(...states[r.state]) +
+                '</td><td>' +
+                answered(r) +
+                ' / ' +
+                n +
+                progress(answered(r), n) +
+                '</td>' +
+                t.questions
+                  .map((q, i) => '<td class="center">' + cell(q, r.answers[i], r.state) + '</td>')
+                  .join('') +
+                '<td>' +
+                (r.state === 'valid' ? earned(t, r) + ' / ' + n : '—') +
+                '</td>' +
+                (mirror
+                  ? ''
+                  : '<td>' +
+                    btn('row:' + r.id, r.state === 'sent' ? 'Corriger' : 'Détails', 'link') +
+                    '</td>') +
+                '</tr>',
+            )
+            .join('') +
+          '</tbody></table></div>' +
+          (!rows.length ? '<p>Aucun élève dans ce filtre.</p>' : '') +
+          '<div class="legend"><span><b class="dot">–</b> Sans réponse</span><span><b class="dot go">●</b> Enregistrée</span><span><b class="dot yes">✓</b> Juste</span><span><b class="dot bad">×</b> À reprendre</span></div></section>'
+        )
+      }
+      function analyseQuestion(index) {
+        const t = selected(),
+          q = t.questions[index]
+        const answeredCount = t.rows.filter((r) => r.answers[index] !== null).length
+        const validated = t.rows.filter((r) => r.state === 'valid')
+        const byChoice = !validated.length
+          ? []
+          : q.choices.map((choice, i) => {
+              const count = validated.filter((r) => r.answers[index] === i).length
+              return (
+                '<div class="box"><div class="spread"><b>' +
+                esc(choice) +
+                '</b>' +
+                (i === q.right ? pill('Réponse attendue', 'yes') : '') +
+                '<span>' +
+                count +
+                ' / ' +
+                validated.length +
+                '</span></div>' +
+                progress(count, validated.length) +
+                '</div>'
+              )
+            })
+        popup(
+          'Question ' + (index + 1) + ' · Toute la fiche',
+          '<p class="caption">' +
+            esc(modules[t.m].objectives[q.goal].name) +
+            '</p><b>' +
+            esc(q.prompt) +
+            '</b><p>' +
+            answeredCount +
+            ' / ' +
+            t.rows.length +
+            ' réponses enregistrées</p>' +
+            (validated.length
+              ? '<h3>Choix dans les copies validées</h3>' + byChoice.join('')
+              : '<p class="note">Valide une copie pour voir la répartition des choix.</p>') +
+            '<p>' +
+            esc(q.why) +
+            '</p>',
+        )
+      }
+      // Fenêtre en lecture seule sur le même appareil, réservée à cette simulation.
+      let monitor = null
+      function closeMonitor() {
+        if (monitor && !monitor.closed) monitor.close()
+        monitor = null
+      }
+      function openMonitor() {
+        if (!monitor || monitor.closed) {
+          monitor = window.open('', '_blank', 'popup,width=1100,height=840')
+          if (!monitor) {
+            popup(
+              'Fenêtre indisponible',
+              '<p>Autorise les fenêtres supplémentaires ou utilise le bouton « Vue enseignant ».</p>',
+            )
+            return
+          }
+          const doc = monitor.document
+          doc.documentElement.lang = 'fr'
+          doc.title = 'Suivi en direct · Démo ClairFLE'
+          doc.head.append(document.querySelector('style').cloneNode(true))
+          doc.body.innerHTML =
+            '<main><p class="caption">Suivi privé · Données fictives · Même appareil</p><h1></h1><p class="muted">Réponds dans la première fenêtre. Le tableau suit la fiche ouverte.</p><div id="board"></div></main>'
+        }
+        refreshMonitor()
+        monitor.focus()
+      }
+      function refreshMonitor() {
+        if (!monitor || monitor.closed) return
+        try {
+          const doc = monitor.document,
+            board = doc.getElementById('board')
+          if (!board) {
+            monitor = null
+            return
+          }
+          const t = screen === 'work' ? tasks[questionView] : selected()
+          doc.querySelector('h1').textContent = moduleName(t.m)
+          const x = board.querySelector('.grid')?.scrollLeft || 0
+          board.innerHTML = live(t, true)
+          board.querySelector('.grid').scrollLeft = x
+        } catch {
+          // La fenêtre a été fermée ou a quitté la maquette.
+          monitor = null
+        }
+      }
+      window.addEventListener('pagehide', closeMonitor)
+      function lastProof(m, id, g) {
+        let best
+        for (let j = tasks.length - 1; j >= 0; j--) {
+          const t = tasks[j],
+            r = t.rows.find((r) => r.id === id)
+          if (
+            t.m === m &&
+            !t.target &&
+            r?.state === 'valid' &&
+            t.goals.includes(g) &&
+            (!best || r.order > best.r.order)
+          )
+            best = { t, r, index: j }
+        }
+        return best
+      }
+      function skills(person) {
+        const m = selected().m,
+          goals = modules[m].objectives
+        const roster = ids.filter((id) => tasks.some((t) => t.m === m && t.who.includes(id)))
+        const learners = person < 0 ? roster : [person]
+        const cells = learners.map((id) =>
+          goals.map((g, k) => {
+            const proof = lastProof(m, id, k)
+            return proof ? propose(proof.t, proof.r, k) : ['Non évalué', '']
+          }),
+        )
+        const pct = (k) => cells.filter((c) => c[k][0] === 'Acquis').length + ' / ' + learners.length
+        return (
+          '<div id="skills" class="stack space"><div class="panel"><div class="spread"><h2>Acquis par objectif</h2>' +
+          pill('Module ' + m, 'wait') +
+          '</div><p class="muted">Dernière fiche validée pour chaque objectif, hors reprises ciblées. Un geste doit être observé en atelier.</p><div class="grid" role="region" tabindex="0" aria-label="Matrice des acquis"><table><thead><tr><th>Élève</th>' +
+          goals.map((g, k) => '<th>' + g.name + '<small>' + pct(k) + ' acquis</small></th>').join('') +
+          '</tr></thead><tbody>' +
+          learners
+            .map(
+              (id, i) =>
+                '<tr><td><b>' +
+                students[id] +
+                '</b></td>' +
+                goals
+                  .map(
+                    (g, k) => '<td>' + btn('proof:' + id + ':' + k, pill(...cells[i][k]), 'link') + '</td>',
+                  )
+                  .join('') +
+                '</tr>',
+            )
+            .join('') +
+          '</tbody></table></div></div>' +
+          '<section class="panel stack"><h2>Que retravailler ?</h2>' +
+          goals
+            .map((g, k) => {
+              const revise = learners.filter((id, i) => ['À renforcer', 'En cours'].includes(cells[i][k][0]))
+              const observe = learners.filter((id, i) => cells[i][k][0] === 'À observer')
+              return (
+                '<div class="spread"><div><b>' +
+                g.name +
+                '</b><small>' +
+                g.criterion +
+                '</small></div>' +
+                (revise.length
+                  ? btn('remedy:' + person + ':' + k, 'Exercer à nouveau · ' + revise.length, 'tiny')
+                  : '') +
+                (observe.length
+                  ? btn('proof:' + observe[0] + ':' + k, 'À observer · ' + observe.length, 'tiny')
+                  : '') +
+                '</div>'
+              )
+            })
+            .join('') +
+          '</section></div>'
+        )
+      }
+      function proofDialog(id, k) {
+        const m = selected().m,
+          g = modules[m].objectives[k],
+          proof = lastProof(m, id, k)
+        const entries = tasks
+          .map((t, j) => ({ t, j, r: t.rows.find((r) => r.id === id) }))
+          .filter(({ t, r }) => t.m === m && t.goals.includes(k) && r?.state === 'valid')
+          .sort((a, b) => b.r.order - a.r.order)
+        popup(
+          students[id] + ' · ' + g.name,
+          '<p>' +
+            g.criterion +
+            '</p>' +
+            (!proof ? '<p class="note">Aucune fiche validée ne compte encore pour cet objectif.</p>' : '') +
+            entries
+              .map(
+                ({ t, r, j }) =>
+                  '<div class="box"><p class="caption">Fiche n° ' +
+                  (j + 1) +
+                  ' · ' +
+                  esc(t.title) +
+                  '</p>' +
+                  (t.target ? pill('Entraînement hors bilan') : pill(...propose(t, r, k))) +
+                  t.questions
+                    .map((q, i) =>
+                      q.goal === k
+                        ? '<p class="space">' +
+                          cell(q, r.answers[i], r.state) +
+                          ' ' +
+                          esc(q.prompt) +
+                          '</p><small>Réponse donnée · ' +
+                          esc(q.choices[r.answers[i]]) +
+                          '</small>'
+                        : '',
+                    )
+                    .join('') +
+                  (g.practical && !t.target
+                    ? '<p class="space">' +
+                      (r.obs === null
+                        ? proof.index === j
+                          ? 'Observation à renseigner'
+                          : 'Geste non observé'
+                        : r.obs
+                          ? 'Geste réussi'
+                          : 'Geste à retravailler') +
+                      '</p>'
+                    : '') +
+                  '</div>',
+              )
+              .join('') +
+            (g.practical && proof
+              ? '<label>Observation du geste pour la fiche n° ' +
+                (proof.index + 1) +
+                '<select id="observed">' +
+                options(
+                  [
+                    ['', 'Choisir un résultat'],
+                    ['yes', 'Réussi en autonomie'],
+                    ['no', 'À retravailler'],
+                  ],
+                  '',
+                ) +
+                '</select></label>' +
+                btn('observe:' + id + ':' + k, 'Enregistrer l’observation', 'primary')
+              : ''),
+        )
+      }
+      function copyDialog(id) {
+        const t = selected(),
+          r = t.rows.find((r) => r.id === id)
+        const canRead = r.state === 'sent' || r.state === 'valid'
+        popup(
+          students[id] + ' · ' + t.title,
+          '<div class="row">' +
+            pill(...states[r.state]) +
+            '<b>' +
+            answered(r) +
+            ' / ' +
+            t.questions.length +
+            ' réponses</b></div>' +
+            (!canRead
+              ? '<p class="note">La copie sera visible après la remise.</p>' +
+                btn('as:' + id, 'Simuler le parcours de cet élève', 'primary')
+              : '<div class="spread"><b>Correction des choix</b><b class="score">' +
+                scoreLabel(t, r) +
+                '</b></div>' +
+                t.questions
+                  .map(
+                    (q, i) =>
+                      '<div class="box"><small>Q' +
+                      (i + 1) +
+                      ' · ' +
+                      modules[t.m].objectives[q.goal].name +
+                      '</small><p><b>' +
+                      esc(q.prompt) +
+                      '</b></p><p>' +
+                      cell(q, r.answers[i], 'valid') +
+                      ' ' +
+                      esc(q.choices[r.answers[i]]) +
+                      '</p><small>' +
+                      esc(q.why) +
+                      '</small></div>',
+                  )
+                  .join('') +
+                (r.state === 'sent'
+                  ? '<label>Retour à l’élève<textarea id="note" rows="2" maxlength="500" placeholder="Un point réussi et une prochaine étape"></textarea></label><p class="muted">La validation publie le corrigé et les résultats. Les gestes restent à observer.</p>' +
+                    btn('validate:' + id, 'Valider la correction', 'primary')
+                  : '<p>' + esc(r.feedback) + '</p>' + btn('skills', 'Voir les compétences', 'primary'))),
+        )
+      }
+      function assignForm(previous = false) {
+        screen = 'new'
+        $('tools').innerHTML = btn('live', 'Retour au suivi', 'tiny')
+        if (!previous)
+          newTask = {
+            m: selected().m,
+            who: [...ids],
+            group: '0',
+            mode: 'Entraînement',
+            goals: [0, 1, 2],
+            due: '',
+            target: false,
+          }
+        const a = newTask
+        const changes = choose(
+          'source',
+          'Module et fiche enregistrée',
+          Object.keys(modules).map((m) => [m, m + ' · ' + modules[m].title]),
+          a.m,
+        )
+        const recipients = choose(
+          'group',
+          'Destinataires',
+          [
+            [0, 'Classe L1 · 6 élèves'],
+            [1, 'Groupe A · 3 élèves'],
+            [2, 'Groupe B · 3 élèves'],
+            [3, 'Sélection individuelle'],
+          ],
+          a.group,
+        )
+        paint(
+          '<p class="caption">Logistique · Classe L1</p><h1>Attribuer une fiche</h1>' +
+            '<div class="split space"><section class="panel stack"><h2>1. Que veux-tu travailler ?</h2>' +
+            (a.target ? '<p class="note">Reprise ciblée · ' + moduleName(a.m) + '</p>' : changes) +
+            '<div id="targets">' +
+            objectiveList() +
+            '</div>' +
+            (a.target
+              ? '<p>Entraînement de reprise. Ce nouvel essai ne remplace pas les preuves initiales.</p>'
+              : choose(
+                  'mode',
+                  'Type de travail',
+                  [
+                    ['Entraînement', 'Entraînement'],
+                    ['Évaluation', 'Évaluation'],
+                  ],
+                  a.mode,
+                )) +
+            '<label>Échéance facultative<input id="due" type="date" value="' +
+            esc(a.due) +
+            '"></label><small>Dans cette démo, l’échéance est indicative. Aucun travail n’est surveillé.</small></section>' +
+            '<section class="panel stack"><h2>2. À qui ?</h2>' +
+            recipients +
+            '<small>Comptes scolaires @edu.vs.ch · Classe fictive</small><div id="roster" class="split">' +
+            roster() +
+            '</div>' +
+            '<p class="note" id="count" role="status"></p><div class="spread">' +
+            btn('live', 'Annuler', 'link') +
+            btn('preview', 'Vérifier l’attribution', 'primary') +
+            '</div></section></div>',
+        )
+        syncCount()
+      }
+      function objectiveList() {
+        return (
+          '<div class="stack"><b>Objectifs de la fiche</b>' +
+          newTask.goals
+            .map((k) => {
+              const g = modules[newTask.m].objectives[k]
+              return (
+                '<div><p>' +
+                g.name +
+                '</p><small>2 questions' +
+                (g.practical && !newTask.target ? ' et une observation en atelier' : '') +
+                '</small></div>'
+              )
+            })
+            .join('') +
+          '</div>'
+        )
+      }
+      function roster() {
+        return ids
+          .map(
+            (i) =>
+              '<label class="pick"><input type="checkbox" value="' +
+              i +
+              '" name="student" ' +
+              (newTask.who.includes(i) ? 'checked' : '') +
+              '>' +
+              students[i] +
+              '</label>',
+          )
+          .join('')
+      }
+      function syncCount() {
+        const n = newTask.who.length
+        $('count').textContent = n
+          ? n +
+            ' destinataire' +
+            (n > 1 ? 's' : '') +
+            ' · ' +
+            newTask.goals.length * 2 +
+            ' questions par élève'
+          : 'Choisis au moins un élève.'
+        document.querySelector('[data-op="preview"]').disabled = n === 0
+      }
+      function preview() {
+        const a = newTask
+        popup(
+          'Vérifier l’attribution',
+          '<p class="caption">' +
+            moduleName(a.m) +
+            '</p><h3>' +
+            esc(a.title || modules[a.m].title) +
+            '</h3>' +
+            objectiveList() +
+            '<p><b>' +
+            a.mode +
+            '</b> · ' +
+            (a.due ? 'Échéance indicative le ' + a.due.split('-').reverse().join('.') : 'Sans échéance') +
+            '</p><p>' +
+            a.who.length +
+            ' destinataire(s) · ' +
+            a.who.map((id) => students[id]).join(', ') +
+            '</p><p class="note">Dans cette démo, la fiche apparaît uniquement dans les espaces fictifs sélectionnés.</p>' +
+            btn('publish', 'Confirmer l’attribution', 'primary'),
+        )
+      }
+      function dashboardStudent() {
+        screen = 'student'
+        $('tools').innerHTML =
+          btn('monitor', 'Suivi en direct', 'tiny') + btn('teacher', 'Vue enseignant', 'tiny')
+        const list = tasks
+          .map((t, i) => ({ t, i, r: t.rows.find((r) => r.id === learner) }))
+          .filter((item) => item.r)
+          .reverse()
+        paint(
+          '<div class="narrow"><div class="spread"><div><p class="caption">Mon espace · Logistique</p><h1>Mes fiches</h1></div>' +
+            choose(
+              'learner',
+              'Simuler un compte élève',
+              ids.map((i) => [i, students[i]]),
+              learner,
+            ) +
+            '</div>' +
+            '<div class="stack space">' +
+            list
+              .map(
+                ({ t, i, r }) =>
+                  '<section class="panel stack"><div class="spread"><b class="accent">Module ' +
+                  t.m +
+                  ' · Fiche ' +
+                  (i + 1) +
+                  '</b>' +
+                  pill(
+                    ...(r.state === 'sent'
+                      ? ['Rendue', 'wait']
+                      : r.state === 'valid'
+                        ? ['Corrigée', 'yes']
+                        : states[r.state]),
+                  ) +
+                  '</div><h2>' +
+                  esc(t.title) +
+                  '</h2><small>' +
+                  meta(t) +
+                  '</small>' +
+                  '<div>' +
+                  answered(r) +
+                  ' / ' +
+                  t.questions.length +
+                  ' réponses' +
+                  progress(answered(r), t.questions.length) +
+                  '</div>' +
+                  (r.state === 'sent'
+                    ? '<p>Ta fiche est rendue. Ton professeur la corrige.</p>'
+                    : btn(
+                        'work:' + i,
+                        r.state === 'valid'
+                          ? 'Voir mon retour'
+                          : r.state === 'todo'
+                            ? 'Commencer'
+                            : 'Continuer',
+                        'primary',
+                      )) +
+                  '</section>',
+              )
+              .join('') +
+            (list.length ? '' : '<p>Tu n’as pas encore de fiche.</p>') +
+            '</div></div>',
+        )
+      }
+      function work(i) {
+        screen = 'work'
+        questionView = i
+        const t = tasks[i],
+          r = t.rows.find((r) => r.id === learner),
+          reviewed = r?.state === 'valid'
+        if (!r || r.state === 'sent') return dashboardStudent()
+        current = i
+        if (r.state === 'todo') r.state = 'active'
+        const goals = modules[t.m].objectives
+        paint(
+          '<div class="narrow stack"><div class="spread"><p class="caption">' +
+            students[learner] +
+            ' · Module ' +
+            t.m +
+            '</p>' +
+            btn('student', 'Mes fiches') +
+            '</div><h1>' +
+            esc(t.title) +
+            '</h1>' +
+            (reviewed
+              ? '<div class="panel stack"><b>' +
+                scoreLabel(t, r) +
+                '</b><p>' +
+                esc(r.feedback) +
+                '</p>' +
+                (t.target
+                  ? '<small>Reprise pour t’entraîner. Ton bilan initial est conservé.</small>'
+                  : t.goals
+                      .map(
+                        (k) =>
+                          '<div class="spread">' + goals[k].name + ' ' + pill(...propose(t, r, k)) + '</div>',
+                      )
+                      .join('')) +
+                '</div>'
+              : '<div class="note"><b>Ce que tu vas apprendre</b>' +
+                t.goals.map((k) => '<p>• ' + goals[k].name + '</p>').join('') +
+                '</div><p id="saved" role="status"></p>') +
+            t.questions
+              .map(
+                (q, j) =>
+                  '<section class="panel stack"><small>Question ' +
+                  (j + 1) +
+                  ' sur ' +
+                  t.questions.length +
+                  '</small><h2 id="prompt' +
+                  j +
+                  '">' +
+                  esc(q.prompt) +
+                  '</h2>' +
+                  (reviewed
+                    ? '<p>' +
+                      cell(q, r.answers[j], 'valid') +
+                      ' Ta réponse · ' +
+                      esc(q.choices[r.answers[j]]) +
+                      '</p><p>Réponse attendue · ' +
+                      esc(q.choices[q.right]) +
+                      '</p><small>' +
+                      esc(q.why) +
+                      '</small>'
+                    : '<div class="stack" role="radiogroup" aria-labelledby="prompt' +
+                      j +
+                      '">' +
+                      q.choices
+                        .map(
+                          (c, n) =>
+                            '<label class="pick"><input name="q' +
+                            j +
+                            '" type="radio" value="' +
+                            n +
+                            '" ' +
+                            (r.answers[j] === n ? 'checked' : '') +
+                            '>' +
+                            esc(c) +
+                            '</label>',
+                        )
+                        .join('') +
+                      '</div>') +
+                  '</section>',
+              )
+              .join('') +
+            (reviewed ? btn('student', 'Retour à mes fiches') : btn('submit', 'Rendre ma fiche', 'primary')) +
+            '</div>',
+        )
+        if (!reviewed) saveLabel(t, r)
+      }
+      function saveLabel(t, r) {
+        const n = answered(r)
+        $('saved').textContent = n + ' / ' + t.questions.length + ' réponses · Conservées dans cette démo'
+        main.querySelector('[data-op="submit"]').disabled = n < t.questions.length
+      }
+      function project() {
+        const t = selected(),
+          rendered = t.rows.filter((r) => ['sent', 'valid'].includes(r.state)).length
+        screen = 'projection'
+        $('tools').innerHTML = btn('teacher', 'Quitter la projection', 'tiny')
+        paint(
+          '<div class="panel narrow stack"><p class="caption">Projection · Module ' +
+            t.m +
+            '</p><h1>Progression de la classe</h1>' +
+            (t.rows.length < 5
+              ? '<p>Le groupe est trop petit pour afficher les statistiques.</p>'
+              : '<div><p class="score"><b>' +
+                rendered +
+                ' / ' +
+                t.rows.length +
+                ' fiches rendues</b></p>' +
+                progress(rendered, t.rows.length) +
+                '</div>') +
+            '<p>Les élèves avancent à leur rythme. Pensez à rendre votre fiche.</p></div>',
+        )
+      }
+      main.addEventListener('change', (e) => {
+        const { id, name, value } = e.target
+        if (id === 'task') {
+          current = +value
+          filter = 'all'
+          teacher()
+        }
+        if (id === 'module') {
+          current = tasks.findLastIndex((t) => t.m === value)
+          filter = 'all'
+          teacher(screen)
+        }
+        if (id === 'filter') {
+          filter = value
+          teacher()
+        }
+        if (id === 'person') $('skills').outerHTML = skills(+value)
+        if (id === 'learner') {
+          learner = +value
+          dashboardStudent()
+        }
+        if (id === 'mode') newTask.mode = value
+        if (id === 'due') newTask.due = value
+        if (id === 'source') {
+          newTask.m = value
+          $('targets').innerHTML = objectiveList()
+        }
+        if (id === 'group') {
+          newTask.group = value
+          newTask.who = [...(groups[value] || [])]
+          $('roster').innerHTML = roster()
+          syncCount()
+        }
+        if (name === 'student') {
+          newTask.who = Array.from(main.querySelectorAll('[name=student]:checked'), (el) => +el.value)
+          newTask.group = '3'
+          $('group').value = '3'
+          syncCount()
+        }
+        if (screen === 'work' && /^q\d+$/.test(name)) {
+          const t = tasks[questionView],
+            r = t.rows.find((r) => r.id === learner)
+          if (r.state === 'active') {
+            r.answers[+name.slice(1)] = +value
+            saveLabel(t, r)
+            refreshMonitor()
+          }
+        }
+      })
+      let serial = 1
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-op]')
+        if (!b || !b.isConnected || b.disabled) return
+        const [act, i, j] = b.dataset.op.split(':')
+        const t = selected()
+        if (act === 'observe' && !$('observed').value) return
+        const observed = $('observed')?.value,
+          feedback = $('note')?.value || ''
+        if (modal.open) modal.close()
+        switch (act) {
+          case 'close':
+            break
+          case 'reset':
+            popup(
+              'Réinitialiser la démo ?',
+              'Les attributions et les réponses de cet essai seront effacées.' +
+                btn('reset-ok', 'Réinitialiser', 'primary'),
+            )
+            break
+          case 'reset-ok':
+            closeMonitor()
+            seed()
+            teacher()
+            break
+          case 'teacher':
+          case 'live':
+            filter = 'all'
+            teacher()
+            break
+          case 'list':
+          case 'skills':
+            teacher(act)
+            break
+          case 'open':
+            current = +i
+            filter = 'all'
+            teacher()
+            break
+          case 'row':
+            copyDialog(+i)
+            break
+          case 'proof':
+            proofDialog(+i, +j)
+            break
+          case 'observe': {
+            const proof = lastProof(t.m, +i, +j)
+            proof.r.obs = observed === 'yes'
+            message = 'Observation enregistrée pour ' + students[+i] + '.'
+            teacher('skills')
+            break
+          }
+          case 'validate': {
+            const r = t.rows.find((r) => r.id === +i)
+            if (r?.state !== 'sent') return
+            r.state = 'valid'
+            r.feedback = feedback
+            r.order = ++serial
+            filter = 'all'
+            message = 'Correction visible par ' + students[r.id] + '.'
+            teacher()
+            break
+          }
+          case 'new':
+            assignForm()
+            break
+          case 'remedy': {
+            const who = ids.filter((id) => {
+              if (+i >= 0 && +i !== id) return false
+              const p = lastProof(t.m, id, +j)
+              return p && ['À renforcer', 'En cours'].includes(propose(p.t, p.r, +j)[0])
+            })
+            newTask = {
+              m: t.m,
+              title: 'Reprise · ' + modules[t.m].objectives[+j].name,
+              who,
+              mode: 'Entraînement',
+              due: '',
+              group: 3,
+              target: true,
+              goals: [+j],
+            }
+            assignForm(true)
+            break
+          }
+          case 'preview':
+            if (newTask.who.length) preview()
+            break
+          case 'publish': {
+            const a = newTask
+            if (!a || !a.who.length) return
+            const item = addTask(a.m, a.who, a.title, a.mode, a.due, a.goals)
+            item.target = a.target
+            newTask = null
+            current = tasks.length - 1
+            filter = 'all'
+            message = 'Fiche attribuée à ' + item.rows.length + ' élève(s) dans la démo.'
+            teacher()
+            break
+          }
+          case 'monitor':
+            openMonitor()
+            break
+          case 'question':
+            analyseQuestion(+i)
+            break
+          case 'project':
+            closeMonitor()
+            project()
+            break
+          case 'as':
+            learner = +i
+            dashboardStudent()
+            break
+          case 'student':
+            dashboardStudent()
+            break
+          case 'work':
+            work(+i)
+            break
+          case 'submit':
+            popup(
+              'Rendre ma fiche ?',
+              '<p>Après l’envoi, tu peux consulter ta fiche quand elle est corrigée.</p>' +
+                btn('confirm', 'Confirmer le rendu', 'primary'),
+            )
+            break
+          case 'confirm': {
+            const a = tasks[questionView],
+              r = a.rows.find((r) => r.id === learner)
+            if (r.state !== 'active' || answered(r) !== a.questions.length) return
+            r.state = 'sent'
+            dashboardStudent()
+            break
+          }
+        }
+      })
+      seed()
+      teacher()
+    </script>
+  </body>
+</html>
