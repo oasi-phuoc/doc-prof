@@ -44,7 +44,7 @@ const { extraWriting, writtenChoices, dedicatedReplies } = get('documents')
 const { initiatives } = get('documents/initiatives')
 const { writtenPractice } = get('scenarios/production-practice')
 const expressions = new Set()
-for (const [unit, start] of Object.entries({ 'a1-l11': 41, boissons: 41, marche: 40 })) {
+for (const [unit, start] of Object.entries({ 'a1-l11': 41, boissons: 41, marche: 40, 'a1-l12': 40, viennoiseries: 40, patisseries: 40, recette: 41 })) {
   test('Situation illustrée et conservation des anciens indices · ' + unit, () => {
     const choices = writtenChoices(unit, 'PE')
     const replies = dedicatedReplies(unit)
