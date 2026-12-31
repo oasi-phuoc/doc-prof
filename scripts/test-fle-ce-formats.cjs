@@ -48,8 +48,10 @@ const firstIndex = {
   patisseries:34,
   recette:34,
   monCorps:30,
+  monVisage:30,
 }
 const topics = {
+  monVisage:/visage|œil|yeux|nez|bouche|joue|menton|oreille|front|dent|sourcil|lèvre|cheveu|moustache|barbe|lunette|cils?/iu,
   monCorps:/corps|pied|bras|main|coude|poignet|épaule|genou|cheville|dos|jambe|doigt|tête|ventre|orteil|pouce|cuisse|cou\b/iu,
   recette:/recette|gramme|litre|quantité|cuillère|portion|balance|cuisson|ingrédient|peser|poids|doseur|mesur|kilo|tasse|louche|bouteille|parts/iu,
   patisseries:/pâtiss|gâteau|biscuit|tarte|éclair|dessert|macaron|muffin|flan/iu,

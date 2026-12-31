@@ -53,6 +53,7 @@ import { viennoiseries } from './lectures/viennoiseries'
 import { patisseries } from './lectures/patisseries'
 import { recette } from './lectures/recette'
 import { monCorps } from './lectures/monCorps'
+import { monVisage } from './lectures/monVisage'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -165,6 +166,7 @@ const supplements:Record<string,Support[]> = {
   patisseries,
   recette,
   monCorps,
+  monVisage,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)
