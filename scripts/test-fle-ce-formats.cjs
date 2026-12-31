@@ -46,8 +46,10 @@ const firstIndex = {
   'a1-l12':34,
   viennoiseries:34,
   patisseries:34,
+  recette:34,
 }
 const topics = {
+  recette:/recette|gramme|litre|quantité|cuillère|portion|balance|cuisson|ingrédient|peser|poids|doseur|mesur|kilo|tasse|louche|bouteille|parts/iu,
   patisseries:/pâtiss|gâteau|biscuit|tarte|éclair|dessert|macaron|muffin|flan/iu,
   viennoiseries:/viennoiserie|croissant|brioche|pains? aux? (?:chocolat|lait|raisins)|chausson/iu,
   'a1-l12':/pain|baguette|sandwich|boulanger|fournil|tartine|tresse/iu,
