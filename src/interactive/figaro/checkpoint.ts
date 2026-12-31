@@ -7,7 +7,7 @@ import type { Reference } from './worksheet'
 
 // Persist the reference and decisions, never a copy of the worksheet, its key
 // or its model answers. Reload and authorize the source before replaying.
-export type ResumeSource = { authoredId: string } | { bank: Selection } | { source: Pick<Reference, 'id' | 'version' | 'seed'> & { localDraw?: true } }
+export type ResumeSource = { authoredId: string } | { compositionId: string } | { bank: Selection } | { source: Pick<Reference, 'id' | 'version' | 'seed'> & { localDraw?: true } }
 export type PlayOptions = { mascot: MascotKind; seconds: number; automatic: boolean; contrast?: boolean }
 export const initialOptions: PlayOptions = { mascot: 'owl', seconds: 0, automatic: false }
 export const secondsOptions = [0, 15, 30, 60, 90, 120]
@@ -30,7 +30,8 @@ export const checkpointKey = (scope: string) => 'clairfle.figaro.v1.' + hash(sco
 const week = 7 * 86400000
 
 export function checkpoint(source: ResumeSource, game: Game, options?: PlayOptions): Checkpoint {
-  if (game.questions.some(q => (!q.origin && !('authoredId' in source)) || invalidQuestion(q, [], game.kind === 'figaro'))) throw Error('Série modifiée')
+  if (game.questions.some(q => (!q.origin && !('authoredId' in source) && !('compositionId' in source)) ||
+    invalidQuestion(q, [], game.kind === 'figaro'))) throw Error('Série modifiée')
   return {
     version: 1, mode: game.mode, kind: game.kind, source, expires: Date.now() + week,
     fingerprint: hash(canonicalJson(game.questions)), events: [], options,
@@ -43,7 +44,8 @@ export function readCheckpoint(raw: string, now = Date.now()): Checkpoint | null
     !['solo', 'classe'].includes(data.mode) || !['quiz', 'figaro'].includes(data.kind) ||
     typeof data.source !== 'object' || !data.source ||
     Object.keys(data.source).length !== 1 ||
-    (!data.source.bank && !data.source.source && !(typeof data.source.authoredId === 'string' && data.source.authoredId.length)) ||
+    (!data.source.bank && !data.source.source && !(typeof data.source.authoredId === 'string' && data.source.authoredId.length) &&
+      !(typeof data.source.compositionId === 'string' && data.source.compositionId.length)) ||
     !Number.isSafeInteger(data.fingerprint) || !Array.isArray(data.events) || data.events.length > 10000) {
     throw Error('Version de sauvegarde inconnue.')
   }

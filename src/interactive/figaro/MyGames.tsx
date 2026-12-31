@@ -1,11 +1,64 @@
 import { useState } from 'react'
 import { changeShelf, draftKey, personalDraft, saveDraft, openAuthored, readShelf, shelfKey, type SavedGame } from './authored'
 import { sessionKey } from './current'
+import { deleteEdition, editions, saveEdition } from './composition'
+import type { Draft } from './combine'
 import { labels, type Chapter, type Question } from './catalog'
 
 type Library = { allowed: Chapter[]; scope: string }
 
-export function MyGames({ allowed, scope, choose }: Library & { choose: (copy: ReturnType<typeof openAuthored>) => void }) {
+type Removed = { removed: (id: string) => void }
+export function Compositions({ scope, open, removed }: Removed & { scope: string; open: (id:string) => void }) {
+  const [items, set] = useState(() => {
+    try { return editions(scope) } catch { return null }
+  })
+  if (!items) return <p role="alert">Jeux composés indisponibles sur cet appareil.</p>
+  if (!items.length) return null
+  return <section className="fg-panel">
+    <h2>Jeux composés sur cet appareil</h2>
+    <p>Les sources doivent rester accessibles et inchangées. Chaque version reste dans ce navigateur jusqu’à sa suppression.</p>
+    {items.map(({ id, title, count }) => <div className="fg-line" key={id}>
+      <button onClick={() => open(id)}>{title}<small>{count} question{count > 1 && 's'}</small></button>
+      <button aria-label={'Supprimer ' + title} onClick={() => {
+        if (!confirm('Supprimer cette version du jeu « ' + title + ' » et sa progression ?')) return
+        try { deleteEdition(scope, id); removed(id); set(editions(scope)) } catch { set(null) }
+      }}>Supprimer</button>
+    </div>)}
+  </section>
+}
+
+export function SaveComposition({ scope, allowed, draft, saved }: Library & {
+  draft: Draft; saved: (name: string, id: string) => void
+}) {
+  const [name, set] = useState('')
+  const [message, notify] = useState('')
+  const [busy, wait] = useState(false)
+  const fallback = labels[draft.chapter.domain] + ' · Jeu composé'
+  const save = async () => {
+    wait(true)
+    notify('')
+    try {
+      const title = name.trim() || fallback
+      const id = await saveEdition(scope, allowed, draft, title)
+      saved(title, id)
+      notify('Version enregistrée dans « Créer un jeu ».')
+    } catch {
+      notify('Enregistrement impossible. Vérifie le stockage, la connexion et les versions des sources. Les corrections des questions d’origine restent dans cet onglet.')
+    } finally { wait(false) }
+  }
+  return <details>
+    <summary>Enregistrer le jeu sur cet appareil</summary>
+    <div className="fg-stack">
+      <p>Ce navigateur conserve le titre, les références, l’ordre et tes nouvelles questions jusqu’à suppression. Une modification du cours ou de la fiche peut empêcher la réouverture. Évite les postes partagés.</p>
+      <label>Titre du jeu<input disabled={busy} maxLength={100} value={name} placeholder={fallback}
+        onChange={e => { set(e.target.value); notify('') }} /></label>
+      <button disabled={busy} onClick={save}>{busy ? 'Vérification…' : 'Enregistrer une version'}</button>
+      {message && <p role="status">{message}</p>}
+    </div>
+  </details>
+}
+
+export function MyGames({ allowed, scope, choose, removed }: Library & Removed & { choose: (copy: ReturnType<typeof openAuthored>) => void }) {
   const [error, warn] = useState(false)
   const [draft, setDraft] = useState(() => {
     try { return personalDraft(scope, allowed) } catch { return null }
@@ -46,9 +99,9 @@ export function MyGames({ allowed, scope, choose }: Library & { choose: (copy: R
         choose(openAuthored(g, allowed))
       }}>{g.title}<small>{labels[g.domain]} · {g.questions.length} question(s)</small></button>
       <button aria-label={'Supprimer ' + g.title} onClick={() => {
-        if (!confirm('Supprimer cette version du jeu « ' + g.title + ' » ?')) return
+        if (!confirm('Supprimer cette version du jeu « ' + g.title + ' » et sa progression ?')) return
         if (scope !== sessionKey()) { warn(true); return }
-        try { set(changeShelf(scope, allowed, g.id)) } catch { warn(true) }
+        try { set(changeShelf(scope, allowed, g.id)); removed(g.id) } catch { warn(true) }
       }}>Supprimer</button>
     </div>)}
     </>}

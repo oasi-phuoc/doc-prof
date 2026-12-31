@@ -35,12 +35,12 @@ export function shuffledOrder(questions: Question[], random: Rng = Math.random) 
 
 export function reorder(questions: Question[], order: number[]) {
   if (!Array.isArray(order) || order.length !== questions.length) throw Error('Ordre incompatible.')
-  return select(questions, order)
+  return selectBlocks(questions, order)
 }
 
-function select(questions: Question[], order: number[]) {
+export function selectBlocks(questions: Question[], order: number[]) {
   const groups = new Map(series(questions).map(group => [group[0], group]))
-  if (!Array.isArray(order) || !order.length || groups.size < 2) throw Error('Ordre incompatible.')
+  if (!Array.isArray(order) || !order.length || !groups.size) throw Error('Ordre incompatible.')
   for (let i = 0; i < order.length;) {
     const group = groups.get(order[i])
     if (!group || !group.every((n, j) => n === order[i + j])) throw Error('Document incomplet.')
@@ -54,7 +54,7 @@ function select(questions: Question[], order: number[]) {
  * is removed, keep the selection in the current tab, like a private edit. */
 export function arrange(copy: Draft, order: number[]): Draft {
   if (copy.chapter.domain === 'logistique-pq' || copy.chapter.context) throw Error('Ordre protégé.')
-  const questions = select(copy.questions, order)
+  const questions = selectBlocks(copy.questions, order)
   if (questions.length !== copy.questions.length) return { ...copy, questions, order: undefined, modified: true }
   return { ...copy, questions, order: order.map(i => copy.order?.[i] ?? i) }
 }

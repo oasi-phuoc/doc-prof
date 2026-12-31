@@ -15,7 +15,8 @@ import { canCombine, combine, keepEdits, sameMaterial, type Draft } from './comb
 import { arrange, canShuffle, reorder, sharedRounds, shuffledOrder } from './order'
 import { Arrange, Origin } from './Arrange'
 import { authors, localGame } from './authored'
-import { MyGames, SaveGame } from './MyGames'
+import { Compositions, MyGames, SaveComposition, SaveGame } from './MyGames'
+import { canSaveComposition, editions, openEdition } from './composition'
 import { returnToWorksheet, useGameBack } from './navigation'
 import { Editor } from './Editor'
 import { subject as gameSubject } from './policy'
@@ -270,11 +271,15 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
     setShareError('')
     rejectDraw(false)
     confirmSelection(false)
-    if (next.source || next.bank || next.questions.some(q => q.audio || q.delayed || !q.hint.trim() || !q.explanation.trim())) setKind('quiz')
+    if (next.source || next.bank || next.parts || next.questions.some(q => q.audio || q.delayed || !q.hint.trim() || !q.explanation.trim())) setKind('quiz')
     setScreen('prepare')
   }
   async function verify(copy: Draft): Promise<boolean> {
     if (scope !== sessionKey()) throw Error()
+    if (copy.compositionId && !editions(scope).some(item => item.id === copy.compositionId)) {
+      setError('Ce jeu composé a été supprimé de cet appareil.')
+      return false
+    }
     if (copy.parts) {
       for (const part of copy.parts) if (part.parts || !canCombine(part) || !await verify(part)) return false
       return scope === sessionKey()
@@ -337,7 +342,9 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
     const data = loadCheckpoint(storageKey)
     if (!data) { setLastGame(null); return }
     let copy: Draft
-    if ('authoredId' in data.source) {
+    if ('compositionId' in data.source) {
+      copy = await openEdition(scope, create, data.source.compositionId)
+    } else if ('authoredId' in data.source) {
       const item = localGame(scope, data.source.authoredId, create)
       if (!item) { setError('Ce jeu personnel a été supprimé de cet appareil.'); return }
       copy = item
@@ -404,6 +411,15 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
       replaceCheckpoint(storageKey, run.checkpoint, { ...run.checkpoint, milliseconds })
     } catch (error) { storageFailure(error); setRun({ ...run, checkpoint: undefined }) }
   }
+  const removed = (id: string) => {
+    if (draft?.authoredId === id || draft?.compositionId === id) {
+      setDraft(undefined)
+      setUndo(undefined)
+    }
+    const source = lastGame?.source
+    if (lastGame && source && (('compositionId' in source && source.compositionId === id) ||
+      ('authoredId' in source && source.authoredId === id))) forget(lastGame)
+  }
   const launch = (copy: Draft, instant = false) => guarded(async () => {
     if ((copy.source?.issues ?? copy.issues)?.length && !confirmed) return
     if (!instant && kind === 'figaro' && copy.questions.some(q => q.audio || q.delayed || !q.hint.trim() || !q.explanation.trim())) return
@@ -412,11 +428,12 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
     const settings = instant ? initialOptions : options
     let data: Checkpoint | undefined
     const reference = copy.source
-    const source: ResumeSource | undefined = copy.authoredId ? { authoredId: copy.authoredId } : copy.bank ? { bank: copy.bank } : !reference ? undefined : {
+    const source: ResumeSource | undefined = copy.compositionId ? { compositionId: copy.compositionId } :
+      copy.authoredId ? { authoredId: copy.authoredId } : copy.bank ? { bank: copy.bank } : !reference ? undefined : {
       source: { id: reference.id, version: reference.version, seed: reference.seed, localDraw: true },
     }
     setStorageError('')
-    if (source && !copy.current && !copy.modified && (copy.authoredId || copy.questions.every(q => q.origin))) {
+    if (source && !copy.current && !copy.modified && (copy.compositionId || copy.authoredId || copy.questions.every(q => q.origin))) {
       try {
         const previous = loadCheckpoint(storageKey)
         if (previous && !confirm(previous.finished ? 'Remplacer le dernier bilan enregistré sur cet appareil ?'
@@ -440,7 +457,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
       const part = groups[index]
       const round = groups.length > 1 ? 'Manche ' + (index + 1) + ' sur ' + groups.length : undefined
       const quiz = sharedQuiz(round ? scope + '/' + round : scope, copy.chapter.domain, part.questions, location.origin)
-      const programme = copy.modified ? undefined : publishedSelection(copy.bank, part.questions)
+      const programme = copy.modified || copy.compositionId ? undefined : publishedSelection(copy.bank, part.questions)
       share({ scope, session: programme ? accessSessionId(true) : null, round, quiz, programme, palette,
         localLabels: part.questions.map(q => q.unit), contrast: options.contrast, verify: () => verify(copy) })
     } catch { setShareError('Ce support est réservé au tableau. La sélection reste inchangée.') }
@@ -669,7 +686,14 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
       {screen === 'fiche' && configured && <Suspense fallback={<p role="status">Ouverture de la bibliothèque…</p>}>
         <SavedCopies select={saved} create={() => setScreen('create')} />
       </Suspense>}
-      {screen === 'create' && <MyGames allowed={create} scope={scope} choose={copy => choose({ ...copy, modified: !copy.authoredId })} />}
+      {screen === 'create' && <>
+        <Compositions scope={scope} removed={removed} open={id => guarded(async () => {
+          const item = await openEdition(scope, create, id)
+          if (scope !== sessionKey()) throw Error()
+          choose(item)
+        })} />
+        <MyGames allowed={create} scope={scope} removed={removed} choose={copy => choose({ ...copy, modified: !copy.authoredId })} />
+      </>}
       {(screen !== 'fiche' || sheets.length > 0) && <section className="fg-panel">
         {screen === 'fiche' ? <>
           <h2>Exemples</h2>
@@ -703,7 +727,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
           {draft.origin === 'theme' && <button onClick={() => setScreen('modify')}>Modifier la sélection</button>}
         </div>
         {draft.parts && <div className="fg-note">
-          <strong>Sources conservées dans cet onglet</strong>
+          <strong>{draft.compositionId ? 'Sources du jeu composé' : 'Sources conservées dans cet onglet'}</strong>
           <ul>{draft.parts.map((part, i) => <li key={i}>{part.title} · {part.questions.length} question(s)</li>)}</ul>
           <p>Chaque source est contrôlée au lancement. Cette préparation reste sur cet appareil.</p>
         </div>}
@@ -761,6 +785,9 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
           + Ajouter une décision ({count} / 6)</button>}
         {authoring && count > 0 && (!pq || !!draft.chapter.context?.trim()) && <SaveGame allowed={create} scope={scope}
           questions={draft.questions} chapter={draft.chapter} title={draft.title} rename={(title, authoredId) => setDraft({ ...draft, title, authoredId, modified: false, order: undefined })} />}
+        {canSaveComposition(draft) && <SaveComposition scope={scope} allowed={create} draft={draft}
+          saved={(title, compositionId) => setDraft(current => current === draft
+            ? { ...current, title, compositionId, modified: false, order: undefined } : current)} />}
       </section>
       {count > 0 && <><h2>Comment jouer ?</h2>
       {listening && <p className="fg-note">Les questions d’écoute se jouent en quiz. La correction arrive après la dernière question du document.</p>}
@@ -837,7 +864,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
     <footer className="fg-row">
       {!solo && <div className="fg-line"><a href="/interactif/rejoindre" target="_blank" rel="noreferrer">Rejoindre avec un code</a>
         <a href="/interactif/cartes" target="_blank" rel="noreferrer">Imprimer les cartes</a></div>}
-      <small>{draft && (draft.source || draft.bank || draft.authoredId) && !draft.current && !draft.modified
+      <small>{draft && (draft.source || draft.bank || draft.authoredId || draft.compositionId) && !draft.current && !draft.modified
         ? 'Reprise locale de la partie pendant sept jours' : 'Essais et modifications temporaires'}</small>
     </footer>
   </div></PrintedCards>

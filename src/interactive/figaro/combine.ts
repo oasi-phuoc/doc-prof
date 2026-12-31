@@ -16,6 +16,7 @@ export type Draft = Partial<Pick<BankCopy, 'issues' | 'bank' | 'tasks'>> & {
   modified?: boolean
   supportVersion?: SupportVersion
   authoredId?: string
+  compositionId?: string
   parts?: Draft[]
 }
 

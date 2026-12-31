@@ -9,6 +9,55 @@ try {
   const { labels, permitted, questionsFor, invalidQuestion } = await load('catalog')
   const { samples } = await load('samples')
   const questions = questionsFor(samples[0], ['salutations'])
+  await test('Composition locale · références, ordre, droits, journal et aucune question de la source en clair', async () => {
+    const { combine } = await load('combine')
+    const { canSaveComposition, makeEdition, reopenEdition } = await load('composition')
+    const { checkpoint, readCheckpoint, resumeGame } = await load('checkpoint')
+    const { authors } = await load('authored')
+    const allowed = authors(samples,{account:'admin',domains:Object.keys(labels)})
+    const chapter = allowed.find(c => c.domain === 'fle-a1')
+    const source = { id:'library',version:'v3',seed:12,redraw:true,issues:[],series:4 }
+    const sheet = { chapter,origin:'saved',title:'Privé',source,tasks:[],ids:[],
+      questions:questions.slice(0,2).map((q,i) => ({...q,origin:{id:'s'+i},group:'g'})) }
+    const bank = { chapter,origin:'bank',title:'Cours',bank:{domain:'fle-a1',topic:'test',ids:['test'],seed:7},
+      tasks:[],ids:[],questions:questions.slice(2,4).map((q,i) => ({...q,origin:{id:'b'+i}})) }
+    const own = { ...questions[4],unit:'Questions ajoutées' }
+    const resolve = async item => item.bank ? bank : sheet
+    const draft = combine(sheet,bank)
+    draft.questions = [draft.questions[3],own,...draft.questions.slice(0,2)]
+    const item = await makeEdition(draft, allowed, 'Séance', resolve)
+    const raw = JSON.stringify(item)
+    assert.ok(raw.includes(own.prompt))
+    for (const q of questions.slice(0,4)) {
+      assert.ok(!raw.includes(q.prompt))
+      assert.ok(!raw.includes(q.explanation))
+    }
+    assert.ok(!raw.includes('Privé'))
+    const opened = await reopenEdition(JSON.parse(raw), allowed, resolve)
+    assert.deepEqual(opened.questions,draft.questions)
+    const game = start(opened.questions,'quiz','solo')
+    const journal = checkpoint({compositionId:opened.compositionId},game)
+    journal.events.push(0)
+    const checkpointText = JSON.stringify(journal)
+    assert.ok(!checkpointText.includes(own.prompt))
+    assert.deepEqual(resumeGame(readCheckpoint(checkpointText),opened.questions),answer(game,0))
+    assert.equal(canSaveComposition({...sheet,current:{}}),false)
+    assert.equal(canSaveComposition({...bank,chapter:{...chapter,domain:'logistique-pq'}}),false)
+    await assert.rejects(() => reopenEdition({...item,order:[0]}, allowed, resolve))
+    await assert.rejects(() => reopenEdition({...item,order:[2,2]}, allowed, resolve))
+    await assert.rejects(() => reopenEdition(item, [], resolve))
+    await assert.rejects(() => reopenEdition(item, allowed, async source => {
+      if (source.sheet) throw Error('Accès supprimé')
+      return bank
+    }))
+    await assert.rejects(() => reopenEdition(item, allowed, async source => source.sheet ? sheet :
+      {...bank,questions:bank.questions.map(q=>({...q,hint:'Nouvel indice'}))}))
+    await assert.rejects(() => makeEdition({...sheet,questions:sheet.questions.map(q=>({...q,hint:'Édition privée'}))},allowed,'Copie',resolve))
+    const personal = {chapter,origin:'create',title:'Personnel',questions:[own],ids:[]}
+    const mixed = combine(personal,bank)
+    const saved = await makeEdition(mixed,allowed,'Mon test',resolve)
+    assert.deepEqual((await reopenEdition(saved,allowed,resolve)).questions,mixed.questions)
+  })
   await test('Quantités équilibrées par rubrique, un document complet ou aucune de ses questions', async () => {
     const { distribute, sizeOf } = await load('quantity')
     const data = distribute([
