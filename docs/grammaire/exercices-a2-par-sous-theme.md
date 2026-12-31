@@ -112,9 +112,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Raconter un incident qui vient de se produire · 50 situations
 
-- G11 · Il • signaler un danger (**Utilisez « venir de ».**) → Il vient de signaler un danger.
-- G12 · Nous • aider un conducteur (**Utilisez « venir de ».**) → Nous venons d’aider un conducteur.
-- G14 · **Il y a un instant • tu • constater un retard. Comment annoncer cette action toute récente ? Écrivez une phrase. Respectez le moment indiqué.** → Tu viens de constater un retard.
+- G04 · **Décrire l’incident sur la route** · Lisez les indices. Choisissez la forme de venir et ajoutez de ou d’.
+- G07 · **Expliquer ce qui vient de se passer** · Complétez le récit au passé récent. Regardez le sujet et le début de l’infinitif.
+- G08 · **Rectifier le constat** · Corrigez le groupe en gras. Réécrivez la phrase du conducteur.
+- G16 · **Rapporter un incident sans aide** · Annoncez chaque incident au passé récent.
+- G11 · Je • retirer la neige avec une brosse (**Annoncez un fait tout récent.**) → Je viens de retirer la neige avec une brosse.
+- G12 · Les ouvriers • délimiter le chantier (**Annoncez un fait tout récent.**) → Les ouvriers viennent de délimiter le chantier.
+- G14 · **Votre assurance a reçu la photo. À l’instant • Le garagiste • envoyer le devis. Quelle phrase écrivez-vous ? Annoncez ce qui vient de se passer en une phrase au passé récent.** → Le garagiste vient d’envoyer le devis.
 
 ### Les transports en commun
 
@@ -122,9 +126,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Utiliser venir de avec plusieurs personnes · 50 situations
 
-- G11 · Il • accompagner une classe (**Utilisez « venir de ».**) → Il vient d’accompagner une classe.
-- G12 · Nous • tester la navette (**Utilisez « venir de ».**) → Nous venons de tester la navette.
-- G14 · **Il y a un instant • tu • quitter la salle d’attente. Quelle question poser sur cette action ? Écrivez une phrase. Respectez le moment indiqué.** → Est-ce que tu viens de quitter la salle d’attente ?
+- G04 · **Choisir une annonce de transport** · Lisez les informations du trajet. Choisissez la forme au passé récent.
+- G07 · **Relayer le message des voyageurs** · Complétez chaque message avec venir de ou venir d’ au présent.
+- G08 · **Corriger les messages de la gare** · Rétablissez le groupe en gras et réécrivez la phrase au passé récent.
+- G16 · **Annoncer les nouvelles du trajet** · Complétez le message pour annoncer ce qui vient de se passer.
+- G11 · Nous • emprunter le funiculaire (**Annoncez un fait tout récent.**) → Nous venons d’emprunter le funiculaire.
+- G12 · Tu • renouveler ton abonnement de train (**Annoncez un fait tout récent.**) → Tu viens de renouveler ton abonnement de train.
+- G14 · **Le conducteur reçoit un signal. À l’instant • Une passagère • appuyer sur le bouton rouge. Quelle phrase écrivez-vous ? Annoncez ce qui vient de se passer en une phrase au passé récent.** → Une passagère vient d’appuyer sur le bouton rouge.
 
 ### Louer un véhicule
 
@@ -132,9 +140,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Distinguer une action toute récente d’un projet · 50 situations
 
-- G11 · Il • contacter le service de garde (**Utilisez « venir de ».**) → Il vient de contacter le service de garde.
-- G12 · Nous • localiser la camionnette (**Utilisez le futur proche.**) → Nous allons localiser la camionnette.
-- G14 · **Projet • tu • prendre un abonnement de partage. Quelle question poser sur cette action ? Écrivez une phrase. Respectez le moment indiqué.** → Est-ce que tu vas prendre un abonnement de partage ?
+- G04 · **Distinguer le projet et la démarche terminée** · Lisez le repère de temps. Choisissez entre le passé récent et le futur proche.
+- G07 · **Préparer ou rendre le véhicule** · Complétez avec venir de pour une action récente ou aller pour une action prévue.
+- G08 · **Corriger le dossier de location** · Gardez le moment indiqué. Corrigez le groupe en gras et recopiez la phrase.
+- G16 · **Raconter la location sans aide** · Terminez chaque phrase au temps indiqué par la situation.
+- G11 · Vous • modifier le lieu du retour (**Annoncez un fait tout récent.**) → Vous venez de modifier le lieu du retour.
+- G12 · Elle • prolonger le contrat de deux jours (**Présentez le projet.**) → Elle va prolonger le contrat de deux jours.
+- G14 · **Vous avez prévu une pause à la gare. Action prévue • Vous • déposer votre passagère. Quelle phrase écrivez-vous ? Écrivez une phrase au passé récent ou au futur proche.** → Vous allez déposer votre passagère.
 
 ## A2.3
 

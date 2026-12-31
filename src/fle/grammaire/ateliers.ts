@@ -2,6 +2,24 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  autoA2:{
+    4:['Décrire l’incident sur la route','Lisez les indices. Choisissez la forme de venir et ajoutez de ou d’.'],
+    7:['Expliquer ce qui vient de se passer','Complétez le récit au passé récent. Regardez le sujet et le début de l’infinitif.'],
+    8:['Rectifier le constat','Corrigez le groupe en gras. Réécrivez la phrase du conducteur.'],
+    16:['Rapporter un incident sans aide','Annoncez chaque incident au passé récent.'],
+  },
+  'a2-l02':{
+    4:['Choisir une annonce de transport','Lisez les informations du trajet. Choisissez la forme au passé récent.'],
+    7:['Relayer le message des voyageurs','Complétez chaque message avec venir de ou venir d’ au présent.'],
+    8:['Corriger les messages de la gare','Rétablissez le groupe en gras et réécrivez la phrase au passé récent.'],
+    16:['Annoncer les nouvelles du trajet','Complétez le message pour annoncer ce qui vient de se passer.'],
+  },
+  locationAutoA2:{
+    4:['Distinguer le projet et la démarche terminée','Lisez le repère de temps. Choisissez entre le passé récent et le futur proche.'],
+    7:['Préparer ou rendre le véhicule','Complétez avec venir de pour une action récente ou aller pour une action prévue.'],
+    8:['Corriger le dossier de location','Gardez le moment indiqué. Corrigez le groupe en gras et recopiez la phrase.'],
+    16:['Raconter la location sans aide','Terminez chaque phrase au temps indiqué par la situation.'],
+  },
   'a2-l01':{
     4:['Comparer les deux modèles','Repérez le prix payé. Écrivez la taille, le nom et la couleur du modèle acheté.'],
     7:['Décrire l’appareil choisi','Repérez le modèle grâce au prix. Accordez la taille et la couleur avec le nom.'],

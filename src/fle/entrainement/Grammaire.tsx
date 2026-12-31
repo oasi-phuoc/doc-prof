@@ -1,3 +1,4 @@
+import { Deplacements } from '../grammaire/a2/Deplacements'
 import { ComparerOffres, Remplacement } from '../grammaire/a2/Service'
 import { Accords } from '../grammaire/a2/Accords'
 import { Registre } from '../grammaire/a2/Registre'
@@ -78,6 +79,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   const visuel=revision===2 && cases && !Object.keys(practice?.edits ?? {}).length
   if (visuel && cases) {
     const atelier={id,cases,draw,correction,offset,hints}
+    if (['autoA2','a2-l02','locationAutoA2'].includes(unit) && [4,7,8,16].includes(id)) return <Deplacements {...atelier} unit={unit}/>
     if (unit==='a2-l01' && [4,7,8,16].includes(id)) return <ComparerOffres {...atelier}/>
     if (unit==='savA2' && [4,7,8,16].includes(id)) return <Remplacement {...atelier}/>
     if (['achatA2','paiementA2','livraisonA2'].includes(unit) && [4,7,8,16].includes(id)) return <Accords {...atelier} unit={unit}/>
