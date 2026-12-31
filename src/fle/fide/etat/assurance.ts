@@ -17,7 +17,7 @@ export const assurance:Workshop & {languageTitle:string} = {
   priority:'Je veux apprendre à corriger une date au téléphone.',
   lexicon:[
     ['une enveloppe','grammaire/fle/parcours/a2-mot-enveloppe','Hugo l’ouvre pour lire la lettre.'],
-    ['les alliances','grammaire/fle/famille/alliances','On peut échanger ces deux bagues le jour du mariage.'],
+    ['un mariage','tcf/co/qcm/ecoutes-a1/suite/mariage','C’est la cérémonie où deux personnes se marient.'],
     ['un téléphone','grammaire/fle/lexique/telephone-portable','Hugo l’utilise pour appeler Sara.'],
     ['un ordinateur','grammaire/fle/lexique/ordinateur-portable','Cet appareil a un clavier et un écran. Hugo y écrit son message.'],
   ],

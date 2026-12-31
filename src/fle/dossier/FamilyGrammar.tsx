@@ -5,7 +5,7 @@ import type { Notion } from './notions'
 
 function Mon() {
   return <>
-    <Scene src={scenes.siblings} alt="Mila entre sa sœur Inès et son frère Léo.">
+    <Scene src={scenes.siblings} alt="Mila entre Inès et Léo.">
       <p>Je m’appelle Mila.</p>
       <p>Voici <b>ma</b> sœur Inès et <b>mon</b> frère Léo.</p>
       <p>C’est <b>ma</b> famille.</p>
@@ -134,7 +134,7 @@ function Pluriel() {
 
 function Notre() {
   return <>
-    <Scene src={guestImage('twins')} alt="Les frères jumeaux Adam et Sami.">
+    <Scene src={guestImage('twins')} alt="Les deux frères Adam et Sami.">
       <p>Nous sommes Adam et Sami.</p>
       <p>Dimanche, nous allons chez <b>notre</b> tante.</p>
       <p><b>Nos</b> cousins viennent aussi.</p>
@@ -251,7 +251,7 @@ function Presentation() {
       [<><b>C’est</b> ma cousine.</>, <><b>Ce sont</b> mes cousines.</>],
     ]}/>
     <Change title="Je présente les personnes par leur prénom" rule="Avec deux prénoms, je dis « ce sont »." rows={[
-      ['Qui est ce garçon ?', <><b>C’est</b> Ali.</>],
+      ['Qui est-ce ?', <><b>C’est</b> Ali.</>],
       ['Qui sont ces jeunes ?', <><b>Ce sont</b> Eva et Ali.</>],
     ]}/>
     <Remember>Je dis <b>c’est</b> pour une personne et <b>ce sont</b> pour plusieurs.<br/>

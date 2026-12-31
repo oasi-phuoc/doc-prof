@@ -27,7 +27,7 @@ export const urgence:Workshop & {languageTitle:string} = {
   goals:['Je peux nommer les deux enfants.','Je peux dire qui appeler pour chacun.','Je peux préciser le lien de famille.','Je peux vérifier qui appeler ensuite.'],
   priority:'Je veux apprendre à donner le bon contact pour chaque enfant.',
   lexicon:[
-    ['un enfant','vocabulaire/famille-personnes/enfant','C’est un jeune garçon ou une jeune fille.'],
+    ['un enfant','vocabulaire/famille-personnes/enfant','Un fils ou une fille, par exemple.'],
     ['une grand-mère','vocabulaire/famille-personnes/grand-mere','Pour Léa, c’est la mère de sa mère.'],
     ['un téléphone','vocabulaire/technologie/téléphone','J’en ai besoin pour appeler quelqu’un.'],
     ['un stylo','vocabulaire/ecole-bureau/stylo','Je l’utilise pour corriger une fiche à la main.'],

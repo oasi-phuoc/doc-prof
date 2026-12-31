@@ -19,7 +19,7 @@ export const affaires: Workshop & {languageTitle:string} = {
     ['un banc','grammaire/fle/parcours/a2-mot-banc','On s’y assied dans le parc.'],
     ['un sac à dos','grammaire/fle/lexique/sac','On le porte sur le dos. Il a des poches.'],
     ['une casquette','grammaire/fle/famille/casquette','On la porte sur la tête pour se protéger du soleil.'],
-    ['un frère','grammaire/fle/famille/leo','C’est un garçon qui a les mêmes parents que moi.'],
+    ['un frère','grammaire/fle/famille/leo','Léo et moi avons les mêmes parents. Qui est Léo pour moi ?'],
   ],
   dialogueFirst:true,
   listen:{

@@ -81,7 +81,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 - **La situation familiale** — La fiche de la commune (2 × 90 min)
 - **La situation familiale** — Prévenir mon assurance (2 × 90 min)
 - **La situation familiale** — Vérifier deux inscriptions (2 × 90 min)
-- **La situation familiale** — Un panier pour mon foyer (2 × 90 min)
+- **La situation familiale** — Un panier pour ma famille (2 × 90 min)
 - **La famille élargie** — La visite aux grands-parents (2 × 90 min)
 - **La famille élargie** — Notre arbre de famille (2 × 90 min)
 - **La famille élargie** — Les invités du mariage (2 × 90 min)
@@ -127,7 +127,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | 2. La situation familiale | Présenter sa situation et parler d’un proche | La fiche de la commune | Disponible |
 | | | Prévenir mon assurance | Disponible |
 | | | Vérifier deux inscriptions | Disponible |
-| | | Un panier pour mon foyer | Disponible |
+| | | Un panier pour ma famille | Disponible |
 | 3. La famille élargie | Parler de nos proches avec notre, votre et leur | La visite aux grands-parents | Disponible |
 | | | Notre arbre de famille | Disponible |
 | | | Les invités du mariage | Disponible |

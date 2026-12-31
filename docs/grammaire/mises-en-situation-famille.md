@@ -106,7 +106,7 @@ Au club de ski, Maya et Luc préparent une sortie. Ils ont deux fiches de famill
 - **Réussite** · La liste contient seulement un prénom et un nombre par groupe. Faire expliquer qui a été ajouté ou retiré.
 - **Transfert** · À la piscine, la liste indique « Léo, 3 entrées. Inès, 2 entrées. » Léo vient avec son fils. Inès vient avec sa fille. Présentez les groupes. Corrigez la liste et vérifiez le total.
 
-### Un panier pour mon foyer
+### Un panier pour ma famille
 
 Sami va chercher un panier de légumes à l’association. Il a deux enfants. Combien de personnes faut-il compter pour son panier ?
 
@@ -114,7 +114,7 @@ Sami va chercher un panier de légumes à l’association. Il a deux enfants. Co
 - **Point de langue** · Être au singulier et au pluriel
 - **Décision avec le document « Association du quartier · Paniers de légumes »** · Trois personnes. Mia et ses deux filles vivent ensemble. Son père est en visite. Il faut un grand panier.
 - **Imprévus et destinataires** · Plus de petits paniers (B) · Qui vient en visite ? (B) · Un voisin vient chercher le panier (A)
-- **Réussite** · La quantité convient au foyer. Faire comparer les personnes à compter pour le panier et pour la cantine.
+- **Réussite** · La quantité convient à la famille. Faire comparer les personnes à compter pour le panier et pour la cantine.
 - **Transfert** · À la cantine, comptez les personnes qui mangent ici. Vous jouez Inès. Votre fils vit avec vous. Votre sœur est en visite. Elle mange ici avec vous et votre fils. Vérifiez le nombre de repas.
 
 ## 3 · La famille élargie

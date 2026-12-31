@@ -17,9 +17,9 @@ export const profils:Workshop & {languageTitle:string} = {
   priority:'Je veux apprendre à corriger une fiche avec un partenaire.',
   lexicon:[
     ['le ski','grammaire/fle/parcours/a2-mot-ski','On pratique ce sport sur la neige.'],
-    ['des jumeaux','grammaire/fle/famille/twins','Ces deux frères sont nés le même jour.'],
+    ['deux fils','grammaire/fle/famille/twins','Rémi est le père de ces deux frères.'],
     ['un classeur','grammaire/fle/parcours/a2-mot-classeur','Luc y range les fiches du club.'],
-    ['une famille','grammaire/fle/famille/famille','Un père, une mère et leur fille en forment une.'],
+    ['une famille','grammaire/fle/famille/famille','Un père, une mère et une fille en forment une.'],
   ],
   listen:{
     scene:2,script:ecoutes.profils,
@@ -27,7 +27,7 @@ export const profils:Workshop & {languageTitle:string} = {
       ['Quelle sortie préparent Maya et Luc ?','Une sortie à ski.'],
       ['Que veulent-ils vérifier ?','Les deux fiches ou les places pour la sortie.'],
       ['Avec qui vient Ana ?','Avec sa fille.'],
-      ['Combien de fils viennent avec Rémi ?','Deux, les jumeaux.'],
+      ['Combien de fils viennent avec Rémi ?','Deux fils.'],
       ['Qui reste à la maison ?','La femme de Rémi.'],
     ],
     sounds:[['sa fille / ses filles','sa fille'],['ses fils / son fils','ses fils'],['il vient / elle vient','elle vient']],
@@ -72,7 +72,7 @@ export const profils:Workshop & {languageTitle:string} = {
   dialogue:{
     lines:['Luc, tu as combien de places pour Rémi ?','Deux. Une pour lui et une pour son fils.','Mais ses deux fils viennent. Tu peux ajouter une place ?','Oui, je corrige. Ça fait trois places pour eux.'],
     speakers:['Maya','Luc'],order:[4,2,1,3],
-    change:['Cette fois, un des jumeaux est malade. Seul son frère vient avec Rémi. Changez les deux dernières phrases.','Oui, un seul fils vient. On garde deux places ? — D’accord, deux places pour eux.'],
+    change:['Cette fois, un des fils de Rémi est malade. Seul son frère vient avec Rémi. Changez les deux dernières phrases.','Oui, un seul fils vient. On garde deux places ? — D’accord, deux places pour eux.'],
   },
   help:'Salut, on vérifie… ?　·　Elle vient avec…　·　Il manque…　·　Ça fait…',
   focus:'Parlez des deux familles. Faites corriger une ligne. Confirmez le total.',

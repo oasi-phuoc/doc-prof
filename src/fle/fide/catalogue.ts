@@ -37,7 +37,7 @@ const named = {
   commune: 'La fiche de la commune',
   assurance: 'Prévenir mon assurance',
   profils: 'Vérifier deux inscriptions',
-  foyer: 'Un panier pour mon foyer',
+  foyer: 'Un panier pour ma famille',
   grandsparents: 'La visite aux grands-parents',
   arbre: 'Notre arbre de famille',
   mariage: 'Les invités du mariage',

@@ -24,7 +24,7 @@ Luc — Oui, dans mon classeur. On vérifie ensemble ?
 Maya — D’accord. J’ai parlé à Ana. Elle est divorcée. Elle vient avec sa fille.
 Luc — Et Rémi, il vient seul ?
 Maya — Non, il vient avec ses deux fils.
-Luc — Les jumeaux ?
+Luc — Les deux viennent skier ?
 Maya — Oui, tous les deux.
 Luc — Et sa femme ?
 Maya — Elle reste à la maison.
