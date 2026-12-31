@@ -3,7 +3,7 @@ import { PracticeEditor } from './PracticeEditor'
 import type { Practice } from './practice'
 import { AnswerBox } from '@/fle/AnswerBox'
 import { QuestionControls, revealQuestionEditor } from './QuestionControls'
-import { useContext, useEffect, useId, useState, type PointerEvent } from 'react'
+import { useContext, useEffect, useId, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { createRng, randomSeed, shuffle } from '@/math/rng'
 import { FleForms, QuestionEditorPanel } from './forms'
@@ -13,6 +13,7 @@ import { switchQuestionForm } from '@/tcf/formes'
 import type { TcfQuestion, TcfTypeReponse } from '@/tcf/types'
 import { tcfImageSrc } from '@/tcf/media'
 import { asTcf, editedQuestion, picked, type Picked, type Pool, type Question } from './questions'
+import { QuestionGrip } from './QuestionGrip'
 import './questions.css'
 
 function preview(bank:Practice,values:string[]) {
@@ -76,15 +77,6 @@ export function QuestionPicker({pool,value,change,title,practice,columns}:{
     next.splice(to,0,...next.splice(from,1))
     set(next)
   }
-  function target(e:PointerEvent<HTMLButtonElement>) {
-    const list=e.currentTarget.closest('.fq-picks')!
-    const {top,bottom}=list.getBoundingClientRect()
-    if(e.clientY<top+18)list.scrollTop-=12
-    if(e.clientY>bottom-18)list.scrollTop+=12
-    const rows=Array.from(list.querySelectorAll('.fq-selected'))
-    const position=rows.findIndex(row=>row.getBoundingClientRect().bottom>e.clientY)
-    return position<0 ? rows.length-1 : position
-  }
   const limit=expanded.key===pool.key ? expanded.limit : 10
   const remaining=pool.questions.map((_,i)=>i).filter(i=>!ids.includes(i))
   const original = active ? editedQuestion(pool.questions[active.id],edits?.[active.id]) : undefined
@@ -130,28 +122,8 @@ export function QuestionPicker({pool,value,change,title,practice,columns}:{
               <path d="M14 5l5 5M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z"/>
             </svg>
           </button>}
-          {n>=0 && <button type="button" disabled={ids.length<2} className="fq-grip"
-            aria-label={'Déplacer la question '+(n+1)} title="Glisser ou utiliser les flèches ↑ et ↓"
-            onKeyDown={e=>{
-              if(e.key!=='ArrowUp' && e.key!=='ArrowDown')return
-              e.preventDefault()
-              move(n,n+(e.key==='ArrowUp'?-1:1))
-            }}
-            onPointerDown={e=>{
-              if(!e.isPrimary || e.button!==0)return
-              e.currentTarget.setPointerCapture(e.pointerId)
-              setDrag({from:n,to:n})
-            }}
-            onPointerMove={e=>{if(drag && e.currentTarget.hasPointerCapture(e.pointerId))setDrag({...drag,to:target(e)})}}
-            onPointerUp={e=>{
-              if(drag && e.currentTarget.hasPointerCapture(e.pointerId))move(drag.from,target(e))
-              setDrag(null)
-            }}
-            onLostPointerCapture={()=>setDrag(null)} onPointerCancel={()=>setDrag(null)}>
-            <svg viewBox="0 0 16 24" width="16" height="24" aria-hidden="true" fill="currentColor">
-              {[5,12,19].map(y=><g key={y}><circle cx="5" cy={y} r="1.7"/><circle cx="11" cy={y} r="1.7"/></g>)}
-            </svg>
-          </button>}
+          {n>=0 && <QuestionGrip n={n} drag={drag} setDrag={setDrag} move={move} disabled={ids.length<2}
+            label={'Déplacer la question '+(n+1)}/>}
         </div>
       })}
     </div>

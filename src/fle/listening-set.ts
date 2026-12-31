@@ -3,6 +3,7 @@ import { createRng, shuffle } from '@/math/rng'
 import { buildCoAssociationPlaylist } from '@/tcf/co-audio-playlist'
 
 import scenes from './co/scenes.json'
+import otherScenes from './co/scenes-tcf.json'
 import { missionScenes, sceneTopics } from './co/scenes-missions'
 import { listeningTopics } from './co/selection'
 
@@ -23,7 +24,11 @@ const originalScenes=[...scenes,...legacy.map(({art,src,label},i)=>({
   code:200+i,src,label,image:'/lib/images/tcf/co/scenes/ecoutes-a1/'+art+'.webp',
   group:['amis','rencontre','depart','marche','boulangerie'][i],
 }))]
-export const listeningScenes=[...originalScenes,...missionScenes]
+// Les codes figurent sur des QR déjà imprimés. Les ajouts du catalogue manuel
+// ne changent jamais la permutation des fiches créées à partir d’une graine.
+export const listeningScenes=[...originalScenes,...missionScenes,...otherScenes]
+export type DialogueScene = typeof listeningScenes[number]
+export type SceneRow = {code:number,slot:number} // ordre d’impression A–F, pistes 1–4 puis leurres 5 et 6
 const byCode=new Map(listeningScenes.map(clip=>[clip.code,clip]))
 
 function originalPriority(unit:string) {
@@ -36,8 +41,22 @@ export function priorityScenes(unit:string) {
   return topic ? [...topic.focus,...topic.related] : originalPriority(unit)
 }
 
+// Toutes les sorties (PDF, corrigé, lecteur et MP3) partent des mêmes six lignes.
+function fromRows(rows:SceneRow[]) {
+  const ordered=rows.slice().sort((a,b)=>a.slot-b.slot)
+  if (rows.length!==6 || ordered.some((row,i)=>row.slot!==i+1 || !byCode.has(row.code))) return
+  const clips=ordered.slice(0,4).map(row=>byCode.get(row.code)!)
+  const pictures=rows.map(row=>byCode.get(row.code)!.image)
+  if (new Set(pictures).size!==6 || new Set(clips.map(c=>c.src)).size!==4) return
+  return {rows,clips,pictures,selection:'scenes.'+clips.map(c=>c.code).join('-')}
+}
+
 // Sans révision, conserver les tirages des fiches enregistrées et leurs QR.
-export function listeningSet(seed=0,unit='salutations',revision:0|1|2=0) {
+export function listeningSet(seed=0,unit='salutations',revision:0|1|2=0, rows?:SceneRow[]) {
+  if (Array.isArray(rows) && rows.every(r=>r && Number.isInteger(r.code))) {
+    const custom=fromRows(rows)
+    if (custom) return custom
+  }
   const rng=createRng(seed)
   const topic=revision>=sceneRevisionFor(unit) ? sceneTopics[unit] : undefined
   const selected:typeof listeningScenes=[]
@@ -59,8 +78,8 @@ export function listeningSet(seed=0,unit='salutations',revision:0|1|2=0) {
     take(originalScenes,6)
   }
   const clips=shuffle(rng,selected.slice(0,4))
-  const pictures=shuffle(rng,selected.map(c=>c.image))
-  return {clips,pictures,selection:'scenes.'+clips.map(c=>c.code).join('-')}
+  const slots=[...clips,...selected.slice(4)]
+  return fromRows(shuffle(rng,selected).map(scene=>({code:scene.code,slot:slots.indexOf(scene)+1})))!
 }
 
 export function dialogueTracks(selection:string) {

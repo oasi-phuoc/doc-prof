@@ -159,7 +159,7 @@ for(const [unit,{focus}] of Object.entries(sceneTopics)){
         for(const [i,image] of pictures.entries()){
           const n=clips.findIndex(c=>c.image===image)
           assert.ok(figures[i].includes(image))
-          assert.ok(figures[i].includes(correction ? n<0 ? 'Sans numéro' : 'Dialogue '+(n+1) : 'N° ………'))
+          assert.ok(figures[i].includes(correction ? n<0 ? 'Sans numéro' : 'Dialogue '+(n+1) : 'class="gs-number">N° <span></span>'))
         }
       }
     }
@@ -181,3 +181,47 @@ for (const unit of ['adresse','logements','a1-l04','a1-l05','reparateurs','panne
     assert.ok(pictures.every(image=>listeningScenes.some(s=>pool.includes(s.code)&&s.image===image)),unit)
   }
 }
+
+const {editScene,moveScene,sceneChoices}=load(root+'/src/fle/co/scene-choices')
+const {ListeningFields}=load(root+'/src/fle/co/Listening')
+const {sources}=require('../src/tcf/association-image-themes.json')
+const {localMissions}=load(root+'/src/fle/voix-provisoires')
+const catalogue=sceneChoices('a1-l02').catalogue
+for (const source of sources) assert.ok(catalogue.some(c=>c.src===source.audio),source.audio)
+for (const {src,units} of localMissions.values()){
+  for(const unit of units)assert.ok(sceneChoices(unit).theme.some(c=>c.src===src),unit+' · '+src)
+}
+for(const unit of ['nationalites','a1-l02','a2-l01','fle-b1-l01']){
+  const options={part:'CO',coMode:'scenes',draw:29,sceneRevision:sceneRevisionFor(unit)}
+  const original=listeningSet(options.draw,unit,options.sceneRevision)
+  const moved=moveScene(original.rows,0,5)
+  const custom=rows=>listeningSet(options.draw,unit,options.sceneRevision,JSON.parse(JSON.stringify(rows)))
+  assert.deepEqual(custom(moved).pictures,[...original.pictures.slice(1),original.pictures[0]])
+  assert.equal(custom(moved).selection,original.selection)
+  const second=moved.findIndex(row=>row.slot===2),decoy=moved.findIndex(row=>row.slot===5)
+  const replacement=sceneChoices(unit).theme.find(c=>!original.pictures.includes(c.image))
+  assert.ok(replacement,unit)
+  const swapped=editScene(moved,decoy,replacement.code,2)
+  const saved={...options,sceneRows:swapped}
+  assert.equal(swapped[second].slot,5)
+  assert.equal(custom(swapped).clips[1].src,replacement.src)
+  const qr=listeningCode(unit,saved)
+  assert.notEqual(qr,original.selection)
+  const {tracks}=audioGroup(qr)
+  assert.deepEqual(tracks.filter(src=>listeningScenes.some(c=>c.src===src)),custom(swapped).clips.flatMap(c=>[c.src,c.src]))
+  assert.ok(!tracks.includes(original.clips[1].src))
+  const face={unit,options:saved}
+  const answer=renderToStaticMarkup(createElement(Listening,{face,correction:true}))
+  const cards=answer.match(/<figure>.*?<\/figure>/g)
+  assert.equal(cards.length,6)
+  assert.ok(cards[decoy].includes(replacement.image)&&cards[decoy].includes('Dialogue 2'))
+  assert.ok(cards[second].includes('Sans numéro'))
+  const fields=renderToStaticMarkup(createElement(ListeningFields,{unit,options:saved,update:()=>{}}))
+  assert.equal((fields.match(/aria-label="Modifier la scène/g)||[]).length,6)
+  assert.equal((fields.match(/aria-label="Écouter · Dialogue/g)||[]).length,4)
+  assert.ok(fields.includes('Leurre 1') && fields.includes('Leurre 2'))
+  assert.deepEqual(custom([...moved.slice(0,5),moved[0]]),original)
+  assert.deepEqual(custom(editScene(moved,0,moved[1].code,1)),original)
+  assert.equal(redrawDossier(saved,4,0,undefined,unit).sceneRows,undefined)
+}
+console.log('CO type 2 ·',catalogue.length,'scènes, positions, leurres, MP3, QR et corrigés contrôlés.')

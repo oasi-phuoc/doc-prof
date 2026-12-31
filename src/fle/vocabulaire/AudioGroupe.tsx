@@ -47,7 +47,8 @@ export function GroupDownload({ unit, words = [], source, selection:given }: { u
       {busy ? 'Préparation du MP3…' : group && group.oral ? 'Télécharger les deux écoutes en MP3' : 'Télécharger le vocabulaire en MP3'}
     </button>
     {source && group && <p className="fd-limit">{group.title} · 2 écoutes · 1 piste</p>}
-    {!source && group && <p className="fd-limit">{group.labels.length} {group.labels.length === 1 ? 'mot' : 'mots'} · 1 piste · 2 secondes entre les mots</p>}
+    {group && group.association && <p className="fd-limit">4 dialogues · 2 écoutes par dialogue · 1 piste</p>}
+    {!source && group && !group.oral && <p className="fd-limit">{group.labels.length} {group.labels.length === 1 ? 'mot' : 'mots'} · 1 piste · 2 secondes entre les mots</p>}
     {!!skipped.length && <p role="status">Sans enregistrement pour cette sélection — {skipped.map(w => w.word).join(', ')}</p>}
     {failed && <p role="alert">Téléchargement impossible. Vérifiez votre connexion et réessayez.</p>}
   </div>

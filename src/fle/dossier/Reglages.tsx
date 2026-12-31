@@ -4,7 +4,8 @@ import { lexiconOrder } from './worksheet'
 import { GroupDownload } from '../vocabulaire/AudioGroupe'
 import { Ecoute } from './Ecoute'
 import { libelleMot } from '../vocabulaire/articles'
-import { greetingRange, listeningSet } from '../salutations-bank'
+import { greetingRange } from '../salutations-bank'
+import { ListeningFields } from '../co/Listening'
 import { CardOptions } from './CardOptions'
 import { oralArt } from './oral-art'
 import { createRng, randomSeed, shuffle } from '@/math/rng'
@@ -362,13 +363,9 @@ export function Reglages({ lesson, unit, options, update, peer, picker }: {
     setWarning(false)
     update({...options,words})
   }
-  if (unit==='salutations' && part==='CO') return <div className="fd-editor">
-    <GroupDownload unit={unit} selection={listeningSet(options.draw).selection}/>
-    {listeningSet(options.draw).clips.map((clip,i)=><section key={clip.src}>
-      <p>Dialogue {i+1} · {clip.label}</p>
-      <audio controls preload="none" src={clip.src} aria-label={'Dialogue '+(i+1)} style={{width:'100%'}}/>
-    </section>)}
-  </div>
+  if (unit==='salutations' && part==='CO') return <ContentFields>
+    <ListeningFields unit={unit} options={{...options,coMode:'scenes'}} update={update}/>
+  </ContentFields>
   if (options.accordA1) {
     const {max,value}=accordRange(options.accordA1,options.practiceQuantity)
     return <div className="fd-editor"><SelectBox label={paired(options.accordA1)?'Questions par exercice':'Nombre de questions'} value={String(value)}

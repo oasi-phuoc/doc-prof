@@ -283,7 +283,7 @@ export function redrawDossier(options: Options, seed: number, trackCount: number
     const track=available[1+Math.abs(seed)%Math.max(1,available.length-1)] ?? available[0]
     return {...options,track,questions:undefined,draw:seed,draws:undefined}
   }
-  if (options.coMode==='scenes') return {...options,sceneRevision:sceneRevisionFor(unit),draw:(options.draw ?? 0)+1}
+  if (options.coMode==='scenes') return {...options,sceneRows:undefined,sceneRevision:sceneRevisionFor(unit),draw:(options.draw ?? 0)+1}
   if (options.accordA1 || options.step?.accordA1 || options.origin || options.etre || options.greeting || unit==='salutations' && options.part==='CO') {
     return {...options,draw:(options.draw ?? 0)+1}
   }

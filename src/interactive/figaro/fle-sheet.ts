@@ -146,7 +146,7 @@ function speaking(face: Face, image: Media): Task {
 }
 
 function scenes(face: Face, image: Media): Task {
-  const { clips, pictures, selection } = listeningSet(face.options.draw, face.unit, face.options.sceneRevision)
+  const { clips, pictures, selection } = listeningSet(face.options.draw, face.unit, face.options.sceneRevision, face.options.sceneRows)
   const parts = dialogueTracks(selection)
   if (!parts?.length || pictures.length !== 6 || clips.length !== 4) throw Error('Écoute incomplète.')
   return { unit: 'Quatre dialogues en images', skill: 'CO', images: pictures.map(image), labels: pictures.map((_, i) => letter(i)),

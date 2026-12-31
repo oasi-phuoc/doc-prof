@@ -1,6 +1,7 @@
 import type { Face, Options } from '../dossier/parcours'
 import { FleQuestions } from '../comprehension/QuestionList'
 import { GreetingListening } from '../GreetingListening'
+import { ScenePicker } from './ScenePicker'
 import { listeningSet } from '../listening-set'
 import { GroupDownload } from '../vocabulaire/AudioGroupe'
 import { SelectBox } from '@/components/generator/SelectBox'
@@ -8,7 +9,7 @@ import { documentPool } from './document'
 import { documentsFor,listeningOrder,recording } from './media'
 
 export function listeningCode(unit:string,options:Options) {
-  return options.coMode==='document' ? 'document.'+recording(unit,options.track).code : listeningSet(options.draw,unit,options.sceneRevision).selection
+  return options.coMode==='document' ? 'document.'+recording(unit,options.track).code : listeningSet(options.draw,unit,options.sceneRevision,options.sceneRows).selection
 }
 
 export function Listening({face,correction}:{face:Face,correction:boolean}) {
@@ -17,7 +18,7 @@ export function Listening({face,correction}:{face:Face,correction:boolean}) {
     {options.coMode==='document' ? <>
       <p className="fle-instruction"><b>Écoutez</b> le document et répondez aux questions.</p>
       <FleQuestions pool={documentPool(unit,options.track,options.draw)} selection={options.questions} correction={correction}/>
-    </> : <GreetingListening revision={options.sceneRevision} seed={options.draw} unit={unit} correction={correction}/>}
+    </> : <GreetingListening rows={options.sceneRows} revision={options.sceneRevision} seed={options.draw} unit={unit} correction={correction}/>}
   </article>
 }
 
@@ -43,9 +44,6 @@ export function ListeningFields({unit,options,update}:{unit:string,options:Optio
     </>}
     <GroupDownload unit={unit} selection={selection}/>
     {long ? <audio aria-label="Préécoute du document" controls preload="none" style={{width:'100%'}} src={current.src}/>
-      : listeningSet(options.draw,unit,options.sceneRevision).clips.map((clip,i)=><section key={clip.src}>
-        <p>Dialogue {i+1} · {clip.label}</p>
-        <audio controls preload="none" src={clip.src} aria-label={'Dialogue '+(i+1)} style={{width:'100%'}}/>
-      </section>)}
+      : <ScenePicker unit={unit} options={options} update={update}/>}
   </div>
 }
