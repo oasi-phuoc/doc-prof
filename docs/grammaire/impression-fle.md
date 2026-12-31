@@ -29,6 +29,8 @@ La séance peut réunir deux exercices. Si le second ne tient plus sur la page, 
 
 Au contrôle de la révision `7157b68a9` portant sur la pagination, les 63 leçons ont produit 10 702 rendus A4 et 969 coupures automatiques. Aucune anomalie n’a été détectée sur les sélecteurs contrôlés, dont ceux du texte à 14 pt. Ce passage vérifiait le rendu en mode impression dans Chromium. Le comptage des pages PDF demande une exécution avec `--pdf`.
 
+Lorsqu’une fiche de grammaire est trop longue, le contrôle compare les identifiants `data-case` des ateliers avant et après la répartition sur les feuilles. Il vérifie que les questions restent dans le même ordre et que les réponses correspondantes figurent sur chaque page du corrigé. Le compteur « cas identifiés répartis » porte uniquement sur ces ateliers lorsque la fiche a été coupée. Les autres formats passent les contrôles géométriques et le décompte des pages PDF.
+
 Pour contrôler une nouvelle banque, vérifier aussi un deuxième tirage, la correspondance des corrigés et la réouverture des fiches enregistrées avant la modification. Utiliser l’identifiant technique de la leçon, qui peut différer du numéro affiché. Par exemple, « Le temps » porte le numéro A1.4 dans le menu et l’identifiant `a1-l22` dans le générateur.
 
 ## Refaire le contrôle du générateur

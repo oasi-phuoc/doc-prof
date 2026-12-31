@@ -644,9 +644,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Donner une consigne médicale avec il faut que · 50 situations
 
-- G11 · il • retirer sa veste (**Commencez par « Il faut que ».**) → Il faut qu’il retire sa veste.
-- G12 · nous • organiser le retour (**Commencez par « Il faut que ».**) → Il faut que nous organisions le retour.
-- G14 · **tu • expliquer comment tu dors. Quelle est la consigne ? Dites ce qui est nécessaire. Commencez par « Il faut ».** → Il faut que tu expliques comment tu dors.
+- G04 · **Identifier une démarche au cabinet** · Lisez la situation. Choisissez la forme du verbe après il faut que.
+- G07 · **Préciser la démarche à l’accueil** · Après il faut que, mettez le verbe proposé au subjonctif.
+- G08 · **Relire les consignes de la permanence** · Corrigez le verbe en gras après il faut que. Recopiez la phrase complète.
+- G16 · **Dire ce qui est nécessaire au cabinet** · Sans modèle, écrivez la forme du subjonctif qui correspond au sujet.
+- G11 · ils • donner la carte de leur enfant (**Commencez par « Il faut que » et utilisez le subjonctif.**) → Il faut qu’ils donnent la carte de leur enfant.
+- G12 · nous • classer les réponses des patients (**Commencez par « Il faut que » et utilisez le subjonctif.**) → Il faut que nous classions les réponses des patients.
+- G14 · **Un patient reçoit un plan de l’hôpital. il • voir le plan avant de partir. Quelle est la consigne ? Formulez une nécessité avec il faut que et le subjonctif.** → Il faut qu’il voie le plan avant de partir.
 
 ### Chez le dentiste
 
@@ -654,9 +658,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Employer le subjonctif pour préparer une visite · 50 situations
 
-- G11 · nous • voir le résultat (**Commencez par « Il faut que ».**) → Il faut que nous voyions le résultat.
-- G12 · vous • expliquer le problème à l’assistante (**Commencez par « Il faut que ».**) → Il faut que vous expliquiez le problème à l’assistante.
-- G14 · **il • obtenir une réponse écrite. Quelle est la consigne ? Dites ce qui est nécessaire. Commencez par « Il faut ».** → Il faut qu’il obtienne une réponse écrite.
+- G04 · **Préparer une visite chez le dentiste** · Regardez qui doit agir. Choisissez le verbe qui convient après il faut que.
+- G07 · **Indiquer les besoins de la visite** · Complétez la consigne avec le verbe proposé au subjonctif.
+- G08 · **Corriger les consignes du cabinet dentaire** · Vérifiez le sujet après il faut que. Corrigez le verbe en gras et réécrivez la phrase.
+- G16 · **Exprimer une nécessité chez le dentiste** · Retrouvez le subjonctif du verbe sans liste de réponses.
+- G11 · ils • avoir l’accord du cabinet (**Commencez par « Il faut que » et utilisez le subjonctif.**) → Il faut qu’ils aient l’accord du cabinet.
+- G12 · elles • répondre aux derniers messages (**Commencez par « Il faut que » et utilisez le subjonctif.**) → Il faut qu’elles répondent aux derniers messages.
+- G14 · **La responsable prépare un atelier d’hygiène. elle • trouver des affiches pour les enfants. Quelle est la consigne ? Formulez une nécessité avec il faut que et le subjonctif.** → Il faut qu’elle trouve des affiches pour les enfants.
 
 ## A2.16
 

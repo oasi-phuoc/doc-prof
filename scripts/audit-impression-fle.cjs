@@ -326,6 +326,15 @@ async function inspect(group) {
   return failures
 }
 
+// Une coupure réussie doit conserver les activités de la fiche, dans le
+// même ordre et sur les mêmes pages du corrigé. Les ateliers spécialisés
+// identifient les questions dans le HTML avec l’identifiant stable du cas.
+function casSurFeuille(faces) {
+  const cas = faces.map(({html})=>Array.from(html.matchAll(/\bdata-case="([^"]+)"/g), m=>m[1]))
+  if (faces.length===2) assert.deepEqual(cas[1],cas[0],faces[0].id+' · questions et corrigé désynchronisés')
+  return cas[0]
+}
+
 async function main() {
   const lessons = grammarOnly ? [...courses.filter(c => unitTitles('fle-' + c.id)?.some(([unit]) => situationBanks.has(unit))),
     ...Object.entries(programme).map(([topic,l],i)=>({id:topic.slice(4),level:'B1',n:i+1,title:l.title}))] : courses
@@ -414,11 +423,18 @@ async function main() {
           }
         }
         if (pages.length>1) splits+=pages.length-1
-        final.push(...pages.flatMap((p,i)=>faces(p,i)))
+        const tranches=pages.map((p,i)=>faces(p,i))
+        if (grammarOnly || sheet.items[0]?.flePage?.dossier?.part==='grammaire') {
+          const avant=casSurFeuille(pair)
+          const apres=tranches.flatMap(casSurFeuille)
+          assert.deepEqual(apres,avant,pair[0].id+' · cas perdu, répété ou déplacé pendant la pagination')
+          if (tranches.length>1) casRepartis+=avant.length
+        }
+        final.push(...tranches.flat())
       }
       await check(final)
     }
-    let splits=0
+    let splits=0, casRepartis=0
     for (const lesson of selected) {
       const group = []
       for (const sheet of sheets(lesson)) {
@@ -426,7 +442,7 @@ async function main() {
         if (group.length===40) await paginate(group.splice(0))
       }
       if (group.length) await paginate(group)
-      console.log(lesson.level, lesson.n, lesson.title, '· cumul', count, 'pages,', failures, 'anomalies,', splits, 'coupures automatiques')
+      console.log(lesson.level, lesson.n, lesson.title, '· cumul', count, 'pages,', failures, 'anomalies,', splits, 'coupures automatiques', casRepartis, 'cas identifiés répartis')
     }
     if (failures) process.exitCode = 1
   } finally {

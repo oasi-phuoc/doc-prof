@@ -2,6 +2,18 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  gardeA2:{
+    4:['Identifier une démarche au cabinet','Lisez la situation. Choisissez la forme du verbe après il faut que.'],
+    7:['Préciser la démarche à l’accueil','Après il faut que, mettez le verbe proposé au subjonctif.'],
+    8:['Relire les consignes de la permanence','Corrigez le verbe en gras après il faut que. Recopiez la phrase complète.'],
+    16:['Dire ce qui est nécessaire au cabinet','Sans modèle, écrivez la forme du subjonctif qui correspond au sujet.'],
+  },
+  'a2-l15':{
+    4:['Préparer une visite chez le dentiste','Regardez qui doit agir. Choisissez le verbe qui convient après il faut que.'],
+    7:['Indiquer les besoins de la visite','Complétez la consigne avec le verbe proposé au subjonctif.'],
+    8:['Corriger les consignes du cabinet dentaire','Vérifiez le sujet après il faut que. Corrigez le verbe en gras et réécrivez la phrase.'],
+    16:['Exprimer une nécessité chez le dentiste','Retrouvez le subjonctif du verbe sans liste de réponses.'],
+  },
   sentierA2:{
     4:['Décider du trajet selon la situation','Lisez la condition. Choisissez la forme du futur pour la suite du trajet.'],
     7:['Prévoir une solution pendant la randonnée','Gardez la condition au présent et conjuguez la décision au futur simple.'],
