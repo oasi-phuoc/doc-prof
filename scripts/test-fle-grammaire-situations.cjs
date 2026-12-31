@@ -204,7 +204,7 @@ test('Les fiches courtes gardent leurs anciennes sélections et renouvellent les
     for (const exercise of ['text','write']) {
       const page = { exerciseType:'fle-'+id+'-'+exercise }
       const draw = generateFle(page,35).items[0].flePage.encounter
-      assert.equal(draw.selection.grammarRevision,['a1-l11-2','a1-l12-1','a1-l19-2'].includes(id) || ['fle-a1-l10','fle-a1-l17','fle-a1-l21','fle-a1-l22','fle-a1-l24','fle-a2-l01','fle-a2-l02','fle-a2-l03','fle-a2-l04','fle-a2-l05','fle-a2-l06','fle-a2-l07','fle-a2-l08','fle-a2-l09','fle-a2-l10','fle-a2-l11','fle-a2-l12','fle-a2-l13','fle-a2-l14','fle-a2-l15','fle-a2-l16','fle-a2-l17','fle-a2-l18','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
+      assert.equal(draw.selection.grammarRevision,['a1-l11-2','a1-l12-1','a1-l19-2'].includes(id) || ['fle-a1-l10','fle-a1-l17','fle-a1-l21','fle-a1-l22','fle-a1-l24','fle-a2-l01','fle-a2-l02','fle-a2-l03','fle-a2-l04','fle-a2-l05','fle-a2-l06','fle-a2-l07','fle-a2-l08','fle-a2-l09','fle-a2-l10','fle-a2-l11','fle-a2-l12','fle-a2-l13','fle-a2-l14','fle-a2-l15','fle-a2-l16','fle-a2-l17','fle-a2-l18','fle-a2-l19','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
       for (const row of draw.selection.rows) {
         assert.ok(!taken.has(row))
         taken.add(row)
@@ -821,7 +821,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   const {stepTitle}=get('dossier/parcours')
   const {exerciseTitle}=get('entrainement/titles')
   let count=0
-  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2','reportageA2','a2-l05','piqueNiqueA2','a2-l06','preparatifsA2','a2-l08','venteLivresA2','a2-l09','collecteA2','a2-l10','menuVegetarienA2','a2-l11','poterieA2','a2-l12','saladeA2','a2-l13','sentierA2','a2-l14','gardeA2','a2-l15','parcoursSanteA2','a2-l16','coursesA2','a2-l17']) {
+  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2','reportageA2','a2-l05','piqueNiqueA2','a2-l06','preparatifsA2','a2-l08','venteLivresA2','a2-l09','collecteA2','a2-l10','menuVegetarienA2','a2-l11','poterieA2','a2-l12','saladeA2','a2-l13','sentierA2','a2-l14','gardeA2','a2-l15','parcoursSanteA2','a2-l16','coursesA2','a2-l17','pauseA2','a2-l19']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
     for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
@@ -847,7 +847,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,250)
+  assert.equal(count,258)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{
@@ -1986,5 +1986,23 @@ test('Repas · la ponctuation du corrigé ne révèle pas le choix entre but et 
       assert.ok(c.source.includes(c.hint+' • '),c.id)
     }
     assert.equal(cases.filter(c=>c.answer==='donc').length,25)
+  })
+})
+
+test('Calme · relier les verbes selon la construction et vérifier l’élision',()=>{
+  for(const unit of ['pauseA2','a2-l19']) verifierAteliersA2(unit,[1,14,22],(c,panel,id)=>{
+    assert.ok(panel.includes(c.cue.split(' '+c.source)[0]),c.id)
+    if(id===8) assert.ok(panel.includes('<b>'+c.wrong+'</b>'),c.id)
+    else assert.ok(panel.includes('</span> '+c.gap.split('…')[1].trimStart()),c.id)
+  },cases=>{
+    const formes=new Set()
+    for(const c of cases) {
+      const [debut,fin]=c.source.split(' • ')
+      assert.ok(c.full.startsWith(debut+' '+c.answer),c.id)
+      if(c.answer!=='à') assert.equal(c.answer==='d’',/^[aeiouhé]/.test(fin),c.id)
+      assert.ok(!c.full.includes('d’ '),c.id)
+      formes.add(c.answer)
+    }
+    assert.equal(formes.size,3)
   })
 })

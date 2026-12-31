@@ -2,6 +2,18 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  pauseA2:{
+    4:['Choisir ses mots avant de parler','Lisez la situation. Regardez le premier verbe et choisissez à, de ou d’.'],
+    7:['Expliquer ses efforts pour parler calmement','Reliez les verbes avec la préposition qui convient. Vérifiez le début de l’infinitif.'],
+    8:['Corriger une demande de pause','Rectifiez la préposition en gras et réécrivez la phrase complète.'],
+    16:['Décrire comment reprendre la parole','Complétez chaque phrase sans modèle. Pensez à l’apostrophe si nécessaire.'],
+  },
+  'a2-l19':{
+    4:['Chercher un endroit calme','Choisissez la préposition après le premier verbe pour préciser le besoin.'],
+    7:['Formuler une demande pour travailler au calme','Complétez avec à, de ou d’ selon les deux verbes.'],
+    8:['Revoir les demandes de la classe','Corrigez le lien en gras entre les verbes et recopiez la demande.'],
+    16:['Expliquer un aménagement sans modèle','Retrouvez la préposition devant l’infinitif sans liste de réponses.'],
+  },
   coursesA2:{
     4:['Comprendre les choix du panier','Relisez les deux idées. Choisissez pour si la deuxième exprime le but et donc si elle donne le résultat.'],
     7:['Expliquer ses choix au supermarché','Reliez les idées avec pour ou donc. Ajoutez une virgule avant donc.'],

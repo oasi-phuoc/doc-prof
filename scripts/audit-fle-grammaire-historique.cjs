@@ -177,6 +177,8 @@ for(const [unit,id,label,next,why] of [
   ['outilsBureau','gram-ex-f7-curriculum-t','Accorder l’adjectif avec le nouveau nom','G053','Le matériel remplace les sujets généraux de l’ancienne série.'],
   ['caractere','theorie-avoir-qualite','Avoir et le nom d’une qualité','theorie-accord-qualite','Le lexique actif contient des adjectifs.'],
   ['fle-b1-l04','b1-l04-1/1','Relier deux informations avec dont','b1-l04-1/2','Dans la première version, la réponse était toujours « dont ». Contrôler aussi la suppression de « en » et des possessifs.'],
+  ['pauseA2','pauseA2/1','Dire son besoin de pause','pauseA2/2','Relier les verbes selon le geste choisi pour reprendre la parole en classe ou au travail.'],
+  ['a2-l19','a2-l19/1','Demander un aménagement calme','a2-l19/2','Repérer le verbe qui commande à ou de puis vérifier le début de l’infinitif pour l’élision.'],
   ['coursesA2','coursesA2/1','Expliquer les choix au supermarché','coursesA2/2','Distinguer le but et la conséquence à partir de deux idées liées aux achats pour quatre.'],
   ['a2-l17','a2-l17/1','Vérifier les ingrédients du repas','a2-l17/2','Relier une demande ou une précaution au choix du plat. La ponctuation est rétablie dans le corrigé.'],
   ['parcoursSanteA2','parcoursSanteA2/1','Retrouver une habitude au parc','parcoursSanteA2/2','Mettre en regard la nouvelle routine et les anciennes habitudes de course à pied.'],

@@ -1,3 +1,4 @@
+import { IntentionsCalme } from '../grammaire/a2/IntentionsCalme'
 import { DecisionsRepas } from '../grammaire/a2/DecisionsRepas'
 import { SouvenirsSportifs } from '../grammaire/a2/SouvenirsSportifs'
 import { AuCabinet } from '../grammaire/a2/AuCabinet'
@@ -92,6 +93,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   const visuel=revision===2 && cases && !Object.keys(practice?.edits ?? {}).length
   if (visuel && cases) {
     const atelier={id,cases,draw,correction,offset,hints}
+    if (['pauseA2','a2-l19'].includes(unit) && [4,7,8,16].includes(id)) return <IntentionsCalme {...atelier} unit={unit}/>
     if (['coursesA2','a2-l17'].includes(unit) && [4,7,8,16].includes(id)) return <DecisionsRepas {...atelier} unit={unit}/>
     if (['parcoursSanteA2','a2-l16'].includes(unit) && [4,7,8,16].includes(id)) return <SouvenirsSportifs {...atelier} unit={unit}/>
     if (['gardeA2','a2-l15'].includes(unit) && [4,7,8,16].includes(id)) return <AuCabinet {...atelier} unit={unit}/>

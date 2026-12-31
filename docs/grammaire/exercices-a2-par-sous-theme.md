@@ -792,9 +792,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Choisir à ou de pour parler de ses efforts · 50 situations
 
-- G11 · Elle cherche • finir le travail en cours (**Reliez les verbes avec à ou de.**) → Elle cherche à finir le travail en cours.
-- G12 · Nous décidons • préciser les besoins (**Reliez les verbes avec à ou de.**) → Nous décidons de préciser les besoins.
-- G14 · **Je suggère • noter les questions. Comment relier les deux parties ? Formez la phrase. Reliez les deux verbes.** → Je suggère de noter les questions.
+- G04 · **Choisir ses mots avant de parler** · Lisez la situation. Regardez le premier verbe et choisissez à, de ou d’.
+- G07 · **Expliquer ses efforts pour parler calmement** · Reliez les verbes avec la préposition qui convient. Vérifiez le début de l’infinitif.
+- G08 · **Corriger une demande de pause** · Rectifiez la préposition en gras et réécrivez la phrase complète.
+- G16 · **Décrire comment reprendre la parole** · Complétez chaque phrase sans modèle. Pensez à l’apostrophe si nécessaire.
+- G11 · Ils oublient • garder le silence (**Ajoutez la préposition qui relie les deux verbes.**) → Ils oublient de garder le silence.
+- G12 · Je lui demande • articuler les mots (**Ajoutez la préposition qui relie les deux verbes.**) → Je lui demande d’articuler les mots.
+- G14 · **Le public attend votre réponse. Vous hésitez • raconter un souvenir triste. Comment relier les deux verbes ? Reliez les verbes avec à, de ou d’.** → Vous hésitez à raconter un souvenir triste.
 
 ### Demander un lieu calme
 
@@ -802,9 +806,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Demander du calme avec un verbe suivi de à ou de · 50 situations
 
-- G11 · Elle cherche • libérer le salon (**Reliez les verbes avec à ou de.**) → Elle cherche à libérer le salon.
-- G12 · Nous décidons • indiquer le chemin du foyer (**Reliez les verbes avec à ou de.**) → Nous décidons d’indiquer le chemin du foyer.
-- G14 · **Je suggère • aller sous les arbres. Comment relier les deux parties ? Formez la phrase. Reliez les deux verbes.** → Je suggère d’aller sous les arbres.
+- G04 · **Chercher un endroit calme** · Choisissez la préposition après le premier verbe pour préciser le besoin.
+- G07 · **Formuler une demande pour travailler au calme** · Complétez avec à, de ou d’ selon les deux verbes.
+- G08 · **Revoir les demandes de la classe** · Corrigez le lien en gras entre les verbes et recopiez la demande.
+- G16 · **Expliquer un aménagement sans modèle** · Retrouvez la préposition devant l’infinitif sans liste de réponses.
+- G11 · Elle essaie • finir son travail au calme (**Ajoutez la préposition qui relie les deux verbes.**) → Elle essaie de finir son travail au calme.
+- G12 · Nous demandons • ranger les dossiers ailleurs (**Ajoutez la préposition qui relie les deux verbes.**) → Nous demandons de ranger les dossiers ailleurs.
+- G14 · **Ton bureau est près de la porte. Tu tiens • conserver cette place. Comment relier les deux verbes ? Reliez les verbes avec à, de ou d’.** → Tu tiens à conserver cette place.
 
 ## A2.20
 
