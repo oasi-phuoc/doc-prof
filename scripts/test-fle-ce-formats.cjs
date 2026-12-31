@@ -58,8 +58,10 @@ const firstIndex = {
   medicaments:30,
   soins:30,
   blessures:30,
+  garde:30,
 }
 const topics = {
+  garde:/pharmac|garde|guichet|liste des gardes/iu,
   blessures:/bless|chute|tomb|cass|fracture|béquille|coup|accident|pansement|plâtre|bandage|mal au|mal à/iu,
   soins:/soin|hygiène|toilette|trousse|pansement|masque|savon|shampoing|dentifrice|brosse|thermomètre|crème solaire|serviette/iu,
   medicaments:/médicament|comprimé|gélule|sirop|pommade|pilulier|flacon|tube|pharmac/iu,
