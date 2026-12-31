@@ -4,6 +4,9 @@ import { ordered } from '../../dossier/worksheet'
 
 type Props={unit:string,cases:Situation[],offset:number,id:number,hints:boolean,correction:boolean,draw:number}
 const exemples:Record<string,string>={
+  'a1-l06':'Vous • sortir → Sortez les vélos du hall !',
+  vieClasse:'Vous • écrire → Écrivez la réponse !',
+  itineraire:'Tu • prendre → Prends le chemin à gauche !',
   animaux:'Tu • promener → Promène le chien !',
   voisinage:'Interdire de jouer → Ne jouez pas dans le hall !',
 }

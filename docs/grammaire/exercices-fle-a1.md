@@ -149,14 +149,18 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| L’immeuble | Donner une consigne avec vous | La consigne commence par un impératif adapté au destinataire. | Il faut protéger le parquet. Que dis-tu au groupe ?<br>→ Protégez le parquet ! |
+| L’immeuble | Donner une consigne avec vous | La consigne commence par un impératif adapté au destinataire. | Le chantier commence bientôt. Protéger les fenêtres de la façade. Que dites-vous aux habitants ?<br>→ Protégez les fenêtres de la façade ! |
 | Les qualités des voisins | Accorder une qualité et donner un conseil | L’adjectif après sois s’accorde avec la personne à qui on parle. | Un ami règle le problème en cinq minutes. Quel conseil donnes-tu à une voisine ?<br>→ Ton amie règle le problème en cinq minutes. Sois efficace aussi ! |
 | Les règles de voisinage | Passer de la consigne à l’interdiction | Ne ou n’ et pas encadrent le verbe de l’interdiction. | La sortie est obligatoire en cas de feu. Cacher la sortie avec des cartons est interdit. Que dites-vous aux voisins ?<br>→ Ne cachez pas la sortie avec des cartons ! |
 | Les animaux domestiques | Adapter une consigne au destinataire | La consigne commence par un impératif adapté au destinataire. | La nuit sera froide. Poser une couverture dans la niche. Que dites-vous à un ami ?<br>→ Pose une couverture dans la niche ! |
-| Les règles de la classe | Passer de tu à vous à l’impératif | La consigne commence par un impératif adapté au destinataire. | Il faut coller la fiche. Que dis-tu au groupe ?<br>→ Collez la fiche ! |
+| Les règles de la classe | Passer de tu à vous à l’impératif | La consigne commence par un impératif adapté au destinataire. | La fiche va dans le cahier. Coller la fiche de lecture. Que dites-vous à la classe ?<br>→ Collez la fiche de lecture ! |
 
 | Sous-thème | Activité spécifique | Consigne imprimée |
 | --- | --- | --- |
+| L’immeuble | G04 · Lire les consignes du hall | Choisissez la forme du verbe pour parler à tous les habitants. |
+| L’immeuble | G07 · Compléter les affiches de l’immeuble | Mettez le verbe indiqué à l’impératif avec vous. |
+| L’immeuble | G08 · Rectifier une affiche pour les habitants | Le verbe en gras s’adresse à une seule personne. Réécrivez la consigne pour tous. |
+| L’immeuble | G16 · Donner une consigne à tous les voisins | Écrivez le verbe sans modèle. Commencez la consigne par une majuscule. |
 | Les règles de voisinage | G04 · Reconnaître une interdiction | Choisissez la forme qui interdit une action à tous les voisins. |
 | Les règles de voisinage | G07 · Compléter le règlement de la laverie | Écrivez ne ou n’, le verbe à l’impératif et pas. |
 | Les règles de voisinage | G08 · Relire une affiche pour les voisins | Les mots en gras sont dans le désordre. Réécrivez toute l’interdiction. |
@@ -165,6 +169,10 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | Les animaux domestiques | G07 · Donner une consigne pour un animal | Écrivez le verbe à l’impératif. Regardez à qui vous parlez. |
 | Les animaux domestiques | G08 · Corriger une consigne au refuge | Le verbe en gras ne correspond pas à la personne. Corrigez et recopiez la consigne. |
 | Les animaux domestiques | G16 · Dire comment aider un animal | Donnez la consigne sans modèle. Gardez le verbe sans écrire tu ou vous. |
+| Les règles de la classe | G04 · Reconnaître les consignes de classe | Regardez le geste demandé. Choisissez le verbe qui s’adresse à toute la classe. |
+| Les règles de la classe | G07 · Faire participer les élèves | Complétez chaque consigne pour plusieurs élèves. Écrivez seulement le verbe. |
+| Les règles de la classe | G08 · Passer d’un élève à toute la classe | Changez le verbe en gras et recopiez la nouvelle consigne. |
+| Les règles de la classe | G16 · Donner les instructions du cours | Utilisez la forme avec vous sans écrire le pronom. |
 
 ### [A1.9 · Le cours commence à quelle heure ?](exercices-a1-par-sous-theme.md#a19)
 
@@ -311,8 +319,15 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
 | Prendre le bon bus | Conjuguer aller au présent | Aller s’accorde avec la personne qui se déplace. | Action • aller au centre de langues passer le test. Que dis-tu avec « vous » ?<br>→ Vous allez au centre de langues passer le test. |
-| Indiquer un chemin à pied | Adapter l’impératif pour guider | La consigne commence par un impératif adapté au destinataire. | Il faut marcher sur le chemin piéton. Que dis-tu au groupe ?<br>→ Marchez sur le chemin piéton ! |
+| Indiquer un chemin à pied | Adapter l’impératif pour guider | La consigne commence par un impératif adapté au destinataire. | Le chemin est réservé aux piétons. Marcher sur le chemin piéton. Que dites-vous à votre ami ?<br>→ Marche sur le chemin piéton ! |
 | Les lieux en ville | Choisir au ou à la | Le genre du lieu détermine au ou à la. | Passer le test • le centre de langues. Comment préciser le lieu avec « tu vas » ?<br>→ Pour passer le test, tu vas au centre de langues. |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| Indiquer un chemin à pied | G04 · Guider un ami ou des visiteurs | Suivez le trajet et choisissez le verbe selon la personne indiquée. |
+| Indiquer un chemin à pied | G07 · Indiquer le chemin à pied | Écrivez le verbe à l’impératif. Faites attention à tu et vous. |
+| Indiquer un chemin à pied | G08 · Corriger les indications de trajet | Changez le verbe en gras pour parler à la bonne personne. Réécrivez la consigne. |
+| Indiquer un chemin à pied | G16 · Orienter les passants sans modèle | Observez le repère et complétez chaque indication à l’impératif. |
 
 ### [A1.19 · Tu vas où ?](exercices-a1-par-sous-theme.md#a119)
 

@@ -1,3 +1,4 @@
+import { batiment } from './ordres'
 import { pratiqueSportive } from './sports'
 import { vol } from './aeroport'
 import { carte } from './menu'
@@ -78,6 +79,7 @@ export function a1Lesson(sheet: string, revision?:1|2) {
   const unit=units[sheet] ?? units[sheet.replace(/-1$/, '')]
   // Les anciens tirages de boulangerie étaient associés au marché.
   if (revision!==1 && unit==='marche') return byUnit.get('quantitesPain')
+  if (revision!==1 && unit==='a1-l06') return batiment
   if (revision!==1 && unit==='a1-l19') return pratiqueSportive
   if (revision!==1 && unit==='a1-l17') return vol
   if (revision!==1 && unit==='a1-l11') return carte

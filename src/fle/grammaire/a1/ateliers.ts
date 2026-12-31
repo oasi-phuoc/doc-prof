@@ -8,6 +8,24 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  'a1-l06':{
+    4:['Lire les consignes du hall','Choisissez la forme du verbe pour parler à tous les habitants.'],
+    7:['Compléter les affiches de l’immeuble','Mettez le verbe indiqué à l’impératif avec vous.'],
+    8:['Rectifier une affiche pour les habitants','Le verbe en gras s’adresse à une seule personne. Réécrivez la consigne pour tous.'],
+    16:['Donner une consigne à tous les voisins','Écrivez le verbe sans modèle. Commencez la consigne par une majuscule.'],
+  },
+  vieClasse:{
+    4:['Reconnaître les consignes de classe','Regardez le geste demandé. Choisissez le verbe qui s’adresse à toute la classe.'],
+    7:['Faire participer les élèves','Complétez chaque consigne pour plusieurs élèves. Écrivez seulement le verbe.'],
+    8:['Passer d’un élève à toute la classe','Changez le verbe en gras et recopiez la nouvelle consigne.'],
+    16:['Donner les instructions du cours','Utilisez la forme avec vous sans écrire le pronom.'],
+  },
+  itineraire:{
+    4:['Guider un ami ou des visiteurs','Suivez le trajet et choisissez le verbe selon la personne indiquée.'],
+    7:['Indiquer le chemin à pied','Écrivez le verbe à l’impératif. Faites attention à tu et vous.'],
+    8:['Corriger les indications de trajet','Changez le verbe en gras pour parler à la bonne personne. Réécrivez la consigne.'],
+    16:['Orienter les passants sans modèle','Observez le repère et complétez chaque indication à l’impératif.'],
+  },
   animaux:{
     4:['Prendre soin des animaux','Choisissez le verbe pour parler à un ami (tu) ou à un groupe (vous).'],
     7:['Donner une consigne pour un animal','Écrivez le verbe à l’impératif. Regardez à qui vous parlez.'],
