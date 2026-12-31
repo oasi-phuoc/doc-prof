@@ -533,9 +533,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Remplacer l’objet fabriqué par un pronom · 50 situations
 
-- G11 · On renforce le carton avec du ruban. (**Remplacez « le carton » par un pronom.**) → On le renforce avec du ruban.
-- G12 · Il observe la pièce de chaque côté. (**Remplacez « la pièce » par un pronom.**) → Il l’observe de chaque côté.
-- G14 · **Que faites-vous des petites perles ? Répondez avec le, la, l’ ou les. Ne répétez pas le nom.** → Nous les enfilons sur un fil.
+- G04 · **Désigner les objets de la poterie** · Lisez la question. Choisissez le pronom qui remplace l’objet dans la réponse.
+- G07 · **Expliquer chaque geste du potier** · Complétez les réponses avec le, la, l’ ou les. Vérifiez le début du verbe.
+- G08 · **Corriger les conseils de poterie** · Remplacez le pronom en gras et recopiez la réponse sans répéter le nom de l’objet.
+- G16 · **Parler de sa pièce sans répéter son nom** · Retrouvez sans modèle le pronom qui remplace l’objet avant le verbe.
+- G11 · Les techniciens vérifient les tours vendredi. (**Remplacez « les tours » par un pronom.**) → Les techniciens les vérifient vendredi.
+- G12 · Je vais remplacer le pichet par une cruche. (**Remplacez « le pichet » par un pronom.**) → Je vais le remplacer par une cruche.
+- G14 · **Où cherches-tu la soucoupe bleue ? Répondez sans répéter le nom de l’objet.** → Je la cherche près des assiettes.
 
 ### Essayer la peinture
 
@@ -543,9 +547,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Placer la, l’ ou les devant le verbe · 50 situations
 
-- G11 · Elle agrandit le dessin pour toute la classe. (**Remplacez « le dessin » par un pronom.**) → Elle l’agrandit pour toute la classe.
-- G12 · Nous vendons les cartes peintes à la main pour financer la sortie. (**Remplacez « les cartes peintes à la main » par un pronom.**) → Nous les vendons pour financer la sortie.
-- G14 · **Qui choisit les œuvres du concours ? Répondez avec le, la, l’ ou les. Ne répétez pas le nom.** → Les habitants les choisissent par vote.
+- G04 · **Reconnaître le matériel de peinture** · Observez l’objet et lisez la question. Choisissez le bon pronom dans la réponse.
+- G07 · **Expliquer comment utiliser les outils** · Remplacez le nom du matériel par le, la, l’ ou les dans la réponse.
+- G08 · **Rectifier les explications de l’artiste** · Corrigez le pronom en gras et réécrivez la réponse complète.
+- G16 · **Répondre à un camarade de l’atelier** · Complétez les réponses sans modèle. Évitez de répéter le nom de l’outil ou de l’œuvre.
+- G11 · Elle prépare les toiles blanches pour le concours. (**Remplacez « les toiles blanches » par un pronom.**) → Elle les prépare pour le concours.
+- G12 · Le gardien va porter le cadre à deux mains. (**Remplacez « le cadre » par un pronom.**) → Le gardien va le porter à deux mains.
+- G14 · **Quand emploies-tu la spatule large ? Répondez sans répéter le nom de l’objet.** → Je l’emploie pour les grandes surfaces.
 
 ## A2.13
 

@@ -177,6 +177,8 @@ for(const [unit,id,label,next,why] of [
   ['outilsBureau','gram-ex-f7-curriculum-t','Accorder l’adjectif avec le nouveau nom','G053','Le matériel remplace les sujets généraux de l’ancienne série.'],
   ['caractere','theorie-avoir-qualite','Avoir et le nom d’une qualité','theorie-accord-qualite','Le lexique actif contient des adjectifs.'],
   ['fle-b1-l04','b1-l04-1/1','Relier deux informations avec dont','b1-l04-1/2','Dans la première version, la réponse était toujours « dont ». Contrôler aussi la suppression de « en » et des possessifs.'],
+  ['poterieA2','poterieA2/1','Désigner une pièce de poterie ou un outil','poterieA2/2','Observer la pièce du lexique et remplacer son nom par un pronom avant le verbe ou l’infinitif.'],
+  ['a2-l12','a2-l12/1','Expliquer les gestes de la peinture','a2-l12/2','Reprendre l’outil ou l’œuvre mentionné dans la question et vérifier l’élision devant le verbe.'],
   ['menuVegetarienA2','menuVegetarienA2/1','Situer les préparatifs du menu à midi','menuVegetarienA2/2','Distinguer une cuisson en cours, une durée terminée et un moment passé ou futur.'],
   ['a2-l11','a2-l11/1','Lire les horaires du restaurant','a2-l11/2','Utiliser les heures du service pour compléter le repère de chaque étape du déjeuner.'],
   ['collecteA2','collecteA2/1','Rendre compte du tri des habits','collecteA2/2','Le rôle du bénévole dans la collecte précise la personne et le nombre pour l’accord avec être.'],

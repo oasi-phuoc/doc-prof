@@ -2,6 +2,18 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  poterieA2:{
+    4:['Désigner les objets de la poterie','Lisez la question. Choisissez le pronom qui remplace l’objet dans la réponse.'],
+    7:['Expliquer chaque geste du potier','Complétez les réponses avec le, la, l’ ou les. Vérifiez le début du verbe.'],
+    8:['Corriger les conseils de poterie','Remplacez le pronom en gras et recopiez la réponse sans répéter le nom de l’objet.'],
+    16:['Parler de sa pièce sans répéter son nom','Retrouvez sans modèle le pronom qui remplace l’objet avant le verbe.'],
+  },
+  'a2-l12':{
+    4:['Reconnaître le matériel de peinture','Observez l’objet et lisez la question. Choisissez le bon pronom dans la réponse.'],
+    7:['Expliquer comment utiliser les outils','Remplacez le nom du matériel par le, la, l’ ou les dans la réponse.'],
+    8:['Rectifier les explications de l’artiste','Corrigez le pronom en gras et réécrivez la réponse complète.'],
+    16:['Répondre à un camarade de l’atelier','Complétez les réponses sans modèle. Évitez de répéter le nom de l’outil ou de l’œuvre.'],
+  },
   menuVegetarienA2:{
     4:['Choisir le repère de cuisson','Il est midi. Regardez les horaires et choisissez le repère de temps qui convient.'],
     7:['Préciser le temps de préparation','Complétez avec depuis, pendant, il y a ou dans. Vérifiez si la préparation continue.'],

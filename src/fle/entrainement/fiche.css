@@ -82,6 +82,8 @@
 .fle-training .ft-paiement { border-bottom:.35mm dashed var(--fle-ink); }
 .fle-training .ft-paiement > div:first-child { display:grid; grid-template-columns:8mm minmax(0,1fr); }
 .fle-training .ft-paiement > div:first-child > .fle-line { grid-column:2; }
+.fle-training .ft-outil { display:flex; align-items:center; gap:3mm; }
+.fle-training .ft-outil img { flex:none; width:16mm; height:16mm; object-fit:contain; }
 .fle-training .ft-reception { border:.3mm solid var(--fle-ink); border-radius:1mm; }
 .fle-training .ft-reception > div:first-child { background:color-mix(in srgb,var(--fle-ink) 7%,white); padding:1mm; }
 .fle-training :is(.ft-paiement,.ft-reception,.ft-pair) .fle-line { height:auto; min-height:var(--fle-writing-space,11mm); }
