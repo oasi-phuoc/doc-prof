@@ -2,6 +2,18 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  menuVegetarienA2:{
+    4:['Choisir le repère de cuisson','Il est midi. Regardez les horaires et choisissez le repère de temps qui convient.'],
+    7:['Préciser le temps de préparation','Complétez avec depuis, pendant, il y a ou dans. Vérifiez si la préparation continue.'],
+    8:['Corriger les notes de cuisine','Regardez les heures. Corrigez le repère de temps en gras et recopiez la phrase.'],
+    16:['Raconter le service en cuisine','Sans modèle, complétez la phrase avec le bon repère de temps.'],
+  },
+  'a2-l11':{
+    4:['Situer les étapes du déjeuner','Regardez les horaires du service. Choisissez le bon repère pour chaque étape.'],
+    7:['Indiquer un moment ou une durée au restaurant','Distinguez un moment précis et une durée. Complétez avec depuis, pendant, il y a ou dans.'],
+    8:['Rétablir le déroulement de la pause','Comparez le repère en gras avec les heures indiquées. Recopiez la phrase corrigée.'],
+    16:['Préciser le temps du déjeuner','Lisez les faits observés et complétez le repère de temps sans aide.'],
+  },
   collecteA2:{
     4:['Identifier la démarche de chaque bénévole','Lisez le contexte. Choisissez la forme de se renseigner au passé composé.'],
     7:['Rapporter les démarches de tri','Complétez avec se renseigner au passé composé. Accordez le participe avec le sujet.'],

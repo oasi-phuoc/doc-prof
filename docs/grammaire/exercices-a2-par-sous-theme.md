@@ -496,9 +496,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Distinguer une durée terminée d’une durée en cours · 50 situations
 
-- G11 · Ils ont ouvert une cantine. Moment passé • six mois. (**Ajoutez le repère de temps à la phrase.**) → Ils ont ouvert une cantine il y a six mois.
-- G12 · La livraison partira. Moment à venir • une demi-heure. (**Ajoutez le repère de temps à la phrase.**) → La livraison partira dans une demi-heure.
-- G14 · **Les invités se mettront à table. Moment à venir • peu de temps. Comment préciser le temps ? Faites une phrase avec le bon repère de temps.** → Les invités se mettront à table dans peu de temps.
+- G04 · **Choisir le repère de cuisson** · Il est midi. Regardez les horaires et choisissez le repère de temps qui convient.
+- G07 · **Préciser le temps de préparation** · Complétez avec depuis, pendant, il y a ou dans. Vérifiez si la préparation continue.
+- G08 · **Corriger les notes de cuisine** · Regardez les heures. Corrigez le repère de temps en gras et recopiez la phrase.
+- G16 · **Raconter le service en cuisine** · Sans modèle, complétez la phrase avec le bon repère de temps.
+- G11 · Vous avez mélangé la purée à la main. Durée terminée • 15 minutes. (**Ajoutez le repère de temps qui convient.**) → Vous avez mélangé la purée à la main pendant 15 minutes.
+- G12 · Les enfants recevront leurs pâtes au fromage. Moment à venir • 15 minutes. (**Ajoutez le repère de temps qui convient.**) → Les enfants recevront leurs pâtes au fromage dans 15 minutes.
+- G14 · **Il est midi. La poêle est vide. À 11:59. La cheffe a plié la dernière omelette • une minute. Quel repère de temps utilisez-vous ? Indiquez le moment ou la durée avec depuis, pendant, il y a ou dans.** → La cheffe a plié la dernière omelette il y a une minute.
 
 ### Déjeuner en une heure
 
@@ -506,9 +510,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Situer la commande et le service dans le temps · 50 situations
 
-- G11 · Le dessert est arrivé. Moment passé • deux minutes. (**Ajoutez le repère de temps à la phrase.**) → Le dessert est arrivé il y a deux minutes.
-- G12 · Le magasin rouvrira. Moment à venir • une demi-heure. (**Ajoutez le repère de temps à la phrase.**) → Le magasin rouvrira dans une demi-heure.
-- G14 · **Les portes fermeront. Moment à venir • dix minutes. Comment préciser le temps ? Faites une phrase avec le bon repère de temps.** → Les portes fermeront dans dix minutes.
+- G04 · **Situer les étapes du déjeuner** · Regardez les horaires du service. Choisissez le bon repère pour chaque étape.
+- G07 · **Indiquer un moment ou une durée au restaurant** · Distinguez un moment précis et une durée. Complétez avec depuis, pendant, il y a ou dans.
+- G08 · **Rétablir le déroulement de la pause** · Comparez le repère en gras avec les heures indiquées. Recopiez la phrase corrigée.
+- G16 · **Préciser le temps du déjeuner** · Lisez les faits observés et complétez le repère de temps sans aide.
+- G11 · Nous avons changé la garniture du saumon. Moment passé • 21 minutes. (**Ajoutez le repère de temps qui convient.**) → Nous avons changé la garniture du saumon il y a 21 minutes.
+- G12 · Les collègues ont discuté du planning. Durée terminée • 38 minutes. (**Ajoutez le repère de temps qui convient.**) → Les collègues ont discuté du planning pendant 38 minutes.
+- G14 · **Il est midi. La carafe vide est retournée en cuisine. De 11:50 à 11:56. La serveuse a débarrassé les grandes tables • 6 minutes. Quel repère de temps utilisez-vous ? Indiquez le moment ou la durée avec depuis, pendant, il y a ou dans.** → La serveuse a débarrassé les grandes tables pendant 6 minutes.
 
 ## A2.12
 
