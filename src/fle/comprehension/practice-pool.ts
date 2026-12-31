@@ -1,3 +1,6 @@
+import { pronounPractice } from '../grammaire/exercices-pronoms'
+import { familyGrammarBanks } from '../grammaire/famille'
+import { notionFor } from '../dossier/notions'
 import { treePractice } from '../dossier/tree-reading'
 import { contextPractice } from '../grammaire/contextes'
 import { oralPractice,writtenPractice } from '../scenarios/production-practice'
@@ -17,6 +20,7 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
   const {training,practiceQuantity,draw=0}=options
   const count=training?.quantity??practiceQuantity
   const id=face.session?.tasks[0]?.id??training?.ids?.[0]??0
+  if(options.pronoun)return pronounPractice(options.pronoun,draw,count).pool
   if(options.treeReading && lesson!=='B1')return treePractice(unit,options.words ?? vocabulary(lesson,unit),options).pool
   if(options.scenario!=null) {
     if(face.part==='PE')return writtenPractice(face).pool
@@ -41,7 +45,8 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
     if(id===4||id===17)return identityGaps(id,draw,count).pool
     if(!id)return identityChoices(draw,count).pool
   }
-  const bank=options.grammarRevision && situationBank(unit,options.grammarRevision)
+  const notion=options.grammarNotion && notionFor(unit,options.grammarNotion)
+  const bank=notion ? familyGrammarBanks[notion[0]] : options.grammarRevision && situationBank(unit,options.grammarRevision)
   if(bank)return situationPractice(bank,id,draw,count,options.grammarOffset).pool
 }
 

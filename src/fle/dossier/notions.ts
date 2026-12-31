@@ -14,11 +14,8 @@ const lessons = {
     ['pluriel', 'L’accord au pluriel'],
   ],
   parente: [
-    ['notre', 'Notre et nos'],
-    ['votre', 'Votre et vos'],
-    ['leur', 'Leur et leurs'],
+    ['possessifs', 'Les pronoms possessifs'],
     ['lien', 'Les liens de famille avec « de » ou « d’ »'],
-    ['voyelle', 'Mon, ton et son devant une voyelle'],
     ['presentation', 'C’est ou ce sont ?'],
   ],
 } as const satisfies Partial<Record<Intro, readonly (readonly [string,string])[]>>
@@ -32,7 +29,7 @@ export function notionsFor(unit: string): readonly Lesson[] | undefined {
 
 // Les anciens dossiers et les exercices reprennent la notion visée par
 // la banque de grammaire, même si des fiches préparatoires la précèdent.
-const mainNotions: Partial<Record<Intro, Notion>> = { etatCivil: 'situation', parente: 'voyelle' }
+const mainNotions: Partial<Record<Intro, Notion>> = { etatCivil: 'situation', parente: 'possessifs' }
 
 export function notionFor(unit: string, notion: string | undefined = mainNotions[unit as Intro]) {
   const pages = notionsFor(unit)
@@ -43,8 +40,7 @@ export function notionFor(unit: string, notion: string | undefined = mainNotions
 const practiceOrder:Partial<Record<Intro,readonly Notion[]>> = {
   etatCivil: ['ton','ton','ton','son','son','son','son','situation','situation','situation',
     'feminin','feminin','feminin','pluriel','pluriel','pluriel'],
-  parente: ['notre','notre','notre','votre','votre','votre','leur','leur','leur',
-    'lien','lien','voyelle','voyelle','voyelle','presentation','presentation'],
+  parente: Array.from({length:16},(_,i)=>i===9 || i===10 ? 'lien' : i>=14 ? 'presentation' : 'possessifs'),
 }
 export function practiceNotion(unit:string,id:number) {
   return notionFor(unit,practiceOrder[unit as Intro]?.[id-1])

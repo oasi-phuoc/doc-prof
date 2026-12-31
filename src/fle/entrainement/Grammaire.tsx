@@ -47,7 +47,7 @@ import { GoodForm } from '../grammaire/GoodForm'
 import { Choices } from '../grammaire/Choices'
 import type { Lesson } from '../dossier/debut'
 import { ordered } from '../dossier/worksheet'
-import type { Notion } from '../dossier/notions'
+import { notionFor, type Notion } from '../dossier/notions'
 import { familyGrammarBanks } from '../grammaire/famille'
 import { situationBank } from '../grammaire/banks'
 import type { SituationBank } from '../grammaire/model'
@@ -77,7 +77,7 @@ export function trainingCases(bank: SituationBank, draw: number, id: number, qua
 
 export function Grammar({id, correction, draw, hints, chapter, unit, revision,quantity,batch,start,practice,notion}: ExerciseProps & {notion?:Notion,practice?:Picked,chapter:Lesson,unit:string,revision?:1|2,quantity?:number,batch?:GrammarBatch,start?:number}) {
   const { changes: models } = objectives.get(unit)!
-  const bank = notion ? familyGrammarBanks[notion] : revision && situationBank(unit,revision)
+  const bank = notion ? familyGrammarBanks[notionFor(unit,notion)?.[0] ?? notion] : revision && situationBank(unit,revision)
   const offset = batch?.offset ?? 0
   const target = !notion && bank && grammarTarget(unit,revision)
   const selected = bank && (practice ? situationPractice(bank,id,draw,quantity,start).select(practice) : trainingCases(bank,draw,id,quantity,start))

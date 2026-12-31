@@ -39,6 +39,7 @@ import { DossierScene } from '../a2/DossierScene'
 import { PersonalGrammar } from './PersonalGrammar'
 import { TreeExercise } from './TreeExercise'
 import { familyGrammarBanks } from '../grammaire/famille'
+import { PronomsPossessifs } from '../grammaire/PronomsPossessifs'
 import { FamilyGrammar } from './FamilyGrammar'
 import { notionFor } from './notions'
 import { lessonSituations, situationBank } from '../grammaire/banks'
@@ -79,7 +80,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   const play = part === 'PO' ? rolePlay(lesson,face) : undefined
   const { draw } = options
   const bank = face.verb ? lessonSituations(unit === 'nationalites' ? 'fle-a1-l01-1' : 'fle-a1-l01-2')
-    : options.grammarNotion ? familyGrammarBanks[options.grammarNotion]
+    : options.grammarNotion ? familyGrammarBanks[notionFor(unit,options.grammarNotion)?.[0] ?? options.grammarNotion]
     : options.grammarRevision && situationBank(unit,options.grammarRevision)
   const words = options.words?.length ? options.words.map(w=>illustratedCard(unit==='descriptionLieu' ? refreshPosition(w) : w)) : vocabulary(lesson, unit)
   const name = unit === 'salutations' ? 'Les salutations' : first?.title ?? lesson.title
@@ -93,6 +94,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
       {content}
     </article>
   }
+  if(options.pronoun) return frame(<PronomsPossessifs mode={options.pronoun} face={face} correction={correction}/>)
   if(options.treeReading) return frame(<TreeExercise face={face} words={words} correction={correction}/>)
   if(part==='theorie' && face.notion) {
     const page=notions(unit,face.notion).find(n=>n.id===face.notion)

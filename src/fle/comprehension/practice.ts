@@ -7,6 +7,7 @@ export type Practice = Pool & {
   values:string[][]
   minimum:number
   check?:(values:string[])=>string|undefined
+  preview?:(values:string[],index:number)=>string
 }
 
 export function series<T>(key:string,rows:T[],count:number,fields:Field[],

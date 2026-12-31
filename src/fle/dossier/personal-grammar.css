@@ -41,3 +41,8 @@
 .fle-dossier .fg-notion .fg-forms :is(th,td) { padding-block:1.6mm; }
 .is-fle-page:has(.doc-header) .fle-dossier .fg-notion { gap:2mm; }
 .is-fle-page:has(.doc-header) .fle-dossier .fg-notion .fg-forms :is(th,td) { padding-block:.8mm; }
+
+.fle-dossier .fg-lesson[data-notion="possessifs"] { gap:3mm; font-size:13pt; line-height:1.3; }
+.fle-dossier .fg-lesson .fg-pronouns { table-layout:fixed; width:100%; font-size:12pt; }
+.fle-dossier .fg-pronouns :is(th,td) { text-align:center; padding:1.2mm .5mm; }
+.fle-dossier .fg-pronouns th { background:var(--fd-soft); color:var(--fle-ink); }

@@ -25,12 +25,9 @@ const expected = {
     ['pluriel', 'L’accord au pluriel', 'Elles sont célibataires.'],
   ],
   parente: [
-    ['notre', 'Notre et nos', 'Voici nos cousines.'],
-    ['votre', 'Votre et vos', 'Comment va votre nièce ?'],
-    ['leur', 'Leur et leurs', 'Ils voient leurs cousines.'],
+    ['possessifs', 'Les pronoms possessifs', 'le mien'],
     ['lien', 'Les liens de famille avec « de » ou « d’ »', 'Nina est la tante d’Ali.'],
-    ['voyelle', 'Mon, ton et son devant une voyelle', 'ma meilleure amie'],
-    ['presentation', 'C’est ou ce sont ?', 'Ce sont mes cousins.'],
+    ['presentation', 'C’est ou ce sont ?', 'Ce sont les cousins de Mila.'],
   ],
 }
 
@@ -51,7 +48,7 @@ for (const [unit,lessons] of Object.entries(expected)) test('A1.2 · '+unit+' ·
   assert.ok(theories.every(item=>initial.has(item.id)))
   assert.ok(!menu.items.some(item=>item.id.endsWith('-theory')))
   const exercise = items.find(item=>item.id==='grammaire')
-  const main = { 'a1-l02':'mon', etatCivil:'situation', parente:'voyelle' }[unit]
+  const main = { 'a1-l02':'mon', etatCivil:'situation', parente:'possessifs' }[unit]
   assert.equal(theoryFor(items,exercise).options.step.notion,main)
 
   for (const [i,[name,title,phrase]] of lessons.entries()) {
@@ -285,7 +282,7 @@ for(const [unit,lessons] of Object.entries(expected)) {
   test('A1.2 · '+unit+' · arbre et corrigé suivent les cartes',()=>{
     const {treeQuestions}=get('fle/dossier/tree-reading')
     if(unit==='parente') {
-      const byWord=new Map(treeQuestions(unit,all,'names').map(row=>[row.word,row]))
+      const byWord=new Map(treeQuestions(unit,all,'names').reverse().map(row=>[row.word,row]))
       assert.equal(byWord.get('le beau-frère').answer,'Paul')
       assert.match(byWord.get('le beau-frère').prompt,/de Marc/)
       assert.equal(byWord.get('la belle-sœur').answer,'Nina')
@@ -298,14 +295,22 @@ for(const [unit,lessons] of Object.entries(expected)) {
     for(const tree of trees) {
       assert.ok(initial.has(tree.id))
       const mode=tree.options.treeReading
-      if(unit==='a1-l02'){
-        const {families}=get('fle/dossier/tree-families')
+      {
+        const {families:close,extendedFamilies}=get('fle/dossier/tree-families')
+        const families=unit==='parente'?extendedFamilies:close
         const {practicePool}=get('fle/comprehension/practice-pool')
         assert.equal(families.length,10)
         const portraits=new Set()
         for(const [index,family] of families.entries()){
           const bank=treeQuestions(unit,defaults,mode,index)
           assert.ok(bank.length>=40)
+          if(unit==='parente'){
+            assert.equal(treeQuestions(unit,all,mode,index).length,mode==='names'?44:48)
+            for(const card of all){
+              const subset=treeQuestions(unit,[card],mode,index)
+              assert.ok(subset.length && subset.every(q=>q.word===card.word))
+            }
+          }
           assert.equal(new Set(bank.map(q=>q.prompt)).size,bank.length)
           const pages=generate([{id:tree.id,quantity:bank.length}])
           pages[0].fleDossier.familyIndex=index
@@ -319,15 +324,21 @@ for(const [unit,lessons] of Object.entries(expected)) {
             assert.ok(existsSync(root+'/public'+src))
             portraits.add(src)
           }
-          if(mode==='names'){
+          if(mode==='names' && unit==='parente'){
+            const [grandpa,,mother,father,,,,uncle,aunt]=family
+            const owner=(/^[aehiouy]/i.test(grandpa)?'d’':'de ')+grandpa
+            assert.equal(bank.find(q=>q.prompt==='Qui est le gendre '+owner+' ?').answer,index%2?uncle:father)
+            assert.equal(bank.find(q=>q.prompt==='Qui est la belle-fille '+owner+' ?').answer,index%2?mother:aunt)
+          }
+          if(mode==='names' && unit==='a1-l02'){
             const adult=family[index%2?3:2]
             const owner=(/^[aehiouy]/i.test(adult)?'d’':'de ')+adult
             assert.equal(bank.find(q=>q.prompt==='Qui est le père '+owner+' ?').answer,family[0])
             if(!index)assert.equal(bank.find(q=>q.prompt==='Qui sont les petites-filles de Jean ?').answer,'Mila et Inès')
           }
         }
-        assert.equal(portraits.size,70)
-      }else assert.equal(treeQuestions(unit,all,mode).length,all.length)
+        assert.equal(portraits.size,unit==='parente'?110:70)
+      }
       const pages=generate([tree])
       const [face]=faces(pages)
       const student=render(face)
@@ -349,8 +360,49 @@ for(const [unit,lessons] of Object.entries(expected)) {
     const {familyGrammarBanks}=get('fle/grammaire/famille')
     const exercises=items.filter(i=>i.options?.grammarNotion)
     const formats=exercises.filter(i=>i.options.training)
-    assert.equal(formats.length,16)
-    assert.equal(exercises.length,lessons.length+16)
+    if(unit==='parente'){
+      const {pronounModes,pronouns}=get('fle/grammaire/pronoms-possessifs')
+      const {pronounPractice}=get('fle/grammaire/exercices-pronoms')
+      const {practicePool}=get('fle/comprehension/practice-pool')
+      const pronounItems=exercises.filter(i=>i.options.pronoun)
+      assert.deepEqual(pronounItems.map(i=>i.options.pronoun),Object.keys(pronounModes))
+      assert.ok(items.findIndex(i=>i.id==='arbre-links')<items.findIndex(i=>i.id==='theorie'))
+      assert.ok(!items.some(i=>/Notre et nos|Votre et vos|Leur et leurs|Choisir, transformer et écrire/.test(i.label)))
+      for(const item of pronounItems){
+        const mode=item.options.pronoun
+        const configs=generate([item])
+        const [face]=faces(configs)
+        assert.equal(selectionFor('fle-a1',configs[0]).current.id,item.id)
+        const pool=practicePool(activity.lesson,face)
+        const {select}=pronounPractice(mode,face.options.draw)
+        assert.equal(pool.questions.length,select().length)
+        assert.ok(pool.defaults.length>0)
+        for(const values of pool.values)assert.equal(pool.check(values),undefined)
+        if(mode==='images' || mode==='proprietaire'){
+          assert.equal(new Set(pool.values.map(pool.preview)).size,pool.questions.length)
+        }
+        for (const key of [false,true])assert.doesNotMatch(render(face,key),/undefined|NaN|\[object Object\]/)
+        if(mode==='choix'){
+          assert.equal(pool.questions.length,50)
+          const [sentence,,...choices]=pool.values[0]
+          assert.ok(pool.check([sentence,'une autre réponse',...choices]))
+          const edit={key:pool.key,ids:[0],edits:{0:{values:[sentence,choices[1],...choices]}}}
+          assert.equal(select(edit)[0].answer,choices[1])
+          assert.deepEqual(new Set(select().map(r=>r.answer)),new Set(pronouns.flat()))
+          assert.equal(new Set(select().map(r=>r.prompt)).size,50)
+          for(const r of select()){
+            assert.equal(new Set(r.choices).size,3)
+            assert.ok(r.choices.includes(r.answer))
+          }
+          assert.doesNotMatch(render(face),/pp-line|fd-circled/)
+          assert.match(render(face,true),/fd-circled/)
+        }
+        for(const r of select())if(r.image)assert.ok(existsSync(root+'/public'+r.image),r.image)
+      }
+    }else{
+      assert.equal(formats.length,16)
+      assert.equal(exercises.length,lessons.length+16)
+    }
     for(const item of exercises)assert.equal(theoryFor(items,item).options.step.notion,item.options.grammarNotion)
     for(const [notion,title] of lessons) {
       const bank=familyGrammarBanks[notion]
@@ -362,6 +414,7 @@ for(const [unit,lessons] of Object.entries(expected)) {
         assert.ok(c.cue&&c.source&&c.reason&&c.change)
         checkProgression(c.full)
       }
+      if(notion==='possessifs')continue
       const short=exercises.find(t=>!t.options.training&&t.options.grammarNotion===notion)
       const [face]=faces(generate([short]))
       const matches=html=>Array.from(html.matchAll(/data-case="([^"]+)"/g),m=>m[1])

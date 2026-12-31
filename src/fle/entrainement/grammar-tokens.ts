@@ -10,6 +10,8 @@ const byCase:Record<string,string>=patterns
 // Les phrases de la famille sont composées à partir de groupes nominaux.
 // La couleur dépend du mot et reste la même quand le tirage change.
 function familyClass(word:string,next?:string) {
+  if (/^(?:mien|tien|sien)(?:ne)?s?$|^(?:nôtre|vôtre)s?$/.test(word)) return 'p'
+  if (/^(?:ce|cet|cette|ces)$/.test(word) && next!=='sont') return 'd'
   if (word==='ce' && next==='sont') return 'p'
   if (/^(?:je|tu|il|elle|nous|vous|ils|elles|on|y|c’)$/.test(word)) return 'p'
   if (/^(?:suis|es|est|sommes|êtes|sont|voit|présente|invite|a|cherche)$/.test(word)) return 'v'
@@ -29,7 +31,7 @@ export function grammarTokens(sentence:string,id?:string):PhraseToken[] {
     .filter(text=>/[\p{L}\p{N}]/u.test(text)).map((text,i)=>{
       const word=text.toLowerCase().replace(/[,.!?]+$/,'')
       const category=['au','aux','du','à','de','d’','dans','sur','pour','avec','sans'].includes(word) ? 'preposition'
-        : classes[family ? familyClass(word,words[i+1]) : pattern?.[i] ?? ''] ?? 'nom'
+        : classes[family ? id==='famille-possessifs' && /^leurs?$/.test(word) ? 'p' : familyClass(word,words[i+1]) : pattern?.[i] ?? ''] ?? 'nom'
       return {text,category}
     })
 }

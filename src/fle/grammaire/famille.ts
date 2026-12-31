@@ -1,3 +1,4 @@
+import { agreement as genders, examples, pronouns } from './pronoms-possessifs'
 import { makeBank, type ExerciseCase, type SituationBank } from './model'
 import type { Notion } from '../dossier/notions'
 
@@ -11,29 +12,21 @@ function exercise(cue:string, marked:string, choices:string[], source:string, ch
 }
 
 const close=['le père','la mère','les parents','le fils','la fille','les enfants','le frère','la sœur','les grands-parents','la famille']
-const extended=['le cousin','la cousine','les cousins','le neveu','la nièce','les tantes','le gendre','la belle-fille','les oncles','la belle-famille']
 const frames=['Voici','Sur la photo, on voit','Nina présente','Paul invite','Dans le jardin, il y a'] as const
 const forms={
   mon:['mon','ma','mes'],ton:['ton','ta','tes'],son:['son','sa','ses'],
-  notre:['notre','notre','nos'],votre:['votre','votre','vos'],leur:['leur','leur','leurs'],
 }
 const persons={
   mon:['Moi','Léa','Vous êtes Léa.'],ton:['Toi','Tom','Vous parlez à Tom. Dites « tu ».'],
   son:['Lui ou elle','Sara','Vous parlez de Sara.'],
-  notre:['Nous','Léa et Tom','Vous êtes Léa et Tom. Vous parlez ensemble.'],
-  votre:['Vous','Léa et Tom','Vous parlez à Léa et à Tom.'],
-  leur:['Eux','Léa et Tom','Vous parlez de Léa et de Tom.'],
 }
 function possessive(person:keyof typeof forms) {
   const [hint,owner,role]=persons[person]
-  const pluralOwner=['notre','votre','leur'].includes(person)
-  const nouns=pluralOwner ? extended : close
-  const rows=frames.flatMap(frame=>nouns.map(group=>{
+  const rows=frames.flatMap(frame=>close.map(group=>{
     const [article,noun]=group.split(' ')
     const index=['le','la','les'].indexOf(article)
     const answer=forms[person][index]
-    const choices=person==='notre' ? ['notre','nos','mon'] : person==='votre' ? ['votre','vos','ton'] :
-      person==='leur' ? ['leur','leurs','son'] : forms[person]
+    const choices=forms[person]
     const agreement=['masculin singulier','féminin singulier','au pluriel'][index]
     return exercise(role+' Utilisez « '+noun+' » dans une phrase.',
       frame+' ['+answer+'] '+noun+'.',choices,frame+' '+group+' de '+owner+'.',
@@ -103,25 +96,20 @@ function links() {
   }))
 }
 
-function vowels() {
-  const nouns=['amie','épouse','meilleure amie','tante','amie de classe','cousine','ancienne voisine','nièce','ancienne collègue','belle-sœur']
-  const people=['mon','ton','son'] as const
-  return frames.flatMap((frame,i)=>nouns.map((noun,j)=>{
-    const person=people[(i+j)%3]
-    const [hint,owner,role]=persons[person]
-    const vowel=/^[aé]/.test(noun)
-    const article=vowel?'l’':'la '
-    const answer=forms[person][vowel?0:1]
-    return exercise(role+' Faites une phrase avec « '+noun+' ».',frame+' ['+answer+'] '+noun+'.',
-      forms[person],frame+' '+article+noun+' de '+owner+'.',role+' Utilisez un possessif.',hint,
-      '« '+noun.split(' ')[0]+' » commence par une '+(vowel?'voyelle':'consonne')+'. On dit « '+answer+' '+noun+' ».')
-  }))
+function possessivePronouns() {
+  return examples.map(({form,person,noun,who,choices,prompt,answer})=>{
+    const hint='Pour « '+who+' »'
+    return exercise('Parlez de « '+noun+' » pour « '+who+' ».',prompt.replace('…','['+answer+']'),
+      choices,prompt.replace('…',pronouns[(person+1)%6][form]),
+      'Corrigez le pronom possessif.',hint,
+      '« '+noun+' » est au '+genders[form]+'. '+hint+', on dit « '+answer+' ».')
+  })
 }
 
 function presentation() {
-  const groups=['mon cousin','mes cousines','ma tante','mes oncles','ma nièce','mes neveux','mon beau-père','mes beaux-frères','ma marraine','mes belles-sœurs']
+  const groups=['le cousin de Mila','les cousines d’Ali','la tante d’Eva','les enfants de Paul','la nièce de Nina','les cousins de Léo','le beau-père d’Emma','les parents de Nina','la marraine de Mila','les filles de Marc']
   return ['Ici','À gauche','Sur la photo','Au centre','Devant la maison'].flatMap(place=>groups.map(group=>{
-    const many=group.startsWith('mes ')
+    const many=group.startsWith('les ')
     const answer=many?'ce sont':'c’est'
     return exercise('Présentez « '+group+' ». Commencez par « '+place+' ».',
       place+', ['+answer+'] '+group+'.',['c’est','ce sont','ce sera'],place+', voici '+group+'.',
@@ -132,7 +120,8 @@ function presentation() {
 
 export const familyGrammarBanks:Record<Notion,SituationBank> = {
   mon:possessive('mon'),ton:possessive('ton'),son:possessive('son'),
-  notre:possessive('notre'),votre:possessive('votre'),leur:possessive('leur'),
+  possessifs:makeBank('famille-possessifs','Le pronom possessif remplace le nom. Il garde son genre et son nombre.',
+    'Utilisez un pronom possessif.',possessivePronouns()),
   situation:makeBank('famille-situation','Je suis, tu es, il ou elle est, nous sommes, vous êtes, ils ou elles sont.',
     'Écrivez une phrase avec être au présent.',situation()),
   feminin:makeBank('famille-feminin','Il est marié. Elle est mariée. Célibataire ne change pas au féminin.',
@@ -141,8 +130,6 @@ export const familyGrammarBanks:Record<Notion,SituationBank> = {
     'Écrivez une phrase au pluriel.',agreement(true)),
   lien:makeBank('famille-lien','Écrivez « de » devant une consonne et « d’ » devant une voyelle.',
     'Indiquez le lien de famille.',links()),
-  voyelle:makeBank('famille-voyelle','Au féminin singulier, on dit mon, ton ou son devant une voyelle ou un h muet.',
-    'Regardez le mot juste après le possessif.',vowels()),
-  presentation:makeBank('famille-presentation','C’est ma tante. Ce sont mes tantes.',
+  presentation:makeBank('famille-presentation','C’est la tante de Mila. Ce sont les cousins de Mila.',
     'Présentez les personnes par écrit.',presentation()),
 }

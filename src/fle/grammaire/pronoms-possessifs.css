@@ -1,0 +1,36 @@
+.pp-sheet { --space:var(--fle-question-padding,25px); line-height:1.55; }
+.pp-sheet > :first-child { margin-bottom:5mm; }
+.pp-sheet .pp-line {
+  display:inline-block; min-width:30mm; min-height:1.25em; border-bottom:1.4px solid var(--fle-ink);
+  line-height:1.2; text-align:center; vertical-align:baseline;
+}
+.pp-sheet .pp-line:empty::before { content:'\00a0'; }
+.pp-sheet .pp-long { display:block; width:100%; min-width:0; min-height:var(--fle-writing-space,10mm); text-align:left; }
+.pp-list { display:grid; gap:7mm; }
+.pp-list[data-columns="2"] { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.pp-item { display:grid; grid-template-columns:8mm minmax(0,1fr); align-items:baseline; gap:1mm; break-inside:avoid; }
+.pp-item + .pp-item { margin-top:var(--space); }
+.pp-fix { display:flex; align-items:baseline; gap:2mm; }
+.pp-who { display:inline-block; min-width:14mm; }
+.pp-sheet .pp-text { line-height:2.35; white-space:pre-line; }
+.pp-sheet .pp-text + .pp-text { margin-top:5mm; }
+.pp-pictures { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space) 4mm; }
+.pp-pictures figure { min-width:0; display:grid; grid-template-rows:auto 31mm auto; margin:0; border:0; }
+.pp-pictures figure > b { text-align:left; }
+.pp-art { min-width:0; display:flex; justify-content:center; }
+.fle-dossier .pp-pictures img { min-width:0; height:30mm; width:100%; object-fit:contain; }
+.pp-pictures figcaption { display:grid; text-align:center; gap:1mm; font-size:12pt; }
+.pp-pictures figcaption b { min-height:1.5em; }
+.pp-match { position:relative; }
+.pp-match > div { display:grid; grid-template-columns:30% 0 40% 0 30%; align-items:center; height:18mm; }
+.pp-match > div > span:last-child { padding-left:6mm; }
+.pp-match i { width:2.5mm; height:2.5mm; margin-left:-1.25mm; border-radius:50%; background:var(--fle-ink); print-color-adjust:exact; }
+.pp-match svg { position:absolute; inset:0 30%; width:40%; height:100%; color:var(--fle-ink); }
+.fle-dossier .pp-sheet table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:12pt; }
+.fle-dossier .pp-sheet :is(th,td) { padding:2mm; vertical-align:middle; }
+.pp-transform :is(th,td):first-child { width:11mm; }
+.pp-sheet .pp-bank { margin-bottom:5mm; }
+.pp-sheet .pp-agreement :is(th,td) { text-align:center; padding-inline: .8mm; font-size:11pt; }
+.pp-agreement :is(th,td):first-child { width:23%; }
+.pp-agreement :is(th,td):last-child { width:21%; }
+.pp-sheet del { text-decoration:line-through 2px var(--fle-ink); }

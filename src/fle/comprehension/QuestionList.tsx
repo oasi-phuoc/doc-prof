@@ -16,7 +16,8 @@ import { asTcf, editedQuestion, picked, type Picked, type Pool, type Question } 
 import { QuestionGrip } from './QuestionGrip'
 import './questions.css'
 
-function preview(bank:Practice,values:string[]) {
+function preview(bank:Practice,values:string[],index:number) {
+  if(bank.preview)return bank.preview(values,index)
   const [start,verb,rest]=values
   if(bank.fields[0]==='Sujet')return [start,bank.fields[1]==='Verbe'?verb:'…',rest].join(' ')
   if(bank.key==='origins')return start+' … '+rest
@@ -96,7 +97,7 @@ export function QuestionPicker({pool,value,change,title,practice,columns}:{
             <span>
               {n>=0 && <b>{n+1}. </b>}
               {pool.questions[i].track && 'Piste '+pool.questions[i].track+' · '}
-              {practice ? preview(practice,edits?.[i]?.values??practice.values[i])
+              {practice ? preview(practice,edits?.[i]?.values??practice.values[i],i)
                 : edits?.[i]?.tcf?.enonce ?? edits?.[i]?.prompt ?? pool.questions[i].prompt}
             </span>
           </label>

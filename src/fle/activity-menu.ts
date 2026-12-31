@@ -6,6 +6,7 @@ import { identityOrder } from './entrainement/plan'
 import { accordMenu } from './grammaire/accords-a1'
 import { originLabels } from './dossier/parcours'
 import { treeQuestions, treeTitles } from './dossier/tree-reading'
+import { pronounModes, type PronounMode } from './grammaire/pronoms-possessifs'
 import { notionFor, notionsFor, practiceNotion } from './dossier/notions'
 import { etreFormats, verbLabel, type EtreFormat } from './grammaire/etre'
 import { ready, titles as fideTitles, situationsFor } from './fide/catalogue'
@@ -228,8 +229,16 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   }
   if (notions) {
     for (const [grammarNotion,section] of notions) {
+      if(grammarNotion==='possessifs'){
+        for(const pronoun of Object.keys(pronounModes) as PronounMode[]){
+          add(pronoun==='choix'?'grammaire':'pronom-'+pronoun,pronounModes[pronoun][0],
+            'Grammaire',section,{part:'grammaire',grammarNotion,pronoun})
+        }
+        continue
+      }
       const id=grammarNotion===notionFor(unit)?.[0] ? 'grammaire' : 'grammaire-'+grammarNotion
-      add(id,'Choisir, transformer et écrire','Grammaire',section,{part:'grammaire',grammarNotion,...grammarVersion(unit)})
+      add(id,unit==='parente' ? grammarNotion==='lien'?'Relier deux noms':'Présenter une ou plusieurs personnes'
+        :'Choisir, transformer et écrire','Grammaire',section,{part:'grammaire',grammarNotion,...grammarVersion(unit)})
     }
   } else if (!verb) add('grammaire',unit==='identite' ? 'La bonne forme' : 'Choisir et réécrire la phrase','Grammaire',heading,{part:'grammaire',...grammarVersion(unit)})
   if (objectives.has(unit)) {
@@ -258,6 +267,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
         const saved=block.fleDossier
         const target=grammar && notions && (saved?.training?.subject==='grammaire' && saved.training.ids?.[0]===id && saved.grammarNotion
           ? notionFor(unit,saved.grammarNotion) : practiceNotion(unit,id))
+        if (grammar && target?.[0]==='possessifs') continue
         items.push({
           id:subject+'-'+id, label:exerciseTitle(subject,id,target ? undefined : unit), stage:grammar ? verb || unit==='identite' ? heading : stage.name : 'En plus · '+stage.name, type:anchor,
           category:grammar?'Grammaire':'Vocabulaire', section:target ? target[1] : grammar?heading:'Exercices',
@@ -268,7 +278,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   }
   add('bilan',parts.bilan,'Communication',situations,{part:'bilan'})
   // Dans l’éditeur de mots, proposer d’abord le lexique et ses définitions.
-  const rank = (item:FleOption) => item.options?.treeReading ? 3 : item.category==='Grammaire' && unit==='a1-l02' ? 4 : item.options?.view === 'lexique' ? 0 : item.explanation ? 1 : 2
+  const rank = (item:FleOption) => item.options?.treeReading ? 3 : item.category==='Grammaire' && (unit==='a1-l02' || unit==='parente') ? 4 : item.options?.view === 'lexique' ? 0 : item.explanation ? 1 : 2
   // Les anciens formats restent lisibles dans les documents déjà enregistrés.
   return items.filter(i=>!lessons.length || i.options || !(i.id.endsWith('-theory') || i.id.endsWith('-theorie')))
     .filter(i=>lesson.level !== 'A1' || i.category !== 'Vocabulaire' ||
@@ -277,6 +287,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
 
 function activeChoice(items:FleOption[], block:ExerciseBlock) {
   const d = block.fleDossier
+  if (d?.pronoun) return items.find(item=>item.options?.pronoun===d.pronoun)
   if (d?.grammarNotion && !d.training) return items.find(item=>item.options?.grammarNotion===d.grammarNotion && !item.options?.training)
   if (d?.treeReading) return items.find(item=>item.options?.treeReading===d.treeReading)
   if (d?.context) return items.find(item=>item.options?.context===d.context)
@@ -353,6 +364,8 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
   if (!specific) {
     const anchor=firstInUnit(topic,unit,'Grammaire')!
     for (const objective of contextsFor(unit || topic)) {
+      // G013 entraîne les déterminants. Garder la lecture des anciennes fiches.
+      if (unit==='parente' && objective.id==='G013' && block.fleDossier?.context!==objective.id) continue
       items.push({
         id:'contexte-'+objective.id, type:anchor, category:'Grammaire', section:'Grammaire en contexte',
         label:objective.title, options:{part:'grammaire',context:objective.id},

@@ -1,4 +1,4 @@
-import { portrait } from '../vocabulaire/famille'
+import { persons, pronouns } from '../grammaire/pronoms-possessifs'
 import { guestImage, scenes } from '../vocabulaire/famille-cartes'
 import { Change, Forms, Remember, Scene } from './TheorySections'
 import type { Notion } from './notions'
@@ -132,66 +132,35 @@ function Pluriel() {
   </>
 }
 
-function Notre() {
+function Possessifs() {
   return <>
-    <Scene src={guestImage('twins')} alt="Les deux frères Adam et Sami.">
-      <p>Nous sommes Adam et Sami.</p>
-      <p>Dimanche, nous allons chez <b>notre</b> tante.</p>
-      <p><b>Nos</b> cousins viennent aussi.</p>
+    <Scene src={guestImage('cousins')} alt="Eva et Ali parlent de leur cousin Léo.">
+      <p>– Comment s’appelle ton cousin ?</p>
+      <p>– <b>Le mien</b> s’appelle Léo. Et <b>le tien</b> ?</p>
+      <p>– Léo, c’est aussi <b>le mien</b> !</p>
     </Scene>
-    <Forms head={['Adam parle seul', 'Adam et Sami parlent']} rows={[
-      ['mon oncle', <><b>notre</b> oncle</>],
-      ['ma tante', <><b>notre</b> tante</>],
-      ['mes cousins', <><b>nos</b> cousins</>],
+    <p>Le pronom possessif remplace un nom déjà connu. Il évite de répéter ce nom. Ici, <b>le mien</b> veut dire « mon cousin ».</p>
+    <section>
+      <h3>Je choisis selon la personne et le nom remplacé</h3>
+      <table className="fg-pronouns">
+        <thead>
+          <tr><th rowSpan={2} scope="col">Personne</th><th colSpan={2} scope="colgroup">Singulier</th><th colSpan={2} scope="colgroup">Pluriel</th></tr>
+          <tr>{['Masculin','Féminin','Masculin','Féminin'].map((s,i)=><th key={i} scope="col">{s}</th>)}</tr>
+        </thead>
+        <tbody>{pronouns.map((forms,i)=><tr key={i}>
+          <th scope="row">{persons[i]}</th>{forms.map((s,j)=><td key={j}>{s}</td>)}
+        </tr>)}</tbody>
+      </table>
+    </section>
+    <Change title="Je remplace le groupe de mots" rule="Je garde le genre et le nombre du nom." rows={[
+      ['le cousin de Léa', <>C’est <b>le sien</b>.</>],
+      ['la cousine de Tom', <>C’est <b>la sienne</b>.</>],
+      ['les oncles de Léa', <>Ce sont <b>les siens</b>.</>],
+      ['les tantes de Tom', <>Ce sont <b>les siennes</b>.</>],
     ]}/>
-    <Change title="Nous parlons de notre famille" rule="Nous sommes deux à parler. Combien de personnes présentons-nous ?" rows={[
-      ['une cousine', <>Voici <b>notre</b> cousine.</>],
-      ['deux cousines', <>Voici <b>nos</b> cousines.</>],
-    ]}/>
-    <Remember>Au singulier, je dis <b>notre</b> grand-père et <b>notre</b> grand-mère.<br/>
-      Au pluriel, je dis <b>nos</b> grands-parents.</Remember>
-  </>
-}
-
-function Votre() {
-  return <>
-    <Scene src={portrait('mila')} alt="Une photo de Mila, la petite-fille de Rosa.">
-      <p>– Madame, c’est <b>votre</b> petite-fille ?</p>
-      <p>– Oui, c’est Mila.</p>
-      <p>– <b>Vos</b> petits-enfants habitent ici ?</p>
-    </Scene>
-    <Forms head={['Je dis « tu »', 'Je dis « vous »']} rows={[
-      ['ton oncle', <><b>votre</b> oncle</>],
-      ['ta tante', <><b>votre</b> tante</>],
-      ['tes cousins', <><b>vos</b> cousins</>],
-    ]}/>
-    <Change title="À qui est-ce que je parle ?" rule="Je peux dire « vous » à une personne ou à plusieurs." rows={[
-      ['Je parle à Rosa', <>Comment va <b>votre</b> nièce ?</>],
-      ['Je parle à Rosa et Jean', <>Comment va <b>votre</b> nièce ?</>],
-    ]}/>
-    <Remember>Au singulier, je dis <b>votre</b> neveu ou <b>votre</b> nièce.<br/>
-      Au pluriel, je dis <b>vos</b> neveux ou <b>vos</b> nièces.</Remember>
-  </>
-}
-
-function Leur() {
-  return <>
-    <Scene src={guestImage('cousins')} alt="Eva et Ali, les enfants d’Emma et de Paul.">
-      <p>Voici Eva et Ali.</p>
-      <p>Nina est <b>leur</b> tante.</p>
-      <p>Mila et Inès sont <b>leurs</b> cousines.</p>
-    </Scene>
-    <Forms head={['Je parle d’Eva', 'Je parle d’Eva et d’Ali']} rows={[
-      ['son grand-père', <><b>leur</b> grand-père</>],
-      ['sa tante', <><b>leur</b> tante</>],
-      ['ses cousins', <><b>leurs</b> cousins</>],
-    ]}/>
-    <Change title="Quand écrire un s ?" rule="Je regarde le nom après « leur »." rows={[
-      ['une cousine', <>Ils voient <b>leur</b> cousine.</>],
-      ['deux cousines', <>Ils voient <b>leurs</b> cousines.</>],
-    ]}/>
-    <Remember>« Leur » et « leurs » ont le même son.<br/>
-      J’écris <b>leur</b> au singulier et <b>leurs</b> au pluriel.</Remember>
+    <Remember>Le pronom commence par <b>le</b>, <b>la</b> ou <b>les</b>. Je ne répète pas le nom.<br/>
+      Je mets un accent circonflexe dans <b>le nôtre</b> et <b>le vôtre</b>.<br/>
+      Au pluriel, je dis <b>les nôtres</b>, <b>les vôtres</b> ou <b>les leurs</b>.</Remember>
   </>
 }
 
@@ -217,53 +186,31 @@ function Lien() {
   </>
 }
 
-function Voyelle() {
-  return <>
-    <Scene src={guestImage('ana')} alt="Ana, une amie de Mila.">
-      <p>– Mila, qui est Ana ?</p>
-      <p>– C’est <b>mon</b> amie.</p>
-      <p>« Amie » est un mot féminin.</p>
-    </Scene>
-    <Forms head={['Devant une consonne', 'Devant une voyelle']} rows={[
-      [<><b>ma</b> cousine</>, <><b>mon</b> amie</>],
-      [<><b>ta</b> cousine</>, <><b>ton</b> amie</>],
-      [<><b>sa</b> cousine</>, <><b>son</b> amie</>],
-    ]}/>
-    <Change title="Je regarde le mot juste après" rule="« Amie » commence par a. « Meilleure » commence par m." rows={[
-      ['une amie', <><b>mon</b> amie</>],
-      ['une meilleure amie', <><b>ma</b> meilleure amie</>],
-    ]}/>
-    <Remember>Devant une voyelle ou un h muet, je dis <b>mon</b>, <b>ton</b> ou <b>son</b>.<br/>
-      Je raconte <b>mon</b> histoire. Au pluriel, je raconte <b>mes</b> histoires.</Remember>
-  </>
-}
-
 function Presentation() {
   return <>
     <Scene src="/lib/images/grammaire/fle/a1-l02-1-decouverte" alt="Noé montre la photo de sa sœur Lina et de son frère Luc.">
       <p>– Noé, qui sont ces deux jeunes ?</p>
       <p>– <b>Ce sont</b> Lina et Luc.</p>
-      <p>Lina, <b>c’est</b> ma sœur. Luc, <b>c’est</b> mon frère.</p>
+      <p>Lina, <b>c’est</b> la sœur de Luc.</p>
     </Scene>
     <Forms head={['Une personne', 'Plusieurs personnes']} rows={[
-      [<><b>C’est</b> mon oncle.</>, <><b>Ce sont</b> mes oncles.</>],
-      [<><b>C’est</b> ma tante.</>, <><b>Ce sont</b> mes tantes.</>],
-      [<><b>C’est</b> ma cousine.</>, <><b>Ce sont</b> mes cousines.</>],
+      [<><b>C’est</b> l’oncle de Mila.</>, <><b>Ce sont</b> les oncles de Mila.</>],
+      [<><b>C’est</b> la tante de Léo.</>, <><b>Ce sont</b> les tantes de Léo.</>],
+      [<><b>C’est</b> la cousine d’Ali.</>, <><b>Ce sont</b> les cousines d’Ali.</>],
     ]}/>
     <Change title="Je présente les personnes par leur prénom" rule="Avec deux prénoms, je dis « ce sont »." rows={[
       ['Qui est-ce ?', <><b>C’est</b> Ali.</>],
       ['Qui sont ces jeunes ?', <><b>Ce sont</b> Eva et Ali.</>],
     ]}/>
     <Remember>Je dis <b>c’est</b> pour une personne et <b>ce sont</b> pour plusieurs.<br/>
-      <b>C’est</b> mon cousin. <b>Ce sont</b> mes cousins.</Remember>
+      <b>C’est</b> le cousin de Mila. <b>Ce sont</b> les cousins de Mila.</Remember>
   </>
 }
 
 const lessons = {
   mon: Mon, ton: Ton, son: Son,
   situation: Situation, feminin: Feminin, pluriel: Pluriel,
-  notre: Notre, votre: Votre, leur: Leur,
-  lien: Lien, voyelle: Voyelle, presentation: Presentation,
+  possessifs: Possessifs, lien: Lien, presentation: Presentation,
 }
 
 export function FamilyGrammar({notion,title}:{notion:Notion,title:string}) {

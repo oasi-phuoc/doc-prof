@@ -1,4 +1,4 @@
-import { families, treePortrait, treeIndex } from './tree-families'
+import { extendedFamilies, treePortrait, treeIndex } from './tree-families'
 import type { ReactNode } from 'react'
 import { member, type FamilyMember } from './FamilyPictures'
 import './family-tree.css'
@@ -23,8 +23,8 @@ type DiagramProps={familyIndex?:number,speaker:FamilyMember,mode:'overview'|'exe
 function Generation({row,lines,speaker,mode,familyIndex=0}:Branch & DiagramProps) {
   return <div>
     <div className="ft-generation">{row.map(([id,x,relation])=>{
-      const position=['jean','rosa','nina','marc','leo','mila','ines'].indexOf(id)
-      const [name,src]=familyIndex ? [families[familyIndex][position],treePortrait(familyIndex,position)] : member(id)
+      const position=['jean','rosa','nina','marc','leo','mila','ines','paul','emma','ali','eva'].indexOf(id)
+      const [name,src]=familyIndex ? [extendedFamilies[familyIndex][position],treePortrait(familyIndex,position)] : member(id)
       const me=mode!=='exercise' && id===speaker
       return <figure key={id} style={{left:x+'%'}} data-person={id} data-me={me || undefined}>
         <img src={src} alt=""/>
@@ -53,8 +53,17 @@ function Diagram({branches,speaker,mode,familyIndex}:DiagramProps & {branches:Br
 }
 
 export function FamilyDiagram({extended,exercise=false,index}:{extended:boolean,exercise?:boolean,index?:number}) {
-  const family=exercise && !extended ? treeIndex(index) : 0
-  const branches=extended ? (exercise ? extendedFamily : withClaire) : close.map(({row,lines},tier)=>{
+  const family=exercise ? treeIndex(index) : 0
+  const source=extended ? (exercise ? extendedFamily : withClaire) : close
+  const branches=family===0 ? source : source.map(({row,lines},tier)=>{
+    // Seuls les deux adultes du centre sont reliés aux grands-parents.
+    // Garder les couples et les enfants de chaque foyer sur la même branche.
+    if (extended && tier>0) {
+      const positions=tier===1
+        ? (family%2 ? [1,0,3,2] : [0,1,2,3])
+        : [family%3,(family+1)%3,(family+2)%3,3+family%2,4-family%2]
+      return {row:row.map(([,x],i):Member=>[row[positions[i]][0],x]),lines}
+    }
     const shift=tier===2 ? family%3 : tier===1 ? family%2 : Math.floor(family/2)%2
     const members=row.map(([,x],i):Member=>{
       const [id,,relation]=row[(i+shift)%row.length]
