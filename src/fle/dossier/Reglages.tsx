@@ -20,6 +20,7 @@ import { createPortal } from 'react-dom'
 import { ContentFields } from '../comprehension/ContentFields'
 import { QuestionEditorPanel } from '../comprehension/forms'
 import { treeQuestions } from './tree-reading'
+import { families, ofName } from './tree-families'
 import { notionsFor, type Notion } from './notions'
 import { SelectBox } from '@/components/generator/SelectBox'
 import type { Course } from '@/grammaire/theory/fle/course'
@@ -373,13 +374,12 @@ export function Reglages({ lesson, unit, options, update, peer, picker }: {
       {Array.from({length:max},(_,i)=><option key={i} value={i+1}>{i+1}</option>)}
     </SelectBox></div>
   }
-  if (options.treeReading) {
-    const max=Math.min(6,treeQuestions(unit,options.words ?? vocabulary(lesson,unit),options.treeReading).length)
-    return <div className="fd-editor"><SelectBox label="Nombre de questions" value={String(Math.min(max,options.practiceQuantity ?? 5))}
-      onChange={v=>update({...options,practiceQuantity:Number(v)})}>
-      {Array.from({length:max},(_,i)=><option key={i} value={i+1}>{i+1}</option>)}
+  if (options.treeReading) return unit==='a1-l02' ? <ContentFields>
+    <div className="fd-editor"><SelectBox label="Arbre généalogique" value={String(options.familyIndex ?? 0)}
+      onChange={v=>update({...options,familyIndex:Number(v),practice:undefined})}>
+      {families.map((family,i)=><option key={i} value={i} disabled={!treeQuestions(unit,options.words ?? vocabulary(lesson,unit),options.treeReading!,i).length}>{i+1} · La famille {ofName(family[5])}</option>)}
     </SelectBox></div>
-  }
+  </ContentFields> : null
   if (picker && !training && part==='grammaire' && !options.grammarNotion) return null
   if (options.origin) return options.origin==='theorie' ? null : <EtreSettings format="origine" origin={options.origin} label="Pays d’origine" quantity={options.practiceQuantity}
     update={practiceQuantity=>update({...options,practiceQuantity})}/>

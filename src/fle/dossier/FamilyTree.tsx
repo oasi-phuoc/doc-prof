@@ -1,3 +1,4 @@
+import { families, treePortrait, treeIndex } from './tree-families'
 import type { ReactNode } from 'react'
 import { member, type FamilyMember } from './FamilyPictures'
 import './family-tree.css'
@@ -17,13 +18,14 @@ const extendedFamily: Branch[] = [
   { row:[['leo',8,'mon frère'],['mila',24,'Moi'],['ines',40,'ma sœur'],['ali',65,'mon cousin'],['eva',83,'ma cousine']] },
 ]
 
-type DiagramProps={speaker:FamilyMember,mode:'overview'|'exercise'|'card'}
+type DiagramProps={familyIndex?:number,speaker:FamilyMember,mode:'overview'|'exercise'|'card'}
 
-function Generation({row,lines,speaker,mode}:Branch & DiagramProps) {
+function Generation({row,lines,speaker,mode,familyIndex=0}:Branch & DiagramProps) {
   return <div>
     <div className="ft-generation">{row.map(([id,x,relation])=>{
-      const [name,src]=member(id)
-      const me=id===speaker
+      const position=['jean','rosa','nina','marc','leo','mila','ines'].indexOf(id)
+      const [name,src]=familyIndex ? [families[familyIndex][position],treePortrait(familyIndex,position)] : member(id)
+      const me=mode!=='exercise' && id===speaker
       return <figure key={id} style={{left:x+'%'}} data-person={id} data-me={me || undefined}>
         <img src={src} alt=""/>
         <figcaption>
@@ -44,15 +46,23 @@ const withClaire: Branch[] = [
   ...extendedFamily.slice(1),
 ]
 
-function Diagram({branches,speaker,mode}:DiagramProps & {branches:Branch[]}) {
-  return <div className="ft-diagram" role="group" aria-label={'Les liens de famille de '+member(speaker)[0]}>
-    {branches.map(branch=><Generation key={branch.row[0][0]} {...branch} speaker={speaker} mode={mode}/>)}
+function Diagram({branches,speaker,mode,familyIndex}:DiagramProps & {branches:Branch[]}) {
+  return <div className="ft-diagram" role="group" aria-label={mode==='exercise'?'Arbre généalogique':'Les liens de famille de '+member(speaker)[0]}>
+    {branches.map(branch=><Generation key={branch.row[0][0]} {...branch} familyIndex={familyIndex} speaker={speaker} mode={mode}/>)}
   </div>
 }
 
-export function FamilyDiagram({extended,exercise=false}:{extended:boolean,exercise?:boolean}) {
-  const branches=extended ? (exercise ? extendedFamily : withClaire) : close
-  return <Diagram branches={branches} speaker="mila" mode={exercise?'exercise':'overview'}/>
+export function FamilyDiagram({extended,exercise=false,index}:{extended:boolean,exercise?:boolean,index?:number}) {
+  const family=exercise && !extended ? treeIndex(index) : 0
+  const branches=extended ? (exercise ? extendedFamily : withClaire) : close.map(({row,lines},tier)=>{
+    const shift=tier===2 ? family%3 : tier===1 ? family%2 : Math.floor(family/2)%2
+    const members=row.map(([,x],i):Member=>{
+      const [id,,relation]=row[(i+shift)%row.length]
+      return [id,x,relation]
+    })
+    return {row:members,lines}
+  })
+  return <Diagram branches={branches} familyIndex={family} speaker="mila" mode={exercise?'exercise':'overview'}/>
 }
 
 export function FamilyTree({extended,heading}:{extended:boolean,heading?:ReactNode}) {

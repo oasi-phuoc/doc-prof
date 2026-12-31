@@ -26,14 +26,18 @@
 .ft-overview[data-extended="true"] .ft-generation img { height:26mm; width:26mm; }
 .ft-overview[data-extended="true"] .ft-generation span { font-size:11pt; }
 
-.fle-dossier .fd-family-tree.ft-exercise { gap:2mm; }
+.fle-dossier .fd-family-tree.ft-exercise { gap:0; }
 .fd-family-tree.ft-exercise .ft-generation { height:25mm; }
 .fd-family-tree.ft-exercise .ft-generation img { width:17mm; height:17mm; }
 .ft-exercise .ft-diagram svg { height:6mm; }
-.ft-exercise ol { display:grid; gap:2mm; padding:0; }
-.ft-exercise li { display:flex; align-items:baseline; gap:2mm; min-height:9mm; }
-.ft-exercise .ft-wordlist { border:1px solid var(--branch); padding:2mm; text-align:center; }
-.ft-exercise .ft-write { display:inline-block; min-width:38mm; padding-inline:1mm; border-bottom:1px dotted currentColor; }
+.ft-exercise .ft-diagram { margin:0; padding-bottom:25px; }
+.ft-exercise > .fd-word-choices { margin-bottom:25px; }
+.ft-exercise > .ft-baby, .ft-exercise .ft-diagram + div:not(.fd-word-choices) { padding-bottom:12px; }
+.ft-exercise ol { display:grid; gap:var(--fle-question-padding,25px); margin:0; padding:0; }
+.ft-exercise li { display:grid; grid-template-columns:8mm 1fr; align-items:baseline; gap:2mm; min-height:9mm; }
+.ft-exercise ol[data-names="true"] li { grid-template-columns:8mm minmax(0,1.65fr) minmax(0,1fr); }
+.ft-exercise .ft-write { display:inline-block; min-width:38mm; min-height:1em; padding-inline:1mm; border-bottom:1.4px solid var(--fle-ink); }
+.ft-exercise .ft-write:empty::before { content:'\00a0'; }
 
 /* Une carte = un point de vue. Les noms restent visibles autour de « Moi ». */
 .fd-family-tree .ft-voices {

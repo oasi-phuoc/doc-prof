@@ -268,7 +268,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   }
   add('bilan',parts.bilan,'Communication',situations,{part:'bilan'})
   // Dans l’éditeur de mots, proposer d’abord le lexique et ses définitions.
-  const rank = (item:FleOption) => item.options?.view === 'lexique' ? 0 : item.explanation ? 1 : 2
+  const rank = (item:FleOption) => item.options?.treeReading ? 3 : item.category==='Grammaire' && unit==='a1-l02' ? 4 : item.options?.view === 'lexique' ? 0 : item.explanation ? 1 : 2
   // Les anciens formats restent lisibles dans les documents déjà enregistrés.
   return items.filter(i=>!lessons.length || i.options || !(i.id.endsWith('-theory') || i.id.endsWith('-theorie')))
     .filter(i=>lesson.level !== 'A1' || i.category !== 'Vocabulaire' ||

@@ -298,7 +298,36 @@ for(const [unit,lessons] of Object.entries(expected)) {
     for(const tree of trees) {
       assert.ok(initial.has(tree.id))
       const mode=tree.options.treeReading
-      assert.equal(treeQuestions(unit,all,mode).length,all.length)
+      if(unit==='a1-l02'){
+        const {families}=get('fle/dossier/tree-families')
+        const {practicePool}=get('fle/comprehension/practice-pool')
+        assert.equal(families.length,10)
+        const portraits=new Set()
+        for(const [index,family] of families.entries()){
+          const bank=treeQuestions(unit,defaults,mode,index)
+          assert.ok(bank.length>=40)
+          assert.equal(new Set(bank.map(q=>q.prompt)).size,bank.length)
+          const pages=generate([{id:tree.id,quantity:bank.length}])
+          pages[0].fleDossier.familyIndex=index
+          const [face]=faces(pages)
+          assert.equal(practicePool(activity.lesson,face).questions.length,bank.length)
+          const html=render(face,true)
+          assert.equal((html.match(/class="ft-write"/g)||[]).length,bank.length)
+          assert.doesNotMatch(html,/entourée?|data-me=|<h3>|Cherchez le cercle/)
+          for(const person of family)assert.ok(html.includes('<b>'+person+'</b>'))
+          for(const [,src] of html.matchAll(/<img src="([^"]+)"/g)){
+            assert.ok(existsSync(root+'/public'+src))
+            portraits.add(src)
+          }
+          if(mode==='names'){
+            const adult=family[index%2?3:2]
+            const owner=(/^[aehiouy]/i.test(adult)?'d’':'de ')+adult
+            assert.equal(bank.find(q=>q.prompt==='Qui est le père '+owner+' ?').answer,family[0])
+            if(!index)assert.equal(bank.find(q=>q.prompt==='Qui sont les petites-filles de Jean ?').answer,'Mila et Inès')
+          }
+        }
+        assert.equal(portraits.size,70)
+      }else assert.equal(treeQuestions(unit,all,mode).length,all.length)
       const pages=generate([tree])
       const [face]=faces(pages)
       const student=render(face)

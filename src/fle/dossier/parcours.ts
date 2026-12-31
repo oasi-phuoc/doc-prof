@@ -38,6 +38,7 @@ export type Options = {
   accordA1?: AccordMode
   grammarNotion?:Notion
   treeReading?:TreeReading
+  familyIndex?:number
   context?: string
   notion?: string
   fide?: import('../fide/catalogue').Parcours

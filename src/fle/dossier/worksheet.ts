@@ -19,7 +19,7 @@ import { fleActivity, type FleActivity } from '../catalog'
 import { isThemePage, themeActivity } from '../vocabulaire/themes'
 import { lessonBank } from '../enchante/bank'
 import { oralArt } from './oral-art'
-import { babyOnTree, hasFamilyTree, plan, unitFor, wordBank, wordsPerPage, type Word, type Options, type Step } from './parcours'
+import { babyOnTree, hasFamilyTree, plan, unitFor, vocabulary, wordBank, wordsPerPage, type Word, type Options, type Step } from './parcours'
 
 /** Une configuration par page. Le lien entre pages survit à la sauvegarde de la fiche. */
 export function dossierPages(base: PageConfig, lesson: Course, unit: string, settings?: Options): PageConfig[] {
@@ -58,6 +58,12 @@ export function withRoleCards(steps: Step[]) {
 }
 
 export function dossierSteps(lesson: Course, unit: string, options: Options) {
+  if (options.treeReading) {
+    const words=options.words ?? vocabulary(lesson,unit)
+    const available=treeQuestions(unit,words,options.treeReading,options.familyIndex).length
+    const total=Math.min(available,Math.max(1,options.practiceQuantity??5))
+    return [{part:'vocabulaire',index:0,count:1,vocabularyBatch:{offset:0,length:total,total}} as Step]
+  }
   const accordA1=options.accordA1 ?? options.step?.accordA1
   if (accordA1) {
     const {value}=accordRange(accordA1,options.practiceQuantity)
@@ -167,7 +173,7 @@ export function editDossier(pages: PageConfig[], index: number, next: Options) {
     const settings = result[position].fleDossier!
     const updated = {...settings,practice:undefined,words:next.words}
     const type = fleActivity(result[position].exerciseType)
-    const emptyTree = settings.treeReading && type && next.words && !treeQuestions(unitFor(type),next.words,settings.treeReading).length
+    const emptyTree = settings.treeReading && type && next.words && !treeQuestions(unitFor(type),next.words,settings.treeReading,settings.familyIndex).length
     if (emptyTree || (settings.training && type && type.lesson !== 'B1' && !plan(type.lesson,unitFor(type),updated).length)) {
       result = result.filter(page=>page.fleDossier?.group!==group)
     } else result = editGroup(result,position,updated).pages
