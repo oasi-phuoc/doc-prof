@@ -68,6 +68,7 @@ import { bus } from './lectures/a1-l15'
 import { itineraire } from './lectures/itineraire'
 import { lieuxVille } from './lectures/lieuxVille'
 import { trains } from './lectures/a1-l16'
+import { billets } from './lectures/billets'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -195,6 +196,7 @@ const supplements:Record<string,Support[]> = {
   itineraire,
   lieuxVille,
   'a1-l16': trains,
+  billets,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)

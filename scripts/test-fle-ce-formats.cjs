@@ -63,8 +63,10 @@ const firstIndex = {
   itineraire:34,
   lieuxVille:34,
   'a1-l16':34,
+  billets:34,
 }
 const topics = {
+  billets:/billet|ticket|abonnement|cartes? de (?:bus|transport)|aller-retour|titre de transport|valideur|cartes? journalières?|tarif|tram|métro|zone|automate|carte de dix|carte pour le mois/iu,
   'a1-l16':/train|horaire|gare|voie|quai|wagon|départ|correspondance|contrôleur|arrivée/iu,
   lieuxVille:/gare|marché|mairie|parc|piscine|bibliothèque|restaurant|pharmacie|cinéma|théâtre|hôtel|magasin|école|musée|centre|poste|banque|hôpital|stade|librairie|patinoire|gymnase|marchand|épicerie|boulangerie|jardin municipal|maison de quartier|laverie|office de tourisme/iu,
   itineraire:/chemin|pied|rue|trottoir|avenue|passage|tourne|tourné|carrefour|rond-point|piéton|à gauche|à droite|tout droit|marche|sentier|direction|trajet|promenade|flèche|plan|longe|traverse|balade/iu,
