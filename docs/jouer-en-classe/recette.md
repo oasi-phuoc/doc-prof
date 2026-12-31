@@ -34,6 +34,12 @@ Consigner la révision Git, la commande, les versions de Node et du navigateur e
 
 ## Essai encadré avant ouverture
 
+[Grille interactive hors ligne](figaro/Essai-en-classe.html) · [Quatre pages A4 à imprimer](figaro/Essai-en-classe.pdf)
+
+Télécharger la grille HTML et l’ouvrir dans le navigateur. Elle calcule les parcours autonomes et le 95ᵉ centile des vingt essais par appareil. Une ligne incomplète garde la décision en attente. Le navigateur n’envoie ni ne sauvegarde les relevés. Pour conserver les observations, imprimer ou enregistrer le PDF avant de fermer l’onglet. Sur papier, inscrire les mesures en millisecondes aux pages 2 et 3 et la décision à la page 4.
+
+La commande `node tests/interactive/figaro-observation-browser.mjs --pdf` produit la grille vierge. Les observations simulées servent uniquement à tester les calculs. Ne pas les inscrire au compte rendu du pilote.
+
 Utiliser une version de test réservée aux comptes pilotes. Pour les deux entrées du générateur, compiler cette version avec `VITE_FIGARO_PILOT=true`. Le pilote est aussi accessible à un compte autorisé sur `/interactif/figaro`. L’indicateur de compilation contrôle les raccourcis du générateur. Les droits du compte et les autorisations du serveur restent indispensables. Pour les téléphones, vérifier l’adresse de l’API Fiches, l’origine autorisée et la création d’une salle avec une clé enseignant de test.
 
 ### Contrôles bloquants

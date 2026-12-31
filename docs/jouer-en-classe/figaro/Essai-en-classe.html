@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Figaro · Essai en classe</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:#201e3a; background:#f3f2fa; font:16px/1.42 system-ui,sans-serif }
+main { width:min(100%,960px); margin:auto }
+article { padding:clamp(12px,3vw,32px); margin:16px auto; background:white; border-radius:14px }
+h1,h2,h3,p { margin:0 0 .65em }
+h1 { font-size:1.7em }
+h2 { font-size:1.45em }
+h3 { margin-top:1.1em; font-size:1.12em }
+header { display:flex; gap:8px; justify-content:space-between; align-items:center; color:#512cba; font-weight:700; margin-bottom:1em }
+aside { background:#f1edff; border-left:4px solid #592cba; padding:.75em; margin:.6em 0 }
+summary,button,label,select { cursor:pointer }
+button,select,input { border:1px solid #8179a4; background:#fff; color:inherit; font:inherit; border-radius:6px; min-height:44px; padding:.25em; width:100%; max-width:100% }
+input[type=number] { appearance:textfield }
+input::-webkit-inner-spin-button { appearance:none }
+button { background:#572eba; color:#fff; border:0; font-weight:650 }
+input:focus-visible,button:focus-visible,select:focus-visible { outline:3px solid #075b55; outline-offset:1px }
+table { width:100%; border-collapse:collapse; table-layout:fixed; margin-bottom:.65em }
+th,td { border:1px solid #ccc8e0; padding:.25em; text-align:left; vertical-align:middle; overflow-wrap:anywhere }
+thead th { background:#f0edfc; font-size:.91em }
+th:first-child:not(:only-child) { width:6% }
+td input,td select { font-size:.93em }
+input[type=checkbox] { display:inline; vertical-align:middle; width:20px; height:20px; min-height:20px }
+output { display:block; color:#46209a; font-weight:650 }
+output[data-code=stop] { color:#961f21 }
+output[data-code=review] { color:#176151 }
+.grid { display:grid; gap:.75em; grid-template-columns:1fr 1fr }
+#checks-table th:nth-child(2) { width:42% }
+#checks-table th:nth-child(3) { width:15% }
+.dim { color:#504c69; font-size:.9em }
+.layer { margin:1em 0 }
+.layer label { display:block; margin:.5em 0 }
+@media screen and (max-width:660px) {
+  article { margin:0 auto 10px; border-radius:0 }
+  .grid,table,tbody,tr,td,tbody th { display:block }
+  thead { position:absolute; top:auto; left:-10000px; width:1px; height:1px; overflow:hidden }
+  td { border:0; padding:3px 0; display:grid; grid-template-columns:42% 58%; align-items:center }
+  td::before { content:attr(data-col); font-size:.92em }
+  tbody th:first-child:not(:only-child) { background:#f0edfc; border:0; padding:.4em; width:100% }
+  tr { margin-bottom:.7em }
+}
+@page { size:A4; margin:11mm }
+@media print {
+  body { background:white; font-size:10pt; line-height:1.23; print-color-adjust:exact }
+  article { border-radius:0; margin:0; padding:0; break-before:page }
+  article:first-child { break-before:auto }
+  .screen,button { display:none }
+  td,th { padding:1mm }
+  select,input { background:white; color:#201e3a; border:0; min-height:6mm; border-radius:0; appearance:none; font:inherit }
+  label input,label select { border-bottom:1px solid #888 }
+  .measures td { padding:.55mm 1mm }
+  tr { break-inside:avoid }
+  .layer { margin:2mm 0 }
+  .layer label { margin:2mm 0 }
+  aside { border-left:2px solid #333; padding:2mm }
+  .written { white-space:pre-wrap; overflow-wrap:anywhere; min-height:6mm; border-bottom:1px solid #888; padding:1mm }
+}
+</style>
+<main>
+<article id="participants">
+<header><span>ClairFLE · Figaro 2.1</span><span>1 / 4</span></header>
+<h1>Observer les premiers essais</h1>
+<p>Utilise cinq codes E pour les enseignants et cinq codes A pour les apprenants. N’inscris aucun nom, identifiant, code de salle ou contenu privé.</p>
+<aside class="screen">Le relevé reste dans cet onglet. Imprime le document rempli ou enregistre-le en PDF avant de fermer. Pour travailler sur papier, imprime d’abord la grille vide.</aside>
+<noscript>Active JavaScript pour afficher les grilles.</noscript>
+<div class="grid"><label>Version testée<input id="revision"></label><label>Date et lieu du test<input id="when"></label></div>
+<h3>Enseignants · observer sans aider</h3>
+<p>« Lancez au tableau le quiz de votre fiche des salutations. » Chronomètre de la consigne jusqu’à la première question jouable. Note les hésitations et les retours.</p>
+<div id="teachers"></div>
+<output id="teachers-summary" aria-live="polite"></output>
+<h3>Apprenants · téléphone</h3>
+<p>« Lance l’essai, utilise un indice, trouve l’explication et rejoue une question. » Après le parcours, demande ce que va faire le dragon et ce que permettent deux énergies.</p>
+<div id="learners"></div>
+<output id="learners-summary" aria-live="polite"></output>
+<h3>Vérifier le transfert</h3>
+<p>Après correction, change le lieu ou l’interlocuteur. Demande par exemple comment saluer une amie le soir puis un responsable à 8 h. Relève la réponse autonome et les difficultés, indépendamment de la victoire.</p>
+<label>Perception des manches courtes et de l’attaque de 60 PV<input></label>
+</article>
+<article id="desk"></article>
+<article id="phone"></article>
+<article id="checks">
+<header><span>ClairFLE · Figaro 2.1</span><span>4 / 4</span></header>
+<h2>Contrôles et décision</h2>
+<p>Fais ces essais sur un poste et deux appareils réels. Utilise une version de test et le protocole détaillé du fichier recette.md. Note une observation anonyme ou la référence du relevé pour chaque ligne.</p>
+<div id="checks-table"></div>
+<aside><output id="decision" aria-live="polite"></output></aside>
+<p>Arrête l’essai si un accès indu, une fuite, une fiche modifiée, un nouveau tirage involontaire, une question perdue, un score doublé ou une commande inaccessible apparaît. Note les étapes, corrige, ajoute un test puis rejoue le scénario.</p>
+<div class="layer">
+<label>Décision de l’équipe et justification<input></label>
+<label>Révisions de secours de l’application et de l’API, résultat du retour<input></label>
+<label>Prochaine vérification et rôle chargé du suivi<input></label>
+</div>
+<p class="dim">Ces observations préparent la décision. Elles ne changent aucun réglage de l’application.</p>
+<button type="button" id="print">Imprimer les quatre grilles ou enregistrer en PDF</button>
+</article>
+</main>
+<script>
+const byId = id => document.getElementById(id)
+function grid(id, headers, rows) {
+  const host = byId(id)
+  const table = document.createElement('table')
+  host.append(table)
+  const head = table.createTHead().insertRow()
+  for (const label of headers) {
+    const th = document.createElement('th')
+    th.scope = 'col'
+    th.textContent = label
+    head.append(th)
+  }
+  const body = table.createTBody()
+  return rows.map(([code,...cells]) => {
+    const tr = body.insertRow()
+    const th = document.createElement('th')
+    th.scope = 'row'
+    th.textContent = code
+    tr.append(th)
+    return cells.map((kind,i) => {
+      const cell = tr.insertCell()
+      const title = headers[i+1]
+      cell.dataset.col = title
+      if (kind.startsWith('=')) { cell.textContent = kind.slice(1); return null }
+      const pick = kind === 'result'
+      const field = document.createElement(pick ? 'select' : 'input')
+      if (pick) for (const [key,name] of [['',''],['yes','Oui'],['no','Non']]) field.add(new Option(name,key))
+      if (kind === 'number') {
+        field.type = 'number'
+        field.min = '0'
+        field.step = 'any'
+        field.inputMode = 'decimal'
+      }
+      const section = { teachers:'Enseignants', learners:'Apprenants', 'desk-table':'Poste de classe', 'phone-table':'Téléphone', 'checks-table':'Contrôle' }[id]
+      field.setAttribute('aria-label',section + ' · ' + code + ' · ' + title)
+      cell.append(field)
+      return field
+    })
+  })
+}
+const rows = (size, row) => Array.from({length:size}, (_,i)=>row(i+1))
+const teachers = grid('teachers',['N°','Autonome','Secondes','Première action','Retours et obstacles'],rows(5,i=>['E'+i,'result','number','text','text']))
+const learners = grid('learners',['N°','Autonome','Intention du dragon','Deux énergies','Réemploi après correction'],rows(5,i=>['A'+i,'result','text','text','text']))
+function device(id, title, page) {
+  byId(id).innerHTML = '<header><span>ClairFLE · Figaro 2.1</span><span>'+page+' / 4</span></header><h2>'+title+'</h2>'+
+    '<div class="grid"><label>Modèle et navigateur<input></label><label>Réseau et cache<input></label><label>Ouverture à froid en ms<input type="number" min="0" step="any"></label><label>Attente des supports en ms<input type="number" min="0" step="any"></label></div>'+
+    '<h3>Vingt essais dans l’application déjà ouverte</h3><p>En millisecondes, mesure le délai entre le geste et le résultat visible. Chronomètre le lancement de l’essai, la correction après une réponse puis le passage à la question préchargée suivante. Utilise une trace de performance ou une vidéo image par image.</p>'+
+    '<div class="measures" id="'+id+'-table"></div><output id="'+id+'-summary" aria-live="polite"></output>'+
+    '<p class="dim">Trie chaque colonne dans l’ordre croissant et prends la 19ᵉ valeur. Cibles strictes de 2 000, 150 et 500 ms, respectivement.</p>'
+  return grid(id+'-table',['N°','Première action','Réaction locale','Question suivante'],rows(20,i=>[String(i),'number','number','number']))
+}
+const devices = [['desk',device('desk','Poste de classe',2)],['phone',device('phone','Téléphone d’entrée de gamme',3)]]
+const criteria = [
+  'Droits des comptes, reprise, lien direct, élève en évaluation',
+  'Fiche et corrigé intacts, même tirage et toutes les questions',
+  'Vote à égalité, question à revoir, bilan collectif anonyme',
+  'Cartes A à F et formes lisibles au fond aux deux résolutions',
+  'Zoom 200 %, clavier, contraste et lecteur d’écran',
+  'Code et QR, pas de solution avant correction, aucun nom',
+  'Reconnexion après vote, une place et un seul score',
+  'Écoute hors ligne, pause, fermeture et reprise',
+  'Stockage refusé, image manquante et retour au tableau',
+  'Retour aux versions de secours testées sans perte'
+]
+const checks = grid('checks-table',['N°','Vérification','Réussie','Observation ou relevé'],criteria.map((name,i)=>[String(i+1),'='+name,'result','text']))
+function result(id, message, state) {
+  const target = byId(id)
+  target.textContent = message
+  target.dataset.code = state
+  return state
+}
+function filled(input) { return input.value.trim() !== '' && input.validity.valid }
+function cohort(id, people, success) {
+  const count = people.filter(success).length
+  const complete = people.every(row=>row.every(filled))
+  const observed = people.some(row=>row.some(filled))
+  return result(id+'-summary', (observed ? count : '…')+' / 5 parcours autonomes'+(id==='teachers'?' en moins de 60 s':'')+
+    ' · Objectif de 4 sur 5'+(complete?'':' · Relevé à compléter'), !complete?'wait':count<4?'stop':'review')
+}
+function performanceReport([id, table]) {
+  const values = [0,1,2].map(i=>table.every(row=>filled(row[i])) ?
+    table.map(row=>Number(row[i].value)).sort((a,b)=>a-b)[18] : null)
+  const state = values.includes(null) || !Array.from(byId(id).querySelectorAll('.grid input')).every(filled)
+    ? 'wait' : values.some((v,i)=>v >= [2000,150,500][i]) ? 'stop' : 'review'
+  return result(id+'-summary','95ᵉ centile · '+values.map(v=>v===null?'…':v.toLocaleString('fr')+' ms').join(' / ')+
+    (state==='stop'?' · Cible à examiner':state==='wait'?' · À compléter':' · Cibles atteintes'),state)
+}
+function update() {
+  const states = [
+    cohort('teachers',teachers,([pass,seconds])=>pass.value==='yes' && filled(seconds) && Number(seconds.value)<60),
+    cohort('learners',learners,([pass])=>pass.value==='yes'),
+    ...devices.map(performanceReport)
+  ]
+  const incomplete = ![byId('revision'),byId('when')].every(filled) || !checks.every(([,pass,note])=>filled(pass) && filled(note))
+  if (checks.some(([,pass])=>pass.value==='no')) result('decision','Essai à interrompre. Un contrôle a échoué.','stop')
+  else if (states.includes('stop')) result('decision','Une cible reste à examiner avec l’équipe.','stop')
+  else if (incomplete || states.includes('wait')) result('decision','En attente. Les relevés sont incomplets.','wait')
+  else result('decision','Relevés complets. La décision d’ouverture revient à l’équipe.','review')
+}
+document.addEventListener('input',update)
+document.addEventListener('change',update)
+byId('print').addEventListener('click',()=>window.print())
+window.addEventListener('beforeprint',()=>{
+  for (const field of document.querySelectorAll('input[type=text], input:not([type])')) {
+    if (field.hidden || !field.value) continue
+    const copy = document.createElement('div')
+    copy.className = 'written'
+    copy.textContent = field.value
+    field.after(copy)
+    field.hidden = true
+  }
+})
+window.addEventListener('afterprint',()=>{
+  for (const copy of document.querySelectorAll('.written')) { copy.previousElementSibling.hidden = false; copy.remove() }
+})
+update()
+</script>
+</html>

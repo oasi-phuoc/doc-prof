@@ -56,7 +56,10 @@ for (const mode of modes) {
   }
   if (mode === 'classe') await browsers(5220, ['','-options','-listening','-skills','-math','-print','-timing'])
   if (mode === 'bibliotheque') await browsers(5221, ['-access','-library','-composition','-current','-tcf'], true)
-  if (mode === 'retour') await browsers(5222, ['-rollback'], true, false)
+  if (mode === 'retour') {
+    await run(['tests/interactive/figaro-observation-browser.mjs'])
+    await browsers(5222, ['-rollback'], true, false)
+  }
   if (mode === 'salle') {
     await run(['tests/interactive/figaro-room-browser.mjs'])
     await run(['tests/interactive/competition-worker.mjs','--check'])

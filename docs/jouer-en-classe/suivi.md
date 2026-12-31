@@ -466,3 +466,9 @@ Le test `tests/interactive/figaro-library-browser.mjs` simule la réponse du ser
 - À 390 px, le test de la bibliothèque force une erreur de quota, revient aux 12 questions, joue sans sauvegarde, puis vérifie l’absence de reprise après actualisation. À 360 px, le test d’écoute vérifie l’abandon, la nouvelle tentative et la correction différée hors ligne. Les sept sélections de compétences passent également.
 - Les groupes de tests `salle` et `retour` passent en local avec une console et deux participants simulés, le contrôle du Worker et le pilote désactivé. Le retour sur une version déployée et les essais humains restent à vérifier avant toute ouverture.
 - Le groupe `bibliotheque` passe dans son intégralité. Un test TCF bloque les images du premier document, confirme le retrait des six questions liées, lance les six autres puis rouvre les douze questions de la fiche intacte.
+
+### Grilles du pilote sur site · lot 12
+
+- Le [relevé interactif hors ligne](figaro/Essai-en-classe.html) et les [quatre pages A4 vierges](figaro/Essai-en-classe.pdf) séparent cinq essais enseignants, cinq essais apprenants, deux séries de vingt mesures et les contrôles matériels. La feuille distingue les réussites autonomes, l’apprentissage après correction et les résultats du combat.
+- Chromium vérifie le format A4 à vide et après saisie, le seuil strict de 60 secondes, le calcul de la 19ᵉ valeur, les relevés manquants et le refus d’un contrôle. La grille fonctionne à 360 px sans requête externe et ne modifie jamais le statut du pilote. Rejouer `node tests/interactive/figaro-observation-browser.mjs`.
+- **Décision en attente.** Les essais automatiques ne remplacent ni les personnes, ni le matériel de classe, ni une restauration sur le service de test. Laisser les deux accès du générateur désactivés jusqu’à la recette de terrain.
