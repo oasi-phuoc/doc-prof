@@ -13,21 +13,22 @@ npm ci
 npm ci --prefix api/fiches
 ```
 
-Les tests de navigateur ouvrent Chromium depuis `/usr/bin/chromium`. Pour utiliser une autre installation, définir `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` avec le chemin de l’exécutable. Libérer les ports locaux 5191, 5194, 5220 et 5221. Aucune clé enseignant réelle n’est nécessaire.
+Les tests de navigateur ouvrent Chromium depuis `/usr/bin/chromium`. Pour utiliser une autre installation, définir `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` avec le chemin de l’exécutable. Libérer les ports locaux 5191, 5194, 5220, 5221 et 5222. Aucune clé enseignant réelle n’est nécessaire.
 
 ```sh
 git rev-parse HEAD
 node tests/interactive/figaro-review.mjs
 ```
 
-La commande lance les quatre groupes dans l’ordre et s’arrête au premier échec. Pour isoler un problème, passer un ou plusieurs noms de groupe, par exemple `node tests/interactive/figaro-review.mjs bibliotheque salle`. Les serveurs de test écoutent sur la boucle locale. Les fiches, les accès et les salles sont fictifs. La compilation du Worker en mode `--dry-run` et sa base SQLite temporaire restent locales.
+La commande lance les cinq groupes dans l’ordre et s’arrête au premier échec. Pour isoler un problème, passer un ou plusieurs noms de groupe, par exemple `node tests/interactive/figaro-review.mjs bibliotheque salle`. Les serveurs de test écoutent sur la boucle locale. Les fiches, les accès et les salles sont fictifs. La compilation du Worker en mode `--dry-run` et sa base SQLite temporaire restent locales.
 
 | Groupe | Ce que le test rejoue | Point à contrôler en plus sur le terrain |
 | --- | --- | --- |
 | `moteur` | Catalogue autorisé, formats disponibles en FLE, copies, validation des réponses, tours, manches, sauvegardes, accès aux salles | Comparer les contenus avec les fiches utilisées pendant le cours |
-| `classe` | Essai, quiz, Figaro, options, décomptes, documents, écoute, cartes A4, temps de réaction dans Chromium | Projection réelle, lisibilité à distance, son, impression à taille réelle |
-| `bibliotheque` | Fiches simulées, copie de la fiche ouverte, changement de version, sessions Logistique, perte des droits et retour vers les évaluations élèves | Utiliser deux comptes pilotes de droits différents et une vraie fiche en lecture seule |
+| `classe` | Essai au clavier à 200 % de zoom CSS, quiz, Figaro, options, décomptes, documents, écoute, cartes A4, temps de réaction dans Chromium | Projection réelle, lisibilité à distance, son, impression à taille réelle |
+| `bibliotheque` | Fiches simulées, copie de la fiche ouverte, absence de résultat, coupure du réseau à la reprise, stockage refusé, changement de version, sessions Logistique, perte des droits et retour vers les évaluations élèves | Utiliser deux comptes pilotes de droits différents et une vraie fiche en lecture seule |
 | `salle` | Console, deux participants, invitation, reprise, défi local, Worker et saturation à 60 participants | Deux appareils physiques sur le réseau de l’école, API de préproduction et reconnexion |
+| `retour` | Pilote désactivé dans Vite, jeu historique d’une fiche et boutons du générateur à 1 366 et 390 px | Répéter sur la version déployée de secours avec les droits réels |
 
 Consigner la révision Git, la commande, les versions de Node et du navigateur et le premier échec éventuel. Ne pas joindre de jetons, d’adresse d’élève, de code actif ou de fiche privée au compte rendu. L’inventaire des supports FLE varie avec les ajouts des banques. Les absences sont à traiter dans la discipline correspondante.
 

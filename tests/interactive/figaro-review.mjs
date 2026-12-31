@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process'
 import { createServer } from 'vite'
 
 const selected = process.argv.slice(2)
-const suites = ['moteur','classe','bibliotheque','salle']
+const suites = ['moteur','classe','bibliotheque','salle','retour']
 const modes = selected.length ? selected : suites
 for (const mode of modes) {
   if (!suites.includes(mode)) throw Error('Lot inconnu. Choisir parmi ' + suites.join(', '))
@@ -22,7 +22,7 @@ async function run(args, variables = {}) {
   })
 }
 
-async function browsers(port, names, fiches = false) {
+async function browsers(port, names, fiches = false, pilot = true) {
   const host = '127.0.0.1'
   const base = 'http://' + host + ':' + port
   const vite = await createServer({
@@ -31,7 +31,7 @@ async function browsers(port, names, fiches = false) {
     // so the first navigation does not invalidate imports on a cold checkout.
     ...(fiches && { cacheDir:'node_modules/.vite-figaro-test', optimizeDeps: { include: ['jspdf','modern-screenshot'] } }),
     define: {
-      'import.meta.env.VITE_FIGARO_PILOT': JSON.stringify('true'),
+      'import.meta.env.VITE_FIGARO_PILOT': JSON.stringify(String(pilot)),
       'import.meta.env.VITE_FICHES_API_URL': JSON.stringify(fiches ? base : ''),
       'import.meta.env.VITE_COMPETITION_API_URL': JSON.stringify(''),
     },
@@ -56,6 +56,7 @@ for (const mode of modes) {
   }
   if (mode === 'classe') await browsers(5220, ['','-options','-listening','-skills','-math','-print','-timing'])
   if (mode === 'bibliotheque') await browsers(5221, ['-access','-library','-current','-tcf'], true)
+  if (mode === 'retour') await browsers(5222, ['-rollback'], true, false)
   if (mode === 'salle') {
     await run(['tests/interactive/figaro-room-browser.mjs'])
     await run(['tests/interactive/competition-worker.mjs','--check'])

@@ -38,14 +38,16 @@ export default function MediaGate({ questions, tasks, quit, children, exclude }:
     const controller = new AbortController()
     let current: PreparedMedia | undefined
     let missing: number[] = []
-    preloadSession({ id: 'figaro', questions: tasks ? tasks.map(activity) : questions.map(projection) }, {
+    // A later audio question must still work offline after a text-only start.
+    const ready = questions?.some(q => q.audio) ? import('../components/Media') : Promise.resolve()
+    ready.then(() => preloadSession({ id: 'figaro', questions: tasks ? tasks.map(activity) : questions.map(projection) }, {
       baseUrl: window.location.href, mascotImages: [],
       onUnavailable: ({ questionIds }) => {
         if (!missing.length) missing = tasks ? questionIds.map(Number) : affectedQuestions(questions, questionIds)
       },
     }, controller.signal, ({ completed, total }) => {
       if (!controller.signal.aborted) report(completed + ' sur ' + total)
-    }).then(result => {
+    })).then(result => {
       if (controller.signal.aborted) { result.dispose(); return }
       current = result
       setPack(result)

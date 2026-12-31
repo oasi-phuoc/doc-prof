@@ -10,7 +10,9 @@ function updatedAt(item: SavedFiche) {
   return Number.isFinite(date.getTime()) ? date.toLocaleDateString('fr-CH') : ''
 }
 
-export default function SavedCopies({ select, append }: { append?: boolean; select: (copy: WorksheetCopy) => void }) {
+export default function SavedCopies({ select, append, create }: {
+  append?: boolean; select: (copy: WorksheetCopy) => void; create?: () => void
+}) {
   const [items, setItems] = useState<SavedFiche[]>()
   const [query, search] = useState('')
   const [domain, filter] = useState<Subject | ''>('')
@@ -33,13 +35,17 @@ export default function SavedCopies({ select, append }: { append?: boolean; sele
     {error ? <div role="alert" className="fg-warn">{error} <button onClick={() => {
       warn(''); setItems(undefined); filter(''); retry(attempt + 1)
     }}>Réessayer</button></div> : !items ? <p role="status">Recherche des fiches accessibles…</p>
-      : !items.length ? <p>Aucune fiche disponible pour ces matières.</p> : <>
+      : !items.length ? <>
+        <p>Aucune fiche disponible pour ces matières.</p>
+        {create && <button onClick={create}>Créer un jeu</button>}
+      </> : <>
         <label>Rechercher une fiche<input type="search" value={query} onChange={e => search(e.target.value)} /></label>
         <label>Matière et niveau de la fiche<select value={domain} onChange={e => filter(e.target.value as Subject | '')}>
           <option value="">Toutes les matières</option>
           {domains.map(id => <option key={id} value={id}>{labels[id]}</option>)}
         </select></label>
         <p role="status">{matches?.length || 'Aucun'} résultat{matches && matches.length > 1 ? 's' : ''}</p>
+        {!matches?.length && <button onClick={() => { filter(''); search('') }}>Retirer les filtres</button>}
         {matches?.map(item => <button key={item.id} onClick={() => {
           try { select(copyWorksheet(access(), item)) }
           catch { warn('Impossible de préparer cette fiche.') }

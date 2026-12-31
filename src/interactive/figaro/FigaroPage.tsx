@@ -252,6 +252,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
   const [storageError, setStorageError] = useState('')
   const [error, setError] = useState('')
   const [checking, setChecking] = useState(false)
+  const [retry, setRetry] = useState<{ perform: () => Promise<void> }>()
   const [confirmed, confirmSelection] = useState(false)
   const body = useRef<HTMLDivElement>(null)
   const quick = chapters.find(c => c.units.some(u => u.id === 'salutations'))
@@ -316,8 +317,20 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
   const guarded = async (perform: () => Promise<void>) => {
     if (checking) return
     setChecking(true)
-    try { await perform() }
-    catch { setError('Impossible de vérifier l’accès à cette fiche. Vérifie le compte et la connexion.') }
+    try {
+      if (scope !== sessionKey()) throw Error()
+      await perform()
+      setRetry(undefined)
+    } catch (failure) {
+      if (scope === sessionKey() && failure instanceof Error && 'code' in failure && failure.code === 'network') {
+        // Keep the original draw and any in-tab changes. Retrying always
+        // rechecks all sources, including an already verified first part.
+        setRetry({ perform })
+      } else {
+        setRetry(undefined)
+        setError('Impossible de vérifier l’accès à cette fiche. Vérifie le compte et la connexion.')
+      }
+    }
     finally { setChecking(false) }
   }
   const resumeLast = () => guarded(async () => {
@@ -479,9 +492,16 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
     if (!draft?.modified || confirm('Quitter la préparation modifiée et revenir à ' + target + ' ?')) returnToWorksheet()
   }
   const back = useRef<(() => void) | null>(null)
-  useGameBack(screen !== 'home' || !!run || !!candidate || !!closeRoom, () => {
+  const leaveRetry = () => {
+    if ((run || draft?.modified) && !confirm('Quitter cette séance ? Les modifications temporaires seront perdues.')) return
+    setRetry(undefined)
+    setDraft(undefined)
+    home()
+  }
+  useGameBack(screen !== 'home' || !!run || !!candidate || !!closeRoom || !!retry, () => {
     if (closeRoom) { closeRoom(); return }
     if (suspended || checking || scope !== sessionKey()) return
+    if (retry) { leaveRetry(); return }
     if (error) { setError(''); home(); setDraft(undefined); return }
     if (candidate) { preview(undefined); return }
     if (back.current) { back.current(); return }
@@ -498,6 +518,17 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
     <button aria-pressed={mode === 'solo'} onClick={() => setMode('solo')}>En solo</button>
   </div>
 
+  const interrupted = retry && <section className="fg-panel">
+    <h1>Connexion interrompue</h1>
+    <p role="alert">Impossible de vérifier les fiches pour le moment. Garde cet onglet ouvert et reconnecte-toi.</p>
+    <div className="fg-line">
+      <button className="fg-primary" disabled={checking} onClick={() => guarded(retry.perform)}>
+        {checking ? 'Vérification…' : 'Réessayer'}
+      </button>
+      <button disabled={checking} onClick={leaveRetry}>Retour à l’accueil</button>
+    </div>
+  </section>
+  if (interrupted && !run) return interrupted
   if (checking && !run) return <p role="status">Vérification de la sélection…</p>
   if (error) return <section className="fg-panel"><p role="alert">{error}</p>
     <div className="fg-line"><button onClick={() => { setError(''); setRun(undefined); setDraft(undefined); setScreen('fiche') }}>Mes fiches</button>
@@ -523,7 +554,8 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
   </section>
   if (run) {
     const view = <PrintedCards palette={run.game.mode === 'classe' ? palette : undefined}>
-      <div className={'fg-stack' + (run.options.contrast ? ' fg-contrast' : '')}>
+      {interrupted}
+      <div style={retry || checking ? { display: 'none' } : undefined} className={'fg-stack' + (run.options.contrast ? ' fg-contrast' : '')}>
       {storageError && <p role="alert" className="fg-warn">{storageError}</p>}
       <Match back={back} initial={run.game} title={run.copy.title} context={run.copy.chapter.context}
     home={home} quit={() => setRun(undefined)} checking={checking}
@@ -596,7 +628,9 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
         <button onClick={() => { if (confirm(lastGame.finished ? 'Effacer le dernier bilan ?' : 'Effacer la dernière partie enregistrée ?')) forget(lastGame) }}>Effacer</button>
       </div>}
       {storageError && <p role="status" className="fg-warn">{storageError}</p>}
-      {draft && <button onClick={() => setScreen('prepare')}>Reprendre la préparation · {draft.title}</button>}
+      {draft && <button onClick={() => guarded(async () => {
+        if (await verify(draft)) setScreen('prepare')
+      })}>Reprendre la préparation{!draft.source && !draft.parts && ' · ' + draft.title}</button>}
       {quick && <section className="fg-start">
         <Mascot />
         <div><p className="fg-label">Essai rapide · FLE A1</p>
@@ -633,7 +667,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
     {(screen === 'fiche' || screen === 'create') && <>
       <div className="fg-row"><h1>{screen === 'fiche' ? 'Utiliser une fiche' : 'Créer un jeu'}</h1><button onClick={home}>Retour</button></div>
       {screen === 'fiche' && configured && <Suspense fallback={<p role="status">Ouverture de la bibliothèque…</p>}>
-        <SavedCopies select={saved} />
+        <SavedCopies select={saved} create={() => setScreen('create')} />
       </Suspense>}
       {screen === 'create' && <MyGames allowed={create} scope={scope} choose={copy => choose({ ...copy, modified: !copy.authoredId })} />}
       {(screen !== 'fiche' || sheets.length > 0) && <section className="fg-panel">
@@ -757,7 +791,9 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
           onChange={e => configure({ ...options, contrast: e.target.checked })} /> Renforcer le contraste</label>
         {!solo && <CardSettings set={setPalette} count={Math.max(...draft.questions.map(q => q.choices.length))} />}
         {(listening || draft.questions.some(q => q.images || q.choiceImages || q.fractionFigure)) &&
-          <p>Les supports du quiz sont chargés avant la première question. Gardez cet onglet ouvert pour jouer sans connexion.</p>}
+          <p>Les supports du quiz sont chargés avant la première question. Garde cet onglet ouvert pour continuer sans connexion.</p>}
+        {[draft, ...draft.parts ?? []].some(part => part.source && !part.current) &&
+          <p>Après une pause, reconnecte-toi pour vérifier l’accès aux fiches enregistrées.</p>}
         {listening ? <p>Les écoutes se jouent sans chrono, dans l’ordre du document.</p> :
         kind === 'figaro' ? <div className="fg-line">
           <Mascot hero={options.mascot} />

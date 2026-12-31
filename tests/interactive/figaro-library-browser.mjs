@@ -21,12 +21,15 @@ try {
     institutional:{},libreMode:false,libreSnapshot:null }
   const sheet = { id:'local',name:'Mes comparaisons',domains:['algèbre'],createdAt:'v1',updatedAt:'v1',recipe }
   let calls = 0
+  let disconnected = false
+  let empty = false
   const history = []
   await page.route('**/fiches', route => {
     if (route.request().isNavigationRequest()) return route.continue()
+    if (disconnected) return route.abort('internetdisconnected')
     history.push(route.request().method())
     calls++
-    return route.fulfill({ json:{ fiches:[
+    return route.fulfill({ json:{ fiches:empty ? [] : [
       sheet, { ...sheet, id:'forbidden',name:'Interdit',domains:['domain-absent'] },
     ] } })
   })
@@ -36,6 +39,11 @@ try {
   const filter = page.getByLabel('Matière et niveau de la fiche')
   await filter.selectOption('algèbre')
   assert.deepEqual(await filter.locator('option').allTextContents(),['Toutes les matières','Algèbre'])
+  await page.getByRole('searchbox').fill('inconnue')
+  await page.getByText('Aucun résultat').waitFor()
+  await click('Retirer les filtres')
+  assert.equal(await filter.inputValue(),'')
+  assert.equal(await page.getByRole('searchbox').inputValue(),'')
   await page.getByRole('searchbox').fill('mes comparaisons')
   await click(sheet.name)
   assert.equal(calls,1)
@@ -61,10 +69,23 @@ try {
   assert.equal(await page.locator('.fg-turn h2').innerText(),prompts[0])
   assert.equal(calls,3)
   await click('Pause')
+  disconnected = true
+  await context.setOffline(true)
+  await click('Reprendre')
+  await page.getByText('Connexion interrompue').waitFor()
+  assert.equal(await page.locator('.fg-turn').isVisible(),false)
+  assert.equal(await page.getByRole('button',{ name:'Reprendre' }).count(),0)
+  disconnected = false
+  await context.setOffline(false)
+  await click('Réessayer')
+  await page.locator('.fg-turn h2').waitFor()
+  assert.equal(await page.locator('.fg-turn h2').innerText(),prompts[0])
+  assert.equal(calls,4)
+  await click('Pause')
   sheet.updatedAt = 'v2'
   await click('Reprendre')
   await page.getByText(/La fiche a changé/).waitFor()
-  assert.equal(calls,4)
+  assert.equal(calls,5)
   sheet.recipe = { ...recipe, pages:Array.from({ length:18 },()=>source) }
   await click('Mes fiches')
   await click(sheet.name)
@@ -103,6 +124,44 @@ try {
   await click('Jouer cette fiche')
   await page.getByText('Impossible d’ouvrir cette copie.',{exact:false}).waitFor()
   assert.equal(page.url(),base+'/fiches')
+  empty = true
+  await page.goto(url,{ waitUntil:'domcontentloaded' })
+  await click('Utiliser une fiche')
+  await page.getByText('Aucune fiche disponible pour ces matières.').waitFor()
+  await click('Créer un jeu')
+  await page.getByRole('heading',{ name:'Créer un jeu' }).waitFor()
+  empty = false
+  await click('Retour')
+  await click('Utiliser une fiche')
+  await click(sheet.name)
+  await page.getByText('12 questions · Sans chrono').waitFor()
+  await page.getByRole('button',{name:'Retour',exact:true}).click()
+  assert.equal(await page.getByText(sheet.name,{exact:false}).count(),0)
+  sheet.updatedAt = 'v4'
+  await click('Reprendre la préparation')
+  await page.getByText(/La fiche a changé/).waitFor()
+  await click('Mes fiches')
+  await click(sheet.name)
+  await page.getByText('12 questions · Sans chrono').waitFor()
+  await click('En solo')
+  await page.evaluate(() => {
+    const write = Storage.prototype.setItem
+    Storage.prototype.setItem = function (key, value) {
+      if (key.startsWith('clairfle.figaro.v1.')) throw new DOMException('Plein','QuotaExceededError')
+      write.call(this, key, value)
+    }
+  })
+  await click('Lancer le quiz')
+  await page.getByText('Stockage indisponible.',{ exact:false }).waitFor()
+  await page.locator('.fg-turn .fg-choices button').first().click()
+  await click('Pause')
+  await page.getByText('Cette séance reste ouverte dans cet onglet.',{ exact:false }).waitFor()
+  await click('Reprendre')
+  await page.locator('.fg-turn h2').waitFor()
+  assert.equal(await page.evaluate(() => Object.keys(localStorage).some(k => k.startsWith('clairfle.figaro.v1.'))),false)
+  await page.reload({waitUntil:'domcontentloaded'})
+  await page.getByRole('heading',{name:'Jouer en classe'}).waitFor()
+  assert.equal(await page.getByRole('button',{name:/^Reprendre/}).count(),0)
   assert.ok(history.every(method => method === 'GET'))
   assert.deepEqual(errors,[])
   console.log('Bibliothèque simulée, conservation du tirage, lecture seule et contrôle de révision vérifiés.')

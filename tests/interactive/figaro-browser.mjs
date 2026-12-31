@@ -49,6 +49,45 @@ try {
   await restricted.context().close()
   console.log('Accès directs et compte restreint vérifiés')
 
+  // Chromium CSS zoom at 200 % leaves 360 CSS px for the page. Reach every
+  // command using Tab / Enter, including the hint and the pause controls.
+  const keyboard = await open('admin',720)
+  await keyboard.emulateMedia({reducedMotion:'reduce'})
+  await keyboard.addStyleTag({content:'html { zoom: 2 }'})
+  const activate = async target => {
+    await target.waitFor()
+    for (let index = 0; index < 20; index++) {
+      await keyboard.keyboard.press('Tab')
+      if (!await target.evaluate(element => element === document.activeElement)) continue
+      const hit = await target.evaluate(element => {
+        const area = element.getBoundingClientRect()
+        return area.width >= 88 && area.height >= 88 && getComputedStyle(element).outlineStyle !== 'none'
+      })
+      assert.equal(hit,true,await target.innerText())
+      await keyboard.keyboard.press('Enter')
+      return
+    }
+    assert.fail('Commande inaccessible au clavier · '+await target.innerText())
+  }
+  await fit(keyboard)
+  await activate(button(keyboard,'En solo'))
+  await activate(button(keyboard,'Essayer Figaro'))
+  await fit(keyboard)
+  await activate(keyboard.locator('.fg-choices button').nth(1))
+  await keyboard.getByText('Indice ·').waitFor()
+  await fit(keyboard)
+  await activate(keyboard.locator('.fg-choices button').first())
+  await activate(button(keyboard,'Attaquer'))
+  await keyboard.getByText('Dragon −10 PV.',{exact:false}).waitFor()
+  await fit(keyboard)
+  await activate(button(keyboard,'Pause'))
+  await activate(button(keyboard,'Reprendre'))
+  await activate(button(keyboard,'Question suivante'))
+  await keyboard.getByText('Question 2 sur 6').waitFor()
+  await fit(keyboard)
+  await keyboard.context().close()
+  console.log('Parcours au clavier, zoom CSS à 200 %, focus et taille des commandes vérifiés')
+
   for (const width of [360, 390, 768, 1366, 1920]) {
     const page = await open('admin', width)
     await click(page, 'En solo')
