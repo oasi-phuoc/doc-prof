@@ -858,9 +858,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Parler de son expérience avec ne… jamais et ne… plus · 50 situations
 
-- G11 · Nous remplissons cette fiche. (**Dites le contraire. Non, cette fois.**) → Nous ne remplissons pas cette fiche.
-- G12 · Tu portes encore les sacs. (**Dites le contraire. C’est fini.**) → Tu ne portes plus les sacs.
-- G14 · **Les vendeurs offrent parfois le dessert. Aucune fois. Que réponds-tu ? Dites le contraire. Utilisez la négation qui convient.** → Les vendeurs n’offrent jamais le dessert.
+- G04 · **Vérifier les nouvelles du fournil** · Lisez la situation et les paroles du collègue. Choisissez pas, plus ou jamais pour le corriger.
+- G07 · **Expliquer le travail des apprentis** · Rectifiez ce que dit le collègue. Regardez si le travail est terminé ou si personne ne le fait.
+- G08 · **Corriger le cahier de la boulangerie** · Remplacez la négation en gras. Recopiez la phrase selon le sens indiqué.
+- G16 · **Dire ce qui a changé à la boutique** · Complétez la réponse sans modèle. Distinguez un refus, une fin et une habitude absente.
+- G11 · Les élèves font de la pâtisserie cet après-midi. (**Dites le contraire. Non, cette fois.**) → Les élèves ne font pas de pâtisserie cet après-midi.
+- G12 · Le vendeur pèse encore les croissants. (**Dites le contraire. C’est terminé.**) → Le vendeur ne pèse plus les croissants.
+- G14 · **La recette est sans sucre ajouté. Vous ajoutez parfois du sucre à cette pâte. Comment rectifier cette affirmation ? Rectifiez ce qui se dit sur votre travail.** → Vous n’ajoutez jamais de sucre à cette pâte.
 
 ### Une offre pour débuter
 
@@ -868,9 +872,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Préciser ses disponibilités avec la négation · 50 situations
 
-- G11 · Je comprends cette condition. (**Dites le contraire. Non, cette fois.**) → Je ne comprends pas cette condition.
-- G12 · Les collègues restent encore après le service. (**Dites le contraire. C’est fini.**) → Les collègues ne restent plus après le service.
-- G14 · **Nous changeons parfois de bureau. Aucune fois. Que réponds-tu ? Dites le contraire. Utilisez la négation qui convient.** → Nous ne changeons jamais de bureau.
+- G04 · **Relire les notes d’entretien** · Comparez les notes à la situation. Choisissez le mot qui rectifie chaque information.
+- G07 · **Préciser les conditions de travail** · Complétez la réponse avec pas, plus ou jamais selon les informations sur le poste.
+- G08 · **Rectifier le compte rendu du stage** · Le mot en gras change le sens. Corrigez la phrase et réécrivez-la en entier.
+- G16 · **Parler de ses habitudes au travail** · Complétez chaque réponse sans liste de mots. Respectez le sens indiqué.
+- G11 · Tu multiplies encore les missions temporaires. (**Dites le contraire. C’est terminé.**) → Tu ne multiplies plus les missions temporaires.
+- G12 · Le formateur laisse parfois un débutant sans consigne. (**Dites le contraire. À aucun moment.**) → Le formateur ne laisse jamais de débutant sans consigne.
+- G14 · **La formation est prévue le mois prochain. Vous visitez le chantier vendredi. Comment rectifier cette affirmation ? Rectifiez ce qui se dit sur votre travail.** → Vous ne visitez pas le chantier vendredi.
 
 ## A2.22
 

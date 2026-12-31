@@ -2,6 +2,18 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  boulangerieA2:{
+    4:['Vérifier les nouvelles du fournil','Lisez la situation et les paroles du collègue. Choisissez pas, plus ou jamais pour le corriger.'],
+    7:['Expliquer le travail des apprentis','Rectifiez ce que dit le collègue. Regardez si le travail est terminé ou si personne ne le fait.'],
+    8:['Corriger le cahier de la boulangerie','Remplacez la négation en gras. Recopiez la phrase selon le sens indiqué.'],
+    16:['Dire ce qui a changé à la boutique','Complétez la réponse sans modèle. Distinguez un refus, une fin et une habitude absente.'],
+  },
+  'a2-l21':{
+    4:['Relire les notes d’entretien','Comparez les notes à la situation. Choisissez le mot qui rectifie chaque information.'],
+    7:['Préciser les conditions de travail','Complétez la réponse avec pas, plus ou jamais selon les informations sur le poste.'],
+    8:['Rectifier le compte rendu du stage','Le mot en gras change le sens. Corrigez la phrase et réécrivez-la en entier.'],
+    16:['Parler de ses habitudes au travail','Complétez chaque réponse sans liste de mots. Respectez le sens indiqué.'],
+  },
   pauseA2:{
     4:['Choisir ses mots avant de parler','Lisez la situation. Regardez le premier verbe et choisissez à, de ou d’.'],
     7:['Expliquer ses efforts pour parler calmement','Reliez les verbes avec la préposition qui convient. Vérifiez le début de l’infinitif.'],
