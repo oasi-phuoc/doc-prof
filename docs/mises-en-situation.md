@@ -266,11 +266,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Demander de répéter une consigne avant de commencer | Disponible |
 | | | Signaler le matériel manquant dans une trousse | Disponible |
 | | | Identifier la personne qui prête les tablettes | Disponible |
-| 4. Les devoirs et les examens | Demander une date ou une quantité | Récupérer les devoirs après une absence | Texte prêt |
-| | | Préparer un calendrier de révisions | Texte prêt |
-| | | Vérifier combien de pages rendre | Texte prêt |
-| | | Demander une autre date d’examen | Texte prêt |
-| | | Expliquer à un camarade quelles questions refaire | Texte prêt |
+| 4. Les devoirs et les examens | Demander une date ou une quantité | Récupérer les devoirs après une absence | Disponible |
+| | | Préparer un calendrier de révisions | Disponible |
+| | | Vérifier combien de pages rendre | Disponible |
+| | | Demander une autre date d’examen | Disponible |
+| | | Expliquer à un camarade quelles questions refaire | Disponible |
 | 5. L’inscription et la carte d’étudiant | Choisir le mot interrogatif | Faire remplacer une carte d’élève perdue | Texte prêt |
 | | | S’inscrire à un cours du soir | Texte prêt |
 | | | Vérifier les justificatifs à apporter au guichet | Texte prêt |

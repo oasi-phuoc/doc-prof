@@ -12,6 +12,7 @@ import { vieClasse } from './vieClasse'
 import { horaires } from './horaires'
 import { campus } from './campus'
 import { materiel } from './materiel'
+import { devoirs } from './devoirs'
 import { buffet } from './buffet'
 import type { Twist } from './imprevus'
 import type { Workshop } from './workshop'
@@ -24,4 +25,4 @@ export type Atelier = Omit<Workshop, 'listen' | 'scenes' | 'firstClue' | 'reuse'
   events:[label:string,second:Twist,third:Twist]
 }
 
-export const ateliersPersonnalises = { ...buffet, ...adresse, ...logements, ...pieces, ...appareils, ...reparateurs, ...pannes, ...immeuble, ...qualites, ...voisinage, ...animaux, ...vieClasse, ...horaires, ...campus, ...materiel }
+export const ateliersPersonnalises = { ...buffet, ...adresse, ...logements, ...pieces, ...appareils, ...reparateurs, ...pannes, ...immeuble, ...qualites, ...voisinage, ...animaux, ...vieClasse, ...horaires, ...campus, ...materiel, ...devoirs }
