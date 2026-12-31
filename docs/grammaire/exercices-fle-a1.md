@@ -70,6 +70,26 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | La situation familiale | Accorder être et l’état civil | Le verbe et l’adjectif suivent le sujet. « En couple » reste identique. | Deux parents parlent au directeur du collège. Réunions • ensemble. Que disent ces personnes avec « nous » et « divorcé » (une femme et un homme) ?<br>→ Nous sommes divorcés mais nous venons ensemble aux réunions. |
 | La famille élargie | Employer mon devant une voyelle et mes au pluriel | Devant une voyelle au singulier, utilisez mon, même devant amie. Au pluriel, utilisez mes. | Invité • cousines. Qui conduit les invités ?<br>→ Mes cousines conduisent les invités. |
 
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| La famille | G04 · Classer les proches | Lisez chaque légende. Écrivez le possessif et le nom dans la bonne colonne. |
+| La famille | G07 · Présenter les photos avec « Voici » | Présentez le proche avec « Voici » et un possessif. Écrivez ensuite la phrase qui décrit son action. |
+| La famille | G08 · Corriger les légendes de l’album | Corrigez la légende en gras. Complétez la seconde phrase. |
+| La famille | G13 · Raconter une scène en famille | Présentez chaque photo de votre album en une phrase. |
+| La famille | G14 · Écrire deux légendes | Écrivez deux légendes. Utilisez deux possessifs différents. |
+| La situation familiale | G04 · Retrouver le bon statut | Lisez le statut indiqué. Complétez avec le verbe être et la forme qui convient. |
+| La situation familiale | G05 · Vérifier les déclarations | Comparez chaque déclaration et la fiche. Écrivez oui ou non. Corrigez les erreurs. |
+| La situation familiale | G07 · Compléter les fiches de famille | Complétez chaque fiche. Conjuguez être et accordez le mot si nécessaire. |
+| La situation familiale | G08 · Corriger le formulaire | Corrigez la partie en gras. Vérifiez le sujet et le statut indiqué. |
+| La situation familiale | G13 · Présenter une personne ou un couple | Lisez chaque dossier. Écrivez une phrase à partir des renseignements donnés. |
+| La situation familiale | G14 · Une nouvelle à annoncer | Écrivez le message de la personne ou du groupe indiqué. |
+| La famille élargie | G04 · Ma liste d’invités | Un ami vous parle de vos invités. Remplacez le premier mot par mon, ma ou mes. |
+| La famille élargie | G07 · Présenter les invités | Présentez chaque invité avec « Voici » et un possessif. Ajoutez une phrase pour dire ce qu’il fait. |
+| La famille élargie | G08 · Relire les présentations | Corrigez la présentation en gras. Complétez la seconde phrase. Vérifiez les voyelles et le pluriel. |
+| La famille élargie | G11 · De « ton » à « mon » | Remplacez ton, ta ou tes par mon, ma ou mes. Suivez le modèle. |
+| La famille élargie | G13 · Présenter mes invités | Présentez vos invités. Utilisez un possessif dans chaque phrase. |
+| La famille élargie | G14 · Un invité ou plusieurs ? | Présentez un invité puis un groupe, ou faites le contraire. Écrivez deux phrases. |
+
 ### [A1.3 · La description](exercices-a1-par-sous-theme.md#a13)
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
@@ -77,6 +97,12 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | La description du lieu | Nommer, signaler une présence et situer | La réponse nomme un objet, indique sa présence ou le situe. | Que vois-tu au milieu de la place ?<br>→ Au milieu de la place, il y a une fontaine. |
 | La description physique | Choisir être ou avoir pour décrire | Vérifiez le sujet. Employez être avec grand ou jeune et avoir avec les cheveux, une barbe ou une moustache. | Deux frères essaient des costumes. Ils ont tous les deux une silhouette fine. Comment leur parler avec « très mince » ?<br>→ Vous êtes tous les deux très minces. |
 | Le caractère | Décrire le caractère avec être et un adjectif | L’adjectif s’accorde avec la personne ou le groupe décrit. | Ma fille se ronge les ongles avant le contrôle. Comment est ma fille avant le contrôle ?<br>→ Avant le contrôle, ma fille est nerveuse. |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| La description physique | G04 · Classer les détails du portrait | Écrivez le verbe conjugué dans la bonne colonne. |
+| La description physique | G07 · Écrire les légendes | Écrivez chaque légende avec être ou avoir au présent. |
+| La description physique | G16 · Décrire une personne sans aide | Écrivez chaque légende avec être ou avoir au présent. |
 
 ### [A1.4 · Le temps](exercices-a1-par-sous-theme.md#a14)
 
@@ -86,6 +112,15 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | Les mois | Dire le mois avec « en » | En introduit le mois seul. Le précède le jour d’une date précise. | La famille va au musée • 12 mai. Comment indiquer la date précise ?<br>→ La famille va au musée le 12 mai. |
 | Les quatre saisons | Retrouver la saison et choisir au ou en | Le repère de temps permet de choisir au printemps, en été, en automne ou en hiver. | En Suisse · janvier. Il apprend à conduire sur la neige. En quelle saison a lieu cette activité en Suisse ?<br>→ Il apprend à conduire sur la neige en hiver. |
 | Lire l’heure sur un cadran | Lire un cadran et annoncer un rendez-vous | L’heure annoncée correspond aux deux aiguilles. Utilisez à, puis heure ou heures si nécessaire. | Mes collègues font une pause · 10 h 15. Comment annoncer cet horaire ?<br>→ Mes collègues font une pause à dix heures et quart. |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| Les jours | G04 · Les jours de mon agenda | Complétez avec le jour proposé, avec ou sans « le ». Observez les indices de fréquence. |
+| Les jours | G07 · Un rendez-vous ou une habitude ? | Pour chaque activité, indiquez le jour ou la date. Vérifiez si « le » est nécessaire. |
+| Les jours | G16 · Compléter mon agenda sans aide | Complétez chaque phrase avec le jour ou la date. |
+| Lire l’heure sur un cadran | G04 · Associer les heures aux cadrans | Lisez les aiguilles. Complétez avec à et l’heure en lettres. |
+| Lire l’heure sur un cadran | G07 · Lire les aiguilles et compléter | Lisez les aiguilles. Complétez avec à et l’heure en lettres. |
+| Lire l’heure sur un cadran | G16 · Donner le rendez-vous sans aide | Lisez les aiguilles. Complétez avec à et l’heure en lettres. |
 
 ### [A1.5 · Les invitations](exercices-a1-par-sous-theme.md#a15)
 
@@ -242,6 +277,12 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
 | Quel temps fait-il ? | Annoncer le temps dans un bulletin météo | Distinguez il fait beau, il y a du soleil, le ciel est couvert et les verbes il neige ou il pleut. | Les voiliers avancent bien au port de Neuchâtel. Que dites-vous aux élèves qui attendent du vent ?<br>→ Au port de Neuchâtel, il y a du vent. |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| Quel temps fait-il ? | G04 · Associer les formules météo | Choisissez une formule pour chaque bulletin. Une formule peut servir plusieurs fois. |
+| Quel temps fait-il ? | G07 · Compléter les bulletins | Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent. |
+| Quel temps fait-il ? | G16 · Annoncer le temps sans aide | Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent. |
 
 ### [A1.23 · Les activités sportives](exercices-a1-par-sous-theme.md#a123)
 

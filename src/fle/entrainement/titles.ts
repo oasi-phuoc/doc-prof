@@ -1,4 +1,4 @@
-import { familyWorkshop } from '../grammaire/a1/famille'
+import { atelierA1 } from '../grammaire/a1/ateliers'
 import { grammarTarget } from '../grammaire/cibles'
 import { catalogue, type Session, type Training } from './catalogue'
 
@@ -29,18 +29,12 @@ const identityTitles:Record<number,string> = {
   7:'Les mots dans l’ordre',
 }
 
-export function exerciseTitle(subject:Training['subject'],id:number,unit?:string) {
+export function exerciseTitle(subject:Training['subject'],id:number,unit?:string,revision=2,edite=false) {
   if (subject==='grammaire') {
     if (unit==='identite' && identityTitles[id]) return identityTitles[id]
-    if (unit==='meteo' && [4,7,16].includes(id))
-      return id===4 ? 'Associer les formules météo' : id===7 ? 'Compléter les bulletins' : 'Annoncer le temps sans aide'
-    if (unit==='portrait' && [4,7,16].includes(id))
-      return id===4 ? 'Classer les détails du portrait' : id===7 ? 'Écrire les légendes' : 'Décrire une personne sans aide'
-    if (unit==='heureInvitation' && [4,7,16].includes(id))
-      return id===4 ? 'Associer les heures aux cadrans' : id===7 ? 'Lire les aiguilles et compléter' : 'Donner le rendez-vous sans aide'
-    const atelier=unit && familyWorkshop(unit,id)
+    const atelier=unit && atelierA1(unit,id,revision,edite)
     if (atelier) return atelier[0]
-    const target=unit && grammarTarget(unit)
+    const target=unit && grammarTarget(unit,revision)
     if (target && id===2) return 'Repérer '+target.focus
     if (target && id===9) return 'Dictée · '+target.focus
     return grammar[id-1]
@@ -48,12 +42,12 @@ export function exerciseTitle(subject:Training['subject'],id:number,unit?:string
   return vocabulary[id]
 }
 
-export function trainingTitle({tasks}:Session,training?:Training,unit?:string) {
+export function trainingTitle({tasks}:Session,training?:Training,unit?:string,revision=2,edite=false) {
   if (tasks.some(t=>t.id===31) && tasks.some(t=>t.id===32)) return 'Le masculin et le féminin'
   if (tasks.some(t=>t.id===33) && tasks.some(t=>t.id===34)) return 'Le pluriel et le singulier'
   if (tasks.some(t=>t.id===21) && tasks.some(t=>t.id===22)) return 'Les voyelles et les consonnes'
   if (training?.sequence && tasks.some(t=>t.id===27) && tasks.some(t=>t.id===28)) return 'Les articles définis et indéfinis'
   const subject = training?.subject ?? 'vocabulaire'
-  return tasks.map(({id})=>exerciseTitle(subject,id,unit) ??
+  return tasks.map(({id})=>exerciseTitle(subject,id,unit,revision,edite) ??
     catalogue(subject).flatMap(s=>s.titles).find(t=>t.id===id)?.title ?? 'Exercice').join(' · ')
 }

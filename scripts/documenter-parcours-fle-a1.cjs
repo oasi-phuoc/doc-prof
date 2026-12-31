@@ -10,6 +10,7 @@ const { progression } = load(root + '/src/fle/entrainement/progression')
 const menuVocabulary = new Map(progression.flatMap(([,tasks]) => tasks))
 const { catalogue, presets } = load(root + '/src/fle/entrainement/catalogue')
 const { situationBanks } = load(root + '/src/fle/grammaire/banks')
+const { atelierA1 } = load(root + '/src/fle/grammaire/a1/ateliers')
 const { grammarTarget } = load(root + '/src/fle/grammaire/cibles')
 const { exerciseTitle } = load(root + '/src/fle/entrainement/titles')
 const { trainingCases } = load(root + '/src/fle/entrainement/Grammaire')
@@ -93,6 +94,7 @@ plan.push('', '### Deux parcours particuliers', '',
   'Les liens ouvrent les exercices de la leçon et les exemples de transformation. La dernière colonne donne un exemple de réponse en situation (G13) pour les ateliers concernés. Une autre formulation est recevable si elle respecte le repère grammatical et le contexte.', '')
 const seen = new Set()
 for (const lesson of lessons) {
+  const specialist=[]
   const ref='a1'+lesson.n
   plan.push('### [A1.'+lesson.n+' · '+lesson.title+'](exercices-a1-par-sous-theme.md#'+ref+')', '',
     '| Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |', '| --- | --- | --- | --- |')
@@ -114,6 +116,12 @@ for (const lesson of lessons) {
       assert.deepEqual(ids, new Set(unit === 'identite' ? identityOrder : grammar), title)
       const situations = situationBanks.get(unit)
       assert.ok(situations?.cases.length >= 50, unit)
+      for(const id of ids) {
+        const atelier=atelierA1(unit,id,situations.revision)
+        if(!atelier) continue
+        assert.equal(atelier[0],exerciseTitle('grammaire',id,unit))
+        specialist.push(row([title,code('grammaire',id)+' · '+atelier[0],atelier[1]]))
+      }
       const {criterion} = grammarTarget(unit, situations.revision)
       assert.ok(criterion, unit)
       const example = ids.has(13) ? trainingCases(situations,0,13)[0] : null
@@ -133,6 +141,7 @@ for (const lesson of lessons) {
     const cells = [title, describe(initial), describe(bank), examples.join('<br>')]
     lines.push('| ' + cells.map(s => s.replaceAll('|', '\\|')).join(' | ') + ' |')
   }
+  if(specialist.length) plan.push('', '| Sous-thème | Activité spécifique | Consigne imprimée |', '| --- | --- | --- |', ...specialist)
   lines.push('')
   plan.push('')
 }

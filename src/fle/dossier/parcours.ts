@@ -80,7 +80,8 @@ export function stepTitle(step: Step & {options?:Options,unit?:string}) {
   if (step.part === 'theorie' && (step.unit === 'metiers' || step.unit === 'nationalites')) return intro[step.unit].heading
   const identity=step.unit==='identite' && step.part==='grammaire'
   const title = identity && !step.session ? 'La bonne forme'
-    : step.session ? trainingTitle(step.session,step.options?.training,step.unit)
+    : step.session ? trainingTitle(step.session,step.options?.training,step.unit,step.options?.grammarRevision ?? 1,
+      Object.keys(step.options?.practice?.edits ?? {}).length>0)
     : step.options?.view==='explanation' ? 'Les mots en situation'
     : step.part==='grammaire' ? 'Choisir et réécrire la phrase'
     : step.map ? 'La Suisse et ses cinq voisins'

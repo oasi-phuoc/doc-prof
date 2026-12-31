@@ -9,7 +9,7 @@ import { batches } from './plan'
 import { describe } from './lexique'
 import { Vocabulary } from './Exercices'
 import { VocabulaireA1, VocabularyExercise } from './VocabulaireA1'
-import { familyWorkshop } from '../grammaire/a1/famille'
+import { atelierA1 } from '../grammaire/a1/ateliers'
 import { Grammar } from './Grammaire'
 import './fiche.css'
 
@@ -26,21 +26,9 @@ export function TrainingPage({face, correction, chapter, words, exerciseNumbers}
         return <IdentityTraining practice={face.options.practice} key={id} id={id} correction={correction} batch={face.grammarBatch}
           quantity={quantity} draw={face.options.draw ?? 0}/>
       }
-      const personnalise = (face.unit==='a1-l02' || face.unit==='parente') && [4,7,8,14].includes(id)
-        && Object.keys(face.options.practice?.edits ?? {}).length>0
-      const cadran = grammar && face.unit==='heureInvitation' && face.options.grammarRevision===2 &&
-        [4,7,16].includes(id) && !Object.keys(face.options.practice?.edits ?? {}).length
-      const portrait = grammar && face.unit==='portrait' && face.options.grammarRevision===2 &&
-        [4,7,16].includes(id) && !Object.keys(face.options.practice?.edits ?? {}).length
-      const bulletin = grammar && face.unit==='meteo' && face.options.grammarRevision===2 &&
-        [4,7,16].includes(id) && !Object.keys(face.options.practice?.edits ?? {}).length
-      const consigne = bulletin ? id===4 ? 'Choisissez une formule pour chaque bulletin. Une formule peut servir plusieurs fois.'
-        : 'Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
-        : portrait ? id===4 ? 'Écrivez le verbe conjugué dans la bonne colonne.'
-        : 'Écrivez chaque légende avec être ou avoir au présent.'
-        : cadran ? 'Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
-        : grammar && face.options.grammarRevision && !personnalise
-        ? familyWorkshop(face.unit,id,face.options.grammarRevision)?.[1] : undefined
+      const edite=Object.keys(face.options.practice?.edits ?? {}).length>0
+      const consigne=grammar && face.options.grammarRevision
+        ? atelierA1(face.unit,id,face.options.grammarRevision,edite)?.[1] : undefined
       const hints = stage < 8 && (help === 'guide' || (help !== 'autonome' && stage < 5))
       const props = {id, correction, draw:face.options.draw ?? 0, hints}
       const saved=face.options.practice

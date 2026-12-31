@@ -814,3 +814,37 @@ test('Le bulletin météo · lire les indices et produire les douze expressions 
     assert.ok(render(Grammar,props,true).includes('il neige'))
   }
 })
+
+test('Les ateliers spécialisés · même titre dans le menu et sur papier, consigne compatible avec les anciennes fiches',()=>{
+  const {atelierA1}=get('grammaire/a1/ateliers')
+  const {stepTitle}=get('dossier/parcours')
+  const {exerciseTitle}=get('entrainement/titles')
+  let count=0
+  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo']) {
+    const activity=fleTypes.find(t=>unitFor(t)===unit)
+    const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
+    for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
+      const id=item.options.training.ids[0]
+      const revision=item.options.grammarRevision
+      const active=atelierA1(unit,id,revision)
+      if(!active)continue
+      count++
+      const page={exerciseType:item.type.id,fleDossier:item.options}
+      const face=generateFle(page,21).items[0].flePage.dossier
+      assert.equal(item.label,active[0],unit)
+      assert.equal(stepTitle(face),item.label,unit)
+      for (const correction of [false,true]) {
+        const html=render(Dossier,{lesson:activity.lesson,face},correction)
+        assert.ok(html.replace(/<[^>]+>/g,'').includes(active[1]),unit+'/'+id)
+      }
+      if (revision!==2 || unit==='etatCivil') continue
+      const old={...face,options:{...face.options,grammarRevision:1}}
+      const custom={...face,options:{...face.options,practice:{edits:{0:{}}}}}
+      assert.equal(stepTitle(old),exerciseTitle('grammaire',id),unit)
+      assert.equal(stepTitle(custom),exerciseTitle('grammaire',id),unit)
+      const archived=render(Dossier,{lesson:activity.lesson,face:old},false)
+      assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
+    }
+  }
+  assert.equal(count,29)
+})
