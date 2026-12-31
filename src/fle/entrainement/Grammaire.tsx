@@ -1,3 +1,4 @@
+import { Registre } from '../grammaire/a2/Registre'
 import { Chronologie } from '../grammaire/a2/Chronologie'
 import { Demarches } from '../grammaire/a2/Demarches'
 import { Guichet } from '../grammaire/a2/Guichet'
@@ -75,6 +76,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   const visuel=revision===2 && cases && !Object.keys(practice?.edits ?? {}).length
   if (visuel && cases) {
     const atelier={id,cases,draw,correction,offset,hints}
+    if (unit==='a2-l04' && [4,7,8,16].includes(id)) return <Registre {...atelier}/>
     if (unit==='forfaitA2' && [4,7,8,16].includes(id)) return <Chronologie {...atelier}/>
     if (unit==='sejourA2' && [4,7,8,16].includes(id)) return <Demarches {...atelier}/>
     if (unit==='banqueA2' && [4,7,8,16].includes(id)) return <Guichet {...atelier}/>

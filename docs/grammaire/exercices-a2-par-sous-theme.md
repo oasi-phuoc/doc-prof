@@ -173,9 +173,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Raconter ses démarches avec avoir au passé composé · 50 situations
 
-- G11 · Non, elle refuse la photo trop sombre. (**Racontez cette action au passé composé.**) → Non, elle a refusé la photo trop sombre.
-- G12 · Je réécris mon nom en grandes lettres. (**Racontez cette action au passé composé.**) → J’ai réécrit mon nom en grandes lettres.
-- G14 · **Qu’avez-vous fait avant de partir ? Racontez ce qui s’est passé. Utilisez le passé composé avec avoir.** → Nous avons vérifié le nombre de pièces.
+- G04 · **Classer les notes du guichet** · Lisez les notes au présent. Choisissez la forme au passé composé qui convient.
+- G07 · **Raconter le passage à la commune** · Transformez les verbes des notes au passé composé avec avoir.
+- G08 · **Corriger le registre des arrivées** · Corrigez l’auxiliaire en gras. Réécrivez la phrase au passé composé.
+- G16 · **Remplir le compte rendu sans aide** · Complétez le compte rendu au passé composé. Consultez les notes de la commune.
+- G11 · La propriétaire confirme la date de notre arrivée. (**Racontez cette action terminée.**) → La propriétaire a confirmé la date de notre arrivée.
+- G12 · Vous posez une question sur les taxes du village. (**Racontez cette action terminée.**) → Vous avez posé une question sur les taxes du village.
+- G14 · **À la réunion des habitants. Sujet · Nous. Note · découvrons les services de la commune. Comment raconter cette démarche ? Utilisez le sujet et les indications donnés. Écrivez une phrase au passé composé.** → Nous avons découvert les services de la commune.
 
 ### Renouveler un titre de séjour
 

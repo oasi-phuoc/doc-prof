@@ -109,6 +109,10 @@ const targets:[string,string,string][]=[
 const byUnit = new Map(targets.flatMap(([units,focus,criterion])=>
   units.split(' ').map(unit=>[unit,{focus,criterion}] as const)))
 export function grammarTarget(unit:string,revision=2) {
+  if (unit==='a2-l04' && revision===2) return {
+    focus:'le passé composé des démarches à la commune',
+    criterion:'Le sujet des notes reste le même. La démarche terminée est au passé composé avec avoir.',
+  }
   if (unit==='forfaitA2' && revision===2) return {
     focus:'le mot de liaison et le passé composé',
     criterion:'Le mot de liaison situe l’action. Le passé composé avec avoir indique ce que la personne a fait.',

@@ -177,6 +177,12 @@ for(const [unit,id,label,next,why] of [
   ['outilsBureau','gram-ex-f7-curriculum-t','Accorder l’adjectif avec le nouveau nom','G053','Le matériel remplace les sujets généraux de l’ancienne série.'],
   ['caractere','theorie-avoir-qualite','Avoir et le nom d’une qualité','theorie-accord-qualite','Le lexique actif contient des adjectifs.'],
   ['fle-b1-l04','b1-l04-1/1','Relier deux informations avec dont','b1-l04-1/2','Dans la première version, la réponse était toujours « dont ». Contrôler aussi la suppression de « en » et des possessifs.'],
+  ['a2-l04','a2-l04/1','Le passé composé à la mairie','a2-l04/2','Associer des notes au présent à un compte rendu daté et corriger le choix de l’auxiliaire.'],
+  ['sejourA2','sejourA2/1','Le passé composé des démarches de séjour','sejourA2/2','Garder les participes reçu, fait et envoyé pour les démarches du titre de séjour.'],
+  ['banqueA2','banqueA2/1','Nier une action bancaire','banqueA2/2','Donner un fait qui justifie la réponse négative et travailler les six personnes du verbe avoir.'],
+  ['forfaitA2','forfaitA2/1','Les étapes du contrat de téléphone','forfaitA2/2','Faire raconter une seconde étape au passé composé, avec un mot de liaison.'],
+  ['loyersA2','loyersA2/1','Comparer deux mesures de logement','loyersA2/2','Relier chaque mesure au logement avant de comparer la surface, le loyer ou le calme.'],
+  ['a2-l18','a2-l18/1','Comparer deux durées','a2-l18/2','Associer les minutes aux trajets et expliquer l’inversion entre temps et rapidité.'],
   ...['salsaA2','a2-l07'].map(unit=>[unit,unit+'/1','Ajouter y devant un verbe',unit+'/2','Récrire le groupe verbal en plaçant y au présent, à la forme négative, avant l’auxiliaire ou devant l’infinitif.']),
   ...['orientationA2','a2-l20'].map(unit=>[unit,unit+'/1','Ajouter en devant un verbe',unit+'/2','Reprendre le nom, placer en et restituer la quantité, y compris au singulier.']),
   ['a1-l19','a1-l19/1','Le partitif avec les sports de la conjugaison de faire','a1-l19/2','Recomposer les noms des activités du programme sportif sans reprendre les phrases de la fiche courte sur faire.'],
@@ -238,6 +244,10 @@ assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[
 assert.ok(rows.every(r=>r.length===17 && r.every(v=>v!=null) && r[15]),'Une décision est incomplète.')
 const table=[['Niveau','Leçon','Unité','Sous-thème','Notion du menu','Accès','Titre','Sélecteur','Théories associées','Extrait du lexique actif','Référence commune','Objectif ou règle','Cas de la source','Étape ou consigne','Décision éditoriale','Motif de relecture','Renvoi'],...rows]
 const cell=value=>'"'+String(value).replaceAll('"','""').replace(/[\r\n]+/g,' ')+'"'
+// Aucune banque remplacée ne doit disparaître de la liste des anciennes versions.
+for (const [unit,bank] of situationBanks) if (bank.revision>1) {
+  assert.ok(rows.some(r=>r[7]==='Archive' && r[5]===unit+'/1'), 'Référence de l’ancienne banque absente · '+unit)
+}
 const csv='\ufeff'+table.map(row=>row.map(cell).join(';')).join('\n')+'\n'
 const target=root+'/docs/grammaire/refonte-a1-b1/Acces-grammaire.csv'
 if(process.argv.includes('--check'))assert.ok(fs.readFileSync(target,'utf8').replaceAll('\r\n','\n')===csv.replaceAll('\r\n','\n'),'Regénérer Acces-grammaire.csv.')
