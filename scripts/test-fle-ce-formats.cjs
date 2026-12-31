@@ -49,8 +49,10 @@ const firstIndex = {
   recette:34,
   monCorps:30,
   monVisage:30,
+  'a1-l13':30,
 }
 const topics = {
+  'a1-l13':/mal\b|douleur|douloureu|maux/iu,
   monVisage:/visage|œil|yeux|nez|bouche|joue|menton|oreille|front|dent|sourcil|lèvre|cheveu|moustache|barbe|lunette|cils?/iu,
   monCorps:/corps|pied|bras|main|coude|poignet|épaule|genou|cheville|dos|jambe|doigt|tête|ventre|orteil|pouce|cuisse|cou\b/iu,
   recette:/recette|gramme|litre|quantité|cuillère|portion|balance|cuisson|ingrédient|peser|poids|doseur|mesur|kilo|tasse|louche|bouteille|parts/iu,
