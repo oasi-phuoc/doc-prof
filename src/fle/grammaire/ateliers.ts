@@ -2,6 +2,12 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  forfaitA2:{
+    4:['Choisir la suite du récit','Lisez le début de chaque récit. Retrouvez la forme du verbe au passé composé.'],
+    7:['Raconter le choix du forfait','Utilisez le verbe indiqué au passé composé. Gardez le mot de liaison.'],
+    8:['Rectifier le récit d’un client','Corrigez le groupe en gras. Réécrivez la deuxième phrase au passé composé.'],
+    16:['Conjuguer sans la liste des formes','Complétez le récit de chaque client au passé composé, sans la liste de réponses.'],
+  },
   sejourA2:{
     4:['Associer les participes aux démarches','Choisissez le participe. Ajoutez le verbe avoir au présent pour compléter la phrase.'],
     7:['Raconter le renouvellement du permis','Mettez le verbe indiqué au passé composé. Écrivez les deux mots.'],

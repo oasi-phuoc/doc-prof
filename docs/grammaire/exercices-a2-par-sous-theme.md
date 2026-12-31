@@ -211,9 +211,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Raconter dans l’ordre le choix d’un abonnement · 50 situations
 
-- G11 · Avant le changement, il sauvegarde ses contacts. (**Racontez cette action au passé composé.**) → Avant le changement, il a sauvegardé ses contacts.
-- G12 · J’accepte les factures par courriel. (**Racontez cette action au passé composé.**) → J’ai accepté les factures par courriel.
-- G14 · **À qui as-tu parlé du délai pour partir ? Racontez ce qui s’est passé. Utilisez le passé composé avec avoir.** → J’ai posé la question au responsable.
+- G04 · **Choisir la suite du récit** · Lisez le début de chaque récit. Retrouvez la forme du verbe au passé composé.
+- G07 · **Raconter le choix du forfait** · Utilisez le verbe indiqué au passé composé. Gardez le mot de liaison.
+- G08 · **Rectifier le récit d’un client** · Corrigez le groupe en gras. Réécrivez la deuxième phrase au passé composé.
+- G16 · **Conjuguer sans la liste des formes** · Complétez le récit de chaque client au passé composé, sans la liste de réponses.
+- G11 · Puis nous retirons le double au guichet. (**Racontez cette étape au passé composé.**) → Puis nous avons retiré le double au guichet.
+- G12 · Enfin, je résilie le forfait avant la fin du mois. (**Racontez cette étape au passé composé.**) → Enfin, j’ai résilié le forfait avant la fin du mois.
+- G14 · **Nous avons installé la nouvelle application. Voici la suite au présent. « Enfin, nous consultons le solde du forfait. » Comment la raconter au passé ? Racontez la deuxième étape au passé composé en gardant le mot de liaison.** → Enfin, nous avons consulté le solde du forfait.
 
 ## A2.5
 

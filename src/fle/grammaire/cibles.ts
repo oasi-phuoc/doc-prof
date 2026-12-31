@@ -109,6 +109,10 @@ const targets:[string,string,string][]=[
 const byUnit = new Map(targets.flatMap(([units,focus,criterion])=>
   units.split(' ').map(unit=>[unit,{focus,criterion}] as const)))
 export function grammarTarget(unit:string,revision=2) {
+  if (unit==='forfaitA2' && revision===2) return {
+    focus:'le mot de liaison et le passé composé',
+    criterion:'Le mot de liaison situe l’action. Le passé composé avec avoir indique ce que la personne a fait.',
+  }
   if (unit==='sejourA2' && revision===2) return {
     focus:'l’auxiliaire avoir et le participe reçu, fait ou envoyé',
     criterion:'Vérifiez la personne de l’auxiliaire et le sens de la démarche. Pour une lettre, identifiez qui écrit et qui la reçoit.',
