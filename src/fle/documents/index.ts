@@ -70,6 +70,7 @@ import { lieuxVille } from './lectures/lieuxVille'
 import { trains } from './lectures/a1-l16'
 import { billets } from './lectures/billets'
 import { voiture } from './lectures/voiture'
+import { autocar } from './lectures/autocar'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -199,6 +200,7 @@ const supplements:Record<string,Support[]> = {
   'a1-l16': trains,
   billets,
   voiture,
+  autocar,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)

@@ -65,8 +65,10 @@ const firstIndex = {
   'a1-l16':34,
   billets:34,
   voiture:34,
+  autocar:34,
 }
 const topics = {
+  autocar:/autocars?|\bcars?\b|soute|gare routière|conductrice|chauffeur/iu,
   voiture:/voiture|covoiturage|parking|passager|véhicule|conductrice|conducteur|station-service|trajet|rouler|ceinture|clignotant|pneu|garage|condui|carburant|essence|volant|camionnette/iu,
   billets:/billet|ticket|abonnement|cartes? de (?:bus|transport)|aller-retour|titre de transport|valideur|cartes? journalières?|tarif|tram|métro|zone|automate|carte de dix|carte pour le mois/iu,
   'a1-l16':/train|horaire|gare|voie|quai|wagon|départ|correspondance|contrôleur|arrivée/iu,
