@@ -273,7 +273,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
         const saved=block.fleDossier
         const target=grammar && notions && (saved?.training?.subject==='grammaire' && saved.training.ids?.[0]===id && saved.grammarNotion
           ? notionFor(unit,saved.grammarNotion) : practiceNotion(unit,id))
-        if (grammar && target?.[0]==='possessifs') continue
+        if (target && target[0]==='possessifs') continue
         items.push({
           id:subject+'-'+id, label:exerciseTitle(subject,id,target ? undefined : unit), stage:grammar ? verb || unit==='identite' ? heading : stage.name : 'En plus · '+stage.name, type:anchor,
           category:grammar?'Grammaire':'Vocabulaire', section:target ? target[1] : grammar?heading:'Exercices',
