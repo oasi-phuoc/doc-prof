@@ -37,6 +37,7 @@ const configured = Boolean(import.meta.env.VITE_FICHES_API_URL?.trim())
 const needsFeedback = (q: Question) => !q.hint.trim() || !q.explanation.trim() || revealsAnswer(q)
 const quizOnly = (q: Question) => q.audio || q.delayed || needsFeedback(q)
 
+type Session = { options: PlayOptions; copy: Draft; game: Game; restored?: Game; checkpoint?: Checkpoint }
 
 function prepare(chapter: Chapter, ids: string[], origin: Draft['origin']): Draft {
   const unit = chapter.units.find(u => u.id === ids[0])
@@ -232,7 +233,8 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
   const [drawFailed, rejectDraw] = useState(false)
   const [palette, setPalette] = useState<Palette>()
   const [options, configure] = useState<PlayOptions>(initialOptions)
-  const [run, setRun] = useState<{ options: PlayOptions; copy: Draft; game: Game; restored?: Game; checkpoint?: Checkpoint }>()
+  const [run, setRun] = useState<Session>()
+  const [localOffer, offerTemporary] = useState<Session>()
   // At preparation time read the local print settings. Never change the
   // palette in the middle of a session or write a journal for a demo.
   useEffect(() => {
@@ -256,13 +258,14 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
   const [storageError, setStorageError] = useState('')
   const [error, setError] = useState('')
   const [checking, setChecking] = useState(false)
+  const pending = useRef(false)
   const [retry, setRetry] = useState<{ perform: () => Promise<void> }>()
   const [confirmed, confirmSelection] = useState(false)
   const body = useRef<HTMLDivElement>(null)
   const quick = chapters.find(c => c.units.some(u => u.id === 'salutations'))
   const sheets = chapters.flatMap(c => c.units.filter(u => sampleIds.has(u.id)).map(u => prepare(c, [u.id], 'fiche')))
   const themes = chapters.filter(c => c.topic !== 'reception')
-  const home = () => { setRun(undefined); setScreen('home') }
+  const home = () => { offerTemporary(undefined); setRun(undefined); setScreen('home') }
   const choose = (next: Draft) => {
     if (draft && next.bank && screen === 'bankModify' && draft.bank?.domain === next.bank.domain &&
       draft.bank.topic === next.bank.topic && draft.bank.listening === next.bank.listening &&
@@ -323,7 +326,8 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
   }
 
   const guarded = async (perform: () => Promise<void>) => {
-    if (checking) return
+    if (pending.current || checking) return
+    pending.current = true
     setChecking(true)
     try {
       if (scope !== sessionKey()) throw Error()
@@ -339,7 +343,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
         setError('Impossible de vérifier l’accès à cette fiche. Vérifie le compte et la connexion.')
       }
     }
-    finally { setChecking(false) }
+    finally { pending.current = false; setChecking(false) }
   }
   const resumeLast = () => guarded(async () => {
     const data = loadCheckpoint(storageKey)
@@ -446,7 +450,11 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
         replaceCheckpoint(storageKey, previous, next)
         data = next
         setLastGame(next)
-      } catch (error) { storageFailure(error) }
+      } catch (error) {
+        storageFailure(error)
+        offerTemporary({ copy, game, options: settings })
+        return
+      }
     }
     setRun({ copy, game, options: settings, checkpoint: data })
   })
@@ -526,6 +534,13 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
     if (!draft?.modified || confirm('Quitter la préparation modifiée et revenir à ' + target + ' ?')) returnToWorksheet()
   }
   const back = useRef<(() => void) | null>(null)
+  const declineTemporary = () => { offerTemporary(undefined); setStorageError('') }
+  const cancelPreload = () => {
+    // An explicit cancellation before the first turn may discard only the
+    // checkpoint created for this attempt, never an older or resumed game.
+    if (run?.checkpoint && !run.restored) forget(run.checkpoint)
+    setRun(undefined)
+  }
   const leaveRetry = () => {
     if ((run || draft?.modified) && !confirm('Quitter cette séance ? Les modifications temporaires seront perdues.')) return
     setRetry(undefined)
@@ -534,12 +549,13 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
   }
   useGameBack(screen !== 'home' || !!run || !!candidate || !!closeRoom || !!retry, () => {
     if (closeRoom) { closeRoom(); return }
-    if (suspended || checking || scope !== sessionKey()) return
+    if (suspended || pending.current || checking || scope !== sessionKey()) return
     if (retry) { leaveRetry(); return }
     if (error) { setError(''); home(); setDraft(undefined); return }
+    if (localOffer) { declineTemporary(); return }
     if (candidate) { preview(undefined); return }
     if (back.current) { back.current(); return }
-    if (run) { setRun(undefined); return }
+    if (run) { cancelPreload(); return }
     if (screen === 'prepare' && (draft?.current || fromLibrary)) return returnToSource()
     if (screen === 'editor') edit(undefined)
     if (screen === 'theme') setScreen('fiche')
@@ -565,8 +581,20 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
   if (interrupted && !run) return interrupted
   if (checking && !run) return <p role="status">Vérification de la sélection…</p>
   if (error) return <section className="fg-panel"><p role="alert">{error}</p>
-    <div className="fg-line"><button onClick={() => { setError(''); setRun(undefined); setDraft(undefined); setScreen('fiche') }}>Mes fiches</button>
+    <div className="fg-line"><button onClick={() => { setError(''); declineTemporary(); setRun(undefined); setDraft(undefined); setScreen('fiche') }}>Mes fiches</button>
       <button onClick={() => { setError(''); home(); setDraft(undefined) }}>Retour à l’accueil</button></div>
+  </section>
+  if (localOffer) return <section className="fg-panel">
+    <h1>Jouer sans sauvegarde ?</h1>
+    <p role="alert">{storageError} Cette partie sera perdue si tu fermes la page.</p>
+    <div className="fg-line">
+      <button className="fg-primary" onClick={() => guarded(async () => {
+        if (!await verify(localOffer.copy)) return
+        offerTemporary(undefined)
+        setRun(localOffer)
+      })}>Continuer ici</button>
+      <button onClick={declineTemporary}>Retour</button>
+    </div>
   </section>
   const appending = screen === 'appendBank' || screen === 'appendSheet'
   if (candidate) return <section className="fg-panel">
@@ -602,7 +630,7 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
 
     if (!run.game.questions.some(q => q.audio || q.images || q.choiceImages || q.fractionFigure)) return view
     return <Suspense fallback={<p role="status">Préparation des supports…</p>}>
-      <MediaGate questions={run.game.questions} quit={() => setRun(undefined)}
+      <MediaGate questions={run.game.questions} quit={cancelPreload}
         exclude={run.restored || run.copy.chapter.domain === 'logistique-pq' ? undefined : indices => {
           const copy = run.copy
           const questions = copy.questions.filter((_, i) => !indices.includes(i))
@@ -610,11 +638,10 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
           const issue = { source: 'Support indisponible', reason: 'Questions écartées à ta demande · ' + indices.map(i => i + 1).join(', ') }
           const issues = [...(copy.source?.issues ?? copy.issues ?? []), issue]
           const source = copy.source && { ...copy.source, issues }
-          if (run.checkpoint) forget(run.checkpoint)
           setDraft({ ...copy, questions, source, issues, modified: true, order: undefined })
           setKind('quiz')
           confirmSelection(false)
-          setRun(undefined)
+          cancelPreload()
         }}>{view}</MediaGate>
     </Suspense>
   }

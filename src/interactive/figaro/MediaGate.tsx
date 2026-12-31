@@ -32,18 +32,23 @@ type MediaGateProps = { quit: () => void; children: ReactNode } & (
 export default function MediaGate({ questions, tasks, quit, children, exclude }: MediaGateProps) {
   const [attempt, retry] = useState(0)
   const [pack, setPack] = useState<PreparedMedia>()
-  const [failed, warn] = useState<{ indices: number[]; problem: string }>()
+  const [failed, warn] = useState<{ title: string; indices: number[]; problem: string }>()
   const [progress, report] = useState('')
   useEffect(() => {
     const controller = new AbortController()
     let current: PreparedMedia | undefined
     let missing: number[] = []
+    let title = 'Un support manque ou ne peut pas être lu.'
     // A later audio question must still work offline after a text-only start.
     const ready = questions?.some(q => q.audio) ? import('../components/Media') : Promise.resolve()
     ready.then(() => preloadSession({ id: 'figaro', questions: tasks ? tasks.map(activity) : questions.map(projection) }, {
       baseUrl: window.location.href, mascotImages: [],
-      onUnavailable: ({ questionIds }) => {
-        if (!missing.length) missing = tasks ? questionIds.map(Number) : affectedQuestions(questions, questionIds)
+      onUnavailable: ({ questionIds, kind }) => {
+        if (missing.length || !questionIds.length) return
+        missing = tasks ? questionIds.map(Number) : affectedQuestions(questions, questionIds)
+        const item = (tasks ? 'l’activité ' : 'la question ') + (Number(questionIds[0]) + 1)
+        title = kind === 'audio' ? 'L’enregistrement de ' + item + ' ne peut pas être lu.'
+          : 'La figure de ' + item + ' ne s’affiche pas.'
       },
     }, controller.signal, ({ completed, total }) => {
       if (!controller.signal.aborted) report(completed + ' sur ' + total)
@@ -53,7 +58,7 @@ export default function MediaGate({ questions, tasks, quit, children, exclude }:
       setPack(result)
     }).catch(error => {
       if (!controller.signal.aborted) warn({
-        indices: missing, problem: error instanceof PreloadError ? error.message : 'Vérifie ta connexion.',
+        title, indices: missing, problem: error instanceof PreloadError ? error.message : 'Vérifie ta connexion.',
       })
     })
     return () => { controller.abort(); current?.dispose() }
@@ -61,12 +66,14 @@ export default function MediaGate({ questions, tasks, quit, children, exclude }:
   if (pack) return <PreparedMediaContext.Provider value={pack.resolve}>{children}</PreparedMediaContext.Provider>
   return <section className="fg-panel">
     {failed ? <>
-      <h1>Un support manque ou ne peut pas être lu.</h1>
+      <h1>{failed.title}</h1>
       <p role="alert">{failed.problem} La préparation reste intacte.</p>
       {!!failed.indices.length && <p>{tasks ? 'Activités concernées' : 'Questions concernées'} · {failed.indices.map(i => i + 1).join(', ')}</p>}
+      {questions && failed.indices.length > 1 && <p>Ces questions partagent le même support ou le même document. Elles restent ensemble.</p>}
       <button onClick={() => { warn(undefined); report(''); retry(attempt + 1) }}>Réessayer</button>
       {exclude && !!failed.indices.length && (failed.indices.length < questions.length
-        ? <button onClick={() => exclude(failed.indices)}>Écarter les questions concernées et revoir la préparation</button>
+        ? <button onClick={() => exclude(failed.indices)}>{failed.indices.length === 1
+          ? 'Retirer cette question' : 'Écarter les questions concernées et revoir la préparation'}</button>
         : <p>Il ne resterait aucune question. Choisis une autre série ou réessaie.</p>)}
     </> : <p role="status">Préparation des images et des écoutes… {progress}</p>}
     <button onClick={quit}>Retour à la préparation</button>

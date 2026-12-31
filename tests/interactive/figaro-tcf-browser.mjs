@@ -22,6 +22,9 @@ try {
   const fiche = (id, tcfFormModes) => ({ id, name:id, domains:[source.domain], createdAt:'v1', updatedAt:'v1',
     recipe: { ...recipe, pages:[{ ...source, tcfFormModes }] } })
   const fiches = [fiche('Lecture en texte', [null,'qcm_texte']), fiche('Lecture mixte', [null,'qcm_image','lignes'])]
+  const pair = fiche('Deux documents', [null,'qcm_image'])
+  pair.recipe.pages.push({ ...source, tcfFormModes: [null,'qcm_texte'] })
+  fiches.push(pair)
   await page.route('**/fiches', route => route.request().isNavigationRequest()
     ? route.continue() : route.fulfill({json:{fiches}}))
   const click = name => page.getByRole('button', {name:new RegExp('^'+name)}).first().click()
@@ -45,6 +48,22 @@ try {
   await page.getByText('Voir le modèle après l’activité').click()
   assert.match(await page.locator('.fg-workshop details').innerText(),/A5/)
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  await open('Deux documents')
+  await page.getByText('12 questions · Sans chrono').waitFor()
+  const images = /\.(png|jpe?g|webp|svg)(\?.*)?$/i
+  await page.route(images, route => route.abort())
+  await click('Lancer le quiz')
+  await page.getByRole('heading', { name:'La figure de la question 1 ne s’affiche pas.' }).waitFor()
+  await page.getByText('Questions concernées · 1, 2, 3, 4, 5, 6', {exact:true}).waitFor()
+  await click('Écarter les questions concernées')
+  await page.getByText('6 questions · Sans chrono').waitFor()
+  assert.equal(await page.getByRole('button', {name:'Lancer le quiz'}).isDisabled(), true)
+  await page.getByLabel('Jouer seulement les questions compatibles').check()
+  await click('Lancer le quiz')
+  await page.locator('.fg-turn h2').waitFor()
+  await page.unroute(images)
+  await open('Deux documents')
+  await page.getByText('12 questions · Sans chrono').waitFor()
   assert.deepEqual(errors,[])
   console.log('TCF · QCM en texte et copie mixte avec trois images et modèle différé vérifiés à 390 px.')
 } finally { await browser.close() }
