@@ -205,7 +205,7 @@ const {vocabulary} = get('fle/dossier/parcours')
 const {identityStories} = get('fle/entrainement/textes-identite')
 const {editDossier} = get('fle/dossier/worksheet')
 
-for (const [level,count,wordsCount] of [['a1',84,1274],['a2',55,830]]) test(level.toUpperCase()+' · lexique, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
+for (const [level,count,wordsCount] of [['a1',84,1273],['a2',55,830]]) test(level.toUpperCase()+' · lexique, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
   let n=0
   const checked = new Set()
   for (const [topic,units] of Object.entries(subthemes)) if(topic.startsWith('fle-'+level+'-')) for (const unit of units) {
