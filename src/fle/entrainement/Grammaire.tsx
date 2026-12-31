@@ -25,6 +25,7 @@ import { Chronologie } from '../grammaire/a2/Chronologie'
 import { Demarches } from '../grammaire/a2/Demarches'
 import { Guichet } from '../grammaire/a2/Guichet'
 import { Comparaisons } from '../grammaire/a2/Comparaisons'
+import { ReglesImmeuble } from '../grammaire/a1/ReglesImmeuble'
 import { ProgrammeSportif } from '../grammaire/a1/ProgrammeSportif'
 import { Trajets } from '../grammaire/a1/Trajets'
 import { RendezVous, Itineraire } from '../grammaire/a1/SoinsFiche'
@@ -128,6 +129,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
     if ((unit==='loyersA2' || unit==='a2-l18') && [4,7,8,16].includes(id)) {
       return <Comparaisons {...atelier} trajet={unit==='a2-l18'}/>
     }
+    if (['animaux','voisinage'].includes(unit) && [4,7,8,16].includes(id)) return <ReglesImmeuble {...atelier} unit={unit}/>
     if (unit==='cadeaux' && [4,7].includes(id)) return <Prix {...atelier}/>
     if ([4,7,16].includes(id)) {
       if (unit==='matieres') return <Etiquettes {...atelier}/>

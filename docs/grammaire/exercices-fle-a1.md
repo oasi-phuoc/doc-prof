@@ -151,9 +151,20 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | --- | --- | --- | --- |
 | L’immeuble | Donner une consigne avec vous | La consigne commence par un impératif adapté au destinataire. | Il faut protéger le parquet. Que dis-tu au groupe ?<br>→ Protégez le parquet ! |
 | Les qualités des voisins | Accorder une qualité et donner un conseil | L’adjectif après sois s’accorde avec la personne à qui on parle. | Un ami règle le problème en cinq minutes. Quel conseil donnes-tu à une voisine ?<br>→ Ton amie règle le problème en cinq minutes. Sois efficace aussi ! |
-| Les règles de voisinage | Passer de la consigne à l’interdiction | Ne ou n’ et pas encadrent le verbe de l’interdiction. | Règlement • cacher la sortie est interdit. Que dis-tu au groupe ?<br>→ Ne cachez pas la sortie ! |
-| Les animaux domestiques | Adapter une consigne au destinataire | La consigne commence par un impératif adapté au destinataire. | Il faut poser une couverture. Que dis-tu à ton ami ?<br>→ Pose une couverture ! |
+| Les règles de voisinage | Passer de la consigne à l’interdiction | Ne ou n’ et pas encadrent le verbe de l’interdiction. | La sortie est obligatoire en cas de feu. Cacher la sortie avec des cartons est interdit. Que dites-vous aux voisins ?<br>→ Ne cachez pas la sortie avec des cartons ! |
+| Les animaux domestiques | Adapter une consigne au destinataire | La consigne commence par un impératif adapté au destinataire. | La nuit sera froide. Poser une couverture dans la niche. Que dites-vous à un ami ?<br>→ Pose une couverture dans la niche ! |
 | Les règles de la classe | Passer de tu à vous à l’impératif | La consigne commence par un impératif adapté au destinataire. | Il faut coller la fiche. Que dis-tu au groupe ?<br>→ Collez la fiche ! |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| Les règles de voisinage | G04 · Reconnaître une interdiction | Choisissez la forme qui interdit une action à tous les voisins. |
+| Les règles de voisinage | G07 · Compléter le règlement de la laverie | Écrivez ne ou n’, le verbe à l’impératif et pas. |
+| Les règles de voisinage | G08 · Relire une affiche pour les voisins | Les mots en gras sont dans le désordre. Réécrivez toute l’interdiction. |
+| Les règles de voisinage | G16 · Rappeler les règles des espaces communs | Écrivez le début de l’interdiction sans modèle. Adressez-vous à tous les voisins. |
+| Les animaux domestiques | G04 · Prendre soin des animaux | Choisissez le verbe pour parler à un ami (tu) ou à un groupe (vous). |
+| Les animaux domestiques | G07 · Donner une consigne pour un animal | Écrivez le verbe à l’impératif. Regardez à qui vous parlez. |
+| Les animaux domestiques | G08 · Corriger une consigne au refuge | Le verbe en gras ne correspond pas à la personne. Corrigez et recopiez la consigne. |
+| Les animaux domestiques | G16 · Dire comment aider un animal | Donnez la consigne sans modèle. Gardez le verbe sans écrire tu ou vous. |
 
 ### [A1.9 · Le cours commence à quelle heure ?](exercices-a1-par-sous-theme.md#a19)
 

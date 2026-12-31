@@ -821,7 +821,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   const {stepTitle}=get('dossier/parcours')
   const {exerciseTitle}=get('entrainement/titles')
   let count=0
-  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2','reportageA2','a2-l05','piqueNiqueA2','a2-l06','preparatifsA2','a2-l08','venteLivresA2','a2-l09','collecteA2','a2-l10','menuVegetarienA2','a2-l11','poterieA2','a2-l12','saladeA2','a2-l13','sentierA2','a2-l14','gardeA2','a2-l15','parcoursSanteA2','a2-l16','coursesA2','a2-l17','pauseA2','a2-l19','boulangerieA2','a2-l21','candidatureA2','a2-l22','creationA2','a2-l23','depotA2','a2-l24','salsaA2','a2-l07','orientationA2','a2-l20']) {
+  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2','reportageA2','a2-l05','piqueNiqueA2','a2-l06','preparatifsA2','a2-l08','venteLivresA2','a2-l09','collecteA2','a2-l10','menuVegetarienA2','a2-l11','poterieA2','a2-l12','saladeA2','a2-l13','sentierA2','a2-l14','gardeA2','a2-l15','parcoursSanteA2','a2-l16','coursesA2','a2-l17','pauseA2','a2-l19','boulangerieA2','a2-l21','candidatureA2','a2-l22','creationA2','a2-l23','depotA2','a2-l24','salsaA2','a2-l07','orientationA2','a2-l20','animaux','voisinage']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
     for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
@@ -847,7 +847,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,306)
+  assert.equal(count,314)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{
@@ -1744,7 +1744,7 @@ test('Invitations · registre, inversion et possessifs correspondent à la perso
   }
 })
 
-function verifierAteliersA2(unit,checkpoint,panelCheck,bankCheck) {
+function verifierAteliers(unit,checkpoint,panelCheck,bankCheck) {
   const {situationBank}=get('grammaire/banks')
   const bank=situationBank(unit,2)
   assert.equal(bank.revision,2)
@@ -1775,7 +1775,7 @@ function verifierAteliersA2(unit,checkpoint,panelCheck,bankCheck) {
 
 test('Organisation · répartir la préparation de la fête et la réservation de la salle au futur simple',()=>{
   const {grammarTokens}=get('entrainement/grammar-tokens')
-  for(const unit of ['preparatifsA2','a2-l08']) verifierAteliersA2(unit,[5,27,41],(c,panel,id)=>{
+  for(const unit of ['preparatifsA2','a2-l08']) verifierAteliers(unit,[5,27,41],(c,panel,id)=>{
     assert.ok(panel.includes(c.cue.split(' '+c.source)[0]),c.id)
     assert.ok(panel.includes('<b>'+(id===8?c.wrong:c.hint)+'</b>'),c.id)
   },cases=>{
@@ -1795,7 +1795,7 @@ test('Organisation · répartir la préparation de la fête et la réservation d
 
 test('Relatives · deux faits reliés, fonction du nom et élision dans le corrigé',()=>{
   const {grammarTokens}=get('entrainement/grammar-tokens')
-  for(const unit of ['venteLivresA2','a2-l09']) verifierAteliersA2(unit,[4,22,46],(c,panel,id)=>{
+  for(const unit of ['venteLivresA2','a2-l09']) verifierAteliers(unit,[4,22,46],(c,panel,id)=>{
     assert.ok(panel.includes(c.source),c.id)
     if(id===8) assert.ok(panel.includes('<b>'+c.wrong+'</b>'),c.id)
     else assert.ok(panel.includes('</span> '+c.gap.split('…')[1].trimStart()),c.id)
@@ -1818,7 +1818,7 @@ test('Relatives · deux faits reliés, fonction du nom et élision dans le corri
 
 test('Collecte · mettre se renseigner au passé composé, y compris avec vous au singulier et au pluriel',()=>{
   const {grammarTokens}=get('entrainement/grammar-tokens')
-  for(const unit of ['collecteA2','a2-l10']) verifierAteliersA2(unit,[0,21,49],(c,panel,id)=>{
+  for(const unit of ['collecteA2','a2-l10']) verifierAteliers(unit,[0,21,49],(c,panel,id)=>{
     assert.ok(panel.includes(c.gap.split('. ')[0]),c.id)
     if(id===8) assert.ok(panel.includes('<b>'+c.wrong+'</b>'),c.id)
   },cases=>{
@@ -1838,7 +1838,7 @@ test('Collecte · mettre se renseigner au passé composé, y compris avec vous a
 })
 
 test('Restaurant · les quatre repères de temps correspondent aux heures affichées à midi',()=>{
-  for(const unit of ['menuVegetarienA2','a2-l11']) verifierAteliersA2(unit,[2,12,34],(c,panel,id)=>{
+  for(const unit of ['menuVegetarienA2','a2-l11']) verifierAteliers(unit,[2,12,34],(c,panel,id)=>{
     const [,note,heures]=c.cue.split('. ')
     assert.ok(panel.includes(note) && panel.includes(heures),c.id)
     if(id===8) assert.ok(panel.includes('<b>'+c.wrong+'</b>'),c.id)
@@ -1864,7 +1864,7 @@ test('Arts · répondre avec un pronom devant le verbe ou son infinitif et illus
   const fs=require('node:fs')
   for(const unit of ['poterieA2','a2-l12']) {
     const images=new Set()
-    verifierAteliersA2(unit,[6,20,43],(c,panel,id)=>{
+    verifierAteliers(unit,[6,20,43],(c,panel,id)=>{
       assert.ok(panel.includes(c.cue),c.id)
       const src=panel.match(/<img src="([^"]+)"/)?.[1]
       assert.ok(src && lexique[unit].some(m=>m.image===src),c.id)
@@ -1888,7 +1888,7 @@ test('Arts · répondre avec un pronom devant le verbe ou son infinitif et illus
 
 test('Destinataires · le pronom dépend de la personne et non du nombre d’objets',()=>{
   const {grammarTokens}=get('entrainement/grammar-tokens')
-  for(const unit of ['saladeA2','a2-l13']) verifierAteliersA2(unit,[2,14,46],(c,panel,id)=>{
+  for(const unit of ['saladeA2','a2-l13']) verifierAteliers(unit,[2,14,46],(c,panel,id)=>{
     assert.ok(panel.includes(c.source),c.id)
     if(id===8) assert.ok(panel.includes('<b>'+c.wrong+'</b>'),c.id)
   },cases=>{
@@ -1909,7 +1909,7 @@ test('Destinataires · le pronom dépend de la personne et non du nombre d’obj
 
 test('Vacances · au présent après si, au futur dans la conséquence, y compris après élision',()=>{
   const {grammarTokens}=get('entrainement/grammar-tokens')
-  for(const unit of ['sentierA2','a2-l14']) verifierAteliersA2(unit,[1,27,48],(c,panel,id)=>{
+  for(const unit of ['sentierA2','a2-l14']) verifierAteliers(unit,[1,27,48],(c,panel,id)=>{
     assert.ok(panel.includes(c.gap.split(', ')[0]),c.id)
     if(id===8) assert.ok(panel.includes('<b>'+c.other+'</b>'),c.id)
     else assert.ok(panel.includes('('+c.hint+')'),c.id)
@@ -1931,7 +1931,7 @@ test('Vacances · au présent après si, au futur dans la conséquence, y compri
 
 test('Consultations · après il faut que, chaque patient et membre du personnel garde sa personne',()=>{
   const {grammarTokens}=get('entrainement/grammar-tokens')
-  for(const unit of ['gardeA2','a2-l15']) verifierAteliersA2(unit,[3,25,47],(c,panel,id)=>{
+  for(const unit of ['gardeA2','a2-l15']) verifierAteliers(unit,[3,25,47],(c,panel,id)=>{
     assert.ok(panel.includes(c.cue.split(' '+c.source)[0]),c.id)
     assert.ok(panel.includes('<b>'+(id===8?c.other:c.hint)+'</b>'),c.id)
   },cases=>{
@@ -1952,7 +1952,7 @@ test('Consultations · après il faut que, chaque patient et membre du personnel
 
 test('Sport · distinguer le présent à gauche et les anciennes habitudes à droite',()=>{
   const {grammarTokens}=get('entrainement/grammar-tokens')
-  for(const unit of ['parcoursSanteA2','a2-l16']) verifierAteliersA2(unit,[2,27,45],(c,panel,id)=>{
+  for(const unit of ['parcoursSanteA2','a2-l16']) verifierAteliers(unit,[2,27,45],(c,panel,id)=>{
     const note=c.cue.split(' '+c.source)[0]
     assert.ok(panel.includes(note+'</td>'),c.id)
     assert.ok(panel.includes('<b>'+(id===8?c.other:c.hint)+'</b>'),c.id)
@@ -1972,7 +1972,7 @@ test('Sport · distinguer le présent à gauche et les anciennes habitudes à dr
 })
 
 test('Repas · la ponctuation du corrigé ne révèle pas le choix entre but et conséquence',()=>{
-  for(const unit of ['coursesA2','a2-l17']) verifierAteliersA2(unit,[6,26,44],(c,panel,id)=>{
+  for(const unit of ['coursesA2','a2-l17']) verifierAteliers(unit,[6,26,44],(c,panel,id)=>{
     const [gauche,droite]=c.gap.split('…')
     const debut=gauche.replace(/,? $/,'')
     assert.ok(panel.includes(debut+' · '+droite.trim()),c.id)
@@ -1990,7 +1990,7 @@ test('Repas · la ponctuation du corrigé ne révèle pas le choix entre but et 
 })
 
 test('Calme · relier les verbes selon la construction et vérifier l’élision',()=>{
-  for(const unit of ['pauseA2','a2-l19']) verifierAteliersA2(unit,[1,14,22],(c,panel,id)=>{
+  for(const unit of ['pauseA2','a2-l19']) verifierAteliers(unit,[1,14,22],(c,panel,id)=>{
     assert.ok(panel.includes(c.cue.split(' '+c.source)[0]),c.id)
     if(id===8) assert.ok(panel.includes('<b>'+c.wrong+'</b>'),c.id)
     else assert.ok(panel.includes('</span> '+c.gap.split('…')[1].trimStart()),c.id)
@@ -2009,7 +2009,7 @@ test('Calme · relier les verbes selon la construction et vérifier l’élision
 
 test('Stages · rectifier les affirmations au fournil et à l’entretien avec pas, plus ou jamais',()=>{
   const {grammarTokens}=get('entrainement/grammar-tokens')
-  for(const unit of ['boulangerieA2','a2-l21']) verifierAteliersA2(unit,[1,3,26],(c,panel,id)=>{
+  for(const unit of ['boulangerieA2','a2-l21']) verifierAteliers(unit,[1,3,26],(c,panel,id)=>{
     assert.ok(panel.includes(c.cue.split(' '+c.source)[0]),c.id)
     assert.ok(panel.includes(id===4 || id===7?c.source:c.hint),c.id)
     if(id===8) assert.ok(panel.includes('<b>'+c.wrong+'</b>'),c.id)
@@ -2027,7 +2027,7 @@ test('Stages · rectifier les affirmations au fournil et à l’entretien avec p
 })
 
 test('Recherche d’emploi · introduire une cause nominale ou verbale, avec contraction et élision',()=>{
-  for(const unit of ['candidatureA2','a2-l22']) verifierAteliersA2(unit,[5,12,25],(c,panel,id)=>{
+  for(const unit of ['candidatureA2','a2-l22']) verifierAteliers(unit,[5,12,25],(c,panel,id)=>{
     assert.ok(panel.includes('Motif · '+c.source.split(' • ')[1]),c.id)
     if(id===8) assert.ok(panel.includes('<b>'+c.wrong+'</b>'),c.id)
     else assert.ok(panel.includes('</span> '+c.gap.split('…')[1].trimStart()),c.id)
@@ -2047,7 +2047,7 @@ test('Recherche d’emploi · introduire une cause nominale ou verbale, avec con
 })
 
 test('Atelier et paie · identifier le repère temporel à partir du déroulement réel des opérations',()=>{
-  for(const unit of ['creationA2','a2-l23']) verifierAteliersA2(unit,[7,12,35],(c,panel,id)=>{
+  for(const unit of ['creationA2','a2-l23']) verifierAteliers(unit,[7,12,35],(c,panel,id)=>{
     assert.ok(panel.includes(c.source),c.id)
     if(id===8) assert.ok(panel.includes('<b>'+c.wrong+'</b>'),c.id)
     else assert.ok(panel.includes('</span>, '+c.full.split(', ')[1]),c.id)
@@ -2066,7 +2066,7 @@ test('Atelier et paie · identifier le repère temporel à partir du déroulemen
 })
 
 test('Dépôt et horaires · respecter la ponctuation d’une opposition en une ou deux phrases',()=>{
-  for(const unit of ['depotA2','a2-l24']) verifierAteliersA2(unit,[6,17,40],(c,panel,id)=>{
+  for(const unit of ['depotA2','a2-l24']) verifierAteliers(unit,[6,17,40],(c,panel,id)=>{
     assert.ok(panel.includes(c.hint),c.id)
     if(id===8) assert.ok(panel.includes('<b>'+c.wrong+'</b>'),c.id)
     else assert.ok(panel.includes('</span>'+c.gap.split('…')[1]),c.id)
@@ -2085,7 +2085,7 @@ test('Dépôt et horaires · respecter la ponctuation d’une opposition en une 
 })
 
 test('Y et en · identifier le groupe à remplacer et garder le reste de la phrase dans les quatre ateliers',()=>{
-  for(const unit of ['salsaA2','a2-l07','orientationA2','a2-l20']) verifierAteliersA2(unit,[0,19,45],(c,panel,id)=>{
+  for(const unit of ['salsaA2','a2-l07','orientationA2','a2-l20']) verifierAteliers(unit,[0,19,45],(c,panel,id)=>{
     const groupe=c.change.split('« ')[1].split(' »')[0]
     assert.ok(panel.includes('<u>'+groupe+'</u>'),c.id)
     assert.ok(panel.replace(/<\/?u>/g,'').includes(c.source),c.id)
@@ -2096,6 +2096,31 @@ test('Y et en · identifier le groupe à remplacer et garder le reste de la phra
       const groupe=c.change.split('« ')[1].split(' »')[0]
       assert.equal(c.source.split(groupe).length,2,c.id)
       assert.ok(!c.full.includes(groupe),c.id)
+    }
+  })
+})
+
+test('Immeuble · adapter les consignes aux personnes et préserver le sens des interdictions',()=>{
+  for(const unit of ['animaux','voisinage']) verifierAteliers(unit,[0,19,45],(c,panel,id)=>{
+    assert.ok(panel.includes(c.cue.split('. ')[0]+'.'),c.id)
+    assert.ok(panel.includes(c.hint),c.id)
+    if(id===8) assert.ok(panel.includes('<b>'+c.wrong+'</b>'),c.id)
+    else assert.ok(panel.includes('</span>'+c.gap.slice(1)),c.id)
+  },cases=>{
+    const phrases=cases.map(c=>c.full)
+    if(unit==='animaux'){
+      for(const phrase of ['Pèse le chaton !','Achète des graines !','Enlève la boue des sabots !','Protégez les pattes du chien !']) {
+        assert.ok(phrases.includes(phrase),phrase)
+      }
+      assert.equal(cases.filter(c=>c.hint.startsWith('Tu • ')).length,25)
+      return
+    }
+    for(const phrase of ['Ne jetez pas de verre ici !','Ne collez pas d’affiches sur la vitre !','N’ouvrez pas la porte du local !']) {
+      assert.ok(phrases.includes(phrase),phrase)
+    }
+    for(const c of cases){
+      assert.match(c.answer,/^(Ne [^aeioué]|N’[aeioué])\p{L}* pas$/u,c.id)
+      assert.doesNotMatch(c.full,/pas (du|des|un|une) /,c.id)
     }
   })
 })

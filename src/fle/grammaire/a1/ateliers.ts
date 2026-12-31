@@ -8,6 +8,18 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  animaux:{
+    4:['Prendre soin des animaux','Choisissez le verbe pour parler à un ami (tu) ou à un groupe (vous).'],
+    7:['Donner une consigne pour un animal','Écrivez le verbe à l’impératif. Regardez à qui vous parlez.'],
+    8:['Corriger une consigne au refuge','Le verbe en gras ne correspond pas à la personne. Corrigez et recopiez la consigne.'],
+    16:['Dire comment aider un animal','Donnez la consigne sans modèle. Gardez le verbe sans écrire tu ou vous.'],
+  },
+  voisinage:{
+    4:['Reconnaître une interdiction','Choisissez la forme qui interdit une action à tous les voisins.'],
+    7:['Compléter le règlement de la laverie','Écrivez ne ou n’, le verbe à l’impératif et pas.'],
+    8:['Relire une affiche pour les voisins','Les mots en gras sont dans le désordre. Réécrivez toute l’interdiction.'],
+    16:['Rappeler les règles des espaces communs','Écrivez le début de l’interdiction sans modèle. Adressez-vous à tous les voisins.'],
+  },
   'a1-l19':{
     4:['Au programme du club','Retrouvez le nom du sport avec du, de la ou de l’ après le verbe faire.'],
     7:['Quel sport pour ce rendez-vous ?','Reprenez le nom de l’activité avec le bon article. Aidez-vous du nom du sport.'],

@@ -230,6 +230,8 @@ for(const [unit,id,label,next,why] of [
   ['a2-l18','a2-l18/1','Comparer deux durées','a2-l18/2','Associer les minutes aux trajets et expliquer l’inversion entre temps et rapidité.'],
   ...['salsaA2','a2-l07'].map(unit=>[unit,unit+'/1','Ajouter y devant un verbe',unit+'/2','Récrire le groupe verbal en plaçant y au présent, à la forme négative, avant l’auxiliaire ou devant l’infinitif.']),
   ...['orientationA2','a2-l20'].map(unit=>[unit,unit+'/1','Ajouter en devant un verbe',unit+'/2','Reprendre le nom, placer en et restituer la quantité, y compris au singulier.']),
+  ['animaux','animaux/1','Adapter une consigne au destinataire','animaux/2','Donner une consigne pour un animal précis à un seul ami ou à un groupe et vérifier les formes accentuées.'],
+  ['voisinage','voisinage/1','Passer de la consigne à l’interdiction','voisinage/2','Conserver la situation de l’immeuble et adapter la négation ainsi que les articles dans le règlement.'],
   ['a1-l19','a1-l19/1','Le partitif avec les sports de la conjugaison de faire','a1-l19/2','Recomposer les noms des activités du programme sportif sans reprendre les phrases de la fiche courte sur faire.'],
   ['a1-l17','a1-l17/1','Le pays du projet de voyage','a1-l17/2','Repérer le pays d’arrivée d’un vol ou d’une escale et adapter sa préposition.'],
   ['bagages','bagages/1','Les objets rapportés de voyage','bagages/2','Préciser le pays de provenance d’un bagage au comptoir, au tapis ou lors du transport.'],
