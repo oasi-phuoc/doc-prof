@@ -2,6 +2,18 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  piqueNiqueA2:{
+    4:['Inviter au pique-nique','Lisez à qui vous parlez et choisissez le début de la question.'],
+    7:['Préparer le repas entre amis','Formez le début de chaque question avec le pronom et le verbe indiqués.'],
+    8:['Relire les invitations avant le départ','Corrigez le début de la question en gras et réécrivez-la.'],
+    16:['Poser les dernières questions du pique-nique','Sans modèle, conjuguez le verbe et placez tu ou vous au bon endroit.'],
+  },
+  'a2-l06':{
+    4:['Choisir la bonne formule pour la fête','Identifiez le destinataire et choisissez la formule adaptée à la demande.'],
+    7:['Écrire aux bénévoles et au comité','Complétez le début de chaque question. Avec vous, placez le verbe avant le pronom.'],
+    8:['Corriger les demandes au comité','Corrigez la formule en gras. Pensez au trait d’union après le verbe devant vous.'],
+    16:['Demander une précision sur la fête','Écrivez sans aide le début de la demande avec tu ou avec vous après le verbe.'],
+  },
   reportageA2:{
     4:['Préparer le journal du marché','Repérez qui fait l’action et choisissez le participe passé qui convient.'],
     7:['Terminer les nouvelles du marché','Mettez le verbe entre parenthèses au participe passé et accordez-le avec le sujet.'],

@@ -319,9 +319,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Adapter une question à la personne invitée · 50 situations
 
-- G11 · Pourriez-vous organiser un tournoi ? (**Posez la question avec « tu » au début.**) → Tu pourrais organiser un tournoi ?
-- G12 · Tu dois emballer les restes ? (**Posez la question avec « vous ». Mettez le verbe avant « vous ».**) → Devez-vous emballer les restes ?
-- G14 · **À la directrice (vous) • garder le lait au frais. Quelle question poses-tu ? Posez la question à la bonne personne.** → Pourriez-vous garder le lait au frais ?
+- G04 · **Inviter au pique-nique** · Lisez à qui vous parlez et choisissez le début de la question.
+- G07 · **Préparer le repas entre amis** · Formez le début de chaque question avec le pronom et le verbe indiqués.
+- G08 · **Relire les invitations avant le départ** · Corrigez le début de la question en gras et réécrivez-la.
+- G16 · **Poser les dernières questions du pique-nique** · Sans modèle, conjuguez le verbe et placez tu ou vous au bon endroit.
+- G11 · Avez-vous besoin d’une serviette ? (**Commencez par « tu ». Gardez le même verbe et adaptez le reste de la phrase.**) → Tu as besoin d’une serviette ?
+- G12 · Tu vas déposer les enfants à la maison ? (**Placez le verbe avant « vous ». Gardez le même verbe et adaptez le reste de la phrase.**) → Allez-vous déposer les enfants à la maison ?
+- G14 · **Le père d’un camarade repart. vous • pouvoir au conditionnel • laisser un siège libre dans la voiture. Quelle question posez-vous ? Écrivez une question adaptée à la personne invitée.** → Pourriez-vous laisser un siège libre dans la voiture ?
 
 ### Répondre au comité
 
@@ -329,9 +333,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Poser une question polie au comité · 50 situations
 
-- G11 · Tu pourrais solliciter la commune ? (**Posez la question avec « vous ». Mettez le verbe avant « vous ».**) → Pourriez-vous solliciter la commune ?
-- G12 · Tu dois répondre avant midi ? (**Posez la question avec « vous ». Mettez le verbe avant « vous ».**) → Devez-vous répondre avant midi ?
-- G14 · **Au comité (vous) • faire suivre la facture. Quelle question poses-tu ? Posez la question à la bonne personne.** → Pourriez-vous faire suivre la facture ?
+- G04 · **Choisir la bonne formule pour la fête** · Identifiez le destinataire et choisissez la formule adaptée à la demande.
+- G07 · **Écrire aux bénévoles et au comité** · Complétez le début de chaque question. Avec vous, placez le verbe avant le pronom.
+- G08 · **Corriger les demandes au comité** · Corrigez la formule en gras. Pensez au trait d’union après le verbe devant vous.
+- G16 · **Demander une précision sur la fête** · Écrivez sans aide le début de la demande avec tu ou avec vous après le verbe.
+- G11 · Tu vas annoncer le gagnant ce soir ? (**Placez le verbe avant « vous ». Gardez le même verbe et adaptez le reste de la phrase.**) → Allez-vous annoncer le gagnant ce soir ?
+- G12 · Tu peux compter les ballons ? (**Placez le verbe avant « vous ». Gardez le même verbe et adaptez le reste de la phrase.**) → Pouvez-vous compter les ballons ?
+- G14 · **La fête touche à sa fin. vous • vouloir au présent • faire une photo des bénévoles. Quelle question posez-vous ? Rédigez la question pour préparer la fête.** → Voulez-vous faire une photo des bénévoles ?
 
 ## A2.7
 

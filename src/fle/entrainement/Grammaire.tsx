@@ -1,3 +1,4 @@
+import { Invitations } from '../grammaire/a2/Invitations'
 import { Reportages } from '../grammaire/a2/Reportages'
 import { Logements } from '../grammaire/a2/Logements'
 import { Deplacements } from '../grammaire/a2/Deplacements'
@@ -81,6 +82,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   const visuel=revision===2 && cases && !Object.keys(practice?.edits ?? {}).length
   if (visuel && cases) {
     const atelier={id,cases,draw,correction,offset,hints}
+    if (['piqueNiqueA2','a2-l06'].includes(unit) && [4,7,8,16].includes(id)) return <Invitations {...atelier} unit={unit}/>
     if (['reportageA2','a2-l05'].includes(unit) && [4,7,8,16].includes(id)) return <Reportages {...atelier} unit={unit}/>
     if (['a2-l03','visiteA2','demenagementA2'].includes(unit) && [4,7,8,16].includes(id)) return <Logements {...atelier} unit={unit}/>
     if (['autoA2','a2-l02','locationAutoA2'].includes(unit) && [4,7,8,16].includes(id)) return <Deplacements {...atelier} unit={unit}/>
