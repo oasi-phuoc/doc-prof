@@ -456,11 +456,19 @@ function Pilot({ chapters, scope, share, suspended, room, closeRoom }: { closeRo
       const round = groups.length > 1 ? 'Manche ' + (index + 1) + ' sur ' + groups.length : undefined
       const quiz = sharedQuiz(round ? scope + '/' + round : scope, copy.chapter.domain, part.questions, location.origin)
       const programme = copy.modified || copy.compositionId ? undefined : publishedSelection(copy.bank, part.questions)
+      if (programme && part.questions.some(q => q.fractionFigure)) {
+        // A room can lose its connection before reaching a later figure.
+        const { loadFractionDrawing } = await import('../media/fraction-drawing')
+        await Promise.all([import('./MediaGate'), loadFractionDrawing()])
+        if (sessionKey() !== scope) throw Error()
+      }
       share({ scope, session: programme ? accessSessionId(true) : null, round, quiz, programme, palette,
         localLabels: part.questions.map(q => q.unit), contrast: options.contrast, verify: () => verify(copy),
-        playBoard: seconds => {
-          // An individual batch must never overwrite the journal of the full series.
-          const selection = round ? { ...copy, questions: part.questions, title: copy.title + ' · ' + round, modified: true } : copy
+        playBoard: (seconds, disconnected) => {
+          // Neither an individual batch nor a fallback from an active room
+          // may overwrite a previous local journal.
+          const selection = round || disconnected ? { ...copy, questions: part.questions,
+            title: round ? copy.title + ' · ' + round : copy.title, modified: true } : copy
           void launch(selection, false, { ...options, seconds })
         },
       })

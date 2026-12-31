@@ -24,7 +24,7 @@ export type Shared = {
   palette?: Palette
   contrast?: boolean
   verify: () => Promise<boolean>
-  playBoard: (seconds: number) => void
+  playBoard: (seconds: number, disconnected?: boolean) => void
 }
 
 const colors = PALETTE.map(c => c.color)
@@ -92,7 +92,7 @@ export default function SharedPage({ copy, exit }: { copy: Shared; exit: () => v
   }
   if (host || local) return <DisplayThemeProvider preferences={copy.contrast ? { ...preferences, theme: 'high-contrast' } : preferences}>
     {temporary && <p role="status">La salle reste ouverte. Cet onglet ne pourra pas la reprendre après actualisation.</p>}
-    {host ? <RemoteGame access={host} onExit={exit} />
+    {host ? <RemoteGame access={host} onExit={exit} onBoard={() => { exit(); copy.playBoard(seconds, true) }} />
       : <LocalPreparation quiz={localQuiz} settings={settings} colors={copy.palette?.colors ?? colors} shapes={copy.palette?.shapes ?? defaultShapes} onExit={exit} />}
   </DisplayThemeProvider>
   return <div className="fg-page"><main className="fg-stack">

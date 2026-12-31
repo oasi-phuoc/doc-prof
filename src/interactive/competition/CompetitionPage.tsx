@@ -11,7 +11,7 @@ import { CompetitionAvatarPicker, CompetitionPortrait } from './Avatar'
 import { CompetitionArt } from './artwork'
 import type { CompetitionAvatar } from './avatars'
 import { competitionQuiz, competitionStep, competitionView, type CompetitionAction, type CompetitionQuiz, type CompetitionSettings, type RoomView } from './core'
-import { answerRoom, competitionAvailable, createRoom, joinRoom, readRoom, readRoomCapability, roomCommand, saveRoomCapability, savedTeacherAccess, forgetTeacherAccess, type RoomCapability } from './client'
+import { answerRoom, competitionAvailable, createRoom, joinRoom, readRoom, readRoomCapability, roomCommand, saveRoomCapability, savedTeacherAccess, forgetTeacherAccess, RoomConnectionError, type RoomCapability } from './client'
 import { newLocalCompetition, prepareLocalCompetition, readLocalCompetition, writeLocalCompetition } from './local'
 import { hasLocalCompetition } from './storage-key'
 import { CompetitionShell } from './CompetitionShell'
@@ -159,19 +159,38 @@ export function LocalPreparation(props: Parameters<typeof LocalGame>[0]) {
   if (!loaded) return <CompetitionShell onExit={props.onExit}><main className="ci-container"><h1>Préparer le défi local</h1>{error ? <p role="alert">{error}</p> : <LoadingScreen variant="panel" title="Préparation du défi" description="Vos questions, audios et mascottes arrivent…" />}<p>Une fois prêt, ce défi continue sur cet appareil sans connexion.</p></main></CompetitionShell>
   return <CompetitionArt value={loaded.artwork}><LocalGame {...props} quiz={loaded.quiz} /></CompetitionArt>
 }
-export function RemoteGame({ access, onExit }: { access: RoomCapability; onExit: () => void }) {
+export function RemoteGame({ access, onExit, onBoard }: { access: RoomCapability; onExit: () => void; onBoard?: () => void }) {
+  const [disconnected, offline] = useState(false)
   const [sample, setSample] = useState<{ view: RoomView; receivedAt: number } | null>(null), [warning, setWarning] = useState(''), [busy, setBusy] = useState(false), [clock, setClock] = useState(() => performance.now())
   const latest = useRef<RoomView | null>(null), view = sample?.view
   const accept = useCallback((next: RoomView) => { if (latest.current && (next.revision < latest.current.revision || next.serverNow < latest.current.serverNow)) return; latest.current = next; setSample({ view: next, receivedAt: performance.now() }); setWarning('') }, [])
   useEffect(() => {
     const controller = new AbortController(); let timer: ReturnType<typeof setTimeout>
-    const poll = async () => { try { accept((await readRoom(access, controller.signal)).view) } catch (error) { if (!controller.signal.aborted) setWarning(error instanceof Error ? error.message : 'Connexion interrompue.') } finally { if (!controller.signal.aborted) timer = setTimeout(() => { void poll() }, 1000) } }
-    void poll(); return () => { controller.abort(); clearTimeout(timer) }
+    const poll = async () => {
+      try {
+        accept((await readRoom(access, controller.signal)).view)
+        offline(false)
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          offline(error instanceof RoomConnectionError)
+          setWarning(error instanceof Error ? error.message : 'Connexion interrompue.')
+        }
+      } finally {
+        if (!controller.signal.aborted) timer = setTimeout(() => { void poll() }, 1000)
+      }
+    }
+    void poll()
+    return () => { controller.abort(); clearTimeout(timer) }
   }, [access, accept])
   useEffect(() => { const timer = setInterval(() => setClock(performance.now()), 200); return () => clearInterval(timer) }, [])
   const mutate = (work: () => ReturnType<typeof readRoom>) => { if (busy) return; setBusy(true); void work().then((reply) => accept(reply.view), (error: unknown) => setWarning(error instanceof Error ? error.message : 'Commande indisponible.')).finally(() => setBusy(false)) }
   return <CompetitionShell title={`Salle ${access.code}`} playing={!!view && !['lobby', 'finished'].includes(view.phase)} onExit={onExit}>
     {warning && <p role="status" className="ci-notice">{warning}</p>}
+    {warning && disconnected && onBoard && access.role === 'host' && view?.phase !== 'finished' &&
+      <div className="ci-notice">
+        <p>Tu peux attendre la reconnexion ou rejouer la série au tableau dès la première question. La salle reste ouverte. Ses votes et ses scores restent séparés.</p>
+        <button className="ci-primary" onClick={onBoard}>Recommencer au tableau</button>
+      </div>}
     {view ? <RoomGame view={view} now={view.serverNow + Math.max(0, clock - sample!.receivedAt)} host={access.role === 'host'} busy={busy || !!warning} command={(action, playerId) => mutate(() => roomCommand(access, action, playerId, { index: view.index, phase: view.phase }))} answer={(choiceId) => { if (choiceId && view.question) mutate(() => answerRoom(access, view.question!.id, choiceId)) }} /> : <main className="ci-container"><LoadingScreen variant="panel" title="Connexion à la salle" description="Votre salle arrive…" /></main>}
   </CompetitionShell>
 }

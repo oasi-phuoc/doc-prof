@@ -14,6 +14,7 @@ function base() {
 }
 export const savedTeacherAccess = () => readTeacherAccess(base())
 export { forgetTeacherAccess }
+export class RoomConnectionError extends Error {}
 class CompetitionHttpError extends Error {
   readonly status: number
   constructor(status: number, message: string) { super(message); this.status = status }
@@ -26,10 +27,13 @@ export async function competitionAvailable(signal: AbortSignal): Promise<boolean
 async function request(path: string, token?: string, data?: unknown, signal?: AbortSignal): Promise<RoomReply> {
   if (!base()) throw new Error('Les salles en ligne ne sont pas encore activées sur ce site. Le défi local reste disponible.')
   let response: Response
-  try { response = await fetch(`${base()}${path}`, { method: data === undefined ? 'GET' : 'POST', credentials: 'omit', cache: 'no-store', signal,
+  const timeout = AbortSignal.timeout(data === undefined ? 8000 : 20000)
+  try { response = await fetch(`${base()}${path}`, { method: data === undefined ? 'GET' : 'POST', credentials: 'omit', cache: 'no-store',
+    signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(data === undefined ? {} : { 'Content-Type': 'application/json' }) }, ...(data === undefined ? {} : { body: JSON.stringify(data) }) }) }
-  catch (error) { if (signal?.aborted) throw error; throw new Error('Connexion interrompue. La salle se reconnecte automatiquement.') }
+  catch (error) { if (signal?.aborted) throw error; throw new RoomConnectionError('Connexion interrompue. La salle se reconnecte automatiquement.') }
   const body: unknown = await response.json().catch(() => null)
+  if (data === undefined && (timeout.aborted || response.status >= 500)) throw new RoomConnectionError('La salle ne répond plus. Nouvelle tentative automatique.')
   if (!response.ok || !body || typeof body !== 'object' || !('view' in body)) throw new CompetitionHttpError(response.status, body && typeof body === 'object' && 'error' in body && typeof body.error === 'string' ? body.error : 'La salle est momentanément indisponible.')
   return body as RoomReply
 }
