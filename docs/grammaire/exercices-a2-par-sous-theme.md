@@ -356,6 +356,10 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Remplacer un lieu par y dans une phrase simple · 50 situations
 
+- G04 · **Éviter de répéter le lieu de danse** · Choisissez le groupe verbal avec y qui remplace le lieu souligné.
+- G07 · **Raconter une répétition de salsa** · Remplacez le lieu par y. Gardez le temps du verbe et la négation.
+- G08 · **Replacer y dans les messages du club** · Le pronom est mal placé dans le groupe en gras. Réécrivez toute la phrase.
+- G16 · **Parler des lieux du cours sans modèle** · Reprenez le lieu souligné avec y et écrivez le groupe verbal manquant.
 - G11 · Elle va choisir une robe de danse à la boutique. (**Remplacez « à la boutique » par y.**) → Elle va y choisir une robe de danse.
 - G12 · Ils écoutent un morceau de salsa dans le bus. (**Remplacez « dans le bus » par y.**) → Ils y écoutent un morceau de salsa.
 - G14 · **Lieu · près de la porte. Sujet · Tu. Accueillir au présent · les nouveaux. Que dites-vous aux danseurs ? Utilisez y à la place du lieu.** → Tu y accueilles les nouveaux.
@@ -366,6 +370,10 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Placer y pour éviter de répéter le lieu de rencontre · 50 situations
 
+- G04 · **Situer une rencontre du café des langues** · Repérez le lieu souligné et choisissez le groupe verbal avec y.
+- G07 · **Décrire les échanges du groupe** · Complétez avec y et les verbes nécessaires. Gardez le sens de la phrase.
+- G08 · **Relire les nouvelles du café** · Corrigez la place du pronom dans le groupe en gras et recopiez la phrase.
+- G16 · **Raconter une sortie du café des langues** · Remplacez le lieu par y sans modèle. Vérifiez le temps et la place du pronom.
 - G11 · Elle pose beaucoup de questions au cours du lundi. (**Remplacez « au cours du lundi » par y.**) → Elle y pose beaucoup de questions.
 - G12 · Je peux prendre une brochure au stand de la commune. (**Remplacez « au stand de la commune » par y.**) → Je peux y prendre une brochure.
 - G14 · **Lieu · au bord du lac. Sujet · Elles. Parler au présent · de leurs loisirs. Que racontez-vous au groupe ? Reprenez le lieu avec y. Gardez le sujet indiqué.** → Elles y parlent de leurs loisirs.
@@ -829,6 +837,10 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Reprendre une quantité avec en dans un projet professionnel · 50 situations
 
+- G04 · **Compter les possibilités de formation** · Choisissez le groupe avec en qui reprend le nom souligné et garde la quantité.
+- G07 · **Préparer le bilan d’orientation** · Reprenez le nom avec en. Indiquez combien de possibilités il y a.
+- G08 · **Corriger les notes du conseiller** · Rectifiez la place du pronom en dans le groupe en gras. Réécrivez la phrase avec la quantité.
+- G16 · **Présenter ses choix de métier** · Complétez sans modèle. Utilisez en et conservez le nombre ou la quantité.
 - G11 · Vous avez réussi deux tests du premier coup. (**Reprenez « tests » avec en. Gardez la quantité.**) → Vous en avez réussi deux du premier coup.
 - G12 · On voudrait interroger plusieurs collègues sur leur parcours. (**Reprenez « collègues » avec en. Gardez la quantité.**) → On voudrait en interroger plusieurs sur leur parcours.
 - G14 · **À compter · questions. Sujet · Tu. Préparer au présent · cinq · pour la visite. Que notez-vous dans le bilan ? Utilisez en et gardez la quantité.** → Tu en prépares cinq pour la visite.
@@ -839,6 +851,10 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Garder le nombre après avoir remplacé le nom par en · 50 situations
 
+- G04 · **Parler des cours du soir** · Choisissez le groupe verbal qui reprend le nom souligné avec en. Gardez la quantité.
+- G07 · **Faire le point sur les inscriptions** · Utilisez en devant le verbe qui convient et reportez la quantité à sa place.
+- G08 · **Relire le bilan de la classe** · Corrigez le groupe en gras. Recopiez la phrase avec en à la bonne place.
+- G16 · **Indiquer des quantités sans répéter le nom** · Complétez la phrase sans liste de réponses. Gardez la quantité après le verbe.
 - G11 · Vous avez échangé cinq adresses pendant la pause. (**Reprenez « adresses » avec en. Gardez la quantité.**) → Vous en avez échangé cinq pendant la pause.
 - G12 · On accroche plusieurs affiches dans le couloir. (**Reprenez « affiches » avec en. Gardez la quantité.**) → On en accroche plusieurs dans le couloir.
 - G14 · **À compter · tableaux. Sujet · Tu. Compléter au présent · cinq · sans aide. Que dites-vous à la classe ? Donnez la quantité dans une phrase avec en.** → Tu en complètes cinq sans aide.

@@ -1,3 +1,4 @@
+import { PronomReprise } from '../grammaire/a2/PronomReprise'
 import { LimitesPoste } from '../grammaire/a2/LimitesPoste'
 import { FilMetier } from '../grammaire/a2/FilMetier'
 import { JustifierEmploi } from '../grammaire/a2/JustifierEmploi'
@@ -97,6 +98,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   const visuel=revision===2 && cases && !Object.keys(practice?.edits ?? {}).length
   if (visuel && cases) {
     const atelier={id,cases,draw,correction,offset,hints}
+    if (['salsaA2','a2-l07','orientationA2','a2-l20'].includes(unit) && [4,7,8,16].includes(id)) return <PronomReprise {...atelier} unit={unit}/>
     if (['depotA2','a2-l24'].includes(unit) && [4,7,8,16].includes(id)) return <LimitesPoste {...atelier} unit={unit}/>
     if (['creationA2','a2-l23'].includes(unit) && [4,7,8,16].includes(id)) return <FilMetier {...atelier} unit={unit}/>
     if (['candidatureA2','a2-l22'].includes(unit) && [4,7,8,16].includes(id)) return <JustifierEmploi {...atelier} unit={unit}/>

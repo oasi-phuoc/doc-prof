@@ -2,6 +2,30 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  salsaA2:{
+    4:['Éviter de répéter le lieu de danse','Choisissez le groupe verbal avec y qui remplace le lieu souligné.'],
+    7:['Raconter une répétition de salsa','Remplacez le lieu par y. Gardez le temps du verbe et la négation.'],
+    8:['Replacer y dans les messages du club','Le pronom est mal placé dans le groupe en gras. Réécrivez toute la phrase.'],
+    16:['Parler des lieux du cours sans modèle','Reprenez le lieu souligné avec y et écrivez le groupe verbal manquant.'],
+  },
+  'a2-l07':{
+    4:['Situer une rencontre du café des langues','Repérez le lieu souligné et choisissez le groupe verbal avec y.'],
+    7:['Décrire les échanges du groupe','Complétez avec y et les verbes nécessaires. Gardez le sens de la phrase.'],
+    8:['Relire les nouvelles du café','Corrigez la place du pronom dans le groupe en gras et recopiez la phrase.'],
+    16:['Raconter une sortie du café des langues','Remplacez le lieu par y sans modèle. Vérifiez le temps et la place du pronom.'],
+  },
+  orientationA2:{
+    4:['Compter les possibilités de formation','Choisissez le groupe avec en qui reprend le nom souligné et garde la quantité.'],
+    7:['Préparer le bilan d’orientation','Reprenez le nom avec en. Indiquez combien de possibilités il y a.'],
+    8:['Corriger les notes du conseiller','Rectifiez la place du pronom en dans le groupe en gras. Réécrivez la phrase avec la quantité.'],
+    16:['Présenter ses choix de métier','Complétez sans modèle. Utilisez en et conservez le nombre ou la quantité.'],
+  },
+  'a2-l20':{
+    4:['Parler des cours du soir','Choisissez le groupe verbal qui reprend le nom souligné avec en. Gardez la quantité.'],
+    7:['Faire le point sur les inscriptions','Utilisez en devant le verbe qui convient et reportez la quantité à sa place.'],
+    8:['Relire le bilan de la classe','Corrigez le groupe en gras. Recopiez la phrase avec en à la bonne place.'],
+    16:['Indiquer des quantités sans répéter le nom','Complétez la phrase sans liste de réponses. Gardez la quantité après le verbe.'],
+  },
   depotA2:{
     4:['Comparer le matériel du dépôt','Lisez les deux informations et choisissez le lien qui marque une différence.'],
     7:['Préciser une limite au quai','Complétez chaque constat. Respectez le point ou la virgule.'],
