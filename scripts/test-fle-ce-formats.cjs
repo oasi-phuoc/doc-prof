@@ -57,8 +57,10 @@ const firstIndex = {
   'a1-l14':30,
   medicaments:30,
   soins:30,
+  blessures:30,
 }
 const topics = {
+  blessures:/bless|chute|tomb|cass|fracture|béquille|coup|accident|pansement|plâtre|bandage|mal au|mal à/iu,
   soins:/soin|hygiène|toilette|trousse|pansement|masque|savon|shampoing|dentifrice|brosse|thermomètre|crème solaire|serviette/iu,
   medicaments:/médicament|comprimé|gélule|sirop|pommade|pilulier|flacon|tube|pharmac/iu,
   'a1-l14':/pharmac|ordonnance|étiquette|assurance|caisse maladie|reçu|notice|ticket|bon de retrait|facture|quittance|carnet de vaccination|bulletin de livraison/iu,
