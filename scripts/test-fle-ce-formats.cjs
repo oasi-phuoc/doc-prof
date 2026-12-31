@@ -54,8 +54,10 @@ const firstIndex = {
   symptomes:30,
   soignants:30,
   centres:30,
+  'a1-l14':30,
 }
 const topics = {
+  'a1-l14':/pharmac|ordonnance|étiquette|assurance|caisse maladie|reçu|notice|ticket|bon de retrait|facture|quittance|carnet de vaccination|bulletin de livraison/iu,
   centres:/centre|maison de santé|hôpital|hospitali|maternité|soins|urgence|cabinet|clinique|pharmaci|dentiste|médecin|permanence|radiologie|laboratoire|médical|pédiatre|pédiatrie/iu,
   soignants:/soin|soignan|médecin|docteur|infirm|pédiatre|dentiste|dentaire|pharmaci|ambulanc|physiothérapeute|opticien|sages?-femmes?|orthophoni|diététic|ergothérapeute|laboratoire|logopédiste|médical|secourist|assistant|santé/iu,
   symptomes:/symptôme|fièvre|toux|touss|éternu|mouch|frisson|gorge|nausée|fatigu|mal\b|bouton|température|gonfl|gratt|rougeur|taches rouges|tête (qui )?tourn|voix|gencive|trembl|vertige|nez|yeux|rhume|vomir/iu,
