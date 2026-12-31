@@ -26,7 +26,7 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
     if(id===49) return storyPractice(unit,cards.filter(c=>c.phrase),draw+id*111,training).pool
     return vocabularyPractice(unit,cards,id,training,draw,options.practice?.initialCount)?.pool
   }
-  if(face.part!=='grammaire')return
+  if(face.part!=='grammaire' || options.accordA1 || face.accordA1)return
   if(options.context)return contextPractice(options.context,count)?.pool
   if(options.greeting)return greetingPractice(options.greeting,draw,count)
   if(options.etre)return verbs(options.etre,draw,unit==='metiers',count).pool

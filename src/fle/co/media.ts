@@ -20,8 +20,8 @@ export function recording(unit:string,index=0) {
   return bank[index] ?? bank[0]
 }
 export const oralLabels={
-  CO:'Compréhension orale · Type 1 · Document et questions',
-  CO2:'Compréhension orale · Type 2 · Quatre dialogues en images',
+  CO:'Compréhension orale I',
+  CO2:'Compréhension orale II',
 }
 
 // Certains supports existent comme piste de grammaire et comme extrait TCF.

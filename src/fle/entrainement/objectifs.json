@@ -1,7 +1,7 @@
 {
   "identite": {"goal": "Dire son nom et son âge", "changes": [["Je m’appelle Paul.", "Il", "Il s’appelle Paul."], ["J’ai dix-huit ans.", "Nous", "Nous avons dix-huit ans."]]},
   "nationalites": {"goal": "Accorder être et la nationalité", "changes": [["Il est italien.", "Elle", "Elle est italienne."], ["Je suis suisse.", "Elles", "Elles sont suisses."]]},
-  "metiers": {"goal": "Accorder le métier avec la personne", "changes": [["Il est vendeur.", "Elle", "Elle est vendeuse."], ["Elle est infirmière.", "Ils", "Ils sont infirmiers."]]},
+  "metiers": {"goal": "Accorder le métier avec la personne", "changes": [["Il est vendeur.", "Elle", "Elle est vendeuse."], ["Elle est cuisinière.", "Ils", "Ils sont cuisiniers."]]},
   "a1-l02": {"goal": "Présenter ma famille avec mon, ma et mes", "changes": [["Voici mon frère.", "sœur", "Voici ma sœur."], ["C’est ma mère.", "parents", "Ce sont mes parents."]]},
   "etatCivil": {"goal": "Parler de la situation familiale avec être, ton, ta, tes et son, sa, ses", "changes": [["Ali est marié.", "Eva", "Eva est mariée."], ["Elle est célibataire.", "Ils", "Ils sont célibataires."]]},
   "parente": {"goal": "Présenter la famille élargie avec notre, votre, leur et les formes au pluriel", "changes": [["Voici notre tante.", "tantes", "Voici nos tantes."], ["Voici leur cousin.", "cousines", "Voici leurs cousines."]]},

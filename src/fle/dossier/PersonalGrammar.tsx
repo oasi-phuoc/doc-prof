@@ -2,7 +2,7 @@ import { Scene, Forms, Change, Remember } from './TheorySections'
 
 const fle='/lib/images/grammaire/fle/'
 const gestures='/lib/images/grammaire/falc/etre/'
-const jobsFolder=fle+'identite/'
+const jobsFolder=fle+'metiers/'
 const countries='/lib/images/vocabulaire/pays/'
 
 export { Scene, Forms, Change, Remember } from './TheorySections'
@@ -182,18 +182,18 @@ function Nationalities({index}:{index:number}) {
 function Jobs({index}:{index:number}) {
   if (index===0) return <>
     <h2>Les noms de métiers</h2>
-    <Scene src={fle+'sara-couturiere'} alt="Une couturière utilise une machine à coudre.">
+    <Scene src={jobsFolder+'cuisiniere.png'} alt="Une cuisinière prépare le repas.">
       <p>– Quel est ton métier ?</p>
-      <p>– Je suis <b>couturière</b>.</p>
-      <p>Je fais des vêtements.</p>
+      <p>– Je suis <b>cuisinière</b>.</p>
+      <p>Je prépare des repas.</p>
     </Scene>
     <Forms head={['Masculin','Féminin']} rows={[
       ['un mécanicien',<>une mécanic<b>ienne</b></>],
-      ['un infirmier',<>une infirm<b>ière</b></>],
+      ['un cuisinier',<>une cuisin<b>ière</b></>],
       ['un vendeur',<>une vend<b>euse</b></>],
-      ['un conducteur',<>une conduc<b>trice</b></>],
-      ['un employé',<>une employé<b>e</b></>],
-      ['un dentiste',<><b>une</b> dentiste</>],
+      ['un boulanger',<>une boulang<b>ère</b></>],
+      ['un enseignant',<>une enseignant<b>e</b></>],
+      ['un employé de bureau',<>une employé<b>e</b> de bureau</>],
     ]}/>
     <Remember>Le petit mot devant le métier indique le <b>genre</b>.<br/>
       Au masculin, je dis <b>un</b>. Au féminin, je dis <b>une</b>.</Remember>
@@ -201,25 +201,26 @@ function Jobs({index}:{index:number}) {
   return <>
     <h2>Je présente un métier</h2>
     <div className="fg-uses fg-pair">
-      <figure><img src={fle+'vocabulaire/metier-infirmier.webp'} alt="Un infirmier prend la tension d’un homme."/><figcaption>Il est infirm<b>ier</b>.</figcaption></figure>
-      <figure><img src={jobsFolder+'mila.webp'} alt="Une infirmière prend la tension d’un homme."/><figcaption>Elle est infirm<b>ière</b>.</figcaption></figure>
+      <figure><img src={jobsFolder+'serveur.png'} alt="Un serveur porte un plateau."/><figcaption>Il est serv<b>eur</b>.</figcaption></figure>
+      <figure><img src={jobsFolder+'serveuse.png'} alt="Une serveuse porte un plateau."/><figcaption>Elle est serv<b>euse</b>.</figcaption></figure>
     </div>
-    <Change title="Je dis le métier" rule="Après « c’est », je garde un ou une." rows={[
-      ['C’est un infirmier.',<>Il est <b>infirmier</b>.</>],
-      ['C’est une infirmière.',<>Elle est <b>infirmière</b>.</>],
+    <Change title="Je dis le métier" rule="Après « c’est », je garde un ou une. Après « il est » ou « elle est », je donne le métier sans article." rows={[
+      ['C’est un serveur.',<>Il est <b>serveur</b>.</>],
+      ['C’est une serveuse.',<>Elle est <b>serveuse</b>.</>],
     ]}/>
     <Change title="Je regarde la fin du mot" rule="La fin change souvent au féminin." rows={[
       [<>un employ<b>é</b></>,<>une employ<b>ée</b></>],
-      [<>un infirm<b>ier</b></>,<>une infirm<b>ière</b></>],
+      [<>un polic<b>ier</b></>,<>une polic<b>ière</b></>],
       [<>un mécanic<b>ien</b></>,<>une mécanic<b>ienne</b></>],
       [<>un vend<b>eur</b></>,<>une vend<b>euse</b></>],
-      [<>un conduc<b>teur</b></>,<>une conduc<b>trice</b></>],
+      [<>un bouch<b>er</b></>,<>une bouch<b>ère</b></>],
     ]}/>
     <Change title="Je parle de plusieurs personnes" rule="Au pluriel, je mets souvent un s." rows={[
       ['Elle est vendeuse.',<>Elles sont vendeuse<b>s</b>.</>],
-      ['Il est infirmier.',<>Ils sont infirmier<b>s</b>.</>],
+      ['Il est pompier.',<>Ils sont pompier<b>s</b>.</>],
     ]}/>
-    <Remember>Certains noms restent les mêmes.<br/>C’est <b>un</b> dentiste.　C’est <b>une</b> dentiste.</Remember>
+    <Remember>Pour présenter une personne, je dis son nom, son métier et ce qu’elle a.<br/>
+      Elle s’appelle Lina. Elle est serveuse. Elle a un plateau.</Remember>
   </>
 }
 

@@ -4,6 +4,7 @@ import { listeningOrder } from '../co/media'
 import { treeQuestions } from './tree-reading'
 import { notionFor } from './notions'
 import { notions } from '../theorie'
+import { accordRange } from '../grammaire/accords-a1'
 import { originRange } from '../grammaire/origine'
 import { etreRange } from '../grammaire/etre'
 import { splitVocabularyBlock } from '../entrainement/blocs'
@@ -26,12 +27,13 @@ export function dossierPages(base: PageConfig, lesson: Course, unit: string, set
   const options = { words, advanced, track, training, group: randomSeed(), part: 'all' } as const
   return plan(lesson, unit, options).map(step => ({
     ...base, tcfFormModes:settings?.part===step.part ? base.tcfFormModes : undefined,
-    fleDossier: { ...options, part: step.part, step, ...(step.part==='grammaire' && step.notion && {grammarNotion:notionFor(unit,step.notion)?.[0]}), ...((step.part === 'theorie' || step.part === 'grammaire') && grammarVersion(unit)),
+    fleDossier: { ...options, part: step.part, step, ...(step.accordA1 && {accordA1:step.accordA1}), ...(step.part==='grammaire' && step.notion && {grammarNotion:notionFor(unit,step.notion)?.[0]}), ...((step.part === 'theorie' || step.part === 'grammaire') && grammarVersion(unit)),
       questions:settings?.part===step.part ? settings.questions : undefined },
   }))
 }
 
 export function stepId(step: Step) {
+  if (step.accordA1) return 'accord-'+step.accordA1
   if (step.tree) return 'lexique-tree'
   if (step.notion) return step.part + '-' + step.notion
   if (step.verb) return step.part + '-verb'
@@ -55,6 +57,11 @@ export function withRoleCards(steps: Step[]) {
 }
 
 export function dossierSteps(lesson: Course, unit: string, options: Options) {
+  const accordA1=options.accordA1 ?? options.step?.accordA1
+  if (accordA1) {
+    const {value}=accordRange(accordA1,options.practiceQuantity)
+    return [{part:'grammaire',accordA1,index:0,count:1,grammarBatch:{offset:0,length:value,total:value}} as Step]
+  }
   if (options.origin==='theorie') return [{part:'theorie',map:true,index:0,count:1} as Step]
   if (options.origin) {
     const {value}=originRange(options.practiceQuantity,options.origin)
@@ -271,7 +278,7 @@ export function redrawDossier(options: Options, seed: number, trackCount: number
     return {...options,track,questions:undefined,draw:seed,draws:undefined}
   }
   if (options.coMode==='scenes') return {...options,sceneRevision:sceneRevisionFor(unit),draw:(options.draw ?? 0)+1}
-  if (options.origin || options.etre || options.greeting || unit==='salutations' && options.part==='CO') {
+  if (options.accordA1 || options.step?.accordA1 || options.origin || options.etre || options.greeting || unit==='salutations' && options.part==='CO') {
     return {...options,draw:(options.draw ?? 0)+1}
   }
   const previous = (single && options.draws?.[single]) || options.draw || 0

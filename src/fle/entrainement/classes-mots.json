@@ -1,4 +1,8 @@
 {
+  "un vendeur": ["dnpvdn", "dnvsdn", "pvdnsdn", "pvdnsdn", "pvdn", "nvdnsdn"],
+  "un mécanicien": ["dnvdn", "dnvdn", "pvdnsdn", "pvdnsdn", "pvdn", "nvdnsdn"],
+  "un chauffeur": ["dnvdn", "dnvsdn", "pvdnsdn", "pvdnsdn", "pvdn", "nvdnsdn"],
+  "un boulanger": ["dnvdn", "dnvdn", "pvdnsdn", "pvdnsdn", "pvdn", "nvdnsdn"],
   "Noël": ["pvdnsn", "pvdnsn", "dnvsn", "pvrsn", "pvdnsn"],
   "Pâques": ["pvdnsn", "pvsn", "dnvsn", "snpvdn", "pvdnsn"],
   "acheter un billet au guichet": ["pvvdnsn", "pvvdnsnr", "davvdnsn", "nvvdnsn", "dnvrvdnsn", "pvvdnsnsp"],

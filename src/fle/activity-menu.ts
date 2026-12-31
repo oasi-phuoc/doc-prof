@@ -3,6 +3,7 @@ import { grammarUnit } from './grammaire/questions'
 import { contextsFor } from './grammaire/contextes'
 import { oralLabels } from './co/media'
 import { identityOrder } from './entrainement/plan'
+import { accordMenu } from './grammaire/accords-a1'
 import { originLabels } from './dossier/parcours'
 import { treeQuestions, treeTitles } from './dossier/tree-reading'
 import { notionFor, notionsFor, practiceNotion } from './dossier/notions'
@@ -33,8 +34,8 @@ export const categories: Category[] = ['Vocabulaire', 'Grammaire', 'Communicatio
 const pages = 'Pages de vocabulaire'
 const skills = 'Les quatre compétences'
 export const speakingLabels = {
-  PO:'Production orale type 1 · Cartes',
-  PO2:'Production orale type 2 · Quatre scènes',
+  PO:'Production orale I',
+  PO2:'Production orale II',
 }
 const situations = 'Exercices en situation'
 const sections = { Vocabulaire: pages, Fiche: 'Fiches', Exercice: 'Exercices' }
@@ -214,18 +215,27 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     for(const [i,n] of lessons.entries()) add(i?'theorie-'+n.id:'theorie',n.title,'Grammaire',heading,{part:'theorie',notion:n.id})
   } else add('theorie',verb ? 'Le masculin et le féminin' : parts.theorie,'Grammaire',heading,{part:'theorie',...grammarVersion(unit)})
   if (verb) {
-    const position=items.findIndex(i=>i.category==='Grammaire' && i.section===heading)
-    items.splice(position,0,items.pop()!)
+    // Garder les anciens formats dans le moteur pour les fiches sauvegardées.
+    // Les nouveaux choix de la notion suivent la théorie, dans l’ordre de travail.
+    const theory=items.pop()!
+    for (let i=items.length-1;i>=0;i--) {
+      if (items[i].category==='Grammaire' && items[i].section===heading) items.splice(i,1)
+    }
+    items.push(theory)
+    for (const {mode,label} of accordMenu(unit)) {
+      add('accord-'+mode,label,'Grammaire',heading,{part:'grammaire',accordA1:mode})
+    }
   }
   if (notions) {
     for (const [grammarNotion,section] of notions) {
       const id=grammarNotion===notionFor(unit)?.[0] ? 'grammaire' : 'grammaire-'+grammarNotion
       add(id,'Choisir, transformer et écrire','Grammaire',section,{part:'grammaire',grammarNotion,...grammarVersion(unit)})
     }
-  } else add('grammaire',unit==='identite' ? 'La bonne forme' : 'Choisir et réécrire la phrase','Grammaire',heading,{part:'grammaire',...grammarVersion(unit)})
+  } else if (!verb) add('grammaire',unit==='identite' ? 'La bonne forme' : 'Choisir et réécrire la phrase','Grammaire',heading,{part:'grammaire',...grammarVersion(unit)})
   if (objectives.has(unit)) {
     for (const subject of ['vocabulaire','grammaire'] as Subject[]) {
       const grammar = subject === 'grammaire'
+      if (grammar && verb) continue
       const core = new Set<number>(grammar ? [] : [16,25,26])
       if (!grammar) {
         const training = {subject,sequence:lesson.level === 'A1' ? 'a1' : 'a2'} as const
@@ -233,6 +243,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
         for (const [stage,tasks] of progression) for (const [id] of tasks) {
           core.add(id)
           if (!available.has(id)) continue
+          if (unit==='metiers' && [27,28,29,31,32,33,34].includes(id)) continue
           items.push({id:'vocabulaire-'+id,label:exerciseTitle('vocabulaire',id),stage,category:'Vocabulaire',section:'Exercices',type:anchor,
             options:{part:subject,training:{...training,ids:[id]}}})
         }
@@ -274,6 +285,7 @@ function activeChoice(items:FleOption[], block:ExerciseBlock) {
   if (d?.step?.notion && d.part==='theorie' && items.some(i=>i.options?.step?.notion===d.step?.notion))
     return items.find(i=>i.options?.step?.notion===d.step?.notion)
   if (d?.notion || d?.step?.notion) return items.find(i=>i.options?.notion===(d.notion ?? d.step?.notion))
+  if (d?.accordA1) return items.find(i=>i.options?.accordA1===d.accordA1)
   if (d?.origin) return items.find(i=>i.options?.origin===d.origin)
   if (d?.etre) return items.find(i=>i.options?.etre===d.etre)
   if (d?.step?.verb && d.part==='grammaire' && items.some(i=>i.options?.etre)) return items.find(i=>i.options?.etre==='choix')

@@ -1,4 +1,8 @@
 {
+  "un vendeur": ["Il aide les clients à choisir un vêtement", "Le ~ me montre une chemise."],
+  "un mécanicien": ["Il répare les voitures", "Le ~ vérifie les freins."],
+  "un chauffeur": ["Il conduit des personnes en voiture", "Le ~ conduit une voiture."],
+  "un boulanger": ["Il fait du pain", "Le ~ prépare la pâte."],
   "le domicile": ["Lieu où une personne habite", "Mon ~ se trouve à Sion."],
   "le pays d’origine": ["Pays d’où vient une personne", "Je viens d’Italie. C’est mon ~."],
   "la nationalité": ["Lien officiel entre une personne et un pays", "Ma ~ est italienne."],

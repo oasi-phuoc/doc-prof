@@ -10,7 +10,8 @@ export function Origine({mode,seed,batch,correction,practice}:{
   mode:OriginMode, seed:number, batch?:GrammarBatch, correction:boolean
 }) {
   if (mode==='theorie') return <div className="fg-lesson" data-page="1">
-    <p className="fd-note">Tu viens d’où ?　Je viens <b>de</b> Suisse.</p>
+    <div className="fd-note"><p>Pour dire de quel pays je viens, j’utilise le verbe <b>venir</b>.</p>
+      <p>– Tu viens d’où ?　– Je viens <b>de</b> Suisse.</p></div>
     <CarteSuisse className="fd-map"/>
     <table className="fg-forms">
       <thead><tr><th>Le pays</th><th>Je dis d’où je viens.</th></tr></thead>
@@ -18,11 +19,10 @@ export function Origine({mode,seed,batch,correction,practice}:{
         ['l’Italie','d’','Italie'],['l’Allemagne','d’','Allemagne'],['l’Autriche','d’','Autriche']].map(([name,prep,country])=>
           <tr key={name}><th>{name}</th><td>Je viens <b>{prep}</b>{prep==='d’'?'':' '}{country}.</td></tr>)}</tbody>
     </table>
-    <div className="fd-note">
-      <p>Féminin avec « la »　<b>de</b> Suisse.</p>
-      <p>Masculin avec « le »　<b>du</b> Portugal.</p>
-      <p>Devant une voyelle, je dis <b>d’</b>Italie.</p>
-      <p>Un lieu garde parfois son article. Je viens <b>de la</b> gare.</p>
+    <div className="fd-note fo-rules">
+      <span>Masculin avec « le »</span><span><b>du</b> Portugal</span>
+      <span>Féminin avec « la »</span><span><b>de</b> Suisse</span>
+      <span>Devant une voyelle</span><span><b>d’</b>Italie</span>
     </div>
   </div>
   const {offset=0,length=originRange(undefined,mode).value}=batch ?? {}
@@ -39,7 +39,7 @@ export function Origine({mode,seed,batch,correction,practice}:{
   if (mode==='portrait') {
     const rows=profilePractice(seed).select(practice).slice(offset,offset+length)
     return <>
-      <p className="fle-instruction"><b>Présentez</b> chaque personne en trois phrases comme dans l’exemple.</p>
+      <p className="fle-instruction"><b>Présentez</b> chaque personne. Donnez son prénom, son nom, son âge et son pays de provenance.</p>
       <div className="fo-profiles">
         {!offset && <ProfileCard person={profileExample} correction/>}
         {rows.map((person,i)=><ProfileCard key={i} person={person} number={offset+i+1} correction={correction}/>)}
@@ -69,20 +69,34 @@ export function CountryLine({card,number,correction}:{card:Country,number?:numbe
   </section>
 }
 
-export function ProfileCard({person,number,correction}:{person:OriginProfile,number?:number,correction:boolean}) {
-  const {name,image,card,subject}=person
-  const nationality=subject==='Elle' ? card.female : card.male
-  const answers=[subject+' s’appelle '+name+'.',subject+' vient '+card.origin+'.',subject+' est '+nationality+'.']
+export function ProfileCard({person,number,correction,self=false,formal=false}:{
+  person:OriginProfile,number?:number,correction:boolean,self?:boolean,formal?:boolean
+}) {
+  const {name,surname,age,image,card,subject}=person
+  const answers=self ? [
+    formal?'Bonjour, comment allez-vous ?':'Salut, comment ça va ?',
+    'Je m’appelle '+name+' '+surname+'.',
+    'Je viens '+card.origin+'.',
+    'Je suis '+(subject==='Elle'?card.female:card.male)+'.',
+  ] : [
+    subject+' s’appelle '+name+' '+surname+'.',
+    subject+' a '+age+(age===1?' an.':' ans.'),
+    subject+' vient '+card.origin+'.',
+  ]
+  return <WritingCard {...{image,name,surname,number,correction,answers}}
+    details={[['Pays de provenance',card.country],self ? ['Registre',formal?'Formel':'Informel'] : ['Âge',age+(age===1?' an':' ans')]]}/>
+}
+
+export function WritingCard({image,name,surname,number,correction,answers,details}:{
+  image:string,name:string,surname:string,number?:number,correction:boolean,answers:string[],details:[string,string][]
+}) {
   return <section data-model={!number || undefined}>
     <div className="fo-information">
       <img src={image} alt={'Portrait de '+name}/>
       <div>
-        {!number && <b className="fle-num">Exemple</b>}
-        <dl>
-          <dt>Prénom</dt><dd>{name}</dd>
-          <dt>Pays de provenance</dt><dd>{card.country}</dd>
-          <dt>Nationalité</dt><dd>{nationality}</dd>
-        </dl>
+        <b className="fle-num">{number ? number+'.' : 'Exemple'}</b>
+        <dl>{[['Prénom',name],['Nom de famille',surname],...details].map(([label,value])=>
+          <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
       </div>
     </div>
     <div className="fo-answers">

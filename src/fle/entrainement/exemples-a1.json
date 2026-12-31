@@ -1,4 +1,8 @@
 {
+  "un vendeur": ["Un ~ travaille dans ce magasin."],
+  "un mécanicien": ["Un ~ répare ma voiture."],
+  "un chauffeur": ["Un ~ attend devant la gare."],
+  "un boulanger": ["Un ~ vend du pain."],
   "aller en cours": ["Je prends le bus pour ~."],
   "beige": ["Mon pantalon est ~ comme le sable clair."],
   "blanc": ["Son manteau est ~ comme la neige."],

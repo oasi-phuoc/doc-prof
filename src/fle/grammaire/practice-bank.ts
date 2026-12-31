@@ -45,10 +45,21 @@ export function countryPractice(draw:number,n?:number) {
     (card,[word])=>prompts.find(c=>c.word===word) ?? card)
 }
 export function profilePractice(draw:number,n?:number) {
-  return series('origin-portrait',profileRows(draw),originRange(n,'portrait').value,
-    ['Prénom',{label:'Pays de provenance',choices:countries.map(c=>c.country)}],
-    row=>[row.name,row.card.country],
-    (row,[name,country])=>({...row,name,card:countries.find(c=>c.country===country) ?? row.card}))
+  const seriesForProfiles=series('origin-portrait',profileRows(draw),originRange(n,'portrait').value,
+    ['Prénom',{label:'Pays de provenance',choices:countries.map(c=>c.country)},'Nom de famille','Âge'],
+    row=>[row.name,row.card.country,row.surname,String(row.age)],
+    (row,[name,country,surname,age])=>({...row,name,surname,age:Number(age),card:countries.find(c=>c.country===country) ?? row.card}),
+    1,values=>/^(?:[1-9]\d?|1[01]\d|120)$/.test(values[3])?undefined:'Indiquez l’âge en années, de 1 à 120.')
+  // Les anciennes corrections ne contiennent que le prénom et le pays.
+  return {...seriesForProfiles,select(saved?:Parameters<typeof seriesForProfiles.select>[0]) {
+    if (!saved?.edits) return seriesForProfiles.select(saved)
+    const edits={...saved.edits}
+    seriesForProfiles.pool.values.forEach((row,i)=>{
+      const edit=edits[i]
+      if (edit?.values?.length===2) edits[i]={...edit,values:[...edit.values,...row.slice(2)]}
+    })
+    return seriesForProfiles.select({...saved,edits})
+  }}
 }
 
 export function verbs(format:EtreFormat,draw:number,jobs:boolean,n?:number) {

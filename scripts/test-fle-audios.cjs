@@ -23,9 +23,10 @@ const catalog = new Map(require('../src/audio-catalog/catalog.generated.json').e
 const current = new Set([...Object.values(voices.clips),...Object.values(announcements.clips)].map(clip => clip.src))
 const publicFile = src => root + '/public' + src
 
-// Seules ces cartes de la nouvelle liste A1.2 sont en attente d’une prise de voix.
+// Seules ces nouvelles cartes A1.1 et A1.2 sont en attente d’une prise de voix.
 // Toute autre piste manquante, y compris sur une ancienne carte, reste une erreur.
-const pendingFamily = new Map([
+const pendingWords = new Map([
+  ['metiers', ['un vendeur','un chauffeur']],
   ['a1-l02', ['les petits-enfants']],
   ['etatCivil', ['le mari','l’épouse','le divorce','un petit ami / une petite amie']],
   ['parente', ['le beau-frère','la belle-sœur','le beau-père','le gendre',
@@ -46,7 +47,7 @@ for (const level of ['A1','A2']) test(level+' · unicité des mots, des pistes e
         assert.ok(!words.has(key),level+' · '+unit+' · '+word)
         words.add(key)
         if (!audio) {
-          assert.ok(pendingFamily.get(unit)?.includes(word),unit+' · '+word)
+          assert.ok(pendingWords.get(unit)?.includes(word),unit+' · '+word)
           assert.equal(audioSelection(unit,[{word}]),undefined)
           continue
         }

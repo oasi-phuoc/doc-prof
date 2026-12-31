@@ -18,16 +18,24 @@
   align-items:center;
 }
 .fle-activity .fo-country img { width:19mm; height:12mm; object-fit:contain; }
+.fo-rules { display:grid; grid-template-columns:1fr 1fr; gap:1.5mm 6mm; }
+.fo-profiles { gap:5mm; padding-block:1.5mm; }
 .fo-profiles > section {
-  padding:3mm 5mm;
+  padding:3mm 4mm;
   border:1px solid #bbb;
   border-radius:2mm;
 }
 .fo-countries > [data-model], .fo-profiles > [data-model] { background:#f5f2f8; }
-.fo-information { display:flex; align-items:center; gap:6mm; }
+.fo-information { display:flex; align-items:center; gap:4mm; }
+.fo-information > div { flex:1; display:flex; gap:2mm; }
+.fo-information .fle-num { font-size:11pt; }
 .fle-activity .fo-information img { flex:none; width:27mm; height:27mm; object-fit:contain; border-radius:1.5mm; }
-.fo-information dl { display:grid; grid-template-columns:auto 1fr; gap:1mm 6mm; margin:0; }
-.fo-information dd { margin:0; font-weight:600; }
+.fo-information dl { flex:1; display:grid; grid-template-columns:1fr 1fr; gap:1.5mm 4mm; margin:0; }
+.fo-information dt { font-size:10.5pt; }
+.fo-information dd { margin:0; font-weight:600; font-size:13pt; }
 .fo-answers { margin-top:2mm; }
-.fo-answers > div { display:grid; grid-template-columns:9mm 1fr; align-items:end; }
+.fo-answers > div { display:grid; grid-template-columns:8mm 1fr; align-items:end; line-height:1.3; }
 .fo-answers .fle-line, .fo-countries .fle-line { display:flex; align-items:end; }
+.fo-profiles .fo-answers .fle-line { min-height:9mm; height:auto; }
+.fo-profiles.fo-self .fo-answers .fle-line { min-height:8mm; }
+.fo-profiles.fo-self { font-size:13pt; }

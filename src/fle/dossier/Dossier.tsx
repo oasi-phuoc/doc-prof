@@ -1,6 +1,8 @@
 import { notions } from '../theorie'
 import { NotionPage } from '../theorie/NotionPage'
 import { AnswerBox } from '@/fle/AnswerBox'
+import { AccordsA1 } from '../grammaire/AccordsA1'
+import { accordRange } from '../grammaire/accords-a1'
 import { Origine } from '../grammaire/OriginePage'
 import { EtreExercise } from '../grammaire/EtreExercise'
 import { GreetingListening } from '../GreetingListening'
@@ -95,6 +97,12 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   if(part==='theorie' && face.notion) {
     const page=notions(unit,face.notion).find(n=>n.id===face.notion)
     if(page) return frame(<NotionPage page={page}/>)
+  }
+  const accord=options.accordA1 ?? face.accordA1
+  if (accord) {
+    const {value}=accordRange(accord,options.practiceQuantity)
+    return frame(<AccordsA1 mode={accord} jobs={unit==='metiers'} words={words} seed={draw ?? options.group ?? 0}
+      batch={face.grammarBatch ?? {offset:0,length:value,total:value}} correction={correction}/>)
   }
   if (options.origin) return frame(<Origine practice={options.practice} mode={options.origin} seed={draw ?? 0} batch={face.grammarBatch} correction={correction}/>)
   if (options.etre) return frame(<EtreExercise practice={options.practice} jobs={unit==='metiers'} batch={face.grammarBatch} format={options.etre} correction={correction}

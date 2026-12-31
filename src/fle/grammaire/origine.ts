@@ -33,31 +33,33 @@ export function countryRows(seed:number) {
   return rows
 }
 
-// Les portraits viennent des cartes de rôle FLE. La carte
-// d’observation, sans prénom, illustre l’exemple de Fatima.
-function profile(file:string,name:string,subject:'Il'|'Elle',country:string) {
-  return {name,subject,image:'/lib/images/fle/fide/'+file+'.webp',card:countries.find(c=>c.country===country)!}
+// L’âge reste attaché à l’image, y compris après un nouveau tirage.
+function profile(file:string,name:string,surname:string,age:number,subject:'Il'|'Elle',country:string) {
+  const image='/lib/images/'+(file.includes('/') ? file : 'fle/fide/'+file)+'.webp'
+  return {name,surname,age,subject,image,card:countries.find(c=>c.country===country)!}
 }
 export type OriginProfile=ReturnType<typeof profile>
-export const profileExample=profile('agesport-c','Fatima','Elle','Maroc')
+const family='grammaire/fle/famille/'
+export const profileExample=profile('agesport-c','Fatima','Amrani',26,'Elle','Maroc')
 const profiles=[
-  profile('binomes-b','Sam','Il','France'),
-  profile('carte-a','Inès','Elle','Suisse'),
-  profile('cartecours-a','Sara','Elle','Syrie'),
-  profile('agesport-a','Léo','Il','Belgique'),
-  profile('retrait-a','Malik','Il','Sénégal'),
-  profile('cafe-b','Paul','Il','Canada'),
-  profile('retrait-b','Maya','Elle','Liban'),
-  profile('agesport-b','Luiza','Elle','Brésil'),
-  profile('interprete-a','Luca','Il','Italie'),
-  profile('interprete-b','Eva','Elle','Allemagne'),
-  profile('attestation-a','Dina','Elle','Érythrée'),
-  profile('portraits-b','Marc','Il','Autriche'),
+  profile('binomes-b','Sam','Morel',34,'Il','France'),
+  profile('carte-a','Inès','Berger',53,'Elle','Suisse'),
+  profile('cartecours-a','Sara','Haddad',24,'Elle','Syrie'),
+  profile(family+'enfant','Tom','Leroy',8,'Il','Belgique'),
+  profile('retrait-a','Malik','Fall',37,'Il','Sénégal'),
+  profile(family+'jean','Jean','Gagnon',72,'Il','Canada'),
+  profile('retrait-b','Maya','Karam',55,'Elle','Liban'),
+  profile(family+'rosa','Rosa','Silva',68,'Elle','Brésil'),
+  profile('interprete-a','Luca','Rossi',58,'Il','Italie'),
+  profile('interprete-b','Eva','Klein',29,'Elle','Allemagne'),
+  profile(family+'mila','Dina','Tesfay',20,'Elle','Érythrée'),
+  profile('portraits-b','Marc','Huber',36,'Il','Autriche'),
 ]
 export function profileRows(seed:number) {
   const rows=shuffle(createRng(seed),profiles)
-  // Même une courte série doit permettre de travailler « il » et « elle ».
-  const other=rows.findIndex(r=>r.subject!==rows[0].subject && r.card.form!==rows[0].card.form)
+  const group=(age:number)=>age<18 ? 0 : age<30 ? 1 : age<60 ? 2 : 3
+  const other=rows.findIndex(r=>r.subject!==rows[0].subject && r.card.form!==rows[0].card.form &&
+    group(r.age)!==group(rows[0].age))
   if (other>1) rows.splice(1,0,...rows.splice(other,1))
   return rows
 }

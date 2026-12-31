@@ -1,3 +1,4 @@
+import { accordRange, paired } from '../grammaire/accords-a1'
 import { originRange } from '../grammaire/origine'
 import { lexiconOrder } from './worksheet'
 import { GroupDownload } from '../vocabulaire/AudioGroupe'
@@ -368,6 +369,13 @@ export function Reglages({ lesson, unit, options, update, peer, picker }: {
       <audio controls preload="none" src={clip.src} aria-label={'Dialogue '+(i+1)} style={{width:'100%'}}/>
     </section>)}
   </div>
+  if (options.accordA1) {
+    const {max,value}=accordRange(options.accordA1,options.practiceQuantity)
+    return <div className="fd-editor"><SelectBox label={paired(options.accordA1)?'Questions par exercice':'Nombre de questions'} value={String(value)}
+      onChange={v=>update({...options,practiceQuantity:Number(v)})}>
+      {Array.from({length:max},(_,i)=><option key={i} value={i+1}>{i+1}</option>)}
+    </SelectBox></div>
+  }
   if (options.treeReading) {
     const max=Math.min(6,treeQuestions(unit,options.words ?? vocabulary(lesson,unit),options.treeReading).length)
     return <div className="fd-editor"><SelectBox label="Nombre de questions" value={String(Math.min(max,options.practiceQuantity ?? 5))}

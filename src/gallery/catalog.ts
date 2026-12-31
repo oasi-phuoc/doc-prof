@@ -1,3 +1,4 @@
+import trades from '../fle/vocabulaire/metiers.json'
 import data from './catalog.generated.json'
 import { galleryAssetUrls } from './assets.generated'
 
@@ -12,7 +13,16 @@ export type GalleryImage = {
   bytes: number
 }
 export const normalizeSearch = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/œ/g, 'oe').replace(/[’‘]/g, "'").trim()
-export const galleryImages: GalleryImage[] = data.map(image => ({
+// Deux fichiers indépendants par métier. Les anciennes images des fiches
+// enregistrées restent dans le catalogue généré.
+const jobImages: GalleryImage[] = trades.flatMap(job => job.pictures.map(({src,bytes},index) => ({
+  id:src.slice(1), src, bytes,
+  label:index ? 'une '+job.female : 'un '+job.male,
+  themes:['Les métiers'], types:['Illustration'], collection:'FLE',
+  keywords:[job.male,job.female,job.object,'métier',index?'féminin':'masculin'].join(' '),
+})))
+const jobPaths = new Set(jobImages.map(item=>item.src))
+export const galleryImages: GalleryImage[] = [...jobImages,...data.filter(image=>!jobPaths.has('/'+image.src.replace(/^\//,'')))].map(image => ({
   ...image,
   src: galleryAssetUrls[image.id] ?? `${import.meta.env.BASE_URL}${image.src.replace(/^\//, '')}`,
 }))

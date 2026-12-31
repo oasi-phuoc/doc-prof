@@ -205,7 +205,7 @@ const {vocabulary} = get('fle/dossier/parcours')
 const {identityStories} = get('fle/entrainement/textes-identite')
 const {editDossier} = get('fle/dossier/worksheet')
 
-for (const [level,count,wordsCount] of [['a1',84,1296],['a2',55,830]]) test(level.toUpperCase()+' · lexique, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
+for (const [level,count,wordsCount] of [['a1',84,1274],['a2',55,830]]) test(level.toUpperCase()+' · lexique, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
   let n=0
   const checked = new Set()
   for (const [topic,units] of Object.entries(subthemes)) if(topic.startsWith('fle-'+level+'-')) for (const unit of units) {
@@ -215,8 +215,13 @@ for (const [level,count,wordsCount] of [['a1',84,1296],['a2',55,830]]) test(leve
     for (const card of cards) assert.equal(groups(card).join('').replaceAll(' ',''),card.label.replaceAll(' ',''),card.label)
     const sequence=menu.items.filter(i=>i.options?.training?.sequence===level)
     const grammar=menu.items.filter(i=>i.options?.training?.subject==='grammaire')
-    assert.equal(new Set(grammar.map(i=>i.stage)).size,unit==='identite'?1:['metiers','nationalites'].includes(unit)?1:10,unit)
-    assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),unit==='identite'?[2,4,1,3,7]:Array.from({length:16},(_,i)=>i+1),unit)
+    if (unit==='nationalites'||unit==='metiers') {
+      assert.equal(grammar.length,0,unit)
+      assert.equal(menu.items.filter(i=>i.options?.accordA1).length,unit==='metiers'?9:7,unit)
+    } else {
+      assert.equal(new Set(grammar.map(i=>i.stage)).size,unit==='identite'?1:10,unit)
+      assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),unit==='identite'?[2,4,1,3,7]:Array.from({length:16},(_,i)=>i+1),unit)
+    }
     const formats=menu.items.filter(i=>i.options?.training?.subject==='vocabulaire')
     assert.equal(new Set(formats.map(i=>i.id)).size,formats.length,unit)
     if (level==='a2') assert.ok(formats.length>=40 && formats.length<=46,unit+" · "+formats.length)
@@ -228,7 +233,7 @@ for (const [level,count,wordsCount] of [['a1',84,1296],['a2',55,830]]) test(leve
     const pages=generate(sequence)
     const ids=pages.flatMap(p=>[p,...p.extraBlocks??[]]).flatMap(p=>p.fleDossier.training.ids)
     assert.deepEqual(ids,[5,3,17,7,9,11,21,22,27,28,29,33,34,31,32,49,36,38,48,40,50]
-      .filter(id=>a1Batches(cards,id).length),unit)
+      .filter(id=>a1Batches(cards,id).length && !(unit==='metiers'&&[27,28,29,31,32,33,34].includes(id))),unit)
     for(const [id,amount] of [[5,15],[3,15],[17,6],[7,10],[9,12],[11,10],[21,6],[22,6],[48,10],[36,10],[38,7],[40,4]]) {
       const available=unit==='portrait' && id===17 ? 3 : unit==='dateInvitation' && [21,22].includes(id) ? 5 : cards.length
       assert.equal(a1Batches(cards,id).flat().length,Math.min(amount,available),unit+' · '+id)
@@ -845,8 +850,8 @@ test('FLE · le titre du texte, les images et le corrigé suivent le choix du te
 test('Grammaire · les 16 formats dépassent leur quantité initiale et gardent le même tirage sur une feuille',()=>{
   const {grammarRange}=get('fle/grammaire/questions')
   const {trainingCases}=get('fle/entrainement/Grammaire')
-  const {activity,generate}=setup('fle-a1-l01','nationalites')
-  const bank=situationBanks.get('nationalites')
+  const {activity,generate}=setup('fle-a1-l03','a1-l03')
+  const bank=situationBanks.get('a1-l03')
   const units=Object.values(subthemes).flat()
   for(const unit of units) for(let id=1;id<=16;id++) {
     const {max,value}=grammarRange(unit,id)

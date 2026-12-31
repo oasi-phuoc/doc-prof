@@ -6,7 +6,7 @@ type Comparison = [before:ReactNode,after:ReactNode]
 
 export function Scene({src,alt,children}:{src:string,alt:string,children:ReactNode}) {
   return <div className="fd-note fg-scene">
-    <img src={src.endsWith('.webp') ? src : src+'.webp'} alt={alt}/>
+    <img src={/\.(?:webp|png)$/.test(src) ? src : src+'.webp'} alt={alt}/>
     <div>{children}</div>
   </div>
 }

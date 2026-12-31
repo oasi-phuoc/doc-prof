@@ -1,3 +1,4 @@
+import { accordMenu, accordTitle, type AccordMode } from '../grammaire/accords-a1'
 import { contextTitle } from '../grammaire/contextes'
 import { notions } from '../theorie'
 import { appearance, character, feminine, positions } from '../vocabulaire/description'
@@ -14,7 +15,6 @@ import { lessonBank } from '../enchante/bank'
 import { isThemePage, themeActivity, themeFor } from '../vocabulaire/themes'
 import { audioMot } from '../vocabulaire/voix'
 import { illustrated } from '../vocabulaire/cartes'
-import { classList } from '../vocabulaire/identite'
 import vocabularyBanks from './banques.json'
 import type { Course } from '@/grammaire/theory/fle/course'
 import { familyUnit, isFamilyPage, statuses, portrait } from '../vocabulaire/famille'
@@ -35,6 +35,7 @@ export const parts = {
 }
 export type Part = keyof typeof parts
 export type Options = {
+  accordA1?: AccordMode
   grammarNotion?:Notion
   treeReading?:TreeReading
   context?: string
@@ -59,15 +60,15 @@ export type Options = {
   lexiconGroup?: number, group?: number, step?: Step, draw?: number, draws?: Record<string, number>,
   training?: Training, view?: 'explanation' | 'lexique' | 'match' | 'practice' | 'application' | 'map',
 }
-export type Step = { tree?:boolean, notion?:string, vocabularyBatch?: import('../grammaire/questions').GrammarBatch, verb?: boolean, grammarBatch?: import('../grammaire/questions').GrammarBatch, cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
+export type Step = { accordA1?:AccordMode, tree?:boolean, notion?:string, vocabularyBatch?: import('../grammaire/questions').GrammarBatch, verb?: boolean, grammarBatch?: import('../grammaire/questions').GrammarBatch, cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
 export type Face = Step & { unit: string, options: Options }
 
 export const originLabels = {
-  theorie:'Je viens de, du ou d’',
+  theorie:'Théorie · Dire sa provenance',
   choix:'Choisir entre de, du et d’',
   trou:'Compléter avec de, du ou d’',
   pays:'Transformer le nom du pays en phrase',
-  portrait:'Présenter une personne en trois phrases',
+  portrait:'Présenter une personne',
 }
 
 export function stepTitle(step: Step & {options?:Options,unit?:string}) {
@@ -85,6 +86,8 @@ export function stepTitle(step: Step & {options?:Options,unit?:string}) {
   }
   if (step.options?.context) return contextTitle(step.options.context) ?? parts.grammaire
   if (step.notion && step.unit) return notions(step.unit,step.notion).find(n=>n.id===step.notion)?.title ?? parts.theorie
+  const accord = step.options?.accordA1 ?? step.accordA1
+  if (accord) return accordTitle(accord,step.unit)
   if (step.options?.origin) return originLabels[step.options.origin]
   if (step.options?.etre) return verbLabel(step.options.etre,step.unit)
   if (step.options?.greeting) return greetingPages.find(([key])=>key===step.options!.greeting)![1]
@@ -210,10 +213,7 @@ function coreWords(lesson: Course, unit: string): Word[] {
   const theme = themeFor(unit)
   if (theme) return theme.cards.slice(0, 6)
   const bank = lessonBank('fle-' + lesson.id, unit === 'nationalites' || unit === 'metiers' ? unit : undefined)!
-  if (unit === 'metiers') return classList.map(p => ({
-    word: p.job, image: p.picture, note: p.action,
-    audio: p.audio,
-  }))
+  if (unit === 'metiers') return vocabularyBanks.metiers.slice(0,6)
   if (unit === 'nationalites') return wordBank(lesson,unit).slice(0,6)
   if (unit === 'portrait') return [
     { word:'les cheveux', image:'/lib/images/vocabulaire/corps/cheveux.webp', audio:'/lib/audio/vocabulaire/objets/cheveux.mp3' },
@@ -313,9 +313,11 @@ export function plan(lesson: Course, unit: string, options: Options): Step[] {
     }
     if (options.part === 'all' && (unit === 'nationalites' || unit === 'metiers') &&
         (part === 'theorie' || part === 'grammaire')) {
-      // Les deux passages produisent chacun la règle puis sa mise en pratique.
-      const verb = part === 'theorie'
-      return (['theorie','grammaire'] as const).map(part => ({part, index:0, count:1, verb}))
+      if (part==='grammaire') return [
+        {part:'theorie' as const,index:0,count:1},
+        ...accordMenu(unit).map(({mode}):Step=>({part:'grammaire',accordA1:mode,index:0,count:1})),
+      ]
+      return (['theorie','grammaire'] as const).map(part => ({part, index:0, count:1, verb:true}))
     }
     if (part === 'lexique' && unit === 'nationalites') return [
       {part,index:0,count:1,map:true},

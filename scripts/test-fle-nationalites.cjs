@@ -51,7 +51,8 @@ assert.ok(choices.initial.has('map'))
 for (const list of [words,words.slice(7)]) {
   const [map,lexicon]=select([{id:'map'},{id:'lexique'}],{...national.base,fleVocabulary:{unit:menu.unit,words:list}}).flatMap(faces)
   assert.ok(map.map && !lexicon.map)
-  assert.equal(stepTitle(map),'Je viens de, du ou d’')
+  assert.equal(stepTitle(map),'Théorie · Dire sa provenance')
+  assert.doesNotMatch(render(map),/gare|Un lieu garde/)
   assert.match(render(map),/Je viens <b>du<\/b> Liechtenstein/)
   assert.equal(render(lexicon).match(/<figure/g).length,list.length)
 }
@@ -168,15 +169,16 @@ for(const mode of ['pays','portrait']) {
   } else {
     assert.equal(max,12)
     assert.equal(value,2)
-    assert.match(sheet,/Elle s’appelle Fatima\./)
+    assert.match(sheet,/Elle s’appelle Fatima Amrani\./)
     assert.match(sheet,/Elle vient du Maroc\./)
-    assert.match(sheet,/Elle est marocaine\./)
+    assert.match(sheet,/Elle a 26 ans\./)
+    assert.doesNotMatch(key,/Nationalité|Elle est marocaine/)
     assert.equal(sheet.match(/s’appelle/g).length,1)
     assert.equal(key.match(/s’appelle/g).length,max+1)
     assert.match(key,/Il vient d’Italie\./)
-    assert.match(key,/Il est italien\./)
+    assert.match(key,/Il a 58 ans\./)
     assert.match(key,/Elle vient de Suisse\./)
-    assert.match(key,/Elle est suisse\./)
+    assert.match(key,/Elle a 53 ans\./)
     for(let seed=0;seed<40;seed++) {
       const [a,b]=profileRows(seed)
       assert.notEqual(a.subject,b.subject)
@@ -185,9 +187,83 @@ for(const mode of ['pays','portrait']) {
     const index=bank.values.findIndex(v=>v[0]==='Inès')
     const practice={key:bank.key,ids:[index],edits:{[index]:{values:['Aïcha','Portugal']}}}
     const edited=render({...face,options:{...face.options,practice},grammarBatch:{offset:0,length:1,total:1}},true)
-    assert.match(edited,/Elle s’appelle Aïcha\./)
+    assert.match(edited,/Elle s’appelle Aïcha Berger\./)
     assert.match(edited,/Elle vient du Portugal\./)
-    assert.match(edited,/Elle est portugaise\./)
+    assert.doesNotMatch(edited,/Elle est portugaise\./)
   }
 }
 console.log('Provenance · modèles, 48 pays, 12 portraits, fiches élèves, modifications et corrigés vérifiés.')
+
+const {accordRows,changeForm}=load(root+'/src/fle/grammaire/accords-a1')
+const trades=load(root+'/src/fle/vocabulaire/metiers.json')
+const careers=lesson('metiers')
+const jobCards=vocabulary(careers.anchor.lesson,'metiers')
+assert.deepEqual(jobCards.map(c=>c.word),[
+  'un cuisinier','un serveur','un coiffeur','un livreur','un vendeur','un caissier',
+  'un mécanicien','un chauffeur','un enseignant','un employé de bureau','un boulanger',
+  'un boucher','un contrôleur','un pompier','un policier',
+])
+const pictures=trades.flatMap(t=>t.pictures.map(p=>p.src))
+assert.equal(new Set(pictures).size,30)
+assert.deepEqual(jobCards.map(c=>c.image),trades.map(t=>t.pictures[0].src))
+for(const file of pictures) assert.ok(existsSync(root+'/public'+file),file)
+for(const id of [27,28,29,31,32,33,34]) assert.ok(!careers.menu.items.some(i=>i.id==='vocabulaire-'+id))
+for(const current of [national,careers]){
+  const jobs=current===careers
+  const {menu,select,render}=current
+  const section=jobs?'Les noms de métiers':'Les adjectifs de nationalité'
+  const formats=menu.items.filter(i=>i.section===section && i.category==='Grammaire')
+  const list=['tableau','choix','fin','genre','image','portrait','ordre']
+  assert.deepEqual(formats.map(i=>i.id),['theorie',...(jobs?['articles','tableau','genre','nombre','choix','fin','image','portrait','ordre']:list).map(id=>'accord-'+id)])
+  for(const item of formats.slice(1)){
+    assert.equal(theoryFor(menu.items,item).id,'theorie')
+    const [page]=select([{id:item.id}])
+    assert.equal(selectionFor('fle-a1',page).current.id,item.id)
+    const [face]=faces(page)
+    const question=render(face),answer=render(face,true)
+    const count=face.grammarBatch.length
+    assert.notEqual(question,answer)
+    assert.doesNotMatch(question,/fd-key|is-filled|undefined|NaN|<u>/)
+    assert.doesNotMatch(answer,/undefined|NaN/)
+    const mode=item.options.accordA1
+    if(mode==='tableau'){
+      assert.equal((question.match(/fle-answer-box/g)||[]).length,count*4)
+      assert.equal((answer.match(/is-filled/g)||[]).length,count*2)
+    }
+    if(mode==='choix'){
+      assert.equal((answer.match(/<u>/g)||[]).length,count)
+      assert.doesNotMatch(question,/→|fle-line/)
+    }
+    if(['genre','nombre','articles'].includes(mode)){
+      assert.equal(count,6)
+      assert.equal((question.match(/fa-transform/g)||[]).length,12)
+      const [short]=faces(select([{id:item.id,quantity:5}])[0])
+      assert.equal((render(short).match(/fa-transform/g)||[]).length,10)
+    }
+    if(mode==='image') assert.equal((question.match(/<img /g)||[]).length,count)
+    if(mode==='portrait'){
+      assert.equal((question.match(/class="fle-line"/g)||[]).length,(jobs?3:4)*count)
+      if(jobs) assert.match(answer,/Objet/)
+      else {
+        assert.match(answer,/Bonjour, comment allez-vous/)
+        assert.match(answer,/Salut, comment ça va/)
+        assert.match(answer,/Je viens /)
+        assert.match(answer,/Je suis /)
+      }
+    }
+    if(mode==='ordre')assert.match(question,/phrase-order-block/)
+  }
+  for(let seed=1;seed<=50;seed++){
+    const pool=jobs?jobCards:words
+    const rows=accordRows(jobs,pool,'choix',seed,9)
+    assert.equal(new Set(rows.map(r=>r.form)).size,4)
+    for(const r of rows){
+      assert.equal(r.stem+r.ending+r.tail,r.answer)
+      assert.equal(new Set(r.choices).size,3)
+      assert.ok(r.choices.includes(r.answer))
+      assert.ok(pool.some(c=>c.word===r.word))
+      assert.deepEqual(changeForm(r,'genre',0,false),changeForm(r,'genre',0,true).reverse())
+    }
+  }
+}
+console.log('Faire connaissance · les 30 portraits et les exercices d’accord sont vérifiés.')

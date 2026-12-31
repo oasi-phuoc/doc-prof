@@ -59,7 +59,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
   const labels={...parts,...oralLabels,...speakingLabels,PO:banks.PO2.length?speakingLabels.PO:parts.PO}
   const defaultCounts = {
     CO:Math.min(1,banks.CO.length), CO2:Math.min(1,banks.CO2.length), CE:Math.min(1,banks.CE.length),
-    PO:current.id==='PO2'?0:Math.min(1,banks.PO.length), PO2:current.id==='PO2'?1:0, PE:Math.min(1,banks.PE.length),
+    PO:Math.min(1,banks.PO.length), PO2:Math.min(1,banks.PO2.length), PE:Math.min(1,banks.PE.length),
   }
   const [counts,setCounts] = useState(defaultCounts)
   const [search,setSearch] = useState('')
