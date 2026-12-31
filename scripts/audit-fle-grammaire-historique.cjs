@@ -177,6 +177,8 @@ for(const [unit,id,label,next,why] of [
   ['outilsBureau','gram-ex-f7-curriculum-t','Accorder l’adjectif avec le nouveau nom','G053','Le matériel remplace les sujets généraux de l’ancienne série.'],
   ['caractere','theorie-avoir-qualite','Avoir et le nom d’une qualité','theorie-accord-qualite','Le lexique actif contient des adjectifs.'],
   ['fle-b1-l04','b1-l04-1/1','Relier deux informations avec dont','b1-l04-1/2','Dans la première version, la réponse était toujours « dont ». Contrôler aussi la suppression de « en » et des possessifs.'],
+  ['sentierA2','sentierA2/1','Prévoir une solution en randonnée','sentierA2/2','Conserver le présent après si et annoncer les décisions du groupe au futur.'],
+  ['a2-l14','a2-l14/1','Prévoir le programme sous la pluie','a2-l14/2','Adapter les activités à la météo et respecter la personne du verbe au futur.'],
   ['saladeA2','saladeA2/1','Partager le matériel du repas','saladeA2/2','Identifier le destinataire du geste sans confondre le nombre de personnes et celui des ustensiles ou des ingrédients.'],
   ['a2-l13','a2-l13/1','Inviter au club ou à une sortie','a2-l13/2','Choisir lui ou leur selon la personne ou le groupe qui reçoit la proposition.'],
   ['poterieA2','poterieA2/1','Désigner une pièce de poterie ou un outil','poterieA2/2','Observer la pièce du lexique et remplacer son nom par un pronom avant le verbe ou l’infinitif.'],

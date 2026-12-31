@@ -1,0 +1,29 @@
+import type { Situation } from '../model'
+import { Choices } from '../Choices'
+import { ordered } from '../../dossier/worksheet'
+
+type Props={unit:string,cases:Situation[],offset:number,id:number,hints:boolean,correction:boolean,draw:number}
+export function Excursions({unit,cases,offset,id,hints,correction,draw}:Props) {
+  const aide=id===4 || id===7 && hints
+  const sortie=unit==='sentierA2'
+  return <>
+    {aide && !offset && <div className="ft-model">Exemple · {sortie?
+      'Si le bateau a du retard, nous attendrons au port.':
+      'S’il pleut, tu prendras ton parapluie.'}</div>}
+    {cases.map((c,i)=>{
+      const [condition,projet]=c.gap.split(', ')
+      const [debut,fin]=projet.split('…')
+      const choix=ordered([c.answer,c.wrong,c.other],draw+offset+i)
+      return <div className={sortie?'ft-pair':'ft-reception'} data-case={c.id} key={c.id}>
+        <div><b className="fle-num">{offset+i+1}.</b> <b>{condition},</b></div>
+        {aide && <Choices words={choix} balanced/>}
+        {id===8 ? <>
+          <div>{debut}<b>{c.other}</b>{fin}</div>
+          <div className="fle-line">{correction && <b className="fd-key">{c.full}</b>}</div>
+          {!correction && <div className="fle-line"/>}
+        </> : <div>{debut}<span className="fle-blank">{correction && <b className="fd-key">{c.answer}</b>}</span>{fin} ({c.hint})</div>}
+        {correction && <div>{c.reason}</div>}
+      </div>
+    })}
+  </>
+}

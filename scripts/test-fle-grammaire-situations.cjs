@@ -204,7 +204,7 @@ test('Les fiches courtes gardent leurs anciennes sélections et renouvellent les
     for (const exercise of ['text','write']) {
       const page = { exerciseType:'fle-'+id+'-'+exercise }
       const draw = generateFle(page,35).items[0].flePage.encounter
-      assert.equal(draw.selection.grammarRevision,['a1-l11-2','a1-l12-1','a1-l19-2'].includes(id) || ['fle-a1-l10','fle-a1-l17','fle-a1-l21','fle-a1-l22','fle-a1-l24','fle-a2-l01','fle-a2-l02','fle-a2-l03','fle-a2-l04','fle-a2-l05','fle-a2-l06','fle-a2-l07','fle-a2-l08','fle-a2-l09','fle-a2-l10','fle-a2-l11','fle-a2-l12','fle-a2-l13','fle-a2-l18','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
+      assert.equal(draw.selection.grammarRevision,['a1-l11-2','a1-l12-1','a1-l19-2'].includes(id) || ['fle-a1-l10','fle-a1-l17','fle-a1-l21','fle-a1-l22','fle-a1-l24','fle-a2-l01','fle-a2-l02','fle-a2-l03','fle-a2-l04','fle-a2-l05','fle-a2-l06','fle-a2-l07','fle-a2-l08','fle-a2-l09','fle-a2-l10','fle-a2-l11','fle-a2-l12','fle-a2-l13','fle-a2-l14','fle-a2-l18','fle-a2-l20'].includes(draw.topic) ? 2 : 1)
       for (const row of draw.selection.rows) {
         assert.ok(!taken.has(row))
         taken.add(row)
@@ -821,7 +821,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   const {stepTitle}=get('dossier/parcours')
   const {exerciseTitle}=get('entrainement/titles')
   let count=0
-  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2','reportageA2','a2-l05','piqueNiqueA2','a2-l06','preparatifsA2','a2-l08','venteLivresA2','a2-l09','collecteA2','a2-l10','menuVegetarienA2','a2-l11','poterieA2','a2-l12','saladeA2','a2-l13']) {
+  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2','reportageA2','a2-l05','piqueNiqueA2','a2-l06','preparatifsA2','a2-l08','venteLivresA2','a2-l09','collecteA2','a2-l10','menuVegetarienA2','a2-l11','poterieA2','a2-l12','saladeA2','a2-l13','sentierA2','a2-l14']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
     for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
@@ -847,7 +847,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,218)
+  assert.equal(count,226)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{
@@ -1904,5 +1904,27 @@ test('Destinataires · le pronom dépend de la personne et non du nombre d’obj
     assert.equal(formes.size,2)
     assert.ok(cases.some(c=>c.answer==='lui' && / (mes|les|deux|trois) /.test(c.full)),unit)
     assert.ok(cases.some(c=>c.answer==='leur' && / (le|la|une|un) /.test(c.full)),unit)
+  })
+})
+
+test('Vacances · au présent après si, au futur dans la conséquence, y compris après élision',()=>{
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  for(const unit of ['sentierA2','a2-l14']) verifierAteliersA2(unit,[1,27,48],(c,panel,id)=>{
+    assert.ok(panel.includes(c.gap.split(', ')[0]),c.id)
+    if(id===8) assert.ok(panel.includes('<b>'+c.other+'</b>'),c.id)
+    else assert.ok(panel.includes('('+c.hint+')'),c.id)
+  },cases=>{
+    for(const c of cases) {
+      assert.match(c.full,/^(S’il |Si )/,c.id)
+      assert.doesNotMatch(c.full,/^Si il|, je [aéiou]/,c.id)
+      const suite=c.gap.split(', ')[1]
+      const sujet=suite.split('…')[0].trim()
+      const fin=/^(ils |elles |les |mes )/.test(suite)?'ont':({je:'ai','j’':'ai',tu:'as',nous:'ons',vous:'ez'})[sujet] || 'a'
+      assert.ok(c.answer.endsWith('r'+fin),c.id)
+      assert.equal(c.wrong,c.hint)
+      assert.ok(grammarTokens(c.full,c.id).some(t=>t.category==='verbe' && t.text===c.answer),c.id)
+    }
+    assert.ok(cases.some(c=>c.full.startsWith('S’il ')))
+    assert.ok(cases.some(c=>c.full.includes(', j’')))
   })
 })

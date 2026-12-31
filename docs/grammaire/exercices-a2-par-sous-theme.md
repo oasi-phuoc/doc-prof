@@ -607,9 +607,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Exprimer une condition avec si et une conséquence au futur · 50 situations
 
-- G11 · Si la route est longue, tu • remplir ta gourde. (**Mettez la deuxième action au futur simple.**) → Si la route est longue, tu rempliras ta gourde.
-- G12 · Si les marches sont hautes, elle • donner la main au petit. (**Mettez la deuxième action au futur simple.**) → Si les marches sont hautes, elle donnera la main au petit.
-- G14 · **Si le groupe est en avance, je • proposer un détour. Que se passera-t-il ? Annoncez le projet. Commencez par si.** → Si le groupe est en avance, je proposerai un détour.
+- G04 · **Décider du trajet selon la situation** · Lisez la condition. Choisissez la forme du futur pour la suite du trajet.
+- G07 · **Prévoir une solution pendant la randonnée** · Gardez la condition au présent et conjuguez la décision au futur simple.
+- G08 · **Vérifier les décisions du groupe** · Corrigez le futur en gras puis recopiez toute la phrase en commençant par si.
+- G16 · **Préparer le trajet sans modèle** · Écrivez au futur simple le verbe de la décision.
+- G11 · Si le camping accepte les vélos, je • venir avec ma bicyclette. (**Gardez la condition au présent et mettez le projet au futur simple.**) → Si le camping accepte les vélos, je viendrai avec ma bicyclette.
+- G12 · Si la randonnée passe près de la ferme, nous • acheter du fromage pour le repas. (**Gardez la condition au présent et mettez le projet au futur simple.**) → Si la randonnée passe près de la ferme, nous achèterons du fromage pour le repas.
+- G14 · **Si la visite finit à midi, je • rejoindre le groupe au restaurant. Quelle décision prendrez-vous ? Écrivez la condition et la décision en une seule phrase.** → Si la visite finit à midi, je rejoindrai le groupe au restaurant.
 
 ### Vacances sous la pluie
 
@@ -617,9 +621,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Prévoir une autre activité selon la météo · 50 situations
 
-- G11 · Si le car ne passe plus, tu • attendre mon appel. (**Mettez la deuxième action au futur simple.**) → Si le car ne passe plus, tu attendras mon appel.
-- G12 · Si le soleil sort, je • faire sécher les sacs. (**Mettez la deuxième action au futur simple.**) → Si le soleil sort, je ferai sécher les sacs.
-- G14 · **Si le jardin est fermé, on • découvrir les serres. Que se passera-t-il ? Annoncez le projet. Commencez par si.** → Si le jardin est fermé, on découvrira les serres.
+- G04 · **Adapter les vacances à la météo** · Regardez les conditions météo et choisissez le verbe qui annonce la décision.
+- G07 · **Prévoir une autre activité** · Mettez la deuxième action au futur simple. Le verbe après si reste au présent.
+- G08 · **Corriger les projets en cas de pluie** · Accordez le verbe en gras avec le sujet du projet. Réécrivez la phrase complète.
+- G16 · **Annoncer son programme selon le temps** · Retrouvez le futur simple du projet sans liste de réponses.
+- G11 · Si un avis de tempête apparaît, le capitaine • prévenir les passagers. (**Gardez la condition au présent et mettez le projet au futur simple.**) → Si un avis de tempête apparaît, le capitaine préviendra les passagers.
+- G12 · S’il neige en montagne, mes cousins • louer des raquettes. (**Gardez la condition au présent et mettez le projet au futur simple.**) → S’il neige en montagne, mes cousins loueront des raquettes.
+- G14 · **Si la pluie devient plus forte, vous • entrer dans le café voisin. Quelle décision prendrez-vous ? Écrivez la condition et la décision en une seule phrase.** → Si la pluie devient plus forte, vous entrerez dans le café voisin.
 
 ## A2.15
 

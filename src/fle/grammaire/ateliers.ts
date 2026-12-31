@@ -2,6 +2,18 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  sentierA2:{
+    4:['Décider du trajet selon la situation','Lisez la condition. Choisissez la forme du futur pour la suite du trajet.'],
+    7:['Prévoir une solution pendant la randonnée','Gardez la condition au présent et conjuguez la décision au futur simple.'],
+    8:['Vérifier les décisions du groupe','Corrigez le futur en gras puis recopiez toute la phrase en commençant par si.'],
+    16:['Préparer le trajet sans modèle','Écrivez au futur simple le verbe de la décision.'],
+  },
+  'a2-l14':{
+    4:['Adapter les vacances à la météo','Regardez les conditions météo et choisissez le verbe qui annonce la décision.'],
+    7:['Prévoir une autre activité','Mettez la deuxième action au futur simple. Le verbe après si reste au présent.'],
+    8:['Corriger les projets en cas de pluie','Accordez le verbe en gras avec le sujet du projet. Réécrivez la phrase complète.'],
+    16:['Annoncer son programme selon le temps','Retrouvez le futur simple du projet sans liste de réponses.'],
+  },
   saladeA2:{
     4:['Identifier le destinataire en cuisine','À qui va le plat ou l’outil ? Choisissez le pronom qui désigne cette personne ou ce groupe.'],
     7:['Partager le matériel du repas','Complétez avec lui ou leur. Comptez les personnes qui reçoivent quelque chose.'],
