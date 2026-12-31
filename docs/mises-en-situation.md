@@ -236,11 +236,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Établir les règles du jardin commun | Disponible |
 | | | Expliquer les horaires autorisés pour les travaux | Disponible |
 | | | Faire respecter le tri des déchets sans créer de conflit | Disponible |
-| 4. Les animaux domestiques | Adapter une consigne au destinataire | Faire garder son chat pendant les vacances | Texte prêt |
-| | | Préparer une fiche de promenade pour un chien | Texte prêt |
-| | | Faire une annonce pour retrouver un animal perdu | Texte prêt |
-| | | Demander l’autorisation d’adopter un lapin | Texte prêt |
-| | | Montrer à deux enfants comment nourrir les poissons | Texte prêt |
+| 4. Les animaux domestiques | Adapter une consigne au destinataire | Faire garder son chat pendant les vacances | Disponible |
+| | | Préparer une fiche de promenade pour un chien | Disponible |
+| | | Faire une annonce pour retrouver un animal perdu | Disponible |
+| | | Demander l’autorisation d’adopter un lapin | Disponible |
+| | | Montrer à deux enfants comment nourrir les poissons | Disponible |
 | 5. Les règles de la classe | Passer de tu à vous à l’impératif | Expliquer les règles à un nouvel élève | Texte prêt |
 | | | Rédiger la charte des téléphones en classe | Texte prêt |
 | | | Organiser le rangement en fin de cours | Texte prêt |

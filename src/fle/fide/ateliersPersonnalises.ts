@@ -7,6 +7,7 @@ import { pannes } from './pannes'
 import { immeuble } from './immeuble'
 import { qualites } from './qualites'
 import { voisinage } from './voisinage'
+import { animaux } from './animaux'
 import { buffet } from './buffet'
 import type { Twist } from './imprevus'
 import type { Workshop } from './workshop'
@@ -19,4 +20,4 @@ export type Atelier = Omit<Workshop, 'listen' | 'scenes' | 'firstClue' | 'reuse'
   events:[label:string,second:Twist,third:Twist]
 }
 
-export const ateliersPersonnalises = { ...buffet, ...adresse, ...logements, ...pieces, ...appareils, ...reparateurs, ...pannes, ...immeuble, ...qualites, ...voisinage }
+export const ateliersPersonnalises = { ...buffet, ...adresse, ...logements, ...pieces, ...appareils, ...reparateurs, ...pannes, ...immeuble, ...qualites, ...voisinage, ...animaux }
