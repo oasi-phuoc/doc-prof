@@ -18,7 +18,7 @@ const { twistsFor, selectedTwist } = load(root + '/src/fle/fide/variants')
 const checked = new Set()
 const { ateliersPersonnalises } = load(root + '/src/fle/fide/ateliersPersonnalises')
 const { localMissions } = load(root + '/src/fle/voix-provisoires')
-const reviewed = [...ready.buffet,...ready.adresse,...ready.logements,...ready['a1-l04'],...ready['a1-l05'],...ready.reparateurs,...ready.pannes,...ready['a1-l06'], ...ready.qualites, ...ready.voisinage, ...ready.animaux]
+const reviewed = [...ready.buffet,...ready.adresse,...ready.logements,...ready['a1-l04'],...ready['a1-l05'],...ready.reparateurs,...ready.pannes,...ready['a1-l06'], ...ready.qualites, ...ready.voisinage, ...ready.animaux, ...ready.vieClasse]
 assert.deepEqual(Object.keys(ateliersPersonnalises),reviewed)
 for(const id of reviewed){
   const workshop=ateliersPersonnalises[id]

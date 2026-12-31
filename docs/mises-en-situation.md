@@ -241,11 +241,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Faire une annonce pour retrouver un animal perdu | Disponible |
 | | | Demander l’autorisation d’adopter un lapin | Disponible |
 | | | Montrer à deux enfants comment nourrir les poissons | Disponible |
-| 5. Les règles de la classe | Passer de tu à vous à l’impératif | Expliquer les règles à un nouvel élève | Texte prêt |
-| | | Rédiger la charte des téléphones en classe | Texte prêt |
-| | | Organiser le rangement en fin de cours | Texte prêt |
-| | | Expliquer à un binôme comment travailler en silence | Texte prêt |
-| | | Faire entrer un retardataire sans interrompre le cours | Texte prêt |
+| 5. Les règles de la classe | Passer de tu à vous à l’impératif | Expliquer les règles à un nouvel élève | Disponible |
+| | | Rédiger la charte des téléphones en classe | Disponible |
+| | | Organiser le rangement en fin de cours | Disponible |
+| | | Expliquer à un binôme comment travailler en silence | Disponible |
+| | | Faire entrer un retardataire sans interrompre le cours | Disponible |
 
 ## A1 · L’école et l’université
 
