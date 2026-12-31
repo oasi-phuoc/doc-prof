@@ -76,3 +76,12 @@
 }
 .fle-training .ft-guichet .fle-blank { min-width:39mm; }
 .fle-training .ft-guichet .fle-line { height:auto; min-height:var(--fle-writing-space,11mm); }
+.fle-training :is(.ft-paiement,.ft-reception) {
+  display:grid; gap:2mm; margin-block:3mm; padding:2mm; break-inside:avoid;
+}
+.fle-training .ft-paiement { border-bottom:.35mm dashed var(--fle-ink); }
+.fle-training .ft-paiement > div:first-child { display:grid; grid-template-columns:8mm minmax(0,1fr); }
+.fle-training .ft-paiement > div:first-child > .fle-line { grid-column:2; }
+.fle-training .ft-reception { border:.3mm solid var(--fle-ink); border-radius:1mm; }
+.fle-training .ft-reception > div:first-child { background:color-mix(in srgb,var(--fle-ink) 7%,white); padding:1mm; }
+.fle-training :is(.ft-paiement,.ft-reception,.ft-pair) .fle-line { height:auto; min-height:var(--fle-writing-space,11mm); }

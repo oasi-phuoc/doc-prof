@@ -2,6 +2,24 @@ import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
 const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
+  achatA2:{
+    4:['Lire les étiquettes','Choisissez l’adjectif qui convient à chaque article. Recopiez-le sur le trait.'],
+    7:['Compléter les descriptions','Accordez l’adjectif avec le nom de l’article.'],
+    8:['Corriger les étiquettes du magasin','Corrigez l’adjectif en gras. Réécrivez la description.'],
+    16:['Décrire les articles sans aide','Adaptez l’adjectif au genre et au nombre de l’article.'],
+  },
+  paiementA2:{
+    4:['Choisir le mot du paiement','Lisez chaque opération. Choisissez et écrivez la forme qui convient.'],
+    7:['Préciser les opérations de caisse','Relisez le nom dans la phrase. Accordez l’adjectif du paiement.'],
+    8:['Rectifier le journal de caisse','Réécrivez chaque opération en corrigeant le mot en gras.'],
+    16:['Vérifier les paiements sans aide','Complétez les opérations. Vérifiez le genre et le nombre du nom.'],
+  },
+  livraisonA2:{
+    4:['Lire les notes de livraison','Lisez le message du livreur. Écrivez la forme correcte de l’adjectif.'],
+    7:['Décrire la réception du colis','Complétez les notes de réception. Accordez l’adjectif.'],
+    8:['Corriger les rapports de livraison','L’accord en gras est incorrect. Réécrivez la note du livreur.'],
+    16:['Compléter le rapport sans aide','Complétez le rapport en accordant le mot proposé.'],
+  },
   'a2-l04':{
     4:['Classer les notes du guichet','Lisez les notes au présent. Choisissez la forme au passé composé qui convient.'],
     7:['Raconter le passage à la commune','Transformez les verbes des notes au passé composé avec avoir.'],

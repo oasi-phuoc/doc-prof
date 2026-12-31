@@ -42,9 +42,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Décrire un article au singulier et au pluriel · 50 situations
 
-- G11 · Le rayon propose des produits. (**Ajoutez « local ». Vérifiez l’accord avec le nom.**) → Le rayon propose des produits locaux.
-- G12 · Je prends une salade. (**Ajoutez « prêtes ». Vérifiez l’accord avec le nom.**) → Je prends une salade prête.
-- G14 · **Ils retournent un colis. Mot à adapter • ouverts. Comment préciser ? Décrivez votre choix. Accordez le dernier mot.** → Ils retournent un colis ouvert.
+- G04 · **Lire les étiquettes** · Choisissez l’adjectif qui convient à chaque article. Recopiez-le sur le trait.
+- G07 · **Compléter les descriptions** · Accordez l’adjectif avec le nom de l’article.
+- G08 · **Corriger les étiquettes du magasin** · Corrigez l’adjectif en gras. Réécrivez la description.
+- G16 · **Décrire les articles sans aide** · Adaptez l’adjectif au genre et au nombre de l’article.
+- G11 · Nous désirons un meuble. (**Ajoutez « étroits » en accordant l’adjectif.**) → Nous désirons un meuble étroit.
+- G12 · Le boucher prépare des portions. (**Ajoutez « égale » en accordant l’adjectif.**) → Le boucher prépare des portions égales.
+- G14 · **La publicité annonce des tarifs. Adjectif à adapter · réduit. Quelle phrase écrivez-vous ? Indiquez la qualité de l’article dans une phrase complète.** → La publicité annonce des tarifs réduits.
 
 ### Choisir un moyen de paiement
 
@@ -52,9 +56,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Accorder les adjectifs pour parler d’argent · 50 situations
 
-- G11 · Vous supprimez des données. (**Ajoutez « privée ». Vérifiez l’accord avec le nom.**) → Vous supprimez des données privées.
-- G12 · Tu fais un versement. (**Ajoutez « uniques ». Vérifiez l’accord avec le nom.**) → Tu fais un versement unique.
-- G14 · **Elles vérifient des montants. Mot à adapter • élevé. Comment préciser ? Décrivez votre choix. Accordez le dernier mot.** → Elles vérifient des montants élevés.
+- G04 · **Choisir le mot du paiement** · Lisez chaque opération. Choisissez et écrivez la forme qui convient.
+- G07 · **Préciser les opérations de caisse** · Relisez le nom dans la phrase. Accordez l’adjectif du paiement.
+- G08 · **Rectifier le journal de caisse** · Réécrivez chaque opération en corrigeant le mot en gras.
+- G16 · **Vérifier les paiements sans aide** · Complétez les opérations. Vérifiez le genre et le nombre du nom.
+- G11 · Ma sœur préfère une application. (**Ajoutez « gratuites » en accordant l’adjectif.**) → Ma sœur préfère une application gratuite.
+- G12 · Le magasin enregistre des paiements. (**Ajoutez « différé » en accordant l’adjectif.**) → Le magasin enregistre des paiements différés.
+- G14 · **Je règle une mensualité. Adjectif à adapter · oubliées. Quelle phrase écrivez-vous ? Précisez le paiement en accordant l’adjectif dans votre phrase.** → Je règle une mensualité oubliée.
 
 ### Recevoir un colis
 
@@ -62,9 +70,13 @@ Les 16 formats G01 à G16 s’ajoutent à la fiche courte et aux exercices en co
 
 **Objectif** · Accorder les adjectifs avec le nom du colis · 50 situations
 
-- G11 · Vous ramassez des feuilles. (**Ajoutez « froissée ». Vérifiez l’accord avec le nom.**) → Vous ramassez des feuilles froissées.
-- G12 · Il transmet une photo. (**Ajoutez « récentes ». Vérifiez l’accord avec le nom.**) → Il transmet une photo récente.
-- G14 · **Nous découpons des bandes. Mot à adapter • adhésive. Comment préciser ? Décrivez votre choix. Accordez le dernier mot.** → Nous découpons des bandes adhésives.
+- G04 · **Lire les notes de livraison** · Lisez le message du livreur. Écrivez la forme correcte de l’adjectif.
+- G07 · **Décrire la réception du colis** · Complétez les notes de réception. Accordez l’adjectif.
+- G08 · **Corriger les rapports de livraison** · L’accord en gras est incorrect. Réécrivez la note du livreur.
+- G16 · **Compléter le rapport sans aide** · Complétez le rapport en accordant le mot proposé.
+- G11 · À la réception, on voit une poignée. (**Ajoutez « arrachées » en accordant l’adjectif.**) → À la réception, on voit une poignée arrachée.
+- G12 · Tu donnes un mot de passe. (**Ajoutez « secrets » en accordant l’adjectif.**) → Tu donnes un mot de passe secret.
+- G14 · **Le voisin découvre une trappe. Adjectif à adapter · bloquées. Quelle phrase écrivez-vous ? Décrivez la livraison en ajoutant l’adjectif à la phrase.** → Le voisin découvre une trappe bloquée.
 
 ### Faire réparer ou retourner un achat
 

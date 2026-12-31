@@ -821,7 +821,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   const {stepTitle}=get('dossier/parcours')
   const {exerciseTitle}=get('entrainement/titles')
   let count=0
-  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04']) {
+  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
     for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
@@ -847,7 +847,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,110)
+  assert.equal(count,122)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{
@@ -1441,6 +1441,49 @@ test('Commune · raconter 50 démarches à partir de notes, y compris dans les f
     const draw=generateFle({exerciseType:page.id,fleSelection:{grammarRevision:revision,rows}},71).items[0].flePage.encounter
     for (const row of rows) {
       assert.deepEqual(bankOf(draw).questionRow(draw,row).slice(0,2),[cases[row].prompt,cases[row].answer])
+    }
+  }
+})
+
+test('Achats, paiements et livraisons · proposer uniquement des flexions attestées, distinguer le nom et le complément',()=>{
+  const {situationBank}=get('grammaire/banks')
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  const temoins={
+    achatA2:['des ampoules blanches','un ticket de caisse froissé','des chemises neuves','des produits régionaux','des serviettes sèches'],
+    paiementA2:['des pièces de monnaie étrangères','des taxes locales','des conditions particulières','des frais administratifs'],
+    livraisonA2:['des codes postaux incomplets','des images nettes','des déclarations fausses','des envois internationaux'],
+  }
+  for(const [unit,groupes] of Object.entries(temoins)) {
+    const bank=situationBank(unit,2)
+    assert.equal(bank.revision,2)
+    assert.equal(bank.cases.length,50)
+    for(const groupe of groupes) assert.ok(bank.cases.some(c=>c.full.endsWith(groupe+'.')),groupe)
+    const accords=new Set()
+    for(const c of bank.cases) {
+      const [genre,nombre]=c.reason.split(' » est ')[1].split('.')[0].split(' ')
+      accords.add(genre+' '+nombre)
+      assert.ok(c.hint!==c.answer && c.hint!==c.wrong,c.id)
+      for(const mot of [c.answer,c.wrong,c.other,c.hint]) {
+        assert.doesNotMatch(mot,/ee(?:s)?$|aleaux$|ese$|auxs$|\s/)
+      }
+      assert.equal(grammarTokens(c.full,c.id).at(-1).category,'adjectif',c.id)
+      assert.ok(c.cue.includes(c.hint) && !c.cue.includes(c.full),c.id)
+    }
+    assert.equal(accords.size,4)
+    for(const id of [4,7,8,16]) {
+      const task={unit,id,revision:2,draw:83,chapter:{exercises:[]},quantity:50,hints:false}
+      const page=render(Grammar,task,false)
+      const key=render(Grammar,task,true)
+      assert.equal(page.includes('fd-word-choices'),id===4)
+      assert.ok(!render(Grammar,{...task,revision:1},false).includes('data-case='))
+      for(const c of bank.cases) {
+        const panel=page.split('data-case="'+c.id+'"')[1].split('data-case=')[0]
+        if(id===4) for(const mot of [c.answer,c.wrong,c.other]) assert.ok(panel.includes('>'+mot+'</span>'),c.id)
+        else assert.ok(panel.includes(id===8?'<b>'+c.wrong+'</b>':'Mot à adapter · '+c.hint),c.id)
+        assert.ok(!panel.includes(c.full),c.id)
+        assert.ok(key.includes('>'+(id===8?c.full:c.answer)+'</b>'),c.id)
+        assert.ok(key.includes(c.reason),c.id)
+      }
     }
   }
 })
