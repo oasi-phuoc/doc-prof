@@ -49,6 +49,7 @@ import { sansViande } from './lectures/a1-l11'
 import { boissons } from './lectures/boissons'
 import { marche } from './lectures/marche'
 import { pain } from './lectures/a1-l12'
+import { viennoiseries } from './lectures/viennoiseries'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -157,6 +158,7 @@ const supplements:Record<string,Support[]> = {
   boissons,
   marche,
   'a1-l12': pain,
+  viennoiseries,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)
