@@ -271,11 +271,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Vérifier combien de pages rendre | Disponible |
 | | | Demander une autre date d’examen | Disponible |
 | | | Expliquer à un camarade quelles questions refaire | Disponible |
-| 5. L’inscription et la carte d’étudiant | Choisir le mot interrogatif | Faire remplacer une carte d’élève perdue | Texte prêt |
-| | | S’inscrire à un cours du soir | Texte prêt |
-| | | Vérifier les justificatifs à apporter au guichet | Texte prêt |
-| | | Demander un tarif étudiant à la piscine | Texte prêt |
-| | | Activer l’accès à la bibliothèque avec sa carte | Texte prêt |
+| 5. L’inscription et la carte d’étudiant | Choisir le mot interrogatif | Faire remplacer une carte d’élève perdue | Disponible |
+| | | S’inscrire à un cours du soir | Disponible |
+| | | Vérifier les justificatifs à apporter au guichet | Disponible |
+| | | Demander un tarif étudiant à la piscine | Disponible |
+| | | Activer l’accès à la bibliothèque avec sa carte | Disponible |
 
 ## A1 · La journée et les habitudes
 
