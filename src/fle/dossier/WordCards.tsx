@@ -42,7 +42,7 @@ export function WordCards({ unit, range, list, words, exercise, draw, correction
         {exercise && ambiguous && w.image && <small>{prompt(libelleMot(w.word))}</small>}
         {exercise ? <figcaption>{String.fromCharCode(65+offset+i)}　{correction ?
           <b className="fd-key">{choices.indexOf(w)+1}. {libelleMot(w.word)}</b> : <span className="fle-blank"/>}</figcaption>
-          : <figcaption><div><b>{label}</b>{picture && <small className="ft-example">{picture.example}</small>}{w.feminine && <><br/>{w.feminine}</>}</div></figcaption>}
+          : <figcaption><div><b>{label}</b>{w.feminine && <><br/>{w.feminine}</>}</div></figcaption>}
       </figure>
     })}</div>
     {exercise && !compact && offset+cards.length===list.length && <section><h3>À deux</h3><p><b>Montrez</b> une image ou un indice. Votre partenaire dit le mot et l’emploie dans une phrase. <b>Changez</b> de rôle.</p></section>}

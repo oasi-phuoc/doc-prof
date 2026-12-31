@@ -35,6 +35,7 @@ export function dossierPages(base: PageConfig, lesson: Course, unit: string, set
 export function stepId(step: Step) {
   if (step.accordA1) return 'accord-'+step.accordA1
   if (step.tree) return 'lexique-tree'
+  if (step.familyRoles) return 'lexique-roles'
   if (step.notion) return step.part + '-' + step.notion
   if (step.verb) return step.part + '-verb'
   if (step.session) return step.part + '-session-' + step.session.tasks.map(t => t.id + '.' + t.batch).join('-')
@@ -99,18 +100,23 @@ export function dossierSteps(lesson: Course, unit: string, options: Options) {
   const expanded = unit==='nationalites' || unit==='metiers'
     ? source.flatMap(step=>step.part==='theorie' ? [0,1].map(index=>({...step,index,count:2})) : [step])
     : source
-  // La deuxième feuille est un repère illustré du même onglet. Les indices
-  // des lots de cartes restent stables pour les tirages et les QR déjà imprimés.
+  // L’arbre et les cartes explicatives suivent le premier lot de mots.
+  // Conserver les indices des autres lots pour les tirages et les QR imprimés.
   const steps = hasFamilyTree(unit) && (!options.view || options.view==='lexique')
     ? expanded.flatMap<Step>(step => {
-      if (step.part!=='lexique' || step.tree) return step
+      if (step.part!=='lexique' || step.tree || step.familyRoles) return step
       const extra = babyOnTree(unit, options.words)
       if (extra && step.index===1) return []
-      const count = extra ? 2 : step.count+1
-      return step.index===0 ? [{...step,count},{...step,count,index:1,tree:true}] : {...step,count}
+      const count = extra ? 3 : step.count+2
+      return step.index===0 ? [
+        {...step,count},
+        {...step,count,index:1,tree:true},
+        {...step,count,index:2,familyRoles:true},
+      ] : {...step,count}
     })
     : expanded
   // La fiche et les deux faces partagent la même configuration de PO.
+  if (options.view==='lexique' && hasFamilyTree(unit)) return steps
   if (options.training || options.view && options.step || options.poMode==='scenes') return steps
   if (!options.view) return (unit==='salutations' || oralArt(unit)) ? withRoleCards(steps) : steps
   const selected = steps.filter(s => {

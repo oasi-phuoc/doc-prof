@@ -60,7 +60,7 @@ export type Options = {
   lexiconGroup?: number, group?: number, step?: Step, draw?: number, draws?: Record<string, number>,
   training?: Training, view?: 'explanation' | 'lexique' | 'match' | 'practice' | 'application' | 'map',
 }
-export type Step = { accordA1?:AccordMode, tree?:boolean, notion?:string, vocabularyBatch?: import('../grammaire/questions').GrammarBatch, verb?: boolean, grammarBatch?: import('../grammaire/questions').GrammarBatch, cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
+export type Step = { accordA1?:AccordMode, tree?:boolean, familyRoles?:boolean, notion?:string, vocabularyBatch?: import('../grammaire/questions').GrammarBatch, verb?: boolean, grammarBatch?: import('../grammaire/questions').GrammarBatch, cardSide?: 'recto' | 'verso', session?: Session, part: Part, index: number, count: number, map?: boolean, practice?: 'words' | 'task', adapted?: boolean, application?: HomeUnit | PracticeUnit | InvitationUnit }
 export type Face = Step & { unit: string, options: Options }
 
 export const originLabels = {
@@ -72,6 +72,7 @@ export const originLabels = {
 }
 
 export function stepTitle(step: Step & {options?:Options,unit?:string}) {
+  if (step.familyRoles) return 'Vocabulaire · Les liens de famille'
   if (step.part==='lexique' && step.unit && !step.tree && step.options?.view!=='explanation' &&
       (hasFamilyTree(step.unit) || step.unit==='etatCivil')) return 'Vocabulaire · ' + chapter(step.unit)?.title
   if (step.options?.treeReading) return treeTitles[step.options.treeReading]
@@ -259,7 +260,7 @@ export function hasFamilyTree(unit:string) {
   return unit==='a1-l02' || unit==='parente'
 }
 
-// Si la seule carte en plus est le bébé, elle tient sous l’arbre des parents et des enfants.
+// La carte de Mila sur la troisième feuille accueille le bébé facultatif.
 export function babyOnTree(unit:string, words?:Word[]) {
   return unit==='a1-l02' && words?.length===wordsPerPage+1 && words.at(-1)?.word==='le bébé'
 }

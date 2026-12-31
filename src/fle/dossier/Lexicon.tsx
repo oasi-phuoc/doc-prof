@@ -5,12 +5,13 @@ import { GroupQr } from '../vocabulaire/AudioGroupe'
 import { definitionsPerPage, wordsPerPage, type Face, type Word } from './parcours'
 import { lexiconOrder, ordered } from './worksheet'
 import { babyPortrait, familyPicture, FamilyPicture } from './FamilyPictures'
-import { FamilyTree } from './FamilyTree'
+import { FamilyTree, FamilyRoles } from './FamilyTree'
 import { WordCards } from './WordCards'
 
 export function Lexicon({face,words,lexiconHeading}:{face:Face; words:Word[]; lexiconHeading?:React.ReactNode}) {
   const {unit,index,options} = face
-  if (face.tree) return <FamilyTree extended={unit==='parente'} heading={lexiconHeading} baby={babyPortrait(words)}/>
+  if (face.tree) return <FamilyTree extended={unit==='parente'} heading={lexiconHeading}/>
+  if (face.familyRoles) return <FamilyRoles extended={unit==='parente'} heading={lexiconHeading} baby={babyPortrait(words)}/>
   const recorded = words.filter(w => w.audio).length
   const {draw} = options
   const size = options.view==='explanation' && !options.step ? definitionsPerPage : wordsPerPage

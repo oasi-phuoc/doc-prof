@@ -5,25 +5,26 @@
   line-height:1.34;
 }
 .fd-family-tree .ft-diagram { color:var(--branch); margin-block:1mm; }
-.fd-family-tree .ft-generation { position:relative; height:35mm; }
+.fd-family-tree .ft-generation { position:relative; height:46mm; }
 .fd-family-tree .ft-generation figure {
-  position:absolute; transform:translateX(-50%); gap:1mm;
+  position:absolute; transform:translateX(-50%); gap:1mm; margin:0;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
   color:#14283c; white-space:nowrap;
 }
-.fd-family-tree .ft-generation img { width:20mm; height:20mm; object-fit:contain; }
+.fd-family-tree .ft-generation img { width:30mm; height:30mm; object-fit:contain; }
 .fd-family-tree .ft-generation figcaption { display:grid; line-height:1.2; }
 .fd-family-tree .ft-generation span { font-size:12pt; }
-.fd-family-tree figure[data-person="mila"] img { outline:.6mm solid var(--fle-ink); border-radius:50%; }
-.fd-family-tree figure[data-person="mila"] b { color:var(--fle-ink); }
-.fd-family-tree .ft-diagram svg { display:block; height:9mm; width:100%; margin-bottom:1mm; }
-.fd-family-tree section { padding-left:3mm; border-left:.65mm solid var(--branch); }
+.fd-family-tree figure[data-me] img { outline:.6mm solid var(--fle-ink); border-radius:50%; }
+.fd-family-tree figure[data-me] b { color:var(--fle-ink); }
+.fd-family-tree .ft-diagram svg { display:block; height:12mm; width:100%; margin-bottom:1mm; }
+.fd-family-tree.ft-overview .ft-diagram { margin-block:4mm 1mm; }
 .fle-dossier .fd-family-tree h3 { color:#1c546e; margin:0 0 .8mm; }
 .fd-family-tree .ft-baby { display:flex; align-items:center; gap:2mm; }
 .fd-family-tree .ft-baby img { width:17mm; height:12mm; object-fit:contain; }
 .fle-dossier[data-unit="etatCivil"] .fd-cards figcaption { text-wrap:balance; }
-.fd-family-tree[data-extended="true"] .ft-generation { height:32mm; }
-.fd-family-tree[data-extended="true"] .ft-generation img { height:17mm; width:17mm; }
-.fd-family-tree[data-extended="true"] .ft-generation span { font-size:11pt; }
+.ft-overview[data-extended="true"] .ft-generation { height:41mm; }
+.ft-overview[data-extended="true"] .ft-generation img { height:26mm; width:26mm; }
+.ft-overview[data-extended="true"] .ft-generation span { font-size:11pt; }
 
 .fle-dossier .fd-family-tree.ft-exercise { gap:2mm; }
 .fd-family-tree.ft-exercise .ft-generation { height:25mm; }
@@ -34,24 +35,38 @@
 .ft-exercise .ft-wordlist { border:1px solid var(--branch); padding:2mm; text-align:center; }
 .ft-exercise .ft-write { display:inline-block; min-width:38mm; padding-inline:1mm; border-bottom:1px dotted currentColor; }
 
-/* Les mêmes personnes, vues par deux membres de la famille. */
+/* Une carte = un point de vue. Les noms restent visibles autour de « Moi ». */
 .fd-family-tree .ft-voices {
-  display:grid; grid-template-columns:1fr 1fr; gap:4mm;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4mm;
 }
-.fd-family-tree .ft-voice {
-  padding:2mm 3mm; border:1px solid #9dbac6; border-radius:2mm;
+.ft-roles .ft-voice {
+  --accent:#1c546e;
+  --tint:#eaf4f9;
+  border:.3mm solid #9dbac6; border-radius:2mm;
+  font-size:12pt; line-height:1.25; break-inside:avoid;
 }
-.fd-family-tree .ft-voice:nth-child(2) { border-color:#89b7ac; }
-.fd-family-tree .ft-voice h3 {
-  display:flex; align-items:center; gap:3mm; line-height:1.16;
-  margin:-2mm -3mm 1.5mm; padding:1mm 3mm 0;
-  background:#eaf4f9; border-radius:2mm 2mm 0 0;
+.ft-roles .ft-voice:nth-child(even) {
+  --accent:#115745; --tint:#e8f5ef; border-color:#89b7ac;
 }
-.fd-family-tree .ft-voice:nth-child(2) h3 { background:#e8f5ef; color:#115745; }
-.ft-voice h3 img { width:15mm; height:15mm; }
-.ft-voice h3 small { display:block; font-weight:500; font-size:12pt; }
-.fd-family-tree .ft-voice p + p { margin-top:.6mm; }
-.fd-family-tree section p b { color:var(--fle-ink); white-space:nowrap; }
+.fle-dossier .ft-roles .ft-voice h3 {
+  display:flex; align-items:baseline; justify-content:space-between; gap:1mm;
+  font-size:14pt; line-height:1.2; color:var(--accent);
+  margin:0; padding:1.6mm 3mm;
+  background:var(--tint); border-radius:2mm 2mm 0 0;
+}
+.ft-roles .ft-voice h3 small { font-weight:500; font-size:11pt; }
+.ft-roles .ft-voice .ft-diagram { margin:2.5mm 2mm 1mm; color:var(--accent); }
+.ft-roles .ft-generation { height:17mm; }
+.ft-roles .ft-generation figure { gap:.6mm; }
+.ft-roles .ft-generation img { width:11.5mm; height:11.5mm; }
+.ft-roles .ft-generation figcaption { font-size:10.5pt; line-height:1.1; }
+.ft-roles .ft-voice figure[data-me] img { outline-color:var(--accent); }
+.ft-roles .ft-voice figure[data-me] b { color:var(--accent); }
+.ft-roles .ft-diagram svg { height:4mm; margin-bottom:1mm; }
+.ft-roles .ft-story { margin:1mm 3mm 2.5mm; padding-top:1.5mm; border-top:.25mm solid #cddbe0; }
+.ft-roles .ft-story p + p { margin-top:.5mm; }
+.ft-roles .ft-story b { color:var(--accent); white-space:nowrap; }
+.ft-roles .ft-baby img { height:9mm; width:10mm; }
 
 /* Un seul portrait par personne, y compris dans les groupes et les deux cartes de Mila à 6 ans. */
 .ft-picture {
@@ -68,10 +83,9 @@
 .ft-people:not([data-count="1"]) img { object-position:bottom; }
 .ft-people[data-count="5"] img + img { margin-left:-5%; }
 .fle-activity .ft-picture .ft-people img[data-member="petite"] { height:78%; }
-.fle-activity .ft-picture small, .fle-dossier .fd-cards .ft-example {
+.fle-activity .ft-picture small {
   display:block; color:#294861; font-size:11pt; line-height:1.22; text-align:center;
 }
-.fle-dossier .fd-cards .ft-example { text-wrap:balance; }
 .fle-dossier .fd-definitions:has(.ft-picture) { grid-auto-rows:auto; }
 .fle-dossier .fd-definitions .ft-picture { height:17mm; }
 .fle-dossier .fd-practice .ft-picture { height:26mm; width:40mm; }
