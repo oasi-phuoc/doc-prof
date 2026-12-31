@@ -38,3 +38,48 @@ for (const unit of ['portrait', 'caractere', 'descriptionLieu', 'dateInvitation'
     assert.ok(images.size >= 10, unit + ' possède seulement ' + images.size + ' illustrations')
   })
 }
+
+// Les numéros précédents identifient encore les scénarios, les sujets TCF et les réponses.
+const { extraWriting, writtenChoices, dedicatedReplies } = get('documents')
+const { initiatives } = get('documents/initiatives')
+const { writtenPractice } = get('scenarios/production-practice')
+const expressions = new Set()
+for (const [unit, start] of Object.entries({ 'a1-l11': 41, boissons: 41, marche: 40 })) {
+  test('Situation illustrée et conservation des anciens indices · ' + unit, () => {
+    const choices = writtenChoices(unit, 'PE')
+    const replies = dedicatedReplies(unit)
+    const subjects = initiatives[unit]
+    assert.equal(replies.length, 20)
+    replies.forEach((reply, i) => assert.equal(extraWriting(unit, start - replies.length + i), reply))
+    assert.equal(extraWriting(unit, 19), undefined)
+    assert.ok(subjects.length >= 10)
+    assert.equal(new Set(subjects.map(s => s.image[0])).size, subjects.length)
+    subjects.forEach((subject, i) => {
+      const scenario = start + i
+      const { image: [src, alt], row } = subject
+      assert.equal(extraWriting(unit, scenario), subject)
+      assert.deepEqual(choices[scenario], { title: row[0], genre: 'situation' })
+      assert.ok(alt && existsSync(root + '/public' + src), src)
+      for (const value of row.slice(0, 7)) {
+        assert.ok(value.trim() && !expressions.has(value), value)
+        expressions.add(value)
+      }
+      for (const advanced of [false, true]) {
+        const face = { unit, part: 'PE', options: { part: 'PE', scenario, advanced } }
+        const render = correction => renderToStaticMarkup(createElement(ScenarioPage, { face, level: 'A1', correction }))
+        const sheet = render(false)
+        const answer = render(true)
+        const model = row[advanced ? 6 : 4]
+        assert.deepEqual(writtenPractice(face).select()[0], row)
+        for (const html of [sheet, answer]) {
+          assert.ok(html.includes(src) && html.includes(alt), row[0])
+          assert.equal((html.match(/<img /g) ?? []).length, 1)
+          assert.ok(html.includes(row[advanced ? 2 : 1]), row[0])
+          assert.ok(html.replace(/<[^>]*>/g, '').includes(row[advanced ? 5 : 3]), row[0])
+        }
+        assert.ok(!sheet.includes(model) && answer.includes(model), row[0])
+        assert.ok(!answer.includes(row[advanced ? 4 : 6]), row[0])
+      }
+    })
+  })
+}

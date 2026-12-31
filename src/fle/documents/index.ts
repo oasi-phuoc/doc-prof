@@ -56,6 +56,7 @@ import { writingBank, type Ecrit } from '../ecriture/bank'
 import { readingBank } from '../lectures/bank'
 import { scenarios } from '../scenarios/scenes'
 import { correspondenceTasks } from './correspondance'
+import { initiatives } from './initiatives'
 import { homeTasks } from './maison'
 import { invitationTasks } from './invitations'
 import { timeTasks } from './temps'
@@ -164,7 +165,8 @@ const assignments:Record<string,Assignment[]>={salutations:greetings,metiers:occ
 export function dedicatedReplies(unit:string):readonly Assignment[] {
   return assignments[unit] ?? []
 }
-const additions=(unit:string)=>[...writingList(unit),...dedicatedReplies(unit)]
+// Ajouter les situations après les réponses pour préserver les indices des fiches enregistrées.
+const additions=(unit:string)=>[...writingList(unit),...dedicatedReplies(unit),...(initiatives[unit] ?? [])]
 export function extraReading(unit:string,index:number) {
   const offset=index-(readingBank(unit) ?? scenarios(unit)).length
   return offset<0 ? undefined : readingList(unit)[offset]
