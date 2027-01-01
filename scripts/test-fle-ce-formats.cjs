@@ -78,8 +78,10 @@ const firstIndex = {
   'a1-l20':44,
   musees:44,
   lieuxCulturels:44,
+  artistes:44,
 }
 const topics = {
+  artistes:/artiste|musici|chante|piano|pianiste|violon|clown|danse|peint|dessin|spectacle|acteur|actrice|comédien|photo|réalisat|orchestre|chorale|guitar|cirque|théâtre|scène|jou[eé]/iu,
   lieuxCulturels:/spectacle|théâtre|film|scène|danse|orchestre|concert|cinéma|représentation|acteur|musicien|festival|bibliothèque|entrée|galerie|centre culturel|musée|médiathèque|salle|exposition|billet|guichet/iu,
   musees:/musée|visite|exposition|guide|portrait|tableau|sculpture|mosaïque|œuvre|aquarelle|salle des|dessin/iu,
   'a1-l20':/spectacle|théâtre|film|scène|danse|orchestre|concert|cinéma|représentation|acteur|musicien|festival|pièce|opéra|bal\b|invitation|cirque|ballet|guitare|chanteuse|chanson|musique|défilé|comédie|clown|billet/iu,
