@@ -1,4 +1,4 @@
-import { vocabularyDraws, vocabularySheets } from '@/fle/entrainement/blocs'
+import { vocabularyDraws, vocabularyLayout, vocabularySheets } from '@/fle/entrainement/blocs'
 import { distributeGrammar } from '@/fle/grammaire/questions'
 import { fitFlePages, type FleMeasure } from '@/fle/pagination'
 import { numberFleActivities } from '@/fle/folio'
@@ -1889,7 +1889,7 @@ export function* worksheetBuildSteps(pages: PageConfig[], seed: number, defaultP
           measureMathRows,
         }
         // Les séances de vocabulaire sont déjà paginées, y compris les feuilles à deux exercices.
-        if (blocks.every(block=>block.items[0]?.flePage?.dossier?.options.training?.sequence)) {
+        if (vocabularyLayout(blocks)) {
           out.push(sheet)
           continuation = true
           return

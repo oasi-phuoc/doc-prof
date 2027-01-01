@@ -1,3 +1,4 @@
+import type { Options } from '../dossier/parcours'
 import type { Training } from './catalogue'
 import type { ExerciseBlock, WorksheetBlock } from '@/math/types'
 
@@ -29,8 +30,20 @@ function complementary(a?:Training,b?:Training) {
     pairedWith(a.ids[0])===b.ids[0]
 }
 
+// Les deux sens de la transformation ont chacun leur consigne et leur banque.
+function pairedPossessives(first?:Options,second?:Options) {
+  return first?.possessive==='pluriel' && second?.possessive==='singulier'
+}
+
+// Une paire assemblée garde ses deux blocs jusqu’à la mesure de la feuille.
+export function vocabularyLayout(blocks:readonly WorksheetBlock[]) {
+  const options=blocks.map(b=>b.items[0]?.flePage?.dossier?.options)
+  return options.every(o=>o?.training?.sequence) || options.length===2 && pairedPossessives(options[0],options[1])
+}
+
 export function shareVocabularyPage(first:ExerciseBlock,second:ExerciseBlock) {
-  return first.exerciseType===second.exerciseType && complementary(first.fleDossier?.training,second.fleDossier?.training)
+  return first.exerciseType===second.exerciseType && (complementary(first.fleDossier?.training,second.fleDossier?.training)
+    || pairedPossessives(first.fleDossier,second.fleDossier))
 }
 
 // La répartition des mots est commune, les réglages et les tirages restent indépendants.
@@ -39,6 +52,7 @@ export function vocabularyDraws(blocks:readonly ExerciseBlock[]) {
   for (let i=0;i+1<blocks.length;i++) {
     if (!shareVocabularyPage(blocks[i],blocks[i+1])) continue
     const left=blocks[i].fleDossier!, right=blocks[i+1].fleDossier!
+    if (!left.training || !right.training) continue
     if (left.words!==right.words && JSON.stringify(left.words)!==JSON.stringify(right.words)) continue
     for (const j of [i,i+1]) {
       const block=blocks[j], options=block.fleDossier!, training=options.training!
@@ -54,9 +68,9 @@ export function vocabularyDraws(blocks:readonly ExerciseBlock[]) {
 // Une feuille de suite peut ne contenir qu’un seul des deux exercices.
 export function vocabularySheets(blocks:WorksheetBlock[],index:number) {
   function paired(a?:WorksheetBlock,b?:WorksheetBlock) {
-    const first=a?.items[0]?.flePage?.dossier?.options.training
-    const second=b?.items[0]?.flePage?.dossier?.options.training
-    return a && b && a.exerciseType===b.exerciseType && complementary(first,second)
+    const first=a?.items[0]?.flePage?.dossier?.options
+    const second=b?.items[0]?.flePage?.dossier?.options
+    return a && b && a.exerciseType===b.exerciseType && (complementary(first?.training,second?.training) || pairedPossessives(first,second))
   }
   const current=blocks[index]
   if (paired(blocks[index-1],current)) return []

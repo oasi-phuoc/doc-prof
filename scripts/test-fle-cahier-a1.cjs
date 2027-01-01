@@ -57,11 +57,11 @@ for(const source of ['01-02','03-04','05','06-14','15-24']){
     if(ex)liste.push(ex[1])
   }
 }
-test('Le cahier A1 couvre les 24 leçons, les 86 rubriques et les 405 exercices',()=>{
+test('Le cahier A1 couvre les 24 leçons, les 86 rubriques et les 399 exercices',()=>{
   assert.equal(new Set([...programme.values()].map(t=>t.n)).size,24)
   assert.equal(rubriques.size,86)
   assert.equal(programme.size,85)
-  assert.equal([...programme.values()].flatMap(t=>t.titres).length,405)
+  assert.equal([...programme.values()].flatMap(t=>t.titres).length,399)
 })
 for(const [unit,{n,titres}] of programme){
   test('A1.'+n+' · '+unit+' · exercices du cahier dans le menu et dans le dossier',()=>{
@@ -80,7 +80,7 @@ for(const [unit,{n,titres}] of programme){
       assert.ok(theoryFor([...items,...menu.complements],ex),ex.id)
     }
     const fiches=selectedFlePages(domain,page,ids.map(id=>({id})),()=>({}))
-    assert.deepEqual(fiches.map(f=>selectionFor(domain,f).current.id),ids)
+    assert.deepEqual(fiches.flatMap(p=>[p,...(p.extraBlocks??[])]).map(f=>selectionFor(domain,f).current.id),ids)
   })
 }
 

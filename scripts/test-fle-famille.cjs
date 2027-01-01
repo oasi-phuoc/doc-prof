@@ -48,7 +48,7 @@ for (const [unit,lessons] of Object.entries(expected)) test('A1.2 · '+unit+' ·
   assert.equal(new Set(theories.map(item=>item.id)).size,lessons.length)
   assert.ok(theories.every(item=>initial.has(item.id)))
   assert.ok(!menu.items.some(item=>item.id.endsWith('-theory')))
-  const exercise = items.find(item=>item.id==='grammaire')
+  const exercise = items.find(item=>item.id===(unit==='a1-l02'?'possessif-relier':'grammaire'))
   const main = { 'a1-l02':'mon', etatCivil:'situation', parente:'prepositions' }[unit]
   assert.equal(theoryFor(items,exercise).options.step.notion,main)
 
@@ -425,7 +425,25 @@ for(const [unit,lessons] of Object.entries(expected)) {
       }
       const choices=exercises.filter(i=>i.options.possessive)
       assert.deepEqual(choices.map(i=>i.options.possessive),modes)
-      assert.equal(exercises.length,21)
+      assert.equal(exercises.length,15)
+      assert.deepEqual(modes, ['relier','choix','indices','genre','classer','pluriel','singulier','personne',
+        'remplacer','proprietaire','erreurs','tableau','repondre','demander'])
+      assert.ok(![...items,...menu.complements].some(i=>i.options?.possessive&&!modes.includes(i.options.possessive)))
+      const both=generate(choices.filter(i=>['pluriel','singulier'].includes(i.options.possessive)))
+      assert.equal(both.length,1)
+      const pages=buildWorksheets(JSON.parse(JSON.stringify(both)),37)
+      assert.equal(pages.length,1)
+      const [sheet]=get('fle/folio').numberFleActivities(pages)
+      assert.deepEqual(sheet.fleNumbering.exercises,[1,2])
+      assert.deepEqual(sheet.blocks.map(b=>b.sourceBlockIndex),[0,1])
+      const directions=sheet.blocks.map(b=>b.items[0].flePage.dossier)
+      assert.deepEqual(directions.map(f=>f.options.possessive),['pluriel','singulier'])
+      for(const [i,face] of directions.entries()){
+        assert.equal(face.grammarBatch.total,5)
+        assert.equal((render(face).match(/class="va-row"/g)??[]).length,5)
+        assert.match(render(face),new RegExp('data-format="'+(33+i)+'"'))
+        assert.doesNotMatch(render(face),/<table/)
+      }
       assert.equal(new Set(matchingSets.flat().map(r=>r.answer)).size,60)
       assert.equal(storyTitles.length,10)
       assert.equal(new Set(storyTitles.map((_,i)=>story(i).join(' '))).size,10)
@@ -445,8 +463,65 @@ for(const [unit,lessons] of Object.entries(expected)) {
         const rows=bank.select()
         assert.equal(face.grammarBatch.total,bank.pool.defaults.length,mode)
         if(!['relier','classer','tableau'].includes(mode))assert.ok(rows.length>=50,mode)
-        if(mode==='classer')assert.ok(new Set(rows.flatMap(r=>r.columns)).size>=50)
+        if(mode==='classer'){
+          const words=require('../src/fle/dossier/banques.json')['a1-l02'].slice(0,15).map(c=>c.word.replace(/^(le |la |les |l’)/,''))
+          assert.equal(bank.pool.defaults.length,15)
+          assert.match(student,/fd-word-choices fp-words/)
+          const practice={key:bank.pool.key,ids:[2,0],edits:{0:{values:['papa','Masculin singulier']}}}
+          const changed=get('fle/dossier/worksheet').redrawDossier({...face.options,draw:0,practice},13,0)
+          const refreshed=possessivePractice(mode,changed).select(changed.practice)
+          assert.deepEqual(refreshed.slice(0,2),[{prompt:'parents',answer:'tes'},{prompt:'papa',answer:'ton'}])
+          for(const [draw,forms] of [['mon','ma','mes'],['ton','ta','tes'],['son','sa','ses']].entries()){
+            const lot=possessivePractice(mode,{draw}).select()
+            assert.deepEqual(new Set(lot.map(r=>r.prompt)),new Set(words))
+            assert.deepEqual(new Set(lot.map(r=>r.answer)),new Set(forms))
+            assert.equal(lot.find(r=>r.prompt==='fils').answer,forms[0])
+            assert.equal(lot.find(r=>r.prompt==='parents').answer,forms[2])
+            assert.equal(lot.find(r=>r.prompt==='sœur').answer,forms[1])
+          }
+        }
+        if(mode==='genre')assert.match(student,/M<.*>F<.*>S<.*>P</)
+        if(mode==='remplacer'){
+          assert.match(student,/fp-columns/)
+          assert.match(student,/fp-article/)
+          assert.doesNotMatch(student,/<u>|<table/)
+        }
+        if(mode==='indices')assert.match(student,/<strong class="fp-hint">/)
+        if(mode==='personne'||mode==='remplacer')assert.match(student,/fp-example/)
+        if(mode==='erreurs'){
+          assert.doesNotMatch(student,/→|grid-template-columns/)
+          const series=get('fle/grammaire/possessifs').forms.map(f=>f.slice(1))
+          for(const row of rows){
+            const words=row.prompt.split(' '),solution=row.answer.split(' ')
+            assert.deepEqual(words.slice(0,-2),solution.slice(0,-2))
+            assert.equal(words.at(-1),solution.at(-1))
+            assert.notEqual(words.at(-2),solution.at(-2))
+            assert.ok(series.some(s=>s.includes(words.at(-2))&&s.includes(solution.at(-2))))
+          }
+          const examples=possessivePractice(mode,{draw:0}).select().slice(0,2)
+          assert.deepEqual(examples.map(e=>e.answer),['Je regarde son frère.','J’appelle notre fille.'])
+        }
+        if(mode==='proprietaire'){
+          assert.equal(new Set(rows.map(r=>r.image)).size,12)
+          assert.equal(new Set(rows.map(r=>r.prompt)).size,60)
+        }
+        if(mode==='repondre'||mode==='demander'){
+          assert.match(answer,/Réponses possibles/)
+          const questions=rows.map(r=>mode==='repondre'?r.prompt:r.answer)
+          assert.equal(new Set(questions).size,70)
+          assert.equal(new Set(questions.slice(0,6).map(q=>q.split(' ').at(-2))).size,6)
+          assert.ok(questions.slice(0,6).some(q=>q.includes(' votre ')))
+          assert.ok(questions.slice(0,6).some(q=>/ (ton|ta) /.test(q)))
+          for(const q of questions)assert.match(q,/^(Comment s’appelle|Quel âge a|D’où vient|Quelle langue parle|Quelle est la nationalité de) (ton|ta|votre) /)
+          const reverse=possessivePractice(mode==='repondre'?'demander':'repondre',face.options).select()
+          assert.deepEqual(rows.map(r=>[r.prompt,r.answer]),reverse.map(r=>[r.answer,r.prompt]))
+        }
         if(mode==='choix'){
+          assert.match(student,/fd-verb-choices fp-choices/)
+          for(const r of possessivePractice(mode,{cahierA1:true}).select()){
+            assert.equal(new Set(r.choices).size,3)
+            assert.ok(r.choices.includes(r.answer))
+          }
           assert.deepEqual(rows[0].choices,['mon','ma','mes'])
           assert.equal(rows[0].prompt,'Sur la photo, on voit … mère.')
           assert.equal(rows[0].answer,'ma')

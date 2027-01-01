@@ -8,7 +8,7 @@ Dans le PDF, choisissez une leçon dans le sommaire. Les signets donnent accès 
 
 ## Retrouver les exercices dans le générateur
 
-**A1.1 et A1.2** gardent les exercices et les fiches de théorie d’origine. Pour ajouter une variante, ouvrez **Composer la fiche → Grammaire → Exercices complémentaires**. Dans l’éditeur individuel, cherchez **En plus** sous la notion correspondante. Les compléments sont décochés sur une nouvelle fiche.
+**A1.1 et A1.2** · La [progression à jour](../refonte-a1-b1/parcours/a1-01-02.md) remplace les 21 exercices de « La famille » du PDF par 15 exercices. Le parcours actuel compte 399 modèles. Pour ajouter une variante, ouvrez **Composer la fiche → Grammaire → Exercices complémentaires**. Dans l’éditeur individuel, cherchez **En plus** sous la notion correspondante. Les compléments sont décochés sur une nouvelle fiche.
 
 **A1.3 à A1.24** suivent les 335 exercices des 79 rubriques du cahier. Les 78 sous-thèmes du générateur proposent chacun un exercice supplémentaire choisi en fonction de la notion. La rubrique « La fête » est rattachée aux invitations. Les fiches enregistrées conservent leur banque et leur corrigé.
 

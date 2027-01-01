@@ -4,11 +4,11 @@
 
 ## Parcours de référence
 
-Les sept sous-thèmes retrouvent leurs 144 entrées de grammaire dans l’ordre d’origine, théories comprises. Les deux lectures de l’arbre restent avant la théorie. Les indicateurs temporels et les prépositions ont leurs propres exercices. Les pronoms possessifs retirés restent accessibles dans les anciennes fiches.
+Le relevé d’origine compte 144 entrées. La famille propose désormais 15 exercices de grammaire et une théorie en deux feuilles. Les deux exercices sur le nombre partagent une feuille. Les deux lectures de l’arbre précèdent la théorie. Les formats retirés restent lisibles dans les anciennes fiches.
 
-Parmi les 70 modèles du [cahier A1](../../cahier-a1/Cahier-FLE-A1.pdf), 21 reprennent les titres de la série sur les déterminants possessifs. Le menu garde les entrées originales. Six variantes de cette série ont leur propre accès, dont les portraits et les questions à poser à un ami. Les 49 exercices des six autres sous-thèmes et deux fiches de théorie supplémentaires apparaissent aussi dans **Exercices complémentaires**. Ces 57 accès restent facultatifs.
+Les sept sous-thèmes couvrent 64 modèles du parcours actuel, dont 15 sur les déterminants possessifs et 49 pour les six autres sous-thèmes. Le [PDF A1 initial](../../cahier-a1/Cahier-FLE-A1.pdf) décrit encore les 21 exercices d’origine sur les possessifs.
 
-Le test `node --test scripts/test-fle-cahier-rencontres.cjs` vérifie les clés d’origine, les nouveaux supports, la réouverture après export et la conservation des questions personnalisées. Le test `scripts/test-fle-cahier-a1.cjs` contrôle aussi les liens entre les 405 modèles du cahier et les exercices proposés.
+Le test `node --test scripts/test-fle-cahier-rencontres.cjs` vérifie les clés d’origine, les nouveaux supports, la réouverture après export et la conservation des questions personnalisées. Le test `scripts/test-fle-cahier-a1.cjs` contrôle aussi les liens entre les 399 modèles du cahier et les exercices proposés.
 
 ## Comparaison avec l’ancien catalogue
 

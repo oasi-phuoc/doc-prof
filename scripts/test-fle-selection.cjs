@@ -224,7 +224,7 @@ for (const [level,count,wordsCount] of [['a1',84,1304],['a2',55,830]]) test(leve
       assert.equal(menu.items.filter(i=>i.options?.familyMode).length,17)
     } else if(unit==='a1-l02'){
       assert.deepEqual(grammar.map(i=>i.id),['grammaire-6'])
-      assert.equal(menu.items.filter(i=>i.options?.possessive).length,20)
+      assert.equal(menu.items.filter(i=>i.options?.possessive).length,14)
     } else if (unit==='a1-l03') {
       assert.equal(new Set(grammar.map(i=>i.section)).size,3,unit)
       assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[171,172,173,174,175,176,181,182,183,184,185],unit)
@@ -614,7 +614,7 @@ test('A1 et A2 · le dossier proposé commence par les objectifs puis les cartes
     const pages = generate(picks)
     const opening=pages.slice(0,5).map(p=>p.fleDossier.view ?? p.fleDossier.part)
     assert.deepEqual(opening.filter(part=>part!=='vocabulaire').slice(0,3),['objectifs','lexique','explanation'],unit)
-    assert.equal(pages.filter(p=>p.fleDossier.part==='grammaire').length,grammar.length,unit)
+    assert.equal(pages.flatMap(p=>[p,...p.extraBlocks??[]]).filter(p=>p.fleDossier.part==='grammaire').length,grammar.length,unit)
     assert.equal(pages.filter(p=>p.fleDossier.part==='theorie').length,unit==='nationalites'?3:unit==='metiers'?2:get('fle/dossier/notions').notionsFor(unit)?.length || get('fle/theorie/index').notions(unit).length || 1,unit)
     const theory=pages[pages.findIndex(p=>p.fleDossier.part==='grammaire')-1]
     assert.equal(theory.fleDossier.part,'theorie',unit)

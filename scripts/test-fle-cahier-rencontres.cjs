@@ -15,13 +15,14 @@ const {practicePool,withPractice}=get('fle/comprehension/practice-pool')
 const {rencontres}=get('fle/grammaire/a1/rencontres/modeles')
 const document=fs.readFileSync(root+'/docs/grammaire/refonte-a1-b1/parcours/a1-01-02.md','utf8')
 const titres=Array.from(document.matchAll(/^\| \*\*\d+\. ([^\n]+?)\*\*<br>/gm),m=>m[1])
-assert.equal(titres.length,70)
+assert.equal(titres.length,64)
 const domain='fle-a1'
 const saved=pages=>JSON.parse(JSON.stringify(pages))
-const faces=pages=>buildWorksheets(saved(pages),37).map(sheet=>sheet.items[0].flePage.dossier)
+const exercisesOf=pages=>pages.flatMap(p=>[p,...(p.extraBlocks??[])])
+const faces=pages=>buildWorksheets(saved(pages),37).flatMap(sheet=>sheet.blocks.map(block=>block.items[0].flePage.dossier))
 for(const [unit,first,last,n] of [
   ['salutations',1,9,2],['identite',10,15,1],['nationalites',16,23,3],['metiers',24,30,2],
-  ['a1-l02',31,51,1],['etatCivil',52,60,1],['parente',61,70,1],
+  ['a1-l02',31,45,1],['etatCivil',46,54,1],['parente',55,64,1],
 ]){
   const activity=fleTypes.find(t=>unitFor(t)===unit)
   const lesson=activity.lesson
@@ -42,7 +43,7 @@ for(const [unit,first,last,n] of [
     }
     for(const picks of [grammar,[...grammar].reverse()]){
       const pages=generate(picks)
-      assert.deepEqual(saved(pages).map(p=>selectionFor(domain,p).current.id),picks.map(i=>i.id))
+      assert.deepEqual(exercisesOf(saved(pages)).map(p=>selectionFor(domain,p).current.id),picks.map(i=>i.id))
       const list=faces(pages)
       assert.deepEqual(list.filter(f=>f.part==='grammaire').map(f=>f.session?.tasks[0]?.id??f.options.possessive),
         picks.filter(i=>i.options.part==='grammaire').map(i=>i.options.training?.ids[0]??i.options.possessive))
@@ -141,7 +142,7 @@ const references={
   'identite':'theorie grammaire grammaire-2 grammaire-4 grammaire-1 grammaire-3 grammaire-7 contexte-G003 contexte-G004',
   'nationalites':'map origine-choix origine-trou origine-pays origine-portrait fle-a1-l01-1-theory conjugaison etre-trou etre-images etre-phrase theorie accord-tableau accord-choix accord-fin accord-genre accord-image accord-portrait accord-ordre contexte-G005 contexte-G006 contexte-G007 contexte-G008',
   'metiers':'fle-a1-l01-2-theory conjugaison avoir-trou avoir-images avoir-phrase fle-a1-l01-2-verbs theorie accord-articles accord-tableau accord-genre accord-nombre accord-choix accord-fin accord-image accord-portrait accord-ordre contexte-G009 contexte-G010 contexte-G011',
-  'a1-l02':'theorie grammaire possessif-choix possessif-indices possessif-images possessif-relier possessif-classer possessif-pluriel possessif-singulier possessif-personne possessif-remplacer possessif-proprietaire possessif-erreurs possessif-voyelle possessif-texte possessif-tableau possessif-intrus possessif-genre possessif-repondre possessif-demander possessif-possession grammaire-6',
+  'a1-l02':'theorie possessif-relier possessif-choix possessif-indices possessif-genre possessif-classer possessif-pluriel possessif-singulier possessif-personne possessif-remplacer possessif-proprietaire possessif-erreurs possessif-tableau possessif-repondre possessif-demander grammaire-6',
   'etatCivil':'theorie-ton theorie-son theorie theorie-temps theorie-feminin theorie-pluriel grammaire-ton grammaire-son grammaire famille-repere famille-calendrier famille-duree famille-chronologie famille-reformuler famille-raconter grammaire-feminin grammaire-pluriel grammaire-1 grammaire-2 grammaire-3 grammaire-4 grammaire-5 grammaire-6 grammaire-7 grammaire-8 grammaire-9 grammaire-10 grammaire-11 grammaire-12 grammaire-13 grammaire-14 grammaire-15 grammaire-16 contexte-G014',
   'parente':'theorie theorie-lien theorie-presentation famille-observer famille-comparerDeux famille-choix grammaire famille-seul famille-relier famille-classer famille-comparer famille-intrus famille-doubles famille-carte famille-corriger famille-ordre famille-inverse famille-construire famille-demander famille-presenter grammaire-lien grammaire-presentation grammaire-10 grammaire-11 grammaire-15 grammaire-16',
 }
@@ -161,7 +162,7 @@ test('Les anciennes fiches et leur copie libre retrouvent leurs entrées après 
     const opened=parseFicheRecipe(saved(recipe))
     assert.ok(opened,unit)
     for(const series of [opened.pages,opened.libreSnapshot]){
-      assert.deepEqual(series.map(page=>selectionFor(domain,page).current.id),archives.map(item=>item.id),unit)
+      assert.deepEqual(exercisesOf(series).map(page=>selectionFor(domain,page).current.id),archives.map(item=>item.id),unit)
       assert.deepEqual(saved(series.map(page=>page.fleDossier)),saved(pages.map(page=>page.fleDossier)))
     }
     const sheets=buildWorksheets(opened.pages,opened.seed)

@@ -1,3 +1,4 @@
+import banks from '../dossier/banques.json'
 import { portrait } from '../vocabulaire/famille'
 import { createRng, shuffle } from '@/math/rng'
 import { series } from '../comprehension/practice'
@@ -6,28 +7,32 @@ import { families, treePortrait } from '../dossier/tree-families'
 
 export const formats = {
   phrases:['Compléter les phrases','Complétez les phrases avec le bon déterminant possessif.',12],
-  choix:['Choisir le bon déterminant','Entourez le bon déterminant possessif.',10],
+  choix:['Choisir la bonne forme','Entourez le bon déterminant possessif.',10],
   indices:['À qui ?','Complétez les phrases avec le déterminant qui correspond à l’indice.',10],
   images:['Observer les images et compléter','Observez les images et complétez les phrases.',9],
   relier:['Relier les éléments','Reliez chaque pronom personnel au groupe de mots correspondant.',6],
-  classer:['Classer les mots','Classez les mots dans la bonne colonne.',4],
-  pluriel:['Du singulier au pluriel','Mettez les groupes de mots au pluriel.',10],
-  singulier:['Du pluriel au singulier','Mettez les groupes de mots au singulier.',10],
+  classer:['Classer les mots','Classez les mots dans la bonne colonne.',15],
+  pluriel:['Du singulier au pluriel','Écrivez le groupe au pluriel.',5],
+  singulier:['Du pluriel au singulier','Écrivez le groupe au singulier.',5],
   personne:['Changer la personne','Réécrivez les phrases avec la personne indiquée.',7],
-  remplacer:['Remplacer le déterminant','Remplacez les déterminants soulignés par des déterminants possessifs correspondant au sujet.',10],
+  remplacer:['Remplacer le déterminant','Remplacez l’article par le possessif du sujet.',10],
   proprietaire:['Identifier le propriétaire','Observez les personnes et complétez les phrases.',6],
-  erreurs:['Corriger les erreurs','Trouvez et corrigez les déterminants possessifs incorrects.',10],
+  erreurs:['Corriger les erreurs','Corrigez l’accord du possessif avec le nom.',10],
   voyelle:['Devant une voyelle ou un h muet','Complétez les phrases avec mon, ma, ton, ta, son ou sa.',12],
   texte:['Compléter un texte','Complétez le texte avec les déterminants possessifs.',1],
   tableau:['Compléter le tableau','Complétez le tableau avec les déterminants possessifs.',6],
   intrus:['Barrer l’intrus','Barrez le groupe de mots incorrect.',9],
-  genre:['Identifier le genre et le nombre','Identifiez le genre et le nombre du nom, puis complétez avec mon, ma ou mes.',10],
+  genre:['Identifier le genre et le nombre','Cochez deux cases. Complétez avec mon, ma ou mes.',10],
   repondre:['Répondre aux questions','Répondez aux questions en utilisant un déterminant possessif.',6],
   demander:['Poser la question','Écrivez une question avec un déterminant possessif pour chaque réponse.',6],
   possession:['Exprimer la possession','Transformez les phrases en utilisant un déterminant possessif.',10],
 } as const
 export type Possessive = keyof typeof formats
-export const modes=Object.keys(formats) as Possessive[]
+// Les autres formats restent lisibles dans les fiches déjà enregistrées.
+export const modes:Possessive[]=[
+  'relier','choix','indices','genre','classer','pluriel','singulier','personne','remplacer',
+  'proprietaire','erreurs','tableau','repondre','demander',
+]
 export const forms=[
   ['Je','mon','ma','mes'],['Tu','ton','ta','tes'],['Il / Elle','son','sa','ses'],
   ['Nous','notre','notre','nos'],['Vous','votre','votre','vos'],['Ils / Elles','leur','leur','leurs'],
@@ -58,6 +63,10 @@ const kin=[...nouns.slice(0,36).filter(n=>!['pères','mères'].includes(n.name))
 function form(person:number,n:Noun) {
   return forms[who[person]][n.plural?3:n.female && !soundsVowel(n.name)?2:1]
 }
+// Les quinze cartes de base, sans la carte facultative « le bébé ».
+const familyNames=banks['a1-l02'].filter(c=>c.word!=='le bébé').map(({word})=>
+  noun(word.replace(/^(?:le |la |les |l’)/,''),word.startsWith('la '),word.startsWith('les ')))
+export function sortingForms(seed:number) {return forms[seed%3].slice(1)}
 function article(n:Noun) {return n.plural?'les ':soundsVowel(n.name)?'l’':n.female?'la ':'le '}
 const point=(n:Noun)=>n.plural?'Ce sont':'C’est'
 const group=(p:number,n:Noun)=>form(p,n)+' '+n.name
@@ -134,16 +143,12 @@ function withPeople(mode:Possessive,seed:number,cahier=false):Row[] {
     switch(mode){
       case 'phrases':rows.push({prompt:blank,answer:det});break
       case 'choix':{
-        if(cahier){
-          const serie=forms[who[p]]
-          const choices=who[p]<3 ? serie.slice(1) : [serie[1],serie[3]]
-          rows.push({prompt:blank,answer:det,choices})
-          break
-        }
+        // Notre, votre et leur n’ont que deux formes. Le troisième choix
+        // a toujours le mauvais nombre pour le nom, même si le sujet change.
         const choices=who[p]<3 ? forms[who[p]].slice(1)
           : [forms[who[p]][1],forms[who[p]][3],forms[who[p]===4?3:4][n.plural?1:3]]
         const prefix=['Sur la photo, on voit','Voici','Je vous présente','Voilà','On voit','Tu reconnais'][(i+1)%6]
-        const prompt=who[p]<3 ? prefix+' … '+n.name+(prefix==='Tu reconnais'?' ?':'.') : blank
+        const prompt=!cahier && who[p]<3 ? prefix+' … '+n.name+(prefix==='Tu reconnais'?' ?':'.') : blank
         rows.push({prompt,answer:det,choices})
         break
       }
@@ -155,26 +160,38 @@ function withPeople(mode:Possessive,seed:number,cahier=false):Row[] {
         break
       }
       case 'erreurs':{
-        const wrong=forms[who[p]].slice(1).filter(d=>d!==det)
-        rows.push({prompt:first+' '+wrong[i%wrong.length]+' '+n.name+'.',answer})
+        // Conserver le possesseur. Seul l’accord avec le nom est à corriger.
+        const owner=(i+3*p+2)%8
+        const right=form(owner,n)
+        const wrong=[...new Set(forms[who[owner]].slice(1))].filter(d=>d!==right)
+        rows.push({prompt:first+' '+wrong[(i+p)%wrong.length]+' '+n.name+'.',answer:first+' '+group(owner,n)+'.'})
         break
       }
     }
   }
   const unique=new Map(rows.map(r=>[[r.cue,r.prompt,r.choices?.join('/')].join('-'),r]))
   const bank=shuffle(createRng(seed),[...unique.values()])
-  if(mode==='phrases'||mode==='remplacer'||mode==='erreurs'){
+  if(mode==='phrases'||mode==='remplacer'){
     // Garder la première série assez courte pour deux colonnes, sans écarter les phrases longues de la banque.
     const first:Row[]=[]
     for(let i=0;i<formats[mode][2];i++){
       const person=[0,1,2,4,5,6,0,1,3,4,5,7][i]
       const fits=(r:Row)=>(r.prompt.startsWith(persons[person]+' ') || person===0 && r.prompt.startsWith('J’')) &&
-        r.prompt.length<=(mode==='remplacer'?20:mode==='phrases'?23:24)
+        r.prompt.length<=23
       let idx=bank.findIndex(r=>fits(r) && !first.some(other=>other.prompt.split(' ').at(-1)===r.prompt.split(' ').at(-1)))
       if(idx<0)idx=bank.findIndex(fits)
       if(idx>=0)first.push(...bank.splice(idx,1))
     }
     bank.unshift(...first)
+  }
+  if(mode==='erreurs'){
+    // Deux exemples où le sujet et le possesseur ne coïncident pas.
+    const exemples=[
+      {prompt:'Je regarde sa frère.',answer:'Je regarde son frère.'},
+      {prompt:'J’appelle nos fille.',answer:'J’appelle notre fille.'},
+    ]
+    const autres=bank.filter(r=>!exemples.some(e=>e.prompt===r.prompt))
+    return seed ? shuffle(createRng(seed+1),[...autres,...exemples]) : [...exemples,...autres]
   }
   if(mode==='choix' && cahier){
     // Couvrir les six séries et les trois accords sans déplacer les formes.
@@ -192,32 +209,43 @@ function withPeople(mode:Possessive,seed:number,cahier=false):Row[] {
   return bank
 }
 
+// Un interlocuteur fictif, tutoyé ou vouvoyé. Pour la tâche inverse,
+// une même réponse ne doit pas apparaître deux fois avec deux questions.
 function conversations(mode:Possessive,seed:number,cahier=false) {
-  const rows:Row[]=[]
-  const places=['à la maison','dans le jardin','à la gare','à Genève','à la fête']
-  function add(question:string,answer:string,info:string){
-    if(cahier){
-      const cue=mode==='repondre' ? 'Sara · '+info
-        : question.startsWith('Où')?'Demandez le lieu.':'Demandez le prénom.'
-      rows.push(mode==='repondre'?{cue,prompt:question,answer}:{cue,prompt:answer,answer:question})
-      return
+  const rng=createRng(seed)
+  const groups:Row[][]=[[],[],[],[],[]]
+  const origins=[
+    ['de Suisse','suisse','suisse','français'],['du Portugal','portugais','portugaise','portugais'],
+    ['d’Italie','italien','italienne','italien'],['d’Espagne','espagnol','espagnole','espagnol'],
+    ['de France','français','française','français'],['d’Allemagne','allemand','allemande','allemand'],
+  ]
+  const people=[
+    ['père','Marc',55],['mère','Nina',53],['frère','Léo',24],['sœur','Inès',27],
+    ['fils','Karim',12],['fille','Lina',9],['grand-père','Jean',75],['grand-mère','Rosa',72],
+    ['oncle','Paul',49],['tante','Sofia',43],['cousin','Adam',19],['cousine','Sara',21],
+    ['petit-fils','Sami',8],['petite-fille','Mila',6],
+  ] as const
+  for(const [i,[word,name,age]] of shuffle(rng,[...people]).entries()) {
+    const n=kin.find(n=>n.name===word && !n.plural)!
+    const mine=upper(group(0,n))
+    const [from,m,f,language]=origins[(seed+i)%origins.length]
+    const nationality=n.female?f:m
+    function add(k:number,ask:(your:string)=>string,reply:string,label:string,info:string){
+      const p=cahier || (i+seed)%2===0 ? 1 : 5
+      const question=ask(group(p,n))+' ?'
+      const answer=mine+' '+reply+'.'
+      if(mode==='repondre')groups[k].push({prompt:question,answer,...(cahier && {cue:'Sara · '+word+' · '+info})})
+      else groups[k].push({prompt:answer,answer:question,cue:cahier?'Demandez '+label+'.':p===1?'Tu':'Vous'})
     }
-    rows.push(mode==='repondre'?{prompt:question,answer}:{prompt:answer,answer:question})
+    add(0,y=>'Comment s’appelle '+y,'s’appelle '+name,'le prénom',name)
+    add(1,y=>'Quel âge a '+y,'a '+age+' ans','l’âge',age+' ans')
+    add(2,y=>'D’où vient '+y,'vient '+from,'le pays d’origine',from)
+    add(3,y=>'Quelle langue parle '+y,'parle '+language,'la langue',language)
+    add(4,y=>'Quelle est la nationalité de '+y,'est '+nationality,'la nationalité',nationality)
   }
-  for(const p of cahier?[1]:[1,5]){
-    const other=p===1?0:4
-    for(const [i,n] of kin.entries()){
-      if(n.name==='famille' && p===5)continue
-      const place=places[(i+p)%places.length]
-      const verb=n.plural?'sont':'est'
-      add('Où '+verb+' '+group(p,n)+' ?',upper(group(other,n))+' '+verb+' '+place+'.',n.name+' · '+place)
-      if(!n.plural && n.name!=='famille'){
-        const names=families[i%families.length]
-        add('Comment s’appelle '+group(p,n)+' ?',upper(group(other,n))+' s’appelle '+names[n.female?2:3]+'.',n.name+' · '+names[n.female?2:3])
-      }
-    }
-  }
-  return shuffle(createRng(seed),rows)
+  // Changer de proche et de question à chaque ligne, sans perdre de combinaison.
+  const topics=shuffle(rng,groups)
+  return topics.flatMap((_,i)=>people.map((_,j)=>topics[(i+j)%topics.length][j]))
 }
 
 // Une histoire complète reste sur une page. Le premier mot de phrase conserve sa majuscule.
@@ -270,26 +298,30 @@ function build(mode:Possessive,seed:number,cahier:boolean):Row[] {
     prompt,columns,answer:columns.join(' / '),wrong:(i+seed)%3,
   }))
   if(mode==='classer'){
-    const lists=['mon','ma','mes'].map(det=>shuffle(rng,nouns.filter(n=>form(0,n)===det && n.name!=='fils')))
-    return Array.from({length:Math.min(...lists.map(l=>l.length))},(_,i)=>{
-      const columns=lists.map(l=>l[i].name)
-      return {columns,prompt:columns.join(' · '),answer:columns.join(' / ')}
-    })
+    return familyNames.map(n=>({prompt:n.name,answer:form(seed%3,n)}))
   }
   if(mode==='pluriel'||mode==='singulier'){
-    const rows:Row[]=[]
-    for(let i=0;i<nouns.length;i+=2)for(const p of people){
-      const one=upper(group(p,nouns[i])),many=upper(group(p,nouns[i+1]))
-      rows.push(mode==='pluriel'?{prompt:one,answer:many}:{prompt:many,answer:one})
-    }
-    return shuffle(rng,rows)
+    // Les deux moitiés de la feuille ne se donnent pas les réponses.
+    const pairs=[pair('frère'),pair('sœur',true),pair('fils',false,'fils'),pair('fille',true),pair('enfant'),
+      pair('grand-père',false,'grands-pères'),pair('grand-mère',true,'grands-mères'),
+      pair('petit-fils',false,'petits-fils'),pair('petite-fille',true,'petites-filles'),pair('famille',true)]
+    const groups=pairs.map(([single,plural])=>shuffle(rng,people.map(p=>{
+      const one=upper(group(p,single)),many=upper(group(p,plural))
+      return mode==='pluriel'?{prompt:one,answer:many}:{prompt:many,answer:one}
+    })))
+    const selected=groups.slice(mode==='pluriel'?0:5,mode==='pluriel'?5:10)
+    return [...shuffle(rng,selected.map(g=>g.shift()!)),...shuffle(rng,groups.flat())]
   }
   if(mode==='possession')return shuffle(rng,nouns.slice(36).flatMap(n=>hints.map((hint,p)=>({
     source:upper(article(n)+n.name)+(n.plural?' sont ':' est ')+hint+'.',prompt:point(n)+' … '+n.name+'.',answer:form(p,n),
   }))))
-  if(mode==='genre')return shuffle(rng,nouns.filter(n=>!['fils','enfant','enfants'].includes(n.name)).map(n=>({
-    prompt:n.name,answer:form(0,n),gender:n.female,plural:n.plural,
-  })))
+  if(mode==='genre'){
+    const known=familyNames.filter(n=>!['fils','enfant'].includes(n.name))
+    const other=nouns.filter(n=>!['fils','enfant','enfants'].includes(n.name) && !known.some(k=>k.name===n.name))
+    return [...shuffle(rng,known),...shuffle(rng,other)].map(n=>({
+      prompt:n.name,answer:form(0,n),gender:n.female,plural:n.plural,
+    }))
+  }
   if(mode==='voyelle'){
     const words=['amie','école','adresse','histoire','habitude','armoire','écharpe','équipe','heure','invitation','image','enveloppe','sœur','mère','fille','tante','cousine','famille','grand-mère','maison','chambre','photo','valise','voiture']
     return shuffle(rng,words.flatMap(word=>[0,1,2,3].map(p=>({
@@ -319,8 +351,8 @@ export function possessivePractice(mode:Possessive,options:Options) {
     (r,[prompt,choices,answer])=>({...r,prompt,choices:choices.split('/').map(s=>s.trim()),answer}),1,([prompt,list,answer])=>{
       if(prompt.split('…').length!==2)return 'Gardez un seul signe « … » pour les choix.'
       const choix=list.split('/').map(s=>s.trim())
-      if(![2,3].includes(choix.length)||choix.some(s=>!s)||new Set(choix).size!==choix.length||!choix.includes(answer))
-        return 'Indiquez deux ou trois choix différents, dont la réponse.'
+      if(choix.length!==3||choix.some(s=>!s)||new Set(choix).size!==choix.length||!choix.includes(answer))
+        return 'Indiquez trois choix différents, dont la réponse.'
     })
   if(mode==='choix')return series(key,rows,count,['Phrase avec …','Choix 1','Choix 2','Choix 3','Réponse'],
     r=>[r.prompt,...r.choices!,r.answer],(r,v)=>({...r,prompt:v[0],choices:v.slice(1,4),answer:v[4]}),1,v=>{
@@ -329,8 +361,12 @@ export function possessivePractice(mode:Possessive,options:Options) {
     })
   if(mode==='tableau')return series(key,rows,count,['Personne','Masculin','Féminin','Pluriel'],
     r=>[r.prompt,...r.columns!],(r,[prompt,...columns])=>({...r,prompt,columns,answer:columns.join(' / ')}))
-  if(mode==='classer')return series(key,rows,count,['Masculin','Féminin','Pluriel'],
-    r=>r.columns!, (r,columns)=>({...r,columns,answer:columns.join(' / ')}))
+  if(mode==='classer'){
+    // Sauvegarder la colonne, indépendante de la série mon / ton / son du tirage.
+    const heads=sortingForms(seed),choices=['Masculin singulier','Féminin singulier','Pluriel']
+    return series('possessifs/classer/famille',rows,count,['Nom',{label:'Colonne',choices}],
+      r=>[r.prompt,choices[heads.indexOf(r.answer)]],(r,[prompt,category])=>({...r,prompt,answer:heads[choices.indexOf(category)]}))
+  }
   const fields=['Question','Réponse']
   if(mode==='intrus')return series(key,rows,count,['Groupe 1','Groupe 2','Groupe 3','Groupe 4','Forme correcte'],
     r=>[...r.choices!,r.answer],(r,v)=>({...r,choices:v.slice(0,4),answer:v[4]}))

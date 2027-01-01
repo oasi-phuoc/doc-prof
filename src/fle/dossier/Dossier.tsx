@@ -93,8 +93,8 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   const words = options.words?.length ? options.words.map(w=>illustratedCard(unit==='descriptionLieu' ? refreshPosition(w) : w)) : vocabulary(lesson, unit)
   const name = unit === 'salutations' ? 'Les salutations' : first?.title ?? lesson.title
   const key = correction && ['vocabulaire','grammaire','CO','CE','PO','PE'].includes(part)
-  function frame(content: React.ReactNode) {
-    return <article className="fle-activity fle-dossier" lang="fr" data-unit={unit} data-step={part}>
+  function frame(content: React.ReactNode, vocabularyLayout=false) {
+    return <article className={vocabularyLayout ? "fle-activity fle-dossier va-sheet" : "fle-activity fle-dossier"} lang="fr" data-unit={unit} data-step={part}>
       {!['lexique','vocabulaire','theorie','grammaire'].includes(part) && <header>
         <b>{part==='objectifs' ? 'Objectif' : parts[part]}</b>
         <span>{[key && 'Corrigé',count > 1 && (index+1)+'/'+count].filter(Boolean).join(' · ')}</span>
@@ -110,7 +110,8 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
     return frame(<FicheFamille unit={unit}/>)
   if(options.familyMode)return frame(familyExercise(options.familyMode,face,correction))
   if(options.pronoun) return frame(<PronomsPossessifs mode={options.pronoun} face={face} correction={correction}/>)
-  if(options.possessive)return frame(<Possessifs face={face} correction={correction}/>)
+  if(options.possessive)return frame(<Possessifs face={face} correction={correction}/>,
+    options.possessive==='pluriel' || options.possessive==='singulier')
   if(unit==='a1-l02' && part==='theorie' && index===1)return frame(<PossessiveReference/>)
   if(options.clockReading) return frame(<CadransHeure face={face} correction={correction}/>)
   if(options.treeReading) return frame(<TreeExercise face={face} words={words} correction={correction}/>)

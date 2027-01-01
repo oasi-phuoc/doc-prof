@@ -313,6 +313,7 @@ export function canDraw(options: Options) {
 export function redrawDossier(options: Options, seed: number, trackCount: number, target?: string, unit = '') {
   if (!canDraw(options)) return options
   if (options.context && (!options.practice || options.draw!==undefined)) return renewContext(options,seed)
+  if(options.possessive==='classer')return {...options,draw:(options.draw??0)+1}
   if(options.practice && options.scenario==null){
     if(options.practice.ids.length<2)return options
     const {ids}=options.practice

@@ -1,3 +1,4 @@
+import { vocabularyLayout } from './entrainement/blocs'
 import type { MathItem, WorksheetBlock, WorksheetPage } from '@/math/types'
 import { isFleDomain } from './domains'
 import { isFleGuide } from './folio'
@@ -187,7 +188,7 @@ export function fitFleSheet(sheet:WorksheetPage,fits:Fits):WorksheetPage[] {
   if ((!parts.some(p=>p.requested) && !grouped) || fits(sheet,0)) return [sheet]
   // Essayer d’abord de garder les deux consignes et toutes les réponses ensemble.
   // Seule la copie destinée au rendu change. Les réglages manuels restent prioritaires.
-  const paired=sheet.blocks.length===2 && sheet.blocks.every(b=>b.items[0]?.flePage?.dossier?.options.training?.sequence)
+  const paired=sheet.blocks.length===2 && vocabularyLayout(sheet.blocks)
   const face=sheet.items[0]?.flePage?.dossier
   const accord=face?.accordA1 ?? face?.options.accordA1
   if ((paired || grouped || accord && pairedAgreement(accord)) && sheet.blocks.some(b=>b.questionPaddingPx==null)) {

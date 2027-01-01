@@ -1,3 +1,4 @@
+import { vocabularyLayout } from '@/fle/entrainement/blocs'
 import { Listening, listeningCode } from '@/fle/co/Listening'
 import { listeningSet } from '@/fle/listening-set'
 import { Ecoute } from '@/fle/dossier/Ecoute'
@@ -494,7 +495,7 @@ export const WorksheetSheet = memo(function WorksheetSheet(props: WorksheetSheet
     const refreshLabel = dossier ? 'Actualiser · ' + dossierParts[dossier.part] : flePage.encounter?.exercise === 'task' ? 'Renouveler les quatre pages de la situation' : 'Renouveler la fiche'
     const vocabularyTitle = dossier?.part==='lexique' && !dossier.map && dossier.options.view!=='explanation'
     const second = blocks[1]?.items[0]?.flePage?.dossier
-    const pairedLesson = second && dossier?.options.training?.sequence && activity.lesson!=='B1' ? activity.lesson : undefined
+    const pairedLesson = second && vocabularyLayout(blocks) && activity.lesson!=='B1' ? activity.lesson : undefined
     const renderHeading = (source:number, title=number?.title) => (number || (dossier && !dossier.cardSide) || flePage.encounter) && <div className={number ? 'exercise-heading fle-heading' : 'no-print fle-toolbar'}>
         <div className="exercise-heading-title-row">
           {number && <h3>{number.exercises ? <span className="fle-exercise-no">{title}</span> : title}
