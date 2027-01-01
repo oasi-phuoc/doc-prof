@@ -313,7 +313,7 @@ export function TrainingSettings({training,words,update,label,unit,draw,picker}:
     const max = id===13 ? groups.length : groups.flat().length
     return {min,max,value:Math.min(max,training.quantity ?? max)}
   }
-  const titles = training.sequence && id===49 ? clozeTitles(unit,words.map(describe)) : undefined
+  const titles = training.sequence && id===49 ? clozeTitles(unit,words.map(describe),training.storyRevision??1) : undefined
   const quantityLabel = id===38 || id===40 ? 'Nombre de phrases' : id===48 ? 'Mots à dicter' : titles ? 'Mots à compléter' : 'Nombre de questions'
   function counter(name:string) {
     const {min,max,value} = range(id!)

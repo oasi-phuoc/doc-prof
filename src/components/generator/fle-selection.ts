@@ -35,7 +35,7 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
       (before?.scenario ?? before?.track ?? 0) % scenarioCount(unit ? unitFor(unit) || unit.topic : item.type.topic, initial.part)}),
     ...(initial.training && {training:{...initial.training,
       ...(before?.training?.subject===initial.training.subject && before.training.ids?.includes(initial.training.ids![0]) &&
-        {help:before.training.help,textIndex:before.training.textIndex,quantity:before.training.quantity,secondQuantity:before.training.secondQuantity,
+        {help:before.training.help,storyRevision:before.training.storyRevision,textIndex:before.training.textIndex,quantity:before.training.quantity,secondQuantity:before.training.secondQuantity,
           syllableColumns:before.training.syllableColumns,reconstruction:before.training.reconstruction,proposals:before.training.proposals}),
     }}),
   }

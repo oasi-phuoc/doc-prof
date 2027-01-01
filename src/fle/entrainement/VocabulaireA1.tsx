@@ -70,7 +70,7 @@ function Review({unit}:{unit:string}) {
 }
 
 export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:number,offset:number,cards:Card[],correction:boolean,draw:number,face:Face}) {
-  const {help,textIndex,quantity,reconstruction,proposals} = face.options.training!
+  const {help,textIndex,storyRevision,quantity,reconstruction,proposals} = face.options.training!
   const rows:ExerciseCard[] = cards
   const num = (i:number)=><b className="fle-num">{offset+i+1}.</b>
   const other = mix(rows,draw+171)
@@ -91,7 +91,7 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
     </div>
   })}</div>
   if (id===49) {
-    const {title,opening,transition,paragraphs,answers,ending,bank} = cloze(face.unit,cards,draw,textIndex,Math.min(face.vocabularyBatch?.total ?? quantity ?? 8,cards.length,8))
+    const {title,opening,transition,paragraphs,answers,ending,bank} = cloze(face.unit,cards,draw,textIndex,Math.min(face.vocabularyBatch?.total ?? quantity ?? 8,cards.length,8),storyRevision??1)
     if(face.options.practice){
       const chosen=storyPractice(face.unit,cards,draw,face.options.training!).select(face.options.practice).slice(0,answers.length)
       const labels=mix(chosen.map(g=>g.label),draw+319)
@@ -107,6 +107,8 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
     const end=start+(face.vocabularyBatch?.length??answers.length)
     return <div className="va-story">
       {family ? <p><b>Choisissez</b> un mot de la liste pour chaque image. Écrivez-le sans l’article.</p>
+        : storyRevision===2
+        ? <p><b>Observez</b> les images. <b>Utilisez</b> chaque mot une seule fois.{['dateInvitation','saisons'].includes(face.unit) && ' Ne répétez pas un article déjà écrit.'}</p>
         : ['descriptionLieu','portrait','caractere'].includes(face.unit)
         ? <p><b>Regardez</b> les images. <b>Complétez</b> le texte avec les mots de la liste.</p>
         : <p><b>Choisissez</b> les mots. <b>Regardez</b> les articles pour écrire le singulier ou le pluriel.</p>}

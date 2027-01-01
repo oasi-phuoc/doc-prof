@@ -51,7 +51,7 @@ export function vocabularyPractice(unit:string,cards:Card[],id:number,training:T
 }
 
 export function storyPractice(unit:string,cards:Card[],seed:number,training:Training){
-  const story=cloze(unit,cards,seed,training.textIndex,Math.min(8,cards.length))
+  const story=cloze(unit,cards,seed,training.textIndex,Math.min(8,cards.length),training.storyRevision??1)
   const rows=story.paragraphs.flat().map(g=>({...g,answer:story.answers[g.index],label:story.labels[g.index]}))
   return series(unit+'-story',rows,training.quantity??8,['Phrase avec … à compléter','Réponse','Mot proposé'],
     g=>[g.before+'…'+g.after,g.answer,g.label],(g,[q,answer,label])=>{

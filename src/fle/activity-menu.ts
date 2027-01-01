@@ -1,4 +1,5 @@
 import { ateliers, indexTheorie } from './grammaire/a1/parcours'
+import { timeThemes } from './vocabulaire/temps'
 import { clockTitles } from './vocabulaire/cadrans'
 import { formats, modes } from './grammaire/possessifs'
 import { sceneRevisionFor } from './co/scene-revision'
@@ -277,7 +278,8 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
           if (!available.has(id)) continue
           if (unit==='metiers' && [27,28,29,31,32,33,34].includes(id)) continue
           items.push({id:'vocabulaire-'+id,label:exerciseTitle('vocabulaire',id),stage,category:'Vocabulaire',section:'Exercices',type:anchor,
-            options:{part:subject,training:{...training,ids:[id]}}})
+            options:{part:subject,training:{...training,ids:[id],
+              ...(id===49 && unit in timeThemes && {storyRevision:2 as const})}}})
         }
         if (lesson.level === 'A1') continue
       }

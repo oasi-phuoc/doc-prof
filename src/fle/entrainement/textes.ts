@@ -4,6 +4,7 @@ import { describe, type Card } from './lexique'
 import { contextes } from '../scenarios/contextes'
 import { familyStory } from './textes-famille'
 import { identityStories, storyWithGaps } from './textes-identite'
+import timeTexts from './textes-temps.json'
 import descriptionTexts from './textes-description.json'
 import { familyWords } from './famille'
 import examples from './exemples-a1.json'
@@ -89,7 +90,19 @@ function classroom(unit:string,cards:Card[],seed:number,variant:number,quantity:
 }
 
 const descriptionStories=new Map(Object.entries(descriptionTexts))
-function thematicStory(unit:string,cards:Card[],variant:number,seed:number,quantity:number) {
+const timeStories=new Map(Object.entries(timeTexts))
+function thematicStory(unit:string,cards:Card[],variant:number,seed:number,quantity:number,revision:1|2) {
+  const timed=revision===2 && timeStories.get(unit)?.[variant]
+  if(timed) {
+    const [title,body,ending]=timed
+    const story=storyWithGaps([title,'',body,ending],cards,seed,quantity)
+    if(story) return story
+    // Une sélection libre peut se limiter aux cartes facultatives.
+    const lines=shuffle(createRng(seed+variant*15817),cards).slice(0,quantity).map((card,i)=>({
+      card,phrase:example(card,seed+i+variant),answer:card.bare,
+    }))
+    return {title:'Mes phrases sur le temps · '+(variant+1),opening:'',transition:'',ending:'',lines}
+  }
   if(unit==='identite') return identityStories(cards,variant,seed,quantity)
   const story=descriptionStories.get(unit)?.[variant]
   if(story) {
@@ -101,13 +114,13 @@ function thematicStory(unit:string,cards:Card[],variant:number,seed:number,quant
 
 // Lorsqu’une sélection personnalisée ne couvre pas un récit, le sélecteur
 // doit annoncer le titre du texte de remplacement réellement imprimé.
-export function clozeTitles(unit:string,cards:Card[]) {
-  return frames.map(([title],i)=>thematicStory(unit,cards,i,0,8)?.title ?? title)
+export function clozeTitles(unit:string,cards:Card[],revision:1|2=2) {
+  return frames.map(([title],i)=>thematicStory(unit,cards,i,0,8,revision)?.title ?? title)
 }
 
-export function cloze(unit:string,cards:Card[],seed:number,choice?:number,quantity=8) {
+export function cloze(unit:string,cards:Card[],seed:number,choice?:number,quantity=8,revision:1|2=2) {
   const variant = choice != null && frames[choice] ? choice : seed%frames.length
-  const story = thematicStory(unit,cards,variant,seed,quantity) || classroom(unit,cards,seed,variant,quantity)
+  const story = thematicStory(unit,cards,variant,seed,quantity,revision) || classroom(unit,cards,seed,variant,quantity)
   const {title,opening,transition,ending,lines} = story
   const gaps = lines.map(({phrase,card},index)=>{
     const [before,after] = phrase.split('~')

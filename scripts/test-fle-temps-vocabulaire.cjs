@@ -148,3 +148,55 @@ test('A1.4 · une théorie, les ateliers actifs et les cinquante situations arch
     if(unit==='heureInvitation') assert.equal(cases.filter(c=>c.answer==='Il est').length,25)
   }
 })
+
+test('A1.4 · 80 récits illustrés, sélections personnalisées et réouverture des anciennes fiches',()=>{
+  const {cloze,clozeTitles}=get('fle/entrainement/textes')
+  const texts=get('fle/entrainement/textes-temps.json')
+  const titles=new Set()
+  for(const unit of Object.keys(timeThemes)) {
+    const cards=vocabulary(lesson,unit).map(describe)
+    const used=new Set()
+    assert.equal(texts[unit].length,20)
+    assert.deepEqual(clozeTitles(unit,cards),texts[unit].map(([title])=>title))
+    for(const [i,[title,body,ending]] of texts[unit].entries()) {
+      titles.add(title)
+      const expected=[...body.matchAll(/\{([^}]+)\}/g)].map(m=>m[1])
+      assert.equal(new Set(expected).size,8,title)
+      expected.forEach(w=>used.add(w))
+      for(const size of [3,8]){
+        const t=cloze(unit,cards,107,i,size)
+        assert.equal(t.title,title)
+        assert.equal(t.ending,ending)
+        assert.equal(t.answers.length,size)
+        assert.equal(new Set(t.bank).size,size)
+        if(size===8) assert.deepEqual(t.answers,expected)
+        const filled=t.paragraphs.flat().map(({before,after,index,image})=>{
+          const card=cards.find(c=>c.bare===t.answers[index])
+          assert.equal(card.image,image)
+          assert.ok(t.bank.includes(card.label))
+          return before+t.answers[index]+after
+        }).join(' ').replace(/’ /g,'’')
+        assert.equal(filled,body.replace(/[{}]/g,''),title)
+      }
+    }
+    assert.deepEqual(used,new Set(cards.map(c=>c.bare)))
+    const custom=wordBank(lesson,unit).slice(-3).map(describe)
+    const short=cloze(unit,custom,41,3,3)
+    assert.equal(short.title,clozeTitles(unit,custom)[3])
+    assert.deepEqual(new Set(short.answers),new Set(custom.map(c=>c.bare)))
+    const type=fleTypes.find(a=>a.topic===topic && unitFor(a)===unit)
+    const [page]=selectedFlePages(domain,{...block,exerciseType:type.id},[{id:'vocabulaire-49',textIndex:3}],()=>({}))
+    const [sheet]=buildWorksheets([page],37)
+    const face=sheet.items[0].flePage.dossier
+    assert.equal(face.options.training.storyRevision,2)
+    assert.ok(render(face).includes(texts[unit][3][0]))
+    assert.doesNotMatch(render(face),/singulier ou le pluriel/)
+    assert.equal((render(face,true).match(/class="fd-key"/g)||[]).length,8)
+    const archived=JSON.parse(JSON.stringify(page))
+    delete archived.fleDossier.training.storyRevision
+    const previous=buildWorksheets([archived],37)[0].items[0].flePage.dossier
+    assert.match(render(previous),/Les bulles de la bande dessinée/)
+    assert.equal(clozeTitles(unit,cards,1)[3],'Les bulles de la bande dessinée')
+  }
+  assert.equal(titles.size,80)
+})

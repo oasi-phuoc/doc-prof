@@ -3,6 +3,8 @@ export type Training = {
   subject: Subject
   sequence?: 'a1' | 'a2'
   textIndex?: number
+  // Les fiches enregistrées sans version gardent le texte de classe initial.
+  storyRevision?: 2
   help?: 'guide' | 'progressif' | 'autonome'
   preset?: string
   ids?: number[]
