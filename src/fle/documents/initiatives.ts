@@ -14,6 +14,7 @@ import { stageEmploi } from './initiatives/stageEmploi'
 import { emploiSalaire } from './initiatives/emploiSalaire'
 import { recitsB1 } from './initiatives/recitsB1'
 import { sortiesEmploiB1 } from './initiatives/sortiesEmploiB1'
+import { vieCollectiveB1 } from './initiatives/vieCollectiveB1'
 import { transport } from './initiatives/transport'
 import { achats } from './initiatives/achats'
 
@@ -3631,4 +3632,5 @@ export const initiatives: Partial<Record<string, Assignment[]>> = {
   ...emploiSalaire,
   ...recitsB1,
   ...sortiesEmploiB1,
+  ...vieCollectiveB1,
 }
