@@ -68,6 +68,10 @@ const sharedByUnit:Record<string, readonly number[]> = {
   'a2-l10':[702],
   'menuVegetarienA2':[236,531],
   'a2-l11':[930],
+  'poterieA2':[],
+  'a2-l12':[698,821,905,906],
+  'saladeA2':[902,598,374,1263,1404,1405,1623,1812,2336,2337,2338,2339,2340],
+  'a2-l13':[562,698,720,855,856,857,905,906,894,1264,1624,1813,2341,2342,2343,2344,2345,2346,2347],
 }
 
 export function initialListeningTrack(unit:string) {
