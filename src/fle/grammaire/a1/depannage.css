@@ -1,0 +1,18 @@
+.fle-training .fgd-depannage {
+  display:grid;
+  gap:var(--fle-question-padding,25px);
+  font-size:var(--fle-body,14pt);
+  line-height:1.5;
+}
+.fle-training section:has(.fgd-depannage) > .fle-instruction { margin-bottom:var(--fle-question-padding,25px); }
+.fgd-ligne { display:grid; grid-template-columns:7mm minmax(0,1fr); break-inside:avoid; }
+.fgd-test,.fgd-deux { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3mm; align-items:center; }
+.fgd-test { grid-template-columns:43mm minmax(0,1fr); }
+.fgd-test > :first-child,.fgd-deux > span,.fgd-info,.fgd-message { background:var(--fd-soft); padding:1.2mm 2mm; }
+.fgd-test > :first-child { display:grid; justify-items:center; }
+.fle-training .fgd-test img { width:23mm; height:16mm; object-fit:contain; }
+.fgd-rond { border:.35mm solid; border-radius:50%; padding:0 1.5mm; }
+.fgd-message { border-left:.6mm solid var(--fle-ink); }
+.fle-training .ft-guichet.fgd-depannage .fle-blank { min-width:26mm; }
+.fle-training .fgd-depannage .fle-line { min-height:var(--fle-writing-space,10mm); }
+.fgd-depannage[data-atelier="253"] .fgd-deux { grid-template-columns:34mm minmax(0,1fr); }

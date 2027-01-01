@@ -91,7 +91,25 @@ const pieces:Record<number,Etape>={
   223:['Comparer deux plans','Observez les travaux. Écrivez la légende du nouveau plan avec son article.',3,18,'Une pièce peut devenir deux pièces, ou l’inverse. Vérifiez l’article et la fin du nom.'],
   224:['Décrire les travaux','Nommez les deux pièces marquées d’une croix. Écrivez une phrase avec « Je repeins ».',2,36,'Réponse possible. Gardez les deux pièces marquées et leur article. Acceptez les deux ordres.'],
 }
-const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces}
+const appareils:Record<number,Etape>={
+  231:['Tester les appareils','Lisez l’état de chaque appareil. Entourez la forme la plus précise.',3,14,'En service, je peux. Une panne après utilisation donne « je ne peux plus ». Si l’appareil n’a jamais marché, je ne peux pas.'],
+  232:['Repérer les deux verbes','Soulignez « pouvoir » conjugué. Entourez le verbe à l’infinitif.',5,50,'Le premier verbe change avec le sujet. Le deuxième verbe reste à l’infinitif.'],
+  233:['Comparer avant et après','La situation a changé. Réécrivez la phrase avec « ne … plus ».',3,50,'Placez « ne » avant « peux » et « plus » après. Gardez l’action à l’infinitif.'],
+  234:['Demander de l’aide','Lisez le message de panne. Posez une question avec « Vous pouvez » et l’aide indiquée.',3,50,'Réponse possible. Vérifiez le sujet « vous », la forme « pouvez » et l’action à l’infinitif. Acceptez aussi une formule de politesse.'],
+}
+const reparateurs:Record<number,Etape>={
+  241:['Lire le planning','Qui est attendu ? Entourez « vient » ou « viennent ».',4,50,'Avec « l’équipe », écrivez « vient » même si elle comprend deux personnes. Avec « deux personnes », écrivez « viennent ».'],
+  242:['Compléter les appels','L’accueil parle à un artisan. Complétez les deux répliques avec « venir » au présent.',3,50,'L’accueil dit « vous venez ». L’artisan parle de lui et dit « je viens ». Le second verbe reste à l’infinitif.'],
+  243:['Expliquer le déplacement','Lisez le travail demandé. Entourez le groupe à l’infinitif qui explique la visite.',3,50,'Vérifiez que le travail annoncé résout le problème. Le nom du métier seul ne donne pas la réponse.'],
+  244:['Prévenir les locataires','Écrivez qui vient, à quelle heure et pour quel travail. Utilisez « venir » suivi d’un infinitif.',3,50,'Réponse possible. Accordez « venir » avec le sujet. Gardez le travail à l’infinitif. L’heure peut aussi commencer la phrase.'],
+}
+const pannes:Record<number,Etape>={
+  251:['Classer les messages','Que faites-vous après le message ? Entourez l’expression qui convient.',3,50,'Pour fixer une visite, je prends rendez-vous. Pour écrire, je prends note. Pour envoyer une image, je prends une photo.'],
+  252:['Compléter la conversation','Passez du concierge au locataire. Complétez avec « prendre » au présent.',3,50,'Le concierge dit « vous prenez ». Une personne répond « je prends ». Pour deux personnes, elle dit « nous prenons ».'],
+  253:['Corriger le journal des appels','Deux personnes font la même démarche. Avec le nouveau sujet, écrivez la suite de la phrase.',3,50,'Je → nous prenons. Tu → vous prenez. Il ou elle → ils ou elles prennent. Gardez la même démarche.'],
+  254:['Confirmer une démarche','Répondez oui au concierge. Reprenez la demande avec « je » ou « nous » selon le rôle indiqué.',3,50,'Réponse possible. « Je prends » pour moi et « nous prenons » pour deux. Acceptez une autre formulation qui garde le bon sujet et la démarche.'],
+}
+const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes}
 export const quantites = new Map(Object.values(collections).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))
 export function debutAtelier(unit:string,id:number) {

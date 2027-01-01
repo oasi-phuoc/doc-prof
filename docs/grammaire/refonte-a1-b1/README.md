@@ -10,7 +10,7 @@ Les [fiches A1](Fiches-A1.pdf), leur [corrigé](Corrige-A1.pdf) et le [premier c
 
 Dans le générateur, choisir le niveau FLE et le sous-thème, puis **Grammaire**. Pour les objectifs numérotés, ouvrir « Grammaire en contexte » et choisir l’objectif sous « Type d’exercice ». Ouvrir **Contenu** pour régler le nombre de questions et modifier les exercices. Vérifier la fiche élève et le corrigé avant l’impression. Cette option préserve les sélections par défaut des fiches existantes.
 
-Les 191 objectifs ont chacun dix exercices corrigés. Le menu « Grammaire en contexte » en propose 172. Les 190 exercices de G012, G013 et G015 à G031 restent lisibles dans les fiches enregistrées. Pour une nouvelle fiche sur la famille, la description, le temps, les invitations, le buffet ou le logement, choisir la notion directement dans « Grammaire ». Le total comprend les deux exemples du cahier et huit situations supplémentaires par objectif. La relecture pédagogique et l’audit des banques de situations existantes restent distincts de ce décompte.
+Les 191 objectifs ont chacun dix exercices corrigés. Le menu « Grammaire en contexte » en propose 168. Les 230 exercices de G012, G013 et G015 à G035 restent lisibles dans les fiches enregistrées. Pour une nouvelle fiche sur la famille, la description, le temps, les invitations, le buffet, le logement ou le dépannage, choisir la notion directement dans « Grammaire ». Le total comprend les deux exemples du cahier et huit situations supplémentaires par objectif. La relecture pédagogique et l’audit des banques de situations existantes restent distincts de ce décompte.
 
 | Niveau | Objectifs | Nombre de banques | Exercices |
 | --- | --- | ---: | ---: |
@@ -19,7 +19,7 @@ Les 191 objectifs ont chacun dix exercices corrigés. Le menu « Grammaire en co
 | B1 | G170 à G191 | 22 | 220 |
 | **Total** | **G001 à G191** | **191** | **1 910** |
 
-Pour les objectifs G032 à G191, commencer par les cas 3 et 4 pour repérer la forme. Les cas suivants permettent de la manipuler puis de la réemployer. Les deux exemples du cahier restent en tête de liste pour conserver les fiches enregistrées.
+Pour les objectifs G036 à G191, commencer par les cas 3 et 4 pour repérer la forme. Les cas suivants permettent de la manipuler puis de la réemployer. Les deux exemples du cahier restent en tête de liste pour conserver les fiches enregistrées.
 
 | Objectifs | Situations de travail |
 | --- | --- |
@@ -61,8 +61,8 @@ Les compléments sont regroupés dans `src/fle/grammaire/contextes/variantes.ts`
 
 Dans [Acces-grammaire.csv](Acces-grammaire.csv), filtrer d’abord le niveau puis le sous-thème. « Sélecteur » indique si l’entrée est incluse par défaut, proposée dans le dossier ou uniquement dans l’éditeur individuel. La référence commune permet de retrouver les activités qui partagent les mêmes questions. Chaque ligne précise les théories associées, le lexique disponible, le point de contrôle, la décision proposée et, pour une archive, le renvoi utile.
 
-- Les 3 021 accès comprennent les 2 793 entrées hors contexte et compléments, les 172 objectifs en contexte, leurs 22 renvois dans la bibliothèque B1 et 34 compléments des parcours santé et école.
-- Les 67 ressources des sélecteurs, les 284 archives, deux séries courtes et la source associée à « Associer les formes » sont détaillées séparément.
+- Les 2 962 accès comprennent les 2 738 entrées hors contexte et compléments, les 168 objectifs en contexte, leurs 22 renvois dans la bibliothèque B1 et 34 compléments des parcours santé et école.
+- Les 63 ressources des sélecteurs, les 310 archives, deux séries courtes et la source associée à « Associer les formes » sont détaillées séparément.
 - Les 8 050 cas du registre et les 250 cas des cinq séries courtes sont des entrées sources. La fiche d’identité retient par exemple 28 phrases sur 50 après regroupement par forme et ajoute des phrases de sa propre série. Additionner les quantités ligne par ligne compterait plusieurs fois la même phrase. Les formats d’accord et les séries par notion de la famille apparaissent sur des lignes distinctes. Leurs effectifs indiquent les choix du tirage de départ. Un texte entier compte pour un choix.
 
 Le test des situations compare les formulations des 166 banques deux à deux. Il signale trois formulations communes ou plus entre les mêmes banques après retrait des mots de moins de quatre lettres. Les phrases, sources, consignes et questions sont contrôlées séparément. Un contrôle lexical ne suffit pas pour établir la diversité pédagogique.

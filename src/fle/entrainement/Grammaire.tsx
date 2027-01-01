@@ -1,3 +1,4 @@
+import { Depannage } from '../grammaire/a1/Depannage'
 import { Distribution } from '../grammaire/a1/Distribution'
 import { Vitrine as VitrineLogement } from '../grammaire/a1/Vitrine'
 import { PlanLogement } from '../grammaire/a1/PlanLogement'
@@ -126,6 +127,8 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
     return <VitrineLogement {...{id,draw,correction,batch,quantity,practice}}/>
   if (unit==='a1-l04' && id>=221 && id<=224)
     return <PlanLogement {...{id,draw,correction,batch,quantity,practice}}/>
+  if (unit==='a1-l05'&&id>=231&&id<=234 || unit==='reparateurs'&&id>=241&&id<=244 || unit==='pannes'&&id>=251&&id<=254)
+    return <Depannage {...{unit,id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='mois' && id>=141 && id<=145)
     return <AnnoncesMois {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='portrait' && id>=111 && id<=117)
