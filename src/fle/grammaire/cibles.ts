@@ -109,6 +109,8 @@ const targets:[string,string,string][]=[
 const byUnit = new Map(targets.flatMap(([units,focus,criterion])=>
   units.split(' ').map(unit=>[unit,{focus,criterion}] as const)))
 export function grammarTarget(unit:string,revision=2) {
+  if (unit==='consultation' && revision===2) return {focus:'les questions au cabinet',criterion:'Pour changer un rendez-vous, demandez un jour, une heure ou un service. Voici une demande polie. « Pouvez-vous avancer ma visite ? »'}
+  if (unit==='symptomes' && revision===2) return {focus:'être ou avoir pour décrire un symptôme',criterion:'Accordez le verbe avec le sujet. On dit « je suis malade » et « j’ai mal ».'}
   if (unit==='monCorps' && revision===2) return {focus:'la partie du corps au singulier ou au pluriel',criterion:'Le nombre détermine l’article. Bras et index ne changent pas au pluriel.'}
   if (unit==='a1-l08' && revision===2) return {focus:'l’apostrophe dans les gestes de la toilette',criterion:'Écrivez me, te, se devant une consonne et m’, t’, s’ devant une voyelle ou un h muet.'}
   if (unit==='quotidien' && revision===2) return {focus:'la fréquence des activités',criterion:'Toujours, souvent et parfois suivent le verbe. Pour zéro fois, écrivez ne ou n’ avant le verbe, puis jamais.'}

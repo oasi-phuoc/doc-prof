@@ -386,14 +386,26 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| Dire où on a mal | Choisir au, à la, à l’ ou aux | La partie du corps détermine au, à la, à l’ ou aux. | Au réveil dans la chambre • talons. Comment indiquer la douleur avec « Je » ?<br>→ Au réveil dans la chambre, j’ai mal aux talons. |
-| Déplacer un rendez-vous médical | Distinguer la personne et l’heure du rendez-vous | Avec qui demande une personne. À quelle heure demande un horaire. | Je prépare le contrôle annuel. Tu dois faire nettoyer les dents. Comment demander la personne ?<br>→ Je prépare le contrôle annuel. Avec qui faut-il faire nettoyer les dents ? |
-| Les symptômes | Choisir être ou avoir | La forme du verbe avoir correspond à la personne malade. | Les dents sensibles au froid. Que dis-tu avec « Vous » ?<br>→ Vous avez les dents sensibles au froid. |
+| Dire où on a mal | Choisir au, à la, à l’ ou aux | La partie du corps détermine au, à la, à l’ ou aux. | « J’ai mal (la poitrine) depuis une heure. » Comment préciser où se situe la douleur ?<br>→ J’ai mal à la poitrine depuis une heure. |
+| Déplacer un rendez-vous médical | Distinguer la personne et l’heure du rendez-vous | Pour changer un rendez-vous, demandez un jour, une heure ou un service. Voici une demande polie. « Pouvez-vous avancer ma visite ? » | À la fin du mois. Comment commencer la question « … vais-je recevoir la nouvelle date ? » ?<br>→ Quand vais-je recevoir la nouvelle date ? |
+| Les symptômes | Choisir être ou avoir | Accordez le verbe avec le sujet. On dit « je suis malade » et « j’ai mal ». | « Les enfants (être ou avoir) allergiques aux chats. » Comment décrire ce que ressent la personne ?<br>→ Les enfants sont allergiques aux chats. |
 | Les professionnels de santé | Choisir chez ou à selon le rendez-vous | Conservez l’article après chez devant une personne. Pour un lieu, employez au, à la, à l’ ou aux. | Le couple va • la spécialiste • pour les résultats. Comment indiquer la personne dans cette phrase ?<br>→ Le couple va chez la spécialiste pour les résultats. |
 | Les centres de soins | Nommer le lieu de soins avec au, à la, à l’ ou aux | Vérifiez l’article du lieu indiqué. Avec à, le devient au et les devient aux. On conserve la et l’. | Vous patientez • l’extérieur • pendant les travaux. Comment indiquer le lieu dans cette phrase ?<br>→ Vous patientez à l’extérieur pendant les travaux. |
 
 | Sous-thème | Activité spécifique | Consigne imprimée |
 | --- | --- | --- |
+| Dire où on a mal | G04 · Où avez-vous mal ? | Lisez la partie du corps. Choisissez les mots à écrire après « mal ». |
+| Dire où on a mal | G07 · Situer la douleur | Complétez avec au, à la, à l’ ou aux. Lisez le nom avant de choisir. |
+| Dire où on a mal | G08 · Corriger les notes du cabinet | Le groupe en gras ne convient pas. Corrigez-le et recopiez la phrase du patient. |
+| Dire où on a mal | G16 · Transmettre le message du patient | Complétez sans aide. Gardez le côté ou le moment indiqué par la personne. |
+| Déplacer un rendez-vous médical | G04 · Identifier la demande au téléphone | Lisez la réponse du secrétariat. Choisissez le début de la question. |
+| Déplacer un rendez-vous médical | G07 · Changer un rendez-vous | Complétez les demandes en tenant compte de la réponse. Pour demander un service, pensez à « Pouvez-vous ». |
+| Déplacer un rendez-vous médical | G08 · Vérifier les renseignements demandés | La question ne va pas avec la réponse. Corrigez les mots en gras et recopiez la question. |
+| Déplacer un rendez-vous médical | G16 · Appeler le secrétariat | Retrouvez le début de chaque question sans liste. Jouez les échanges à deux. |
+| Les symptômes | G04 · Reconnaître un état ou une sensation | Observez les mots après le trait. Choisissez la forme correcte du verbe être ou du verbe avoir. |
+| Les symptômes | G07 · Décrire ce que l’on ressent | Écrivez le verbe être ou avoir au présent. Vérifiez de qui on parle. |
+| Les symptômes | G08 · Relire les messages des patients | Corrigez le verbe en gras. Recopiez le message sans changer le symptôme. |
+| Les symptômes | G16 · Expliquer un problème au cabinet | Complétez les messages sans modèle. Utilisez être ou avoir au présent. |
 | Les professionnels de santé | G04 · Chez qui ou à quel endroit ? | Lisez la fiche du rendez-vous et choisissez le groupe qui convient à chaque phrase. |
 | Les professionnels de santé | G07 · Un professionnel ou un lieu ? | Écrivez le groupe complet avec chez ou avec la forme correcte de à. |
 | Les professionnels de santé | G16 · Indiquer un rendez-vous de santé | Complétez la phrase avec le nom et la préposition qui convient. |

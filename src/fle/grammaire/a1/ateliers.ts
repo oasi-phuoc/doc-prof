@@ -8,6 +8,24 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  'a1-l13':{
+    4:['Où avez-vous mal ?','Lisez la partie du corps. Choisissez les mots à écrire après « mal ».'],
+    7:['Situer la douleur','Complétez avec au, à la, à l’ ou aux. Lisez le nom avant de choisir.'],
+    8:['Corriger les notes du cabinet','Le groupe en gras ne convient pas. Corrigez-le et recopiez la phrase du patient.'],
+    16:['Transmettre le message du patient','Complétez sans aide. Gardez le côté ou le moment indiqué par la personne.'],
+  },
+  symptomes:{
+    4:['Reconnaître un état ou une sensation','Observez les mots après le trait. Choisissez la forme correcte du verbe être ou du verbe avoir.'],
+    7:['Décrire ce que l’on ressent','Écrivez le verbe être ou avoir au présent. Vérifiez de qui on parle.'],
+    8:['Relire les messages des patients','Corrigez le verbe en gras. Recopiez le message sans changer le symptôme.'],
+    16:['Expliquer un problème au cabinet','Complétez les messages sans modèle. Utilisez être ou avoir au présent.'],
+  },
+  consultation:{
+    4:['Identifier la demande au téléphone','Lisez la réponse du secrétariat. Choisissez le début de la question.'],
+    7:['Changer un rendez-vous','Complétez les demandes en tenant compte de la réponse. Pour demander un service, pensez à « Pouvez-vous ».'],
+    8:['Vérifier les renseignements demandés','La question ne va pas avec la réponse. Corrigez les mots en gras et recopiez la question.'],
+    16:['Appeler le secrétariat','Retrouvez le début de chaque question sans liste. Jouez les échanges à deux.'],
+  },
   monCorps:{
     4:['Un côté du corps ou les deux ?','Lisez le nombre à côté du dessin. Choisissez le bon groupe de mots pour chaque geste.'],
     7:['Montrer les parties du corps','Écrivez le nom avec le, la, l’ ou les. Vérifiez la fin du nom quand vous montrez plusieurs parties.'],
