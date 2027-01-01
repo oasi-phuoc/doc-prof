@@ -30,7 +30,10 @@
 .fd-family-tree.ft-exercise .ft-generation { height:25mm; }
 .fd-family-tree.ft-exercise .ft-generation img { width:17mm; height:17mm; }
 .ft-exercise .ft-diagram svg { height:6mm; }
-.ft-exercise .ft-diagram { margin:0; padding-bottom:25px; }
+.ft-exercise .ft-diagram {
+  box-sizing:border-box; min-width:0; margin:0 0 25px; padding:2.5mm 3mm;
+  border:.35mm solid var(--fle-ink); border-radius:2mm; break-inside:avoid;
+}
 .fle-activity .fd-family-tree.ft-exercise > .fd-word-choices { padding-bottom:25px; }
 .ft-exercise > .ft-baby { padding-bottom:12px; }
 .ft-exercise ol { display:grid; gap:var(--fle-question-padding,25px); margin:0; padding:0; }
