@@ -24,7 +24,9 @@ Les deux séries de 50 situations remplacent celles de la révision 1. Les trois
 | G172 · `b1-l02-1/2` · `gram-ex-k11-*` | L’annonce de Fribourg précise le délai et la condition d’entrée. Compléter une demande puis poser la question de l’entretien au secrétariat. | Vérifier le verbe, l’article et l’élision. Un distracteur change de préposition et l’autre impose un article ou un nombre incompatible. Accepter un autre courriel clair qui précise le document disponible. |
 | G173 · `b1-l02-2/2` · `gram-ex-double-aux-*` | Ordonner les quatre étapes de la visite de Nora. Comparer 25 paires d’usages où le verbe indique un déplacement ou une action sur un objet. | « Nora a sorti son attestation » puis « elle est sortie ». Les choix incorrects changent l’auxiliaire ou l’accord. Vérifier la même opposition avec « passer » au secrétariat et « passer un entretien ». |
 
-**À reprendre.** Les quatre étapes de Nora sont encore des repères écrits et horodatés. Préparer quatre illustrations spécifiques et vérifier la continuité du personnage. La scène du diplôme sert uniquement à l’exemple de départ. Revoir le statut des mots « calendrier » et « délai » avec les supports de vocabulaire.
+Les [quatre images de Nora](../../../../public/lib/images/grammaire/fle/parcours) montrent la même visite et les mêmes personnages. Les horaires et les descriptions accompagnent chaque scène. Ordre contrôlé sur les images et le corrigé, B à 9 h (entrée), D à 9 h 02 (attestation), C à 9 h 05 (formulaire), A à 9 h 10 (départ). La fiche historique garde l’illustration du diplôme.
+
+**À reprendre.** Revoir le statut des mots « calendrier » et « délai » avec les supports de vocabulaire.
 
 ## Contrôles et suites
 
@@ -47,4 +49,6 @@ do
 done
 ```
 
-Le contrôle des tirages longs et des espacements limites est suivi séparément. Le commit de ces quatre ateliers sera renseigné dès son intégration.
+### Vérification complémentaire après `e97704ffd`
+
+Les tirages de 1, 2 et 48 questions ont été contrôlés avec un espacement de 0, 25 et 50 px. Lorsque la dernière question, sa transformation et le réemploi ne tiennent plus ensemble, ces deux dernières activités passent à la feuille suivante. Les 286 pages de B1.1 et les 256 pages de B1.2 passent le contrôle, sur les deux faces, y compris à 50 px. Les deux tirages de B1.2 ont été réimprimés avec les images définitives. Les 102 tests B1 et situations, les six fichiers TypeScript modifiés et l’inventaire de 3 110 accès passent les contrôles.

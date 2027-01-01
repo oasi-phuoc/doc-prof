@@ -33,7 +33,7 @@ export function LessonPage({ activity, correction, draw, batch,practice, support
   const list = cards(...words)
   const unit = grammarUnit(activity,'')
   const bank = part==='point' && draw != null && (revision ? situationBank(unit,revision) : situationBanks.get(unit))
-  const workshop = bank && workshopFor(unit,bank.revision)
+  const workshop = bank ? workshopFor(unit,bank.revision) : undefined
   function body() {
     switch (part) {
       case 'guide': return <>
@@ -73,13 +73,13 @@ export function LessonPage({ activity, correction, draw, batch,practice, support
       case 'point': {
         const [name, rule, phrase, answer, example] = points[activity.index]
         const intro=!batch?.offset && support!=='after'
-        const last=!batch || batch.offset+batch.length===batch.total
+        const last=!batch || batch.followup!=='separate' && batch.offset+batch.length===batch.total
         return <>
           {intro && !workshop && <p className="fle-instruction"><b>Lisez</b> la règle et <b>observez</b> l’exemple.</p>}
           <h2>{name}</h2>
           {intro && <section>{!workshop && <h3>Observez</h3>}
-            <div className="fle-dossier-scene">
-              <Scene topic={activity.topic} kind={`grammaire-${activity.index+1}`}/>
+            <div className={workshop?.images ? undefined : 'fle-dossier-scene'}>
+              {!workshop?.images && <Scene topic={activity.topic} kind={`grammaire-${activity.index+1}`}/>}
               <p className="fd-note">
                 {workshop && bank && <>{bank.rule}<br/></>}
                 {example.split(/\[([^\]]+)\]/).map((text,i) => i%2 ? <b key={i}>{text}</b> : text)}
@@ -89,7 +89,7 @@ export function LessonPage({ activity, correction, draw, batch,practice, support
           {intro && !workshop && <section><h3>À retenir</h3><p>{bank ? bank.rule : rule}</p></section>}
           {intro && workshop && <WorkshopPage entry={workshop} correction={correction}/>}
           {support==='only' ? null : bank ? <>
-            {workshop ? <p className="fle-instruction"><b>Choisissez</b> la bonne forme. <b>Écrivez</b> la phrase.</p> :
+            {batch?.followup==='only' ? null : workshop ? <p className="fle-instruction"><b>Choisissez</b> la bonne forme. <b>Écrivez</b> la phrase.</p> :
               <p className="fle-instruction"><b>Lisez</b> la question. <b>Choisissez</b> la bonne forme pour la réponse.</p>}
             <Practice practice={practice} bank={bank} batch={batch} draw={draw!} correction={correction} story/>
           </> : <>

@@ -36,11 +36,11 @@ export function Practice({ bank, draw, correction, story = false, batch,practice
   const brief = story ? reuse(production) : undefined
   const criterion = brief?.criterion ?? grammarTarget(bank.unit,bank.revision)?.criterion
   return <>
-    <div className="fd-good-forms">{questions.map((item,i)=>
+    {questions.length>0 && <div className="fd-good-forms">{questions.map((item,i)=>
       <GoodForm key={item.id} caseId={item.id} number={offset+i+1} prompt={item.prompt} full={item.full}
         words={ordered([item.answer,item.wrong,item.other],draw+offset+i+1)} answer={item.answer}
-        correction={correction} reason={item.reason} cue={story ? item.cue : undefined}/>)}</div>
-    {offset+length===total && <>
+        correction={correction} reason={item.reason} cue={story ? item.cue : undefined}/>)}</div>}
+    {offset+length===total && batch?.followup!=='separate' && <>
     <section data-case={transform.id}>
       <h3>Transformez la phrase</h3>
       {story && bank.unit === 'b1-l01-1' && <p>{transform.cue}</p>}

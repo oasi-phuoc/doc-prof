@@ -22,3 +22,8 @@
 .fle-b1[data-b1-workshop] .fle-dossier-scene p { line-height:1.5; }
 .fle-b1[data-b1-workshop] .b1-situation { margin-top:2mm; }
 .fle-b1[data-b1-workshop] .b1-situation h3 { margin-bottom:1mm; }
+
+.fle-activity.fle-b1 .b1-nora { display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; }
+.fle-activity.fle-b1 .b1-nora figure { display:grid; justify-items:center; margin:0; }
+.fle-activity.fle-b1 .b1-nora img { width:29mm; height:29mm; object-fit:contain; }
+.fle-activity.fle-b1 .b1-nora figcaption { font-size:14pt; }

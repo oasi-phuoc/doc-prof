@@ -318,3 +318,44 @@ test('B1 · le dossier renouvelle chaque règle et les sauts manuels restent pri
     assert.deepEqual(manual.flatMap(p=>p.items.map(item=>item.grammar.id)),ids)
   }
 })
+
+test('B1 · séparer le réemploi quand son ajout réduirait la taille de la dernière question',()=>{
+  const {fitFleSheet}=get('fle/pagination')
+  const activity=menu('fle-b1-l01').find(t=>t.part==='point')
+  const config={...defaultPage(domain), ...applyType(activity), fleDossier:{part:'grammaire',grammarRevision:3,practiceQuantity:1}}
+  const [sheet]=buildWorksheets([config],13)
+  const getBatch=s=>s.items[0].flePage.dossier.grammarBatch
+  const html=(s,correction)=>renderToStaticMarkup(createElement(LessonPage,{
+    activity,revision:3,draw:13,batch:getBatch(s),support:s.blocks[0].fleSupport,correction,
+  }))
+  const ids=s=>Array.from(s.matchAll(/data-case="([^"]+)"/g),m=>m[1])
+  const pages=fitFleSheet(sheet,p=>!!p.blocks[0].fleSupport && !!getBatch(p).followup)
+  assert.deepEqual(pages.map(s=>s.blocks[0].fleSupport),['only','after',undefined])
+  assert.deepEqual(pages.map(s=>getBatch(s).followup),[undefined,'separate','only'])
+  for(const correction of [false,true]) {
+    const parts=pages.map(s=>html(s,correction))
+    assert.deepEqual(parts.flatMap(ids),ids(html(sheet,correction)))
+    assert.equal(parts.filter(s=>s.includes('Justifiez.')).length,1)
+    assert.doesNotMatch(parts[2],/Choisissez/)
+  }
+})
+
+test('Formation · les quatre images de Nora et leurs horaires restent identiques sur la fiche et le corrigé',()=>{
+  const activity=menu('fle-b1-l02').find(t=>t.part==='point' && t.index===1)
+  const render=(revision,correction)=>renderToStaticMarkup(createElement(LessonPage,{
+    activity,revision,draw:7,support:'only',correction,
+  }))
+  const student=render(2,false)
+  for (const html of [student,render(2,true)]) {
+    const images=Array.from(html.matchAll(/<img [^>]*?src="([^"]+)"[^>]*alt="([^"]+)"[^>]*>.*?<figcaption><b>([A-D])<\/b> · ([^<]+)/g),m=>m.slice(1))
+    assert.deepEqual(images.map(([, ,letter,time])=>[letter,time]),[['A','9 h 10'],['B','9 h'],['C','9 h 05'],['D','9 h 02']])
+    for (const [path,alt,letter] of images) {
+      assert.ok(alt)
+      assert.ok(path.endsWith('b1-l02-nora-'+letter.toLowerCase()+'.webp'))
+      assert.ok(require('node:fs').existsSync('public'+path))
+    }
+  }
+  assert.doesNotMatch(student,/B, D, C, A/)
+  assert.match(render(2,true),/B, D, C, A/)
+  assert.doesNotMatch(render(1,false),/b1-l02-nora/)
+})

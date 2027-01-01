@@ -118,7 +118,7 @@ L’étudiante/passe/passé/devant le stand des métiers du bois/une semaine en 
 })
 
 export const formation = [
-  makeBank('b1-l02-1', 'Apprenez la préposition avec le verbe. À et de se combinent avec le et les pour former au, aux, du et des.',
+  makeBank('b1-l02-1', 'Retenez le verbe avec à ou de. Devant le ou les, écrivez au, aux, du ou des.',
     'Utilisez le verbe proposé avec son complément.', projets, 2),
   makeBank('b1-l02-2', 'Avec ces verbes, cherchez le complément direct avant de choisir l’auxiliaire.',
     'Passez au passé composé. Vérifiez l’auxiliaire et l’accord.', parcours, 2),

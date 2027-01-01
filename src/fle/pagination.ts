@@ -8,7 +8,8 @@ import { greetingRange } from './salutations-bank'
 import { lessonB1 } from './b1/programme'
 import { vocabulary, wordsPerPage } from './dossier/parcours'
 import { paired as pairedAgreement } from './grammaire/accords-a1'
-import { grammarPages } from './grammaire/questions'
+import { workshopFor } from './grammaire/b1/WorkshopPage'
+import { grammarPages, type GrammarBatch } from './grammaire/questions'
 import { minimumQuestions } from './entrainement/plan'
 
 export type FleMeasure = (sheet:WorksheetPage, index:number, host:HTMLElement) => boolean
@@ -71,14 +72,26 @@ function series(block:WorksheetBlock) {
     if (face.practice && (face.adapted || face.options.draw && legacy.lesson.level!=='A2')) practiceCount=Math.min(words,5)
     if (!face.practice) practiceCount=Math.max(0,Math.min(wordsPerPage,words-face.index*wordsPerPage))
   }
-  const requested=questions?.ids.length ?? greeting?.value ?? batch?.length ?? practiceCount ??
+  // Le dernier bloc B1 regroupe transformation, justification et production.
+  // Le mesurer comme une unité de plus évite de réduire les caractères si la
+  // dernière question guidée et ce groupe ne tiennent plus sur la même page.
+  const followup=face?.grammarBatch && !batch?.followup && face.options.grammarRevision &&
+    batch && batch.offset+batch.length===batch.total && workshopFor(face.unit,face.options.grammarRevision)
+  const requested=questions?.ids.length ?? greeting?.value ?? (followup ? batch.length+1 : batch?.length) ?? practiceCount ??
     oralOrWritten ?? encounter?.selection.rows?.length ??
     (!page && block.items.some(i=>i.grammar || i.tcf) ? block.items.reduce((sum,i)=>sum+questionCount(i),0) : 0)
   function take(start:number,length:number):WorksheetBlock {
     if (!start && length===requested) return block
     let items:MathItem[]
     const end=start+length
-    const range={offset:(batch?.offset??0)+start,length,total:batch?.total??requested}
+    const range:GrammarBatch={offset:(batch?.offset??0)+start,length,total:batch?.total??requested}
+    if (followup && batch) {
+      if (end<=batch.length) range.followup='separate'
+      else {
+        range.length--
+        if (!range.length) range.followup='only'
+      }
+    }
     if (page && !face && practiceCount) return {...block,flePracticeRange:range,fleQuestionStart:start}
     if (page && face) {
       const dossier=questions ? {...face,options:{...face.options,questions:{...questions,ids:questions.ids.slice(start,end)}}}

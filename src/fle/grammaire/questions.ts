@@ -8,7 +8,9 @@ import { situationBanks } from './banks'
 // Le format 0 est la fiche courte. Elle se termine par deux tâches distinctes,
 // une transformation et une production, en plus des questions à choix.
 const defaults = [3,3,3,3,3,3,7,3,3,3,2,1,1,3,1,3,3,1]
-export type GrammarBatch = { offset:number, length:number, total:number }
+// Sur les fiches B1, la transformation et le réemploi peuvent tenir ensemble
+// sur une feuille distincte. Ils gardent les positions du tirage d’origine.
+export type GrammarBatch = { offset:number, length:number, total:number, followup?:'separate'|'only' }
 
 export function grammarUnit(activity:FleActivity|undefined,unit:string) {
   return activity?.kind==='b1' && activity.part==='point' ? activity.topic.slice(4)+'-'+(activity.index+1) : unit

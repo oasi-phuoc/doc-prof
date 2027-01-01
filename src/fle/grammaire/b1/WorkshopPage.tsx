@@ -2,6 +2,7 @@ type Workshop = {
   title: string
   support: string
   timeline?: boolean
+  images?: readonly [string,string,string][]
   task: string
   solution: string
   write: string
@@ -32,18 +33,24 @@ const workshops: Record<string,Workshop> = {
   'b1-l02-1': {
     title: 'Demander une place au cours du soir',
     support: 'Fribourg · Rentrée le 2 septembre. Formulaire jusqu’au 12 août inclus. Prérequis (condition d’entrée) · diplôme ou entretien.',
-    task: 'Complétez avec à, au ou du. Je m’intéresse … cette formation. Je souhaite participer … cours et profiter … délai pour réunir les documents.',
-    solution: 'Je m’intéresse à cette formation. Je souhaite participer au cours et profiter du délai pour réunir les documents. À + le donne au et de + le donne du.',
-    write: 'Vous avez une attestation de stage. Écrivez au secrétariat. Demandez si vous devez passer un entretien.',
+    task: 'Écrivez à, au, du. Je m’intéresse … cette formation. Je veux participer … cours et profiter … délai.',
+    solution: 'Je m’intéresse à cette formation. Je veux participer au cours et profiter du délai. À + le donne au et de + le donne du.',
+    write: 'Écrivez au secrétariat. Avec votre attestation de stage, faut-il passer un entretien ?',
     possible: 'Bonjour, je souhaite participer à votre cours. J’ai une attestation de stage. Dois-je passer un entretien ? Merci, Nora.',
     criterion: 'Le message précise le document et pose la question. Le diplôme reste facultatif.',
   },
   'b1-l02-2': {
     title: 'Raconter le passage au secrétariat',
-    support: 'A · 9 h 10, Nora quitte le bureau. B · 9 h, elle entre. C · 9 h 05, elle remet le formulaire. D · 9 h 02, elle prend son attestation dans son sac.',
-    task: 'Classez les quatre étapes. Qui sort ? Que sort-elle ? Racontez D puis A avec « sortir » deux fois au passé composé.',
+    support: 'Nora au secrétariat',
+    images: [
+      ['A','9 h 10','Nora quitte le bureau.'],
+      ['B','9 h','Nora entre dans le bureau.'],
+      ['C','9 h 05','Elle remet le formulaire au secrétaire.'],
+      ['D','9 h 02','Elle prend son attestation dans son sac.'],
+    ],
+    task: 'Classez les images. Qui sort ? Que sort-elle ? Racontez D puis A avec « sortir » au passé composé.',
     solution: 'B, D, C, A. Nora a sorti son attestation, puis elle est sortie du bureau. Avoir avec l’objet. Être pour le déplacement. « Sortie » s’accorde avec Nora.',
-    write: 'Racontez une autre visite avec « passer » deux fois. Nora va au secrétariat puis à un entretien.',
+    write: 'Employez deux fois « passer ». Nora va au secrétariat puis à un entretien.',
     possible: 'Nora est passée au secrétariat, puis elle a passé un entretien.',
     criterion: 'Le lieu indique le déplacement. « Un entretien » est le complément direct.',
   },
@@ -59,7 +66,12 @@ export function WorkshopPage({entry,correction}:{entry:Workshop,correction:boole
     Array.from({length:n},(_,i)=><div key={i} className="fle-line"/>)
   return <section className="b1-situation">
     <h3>{entry.title}</h3>
-    {entry.timeline
+    {entry.images ? <div className="b1-nora" role="group" aria-label={entry.support}>
+      {entry.images.map(([letter,time,alt])=><figure key={letter}>
+        <img src={`/lib/images/grammaire/fle/parcours/b1-l02-nora-${letter.toLowerCase()}.webp`} alt={alt}/>
+        <figcaption><b>{letter}</b> · {time}</figcaption>
+      </figure>)}
+    </div> : entry.timeline
       ? <ol className="b1-frise">{entry.support.split('. ').map(text=><li key={text}>{text}</li>)}</ol>
       : <p>{entry.support}</p>}
     <p className="b1-enonce"><b>1.</b> {entry.task.split('…').map((text,i)=><span key={i}>
