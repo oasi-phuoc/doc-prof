@@ -134,8 +134,10 @@ const firstIndex = {
   'depotA2':39,
   'a2-l23':39,
   'fle-b1-l01':28,
+  'a2-l24':39,
 }
 const topics = {
+  'a2-l24':/horaire|service|planning|échang|remplac/iu,
   'fle-b1-l01':/souven|récit|photo|école|mémoire|fête|album|témoign|racon|ancien|veille/iu,
   'a2-l23':/salaire|paie|brut|prime/iu,
   'depotA2':/dépôt|entrepôt|quai|logistique|badge|vestiaire|gilet|colis|carton|camion/iu,
