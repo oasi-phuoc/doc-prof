@@ -95,6 +95,11 @@ try {
   }
   await chooseFle()
   await bank.promise
+  // La dernière banque est retenue. Les autres font avancer la fenêtre.
+  const domainProgress = open.getByRole('progressbar', {name:'Ouverture du domaine'})
+  await domainProgress.waitFor()
+  const value = await domainProgress.evaluate(bar => bar.value)
+  assert.ok(value > 0 && value < 100)
   assert.ok(await open.evaluate(dialog=>dialog.matches(':modal')))
   await page.keyboard.press('Tab')
   assert.ok(await open.evaluate(dialog=>dialog.contains(document.activeElement) || document.activeElement===document.body))

@@ -17,6 +17,7 @@ import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique
 import { isLogistiqueDomain, logistiqueType } from '@/logistique/catalog'
 import { logistiqueDocumentTitle } from '@/logistique/generate'
 import { worksheetOutputStatus } from './worksheet-output-status'
+import { DomainLoadingDialog } from './DomainLoadingDialog'
 import { OperationProgressDialog } from '@/components/OperationProgressDialog'
 import { matchesGeneration, useWorksheetGeneration } from './useWorksheetGeneration'
 import { GrammarCurriculumError } from '@/grammaire/curriculum/types'
@@ -35,7 +36,6 @@ import {
 } from 'react'
 import { flushSync } from 'react-dom'
 import {
-  ACCESS_DOMAIN_OPTIONS,
   initialGeneratorDomain,
   domainsForAccount,
   readAccessAccount,
@@ -677,7 +677,7 @@ export function GeneratorPage({
     removeExerciseOnPage,
     addExerciseOnPage,
     addTheoryBeforeExercise,
-    changeDomain, domainLoading, domainError, cancelDomain,
+    changeDomain, domainLoading, domainError,
     changeTopic,
     changeSoutienLetter,
     changeSoutienSound,
@@ -1294,10 +1294,7 @@ export function GeneratorPage({
         } as CSSProperties
       }
     >
-      <OperationProgressDialog animated title="Changement de domaine" progressLabel="Ouverture du domaine"
-        progress={domainLoading ? {
-          label: (cancelDomain ? 'Chargement' : 'Affichage') + ' · ' + (ACCESS_DOMAIN_OPTIONS.find(d => d.id === domainLoading)?.label ?? domainLoading),
-        } : null} onCancel={cancelDomain} />
+      {domainLoading && <DomainLoadingDialog {...domainLoading} />}
       <OperationProgressDialog title="Préparation audio" progressLabel="Progression audio"
         progress={audio.audioProgress} onCancel={audio.cancelAudio} />
       <Suspense fallback={<LoadingScreen variant="inline" title="Ouverture des exercices" />} >

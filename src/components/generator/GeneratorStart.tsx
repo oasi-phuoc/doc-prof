@@ -1,3 +1,4 @@
+import { waitForProgressPaint } from './progress-paint'
 import { prepareDomains, prepareRecipe } from '@/banks/load'
 import { useEffect, useState } from 'react'
 import { domainsForAccount, initialGeneratorDomain, readAccessAccount } from '@/access'
@@ -86,7 +87,6 @@ export function GeneratorStart({ onLogout }: { onLogout: () => void }) {
   useEffect(() => {
     if (ready) return
     let active = true
-    let frame = 0
     const timer = window.setTimeout(() => setSlow(true), 12000)
     let banksProgress = 0
     const update = () => {
@@ -115,10 +115,9 @@ export function GeneratorStart({ onLogout }: { onLogout: () => void }) {
     })
     Promise.all([loadEditor, loadBanks]).then(() => {
       window.clearTimeout(timer)
-      if (active) setPercent(100)
-      if (active) frame = requestAnimationFrame(() => {
-        frame = requestAnimationFrame(() => setReady(true))
-      })
+      if (!active) return
+      setPercent(100)
+      void waitForProgressPaint().then(() => { if (active) setReady(true) })
     }, error => {
       window.clearTimeout(timer)
       if (active) {
@@ -129,7 +128,6 @@ export function GeneratorStart({ onLogout }: { onLogout: () => void }) {
     return () => {
       active = false
       window.clearTimeout(timer)
-      cancelAnimationFrame(frame)
       subscribers.delete(update)
     }
   }, [ready, initial])

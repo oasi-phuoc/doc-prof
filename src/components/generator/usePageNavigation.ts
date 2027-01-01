@@ -1,5 +1,4 @@
-import { waitForProgressPaint } from './progress-paint'
-import { banksFor, prepareDomains } from '@/banks/load'
+import { banksFor } from '@/banks/load'
 import { selectedFlePages, selectionFor, selectFleOption, type FlePick } from './fle-selection'
 import { dossierB1 } from '@/fle/b1/dossier'
 import { lessonB1 } from '@/fle/b1/programme'
@@ -21,7 +20,7 @@ import { linkedGrammarTheoryIds } from '@/grammaire/exercises/catalog-exercises'
 import { isGrammaireTheoryType } from '@/grammaire/types'
 import { grammarSkillGroupForType, grammarTypeForMenu } from '@/grammaire/exercises/skill-banks'
 import type { Dispatch, SetStateAction } from 'react'
-import { useEffect, useEffectEvent, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   accountCanAccessDomain,
 } from '@/access'
@@ -563,33 +562,16 @@ export function usePageNavigation({
     setRequested({ next, diploma })
   }
 
-  const finishDomainChange = useEffectEvent((request: NonNullable<typeof requested>) => {
-    if (!request.schoolTopic) applyDomain(request.next, request.diploma)
-    else if (activePage.domain === 'soutien-fr') changeTopic(request.schoolTopic)
-  })
-  useEffect(() => {
-    if (!requested) return
-    let active = true
-    // Le dialogue doit être peint avant les calculs, même si les banques sont en cache.
-    Promise.all([waitForProgressPaint(), prepareDomains([requested.next])]).then(() => {
-      if (!active) return
-      setRequested(undefined)
-      setDisplaying(requested.next)
-      finishDomainChange(requested)
-    }, () => {
-      if (!active) return
-      setRequested(undefined)
-      setDomainError(true)
-    })
-    return () => { active = false }
-  }, [requested])
-
-  useEffect(() => {
-    if (!displaying) return
-    let active = true
-    void waitForProgressPaint().then(() => { if (active) setDisplaying(undefined) })
-    return () => { active = false }
-  }, [displaying])
+  function finishDomainChange() {
+    if (!requested) {
+      setDisplaying(undefined)
+      return
+    }
+    setRequested(undefined)
+    setDisplaying(requested.next)
+    if (!requested.schoolTopic) applyDomain(requested.next, requested.diploma)
+    else if (activePage.domain === 'soutien-fr') changeTopic(requested.schoolTopic)
+  }
 
   function applyDomain(next: Domain, diploma?: LogistiqueDiploma) {
     if (!accountCanAccessDomain(accessAccount, next)) return
@@ -833,8 +815,13 @@ export function usePageNavigation({
     removeExerciseOnPage,
     addExerciseOnPage,
     addTheoryBeforeExercise,
-    changeDomain, domainLoading: requested?.next ?? displaying, domainError,
-    cancelDomain: requested ? () => setRequested(undefined) : undefined,
+    changeDomain, domainError,
+    domainLoading: requested || displaying ? {
+      domain: requested?.next ?? displaying!,
+      onCancel: requested ? () => setRequested(undefined) : undefined,
+      onReady: finishDomainChange,
+      onError: () => { setRequested(undefined); setDomainError(true) },
+    } : undefined,
     changeTopic,
     changeSoutienLetter,
     changeSoutienSound,
