@@ -129,8 +129,12 @@ const firstIndex = {
   'boulangerieA2':39,
   'a2-l21':39,
   'candidatureA2':39,
+  'a2-l22':39,
+  'creationA2':34,
 }
 const topics = {
+  'creationA2':/création|présent|projet|dessin|croquis|vêtement|couture|tissu|robe/iu,
+  'a2-l22':/accueil|réception/iu,
   'candidatureA2':/CV|candidature|postuler|recrutement|lettre de motivation/iu,
   'a2-l21':/stage|stagiaire/iu,
   'boulangerieA2':/boulanger|fournil|croissant|baguette|pain|pâtiss|farine|viennoiserie|gâteau|brioche/iu,
