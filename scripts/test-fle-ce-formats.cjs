@@ -117,8 +117,12 @@ const firstIndex = {
   'gardeA2':34,
   'a2-l15':34,
   'parcoursSanteA2':34,
+  'a2-l16':34,
+  'coursesA2':37,
 }
 const topics = {
+  'coursesA2':/courses|marché|panier|légume|fruit|repas|épicerie|magasin|caisse|achat|provisions/iu,
+  'a2-l16':/entraîn|séance|sport|stade|club|piscine|tennis|patinoire|karaté|danse|hockey|rugby|boxe|yoga|basket|natation|patins|ski|kayak/iu,
   'parcoursSanteA2':/parc|course|courir|courait|courais|coureur|sentier|fontaine|entraînement|randonnée|sport/iu,
   'a2-l15':/dentiste|dentaire|dentifrice|dents?\b|cabinet|bouche|rendez-vous|assurance|radiographie/iu,
   'gardeA2':/cabinet|médecin|pharmacie|hôpital|garde|rendez-vous|salle d’attente|consultation/iu,
