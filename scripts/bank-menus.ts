@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import type { Plugin } from 'vite'
 
@@ -11,6 +12,7 @@ const menus = new Map([
   ['tcf/loader', 'tcf'],
   ['acm/catalog', 'acm'],
   ['fle/ecrits', 'fle-written'],
+  ['fle/documents/sujets', 'fle-assignments'],
   ['fle/documents/lectures/catalogue', 'fle-readings'],
   ['fle/co/banque', 'fle-listening'],
   ['francais/soutien/phrases-data', 'soutien'],
@@ -29,6 +31,15 @@ export function bankMenus(root: string): Plugin {
       if (id === 'virtual:vocabulary-menu' || id === 'virtual:shared-extracts' || id === 'virtual:grammar-menu' || id === 'virtual:acm-menu') return '\0' + id
     },
     load(id) {
+      if (id === root + '/src/fle/voix-provisoires.json') {
+        // Les empreintes, modèles et statuts de remplacement ne sont utiles
+        // qu’aux contrôles éditoriaux. Le navigateur garde les données de lecture.
+        const { clips } = JSON.parse(readFileSync(id, 'utf8')) as { clips: { kind:string; id:string; src:string }[] }
+        return JSON.stringify({ clips: clips.map(clip => {
+          const { kind, id, src } = clip
+          return kind === 'mot' || kind === 'titre' ? { kind, id, src } : clip
+        }) }, ['clips', 'kind', 'id', 'src', 'units', 'label', 'code', 'genre'])
+      }
       for (const [file, menu] of menus) {
         if (id === root + '/src/' + file + '.ts') return `export * from '@/banks/${menu}'`
       }

@@ -124,7 +124,7 @@ try {
   await domain.waitFor({ timeout: 60000 })
   assert.match(await domain.innerText(), /Algèbre/)
   // L’ouverture en algèbre ne dépend d’aucun autre domaine.
-  for (const bank of ['registry','ecrits','grammar-data','phrases-data','approved-banks','vocab-registry','catalogue','banque']) {
+  for (const bank of ['registry','ecrits','grammar-data','phrases-data','approved-banks','vocab-registry','catalogue','sujets','banque']) {
     assert.ok(!scripts.some(path=>path.includes('/'+bank+'-')),bank)
   }
   const initialBytes = await maths.evaluate(() => performance.getEntriesByType('resource')
@@ -156,13 +156,13 @@ try {
   await select('TCF CSC')
   assert.ok(scripts.slice(cold).some(path => path.includes('/loader-')))
   await select('FLE A1')
-  for (const bank of ['registry','ecrits','catalogue','banque'])
+  for (const bank of ['registry','ecrits','catalogue','sujets','banque'])
     assert.ok(scripts.some(path => path.includes('/'+bank+'-')), bank)
   const before = scripts.length
   await select('Algèbre')
   await select('FLE A1')
   assert.equal(scripts.filter(path => path.includes('/registry-')).length, 1)
-  assert.deepEqual(scripts.slice(before).filter(path=>/\/(registry|ecrits|loader|phrases-data|approved-banks|vocab-registry|catalogue|banque)-/.test(path)),[])
+  assert.deepEqual(scripts.slice(before).filter(path=>/\/(registry|ecrits|loader|phrases-data|approved-banks|vocab-registry|catalogue|sujets|banque)-/.test(path)),[])
   console.log('Chargement à la demande et réutilisation des banques validés')
 
   for (const label of ['FLE A2', 'FLE B1', 'Géométrie', 'Grilles de cartes', 'Logique', 'Alicia',
@@ -186,7 +186,7 @@ try {
   await library.goto(url+'/fiches')
   const row = library.locator('.fiches-row').filter({hasText:example.name})
   await row.waitFor()
-  assert.ok(!traffic.some(src => /\/(registry|ecrits|catalogue|banque)-/.test(src)))
+  assert.ok(!traffic.some(src => /\/(registry|ecrits|catalogue|sujets|banque)-/.test(src)))
   await row.getByRole('button',{name:'Ouvrir',exact:true}).click()
   await generatorButton(library,'Domaine').filter({hasText:'FLE A1'}).waitFor({timeout:60000})
   assert.ok(traffic.some(src => src.includes('/catalogue-')))

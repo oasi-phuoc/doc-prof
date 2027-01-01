@@ -4,15 +4,7 @@ import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
 import { writingBank, type Ecrit, readingBank } from '../ecrits'
 import { scenarios } from '../scenarios/scenes'
-import { correspondenceTasks } from './correspondance'
-import { initiatives } from './initiatives'
-import { homeTasks } from './maison'
-import { invitationTasks } from './invitations'
-import { timeTasks } from './temps'
-import { descriptionTasks } from './description'
-import { occupations } from './metiers'
-import { introductions } from './faire-connaissance'
-import { greetings } from './salutations'
+import { dedicatedReplies, illustratedTasks } from './sujets'
 import readings from './selection.json'
 import replies from './reponses.json'
 
@@ -73,13 +65,10 @@ function reply(id:string):Assignment {
 
 const readingList=linked(readings,reading,lecturesPour)
 const writingList=linked(replies,reply)
-const assignments:Record<string,Assignment[]>={salutations:greetings,metiers:occupations,...introductions,...descriptionTasks,...timeTasks,...invitationTasks,...homeTasks,...correspondenceTasks}
-// Séparer les réponses écrites pour la leçon des anciens renvois au TCF.
-export function dedicatedReplies(unit:string):readonly Assignment[] {
-  return assignments[unit] ?? []
-}
+export { dedicatedReplies }
+
 // Ajouter les situations après les réponses pour préserver les indices des fiches enregistrées.
-const additions=(unit:string)=>[...writingList(unit),...dedicatedReplies(unit),...(initiatives[unit] ?? [])]
+const additions=(unit:string)=>[...writingList(unit),...dedicatedReplies(unit),...illustratedTasks(unit)]
 export function extraReading(unit:string,index:number) {
   const offset=index-(readingBank(unit) ?? scenarios(unit)).length
   return offset<0 ? undefined : readingList(unit)[offset]
