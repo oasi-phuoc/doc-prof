@@ -13,7 +13,7 @@ L’enseignant choisit **une notion**, consulte sa fiche, puis sélectionne les 
 | Programme | Unités actuellement proposées | Objet de la révision |
 |---|---:|---|
 | [A1.1 et A1.2](a1-01-02.md) | 7 | Reprendre les meilleurs exemples. Clarifier les pronoms, les possessifs et le partage des prépositions entre les deux sous-thèmes de la famille. |
-| [A1.3 et A1.4](a1-03-04.md) | 7 | Sept fiches uniques, des usages distincts et une vérification de chaque carte. Premier lot à mettre en œuvre. |
+| [A1.3 et A1.4](a1-03-04.md) | 7 | Sept fiches uniques, des usages distincts et une vérification de chaque carte. [Bilan des 39 ateliers](suivi-a1-03-04.md). |
 | [A1.5](a1-05.md) | 2 | Proposer une troisième unité, La fête. L’identifiant du buffet reste stable. |
 | [A1.6 à A1.14](a1-06-14.md) | 37 | Logement, voisinage, cours, quotidien, travail, achats, alimentation et quantités. |
 | [A1.15 à A1.24](a1-15-24.md) | 32 | Corps, soins, trajets, séjour, météo, sport et culture. |

@@ -1,0 +1,45 @@
+# A1.3 et A1.4 · Bilan des sept sous-thèmes
+
+[Objectifs et exemples](a1-03-04.md) · [Inventaire des accès](../Acces-grammaire.csv) · [Sommaire](README.md)
+
+**État au commit `0e6c3e646`.** Le générateur propose une théorie par sous-thème, 19 ateliers sur la description et 20 sur le temps. L’enseignant trouve aussi deux ateliers de lecture du cadran dans le vocabulaire. Les essais en classe et l’impression sur papier restent à faire.
+
+## Ce que travaille chaque série
+
+Les numéros permettent de retrouver les exercices dans [le registre](../../../../src/fle/grammaire/a1/parcours.ts). Plusieurs ateliers réemploient une même banque en changeant l’opération demandée. Un nouveau tirage ou une permutation de réponses ne crée pas un cas supplémentaire.
+
+| Sous-thème et commit | Ateliers | Banque et vérification |
+|---|---|---|
+| A1.3.1 · Le lieu · `a4b6c6e52` | 101 à 106 | 50 scènes. Devant les mêmes objets, l’élève nomme la cible avec « c’est » ou décrit une présence avec « il y a ». Les prépositions servent de repères. |
+| A1.3.2 · Le portrait · `d8b32ab9b` | 111 à 117 | 12 portraits, 20 légendes et 50 fiches d’accord. Deux indices identifient une seule personne. L’adjectif peut décrire la personne, ses cheveux ou ses yeux. |
+| A1.3.3 · Le caractère · `75d9c6c7b` | 121 à 126 | 50 situations de bénévolat. Une parole ou une action donne le sens de l’adjectif. Le sujet détermine l’accord. |
+| A1.4.1 · Le calendrier · `e5c9564d8` | 131 à 135 | 50 paires d’événements. Les jours des trois semaines et les dates uniques concordent avec février 2027. « Jeudi 4 » et « le jeudi 4 » conviennent. |
+| A1.4.2 · Les mois · `52082b190` | 141 à 145 | 12 groupes de billets et 50 couples d’annonces. Une date exacte demande « le ». Quand seul le mois reste connu, l’élève emploie « en » et ne crée aucun numéro. |
+| A1.4.3 · Les quatre saisons · `0e6c3e646` | 151 à 155 | 50 programmes, 4 saisons illustrées et 4 cartes de vœux. Les dates figurent sur les supports, y compris le 28 mars pour Pâques en 2027. L’élève passe de « au » à « en » et inversement. Halloween apparaît dans une phrase complète. |
+| A1.4.4 · L’heure · `9d1fec249` | 161 à 165 | 50 horaires. L’élève distingue l’heure actuelle de celle d’une action. La donnée horaire est écrite. En vocabulaire, l’élève lit un cadran puis trouve le seul créneau commun à deux personnes. |
+
+## Contrôles effectués
+
+- Les sept menus renvoient aux nouvelles séries. Les fiches enregistrées des anciens formats restent lisibles avec leurs corrigés et leurs références.
+- Les 29 tests ciblés des neuf fichiers ci-dessous passent. Ils vérifient notamment les tirages, les réponses après édition, les quantités et les liens vers les médias. Les cartes du temps gardent les quatre articles usuels à l’écrit et dans les références audio. La Toussaint et la Pentecôte restent facultatives.
+- Avec les quantités initiales et 25 px entre les questions, les tirages 56 en couleur et 117 en niveaux de gris ont produit 192 pages A4 au total, fiches et corrigés compris. Sur chaque tirage, le bloc Description a nécessité deux coupures automatiques. Les questions sont restées dans l’ordre, chacune en face de son corrigé. Aucune anomalie de dimensions ou de support manquant n’a été détectée.
+- Le contrôle A4 des quantités extrêmes a également couvert le calendrier, les mois et les saisons, avec des espacements de 0, 25 et 50 px. Sur ces trois séries, 550 pages ont été contrôlées sans anomalie.
+
+Pour reproduire les contrôles, lancer les commandes suivantes depuis le dépôt avec Chromium et Ghostscript disponibles. L’option `--parcours` cible les ateliers du registre. Sans `--pdf`, elle teste aussi la capacité maximale de chaque banque.
+
+```sh
+node scripts/audit-fle-grammaire-historique.cjs --check
+node --test scripts/test-fle-lieu.cjs scripts/test-fle-portrait.cjs scripts/test-fle-caractere.cjs scripts/test-fle-description-audio.cjs scripts/test-fle-agenda.cjs scripts/test-fle-mois.cjs scripts/test-fle-saisons.cjs scripts/test-fle-horaires.cjs scripts/test-fle-temps-vocabulaire.cjs
+for lesson in a1-l21 a1-l22
+do
+  FLE_LESSON="$lesson" FLE_SEED=56 node scripts/audit-impression-fle.cjs --situations --parcours --pdf
+  FLE_LESSON="$lesson" FLE_SEED=117 node scripts/audit-impression-fle.cjs --situations --parcours --pdf --monochrome
+  FLE_LESSON="$lesson" FLE_SEED=59 node scripts/audit-impression-fle.cjs --situations --parcours
+done
+```
+
+## Relecture avec les élèves
+
+Demander à un adulte de niveau A1 de commencer une fiche sans aide orale. Relever la première hésitation et le mot ou l’indice qu’il a utilisé. Vérifier en particulier si la flèche fait comprendre qu’on nomme un objet, si les deux indices du portrait sont nécessaires et si la répétition des marques du calendrier fait choisir « le lundi ». Pour les cartes de vœux, la date doit suffire même si la personne ne connaît pas la fête.
+
+Sur un exemplaire imprimé en gris, contrôler la lisibilité des traits, des cadrans et des lettres du calendrier. Dans l’éditeur, rouvrir une fiche personnalisée, essayer un saut manuel et vérifier l’ordre des exercices. Noter séparément les erreurs de lecture, de langue et de mise en page.
