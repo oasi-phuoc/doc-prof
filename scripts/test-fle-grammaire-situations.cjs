@@ -99,12 +99,35 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
     if (unit.startsWith('b1-')) continue
     const activity = fleTypes.find(t => unitFor(t) === unit)
     const menu = fleMenu(activity,{topic:activity.topic, exerciseType:activity.id})
-    assert.ok(menu.items.some(t=>t.options?.context),unit)
+    const archived=({'a1-l02':'G012',parente:'G013'})[unit]
+    if(archived) {
+      assert.ok(!menu.items.some(t=>t.options?.context),unit)
+      const saved=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id,fleDossier:{part:'grammaire',context:archived}})
+      assert.equal(saved.current.options?.context,archived)
+    } else assert.ok(menu.items.some(t=>t.options?.context),unit)
     const choices = menu.items.filter(t => t.options?.part === 'grammaire' && !t.options.context)
     const target = grammarTarget(unit,bank.revision)
     assert.ok(target?.focus && target.criterion,unit)
     if (unit==='identite') {
       assert.deepEqual(choices.map(t=>t.options.training?.ids[0] ?? 0),[0,2,4,1,3,7])
+      continue
+    }
+    // Les formats spécialisés ont leurs propres tests de tirage et de corrigé.
+    if(['a1-l02','etatCivil','parente'].includes(unit)){
+      assert.equal(choices.length,{'a1-l02':21,etatCivil:21,parente:27}[unit])
+      assert.ok(choices.every(t=>t.options.grammarNotion),unit)
+      for(const t of choices.filter(t=>t.options.training)){
+        const id=t.options.training.ids[0]
+        const active=get('grammaire/famille').familyTrainingBank(t.options.grammarNotion,id)
+        assert.equal(active.cases.length,50)
+        assert.equal(t.label,get('entrainement/titles').exerciseTitle('grammaire',id))
+      }
+      continue
+    }
+    if(['nationalites','metiers'].includes(unit)){
+      assert.deepEqual(choices.filter(t=>t.options.accordA1).map(t=>t.options.accordA1),
+        get('grammaire/accords-a1').accordMenu(unit).map(t=>t.mode))
+      assert.ok(choices.every(t=>t.options.accordA1||t.options.etre||t.options.origin))
       continue
     }
     assert.equal(choices.filter(t=>!t.options.step?.verb && !t.options.etre && !t.options.origin).length,17,unit)
@@ -341,7 +364,9 @@ test('L’accord de nationalité reste dans « Les nationalités » et celui du 
   const desk=open('outilsBureau')
   assert.ok(!desk.items.some(i=>i.id===id))
   assert.ok(desk.items.some(i=>i.options?.context==='G053'))
-  assert.ok(open('nationalites').items.some(i=>i.id===id))
+  const national=open('nationalites').items
+  assert.ok(!national.some(i=>i.id===id))
+  assert.ok(national.some(i=>i.options?.accordA1==='tableau'))
   assert.equal(open('outilsBureau',id).current.id,id)
 })
 
@@ -368,7 +393,9 @@ test('Le travail · les cinquante portraits du catalogue ciblent les qualités p
     fleSelection:{drill:picked.map(u=>u.id)}},17)
   assert.deepEqual(saved.items.map(item=>item.grammar.unit.answers),picked.map(u=>u.answers))
   const national=fleTypes.find(t=>unitFor(t)==='nationalites')
-  assert.ok(fleMenu(national,{topic:national.topic,exerciseType:national.id}).items.some(x=>x.id===previous))
+  const accords=fleMenu(national,{topic:national.topic,exerciseType:national.id}).items
+  assert.ok(!accords.some(x=>x.id===previous))
+  assert.ok(accords.some(x=>x.options?.accordA1==='genre'))
 })
 
 test('Une série de transformations ne peut pas fournir son propre exemple',()=>{
@@ -822,12 +849,13 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   const {stepTitle}=get('dossier/parcours')
   const {exerciseTitle}=get('entrainement/titles')
   let count=0
-  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2','reportageA2','a2-l05','piqueNiqueA2','a2-l06','preparatifsA2','a2-l08','venteLivresA2','a2-l09','collecteA2','a2-l10','menuVegetarienA2','a2-l11','poterieA2','a2-l12','saladeA2','a2-l13','sentierA2','a2-l14','gardeA2','a2-l15','parcoursSanteA2','a2-l16','coursesA2','a2-l17','pauseA2','a2-l19','boulangerieA2','a2-l21','candidatureA2','a2-l22','creationA2','a2-l23','depotA2','a2-l24','salsaA2','a2-l07','orientationA2','a2-l20','animaux','voisinage','a1-l06','vieClasse','itineraire','a1-l05','reparateurs','pannes','logements','a1-l04','adresse']) {
+  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2','reportageA2','a2-l05','piqueNiqueA2','a2-l06','preparatifsA2','a2-l08','venteLivresA2','a2-l09','collecteA2','a2-l10','menuVegetarienA2','a2-l11','poterieA2','a2-l12','saladeA2','a2-l13','sentierA2','a2-l14','gardeA2','a2-l15','parcoursSanteA2','a2-l16','coursesA2','a2-l17','pauseA2','a2-l19','boulangerieA2','a2-l21','candidatureA2','a2-l22','creationA2','a2-l23','depotA2','a2-l24','salsaA2','a2-l07','orientationA2','a2-l20','animaux','voisinage','a1-l06','vieClasse','itineraire','a1-l05','reparateurs','pannes','logements','a1-l04','adresse','outilsBureau','entreprise']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
     for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
       const id=item.options.training.ids[0]
       const revision=item.options.grammarRevision
+      if(item.options.grammarNotion) continue
       const active=atelierGrammaire(unit,id,revision)
       if(!active)continue
       count++
@@ -848,7 +876,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,350)
+  assert.equal(count,341)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{
@@ -2188,5 +2216,29 @@ test('Logement · introduire et reprendre un nom avec une illustration liée à 
       articles.add(c.answer)
     }
     assert.equal(articles.size,unit==='logements'?3:4)
+  })
+})
+
+test('Bureau · faire une demande de matériel et annoncer un projet dans l’entreprise',()=>{
+  for(const unit of ['outilsBureau','entreprise']) verifierAteliers(unit,[3,19,26],(c,panel,id)=>{
+    assert.ok(panel.includes(c.cue.split(' '+c.source)[0]),c.id)
+    if(id===8) assert.ok(panel.includes('<b>'+c.wrong+'</b>'),c.id)
+    else assert.ok(panel.includes('</span>'+c.gap.split('…')[1]),c.id)
+  },cases=>{
+    const formes=new Set()
+    for(const c of cases){
+      const [debut,fin]=c.source.replace('« ','').replace(' » • besoin',' besoin').split(' • ')
+      assert.equal(c.full,debut+' '+c.answer+' '+fin+'.',c.id)
+      if(unit==='entreprise'){
+        const aller=({Je:'vais',Tu:'vas',Nous:'allons',Vous:'allez'})[debut] ?? (/^(Les |Mes |Ils|Elles)/.test(debut)?'vont':'va')
+        assert.equal(c.answer,aller,c.id)
+        assert.match(fin,/^\p{L}+(er|re|ir) /u,c.id)
+      }else{
+        assert.match(debut,/ besoin$/,c.id)
+        if(c.answer==='de') assert.match(fin,/^\p{L}+s |^\p{L}+s$|^papier /u,c.id)
+      }
+      formes.add(c.answer)
+    }
+    assert.equal(formes.size,unit==='entreprise'?6:3)
   })
 })

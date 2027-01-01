@@ -8,6 +8,18 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  outilsBureau:{
+    4:['Demander le matériel du bureau','Choisissez de, d’un ou d’une selon le matériel demandé.'],
+    7:['Compléter une demande de fournitures','Lisez le besoin. Regardez le genre et le nombre du nom puis complétez.'],
+    8:['Corriger les demandes de l’équipe','Remplacez le groupe en gras après besoin et recopiez la phrase.'],
+    16:['Expliquer un besoin sans modèle','Ajoutez les mots manquants entre besoin et le nom du matériel.'],
+  },
+  entreprise:{
+    4:['Annoncer la prochaine tâche','Choisissez la forme du verbe aller qui convient au sujet. Gardez le deuxième verbe à l’infinitif.'],
+    7:['Préparer la journée de travail','Conjuguez aller pour dire ce que chaque personne va faire.'],
+    8:['Corriger le programme de la journée','Corrigez le verbe en gras et réécrivez le projet au futur proche.'],
+    16:['Présenter ses projets au travail','Retrouvez la forme du verbe aller au présent sans liste de mots.'],
+  },
   logements:{
     4:['Découvrir les types de logements','Observez le logement. Choisissez un, une ou des pour le présenter.'],
     7:['Présenter une annonce de logement','Écrivez l’article indéfini devant le nom. Regardez le genre et le nombre.'],

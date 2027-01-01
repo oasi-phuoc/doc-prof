@@ -59,36 +59,16 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | --- | --- | --- | --- |
 | Les salutations | Choisir entre tu et vous | Le pronom et la formule de politesse conviennent à la personne. | Exemple oral · Vous arrivez en classe le matin. Saluez votre professeur.<br>→ Bonjour, Monsieur ! |
 | L’identité | Dire son nom et son âge | La réponse donne le renseignement demandé sur la personne. | Parcours spécifique · 5 activités, voir « L’identité » en haut de page. |
-| Les nationalités | Accorder être et la nationalité | La nationalité s’accorde avec la personne présentée. | Elle prend la parole. Pays • Congo. Quelle est sa nationalité ?<br>→ Elle prend la parole. Elle est congolaise. |
-| Les métiers | Accorder le métier avec la personne | Le métier et la personne ont le même genre. | Elle relève son filet. Mot • pêcheur. Quel est son métier ?<br>→ Elle relève son filet. Elle est pêcheuse. |
+| Les nationalités | Accorder la nationalité | L’adjectif s’accorde avec la personne ou le groupe. | Il est suisse. Parlez de ses deux sœurs.<br>→ Elles sont suisses. |
+| Les métiers | Présenter un métier | Accorder le nom de métier et choisir son article. | Paul est boulanger. Et Léa ?<br>→ Léa est boulangère. |
 
 ### [A1.2 · Parler de sa famille](exercices-a1-par-sous-theme.md#a12)
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| La famille | Choisir le possessif selon le nom | Le nom du proche détermine mon, ma ou mes. | Album • parents. Quelle légende se termine par « travaillent le soir » ?<br>→ Mes parents travaillent le soir. |
-| La situation familiale | Accorder être et l’état civil | Le verbe et l’adjectif suivent le sujet. « En couple » reste identique. | Deux parents parlent au directeur du collège. Réunions • ensemble. Que disent ces personnes avec « nous » et « divorcé » (une femme et un homme) ?<br>→ Nous sommes divorcés mais nous venons ensemble aux réunions. |
-| La famille élargie | Employer mon devant une voyelle et mes au pluriel | Devant une voyelle au singulier, utilisez mon, même devant amie. Au pluriel, utilisez mes. | Invité • cousines. Qui conduit les invités ?<br>→ Mes cousines conduisent les invités. |
-
-| Sous-thème | Activité spécifique | Consigne imprimée |
-| --- | --- | --- |
-| La famille | G04 · Classer les proches | Lisez chaque légende. Écrivez le possessif et le nom dans la bonne colonne. |
-| La famille | G07 · Présenter les photos avec « Voici » | Présentez le proche avec « Voici » et un possessif. Écrivez ensuite la phrase qui décrit son action. |
-| La famille | G08 · Corriger les légendes de l’album | Corrigez la légende en gras. Complétez la seconde phrase. |
-| La famille | G13 · Raconter une scène en famille | Présentez chaque photo de votre album en une phrase. |
-| La famille | G14 · Écrire deux légendes | Écrivez deux légendes. Utilisez deux possessifs différents. |
-| La situation familiale | G04 · Retrouver le bon statut | Lisez le statut indiqué. Complétez avec le verbe être et la forme qui convient. |
-| La situation familiale | G05 · Vérifier les déclarations | Comparez chaque déclaration et la fiche. Écrivez oui ou non. Corrigez les erreurs. |
-| La situation familiale | G07 · Compléter les fiches de famille | Complétez chaque fiche. Conjuguez être et accordez le mot si nécessaire. |
-| La situation familiale | G08 · Corriger le formulaire | Corrigez la partie en gras. Vérifiez le sujet et le statut indiqué. |
-| La situation familiale | G13 · Présenter une personne ou un couple | Lisez chaque dossier. Écrivez une phrase à partir des renseignements donnés. |
-| La situation familiale | G14 · Une nouvelle à annoncer | Écrivez le message de la personne ou du groupe indiqué. |
-| La famille élargie | G04 · Ma liste d’invités | Un ami vous parle de vos invités. Remplacez le premier mot par mon, ma ou mes. |
-| La famille élargie | G07 · Présenter les invités | Présentez chaque invité avec « Voici » et un possessif. Ajoutez une phrase pour dire ce qu’il fait. |
-| La famille élargie | G08 · Relire les présentations | Corrigez la présentation en gras. Complétez la seconde phrase. Vérifiez les voyelles et le pluriel. |
-| La famille élargie | G11 · De « ton » à « mon » | Remplacez ton, ta ou tes par mon, ma ou mes. Suivez le modèle. |
-| La famille élargie | G13 · Présenter mes invités | Présentez vos invités. Utilisez un possessif dans chaque phrase. |
-| La famille élargie | G14 · Un invité ou plusieurs ? | Présentez un invité puis un groupe, ou faites le contraire. Écrivez deux phrases. |
+| La famille | Déterminants possessifs | Identifier la personne, puis le genre, le nombre et le premier son du nom. | Je regarde … photos avec … amie.<br>→ Je regarde mes photos avec mon amie. |
+| La situation familiale | Parler de sa situation familiale | Accorder le verbe et l’adjectif avec la personne décrite. | Ma sœur et moi, nous … (être, marié). Deux femmes parlent.<br>→ Ma sœur et moi, nous sommes mariées. |
+| La famille élargie | Présenter sa famille élargie | Employer de ou d’ selon le premier son du prénom. | Le frère … Ali est ici.<br>→ Le frère d’Ali est ici. |
 
 ### [A1.3 · La description](exercices-a1-par-sous-theme.md#a13)
 
@@ -228,9 +208,20 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| Les outils du bureau | Dire avoir besoin de et élider | La demande indique le matériel avec d’un, d’une ou de. | Matériel • un dictionnaire pour traduire une lettre. Comment exprimer le besoin avec « Nous avons » ?<br>→ Nous avons besoin d’un dictionnaire pour traduire une lettre. |
+| Les outils du bureau | Dire avoir besoin de et élider | La demande indique le matériel avec d’un, d’une ou de. | Le vendeur montre un catalogue en ligne. « Il a » • besoin • tablette pour les clients. Comment demander le matériel ?<br>→ Il a besoin d’une tablette pour les clients. |
 | Les collègues | Accorder l’adjectif avec le sujet | L’adjectif décrit la personne qui fait le geste. | Elle règle le problème en cinq minutes. Mot • efficace. Quelle qualité vois-tu ?<br>→ Elle règle le problème en cinq minutes. Elle est efficace. |
-| Dans l’entreprise | Former le futur proche | Le sujet commande la forme du verbe aller. L’action reste à l’infinitif. | Action • aller chercher les clés. Que dis-tu avec « vous » ?<br>→ Vous allez chercher les clés. |
+| Dans l’entreprise | Former le futur proche | Le sujet commande la forme du verbe aller. L’action reste à l’infinitif. | Le stock est mal rangé. Vous • numéroter les étagères. Que va-t-il se passer ?<br>→ Vous allez numéroter les étagères. |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| Les outils du bureau | G04 · Demander le matériel du bureau | Choisissez de, d’un ou d’une selon le matériel demandé. |
+| Les outils du bureau | G07 · Compléter une demande de fournitures | Lisez le besoin. Regardez le genre et le nombre du nom puis complétez. |
+| Les outils du bureau | G08 · Corriger les demandes de l’équipe | Remplacez le groupe en gras après besoin et recopiez la phrase. |
+| Les outils du bureau | G16 · Expliquer un besoin sans modèle | Ajoutez les mots manquants entre besoin et le nom du matériel. |
+| Dans l’entreprise | G04 · Annoncer la prochaine tâche | Choisissez la forme du verbe aller qui convient au sujet. Gardez le deuxième verbe à l’infinitif. |
+| Dans l’entreprise | G07 · Préparer la journée de travail | Conjuguez aller pour dire ce que chaque personne va faire. |
+| Dans l’entreprise | G08 · Corriger le programme de la journée | Corrigez le verbe en gras et réécrivez le projet au futur proche. |
+| Dans l’entreprise | G16 · Présenter ses projets au travail | Retrouvez la forme du verbe aller au présent sans liste de mots. |
 
 ### [A1.12 · Ça me plaît !](exercices-a1-par-sous-theme.md#a112)
 

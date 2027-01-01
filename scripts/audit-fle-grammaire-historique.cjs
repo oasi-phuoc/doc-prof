@@ -22,6 +22,12 @@ const {originRange}=get('fle/grammaire/origine')
 const {etreRange}=get('fle/grammaire/etre')
 const {catalogue}=get('fle/entrainement/catalogue')
 const former=get('grammaire/theory/fle/anciens-entrainements.json')
+const {familyTrainingBank}=get('fle/grammaire/famille')
+const {formats,storyTitles,possessivePractice}=get('fle/grammaire/possessifs')
+const {pronounModes}=get('fle/grammaire/pronoms-possessifs')
+const {pronounPractice}=get('fle/grammaire/exercices-pronoms')
+const {accordRange}=get('fle/grammaire/accords-a1')
+const replacedContexts={ 'a1-l02':'G012',parente:'G013' }
 const rows=[]
 const usedCases=new Set()
 const contentSizes=new Map()
@@ -82,7 +88,7 @@ function review(item,unit,topic,objectives) {
       tasks.length,objective.format+' · '+three)
   }
   if(d?.part==='theorie'||!d&&(type.page==='theory'||id.endsWith('-theorie'))) {
-    const target=d?.notion ?? d?.origin ?? d?.greeting ?? (d?.step?.verb ? type.id : d?unit : type.id)
+    const target=d?.step?.notion ? unit+'/'+d.step.notion : d?.notion ?? d?.origin ?? d?.greeting ?? (d?.step?.verb ? type.id : d?unit : type.id)
     return note('theorie/'+target,label,'Présenter la règle et les exemples avant de masquer la forme.','','Découvrir')
   }
   if(item.linked) return note('module/'+type.id,section,'Le support vient de la banque liée. Contrôler le lexique du module et le niveau.','','Complément','Adapter',related)
@@ -101,6 +107,20 @@ function review(item,unit,topic,objectives) {
     etreRange(d.etre).max,label)
   if(d?.part==='grammaire') {
     const code=d.training?.ids[0]??0
+    if(d.accordA1) return note('accord/'+unit+'/'+d.accordA1,label,
+      'Contrôler le sujet, la terminaison et, selon le format, le lien avec le drapeau ou le métier.',
+      '', 'Jusqu’à '+accordRange(d.accordA1).max+' questions par tirage')
+    if(d.possessive) {
+      const mode=d.possessive
+      const n=mode==='texte'?storyTitles.length:possessivePractice(mode,d).pool.values.length
+      return note('determinants/'+mode,label,formats[mode][1],n,section)
+    }
+    if(d.pronoun) return note('pronoms/'+d.pronoun,label,pronounModes[d.pronoun][1],
+      pronounPractice(d.pronoun).pool.values.length,section)
+    if(d.grammarNotion) {
+      const bank=familyTrainingBank(d.grammarNotion,code)
+      return note('notions/'+bank.unit,bank.rule,code?verdicts[code]:bank.action,bank.cases.length,label)
+    }
     if(unit==='identite') return note('identite/'+identity[code],section,'Conserver les consignes spécifiques et le sens de l’échange.',
       grammarRange(unit,code).max,label)
     const bank=situationBanks.get(grammarUnit(type,unit))
@@ -140,7 +160,16 @@ for (const {id:topic,domain} of fleTopics) {
     const entries=menu.items.filter(i=>i.category==='Grammaire')
     const native=sources.some(([s])=>s===unit)
     const objectives=contextsFor(unit||topic)
-    if(native)assert.deepEqual(entries.flatMap(e=>e.options?.context??[]),objectives.map(o=>o.id),topic+' '+unit)
+    const archived=native && replacedContexts[unit]
+    if(native)assert.deepEqual(entries.flatMap(e=>e.options?.context??[]),objectives.map(o=>o.id).filter(id=>id!==archived),topic+' '+unit)
+    if(archived){
+      const config={...defaultPage(domain),topic,exerciseType:anchor,fleDossier:{part:'grammaire',context:archived}}
+      const saved=selectionFor(domain,config).current
+      assert.equal(saved.options?.context,archived,unit)
+      const details=review(saved,unit,topic,objectives)
+      rows.push([domain.slice(-2).toUpperCase(),topic,unit,title,saved.section,saved.id,saved.label,'Archive','','',
+        ...details.slice(0,3),'Fiche enregistrée','Conserver','L’ancienne série reste accessible à la réouverture.',unit==='parente'?'pronom-phrases':'possessif-choix'])
+    }
     const liveWords=!native ? [] : !unit ? lessonB1(topic)?.words??[] :
       vocabulary(fleTypes.find(t=>t.id===anchor).lesson,unit).map(word=>word.word)
     const path=[domain.slice(-2).toUpperCase(),topic,unit||topic,title]
@@ -230,6 +259,8 @@ for(const [unit,id,label,next,why] of [
   ['a2-l18','a2-l18/1','Comparer deux durées','a2-l18/2','Associer les minutes aux trajets et expliquer l’inversion entre temps et rapidité.'],
   ...['salsaA2','a2-l07'].map(unit=>[unit,unit+'/1','Ajouter y devant un verbe',unit+'/2','Récrire le groupe verbal en plaçant y au présent, à la forme négative, avant l’auxiliaire ou devant l’infinitif.']),
   ...['orientationA2','a2-l20'].map(unit=>[unit,unit+'/1','Ajouter en devant un verbe',unit+'/2','Reprendre le nom, placer en et restituer la quantité, y compris au singulier.']),
+  ['outilsBureau','outilsBureau/1','Les outils du bureau','outilsBureau/2','Choisir le groupe placé après besoin selon l’objet, le genre et le nombre.'],
+  ['entreprise','entreprise/1','Dans l’entreprise','entreprise/2','Annoncer la prochaine tâche du service ou de l’équipe au futur proche.'],
   ['logements','logements/1','Les logements','logements/2','Présenter les quinze types de logements par des phrases illustrées au singulier et au pluriel.'],
   ['a1-l04','a1-l04/1','Les pièces du logement','a1-l04/2','Reprendre le lieu ou la pièce visité avec un article défini et marquer l’élision.'],
   ['adresse','adresse/1','Les adresses','adresse/2','Distinguer les indications du facteur et les repères du quartier des descriptions de pièces.'],
@@ -293,10 +324,23 @@ const retained=identityBank.cases.filter(c=>identityForms.includes(c.marked))
 assert.ok(retained.length)
 rows.push([...associated.slice(0,7),'Source associée',...associated.slice(8,10),...situation(identityBank,'Associer les formes',
   'Sur les '+identityBank.cases.length+' entrées de la source, '+retained.length+' phrases apparaissent dans la liste spécialisée après regroupement par forme. Ne pas additionner les deux séries.')])
+// Les séries par notion remplacent les séries transversales dans le menu.
+// Vérifier séparément les cinq anciennes banques qui restent lisibles.
+for(const unit of ['nationalites','metiers','a1-l02','parente','etatCivil']){
+  const bank=situationBanks.get(unit)
+  if(usedCases.has(bank.cases[0].id)) continue
+  const path=rows.find(r=>r[2]===unit).slice(0,4)
+  const next=rows.find(r=>r[2]===unit && /^(accord|determinants|pronoms|notions)\//.test(r[10]))
+  assert.ok(next,unit)
+  rows.push([...path,'Ancienne banque',unit+'/'+bank.revision,bank.rule,'Archive','','',...situation(bank,'Fiche enregistrée',
+    'Les nouveaux exercices se choisissent par notion. L’ancienne banque reste lisible dans les dossiers enregistrés.',
+    'Conserver',next[5])])
+}
 assert.equal(usedCases.size,8050+250)
 const visible=rows.filter(r=>!['Archive','Ressource','Série courte','Source associée'].includes(r[7]))
 assert.equal(new Set(visible.map(r=>[r[1],r[2],r[5]].join('/'))).size,visible.length)
-assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,191)
+assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,189)
+assert.equal(new Set(rows.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,191)
 assert.ok(rows.every(r=>r.length===17 && r.every(v=>v!=null) && r[15]),'Une décision est incomplète.')
 const table=[['Niveau','Leçon','Unité','Sous-thème','Notion du menu','Accès','Titre','Sélecteur','Théories associées','Extrait du lexique actif','Référence commune','Objectif ou règle','Cas de la source','Étape ou consigne','Décision éditoriale','Motif de relecture','Renvoi'],...rows]
 const cell=value=>'"'+String(value).replaceAll('"','""').replace(/[\r\n]+/g,' ')+'"'

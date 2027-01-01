@@ -14,6 +14,16 @@ const { atelierA1 } = load(root + '/src/fle/grammaire/a1/ateliers')
 const { grammarTarget } = load(root + '/src/fle/grammaire/cibles')
 const { exerciseTitle } = load(root + '/src/fle/entrainement/titles')
 const { trainingCases } = load(root + '/src/fle/entrainement/Grammaire')
+const { fleTypes } = load(root + '/src/fle/catalog')
+const { unitFor } = load(root + '/src/fle/dossier/parcours')
+const { fleMenu } = load(root + '/src/fle/activity-menu')
+const specific = {
+  nationalites:['Accorder la nationalité','L’adjectif s’accorde avec la personne ou le groupe.','Il est suisse. Parlez de ses deux sœurs.<br>→ Elles sont suisses.'],
+  metiers:['Présenter un métier','Accorder le nom de métier et choisir son article.','Paul est boulanger. Et Léa ?<br>→ Léa est boulangère.'],
+  'a1-l02':['Déterminants possessifs','Identifier la personne, puis le genre, le nombre et le premier son du nom.','Je regarde … photos avec … amie.<br>→ Je regarde mes photos avec mon amie.'],
+  etatCivil:['Parler de sa situation familiale','Accorder le verbe et l’adjectif avec la personne décrite.','Ma sœur et moi, nous … (être, marié). Deux femmes parlent.<br>→ Ma sœur et moi, nous sommes mariées.'],
+  parente:['Présenter sa famille élargie','Employer de ou d’ selon le premier son du prénom.','Le frère … Ali est ici.<br>→ Le frère d’Ali est ici.'],
+}
 const docs = root + '/docs/grammaire/'
 const output = docs + 'exercices-a1-par-sous-theme.md'
 const guide = fs.readFileSync(docs + 'catalogue-exercices-a1.md', 'utf8').split('\n')
@@ -68,7 +78,7 @@ const lines = [
   '[Consignes et exemples corrigés](catalogue-exercices-a1.md) · [Guide de vocabulaire](vocabulaire-a1.md) · [Plan de grammaire](exercices-fle-a1.md)', '',
   '## Lire le tableau', '',
   '**Vocabulaire** · Les deux colonnes comparent les mots de départ à la banque complète. Le nombre en gras indique combien des ' + vocab.length + ' formats de la progression sont accessibles. Les codes qui suivent « sauf » indiquent les formats absents pour ces mots.', '',
-  '**Grammaire** · Les 84 banques de 50 situations couvrent les sous-thèmes hors salutations. Les exemples G11 et G12 donnent une transformation et son corrigé quand ces activités sont proposées. L’identité dispose d’une sélection propre. Les salutations suivent un parcours distinct.', '',
+  '**Grammaire** · Les rubriques spécialisées indiquent les formats du menu actif. Les autres parcours utilisent des banques de 50 situations. Les exemples G11 et G12 donnent une transformation et son corrigé quand ces activités sont proposées. L’identité dispose d’une sélection propre. Les salutations suivent un parcours distinct.', '',
   '## Accès par leçon', '',
 ]
 for (let i = 0; i < lessons.length; i += 6) {
@@ -111,6 +121,19 @@ for (const lesson of lessons) {
     if (unit === greetingUnit) {
       examples.push('Politesse et pronoms sujets', ...greetings)
       plan.push(row([title,'Choisir entre tu et vous','Le pronom et la formule de politesse conviennent à la personne.', 'Exemple oral · Vous arrivez en classe le matin. Saluez votre professeur.<br>→ Bonjour, Monsieur !']))
+    } else if(specific[unit]) {
+      const type=fleTypes.find(t=>unitFor(t)===unit)
+      const menu=fleMenu(type,{topic:type.topic,exerciseType:type.id})
+      const groups=new Map()
+      for(const {options,section,label} of menu.items) {
+        if(options?.part!=='grammaire' || options.context) continue
+        const group=groups.get(section) ?? []
+        group.push(label)
+        groups.set(section,group)
+      }
+      assert.ok(groups.size,unit)
+      for(const [section,labels] of groups) examples.push('**'+section+'** · '+labels.join(' · '))
+      plan.push(row([title,...specific[unit]]))
     } else {
       const ids = available(initial, 'grammaire', unit)
       assert.deepEqual(ids, new Set(unit === 'identite' ? identityOrder : grammar), title)
