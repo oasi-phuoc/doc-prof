@@ -61,7 +61,28 @@ Les 130 cas de G117 à G129 ont été relus et 43 ajustés. Deux points du cahie
 | G128 · Programme | B, 4 | La forme demandée sur l’affiche détermine le choix du futur simple. Les deux futurs expriment un projet. |
 | G129 · Réservation | B, 5, 9 | Dans la confirmation, le groupe répond « nous aurons la salle » et s’adresse au centre avec « vous installerez les chaises ». |
 
-**Reste à relire dans cette passe** · 40 objectifs A2 (G130 à G169) et 22 B1 du menu, puis 91 archives A1. Les 191 décisions « À relire » et les remarques du classeur sont conservées. Pour valider une banque en classe, relever le code du cas, les réponses également acceptables et les difficultés observées. Reporter la décision dans la feuille du niveau.
+## A2.9 à A2.14 · École, dons, repas et loisirs
+
+Sur les 140 cas relus, 42 ont été ajustés. Deux titres du lot précédent ont aussi été précisés pour G122-B et G125-B. Dans la fiche de poterie, les quatre réponses se placent sur les traits de couleur de la fiche. Les exercices de peinture distinguent le pronom devant le verbe conjugué du pronom devant l’infinitif.
+
+| Objectif | Cas modifiés | Point à observer en classe |
+|---|---|---|
+| G130 · Livres | A, B | Pour chaque livre, écrire une seule phrase. Le livre plaît aux enfants dans la première. Le groupe le vend dans la seconde. |
+| G131 · Aide aux devoirs | A, 3, 6, 10 | Dans « la trousse qu’il utilise », le relatif est complément. L’emploi du présent permet d’isoler l’élision de « que ». |
+| G132 · Vêtements | B, 6 | Les deux bénévoles répondent « nous nous sommes renseignées ». Pour Ana et Marc, écrire « renseignés ». |
+| G133 · Entraide | A, 5 | Chaque personne donne ou montre quelque chose à l’autre. Faire distinguer la réciprocité du geste d’une personne seule. |
+| G134 · Dons | A, 8 | Le premier « vous » est le sujet. Le second appartient au verbe « se renseigner ». |
+| G135 · Service au restaurant | A, B, 5, 6 | L’heure de départ de l’attente et sa durée sont deux indications différentes. Vérifier les quatre expressions sur la frise du service. |
+| G136 · Durées | A, B, 4, 6, 8, 9, 10 | « En » indique ici le temps nécessaire pour préparer le plat, « pendant » la durée du travail et « pour » la durée prévue du contrat. |
+| G137 · Pause de midi | A, B, 5, 6 | L’attente du plat commence à la commande. L’heure d’arrivée au restaurant peut être antérieure. |
+| G138 · Poterie | B, 3 | Compléter les quatre traits avec « le », « la », « l’ » et « les ». L’apostrophe précède directement « utilise ». |
+| G139 · Peinture | A, B, 3, 6, 10 | « Je vais la prendre et je vais l’accrocher. » Les deux pronoms reprennent la photo, le second s’élide devant une voyelle. |
+| G140 · Cuisine | 4 | Les apprentis reçoivent un seul saladier. Le groupe « aux apprentis » correspond à « leur ». |
+| G141 · Sortie | 4, 10 | Vérifier le nombre des destinataires, puis placer « lui » ou « leur » devant « proposer ». |
+| G142 · Bateau | 5, 9 | Au seuil de 11 h, la visite du village reste possible. Les deux décisions sont au futur simple. |
+| G143 · Pluie | A, B, 9 | Distinguer « S’il pleut, nous n’irons pas à la plage. » de « Nous irons nous baigner s’il ne pleut pas. » Le groupe verbal négatif change de place. |
+
+**Reste à relire dans cette passe** · 26 objectifs A2 (G144 à G169) et 22 B1 du menu, puis 91 archives A1. Les 191 décisions « À relire » et les remarques du classeur sont conservées. Pour valider une banque en classe, relever le code du cas, les réponses également acceptables et les difficultés observées. Reporter la décision dans la feuille du niveau.
 
 ## Contrôle des feuilles élève et des corrigés
 

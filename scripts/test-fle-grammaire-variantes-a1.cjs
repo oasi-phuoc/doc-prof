@@ -223,6 +223,20 @@ test('A2 · auxiliaires, participe passé et pronom de lieu dans les démarches 
     assert.match(réponse, /(?:vais|va|allez|allons)(?: pas)? y /iu)
 })
 
+test('A2 · les quatre pronoms en poterie et leur place devant l’infinitif en peinture', () => {
+  const options={context:'G138'}
+  const argile=contextItems(options)[1]
+  const face={options,unit:'poterieA2'}
+  const html=renderToStaticMarkup(createElement(ContextSheet,{face,correction:false}))
+  assert.equal((html.match(/class="fle-blank"/gu)??[]).length,4)
+  assert.doesNotMatch(html,/…|___|Je l’utilise/)
+  const mots=argile.answer.split('. ').map(s=>s.match(/^Je (le |la |l’|les )/u)?.[1].trim())
+  assert.deepEqual(mots,['le','la','l’','les'])
+  const [photo,materiel]=contextItems({context:'G139'})
+  assert.match(photo.answer,/vais la prendre .*vais l’accrocher/u)
+  assert.match(materiel.answer,/dois les ranger.*ne peux pas la laver/u)
+})
+
 test('A2 · pronoms et conditions pour les dons et les loisirs', () => {
   for (const cas of [variantesA2.G130,variantesA2.G131])
     for (const [, , réponse] of cas)

@@ -54,8 +54,8 @@ export const collecteSorties: Variantes = {
   G131: [
     [
       'Le cahier sous la table',
-      '« C’est le cahier que Tom a oublié et qui porte une étoile. » Qui a oublié le cahier ? Qu’est-ce qui porte l’étoile ? Recopiez le pronom relatif associé à chaque réponse.',
-      'Tom a oublié le cahier, « que ». Le cahier porte une étoile, « qui ».',
+      '« C’est le cahier que Tom a oublié et qui porte une étoile. » Quel mot remplace le cahier dans chaque partie ? Dites si ce mot est sujet ou complément du verbe qui suit.',
+      '« Que » est complément de « a oublié ». « Qui » est sujet de « porte ».',
       'Le cahier est complément de « a oublié » et sujet de « porte ».',
     ],
     [
@@ -71,10 +71,10 @@ export const collecteSorties: Variantes = {
       'Le tableau a une tache. Utiliser « qui » même devant « a ».',
     ],
     [
-      'Le prêt de la trousse',
-      'Un élève dit « Je cherche la trousse. Il m’a prêté cette trousse. » Réunissez les phrases sans répéter l’objet. Commencez par « Je cherche ».',
-      'Je cherche la trousse qu’il m’a prêtée.',
-      'Le sujet « il » suit le relatif élidé. « Prêtée » s’accorde avec « trousse » placée avant le verbe.',
+      'La trousse que je cherche',
+      '« Je cherche la trousse. Il utilise cette trousse. » Reliez les deux phrases avec la forme correcte de « que » devant « il ». Commencez par « Je cherche ».',
+      'Je cherche la trousse qu’il utilise.',
+      'La trousse est le complément du verbe « utilise ». Devant le sujet « il », « que » devient « qu’ ».',
     ],
     [
       'L’inventaire de la classe',
@@ -96,7 +96,7 @@ export const collecteSorties: Variantes = {
     ],
     [
       'Le matériel d’un élève',
-      'Choisissez deux objets scolaires. Présentez le premier avec « qui » et une caractéristique. Indiquez l’usage du second avec « qu’il ». Nommez l’élève dans la première phrase.',
+      'Choisissez deux objets scolaires. Nommez un élève et décrivez son premier objet avec « qui ». Expliquez à quoi sert le second objet avec « qu’il ».',
       'Léo a un stylo qui écrit en bleu. Il garde aussi une règle qu’il utilise en géométrie.',
       'Accepter deux objets différents. « Il » doit renvoyer à l’élève déjà nommé.',
     ],
@@ -122,7 +122,7 @@ export const collecteSorties: Variantes = {
     ],
     [
       'La réponse du binôme',
-      'Ana et Marc déclarent « Nous avons demandé si les pulls sont acceptés. » Remplacez « avons demandé » par « se renseigner » au passé composé et gardez « nous ». Utilisez le groupe « sur les pulls acceptés ».',
+      'Ana et Marc ont demandé quels pulls le centre accepte. Faites-les parler ensemble avec « nous ». Utilisez « se renseigner » au passé composé et le groupe « sur les pulls acceptés ».',
       'Nous nous sommes renseignés sur les pulls acceptés.',
       'Le premier « nous » est sujet. Le second appartient au verbe pronominal. L’accord est au masculin pluriel pour le binôme mixte.',
     ],
@@ -166,8 +166,8 @@ export const collecteSorties: Variantes = {
     ],
     [
       'Les tailles des pantalons',
-      'Chacun des deux vendeurs montre à l’autre les étiquettes des pantalons. Reformulez au présent avec « les vendeurs » et « se montrer ».',
-      'Les vendeurs se montrent les étiquettes des pantalons.',
+      'Chacun des deux bénévoles montre à l’autre les étiquettes des pantalons. Reformulez au présent avec « les bénévoles » et « se montrer ».',
+      'Les bénévoles se montrent les étiquettes des pantalons.',
       '« Se » signifie ici « l’un à l’autre ». Accorder « montrent » avec le sujet pluriel.',
     ],
     [
@@ -236,7 +236,7 @@ export const collecteSorties: Variantes = {
       'Un appel à confirmer',
       'Formez la question à un groupe mixte avec « est-ce que ». [renseignés] [vous] [sur les jouets en bois ?] [Est-ce que] [vous êtes]',
       'Est-ce que vous vous êtes renseignés sur les jouets en bois ?',
-      'Le premier « vous » indique le sujet. Le second accompagne « êtes ». Le participe se termine par és.',
+      'Le premier « vous » est le sujet. Le second fait partie du verbe « se renseigner ». Le participe se termine par és.',
     ],
     [
       'Le bilan avant la collecte',
@@ -266,14 +266,14 @@ export const collecteSorties: Variantes = {
     ],
     [
       'Les premiers clients',
-      'Il est 12 h 20. Les clients sont arrivés à midi et attendent encore leur pizza. Écrivez deux phrases. Situez l’arrivée avec « il y a » et le début de l’attente avec « depuis » suivi d’une heure.',
+      'Il est 12 h 20. Les clients sont arrivés à midi et attendent encore leur pizza. Situez l’arrivée avec « il y a » et le début de l’attente avec « depuis » suivi de l’heure d’arrivée.',
       'Ils sont arrivés il y a vingt minutes. Ils attendent leur pizza depuis midi.',
       'L’arrivée est ponctuelle. L’attente continue au moment de parler.',
     ],
     [
       'La pause du serveur',
-      'Le serveur a pris sa pause de 14 h à 14 h 15. Il est 14 h 45. Son service du soir commence à 15 h. Indiquez la durée de la pause et le délai avant la reprise.',
-      'Il a fait une pause pendant quinze minutes. Il reprend son service dans quinze minutes.',
+      'Le serveur a pris sa pause de 14 h à 14 h 15. Il est 14 h 45. Le prochain service commence à 15 h. Indiquez la durée de la pause avec « pendant » et le délai avant le service avec « dans ».',
+      'Le serveur a fait une pause pendant quinze minutes. Le prochain service commence dans quinze minutes.',
       'La même durée concerne le passé puis l’avenir. Utiliser « pendant » et « dans ».',
     ],
     [
@@ -310,7 +310,7 @@ export const collecteSorties: Variantes = {
     ],
     [
       'Dans la file du restaurant',
-      'Vous avez attendu de 12 h à 12 h 25. Est-ce une durée vécue ou une durée prévue ? Complétez la réponse avec « pendant » ou « pour » et la durée exacte.',
+      'Vous avez attendu de 12 h à 12 h 25. Est-ce une durée vécue ou une durée prévue ? Indiquez la durée exacte avec « pendant » ou « pour ». Commencez la phrase par « J’ai attendu ».',
       'Durée vécue. J’ai attendu pendant vingt-cinq minutes.',
       'La file est terminée. « Pendant » permet de préciser la durée réelle de l’attente.',
     ],
@@ -322,9 +322,9 @@ export const collecteSorties: Variantes = {
     ],
     [
       'Le temps du chef',
-      '« Le chef a terminé la soupe pour dix minutes. Le serveur a marché en dix minutes dans la salle. » Corrigez avec « en » pour le résultat et « pendant » pour l’activité.',
-      'Le chef a terminé la soupe en dix minutes. Le serveur a marché pendant dix minutes dans la salle.',
-      'On sait quand la soupe est terminée. Pour la marche, on donne seulement la durée.',
+      '« Le chef a préparé la soupe pour dix minutes. Le serveur a discuté en dix minutes avec un client. » Corrigez avec « en » pour le temps nécessaire et « pendant » pour l’activité.',
+      'Le chef a préparé la soupe en dix minutes. Le serveur a discuté pendant dix minutes avec un client.',
+      '« En » mesure le temps de préparation de la soupe. « Pendant » indique la durée de la discussion.',
     ],
     [
       'La saison d’été',
@@ -334,19 +334,19 @@ export const collecteSorties: Variantes = {
     ],
     [
       'La pizza du midi',
-      'La pizza est prête en 12 minutes. La cliente mange pendant 20 minutes. Inversez les rôles du 12 et du 20 sans changer la nature des durées. Réécrivez les deux phrases en lettres.',
+      'Le ticket indique « La pizza est prête en 12 minutes. La cliente mange pendant 20 minutes. » Les deux nombres ont été inversés. Rectifiez les deux durées en les écrivant en lettres.',
       'La pizza est prête en vingt minutes. La cliente mange pendant douze minutes.',
       'Le résultat reste lié à « en ». L’activité garde « pendant » même quand le nombre change.',
     ],
     [
       'Un concours de cuisine',
-      'Décrivez une épreuve. Choisissez le plat et le temps nécessaire pour le finir. Indiquez aussi une activité faite pendant une durée de votre choix. Employez « en » puis « pendant ».',
+      'Choisissez un plat du menu végétarien. Dites combien de temps il vous a fallu pour le préparer. Précisez la durée d’une étape de la recette. Employez « en » puis « pendant ».',
       'J’ai préparé la soupe en trente minutes. J’ai remué le mélange pendant cinq minutes.',
       'Vérifier que la durée de l’activité convient à la préparation. Le premier verbe annonce un résultat.',
     ],
     [
       'Le banquet de l’équipe',
-      'Votre équipe réserve une salle. Choisissez la durée prévue de la location et la durée réelle de la fête, plus courte. Écrivez les deux informations avec « pour » et « pendant ».',
+      'Votre équipe réserve une salle pour une fête. Précisez la durée de réservation avec « pour ». Indiquez avec « pendant » combien de temps vous avez dansé. La danse dure moins longtemps que la réservation.',
       'Nous avons réservé la salle pour quatre heures. Nous avons dansé pendant trois heures.',
       'La durée vécue avec « pendant » doit être inférieure à la durée prévue avec « pour ».',
     ],
@@ -366,7 +366,7 @@ export const collecteSorties: Variantes = {
     ],
     [
       'Le train à prendre',
-      'Il est 13 h 10. Votre train part à 13 h 40. Le serveur a apporté l’addition à 13 h 05. Indiquez le temps écoulé depuis l’addition puis le temps qui reste avant le train.',
+      'Il est 13 h 10. Votre train part à 13 h 40. Le serveur a apporté l’addition à 13 h 05. Indiquez le temps écoulé depuis l’addition avec « il y a », puis le temps qui reste avant le train avec « dans ».',
       'L’addition est arrivée il y a cinq minutes. Mon train part dans trente minutes.',
       'Choisir le passé et « il y a » pour l’addition, puis « dans » pour le train.',
     ],
@@ -374,7 +374,7 @@ export const collecteSorties: Variantes = {
       'Deux heures différentes',
       'Vous êtes arrivé à 11 h 50 et vous avez commandé les frites à midi. Il est 12 h 10 et elles ne sont pas là. Corrigez « J’attends les frites depuis vingt minutes. » Précisez aussi depuis quand vous êtes au restaurant.',
       'J’attends les frites depuis dix minutes. Je suis au restaurant depuis 11 h 50.',
-      'Le début du repas et celui de l’attente sont différents. Distinguer l’heure de la commande de celle de l’arrivée.',
+      'L’arrivée au restaurant précède la commande de dix minutes. Seule la commande marque le début de l’attente des frites.',
     ],
     [
       'Un service terminé',
@@ -405,7 +405,7 @@ export const collecteSorties: Variantes = {
     [
       'Dans l’atelier de poterie',
       '« Le vase, je le tourne. La tasse, je la décore. Les bols, je les lave. » Relevez chaque pronom et indiquez le nom qu’il remplace.',
-      'Le reprend le vase, la reprend la tasse, les reprend les bols.',
+      '« Le » reprend le vase. « La » reprend la tasse. « Les » reprend les bols.',
       '« Le » et « la » dépendent du genre du nom. Avec « les », les objets sont au pluriel.',
     ],
     [
@@ -453,10 +453,10 @@ export const collecteSorties: Variantes = {
   ],
   G139: [
     [
-      'Le carnet du photographe',
+      'Le pinceau du peintre',
       '« Mon pinceau, je le cherche. Ma photographie, je la retrouve. » Associez chaque pronom à un objet et dites quel objet manque encore.',
       'Le désigne le pinceau, la désigne la photographie. Le pinceau manque encore.',
-      'Le genre du pronom permet d’identifier l’objet. Le photographe a retrouvé la photographie.',
+      'Le genre du pronom permet d’identifier l’objet. Seule la photographie a été retrouvée.',
     ],
     [
       'Sur le chevalet',
@@ -472,9 +472,9 @@ export const collecteSorties: Variantes = {
     ],
     [
       'Une photo à accrocher',
-      '« Tu accroches la photo dans le hall ? » Expliquez que vous ne pouvez pas encore le faire et que vous exposez la photo demain. Utilisez « accrocher » puis « exposer » au présent. Évitez de répéter « la photo ».',
-      'Je ne l’accroche pas encore. Je l’expose demain.',
-      'Devant les deux verbes qui commencent par une voyelle, « la » devient « l’ ». Encadrer « l’accroche » par « ne » et « pas ».',
+      '« Tu accroches la photo dans le hall ? » Répondez que vous ne pouvez pas encore le faire et que vous allez exposer la photo demain. Utilisez deux pronoms. Gardez « accrocher » et « exposer » à l’infinitif.',
+      'Je ne peux pas encore l’accrocher. Je vais l’exposer demain.',
+      '« La » devient « l’ » devant les deux infinitifs. La négation encadre « peux ».',
     ],
     [
       'Les couleurs du dessin',
@@ -496,9 +496,9 @@ export const collecteSorties: Variantes = {
     ],
     [
       'Un message à mon voisin',
-      'Un camarade cherche deux feutres et un appareil photo. Vous voyez les premiers, mais l’appareil est absent. Écrivez une réponse sans les noms. Précisez où se trouvent les feutres.',
-      'Je les vois sur la table. Je ne le trouve pas.',
-      'Le pluriel « les » reprend les feutres, le masculin « le » reprend l’appareil. Donner un repère de lieu.',
+      'Un camarade cherche deux feutres et un appareil photo. Vous pouvez prêter les feutres. Vous ne retrouvez pas l’appareil. Répondez avec « je peux » puis « je ne peux pas ». Employez « les » puis « le ».',
+      'Je peux te les prêter. Je ne peux pas le retrouver.',
+      'Vérifier « les » avant « prêter » et « le » avant « retrouver ». Accepter aussi « Je peux les prêter ».',
     ],
   ],
   G140: [
@@ -510,8 +510,8 @@ export const collecteSorties: Variantes = {
     ],
     [
       'Un saladier à partager',
-      'À qui renvoie « leur » dans « Les apprentis arrivent et le chef leur passe le saladier » ? Remplacez le pronom par les destinataires et gardez le verbe.',
-      'Le chef passe le saladier aux apprentis.',
+      '« Les apprentis arrivent et le chef leur passe le saladier. » Qui reçoit le saladier ? Réécrivez la deuxième partie en nommant les destinataires. Commencez par « Le chef ».',
+      'Les apprentis. Le chef passe le saladier aux apprentis.',
       '« Leur » correspond à « aux apprentis ». Il désigne le groupe qui reçoit le saladier.',
     ],
     [
@@ -560,7 +560,7 @@ export const collecteSorties: Variantes = {
     ],
     [
       'Un message pour les enfants',
-      '« Je vais leur envoyer un dessin. » Cette phrase peut-elle s’adresser à Léa seule ou à Léa et ses amis ? Réécrivez-la avec les destinataires à la place du pronom.',
+      '« Je vais leur envoyer un dessin. » Qui va recevoir le dessin, Léa seule ou Léa et ses amis ? Réécrivez la phrase en nommant les destinataires.',
       'Je vais envoyer un dessin à Léa et à ses amis.',
       '« Leur » renvoie à plusieurs destinataires. Le dessin, lui, est unique.',
     ],
@@ -596,8 +596,8 @@ export const collecteSorties: Variantes = {
     ],
     [
       'À chacun son invitation',
-      'Proposez par écrit une activité à une amie et une autre à deux camarades. Nommez les destinataires avant de les reprendre avec « lui » et « leur ».',
-      'Nina aime les films. Je vais lui proposer le cinéma. Mes voisins aiment marcher. Je vais leur proposer une promenade.',
+      'Vous organisez une sortie. Nommez une amie puis deux camarades. Pour chaque groupe, ajoutez une phrase au futur proche avec « lui » ou « leur » pour annoncer l’activité que vous allez proposer.',
+      'Nina aime les films. Je vais lui proposer le cinéma. Ali et Zoé aiment marcher. Je vais leur proposer une promenade.',
       'Les deux destinataires doivent être identifiables, avec un pronom singulier puis un pronom pluriel.',
     ],
   ],
@@ -616,7 +616,7 @@ export const collecteSorties: Variantes = {
     ],
     [
       'Le seuil de onze heures',
-      'Les deux notes indiquent « bateau à 11 h ou avant, visite du village » et « après 11 h, tour du lac ». Écrivez une phrase avec « si » et « sinon », « le bateau » puis « nous ».',
+      'Avant 11 h ou à 11 h, le groupe visite le village. Après 11 h, il fait le tour du lac. Écrivez deux phrases avec « Si le bateau arrive » puis « Sinon ». Annoncez les deux décisions au futur avec « nous ».',
       'Si le bateau arrive à 11 h ou avant, nous visiterons le village. Sinon, nous ferons le tour du lac.',
       'À 11 h exactement, la visite est possible. Vérifier le présent de « arrive » et les futurs.',
     ],
@@ -640,7 +640,7 @@ export const collecteSorties: Variantes = {
     ],
     [
       'Une sortie à organiser',
-      'Inventez une heure limite pour le bateau. Dites ce que votre groupe fera si le bateau arrive avant cette heure. Ajoutez un autre projet après « sinon ».',
+      'Inventez une heure limite pour le bateau. Dites au futur simple ce que votre groupe fera si le bateau arrive avant cette heure. Ajoutez un autre projet au futur simple après « sinon ».',
       'Si le bateau arrive avant 14 h, nous monterons au village. Sinon, nous resterons au bord du lac.',
       'Vérifier le seuil, les deux projets différents et les futurs simples.',
     ],
@@ -690,7 +690,7 @@ export const collecteSorties: Variantes = {
     ],
     [
       'Ma journée de vacances',
-      'Deux météos sont possibles demain. Choisissez deux activités différentes. Commencez une phrase par « Si » et terminez l’autre par la condition.',
+      'Imaginez deux situations météo pour demain et deux activités différentes. Rédigez les conditions au présent et les projets au futur simple. Commencez une phrase par « Si » et terminez l’autre par la condition.',
       'Si le soleil revient, je nagerai dans le lac. Je visiterai le musée s’il pleut.',
       'Vérifier deux conditions au présent, deux décisions au futur simple et deux ordres différents.',
     ],
