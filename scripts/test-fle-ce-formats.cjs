@@ -86,8 +86,10 @@ const firstIndex = {
   'savA2':43,
   'autoA2':39,
   'a2-l02':39,
+  'locationAutoA2':39,
 }
 const topics = {
+  'locationAutoA2':/location|lou[eé]|guichet|voiture|camion|véhicule|agence|contrat|réserv|permis|clés?|minibus|facture|conduct|prix|pneu|siège|parking|garag|carte de crédit|assurance/iu,
   'a2-l02':/train|tram|métro|bus|autocar|ferry|ticket|gare|billet|wagon|navette|quai|départ|conducteur|automate|arrêt|ligne|abonnement|bateau|voie/iu,
   'autoA2':/voiture|auto|parking|conduct|volant|condui|gare[rz]|ceinture|pneu|garage|péage|route|pont|tunnel|piste cyclable|passage piéton|rond-point|camion|carburant|moto|station|mécanicien|véhicule|carrosserie|trajet|détour|feu|siège|coffre/iu,
   'savA2':/panne|cass|abîm|répar|retour|échange|remplac|problème|téléphone|écran|technicien|atelier|garantie|défaut|matériel|appareil|remboursem|rendre|facture|chargeur|câble|ordinateur|ticket|clavier|télécommande|casque|vendeur|magasin|devis|montre|boutique|rapporter|livreur|formulaire|mécanicien/iu,
