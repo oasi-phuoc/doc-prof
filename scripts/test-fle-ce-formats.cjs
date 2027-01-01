@@ -76,8 +76,10 @@ const firstIndex = {
   meteo:38,
   'a1-l19':44,
   'a1-l20':44,
+  musees:44,
 }
 const topics = {
+  musees:/musée|visite|exposition|guide|portrait|tableau|sculpture|mosaïque|œuvre|aquarelle|salle des|dessin/iu,
   'a1-l20':/spectacle|théâtre|film|scène|danse|orchestre|concert|cinéma|représentation|acteur|musicien|festival|pièce|opéra|bal\b|invitation|cirque|ballet|guitare|chanteuse|chanson|musique|défilé|comédie|clown|billet/iu,
   'a1-l19':/vélo|tennis|sport|piscine|nager|natation|football|foot\b|randonnée|patin|glace|course|ballon|yoga|judo|escalade|ping-pong|badminton|balade|piste|club|raquette/iu,
   meteo:/pluie|pleuv|pleut|neig|vent|froid|givre|gel|grêl|nuage|orage|averse|chaleur|soleil|temps|couvert|température|degrés|chaud|météo|brouillard|tonnerre/iu,
