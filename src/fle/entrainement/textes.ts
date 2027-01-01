@@ -28,7 +28,7 @@ for(const w of ['courts','longs','bouclés','frisés']) descriptionPhrases['les 
 const themed=new Map(Object.entries({ ...targeted, ...descriptions }))
 export function phrases(c:Card):string[] {
   if (familyWords.has(c.word) && c.phrase) return [c.phrase,...(alternatives.get(c.word) ?? [])]
-  const examples=themed.get(c.word)
+  const examples=c.word==='gris' && !c.literal ? undefined : themed.get(c.word)
   if (examples) return examples
   if (c.example) {
     const extra=descriptionPhrases[c.word]

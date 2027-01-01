@@ -205,7 +205,7 @@ const {vocabulary} = get('fle/dossier/parcours')
 const {identityStories} = get('fle/entrainement/textes-identite')
 const {editDossier} = get('fle/dossier/worksheet')
 
-for (const [level,count,wordsCount] of [['a1',84,1288],['a2',55,830]]) test(level.toUpperCase()+' · lexique, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
+for (const [level,count,wordsCount] of [['a1',84,1293],['a2',55,830]]) test(level.toUpperCase()+' · lexique, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
   let n=0
   const checked = new Set()
   for (const [topic,units] of Object.entries(subthemes)) if(topic.startsWith('fle-'+level+'-')) for (const unit of units) {
@@ -250,7 +250,7 @@ for (const [level,count,wordsCount] of [['a1',84,1288],['a2',55,830]]) test(leve
     assert.deepEqual(ids,[5,3,17,7,9,11,21,22,27,28,29,33,34,31,32,49,36,38,48,40,50]
       .filter(id=>a1Batches(cards,id).length && !(unit==='metiers'&&[27,28,29,31,32,33,34].includes(id))),unit)
     for(const [id,amount] of [[5,15],[3,15],[17,6],[7,10],[9,12],[11,10],[21,6],[22,6],[48,10],[36,10],[38,7],[40,4]]) {
-      const available=unit==='portrait' && id===17 ? 5 : unit==='dateInvitation' && id===40 ? 3 : cards.length
+      const available=unit==='portrait' && id===17 ? 4 : unit==='dateInvitation' && id===40 ? 3 : cards.length
       assert.equal(a1Batches(cards,id).flat().length,Math.min(amount,available),unit+' · '+id)
     }
     for (const [left,right] of [[21,22],[27,28],[31,32],[33,34],[48,40]]) {
@@ -299,7 +299,7 @@ for (const [level,count,wordsCount] of [['a1',84,1288],['a2',55,830]]) test(leve
     assert.equal(names.size,20,unit)
     for(const w of wordBank(activity.lesson,unit)){
       const c=describe(w)
-      if(checked.has(c.word)) assert.ok((unit==='tempsJournee' && ['midi','minuit'].includes(c.word)) || ['qualites','a1-l09'].includes(unit) && vocabulary(activity.lesson,'caractere').some(w=>w.word===c.word),unit+' · '+c.word)
+      if(checked.has(c.word)) assert.ok((unit==='couleurs' && c.word==='gris') || (unit==='tempsJournee' && ['midi','minuit'].includes(c.word)) || ['qualites','a1-l09'].includes(unit) && vocabulary(activity.lesson,'caractere').some(w=>w.word===c.word),unit+' · '+c.word)
       checked.add(c.word)
       assert.notEqual(example(c,0),example(c,1),c.word)
       const sentences=phrases(c).map(p=>p.split(/(?<=[.!?]) +/).find(s=>s.includes('~')).replace('~',c.bare))

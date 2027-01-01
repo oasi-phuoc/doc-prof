@@ -32,7 +32,8 @@ addWords('descriptionLieu',positions,{
   'au-dessous de':'G', devant:'H', derrière:'I', entre:'J', 'à côté de':'K',
   'en haut':'L', 'en bas':'M', ici:'N', 'là-bas':'O',
 })
-addWords('portrait',[...appearance,...extraAppearance],{
+addWords('portrait',[...appearance,...extraAppearance,{word:'gros'},{word:'élégant'}],{
+  musclé:'k',verts:'l',raides:'m',ondulés:'n',gris:'o',clairs:'p',foncés:'q',chauve:'r',
   gros:'V',âgé:'W',courts:'X',longs:'Y',blonds:'Z',bruns:'a',
   bouclés:'b',frisés:'c',fort:'d',élégant:'e',châtains:'f',noirs:'g',blancs:'h',bleus:'i',sportif:'j',
 })
