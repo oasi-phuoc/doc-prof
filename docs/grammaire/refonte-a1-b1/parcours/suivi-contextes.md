@@ -1,4 +1,4 @@
-# Grammaire en contexte · Relecture des 191 banques historiques
+# Grammaire en contexte · Relecture des 100 banques du menu et contrôle d’impression des 191 banques
 
 Les 191 objectifs ont chacun dix exercices accompagnés d’un corrigé. **100 objectifs sont dans le menu**, dont 12 en A1, 66 en A2 et 22 en B1. Les 91 autres restent accessibles en rouvrant les fiches A1 enregistrées. Les renvois de la bibliothèque B1 mènent aux mêmes 22 banques.
 
@@ -140,7 +140,29 @@ Sur les 110 exercices relus, 40 ont été ajustés. Les horaires dans les corrig
 | G179 · Au comptoir | A, 3, 6, 10 | Remplacer l’objet seul, puis la destinataire seule. Faire comparer ces deux étapes à « Le réparateur le lui rend ». |
 | G180 · Emploi à la bibliothèque | 3, 4, 9 | Le candidat agit « pour aider les lecteurs ». L’action suivante revient aux lecteurs dans « pour qu’ils puissent utiliser l’ordinateur ». |
 
-**Reste à relire dans cette passe** · 11 objectifs B1 du menu (G181 à G191). Les 91 archives A1 restent réservées aux sauvegardes. Les 191 décisions « À relire » et les remarques du classeur sont conservées. Pour valider une banque en classe, relever le code du cas, les réponses également acceptables et les difficultés observées. Reporter la décision dans la feuille du niveau.
+## B1.7 à B1.15 · Du logement aux projets de quartier
+
+Sur les 110 exercices relus, 44 ont été ajustés. Les cas de budget, de réservation et de travail en équipe donnent toutes les données nécessaires à la décision. Dans les réponses ouvertes, une formulation différente est recevable si elle respecte la construction et les faits fournis.
+
+| Objectif | Cas modifiés | Point à observer en classe |
+|---|---|---|
+| G181 · Colocation | A, 5, 6, 8, 10 | À Lausanne, additionner 690 et 90 francs. À Renens, les charges sont comprises dans les 760 francs. Comparer ensuite des trajets de 5 et 25 minutes avec « alors que ». |
+| G182 · Réunion | A, 4, 6 | Prévoir une place pour chacun des 15 bénévoles. La salle de 20 places coûte 30 francs sur les 40 disponibles. Vérifier « Il faut que nous réservions » et le délai. |
+| G183 · Message du cabinet | B, 7, 9 | Dany doit transmettre le nouvel horaire de 14 h. Le message rapporte une information avec « que » et une consigne avec « de » et l’infinitif. |
+| G184 · La pause | A, B, 9 | Le mardi, Sofia marche en écoutant la radio. Le lundi, la lecture et la marche ont des sujets différents. |
+| G185 · Le carnet | A, 3, 9 | Le regret avec « j’aurais dû » porte sur une action à faire autrement. La décision pour la prochaine pause s’écrit au futur. |
+| G186 · Au restaurant | B, 3, 6, 10 | Le prix de 23 francs au Port inclut la boisson à 4 francs. Le menu à 18 francs respecte le budget. Vérifier la cause après « parce que » et la conséquence après « donc ». |
+| G187 · Prototype | 5, 6, 9 | Les mouvements détectés par le capteur deviennent le sujet de la phrase passive. « La lampe s’allume » reste telle quelle. |
+| G188 · Communiqué du 6 juin | A, B, 4, 9 | Les prêts continuent. Seule la salle de lecture ferme vendredi. Exprimer le doute au subjonctif pour la rumeur de fermeture totale. |
+| G189 · Interview | 3, 4, 6, 7, 10 | La personne interrogée précise la date. Vérifier « ce qui » pour le sujet de la surprise et « ce qu’elle » pour l’information confirmée. |
+| G190 · Plantation | A, B, 3, 4, 7, 9, 10 | Le subjonctif passé décrit la plantation des douze premiers arbres. Il en reste six à planter. Il faut deux volontaires pour les outils mercredi. |
+| G191 · Partage de l’espace | A, 6, 7, 10 | Conserver l’indicatif après « même si ». Le jardin et les places de livraison occupent six places en tout. Le compromis reste soumis au vote. |
+
+## Bilan des banques du menu
+
+Les **1 000 exercices des 100 objectifs proposés** ont été relus. La comparaison de l’onglet **Exercices** avec sa version avant relecture (révision `e6a1b4bf5`) donne **339 cas distincts modifiés**, dont 38 en A1, 217 en A2 et 84 en B1. Chaque cas compte une seule fois, même si plusieurs champs ont changé. Les **910 cas des 91 archives A1** restent accessibles par les fiches sauvegardées. Le contrôle de ces archives porte sur l’impression. Leur contenu est inchangé.
+
+**À vérifier en classe.** Les 191 décisions « À relire » et les remarques du classeur sont conservées. Pour valider une banque en classe, relever le code du cas, les réponses également acceptables et les difficultés observées. Reporter la décision dans la feuille du niveau.
 
 ## Contrôle des feuilles élève et des corrigés
 
@@ -150,8 +172,8 @@ Le passage en couleur avec le tirage 27 a porté sur les 63 leçons. Chaque banq
 |---|---:|---:|---:|---:|
 | A1 | 103 | 1 030 | 830 | 312 |
 | A2 | 66 | 660 | 542 | 205 |
-| B1 | 22 | 220 | 198 | 77 |
-| **Total** | **191** | **1 910** | **1 570** | **594** |
+| B1 | 22 | 220 | 202 | 79 |
+| **Total** | **191** | **1 910** | **1 574** | **596** |
 
 Aucune erreur de format, de débordement, de ressource ou d’ordre des cas n’a été signalée. Le contrôle visuel de G008-A a permis de remplacer l’âge par la nationalité sur les deux cartes de cet exercice. Les trois traits restent vides pour Luca sur la fiche élève. Le test des nationalités en contexte compare les trois phrases imprimées du corrigé à la réponse de la banque.
 

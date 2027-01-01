@@ -314,6 +314,16 @@ test('B1 · accords, relatifs et doubles pronoms au musée et au guichet', () =>
 })
 
 test('B1 · le gérondif, les actions achevées et les concessions respectent la construction attendue', () => {
+  const [loyers] = contextItems({context:'G181'})
+  const francs = texte => [...texte.matchAll(/(\d+) francs/gu)].map(([,n])=>Number(n))
+  const [chambre,charges,studio] = francs(loyers.prompt)
+  assert.deepEqual(francs(loyers.answer),[chambre+charges,studio])
+  const repas = contextItems({context:'G186',practiceQuantity:10})[9]
+  const [plat,boisson,menu,budget] = francs(repas.prompt)
+  assert.deepEqual(francs(repas.answer),[plat+boisson,menu])
+  assert.ok(menu<=budget && plat+boisson>budget,repas.prompt)
+  const [plantation] = contextItems({context:'G190'})
+  assert.match(plantation.answer,/aient planté douze arbres.*reste six à planter mercredi/iu)
   for (const [, , réponse] of variantesB1.G184.slice(5))
     assert.match(réponse, /\ben (?:se )?\p{L}+ant\b/iu)
   for (const [, , réponse] of variantesB1.G190.slice(2))

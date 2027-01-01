@@ -15,13 +15,13 @@ export const communicationB1: Variantes = {
       'Deux faits identiques ne produisent pas l’opposition demandée. Devant « elle », employer « alors qu’ ».',
     ],
     [
-      'Le troisième étage',
+      'Deux immeubles et un seul ascenseur',
       'L’immeuble du Lac a un ascenseur. L’immeuble du Pont n’en a pas. Réunissez ces constats avec « alors que » en commençant par l’immeuble du Pont.',
       'L’immeuble du Pont n’a pas d’ascenseur alors que celui du Lac en a un.',
       'Le pronom « celui » évite de répéter « immeuble ». Le contraste repose sur la présence de l’ascenseur.',
     ],
     [
-      'Le bruit du couloir',
+      'Le calme des chambres',
       '« La chambre de Léa est silencieuse alors que celle de Nina est bruyante. » Inversez les deux propositions sans changer l’attribution des chambres. Gardez « alors que ».',
       'La chambre de Nina est bruyante alors que celle de Léa est silencieuse.',
       'Après inversion, revoir les deux prénoms et les deux adjectifs. Le pronom « celle » est féminin.',
@@ -34,7 +34,7 @@ export const communicationB1: Variantes = {
     ],
     [
       'La cuisine partagée',
-      'Reformez la description. Le studio donne un accès privé alors que la colocation demande un partage. [la cuisine est privée] [dans le studio] [dans la colocation.] [alors qu’elle] [est commune]',
+      'Reformez la description des deux cuisines. [La cuisine est privée] [dans le studio] [dans la colocation.] [alors qu’elle] [est commune]',
       'La cuisine est privée dans le studio alors qu’elle est commune dans la colocation.',
       'Le pronom « elle » reprend « la cuisine ». Devant ce pronom, « que » devient « qu’ ».',
     ],
@@ -46,8 +46,8 @@ export const communicationB1: Variantes = {
     ],
     [
       'Ce que je préfère en colocation',
-      'Choisissez deux équipements de votre colocation idéale. Expliquez à un ami ce que vous acceptez de partager et ce que vous préférez garder pour vous. Marquez l’opposition puis justifiez votre choix.',
-      'Je partage volontiers la cuisine alors que je préfère avoir ma salle de bains. Je pars très tôt le matin.',
+      'Dans votre colocation idéale, que partageriez-vous et quel espace voudriez-vous garder pour vous ? Donnez deux exemples avec « alors que » et dites pourquoi.',
+      'Je partagerais la cuisine alors que je préférerais garder ma salle de bains pour moi. Je pars très tôt et je ne veux réveiller personne.',
       'Accepter deux équipements différents. Le contraste entre partage et usage privé doit être clair et motivé.',
     ],
   ],
@@ -61,7 +61,7 @@ export const communicationB1: Variantes = {
     [
       'Tout le monde voit-il le tableau ?',
       '« Je souhaite que les participants puissent lire le tableau. » Quel verbe exprime le souhait ? Quel verbe est au subjonctif ? Donnez l’infinitif des deux formes.',
-      'Je souhaite, souhaiter. Puissent, pouvoir.',
+      '« Souhaite » exprime le souhait. Son infinitif est « souhaiter ». « Puissent » est au subjonctif. Son infinitif est « pouvoir ».',
       'Le souhait déclenche le subjonctif dans la proposition qui suit. « Lire » reste à l’infinitif.',
     ],
     [
@@ -71,7 +71,7 @@ export const communicationB1: Variantes = {
       'Les deux obligations dépendent de la même expression. Avec « vous », écrire « mettiez » et « laissiez ».',
     ],
     [
-      'L’ordre du jour',
+      'La présence des responsables',
       '« Le directeur exige la présence des deux responsables. » Transformez le nom « présence » en une proposition avec « que », le verbe « être » et l’adjectif « présents ».',
       'Le directeur exige que les deux responsables soient présents.',
       'Avec « exiger que », employer le subjonctif. L’adjectif s’accorde avec « les deux responsables ».',
@@ -127,7 +127,7 @@ export const communicationB1: Variantes = {
       'Les deux questions ont une réponse oui ou non. Répéter « si » et adapter chaque verbe à « je ».',
     ],
     [
-      'La boîte dans le sac',
+      'La boîte retrouvée',
       'Corrigez le discours indirect « La cliente demande est-ce que le pharmacien a retrouvé la boîte et où l’a-t-il posée ? » Gardez les deux demandes sans revenir au dialogue direct.',
       'La cliente demande si le pharmacien a retrouvé la boîte et où il l’a posée.',
       'Supprimer « est-ce que », l’inversion et le point d’interrogation. Garder « où » pour la seconde question.',
@@ -139,10 +139,10 @@ export const communicationB1: Variantes = {
       'Devant « ils », « si » s’élide. Le possessif « leur » indique que l’ordonnance appartient aux clients.',
     ],
     [
-      'Un proche à la pharmacie',
-      'Votre frère vous demande de retrouver son thermomètre. Écrivez sa question directe sur le lieu puis rapportez-la à une autre personne en commençant par « Mon frère me demande ».',
-      'Sais-tu où est mon thermomètre ? Mon frère me demande si je sais où est son thermomètre.',
-      'Accepter également « Où est mon thermomètre ? » rapporté avec « où ». Adapter le possessif dans les deux versions.',
+      'Le rendez-vous de Dany',
+      'Dany a noté jeudi à 16 h. Le cabinet lui dit « Votre rendez-vous est jeudi à 14 h. Apportez votre carte d’assurance. » Dany transmet le message. Écrivez sa réponse avec « Le cabinet me dit que » puis « Il me demande de ».',
+      'Le cabinet me dit que mon rendez-vous est jeudi à 14 h. Il me demande de prendre ma carte d’assurance.',
+      'Garder le nouvel horaire, les deux verbes introducteurs au présent et les possessifs adaptés. La demande se construit avec « de » et un infinitif.',
     ],
     [
       'Le récit du client',
@@ -189,10 +189,10 @@ export const communicationB1: Variantes = {
       'Le sujet « je » pose l’appareil et repose ses yeux. Le gérondif peut aussi indiquer le moyen.',
     ],
     [
-      'Un trajet que j’aime',
-      'Décrivez deux actions que vous réalisez simultanément pendant une promenade. Réécrivez la phrase en plaçant le même gérondif à l’autre extrémité de la phrase.',
-      'En marchant, j’écoute les oiseaux. J’écoute les oiseaux en marchant.',
-      'Conserver le sujet et les deux actions. Une virgule suit généralement le gérondif placé au début.',
+      'Un appel attendu',
+      'Vous attendez un appel pendant la pause. Décrivez avec un gérondif deux gestes simultanés qui vous permettent de rester joignable. Réécrivez en déplaçant le gérondif.',
+      'En regardant le lac, je garde mon téléphone à portée de main. Je garde mon téléphone à portée de main en regardant le lac.',
+      'Les deux actions ont le même sujet. Une virgule suit généralement le gérondif en tête de phrase. L’appel reste possible.',
     ],
     [
       'Une phrase qui change de sujet',
@@ -204,8 +204,8 @@ export const communicationB1: Variantes = {
   G185: [
     [
       'L’occasion manquée',
-      '« J’aurais pu faire une promenade. J’aurais dû me coucher tôt. » Quelle phrase exprime une possibilité non réalisée ? Laquelle donne un conseil après coup ? Relevez les participes.',
-      'Possibilité, j’aurais pu faire une promenade. Conseil, j’aurais dû me coucher tôt. Participes « pu » et « dû ».',
+      '« J’aurais pu faire une promenade. J’aurais dû me coucher tôt. » Quelle phrase exprime une possibilité non réalisée ? Dans laquelle la personne regrette-t-elle son choix ? Relevez les participes.',
+      '« J’aurais pu faire une promenade » exprime une possibilité. « J’aurais dû me coucher tôt » exprime un regret. Les participes sont « pu » et « dû ».',
       '« Pouvoir » évoque une option disponible. « Devoir » porte un jugement sur ce qu’il aurait fallu faire.',
     ],
     [
@@ -239,10 +239,10 @@ export const communicationB1: Variantes = {
       'L’auxiliaire au conditionnel et le participe « pu » précèdent l’infinitif « aller ».',
     ],
     [
-      'Une matinée à refaire',
-      'Vous êtes resté au lit et avez manqué une activité. Racontez le fait au passé composé. Dites ensuite ce que vous auriez pu faire et ce que vous auriez dû prévoir.',
-      'Je suis resté au lit et j’ai manqué le cours. J’aurais pu marcher au parc. J’aurais dû préparer mon sac la veille.',
-      'Distinguer le fait, la possibilité de remplacement et le conseil rétrospectif. Accepter « restée » selon la personne.',
+      'Ma prochaine pause',
+      'Vous avez passé la pause au lit et manqué le cours de sport. Dans votre carnet, racontez le fait au passé composé, formulez un regret au conditionnel passé et prenez une décision au futur pour la prochaine pause.',
+      'Je suis resté au lit et j’ai manqué le cours de sport. J’aurais dû me lever plus tôt. Demain, je mettrai une alarme.',
+      'Le cours manqué est un fait. Le lever plus tôt est une possibilité passée. L’alarme est une décision future. Accepter « restée ».',
     ],
     [
       'Une réponse bienveillante',
@@ -254,8 +254,8 @@ export const communicationB1: Variantes = {
   G186: [
     [
       'L’indice sur le ticket',
-      '« La salade apparaît deux fois sur l’addition, donc nous demandons une vérification. » Quelle partie est l’indice de l’erreur et quelle partie est la décision ? Relevez le connecteur.',
-      'Indice, la salade apparaît deux fois. Décision, nous demandons une vérification. Le lien est « donc ».',
+      'Vous avez pris une seule soupe. « La soupe apparaît deux fois sur l’addition, donc nous demandons une vérification. » Quel détail signale une erreur ? Quelle décision en résulte ? Relevez le connecteur.',
+      'La soupe apparaît deux fois. Nous demandons une vérification. Le mot « donc » relie ces deux faits.',
       'L’indice précède la décision. « Donc » signale ici la conséquence de l’erreur observée.',
     ],
     [
@@ -272,8 +272,8 @@ export const communicationB1: Variantes = {
     ],
     [
       'Le plat disparu',
-      'Le plat du jour est épuisé. Vous choisissez la salade. Corrigez les liens dans « Je choisis la salade donc le plat du jour est épuisé. Le plat est épuisé parce que je choisis la salade. »',
-      'Je choisis la salade parce que le plat du jour est épuisé. Le plat est épuisé, donc je choisis la salade.',
+      'Le plat du jour est épuisé. Vous choisissez la soupe. Corrigez les liens dans « Je choisis la soupe donc le plat du jour est épuisé. Le plat est épuisé parce que je choisis la soupe. »',
+      'Je choisis la soupe parce que le plat du jour est épuisé. Le plat est épuisé, donc je choisis la soupe.',
       'Le choix du client est la conséquence du manque. Le choix ne rend pas le plat indisponible.',
     ],
     [
@@ -295,10 +295,10 @@ export const communicationB1: Variantes = {
       'La première phrase explique la remarque. La seconde lie le problème à une solution concrète.',
     ],
     [
-      'Mon avis sur le service',
-      'Rédigez un avis en trois phrases. Donnez une anomalie sur l’addition, expliquez votre réaction avec « parce que » et la conséquence de la réponse du restaurant avec « donc ».',
-      'J’ai vu un dessert en trop. J’ai appelé le serveur parce que je n’avais pas pris de dessert. Il a corrigé la note, donc j’ai payé le bon prix.',
-      'Vérifier la chronologie et le rôle précis des deux connecteurs. Les faits doivent expliquer la conclusion.',
+      'Un repas pour le groupe',
+      'Deux menus végétariens. Au Port, 19 francs et 4 francs de boisson. À la Terrasse, curry à 18 francs, boisson comprise. Budget de 20 francs par personne. Conseillez un menu avec « donc » et « parce que ».',
+      'Au Port, le repas coûte 23 francs, donc il est trop cher. Je conseille la Terrasse parce que le curry végétarien avec boisson coûte 18 francs.',
+      'Le budget comprend la boisson. Vérifier le calcul, le plat végétarien et le sens de la cause et de la conséquence dans la recommandation.',
     ],
   ],
   G187: [
@@ -315,13 +315,13 @@ export const communicationB1: Variantes = {
       'Au passé composé passif, « ont été » précède le participe qui s’accorde ici avec « écrans ».',
     ],
     [
-      'Le câble défectueux',
+      'Les câbles du studio',
       '« Une technicienne change les câbles du studio. » Transformez au passif. Commencez par le matériel et gardez l’agent au singulier.',
       'Les câbles du studio sont changés par une technicienne.',
       'Le nouveau sujet « les câbles » commande le pluriel de « sont » et de « changés ».',
     ],
     [
-      'Un écran livré hier',
+      'Une livraison de matériel',
       '« Le fabricant a livré une tablette et une caméra. » Formez une phrase passive au même temps. Justifiez le genre du participe final.',
       'Une tablette et une caméra ont été livrées par le fabricant. Les deux noms sont féminins.',
       'Le sujet comprend deux objets féminins. Le participe « livrées » prend es, même si le fabricant est masculin.',
@@ -339,10 +339,10 @@ export const communicationB1: Variantes = {
       '« Caméra » est le sujet de la forme passive. « Sur la tablette » précise le lieu du montage.',
     ],
     [
-      'La notice de l’atelier',
-      'Choisissez une opération de vérification sur plusieurs écrans ou plusieurs caméras. Rédigez la notice à l’actif au présent puis au passif, avec le même agent et le même temps.',
-      'Le service contrôle les caméras. Les caméras sont contrôlées par le service.',
-      'Vérifier le maintien de l’agent, l’auxiliaire au présent et l’accord avec le nouveau sujet.',
+      'La notice de la lampe',
+      '« Sur le prototype, un capteur détecte les mouvements. La lampe s’allume. » Transformez au passif la phrase qui contient un complément direct. Expliquez pourquoi vous gardez l’autre phrase.',
+      'Les mouvements sont détectés par un capteur. La lampe s’allume. Dans cette phrase, aucun complément direct ne peut devenir le sujet d’une phrase passive.',
+      '« Les mouvements » commande « sont détectés ». Garder le présent et conserver le verbe pronominal « s’allumer ».',
     ],
     [
       'Un rapport pour le client',
@@ -359,7 +359,7 @@ export const communicationB1: Variantes = {
       'La forme du verbe change avec l’attitude de la personne qui rapporte l’information.',
     ],
     [
-      'Une forme qui ne s’entend pas',
+      'Une même forme, deux modes',
       '« Le rédacteur confirme que la journaliste prépare le dossier. Je doute qu’elle prépare le dossier. » Le mot « prépare » a la même forme. Quel est son mode dans chaque phrase ? Relevez les deux déclencheurs.',
       '« Confirme que » annonce l’indicatif. « Je doute qu’ » appelle le subjonctif.',
       'Le verbe « préparer » s’écrit ici de la même façon dans les deux modes. Le début de la phrase permet de les distinguer.',
@@ -391,7 +391,7 @@ export const communicationB1: Variantes = {
     [
       'Une information à vérifier',
       'Imaginez une information certaine sur la sortie d’un magazine et un doute sur sa disponibilité au kiosque. Faites deux phrases. Utilisez « être » à deux modes différents.',
-      'Je sais que le magazine est sorti ce matin. Je doute qu’il soit disponible au kiosque.',
+      'Il est certain que le nouveau magazine est en vente dès ce matin. Je doute qu’il soit disponible dans ce kiosque.',
       'Vérifier la certitude et le doute, avec une forme à l’indicatif et une autre au subjonctif.',
     ],
     [
@@ -405,13 +405,13 @@ export const communicationB1: Variantes = {
     [
       'La source absente',
       '« Ce qui inquiète la journaliste, c’est l’absence de source. » Quel groupe est mis en relief ? Quel rôle joue « qui » dans la première partie ? Écrivez la phrase sans mise en relief.',
-      'L’absence de source. « Qui » est sujet de « inquiète ». L’absence de source inquiète la journaliste.',
+      '« L’absence de source » est mise en relief. « Qui » est sujet du verbe « inquiète ». L’absence de source inquiète la journaliste.',
       'La réponse à « qu’est-ce qui inquiète ? » est placée après « c’est » dans la première phrase.',
     ],
     [
       'Le choix du rédacteur',
       '« Ce que le journal corrige, c’est le titre. » Identifiez le sujet de « corrige » et son complément direct. Pourquoi faut-il « ce que » ici ?',
-      'Le sujet est « le journal ». Le titre est le complément direct repris par « ce que ».',
+      '« Le journal » est le sujet de « corrige ». Le pronom « que » représente le titre. Il faut « ce que » car c’est le complément direct qui est mis en relief.',
       'Le titre ne corrige rien. C’est le journal qui agit sur le titre.',
     ],
     [
@@ -422,12 +422,12 @@ export const communicationB1: Variantes = {
     ],
     [
       'La précision de la chroniqueuse',
-      '« Elle vérifie le nom de la station. » Soulignez l’objet de sa vérification en commençant par « Ce qu’elle ». Relevez la lettre qui disparaît dans le relatif.',
+      '« Elle vérifie le nom de la station. » Mettez en relief l’objet de sa vérification en commençant par « Ce qu’elle ». Relevez la lettre qui disparaît dans le relatif.',
       'Ce qu’elle vérifie, c’est le nom de la station. Le e de « que » disparaît.',
       'Devant « elle », « que » devient « qu’ ». Le sujet « elle » reste dans la proposition.',
     ],
     [
-      'Un titre à réécrire',
+      'La date et le lieu',
       'Les deux expressions ont été inversées. Corrigez « Ce que change tout, c’est la date. Ce qui la journaliste corrige, c’est le lieu. » Ne déplacez pas les autres groupes.',
       'Ce qui change tout, c’est la date. Ce que la journaliste corrige, c’est le lieu.',
       'La date agit comme sujet. Le lieu est le complément du verbe « corrige », dont le sujet est « la journaliste ».',
@@ -445,21 +445,21 @@ export const communicationB1: Variantes = {
       'La même information est d’abord sujet de l’étonnement puis objet de la vérification.',
     ],
     [
-      'Comparer la radio et le journal',
-      'Imaginez un détail étonnant entendu à la radio et un autre détail que la rédaction n’a pas précisé. Mettez-les en relief dans deux phrases avec les deux relatifs neutres adaptés.',
-      'Ce qui m’étonne, c’est l’heure du départ. Ce que la rédaction ne précise pas, c’est le lieu du rendez-vous.',
-      'Les deux éléments doivent être différents. Accepter « ce qu’ » devant un sujet commençant par une voyelle.',
+      'Interview à la radio',
+      'Une rumeur annonce que la bibliothèque va fermer. La porte-parole indique que seule la salle de lecture ferme vendredi. Posez une question, puis résumez votre surprise avec « Ce qui » et sa réponse avec « Ce qu’elle ».',
+      'Quelle salle va fermer ? Ce qui me surprend, c’est la rumeur. Ce qu’elle confirme, c’est la fermeture de la salle de lecture vendredi.',
+      'La réaction et le fait vérifié sont distincts. « Qui » est sujet de « surprend ». Devant « elle », le complément « que » devient « qu’ ».',
     ],
   ],
   G190: [
     [
-      'Les pelles rendues hier',
+      'Les pelles rendues',
       '« Je suis contente que les bénévoles aient rapporté les pelles. » Relevez l’action terminée. Décomposez le groupe verbal en auxiliaire et participe. Quel est le mode de l’auxiliaire ?',
       'Aient rapporté. « Aient » est l’auxiliaire avoir au subjonctif présent. « Rapporté » est le participe passé.',
       'Le sentiment est exprimé maintenant à propos d’une action accomplie avant le moment de parole.',
     ],
     [
-      'Le retour des jardinières',
+      'Le départ des jardinières',
       'Dans « Le responsable se réjouit que les jardinières soient parties à l’heure », qui éprouve le sentiment et qui est parti ? Justifiez la terminaison du participe.',
       'Le responsable se réjouit du départ des jardinières. « Parties » s’accorde avec les jardinières au féminin pluriel.',
       'Le verbe « partir » emploie « être ». Au subjonctif passé, la forme « soient » précède le participe.',
@@ -477,7 +477,7 @@ export const communicationB1: Variantes = {
       'Le subjonctif de « être » passe au singulier. La forme « revenue » s’accorde avec « la jardinière ».',
     ],
     [
-      'La clé du local à outils',
+      'Les outils oubliés',
       'Corrigez « Je regrette que les bénévoles ont oublié les pelles et que le jardinier est reparti sans elles. » Les deux faits sont terminés.',
       'Je regrette que les bénévoles aient oublié les pelles et que le jardinier soit reparti sans elles.',
       'Les deux actions dépendent de « je regrette que ». Choisir « aient » avec « oublier » et « soit » avec « repartir ».',
@@ -490,15 +490,15 @@ export const communicationB1: Variantes = {
     ],
     [
       'La fin d’une action bénévole',
-      'Imaginez deux travaux réalisés hier en forêt par plusieurs personnes. Exprimez un sentiment positif pour le premier et un regret pour le second. Utilisez deux subjonctifs passés.',
+      'Imaginez deux faits survenus hier lors de travaux en forêt. Exprimez un sentiment positif pour le premier et un regret pour le second. Utilisez deux subjonctifs passés.',
       'Je suis ravi que les bénévoles aient dégagé le sentier. Je regrette qu’ils aient laissé les sacs en forêt.',
-      'Les deux groupes verbaux décrivent des faits passés. Accepter d’autres travaux, à condition que chaque sentiment soit cohérent.',
+      'Les deux groupes verbaux décrivent des faits passés. Accepter d’autres faits si chaque sentiment est cohérent.',
     ],
     [
       'Le message du coordinateur',
-      'Deux équipes sont rentrées de la rivière et ont rendu tout le matériel. Adressez-leur un message de satisfaction en les vouvoyant. Réunissez les deux événements dans une phrase avec deux auxiliaires différents.',
-      'Je suis heureux que vous soyez rentrées de la rivière et que vous ayez rendu tout le matériel.',
-      '« Rentrées » reprend ici les équipes au féminin pluriel. « Ayez rendu » s’emploie avec le matériel placé après le verbe.',
+      'Samedi, les bénévoles sont venus et ont rapporté les outils. Remerciez-les avec « je suis heureux que » et deux auxiliaires différents en vous adressant à eux. Demandez deux volontaires pour les outils mercredi.',
+      'Merci ! Je suis heureux que vous soyez venus et que vous ayez rapporté les outils. Qui peut aider mercredi ? Il nous faut deux volontaires pour les outils.',
+      'Employer « soyez » puis « ayez ». Accepter « venues » si le groupe est féminin. Le besoin de deux personnes concerne le mercredi.',
     ],
   ],
   G191: [
@@ -521,15 +521,15 @@ export const communicationB1: Variantes = {
       'Le choix principal est annoncé avant la concession. Après « même si », le présent de l’indicatif convient.',
     ],
     [
-      'Le projet du conseil communal',
+      'Un arrêt loin du parc',
       'Corrigez « Même si le nouvel arrêt soit loin du parc, nous l’utiliserons pour aller au marché. » Donnez une version avec « bien que » qui conserve les mêmes faits.',
       'Même si le nouvel arrêt est loin du parc, nous l’utiliserons pour aller au marché. Bien que le nouvel arrêt soit loin du parc, nous l’utiliserons pour aller au marché.',
       '« Même si » appelle l’indicatif. « Bien que » introduit une concession avec le subjonctif.',
     ],
     [
       'Un itinéraire plus long',
-      '« Même si le trajet est plus long, je passe par le passage piéton. » Ajoutez une justification liée à la sécurité avec « parce que ». Conservez la concession et remplacez « le trajet » par « il ».',
-      'Même s’il est plus long, je passe par le passage piéton parce que c’est plus sûr.',
+      'On parle du trajet par le passage piéton. « Même si le trajet est plus long, je prends ce chemin. » Remplacez « le trajet » par « il » et ajoutez une raison liée à la sécurité avec « parce que ».',
+      'Même s’il est plus long, je prends ce chemin parce que c’est plus sûr.',
       'Devant « il », « si » devient « s’ ». La concession et la cause n’ont pas la même fonction.',
     ],
     [
@@ -546,7 +546,7 @@ export const communicationB1: Variantes = {
     ],
     [
       'À pied ou à vélo ?',
-      'Pour aller au parc, les deux trajets sont possibles. Donnez votre préférence, concédez un avantage à l’autre moyen de déplacement puis justifiez votre décision. Placez « même si » après la principale.',
+      'Pour aller au parc, vous avez le choix entre la marche et le vélo. Donnez votre préférence, concédez un avantage à l’autre moyen de déplacement puis justifiez votre décision. Placez « même si » après la principale.',
       'Je vais au parc à pied même si le vélo est plus rapide. J’aime marcher le long de la rivière.',
       'Vérifier l’indicatif après « même si », l’avantage de l’autre option et le maintien de la préférence initiale.',
     ],
