@@ -79,9 +79,10 @@ const firstQcm={
   'a1-l07':10, campus:10, materiel:10, devoirs:10, inscription:10,
   tempsJournee:10, rituels:10, 'a1-l08':10, troisRepas:10, quotidien:10, outilsBureau:10, entreprise:10, 'a1-l09':10, 'a1-l10':10, cadeaux:10, couleurs:10, accessoires:10, matieres:10, tenue:10,
   'a1-l11':10, boissons:10, marche:10, 'a1-l12':10, viennoiseries:10, patisseries:10, recette:10, monCorps:10, monVisage:10, 'a1-l13':10, consultation:10, symptomes:10, soignants:10, centres:10, 'a1-l14':10, medicaments:10, soins:10, blessures:10, garde:10, 'a1-l15':10, itineraire:10, lieuxVille:10, 'a1-l16':10, billets:10, voiture:10, autocar:10, 'a1-l17':10, bagages:10, formalites:10, 'a1-l18':10, pension:10, chambre:10, paysages:10,
+  meteo:10, 'a1-l19':10,
 }
 
-test('CO A1.1 à A1.21 · dix écoutes par genre après dédoublonnage',()=>{
+test('CO A1.1 à A1.23 · dix écoutes par genre après dédoublonnage',()=>{
   const {documentsFor,listeningOrder}=get('fle/co/media')
   for (const unit of [...Object.keys(firstQcm),'a1-l02','etatCivil','parente']) {
     const bank=documentsFor(unit)
