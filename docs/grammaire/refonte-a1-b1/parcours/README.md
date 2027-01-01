@@ -12,7 +12,7 @@ L’enseignant choisit **une notion**, consulte sa fiche, puis sélectionne les 
 
 | Programme | Unités actuellement proposées | Objet de la révision |
 |---|---:|---|
-| [A1.1 et A1.2](a1-01-02.md) | 7 | Reprendre les meilleurs exemples. Clarifier les pronoms, les possessifs et le partage des prépositions entre les deux sous-thèmes de la famille. |
+| [A1.1 et A1.2](a1-01-02.md) | 7 | [Relecture des sept références](suivi-a1-01-02.md). Vérifier les points de vue et le partage des prépositions. |
 | [A1.3 et A1.4](a1-03-04.md) | 7 | Sept fiches uniques, des usages distincts et une vérification de chaque carte. [Bilan des 39 ateliers](suivi-a1-03-04.md). |
 | [A1.5](a1-05.md) | 2 | [Suivi des invitations, du buffet et des 27 cartes de La fête](suivi-a1-05.md). La nouvelle unité reste en préparation. |
 | [A1.6 à A1.14](a1-06-14.md) | 37 | Logement, voisinage, cours, quotidien, travail, achats, alimentation et quantités. |

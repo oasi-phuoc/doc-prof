@@ -298,15 +298,30 @@ for (const [unit,verb,agreement,example] of [
       for (const [,src] of (html+details).matchAll(/<img src="([^"]+)"/g)) assert.ok(existsSync(root+'/public'+src),src)
       if(index===2) assert.ok(html.replace(/<[^>]+>/g,'').includes(example))
     }
-    if(index%2) {
-      assert.equal((html.match(/data-case=/g)||[]).length,5)
-      const key=renderToStaticMarkup(createElement(Dossier,{lesson:anchor.lesson,face,correction:true}))
+    if(index===3) {
+      // La première activité d’accord est spécialisée. Les anciennes fiches
+      // sans mode d’accord gardent leurs cinq questions et leur propre corrigé.
+      const mode=unit==='nationalites'?'tableau':'articles'
+      assert.equal(face.options.accordA1,mode)
+      const count=face.grammarBatch.length
+      const answer=renderToStaticMarkup(createElement(Dossier,{lesson:anchor.lesson,face,correction:true}))
+      assert.notEqual(html,answer)
+      assert.doesNotMatch(html,/fd-key|is-filled|undefined|NaN/)
+      if(mode==='tableau'){
+        assert.equal((html.match(/fle-answer-box/g)??[]).length,4*count)
+        assert.equal((answer.match(/is-filled/g)??[]).length,2*count)
+      }else assert.equal((html.match(/fa-transform/g)??[]).length,2*count)
+      const ancienne={...base,fleDossier:{part:'grammaire',grammarRevision:2,draw:52}}
+      const archived=generateFle(ancienne,52).items[0].flePage.dossier
+      const student=renderFace(anchor.lesson,archived)
+      assert.equal((student.match(/data-case=/g)||[]).length,5)
+      const key=renderToStaticMarkup(createElement(Dossier,{lesson:anchor.lesson,face:archived,correction:true}))
       const solutions=[...key.matchAll(/<section[^>]*data-case="([^"]+)".*?<\/section>/g)]
-      assert.deepEqual(solutions.map(m=>m[1]),[...html.matchAll(/data-case="([^"]+)"/g)].map(m=>m[1]))
+      assert.deepEqual(solutions.map(m=>m[1]),[...student.matchAll(/data-case="([^"]+)"/g)].map(m=>m[1]))
       for (const [section] of solutions) assert.match(section,/class="fd-key"/)
       assert.match(solutions[4][0],/Exemple de réponse.*Accepter aussi toute réponse/)
-      assert.doesNotMatch(html,/class="fd-key"|Exemple de réponse|Accepter aussi toute réponse/)
-      assert.match(key,index===1 ? /Avec « / : /féminin|masculin|ne change pas/)
+      assert.doesNotMatch(student,/class="fd-key"|Exemple de réponse|Accepter aussi toute réponse/)
+      assert.match(key,/féminin|masculin|ne change pas/)
     }
   }
 }
