@@ -68,9 +68,13 @@ for(const [unit,notion,first,capacites] of parcours) {
         assert.notEqual(a,b)
         assert.equal(new Set(a.match(/data-case="[^"]+"/g)).size,quantity,id)
         assert.deepEqual(a.match(/data-case="[^"]+"/g),b.match(/data-case="[^"]+"/g))
-        if(id===262||id===271)assert.equal(a.match(/<img /g).length,quantity*(id===271?2:1))
+        if(id===262||id===271)assert.equal(a.match(/<img /g).length,quantity*2)
+        if(id===261||id===291)assert.equal(a.match(/☐/g).length,quantity*2)
+        if(id===272)assert.equal(a.match(/class="fle-blank"/g).length,quantity*2)
+        if(id===273)assert.equal(a.match(/<img /g).length,quantity*3)
+        if(id===281)assert.equal(b.match(/<u class="fd-key"/g).length,quantity*2)
         if(id===264)assert.equal(a.match(/class="fle-line"/g).length,quantity*2)
-        if(id===273&&quantity===max)for(const mot of ['patientes','patient','discrètes','discret'])assert.ok(b.includes('class="fd-key">'+mot+'</b>'))
+        if(id===273&&quantity===max)for(const mot of ['patientes','patient','discrètes','discret'])assert.ok(b.includes('soyez '+mot+'.</div>'))
         if(id===274)assert.equal(b.match(/class="fd-key">Soyez/g).length,quantity)
         if(id===291||id===294){assert.equal(a.match(/data-acces=/g).length,quantity);assert.equal(a.match(/<img /g).length,quantity)}
       }
@@ -83,7 +87,7 @@ for(const [unit,notion,first,capacites] of parcours) {
 }
 
 test('A1.8 · immeuble et voisins · appuis, gestes, degrés de politesse et accords',()=>{
-  for(const p of panneaux)assert.ok(p.alt&&existsSync(root+'/public'+p.image))
+  for(const p of panneaux)assert.ok(p.alt&&p.lieu&&p.image!==p.autre&&[p.image,p.autre].every(image=>existsSync(root+'/public'+image)))
   for(const [,,image] of adjectifs)assert.ok(existsSync(root+'/public'+image))
   assert.equal(new Set(gestes.map(g=>g.geste)).size,50)
   assert.ok(gestes.every(g=>g.qualite!==g.autre))

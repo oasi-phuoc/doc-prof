@@ -29,18 +29,18 @@ const caractere:Record<number,Etape>={
   126:['Les bénévoles','Écrivez deux phrases avec être. Décrivez une personne, puis les deux bénévoles. Accordez les adjectifs.',3,50,'Exemples possibles. Acceptez toute formulation qui respecte les deux descriptions et les accords.'],
 }
 const calendrier:Record<number,Etape>={
-  131:['Repérer le rendez-vous unique','Entourez le rendez-vous qui a lieu une seule fois. Complétez la phrase avec le jour.',2,50,'Le jour seul correspond à une seule marque. Avec « le », l’activité revient chaque semaine.'],
-  132:['Compléter le planning','Entourez le groupe qui convient pour chaque activité.',6,50,'Une seule fois cette semaine, sans article. Chaque semaine, avec « le ».'],
-  133:['Déplacer une seule séance','Écrivez le jour habituel et le jour de cette semaine. Suivez le modèle.',3,50,'L’activité reste la même. Seul le jour de cette semaine change.'],
-  134:['Vérifier une annonce','Le rendez-vous a lieu une seule fois. Remplacez le groupe de temps par le jour et son numéro.',2,50,'Avec le numéro, les deux formes sont possibles. Le rendez-vous est unique.'],
+  131:['Le rendez-vous unique','Entourez le rendez-vous qui a lieu une seule fois. Complétez la phrase avec le jour.',2,50,'Le jour seul correspond à une seule marque. Avec « le », l’activité revient chaque semaine.'],
+  132:['Le planning','Entourez le groupe qui convient pour chaque activité.',6,50,'Une seule fois cette semaine, sans article. Chaque semaine, avec « le ».'],
+  133:['Une séance déplacée','Écrivez le jour habituel et le jour de cette semaine. Suivez le modèle.',3,50,'L’activité reste la même. Seul le jour de cette semaine change.'],
+  134:['L’annonce à vérifier','Le rendez-vous a lieu une seule fois. Remplacez le groupe de temps par le jour et son numéro.',2,50,'Avec le numéro, les deux formes sont possibles. Le rendez-vous est unique.'],
   135:['Dicter deux rendez-vous','Dictez le jour habituel et le rendez-vous de cette semaine. Votre partenaire les note. Changez de rôle.',3,50,'Réponse possible. « Tous les lundis » convient aussi pour « le lundi ». Vérifiez les deux jours et le sens.'],
 }
 const mois:Record<number,Etape>={
-  141:['Classer les avis','Écrivez la lettre de chaque billet dans le bon groupe.',3,12,'Avec « en », seul le mois est connu. Avec « le » et un numéro, le jour est précis.'],
-  142:['Choisir le bon début','Entourez le bon mot pour compléter chaque phrase.',6,50,'Devant un mois seul, choisissez « en ». Devant le numéro du jour, choisissez « le ».'],
+  141:['Les avis à classer','Écrivez la lettre de chaque billet dans le bon groupe.',3,12,'Avec « en », seul le mois est connu. Avec « le » et un numéro, le jour est précis.'],
+  142:['Le début de l’annonce','Entourez le bon mot pour compléter chaque phrase.',6,50,'Devant un mois seul, choisissez « en ». Devant le numéro du jour, choisissez « le ».'],
   143:['Préciser la date','Lisez l’affiche. Réécrivez le message avec la date exacte.',4,50,'Remplacez « en » par « le » et ajoutez le numéro du jour. Pour le premier jour, écrivez « 1er ».'],
-  144:['Annoncer le changement','Le jour reste à confirmer. Réécrivez chaque annonce avec le mois seul.',5,50,'Gardez le même événement et le même mois. Enlevez le jour et remplacez « le » par « en ».'],
-  145:['Écrire les deux annonces','Écrivez une phrase par annonce. Donnez le mois, puis la date précise.',3,50,'Exemples de réponses. Acceptez une autre phrase qui garde la même information avec « en » puis « le ».'],
+  144:['Le jour reste à confirmer','Le jour reste à confirmer. Réécrivez chaque annonce avec le mois seul.',5,50,'Gardez le même événement et le même mois. Enlevez le jour et remplacez « le » par « en ».'],
+  145:['Les deux annonces','Écrivez une phrase par annonce. Donnez le mois, puis la date précise.',3,50,'Exemples de réponses. Acceptez une autre phrase qui garde la même information avec « en » puis « le ».'],
 }
 const heure:Record<number,Etape>={
   161:['Quelle heure ou à quelle heure ?','Reliez chaque question à sa réponse.',4,50,'« Il est » donne l’heure. « À » indique l’horaire demandé.'],
@@ -51,10 +51,10 @@ const heure:Record<number,Etape>={
 }
 const saisons:Record<number,Etape>={
   151:['Les saisons du programme','Reliez chaque début de phrase à la bonne saison. Aidez-vous des images.',4,50,'Seul « printemps » prend « au ». Les trois autres saisons prennent « en ».'],
-  152:['Compléter le calendrier de la commune','Écrivez « au » ou « en » devant chaque saison.',8,50,'On écrit « au printemps », « en été », « en automne » et « en hiver ».'],
-  153:['Déplacer une activité','Réécrivez la phrase avec la nouvelle saison. Gardez la même activité.',4,50,'Gardez la même activité. Avec printemps, on dit « au ». Pour les autres saisons, on dit « en ».'],
+  152:['Le calendrier de la commune','Écrivez « au » ou « en » devant chaque saison.',8,50,'On écrit « au printemps », « en été », « en automne » et « en hiver ».'],
+  153:['L’activité déplacée','Réécrivez la phrase avec la nouvelle saison. Gardez la même activité.',4,50,'Gardez la même activité. Avec printemps, on dit « au ». Pour les autres saisons, on dit « en ».'],
   154:['Les cartes de vœux','Repérez la carte grâce à la date. Complétez le message avec « à », « au » ou « à la ».',4,4,'On dit « à Noël » et « à Pâques ». On garde « la » devant « Saint-Valentin ». Avec « le Nouvel An », on dit « au Nouvel An ».'],
-  155:['Préparer une affiche annuelle','Écrivez deux phrases pour chaque affiche. Indiquez une activité par phrase et précisez quand elle a lieu.',3,50,'Réponse possible. Les deux activités, la saison et la fête doivent figurer sur l’affiche avec les bonnes prépositions.'],
+  155:['L’affiche annuelle','Écrivez deux phrases pour chaque affiche. Indiquez une activité par phrase et précisez quand elle a lieu.',3,50,'Réponse possible. Les deux activités, la saison et la fête doivent figurer sur l’affiche avec les bonnes prépositions.'],
 }
 const invitations:Record<number,Etape>={
   171:['Les invitations croisées','Lisez les messages. Écrivez qui invite et qui reçoit chaque invitation.',2,50,'Le prénom du début indique qui reçoit le message. La signature indique qui invite.'],
@@ -118,36 +118,36 @@ const pannes:Record<number,Etape>={
   254:['Confirmer au concierge','Répondez au concierge avec « nous » et « prendre ».',3,50,'Réponse possible. Un groupe répond « nous prenons » et précise ce qu’il fait.'],
 }
 const hall:Record<number,Etape>={
-  261:['Reconnaître une consigne','Que demande le concierge aux habitants ? Entourez la consigne A ou B.',3,50,'Avec « vous », on décrit une action. La consigne à l’impératif commence par le verbe.'],
-  262:['Poser les affiches','Observez le lieu ou l’objet. Entourez la consigne qui convient.',3,7,'La consigne doit correspondre à ce que montre la photo. Les deux phrases sont à l’impératif.'],
+  261:['Reconnaître une consigne','Cochez la phrase à l’impératif.',3,50,'Avec « vous », on décrit une action. La consigne à l’impératif commence par le verbe.'],
+  262:['Placer les affiches','Reliez chaque affiche au lieu concerné.',3,7,'La consigne doit correspondre à ce que montre la photo. Les deux phrases sont à l’impératif.'],
   263:['Raccourcir la note','Transformez la deuxième phrase en consigne pour les habitants. Gardez la même action.',4,50,'Retirez le sujet « vous ». Gardez le verbe et son complément. Acceptez le point ou le point d’exclamation.'],
-  264:['Rédiger deux affiches','Écrivez une affiche par problème. Utilisez le verbe proposé à l’impératif pour plusieurs personnes.',2,12,'Réponses possibles. Une consigne par problème, le verbe sans « vous » et le lieu ou l’objet utile. Acceptez les deux ponctuations.'],
+  264:['Écrire aux locataires','Écrivez une affiche par problème. Utilisez le verbe proposé à l’impératif pour plusieurs personnes.',2,12,'Réponses possibles. Une consigne par problème, le verbe sans « vous » et le lieu ou l’objet utile. Acceptez les deux ponctuations.'],
 }
 const voisins:Record<number,Etape>={
-  271:['Choisir le conseil','Vous parlez à un ami. Lisez le geste demandé et entourez le conseil le plus précis.',3,50,'Le geste indique la qualité. Pour un ami, dites « sois » avec l’adjectif au masculin singulier.'],
-  272:['Repérer la personne','À qui parlez-vous ? Complétez avec « sois » ou « soyez ».',4,50,'Avec un ami que vous tutoyez, dites « sois ». Avec une personne que vous vouvoyez ou plusieurs personnes, dites « soyez ».'],
-  273:['Adapter le conseil','Lisez le nouveau titre. Gardez « soyez » et écrivez l’adjectif qui convient.',4,24,'Le titre indique le genre et le nombre. « Madame » est au singulier et « Mesdames » est au pluriel.'],
-  274:['Apaiser un échange','Deux personnes attendent. Donnez-leur ensemble un conseil avec « soyez » et une qualité utile.',3,12,'Réponse possible. Acceptez les conseils qui conviennent à la situation. Vérifiez « soyez » puis l’accord avec les deux personnes.'],
+  271:['Choisir un conseil','Vous parlez à un ami. Lisez le geste demandé et entourez le conseil le plus précis.',3,50,'Le geste indique la qualité. Pour un ami, dites « sois » avec l’adjectif au masculin singulier.'],
+  272:['Distinguer tu et vous','Observez les deux destinataires. Écrivez « sois » ou « soyez ».',4,50,'Avec un ami que vous tutoyez, dites « sois ». Avec une personne que vous vouvoyez ou plusieurs personnes, dites « soyez ».'],
+  273:['Accorder le conseil','Réécrivez le conseil pour les personnes indiquées. Accordez l’adjectif.',4,24,'Le titre indique le genre et le nombre. « Madame » est au singulier et « Mesdames » est au pluriel.'],
+  274:['Apaiser une attente','Donnez un conseil avec « soyez » et l’adjectif proposé. Accordez-le.',3,12,'Réponse possible. Acceptez les conseils qui conviennent à la situation. Vérifiez « soyez » puis l’accord avec les deux personnes.'],
 }
 const buanderie:Record<number,Etape>={
-  281:['Repérer l’interdiction','Dans le règlement de la buanderie, entourez les deux parties de la négation.',5,50,'La négation entoure le verbe. Devant une voyelle, « ne » devient « n’ ».'],
-  282:['Barrer la consigne inversée','Lisez chaque panneau. Barrez la phrase qui dit le contraire.',3,50,'La phrase barrée demande de faire ce qui est interdit. Gardez la consigne négative.'],
-  283:['Recomposer les affiches','Remettez les groupes dans l’ordre pour écrire chaque interdiction.',3,50,'Gardez le groupe avec « n’ » en un seul mot. Placez « pas » juste après le verbe.'],
-  284:['Afficher la règle','Observez l’objet. Écrivez une interdiction avec « laisser », puis une solution avec « mettre ». Adressez-vous aux voisins.',2,8,'Réponse possible. Gardez les deux lieux et le même objet. Acceptez aussi une reprise par un pronom.'],
-  285:['Expliquer le règlement','Expliquez chaque interdiction à un voisin. Commencez par « Il ne faut pas » et utilisez l’infinitif indiqué.',4,50,'Placez « ne » et « pas » autour de « faut ». Le deuxième verbe reste à l’infinitif.'],
-  286:['Réserver le lave-linge','Permission, obligation ou souhait ? Complétez avec « peux », « dois » ou « veux ».',3,51,'Je peux quand on me donne la permission. Je dois quand c’est obligatoire. Je veux quand c’est mon souhait.'],
+  281:['Lire le règlement','Soulignez les deux mots de l’interdiction.',5,50,'La négation entoure le verbe. Devant une voyelle, « ne » devient « n’ ».'],
+  282:['Vérifier un panneau','Lisez chaque panneau. Barrez la phrase qui dit le contraire.',3,50,'La phrase barrée demande de faire ce qui est interdit. Gardez la consigne négative.'],
+  283:['Recomposer l’affiche','Remettez les groupes dans l’ordre pour écrire chaque interdiction.',3,50,'Gardez le groupe avec « n’ » en un seul mot. Placez « pas » juste après le verbe.'],
+  284:['Proposer une solution','Observez l’objet. Écrivez une interdiction avec « laisser », puis une solution avec « mettre ». Adressez-vous aux voisins.',2,8,'Réponse possible. Gardez les deux lieux et le même objet. Acceptez aussi une reprise par un pronom.'],
+  285:['Expliquer la règle','Expliquez chaque interdiction à un voisin. Commencez par « Il ne faut pas » et utilisez l’infinitif indiqué.',4,50,'Placez « ne » et « pas » autour de « faut ». Le deuxième verbe reste à l’infinitif.'],
+  286:['Vérifier les usages','Permission, obligation ou souhait ? Complétez avec « peux », « dois » ou « veux ».',3,51,'Je peux quand on me donne la permission. Je dois quand c’est obligatoire. Je veux quand c’est mon souhait.'],
 }
 const animaux:Record<number,Etape>={
-  291:['Lire les panneaux','Le dessin barré interdit l’action. Le dessin sans barre l’autorise. Entourez le début de la règle.',3,50,'La barre signifie « vous ne pouvez pas ». Ici, c’est une règle du lieu.'],
-  292:['Comparer deux lieux','Où cette action est-elle permise ? Pour chaque lieu, écrivez « Vous pouvez » ou « Vous ne pouvez pas ».',3,50,'L’action reste la même. Seule la règle du lieu change.'],
+  291:['Décoder le panneau','Cochez la phrase conforme au panneau.',3,50,'La barre signifie « vous ne pouvez pas ». Ici, c’est une règle du lieu.'],
+  292:['Comparer les lieux','Complétez avec « pouvez » ou « ne pouvez pas » selon le lieu.',3,50,'L’action reste la même. Seule la règle du lieu change.'],
   293:['Répondre au locataire','Lisez la règle indiquée. Répondez au locataire par une phrase avec « vous pouvez » ou « vous ne pouvez pas ».',3,50,'Acceptez la réponse avec ou sans « oui » ou « non ». Gardez l’infinitif, l’animal et le lieu.'],
-  294:['Annoncer le changement','Le règlement a changé. Écrivez la nouvelle règle pour le même lieu. Commencez par « Vous ».',2,50,'La nouvelle règle change seulement la permission. Gardez l’action, le lieu et les conditions, par exemple « en laisse ».'],
+  294:['Annoncer un changement','Le règlement a changé. Écrivez la nouvelle règle pour le même lieu. Commencez par « Vous ».',2,50,'La nouvelle règle change seulement la permission. Gardez l’action, le lieu et les conditions, par exemple « en laisse ».'],
 }
 const classe:Record<number,Etape>={
-  301:['Désigner le groupe','Qui agit ? Le professeur tutoie chaque élève. Écrivez la lettre de la scène A, B ou C.',3,50,'A pour une seule personne tutoyée. B pour plusieurs élèves. Avec C, la personne qui parle participe aussi.'],
+  301:['Identifier le groupe','Qui agit ? Le professeur tutoie chaque élève. Écrivez la lettre de la scène A, B ou C.',3,50,'A pour une seule personne tutoyée. B pour plusieurs élèves. Avec C, la personne qui parle participe aussi.'],
   302:['Passer le relais','Vous parlez à toute la classe. Réécrivez chaque consigne pour plusieurs élèves.',4,50,'Gardez la même action. La forme pour plusieurs élèves correspond à « vous », sans écrire ce pronom.'],
-  303:['Participer à l’action','Vous participez aussi. Proposez la même action avec la forme de « nous » à l’impératif.',4,50,'La personne qui parle fait partie du groupe. Écrivez le verbe sans « nous ».'],
-  304:['Organiser un binôme','Vous tutoyez votre partenaire. Écrivez une consigne pour cette personne, puis une proposition pour vous deux.',2,50,'Réponse possible. La première action concerne une seule personne. À la seconde, les deux personnes participent.'],
+  303:['Participer','Vous participez aussi. Proposez la même action avec la forme de « nous » à l’impératif.',4,50,'La personne qui parle fait partie du groupe. Écrivez le verbe sans « nous ».'],
+  304:['Travailler en binôme','Vous tutoyez votre partenaire. Écrivez une consigne pour cette personne, puis une proposition pour vous deux.',2,50,'Réponse possible. La première action concerne une seule personne. À la seconde, les deux personnes participent.'],
 }
 const planning:Record<number,Etape>={
   311:['Lire l’horaire','Reliez chaque question à la bonne indication de l’emploi du temps.',2,50,'Le jour indique une date dans la semaine. Le début indique une heure. La durée mesure le temps de l’activité.'],
@@ -200,7 +200,7 @@ const toilette:Record<number,Etape>={
 const troisRepas:Record<number,Etape>={
   391:['Lire le menu romand','Reliez les repas aux heures du menu. Répondez à la question avec « on ».',2,50,'Dans ce foyer suisse romand, le déjeuner est le matin, le dîner à midi et le souper le soir. Retrouvez l’heure précise dans le menu.'],
   392:['Ajouter le repère','Complétez avec « le » ou « à ».',3,50,'On dit « le matin » et « le soir ». On dit « à midi » et « à » devant une heure.'],
-  393:['Passer à « on »','Remplacez « nous » par « on ». Écrivez la phrase complète.',3,50,'Avec « on », le verbe est au singulier, comme avec « il » ou « elle ».'],
+  393:['Passer à on','Remplacez « nous » par « on ». Écrivez la phrase complète.',3,50,'Avec « on », le verbe est au singulier, comme avec « il » ou « elle ».'],
   394:['Préciser l’invitation','Vous hésitez entre midi et le soir. Demandez l’heure, puis confirmez avec « on ».',2,50,'Réponse possible. Acceptez toute demande d’heure claire. La confirmation doit reprendre l’heure donnée par votre hôte avec « on » et un verbe au singulier.'],
 }
 const quotidien:Record<number,Etape>={

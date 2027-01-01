@@ -1,5 +1,6 @@
 import type {Picked} from '../../comprehension/questions'
 import type {GrammarBatch} from '../questions'
+import {album,visage} from './album'
 import {cap} from './support'
 import {accordVoisin,adjectifs,contacts,pratiqueEntree,type Entree} from './entreeImmeuble'
 import {etape} from './parcours'
@@ -20,9 +21,16 @@ function Ligne({r,id,inverse,correction}:{r:Entree,id:number,inverse:boolean,cor
   const trait=(mot:string)=><span className="fle-blank">{correction&&<b className="fd-key">{mot}</b>}</span>
   const ligne=(texte:string)=>correction?<div className="fd-key">{texte}</div>:<div className="fle-line"/>
   const choix=(oui:string,non:string)=><div>{(inverse?[non,oui]:[oui,non]).map((phrase,i)=>
-    <div key={i}>{'AB'[i]} · {correction&&phrase===oui?<b className="fd-key">{phrase}</b>:phrase}</div>)}</div>
+    <div key={i}>{correction&&phrase===oui?'☒':'☐'} {'AB'[i]}. {correction&&phrase===oui?<b className="fd-key">{phrase}</b>:phrase}</div>)}</div>
   if(id===261)return <><div className="fgi-fait">{a}</div>{choix(cap(b)+' '+c+'.','Vous '+b+' '+c+'.')}</>
-  if(id===262)return <div className="fgi-illustration"><img src={r.image} alt={r.alt}/>{choix(a,b)}</div>
+  if(id===262){
+    const notes=inverse?[b,a]:[a,b]
+    return <div className="fa-relier fgi-affiches">{[[r.image,r.alt],[r.autre,r.lieu]].map(([src,nom],i)=><div key={i}>
+      <span><img src={src} alt=""/>{nom} •</span>
+      <span>{correction&&<b className="fd-key">{inverse!==!!i?'B':'A'}</b>}</span>
+      <span>• <b>{'AB'[i]}.</b> {notes[i]}</span>
+    </div>)}</div>
+  }
   if(id===263)return <><span className="fgi-fait">{a}</span> Vous {b} {c}.{ligne(cap(b)+' '+c+'.')}</>
   if(id===264)return <>
     <div>{a} <i>({b})</i></div>{ligne(e)}
@@ -35,24 +43,31 @@ function Ligne({r,id,inverse,correction}:{r:Entree,id:number,inverse:boolean,cor
     </div>)}</div>
   </>
   if(id===272){
-    const [,verbe,forme]=contacts.find(x=>x[0]===b)!
-    return <>
-      <div>{a}</div><span className="fgi-fait">{cap(b)}</span> {trait(verbe)} {accordVoisin(c,forme)}.
-    </>
+    const contact=contacts.find(x=>x[0]===b)!
+    const oppose=contacts.find(([,verbe,forme])=>verbe!==contact[1]&&forme===contact[2][0])!
+    const roles=inverse?[oppose,contact]:[contact,oppose]
+    return <><div>{a}</div><div className="fgi-paire">{roles.map(([role,verbe,forme])=>
+      <div key={role}><span>À {role}<br/>{trait(verbe)} {accordVoisin(c,forme)}.</span></div>
+    )}</div></>
   }
   if(id===273){
     const pluriel=b==='Monsieur'||b==='Madame'
     const feminin=b==='Madame'||b==='Mesdames'
     const titre=pluriel?feminin?'Mesdames':'Messieurs':feminin?'Madame':'Monsieur'
     const forme=feminin?'f':'m'
+    const portraits=(groupe:boolean)=><span className="fgi-personnes">{[0,1].slice(0,groupe?2:1).map(i=>
+      <img key={i} alt="" src={visage(album[(feminin?6:0)+(r.ref+i)%6])}/>
+    )}</span>
     return <>
-      <div>{b}, soyez {accordVoisin(a,forme+(pluriel?'':'p'))}.</div>
-      <div>→ {titre}, soyez {trait(accordVoisin(a,forme+(pluriel?'p':'')))}.</div>
+      <div>{portraits(!pluriel)} {b}, soyez {accordVoisin(a,forme+(pluriel?'':'p'))}.</div>
+      <div>→ {portraits(pluriel)} {titre}</div>
+      {ligne(titre+', soyez '+accordVoisin(a,forme+(pluriel?'p':''))+'.')}
     </>
   }
   return <>
     <div className="fgi-fait">{a}</div>
-    <div>Vous parlez à {b}.</div>
+    <div className="fgi-illustration"><img src={adjectifs.find(q=>q[0]===c)![2]} alt=""/>
+      <span>Vous parlez à {b}. <i>({c})</i></span></div>
     {ligne('Soyez '+accordVoisin(c,b==='deux voisins'?'mp':'fp')+', s’il vous plaît.')}
   </>
 }

@@ -8,7 +8,7 @@ import {etape} from './parcours'
 import './residence.css'
 
 const exemples:Record<number,string>={
-  281:'Fermez le local. → Ne fermez pas le local. Entourez « ne » et « pas ».',
+  281:'Fermez le local. → Ne fermez pas le local. Soulignez « ne » et « pas ».',
   282:'Interdit de courir. → Barrez « Courez. » et gardez « Ne courez pas. »',
   283:'Laisser des sacs dans le couloir → Ne laissez pas de sacs dans le couloir.',
   284:'Un panier bloque la porte. → Ne laissez pas le panier ici. Mettez le panier sur la table.',
@@ -27,7 +27,7 @@ function Panneau({r,id,graine,correction}:{r:LigneBuanderie,id:number,graine:num
   const [a,b,c,d]=r.texte
   const ligne=(texte:string)=>correction?<div className="fd-key">{texte}</div>:<div className="fle-line"/>
   if(id===281){
-    const mot=(s:string)=>correction?<b className="fd-circled fd-key">{s}</b>:s
+    const mot=(s:string)=>correction?<u className="fd-key">{s}</u>:s
     return <>{mot(vowel(a)?'N’':'Ne')}{!vowel(a)&&' '}{a} {mot('pas')} {b}.</>
   }
   if(id===282){

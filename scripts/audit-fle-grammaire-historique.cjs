@@ -30,6 +30,7 @@ const {pronounPractice}=get('fle/grammaire/exercices-pronoms')
 const {accordRange}=get('fle/grammaire/accords-a1')
 const formerDescriptions=get('fle/theorie/description').description
 const replacedContexts={
+    outilsBureau:['G052','G053'],'a1-l09':['G054'],entreprise:['G055'],
     'a1-l15':['G083'],itineraire:['G084'],lieuxVille:['G085'],
     'a1-l14':['G077','G078'],medicaments:['G079'],soins:['G080'],blessures:['G081'],garde:['G082'],
     'a1-l13':['G072'],consultation:['G073'],symptomes:['G074'],soignants:['G075'],centres:['G076'],
@@ -148,7 +149,7 @@ function review(item,unit,topic,objectives) {
     const target=grammarTarget(bank.unit,bank.revision)
     if(!code)return situation(bank,three,'La fiche associe choix, transformation et production. '+(target?.criterion ?? 'Vérifier les trois corrigés.'))
     const current=etape(unit,code)
-    if(current && code>=601 && code<=914) return note('parcours/'+unit+'/'+code,current[0],current[4],current[3],current[1])
+    if(current && code>=411 && code<=914) return note('parcours/'+unit+'/'+code,current[0],current[4],current[3],current[1])
     if(current && unit==='a1-l03' && code>=181)return note('parcours/fete/preparatifs',current[0],current[4],current[3],current[1])
     if(current && unit==='buffet') return note('parcours/buffet/'+(code===191?'gestes':'services'),current[0],current[4],current[3],current[1])
     if(current && ['adresse','logements','a1-l04'].includes(unit)) {
@@ -223,7 +224,7 @@ for (const {id:topic,domain} of fleTopics) {
       const saved=selectionFor(domain,config).current
       assert.equal(saved.options?.context,archived,unit)
       const details=review(saved,unit,topic,objectives)
-      const next=archived==='G042'?'grammaire-313':archived==='G035'?'grammaire-251':archived==='G032'?'grammaire-232':archived==='G031'?'grammaire-223':archived==='G025'?'grammaire-173':unit==='parente'?'famille-observer':unit==='a1-l02'?'possessif-choix':'grammaire-'+(Object.keys(ateliers(unit)??{})[0]??4)
+      const next=archived==='G053'?'grammaire-413':archived==='G042'?'grammaire-313':archived==='G035'?'grammaire-251':archived==='G032'?'grammaire-232':archived==='G031'?'grammaire-223':archived==='G025'?'grammaire-173':unit==='parente'?'famille-observer':unit==='a1-l02'?'possessif-choix':'grammaire-'+(Object.keys(ateliers(unit)??{})[0]??4)
       assert.ok(entries.some(e=>e.id===next),unit)
       rows.push([domain.slice(-2).toUpperCase(),topic,unit,title,saved.section,'contexte-'+archived,details[1],'Archive','','',
         ...details.slice(0,3),'Fiche enregistrée','Conserver',archived==='G033'?'Réemploi dans le parcours voisinage, atelier 286 sur le lave-linge.':'L’ancienne série reste accessible à la réouverture.',next])
@@ -528,7 +529,7 @@ for(const unit of ['nationalites','metiers','a1-l02','parente','etatCivil']){
 assert.equal(usedCases.size,8050+250)
 const visible=rows.filter(r=>!['Archive','Ressource','Série courte','Source associée'].includes(r[7]))
 assert.equal(new Set(visible.map(r=>[r[1],r[2],r[5]].join('/'))).size,visible.length)
-assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,136)
+assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,132)
 assert.equal(new Set(rows.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,191)
 assert.ok(rows.every(r=>r.length===17 && r.every(v=>v!=null) && r[15]),'Une décision est incomplète.')
 const table=[['Niveau','Leçon','Unité','Sous-thème','Notion du menu','Accès','Titre','Sélecteur','Théories associées','Extrait du lexique actif','Référence commune','Objectif ou règle','Cas de la source','Étape ou consigne','Décision éditoriale','Motif de relecture','Renvoi'],...rows]

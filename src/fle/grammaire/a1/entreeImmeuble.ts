@@ -6,16 +6,19 @@ import lexique from '../../dossier/banques.json'
 import {lines,lower} from './support'
 
 const lieux=lexique['a1-l06']
-const affiches:[number,string,string][]=[
-  [3,'Attendez la cabine.','Prenez une marche à la fois.'],
-  [4,'Tenez la rampe.','Appuyez sur le bouton de la cabine.'],
-  [7,'Refermez le portail.','Videz votre boîte aux lettres.'],
-  [2,'Garez la voiture ici.','Laissez le courrier ici.'],
-  [6,'Ouvrez la fenêtre pour aérer.','Fermez le portail du garage.'],
-  [9,'Baissez les volets la nuit.','Ouvrez le portail au livreur.'],
-  [11,'Attendez vos visiteurs dans le hall.','Prenez la rampe de l’escalier.'],
+const affiches:[number,number,string,string][]=[
+  [3,4,'Attendez la cabine.','Prenez une marche à la fois.'],
+  [4,9,'Tenez la rampe.','Fermez les volets la nuit.'],
+  [7,8,'Refermez le portail.','Rangez les vélos ici.'],
+  [2,1,'Garez la voiture ici.','Laissez le courrier ici.'],
+  [6,7,'Ouvrez la fenêtre pour aérer.','Refermez le portail du jardin.'],
+  [9,5,'Baissez les volets la nuit.','Pliez la poussette.'],
+  [11,12,'Attendez vos visiteurs dans le hall.','Tapez le code.'],
 ]
-export const panneaux=affiches.map(([i,oui,non],index)=>({ref:index+1,texte:[oui,non],image:lieux[i].image,alt:lieux[i].word}))
+export const panneaux=affiches.map(([i,j,oui,non],index)=>({
+  ref:index+1,texte:[oui,non],image:lieux[i].image,alt:lieux[i].word,
+  autre:lieux[j].image,lieu:lieux[j].word,
+}))
 
 // Deux messages du concierge demandent deux réponses, jamais deux variantes
 // de la même affiche. Le modèle de transformation est donné à l’étape 263.
@@ -126,7 +129,7 @@ const qualites=adjectifs.map(a=>a[0])
 const qualite={label:'Qualité',choices:qualites}
 const champs:Record<number,Field[]>={
   261:['Situation','Verbe avec vous','Suite de la consigne'],
-  262:['Consigne de l’image','Autre consigne'],
+  262:['Consigne du premier lieu','Consigne du second lieu'],
   263:['Situation','Verbe avec vous','Suite de la consigne'],
   264:['Premier problème','Première action','Second problème','Seconde action','Première affiche','Seconde affiche'],
   271:['Geste',qualite,{...qualite,label:'Autre qualité'}],
@@ -134,7 +137,7 @@ const champs:Record<number,Field[]>={
   273:[qualite,{label:'Avant',choices:['Monsieur','Madame','Messieurs','Mesdames']}],
   274:['Situation',{label:'Destinataires',choices:['deux voisins','deux voisines']},qualite],
 }
-export type Entree={ref:number,texte:string[],image?:string,alt?:string}
+export type Entree={ref:number,texte:string[],image?:string,alt?:string,autre?:string,lieu?:string}
 function donnees(unit:string,id:number,draw:number,start?:number):Entree[]{
   const rng=createRng(draw)
   if(id===262)return shuffle(rng,panneaux)
@@ -166,6 +169,6 @@ export function pratiqueEntree(unit:string,id:number,draw:number,n?:number,start
       if((id===271||id===262)&&v[1]===v[id===271?2:0])return 'Choisissez deux propositions distinctes.'
       if((id===261||id===263)&&/^vous /i.test(v[1]))return 'Écrivez le verbe seul sans le sujet.'
     })
-  resultat.pool.preview=([a,b,c],i)=>id===262?donneesAtelier[i].alt+' · '+a:id===273?b+' · '+a:id===272||id===274?a+' · '+b:id===271?a:a+' · '+b+' '+c
+  resultat.pool.preview=([a,b,c],i)=>id===262?donneesAtelier[i].alt+' · '+a+' / '+donneesAtelier[i].lieu+' · '+b:id===273?b+' · '+a:id===272||id===274?a+' · '+b:id===271?a:a+' · '+b+' '+c
   return resultat
 }

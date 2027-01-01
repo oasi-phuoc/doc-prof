@@ -26,3 +26,7 @@
 .fle-training .fgi-scenes img { display:block; width:100%; height:24mm; object-fit:contain; }
 .fgi-lettre { display:grid; grid-template-columns:1fr 20mm; align-items:baseline; gap:3mm; }
 .fle-training .ft-guichet.fgi-immeuble .fgi-lettre .fle-blank { min-width:14mm; }
+.fgi-affiches > div { align-items:center; }
+.fle-training .fgi-affiches img { width:19mm; height:16mm; object-fit:contain; vertical-align:middle; margin-right:2mm; }
+.fle-training .fgi-personnes img { width:12mm; height:12mm; object-fit:contain; vertical-align:middle; }
+.fgi-immeuble[data-atelier="272"] .fgi-paire > div { align-self:stretch; }

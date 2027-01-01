@@ -1,0 +1,8 @@
+.fgt-trio,.fgt-photo {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2mm;text-align:center;}
+.fgt-centre {text-align:center;}
+.fgt-plan {display:flex;justify-content:space-evenly;align-items:center;margin:2mm 0;background:var(--fd-soft);padding:1mm 0;}
+.fle-training .fgt-plan img {height:20mm;width:21mm;object-fit:contain;}
+.fle-training .fgt-trio img {height:17mm;width:15mm;}
+.fgt-texte {padding:1mm 2mm;background:var(--fd-soft);}
+.fgt-photo {grid-template-columns:36mm minmax(0,1fr);align-items:center;text-align:left;}
+.fle-training .fgt-photo img {height:27mm;width:35mm;object-fit:contain;}

@@ -22,9 +22,10 @@ function Regle({r,id,inverse,correction}:{r:PanneauAnimal,id:number,inverse:bool
   if(id===291)return <div className="fgi-regle">
     {dessin(statut===permis)}
     <div>
-      <div className="fgi-fait">{cap(action)} {lieu}</div>
-      {['Vous pouvez','Vous ne pouvez pas'].map(forme=>
-        <div key={forme}>{correction&&forme===formule(statut)?<b className="fd-key">{forme}</b>:forme}</div>)}
+      {(inverse?['Vous ne pouvez pas','Vous pouvez']:['Vous pouvez','Vous ne pouvez pas']).map(forme=>{
+        const phrase=forme+' '+action+' '+lieu+'.'
+        return <div key={forme}>{correction&&forme===formule(statut)?<b className="fd-key">☒ {phrase}</b>:'☐ '+phrase}</div>
+      })}
     </div>
   </div>
   if(id===292){
@@ -33,7 +34,7 @@ function Regle({r,id,inverse,correction}:{r:PanneauAnimal,id:number,inverse:bool
       <div>{cap(action)}</div>
       {(inverse?paire.reverse():paire).map(([zone,sens])=><div className="fgi-deux" key={zone}>
         <span className="fgi-fait">{cap(zone)} · {sens}</span>
-        <span className="fle-blank">{correction&&<b className="fd-key">{formule(sens)}</b>}</span>
+        <span>Vous <span className="fle-blank">{correction&&<b className="fd-key">{formule(sens).slice(5)}</b>}</span>.</span>
       </div>)}
     </>
   }

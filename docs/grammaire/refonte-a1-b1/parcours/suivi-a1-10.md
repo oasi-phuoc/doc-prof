@@ -41,7 +41,7 @@ Les [deux banques de gestes](../../../../src/fle/grammaire/a1/gestesJour.ts) reg
 |---|---|---:|
 | 391 · Lire le menu romand | Relier chaque repas à son horaire du jour puis répondre à une question avec « on ». | 2 |
 | 392 · Ajouter le repère | Placer « le » ou « à » devant un moment du jour ou une heure. | 3 |
-| 393 · Passer à « on » | Conserver le plat et l’heure et passer du pluriel au singulier. | 3 |
+| 393 · Passer à on | Conserver le plat et l’heure et passer du pluriel au singulier. | 3 |
 | 394 · Préciser l’invitation | Demander l’heure à l’hôte puis la confirmer avec « on » dans le dialogue. | 2 |
 
 Les [50 menus et invitations](../../../../src/fle/grammaire/a1/repasJour.ts) incluent la variante suisse romande « déjeuner, dîner, souper ». Dans les invitations, la réponse de l’hôte prime sur les usages régionaux.
