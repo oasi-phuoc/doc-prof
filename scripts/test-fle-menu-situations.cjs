@@ -46,7 +46,15 @@ const { existsSync } = require('node:fs')
 
 // Un parcours publié doit avoir un titre, une trame et un accès dans un sous-thème.
 const published = new Set(Object.values(ready).flat())
-for (const table of [titles,scenarios,activities]) assert.deepEqual(new Set(Object.keys(table)),published)
+// Les fiches enregistrées et les anciens QR conservent les 14 ateliers remplacés.
+const archives = [...missions].filter(([,m])=>['a1-l02','etatCivil','parente'].includes(m.unit)).map(([id])=>id)
+assert.equal(archives.length,14)
+for (const id of archives) {
+  assert.ok(!published.has(id) && localMissions.has(id),id)
+  assert.ok(existsSync(root+'/public'+localMissions.get(id).src),id)
+}
+const known = new Set([...published,...archives])
+for (const table of [titles,scenarios,activities]) assert.deepEqual(new Set(Object.keys(table)),known)
 for (const id of published) {
   const sequence = activities[id]
   const { sessions, listening } = scenarios[id]
@@ -88,7 +96,14 @@ const familyUnits = {
   etatCivil:['commune','assurance','profils','foyer'],
   parente:['grandsparents','arbre','mariage','urgence','souvenir'],
 }
-for (const [unit,ids] of Object.entries(familyUnits)) assert.deepEqual(ready[unit],ids)
+for (const [unit,ids] of Object.entries(familyUnits)) {
+  assert.deepEqual(ready[unit],ids)
+  for (const id of ids) {
+    assert.ok(localMissions.has(id),id)
+    assert.ok(existsSync(root+'/public'+localMissions.get(id).src),id)
+    assert.deepEqual(localMissions.get(id).units,[unit])
+  }
+}
 assert.deepEqual(ready.metiers,['boulangerie','horlogere','affichepro','menuisier','jardinage'])
 assert.equal(activities.menuisier[2],'read')
 assert.equal(activities.menuisier[5],'dialogue')
