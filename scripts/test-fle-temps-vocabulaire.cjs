@@ -102,10 +102,11 @@ test('A1.4 · une fiche de théorie, six exercices et cinquante situations cibl�
     const {cases}=situationBank(unit,3)
     assert.equal(cases.length,50)
     assert.equal(new Set(cases.map(c=>c.full)).size,50)
-    for(const {hint,answer,full} of cases){
+    for(const {hint,answer,full,wrong,other} of cases){
       if(unit==='dateInvitation'){
         const [context,when]=hint.split(' · ')
         assert.equal(answer,context==='Cette semaine'?when:'le '+when)
+        if(context==='Date précise') assert.ok(![wrong,other].includes(when),full)
       }else if(unit==='mois'){
         assert.equal(answer,hint==='Mois seul'?'en':'le')
         assert.match(full,answer==='le'?/ le (?:1er|\d+) [a-zéû]+\.$/:/ en [a-zéû]+\.$/)

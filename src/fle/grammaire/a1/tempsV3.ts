@@ -63,12 +63,12 @@ function jour(ligne:string):ExerciseCase {
   const valeur=nom+(date?' '+repere:'')
   const indice=date ? 'Date précise · '+valeur : (uneFois?'Cette semaine':'Chaque semaine')+' · '+nom
   const forme=uneFois ? valeur : 'le '+valeur
-  const raison=date?'Le numéro précise la date. Écrivez « le '+valeur+' ».':uneFois?
+  const raison=date?'Avec le numéro, on peut écrire « le '+valeur+' » ou « '+valeur+' ».':uneFois?
     'Cette semaine, une seule fois. Écrivez « '+nom+' » sans article.':
     'L’activité se répète chaque semaine. Écrivez « le '+nom+' ».'
   const depart=uneFois?'le '+nom:nom
   return [action+'. '+indice+'. Comment le noter sur le calendrier ?',action+' ['+forme+'].',
-    uneFois?'le '+nom:valeur,'en '+valeur,action+' '+depart+'.',
+    date?'en '+valeur:uneFois?'le '+nom:valeur,date?'au '+valeur:'en '+valeur,action+' '+depart+'.',
     date?'Précisez le jour avec son numéro, '+repere+'.':uneFois?'Cette fois, l’activité a lieu une seule fois.':'Cette activité a lieu chaque semaine.',indice,raison]
 }
 export const calendrier=makeBank('dateInvitation',

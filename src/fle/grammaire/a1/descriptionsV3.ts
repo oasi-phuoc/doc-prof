@@ -183,7 +183,7 @@ Les moniteurs répètent la règle pour les débutants./La monitrice est patient
 Les deux filles veulent ouvrir leurs cadeaux avant minuit./Le petit garçon est impatient./Les deux filles/fp/impatient/à Noël
 Mon voisin organise des jeux avec tout le quartier./Mes voisines sont extraverties./Mon voisin/m/extraverti/avec les nouveaux
 Les enfants demandent le pain avec « s’il vous plaît »./La petite fille est polie./Les enfants/mp/poli/au petit déjeuner
-La passagère téléphone très fort pendant le film./Les passagers sont impolis./La passagère/f/impoli/dans le car
+La passagère crie au téléphone et dérange les autres voyageurs./Les passagers sont impolis./La passagère/f/impoli/dans le car
 Les nageuses attendent le départ sans faire de bruit./Le nageur est calme./Les nageuses/fp/calme/au bord du bassin
 Le grand frère parle doucement au bébé./La grande sœur est douce./Le grand frère/m/doux/avec le bébé
 Mon amie se ronge les ongles avant de jouer du piano./Mes amis sont nerveux./Mon amie/f/nerveux/avant le concert

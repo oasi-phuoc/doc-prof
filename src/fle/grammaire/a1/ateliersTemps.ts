@@ -3,7 +3,7 @@ export const ateliersTemps:Record<string,Partial<Record<number,Atelier>>>={
   dateInvitation:{
     4:['Un jour ou une habitude ?','Lisez chaque note. Entourez le groupe qui convient pour une seule fois, une habitude ou une date. Recopiez la phrase.'],
     6:['Reconstituer une page d’agenda','Remettez les groupes dans l’ordre. Écrivez chaque phrase avec le jour à la fin.'],
-    7:['Ajouter le jour au calendrier','Complétez avec le jour indiqué. Ajoutez « le » pour une habitude ou une date avec un numéro.'],
+    7:['Ajouter le jour au calendrier','Complétez avec le jour indiqué. Ajoutez « le » pour une habitude. Pour une date, suivez le modèle « le jeudi 6 ».'],
     8:['Vérifier le calendrier','Comparez la note et la phrase. Corrigez le groupe en gras et réécrivez la phrase.'],
     11:['Changer la fréquence ou préciser la date','Transformez la phrase selon l’indication. Gardez le même jour de la semaine.'],
     16:['Rédiger les notes de la semaine','Utilisez les deux indications pour écrire une phrase. Placez le jour à la fin.'],

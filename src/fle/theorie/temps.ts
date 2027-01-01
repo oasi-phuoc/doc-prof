@@ -15,7 +15,7 @@ export const temps:Record<string,Notion[]> = {
     change:'Je compare deux semaines',why:'Regardez si l’activité se répète ou si la date est précisée.',
     pairs:[['Cette semaine, je nage [samedi].','Chaque semaine, je nage [le samedi].'],
       ['Le car part [mardi].','Le car part [le mardi 12].']],
-    remember:'Je mets aussi [le] devant une date précise, même si l’activité a lieu une seule fois.',
+    remember:'Pour une date précise, je peux dire « Je viens [le jeudi 6] » ou « Je viens [jeudi 6] ».',
   }],
   mois:[{
     id:'mois-date',title:'En mai ou le 12 mai ?',
