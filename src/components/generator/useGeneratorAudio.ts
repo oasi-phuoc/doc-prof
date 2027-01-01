@@ -38,7 +38,8 @@ import { parseAlphaType } from '@/alphabetisation/kinds'
 import { resolveAlphaSelection } from '@/alphabetisation/themes'
 import type { ExerciseBlock, WorksheetPage } from '@/math/types'
 import { useEffect, useRef, useState } from 'react'
-import type { OperationProgress as AudioProgress } from '@/components/OperationProgressDialog'
+import { operationProgressStore } from './operation-progress-store'
+import { waitForProgressPaint } from './progress-paint'
 import { downloadCscAudios } from '@/tcm-csc/audio'
 
 export type UseGeneratorAudioParams = {
@@ -66,35 +67,32 @@ export function useGeneratorAudio({
   domain,
   soutienType1Words,
 }: UseGeneratorAudioParams) {
-  const [audioProgress, setAudioProgress] = useState<AudioProgress | null>(null)
+  const [audioProgress] = useState(operationProgressStore)
   const audioController = useRef<AbortController | null>(null)
   useEffect(() => () => audioController.current?.abort(), [])
   function cancelAudio() {
     audioController.current?.abort()
     audioController.current = null
-    setAudioProgress(null)
+    audioProgress.publish(null)
   }
   async function runAudio(work: (options: { signal: AbortSignal; onProgress: (done: number, total: number) => void }) => Promise<unknown>) {
     if (audioController.current) return
     const controller = new AbortController()
     audioController.current = controller
-    setAudioProgress({ value: 0, label: 'Compilation des audios…' })
+    audioProgress.publish({ value: 0, label: 'Compilation des audios…' })
     try {
+      await waitForProgressPaint()
+      controller.signal.throwIfAborted()
       const result = await work({ signal: controller.signal, onProgress: (done, total) => {
-        if (!controller.signal.aborted) setAudioProgress({ value: done / total * 90, label: 'Chargement et compilation des pistes…' })
+        if (!controller.signal.aborted) audioProgress.publish({ value: done / total * 90, label: 'Chargement et compilation des pistes…' })
       } })
-      if (!controller.signal.aborted) setAudioProgress({ finished: true, value: 100, label: result === 0 ? 'Aucun audio disponible.' : 'Compilation terminée. Le fichier a été transmis au navigateur pour téléchargement.' })
+      if (!controller.signal.aborted) audioProgress.publish({ finished: true, value: 100, label: result === 0 ? 'Aucun audio disponible.' : 'Compilation terminée. Le fichier a été transmis au navigateur pour téléchargement.' })
     } catch (error) {
-      if (!controller.signal.aborted) setAudioProgress({ finished: true, label: error instanceof Error ? error.message : 'Impossible de préparer les audios.' })
+      if (!controller.signal.aborted) audioProgress.publish({ finished: true, label: error instanceof Error ? error.message : 'Impossible de préparer les audios.' })
     } finally { if (audioController.current === controller) audioController.current = null }
   }
-  const [cscAudioBusy, setCscAudioBusy] = useState(false), [cscAudioError, setCscAudioError] = useState('')
-  async function downloadActiveTcmCscAudios() {
-    if (cscAudioBusy) return
-    setCscAudioBusy(true); setCscAudioError('')
-    try { await runAudio(options => downloadCscAudios(worksheets, options)) }
-    catch { setCscAudioError('Un audio n’a pas pu être préparé. Vérifiez la connexion et réessayez le téléchargement.') }
-    finally { setCscAudioBusy(false) }
+  function downloadActiveTcmCscAudios() {
+    return runAudio(options => downloadCscAudios(worksheets, options))
   }
   /** Exercice TCF courant (banque / édition) pour télécharger ses audios. */
   function currentTcfExercise(): TcfExercise | undefined {
@@ -140,19 +138,21 @@ export function useGeneratorAudio({
     }
     const controller = new AbortController()
     audioController.current = controller
-    setAudioProgress({ value: 0, label: 'Préparation des pistes…' })
+    audioProgress.publish({ value: 0, label: 'Préparation des pistes…' })
     try {
+      await waitForProgressPaint()
+      controller.signal.throwIfAborted()
       const result = await downloadTcfAudios({
         jobs,
         prefix,
         niveau: jobs[0]?.niveau ?? tcfNiveau,
       }, { signal: controller.signal, onProgress: (value, label) => {
-        if (!controller.signal.aborted) setAudioProgress({ value, label })
+        if (!controller.signal.aborted) audioProgress.publish({ value, label })
       } })
-      if (!controller.signal.aborted) setAudioProgress({ value: 100, finished: true,
+      if (!controller.signal.aborted) audioProgress.publish({ value: 100, finished: true,
         label: result.count ? 'Compilation terminée. Le fichier a été transmis au navigateur pour téléchargement.' : 'Aucun audio disponible.' })
     } catch (error) {
-      if (!controller.signal.aborted) setAudioProgress({ finished: true, label: error instanceof Error ? error.message : 'La préparation audio a échoué.' })
+      if (!controller.signal.aborted) audioProgress.publish({ finished: true, label: error instanceof Error ? error.message : 'La préparation audio a échoué.' })
     } finally {
       if (audioController.current === controller) audioController.current = null
     }
@@ -343,7 +343,7 @@ export function useGeneratorAudio({
 
   return {
     audioProgress, cancelAudio,
-    downloadActiveTcmCscAudios, cscAudioBusy, cscAudioError,
+    downloadActiveTcmCscAudios,
     downloadActiveTcfAudios,
     downloadActiveTcmCfrAudios,
     downloadActiveSoutienMotsAudio,

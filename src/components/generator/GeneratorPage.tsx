@@ -18,7 +18,7 @@ import { isLogistiqueDomain, logistiqueType } from '@/logistique/catalog'
 import { logistiqueDocumentTitle } from '@/logistique/generate'
 import { worksheetOutputStatus } from './worksheet-output-status'
 import { DomainLoadingDialog } from './DomainLoadingDialog'
-import { OperationProgressDialog } from '@/components/OperationProgressDialog'
+import { OperationProgress } from './OperationProgress'
 import { matchesGeneration, useWorksheetGeneration } from './useWorksheetGeneration'
 import { GrammarCurriculumError } from '@/grammaire/curriculum/types'
 import { linkedGrammarTheoryIds } from '@/grammaire/exercises/catalog-exercises'
@@ -1175,8 +1175,6 @@ export function GeneratorPage({
     downloadActiveTcfAudios: audio.downloadActiveTcfAudios,
     downloadActiveTcmCfrAudios: audio.downloadActiveTcmCfrAudios,
     downloadActiveTcmCscAudios: audio.downloadActiveTcmCscAudios,
-    cscAudioBusy: audio.cscAudioBusy,
-    cscAudioError: audio.cscAudioError,
     downloadActiveSoutienCompleterAudio: audio.downloadActiveSoutienCompleterAudio,
     downloadActiveSoutienEcouterAudio: audio.downloadActiveSoutienEcouterAudio,
     downloadActiveSoutienMotsAudio: audio.downloadActiveSoutienMotsAudio,
@@ -1295,8 +1293,8 @@ export function GeneratorPage({
       }
     >
       {domainLoading && <DomainLoadingDialog {...domainLoading} />}
-      <OperationProgressDialog title="Préparation audio" progressLabel="Progression audio"
-        progress={audio.audioProgress} onCancel={audio.cancelAudio} />
+      <OperationProgress title="Préparation audio" progressLabel="Progression audio"
+        store={audio.audioProgress} onCancel={audio.cancelAudio} />
       <Suspense fallback={<LoadingScreen variant="inline" title="Ouverture des exercices" />} >
       {choice?.kind === 'fle'
         ? <FleExerciseDialog menu={choice.menu} block={activeBlock} onClose={() => setChoice(undefined)}

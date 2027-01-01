@@ -13,6 +13,7 @@ import {
   tcmCfrAudioZipDownloadName,
   type TcmCfrAudioKind,
 } from '@/francais/soutien/download-name'
+import { loadAudioClips } from '@/lib/audio-clips'
 import { zipStoreBlob } from '@/lib/zip-store'
 
 export {
@@ -181,15 +182,14 @@ export async function concatMp3(urls: readonly string[], options: { signal?: Abo
 
   const ctx = createAudioContext()
   try {
-    const decoded: AudioBuffer[] = []
-    for (const url of urls) {
-      const res = await fetch(url, { signal: options.signal })
+    const clips = await loadAudioClips(urls, async (url, signal) => {
+      const res = await fetch(url, { signal })
       if (!res.ok) throw new Error(`Audio introuvable : ${url}`)
-      const ab = await res.arrayBuffer()
-      decoded.push(await ctx.decodeAudioData(ab.slice(0)))
-      options.signal?.throwIfAborted()
-      options.onProgress?.(decoded.length, urls.length)
-    }
+      const data = await res.arrayBuffer()
+      signal.throwIfAborted()
+      return ctx.decodeAudioData(data)
+    }, options)
+    const decoded = urls.map(url => clips.get(url)!)
     const sampleRate = decoded[0]!.sampleRate
     const numChannels = Math.max(...decoded.map((b) => b.numberOfChannels))
     for (const buf of decoded) {
@@ -244,19 +244,20 @@ export async function concatPlaylistsWithGap(
   if (urls.length === 0) return new Blob([], { type: 'audio/wav' })
   if (!options.trimJunctionSeconds) return concatMp3(urls, options)
   const kept: string[] = []
-  for (let i = 0; i < playlists.length; i++) {
-    const parts = playlists[i]!
-    if (parts.length > 1) {
-      const blob = await concatMp3(parts, { ...options, trimJunctionSeconds: options.trimJunctionSeconds })
-      const url = URL.createObjectURL(blob)
-      kept.push(url)
-    } else if (parts[0]) kept.push(parts[0])
-    if (i < playlists.length - 1) kept.push(gapUrl)
-  }
+  const temporary: string[] = []
   try {
+    for (const [index, parts] of playlists.entries()) {
+      if (parts.length > 1) {
+        const blob = await concatMp3(parts, { ...options, onProgress: undefined })
+        const url = URL.createObjectURL(blob)
+        temporary.push(url)
+        kept.push(url)
+      } else if (parts[0]) kept.push(parts[0])
+      if (index < playlists.length - 1) kept.push(gapUrl)
+    }
     return await concatMp3(kept, { ...options, trimJunctionSeconds: 0 })
   } finally {
-    for (const url of kept) if (url.startsWith('blob:')) URL.revokeObjectURL(url)
+    for (const url of temporary) URL.revokeObjectURL(url)
   }
 }
 

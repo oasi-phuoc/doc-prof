@@ -1,5 +1,6 @@
-// Vérifie le chargement de l’outil PDF sur une fiche déjà enregistrée.
+// Fiche enregistrée, export PDF, changement vers le TCM et export des pistes audio.
 import assert from 'node:assert/strict'
+import { resolve, sep } from 'node:path'
 import { preview } from 'vite'
 import { chromium } from 'playwright'
 import { exportDefaultPdf, generatorButton, seedAdditionSheet } from './generator-controls.mjs'
@@ -84,6 +85,51 @@ try {
   assert.equal(await sheet.innerText(),before)
   assert.deepEqual(errors,[])
   console.log('Export PDF · attente bloquante, annulation, même fiche, PDF élève et corrigé')
+
+  await domain.click()
+  await page.getByRole('option', {name:'TCM CSC',exact:true}).click()
+  await domain.filter({hasText:'TCM CSC'}).waitFor()
+  await page.getByRole('dialog',{name:'Changement de domaine'}).waitFor({state:'hidden'})
+  const cscSheet = await sheet.innerText()
+  assert.match(cscSheet, /24 exercices/)
+  const sound = page.getByRole('button',{name:'Télécharger tous les audios de la fiche'})
+  const dialog = page.getByRole('dialog',{name:'Préparation audio'})
+  const gate = Promise.withResolvers()
+  let attempt = 1
+  await page.route('**/lib/audio/**', async route => {
+    if (route.request().resourceType() !== 'fetch') return route.continue()
+    const file = resolve('public',decodeURIComponent(new URL(route.request().url()).pathname).slice(1))
+    assert.ok(file.startsWith(resolve('public/lib/audio') + sep))
+    if (attempt === 1) await gate.promise
+    else if (attempt === 2) return route.fulfill({status:503})
+    return route.fulfill({ path:file })
+  })
+  const loading = page.waitForRequest(req => req.resourceType() === 'fetch' && req.url().includes('/lib/audio/'))
+  try {
+    await sound.click()
+    await Promise.all([loading,dialog.waitFor()])
+    assert.equal(await dialog.evaluate(el => el.matches(':modal')),true)
+    assert.equal(await domain.click({trial:true,timeout:400}).then(()=>true,()=>false),false)
+    await page.keyboard.press('Escape')
+    await dialog.waitFor({state:'hidden'})
+    await sound.click({trial:true})
+  } finally {
+    gate.resolve()
+  }
+  attempt = 2
+  await sound.click()
+  await dialog.getByRole('button',{name:'Fermer'}).click()
+  assert.equal(downloads.length,2)
+  assert.equal(await sheet.innerText(),cscSheet)
+  attempt = 3
+  const archive = page.waitForEvent('download',{timeout:120000})
+  await sound.click()
+  assert.equal((await archive).suggestedFilename(),'TCM-CSC_AUDIOS.zip')
+  await dialog.getByRole('button',{name:'Fermer'}).click()
+  assert.equal(downloads.length,3)
+  assert.equal(await sheet.innerText(),cscSheet)
+  assert.deepEqual(errors,[])
+  console.log('Export audio · annulation, erreur réseau, reprise et archive unique')
 } finally {
   await browser.close()
   await server.close()

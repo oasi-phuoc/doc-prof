@@ -59,8 +59,6 @@ export type ResultPanelProps = {
   isGrammaireExercise?: boolean
   isTcmCfr: boolean
   isTcmCsc?: boolean
-  cscAudioBusy?: boolean
-  cscAudioError?: string
   downloadActiveTcmCscAudios: () => void | Promise<void>
   isSoutienFr: boolean
   isAlphabetisation: boolean
@@ -137,8 +135,6 @@ export function ResultPanel({
   isGrammaireExercise,
   isTcmCfr,
   isTcmCsc,
-  cscAudioBusy,
-  cscAudioError,
   downloadActiveTcmCscAudios,
   isSoutienFr,
   isAlphabetisation,
@@ -594,8 +590,6 @@ export function ResultPanel({
                               : downloadActiveSoutienMotsAudio())
                     }
                     aria-label="Télécharger tous les audios de la fiche"
-                    disabled={!!isTcmCsc && cscAudioBusy}
-                    aria-busy={!!isTcmCsc && cscAudioBusy}
                     title={
                       showTcfAudioDownload
                         ? 'Télécharger les pistes groupées (consignes + audios)'
@@ -695,8 +689,6 @@ export function ResultPanel({
                 {pageOverflow && <p role="status">
                   Le contenu dépasse de la feuille. Réduisez le nombre de questions ou ajoutez une page.
                 </p>}
-                {isTcmCsc && cscAudioBusy && <p role="status">Préparation des audios CSC…</p>}
-                {isTcmCsc && cscAudioError && <p role="alert">{cscAudioError}</p>}
               </div>
             </div>
             {grammarTheoryItems.length > 0 && <GrammarTheoryReading key={activeConfig} items={grammarTheoryItems} mode={sheetProps.mode} />}

@@ -33,6 +33,48 @@ async function main() {
   assert.deepEqual(progress, [1, 2])
   assert.equal(wav.size, 44 + 300000 * 2)
   assert.equal(closed, 2)
+  // Le même son doit revenir à sa place, même si la seconde requête finit en premier.
+  const seen = [], steps = []
+  const first = Promise.withResolvers()
+  const { AudioContext } = window
+  window.AudioContext = class extends AudioContext {
+    async decodeAudioData(bytes) {
+      const clip = buffer(1, 3, 24000)
+      clip.getChannelData(0).fill(new Uint8Array(bytes)[0] / 4)
+      return clip
+    }
+  }
+  global.fetch = async url => {
+    seen.push(url)
+    if (url === '/a') await first.promise
+    if (url === '/b') first.resolve()
+    return { ok: true, arrayBuffer: async () => Uint8Array.of(url === '/a' ? 1 : 2).buffer }
+  }
+  const mixed = await concatMp3(['/a','/b','/a'], { onProgress: (n,total) => steps.push([n,total]) })
+  assert.deepEqual(seen, ['/a','/b'])
+  assert.deepEqual(steps.at(-1), [3,3])
+  assert.deepEqual([...new Int16Array(await mixed.arrayBuffer(),44)], [8191,8191,8191,16383,16383,16383,8191,8191,8191])
+  const { loadAudioClips } = load('src/lib/audio-clips.ts')
+  const sources = Array.from({length:15}, (_,i)=>String(i))
+  let outstanding = 0, peak = 0
+  const many = await loadAudioClips(sources, async url => {
+    peak = Math.max(peak,++outstanding)
+    await new Promise(resolve=>setTimeout(resolve,0))
+    outstanding--
+    return url
+  }, {})
+  assert.equal(many.size, sources.length)
+  assert.equal(peak,4)
+  let interrupted = 0
+  await assert.rejects(loadAudioClips(sources, async (url,signal) => {
+    if (url === '1') throw new Error('Fichier manquant')
+    return new Promise((_,reject)=>signal.addEventListener('abort',()=>{
+      interrupted++
+      reject(signal.reason)
+    }))
+  }, {}),/Fichier manquant/)
+  assert.equal(interrupted,3)
+  window.AudioContext = AudioContext
   const opts = { niveau: 'A1', competence: 'CO', exerciseNo: 1, audioRefs: ['/lib/audio/test.mp3'] }
   await assert.rejects(downloadTcfAudios(opts, { signal: aborted.signal }), { name: 'AbortError' })
   assert.equal(downloads, 0)
