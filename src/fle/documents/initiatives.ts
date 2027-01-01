@@ -10,6 +10,7 @@ import { excursions } from './initiatives/excursions'
 import { soinsSport } from './initiatives/soinsSport'
 import { budgetTrajet } from './initiatives/budgetTrajet'
 import { pauseFormation } from './initiatives/pauseFormation'
+import { stageEmploi } from './initiatives/stageEmploi'
 import { transport } from './initiatives/transport'
 import { achats } from './initiatives/achats'
 
@@ -3623,4 +3624,5 @@ export const initiatives: Partial<Record<string, Assignment[]>> = {
   ...soinsSport,
   ...budgetTrajet,
   ...pauseFormation,
+  ...stageEmploi,
 }
