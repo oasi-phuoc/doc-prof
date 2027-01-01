@@ -82,7 +82,27 @@ Sur les 140 cas relus, 42 ont été ajustés. Deux titres du lot précédent ont
 | G142 · Bateau | 5, 9 | Au seuil de 11 h, la visite du village reste possible. Les deux décisions sont au futur simple. |
 | G143 · Pluie | A, B, 9 | Distinguer « S’il pleut, nous n’irons pas à la plage. » de « Nous irons nous baigner s’il ne pleut pas. » Le groupe verbal négatif change de place. |
 
-**Reste à relire dans cette passe** · 26 objectifs A2 (G144 à G169) et 22 B1 du menu, puis 91 archives A1. Les 191 décisions « À relire » et les remarques du classeur sont conservées. Pour valider une banque en classe, relever le code du cas, les réponses également acceptables et les difficultés observées. Reporter la décision dans la feuille du niveau.
+## A2.15 à A2.19 · Rendez-vous, habitudes, courses et comparaisons
+
+Sur les 130 cas relus, 44 ont été ajustés. Au cabinet, les exercices portent sur la communication des horaires et des documents à présenter. Le test compare les personnes et les constructions retenues pour les trois situations de demande.
+
+| Objectif | Cas modifiés | Point à observer en classe |
+|---|---|---|
+| G144 · Cabinet de garde | B, 3 à 10 | Dans le rôle de la secrétaire, s’adresser au patient avec « il faut que vous veniez », « preniez » ou « apportiez ». Distinguer l’heure d’arrivée de l’heure du rendez-vous. |
+| G145 · Dentiste | 4, 5, 7 à 9 | Pour le rappel personnel du patient, « vous veniez » devient « je vienne » et « vous preniez » devient « je prenne ». |
+| G146 · Course | 5, 10 | Le récit d’un trajet habituel indique la fréquence, le point de départ, la durée et le moyen de retour. |
+| G147 · Incident | B, 4, 9, 10 | L’action en cours est à l’imparfait. Le lacet qui se casse interrompt la course au passé composé. |
+| G148 · Changement d’entraînement | A, 10 | Présenter le même sport à deux périodes. Seuls le lieu et la fréquence changent. |
+| G149 · Marché | A, 5 | Avec « donc », annoncer la quantité à acheter. Avec « pour », nommer l’action prévue. Vérifier le nombre d’invités et de portions. |
+| G150 · Ingrédients | B, 3, 6, 10 | Le manque d’information explique la décision de demander la recette. La question au serveur doit porter sur l’ingrédient recherché. |
+| G151 · Loyers | A, 4 | Comparer les loyers avec « plus élevé » et « moins élevé ». Comparer les deux jardins de superficie égale avec « aussi grand que ». |
+| G152 · Quantités | B, 6 | Le nombre de chambres est identique. L’énoncé indique à présent laquelle des deux maisons a le plus de places de parking. |
+| G153 · Qualité du chauffage | A, 8 | Devant le nom, écrire « un meilleur chauffage ». Avec le verbe, écrire « il fonctionne mieux ». |
+| G154 · Transports | B, 7 | À destination et départ identiques, le trajet le moins rapide est le plus long. Comparer ensuite les deux lignes avant et après le changement. |
+| G155 · Prise de parole | A, 4, 8 | Distinguer « j’apprends à respirer », « j’essaie de regarder » et « j’essaie d’écouter ». |
+| G156 · Poste de travail | A, 3, 5, 7, 9 | Pour demander un déplacement qu’on fera soi-même, écrire « Je demande à changer de place ». Expliquer le besoin avec « J’ai besoin de travailler au calme ». |
+
+**Reste à relire dans cette passe** · 13 objectifs A2 (G157 à G169) et 22 B1 du menu, puis 91 archives A1. Les 191 décisions « À relire » et les remarques du classeur sont conservées. Pour valider une banque en classe, relever le code du cas, les réponses également acceptables et les difficultés observées. Reporter la décision dans la feuille du niveau.
 
 ## Contrôle des feuilles élève et des corrigés
 

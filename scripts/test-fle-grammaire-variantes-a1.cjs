@@ -249,6 +249,23 @@ test('A2 · pronoms et conditions pour les dons et les loisirs', () => {
       assert.doesNotMatch(réponse, /\bsi il |\bs’il (?:pleuvra|fera)|\bsi le (?:bateau|sentier) (?:arrivera|sera|partira)/iu)
 })
 
+test('A2 · les rappels du cabinet et les demandes de déplacement gardent la bonne personne', () => {
+  const accueil=contextItems({context:'G144',practiceQuantity:10})
+  for(const {id,answer,prompt} of accueil) {
+    if(id==='G144-3') {
+      // Pour la tâche de repérage, on relève seulement les deux formes.
+      assert.match(prompt,/vous veniez .*vous apportiez/iu)
+      assert.match(answer,/veniez .*apportiez/iu)
+    } else assert.match(answer,/il faut que vous (?:veniez|preniez|apportiez)/iu,id)
+  }
+  const dentiste=contextItems({context:'G145',practiceQuantity:10})
+  for(const {id,answer} of dentiste)
+    assert.match(answer,/je (?:vienne|prenne|signe|sois|présente)/iu,id)
+  const bureau=contextItems({context:'G156',practiceQuantity:10})
+  for(const n of [0,4,6,8])
+    assert.match(bureau[n].answer,/demande à (?:changer|déplacer|s’installer|utiliser)/iu,bureau[n].id)
+})
+
 test('A2 · obligation, comparaison et prépositions avant un infinitif', () => {
   for (const cas of [variantesA2.G144,variantesA2.G145])
     for (const [, , réponse] of cas)

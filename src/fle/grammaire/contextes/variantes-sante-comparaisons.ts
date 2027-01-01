@@ -4,51 +4,51 @@ export const santeComparaisons: Variantes = {
   G144: [
     [
       'Le rappel de la secrétaire',
-      '« Il faut que vous soyez à l’accueil à 9 h et que vous ayez votre carte d’assurance. » Relevez les deux formes au subjonctif. Quel verbe exprime la présence ? Lequel indique le document à avoir ?',
-      'Soyez, être à l’accueil. Ayez, avoir la carte.',
+      '« Il faut que vous veniez à l’accueil à 9 h et que vous apportiez votre carte d’assurance. » Relevez les deux verbes au subjonctif. Lequel indique l’arrivée ? Lequel concerne le document ?',
+      '« Veniez » pour l’arrivée à 9 h. « Apportiez » pour la carte d’assurance.',
       '« Il faut que » appelle ici le subjonctif pour chacune des deux obligations.',
     ],
     [
       'Ce qui est obligatoire',
-      'Le cabinet écrit « Le médecin est sur place. Il faut que le patient soit à l’heure. » Recopiez l’obligation, puis comparez les deux formes du verbe être.',
-      'Il faut que le patient soit à l’heure. « Est » constate un fait, « soit » exprime ici une obligation.',
-      'Distinguer le présent de l’indicatif après « le médecin » et le subjonctif après « il faut que ».',
+      'Le cabinet écrit « Le médecin vient à 9 h. Il faut que vous veniez à 8 h 45. » À quelle heure le patient est-il attendu ? Recopiez la consigne et comparez les deux formes de « venir ».',
+      'À 8 h 45. Il faut que vous veniez à 8 h 45. « Vient » est à l’indicatif et « veniez » au subjonctif.',
+      'L’heure du médecin est une information. La consigne du cabinet commence par « Il faut que vous ».',
     ],
     [
       'Deux documents à préparer',
-      '« Vous devez avoir la carte d’assurance et la lettre du médecin. » La patiente se fait un rappel avec « Il faut que j’ ». Gardez les deux documents.',
-      'Il faut que j’aie la carte d’assurance et la lettre du médecin.',
-      'Le subjonctif de « avoir » avec « je » s’écrit « aie ». « Je » perd son e devant la voyelle.',
+      'La patiente demande si elle doit prendre sa carte et la lettre du médecin. Confirmez les deux documents à l’accueil. Commencez par « Il faut que vous » et utilisez « prendre ».',
+      'Il faut que vous preniez votre carte et la lettre du médecin.',
+      'L’accueil s’adresse à la patiente avec « vous ». Garder les deux pièces indiquées.',
     ],
     [
       'Au téléphone avec un proche',
-      'Vous accompagnez un ami à la consultation. Transformez « Nous devons être devant le cabinet à 14 h » avec « il faut que ».',
-      'Il faut que nous soyons devant le cabinet à 14 h.',
-      'Avec « nous », le subjonctif présent du verbe « être » est « soyons ».',
+      'Vous travaillez à l’accueil. Deux amis demandent « Nous devons venir devant le cabinet à 14 h ? » Confirmez le lieu et l’heure en commençant par « Oui, il faut que vous ».',
+      'Oui, il faut que vous veniez devant le cabinet à 14 h.',
+      'La réponse s’adresse aux deux amis. Employer « veniez » après « il faut que vous ».',
     ],
     [
-      'Le thermomètre du cabinet',
-      'Reconstituez la consigne de la secrétaire à propos du matériel. Écartez la forme de l’indicatif. [le thermomètre.] [la secrétaire] [a] [Il faut que] [ait]',
-      'Il faut que la secrétaire ait le thermomètre.',
-      '« Ait » est le subjonctif présent de « avoir » à la troisième personne.',
+      'La pièce à présenter',
+      'Reconstituez le rappel de la secrétaire. Écartez le verbe à l’indicatif. [votre carte.] [prenez] [Il faut que] [vous] [preniez]',
+      'Il faut que vous preniez votre carte.',
+      'Avec « vous », le présent de l’indicatif est « prenez ». La forme attendue après « il faut que » est « preniez ».',
     ],
     [
-      'Un appel pour la toux',
-      'La note du parent dit « Il faut que mon fils est présent et que j’ai son dossier. » Corrigez les deux verbes après « que ».',
-      'Il faut que mon fils soit présent et que j’aie son dossier.',
-      'Avec « mon fils », écrire « soit ». Avec « je », écrire « aie ». La première obligation se prolonge après « et que ».',
+      'Un rappel pour deux rendez-vous',
+      'Le cabinet a deux patients à prévenir « Il faut que vous veniez à 10 h lundi pour le contrôle et que vous apportez votre dossier mardi pour le second rendez-vous. » Gardez le verbe juste et corrigez l’autre.',
+      'Il faut que vous veniez à 10 h lundi pour le contrôle et que vous apportiez votre dossier mardi pour le second rendez-vous.',
+      '« Veniez » est correct. « Apportez » devient « apportiez ». Ne pas intervertir les jours.',
     ],
     [
       'Les préparatifs du rendez-vous',
-      'Un ami vient avec vous. Indiquez-lui une heure et un lieu de rendez-vous, puis le document à apporter. Employez « il faut que tu » avec « être » et « avoir ».',
-      'Il faut que tu sois devant le cabinet à 8 h et que tu aies ta carte d’assurance.',
-      'L’heure et le document sont libres. Vérifier les formes « sois » et « aies » avec « tu ».',
+      'Vous répondez à une patiente. Choisissez l’heure et le lieu du rendez-vous et indiquez le document à apporter. Commencez par « Il faut que vous » et utilisez « venir » et « apporter ».',
+      'Il faut que vous veniez au cabinet à 8 h et que vous apportiez votre carte d’assurance.',
+      'Vérifier « veniez » avec une heure et un lieu, puis « apportiez » avec un document.',
     ],
     [
       'Le message à deux patients',
-      'Vous travaillez à l’accueil. Envoyez à deux patients une consigne pour arriver avant la consultation avec un justificatif. Commencez par « Il faut que vous ». Employez deux subjonctifs.',
-      'Il faut que vous soyez ici dix minutes avant la consultation et que vous ayez une pièce d’identité.',
-      'Attendre un repère avant la visite et un document. Les deux verbes dépendent de la même obligation.',
+      'Un rendez-vous est fixé à 11 h. Les deux patients sont attendus dix minutes avant, avec une pièce d’identité. Écrivez le message de l’accueil. Donnez l’heure exacte avec « il faut que vous » et ajoutez le document.',
+      'Il faut que vous veniez à 10 h 50 et que vous apportiez une pièce d’identité.',
+      'Calculer l’heure d’arrivée à partir du rendez-vous. Les deux verbes dépendent de « il faut que vous ».',
     ],
   ],
   G145: [
@@ -60,15 +60,15 @@ export const santeComparaisons: Variantes = {
     ],
     [
       'Le rendez-vous de la mineure',
-      '« Le dentiste veut une autorisation. Il faut qu’un parent vienne avec elle. » Qui doit accompagner la patiente ? Recopiez le verbe au subjonctif avec son sujet.',
-      'Un parent. Un parent vienne.',
-      'Le sujet « un parent » est singulier. « Vienne » est la forme de « venir » après « il faut que ».',
+      'La secrétaire dit « Il faut que vous veniez avec votre fille. » Le père répète « Il faut que je vienne avec ma fille. » Qui accompagne l’enfant ? Relevez le verbe avec son sujet dans chacune des répliques.',
+      'Le père. La secrétaire dit « vous veniez ». Le père reprend « je vienne ».',
+      'Le père reprend la même consigne. « Vous » devient « je » et « votre » devient « ma ».',
     ],
     [
       'Le formulaire pour la radio',
-      'Deux parents reçoivent la consigne « Signez le document pour la radiographie. » Rapportez-la au nom du couple avec « il faut que nous ».',
-      'Il faut que nous signions le document pour la radiographie.',
-      'Avec « nous » au subjonctif, écrire « signions ». Attention au i avant « ons ».',
+      'Le cabinet vous indique « Signez le formulaire pour la radiographie. » Dites à votre amie ce que vous devez faire. Commencez par « Il faut que je ».',
+      'Il faut que je signe le formulaire pour la radiographie.',
+      'Le patient parle en son nom. La forme « signe » ne change pas entre le présent de l’indicatif et le subjonctif.',
     ],
     [
       'Ma présence au contrôle',
@@ -78,21 +78,21 @@ export const santeComparaisons: Variantes = {
     ],
     [
       'Un adulte à l’accueil',
-      'Corrigez la note « Il faut que mes parents donne leur accord et que mon père vient au cabinet. » Gardez les sujets.',
-      'Il faut que mes parents donnent leur accord et que mon père vienne au cabinet.',
-      'Le premier sujet est pluriel. Le second est singulier et demande « vienne ».',
+      'La réception vous a demandé de venir à 14 h et de prendre une pièce d’identité. Corrigez votre rappel « Il faut que je viens à 14 h et que je prends une pièce d’identité. »',
+      'Il faut que je vienne à 14 h et que je prenne une pièce d’identité.',
+      'Garder « je » et l’heure de rendez-vous. Les verbes « venir » et « prendre » donnent « vienne » et « prenne ».',
     ],
     [
       'La date à respecter',
-      'Formez le rappel que vous adressez poliment au patient. [que vous] [pour la radiographie.] [Il faut] [à l’heure] [soyez]',
-      'Il faut que vous soyez à l’heure pour la radiographie.',
-      'Le pronom « vous » appelle « soyez ». Le groupe « à l’heure » précise l’obligation.',
+      'Vous avez reçu « Il faut que vous soyez à l’heure pour la radiographie. » Formez votre rappel personnel. [que je] [pour la radiographie.] [Il faut] [à l’heure] [sois]',
+      'Il faut que je sois à l’heure pour la radiographie.',
+      'La consigne « vous soyez » devient « je sois ». Le rendez-vous reste le même.',
     ],
     [
       'La demande d’un parent',
-      'Vous accompagnez votre enfant pour un contrôle des dents. Choisissez un document à présenter et une personne qui doit être présente. Écrivez les deux obligations avec « il faut que ».',
-      'Il faut que je présente la carte de mon enfant. Il faut que la dentiste soit là.',
-      'Vérifier une démarche administrative et une présence. Accepter un autre accompagnant désigné clairement.',
+      'Vous accompagnez votre enfant chez le dentiste. Inventez deux consignes de l’accueil. L’une concerne le document à présenter, l’autre l’heure de votre arrivée. Résumez-les à un proche avec « il faut que je ».',
+      'Il faut que je présente la carte de mon enfant. Il faut que je vienne à 14 h.',
+      'Accepter un autre document et une autre heure. Le parent doit reprendre les deux consignes à la première personne.',
     ],
     [
       'La visite de demain',
@@ -115,7 +115,7 @@ export const santeComparaisons: Variantes = {
       '« Mettre » et « partir » gardent ici la base du présent avec « nous » avant « ions ».',
     ],
     [
-      'Quand mon genou allait bien',
+      'Trois sorties par semaine',
       '« Je cours dans le quartier trois fois par semaine. » Décrivez cette habitude passée en commençant par « Avant ». Gardez la fréquence.',
       'Avant, je courais dans le quartier trois fois par semaine.',
       'Avec « je », le verbe « courir » se termine par « ais » à l’imparfait.',
@@ -146,9 +146,9 @@ export const santeComparaisons: Variantes = {
     ],
     [
       'Notre parcours de l’époque',
-      'Imaginez un trajet que vous faisiez souvent avec des amis. Indiquez votre lieu de départ, la durée de la course et le moyen de rentrer. Employez « nous » à l’imparfait.',
+      'Imaginez un trajet que vous faisiez souvent avec des amis. Précisez la fréquence, le lieu de départ, la durée de la course et le moyen de rentrer. Employez « nous » à l’imparfait.',
       'Le samedi, nous partions du parc. Nous courions vingt minutes et nous rentrions en bus.',
-      'Vérifier les trois informations et les trois terminaisons en « ions ». Accepter une autre fréquence.',
+      'Vérifier les quatre informations et les trois terminaisons en « ions ». Accepter une autre fréquence.',
     ],
   ],
   G147: [
@@ -160,9 +160,9 @@ export const santeComparaisons: Variantes = {
     ],
     [
       'Le témoin du virage',
-      'Deux récits sont proposés. « Il marchait quand la pluie a commencé. » et « Il a marché quand la pluie commençait. » Lequel présente le début de la pluie comme un événement soudain ?',
+      '« Il marchait quand la pluie a commencé. » ou « Il a marché quand la pluie commençait. » Dans quel récit la marche avait-elle déjà commencé avant la pluie ? Recopiez la phrase.',
       'Il marchait quand la pluie a commencé.',
-      'Le passé composé « a commencé » indique le début de la pluie dans la première phrase.',
+      'Dans le premier récit, la marche est en cours à l’imparfait. Le début de la pluie est au passé composé.',
     ],
     [
       'Une douleur soudaine',
@@ -191,12 +191,12 @@ export const santeComparaisons: Variantes = {
     [
       'Un incident à raconter',
       'Imaginez un problème de chaussures pendant une course. Décrivez l’action en cours et l’événement soudain en utilisant « quand ». Terminez par votre réaction.',
-      'Je descendais une pente quand mon lacet a cassé. Je me suis arrêté.',
+      'Je descendais une pente quand mon lacet s’est cassé. Je me suis arrêté.',
       'Accepter une autre réaction et les accords au féminin. Vérifier le contraste entre les deux temps.',
     ],
     [
       'Le témoignage d’un partenaire',
-      'Un partenaire a vu une coureuse s’arrêter pour son genou. Faites parler le témoin. Dites ce qu’il faisait à cet instant et ce que la coureuse a fait soudainement.',
+      'Pendant la course, une coureuse s’arrête soudain et pose la main sur son genou. Faites parler le témoin. Dites ce qu’il faisait à cet instant et ce que la coureuse a fait. Utilisez « je » puis « elle ».',
       'Je courais derrière elle quand elle s’est arrêtée. Elle a posé la main sur son genou.',
       'L’action du témoin sert de fond à l’incident. Vérifier l’accord de « arrêtée ».',
     ],
@@ -247,7 +247,7 @@ export const santeComparaisons: Variantes = {
     [
       'Les séances de mon équipe',
       'Vos entraînements ont changé de lieu et de fréquence. Présentez une semaine habituelle avant, puis aujourd’hui. Employez le même sport et le même sujet dans les deux phrases.',
-      'Avant, nous jouions au rugby au stade deux fois par semaine. Aujourd’hui, nous jouons au parc le dimanche.',
+      'Avant, nous jouions au rugby au stade deux fois par semaine. Aujourd’hui, nous jouons au rugby au parc le dimanche.',
       'Conserver le sport. Changer le lieu et la fréquence tout en passant de l’imparfait au présent.',
     ],
   ],
@@ -266,8 +266,8 @@ export const santeComparaisons: Variantes = {
     ],
     [
       'Un légume par personne',
-      'Il y a trois invités et chaque invité doit recevoir une carotte. Reliez les idées avec « donc » puis « pour ». Commencez par « Nous avons trois invités ». Le but est de préparer trois portions.',
-      'Nous avons trois invités, donc je prends trois carottes pour préparer trois portions.',
+      'Il faut une carotte par invité pour préparer trois portions. Commencez par « Nous avons trois invités ». Donnez la quantité à acheter avec « donc » et le but avec « pour ».',
+      'Nous avons trois invités, donc nous prenons trois carottes pour préparer trois portions.',
       'Une carotte par invité donne trois carottes. Le but commence par « pour préparer ».',
     ],
     [
@@ -304,8 +304,8 @@ export const santeComparaisons: Variantes = {
   G150: [
     [
       'La liste des ingrédients',
-      '« Pour vérifier la salade, je lis l’étiquette. Elle est illisible, donc je demande au cuisinier. » Dans quelle phrase le but vient-il en premier ? Recopiez le groupe de but puis la décision de la seconde phrase.',
-      'Pour vérifier la salade. Donc je demande au cuisinier.',
+      '« Pour vérifier la composition de la salade, je lis l’étiquette. Elle est illisible, donc je demande la recette au cuisinier. » Dans quelle phrase le but vient-il en premier ? Recopiez ce but, puis la décision de la seconde phrase.',
+      'Première phrase. Pour vérifier la composition de la salade. Décision, je demande la recette au cuisinier.',
       'La première expression explique l’objectif. La seconde montre la conséquence d’une difficulté.',
     ],
     [
@@ -322,8 +322,8 @@ export const santeComparaisons: Variantes = {
     ],
     [
       'L’étiquette imprécise',
-      '« Pour connaître le contenu de la sauce, je demande au cuisinier. » Déplacez le but à la fin et ajoutez la cause « L’étiquette est incomplète » au début avec « donc ».',
-      'L’étiquette est incomplète, donc je demande au cuisinier pour connaître le contenu de la sauce.',
+      '« Pour connaître la composition de la sauce, je demande la recette. » Mettez le but à la fin. Commencez par « L’étiquette est incomplète » et reliez la décision au constat avec « donc ».',
+      'L’étiquette est incomplète, donc je demande la recette pour connaître la composition de la sauce.',
       '« Donc » fait le lien entre le problème et la décision. Le groupe à l’infinitif reste le but.',
     ],
     [
@@ -346,8 +346,8 @@ export const santeComparaisons: Variantes = {
     ],
     [
       'Le menu d’une invitée',
-      'Une invitée veut vérifier les ingrédients de sa salade. Imaginez une raison et deux actions, l’une avec « donc », l’autre avec « pour » suivi d’un infinitif. Adressez-vous au serveur.',
-      'Je ne mange pas de fromage, donc je vérifie les ingrédients. Pour choisir ma salade, puis-je voir le menu ?',
+      'Vous voulez vérifier les ingrédients de votre salade. Imaginez une raison. Reliez votre constat et votre décision avec « donc ». Expliquez votre but avec « pour » et un infinitif. Posez ensuite votre question au serveur.',
+      'Je ne mange pas de fromage, donc je lis la carte pour vérifier la recette. Est-ce que la salade contient du fromage ?',
       'Le serveur doit comprendre la raison et le service demandé. Vérifier les deux liens.',
     ],
   ],
@@ -360,7 +360,7 @@ export const santeComparaisons: Variantes = {
     ],
     [
       'Un jardin identique',
-      'Chaque maison dispose d’un jardin de 35 m². Relevez l’expression correcte entre « autant grand que », « aussi grand que » et « plus grand que ». Écrivez la comparaison entre les jardins A et B.',
+      'Chaque maison a un jardin de 35 m². Choisissez « autant grand que », « aussi grand que » ou « plus grand que ». Écrivez la comparaison entre les jardins A et B avec le groupe choisi.',
       'Le jardin A est aussi grand que le jardin B.',
       'Deux surfaces égales se comparent avec « aussi » suivi d’un adjectif et de « que ».',
     ],
@@ -422,7 +422,7 @@ export const santeComparaisons: Variantes = {
     ],
     [
       'La place devant le garage',
-      'Deux maisons ont trois chambres. L’une a deux places de parking et l’autre une seule. Reliez les deux comparaisons avec « mais ». Commencez par « La première maison ».',
+      'Les deux maisons ont chacune trois chambres. La première a deux places de parking. La seconde en a une. Reliez les deux comparaisons avec « mais ». Commencez par « La première maison ».',
       'La première maison a autant de chambres que la seconde, mais elle a plus de places de parking.',
       'L’égalité concerne les chambres. Le nombre de places est supérieur dans la première maison.',
     ],
@@ -483,10 +483,10 @@ export const santeComparaisons: Variantes = {
       '« Meilleures » exprime déjà le comparatif. On ne rajoute pas « plus ». Le verbe « ferment » demande « mieux ».',
     ],
     [
-      'Le jardin de la cour',
-      'Remettez la phrase en ordre. Comparez la qualité des deux jardins et écartez le mauvais mot. [que le premier.] [Le second jardin] [mieux] [est] [meilleur]',
-      'Le second jardin est meilleur que le premier.',
-      'L’adjectif « meilleur » décrit le nom masculin singulier « jardin ».',
+      'La qualité du chauffage',
+      'Reformez la comparaison. L’adjectif qualifie directement le chauffage. Écartez le mot qui ne convient pas. [que l’ancien.] [Le propriétaire] [mieux] [installe] [un] [meilleur] [chauffage]',
+      'Le propriétaire installe un meilleur chauffage que l’ancien.',
+      'Devant « chauffage », employer l’adjectif masculin « meilleur ». Pour décrire l’action, on dirait « il chauffe mieux ».',
     ],
     [
       'Des fenêtres plus efficaces',
@@ -527,8 +527,8 @@ export const santeComparaisons: Variantes = {
       'Quand le point de vue change, « moins » devient « plus ». « Rapide » garde la même forme.',
     ],
     [
-      'Un arrêt supprimé',
-      'Avant, le bus et le tram mettaient chacun 20 minutes. Maintenant, le bus met 17 minutes et le tram reste à 20 minutes. Écrivez deux comparaisons avec « rapide », avant et maintenant.',
+      'Trois minutes de moins',
+      'Avant, le bus et le tram mettaient chacun 20 minutes. Aujourd’hui, le bus met 17 minutes et le tram 20 minutes. Comparez le bus au tram avec « rapide », d’abord à l’imparfait puis au présent.',
       'Avant, le bus était aussi rapide que le tram. Maintenant, le bus est plus rapide que le tram.',
       'Marquer d’abord l’égalité, puis l’avantage du bus. Vérifier le changement de temps.',
     ],
@@ -560,9 +560,9 @@ export const santeComparaisons: Variantes = {
     ],
     [
       'Une pause pour respirer',
-      '« J’essaie d’ouvrir les mains. Je commence à respirer lentement. » Quelle forme correspond à « de » devant une voyelle ? Relevez l’infinitif qui la suit.',
-      'D’ouvrir. L’infinitif est « ouvrir ».',
-      'La préposition « de » devient « d’ » devant le o de « ouvrir ».',
+      '« J’essaie d’écouter le groupe. Je commence à parler lentement. » Quelle forme remplace « de » devant une voyelle ? Relevez l’infinitif qui la suit.',
+      '« D’ » devant « écouter ». L’infinitif est « écouter ».',
+      'Devant la voyelle é, la préposition « de » devient « d’ ».',
     ],
     [
       'Le regard devant le groupe',
@@ -583,7 +583,7 @@ export const santeComparaisons: Variantes = {
       '« Essayer de » précède « respirer ». Après « avant de », la voyelle de « ouvrir » donne « d’ouvrir ».',
     ],
     [
-      'Le rythme du cœur',
+      'Le rythme des gestes',
       '« Nous réussissons à ralentir nos gestes. » Remplacez « réussir » par « décider », puis par « apprendre ». Gardez « nous » comme sujet dans les deux versions.',
       'Nous décidons de ralentir nos gestes. Nous apprenons à ralentir nos gestes.',
       'Adapter la préposition au nouveau verbe et accorder les deux verbes avec « nous ».',
@@ -605,7 +605,7 @@ export const santeComparaisons: Variantes = {
     [
       'Un poste au calme',
       '« Je propose de changer de bureau. Nous aidons Paul à installer son fauteuil. » Relevez l’infinitif lié à chaque verbe conjugué et le petit mot qui le précède.',
-      'Proposer de changer. Aider Paul à installer.',
+      '« De changer » et « à installer ».',
       'La personne aidée se place avant « à ». « Proposer » est suivi de « de » devant l’action proposée.',
     ],
     [
@@ -615,10 +615,10 @@ export const santeComparaisons: Variantes = {
       'Devant une consonne, on écrit « de » en entier. Le verbe « accepter » ne change pas.',
     ],
     [
-      'Un service pour ma voisine',
-      'Reliez « Je vais aider ma voisine » et « déplacer son fauteuil » avec la bonne préposition. Faites ensuite la même demande avec « Elle me demande » et « déplacer son fauteuil ».',
-      'Je vais aider ma voisine à déplacer son fauteuil. Elle me demande de déplacer son fauteuil.',
-      'On aide quelqu’un à faire une chose. On demande à quelqu’un de faire une chose.',
+      'Un fauteuil à déplacer',
+      '« J’ai besoin de déplacer mon fauteuil. » Transformez ce besoin en demande au responsable. Commencez par « Je demande » et gardez l’infinitif.',
+      'Je demande à déplacer mon fauteuil.',
+      'C’est la même personne qui fait la demande et déplace le fauteuil. Employer « demander à » suivi de l’infinitif.',
     ],
     [
       'Le fauteuil de bureau',
@@ -628,9 +628,9 @@ export const santeComparaisons: Variantes = {
     ],
     [
       'Une demande au responsable',
-      'Reformez la demande pour un collègue en visioconférence. [de] [dans une salle calme.] [Il] [s’installer] [demande]',
-      'Il demande de s’installer dans une salle calme.',
-      'Le groupe « de s’installer » suit « demande ». Le pronom « s’ » reste devant l’infinitif.',
+      'Un collègue va passer un appel vidéo. Il souhaite changer de salle. Reconstituez sa demande. [à] [dans une salle calme.] [Il] [s’installer] [demande]',
+      'Il demande à s’installer dans une salle calme.',
+      'Le collègue souhaite lui-même s’installer au calme. Employer « demande à ». Conserver le pronom « s’ » devant « installer ».',
     ],
     [
       'Un bureau partagé',
@@ -640,9 +640,9 @@ export const santeComparaisons: Variantes = {
     ],
     [
       'Ma première journée',
-      'Vous avez besoin d’un lieu calme pour une tâche de votre choix. Expliquez votre besoin et demandez à un collègue de vous aider à trouver une solution. Employez deux infinitifs.',
-      'J’ai besoin de préparer mon exposé au calme. Peux-tu m’aider à trouver une salle ?',
-      'Attendre « avoir besoin de » et « aider à » suivis d’infinitifs, avec une solution concrète.',
+      'Vous travaillez près du couloir bruyant. Choisissez une tâche qui exige du calme. Dites au responsable pourquoi vous avez besoin de silence et demandez à changer de salle avec « j’ai besoin » et « je demande ».',
+      'J’ai besoin de préparer mon exposé au calme. Je demande à utiliser la salle libre.',
+      'Attendre « avoir besoin de » et « demander à » suivis chacun d’un infinitif. Accepter « je demande à changer de salle ».',
     ],
     [
       'Un accord entre collègues',
