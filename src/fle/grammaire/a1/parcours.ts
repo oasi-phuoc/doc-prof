@@ -18,7 +18,15 @@ const portrait:Record<number,Etape>={
   116:['Une erreur au casting','Corrigez l’accord de l’adjectif. Réécrivez la phrase.',5,50,'Une seule erreur dans chaque phrase.'],
   117:['Faites reconnaître un personnage','Cachez le prénom demandé. Écrivez trois indices avec être et avoir. Lisez-les à votre partenaire.',2,12,'Acceptez toute description qui donne la taille, un détail des cheveux et la couleur des yeux. Le partenaire doit reconnaître une seule personne.'],
 }
-const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait}
+const caractere:Record<number,Etape>={
+  121:['Qui parle ?','Lisez chaque réplique. Écrivez la lettre du portrait qui correspond.',3,50,'Cherchez dans chaque réplique un indice sur le comportement.'],
+  122:['De qui parle-t-on ?','Soulignez les prénoms dans la première phrase et le pronom qui les reprend dans la deuxième.',5,50,'Le pronom reprend une personne ou tout le groupe.'],
+  123:['La fiche de l’équipe','Complétez la fiche. Accordez l’adjectif entre parenthèses.',6,50,'Observez le pronom pour trouver le genre et le nombre.'],
+  124:['Seul ou à plusieurs','Réécrivez chaque phrase avec le nouveau sujet.',4,50,'Accordez le verbe et l’adjectif. Au masculin pluriel, un x final reste un x.'],
+  125:['Un témoignage à corriger','Corrigez l’accord de l’adjectif. Réécrivez chaque phrase.',5,50,'Gardez le même adjectif et corrigez sa terminaison.'],
+  126:['Les bénévoles','Écrivez deux phrases avec être. Décrivez une personne, puis les deux bénévoles. Accordez les adjectifs.',3,50,'Exemples possibles. Acceptez toute formulation qui respecte les deux descriptions et les accords.'],
+}
+const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere}
 export const quantites = new Map(Object.values(collections).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))
 export function debutAtelier(unit:string,id:number) {

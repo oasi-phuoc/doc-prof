@@ -1,3 +1,4 @@
+import { Equipe } from '../grammaire/a1/Equipe'
 import { AlbumPortraits } from '../grammaire/a1/AlbumPortraits'
 import { ScenesLieu } from '../grammaire/a1/ScenesLieu'
 import { PronomReprise } from '../grammaire/a2/PronomReprise'
@@ -98,6 +99,8 @@ export function trainingCases(bank: SituationBank, draw: number, id: number, qua
 }
 
 export function Grammar({id, correction, draw, hints, chapter, unit, revision,quantity,batch,start,practice,notion}: ExerciseProps & {notion?:Notion,practice?:Picked,chapter:Lesson,unit:string,revision?:1|2|3,quantity?:number,batch?:GrammarBatch,start?:number}) {
+  if (unit==='caractere' && id>=121 && id<=126)
+    return <Equipe {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='portrait' && id>=111 && id<=117)
     return <AlbumPortraits {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='descriptionLieu' && id>=101 && id<=106)

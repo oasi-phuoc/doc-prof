@@ -38,17 +38,17 @@ export const decrire:Record<string,Notion>={
   caractere:{
     id:'accord-caractere',title:'Le caractère et l’accord des adjectifs',
     image:'/lib/images/grammaire/fle/lexique/gentil',alt:'Un homme aide une dame à porter ses courses.',
-    scene:['Comment est ton voisin ?','Il [est gentil]. Il m’aide.','Et ses filles ?','Elles [sont gentilles] aussi.'],
-    rule:'Je décris le caractère avec [être + adjectif]. J’accorde l’adjectif avec la personne ou le groupe.',
+    scene:['Comment est ton voisin ?','Il m’aide souvent. Il [est gentil].','Et ses filles ?','Elles [sont gentilles] aussi.'],
+    rule:'Avec [être], j’accorde l’adjectif avec le sujet.',
     head:['Une personne','Plusieurs personnes'],
     rows:[
       ['Il est patient.','Ils sont patient[s].'],
       ['Elle est patient[e].','Elles sont patient[es].'],
-      ['Il est timide.','Elles sont timide[s].'],
+      ['Elle est calme.','Elles sont calme[s].'],
       ['Il est joyeux.','Ils sont [joyeux].'],
     ],
     change:'Je forme le féminin',why:'Souvent, j’ajoute un e. Certains adjectifs changent de fin.',
     pairs:[['Il est gentil.','Elle est genti[lle].'],['Il est nerveux.','Elle est nerve[use].'],['Il est doux.','Elle est dou[ce].']],
-    remember:'[Calme] garde la même forme au féminin. Au pluriel, je dis « elles sont [calmes] ». Un x reste un x dans « ils sont [doux] ».',
+    remember:'Elle est [calme]. Elles sont [calmes]. Il est [doux]. Ils sont [doux].',
   },
 }

@@ -225,6 +225,10 @@ for (const [level,count,wordsCount] of [['a1',84,1301],['a2',55,830]]) test(leve
     } else if(unit==='a1-l02'){
       assert.deepEqual(grammar.map(i=>i.id),['grammaire-6'])
       assert.equal(menu.items.filter(i=>i.options?.possessive).length,20)
+    } else if (unit==='caractere') {
+      assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)
+      assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[121,122,123,124,125,126],unit)
+      assert.ok(grammar.every(i=>i.options.grammarRevision===3),unit)
     } else if (unit==='portrait') {
       assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)
       assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[111,112,113,114,115,116,117],unit)

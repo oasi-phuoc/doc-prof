@@ -102,7 +102,7 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
     const archived=({'a1-l02':'G012',parente:'G013'})[unit]
     if (bank.revision===3) {
       const grammaire=menu.items.filter(t=>t.category==='Grammaire')
-      const parcours=unit==='descriptionLieu'?[101,102,103,104,105,106]:unit==='portrait'?[111,112,113,114,115,116,117]:undefined
+      const parcours=unit==='descriptionLieu'?[101,102,103,104,105,106]:unit==='portrait'?[111,112,113,114,115,116,117]:unit==='caractere'?[121,122,123,124,125,126]:undefined
       assert.deepEqual(grammaire.map(t=>t.id),parcours?['theorie',...parcours.map(n=>'grammaire-'+n)]:['theorie','grammaire-4','grammaire-6','grammaire-7','grammaire-8','grammaire-11','grammaire-16'],unit)
       assert.ok(grammaire.every(t=>t.options.grammarRevision===3),unit)
       for (const id of [4,6,7,8,11,16]) {
@@ -339,9 +339,12 @@ test('Les questions du catalogue choisies avant la refonte gardent leur texte et
   }
 })
 
+// Les sauvegardes v2 et v3 conservent leur propre vocabulaire, même si
+// les quinze cartes proposées pour les nouveaux exercices ont évolué.
+const caractereArchive=new Set(['gentil','méchant','timide','patient','impatient','extraverti',
+  'poli','impoli','calme','doux','nerveux','paresseux','travailleur','joyeux','souriant'])
 test('Le caractère · préserver les cinquante situations de la deuxième révision et les anciennes leçons',()=>{
   const {situationBank,grammarVersion}=get('grammaire/banks')
-  const {character}=get('vocabulaire/description')
   const {grammarTokens}=get('entrainement/grammar-tokens')
   const patterns=get('entrainement/classes-grammaire.json')
   const {dossierSteps}=get('dossier/worksheet')
@@ -354,7 +357,7 @@ test('Le caractère · préserver les cinquante situations de la deuxième révi
   assert.deepEqual(grammarVersion(unit),{grammarRevision:3})
   const bank=situationBank(unit,2)
   assert.equal(bank.cases.length,50)
-  assert.deepEqual(new Set(bank.cases.map(c=>c.hint)),new Set(character.map(c=>c.word)))
+  assert.deepEqual(new Set(bank.cases.map(c=>c.hint)),caractereArchive)
   for(const c of bank.cases) {
     assert.match(c.id,/^caractere\/2\//)
     assert.match(c.full,/\b(est|sont)\b/)
@@ -2618,7 +2621,7 @@ test('A1.3 · trois notions, 150 situations, accord, choix, correction et produc
   const {situationBank}=get('grammaire/banks')
   const {situationPractice}=get('grammaire/practice-bank')
   const {grammarTokens}=get('entrainement/grammar-tokens')
-  const {character,positions}=get('vocabulaire/description')
+  const {positions}=get('vocabulaire/description')
   const patterns=get('entrainement/classes-grammaire.json')
   for(const unit of ['descriptionLieu','portrait','caractere']){
     const bank=situationBank(unit,3)
@@ -2632,7 +2635,7 @@ test('A1.3 · trois notions, 150 situations, accord, choix, correction et produc
       const {pool}=situationPractice(bank,4,35,3)
       assert.deepEqual(pool.fields[1].choices,['C’est','Il y a'])
     }
-    if(unit==='caractere')assert.deepEqual(new Set(bank.cases.map(c=>c.hint)),new Set(character.map(v=>v.word)))
+    if(unit==='caractere')assert.deepEqual(new Set(bank.cases.map(c=>c.hint)),caractereArchive)
     for(const c of bank.cases){
       const tokens=grammarTokens(c.full,c.id)
       assert.equal(patterns[c.id].length,tokens.length,c.id)
