@@ -63,6 +63,12 @@ for (const [unit,lessons] of Object.entries(expected)) test('A1.2 · '+unit+' ·
       for(const det of get('fle/grammaire/possessifs').forms.flatMap(f=>f.slice(1)))
         assert.ok(html.includes('<b>'+det+'</b>'),det)
       assert.ok(html.includes('h muet'))
+      assert.doesNotMatch(render(sheets[0]),/Je change de personne|Nous présentons|Je garde le même nom/)
+      assert.ok(html.indexOf('Je change de personne.')>html.indexOf('</table>'))
+      assert.doesNotMatch(html,/Je garde le même nom/)
+      for(const det of ['ma','ta','sa','notre','votre','leur'])assert.ok(html.includes('<b>'+det+'</b> sœur'))
+      for(const phrase of ['Nous présentons notre père.', 'Vous présentez votre mère.', 'Ils présentent leurs parents.'])
+        assert.ok(html.replace(/<[^>]+>/g,'').includes(phrase))
     }
     const [face] = sheets
     assert.deepEqual([face.unit,face.notion,face.index,face.count],[unit,name,0,sheets.length])
