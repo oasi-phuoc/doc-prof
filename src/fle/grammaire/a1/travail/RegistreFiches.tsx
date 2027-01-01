@@ -1,5 +1,7 @@
 import type { ComponentType } from 'react'
 import type { Cas } from '../cahier/Elements'
 import { Bureau, Collegues, Entreprise } from './Chapitres'
+import { Cabine,Cadeaux,Couleurs,Accessoires,Matieres,Tenue } from './BoutiqueFiches'
 
-export const rendus:Record<string,ComponentType<Cas>>={outilsBureau:Bureau,'a1-l09':Collegues,entreprise:Entreprise}
+export const rendus:Record<string,ComponentType<Cas>>={outilsBureau:Bureau,'a1-l09':Collegues,entreprise:Entreprise,
+  'a1-l10':Cabine,cadeaux:Cadeaux,couleurs:Couleurs,accessoires:Accessoires,matieres:Matieres,tenue:Tenue}

@@ -1,0 +1,12 @@
+.fgb-offre {display:flex;align-items:center;justify-content:center;gap:2mm;}
+.fgb-offre img,.fle-training .fgb-offre img {width:18mm;height:18mm;object-fit:contain;}
+.fgb-bon {padding:2mm 3mm;border:1px solid currentColor;}
+.fgb-bon > div {display:flex;justify-content:space-between;gap:3mm;align-items:center;}
+.fgb-centre {text-align:center;}
+.fgb-article,.fgb-portrait {height:22mm;width:22mm;vertical-align:middle;}
+.fgb-portrait {width:20mm;height:29mm;}
+.fgb-echantillon {display:inline-block;width:7mm;height:5mm;border:1px solid #333;vertical-align:middle;}
+.fle-training .ft-guichet.fgc-cahier .fgb-cabine .fle-blank {min-width:33mm;}
+.fgb-ticket {display:grid;grid-template-columns:6fr 7fr;align-items:center;gap:3mm;}
+.fgb-amorce {display:grid;grid-template-columns:18mm 1fr;align-items:end;}
+.fgb-portraits {display:flex;justify-content:center;gap:1mm;}

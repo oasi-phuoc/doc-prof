@@ -101,6 +101,7 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
     const menu = fleMenu(activity,{topic:activity.topic, exerciseType:activity.id})
     const archived=({'a1-l02':'G012',parente:'G013'})[unit]
     const parcoursA1={
+    'a1-l10':[441,442,443,444],cadeaux:[451,452,453,454],couleurs:[461,462,463,464],accessoires:[471,472,473,474],matieres:[481,482,483,484],tenue:[491,492,493,494],
     'a1-l20':[881,882,883,884],musees:[891,892,893,894],lieuxCulturels:[901,902,903,904],artistes:[911,912,913,914],
     'a1-l16':[751,752,753,754],billets:[761,762,763,764],voiture:[771,772,773,774],autocar:[781,782,783,784],'a1-l17':[791,792,793,794],bagages:[801,802,803,804],formalites:[811,812,813,814],'a1-l18':[821,822,823,824],pension:[831,832,833,834],chambre:[841,842,843,844],paysages:[851,852,853,854],meteo:[861,862,863,864],'a1-l19':[871,872,873,874],
     outilsBureau:[411,412,413,414],'a1-l09':[421,422,423,424],entreprise:[431,432,433,434],
@@ -941,7 +942,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,586)
+  assert.equal(count,592)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{
