@@ -1,5 +1,6 @@
 import type { Assignment } from './index'
 import type { Ecrit } from '../ecriture/bank'
+import { transport } from './initiatives/transport'
 import { achats } from './initiatives/achats'
 
 function sujet(dessin: string, description: string, row: Ecrit): Assignment {
@@ -3601,4 +3602,5 @@ export const initiatives: Partial<Record<string, Assignment[]>> = {
     ]),
   ],
   ...achats,
+  ...transport,
 }
