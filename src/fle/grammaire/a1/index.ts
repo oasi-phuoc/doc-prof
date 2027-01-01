@@ -21,7 +21,7 @@ import { essayage } from './essayage'
 import { meteo } from './meteo'
 import { portraitsPhysiques } from './portraits'
 import { jours, horaires } from './rendez-vous'
-import { shortSeries } from './lecons'
+import { olderShortSeries, shortSeries } from './lecons'
 import { culture } from './culture'
 import { town } from './ville'
 import { trip } from './voyage'
@@ -96,6 +96,10 @@ export function a1Lesson(sheet: string, revision?:1|2|3) {
     if (unit==='portrait') return physiqueV3
     if (unit==='dateInvitation') return calendrier
     if (unit==='heureInvitation') return heure
+  }
+  if (revision===1) {
+    const old=olderShortSeries.find(bank=>bank.unit===unit)
+    if (old) return old
   }
   // Les anciens tirages de boulangerie étaient associés au marché.
   if (revision!==1 && unit==='a1-l20') return spectacle

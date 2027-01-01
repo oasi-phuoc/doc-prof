@@ -1,3 +1,5 @@
+import { presentations } from './verbesCourts'
+import { activitesEtMenu } from './sportEtMenu'
 import {quantitesPain} from './boulangerie'
 import { lines, series, task, part, noun, join } from './support'
 import { conjugate } from './actions'
@@ -6,6 +8,9 @@ import { sports } from './culture'
 
 // Ces cinq fiches portent sur une autre opération que celle du parcours
 // de leur sous-thème. Elles gardent donc leur propre série.
+export const shortSeries = [quantitesPain, ...presentations, ...activitesEtMenu]
+
+// Les quatre séries antérieures conservent les positions déjà enregistrées.
 const introductions = lines(`
 à Sion pour mon premier cours|dans le groupe du jeudi|nouveau dans la classe|ici pour apprendre à lire|à la bonne adresse
 prêtes pour la photo|en stage à la poste|sur la liste des élèves|le frère de la mariée|à la recherche d’un logement
@@ -28,8 +33,7 @@ un nouveau téléphone|un compte à la poste|un surnom au travail|des parents au
 des lunettes sur la photo|un exemple de signature|un contact à la commune|une autorisation de travail|un bébé de six mois
 un document à présenter|une grande famille|un accent du sud|un deuxième prénom|un emploi à temps partiel
 un code pour entrer|un permis de conduire|un atelier en commun|une chambre chez des amis|un ami dans la classe`)
-export const shortSeries = [
-  quantitesPain,
+export const olderShortSeries = [
   series(
     'etreA1',
     'Je suis, tu es, il est, nous sommes, vous êtes, elles sont.',

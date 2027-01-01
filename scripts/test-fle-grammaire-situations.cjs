@@ -251,7 +251,9 @@ test('Les fiches courtes gardent leurs anciennes sélections et renouvellent les
     for (const exercise of ['text','write']) {
       const page = { exerciseType:'fle-'+id+'-'+exercise }
       const draw = generateFle(page,35).items[0].flePage.encounter
-      assert.equal(draw.selection.grammarRevision,['fle-a1-l21','fle-a1-l22'].includes(draw.topic) ? 3 : ['a1-l11-2','a1-l12-1','a1-l19-2'].includes(id) || ['fle-a1-l20','fle-a1-l18','fle-a1-l16','fle-a1-l15','fle-a1-l14','fle-a1-l13','fle-a1-l23','fle-a1-l03','fle-a1-l08','fle-a1-l07','fle-a1-l09','fle-a1-l04','fle-a1-l05','fle-a1-l06','fle-a1-l10','fle-a1-l17','fle-a1-l24','fle-a2-l01','fle-a2-l02','fle-a2-l03','fle-a2-l04','fle-a2-l05','fle-a2-l06','fle-a2-l07','fle-a2-l08','fle-a2-l09','fle-a2-l10','fle-a2-l11','fle-a2-l12','fle-a2-l13','fle-a2-l14','fle-a2-l15','fle-a2-l16','fle-a2-l17','fle-a2-l18','fle-a2-l19','fle-a2-l20','fle-a2-l21','fle-a2-l22','fle-a2-l23','fle-a2-l24'].includes(draw.topic) ? 2 : 1)
+      const prior=['a1-l01-nationalites','a1-l01-metiers','a1-l02-1'].includes(id)
+      const revision=['fle-a1-l21','fle-a1-l22'].includes(draw.topic)?3:prior?1:2
+      assert.equal(draw.selection.grammarRevision,revision,id)
       for (const row of draw.selection.rows) {
         assert.ok(!taken.has(row))
         taken.add(row)
@@ -1262,7 +1264,7 @@ test('Sport · garder deux fiches indépendantes pour la conjugaison et le choix
   const verbe=lessonSituations('fle-a1-l19-1')
   const sport=lessonSituations('fle-a1-l19-2')
   assert.equal(verbe.unit,'faireA1')
-  assert.equal(verbe.revision,1)
+  assert.equal(verbe.revision,2)
   assert.equal(sport.revision,2)
   assert.equal(sport,situationBanks.get('a1-l19'))
   assert.equal(sport.cases.length,50)
@@ -2818,4 +2820,48 @@ test('Sorties culturelles · montrer l’affiche, l’œuvre, le lieu et l’art
       }
     }
   })
+})
+
+test('Les quatre séries courtes de présentation, métier, repas et sport gardent les deux tirages',()=>{
+  const {bankOf}=get('enchante/bank')
+  const {shortSeries,olderShortSeries}=get('grammaire/a1/lecons')
+  const {lessonSituations}=get('grammaire/banks')
+  const series={
+    'a1-l01-1':['etreA1',['suis','es','est','sommes','êtes','sont']],
+    'a1-l01-2':['avoirA1',['ai','as','a','avons','avez','ont']],
+    'a1-l11-1':['partitifsA1',['du','de la','de l’','des']],
+    'a1-l19-1':['faireA1',['fais','fait','faisons','faites','font']],
+  }
+  for(const [id,[unit,formes]] of Object.entries(series)) {
+    const fiche='fle-'+id
+    const actuelle=lessonSituations(fiche)
+    assert.equal(actuelle.revision,2)
+    assert.equal(actuelle,shortSeries.find(b=>b.unit===unit))
+    assert.equal(lessonSituations(fiche,1),olderShortSeries.find(b=>b.unit===unit))
+    assert.deepEqual(new Set(actuelle.cases.map(c=>c.answer)),new Set(formes))
+    for (const c of actuelle.cases){
+      assert.ok(c.hint,c.id)
+      if(unit==='partitifsA1'){
+        const mot=c.hint.split(' • ')[1]
+        const groupe=mot.replace(/^le /,'du ').replace(/^la /,'de la ').replace(/^l’/,'de l’').replace(/^les /,'des ')
+        assert.ok(c.full.includes(groupe+' '),c.id)
+      }else{
+        const sujet=c.source.split(' (')[0]
+        const index=sujet==='Je'?0:sujet==='Tu'?1:sujet==='Nous'?3:sujet==='Vous'?4:/^(Les |Mes |Ils|Elles)/.test(sujet)?5:2
+        const choix=unit==='faireA1'?['fais','fais','fait','faisons','faites','font']:formes
+        assert.equal(c.answer,choix[index],c.id)
+        assert.ok(c.full.startsWith(sujet==='Je'&&unit==='avoirA1'?'J’ai ':sujet+' '+c.answer+' '),c.id)
+      }
+    }
+    for(const grammarRevision of [1,2]) for(const mode of ['text','write']){
+      const rows=mode==='text'?[3,15,48]:[12,38]
+      const fleSelection={grammarRevision,rows}
+      const draw=generateFle({exerciseType:fiche+'-'+mode,fleSelection},53).items[0].flePage.encounter
+      assert.deepEqual(draw.selection,fleSelection)
+      for(const row of rows){
+        const c=lessonSituations(fiche,grammarRevision).cases[row]
+        assert.deepEqual(bankOf(draw).questionRow(draw,row),[c.prompt,c.answer,c.wrong,c.other])
+      }
+    }
+  }
 })
