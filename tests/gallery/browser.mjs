@@ -157,12 +157,16 @@ try {
   // Validate the File System Access path without opening an OS picker.
   await page.evaluate(() => {
     window.galleryZipParts = []
-    window.showSaveFilePicker = async () => ({ createWritable: async () => ({ write: async chunk => window.galleryZipParts.push(Array.from(new Uint8Array(await new Blob([chunk]).arrayBuffer()))), close: async () => { window.galleryZipClosed = true }, abort: async () => { window.galleryZipAborted = true } }) })
+    window.showSaveFilePicker = async () => ({ createWritable: async () => ({ write: async chunk => window.galleryZipParts.push(chunk), close: async () => { window.galleryZipClosed = true }, abort: async () => { window.galleryZipAborted = true } }) })
   })
   await page.getByRole('button', { name: /Télécharger ce type/ }).click()
   await page.waitForFunction(() => window.galleryZipClosed === true)
-  const disk = await page.evaluate(() => window.galleryZipParts.flat())
-  writeFileSync(output + '/stream.zip', Buffer.from(disk))
+  const disk = await page.evaluate(() => new Promise(resolve => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(reader.result.split(',')[1])
+    reader.readAsDataURL(new Blob(window.galleryZipParts))
+  }))
+  writeFileSync(output + '/stream.zip', Buffer.from(disk, 'base64'))
   execFileSync('python3', ['-c', 'import zipfile,sys; z=zipfile.ZipFile(sys.argv[1]); assert len(z.namelist()) == 3; assert z.testzip() is None', output + '/stream.zip'])
   results.push('ZIP écrit séquentiellement : trois originaux, CRC valides, aucun nom écrasé.')
   await page.evaluate(() => { window.showSaveFilePicker = undefined })
@@ -190,8 +194,9 @@ try {
   }
   await page.getByRole('button', { name: 'Créer une fiche', exact: true }).click()
   await page.waitForURL('**/generateur')
-  await page.getByRole('button', { name: 'Catalogue', exact: true }).click()
-  await page.getByRole('menuitem', { name: 'Catalogue des images', exact: true }).click()
+  // Le dernier format testé est le téléphone. Les catalogues y sont dans Actions.
+  await page.getByRole('button', { name: 'Actions', exact: true }).click()
+  await page.getByRole('link', { name: 'Catalogue des images', exact: true }).click()
   await page.waitForURL('**/images')
   await page.getByRole('heading', { name: 'Galerie d’images', exact: true }).waitFor()
   assert.deepEqual(errors, [])

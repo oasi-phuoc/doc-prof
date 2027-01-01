@@ -270,7 +270,7 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
     const audio = support.audios?.[index] ?? (index === 0 ? support.audio : undefined)
     if (audio !== reuse.audio || typeof text !== 'string' || createHash('sha256').update(text).digest('hex') !== reuse.transcription_sha256) continue
     associationScenes.add(reuse.path)
-    add(reuse.path, { types: ['Scénario'], labels: [reuse.label], themes: ['CO CFR A2', 'Situations CO'] })
+    add(reuse.path, { types: ['Scénario'], themes: ['CO CFR A2', 'Situations CO', reuse.label] })
   }
   const placeholder = path.join(root, 'docs/vie-scolaire/illustration-provisoire.webp')
   const schoolPlaceholder = existsSync(placeholder) ? readFileSync(placeholder) : undefined
@@ -280,7 +280,8 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
   const archivedLogisticsMedia = new Set(Object.keys(read(root, 'src/logistique/banks/ancienne-banque-visuels-v099.json', {}))
     .map(file => 'public/assets/logistique/' + file))
   return files.filter(file => {
-    if (familyImageCopies.has(file) || ['docs/', 'scripts/', 'tmp/'].some(prefix => file.startsWith(prefix))) return false
+    // Les documents sources des cours et des examens restent hors de la galerie publique.
+    if (familyImageCopies.has(file) || /^(?:docs|scripts|tmp|ref|références|references)\//i.test(file)) return false
     if (archivedLogisticsMedia.has(file) || (file.startsWith('public/assets/logistique/') && file.endsWith('-archive.webp'))) return false
     if (!file.startsWith(schoolFolder)) return true
     const visual = schoolVisuals[file.slice(schoolFolder.length, -'.webp'.length)]
@@ -339,7 +340,8 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
     if (/\/logique\//.test(file)) types = ['Logique']
     else if (/\/pays\/|\/presenter\/(?!portrait-)|nationalit|drapeau/.test(norm(sourcePaths))) types = ['Pays et nationalité']
     else if (/\/corps\//.test(origin)) types = ['Partie du corps']
-    else if (/(?:horloges?|cadrans?|pendules?|reveils?|clocks?|montres?)(?:[-_. /]|$)/.test(norm(file))) types = ['Heure et horloge']
+    // Dans « elle montre le reçu », montre est un verbe, pas une horloge.
+    else if (/(?:horloges?|cadrans?|pendules?|reveils?|clocks?|montres?(?![-_ ](?:le|la|les|un|une|des|son|sa|ses|ceux)[-_ ]))(?:[-_. /]|$)/.test(norm(file))) types = ['Heure et horloge']
     types = types.filter(type => !['Version antérieure', 'Logo et icône', 'Capture et référence'].includes(type))
     if (!types.length) types.push('Illustration')
     // A reviewed balloon bouquet is an object, even though "bouquet" can name flowers.

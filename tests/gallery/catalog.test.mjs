@@ -7,8 +7,12 @@ import { execFileSync } from 'node:child_process'
 import { buildGalleryCatalog, repositoryImages } from '../../scripts/image-gallery-catalog.mjs'
 import { gallerySubjectTypes } from '../../scripts/gallery-subject-types.mjs'
 
+// Même état du dépôt pour tous les contrôles en lecture seule.
+let snapshot
+const gallery = () => snapshot ??= buildGalleryCatalog(process.cwd())
+
 test('gallery images are indexed once and logistics archives stay outside the catalogue', () => {
-  const files = repositoryImages(process.cwd()).filter(file => !/^(docs|scripts|tmp)\//.test(file)), catalog = buildGalleryCatalog(process.cwd(), files)
+  const files = repositoryImages(process.cwd()).filter(file => !/^(docs|scripts|tmp)\//.test(file)), catalog = gallery()
   assert(catalog.length > 5700)
   const ids = new Set(catalog.map(i => i.id))
   assert.equal(ids.size, catalog.length)
@@ -28,7 +32,7 @@ test('gallery images are indexed once and logistics archives stay outside the ca
     assert.equal(image.bytes, statSync(image.id).size)
     assert(image.src.startsWith('/'))
   }
-  assert(!catalog.some(i => /^(docs|scripts|tmp)\//.test(i.id)))
+  assert(!catalog.some(i => /^(docs|scripts|tmp|ref|références|references)\//i.test(i.id)))
   assert(catalog.some(i => i.id.startsWith('src/')))
   assert(catalog.some(i => i.id.includes('logos/')))
   assert.match(catalog.find(i => i.id.endsWith('/extension573-the-feuilles.png')).label, /thé/i)
@@ -38,14 +42,19 @@ test('gallery images are indexed once and logistics archives stay outside the ca
   assert.match(example.label, /stylo bleu/)
   assert.ok(example.themes.includes('FLE A1'))
   assert.ok(example.keywords.includes('Le verbe prendre au présent'))
-  assert.deepEqual(JSON.parse(readFileSync('src/gallery/catalog.generated.json', 'utf8')), catalog)
+  const stored = JSON.parse(readFileSync('src/gallery/catalog.generated.json', 'utf8'))
+  assert.equal(stored.length, catalog.length, 'Relancer npm run gallery:index après une modification des images')
+  for (const [i, image] of catalog.entries()) assert.deepEqual(stored[i], image, image.id)
 })
 
 test('reused clock choices stay searchable by time without inheriting unrelated exercise subjects', () => {
-  const catalog = buildGalleryCatalog(process.cwd())
+  const catalog = gallery()
   const clock = catalog.find(image => image.src.endsWith('/co834-horloge-1400-dessinee.webp'))
   assert(clock)
   assert(clock.types.includes('Heure et horloge'))
+  assert(catalog.find(image => image.id.endsWith('/montre.webp')).types.includes('Heure et horloge'))
+  const receipt = catalog.find(image => image.id.includes('montre-le-recu-de-sa-depense'))
+  assert(receipt && !receipt.types.includes('Heure et horloge'))
   assert(clock.keywords.includes('14 heures'), 'Answer aliases remain searchable')
   const subject = [clock.label, clock.id, clock.keywords, ...clock.themes, ...clock.types].join(' ').toLowerCase()
   for (const unrelated of ['piscine', 'envoyer', 'achats', 'boulangerie']) assert(!subject.includes(unrelated), unrelated)
@@ -54,7 +63,7 @@ test('reused clock choices stay searchable by time without inheriting unrelated 
 })
 
 test('animal, plant, profession and illness filters preserve the actual meaning', () => {
-  const catalog = buildGalleryCatalog(process.cwd())
+  const catalog = gallery()
   const find = suffix => catalog.find(image => image.id.endsWith(suffix))
   const classes = JSON.parse(readFileSync('docs/gallery/classement-tcf-20261113.json'))
   const active = image => {
@@ -78,11 +87,34 @@ test('animal, plant, profession and illness filters preserve the actual meaning'
   assert(devices.every(image => !image.types.includes('Maladie')), 'medical equipment is not an illness')
 })
 
+// Les listes de novembre restent la référence historique. Les images revues
+// ensuite et les six sujets mutualisés en décembre ont leur propre empreinte.
+const reviews = new Map(JSON.parse(readFileSync('docs/gallery/audit-mots-cles-tcf-20261117.json')).images
+  .filter(image => image.status === 'visually_reviewed').map(image => [image.path, image]))
+const transfers = new Map(JSON.parse(execFileSync('python3', ['-c', `
+import csv,json
+with open("docs/tcf/audit-images-tcf-tpf-20261209.csv",encoding="utf-8-sig") as source:
+    print(json.dumps([[r["Image avant"], [r["Image en service"], r["Empreinte avant"], r["Empreinte après remplacement"]]]
+        for r in csv.DictReader(source) if r["Décision"].startswith("Visuel partagé remplacé")]))
+`])))
+function approvedImage(path, sha256) {
+  const transfer = transfers.get(path)
+  if (transfer) {
+    const [target, before, after] = transfer
+    assert.equal(before, sha256, path)
+    assert.equal(createHash('sha256').update(readFileSync('public' + target)).digest('hex'), after, target)
+    return target
+  }
+  const expected = reviews.get(path)?.sha256 ?? sha256
+  assert.equal(createHash('sha256').update(readFileSync('public' + path)).digest('hex'), expected, path)
+  return path
+}
+
 test('gallery replacements require approved images and retain the original bytes', () => {
   const classes = JSON.parse(readFileSync('docs/gallery/classement-tcf-20261113.json'))
   const manifest = new Map(JSON.parse(readFileSync('docs/tcf/images-generees.json')).images.map(image => [image.path, image]))
   const initialVersions = new Map(JSON.parse(readFileSync('docs/gallery/fonds-initiaux-conserves-20261122.json')).images.map(image => [image.path, image]))
-  const catalog = new Map(buildGalleryCatalog(process.cwd()).map(image => [image.src, image]))
+  const catalog = new Map(gallery().map(image => [image.src, image]))
   const hash = path => createHash('sha256').update(readFileSync(`public${path}`)).digest('hex')
   for (const image of classes.images) {
     const initial = initialVersions.get(image.path)
@@ -93,21 +125,34 @@ test('gallery replacements require approved images and retain the original bytes
       assert.equal(createHash('sha256').update(originalBytes).digest('hex'), image.sha256)
       assert(!manifest.has(image.path), 'retained initial backgrounds are gallery choices, not newly approved QCM replacements')
       assert(catalog.has(initial.corrected_path), 'the corrected version remains available alongside the original')
-    } else assert.equal(manifest.get(image.path)?.status, 'visually_reviewed')
-    assert.equal(hash(image.path), image.sha256)
+    } else assert.equal((manifest.get(image.path) ?? reviews.get(image.path))?.status, 'visually_reviewed', image.path)
+    const current = approvedImage(image.path, image.sha256)
+    if (current !== image.path) {
+      assert(catalog.get(current)?.types.includes('Scénario'), current)
+      continue
+    }
     // The historical manifest predates the four more specific subject types.
     assert(image.types.filter(type => !['Objet', 'Végétal'].includes(type)).every(type => catalog.get(image.path).types.includes(type)))
   }
   for (const replacement of classes.replacements) {
-    assert.equal(hash(replacement.original), replacement.original_sha256)
-    assert.equal(hash(replacement.path), replacement.sha256)
+    // En décembre, deux gestes du vocabulaire ont été remplacés par leur
+    // variante validée. Contrôler aussi l’original dans la version précédente.
+    if (['regarder-une-peinture', 'se-saluer-sous-la-pluie'].some(name =>
+      replacement.original === `/lib/images/vocabulaire/actions/${name}.webp`)) {
+      const before = execFileSync('git', ['show', `776da8c83^:public${replacement.original}`], { maxBuffer: 32 * 1024 * 1024 })
+      assert.equal(createHash('sha256').update(before).digest('hex'), replacement.original_sha256)
+      assert.equal(hash(replacement.original), replacement.sha256)
+      assert.equal(reviews.get(replacement.original)?.sha256, replacement.sha256)
+    } else assert.equal(hash(replacement.original), replacement.original_sha256, replacement.original)
+    const target = approvedImage(replacement.path, replacement.sha256)
+    assert(catalog.has(target), target)
     assert(catalog.has(replacement.original))
     assert(!catalog.get(replacement.original).types.includes('Version antérieure'))
   }
 })
 
 test('visual search keywords exclude exercise prompts and audio transcriptions', () => {
-  const catalog = buildGalleryCatalog(process.cwd())
+  const catalog = gallery()
   const find = suffix => catalog.find(image => image.id.endsWith(suffix))
   const clock = find('/qcm-audit/co834-horloge-1000-dessinee.webp')
   assert(clock.keywords.toLowerCase().includes('horloge'))
@@ -121,7 +166,7 @@ test('visual search keywords exclude exercise prompts and audio transcriptions',
 })
 
 test('CFR A2 situation scenes and a reviewed context reuse are searchable as scenarios', () => {
-  const catalogue = new Map(buildGalleryCatalog(process.cwd()).map(image => [image.src, image]))
+  const catalogue = new Map(gallery().map(image => [image.src, image]))
   const exercises = normalizeEditorialBank(JSON.parse(readFileSync('src/tcf/content/a1-a2/co.json')))
   const scenes = exercises.filter(ex => ex.type_exercice === 'association_images').flatMap(ex => ex.situations)
   assert.equal(scenes.length, 12)
@@ -142,7 +187,7 @@ test('CFR A2 situation scenes and a reviewed context reuse are searchable as sce
 })
 
 test('gallery uses the requested content categories and keeps originals and logos', () => {
-  const catalog = buildGalleryCatalog(process.cwd())
+  const catalog = gallery()
   const find = suffix => catalog.find(image => image.id.endsWith(suffix))
   const forbidden = ['Version antérieure', 'Logo et icône', 'Capture et référence']
   assert(catalog.every(image => image.types.every(type => !forbidden.includes(type))))
@@ -175,7 +220,7 @@ test('food and vehicle types describe the illustrated subject, including ambiguo
 })
 
 test('botanical category contains plants and excludes fruits, vegetables, meals and nonbotanical leaves', () => {
-  const catalog = buildGalleryCatalog(process.cwd())
+  const catalog = gallery()
   const plant = catalog.filter(image => image.types.includes('Végétal'))
   assert(plant.length > 80)
   assert(plant.every(image => !image.types.some(type => ['Fruit', 'Légume', 'Plat', 'Véhicule'].includes(type))))
@@ -191,14 +236,18 @@ test('botanical category contains plants and excludes fruits, vegetables, meals 
 
 test('gallery complements cover every announced subject with a reviewed full-size original', () => {
   const manifest = JSON.parse(readFileSync('docs/gallery/complements-20261116.json', 'utf8'))
-  const catalog = new Map(buildGalleryCatalog(process.cwd()).map(image => [image.src, image]))
+  const catalog = new Map(gallery().map(image => [image.src, image]))
   const targets = { Fruit: 60, Légume: 64, Plat: 30, Véhicule: 30 }
   for (const [type, count] of Object.entries(targets)) assert.equal(manifest.subjects.filter(subject => subject.type === type).length, count)
   assert.equal(new Set(manifest.subjects.map(subject => subject.type + ':' + subject.label)).size, 184)
   for (const subject of manifest.subjects) {
     assert(['reused', 'visually_reviewed'].includes(subject.status), `Unfinished subject: ${subject.label}`)
-    assert(catalog.get(subject.path)?.types.includes(subject.type), `${subject.label}: ${subject.type}`)
-    assert.equal(createHash('sha256').update(readFileSync('public' + subject.path)).digest('hex'), subject.sha256)
+    const current = approvedImage(subject.path, subject.sha256)
+    if (current !== subject.path) {
+      assert(catalog.get(current)?.types.includes('Scénario'), current)
+      assert.equal(catalog.get(current).label.toLowerCase().replace(/^(un|une) /, ''), subject.label)
+      assert([...catalog.values()].some(image => image.types.includes(subject.type) && image.src.endsWith('/' + subject.label + '.webp')))
+    } else assert(catalog.get(subject.path)?.types.includes(subject.type), `${subject.label}: ${subject.type}`)
   }
   assert.equal(manifest.images.length, manifest.jobs.length)
   for (const image of manifest.images) {
@@ -221,7 +270,7 @@ test('Gattegno keeps nominal clues after food and vehicle reclassification', () 
 
 test('school, household and furniture complements are reviewed, searchable and complete', () => {
   const manifest = JSON.parse(readFileSync('docs/gallery/objets-20261116.json', 'utf8'))
-  const catalog = new Map(buildGalleryCatalog(process.cwd()).map(image => [image.src, image]))
+  const catalog = new Map(gallery().map(image => [image.src, image]))
   const visualReviews = new Map(JSON.parse(readFileSync('docs/gallery/audit-mots-cles-tcf-20261117.json')).images.filter(image => image.status === 'visually_reviewed').map(image => [image.path, image]))
   assert.equal(manifest.images.length, 58)
   assert.equal(new Set(manifest.images.map(image => image.path)).size, 58)
@@ -240,7 +289,7 @@ test('school, household and furniture complements are reviewed, searchable and c
 
 test('daily-life illustrations keep reviewed originals and searchable family names', () => {
   const manifest = JSON.parse(readFileSync('docs/gallery/quotidien-20261116.json', 'utf8'))
-  const catalog = new Map(buildGalleryCatalog(process.cwd()).map(image => [image.src, image]))
+  const catalog = new Map(gallery().map(image => [image.src, image]))
   const visualReviews = new Map(JSON.parse(readFileSync('docs/gallery/audit-mots-cles-tcf-20261117.json')).images.filter(image => image.status === 'visually_reviewed').map(image => [image.path, image]))
   assert.equal(manifest.jobs.length, 161)
   assert(manifest.images.length > 0 && manifest.images.length <= manifest.jobs.length)
@@ -263,16 +312,16 @@ test('daily-life illustrations keep reviewed originals and searchable family nam
 
 test('November 17 image additions are searchable WebP variants', () => {
   const manifest = JSON.parse(readFileSync('docs/gallery/ajouts-20261117.json', 'utf8'))
-  const catalog = new Map(buildGalleryCatalog(process.cwd()).map(image => [image.src, image]))
+  const catalog = new Map(gallery().map(image => [image.src, image]))
   assert.equal(new Set(manifest.images.map(image => image.path)).size, manifest.images.length)
   for (const image of manifest.images) {
     assert.equal(image.status, 'visually_reviewed')
     assert(image.path.endsWith('.webp'))
     assert.equal(image.width / image.height, 4 / 3)
-    assert.equal(createHash('sha256').update(readFileSync('public' + image.path)).digest('hex'), image.sha256)
+    approvedImage(image.path, image.sha256)
     const indexed = catalog.get(image.path)
     assert(indexed, `Missing gallery image: ${image.path}`)
-    assert.equal(indexed.label, image.label)
+    assert.equal(indexed.label, reviews.get(image.path)?.visual_label ?? image.label)
     assert.deepEqual(indexed.types, [image.type])
     assert(indexed.keywords.includes(image.aliases[0]))
   }
@@ -280,7 +329,7 @@ test('November 17 image additions are searchable WebP variants', () => {
 
 
 test('immutable weather illustrations retain descriptive labels and search terms', () => {
-  const catalog = new Map(buildGalleryCatalog(process.cwd()).map(image => [image.src, image]))
+  const catalog = new Map(gallery().map(image => [image.src, image]))
   const media = JSON.parse(readFileSync('docs/grammaire/implementation/decrire-media-manifest.json'))
   assert.equal(media.images.length, 8)
   for (const image of media.images) {

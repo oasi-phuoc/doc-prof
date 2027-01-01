@@ -1,3 +1,4 @@
+import { checkCatalogSize, writeCatalogFiles } from '@/lib/catalog-download'
 import { crc32 } from '@/lib/zip-store'
 import { saveBlob } from '@/gallery/download'
 import { tcfAudioTitle } from '@/tcf/audio-titles'
@@ -27,13 +28,21 @@ async function audioBlob(audio:CatalogAudio,signal:AbortSignal){
  if(!response.ok||!blob.size||blob.type.includes('text/html'))throw new Error(`L’audio « ${audio.label} » est indisponible. Réessayez.`)
  return blob
 }
-export async function downloadAudio(audio:CatalogAudio,signal:AbortSignal){saveBlob(await audioBlob(audio,signal),audioDownloadFilename(audio))}
-export async function downloadAudioWord(audio:CatalogAudio,signal:AbortSignal){saveBlob(await audioWordDocument(audio,await loadAudioDetail(audio,signal),signal),audioWordFilename(audio))}
+export async function downloadAudio(audio:CatalogAudio,signal:AbortSignal){
+ const file = await audioBlob(audio,signal)
+ signal.throwIfAborted()
+ saveBlob(file,audioDownloadFilename(audio))
+}
+export async function downloadAudioWord(audio:CatalogAudio,signal:AbortSignal){
+ const file = await audioWordDocument(audio,await loadAudioDetail(audio,signal),signal)
+ signal.throwIfAborted()
+ saveBlob(file,audioWordFilename(audio))
+}
 type Sink={write:(data:Blob|Uint8Array<ArrayBuffer>)=>Promise<void>;close:()=>Promise<void>;abort:()=>Promise<void>}
 type Picker=(options:{suggestedName:string;types:{description:string;accept:Record<string,string[]>}[]})=>Promise<{createWritable:()=>Promise<Sink>}>
 const word=(n:number,size:2|4)=>{const bytes=new Uint8Array(new ArrayBuffer(size)),view=new DataView(bytes.buffer);if(size===2)view.setUint16(0,n,true);else view.setUint32(0,n,true);return bytes}
 const join=(parts:Uint8Array<ArrayBuffer>[])=>{const data=new Uint8Array(new ArrayBuffer(parts.reduce((n,p)=>n+p.length,0)));let at=0;for(const part of parts){data.set(part,at);at+=part.length}return data}
-/** Each recording and its Word are prepared sequentially. A disk writer avoids
+/** Each recording is written next to its Word file. A disk writer avoids
  * retaining a large selection in RAM; Blob fallback has an explicit bound. */
 export async function downloadAudioZip(audios:CatalogAudio[],includeWord:boolean,signal:AbortSignal,onProgress:(done:number)=>void){
  const picker=(window as Window&{showSaveFilePicker?:Picker}).showSaveFilePicker
@@ -52,14 +61,16 @@ export async function downloadAudioZip(audios:CatalogAudio[],includeWord:boolean
  }
  try{
   if(audios.length*(includeWord?2:1)>65535)throw new Error('Choisissez une sélection plus petite.')
+  checkCatalogSize(audios, !!picker)
   if(picker){
    try{const handle=await picker.call(window,{suggestedName:name,types:[{description:'Archive ZIP',accept:{'application/zip':['.zip']}}]});signal.throwIfAborted();sink=await handle.createWritable()}
    catch(error){if(!(error instanceof DOMException)||!['SecurityError','NotSupportedError'].includes(error.name))throw error}
   }
+  if (picker && !sink) checkCatalogSize(audios, false)
   const usedPaths = new Set(audios
    .filter(audio => audioDownloadFilename(audio) === originalFilename(audio))
    .map(audio => audio.id.replace(/^\//, '').replace(/\.[^.]+$/, '')))
-  for(const [i,audio] of audios.entries()){
+  await writeCatalogFiles(audios,signal,audioBlob,async(audio,blob,i,group)=>{
    const original=originalFilename(audio)
    const filename=audioDownloadFilename(audio)
    const directory=audio.id.slice(1, -original.length)
@@ -70,10 +81,10 @@ export async function downloadAudioZip(audios:CatalogAudio[],includeWord:boolean
     for(let number=2;usedPaths.has(uniqueBase);number++)uniqueBase=base+'-'+number
     usedPaths.add(uniqueBase)
    }
-   await add(uniqueBase+extension,await audioBlob(audio,signal))
-   if(includeWord)await add(uniqueBase+'.docx',await audioWordDocument(audio,await loadAudioDetail(audio,signal),signal))
+   await add(uniqueBase+extension,blob)
+   if(includeWord)await add(uniqueBase+'.docx',await audioWordDocument(audio,await loadAudioDetail(audio,group),group))
    onProgress(i+1)
-  }
+  })
   const centralSize=centrals.reduce((n,c)=>n+c.length,0)
   for(const central of centrals)await write(central)
   await write(join([word(0x06054b50,4),word(0,2),word(0,2),word(count,2),word(count,2),word(centralSize,4),word(offset,4),word(0,2)]))

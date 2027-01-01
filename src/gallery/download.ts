@@ -1,3 +1,4 @@
+import { checkCatalogSize, writeCatalogFiles } from '@/lib/catalog-download'
 import { crc32 } from '@/lib/zip-store'
 import type { GalleryImage } from './catalog'
 
@@ -20,7 +21,9 @@ async function fetchImage(image: GalleryImage, signal: AbortSignal) {
   return blob
 }
 export async function downloadImage(image: GalleryImage, signal: AbortSignal) {
-  saveBlob(await fetchImage(image, signal), imageFilename(image))
+  const file = await fetchImage(image, signal)
+  signal.throwIfAborted()
+  saveBlob(file, imageFilename(image))
 }
 const word = (n: number, size: 2 | 4) => {
   const bytes = new Uint8Array(new ArrayBuffer(size)), view = new DataView(bytes.buffer)
@@ -32,9 +35,10 @@ const join = (parts: Uint8Array<ArrayBuffer>[]) => {
   let i = 0; for (const part of parts) { bytes.set(part, i); i += part.length }
   return bytes
 }
-/** One fetch at a time; stream ZIP entries to disk when the browser offers a file picker. */
+/** Écriture directe sur disque si le navigateur le permet. */
 export async function downloadImageZip(images: GalleryImage[], name: string, signal: AbortSignal, onProgress: (done: number) => void) {
   const picker = (window as Window & { showSaveFilePicker?: SavePicker }).showSaveFilePicker
+  checkCatalogSize(images, !!picker)
   let sink: FileSink | undefined
   const blobs: BlobPart[] = [], centrals: Uint8Array<ArrayBuffer>[] = []
   let offset = 0
@@ -48,18 +52,16 @@ export async function downloadImageZip(images: GalleryImage[], name: string, sig
       signal.throwIfAborted(); sink = await handle.createWritable()
     }
     if (images.length > 65535) throw new Error('Sélectionnez un thème ou un groupe plus petit.')
-    for (let i = 0; i < images.length; i++) {
-      signal.throwIfAborted()
-      const image = images[i]!, blob = await fetchImage(image, signal)
+    await writeCatalogFiles(images, signal, fetchImage, async (image, blob, i) => {
       const data = new Uint8Array(await blob.arrayBuffer()), crc = crc32(data)
       // Preserve repository folders: identically named files never overwrite one another.
       const filename = new TextEncoder().encode(image.id.replace(/^public\//, ''))
       const header = join([word(0x04034b50, 4), word(20, 2), word(0x800, 2), word(0, 2), word(0, 2), word(33, 2), word(crc, 4), word(data.length, 4), word(data.length, 4), word(filename.length, 2), word(0, 2), filename])
-      if (offset + header.length + data.length >= 0xffffffff) throw new Error('Ce groupe dépasse la taille d’un ZIP. Téléchargez-le par thème ou par sélection.')
+      if (offset + header.length + data.length >= 0xffffffff || (!sink && offset + header.length + data.length > 512 * 1024 * 1024)) throw new Error('Ce groupe est trop volumineux. Téléchargez-le par thème ou par sélection.')
       await write(header); await write(blob)
       centrals.push(join([word(0x02014b50, 4), word(20, 2), word(20, 2), word(0x800, 2), word(0, 2), word(0, 2), word(33, 2), word(crc, 4), word(data.length, 4), word(data.length, 4), word(filename.length, 2), word(0, 2), word(0, 2), word(0, 2), word(0, 2), word(0, 4), word(offset, 4), filename]))
       offset += header.length + data.length; onProgress(i + 1)
-    }
+    })
     const centralSize = centrals.reduce((n, c) => n + c.length, 0)
     for (const central of centrals) await write(central)
     await write(join([word(0x06054b50, 4), word(0, 2), word(0, 2), word(images.length, 2), word(images.length, 2), word(centralSize, 4), word(offset, 4), word(0, 2)]))

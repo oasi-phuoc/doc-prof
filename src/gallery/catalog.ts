@@ -26,12 +26,24 @@ export const galleryImages: GalleryImage[] = [...jobImages,...data.filter(image=
   ...image,
   src: galleryAssetUrls[image.id] ?? `${import.meta.env.BASE_URL}${image.src.replace(/^\//, '')}`,
 }))
+// Les entrées du catalogue sont immuables. Une seule normalisation par image consultée.
+const searchIndex = new WeakMap<GalleryImage, string>()
+function searchText(image: GalleryImage) {
+  let value = searchIndex.get(image)
+  if (value === undefined) {
+    const filename = image.id.split('/').pop()?.replace(/\.[^.]+$/, '') ?? ''
+    value = normalizeSearch([image.label, filename, image.keywords, ...image.types, ...image.themes].join(' '))
+    searchIndex.set(image, value)
+  }
+  return value
+}
 export function filterGallery(images: GalleryImage[], query: string, theme: string, type: string, collection: string) {
   const terms = normalizeSearch(query).split(/\s+/).filter(Boolean)
-  return images.filter(image => {
-    const filename = image.id.split('/').pop()?.replace(/\.[^.]+$/, '') ?? ''
-    return (!theme || image.themes.includes(theme)) && (!type || image.types.includes(type)) && (!collection || image.collection === collection) && terms.every(term => normalizeSearch([image.label, filename, image.keywords, ...image.types].join(' ')).includes(term))
-  })
+  if (!terms.length && !theme && !type && !collection) return images
+  return images.filter(image =>
+    (!theme || image.themes.includes(theme)) && (!type || image.types.includes(type)) &&
+    (!collection || image.collection === collection) &&
+    (!terms.length || terms.every(term => searchText(image).includes(term))))
 }
 export function formatBytes(bytes: number) {
   return bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toLocaleString('fr', { maximumFractionDigits: 1 })} Mo` : `${Math.max(1, Math.round(bytes / 1024))} Ko`

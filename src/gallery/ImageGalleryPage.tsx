@@ -1,3 +1,4 @@
+import { catalogProgress } from '@/lib/catalog-download'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Header } from '@/components/generator/Header'
 import { galleryImages, filterGallery, formatBytes, normalizeSearch, type GalleryImage } from './catalog'
@@ -15,8 +16,10 @@ export function ImageGalleryPage({ onOpenGenerator }: { onOpenGenerator: () => v
   const chosen = useMemo(() => galleryImages.filter(i => selected.has(i.id)), [selected])
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE)), safePage = Math.min(page, pages)
   const visible = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE)
-  const allSelected = filtered.length > 0 && filtered.every(i => selected.has(i.id))
+  const allSelected = useMemo(() => filtered.length > 0 && filtered.every(i => selected.has(i.id)), [filtered, selected])
   const size = (images: GalleryImage[]) => formatBytes(images.reduce((n, i) => n + i.bytes, 0))
+  const selectedSize = useMemo(() => size(chosen), [chosen])
+  const resultsSize = useMemo(() => size(filtered), [filtered])
   useEffect(() => () => controller.current?.abort(), [])
   useEffect(() => { if (preview) dialog.current?.showModal(); else dialog.current?.close() }, [preview])
   const changeFilter = (update: () => void) => { update(); setPage(1); setError(''); setMessage('') }
@@ -28,7 +31,7 @@ export function ImageGalleryPage({ onOpenGenerator }: { onOpenGenerator: () => v
     try {
       if (zip) {
         const suffix = normalizeSearch(type || (images === chosen ? 'selection' : 'images')).replace(/[^a-z0-9]+/g, '-')
-        await downloadImageZip(images, `clairfle-${suffix}.zip`, abort.signal, done => setProgress({ done, total: images.length }))
+        await downloadImageZip(images, `clairfle-${suffix}.zip`, abort.signal, catalogProgress(images.length, setProgress))
       } else await downloadImage(images[0]!, abort.signal)
       setMessage(`${images.length} image${images.length > 1 ? 's' : ''} téléchargée${images.length > 1 ? 's' : ''}.`)
     } catch (cause) {
@@ -46,11 +49,11 @@ export function ImageGalleryPage({ onOpenGenerator }: { onOpenGenerator: () => v
         {(query || type) && <button className="gallery-text-button" type="button" onClick={() => changeFilter(() => { setQuery(''); setType(''); })}>Effacer les filtres</button>}
       </section>
       <section className="gallery-actions" aria-label="Sélection et téléchargements">
-        <div><strong aria-live="polite">{filtered.length.toLocaleString('fr')} résultat{filtered.length > 1 ? 's' : ''}</strong><span>{selected.size} image{selected.size > 1 ? 's' : ''} sélectionnée{selected.size > 1 ? 's' : ''}{chosen.length ? ` · ${size(chosen)}` : ''}</span></div>
+        <div><strong aria-live="polite">{filtered.length.toLocaleString('fr')} résultat{filtered.length > 1 ? 's' : ''}</strong><span>{selected.size} image{selected.size > 1 ? 's' : ''} sélectionnée{selected.size > 1 ? 's' : ''}{chosen.length ? ` · ${selectedSize}` : ''}</span></div>
         <button type="button" className="button small secondary" disabled={!filtered.length || !!progress} onClick={() => setSelected(previous => { const next = new Set(previous); for (const image of filtered) { if (allSelected) next.delete(image.id); else next.add(image.id) } return next })}>{allSelected ? 'Désélectionner les résultats' : 'Sélectionner les résultats'}</button>
         <button type="button" className="button small secondary" disabled={!selected.size || !!progress} onClick={() => setSelected(new Set())}>Vider la sélection</button>
         <button type="button" className="button small" disabled={!selected.size || !!progress} onClick={() => void runDownload(chosen, true)}>Télécharger la sélection (ZIP)</button>
-        <button type="button" className="button small secondary" disabled={!filtered.length || !!progress} onClick={() => void runDownload(filtered, true)}>Télécharger {type ? 'ce type' : 'les résultats'} (ZIP) · {size(filtered)}</button>
+        <button type="button" className="button small secondary" disabled={!filtered.length || !!progress} onClick={() => void runDownload(filtered, true)}>Télécharger {type ? 'ce type' : 'les résultats'} (ZIP) · {resultsSize}</button>
       </section>
       {progress && <div className="gallery-progress" role="status"><label>Téléchargement : {progress.done} / {progress.total}<progress max={progress.total} value={progress.done} /></label><button type="button" className="gallery-text-button" onClick={() => controller.current?.abort()}>Annuler</button></div>}
       {message && <p role="status">{message}</p>}{error && <p className="gallery-error" role="alert">{error}</p>}
