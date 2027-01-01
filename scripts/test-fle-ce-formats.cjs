@@ -146,8 +146,12 @@ const firstIndex = {
   'fle-b1-l11':27,
   'fle-b1-l10':28,
   'fle-b1-l13':28,
+  'fle-b1-l12':27,
+  'fle-b1-l15':28,
 }
 const topics = {
+  'fle-b1-l15':/quartier|voisin|rue|trajet|bus|vélo|tram|piste|piéton|parc|jardin|déplacement|circulation|trottoir|place|train|route|commune|gare/iu,
+  'fle-b1-l12':/appareil|invent|capteur|prototype|caméra|câble|écran|machine|système|technologie|bouton/iu,
   'fle-b1-l13':/information|média|article|photo|source|vidéo|nouvelle|presse|journal|message|réseau|site|rumeur|radio|vérifi|reportage/iu,
   'fle-b1-l10':/habitud|bien-être|pause|reposer|repos|sommeil|déconnect|détente|détendre|promenade|rituel|routine|fatigu/iu,
   'fle-b1-l11':/repas|cuisine|plat|menu|aliment|viande|poisson|légumes|déjeuner|dîner|goûter|manger|mange|restaurant|recette|allerg|boisson/iu,

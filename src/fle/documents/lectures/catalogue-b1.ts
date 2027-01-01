@@ -11,6 +11,8 @@ import { lecturesB1l08 } from './fle-b1-l08'
 import { lecturesB1l11 } from './fle-b1-l11'
 import { lecturesB1l10 } from './fle-b1-l10'
 import { lecturesB1l13 } from './fle-b1-l13'
+import { lecturesB1l12 } from './fle-b1-l12'
+import { lecturesB1l15 } from './fle-b1-l15'
 
 // Le catalogue transversal B1 reste disponible avant les compléments de chaque leçon.
 export const supplements:Record<string,Support[]> = {
@@ -26,4 +28,6 @@ export const supplements:Record<string,Support[]> = {
   'fle-b1-l11': lecturesB1l11,
   'fle-b1-l10': lecturesB1l10,
   'fle-b1-l13': lecturesB1l13,
+  'fle-b1-l12': lecturesB1l12,
+  'fle-b1-l15': lecturesB1l15,
 }
