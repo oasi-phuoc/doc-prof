@@ -10,7 +10,7 @@ const { scripts } = load(root + '/src/fle/co/banque')
 const bySource=new Map(Object.values(scripts).flat().filter(s=>s.src).map(s=>[s.src,s]))
 const { audioGroup } = load(root + '/src/fle/vocabulaire/groupe')
 const { listeningSet, priorityScenes, listeningScenes } = load(root + '/src/fle/listening-set')
-const { sceneRevisionFor } = load(root + '/src/fle/co/scene-revision')
+const { sceneRevisionFor, revisedSceneUnits } = load(root + '/src/fle/co/scene-revision')
 const { sceneTopics } = load(root + '/src/fle/co/scenes-missions')
 const { listeningCode, Listening } = load(root + '/src/fle/co/Listening')
 const { redrawDossier } = load(root + '/src/fle/dossier/worksheet')
@@ -168,8 +168,9 @@ for(const [unit,{focus}] of Object.entries(sceneTopics)){
 }
 console.log('Tirages thématiques, images, anciens QR et corrigés vérifiés sur',Object.keys(sceneTopics).length,'sous-thèmes.')
 
-// Les nouveaux dialogues du logement ne doivent pas remplacer le tirage figé en version 1.
-for (const unit of ['adresse','logements','a1-l04','a1-l05','reparateurs','pannes']) {
+// Les nouveaux dialogues thématiques ne doivent pas remplacer le tirage figé en version 1.
+assert.equal(revisedSceneUnits.size,18)
+for (const unit of revisedSceneUnits) {
   assert.equal(sceneRevisionFor(unit),2)
   for (const draw of [0,1,17,111,375]) {
     assert.deepEqual(listeningSet(draw,unit,1),listeningSet(draw,unit,0),unit)

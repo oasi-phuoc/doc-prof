@@ -105,7 +105,7 @@ const scenes:[code:number,id:string,step:number,group:string][]=[
   [400,'atelier-pannes-3',3,'chauffage'],
   [401,'atelier-pannes-4',3,'poignee'],
   [402,'atelier-pannes-5',2,'photo'],
-  // Paires audio et image supplémentaires pour la sélection manuelle.
+  // Les codes sont stables pour la sélection manuelle et les anciens QR.
   [403,'retour',2,'retour'],
   [404,'atelier-a1-l03-4',2,'invitation'],
   [405,'atelier-a1-l03-5',2,'annulation'],
@@ -184,6 +184,11 @@ const scenes:[code:number,id:string,step:number,group:string][]=[
   [476,'mariage',2,'mariage'],
   [477,'urgence',2,'enfant'],
   [478,'souvenir',2,'photo'],
+  [479,'atelier-rituels-1',3,'depart'],
+  [480,'atelier-rituels-2',3,'douche'],
+  [481,'atelier-rituels-3',3,'sport'],
+  [482,'atelier-rituels-4',3,'sac'],
+  [483,'atelier-rituels-5',3,'livre'],
 ]
 
 export const missionScenes=scenes.flatMap(([code,id,step,group])=>{
@@ -217,4 +222,16 @@ export const sceneTopics:Record<string,{focus:number[],related:number[]}>={
   'a1-l05':{focus:[388,389,390,391,392],related:[386,393,398,400,402]},
   reparateurs:{focus:[393,394,395,396,397],related:[388,398,399,400,401,402]},
   pannes:{focus:[398,399,400,401,402],related:[388,391,393,394,395,397]},
+  'a1-l06':{focus:[411,412,413,414,415],related:[387,388,394,401,421,423,424]},
+  qualites:{focus:[416,417,418,419],related:[310,311,312,396,420,422]},
+  voisinage:{focus:[420,421,422,423,424],related:[411,412,413,414,415,416,419]},
+  animaux:{focus:[425,426,427,428,429],related:[313,417,418,422,421,419]},
+  vieClasse:{focus:[430,431,432,433,434],related:[435,438,445,446,447,448,449]},
+  'a1-l07':{focus:[435,436,437,438,439],related:[434,440,441,450,451,453,456]},
+  campus:{focus:[440,441,442,443,444],related:[435,437,455,457,459,461]},
+  materiel:{focus:[445,446,447,448,449],related:[430,431,432,433,452,454,482]},
+  devoirs:{focus:[450,451,452,453,454],related:[433,437,446,447,449,482]},
+  inscription:{focus:[455,456,457,458,459],related:[436,440,443,461,470,471]},
+  tempsJournee:{focus:[460,461,462,463],related:[365,366,367,479,480,481,482,483]},
+  rituels:{focus:[479,480,481,482,483],related:[366,438,460,461,462,463]},
 }

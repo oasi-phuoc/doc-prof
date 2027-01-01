@@ -300,11 +300,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Établir le programme d’une journée d’accueil | Disponible |
 | | | Laisser un message indiquant ses disponibilités | Disponible |
 | | | Remettre les étapes d’une journée de stage dans le bon ordre | Disponible |
-| 2. Les habitudes du matin et du soir | Accorder le pronom et le verbe | Organiser son matin pour arriver à l’heure | Texte prêt |
-| | | Partager la salle de bains sans se retarder | Texte prêt |
-| | | Comparer deux routines pour choisir un horaire de réveil | Texte prêt |
-| | | Préparer la veille les affaires du lendemain | Texte prêt |
-| | | Expliquer sa routine du soir à une famille d’accueil | Texte prêt |
+| 2. Les habitudes du matin et du soir | Accorder le pronom et le verbe | Organiser son matin pour arriver à l’heure | Disponible |
+| | | Partager la salle de bains sans se retarder | Disponible |
+| | | Comparer deux routines pour choisir un horaire de réveil | Disponible |
+| | | Préparer la veille les affaires du lendemain | Disponible |
+| | | Expliquer sa routine du soir à une famille d’accueil | Disponible |
 | 3. La toilette et les vêtements | Élider le pronom devant une voyelle ou un h muet | Préparer ses affaires pour une nuit au foyer | Texte prêt |
 | | | Demander les produits oubliés à la réception | Texte prêt |
 | | | Choisir une tenue avant de s’habiller pour un stage | Texte prêt |
