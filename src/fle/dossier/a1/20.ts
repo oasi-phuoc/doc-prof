@@ -22,7 +22,7 @@ export const lesson20 = {
     situation: "Vous avez deux invitations pour le festival. Il faut choisir un spectacle et un lieu de rendez-vous.",
     material: "Afficher un programme avec deux représentations.",
     heading: "Montrer avec ce, cet, cette et ces",
-    rule: "Devant un nom masculin, utilisez « ce » ou « cet » devant une voyelle. Pour le féminin, utilisez « cette ». Au pluriel, emploie « ces ».",
+    rule: "Au masculin, dites « ce concert » ou « cet orchestre ». Utilisez « cet » devant une voyelle ou un h muet. Au féminin, dites « cette chanson ». Au pluriel, dites « ces billets ».",
     example: "Tu connais cet artiste ? On va voir ce spectacle ?",
     phrases: [
       ["Tu aimes ce groupe ?", "Oui, j’adore sa musique."],
@@ -109,7 +109,7 @@ export const lesson20 = {
     situation: "Deux expositions sont ouvertes. Tu cherches une visite guidée pour un petit groupe.",
     material: "Présenter deux affiches, l’une avec un portrait, l’autre avec une mosaïque.",
     heading: "Désigner une œuvre ou une visite",
-    rule: "Rappelez-toi « ce musée », « cet atelier », « cette exposition » et « ces portraits ». Le choix dépend du nom qui suit.",
+    rule: "Retenez « ce musée », « cet atelier », « cette exposition » et « ces portraits ». Le choix dépend du nom qui suit.",
     example: "Cette visite passe par la salle des mosaïques.",
     phrases: [
       ["Que présente ce musée ?", "Des portraits."],

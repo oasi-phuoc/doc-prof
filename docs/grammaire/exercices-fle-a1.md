@@ -604,9 +604,28 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| Inviter à un spectacle | Accorder le démonstratif | Le nom, son nombre et son premier son déterminent le démonstratif. | « L’animateur distribue les rôles. » Comment montrer « l’animateur » avec un démonstratif ?<br>→ Cet animateur distribue les rôles. |
-| Organiser une visite au musée | Distinguer ce, cet et cette | Le nom, son nombre et son premier son déterminent le démonstratif. | « La guide porte l’insigne du musée. » Comment montrer « l’insigne » avec un démonstratif ?<br>→ La guide porte cet insigne du musée. |
+| Inviter à un spectacle | Accorder le démonstratif | Le nom, son nombre et son premier son déterminent le démonstratif. | Carnaval • Le tambour donne le rythme du défilé. Comment montrer « le tambour » ?<br>→ Ce tambour donne le rythme du défilé. |
+| Organiser une visite au musée | Distinguer ce, cet et cette | Le nom, son nombre et son premier son déterminent le démonstratif. | Mon choix de visite • Je préfère la peinture à l’huile à la gravure. Comment montrer « la peinture à l’huile » ?<br>→ Je préfère cette peinture à l’huile à la gravure. |
 | Trouver le lieu de la sortie | Employer cet devant une voyelle | Le nom, son nombre et son premier son déterminent le démonstratif. | La salle du fond est pleine. Dans quelle salle faut-il éviter d’entrer ?<br>→ Cette salle est déjà pleine. |
-| Rencontrer les artistes | Accorder le démonstratif avec la personne | Le nom, son nombre et son premier son déterminent le démonstratif. | « L’invité raconte son voyage. » Comment montrer « l’invité » avec un démonstratif ?<br>→ Cet invité raconte son voyage. |
+| Rencontrer les artistes | Accorder le démonstratif avec la personne | Le nom, son nombre et son premier son déterminent le démonstratif. | Conteur de Lausanne • Un artiste raconte la vie des gens du quartier. Comment présenter « un artiste » ?<br>→ Cet artiste raconte la vie des gens du quartier. |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| Inviter à un spectacle | G04 · Choisir une sortie sur l’affiche | Montrez le spectacle ou l’instrument. Choisissez ce, cet, cette ou ces. |
+| Inviter à un spectacle | G07 · Présenter le programme | Complétez chaque annonce avec le démonstratif. Regardez le début du nom et son nombre. |
+| Inviter à un spectacle | G08 · Vérifier les annonces du festival | Corrigez le premier mot en gras et recopiez chaque annonce du programme. |
+| Inviter à un spectacle | G16 · Annoncer les spectacles du quartier | Retrouvez le mot qui désigne le spectacle ou l’instrument sans modèle. Lisez le programme au groupe. |
+| Organiser une visite au musée | G04 · Observer les œuvres au musée | Lisez la légende. Choisissez le démonstratif qui va avec le nom de l’œuvre, du lieu ou de l’outil. |
+| Organiser une visite au musée | G07 · Compléter le carnet de visite | Écrivez ce, cet, cette ou ces dans les commentaires du carnet. |
+| Organiser une visite au musée | G08 · Corriger les notes du guide | Corrigez le mot en gras et recopiez le commentaire entier. Vérifiez le premier son du nom masculin. |
+| Organiser une visite au musée | G16 · Montrer une œuvre à la classe | Complétez sans liste avec le démonstratif qui convient. Lisez les commentaires à deux. |
+| Trouver le lieu de la sortie | G04 · Repérer le lieu de rendez-vous | Lisez le message de la sortie et choisissez le mot qui désigne le lieu. |
+| Trouver le lieu de la sortie | G07 · Donner le bon repère | Indiquez le lieu avec ce, cet, cette ou ces. Vérifiez le nombre et le premier son. |
+| Trouver le lieu de la sortie | G08 · Rectifier les indications du plan | Corrigez le mot en gras avant le nom du lieu et recopiez le message. |
+| Trouver le lieu de la sortie | G16 · Retrouver le groupe sur place | Complétez les indications sans liste pour montrer le lieu à vos amis. |
+| Rencontrer les artistes | G04 · Annoncer les artistes | Regardez la fiche de la personne ou du groupe. Choisissez la bonne forme du démonstratif. |
+| Rencontrer les artistes | G07 · Présenter les invités | Complétez les portraits avec ce, cet, cette ou ces. Regardez si la fiche indique un artiste, une artiste ou plusieurs personnes. |
+| Rencontrer les artistes | G08 · Relire le programme de la scène | Vérifiez le genre et le nombre. Corrigez le mot en gras et recopiez la présentation. |
+| Rencontrer les artistes | G16 · Présenter une personne ou un groupe | Retrouvez le premier mot sans liste puis présentez les artistes au public. |
 
 <!-- Mise à jour avec node scripts/documenter-parcours-fle-a1.cjs --write -->

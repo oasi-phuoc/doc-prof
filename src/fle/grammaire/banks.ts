@@ -1,3 +1,5 @@
+import { affiches } from './a1/spectacles'
+import { artistes } from './a1/artistes'
 import { positionsHotel } from './a1/positionsHotel'
 import { sejourHotel } from './a1/hotel'
 import { covoiturage } from './a1/route'
@@ -64,7 +66,7 @@ const banks = [
 // enregistrée. Seul un nouveau tirage adopte la révision courante.
 const originalBanks = new Map(banks.map(bank => [bank.unit, bank]))
 export const situationBanks = new Map(originalBanks)
-for (const current of [caractere, mois, lieuxCulturels, relatives, etatCivil, visage, saisons, jours, horaires, portraitsPhysiques, meteo, cadeaux, matieres, trouves, teintes, essayage, tenues, carte, boissons, marche, recette, sandwichs, viennoiseries, patisseries, soignants, centres, vol, formalites, valises, pratiqueSportive, ...consignes, ...ordres, ...depannage, ...adresses, ...bureau, ...attitudes, ...ecole, ...travailScolaire, ...tempsEtRepas, ...matinees, ...invitationsEtBuffet, reperes, gestes, ...cabinet, ...pharmacie, ...temoignages, ...busEtVille, ...trains, ...covoiturage, ...sejourHotel, ...positionsHotel, ...a2Banks]) situationBanks.set(current.unit,current)
+for (const current of [caractere, mois, lieuxCulturels, relatives, etatCivil, visage, saisons, jours, horaires, portraitsPhysiques, meteo, cadeaux, matieres, trouves, teintes, essayage, tenues, carte, boissons, marche, recette, sandwichs, viennoiseries, patisseries, soignants, centres, vol, formalites, valises, pratiqueSportive, ...consignes, ...ordres, ...depannage, ...adresses, ...bureau, ...attitudes, ...ecole, ...travailScolaire, ...tempsEtRepas, ...matinees, ...invitationsEtBuffet, reperes, gestes, ...cabinet, ...pharmacie, ...temoignages, ...busEtVille, ...trains, ...covoiturage, ...sejourHotel, ...positionsHotel, ...affiches, artistes, ...a2Banks]) situationBanks.set(current.unit,current)
 
 // Les fiches mémorisent des positions, jamais migrées entre deux banques.
 const secondBanks = new Map(situationBanks)

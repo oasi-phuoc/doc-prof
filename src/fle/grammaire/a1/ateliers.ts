@@ -10,6 +10,30 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  'a1-l20':{
+    4:['Choisir une sortie sur l’affiche','Montrez le spectacle ou l’instrument. Choisissez ce, cet, cette ou ces.'],
+    7:['Présenter le programme','Complétez chaque annonce avec le démonstratif. Regardez le début du nom et son nombre.'],
+    8:['Vérifier les annonces du festival','Corrigez le premier mot en gras et recopiez chaque annonce du programme.'],
+    16:['Annoncer les spectacles du quartier','Retrouvez le mot qui désigne le spectacle ou l’instrument sans modèle. Lisez le programme au groupe.'],
+  },
+  musees:{
+    4:['Observer les œuvres au musée','Lisez la légende. Choisissez le démonstratif qui va avec le nom de l’œuvre, du lieu ou de l’outil.'],
+    7:['Compléter le carnet de visite','Écrivez ce, cet, cette ou ces dans les commentaires du carnet.'],
+    8:['Corriger les notes du guide','Corrigez le mot en gras et recopiez le commentaire entier. Vérifiez le premier son du nom masculin.'],
+    16:['Montrer une œuvre à la classe','Complétez sans liste avec le démonstratif qui convient. Lisez les commentaires à deux.'],
+  },
+  lieuxCulturels:{
+    4:['Repérer le lieu de rendez-vous','Lisez le message de la sortie et choisissez le mot qui désigne le lieu.'],
+    7:['Donner le bon repère','Indiquez le lieu avec ce, cet, cette ou ces. Vérifiez le nombre et le premier son.'],
+    8:['Rectifier les indications du plan','Corrigez le mot en gras avant le nom du lieu et recopiez le message.'],
+    16:['Retrouver le groupe sur place','Complétez les indications sans liste pour montrer le lieu à vos amis.'],
+  },
+  artistes:{
+    4:['Annoncer les artistes','Regardez la fiche de la personne ou du groupe. Choisissez la bonne forme du démonstratif.'],
+    7:['Présenter les invités','Complétez les portraits avec ce, cet, cette ou ces. Regardez si la fiche indique un artiste, une artiste ou plusieurs personnes.'],
+    8:['Relire le programme de la scène','Vérifiez le genre et le nombre. Corrigez le mot en gras et recopiez la présentation.'],
+    16:['Présenter une personne ou un groupe','Retrouvez le premier mot sans liste puis présentez les artistes au public.'],
+  },
   chambre:{
     4:['Observer la chambre de face','Situez l’objet en gras sur le plan. Choisissez les mots qui indiquent sa position.'],
     7:['Retrouver les objets dans la chambre','Complétez selon le plan. Utilisez à gauche, à droite, sur, sous ou dans.'],
