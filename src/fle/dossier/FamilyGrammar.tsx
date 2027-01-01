@@ -16,12 +16,12 @@ function Mon() {
       ['une sœur (féminin)', <>C’est <b>ma</b> sœur.</>],
       ['des parents (pluriel)', <>Ce sont <b>mes</b> parents.</>],
     ]}/>
-    <Change title="Qui parle de sa famille ?" rule="Je change de personne. Je garde le même nom." rows={[
-      [<>Je présente <b>mon</b> père.</>,<>Nous présentons <b>notre</b> père.</>],
-      [<>Tu présentes <b>ta</b> mère.</>,<>Vous présentez <b>votre</b> mère.</>],
-      [<>Elle présente <b>ses</b> parents.</>,<>Ils présentent <b>leurs</b> parents.</>],
+    <Change title="Mon, ma ou mes ?" rule="Je regarde le nom qui suit." rows={[
+      ['Un seul, au masculin', <>Je présente <b>mon</b> père.</>],
+      ['Une seule, au féminin', <>Je présente <b>ma</b> mère.</>],
+      ['Plusieurs, au pluriel', <>Je présente <b>mes</b> parents.</>],
     ]}/>
-    <Remember>Je regarde le nom qui suit. Je dis <b>mon</b> père et <b>ma</b> mère.<br/>
+    <Remember>Au pluriel, je dis <b>mes</b> frères et <b>mes</b> sœurs.<br/>
       « Amie » commence par une voyelle. Je dis <b>mon</b> amie.</Remember>
   </>
 }
@@ -277,24 +277,23 @@ export function PossessiveReference(){
   return <div className="fg-lesson" data-page="2" data-notion="determinants">
     <h2>Les six personnes</h2>
     <Scene src={scenes.siblings} alt="Léo, Mila et Inès ensemble.">
-      <p>Mila dit « Voici <b>mon</b> frère. »</p>
-      <p>Inès dit « C’est aussi <b>mon</b> frère. »</p>
-      <p>Les deux sœurs disent « C’est <b>notre</b> frère. »</p>
+      <p>Mila dit « Inès est <b>ma</b> sœur. »</p>
+      <p>Léo dit à Mila « Inès est <b>ta</b> sœur. »</p>
+      <p>Ensemble, ils disent « Inès est <b>notre</b> sœur. »</p>
     </Scene>
-    <section><h3>Qui parle ? De qui parle-t-on ?</h3>
+    <section><h3>De quelle famille parle-t-on ?</h3>
       <table className="fg-forms"><thead><tr><th>Personne</th><th>Masculin</th><th>Féminin</th><th>Pluriel</th></tr></thead>
         <tbody>{forms.map(([person,m,f,p])=><tr key={person}>
-          <th scope="row">{person}</th><td><b>{m}</b> père</td><td><b>{f}</b> mère</td><td><b>{p}</b> parents</td>
+          <th scope="row">{person}</th><td><b>{m}</b> père</td><td><b>{f}</b> sœur</td><td><b>{p}</b> parents</td>
         </tr>)}</tbody>
       </table>
     </section>
-    <Change title="Je regarde le nom qui suit." rule="Le nom « sœur » est féminin. On dit « sa sœur »." rows={[
-      ['Léo présente Inès.',<>C’est <b>sa</b> sœur.</>],
-      ['Mila présente Inès.',<>C’est <b>sa</b> sœur.</>],
-      ['Léo et Mila présentent Inès.',<>Voici <b>notre</b> sœur.</>],
+    <Change title="Je change de personne." rule="Le déterminant change selon la personne qui présente sa famille." rows={[
+      [<>Je présente <b>mon</b> père.</>,<>Nous présentons <b>notre</b> père.</>],
+      [<>Tu présentes <b>ta</b> mère.</>,<>Vous présentez <b>votre</b> mère.</>],
+      [<>Elle présente <b>ses</b> parents.</>,<>Ils présentent <b>leurs</b> parents.</>],
     ]}/>
-    <Remember>Un seul parent ? Je dis <b>leur</b> père ou <b>leur</b> mère.<br/>
-      Plusieurs parents ? Je dis <b>leurs</b> parents.<br/>
+    <Remember>Ils présentent <b>leur</b> sœur ou <b>leurs</b> parents.<br/>
       Devant une voyelle ou un h muet, je dis <b>mon</b> amie, <b>ton</b> école, <b>son</b> histoire.</Remember>
   </div>
 }

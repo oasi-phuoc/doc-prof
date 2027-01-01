@@ -15,6 +15,7 @@
 .fg-lesson .fg-forms td { border-left:.3mm solid #c8ced4; }
 .fg-lesson .fg-remember h3 { color:#16533e; margin:0 0 1mm; }
 .fg-lesson .fg-change h3 { margin:0 0 1mm; }
+.fg-lesson[data-notion="determinants"] .fg-change > p { padding-bottom:15px; }
 .fg-change > p { margin-bottom:1.5mm; }
 .fg-change > div { display:grid; grid-template-columns:43% 8% 49%; align-items:baseline; padding:1mm 2mm; }
 .fg-change > div:nth-child(odd) { background:var(--fd-soft); }
