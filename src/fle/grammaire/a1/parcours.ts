@@ -47,7 +47,14 @@ const heure:Record<number,Etape>={
   164:['Les panneaux à corriger','Corrigez chaque panneau. Réécrivez la phrase avec le bon horaire.',5,50,'Remplacez « il est » par « à » après l’action. Gardez midi et minuit sans ajouter « heures ».'],
   165:['Un message à un collègue','Écrivez deux phrases. Donnez l’heure actuelle, puis indiquez l’heure de l’action.',3,50,'Réponses possibles. Acceptez aussi « huit heures quinze » pour « huit heures et quart », par exemple. Gardez « Il est » puis « à ».'],
 }
-const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,heureInvitation:heure}
+const saisons:Record<number,Etape>={
+  151:['Associer un programme à une saison','Lisez les légendes. Complétez avec « au » ou « en » et notez la lettre de l’image.',4,50,'La légende donne le groupe entier. Seul « printemps » prend « au ».'],
+  152:['Compléter le calendrier de la commune','Écrivez « au » ou « en » devant chaque saison.',8,50,'On écrit « au printemps », « en été », « en automne » et « en hiver ».'],
+  153:['Déplacer une activité','Réécrivez la phrase avec la nouvelle saison. Gardez la même activité.',4,50,'Gardez la même activité. Avec printemps, on dit « au ». Pour les autres saisons, on dit « en ».'],
+  154:['Relier les cartes de vœux aux dates','Notez la lettre de la carte. Complétez le message avec « à », « au » ou « à la » et le nom de la fête.',4,4,'On dit « à Noël » et « à Pâques ». On garde « la » devant « Saint-Valentin ». Avec « le Nouvel An », on dit « au Nouvel An ».'],
+  155:['Préparer une affiche annuelle','Écrivez deux phrases pour chaque affiche. Indiquez une activité par phrase et précisez quand elle a lieu.',3,50,'Réponse possible. Les deux activités, la saison et la fête doivent figurer sur l’affiche avec les bonnes prépositions.'],
+}
+const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure}
 export const quantites = new Map(Object.values(collections).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))
 export function debutAtelier(unit:string,id:number) {

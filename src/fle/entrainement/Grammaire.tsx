@@ -1,6 +1,7 @@
 import { Horaires } from '../grammaire/a1/Horaires'
 import { Equipe } from '../grammaire/a1/Equipe'
 import { AgendaSemaine } from '../grammaire/a1/AgendaSemaine'
+import { ProgrammeAnnuel } from '../grammaire/a1/ProgrammeAnnuel'
 import { AnnoncesMois } from '../grammaire/a1/AnnoncesMois'
 import { AlbumPortraits } from '../grammaire/a1/AlbumPortraits'
 import { ScenesLieu } from '../grammaire/a1/ScenesLieu'
@@ -108,6 +109,8 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
     return <Equipe {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='dateInvitation' && id>=131 && id<=135)
     return <AgendaSemaine {...{id,draw,correction,batch,quantity,practice,start}}/>
+  if (unit==='saisons' && id>=151 && id<=155)
+    return <ProgrammeAnnuel {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='mois' && id>=141 && id<=145)
     return <AnnoncesMois {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='portrait' && id>=111 && id<=117)

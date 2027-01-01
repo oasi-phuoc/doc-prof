@@ -1,0 +1,31 @@
+.fle-training .fs-programme {
+  display:grid;
+  gap:var(--fle-question-padding,25px);
+  font-size:var(--fle-body,14pt);
+  line-height:1.45;
+}
+.fle-training section:has(.fs-programme) > .fle-instruction { margin-bottom:var(--fle-question-padding,25px); }
+.fs-ligne { display:grid; grid-template-columns:7mm minmax(0,1fr); break-inside:avoid; }
+.fs-cartes { display:grid; grid-template-columns:repeat(4,1fr); gap:2mm; }
+.fs-cartes > div { background:var(--fd-soft); padding:1mm; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.fle-training .fs-cartes img { width:26mm; height:21mm; object-fit:contain; margin-bottom:1mm; }
+.fle-training .ft-guichet.fs-programme .fle-blank { min-width:19mm; }
+.fle-training .ft-guichet.fs-programme .fs-lettre .fle-blank { min-width:10mm; }
+.fle-training .fs-programme .fs-date .fle-blank { min-width:58mm; }
+.fs-lettre { display:inline-block; margin-left:3mm; }
+.fs-nouveau { display:inline-block; font-weight:600; color:var(--fle-ink); padding:0 1mm; background:var(--fd-soft); }
+.fs-annuel { display:grid; grid-template-columns:repeat(2,1fr); border:.3mm solid var(--fle-ink); text-align:center; }
+.fs-annuel > span { padding:1mm; }
+.fs-annuel > span + span { border-left:.3mm solid var(--fle-ink); }
+.fle-training .fs-programme .fle-line { min-height:var(--fle-writing-space,10mm); }
+
+.fs-roue { align-self:center; display:grid; grid-template-columns:repeat(2,1fr); position:relative; gap:1.5mm; }
+.fs-roue > div { display:flex; align-items:center; gap:2mm; }
+.fs-roue > div:nth-child(odd) { flex-direction:row-reverse; }
+.fs-roue > div:nth-child(3) { grid-area:2/2; flex-direction:row; }
+.fs-roue > div:nth-child(4) { grid-area:2/1; flex-direction:row-reverse; }
+.fle-dossier .fs-roue img { width:23mm; height:23mm; object-fit:cover; border:.3mm solid var(--fle-ink); }
+.fs-roue > div:first-child img { border-top-left-radius:100%; }
+.fs-roue > div:nth-child(2) img { border-top-right-radius:100%; }
+.fs-roue > div:nth-child(3) img { border-bottom-right-radius:100%; }
+.fs-roue > div:nth-child(4) img { border-bottom-left-radius:100%; }
