@@ -87,6 +87,16 @@ export function situationPractice(bank:SituationBank,id:number,draw:number,n?:nu
     r=>[r.source,r.full,r.change,r.reason],(r,[source,full,change,reason])=>({...r,source,full,change,reason}))
   if ([13,14,17].includes(id)) return series(key,id===14 ? rows.map(r=>familyProduction(bank.unit,r)) : rows,count,['Situation','Réponse modèle'],
     r=>[id===14?r.production:r.cue,r.full],(r,[cue,full])=>({...r,cue,production:cue,full}))
+  if (bank.unit==='descriptionLieu' && bank.revision===3) {
+    const choices=['C’est','Il y a']
+    return series(key,rows,count,[gap,{label:'Réponse',choices},'Explication'],
+      r=>[r.prompt,r.answer,r.reason],(r,[prompt,answer,reason])=>{
+        const [hint,gap]=prompt.includes(' → ')?prompt.split(' → '):[undefined,prompt]
+        const full=gap.replace('…',answer)
+        const wrong=choices.find(s=>s!==answer)!
+        return {...r,prompt,hint,gap,full,answer,wrong,reason,marked:gap.replace('…','['+answer+']')}
+      },1,checkGap)
+  }
   return series(key,rows,count,[...forms,'Explication'],r=>[r.prompt,r.answer,r.wrong,r.other,r.reason],
     (r,[prompt,answer,wrong,other,reason])=>{
       const [hint,gap]=prompt.includes(' → ')?prompt.split(' → '):[undefined,prompt]

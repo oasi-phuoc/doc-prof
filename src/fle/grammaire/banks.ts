@@ -35,6 +35,8 @@ import { b1Banks } from './b1'
 import { relatives } from './b1/relatives'
 import { a2Banks, a2Lesson, originalA2 } from './a2'
 import { a1Banks, a1Lesson } from './a1'
+import { descriptionsV3 } from './a1/descriptionsV3'
+import { tempsV3 } from './a1/tempsV3'
 import { jours, horaires } from './a1/rendez-vous'
 import { saisons } from './a1/saisons'
 import { visage } from './a1/visage'
@@ -59,8 +61,12 @@ const originalBanks = new Map(banks.map(bank => [bank.unit, bank]))
 export const situationBanks = new Map(originalBanks)
 for (const current of [caractere, mois, lieuxCulturels, relatives, etatCivil, visage, saisons, jours, horaires, portraitsPhysiques, meteo, cadeaux, matieres, trouves, teintes, essayage, tenues, carte, boissons, marche, recette, sandwichs, viennoiseries, patisseries, soignants, centres, vol, formalites, valises, pratiqueSportive, ...consignes, ...ordres, ...depannage, ...adresses, ...bureau, ...attitudes, ...ecole, ...travailScolaire, ...tempsEtRepas, ...matinees, ...invitationsEtBuffet, reperes, gestes, ...cabinet, ...pharmacie, ...temoignages, ...a2Banks]) situationBanks.set(current.unit,current)
 
-export function situationBank(unit:string, revision:1|2) {
-  return revision===1 ? originalBanks.get(unit) : situationBanks.get(unit)
+// Les fiches mémorisent des positions, jamais migrées entre deux banques.
+const secondBanks = new Map(situationBanks)
+for (const current of [...descriptionsV3, ...tempsV3]) situationBanks.set(current.unit,current)
+
+export function situationBank(unit:string, revision:1|2|3) {
+  return revision===1 ? originalBanks.get(unit) : revision===2 ? secondBanks.get(unit) : situationBanks.get(unit)
 }
 
 export function grammarVersion(unit: string) {
@@ -68,7 +74,7 @@ export function grammarVersion(unit: string) {
   return bank ? { grammarRevision:bank.revision } : {}
 }
 
-export function lessonSituations(series: string, revision?:1|2): SituationBank | undefined {
+export function lessonSituations(series: string, revision?:1|2|3): SituationBank | undefined {
   // La première fiche d’invitations traite les verbes du buffet.
   if (series === 'fle-a1-l03-2') return situationBank('a1-l03',revision ?? 2)
   if (series.startsWith('fle-a2-')) return a2Lesson(series.slice(4),revision)

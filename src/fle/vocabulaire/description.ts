@@ -46,13 +46,24 @@ export const appearance = cards('grammaire/fle/lexique',[
   ['mince','mince','Lucas est ~.','Avec une silhouette fine.','presenter/mince'],
   ['jeune','jeune','Mon voisin est ~.','Qui a peu d’années.','presenter/jeune'],
   ['âgé','age','Mon grand-père est ~.','Qui a beaucoup d’années.'],
-  ['les cheveux','/lib/images/vocabulaire/corps/cheveux.webp','Je me lave ~.','Ils poussent sur la tête.'],
+  ['fort','fort','Cet homme est ~. Il porte une lourde charge.','Il a de la force dans les bras.'],
+  ['élégant','elegant','Le marié est ~ dans son costume.','Il est bien habillé.'],
   ['courts','court','Il a les cheveux ~.','Ils ne couvrent pas les oreilles.'],
   ['longs','long','Elle a les cheveux ~.','Ils descendent sur les épaules.'],
+  ['bouclés','boucle','Ses cheveux ~ forment des boucles.','Avec de grandes boucles.'],
+  ['frisés','frise','Il a les cheveux ~.','Avec de très petites boucles serrées.'],
   ['blonds','blond','Il a les cheveux ~.','De couleur très claire.'],
   ['bruns','brun','Il a les cheveux ~.','De couleur marron foncé.'],
   ['roux','roux','Elle a les cheveux ~.','De couleur orange.','presenter/roux'],
 ])
+export const extraAppearance = cards('grammaire/fle',[
+  ['châtains','lexique/chatain','Ses cheveux ~ sont brun clair.','Des cheveux entre le brun et le blond.'],
+  ['noirs','famille/ana','Ana a les cheveux ~.','Des cheveux de la couleur du charbon.'],
+  ['blancs','famille/jean','Jean a les cheveux ~.','Des cheveux de la couleur de la neige.'],
+  ['bleus','/lib/images/sante/anatomie/texte/transparent/yeux-10.webp','Cette fille a les yeux ~.','Des yeux de la couleur du ciel sans nuages.'],
+  ['sportif','vocabulaire/courir','Ce coureur est très ~.','Il fait souvent du sport.'],
+]).map(card=>({...card,optional:true}))
+
 export const character = cards('grammaire/fle/lexique',[
   ['gentil','gentil','Il est ~ avec ses voisins.','Il aide les autres avec plaisir.','lecture/gentil'],
   ['méchant','mechant','Il se moque de moi. Il est ~.','Il fait de la peine aux autres.'],
@@ -72,7 +83,17 @@ export const character = cards('grammaire/fle/lexique',[
 character.push(...cards('grammaire',[
   ['souriant','fle/famille/marc','Mon voisin est ~.','Il sourit souvent.'],
 ]))
+export const extraCharacter = cards('grammaire',[
+  ['généreux','theorie/detourees/donner-un-livre-a-lina','Il offre ses livres. Il est ~.','Il donne volontiers ce qu’il a.'],
+  ['serviable','/lib/images/vocabulaire/actions/aider-aux-devoirs.webp','Ce voisin ~ aide aux devoirs.','Il rend service aux autres.'],
+  ['bavard','theorie/bavarder-dans-le-couloir-apres-le-cours','Ce garçon ~ parle toute la matinée.','Il parle beaucoup.'],
+  ['curieux','/lib/images/vocabulaire/actions/regarder-une-peinture.webp','Cet élève ~ pose beaucoup de questions.','Il veut découvrir de nouvelles choses.'],
+  ['attentif','communication/f10-06-un-adulte-ecoute-une-formatrice-dans-une-salle-de-cours','Cet homme ~ écoute la formatrice.','Il écoute avec soin.'],
+]).map(card=>({...card,optional:true}))
+
 export const feminine:Record<string,string>={
+  grand:'grande',petit:'petite',gros:'grosse',âgé:'âgée',fort:'forte',élégant:'élégante',sportif:'sportive',
+  généreux:'généreuse',bavard:'bavarde',curieux:'curieuse',attentif:'attentive',
   gentil:'gentille',méchant:'méchante',patient:'patiente',impatient:'impatiente',
   extraverti:'extravertie',poli:'polie',impoli:'impolie',doux:'douce',nerveux:'nerveuse',
   paresseux:'paresseuse',travailleur:'travailleuse',joyeux:'joyeuse',souriant:'souriante',

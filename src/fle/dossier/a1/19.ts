@@ -192,8 +192,8 @@ export const lesson19 = {
     goal: 'Je peux dire quand pratiquer une activité et proposer une autre saison.',
     situation: 'Un ami veut skier à Ovronnaz en juillet. Tu consultes le programme de la station et tu lui proposes une autre sortie.',
     material: 'Quatre cartes de saison et les douze mois de l’année.',
-    heading: 'Au printemps, en été',
-    rule: 'On dit au printemps, en été, en automne et en hiver. Pour parler du sport, dites faire du ski, de la randonnée ou de l’escalade.',
+    heading: 'Les prépositions temporelles',
+    rule: 'On dit au printemps, en été, en automne et en hiver. Avec une fête, on dit par exemple à Noël ou à Pâques.',
     phrases: [
       ['Tu fais quoi au printemps ?', 'Je fais du vélo.'],
       ['Et en été ?', 'On fait de la natation.'],
@@ -203,9 +203,9 @@ export const lesson19 = {
     exercises: [
       ['… printemps, on fait du vélo.', 'Au', 'En'],
       ['… été, je nage au lac.', 'En', 'Au'],
-      ['En janvier, tu fais … ski.', 'du', 'de la'],
-      ['En automne, nous faisons … randonnée.', 'de la', 'du'],
-      ['En hiver, elle fait … escalade en salle.', 'de l’', 'du'],
+      ['Je rentre … Noël.', 'à', 'en'],
+      ['Les feuilles tombent … automne.', 'en', 'au'],
+      ['La patinoire ouvre … hiver.', 'en', 'au'],
     ],
     practice: [
       ['Après l’hiver, quelle saison commence ?', 'Le printemps.'],

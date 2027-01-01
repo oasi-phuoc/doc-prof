@@ -1,3 +1,5 @@
+import { ateliersDescriptions } from './ateliersDescriptions'
+import { ateliersTemps } from './ateliersTemps'
 import {familyWorkshop} from './famille'
 
 // Une seule définition pour le menu, les pages, le guide et l’inventaire.
@@ -347,6 +349,7 @@ const ateliers:Record<string,Partial<Record<number,Atelier>>>={
   },
 }
 export function atelierA1(unit:string,id:number,revision=2,edite=false):Atelier|undefined {
+  if (revision===3) return edite ? undefined : (ateliersDescriptions[unit] ?? ateliersTemps[unit])?.[id]
   if (ateliers[unit]) return revision===2 && !edite ? ateliers[unit][id] : undefined
   if (edite && (unit==='a1-l02' || unit==='parente') && [4,7,8,14].includes(id)) return
   return familyWorkshop(unit,id,revision)

@@ -100,7 +100,7 @@ export const a2Banks = originalA2.map(bank=>revisions.get(bank.unit) ?? bank)
 const byUnit = new Map(a2Banks.map((bank) => [bank.unit, bank]))
 
 // La fiche de leçon porte le suffixe -1 dans le catalogue uniquement.
-export function a2Lesson(sheet: string, revision?:1|2) {
+export function a2Lesson(sheet: string, revision?:1|2|3) {
   const unit = sheet.replace(/-1$/, '')
   return revision===1 ? originalA2.find(bank=>bank.unit===unit) : byUnit.get(unit)
 }

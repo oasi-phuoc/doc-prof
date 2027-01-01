@@ -29,6 +29,7 @@ import { ChutesEtTrajets } from '../grammaire/a1/ChutesEtTrajets'
 import { ComptoirPharmacie } from '../grammaire/a1/ComptoirPharmacie'
 import { Cabinet } from '../grammaire/a1/AppelCabinet'
 import { Mouvements } from '../grammaire/a1/Mouvements'
+import { Decrire } from '../grammaire/a1/Decrire'
 import { Reperage } from '../grammaire/a1/Reperage'
 import { Buffet } from '../grammaire/a1/Buffet'
 import { Toilette } from '../grammaire/a1/Toilette'
@@ -47,6 +48,7 @@ import { Refus, Supplements, ListeDuMarche, EtapesRecette, BonDeCommande, Vitrin
 import { Etiquettes, Prix, Nuancier, Tenues } from '../grammaire/a1/Boutique'
 import { BulletinMeteo } from '../grammaire/a1/BulletinMeteo'
 import { LegendesPhysiques } from '../grammaire/a1/PortraitsPhysiques'
+import { GrammaireTemps } from '../grammaire/a1/GrammaireTemps'
 import { Cadrans } from '../grammaire/a1/Cadrans'
 import { ClasserProches, PresenterProches, CorrigerProches } from '../grammaire/a1/Album'
 import { familyProduction } from '../grammaire/a1/famille'
@@ -87,7 +89,7 @@ export function trainingCases(bank: SituationBank, draw: number, id: number, qua
   return Array.from({length:Math.min(value,cases.length)},(_,i)=>cases[(start+i)%cases.length])
 }
 
-export function Grammar({id, correction, draw, hints, chapter, unit, revision,quantity,batch,start,practice,notion}: ExerciseProps & {notion?:Notion,practice?:Picked,chapter:Lesson,unit:string,revision?:1|2,quantity?:number,batch?:GrammarBatch,start?:number}) {
+export function Grammar({id, correction, draw, hints, chapter, unit, revision,quantity,batch,start,practice,notion}: ExerciseProps & {notion?:Notion,practice?:Picked,chapter:Lesson,unit:string,revision?:1|2|3,quantity?:number,batch?:GrammarBatch,start?:number}) {
   const { changes: models } = objectives.get(unit)!
   const bank = notion ? familyTrainingBank(notionFor(unit,notion)?.[0] ?? notion,id) : revision && situationBank(unit,revision)
   const offset = batch?.offset ?? 0
@@ -112,9 +114,15 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
   // Les anciennes fiches personnalisées peuvent contenir une autre forme de phrase.
   // Ne jamais déduire un nom ou un article en ignorant une modification.
   const original=famille && bank && !Object.keys(practice?.edits ?? {}).length
-  const visuel=!notion && revision===2 && cases && !Object.keys(practice?.edits ?? {}).length
+  const visuel=!notion && (revision===2 || revision===3) && cases && !Object.keys(practice?.edits ?? {}).length
   if (visuel && cases) {
     const atelier={id,cases,draw,correction,offset,hints}
+    if (revision===3 && ['descriptionLieu','portrait','caractere'].includes(unit) && [4,7,8,11,16].includes(id)) {
+      return <Decrire {...atelier} unit={unit}/>
+    }
+    if (revision===3 && ['dateInvitation','mois','saisons','heureInvitation'].includes(unit) && [4,7,8,11,16].includes(id)) {
+      return <GrammaireTemps {...atelier} unit={unit}/>
+    }
     if (['salsaA2','a2-l07','orientationA2','a2-l20'].includes(unit) && [4,7,8,16].includes(id)) return <PronomReprise {...atelier} unit={unit}/>
     if (['depotA2','a2-l24'].includes(unit) && [4,7,8,16].includes(id)) return <LimitesPoste {...atelier} unit={unit}/>
     if (['creationA2','a2-l23'].includes(unit) && [4,7,8,16].includes(id)) return <FilMetier {...atelier} unit={unit}/>

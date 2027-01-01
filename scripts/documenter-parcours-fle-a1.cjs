@@ -101,7 +101,7 @@ plan.push('', '### Deux parcours particuliers', '',
   '- **Les salutations** · ' + greetings.join(' → ') + '.', '',
   '- **L’identité** · ' + grammarCodes(identityOrder) + '.', '',
   '## Choisir une activité par sous-thème', '',
-  'Les liens ouvrent les exercices de la leçon et les exemples de transformation. La dernière colonne donne un exemple de réponse en situation (G13) pour les ateliers concernés. Une autre formulation est recevable si elle respecte le repère grammatical et le contexte.', '')
+  'Les liens ouvrent les exercices de la leçon et les exemples de transformation. La dernière colonne donne un exemple de transformation (G11) en A1.3 et A1.4, ou de réponse en situation (G13) pour les autres ateliers concernés. Une autre formulation est recevable si elle respecte le repère grammatical et le contexte.', '')
 const seen = new Set()
 for (const lesson of lessons) {
   const specialist=[]
@@ -135,25 +135,29 @@ for (const lesson of lessons) {
       for(const [section,labels] of groups) examples.push('**'+section+'** · '+labels.join(' · '))
       plan.push(row([title,...specific[unit]]))
     } else {
-      const ids = available(initial, 'grammaire', unit)
-      assert.deepEqual(ids, new Set(unit === 'identite' ? identityOrder : grammar), title)
       const situations = situationBanks.get(unit)
+      const active=situations?.revision===3
+      const type=active && fleTypes.find(t=>unitFor(t)===unit)
+      const ids = active ? new Set(fleMenu(type,{topic:type.topic,exerciseType:type.id}).items
+        .filter(i=>i.options?.training?.subject==='grammaire').flatMap(i=>i.options.training.ids))
+        : available(initial,'grammaire',unit)
+      assert.deepEqual(ids, new Set(active ? [4,6,7,8,11,16] : unit === 'identite' ? identityOrder : grammar), title)
       assert.ok(situations?.cases.length >= 50, unit)
       for(const id of ids) {
         const atelier=atelierA1(unit,id,situations.revision)
         if(!atelier) continue
-        assert.equal(atelier[0],exerciseTitle('grammaire',id,unit))
+        assert.equal(atelier[0],exerciseTitle('grammaire',id,unit,situations.revision))
         specialist.push(row([title,code('grammaire',id)+' · '+atelier[0],atelier[1]]))
       }
       const {criterion} = grammarTarget(unit, situations.revision)
       assert.ok(criterion, unit)
-      const example = ids.has(13) ? trainingCases(situations,0,13)[0] : null
-      if(ids.has(13)) assert.ok(example?.cue && example?.full, unit)
+      const example = active ? trainingCases(situations,0,11)[0] : ids.has(13) ? trainingCases(situations,0,13)[0] : null
+      if(active || ids.has(13)) assert.ok(example?.cue && example?.full, unit)
       plan.push(row([title, objectives.get(unit).goal, criterion, example
-        ? example.cue+'<br>→ '+example.full
+        ? (active?example.source+' · '+example.change:example.cue)+'<br>→ '+example.full
         : 'Parcours spécifique · '+ids.size+' activités, voir « L’identité » en haut de page.']))
       examples.push(objectives.get(unit).goal + ' · ' + situations.cases.length + ' situations')
-      if (unit === 'identite') examples.push([...ids].map(id => code('grammaire',id)).join(' · '))
+      if (active || unit === 'identite') examples.push([...ids].map(id => code('grammaire',id)).join(' · '))
       for (const id of [11,12].filter(n => ids.has(n))) {
         const [{ source,change,full }] = trainingCases(situations,0,id)
         assert.ok(source && change && full, unit)

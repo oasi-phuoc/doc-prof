@@ -34,7 +34,9 @@ const faceOf=page=>generateFle(page,0).items[0].flePage.dossier
 const render=(face,correction=false)=>renderToStaticMarkup(createElement(ContextSheet,{face,correction}))
 const cases=html=>Array.from(html.matchAll(/data-case="([^"]+)"/g),m=>m[1])
 
-test('A1 à B1 · 189 objectifs indépendants dans les 153 sous-thèmes et leçons',()=>{
+test('A1 à B1 · 180 objectifs en contexte et 11 objectifs archivés avec leurs corrigés',()=>{
+  const archives={'a1-l02':['G012'],parente:['G013'],descriptionLieu:['G015','G016'],portrait:['G017'],
+    caractere:['G018'],dateInvitation:['G019','G020'],mois:['G021'],saisons:['G022'],heureInvitation:['G023']}
   const seen=new Set(),banks=new Set(),prompts=new Set()
   const totals={}
   for(const {id:topic} of fleTopics) {
@@ -42,20 +44,20 @@ test('A1 à B1 · 189 objectifs indépendants dans les 153 sous-thèmes et leço
     for(const [unit] of unitTitles(topic)??[['']]) {
       const {domain,activity,contexts,initial,make}=lesson(topic,unit)
       const expected=goals.filter(g=>g.unit===(unit||topic))
-      if(unit==='a1-l02'||unit==='parente'){
-        assert.deepEqual(contexts,[])
-        assert.equal(expected[0].id,unit==='parente'?'G013':'G012')
-        continue
-      }
+      const saved=archives[unit]
       assert.ok(expected.length,unit||topic)
-      assert.deepEqual(contexts.map(x=>x.options.context),expected.map(g=>g.id))
+      assert.deepEqual(contexts.map(x=>x.options.context),saved?[]:expected.map(g=>g.id))
+      if(saved)assert.deepEqual(expected.map(g=>g.id),saved)
       assert.ok(contexts.every(x=>x.category==='Grammaire' && !initial.has(x.id)))
-      const pages=make(contexts)
-      assert.equal(pages.length,contexts.length)
+      const pages=saved?saved.map(context=>({...defaultPage(domain),topic,exerciseType:activity.id,
+        fleDossier:{part:'grammaire',context}})):make(contexts)
+      assert.equal(pages.length,expected.length)
       for(const [i,config] of pages.entries()) {
         const {id,title}=expected[i]
         assert.equal(config.fleDossier.context,id)
-        assert.equal(selectionFor(domain,config).current.id,contexts[i].id)
+        const current=selectionFor(domain,config).current
+        if(saved)assert.equal(current.options.context,id)
+        else assert.equal(current.id,contexts[i].id)
         const sheet=buildWorksheets([JSON.parse(JSON.stringify(config))],13)[0]
         assert.equal(sheet.fleNumbering.title,'Exercice 1',id)
         const face=sheet.items[0].flePage.dossier
@@ -67,7 +69,7 @@ test('A1 à B1 · 189 objectifs indépendants dans les 153 sous-thèmes et leço
         assert.ok(!banks.has(pool.key))
         banks.add(pool.key)
         seen.add(face.unit)
-        totals[domain]=(totals[domain]??0)+1
+        if(!saved)totals[domain]=(totals[domain]??0)+1
         const student=render(face),key=render(face,true)
         assert.deepEqual(cases(student),[id+'-A',id+'-B'])
         assert.deepEqual(cases(student),cases(key))
@@ -90,10 +92,10 @@ test('A1 à B1 · 189 objectifs indépendants dans les 153 sous-thèmes et leço
       }
     }
   }
-  assert.deepEqual(totals,{'fle-a1':101,'fle-a2':66,'fle-b1':22})
-  assert.equal(seen.size,153)
-  assert.equal(banks.size,189)
-  assert.equal(prompts.size,378+Object.values(variantes).flat().length-variantes.G012.length-variantes.G013.length)
+  assert.deepEqual(totals,{'fle-a1':92,'fle-a2':66,'fle-b1':22})
+  assert.equal(seen.size,155)
+  assert.equal(banks.size,191)
+  assert.equal(prompts.size,382+Object.values(variantes).flat().length)
 })
 
 test('B1 · la bibliothèque propose des renvois aux 22 séries, sans recopier les banques',()=>{

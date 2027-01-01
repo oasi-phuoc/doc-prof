@@ -1,3 +1,4 @@
+import { clockPractice } from '../vocabulaire/cadrans'
 import { familyPractice } from '../grammaire/relations'
 import { pronounPractice } from '../grammaire/exercices-pronoms'
 import { familyTrainingBank } from '../grammaire/famille'
@@ -25,6 +26,7 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
   if(options.familyMode)return familyPractice(options.familyMode,draw,count).pool
   if(options.pronoun)return pronounPractice(options.pronoun,draw,count).pool
   if(options.possessive)return options.possessive==='texte'?undefined:possessivePractice(options.possessive,options).pool
+  if(options.clockReading)return clockPractice(options).pool
   if(options.treeReading && lesson!=='B1')return treePractice(unit,options.words ?? vocabulary(lesson,unit),options).pool
   if(options.scenario!=null) {
     if(face.part==='PE')return writtenPractice(face).pool

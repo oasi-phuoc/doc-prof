@@ -10,6 +10,7 @@ import complements from './complements.json'
 
 // Découpages contrôlés pour la lecture et la reconstruction écrite.
 const syllables = new Map((
+  'des-sus des-sous der-rière bou-clés fri-sés châ-tains spor-tif gé-né-reux ser-viable at-ten-tif ' +
   'al-ler ap-pa-reil ar-rêt as-su-rance at-tente au-dio bi-blio-thèque bil-lets chauf-feur chaus-sée es-sa-yage ' +
   'mail-lot pa-res-seux pas-sage ra-dio-gra-phie re-pas-ser tra-vail-leur vais-selle vio-let pa-ys U-S-B ' +
   'bal-lon mé-de-cin ta-xi mi-xeur sa-xo-phone par-rain mar-raine ' +

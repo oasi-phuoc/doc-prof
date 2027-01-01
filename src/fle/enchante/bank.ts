@@ -30,7 +30,7 @@ export const skills = ['CO', 'CE', 'PO', 'PE'] as const
 export type Practice = PilotPage | 'words' | 'images' | 'scenes' | 'text' | 'write' | 'dialogue'
 export type Exercise = Practice | 'task' | GrammarSkill
 export type Selection = {
-  grammarRevision?: 1|2
+  grammarRevision?: 1|2|3
   id?: string
   rows?: number[]
   drill?: string[]
@@ -86,7 +86,7 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
   function casesFor(exercise: Exercise, selection?: Selection) {
     if (exercise !== 'text' && exercise !== 'write') return
     if (selection?.rows && !selection.grammarRevision) return
-    if (selection?.grammarRevision===1 && grammar?.revision===2) return lessonSituations(seriesId,1)?.cases
+    if (selection?.grammarRevision && selection.grammarRevision!==grammar?.revision) return lessonSituations(seriesId,selection.grammarRevision)?.cases
     return grammar?.cases
   }
   const health = healthUnits[seriesId.slice(4)]

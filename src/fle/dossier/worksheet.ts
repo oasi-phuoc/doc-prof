@@ -1,3 +1,4 @@
+import { clockPractice } from '../vocabulaire/cadrans'
 import { possessivePractice } from '../grammaire/possessifs'
 import { sceneRevisionFor } from '../co/scene-revision'
 import { renewContext } from '../grammaire/contextes'
@@ -29,10 +30,16 @@ const familyDefaults:Partial<Record<string,FamilyMode>>={temps:'calendrier',prep
 /** Une configuration par page. Le lien entre pages survit à la sauvegarde de la fiche. */
 export function dossierPages(base: PageConfig, lesson: Course, unit: string, settings?: Options): PageConfig[] {
   const { words, advanced, track, training } = settings ?? {}
+  const revision=grammarVersion(unit).grammarRevision
   const options = { words, advanced, track, training, group: randomSeed(), part: 'all' } as const
-  return plan(lesson, unit, options).map(step => ({
+  const introduction: Options['training'] = {subject:'grammaire',ids:[4]}
+  const firstExercise = revision===3 && !training
+    ? plan(lesson,unit,{part:'grammaire',grammarRevision:revision,training:introduction})[0]
+    : undefined
+  return plan(lesson, unit, {...options,grammarRevision:revision}).map(step => ({
     ...base, tcfFormModes:settings?.part===step.part ? base.tcfFormModes : undefined,
     fleDossier: { ...options, part: step.part, step, ...(step.accordA1 && {accordA1:step.accordA1}),
+      ...(step.part==='grammaire' && firstExercise && {step:firstExercise,training:introduction}),
       ...(step.part==='grammaire' && step.notion && {familyMode:familyDefaults[step.notion]}), ...(step.part==='grammaire' && step.notion && {grammarNotion:notionFor(unit,step.notion)?.[0]}), ...((step.part === 'theorie' || step.part === 'grammaire') && grammarVersion(unit)),
       questions:settings?.part===step.part ? settings.questions : undefined },
   }))
@@ -74,6 +81,10 @@ export function dossierSteps(lesson: Course, unit: string, options: Options) {
   if(options.possessive){
     const total=options.possessive==='texte'?1:possessivePractice(options.possessive,options).pool.defaults!.length
     return [{part:'grammaire',index:0,count:1,grammarBatch:{offset:0,length:total,total}} as Step]
+  }
+  if (options.clockReading) {
+    const total=clockPractice(options).pool.defaults!.length
+    return [{part:'vocabulaire',index:0,count:1,vocabularyBatch:{offset:0,length:total,total}} as Step]
   }
   if (options.treeReading) {
     const words=options.words ?? vocabulary(lesson,unit)
@@ -301,7 +312,7 @@ export function redrawDossier(options: Options, seed: number, trackCount: number
     return {...options,practice:{...options.practice,ids:next}}
   }
   const single = options.training?.subject!=='vocabulaire' && !options.step && target?.startsWith('fle:') ? target.slice(4) : undefined
-  if(options.possessive || options.treeReading) return {...options,draw:(options.draw??0)+1,draws:undefined}
+  if(options.possessive || options.treeReading || options.clockReading) return {...options,draw:(options.draw??0)+1,draws:undefined}
   if(options.coMode==='document'){
     const available=listeningOrder(unit,options.track)
     const track=available[1+Math.abs(seed)%Math.max(1,available.length-1)] ?? available[0]

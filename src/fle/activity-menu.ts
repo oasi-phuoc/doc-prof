@@ -1,3 +1,4 @@
+import { clockTitles } from './vocabulaire/cadrans'
 import { formats, modes } from './grammaire/possessifs'
 import { sceneRevisionFor } from './co/scene-revision'
 import { grammarUnit } from './grammaire/questions'
@@ -114,6 +115,8 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   }
   const first = chapter(unit)
   const notions = notionsFor(unit)
+  const revision=grammarVersion(unit).grammarRevision
+  const atelier=revision===3
   const heading = first?.heading === 'Les expressions à retenir' ? objectives.get(unit)?.goal ?? first.heading : first?.heading ?? 'Grammaire'
   const courseB1 = lessonB1(topic)
   // Dans les leçons, le compteur PO est le seul accès aux jeux illustrés.
@@ -183,6 +186,9 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   else items.find(i=>i.options?.view === 'lexique')!.label = 'J’apprends les mots'
   add('explanation','Les mots en situation','Vocabulaire',pages,{part:'lexique',view:'explanation'})
   items[items.length-1].explanation = true
+  if (unit==='heureInvitation') for (const clockReading of ['time','meeting'] as const) {
+    add('cadran-'+clockReading,clockTitles[clockReading],'Vocabulaire','Lire un cadran',{part:'vocabulaire',clockReading})
+  }
   for (const treeReading of ['names','links'] as const) {
     if (treeQuestions(unit,words,treeReading).length)
       add('arbre-'+treeReading,treeTitles[treeReading],'Vocabulaire','Je lis un arbre généalogique',{part:'vocabulaire',treeReading})
@@ -203,7 +209,11 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   if (plan(lesson,unit,{part:'vocabulaire'}).some(s => s.application)) {
     add('application','Application en situation',situationCategory,'Application du vocabulaire',{part:'vocabulaire',view:'application'})
   }
-  const lessons=otherNotions(unit,block.fleDossier?.notion ?? block.fleDossier?.step?.notion)
+  const lessons=otherNotions(unit,atelier ? undefined : block.fleDossier?.notion ?? block.fleDossier?.step?.notion)
+  if (atelier) {
+    // Les anciens supports restent accessibles par leur identifiant enregistré.
+    for (let i=items.length-1;i>=0;i--) if (items[i].category==='Grammaire') items.splice(i,1)
+  }
   if (notions) {
     const start = items.length
     const main = notionFor(unit)?.[0]
@@ -214,7 +224,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     const position = items.findIndex(i => i.category === 'Grammaire')
     items.splice(position,0,...items.splice(start))
   } else if (lessons.length) {
-    for(const [i,n] of lessons.entries()) add(i?'theorie-'+n.id:'theorie',n.title,'Grammaire',heading,{part:'theorie',notion:n.id})
+    for(const [i,n] of lessons.entries()) add(i?'theorie-'+n.id:'theorie',n.title,'Grammaire',atelier ? n.title : heading,{part:'theorie',notion:n.id,...(atelier && {grammarRevision:revision})})
   } else add('theorie',verb ? 'Le masculin et le féminin' : parts.theorie,'Grammaire',heading,{part:'theorie',...grammarVersion(unit)})
   if (verb) {
     // Garder les anciens formats dans le moteur pour les fiches sauvegardées.
@@ -249,7 +259,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
       add(id,unit==='parente' ? grammarNotion==='lien'?'Relier deux noms':'Présenter une ou plusieurs personnes'
         :'Choisir, transformer et écrire','Grammaire',section,{part:'grammaire',grammarNotion,...grammarVersion(unit)})
     }
-  } else if (!verb) add('grammaire',unit==='identite' ? 'La bonne forme' : 'Choisir et réécrire la phrase','Grammaire',heading,{part:'grammaire',...grammarVersion(unit)})
+  } else if (!verb && !atelier) add('grammaire',unit==='identite' ? 'La bonne forme' : 'Choisir et réécrire la phrase','Grammaire',heading,{part:'grammaire',...grammarVersion(unit)})
   if (objectives.has(unit)) {
     for (const subject of ['vocabulaire','grammaire'] as Subject[]) {
       const grammar = subject === 'grammaire'
@@ -268,7 +278,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
         if (lesson.level === 'A1') continue
       }
       // Conserver les exercices A2 supplémentaires après le parcours commun, sans doublons.
-      const available = new Set(trainingPlan(words,{subject},unit).flatMap(s => s.session!.tasks.map(t=>t.id)))
+      const available = new Set(trainingPlan(words,{subject},unit,revision).flatMap(s => s.session!.tasks.map(t=>t.id)))
       const tasks=catalogue(subject).flatMap(stage=>stage.titles.map(({id})=>({stage,id})))
       if (grammar && unit==='identite') tasks.sort((a,b)=>identityOrder.indexOf(a.id)-identityOrder.indexOf(b.id))
       for (const { stage,id } of tasks) {
@@ -278,8 +288,8 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
           ? notionFor(unit,saved.grammarNotion) : practiceNotion(unit,id))
         if (target && target[0]==='possessifs') continue
         items.push({
-          id:subject+'-'+id, label:exerciseTitle(subject,id,target ? undefined : unit), stage:grammar ? verb || unit==='identite' ? heading : stage.name : 'En plus · '+stage.name, type:anchor,
-          category:grammar?'Grammaire':'Vocabulaire', section:target ? target[1] : grammar?heading:'Exercices',
+          id:subject+'-'+id, label:exerciseTitle(subject,id,target ? undefined : unit,revision), stage:grammar ? verb || unit==='identite' ? heading : stage.name : 'En plus · '+stage.name, type:anchor,
+          category:grammar?'Grammaire':'Vocabulaire', section:target ? target[1] : grammar ? atelier ? lessons[0].title : heading : 'Exercices',
           options:{part:subject,training:{subject,ids:[id]},...(grammar && grammarVersion(unit)),...(target && {grammarNotion:target[0]})},
         })
       }
@@ -287,12 +297,12 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   }
   add('bilan',parts.bilan,'Communication',situations,{part:'bilan'})
   // Dans l’éditeur de mots, proposer d’abord le lexique et ses définitions.
-  const rank = (item:FleOption) => item.options?.treeReading ? 3 : item.category==='Grammaire' && (unit==='a1-l02' || unit==='parente') ? 4 : item.options?.view === 'lexique' ? 0 : item.explanation ? 1 : 2
+  const rank = (item:FleOption) => item.options?.treeReading || item.options?.clockReading ? 3 : item.category==='Grammaire' && (unit==='a1-l02' || unit==='parente' || unit==='heureInvitation') ? 4 : item.options?.view === 'lexique' ? 0 : item.explanation ? 1 : 2
   // Les anciens formats restent lisibles dans les documents déjà enregistrés.
   return items.filter(i=>unit!=='a1-l02' || i.category!=='Grammaire' || i.options)
     .filter(i=>!lessons.length || i.options || !(i.id.endsWith('-theory') || i.id.endsWith('-theorie')))
     .filter(i=>lesson.level !== 'A1' || i.category !== 'Vocabulaire' ||
-    i.section === pages || i.options?.treeReading || i.options?.training?.sequence === 'a1').sort((a,b) => rank(a)-rank(b))
+    i.section === pages || i.options?.treeReading || i.options?.clockReading || i.options?.training?.sequence === 'a1').sort((a,b) => rank(a)-rank(b))
 }
 
 function activeChoice(items:FleOption[], block:ExerciseBlock) {
@@ -300,6 +310,7 @@ function activeChoice(items:FleOption[], block:ExerciseBlock) {
   if (d?.familyMode) return items.find(item=>item.options?.familyMode===d.familyMode)
   if (d?.possessive) return items.find(item=>item.options?.possessive===d.possessive)
   if (d?.grammarNotion && !d.training) return items.find(item=>item.options?.grammarNotion===d.grammarNotion && !item.options?.training)
+  if (d?.clockReading) return items.find(item=>item.options?.clockReading===d.clockReading)
   if (d?.treeReading) return items.find(item=>item.options?.treeReading===d.treeReading)
   if (d?.context) return items.find(item=>item.options?.context===d.context)
   if (d?.part==='CO' && d.coMode) return items.find(item=>item.options?.coMode===d.coMode)
@@ -382,6 +393,7 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
   if (!specific) {
     const anchor=firstInUnit(topic,unit,'Grammaire')!
     for (const objective of contextsFor(unit || topic)) {
+      if (grammarVersion(unit).grammarRevision===3) continue
       // G013 entraîne les déterminants. Garder la lecture des anciennes fiches.
       if (unit==='parente' && objective.id==='G013' && block.fleDossier?.context!==objective.id) continue
       // La nouvelle progression remplace aussi l’ancienne série « Mon, ma et mes ».
@@ -399,7 +411,15 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
     section:'Parcours du quotidien', type:original[0].type, options:{part:'bilan',fide}})
   // Les anciens dossiers restent consultables sans proposer leurs activités à la création.
   if (legacy?.category===situationCategory) items.push(legacy)
-  const current = activeChoice(items,block) ?? items[0]!
+  if (saved && grammarVersion(unit).grammarRevision===3 && (saved.part==='theorie' || saved.part==='grammaire') &&
+      saved.grammarRevision!==3 && !activeChoice(items,block)) {
+    const notion=saved.notion ?? saved.step?.notion
+    const label=notion && otherNotions(unit,notion).find(n=>n.id===notion)?.title
+    const archive:FleOption={id:'archive-grammaire',category:'Grammaire',section:'Fiche enregistrée',
+      label:label || parts[saved.part],type:activity,options:saved}
+    items.push(archive)
+  }
+  const current = activeChoice(items,block) ?? items.find(i=>i.id==='archive-grammaire') ?? items[0]!
   const groups = categories.filter(name=>items.some(i=>i.category === name))
   const group = items.filter(i=>i.category === current.category)
   const sections = [...new Set(group.map(i=>i.section))]

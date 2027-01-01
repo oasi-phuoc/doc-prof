@@ -13,7 +13,7 @@ const {lessonB1}=get('fle/b1/programme')
 const {atelierGrammaire}=get('fle/grammaire/ateliers')
 const {grammarTarget}=get('fle/grammaire/cibles')
 const {grammarRange,grammarUnit}=get('fle/grammaire/questions')
-const {situationBanks,lessonSituations}=get('fle/grammaire/banks')
+const {situationBank,situationBanks,lessonSituations}=get('fle/grammaire/banks')
 const {shortSeries}=get('fle/grammaire/a1/lecons')
 const {contextsFor,contextItems}=get('fle/grammaire/contextes')
 const {fleResources}=get('fle/generate')
@@ -28,7 +28,11 @@ const {familyModes,familyPractice,stages}=get('fle/grammaire/relations')
 const {pronounModes}=get('fle/grammaire/pronoms-possessifs')
 const {pronounPractice}=get('fle/grammaire/exercices-pronoms')
 const {accordRange}=get('fle/grammaire/accords-a1')
-const replacedContexts={ 'a1-l02':'G012',parente:'G013' }
+const formerDescriptions=get('fle/theorie/description').description
+const replacedContexts={
+  'a1-l02':['G012'],parente:['G013'],descriptionLieu:['G015','G016'],portrait:['G017'],
+  caractere:['G018'],dateInvitation:['G019','G020'],mois:['G021'],saisons:['G022'],heureInvitation:['G023'],
+}
 const rows=[]
 const usedCases=new Set()
 const contentSizes=new Map()
@@ -167,19 +171,40 @@ for (const {id:topic,domain} of fleTopics) {
     const entries=menu.items.filter(i=>i.category==='Grammaire')
     const native=sources.some(([s])=>s===unit)
     const objectives=contextsFor(unit||topic)
-    const archived=native && replacedContexts[unit]
-    if(native)assert.deepEqual(entries.flatMap(e=>e.options?.context??[]),objectives.map(o=>o.id).filter(id=>id!==archived),topic+' '+unit)
-    if(archived){
+    const archives=native ? replacedContexts[unit]??[] : []
+    if(native)assert.deepEqual(entries.flatMap(e=>e.options?.context??[]),objectives.map(o=>o.id).filter(id=>!archives.includes(id)),topic+' '+unit)
+    for(const archived of archives){
       const config={...defaultPage(domain),topic,exerciseType:anchor,fleDossier:{part:'grammaire',context:archived}}
       const saved=selectionFor(domain,config).current
       assert.equal(saved.options?.context,archived,unit)
       const details=review(saved,unit,topic,objectives)
-      rows.push([domain.slice(-2).toUpperCase(),topic,unit,title,saved.section,saved.id,saved.label,'Archive','','',
-        ...details.slice(0,3),'Fiche enregistrée','Conserver','L’ancienne série reste accessible à la réouverture.',unit==='parente'?'famille-observer':'possessif-choix'])
+      const next=unit==='parente'?'famille-observer':unit==='a1-l02'?'possessif-choix':'grammaire-4'
+      assert.ok(entries.some(e=>e.id===next),unit)
+      rows.push([domain.slice(-2).toUpperCase(),topic,unit,title,saved.section,'contexte-'+archived,details[1],'Archive','','',
+        ...details.slice(0,3),'Fiche enregistrée','Conserver','L’ancienne série reste accessible à la réouverture.',next])
     }
     const liveWords=!native ? [] : !unit ? lessonB1(topic)?.words??[] :
       vocabulary(fleTypes.find(t=>t.id===anchor).lesson,unit).map(word=>word.word)
     const path=[domain.slice(-2).toUpperCase(),topic,unit||topic,title]
+    if(native && situationBanks.get(unit)?.revision===3){
+      const active=entries.filter(e=>e.options?.part==='theorie')
+      assert.equal(active.length,1,unit)
+      assert.deepEqual(entries.filter(e=>e.options?.part==='grammaire').map(e=>e.options.training.ids[0]),[4,6,7,8,11,16],unit)
+      const old=situationBank(unit,2)
+      assert.equal(old.revision,2,unit)
+      assert.equal(old.cases.length,50,unit)
+      const rule=active[0].label
+      rows.push([...path,'Ancienne banque',unit+'/2',old.rule,'Archive','','',
+        ...note('archive/'+unit+'/2',old.rule,'Les fiches enregistrées gardent les exemples et corrections de la deuxième révision.',old.cases.length,'Fiche enregistrée','Remplacer',unit+'/3')])
+      for(const notion of formerDescriptions[unit]??[]){
+        const fleDossier={part:'theorie',notion:notion.id}
+        const saved=selectionFor(domain,{...defaultPage(domain),topic,exerciseType:anchor,fleDossier}).current
+        assert.equal(saved.options?.notion,notion.id)
+        const id='theorie-'+notion.id
+        rows.push([...path,'Ancienne théorie',id,notion.title,'Archive','','',
+          ...note('archive/'+id,notion.title,'Pour une nouvelle fiche, choisir « '+rule+' ».','','Fiche enregistrée','Remplacer','theorie')])
+      }
+    }
     if(native && unit==='parente'){
       // Le bouton « grammaire » concerne désormais les prépositions. Retrouver
       // le contenu d’origine via les options du dossier, sans utiliser cet id.
@@ -226,7 +251,6 @@ for (const {id:topic,domain} of fleTopics) {
 for(const [unit,id,label,next,why] of [
   ['outilsBureau','gram-ex-a3-nat-pluriel','Mettre une nationalité au pluriel','G053','Décrire le matériel du bureau. Le pluriel des nationalités relève de la leçon 1.'],
   ['outilsBureau','gram-ex-f7-curriculum-t','Accorder l’adjectif avec le nouveau nom','G053','Le matériel remplace les sujets généraux de l’ancienne série.'],
-  ['caractere','theorie-avoir-qualite','Avoir et le nom d’une qualité','theorie-accord-qualite','Le lexique actif contient des adjectifs.'],
   ['fle-b1-l04','b1-l04-1/1','Relier deux informations avec dont','b1-l04-1/2','Dans la première version, la réponse était toujours « dont ». Contrôler aussi la suppression de « en » et des possessifs.'],
   ['depotA2','depotA2/1','Premier jour au dépôt','depotA2/2','Comparer les emplacements et les équipements ou signaler la limite d’une autorisation.'],
   ['a2-l24','a2-l24/1','Échanger un horaire','a2-l24/2','Expliquer un changement de planning ou une différence entre deux horaires en une ou deux phrases.'],
@@ -385,14 +409,16 @@ for(const unit of ['nationalites','metiers','a1-l02','parente','etatCivil']){
 assert.equal(usedCases.size,8050+250)
 const visible=rows.filter(r=>!['Archive','Ressource','Série courte','Source associée'].includes(r[7]))
 assert.equal(new Set(visible.map(r=>[r[1],r[2],r[5]].join('/'))).size,visible.length)
-assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,189)
+assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,180)
 assert.equal(new Set(rows.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,191)
 assert.ok(rows.every(r=>r.length===17 && r.every(v=>v!=null) && r[15]),'Une décision est incomplète.')
 const table=[['Niveau','Leçon','Unité','Sous-thème','Notion du menu','Accès','Titre','Sélecteur','Théories associées','Extrait du lexique actif','Référence commune','Objectif ou règle','Cas de la source','Étape ou consigne','Décision éditoriale','Motif de relecture','Renvoi'],...rows]
 const cell=value=>'"'+String(value).replaceAll('"','""').replace(/[\r\n]+/g,' ')+'"'
 // Aucune banque remplacée ne doit disparaître de la liste des anciennes versions.
 for (const [unit,bank] of situationBanks) if (bank.revision>1) {
-  assert.ok(rows.some(r=>r[7]==='Archive' && r[5]===unit+'/1'), 'Référence de l’ancienne banque absente · '+unit)
+  for(let revision=1;revision<bank.revision;revision++){
+    assert.ok(rows.some(r=>r[7]==='Archive' && r[5]===unit+'/'+revision), 'Référence de l’ancienne banque absente · '+unit+'/'+revision)
+  }
 }
 const csv='\ufeff'+table.map(row=>row.map(cell).join(';')).join('\n')+'\n'
 const target=root+'/docs/grammaire/refonte-a1-b1/Acces-grammaire.csv'

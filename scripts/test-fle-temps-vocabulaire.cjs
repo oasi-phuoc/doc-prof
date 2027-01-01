@@ -1,0 +1,121 @@
+const {test} = require('node:test')
+const assert = require('node:assert/strict')
+const {createElement} = require('react')
+const {renderToStaticMarkup} = require('react-dom/server')
+const {root,load} = require('./gattegno-loader.cjs')
+const get = path=>load(root+'/src/'+path)
+const {fleTypes} = get('fle/catalog')
+const {defaultPage} = get('math/catalog')
+const {buildWorksheets} = get('math/generate')
+const {vocabulary,wordBank,unitFor,stepTitle} = get('fle/dossier/parcours')
+const {Dossier} = get('fle/dossier/Dossier')
+const {clockPractice,clockTitles} = get('fle/vocabulaire/cadrans')
+const {timeThemes} = get('fle/vocabulaire/temps')
+const {practicePool,withPractice} = get('fle/comprehension/practice-pool')
+const {selectionFor,selectedFlePages,fleExerciseChoices} = get('components/generator/fle-selection')
+const {describe} = get('fle/entrainement/lexique')
+const {phrases} = get('fle/entrainement/textes')
+const {phraseTokens} = get('fle/entrainement/SentenceOrder')
+const classes = get('fle/entrainement/classes-mots.json')
+const domain='fle-a1',topic='fle-a1-l22'
+const activity = fleTypes.find(a=>a.topic===topic && unitFor(a)==='heureInvitation')
+const block = {...defaultPage(domain),topic,exerciseType:activity.id}
+const {lesson}=activity
+const labels = unit=>vocabulary(lesson,unit).map(w=>w.word)
+const render=(face,correction=false)=>renderToStaticMarkup(createElement(Dossier,{lesson,face,correction}))
+
+test('A1.4 · calendrier, mois, fêtes et cadrans',()=>{
+  assert.equal(timeThemes.dateInvitation.title,'Le calendrier')
+  assert.deepEqual(labels('dateInvitation'),['le calendrier','l’année','le mois','le jour','la semaine','le week-end',
+    'lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'])
+  assert.equal(labels('mois').length,12)
+  assert.deepEqual(labels('saisons').slice(-2),['Halloween','la Saint-Valentin'])
+  assert.deepEqual(wordBank(lesson,'saisons').filter(w=>w.optional).map(w=>w.word),['la Toussaint','la Pentecôte'])
+  assert.equal(labels('heureInvitation')[3],'l’heure')
+  for (const unit of Object.keys(timeThemes)) for (const word of wordBank(lesson,unit)) {
+    assert.ok(word.image,word.word)
+    assert.doesNotMatch(word.word,/désalpe|Saint-Nicolas|pile/)
+    const card=describe(word)
+    const examples=phrases(card).map(p=>p.split(/(?<=[.!?]) +/).find(s=>s.includes('~')).replace('~',card.bare))
+    assert.ok(new Set(examples).size>=5,word.word)
+    assert.equal(examples.length,classes[word.word].length,word.word)
+    examples.forEach((s,i)=>assert.equal(phraseTokens(word.word,s,i).length,classes[word.word][i].length,s))
+  }
+})
+
+for(const [mode,title] of Object.entries(clockTitles))test('A1.4.4 · '+title,()=>{
+  const {items,vocabulary,initial}=fleExerciseChoices(selectionFor(domain,block))
+  const item=items.find(i=>i.options?.clockReading===mode)
+  assert.ok(vocabulary.includes(item) && initial.has(item.id))
+  assert.ok(items.indexOf(item)<items.findIndex(i=>i.category==='Grammaire'))
+  assert.equal(item.label,title)
+  const pages=selectedFlePages(domain,block,[{id:item.id,quantity:7}],()=>({}))
+  assert.equal(pages.length,1)
+  assert.equal(selectionFor(domain,pages[0]).current.id,item.id)
+  const [face]=buildWorksheets(pages,37).map(page=>page.items[0].flePage.dossier)
+  assert.equal(stepTitle(face),title)
+  const pool=practicePool(lesson,face)
+  assert.equal(pool.defaults.length,7)
+  const rows=clockPractice(face.options).select()
+  assert.ok(rows.length>=50)
+  assert.equal(new Set(rows.map(r=>r.clock)).size,rows.length)
+  assert.equal(new Set(rows.slice(0,5).map(r=>r.clock.slice(-2))).size,5)
+  for (const row of rows) {
+    assert.match(row.question,/\?$/)
+    assert.match(row.answer,mode==='time'?/^Il est /:/ à /)
+    assert.doesNotMatch(row.answer,/pile|douze heures|une heures|midi et demie|undefined/)
+  }
+  const ids=['01:30','11:45','12:30','02:15','08:00'].map(c=>rows.findIndex(r=>r.clock===c))
+  assert.ok(ids.every(i=>i!==-1))
+  const options=withPractice(face.options,face,{key:pool.key,ids})
+  const batch={...face,options,vocabularyBatch:{offset:0,length:3,total:5}}
+  const student=render(batch),answer=render(batch,true)
+  assert.equal((student.match(/<svg /g)||[]).length,4)
+  assert.equal((student.match(/class="fle-line"/g)||[]).length,6)
+  assert.match(student,/rotate\(45 60 60\)/)
+  assert.doesNotMatch(student,/une heure et demie|midi moins le quart|midi et demi/)
+  assert.match(answer,/une heure et demie/)
+  assert.match(answer,/midi moins le quart/)
+  assert.match(answer,/midi et demi/)
+  const next=render({...batch,vocabularyBatch:{offset:3,length:2,total:5}},true)
+  assert.equal((next.match(/<svg /g)||[]).length,2)
+  assert.match(next,/deux heures et quart/)
+  assert.match(next,/huit heures\./)
+  assert.doesNotMatch(next,/Exemple|midi et demi/)
+})
+
+test('A1.4 · une fiche de théorie, six exercices et cinquante situations ciblées par sous-thème',()=>{
+  const {situationBank} = get('fle/grammaire/banks')
+  const {notions} = get('fle/theorie')
+  const {dossierPages} = get('fle/dossier/worksheet')
+  const {plan} = get('fle/dossier/parcours')
+  for(const unit of ['dateInvitation','mois','saisons','heureInvitation']){
+    assert.equal(notions(unit).length,1,unit)
+    const pages=dossierPages(block,lesson,unit).map(p=>p.fleDossier)
+    const intro=pages.filter(p=>p.part==='grammaire')
+    assert.equal(intro.length,1,unit)
+    assert.equal(intro[0].grammarRevision,3)
+    assert.equal(intro[0].step.session.tasks[0].id,4)
+    const ids=[4,6,7,8,11,16]
+    const exercises=plan(lesson,unit,{part:'grammaire',grammarRevision:3,training:{subject:'grammaire',ids}})
+    assert.deepEqual(exercises.flatMap(s=>s.session.tasks.map(t=>t.id)).sort((a,b)=>a-b),ids)
+    const {cases}=situationBank(unit,3)
+    assert.equal(cases.length,50)
+    assert.equal(new Set(cases.map(c=>c.full)).size,50)
+    for(const {hint,answer,full} of cases){
+      if(unit==='dateInvitation'){
+        const [context,when]=hint.split(' · ')
+        assert.equal(answer,context==='Cette semaine'?when:'le '+when)
+      }else if(unit==='mois'){
+        assert.equal(answer,hint==='Mois seul'?'en':'le')
+        assert.match(full,answer==='le'?/ le (?:1er|\d+) [a-zéû]+\.$/:/ en [a-zéû]+\.$/)
+      }else if(unit==='saisons'){
+        assert.match(full,/ (?:au printemps|en (?:été|automne|hiver)|à (?:Pâques|Noël|la Saint-Valentin|Halloween))\.$/)
+      }else{
+        assert.equal(answer,hint==='Maintenant'?'Il est':'à')
+        assert.doesNotMatch(full,/cadran|aiguille/)
+      }
+    }
+    if(unit==='heureInvitation') assert.equal(cases.filter(c=>c.answer==='Il est').length,25)
+  }
+})

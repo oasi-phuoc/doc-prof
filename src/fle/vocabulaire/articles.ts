@@ -22,7 +22,7 @@ const fixed = new Set([
   'la fièvre', 'la nausée', 'la crème solaire', 'la douane', 'la sécurité', 'le tennis',
   'l’escalade', 'le yoga', 'le football', 'le judo', 'le patinage', 'la peinture',
   'la monnaie', 'le fromage', 'la lecture', 'la couture', 'le jardinage', 'le tricot',
-  'l’heure pile', 'la fête nationale suisse', 'la désalpe', 'le carnaval',
+  'l’heure', 'l’heure pile', 'la fête nationale suisse', 'la désalpe', 'le carnaval',
   'le bricolage', 'la photographie', 'le bois', 'le miel', 'le cyclisme', 'le hockey',
   'la gymnastique', 'la boxe', 'la grêle', 'le givre', 'le basketball', 'le rugby',
   'le karaté', 'le raisin', 'la colle', 'le papier', 'la poste',

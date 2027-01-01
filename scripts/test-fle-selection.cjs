@@ -8,7 +8,7 @@ const {unitFor,wordBank} = get('fle/dossier/parcours')
 const {supports} = get('fle/co/banque')
 const {listeningOrder,documentsFor} = get('fle/co/media')
 const {writtenChoices} = get('fle/documents')
-const shortLists = {etatCivil:12,portrait:12,dateInvitation:11,mois:12,saisons:12,heureInvitation:12}
+const shortLists = {etatCivil:12,dateInvitation:13,mois:12,saisons:12,heureInvitation:12}
 const {programme} = get('fle/b1/programme')
 const {writingBank} = get('fle/ecriture/bank')
 const {readingBank,readingFormats} = get('fle/lectures/bank')
@@ -205,7 +205,7 @@ const {vocabulary} = get('fle/dossier/parcours')
 const {identityStories} = get('fle/entrainement/textes-identite')
 const {editDossier} = get('fle/dossier/worksheet')
 
-for (const [level,count,wordsCount] of [['a1',84,1273],['a2',55,830]]) test(level.toUpperCase()+' · lexique, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
+for (const [level,count,wordsCount] of [['a1',84,1288],['a2',55,830]]) test(level.toUpperCase()+' · lexique, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
   let n=0
   const checked = new Set()
   for (const [topic,units] of Object.entries(subthemes)) if(topic.startsWith('fle-'+level+'-')) for (const unit of units) {
@@ -225,6 +225,10 @@ for (const [level,count,wordsCount] of [['a1',84,1273],['a2',55,830]]) test(leve
     } else if(unit==='a1-l02'){
       assert.deepEqual(grammar.map(i=>i.id),['grammaire-6'])
       assert.equal(menu.items.filter(i=>i.options?.possessive).length,20)
+    } else if (situationBanks.get(unit)?.revision===3) {
+      assert.equal(new Set(grammar.map(i=>i.stage)).size,5,unit)
+      assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[4,6,7,8,11,16],unit)
+      assert.ok(grammar.every(i=>i.options.grammarRevision===3),unit)
     } else {
       assert.equal(new Set(grammar.map(i=>i.stage)).size,unit==='identite'?1:10,unit)
       assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),unit==='identite'?[2,4,1,3,7]:Array.from({length:16},(_,i)=>i+1),unit)
@@ -242,7 +246,7 @@ for (const [level,count,wordsCount] of [['a1',84,1273],['a2',55,830]]) test(leve
     assert.deepEqual(ids,[5,3,17,7,9,11,21,22,27,28,29,33,34,31,32,49,36,38,48,40,50]
       .filter(id=>a1Batches(cards,id).length && !(unit==='metiers'&&[27,28,29,31,32,33,34].includes(id))),unit)
     for(const [id,amount] of [[5,15],[3,15],[17,6],[7,10],[9,12],[11,10],[21,6],[22,6],[48,10],[36,10],[38,7],[40,4]]) {
-      const available=unit==='portrait' && id===17 ? 3 : unit==='dateInvitation' && [21,22].includes(id) ? 5 : cards.length
+      const available=unit==='portrait' && id===17 ? 5 : unit==='dateInvitation' && id===40 ? 3 : cards.length
       assert.equal(a1Batches(cards,id).flat().length,Math.min(amount,available),unit+' · '+id)
     }
     for (const [left,right] of [[21,22],[27,28],[31,32],[33,34],[48,40]]) {
@@ -553,7 +557,7 @@ test('A1 et A2 · le dossier proposé commence par les objectifs puis les cartes
     assert.ok(words.every(w=>w.image),unit)
     assert.ok(items.every(item=>item.category==='Communication' || unitFor(item.supplement ? dossierActivity(topic,item.id) : item.type)===unit),unit)
     const contexts = items.filter(item=>item.options?.context)
-    if(unit==='a1-l02'||unit==='parente')assert.equal(contexts.length,0)
+    if(unit==='a1-l02'||unit==='parente'||situationBanks.get(unit)?.revision===3)assert.equal(contexts.length,0,unit)
     else assert.ok(contexts.length && contexts.every(item=>!initial.has(item.id)),unit)
     const grammar = items.filter(item=>item.options?.part==='grammaire' && !item.options.context)
     assert.equal(initial.has('grammaire-17'),false)
@@ -1119,15 +1123,15 @@ test('FLE · conserver le support, les éditions et les réponses des questions 
   assert.equal(audio.tcf.questions.length,3)
 })
 
-test('La description · ordre, images, sélection indépendante des sept notions',()=>{
+test('La description · une seule fiche par sous-thème et accès aux notions archivées',()=>{
   const topic='fle-a1-l21'
   const {notions}=get('fle/theorie/index')
   const {dossierSteps}=get('fle/dossier/worksheet')
   const {existsSync}=require('node:fs')
   const expected={
-    descriptionLieu:['identifier','presence','situer'],
-    portrait:['apparence','cheveux'],
-    caractere:['qualite','accord-qualite'],
+    descriptionLieu:['nommer-ou-decrire'],
+    portrait:['accord-physique'],
+    caractere:['accord-caractere'],
   }
   assert.deepEqual(subthemes[topic],Object.keys(expected))
   assert.deepEqual([...new Set(fleTypes.filter(t=>t.topic===topic).map(unitFor))].filter(id=>id in expected),Object.keys(expected))
@@ -1143,6 +1147,21 @@ test('La description · ordre, images, sélection indépendante des sept notions
       assert.equal(sheet.notion,item.options.notion)
     }
     for(const page of notions(unit)) assert.ok(existsSync(root+'/public'+page.image+'.webp'),page.image)
+    for(const page of get('fle/theorie/description').description[unit]){
+      assert.equal(notions(unit,page.id).find(d=>d.id===page.id),page)
+      const old=dossierSteps(activity.lesson,unit,{part:'theorie',notion:page.id})
+      assert.deepEqual(old.map(s=>s.notion),[page.id])
+    }
+    const [notion]=notions(unit)
+    const texte=JSON.stringify(notion)
+    if(unit==='descriptionLieu')assert.doesNotMatch(texte,/il est|elle est|ce sont|ils sont|elles sont/i)
+    if(unit==='portrait') {
+      assert.match(texte,/Être \+ adjectif/)
+      assert.match(texte,/avoir \+ nom \+ adjectif/)
+      assert.match(texte,/cheveux/)
+      assert.match(texte,/yeux/)
+    }
+    if(unit==='caractere') assert.doesNotMatch(texte,/patience|de la gentillesse/i)
     const words=vocabulary(activity.lesson,unit)
     for(const w of words) assert.ok(existsSync(root+'/public'+w.image),w.image)
     if(unit==='descriptionLieu') {

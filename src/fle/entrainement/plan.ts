@@ -1,3 +1,4 @@
+import { atelierGrammaire } from '../grammaire/ateliers'
 import { a1Plan } from './progression'
 import type { Step, Word } from '../dossier/parcours'
 import { catalogue, selection, type Training, type Session } from './catalogue'
@@ -62,7 +63,7 @@ export function batches(all: Card[], id: number, quantity?:number) {
 
 export const identityOrder=[2,4,1,3,7]
 
-export function trainingPlan(words: Word[], training: Training, unit?:string): Step[] {
+export function trainingPlan(words: Word[], training: Training, unit?:string, revision?:number): Step[] {
   if (training.subject==='vocabulaire' && training.ids?.includes(18)) {
     const ids = training.ids.filter(id=>id!==18)
     training = {...training,ids:ids.length ? ids : [17]}
@@ -70,8 +71,9 @@ export function trainingPlan(words: Word[], training: Training, unit?:string): S
   if (training.sequence) return a1Plan(words, training)
   const part = training.subject
   const cards = part === 'vocabulaire' ? words.filter(w => w.word.trim()).map(describe) : []
+  const cible=part==='grammaire' && revision===3 && unit
   const stages = catalogue(part).map(({titles}) => titles.filter(({id}) =>
-    part!=='grammaire' || unit!=='identite' || identityOrder.includes(id)).map(({id}) => ({
+    cible ? atelierGrammaire(cible,id,3) : part!=='grammaire' || unit!=='identite' || identityOrder.includes(id)).map(({id}) => ({
     id, count: part === 'grammaire' ? 1 : Number(batches(cards,id,training.quantity).length>0),
   })).filter(t => t.count))
   const ids = selection(training, stages.flat().map(t => t.id))
@@ -85,7 +87,7 @@ export function trainingPlan(words: Word[], training: Training, unit?:string): S
         // ni une dictée et sa liste de mots. La remise en ordre demande
         // à elle seule une feuille entière avec les sept phrases par défaut.
         const fullPage = unit && ['a1-l02','parente','etatCivil','salsaA2','a2-l07','orientationA2','a2-l20'].includes(unit)
-        const separate = (part==='grammaire' && (unit==='identite' || tasks[i].id===6 ||
+        const separate = (part==='grammaire' && (cible || unit==='identite' || tasks[i].id===6 ||
           fullPage && [3,8,13].includes(tasks[i].id))) ||
           (part === 'vocabulaire' && [31,32,33,34,43,44,45,48].includes(tasks[i].id))
         const length = separate ? 1 : 2

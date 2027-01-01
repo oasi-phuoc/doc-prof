@@ -1,0 +1,62 @@
+import type { Notion } from './model'
+
+const dessins='/lib/images/grammaire/fle/temps/'
+const calendrier='/lib/images/vocabulaire/temps-calendrier/'
+
+export const temps:Record<string,Notion[]> = {
+  dateInvitation:[{
+    id:'jour-habitude-date',title:'Lundi ou le lundi ?',
+    image:calendrier+'calendrier',alt:'Un calendrier.',
+    scene:['Le cours a lieu quel jour ?','[Le lundi], chaque semaine.','Et cette semaine ?','Cette semaine, le cours a lieu [mardi].'],
+    rule:'Pour un jour de cette semaine, je dis [lundi]. Pour une habitude, je dis [le lundi].',
+    head:['Je regarde le calendrier','Je précise le jour'],
+    rows:[['Une seule fois','Je viens [jeudi].'],['Chaque semaine','Je viens [le jeudi].'],
+      ['Un jour avec son numéro','Je viens [le jeudi 6].'],['Le premier jour du mois','Je viens [le jeudi 1er].']],
+    change:'Je compare deux semaines',why:'Regardez si l’activité se répète ou si la date est précisée.',
+    pairs:[['Cette semaine, je nage [samedi].','Chaque semaine, je nage [le samedi].'],
+      ['Le car part [mardi].','Le car part [le mardi 12].']],
+    remember:'Je mets aussi [le] devant une date précise, même si l’activité a lieu une seule fois.',
+  }],
+  mois:[{
+    id:'mois-date',title:'En mai ou le 12 mai ?',
+    image:dessins+'mois-5',alt:'Le mois de mai.',
+    scene:['Tu pars quand ?','[En mai].','Quel jour exactement ?','[Le 12 mai].'],
+    rule:'J’utilise [en] devant un mois seul. J’utilise [le] devant le jour suivi du mois.',
+    head:['Je connais le mois','Je connais la date'],
+    rows:[['La classe ouvre [en août].','La classe ouvre [le 19 août].'],
+      ['Je pars [en avril].','Je pars [le 2 avril].'],
+      ['On se voit [en juin].','On se voit [le 1er juin].']],
+    change:'J’ajoute ou je retire le jour',why:'Le nom du mois commence par une lettre minuscule.',
+    pairs:[['Le stage finit [en mars].','Le stage finit [le 28 mars].'],
+      ['Je reviens [le 10 octobre].','Je reviens [en octobre].']],
+    remember:'Pour le premier jour du mois, j’écris [le 1er mai]. Je lis « le premier mai ».',
+  }],
+  saisons:[{
+    id:'prepositions-temporelles',title:'Les prépositions temporelles',
+    image:calendrier+'printemps',alt:'Le printemps.',
+    scene:['Quand est-ce que le jardin ouvre ?','[Au printemps].','Et quand ferme-t-il ?','[En automne].'],
+    rule:'Pour situer une activité dans l’année, je dis [au printemps] et [en] devant les trois autres saisons.',
+    head:['La saison','Quand ?'],
+    rows:[['Le printemps','Les oiseaux reviennent [au printemps].'],['L’été','On nage [en été].'],
+      ['L’automne','Les feuilles tombent [en automne].'],['L’hiver','La neige arrive [en hiver].']],
+    change:'Je précise le moment avec une fête',why:'Avec certaines fêtes, on emploie [à]. Je garde l’article de la Saint-Valentin.',
+    pairs:[['On se retrouve [en hiver].','On se retrouve [à Noël].'],
+      ['Je prépare une carte [en hiver].','Je prépare une carte [à la Saint-Valentin].']],
+    remember:'Je dis [au printemps], [en été], [en automne], [en hiver]. Je dis aussi [à Noël] et [à Pâques].',
+  }],
+  heureInvitation:[{
+    id:'instant-horaire',title:'Il est huit heures ou à huit heures ?',
+    image:dessins+'pile',alt:'Il est quatre heures.',
+    scene:['[Il est] quatre heures.','Le cours commence [à] quatre heures et quart.'],
+    rule:'Pour dire l’heure qu’il est maintenant, je commence par [il est]. Pour situer une action, je place [à] devant l’heure.',
+    head:['L’heure maintenant','L’heure d’une action'],
+    rows:[['[Il est] une heure.','Le bus part [à] une heure.'],
+      ['[Il est] trois heures et demie.','Le cours finit [à] trois heures et demie.'],
+      ['[Il est] midi.','Nous mangeons [à] midi.'],
+      ['[Il est] minuit.','La fête finit [à] minuit.']],
+    change:'Je garde la même heure',why:'Pour indiquer un horaire, je précise ce qui se passe.',
+    pairs:[['[Il est] sept heures et quart.','La boulangerie ouvre [à] sept heures et quart.'],
+      ['Le car passe [à] neuf heures.','[Il est] neuf heures.']],
+    remember:'[Il est] + heure pour maintenant. Une action + [à] + heure pour un horaire.',
+  }],
+}

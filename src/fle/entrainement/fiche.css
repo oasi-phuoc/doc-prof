@@ -87,3 +87,8 @@
 .fle-training .ft-reception { border:.3mm solid var(--fle-ink); border-radius:1mm; }
 .fle-training .ft-reception > div:first-child { background:color-mix(in srgb,var(--fle-ink) 7%,white); padding:1mm; }
 .fle-training :is(.ft-paiement,.ft-reception,.ft-pair) .fle-line { height:auto; min-height:var(--fle-writing-space,11mm); }
+
+/* La grille assure déjà l’écart entre les questions du nouvel atelier. */
+.fle-training .ft-guichet[data-serie="description-temps"] :is(.ft-pair,.ft-reception) {
+  margin:0; padding:2mm 3mm; gap:1.5mm; break-inside:avoid;
+}

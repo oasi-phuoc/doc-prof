@@ -162,5 +162,5 @@
 .fd-clock-guide section { display:flex; gap:2mm; align-items:center; border-bottom:.25mm solid #b7c5ce; padding-block:2mm; break-inside:avoid; }
 .fle-activity .fd-clock-guide section img { width:23mm; height:23mm; flex:none; }
 .fle-activity .fd-clock-guide section p { font-size:10.5pt; line-height:1.25; margin:1mm 0 0; }
-.fle-dossier[data-unit="caractere"] .fd-compact img { height:25mm; }
+.fle-dossier:is([data-unit="caractere"],[data-unit="portrait"]) .fd-compact img { height:25mm; }
 .fle-dossier[data-unit="salutations"] .fd-text { white-space:pre-line; }

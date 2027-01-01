@@ -3,7 +3,7 @@ import { months, timeThemes } from './temps'
 import { localDocuments, localMissions } from '../voix-provisoires'
 import titles from '../dossier/titres-ecoutes.json'
 import banks from '../dossier/banques.json'
-import { appearance, previousAppearance, character, positions } from './description'
+import { appearance, extraAppearance, previousAppearance, character, extraCharacter, positions } from './description'
 import { annonce, annoncesVocabulaire, blocsCO, consignesCO } from './annonces'
 import { greetingUnit, greetingWords } from '../salutations'
 import { audioMot, libelleAudio } from './voix'
@@ -32,31 +32,38 @@ addWords('descriptionLieu',positions,{
   'au-dessous de':'G', devant:'H', derrière:'I', entre:'J', 'à côté de':'K',
   'en haut':'L', 'en bas':'M', ici:'N', 'là-bas':'O',
 })
-addWords('portrait',appearance,{'gros':'V','âgé':'W','courts':'X','longs':'Y','blonds':'Z','bruns':'a'})
+addWords('portrait',[...appearance,...extraAppearance],{
+  gros:'V',âgé:'W',courts:'X',longs:'Y',blonds:'Z',bruns:'a',
+  bouclés:'b',frisés:'c',fort:'d',élégant:'e',châtains:'f',noirs:'g',blancs:'h',bleus:'i',sportif:'j',
+})
 addWords('portrait',previousAppearance,{
   mince:'P', 'les cheveux courts':'Q', 'les cheveux longs':'R', 'les cheveux bouclés':'S',
   'les cheveux frisés':'T', roux:'U',
 })
-addWords('caractere',character,{
+addWords('caractere',[...character,...extraCharacter],{
   patient:'A', impatient:'B', calme:'C', timide:'D', gentil:'E', poli:'F', impoli:'G',
   méchant:'H', doux:'I', nerveux:'J', paresseux:'K', travailleur:'L', joyeux:'M',
   souriant:'N', extraverti:'P',
+  généreux:'Q', serviable:'R', bavard:'S', curieux:'T', attentif:'U',
 })
 // Le code O reste réservé au QR des anciennes fiches.
 addWords('caractere',[{word:'de la patience'}],{'de la patience':'O'})
 addWords('mois',months,Object.fromEntries(months.map((m,i)=>[m.word,String.fromCharCode(65+i)])))
 // Les quinze anciens codes A–O restent attribués aux premières fiches.
+addWords('saisons',[{word:'la désalpe'},{word:'la Saint-Nicolas'}],{'la désalpe':'R','la Saint-Nicolas':'S'})
 addWords('saisons',timeThemes.saisons.cards,{
-  'le carnaval':'P','la fête nationale suisse':'Q','la désalpe':'R','la Saint-Nicolas':'S',
+  'le carnaval':'P','la fête nationale suisse':'Q',Halloween:'T','la Saint-Valentin':'U',
+  'la Toussaint':'V','la Pentecôte':'W',
 })
+addWords('heureInvitation',[{word:'l’heure pile'}],{'l’heure pile':'S'})
 addWords('heureInvitation',timeThemes.heureInvitation.cards,{
-  'le cadran':'P','la petite aiguille':'Q','la grande aiguille':'R','l’heure pile':'S',
+  'le cadran':'P','la petite aiguille':'Q','la grande aiguille':'R','l’heure':'b',
   'un quart d’heure':'T','une demi-heure':'U','trois quarts d’heure':'V','et quart':'W',
   'et demie':'X','moins le quart':'Y','midi':'Z','minuit':'a',
 })
 export const additionalTitles = new Map([
   [greetingUnit,'Les salutations'],
-  ['mois','Les mois'],['dateInvitation','Les jours'],
+  ['mois','Les mois'],['dateInvitation',timeThemes.dateInvitation.title],
   ['descriptionLieu','La description du lieu'], ['portrait','La description physique'], ['caractere','Le caractère'],
 ])
 

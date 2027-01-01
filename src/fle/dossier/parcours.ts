@@ -1,8 +1,9 @@
+import { clockTitles, type ClockReading } from '../vocabulaire/cadrans'
 import { formats as possessiveFormats, type Possessive } from '../grammaire/possessifs'
 import { accordMenu, accordTitle, type AccordMode } from '../grammaire/accords-a1'
 import { contextTitle } from '../grammaire/contextes'
 import { notions } from '../theorie'
-import { appearance, character, feminine, positions } from '../vocabulaire/description'
+import { appearance, extraAppearance, character, extraCharacter, feminine, positions } from '../vocabulaire/description'
 import { verbLabel, type EtreFormat } from '../grammaire/etre'
 import { titles } from '../fide/catalogue'
 import { greetingExercise, greetingPages, type GreetingPage, greetingTopic, greetingUnit, greetingWords } from '../salutations'
@@ -44,13 +45,14 @@ export type Options = {
   pronoun?:PronounMode
   possessive?:Possessive
   treeReading?:TreeReading
+  clockReading?:ClockReading
   familyIndex?:number
   context?: string
   notion?: string
   fide?: import('../fide/catalogue').Parcours
   fideTwist?:number
   fideSupport?:import('../fide/parcours').Accompagnement
-  grammarRevision?: 1 | 2
+  grammarRevision?: 1|2|3
   greeting?: GreetingPage
   // Clé historique des quatre formats de conjugaison. Le sous-thème détermine le verbe.
   etre?: EtreFormat
@@ -86,6 +88,7 @@ export function stepTitle(step: Step & {options?:Options,unit?:string}) {
   if (step.options?.familyMode) return familyModes[step.options.familyMode][1]
   if (step.options?.pronoun) return pronounModes[step.options.pronoun][0]
   if (step.options?.possessive) return possessiveFormats[step.options.possessive][0]
+  if (step.options?.clockReading) return clockTitles[step.options.clockReading]
   if (step.options?.treeReading) return treeTitles[step.options.treeReading]
   if (step.part==='grammaire' && step.unit && step.options?.grammarNotion) {
     const title=notionFor(step.unit,step.options.grammarNotion)?.[1]
@@ -227,15 +230,6 @@ function coreWords(lesson: Course, unit: string): Word[] {
   const bank = lessonBank('fle-' + lesson.id, unit === 'nationalites' || unit === 'metiers' ? unit : undefined)!
   if (unit === 'metiers') return vocabularyBanks.metiers.slice(0,6)
   if (unit === 'nationalites') return wordBank(lesson,unit).slice(0,6)
-  if (unit === 'portrait') return [
-    { word:'les cheveux', image:'/lib/images/vocabulaire/corps/cheveux.webp', audio:'/lib/audio/vocabulaire/objets/cheveux.mp3' },
-    { word:'les yeux', image:'/lib/images/vocabulaire/corps/yeux.webp', audio:'/lib/audio/vocabulaire/objets/yeux.mp3' },
-    { word:'l’épaule', image:'/lib/images/vocabulaire/corps/épaule.webp', audio:'/lib/audio/vocabulaire/sante/epaule.mp3' },
-    ...['barbe','moustache','chignon'].map(name => ({
-      word: (name === 'chignon' ? 'le ' : 'la ') + name, image: '/lib/images/vocabulaire/corps/' + name + '.webp',
-      audio:'/lib/audio/vocabulaire/corps/' + name + '.mp3',
-    })),
-  ]
   if (unit === 'etatCivil') return statuses.map(([id, word, voice, note], i) => ({
     word, note,
     // Léo parle d’Ana, Rosa de Jean. Les indices précisent la situation de chacun.
@@ -278,8 +272,9 @@ export function babyOnTree(unit:string, words?:Word[]) {
 
 // Toutes les cartes restent proposées dans l’éditeur, même celles qui sont facultatives.
 export function wordBank(lesson: Course, unit: string): Word[] {
-  const cards = unit==='descriptionLieu' ? positions : unit==='caractere' ? character.map(c=>({...c,feminine:feminine[c.word]})) :
-    unit==='portrait' ? [...appearance,...banks.portrait.filter(c=>['la barbe','la moustache'].includes(c.word))] :
+  const cards = unit==='descriptionLieu' ? positions : unit==='caractere' || unit==='portrait' ?
+    (unit==='portrait' ? [...appearance,...extraAppearance] : [...character,...extraCharacter])
+      .map(card=>({...card,feminine:feminine[card.word]})) :
     ['dateInvitation','mois','saisons','heureInvitation'].includes(unit) ? themeFor(unit)!.cards :
     banks[unit] ?? coreWords(lesson,unit)
   const pool = unit === 'nationalites' ? [
@@ -291,7 +286,7 @@ export function wordBank(lesson: Course, unit: string): Word[] {
 
 export function vocabulary(lesson: Course, unit: string): Word[] {
   const bank = wordBank(lesson,unit)
-  return bank.filter(card=>!card.optional).slice(0,unit==='portrait'?12:wordsPerPage)
+  return bank.filter(card=>!card.optional).slice(0,wordsPerPage)
 }
 
 export function resizeWords(words: Word[], pool: Word[], count: number) {
@@ -304,8 +299,8 @@ export function plan(lesson: Course, unit: string, options: Options): Step[] {
   const defaults = vocabulary(lesson, unit)
   const words = options.words?.length ? options.words : defaults
   if (options.familyMode || options.pronoun) return [{part:'grammaire',index:0,count:1}]
-  if (options.treeReading) return [{part:'vocabulaire',index:0,count:1}]
-  if (options.training && (unit === greetingUnit || objectives.has(unit) || options.training.sequence)) return trainingPlan(words, options.training, unit)
+  if (options.treeReading || options.clockReading) return [{part:'vocabulaire',index:0,count:1}]
+  if (options.training && (unit === greetingUnit || objectives.has(unit) || options.training.sequence)) return trainingPlan(words, options.training, unit, options.grammarRevision)
   const pages = Math.ceil(words.length / (options.view==='explanation' ? definitionsPerPage : wordsPerPage))
   const complete = coreWords(lesson,unit).every(item => words.some(w => w.word === item.word))
   const practice = !!chapter(unit)

@@ -89,7 +89,7 @@ export function fleExerciseChoices(menu:FleMenu) {
     : menu.items
   const items = available.filter(item=>item.category!=='Mise en situation' || item.options?.fide)
   const review = items.find(item=>item.id==='vocabulaire-50')
-  const vocabulary = items.filter(item=>item.options?.view==='lexique' || item.explanation || item.options?.treeReading ||
+  const vocabulary = items.filter(item=>item.options?.view==='lexique' || item.explanation || item.options?.treeReading || item.options?.clockReading ||
     (item.options?.training?.sequence && item!==review))
   const initial = new Set<string>()
   if (objectives) {
@@ -140,7 +140,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
       patch.fleDossier.draw=patch.fleDossier.possessive==='tableau'?0:randomSeed()
       patch.fleDossier.practiceQuantity=quantity
     }
-    if (patch.fleDossier?.treeReading) {
+    if (patch.fleDossier?.treeReading || patch.fleDossier?.clockReading) {
       patch.fleDossier.draw=randomSeed()
       patch.fleDossier.practiceQuantity=quantity
     }
@@ -197,7 +197,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     // Un onglet par activité, avec toutes ses feuilles et un tirage commun.
     if (options.part==='theorie' && (menu.unit==='a1-l02' || menu.unit==='nationalites' || menu.unit==='metiers'))
       return [{...config,fleDossier:options}]
-    if (options.possessive || options.familyMode || options.pronoun || options.treeReading || options.context || options.accordA1 || options.origin || options.etre || options.greeting || options.fide || training?.subject==='vocabulaire' || options.view==='explanation' || options.view==='lexique')
+    if (options.possessive || options.familyMode || options.pronoun || options.treeReading || options.clockReading || options.context || options.accordA1 || options.origin || options.etre || options.greeting || options.fide || training?.subject==='vocabulaire' || options.view==='explanation' || options.view==='lexique')
       return [{...config,fleDossier:options}]
     return dossierSteps(activity.lesson,unitFor(activity),options).filter(step=>!step.cardSide).map(step=>({
       ...config, fleDossier:{...options,step},

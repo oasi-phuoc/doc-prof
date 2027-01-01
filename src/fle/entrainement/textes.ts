@@ -3,10 +3,12 @@ import { createRng, shuffle } from '@/math/rng'
 import { describe, type Card } from './lexique'
 import { contextes } from '../scenarios/contextes'
 import { familyStory } from './textes-famille'
-import { identityStories } from './textes-identite'
+import { identityStories, storyWithGaps } from './textes-identite'
+import descriptionTexts from './textes-description.json'
 import { familyWords } from './famille'
 import examples from './exemples-a1.json'
 import targeted from './exemples-temps.json'
+import descriptions from './exemples-description.json'
 import complements from './complements.json'
 import examplesA2 from './exemples-a2.json'
 
@@ -17,29 +19,13 @@ for (const [word,phrases] of Object.entries(examplesA2)) {
 for (const [word, phrases] of Object.entries(complements)) {
   if (phrases.length > 2 && !alternatives.has(word)) alternatives.set(word, phrases.slice(2))
 }
-const descriptionPhrases:Record<string,string[]>={
-  'à gauche de':['La porte est ~ la fenêtre.','Assieds-toi ~ Lina.','Le café est ~ la poste.','Sa photo est ~ mon nom.'],
-  'à droite de':['La lampe est ~ mon lit.','Paul marche ~ Nora.','La clé est ~ la tasse.','Je travaille ~ Léa.'],
-  'dans':['Je range le sac ~ le coffre.','Le lait est ~ le frigo.','Sami entre ~ le bus.','Mes clés sont ~ ma poche.'],
-  'sur':['Il pose son verre ~ la table.','Le chat dort ~ le lit.','Ma veste est ~ la chaise.','Tu écris ~ la feuille.'],
-  'sous':['Le chien dort ~ le banc.','Je cherche ~ la table.','La balle roule ~ le lit.','Il attend ~ un arbre.'],
-  'au-dessus de':['Le miroir est ~ la table.','Un avion passe ~ la ville.','La lampe est ~ mon bureau.','Le titre est ~ la photo.'],
-  'au-dessous de':['Le nom est ~ la photo.','La date est ~ ma signature.','La ligne est ~ mon nom.','Le magasin est ~ mon appartement.'],
-  devant:['Nora attend ~ la gare.','Je suis ~ la porte.','Mon bus passe ~ la poste.','Tu marches ~ moi.'],
-  derrière:['La cour est ~ la maison.','Le chat dort ~ le rideau.','Il arrive ~ moi.','Je regarde ~ la porte.'],
-  entre:['Je marche ~ mes amis.','Le parc est ~ deux rues.','La clé tombe ~ les sièges.','Lina est ~ Paul et Noé.'],
-  'à côté de':['Elle habite ~ la gare.','Il marche ~ son frère.','Le banc est ~ la fontaine.','Mon sac est ~ la porte.'],
-  'en haut':['Je dors ~.','Le titre est ~.','Tu signes ~.','Sa chambre est ~.'],
-  'en bas':['Je reste ~.','Le bureau est ~.','Tu écris ~.','Il attend ~.'],
-  ici:['Je travaille ~.','Tu habites ~ ?','Lina est ~.','Pose ton sac ~.'],
-  'là-bas':['Je vais ~.','Regarde ~.','Mon frère travaille ~.','Le marché est ~.'],
-}
-for(const w of ['mince','doux','souriant']) descriptionPhrases[w]=['Mon ami est ~.','Il est très ~.','Son frère est ~.','Cet homme est ~.']
+// Les anciens lexiques imprimés utilisaient la locution entière.
+const descriptionPhrases:Record<string,string[]>={}
 for(const w of ['courts','longs','bouclés','frisés']) descriptionPhrases['les cheveux '+w]=['Il a ~.','Tu as ~ ?','Elle a ~.','Nous avons ~.']
 
 // Une carte littérale peut inclure son article, par exemple « les cheveux ».
 // Choisir le contexte du sous-thème avant d’appliquer les règles générales.
-const themed=new Map(Object.entries(targeted))
+const themed=new Map(Object.entries({ ...targeted, ...descriptions }))
 export function phrases(c:Card):string[] {
   if (familyWords.has(c.word) && c.phrase) return [c.phrase,...(alternatives.get(c.word) ?? [])]
   const examples=themed.get(c.word)
@@ -102,16 +88,26 @@ function classroom(unit:string,cards:Card[],seed:number,variant:number,quantity:
   return {title,opening,transition,ending,lines}
 }
 
+const descriptionStories=new Map(Object.entries(descriptionTexts))
+function thematicStory(unit:string,cards:Card[],variant:number,seed:number,quantity:number) {
+  if(unit==='identite') return identityStories(cards,variant,seed,quantity)
+  const story=descriptionStories.get(unit)?.[variant]
+  if(story) {
+    const [title,body,ending]=story
+    return storyWithGaps([title,'',body,ending],cards,seed,quantity)
+  }
+  return familyStory(unit,cards,variant,seed,quantity,example)
+}
+
 // Lorsqu’une sélection personnalisée ne couvre pas un récit, le sélecteur
 // doit annoncer le titre du texte de remplacement réellement imprimé.
 export function clozeTitles(unit:string,cards:Card[]) {
-  return frames.map(([title],i)=>unit==='identite' ? identityStories(cards,i,0)?.title ?? title : familyStory(unit,cards,i,0,8,example)?.title ?? title)
+  return frames.map(([title],i)=>thematicStory(unit,cards,i,0,8)?.title ?? title)
 }
 
 export function cloze(unit:string,cards:Card[],seed:number,choice?:number,quantity=8) {
   const variant = choice != null && frames[choice] ? choice : seed%frames.length
-  const story = (unit==='identite' && identityStories(cards,variant,seed,quantity)) ||
-    familyStory(unit,cards,variant,seed,quantity,example) || classroom(unit,cards,seed,variant,quantity)
+  const story = thematicStory(unit,cards,variant,seed,quantity) || classroom(unit,cards,seed,variant,quantity)
   const {title,opening,transition,ending,lines} = story
   const gaps = lines.map(({phrase,card},index)=>{
     const [before,after] = phrase.split('~')

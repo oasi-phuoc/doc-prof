@@ -1,0 +1,5 @@
+.fd-clock-exercise { display:flex; flex-direction:column; gap:var(--fle-question-padding,25px); }
+.fd-clock-exercise .fd-clock-row { display:grid; grid-template-columns:26mm 1fr; gap:5mm; align-items:center; break-inside:avoid; }
+.fd-clock-row .fd-reading-clock { width:26mm; height:26mm; }
+.fd-clock-row.fd-clock-model { background:var(--fd-soft); border-radius:3mm; padding:2mm; }
+.fd-clock-exercise .fle-line { height:auto; min-height:var(--fle-writing-space,10mm); }

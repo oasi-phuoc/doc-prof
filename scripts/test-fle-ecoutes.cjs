@@ -98,7 +98,7 @@ for (const activity of fleTypes) {
     }
     for(const path of [...pictures,...tracks])assert.ok(existsSync(root+'/public'+path),path)
   }
-  const counts={portrait:12,caractere:15,dateInvitation:11,mois:12,saisons:12,heureInvitation:12}
+  const counts={portrait:15,caractere:15,dateInvitation:13,mois:12,saisons:12,heureInvitation:12}
   if(counts[unit]){
     const words=vocabulary(activity.lesson,unit)
     assert.equal(words.length,counts[unit],unit)

@@ -402,6 +402,7 @@ export function Reglages({ lesson, unit, options, update, peer, picker }: {
       {Array.from({length:max},(_,i)=><option key={i} value={i+1}>{i+1}</option>)}
     </SelectBox></div>
   }
+  if (options.clockReading) return null
   if (options.treeReading) return <ContentFields>
     <div className="fd-editor"><SelectBox label="Arbre généalogique" value={String(options.familyIndex ?? 0)}
       onChange={v=>update({...options,familyIndex:Number(v),practice:undefined})}>

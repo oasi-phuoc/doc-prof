@@ -26,7 +26,7 @@ export const previousFlePracticeBanks = [...data, ...additionalPractice].map<Gra
 })
 
 // Les fiches existantes gardent leurs positions et leurs réponses de révision 1.
-function practiceBank(bank:GrammarBank, revision?:1|2): GrammarBank {
+function practiceBank(bank:GrammarBank, revision?:1|2|3): GrammarBank {
   if (bank.level !== 'A1' && bank.level !== 'A2') return bank
   const sheet = bank.activityId.split('-curriculum-fle-')[1]
   const situations = bank.level === 'A2' ? a2Lesson(sheet,revision) : a1Lesson(sheet,revision)
@@ -48,5 +48,6 @@ export const flePracticeBanks = previousFlePracticeBanks.map(bank=>practiceBank(
 export const archivedFlePracticeBanks = [
   ...previousFlePracticeBanks,
   ...previousFlePracticeBanks.flatMap((bank,i)=>
+    flePracticeBanks[i].revision.endsWith('-4') ? [practiceBank(bank,1),practiceBank(bank,2)] :
     (bank.level==='A2' || bank.level==='A1') && flePracticeBanks[i].revision.endsWith('-3') ? [practiceBank(bank,1)] : []),
 ]

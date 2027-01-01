@@ -100,6 +100,20 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
     const activity = fleTypes.find(t => unitFor(t) === unit)
     const menu = fleMenu(activity,{topic:activity.topic, exerciseType:activity.id})
     const archived=({'a1-l02':'G012',parente:'G013'})[unit]
+    if (bank.revision===3) {
+      const grammaire=menu.items.filter(t=>t.category==='Grammaire')
+      assert.deepEqual(grammaire.map(t=>t.id),['theorie','grammaire-4','grammaire-6','grammaire-7','grammaire-8','grammaire-11','grammaire-16'],unit)
+      assert.ok(grammaire.every(t=>t.options.grammarRevision===3),unit)
+      for (const id of [4,6,7,8,11,16]) {
+        const task={id,draw:42,unit,chapter:chapter(unit),hints:true,revision:3}
+        assert.notEqual(render(Grammar,task,false),render(Grammar,task,true),unit+'/'+id)
+      }
+      for(const {id} of get('grammaire/contextes').contextsFor(unit)) {
+        const saved=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id,fleDossier:{part:'grammaire',context:id}})
+        assert.equal(saved.current.options.context,id)
+      }
+      continue
+    }
     if(archived) {
       assert.ok(!menu.items.some(t=>t.options?.context),unit)
       const saved=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id,fleDossier:{part:'grammaire',context:archived}})
@@ -237,7 +251,7 @@ test('Les fiches courtes gardent leurs anciennes sélections et renouvellent les
     for (const exercise of ['text','write']) {
       const page = { exerciseType:'fle-'+id+'-'+exercise }
       const draw = generateFle(page,35).items[0].flePage.encounter
-      assert.equal(draw.selection.grammarRevision,['a1-l11-2','a1-l12-1','a1-l19-2'].includes(id) || ['fle-a1-l14','fle-a1-l13','fle-a1-l23','fle-a1-l03','fle-a1-l08','fle-a1-l07','fle-a1-l09','fle-a1-l04','fle-a1-l05','fle-a1-l06','fle-a1-l10','fle-a1-l17','fle-a1-l21','fle-a1-l22','fle-a1-l24','fle-a2-l01','fle-a2-l02','fle-a2-l03','fle-a2-l04','fle-a2-l05','fle-a2-l06','fle-a2-l07','fle-a2-l08','fle-a2-l09','fle-a2-l10','fle-a2-l11','fle-a2-l12','fle-a2-l13','fle-a2-l14','fle-a2-l15','fle-a2-l16','fle-a2-l17','fle-a2-l18','fle-a2-l19','fle-a2-l20','fle-a2-l21','fle-a2-l22','fle-a2-l23','fle-a2-l24'].includes(draw.topic) ? 2 : 1)
+      assert.equal(draw.selection.grammarRevision,['fle-a1-l21','fle-a1-l22'].includes(draw.topic) ? 3 : ['a1-l11-2','a1-l12-1','a1-l19-2'].includes(id) || ['fle-a1-l14','fle-a1-l13','fle-a1-l23','fle-a1-l03','fle-a1-l08','fle-a1-l07','fle-a1-l09','fle-a1-l04','fle-a1-l05','fle-a1-l06','fle-a1-l10','fle-a1-l17','fle-a1-l24','fle-a2-l01','fle-a2-l02','fle-a2-l03','fle-a2-l04','fle-a2-l05','fle-a2-l06','fle-a2-l07','fle-a2-l08','fle-a2-l09','fle-a2-l10','fle-a2-l11','fle-a2-l12','fle-a2-l13','fle-a2-l14','fle-a2-l15','fle-a2-l16','fle-a2-l17','fle-a2-l18','fle-a2-l19','fle-a2-l20','fle-a2-l21','fle-a2-l22','fle-a2-l23','fle-a2-l24'].includes(draw.topic) ? 2 : 1)
       for (const row of draw.selection.rows) {
         assert.ok(!taken.has(row))
         taken.add(row)
@@ -322,7 +336,7 @@ test('Les questions du catalogue choisies avant la refonte gardent leur texte et
   }
 })
 
-test('Le caractère · deux leçons et cinquante situations sur les quinze adjectifs, anciennes fiches lisibles',()=>{
+test('Le caractère · préserver les cinquante situations de la deuxième révision et les anciennes leçons',()=>{
   const {situationBank,grammarVersion}=get('grammaire/banks')
   const {character}=get('vocabulaire/description')
   const {grammarTokens}=get('entrainement/grammar-tokens')
@@ -333,9 +347,9 @@ test('Le caractère · deux leçons et cinquante situations sur les quinze adjec
   const activity=fleTypes.find(t=>unitFor(t)===unit)
   const block={topic:activity.topic,exerciseType:activity.id}
   const fresh=fleMenu(activity,block)
-  assert.deepEqual(fresh.items.filter(i=>i.options?.notion).map(i=>i.options.notion),['qualite','accord-qualite'])
-  assert.deepEqual(grammarVersion(unit),{grammarRevision:2})
-  const bank=situationBanks.get(unit)
+  assert.deepEqual(fresh.items.filter(i=>i.options?.notion).map(i=>i.options.notion),['accord-caractere'])
+  assert.deepEqual(grammarVersion(unit),{grammarRevision:3})
+  const bank=situationBank(unit,2)
   assert.equal(bank.cases.length,50)
   assert.deepEqual(new Set(bank.cases.map(c=>c.hint)),new Set(character.map(c=>c.word)))
   for(const c of bank.cases) {
@@ -361,7 +375,7 @@ test('Le caractère · deux leçons et cinquante situations sur les quinze adjec
     assert.ok(render(Dossier,props,false).includes(first.id))
     assert.ok(render(Dossier,props,true).includes(first.full))
     assert.ok(JSON.stringify(practicePool(activity.lesson,face)).includes(first.prompt))
-    assert.equal(redrawDossier(options,15,0,undefined,unit).grammarRevision,2)
+    assert.equal(redrawDossier(options,15,0,undefined,unit).grammarRevision,3)
   }
 })
 
@@ -410,7 +424,7 @@ test('Le travail · les cinquante portraits du catalogue ciblent les qualités p
 
 test('Une série de transformations ne peut pas fournir son propre exemple',()=>{
   const unit='caractere'
-  const bank=situationBanks.get(unit)
+  const bank=get('grammaire/banks').situationBank(unit,2)
   const props={id:11,draw:42,unit,chapter:chapter(unit),hints:true,revision:2,quantity:50}
   const first=render(Grammar,{...props,batch:{total:50,length:3,offset:0}},false)
   assert.doesNotMatch(first,/<b>Exemple<\/b>/)
@@ -431,7 +445,7 @@ test('A1 · la consigne fournit le sujet, le proche ou le repère de temps du co
   for (const c of cases('tenue')) assert.ok(c.cue.includes('« '+c.gap.split('…')[0].trim()+' »'),c.id)
   for (const revision of [1,2]) for (const c of get('grammaire/banks').situationBank('heureInvitation',revision).cases) assert.ok(c.cue.includes(c.source.split(' à ').at(-1)),c.id)
   for (const c of get('grammaire/banks').situationBank('saisons',1).cases) assert.ok(c.cue.includes(c.full.split(' ').at(-1)),c.id)
-  for (const c of cases('saisons')) assert.ok(c.hint && c.cue.includes(c.hint) && c.cue.includes(c.full.slice(0,-c.answer.length-2)),c.id)
+  for (const c of get('grammaire/banks').situationBank('saisons',2).cases) assert.ok(c.hint && c.cue.includes(c.hint) && c.cue.includes(c.full.slice(0,-c.answer.length-2)),c.id)
   for (const c of cases('boissons')) {
     assert.doesNotMatch(c.wrong+c.other,/sans de (de |du |des |une? )/,c.id)
   }
@@ -444,8 +458,9 @@ test('A1 · les calendriers et plans justifient plusieurs réponses distinctes e
   for (const unit of ['mois','lieuxCulturels']) {
     const legacy=situationBank(unit,1)
     const current=situationBank(unit,2)
-    assert.equal(current,situationBanks.get(unit))
-    assert.deepEqual(grammarVersion(unit),{grammarRevision:2})
+    const latest=unit==='mois'?3:2
+    assert.equal(situationBank(unit,latest),situationBanks.get(unit))
+    assert.deepEqual(grammarVersion(unit),{grammarRevision:latest})
     assert.equal(new Set(legacy.cases.map(c=>c.answer)).size,1)
     assert.ok(new Set(current.cases.map(c=>c.answer.toLowerCase())).size>=4)
     for (const c of current.cases) {
@@ -470,7 +485,7 @@ test('A1 · les calendriers et plans justifient plusieurs réponses distinctes e
       const props={lesson:activity.lesson,face}
       assert.ok(render(Dossier,props,false).includes(first.id))
       assert.ok(render(Dossier,props,true).includes(first.full))
-      assert.equal(redrawDossier(options,7,0,undefined,unit).grammarRevision,2)
+      assert.equal(redrawDossier(options,7,0,undefined,unit).grammarRevision,latest)
     }
   }
 })
@@ -661,9 +676,9 @@ test('Les séances longues se séparent uniquement en cas de débordement. Les n
   const {defaultPage}=load(root+'/src/math/catalog')
   const {fitFleSheet}=get('pagination')
   const {dossierPages}=get('dossier/worksheet')
-  for (const unit of ['mois','banqueA2']) {
+  for (const unit of ['meteo','banqueA2']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
-    const domain=unit==='mois'?'fle-a1':'fle-a2'
+    const domain=unit==='meteo'?'fle-a1':'fle-a2'
     const base={...defaultPage(domain),domain,topic:activity.topic,exerciseType:activity.id}
     const configs=dossierPages(base,activity.lesson,unit,{training:{subject:'grammaire'}})
     const session=configs.find(config=>config.fleDossier.step.session?.tasks.map(t=>t.id).join(',')==='3,4')
@@ -695,7 +710,7 @@ test('Les séances longues se séparent uniquement en cas de débordement. Les n
 })
 
 test('Les jours · une invitation, une habitude ou une date précise sans mélanger les années',()=>{
-  const bank=situationBanks.get('dateInvitation')
+  const bank=get('grammaire/banks').situationBank('dateInvitation',2)
   const days=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche']
   assert.equal(bank.revision,2)
   assert.equal(bank.cases.length,50)
@@ -714,7 +729,7 @@ test('Les jours · une invitation, une habitude ou une date précise sans mélan
 
 test('Les cadrans · lire les deux aiguilles, conserver la réponse sur les trois formats et respecter les modifications',()=>{
   const {situationPractice}=get('grammaire/practice-bank')
-  const bank=situationBanks.get('heureInvitation')
+  const bank=get('grammaire/banks').situationBank('heureInvitation',2)
   const unit=bank.unit
   const hours=['minuit','une heure','deux heures','trois heures','quatre heures','cinq heures','six heures',
     'sept heures','huit heures','neuf heures','dix heures','onze heures','midi']
@@ -778,10 +793,10 @@ test('Classes grammaticales · le nom composé rendez-vous reste un seul mot, le
   assert.deepEqual(grammarTokens('Venez-vous ?').map(t=>t.text),['Venez','-vous'])
 })
 
-test('Le portrait physique · choisir être ou avoir, classer et rédiger des légendes',()=>{
+test('Le portrait physique · garder les légendes de la deuxième révision',()=>{
   const {situationPractice}=get('grammaire/practice-bank')
   const unit='portrait'
-  const bank=situationBanks.get(unit)
+  const bank=get('grammaire/banks').situationBank(unit,2)
   assert.equal(bank.revision,2)
   const forms=['suis','es','est','sommes','êtes','sont','ai','as','a','avons','avez','ont']
   assert.deepEqual(new Set(bank.cases.map(c=>c.answer)),new Set(forms))
@@ -859,7 +874,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   const {stepTitle}=get('dossier/parcours')
   const {exerciseTitle}=get('entrainement/titles')
   let count=0
-  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2','reportageA2','a2-l05','piqueNiqueA2','a2-l06','preparatifsA2','a2-l08','venteLivresA2','a2-l09','collecteA2','a2-l10','menuVegetarienA2','a2-l11','poterieA2','a2-l12','saladeA2','a2-l13','sentierA2','a2-l14','gardeA2','a2-l15','parcoursSanteA2','a2-l16','coursesA2','a2-l17','pauseA2','a2-l19','boulangerieA2','a2-l21','candidatureA2','a2-l22','creationA2','a2-l23','depotA2','a2-l24','salsaA2','a2-l07','orientationA2','a2-l20','animaux','voisinage','a1-l06','vieClasse','itineraire','a1-l05','reparateurs','pannes','logements','a1-l04','adresse','outilsBureau','entreprise','a1-l09','qualites','a1-l07','campus','inscription','materiel','devoirs','tempsJournee','troisRepas','rituels','a1-l08','quotidien','a1-l03','buffet','descriptionLieu','monCorps','a1-l13','symptomes','consultation','a1-l14','medicaments','soins','blessures','garde']) {
+  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','mois','saisons','heureInvitation','portrait','caractere','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2','reportageA2','a2-l05','piqueNiqueA2','a2-l06','preparatifsA2','a2-l08','venteLivresA2','a2-l09','collecteA2','a2-l10','menuVegetarienA2','a2-l11','poterieA2','a2-l12','saladeA2','a2-l13','sentierA2','a2-l14','gardeA2','a2-l15','parcoursSanteA2','a2-l16','coursesA2','a2-l17','pauseA2','a2-l19','boulangerieA2','a2-l21','candidatureA2','a2-l22','creationA2','a2-l23','depotA2','a2-l24','salsaA2','a2-l07','orientationA2','a2-l20','animaux','voisinage','a1-l06','vieClasse','itineraire','a1-l05','reparateurs','pannes','logements','a1-l04','adresse','outilsBureau','entreprise','a1-l09','qualites','a1-l07','campus','inscription','materiel','devoirs','tempsJournee','troisRepas','rituels','a1-l08','quotidien','a1-l03','buffet','descriptionLieu','monCorps','a1-l13','symptomes','consultation','a1-l14','medicaments','soins','blessures','garde']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
     for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
@@ -886,7 +901,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,437)
+  assert.equal(count,466)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{
@@ -2447,7 +2462,7 @@ test('Invitations et buffet · refuser en expliquant sa réponse, conjuguer le v
   })
 })
 
-test('Description du lieu · identifier, annoncer une présence ou reprendre le nom avec un pronom',()=>{
+test('Description du lieu · conserver les anciennes fiches avec les pronoms de lieu',()=>{
   const {positions}=get('vocabulaire/description')
   const {existsSync}=require('node:fs')
   const {grammarTokens}=get('entrainement/grammar-tokens')
@@ -2594,4 +2609,60 @@ test('Pharmacie · les accords de tomber et les demandes pour trouver la pharmac
       }
     }
   })
+})
+
+test('A1.3 · trois notions, 150 situations, accord, choix, correction et production guidée',()=>{
+  const {situationBank}=get('grammaire/banks')
+  const {situationPractice}=get('grammaire/practice-bank')
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  const {character,positions}=get('vocabulaire/description')
+  const patterns=get('entrainement/classes-grammaire.json')
+  for(const unit of ['descriptionLieu','portrait','caractere']){
+    const bank=situationBank(unit,3)
+    assert.equal(bank.revision,3,unit)
+    assert.equal(bank.cases.length,50)
+    assert.notEqual(bank,situationBank(unit,2))
+    if(unit==='descriptionLieu'){
+      assert.deepEqual(new Set(bank.cases.map(c=>c.answer)),new Set(['C’est','Il y a']))
+      assert.deepEqual(new Set(bank.cases.map(c=>c.hint.split(' • ')[0])),new Set(positions.map(v=>v.word)))
+      assert.equal(bank.cases[0].full,'Il y a une banane à gauche de la pomme.')
+      const {pool}=situationPractice(bank,4,35,3)
+      assert.deepEqual(pool.fields[1].choices,['C’est','Il y a'])
+    }
+    if(unit==='caractere')assert.deepEqual(new Set(bank.cases.map(c=>c.hint)),new Set(character.map(v=>v.word)))
+    for(const c of bank.cases){
+      const tokens=grammarTokens(c.full,c.id)
+      assert.equal(patterns[c.id].length,tokens.length,c.id)
+      assert.ok(tokens.some(t=>t.category==='verbe'),c.id)
+      if(unit==='descriptionLieu'){
+        assert.doesNotMatch(c.full+' '+c.hint,/il est|elle est|ils sont|elles sont|ce sont/i)
+        assert.equal(c.answer==='Il y a',/vois-tu|tu vois/.test(c.hint))
+      }else{
+        assert.ok(tokens.some(t=>t.category==='adjectif'),c.id)
+        assert.doesNotMatch(JSON.stringify(c),/barbe|moustache|patience|de la gentillesse/i)
+        if(unit==='portrait')assert.equal(/^(a |ont )/.test(c.answer),/cheveux|yeux/.test(c.answer),c.id)
+        else assert.match(c.answer,/^(est|sont) \S+$/,c.id)
+      }
+    }
+    for(const id of [4,7,8,11,16]){
+      const props={unit,id,revision:3,draw:71,chapter:{exercises:[]},quantity:50,hints:false}
+      const student=render(Grammar,props,false)
+      const key=render(Grammar,props,true)
+      assert.equal((student.match(/data-case=/g)??[]).length,50)
+      for(const c of bank.cases){
+        const question=student.split('data-case="'+c.id+'"')[1].split('data-case=')[0]
+        const response=key.split('data-case="'+c.id+'"')[1].split('data-case=')[0]
+        assert.ok(!question.includes(c.full),c.id)
+        assert.ok(response.includes(c.reason),c.id)
+        if(id===7) assert.ok(response.includes('>'+ (unit==='descriptionLieu'?c.answer:c.answer.split(' ').at(-1))+'</b>'),c.id)
+        else assert.ok(response.includes(c.full),c.id)
+        if(id===4){
+          assert.ok(question.includes(c.answer) && question.includes(c.wrong),c.id)
+          if(unit==='descriptionLieu') assert.equal((question.match(/ \/ /g)??[]).length,1,c.id)
+          else assert.ok(question.includes(c.other),c.id)
+        }
+        if(id===8)assert.ok([c.wrong,c.other].some(x=>question.includes('<b>'+x+'</b>')),c.id)
+      }
+    }
+  }
 })

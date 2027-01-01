@@ -107,6 +107,8 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
     const end=start+(face.vocabularyBatch?.length??answers.length)
     return <div className="va-story">
       {family ? <p><b>Choisissez</b> un mot de la liste pour chaque image. Écrivez-le sans l’article.</p>
+        : ['descriptionLieu','portrait','caractere'].includes(face.unit)
+        ? <p><b>Regardez</b> les images. <b>Complétez</b> le texte avec les mots de la liste.</p>
         : <p><b>Choisissez</b> les mots. <b>Regardez</b> les articles pour écrire le singulier ou le pluriel.</p>}
       <div className="va-bank">{bank.map((word,i)=><b key={i}>{word}</b>)}</div>
       <h3>{title}</h3>
@@ -117,7 +119,7 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
           {image && (family && byImage.has(image) ? picture(byImage.get(image)!,false) : <img src={image} alt=""/>)}
           <span className="fle-blank">{key(answers[index])}</span>
         </span>{after} </span>)}</p>)}
-      {end>=answers.length && <p>{ending}</p>}
+      {end>=answers.length && ending && <p>{ending}</p>}
     </div>
   }
   if (id===5) return <div className="va-copy">{rows.map((c,i)=><div key={i}>

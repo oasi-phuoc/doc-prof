@@ -20,7 +20,7 @@ function Response({ correction, text, lines }: { correction: boolean, text: stri
 }
 
 export function LessonPage({ activity, correction, draw, batch,practice, support, revision }: {
-  revision?:1|2
+  revision?:1|2|3
   support?:'only'|'after'
   practice?:import('../comprehension/questions').Picked
   batch?: import('../grammaire/questions').GrammarBatch

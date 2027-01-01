@@ -67,7 +67,10 @@ const stories = [
 ] as const
 
 export function identityStories(cards:Card[],variant:number,seed:number,quantity=8) {
-  const [title,opening,body,ending] = stories[variant]
+  return storyWithGaps(stories[variant],cards,seed,quantity)
+}
+
+export function storyWithGaps([title,opening,body,ending]:readonly string[],cards:Card[],seed:number,quantity:number) {
   const slots = [...body.matchAll(/\{([^}]+)\}/g)].map(m=>{
     const card = cards.find(c=>c.bare===m[1] || c.plural==='les '+m[1])
     return {card,answer:m[1],start:m.index!,end:m.index!+m[0].length}

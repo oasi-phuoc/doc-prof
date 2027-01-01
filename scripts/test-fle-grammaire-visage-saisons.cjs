@@ -50,7 +50,8 @@ test('Portrait et saisons · les cent groupes gardent leurs couleurs, leur fiche
   const {Dossier}=get('dossier/Dossier')
   const {ordered,redrawDossier}=get('dossier/worksheet')
   for (const unit of ['monVisage','saisons']) {
-    assert.deepEqual(grammarVersion(unit),{grammarRevision:2})
+    const latest=unit==='saisons'?3:2
+    assert.deepEqual(grammarVersion(unit),{grammarRevision:latest})
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     for (const revision of [1,2]) {
       const {cases}=situationBank(unit,revision)
@@ -69,7 +70,7 @@ test('Portrait et saisons · les cent groupes gardent leurs couleurs, leur fiche
         assert.ok(html.includes(first.id))
         assert.equal(html.includes(first.full),correction)
       }
-      assert.equal(redrawDossier(options,32,0,undefined,unit).grammarRevision,2)
+      assert.equal(redrawDossier(options,32,0,undefined,unit).grammarRevision,latest)
     }
   }
 })

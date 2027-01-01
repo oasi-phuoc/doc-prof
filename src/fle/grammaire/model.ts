@@ -66,7 +66,7 @@ export function agreement(rows: [string, string, string, string, string?][]): Ex
   })
 }
 
-export function makeBank(unit: string, rule: string, action: string, rows: ExerciseCase[], revision:1|2=1) {
+export function makeBank(unit: string, rule: string, action: string, rows: ExerciseCase[], revision:1|2|3=1) {
   // La révision 1 garde l’ordre des cas. Une autre série ou un réordonnancement
   // exige une nouvelle révision pour pouvoir relire les fiches enregistrées.
   const cases = rows.map(([cue, marked, wrong, other, source, change, hint, reason], index) => {

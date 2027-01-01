@@ -7,9 +7,11 @@
 Ouvrir le sous-thème puis la rubrique **Grammaire**. Choisir une activité à partir de la notion visée. Commencer par un exemple de la situation, puis faire repérer la forme qui change. Reprendre le vocabulaire du sous-thème pour que l’élève puisse réutiliser la notion dans une phrase nouvelle.
 
 - **Découverte** · Lire les repères avec le groupe. Par exemple, comparer « Je travaille lundi » et « Je travaille le lundi ». Demander dans quel cas le travail se répète chaque semaine.
-- **Entraînement** · Retirer progressivement la liste de réponses. Pour la lecture de l’heure, associer les cadrans aux heures (G04), compléter les phrases (G07) puis annoncer le rendez-vous sans aide (G16).
+- **Entraînement** · Retirer progressivement la liste de réponses. Pour l’heure, distinguer « il est » et « à » (G04), compléter les phrases (G07) puis passer de l’heure à l’horaire (G11).
 - **Réemploi** · Remplacer l’heure d’un rendez-vous par un horaire proposé par l’élève. Accepter « à huit heures et quart » ou « à huit heures quinze » si aucune forme n’est imposée.
 - **Correction** · Pour la dictée, lire deux fois chaque phrase du corrigé. Pour une réponse libre, faire justifier le choix de la forme. Conserver la sélection et le tirage en passant de la fiche élève au corrigé.
+
+En **A1.3 et A1.4**, chaque sous-thème propose une fiche de théorie et six ateliers qui s’appuient sur une banque de 50 situations. Les sept banques regroupent 350 situations. Pour le lieu, comparer « Qu’est-ce que c’est ? » et « Que vois-tu à gauche de la pomme ? ». Pour le portrait, faire repérer qui porte l’accord dans « Elle est grande » et « Elle a les cheveux longs ». Pour le caractère, passer de « Mon ami est patient » à « Mes amies sont patientes ».
 
 Les codes G01 à G16 désignent les formats des ateliers. Les libellés s’adaptent au sous-thème. Les codes à trois chiffres du type G001 identifient les objectifs de la rubrique « Grammaire en contexte ».
 
@@ -51,7 +53,7 @@ Les codes G01 à G16 désignent les formats des ateliers. Les libellés s’adap
 
 ## Choisir une activité par sous-thème
 
-Les liens ouvrent les exercices de la leçon et les exemples de transformation. La dernière colonne donne un exemple de réponse en situation (G13) pour les ateliers concernés. Une autre formulation est recevable si elle respecte le repère grammatical et le contexte.
+Les liens ouvrent les exercices de la leçon et les exemples de transformation. La dernière colonne donne un exemple de transformation (G11) en A1.3 et A1.4, ou de réponse en situation (G13) pour les autres ateliers concernés. Une autre formulation est recevable si elle respecte le repère grammatical et le contexte.
 
 ### [A1.1 · Faire connaissance](exercices-a1-par-sous-theme.md#a11)
 
@@ -74,37 +76,66 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| La description du lieu | Nommer, signaler une présence et situer | La réponse nomme un objet, indique sa présence ou le situe. | Indication · à côté de l’entrée principale. Où est le guichet des billets ?<br>→ Il est à côté de l’entrée principale. |
-| La description physique | Choisir être ou avoir pour décrire | Vérifiez le sujet. Employez être avec grand ou jeune et avoir avec les cheveux, une barbe ou une moustache. | Deux frères essaient des costumes. Ils ont tous les deux une silhouette fine. Comment leur parler avec « très mince » ?<br>→ Vous êtes tous les deux très minces. |
-| Le caractère | Décrire le caractère avec être et un adjectif | L’adjectif s’accorde avec la personne ou le groupe décrit. | Ma fille se ronge les ongles avant le contrôle. Comment est ma fille avant le contrôle ?<br>→ Avant le contrôle, ma fille est nerveuse. |
+| La description du lieu | Distinguer c’est et il y a | Nommez une personne ou un objet avec « c’est ». Annoncez une présence avec « il y a ». | Que vois-tu derrière le rideau ? • une valise derrière le rideau · Dites ce que vous voyez.<br>→ Il y a une valise derrière le rideau. |
+| La description physique | Décrire la taille, les cheveux et les yeux avec être ou avoir | Avec être, accordez l’adjectif avec la personne. Avec avoir, regardez le nom décrit, par exemple les cheveux ou les yeux. | Les filles du quartier sont minces. · Commencez par « La fille à la casquette ». Gardez le même détail.<br>→ La fille à la casquette est mince. |
+| Le caractère | Accorder les adjectifs de caractère | Repérez le genre et le nombre du sujet. Vérifiez la terminaison de l’adjectif. | Les parents sont calmes. · Commencez par « La mère ». Ajoutez « avec ses enfants ».<br>→ La mère est calme avec ses enfants. |
 
 | Sous-thème | Activité spécifique | Consigne imprimée |
 | --- | --- | --- |
-| La description du lieu | G04 · Nommer, montrer ou situer ? | Lisez la question. Choisissez les premiers mots de la réponse. Le canari vous rappelle le mot de lieu. |
-| La description du lieu | G07 · Où sont les objets ? | Complétez chaque dialogue. Pour répondre à une question avec « où », reprenez le nom avec il, elle, ils ou elles. |
-| La description du lieu | G08 · Vérifier les réponses du guide | Le début de la réponse est incorrect. Corrigez les mots en gras. Recopiez la réponse complète. |
-| La description du lieu | G16 · Guider un visiteur | Répondez sans modèle. Nommez ce que vous montrez, dites ce que vous voyez ou indiquez la position. |
-| La description physique | G04 · Classer les détails du portrait | Écrivez le verbe conjugué dans la bonne colonne. |
-| La description physique | G07 · Écrire les légendes | Écrivez chaque légende avec être ou avoir au présent. |
-| La description physique | G16 · Décrire une personne sans aide | Écrivez chaque légende avec être ou avoir au présent. |
+| La description du lieu | G04 · Choisir le début de la réponse | Lisez la question. Entourez le bon début de réponse, puis recopiez la phrase. |
+| La description du lieu | G06 · Reconstituer les légendes | Remettez les groupes dans l’ordre. Écrivez la légende avec c’est ou il y a. |
+| La description du lieu | G07 · Compléter les réponses | Complétez avec c’est pour identifier ou il y a pour dire ce que vous voyez. |
+| La description du lieu | G08 · Rectifier une réponse | Le début en gras ne répond pas à la question. Corrigez-le et recopiez la réponse. |
+| La description du lieu | G11 · Passer des notes à une phrase | Lisez la question et les notes. Écrivez une réponse complète avec c’est ou il y a. |
+| La description du lieu | G16 · Décrire une scène | Imaginez une réponse à chaque question. Utilisez c’est ou il y a et précisez le lieu si nécessaire. |
+| La description physique | G04 · Être ou avoir dans un portrait | Entourez le groupe qui convient. Recopiez le portrait en vérifiant l’accord. |
+| La description physique | G06 · Reconstituer les portraits | Remettez les groupes dans l’ordre. Écrivez une phrase pour chaque portrait. |
+| La description physique | G07 · Accorder les adjectifs du portrait | Écrivez l’adjectif à la bonne forme. Regardez si vous décrivez la personne, les cheveux ou les yeux. |
+| La description physique | G08 · Corriger les légendes des photos | Le groupe en gras contient une erreur de verbe ou d’accord. Corrigez-la et recopiez la phrase. |
+| La description physique | G11 · Changer la personne du portrait | Remplacez le sujet. Accordez le verbe et vérifiez l’adjectif. Gardez le même détail physique. |
+| La description physique | G16 · Faire reconnaître une personne | À partir de chaque fiche, écrivez une phrase complète. Donnez tous les détails indiqués. |
+| Le caractère | G04 · Choisir la bonne forme de l’adjectif | Lisez ce que fait la personne. Entourez la bonne forme dans la phrase, puis recopiez-la. |
+| Le caractère | G06 · Remettre les portraits dans l’ordre | Formez une phrase avec être et un adjectif de caractère. Recopiez-la. |
+| Le caractère | G07 · Accorder une qualité | Complétez avec l’adjectif indiqué. Vérifiez le masculin ou le féminin, puis le singulier ou le pluriel. |
+| Le caractère | G08 · Corriger un portrait de caractère | Corrigez le groupe en gras et recopiez la phrase. Vérifiez l’accord avec la personne ou le groupe. |
+| Le caractère | G11 · Changer la personne décrite | Décrivez la nouvelle personne ou le nouveau groupe. Gardez la même qualité et accordez l’adjectif. |
+| Le caractère | G16 · Présenter un personnage | Lisez la situation. Utilisez être et l’adjectif indiqué pour décrire le caractère du personnage ou du groupe. |
 
 ### [A1.4 · Le temps](exercices-a1-par-sous-theme.md#a14)
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| Les jours | Distinguer un jour, une habitude et une date | Une habitude ou une date précise prend le. Un jour seul pour une fois se dit sans article. | Cette semaine · jeudi. Un ami vient dormir ici. Que notez-vous dans votre agenda ?<br>→ Un ami vient dormir ici jeudi. |
-| Les mois | Dire le mois avec « en » | En introduit le mois seul. Le précède le jour d’une date précise. | La famille va au musée • 12 mai. Comment indiquer la date précise ?<br>→ La famille va au musée le 12 mai. |
-| Les quatre saisons | Retrouver la saison et choisir au ou en | Le repère de temps permet de choisir au printemps, en été, en automne ou en hiver. | En Suisse · janvier. Il apprend à conduire sur la neige. En quelle saison a lieu cette activité en Suisse ?<br>→ Il apprend à conduire sur la neige en hiver. |
-| Lire l’heure sur un cadran | Lire un cadran et annoncer un rendez-vous | L’heure annoncée correspond aux deux aiguilles. Utilisez à, puis heure ou heures si nécessaire. | Mes collègues font une pause · 10 h 15. Comment annoncer cet horaire ?<br>→ Mes collègues font une pause à dix heures et quart. |
+| Le calendrier | Distinguer un jour, une habitude et une date | Une habitude ou une date précise prend le. Un jour seul pour une fois se dit sans article. | Le facteur apporte le colis le samedi. · Cette fois, l’activité a lieu une seule fois.<br>→ Le facteur apporte le colis samedi. |
+| Les mois | Distinguer le mois et la date avec « en » et « le » | En introduit le mois seul. Le précède le jour d’une date précise. | Le zoo présente ses animaux en mars. · Précisez la date du 3 mars.<br>→ Le zoo présente ses animaux le 3 mars. |
+| Les quatre saisons | Les prépositions temporelles | Je dis au printemps, en été, en automne, en hiver et à Noël. | Nora invite son mari au théâtre à Noël. · Remplacez le moment par « la Saint-Valentin ».<br>→ Nora invite son mari au théâtre à la Saint-Valentin. |
+| Lire l’heure sur un cadran | Distinguer « il est » et « à » devant l’heure | Il est indique l’heure actuelle. À précise l’heure d’une action. | La fête continue à minuit. · Dites d’abord l’heure actuelle, puis indiquez l’action en une deuxième phrase.<br>→ Il est minuit. La fête continue. |
 
 | Sous-thème | Activité spécifique | Consigne imprimée |
 | --- | --- | --- |
-| Les jours | G04 · Les jours de mon agenda | Complétez avec le jour proposé, avec ou sans « le ». Observez les indices de fréquence. |
-| Les jours | G07 · Un rendez-vous ou une habitude ? | Pour chaque activité, indiquez le jour ou la date. Vérifiez si « le » est nécessaire. |
-| Les jours | G16 · Compléter mon agenda sans aide | Complétez chaque phrase avec le jour ou la date. |
-| Lire l’heure sur un cadran | G04 · Associer les heures aux cadrans | Lisez les aiguilles. Complétez avec à et l’heure en lettres. |
-| Lire l’heure sur un cadran | G07 · Lire les aiguilles et compléter | Lisez les aiguilles. Complétez avec à et l’heure en lettres. |
-| Lire l’heure sur un cadran | G16 · Donner le rendez-vous sans aide | Lisez les aiguilles. Complétez avec à et l’heure en lettres. |
+| Le calendrier | G04 · Un jour ou une habitude ? | Lisez chaque note. Entourez le groupe qui convient pour une seule fois, une habitude ou une date. Recopiez la phrase. |
+| Le calendrier | G06 · Reconstituer une page d’agenda | Remettez les groupes dans l’ordre. Écrivez chaque phrase avec le jour à la fin. |
+| Le calendrier | G07 · Ajouter le jour au calendrier | Complétez avec le jour indiqué. Ajoutez « le » pour une habitude ou une date avec un numéro. |
+| Le calendrier | G08 · Vérifier le calendrier | Comparez la note et la phrase. Corrigez le groupe en gras et réécrivez la phrase. |
+| Le calendrier | G11 · Changer la fréquence ou préciser la date | Transformez la phrase selon l’indication. Gardez le même jour de la semaine. |
+| Le calendrier | G16 · Rédiger les notes de la semaine | Utilisez les deux indications pour écrire une phrase. Placez le jour à la fin. |
+| Les mois | G04 · Un mois ou une date ? | Entourez « en » ou « le », puis recopiez la phrase. Regardez si le jour est indiqué. |
+| Les mois | G06 · Remettre les annonces dans l’ordre | Remettez les groupes dans l’ordre. Terminez chaque annonce par le mois ou la date. |
+| Les mois | G07 · Compléter les dates des annonces | Complétez les phrases avec « en » ou « le ». |
+| Les mois | G08 · Rectifier les dates | Corrigez le mot en gras devant le mois ou la date. Réécrivez chaque phrase. |
+| Les mois | G11 · Ajouter ou retirer le jour | Réécrivez l’annonce selon l’indication. Changez le mot devant le mois ou la date. |
+| Les mois | G16 · Annoncer un événement | Écrivez une phrase avec les deux informations. Indiquez le mois ou la date à la fin. |
+| Les quatre saisons | G04 · Une saison ou une fête ? | Entourez la préposition qui convient pour situer chaque événement dans l’année. Recopiez la phrase. |
+| Les quatre saisons | G06 · Retrouver les phrases des quatre saisons | Remettez les groupes dans l’ordre. Placez la saison ou la fête à la fin. |
+| Les quatre saisons | G07 · Compléter le calendrier des fêtes | Complétez les phrases avec « au », « en » ou « à ». |
+| Les quatre saisons | G08 · Relire le programme de l’année | Corrigez la préposition en gras. Réécrivez la phrase entière. |
+| Les quatre saisons | G11 · Changer de saison ou de fête | Remplacez le moment indiqué dans chaque phrase. Utilisez la bonne préposition. |
+| Les quatre saisons | G16 · Situer les activités dans l’année | Écrivez une phrase avec chaque activité. Ajoutez la saison ou la fête avec sa préposition. |
+| Lire l’heure sur un cadran | G04 · Heure actuelle ou horaire ? | Entourez « il est » pour donner l’heure ou « à » pour indiquer l’horaire d’une activité. Recopiez la réponse. |
+| Lire l’heure sur un cadran | G06 · Reconstituer les horaires | Remettez les groupes dans l’ordre. S’il y a deux phrases, commencez par l’heure actuelle. |
+| Lire l’heure sur un cadran | G07 · Il est ou à ? | Complétez avec « Il est » ou « à ». Observez la place de l’action. |
+| Lire l’heure sur un cadran | G08 · Corriger les indications horaires | Remplacez le groupe en gras par « Il est » ou « à ». Recopiez le texte corrigé. |
+| Lire l’heure sur un cadran | G11 · Passer de l’heure à l’horaire | Transformez chaque exemple. Gardez la même heure et la même action. |
+| Lire l’heure sur un cadran | G16 · Écrire l’heure dans un message | Écrivez une phrase pour un horaire. Pour « Maintenant », donnez l’heure, puis écrivez l’action dans une deuxième phrase. |
 
 ### [A1.5 · Les invitations](exercices-a1-par-sous-theme.md#a15)
 
