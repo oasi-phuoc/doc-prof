@@ -98,8 +98,12 @@ const firstIndex = {
   'a2-l05':37,
   'piqueNiqueA2':44,
   'a2-l06':44,
+  'salsaA2':44,
+  'a2-l07':44,
 }
 const topics = {
+  'a2-l07':/langue|français|café|groupe|conversation|lecture|débat|rencontre|discussion|bibliothèque|lecteur|récit|livre|parl|jeu|guitariste|étudiant|carte|joueur|échange|médiathèque|débutant/iu,
+  'salsaA2':/salsa|dans[ea]|bal|musique|studio|répétition|cours|spectacle|groupe|piste|chant|scène|musicien/iu,
   'a2-l06':/comité|invitation|invit[ée]|inscri|répon|confirm|prév[eé]|rencontre|association|fête|particip|repas|groupe|places?|parc|voisin|attendr|boisson|verres?|présence/iu,
   'piqueNiqueA2':/pique-niqu|repas|panier|parc|rivière|sandwich|bouteille|pain|boisson|boîte|barbecue|gâteau|salade|goûter|table|gril|gourde|pomme|jus|limonade|nappe|fromage|couverture|promenade|verre|déjeuner|plats?/iu,
   'a2-l05':/exposition|musée|statue|galerie|visite|guid[eé]|bibliothèque|photo|tableau|gare|spectacle|sculpture|portrait|artiste|dessin|collection|œuvre|portrait|affiche|salle/iu,
