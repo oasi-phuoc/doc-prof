@@ -1,8 +1,10 @@
 # Refonte FLE · Tâches restantes
 
+**Grammaire FLE · Nouvelle refonte** — [Cahier des charges et progression par sous-thème](refonte-a1-b1/parcours/README.md). Les sept fiches de la description et du temps sont prioritaires. Les décisions de remplacement concernent les prochaines fiches.
+
 [Plan et objectifs par leçon](plan-refonte-fle.md) · [Procédure et contrôles](dossiers-fle.md)
 
-**Grammaire clôturée** · Les lots 1 à 4 sont intégrés en A1, A2 et B1. Le lot 5 a été retiré du plan. Aucune séance de validation en classe n’est comptabilisée.
+**Première série de banques de grammaire clôturée** · Les lots 1 à 4 sont intégrés en A1, A2 et B1. Le lot 5 a été retiré du plan. Aucune séance de validation en classe n’est comptabilisée.
 
 ## En cours · Illustrations des mises en situation
 

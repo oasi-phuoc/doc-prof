@@ -1,6 +1,8 @@
 # Refonte des exercices de grammaire FLE
 
-**Cahier des charges pour relecture · A1 en priorité, puis A2 et B1**
+**Grammaire FLE · Nouvelle refonte** — [Cahier des charges et progression par sous-thème](refonte-a1-b1/parcours/README.md). Les sept fiches de la description et du temps sont prioritaires. Les décisions de remplacement concernent les prochaines fiches.
+
+**Première version du cahier · références pour la relecture**
 
 [Cahier illustré et fiches pilotes en PDF](refonte-exercices-fle.pdf) · [Classeur de relecture](matrice-refonte-exercices-fle.xlsx) · [Exemples au format CSV](matrice-refonte-exercices-fle.csv)
 
