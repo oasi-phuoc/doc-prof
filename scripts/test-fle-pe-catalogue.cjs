@@ -18,6 +18,7 @@ const {unitFor} = get('dossier/parcours')
 
 // Les anciens scénarios, les emprunts et la correspondance gardent leur indice.
 const premieresSituations = {
+  'fle-b1-l01': 43, 'fle-b1-l02': 43, 'fle-b1-l03': 43,
   'creationA2': 48, 'a2-l23': 47, 'depotA2': 47, 'a2-l24': 47,
   'boulangerieA2': 47, 'a2-l21': 47, 'candidatureA2': 47, 'a2-l22': 47,
   'pauseA2': 46, 'a2-l19': 46, 'orientationA2': 47, 'a2-l20': 47,

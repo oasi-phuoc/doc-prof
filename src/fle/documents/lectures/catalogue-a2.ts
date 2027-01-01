@@ -51,6 +51,7 @@ import { lecturesA2l21 } from './a2-l21'
 import { lecturesCandidaturea2 } from './candidatureA2'
 import { lecturesA2l22 } from './a2-l22'
 import { lecturesCreationa2 } from './creationA2'
+import { lecturesDepota2 } from './depotA2'
 
 export const supplements:Record<string,Support[]> = {
   'a2-l01': lecturesA2l01,
@@ -105,4 +106,5 @@ export const supplements:Record<string,Support[]> = {
   'candidatureA2': lecturesCandidaturea2,
   'a2-l22': lecturesA2l22,
   'creationA2': lecturesCreationa2,
+  'depotA2': lecturesDepota2,
 }

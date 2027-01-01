@@ -131,8 +131,10 @@ const firstIndex = {
   'candidatureA2':39,
   'a2-l22':39,
   'creationA2':34,
+  'depotA2':39,
 }
 const topics = {
+  'depotA2':/dépôt|entrepôt|quai|logistique|badge|vestiaire|gilet|colis|carton|camion/iu,
   'creationA2':/création|présent|projet|dessin|croquis|vêtement|couture|tissu|robe/iu,
   'a2-l22':/accueil|réception/iu,
   'candidatureA2':/CV|candidature|postuler|recrutement|lettre de motivation/iu,
