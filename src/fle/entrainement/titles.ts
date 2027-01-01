@@ -1,3 +1,4 @@
+import { nounTitle } from './genre-nombre'
 import { atelierGrammaire } from '../grammaire/ateliers'
 import { grammarTarget } from '../grammaire/cibles'
 import { catalogue, type Session, type Training } from './catalogue'
@@ -19,7 +20,7 @@ const vocabulary:Record<number,string> = {
   3:'Lecture des syllabes', 5:'Copie des mots', 7:'Les mots et leurs images', 9:'Les images à l’écoute',
   11:'Les mots à partir des définitions', 17:'Reconstruction des mots',
   21:'Les voyelles', 22:'Les consonnes', 26:'Les articles définis', 27:'Les articles indéfinis', 28:'Les articles définis',
-  29:'Le genre des noms', 31:'Du masculin au féminin', 32:'Du féminin au masculin', 33:'Le pluriel des noms', 34:'Le singulier des noms',
+  29:nounTitle, 31:'Du masculin au féminin', 32:'Du féminin au masculin', 33:'Le pluriel des noms', 34:'Le singulier des noms',
   36:'Les phrases à compléter', 38:'Les mots dans l’ordre', 40:'Mes propres phrases',
   48:'Dictée de mots', 49:'Le texte à compléter', 50:'Bilan du cours', 51:'Choisir la bonne situation',
 }

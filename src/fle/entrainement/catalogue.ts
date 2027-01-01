@@ -1,3 +1,5 @@
+import { nounInstruction } from './genre-nombre'
+
 export type Subject = 'grammaire' | 'vocabulaire'
 export type Training = {
   subject: Subject
@@ -36,7 +38,7 @@ const vocabulary = [
   ['Je comprends', 'Retrouvez le mot à partir de sa définition.', 'Qui suis-je ? Lisez les indices et écrivez le mot.', 'Barrez le mot qui ne commence pas par la même lettre que les autres.', 'Classez les mots selon leur première lettre, voyelle ou consonne.', 'Associez chaque mot à son indice.'],
   ['Je construis', 'Reliez chaque début à la bonne fin.', 'Remettez les syllabes ou les groupes dans l’ordre.', '', 'Remettez les lettres dans l’ordre.', 'Séparez les mots attachés.'],
   ['J’écris', 'Complétez les voyelles.', 'Complétez les consonnes.', 'Écrivez les lettres manquantes.', 'Entourez le mot bien écrit.', 'Lisez, cachez le modèle et écrivez le mot.'],
-  ['Je travaille les déterminants', 'Ajoutez le, la, l’ ou les.', 'Ajoutez un, une ou des.', 'Remplacez l’article indéfini par l’article défini.', 'Classez les noms au masculin ou au féminin.', 'Complétez avec du, de la ou de l’ pour indiquer une quantité.'],
+  ['Je travaille les déterminants', 'Ajoutez le, la, l’ ou les.', 'Ajoutez un, une ou des.', 'Remplacez l’article indéfini par l’article défini.', nounInstruction, 'Complétez avec du, de la ou de l’ pour indiquer une quantité.'],
   ['Je transforme', 'Passez du masculin au féminin.', 'Passez du féminin au masculin.', 'Écrivez le groupe au pluriel.', 'Écrivez le groupe au singulier.', 'Accordez le mot entre parenthèses.'],
   ['J’utilise', 'Complétez la phrase avec le bon mot.', 'Complétez la phrase avec l’aide de l’image.', 'Remettez les mots en ordre pour faire une phrase.', 'Répondez à la question par une phrase.', 'Écrivez votre propre phrase avec le mot proposé.'],
   ['Je mémorise', 'Regardez l’image et écrivez le mot de mémoire.', 'Écrivez le mot dicté par le professeur. La première lettre est donnée.', 'Écrivez le groupe dicté par votre professeur, avec son article.', 'Observez les mots, cachez-les puis écrivez-les dans l’ordre.', 'Cachez les autres fiches. Retrouvez les mots du thème.'],

@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { revealQuestionEditor } from './QuestionControls'
-import type { Practice } from './practice'
+import { practiceValues, type Practice } from './practice'
 import type { Picked } from './questions'
 
 export function PracticeEditor({bank,id,selection,save,close}:{
   bank:Practice,id:number,selection:Picked,save:(value:Picked)=>void,close:()=>void
 }) {
   const {ids,edits}=selection
-  const [draft,set]=useState(edits?.[id]?.values ?? bank.values[id])
+  const [draft,set]=useState(()=>practiceValues(bank,id,edits?.[id]?.values))
   const values=draft.map(s=>s.trim())
   const warning=values.some((s,i)=>!s && !bank.optionalFields?.includes(i)) ? 'Complétez tous les champs.' : bank.check?.(values)
   function commit(reset=false) {

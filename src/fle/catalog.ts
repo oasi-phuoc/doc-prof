@@ -1,3 +1,4 @@
+import { nounTitle } from './entrainement/genre-nombre'
 import { greetingPages, greetingTopic, type GreetingPage } from './salutations'
 import { programme } from './b1/programme'
 import { accordPages, accordTopics, accordViews, type Accord } from './enchante/accords'
@@ -16,7 +17,7 @@ type Category = 'Vocabulaire' | 'Grammaire' | 'Communication'
 type FleContent =
   | { kind: 'page'; lesson: Course; sheet: Sheet; page: Page; greeting?: GreetingPage }
   | { kind: 'drill'; lesson: Course; sheet: Sheet }
-  | { kind: 'b1'; lesson: 'B1'; part: 'guide' | 'words' | 'practice' | 'task' }
+  | { kind: 'b1'; lesson: 'B1'; part: 'guide' | 'words' | 'practice' | 'genre-nombre' | 'task' }
   | { kind: 'b1'; lesson: 'B1'; part: 'point'; index: number; notion: string }
   | { kind: 'skill'; lesson: Course | 'B1'; skill: GrammarSkill }
 export type FleActivity = ExerciseType & FleContent & { category: Category; accord?: Accord }
@@ -75,6 +76,7 @@ for (const [id, lesson] of Object.entries(programme)) {
   addActivity(id, 'guide', 'Guide pédagogique', 'Vocabulaire', { ...content, part: 'guide' })
   addActivity(id, 'words', 'Les mots pour agir', 'Vocabulaire', { ...content, part: 'words' })
   addActivity(id, 'practice', 'Je retrouve les mots', 'Vocabulaire', { ...content, part: 'practice' })
+  addActivity(id, 'genre-nombre', nounTitle, 'Vocabulaire', { ...content, part: 'genre-nombre' })
   lesson.points.forEach(([notion], index) =>
     addActivity(id, 'point-' + (index+1), 'La règle en situation', 'Grammaire', { ...content, part: 'point', index, notion }))
   addActivity(id, 'task', 'Je passe à l’action', 'Communication', { ...content, part: 'task' })

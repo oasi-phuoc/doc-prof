@@ -65,7 +65,7 @@ export type FleOption = {
 
 function sectionFor(type: FleActivity, heading: string) {
   if (type.category === 'Vocabulaire') {
-    if (type.kind === 'b1') return type.part === 'practice' ? 'Exercices' : pages
+    if (type.kind === 'b1') return type.part === 'practice' || type.part === 'genre-nombre' ? 'Exercices' : pages
     if (type.kind === 'page' && isVocabularyPage(type.page)) return sections[vocabularySection(type.page)]
     return type.kind === 'page' && type.page === 'words' ? 'Fiches' : 'Exercices'
   }
@@ -95,7 +95,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     const training = {subject:'vocabulaire',sequence:'a1'} as const
     const available = new Set(trainingPlan(words,training,unit).flatMap(s=>s.session!.tasks.map(t=>t.id)))
     for (const [stage,tasks] of progression) for (const [id] of tasks) {
-      if (!available.has(id) || [27,28,29,31,32,33,34,38].includes(id)) continue
+      if (!available.has(id) || [27,28,31,32,33,34,38].includes(id)) continue
       items.push({id:'vocabulaire-'+id,label:exerciseTitle('vocabulaire',id),stage,category:'Vocabulaire',section:'Exercices',type:anchor,
         options:{part:'vocabulaire',training:{...training,ids:[id]}}})
     }
@@ -134,7 +134,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   const items: FleOption[] = visible.filter(t=>!['nationalites','metiers'].includes(unit) ||
     t.category!=='Grammaire' || t.kind==='page' && (t.accord || t.page==='theory' || t.page==='verbs')).map(type => ({
     id:type.id, label:type.label, type, category:type.category, section:sectionFor(type,heading),
-    options: type.kind === 'b1' && type.part === 'point'
+    options: type.kind === 'b1' && type.part === 'genre-nombre' ? {part:'vocabulaire'} : type.kind === 'b1' && type.part === 'point'
       ? { part:'grammaire', ...grammarVersion(grammarUnit(type,'')) } : individualVocabulary(type),
     guide:type.kind === 'b1' && type.part === 'guide',
     skill:type.kind === 'skill' && (type.skill === 'CO' || type.skill === 'CE' || type.skill === 'PO' || type.skill === 'PE') ? type.skill : undefined,
@@ -279,7 +279,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
         for (const [stage,tasks] of progression) for (const [id] of tasks) {
           core.add(id)
           if (!available.has(id)) continue
-          if (unit==='metiers' && [27,28,29,31,32,33,34].includes(id)) continue
+          if (unit==='metiers' && [27,28,31,32,33,34].includes(id)) continue
           items.push({id:'vocabulaire-'+id,label:exerciseTitle('vocabulaire',id),stage,category:'Vocabulaire',section:'Exercices',type:anchor,
             options:{part:subject,training:{...training,ids:[id],
               ...(id===49 && (unit in timeThemes || ['descriptionLieu','portrait','caractere'].includes(unit)) && {storyRevision:2 as const})}}})

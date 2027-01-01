@@ -290,7 +290,7 @@ for (const [level,count,wordsCount] of [['a1',84,1304],['a2',55,830]]) test(leve
     const pages=generate(sequence)
     const ids=pages.flatMap(p=>[p,...p.extraBlocks??[]]).flatMap(p=>p.fleDossier.training.ids)
     assert.deepEqual(ids,[5,3,17,7,9,11,21,22,27,28,29,33,34,31,32,49,36,38,48,40,50]
-      .filter(id=>a1Batches(cards,id).length && !(unit==='metiers'&&[27,28,29,31,32,33,34].includes(id))),unit)
+      .filter(id=>a1Batches(cards,id).length && !(unit==='metiers'&&[27,28,31,32,33,34].includes(id))),unit)
     for(const [id,amount] of [[5,15],[3,15],[17,6],[7,10],[9,12],[11,10],[21,6],[22,6],[48,10],[36,10],[38,7],[40,4]]) {
       const available=unit==='portrait' && id===17 ? 4 : unit==='dateInvitation' && id===40 ? 3 : cards.length
       assert.equal(a1Batches(cards,id).flat().length,Math.min(amount,available),unit+' · '+id)

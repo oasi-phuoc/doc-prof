@@ -1,3 +1,4 @@
+import { b1NounPractice } from './b1/genre-nombre'
 import { contextItems, contextsFor } from './grammaire/contextes'
 import { greetingTheory } from './salutations'
 import { greetingRange } from './salutations-bank'
@@ -120,6 +121,17 @@ export function generateFle(page: PageConfig, seed: number): {
       }},
     }))
     return {title:b1.title, instruction:'', items}
+  }
+  if (activity?.kind==='b1' && activity.part==='genre-nombre') {
+    const draw=settings?.draw??Math.abs(seed)
+    const total=b1NounPractice(activity.topic,draw,settings?.practiceQuantity)?.pool.defaults?.length??0
+    return {title:activity.label,instruction:'',items:[{
+      layout:'theory',answer:'',noPoints:true,prompt:activity.label,
+      flePage:{typeId:activity.id,variant:seed,dossier:{
+        unit:activity.topic,part:'vocabulaire',index:0,count:1,options:{...settings,part:'vocabulaire',draw},
+        vocabularyBatch:{offset:0,length:total,total},
+      }},
+    }]}
   }
   if (activity?.kind === 'b1') {
     const unit = grammarUnit(activity,'')

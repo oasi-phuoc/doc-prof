@@ -75,6 +75,7 @@ const numbers = new Map([
   ['boucles d’oreilles','boucle d’oreille'],['billets de spectacle','billet de spectacle'],
 ])
 const irregular = new Map([
+  ['bijou','bijoux'],['métal','métaux'],['tribunal','tribunaux'],
   ['petit-fils','petits-fils'], ['petite-fille','petites-filles'], ['petit ami','petits amis'],
   ['beau-frère','beaux-frères'], ['belle-sœur','belles-sœurs'], ['beau-père','beaux-pères'],
   ['belle-mère','belles-mères'], ['belle-fille','belles-filles'], ['belle-famille','belles-familles'],
@@ -124,7 +125,7 @@ export function describe(w: Word) {
   const pair = country ?? familyPairs.get(w.word) ?? (w.feminine ? {masculine:w.word,feminine:w.feminine} : known && pairs.find(p => p.masculine === one || p.feminine === one))
   const job = !prefix && pair && ['couturière','mécanicien','vendeuse','boulanger','infirmière','jardinier'].includes(bare)
   const noun = !!prefix || job
-  const female = /^(la|une) /.test(prefix) || (prefix === 'l’' && (feminine.has(bare) || bare === 'eau gazeuse' || bare === 'aire de repos')) ||
+  const female = /^(la|une) /.test(prefix) || (prefix === 'l’' && (feminine.has(bare) || bare === 'avoine' || bare === 'hygiène' || bare === 'eau gazeuse' || bare === 'aire de repos')) ||
     (many && ['bottes','charges','chaussettes','chaussures de sécurité','chips','céréales','espèces','gouttes','heures supplémentaires','lèvres','sandales','urgences','vacances','pâtes','lunettes','frites','chaussures','baskets','alliances','boucles d’oreilles','lunettes de soleil','béquilles','toilettes','Philippines'].includes(bare)) ||
     (job && pair?.feminine === bare)
   const gender = !noun || either.has(bare) ? '' : female ? 'féminin' : 'masculin'

@@ -286,6 +286,38 @@ for(const [unit,lessons] of Object.entries(expected)) {
     }
   })
 
+  if(unit!=='etatCivil')test('A1.2 · '+unit+' · toutes les paires dans les deux sens sur la même fiche',()=>{
+    const pairs=unit==='a1-l02' ? [
+      ['le père','la mère'],['le fils','la fille'],['le frère','la sœur'],
+      ['le grand-père','la grand-mère'],['le petit-fils','la petite-fille'],
+    ] : [
+      ['le cousin','la cousine'],['le neveu','la nièce'],['l’oncle','la tante'],
+      ['le beau-frère','la belle-sœur'],['le beau-père','la belle-mère'],
+      ['le gendre','la belle-fille'],['le parrain','la marraine'],
+    ]
+    const picks=[{id:'vocabulaire-31'},{id:'vocabulaire-32'}]
+    const pages=generate(picks)
+    assert.equal(pages.length,1)
+    const [page]=buildWorksheets(pages,54)
+    assert.equal(page.items.length,2)
+    for(const [i,item] of page.items.entries()){
+      const face=item.flePage.dossier
+      const pool=get('fle/comprehension/practice-pool').practicePool(activity.lesson,face)
+      assert.equal(pool.defaults.length,pairs.length)
+      const expected=pairs.map(p=>[p[i],p[1-i]])
+      assert.deepEqual(new Set(pool.values.map(p=>p.join('/'))),new Set(expected.map(p=>p.join('/'))))
+      const student=render(face),correction=render(face,true)
+      for(const [prompt,answer] of expected){
+        assert.ok(student.includes('>'+prompt+'<'),prompt)
+        assert.ok(correction.includes('>'+answer+'<'),answer)
+      }
+      assert.doesNotMatch(student,/Il est |Elle est |fd-key/)
+      const orders=new Set([11,12,13,14].map(draw=>a1Batches(defaults.map(describe),31+i,face.options.training,draw)[0].map(c=>c.word).join('/')))
+      assert.ok(orders.size>1)
+      assert.equal(a1Batches(defaults.map(describe),31+i,{...face.options.training,quantity:3},11)[0].length,3)
+    }
+  })
+
   test('A1.2 · '+unit+' · arbre et corrigé suivent les cartes',()=>{
     const {treeQuestions}=get('fle/dossier/tree-reading')
     if(unit==='parente') {

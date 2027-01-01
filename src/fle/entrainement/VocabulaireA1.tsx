@@ -1,3 +1,4 @@
+import { GenreNombre } from './GenreNombre'
 import { ReadingClock } from '@/components/ReadingClock'
 import { familyPicture, FamilyPicture } from '../dossier/FamilyPictures'
 import { AnswerBox } from '@/fle/AnswerBox'
@@ -232,11 +233,7 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
     <strong>•</strong><span>{key(letter(other.indexOf(c)))}</span><strong>•</strong>
     <span><b className="fle-num">{letter(i)}.</b> {picture(other[i])}</span>
   </div>)}</div>
-  if (id===29) return <table><thead><tr><th>Nom</th><th>M · masculin</th><th>F · féminin</th></tr></thead>
-    <tbody>{rows.map((c,i)=><tr key={i}><td>{num(i)} {c.custom?.[0]??c.bare}</td>
-      <td><AnswerBox checked={correction && (c.custom?.[1]??c.gender)==='masculin'}/></td>
-      <td><AnswerBox checked={correction && (c.custom?.[1]??c.gender)==='féminin'}/></td>
-    </tr>)}</tbody></table>
+  if (id===29) return <GenreNombre rows={rows} correction={correction} offset={offset}/>
   if (id===48) return <div className="va-dictation">{rows.map((c,i)=><div key={i}>
     {num(i)}<span className="va-write">{key(c.label)}</span>
   </div>)}</div>
@@ -261,6 +258,11 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
         case 27: return <><span>{c.definite}{bare}</span><span className="va-write">{key(c.indefinite+bare)}</span></>
         case 31: case 32: {
           const male = id===31
+          if (face.unit==='a1-l02' || face.unit==='parente') {
+            const prompt=custom?.[0]??(male?pair!.masculine:pair!.feminine)
+            const answer=custom?.[1]??(male?pair!.feminine:pair!.masculine)
+            return <><span>{prompt}</span><span className="va-write">{key(answer)}</span></>
+          }
           if(custom)return <><span>{male?'Il':'Elle'} est {custom[0]}.</span><span className="va-write">{male?'Elle':'Il'} est {key(custom[1])}</span></>
           if (face.unit==='salutations') return <><span>{male?pair!.masculine:pair!.feminine}</span>
             <span className="va-write">{key(male?pair!.feminine:pair!.masculine)}</span></>
@@ -286,7 +288,8 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
 export function VocabulaireA1({face,correction,cards,exerciseNumbers}:{exerciseNumbers?:number[],face:Face,correction:boolean,cards:Card[]}) {
   const {tasks} = face.session!
   const training = face.options.training!
-  const saved = face.options.step && !training.quantity && !tasks.some(t=>[17,32,34,38,40,48].includes(t.id))
+  const saved = face.options.step && !training.quantity && !tasks.some(t=>[17,32,34,38,40,48].includes(t.id) ||
+    t.id===31 && (face.unit==='a1-l02' || face.unit==='parente'))
   const draw = face.options.draw ?? 0
   return <article className="fle-activity fle-dossier va-sheet" data-unit={face.unit} data-step="vocabulaire">
     {tasks.map(({id,batch},i)=>{

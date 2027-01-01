@@ -1,3 +1,4 @@
+import { nounValues } from './genre-nombre'
 import { parcoursA2 } from '../grammaire/a2/parcours'
 import { rencontres } from '../grammaire/a1/rencontres/modeles'
 import { ateliers } from '../grammaire/a1/parcours'
@@ -30,7 +31,7 @@ function accepts(c: Card, id: number) {
     case 23: return c.bare.length > 2
     case 26: return c.definite
     case 27: case 28: return c.indefinite
-    case 29: return c.gender
+    case 29: return nounValues(c)
     case 30: return c.partitive
     case 31: case 32: return c.pair
     case 33: case 34: return c.singular && c.plural

@@ -12,6 +12,17 @@ export type Practice = Pool & {
   preview?:(values:string[],index:number)=>string
 }
 
+// Les anciennes fiches de classement enregistraient le nom et parfois le genre.
+export function practiceValues(bank:Practice,index:number,edit?:string[]) {
+  const defaults=bank.values[index]
+  if (!edit) return defaults
+  if (edit.length===bank.fields.length) return edit
+  if (/(?:-v29|-extra-29)$/.test(bank.key)) {
+    return [edit[0]??defaults[0],edit[1]??defaults[1],defaults[2]]
+  }
+  return defaults
+}
+
 export function series<T>(key:string,rows:T[],count:number,fields:Field[],
   read:(row:T,index:number)=>string[],write:(row:T,values:string[])=>T,
   minimum=1,check?:Practice['check']) {
@@ -25,7 +36,7 @@ export function series<T>(key:string,rows:T[],count:number,fields:Field[],
     const rest=rows.map((_,i)=>i).filter(i=>!ids.includes(i))
     return [...ids,...rest].map(i=>{
       const edit=saved.edits?.[i]?.values
-      return edit && edit.length===fields.length ? write(rows[i],edit) : rows[i]
+      return edit ? write(rows[i],practiceValues(pool,i,edit)) : rows[i]
     })
   }
   return {pool,select}

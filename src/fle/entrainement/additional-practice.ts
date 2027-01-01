@@ -1,4 +1,5 @@
-import { series,checkGap } from '../comprehension/practice'
+import { nounFields, nounValues } from './genre-nombre'
+import { series,checkGap,type Field } from '../comprehension/practice'
 import { ordered } from '../dossier/worksheet'
 import { batches,minimumQuestions } from './plan'
 import { definition,type Card } from './lexique'
@@ -25,17 +26,19 @@ export function additionalPractice(unit:string,cards:Card[],id:number,training:T
     })
   const active=batches(cards,id,initialCount)[0]??[]
   const rows=[...ordered(active,draw),...all[0].slice(active.length)]
-  const fields:Record<number,string[]>={
+  const fields:Record<number,Field[]>={
+    29:nounFields,
     12:['Définition','Réponse'],15:['Mot','Définition'],30:['Nom','Réponse avec article'],
     35:['Groupe à accorder','Réponse'],37:['Phrase avec …','Réponse'],39:['Définition','Mot'],
     43:['Nom','Réponse avec article'],47:['Définition','Réponse'],
   }
   const label=[1,2,4,6,8,10,14,20,41,44,45,46].includes(id)
-  return series<ExtraCard[]>(key,rows.map(c=>[c]),training.quantity??active.length,fields[id]??['Mot'],
-    ([c])=>{
+  return series<ExtraCard[]>(key,rows.map((c,index)=>[{...c,index}]),training.quantity??active.length,fields[id]??['Mot'],
+    ([c],index)=>{
       switch(id){
         case 12:case 47:return [definition(c),c.bare]
         case 15:return [c.label,c.gloss!]
+        case 29:return nounValues(c,index)!
         case 30:return [c.bare,c.partitive+c.bare]
         case 35:return agreement(c)
         case 37:return [c.phrase!.replace('~','…'),c.bare]
