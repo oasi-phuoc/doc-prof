@@ -3,6 +3,7 @@ import { situationPractice } from './practice-bank'
 import type { Picked } from '../comprehension/questions'
 import { GoodForm } from './GoodForm'
 import type { GrammarBatch } from './questions'
+import { workshopFor } from './b1/WorkshopPage'
 import { reuse } from './b1/reemploi'
 import { ordered } from '../dossier/worksheet'
 import type { SituationBank, Situation } from './model'
@@ -10,8 +11,10 @@ import type { SituationBank, Situation } from './model'
 function Answer({ correction, item, lines = 1, example = false, question }: {
   correction: boolean, item: Situation, lines?: number, example?: boolean, question?:string
 }) {
+  const [unit,version]=item.id.split('/')
+  const workshop=example && workshopFor(unit,Number(version))
   return <>
-    {correction ? <p className="fd-key">{example && 'Exemple de réponse · '}{item.full}</p>
+    {correction ? <p className="fd-key">{example && (workshop ? 'Réponse possible · ' : 'Exemple de réponse · ')}{item.full}</p>
       : Array.from({length:lines}, (_,i) => <div key={i} className="fle-line"/>)}
     {question && <p><b>Justifiez.</b> {question}</p>}
     {correction && !example && <p className="fd-key">{item.reason}</p>}

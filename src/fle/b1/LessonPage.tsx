@@ -4,6 +4,7 @@ import { cards } from '../dossier/a2/model'
 import { lessonB1 } from './programme'
 import { situationBank, situationBanks } from '../grammaire/banks'
 import { grammarUnit } from '../grammaire/questions'
+import { WorkshopPage, workshopFor } from '../grammaire/b1/WorkshopPage'
 import { Practice } from '../grammaire/Practice'
 import scenes from './dossier-images.json'
 import './lesson.css'
@@ -30,6 +31,9 @@ export function LessonPage({ activity, correction, draw, batch,practice, support
   const { part } = activity
   const { words, expressions, points } = lesson
   const list = cards(...words)
+  const unit = grammarUnit(activity,'')
+  const bank = part==='point' && draw != null && (revision ? situationBank(unit,revision) : situationBanks.get(unit))
+  const workshop = bank && workshopFor(unit,bank.revision)
   function body() {
     switch (part) {
       case 'guide': return <>
@@ -70,22 +74,23 @@ export function LessonPage({ activity, correction, draw, batch,practice, support
         const [name, rule, phrase, answer, example] = points[activity.index]
         const intro=!batch?.offset && support!=='after'
         const last=!batch || batch.offset+batch.length===batch.total
-        const unit = grammarUnit(activity,'')
-        const bank = draw != null && (revision ? situationBank(unit,revision) : situationBanks.get(unit))
         return <>
-          {intro && <p className="fle-instruction"><b>Lisez</b> la règle et <b>observez</b> l’exemple.</p>}
+          {intro && !workshop && <p className="fle-instruction"><b>Lisez</b> la règle et <b>observez</b> l’exemple.</p>}
           <h2>{name}</h2>
-          {intro && <section><h3>Observez</h3>
+          {intro && <section>{!workshop && <h3>Observez</h3>}
             <div className="fle-dossier-scene">
               <Scene topic={activity.topic} kind={`grammaire-${activity.index+1}`}/>
               <p className="fd-note">
+                {workshop && bank && <>{bank.rule}<br/></>}
                 {example.split(/\[([^\]]+)\]/).map((text,i) => i%2 ? <b key={i}>{text}</b> : text)}
               </p>
             </div>
           </section>}
-          {intro && <section><h3>À retenir</h3><p>{bank ? bank.rule : rule}</p></section>}
+          {intro && !workshop && <section><h3>À retenir</h3><p>{bank ? bank.rule : rule}</p></section>}
+          {intro && workshop && <WorkshopPage entry={workshop} correction={correction}/>}
           {support==='only' ? null : bank ? <>
-            <p className="fle-instruction"><b>Lisez</b> la question. <b>Choisissez</b> la bonne forme pour la réponse.</p>
+            {workshop ? <p className="fle-instruction"><b>Choisissez</b> la bonne forme. <b>Écrivez</b> la phrase.</p> :
+              <p className="fle-instruction"><b>Lisez</b> la question. <b>Choisissez</b> la bonne forme pour la réponse.</p>}
             <Practice practice={practice} bank={bank} batch={batch} draw={draw!} correction={correction} story/>
           </> : <>
           <section><h3>Complétez la phrase</h3><p>{phrase}</p>
@@ -115,7 +120,7 @@ export function LessonPage({ activity, correction, draw, batch,practice, support
       </>
     }
   }
-  return <article lang="fr" className="fle-activity fle-dossier fle-b1" data-step={part} data-unit={activity.topic}>
+  return <article lang="fr" className="fle-activity fle-dossier fle-b1" data-step={part} data-unit={activity.topic} data-b1-workshop={workshop ? unit : undefined}>
     {(part==='guide' || part==='task') && <header><b>{part==='guide' ? 'Guide pédagogique' : activity.category}</b>
       <span>{part==='guide' ? '90 min' : correction && 'Corrigé'}</span>
     </header>}

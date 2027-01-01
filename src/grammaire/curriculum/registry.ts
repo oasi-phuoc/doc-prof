@@ -197,8 +197,12 @@ for (const bank of GRAMMAR_ACTIVE_BANKS) {
 export function selectedPracticeBank(bank: GrammarBank, pinned?: string[]) {
   if (!pinned?.length) return bank
   if (bank.level==='B1') {
-    const legacy = previousB1.find(b=>b.activityId===bank.activityId &&
-      b.units.some(u=>pinned.includes(u.id) && !bank.units.some(c=>c.id===u.id)))
+    // Les anciennes révisions ont des questions communes. Distinguer les
+    // archives avec tous les identifiants spécifiques au tirage enregistré.
+    const missing = pinned.filter(id=>!bank.units.some(u=>u.id===id))
+    const archives = previousB1.filter(b=>b.activityId===bank.activityId)
+    const legacy = missing.length && (archives.find(b=>missing.every(id=>b.units.some(u=>u.id===id)))
+      ?? archives.find(b=>missing.some(id=>b.units.some(u=>u.id===id))))
     if (legacy) return legacy
   }
   if (bank.units.some(unit => pinned.includes(unit.id))) return bank

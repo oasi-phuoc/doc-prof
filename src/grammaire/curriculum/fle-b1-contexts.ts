@@ -1,7 +1,7 @@
 import { reprises } from '@/fle/grammaire/b1/reprises'
 import { programme } from '@/fle/b1/programme'
 import paths from '@/fle/grammar-paths.json'
-import { b1Banks, updatedB1 } from '@/fle/grammaire/b1'
+import { b1Banks, secondB1, updatedB1 } from '@/fle/grammaire/b1'
 import type { Situation, SituationBank } from '@/fle/grammaire/model'
 import type { GrammarBank, GrammarUnit } from './types'
 
@@ -21,6 +21,8 @@ function practice(typeId: string, kind: GrammarUnit['kind'], c: Situation, posit
   const id = typeId + '-' + c.id.replaceAll('/', '-')
   const source = { typeId, position, path: 'src/fle/grammaire/b1/index.ts', partition: c.id }
   const base = { id, source, answers: [c.full], explanation: c.reason }
+  const album = c.id.startsWith('b1-l01-') && c.id.includes('/3/')
+  const formation = c.id.startsWith('b1-l02-1/2/')
   switch (kind) {
     case 'transform':
       return {
@@ -61,9 +63,9 @@ function practice(typeId: string, kind: GrammarUnit['kind'], c: Situation, posit
       if (typeId === 'gram-ex-k12-qcm-conj') {
         cue = c.source + ' Réagis avec le subjonctif passé.'
       } else if (typeId === 'gram-ex-pqp-qcm-conj') {
-        cue = c.cue + ' Mets « ' + c.hint + ' » au plus-que-parfait.'
+        cue = c.cue + (album ? ' Mettez « ' : ' Mets « ') + c.hint + ' » au plus-que-parfait.'
       } else if (typeId === 'gram-ex-accord-pp-qcm-verbe') {
-        cue = c.cue + ' Écris le participe de « ' + c.hint + ' ».'
+        cue = c.cue + (album ? ' Écrivez' : ' Écris') + ' le participe de « ' + c.hint + ' ».'
       } else if (typeId === 'gram-ex-j8-qcm-conj') {
         cue = c.source + ' Reformule avec « ' + c.hint + ' » au conditionnel présent.'
       } else if (typeId === 'gram-ex-double-aux-qcm-verbe') {
@@ -95,7 +97,7 @@ function practice(typeId: string, kind: GrammarUnit['kind'], c: Situation, posit
       } else if (typeId === 'gram-ex-futur-anterieur-qcm-conj') {
         cue = 'Mets « ' + c.hint + ' » au futur antérieur.'
       } else if (typeId === 'gram-ex-k11-qcm-verbe') {
-        cue = 'Utilise « à », « de » ou « d’ ».'
+        cue = formation ? c.cue : 'Utilise « à », « de » ou « d’ ».'
       } else if (typeId === 'gram-ex-k7-qcm-verbe') {
         cue = 'Choisis entre « bien que », « même si » et « malgré ».'
       }
@@ -122,13 +124,17 @@ export function contextualB1(bank: GrammarBank): GrammarBank {
 // Une ancienne fiche enregistre la révision ou les identifiants des cas choisis.
 export function archivedB1(bank: GrammarBank): GrammarBank[] {
   const original = bank.level === 'B1' && activities.get(bank.activityId)
-  return original && updatedB1.has(original.unit) ? [withStory(bank,original)] : []
+  if (!original || !updatedB1.has(original.unit)) return []
+  const second = secondB1.get(original.unit)
+  return second && second !== updatedB1.get(original.unit)
+    ? [withStory(bank,second), withStory(bank,original)]
+    : [withStory(bank,original)]
 }
 
 function withStory(bank: GrammarBank, story: SituationBank): GrammarBank {
   const kind = bank.units[0].kind
   const additions: GrammarUnit[] =
-    bank.activityId === 'gram-ex-k11-curriculum-t'
+    story.revision === 1 && bank.activityId === 'gram-ex-k11-curriculum-t'
       ? reprises.map(({ prompt, answer, explanation }, position) => ({
           id: bank.activityId + '-b1-reprise-1-' + (position + 1),
           kind: 'transform',
@@ -148,7 +154,8 @@ function withStory(bank: GrammarBank, story: SituationBank): GrammarBank {
       : story.cases.map((c, i) => practice(bank.activityId, kind, c, i))
   // Les trois séries « ce qui / ce que / ce dont » reprenaient les mêmes
   // amorces, avec plusieurs élisions fautives. Les anciens tirages restent lisibles.
-  const replace = story.unit === 'b1-l13-2'
+  const workshop = story.revision === 3 || (story.unit.startsWith('b1-l02-') && story.revision === 2)
+  const replace = story.unit === 'b1-l13-2' || workshop
   const instructions = { ...bank.instructions }
   if (kind === 'transform' && !bank.activityId.includes('-progressive-'))
     instructions.transform = 'Lis la phrase et la consigne. Réécris la phrase. Garde le sens.'
@@ -160,6 +167,14 @@ function withStory(bank: GrammarBank, story: SituationBank): GrammarBank {
   ) {
     instructions.choice = 'Lis la situation. Choisis la bonne réponse.'
     instructions.gap = 'Lis la situation. Complète la phrase.'
+  }
+  if (workshop) {
+    if (kind === 'transform') instructions.transform = 'Lisez la consigne. Réécrivez la phrase en gardant les faits.'
+    if (kind === 'correct') instructions.correct = 'Corrigez la partie indiquée. Réécrivez la phrase.'
+    if (kind === 'completion' && story.unit === 'b1-l02-1') {
+      instructions.choice = 'Choisissez la préposition. Vérifiez si elle se combine avec un article.'
+      instructions.gap = 'Complétez avec la préposition et l’article nécessaires.'
+    }
   }
   return {
     ...bank,

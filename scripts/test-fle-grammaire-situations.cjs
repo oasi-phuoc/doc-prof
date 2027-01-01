@@ -2870,7 +2870,8 @@ test('Souvenirs · revenir sur un fait antérieur et situer le complément dans 
   const {situationBank}=get('grammaire/banks')
   const [events, album] = ['b1-l01-1','b1-l01-2'].map(unit=>{
     const live=situationBanks.get(unit)
-    assert.equal(live.revision,2)
+    assert.equal(live.revision,3)
+    assert.equal(situationBank(unit,2).cases[0].id,unit+'/2/1')
     assert.equal(situationBank(unit,1).cases[0].id,unit+'/1/1')
     return live.cases
   })
@@ -2888,4 +2889,34 @@ test('Souvenirs · revenir sur un fait antérieur et situer le complément dans 
     assert.ok(c.gap.split('…')[0].toLowerCase().includes(object),c.id)
   }
   for(const c of album)assert.equal(c.gap.replace('…','('+c.hint+')'),c.source,c.id)
+})
+
+test('B1 · le nouveau support de départ reste solidaire de sa correction et absent des anciennes fiches',()=>{
+  const {workshopFor}=get('grammaire/b1/WorkshopPage')
+  for (const topic of ['fle-b1-l01','fle-b1-l02']) for (const activity of fleTypes.filter(a=>a.topic===topic && a.part==='point')) {
+    const unit=topic.slice(4)+'-'+(activity.index+1)
+    const revision=situationBanks.get(unit).revision
+    const entry=workshopFor(unit,revision)
+    const props={activity,revision,draw:18}
+    const base=render(LessonPage,{...props,support:'only'},false)
+    const key=render(LessonPage,{...props,support:'only'},true)
+    assert.ok(base.includes(entry.task.split('…')[0]) && base.includes(entry.write))
+    assert.ok(key.includes(entry.solution) && key.includes(entry.possible))
+    assert.ok(!base.includes(entry.solution) && !base.includes(entry.possible))
+    assert.ok(!render(LessonPage,{...props,support:'after'},false).includes(entry.task))
+    assert.ok(!render(LessonPage,{...props,revision:revision-1},false).includes(entry.task))
+  }
+  const preps=situationBanks.get('b1-l02-1').cases
+  assert.deepEqual(new Set(preps.map(c=>c.answer)),new Set(['à','au','aux','de','d’','du','des']))
+  for (const c of preps) {
+    if(c.answer==='d’')assert.match(c.full,/d’[aeioué]/)
+    assert.doesNotMatch(c.full,/\b(?:de|à) (?:les|le) /)
+  }
+  const movements=situationBanks.get('b1-l02-2').cases
+  for(let i=0;i<50;i+=2) {
+    const [move,object]=movements.slice(i,i+2)
+    assert.match(move.answer,/^est /)
+    assert.match(object.answer,/^a /)
+    assert.equal(move.answer.slice(4).replace(/e$/,''),object.answer.slice(2))
+  }
 })

@@ -1,5 +1,6 @@
 import { makeBank } from '../model'
 import { relatives } from './relatives'
+import { formation } from './formation'
 import { souvenirs } from './souvenirs'
 import { memories } from '../anteriorite'
 import { agreements } from '../accord'
@@ -14,7 +15,16 @@ import { facts, neutral } from './medias'
 import { nature, concession } from './quartier'
 
 // La leçon et les exercices de la bibliothèque changent de série ensemble.
-export const updatedB1 = new Map([relatives, ...souvenirs].map(bank => [bank.unit, bank]))
+export const secondB1 = new Map([relatives, ...souvenirs, ...formation].map(bank => [bank.unit, bank]))
+
+// Les légendes et la frise accompagnent les mêmes 50 cas. Les anciens
+// tirages sans ce support gardent leur révision et leurs identifiants.
+const albums = souvenirs.map(bank => ({
+  ...bank,
+  revision: 3 as const,
+  cases:bank.cases.map(c=>({...c,id:c.id.replace('/2/','/3/')})),
+}))
+export const updatedB1 = new Map([...secondB1.values(), ...albums].map(bank => [bank.unit, bank]))
 
 export const b1Banks = [
   makeBank(

@@ -230,22 +230,23 @@ test('B1 · 55 banques, un tirage par les deux accès, corrigés et révisions c
       assert.equal(library.get(id),bank)
       const index=programme[topic].points.findIndex(([title])=>title===notion)
       const cases=situationBanks.get(topic.slice(4)+'-'+(index+1)).cases
-      const previous=grammarBankFor(id,'B1',bank.revision.replace(/-situations-b1-[12]$/,''))
+      const previous=grammarBankFor(id,'B1',bank.revision.replace(/-situations-b1-[123]$/,''))
       assert.ok(previous && previous!==bank,id)
-      if (cases[0].id.includes('/2/')) {
-        const legacy=grammarBankFor(id,'B1',previous.revision+'-situations-b1-1')
+      const version = Number(cases[0].id.split('/')[1])
+      for (let revision=1;revision<version;revision++) {
+        const legacy=grammarBankFor(id,'B1',previous.revision+'-situations-b1-'+revision)
         assert.ok(legacy && legacy!==previous && legacy!==bank,id)
         const last=legacy.units.at(-1)
-        assert.equal(last.source.partition,topic.slice(4)+'-'+(index+1)+'/1/50')
+        assert.equal(last.source.partition,id==='gram-ex-k11-curriculum-t' ? 'b1-reprises-1' : topic.slice(4)+'-'+(index+1)+'/'+revision+'/50')
         assert.equal(selectedPracticeBank(bank,[legacy.units[0].id,last.id]),legacy)
         assert.equal(selectedPracticeBank(bank,[bank.units.at(-1).id]),bank)
       }
       const additions=bank.units.slice(-50)
       assert.equal(new Set(additions.map(u=>u.id)).size,50)
       for (const [i,u] of additions.entries()) {
-        if(id==='gram-ex-k11-curriculum-t') {
-          assert.match(u.answers[0],/ (y|en) /)
-          continue
+        if(id==='gram-ex-k11-curriculum-t'){
+          const old=grammarBankFor(id,'B1',previous.revision+'-situations-b1-1')
+          assert.match(old.units.slice(-50)[i].answers[0],/ (y|en) /)
         }
         const c=cases[i]
         assert.equal(u.source.partition,c.id)
@@ -284,7 +285,7 @@ test('B1 · 55 banques, un tirage par les deux accès, corrigés et révisions c
       total+=bank.units.length
     }
   }
-  assert.equal(total,5720)
+  assert.equal(total,5720-330-250)
   assert.equal(modes,75)
 })
 
@@ -298,7 +299,7 @@ test('B1 · le dossier renouvelle chaque règle et les sauts manuels restent pri
     for(const {type,options} of points){
       const first=options.fleDossier
       const next=redrawDossier(first,17,0)
-      const expected=['b1-l01-1','b1-l01-2','b1-l04-1'].includes(topic.slice(4)+'-'+(type.index+1)) ? 2 : 1
+      const expected=topic==='fle-b1-l01' ? 3 : ['b1-l02-1','b1-l02-2','b1-l04-1'].includes(topic.slice(4)+'-'+(type.index+1)) ? 2 : 1
       assert.equal(first.grammarRevision,expected)
       assert.equal(next.grammarRevision,expected)
       assert.notEqual(first.draw,next.draw)
