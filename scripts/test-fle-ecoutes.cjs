@@ -169,7 +169,7 @@ for(const [unit,{focus}] of Object.entries(sceneTopics)){
 console.log('Tirages thématiques, images, anciens QR et corrigés vérifiés sur',Object.keys(sceneTopics).length,'sous-thèmes.')
 
 // Les nouveaux dialogues thématiques ne doivent pas remplacer le tirage figé en version 1.
-assert.equal(revisedSceneUnits.size,20)
+assert.equal(revisedSceneUnits.size,21)
 for (const unit of revisedSceneUnits) {
   assert.equal(sceneRevisionFor(unit),2)
   for (const draw of [0,1,17,111,375]) {

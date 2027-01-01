@@ -315,11 +315,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Préparer une journée de menus équilibrés | Disponible |
 | | | Prévenir qu’on rentre trop tard pour dîner | Disponible |
 | | | Réserver une place au petit-déjeuner du foyer | Disponible |
-| 5. Les activités du quotidien | Passer de toujours à ne… jamais | Répartir les tâches entre colocataires | Texte prêt |
-| | | Trouver une activité régulière à faire ensemble | Texte prêt |
-| | | Identifier les tâches oubliées dans un planning | Texte prêt |
-| | | Préparer une journée sans écran | Texte prêt |
-| | | Choisir une aide pour une tâche qu’on ne fait jamais | Texte prêt |
+| 5. Les activités du quotidien | Passer de toujours à ne… jamais | Répartir les tâches entre colocataires | Disponible |
+| | | Trouver une activité régulière à faire ensemble | Disponible |
+| | | Identifier les tâches oubliées dans un planning | Disponible |
+| | | Préparer une journée sans écran | Disponible |
+| | | Choisir une aide pour une tâche qu’on ne fait jamais | Disponible |
 
 ## A1 · Le travail et les collègues
 
