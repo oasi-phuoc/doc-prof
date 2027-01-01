@@ -71,6 +71,10 @@ def spoken(text):
     # Homophones pour lesquels le moteur propose parfois une lecture anglaise.
     text = text.replace("’", "'").replace("Madame Roy", "Madame Roi").replace("à la menthe", "à la mante")
     text = re.sub(r"\bLine\b", "Lyne", text)
+    if text == "Halloween":
+        text = "Halowine"
+    if text == "bleus":
+        text = "bleu"
     if text == "bruns":
         text = "brun"
     def hour(match):

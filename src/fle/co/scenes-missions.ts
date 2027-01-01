@@ -163,6 +163,27 @@ const scenes:[code:number,id:string,step:number,group:string][]=[
   [457,'atelier-inscription-3',2,'guichet'],
   [458,'atelier-inscription-4',2,'piscine'],
   [459,'atelier-inscription-5',2,'bibliotheque'],
+  [460,'atelier-tempsJournee-1',2,'appel'],
+  [461,'atelier-tempsJournee-2',2,'accueil'],
+  [462,'atelier-tempsJournee-3',2,'telephone'],
+  [463,'atelier-tempsJournee-4',2,'stage'],
+  // Le code 464 est réservé au cinquième atelier de la journée.
+  // Les missions réécrites ont leur propre dialogue et leur propre image.
+  // Les codes 351–364 des anciennes fiches restent lisibles.
+  [465,'voisin',3,'voisin'],
+  [466,'sortie',2,'enfant'],
+  [467,'album',2,'photo'],
+  [468,'affaires',2,'affaires'],
+  [469,'accueilfrere',2,'gare'],
+  [470,'commune',2,'guichet'],
+  [471,'assurance',2,'assurance'],
+  [472,'profils',2,'inscription'],
+  [473,'foyer',2,'panier'],
+  [474,'grandsparents',2,'visite'],
+  [475,'arbre',2,'arbre'],
+  [476,'mariage',2,'mariage'],
+  [477,'urgence',2,'enfant'],
+  [478,'souvenir',2,'photo'],
 ]
 
 export const missionScenes=scenes.flatMap(([code,id,step,group])=>{
