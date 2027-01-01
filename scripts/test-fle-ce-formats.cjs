@@ -96,8 +96,12 @@ const firstIndex = {
   'forfaitA2':41,
   'reportageA2':37,
   'a2-l05':37,
+  'piqueNiqueA2':44,
+  'a2-l06':44,
 }
 const topics = {
+  'a2-l06':/comité|invitation|invit[ée]|inscri|répon|confirm|prév[eé]|rencontre|association|fête|particip|repas|groupe|places?|parc|voisin|attendr|boisson|verres?|présence/iu,
+  'piqueNiqueA2':/pique-niqu|repas|panier|parc|rivière|sandwich|bouteille|pain|boisson|boîte|barbecue|gâteau|salade|goûter|table|gril|gourde|pomme|jus|limonade|nappe|fromage|couverture|promenade|verre|déjeuner|plats?/iu,
   'a2-l05':/exposition|musée|statue|galerie|visite|guid[eé]|bibliothèque|photo|tableau|gare|spectacle|sculpture|portrait|artiste|dessin|collection|œuvre|portrait|affiche|salle/iu,
   'reportageA2':/marché|reportage|interview|journal|marchand|radio|vente|vendeu|producteur|filmer|caméra|tournage|télévision|stand|studio|micro|photo|enregistrement|panier|émission/iu,
   'forfaitA2':/téléphon|forfait|mobile|giga|internet|appel|réseau|abonnement|ligne|smartphone|boutique|facture|données|carte|chargeur|tarif|magasin/iu,
