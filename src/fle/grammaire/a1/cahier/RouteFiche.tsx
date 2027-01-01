@@ -30,11 +30,11 @@ export function Route({id,texte:[a,b,c],correction,inverse}:Cas){
     {reponse('Oui, je peux vous prendre '+a+'.')}
   </>
   if(id===781){
-    const choix=(v:string[])=><>( {(inverse?v.slice().reverse():v).map((s,i)=>
+    const choix=(v:string[],retourner?:boolean)=><>( {(retourner?v.slice().reverse():v).map((s,i)=>
       <span key={s}>{i?' / ':''}<b className={correction&&s===v[0]?'fd-key fgc-entoure':''}>{s}</b></span>)} )</>
     return <>
       <Trajet villes={[a,b,c]}/>
-      Le car part {choix([depart(a),depart(b)])} et arrive {choix(['à '+c,'à '+a])}.
+      Le car part {choix([depart(a),depart(b)],inverse)} et arrive {choix(['à '+c,'à '+a],b.length%2?inverse:!inverse)}.
     </>
   }
   if(id===782)return <><Trajet villes={[a,b]}/>{reponse(annonce(a,b))}</>

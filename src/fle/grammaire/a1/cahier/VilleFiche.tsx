@@ -5,6 +5,10 @@ import { guider, raison } from './ville'
 import { ligne, trou, type Cas } from './Elements'
 import { Relier } from './CentresFiche'
 
+function enseigne(lieu:string,etat:'Fermé'|'Ouvert'){
+  if(lieu==='les toilettes publiques')return etat+'es'
+  return lieu.startsWith('la ')||lieu==='l’épicerie'?etat+'e':etat
+}
 function Ligne({numero,halte,fin}:{numero:string,halte?:string,fin:string}){
   return <div className="fgc-ligne-bus">
     <b>{numero}</b>{halte&&<><span/>{cap(nom(halte))}</>}<span/>{cap(nom(fin))}
@@ -80,7 +84,7 @@ export function Ville({id,texte:[a,b,c,d],correction,inverse}:Cas){
     </div>
   </>
   if(id===731)return <>
-    <div>Allez {destination(a)}. Tournez {d}.</div>
+    <div>Allez jusqu’{destination(a)}. Tournez {d}.</div>
     <Carrefour centre={a} gauche={b} droite={c} reponse={correction?d:undefined}/>
     {reponse(cap(d==='à droite'?c:b)+'.')}
   </>
@@ -105,8 +109,8 @@ export function Ville({id,texte:[a,b,c,d],correction,inverse}:Cas){
   </div>)}</>
   if(id===743)return <>
     <div className="fgc-duo">
-      <div className="fgc-boutique">{cap(a)}<br/><b>Fermé</b></div>
-      <div className="fgc-boutique">{cap(b)}<br/><b>Ouvert</b></div>
+      <div className="fgc-boutique">{cap(a)}<br/><b>{enseigne(a,'Fermé')}</b></div>
+      <div className="fgc-boutique">{cap(b)}<br/><b>{enseigne(b,'Ouvert')}</b></div>
     </div>Je vais {destination(a)}.{reponse('Je vais '+destination(b)+'.')}
   </>
   if(id===744)return <>{[a,b].map((l,i)=><div key={l}>

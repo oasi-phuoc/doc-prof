@@ -42,9 +42,9 @@ const commande=[liste('Départ',uniques(conseils.map(v=>v[0]))),liste('Suite',un
 const demarches=[
   ['Envoyer un colis','la poste'],['Acheter un livre','la librairie'],['Retirer de l’argent','la banque'],['Acheter du poisson','la poissonnerie'],
   ['Prendre du poulet','la boucherie'],['Demander une attestation de domicile','la mairie'],['Acheter un cahier','la papeterie'],['Porter plainte','le commissariat'],
-  ['Faire couper mes cheveux','le salon de coiffure'],['Acheter du pain','la boulangerie'],['Choisir des légumes','le marché'],['Acheter du sel','l’épicerie'],
+  ['Me faire couper les cheveux','le salon de coiffure'],['Acheter du pain','la boulangerie'],['Choisir des légumes','le marché'],['Acheter du sel','l’épicerie'],
   ['Acheter un journal','le kiosque'],['Rendre un livre','la bibliothèque'],['Acheter un manteau','la boutique'],['Faire les courses de la semaine','le supermarché'],
-  ['Prendre un bus','l’arrêt de bus'],['Acheter mes médicaments','la pharmacie'],['Trouver des toilettes en ville','les toilettes publiques'],['Monter dans le train','la gare'],
+  ['Prendre un bus','l’arrêt de bus'],['Acheter mes médicaments','la pharmacie'],['Me laver les mains','les toilettes publiques'],['Monter dans le train','la gare'],
 ]
 const ville=demarches.map(([,n])=>n)
 const associer=[

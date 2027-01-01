@@ -1,5 +1,6 @@
 const {test}=require('node:test')
 const assert=require('node:assert/strict')
+const {existsSync}=require('node:fs')
 const {createElement}=require('react')
 const {renderToStaticMarkup}=require('react-dom/server')
 const {root,load}=require('./gattegno-loader.cjs')
@@ -93,6 +94,10 @@ for(const [unit,notion,first,capacites] of parcours) {
       for(const quantity of [1,value,max]){
         const f=face({...options,training:{...options.training,quantity}})
         const a=render(f),b=render(f,true)
+        if(quantity===max)for(const image of (a+b).match(/<img\b[^>]*>/g)??[]){
+          const source=image.match(/\bsrc="([^"]+)"/)?.[1]
+          assert.ok(source&&existsSync(root+'/public'+source),id+' · '+image)
+        }
         assert.notEqual(a,b)
         assert.equal(new Set(a.match(/data-case="[^"]+"/g)).size,quantity,id)
         assert.deepEqual(a.match(/data-case="[^"]+"/g),b.match(/data-case="[^"]+"/g))
@@ -157,11 +162,14 @@ test('A1.18 · suivre le plan et passer à l’impératif',()=>{
   assert.match(corrige(731,'le pont','la place','la fontaine','à droite'),/La fontaine[.]/)
   assert.match(corrige(723,'2','5','la piscine'),/Les lignes 2 et 5 vont à la piscine[.]/)
   assert.match(corrige(743,'la boutique','le marché'),/Je vais au marché[.]/)
+  assert.match(corrige(743,'l’épicerie','les toilettes publiques'),/Fermée.*Ouvertes/)
+  assert.match(corrige(744,'la pharmacie','les toilettes publiques'),/Je vais aux toilettes publiques pour me laver les mains[.]/)
 })
 
 test('A1.19 · titres de transport, voyageurs et trajet du retour',()=>{
   const {depart}=get('grammaire/a1/cahier/route')
   assert.equal(depart('Aigle'),'d’Aigle')
+  assert.equal(depart('Yverdon'),'d’Yverdon')
   assert.equal(depart('Sion'),'de Sion')
   const {Train}=get('grammaire/a1/cahier/TrainFiche')
   const {Route}=get('grammaire/a1/cahier/RouteFiche')

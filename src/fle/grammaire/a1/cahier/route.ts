@@ -1,7 +1,7 @@
 import { lecon, liste, modele, distincts } from './modele'
 import { vowel } from '../support'
 const villes=['Sion','Martigny','Aigle','Montreux','Genève','Lausanne','Morges','Nyon','Neuchâtel','Fribourg','Berne','Olten','Zurich','Bâle','Yverdon','Vevey','Orbe','Avenches','Estavayer','Bulle','Delémont']
-export const depart=(ville:string)=>(vowel(ville)?'d’':'de ')+ville
+export const depart=(ville:string)=>(vowel(ville)||ville==='Yverdon'?'d’':'de ')+ville
 const trajets=[
   [0,1,2],[1,2,3],[2,3,15],[3,15,5],[15,5,6],[5,6,7],[6,7,4],[4,5,14],[14,16,5],[9,17,8],
   [9,10,11],[10,11,12],[13,11,10],[11,10,9],[8,14,5],[17,18,14],[14,18,17],[9,19,15],[20,13,11],[2,1,0],
