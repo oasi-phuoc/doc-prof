@@ -119,8 +119,12 @@ const firstIndex = {
   'parcoursSanteA2':34,
   'a2-l16':34,
   'coursesA2':37,
+  'a2-l17':37,
+  'loyersA2':33,
 }
 const topics = {
+  'loyersA2':/loyer|location|logement|appartement|studio|maison|immeuble|chambre|régie|bail|locataire/iu,
+  'a2-l17':/ingrédient|noix|recette|sésame|allerg|étiquette|composition|aliment|pâte|sirop|soupe/iu,
   'coursesA2':/courses|marché|panier|légume|fruit|repas|épicerie|magasin|caisse|achat|provisions/iu,
   'a2-l16':/entraîn|séance|sport|stade|club|piscine|tennis|patinoire|karaté|danse|hockey|rugby|boxe|yoga|basket|natation|patins|ski|kayak/iu,
   'parcoursSanteA2':/parc|course|courir|courait|courais|coureur|sentier|fontaine|entraînement|randonnée|sport/iu,
