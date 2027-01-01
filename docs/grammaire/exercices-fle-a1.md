@@ -372,8 +372,15 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| Les parties du corps | Mettre la partie du corps au pluriel | Le nom et son déterminant indiquent plusieurs parties du corps. | « Je rapproche le talon pour danser. » Comment faire ce geste des deux côtés ?<br>→ Je rapproche les talons pour danser. |
+| Les parties du corps | Mettre la partie du corps au pluriel | Le nombre détermine l’article. Bras et index ne changent pas au pluriel. | « Le podologue regarde (un orteil) blessé après la marche. » Quel groupe écrire avec le, la, l’ ou les ?<br>→ Le podologue regarde l’orteil blessé après la marche. |
 | Les parties du visage | Choisir le, la, l’ ou les pour les parties du visage | L’article correspond au nom indiqué. Vérifiez en particulier l’œil et les yeux. | Sous la bouche, le père porte une barbe noire. Mot · barbe · féminin singulier. Que pouvez-vous dire ?<br>→ L’enfant dessine la barbe de son père. |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| Les parties du corps | G04 · Un côté du corps ou les deux ? | Lisez le nombre à côté du dessin. Choisissez le bon groupe de mots pour chaque geste. |
+| Les parties du corps | G07 · Montrer les parties du corps | Écrivez le nom avec le, la, l’ ou les. Vérifiez la fin du nom quand vous montrez plusieurs parties. |
+| Les parties du corps | G08 · Corriger la fiche des mouvements | Corrigez les mots en gras selon le nombre indiqué. Recopiez toute la phrase. |
+| Les parties du corps | G16 · Décrire les gestes sans modèle | Complétez avec le nom et son article. Pensez aux noms qui ne changent pas au pluriel. |
 
 ### [A1.16 · Chez le médecin](exercices-a1-par-sous-theme.md#a116)
 

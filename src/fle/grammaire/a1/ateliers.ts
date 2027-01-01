@@ -8,6 +8,12 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  monCorps:{
+    4:['Un côté du corps ou les deux ?','Lisez le nombre à côté du dessin. Choisissez le bon groupe de mots pour chaque geste.'],
+    7:['Montrer les parties du corps','Écrivez le nom avec le, la, l’ ou les. Vérifiez la fin du nom quand vous montrez plusieurs parties.'],
+    8:['Corriger la fiche des mouvements','Corrigez les mots en gras selon le nombre indiqué. Recopiez toute la phrase.'],
+    16:['Décrire les gestes sans modèle','Complétez avec le nom et son article. Pensez aux noms qui ne changent pas au pluriel.'],
+  },
   descriptionLieu:{
     4:['Nommer, montrer ou situer ?','Lisez la question. Choisissez les premiers mots de la réponse. Le canari vous rappelle le mot de lieu.'],
     7:['Où sont les objets ?','Complétez chaque dialogue. Pour répondre à une question avec « où », reprenez le nom avec il, elle, ils ou elles.'],

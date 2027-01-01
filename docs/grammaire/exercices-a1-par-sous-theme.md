@@ -175,7 +175,7 @@
 
 | Sous-thème | Vocabulaire · départ | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Les parties du corps | 15 mots<br>**19** · sauf V31, V32, V51 | 15 mots<br>**19** · sauf V31, V32, V51 | Mettre la partie du corps au pluriel · 50 situations<br>G11 · Je gonfle la joue pour faire rire. (**Mettez « la joue » au pluriel.**) → Je gonfle les joues pour faire rire.<br>G12 · Je cache le poignet sous les manches. (**Mettez « le poignet » au pluriel.**) → Je cache les poignets sous les manches. |
+| Les parties du corps | 15 mots<br>**19** · sauf V31, V32, V51 | 15 mots<br>**19** · sauf V31, V32, V51 | Mettre la partie du corps au pluriel · 50 situations<br>G11 · Elle montre (deux poignets) au professeur de danse. (**Remplacez le nombre par le, la, l’ ou les.**) → Elle montre les poignets au professeur de danse.<br>G12 · La joueuse protège (deux doigts) avec une bande. (**Remplacez le nombre par le, la, l’ ou les.**) → La joueuse protège les doigts avec une bande. |
 | Les parties du visage | 15 mots<br>**19** · sauf V31, V32, V51 | 15 mots<br>**19** · sauf V31, V32, V51 | Choisir le, la, l’ ou les pour les parties du visage · 50 situations<br>G11 · La coiffeuse attache (cheveu) avec un ruban. (**Écrivez le nom au pluriel avec le, la, l’ ou les.**) → La coiffeuse attache les cheveux avec un ruban.<br>G12 · Je me mouche quand j’ai (nez) bouché. (**Écrivez le nom au singulier avec le, la, l’ ou les.**) → Je me mouche quand j’ai le nez bouché. |
 
 ## A1.16

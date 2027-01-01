@@ -1,3 +1,4 @@
+import { gestes } from './gestes'
 import { buffet } from './fete'
 import { rituels } from './habitudes'
 import { inscription } from './renseignements'
@@ -84,6 +85,7 @@ const units: Record<string, string> = {
 export function a1Lesson(sheet: string, revision?:1|2) {
   const unit=units[sheet] ?? units[sheet.replace(/-1$/, '')]
   // Les anciens tirages de boulangerie étaient associés au marché.
+  if (revision!==1 && unit==='monCorps') return gestes
   if (revision!==1 && unit==='buffet') return buffet
   if (revision!==1 && unit==='rituels') return rituels
   if (revision!==1 && unit==='inscription') return inscription
