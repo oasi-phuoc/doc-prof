@@ -1066,7 +1066,12 @@
       "scenes": ["Nora appelle Bruno. Elle hésite entre deux paires de chaussures.","Au téléphone, Bruno explique ce que prête l’entreprise.","Nora met ses chaussures fermées. Son carnet est dans le sac.","À l’accueil, Bruno donne des lunettes de protection à Nora."],
       "firstClue": "Nora téléphone devant deux paires de chaussures.",
       "transferAlt": "Une boulangère prête un tablier à un homme qui vient apprendre à faire du pain."},
-    {"id": "atelier-entreprise-5", "title": "Informer l’équipe d’un changement de poste", "question": "Où travaille Ana dès lundi ?", "answer": "À la vente", "alternative": "Au secrétariat", "detail": "Elle change de service"}
+    {"id": "atelier-entreprise-5", "title": "Informer l’équipe d’un changement de poste", "question": "Où travaille Ana dès lundi ?", "answer": "À la vente", "alternative": "Au secrétariat", "detail": "Elle change de service",
+      "speakers": ["Rose","Hugo"],
+      "exchange": ["Hugo, tu peux prévenir les collègues pour Ana ? Elle change de service.","Ah bon ? Où travaille Ana dès lundi ?","À la vente. Elle conseille les clients près de la caisse.","Au secrétariat, qui répond au téléphone maintenant ?","C’est moi. Tu peux me laisser les dossiers des clients.","Et si un client demande Ana ? Je lui passe l’appel ?","Oui, son nouveau numéro, c’est le vingt-quatre.","Très bien, Rose. J’envoie un message à toute l’équipe."],
+      "scenes": ["Près de la photocopieuse, Rose indique à Hugo où travaille Ana.","Hugo retrouve Ana près de la caisse du magasin.","Hugo remet le dossier à Rose au secrétariat.","Hugo écrit à l’équipe sur son ordinateur."],
+      "firstClue": "Rose montre le magasin à Hugo.",
+      "transferAlt": "À la bibliothèque, une collègue montre l’espace des enfants à un homme qui porte des livres."}
   ],
   "a1-l10": [
     {"id": "atelier-a1-l10-2", "title": "Demander deux tailles à essayer en cabine", "question": "Quelles tailles voulez-vous essayer ?", "answer": "Le 38 et le 40", "alternative": "Le 36 et le 38", "detail": "La cabine est libre"},

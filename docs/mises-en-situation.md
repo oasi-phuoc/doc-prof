@@ -339,7 +339,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Annoncer les étapes d’une visite de l’entreprise | Disponible |
 | | | Orienter un colis vers le bon service | Disponible |
 | | | Préparer sa première journée avec le responsable | Disponible |
-| | | Informer l’équipe d’un changement de poste | Texte prêt |
+| | | Informer l’équipe d’un changement de poste | Disponible |
 
 ## A1 · Les achats, les vêtements et les accessoires
 

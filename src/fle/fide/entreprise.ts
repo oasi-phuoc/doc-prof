@@ -538,4 +538,138 @@ export const entreprise: Partial<Record<MissionId,Atelier>> = {
     ],
     follow:'Changez de rôles pour le premier cours de boulangerie.'
   },
+  'atelier-entreprise-5':{
+    start:'Ana change de service. Hugo veut déposer un dossier et ne trouve plus Ana à son bureau. Rose lui explique comment informer les collègues.',
+    goals:[
+      'Je peux annoncer un changement.',
+      'Je peux préciser le premier jour.',
+      'Je peux diriger un appel.',
+      'Je peux écrire à toute l’équipe.'
+    ],
+    priority:'Je veux que les collègues sachent où trouver Ana et qui reçoit les dossiers.',
+    titles:{
+      listening:'Je repère les nouvelles tâches',
+      read:'Je consulte la liste des postes',
+      dialogue:'Je dirige un appel',
+      writing:'Je préviens les collègues'
+    },
+    lexicon:[
+      ['la vendeuse','vocabulaire/metiers/vendeuse','Elle aide les clients à choisir.'],
+      ['la caisse','vocabulaire/objets/caisse-enregistreuse','On y paie ses achats.'],
+      ['le dossier','grammaire/fle/parcours/a2-mot-dossier','Il regroupe les papiers d’un client.'],
+      ['le téléphone','grammaire/fle/parcours/a2-mot-telephone','On l’utilise pour appeler.']
+    ],
+    listen:{
+      scene:1,
+      questions:[
+        ['À partir de quel jour Ana change-t-elle de service ?','Dès lundi.'],
+        ['Où Ana conseille-t-elle les clients ?','À la vente, près de la caisse.'],
+        ['Qui reçoit les dossiers des clients ?','Rose.'],
+        ['Quel est le nouveau numéro d’Ana ?','Le 24.'],
+        ['Comment Hugo prévient-il ses collègues ?','Il envoie un message à toute l’équipe.']
+      ],
+      sounds:[
+        ['à la vente / à la banque','à la vente'],
+        ['les commandes / les dossiers','les dossiers'],
+        ['le vingt-deux / le vingt-quatre','le vingt-quatre']
+      ]
+    },
+    document:{
+      title:'Magasin du Pont · Téléphones dès lundi',
+      text:'12 — Rose, secrétariat. Déposez les dossiers dans le bac bleu de son bureau. 24 — Ana, vente de vaisselle, près de la caisse. Le mercredi, Ana est absente. Pour un conseil ce jour-là, appelez Paul au 25. 31 — Samia, livraisons. Utilisez cette liste à la place de l’ancienne.',
+      questions:[
+        ['Quel est le numéro du secrétariat ?','Le 12.'],
+        ['Où faut-il poser les dossiers ?','Dans le bac bleu du bureau de Rose.'],
+        ['Que vend Ana ?','De la vaisselle.'],
+        ['Quelle personne s’occupe des livraisons ?','Samia, au 31.']
+      ],
+      decision:['Un client demande conseil pour des assiettes mercredi. À qui passez-vous l’appel et à quel numéro ?','À Paul, au 25, car Ana est absente le mercredi.']
+    },
+    languageTitle:'Je situe le changement',
+    language:{
+      title:'Avant, maintenant et dès',
+      rule:'Avant présente l’ancienne situation. Maintenant présente la situation actuelle. Dès indique le début du changement. Dès lundi, Ana travaille à la vente.',
+      practice:[
+        ['… lundi, Rose reçoit les dossiers. (Dès / Maintenant)','Dès lundi, Rose reçoit les dossiers.'],
+        ['…, Ana était au secrétariat. (Maintenant / Avant)','Avant, Ana était au secrétariat.'],
+        ['…, elle est à la vente. (Maintenant / Dès)','Maintenant, elle est à la vente.'],
+        ['Je prends les appels … demain. (maintenant / dès)','Je prends les appels dès demain.']
+      ],
+      change:['Remplacez « à partir de ». À partir de mardi, Hugo reçoit les clients.','Dès mardi, Hugo reçoit les clients.'],
+      speak:['Indiquez quand la nouvelle liste commence à servir.','Nous utilisons la nouvelle liste dès lundi.'],
+      tip:'Montrez le jour sur le calendrier et dites « dès lundi ».'
+    },
+    writing:{
+      draft:['Dès lundi, laissez vos dossiers à Ana au 12.','Dès lundi, laissez vos dossiers à Rose au 12.'],
+      fields:[
+        ['Premier jour','Lundi'],
+        ['Nouveau service d’Ana','Vente'],
+        ['Téléphone d’Ana','24'],
+        ['Dossiers','Rose, secrétariat']
+      ],
+      taskTitle:'Un courriel à l’équipe',
+      task:['Vous êtes Hugo. Annoncez le changement de poste d’Ana aux collègues. Donnez le jour, le nouveau service et le numéro. Précisez à qui remettre les dossiers.','Bonjour à tous, dès lundi, Ana travaille à la vente. Vous pouvez la joindre au 24. Merci de donner vos dossiers à Rose au secrétariat. Bonne journée ! Hugo'],
+      review:'Le message indique-t-il qui reçoit les appels pour la vente et qui garde les dossiers ?'
+    },
+    dialogueFirst:true,
+    dialogue:{
+      speakers:['Hugo','Une cliente'],
+      order:[4,2,1,3],
+      lines:[
+        'Magasin du Pont, bonjour ! Que puis-je faire pour vous ?',
+        'Bonjour, je souhaite parler à Ana pour acheter des tasses.',
+        'Elle est à la vente maintenant. Je vous la passe.',
+        'Merci, je reste en ligne.'
+      ],
+      change:['La cliente demande la date de sa livraison. Orientez-la vers le bon service.','Je vous passe Samia, aux livraisons.']
+    },
+    forms:[
+      ['Annoncez le changement.','Ana change de service.'],
+      ['Donnez la date de début.','Elle commence lundi.'],
+      ['Indiquez un numéro.','Appelez Ana au 24.'],
+      ['Dirigez un dossier.','Laissez-le à Rose, au secrétariat.']
+    ],
+    help:'Dès… · Elle travaille… · Son numéro est… · Donnez le dossier à…',
+    partner:'Je dois encore envoyer les dossiers à Ana ?',
+    reply:'Non, donne-les à Rose. Ana travaille à la vente maintenant.',
+    cards:['Rose','Hugo','Observation'],
+    roles:[
+      'Vous êtes Rose. Dès lundi, Ana travaille à la vente, au 24. Vous restez au secrétariat et prenez les dossiers. Demandez à Hugo de prévenir l’équipe.',
+      'Vous êtes Hugo. Vérifiez quand et où Ana commence. Demandez son numéro et à qui confier les dossiers. Dites comment vous allez informer les collègues.'
+    ],
+    observation:'Hugo vérifie-t-il la date, le numéro et le lieu où déposer les dossiers ?',
+    success:'Hugo, préviens les collègues du changement. — Ana commence quand et où ? — Lundi, à la vente. Son numéro est le 24. — Et les dossiers ? — Laisse-les au secrétariat avec moi. — Je vais écrire à l’équipe.',
+    twistFor:'B',
+    twist:'Vous avez noté 42. Répétez le numéro pour le vérifier avant d’écrire.',
+    outcome:'J’ai écrit 42. C’est bien le numéro d’Ana ?',
+    events:[
+      'Numéro inversé',
+      {label:'Mercredi',twistFor:'A',twist:'Ana est absente mercredi. Indiquez le nom et le numéro de son remplaçant.',outcome:'Mercredi, c’est Paul qui répond au 25.'},
+      {label:'Ancienne liste',twistFor:'B',twist:'Une ancienne liste est encore près du téléphone. Proposez de la changer.',outcome:'Je vais mettre la nouvelle liste près du téléphone.'}
+    ],
+    transfer:['À la bibliothèque, Karim passe de l’accueil à l’espace enfants jeudi. Léa reprend l’accueil. Annoncez ces changements à vos collègues.','Dès jeudi, Karim travaille à l’espace enfants. Léa s’occupe de l’accueil.'],
+    field:'Observez la liste des services dans un bâtiment public.',
+    fieldQuestion:'Quel renseignement permet de joindre un service sans se déplacer ?',
+    guide:{
+      first:'Repérer les deux postes et leurs tâches.',
+      second:'Annoncer le changement à toute l’équipe.',
+      spot:'Suivre le dossier bleu jusqu’au secrétariat.',
+      hear:'Noter le jour et le numéro d’Ana.',
+      read:'Choisir un numéro en fonction du besoin.',
+      teach:'Placer le début du changement sur un calendrier.',
+      check:'Distinguer les clients des dossiers papier.',
+      props:'Une chemise bleue et un téléphone.',
+      support:'Montrer la caisse puis le bureau.',
+      game:'Faire vérifier un numéro inversé.',
+      challenge:'Diriger un appel le jour de l’absence.',
+      result:'Les collègues utilisent les bons contacts.'
+    },
+    criteria:[
+      'Nomme le service.',
+      'Précise le jour.',
+      'Donne le numéro.',
+      'Oriente les dossiers.'
+    ],
+    follow:'Inversez les rôles et annoncez le changement à la bibliothèque.'
+  },
 }
