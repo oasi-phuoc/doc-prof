@@ -43,39 +43,41 @@ FLE_LEVEL=A1 FLE_LESSON=a1-l03 node scripts/audit-impression-fle.cjs --situation
 
 ## La fête · relevé préalable des 27 cartes
 
-Les références de la colonne « Image » partent de `public/lib/images/`. Elles sont des pistes examinées visuellement. Pour l’audio, « v4 » signifie que `audioMot` retrouve le libellé exact et que le fichier existe sur disque. Une écoute reste nécessaire avant publication. « À prévoir » indique qu’aucune piste directe n’a été retrouvée pour le libellé complet. Une piste disant « le bouquet » ne suffit pas pour « un bouquet de fleurs ».
+Les images proposées sont à chercher dans `public/lib/images/`. Pour l’audio, le [relevé des 27 pistes](medias/fete/pistes.csv) indique les chemins relatifs à ce relevé et la durée. Les dix fichiers « v4 » viennent du catalogue. Les 17 autres ont été enregistrés avec Piper en français, à 70 % de la vitesse habituelle. Leurs métadonnées prévoient le remplacement par ElevenLabs V4. Les 27 pistes ont été écoutées. La prise « un ballon de baudruche » a été reprise pour distinguer le son « o ».
+
+Les nouveaux fichiers restent séparés de la banque active jusqu’à l’intégration des cartes. Les noms des fichiers correspondent au texte à prononcer et permettent l’import avec `scripts/fle-voix.mjs`. Les libellés ne doivent pas perdre leur article.
 
 | Carte principale | Image proposée ou besoin constaté | Audio |
 |---|---|---|
 | Une fête | `grammaire/fle/parcours/a2-mot-fete.webp` montre un anniversaire. Prévoir une fête collective sans bougies pour lever le doute. | v4 |
 | Un anniversaire | `grammaire/fle/lexique/gateau-danniversaire.webp` montre des bougies allumées. Un autre gâteau, sans bougies, sert au nom « gâteau ». | v4 |
-| Une soirée | Prévoir une scène du soir, avec des invités et une fenêtre sombre. | À prévoir |
+| Une soirée | Prévoir une scène du soir, avec des invités et une fenêtre sombre. | Provisoire |
 | Un cadeau | `grammaire/fle/parcours/a2-mot-cadeau.webp`. Un paquet fermé prête à confusion avec l’option « paquet-cadeau ». Montrer l’objet déballé. | v4 |
-| Un bouquet de fleurs | `grammaire/fle/parcours/a2-mot-bouquet.webp` | À prévoir |
-| Une surprise | Prévoir l’arrivée d’une personne devant ses amis cachés. | À prévoir |
+| Un bouquet de fleurs | `grammaire/fle/parcours/a2-mot-bouquet.webp` | Provisoire |
+| Une surprise | Prévoir l’arrivée d’une personne devant ses amis cachés. | Provisoire |
 | Un gâteau | `grammaire/fle/parcours/a2-mot-gateau.webp` | v4 |
 | Une bougie | `grammaire/fle/parcours/a2-mot-bougie.webp` montre une seule bougie. | v4 |
-| Un ballon de baudruche | `vocabulaire/loisirs/ballonnet.webp` montre un ballon rouge. Le ballon de sport est écarté. | À prévoir |
-| Une guirlande | `tcf/catalogue/quotidien/fetes/guirlande-de-fanion.webp`. Vérifier le fond avant intégration. | À prévoir |
-| Des confettis | `tcf/catalogue/quotidien/fetes/confetti.webp`. Vérifier le fond avant intégration. | À prévoir |
-| Un déguisement | Prévoir un costume complet. Un masque seul ne donne qu’un accessoire. | À prévoir |
+| Un ballon de baudruche | `vocabulaire/loisirs/ballonnet.webp` montre un ballon rouge. Le ballon de sport est écarté. | Provisoire |
+| Une guirlande | `tcf/catalogue/quotidien/fetes/guirlande-de-fanion.webp`. Vérifier le fond avant intégration. | Provisoire |
+| Des confettis | `tcf/catalogue/quotidien/fetes/confetti.webp`. Vérifier le fond avant intégration. | Provisoire |
+| Un déguisement | Prévoir un costume complet. Un masque seul ne donne qu’un accessoire. | Provisoire |
 | La musique | `grammaire/fle/parcours/a2-mot-musique.webp`, casque et notes | v4 |
-| Chanter | `gattegno/verbe-chanter.webp`, une femme chante avec des musiciens | À prévoir |
-| Danser | `gattegno/verbe-danser.webp`, deux adultes dansent | À prévoir |
+| Chanter | `gattegno/verbe-chanter.webp`, une femme chante avec des musiciens | Provisoire |
+| Danser | `gattegno/verbe-danser.webp`, deux adultes dansent | Provisoire |
 
 | Carte facultative | Image proposée ou besoin constaté | Audio |
 |---|---|---|
-| Un paquet-cadeau | `tcf/qcm-audit/cfr/cadeau-emballe-058a.webp`, boîte avec ruban | À prévoir |
-| Du papier cadeau | `tcf/qcm-audit/extension573-papier-cadeau.webp`, rouleau ouvert | À prévoir |
-| Une carte de vœux | Prévoir une carte illustrée ouverte, sans texte à lire. | À prévoir |
+| Un paquet-cadeau | `tcf/qcm-audit/cfr/cadeau-emballe-058a.webp`, boîte avec ruban | Provisoire |
+| Du papier cadeau | `tcf/qcm-audit/extension573-papier-cadeau.webp`, rouleau ouvert | Provisoire |
+| Une carte de vœux | Prévoir une carte illustrée ouverte, sans texte à lire. | Provisoire |
 | Une boîte de chocolats | `grammaire/fle/parcours/a2-mot-boite-de-chocolats.webp` | v4 |
 | Un jeu de société | `grammaire/fle/parcours/a2-mot-jeu-de-societe.webp` | v4 |
 | Un pique-nique | `grammaire/fle/parcours/a2-mot-pique-nique.webp` | v4 |
 | Un barbecue | `grammaire/fle/parcours/a2-mot-barbecue.webp` | v4 |
-| Une fête de quartier | Prévoir des voisins autour d’une table dans la rue. | À prévoir |
-| Décorer | `gattegno/verbe-decorer.webp` montre un sapin. Pour ce chapitre, préférer la décoration d’une salle. | À prévoir |
-| Offrir un cadeau | `gattegno/verbe-offrir.webp` montre une enveloppe. Prévoir le passage d’un cadeau entre deux personnes. | À prévoir |
-| Souffler les bougies | `grammaire/fle/vocabulaire/anniversaire.webp` montre une personne en train de souffler. | À prévoir |
-| Applaudir | `gattegno/verbe-applaudir.webp`, des spectateurs applaudissent | À prévoir |
+| Une fête de quartier | Prévoir des voisins autour d’une table dans la rue. | Provisoire |
+| Décorer | `gattegno/verbe-decorer.webp` montre un sapin. Pour ce chapitre, préférer la décoration d’une salle. | Provisoire |
+| Offrir un cadeau | `gattegno/verbe-offrir.webp` montre une enveloppe. Prévoir le passage d’un cadeau entre deux personnes. | Provisoire |
+| Souffler les bougies | `grammaire/fle/vocabulaire/anniversaire.webp` montre une personne en train de souffler. | Provisoire |
+| Applaudir | `gattegno/verbe-applaudir.webp`, des spectateurs applaudissent | Provisoire |
 
-**Avant de publier.** Dix pistes existent pour 27 libellés, dont six pour les quinze cartes principales. Il reste 17 pistes à identifier ou enregistrer. Les images des objets et des actions doivent être comparées au format imprimé. Puis vérifier l’identifiant inédit, le programme de fête et ses verbes, la voix des articles, les exercices de vocabulaire et les affectations de chaque mot. Les cartes actuelles « le bonbon », « la bougie » et « la carte postale » demeurent dans les anciennes fiches. Au changement de série, tester leurs déplacements respectifs vers le buffet, la fête et les voyages. Les anciennes fiches du buffet doivent continuer à s’ouvrir sous `buffet`.
+**Avant de publier.** Les 27 pistes sont disponibles pour la relecture. Les images des objets et des actions doivent être comparées au format imprimé. Puis vérifier l’identifiant inédit, le programme de fête et ses verbes, la voix des articles, les exercices de vocabulaire et les affectations de chaque mot. Les cartes actuelles « le bonbon », « la bougie » et « la carte postale » demeurent dans les anciennes fiches. Au changement de série, tester leurs déplacements respectifs vers le buffet, la fête et les voyages. Les anciennes fiches du buffet doivent continuer à s’ouvrir sous `buffet`.
