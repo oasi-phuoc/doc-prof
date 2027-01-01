@@ -82,8 +82,10 @@ const firstIndex = {
   'a2-l01':43,
   'achatA2':43,
   'paiementA2':43,
+  'livraisonA2':43,
 }
 const topics = {
+  'livraisonA2':/livr(aison|eur|euse|é|ons|e |ent)|colis|paquet|avis|lettre|poste|carton|guichet|facteur|camion|enveloppe|envoi|command|retrait|casier|signature/iu,
   'paiementA2':/pay[éea]|paiement|facture|billet|carte|monnaie|caisse|franc|portefeuille|banque|virement|versement|espèces|règl|montant|reçu|retrait/iu,
   'achatA2':/magasin|vendeu|caisse|ticket|achat|prix|command|client|article|échange|achet|boutique|reçu|pay[éea]|v[ée]lo|veste|lampe|monnaie|portefeuille|bon |chaussures|dépôt/iu,
   'a2-l01':/appareil|bouilloire|aspirateur|écran|fer |machine|frigo|réfrigérateur|four|lave-|lavage|livraison|ventilateur|chauff|grille-pain|cafet|mixeur|sèche-linge|congél|télévision|transport|prix|achat|offre/iu,
