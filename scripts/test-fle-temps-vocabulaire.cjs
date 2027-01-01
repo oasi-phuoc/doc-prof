@@ -84,7 +84,7 @@ for(const [mode,title] of Object.entries(clockTitles))test('A1.4.4 · '+title,()
   assert.doesNotMatch(next,/Exemple|midi et demi/)
 })
 
-test('A1.4 · une fiche de théorie, six exercices et cinquante situations ciblées par sous-thème',()=>{
+test('A1.4 · une théorie, les ateliers actifs et les cinquante situations archivables par sous-thème',()=>{
   const {situationBank} = get('fle/grammaire/banks')
   const {notions} = get('fle/theorie')
   const {dossierPages} = get('fle/dossier/worksheet')
@@ -95,8 +95,8 @@ test('A1.4 · une fiche de théorie, six exercices et cinquante situations cibl�
     const intro=pages.filter(p=>p.part==='grammaire')
     assert.equal(intro.length,1,unit)
     assert.equal(intro[0].grammarRevision,3)
-    assert.equal(intro[0].step.session.tasks[0].id,4)
-    const ids=[4,6,7,8,11,16]
+    const ids=unit==='mois'?[141,142,143,144,145]:[4,6,7,8,11,16]
+    assert.equal(intro[0].step.session.tasks[0].id,ids[0])
     const exercises=plan(lesson,unit,{part:'grammaire',grammarRevision:3,training:{subject:'grammaire',ids}})
     assert.deepEqual(exercises.flatMap(s=>s.session.tasks.map(t=>t.id)).sort((a,b)=>a-b),ids)
     const {cases}=situationBank(unit,3)

@@ -1,0 +1,20 @@
+.fle-training .fm-agenda {
+  display:grid;
+  gap:var(--fle-question-padding,25px);
+  font-size:var(--fle-body,14pt);
+  line-height:1.5;
+}
+.fle-training section:has(.fm-agenda) > .fle-instruction { margin-bottom:var(--fle-question-padding,25px); }
+.fm-agenda > p { margin:0; }
+.fm-ligne { display:grid; grid-template-columns:7mm minmax(0,1fr); break-inside:avoid; }
+.fm-ligne > div { min-width:0; }
+.fle-training .fm-agenda .fle-line { min-height:var(--fle-writing-space,10mm); }
+.fm-billets,.fm-bacs,.fm-annonce { display:flex; align-items:center; gap:3mm; }
+.fm-billets { flex-wrap:wrap; justify-content:space-evenly; }
+.fm-billets > span,.fm-affiche { padding:.5mm 2mm; background:var(--fd-soft); }
+.fm-bacs { margin-top:2mm; align-items:stretch; }
+.fm-bacs > div { flex:1; border:.35mm solid var(--fle-ink); padding:1mm; text-align:center; }
+.fle-training .fm-bacs .fle-blank { min-width:11mm; }
+.fm-affiche { text-align:center; flex:2; border-left:.6mm solid var(--fle-ink); }
+.fm-annonce > span:first-child { flex:3; }
+.fm-agenda[data-atelier="142"] .fd-verb-choices { white-space:nowrap; }
