@@ -2,7 +2,7 @@ import type { FleActivity } from '../catalog'
 import { WordCards } from '../dossier/WordCards'
 import { cards } from '../dossier/a2/model'
 import { lessonB1 } from './programme'
-import { situationBank, situationBanks } from '../grammaire/banks'
+import { situationBank } from '../grammaire/banks'
 import { grammarUnit } from '../grammaire/questions'
 import { WorkshopPage, workshopFor } from '../grammaire/b1/WorkshopPage'
 import { Practice } from '../grammaire/Practice'
@@ -32,7 +32,7 @@ export function LessonPage({ activity, correction, draw, batch,practice, support
   const { words, expressions, points } = lesson
   const list = cards(...words)
   const unit = grammarUnit(activity,'')
-  const bank = part==='point' && draw != null && (revision ? situationBank(unit,revision) : situationBanks.get(unit))
+  const bank = part==='point' && draw != null && situationBank(unit,revision)
   const workshop = bank ? workshopFor(unit,bank.revision,draw) : undefined
   function body() {
     switch (part) {

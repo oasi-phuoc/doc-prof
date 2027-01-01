@@ -22,6 +22,8 @@ function resource<T>(load: () => Promise<T>) {
 
 // The complete modules are loaded only here. Browser menus use the small
 // indexes emitted by Vite. Node audits continue to import the sources directly.
+export const schoolCommunication = resource(() => import('../vie-scolaire/communication.ts?complete') as Promise<typeof import('../vie-scolaire/communication')>)
+export const fleGrammar = resource(() => import('../fle/grammaire/banks.ts?complete') as Promise<typeof import('../fle/grammaire/banks')>)
 export const fleWritten = resource(() => import('../fle/ecrits.ts?complete') as Promise<typeof import('../fle/ecrits')>)
 export const fleAssignments = resource(() => import('../fle/documents/sujets.ts?complete') as Promise<typeof import('../fle/documents/sujets')>)
 export const fleReadings = resource(() => import('../fle/documents/lectures/catalogue.ts?complete') as Promise<typeof import('../fle/documents/lectures/catalogue')>)
@@ -36,10 +38,9 @@ export const soutien = resource(() => import('../francais/soutien/phrases-data.t
 export function banksFor(domain: Domain): { prepare(): Promise<void>; ready(): boolean }[] {
   if (typeof window === 'undefined' || !import.meta.env.PROD) return []
   switch (domain) {
-    case 'fle-a1': case 'fle-a2': case 'fle-b1': return [grammar, tcf, fleWritten, fleAssignments, fleReadings, fleListening]
-    case 'grammaire':
-    case 'vie-scolaire':
-      return [grammar, tcf]
+    case 'fle-a1': case 'fle-a2': case 'fle-b1': return [grammar, tcf, schoolCommunication, fleGrammar, fleWritten, fleAssignments, fleReadings, fleListening]
+    case 'grammaire': return [grammar, tcf]
+    case 'vie-scolaire': return [grammar, tcf, schoolCommunication]
     case 'français': return [grammar, tcf, vocabulary]
     case 'jeux': case 'vocabulaire': case 'calligraphie': return [vocabulary]
     case 'logistique-eva': case 'logistique-cfc': case 'logistique-afp': return [logistics]

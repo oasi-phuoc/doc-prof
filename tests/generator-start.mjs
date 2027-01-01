@@ -124,7 +124,7 @@ try {
   await domain.waitFor({ timeout: 60000 })
   assert.match(await domain.innerText(), /Algèbre/)
   // L’ouverture en algèbre ne dépend d’aucun autre domaine.
-  for (const bank of ['registry','ecrits','grammar-data','tcf-data','phrases-data','approved-banks','vocab-registry','catalogue','sujets','banque']) {
+  for (const bank of ['registry','ecrits','banks','grammar-data','tcf-data','phrases-data','approved-banks','vocab-registry','catalogue','sujets','banque']) {
     assert.ok(!scripts.some(path=>path.includes('/'+bank+'-')),bank)
   }
   const initialBytes = await maths.evaluate(() => performance.getEntriesByType('resource')
@@ -156,8 +156,12 @@ try {
   await select('TCF CSC')
   assert.ok(scripts.slice(cold).some(path => path.includes('/tcf-data-')))
   assert.ok(scripts.slice(cold).some(path => path.includes('/loader-')))
+  // Le menu de français a aussi un fichier communication. Le second
+  // contient les supports des thèmes FLE et de Vie scolaire.
+  const beforeFle = scripts.length
   await select('FLE A1')
-  for (const bank of ['registry','ecrits','catalogue','sujets','banque'])
+  assert.ok(scripts.slice(beforeFle).some(path => path.includes('/communication-')))
+  for (const bank of ['registry','ecrits','banks','catalogue','sujets','banque'])
     assert.ok(scripts.some(path => path.includes('/'+bank+'-')), bank)
   const before = scripts.length
   await select('Algèbre')

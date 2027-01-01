@@ -71,7 +71,7 @@ for (const current of [caractere, mois, lieuxCulturels, ...secondB1.values(), et
 const secondBanks = new Map(situationBanks)
 for (const current of [...descriptionsV3, ...tempsV3, ...updatedB1.values()]) situationBanks.set(current.unit,current)
 
-export function situationBank(unit:string, revision:1|2|3) {
+export function situationBank(unit:string, revision:1|2|3 = 3) {
   return revision===1 ? originalBanks.get(unit) : revision===2 ? secondBanks.get(unit) : situationBanks.get(unit)
 }
 

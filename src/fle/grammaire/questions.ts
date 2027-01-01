@@ -5,7 +5,7 @@ import type { FleActivity } from '../catalog'
 import type { Step } from '../dossier/parcours'
 import { identityCloze, identityForms, identitySentences } from './identite-pratique'
 import { identityQuestions, identityVerbs } from './expressions-identite'
-import { situationBanks } from './banks'
+import { situationBank } from './banks'
 
 // Le format 0 est la fiche courte. Elle se termine par deux tâches distinctes,
 // une transformation et une production, en plus des questions à choix.
@@ -18,7 +18,7 @@ export function grammarUnit(activity:FleActivity|undefined,unit:string) {
   return activity?.kind==='b1' && activity.part==='point' ? activity.topic.slice(4)+'-'+(activity.index+1) : unit
 }
 
-export function grammarRange(unit:string,id:number,requested?:number,bank=situationBanks.get(unit)) {
+export function grammarRange(unit:string,id:number,requested?:number,bank=situationBank(unit)) {
   const activity=etape(unit,id) ?? parcoursA2[unit]?.[id]
   if (activity) {
     const [,,initial,max]=activity

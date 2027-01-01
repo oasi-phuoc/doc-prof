@@ -1,4 +1,8 @@
 declare module '*?complete'
+declare module 'virtual:fle-revisions' {
+  const revisions: ReadonlyMap<string, 1 | 2 | 3>
+  export default revisions
+}
 declare module 'virtual:grammar-menu' {
   import type { GrammarBank } from '@/grammaire/curriculum/types'
   export const rows: (Omit<GrammarBank, 'units'> & { openScenario: boolean; count: number })[]

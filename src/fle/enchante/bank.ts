@@ -82,12 +82,17 @@ type Content = {
 
 function createBank({ images, dialogues, readings, messages, situations, grammarRows, pairs, ...info }: Content, seriesId = '') {
   images = images.map(illustratedCard)
-  const grammar = lessonSituations(seriesId)
-  function casesFor(exercise: Exercise, selection?: Selection) {
+  function grammarFor(exercise: Exercise, selection?: Selection) {
     if (exercise !== 'text' && exercise !== 'write') return
     if (selection?.rows && !selection.grammarRevision) return
-    if (selection?.grammarRevision && selection.grammarRevision!==grammar?.revision) return lessonSituations(seriesId,selection.grammarRevision)?.cases
-    return grammar?.cases
+    const current = lessonSituations(seriesId)
+    if (selection?.grammarRevision && selection.grammarRevision !== current?.revision) {
+      return lessonSituations(seriesId, selection.grammarRevision)
+    }
+    return current
+  }
+  function casesFor(exercise: Exercise, selection?: Selection) {
+    return grammarFor(exercise, selection)?.cases
   }
   const health = healthUnits[seriesId.slice(4)]
   const openingImages = health?.practice.map(([word]) => images.findIndex(img => img.word === word))
@@ -195,7 +200,8 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
       const valid = rows?.length === count && new Set(rows).size === count &&
         rows.every(i => Number.isInteger(i) && i >= 0 && i < length)
       if (valid) return saved.grammarRevision ? { rows, grammarRevision:saved.grammarRevision } : { rows }
-      const cases = casesFor(exercise)
+      const grammar = grammarFor(exercise)
+      const cases = grammar?.cases
       if ((!pairs || cases) && (exercise === 'text' || exercise === 'write')) {
         // Le QCM et le réemploi ne doivent pas demander deux fois la même phrase.
         // Dans les séries par blocs, varier à la fois la construction et le vocabulaire.
@@ -214,7 +220,7 @@ function createBank({ images, dialogues, readings, messages, situations, grammar
           const swap = distinct.findIndex(i => answer(i) !== answer(distinct[3]))
           if (swap >= 0) [distinct[swap], distinct[4]] = [distinct[4]!, distinct[swap]!]
         }
-        return { ...(cases && { grammarRevision:grammar!.revision }), rows: exercise === 'write' ? distinct.slice(3) : distinct.slice(0, 3) }
+        return { ...(grammar && { grammarRevision:grammar.revision }), rows: exercise === 'write' ? distinct.slice(3) : distinct.slice(0, 3) }
       }
       // Les cartes déplacées vers un autre sous-thème restent accessibles aux anciennes sélections.
       const vocabulary = exercise === 'words' || exercise === 'images' || exercise === 'scenes'

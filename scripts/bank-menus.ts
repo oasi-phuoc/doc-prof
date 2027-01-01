@@ -11,6 +11,8 @@ const menus = new Map([
   ['logistique/approved-banks', 'logistics'],
   ['tcf/loader', 'tcf'],
   ['acm/catalog', 'acm'],
+  ['vie-scolaire/communication', 'school-communication'],
+  ['fle/grammaire/banks', 'fle-grammar'],
   ['fle/ecrits', 'fle-written'],
   ['fle/documents/sujets', 'fle-assignments'],
   ['fle/documents/lectures/catalogue', 'fle-readings'],
@@ -28,7 +30,7 @@ export function bankMenus(root: string): Plugin {
     enforce: 'pre',
     apply: 'build',
     resolveId(id) {
-      if (id === 'virtual:vocabulary-menu' || id === 'virtual:shared-extracts' || id === 'virtual:grammar-menu' || id === 'virtual:acm-menu') return '\0' + id
+      if (id === 'virtual:fle-revisions' || id === 'virtual:vocabulary-menu' || id === 'virtual:shared-extracts' || id === 'virtual:grammar-menu' || id === 'virtual:acm-menu') return '\0' + id
     },
     load(id) {
       if (id === root + '/src/fle/voix-provisoires.json') {
@@ -42,6 +44,11 @@ export function bankMenus(root: string): Plugin {
       }
       for (const [file, menu] of menus) {
         if (id === root + '/src/' + file + '.ts') return `export * from '@/banks/${menu}'`
+      }
+      if (id === '\0virtual:fle-revisions') {
+        const { situationBanks } = load(root + '/src/fle/grammaire/banks')
+        const revisions = Array.from(situationBanks, ([unit, bank]: [string, { revision: number }]) => [unit, bank.revision])
+        return `export default new Map(${JSON.stringify(revisions)})`
       }
       if (id === '\0virtual:vocabulary-menu') {
         const source = load(root + '/src/francais/vocab-registry') as {
