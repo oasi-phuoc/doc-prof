@@ -1054,7 +1054,12 @@
       "scenes": ["Hugo accueille Elsa dans le bureau.","Hugo montre une machine à Elsa dans l’atelier.","Ils arrivent au dépôt, entre les rangées de cartons.","Elsa rend son casque à Hugo près de la sortie."],
       "firstClue": "Dans le bureau, les deux casques sont encore sur la table.",
       "transferAlt": "À la bibliothèque, une employée montre le chemin de la salle de lecture à un nouveau lecteur."},
-    {"id": "atelier-entreprise-3", "title": "Orienter un colis vers le bon service", "question": "À quel service va le colis ?", "answer": "À la comptabilité", "alternative": "À la sécurité", "detail": "Il contient des dossiers"},
+    {"id": "atelier-entreprise-3", "title": "Orienter un colis vers le bon service", "question": "À quel service va le colis ?", "answer": "À la comptabilité", "alternative": "À la sécurité", "detail": "Il contient des dossiers",
+      "speakers": ["Inès","Luc"],
+      "exchange": ["Luc, le livreur vient de partir. À quel service va le colis ?","À la comptabilité. Il contient des dossiers.","À la sécurité, ils attendent aussi un carton. Comment faire la différence ?","Regardez le ruban. Il est rouge ou vert ?","Rouge. Je le donne à qui ?","À madame Blanc. Son bureau est à droite, au bout du couloir.","Je laisse le colis devant la porte si elle est absente ?","Non, rapportez-le ici. Vous devez le remettre en main propre."],
+      "scenes": ["Le livreur remet le colis à Inès.","Inès demande à Luc où apporter le colis.","Inès suit le couloir avec le colis fermé.","Inès remet le colis à madame Blanc."],
+      "firstClue": "Le livreur en bleu donne le colis à Inès.",
+      "transferAlt": "Un homme apporte des ballons à l’accueil d’un centre sportif et demande à qui les remettre."},
     {"id": "atelier-entreprise-4", "title": "Préparer sa première journée avec le responsable", "question": "Que faut-il apporter le premier jour ?", "answer": "Des chaussures fermées", "alternative": "Des sandales", "detail": "On visite l’atelier"},
     {"id": "atelier-entreprise-5", "title": "Informer l’équipe d’un changement de poste", "question": "Où travaille Ana dès lundi ?", "answer": "À la vente", "alternative": "Au secrétariat", "detail": "Elle change de service"}
   ],

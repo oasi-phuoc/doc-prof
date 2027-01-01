@@ -270,4 +270,138 @@ export const entreprise: Partial<Record<MissionId,Atelier>> = {
     ],
     follow:'Changez de guide et présentez la bibliothèque.'
   },
+  'atelier-entreprise-3':{
+    start:'Inès reçoit un colis à l’accueil. Deux services attendent une livraison. Elle demande à Luc comment savoir à qui remettre le paquet.',
+    goals:[
+      'Je peux nommer un service.',
+      'Je peux décrire le colis.',
+      'Je peux demander le nom du destinataire.',
+      'Je peux confirmer une remise.'
+    ],
+    priority:'Je veux que le colis arrive fermé dans les mains de la bonne personne.',
+    titles:{
+      listening:'Je cherche le bon service',
+      read:'Je vérifie la liste des livraisons',
+      dialogue:'Je remets le colis',
+      writing:'Je confirme la livraison'
+    },
+    lexicon:[
+      ['le livreur','grammaire/fle/parcours/a2-mot-livreur','Il apporte les commandes.'],
+      ['le colis','grammaire/fle/parcours/a2-mot-colis','C’est un paquet que l’on envoie.'],
+      ['le dossier','grammaire/fle/parcours/a2-mot-dossier','On y range les documents.'],
+      ['le couloir','grammaire/fle/parcours/a2-mot-couloir','Il relie les bureaux.']
+    ],
+    listen:{
+      scene:2,
+      questions:[
+        ['Quel service doit recevoir le colis d’Inès ?','La comptabilité.'],
+        ['Que contient le colis ?','Des dossiers.'],
+        ['Quelle est la couleur du ruban sur ce colis ?','Rouge.'],
+        ['Où est le bureau de madame Blanc ?','Au bout du couloir, à droite.'],
+        ['Que doit faire Inès si madame Blanc est absente ?','Rapporter le colis à Luc.']
+      ],
+      sounds:[
+        ['le courrier / le colis','le colis'],
+        ['des dossiers / des cahiers','des dossiers'],
+        ['à gauche / à droite','à droite']
+      ]
+    },
+    document:{
+      title:'Accueil · Livraisons de ce mardi',
+      text:'Ruban rouge — dossiers pour Mme Blanc, comptabilité, bureau 14. Ruban vert — deux lampes pour M. Lacroix, sécurité, bureau 3. Gardez les colis fermés. Après la remise, notez le nom de la personne et l’heure sur la liste de l’accueil.',
+      questions:[
+        ['Pour quel jour cette liste est-elle valable ?','Pour mardi.'],
+        ['Quel est le numéro du bureau de Mme Blanc ?','Le 14.'],
+        ['Que reçoit M. Lacroix ?','Deux lampes.'],
+        ['Que faut-il noter au retour à l’accueil ?','Le nom de la personne et l’heure.']
+      ],
+      decision:['Un deuxième colis arrive. Le ruban est vert. À qui et où apportez-vous ce colis ?','À M. Lacroix, au bureau 3.']
+    },
+    languageTitle:'Je demande le destinataire',
+    language:{
+      title:'Pour qui ? À qui ?',
+      rule:'Pour indique la personne qui doit recevoir le colis. Le colis est pour Inès. Avec donner ou remettre, on emploie à. Je remets le colis à Inès.',
+      practice:[
+        ['Ce colis est … Luc. (parmi / pour)','Ce colis est pour Luc.'],
+        ['Je donne la liste … Inès. (à / avec)','Je donne la liste à Inès.'],
+        ['… qui sont ces lampes ? (Pour / Où)','Pour qui sont ces lampes ?'],
+        ['Je remets les lampes … monsieur Lacroix. (de / à)','Je remets les lampes à monsieur Lacroix.']
+      ],
+      change:['Utilisez « Je donne ». Ce carton est pour Luc.','Je donne ce carton à Luc.'],
+      speak:['Demandez à Luc le nom de la personne qui reçoit le paquet.','À qui dois-je donner le paquet ?'],
+      tip:'Choisissez une question courte. Pour qui est ce colis ? À qui je le donne ?'
+    },
+    writing:{
+      draft:['Ruban rouge. Remis à M. Lacroix au bureau 3.','Ruban rouge. Remis à Mme Blanc au bureau 14.'],
+      fields:[
+        ['Ruban','Rouge'],
+        ['Service','Comptabilité'],
+        ['Destinataire','Mme Blanc'],
+        ['Heure de remise','10 h 15']
+      ],
+      taskTitle:'Un message de retour pour Luc',
+      task:['Vous êtes Inès. À 10 h 15, vous avez remis le colis à madame Blanc. Écrivez à Luc. Indiquez la couleur du ruban, le service, le nom de la personne et l’heure de la remise.','Bonjour Luc, j’ai remis le colis au ruban rouge à madame Blanc, à la comptabilité, à 10 h 15. Inès'],
+      review:'Luc peut-il noter le nom et l’heure sans vous rappeler ?'
+    },
+    dialogueFirst:false,
+    dialogue:{
+      speakers:['Inès','Madame Blanc'],
+      order:[2,4,3,1],
+      lines:[
+        'Bonjour, vous êtes bien madame Blanc ?',
+        'Oui, c’est moi. Vous avez mes dossiers ?',
+        'Oui, voici votre colis. Vous pouvez signer ici ?',
+        'Voilà ma signature. Merci beaucoup !'
+      ],
+      change:['Vous livrez le carton vert. Vérifiez l’identité du destinataire.','Bonjour, vous êtes bien monsieur Lacroix ?']
+    },
+    forms:[
+      ['Identifiez le colis.','Il a un ruban rouge.'],
+      ['Demandez le service.','Pour quel service est ce colis ?'],
+      ['Vérifiez le nom de la personne.','C’est bien pour madame Blanc ?'],
+      ['Signalez une absence.','Il n’y a personne au bureau 14.']
+    ],
+    help:'C’est pour… ? · Le ruban est… · À qui… ? · Je le rapporte ?',
+    partner:'Le carton a un ruban vert ?',
+    reply:'Non, il a un ruban rouge. À qui dois-je le donner ?',
+    cards:['Inès','Luc','Observation'],
+    roles:[
+      'Vous êtes Inès. Décrivez le colis au ruban rouge. Demandez à Luc le service, le nom et le numéro du bureau. Vérifiez quoi faire en cas d’absence.',
+      'Vous êtes Luc. Vérifiez la couleur. Rouge pour Mme Blanc à la comptabilité, bureau 14. Vert pour M. Lacroix à la sécurité, bureau 3. Si la personne est absente, reprenez le colis.'
+    ],
+    observation:'Inès vérifie-t-elle le ruban, le nom et le bureau avant de partir ?',
+    success:'Pour qui est ce colis ? — Quelle est la couleur du ruban ? — Rouge. — C’est pour madame Blanc, à la comptabilité, bureau 14. — Et si elle est absente ? — Rapportez-moi le colis.',
+    twistFor:'A',
+    twist:'Vous arrivez au bureau 14. La porte est fermée. Revenez à l’accueil et expliquez la situation à Luc.',
+    outcome:'Madame Blanc est absente. Je vous rapporte le colis.',
+    events:[
+      'Porte fermée',
+      {label:'Ruban vert',twistFor:'A',twist:'Le livreur revient avec le deuxième carton. Vérifiez sa destination.',outcome:'Cette fois, le ruban est vert. C’est bien pour la sécurité ?'},
+      {label:'Autre bureau',twistFor:'B',twist:'Mme Blanc travaille au bureau 12 aujourd’hui. Prévenez Inès avant son départ.',outcome:'Attention, aujourd’hui, madame Blanc est au bureau 12.'}
+    ],
+    transfer:['Vous apportez des ballons à un centre sportif. À l’accueil, expliquez ce que vous avez et demandez à qui et où les donner.','Bonjour, j’apporte les ballons. À qui dois-je les donner ? Où est cette personne ?'],
+    field:'Observez le panneau des services à l’entrée d’un bâtiment public.',
+    fieldQuestion:'À qui demander le chemin si le service indiqué a déménagé ?',
+    guide:{
+      first:'Identifier l’objet et le service.',
+      second:'Remettre le colis et prévenir Luc.',
+      spot:'Suivre le ruban rouge jusqu’au bureau.',
+      hear:'Repérer les deux couleurs et la destination.',
+      read:'Relier chaque couleur à un seul bureau.',
+      teach:'Passer un objet en nommant la personne.',
+      check:'Comparer le message et la liste de remise.',
+      props:'Deux paquets avec des rubans différents.',
+      support:'Montrer le paquet avant de poser la question.',
+      game:'Faire confirmer le nom avant de donner le colis.',
+      challenge:'Jouer le retour si la porte est fermée.',
+      result:'Le colis est remis à la bonne personne.'
+    },
+    criteria:[
+      'Décrit le ruban.',
+      'Identifie le service.',
+      'Vérifie le destinataire.',
+      'Confirme la remise.'
+    ],
+    follow:'Changez de rôles et apportez le matériel au centre sportif.'
+  },
 }

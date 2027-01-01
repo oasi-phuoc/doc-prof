@@ -337,7 +337,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Former des binômes aux qualités complémentaires | Disponible |
 | 3. Dans l’entreprise | Former le futur proche | Trouver son responsable sur le lieu de stage | Disponible |
 | | | Annoncer les étapes d’une visite de l’entreprise | Disponible |
-| | | Orienter un colis vers le bon service | Texte prêt |
+| | | Orienter un colis vers le bon service | Disponible |
 | | | Préparer sa première journée avec le responsable | Texte prêt |
 | | | Informer l’équipe d’un changement de poste | Texte prêt |
 
