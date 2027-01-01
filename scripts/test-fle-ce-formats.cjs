@@ -127,8 +127,12 @@ const firstIndex = {
   'orientationA2':39,
   'a2-l20':39,
   'boulangerieA2':39,
+  'a2-l21':39,
+  'candidatureA2':39,
 }
 const topics = {
+  'candidatureA2':/CV|candidature|postuler|recrutement|lettre de motivation/iu,
+  'a2-l21':/stage|stagiaire/iu,
   'boulangerieA2':/boulanger|fournil|croissant|baguette|pain|pâtiss|farine|viennoiserie|gâteau|brioche/iu,
   'a2-l20':/formation|cours|inscri|inscription|soir|aide|diplôme|atelier|facture/iu,
   'orientationA2':/métier|stage|formation|emploi|diplôme|orientation|apprenti|profession|travail|candidature/iu,
