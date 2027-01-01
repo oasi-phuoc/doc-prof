@@ -138,8 +138,10 @@ const firstIndex = {
   'fle-b1-l03':29,
   'fle-b1-l02':30,
   'fle-b1-l05':28,
+  'fle-b1-l04':29,
 }
 const topics = {
+  'fle-b1-l04':/visite|expo|musée|château|patrimoine|sortie|guide|promenade|statue|monument/iu,
   'fle-b1-l05':/achet|achat|panne|devis|garantie|répar|reçu|ticket|magasin|facture|rembours|vend|prix|échang|défaut|atelier/iu,
   'fle-b1-l02':/formation|cours|diplôme|attestation|prérequis|inscri|parcours|études|examen|stage|apprenti|certificat/iu,
   'fle-b1-l03':/voyag|départ|retard|billet|train|bus|valise|quai|correspondance|trajet|gare|bagage|réservation|avion|hôtel|bateau|autocar/iu,
