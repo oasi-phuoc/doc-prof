@@ -1,0 +1,8 @@
+.fle-training .fge-ecole { font-size:var(--fle-body,14pt); line-height:1.48; }
+.fle-training section:has(.fge-ecole) > .fle-instruction { margin-bottom:var(--fle-question-padding,25px); }
+.fge-ligne { display:grid; grid-template-columns:7mm minmax(0,1fr); break-inside:avoid; }
+.fle-training .ft-guichet.fge-ecole .fle-blank { min-width:46mm; }
+.fle-training .fge-ecole .fle-line { min-height:var(--fle-writing-space,10mm); }
+.fge-planning { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1mm; margin-top:1mm; }
+.fge-planning span { padding:1mm 3mm; background:var(--fd-soft); }
+.fge-coupe { margin-top:4mm; padding-top:3mm; border-top:1px dashed currentColor; }

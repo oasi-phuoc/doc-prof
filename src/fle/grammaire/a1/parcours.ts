@@ -141,7 +141,13 @@ const classe:Record<number,Etape>={
   303:['Participer à l’action','Vous participez aussi. Proposez la même action avec la forme de « nous » à l’impératif.',4,50,'La personne qui parle fait partie du groupe. Écrivez le verbe sans « nous ».'],
   304:['Organiser un binôme','Vous tutoyez votre partenaire. Écrivez une consigne pour cette personne, puis une proposition pour vous deux.',2,50,'Réponse possible. La première action concerne une seule personne. À la seconde, les deux personnes participent.'],
 }
-const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins,voisinage:buanderie,animaux,vieClasse:classe}
+const planning:Record<number,Etape>={
+  311:['Relier les questions au planning','Lisez la question. Dans le planning, cochez la case qui donne la réponse.',3,50,'Le jour indique une date dans la semaine. Le début indique une heure. La durée mesure le temps de l’activité.'],
+  312:['Interroger le secrétariat','Lisez la réponse du secrétariat. Complétez avec « Quel jour », « À quelle heure » ou « Combien de temps ».',4,50,'Un jour de la semaine répond à « Quel jour ? ». Distinguez « à deux heures » et « deux heures ».'],
+  313:['Déplier la question','Placez les mots de la question au début. Ajoutez « est-ce que » et écrivez toute la question.',3,50,'Gardez le sujet devant le verbe. Devant « un » ou « une », écrivez « est-ce qu’ ».'],
+  314:['Compléter deux agendas','À deux, séparez les agendas A et B. Écrivez la question pour votre partenaire. Posez-la et notez la réponse.',1,50,'Questions possibles. Acceptez aussi les questions avec « est-ce que ». A demande l’heure et B demande le jour.'],
+}
+const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins,voisinage:buanderie,animaux,vieClasse:classe,'a1-l07':planning}
 export const quantites = new Map(Object.values(collections).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))
 export function debutAtelier(unit:string,id:number) {

@@ -67,7 +67,7 @@ Les 19 accès deviennent 5 entrées. Deux archives conservent les anciennes fich
 
 Le contrôle cumulé porte sur 46 pages standard. Les séries longues des quatre ateliers de cette unité ajoutent 200 pages, avec 84 coupures automatiques et 403 cas répartis, sans débordement.
 
-## Les règles de la classe
+## Les règles de la classe · 22d0fa812
 
 Une même action passe d’un élève qu’on tutoie à plusieurs élèves. Enfin, la personne qui donne la consigne participe à l’action. La théorie précise le rôle du locuteur et donne le changement de possessif dans « Partage ton livre → Partageons notre livre ».
 

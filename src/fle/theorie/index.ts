@@ -1,3 +1,4 @@
+import { ecole, estCeQue } from './ecole'
 import { residence, reglementBuanderie } from './residence'
 import { depannage } from './depannage'
 import { logement, plurielPlan } from './logement'
@@ -7,10 +8,12 @@ import { description } from './description'
 import { temps } from './temps'
 import type { Notion } from './model'
 export function secondeFeuille(notion?:string):Notion|undefined {
+  if (notion==='cours-planning') return estCeQue
   if (notion==='pieces-plan') return plurielPlan
   if (notion==='buanderie-affiche') return reglementBuanderie
 }
 export function notions(unit:string, saved?:string):Notion[] {
+  if (ecole[unit]) return ecole[unit]
   if (residence[unit]) return residence[unit]
   if (depannage[unit]) return depannage[unit]
   if (logement[unit]) return logement[unit]

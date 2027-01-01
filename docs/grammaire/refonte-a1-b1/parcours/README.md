@@ -15,7 +15,7 @@ L’enseignant choisit **une notion**, consulte sa fiche, puis sélectionne les 
 | [A1.1 et A1.2](a1-01-02.md) | 7 | [Relecture des sept références](suivi-a1-01-02.md). Vérifier les points de vue et le partage des prépositions. |
 | [A1.3 et A1.4](a1-03-04.md) | 7 | Sept fiches uniques, des usages distincts et une vérification de chaque carte. [Bilan des 39 ateliers](suivi-a1-03-04.md). |
 | [A1.5](a1-05.md) | 2 | [Suivi des invitations, du buffet et des 27 cartes de La fête](suivi-a1-05.md). La nouvelle unité reste en préparation. |
-| [A1.6 à A1.14](a1-06-14.md) | 37 | [Le logement](suivi-a1-06.md), [les interventions à domicile](suivi-a1-07.md), [le voisinage](suivi-a1-08.md), cours, quotidien, travail, achats, alimentation et quantités. |
+| [A1.6 à A1.14](a1-06-14.md) | 37 | [Le logement](suivi-a1-06.md), [les interventions à domicile](suivi-a1-07.md), [le voisinage](suivi-a1-08.md), [les cours](suivi-a1-09.md), quotidien, travail, achats, alimentation et quantités. |
 | [A1.15 à A1.24](a1-15-24.md) | 32 | Corps, soins, trajets, séjour, météo, sport et culture. |
 | [A2.1 à A2.24](a2.md) | 55 | Renforcer le raisonnement à partir de documents, de changements d’état et de situations de communication. |
 | [B1.1 à B1.15](b1.md) | 15 | Répartir les 22 objectifs entre les 15 leçons. Garder une seule source par notion pour les accès transversaux. |
