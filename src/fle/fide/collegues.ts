@@ -143,4 +143,145 @@ export const collegues: Partial<Record<MissionId,Atelier>> = {
     ],
     follow:'Dessinez le chemin entre la porte et le bureau d’accueil.'
   },
+  'atelier-a1-l09-2':{
+    start:'Un stagiaire arrive ce matin. Joëlle cherche une personne libre pour lui faire visiter le service.',
+    goals:[
+      'Je peux demander qui est libre.',
+      'Je peux proposer un collègue.',
+      'Je peux justifier mon choix.',
+      'Je peux transmettre une consigne.'
+    ],
+    priority:'Je veux trouver un guide pour le stagiaire et organiser leur rencontre.',
+    titles:{
+      listening:'Je reconnais la collègue choisie',
+      read:'Je consulte les disponibilités',
+      dialogue:'Je demande un service',
+      writing:'Je confirme la visite'
+    },
+    lexicon:[
+      ['le classeur','grammaire/fle/parcours/a2-mot-classeur','Il sert à ranger les documents du stage.'],
+      ['la photocopie','grammaire/fle/parcours/a2-mot-photocopie','C’est un deuxième exemplaire du document.'],
+      ['le couloir','grammaire/fle/parcours/a2-mot-couloir','On le suit pour aller d’un bureau à l’autre.'],
+      ['l’escalier','grammaire/fle/parcours/a2-mot-escalier','On le prend pour monter à l’étage.']
+    ],
+    listen:{
+      questions:[
+        ['Qui cherche un guide pour le stagiaire ?','Joëlle.'],
+        ['Pourquoi David propose-t-il Maria ?','Elle connaît tout le service.'],
+        ['Quand André arrive-t-il ?','Demain.'],
+        ['Où se trouve la collègue au pull jaune ?','Près de la fenêtre.'],
+        ['Que va lui donner Joëlle ?','Le classeur du stagiaire.']
+      ],
+      sounds:[
+        ['libre / livre','libre'],
+        ['du rouge / du jaune','du jaune'],
+        ['le classeur / le facteur','le classeur']
+      ]
+    },
+    document:{
+      title:'Visites du service · Mardi',
+      text:'Une visite dure une heure. Retrouvez les stagiaires à l’entrée. Après la visite, laissez les classeurs au bureau de Joëlle.',
+      table:{
+        head:['Guide','Heures libres','Activité'],
+        rows:[
+          ['Maria','10 h à 11 h','Visite des bureaux'],
+          ['David','13 h à 14 h','Visite du dépôt'],
+          ['André','Absent','Retour mercredi']
+        ]
+      },
+      questions:[
+        ['Combien de temps dure une visite ?','Une heure.'],
+        ['Où les guides retrouvent-ils les stagiaires ?','À l’entrée.'],
+        ['Quel jour André revient-il ?','Mercredi.'],
+        ['Où faut-il laisser le classeur à la fin ?','Au bureau de Joëlle.']
+      ],
+      decision:['Une stagiaire doit découvrir le dépôt. Avec qui et à quelle heure ?','Avec David à 13 h.']
+    },
+    languageTitle:'Je parle des personnes disponibles',
+    language:{
+      title:'Pouvoir et le verbe à l’infinitif',
+      rule:'Je peux aider. Tu peux venir. Maria peut guider le stagiaire. Après peux ou peut, le deuxième verbe reste à l’infinitif.',
+      practice:[
+        ['Je … faire la visite. (pouvoir)','Je peux faire la visite.'],
+        ['Tu … appeler David ? (pouvoir)','Tu peux appeler David ?'],
+        ['Maria … venir à dix heures. (pouvoir)','Maria peut venir à dix heures.'],
+        ['David peut … le dépôt. (montre / montrer)','David peut montrer le dépôt.']
+      ],
+      change:['Remplacez je par André. Je peux venir demain.','André peut venir demain.'],
+      speak:['Demandez à Maria si elle peut aider. Utilisez tu.','Maria, tu peux aider ?'],
+      tip:'Je peux et tu peux se terminent par x. Avec il ou elle, on écrit peut.'
+    },
+    writing:{
+      draft:['Mardi, André fait visiter les bureaux à 10 h. Le rendez-vous est au dépôt.','Mardi, Maria fait visiter les bureaux à 10 h. Le rendez-vous est à l’entrée.'],
+      fields:[
+        ['Guide du matin','Maria'],
+        ['Début de la visite','10 h'],
+        ['Fin de la visite','11 h'],
+        ['Point de rencontre','Entrée']
+      ],
+      taskTitle:'Un mot pour le stagiaire',
+      task:['Vous êtes Joëlle. Écrivez au stagiaire. Précisez qui fait la visite, le lieu et l’heure du rendez-vous. Décrivez le vêtement du guide.','Bonjour, mardi à 10 h, Maria vous attend à l’entrée pour visiter les bureaux. Elle porte un pull jaune. Bonne visite ! Joëlle'],
+      review:'Le stagiaire peut-il trouver et reconnaître son guide ?'
+    },
+    dialogueFirst:false,
+    dialogue:{
+      speakers:['Joëlle','Maria'],
+      order:[2,4,1,3],
+      lines:[
+        'Maria, tu peux accompagner le stagiaire ce matin ?',
+        'Oui, à quelle heure arrive-t-il ?',
+        'À dix heures. Tu peux le retrouver à l’entrée ?',
+        'D’accord, je vais l’attendre là-bas.'
+      ],
+      change:['Maria a une réunion à 10 h. Proposez une autre heure.','À dix heures, j’ai une réunion. Je peux venir à onze heures ?']
+    },
+    forms:[
+      ['Vérifiez une disponibilité.','Qui est libre ce matin ?'],
+      ['Proposez une personne.','Maria peut faire la visite.'],
+      ['Expliquez votre choix.','Elle connaît tout le service.'],
+      ['Donnez une consigne.','Retrouve le stagiaire à l’entrée.']
+    ],
+    help:'Qui peut… ? · Je propose… · Elle connaît… · Tu peux… ?',
+    partner:'Je donne le classeur à André ce matin ?',
+    reply:'Non, André est absent. Donne-le à Maria.',
+    cards:['Joëlle','David','Observation'],
+    roles:[
+      'Vous êtes Joëlle. Trouvez un guide pour le stagiaire. Proposez André. Demandez pourquoi votre collègue préfère une autre personne.',
+      'Vous êtes David. André revient demain. Maria est libre et connaît les bureaux. Proposez-la et dites où elle se trouve.'
+    ],
+    observation:'Joëlle sait-elle qui choisir, pour quelle raison et où trouver cette personne ?',
+    success:'Qui peut faire la visite ? André ? — Non, il revient demain. Je propose Maria. — Pourquoi elle ? — Elle connaît les bureaux. — Où est-elle ? — Près de la fenêtre.',
+    twistFor:'A',
+    twist:'Le stagiaire veut voir le dépôt après le repas. Demandez à David de le guider.',
+    outcome:'David, tu peux lui montrer le dépôt à treize heures ?',
+    events:[
+      'Visite du dépôt',
+      {label:'Réunion',twistFor:'B',twist:'Maria est en réunion jusqu’à onze heures. Proposez de décaler la visite.',outcome:'Maria peut venir à onze heures. On change l’heure ?'},
+      {label:'Deux stagiaires',twistFor:'A',twist:'Une deuxième stagiaire arrive. Demandez une visite pour deux.',outcome:'Maria peut accompagner les deux stagiaires ?'}
+    ],
+    transfer:['À la boulangerie, un apprenti commence. Demandez à une collègue de lui montrer le magasin. Expliquez votre choix.','Léa, tu peux faire visiter le magasin au nouvel apprenti ? Tu connais bien les produits.'],
+    field:'Repérez deux lieux à faire visiter dans votre école.',
+    fieldQuestion:'Qui peut les montrer à une nouvelle personne ?',
+    guide:{
+      first:'Identifier la personne disponible.',
+      second:'Organiser et annoncer une visite.',
+      spot:'Suivre le classeur turquoise.',
+      hear:'Faire distinguer Maria et André.',
+      read:'Comparer les deux créneaux libres.',
+      teach:'Associer je, tu et elle à pouvoir.',
+      check:'Faire annoncer le lieu et le guide.',
+      props:'Un classeur et le tableau des visites.',
+      support:'Montrer le pull et la fenêtre.',
+      game:'Faire proposer un guide, puis le contacter.',
+      challenge:'Déplacer le rendez-vous.',
+      result:'Le stagiaire retrouve son guide.'
+    },
+    criteria:[
+      'Demande qui peut aider.',
+      'Propose une personne libre.',
+      'Donne une raison.',
+      'Confirme la rencontre.'
+    ],
+    follow:'Préparez un plan de visite de deux salles pour une nouvelle personne.'
+  },
 }
