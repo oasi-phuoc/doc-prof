@@ -305,11 +305,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Comparer deux routines pour choisir un horaire de réveil | Disponible |
 | | | Préparer la veille les affaires du lendemain | Disponible |
 | | | Expliquer sa routine du soir à une famille d’accueil | Disponible |
-| 3. La toilette et les vêtements | Élider le pronom devant une voyelle ou un h muet | Préparer ses affaires pour une nuit au foyer | Texte prêt |
-| | | Demander les produits oubliés à la réception | Texte prêt |
-| | | Choisir une tenue avant de s’habiller pour un stage | Texte prêt |
-| | | Préparer une affiche des gestes avant la piscine | Texte prêt |
-| | | Indiquer ce qui manque pour se laver au vestiaire | Texte prêt |
+| 3. La toilette et les vêtements | Élider le pronom devant une voyelle ou un h muet | Préparer ses affaires pour une nuit au foyer | Disponible |
+| | | Demander les produits oubliés à la réception | Disponible |
+| | | Choisir une tenue avant de s’habiller pour un stage | Disponible |
+| | | Préparer une affiche des gestes avant la piscine | Disponible |
+| | | Indiquer ce qui manque pour se laver au vestiaire | Disponible |
 | 4. Les trois repas | Conjuguer se mettre à table | Commander son repas à la cantine | Texte prêt |
 | | | Fixer les heures des repas dans une famille d’accueil | Texte prêt |
 | | | Préparer une journée de menus équilibrés | Texte prêt |

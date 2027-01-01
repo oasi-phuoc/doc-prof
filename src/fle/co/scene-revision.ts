@@ -3,7 +3,7 @@
 export const revisedSceneUnits = new Set([
   'adresse', 'logements', 'a1-l04', 'a1-l05', 'reparateurs', 'pannes',
   'a1-l06', 'qualites', 'voisinage', 'animaux', 'vieClasse', 'a1-l07', 'campus',
-  'materiel', 'devoirs', 'inscription', 'tempsJournee', 'rituels',
+  'materiel', 'devoirs', 'inscription', 'tempsJournee', 'rituels', 'a1-l08',
 ])
 export function sceneRevisionFor(unit:string):1|2 {
   return revisedSceneUnits.has(unit) ? 2 : 1
