@@ -3,6 +3,7 @@ import type { Ecrit } from '../ecriture/bank'
 import { logis } from './initiatives/logis'
 import { administration } from './initiatives/administration'
 import { sorties } from './initiatives/sorties'
+import { rencontres } from './initiatives/rencontres'
 import { transport } from './initiatives/transport'
 import { achats } from './initiatives/achats'
 
@@ -3609,4 +3610,5 @@ export const initiatives: Partial<Record<string, Assignment[]>> = {
   ...logis,
   ...administration,
   ...sorties,
+  ...rencontres,
 }
