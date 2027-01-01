@@ -109,6 +109,10 @@ const targets:[string,string,string][]=[
 const byUnit = new Map(targets.flatMap(([units,focus,criterion])=>
   units.split(' ').map(unit=>[unit,{focus,criterion}] as const)))
 export function grammarTarget(unit:string,revision=2) {
+  if (unit==='a1-l08' && revision===2) return {focus:'l’apostrophe dans les gestes de la toilette',criterion:'Écrivez me, te, se devant une consonne et m’, t’, s’ devant une voyelle ou un h muet.'}
+  if (unit==='quotidien' && revision===2) return {focus:'la fréquence des activités',criterion:'Toujours, souvent et parfois suivent le verbe. Pour zéro fois, écrivez ne ou n’ avant le verbe, puis jamais.'}
+  if (unit==='tempsJournee' && revision===2) return {focus:'le mot qui situe chaque action',criterion:'Rangez les heures du matin au soir. Pour la deuxième action, « puis » et « ensuite » conviennent.'}
+  if (unit==='troisRepas' && revision===2) return {focus:'les repas et les rendez-vous à table',criterion:'Le pronom et le verbe correspondent au sujet. En Suisse romande, le dîner se prend à midi.'}
   if (unit==='materiel' && revision===2) return {focus:'la question sur le matériel',criterion:'Distinguez la personne, la chose, l’outil utilisé, le nombre et le lieu de rangement.'}
   if (unit==='devoirs' && revision===2) return {focus:'la question sur le travail à préparer',criterion:'La question permet de retrouver la réponse donnée. Distinguez la quantité, le délai et le temps nécessaire.'}
   if (unit==='a1-l07' && revision===2) return {focus:'la question sur l’horaire',criterion:'La question porte sur le jour, l’heure, la durée ou un autre moment.'}

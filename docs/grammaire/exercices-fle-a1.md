@@ -225,11 +225,34 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| Les moments de la journée | Ordonner les actions avec un connecteur | Le mot choisi indique le début, la suite ou la fin. | Je prépare une salade. Comment indiquer cette étape • suite ?<br>→ Puis, je prépare une salade. |
-| Les habitudes du matin et du soir | Accorder le pronom et le verbe | Le pronom et le verbe s’accordent avec le sujet. | « Il s’équipe pour le ski. » Comment le dis-tu avec « Tu » ?<br>→ Tu t’équipes pour le ski. |
-| La toilette et les vêtements | Élider le pronom devant une voyelle ou un h muet | Le pronom perd son e devant la voyelle du verbe. | « Il s’étonne de la couleur. » Comment le dis-tu avec « Tu » ?<br>→ Tu t’étonnes de la couleur. |
-| Les trois repas | Conjuguer se mettre à table | Le pronom et la forme de mettre correspondent au sujet. | La raclette commence. Le fromage est fondu. Qui se met à table ?<br>→ La raclette commence. Le fromage est fondu. Vous vous mettez à table. |
-| Les activités du quotidien | Passer de toujours à ne… jamais | Ne ou n’ et jamais encadrent le verbe. | Une personne dit « je prépare une salade. » Et toi, jamais ?<br>→ Je ne prépare jamais de salade. |
+| Les moments de la journée | Ordonner les actions avec un connecteur | Rangez les heures du matin au soir. Pour la deuxième action, « puis » et « ensuite » conviennent. | Programme · 8 h · 19 h · 6 h. À 6 h, je sors avec le chien au lever du jour. Quel mot indique la place de cette action ?<br>→ D’abord je sors avec le chien au lever du jour. |
+| Les habitudes du matin et du soir | Accorder le pronom et le verbe | Le pronom et le verbe s’accordent avec le sujet. | « Les deux frères (se disputer) pour le premier bain. » Comment exprimer cette habitude ?<br>→ Les deux frères se disputent pour le premier bain. |
+| La toilette et les vêtements | Élider le pronom devant une voyelle ou un h muet | Écrivez me, te, se devant une consonne et m’, t’, s’ devant une voyelle ou un h muet. | « Je (…) enroule dans un peignoir à rayures. » Quel pronom faut-il écrire pour « s’enrouler » ?<br>→ Je m’enroule dans un peignoir à rayures. |
+| Les trois repas | Conjuguer se mettre à table | Le pronom et le verbe correspondent au sujet. En Suisse romande, le dîner se prend à midi. | En Suisse romande, pour le dîner à 12 h, comment compléter la phrase « Vous (se mettre) à table avec le directeur de l’école à 12 h. » ?<br>→ Vous vous mettez à table avec le directeur de l’école à 12 h. |
+| Les activités du quotidien | Passer de toujours à ne… jamais | Toujours, souvent et parfois suivent le verbe. Pour zéro fois, écrivez ne ou n’ avant le verbe, puis jamais. | « Ma voisine fait du vélo en ville. » Aucune fois. Comment dire la fréquence ?<br>→ Ma voisine ne fait jamais du vélo en ville. |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| Les moments de la journée | G04 · Repérer le début et la fin du programme | Classez les trois heures de la journée. Choisissez le mot qui convient pour l’heure en gras. |
+| Les moments de la journée | G07 · Raconter un moment de la journée | Comparez les trois heures. Ajoutez le mot qui indique si l’action à cette heure est la première, la deuxième ou la dernière. |
+| Les moments de la journée | G08 · Corriger un récit de la journée | Retrouvez la place de l’action dans la journée. Remplacez le mot en gras dans la phrase et recopiez-la. |
+| Les moments de la journée | G16 · Du matin au soir | Lisez le programme. Commencez la phrase par un mot qui indique la place de cette action. |
+| Les habitudes du matin et du soir | G04 · Associer chaque geste à la bonne personne | Observez la carte. Choisissez le pronom et le verbe qui vont avec le sujet. |
+| Les habitudes du matin et du soir | G07 · Du réveil au coucher | Conjuguez le verbe indiqué pour chaque habitude. Écrivez aussi le petit mot qui accompagne le verbe. |
+| Les habitudes du matin et du soir | G08 · Corriger les gestes du matin et du soir | Corrigez les mots en gras. Recopiez la phrase en gardant le sujet. |
+| Les habitudes du matin et du soir | G16 · Raconter les habitudes de la maison | Décrivez chaque habitude avec le verbe indiqué au présent. Faites attention au sujet. |
+| La toilette et les vêtements | G04 · Se laver et s’habiller | Lisez le verbe après le trait. Choisissez le pronom avec ou sans apostrophe. |
+| La toilette et les vêtements | G07 · La toilette après le sport | Ajoutez le pronom qui manque avant chaque geste. Pensez à l’apostrophe. |
+| La toilette et les vêtements | G08 · Réparer les apostrophes du vestiaire | Corrigez le pronom en gras. Recopiez la phrase en vérifiant l’espace après le pronom. |
+| La toilette et les vêtements | G16 · Décrire sa préparation | Complétez les gestes sans modèle. Relisez le pronom et le verbe à voix haute. |
+| Les trois repas | G04 · Préparer trois rendez-vous pour manger | Regardez le repas et son heure. Choisissez le pronom et le verbe qui vont avec le sujet. |
+| Les trois repas | G07 · Se retrouver ou se mettre à table | Conjuguez le verbe indiqué. N’oubliez pas le pronom devant le verbe. |
+| Les trois repas | G08 · Relire les invitations aux repas | Le groupe en gras ne va pas avec le sujet. Corrigez-le et recopiez la phrase avec son heure. |
+| Les trois repas | G16 · Annoncer le programme des repas | Complétez les rendez-vous au présent sans liste. Dites à quelle heure chaque personne mange. |
+| Les activités du quotidien | G04 · Lire le relevé des activités | Lisez la fréquence en gras. Choisissez les mots qui correspondent à cette habitude. |
+| Les activités du quotidien | G07 · Une semaine à la maison et en cours | Complétez le verbe et la fréquence à partir de la carte. Pour zéro fois, pensez à la négation. |
+| Les activités du quotidien | G08 · Corriger le relevé de la semaine | La fréquence de la phrase ne correspond pas à celle de la carte. Rectifiez les mots en gras et écrivez la phrase. |
+| Les activités du quotidien | G16 · Parler de ses habitudes | Écrivez le verbe avec toujours, souvent, parfois ou ne… jamais selon la fréquence indiquée. |
 
 ### [A1.11 · C’est une collègue sérieuse.](exercices-a1-par-sous-theme.md#a111)
 

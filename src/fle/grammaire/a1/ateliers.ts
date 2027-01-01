@@ -8,6 +8,36 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  rituels:{
+    4:['Associer chaque geste à la bonne personne','Observez la carte. Choisissez le pronom et le verbe qui vont avec le sujet.'],
+    7:['Du réveil au coucher','Conjuguez le verbe indiqué pour chaque habitude. Écrivez aussi le petit mot qui accompagne le verbe.'],
+    8:['Corriger les gestes du matin et du soir','Corrigez les mots en gras. Recopiez la phrase en gardant le sujet.'],
+    16:['Raconter les habitudes de la maison','Décrivez chaque habitude avec le verbe indiqué au présent. Faites attention au sujet.'],
+  },
+  'a1-l08':{
+    4:['Se laver et s’habiller','Lisez le verbe après le trait. Choisissez le pronom avec ou sans apostrophe.'],
+    7:['La toilette après le sport','Ajoutez le pronom qui manque avant chaque geste. Pensez à l’apostrophe.'],
+    8:['Réparer les apostrophes du vestiaire','Corrigez le pronom en gras. Recopiez la phrase en vérifiant l’espace après le pronom.'],
+    16:['Décrire sa préparation','Complétez les gestes sans modèle. Relisez le pronom et le verbe à voix haute.'],
+  },
+  quotidien:{
+    4:['Lire le relevé des activités','Lisez la fréquence en gras. Choisissez les mots qui correspondent à cette habitude.'],
+    7:['Une semaine à la maison et en cours','Complétez le verbe et la fréquence à partir de la carte. Pour zéro fois, pensez à la négation.'],
+    8:['Corriger le relevé de la semaine','La fréquence de la phrase ne correspond pas à celle de la carte. Rectifiez les mots en gras et écrivez la phrase.'],
+    16:['Parler de ses habitudes','Écrivez le verbe avec toujours, souvent, parfois ou ne… jamais selon la fréquence indiquée.'],
+  },
+  tempsJournee:{
+    4:['Repérer le début et la fin du programme','Classez les trois heures de la journée. Choisissez le mot qui convient pour l’heure en gras.'],
+    7:['Raconter un moment de la journée','Comparez les trois heures. Ajoutez le mot qui indique si l’action à cette heure est la première, la deuxième ou la dernière.'],
+    8:['Corriger un récit de la journée','Retrouvez la place de l’action dans la journée. Remplacez le mot en gras dans la phrase et recopiez-la.'],
+    16:['Du matin au soir','Lisez le programme. Commencez la phrase par un mot qui indique la place de cette action.'],
+  },
+  troisRepas:{
+    4:['Préparer trois rendez-vous pour manger','Regardez le repas et son heure. Choisissez le pronom et le verbe qui vont avec le sujet.'],
+    7:['Se retrouver ou se mettre à table','Conjuguez le verbe indiqué. N’oubliez pas le pronom devant le verbe.'],
+    8:['Relire les invitations aux repas','Le groupe en gras ne va pas avec le sujet. Corrigez-le et recopiez la phrase avec son heure.'],
+    16:['Annoncer le programme des repas','Complétez les rendez-vous au présent sans liste. Dites à quelle heure chaque personne mange.'],
+  },
   materiel:{
     4:['Comprendre la demande de matériel','Regardez l’objet et lisez la réponse. Choisissez les mots qui manquent dans la question.'],
     7:['Emprunter ou ranger le matériel','Complétez les demandes des élèves. Distinguez une personne, un objet, un outil, un lieu ou un nombre.'],
