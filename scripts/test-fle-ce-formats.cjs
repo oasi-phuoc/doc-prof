@@ -80,8 +80,10 @@ const firstIndex = {
   lieuxCulturels:44,
   artistes:44,
   'a2-l01':43,
+  'achatA2':43,
 }
 const topics = {
+  'achatA2':/magasin|vendeu|caisse|ticket|achat|prix|command|client|article|échange|achet|boutique|reçu|pay[éea]|v[ée]lo|veste|lampe|monnaie|portefeuille|bon |chaussures|dépôt/iu,
   'a2-l01':/appareil|bouilloire|aspirateur|écran|fer |machine|frigo|réfrigérateur|four|lave-|lavage|livraison|ventilateur|chauff|grille-pain|cafet|mixeur|sèche-linge|congél|télévision|transport|prix|achat|offre/iu,
   artistes:/artiste|musici|chante|piano|pianiste|violon|clown|danse|peint|dessin|spectacle|acteur|actrice|comédien|photo|réalisat|orchestre|chorale|guitar|cirque|théâtre|scène|jou[eé]/iu,
   lieuxCulturels:/spectacle|théâtre|film|scène|danse|orchestre|concert|cinéma|représentation|acteur|musicien|festival|bibliothèque|entrée|galerie|centre culturel|musée|médiathèque|salle|exposition|billet|guichet/iu,
