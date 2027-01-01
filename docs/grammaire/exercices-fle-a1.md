@@ -106,8 +106,19 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| Les invitations | Mettre une invitation à la forme négative | Ne ou n’ et pas encadrent le verbe. | Mes cousins peuvent aussi venir ?<br>→ La salle n’est pas assez grande pour tous. |
-| Le buffet | Conjuguer apporter et partager au présent | La terminaison du verbe apporter ou partager correspond au sujet. | Action • apporter des brochettes de légumes. Que dis-tu avec « il » ?<br>→ Il apporte des brochettes de légumes. |
+| Les invitations | Mettre une invitation à la forme négative | Ne ou n’ et pas encadrent le verbe. | Ils décorent la salle. Les voisins installent les lampes dehors ?<br>→ Les voisins n’installent pas les lampes dehors. |
+| Le buffet | Conjuguer apporter et partager au présent | La terminaison du verbe apporter ou partager correspond au sujet. | Pour le buffet, comment compléter « Son frère (partager) le bol de chips avec ses cousins. » ?<br>→ Son frère partage le bol de chips avec ses cousins. |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| Les invitations | G04 · Répondre non à une invitation | Lisez le message et l’explication. Choisissez le groupe de mots qui convient pour répondre non. |
+| Les invitations | G07 · Donner une réponse négative | Complétez la réponse avec le verbe de la question. Placez ne ou n’ et pas autour du verbe conjugué. |
+| Les invitations | G08 · Corriger les réponses des invités | Lisez l’explication. Corrigez les mots en gras et recopiez toute la réponse négative. |
+| Les invitations | G16 · Réagir aux messages sans modèle | Répondez non avec le verbe de chaque question. Lisez votre réponse et son explication. |
+| Le buffet | G04 · Répartir les préparatifs du buffet | Regardez la carte et le sujet. Entourez la bonne forme du verbe. |
+| Le buffet | G07 · Qui apporte quoi ? | Complétez les notes du buffet avec apporter ou partager au présent. Regardez le verbe de chaque carte. |
+| Le buffet | G08 · Vérifier la liste des organisateurs | Recopiez les notes du buffet. Corrigez le verbe en gras. Pensez aux sujets qui désignent plusieurs personnes. |
+| Le buffet | G16 · Annoncer les plats à partager | Conjuguez le verbe de chaque carte. Lisez le programme du buffet à voix haute. |
 
 ### [A1.6 · J’habite dans un appartement.](exercices-a1-par-sous-theme.md#a16)
 

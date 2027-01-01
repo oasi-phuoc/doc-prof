@@ -66,8 +66,8 @@
 
 | Sous-thème | Vocabulaire · départ | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Les invitations | 15 mots<br>**19** · sauf V31, V32, V51 | 15 mots<br>**19** · sauf V31, V32, V51 | Mettre une invitation à la forme négative · 50 situations<br>G11 · Je veux parler devant tout le monde. (**Dites le contraire avec « ne … pas ».**) → Je ne veux pas parler devant tout le monde.<br>G12 · Notre équipe participe au repas. (**Dites le contraire avec « ne … pas ».**) → Notre équipe ne participe pas au repas. |
-| Le buffet | 15 mots<br>**19** · sauf V31, V32, V51 | 15 mots<br>**19** · sauf V31, V32, V51 | Conjuguer apporter et partager au présent · 50 situations<br>G11 · Tu • apporter un taboulé sans oignons (**Mettez « apporter » au présent.**) → Tu apportes un taboulé sans oignons.<br>G12 · Tu • partager une grande bouteille entre collègues (**Mettez « partager » au présent.**) → Tu partages une grande bouteille entre collègues. |
+| Les invitations | 15 mots<br>**19** · sauf V31, V32, V51 | 15 mots<br>**19** · sauf V31, V32, V51 | Mettre une invitation à la forme négative · 50 situations<br>G11 · Nous servons le gâteau au chocolat. (**Répondez non à la question « Vous servez le gâteau au chocolat ? »**) → Nous ne servons pas le gâteau au chocolat.<br>G12 · J’ai les allumettes pour les bougies. (**Répondez non à la question « Tu as les allumettes pour les bougies ? »**) → Je n’ai pas les allumettes pour les bougies. |
+| Le buffet | 15 mots<br>**19** · sauf V31, V32, V51 | 15 mots<br>**19** · sauf V31, V32, V51 | Conjuguer apporter et partager au présent · 50 situations<br>G11 · Les deux sœurs (apporter) un saladier de tomates. (**Mettez le verbe au présent.**) → Les deux sœurs apportent un saladier de tomates.<br>G12 · Je (apporter) la nappe du pique-nique. (**Mettez le verbe au présent.**) → J’apporte la nappe du pique-nique. |
 
 ## A1.6
 

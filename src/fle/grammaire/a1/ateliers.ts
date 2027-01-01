@@ -8,6 +8,18 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  buffet:{
+    4:['Répartir les préparatifs du buffet','Regardez la carte et le sujet. Entourez la bonne forme du verbe.'],
+    7:['Qui apporte quoi ?','Complétez les notes du buffet avec apporter ou partager au présent. Regardez le verbe de chaque carte.'],
+    8:['Vérifier la liste des organisateurs','Recopiez les notes du buffet. Corrigez le verbe en gras. Pensez aux sujets qui désignent plusieurs personnes.'],
+    16:['Annoncer les plats à partager','Conjuguez le verbe de chaque carte. Lisez le programme du buffet à voix haute.'],
+  },
+  'a1-l03':{
+    4:['Répondre non à une invitation','Lisez le message et l’explication. Choisissez le groupe de mots qui convient pour répondre non.'],
+    7:['Donner une réponse négative','Complétez la réponse avec le verbe de la question. Placez ne ou n’ et pas autour du verbe conjugué.'],
+    8:['Corriger les réponses des invités','Lisez l’explication. Corrigez les mots en gras et recopiez toute la réponse négative.'],
+    16:['Réagir aux messages sans modèle','Répondez non avec le verbe de chaque question. Lisez votre réponse et son explication.'],
+  },
   rituels:{
     4:['Associer chaque geste à la bonne personne','Observez la carte. Choisissez le pronom et le verbe qui vont avec le sujet.'],
     7:['Du réveil au coucher','Conjuguez le verbe indiqué pour chaque habitude. Écrivez aussi le petit mot qui accompagne le verbe.'],

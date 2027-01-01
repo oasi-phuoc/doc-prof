@@ -1,3 +1,4 @@
+import { invitationsEtBuffet } from './a1/fete'
 import { matinees } from './a1/habitudes'
 import { tempsEtRepas } from './a1/horaires'
 import { travailScolaire } from './a1/classe'
@@ -51,7 +52,7 @@ const banks = [
 // enregistrée. Seul un nouveau tirage adopte la révision courante.
 const originalBanks = new Map(banks.map(bank => [bank.unit, bank]))
 export const situationBanks = new Map(originalBanks)
-for (const current of [caractere, mois, lieuxCulturels, relatives, etatCivil, visage, saisons, jours, horaires, portraitsPhysiques, meteo, cadeaux, matieres, trouves, teintes, essayage, tenues, carte, boissons, marche, recette, sandwichs, viennoiseries, patisseries, soignants, centres, vol, formalites, valises, pratiqueSportive, ...consignes, ...ordres, ...depannage, ...adresses, ...bureau, ...attitudes, ...ecole, ...travailScolaire, ...tempsEtRepas, ...matinees, ...a2Banks]) situationBanks.set(current.unit,current)
+for (const current of [caractere, mois, lieuxCulturels, relatives, etatCivil, visage, saisons, jours, horaires, portraitsPhysiques, meteo, cadeaux, matieres, trouves, teintes, essayage, tenues, carte, boissons, marche, recette, sandwichs, viennoiseries, patisseries, soignants, centres, vol, formalites, valises, pratiqueSportive, ...consignes, ...ordres, ...depannage, ...adresses, ...bureau, ...attitudes, ...ecole, ...travailScolaire, ...tempsEtRepas, ...matinees, ...invitationsEtBuffet, ...a2Banks]) situationBanks.set(current.unit,current)
 
 export function situationBank(unit:string, revision:1|2) {
   return revision===1 ? originalBanks.get(unit) : situationBanks.get(unit)
@@ -64,7 +65,7 @@ export function grammarVersion(unit: string) {
 
 export function lessonSituations(series: string, revision?:1|2): SituationBank | undefined {
   // La première fiche d’invitations traite les verbes du buffet.
-  if (series === 'fle-a1-l03-2') return situationBanks.get('a1-l03')
+  if (series === 'fle-a1-l03-2') return situationBank('a1-l03',revision ?? 2)
   if (series.startsWith('fle-a2-')) return a2Lesson(series.slice(4),revision)
   return a1Lesson(series.slice(4),revision)
 }

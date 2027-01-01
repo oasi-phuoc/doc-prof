@@ -25,6 +25,7 @@ import { Chronologie } from '../grammaire/a2/Chronologie'
 import { Demarches } from '../grammaire/a2/Demarches'
 import { Guichet } from '../grammaire/a2/Guichet'
 import { Comparaisons } from '../grammaire/a2/Comparaisons'
+import { Buffet } from '../grammaire/a1/Buffet'
 import { Toilette } from '../grammaire/a1/Toilette'
 import { Agenda } from '../grammaire/a1/Agenda'
 import { EnClasse } from '../grammaire/a1/EnClasse'
@@ -139,6 +140,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
     if ((unit==='loyersA2' || unit==='a2-l18') && [4,7,8,16].includes(id)) {
       return <Comparaisons {...atelier} trajet={unit==='a2-l18'}/>
     }
+    if (['buffet','a1-l03'].includes(unit) && [4,7,8,16].includes(id)) return <Buffet {...atelier} unit={unit}/>
     if (['rituels','a1-l08','quotidien'].includes(unit) && [4,7,8,16].includes(id)) return <Toilette {...atelier} unit={unit}/>
     if (['tempsJournee','troisRepas'].includes(unit) && [4,7,8,16].includes(id)) return <Agenda {...atelier} unit={unit}/>
     if (['materiel','devoirs'].includes(unit) && [4,7,8,16].includes(id)) return <EnClasse {...atelier} unit={unit}/>
