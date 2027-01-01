@@ -81,5 +81,15 @@
   {"code":579,"src":"/lib/audio/tcf/co/delf-actif-b1/b1-032-05.mp3","image":"/lib/images/tcf/co/scenes/reprises/dialogue-b1-travail-invitation-deux-interlocuteurs.png","group":"indisponibilite","label":"Refuser une invitation à cause du travail"},
   {"code":580,"src":"/lib/audio/tcf/co/delf-actif-b1/b1-038-01-01.mp3","image":"/lib/images/tcf/co/scenes/delf-actif/scenario-b1-discuter-loisirs-citoyens.png","group":"loisirs-citoyens","label":"Une activité citoyenne pendant les vacances"},
   {"code":581,"src":"/lib/audio/tcf/co/delf-actif-b1/b1-040-01-01.mp3","image":"/lib/images/tcf/co/scenes/delf-actif/scenario-b1-appel-choix-cadeau-patrick.png","group":"choix-cadeau","label":"Choisir un cadeau pour Patrick"},
-  {"code":582,"src":"/lib/audio/tcf/co/edito-csc/069-changer-un-rendez-vous-avec-un-ami.mp3","image":"/lib/images/tcf/co/scenes/edito-csc/069-proposer-visite-maison.png","group":"jeux-ordinateur","label":"Annuler une sortie à l’exposition"}
+  {"code":582,"src":"/lib/audio/tcf/co/edito-csc/069-changer-un-rendez-vous-avec-un-ami.mp3","image":"/lib/images/tcf/co/scenes/edito-csc/069-proposer-visite-maison.png","group":"jeux-ordinateur","label":"Annuler une sortie à l’exposition"},
+  {"code":583,"src":"/lib/audio/tcf/co/edito-b1/032-logement-itineraire-et-entraide-1.mp3","image":"/lib/images/vocabulaire/maison/appartement.webp","group":"appartement","label":"Une invitation pour fêter un nouvel appartement"},
+  {"code":584,"src":"/lib/audio/tcf/co/edito-b1/032-logement-itineraire-et-entraide-2.mp3","image":"/lib/images/vocabulaire/ville/hôtel.webp","group":"hotel","label":"Indiquer le chemin de l’hôtel Solvay"},
+  {"code":585,"src":"/lib/audio/tcf/co/edito-b1/032-logement-itineraire-et-entraide-3.mp3","image":"/lib/images/vocabulaire/maison/etagere.webp","group":"etagere","label":"Proposer de l’aide pour fixer une étagère"},
+  {"code":586,"src":"/lib/audio/tcf/co/edito-b1/032-logement-itineraire-et-entraide-4.mp3","image":"/lib/images/vocabulaire/accessoires/montre.webp","group":"montre","label":"Présenter ses excuses pour un retard"},
+  {"code":587,"src":"/lib/audio/tcf/co/edito-b1/121-inviter-se-reperer-et-demander-de-laide-1.mp3","image":"/lib/images/vocabulaire/ville/cinema.webp","group":"cinema","label":"Une invitation au cinéma"},
+  {"code":588,"src":"/lib/audio/tcf/co/edito-b1/121-inviter-se-reperer-et-demander-de-laide-2.mp3","image":"/lib/images/vocabulaire/ville/hopital.webp","group":"hopital","label":"Chercher le chemin de l’hôpital Pasteur"},
+  {"code":589,"src":"/lib/audio/tcf/co/edito-b1/121-inviter-se-reperer-et-demander-de-laide-3.mp3","image":"/lib/images/vocabulaire/loisirs/jeu-de-société.webp","group":"jeu-de-societe","label":"Demander les règles d’un jeu"},
+  {"code":590,"src":"/lib/audio/tcf/co/delf-actif-b1/b1-035-02.mp3","image":"/lib/images/vocabulaire/technologie/smartphone.webp","group":"telephone","label":"Les risques de la messagerie et des réseaux sociaux"},
+  {"code":591,"src":"/lib/audio/tcf/co/delf-actif-b1/b1-035-03.mp3","image":"/lib/images/vocabulaire/technologie/internet.webp","group":"ordinateur","label":"Un avis sur le métier de blogueur"},
+  {"code":592,"src":"/lib/audio/tcf/co/delf-actif-b1/b1-035-04.mp3","image":"/lib/images/vocabulaire/objets/poubelle.webp","group":"poubelles","label":"Éviter le gaspillage alimentaire"}
 ]
