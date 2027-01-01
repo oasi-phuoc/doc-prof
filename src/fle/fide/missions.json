@@ -1112,7 +1112,12 @@
       "scenes": ["Nora met son billet dans une enveloppe rouge.","Luc donne son billet à Nora.","Luc signe la carte d’anniversaire.","Nora et Luc offrent le cadeau à Lina."],
       "firstClue": "Nora met de l’argent dans une enveloppe.",
       "transferAlt": "Deux amis réunissent leurs pièces pour acheter un bouquet de tulipes."},
-    {"id": "atelier-cadeaux-3", "title": "Choisir entre un objet et une sortie", "question": "Que préfère Jules ?", "answer": "Une sortie au musée", "alternative": "Une montre", "detail": "Il aime les expositions"},
+    {"id": "atelier-cadeaux-3", "title": "Choisir entre un objet et une sortie", "question": "Que préfère Jules ?", "answer": "Une sortie au musée", "alternative": "Une montre", "detail": "Il aime les expositions",
+      "speakers": ["Agnès","Max"],
+      "exchange": ["Max, je cherche un cadeau pour Jules. Une montre, ça te semble bien ?","Il a déjà une montre. Tu peux lui offrir une sortie.","Que préfère Jules ?","Une sortie au musée. Il aime les expositions.","On peut voir quels tableaux au musée ?","Des tableaux de bateaux. Le musée est ouvert dimanche après-midi.","Bonne idée ! Je vais prendre deux entrées pour dimanche.","Tu vas voir, Jules va être content de passer du temps avec toi !"],
+      "scenes": ["Agnès regarde une montre dans une vitrine.","Max montre à Agnès la brochure du musée.","Agnès achète deux entrées au musée.","Agnès et Jules admirent un tableau de voilier."],
+      "firstClue": "Agnès hésite devant les montres.",
+      "transferAlt": "Deux amis hésitent entre un disque et deux billets de concert."},
     {"id": "atelier-cadeaux-4", "title": "Demander un emballage cadeau et son prix", "question": "Combien coûte le papier cadeau ?", "answer": "Deux francs", "alternative": "Cinq francs", "detail": "Le ruban est offert"},
     {"id": "atelier-cadeaux-5", "title": "Vérifier le total de deux cadeaux sur le ticket", "question": "Quel est le total des deux cadeaux ?", "answer": "Trente francs", "alternative": "Quarante francs", "detail": "Le jeu coûte dix francs et le livre vingt"}
   ],

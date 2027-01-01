@@ -270,4 +270,138 @@ export const cadeaux: Partial<Record<MissionId,Atelier>> = {
     ],
     follow:'Échangez les rôles et organisez un achat à deux chez le fleuriste.'
   },
+  'atelier-cadeaux-3':{
+    start:'Agnès veut faire plaisir à son neveu Jules. Elle regarde les montres dans une vitrine. Son ami Max connaît bien Jules. Elle lui demande conseil.',
+    goals:[
+      'Je peux demander un avis.',
+      'Je peux parler des goûts de quelqu’un.',
+      'Je peux proposer une sortie.',
+      'Je peux expliquer mon choix.'
+    ],
+    priority:'Je veux choisir un cadeau qui plaît à Jules et passer un bon moment avec lui.',
+    titles:{
+      listening:'Je comprends le conseil de Max',
+      read:'Je consulte le programme du musée',
+      dialogue:'Je demande deux entrées',
+      writing:'J’invite Jules'
+    },
+    lexicon:[
+      ['une montre','vocabulaire/accessoires/montre','Jules en a déjà une au poignet.'],
+      ['un musée','vocabulaire/ville/musee','On peut y voir des œuvres d’art.'],
+      ['un voilier','vocabulaire/transports/voilier','Ce bateau avance avec le vent.'],
+      ['un cadeau','vocabulaire/objets/cadeau','Agnès cherche une idée pour Jules.']
+    ],
+    listen:{
+      scene:2,
+      questions:[
+        ['À qui Agnès demande-t-elle conseil ?','À Max.'],
+        ['Pourquoi Max ne conseille-t-il pas la montre ?','Jules a déjà une montre.'],
+        ['Que préfère Jules ?','Une sortie au musée. Il aime les expositions.'],
+        ['Que voit-on sur les tableaux ?','Des bateaux.'],
+        ['Combien d’entrées Agnès veut-elle prendre ?','Deux entrées.']
+      ],
+      sounds:[
+        ['une montre / une robe','une montre'],
+        ['une sortie au marché / une sortie au musée','une sortie au musée'],
+        ['dimanche après-midi / dimanche matin','dimanche après-midi']
+      ]
+    },
+    document:{
+      title:'Musée du lac · Ce dimanche',
+      text:'Le musée est ouvert de 13 h à 18 h. Au premier étage, découvrez les bateaux du lac en peinture. À 14 h, une guide présente trois tableaux. Rendez-vous devant le grand voilier bleu. Au jardin, un atelier de dessin commence à 16 h. Réservez votre place à l’accueil pour cet atelier.',
+      questions:[
+        ['À quelle heure le musée ouvre-t-il ?','À 13 h.'],
+        ['Où sont les tableaux de bateaux ?','Au premier étage.'],
+        ['Où faut-il attendre la guide ?','Devant le grand voilier bleu.'],
+        ['Quelle activité faut-il réserver ?','L’atelier de dessin.']
+      ],
+      decision:['Jules arrive à 15 h. Il veut faire une activité avec un groupe. Laquelle proposez-vous et où devez-vous passer avant ?','Je propose l’atelier de dessin à 16 h. Il faut passer à l’accueil pour réserver.']
+    },
+    languageTitle:'Je parle des goûts de Jules',
+    language:{
+      title:'Aimer ou préférer',
+      rule:'Pour dire ce qui plaît, utilisez « aimer ». Pour choisir entre deux idées, utilisez « préférer ». Dites « Il aime les tableaux » ou « Il préfère aller au musée ».',
+      practice:[
+        ['Jules … les expositions. (aimer)','Jules aime les expositions.'],
+        ['Tu … une montre ou une sortie ? (préférer)','Tu préfères une montre ou une sortie ?'],
+        ['J’… les tableaux de bateaux. (aimer)','J’aime les tableaux de bateaux.'],
+        ['Entre les deux activités, je … la visite. (préférer)','Entre les deux activités, je préfère la visite.']
+      ],
+      change:['Parlez de Jules. Je préfère les sorties.','Il préfère les sorties.'],
+      speak:['Proposez un choix entre une visite et un atelier à votre ami.','Tu préfères la visite ou l’atelier ?'],
+      tip:'Montrez les deux idées et gardez en main celle que vous préférez.'
+    },
+    writing:{
+      draft:['Jules aime expositions.','Jules aime les expositions.'],
+      fields:[
+        ['Invité','Jules'],
+        ['Jour','Dimanche'],
+        ['Lieu','Musée du lac'],
+        ['Activité','Visite des tableaux de bateaux']
+      ],
+      taskTitle:'Une invitation surprise',
+      task:['Vous êtes Agnès. Écrivez à Jules pour lui offrir une sortie dimanche. Expliquez votre choix. Proposez une heure et un lieu de rendez-vous avant la visite avec la guide. Demandez une réponse.','Salut Jules ! Je t’invite au Musée du lac dimanche. Tu aimes les bateaux et il y a une exposition sur le lac. On se retrouve à 13 h 45 à l’entrée ? Dis-moi si tu peux venir. Agnès'],
+      review:'Jules sait-il pourquoi vous l’invitez, où et quand vous retrouver et comment répondre ?'
+    },
+    dialogueFirst:true,
+    dialogue:{
+      speakers:['Agnès','La réceptionniste'],
+      order:[2,4,1,3],
+      lines:[
+        'Bonjour, je voudrais des entrées pour l’exposition des bateaux.',
+        'Bonjour ! Pour quel jour ?',
+        'Pour dimanche après-midi.',
+        'Très bien. Combien de personnes viennent dimanche ?'
+      ],
+      change:['Répondez que vous venez avec votre neveu. Demandez deux places.','Je viens avec mon neveu. Deux entrées, s’il vous plaît.']
+    },
+    forms:[
+      ['Demandez conseil.','Une montre, tu trouves que c’est une bonne idée ?'],
+      ['Dites ce que Jules aime.','Il aime les expositions.'],
+      ['Proposez une sortie.','Tu peux l’inviter au musée.'],
+      ['Expliquez votre choix.','Je préfère la sortie pour passer du temps avec lui.']
+    ],
+    help:'Tu en penses quoi ? · Il aime… · Tu peux lui offrir… · Je préfère…',
+    partner:'Il a déjà une montre. Tu connais ses goûts ?',
+    reply:'Oui, il aime les bateaux. Je vais l’inviter à l’exposition.',
+    cards:['Agnès','Max','Observation'],
+    roles:[
+      'Vous êtes Agnès. Vous hésitez devant une montre pour Jules. Demandez conseil à Max. Écoutez son idée, choisissez le cadeau et expliquez pourquoi.',
+      'Vous êtes Max. Jules a une montre et aime les expositions. Vous avez vu une affiche pour des tableaux de bateaux au musée dimanche. Conseillez Agnès.'
+    ],
+    observation:'Max explique-t-il les goûts de Jules ? Agnès choisit-elle un cadeau en donnant une raison ?',
+    success:'Une montre pour Jules, ça te semble bien ? — Il en a une. Il préfère les sorties. — Où est-ce qu’on peut aller ? — Au musée, voir les tableaux de bateaux. — Alors, je l’invite. On va passer du temps ensemble !',
+    twistFor:'B',
+    twist:'Jules travaille dimanche. Proposez de choisir un autre jour avec lui avant de prendre les billets.',
+    outcome:'Jules travaille dimanche. Demande-lui quand il est libre avant d’acheter les entrées.',
+    events:[
+      'Dimanche au travail',
+      {label:'Une visite à trois',twistFor:'A',twist:'Max aimerait venir aussi. Invitez-le et indiquez le nombre de places à acheter.',outcome:'Viens avec nous, Max ! Je prends trois places.'},
+      {label:'Un autre goût',twistFor:'B',twist:'Jules aime aussi dessiner. Proposez la deuxième activité du musée.',outcome:'Il aime dessiner. Tu peux aussi lui proposer l’atelier au jardin.'}
+    ],
+    transfer:['Votre amie adore écouter de la musique en public. Vous hésitez entre un disque et deux billets de concert. Dites ce que vous choisissez et pourquoi.','Je choisis les deux billets. Elle aime les concerts et on peut y aller ensemble.'],
+    field:'Trouvez sur un programme une sortie à offrir à une personne qui aime la peinture.',
+    fieldQuestion:'Quelle sortie proposez-vous, à quel endroit et quel jour ?',
+    guide:{
+      first:'Faire décrire ce que regarde Agnès dans la vitrine.',
+      second:'Demander un avis et justifier un cadeau.',
+      spot:'Retrouver le voilier sur la brochure, les billets et le tableau.',
+      hear:'Écouter pourquoi Max écarte la montre.',
+      read:'Comparer les heures des deux activités.',
+      teach:'Faire choisir entre un objet et un moment partagé.',
+      check:'Vérifier à qui Agnès offre la deuxième entrée.',
+      props:'Une montre et une carte de musée ou deux tickets factices.',
+      support:'Montrer une image pour chaque idée.',
+      game:'Jouer la discussion, puis passer à la billetterie.',
+      challenge:'Trouver une solution si Jules travaille dimanche.',
+      result:'Agnès demande conseil et choisit une sortie qui plaît à Jules.'
+    },
+    criteria:[
+      'Demande un avis.',
+      'Exprime un goût.',
+      'Propose une sortie.',
+      'Justifie le choix.'
+    ],
+    follow:'Inversez les rôles et choisissez un cadeau pour une amie qui aime la musique.'
+  },
 }
