@@ -133,8 +133,10 @@ const firstIndex = {
   'creationA2':34,
   'depotA2':39,
   'a2-l23':39,
+  'fle-b1-l01':28,
 }
 const topics = {
+  'fle-b1-l01':/souven|récit|photo|école|mémoire|fête|album|témoign|racon|ancien|veille/iu,
   'a2-l23':/salaire|paie|brut|prime/iu,
   'depotA2':/dépôt|entrepôt|quai|logistique|badge|vestiaire|gilet|colis|carton|camion/iu,
   'creationA2':/création|présent|projet|dessin|croquis|vêtement|couture|tissu|robe/iu,
@@ -317,7 +319,9 @@ for (const [unit, first] of Object.entries(firstIndex)) {
     texts.add(text)
     checkOriginality(key, text)
     const length = text.split(/\s+/).length
-    assert.ok(length >= 30 && length <= 60, key + ' · ' + length)
+    const compact = genre === 'advert' || genre === 'sms'
+    const [min, max] = unit.startsWith('fle-b1-') ? (compact ? [40, 70] : [55, 90]) : [30, 60]
+    assert.ok(length >= min && length <= max, key + ' · ' + length)
     const pool = scenePool(unit, scenario, false)
     if (topic) {
       assert.match(text, topic, key)
