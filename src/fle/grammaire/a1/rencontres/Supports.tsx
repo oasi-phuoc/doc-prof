@@ -28,8 +28,8 @@ export function Blanc({texte,reponses,afficher,long=false}:{texte:string,reponse
 }
 
 export function Relier({paires,afficher,tirage}:{paires:[ReactNode,string][],afficher:boolean,tirage:number}){
-  const droite=shuffle(createRng(tirage),paires)
-  if(droite.every((p,i)=>p===paires[i]))droite.push(droite.shift()!)
+  // Avec deux associations, imposer un déplacement donnerait toujours 2 puis 1.
+  const droite=shuffle(createRng(tirage*23),paires)
   return <div className="rcg-relier">
     {paires.map(([gauche],i)=><div key={i}>
       <div>{i+1}. {gauche}</div><i/><span/><i/>

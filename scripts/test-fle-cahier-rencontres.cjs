@@ -116,3 +116,82 @@ test('Une sélection enregistrée mêlant deux anciens formats et un exercice ac
   assert.doesNotMatch(html(false),/Je m’appelle Fanny/)
   assert.match(html(true),/Je m’appelle Fanny/)
 })
+
+test('État civil · les accords et les couples restent cohérents avec les portraits disponibles',()=>{
+  const {civil}=get('fle/grammaire/a1/rencontres/proches')
+  for (const id of [1052,1057])for(const {valeurs} of civil(id,17)) {
+    assert.doesNotMatch(valeurs.join(' '),/célibatairee|en couples/)
+  }
+  const famille=image=>image.match(/arbres\/(\d+)-/)[1]
+  for(const {images} of civil(1058,17))assert.notEqual(famille(images[0]),famille(images[1]))
+})
+
+test('Les correspondances de deux éléments ne se résolvent pas systématiquement en croix',()=>{
+  const {Relier}=get('fle/grammaire/a1/rencontres/Supports')
+  const keys=new Set()
+  for(let i=0;i<12;i++){
+    const html=renderToStaticMarkup(createElement(Relier,{paires:[['A','a'],['B','b']],afficher:true,tirage:1003*17+i*3917}))
+    keys.add(html.match(/fd-key">\((\d)\)/)[1])
+  }
+  assert.deepEqual(keys,new Set(['1','2']))
+})
+
+test('Les anciennes fiches et leur copie libre retrouvent leurs entrées après export et import',()=>{
+  const {buildFicheRecipe,parseFicheRecipe}=get('fiches/recipe')
+  for (const unit of ['salutations','identite','nationalites','metiers','a1-l02','etatCivil','parente']){
+    const activity=fleTypes.find(t=>unitFor(t)===unit)
+    const source={...defaultPage(domain),topic:activity.topic,exerciseType:activity.id}
+    const {archives}=selectionFor(domain,source)
+    assert.ok(archives.length>0)
+    const pages=selectedFlePages(domain,source,archives,()=>({}))
+    // Les identifiants de la famille n’ont pas changé. Une fiche historique
+    // ne possède pas le marqueur de la nouvelle banque.
+    for(const page of pages)if(page.fleDossier)delete page.fleDossier.cahierA1
+    const recipe=buildFicheRecipe({pages,seed:37,institutional:{},evalMode:false,pointsPerQuestion:1,libreMode:true,libreSnapshot:pages})
+    const opened=parseFicheRecipe(saved(recipe))
+    assert.ok(opened,unit)
+    for(const series of [opened.pages,opened.libreSnapshot]){
+      assert.deepEqual(series.map(page=>selectionFor(domain,page).current.id),archives.map(item=>item.id),unit)
+      assert.deepEqual(saved(series.map(page=>page.fleDossier)),saved(pages.map(page=>page.fleDossier)))
+    }
+    const sheets=buildWorksheets(opened.pages,opened.seed)
+    assert.ok(sheets.length>=opened.pages.length)
+    for(const sheet of sheets){
+      const face=sheet.items[0].flePage.dossier
+      if(!face)continue
+      for(const correction of [false,true]){
+        const html=renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face,correction}))
+        assert.ok(html)
+        assert.doesNotMatch(html,/undefined|NaN|\[object Object\]/)
+      }
+    }
+  }
+})
+
+test('Composer à partir de la fiche conserve les questions choisies et les corrections du support actif',()=>{
+  const {buildFicheRecipe,parseFicheRecipe}=get('fiches/recipe')
+  const activity=fleTypes.find(t=>unitFor(t)==='a1-l02')
+  const block={...defaultPage(domain),topic:activity.topic,exerciseType:activity.id}
+  const pick={id:'possessif-choix'}
+  for(const historique of [true,false]){
+    const [source]=selectedFlePages(domain,block,[pick],()=>({}))
+    if(historique)delete source.fleDossier.cahierA1
+    const [face]=faces([source])
+    const pool=practicePool(activity.lesson,face)
+    const ids=[4,0,2]
+    const values=historique?['Je retrouve … voisine.','mon','ma','mes','ma']:['Je retrouve … voisine.','mon / ma / mes','ma']
+    const edited=withPractice(source.fleDossier,face,{key:pool.key,ids,edits:{4:{values}}})
+    const recipe=buildFicheRecipe({pages:[{...source,fleDossier:edited}],seed:37,institutional:{},evalMode:false,pointsPerQuestion:1,libreMode:false,libreSnapshot:null})
+    const [page]=parseFicheRecipe(saved(recipe)).pages
+    const series=selectedFlePages(domain,page,[{id:'theorie'},pick,{id:'possessif-indices'}],()=>({}))
+    assert.equal(series.length,3)
+    assert.equal(!!series[1].fleDossier.cahierA1,!historique)
+    assert.deepEqual(series[1].fleDossier.practice,page.fleDossier.practice)
+    assert.equal(series[2].fleDossier.practice,undefined)
+    for(const correction of [false,true]){
+      const html=p=>renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face:faces([p])[0],correction}))
+      assert.match(html(page),/voisine/)
+      assert.equal(html(series[1]),html(page))
+    }
+  }
+})

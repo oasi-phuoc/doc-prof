@@ -199,6 +199,15 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
         config.tcfFormModes = mode ? Array(lecture.length-3).fill(mode) : undefined
       }
     }
+    // Le dossier peut reprendre l’exercice ouvert, y compris une ancienne
+    // banque de possessifs dont la clé de menu est restée identique. Garder
+    // le tirage avec ses indices et ses corrections, sans le propager aux voisins.
+    const active=block.fleDossier
+    if (domain==='fle-a1' && item===menu.current && active?.part==='grammaire' && active.practice &&
+        (quantity==null || quantity===active.practice.ids.length) && (active.training?.ids?.length??1)===1 &&
+        (active.step?.session?.tasks.length??1)===1) {
+      return [{...config,fleDossier:{...active,group:randomSeed()}}]
+    }
     const activity = fleActivity(item.type.id)
     if (!patch.fleDossier || patch.fleDossier.coMode || !activity || activity.lesson === 'B1') return [config]
     const options:Options = {...patch.fleDossier, group:randomSeed(),

@@ -6,7 +6,7 @@ const adulte=(i:number)=>proches[i%proches.length]
 const de=(name:string)=>/^[aeioué]/i.test(name)?'d’':'de'
 const lien=(name:string)=>de(name)+(de(name)==='de'?' ':'')+name
 const unite=(i:number)=>['marié','fiancé','séparé','divorcé','en couple'][i%5]
-const etat=(p:string,mot:string)=>mot==='en couple'?mot:accord(p,mot)
+const etat=(p:string,mot:string)=>mot==='en couple'?mot:mot==='célibataire'?mot+(p.endsWith('s')?'s':''):accord(p,mot)
 const paire=(a:number,b:number)=>a%2===0&&b%2===0?'elles':'ils'
 const mots=['mariage','fiançailles','séparation','divorce','en couple']
 const changements=[
@@ -61,7 +61,9 @@ export function civil(id:number,seed:number):Cas[] {
         a+' est '+etat(p,cible)+'.',a+' est '+etat(p,avant)+'.',cible])
     }
     if(id===1058){
-      const lui=personnes[i%2?i:i+1],elle=personnes[(2*i+2)%personnes.length]
+      // Un couple réunit deux portraits adultes issus de deux arbres différents.
+      const j=i%2?i:i+1
+      const lui=personnes[j],elle=personnes[(j-1+(i%2?6:12))%personnes.length]
       const etape=['fiancé','marié','en couple'][i%3]
       return cas(i,[lui.nom+' est '+etape+(etape==='en couple'?' avec ':' à ')+elle.nom+'.',
         'Ils sont '+etat('ils',etape)+'.',lui.nom+' (il)',elle.nom+' (elle)'],[lui.image,elle.image])
