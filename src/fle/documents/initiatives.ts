@@ -1,5 +1,6 @@
 import type { Assignment } from './index'
 import type { Ecrit } from '../ecriture/bank'
+import { achats } from './initiatives/achats'
 
 function sujet(dessin: string, description: string, row: Ecrit): Assignment {
   return {
@@ -3599,4 +3600,5 @@ export const initiatives: Partial<Record<string, Assignment[]>> = {
       'Elle ne chante pas et elle ne filme pas. Elle fait des dessins d’animaux au tableau. Qui est-ce ? Réponse, la dessinatrice.',
     ]),
   ],
+  ...achats,
 }
