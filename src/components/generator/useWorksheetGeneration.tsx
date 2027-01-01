@@ -1,6 +1,6 @@
 import { waitForProgressPaint } from './progress-paint'
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { OperationProgressDialog, type OperationProgress } from '@/components/OperationProgressDialog'
+import { useEffect, useRef, useState } from 'react'
+import { OperationProgress, operationProgressStore } from './OperationProgress'
 import { worksheetBuildSteps } from '@/math/generate'
 import { worksheetBuildCache, type WorksheetBuildCache } from '@/math/worksheet-build-cache'
 import type { PageConfig, WorksheetPage } from '@/math/types'
@@ -33,33 +33,11 @@ type Prepared = {
 
 const GENERATION_SLICE_MS = 12
 
-function generationProgressStore() {
-  let current: OperationProgress | null = null
-  const listeners = new Set<() => void>()
-  return {
-    getSnapshot: () => current,
-    subscribe(listener: () => void) {
-      listeners.add(listener)
-      return () => { listeners.delete(listener) }
-    },
-    publish(progress: OperationProgress | null) {
-      current = progress
-      for (const listener of listeners) listener()
-    },
-  }
-}
-
-function GenerationProgress({ store, cancel }: { store: ReturnType<typeof generationProgressStore>; cancel: () => void }) {
-  const progress = useSyncExternalStore(store.subscribe, store.getSnapshot)
-  return <OperationProgressDialog title="Génération de la fiche" progressLabel="Progression de la génération"
-    progress={progress} onCancel={cancel} />
-}
-
 export function useWorksheetGeneration(sheetFormat: SheetFormat, layout: Layout, currentPoints: number,
   caches: Record<'main' | 'left' | 'right', WorksheetBuildCache>) {
   const task = useRef<AbortController | null>(null)
   const prepared = useRef<Prepared | undefined>(undefined)
-  const [progress] = useState(generationProgressStore)
+  const [progress] = useState(operationProgressStore)
   useEffect(() => () => {
     task.current?.abort()
     task.current = null
@@ -138,7 +116,9 @@ export function useWorksheetGeneration(sheetFormat: SheetFormat, layout: Layout,
     progress.publish(null)
   }
 
-  return { generate, dialog: <GenerationProgress store={progress} cancel={cancel} />, prepared: prepared.current }
+  const dialog = <OperationProgress store={progress} title="Génération de la fiche"
+    progressLabel="Progression de la génération" onCancel={cancel} />
+  return { generate, dialog, prepared: prepared.current }
 }
 
 export function matchesGeneration(prepared: Prepared | undefined, pages: PageConfig[], seed: number, points: number, layout: Layout):

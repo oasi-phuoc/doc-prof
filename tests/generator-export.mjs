@@ -44,8 +44,35 @@ try {
   } finally {
     moduleReady.resolve()
   }
+  // Retenir le JPEG du corrigé après la première page pour tester l’annulation
+  // à mi-parcours. Une conversion tardive ne doit livrer aucun fichier.
+  await page.evaluate(() => {
+    let rendered = 0
+    // L’export crée son propre cadre d’impression. Le canevas appartient à ce cadre.
+    const watch = new MutationObserver(() => {
+      const frame = document.querySelector('iframe[aria-hidden="true"]')
+      if (!frame?.contentWindow) return
+      watch.disconnect()
+      const canvas = frame.contentWindow.HTMLCanvasElement.prototype
+      const encode = canvas.toBlob
+      canvas.toBlob = function (done, type, quality) {
+        if (type !== 'image/jpeg' || ++rendered !== 2) return encode.call(this, done, type, quality)
+        canvas.toBlob = encode
+        encode.call(this, blob => { window.finishPage = () => done(blob) }, type, quality)
+      }
+    })
+    watch.observe(document.body, { childList:true })
+  })
+  await exportDefaultPdf(page)
+  await page.waitForFunction(() => !!window.finishPage)
+  assert.equal(await modal.getByRole('progressbar').evaluate(el => el.value), 50)
+  await modal.getByRole('button',{name:'Annuler'}).click()
+  await modal.waitFor({state:'hidden'})
+  assert.equal(await sheet.innerText(),before)
+  assert.equal(downloads.length,0)
   const completed = page.waitForEvent('download', { predicate: () => downloads.length === 2, timeout: 60000 })
   await exportDefaultPdf(page)
+  await page.evaluate(() => window.finishPage())
   await Promise.all([modal.waitFor({state:'hidden',timeout:60000}), completed])
   assert.deepEqual(downloads.map(d=>d.suggestedFilename()).sort(), ['Additions témoins.pdf','Additions témoins_CORRIGE.pdf'])
   for (const doc of downloads) {

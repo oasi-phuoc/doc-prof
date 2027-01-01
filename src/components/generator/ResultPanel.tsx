@@ -4,7 +4,7 @@ import type { WorksheetSheetProps } from './WorksheetSheet'
 import { isLogistiqueDomain, isLogistiqueReferenceType } from '@/logistique/catalog'
 import { Fragment, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefCallback, type RefObject } from 'react'
 import { createPortal, flushSync } from 'react-dom'
-import { OperationProgressDialog } from '@/components/OperationProgressDialog'
+import { OperationProgress, operationProgressStore } from './OperationProgress'
 import { waitForProgressPaint } from './progress-paint'
 import { waitForExport } from './abortable-export'
 import { useWorksheetImageSources } from '@/components/WorksheetImage'
@@ -39,8 +39,6 @@ import type {
   WorksheetPage,
 } from '@/math/types'
 import type { TcfTypeReponse } from '@/tcf/types'
-
-type PdfExportProgress = 'preparing' | 'browser-print' | { page: number; total: number }
 
 type PreviewAppendix = CorrectionAppendix | { kind: 'transcription'; index: number }
 
@@ -260,7 +258,8 @@ export function ResultPanel({
   const [nativePrinting, setNativePrinting] = useState(false)
   const printRoot = useRef<HTMLDivElement>(null)
   const printTask = useRef<AbortController | null>(null)
-  const [pdfProgress, setPdfProgress] = useState<PdfExportProgress | null>(null)
+  const [pdfProgress] = useState(operationProgressStore)
+  const [exporting, setExporting] = useState(false)
   const [pdfDownloads, setPdfDownloads] = useState<Array<{ name: string; url: string }>>([])
   useEffect(() => () => printTask.current?.abort(), [])
   useEffect(() => () => {
@@ -426,7 +425,8 @@ export function ResultPanel({
     if (printRoot.current) style['--tcf-object-background'] = getComputedStyle(printRoot.current).getPropertyValue('--tcf-object-background')
     flushSync(() => {
       setPdfDownloads([])
-      setPdfProgress('preparing')
+      setExporting(true)
+      pdfProgress.publish({ label: 'Préparation des PDF…' })
     })
     try {
       const limits: Record<number, number> = {}
@@ -449,7 +449,7 @@ export function ResultPanel({
       task.signal.throwIfAborted()
       if (!pdf) {
         const root = capture()
-        setPdfProgress('browser-print')
+        pdfProgress.publish({ label: 'Ouverture de l’impression du navigateur…' })
         await waitForExport(Promise.all([
           document.fonts.ready, waitForGrammarPrintImages(root), waitForWorksheetDiagrams(root), waitForTcfPrintImages(root),
         ]), task.signal)
@@ -469,7 +469,7 @@ export function ResultPanel({
         try {
           const students = pairs?.length ?? worksheets.filter(p=>!isFleGuide(p)).length
           files = await createWorksheetPdfs(root, correctionsOnly ? 0 : students || worksheets.length, students ? name : name + '_GUIDE', task.signal, (page, total) =>
-            setPdfProgress({ page, total }))
+            pdfProgress.publish({ label: `Préparation des PDF… ${page} sur ${total} pages`, value: page, max: total }))
           break
         } catch (error) {
           if (!(error instanceof MathPdfPagination)) throw error
@@ -499,7 +499,8 @@ export function ResultPanel({
     } finally {
       printTask.current = null
       setPrintCapture(null)
-      setPdfProgress(null)
+      pdfProgress.publish(null)
+      setExporting(false)
     }
   }
 
@@ -531,13 +532,7 @@ export function ResultPanel({
               document.body,
             )}
             {createPortal(
-              <OperationProgressDialog animated title="Export PDF" progressLabel="Progression de l’export PDF"
-                progress={typeof pdfProgress === 'object' && pdfProgress ? {
-                  label: `Préparation des PDF… ${pdfProgress.page} sur ${pdfProgress.total} pages`,
-                  value: pdfProgress.page, max: pdfProgress.total,
-                } : pdfProgress ? {
-                  label: pdfProgress === 'browser-print' ? 'Ouverture de l’impression du navigateur…' : 'Préparation des PDF…',
-                } : null}
+              <OperationProgress store={pdfProgress} animated title="Export PDF" progressLabel="Progression de l’export PDF"
                 onCancel={() => printTask.current?.abort()} />,
               document.body,
             )}
@@ -563,8 +558,8 @@ export function ResultPanel({
                   type="button"
                   onClick={requestPdf}
                   aria-haspopup={canChoosePdf ? 'dialog' : undefined}
-                  disabled={unavailableDocument || pdfProgress !== null}
-                  aria-busy={pdfProgress !== null}
+                  disabled={unavailableDocument || exporting}
+                  aria-busy={exporting}
                   aria-label="Exporter en PDF"
                   data-mobile-label="Exporter en PDF"
                   title="Exporter en PDF"
