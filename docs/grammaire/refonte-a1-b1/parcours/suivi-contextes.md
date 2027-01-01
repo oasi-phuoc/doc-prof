@@ -102,7 +102,27 @@ Sur les 130 cas relus, 44 ont été ajustés. Au cabinet, les exercices portent 
 | G155 · Prise de parole | A, 4, 8 | Distinguer « j’apprends à respirer », « j’essaie de regarder » et « j’essaie d’écouter ». |
 | G156 · Poste de travail | A, 3, 5, 7, 9 | Pour demander un déplacement qu’on fera soi-même, écrire « Je demande à changer de place ». Expliquer le besoin avec « J’ai besoin de travailler au calme ». |
 
-**Reste à relire dans cette passe** · 13 objectifs A2 (G157 à G169) et 22 B1 du menu, puis 91 archives A1. Les 191 décisions « À relire » et les remarques du classeur sont conservées. Pour valider une banque en classe, relever le code du cas, les réponses également acceptables et les difficultés observées. Reporter la décision dans la feuille du niveau.
+## A2.20 à A2.24 · Formation et travail
+
+Sur les 130 cas relus, 47 ont été ajustés. Pour l’ensemble des cinq lots A2, la comparaison de l’onglet **Exercices** avec sa version avant relecture donne **217 lignes distinctes modifiées sur 660**. Une précision apportée au titre et au texte d’un même cas compte une fois.
+
+| Objectif | Cas modifiés | Point à observer en classe |
+|---|---|---|
+| G157 · Diplômes | A, 4 à 6 | Garder une quantité après le verbe et placer « en » avant le verbe ou l’auxiliaire. |
+| G158 · Entretien | A, 3, 6, 10 | Faire nommer les groupes remplacés. « Y » reprend « au centre de formation » et « l’ » reprend « la copie ». |
+| G159 · Cours du soir | A, B, 5, 8, 10 | Au futur proche, placer « en » avant l’infinitif et la quantité après. Vérifier que les places réservées ne sont pas comptées parmi les places libres. |
+| G160 · Stage | A, B, 9 | Le stagiaire parle en son nom. Distinguer l’absence du jour, l’arrêt d’une ancienne habitude et l’absence d’expérience. |
+| G161 · Tâches du fournil | B, 6 | L’équipe répond avec « nous ». Au passé composé, la négation encadre « avons ». |
+| G162 · Embauche | A, 6, 8 à 10 | Un entretien annulé ne concerne qu’une date. Un premier entretien indique que le candidat n’en a encore jamais passé. |
+| G163 · Envoi d’une candidature | B, 7, 10 | Après « parce que », chercher un sujet et un verbe conjugué. Après « à cause de », vérifier la présence d’un groupe nominal. |
+| G164 · Accueil | A, 4, 7, 9 | Dans le rôle du candidat, expliquer d’abord la cause d’un retard puis la motivation pour le poste. |
+| G165 · Couture | A, B, 8 | Annoncer les trois étapes avec des verbes conjugués. Le dernier geste doit être possible après les deux précédents. |
+| G166 · Après avoir | B, 3, 8 | Quand la coupe et la couture sont faites par deux personnes, garder les sujets distincts. |
+| G167 · Fiche de paie | A, 4, 7, 9 | Comparer le montant net au versement. Pour 3 200 francs attendus et 3 150 reçus, signaler l’écart de 50 francs. |
+| G168 · Dépôt | A, 8, 10 | Le droit d’entrée du chariot ne s’étend pas au camion. Dans la comparaison de postes, conserver un seul critère. |
+| G169 · Disponibilités | A, B, 4, 5 | Refuser un premier créneau, puis proposer une autre disponibilité dans une seconde phrase avec « en revanche ». |
+
+**Reste à relire dans cette passe** · 22 objectifs B1 du menu, puis 91 archives A1. Les 191 décisions « À relire » et les remarques du classeur sont conservées. Pour valider une banque en classe, relever le code du cas, les réponses également acceptables et les difficultés observées. Reporter la décision dans la feuille du niveau.
 
 ## Contrôle des feuilles élève et des corrigés
 

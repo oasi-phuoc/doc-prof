@@ -10,19 +10,19 @@ export const formationEmploi: Variantes = {
     ],
     [
       'La fiche du recruteur',
-      '« Nous avons reçu neuf candidatures et nous en retenons quatre. » Que désigne « en » ? Combien de personnes ont passé la première sélection ? Répondez avec « nous en ».',
+      '« Nous avons reçu neuf candidatures et nous en retenons quatre. » Que désigne « en » ? Combien de candidatures gardez-vous ? Répondez avec « nous en ».',
       '« En » désigne les candidatures. Nous en retenons quatre.',
       'La première quantité donne le total. Le pronom accompagne le nombre de candidatures retenues.',
     ],
     [
-      'La sélection des hôtels',
-      'Sur six offres, deux ne correspondent pas à votre profession. Dites combien vous en gardez et combien vous en refusez sans répéter « offres ».',
+      'La sélection des offres',
+      'Sur les six offres d’emploi, vous refusez les deux qui ne correspondent pas à votre profession. Vous gardez les autres. Donnez les deux quantités avec « en », d’abord pour les offres retenues.',
       'J’en garde quatre et j’en refuse deux.',
       'Six moins deux donne quatre. Il faut reprendre « en » devant chaque verbe.',
     ],
     [
       'Une première expérience',
-      'Avez-vous déjà suivi des formations de serveur ? Vous n’en avez suivi aucune. Répondez au passé composé avec « en » et « aucune ».',
+      'Un hôtel demande « Avez-vous déjà suivi des formations de serveur ? » Ce sera votre première formation. Répondez au passé composé avec « en » et « aucune ».',
       'Je n’en ai suivi aucune.',
       'Le nom « formation » est féminin. Le pronom se place entre « n’ » et l’auxiliaire. « Aucune » vient après le participe.',
     ],
@@ -55,7 +55,7 @@ export const formationEmploi: Variantes = {
     [
       'Le lieu de l’entretien',
       '« Vous retournez au centre de formation ? Oui, j’y retourne. Vous apportez la copie ? Oui, je l’apporte. » Relevez les pronoms de reprise et donnez leur sens.',
-      '« Y » remplace le centre de formation. « L’ » remplace la copie.',
+      '« Y » remplace « au centre de formation ». « L’ » remplace « la copie ».',
       'Le lieu est repris par « y ». L’objet direct est repris par « l’ » avant une voyelle.',
     ],
     [
@@ -72,8 +72,8 @@ export const formationEmploi: Variantes = {
     ],
     [
       'Un original déjà envoyé',
-      'Le responsable appelle « Vous venez au bureau ? Vous apportez l’original ? » Vous venez, mais le document est déjà envoyé. Répondez aux deux questions avec des pronoms et dites pourquoi.',
-      'Oui, j’y viens. Non, je ne l’apporte pas. Je l’ai déjà envoyé.',
+      'Le responsable demande « Vous retournez au bureau ? Vous apportez l’original ? » Vous retournez au bureau, mais le document est déjà envoyé. Répondez avec des pronoms et expliquez pourquoi vous n’apportez pas l’original.',
+      'Oui, j’y retourne. Non, je ne l’apporte pas. Je l’ai déjà envoyé.',
       'La négation porte sur le transport de l’original. Les deux derniers pronoms renvoient au même objet.',
     ],
     [
@@ -96,8 +96,8 @@ export const formationEmploi: Variantes = {
     ],
     [
       'Tout est prêt pour l’entretien',
-      'Choisissez un lieu d’entretien et deux documents à préparer. Nommez-les puis écrivez deux phrases courtes pour dire quand vous y allez et où vous les rangez.',
-      'Le rendez-vous est à l’hôtel. J’ai deux diplômes. J’y vais à midi. Je les range dans mon sac.',
+      'Choisissez un lieu d’entretien et deux documents différents. Nommez-les, puis précisez avec « y » quand vous vous rendez sur place et avec « les » où vous rangez les documents.',
+      'Le rendez-vous est à l’hôtel. Je prépare mon diplôme et mon CV. J’y vais à midi. Je les range dans mon sac.',
       'Le lieu doit être clairement repris par « y » et les deux documents par « les ».',
     ],
   ],
@@ -115,8 +115,8 @@ export const formationEmploi: Variantes = {
       'Le nombre de souris est conservé dans « une seule », même si le nom disparaît.',
     ],
     [
-      'Une salle de plus',
-      'Sur douze ordinateurs, huit fonctionnent. Le service technique en répare deux. Combien fonctionnent maintenant et combien sont toujours en panne ? Utilisez « en » dans les deux réponses.',
+      'Le retour de deux ordinateurs',
+      'Hier, seuls huit des douze ordinateurs fonctionnaient. Ce matin, le service a réparé deux des quatre appareils en panne. Combien fonctionnent maintenant et combien restent en panne ? Employez « en » deux fois.',
       'Il y en a dix qui fonctionnent. Il en reste deux en panne.',
       'Huit plus deux donne dix. Deux appareils restent en panne. Vérifier les deux reprises.',
     ],
@@ -134,9 +134,9 @@ export const formationEmploi: Variantes = {
     ],
     [
       'Les groupes d’anglais',
-      'Mettez en ordre la réponse à « Combien de groupes l’université ouvre-t-elle ce soir ? » [en] [L’université] [ce soir.] [trois] [ouvre]',
-      'L’université en ouvre trois ce soir.',
-      'Le nombre se trouve après le verbe. Le pronom reste « en » devant la voyelle de « ouvre ».',
+      'Reconstituez la réponse à « Combien de groupes d’anglais l’université va-t-elle ouvrir ? » [en] [L’université] [ce soir.] [trois] [va] [ouvrir]',
+      'L’université va en ouvrir trois ce soir.',
+      'Le pronom « en » se place entre « va » et « ouvrir ». La quantité « trois » vient après l’infinitif.',
     ],
     [
       'Un problème au laboratoire',
@@ -146,9 +146,9 @@ export const formationEmploi: Variantes = {
     ],
     [
       'Choisir parmi les ateliers',
-      'L’université propose plusieurs cours de langue. Imaginez le nombre disponible et votre sélection. Expliquez à un ami combien vous en choisissez et combien vous en laissez. Utilisez « en » deux fois.',
-      'L’université propose cinq cours. J’en choisis deux et j’en laisse trois.',
-      'Vérifier deux reprises et l’égalité entre le total annoncé et la somme des deux quantités.',
+      'L’université propose plusieurs cours de langue. Imaginez le nombre de cours. Au futur proche avec « en », expliquez à un ami combien vous allez en choisir et combien vous allez en laisser.',
+      'L’université propose cinq cours. Je vais en choisir deux et je vais en laisser trois.',
+      'Vérifier les deux « en » devant les infinitifs et la somme des deux quantités.',
     ],
   ],
   G160: [
@@ -190,7 +190,7 @@ export const formationEmploi: Variantes = {
     ],
     [
       'Ma semaine à la boulangerie',
-      'Racontez une tâche que vous ne faites pas aujourd’hui et une habitude de travail que vous avez abandonnée. Donnez un repère différent pour chaque phrase.',
+      'À la boulangerie, une tâche est prévue pour demain seulement et vous avez abandonné une habitude. Employez « ne… pas » pour aujourd’hui et « ne… plus » pour signaler le changement. Donnez un repère dans chaque phrase.',
       'Aujourd’hui, je ne prépare pas les croissants. Depuis avril, je ne travaille plus le soir.',
       'Distinguer l’absence ponctuelle avec « pas » et l’arrêt d’une habitude avec « plus ».',
     ],
@@ -221,7 +221,7 @@ export const formationEmploi: Variantes = {
       '« Ne » devient « n’ » devant « a ». Le participe suit « pas ».',
     ],
     [
-      'Le nettoyage à la main',
+      'Le robot remplacé',
       '« Nous avons utilisé le vieux robot. » L’équipe a cessé de l’utiliser après lundi. Racontez le reste de la semaine avec « nous » et « ne… plus » au passé composé.',
       'Après lundi, nous n’avons plus utilisé le vieux robot.',
       'Le mot « plus » s’insère après « avons » avant le participe « utilisé ».',
@@ -272,7 +272,7 @@ export const formationEmploi: Variantes = {
     ],
     [
       'Le rendez-vous manqué',
-      'L’entretien de demain est annulé mais celui de lundi est confirmé. Corrigez « Je ne vais jamais à un entretien demain. » avec « ne… pas » puis confirmez lundi.',
+      'L’entretien de demain est annulé, mais celui de lundi est confirmé. Remplacez « jamais » dans « Je ne vais jamais à un entretien demain » par la négation adaptée à une seule date. Confirmez ensuite lundi.',
       'Je ne vais pas à un entretien demain. Je vais à celui de lundi.',
       'La négation concerne un seul rendez-vous. La deuxième phrase confirme que d’autres restent prévus.',
     ],
@@ -284,19 +284,19 @@ export const formationEmploi: Variantes = {
     ],
     [
       'Les compétences demandées',
-      'Remettez en ordre l’annonce. Le permis n’est pas obligatoire pour ce poste. [ne] [de permis.] [demande] [pas] [Ce métier]',
-      'Ce métier ne demande pas de permis.',
+      'Remettez en ordre l’extrait de l’offre. Le permis n’est pas exigé. [ne] [de permis.] [demande] [pas] [Ce poste]',
+      'Ce poste ne demande pas de permis.',
       'La négation « ne… pas » entoure le verbe conjugué et porte sur l’exigence du permis.',
     ],
     [
       'Le parcours d’une personne',
       'Inventez un ancien métier et un domaine dans lequel vous n’avez aucune expérience. Expliquez la différence à un recruteur avec « ne… plus » et « ne… jamais ».',
-      'Je ne travaille plus à la poste. Je n’ai jamais travaillé dans un hôtel.',
-      'Distinguer le travail que l’on a quitté et celui que l’on n’a encore jamais fait.',
+      'Je ne travaille plus comme facteur. Je n’ai jamais travaillé dans un hôtel.',
+      'Distinguer le métier quitté du secteur dans lequel la personne n’a pas encore travaillé. Accepter le féminin « factrice ».',
     ],
     [
       'Une réponse professionnelle',
-      'Votre entretien est fixé mardi mais vous n’êtes pas libre ce jour-là. Expliquez aussi quelle contrainte de votre ancien emploi a disparu et proposez une autre date avec « ne… pas » puis « ne… plus ».',
+      'Vous n’êtes pas libre mardi pour l’entretien. Indiquez votre indisponibilité avec « ne… pas », puis une contrainte professionnelle qui a disparu avec « ne… plus ». Proposez un autre jour devenu possible.',
       'Je ne suis pas libre mardi. Je ne travaille plus le vendredi. Pouvons-nous nous rencontrer vendredi ?',
       'Vérifier l’empêchement ponctuel, le changement d’habitude et la proposition possible.',
     ],
@@ -327,8 +327,8 @@ export const formationEmploi: Variantes = {
       'La cause doit avoir son sujet « le réseau » et un verbe conjugué. Accepter « est tombé en panne ».',
     ],
     [
-      'Un mot de trop',
-      'Réparez « Je poste mon CV à cause de le site refuse mon fichier. » Utilisez « parce que » pour la première version, puis « à cause de » et le nom « refus » pour la seconde.',
+      'Une candidature par la poste',
+      'Le site refuse votre fichier. Vous envoyez donc le CV par la poste. Corrigez « Je poste mon CV à cause de le site refuse mon fichier » avec « parce que », puis avec « à cause de » et le nom « refus ».',
       'Je poste mon CV parce que le site refuse mon fichier. Je poste mon CV à cause du refus de mon fichier par le site.',
       'La première cause contient le verbe « refuse ». La seconde commence par « du refus ».',
     ],
@@ -348,7 +348,7 @@ export const formationEmploi: Variantes = {
       'Deux difficultés en une matinée',
       'Choisissez deux problèmes parmi l’imprimante, le clavier et la connexion. Écrivez deux phrases distinctes sur leurs conséquences. Employez « à cause de » puis « parce que ».',
       'À cause du clavier cassé, je ne peux pas écrire. J’envoie le CV plus tard parce que la connexion ne marche pas.',
-      'Vérifier un groupe nominal suivi d’une cause avec sujet et verbe dans la deuxième phrase.',
+      'Vérifier le groupe nominal après « à cause de » dans la première phrase, puis le sujet et le verbe après « parce que » dans la seconde.',
     ],
   ],
   G164: [
@@ -362,7 +362,7 @@ export const formationEmploi: Variantes = {
       'Le comptoir fermé',
       '« À cause des travaux, les visiteurs entrent par la cour. » Quelle partie donne la raison du détour ? Remplacez « les travaux » par « la panne de la porte » et gardez la suite.',
       'À cause des travaux. À cause de la panne de la porte, les visiteurs entrent par la cour.',
-      '« À cause des » s’emploie avec le pluriel. Devant « la panne », conserver « de la ».',
+      '« À cause de » suivi de « les » devient « à cause des ». On garde « de la » dans « à cause de la panne ».',
     ],
     [
       'La réunion du comité',
@@ -378,8 +378,8 @@ export const formationEmploi: Variantes = {
     ],
     [
       'Un poste qui me plaît',
-      'Une candidate écrit « J’aime l’accueil à cause de je parle plusieurs langues. » Corrigez le lien et ajoutez une seconde motivation de votre choix avec « parce que ».',
-      'J’aime l’accueil parce que je parle plusieurs langues et parce que j’aime le contact avec les clients.',
+      'Une candidate écrit « Le poste à l’accueil m’intéresse à cause de je parle plusieurs langues. » Corrigez le lien et ajoutez une autre motivation. Utilisez « parce que » deux fois.',
+      'Le poste à l’accueil m’intéresse parce que je parle plusieurs langues et parce que j’aime le contact avec les clients.',
       'Les deux motivations sont des propositions avec un verbe. Accepter une seconde raison positive.',
     ],
     [
@@ -389,9 +389,9 @@ export const formationEmploi: Variantes = {
       'La cause est le retard. « De » et « le » donnent « du ».',
     ],
     [
-      'Ma lettre à la réception',
-      'Dans un court paragraphe de candidature, expliquez pourquoi le poste vous intéresse avec « parce que ». Puis indiquez qu’un incident de transport vous a retardé pour l’entretien avec « à cause de ».',
-      'Je postule à l’accueil parce que j’aime renseigner les visiteurs. Je suis arrivé en retard à cause d’une panne de tram.',
+      'Un retard à l’entretien',
+      'Vous arrivez en retard à votre entretien pour un poste à l’accueil. Excusez-vous auprès du recruteur et indiquez la cause du retard avec « à cause de ». Dites ensuite ce qui vous motive avec « parce que ».',
+      'Excusez-moi. Je suis arrivé en retard à cause d’une panne de tram. Je postule à l’accueil parce que j’aime renseigner les visiteurs.',
       'Accepter le féminin « arrivée ». Distinguer la motivation exprimée par une phrase et l’incident nommé.',
     ],
     [
@@ -434,7 +434,7 @@ export const formationEmploi: Variantes = {
     ],
     [
       'Le bouton de la manche',
-      'Reconstituez les étapes du remplacement du bouton. [Enfin,] [je couds le nouveau.] [D’abord,] [j’enlève le bouton cassé.] [Ensuite,] [je coupe le fil restant.]',
+      'Reconstituez les étapes du remplacement du bouton. On coupe le fil qui dépasse après avoir fixé le nouveau bouton. [Enfin,] [je couds le nouveau.] [D’abord,] [j’enlève le bouton cassé.] [Ensuite,] [je coupe le fil restant.]',
       'D’abord, j’enlève le bouton cassé. Ensuite, je couds le nouveau. Enfin, je coupe le fil restant.',
       'Le bouton de remplacement doit être fixé avant de couper le bout de fil qui dépasse.',
     ],
@@ -454,8 +454,8 @@ export const formationEmploi: Variantes = {
   G166: [
     [
       'Le tablier terminé',
-      '« Après avoir choisi le coton, Lina a cousu un tablier. » Qui a choisi le coton ? Qui a cousu le tablier ? Quel mot indique que la première action est terminée ?',
-      'Lina a fait les deux gestes. Le mot « après » marque leur ordre.',
+      '« Après avoir choisi le coton, Lina a cousu un tablier. » Qui a choisi le coton ? Qui a cousu le tablier ? Relevez le groupe qui présente la première action comme terminée.',
+      'Lina a fait les deux gestes. « Après avoir choisi le coton » situe le premier avant la couture.',
       'Le sujet du verbe principal est aussi la personne qui a choisi le coton.',
     ],
     [
@@ -484,7 +484,7 @@ export const formationEmploi: Variantes = {
     ],
     [
       'Le geste manquant',
-      'Reformez le récit. La personne qui coupe et celle qui assemble sont la même. [j’ai assemblé] [Après avoir] [les pièces.] [la toile,] [découpé]',
+      'Une seule personne découpe puis assemble les pièces. Reconstituez son récit. [j’ai assemblé] [Après avoir] [les pièces.] [la toile,] [découpé]',
       'Après avoir découpé la toile, j’ai assemblé les pièces.',
       'L’infinitif passé « avoir découpé » signale la première action du même sujet.',
     ],
@@ -510,8 +510,8 @@ export const formationEmploi: Variantes = {
     ],
     [
       'La fiche de juin',
-      'Relevez la dernière action d’après les mots de liaison. « Ensuite, je joins mon relevé. Enfin, j’envoie ma demande à la paie. D’abord, je signale les heures manquantes. »',
-      'Enfin, j’envoie ma demande à la paie.',
+      'Relevez la dernière action d’après les mots de liaison. « Ensuite, je joins mon relevé. Enfin, j’envoie ma demande au service de paie. D’abord, je signale les heures manquantes. »',
+      'Enfin, j’envoie ma demande au service de paie.',
       '« Enfin » donne l’ordre de l’action même quand la phrase n’est pas placée à la fin du texte.',
     ],
     [
@@ -528,7 +528,7 @@ export const formationEmploi: Variantes = {
     ],
     [
       'Un versement incomplet',
-      'La fiche indique 3 200 francs nets, le compte 3 150 francs. Écrivez le constat avec « d’abord », la vérification du compte avec « ensuite » et la demande d’explication avec « enfin ».',
+      'La fiche indique 3 200 francs nets, le compte 3 150 francs. Écrivez le constat avec « d’abord », la vérification du compte avec « ensuite » et la demande d’explication avec « enfin ». Précisez la somme manquante.',
       'D’abord, je lis 3 200 francs nets sur ma fiche. Ensuite, je vois un versement de 3 150 francs. Enfin, je demande une explication pour les 50 francs manquants.',
       'L’écart de 50 francs doit apparaître dans la demande. Les deux montants ne doivent pas être inversés.',
     ],
@@ -540,7 +540,7 @@ export const formationEmploi: Variantes = {
     ],
     [
       'Un écart d’heures à expliquer',
-      'Imaginez un nombre d’heures supplémentaires sur votre fiche et un nombre supérieur sur votre relevé. Décrivez votre vérification en trois étapes. Terminez par une demande de correction précise.',
+      'Imaginez un nombre d’heures supplémentaires sur votre fiche et un nombre supérieur sur le relevé. Décrivez le contrôle avec « d’abord », « ensuite », « enfin ». Terminez en demandant d’ajouter les heures manquantes.',
       'D’abord, je lis deux heures sur la fiche. Ensuite, je vérifie les cinq heures du relevé. Enfin, je demande d’ajouter trois heures.',
       'Vérifier le sens de l’écart, la différence chiffrée et les trois connecteurs.',
     ],
@@ -584,9 +584,9 @@ export const formationEmploi: Variantes = {
     ],
     [
       'Le quai de livraison',
-      'Reformez la phrase sur les engins autorisés. [mais] [peut entrer,] [Le chariot] [le camion] [doit rester dehors.]',
+      'Seul le chariot est autorisé à entrer au dépôt. Reformez la phrase. [mais] [peut entrer,] [Le chariot] [le camion] [doit rester dehors.]',
       'Le chariot peut entrer, mais le camion doit rester dehors.',
-      'Le premier engin entre et le second reste dehors. « Mais » relie les deux propositions.',
+      'Le chariot est autorisé à entrer. Le camion reste dehors. « Mais » introduit cette limite.',
     ],
     [
       'Un badge temporaire',
@@ -597,7 +597,7 @@ export const formationEmploi: Variantes = {
     [
       'Comparer deux postes',
       'Le quai et le bureau offrent des conditions de travail différentes. Choisissez un seul critère, comme la lumière ou le bruit. Comparez les postes en deux phrases avec « en revanche ».',
-      'Le bureau reçoit la lumière du jour. En revanche, le quai est éclairé par des lampes.',
+      'Le bureau reçoit la lumière du jour. En revanche, sur le quai, il faut allumer les lampes même à midi.',
       'Vérifier que les deux phrases comparent le même critère et qu’elles indiquent une différence réelle.',
     ],
   ],
@@ -610,15 +610,15 @@ export const formationEmploi: Variantes = {
     ],
     [
       'Le créneau de remplacement',
-      '« Le guichet ferme à midi. En revanche, il rouvre à 14 h. » Quand peut-on revenir ? Recopiez l’information avec les deux mots qui introduisent le changement.',
-      'En revanche, il rouvre à 14 h.',
-      'La deuxième phrase oppose une réouverture à la fermeture de midi.',
+      '« Le guichet est fermé à midi. En revanche, il est ouvert à 14 h. » À quelle heure peut-on revenir ? Recopiez l’information avec les deux mots de liaison.',
+      'En revanche, il est ouvert à 14 h.',
+      'Comparer les horaires du même guichet. Le premier créneau est impossible et le deuxième est disponible.',
     ],
     [
       'Une réponse en une phrase',
-      '« Je suis libre vendredi matin. En revanche, je ne peux pas venir après midi. » Utilisez « mais » pour répondre en une seule phrase sans répéter le jour.',
-      'Je suis libre vendredi matin, mais je ne peux pas venir après midi.',
-      'Le connecteur « mais » réunit deux faits opposés. « Après midi » signifie ici après 12 h.',
+      '« Je suis libre vendredi matin. En revanche, je ne peux pas venir vendredi après-midi. » Utilisez « mais » pour répondre en une seule phrase, sans répéter le jour.',
+      'Je suis libre vendredi matin, mais je ne peux pas venir l’après-midi.',
+      '« Mais » réunit deux faits opposés. « L’après-midi » désigne ici le vendredi après-midi.',
     ],
     [
       'Le courrier de la secrétaire',

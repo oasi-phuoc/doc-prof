@@ -278,6 +278,12 @@ test('A2 · obligation, comparaison et prépositions avant un infinitif', () => 
 })
 
 test('A2 · quantités, place de la négation et actions successives en formation et au travail', () => {
+  const cours=contextItems({context:'G159',practiceQuantity:10})
+  for(const n of [0,7,9])
+    assert.match(cours[n].answer,/(?:vais|va) en (?:choisir|ouvrir|laisser) (?:un|deux|trois)\b/iu,cours[n].id)
+  const rdv=contextItems({context:'G169'})
+  for(const {id,answer} of rdv)
+    assert.match(answer,/ne peux pas .*[.] En revanche, je suis libre /iu,id)
   for (const cas of [variantesA2.G157,variantesA2.G159])
     for (const [, , réponse] of cas.slice(2))
       assert.match(réponse, /\ben /iu)
