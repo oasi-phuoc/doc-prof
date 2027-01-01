@@ -1,8 +1,8 @@
 # Grammaire FLE · Cahier des charges de la refonte par sous-thème
 
-**État du projet · conception.** Ce cahier organise le remplacement des exercices de grammaire FLE et la révision de leurs mots d’appui. Il n’active aucune nouvelle fiche. La référence observée est le générateur de `main` au commit `cbc876ff1`. Les décisions ci-dessous priment sur les anciennes propositions pour les nouvelles fiches.
+**État du projet · conception.** Ce cahier organise le remplacement des exercices de grammaire FLE et la révision de leurs mots d’appui. Il n’active aucune nouvelle fiche. La référence observée est le générateur de `main` au commit `edb1cd181`. Les décisions ci-dessous priment sur les anciennes propositions pour les nouvelles fiches.
 
-[Sources et références historiques](../README.md)
+[Suivi de la refonte et inventaire des cartes](Suivi-refonte.xlsx) · [Cahier imprimable](Cahier-refonte.pdf) · [Sources et références historiques](../README.md)
 
 ## 1. Que doit apprendre l’élève ?
 
@@ -132,3 +132,7 @@ node --test scripts/test-fle-temps-vocabulaire.cjs scripts/test-fle-description-
 ```
 
 Le classeur est un instantané de travail. Ses colonnes d’état, de vérification, de destination et de commit sont à compléter au fil des lots. Garder les repères sources même après transfert. Les nouveaux identifiants d’activité sont à attribuer lors de l’intégration.
+
+## 9. Utiliser le tableau de suivi
+
+Dans **Pilotage**, filtrer sur P0 pour ouvrir le premier lot. **Lexique** juxtapose la sélection en vigueur, les options et les propositions de tri. **Parcours** associe les activités aux exemples. **Objectifs** rattache les 191 références historiques aux parcours cibles. **Accès** délimite les 3 110 entrées à traiter et les ressources inventoriées séparément. La destination indique le parcours pédagogique. L’identifiant précis de remplacement et la preuve de retrait sont à renseigner lors du développement.
