@@ -1,3 +1,4 @@
+import { ServiceBuffet } from '../grammaire/a1/Service'
 import { CartesInvitation } from '../grammaire/a1/Invitations'
 import { Horaires } from '../grammaire/a1/Horaires'
 import { Equipe } from '../grammaire/a1/Equipe'
@@ -114,6 +115,8 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
     return <ProgrammeAnnuel {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='a1-l03' && id>=171 && id<=176)
     return <CartesInvitation {...{id,draw,correction,batch,quantity,practice,start}}/>
+  if (unit==='buffet' && id>=191 && id<=195)
+    return <ServiceBuffet {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='mois' && id>=141 && id<=145)
     return <AnnoncesMois {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='portrait' && id>=111 && id<=117)

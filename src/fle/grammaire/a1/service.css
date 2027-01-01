@@ -1,0 +1,4 @@
+.fle-training .fi-service .fi-ligne img { width:64mm; height:45mm; object-fit:contain; }
+.fle-training .fi-service[data-atelier="191"] .fi-ligne > div { display:grid; grid-template-columns:64mm 1fr; align-items:center; gap:3mm; }
+.fle-training .ft-guichet.fi-service .fle-blank { min-width:36mm; }
+.fi-service .fi-ecrire { grid-template-columns:30mm auto; }

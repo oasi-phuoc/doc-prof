@@ -229,6 +229,10 @@ for (const [level,count,wordsCount] of [['a1',84,1304],['a2',55,830]]) test(leve
       assert.equal(new Set(grammar.map(i=>i.section)).size,2,unit)
       assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[171,172,173,174,175,176],unit)
       assert.ok(grammar.every(i=>i.options.grammarRevision===2),unit)
+    } else if (unit==='buffet') {
+      assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)
+      assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[191,192,193,194,195],unit)
+      assert.ok(grammar.every(i=>i.options.grammarRevision===2),unit)
     } else if (unit==='saisons') {
       assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)
       assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[151,152,153,154,155],unit)
@@ -585,7 +589,7 @@ test('A1 et A2 · le dossier proposé commence par les objectifs puis les cartes
     assert.ok(words.every(w=>w.image),unit)
     assert.ok(items.every(item=>item.category==='Communication' || unitFor(item.supplement ? dossierActivity(topic,item.id) : item.type)===unit),unit)
     const contexts = items.filter(item=>item.options?.context)
-    if(unit==='a1-l02'||unit==='parente'||unit==='a1-l03'||situationBanks.get(unit)?.revision===3)assert.equal(contexts.length,0,unit)
+    if(unit==='a1-l02'||unit==='parente'||unit==='a1-l03'||unit==='buffet'||situationBanks.get(unit)?.revision===3)assert.equal(contexts.length,0,unit)
     else assert.ok(contexts.length && contexts.every(item=>!initial.has(item.id)),unit)
     const grammar = items.filter(item=>item.options?.part==='grammaire' && !item.options.context)
     assert.equal(initial.has('grammaire-17'),false)

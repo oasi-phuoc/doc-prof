@@ -14,7 +14,7 @@ L’enseignant choisit **une notion**, consulte sa fiche, puis sélectionne les 
 |---|---:|---|
 | [A1.1 et A1.2](a1-01-02.md) | 7 | Reprendre les meilleurs exemples. Clarifier les pronoms, les possessifs et le partage des prépositions entre les deux sous-thèmes de la famille. |
 | [A1.3 et A1.4](a1-03-04.md) | 7 | Sept fiches uniques, des usages distincts et une vérification de chaque carte. [Bilan des 39 ateliers](suivi-a1-03-04.md). |
-| [A1.5](a1-05.md) | 2 | Proposer une troisième unité, La fête. L’identifiant du buffet reste stable. |
+| [A1.5](a1-05.md) | 2 | [Suivi des invitations, du buffet et des 27 cartes de La fête](suivi-a1-05.md). La nouvelle unité reste en préparation. |
 | [A1.6 à A1.14](a1-06-14.md) | 37 | Logement, voisinage, cours, quotidien, travail, achats, alimentation et quantités. |
 | [A1.15 à A1.24](a1-15-24.md) | 32 | Corps, soins, trajets, séjour, météo, sport et culture. |
 | [A2.1 à A2.24](a2.md) | 55 | Renforcer le raisonnement à partir de documents, de changements d’état et de situations de communication. |

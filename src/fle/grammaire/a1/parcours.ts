@@ -66,7 +66,14 @@ const invitations:Record<number,Etape>={
 export function indexTheorie(unit:string,id:number){
   return unit==='a1-l03' && id>=173 && id<=176 ? 1 : 0
 }
-const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations}
+const buffet:Record<number,Etape>={
+  191:['Deux gestes au buffet','Observez les images. Complétez avec « apporte » ou « partage ».',2,2,'Arriver avec la salade, c’est apporter. Donner une part du gâteau, c’est partager.'],
+  192:['Les inscriptions au buffet','Lisez les deux notes. Écrivez un message avec « je », puis un avec « nous ».',3,50,'Écrivez « j’apporte » et « je partage ». Avec « nous », ajoutez un e dans « partageons ».'],
+  193:['De vous à nous','Réécrivez les phrases avec « nous ». Gardez la même tâche.',5,50,'« Vous partagez » devient « nous partageons ». « Vous apportez » devient « nous apportons ».'],
+  194:['La liste commune','Une personne se désiste. Écrivez la phrase avec les deux nouveaux responsables.',3,50,'Les deux prénoms forment un sujet pluriel. Le verbe se termine par « ent ».'],
+  195:['Le buffet à deux','Cachez la carte de votre partenaire. Posez une question chacun. Notez ce que chacun apporte, puis ce que vous partagez.',1,50,'Réponse possible. Les deux objets ont chacun un responsable. Le plat est partagé. Vérifiez les trois verbes et les deux questions.'],
+}
+const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet}
 export const quantites = new Map(Object.values(collections).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))
 export function debutAtelier(unit:string,id:number) {

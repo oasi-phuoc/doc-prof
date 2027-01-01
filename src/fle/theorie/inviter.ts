@@ -1,6 +1,20 @@
 import type {Notion} from './model'
 
 export const inviter:Record<string,Notion[]>={
+  buffet:[{
+    id:'buffet-present',title:'Apporter et partager au présent',
+    image:'/lib/images/fle/fide/atelier-buffet-4-4',alt:'Diego donne une part de gâteau à une invitée.',
+    scene:['Tu [apportes] le gâteau ?','Oui, [j’apporte] le gâteau.','On le [partage] ?','Oui, nous [partageons] le gâteau.'],
+    rule:'J’arrive avec un plat. Je l’[apporte]. Je donne une part à chacun. Je le [partage].',
+    head:['Apporter','Partager'],
+    rows:[['J’[apporte]','Je [partage]'],['Tu [apportes]','Tu [partages]'],
+      ['Il ou elle [apporte]','Il ou elle [partage]'],['Nous [apportons]','Nous partag[e]ons'],
+      ['Vous [apportez]','Vous [partagez]'],['Ils ou elles [apportent]','Ils ou elles [partagent]']],
+    change:'Je compare les verbes en -er',why:'Pour garder le son de « partager », j’ajoute [e] devant « ons ».',
+    pairs:[['J’[apporte] du jus.','Nous [apportons] du jus.'],
+      ['Vous [partagez] des chips.','Nous [partageons] des chips.']],
+    remember:'Je retiens ces groupes ensemble. [Du jus], [de la salade], [des chips].',
+  }],
   'a1-l03':[{
     id:'inviter-qui',title:'Qui invite qui ?',
     image:'/lib/images/vocabulaire/ecole-bureau/invitation',alt:'Une carte d’invitation.',

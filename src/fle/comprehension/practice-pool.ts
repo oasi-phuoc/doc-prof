@@ -1,3 +1,4 @@
+import { pratiqueService } from '../grammaire/a1/atelierService'
 import { pratiqueCartons } from '../grammaire/a1/atelierCartons'
 import { pratiqueHeure } from '../grammaire/a1/atelierHeure'
 import { pratiqueEquipe } from '../grammaire/a1/atelierEquipe'
@@ -64,6 +65,7 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
   if(unit==='dateInvitation' && id>=131 && id<=135) return pratiqueAgenda(id,draw,count,options.grammarOffset).pool
   if(unit==='saisons' && id>=151 && id<=155) return pratiqueSaisons(id,draw,count,options.grammarOffset).pool
   if(unit==='a1-l03' && id>=171 && id<=176) return pratiqueCartons(id,draw,count,options.grammarOffset).pool
+  if(unit==='buffet' && id>=191 && id<=195) return pratiqueService(id,draw,count,options.grammarOffset).pool
   if(unit==='mois' && id>=141 && id<=145) return pratiqueMois(id,draw,count,options.grammarOffset).pool
   if(unit==='portrait' && id>=111 && id<=117) return pratiquePortrait(id,draw,count,options.grammarOffset).pool
   if(unit==='descriptionLieu' && id>=101 && id<=106) return pratiqueLieu(id,draw,count,options.grammarOffset).pool
