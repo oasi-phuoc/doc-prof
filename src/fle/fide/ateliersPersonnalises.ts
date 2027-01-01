@@ -20,6 +20,7 @@ import { hygiene } from './hygiene'
 import { troisRepas } from './troisRepas'
 import { quotidien } from './quotidien'
 import { outilsBureau } from './outilsBureau'
+import { collegues } from './collegues'
 import { buffet } from './buffet'
 import type { Twist } from './imprevus'
 import type { Workshop } from './workshop'
@@ -32,4 +33,4 @@ export type Atelier = Omit<Workshop, 'listen' | 'scenes' | 'firstClue' | 'reuse'
   events:[label:string,second:Twist,third:Twist]
 }
 
-export const ateliersPersonnalises = { ...buffet, ...adresse, ...logements, ...pieces, ...appareils, ...reparateurs, ...pannes, ...immeuble, ...qualites, ...voisinage, ...animaux, ...vieClasse, ...horaires, ...campus, ...materiel, ...devoirs, ...inscription, ...tempsJournee, ...rituels, ...hygiene, ...troisRepas, ...quotidien, ...outilsBureau }
+export const ateliersPersonnalises = { ...buffet, ...adresse, ...logements, ...pieces, ...appareils, ...reparateurs, ...pannes, ...immeuble, ...qualites, ...voisinage, ...animaux, ...vieClasse, ...horaires, ...campus, ...materiel, ...devoirs, ...inscription, ...tempsJournee, ...rituels, ...hygiene, ...troisRepas, ...quotidien, ...outilsBureau, ...collegues }

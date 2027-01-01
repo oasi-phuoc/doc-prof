@@ -330,7 +330,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Scanner et envoyer un contrat | Disponible |
 | | | Équiper le bureau d’un stagiaire | Disponible |
 | | | Trouver un adaptateur pour une présentation | Disponible |
-| 2. Les collègues | Accorder l’adjectif avec le sujet | Accueillir un collègue le premier jour | Texte prêt |
+| 2. Les collègues | Accorder l’adjectif avec le sujet | Accueillir un collègue le premier jour | Disponible |
 | | | Choisir un collègue pour accompagner un stagiaire | Texte prêt |
 | | | Présenter l’équipe à un client | Texte prêt |
 | | | Écrire un mot de départ pour une collègue | Texte prêt |

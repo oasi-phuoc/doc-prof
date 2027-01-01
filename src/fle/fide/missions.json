@@ -1010,7 +1010,12 @@
       "transferAlt": "Un formateur veut faire entendre une chanson à son groupe avec une enceinte et un téléphone."}
   ],
   "a1-l09": [
-    {"id": "atelier-a1-l09-1", "title": "Accueillir un collègue le premier jour", "question": "Où accueillir le nouveau collègue ?", "answer": "À la réception", "alternative": "À la cafétéria", "detail": "Il arrive à neuf heures"},
+    {"id": "atelier-a1-l09-1", "title": "Accueillir un collègue le premier jour", "question": "Où accueillir le nouveau collègue ?", "answer": "À la réception", "alternative": "À la cafétéria", "detail": "Il arrive à neuf heures",
+      "speakers": ["Nora","Marc"],
+      "exchange": ["Marc, j’ai une question. Où accueillir le nouveau collègue ?","À la réception. Il arrive à neuf heures.","À la cafétéria, près de la fenêtre ?","Non, à la réception, juste à côté de la porte. Voilà son badge.","Merci ! Comment est ce collègue ?","Il est grand. Il a les cheveux bruns et une chemise jaune.","D’accord. Je lui montre son bureau après ?","Oui. Ce matin, je suis disponible. Je viens vous aider."],
+      "scenes": ["Marc donne un badge à Nora.","Nora regarde sa montre à la réception.","Elle serre la main du nouveau collègue.","Au bureau, Nora lui montre l’écran."],
+      "firstClue": "Marc tient encore le badge. Nora tend la main pour le prendre.",
+      "transferAlt": "Au gymnase, une entraîneuse accueille une nouvelle joueuse qui porte un sac de sport."},
     {"id": "atelier-a1-l09-2", "title": "Choisir un collègue pour accompagner un stagiaire", "question": "Qui accompagne le stagiaire ?", "answer": "Maria", "alternative": "André", "detail": "Elle connaît tout le service"},
     {"id": "atelier-a1-l09-3", "title": "Présenter l’équipe à un client", "question": "Qui présenter au client en premier ?", "answer": "La responsable", "alternative": "Le stagiaire", "detail": "Elle dirige le projet"},
     {"id": "atelier-a1-l09-4", "title": "Écrire un mot de départ pour une collègue", "question": "Que souhaiter à notre collègue ?", "answer": "Bonne retraite", "alternative": "Bon anniversaire", "detail": "Elle quitte son poste vendredi"},
