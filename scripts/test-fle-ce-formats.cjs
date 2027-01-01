@@ -144,8 +144,12 @@ const firstIndex = {
   'fle-b1-l09':28,
   'fle-b1-l08':29,
   'fle-b1-l11':27,
+  'fle-b1-l10':28,
+  'fle-b1-l13':28,
 }
 const topics = {
+  'fle-b1-l13':/information|média|article|photo|source|vidéo|nouvelle|presse|journal|message|réseau|site|rumeur|radio|vérifi|reportage/iu,
+  'fle-b1-l10':/habitud|bien-être|pause|reposer|repos|sommeil|déconnect|détente|détendre|promenade|rituel|routine|fatigu/iu,
   'fle-b1-l11':/repas|cuisine|plat|menu|aliment|viande|poisson|légumes|déjeuner|dîner|goûter|manger|mange|restaurant|recette|allerg|boisson/iu,
   'fle-b1-l08':/projet|réunion|équipe|priorité|ordre du jour|compte rendu|tâche|comité|groupe/iu,
   'fle-b1-l09':/santé|aide|cabinet|médecin|rendez-vous|pharmacie|assurance|hôpital|infirm|patient|urgence|soins|symptôme|douleur|consultation|dentiste/iu,
