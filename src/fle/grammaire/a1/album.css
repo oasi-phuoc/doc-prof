@@ -8,7 +8,7 @@
 .fle-dossier .fa-photos img { width:100%; height:28mm; object-fit:contain; display:block; }
 .fa-relier > div { display:grid; grid-template-columns:44% 15% 41%; }
 .fa-relier > div + div { margin-top:2mm; }
-.fa-relier span:first-child { text-align:right; }
+.fa-relier span:first-child { text-align:right; text-wrap:balance; }
 .fa-relier span:nth-child(2) { text-align:center; }
 .fa-legende { display:grid; grid-template-columns:42% 1fr; gap:3mm; align-items:center; }
 .fa-legende .fa-photos { font-size:.8em; }
@@ -17,6 +17,11 @@
 .fle-training .fa-portraits .fle-blank { min-width:24mm; }
 .fle-training .fa-portraits[data-atelier="111"] .fle-blank { min-width:12mm; }
 .fa-portraits > p { margin:0; }
+.fa-identite { display:flex; gap:3mm; align-items:center; }
+.fa-equipe { display:flex; flex:none; }
+.fle-dossier .fa-equipe img { width:15mm; height:16mm; object-fit:contain; }
+.fa-portraits .fm-paire .fle-line { display:block; }
+.fa-portraits[data-atelier="121"] .fm-paire > span { align-self:stretch; background:var(--fd-soft); padding:1.5mm; }
 .fa-portraits[data-atelier="113"] { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:4mm; }
 .fa-portraits > .fd-key { grid-column:1/-1; }
 .fle-training .fa-portraits .fle-line { min-height:var(--fle-writing-space,10mm); }

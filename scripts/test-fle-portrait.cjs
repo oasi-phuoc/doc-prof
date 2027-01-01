@@ -78,6 +78,12 @@ test('A1.3.2 · une leçon, sept ateliers et leurs corrigés, choix manuel et co
     assert.equal(pool.values.length,max)
     assert.equal(pool.defaults.length,value)
     const rows=pratiquePortrait(id,7).select()
+    if(id===113)for(const r of rows){
+      const mots=r.reponse.split(' / ')
+      assert.equal(mots.length,2)
+      assert.equal(mots.filter(m=>['cheveux','yeux'].includes(m)).length,1)
+      mots.forEach((mot,i)=>assert.ok(r.question.split('. ')[i].includes(mot)))
+    }
     assert.equal(new Set(rows.map(r=>r.ref)).size,max,id)
     for(const quantity of [1,value,5,max]){
       const f=generate({...options,training:{...options.training,quantity}})

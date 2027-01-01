@@ -29,8 +29,16 @@ function Bloc({r,id,correction}:{r:LignePortrait,id:number,correction:boolean}) 
     </div>)}</div>
   }
   if(id===113) {
-    return <div>{r.question.split(/([ .!?]+)/).map((mot,i)=>mot===r.reponse && correction?
-      <b key={i} className="fd-key"><u>{mot}</u></b>:mot)}</div>
+    const mots=r.reponse.split('/').map(m=>m.trim())
+    return <div>{r.question.split(/(?<=[.!?]) /).map((phrase,i)=>{
+      const dernier=phrase.lastIndexOf(' ')+1
+      const sujet=phrase.slice(0,dernier)
+      const cible=mots[i]??mots[0]
+      const pos=sujet.lastIndexOf(cible)
+      return <span key={i}>{i>0?' ':''}{correction && pos>=0?<>
+        {sujet.slice(0,pos)}<u className="fd-key">{cible}</u>{sujet.slice(pos+cible.length)}
+      </>:sujet}<b>{phrase.slice(dernier)}</b></span>
+    })}</div>
   }
   if(id===114)return <div className="fa-legende">
     <Photos selection={r.selection!} id={id}/>
@@ -40,7 +48,7 @@ function Bloc({r,id,correction}:{r:LignePortrait,id:number,correction:boolean}) 
     {id===117 && <Photos selection={r.selection!} id={id}/>}
     <div>{r.question} {id===115 && <b>→ {r.suite}</b>}</div>
     {correction?<div className="fd-key">{id===117?'Exemple · ':''}{r.reponse}</div>:
-      Array.from({length:id===117?3:id===115?2:1},(_,i)=><div key={i} className="fle-line"/>)}
+      Array.from({length:id===117 || id===115?2:1},(_,i)=><div key={i} className="fle-line"/>)}
     {correction && id===115 && <div>Sans changement · les {r.reponse.split(' les ').at(-1)}</div>}
   </>
 }

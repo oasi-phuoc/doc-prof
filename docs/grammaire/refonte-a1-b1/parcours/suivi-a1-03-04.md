@@ -4,6 +4,14 @@
 
 **État au 1er janvier 2027.** Le générateur propose une théorie par sous-thème, 19 ateliers sur la description et 20 sur le temps. L’enseignant trouve aussi deux ateliers de lecture du cadran dans le vocabulaire. Les essais en classe et l’impression sur papier restent à faire.
 
+## Contrôle du cahier autonome, pages 16 à 22
+
+Le [cahier A1 de 94 pages](../../cahier-a1/Cahier-FLE-A1.pdf) précise les gestes attendus. Le détail disparu est présent en A et absent en B. Dans le portrait, l’élève souligne le mot décrit dans chacune des deux phrases. Dans « Qui parle ? », deux actions différentes précèdent une réplique. L’élève identifie le bon sujet, puis rédige la phrase. Le corrigé donne la phrase entière. Les portraits de groupe servent de support à l’accord.
+
+Dans le calendrier, la réponse associe le rendez-vous unique à son jour. Le programme annuel met en regard deux débuts et deux fins, avec une seule association possible entre « au » et « printemps ». Les cartes de fête conservent le nom de la fête. Deux questions et deux répliques à la même heure isolent la distinction entre « il est » et « à ».
+
+Contrôle sur le tirage 56, avec 25 px entre les questions. Les 39 exercices, 7 théories et 2 activités de lecture du cadran ont produit 96 pages A4, faces élève et corrigé comprises, sans débordement ni coupure automatique. Les neuf suites ciblées ci-dessous ont validé 31 tests. La relecture sur papier et avec des élèves reste distincte du contrôle de mise en page.
+
 ## Ce que travaille chaque série
 
 Les numéros permettent de retrouver les exercices dans [le registre](../../../../src/fle/grammaire/a1/parcours.ts). Plusieurs ateliers réemploient une même banque en changeant l’opération demandée. Un nouveau tirage ou une permutation de réponses ne crée pas un cas supplémentaire.

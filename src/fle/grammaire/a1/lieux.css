@@ -5,14 +5,17 @@
 .fle-training section:has(.fl-lieux) > .fle-instruction { margin-bottom:var(--fle-question-padding,25px); }
 .fl-ligne { display:grid; grid-template-columns:7mm minmax(0,1fr); break-inside:avoid; }
 .fl-ligne > div { min-width:0; }
-.fl-double, .fl-question {
+.fl-double {
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5mm; break-inside:avoid;
 }
 .fl-choix { display:grid; grid-template-columns:39% minmax(0,1fr); gap:4mm; align-items:center; }
-.fl-question .fp-gap {
-  display:inline-block; border-bottom:1.4px solid var(--fle-ink); min-width:10mm;
-  min-height:1em; text-align:center;
-}
+/* Dans les paires, laisser une place centrale pour les traits de liaison. */
+.fl-lieux[data-atelier="101"] .fl-vue > span,
+.fl-lieux[data-atelier="104"] .fl-vue > span { height:18mm; }
+.fle-dossier .fl-lieux[data-atelier="101"] .fl-vue img { height:12mm; }
+.fle-dossier .fl-lieux[data-atelier="104"] .fl-vue img { margin-top:0; }
+.fl-lieux .fa-relier > div { grid-template-columns:44% 12% 44%; }
+.fl-lieux .fa-relier { line-height:1.2; }
 .fl-double > div { text-align:center; }
 .fl-vue {
   display:flex; align-items:end; justify-content:center; gap:1.5mm; padding-block:1mm; margin:0 auto;

@@ -1,6 +1,7 @@
 import type { Picked } from '../../comprehension/questions'
 import type { GrammarBatch } from '../questions'
-import {pratiqueEquipe,type LigneEquipe} from './atelierEquipe'
+import {album,visage} from './album'
+import {pratiqueEquipe,membres,phraseEquipe,type LigneEquipe} from './atelierEquipe'
 import {etape} from './parcours'
 import './album.css'
 
@@ -14,17 +15,34 @@ function Recit({r,correction}:{r:LigneEquipe,correction:boolean}) {
     {r.question.slice(debut,pronom)}<u className="fd-key">{r.suite}</u>{r.question.slice(pronom+r.suite!.length)}</>
 }
 
+function Portraits({r,duo}:{r:LigneEquipe,duo:boolean}) {
+  const groupe=membres(r,duo)
+  if(!groupe)return null
+  const photos=album.filter(f=>f[1]===(groupe.feminin?'f':'m'))
+  return <div className="fa-equipe">{groupe.prenoms.map((prenom,i)=>
+    <img key={i} alt={prenom} src={visage(photos[(r.ref+i)%photos.length])}/>
+  )}</div>
+}
+
 function Activite({r,id,correction}:{r:LigneEquipe,id:number,correction:boolean}) {
   const trait=<span className="fle-blank">{correction && <b className="fd-key">{r.reponse}</b>}</span>
   if(id===121) return <>
-    <div>{r.question} {trait}</div>
-    <div><b>A.</b> {r.suite}</div>
-    <div><b>B.</b> {r.fin}</div>
+    <div className="fm-paire"><span><b>A.</b> {r.suite}</span><span><b>B.</b> {r.fin}</span></div>
+    <div>{r.question}</div>
+    {correction?<b className="fd-key">{phraseEquipe(r)}</b>:<div className="fle-line"/>}
   </>
   if(id===122) return <Recit r={r} correction={correction}/>
-  if(id===123) return <>{r.question} {trait}. <i>({r.suite})</i></>
+  if(id===123) return <div className="fa-identite">
+    <Portraits r={r} duo={false}/><span>{r.question} {trait} <i>({r.suite})</i>.</span>
+  </div>
+  if(id===124) return <div className="fm-paire">
+    <span>{r.question} → <b>{r.suite}</b></span>
+    <span>{correction?<b className="fd-key">{r.reponse}</b>:<span className="fle-line"/>}</span>
+  </div>
   return <>
-    <div>{r.question}{id===124 && <> → <b>{r.suite}</b></>}{id===126 && <> / {r.suite}</>}</div>
+    {id===126?<div className="fa-identite">
+      <Portraits r={r} duo/><span>{r.question}<br/>{r.suite}</span>
+    </div>:<div>{r.question}</div>}
     {correction?<b className="fd-key">{r.reponse}</b>:<>
       <div className="fle-line"/>
       {id===126 && <div className="fle-line"/>}

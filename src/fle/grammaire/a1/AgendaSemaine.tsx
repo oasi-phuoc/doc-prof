@@ -20,11 +20,13 @@ function Semaines({r,seule}:{r:LigneAgenda,seule:boolean}) {
 function RendezVous({r,id,correction}:{r:LigneAgenda,id:number,correction:boolean}) {
   const ligne=(text:string)=>correction?<div className="fd-key">{text}</div>:<div className="fle-line"/>
   if(id===131)return <>
-    <div className="fm-paire"><span>A · {r.question}</span><span>B · {r.suite}</span></div>
-    <Semaines r={r} seule={false}/>
-    <div className="fm-paire">{[r.exception,'le '+r.jour].map((g,i)=><span key={i}>{g}{' '}
-      <span className="fle-blank">{correction && <b className="fd-key">{g===r.reponse?'A':'B'}</b>}</span>
+    <div className="fm-paire">{[r.question,r.suite].map((titre,i)=><span key={i}>
+      <b>{'AB'[i]} · </b>{correction && r.inverse!==!!i?<u className="fd-key">{titre}</u>:titre}
     </span>)}</div>
+    <Semaines r={r} seule={false}/>
+    <div>Le rendez-vous unique a lieu <span className="fle-blank">
+      {correction && <b className="fd-key">{r.exception}</b>}
+    </span>.</div>
   </>
   if(id===132){
     const jour=r.reponse.replace(/^le /,'')
@@ -39,6 +41,11 @@ function RendezVous({r,id,correction}:{r:LigneAgenda,id:number,correction:boolea
     <div>Nouvelle date · <span className="fle-blank">
       {correction && <span className="fd-key">{r.reponse.replace(/^le /,'')} ou le {r.reponse.replace(/^le /,'')}</span>}
     </span></div>
+  </>
+  if(id===135)return <>
+    <div><b>A</b> · {r.question} / {r.suite}</div>
+    <div><b>B</b> · Notez les deux rendez-vous.</div>
+    {ligne(r.reponse)}{ligne(r.solution)}
   </>
   return <>
     <div className="fm-paire"><span>{r.question}</span><span>{r.suite}</span></div>

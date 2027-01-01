@@ -64,7 +64,7 @@ const champs:Record<number,Field[]>={
   164:['Panneau','Panneau corrigé'],
   165:['Heure actuelle','Premier message','Horaire de l’action','Deuxième message'],
 }
-export type LigneHeure={ref:number,question:string,reponse:string,suite?:string,solution?:string}
+export type LigneHeure={ref:number,autre?:string,question:string,reponse:string,suite?:string,solution?:string}
 export function pratiqueHeure(id:number,draw:number,n?:number,start?:number){
   const [,,initial]=etape('heureInvitation',id)!
   const ordre=shuffle(createRng(draw),horaires)
@@ -82,6 +82,7 @@ export function pratiqueHeure(id:number,draw:number,n?:number,start?:number){
       const a='Il est '+heure+'.',b='À '+heure+'.'
       const afficherHeure=premier[i]===place[i]
       return {ref,question:premier[i]?action+'. Quelle heure est-il ?':demande,
+        autre:premier[i]?demande:'Quelle heure est-il ?',
         reponse:place[i]?'A':'B',suite:afficherHeure?a:b,solution:afficherHeure?b:a}
     }
     if(id===162){

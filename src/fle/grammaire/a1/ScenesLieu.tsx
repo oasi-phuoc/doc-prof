@@ -23,12 +23,12 @@ export function VueLieu({vue,pointe,avant=false}:{vue:Vue,pointe?:Pointage,avant
 function Consulter({r,correction}:{r:LigneLieu,correction:boolean}) {
   const reponses=r.inverse?[r.solution,r.reponse]:[r.reponse,r.solution]
   return <>
-    <div className="fl-question">
-      {[r.question,r.suite].map((s,i)=><span key={i}>{s} <span className="fp-gap">{correction &&
-        <b className="fd-key">{r.inverse!==!!i?'B':'A'}</b>}</span></span>)}
-    </div>
     <VueLieu vue={r.vue} pointe="cible"/>
-    {reponses.map((s,i)=><p key={i}><b>{i?'B':'A'}.</b> {s}</p>)}
+    <div className="fa-relier">{[r.question,r.suite].map((question,i)=><div key={i}>
+      <span>{question} •</span>
+      <span>{correction && <b className="fd-key">{r.inverse!==!!i?'B':'A'}</b>}</span>
+      <span>• <b>{'AB'[i]}.</b> {reponses[i]}</span>
+    </div>)}</div>
   </>
 }
 
@@ -54,12 +54,12 @@ function Ligne({r,id,correction}:{r:LigneLieu,id:number,correction:boolean}) {
   if(id===103) return <Comparer r={r} correction={correction}/>
   return <>
     {id===104?<div className="fl-double">
-      <div>A<VueLieu vue={r.vue} avant/></div>
-      <div>B<VueLieu vue={r.vue}/></div>
+      <div>A<VueLieu vue={r.vue}/></div>
+      <div>B<VueLieu vue={r.vue} avant/></div>
     </div>:<VueLieu vue={r.vue} pointe={id===106?'repere':'cible'}/>}
     {id===104?<p>Repère · {r.question}</p>:id===105?<>
       <p>Légende · {r.suite}</p>
-      <p>Visiteur · {r.question}</p>
+      <p>Visiteur · « {r.question} »</p>
     </>:<p>{r.question}　{r.suite}</p>}
     {correction?<div className="fd-key">Réponse possible · {r.reponse}{id===106 && ' '+r.solution}</div>:<>
       <div className="fle-line"/>{id===106 && <div className="fle-line"/>}
@@ -73,7 +73,7 @@ export function ScenesLieu({id,draw,correction,batch,quantity,practice,start}:{
   const [,,initial,,critere]=etape('descriptionLieu',id)!
   const {offset,length}=batch ?? {offset:0,length:quantity??initial}
   const serie=pratiqueLieu(id,draw,quantity,start).select(practice).slice(offset,offset+length)
-  return <div className="ft-guichet fl-lieux">
+  return <div className="ft-guichet fl-lieux" data-atelier={id}>
     {serie.map((r,i)=><div className="fl-ligne" key={i} data-case={'lieu/'+id+'/'+vues.indexOf(r.vue)}>
       <b className="fle-num">{offset+i+1}.</b>
       <div><Ligne r={r} id={id} correction={correction}/></div>

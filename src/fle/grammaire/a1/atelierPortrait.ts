@@ -20,7 +20,11 @@ function portraits(id:number,draw:number,start?:number):Ligne[] {
     const ref=String(r.index), inverse=ordreReponses[i]
     if(id===112)return {ref,inverse,question:r.nom+' '+r.etre,reponse:r.personne+'.',
       suite:r.nom+' '+r.avoir,solution:'les '+r.detail+'.'}
-    if(id===113)return {ref,question:inverse?r.a:r.est,reponse:inverse?r.support:r.nom.split(' ').at(-1)!}
+    if(id===113){
+      const nom=r.nom.split(' ').at(-1)!
+      return {ref,question:inverse?r.a+' '+r.est:r.est+' '+r.a,
+        reponse:inverse?r.support+' / '+nom:nom+' / '+r.support}
+    }
     if(id===115)return {ref,question:r.depart,reponse:r.apres,suite:r.autre}
     return {ref,question:r.fautive,reponse:r.juste}
   })
@@ -29,7 +33,7 @@ function portraits(id:number,draw:number,start?:number):Ligne[] {
 const champs:Record<number,string[]>={
   111:['Description','Lettre'],
   112:['Premier début','Première fin','Deuxième début','Deuxième fin'],
-  113:['Phrase','Mot décrit'],
+  113:['Phrases','Mots décrits, dans l’ordre ( / )'],
   114:['Début avec être','Adjectif accordé','Début avec avoir','Adjectif du nom','Premier indice','Deuxième indice'],
   115:['Phrases initiales','Transformation','Nouveau sujet'],
   116:['Fiche à corriger','Phrase corrigée'],
@@ -42,7 +46,8 @@ export function pratiquePortrait(id:number,draw:number,n?:number,start?:number) 
     (r,[question,reponse,suite,solution,indice,base])=>({...r,question,reponse,suite,solution,indice,base}),
     1,([question,reponse])=>{
       if(id===111 && !/^[ABC]$/.test(reponse))return 'Choisissez la lettre A, B ou C.'
-      if(id===113 && !question.split(/[ .!?]+/).includes(reponse))return 'Le mot à entourer doit figurer dans la phrase.'
+      if(id===113 && reponse.split('/').some(m=>!m.trim() || !question.split(/[ .!?]+/).includes(m.trim())))
+        return 'Chaque mot à souligner doit figurer dans le texte.'
     })
 }
 export type LignePortrait=Ligne

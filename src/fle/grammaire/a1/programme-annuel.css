@@ -11,7 +11,7 @@
 .fle-training .fs-cartes img { width:26mm; height:21mm; object-fit:contain; margin-bottom:1mm; }
 .fle-training .ft-guichet.fs-programme .fle-blank { min-width:19mm; }
 .fle-training .ft-guichet.fs-programme .fs-lettre .fle-blank { min-width:10mm; }
-.fle-training .fs-programme .fs-date .fle-blank { min-width:58mm; }
+.fs-programme .fa-relier > div { grid-template-columns:58% 12% 30%; }
 .fs-lettre { display:inline-block; margin-left:3mm; }
 .fs-nouveau { display:inline-block; font-weight:600; color:var(--fle-ink); padding:0 1mm; background:var(--fd-soft); }
 .fs-annuel { display:grid; grid-template-columns:repeat(2,1fr); border:.3mm solid var(--fle-ink); text-align:center; }

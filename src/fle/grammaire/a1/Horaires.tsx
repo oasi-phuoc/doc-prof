@@ -11,13 +11,16 @@ function Message({r,id,correction}:{r:LigneHeure,id:number,correction:boolean}) 
     return <div>{avant}{trait(mot)}{apres}</div>
   }
   const ligne=(texte:string)=>correction?<div className="fd-key">{texte}</div>:<div className="fle-line"/>
-  if(id===161)return <>
-    <div>« {r.question} » {trait(r.reponse)}</div>
-    <div className="fm-paire"><span>A · {r.suite}</span><span>B · {r.solution}</span></div>
-  </>
+  if(id===161)return <div className="fa-relier">
+    {[r.question,r.autre].map((question,i)=><div key={i}>
+      <span>{question} •</span>
+      <span>{correction && <b className="fd-key">{i===0?r.reponse:r.reponse==='A'?'B':'A'}</b>}</span>
+      <span>• <b>{'AB'[i]}.</b> {i?r.solution:r.suite}</span>
+    </div>)}
+  </div>
   if(id===162)return <>{message(r.question,r.reponse)}{message(r.suite!,r.solution!)}</>
   if(id===163)return <>{r.question} → <b>{r.suite}</b>{ligne(r.reponse)}</>
-  if(id===164)return <>{r.question}{ligne(r.reponse)}</>
+  if(id===164)return <><div className="fm-affiche">{r.question}</div>{ligne(r.reponse)}</>
   return <>
     <div>{r.question} / {r.suite}</div>
     {ligne(r.reponse)}{ligne(r.solution!)}

@@ -2,24 +2,24 @@
 // Chaque atelier possède un support, un objectif et une consigne propres.
 export type Etape = [titre:string, consigne:string, quantite:number, capacite:number, critere:string]
 const lieux:Record<number,Etape>={
-  101:['Le détail ou l’ensemble','Associez chaque question à sa réponse. Écrivez la lettre sur le trait.',3,50,'Une réponse nomme l’objet pointé. L’autre indique ce qui se trouve à cet endroit.'],
+  101:['Le détail ou l’ensemble','Reliez chaque question à sa réponse.',3,50,'Une réponse nomme l’objet pointé. L’autre indique ce qui se trouve à cet endroit.'],
   102:['Le panier du marché','Lisez la question du client. Entourez le bon début de réponse.',4,50,'La question demande un nom ou signale un emplacement à observer.'],
   103:['Deux regards sur la table','Observez les deux vues. Complétez les légendes avec « c’est » ou « il y a ».',3,50,'La flèche désigne un objet. Sans flèche, on indique ce qui se trouve là.'],
-  104:['Le détail disparu','Comparez les images A et B. Dites ce qui apparaît en B. Utilisez le repère indiqué.',3,50,'Nommer chaque ajout avec « il y a ». Le lieu peut précéder ou suivre le groupe.'],
+  104:['Le détail disparu','Comparez les images A et B. Dites ce qui manque en B. Décrivez l’image A avec « il y a » et le repère indiqué.',3,50,'Décrivez les objets présents en A et absents en B. Le lieu peut précéder ou suivre le groupe.'],
   105:['L’album mal légendé','Lisez la légende. Répondez à la question du visiteur en nommant seulement l’objet pointé.',3,50,'Nommer un seul objet avec « c’est ». Une liste ne répond pas à la question.'],
   106:['Le poste de travail','Écrivez deux phrases pour votre collègue. Nommez l’objet marqué, puis dites ce qu’il y a à côté.',2,50,'Donner le nom de l’objet pointé et signaler le groupe voisin. Accepter un autre ordre du complément de lieu.'],
 }
 const portrait:Record<number,Etape>={
   111:['Le portrait mystère','Lisez les deux indices. Écrivez la lettre du bon portrait.',3,12,'Vérifiez la taille et la longueur des cheveux. Un seul indice ne suffit pas.'],
   112:['Être ou avoir ?','Reliez les deux moitiés de chaque phrase.',5,50,'Avec être, décrivez la personne. Avec avoir, précisez la partie du corps.'],
-  113:['Qui est décrit ?','Entourez le mot que décrit l’adjectif.',6,50,'L’adjectif décrit la personne, les cheveux ou les yeux.'],
+  113:['Qui est décrit ?','Soulignez le mot décrit par chaque adjectif en gras.',6,50,'L’adjectif décrit la personne, les cheveux ou les yeux.'],
   114:['Les légendes de l’album','Observez les portraits. Complétez les légendes. Accordez les adjectifs entre parenthèses.',3,20,'Vérifiez l’accord avec la personne, puis avec les cheveux ou les yeux.'],
   115:['Changez de personnage','Réécrivez les deux phrases avec le nouveau sujet.',3,50,'Le verbe suit le sujet. Les cheveux et les yeux sont toujours au pluriel.'],
   116:['Une erreur au casting','Corrigez l’accord de l’adjectif. Réécrivez la phrase.',5,50,'Une seule erreur dans chaque phrase.'],
   117:['Faites reconnaître un personnage','Cachez le prénom demandé. Écrivez trois indices avec être et avoir. Lisez-les à votre partenaire.',2,12,'Acceptez toute description qui donne la taille, un détail des cheveux et la couleur des yeux. Le partenaire doit reconnaître une seule personne.'],
 }
 const caractere:Record<number,Etape>={
-  121:['Qui parle ?','Lisez chaque réplique. Écrivez la lettre du portrait qui correspond.',3,50,'Cherchez dans chaque réplique un indice sur le comportement.'],
+  121:['Qui parle ?','Identifiez la personne ou le groupe qui parle. Écrivez une phrase avec l’adjectif indiqué.',3,50,'Repérez l’action, puis accordez l’adjectif avec la personne ou le groupe.'],
   122:['De qui parle-t-on ?','Soulignez les prénoms dans la première phrase et le pronom qui les reprend dans la deuxième.',5,50,'Le pronom reprend une personne ou tout le groupe.'],
   123:['La fiche de l’équipe','Complétez la fiche. Accordez l’adjectif entre parenthèses.',6,50,'Observez le pronom pour trouver le genre et le nombre.'],
   124:['Seul ou à plusieurs','Réécrivez chaque phrase avec le nouveau sujet.',4,50,'Accordez le verbe et l’adjectif. Au masculin pluriel, un x final reste un x.'],
@@ -27,7 +27,7 @@ const caractere:Record<number,Etape>={
   126:['Les bénévoles','Écrivez deux phrases avec être. Décrivez une personne, puis les deux bénévoles. Accordez les adjectifs.',3,50,'Exemples possibles. Acceptez toute formulation qui respecte les deux descriptions et les accords.'],
 }
 const calendrier:Record<number,Etape>={
-  131:['Repérer le rendez-vous unique','Observez les trois semaines. Écrivez A ou B après chaque groupe de mots.',2,50,'Le jour seul correspond à une seule marque. Avec « le », l’activité revient chaque semaine.'],
+  131:['Repérer le rendez-vous unique','Entourez le rendez-vous qui a lieu une seule fois. Complétez la phrase avec le jour.',2,50,'Le jour seul correspond à une seule marque. Avec « le », l’activité revient chaque semaine.'],
   132:['Compléter le planning','Entourez le groupe qui convient pour chaque activité.',6,50,'Une seule fois cette semaine, sans article. Chaque semaine, avec « le ».'],
   133:['Déplacer une seule séance','Écrivez le jour habituel et le jour de cette semaine. Suivez le modèle.',3,50,'L’activité reste la même. Seul le jour de cette semaine change.'],
   134:['Vérifier une annonce','Le rendez-vous a lieu une seule fois. Remplacez le groupe de temps par le jour et son numéro.',2,50,'Avec le numéro, les deux formes sont possibles. Le rendez-vous est unique.'],
@@ -41,17 +41,17 @@ const mois:Record<number,Etape>={
   145:['Écrire les deux annonces','Écrivez une phrase par annonce. Donnez le mois, puis la date précise.',3,50,'Exemples de réponses. Acceptez une autre phrase qui garde la même information avec « en » puis « le ».'],
 }
 const heure:Record<number,Etape>={
-  161:['Quelle heure ou à quelle heure ?','Lisez la question. Écrivez la lettre de la bonne réponse.',4,50,'« Il est » donne l’heure. « À » indique l’horaire demandé.'],
+  161:['Quelle heure ou à quelle heure ?','Reliez chaque question à sa réponse.',4,50,'« Il est » donne l’heure. « À » indique l’horaire demandé.'],
   162:['Les deux messages','Complétez chaque paire de messages avec « Il est » et « à ».',4,50,'Repérez l’action. Son horaire commence par « à ».'],
   163:['De l’heure au programme','Écrivez l’horaire de chaque action. Gardez la même heure.',4,50,'Écrivez d’abord l’action, puis « à » et l’heure.'],
   164:['Les panneaux à corriger','Corrigez chaque panneau. Réécrivez la phrase avec le bon horaire.',5,50,'Remplacez « il est » par « à » après l’action. Gardez midi et minuit sans ajouter « heures ».'],
   165:['Un message à un collègue','Écrivez deux phrases. Donnez l’heure actuelle, puis indiquez l’heure de l’action.',3,50,'Réponses possibles. Acceptez aussi « huit heures quinze » pour « huit heures et quart », par exemple. Gardez « Il est » puis « à ».'],
 }
 const saisons:Record<number,Etape>={
-  151:['Associer un programme à une saison','Lisez les légendes. Complétez avec « au » ou « en » et notez la lettre de l’image.',4,50,'La légende donne le groupe entier. Seul « printemps » prend « au ».'],
+  151:['Les saisons du programme','Reliez chaque début de phrase à la bonne saison. Aidez-vous des images.',4,50,'Seul « printemps » prend « au ». Les trois autres saisons prennent « en ».'],
   152:['Compléter le calendrier de la commune','Écrivez « au » ou « en » devant chaque saison.',8,50,'On écrit « au printemps », « en été », « en automne » et « en hiver ».'],
   153:['Déplacer une activité','Réécrivez la phrase avec la nouvelle saison. Gardez la même activité.',4,50,'Gardez la même activité. Avec printemps, on dit « au ». Pour les autres saisons, on dit « en ».'],
-  154:['Relier les cartes de vœux aux dates','Notez la lettre de la carte. Complétez le message avec « à », « au » ou « à la » et le nom de la fête.',4,4,'On dit « à Noël » et « à Pâques ». On garde « la » devant « Saint-Valentin ». Avec « le Nouvel An », on dit « au Nouvel An ».'],
+  154:['Les cartes de vœux','Repérez la carte grâce à la date. Complétez le message avec « à », « au » ou « à la ».',4,4,'On dit « à Noël » et « à Pâques ». On garde « la » devant « Saint-Valentin ». Avec « le Nouvel An », on dit « au Nouvel An ».'],
   155:['Préparer une affiche annuelle','Écrivez deux phrases pour chaque affiche. Indiquez une activité par phrase et précisez quand elle a lieu.',3,50,'Réponse possible. Les deux activités, la saison et la fête doivent figurer sur l’affiche avec les bonnes prépositions.'],
 }
 const invitations:Record<number,Etape>={

@@ -92,7 +92,7 @@ function personne(ref:number){
     possible:premier+' est '+forme(base,seul)+'. '+duo+' sont '+forme(commun,groupe)+'.'}
 }
 const champs:Record<number,string[]>={
-  121:['Réplique','Lettre du portrait','Portrait A','Portrait B'],
+  121:['Réplique et adjectif','Lettre du portrait','Portrait A','Portrait B'],
   122:['Récit','Personne ou groupe','Pronom de reprise'],
   123:['Début de phrase','Adjectif accordé','Masculin singulier'],
   124:['Phrase initiale','Phrase transformée','Nouveau sujet'],
@@ -109,25 +109,43 @@ export function pratiqueEquipe(id:number,draw:number,n?:number,start?:number) {
     const {nom,p,base,parole,geste,commun,premier,duo,qualite,verbe,adjectif,nouveau,correction,erreur,possible}=personne(ref)
     const phrase=nom+verbe+qualite+'.'
     if(id===121) {
-      const juste=nom+' '+geste+' '+adjectif
-      const faux=contraste[base]
-      const autre=nom+' '+gestes[faux][p.endsWith('s')?1:0]+' '+p+verbe+forme(faux,p)+'.'
+      const juste=nom+' · '+geste
+      const noms=scenes.filter(([n,q])=>q===p && !n.split(' et ').some(prenom=>nom.split(' et ').includes(prenom)))
+      const autre=noms[ref%noms.length][0]+' · '+gestes[contraste[base]][p.endsWith('s')?1:0]
       const a=lettres[i]==='A'
-      return {ref,question:nom+' · « '+parole+' »',reponse:lettres[i],suite:a?juste:autre,fin:a?autre:juste}
+      return {ref,question:'« '+parole+' » · '+base,reponse:lettres[i],suite:a?juste:autre,fin:a?autre:juste}
     }
     if(id===122)return {ref,question:nom+' '+geste+' '+adjectif,reponse:nom,suite:p}
-    if(id===123)return {ref,question:nom+' ('+p.toLowerCase()+')'+verbe.trimEnd(),reponse:qualite,suite:base}
+    if(id===123)return {ref,question:nom+' '+geste+' '+p+verbe.trimEnd(),reponse:qualite,suite:base}
     if(id===124)return {ref,question:phrase,reponse:correction,suite:nouveau}
     if(id===125)return {ref,question:nom+verbe+erreur+'.',reponse:phrase}
     return {ref,question:premier+' · '+base,suite:duo+' · '+commun,reponse:possible}
   })
   return series<LigneEquipe>('caractere-g'+id,lignes,n??initial,champs[id],
     r=>[r.question,r.reponse,r.suite??'',r.fin??''].slice(0,champs[id].length),
-    (r,[question,reponse,suite,fin])=>({...r,question,reponse,suite,fin}),
+    (r,[question,reponse,suite,fin])=>({...r,question,reponse,suite,fin,personnalise:question!==r.question || suite!==r.suite}),
     1,([question,reponse,suite])=>{
       if(id===121 && !/^[AB]$/.test(reponse))return 'Indiquez A ou B.'
       if(id===122 && (!question.includes(reponse)||!question.includes('. '+suite+' ')))
         return 'Gardez le groupe et le pronom de la deuxième phrase dans le récit.'
     })
 }
-export type LigneEquipe={ref:number,question:string,reponse:string,suite?:string,fin?:string}
+export type LigneEquipe={ref:number,question:string,reponse:string,suite?:string,fin?:string,personnalise?:boolean}
+
+// Le prénom et l’adjectif peuvent être édités. Pour une ancienne fiche sans
+// séparateur, conserver la lettre comme corrigé de l’activité de repérage.
+export function phraseEquipe(r:LigneEquipe) {
+  const choix=r.reponse==='A'?r.suite:r.fin
+  const base=r.question.split(' · ').at(-1)!
+  if(!choix?.includes(' · ') || !Object.hasOwn(contraste,base))return r.reponse
+  const nom=choix.split(' · ')[0]
+  const p=scenes[r.ref][1]
+  return r.reponse+' · '+nom+(p.endsWith('s')?' sont ':' est ')+forme(base,p)+'.'
+}
+
+export function membres(r:LigneEquipe,duo:boolean) {
+  if(r.personnalise)return
+  const {p,nom,duo:binome}=personne(r.ref)
+  const noms=duo?binome:nom
+  return {prenoms:noms.split(' et '),feminin:p.startsWith('Elle')}
+}

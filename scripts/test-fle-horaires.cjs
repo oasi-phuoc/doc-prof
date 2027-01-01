@@ -37,6 +37,9 @@ test('A1.4.4 · le contraste porte sur la construction, sans lecture du cadran',
         assert.doesNotMatch(JSON.stringify(r),/pile|minuit heures|midi heures|une heures|midi et demie|undefined/)
         if(id===161){
           const bonne=r.reponse==='A'?r.suite:r.solution
+          const seconde=r.reponse==='A'?r.solution:r.suite
+          assert.equal(seconde.startsWith('À '),r.autre.startsWith('À quelle heure'))
+          assert.equal(seconde.startsWith('Il est '),r.autre==='Quelle heure est-il ?')
           assert.equal(bonne.startsWith('Il est '),r.question.endsWith('Quelle heure est-il ?'))
           assert.equal(bonne.startsWith('À '),r.question.startsWith('À quelle heure'))
           assert.equal(r.suite.replace(/^(Il est|À) /,''),r.solution.replace(/^(Il est|À) /,''))

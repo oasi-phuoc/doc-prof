@@ -24,7 +24,7 @@ function render(face,correction=false) {
   if(!correction)assert.doesNotMatch(html,/class="fd-key"/)
   return html
 }
-const {pratiqueEquipe}=get('grammaire/a1/atelierEquipe')
+const {pratiqueEquipe,phraseEquipe,membres}=get('grammaire/a1/atelierEquipe')
 test('A1.3.3 · répliques, sujets, accords et changement de nombre',()=>{
   const exemples=new Set()
   for(const id of [121,122,123,124,125,126]){
@@ -36,7 +36,19 @@ test('A1.3.3 · répliques, sujets, accords et changement de nombre',()=>{
     for(const r of rows){
       assert.doesNotMatch(JSON.stringify(r),/undefined/)
       if(rows.indexOf(r)<grammarRange(unit,id).value)assert.ok(!exemples.has(r.ref))
-      if(id===121)assert.notEqual(r.suite,r.fin)
+      if(id===121){
+        const [a,b]=[r.suite,r.fin].map(texte=>texte.split(' · ')[0])
+        assert.notEqual(a,b)
+        assert.ok(r.question.startsWith('« '))
+        const nom=r.reponse==='A'?a:b
+        assert.ok(phraseEquipe(r).startsWith(r.reponse+' · '+nom+(nom.includes(' et ')?' sont ':' est ')))
+        assert.equal(r.question.includes(' · '+nom),false)
+      }
+      if(id===123 || id===126){
+        const {prenoms}=membres(r,id===126)
+        assert.equal(prenoms.length,id===126||r.question.endsWith(' sont')?2:1)
+        assert.equal(new Set(prenoms).size,prenoms.length)
+      }
       if(id===122){
         assert.ok(r.question.startsWith(r.reponse+' '))
         assert.ok(r.question.includes('. '+r.suite+' '))
