@@ -100,8 +100,12 @@ const firstIndex = {
   'a2-l06':44,
   'salsaA2':44,
   'a2-l07':44,
+  'preparatifsA2':44,
+  'a2-l08':44,
 }
 const topics = {
+  'a2-l08':/salle|réserv|contrat|location|lou[ée]|tarif|accueil|prix|habitants|budget|places|clé|groupe|théâtre|cuisine|calendrier|horaire|meubles|associations?|boîte|devis/iu,
+  'preparatifsA2':/fête|prépar|décor|table|jardin|guirlande|buffet|gâteau|repas|invit|spectacle|barbecue|organis|service|cadeau|concert/iu,
   'a2-l07':/langue|français|café|groupe|conversation|lecture|débat|rencontre|discussion|bibliothèque|lecteur|récit|livre|parl|jeu|guitariste|étudiant|carte|joueur|échange|médiathèque|débutant/iu,
   'salsaA2':/salsa|dans[ea]|bal|musique|studio|répétition|cours|spectacle|groupe|piste|chant|scène|musicien/iu,
   'a2-l06':/comité|invitation|invit[ée]|inscri|répon|confirm|prév[eé]|rencontre|association|fête|particip|repas|groupe|places?|parc|voisin|attendr|boisson|verres?|présence/iu,
