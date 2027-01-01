@@ -1,3 +1,4 @@
+import { journee } from './journee'
 import { ecole, estCeQue } from './ecole'
 import { residence, reglementBuanderie } from './residence'
 import { depannage } from './depannage'
@@ -15,6 +16,7 @@ export function secondeFeuille(notion?:string):Notion|undefined {
 }
 export function notions(unit:string, saved?:string):Notion[] {
   if (notionsCahier[unit]) return notionsCahier[unit]
+  if (journee[unit]) return journee[unit]
   if (ecole[unit]) return ecole[unit]
   if (residence[unit]) return residence[unit]
   if (depannage[unit]) return depannage[unit]

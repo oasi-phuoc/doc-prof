@@ -1,3 +1,4 @@
+import { atelierJournee, pratiqueJournee } from '../grammaire/a1/programmeJournee'
 import { pratiqueCahier } from '../grammaire/a1/cahierEcole'
 import { pratiqueGuichet } from '../grammaire/a1/guichetEcole'
 import { pratiqueMateriel } from '../grammaire/a1/preparerAtelier'
@@ -98,6 +99,7 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
   if(unit==='materiel'&&id>=331&&id<=334) return pratiqueMateriel(id,draw,count,options.grammarOffset).pool
   if(unit==='devoirs'&&id>=341&&id<=344) return pratiqueCahier(id,draw,count,options.grammarOffset).pool
   if(unit==='inscription'&&id>=351&&id<=354) return pratiqueGuichet(id,draw,count,options.grammarOffset).pool
+  if(atelierJournee(unit,id)) return pratiqueJournee(unit,id,draw,count,options.grammarOffset).pool
   if(unit==='mois' && id>=141 && id<=145) return pratiqueMois(id,draw,count,options.grammarOffset).pool
   if(unit==='portrait' && id>=111 && id<=117) return pratiquePortrait(id,draw,count,options.grammarOffset).pool
   if(unit==='descriptionLieu' && id>=101 && id<=106) return pratiqueLieu(id,draw,count,options.grammarOffset).pool

@@ -1,3 +1,5 @@
+import { Journee } from '../grammaire/a1/ParcoursJournee'
+import { atelierJournee } from '../grammaire/a1/programmeJournee'
 import { NotesClasse } from '../grammaire/a1/NotesClasse'
 import { Retrait } from '../grammaire/a1/Retrait'
 import { Poste } from '../grammaire/a1/Poste'
@@ -163,6 +165,8 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
     return <NotesClasse {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='inscription'&&id>=351&&id<=354)
     return <Retrait {...{id,draw,correction,batch,quantity,practice,start}}/>
+  if (atelierJournee(unit,id))
+    return <Journee {...{unit,id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='mois' && id>=141 && id<=145)
     return <AnnoncesMois {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='portrait' && id>=111 && id<=117)

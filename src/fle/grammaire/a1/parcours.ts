@@ -179,7 +179,38 @@ const inscription:Record<number,Etape>={
   353:['Vérifier une condition','Transformez chaque phrase en question. Commencez par « Est-ce que » ou « Est-ce qu’ ».',4,50,'Gardez le sujet devant le verbe. Devant une voyelle, écrivez « Est-ce qu’ ». Ajoutez le point d’interrogation.'],
   354:['Retirer sa carte','Au guichet, demandez poliment le prix puis le lieu de retrait. Vouvoyez la personne.',2,12,'Réponse possible. Vérifiez les deux demandes, le vouvoiement et la formule de politesse. Acceptez une reprise du nom par un pronom.'],
 }
-const collections:Record<string,Record<number,Etape>>={...parcoursCahier,descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins,voisinage:buanderie,animaux,vieClasse:classe,'a1-l07':planning,campus,materiel,devoirs,inscription}
+const tempsJournee:Record<number,Etape>={
+  361:['Suivre la frise','Reliez « d’abord » à la première action et « enfin » à la dernière.',2,50,'Lisez les heures de gauche à droite. Le premier geste ouvre le récit. Le dernier le termine.'],
+  362:['Relier deux scènes','Complétez avec « d’abord », « puis » ou « enfin ».',2,50,'Au début, écrivez « D’abord ». Au milieu, « Puis » relie deux actions. À la fin, écrivez « Enfin ».'],
+  363:['Changer le jour','Lisez les deux entrées. Pour aujourd’hui, choisissez « le matin » ou « ce matin ». Écrivez la phrase complète.',3,50,'« Le matin » indique ici une habitude. « Ce matin » situe une action le jour où je parle.'],
+  364:['Raconter un parcours','Racontez les trois actions dans l’ordre avec « je ». Commencez par « D’abord ».',2,50,'Réponse possible. Vérifiez les trois gestes, leur ordre et les verbes avec « je ». Acceptez aussi « ensuite » à la place de « puis ».'],
+}
+const rituels:Record<number,Etape>={
+  371:['Reconnaître le groupe','Reliez les bulles aux personnes qui parlent.',2,50,'« Je me » désigne une personne qui parle. Avec « nous nous », plusieurs personnes parlent ensemble.'],
+  372:['Rétablir les pronoms','Ajoutez « me », « te » ou « se » dans chaque phrase.',3,50,'Avec « je », écrivez « me ». Avec « tu », écrivez « te ». Avec « il », « elle », « ils » ou « elles », écrivez « se ».'],
+  373:['Parler à deux','Commencez par « Nous ». Écrivez toute la phrase.',3,50,'Le premier « nous » est le sujet. Le deuxième fait partie du verbe. Le verbe se termine ici par « ons ».'],
+  374:['Comparer les routines','Décrivez les deux scènes avec le verbe indiqué. Donnez les heures.',2,50,'Le pronom « se » reste le même avec une ou plusieurs personnes. Pour un groupe, le verbe prend « ent ».'],
+}
+const toilette:Record<number,Etape>={
+  381:['Comparer deux gestes','Soulignez les deux formes du pronom devant les verbes.',3,50,'« Me », « te » et « se » perdent le e devant une voyelle ou un h muet. Soulignez aussi l’apostrophe.'],
+  382:['Réparer les apostrophes','Réécrivez les légendes. Corrigez les espaces et les apostrophes si nécessaire.',3,50,'Aucun espace autour de l’apostrophe. Écrivez « tu t’habilles » et « tu te laves ». Gardez les légendes déjà correctes.'],
+  383:['Changer de geste','Remplacez le premier geste par le second. Gardez le sujet et le reste de la phrase.',3,50,'Gardez la même personne. Vérifiez si le nouveau verbe commence par une voyelle ou un h muet.'],
+  384:['Dicter les légendes','Écrivez les deux étapes avec « je ». Une phrase sous chaque image.',2,50,'Les phrases commencent par « Je me » ou « Je m’ ». L’apostrophe est collée au verbe.'],
+}
+const troisRepas:Record<number,Etape>={
+  391:['Lire le menu romand','Reliez les repas aux heures du menu. Répondez à la question avec « on ».',2,50,'Dans ce foyer suisse romand, le déjeuner est le matin, le dîner à midi et le souper le soir. Retrouvez l’heure précise dans le menu.'],
+  392:['Ajouter le repère','Complétez avec « le » ou « à ».',3,50,'On dit « le matin » et « le soir ». On dit « à midi » et « à » devant une heure.'],
+  393:['Passer à « on »','Remplacez « nous » par « on ». Écrivez la phrase complète.',3,50,'Avec « on », le verbe est au singulier, comme avec « il » ou « elle ».'],
+  394:['Préciser l’invitation','Vous hésitez entre midi et le soir. Demandez l’heure, puis confirmez avec « on ».',2,50,'Réponse possible. Acceptez toute demande d’heure claire. La confirmation doit reprendre l’heure donnée par votre hôte avec « on » et un verbe au singulier.'],
+}
+const quotidien:Record<number,Etape>={
+  401:['Lire une semaine','Lisez les cinq jours. Complétez avec « toujours » ou « jamais ».',2,50,'« Toujours » correspond ici aux cinq jours. S’il n’y a aucune activité de ce type, écrivez « jamais » avec « ne » ou « n’ ».'],
+  402:['Comparer les fréquences','Reliez chaque activité du relevé à « souvent » ou « parfois ».',3,50,'Pour ce relevé, une ou deux fois correspondent à « parfois ». Quatre ou cinq fois correspondent à « souvent ».'],
+  403:['Rectifier une activité','Le relevé indique zéro. Corrigez la phrase avec « ne… jamais ».',3,50,'Placez « ne » ou « n’ » avant le verbe et « jamais » après. « Du vélo » devient « de vélo ».'],
+  404:['Expliquer un changement','Comparez les deux semaines avec « parfois » et « toujours ». Écrivez une phrase par semaine.',1,50,'Réponse possible. Vérifiez l’activité et le nombre de jours de chaque semaine. L’adverbe se place après le verbe.'],
+}
+const collections:Record<string,Record<number,Etape>>={...parcoursCahier,descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins,voisinage:buanderie,animaux,vieClasse:classe,'a1-l07':planning,campus,materiel,devoirs,inscription,
+  tempsJournee,rituels,'a1-l08':toilette,troisRepas,quotidien}
 export const quantites = new Map(Object.values(collections).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))
 export function debutAtelier(unit:string,id:number) {

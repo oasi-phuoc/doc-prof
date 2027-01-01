@@ -1,0 +1,17 @@
+.fle-training .fjo-journee { font-size:var(--fle-body,14pt); line-height:1.44; }
+.fle-training section:has(.fjo-journee) > .fle-instruction { margin-bottom:var(--fle-question-padding,25px); }
+.fjo-ligne {display:grid;grid-template-columns:7mm minmax(0,1fr);break-inside:avoid;}
+.fle-training .ft-guichet.fjo-journee .fle-blank {min-width:27mm;}
+.fle-training .ft-guichet.fjo-journee:is([data-atelier="372"],[data-atelier="392"]) .fle-blank {min-width:16mm;}
+.fle-training .fjo-journee .fle-line { min-height:var(--fle-writing-space,10mm); }
+.fjo-note, .fjo-frise > div, .fjo-paire > div {padding:1mm 2mm;background:var(--fd-soft);}
+.fjo-frise, .fjo-scenes, .fjo-paire {display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:1mm;margin:1mm 0;}
+.fjo-frise, .fjo-scenes {text-align:center;}
+.fjo-reperes {display:flex;justify-content:space-between;padding:4mm 7mm 0;}
+.fjo-relier {display:grid;grid-template-columns:45% 20% 35%;align-items:center;margin:1mm 0;}
+.fjo-relier > span:first-child {text-align:right;}
+.fjo-relier > span:nth-child(2) {text-align:center;}
+.fjo-bulle {padding:1mm 2mm;border:1px solid var(--fle-ink);border-radius:3mm;}
+.fjo-objet, .fjo-vignettes {display:flex;gap:2mm;align-items:center;}
+.fle-training .fjo-vignettes img, .fle-training .fjo-objet img {width:18mm;height:18mm;object-fit:contain;}
+.fle-training .fjo-scenes img {width:29mm;height:23mm;object-fit:contain;}

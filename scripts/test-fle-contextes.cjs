@@ -34,7 +34,7 @@ const faceOf=page=>generateFle(page,0).items[0].flePage.dossier
 const render=(face,correction=false)=>renderToStaticMarkup(createElement(ContextSheet,{face,correction}))
 const cases=html=>Array.from(html.matchAll(/data-case="([^"]+)"/g),m=>m[1])
 
-test('A1 à B1 · 150 objectifs en contexte et 41 objectifs archivés avec leurs corrigés',()=>{
+test('A1 à B1 · 145 objectifs en contexte et 46 objectifs archivés avec leurs corrigés',()=>{
   const archives={
     'a1-l13':['G072'],consultation:['G073'],symptomes:['G074'],soignants:['G075'],centres:['G076'],
     monCorps:['G070'],monVisage:['G071'],'a1-l02':['G012'],parente:['G013'],descriptionLieu:['G015','G016'],portrait:['G017'],
@@ -42,7 +42,8 @@ test('A1 à B1 · 150 objectifs en contexte et 41 objectifs archivés avec leurs
     adresse:['G027'],logements:['G028'],'a1-l04':['G029','G030','G031'],
     'a1-l05':['G032','G033'],reparateurs:['G034'],pannes:['G035'],
     'a1-l06':['G036'],qualites:['G037'],voisinage:['G038'],animaux:['G039'],vieClasse:['G040'],
-    'a1-l07':['G041','G042'],campus:['G043'],materiel:['G044'],devoirs:['G045'],inscription:['G046']}
+    'a1-l07':['G041','G042'],campus:['G043'],materiel:['G044'],devoirs:['G045'],inscription:['G046'],
+    tempsJournee:['G047'],rituels:['G048'],'a1-l08':['G049'],troisRepas:['G050'],quotidien:['G051']}
   const seen=new Set(),banks=new Set(),prompts=new Set()
   const totals={}
   for(const {id:topic} of fleTopics) {
@@ -98,7 +99,7 @@ test('A1 à B1 · 150 objectifs en contexte et 41 objectifs archivés avec leurs
       }
     }
   }
-  assert.deepEqual(totals,{'fle-a1':62,'fle-a2':66,'fle-b1':22})
+  assert.deepEqual(totals,{'fle-a1':57,'fle-a2':66,'fle-b1':22})
   assert.equal(seen.size,155)
   assert.equal(banks.size,191)
   assert.equal(prompts.size,382+Object.values(variantes).flat().length)
