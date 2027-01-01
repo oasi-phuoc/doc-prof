@@ -94,8 +94,12 @@ const firstIndex = {
   'sejourA2':41,
   'banqueA2':41,
   'forfaitA2':41,
+  'reportageA2':37,
+  'a2-l05':37,
 }
 const topics = {
+  'a2-l05':/exposition|musée|statue|galerie|visite|guid[eé]|bibliothèque|photo|tableau|gare|spectacle|sculpture|portrait|artiste|dessin|collection|œuvre|portrait|affiche|salle/iu,
+  'reportageA2':/marché|reportage|interview|journal|marchand|radio|vente|vendeu|producteur|filmer|caméra|tournage|télévision|stand|studio|micro|photo|enregistrement|panier|émission/iu,
   'forfaitA2':/téléphon|forfait|mobile|giga|internet|appel|réseau|abonnement|ligne|smartphone|boutique|facture|données|carte|chargeur|tarif|magasin/iu,
   'banqueA2':/banqu|carte|compte|facture|agence|relevé|retrait|distributeur|monnaie|francs|guichet|virement|espèces|paiement|reçu|formulaire|portefeuille|pay[ée]|billet/iu,
   'sejourA2':/séjour|permis|renouvel|passeport|photo|attestation|convocation|guichet|photocop|enveloppe|titre|visa|signature|rappel|dossier|preuve d’envoi/iu,
