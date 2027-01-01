@@ -1,0 +1,12 @@
+.fle-training .fgc-cahier { font-size:var(--fle-body,14pt); line-height:1.4; }
+.fle-training section:has(.fgc-cahier) > .fle-instruction { margin-bottom:var(--fle-question-padding,25px); }
+.fgc-cas { display:grid; grid-template-columns:7mm minmax(0,1fr); break-inside:avoid; }
+.fgc-duo,.fgc-fleche,.fgc-photo { display:grid; gap:3mm; align-items:center; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.fgc-fleche { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); }
+.fgc-photo { grid-template-columns:56mm minmax(0,1fr); }
+.fgc-schema { display:block; height:36mm; max-width:100%; margin:auto; }
+.fgc-schema.fgc-haut { height:48mm; }
+.fgc-centre { text-align:center; }
+.fle-training .ft-guichet.fgc-cahier .fle-blank { min-width:21mm; }
+.fle-training .ft-guichet.fgc-cahier .fle-line { min-height:var(--fle-writing-space,10mm); }
+.fgc-note { padding:2mm 3mm; background:var(--fd-soft); }

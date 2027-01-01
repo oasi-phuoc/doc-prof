@@ -1,3 +1,5 @@
+import { parcoursCahier } from './cahier'
+
 // Les numéros 1 à 16 restent réservés aux fiches déjà composées.
 // Chaque atelier possède un support, un objectif et une consigne propres.
 export type Etape = [titre:string, consigne:string, quantite:number, capacite:number, critere:string]
@@ -177,7 +179,7 @@ const inscription:Record<number,Etape>={
   353:['Vérifier une condition','Transformez chaque phrase en question. Commencez par « Est-ce que » ou « Est-ce qu’ ».',4,50,'Gardez le sujet devant le verbe. Devant une voyelle, écrivez « Est-ce qu’ ». Ajoutez le point d’interrogation.'],
   354:['Retirer sa carte','Au guichet, demandez poliment le prix puis le lieu de retrait. Vouvoyez la personne.',2,12,'Réponse possible. Vérifiez les deux demandes, le vouvoiement et la formule de politesse. Acceptez une reprise du nom par un pronom.'],
 }
-const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins,voisinage:buanderie,animaux,vieClasse:classe,'a1-l07':planning,campus,materiel,devoirs,inscription}
+const collections:Record<string,Record<number,Etape>>={...parcoursCahier,descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins,voisinage:buanderie,animaux,vieClasse:classe,'a1-l07':planning,campus,materiel,devoirs,inscription}
 export const quantites = new Map(Object.values(collections).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))
 export function debutAtelier(unit:string,id:number) {

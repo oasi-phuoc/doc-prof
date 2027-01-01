@@ -2,6 +2,7 @@ import { pratiqueCahier } from '../grammaire/a1/cahierEcole'
 import { pratiqueGuichet } from '../grammaire/a1/guichetEcole'
 import { pratiqueMateriel } from '../grammaire/a1/preparerAtelier'
 import { pratiqueAccueil } from '../grammaire/a1/orientation'
+import { pratiqueModeleA1, parcoursCahier } from '../grammaire/a1/cahier'
 import { pratiqueCours } from '../grammaire/a1/planningCours'
 import { pratiqueClasse } from '../grammaire/a1/duoClasse'
 import { pratiqueAnimal } from '../grammaire/a1/zoneAnimaux'
@@ -74,6 +75,7 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
     if(id===4||id===17)return identityGaps(id,draw,count).pool
     if(!id)return identityChoices(draw,count).pool
   }
+  if(parcoursCahier[unit]?.[id])return pratiqueModeleA1(unit,id,draw,count,options.grammarOffset).pool
   if(unit==='heureInvitation' && id>=161 && id<=165) return pratiqueHeure(id,draw,count,options.grammarOffset).pool
   if(unit==='caractere' && id>=121 && id<=126) return pratiqueEquipe(id,draw,count,options.grammarOffset).pool
   if(unit==='dateInvitation' && id>=131 && id<=135) return pratiqueAgenda(id,draw,count,options.grammarOffset).pool

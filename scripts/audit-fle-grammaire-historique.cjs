@@ -30,6 +30,7 @@ const {pronounPractice}=get('fle/grammaire/exercices-pronoms')
 const {accordRange}=get('fle/grammaire/accords-a1')
 const formerDescriptions=get('fle/theorie/description').description
 const replacedContexts={
+    monCorps:['G070'],monVisage:['G071'],
   'a1-l02':['G012'],parente:['G013'],descriptionLieu:['G015','G016'],portrait:['G017'],
   caractere:['G018'],dateInvitation:['G019','G020'],mois:['G021'],saisons:['G022'],heureInvitation:['G023'],'a1-l03':['G024','G025'],buffet:['G026'],
     adresse:['G027'],logements:['G028'],'a1-l04':['G029','G030','G031'],
@@ -143,6 +144,7 @@ function review(item,unit,topic,objectives) {
     const target=grammarTarget(bank.unit,bank.revision)
     if(!code)return situation(bank,three,'La fiche associe choix, transformation et production. '+(target?.criterion ?? 'Vérifier les trois corrigés.'))
     const current=etape(unit,code)
+    if(current && code>=601 && code<=914) return note('parcours/'+unit+'/'+code,current[0],current[4],current[3],current[1])
     if(current && unit==='a1-l03' && code>=181)return note('parcours/fete/preparatifs',current[0],current[4],current[3],current[1])
     if(current && unit==='buffet') return note('parcours/buffet/'+(code===191?'gestes':'services'),current[0],current[4],current[3],current[1])
     if(current && ['adresse','logements','a1-l04'].includes(unit)) {
@@ -520,7 +522,7 @@ for(const unit of ['nationalites','metiers','a1-l02','parente','etatCivil']){
 assert.equal(usedCases.size,8050+250)
 const visible=rows.filter(r=>!['Archive','Ressource','Série courte','Source associée'].includes(r[7]))
 assert.equal(new Set(visible.map(r=>[r[1],r[2],r[5]].join('/'))).size,visible.length)
-assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,157)
+assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,155)
 assert.equal(new Set(rows.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,191)
 assert.ok(rows.every(r=>r.length===17 && r.every(v=>v!=null) && r[15]),'Une décision est incomplète.')
 const table=[['Niveau','Leçon','Unité','Sous-thème','Notion du menu','Accès','Titre','Sélecteur','Théories associées','Extrait du lexique actif','Référence commune','Objectif ou règle','Cas de la source','Étape ou consigne','Décision éditoriale','Motif de relecture','Renvoi'],...rows]

@@ -2,6 +2,8 @@ import { NotesClasse } from '../grammaire/a1/NotesClasse'
 import { Retrait } from '../grammaire/a1/Retrait'
 import { Poste } from '../grammaire/a1/Poste'
 import { ReperesEcole } from '../grammaire/a1/ReperesEcole'
+import { Cahier } from '../grammaire/a1/cahier/Cahier'
+import { parcoursCahier } from '../grammaire/a1/cahier'
 import { Planning } from '../grammaire/a1/Planning'
 import { DuoClasse } from '../grammaire/a1/Duo'
 import { ZoneAnimaux } from '../grammaire/a1/Zone'
@@ -119,6 +121,8 @@ export function trainingCases(bank: SituationBank, draw: number, id: number, qua
 }
 
 export function Grammar({id, correction, draw, hints, chapter, unit, revision,quantity,batch,start,practice,notion}: ExerciseProps & {notion?:Notion,practice?:Picked,chapter:Lesson,unit:string,revision?:1|2|3,quantity?:number,batch?:GrammarBatch,start?:number}) {
+  if (parcoursCahier[unit]?.[id])
+    return <Cahier {...{unit,id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='heureInvitation' && id>=161 && id<=165)
     return <Horaires {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='caractere' && id>=121 && id<=126)
