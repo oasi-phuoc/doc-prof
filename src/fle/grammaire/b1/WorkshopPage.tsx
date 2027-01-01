@@ -7,6 +7,7 @@ type Workshop = {
   cards?: [string,string][]
   plan?: boolean
   lamp?: boolean
+  parking?: boolean
   variant?: Workshop
   images?: readonly [string,string,string][]
   task: string
@@ -159,6 +160,51 @@ const workshops: Record<string,Workshop> = {
     possible: 'Les essais sont filmés par une caméra. Les images sont affichées par une tablette.',
     criterion: 'Gardez le présent. Accordez les participes avec « essais » et « images ».',
   },
+  'b1-l13-1': {
+    title: 'Vérifier une annonce de fermeture',
+    roleScene: true,
+    example: 'Il est certain que le site [est] officiel. Je doute que le message [soit] récent.',
+    support: 'Deux annonces sur la bibliothèque',
+    cards: [['Message sans date','Bibliothèque fermée un mois !'],['Commune · Jeudi 6 juin','Vendredi, seule la salle de lecture ferme. Prêt possible.']],
+    task: 'Quel fait est sûr ? Quelle annonce est douteuse ? Utilisez « Il est certain que » et « Je doute que ».',
+    solution: 'Il est certain que le prêt reste possible. Je doute que la bibliothèque soit fermée tout le mois.',
+    write: 'Corrigez la rumeur. Citez la source, sa date et la salle concernée.',
+    possible: 'Selon la commune (6 juin), seule la salle de lecture ferme vendredi. On peut emprunter des livres.',
+    criterion: 'Le rectificatif distingue le prêt et la salle de lecture.',
+  },
+  'b1-l13-2': {
+    title: 'Interroger la porte-parole',
+    example: '[Ce qui] manque, c’est la source. [Ce qu’]elle lit, c’est le message.',
+    support: 'La rumeur annonce un mois de fermeture. La commune précise que seule la salle de lecture ferme vendredi.',
+    task: 'Repérez le sujet ou le complément. Complétez « … m’étonne, c’est la rumeur » et « … la commune précise, c’est la date ».',
+    solution: 'Ce qui m’étonne, c’est la rumeur. Ce que la commune précise, c’est la date. « Ce qui » est sujet.',
+    write: 'Posez une question à la porte-parole. Résumez votre réaction et sa réponse à la radio avec « ce qui » et « ce qu’elle ».',
+    possible: 'Quelle salle ferme ? Ce qui me surprend, c’est la rumeur. Ce qu’elle confirme, c’est la fermeture de la salle de lecture vendredi.',
+    criterion: 'Distinguez la réaction et le fait confirmé.',
+  },
+  'b1-l14-1': {
+    title: 'Remercier les bénévoles',
+    roleScene: true,
+    example: 'Je suis ravi que les voisins [soient venus].',
+    support: 'Rivière · Samedi, les bénévoles ont planté 12 arbres. Terrain sec. Il reste 6 arbres à planter mercredi. Il faut deux volontaires pour les outils.',
+    task: 'Séparez les deux étapes. Pour le travail terminé, commencez par « Je suis contente que ».',
+    solution: 'Je suis contente que les bénévoles aient planté douze arbres. Il en reste six.',
+    write: 'Remerciez les bénévoles avec « venir » au subjonctif passé. Demandez du renfort pour mercredi.',
+    possible: 'Merci ! Je suis ravi que vous soyez venus. Qui peut aider mercredi ? Il nous faut deux personnes pour les outils.',
+    criterion: 'Le message distingue le résultat et le besoin du mercredi.',
+  },
+  'b1-l15-1': {
+    title: 'Partager les six places de stationnement',
+    parking: true,
+    roleScene: true,
+    example: '[Même si] la rue est étroite, le camion passe.',
+    support: 'Habitants · Un jardin partagé. Commerçants · Deux places de livraison.',
+    task: 'Habitants, entourez les places de livraison. Proposez un compromis avec « même si ».',
+    solution: 'Même si nous voulons un jardin, nous gardons deux places pour les livraisons. Entourez deux cases au choix.',
+    write: 'Commerçants, changez de point de vue. Avec « même si », proposez un partage à soumettre au vote.',
+    possible: 'Même si nous avons besoin de place, nous proposons un jardin sur quatre places. Qui est pour ?',
+    criterion: 'Vérifiez le total de six, l’indicatif et la position défendue. Le vote reste ouvert.',
+  },
   'b1-l03-1': {
     title: 'Expliquer le trajet vers Brigue',
     timeline: true,
@@ -224,7 +270,10 @@ export function WorkshopPage({entry,correction}:{entry:Workshop,correction:boole
     Array.from({length:n},(_,i)=><div key={i} className="fle-line"/>)
   return <section className="b1-situation">
     <h3>{entry.title}</h3>
-    {entry.lamp ? <div className="b1-docs" role="group" aria-label={entry.support}>
+    {entry.parking ? <div role="group" aria-label={entry.support}>
+      <div className="b1-docs">{[1,2,3,4,5,6].map(n=><div key={n}>{n}</div>)}</div>
+      <p>{entry.support}</p>
+    </div> : entry.lamp ? <div className="b1-docs" role="group" aria-label={entry.support}>
       <div><b>A</b> · Mouvements</div><b aria-hidden="true">→</b>
       <div><b>B</b> · Capteur</div><b aria-hidden="true">→</b>
       <div>La lampe s’allume<br/>pendant 2 min.</div>

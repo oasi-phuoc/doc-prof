@@ -2,7 +2,7 @@
 
 [Objectifs et supports attendus](b1.md) · [Inventaire des accès](../Acces-grammaire.csv)
 
-Les dix-huit premiers objectifs disposent d’un atelier d’ouverture, d’une série de phrases et d’un corrigé. Ce suivi distingue les vérifications techniques de la validation pédagogique, qui reste à faire.
+Les 22 objectifs des 15 leçons disposent d’un atelier d’ouverture, d’une série de phrases et d’un corrigé. Ce suivi distingue les vérifications techniques de la validation pédagogique, qui reste à faire.
 
 ## B1.1 · Les souvenirs et les récits
 
@@ -105,12 +105,32 @@ Deux séries de 50 cas remplacent la première révision, qui reste consultable 
 
 **À vérifier.** Observer si les trois étapes du schéma suffisent à comprendre le rôle du capteur. Illustrer le lien par câble entre la caméra et la tablette sur le second support. Les deux phrases de la seconde invention figurent déjà dans la consigne.
 
+## B1.13 · Les médias et la fiabilité des informations
+
+**G188 · `b1-l13-1/2` · `gram-ex-k13-*`.** Comparer une annonce anonyme et le communiqué municipal du 6 juin. Seule la salle de lecture sera fermée vendredi. Le prêt reste possible. Exprimer une certitude et un doute, puis publier un rectificatif. Les 25 faits confirmés et les 25 affirmations discutables opposent l’indicatif après « il est certain que » au subjonctif après « je doute que ». Les distracteurs proposent l’autre mode ou l’infinitif. Les 180 anciens compléments sont conservés en archive.
+
+**G189 · `b1-l13-2/2` · `gram-ex-k8-*`.** Poser une question à la porte-parole et présenter deux aspects de la fermeture à la radio. La seconde fiche donne à nouveau les faits utiles à l’entretien. Les 25 sujets s’opposent à 25 compléments directs, dont neuf avec élision. La préposition « de » n’est requise dans aucune réponse. Les anciens tirages avec « ce dont » restent accessibles.
+
+**À vérifier.** Faire écouter les productions à un second groupe et vérifier si la source et la réaction sont identifiables. Revoir les formulations de l’interview avec les enseignants.
+
+## B1.14 · La nature et les initiatives locales
+
+**G190 · `b1-l14-1/2` · `gram-ex-k12-*`.** Distinguer les 12 arbres plantés des 6 à planter. Le message de remerciement évoque la venue des bénévoles et cherche deux personnes pour les outils. Les 50 faits sont terminés. Après l’expression de satisfaction, vérifier le choix de « ait », « aient », « soit » ou « soient ». Le passé composé garde l’indicatif et le troisième choix change le nombre. Les 120 anciens compléments sont conservés en archive.
+
+**À vérifier.** Contrôler que le transfert distingue le résultat et la suite du chantier. Réserver le lexique de la forêt aux situations qui le justifient.
+
+## B1.15 · La vie de quartier et les déplacements
+
+**G191 · `b1-l15-1/2` · `gram-ex-k7-*`.** Les six cases numérotées permettent d’indiquer deux places de livraison au choix. Le groupe change de rôle pour proposer un compromis et le soumettre au vote. Dans les 50 situations, placer l’obstacle après « même si », garder l’indicatif et maintenir la position donnée. L’infinitif et le subjonctif ne conviennent pas. Les 180 anciens compléments sont conservés en archive.
+
+**À vérifier.** Accepter les autres compromis argumentés qui respectent la capacité et les besoins des deux groupes. Ne pas interpréter le corrigé comme un résultat du vote.
+
 ## Contrôles et suites
 
 - L’entrée de chaque atelier est dans [la fiche de leçon](../../../../src/fle/b1/LessonPage.tsx). Les supports écrits, les consignes et les réponses sont dans [WorkshopPage](../../../../src/fle/grammaire/b1/WorkshopPage.tsx). La bibliothèque suit la révision des séries et conserve les identifiants historiques.
 - Le premier tirage de la fiche propose une réponse guidée, une transformation avec justification et un réemploi. Jusqu’à 48 réponses guidées peuvent être sélectionnées. Les deux autres cas sont réservés à la transformation et à la production. Chaque atelier a son propre support. G175 a deux variantes.
-- La relecture des 44 formats complémentaires, de leurs explications et des éventuels doublons entre exercices réunis sur un même dossier reste nécessaire. Les activités « Grammaire en contexte » conservent leur banque propre en attendant cette relecture. Vérifier aussi le panneau d’édition sur le poste enseignant et les essais en classe. Aucune validation en classe enregistrée.
-- G188 à G191 restent à contrôler selon le nouveau cahier.
+- La relecture des 55 formats complémentaires, de leurs explications et des éventuels doublons entre exercices réunis sur un même dossier reste nécessaire. Les activités « Grammaire en contexte » conservent leur banque propre en attendant cette relecture. Vérifier aussi le panneau d’édition sur le poste enseignant et les essais en classe. Aucune validation en classe enregistrée.
+- Les 55 accès de la bibliothèque utilisent les 22 séries de la leçon. Les 2 750 entrées représentent 1 100 situations sources. Une transformation, une correction et un choix issus des mêmes faits ne sont comptés qu’une fois dans ce dernier total.
 
 ### Contrôles de la première intégration
 
@@ -147,3 +167,7 @@ Les 110 tests B1 et situations passent, ainsi que les six fichiers TypeScript mo
 ### Contrôles de B1.11 et B1.12 après `a6357dc5e`
 
 Les 112 tests B1 et situations, les six fichiers TypeScript et les 3 110 accès dont 240 archives passent les contrôles. Les tirages couleur et monochrome des menus et du prototype couvrent 76 pages. Les deux fiches d’ouverture ont été relues en niveaux de gris. Les essais à 1, 2 et 48 questions et à 0, 25 et 50 px ont produit 294 pages sans anomalie de pagination.
+
+### Contrôles de B1.13 à B1.15 après `d8b32ab9b`
+
+Les 117 tests B1 et situations passent. Ils vérifient notamment les titres et les supports des 22 objectifs ainsi que les 50 entrées de chacun des 55 formats complémentaires. Les six fichiers TypeScript et les 3 111 accès dont 245 archives passent les contrôles. Les trois leçons représentent 80 pages en couleur et 76 en niveaux de gris. Les ouvertures sur les deux annonces, la rivière et les six places ont été relues. Les essais aux quantités de 1, 2 et 48 et aux espacements de 0, 25 et 50 px ont produit 564 pages sans anomalie de pagination.

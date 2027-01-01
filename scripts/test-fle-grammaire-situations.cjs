@@ -3123,3 +3123,80 @@ test('Notice · le capteur, les mouvements et les accords au passif',()=>{
     assert.doesNotMatch(c.source,/s’allume/)
   }
 })
+
+test('Bibliothèque · comparer les deux sources, conserver le prêt et distinguer les modes',()=>{
+  const {workshopFor}=get('grammaire/b1/WorkshopPage')
+  const unit='b1-l13-1',sheet=workshopFor(unit,2)
+  assert.match(sheet.cards[0][0],/sans date/)
+  assert.match(sheet.cards[1][0],/6 juin/)
+  assert.match(sheet.solution,/le prêt reste possible.+doute que la bibliothèque soit/)
+  const cases=situationBanks.get(unit).cases
+  assert.equal(cases.filter(c=>c.full.startsWith('Je doute')).length,25)
+  for(const c of cases){
+    const certain=c.full.startsWith('Il est certain')
+    assert.equal(c.other,c.hint)
+    assert.ok(c.source.includes(' '+(certain?c.answer:c.wrong)+' '))
+    assert.ok(c.reason.includes(certain?'indicatif':'subjonctif'))
+  }
+})
+
+test('Chronique · séparer la réaction du fait, avec élision devant la voyelle',()=>{
+  const {workshopFor}=get('grammaire/b1/WorkshopPage')
+  const unit='b1-l13-2',sheet=workshopFor(unit,2)
+  assert.match(sheet.possible,/Ce qui me surprend.+Ce qu’elle confirme/)
+  const cases=situationBanks.get(unit).cases
+  assert.equal(cases.filter(c=>c.full.startsWith('Ce qui ')).length,25)
+  assert.equal(cases.filter(c=>c.full.startsWith('Ce que ')).length,16)
+  assert.equal(cases.filter(c=>c.full.startsWith('Ce qu’')).length,9)
+  for(const c of cases){
+    assert.doesNotMatch(c.full,/Ce dont|Ce que [aeioué]|Ce qu’ /)
+    assert.ok(c.full.includes(', c’est '))
+  }
+})
+
+test('Rivière · distinguer les arbres plantés des six restants et les quatre formes auxiliaires',()=>{
+  const unit='b1-l14-1'
+  const {workshopFor}=get('grammaire/b1/WorkshopPage')
+  const f=workshopFor(unit,2)
+  assert.match(f.solution,/aient planté douze arbres.+reste six/)
+  assert.match(f.possible,/soyez venus.+mercredi.+deux personnes/)
+  const cases=situationBanks.get(unit).cases
+  const aux={a:'ait',ont:'aient',est:'soit',sont:'soient'}
+  assert.equal(new Set(cases.map(c=>c.answer.split(' ')[0])).size,4)
+  for(const c of cases){
+    const [verb,participle]=c.wrong.split(' ')
+    assert.ok(c.source.includes(' '+c.wrong+' '))
+    assert.equal(c.answer,aux[verb]+' '+participle)
+    assert.match(c.change,/fait terminé/)
+  }
+})
+
+test('Quartier · maintenir la position malgré l’obstacle et laisser le vote ouvert',()=>{
+  const unit='b1-l15-1',cases=situationBanks.get(unit).cases
+  const {workshopFor}=get('grammaire/b1/WorkshopPage')
+  const f=workshopFor(unit,2)
+  assert.ok(f.parking)
+  assert.match(f.solution,/Même si nous voulons.+deux places/)
+  assert.match(f.possible,/Même si nous avons.+quatre places.+Qui est pour/)
+  for(const c of cases){
+    const [decision,obstacle]=c.source.slice(0,-1).split('. ')
+    const lower=text=>text[0].toLowerCase()+text.slice(1)
+    assert.ok(obstacle.includes(' '+c.answer+' '))
+    assert.equal(c.full,'Même si '+lower(obstacle)+', '+lower(decision)+'.')
+    assert.equal(c.other,c.hint)
+  }
+})
+
+test('B1 · les 22 fiches disposent chacune d’un atelier et d’une révision archivée distincte',()=>{
+  const {workshopFor}=get('grammaire/b1/WorkshopPage')
+  const banks=[...situationBanks.values()].filter(b=>b.unit.startsWith('b1-l'))
+  assert.equal(banks.length,22)
+  const titles=new Set()
+  for(const bank of banks){
+    const f=workshopFor(bank.unit,bank.revision)
+    assert.ok(f && f.task && f.solution && f.write && f.possible && f.criterion,bank.unit)
+    titles.add(f.title)
+    assert.equal(workshopFor(bank.unit,bank.revision-1),undefined)
+  }
+  assert.equal(titles.size,22)
+})

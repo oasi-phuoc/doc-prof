@@ -63,8 +63,10 @@ function practice(typeId: string, kind: GrammarUnit['kind'], c: Situation, posit
       let prompt = c.gap.replace('…', '___')
       let cue = c.cue
       let choices = [c.answer, c.wrong, c.other]
-      if (typeId === 'gram-ex-k12-qcm-conj') {
-        cue = c.source + ' Réagis avec le subjonctif passé.'
+      if (c.id.startsWith('b1-l13-1/2/')) {
+        cue = c.cue+' Utilisez « '+c.hint+' ».'
+      } else if (typeId === 'gram-ex-k12-qcm-conj') {
+        cue = c.source + (c.id.startsWith('b1-l14-1/2/') ? ' Réagissez au subjonctif passé.' : ' Réagis avec le subjonctif passé.')
       } else if (typeId === 'gram-ex-pqp-qcm-conj') {
         cue = c.cue + (album ? ' Mettez « ' : ' Mets « ') + c.hint + ' » au plus-que-parfait.'
       } else if (typeId === 'gram-ex-accord-pp-qcm-verbe') {
@@ -114,7 +116,9 @@ function practice(typeId: string, kind: GrammarUnit['kind'], c: Situation, posit
       } else if (typeId === 'gram-ex-k11-qcm-verbe') {
         cue = formation ? c.cue : 'Utilise « à », « de » ou « d’ ».'
       } else if (typeId === 'gram-ex-k7-qcm-verbe') {
-        cue = 'Choisis entre « bien que », « même si » et « malgré ».'
+        cue = c.id.startsWith('b1-l15-1/2/')
+          ? 'Employez « '+c.hint+' » après « même si ».'
+          : 'Choisis entre « bien que », « même si » et « malgré ».'
       }
       return {
         ...base,
@@ -169,7 +173,7 @@ function withStory(bank: GrammarBank, story: SituationBank): GrammarBank {
       : story.cases.map((c, i) => practice(bank.activityId, kind, c, i))
   // Les trois séries « ce qui / ce que / ce dont » reprenaient les mêmes
   // amorces, avec plusieurs élisions fautives. Les anciens tirages restent lisibles.
-  const workshop = story.revision === 3 || ((/^b1-l(?:0[235-9]|1[0-2])-/.test(story.unit) || story.unit === 'b1-l04-2') && story.revision === 2)
+  const workshop = updatedB1.get(story.unit) === story
   const replace = story.unit === 'b1-l13-2' || workshop
   const instructions = { ...bank.instructions }
   if (kind === 'transform' && !bank.activityId.includes('-progressive-'))
@@ -210,6 +214,22 @@ function withStory(bank: GrammarBank, story: SituationBank): GrammarBank {
       instructions.choice = 'Choisissez le groupe verbal qui convient au nouveau sujet de la notice.'
       instructions.gap = 'Passez au passif au présent. Accordez le participe avec le nouveau sujet.'
     }
+    if (kind === 'completion' && story.unit === 'b1-l13-1') {
+      instructions.choice = 'Lisez la source. Choisissez le mode du verbe après la certitude ou le doute.'
+      instructions.gap = 'Conjuguez le verbe à l’indicatif ou au subjonctif présent.'
+    }
+    if (kind === 'completion' && story.unit === 'b1-l13-2') {
+      instructions.choice = 'Choisissez le début de la chronique. Vérifiez la fonction du pronom.'
+      instructions.gap = 'Commencez par « ce qui » ou « ce que ». Reprenez le premier mot du groupe. Faites les élisions nécessaires.'
+    }
+    if (kind === 'completion' && story.unit === 'b1-l14-1') {
+      instructions.choice = 'Choisissez le groupe verbal qui exprime le fait terminé au subjonctif passé.'
+      instructions.gap = 'Complétez la réaction. Mettez le fait terminé au subjonctif passé.'
+    }
+    if (kind === 'completion' && story.unit === 'b1-l15-1') {
+      instructions.choice = 'Choisissez la forme verbale après « même si ». Gardez la décision annoncée.'
+      instructions.gap = 'Conjuguez le verbe après « même si » pour présenter l’obstacle.'
+    }
     if (kind === 'completion' && story.unit === 'b1-l05-1') {
       instructions.choice = 'Choisissez la demande ou la proposition au conditionnel.'
       instructions.gap = 'Faites une demande avec « vous » ou une suggestion avec « on » au conditionnel.'
@@ -243,6 +263,10 @@ function withStory(bank: GrammarBank, story: SituationBank): GrammarBank {
     'b1-l10-2': 'Exprimer un regret ou une possibilité non réalisée après une pause.',
     'b1-l11-1': 'Justifier un choix au restaurant avec parce que ou en déduire une conséquence avec donc.',
     'b1-l12-1': 'Passer de la phrase active à une légende au passif en conservant le présent et en accordant le participe.',
+    'b1-l13-1': 'Choisir le mode après il est certain que et je doute que dans un bulletin d’information.',
+    'b1-l13-2': 'Distinguer le sujet et le complément direct avec ce qui, ce que et ce qu’.',
+    'b1-l14-1': 'Exprimer sa satisfaction au sujet d’un fait terminé avec le subjonctif passé.',
+    'b1-l15-1': 'Reconnaître un obstacle avec même si suivi de l’indicatif, sans renoncer à sa proposition.',
     'b1-l07-1': 'Opposer le même aspect de deux logements avec alors que ou tandis que.',
     'b1-l05-1': 'Formuler une demande polie ou proposer une solution au conditionnel de pouvoir.',
     'b1-l05-2': 'Remplacer la chose et le destinataire par le, la ou les puis lui ou leur, avant le verbe.',
