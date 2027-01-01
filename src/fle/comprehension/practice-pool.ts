@@ -1,3 +1,7 @@
+import { pratiqueCahier } from '../grammaire/a1/cahierEcole'
+import { pratiqueGuichet } from '../grammaire/a1/guichetEcole'
+import { pratiqueMateriel } from '../grammaire/a1/preparerAtelier'
+import { pratiqueAccueil } from '../grammaire/a1/orientation'
 import { pratiqueCours } from '../grammaire/a1/planningCours'
 import { pratiqueClasse } from '../grammaire/a1/duoClasse'
 import { pratiqueAnimal } from '../grammaire/a1/zoneAnimaux'
@@ -86,6 +90,10 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
   if(unit==='animaux'&&id>=291&&id<=294) return pratiqueAnimal(id,draw,count,options.grammarOffset).pool
   if(unit==='vieClasse'&&id>=301&&id<=304) return pratiqueClasse(id,draw,count,options.grammarOffset).pool
   if(unit==='a1-l07'&&id>=311&&id<=314) return pratiqueCours(id,draw,count,options.grammarOffset).pool
+  if(unit==='campus'&&id>=321&&id<=324) return pratiqueAccueil(id,draw,count,options.grammarOffset).pool
+  if(unit==='materiel'&&id>=331&&id<=334) return pratiqueMateriel(id,draw,count,options.grammarOffset).pool
+  if(unit==='devoirs'&&id>=341&&id<=344) return pratiqueCahier(id,draw,count,options.grammarOffset).pool
+  if(unit==='inscription'&&id>=351&&id<=354) return pratiqueGuichet(id,draw,count,options.grammarOffset).pool
   if(unit==='mois' && id>=141 && id<=145) return pratiqueMois(id,draw,count,options.grammarOffset).pool
   if(unit==='portrait' && id>=111 && id<=117) return pratiquePortrait(id,draw,count,options.grammarOffset).pool
   if(unit==='descriptionLieu' && id>=101 && id<=106) return pratiqueLieu(id,draw,count,options.grammarOffset).pool

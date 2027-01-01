@@ -15,6 +15,10 @@ const {theoryFor}=get('../components/generator/fle-selection')
 const {dossierPages}=get('dossier/worksheet')
 const parcours=[
   ['a1-l07','cours-planning',311,[50,50,50,50]],
+  ['campus','ecole-lieu',321,[50,50,50,11]],
+  ['materiel','ecole-objet',331,[50,50,10,50]],
+  ['devoirs','ecole-echeance',341,[50,50,50,50]],
+  ['inscription','ecole-guichet',351,[50,12,50,12]],
 ]
 for(const [unit,notion,first,capacites] of parcours) {
   const activity=fleTypes.find(t=>unitFor(t)===unit)
@@ -62,7 +66,7 @@ for(const [unit,notion,first,capacites] of parcours) {
         assert.notEqual(a,b)
         assert.equal(new Set(a.match(/data-case="[^"]+"/g)).size,quantity,id)
         assert.deepEqual(a.match(/data-case="[^"]+"/g),b.match(/data-case="[^"]+"/g))
-        if(id===311)assert.equal(a.match(/☐/g).length,3*quantity)
+        if(id===311)assert.equal(a.match(/•/g).length,6*quantity)
         if(id===314)assert.equal(a.match(/class="fle-line"/g).length,2*quantity)
       }
       const values=pool.values[1].slice()
@@ -81,7 +85,7 @@ test('A1.9 · questions du planning, heure ou durée et élision avec est-ce que
     assert.match(heure,/^\d+ h( \d\d)?$/)
     assert.match(duree,/^\d+ (min|h)( \d\d)?$/)
     assert.ok(questionsAgenda.includes(mot))
-    assert.equal(/^À /.test(r),mot==='À quelle heure')
+    assert.notEqual(mot,'À quelle heure')
     assert.equal(/(lundi|mardi|mercredi|jeudi|vendredi|samedi)/i.test(r),mot==='Quel jour')
   }
   assert.equal(questionCours('Un entretien','Quel jour',true),'Quel jour est-ce qu’un entretien commence ?')
@@ -96,7 +100,80 @@ test('A1.9 · questions du planning, heure ou durée et élision avec est-ce que
         assert.ok(!vus.has(ref))
         vus.add(ref)
       }
-      if(id===311||id===313)assert.equal(new Set(liste.map(r=>r.texte.at(-1))).size,3)
+      if(id===313)assert.equal(new Set(liste.map(r=>r.texte.at(-1))).size,3)
+    }
+  }
+})
+
+test('A1.9 · distinguer un lieu, un itinéraire et le numéro de salle',()=>{
+  const {accueils,pratiqueAccueil,destinations}=get('grammaire/a1/orientation')
+  for(const cle of ['repere','activite'])assert.equal(new Set(accueils.map(r=>r[cle])).size,50)
+  for(const {repere,nature} of accueils){
+    const chemin=/^(Prenez|Passez|Suivez|Descendez|Tournez|Montez|Sortez|Longez) /.test(repere)
+    assert.equal(chemin,nature==='Comment',repere)
+  }
+  for(const draw of [0,1,17,32]){
+    const tous=new Set()
+    for(const id of [321,322,323]){
+      const {pool,select}=pratiqueAccueil(id,draw)
+      for(const {ref} of select().slice(0,pool.defaults.length)){
+        assert.ok(!tous.has(ref))
+        tous.add(ref)
+      }
+      if(id<323)assert.equal(new Set(pool.values.slice(0,4).map(t=>t[1])).size,2)
+      if(id===323)assert.ok(pool.values.every(t=>/salle/.test(t[1])))
+    }
+    const plans=pratiqueAccueil(324,draw)
+    assert.deepEqual(new Set(plans.pool.values.map(t=>t[0])),new Set(destinations))
+    assert.ok(plans.pool.values.every(t=>new Set(t).size===3))
+  }
+})
+
+test('A1.9 · 50 consignes, élision et 10 objets à emprunter',()=>{
+  const {postes,quantiteObjet,outils,pratiqueMateriel}=get('grammaire/a1/preparerAtelier')
+  assert.equal(new Set(postes.map(p=>p.mots[0]+' '+p.mots[3])).size,50)
+  assert.equal(quantiteObjet('expressions'),'combien d’expressions')
+  assert.equal(quantiteObjet('feuilles'),'combien de feuilles')
+  for(const {objet,image} of outils)assert.ok(require('node:fs').existsSync(root+'/public'+image),objet)
+  assert.equal(new Set(outils.map(o=>o.image)).size,10)
+  for(const draw of [0,1,17,32]){
+    const tous=new Set()
+    for(const id of [331,332,334]){
+      const {pool,select}=pratiqueMateriel(id,draw)
+      for(const {ref} of select().slice(0,pool.defaults.length)){
+        assert.ok(!tous.has(ref))
+        tous.add(ref)
+      }
+      if(id!==334)assert.equal(new Set(pool.values.slice(0,3).map(t=>t[4])).size,3)
+    }
+  }
+})
+
+test('A1.9 · le jour de la consigne précède la date limite',()=>{
+  const {notesClasse,pratiqueCahier}=get('grammaire/a1/cahierEcole')
+  const jours=['lundi','mardi','mercredi','jeudi','vendredi']
+  assert.equal(new Set(notesClasse.map(p=>p.mots.slice(1,3).join(' '))).size,50)
+  for(const {mots:[,a,b,c,d]} of notesClasse){
+    assert.ok(a&&b)
+    assert.ok(jours.indexOf(c)>=0&&jours.indexOf(c)<jours.indexOf(d))
+  }
+  assert.ok(pratiqueCahier(343,5).pool.check(['rendre le texte','jeudi','mardi']))
+})
+
+test('A1.9 · confirmer, se renseigner ou retirer un document',()=>{
+  const {guichet,confirmation,pratiqueGuichet}=get('grammaire/a1/guichetEcole')
+  assert.equal(new Set(guichet.map(r=>r.mots[0])).size,50)
+  assert.equal(confirmation('On peut signer ici'),'Est-ce qu’on peut signer ici ?')
+  for(const draw of [1,2,29]){
+    for(const ids of [[351,353],[352,354]]){
+      const tous=new Set()
+      for(const id of ids){
+        const {pool,select}=pratiqueGuichet(id,draw)
+        for(const {ref} of select().slice(0,pool.defaults.length)){
+          assert.ok(!tous.has(ref))
+          tous.add(ref)
+        }
+      }
     }
   }
 })

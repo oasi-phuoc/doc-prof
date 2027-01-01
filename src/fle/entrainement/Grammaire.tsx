@@ -1,3 +1,7 @@
+import { NotesClasse } from '../grammaire/a1/NotesClasse'
+import { Retrait } from '../grammaire/a1/Retrait'
+import { Poste } from '../grammaire/a1/Poste'
+import { ReperesEcole } from '../grammaire/a1/ReperesEcole'
 import { Planning } from '../grammaire/a1/Planning'
 import { DuoClasse } from '../grammaire/a1/Duo'
 import { ZoneAnimaux } from '../grammaire/a1/Zone'
@@ -144,6 +148,14 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
     return <DuoClasse {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='a1-l07'&&id>=311&&id<=314)
     return <Planning {...{id,draw,correction,batch,quantity,practice,start}}/>
+  if (unit==='campus'&&id>=321&&id<=324)
+    return <ReperesEcole {...{id,draw,correction,batch,quantity,practice,start}}/>
+  if (unit==='materiel'&&id>=331&&id<=334)
+    return <Poste {...{id,draw,correction,batch,quantity,practice,start}}/>
+  if (unit==='devoirs'&&id>=341&&id<=344)
+    return <NotesClasse {...{id,draw,correction,batch,quantity,practice,start}}/>
+  if (unit==='inscription'&&id>=351&&id<=354)
+    return <Retrait {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='mois' && id>=141 && id<=145)
     return <AnnoncesMois {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='portrait' && id>=111 && id<=117)

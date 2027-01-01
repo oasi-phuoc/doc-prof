@@ -142,12 +142,36 @@ const classe:Record<number,Etape>={
   304:['Organiser un binôme','Vous tutoyez votre partenaire. Écrivez une consigne pour cette personne, puis une proposition pour vous deux.',2,50,'Réponse possible. La première action concerne une seule personne. À la seconde, les deux personnes participent.'],
 }
 const planning:Record<number,Etape>={
-  311:['Relier les questions au planning','Lisez la question. Dans le planning, cochez la case qui donne la réponse.',3,50,'Le jour indique une date dans la semaine. Le début indique une heure. La durée mesure le temps de l’activité.'],
-  312:['Interroger le secrétariat','Lisez la réponse du secrétariat. Complétez avec « Quel jour », « À quelle heure » ou « Combien de temps ».',4,50,'Un jour de la semaine répond à « Quel jour ? ». Distinguez « à deux heures » et « deux heures ».'],
-  313:['Déplier la question','Placez les mots de la question au début. Ajoutez « est-ce que » et écrivez toute la question.',3,50,'Gardez le sujet devant le verbe. Devant « un » ou « une », écrivez « est-ce qu’ ».'],
-  314:['Compléter deux agendas','À deux, séparez les agendas A et B. Écrivez la question pour votre partenaire. Posez-la et notez la réponse.',1,50,'Questions possibles. Acceptez aussi les questions avec « est-ce que ». A demande l’heure et B demande le jour.'],
+  311:['Lire l’horaire','Reliez chaque question à la bonne indication de l’emploi du temps.',2,50,'Le jour indique une date dans la semaine. Le début indique une heure. La durée mesure le temps de l’activité.'],
+  312:['Interroger le secrétariat','Lisez la réponse du secrétariat. Complétez avec « Quel jour » ou « Combien de temps ».',4,50,'Pour une date, demandez « Quel jour ? ». Pour une durée en minutes ou en heures, demandez « Combien de temps ? ».'],
+  313:['Changer la forme','Placez les mots de la question au début. Ajoutez « est-ce que » et écrivez toute la question.',3,50,'Gardez le sujet devant le verbe. Devant « un » ou « une », écrivez « est-ce qu’ ».'],
+  314:['Remplir son agenda','Écrivez deux questions. Demandez le jour, puis l’heure de début de l’activité.',2,50,'Réponse possible. Acceptez aussi les questions avec « est-ce que ». Vérifiez le jour puis l’heure de début.'],
 }
-const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins,voisinage:buanderie,animaux,vieClasse:classe,'a1-l07':planning}
+const campus:Record<number,Etape>={
+  321:['Reconnaître la réponse','Cochez « Où ? » pour un lieu ou « Comment ? » pour un chemin.',4,50,'Un étage, un numéro de salle ou une position indiquent un lieu. Un geste à faire, comme « tournez », indique le chemin.'],
+  322:['Choisir le bon accord','Entourez « quel » ou « quelle » dans chaque question.',4,50,'On dit « un étage » et « une salle ». Écrivez « À quel étage » et « Dans quelle salle ».'],
+  323:['Rectifier la demande','La réponse donne une salle. Remplacez la question sur le chemin par une question avec « salle ».',3,50,'Réponse possible. Acceptez aussi « Dans quelle salle est-ce que… ? » si la question garde la même activité.'],
+  324:['Trouver la bibliothèque','Vous partez de l’entrée. Le signe « ? » indique le lieu recherché. Demandez sa position avec « où », puis le chemin avec « comment ».',1,11,'Réponse possible. Précisez le lieu dans la première question et le départ dans la seconde. Le plan montre le chemin depuis l’entrée.'],
+}
+const materiel:Record<number,Etape>={
+  331:['Lire une consigne','À quelle question répond la partie soulignée ? Cochez la bonne question.',3,50,'« Quoi » demande l’action. « Avec quoi » demande l’outil. « Combien de » demande le nombre.'],
+  332:['Retrouver le mot interrogatif','Lisez la réponse. Complétez avec « quoi », « avec quoi », « combien de » ou « combien d’ ».',4,50,'« Avec » indique l’outil. Un nombre répond à « combien de ». Devant une voyelle, écrivez « combien d’ ».'],
+  333:['Emprunter l’outil','Demandez l’objet qui manque à un ami, puis au professeur. Utilisez « pouvoir » et « prêter ».',1,10,'Réponse possible. Dites « tu peux » à un ami et « vous pouvez » au professeur. Ajoutez « me prêter » et le nom de l’objet.'],
+  334:['Préparer un poste','Écrivez deux questions pour préparer l’atelier. Demandez le nombre d’objets, puis l’outil.',2,50,'Réponse possible. Acceptez les formulations qui précisent le nom après « combien de » et demandent l’outil avec « avec quoi ».'],
+}
+const devoirs:Record<number,Etape>={
+  341:['Annoter le cahier','Lisez la note. Reliez chaque question à son information en écrivant la réponse sur le trait.',2,50,'« Qui » demande une personne, « quoi » une tâche et « pour quand » le jour où le travail doit être prêt.'],
+  342:['Retrouver la question','Lisez la réponse puis complétez avec « qui » ou « quoi ».',4,50,'Au début de la question, « Qui » demande une personne. Après le verbe, « quoi » demande ce qu’il faut préparer.'],
+  343:['Distinguer deux jours','Le jour annoncé est faux. Corrigez la réponse avec « pour » et le bon jour.',2,50,'Le premier jour est celui de la consigne. « Pour » indique le jour où le travail doit être prêt.'],
+  344:['Aider un absent','Votre ami a manqué le cours. Écrivez ses deux questions sur le travail et la date. Répondez à chaque question.',1,50,'Réponse possible. Acceptez une question sur la tâche et une sur la date limite. Les réponses doivent reprendre les deux informations du cahier.'],
+}
+const inscription:Record<number,Etape>={
+  351:['Classer les demandes','Cochez la question à laquelle le secrétariat peut répondre par « oui » ou « non ».',3,50,'« Est-ce que » en début de phrase demande une confirmation. « Où », « quand » et « combien » demandent un renseignement.'],
+  352:['Compléter le formulaire','Il manque la date de retrait. Écrivez une question avec « quand » pour le secrétariat.',3,12,'Réponse possible. Acceptez une question avec « quand » qui mentionne le retrait et le bon document.'],
+  353:['Vérifier une condition','Transformez chaque phrase en question. Commencez par « Est-ce que » ou « Est-ce qu’ ».',4,50,'Gardez le sujet devant le verbe. Devant une voyelle, écrivez « Est-ce qu’ ». Ajoutez le point d’interrogation.'],
+  354:['Retirer sa carte','Au guichet, demandez poliment le prix puis le lieu de retrait. Vouvoyez la personne.',2,12,'Réponse possible. Vérifiez les deux demandes, le vouvoiement et la formule de politesse. Acceptez une reprise du nom par un pronom.'],
+}
+const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins,voisinage:buanderie,animaux,vieClasse:classe,'a1-l07':planning,campus,materiel,devoirs,inscription}
 export const quantites = new Map(Object.values(collections).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))
 export function debutAtelier(unit:string,id:number) {

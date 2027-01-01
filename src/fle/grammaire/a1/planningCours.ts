@@ -47,7 +47,7 @@ Le cours de maths/jeudi/10 h/1 h 30
 Le retour des clés/lundi/17 h/15 min
 Le test oral/mercredi/9 h 45/15 min
 Le jeu en plein air/vendredi/14 h/30 min
-La première journée de stage/lundi/8 h/8 h
+La première journée de stage/lundi/8 h/7 h
 La visite du secrétariat/mardi/10 h 30/20 min
 Un échange avec le groupe/jeudi/11 h/15 min
 La lecture de la consigne/mardi/13 h 30/2 min
@@ -68,17 +68,18 @@ export function questionCours(activite:string,mot:string,longue=false){
 export const agendaCours=ecole[0].cases.map(c=>{
   const ref=Number(c.id.split('/')[2])
   const [activite,jour,heure,duree]=activites[ref-1].split('/')
-  const precis=c.answer!=='Quand'
+  const precis=c.answer==='Quel jour'||c.answer==='Combien de temps'
   const guichet=precis?[c.gap.slice(2),c.hint!.split(' • ')[1],c.answer]
-    :[lower(activite)+' commence ?',cap(jour)+'.',questionsAgenda[0]]
+    :ref%2?[lower(activite)+' commence ?',cap(jour)+'.',questionsAgenda[0]]
+    :['dure '+lower(activite)+' ?',duree+'.',questionsAgenda[2]]
   return {ref,activite,jour,heure,duree,guichet}
 })
 const moment={label:'Information à demander',choices:questionsAgenda}
 const champs:Record<number,Field[]>={
-  311:['Activité','Jour','Début','Durée',moment],
-  312:['Fin de la question','Réponse du secrétariat',moment],
+  311:['Activité','Jour','Début','Durée'],
+  312:['Fin de la question','Réponse du secrétariat',{label:'Information à demander',choices:[questionsAgenda[0],questionsAgenda[2]]}],
   313:['Activité',moment],
-  314:['Activité','Jour','Début'],
+  314:['Activité'],
 }
 export function pratiqueCours(id:number,draw:number,n?:number,start?:number){
   const debut=(start??debutAtelier('a1-l07',id))%agendaCours.length
@@ -86,16 +87,18 @@ export function pratiqueCours(id:number,draw:number,n?:number,start?:number){
   const ordre=shuffle(createRng(draw+41),questionsAgenda)
   const rangs=base.slice(debut).concat(base.slice(0,debut)).map(({ref,activite,jour,heure,duree,guichet},i)=>{
     const mot=ordre[i%3]
-    const texte=id===311?[activite,jour,heure,duree,mot]:id===312?guichet:
-      id===313?[activite,mot]:[activite,jour,heure]
-    return {ref,texte}
+    const texte=id===311?[activite,jour,heure,duree]:id===312?guichet:
+      id===313?[activite,mot]:[activite]
+    return {ref,texte,ordre:shuffle(createRng(draw+ref),[0,1,2])}
   })
   const resultat=series('a1-l07-g'+id,rangs,n??etape('a1-l07',id)![2],champs[id],
     r=>r.texte,(r,texte)=>({...r,texte}),1,values=>{
-      if(id!==314&&!questionsAgenda.includes(values[values.length-1]))return 'Choisissez le jour, l’heure ou la durée.'
+      if((id===312||id===313)&&!questionsAgenda.includes(values[values.length-1]))return 'Choisissez le jour, l’heure ou la durée.'
+      if(id===312&&values[2]===questionsAgenda[1])return 'Choisissez le jour ou la durée.'
+      if(id===311&&new Set(values.slice(1)).size!==3)return 'Les trois indications doivent être distinctes.'
       if(id===312&&!values[0].endsWith('?'))return 'Gardez le point d’interrogation à la fin de la question.'
       if(id!==312&&!/^(Le |La |L[’']|Une? )/i.test(values[0]))return 'Nommez une activité au singulier avec son article.'
     })
-  resultat.pool.preview=([a,b,c,,e])=>id===314?a+' · '+b+' · '+c:id===312?c+' '+a:questionCours(a,e??b)
+  resultat.pool.preview=([a,b,c])=>id===311?a+' · '+b+' · '+c:id===312?c+' '+a:id===313?questionCours(a,b):a
   return resultat
 }

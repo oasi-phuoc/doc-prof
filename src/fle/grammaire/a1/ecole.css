@@ -3,6 +3,18 @@
 .fge-ligne { display:grid; grid-template-columns:7mm minmax(0,1fr); break-inside:avoid; }
 .fle-training .ft-guichet.fge-ecole .fle-blank { min-width:46mm; }
 .fle-training .fge-ecole .fle-line { min-height:var(--fle-writing-space,10mm); }
-.fge-planning { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1mm; margin-top:1mm; }
-.fge-planning span { padding:1mm 3mm; background:var(--fd-soft); }
-.fge-coupe { margin-top:4mm; padding-top:3mm; border-top:1px dashed currentColor; }
+.fge-note, .fge-planning { padding:1mm 3mm; background:var(--fd-soft); }
+.fge-planning > div { display:grid; grid-template-columns:45% 20% 35%; }
+.fge-planning > div > span:first-child { text-align:right; }
+.fge-planning > div > span:nth-child(2) { text-align:center; }
+.fge-cases {display:grid; grid-template-columns:1fr 1fr; gap:3mm; margin-top:1mm;}
+.fge-cases span {padding:1mm 3mm; background:var(--fd-soft);}
+.fge-plan {display:grid; grid-template-columns:1fr 14mm 1fr; gap:1mm; text-align:center; margin:2mm 0;}
+.fge-plan span {padding:1mm; background:var(--fd-soft);}
+.fge-bulle {border:1px solid var(--fle-ink); border-radius:3mm; padding:1mm 4mm; margin-top:2mm;}
+.fge-choix { display:flex;gap:2mm 5mm;flex-wrap:wrap;margin-top:1mm; }
+.fge-choix span {white-space:nowrap;}
+.fge-trousse {display:grid;grid-template-columns:30mm minmax(0,1fr);gap:3mm;align-items:center;}
+.fle-training .fge-trousse img {width:30mm;height:25mm;object-fit:contain;}
+.fge-releve {display:grid;grid-template-columns:24% 1fr 28%;gap:3mm;margin-top:1mm;}
+.fge-marge {display:grid;grid-template-columns:48mm 1fr;gap:5mm;align-items:start;}
