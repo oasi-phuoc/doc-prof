@@ -1,5 +1,6 @@
 import { physiqueV3 } from './descriptionsV3'
 import { calendrier, heure } from './tempsV3'
+import { bus } from './villeBus'
 import { paiement } from './pharmacie'
 import { douleur } from './cabinet'
 import { gestes } from './gestes'
@@ -94,6 +95,7 @@ export function a1Lesson(sheet: string, revision?:1|2|3) {
     if (unit==='heureInvitation') return heure
   }
   // Les anciens tirages de boulangerie étaient associés au marché.
+  if (revision!==1 && unit==='a1-l15') return bus
   if (revision!==1 && unit==='a1-l14') return paiement
   if (revision!==1 && unit==='a1-l13') return douleur
   if (revision!==1 && unit==='monCorps') return gestes

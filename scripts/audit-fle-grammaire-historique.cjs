@@ -305,6 +305,8 @@ for(const [unit,id,label,next,why] of [
   ['a2-l18','a2-l18/1','Comparer deux durées','a2-l18/2','Associer les minutes aux trajets et expliquer l’inversion entre temps et rapidité.'],
   ...['salsaA2','a2-l07'].map(unit=>[unit,unit+'/1','Ajouter y devant un verbe',unit+'/2','Récrire le groupe verbal en plaçant y au présent, à la forme négative, avant l’auxiliaire ou devant l’infinitif.']),
   ...['orientationA2','a2-l20'].map(unit=>[unit,unit+'/1','Ajouter en devant un verbe',unit+'/2','Reprendre le nom, placer en et restituer la quantité, y compris au singulier.']),
+  ['a1-l15','a1-l15/1','Prendre le bon bus','a1-l15/2','Accorder aller avec un voyageur, un groupe, une ligne ou un véhicule pour annoncer la destination.'],
+  ['lieuxVille','lieuxVille/1','Les lieux en ville','lieuxVille/2','Associer la démarche et le lieu illustré. Distinguer au, à la, à l’ et aux après aller.'],
   ['blessures','blessures/1','Les blessures','blessures/2','Raconter une chute au passé composé selon la personne ou le groupe, y compris vous au singulier et au pluriel.'],
   ['garde','garde/1','Trouver la pharmacie de garde','garde/2','Demander ou donner un itinéraire de nuit avec devoir, à partir de repères dans la rue et sur les affiches.'],
   ['a1-l14','a1-l14/1','Les documents de la pharmacie','a1-l14/2','Passer d’une consigne de caisse à une affiche ou à une demande personnelle, en gardant le verbe d’action à l’infinitif.'],

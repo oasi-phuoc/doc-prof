@@ -114,6 +114,7 @@ export function grammarTarget(unit:string,revision=2) {
   if (unit==='descriptionLieu' && revision===3) return {focus:'c’est ou il y a',criterion:'Nommez une personne ou un objet avec « c’est ». Annoncez une présence avec « il y a ».'}
   if (unit==='portrait' && revision===3) return {focus:'l’accord dans le portrait',criterion:'Avec être, accordez l’adjectif avec la personne. Avec avoir, regardez le nom décrit, par exemple les cheveux ou les yeux.'}
   if (unit==='caractere' && revision===3) return {focus:'l’accord de l’adjectif de caractère',criterion:'Repérez le genre et le nombre du sujet. Vérifiez la terminaison de l’adjectif.'}
+  if (unit==='lieuxVille' && revision===2) return {focus:'le mot devant la destination',criterion:'Pour aller en ville, dites « au marché », « à la poste », « à l’épicerie » ou « aux boutiques du musée ».'}
   if (unit==='garde' && revision===2) return {focus:'devoir pour demander ou indiquer le chemin',criterion:'Dites « je dois » ou « nous devons » pour demander le chemin. Pour guider une personne, dites « tu dois » ou « vous devez », puis un verbe à l’infinitif.'}
   if (unit==='soins' && revision===2) return {focus:'il y a ou il manque',criterion:'Pour la quantité disponible, dites « il y a ». Pour ce qu’il reste à ajouter, dites « il manque ».'}
   if (unit==='consultation' && revision===2) return {focus:'les questions au cabinet',criterion:'Pour changer un rendez-vous, demandez un jour, une heure ou un service. Voici une demande polie. « Pouvez-vous avancer ma visite ? »'}

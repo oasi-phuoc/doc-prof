@@ -208,9 +208,9 @@
 
 | Sous-thème | Vocabulaire · départ | Vocabulaire · banque entière | Grammaire · objectif et transformations |
 | --- | --- | --- | --- |
-| Prendre le bon bus | 15 mots<br>**19** · sauf V31, V32, V51 | 15 mots<br>**19** · sauf V31, V32, V51 | Conjuguer aller au présent · 50 situations<br>G11 · Il • aller au bureau de poste acheter des timbres (**Mettez « aller » au présent.**) → Il va au bureau de poste acheter des timbres.<br>G12 · Nous • aller à la salle de sport faire du vélo (**Mettez « aller » au présent.**) → Nous allons à la salle de sport faire du vélo. |
+| Prendre le bon bus | 15 mots<br>**19** · sauf V31, V32, V51 | 15 mots<br>**19** · sauf V31, V32, V51 | Conjuguer aller au présent · 50 situations<br>G11 · Elles (aller) au parc pour voir les fleurs. (**Remplacez aller par la forme du présent.**) → Elles vont au parc pour voir les fleurs.<br>G12 · Tu (aller) à la gare avec une grande valise. (**Remplacez aller par la forme du présent.**) → Tu vas à la gare avec une grande valise. |
 | Indiquer un chemin à pied | 15 mots<br>**19** · sauf V31, V32, V51 | 15 mots<br>**19** · sauf V31, V32, V51 | Adapter l’impératif pour guider · 50 situations<br>G11 · Entrez dans la cour de l’école ! (**Donnez la consigne à votre ami.**) → Entre dans la cour de l’école !<br>G12 · Attends devant la poste ! (**Donnez la consigne aux visiteurs.**) → Attendez devant la poste ! |
-| Les lieux en ville | 15 mots<br>**19** · sauf V31, V32, V51 | 15 mots<br>**19** · sauf V31, V32, V51 | Choisir au ou à la · 50 situations<br>G11 · Acheter des timbres • le bureau de poste (**Indiquez la destination avec aller.**) → Pour acheter des timbres, on va au bureau de poste.<br>G12 · Faire du vélo • la salle de sport (**Indiquez la destination avec aller.**) → Pour faire du vélo, nous allons à la salle de sport. |
+| Les lieux en ville | 15 mots<br>**19** · sauf V31, V32, V51 | 15 mots<br>**19** · sauf V31, V32, V51 | Choisir au ou à la · 50 situations<br>G11 · Les garçons vont • le salon de coiffure • changer de coupe (**Reliez la démarche au lieu avec à.**) → Les garçons vont au salon de coiffure pour changer de coupe.<br>G12 · Nous allons • la papeterie • trouver du papier de couleur (**Reliez la démarche au lieu avec à.**) → Nous allons à la papeterie pour trouver du papier de couleur. |
 
 ## A1.19
 

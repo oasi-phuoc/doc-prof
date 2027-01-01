@@ -10,6 +10,18 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  'a1-l15':{
+    4:['Prendre le bon bus','Qui va à cette destination ? Choisissez la forme du verbe aller qui correspond au sujet.'],
+    7:['Décrire les trajets des voyageurs','Conjuguez aller au présent. Regardez la personne ou le moyen de transport au début de la phrase.'],
+    8:['Vérifier les annonces du réseau','Corrigez le verbe en gras et recopiez l’annonce. Gardez la destination indiquée.'],
+    16:['Renseigner un voyageur à l’arrêt','Complétez chaque trajet avec aller au présent sans modèle. Lisez les annonces à deux.'],
+  },
+  lieuxVille:{
+    4:['Choisir un lieu en ville','Observez le lieu et son article. Choisissez les mots qui relient aller au nom du lieu.'],
+    7:['Organiser des démarches','Complétez avec au, à la, à l’ ou aux. Aidez-vous du nom à côté de chaque image.'],
+    8:['Corriger le programme de la visite','Le groupe en gras ne va pas avec le lieu. Corrigez-le et recopiez la phrase complète.'],
+    16:['Expliquer où on va et pourquoi','Retrouvez sans liste le groupe qui précède le lieu. Présentez ensuite les démarches à deux.'],
+  },
   blessures:{
     4:['Qui est tombé ?','Repérez la personne ou le groupe. Choisissez la forme de tomber qui convient au récit.'],
     7:['Raconter une chute','Complétez avec tomber au passé composé. Pensez à accorder le participe passé.'],

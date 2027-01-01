@@ -481,16 +481,24 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| Prendre le bon bus | Conjuguer aller au présent | Aller s’accorde avec la personne qui se déplace. | Action • aller au centre de langues passer le test. Que dis-tu avec « vous » ?<br>→ Vous allez au centre de langues passer le test. |
+| Prendre le bon bus | Conjuguer aller au présent | Aller s’accorde avec la personne qui se déplace. | Ligne internationale • Le tram (aller) à la frontière par la grande avenue. Comment annoncer la destination ?<br>→ Le tram va à la frontière par la grande avenue. |
 | Indiquer un chemin à pied | Adapter l’impératif pour guider | La consigne commence par un impératif adapté au destinataire. | Le chemin est réservé aux piétons. Marcher sur le chemin piéton. Que dites-vous à votre ami ?<br>→ Marche sur le chemin piéton ! |
-| Les lieux en ville | Choisir au ou à la | Le genre du lieu détermine au ou à la. | Passer le test • le centre de langues. Comment préciser le lieu avec « tu vas » ?<br>→ Pour passer le test, tu vas au centre de langues. |
+| Les lieux en ville | Choisir au ou à la | Pour aller en ville, dites « au marché », « à la poste », « à l’épicerie » ou « aux boutiques du musée ». | Vous allez • la librairie • choisir une carte de la Suisse. Où et pourquoi se déplacer ?<br>→ Vous allez à la librairie pour choisir une carte de la Suisse. |
 
 | Sous-thème | Activité spécifique | Consigne imprimée |
 | --- | --- | --- |
+| Prendre le bon bus | G04 · Prendre le bon bus | Qui va à cette destination ? Choisissez la forme du verbe aller qui correspond au sujet. |
+| Prendre le bon bus | G07 · Décrire les trajets des voyageurs | Conjuguez aller au présent. Regardez la personne ou le moyen de transport au début de la phrase. |
+| Prendre le bon bus | G08 · Vérifier les annonces du réseau | Corrigez le verbe en gras et recopiez l’annonce. Gardez la destination indiquée. |
+| Prendre le bon bus | G16 · Renseigner un voyageur à l’arrêt | Complétez chaque trajet avec aller au présent sans modèle. Lisez les annonces à deux. |
 | Indiquer un chemin à pied | G04 · Guider un ami ou des visiteurs | Suivez le trajet et choisissez le verbe selon la personne indiquée. |
 | Indiquer un chemin à pied | G07 · Indiquer le chemin à pied | Écrivez le verbe à l’impératif. Faites attention à tu et vous. |
 | Indiquer un chemin à pied | G08 · Corriger les indications de trajet | Changez le verbe en gras pour parler à la bonne personne. Réécrivez la consigne. |
 | Indiquer un chemin à pied | G16 · Orienter les passants sans modèle | Observez le repère et complétez chaque indication à l’impératif. |
+| Les lieux en ville | G04 · Choisir un lieu en ville | Observez le lieu et son article. Choisissez les mots qui relient aller au nom du lieu. |
+| Les lieux en ville | G07 · Organiser des démarches | Complétez avec au, à la, à l’ ou aux. Aidez-vous du nom à côté de chaque image. |
+| Les lieux en ville | G08 · Corriger le programme de la visite | Le groupe en gras ne va pas avec le lieu. Corrigez-le et recopiez la phrase complète. |
+| Les lieux en ville | G16 · Expliquer où on va et pourquoi | Retrouvez sans liste le groupe qui précède le lieu. Présentez ensuite les démarches à deux. |
 
 ### [A1.19 · Tu vas où ?](exercices-a1-par-sous-theme.md#a119)
 

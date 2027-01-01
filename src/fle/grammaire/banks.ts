@@ -1,3 +1,4 @@
+import { busEtVille } from './a1/villeBus'
 import { temoignages } from './a1/temoignages'
 import { pharmacie } from './a1/pharmacie'
 import { cabinet } from './a1/cabinet'
@@ -59,7 +60,7 @@ const banks = [
 // enregistrée. Seul un nouveau tirage adopte la révision courante.
 const originalBanks = new Map(banks.map(bank => [bank.unit, bank]))
 export const situationBanks = new Map(originalBanks)
-for (const current of [caractere, mois, lieuxCulturels, relatives, etatCivil, visage, saisons, jours, horaires, portraitsPhysiques, meteo, cadeaux, matieres, trouves, teintes, essayage, tenues, carte, boissons, marche, recette, sandwichs, viennoiseries, patisseries, soignants, centres, vol, formalites, valises, pratiqueSportive, ...consignes, ...ordres, ...depannage, ...adresses, ...bureau, ...attitudes, ...ecole, ...travailScolaire, ...tempsEtRepas, ...matinees, ...invitationsEtBuffet, reperes, gestes, ...cabinet, ...pharmacie, ...temoignages, ...a2Banks]) situationBanks.set(current.unit,current)
+for (const current of [caractere, mois, lieuxCulturels, relatives, etatCivil, visage, saisons, jours, horaires, portraitsPhysiques, meteo, cadeaux, matieres, trouves, teintes, essayage, tenues, carte, boissons, marche, recette, sandwichs, viennoiseries, patisseries, soignants, centres, vol, formalites, valises, pratiqueSportive, ...consignes, ...ordres, ...depannage, ...adresses, ...bureau, ...attitudes, ...ecole, ...travailScolaire, ...tempsEtRepas, ...matinees, ...invitationsEtBuffet, reperes, gestes, ...cabinet, ...pharmacie, ...temoignages, ...busEtVille, ...a2Banks]) situationBanks.set(current.unit,current)
 
 // Les fiches mémorisent des positions, jamais migrées entre deux banques.
 const secondBanks = new Map(situationBanks)
