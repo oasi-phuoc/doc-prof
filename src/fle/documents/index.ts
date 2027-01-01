@@ -74,6 +74,7 @@ import { autocar } from './lectures/autocar'
 import { vols } from './lectures/a1-l17'
 import { bagages } from './lectures/bagages'
 import { formalites } from './lectures/formalites'
+import { hotels } from './lectures/a1-l18'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -207,6 +208,7 @@ const supplements:Record<string,Support[]> = {
   'a1-l17': vols,
   bagages,
   formalites,
+  'a1-l18': hotels,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)
