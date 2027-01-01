@@ -79,6 +79,7 @@ import { pension } from './lectures/pension'
 import { chambre } from './lectures/chambre'
 import { paysages } from './lectures/paysages'
 import { meteo } from './lectures/meteo'
+import { sport } from './lectures/a1-l19'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -217,6 +218,7 @@ const supplements:Record<string,Support[]> = {
   chambre,
   paysages,
   meteo,
+  'a1-l19': sport,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)

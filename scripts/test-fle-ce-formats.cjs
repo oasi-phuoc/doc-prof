@@ -74,8 +74,10 @@ const firstIndex = {
   chambre:38,
   paysages:38,
   meteo:38,
+  'a1-l19':44,
 }
 const topics = {
+  'a1-l19':/vélo|tennis|sport|piscine|nager|natation|football|foot\b|randonnée|patin|glace|course|ballon|yoga|judo|escalade|ping-pong|badminton|balade|piste|club|raquette/iu,
   meteo:/pluie|pleuv|pleut|neig|vent|froid|givre|gel|grêl|nuage|orage|averse|chaleur|soleil|temps|couvert|température|degrés|chaud|météo|brouillard|tonnerre/iu,
   paysages:/lac|montagne|rivière|glac|sentier|chemin|forêt|bois|paysage|vallée|colline|cascade|étang|marais|prairie|sommet|ruisseau|vignes|Rhin|pâturage/iu,
   chambre:/chambre|dortoir|lit|fauteuil|bureau|lampe|oreiller|tiroir|miroir|armoire|couverture|rideau|matelas|table de nuit/iu,
