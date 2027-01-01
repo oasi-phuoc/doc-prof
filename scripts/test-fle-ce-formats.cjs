@@ -90,8 +90,12 @@ const firstIndex = {
   'a2-l03':38,
   'visiteA2':38,
   'demenagementA2':38,
+  'a2-l04':41,
+  'sejourA2':41,
 }
 const topics = {
+  'sejourA2':/séjour|permis|renouvel|passeport|photo|attestation|convocation|guichet|photocop|enveloppe|titre|visa|signature|rappel|dossier|preuve d’envoi/iu,
+  'a2-l04':/commune|mairie|guichet|arrivée|adresse|habitants|formulaire|domicile|dossier|attestation|accueil|passeport|carte|photocopie|documents|papier|signature|convocation|contrôle|habiter|bureau|déménag|lettre|bail|enveloppe|emména/iu,
   'demenagementA2':/déménag|transport|carton|canapé|armoire|escalier|ascenseur|camion|miroir|commode|lit|tabouret|clé|table|fauteuil|chaise|emball|chargement|chariot|caisse|meuble|emménag/iu,
   'visiteA2':/logement|appartement|salon|cuisine|chambre|fenêtre|cave|garage|volet|escalier|immeuble|balcon|placard|plan(ch| )|radiateur|terrasse|clôture|portail|serrure|jardin|visite|pièce|maison|prise|régie|studio|porte/iu,
   'a2-l03':/logement|studio|chambre|maison|appartement|loyer|charges|locat|formulaire|dossier|annonce|immeuble|régie|bail|gérance|visite|attestation|signature|propriétaire|lou[eé]|candidat/iu,

@@ -95,6 +95,8 @@ import { lecturesLocationautoa2 } from './lectures/locationAutoA2'
 import { lecturesA2l03 } from './lectures/a2-l03'
 import { lecturesVisitea2 } from './lectures/visiteA2'
 import { lecturesDemenagementa2 } from './lectures/demenagementA2'
+import { lecturesA2l04 } from './lectures/a2-l04'
+import { lecturesSejoura2 } from './lectures/sejourA2'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -249,6 +251,8 @@ const supplements:Record<string,Support[]> = {
   'a2-l03': lecturesA2l03,
   'visiteA2': lecturesVisitea2,
   'demenagementA2': lecturesDemenagementa2,
+  'a2-l04': lecturesA2l04,
+  'sejourA2': lecturesSejoura2,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)
