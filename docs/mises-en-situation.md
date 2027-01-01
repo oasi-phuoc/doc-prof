@@ -346,7 +346,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
 | 1. Essayer un vêtement | Demander poliment avec vouloir | Retourner un article | Disponible |
-| | | Demander deux tailles à essayer en cabine | Texte prêt |
+| | | Demander deux tailles à essayer en cabine | Disponible |
 | | | Obtenir une retouche pour un pantalon trop long | Texte prêt |
 | | | Vérifier devant le miroir si la veste convient | Texte prêt |
 | | | Faire réserver une taille indisponible | Texte prêt |

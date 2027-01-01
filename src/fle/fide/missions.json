@@ -1074,7 +1074,12 @@
       "transferAlt": "À la bibliothèque, une collègue montre l’espace des enfants à un homme qui porte des livres."}
   ],
   "a1-l10": [
-    {"id": "atelier-a1-l10-2", "title": "Demander deux tailles à essayer en cabine", "question": "Quelles tailles voulez-vous essayer ?", "answer": "Le 38 et le 40", "alternative": "Le 36 et le 38", "detail": "La cabine est libre"},
+    {"id": "atelier-a1-l10-2", "title": "Demander deux tailles à essayer en cabine", "question": "Quelles tailles voulez-vous essayer ?", "answer": "Le 38 et le 40", "alternative": "Le 36 et le 38", "detail": "La cabine est libre",
+      "speakers": ["Lina","Paul"],
+      "exchange": ["Bonjour, je peux prendre deux robes dans la cabine ?","Bien sûr. Quelles tailles voulez-vous essayer ?","Le 38 et le 40. C’est la même robe, en vert.","Le 36 et le 38, c’est bien ça ?","Non, le trente-huit et la taille au-dessus.","D’accord. La cabine est libre, derrière le rideau rouge.","Merci. Après, où est-ce que je laisse la robe qui ne va pas ?","Donnez-la-moi sur son cintre. Je vais la ranger."],
+      "scenes": ["Lina compare deux robes vertes.","Paul montre à Lina la cabine libre.","Lina essaie une robe dans la cabine.","Lina apporte la robe choisie à la caisse."],
+      "firstClue": "Lina regarde deux robes sur des cintres.",
+      "transferAlt": "Un client avec une basket demande une autre pointure à la vendeuse."},
     {"id": "atelier-a1-l10-3", "title": "Obtenir une retouche pour un pantalon trop long", "question": "De combien faut-il raccourcir le pantalon ?", "answer": "De trois centimètres", "alternative": "De cinq centimètres", "detail": "Il touche le sol"},
     {"id": "atelier-a1-l10-4", "title": "Vérifier devant le miroir si la veste convient", "question": "Comment va cette veste ?", "answer": "Les manches sont trop courtes", "alternative": "Elle est trop large", "detail": "On voit mes poignets"},
     {"id": "atelier-a1-l10-5", "title": "Faire réserver une taille indisponible", "question": "Quelle taille faut-il réserver ?", "answer": "La taille M", "alternative": "La taille L", "detail": "Elle revient jeudi"}

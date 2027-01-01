@@ -221,6 +221,7 @@ const scenes:[code:number,id:string,step:number,group:string][]=[
   [612,'atelier-entreprise-3',2,'colis'],
   [613,'atelier-entreprise-4',1,'tenue-stage'],
   [614,'atelier-entreprise-5',1,'nouveau-service'],
+  [615,'atelier-a1-l10-2',2,'cabine-essayage'],
 ]
 
 export const missionScenes=scenes.flatMap(([code,id,step,group])=>{
