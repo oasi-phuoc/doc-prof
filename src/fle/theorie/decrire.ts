@@ -21,8 +21,8 @@ export const decrire:Record<string,Notion>={
   },
   portrait:{
     id:'accord-physique',title:'La description physique et l’accord des adjectifs',
-    image:'/lib/images/grammaire/fle/lexique/boucle',alt:'Des cheveux bruns et bouclés.',
-    scene:['Comment est Léa ?','Elle [est grande].','Elle [a les cheveux bouclés] et les yeux verts.'],
+    image:'/lib/images/grammaire/fle/lexique/modele-12',alt:'Sarah, cheveux longs et blonds, yeux verts.',
+    scene:['Comment est Sarah ?','Elle [est grande].','Elle [a les cheveux longs].','Elle [a les yeux verts].'],
     rule:'[Être + adjectif] décrit la personne. Avec [avoir + nom + adjectif], je décris ses cheveux ou ses yeux.',
     head:['Je décris la personne','Je décris ses cheveux ou ses yeux'],
     rows:[
@@ -32,8 +32,8 @@ export const decrire:Record<string,Notion>={
       ['Elles sont [petites].','Elles ont les yeux [verts].'],
     ],
     change:'Je cherche le mot qui donne l’accord',why:'Au féminin, j’ajoute souvent un e. Au pluriel, j’ajoute souvent un s.',
-    pairs:[['Il est blond.','Elle est blond[e].'],['Elle est mince.','Elles sont mince[s].'],['Un cheveu brun','Des cheveux brun[s]']],
-    remember:'[Les cheveux] et [les yeux] sont masculins pluriels, même pour une fille. Léa a les cheveux [longs].',
+    pairs:[['Il est grand.','Elle est grand[e].'],['Elle est grande.','Elles sont grande[s].'],['Il a les cheveux longs.','Elle a les cheveux longs.']],
+    remember:'[Les cheveux] et [les yeux] sont masculins pluriels, même pour une femme. Sarah a les yeux [verts].',
   },
   caractere:{
     id:'accord-caractere',title:'Le caractère et l’accord des adjectifs',

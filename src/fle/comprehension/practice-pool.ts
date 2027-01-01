@@ -1,3 +1,4 @@
+import { pratiquePortrait } from '../grammaire/a1/atelierPortrait'
 import { pratiqueLieu } from '../grammaire/a1/atelierLieux'
 import { clockPractice } from '../vocabulaire/cadrans'
 import { familyPractice } from '../grammaire/relations'
@@ -52,6 +53,7 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
     if(id===4||id===17)return identityGaps(id,draw,count).pool
     if(!id)return identityChoices(draw,count).pool
   }
+  if(unit==='portrait' && id>=111 && id<=117) return pratiquePortrait(id,draw,count,options.grammarOffset).pool
   if(unit==='descriptionLieu' && id>=101 && id<=106) return pratiqueLieu(id,draw,count,options.grammarOffset).pool
   const notion=options.grammarNotion && notionFor(unit,options.grammarNotion)
   const bank=notion ? familyTrainingBank(notion[0],id) : options.grammarRevision && situationBank(unit,options.grammarRevision)

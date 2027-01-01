@@ -139,7 +139,7 @@ function review(item,unit,topic,objectives) {
     const target=grammarTarget(bank.unit,bank.revision)
     if(!code)return situation(bank,three,'La fiche associe choix, transformation et production. '+(target?.criterion ?? 'Vérifier les trois corrigés.'))
     const current=etape(unit,code)
-    if(current) return note('parcours/'+unit,current[0],current[4],current[3],current[1])
+    if(current) return note('parcours/'+unit+(unit==='portrait' ? code===114?'/legendes':[111,117].includes(code)?'/photos':'/accords' : ''),current[0],current[4],current[3],current[1])
     const [stage,title]=actions.get(code)
     const atelier=atelierGrammaire(unit,code,bank.revision)
     if (atelier) return situation(bank,stage+' · '+atelier[1],verdicts[code]+' '+target.criterion)
