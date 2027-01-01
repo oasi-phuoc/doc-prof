@@ -1048,7 +1048,12 @@
       "scenes": ["Awa demande son chemin à l’accueil.","Marc indique la porte de l’atelier à Awa.","Awa repère le responsable près de la fenêtre.","Awa salue son responsable."],
       "firstClue": "Awa porte encore son sac.",
       "transferAlt": "À l’entrée d’un hôtel, une stagiaire demande à la réception où trouver la responsable."},
-    {"id": "atelier-entreprise-2", "title": "Annoncer les étapes d’une visite de l’entreprise", "question": "Quelle est la dernière étape de la visite ?", "answer": "Le dépôt", "alternative": "Le bureau", "detail": "On rend les casques à la fin"},
+    {"id": "atelier-entreprise-2", "title": "Annoncer les étapes d’une visite de l’entreprise", "question": "Quelle est la dernière étape de la visite ?", "answer": "Le dépôt", "alternative": "Le bureau", "detail": "On rend les casques à la fin",
+      "speakers": ["Elsa","Hugo"],
+      "exchange": ["Bonjour, je viens pour la visite. On commence ici ?","Oui. Le bureau est notre première étape.","Et ensuite, on va où ?","Dans l’atelier. Mettez votre casque bleu avant d’entrer.","D’accord. Quelle est la dernière étape de la visite ?","Le dépôt. Là, je vous montre les cartons prêts à partir.","Je garde mon casque pour le dépôt ?","Oui. On rend les casques à la fin, près de la sortie."],
+      "scenes": ["Hugo accueille Elsa dans le bureau.","Hugo montre une machine à Elsa dans l’atelier.","Ils arrivent au dépôt, entre les rangées de cartons.","Elsa rend son casque à Hugo près de la sortie."],
+      "firstClue": "Dans le bureau, les deux casques sont encore sur la table.",
+      "transferAlt": "À la bibliothèque, une employée montre le chemin de la salle de lecture à un nouveau lecteur."},
     {"id": "atelier-entreprise-3", "title": "Orienter un colis vers le bon service", "question": "À quel service va le colis ?", "answer": "À la comptabilité", "alternative": "À la sécurité", "detail": "Il contient des dossiers"},
     {"id": "atelier-entreprise-4", "title": "Préparer sa première journée avec le responsable", "question": "Que faut-il apporter le premier jour ?", "answer": "Des chaussures fermées", "alternative": "Des sandales", "detail": "On visite l’atelier"},
     {"id": "atelier-entreprise-5", "title": "Informer l’équipe d’un changement de poste", "question": "Où travaille Ana dès lundi ?", "answer": "À la vente", "alternative": "Au secrétariat", "detail": "Elle change de service"}

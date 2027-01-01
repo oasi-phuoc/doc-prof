@@ -136,4 +136,138 @@ export const entreprise: Partial<Record<MissionId,Atelier>> = {
     ],
     follow:'Jouez à deux l’arrivée à l’hôtel. Inversez les rôles.'
   },
+  'atelier-entreprise-2':{
+    start:'Elsa visite une entreprise avec Hugo. Une collègue arrive plus tard. Elsa veut lui annoncer les étapes de la visite et lui dire où rendre son casque.',
+    goals:[
+      'Je peux demander le programme.',
+      'Je peux nommer trois lieux de travail.',
+      'Je peux annoncer les étapes dans l’ordre.',
+      'Je peux dire où rendre le casque.'
+    ],
+    priority:'Je veux expliquer le parcours à ma collègue pour qu’elle puisse nous rejoindre.',
+    titles:{
+      listening:'Je repère les arrêts de la visite',
+      read:'Je consulte le programme du groupe',
+      dialogue:'J’annonce la suite de la visite',
+      writing:'Je préviens ma collègue'
+    },
+    lexicon:[
+      ['le bureau','grammaire/fle/parcours/a2-mot-bureau','On peut y poser un ordinateur et des dossiers.'],
+      ['le carton','grammaire/fle/parcours/a2-mot-carton','On y met les objets à envoyer.'],
+      ['la sortie','vocabulaire/ville/sortie','Cette porte permet de quitter le bâtiment.'],
+      ['le casque','vocabulaire/outils/casque-de-chantier','On le met sur la tête avant la visite de l’atelier.']
+    ],
+    listen:{
+      scene:1,
+      questions:[
+        ['Dans quelle pièce commence la visite ?','Dans le bureau.'],
+        ['Où va le groupe juste après le bureau ?','Dans l’atelier.'],
+        ['Que faut-il mettre avant d’entrer dans l’atelier ?','Un casque bleu.'],
+        ['Que montre Hugo au dépôt ?','Les cartons prêts à partir.'],
+        ['Où faut-il rendre les casques ?','Près de la sortie.']
+      ],
+      sounds:[
+        ['la visite / la liste','la visite'],
+        ['votre sac bleu / votre casque bleu','votre casque bleu'],
+        ['les cartons / les cartes','les cartons']
+      ]
+    },
+    document:{
+      title:'Groupe du matin · Visite avec Hugo',
+      text:'À 9 h, accueil dans le bureau. À 9 h 15, visite de l’atelier. À 9 h 40, découverte du dépôt. Fin à 10 h. Vous arrivez en retard ? Attendez Hugo dans le bureau. Ne rejoignez pas le groupe sans lui.',
+      questions:[
+        ['À quelle heure commence la visite du matin ?','À 9 h.'],
+        ['Quel lieu découvre-t-on à 9 h 15 ?','L’atelier.'],
+        ['À quelle heure passe-t-on au dépôt ?','À 9 h 40.'],
+        ['Quand la visite se termine-t-elle ?','À 10 h.']
+      ],
+      decision:['Vous arrivez à 9 h 20. Le groupe est déjà parti. Où attendez-vous Hugo ?','Je l’attends dans le bureau.']
+    },
+    languageTitle:'Je présente les étapes',
+    language:{
+      title:'D’abord, ensuite, enfin',
+      rule:'D’abord annonce le début. Ensuite indique ce qui vient après. Enfin annonce la dernière étape. D’abord, on entre. Ensuite, on visite. Enfin, on sort.',
+      practice:[
+        ['…, on commence dans le bureau. (D’abord / Enfin)','D’abord, on commence dans le bureau.'],
+        ['…, on passe à l’atelier avant le dépôt. (Enfin / Ensuite)','Ensuite, on passe à l’atelier avant le dépôt.'],
+        ['…, on termine au dépôt. (Enfin / D’abord)','Enfin, on termine au dépôt.'],
+        ['…, on met le casque. Ensuite, on entre. (Enfin / D’abord)','D’abord, on met le casque.']
+      ],
+      change:['La visite se termine à la sortie. Commencez par « Enfin, on… ».','Enfin, on termine la visite à la sortie.'],
+      speak:['Présentez la première étape et la dernière.','D’abord, on visite le bureau. Enfin, on va au dépôt.'],
+      tip:'Comptez les étapes sur vos doigts pour les annoncer dans l’ordre.'
+    },
+    writing:{
+      draft:['Lina, on commence au dépôt. On finit dans le bureau. Elsa','Lina, on commence dans le bureau. On finit au dépôt. Elsa'],
+      fields:[
+        ['Première étape','Bureau'],
+        ['Deuxième étape','Atelier'],
+        ['Dernière étape','Dépôt'],
+        ['Retour du casque','Près de la sortie']
+      ],
+      taskTitle:'Le programme pour Lina',
+      task:['Vous êtes Elsa. Votre collègue Lina est en retard. Envoyez-lui un message. Présentez les trois étapes dans l’ordre. Dites où attendre Hugo et où rendre le casque.','Salut Lina ! D’abord, on visite le bureau. Ensuite, on passe à l’atelier. Enfin, on va au dépôt. Attends Hugo dans le bureau. On rend le casque près de la sortie. Elsa'],
+      review:'Lina connaît-elle l’ordre de la visite et les deux consignes ?'
+    },
+    dialogueFirst:true,
+    dialogue:{
+      speakers:['Elsa','Hugo'],
+      order:[3,1,4,2],
+      lines:[
+        'On commence par le bureau ?',
+        'Oui, puis on passe à l’atelier.',
+        'Et après l’atelier, on termine où ?',
+        'Au dépôt, avec les cartons.'
+      ],
+      change:['Le dépôt est fermé. Annoncez une fin de visite à l’atelier.','Le dépôt est fermé. On termine à l’atelier.']
+    },
+    forms:[
+      ['Demandez le point de départ.','Où commence la visite ?'],
+      ['Annoncez la deuxième étape.','Ensuite, on passe à l’atelier.'],
+      ['Vérifiez la dernière étape.','On termine bien au dépôt ?'],
+      ['Expliquez quand rendre les casques.','On les rend à la fin de la visite.']
+    ],
+    help:'On commence par… · Et après ? · Ensuite… · On termine…',
+    partner:'Je peux laisser le casque à l’atelier ?',
+    reply:'Non, gardez-le pour le dépôt. Rendez-le près de la sortie.',
+    cards:['Elsa','Hugo','Observation'],
+    roles:[
+      'Vous êtes Elsa. Demandez les étapes de la visite à Hugo. Demandez quand mettre et rendre le casque. Répétez le parcours pour vérifier.',
+      'Vous êtes Hugo. Annoncez le bureau, puis l’atelier et enfin le dépôt. Faites mettre le casque avant l’atelier. Expliquez où le rendre à la fin.'
+    ],
+    observation:'Elsa annonce-t-elle les trois lieux dans l’ordre et le moment de rendre le casque ?',
+    success:'Par où commence-t-on ? — Ici, dans le bureau. Mettez votre casque avant l’atelier. — Donc le bureau, puis l’atelier. Et après ? — Le dépôt. — Quand est-ce que je rends le casque ? — À la fin, près de la sortie.',
+    twistFor:'B',
+    twist:'Le dépôt ferme plus tôt. Après le bureau, annoncez le dépôt puis l’atelier. Faites mettre le casque dès la sortie du bureau.',
+    outcome:'On change le programme. Mettez le casque maintenant. On va au dépôt, puis à l’atelier.',
+    events:[
+      'Ordre modifié',
+      {label:'Collègue en retard',twistFor:'A',twist:'Lina arrive à 9 h 25. Demandez où elle doit vous attendre.',outcome:'Lina est en retard. Où doit-elle nous attendre ?'},
+      {label:'Sortie fermée',twistFor:'B',twist:'La sortie habituelle est fermée. Annoncez un retour des casques dans le bureau.',outcome:'La sortie est fermée. Rendez vos casques dans le bureau.'}
+    ],
+    transfer:['À la bibliothèque, vous accueillez un lecteur. Annoncez le parcours de la visite dans cet ordre. Accueil, livres, salle de lecture.','Bienvenue ! D’abord, on passe à l’accueil. Ensuite, je vous montre les livres. Enfin, on va dans la salle de lecture.'],
+    field:'Choisissez trois lieux accessibles dans votre école.',
+    fieldQuestion:'Dans quel ordre les montrez-vous à un nouveau groupe ?',
+    guide:{
+      first:'Repérer trois lieux et une consigne.',
+      second:'Annoncer le parcours à une autre personne.',
+      spot:'Suivre les casques du bureau à la sortie.',
+      hear:'Identifier ce qui vient après l’atelier.',
+      read:'Comparer l’heure d’arrivée et le programme.',
+      teach:'Associer chaque étape à un doigt.',
+      check:'Vérifier le parcours et le lieu d’attente.',
+      props:'Trois étiquettes de lieux et un casque.',
+      support:'Montrer une image à chaque étape.',
+      game:'Faire répéter le parcours par la visiteuse.',
+      challenge:'Inverser les deux derniers arrêts.',
+      result:'Le groupe sait où aller et quand rendre le casque.'
+    },
+    criteria:[
+      'Demande le parcours.',
+      'Annonce les lieux dans l’ordre.',
+      'Vérifie le port du casque.',
+      'Indique le point de retour.'
+    ],
+    follow:'Changez de guide et présentez la bibliothèque.'
+  },
 }
