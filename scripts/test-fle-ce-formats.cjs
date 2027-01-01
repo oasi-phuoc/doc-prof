@@ -125,8 +125,12 @@ const firstIndex = {
   'pauseA2':34,
   'a2-l19':34,
   'orientationA2':39,
+  'a2-l20':39,
+  'boulangerieA2':39,
 }
 const topics = {
+  'boulangerieA2':/boulanger|fournil|croissant|baguette|pain|pâtiss|farine|viennoiserie|gâteau|brioche/iu,
+  'a2-l20':/formation|cours|inscri|inscription|soir|aide|diplôme|atelier|facture/iu,
   'orientationA2':/métier|stage|formation|emploi|diplôme|orientation|apprenti|profession|travail|candidature/iu,
   'a2-l19':/calme|répét|répèt|présent|exposé|entretien|tranquille|bibliothèque|parler|silence|bureau/iu,
   'pauseA2':/pause|parl|parole|calme|concentr|répét|exposé|oral|voix|présentation|silence|phrase|réunion/iu,
