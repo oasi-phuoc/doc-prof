@@ -1,0 +1,14 @@
+.fle-dossier table.fle-genre-nombre {
+  width:100%; height:auto; flex:none; table-layout:fixed; border-collapse:collapse;
+}
+.fle-dossier .fle-genre-nombre thead {
+  color:var(--fle-ink); background:color-mix(in srgb,var(--fle-ink) 13%,white);
+  print-color-adjust:exact;
+}
+.fle-dossier .fle-genre-nombre :is(th,td) { text-align:center; padding:1.7mm .6mm; }
+.fle-dossier .fle-genre-nombre th:first-child { width:36%; text-align:left; padding-left:2mm; }
+.fle-dossier .fle-genre-nombre th[scope="row"] { font-weight:400; overflow-wrap:anywhere; }
+.fle-dossier .fle-genre-nombre :is(th,td):nth-child(4) {
+  border-left:.3mm solid color-mix(in srgb,var(--fle-ink) 35%,white);
+}
+.fle-dossier .fle-genre-nombre tr { break-inside:avoid; }

@@ -1,3 +1,7 @@
+import { GenreNombre } from '../entrainement/GenreNombre'
+import { nounInstruction } from '../entrainement/genre-nombre'
+import { Consigne } from '../entrainement/Consigne'
+import { b1NounPractice } from './genre-nombre'
 import type { FleActivity } from '../catalog'
 import { WordCards } from '../dossier/WordCards'
 import { cards } from '../dossier/a2/model'
@@ -58,6 +62,12 @@ export function LessonPage({ activity, correction, draw, batch,practice, support
         {expressions.map(([term, meaning]) => <p className="fd-note" key={term}><b>{term}</b><br/>{meaning}</p>)}
         <p><b>Choisissez</b> une image. <b>Utilisez</b> une expression pour parler de cette image.</p>
       </>
+      case 'genre-nombre': {
+        const bank=b1NounPractice(activity.topic,draw,batch?.total,practice?.initialCount)!
+        const start=batch?.offset??0
+        const rows=bank.select(practice).slice(start,start+(batch?.length??list.length))
+        return <><Consigne text={nounInstruction}/><GenreNombre rows={rows} offset={start} correction={correction}/></>
+      }
       case 'practice': {
         const start=batch?.offset??0
         const end=batch ? start+batch.length : list.length+expressions.length

@@ -1,5 +1,6 @@
+import { nounInstruction, nounValues } from './genre-nombre'
 import { greetingSituations } from '../salutations'
-import { partnerWord } from './famille'
+import { kinshipPairs, kinshipWords, partnerWord } from './famille'
 import { pairs, pairedWith } from './blocs'
 import { createRng, shuffle } from '@/math/rng'
 import type { Step, Word } from '../dossier/parcours'
@@ -25,7 +26,7 @@ export const progression = [
   ['Les noms et les déterminants', [
     [27,'Remplacez l’article défini par un, une ou des.'],
     [28,'Remplacez l’article indéfini par le, la, les ou l’.'],
-    [29,'Cochez la case M ou F pour chaque nom.'],
+    [29,nounInstruction],
     [33,'Écrivez le groupe au pluriel.'],
     [34,'Écrivez le groupe au singulier.'],
   ]],
@@ -62,7 +63,7 @@ export function eligible(c:Card,id:number) {
     case 21: return vowel.test(c.bare)
     case 22: return [...c.bare].some(x=>/\p{L}/u.test(x) && !vowel.test(x))
     case 27: case 28: return !!c.indefinite && !!c.definite
-    case 29: return !!c.gender
+    case 29: return !!nounValues(c)
     case 33: case 34: return !!c.singular && !!c.plural
     case 31: case 32: return !!c.pair
     case 36: case 38: case 49: return !!c.phrase
@@ -87,6 +88,21 @@ function poolFor(cards:Card[],id:number,training:Training) {
   }
   let pool = cards.filter(c=>pair ? pair.every(n=>eligible(c,n)) : eligible(c,id))
   const min = id===7 || id===9 ? 2 : 1
+  // Pour la parenté, chaque sens reprend toutes les paires sélectionnées.
+  // Le tirage change l’ordre sans réserver la moitié des noms à l’autre sens.
+  if ((id===31 || id===32) && cards.every(c=>kinshipWords.has(c.word))) {
+    const selected=new Map(cards.map(c=>[c.word,c]))
+    const source=id===31?'masculine':'feminine'
+    const nouns=[...selected.values()].flatMap(c=>{
+      const names=kinshipPairs.get(c.word)
+      return names && names[source]===c.word && selected.has(names.masculine) && selected.has(names.feminine)
+        ? [{...c,pair:names}] : []
+    })
+    const max=nouns.length
+    const requested=id===32 && ids?.includes(31) ? training.secondQuantity : training.quantity
+    const value=Math.min(max,Math.max(1,Math.round(requested??max)))
+    return {min,max,value,pool:nouns,pair:undefined,start:0}
+  }
   // Ne compter qu’une fois les deux formes d’un même groupe.
   if ([31,32,33,34].includes(id)) {
     if (id===31 || id===32) {

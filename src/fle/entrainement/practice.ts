@@ -1,3 +1,4 @@
+import { nounFields, nounValues } from './genre-nombre'
 import { greetingExamples, greetingSituations } from '../salutations'
 import { series,checkGap,type Field } from '../comprehension/practice'
 import type { Training } from './catalogue'
@@ -20,7 +21,7 @@ export function vocabularyPractice(unit:string,cards:Card[],id:number,training:T
   const rows:ExerciseCard[]=[...active,...full.filter(c=>!active.includes(c))].map((c,index)=>({...c,index}))
   const fields:Record<number,Field[]>={
     3:['Syllabes séparées par /'],17:['Syllabes séparées par /','Mot à écrire'],
-    11:['Définition','Réponse'],29:['Nom',{label:'Genre',choices:['masculin','féminin']}],
+    11:['Définition','Réponse'],29:nounFields,
     27:['Avec un article défini','Avec un article indéfini'],28:['Avec un article indéfini','Avec un article défini'],
     31:['Masculin','Féminin'],32:['Féminin','Masculin'],33:['Singulier','Pluriel'],34:['Pluriel','Singulier'],
     36:['Phrase avec … à compléter','Réponse'],38:['Phrase dans le bon ordre'],40:['Mot proposé','Réponse modèle'],
@@ -31,7 +32,7 @@ export function vocabularyPractice(unit:string,cards:Card[],id:number,training:T
       case 3:return [groups(c).join(' / ')]
       case 17:return [groups(c).join(' / '),c.label]
       case 11:return [definition(c),c.bare]
-      case 29:return [c.bare,c.gender]
+      case 29:return nounValues(c,i)!
       case 27:return [c.definite+c.bare,c.indefinite+c.bare]
       case 28:return [c.indefinite+c.bare,c.definite+c.bare]
       case 31:return [c.pair!.masculine,c.pair!.feminine]

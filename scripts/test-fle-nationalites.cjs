@@ -207,7 +207,7 @@ const pictures=trades.flatMap(t=>t.pictures.map(p=>p.src))
 assert.equal(new Set(pictures).size,30)
 assert.deepEqual(jobCards.map(c=>c.image),trades.map(t=>t.pictures[0].src))
 for(const file of pictures) assert.ok(existsSync(root+'/public'+file),file)
-for(const id of [27,28,29,31,32,33,34]) assert.ok(!careers.menu.items.some(i=>i.id==='vocabulaire-'+id))
+for(const id of [27,28,31,32,33,34]) assert.ok(!careers.menu.items.some(i=>i.id==='vocabulaire-'+id))
 for(const current of [national,careers]){
   const jobs=current===careers
   const {menu,select,render}=current

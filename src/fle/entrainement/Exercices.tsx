@@ -1,3 +1,4 @@
+import { GenreNombre } from './GenreNombre'
 import { agreement,type ExtraCard } from './additional-practice'
 import { Choices } from '../grammaire/Choices'
 import { libelleMot } from '../vocabulaire/articles'
@@ -35,6 +36,7 @@ export function Vocabulary({id, cards, correction, hints, draw,selected,offset=0
   const models = (list:string[]) => <Choices words={list}/>
   const names = rows.map(c => c.label)
   const numbered = (c:Card,i:number) => (i+1) + '. ' + c.label
+  if (id === 29) return <GenreNombre rows={rows} correction={correction} offset={offset}/>
   if (id === 13) {
     const odd = cards[2]
     return <>{models(other.map(c => c.label))}<Line answer={key(odd.label + ' (' + initial(odd) + ')')}>Intrus</Line></>
@@ -103,7 +105,6 @@ export function Vocabulary({id, cards, correction, hints, draw,selected,offset=0
         case 25: prompt = label; answer = label; break
         case 26: case 27: prompt = '_____ ' + bare; answer = (id === 26 ? c.definite : c.indefinite) + bare; break
         case 28: prompt = c.indefinite + bare; answer = c.definite + bare; break
-        case 29: prompt = label; answer = c.gender; break
         case 30: prompt = '_____ ' + bare; answer = c.partitive + bare; break
         case 31: prompt = 'Il est ' + pair!.masculine + '. → Elle est…'; answer = pair!.feminine; break
         case 32: prompt = 'Elle est ' + pair!.feminine + '. → Il est…'; answer = pair!.masculine; break

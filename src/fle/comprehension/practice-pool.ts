@@ -1,3 +1,4 @@
+import { b1NounPractice } from '../b1/genre-nombre'
 import { parcoursA2 } from '../grammaire/a2/parcours'
 import { pratiqueA2 } from '../grammaire/a2/pratique'
 import { pratiqueRencontres } from '../grammaire/a1/rencontres/banque'
@@ -61,6 +62,7 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
     if(face.part==='PE')return writtenPractice(face).pool
     if(face.part==='PO')return oralPractice(face).pool
   }
+  if(face.part==='vocabulaire' && lesson==='B1')return b1NounPractice(unit,draw,count,options.practice?.initialCount)?.pool
   if(face.part==='vocabulaire' && training && lesson!=='B1'){
     const cards=(options.words?.length?options.words:vocabulary(lesson,unit)).map(describe)
     if(!training.sequence)return additionalPractice(unit,cards,id,training,draw,options.practice?.initialCount)?.pool
