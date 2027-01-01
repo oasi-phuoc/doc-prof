@@ -1092,7 +1092,12 @@
       "scenes": ["Maya choisit une veste verte sur un cintre.","Maya tend les bras devant le miroir.","Maya montre son poignet au vendeur.","Maya essaie une veste bleue aux manches plus longues."],
       "firstClue": "Maya regarde une veste verte.",
       "transferAlt": "Un client montre à la vendeuse que le manteau est trop large."},
-    {"id": "atelier-a1-l10-5", "title": "Faire réserver une taille indisponible", "question": "Quelle taille faut-il réserver ?", "answer": "La taille M", "alternative": "La taille L", "detail": "Elle revient jeudi"}
+    {"id": "atelier-a1-l10-5", "title": "Faire réserver une taille indisponible", "question": "Quelle taille faut-il réserver ?", "answer": "La taille M", "alternative": "La taille L", "detail": "Elle revient jeudi",
+      "speakers": ["Claire","Yann"],
+      "exchange": ["Bonjour, il reste des sweats orange ? Je ne trouve pas ma taille.","La taille L est en rayon. Vous voulez l’essayer ?","Non, c’est trop grand. Vous pouvez m’en garder un plus petit ?","Oui. Quelle taille faut-il réserver ?","La taille M, s’il vous plaît. Vous la recevez bientôt ?","Elle revient jeudi. Je le mets de côté à quel nom ?","Au nom de Claire Perrin. Je passerai après le travail.","C’est noté. Le jeudi, on ferme à sept heures du soir."],
+      "scenes": ["Claire regarde l’étiquette d’un sweat orange.","Claire montre au vendeur la place vide sur l’étagère.","Yann note la réservation sur sa tablette.","Claire vient chercher le sweat que Yann a gardé pour elle."],
+      "firstClue": "Claire cherche sa taille.",
+      "transferAlt": "Une cliente avec un sac à dos demande à réserver des chaussures de marche."}
   ],
   "cadeaux": [
     {"id": "atelier-cadeaux-1", "title": "Trouver un cadeau avec un budget limité", "question": "Quel cadeau coûte moins de vingt francs ?", "answer": "Le livre", "alternative": "Le foulard", "detail": "Le livre coûte quinze francs"},

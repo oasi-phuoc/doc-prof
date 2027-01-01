@@ -349,7 +349,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Demander deux tailles à essayer en cabine | Disponible |
 | | | Obtenir une retouche pour un pantalon trop long | Disponible |
 | | | Vérifier devant le miroir si la veste convient | Disponible |
-| | | Faire réserver une taille indisponible | Texte prêt |
+| | | Faire réserver une taille indisponible | Disponible |
 | 2. Choisir un cadeau | Accorder coûter avec le cadeau | Trouver un cadeau avec un budget limité | Texte prêt |
 | | | Réunir les contributions pour un cadeau commun | Texte prêt |
 | | | Choisir entre un objet et une sortie | Texte prêt |

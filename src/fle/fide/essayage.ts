@@ -404,4 +404,138 @@ export const essayage: Partial<Record<MissionId,Atelier>> = {
     ],
     follow:'Changez de rôles pour choisir un manteau.'
   },
+  'atelier-a1-l10-5':{
+    start:'Claire cherche un sweat orange. Il reste une place vide sur l’étagère. Elle demande de l’aide à Yann, le vendeur.',
+    goals:[
+      'Je peux indiquer ma taille.',
+      'Je peux faire réserver un vêtement.',
+      'Je peux donner mon nom.',
+      'Je peux convenir d’un jour de retrait.'
+    ],
+    priority:'Je veux être sûre de trouver le sweat à ma taille quand je reviendrai.',
+    titles:{
+      listening:'Je repère le jour de la livraison',
+      read:'Je vérifie ma réservation',
+      dialogue:'Je viens chercher ma commande',
+      writing:'Je demande un jour de plus'
+    },
+    lexicon:[
+      ['le sweat','vocabulaire/vetements/sweat','Claire le cherche en orange.'],
+      ['le vendeur','vocabulaire/metiers/vendeur','Yann note la demande de Claire.'],
+      ['le magasin','vocabulaire/ville/magasin','Claire y retourne après le travail.'],
+      ['jeudi','vocabulaire/temps-calendrier/jeudi','C’est le jour de la livraison.']
+    ],
+    listen:{
+      scene:2,
+      questions:[
+        ['Quelle couleur cherche Claire ?','Elle cherche un sweat orange.'],
+        ['Pourquoi ne veut-elle pas essayer la taille L ?','C’est trop grand.'],
+        ['Quelle taille faut-il réserver ?','La taille M.'],
+        ['Quand la bonne taille arrive-t-elle ?','Jeudi.'],
+        ['À quelle heure le magasin ferme-t-il ce jour-là ?','À sept heures du soir.']
+      ],
+      sounds:[
+        ['en rayon / en coton','en rayon'],
+        ['vendredi / jeudi','jeudi'],
+        ['après le travail / avant le travail','après le travail']
+      ]
+    },
+    document:{
+      title:'Boutique du Lac · Avis de retrait',
+      text:'Bonjour Madame Perrin, votre sweat orange en taille M est arrivé ce jeudi matin. Venez le chercher à la caisse du premier étage. Nous le gardons jusqu’à vendredi à 18 h. Présentez ce message sur votre téléphone. Si vous souhaitez venir plus tard, répondez à ce message avant vendredi midi. Merci, Yann.',
+      questions:[
+        ['À qui s’adresse ce message ?','À Madame Perrin.'],
+        ['À quel étage se trouve la caisse ?','Au premier étage.'],
+        ['Jusqu’à quand le magasin garde-t-il le sweat ?','Jusqu’à vendredi à 18 h.'],
+        ['Que faut-il montrer à la caisse ?','Le message sur le téléphone.']
+      ],
+      decision:['Vous ne pouvez venir que samedi. Que faites-vous et à quel moment ?','Je réponds avant vendredi midi pour demander au magasin de garder le sweat jusqu’à samedi.']
+    },
+    languageTitle:'Je demande de mettre un article de côté',
+    language:{
+      title:'Vous pouvez me le garder ?',
+      rule:'Pour parler du sweat, dites « le ». Pour la veste, dites « la ». Pour les chaussures, dites « les ». Placez ce petit mot juste avant « garder ».',
+      practice:[
+        ['Ce sweat, vous pouvez me … garder ?','Ce sweat, vous pouvez me le garder ?'],
+        ['Cette veste, vous pouvez me … garder ?','Cette veste, vous pouvez me la garder ?'],
+        ['Ces chaussures, vous pouvez me … garder ?','Ces chaussures, vous pouvez me les garder ?'],
+        ['Cette taille, vous pouvez me … réserver ?','Cette taille, vous pouvez me la réserver ?']
+      ],
+      change:['Demandez de garder les deux pulls. Ce pull, vous pouvez me le garder ?','Ces deux pulls, vous pouvez me les garder ?'],
+      speak:['Vous aimez une veste. Demandez au vendeur de la garder jusqu’à jeudi.','Cette veste, vous pouvez me la garder jusqu’à jeudi ?'],
+      tip:'Montrez le vêtement avant de dire le petit mot qui le remplace.'
+    },
+    writing:{
+      draft:['Ma commande est au nom Claire Perrin.','Ma commande est au nom de Claire Perrin.'],
+      fields:[
+        ['Nom de la cliente','Claire Perrin'],
+        ['Vêtement','Sweat orange'],
+        ['Taille','M'],
+        ['Nouvelle date','Samedi matin']
+      ],
+      taskTitle:'Un empêchement au travail',
+      task:['Vous travaillez tard jeudi et vendredi. Répondez à Yann. Rappelez votre réservation, expliquez le problème et demandez à venir samedi matin. Signez votre message.','Bonjour Yann, merci pour votre message. J’ai réservé le sweat orange en taille M. Je travaille tard jeudi et vendredi. Pouvez-vous me le garder jusqu’à samedi matin ? Merci beaucoup. Claire Perrin'],
+      review:'Yann sait-il quel article garder, pour qui et jusqu’à quand ?'
+    },
+    dialogueFirst:false,
+    dialogue:{
+      speakers:['Claire','Yann'],
+      order:[3,1,4,2],
+      lines:[
+        'Bonjour, je viens chercher un sweat réservé jeudi.',
+        'Bonjour. À quel nom, s’il vous plaît ?',
+        'Perrin. Voici votre message sur mon téléphone.',
+        'Merci, Madame Perrin. Voici votre sweat. Vous souhaitez l’essayer ?'
+      ],
+      change:['Vous avez oublié votre téléphone. Proposez de montrer une pièce d’identité.','Je n’ai pas mon téléphone. Je peux vous montrer ma carte d’identité ?']
+    },
+    forms:[
+      ['Demandez une taille.','Vous avez ce sweat en M ?'],
+      ['Demandez une réservation.','Vous pouvez me le mettre de côté ?'],
+      ['Donnez un nom.','Au nom de Claire Perrin.'],
+      ['Précisez le moment.','Je passerai jeudi soir.']
+    ],
+    help:'Vous avez… ? · Vous pouvez me le garder ? · Au nom de… · Je passerai…',
+    partner:'J’ai encore la taille L. Elle vous convient ?',
+    reply:'Non, c’est trop grand. Je voudrais réserver la taille M.',
+    cards:['Claire','Yann','Observation'],
+    roles:[
+      'Vous êtes Claire. Vous voulez le sweat orange en M. Refusez la taille L. Demandez une réservation, donnez votre nom et dites quand vous viendrez.',
+      'Vous êtes Yann. Il reste du L. Le M arrive jeudi. Proposez de le garder et demandez le nom de la cliente. Le magasin ferme à 19 h.'
+    ],
+    observation:'Yann a-t-il noté la bonne taille et le nom de Claire ? Ont-ils fixé le jour du retrait ?',
+    success:'Vous avez ce sweat en M ? — Non, seulement en L. — C’est trop grand. Vous pouvez réserver le M ? — Oui, il arrive jeudi. À quel nom ? — Claire Perrin. Je viendrai jeudi soir.',
+    twistFor:'B',
+    twist:'Le camion a du retard. Proposez à Claire de passer vendredi à partir de midi.',
+    outcome:'Le sweat arrive plus tard. Vous pouvez passer vendredi à partir de midi ?',
+    events:[
+      'Un retard de livraison',
+      {label:'Une autre couleur',twistFor:'A',twist:'Vous partez demain. Demandez si le même sweat existe en bleu, dans votre taille.',outcome:'Je pars demain. Vous avez le même sweat en bleu, en taille M ?'},
+      {label:'Un autre magasin',twistFor:'B',twist:'Le magasin de la gare a la bonne taille. Proposez de téléphoner.',outcome:'Il reste un M au magasin de la gare. Je peux les appeler pour vous.'}
+    ],
+    transfer:['Il manque votre pointure au rayon des chaussures de marche. Vous faites du 39. Demandez une réservation au nom de Lina Rey pour samedi.','Vous pouvez me réserver ces chaussures en 39 pour samedi, au nom de Lina Rey ?'],
+    field:'Regardez les étiquettes de deux vêtements en magasin ou dans un catalogue.',
+    fieldQuestion:'La taille est-elle indiquée par une lettre ou par un nombre ?',
+    guide:{
+      first:'Lire les tailles sur deux étiquettes.',
+      second:'Prendre une réservation et fixer un retrait.',
+      spot:'Repérer la place vide au rayon des sweats.',
+      hear:'Distinguer la taille proposée de la taille demandée.',
+      read:'Séparer la date de retrait du délai de réponse.',
+      teach:'Mimer la mise de côté avec un vêtement.',
+      check:'Faire reformuler le jour et la taille.',
+      props:'Un sweat, deux étiquettes M et L, un agenda.',
+      support:'Pointer le jour sur le calendrier.',
+      game:'Jouer une réservation puis un retrait.',
+      challenge:'Négocier un autre jour de retrait.',
+      result:'Le vendeur et la cliente confirment le même article et le même jour.'
+    },
+    criteria:[
+      'Nomme le vêtement.',
+      'Précise la taille.',
+      'Donne son nom.',
+      'Fixe un jour.'
+    ],
+    follow:'Inversez les rôles pour réserver une paire de chaussures.'
+  },
 }
