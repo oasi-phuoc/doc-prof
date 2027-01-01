@@ -88,8 +88,12 @@ const firstIndex = {
   'a2-l02':39,
   'locationAutoA2':39,
   'a2-l03':38,
+  'visiteA2':38,
+  'demenagementA2':38,
 }
 const topics = {
+  'demenagementA2':/déménag|transport|carton|canapé|armoire|escalier|ascenseur|camion|miroir|commode|lit|tabouret|clé|table|fauteuil|chaise|emball|chargement|chariot|caisse|meuble|emménag/iu,
+  'visiteA2':/logement|appartement|salon|cuisine|chambre|fenêtre|cave|garage|volet|escalier|immeuble|balcon|placard|plan(ch| )|radiateur|terrasse|clôture|portail|serrure|jardin|visite|pièce|maison|prise|régie|studio|porte/iu,
   'a2-l03':/logement|studio|chambre|maison|appartement|loyer|charges|locat|formulaire|dossier|annonce|immeuble|régie|bail|gérance|visite|attestation|signature|propriétaire|lou[eé]|candidat/iu,
   'locationAutoA2':/location|lou[eé]|guichet|voiture|camion|véhicule|agence|contrat|réserv|permis|clés?|minibus|facture|conduct|prix|pneu|siège|parking|garag|carte de crédit|assurance/iu,
   'a2-l02':/train|tram|métro|bus|autocar|ferry|ticket|gare|billet|wagon|navette|quai|départ|conducteur|automate|arrêt|ligne|abonnement|bateau|voie/iu,
