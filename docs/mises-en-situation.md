@@ -325,11 +325,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Les outils du bureau | Dire avoir besoin de et élider | Demander de l’aide pour imprimer un dossier | Texte prêt |
-| | | Commander les fournitures manquantes | Texte prêt |
-| | | Scanner et envoyer un contrat | Texte prêt |
-| | | Équiper le bureau d’un stagiaire | Texte prêt |
-| | | Trouver un adaptateur pour une présentation | Texte prêt |
+| 1. Les outils du bureau | Dire avoir besoin de et élider | Demander de l’aide pour imprimer un dossier | Disponible |
+| | | Commander les fournitures manquantes | Disponible |
+| | | Scanner et envoyer un contrat | Disponible |
+| | | Équiper le bureau d’un stagiaire | Disponible |
+| | | Trouver un adaptateur pour une présentation | Disponible |
 | 2. Les collègues | Accorder l’adjectif avec le sujet | Accueillir un collègue le premier jour | Texte prêt |
 | | | Choisir un collègue pour accompagner un stagiaire | Texte prêt |
 | | | Présenter l’équipe à un client | Texte prêt |

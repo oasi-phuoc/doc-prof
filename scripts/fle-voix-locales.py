@@ -182,6 +182,7 @@ def dialogue(text, voice, second, inverse, mixed, cast=None):
         if mixed:
             # Distinguer les trois lettres et éviter les liaisons parasites.
             words = words.replace("SMS", "ès èm ès").replace("un ès", "un, ès")
+            words = words.replace("HDMI", "ache, dé, èm, i")
             words = words.replace("Un ès", "Un, ès").replace("carton", "car ton")
             words = words.replace("En bas à", "En ba, à").replace("En haut à", "En haut, à")
             words = words.replace("dans le hall", "dans le, hol").replace("Il y a", "Il ya")

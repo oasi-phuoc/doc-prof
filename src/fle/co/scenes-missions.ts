@@ -204,6 +204,12 @@ const scenes:[code:number,id:string,step:number,group:string][]=[
   [496,'atelier-quotidien-3',3,'tri-menage'],
   [497,'atelier-quotidien-4',3,'jeu-cartes'],
   [498,'atelier-quotidien-5',3,'repassage'],
+  // Les codes 500 à 582 désignent déjà des scènes du TCF. Garder ces QR indépendants.
+  [600,'atelier-outilsBureau-1',3,'imprimer'],
+  [601,'atelier-outilsBureau-2',3,'commande-papier'],
+  [602,'atelier-outilsBureau-3',3,'numeriser'],
+  [603,'atelier-outilsBureau-4',3,'souris-poste'],
+  [604,'atelier-outilsBureau-5',3,'adaptateur'],
 ]
 
 export const missionScenes=scenes.flatMap(([code,id,step,group])=>{
@@ -252,4 +258,5 @@ export const sceneTopics:Record<string,{focus:number[],related:number[]}>={
   'a1-l08':{focus:[484,485,486,487,488],related:[479,480,481,482,483]},
   troisRepas:{focus:[489,490,491,492,493],related:[406,407,408,409,410]},
   quotidien:{focus:[494,495,496,497,498],related:[479,480,481,482,483,484]},
+  outilsBureau:{focus:[600,601,602,603,604],related:[440,445,446,449,456,463]},
 }
