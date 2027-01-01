@@ -7,9 +7,11 @@ const {renderToStaticMarkup} = require('react-dom/server')
 const {root,load} = require('./gattegno-loader.cjs')
 const get = p => load(root + '/src/fle/' + p)
 const {fleTypes} = get('catalog')
+const {scenarioCount} = get('scenarios/count')
+const {buildWorksheets} = load(root + '/src/math/generate')
 const {fleMenu} = get('activity-menu')
 const {defaultPage} = load(root + '/src/math/catalog')
-const {comprehensionPicks} = load(root + '/src/components/generator/fle-selection')
+const {comprehensionPicks,selectionFor,selectedFlePages} = load(root + '/src/components/generator/fle-selection')
 const {writtenChoices,dedicatedReplies,extraWriting,writtenOrder} = get('documents')
 const {initiatives} = get('documents/initiatives')
 const {ScenarioPage} = get('scenarios/ScenarioPage')
@@ -18,6 +20,7 @@ const {unitFor} = get('dossier/parcours')
 
 // Les anciens scénarios, les emprunts et la correspondance gardent leur indice.
 const premieresSituations = {
+  'fle-b1-l13': 41, 'fle-b1-l14': 43, 'fle-b1-l15': 41,
   'fle-b1-l10': 43, 'fle-b1-l11': 43, 'fle-b1-l12': 41,
   'fle-b1-l07': 41, 'fle-b1-l08': 43, 'fle-b1-l09': 41,
   'fle-b1-l04': 43, 'fle-b1-l05': 41, 'fle-b1-l06': 41,
@@ -82,6 +85,41 @@ for (const [unit,start] of Object.entries(premieresSituations)) {
         assert.ok(answer.includes(row[advanced?6:4]))
         assert.ok(!answer.includes(row[advanced?4:6]))
       }
+    }
+  })
+}
+
+// Rejouer les indices historiques et les deux versions des nouveaux sujets B1.
+for (const [unit,start] of Object.entries(premieresSituations)) {
+  if (!unit.startsWith('fle-b1-')) continue
+  test('PE B1 · fiches enregistrées et réouverture · '+unit,()=>{
+    const type=fleTypes.find(t=>t.topic===unit)
+    const domain='fle-b1'
+    const block={...defaultPage(domain),topic:unit,exerciseType:type.id}
+    const picks=comprehensionPicks(selectionFor(domain,block),block,'PE')
+    const all=writtenChoices(unit,'PE')
+    const originals=start===43
+      ? ['Un séjour au pair','Un atelier pendant les vacances','Que choisir pour ma dernière année de lycée ?']
+      : ['Opinion sur le télétravail']
+    assert.equal(all[0].title,'Une demande d’aide')
+    assert.equal(all[19].title,'Un bilan de fin de semaine')
+    assert.deepEqual(all.slice(20,start-20),originals.map(title=>({title,genre:'mail'})))
+    assert.equal(scenarioCount(unit,'PE'),all.length)
+    const rows=[0,19,20,start-20,start-1,...initiatives[unit].map((_,n)=>start+n)]
+    for(const scenario of rows)for(const advanced of [false,true]) {
+      const pick=picks.find(p=>p.scenario===scenario)
+      const pages=selectedFlePages(domain,block,[{...pick,advanced}],()=>({}))
+      assert.equal(pages.length,1)
+      const config=JSON.parse(JSON.stringify(pages[0]))
+      const reopened=selectionFor(domain,config)
+      assert.equal(comprehensionPicks(reopened,config,'PE')[0].scenario,scenario)
+      const produced=buildWorksheets([config],11)
+      assert.equal(produced.length,1)
+      const face=produced[0].items[0].flePage.dossier
+      assert.equal(face.unit,unit)
+      assert.equal(face.part,'PE')
+      assert.equal(face.options.advanced,advanced)
+      assert.equal(face.options.scenario,scenario)
     }
   })
 }
