@@ -1,8 +1,8 @@
 import { Fragment } from 'react'
 import { contextItems, contextTitle } from './index'
 import type { Face } from '../../dossier/parcours'
-import { CountryLine, ProfileCard } from '../OriginePage'
-import { countries, countryExample, profileExample, profileRows } from '../origine'
+import { CountryLine, WritingCard } from '../OriginePage'
+import { countries, countryExample, profileExample, profileRows, type OriginProfile } from '../origine'
 import './contextes.css'
 
 const countriesToWrite=['Maroc','Italie','Suisse'].map(name=>countries.find(c=>c.country===name)!)
@@ -38,6 +38,16 @@ function Prompt({text}:{text:string}) {
 
 type Task=ReturnType<typeof contextItems>[number]
 
+// G008 travaille la nationalité, alors que le portrait de provenance
+// demande l’âge. Seule la présentation des cartes est partagée.
+function NationalityCard({person,number,correction}:{person:OriginProfile,number?:number,correction:boolean}) {
+  const {name,surname,image,subject,card}=person
+  const nationality=subject==='Elle' ? card.female : card.male
+  return <WritingCard {...{image,name,surname,number,correction}}
+    details={[['Pays de provenance',card.country],['Nationalité',nationality]]}
+    answers={[`${subject} s’appelle ${name}.`,`${subject} vient ${card.origin}.`,`${subject} est ${nationality}.`]}/>
+}
+
 function TaskBody({task,correction}:{task:Task,correction:boolean}) {
   const {id,prompt,answer,edited}=task
   if (!edited && id==='G005-A') return <>
@@ -50,8 +60,8 @@ function TaskBody({task,correction}:{task:Task,correction:boolean}) {
   if (!edited && id==='G008-A') return <>
     <p><b>Présentez</b> Luca en trois phrases comme dans l’exemple.</p>
     <div className="fo-profiles">
-      <ProfileCard person={profileExample} correction/>
-      <ProfileCard person={luca} number={1} correction={correction}/>
+      <NationalityCard person={profileExample} correction/>
+      <NationalityCard person={luca} number={1} correction={correction}/>
     </div>
   </>
   const inline=prompt.includes('___')

@@ -16,6 +16,8 @@ Dans le générateur, choisir le niveau FLE et le sous-thème, puis **Grammaire*
 
 ## Inventaire des banques historiques
 
+Le [suivi des exercices en contexte](parcours/suivi-contextes.md) précise les objectifs relus, les points à vérifier en classe et les résultats d’impression des fiches et de leurs corrigés.
+
 Les 191 objectifs de la première version comptent chacun dix exercices corrigés. Les douze objectifs A1 de G001 à G011 et G014 sont accessibles dans « Grammaire en contexte », avec les 66 objectifs A2 et les 22 objectifs B1. Les 91 autres objectifs A1 restent disponibles à la réouverture des fiches enregistrées.
 
 | Niveau | Objectifs | Nombre de banques | Exercices |
@@ -85,6 +87,7 @@ python3 scripts/import-fle-contextes.py --check
 python3 scripts/suivi-fle-contextes.py
 python3 scripts/suivi-fle-contextes.py --check
 node --test scripts/test-fle-contextes.cjs scripts/test-fle-grammaire-variantes-a1.cjs
+node scripts/audit-impression-fle.cjs --contextes --pdf
 ```
 
 Pour vérifier les fiches et les corrigés A1, A2 et B1 dans Chromium, démarrer le serveur local puis lancer `GRAMMAR_TEST_URL=http://127.0.0.1:5183 node tests/grammar/fle-contextes.mjs` en adaptant le port.

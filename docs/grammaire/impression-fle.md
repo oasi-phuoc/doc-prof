@@ -46,6 +46,10 @@ node scripts/audit-impression-fle.cjs --situations
 FLE_LEVEL=A1 FLE_LESSON=a1-l22 node scripts/audit-impression-fle.cjs --situations --pdf
 FLE_LEVEL=A1 FLE_LESSON=a1-l22 FLE_SEED=83 node scripts/audit-impression-fle.cjs --situations --pdf
 
+# Les 191 objectifs « Grammaire en contexte » avec les dix cas de chaque banque
+node scripts/audit-impression-fle.cjs --contextes --pdf
+FLE_LESSON=a1-l01 node scripts/audit-impression-fle.cjs --contextes --pdf
+
 # Les règles et les entraînements de grammaire B1
 FLE_LEVEL=B1 node scripts/audit-impression-fle.cjs --situations --pdf
 FLE_LEVEL=B1 FLE_SEED=83 node scripts/audit-impression-fle.cjs --situations --pdf
@@ -61,6 +65,8 @@ node --test --test-name-pattern='^Impression FLE' scripts/test-grammar-fle.cjs
 ```
 
 La graine de tirage par défaut vaut 27. La variable `FLE_SEED` permet de la changer. Un échec indique la leçon, le support, la page et la version concernée. Par défaut, les PDF de contrôle sont produits en mémoire. Pour examiner une page, ouvrir la même activité dans le générateur et choisir l’aperçu avant impression. Le classeur s’imprime séparément depuis la leçon.
+
+L’option `--contextes` ouvre les objectifs disponibles dans le menu et recharge les archives à partir de leur identifiant. Chaque banque est essayée en entier. Le contrôle mesure les deux faces à taille normale avant de répartir les questions. Il vérifie le format A4, les images, la taille minimale de 14 pt pour les titres de questions, consignes et paragraphes de réponse, puis l’ordre des cas sur chaque couple de feuilles. Les petites légendes et les indications destinées à l’enseignant ont leur propre style. Le [relevé des banques en contexte](refonte-a1-b1/parcours/suivi-contextes.md) distingue les résultats d’impression de la relecture pédagogique.
 
 ## Constituer un dossier de fiches témoins
 

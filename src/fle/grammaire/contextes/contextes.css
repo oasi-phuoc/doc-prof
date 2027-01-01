@@ -8,6 +8,8 @@
 .fle-dossier .fc-task h3 { margin-bottom:2mm; font-size:14pt; }
 .fle-dossier .fc-task .fc-prompt, .fle-dossier .fc-task .fd-key { white-space:pre-line; }
 .fle-dossier .fc-task > :is(.fd-key,.fo-profiles,.fo-countries) { margin-top:3mm; }
+.fle-dossier .fc-task .fo-profiles { gap:2mm; padding-block:0; }
+.fle-dossier .fc-task .fo-profiles > section { padding:2mm 3mm; }
 .fle-dossier .fc-note { margin-top:2mm; color:#33465a; font-size:12pt; }
 .fc-labels {
   display:flex;

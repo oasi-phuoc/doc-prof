@@ -33,7 +33,8 @@ const { situationBanks } = source('fle/grammaire/banks')
 
 const full = process.argv.includes('--complet')
 const pdf = process.argv.includes('--pdf')
-const grammarOnly = process.argv.includes('--situations')
+const contextes = process.argv.includes('--contextes')
+const grammarOnly = contextes || process.argv.includes('--situations')
 const seed = Number(process.env.FLE_SEED ?? 27)
 // Les témoins sont choisis dans les menus réels, en conservant les deux
 // faces et les coupures qu'impose la fiche. Leur export est facultatif.
@@ -45,6 +46,7 @@ const { rencontres } = source('fle/grammaire/a1/rencontres/modeles')
 const couverture=unit=>ateliers(unit) || rencontres[unit] || unit==='a1-l02'
 const { grammarRange } = source('fle/grammaire/questions')
 if (parcours || parcoursA2) assert.ok(grammarOnly && !temoin,'Utiliser --parcours avec --situations, sans --temoins.')
+if (contextes) assert.ok(!parcours && !parcoursA2 && !temoin, 'Utiliser --contextes séparément des parcours et des témoins.')
 const destination = process.env.FLE_DOSSIER_PDF
 const monochrome = process.argv.includes('--monochrome')
 if (temoin) assert.ok(grammarOnly && pdf, 'Utiliser --temoins avec --situations et --pdf.')
@@ -68,11 +70,36 @@ const epreuves = new Map([
 ])
 const institutional = { ...DEFAULT_INSTITUTIONAL, course: 'Français' }
 
+// Les fiches G001 à G191 s’ouvrent soit dans le menu, soit par leur clé
+// enregistrée. Un renvoi dans la bibliothèque B1 n’ajoute pas un objectif.
+const objectifs = contextes ? source('fle/grammaire/contextes/objectifs.json') : []
+const controles = new Map()
 function* grammarExercises(lesson) {
   const topic = 'fle-' + lesson.id
   const domain = 'fle-' + lesson.level.toLowerCase()
   const types = fleTypes.filter(t => t.topic === topic)
   const base = { ...defaultPage(domain), topic, contentSeed:seed }
+  if (contextes) {
+    const {contextsFor,contextItems,contextPractice}=source('fle/grammaire/contextes')
+    for (const [unit] of unitTitles(topic)??[['']]) {
+      const page={...base,exerciseType:types.find(t=>unitFor(t)===unit).id}
+      const menu=selectionFor(domain,page)
+      for(const {id} of contextsFor(unit || topic)) {
+        const option=menu.items.find(i=>i.options?.context===id)
+        const quantity=contextPractice(id).pool.questions.length
+        const config=option ? selectedFlePages(domain,page,[{id:option.id,quantity}],()=>({}))[0] :
+          {...page,fleDossier:{part:'grammaire',context:id,practiceQuantity:quantity}}
+        const current=selectionFor(domain,config).current
+        assert.equal(current.options.context,id,'Réouverture '+id)
+        const cas=contextItems(config.fleDossier).map(c=>c.id)
+        assert.equal(cas.length,quantity,id)
+        assert.ok(!controles.has(id),'Double passage '+id)
+        controles.set(id,{cas,archive:!option})
+        yield [id,[config]]
+      }
+    }
+    return
+  }
   // Dans le menu réel, imprimer chaque théorie et chaque atelier séparément.
   // Sans PDF, pousser les quantités jusqu’à la capacité de la banque.
   if (parcours || parcoursA2) {
@@ -249,6 +276,13 @@ function* sheets(lesson) {
           .map(currentGrammarImageSupport).map(({ id, src }) => [id, src])
         return { id: [lesson.id, name, pageNumber, offset, mode].join('/'), html, media, padding:candidate.questionPaddingPx }
       })
+      if(contextes) {
+        const pair=faces(page)
+        assert.equal(pages.length,1,name+' · répartition avant mesure')
+        assert.deepEqual(casSurFeuille(pair),controles.get(name).cas,name+' · tirage initial')
+        assert.doesNotMatch(pair[0].html,/class="fc-note"/,name+' · critères visibles sur la fiche élève')
+        assert.equal((pair[1].html.match(/class="fc-note"/g)??[]).length,controles.get(name).cas.length,name+' · corrigé')
+      }
       yield {page,faces}
     }
   }
@@ -287,14 +321,18 @@ async function inspect(group) {
   }
   await Promise.all(Array.from(document.images, image => image.decode().catch(() => {})))
   await document.fonts.ready
-  stage.querySelectorAll('.fle-sheet-content').forEach(window.fitFleContent)
+  // Les tâches en contexte se répartissent sur plusieurs pages comme dans
+  // fleMeasure. Un zoom avant cette mesure masquerait le débordement.
+  stage.querySelectorAll('.fle-sheet-content').forEach(box=>{
+    if (!box.querySelector('.fc-sheet')) window.fitFleContent(box)
+  })
   const failures = []
   for (const [index, sheet] of panels.entries()) {
     const bounds = sheet.getBoundingClientRect()
     const fail = reason => failures.push([group[index].id, reason])
     for (const article of sheet.querySelectorAll('article[data-step="grammaire"]:is(.fle-training,[data-unit]),article[data-b1-workshop]')) {
       const zoom=Number(getComputedStyle(article).zoom)
-      for (const t of article.querySelectorAll('.ft-album td,.ft-line,.ft-model,.ft-pair p,.fle-instruction,.fd-verb-choices,.phrase-bubble,.b1-situation p,.b1-situation li')) {
+      for (const t of article.querySelectorAll('.fc-task > p:not(.fc-note),.fc-clock .fc-prompt,.fc-task h3,.ft-album td,.ft-line,.ft-model,.ft-pair p,.fle-instruction,.fd-verb-choices,.phrase-bubble,.b1-situation p,.b1-situation li')) {
         if (parseFloat(getComputedStyle(t).fontSize)*zoom < 18.62) {
           fail('Texte de grammaire inférieur à 14 pt')
           break
@@ -484,6 +522,14 @@ async function main() {
       }
       if (group.length) await paginate(group)
       console.log(lesson.level, lesson.n, lesson.title, '· cumul', count, 'pages,', failures, 'anomalies,', splits, 'coupures automatiques', casRepartis, 'cas identifiés répartis')
+    }
+    if(contextes) {
+      if(!process.env.FLE_LEVEL && !process.env.FLE_LESSON)
+        assert.deepEqual([...controles.keys()].sort(),objectifs.map(o=>o.id).sort())
+      const results=Array.from(controles.values())
+      assert.ok(results.length,'Aucun objectif contrôlé')
+      console.log(controles.size,'objectifs dont',results.filter(r=>r.archive).length,'archives,',
+        results.flatMap(r=>r.cas).length,'cas distincts et leurs corrigés')
     }
     if (failures) process.exitCode = 1
   } finally {

@@ -30,8 +30,8 @@ export const variantesA1: Variantes = {
       'On change le pronom et le verbe ensemble. « Vous prenez » devient « tu prends ».',
     ],
     [
-      'Le départ du bus',
-      'Deux amis montent dans le bus. Vous les saluez ensemble. Formez une question avec les bons groupes. [ici ?] [Bonjour !] [Vous] [Tu] [descendez] [descends]',
+      'À l’arrêt de bus',
+      'Le bus s’arrête. Vous reconnaissez deux amis dans le bus. Saluez-les et demandez-leur s’ils descendent ici. Utilisez quatre groupes. [ici ?] [Bonjour !] [Vous] [Tu] [descendez] [descends]',
       'Bonjour ! Vous descendez ici ?',
       'On dit « vous descendez » aux deux amis ensemble, même si on tutoie chaque ami.',
     ],
@@ -57,19 +57,19 @@ export const variantesA1: Variantes = {
       'La fin de la fête',
       'Vous dites à un couple « Vous partez déjà ? Au revoir ! » Le mari reste. Vous tutoyez son épouse. Adressez-lui les deux phrases à elle seule.',
       'Tu pars déjà ? Au revoir !',
-      'Une seule amie part. La forme « partez » devient « pars » avec « tu ».',
+      'Le mari reste, son épouse part. Vous la tutoyez. « Vous partez » devient « tu pars ».',
     ],
   ],
   G002: [
     [
       'À la sortie de l’école',
-      '« Bonjour ! Les filles sont là ? — Oui, elles arrivent. » Quel groupe de mots le pronom elles remplace-t-il ? Réécrivez la réponse avec ce groupe.',
-      'Oui, les filles arrivent.',
+      '« Bonjour ! Les filles sont déjà en classe ? — Oui, elles sont au premier rang. » Quel groupe de mots le pronom « elles » remplace-t-il ? Réécrivez la réponse avec ce groupe.',
+      'Oui, les filles sont au premier rang.',
       '« Elles » reprend « les filles ». Le verbe reste au pluriel.',
     ],
     [
       'Une carte à deux',
-      'Ida et moi écrivons à notre classe. « Bonjour à tous ! Nous pensons à vous. » Qui écrit ? Qui reçoit la carte ? Relevez un pronom pour chaque groupe.',
+      'Ida et moi écrivons aux élèves de notre classe. « Bonjour à tous ! Nous pensons à vous. » Qui écrit ? Qui reçoit la carte ? Relevez un pronom pour chaque groupe.',
       'Nous · Ida et moi. Vous · Les élèves de la classe.',
       'Les deux personnes qui écrivent disent « nous ». « Vous » s’adresse à la classe.',
     ],
@@ -77,7 +77,7 @@ export const variantesA1: Variantes = {
       'Le retour des voisins',
       'Votre voisin et sa fille reviennent de vacances. Une amie demande « Ils vont bien ? » Répondez oui avec le même pronom et dites qu’ils saluent toute la classe.',
       'Oui, ils vont bien. Ils saluent toute la classe.',
-      'Un homme et une fille forment un groupe mixte.',
+      '« Ils » reprend le voisin et sa fille ensemble. Les verbes « vont » et « saluent » sont au pluriel.',
     ],
     [
       'Bonjour de la montagne',
@@ -120,12 +120,12 @@ export const variantesA1: Variantes = {
     ],
     [
       'Le bracelet du club',
-      'Un garçon vous montre son bracelet. « Je m’appelle Sami. J’ai 8 ans. » Le moniteur veut le nom et l’âge du garçon. Présentez-le en une phrase avec et.',
+      'Un garçon vous montre son bracelet. « Je m’appelle Sami. J’ai 8 ans. » Le moniteur veut son prénom et son âge. Présentez le garçon en une phrase avec « et ».',
       'Il s’appelle Sami et il a 8 ans.',
       'La personne qui parle change. « Je m’appelle » devient « il s’appelle » et « j’ai » devient « il a ».',
     ],
     [
-      'Un prénom en deux mots',
+      'Un prénom composé',
       'Sur votre carte, vous lisez « Prénom · Anne-Laure. Nom · Blanc. » Vous avez 30 ans. Répondez aux deux questions du club. « Comment vous appelez-vous ? Quel âge avez-vous ? »',
       'Je m’appelle Anne-Laure Blanc. J’ai 30 ans.',
       'Le trait d’union relie les deux parties du prénom. Pour l’âge, le sujet « je » devient « j’ » devant « ai ».',
@@ -164,9 +164,9 @@ export const variantesA1: Variantes = {
   G004: [
     [
       'La case du nom',
-      'Voici les réponses de Farah. « Farah » et « Martin ». Son prénom est déjà écrit. Choisissez la question utile pour compléter la case Nom. « Quel est ton prénom ? » ou « Quel est ton nom de famille ? »',
+      'La fiche de Farah indique déjà son prénom. La case « Nom de famille » est vide. Vous tutoyez Farah. Quelle question posez-vous ? « Quel est ton prénom ? » ou « Quel est ton nom de famille ? »',
       'Quel est ton nom de famille ?',
-      'La réponse attendue est « Martin ». Le mot « nom » est masculin. On utilise « quel » et « ton ».',
+      '« Prénom » et « nom » sont masculins. C’est la case vide qui permet de choisir la bonne question.',
     ],
     [
       'La photo sur la carte',
@@ -202,7 +202,7 @@ export const variantesA1: Variantes = {
       'Une inscription par téléphone',
       'Vous dites « Quel est ton prénom ? Quelle est ton adresse ? » La personne vous demande de la vouvoyer. Réécrivez les deux questions.',
       'Quel est votre prénom ? Quelle est votre adresse ?',
-      '« Votre » remplace « ton » dans les deux questions. « Quel » ou « quelle » dépend de prénom ou adresse.',
+      'On dit « ton adresse » devant la voyelle, mais « adresse » reste féminin. Avec « vous », on garde « quelle » et on écrit « votre adresse ».',
     ],
     [
       'Le lieu de naissance',
@@ -215,7 +215,7 @@ export const variantesA1: Variantes = {
   G005: [
     [
       'Le billet de train',
-      'Billet de train · Départ Milan, en Italie. Arrivée Lausanne, en Suisse. Repérez le pays de départ. Complétez la réponse à « D’où venez-vous ? » avec venir et je.',
+      'Votre billet de train indique « Départ · Milan, Italie. Arrivée · Lausanne, Suisse. » Dites de quel pays vous partez. Répondez à « D’où venez-vous ? » avec « je » et venir.',
       'Je viens d’Italie.',
       'La ville de départ est Milan. On emploie « d’ » devant le i d’Italie.',
     ],
@@ -233,7 +233,7 @@ export const variantesA1: Variantes = {
     ],
     [
       'Trois messages du voyage',
-      'Choisissez entre de, du et d’ pour compléter ces messages. « On vient ___ Belgique. Tu viens ___ Brésil ? Ils viennent ___ Espagne. »',
+      'Complétez chaque phrase avec « de », « du » ou « d’ ». « On vient ___ Belgique. Tu viens ___ Brésil ? Ils viennent ___Espagne. »',
       'On vient de Belgique. Tu viens du Brésil ? Ils viennent d’Espagne.',
       'La Belgique donne « de Belgique », le Brésil donne « du Brésil ». Devant Espagne, on écrit « d’ ».',
     ],
@@ -266,7 +266,7 @@ export const variantesA1: Variantes = {
     [
       'Une personne, deux nationalités',
       'Une participante a deux nationalités. Elle écrit « Je suis suisse et italienne. » Relevez la forme du verbe être. Écrivez sa présentation à la troisième personne.',
-      'Suis. Elle est suisse et italienne.',
+      '« suis ». Elle est suisse et italienne.',
       'Les deux adjectifs décrivent une seule personne. « Je suis » devient « elle est ».',
     ],
     [
@@ -289,7 +289,7 @@ export const variantesA1: Variantes = {
     ],
     [
       'L’enregistrement de l’équipe',
-      'Vous parlez au nom de deux joueuses. Remettez les groupes dans l’ordre pour donner votre nationalité commune. [toutes les deux] [suisses.] [Nous] [sommes]',
+      'Vous êtes l’une des deux joueuses suisses. Remettez les groupes dans l’ordre pour parler de vous deux. [toutes les deux] [suisses.] [Nous] [sommes]',
       'Nous sommes toutes les deux suisses.',
       'Deux joueuses parlent ensemble. Elles disent « nous sommes » pour se présenter.',
     ],
@@ -315,7 +315,7 @@ export const variantesA1: Variantes = {
   G007: [
     [
       'Les badges du festival',
-      'Un homme dit « Je suis belge. » Une femme dit « Je suis belge. » Comparez les deux adjectifs. Écrivez une phrase pour présenter ces deux personnes ensemble avec ils.',
+      'Un homme dit « Je suis belge. » Une femme dit « Je suis belge. » Présentez les deux personnes ensemble. Commencez par « Ils sont ».',
       'Ils sont belges.',
       '« Belge » garde le e dans les deux phrases. Le pluriel prend un s.',
     ],
@@ -395,7 +395,7 @@ export const variantesA1: Variantes = {
     ],
     [
       'Le pays et l’adjectif',
-      'Daniel se présente au micro. « Je suis Daniel. Je viens de suisse. Je suis Suisse. » Donnez le prénom avec s’appeler, puis corrigez les majuscules des deux autres phrases.',
+      'Daniel écrit « Je suis Daniel. Je viens de suisse. Je suis Suisse. » Donnez son prénom avec « je » et s’appeler. Corrigez les majuscules du pays et de l’adjectif dans les deux autres phrases.',
       'Je m’appelle Daniel. Je viens de Suisse. Je suis suisse.',
       'Le pays « Suisse » a une majuscule. L’adjectif « suisse » après être prend une minuscule.',
     ],
@@ -407,7 +407,7 @@ export const variantesA1: Variantes = {
     ],
     [
       'Deux villes sur le billet',
-      'Vous êtes Marta, une voyageuse allemande. Son train part de Rome, en Italie, et arrive à Berne, en Suisse. Donnez votre prénom, votre pays de départ et votre nationalité en trois phrases.',
+      'Vous êtes Marta, une voyageuse allemande. Votre train part de Rome, en Italie, et arrive à Berne, en Suisse. Donnez votre prénom, votre pays de départ et votre nationalité en trois phrases.',
       'Je m’appelle Marta. Je viens d’Italie. Je suis allemande.',
       'La Suisse est le pays d’arrivée. Pour « je viens », il faut le pays de départ. La nationalité est indiquée dans la consigne.',
     ],
@@ -428,13 +428,13 @@ export const variantesA1: Variantes = {
     ],
     [
       'Deux façons de présenter',
-      'Vous présentez le même homme. Complétez avec boulanger ou un boulanger. « C’est ___. Il est ___. »',
+      'Vous présentez le même homme. Complétez avec « boulanger » et « un boulanger ». Utilisez chaque groupe une fois. « C’est ___. Il est ___. »',
       'C’est un boulanger. Il est boulanger.',
       'On dit « c’est un boulanger ». Après « il est », on donne directement le métier.',
     ],
     [
       'Une équipe à la clinique',
-      'La liste de garde annonce « une infirmière et un infirmier ». Donnez le nombre total en lettres et le nom du métier au pluriel.',
+      'La liste de garde annonce « une infirmière et un infirmier ». Regroupez ces personnes sous un seul nom de métier au pluriel. Écrivez le nombre en lettres.',
       'Deux infirmiers.',
       'Pour réunir les deux personnes, on emploie ici le masculin pluriel « infirmiers ».',
     ],
@@ -496,9 +496,9 @@ export const variantesA1: Variantes = {
     ],
     [
       'Le matériel à distribuer',
-      'Vous dirigez l’équipe du matin. Dites aux deux mécaniciens qu’ils ont les gants rouges. Parlez-leur directement. Puis dites au chef quelle équipe a les gants.',
+      'Deux mécaniciens ont les gants rouges. Dites-le aux mécaniciens avec « vous ». Puis dites au chef qui a les gants en commençant par « Les mécaniciens ».',
       'Vous avez les gants rouges. Les mécaniciens ont les gants rouges.',
-      'Quand on s’adresse aux mécaniciens, on dit « vous avez ». Quand on parle d’eux, on dit « ils ont ».',
+      'Avec « vous », on écrit « avez ». Avec le groupe « les mécaniciens », on écrit « ont ».',
     ],
     [
       'Le sac de la factrice',
@@ -540,7 +540,7 @@ export const variantesA1: Variantes = {
     ],
     [
       'Les blouses de l’hôpital',
-      'Le service accueille deux infirmiers. Corrigez seulement la phrase fausse. « Ils sont infirmiers. Ils sont des blouses bleues. »',
+      'Deux infirmiers ont des blouses bleues. On lit « Ils sont infirmiers. Ils sont des blouses bleues. » Corrigez seulement la phrase fausse avec le verbe avoir.',
       'Ils ont des blouses bleues.',
       'Les blouses sont des vêtements. Le verbe « ont » indique ce que les deux infirmiers possèdent.',
     ],
@@ -558,7 +558,7 @@ export const variantesA1: Variantes = {
     ],
     [
       'La vendeuse à lunettes',
-      'Reliez les deux bouts de phrase au bon début, puis écrivez les deux phrases. « La vendeuse est » ou « La vendeuse a » avec « des lunettes. » et « très patiente. »',
+      'Écrivez deux phrases sur la vendeuse. Commencez par « La vendeuse est » puis par « La vendeuse a ». Utilisez une fois « des lunettes » et une fois « très patiente ».',
       'La vendeuse est très patiente. La vendeuse a des lunettes.',
       'On emploie être avec la qualité « patiente » et avoir avec l’objet « des lunettes ».',
     ],
@@ -667,7 +667,7 @@ export const variantesA1: Variantes = {
   G014: [
     [
       'Les cases à cocher',
-      'Sonia dit « Je suis fiancée. Je me marie en juin. » Sa fiche propose « célibataire », « fiancée » et « mariée ». Quelle case correspond à la phrase au présent ? Présentez Sonia avec elle.',
+      'Sonia dit « Je suis fiancée. Je me marie en juin. » Quelle est sa situation aujourd’hui ? Choisissez « célibataire », « fiancée » ou « mariée ». Présentez Sonia avec « elle ».',
       'Elle est fiancée.',
       'Le mariage aura lieu plus tard. La situation actuelle de Sonia est indiquée par « je suis fiancée ».',
     ],
@@ -679,7 +679,7 @@ export const variantesA1: Variantes = {
     ],
     [
       'Une annonce à deux',
-      'Marc et Ali annoncent leur mariage. Chacun dit « Je suis marié. » Écrivez une seule phrase pour eux deux avec nous.',
+      'Marc et Ali viennent de se marier. Chacun dit « Je suis marié. » Écrivez une seule phrase pour eux deux avec « nous ».',
       'Nous sommes mariés.',
       'À deux, ils utilisent « nous sommes ». L’adjectif « mariés » se termine par s.',
     ],
@@ -710,7 +710,7 @@ export const variantesA1: Variantes = {
     [
       'La phrase du journaliste',
       'Un homme dit « Je suis fiancé. » La journaliste écrit « Il est marié. » Identifiez le mot qui change le sens et réécrivez sa phrase pour garder la bonne situation.',
-      'Il est fiancé.',
+      'Le mot « marié » change le sens. Il est fiancé.',
       'Le mot « marié » est à remplacer. Un fiancé prépare son mariage.',
     ],
   ],
