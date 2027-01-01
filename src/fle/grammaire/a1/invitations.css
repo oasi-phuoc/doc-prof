@@ -11,6 +11,8 @@
 .fi-carton > i { display:block; text-align:right; }
 .fi-noms { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3mm; margin-top:2mm; text-align:center; }
 .fle-training .ft-guichet.fi-invitations .fle-blank { min-width:19mm; }
-.fle-training .ft-guichet.fi-invitations .fi-noms .fle-blank { min-width:10mm; }
+.fle-training .ft-guichet.fi-invitations .fi-noms .fle-blank { min-width:23mm; }
+.fi-invitations[data-atelier="181"] .fa-relier > div { grid-template-columns:32% 14% 54%; }
+.fle-training .ft-guichet.fi-invitations[data-atelier="182"] .fle-blank { min-width:32mm; }
 .fi-ecrire { display:grid; grid-template-columns:40mm auto; align-items:end; }
 .fle-training .fi-invitations .fle-line { min-height:var(--fle-writing-space,10mm); }

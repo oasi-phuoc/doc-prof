@@ -12,6 +12,7 @@ import { Distribution } from '../grammaire/a1/Distribution'
 import { Vitrine as VitrineLogement } from '../grammaire/a1/Vitrine'
 import { PlanLogement } from '../grammaire/a1/PlanLogement'
 import { ServiceBuffet } from '../grammaire/a1/Service'
+import { Fete } from '../grammaire/a1/FeteClasse'
 import { CartesInvitation } from '../grammaire/a1/Invitations'
 import { Horaires } from '../grammaire/a1/Horaires'
 import { Equipe } from '../grammaire/a1/Equipe'
@@ -126,6 +127,8 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
     return <AgendaSemaine {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='saisons' && id>=151 && id<=155)
     return <ProgrammeAnnuel {...{id,draw,correction,batch,quantity,practice,start}}/>
+  if (unit==='a1-l03' && id>=181 && id<=185)
+    return <Fete {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='a1-l03' && id>=171 && id<=176)
     return <CartesInvitation {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='buffet' && id>=191 && id<=195)

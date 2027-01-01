@@ -10,7 +10,7 @@ const exemples:Record<number,string>={
   192:'Moi · apporter la tarte → J’apporte la tarte.',
   193:'Vous partagez le pain. → Nous partageons le pain.',
   194:'Lina apporte les jus. → Paul et Nora apportent les jus.',
-  195:'Tu apportes les bols ? Oui, j’apporte les bols.',
+  195:'Tu apportes les bols ? Nous apportons les cuillères.',
 }
 function Tache({id,r,correction}:{id:number,r:Service,correction:boolean}){
   const [a,b,c,d,e,f]=r.texte
@@ -32,20 +32,18 @@ function Tache({id,r,correction}:{id:number,r:Service,correction:boolean}){
   </>
   if(id===194)return <>
     <b>{a}</b>
-    <div>{b} {e==='apporter'?'apporte':'partage'} {f}.</div>
+    <div><s>{b} {e==='apporter'?'apporte':'partage'} {f}.</s></div>
     <div className="fi-carton">{b} ne vient plus. {c} et {d} prennent sa place.</div>
     {ligne(c+' et '+d+' '+(e==='apporter'?'apportent':'partagent')+' '+f+'.')}
   </>
   return <>
-    <b>{a} · Vous partagez {d}.</b>
+    <b>{a} · À partager ensemble · {d}</b>
     <div className="fi-cartons">
-      <div className="fi-carton"><b>A</b> · J’ai {b}. Il me manque {c}.</div>
-      <div className="fi-carton"><b>B</b> · J’ai {c}. Il me manque {b}.</div>
+      <div className="fi-carton">Votre amie · {b}</div>
+      <div className="fi-carton">Votre groupe · {c}</div>
     </div>
-    {correction&&<div className="fd-key">A → Tu apportes {c} ?<br/>B → Tu apportes {b} ?</div>}
-    <div className="fi-ecrire">A {ligne('J’apporte '+b+'.')}</div>
-    <div className="fi-ecrire">B {ligne('J’apporte '+c+'.')}</div>
-    <div className="fi-ecrire">Ensemble {ligne('Nous partageons '+d+'.')}</div>
+    <div className="fi-ecrire">Question {ligne('Tu apportes '+b+' ?')}</div>
+    <div className="fi-ecrire">Proposition {ligne('Nous apportons '+c+'.')}</div>
   </>
 }
 export function ServiceBuffet({id,draw,correction,batch,quantity,practice,start}:{

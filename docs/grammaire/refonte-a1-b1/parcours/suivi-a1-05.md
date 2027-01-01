@@ -2,23 +2,30 @@
 
 [Programme](a1-05.md) · [Accès du générateur](../Acces-grammaire.csv)
 
-Le chapitre `fle-a1-l03` conserve ses deux identifiants `a1-l03` et `buffet`. Les trois fiches de théorie et les onze ateliers travaillent la langue d’une fête de classe. La nouvelle série « La fête » reste en préparation, en dehors des 155 sous-thèmes. Les deux séries de cartes d’origine restent disponibles dans leurs unités actuelles.
+Le chapitre `fle-a1-l03` conserve ses deux identifiants historiques `a1-l03` et `buffet`. Les 16 exercices du [cahier A1, pages 23 à 25](../../cahier-a1/Cahier-FLE-A1.pdf) sont accessibles en grammaire. La rubrique « La fête » suit « Accepter ou refuser » dans les invitations. Son identifiant de théorie est `fete-classe`. Les 27 cartes de vocabulaire de cette nouvelle rubrique restent en préparation. Le nombre de parcours complets reste inchangé.
 
-## Trois fiches et onze ateliers
+## Quatre fiches et seize ateliers
 
 | Fiche et atelier | Ce que reçoit l’élève | Ce qui est vérifié | Au départ / maximum |
 |---|---|---|---:|
-| Qui invite qui ? · 171 | Deux messages signés et deux noms | La personne saluée reçoit le message. La signature indique qui invite. | 2 / 50 |
+| Qui invite qui ? · 171 | Deux messages signés, dans un ordre variable | Retrouver le sujet et le destinataire de « … invite … » dans chaque message. | 2 / 50 |
 | 172 | Une invitation à réparer, puis des invitations sans les deux repères | « Par » pour la personne, « pour » pour l’occasion, même lorsque l’occasion vient en premier. | 4 / 50 |
-| Accepter ou refuser · 173 | L’heure du rendez-vous et l’horaire de travail ou de disponibilité | La personne souhaite venir. Seule l’indisponibilité justifie « Je ne peux pas venir ». | 3 / 50 |
+| Accepter ou refuser · 173 | Une invitation et deux agendas | Écrire une phrase positive et une phrase négative à la troisième personne avec « pouvoir ». | 2 / 50 |
 | 174 | Le message envoyé avant un changement de planning | Le nouveau message doit correspondre à la disponibilité actuelle. | 3 / 50 |
 | 175 | Un rendez-vous à proposer à un ami, puis à la professeure | « Tu veux », puis « vous voulez », avec le même jour et la même heure. | 3 / 50 |
 | 176 | Un message reçu, un jour de travail et deux jours libres | Remercier, refuser et proposer l’un des jours libres. Les deux dates sont recevables. | 2 / 50 |
+| La fête · 181 | Deux sujets et deux fins de phrase | Seule la terminaison permet l’association. | 4 / 50 |
+| 182 | Planning illustré et infinitifs | Conjuguer le verbe à la personne demandée. | 6 / 50 |
+| 183 | Un nom puis un deuxième bénévole | Transformer le sujet et écrire le pluriel en -ent. | 4 / 50 |
+| 184 | Trois tâches dont une erreur | Corriger le verbe de la dernière phrase. | 3 / 50 |
+| 185 | Deux tâches de préparation | Décrire sa tâche puis la tâche commune avec « je » ou « j’ » et « nous ». | 3 / 50 |
 | Apporter et partager · 191 | Deux scènes distinctes, une arrivée avec un saladier et une distribution de gâteau | « Apporte » quand le plat arrive, « partage » quand on en donne une part. | 2 / 2 |
 | 192 | Deux inscriptions à transformer en messages | « J’apporte » ou « je partage », puis « nous apportons » ou « nous partageons ». | 3 / 50 |
 | 193 | Une mission écrite avec « vous » | Conserver la tâche et le complément. Ajouter un e dans « nous partageons ». | 5 / 50 |
 | 194 | Une personne absente et deux remplaçants | Réécrire les deux prénoms et mettre le verbe au pluriel. | 3 / 50 |
-| 195 | Deux cartes à cacher à tour de rôle, deux objets et un plat commun | Poser deux questions, attribuer les deux objets et nommer le plat partagé. | 1 / 50 |
+| 195 | Les objets à apporter pour un plat commun | Écrire deux répliques en passant de « Tu apportes » à « Nous apportons ». | 2 / 50 |
+
+La [banque de la fête](../../../../src/fle/grammaire/a1/preparatifs.ts) fournit 50 tâches distinctes au présent. Les cinq activités utilisent des tranches différentes au premier tirage. La modification du complément du planning retire la vignette pour éviter une illustration contradictoire. Le tirage 56 du chapitre complet, 40 pages A4 avec corrigés, a été contrôlé sans dépassement ni coupure automatique.
 
 Les 50 occasions des [cartons](../../../../src/fle/grammaire/a1/cartons.ts) alimentent les six exercices de la première série. Les 50 [services](../../../../src/fle/grammaire/a1/repas.ts) donnent 50 plats différents et une répartition du matériel. Les nombres de lignes du tableau ne s’additionnent donc pas. Chaque activité a son exemple et ses données. Une erreur de planning n’empêche ni de lancer l’invitation suivante ni de remplir la liste du buffet.
 

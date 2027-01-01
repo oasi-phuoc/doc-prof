@@ -143,6 +143,7 @@ function review(item,unit,topic,objectives) {
     const target=grammarTarget(bank.unit,bank.revision)
     if(!code)return situation(bank,three,'La fiche associe choix, transformation et production. '+(target?.criterion ?? 'Vérifier les trois corrigés.'))
     const current=etape(unit,code)
+    if(current && unit==='a1-l03' && code>=181)return note('parcours/fete/preparatifs',current[0],current[4],current[3],current[1])
     if(current && unit==='buffet') return note('parcours/buffet/'+(code===191?'gestes':'services'),current[0],current[4],current[3],current[1])
     if(current && ['adresse','logements','a1-l04'].includes(unit)) {
       const cible={201:'suivi',202:'messages',203:'references',204:'lieux',211:'offres',212:'offres',213:'retraits',214:'paires',
@@ -225,7 +226,7 @@ for (const {id:topic,domain} of fleTopics) {
     if(native && ateliers(unit) && situationBanks.get(unit)?.revision===2){
       const expected=Object.keys(ateliers(unit)).map(Number)
       const old=situationBank(unit,2)
-      assert.equal(entries.filter(e=>e.options?.part==='theorie').length,unit==='a1-l03'?2:1,unit)
+      assert.equal(entries.filter(e=>e.options?.part==='theorie').length,unit==='a1-l03'?3:1,unit)
       assert.deepEqual(entries.filter(e=>e.options?.part==='grammaire').map(e=>e.options.training.ids[0]),expected,unit)
       rows.push([...path,'Ancienne banque',unit+'/2',old.rule,'Archive','','',
         ...situation(old,'Fiche enregistrée','Les seize activités et la fiche courte restent lisibles par leur ancien numéro.', 'Remplacer','grammaire-'+expected[0])])

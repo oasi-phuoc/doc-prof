@@ -39,5 +39,16 @@ export const inviter:Record<string,Notion[]>={
     pairs:[['[Tu veux] venir samedi ?','[Vous voulez] venir samedi ?'],
       ['Je [peux] venir à 18 h.','Je [ne] peux [pas] venir à 18 h.']],
     remember:'Pour refuser poliment, je remercie et je propose un autre jour. « Merci ! Je ne peux pas venir mardi. Et jeudi ? »',
+  },{
+    id:'fete-classe',title:'La fête · Les verbes en -er au présent',
+    image:'/lib/images/grammaire/fle/parcours/a2-mot-decoration-de-fete',alt:'Des décorations pour la fête de classe.',
+    scene:['Tu [prépares] la musique ?','Oui, et Lina [décore] la salle.','Nous [installons] les tables.','Les voisins [apportent] le gâteau.'],
+    rule:'Je retire [-er] de « décorer ». Je garde « décor » et je choisis la terminaison selon le sujet.',
+    head:['Une personne','Plusieurs personnes'],
+    rows:[['Je décor[e] la salle.','Nous décor[ons] la salle.'],['Tu décor[es] la table.','Vous décor[ez] la table.'],
+      ['Elle décor[e] un gâteau.','Elles décor[ent] un gâteau.']],
+    change:'Un bénévole de plus',why:'À l’écrit, deux prénoms reliés par « et » demandent le pluriel. On ne prononce pas le [-ent] du verbe.',
+    pairs:[['Lina prépar[e] la fête.','Lina et Sami prépar[ent] la fête.'],['J’install[e] les chaises.','Nous install[ons] les chaises.']],
+    remember:'Devant une voyelle, « je » devient [j’]. J’apporte un cadeau. Nous apportons des fleurs.',
   }],
 }

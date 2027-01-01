@@ -55,23 +55,29 @@ const saisons:Record<number,Etape>={
   155:['Préparer une affiche annuelle','Écrivez deux phrases pour chaque affiche. Indiquez une activité par phrase et précisez quand elle a lieu.',3,50,'Réponse possible. Les deux activités, la saison et la fête doivent figurer sur l’affiche avec les bonnes prépositions.'],
 }
 const invitations:Record<number,Etape>={
-  171:['Les invitations croisées','Reliez chaque invitation à son destinataire. Notez la lettre A ou B.',2,50,'Le prénom du début indique qui reçoit le message. La signature indique qui invite.'],
+  171:['Les invitations croisées','Lisez les messages. Écrivez qui invite et qui reçoit chaque invitation.',2,50,'Le prénom du début indique qui reçoit le message. La signature indique qui invite.'],
   172:['La carte déchirée','Complétez chaque carte avec « par » et « pour ».',4,50,'« Par » indique qui invite. « Pour » indique l’occasion.'],
-  173:['Qui peut venir ?','Vous voulez venir. Comparez l’invitation et votre agenda. Entourez la réponse possible.',3,50,'Si vous travaillez ailleurs à cette heure, vous ne pouvez pas venir.'],
+  173:['Qui peut venir ?','Lisez les deux agendas. Écrivez deux phrases avec « pouvoir ». Qui peut venir ? Qui ne peut pas venir ?',2,50,'Une personne est libre. L’autre travaille à cette heure. Écrivez « peut venir » ou « ne peut pas venir ».'],
   174:['La réponse envoyée trop vite','Vous voulez venir. Votre planning a changé. Corrigez chaque message.',3,50,'Quand vous êtes libre, retirez « ne » et « pas ». Quand vous travaillez, placez-les autour de « peux ».'],
-  175:['Une invitation à deux destinataires','Invitez un ami, puis votre professeure. Utilisez le verbe « vouloir ». Donnez le jour et l’heure.',3,50,'Réponse possible. Gardez le même horaire. À un ami, dites « tu veux ». À votre professeure, dites « vous voulez ».'],
-  176:['La réponse à envoyer','Vous travaillez le jour proposé. Refusez poliment et proposez un autre jour.',2,50,'Réponse possible. Vérifiez le remerciement, le refus avec « ne … pas » et la proposition d’un des deux jours libres.'],
+  175:['Deux destinataires','Invitez un ami, puis votre professeure. Utilisez le verbe « vouloir ». Donnez le jour et l’heure.',3,50,'Réponse possible. Gardez le même horaire. À un ami, dites « tu veux ». À votre professeure, dites « vous voulez ».'],
+  176:['La réponse à envoyer','Vous travaillez le jour proposé. Remerciez, refusez avec « ne … pas » et proposez un autre jour.',2,50,'Réponse possible. Vérifiez le remerciement, le refus avec « ne … pas » et la proposition d’un des deux jours libres.'],
+  181:['Les responsables','Reliez chaque sujet à la tâche qui convient.',4,50,'Avec nous, le verbe se termine par -ons. Avec vous, il se termine par -ez.'],
+  182:['Le planning de la fête','Observez les images. Conjuguez les verbes entre parenthèses au présent.',6,50,'Cherchez qui fait chaque action. Deux prénoms reliés par « et » demandent la terminaison -ent.'],
+  183:['Un bénévole de plus','Réécrivez la tâche avec les deux prénoms. Accordez le verbe.',4,50,'Le sujet passe du singulier au pluriel. Le verbe en -er se termine par -ent.'],
+  184:['L’erreur de la liste','Corrigez le verbe de la dernière tâche. Réécrivez cette phrase.',3,50,'Les deux premières tâches sont correctes. Gardez le sujet et corrigez seulement la terminaison du dernier verbe.'],
+  185:['Notre équipe','Présentez les préparatifs. Écrivez votre tâche avec « je », puis la tâche du groupe avec « nous ».',3,50,'Réponses possibles. Utilisez j’ devant une voyelle et -ons avec nous.'],
 }
-// Les deux premières activités des invitations ont leur propre fiche.
+// La fête a sa propre section de grammaire entre les invitations et le buffet.
 export function indexTheorie(unit:string,id:number){
-  return unit==='a1-l03' && id>=173 && id<=176 ? 1 : 0
+  if(unit!=='a1-l03')return 0
+  return id>=181?2:id>=173?1:0
 }
 const buffet:Record<number,Etape>={
   191:['Deux gestes au buffet','Observez les images. Complétez avec « apporte » ou « partage ».',2,2,'Arriver avec la salade, c’est apporter. Donner une part du gâteau, c’est partager.'],
   192:['Les inscriptions au buffet','Lisez les deux notes. Écrivez un message avec « je », puis un avec « nous ».',3,50,'Écrivez « j’apporte » et « je partage ». Avec « nous », ajoutez un e dans « partageons ».'],
   193:['De vous à nous','Réécrivez les phrases avec « nous ». Gardez la même tâche.',5,50,'« Vous partagez » devient « nous partageons ». « Vous apportez » devient « nous apportons ».'],
   194:['La liste commune','Une personne se désiste. Écrivez la phrase avec les deux nouveaux responsables.',3,50,'Les deux prénoms forment un sujet pluriel. Le verbe se termine par « ent ».'],
-  195:['Le buffet à deux','Cachez la carte de votre partenaire. Posez une question chacun. Notez ce que chacun apporte, puis ce que vous partagez.',1,50,'Réponse possible. Les deux objets ont chacun un responsable. Le plat est partagé. Vérifiez les trois verbes et les deux questions.'],
+  195:['Le buffet à deux','Parlez à une amie. Posez la question avec « tu », puis proposez ce que votre groupe apporte avec « nous ».',2,50,'Réponse possible. Deux répliques suffisent. On écrit « tu apportes » et « nous apportons ».'],
 }
 const adresse:Record<number,Etape>={
   201:['Suivre le facteur','Retrouvez le même envoi. Écrivez A ou B. Complétez avec « le », « la » ou « l’ ».',3,6,'Le numéro de suivi reste le même. On reprend le nom avec « le », « la » ou « l’ ».'],

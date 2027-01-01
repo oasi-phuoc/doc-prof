@@ -1,6 +1,7 @@
 import type {Picked} from '../../comprehension/questions'
 import type {GrammarBatch} from '../questions'
 import {courtes,pratiqueCartons,type Echange} from './atelierCartons'
+import {cartons} from './cartons'
 import {etape} from './parcours'
 import './invitations.css'
 
@@ -9,14 +10,15 @@ function Carte({id,r,repere,correction}:{id:number,r:Echange,repere:boolean,corr
   const trait=(mot:string)=><span className="fle-blank">{correction && <b className="fd-key">{mot}</b>}</span>
   const ligne=(texte:string)=>correction?<div className="fd-key">{texte}</div>:<div className="fle-line"/>
   if(id===171){
-    const lettres=r.inverse?'BA':'AB'
+    const echanges=[[a,b,c],[b,a,d]]
+    if(r.inverse)echanges.reverse()
     return <>
-      <div className="fi-cartons">{[[a,b,c],[b,a,d]].map(([qui,pour,objet],k)=>
+      <div className="fi-cartons">{echanges.map(([qui,pour,objet],k)=>
         <div className="fi-carton" key={k}><b>{'AB'[k]} · Bonjour {pour} !</b>
           <div>Je t’invite pour {objet}.</div><i>{qui}</i>
         </div>)}</div>
-      <div className="fi-noms">{(r.inverse?[a,b]:[b,a]).map((nom,k)=>
-        <span key={k}>Pour {nom} {trait(lettres[k])}</span>)}</div>
+      <div className="fi-noms">{echanges.map(([auteur,invité],k)=>
+        <span key={k}>{trait(auteur)} invite {trait(invité)}.</span>)}</div>
     </>
   }
   if(id===172){
@@ -26,11 +28,21 @@ function Carte({id,r,repere,correction}:{id:number,r:Echange,repere:boolean,corr
       <div>{r.inverse && !repere?<>{trait('Pour')} {b}, vous êtes invités {qui}.</>:<>Vous êtes invités {qui} {quoi}.</>}</div>
     </div>
   }
-  if(id===173 || id===174) return <>
+  if(id===173){
+    const {auteur,destinataire}=cartons[r.ref-1]
+    const libre=c===courtes[0]
+    const agendas=[[auteur,b],[destinataire,libre?'Je travaille à cette heure.':'Je suis libre à cette heure.']]
+    const phrase=(nom:string,peut:boolean)=>nom+(peut?' peut venir.':' ne peut pas venir.')
+    return <>
+      <div><b>{a}</b></div>
+      <div className="fi-cartons">{agendas.map(([nom,note],k)=>
+        <div className="fi-carton" key={k}><b>{nom}</b><div>{note}</div></div>)}</div>
+      {ligne(phrase(auteur,libre))}{ligne(phrase(destinataire,!libre))}
+    </>
+  }
+  if(id===174)return <>
     <div className="fi-carton"><b>{a}</b><div>{b}</div></div>
-    {id===173?<div className="fi-noms">{(r.inverse?[...courtes].reverse():courtes).map(t=>
-      <span key={t}>{correction&&c===t?<b className="fd-key">{t}</b>:t}</span>)}</div>
-      :<><div>Message envoyé · « {courtes.find(t=>t!==c)} »</div>{ligne(c)}</>}
+    <div>Message envoyé · « {courtes.find(t=>t!==c)} »</div>{ligne(c)}
   </>
   if(id===175)return <>
     <div className="fi-carton"><b>{a}</b> · {b}</div>
@@ -39,14 +51,14 @@ function Carte({id,r,repere,correction}:{id:number,r:Echange,repere:boolean,corr
   </>
   return <>
     <div className="fi-carton"><b>{a}</b><div>Travail · {b} toute la journée</div><div>Jours libres · {c} et {d}</div></div>
-    {ligne('Merci ! Je ne peux pas venir '+b+'.')}{ligne('Je suis libre '+c+'.')}
+    {!correction && <div className="fle-line"/>}{ligne('Merci ! Je ne peux pas venir '+b+'.')}{ligne('Je suis libre '+c+'.')}
     {correction&&<div className="fd-key">Ou « On se voit {d} ? »</div>}
   </>
 }
 const exemples:Record<number,string>={
-  171:'A · « Bonjour Joe ! Je t’invite à dîner. Mila » → Pour Joe, lettre A.',
+  171:'« Bonjour Joe ! Je t’invite à dîner. Mila » → Mila invite Joe.',
   172:'Vous êtes invités par Nina pour son anniversaire.',
-  173:'Apéritif à 17 h · libre de 16 h à 19 h → Je peux venir.',
+  173:'Lina est libre à 17 h. Sam travaille. → Lina peut venir. Sam ne peut pas venir.',
   174:'Je travaille à cette heure → Je ne peux pas venir.',
   175:'Tu veux venir mercredi à 8 h ? Vous voulez venir mercredi à 8 h ?',
   176:'Merci ! Je ne peux pas venir samedi. Je suis libre lundi.',

@@ -226,8 +226,8 @@ for (const [level,count,wordsCount] of [['a1',84,1304],['a2',55,830]]) test(leve
       assert.deepEqual(grammar.map(i=>i.id),['grammaire-6'])
       assert.equal(menu.items.filter(i=>i.options?.possessive).length,20)
     } else if (unit==='a1-l03') {
-      assert.equal(new Set(grammar.map(i=>i.section)).size,2,unit)
-      assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[171,172,173,174,175,176],unit)
+      assert.equal(new Set(grammar.map(i=>i.section)).size,3,unit)
+      assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[171,172,173,174,175,176,181,182,183,184,185],unit)
       assert.ok(grammar.every(i=>i.options.grammarRevision===2),unit)
     } else if (unit==='buffet') {
       assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)

@@ -86,7 +86,7 @@ test('A1.5.3 · corrigés, édition et quantités du buffet',()=>{
       if(id===192&&quantity===50)assert.ok(b.includes('J’apporte')&&b.includes('Je partage'))
       if(id===193&&quantity===50)assert.ok(b.includes('Nous apportons')&&b.includes('Nous partageons'))
       if(id===194&&quantity===50)assert.ok(b.includes('apportent')&&b.includes('partagent'))
-      if(id===195)assert.ok(b.includes('Tu apportes')&&b.includes('Nous partageons'))
+      if(id===195)assert.ok(b.includes('Tu apportes')&&b.includes('Nous apportons'))
     }
     const values=pool.values[1].slice()
     values[0]='Démonstration · '+values[0]
