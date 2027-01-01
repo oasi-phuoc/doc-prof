@@ -15,6 +15,19 @@ const {theoryFor}=get('../components/generator/fle-selection')
 const {dossierPages}=get('dossier/worksheet')
 const {parcoursCahier,pratiqueModeleA1}=get('grammaire/a1/cahier')
 const parcours=[
+  ['meteo','tournures-meteo',861,[16,12,12,16]],
+  ['a1-l19','faire-sport',871,[12,16,16,16]],
+  ['a1-l18','ou-chambre',821,[16,16,10,12]],
+  ['pension','interroger-sejour',831,[16,16,16,8]],
+  ['chambre','position-chambre',841,[12,8,21,16]],
+  ['paysages','promenade-suisse',851,[12,20,12,20]],
+  ['a1-l17','arriver-pays',791,[14,24,20,20]],
+  ['bagages','provenance-valises',801,[16,20,20,20]],
+  ['formalites','controle-trajet',811,[20,20,20,20]],
+  ['a1-l16','quel-train',751,[18,12,18,18]],
+  ['billets','combien-billets',761,[24,24,12,24]],
+  ['voiture','pouvoir-voiture',771,[12,16,18,16]],
+  ['autocar','partir-arriver',781,[20,20,20,20]],
   ['a1-l15','aller-bus',721,[20,16,20,20]],
   ['itineraire','imperatif-pieton',731,[20,20,20,8]],
   ['lieuxVille','destination-ville',741,[20,40,16,20]],
@@ -140,4 +153,48 @@ test('A1.18 · suivre le plan et passer à l’impératif',()=>{
   assert.match(corrige(731,'le pont','la place','la fontaine','à droite'),/La fontaine[.]/)
   assert.match(corrige(723,'2','5','la piscine'),/Les lignes 2 et 5 vont à la piscine[.]/)
   assert.match(corrige(743,'la boutique','le marché'),/Je vais au marché[.]/)
+})
+
+test('A1.19 · titres de transport, voyageurs et trajet du retour',()=>{
+  const {depart}=get('grammaire/a1/cahier/route')
+  assert.equal(depart('Aigle'),'d’Aigle')
+  assert.equal(depart('Sion'),'de Sion')
+  const {Train}=get('grammaire/a1/cahier/TrainFiche')
+  const {Route}=get('grammaire/a1/cahier/RouteFiche')
+  const corrige=(component,id,...texte)=>renderToStaticMarkup(createElement(component,{id,texte,correction:true}))
+  assert.match(corrige(Train,763,'la carte journalière'),/Combien coûtent les deux cartes journalières/)
+  assert.match(corrige(Route,783,'Sion','Aigle'),/Le car part d’Aigle et arrive à Sion[.]/)
+  assert.match(corrige(Route,774,'au parking Sud','deux'),/Oui, je peux vous prendre au parking Sud[.]/)
+})
+
+test('A1.20 · provenance, destination et accords des bagages',()=>{
+  const {arrivee,provenance}=get('grammaire/a1/cahier/avion')
+  const pays=['la France','l’Italie','le Portugal','les Pays-Bas','l’Iran']
+  assert.deepEqual(pays.map(arrivee),['en France','en Italie','au Portugal','aux Pays-Bas','en Iran'])
+  assert.deepEqual(pays.map(provenance),['de France','d’Italie','du Portugal','des Pays-Bas','d’Iran'])
+  const {Avion}=get('grammaire/a1/cahier/AvionFiche')
+  const corrige=(id,...texte)=>renderToStaticMarkup(createElement(Avion,{id,texte,correction:true}))
+  assert.match(corrige(803,'les Pays-Bas','31','32'),/Ces valises viennent des Pays-Bas[.]/)
+  assert.match(corrige(813,'l’Italie','la France'),/Je viens de France[.] Je vais en Italie[.]/)
+  assert.match(corrige(794,'Genève','Paris','Rome'),/Je vais à Rome, en Italie[.]/)
+})
+
+test('A1.21 · objets du client et positions relatives',()=>{
+  const {de}=get('grammaire/a1/cahier/sejour')
+  assert.deepEqual(['le lac','la rivière','l’eau','les vignes'].map(de),['du lac','de la rivière','de l’eau','des vignes'])
+  const {Sejour}=get('grammaire/a1/cahier/SejourFiche')
+  const {Hotel}=get('grammaire/a1/cahier/HotelFiche')
+  const corrige=(component,id,...texte)=>renderToStaticMarkup(createElement(component,{id,texte,correction:true}))
+  assert.match(corrige(Sejour,843,'l’armoire','le lit','à gauche'),/Le lit est à droite de l’armoire[.]/)
+  assert.match(corrige(Hotel,822,'clés'),/Où sont mes clés/)
+  assert.match(corrige(Hotel,823,'chambre double'),/Où sont nos chambres doubles/)
+})
+
+test('A1.22 · pluie et neige, A1.23 · accord de faire et du sport',()=>{
+  const {temps}=get('grammaire/a1/cahier/pleinair')
+  assert.deepEqual(['pluie','neige','du vent'].map(temps),['pleut','neige','y a du vent'])
+  const {PleinAir}=get('grammaire/a1/cahier/PleinAirFiche')
+  const corrige=(id,...texte)=>renderToStaticMarkup(createElement(PleinAir,{id,texte,correction:true}))
+  assert.match(corrige(873,'le judo','samedi'),/Oui, nous faisons du judo samedi[.]/)
+  assert.match(corrige(874,'le ski','lundi','la natation','mardi','18 h'),/Tom et Lina font de la natation mardi à 18 h[.]/)
 })

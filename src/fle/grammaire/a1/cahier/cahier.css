@@ -41,3 +41,14 @@
 .fgc-plan svg { display:block; width:100%; }
 .fgc-ruelle { width:53mm; display:block; }
 .fgc-boutique { border:1px solid currentColor; text-align:center; border-top:3mm dashed var(--fle-ink); margin-bottom:1.5mm; }
+.fgc-nuit { display:flex; gap:2mm; justify-content:center; align-items:flex-end; padding:1mm 0; border-bottom:1px solid currentColor; margin-bottom:1mm; }
+.fgc-table { position:relative; width:24mm; height:31mm; }
+.fgc-table span { position:absolute; left:0; bottom:0; width:100%; height:16mm; border:1.5mm solid #805b38; border-bottom:0; }
+.fgc-table img.fgc-place { position:absolute; left:4mm; width:16mm; height:12mm; object-fit:contain; }
+.fgc-table .fgc-dessus { bottom:16mm; }
+.fgc-table .fgc-dessous { bottom:0; }
+.fle-training .ft-guichet.fgc-cahier:is([data-atelier="762"],[data-atelier="832"]) .fle-blank { min-width:46mm; }
+.fgc-cahier[data-atelier="751"] .fgc-panneaux > .fgc-duo { gap:21mm; margin:1mm 0; }
+.fgc-cahier[data-atelier="751"] .fgc-panneaux > .fgc-duo > div:first-child { text-align:right; }
+.fgc-cahier[data-atelier="851"] .fgc-etiquettes { margin-bottom:9mm; }
+.fgc-cahier .fgc-bulle + .fgc-bulle { margin-top:1.5mm; }

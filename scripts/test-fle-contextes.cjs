@@ -34,8 +34,10 @@ const faceOf=page=>generateFle(page,0).items[0].flePage.dossier
 const render=(face,correction=false)=>renderToStaticMarkup(createElement(ContextSheet,{face,correction}))
 const cases=html=>Array.from(html.matchAll(/data-case="([^"]+)"/g),m=>m[1])
 
-test('A1 à B1 · 120 objectifs en contexte et 71 objectifs archivés avec leurs corrigés',()=>{
-  const archives={salutations:['G001','G002'],identite:['G003','G004'],nationalites:['G005','G006','G007','G008'],
+test('A1 à B1 · 106 objectifs en contexte et 85 objectifs archivés avec leurs corrigés',()=>{
+  const archives={
+    'a1-l16':['G086'],billets:['G087'],voiture:['G088'],autocar:['G089'],'a1-l17':['G090'],bagages:['G091'],formalites:['G092'],'a1-l18':['G093'],pension:['G094'],chambre:['G095'],paysages:['G096'],meteo:['G097'],'a1-l19':['G098','G099'],
+    salutations:['G001','G002'],identite:['G003','G004'],nationalites:['G005','G006','G007','G008'],
     metiers:['G009','G010','G011'],etatCivil:['G014'],
     outilsBureau:['G052','G053'],'a1-l09':['G054'],entreprise:['G055'],
     'a1-l15':['G083'],itineraire:['G084'],lieuxVille:['G085'],
@@ -103,7 +105,7 @@ test('A1 à B1 · 120 objectifs en contexte et 71 objectifs archivés avec leurs
       }
     }
   }
-  assert.deepEqual(totals,{'fle-a1':32,'fle-a2':66,'fle-b1':22})
+  assert.deepEqual(totals,{'fle-a1':18,'fle-a2':66,'fle-b1':22})
   assert.equal(seen.size,155)
   assert.equal(banks.size,191)
   assert.equal(prompts.size,382+Object.values(variantes).flat().length)
