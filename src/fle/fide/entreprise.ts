@@ -404,4 +404,138 @@ export const entreprise: Partial<Record<MissionId,Atelier>> = {
     ],
     follow:'Changez de rôles et apportez le matériel au centre sportif.'
   },
+  'atelier-entreprise-4':{
+    start:'Nora commence un stage dans une menuiserie. Elle téléphone à Bruno, le responsable, pour savoir comment se préparer à la visite de l’atelier.',
+    goals:[
+      'Je peux demander ce qu’il faut apporter.',
+      'Je peux vérifier une heure.',
+      'Je peux dire ce que l’entreprise prête.',
+      'Je peux prévenir un autre stagiaire.'
+    ],
+    priority:'Je veux arriver à l’heure avec le bon équipement pour la visite.',
+    titles:{
+      listening:'Je prépare mon sac',
+      read:'Je vérifie le programme du premier jour',
+      dialogue:'Je demande le matériel à l’accueil',
+      writing:'Je préviens un autre stagiaire'
+    },
+    lexicon:[
+      ['les chaussures fermées','grammaire/fle/parcours/a2-mot-chaussures','Elles couvrent tout le pied.'],
+      ['les sandales','vocabulaire/vetements/sandales','Elles laissent les pieds à l’air.'],
+      ['le carnet','vocabulaire/ecole-bureau/carnet','On y note les consignes.'],
+      ['le sac à dos','vocabulaire/accessoires/sac-a-dos','On le porte sur les épaules.']
+    ],
+    listen:{
+      scene:1,
+      questions:[
+        ['Où va le groupe le matin ?','Dans l’atelier.'],
+        ['Pourquoi faut-il des chaussures fermées ?','Pour protéger les pieds.'],
+        ['Où peut-on emprunter les lunettes ?','À l’accueil.'],
+        ['À quelle heure Bruno attend-il Nora ?','À 7 h 45.'],
+        ['Que doit encore prendre Nora pour écrire ?','Un carnet.']
+      ],
+      sounds:[
+        ['des chaussures fermées / des chaussures légères','des chaussures fermées'],
+        ['vos mains / vos pieds','vos pieds'],
+        ['un cahier / un carnet','un carnet']
+      ]
+    },
+    document:{
+      title:'Menuiserie du Lac · Lundi, accueil des stagiaires',
+      text:'7 h 45 — Rendez-vous à l’accueil, entrée nord. Prenez vos lunettes de protection et laissez votre sac au vestiaire. 8 h — Départ avec Bruno pour la visite. 9 h 30 — Retour à l’accueil. Rendez les lunettes avant la pause. En cas de retard, attendez à l’accueil.',
+      questions:[
+        ['Quelle entrée faut-il prendre ?','L’entrée nord.'],
+        ['Où faut-il laisser son sac ?','Au vestiaire.'],
+        ['À quelle heure commence la visite ?','À 8 h.'],
+        ['Quand faut-il rendre les lunettes ?','Au retour à 9 h 30, avant la pause.']
+      ],
+      decision:['Votre bus arrive à 8 h 10. Faut-il rejoindre seul le groupe dans l’atelier ? Que faites-vous ?','Non. J’attends à l’accueil.']
+    },
+    languageTitle:'Je vérifie ce qu’il faut faire',
+    language:{
+      title:'Il faut + verbe',
+      rule:'Pour dire ce qui est nécessaire, utilisez il faut et un verbe à l’infinitif. Il faut prendre un carnet. Pour poser une question, dites « Est-ce qu’il faut… ? »',
+      practice:[
+        ['Il faut … les pieds. (protège / protéger)','Il faut protéger les pieds.'],
+        ['Il faut … le sac ici. (laisser / laisse)','Il faut laisser le sac ici.'],
+        ['Est-ce qu’il faut … les lunettes ? (achète / acheter)','Est-ce qu’il faut acheter les lunettes ?'],
+        ['Il faut … à l’accueil. (attendre / attends)','Il faut attendre à l’accueil.']
+      ],
+      change:['Utilisez « Il faut ». Rendez les lunettes avant la pause.','Il faut rendre les lunettes avant la pause.'],
+      speak:['Demandez si vous devez venir en chaussures fermées.','Est-ce qu’il faut venir en chaussures fermées ?'],
+      tip:'Après il faut, gardez la forme du dictionnaire. Il faut venir. Il faut attendre.'
+    },
+    writing:{
+      draft:['Arrive à 8 h avec tes sandales.','Arrive à 7 h 45 avec tes chaussures fermées.'],
+      fields:[
+        ['Rendez-vous','7 h 45'],
+        ['Lieu','Accueil, entrée nord'],
+        ['À apporter','Chaussures fermées et carnet'],
+        ['Sur place','Lunettes de protection']
+      ],
+      taskTitle:'Un message pour Ali',
+      task:['Vous êtes Nora. Ali commence aussi son stage lundi. Écrivez-lui un message. Donnez l’heure et le lieu du rendez-vous. Dites quoi apporter et ce que la menuiserie prête.','Salut Ali, rendez-vous lundi à 7 h 45 à l’accueil, entrée nord. Mets des chaussures fermées et prends un carnet. On nous prête les lunettes de protection. Nora'],
+      review:'Ali sait-il où aller et ce qu’il peut laisser à la maison ?'
+    },
+    dialogueFirst:false,
+    dialogue:{
+      speakers:['Nora','Bruno'],
+      order:[3,1,4,2],
+      lines:[
+        'Bonjour Bruno, je viens pour la visite. Je peux avoir des lunettes ?',
+        'Oui, les voici. Laissez votre sac au vestiaire.',
+        'D’accord. Et à quelle heure faut-il rendre les lunettes ?',
+        'À neuf heures et demie, ici, avant la pause.'
+      ],
+      change:['Demandez où laisser votre sac.','Excusez-moi, où faut-il laisser mon sac ?']
+    },
+    forms:[
+      ['Demandez ce qu’il faut apporter.','Que faut-il apporter lundi ?'],
+      ['Proposez des sandales.','Je peux venir en sandales ?'],
+      ['Vérifiez le prêt.','Vous prêtez les lunettes ?'],
+      ['Confirmez l’heure.','D’accord, je viens à 7 h 45.']
+    ],
+    help:'Il faut… ? · Est-ce que je peux… ? · Vous prêtez… ? · À quelle heure ?',
+    partner:'Vous avez des chaussures fermées ?',
+    reply:'Oui, je les mets lundi. Est-ce qu’il faut apporter des lunettes ?',
+    cards:['Nora','Bruno','Observation'],
+    roles:[
+      'Vous êtes Nora. Vous hésitez entre deux paires de chaussures. Téléphonez à Bruno. Vérifiez les chaussures, les lunettes et le rendez-vous.',
+      'Vous êtes Bruno. Expliquez pourquoi il faut des chaussures fermées. Vous prêtez les lunettes. Donnez rendez-vous à 7 h 45 à l’accueil et rappelez de prendre un carnet.'
+    ],
+    observation:'Nora distingue-t-elle ce qu’elle doit apporter et ce qu’elle peut emprunter ?',
+    success:'Les sandales, ça va ? — Non, il faut des chaussures fermées pour protéger vos pieds. — Vous prêtez les lunettes ? — Oui. Prenez un carnet et venez à l’accueil à 7 h 45. — D’accord, à lundi !',
+    twistFor:'A',
+    twist:'Votre bus arrive à 8 h 10. Annoncez le retard et demandez où attendre.',
+    outcome:'Je vais arriver à 8 h 10. Où est-ce que je vous attends ?',
+    events:[
+      'Bus en retard',
+      {label:'Carnet oublié',twistFor:'A',twist:'Vous avez oublié votre carnet. Demandez une feuille pour prendre des notes.',outcome:'Je n’ai pas mon carnet. Vous avez une feuille pour moi ?'},
+      {label:'Entrée fermée',twistFor:'B',twist:'Des travaux bloquent l’entrée nord. Indiquez l’entrée sud et confirmez l’heure.',outcome:'Venez à l’entrée sud. On se retrouve toujours à 7 h 45.'}
+    ],
+    transfer:['Vous allez apprendre à faire du pain. Demandez à la boulangère si elle prête un tablier et ce qu’il faut apporter pour le premier cours.','Bonjour, est-ce que vous prêtez un tablier ? Que faut-il apporter au premier cours ?'],
+    field:'Repérez les vêtements de protection dessinés sur un panneau à l’entrée d’un atelier.',
+    fieldQuestion:'Quel équipement faut-il mettre avant d’entrer ?',
+    guide:{
+      first:'Choisir la tenue pour la visite.',
+      second:'Transmettre les consignes à Ali.',
+      spot:'Comparer les deux paires puis repérer le prêt.',
+      hear:'Distinguer l’heure proposée et l’heure retenue.',
+      read:'Séparer le rendez-vous du début de la visite.',
+      teach:'Associer il faut à un geste et à un verbe.',
+      check:'Vérifier qui fournit chaque objet.',
+      props:'Un sac, un carnet et deux photos de chaussures.',
+      support:'Faire deux piles, à apporter et à emprunter.',
+      game:'Annoncer un objet et faire préciser son usage.',
+      challenge:'Signaler un retard et demander où attendre.',
+      result:'La tenue et le rendez-vous sont confirmés.'
+    },
+    criteria:[
+      'Demande le matériel.',
+      'Vérifie le prêt.',
+      'Confirme le rendez-vous.',
+      'Transmet les consignes.'
+    ],
+    follow:'Changez de rôles pour le premier cours de boulangerie.'
+  },
 }

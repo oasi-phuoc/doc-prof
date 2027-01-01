@@ -338,7 +338,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | 3. Dans l’entreprise | Former le futur proche | Trouver son responsable sur le lieu de stage | Disponible |
 | | | Annoncer les étapes d’une visite de l’entreprise | Disponible |
 | | | Orienter un colis vers le bon service | Disponible |
-| | | Préparer sa première journée avec le responsable | Texte prêt |
+| | | Préparer sa première journée avec le responsable | Disponible |
 | | | Informer l’équipe d’un changement de poste | Texte prêt |
 
 ## A1 · Les achats, les vêtements et les accessoires

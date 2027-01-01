@@ -1060,7 +1060,12 @@
       "scenes": ["Le livreur remet le colis à Inès.","Inès demande à Luc où apporter le colis.","Inès suit le couloir avec le colis fermé.","Inès remet le colis à madame Blanc."],
       "firstClue": "Le livreur en bleu donne le colis à Inès.",
       "transferAlt": "Un homme apporte des ballons à l’accueil d’un centre sportif et demande à qui les remettre."},
-    {"id": "atelier-entreprise-4", "title": "Préparer sa première journée avec le responsable", "question": "Que faut-il apporter le premier jour ?", "answer": "Des chaussures fermées", "alternative": "Des sandales", "detail": "On visite l’atelier"},
+    {"id": "atelier-entreprise-4", "title": "Préparer sa première journée avec le responsable", "question": "Que faut-il apporter le premier jour ?", "answer": "Des chaussures fermées", "alternative": "Des sandales", "detail": "On visite l’atelier",
+      "speakers": ["Nora","Bruno"],
+      "exchange": ["Bonjour Bruno, c’est Nora. Que faut-il apporter le premier jour ?","Des chaussures fermées. On visite l’atelier dès le matin.","Des sandales, même avec des chaussettes, ça ne va pas ?","Non, il faut bien protéger vos pieds.","Et pour les yeux, je dois acheter des lunettes ?","Non, nous prêtons les lunettes de protection à l’accueil.","D’accord. Vous m’attendez là à huit heures ?","Un peu plus tôt, à huit heures moins le quart. Prenez aussi un carnet."],
+      "scenes": ["Nora appelle Bruno. Elle hésite entre deux paires de chaussures.","Au téléphone, Bruno explique ce que prête l’entreprise.","Nora met ses chaussures fermées. Son carnet est dans le sac.","À l’accueil, Bruno donne des lunettes de protection à Nora."],
+      "firstClue": "Nora téléphone devant deux paires de chaussures.",
+      "transferAlt": "Une boulangère prête un tablier à un homme qui vient apprendre à faire du pain."},
     {"id": "atelier-entreprise-5", "title": "Informer l’équipe d’un changement de poste", "question": "Où travaille Ana dès lundi ?", "answer": "À la vente", "alternative": "Au secrétariat", "detail": "Elle change de service"}
   ],
   "a1-l10": [
