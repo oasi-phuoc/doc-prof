@@ -428,4 +428,138 @@ export const collegues: Partial<Record<MissionId,Atelier>> = {
     ],
     follow:'Préparez deux phrases pour présenter votre école à un visiteur.'
   },
+  'atelier-a1-l09-4':{
+    start:'À la gare, Anne travaille pour la dernière fois vendredi. Élisa et Karim veulent lui offrir une carte de la part de toute l’équipe.',
+    goals:[
+      'Je peux reconnaître une occasion.',
+      'Je peux choisir un souhait.',
+      'Je peux remercier une collègue.',
+      'Je peux signer au nom du groupe.'
+    ],
+    priority:'Je veux écrire un mot qui fait plaisir à Anne pour son départ.',
+    titles:{
+      listening:'Je comprends la surprise',
+      read:'Je repère où signer la carte',
+      dialogue:'Je prépare le cadeau',
+      writing:'J’écris un mot à Anne'
+    },
+    lexicon:[
+      ['le train','grammaire/fle/parcours/a2-mot-train','Anne le prend pour venir à la gare.'],
+      ['le stylo','grammaire/fle/parcours/a2-mot-stylo','Élisa s’en sert pour signer.'],
+      ['l’enveloppe','grammaire/fle/parcours/a2-mot-enveloppe','On glisse la carte à l’intérieur.'],
+      ['le bouquet','grammaire/fle/parcours/a2-mot-bouquet','Karim offre ces fleurs à Anne.']
+    ],
+    listen:{
+      scene:1,
+      questions:[
+        ['Pourquoi l’équipe prépare-t-elle une carte ?','Anne part à la retraite.'],
+        ['Quel est son dernier jour de travail ?','Vendredi.'],
+        ['Quand fête-t-elle son anniversaire ?','En juin.'],
+        ['Pour quoi faut-il remercier Anne ?','Pour son aide.'],
+        ['À quelle heure Karim apporte-t-il les fleurs ?','À quatre heures.']
+      ],
+      sounds:[
+        ['son poste / la poste','son poste'],
+        ['en juillet / en juin','en juin'],
+        ['un bouquet / un paquet','un bouquet']
+      ]
+    },
+    document:{
+      title:'Entre collègues · Discrétion !',
+      text:'Vendredi, signez la carte jaune au guichet 2 avant midi. Ensuite, Élisa ferme l’enveloppe. La surprise a lieu à 16 h en salle de pause. Anne ne sait rien !',
+      questions:[
+        ['Quelle est la couleur de la carte ?','Jaune.'],
+        ['À quel guichet peut-on la signer ?','Au guichet 2.'],
+        ['Qui ferme l’enveloppe ?','Élisa.'],
+        ['Où l’équipe se retrouve-t-elle ?','En salle de pause.']
+      ],
+      decision:['Vous arrivez à 14 h. Pouvez-vous encore signer la carte ? Pourquoi ?','Non. Il faut signer avant midi.']
+    },
+    languageTitle:'Je choisis le bon souhait',
+    language:{
+      title:'Bon ou bonne devant un nom',
+      rule:'On dit un voyage et une retraite. On écrit donc Bon voyage ! et Bonne retraite ! Le mot qui suit donne la forme de l’adjectif.',
+      practice:[
+        ['… retraite, Anne ! (bon / bonne)','Bonne retraite, Anne !'],
+        ['… voyage en train ! (bon / bonne)','Bon voyage en train !'],
+        ['… journée à toute l’équipe ! (bon / bonne)','Bonne journée à toute l’équipe !'],
+        ['… anniversaire, Karim ! (bon / bonne)','Bon anniversaire, Karim !']
+      ],
+      change:['Remplacez voyage par route. Bon voyage !','Bonne route !'],
+      speak:['Saluez Anne avant la pause. Utilisez bon ou bonne avec pause.','Bonne pause, Anne !'],
+      tip:'Pensez à l’article. Un anniversaire commence par une voyelle et reste masculin.'
+    },
+    writing:{
+      draft:['Chère Anne, bon anniversaire ! Merci pour ton aide. Élisa et Karim','Chère Anne, bonne retraite ! Merci pour ton aide. Toute l’équipe'],
+      fields:[
+        ['Destinataire','Anne'],
+        ['Occasion','Retraite'],
+        ['Motif du merci','Son aide'],
+        ['Signature','Toute l’équipe']
+      ],
+      taskTitle:'Une carte pour le départ',
+      task:['Rédigez la carte pour Anne. Souhaitez-lui une bonne retraite. Remerciez-la pour son aide et signez pour tous les collègues.','Chère Anne, merci pour ton aide à la gare. Nous te souhaitons une bonne retraite et de beaux voyages ! Toute l’équipe'],
+      review:'La carte parle-t-elle du départ et de ce qu’Anne a fait pour vous ?'
+    },
+    dialogueFirst:false,
+    dialogue:{
+      speakers:['Élisa','Karim'],
+      order:[2,3,1,4],
+      lines:[
+        'Karim, tu as signé la carte pour Anne ?',
+        'Pas encore. Elle est où ?',
+        'Au guichet 2, à côté du stylo bleu.',
+        'Merci, je vais à ce guichet tout de suite.'
+      ],
+      change:['Karim a déjà signé. Donnez sa réponse.','Oui, j’ai signé ce matin.']
+    },
+    forms:[
+      ['Demandez quoi écrire.','Que peut-on souhaiter à Anne ?'],
+      ['Proposez un souhait.','Écris « Bonne retraite ! »'],
+      ['Ajoutez un merci.','Anne, merci pour ton aide.'],
+      ['Vérifiez la signature.','Je signe pour toute l’équipe ?']
+    ],
+    help:'Chère Anne… · Bonne… · Merci pour… · Tes collègues',
+    partner:'Je demande à Anne de signer la carte ?',
+    reply:'Non, c’est une surprise pour elle ! Demande aux autres collègues.',
+    cards:['Élisa','Karim','Observation'],
+    roles:[
+      'Vous êtes Élisa. Vous hésitez entre deux souhaits. Demandez à Karim ce qu’il faut écrire. Vérifiez comment signer et qui apporte les fleurs.',
+      'Vous êtes Karim. Anne prend sa retraite vendredi. Elle aide beaucoup ses collègues. Proposez un mot de toute l’équipe et apportez le bouquet à 16 h.'
+    ],
+    observation:'Élisa a-t-elle choisi un souhait adapté et un merci au nom du groupe ?',
+    success:'C’est son anniversaire ? — Non, elle part à la retraite vendredi. — Alors, bonne retraite et merci pour ton aide ! Je signe pour l’équipe ? — Oui. — Et les fleurs ? — Je les apporte à seize heures.',
+    twistFor:'A',
+    twist:'Un collègue absent souhaite participer. Proposez d’ajouter son prénom.',
+    outcome:'Je peux aussi écrire son prénom sur la carte ?',
+    events:[
+      'Collègue absent',
+      {label:'Fleurs en retard',twistFor:'B',twist:'Le bouquet arrive à 16 h 15. Proposez de donner la carte avant les fleurs.',outcome:'Donnons la carte à seize heures et les fleurs un peu plus tard.'},
+      {label:'Souvenir',twistFor:'A',twist:'Anne vous a aidée le premier jour. Ajoutez ce souvenir à votre mot.',outcome:'Merci pour ton aide le jour de mon arrivée !'}
+    ],
+    transfer:['Votre professeur quitte l’école. Remettez-lui une plante au nom de la classe. Dites merci et formulez un souhait.','Monsieur, voici une plante de toute la classe. Merci pour vos cours. Bonne continuation !'],
+    field:'Repérez une formule de départ sur une carte ou dans un message.',
+    fieldQuestion:'À quelle occasion pouvez-vous écrire cette formule ?',
+    guide:{
+      first:'Associer un souhait à une occasion.',
+      second:'Écrire un mot pour le groupe.',
+      spot:'Suivre la carte puis les fleurs.',
+      hear:'Distinguer vendredi et le mois de juin.',
+      read:'Repérer la limite de midi.',
+      teach:'Rapprocher un voyage et une retraite.',
+      check:'Lire le mot comme si on était Anne.',
+      props:'Une carte et une enveloppe.',
+      support:'Mimer signer puis fermer.',
+      game:'Choisir ensemble le message à signer.',
+      challenge:'Inclure une personne absente.',
+      result:'Le souhait correspond au départ.'
+    },
+    criteria:[
+      'Identifie la retraite.',
+      'Choisit la formule adaptée.',
+      'Explique son merci.',
+      'Signe pour l’équipe.'
+    ],
+    follow:'Changez le mot de départ en carte d’anniversaire.'
+  },
 }

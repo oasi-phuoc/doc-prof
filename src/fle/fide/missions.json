@@ -1028,7 +1028,12 @@
       "scenes": ["Hugo parle à Line près de la maquette.","Line ouvre la porte au client.","Le client serre la main de la responsable.","Hugo montre les arbres et Line ouvre le dossier."],
       "firstClue": "Hugo a une petite branche à la main. Le client n’est pas encore là.",
       "transferAlt": "Dans un magasin de vélos, une vendeuse présente le mécanicien à un client qui tient un casque."},
-    {"id": "atelier-a1-l09-4", "title": "Écrire un mot de départ pour une collègue", "question": "Que souhaiter à notre collègue ?", "answer": "Bonne retraite", "alternative": "Bon anniversaire", "detail": "Elle quitte son poste vendredi"},
+    {"id": "atelier-a1-l09-4", "title": "Écrire un mot de départ pour une collègue", "question": "Que souhaiter à notre collègue ?", "answer": "Bonne retraite", "alternative": "Bon anniversaire", "detail": "Elle quitte son poste vendredi",
+      "speakers": ["Élisa","Karim"],
+      "exchange": ["Karim, je ne sais pas quoi écrire. Que souhaiter à notre collègue ?","Bonne retraite ! Elle quitte son poste vendredi.","Bon anniversaire, ce n’est pas pour aujourd’hui, alors ?","Non, son anniversaire, c’est en juin. Regarde, voici une carte.","Merci. Je peux écrire un petit mot pour toute l’équipe ?","Oui. Remercie Anne pour son aide.","D’accord. Et qui apporte les fleurs ?","Moi ! Je viens avec un bouquet à quatre heures."],
+      "scenes": ["Karim sort une carte de son enveloppe.","Élisa écrit un mot pour Anne.","Karim arrive avec des tulipes.","Élisa donne l’enveloppe à Anne."],
+      "firstClue": "La carte jaune est encore dans l’enveloppe. Le stylo est sur la table.",
+      "transferAlt": "Deux élèves offrent une plante et une enveloppe à leur professeur qui s’en va."},
     {"id": "atelier-a1-l09-5", "title": "Former des binômes aux qualités complémentaires", "question": "Qui peut travailler avec Lila ?", "answer": "Nils", "alternative": "Tom", "detail": "Lila écrit et Nils dessine"}
   ],
   "entreprise": [
