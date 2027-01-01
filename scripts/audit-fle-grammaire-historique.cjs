@@ -257,6 +257,8 @@ for(const [unit,id,label,next,why] of [
   ['fle-b1-l01','b1-l01-2/2','Vérifier le complément direct','b1-l01-2/3','La fiche actuelle ajoute une légende à corriger et une comparaison de deux positions.'],
   ['fle-b1-l02','b1-l02-1/1','Relier deux verbes','b1-l02-1/2','Choisir la préposition devant le nom et faire la contraction. Utiliser les rubriques de l’annonce.'],
   ['fle-b1-l02','b1-l02-2/1','Raconter un mouvement','b1-l02-2/2','Distinguer lieu et objet pour chaque verbe du récit au secrétariat.'],
+  ['fle-b1-l03','b1-l03-1/1','Ordonner deux étapes du voyage','b1-l03-1/2','L’ordre des deux propositions varie. L’étape terminée avant la suivante est au futur antérieur.'],
+  ['fle-b1-l03','b1-l03-2/1','Imaginer une autre issue','b1-l03-2/2','La condition est possible. Employer le présent après si et le futur pour la solution.'],
   ['fle-b1-l04','b1-l04-1/1','Relier deux informations avec dont','b1-l04-1/2','Dans la première version, la réponse était toujours « dont ». Contrôler aussi la suppression de « en » et des possessifs.'],
   ['depotA2','depotA2/1','Premier jour au dépôt','depotA2/2','Comparer les emplacements et les équipements ou signaler la limite d’une autorisation.'],
   ['a2-l24','a2-l24/1','Échanger un horaire','a2-l24/2','Expliquer un changement de planning ou une différence entre deux horaires en une ou deux phrases.'],

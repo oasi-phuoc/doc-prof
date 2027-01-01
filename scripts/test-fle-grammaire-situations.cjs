@@ -2920,3 +2920,31 @@ test('B1 · le nouveau support de départ reste solidaire de sa correction et ab
     assert.equal(move.answer.slice(4).replace(/e$/,''),object.answer.slice(2))
   }
 })
+
+test('Voyage · inverser les deux étapes et choisir une solution compatible avec le départ de Brigue',()=>{
+  const {workshopFor}=get('grammaire/b1/WorkshopPage')
+  const {reuse}=get('grammaire/b1/reemploi')
+  const {situationBank}=get('grammaire/banks')
+  const events=situationBanks.get('b1-l03-1').cases
+  assert.equal(events.filter(c=>c.full.startsWith('Quand ')).length,25)
+  for (const c of events) assert.match(c.answer,/^(?:aur(?:ai|as|a|ons|ez|ont)|ser(?:a|ont)) /)
+  const condition='b1-l03-2'
+  const cases=situationBanks.get(condition).cases
+  assert.equal(cases.filter(c=>c.full.startsWith('Si ')).length,25)
+  assert.match(reuse(situationBank(condition,1).cases[0]).criterion,/imparfait/)
+  for(const c of cases){
+    assert.match(reuse(c).criterion,/présent/)
+    assert.doesNotMatch(c.answer,/rai[st]?$/)
+    assert.ok(c.hint && c.source.includes(c.answer))
+  }
+  for(const seed of [12,13]){
+    const entry=workshopFor(condition,2,seed)
+    assert.match(entry.solution,/8 h 15/)
+    assert.ok(entry.possible.includes(seed%2?'téléphone':'8 h 40'))
+    const activity=fleTypes.find(t=>t.topic==='fle-b1-l03' && t.part==='point' && t.index===1)
+    const props={activity,revision:2,draw:seed}
+    const student=render(LessonPage,props,false)
+    assert.ok(student.includes(entry.support) && !student.includes(entry.possible))
+    assert.ok(render(LessonPage,props,true).includes(entry.possible))
+  }
+})

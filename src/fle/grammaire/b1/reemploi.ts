@@ -72,6 +72,9 @@ const criteria: Record<string, string> = {
 }
 
 export function reuse(item: Situation) {
-  const [unit, , position] = item.id.split('/')
-  return { question: questions[unit], support: supports[unit.slice(0, -2)][(Number(position) - 1) % 3], criterion: criteria[unit] }
+  const [unit, revision, position] = item.id.split('/')
+  const criterion = unit==='b1-l03-2' && revision==='2'
+    ? 'La condition est au présent après si. La conséquence est au futur.'
+    : criteria[unit]
+  return { question: questions[unit], support: supports[unit.slice(0, -2)][(Number(position) - 1) % 3], criterion }
 }

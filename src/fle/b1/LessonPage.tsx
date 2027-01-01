@@ -33,7 +33,7 @@ export function LessonPage({ activity, correction, draw, batch,practice, support
   const list = cards(...words)
   const unit = grammarUnit(activity,'')
   const bank = part==='point' && draw != null && (revision ? situationBank(unit,revision) : situationBanks.get(unit))
-  const workshop = bank ? workshopFor(unit,bank.revision) : undefined
+  const workshop = bank ? workshopFor(unit,bank.revision,draw) : undefined
   function body() {
     switch (part) {
       case 'guide': return <>

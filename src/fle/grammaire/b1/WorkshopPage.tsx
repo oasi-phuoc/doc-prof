@@ -2,6 +2,7 @@ type Workshop = {
   title: string
   support: string
   timeline?: boolean
+  variant?: Workshop
   images?: readonly [string,string,string][]
   task: string
   solution: string
@@ -30,6 +31,34 @@ const workshops: Record<string,Workshop> = {
     possible: 'Léa a accroché le portrait. Voici les photos que nous avons choisies.',
     criterion: 'Le second participe porte la marque du féminin pluriel.',
   },
+  'b1-l03-1': {
+    title: 'Expliquer le trajet vers Brigue',
+    timeline: true,
+    support: '7 h 55 · Achat du billet. 8 h · Arrivée au quai 3. 8 h 10 · Départ du train.',
+    task: 'Que faut-il finir avant de rejoindre le quai ? Reliez les deux étapes. Commencez par « Dès que ».',
+    solution: 'Dès que j’aurai acheté mon billet, je rejoindrai le quai 3. L’achat précède l’arrivée sur le quai.',
+    write: 'Inversez les deux propositions. Précisez à un voyageur le lieu et l’heure du départ.',
+    possible: 'Je rejoindrai le quai 3 dès que j’aurai acheté mon billet. Départ de ce quai à 8 h 10.',
+    criterion: 'Le billet est acheté avant le trajet vers le quai, dans les deux formulations.',
+  },
+  'b1-l03-2': {
+    title: 'Prévenir un proche du retard',
+    support: 'Brigue · Départ à 8 h 10. Guichet ouvert à 8 h. Vente en 15 minutes au minimum. Autre train disponible à 8 h 40.',
+    task: 'Vous arrivez à 8 h au guichet. À quelle heure aurez-vous le billet au plus tôt ? Serez-vous à temps ?',
+    solution: 'À 8 h 15 au plus tôt. Le premier train sera déjà parti.',
+    write: 'Prévenez un proche. Commencez par « Si je rate ce train ». Précisez le prochain départ.',
+    possible: 'Si je rate ce train, je prendrai celui de 8 h 40.',
+    criterion: 'Après si, le verbe est au présent. La solution au futur respecte le panneau.',
+    variant: {
+      title: 'Trouver une solution à la panne',
+      support: 'Brigue · Départ à 8 h 10. Automate en panne. Guichet ouvert à 8 h. Vente en 15 minutes au minimum. Billet mobile disponible immédiatement.',
+      task: 'Comparez le départ et la fin de la vente au guichet si vous arrivez à 8 h. Quel achat reste possible ?',
+      solution: 'Au guichet, le billet sera prêt à 8 h 15 au plus tôt. L’achat sur téléphone reste possible.',
+      write: 'Prévenez le groupe en commençant par « Si l’automate reste en panne ».',
+      possible: 'Si l’automate reste en panne, j’achèterai mon billet sur mon téléphone.',
+      criterion: 'La solution tient compte de la panne. Présent après si, futur dans la conséquence.',
+    },
+  },
   'b1-l02-1': {
     title: 'Demander une place au cours du soir',
     support: 'Fribourg · Rentrée le 2 septembre. Formulaire jusqu’au 12 août inclus. Prérequis (condition d’entrée) · diplôme ou entretien.',
@@ -56,9 +85,10 @@ const workshops: Record<string,Workshop> = {
   },
 }
 
-export function workshopFor(unit:string,revision:number) {
+export function workshopFor(unit:string,revision:number,draw=0) {
   if (revision < (unit.startsWith('b1-l01-') ? 3 : 2)) return undefined
-  return workshops[unit]
+  const entry=workshops[unit]
+  return draw%2 && entry?.variant ? entry.variant : entry
 }
 
 export function WorkshopPage({entry,correction}:{entry:Workshop,correction:boolean}) {

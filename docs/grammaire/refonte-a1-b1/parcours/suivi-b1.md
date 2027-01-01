@@ -2,7 +2,7 @@
 
 [Objectifs et supports attendus](b1.md) · [Inventaire des accès](../Acces-grammaire.csv)
 
-Les quatre premiers objectifs disposent d’un atelier d’ouverture, d’une série de phrases et d’un corrigé. Ce suivi distingue les vérifications techniques de la validation pédagogique, qui reste à faire.
+Les six premiers objectifs disposent d’un atelier d’ouverture, d’une série de phrases et d’un corrigé. Ce suivi distingue les vérifications techniques de la validation pédagogique, qui reste à faire.
 
 ## B1.1 · Les souvenirs et les récits
 
@@ -28,12 +28,23 @@ Les [quatre images de Nora](../../../../public/lib/images/grammaire/fle/parcours
 
 **À reprendre.** Revoir le statut des mots « calendrier » et « délai » avec les supports de vocabulaire.
 
+## B1.3 · Les voyages et les imprévus
+
+Les deux séries de 50 cas remplacent celles de la révision 1. Les quatre formats de la bibliothèque reprennent ces cas. Les 240 anciens compléments restent disponibles dans les tirages archivés.
+
+| Objectif et accès | Indice et manipulation | Correction et transfert |
+|---|---|---|
+| G174 · `b1-l03-1/2` · `gram-ex-futur-anterieur-*` | Trois heures sur le panneau de Brigue. Situer l’achat par rapport à l’arrivée au quai. Inverser l’ordre des deux propositions. | Le futur antérieur reste attaché à l’étape achevée dans les deux sens. Un distracteur met l’auxiliaire à l’imparfait, l’autre change le sujet de l’auxiliaire. Justifier la chronologie du trajet. |
+| G175 · `b1-l03-2/2` · `gram-ex-j9-*` | Le train part à 8 h 10, la vente se termine à 8 h 15 au plus tôt. Le tirage propose un autre train à 8 h 40 ou un automate en panne et un achat mobile. | Le présent exprime la condition possible. Les distracteurs utilisent le futur ou le conditionnel après « si ». Vérifier que le message propose une solution disponible. L’imparfait suivi du conditionnel appartient à la révision 1. |
+
+**À reprendre.** Vérifier le lien avec le vocabulaire du quai et de la correspondance. Certaines phrases supposent que les mots du voyage sont déjà connus. Garder la valise et le report pour les cas qui les utilisent.
+
 ## Contrôles et suites
 
 - L’entrée de chaque atelier est dans [la fiche de leçon](../../../../src/fle/b1/LessonPage.tsx). Les supports écrits, les consignes et les réponses sont dans [WorkshopPage](../../../../src/fle/grammaire/b1/WorkshopPage.tsx). La bibliothèque suit la révision des séries et conserve les identifiants historiques.
-- Le premier tirage de la fiche propose une réponse guidée, une transformation avec justification et un réemploi. Jusqu’à 48 réponses guidées peuvent être sélectionnées. Les deux autres cas sont réservés à la transformation et à la production. Les ateliers d’ouverture ont leur propre support fixe.
-- La relecture des onze formats complémentaires, de leurs explications et des éventuels doublons entre exercices réunis sur un même dossier reste nécessaire. Les activités « Grammaire en contexte » conservent leur banque propre en attendant cette relecture. Vérifier aussi le panneau d’édition sur le poste enseignant et les essais en classe. Aucune validation en classe enregistrée.
-- G174 à G191 restent à contrôler selon le nouveau cahier. La série précédemment révisée sur « dont » doit encore être rapprochée du parcours de visite.
+- Le premier tirage de la fiche propose une réponse guidée, une transformation avec justification et un réemploi. Jusqu’à 48 réponses guidées peuvent être sélectionnées. Les deux autres cas sont réservés à la transformation et à la production. Chaque atelier a son propre support. G175 a deux variantes.
+- La relecture des quinze formats complémentaires, de leurs explications et des éventuels doublons entre exercices réunis sur un même dossier reste nécessaire. Les activités « Grammaire en contexte » conservent leur banque propre en attendant cette relecture. Vérifier aussi le panneau d’édition sur le poste enseignant et les essais en classe. Aucune validation en classe enregistrée.
+- G176 à G191 restent à contrôler selon le nouveau cahier. La série précédemment révisée sur « dont » doit encore être rapprochée du parcours de visite.
 
 ### Contrôles de la première intégration
 
@@ -52,3 +63,7 @@ done
 ### Vérification complémentaire après `e97704ffd`
 
 Les tirages de 1, 2 et 48 questions ont été contrôlés avec un espacement de 0, 25 et 50 px. Lorsque la dernière question, sa transformation et le réemploi ne tiennent plus ensemble, ces deux dernières activités passent à la feuille suivante. Les 286 pages de B1.1 et les 256 pages de B1.2 passent le contrôle, sur les deux faces, y compris à 50 px. Les deux tirages de B1.2 ont été réimprimés avec les images définitives. Les 102 tests B1 et situations, les six fichiers TypeScript modifiés et l’inventaire de 3 110 accès passent les contrôles.
+
+### Contrôles de B1.3 après `8d227d95f`
+
+Les 103 tests B1 et situations passent, ainsi que les six fichiers TypeScript modifiés. L’inventaire relève 3 110 accès et 227 archives. Les deux tirages A4 de la leçon contiennent 32 pages chacun, en couleur et en niveaux de gris. Les 246 pages des tests supplémentaires de quantité et d’espacement passent le contrôle de pagination. Pour reproduire les tirages ordinaires, utiliser `FLE_LESSON=b1-l03`. Les graines 12 et 13 sont utilisées par le test des deux cartes de voyage.

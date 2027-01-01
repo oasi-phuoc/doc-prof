@@ -23,6 +23,7 @@ function practice(typeId: string, kind: GrammarUnit['kind'], c: Situation, posit
   const base = { id, source, answers: [c.full], explanation: c.reason }
   const album = c.id.startsWith('b1-l01-') && c.id.includes('/3/')
   const formation = c.id.startsWith('b1-l02-1/2/')
+  const travel = c.id.startsWith('b1-l03-') && c.id.includes('/2/')
   switch (kind) {
     case 'transform':
       return {
@@ -95,7 +96,9 @@ function practice(typeId: string, kind: GrammarUnit['kind'], c: Situation, posit
       } else if (typeId === 'gram-ex-j10-qcm-conj') {
         cue = 'Exprime un regret avec « devoir » au conditionnel passé.'
       } else if (typeId === 'gram-ex-futur-anterieur-qcm-conj') {
-        cue = 'Mets « ' + c.hint + ' » au futur antérieur.'
+        cue = (travel ? 'Mettez « ' : 'Mets « ') + c.hint + ' » au futur antérieur.'
+      } else if (travel && typeId === 'gram-ex-j9-qcm-verbe') {
+        cue = 'Utilisez « ' + c.hint + ' » pour une condition possible.'
       } else if (typeId === 'gram-ex-k11-qcm-verbe') {
         cue = formation ? c.cue : 'Utilise « à », « de » ou « d’ ».'
       } else if (typeId === 'gram-ex-k7-qcm-verbe') {
@@ -154,7 +157,7 @@ function withStory(bank: GrammarBank, story: SituationBank): GrammarBank {
       : story.cases.map((c, i) => practice(bank.activityId, kind, c, i))
   // Les trois séries « ce qui / ce que / ce dont » reprenaient les mêmes
   // amorces, avec plusieurs élisions fautives. Les anciens tirages restent lisibles.
-  const workshop = story.revision === 3 || (story.unit.startsWith('b1-l02-') && story.revision === 2)
+  const workshop = story.revision === 3 || (/^b1-l0[23]-/.test(story.unit) && story.revision === 2)
   const replace = story.unit === 'b1-l13-2' || workshop
   const instructions = { ...bank.instructions }
   if (kind === 'transform' && !bank.activityId.includes('-progressive-'))
@@ -171,6 +174,10 @@ function withStory(bank: GrammarBank, story: SituationBank): GrammarBank {
   if (workshop) {
     if (kind === 'transform') instructions.transform = 'Lisez la consigne. Réécrivez la phrase en gardant les faits.'
     if (kind === 'correct') instructions.correct = 'Corrigez la partie indiquée. Réécrivez la phrase.'
+    if (kind === 'completion' && story.unit === 'b1-l03-2') {
+      instructions.choice = 'Choisissez le verbe pour une condition possible.'
+      instructions.gap = 'Complétez la condition. Gardez la conséquence au futur.'
+    }
     if (kind === 'completion' && story.unit === 'b1-l02-1') {
       instructions.choice = 'Choisissez la préposition. Vérifiez si elle se combine avec un article.'
       instructions.gap = 'Complétez avec la préposition et l’article nécessaires.'
@@ -179,6 +186,9 @@ function withStory(bank: GrammarBank, story: SituationBank): GrammarBank {
   return {
     ...bank,
     revision: bank.revision + '-situations-b1-' + story.revision,
+    objective: workshop && story.unit === 'b1-l03-2'
+      ? 'Relier une condition possible au présent à une solution de voyage au futur.'
+      : bank.objective,
     instructions,
     units: replace ? additions : [...bank.units, ...additions],
   }
