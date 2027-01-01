@@ -69,28 +69,6 @@ function Son() {
   </>
 }
 
-function Situation() {
-  return <>
-    <Scene src={scenes.couple} alt="Léo et Ana sourient.">
-      <p>– Léo, tu <b>es</b> marié ?</p>
-      <p>– Non, je ne <b>suis</b> pas marié.</p>
-      <p>Je <b>suis</b> en couple avec Ana.</p>
-    </Scene>
-    <Forms head={['La personne', 'Sa situation']} rows={[
-      ['Moi', <>Je <b>suis</b> célibataire.</>],
-      ['Toi', <>Tu <b>es</b> en couple ?</>],
-      ['Mila', <>Elle <b>est</b> fiancée.</>],
-      ['Marc', <>Il <b>est</b> divorcé.</>],
-      ['Ana et moi', <>Nous <b>sommes</b> en couple.</>],
-      ['Je parle à Rosa et Jean', <>Vous <b>êtes</b> mariés ?</>],
-      ['Je parle de Rosa et Jean', <>Ils <b>sont</b> mariés.</>],
-    ]}/>
-    <Remember>Je dis ma situation après le verbe <b>être</b>.<br/>
-      Je peux être en couple sans être marié.<br/>
-      Sur un formulaire, je demande à la personne quelle case cocher.</Remember>
-  </>
-}
-
 function Feminin() {
   return <>
     <Scene src={scenes.engagement} alt="Mila montre sa bague de fiançailles.">
@@ -209,14 +187,60 @@ function Presentation() {
   </>
 }
 
-function Temps() {
-  const rows=[
+function AccordSituation() {
+  const forms = ['marié','fiancé','séparé','divorcé','seul','veuf','célibataire']
+  return <>
+    <Scene src={scenes.grandparents} alt="Jean et Rosa">
+      <p>Jean est marié. Rosa est mariée.</p><p>Ils sont mariés.</p>
+    </Scene>
+    <p>Pour dire sa situation, on utilise le verbe <b>être</b> vu dans « Identité ». L’adjectif s’accorde avec le sujet.</p>
+    <p>Je suis · Tu es · Il / Elle est · Nous sommes · Vous êtes · Ils / Elles sont</p>
+    <table className="fg-forms">
+      <thead><tr>{['Il est','Elle est','Ils sont','Elles sont'].map(h=><th key={h}>{h}</th>)}</tr></thead>
+      <tbody>{forms.map(m=>{
+        const f=m==='veuf'?'veuve':m.endsWith('e')?m:m+'e'
+        return <tr key={m}><td>{m}</td><td>{f}</td><td>{m}<b>s</b></td><td>{f}<b>s</b></td></tr>
+      })}</tbody>
+    </table>
+    <Remember>Au féminin, on ajoute souvent <b>e</b>. Si le mot finit déjà par e, il reste identique. Attention à <b>veuf → veuve</b>.<br/>
+      Au pluriel, on ajoute <b>s</b>. Pour un groupe mixte, on utilise le masculin pluriel.<br/>
+      « En couple » ne change pas. Elles sont en couple.</Remember>
+  </>
+}
+
+const timeExamples=[
     ['Depuis','Situation qui continue','Je suis marié depuis 5 ans.'],
     ['Il y a','Événement passé','J’ai divorcé il y a 2 ans.'],
     ['Pendant','Durée d’une situation','J’ai été marié pendant 10 ans.'],
     ['Dans','Événement futur','Je vais me marier dans 3 mois.'],
     ['En','Année d’un événement','Je me suis marié en 2020.'],
   ]
+
+export function Timeline() {
+  const tracks = [
+    [10,70,'5 ans','Le mariage a commencé il y a cinq ans. Il est toujours marié.',scenes.grandparents],
+    [36,36,'2 ans avant','Le point indique le moment du divorce. Le divorce est terminé.', '/lib/images/grammaire/fle/vocabulaire/divorce.webp'],
+    [5,49,'10 ans','Les deux points marquent le début et la fin du mariage. Il est terminé.',scenes.couple],
+    [92,92,'3 mois après','Le mariage aura lieu dans le futur. Il n’a pas encore eu lieu.',scenes.engagement],
+    [18,18,'2020','Le point indique l’année du mariage. On ne connaît pas sa durée.',scenes.couple],
+  ] as const
+  return <div className="fg-lesson"><h2>Les indicateurs temporels sur la ligne du temps</h2>
+    {tracks.map(([a,b,label,info,image],i)=><section key={label} style={{display:'flex',gap:'4mm',alignItems:'center',breakInside:'avoid'}}>
+      <img src={image} alt="" style={{width:'23mm',height:'23mm',objectFit:'contain'}}/>
+      <div style={{flex:1}}><b>{timeExamples[i][2]}</b>
+        <svg viewBox="0 0 500 63" style={{display:'block',width:'100%',color:'var(--fle-ink, #246e79)'}}>
+          <path d="M6 29H492l-7 -5m7 5l-7 5" stroke="currentColor" fill="none"/>
+          <path d="M350 19V43" stroke="currentColor" strokeDasharray="3 2"/>
+          <text x="350" y="15" textAnchor="middle" fill="currentColor">Maintenant</text>
+          <line x1={5*a} x2={5*b} y1="29" y2="29" stroke="currentColor" strokeWidth="6"/>
+          {[a,b].map((x,j)=><circle key={j} cx={5*x} cy="29" r="6" fill="currentColor"/>)}
+          <text x={Math.min(442,(a+b)*2.5)} y="55" textAnchor="middle">{label}</text>
+        </svg>{info}</div>
+    </section>)}
+  </div>
+}
+
+function Temps() {
   return <>
     <Scene src={scenes.grandparents} alt="Rosa et Jean, les grands-parents de Mila.">
       <p>– Depuis quand êtes-vous mariés ?</p>
@@ -225,7 +249,7 @@ function Temps() {
     </Scene>
     <table className="fg-forms">
       <thead><tr><th>Indicateur</th><th>Utilisation</th><th>Exemple</th></tr></thead>
-      <tbody>{rows.map(([word,use,example])=><tr key={word}>
+      <tbody>{timeExamples.map(([word,use,example])=><tr key={word}>
         <th scope="row"><b>{word}</b></th><td>{use}</td><td>{example}</td>
       </tr>)}</tbody>
     </table>
@@ -261,7 +285,7 @@ function Prepositions() {
 const lessons = {
   temps: Temps, prepositions: Prepositions,
   mon: Mon, ton: Ton, son: Son,
-  situation: Situation, feminin: Feminin, pluriel: Pluriel,
+  situation: AccordSituation, feminin: Feminin, pluriel: Pluriel,
   possessifs: Possessifs, lien: Lien, presentation: Presentation,
 }
 

@@ -7,12 +7,8 @@ const lessons = {
     ['mon', 'Déterminants possessifs'],
   ],
   etatCivil: [
-    ['ton', 'Ton, ta et tes'],
-    ['son', 'Son, sa et ses'],
-    ['situation', 'Dire sa situation avec « être »'],
+    ['situation', 'L’accord des adjectifs au féminin et au pluriel'],
     ['temps', 'Les indicateurs temporels'],
-    ['feminin', 'L’accord au féminin'],
-    ['pluriel', 'L’accord au pluriel'],
   ],
   parente: [
     ['prepositions', 'Les prépositions et la famille'],
@@ -21,7 +17,7 @@ const lessons = {
   ],
 } as const satisfies Partial<Record<Intro, readonly (readonly [string,string])[]>>
 
-type Lesson = typeof lessons[keyof typeof lessons][number] | readonly ['possessifs','Les pronoms possessifs']
+type Lesson = readonly ['ton'|'son'|'feminin'|'pluriel',string] | typeof lessons[keyof typeof lessons][number] | readonly ['possessifs','Les pronoms possessifs']
 export type Notion = Lesson[0]
 
 export function notionsFor(unit: string): readonly Lesson[] | undefined {
@@ -40,8 +36,6 @@ export function notionFor(unit: string, notion: string | undefined = mainNotions
 
 // Les identifiants des formats restent stables dans les dossiers enregistrés.
 const practiceOrder:Partial<Record<Intro,readonly Notion[]>> = {
-  etatCivil: ['ton','ton','ton','son','son','son','son','situation','situation','situation',
-    'feminin','feminin','feminin','pluriel','pluriel','pluriel'],
   parente: Array.from({length:16},(_,i)=>i===9 || i===10 ? 'lien' : i>=14 ? 'presentation' : 'possessifs'),
 }
 export function practiceNotion(unit:string,id:number) {

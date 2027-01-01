@@ -3,16 +3,25 @@ import { series } from '../comprehension/practice'
 import { extendedFamilies, treePortrait, ofName } from '../dossier/tree-families'
 import { portrait } from '../vocabulaire/famille'
 import { guestImage } from '../vocabulaire/famille-cartes'
+import { nationalites } from '../dossier/banques.json'
 import { markers, preps, relationBank, timeBank } from './relations-bank'
 
 // Notion, intitulé du menu, consigne, taille initiale et étape de progression.
 export const familyModes={
-  repere:['temps','Reconnaître le repère de temps','Entourez le bon indicateur de temps.',6,1],
-  calendrier:['temps','Compléter avec les cinq indicateurs','Complétez les phrases avec les indicateurs proposés.',5,2],
-  duree:['temps','Situer les événements sans aide','Complétez chaque phrase avec un indicateur de temps.',6,2],
-  chronologie:['temps','Distinguer les moments de la vie','Complétez chaque histoire avec deux indicateurs de temps.',4,3],
-  reformuler:['temps','Du repère à la phrase','Écrivez une phrase avec les mots indiqués. Ajoutez le bon indicateur de temps.',4,4],
-  raconter:['temps','Raconter deux moments en famille','Lisez les notes et écrivez deux phrases. Situez les événements dans le temps.',2,5],
+  rappelEtre:['situation','Rappel du verbe être','Complétez avec être au présent.',8,1],
+  accordTable:['situation','Le genre et le nombre','Complétez les quatre formes de chaque adjectif.',6,1],
+  accordChoix:['situation','Choisir la bonne forme','Entourez la bonne forme de l’adjectif.',9,2],
+  accordFin:['situation','Compléter les terminaisons','Complétez la fin des adjectifs.',10,2],
+  accordGenre:['situation','Du masculin au féminin et inversement','Réécrivez chaque phrase avec le sujet proposé.',6,3],
+  accordNombre:['situation','Du singulier au pluriel et inversement','Réécrivez chaque phrase avec le sujet proposé.',6,3],
+  accordImage:['situation','Écrire la situation à partir de l’image','Observez la scène et utilisez l’indice pour compléter la phrase.',6,3],
+  accordProfil:['situation','Se présenter','Imaginez que vous êtes cette personne. Présentez-vous avec je.',2,4],
+  accordOrdre:['situation','Remettre les mots dans l’ordre','Remettez les mots dans l’ordre pour écrire une phrase.',6,4],
+  repere:['temps','La bonne forme','Entourez le bon indicateur de temps.',6,1],
+  calendrier:['temps','Compléter les phrases','Complétez les phrases avec les indicateurs proposés. Vous pouvez les réutiliser.',10,2],
+  duree:['temps','Situer les situations sans aide','Complétez chaque phrase avec un indicateur de temps.',10,2],
+  chronologie:['temps','Distinguer les moments de la vie','Complétez chaque histoire avec deux indicateurs de temps.',10,3],
+  portraitTemps:['temps','Décrire une personne','Présentez ce membre de votre famille. Précisez son métier, son origine ou sa nationalité, puis situez les deux moments dans le temps.',2,5],
 
   // Modèle 12
   observer:['prepositions','Observer un mini-arbre','Observez le portrait et le mini-arbre, puis complétez les phrases avec la bonne préposition.',2,1],
@@ -49,7 +58,7 @@ export type FamilyMode=keyof typeof familyModes
 export const relationModes=Object.keys(familyModes) as FamilyMode[]
 export const stages=['Découverte','Application','Consolidation','Transformation','Production']
 type Profile={name:string,partner:string,child:string,relative:string,photo:string,details:string[],link:string}
-type Row={prompt:string,answer:string,choices?:string[],profile?:Profile}
+type Row={image?:string,flag?:string,forms?:string[],prompt:string,answer:string,choices?:string[],profile?:Profile}
 const pair=(prompt:string,answer:string):Row=>({prompt,answer})
 const missing=(text:string):Row=>{
   const answers=[...text.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1])
@@ -66,18 +75,11 @@ const stories=[
   'Mon neveu est né [il y a] trois mois. Je le garde tous les jeudis [depuis] janvier.',
   'Ma sœur va se marier [dans] un mois. Elle est fiancée [depuis] un an.',
   'Mon grand-père a pris cette photo [en] 1980. Je l’ai retrouvée [il y a] deux jours.',
-]
-const notes=[
-  ['Emma et Paul • rencontre en 2018 • mariage dans six mois','Emma et Paul se sont rencontrés en 2018. Ils vont se marier dans six mois.'],
-  ['Nina • naissance de son fils il y a trois ans • vit à Genève depuis mai','Nina a eu un fils il y a trois ans. Elle habite à Genève depuis mai.'],
-  ['Ali • visite chez ses cousins pendant tout le week-end • retour il y a une heure','Ali est resté chez ses cousins pendant tout le week-end. Il est rentré il y a une heure.'],
-  ['Mia • divorce en 2022 • célibataire depuis cette date','Mia a divorcé en 2022. Elle est célibataire depuis cette date.'],
-  ['Tom • arrivée de ses grands-parents dans deux jours • séjour pendant les vacances','Les grands-parents de Tom vont arriver dans deux jours. Ils vont rester pendant les vacances.'],
-  ['Léa • départ de sa tante il y a une semaine • prochaine visite dans un mois','La tante de Léa est partie il y a une semaine. Elle va revenir dans un mois.'],
-  ['Ana et Julie • amies depuis 2010 • voyage ensemble en 2024','Ana et Julie sont amies depuis 2010. Elles ont voyagé ensemble en 2024.'],
-  ['Sami • fiancé depuis juin • fête dans trois semaines','Sami est fiancé depuis juin. Il va faire une fête dans trois semaines.'],
-  ['Nora • photos pendant tout le mariage • album terminé il y a deux jours','Nora a pris des photos pendant tout le mariage. Elle a fini son album il y a deux jours.'],
-  ['Luc • naissance en 1990 • papa depuis lundi','Luc est né en 1990. Il est papa depuis lundi.'],
+  'Mon frère est né [en] 1998. Il va se marier [dans] deux mois.',
+  'Ma cousine a divorcé [il y a] un an. Elle vit seule [depuis] ce jour.',
+  'Ma tante a vécu à Lyon [pendant] toute son enfance. Elle est partie [en] 2009.',
+  'Mes parents se sont mariés [en] 2001. Ils habitent ici [depuis] janvier.',
+  'Mon oncle va venir [dans] une semaine. Je ne l’ai pas vu [depuis] Noël.',
 ]
 const doubles=[
   'Paul est marié [à] Sophie et il est le père [de] Lucas.',
@@ -157,6 +159,7 @@ function person(sentence:string){ return sentence.split(/ (?:suis|es|est|êtes|s
 
 function practiceRows(mode:FamilyMode,draw:number):Row[]{
   const rng=createRng(draw+417)
+  if(familyModes[mode][0]==='situation'||mode==='portraitTemps')return civilRows(mode,draw)
   const time=familyModes[mode][0]==='temps'
   const source=time?timeBank:relationBank
   const options=time?markers:preps
@@ -174,7 +177,6 @@ function practiceRows(mode:FamilyMode,draw:number):Row[]{
   }
   if(mode==='observer'||mode==='carte'||mode==='presenter')return profiles(mode)
   if(mode==='doubles'||mode==='chronologie')return (time?stories:doubles).map(missing)
-  if(mode==='raconter')return notes.map(([prompt,answer])=>pair(prompt,answer))
   if(mode==='inverse')return inverse.flatMap(([a,word,b,other])=>{
     const first=relationship(a,word,b),second=relationship(b,other,a)
     return [pair(first,second),pair(second,first)]
@@ -205,7 +207,6 @@ function practiceRows(mode:FamilyMode,draw:number):Row[]{
     const {gap,full,answer}=c
     const [left,right]=gap.split('…')
     switch(mode){
-      case 'reformuler':return pair(left.trim()+' / '+right.trim(),full)
       case 'classer':return pair(full,c.hint==='indiquer un lien avec « de »'?'parenté':'couple')
       case 'comparerDeux':
       case 'choix':
@@ -218,7 +219,7 @@ function practiceRows(mode:FamilyMode,draw:number):Row[]{
         }
         const distractors=shuffle(rng,options.filter(x=>x!==answer &&
           !(answer==='à' && x==='avec')))
-        const choices=shuffle(rng,[answer,...distractors.slice(0,mode==='choix'?2:1)])
+        const choices=shuffle(rng,[answer,...distractors.slice(0,mode==='comparerDeux'?1:2)])
         return {prompt:gap,answer,choices}
       }
       case 'corriger':{
@@ -244,14 +245,18 @@ function practiceRows(mode:FamilyMode,draw:number):Row[]{
 // conservent les mêmes cartes, phrases et choix après réouverture.
 export function familyPractice(mode:FamilyMode,draw=0,quantity?:number){
   // Deux exercices voisins ne doivent pas présenter la même série.
-  const rng=createRng(draw+37+relationModes.indexOf(mode)*BLOCK_SEED_STEP)
+  // Garder la graine des exercices de parenté déjà enregistrés.
+  const position=relationModes.indexOf(mode)
+  const slot=familyModes[mode][0]==='prepositions'?position-relationModes.indexOf('observer')+6:
+    familyModes[mode][0]==='temps'?position-relationModes.indexOf('repere'):position+100
+  const rng=createRng(draw+37+slot*BLOCK_SEED_STEP)
   const base=practiceRows(mode,draw)
   let ordered=shuffle(rng,base)
   if(mode==='demander'||mode==='construire'){
     ordered=ordered.filter(r=>! /^(Je |Tu |Vous |Nous |Mon |Ma |Ton |Ta |Son |Sa |Elle |Il )/.test(r.prompt))
   }
   // Équilibrer chaque série, même si une forme est plus fréquente dans la banque.
-  if(['calendrier','classer','choix','comparerDeux','aide','seul','intrus','repere','construire','demander'].includes(mode)){
+  if(['calendrier','duree','classer','choix','comparerDeux','aide','seul','intrus','repere','construire','demander'].includes(mode)){
     const groups=new Map<string,Row[]>()
     for(const row of ordered){
       const key=mode==='intrus'?row.prompt:mode==='construire'||mode==='demander'?
@@ -269,8 +274,8 @@ export function familyPractice(mode:FamilyMode,draw=0,quantity?:number){
   }
   const minimum=mode==='relier'?2:1
   const count=Math.min(ordered.length,Math.max(minimum,Math.round(quantity||familyModes[mode][3])))
-  const locked=['observer','carte','presenter','relier','intrus'].includes(mode)
-  const n=mode==='choix'?3:mode==='repere'||mode==='comparerDeux'?2:0
+  const locked=familyModes[mode][0]==='situation'||mode==='portraitTemps'||['observer','carte','presenter','relier','intrus'].includes(mode)
+  const n=mode==='choix'||mode==='repere'?3:mode==='comparerDeux'?2:0
   const fields=locked?[]:mode==='ordre'?['Phrase à remettre dans l’ordre']:
     ['Énoncé','Réponse',...Array.from({length:n},(_,i)=>'Proposition '+(i+1))]
   const gaps=['comparerDeux','aide','seul','choix','doubles','comparer','repere','calendrier','duree','chronologie']
@@ -290,4 +295,92 @@ export function familyPractice(mode:FamilyMode,draw=0,quantity?:number){
     return (name?name+' · ':'')+(mode==='intrus'?choices.join(' / '):n?prompt.replace('…','('+choices.join(' / ')+')'):prompt)
   }
   return result
+}
+
+const civilForms = [
+  ['marié','mariée','mariés','mariées'],
+  ['fiancé','fiancée','fiancés','fiancées'],
+  ['séparé','séparée','séparés','séparées'],
+  ['divorcé','divorcée','divorcés','divorcées'],
+  ['seul','seule','seuls','seules'],
+  ['veuf','veuve','veufs','veuves'],
+  ['célibataire','célibataire','célibataires','célibataires'],
+]
+
+function civilRows(mode:FamilyMode,draw:number):Row[]{
+  const rng=createRng(draw+594)
+  const people=[
+    ['nina','Nina','Ma tante','infirmière'],['marc','Marc','Mon oncle','boulanger'],
+    ['ines','Inès','Ma sœur','vendeuse'],['leo','Léo','Mon frère','cuisinier'],
+    ['rosa','Rosa','Ma grand-mère','médecin'],['jean','Jean','Mon grand-père','jardinier'],
+  ] as const
+  if(mode==='portraitTemps'||mode==='accordProfil'){
+    const variants=shuffle(rng,[0,1,2])
+    return people.map(([id,name,relation,job],i)=>{
+      const female=i%2===0
+      const subject=female?'Elle':'Il'
+      const suffix=female?'e':''
+      const image=portrait(id)
+      if(mode==='accordProfil'){
+        const forms=shuffle(rng,civilForms)[0]
+        return {image,prompt:name+' · '+forms[0]+' (masculin singulier)',answer:'Je m’appelle '+name+'. Je suis '+forms[Number(female)]+'.'}
+      }
+      const [country,origin,nationality]=shuffle(rng,[
+        ['la France','de France','français'+suffix],['la Suisse','de Suisse','suisse'],
+        ['le Portugal','du Portugal','portugais'+suffix],['l’Italie','d’Italie',female?'italienne':'italien'],
+      ])[0]
+      const variant=variants[i%3]
+      const detail=['Métier · '+job,'Pays · '+country,'Nationalité · '+nationality][variant]
+      const sentence=['est '+job,'vient '+origin,'est '+nationality][variant]
+      const [notes,history]=shuffle(rng,[
+        ['divorce · 5 ans avant aujourd’hui / en couple · 2 ans, encore maintenant',
+          'a divorcé il y a cinq ans. '+subject+' est en couple depuis deux ans.'],
+        ['fiançailles · 1 an, encore maintenant / mariage · 3 mois après aujourd’hui',
+          'est fiancé'+suffix+' depuis un an. '+subject+' va se marier dans trois mois.'],
+        ['mariage · 2015 / divorce · 2022',
+          's’est marié'+suffix+' en 2015. '+subject+' a divorcé en 2022.'],
+        ['vie en couple · 6 ans au total / séparation · 2 mois avant aujourd’hui',
+          'a vécu en couple pendant six ans. '+subject+' s’est séparé'+suffix+' il y a deux mois.'],
+      ])[0]
+      return {image,flag:variant?nationalites.find(c=>c.word===country)?.image:undefined,
+        prompt:name+' · '+relation.toLowerCase()+'\n'+detail+'\n'+notes,
+        answer:relation+' s’appelle '+name+'. '+subject+' '+sentence+'.\n'+subject+' '+history}
+    })
+  }
+  if(mode==='accordTable')return civilForms.map(forms=>({forms,prompt:forms[0],answer:forms.join(' / ')}))
+  if(mode==='rappelEtre')return [
+    ['Je','suis','en couple'],['Tu','es','célibataire'],['Ma tante','est','veuve'],['Nous','sommes','en couple'],
+    ['Vous','êtes','en couple'],['Mes parents','sont','mariés'],['Mon frère','est','fiancé'],['Mes sœurs','sont','divorcées'],
+    ['Mes oncles','sont','séparés'],['Ma mère','est','seule'],['Mon cousin','est','marié'],['Elles','sont','fiancées'],
+  ].map(([who,verb,state])=>pair(who+' … '+state+'.',verb))
+  const families=[
+    ['Mon cousin','Ma cousine','Mes cousins','Mes cousines'],
+    ['Mon frère','Ma sœur','Mes frères','Mes sœurs'],
+    ['Mon oncle','Ma tante','Mes oncles','Mes tantes'],
+    ['Mon neveu','Ma nièce','Mes neveux','Mes nièces'],
+  ]
+  const clues=['Le mariage a eu lieu hier.','Le mariage est prévu en juin.','La séparation est récente.',
+    'Le divorce est officiel.','Personne ne partage le logement.','Le conjoint est décédé.']
+  const images=['mariee','fiancee','separation','divorces','ines','jean']
+  return civilForms.flatMap((forms,k):Row[]=>{
+    if(mode==='accordImage' && k>=6 || mode==='accordChoix' && k===6)return []
+    const subjects=families[(k+Math.abs(Math.trunc(draw)))%families.length]
+    return (mode==='accordImage'?subjects.slice(0,2):subjects).map((who,i)=>{
+      const lead=who+(i<2?' est ':' sont ')
+      const answer=forms[i]
+      const full=lead+answer+'.'
+      if(mode==='accordGenre'||mode==='accordNombre'){
+        const j=i^(mode==='accordGenre'?1:2)
+        return pair(full+' → '+subjects[j],subjects[j]+(j<2?' est ':' sont ')+forms[j]+'.')
+      }
+      if(mode==='accordOrdre')return pair(full,full)
+      if(mode==='accordFin'){
+        const stem=k===5?'veu':forms[0].slice(0,-1)
+        return pair(lead+stem+'….',answer.slice(stem.length))
+      }
+      if(mode==='accordImage')return {prompt:clues[k]+' '+lead+'….',answer,
+        image:'/lib/images/grammaire/fle/'+([0,2,3].includes(k)?'vocabulaire/':'famille/')+images[k]+'.webp'}
+      return {prompt:lead+'….',answer,choices:shuffle(rng,[answer,...shuffle(rng,forms.filter(x=>x!==answer)).slice(0,2)])}
+    })
+  })
 }

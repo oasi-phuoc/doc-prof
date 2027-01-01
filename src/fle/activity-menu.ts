@@ -248,11 +248,11 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   }
   if (notions) {
     for (const [grammarNotion,section] of notions) {
-      if(grammarNotion==='prepositions'||grammarNotion==='temps'){
+      if(grammarNotion==='situation'||grammarNotion==='prepositions'||grammarNotion==='temps'){
         for(const familyMode of relationModes){
           const [notion,title,,,level]=familyModes[familyMode]
           if(notion!==grammarNotion)continue
-          const id=familyMode==='aide'?'grammaire':'famille-'+familyMode
+          const id=familyMode==='aide'||familyMode==='rappelEtre'?'grammaire':'famille-'+familyMode
           items.push({id,type:anchor,category:'Grammaire',section,label:title,stage:stages[level-1],
             options:{part:'grammaire',grammarNotion,familyMode}})
         }
@@ -271,7 +271,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   if (objectives.has(unit)) {
     for (const subject of ['vocabulaire','grammaire'] as Subject[]) {
       const grammar = subject === 'grammaire'
-      if (grammar && verb) continue
+      if (grammar && (verb || unit==='etatCivil')) continue
       const core = new Set<number>(grammar ? [] : [16,25,26])
       if (!grammar) {
         const training = {subject,sequence:lesson.level === 'A1' ? 'a1' : 'a2'} as const

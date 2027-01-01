@@ -21,3 +21,23 @@
 .fr-relations .fr-group { display:inline-flex; align-items:center; gap:2px; margin-right:3px; }
 .fr-relations .phrase-bubble { font-size:inherit; padding:.2em .35em; print-color-adjust:exact; }
 .fr-relations[data-kind="intrus"] p { margin-top:1.5mm; }
+
+.fr-relations:is([data-kind="repere"],[data-kind="accordChoix"]) .fp-choices,
+.fr-relations[data-kind="calendrier"] .fp-words {
+  background:color-mix(in srgb,var(--fle-ink) 12%,white);
+  border:none; border-radius:1.5mm; padding:0.6mm 2mm; print-color-adjust:exact;
+}
+.fr-relations[data-kind="calendrier"] .fp-words { padding:2mm; text-align:center; }
+.fr-relations .civil-profile { display:flex; align-items:center; gap:4mm; white-space:pre-line; }
+.fr-relations .civil-profile img { width:23mm; height:25mm; object-fit:contain; }
+.fr-relations .civil-profile img + div + img { width:14mm; }
+.fr-relations .civil-icon { width:14mm; height:14mm; object-fit:contain; vertical-align:middle; }
+.fr-relations:is([data-kind="accordTable"],[data-kind="accordImage"],[data-kind="rappelEtre"]) .fp-gap { width:7em; }
+.fr-relations[data-kind="portraitTemps"] .fp-line { display:block; height:auto; min-height:8mm; white-space:normal; }
+
+.fr-relations:is([data-kind="repere"],[data-kind="accordChoix"]) .fp-choices {
+  border:.35mm solid var(--fle-ink); display:inline-block; white-space:normal;
+}
+.fr-relations:is([data-kind="repere"],[data-kind="accordChoix"]) .fr-attached { white-space:normal; }
+.fr-relations[data-kind="accordTable"] table { width:100%; border-collapse:collapse; }
+.fr-relations[data-kind="accordTable"] :is(td,th) { padding:2mm; border:.25mm solid var(--fle-ink); }

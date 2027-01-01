@@ -70,15 +70,27 @@ export function familyExercise(mode:FamilyMode,face:Face,correction:boolean){
     </section>
   }
   function item(row:Row,i:number){
+    if(mode==='accordImage')return <><img className="civil-icon" src={row.image} alt=""/> {gaps(row)}</>
+    if(mode==='portraitTemps'||mode==='accordProfil')return <>
+      <div className="civil-profile"><img src={row.image} alt=""/><div>{row.prompt}</div>
+        {row.flag&&<img src={row.flag} alt="Drapeau"/>}</div>
+      {row.answer.split('\n').map((part,j)=><div key={j}>{line(part,true)}</div>)}
+      {mode==='portraitTemps'&&!correction&&<>{line('',true)}{line('',true)}</>}
+    </>
     if(mode==='classer')return <>{row.prompt} {line(row.answer)}</>
     if(mode==='intrus')return <><b>{row.prompt.toUpperCase()}</b>{row.choices!.map(s=>
       <p key={s}><AnswerBox checked={correction&&s===row.answer}/> {s}</p>)}</>
-    if(['ordre','corriger','inverse','construire','demander','presenter','reformuler','raconter'].includes(mode))
-      return <>{mode==='ordre'?order(row.prompt,i):row.profile?<><b>{row.profile.name}</b> · {row.prompt}</>:row.prompt}
+    if(['ordre','accordOrdre','accordGenre','accordNombre','corriger','inverse','construire','demander','presenter','portraitTemps'].includes(mode))
+      return <>{mode==='ordre'||mode==='accordOrdre'?order(row.prompt,i):row.profile?<><b>{row.profile.name}</b> · {row.prompt}</>:row.prompt}
         {row.answer.split('\n').map((part,index)=><div key={index}>{line(part,true)}</div>)}</>
     return gaps(row)
   }
   function body(){
+    if(mode==='accordTable')return <table className="fg-forms">
+      <thead><tr>{['Il est','Elle est','Ils sont','Elles sont'].map(h=><th key={h}>{h}</th>)}</tr></thead>
+      <tbody>{rows.map(row=><tr key={row.prompt}>{row.forms!.map((form,i)=>
+        <td key={i}>{i===0?form:line(form)}</td>)}</tr>)}</tbody>
+    </table>
     if(mode==='relier'){
       let right=shuffle(createRng(draw+offset+41),rows)
       if(right.length>1 && right.some((r,i)=>r===rows[i]))right=rows.slice(1).concat(rows[0])
@@ -102,7 +114,7 @@ export function familyExercise(mode:FamilyMode,face:Face,correction:boolean){
     <Consigne text={familyModes[mode][2]}/>
     {['aide','comparer','calendrier'].includes(mode)&&<p className="fp-words"><b>{(mode==='calendrier'?markers:preps).join('　–　')}</b></p>}
     {mode==='inverse'&&<p className="fp-example"><b>Exemple</b>　Sophie est la mère de Paul. → Paul est le fils de Sophie.</p>}
-    {correction && ['construire','demander','presenter','reformuler','raconter'].includes(mode) &&
+    {correction && ['construire','demander','presenter','portraitTemps'].includes(mode) &&
       <p className="fp-example"><b>Exemples de réponses.</b> Acceptez toute autre phrase correcte qui respecte les informations.</p>}
     {body()}
   </div>
