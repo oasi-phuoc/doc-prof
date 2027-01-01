@@ -110,8 +110,10 @@ const firstIndex = {
   'a2-l11':37,
   'poterieA2':34,
   'a2-l12':34,
+  'saladeA2':37,
 }
 const topics = {
+  'saladeA2':/salade|saladier|repas|déjeun|légume|tomate|cuisin|couteau|r[îi]z|recette|sauce|soupe|concombre|couvert|dîner|pain|marché|plat|prépar|invité|goûter|fourchette/iu,
   'a2-l12':/peint|essai|matériel|pinceau|photo|dessin|couleur|tableau|prêt|feuille|crayon|cours|papier|gomme|palette|atelier/iu,
   'poterieA2':/poterie|potière|vase|bol|four|cuisson|outil|assiette|pinceau|terre|inscri|tablier|tasse|peinture|atelier|cours|fiche|formulaire|retrait|pot |pots /iu,
   'a2-l11':/midi|déjeune|repas|déjeun|menu|attend|pause|service|plat|mang|salade|cantine|restaurant|comman|sandwich|pâtes|addition|poulet|café|pizz|cuisson|buffet|caisse|soupe|livraison/iu,
