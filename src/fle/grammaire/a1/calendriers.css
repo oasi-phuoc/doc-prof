@@ -18,3 +18,12 @@
 .fm-affiche { text-align:center; flex:2; border-left:.6mm solid var(--fle-ink); }
 .fm-annonce > span:first-child { flex:3; }
 .fm-agenda[data-atelier="142"] .fd-verb-choices { white-space:nowrap; }
+.fm-agenda .fm-semaines { border-collapse:collapse; width:100%; margin:1mm 0; font-size:inherit; }
+.fle-training .fm-agenda .fm-semaines :is(th,td) { width:auto; white-space:nowrap; border:.25mm solid var(--fle-ink); padding:.4mm; text-align:center; font-size:inherit; line-height:1.2; }
+.fm-semaines th { background:var(--fd-soft); font-weight:normal; }
+.fm-semaines td b { color:var(--fle-ink); }
+.fm-paire { display:flex; gap:4mm; align-items:center; }
+.fm-paire > span { flex:1; }
+.fle-training .fm-agenda .fm-paire .fle-blank { min-width:10mm; }
+.fle-training .fm-agenda[data-atelier="134"] .fle-blank { min-width:66mm; }
+.fm-agenda[data-atelier="132"] .fd-verb-choices { white-space:nowrap; }

@@ -50,6 +50,7 @@ addWords('caractere',[...character,...extraCharacter,{word:'méchant'},{word:'pa
 })
 // Le code O reste réservé au QR des anciennes fiches.
 addWords('caractere',[{word:'de la patience'}],{'de la patience':'O'})
+addWords('dateInvitation',timeThemes.dateInvitation.cards,{'aujourd’hui':'P',demain:'Q',hier:'R'})
 addWords('mois',months,Object.fromEntries(months.map((m,i)=>[m.word,String.fromCharCode(65+i)])))
 // Les quinze anciens codes A–O restent attribués aux premières fiches.
 addWords('saisons',[{word:'la désalpe'},{word:'la Saint-Nicolas'}],{'la désalpe':'R','la Saint-Nicolas':'S'})

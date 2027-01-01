@@ -205,7 +205,7 @@ const {vocabulary} = get('fle/dossier/parcours')
 const {identityStories} = get('fle/entrainement/textes-identite')
 const {editDossier} = get('fle/dossier/worksheet')
 
-for (const [level,count,wordsCount] of [['a1',84,1301],['a2',55,830]]) test(level.toUpperCase()+' · lexique, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
+for (const [level,count,wordsCount] of [['a1',84,1304],['a2',55,830]]) test(level.toUpperCase()+' · lexique, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
   let n=0
   const checked = new Set()
   for (const [topic,units] of Object.entries(subthemes)) if(topic.startsWith('fle-'+level+'-')) for (const unit of units) {
@@ -229,9 +229,9 @@ for (const [level,count,wordsCount] of [['a1',84,1301],['a2',55,830]]) test(leve
       assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)
       assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[121,122,123,124,125,126],unit)
       assert.ok(grammar.every(i=>i.options.grammarRevision===3),unit)
-    } else if (unit==='mois') {
+    } else if (unit==='mois' || unit==='dateInvitation') {
       assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)
-      assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[141,142,143,144,145],unit)
+      assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),unit==='mois'?[141,142,143,144,145]:[131,132,133,134,135],unit)
       assert.ok(grammar.every(i=>i.options.grammarRevision===3),unit)
     } else if (unit==='portrait') {
       assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)

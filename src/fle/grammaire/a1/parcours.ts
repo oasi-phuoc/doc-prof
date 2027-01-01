@@ -26,6 +26,13 @@ const caractere:Record<number,Etape>={
   125:['Un témoignage à corriger','Corrigez l’accord de l’adjectif. Réécrivez chaque phrase.',5,50,'Gardez le même adjectif et corrigez sa terminaison.'],
   126:['Les bénévoles','Écrivez deux phrases avec être. Décrivez une personne, puis les deux bénévoles. Accordez les adjectifs.',3,50,'Exemples possibles. Acceptez toute formulation qui respecte les deux descriptions et les accords.'],
 }
+const calendrier:Record<number,Etape>={
+  131:['Repérer le rendez-vous unique','Observez les trois semaines. Écrivez A ou B après chaque groupe de mots.',2,50,'Le jour seul correspond à une seule marque. Avec « le », l’activité revient chaque semaine.'],
+  132:['Compléter le planning','Entourez le groupe qui convient pour chaque activité.',6,50,'Une seule fois cette semaine, sans article. Chaque semaine, avec « le ».'],
+  133:['Déplacer une seule séance','Écrivez le jour habituel et le jour de cette semaine. Suivez le modèle.',3,50,'L’activité reste la même. Seul le jour de cette semaine change.'],
+  134:['Vérifier une annonce','Le rendez-vous a lieu une seule fois. Remplacez le groupe de temps par le jour et son numéro.',2,50,'Avec le numéro, les deux formes sont possibles. Le rendez-vous est unique.'],
+  135:['Dicter deux rendez-vous','Dictez le jour habituel et le rendez-vous de cette semaine. Votre partenaire les note. Changez de rôle.',3,50,'Réponse possible. « Tous les lundis » convient aussi pour « le lundi ». Vérifiez les deux jours et le sens.'],
+}
 const mois:Record<number,Etape>={
   141:['Classer les avis','Écrivez la lettre de chaque billet dans le bon groupe.',3,12,'Avec « en », seul le mois est connu. Avec « le » et un numéro, le jour est précis.'],
   142:['Choisir le bon début','Entourez le bon mot pour compléter chaque phrase.',6,50,'Devant un mois seul, choisissez « en ». Devant le numéro du jour, choisissez « le ».'],
@@ -33,7 +40,7 @@ const mois:Record<number,Etape>={
   144:['Annoncer le changement','Le jour reste à confirmer. Réécrivez chaque annonce avec le mois seul.',5,50,'Gardez le même événement et le même mois. Enlevez le jour et remplacez « le » par « en ».'],
   145:['Écrire les deux annonces','Écrivez une phrase par annonce. Donnez le mois, puis la date précise.',3,50,'Exemples de réponses. Acceptez une autre phrase qui garde la même information avec « en » puis « le ».'],
 }
-const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,mois}
+const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois}
 export const quantites = new Map(Object.values(collections).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))
 export function debutAtelier(unit:string,id:number) {

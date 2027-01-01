@@ -28,6 +28,12 @@ test('A1.4 · calendrier, mois, fêtes et cadrans',()=>{
   assert.equal(timeThemes.dateInvitation.title,'Le calendrier')
   assert.deepEqual(labels('dateInvitation'),['le calendrier','l’année','le mois','le jour','la semaine','le week-end',
     'lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'])
+  const reperes=wordBank(lesson,'dateInvitation').filter(c=>c.optional)
+  assert.deepEqual(reperes.map(c=>c.word),['aujourd’hui','demain','hier'])
+  assert.ok(reperes.every(c=>c.audio && c.image))
+  assert.equal(new Set(reperes.map(c=>c.image)).size,3)
+  const jetons=phraseTokens('aujourd’hui','Nous sommes lundi aujourd’hui.',0)
+  assert.deepEqual(jetons.at(-1),{text:'aujourd’hui',category:'adverbe'})
   assert.equal(labels('mois').length,12)
   assert.deepEqual(labels('saisons').slice(-2),['Halloween','la Saint-Valentin'])
   assert.deepEqual(wordBank(lesson,'saisons').filter(w=>w.optional).map(w=>w.word),['la Toussaint','la Pentecôte'])
@@ -95,7 +101,7 @@ test('A1.4 · une théorie, les ateliers actifs et les cinquante situations arch
     const intro=pages.filter(p=>p.part==='grammaire')
     assert.equal(intro.length,1,unit)
     assert.equal(intro[0].grammarRevision,3)
-    const ids=unit==='mois'?[141,142,143,144,145]:[4,6,7,8,11,16]
+    const ids=unit==='dateInvitation'?[131,132,133,134,135]:unit==='mois'?[141,142,143,144,145]:[4,6,7,8,11,16]
     assert.equal(intro[0].step.session.tasks[0].id,ids[0])
     const exercises=plan(lesson,unit,{part:'grammaire',grammarRevision:3,training:{subject:'grammaire',ids}})
     assert.deepEqual(exercises.flatMap(s=>s.session.tasks.map(t=>t.id)).sort((a,b)=>a-b),ids)

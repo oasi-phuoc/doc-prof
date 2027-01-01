@@ -19,7 +19,7 @@ export function phraseTokens(word:string,sentence:string,seed:number) {
   const greeting = greetingPhrases[word]
   const pattern = greeting && greeting[0].replace('~',word.replace(/^le /,''))===sentence
     ? greeting[1] : variants?.[seed%variants.length] ?? ''
-  const pieces = sentence.replace(/[.!?…]+$/,'').match(/[^\s’']+[’']?/gu) ?? []
+  const pieces = sentence.replace(/[.!?…]+$/,'').match(/aujourd[’']hui|[^\s’']+[’']?/giu) ?? []
   return pieces.filter(w=>/[\p{L}\p{N}@]/u.test(w)).map((text,i)=>({text,category:classes[pattern[i]] ?? 'nom'}))
 }
 

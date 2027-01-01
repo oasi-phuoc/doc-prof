@@ -16,6 +16,11 @@ const week=[
   ...['A','F','E','B','C','D'].map(code=>recorded(banks.dateInvitation.find(card=>card.code===code)!)),
   ...days.map((word,i)=>({word,literal:true,image:drawing('jour-'+(i+1)),audio:'',
     definition:'Le '+ordinals[i]+' jour de la semaine.',example:'Après '+days[(i+6)%7]+', c’est ~.'})),
+  ...[
+    ['aujourd’hui','aujourdhui','Le jour où je parle.','Nous sommes jeudi 13. C’est ~.'],
+    ['demain','demain','Le jour qui vient après aujourd’hui.','Nous sommes jeudi. Je viens ~, vendredi.'],
+    ['hier','hier','Le jour qui vient avant aujourd’hui.','Nous sommes jeudi. Le cours a eu lieu ~, mercredi.'],
+  ].map(([word,id,definition,example])=>({word,literal:true,optional:true,image:drawing(id),definition,example,audio:''})),
 ]
 const seasons=[
   ...banks.saisons.slice(0,8).map(recorded),
