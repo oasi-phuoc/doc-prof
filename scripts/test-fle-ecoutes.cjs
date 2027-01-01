@@ -125,6 +125,7 @@ for (const format of formats) {
 for(const [unit,qr] of Object.entries({
   salutations:'35-112-110-49',metiers:'110-43-202-138','a1-l03':'125-43-202-134',
   'a1-l05':'61-105-138-110','a1-l09':'110-43-202-138','fle-b1-l09':'42-108-0-133',
+  'a2-l01':'105-11-133-110','a2-l02':'124-105-135-110','a2-l03':'138-105-140-110','a2-l04':'110-11-133-105',
 })){
   const old={part:'CO',coMode:'scenes',draw:111}
   assert.equal(listeningCode(unit,old),'scenes.'+qr,unit)
@@ -181,7 +182,7 @@ for(const [unit,{focus}] of Object.entries(sceneTopics)){
 console.log('Tirages thématiques, images, anciens QR et corrigés vérifiés sur',Object.keys(sceneTopics).length,'sous-thèmes.')
 
 // Les nouveaux dialogues thématiques ne doivent pas remplacer le tirage figé en version 1.
-assert.equal(revisedSceneUnits.size,69)
+assert.equal(revisedSceneUnits.size,84)
 for (const unit of revisedSceneUnits) {
   assert.equal(sceneRevisionFor(unit),2)
   for (const draw of [0,1,17,111,375]) {

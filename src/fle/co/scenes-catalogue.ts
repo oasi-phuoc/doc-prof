@@ -47,4 +47,23 @@ export const parcoursScenes:Record<string,{focus:number[],related:number[]}>={
   'musees':{focus:[25,505,515,516,1130],related:[532,564,582,115,90,129]},
   'lieuxCulturels':{focus:[6,43,17,90,1052,515],related:[371,1244,505,555,564,116]},
   'artistes':{focus:[129,1241,1242,1243,136],related:[307,1052,1130,1244,116,559]},
+  // A2 · Achats, paiement, réception et après-vente.
+  'a2-l01':{focus:[1250,1251,1252,9,568],related:[530,581,507,130,1009,1087,537]},
+  achatA2:{focus:[1253,1254,1255,1020,520],related:[504,522,530,1008,1004,1250,1252]},
+  paiementA2:{focus:[1256,1257,1258,133,533,1287],related:[522,1000,530,518,1004,1250]},
+  livraisonA2:{focus:[1259,1260,1261,373,1001,342],related:[374,375,376,377,1255,1264]},
+  savA2:{focus:[1262,1263,1264,403,1255],related:[388,398,399,400,401,1260,1250]},
+  // A2 · Mobilité et location de véhicules.
+  autoA2:{focus:[1265,1266,1270,1272,556,539],related:[1271,1227,1080,554,1018,576]},
+  'a2-l02':{focus:[1267,1268,1269,135,541,48,49],related:[26,517,527,549,571,1225]},
+  locationAutoA2:{focus:[1270,1271,1272,1266,556],related:[539,1018,1227,1080,1228,1265]},
+  // A2 · Chercher, visiter et aménager un logement.
+  'a2-l03':{focus:[1273,1274,378,379,380,387],related:[381,382,384,1275,1276,1277]},
+  visiteA2:{focus:[1275,1276,1277,383,384,387],related:[378,381,385,1279,1280,1274]},
+  demenagementA2:{focus:[1278,1279,1280,374,386],related:[384,385,414,377,1276,1271,1277]},
+  // A2 · Services et démarches administratives.
+  'a2-l04':{focus:[1281,1282,1283,1093,374],related:[1273,1285,545,376,1286,52]},
+  sejourA2:{focus:[1284,1285,1286,1013,545],related:[1093,1281,1273,52,1282,1283]},
+  banqueA2:{focus:[1287,1288,1019,133,533],related:[1256,1258,1281,1273,1284,1286]},
+  forfaitA2:{focus:[1289,1290,568],related:[1250,1287,1281,1284,1258,1019,1036,1256]},
 }
