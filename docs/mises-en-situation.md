@@ -310,11 +310,11 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Choisir une tenue avant de s’habiller pour un stage | Disponible |
 | | | Préparer une affiche des gestes avant la piscine | Disponible |
 | | | Indiquer ce qui manque pour se laver au vestiaire | Disponible |
-| 4. Les trois repas | Conjuguer se mettre à table | Commander son repas à la cantine | Texte prêt |
-| | | Fixer les heures des repas dans une famille d’accueil | Texte prêt |
-| | | Préparer une journée de menus équilibrés | Texte prêt |
-| | | Prévenir qu’on rentre trop tard pour dîner | Texte prêt |
-| | | Réserver une place au petit-déjeuner du foyer | Texte prêt |
+| 4. Les trois repas | Conjuguer se mettre à table | Commander son repas à la cantine | Disponible |
+| | | Fixer les heures des repas dans une famille d’accueil | Disponible |
+| | | Préparer une journée de menus équilibrés | Disponible |
+| | | Prévenir qu’on rentre trop tard pour dîner | Disponible |
+| | | Réserver une place au petit-déjeuner du foyer | Disponible |
 | 5. Les activités du quotidien | Passer de toujours à ne… jamais | Répartir les tâches entre colocataires | Texte prêt |
 | | | Trouver une activité régulière à faire ensemble | Texte prêt |
 | | | Identifier les tâches oubliées dans un planning | Texte prêt |

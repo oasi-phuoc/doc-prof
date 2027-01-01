@@ -194,6 +194,11 @@ const scenes:[code:number,id:string,step:number,group:string][]=[
   [486,'atelier-a1-l08-3',3,'chemise'],
   [487,'atelier-a1-l08-4',3,'affiche-piscine'],
   [488,'atelier-a1-l08-5',3,'savon'],
+  [489,'atelier-troisRepas-1',3,'cantine'],
+  [490,'atelier-troisRepas-2',3,'table-hote'],
+  [491,'atelier-troisRepas-3',3,'lentilles'],
+  [492,'atelier-troisRepas-4',3,'assiette'],
+  [493,'atelier-troisRepas-5',3,'foyer-matin'],
 ]
 
 export const missionScenes=scenes.flatMap(([code,id,step,group])=>{
@@ -240,4 +245,5 @@ export const sceneTopics:Record<string,{focus:number[],related:number[]}>={
   tempsJournee:{focus:[460,461,462,463],related:[365,366,367,479,480,481,482,483]},
   rituels:{focus:[479,480,481,482,483],related:[366,438,460,461,462,463]},
   'a1-l08':{focus:[484,485,486,487,488],related:[479,480,481,482,483]},
+  troisRepas:{focus:[489,490,491,492,493],related:[406,407,408,409,410]},
 }

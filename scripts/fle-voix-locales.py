@@ -172,6 +172,7 @@ def dialogue(text, voice, second, inverse, mixed, cast=None):
             words = words.replace("Je finis à seize heures", "Je finis, à seize heures").replace("Je note. Je dois", "Je [[nˈot]]. Je dois")
             words = words.replace("Au rez-de-chaussée, la salle", "Au [[ʁɛdəʃosˈe]], la salle")
             words = words.replace("Oui. On corrige ensemble", "Oui, on corrige ensemble")
+            words = words.replace("du lait et des céréales", "du [[lˈɛ]] et des céréales")
             words = words.replace("Il y a une vitre", "[[il i a]] une vitre").replace("il y a plus de place", "[[il i a plˈys]] de place")
         if cast:
             words = re.sub(r"\bLin\b", "Lyne", words).replace("Diaz", "Diaze")
