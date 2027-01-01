@@ -270,4 +270,138 @@ export const essayage: Partial<Record<MissionId,Atelier>> = {
     ],
     follow:'Inversez les rôles pour la retouche d’une veste.'
   },
+  'atelier-a1-l10-4':{
+    start:'Maya cherche une veste pour son premier jour de travail. Elle aime une veste verte, mais elle hésite devant le miroir.',
+    goals:[
+      'Je peux demander un avis.',
+      'Je peux nommer une partie du corps.',
+      'Je peux décrire un problème de coupe.',
+      'Je peux choisir un autre modèle.'
+    ],
+    priority:'Je veux pouvoir bouger les bras sans découvrir mes poignets.',
+    titles:{
+      listening:'Je comprends le conseil du vendeur',
+      read:'Je compare deux vestes',
+      dialogue:'Je donne mon avis',
+      writing:'Je raconte mon choix à une amie'
+    },
+    lexicon:[
+      ['la veste','vocabulaire/vetements/veste','Maya en essaie deux.'],
+      ['le miroir','vocabulaire/vetements/miroir-cabine','Maya se regarde dedans.'],
+      ['le poignet','vocabulaire/corps/poignet','C’est là que Maya porte sa montre.'],
+      ['le cintre','vocabulaire/vetements/cintre','Il sert à suspendre la veste.']
+    ],
+    listen:{
+      scene:3,
+      questions:[
+        ['Que demande Maya au vendeur au début ?','Elle lui demande son avis.'],
+        ['Où la veste verte va-t-elle bien ?','Aux épaules.'],
+        ['Quel geste le vendeur conseille-t-il ?','Il conseille de tendre les bras.'],
+        ['Pourquoi Maya veut-elle changer de veste ?','Les manches sont trop courtes.'],
+        ['Combien coûte la veste bleue ?','Soixante francs.']
+      ],
+      sounds:[
+        ['trop fines / trop courtes','trop courtes'],
+        ['tendez les bras / levez les bras','tendez les bras'],
+        ['une autre couleur / un autre modèle','un autre modèle']
+      ]
+    },
+    document:{
+      title:'Boutique du Parc · Vestes pour le travail',
+      text:'Le modèle Iris, en vert, a des manches courtes qui laissent les poignets libres. Le modèle Lac, en bleu, a des manches longues et deux poches à l’intérieur. Les deux vestes coûtent 60 francs chacune. Pour les tailles 36 et 38, servez-vous dans le rayon. Pour les autres tailles, demandez au vendeur.',
+      questions:[
+        ['Comment s’appelle la veste verte ?','Le modèle Iris.'],
+        ['De quelle couleur est le modèle Lac ?','Il est bleu.'],
+        ['Où sont les poches du modèle Lac ?','À l’intérieur de la veste.'],
+        ['Quelles tailles trouve-t-on en rayon ?','Les tailles 36 et 38.']
+      ],
+      decision:['Vous cherchez une veste à manches longues en taille 40. Que demandez-vous ?','Je voudrais essayer le modèle Lac en taille 40, s’il vous plaît.']
+    },
+    languageTitle:'Je dis ce qui me va',
+    language:{
+      title:'Ça me va ?',
+      rule:'Pour un vêtement, dites « Cette veste me va ». Pour les manches, dites « Les manches me vont ». Ajoutez « trop » pour expliquer le problème.',
+      practice:[
+        ['Cette veste me … bien. (va / vont)','Cette veste me va bien.'],
+        ['Les manches ne me … pas. (va / vont)','Les manches ne me vont pas.'],
+        ['On voit mes poignets. Les manches sont trop … (courtes / longues)','On voit mes poignets. Les manches sont trop courtes.'],
+        ['Ce manteau me cache les mains. Les manches sont trop …','Ce manteau me cache les mains. Les manches sont trop longues.']
+      ],
+      change:['Remplacez « la veste » par « les deux vestes ». La veste me va bien.','Les deux vestes me vont bien.'],
+      speak:['Le vendeur pense que la veste est trop large. Expliquez que seul le problème des manches vous gêne.','La veste me va, mais les manches sont trop courtes.'],
+      tip:'Montrez la veste entière, puis les deux manches. Faites entendre « va » puis « vont ».'
+    },
+    writing:{
+      draft:['La veste verte me vont bien aux épaules.','La veste verte me va bien aux épaules.'],
+      fields:[
+        ['Premier essai','Veste verte'],
+        ['Problème','Manches trop courtes'],
+        ['Modèle retenu','Lac, en bleu'],
+        ['Prix','60 francs']
+      ],
+      taskTitle:'Un message pour Anna',
+      task:['Anna vous a conseillé la veste verte. Écrivez-lui pour la remercier, décrire le problème et lui dire quelle veste vous choisissez. Indiquez aussi le prix.','Merci pour ton conseil, Anna ! La verte est jolie, mais les manches sont trop courtes. Je prends la bleue. Elle coûte 60 francs. À bientôt !'],
+      review:'Anna comprend-elle pourquoi vous avez changé de modèle ?'
+    },
+    dialogueFirst:false,
+    dialogue:{
+      speakers:['Luc','Maya'],
+      order:[2,4,3,1],
+      lines:[
+        'Et cette fois, comment sont les manches ?',
+        'Elles me vont bien. Vous avez ce modèle en vert ?',
+        'Non, il existe seulement en bleu.',
+        'Alors, je prends la bleue. Merci pour votre aide.'
+      ],
+      change:['Vous préférez attendre un modèle vert. Remerciez le vendeur sans acheter.','Je préfère attendre une veste verte. Merci pour votre aide.']
+    },
+    forms:[
+      ['Demandez un avis.','Qu’est-ce que vous en pensez ?'],
+      ['Précisez le problème.','Les manches sont trop courtes.'],
+      ['Proposez un geste.','Tendez les bras.'],
+      ['Demandez une autre coupe.','Vous avez un autre modèle ?']
+    ],
+    help:'Votre avis ? · Regardez… · Les manches sont… · Est-ce que vous avez… ?',
+    partner:'Elle est trop large aux épaules ?',
+    reply:'Non, elle me va aux épaules. Ce sont les manches qui sont trop courtes.',
+    cards:['Maya','Luc','Observation'],
+    roles:[
+      'Vous êtes Maya. Demandez un avis. Expliquez ce que vous voyez quand vous tendez les bras. Essayez une autre veste et demandez son prix.',
+      'Vous êtes Luc, le vendeur. Demandez si la veste est trop large. Invitez Maya à tendre les bras devant le miroir. Proposez la veste bleue à 60 francs.'
+    ],
+    observation:'Maya explique-t-elle ce qui ne va pas ? Luc propose-t-il une solution adaptée ?',
+    success:'Cette veste me va ? — Tendez les bras. — Regardez mes poignets ! Les manches sont trop courtes. — Essayez la bleue. — Elle me va bien. Quel est son prix ? — Soixante francs.',
+    twistFor:'B',
+    twist:'Vous proposez un troisième modèle à manches longues. Il est gris et coûte 50 francs.',
+    outcome:'J’ai aussi une veste grise à manches longues pour 50 francs. Vous voulez l’essayer ?',
+    events:[
+      'Une autre couleur',
+      {label:'Petit budget',twistFor:'A',twist:'Vous pouvez dépenser 45 francs. Demandez une veste moins chère.',outcome:'Je peux mettre 45 francs. Vous avez une veste moins chère ?'},
+      {label:'Un autre miroir',twistFor:'B',twist:'Maya veut voir le dos de la veste. Indiquez le grand miroir près des cabines.',outcome:'Pour voir le dos, utilisez le grand miroir près des cabines.'}
+    ],
+    transfer:['Le manteau que vous essayez est trop large. Expliquez le problème à la vendeuse et demandez à essayer un manteau plus petit.','Ce manteau est trop large. Est-ce que je peux essayer la taille en dessous ?'],
+    field:'Observez les vestes dans une vitrine ou dans un catalogue.',
+    fieldQuestion:'Sur quel modèle les manches couvrent-elles les poignets ?',
+    guide:{
+      first:'Localiser les épaules et les poignets.',
+      second:'Demander un avis et justifier le choix.',
+      spot:'Comparer les manches dans les deux essayages.',
+      hear:'Écarter la première hypothèse du vendeur.',
+      read:'Relier chaque nom de modèle à sa couleur.',
+      teach:'Mimer le geste devant le miroir.',
+      check:'Repérer la raison du changement de veste.',
+      props:'Une veste et deux étiquettes de prix.',
+      support:'Faire montrer « trop court » sur la manche.',
+      game:'Demander un avis sur deux vêtements.',
+      challenge:'Refuser une proposition en donnant une raison.',
+      result:'La cliente explique ce qui ne va pas et choisit une veste.'
+    },
+    criteria:[
+      'Demande un avis.',
+      'Montre les poignets.',
+      'Décrit la longueur.',
+      'Indique son choix.'
+    ],
+    follow:'Changez de rôles pour choisir un manteau.'
+  },
 }

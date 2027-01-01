@@ -1086,7 +1086,12 @@
       "scenes": ["Idriss montre le bas du pantalon qui traîne par terre.","Nora mesure le bas de la jambe du pantalon.","Nora fait un ourlet à la machine.","Idriss essaie le pantalon après la retouche."],
       "firstClue": "Idriss regarde le bas de son pantalon.",
       "transferAlt": "Une cliente montre au couturier les manches trop longues de sa veste bleue."},
-    {"id": "atelier-a1-l10-4", "title": "Vérifier devant le miroir si la veste convient", "question": "Comment va cette veste ?", "answer": "Les manches sont trop courtes", "alternative": "Elle est trop large", "detail": "On voit mes poignets"},
+    {"id": "atelier-a1-l10-4", "title": "Vérifier devant le miroir si la veste convient", "question": "Comment va cette veste ?", "answer": "Les manches sont trop courtes", "alternative": "Elle est trop large", "detail": "On voit mes poignets",
+      "speakers": ["Maya","Luc"],
+      "exchange": ["Excusez-moi, vous pouvez me donner votre avis ?","Bien sûr. Comment va cette veste ? Elle est trop large ?","Non, elle va bien aux épaules. Les manches sont trop courtes.","Regardez dans le miroir et tendez les bras.","On voit mes poignets. Vous avez un autre modèle ?","Oui, essayez cette veste bleue. La coupe est plus longue.","Ah, cette fois, les manches vont bien ! Elle coûte combien ?","Soixante francs, comme la verte."],
+      "scenes": ["Maya choisit une veste verte sur un cintre.","Maya tend les bras devant le miroir.","Maya montre son poignet au vendeur.","Maya essaie une veste bleue aux manches plus longues."],
+      "firstClue": "Maya regarde une veste verte.",
+      "transferAlt": "Un client montre à la vendeuse que le manteau est trop large."},
     {"id": "atelier-a1-l10-5", "title": "Faire réserver une taille indisponible", "question": "Quelle taille faut-il réserver ?", "answer": "La taille M", "alternative": "La taille L", "detail": "Elle revient jeudi"}
   ],
   "cadeaux": [
