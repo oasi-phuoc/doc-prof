@@ -35,16 +35,39 @@ const sameContent=new Map<number,number>([
   [409,3],[411,241],[547,175],[700,113],
 ])
 
+// Chaque série complétée garde ses propres enregistrements et uniquement les
+// extraits communs pertinents. Les codes, contrairement aux positions, sont
+// stables si le catalogue se développe. Les anciens QR ne sont pas filtrés.
+const sharedByUnit:Record<string, readonly number[]> = {
+  'a2-l01':[108,521,427,485,486,487,488,489,400,600,825,658,681,349,745],
+  achatA2:[108,521,427,485,486,487,488,400,600,825,658,681,349,745],
+  paiementA2:[469],
+  livraisonA2:[176,393,802,961],
+  savA2:[109,522,861,911,601,847],
+  'a2-l02':[116,590,891,892,692,699,741,743,561,909,959],
+  autoA2:[892,716,574,590,890],
+  locationAutoA2:[273],
+  'a2-l03':[49,180,181,730,731,732,320],
+  visiteA2:[71,130,180,181,730,731,732],
+  demenagementA2:[182],
+}
+
+export function initialListeningTrack(unit:string) {
+  return sharedByUnit[unit] ? listeningOrder(unit)[0] : undefined
+}
+
 // Conserver les index absolus, y compris quand le premier document demandé
 // correspond à une ancienne piste. Alterner les formats à chaque tour.
-export function listeningOrder(unit:string,track=0) {
+export function listeningOrder(unit:string,track?:number) {
   const bank=documentsFor(unit)
-  const first=bank[track] ? track : 0
+  const first=track!==undefined && bank[track] ? track : 0
+  const shared=sharedByUnit[unit]
   const seen=new Set<number>()
   const byGenre=new Map<string,number[]>()
   for (let offset=0;offset<bank.length;offset++) {
     const index=(first+offset)%bank.length
-    const {code,genre}=bank[index]
+    const {code,genre,id}=bank[index]
+    if (shared && index!==track && !id.startsWith('fle-co-'+unit+'-') && !shared.includes(code)) continue
     const content=sameContent.get(code) ?? code
     if (seen.has(content)) continue
     seen.add(content)

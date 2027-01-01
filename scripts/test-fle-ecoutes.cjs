@@ -66,6 +66,17 @@ for (const activity of fleTypes) {
   const indices=listeningOrder(unit)
   const genres=indices.map(i=>bank[i].genre)
   assert.ok(indices.length>=10,unit)
+  if (['a2-l01','achatA2','paiementA2','livraisonA2','savA2','a2-l02','autoA2','locationAutoA2',
+    'a2-l03','visiteA2','demenagementA2'].includes(unit)) {
+    for (const format of formats) assert.equal(genres.filter(g=>g===format).length,10,unit+' · '+format)
+    assert.equal(picks[0].track,indices[0],unit)
+    assert.equal(sheets[0].items[0].flePage.dossier.options.track,indices[0],unit)
+    const legacy=bank.findIndex((_,i)=>!indices.includes(i))
+    assert.ok(legacy>=0,unit)
+    assert.equal(listeningOrder(unit,legacy)[0],legacy,unit)
+    assert.equal(listeningCode(unit,{part:'CO',coMode:'document',track:legacy}),'document.'+bank[legacy].code)
+    assert.ok(indices.includes(redrawDossier({part:'CO',coMode:'document',track:legacy},80,1,undefined,unit).track))
+  }
   const count=new Set(genres).size
   assert.ok(count>=3,unit)
   assert.equal(new Set(genres.slice(0,count)).size,count,unit)

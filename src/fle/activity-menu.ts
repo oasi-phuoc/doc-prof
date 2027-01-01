@@ -8,7 +8,7 @@ import { formats, modes } from './grammaire/possessifs'
 import { sceneRevisionFor } from './co/scene-revision'
 import { grammarUnit } from './grammaire/questions'
 import { contextsFor } from './grammaire/contextes'
-import { oralLabels } from './co/media'
+import { initialListeningTrack, oralLabels } from './co/media'
 import { identityOrder } from './entrainement/plan'
 import { accordMenu } from './grammaire/accords-a1'
 import { originLabels } from './dossier/parcours'
@@ -383,7 +383,7 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
     if(old>=0)original.splice(old,1)
     const oral=(['CO','CO2'] as const).map<FleOption>(id=>({
       id,type:anchor,category:'Communication',section:skills,label:oralLabels[id],skill:'CO',
-      options:id==='CO' ? {part:'CO',coMode:'document'} : {part:'CO',coMode:'scenes',sceneRevision:sceneRevisionFor(unit || topic)},
+      options:id==='CO' ? {part:'CO',coMode:'document',track:initialListeningTrack(unit || topic)} : {part:'CO',coMode:'scenes',sceneRevision:sceneRevisionFor(unit || topic)},
     }))
     original.splice(position<0 ? original.length : position,0,...oral)
     const speaking=original.findIndex(item=>item.id==='PO')

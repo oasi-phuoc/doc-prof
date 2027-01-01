@@ -29,7 +29,7 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
   const saved = unit && block.fleVocabulary?.unit === unitFor(unit) ? block.fleVocabulary : undefined
   const words = before?.words ?? saved?.words
   const fleDossier = initial && {
-    ...initial, words, track:initial.coMode!==before?.coMode ? undefined : before?.track, advanced:before?.advanced,
+    ...initial, words, track:initial.coMode!==before?.coMode ? initial.track : before?.track, advanced:before?.advanced,
     ...((initial.familyMode || initial.pronoun || initial.accordA1 || initial.origin || initial.etre || initial.greeting || initial.coMode) && {draw:randomSeed()}),
     ...(initial.context && initial.context===before?.context && {practice:before.practice,practiceQuantity:before.practiceQuantity,draw:before.draw}),
     ...(initial.part==='grammaire' && !initial.context && !before?.context && !initial.training && initial.possessive===before?.possessive && initial.familyMode===before?.familyMode && initial.pronoun===before?.pronoun && initial.greeting===before?.greeting && initial.accordA1===before?.accordA1 && initial.origin===before?.origin && initial.etre===before?.etre && {practiceQuantity:before?.practiceQuantity}),
@@ -195,7 +195,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
       patch.fleDossier = {...patch.fleDossier, scenario:undefined, track:undefined,
         ...(previous?.part==='PO' && previous.scenario==null && {draw:previous.draw,draws:previous.draws})}
     }
-    if (patch.fleDossier?.coMode==='document') patch.fleDossier.track=track ?? 0
+    if (patch.fleDossier?.coMode==='document') patch.fleDossier.track=track ?? patch.fleDossier.track ?? 0
     if (patch.fleDossier && scenario != null) {
       patch.fleDossier = {...patch.fleDossier,scenario,advanced:advanced ?? patch.fleDossier.advanced,track:track ?? patch.fleDossier.track}
     }

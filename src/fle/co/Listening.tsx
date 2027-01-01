@@ -27,7 +27,7 @@ export function ListeningFields({unit,options,update}:{unit:string,options:Optio
   const selection=listeningCode(unit,options)
   const bank=documentsFor(unit)
   const current=recording(unit,options.track)
-  const indices=long ? listeningOrder(unit,options.track) : []
+  const indices=long ? listeningOrder(unit,options.track ?? 0) : []
   const genres=new Set(indices.map(i=>bank[i].genre))
   const choose=(track:number)=>update({...options,track,questions:undefined})
   return <div className="fd-editor">
