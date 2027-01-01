@@ -1,6 +1,7 @@
 import { waitForProgressPaint } from './progress-paint'
 import { useEffect, useRef, useState } from 'react'
-import { OperationProgress, operationProgressStore } from './OperationProgress'
+import { OperationProgress } from './OperationProgress'
+import { operationProgressStore } from './operation-progress-store'
 import { worksheetBuildSteps } from '@/math/generate'
 import { worksheetBuildCache, type WorksheetBuildCache } from '@/math/worksheet-build-cache'
 import type { PageConfig, WorksheetPage } from '@/math/types'
@@ -36,7 +37,7 @@ const GENERATION_SLICE_MS = 12
 export function useWorksheetGeneration(sheetFormat: SheetFormat, layout: Layout, currentPoints: number,
   caches: Record<'main' | 'left' | 'right', WorksheetBuildCache>) {
   const task = useRef<AbortController | null>(null)
-  const prepared = useRef<Prepared | undefined>(undefined)
+  const [prepared, setPrepared] = useState<Prepared>()
   const [progress] = useState(operationProgressStore)
   useEffect(() => () => {
     task.current?.abort()
@@ -95,7 +96,7 @@ export function useWorksheetGeneration(sheetFormat: SheetFormat, layout: Layout,
       const right = a5 ? await build(pages.map(page => pageForA5Half(page, 'right')), nextCaches.right, nextCaches.left) : undefined
       signal.throwIfAborted()
       for (const half of ['main', 'left', 'right'] as const) Object.assign(caches[half], nextCaches[half])
-      prepared.current = { pages, seed, points, layout: nextLayout, sheets, left, right }
+      setPrepared({ pages, seed, points, layout: nextLayout, sheets, left, right })
       request.apply()
     } catch (error) {
       if (!signal.aborted) progress.publish({
@@ -118,7 +119,7 @@ export function useWorksheetGeneration(sheetFormat: SheetFormat, layout: Layout,
 
   const dialog = <OperationProgress store={progress} title="Génération de la fiche"
     progressLabel="Progression de la génération" onCancel={cancel} />
-  return { generate, dialog, prepared: prepared.current }
+  return { generate, dialog, prepared }
 }
 
 export function matchesGeneration(prepared: Prepared | undefined, pages: PageConfig[], seed: number, points: number, layout: Layout):
