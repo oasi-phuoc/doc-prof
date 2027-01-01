@@ -21,7 +21,27 @@ Les 120 exercices ont été relus en comparant la tâche demandée, les données
 | G011 · Être ou avoir | B, 7, 10 | L’élève distingue une qualité et un objet. « La vendeuse est très patiente » et « La vendeuse a des lunettes » utilisent les deux groupes proposés. |
 | G014 · État civil | A, 3, 5, 10 | Sonia est fiancée aujourd’hui. « Je me marie en juin » a aussi un verbe au présent. L’élève identifie sa situation actuelle à partir du sens. |
 
-**Reste à relire dans cette passe** · 66 objectifs A2 et 22 B1 du menu, puis 91 archives A1. Les 191 décisions « À relire » et les remarques du classeur sont conservées. Pour valider une banque en classe, relever le code du cas, les réponses également acceptables et les difficultés observées. Reporter la décision dans la feuille du niveau.
+## A2.1 à A2.3 · Achats, transports et logement
+
+Les 130 cas de G104 à G116 ont été relus. Les 41 modifications portent sur les exemples, les situations et leurs corrigés. Les questions de paiement et de réparation ont des étiquettes modifiables. Le test ouvre une copie personnalisée, compte les groupes et compare les deux versions après enregistrement.
+
+| Objectif | Cas modifiés | Point à observer en classe |
+|---|---|---|
+| G104 · Taille et couleur | A, 9, 10 | « Un petit frigo blanc » devient « une petite cuisinière blanche ». Les annonces doivent fournir à la fois la taille et la couleur. |
+| G105 · Couleurs des articles | A, 9 | La description porte sur les lampes. Le nombre reste le même pour signaler une livraison de la mauvaise couleur. |
+| G106 · Paiement | A, 5, 6, 9 | Les mots du reçu forment deux groupes distincts. « Bancaire » suit « carte » et « grosse » précède « somme ». |
+| G107 · Colis | A, 6, 9 | La quantité de boîtes, le lieu de livraison et le propriétaire du colis abîmé sont précisés lorsqu’ils déterminent la réponse. |
+| G108 · Nouveau, nouvel, nouvelle | B, 3, 10 | Le bon exige de corriger les deux erreurs et d’ajouter une nouvelle facture. Devant une voyelle, le genre distingue « nouvel ordinateur » et « nouvelle imprimante ». |
+| G109 · Position de l’adjectif | A, 9, 10 | Les étiquettes gardent le point avec « cassé ». Distinguer la description du chargeur et la phrase qui explique la panne. |
+| G110 · Passé récent en voiture | B, 5, 8 | Les enfants détachent leur ceinture une fois la voiture arrêtée. Comparer « vient de s’arrêter » et « viennent de détacher ». |
+| G111 · Déplacements des voyageurs | B, 3, 4, 6, 10 | Le relevé de « venons » et « vient » identifie aussi leurs sujets. Le ticket imprimé permet de distinguer l’achat réalisé du projet. |
+| G112 · Location d’une voiture | A, 9 | La clé a déjà été remise. La prise du véhicule reste à faire. Vérifier les deux infinitifs et l’ordre des actions. |
+| G113 · Retour à l’agence | A, 3, 6, 9 | Le client rend la clé avant le paiement. Pour les répliques, identifier chaque interlocuteur même si chacun dit « je ». |
+| G114 · Dossier de location | A, 10 | Les sujets sont donnés. Accepter un seul « vais » pour deux infinitifs dans la même phrase. |
+| G115 · Visite | A, 3, 5, 10 | Une question porte sur la date, une autre sur la personne. Vérifier la forme d’« aller » et l’infinitif. |
+| G116 · Déménagement | A, B, 3 | Passer de « nous allons emporter » à « nous n’allons pas emporter ». Les deux marques de négation encadrent le verbe conjugué. |
+
+**Reste à relire dans cette passe** · 53 objectifs A2 (G117 à G169) et 22 B1 du menu, puis 91 archives A1. Les 191 décisions « À relire » et les remarques du classeur sont conservées. Pour valider une banque en classe, relever le code du cas, les réponses également acceptables et les difficultés observées. Reporter la décision dans la feuille du niveau.
 
 ## Contrôle des feuilles élève et des corrigés
 

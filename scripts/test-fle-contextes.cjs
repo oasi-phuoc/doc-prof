@@ -167,3 +167,25 @@ test('Nationalités · modèle séparé, drapeaux et cartes de Fatima et Luca',(
   assert.equal(answers.join(' '),contextItems(profile.options)[0].answer)
   for(const [,path] of (flags+people).matchAll(/<img [^>]*src="([^"]+)"/g))assert.ok(fs.existsSync(root+'/public'+path),path)
 })
+
+test('A2 · chaque groupe à remettre en ordre reste entier dans les deux versions, même après modification',()=>{
+  for (const [id,unit,sizes] of [['G106','paiementA2',[3,3]],['G109','savA2',[5]]]) {
+    const {make,activity}=lesson('fle-a2-l01',unit)
+    const [page]=make([{id:'contexte-'+id}])
+    const face=faceOf(page)
+    const pool=practicePool(activity.lesson,face)
+    const row=pool.values[0]
+    const practice={key:pool.key,ids:[0],edits:{0:{values:[...row]}}}
+    practice.edits[0].values[0]='Au magasin. '+row[0]
+    const fleDossier=withPractice(page.fleDossier,face,practice)
+    const edited=faceOf(JSON.parse(JSON.stringify({...page,fleDossier})))
+    for(const f of [face,edited]) for(const correction of [false,true]) {
+      const html=render(f,correction)
+      const groups=Array.from(html.matchAll(/class="fc-labels" data-count="(\d+)"/gu),m=>Number(m[1]))
+      assert.deepEqual(groups,sizes,id)
+      assert.equal(html.includes('Au magasin.'),f===edited)
+      assert.equal(html.includes(row[1]),correction)
+      assert.doesNotMatch(html,/\[|\]|<span>[,.?!]<\/span>/)
+    }
+  }
+})

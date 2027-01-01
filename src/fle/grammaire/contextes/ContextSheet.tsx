@@ -77,10 +77,7 @@ function TaskBody({task,correction}:{task:Task,correction:boolean}) {
     </> : clock ? <div className="fc-clock">
       <img width="104" height="104" src={`/lib/images/grammaire/fle/supports/horloge-${clock}.webp`} alt=""/>
       <Prompt text={prompt}/>
-    </div> : !edited && (id==='G106-A' || id==='G109-A')
-      ? <Prompt text={prompt.replace(/« ([^»]+?) »/g,(_,groups:string)=>groups.split(' / ').map(s=>'['+s+']').join(' '))
-        .replace('] et [',']\n[').replace(/\]\.$/,']')}/>
-      : !edited && id==='G077-B'
+    </div> : !edited && id==='G077-B'
       ? <Prompt text={prompt.replace('[reprendre].','[reprendre]')}/>
       : <Prompt text={prompt}/>}
     {correction ? <p className="fd-key">{frenchSpacing(answer)}</p> : !inline &&

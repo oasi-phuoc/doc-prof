@@ -40,13 +40,13 @@ export const achatsLocation: Variantes = {
     ],
     [
       'Une annonce pour un studio',
-      'Vous vendez un frigo et une cuisinière de tailles différentes. Choisissez la couleur de chaque article. Rédigez l’annonce en une ou deux phrases avec un prix pour le lot.',
+      'Vous vendez un frigo et une cuisinière de tailles différentes. Décrivez la taille et la couleur de chaque appareil. Rédigez l’annonce en une ou deux phrases et donnez le prix du lot.',
       'Je vends un petit frigo bleu et une grande cuisinière grise. Prix du lot, 250 francs.',
       'Les deux tailles doivent être différentes. Vérifier la place des quatre adjectifs et le prix du lot.',
     ],
     [
       'Les deux modèles en magasin',
-      'Un voisin hésite entre deux fours de même taille. Inventez leurs couleurs et leurs prix. Envoyez-lui un message qui permet d’identifier le moins cher sans répéter son prix.',
+      'Un voisin hésite entre deux fours de même taille. Écrivez un message avec leur taille, deux couleurs et deux prix différents. Conseillez-lui le four le moins cher en rappelant sa couleur.',
       'Le petit four noir coûte 180 francs. Le petit four gris coûte 150 francs. Choisis le four gris.',
       'Vérifier la même taille, deux couleurs, des prix différents et une conclusion qui correspond aux prix.',
     ],
@@ -90,7 +90,7 @@ export const achatsLocation: Variantes = {
     ],
     [
       'Une preuve pour le magasin',
-      'Un lot de lampes orange manque dans votre colis. À la place, vous trouvez des lampes d’une autre couleur. Choisissez une quantité et une couleur qui s’accorde. Décrivez l’erreur par écrit.',
+      'Vous avez commandé des lampes orange. Vous recevez le bon nombre de lampes, mais la couleur est différente. Choisissez un nombre et une couleur qui s’accorde. Écrivez au magasin pour signaler l’erreur.',
       'J’ai commandé quatre lampes orange. J’ai reçu quatre lampes vertes.',
       'La quantité ne change pas. Opposer « orange » à une couleur marquée au féminin pluriel.',
     ],
@@ -116,13 +116,13 @@ export const achatsLocation: Variantes = {
     ],
     [
       'Un achat en espèces',
-      'Corrigez la place des adjectifs dans « Je paie une somme grosse avec un bancaire billet ». Pour le billet, utilisez le groupe usuel « billet de banque ».',
+      'La légende « Je paie une somme grosse avec un bancaire billet » est maladroite. Replacez « grosse » et remplacez « bancaire billet » par le nom usuel « billet de banque ».',
       'Je paie une grosse somme avec un billet de banque.',
       'Le mot « grosse » précède « somme ». La précision « de banque » suit « billet ».',
     ],
     [
       'Paiement et justificatif',
-      'Reconstituez les deux groupes. La taille concerne le reçu. Le type concerne la carte. [reçu.] [une carte] [Je garde] [bancaire] [et un] [petit]',
+      'Reconstituez la phrase. La taille concerne le reçu. Le type concerne la carte. [reçu.] [une carte] [Je garde] [bancaire] [et un] [petit]',
       'Je garde une carte bancaire et un petit reçu.',
       '« Bancaire » vient après « carte ». L’adjectif « petit » est placé devant « reçu ».',
     ],
@@ -141,7 +141,7 @@ export const achatsLocation: Variantes = {
     [
       'Le choix du client',
       'Votre achat coûte 4 francs. Expliquez pourquoi vous réglez en espèces. Parlez du montant et de votre carte avec « petit » et « bancaire ».',
-      'C’est un petit montant. Je paie en espèces et je garde ma carte bancaire dans mon portefeuille.',
+      'Je paie en espèces parce que c’est un petit montant. Je garde ma carte bancaire dans mon portefeuille.',
       'Attendre « petit montant » et « carte bancaire ». Accepter toute explication compatible avec le paiement en espèces.',
     ],
     [
@@ -172,7 +172,7 @@ export const achatsLocation: Variantes = {
     ],
     [
       'Un avis dans la boîte aux lettres',
-      'L’avis indique « deux petites enveloppes déchirées ». Vous ne trouvez qu’une enveloppe. Réécrivez la ligne du registre au singulier et dites où vous l’avez trouvée.',
+      'L’avis indique « deux petites enveloppes déchirées ». Vous n’en trouvez qu’une dans votre boîte aux lettres. Réécrivez le groupe au singulier. Précisez ensuite où vous l’avez trouvée.',
       'Une petite enveloppe déchirée. Je l’ai trouvée dans ma boîte aux lettres.',
       'Conserver le féminin. La terminaison du pluriel disparaît de chaque adjectif.',
     ],
@@ -190,7 +190,7 @@ export const achatsLocation: Variantes = {
     ],
     [
       'À qui appartient ce paquet ?',
-      'Deux voisins attendent chacun un colis. L’un est abîmé, l’autre intact. Ajoutez une différence de taille et écrivez leurs descriptions pour le concierge.',
+      'Votre voisin et vous attendez chacun un colis. Le vôtre est intact, le sien est abîmé. Imaginez deux tailles différentes. Écrivez une phrase par colis pour que le concierge sache à qui le remettre.',
       'J’attends un petit colis intact. Paul attend un grand colis abîmé.',
       'Vérifier deux tailles opposées et les états des paquets. Ne pas confondre le vôtre et celui du voisin.',
     ],
@@ -204,7 +204,7 @@ export const achatsLocation: Variantes = {
   G108: [
     [
       'Deux références à commander',
-      '« Un nouvel écran, un nouveau câble, une nouvelle facture. » Repérez les deux noms masculins. Notez la première lettre de chaque nom après son adjectif.',
+      '« Un nouvel écran, un nouveau câble, une nouvelle facture. » Recopiez les deux groupes masculins. Après chaque groupe, notez la première lettre du nom qui suit l’adjectif.',
       'Un nouvel écran, é. Un nouveau câble, c.',
       'Devant la voyelle de « écran », choisir « nouvel ». Devant la consonne de « câble », employer « nouveau ».',
     ],
@@ -246,7 +246,7 @@ export const achatsLocation: Variantes = {
     ],
     [
       'La demande de confirmation',
-      'Le magasin remplace un appareil de votre choix et envoie une facture. Écrivez une question pour confirmer chacun de ces deux envois. Placez une forme de « nouveau » avant chaque nom.',
+      'Le magasin remplace un appareil de votre choix et envoie une facture. Écrivez deux questions pour vérifier ces envois. Employez une forme de « nouveau » avec le nom de l’appareil, puis avec « facture ».',
       'Quand allez-vous envoyer le nouvel ordinateur ? La nouvelle facture sera-t-elle dans le colis ?',
       'Accepter tout appareil. Vérifier l’accord devant son nom et « nouvelle facture ».',
     ],
@@ -291,12 +291,12 @@ export const achatsLocation: Variantes = {
     [
       'Une photo qui manque',
       'Sans photo, aidez le réparateur à retrouver votre chargeur. Indiquez sa taille et sa couleur dans un groupe de mots. Ajoutez une phrase sur la panne.',
-      'C’est un petit chargeur rouge. La prise est cassée.',
+      'Un petit chargeur rouge. Sa prise est cassée.',
       'Vérifier la taille avant « chargeur », la couleur après le nom et une panne compréhensible.',
     ],
     [
       'Le tri avant la fermeture',
-      'Sur le comptoir, un écran est à réparer et l’autre est prêt. Inventez deux descriptions différentes. Placez un adjectif avant et un après chaque nom.',
+      'Sur le comptoir, un écran est à réparer et l’autre est prêt. Écrivez une phrase par appareil pour indiquer son état. Distinguez les deux écrans avec un adjectif avant le nom et un autre après.',
       'Le grand écran gris est à réparer. Le petit écran noir est prêt.',
       'Les descriptions doivent permettre de distinguer les appareils et leur état. Accepter d’autres couleurs.',
     ],
@@ -316,7 +316,7 @@ export const achatsLocation: Variantes = {
     ],
     [
       'Le message de la conductrice',
-      '« J’ai garé la voiture il y a quelques secondes. » Rapportez le fait avec « je » et « venir de ». Supprimez l’indication de durée.',
+      '« J’ai garé la voiture il y a quelques secondes. » Rapportez le fait avec « je » et « venir de », sans reprendre « il y a quelques secondes ».',
       'Je viens de garer la voiture.',
       'La formule « viens de » suffit à dire que l’action est récente.',
     ],
@@ -333,7 +333,7 @@ export const achatsLocation: Variantes = {
       'On dit « nous venons » et on écrit « d’attacher » devant la voyelle.',
     ],
     [
-      'L’appel depuis le parking',
+      'Les deux erreurs du conducteur',
       'Un conducteur dit « Je viens de garé ma voiture. Elle vient de être lavée. » Corrigez l’infinitif et la forme de « de » devant « être ».',
       'Je viens de garer ma voiture. Elle vient d’être lavée.',
       '« Garer » et « être » restent à l’infinitif. « De » s’élide devant « être ».',
@@ -355,13 +355,13 @@ export const achatsLocation: Variantes = {
     [
       'Les nouvelles de la station',
       '« Nous venons de descendre du métro. Le tram vient de partir. » Recopiez les deux formes du verbe venir et indiquez qui vient de faire chaque action.',
-      'Nous venons de descendre. Le tram vient de partir.',
+      '« Venons » pour nous, les voyageurs. « Vient » pour le tram.',
       'Le sujet change la forme de « venir ». Les verbes « descendre » et « partir » restent à l’infinitif.',
     ],
     [
       'Un achat immédiat',
       'La borne a imprimé votre ticket il y a une seconde. Choisissez « Je viens d’acheter mon ticket » ou « Je vais acheter mon ticket ». Expliquez la différence.',
-      'Je viens d’acheter mon ticket. L’achat est déjà fait.',
+      'Je viens d’acheter mon ticket. L’achat est fait. « Je vais acheter mon ticket » annonce un achat à venir.',
       '« Je vais acheter » annonce une action future. Ici, le ticket est déjà sorti.',
     ],
     [
@@ -372,7 +372,7 @@ export const achatsLocation: Variantes = {
     ],
     [
       'Un ticket pour chaque voyageur',
-      '« Les deux voyageurs viennent de retirer leurs tickets à l’automate. » Un seul voyageur et un seul ticket figurent sur la photo. Rectifiez la phrase.',
+      '« Les deux voyageurs viennent de retirer leurs tickets à l’automate. » En réalité, un seul voyageur a retiré un seul ticket. Rectifiez la phrase au passé récent.',
       'Le voyageur vient de retirer son ticket à l’automate.',
       'Mettre au singulier le sujet, « vient » et « son ticket ».',
     ],
@@ -396,7 +396,7 @@ export const achatsLocation: Variantes = {
     ],
     [
       'Un changement de ligne',
-      'Vous et votre amie quittez le tram pour prendre le métro. Écrivez une nouvelle au passé récent pour vous deux. Ajoutez un fait très récent qui concerne le métro.',
+      'Vous et votre amie quittez le tram pour prendre le métro. Décrivez votre trajet en deux phrases au passé récent. Commencez par « Nous », puis par « Le métro ».',
       'Nous venons de descendre du tram. Le métro vient d’arriver.',
       'Le premier sujet est « nous ». Le deuxième est le métro. Chaque action est terminée depuis peu.',
     ],
@@ -440,7 +440,7 @@ export const achatsLocation: Variantes = {
     ],
     [
       'Un texto pour la personne qui attend',
-      'Vous êtes au comptoir de location. Choisissez une action déjà terminée avec votre permis ou votre carte. Ajoutez votre prochaine démarche avec la clé. Écrivez deux phrases.',
+      'Au comptoir de location, dites ce que vous venez de faire avec votre permis ou votre carte. Annoncez ensuite ce que vous allez faire avec la clé. Écrivez deux phrases.',
       'Je viens de présenter mon permis. Je vais demander la clé du véhicule.',
       'Vérifier les objets, l’ordre logique et les deux temps proches.',
     ],
@@ -455,7 +455,7 @@ export const achatsLocation: Variantes = {
     [
       'Sur la frise de location',
       '« Le contrat vient d’être signé. Vous allez charger vos bagages. » Quelle étape est terminée ? Laquelle est encore à venir ? Relevez les deux groupes verbaux.',
-      'Vient d’être signé, allez charger.',
+      'La signature est terminée (« vient d’être signé »). Le chargement des bagages reste à faire (« allez charger »).',
       'Le premier groupe indique la fin d’une étape. Le second annonce l’action suivante.',
     ],
     [
@@ -472,7 +472,7 @@ export const achatsLocation: Variantes = {
     ],
     [
       'Une étape pour chacun',
-      'L’agent a tout juste préparé le contrat. Les deux clients le signeront bientôt. Faites parler l’agent avec « je », puis les clients avec « nous ».',
+      'L’agent a tout juste préparé le contrat. Les deux clients le signeront bientôt. Faites parler l’agent avec « je » au passé récent, puis les clients avec « nous » au futur proche.',
       'Je viens de préparer le contrat. Nous allons le signer.',
       'Changer de sujet et de moment. Le pronom « le » remplace le contrat.',
     ],
@@ -492,7 +492,7 @@ export const achatsLocation: Variantes = {
       'Le départ et l’arrivée',
       'Choisissez le début ou la fin de la location. Imaginez une action récente du client et une prochaine action de l’agent qui lui répond. Utilisez les deux temps proches.',
       'Je viens de rendre la voiture. Très bien, je vais noter l’heure du retour.',
-      'Vérifier le changement de personne et un enchaînement cohérent dans la même phase de location.',
+      'L’agent répond au client. Vérifier les deux temps et l’ordre des opérations au début ou à la fin de la location.',
     ],
     [
       'Un retard à annoncer',
@@ -546,7 +546,7 @@ export const achatsLocation: Variantes = {
     ],
     [
       'La répartition des démarches',
-      'Vous louez un logement à deux. Proposez une démarche pour votre colocataire et une autre pour vous. Finissez par une action prévue ensemble. Employez « tu », « je » et « nous ».',
+      'Vous louez un logement à deux. Répartissez les démarches au futur proche. Annoncez une tâche pour votre colocataire, une pour vous et une pour vous deux. Employez « tu », « je » et « nous ».',
       'Tu vas faire les photocopies. Je vais remplir le formulaire. Nous allons déposer le dossier.',
       'Vérifier les trois formes de « aller » et la cohérence de la répartition.',
     ],
@@ -554,7 +554,7 @@ export const achatsLocation: Variantes = {
   G115: [
     [
       'Le plan de la visite',
-      'Lisez « Quand allez-vous ouvrir le salon ? Qui va montrer la cuisine ? » Quelle question porte sur le responsable de la visite ? Relevez son groupe verbal.',
+      'Lisez « Quand allez-vous ouvrir le salon ? Qui va montrer la cuisine ? » Quelle question demande de nommer une personne ? Relevez dans cette question la forme de « aller » et l’infinitif.',
       'Qui va montrer la cuisine ? Va montrer.',
       '« Qui » demande une personne. « Quand » demande un moment.',
     ],
@@ -566,7 +566,7 @@ export const achatsLocation: Variantes = {
     ],
     [
       'La chambre reste fermée',
-      '« Le concierge va ouvrir la chambre. » Remplacez le sujet par « qui ». Demandez quelle personne ouvrira la chambre. Utilisez « qui » et le futur proche.',
+      '« Le concierge va ouvrir la chambre. » Le nom de la personne manque sur votre planning. Transformez la phrase en question avec « qui » au futur proche.',
       'Qui va ouvrir la chambre ?',
       'Le mot « qui » remplace la personne. Conserver « va ouvrir ».',
     ],
@@ -596,7 +596,7 @@ export const achatsLocation: Variantes = {
     ],
     [
       'Préparer la visite à deux',
-      'Vous et un ami visitez un appartement. Choisissez deux pièces. Demandez à votre ami qui va prendre les photos dans la première et ce qu’il va vérifier dans la seconde.',
+      'Vous et un ami allez visiter un appartement. Choisissez deux pièces. Au futur proche, demandez à votre ami qui prendra les photos dans la première et ce qu’il vérifiera dans la seconde.',
       'Qui va prendre les photos du salon ? Qu’est-ce que tu vas vérifier dans la cuisine ?',
       'Les deux questions portent sur une personne et une action. Vérifier le futur proche dans les deux.',
     ],
@@ -604,7 +604,7 @@ export const achatsLocation: Variantes = {
   G116: [
     [
       'Les meubles du déménagement',
-      '« Nous allons vider l’armoire. Nous n’allons pas démonter le canapé. » Quelle action est refusée ? Recopiez la phrase et les deux éléments qui entourent « allons ».',
+      '« Nous allons vider l’armoire. Nous n’allons pas démonter le canapé. » Quelle action est écartée ? Recopiez la phrase négative, puis relevez les deux éléments qui entourent « allons ».',
       'Nous n’allons pas démonter le canapé. N’ et pas.',
       'Le n’ et « pas » entourent le verbe « aller » conjugué. « Démonter » reste à l’infinitif.',
     ],

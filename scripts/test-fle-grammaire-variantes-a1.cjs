@@ -109,7 +109,8 @@ function reconstituer(texte, etiquettes) {
 }
 
 test('Les étiquettes entières permettent de reconstituer le corrigé avec sa ponctuation', () => {
-  for (const [titre, consigne, corrige] of Object.values(variantes).flat()) {
+  const exemples=objectifs.filter(o=>o.format==='T06').map(o=>[o.id,...o.first])
+  for (const [titre, consigne, corrige] of [...exemples,...Object.values(variantes).flat()]) {
     const etiquettes = Array.from(consigne.matchAll(/\[([^\]]+)\]/gu), x => x[1].toLocaleLowerCase('fr'))
     assert.equal(etiquettes.length, consigne.split('[').length - 1, titre)
     assert.equal(etiquettes.length, consigne.split(']').length - 1, titre)

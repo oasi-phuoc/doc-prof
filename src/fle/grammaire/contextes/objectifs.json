@@ -1860,7 +1860,7 @@
     "title": "La taille et la couleur",
     "format": "T07",
     "first": [
-      "La fiche indique « frigo, petit, blanc ». Remplacez frigo par cuisinière et gardez les deux adjectifs.",
+      "L’annonce propose « un petit frigo blanc ». Remplacez « frigo » par « cuisinière ». Réécrivez tout le groupe en gardant la taille et la couleur.",
       "Une petite cuisinière blanche.",
       "Accorder les deux adjectifs placés de part et d’autre du nom."
     ],
@@ -1878,7 +1878,7 @@
     "title": "Décrire précisément l’article",
     "format": "T11",
     "first": [
-      "Au magasin, vous voyez deux lots de deux lampes. Le premier est vert, le second est orange. Décrivez chaque lot.",
+      "Au magasin, vous voyez deux lots de lampes. Le premier contient deux lampes de couleur verte. Le second en contient deux de couleur orange. Décrivez chaque lot en commençant par « Deux lampes » et ajoutez la couleur.",
       "Deux lampes vertes et deux lampes orange.",
       "Accorder vert et conserver orange invariable."
     ],
@@ -1896,7 +1896,7 @@
     "title": "Un petit montant et une grosse somme",
     "format": "T06",
     "first": [
-      "Remettez en ordre les mots du reçu « bancaire / une / carte » et « somme / grosse / une ».",
+      "Reconstituez les deux groupes du reçu. Moyen de paiement [bancaire.] [Une] [carte] Montant [somme.] [grosse] [Une]",
       "Une carte bancaire. Une grosse somme.",
       "Distinguer l’adjectif de type et l’adjectif de taille."
     ],
@@ -1914,7 +1914,7 @@
     "title": "Décrire un objet reçu",
     "format": "T07",
     "first": [
-      "La poste livre une boîte abîmée. Ajoutez petit puis mettez le groupe au pluriel.",
+      "La poste livre « une boîte abîmée ». Ajoutez « petit » et réécrivez le groupe en commençant par « Deux ».",
       "Deux petites boîtes abîmées.",
       "Accorder les deux adjectifs avec boîtes."
     ],
@@ -1938,7 +1938,7 @@
     ],
     "second": [
       "Le bon de remplacement",
-      "Le technicien a proposé « un nouveau adaptateur, un nouvel câble et un nouvel écran ». Barrez les deux erreurs et demandez aussi une facture de remplacement avec nouveau.",
+      "Sur le bon, on lit « un nouveau adaptateur, un nouvel câble et un nouvel écran ». Corrigez les deux erreurs et ajoutez une facture à la liste. Placez la bonne forme de « nouveau » devant chaque nom.",
       "Un nouvel adaptateur, un nouveau câble, un nouvel écran et une nouvelle facture.",
       "Nouvel précède un nom masculin singulier à initiale vocalique. Nouvelle reste la forme féminine."
     ]
@@ -1950,7 +1950,7 @@
     "title": "La place de l’adjectif",
     "format": "T06",
     "first": [
-      "Au comptoir des réparations, remettez ces groupes dans l’ordre. « cassé. / un / J’ai / écran / petit »",
+      "Au comptoir des réparations, remettez ces groupes dans l’ordre. [cassé.] [un] [J’ai] [écran] [petit]",
       "J’ai un petit écran cassé.",
       "Placer petit avant le nom et cassé après le nom."
     ],
@@ -1974,9 +1974,9 @@
     ],
     "second": [
       "Un appel depuis le parking",
-      "Un passager appelle juste après l’arrivée. La voiture est entrée dans le parking et les deux enfants ont attaché leur ceinture. Annoncez les deux faits avec venir de.",
-      "La voiture vient d’entrer dans le parking. Les enfants viennent d’attacher leur ceinture.",
-      "L’apostrophe précède l’infinitif devant une voyelle. L’accord de venir dépend du sujet de chaque événement."
+      "Un passager appelle à l’arrivée. La voiture s’est arrêtée sur une place de parking. Les deux enfants ont détaché leur ceinture. Annoncez les deux faits avec « venir de ».",
+      "La voiture vient de s’arrêter sur une place de parking. Les enfants viennent de détacher leur ceinture.",
+      "« Vient » et « viennent » dépendent du sujet. Dans « s’arrêter », le pronom reste devant l’infinitif."
     ]
   },
   {
@@ -1992,7 +1992,7 @@
     ],
     "second": [
       "Deux voyageurs à l’automate",
-      "Une voyageuse demande à deux personnes « Vous venez de prendre vos tickets ? » Elles répondent oui. Puis elle dit qu’elle vient d’acheter le sien. Écrivez les deux réponses directes.",
+      "Une voyageuse demande à deux personnes « Vous venez de prendre vos tickets ? » Elles répondent oui. Puis la voyageuse dit qu’elle vient d’acheter le sien. Écrivez ces deux répliques avec « nous » puis « je ».",
       "Oui, nous venons de prendre nos tickets. Moi, je viens d’acheter le mien.",
       "Le passé récent change avec la personne. En répondant, les voyageurs passent de vous venez à nous venons."
     ]
@@ -2004,7 +2004,7 @@
     "title": "Venir de faire ou aller faire",
     "format": "T11",
     "first": [
-      "On vous donne la clé maintenant. Vous prendrez la voiture dans un instant. Distinguez les deux moments.",
+      "L’agent vous a donné la clé il y a quelques secondes. Vous prendrez la voiture dans un instant. Racontez les deux étapes avec « je ». Utilisez « venir de » puis « aller » suivis d’un infinitif.",
       "Je viens de recevoir la clé. Je vais prendre la voiture.",
       "Opposer le passé récent au futur proche."
     ],
@@ -2022,8 +2022,8 @@
     "title": "Situer le début et la fin d’une action",
     "format": "T13",
     "first": [
-      "Vous venez de signer le contrat. La remise de la clé suit dans une minute. Envoyez un message avec venir de puis aller.",
-      "Je viens de signer le contrat. Je vais recevoir la clé.",
+      "Votre location est terminée. Vous avez rendu la clé à l’instant. Dans une minute, vous paierez avec votre carte. Écrivez un message avec « je viens de » et « je vais ».",
+      "Je viens de rendre la clé. Je vais payer avec ma carte.",
       "Le premier fait est accompli, le second est imminent."
     ],
     "second": [
@@ -2040,7 +2040,7 @@
     "title": "Le futur proche pour annoncer ses démarches",
     "format": "T11",
     "first": [
-      "Demain, vous préparez le dossier de location et vous envoyez les photocopies. Annoncez ces projets avec aller.",
+      "Demain, vous préparez le dossier de location et vous envoyez les photocopies. Annoncez ces deux projets avec « je » et le futur proche.",
       "Je vais préparer le dossier et envoyer les photocopies.",
       "Employer l’infinitif pour les deux actions à venir."
     ],
@@ -2058,7 +2058,7 @@
     "title": "Poser une question au futur proche",
     "format": "T09",
     "first": [
-      "L’agence annonce une prochaine visite du salon. Demandez la date avec « quand » et le futur proche.",
+      "L’agence prévoit une visite du salon pour votre groupe. Demandez la date avec « quand », « nous » et le futur proche.",
       "Quand est-ce que nous allons visiter le salon ?",
       "Employer aller au présent suivi de visiter. Accepter « Quand allons-nous visiter le salon ? »"
     ],
@@ -2076,13 +2076,13 @@
     "title": "Dire ce qu’on va faire ou éviter",
     "format": "T07",
     "first": [
-      "Les cartons partent demain. Le canapé reste ici. Dites ce que vous allez et n’allez pas emporter.",
+      "Votre équipe emporte les cartons demain. Le canapé reste ici. Annoncez vos deux décisions avec « nous » et « emporter » au futur proche. Faites une phrase affirmative et une phrase négative.",
       "Nous allons emporter les cartons. Nous n’allons pas emporter le canapé.",
       "Encadrer allons par la négation."
     ],
     "second": [
       "Les objets dans l’escalier",
-      "Une équipe transportera l’armoire par l’escalier. Elle laissera le canapé au rez-de-chaussée. Corrigez sa note « Nous allons monter l’armoire. Nous allons ne pas monter le canapé. » Placez la négation autour de aller.",
+      "L’équipe monte l’armoire et laisse le canapé au rez-de-chaussée. Corrigez sa note « Nous allons monter l’armoire. Nous allons ne pas monter le canapé. » Placez la négation autour du verbe « aller » conjugué.",
       "Nous allons monter l’armoire. Nous n’allons pas monter le canapé.",
       "Dans la construction demandée, n’ et pas entourent allons. Ne pas modifier la première ligne."
     ]
