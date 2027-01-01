@@ -15,7 +15,7 @@ test('Les anciens QR du portrait gardent leurs mots',()=>{
 const extra={
   descriptionLieu:[],
   portrait:['frisés', 'raides', 'ondulés', 'châtains', 'blancs', 'gris', 'clairs', 'foncés', 'chauve', 'fort', 'sportif'],
-  caractere:['généreux','serviable','bavard','curieux','attentif'],
+  caractere:['généreux', 'curieux', 'réservé', 'sociable', 'discret', 'sérieux', 'drôle', 'courageux', 'honnête', 'organisé', 'aimable', 'extraverti'],
 }
 for(const [unit,options] of Object.entries(extra)) {
   test(unit+' · quinze mots, variantes, phrases illustrées et vingt récits',()=>{
@@ -23,6 +23,7 @@ for(const [unit,options] of Object.entries(extra)) {
     const bank=wordBank(lesson,unit).map(describe)
     const defaults=vocabulary(lesson,unit).map(describe)
     assert.equal(defaults.length,15)
+    if(unit==='caractere') assert.deepEqual(defaults.map(w=>w.word),['gentil', 'calme', 'timide', 'patient', 'impatient', 'poli', 'impoli', 'doux', 'nerveux', 'joyeux', 'souriant', 'travailleur', 'serviable', 'bavard', 'attentif'])
     if(unit==='portrait') assert.deepEqual(defaults.map(w=>w.word),['grand', 'jeune', 'courts', 'blonds', 'bleus', 'petit', 'âgé', 'longs', 'bruns', 'verts', 'mince', 'musclé', 'bouclés', 'roux', 'noirs'])
     assert.equal(bank.length,15+options.length)
     assert.deepEqual(bank.filter(w=>w.optional).map(w=>w.word),options)

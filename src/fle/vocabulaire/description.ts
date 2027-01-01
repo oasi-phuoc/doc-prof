@@ -71,35 +71,41 @@ export const extraAppearance = cards('grammaire/fle',[
   ['sportif','vocabulaire/courir','Ce coureur est très ~.','Il fait souvent du sport.'],
 ]).map(card=>({...card,optional:true}))
 
-export const character = cards('grammaire/fle/lexique',[
-  ['gentil','gentil','Il est ~ avec ses voisins.','Il aide les autres avec plaisir.','lecture/gentil'],
-  ['méchant','mechant','Il se moque de moi. Il est ~.','Il fait de la peine aux autres.'],
-  ['timide','timide','Il est ~ devant le groupe.','Il a du mal à parler aux autres.','lecture/timide'],
-  ['patient','patient','Il attend son tour. Il est ~.','Il sait attendre sans se fâcher.','lecture/patient'],
-  ['impatient','impatient','Il veut partir tout de suite. Il est ~.','Il a du mal à attendre.','lecture/impatient'],
-  ['extraverti','sociable','Il parle facilement aux autres. Il est ~.','Il aime aller vers les autres.'],
-  ['poli','poli','Il dit merci. Il est ~.','Il dit bonjour et merci.','lecture/poli'],
-  ['impoli','impoli','Il coupe la parole. Il est ~.','Il parle sans respecter les autres.','lecture/impoli'],
-  ['calme','calme','Il reste ~ quand il y a du bruit.','Il parle et agit sans s’agiter.','presenter/calme'],
-  ['doux','doux','Ce garçon est ~ avec les animaux.','Il agit avec délicatesse.','journee/doux'],
-  ['nerveux','nerveux','Il est ~ avant chaque visite.','Il a du mal à rester tranquille.'],
-  ['paresseux','paresseux','Le personnage du film est ~.','Il évite les efforts.'],
-  ['travailleur','travailleur','Ali est ~.','Il fait beaucoup d’efforts.'],
-  ['joyeux','joyeux','Mon ami rit souvent. Il est ~.','Il montre sa joie.','lecture/joyeux'],
-])
-character.push(...cards('grammaire',[
+export const character = cards('grammaire',[
+  ['gentil','fle/lexique/gentil','Il est ~ avec ses voisins.','Il aide les autres avec plaisir.','lecture/gentil'],
+  ['calme','fle/lexique/calme','Il reste ~ quand il y a du bruit.','Il parle et agit sans s’agiter.','presenter/calme'],
+  ['timide','fle/lexique/timide','Il est ~ devant le groupe.','Il a du mal à parler aux autres.','lecture/timide'],
+  ['patient','fle/lexique/patient','Il attend son tour. Il est ~.','Il sait attendre sans se fâcher.','lecture/patient'],
+  ['impatient','fle/lexique/impatient','Il veut partir tout de suite. Il est ~.','Il a du mal à attendre.','lecture/impatient'],
+  ['poli','fle/lexique/poli','Il dit merci. Il est ~.','Il dit bonjour et merci.','lecture/poli'],
+  ['impoli','fle/lexique/impoli','Il coupe la parole. Il est ~.','Il parle sans respecter les autres.','lecture/impoli'],
+  ['doux','fle/lexique/doux','Ce garçon est ~ avec les animaux.','Il agit avec délicatesse.','journee/doux'],
+  ['nerveux','fle/lexique/nerveux','Il est ~ avant chaque visite.','Il a du mal à rester tranquille.'],
+  ['joyeux','fle/lexique/joyeux','Mon ami rit souvent. Il est ~.','Il montre sa joie.','lecture/joyeux'],
   ['souriant','fle/famille/marc','Mon voisin est ~.','Il sourit souvent.'],
-]))
-export const extraCharacter = cards('grammaire',[
-  ['généreux','theorie/detourees/donner-un-livre-a-lina','Il offre ses livres. Il est ~.','Il donne volontiers ce qu’il a.'],
+  ['travailleur','fle/lexique/travailleur','Ali est ~.','Il fait beaucoup d’efforts.'],
   ['serviable','/lib/images/vocabulaire/actions/aider-aux-devoirs.webp','Ce voisin ~ aide aux devoirs.','Il rend service aux autres.'],
   ['bavard','theorie/bavarder-dans-le-couloir-apres-le-cours','Ce garçon ~ parle toute la matinée.','Il parle beaucoup.'],
-  ['curieux','/lib/images/vocabulaire/actions/regarder-une-peinture.webp','Cet élève ~ pose beaucoup de questions.','Il veut découvrir de nouvelles choses.'],
   ['attentif','communication/f10-06-un-adulte-ecoute-une-formatrice-dans-une-salle-de-cours','Cet homme ~ écoute la formatrice.','Il écoute avec soin.'],
+])
+export const extraCharacter = cards('grammaire',[
+  ['généreux','theorie/detourees/donner-un-livre-a-lina','Il offre ses livres. Il est ~.','Il donne volontiers ce qu’il a.'],
+  ['curieux','/lib/images/vocabulaire/actions/regarder-une-peinture.webp','Cet élève ~ pose beaucoup de questions.','Il veut découvrir de nouvelles choses.'],
+  ['réservé','fle/lexique/adjectif-reserve','Il parle peu de sa vie. Il est ~.','Il garde ses pensées pour lui.'],
+  ['sociable','fle/lexique/adjectif-sociable','Paul se fait vite des amis. Il est ~.','Il aime rencontrer les autres.','lecture/sociable'],
+  ['discret','fle/lexique/adjectif-discret','Il ferme doucement la porte. Il est ~.','Il respecte la vie privée des autres.'],
+  ['sérieux','fle/lexique/adjectif-serieux','Cet employé ~ vérifie chaque facture.','Il fait son travail avec soin.'],
+  ['drôle','fle/lexique/adjectif-drole','Cet homme ~ fait rire son collègue.','Il fait rire les autres.'],
+  ['courageux','fle/lexique/adjectif-courageux','Il a peur, mais il parle en public. Il est ~.','Il agit même quand il a peur.'],
+  ['honnête','fle/lexique/adjectif-honnete','Elle rend le portefeuille. Elle est ~.','Elle dit la vérité et ne garde pas ce qui ne lui appartient pas.'],
+  ['organisé','fle/lexique/adjectif-organise','Cet homme ~ classe ses papiers.','Il prépare son travail et range ses affaires.'],
+  ['aimable','fle/lexique/adjectif-aimable','Cette vendeuse ~ accompagne la cliente.','Elle accueille les personnes avec gentillesse.'],
+  ['extraverti','fle/lexique/sociable','Il parle facilement aux autres. Il est ~.','Il aime aller vers les autres.'],
 ]).map(card=>({...card,optional:true}))
 
 export const feminine:Record<string,string>={
   musclé:'musclée',grand:'grande',petit:'petite',gros:'grosse',âgé:'âgée',fort:'forte',élégant:'élégante',sportif:'sportive',
+  réservé:'réservée',discret:'discrète',sérieux:'sérieuse',courageux:'courageuse',organisé:'organisée',
   généreux:'généreuse',bavard:'bavarde',curieux:'curieuse',attentif:'attentive',
   gentil:'gentille',méchant:'méchante',patient:'patiente',impatient:'impatiente',
   extraverti:'extravertie',poli:'polie',impoli:'impolie',doux:'douce',nerveux:'nerveuse',

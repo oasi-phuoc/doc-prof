@@ -41,7 +41,8 @@ addWords('portrait',previousAppearance,{
   mince:'P', 'les cheveux courts':'Q', 'les cheveux longs':'R', 'les cheveux bouclés':'S',
   'les cheveux frisés':'T', roux:'U',
 })
-addWords('caractere',[...character,...extraCharacter],{
+addWords('caractere',[...character,...extraCharacter,{word:'méchant'},{word:'paresseux'}],{
+  réservé:'V',sociable:'W',discret:'X',sérieux:'Y',drôle:'Z',courageux:'a',honnête:'b',organisé:'c',aimable:'d',
   patient:'A', impatient:'B', calme:'C', timide:'D', gentil:'E', poli:'F', impoli:'G',
   méchant:'H', doux:'I', nerveux:'J', paresseux:'K', travailleur:'L', joyeux:'M',
   souriant:'N', extraverti:'P',

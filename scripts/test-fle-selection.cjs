@@ -205,7 +205,7 @@ const {vocabulary} = get('fle/dossier/parcours')
 const {identityStories} = get('fle/entrainement/textes-identite')
 const {editDossier} = get('fle/dossier/worksheet')
 
-for (const [level,count,wordsCount] of [['a1',84,1293],['a2',55,830]]) test(level.toUpperCase()+' · lexique, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
+for (const [level,count,wordsCount] of [['a1',84,1301],['a2',55,830]]) test(level.toUpperCase()+' · lexique, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
   let n=0
   const checked = new Set()
   for (const [topic,units] of Object.entries(subthemes)) if(topic.startsWith('fle-'+level+'-')) for (const unit of units) {
@@ -303,7 +303,7 @@ for (const [level,count,wordsCount] of [['a1',84,1293],['a2',55,830]]) test(leve
     assert.equal(names.size,20,unit)
     for(const w of wordBank(activity.lesson,unit)){
       const c=describe(w)
-      if(checked.has(c.word)) assert.ok((unit==='couleurs' && c.word==='gris') || (unit==='tempsJournee' && ['midi','minuit'].includes(c.word)) || ['qualites','a1-l09'].includes(unit) && vocabulary(activity.lesson,'caractere').some(w=>w.word===c.word),unit+' · '+c.word)
+      if(checked.has(c.word)) assert.ok((unit==='couleurs' && c.word==='gris') || (unit==='tempsJournee' && ['midi','minuit'].includes(c.word)) || ['qualites','a1-l09'].includes(unit) && wordBank(activity.lesson,'caractere').some(w=>w.word===c.word),unit+' · '+c.word)
       checked.add(c.word)
       assert.notEqual(example(c,0),example(c,1),c.word)
       const sentences=phrases(c).map(p=>p.split(/(?<=[.!?]) +/).find(s=>s.includes('~')).replace('~',c.bare))
