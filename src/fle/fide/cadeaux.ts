@@ -136,4 +136,138 @@ export const cadeaux: Partial<Record<MissionId,Atelier>> = {
     ],
     follow:'Changez de rôles et choisissez un souvenir en céramique.'
   },
+  'atelier-cadeaux-2':{
+    start:'Vendredi, c’est l’anniversaire de Lina. Elle emporte du thé au travail. Nora propose à ses collègues de lui offrir une bouteille qui garde le thé chaud.',
+    goals:[
+      'Je peux proposer un cadeau commun.',
+      'Je peux demander la part de chacun.',
+      'Je peux dire combien je donne.',
+      'Je peux fixer un moment pour offrir le cadeau.'
+    ],
+    priority:'Je veux réunir l’argent à temps et laisser à chaque collègue le temps de signer la carte.',
+    titles:{
+      listening:'Je repère la part de chacun',
+      read:'Je lis le mot de Nora',
+      dialogue:'Je propose une autre solution',
+      writing:'Je préviens un collègue absent'
+    },
+    lexicon:[
+      ['l’anniversaire','vocabulaire/temps-calendrier/anniversaire','Lina fête le sien vendredi.'],
+      ['le cadeau','vocabulaire/objets/cadeau','Les collègues le choisissent ensemble.'],
+      ['signer','vocabulaire/argent-administration/signature','Luc écrit son nom sur la carte.'],
+      ['l’enveloppe','vocabulaire/argent-administration/enveloppe','Nora y met les billets.']
+    ],
+    listen:{
+      scene:2,
+      questions:[
+        ['Quel jour Lina fête-t-elle son anniversaire ?','Vendredi.'],
+        ['À quoi sert la bouteille ?','Elle garde le thé chaud.'],
+        ['Combien de personnes participent au cadeau ?','Cinq personnes.'],
+        ['Combien donne chacun ?','Dix francs.'],
+        ['Quand Nora va-t-elle acheter le cadeau ?','Cet après-midi.']
+      ],
+      sounds:[
+        ['son café chaud / son thé chaud','son thé chaud'],
+        ['nous sommes cinq / nous sommes six','nous sommes cinq'],
+        ['à la poste / à la pause','à la pause']
+      ]
+    },
+    document:{
+      title:'Un mot sur la porte de la salle de pause',
+      text:'Jeudi, 8 h. Bonjour à tous ! Pour le cadeau de Lina, apportez votre part avant midi. Je suis au bureau 4. Vous pouvez aussi me donner la somme en pièces. La carte est sur la table de la salle de pause. Vendredi à 10 h, rendez-vous près de la machine à café. Gardez la surprise ! Nora',
+      questions:[
+        ['Qui a écrit ce mot ?','Nora.'],
+        ['Où pouvez-vous apporter l’argent ?','Au bureau 4.'],
+        ['Jusqu’à quelle heure pouvez-vous apporter votre part jeudi ?','Avant midi.'],
+        ['Où le groupe attend-il Lina vendredi ?','Près de la machine à café.']
+      ],
+      decision:['Vous avez deux pièces de cinq francs. Pouvez-vous participer ce jeudi à 11 h ? Expliquez votre réponse.','Oui, Nora accepte les pièces. J’ai dix francs et je peux passer avant midi.']
+    },
+    languageTitle:'Je dis combien chacun donne',
+    language:{
+      title:'Chacun ou en tout ?',
+      rule:'Pour parler de la part d’une personne, dites « dix francs chacun ». Pour parler du total, dites « cinquante francs en tout ».',
+      practice:[
+        ['Luc donne dix francs. Nora aussi. Ils donnent dix francs …','Ils donnent dix francs chacun.'],
+        ['Le groupe réunit cinquante francs. C’est cinquante francs …','C’est cinquante francs en tout.'],
+        ['Les cinq collègues donnent un billet par personne. Cela fait cinq billets …','Cela fait cinq billets en tout.'],
+        ['Luc et Sami apportent un billet par personne. Ils apportent un billet …','Ils apportent un billet chacun.']
+      ],
+      change:['Trois amis donnent cinq francs chacun. Dites la somme totale.','Ils donnent quinze francs en tout.'],
+      speak:['Vous connaissez le prix du cadeau. Demandez quelle somme vous devez donner.','Combien donne chacun ?'],
+      tip:'Montrez un billet pour la part de Luc, puis tous les billets pour le total.'
+    },
+    writing:{
+      draft:['Nous donnons dix francs chaque.','Nous donnons dix francs chacun.'],
+      fields:[
+        ['Pour qui ?','Lina'],
+        ['Cadeau','Une bouteille pour le thé'],
+        ['Part de chacun','10 francs'],
+        ['Rendez-vous','Vendredi à 10 h']
+      ],
+      taskTitle:'Un message pour Sami',
+      task:['Sami travaille à la maison ce matin. Il participe au cadeau. Écrivez-lui pour lui rappeler le montant, le lieu et l’heure limite pour donner sa part. Invitez-le à signer la carte.','Salut Sami ! Pour le cadeau de Lina, apporte dix francs au bureau 4 avant midi. Passe aussi signer la carte dans la salle de pause. Merci ! Nora'],
+      review:'Sami sait-il combien donner, où passer, quand venir et quoi signer ?'
+    },
+    dialogueFirst:true,
+    dialogue:{
+      speakers:['Luc','Nora'],
+      order:[3,1,4,2],
+      lines:[
+        'Nora, je n’ai pas de billet. Tu acceptes les pièces ?',
+        'Oui. Tu as combien sur toi ?',
+        'J’ai deux pièces de cinq francs.',
+        'Parfait, ça fait juste ta part. Merci, Luc !'
+      ],
+      change:['Vous avez seulement cinq francs maintenant. Proposez de donner le reste à 11 h.','Je te donne cinq francs maintenant et cinq francs à onze heures. Ça va ?']
+    },
+    forms:[
+      ['Proposez de participer.','Tu veux participer au cadeau de Lina ?'],
+      ['Demandez la somme.','Combien donne chacun ?'],
+      ['Expliquez le partage.','Nous sommes cinq. On donne dix francs chacun.'],
+      ['Fixez un moment.','On lui offre le cadeau vendredi à la pause.']
+    ],
+    help:'On lui offre… · Tu participes ? · Combien chacun ? · Voici ma part.',
+    partner:'Je n’ai qu’un billet de vingt francs. Tu as de la monnaie ?',
+    reply:'Oui, donne-moi ton billet. Je te rends dix francs.',
+    cards:['Nora','Luc','Observation'],
+    roles:[
+      'Vous êtes Nora. La bouteille coûte 50 francs. Vous êtes cinq à payer. Proposez le cadeau à Luc, indiquez sa part et montrez-lui la carte.',
+      'Vous êtes Luc. Demandez ce que le groupe offre à Lina. Vérifiez votre part, donnez votre billet et demandez quand offrir le cadeau.'
+    ],
+    observation:'Les deux collègues distinguent-ils le prix total et la part de Luc ? Sont-ils d’accord sur le moment de la remise ?',
+    success:'Tu participes au cadeau de Lina ? — Oui, on lui offre quoi ? — Une bouteille à cinquante francs. — Je donne combien ? — Dix francs. — Voilà ! On lui offre quand ? — Vendredi à la pause.',
+    twistFor:'A',
+    twist:'Luc vous donne vingt francs. Rendez-lui la monnaie et rappelez le montant de sa part.',
+    outcome:'Merci. Je te rends dix francs. Ta part est de dix francs.',
+    events:[
+      'Un billet de vingt',
+      {label:'Un collègue à distance',twistFor:'B',twist:'Vous travaillez à la maison. Demandez si vous pouvez envoyer votre part par téléphone.',outcome:'Je suis chez moi. Je peux t’envoyer les dix francs par téléphone ?'},
+      {label:'Une autre pause',twistFor:'A',twist:'Lina arrive à midi vendredi. Proposez de lui donner son cadeau à 14 h.',outcome:'Lina arrive à midi. On lui donne la bouteille à quatorze heures ?'}
+    ],
+    transfer:['Vous êtes deux à offrir un bouquet à 18 francs. Vous donnez la même somme. Proposez le bouquet à votre ami et dites combien chacun doit donner.','On prend ces tulipes à dix-huit francs ? On donne neuf francs chacun.'],
+    field:'Cherchez dans un catalogue un cadeau dont le prix est un nombre pair de francs.',
+    fieldQuestion:'Vous achetez ce cadeau à deux. Combien coûte-t-il en tout et combien donne chacun ?',
+    guide:{
+      first:'Reconnaître une collecte pour un anniversaire.',
+      second:'Convenir de la part de chacun et du rendez-vous.',
+      spot:'Suivre le billet de Luc et la carte à signer.',
+      hear:'Distinguer la proposition de vingt francs de la réponse de Nora.',
+      read:'Repérer les deux jours et les deux lieux.',
+      teach:'Faire passer une enveloppe et compter les billets fictifs.',
+      check:'Demander si Luc doit donner cinquante francs.',
+      props:'Une enveloppe, une carte et cinq billets fictifs de dix francs.',
+      support:'Montrer une part, puis les cinq parts réunies.',
+      game:'Donner à Luc un billet de vingt francs au second tour.',
+      challenge:'Proposer un autre moyen de payer sa part.',
+      result:'Le groupe réunit cinquante francs et organise la remise du cadeau.'
+    },
+    criteria:[
+      'Propose le cadeau.',
+      'Demande une part.',
+      'Distingue part et total.',
+      'Fixe un rendez-vous.'
+    ],
+    follow:'Échangez les rôles et organisez un achat à deux chez le fleuriste.'
+  },
 }

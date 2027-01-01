@@ -1106,7 +1106,12 @@
       "scenes": ["Linh compte les pièces de son porte-monnaie.","Linh demande le prix des deux cadeaux à Hugo.","Hugo montre à Linh le livre de photos de montagne.","Linh sort de la boutique avec le livre et son ruban doré."],
       "firstClue": "Linh compte son argent.",
       "transferAlt": "Un client compte ses pièces devant une tasse et un vase décorés de fleurs."},
-    {"id": "atelier-cadeaux-2", "title": "Réunir les contributions pour un cadeau commun", "question": "Combien donne chacun ?", "answer": "Dix francs", "alternative": "Vingt francs", "detail": "Nous sommes cinq"},
+    {"id": "atelier-cadeaux-2", "title": "Réunir les contributions pour un cadeau commun", "question": "Combien donne chacun ?", "answer": "Dix francs", "alternative": "Vingt francs", "detail": "Nous sommes cinq",
+      "speakers": ["Nora","Luc"],
+      "exchange": ["Luc, tu veux participer au cadeau de Lina ? C’est son anniversaire vendredi.","Oui, bien sûr ! On lui offre quoi ?","Une bouteille pour garder son thé chaud. Elle coûte cinquante francs.","Combien donne chacun ? Vingt francs ?","Dix francs par personne. Nous sommes cinq.","D’accord. Voici mon billet. Je peux signer la carte ?","Oui, elle est sur la table. Je vais acheter le cadeau cet après-midi.","Super ! Vendredi, on lui donne le cadeau à la pause."],
+      "scenes": ["Nora met son billet dans une enveloppe rouge.","Luc donne son billet à Nora.","Luc signe la carte d’anniversaire.","Nora et Luc offrent le cadeau à Lina."],
+      "firstClue": "Nora met de l’argent dans une enveloppe.",
+      "transferAlt": "Deux amis réunissent leurs pièces pour acheter un bouquet de tulipes."},
     {"id": "atelier-cadeaux-3", "title": "Choisir entre un objet et une sortie", "question": "Que préfère Jules ?", "answer": "Une sortie au musée", "alternative": "Une montre", "detail": "Il aime les expositions"},
     {"id": "atelier-cadeaux-4", "title": "Demander un emballage cadeau et son prix", "question": "Combien coûte le papier cadeau ?", "answer": "Deux francs", "alternative": "Cinq francs", "detail": "Le ruban est offert"},
     {"id": "atelier-cadeaux-5", "title": "Vérifier le total de deux cadeaux sur le ticket", "question": "Quel est le total des deux cadeaux ?", "answer": "Trente francs", "alternative": "Quarante francs", "detail": "Le jeu coûte dix francs et le livre vingt"}
