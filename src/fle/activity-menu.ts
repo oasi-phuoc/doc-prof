@@ -279,7 +279,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
           if (unit==='metiers' && [27,28,29,31,32,33,34].includes(id)) continue
           items.push({id:'vocabulaire-'+id,label:exerciseTitle('vocabulaire',id),stage,category:'Vocabulaire',section:'Exercices',type:anchor,
             options:{part:subject,training:{...training,ids:[id],
-              ...(id===49 && unit in timeThemes && {storyRevision:2 as const})}}})
+              ...(id===49 && (unit in timeThemes || ['descriptionLieu','portrait','caractere'].includes(unit)) && {storyRevision:2 as const})}}})
         }
         if (lesson.level === 'A1') continue
       }

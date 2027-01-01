@@ -158,7 +158,14 @@ test('A1.4 · 80 récits illustrés, sélections personnalisées et réouverture
     const used=new Set()
     assert.equal(texts[unit].length,20)
     assert.deepEqual(clozeTitles(unit,cards),texts[unit].map(([title])=>title))
-    for(const [i,[title,body,ending]] of texts[unit].entries()) {
+    for(const [i,[title,source,ending]] of texts[unit].entries()) {
+      const clocks=new Map([...source.matchAll(/\{([^{}]+)@(\d\d:\d\d)\}/g)].map(m=>[m[1],m[2]]))
+      const body=source.replace(/@\d\d:\d\d/g,'')
+      if(unit==='heureInvitation'){
+        for(const [word,minute] of [['et quart','15'],['et demie','30'],['moins le quart','45']]) {
+          if(body.includes('{'+word+'}')) assert.equal(clocks.get(word)?.slice(3),minute,title)
+        }
+      }
       titles.add(title)
       const expected=[...body.matchAll(/\{([^}]+)\}/g)].map(m=>m[1])
       assert.equal(new Set(expected).size,8,title)
@@ -170,7 +177,8 @@ test('A1.4 · 80 récits illustrés, sélections personnalisées et réouverture
         assert.equal(t.answers.length,size)
         assert.equal(new Set(t.bank).size,size)
         if(size===8) assert.deepEqual(t.answers,expected)
-        const filled=t.paragraphs.flat().map(({before,after,index,image})=>{
+        const filled=t.paragraphs.flat().map(({before,after,index,image,clock})=>{
+          assert.equal(clock,clocks.get(t.answers[index]),title)
           const card=cards.find(c=>c.bare===t.answers[index])
           assert.equal(card.image,image)
           assert.ok(t.bank.includes(card.label))
@@ -190,6 +198,10 @@ test('A1.4 · 80 récits illustrés, sélections personnalisées et réouverture
     const face=sheet.items[0].flePage.dossier
     assert.equal(face.options.training.storyRevision,2)
     assert.ok(render(face).includes(texts[unit][3][0]))
+    if(unit==='heureInvitation'){
+      assert.match(render(face),/Cadran à 9 h 15/)
+      assert.match(render(face,true),/Cadran à 9 h 30/)
+    }
     assert.doesNotMatch(render(face),/singulier ou le pluriel/)
     assert.equal((render(face,true).match(/class="fd-key"/g)||[]).length,8)
     const archived=JSON.parse(JSON.stringify(page))
@@ -199,4 +211,23 @@ test('A1.4 · 80 récits illustrés, sélections personnalisées et réouverture
     assert.equal(clozeTitles(unit,cards,1)[3],'Les bulles de la bande dessinée')
   }
   assert.equal(titles.size,80)
+})
+
+test('A1.4 · garder le récit entier et les cadrans choisis quand on sélectionne trois blancs',()=>{
+  const [page]=selectedFlePages(domain,block,[{id:'vocabulaire-49',textIndex:3}],()=>({}))
+  const face=buildWorksheets([page],37)[0].items[0].flePage.dossier
+  const pool=practicePool(lesson,face)
+  assert.equal(pool.fixedOrder,true)
+  assert.equal(pool.values[1][3],'09:15')
+  assert.ok(pool.check([...pool.values[1].slice(0,3),'24:70']))
+  const edited=['La vendeuse annonce dix heures ….','et quart','et quart','10:15']
+  assert.equal(pool.check(edited),undefined)
+  const options=withPractice(face.options,face,{key:pool.key,ids:[1,4,6],edits:{1:{values:edited}}})
+  const custom=buildWorksheets([{...page,fleDossier:options}],37)[0].items[0].flePage.dossier
+  const student=render(custom)
+  assert.match(student,/Ma montre est arrêtée. Je demande l’heure/)
+  assert.match(student,/Cadran à 10 h 15/)
+  assert.match(student,/rester au marché jusqu’à midi/)
+  assert.equal((student.match(/class="va-gap"/g)||[]).length,3)
+  assert.equal((render(custom,true).match(/class="fd-key"/g)||[]).length,3)
 })

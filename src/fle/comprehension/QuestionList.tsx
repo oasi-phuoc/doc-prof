@@ -66,7 +66,7 @@ export function QuestionPicker({pool,value,change,title,practice,columns}:{
   const [expanded,expand]=useState({key:pool.key,limit:10})
   if(!count)return null
   function set(next:number[]) {
-    if(next.length>=minimum) change({key:pool.key,ids:next,...(edits && {edits})})
+    if(next.length>=minimum) change({key:pool.key,ids:practice?.fixedOrder ? [...next].sort((a,b)=>a-b) : next,...(edits && {edits})})
   }
   function resize(n:number) {
     if(!Number.isInteger(n) || n<minimum || n>count)return
@@ -91,7 +91,7 @@ export function QuestionPicker({pool,value,change,title,practice,columns}:{
   const editorQuestion = initialQuestion && original && initialQuestion.type_reponse !== original.initial
     ? switchQuestionForm(initialQuestion,original.initial) : initialQuestion
   const picker = <details className="fd-editor fq-picker" open>
-    <QuestionControls columns={columns} title={title} shown={detail?.shown ?? ids.length} selected={ids.length} count={count} minimum={minimum} mix={mix} resize={resize}/>
+    <QuestionControls columns={columns} title={title} shown={detail?.shown ?? ids.length} selected={ids.length} count={count} minimum={minimum} mix={practice?.fixedOrder ? undefined : mix} resize={resize}/>
     <div className="fq-picks">
       {[...ids,...remaining].slice(0,limit).map(i=>{
         const n=ids.indexOf(i)
@@ -129,7 +129,7 @@ export function QuestionPicker({pool,value,change,title,practice,columns}:{
               <path d="M14 5l5 5M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z"/>
             </svg>
           </button>}
-          {n>=0 && <QuestionGrip n={n} drag={drag} setDrag={setDrag} move={move} disabled={ids.length<2}
+          {n>=0 && !practice?.fixedOrder && <QuestionGrip n={n} drag={drag} setDrag={setDrag} move={move} disabled={ids.length<2}
             label={'Déplacer la question '+(n+1)}/>}
         </div>
       })}

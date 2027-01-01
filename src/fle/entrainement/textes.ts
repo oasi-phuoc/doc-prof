@@ -73,6 +73,7 @@ export const frames = [
 ] as const
 
 type Gap = {card:Card, phrase:string, answer:string}
+type Story = {title:string,opening:string,transition:string,ending:string,lines:Gap[],clocks?:Map<string,string>}
 
 function classroom(unit:string,cards:Card[],seed:number,variant:number,quantity:number) {
   const [where,action] = unit==='salutations' ? ['en classe','saluer une personne'] : unit==='identite' ? ['au secrétariat','me présenter'] :
@@ -94,9 +95,16 @@ const timeStories=new Map(Object.entries(timeTexts))
 function thematicStory(unit:string,cards:Card[],variant:number,seed:number,quantity:number,revision:1|2) {
   const timed=revision===2 && timeStories.get(unit)?.[variant]
   if(timed) {
-    const [title,body,ending]=timed
+    const [title,source,ending]=timed
+    // Les durées restent des secteurs colorés. Chaque heure du récit a son
+    // propre cadran, y compris lorsque le professeur réduit le nombre de trous.
+    const clocks=new Map<string,string>()
+    const body=source.replace(/\{([^{}]+)@(\d{2}:\d{2})\}/g,(_,word:string,time:string)=>{
+      clocks.set(word,time)
+      return '{'+word+'}'
+    })
     const story=storyWithGaps([title,'',body,ending],cards,seed,quantity)
-    if(story) return story
+    if(story) return {...story,clocks}
     // Une sélection libre peut se limiter aux cartes facultatives.
     const lines=shuffle(createRng(seed+variant*15817),cards).slice(0,quantity).map((card,i)=>({
       card,phrase:example(card,seed+i+variant),answer:card.bare,
@@ -120,11 +128,12 @@ export function clozeTitles(unit:string,cards:Card[],revision:1|2=2) {
 
 export function cloze(unit:string,cards:Card[],seed:number,choice?:number,quantity=8,revision:1|2=2) {
   const variant = choice != null && frames[choice] ? choice : seed%frames.length
-  const story = thematicStory(unit,cards,variant,seed,quantity,revision) || classroom(unit,cards,seed,variant,quantity)
+  const story:Story = thematicStory(unit,cards,variant,seed,quantity,revision) || classroom(unit,cards,seed,variant,quantity)
   const {title,opening,transition,ending,lines} = story
   const gaps = lines.map(({phrase,card},index)=>{
     const [before,after] = phrase.split('~')
-    return {before,after,index,image:card.image}
+    const clock=story.clocks?.get(card.bare)
+    return {before,after,index,image:card.image,clock}
   })
   const answers = lines.map(l=>l.answer)
   const bank = shuffle(createRng(seed+319),lines.map(l=>l.card.label))

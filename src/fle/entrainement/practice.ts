@@ -53,9 +53,16 @@ export function vocabularyPractice(unit:string,cards:Card[],id:number,training:T
 export function storyPractice(unit:string,cards:Card[],seed:number,training:Training){
   const story=cloze(unit,cards,seed,training.textIndex,Math.min(8,cards.length),training.storyRevision??1)
   const rows=story.paragraphs.flat().map(g=>({...g,answer:story.answers[g.index],label:story.labels[g.index]}))
-  return series(unit+'-story',rows,training.quantity??8,['Phrase avec … à compléter','Réponse','Mot proposé'],
-    g=>[g.before+'…'+g.after,g.answer,g.label],(g,[q,answer,label])=>{
+  const fields=['Phrase avec … à compléter','Réponse','Mot proposé']
+  const timed=rows.some(g=>g.clock)
+  if(timed) fields.push('Heure du cadran (HH:MM ou – pour le dessin du mot)')
+  const bank=series(unit+'-story',rows,training.quantity??8,fields,
+    g=>[g.before+'…'+g.after,g.answer,g.label,...(timed?[g.clock??'–']:[])],(g,[q,answer,label,time])=>{
       const [before,after]=q.split('…')
-      return {...g,answer,label,before,after}
-    },1,checkGap)
+      const clock=time==='–' || time==='-' ? undefined : time
+      return {...g,answer,label,before,after,clock}
+    },1,values=>checkGap(values) ?? (timed && !/^(?:[–-]|(?:[01]\d|2[0-3]):[0-5]\d)$/.test(values[3])
+      ? 'Écrivez une heure comme 09:15 ou un tiret pour garder le dessin du mot.' : undefined))
+  if(training.storyRevision===2) bank.pool.fixedOrder=true
+  return bank
 }

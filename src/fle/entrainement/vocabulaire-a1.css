@@ -96,6 +96,7 @@
 .va-sheet .va-story p:not(:first-child) { line-height:1.65; }
 .va-sheet .va-story strong { color:var(--fle-ink); font-size:11pt; }
 .va-gap { display:inline-flex; gap:1mm; align-items:center; margin:1mm .8mm; vertical-align:middle; }
+.va-sheet .va-gap .fd-reading-clock { flex:none; width:16mm; height:16mm; color:#1b3045; }
 .va-sheet .va-gap img { width:18mm; height:15mm; object-fit:contain; }
 .va-sheet .va-gap .fle-blank {
   display:inline-grid; place-items:center; width:65mm; height:13mm; box-sizing:border-box;

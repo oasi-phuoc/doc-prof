@@ -1,6 +1,6 @@
-export type ClockFace = { clock: string; digital?: boolean }
+export type ClockFace = { clock: string; digital?: boolean; highlight?: 'hour'|'minute' }
 
-export function ReadingClock({clock,digital}:ClockFace) {
+export function ReadingClock({clock,digital,highlight}:ClockFace) {
   const [hour,minute] = clock.split(':').map(Number)
   if (digital) return <time className="fd-reading-clock" dateTime={clock}>{clock}</time>
   return <svg className="fd-reading-clock" viewBox="0 0 120 120" role="img"
@@ -14,8 +14,8 @@ export function ReadingClock({clock,digital}:ClockFace) {
       return <text key={i} textAnchor="middle" fontSize="13" fill="currentColor"
         x={60+42*Math.sin(angle)} y={64.5-42*Math.cos(angle)}>{i || 12}</text>
     })}
-    <path d="M60 60V32" stroke="#185489" strokeWidth="7" transform={`rotate(${hour%12*30+minute/2} 60 60)`}/>
-    <path d="M60 60V10" stroke="#c64c00" strokeWidth="3" transform={`rotate(${minute*6} 60 60)`}/>
+    <path d="M60 60V32" stroke={highlight==='minute'?'#c5cbd1':'#185489'} strokeWidth="7" transform={`rotate(${hour%12*30+minute/2} 60 60)`}/>
+    <path d="M60 60V10" stroke={highlight==='hour'?'#c5cbd1':'#c64c00'} strokeWidth={highlight==='minute'?5:3} transform={`rotate(${minute*6} 60 60)`}/>
     <circle cx="60" cy="60" r="4" fill="currentColor"/>
   </svg>
 }

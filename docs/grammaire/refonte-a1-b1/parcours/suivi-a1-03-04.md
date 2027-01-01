@@ -2,7 +2,7 @@
 
 [Objectifs et exemples](a1-03-04.md) · [Inventaire des accès](../Acces-grammaire.csv) · [Sommaire](README.md)
 
-**État au commit `0e6c3e646`.** Le générateur propose une théorie par sous-thème, 19 ateliers sur la description et 20 sur le temps. L’enseignant trouve aussi deux ateliers de lecture du cadran dans le vocabulaire. Les essais en classe et l’impression sur papier restent à faire.
+**État au 1er janvier 2027.** Le générateur propose une théorie par sous-thème, 19 ateliers sur la description et 20 sur le temps. L’enseignant trouve aussi deux ateliers de lecture du cadran dans le vocabulaire. Les essais en classe et l’impression sur papier restent à faire.
 
 ## Ce que travaille chaque série
 
@@ -18,10 +18,20 @@ Les numéros permettent de retrouver les exercices dans [le registre](../../../.
 | A1.4.3 · Les quatre saisons · `0e6c3e646` | 151 à 155 | 50 programmes, 4 saisons illustrées et 4 cartes de vœux. Les dates figurent sur les supports, y compris le 28 mars pour Pâques en 2027. L’élève passe de « au » à « en » et inversement. Halloween apparaît dans une phrase complète. |
 | A1.4.4 · L’heure · `9d1fec249` | 161 à 165 | 50 horaires. L’élève distingue l’heure actuelle de celle d’une action. La donnée horaire est écrite. En vocabulaire, l’élève lit un cadran puis trouve le seul créneau commun à deux personnes. |
 
+## Vocabulaire et bilans
+
+Les sept séries totalisent 94 cartes de départ et 28 cartes facultatives. Les fichiers sonores existent pour les 122 cartes. Parmi eux, 59 sont des enregistrements provisoires. La présence d’un fichier ne valide pas la qualité de la voix.
+
+Le menu « Complétez le texte » propose 20 récits par sous-thème, soit [60 récits sur la description](../../../../src/fle/entrainement/textes-description.json) et [80 sur le temps](../../../../src/fle/entrainement/textes-temps.json). Chaque récit propose huit mots à retrouver. Avec une sélection réduite, les réponses non demandées restent dans le récit. Une liste personnalisée sans les mots nécessaires donne accès à des phrases adaptées aux cartes choisies. Une fiche ancienne conserve son texte et son ordre.
+
+Pour « La montre du marché », choisir trois blancs. Vérifier que la vendeuse donne toujours l’heure, que la montre indique 9 h 15 et que le rendez-vous est à 9 h 30. Le champ « Heure du cadran » permet de modifier l’heure dessinée en même temps que la phrase. Les durées se distinguent par un secteur coloré. La dernière activité « Faites le point » reprend les objectifs de chaque sous-thème.
+
+Le tirage 49 des 80 textes sur le temps a été contrôlé en A4, soit 160 pages élève et corrigé sans débordement. Le contrôle du lexique, des options et d’un exemple de texte et de bilan par sous-thème porte sur 50 pages supplémentaires. Ces contrôles numériques complètent les essais de grammaire ci-dessous.
+
 ## Contrôles effectués
 
 - Les sept menus renvoient aux nouvelles séries. Les fiches enregistrées des anciens formats restent lisibles avec leurs corrigés et leurs références.
-- Les 29 tests ciblés des neuf fichiers ci-dessous passent. Ils vérifient notamment les tirages, les réponses après édition, les quantités et les liens vers les médias. Les cartes du temps gardent les quatre articles usuels à l’écrit et dans les références audio. La Toussaint et la Pentecôte restent facultatives.
+- Les tests ciblés des neuf fichiers ci-dessous passent. Ils vérifient notamment les tirages, les réponses après édition, les quantités et les liens vers les médias. Les cartes du temps gardent les quatre articles usuels à l’écrit et dans les références audio. La Toussaint et la Pentecôte restent facultatives.
 - Avec les quantités initiales et 25 px entre les questions, les tirages 56 en couleur et 117 en niveaux de gris ont produit 192 pages A4 au total, fiches et corrigés compris. Sur chaque tirage, le bloc Description a nécessité deux coupures automatiques. Les questions sont restées dans l’ordre, chacune en face de son corrigé. Aucune anomalie de dimensions ou de support manquant n’a été détectée.
 - Le contrôle A4 des quantités extrêmes a également couvert le calendrier, les mois et les saisons, avec des espacements de 0, 25 et 50 px. Sur ces trois séries, 550 pages ont été contrôlées sans anomalie.
 

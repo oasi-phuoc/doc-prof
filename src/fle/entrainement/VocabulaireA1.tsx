@@ -1,3 +1,4 @@
+import { ReadingClock } from '@/components/ReadingClock'
 import { familyPicture, FamilyPicture } from '../dossier/FamilyPictures'
 import { AnswerBox } from '@/fle/AnswerBox'
 import { familyWords } from './famille'
@@ -18,7 +19,70 @@ function Pieces({parts}:{parts:string[]}) {
     <span key={i}>{part}</span>)}</span>
 }
 
-const familySkills:Record<string,string[]> = {
+const unitSkills:Record<string,string[]> = {
+  descriptionLieu: [
+    'Je situe un objet par rapport à un autre.',
+    'Je nomme avec « c’est » et je signale une présence avec « il y a ».',
+    'Je trouve un objet grâce à un indice oral.',
+    'Je repère la place d’un objet dans un message.',
+    'Je dis où se trouve un objet sur la table.',
+    'Je décris une pièce en deux phrases.',
+    'Je guide un camarade qui cherche ses clés.',
+  ],
+  portrait: [
+    'Je décris la taille, les cheveux et les yeux.',
+    'Je choisis « être » ou « avoir » et j’accorde l’adjectif.',
+    'Je reconnais un personnage à sa description.',
+    'Je retrouve le portrait qui correspond au texte.',
+    'Je décris un personnage sans dire son nom.',
+    'Je donne deux indices pour reconnaître une personne.',
+    'J’aide un ami à retrouver un visiteur à la gare.',
+  ],
+  caractere: [
+    'Je nomme des traits de caractère.',
+    'J’accorde l’adjectif avec la personne ou le groupe.',
+    'Je reconnais un trait de caractère dans un dialogue.',
+    'Je relie une action à une qualité.',
+    'Je décris le caractère d’un personnage.',
+    'Je présente deux collègues imaginaires.',
+    'Je propose une personne pour accueillir un groupe et je dis pourquoi.',
+  ],
+  dateInvitation: [
+    'Je repère un jour, une semaine, un mois et une année.',
+    'Je distingue « lundi » et « le lundi ».',
+    'Je comprends le jour proposé au téléphone.',
+    'Je retrouve une date dans un calendrier.',
+    'Je dis quand j’ai cours chaque semaine.',
+    'Je note un changement de jour.',
+    'Je propose une nouvelle date de rendez-vous.',
+  ],
+  mois: [
+    'Je retrouve les douze mois dans l’ordre.',
+    'Je distingue « en juin » et « le 5 juin ».',
+    'Je reconnais le mois d’une fête.',
+    'Je retrouve une date sur une invitation.',
+    'Je demande la date d’une sortie.',
+    'J’écris une date avec le mois en lettres.',
+    'Je vérifie avec un ami le jour de notre sortie.',
+  ],
+  saisons: [
+    'Je nomme les saisons et des fêtes en Suisse.',
+    'Je dis « au printemps », « en été » et « à Noël ».',
+    'Je comprends quand a lieu une fête.',
+    'Je repère la saison sur une affiche.',
+    'Je dis à quelle période a lieu le carnaval.',
+    'J’annonce une fête dans un court message.',
+    'Je choisis avec un ami une activité de saison.',
+  ],
+  heureInvitation: [
+    'Je lis les deux aiguilles et je reconnais les quarts d’heure.',
+    'Je distingue « il est neuf heures » et « à neuf heures ».',
+    'Je comprends une heure dans un message vocal.',
+    'Je retrouve une heure sur une invitation.',
+    'Je demande et je donne l’heure.',
+    'Je confirme un horaire par écrit.',
+    'Je fixe un rendez-vous avec une autre personne.',
+  ],
   'a1-l02': [
     'Je nomme les personnes de ma famille.',
     'Je choisis le bon déterminant possessif.',
@@ -30,7 +94,7 @@ const familySkills:Record<string,string[]> = {
   ],
   etatCivil: [
     'Je comprends les mots de la situation familiale.',
-    'Je choisis entre ton, ta, tes et son, sa, ses.',
+    'Je distingue une durée, une date et un moment à venir.',
     'Je comprends si une personne est en couple.',
     'Je repère la situation familiale dans un message.',
     'Je parle de ma situation avec le verbe être.',
@@ -39,10 +103,10 @@ const familySkills:Record<string,string[]> = {
   ],
   parente: [
     'Je nomme les membres de la famille élargie.',
-    'Je choisis entre notre et nos, votre et vos, leur et leurs.',
+    'Je choisis « à », « de » ou « avec » pour parler des liens.',
     'Je comprends de qui on parle dans une famille.',
     'Je retrouve les liens de parenté sur un arbre.',
-    'Je présente des personnes avec c’est et ce sont.',
+    'Je présente les liens entre deux personnes.',
     'Je relie deux personnes avec de ou d’.',
     'Je présente deux branches de ma famille.',
   ],
@@ -62,7 +126,7 @@ function Review({unit}:{unit:string}) {
     <p>Pour chaque ligne, <b>cochez</b> une case.</p>
     <table><thead><tr><th>Je fais le point</th><th>Seul</th><th>Avec de l’aide</th><th>À revoir</th></tr></thead>
       <tbody>{skills.map(([title,skill],i)=>
-        <tr key={title}><td><b>{title}</b><br/>{familySkills[unit]?.[i] ?? skill}</td><td><AnswerBox/></td><td><AnswerBox/></td><td><AnswerBox/></td></tr>)}</tbody>
+        <tr key={title}><td><b>{title}</b><br/>{unitSkills[unit]?.[i] ?? skill}</td><td><AnswerBox/></td><td><AnswerBox/></td><td><AnswerBox/></td></tr>)}</tbody>
     </table>
     {['Une phrase que je sais dire','Ce que je veux encore travailler'].map(p=>
       <div className="va-review" key={p}><b>{p}</b><div/><div/></div>)}
@@ -91,13 +155,39 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
     </div>
   })}</div>
   if (id===49) {
-    const {title,opening,transition,paragraphs,answers,ending,bank} = cloze(face.unit,cards,draw,textIndex,Math.min(face.vocabularyBatch?.total ?? quantity ?? 8,cards.length,8),storyRevision??1)
-    if(face.options.practice){
+    const count=Math.min(face.vocabularyBatch?.total ?? quantity ?? 8,cards.length,8)
+    const {title,opening,transition,paragraphs,answers,ending,bank} = cloze(face.unit,cards,draw,textIndex,storyRevision===2?8:count,storyRevision??1)
+    if(storyRevision===2 && (face.options.practice || count<answers.length)){
+      // Les fragments sont liés. Remplir les blancs non retenus dans le récit
+      // au lieu de juxtaposer les morceaux des seules questions sélectionnées.
+      const rows=storyPractice(face.unit,cards,draw,face.options.training!).select(face.options.practice)
+      const active=new Set(rows.slice(0,count).map(g=>g.index))
+      const ordered=rows.sort((a,b)=>a.index-b.index)
+      const kept:typeof paragraphs[number]=[]
+      const labels:string[]=[]
+      let prefix=''
+      for(const g of ordered){
+        if(!active.has(g.index)){
+          prefix+=g.before+g.answer+g.after+' '
+          continue
+        }
+        answers[kept.length]=g.answer
+        labels.push(g.label)
+        kept.push({...g,before:prefix+g.before,index:kept.length})
+        prefix=''
+      }
+      if(kept.length){
+        kept[kept.length-1].after+=prefix?' '+prefix.trimEnd():''
+        answers.length=kept.length
+        bank.splice(0,bank.length,...mix(labels,draw+319))
+        paragraphs.splice(0,paragraphs.length,kept)
+      }
+    } else if(face.options.practice){
       const chosen=storyPractice(face.unit,cards,draw,face.options.training!).select(face.options.practice).slice(0,answers.length)
       const labels=mix(chosen.map(g=>g.label),draw+319)
       paragraphs.flat().forEach((g,i)=>{
-        const {before,after,image,answer}=chosen[i]
-        Object.assign(g,{before,after,image})
+        const {before,after,image,answer,clock}=chosen[i]
+        Object.assign(g,{before,after,image,clock})
         answers[i]=answer
         bank[i]=labels[i]
       })
@@ -115,10 +205,11 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
       <div className="va-bank">{bank.map((word,i)=><b key={i}>{word}</b>)}</div>
       <h3>{title}</h3>
       {!start && opening && <p>{opening}</p>}
-      {paragraphs.map(lines=>lines.filter(g=>g.index>=start && g.index<end)).map((lines,i)=>lines.length>0 && <p key={i}>{i===1 && lines[0]===paragraphs[1][0] && transition && <>{transition} </>}{lines.map(({before,after,index,image},j)=>
+      {paragraphs.map(lines=>lines.filter(g=>g.index>=start && g.index<end)).map((lines,i)=>lines.length>0 && <p key={i}>{i===1 && lines[0]===paragraphs[1][0] && transition && <>{transition} </>}{lines.map(({before,after,index,image,clock},j)=>
         <span key={j}>{before}<span className="va-gap">
           <strong>({index+1})</strong>
-          {image && (family && byImage.has(image) ? picture(byImage.get(image)!,false) : <img src={image} alt=""/>)}
+          {clock ? <ReadingClock clock={clock} highlight={answers[index]==='la petite aiguille'?'hour':answers[index]==='la grande aiguille'?'minute':undefined}/>
+            : image && (family && byImage.has(image) ? picture(byImage.get(image)!,false) : <img src={image} alt=""/>)}
           <span className="fle-blank">{key(answers[index])}</span>
         </span>{after} </span>)}</p>)}
       {end>=answers.length && ending && <p>{ending}</p>}
