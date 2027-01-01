@@ -114,7 +114,7 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | --- | --- | --- |
 | Le calendrier | G04 · Un jour ou une habitude ? | Lisez chaque note. Entourez le groupe qui convient pour une seule fois, une habitude ou une date. Recopiez la phrase. |
 | Le calendrier | G06 · Reconstituer une page d’agenda | Remettez les groupes dans l’ordre. Écrivez chaque phrase avec le jour à la fin. |
-| Le calendrier | G07 · Ajouter le jour au calendrier | Complétez avec le jour indiqué. Ajoutez « le » pour une habitude ou une date avec un numéro. |
+| Le calendrier | G07 · Ajouter le jour au calendrier | Complétez avec le jour indiqué. Ajoutez « le » pour une habitude. Pour une date, suivez le modèle « le jeudi 6 ». |
 | Le calendrier | G08 · Vérifier le calendrier | Comparez la note et la phrase. Corrigez le groupe en gras et réécrivez la phrase. |
 | Le calendrier | G11 · Changer la fréquence ou préciser la date | Transformez la phrase selon l’indication. Gardez le même jour de la semaine. |
 | Le calendrier | G16 · Rédiger les notes de la semaine | Utilisez les deux indications pour écrire une phrase. Placez le jour à la fin. |
@@ -504,10 +504,29 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| Lire un horaire de train | Accorder quel avec le nom du trajet | L’interrogatif s’accorde avec le nom du transport ou du billet. | La rampe convient aux poussettes. Quelle question commence par une forme de « quel » ?<br>→ Quelle rampe convient aux poussettes ? |
-| Acheter un titre de transport | Accorder quel dans une demande | L’interrogatif s’accorde avec le nom du transport ou du billet. | Donner pour la facture • l’adresse. Quelle question commence par une forme de « quel » ?<br>→ Quelle adresse donner pour la facture ? |
-| Partager un trajet en voiture | Interroger sur le véhicule ou la place | L’interrogatif s’accorde avec le nom du transport ou du billet. | La voiture a les phares allumés. Quelle question commence par une forme de « quel » ?<br>→ Quelle voiture a les phares allumés ? |
-| Partir en car | Accorder quel au pluriel | L’interrogatif s’accorde avec le nom du transport ou du billet. | Les guides parlent français. Quelle question commence par une forme de « quel » ?<br>→ Quels guides parlent français ? |
+| Lire un horaire de train | Accorder quel avec le nom du trajet | L’interrogatif s’accorde avec le nom du transport ou du billet. | À la gare • Vers la locomotive. Comment demander « est le sens de la marche » ?<br>→ Quel est le sens de la marche ? |
+| Acheter un titre de transport | Accorder quel dans une demande | L’interrogatif s’accorde avec le nom du transport ou du billet. | À l’automate • Carte ou monnaie Comment demander « moyens de paiement sont possibles ici » ?<br>→ Quels moyens de paiement sont possibles ici ? |
+| Partager un trajet en voiture | Interroger sur le véhicule ou la place | L’interrogatif s’accorde avec le nom du transport ou du billet. | Je cherche une personne pour partager les frais. • Comment commencer la question « … voisine part aussi pour Lausanne » ?<br>→ Quelle voisine part aussi pour Lausanne ? |
+| Partir en car | Accorder quel au pluriel | L’interrogatif s’accorde avec le nom du transport ou du billet. | Service du matin • Comment commencer la question « … jours le car passe-t-il dans cette vallée » ?<br>→ Quels jours le car passe-t-il dans cette vallée ? |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| Lire un horaire de train | G04 · Questionner au guichet de la gare | Lisez la réponse. Pour poser la question, choisissez la forme de quel qui va avec le nom. |
+| Lire un horaire de train | G07 · Demander une information sur un départ | Complétez les questions avec quel, quelle, quels ou quelles. Le nom peut être après le verbe. |
+| Lire un horaire de train | G08 · Vérifier les questions du voyageur | Corrigez le premier mot en gras et recopiez la question. Gardez la réponse de la personne au guichet. |
+| Lire un horaire de train | G16 · Jouer un dialogue en gare | Écrivez le début des questions sans liste. Jouez les dialogues à deux en changeant de rôle. |
+| Acheter un titre de transport | G04 · Lire les options de l’automate | Observez la rubrique. Choisissez le mot interrogatif qui va avec le nom de la question. |
+| Acheter un titre de transport | G07 · S’informer avant de payer | Complétez chaque question avec la bonne forme de quel. Regardez le nom du billet, de la carte ou du service demandé. |
+| Acheter un titre de transport | G08 · Relire la demande d’aide | Corrigez le mot en gras et recopiez la question. Vérifiez le genre et le nombre du nom. |
+| Acheter un titre de transport | G16 · Demander de l’aide devant l’automate | Écrivez le mot interrogatif sans modèle. Posez ensuite les questions à la personne qui vous aide. |
+| Partager un trajet en voiture | G04 · Répondre au conducteur | Lisez le message. Choisissez quel ou quelle pour poser une question sur le trajet en voiture. |
+| Partager un trajet en voiture | G07 · Préparer un covoiturage | Complétez chaque réponse avec quel ou quelle. Vérifiez le nom au singulier. |
+| Partager un trajet en voiture | G08 · Relire les messages du trajet | Corrigez le premier mot en gras et recopiez la question avant de l’envoyer. |
+| Partager un trajet en voiture | G16 · Préciser le départ entre amis | Écrivez le mot interrogatif au singulier sans modèle. Lisez le message et la réponse à deux. |
+| Partir en car | G04 · Interroger le guide du car | Lisez le programme. Choisissez quels ou quelles pour poser une question sur la sortie. |
+| Partir en car | G07 · Compléter le carnet de voyage | Écrivez quels ou quelles devant le nom pluriel. Vérifiez son genre. |
+| Partir en car | G08 · Vérifier les questions du groupe | Corrigez le mot interrogatif en gras et recopiez la question au pluriel. |
+| Partir en car | G16 · Préparer la visite en autocar | Retrouvez le premier mot de chaque question au pluriel sans modèle. Posez les questions au guide. |
 
 ### [A1.20 · J’ai un vol pour Bruxelles.](exercices-a1-par-sous-theme.md#a120)
 

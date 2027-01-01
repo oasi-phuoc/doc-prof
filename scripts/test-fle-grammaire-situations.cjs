@@ -251,7 +251,7 @@ test('Les fiches courtes gardent leurs anciennes sélections et renouvellent les
     for (const exercise of ['text','write']) {
       const page = { exerciseType:'fle-'+id+'-'+exercise }
       const draw = generateFle(page,35).items[0].flePage.encounter
-      assert.equal(draw.selection.grammarRevision,['fle-a1-l21','fle-a1-l22'].includes(draw.topic) ? 3 : ['a1-l11-2','a1-l12-1','a1-l19-2'].includes(id) || ['fle-a1-l15','fle-a1-l14','fle-a1-l13','fle-a1-l23','fle-a1-l03','fle-a1-l08','fle-a1-l07','fle-a1-l09','fle-a1-l04','fle-a1-l05','fle-a1-l06','fle-a1-l10','fle-a1-l17','fle-a1-l24','fle-a2-l01','fle-a2-l02','fle-a2-l03','fle-a2-l04','fle-a2-l05','fle-a2-l06','fle-a2-l07','fle-a2-l08','fle-a2-l09','fle-a2-l10','fle-a2-l11','fle-a2-l12','fle-a2-l13','fle-a2-l14','fle-a2-l15','fle-a2-l16','fle-a2-l17','fle-a2-l18','fle-a2-l19','fle-a2-l20','fle-a2-l21','fle-a2-l22','fle-a2-l23','fle-a2-l24'].includes(draw.topic) ? 2 : 1)
+      assert.equal(draw.selection.grammarRevision,['fle-a1-l21','fle-a1-l22'].includes(draw.topic) ? 3 : ['a1-l11-2','a1-l12-1','a1-l19-2'].includes(id) || ['fle-a1-l16','fle-a1-l15','fle-a1-l14','fle-a1-l13','fle-a1-l23','fle-a1-l03','fle-a1-l08','fle-a1-l07','fle-a1-l09','fle-a1-l04','fle-a1-l05','fle-a1-l06','fle-a1-l10','fle-a1-l17','fle-a1-l24','fle-a2-l01','fle-a2-l02','fle-a2-l03','fle-a2-l04','fle-a2-l05','fle-a2-l06','fle-a2-l07','fle-a2-l08','fle-a2-l09','fle-a2-l10','fle-a2-l11','fle-a2-l12','fle-a2-l13','fle-a2-l14','fle-a2-l15','fle-a2-l16','fle-a2-l17','fle-a2-l18','fle-a2-l19','fle-a2-l20','fle-a2-l21','fle-a2-l22','fle-a2-l23','fle-a2-l24'].includes(draw.topic) ? 2 : 1)
       for (const row of draw.selection.rows) {
         assert.ok(!taken.has(row))
         taken.add(row)
@@ -770,7 +770,7 @@ test('Sport, vols, restaurant, boutique, portrait, jours, cadrans et météo · 
   const {situationBank}=get('grammaire/banks')
   const {grammarTokens}=get('entrainement/grammar-tokens')
   const patterns=get('entrainement/classes-grammaire.json')
-  for(const [unit,sheet] of [['a1-l15','a1-l15-1'],['a1-l14','a1-l14-1'],['a1-l13','a1-l13-1'],['monCorps','a1-l23-1'],['buffet','a1-l03-1'],['a1-l03','a1-l03-2'],['rituels','a1-l08-1'],['inscription','a1-l07-1'],['a1-l09','a1-l09-1'],['logements','a1-l04-1'],['reparateurs','a1-l05-1'],['a1-l05','a1-l05-2'],['pannes','a1-l05-3'],['a1-l06','a1-l06-1'],['a1-l19','a1-l19-2'],['a1-l17','a1-l17-1'],['a1-l11','a1-l11-2'],['a1-l10','a1-l10-1'],['meteo','a1-l24-1'],['portrait','a1-l21-1'],['dateInvitation','a1-l22-1'],['heureInvitation','a1-l22-2']]) {
+  for(const [unit,sheet] of [['a1-l16','a1-l16-1'],['a1-l15','a1-l15-1'],['a1-l14','a1-l14-1'],['a1-l13','a1-l13-1'],['monCorps','a1-l23-1'],['buffet','a1-l03-1'],['a1-l03','a1-l03-2'],['rituels','a1-l08-1'],['inscription','a1-l07-1'],['a1-l09','a1-l09-1'],['logements','a1-l04-1'],['reparateurs','a1-l05-1'],['a1-l05','a1-l05-2'],['pannes','a1-l05-3'],['a1-l06','a1-l06-1'],['a1-l19','a1-l19-2'],['a1-l17','a1-l17-1'],['a1-l11','a1-l11-2'],['a1-l10','a1-l10-1'],['meteo','a1-l24-1'],['portrait','a1-l21-1'],['dateInvitation','a1-l22-1'],['heureInvitation','a1-l22-2']]) {
     for(const revision of [1,2]) {
       const {cases}=situationBank(unit,revision)
       const fleSelection={grammarRevision:revision,rows:[4,1,6]}
@@ -874,7 +874,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   const {stepTitle}=get('dossier/parcours')
   const {exerciseTitle}=get('entrainement/titles')
   let count=0
-  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','mois','saisons','heureInvitation','portrait','caractere','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2','reportageA2','a2-l05','piqueNiqueA2','a2-l06','preparatifsA2','a2-l08','venteLivresA2','a2-l09','collecteA2','a2-l10','menuVegetarienA2','a2-l11','poterieA2','a2-l12','saladeA2','a2-l13','sentierA2','a2-l14','gardeA2','a2-l15','parcoursSanteA2','a2-l16','coursesA2','a2-l17','pauseA2','a2-l19','boulangerieA2','a2-l21','candidatureA2','a2-l22','creationA2','a2-l23','depotA2','a2-l24','salsaA2','a2-l07','orientationA2','a2-l20','animaux','voisinage','a1-l06','vieClasse','itineraire','a1-l05','reparateurs','pannes','logements','a1-l04','adresse','outilsBureau','entreprise','a1-l09','qualites','a1-l07','campus','inscription','materiel','devoirs','tempsJournee','troisRepas','rituels','a1-l08','quotidien','a1-l03','buffet','descriptionLieu','monCorps','a1-l13','symptomes','consultation','a1-l14','medicaments','soins','blessures','garde','a1-l15','lieuxVille']) {
+  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','mois','saisons','heureInvitation','portrait','caractere','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2','reportageA2','a2-l05','piqueNiqueA2','a2-l06','preparatifsA2','a2-l08','venteLivresA2','a2-l09','collecteA2','a2-l10','menuVegetarienA2','a2-l11','poterieA2','a2-l12','saladeA2','a2-l13','sentierA2','a2-l14','gardeA2','a2-l15','parcoursSanteA2','a2-l16','coursesA2','a2-l17','pauseA2','a2-l19','boulangerieA2','a2-l21','candidatureA2','a2-l22','creationA2','a2-l23','depotA2','a2-l24','salsaA2','a2-l07','orientationA2','a2-l20','animaux','voisinage','a1-l06','vieClasse','itineraire','a1-l05','reparateurs','pannes','logements','a1-l04','adresse','outilsBureau','entreprise','a1-l09','qualites','a1-l07','campus','inscription','materiel','devoirs','tempsJournee','troisRepas','rituels','a1-l08','quotidien','a1-l03','buffet','descriptionLieu','monCorps','a1-l13','symptomes','consultation','a1-l14','medicaments','soins','blessures','garde','a1-l15','lieuxVille','a1-l16','billets','voiture','autocar']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
     for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
@@ -901,7 +901,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,474)
+  assert.equal(count,490)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{
@@ -2693,6 +2693,51 @@ test('Ville · aller selon le sujet dans le bus et contracter à pour les démar
         assert.ok(c.full.includes(c.answer+(article==='l’'?'':' ')+c.hint.slice(article.length)+' pour '),c.id)
         assert.ok(debut.includes(verbe.text),c.id)
       }
+    }
+  })
+})
+
+test('Gare · demander le départ au guichet et identifier les options de l’automate',()=>{
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  for(const unit of ['a1-l16','billets']) verifierAteliers(unit,[0,16,34],(c,panel,id)=>{
+    assert.ok(panel.includes(c.hint),c.id)
+    assert.ok(panel.includes(unit==='billets'?'Automate ·':'Au guichet'),c.id)
+    if(id===8)assert.ok(panel.includes('<b>'+c.wrong+'</b>'),c.id)
+    if(id===4) for(const forme of ['Quel','Quelle','Quels','Quelles']) assert.ok(panel.includes('>'+forme+'</span>'),c.id)
+    if(unit==='a1-l16')assert.ok(panel.indexOf(c.hint)>panel.indexOf(c.gap.slice(1)),c.id)
+  },cases=>{
+    assert.equal(new Set(cases.map(c=>c.answer)).size,4)
+    for(const c of cases){
+      const [nom,genre,nombre]=c.reason.match(/« (.+) » est (masculin|féminin) (singulier|pluriel)/).slice(1)
+      assert.ok(c.full.includes(nom),c.id)
+      assert.equal(c.answer,'Quel'+(genre==='féminin'?'le':'')+(nombre==='pluriel'?'s':''),c.id)
+      const tokens=grammarTokens(c.full,c.id)
+      assert.equal(tokens[0].category,'determinant',c.id)
+      assert.ok(tokens.some(t=>t.category==='verbe'),c.id)
+      assert.equal(c.source,c.hint+' •'+c.gap.slice(1),c.id)
+    }
+  })
+})
+
+test('Sur la route · poser une question au singulier en covoiturage, au pluriel dans le car',()=>{
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  for(const unit of ['voiture','autocar']) verifierAteliers(unit,[0,16,34],(c,panel,id)=>{
+    assert.ok(panel.includes(c.hint),c.id)
+    assert.ok(panel.includes(unit==='voiture'?'Message reçu ·':'Au guide ·'),c.id)
+    if(id===8)assert.ok(panel.includes('<b>'+c.wrong+'</b>'),c.id)
+    if(id===4) for(const forme of unit==='voiture'?['Quel','Quelle']:['Quels','Quelles']) assert.ok(panel.includes('>'+forme+'</span>'),c.id)
+  },cases=>{
+    assert.equal(new Set(cases.map(c=>c.answer)).size,2)
+    for(const c of cases){
+      const [nom,genre,nombre]=c.reason.match(/« (.+) » est (masculin|féminin) (singulier|pluriel)/).slice(1)
+      assert.equal(nombre,unit==='voiture'?'singulier':'pluriel',c.id)
+      assert.ok(c.full.startsWith(c.answer+' '+nom+' '),c.id)
+      assert.equal(c.answer,'Quel'+(genre==='féminin'?'le':'')+(nombre==='pluriel'?'s':''),c.id)
+      assert.equal(c.answer.endsWith('s'),c.wrong.endsWith('s'),c.id)
+      const tokens=grammarTokens(c.full,c.id)
+      assert.equal(tokens[0].category,'determinant',c.id)
+      assert.ok(tokens.some(t=>t.category==='verbe'),c.id)
+      assert.equal(c.source,c.hint+' •'+c.gap.slice(1,-2),c.id)
     }
   })
 })

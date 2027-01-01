@@ -10,6 +10,30 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  voiture:{
+    4:['Répondre au conducteur','Lisez le message. Choisissez quel ou quelle pour poser une question sur le trajet en voiture.'],
+    7:['Préparer un covoiturage','Complétez chaque réponse avec quel ou quelle. Vérifiez le nom au singulier.'],
+    8:['Relire les messages du trajet','Corrigez le premier mot en gras et recopiez la question avant de l’envoyer.'],
+    16:['Préciser le départ entre amis','Écrivez le mot interrogatif au singulier sans modèle. Lisez le message et la réponse à deux.'],
+  },
+  autocar:{
+    4:['Interroger le guide du car','Lisez le programme. Choisissez quels ou quelles pour poser une question sur la sortie.'],
+    7:['Compléter le carnet de voyage','Écrivez quels ou quelles devant le nom pluriel. Vérifiez son genre.'],
+    8:['Vérifier les questions du groupe','Corrigez le mot interrogatif en gras et recopiez la question au pluriel.'],
+    16:['Préparer la visite en autocar','Retrouvez le premier mot de chaque question au pluriel sans modèle. Posez les questions au guide.'],
+  },
+  'a1-l16':{
+    4:['Questionner au guichet de la gare','Lisez la réponse. Pour poser la question, choisissez la forme de quel qui va avec le nom.'],
+    7:['Demander une information sur un départ','Complétez les questions avec quel, quelle, quels ou quelles. Le nom peut être après le verbe.'],
+    8:['Vérifier les questions du voyageur','Corrigez le premier mot en gras et recopiez la question. Gardez la réponse de la personne au guichet.'],
+    16:['Jouer un dialogue en gare','Écrivez le début des questions sans liste. Jouez les dialogues à deux en changeant de rôle.'],
+  },
+  billets:{
+    4:['Lire les options de l’automate','Observez la rubrique. Choisissez le mot interrogatif qui va avec le nom de la question.'],
+    7:['S’informer avant de payer','Complétez chaque question avec la bonne forme de quel. Regardez le nom du billet, de la carte ou du service demandé.'],
+    8:['Relire la demande d’aide','Corrigez le mot en gras et recopiez la question. Vérifiez le genre et le nombre du nom.'],
+    16:['Demander de l’aide devant l’automate','Écrivez le mot interrogatif sans modèle. Posez ensuite les questions à la personne qui vous aide.'],
+  },
   'a1-l15':{
     4:['Prendre le bon bus','Qui va à cette destination ? Choisissez la forme du verbe aller qui correspond au sujet.'],
     7:['Décrire les trajets des voyageurs','Conjuguez aller au présent. Regardez la personne ou le moyen de transport au début de la phrase.'],
