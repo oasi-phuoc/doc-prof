@@ -54,7 +54,19 @@ const saisons:Record<number,Etape>={
   154:['Relier les cartes de vœux aux dates','Notez la lettre de la carte. Complétez le message avec « à », « au » ou « à la » et le nom de la fête.',4,4,'On dit « à Noël » et « à Pâques ». On garde « la » devant « Saint-Valentin ». Avec « le Nouvel An », on dit « au Nouvel An ».'],
   155:['Préparer une affiche annuelle','Écrivez deux phrases pour chaque affiche. Indiquez une activité par phrase et précisez quand elle a lieu.',3,50,'Réponse possible. Les deux activités, la saison et la fête doivent figurer sur l’affiche avec les bonnes prépositions.'],
 }
-const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure}
+const invitations:Record<number,Etape>={
+  171:['Les invitations croisées','Reliez chaque invitation à son destinataire. Notez la lettre A ou B.',2,50,'Le prénom du début indique qui reçoit le message. La signature indique qui invite.'],
+  172:['La carte déchirée','Complétez chaque carte avec « par » et « pour ».',4,50,'« Par » indique qui invite. « Pour » indique l’occasion.'],
+  173:['Qui peut venir ?','Vous voulez venir. Comparez l’invitation et votre agenda. Entourez la réponse possible.',3,50,'Si vous travaillez ailleurs à cette heure, vous ne pouvez pas venir.'],
+  174:['La réponse envoyée trop vite','Vous voulez venir. Votre planning a changé. Corrigez chaque message.',3,50,'Quand vous êtes libre, retirez « ne » et « pas ». Quand vous travaillez, placez-les autour de « peux ».'],
+  175:['Une invitation à deux destinataires','Invitez un ami, puis votre professeure. Utilisez le verbe « vouloir ». Donnez le jour et l’heure.',3,50,'Réponse possible. Gardez le même horaire. À un ami, dites « tu veux ». À votre professeure, dites « vous voulez ».'],
+  176:['La réponse à envoyer','Vous travaillez le jour proposé. Refusez poliment et proposez un autre jour.',2,50,'Réponse possible. Vérifiez le remerciement, le refus avec « ne … pas » et la proposition d’un des deux jours libres.'],
+}
+// Les deux premières activités des invitations ont leur propre fiche.
+export function indexTheorie(unit:string,id:number){
+  return unit==='a1-l03' && id>=173 && id<=176 ? 1 : 0
+}
+const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations}
 export const quantites = new Map(Object.values(collections).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))
 export function debutAtelier(unit:string,id:number) {

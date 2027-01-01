@@ -31,7 +31,7 @@ const {accordRange}=get('fle/grammaire/accords-a1')
 const formerDescriptions=get('fle/theorie/description').description
 const replacedContexts={
   'a1-l02':['G012'],parente:['G013'],descriptionLieu:['G015','G016'],portrait:['G017'],
-  caractere:['G018'],dateInvitation:['G019','G020'],mois:['G021'],saisons:['G022'],heureInvitation:['G023'],
+  caractere:['G018'],dateInvitation:['G019','G020'],mois:['G021'],saisons:['G022'],heureInvitation:['G023'],'a1-l03':['G024','G025'],
 }
 const rows=[]
 const usedCases=new Set()
@@ -183,7 +183,7 @@ for (const {id:topic,domain} of fleTopics) {
       const saved=selectionFor(domain,config).current
       assert.equal(saved.options?.context,archived,unit)
       const details=review(saved,unit,topic,objectives)
-      const next=unit==='parente'?'famille-observer':unit==='a1-l02'?'possessif-choix':'grammaire-'+(Object.keys(ateliers(unit)??{})[0]??4)
+      const next=archived==='G025'?'grammaire-173':unit==='parente'?'famille-observer':unit==='a1-l02'?'possessif-choix':'grammaire-'+(Object.keys(ateliers(unit)??{})[0]??4)
       assert.ok(entries.some(e=>e.id===next),unit)
       rows.push([domain.slice(-2).toUpperCase(),topic,unit,title,saved.section,'contexte-'+archived,details[1],'Archive','','',
         ...details.slice(0,3),'Fiche enregistrée','Conserver','L’ancienne série reste accessible à la réouverture.',next])
@@ -191,6 +191,33 @@ for (const {id:topic,domain} of fleTopics) {
     const liveWords=!native ? [] : !unit ? lessonB1(topic)?.words??[] :
       vocabulary(fleTypes.find(t=>t.id===anchor).lesson,unit).map(word=>word.word)
     const path=[domain.slice(-2).toUpperCase(),topic,unit||topic,title]
+    if(native && ateliers(unit) && situationBanks.get(unit)?.revision===2){
+      const expected=Object.keys(ateliers(unit)).map(Number)
+      const old=situationBank(unit,2)
+      assert.equal(entries.filter(e=>e.options?.part==='theorie').length,unit==='a1-l03'?2:1,unit)
+      assert.deepEqual(entries.filter(e=>e.options?.part==='grammaire').map(e=>e.options.training.ids[0]),expected,unit)
+      rows.push([...path,'Ancienne banque',unit+'/2',old.rule,'Archive','','',
+        ...situation(old,'Fiche enregistrée','Les seize activités et la fiche courte restent lisibles par leur ancien numéro.', 'Remplacer','grammaire-'+expected[0])])
+      // Dans ces unités, les cinq anciens types de fiche et leurs ressources
+      // ont quitté le menu. Vérifier chaque accès avec son identifiant sauvegardé.
+      const retired=fleTypes.filter(t=>t.topic===topic && unitFor(t)===unit && t.category==='Grammaire')
+      for(const t of retired){
+        const saved=selectionFor(domain,{...defaultPage(domain),topic,exerciseType:t.id}).current
+        assert.equal(saved.id,t.id,unit)
+        assert.ok(!entries.some(e=>e.id===t.id),unit)
+        const link=t.page==='theory'?'theorie':'grammaire-'+expected[0]
+        rows.push([...path,'Ancien accès',t.id,t.label,'Archive','','',
+          ...note('archive/'+t.id,t.label,'Les nouvelles fiches utilisent les ateliers du sous-thème.','','Fiche enregistrée','Remplacer',link)])
+        if(t.kind!=='drill')continue
+        const keys=[...fleResources(t).map(r=>r.key),...former[t.sheet.id]??[]]
+        for(const key of keys){
+          const resource=fleResources(t,key).find(r=>r.key===key)
+          assert.ok(resource,key)
+          rows.push([...path,'Ancienne ressource',t.id+'/'+key,resource.bank.label,'Archive','','',
+            ...note('catalogue/'+domain+'/'+key,resource.bank.objective,'Cette ressource reste liée à sa fiche enregistrée.','','Fiche enregistrée','Remplacer',link)])
+        }
+      }
+    }
     if(native && situationBanks.get(unit)?.revision===3){
       const active=entries.filter(e=>e.options?.part==='theorie')
       assert.equal(active.length,1,unit)
@@ -461,7 +488,7 @@ for(const unit of ['nationalites','metiers','a1-l02','parente','etatCivil']){
 assert.equal(usedCases.size,8050+250)
 const visible=rows.filter(r=>!['Archive','Ressource','Série courte','Source associée'].includes(r[7]))
 assert.equal(new Set(visible.map(r=>[r[1],r[2],r[5]].join('/'))).size,visible.length)
-assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,180)
+assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,178)
 assert.equal(new Set(rows.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,191)
 assert.ok(rows.every(r=>r.length===17 && r.every(v=>v!=null) && r[15]),'Une décision est incomplète.')
 const table=[['Niveau','Leçon','Unité','Sous-thème','Notion du menu','Accès','Titre','Sélecteur','Théories associées','Extrait du lexique actif','Référence commune','Objectif ou règle','Cas de la source','Étape ou consigne','Décision éditoriale','Motif de relecture','Renvoi'],...rows]

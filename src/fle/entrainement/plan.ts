@@ -74,8 +74,9 @@ export function trainingPlan(words: Word[], training: Training, unit?:string, re
   const cards = part === 'vocabulaire' ? words.filter(w => w.word.trim()).map(describe) : []
   const cible=part==='grammaire' && revision===3 && unit
   // Une fiche enregistrée en révision 3 peut encore référencer les anciens formats.
-  const parcours=cible && ateliers(cible)
-  if (parcours && (!training.ids?.length || training.ids.some(id=>parcours[id]))) {
+  // Les dossiers antérieurs sans sélection explicite conservent le parcours de leur révision.
+  const parcours=part==='grammaire' && unit && ateliers(unit)
+  if (parcours && (cible && !training.ids?.length || training.ids?.some(id=>parcours[id]))) {
     const ids=Object.keys(parcours).map(Number).filter(id=>!training.ids?.length || training.ids.includes(id))
     return ids.map((id,index)=>({part,index,count:ids.length,session:{stage:0,tasks:[{id,batch:0}]}}))
   }

@@ -30,15 +30,20 @@ const familyDefaults:Partial<Record<string,FamilyMode>>={temps:'calendrier',prep
 
 /** Une configuration par page. Le lien entre pages survit à la sauvegarde de la fiche. */
 export function dossierPages(base: PageConfig, lesson: Course, unit: string, settings?: Options): PageConfig[] {
-  const { words, advanced, track, training } = settings ?? {}
+  const { words, advanced, track } = settings ?? {}
+  const series=ateliers(unit)
+  const training=series && settings?.training?.subject==='grammaire' && !settings.training.ids?.length
+    ? {...settings.training,ids:Object.keys(series).map(Number)} : settings?.training
   const revision=grammarVersion(unit).grammarRevision
   const options = { words, advanced, track, training, group: randomSeed(), part: 'all' } as const
   const firstId=Number(Object.keys(ateliers(unit) ?? {})[0] ?? 4)
   const introduction: Options['training'] = {subject:'grammaire',ids:[firstId]}
-  const firstExercise = revision===3 && !training
+  const firstExercise = !!series && !training
     ? plan(lesson,unit,{part:'grammaire',grammarRevision:revision,training:introduction})[0]
     : undefined
-  return plan(lesson, unit, {...options,grammarRevision:revision}).map(step => ({
+  const steps=plan(lesson, unit, {...options,grammarRevision:revision}).flatMap(step=>
+    step.part==='theorie' && series ? notions(unit).map(page=>({...step,notion:page.id})) : [step])
+  return steps.map(step => ({
     ...base, tcfFormModes:settings?.part===step.part ? base.tcfFormModes : undefined,
     fleDossier: { ...options, part: step.part, step, ...(step.accordA1 && {accordA1:step.accordA1}),
       ...(step.part==='grammaire' && firstExercise && {step:firstExercise,training:introduction}),
@@ -123,7 +128,9 @@ export function dossierSteps(lesson: Course, unit: string, options: Options) {
     const stage = progression.findIndex(([,items])=>items.some(([id])=>id===current[0].id))
     return [{...options.step,session:{stage,tasks:current}}]
   }
-  const pages=notions(unit,options.notion ?? options.step?.notion)
+  const notion=options.notion ?? options.step?.notion
+  // La fiche ancienne sans identifiant conserve sa page de cours originale.
+  const pages=!notion && (unit==='a1-l03' || unit==='buffet') ? [] : notions(unit,notion)
   const source = (options.step ? [options.step] : plan(lesson, unit, options)).flatMap(step=>{
     if (step.part!=='theorie' || !pages.length) return [step]
     const id=options.notion ?? step.notion

@@ -100,6 +100,18 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
     const activity = fleTypes.find(t => unitFor(t) === unit)
     const menu = fleMenu(activity,{topic:activity.topic, exerciseType:activity.id})
     const archived=({'a1-l02':'G012',parente:'G013'})[unit]
+    if (unit==='a1-l03') {
+      assert.deepEqual(menu.items.filter(t=>t.options?.part==='grammaire').map(t=>t.options.training.ids[0]),
+        [171,172,173,174,175,176],unit)
+      for(let id=0;id<=16;id++){
+        const training=id ? {subject:'grammaire',ids:[id]} : undefined
+        const fleDossier={part:'grammaire',training,grammarRevision:2}
+        const saved=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id,fleDossier})
+        assert.equal(saved.current.id,'archive-grammaire',unit+'/'+id)
+        assert.deepEqual(saved.current.options,fleDossier)
+      }
+      continue
+    }
     if (bank.revision===3) {
       const grammaire=menu.items.filter(t=>t.category==='Grammaire')
       const parcours=unit==='heureInvitation'?[161,162,163,164,165]:unit==='dateInvitation'?[131,132,133,134,135]:unit==='saisons'?[151,152,153,154,155]:unit==='mois'?[141,142,143,144,145]:unit==='descriptionLieu'?[101,102,103,104,105,106]:unit==='portrait'?[111,112,113,114,115,116,117]:unit==='caractere'?[121,122,123,124,125,126]:undefined
@@ -898,7 +910,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
         const html=render(Dossier,{lesson:activity.lesson,face},correction)
         assert.ok(html.replace(/<[^>]+>/g,'').includes(active[1]),unit+'/'+id)
       }
-      if (revision!==2 || unit==='etatCivil') continue
+      if (revision!==2 || unit==='etatCivil' || id>=100) continue
       const old={...face,options:{...face.options,grammarRevision:1}}
       const custom={...face,options:{...face.options,practice:{edits:{0:{}}}}}
       assert.equal(stepTitle(old),exerciseTitle('grammaire',id),unit)
@@ -907,7 +919,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,519)
+  assert.equal(count,521)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{

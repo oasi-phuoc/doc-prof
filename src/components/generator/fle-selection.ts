@@ -70,6 +70,10 @@ export function theoryFor(items:FleOption[], exercise:FleOption) {
     return items.find(i=>i.options?.part==='theorie' && i.options.step?.notion===exercise.options?.grammarNotion)
   if (exercise.category==='Grammaire' && (exercise.options?.greeting && exercise.options.part==='grammaire' || exercise.options?.accordA1 || exercise.options?.origin || exercise.options?.etre || !exercise.options && !exercise.supplement))
     return items.find(i=>i.options?.part==='theorie' && i.section===exercise.section)
+  if (exercise.options?.part==='grammaire' && exercise.options.training) {
+    const fiche=items.find(i=>i.options?.part==='theorie' && i.options.notion && i.section===exercise.section)
+    if (fiche) return fiche
+  }
   if (exercise.options?.part==='grammaire') return items.find(i=>i.options?.part==='theorie' && !i.options.origin &&
     (!i.options.step?.notion || i.id==='theorie') && !!i.options.step?.verb===!!exercise.options?.step?.verb)
   if (exercise.category==='Grammaire' && exercise.supplement) {

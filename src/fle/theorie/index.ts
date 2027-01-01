@@ -1,8 +1,10 @@
+import { inviter } from './inviter'
 import { decrire } from './decrire'
 import { description } from './description'
 import { temps } from './temps'
 import type { Notion } from './model'
 export function notions(unit:string, saved?:string):Notion[] {
+  if (inviter[unit]) return inviter[unit]
   if (temps[unit]) return temps[unit]
   const active=decrire[unit]
   if (!active) return []
