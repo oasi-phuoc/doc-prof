@@ -1,5 +1,7 @@
 # Suivi des banques de compétences FLE
 
+**Grammaire FLE · Nouvelle refonte** — [Cahier des charges et progression par sous-thème](../grammaire/refonte-a1-b1/parcours/README.md). Les sept fiches de la description et du temps sont prioritaires. Les décisions de remplacement concernent les prochaines fiches.
+
 Le [cahier des charges des quatre compétences](cahier-des-charges-quatre-competences.md) décrit les formats attendus en CE, CO, PE et PO, la progression de A1 à B1 et les contrôles à effectuer pour chaque lot.
 
 Le [tableau des quatre compétences](FLE-quatre-competences.xlsx) mesure les 85 sous-thèmes A1, les 55 sous-thèmes A2 et les 15 leçons B1. Le [suivi des missions](Suivi-FLE.xlsx) inclut aussi la bibliothèque transversale « Communication » de B1. Ce 156e accès sert à retrouver des supports existants et possède cinq missions propres. Il est exclu des quotas de documents par leçon.

@@ -1,6 +1,8 @@
 # Reprise de la grammaire
 
-Pour la nouvelle refonte des exercices FLE, consulter le [cahier des charges](refonte-exercices-fle.md) et la [matrice par sous-thème et notion](matrice-refonte-exercices-fle.csv).
+**Grammaire FLE · Nouvelle refonte** — [Cahier des charges et progression par sous-thème](refonte-a1-b1/parcours/README.md). Les sept fiches de la description et du temps sont prioritaires. Les décisions de remplacement concernent les prochaines fiches.
+
+Pour retrouver les premiers travaux, consulter le [cahier des charges](refonte-exercices-fle.md) et la [matrice par sous-thème et notion](matrice-refonte-exercices-fle.csv).
 
 [Plan de refonte FLE](plan-refonte-fle.md) · [Suivi des 44 leçons](programme-fle-modifiable.xlsx) · [Guides pédagogiques](programme-fle-guides.pdf)
 
