@@ -136,4 +136,138 @@ export const essayage: Partial<Record<MissionId,Atelier>> = {
     ],
     follow:'Changez de rôles pour essayer des baskets.'
   },
+  'atelier-a1-l10-3':{
+    start:'Idriss essaie un pantalon. La taille lui va, mais le bas traîne par terre. Il demande une retouche à Nora.',
+    goals:[
+      'Je peux montrer un problème.',
+      'Je peux demander une retouche.',
+      'Je peux vérifier une mesure.',
+      'Je peux fixer le retrait du vêtement.'
+    ],
+    priority:'Je veux un pantalon à la bonne longueur pour samedi.',
+    titles:{
+      listening:'Je vérifie la mesure',
+      read:'Je prépare le retrait',
+      dialogue:'Je récupère mon pantalon',
+      writing:'Je préviens la couturière'
+    },
+    lexicon:[
+      ['le pantalon','vocabulaire/vetements/pantalon','On le raccourcit en bas des jambes.'],
+      ['les chaussures','vocabulaire/vetements/chaussures','Idriss les garde pour prendre la mesure.'],
+      ['le mètre ruban','vocabulaire/outils/metre-ruban','Il sert à mesurer une longueur.'],
+      ['les ciseaux','vocabulaire/ecole-bureau/ciseaux','On coupe le tissu avec.']
+    ],
+    listen:{
+      scene:2,
+      questions:[
+        ['Quelle partie du pantalon touche le sol ?','Le bas du pantalon.'],
+        ['Combien de centimètres Idriss veut-il enlever ?','Trois centimètres.'],
+        ['Quelle autre mesure Nora propose-t-elle ?','Cinq centimètres.'],
+        ['Que doit garder Idriss pendant la mesure ?','Ses chaussures.'],
+        ['Quand aimerait-il revenir ?','Samedi.']
+      ],
+      sounds:[
+        ['la taille / la maille','la taille'],
+        ['trop court / trop lourd','trop court'],
+        ['vendredi / samedi','samedi']
+      ]
+    },
+    document:{
+      title:'Atelier de Nora · Bon de retrait',
+      text:'Client Idriss — Pantalon bleu. Ourlet des deux jambes, moins trois centimètres. Prix total 18 francs. Le pantalon sera prêt samedi à 10 h. Le samedi, l’atelier ferme à midi. Présentez ce bon à la caisse et payez sur place. Une cabine est à votre disposition pour le dernier essayage.',
+      questions:[
+        ['De quelle couleur est le pantalon ?','Il est bleu.'],
+        ['À partir de quelle heure est-il prêt samedi ?','À partir de 10 h.'],
+        ['Que faut-il montrer à la caisse ?','Le bon de retrait.'],
+        ['Combien faut-il payer en tout ?','18 francs.']
+      ],
+      decision:['Vous arrivez samedi à 13 h. Pouvez-vous récupérer le pantalon ? À quelle heure pouvez-vous venir le matin ?','Non, l’atelier ferme à midi. Je peux passer à 11 h.']
+    },
+    languageTitle:'Je précise la longueur',
+    language:{
+      title:'Trop long ou trop court ?',
+      rule:'Le pantalon touche le sol. Il est trop long. Pour indiquer la mesure, dites « Pouvez-vous le raccourcir de trois centimètres ? »',
+      practice:[
+        ['Le pantalon cache mes chaussures. Il est trop … (long / court)','Le pantalon cache mes chaussures. Il est trop long.'],
+        ['Je vois mes chaussettes. Ce pantalon est trop … (long / court)','Je vois mes chaussettes. Ce pantalon est trop court.'],
+        ['Cette jupe touche le sol. Elle est trop …','Cette jupe touche le sol. Elle est trop longue.'],
+        ['Pouvez-vous raccourcir la jupe … deux centimètres ?','Pouvez-vous raccourcir la jupe de deux centimètres ?']
+      ],
+      change:['Demandez la même retouche pour une robe. Pouvez-vous raccourcir le pantalon de trois centimètres ?','Pouvez-vous raccourcir la robe de trois centimètres ?'],
+      speak:['La couturière propose cinq centimètres. Demandez deux centimètres.','Non, deux centimètres seulement, s’il vous plaît.'],
+      tip:'Montrez trois centimètres sur une règle, puis cinq. Comparez les deux mesures.'
+    },
+    writing:{
+      draft:['Mon pantalon est trop court. Il traîne par terre.','Mon pantalon est trop long. Il traîne par terre.'],
+      fields:[
+        ['Nom du client','Idriss'],
+        ['Vêtement','Pantalon bleu'],
+        ['Retouche','Moins 3 cm'],
+        ['Retrait prévu','Samedi matin']
+      ],
+      taskTitle:'Un changement de jour',
+      task:['Vous êtes Idriss. Vous travaillez samedi. Écrivez à Nora pour rappeler quel vêtement vous avez laissé, expliquer le problème et demander si vous pouvez passer lundi à 9 h.','Bonjour Nora, j’ai laissé mon pantalon bleu chez vous. Je travaille samedi. Est-ce que je peux venir le chercher lundi à 9 h ? Merci, Idriss.'],
+      review:'Avez-vous expliqué pourquoi vous changez de jour et proposé une heure ?'
+    },
+    dialogueFirst:true,
+    dialogue:{
+      speakers:['Idriss','Nora'],
+      order:[3,1,4,2],
+      lines:[
+        'Bonjour, je viens chercher mon pantalon. Voici mon bon.',
+        'Le voilà. Vous voulez l’essayer ?',
+        'Oui, je voudrais vérifier la longueur.',
+        'Très bien. La cabine est à votre droite.'
+      ],
+      change:['Le pantalon vous va. Demandez à payer directement.','La longueur est parfaite. Je peux payer maintenant ?']
+    },
+    forms:[
+      ['Montrez le problème.','Regardez, le bas touche le sol.'],
+      ['Demandez une retouche.','Pouvez-vous faire un ourlet ?'],
+      ['Précisez la mesure.','Trois centimètres, s’il vous plaît.'],
+      ['Proposez un jour.','Je peux passer samedi ?']
+    ],
+    help:'Il est trop… · De combien ? · De… centimètres. · Je peux revenir… ?',
+    partner:'Je raccourcis de cinq centimètres ?',
+    reply:'Non, de trois centimètres, s’il vous plaît.',
+    cards:['Nora','Idriss','Observation'],
+    roles:[
+      'Vous êtes Nora, la couturière. Demandez ce qui ne va pas. Vous avez compris cinq centimètres. Vérifiez la mesure avec le client. Le pantalon sera prêt samedi à 10 h.',
+      'Vous êtes Idriss. Montrez le problème et demandez un ourlet de trois centimètres. Vérifiez la mesure et demandez à quelle heure revenir samedi.'
+    ],
+    observation:'La mesure est-elle bien la même pour les deux personnes à la fin ? Idriss sait-il quand revenir ?',
+    success:'Que faut-il changer ? — Le pantalon est trop long. Un ourlet de trois centimètres, s’il vous plaît. — Cinq ? — Non, trois. Je peux revenir samedi ? — Oui, dès 10 h.',
+    twistFor:'A',
+    twist:'Vous avez un retard. Proposez un retrait lundi à 11 h.',
+    outcome:'Désolée, le pantalon sera prêt lundi à 11 h. Vous pouvez passer ?',
+    events:[
+      'Retouche en retard',
+      {label:'Sans le bon',twistFor:'B',twist:'Vous ne trouvez plus votre bon. Donnez votre prénom et décrivez le pantalon.',outcome:'J’ai perdu mon bon. Je m’appelle Idriss. C’est un pantalon bleu.'},
+      {label:'Nouvel essayage',twistFor:'B',twist:'Vous changez de chaussures. Demandez à vérifier la longueur une deuxième fois.',outcome:'Je peux essayer le pantalon avec mes autres chaussures ?'}
+    ],
+    transfer:['Les manches de votre veste bleue couvrent vos mains. Montrez le problème et demandez au couturier de les raccourcir de deux centimètres.','Regardez, les manches sont trop longues. Pouvez-vous les raccourcir de deux centimètres ?'],
+    field:'Repérez un atelier de retouches et lisez ses horaires.',
+    fieldQuestion:'Quel jour et à quelle heure pouvez-vous déposer un vêtement ?',
+    guide:{
+      first:'Identifier le problème de longueur.',
+      second:'Vérifier la mesure et le jour du retrait.',
+      spot:'Observer les plis du pantalon au sol.',
+      hear:'Repérer la mesure proposée puis refusée.',
+      read:'Trouver les heures possibles pour le retrait.',
+      teach:'Plier un tissu à trois puis cinq centimètres.',
+      check:'Vérifier le changement de rendez-vous.',
+      props:'Du tissu, un mètre ruban et un bon de retrait.',
+      support:'Faire montrer la mesure sur le ruban.',
+      game:'Simuler un malentendu sur le nombre.',
+      challenge:'Proposer une autre heure de passage.',
+      result:'Le client repart avec la bonne mesure et une heure de retrait.'
+    },
+    criteria:[
+      'Montre le problème.',
+      'Demande un ourlet.',
+      'Rectifie la mesure.',
+      'Vérifie le retrait.'
+    ],
+    follow:'Inversez les rôles pour la retouche d’une veste.'
+  },
 }

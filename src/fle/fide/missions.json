@@ -1080,7 +1080,12 @@
       "scenes": ["Lina compare deux robes vertes.","Paul montre à Lina la cabine libre.","Lina essaie une robe dans la cabine.","Lina apporte la robe choisie à la caisse."],
       "firstClue": "Lina regarde deux robes sur des cintres.",
       "transferAlt": "Un client avec une basket demande une autre pointure à la vendeuse."},
-    {"id": "atelier-a1-l10-3", "title": "Obtenir une retouche pour un pantalon trop long", "question": "De combien faut-il raccourcir le pantalon ?", "answer": "De trois centimètres", "alternative": "De cinq centimètres", "detail": "Il touche le sol"},
+    {"id": "atelier-a1-l10-3", "title": "Obtenir une retouche pour un pantalon trop long", "question": "De combien faut-il raccourcir le pantalon ?", "answer": "De trois centimètres", "alternative": "De cinq centimètres", "detail": "Il touche le sol",
+      "speakers": ["Nora","Idriss"],
+      "exchange": ["Bonjour monsieur. La taille vous va ?","Oui, mais regardez le bas du pantalon. Il touche le sol.","De combien faut-il raccourcir le pantalon ?","De trois centimètres, je pense.","De cinq centimètres ? Essayons avec une épingle.","Oh non, c’est trop court. Trois, c’est bien.","D’accord. Gardez vos chaussures, je marque le bas des deux jambes.","Merci. Je peux revenir samedi pour le chercher ?"],
+      "scenes": ["Idriss montre le bas du pantalon qui traîne par terre.","Nora mesure le bas de la jambe du pantalon.","Nora fait un ourlet à la machine.","Idriss essaie le pantalon après la retouche."],
+      "firstClue": "Idriss regarde le bas de son pantalon.",
+      "transferAlt": "Une cliente montre au couturier les manches trop longues de sa veste bleue."},
     {"id": "atelier-a1-l10-4", "title": "Vérifier devant le miroir si la veste convient", "question": "Comment va cette veste ?", "answer": "Les manches sont trop courtes", "alternative": "Elle est trop large", "detail": "On voit mes poignets"},
     {"id": "atelier-a1-l10-5", "title": "Faire réserver une taille indisponible", "question": "Quelle taille faut-il réserver ?", "answer": "La taille M", "alternative": "La taille L", "detail": "Elle revient jeudi"}
   ],
