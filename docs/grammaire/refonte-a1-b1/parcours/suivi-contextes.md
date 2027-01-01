@@ -41,7 +41,27 @@ Les 130 cas de G104 à G116 ont été relus. Les 41 modifications portent sur le
 | G115 · Visite | A, 3, 5, 10 | Une question porte sur la date, une autre sur la personne. Vérifier la forme d’« aller » et l’infinitif. |
 | G116 · Déménagement | A, B, 3 | Passer de « nous allons emporter » à « nous n’allons pas emporter ». Les deux marques de négation encadrent le verbe conjugué. |
 
-**Reste à relire dans cette passe** · 53 objectifs A2 (G117 à G169) et 22 B1 du menu, puis 91 archives A1. Les 191 décisions « À relire » et les remarques du classeur sont conservées. Pour valider une banque en classe, relever le code du cas, les réponses également acceptables et les difficultés observées. Reporter la décision dans la feuille du niveau.
+## A2.4 à A2.8 · Démarches, sorties et préparation d’une fête
+
+Les 130 cas de G117 à G129 ont été relus et 43 ajustés. Deux points du cahier A2 manquaient dans les exemples de cette banque. La demande de permis fait à présent employer « j’ai pris » et le café des langues oppose la place de « y » au passé composé et au futur proche.
+
+| Objectif | Cas modifiés | Point à observer en classe |
+|---|---|---|
+| G117 · Commune | A, B, 5, 10 | La note nomme les pièces et indique qui raconte la démarche. Vérifier « j’ai montré » et « j’ai signé ». |
+| G118 · Permis de séjour | A, 9, 10 | « J’ai reçu la lettre, j’ai fait la demande, j’ai pris une photo et j’ai envoyé le dossier. » Une demande de confirmation doit porter sur la pièce envoyée. |
+| G119 · Banque | A, B, 5, 8, 9 | La négation encadre l’auxiliaire de la démarche qui reste à faire. Dans le bilan du compte, le virement est prévu pour demain. |
+| G120 · Téléphone | A, B, 3, 7, 8 | La même carte SIM est reçue puis activée. L’appel suit l’activation. |
+| G121 · Reportage | B, 5, 8 | Les données indiquent si le groupe de journalistes est féminin ou mixte. Vérifier « arrivées » et « entrés ». |
+| G122 · Musée | B, 4, 6, 10 | L’avis donne la destination de la statue et le lieu des peintures. Les élèves doivent produire « est partie » et « sont restées ». |
+| G123 · Pique-nique | A, B, 8 | Le destinataire est précisé avant le changement de registre. Pour l’inversion, vérifier le trait d’union. |
+| G124 · Comité | A, 8, 10 | Garder le temps du verbe. Distinguer « Tu participeras » et « Participerez-vous ». |
+| G125 · Salsa | B, 4 | Dans « je les y laisse », « les » désigne les chaussures de salsa et « y » le vestiaire. |
+| G126 · Café des langues | A, 4, 10 | Comparer « nous y avons discuté » et « nous allons y lire le journal ». Le pronom précède l’auxiliaire ou l’infinitif selon la construction. |
+| G127 · Préparatifs | A, 3, 9 | La consigne indique le sujet. Comparer « je rangerai » et « tu fermeras ». |
+| G128 · Programme | B, 4 | La forme demandée sur l’affiche détermine le choix du futur simple. Les deux futurs expriment un projet. |
+| G129 · Réservation | B, 5, 9 | Dans la confirmation, le groupe répond « nous aurons la salle » et s’adresse au centre avec « vous installerez les chaises ». |
+
+**Reste à relire dans cette passe** · 40 objectifs A2 (G130 à G169) et 22 B1 du menu, puis 91 archives A1. Les 191 décisions « À relire » et les remarques du classeur sont conservées. Pour valider une banque en classe, relever le code du cas, les réponses également acceptables et les difficultés observées. Reporter la décision dans la feuille du niveau.
 
 ## Contrôle des feuilles élève et des corrigés
 

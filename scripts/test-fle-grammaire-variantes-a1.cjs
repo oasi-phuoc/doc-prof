@@ -209,8 +209,13 @@ test('A2 · accord des couleurs et du mot nouveau, place de la négation au futu
 })
 
 test('A2 · auxiliaires, participe passé et pronom de lieu dans les démarches et sorties', () => {
-  for (const [, , réponse] of variantesA2.G118)
-    assert.doesNotMatch(réponse, /(?:ai|as|a|avons|avez|ont) (?:recevu|reçois|faits|envoyer)/iu)
+  const titre=contextItems({context:'G118',practiceQuantity:10})
+  for (const {answer,id} of titre)
+    assert.doesNotMatch(answer, /(?:ai|as|a|avons|avez|ont) (?:recevu|reçois|faits|prend|prendre|envoyer)/iu,id)
+  assert.match(titre[0].answer,/j’ai reçu.*j’ai fait.*j’ai pris.*j’ai envoyé/iu)
+  const lecture=contextItems({context:'G126'})[0]
+  assert.match(lecture.answer,/nous y avons .*nous allons y /iu)
+  assert.doesNotMatch(lecture.answer,/bibliothèque/iu)
   for (const cas of [variantesA2.G121,variantesA2.G122])
     for (const [, , réponse] of cas)
       assert.doesNotMatch(réponse, /\b(?:ai|as|a|avons|avez|ont) (?:arrivé|reparti|resté|revenu)/iu)

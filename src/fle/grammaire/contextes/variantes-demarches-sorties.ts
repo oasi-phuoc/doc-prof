@@ -16,7 +16,7 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'Le formulaire communal',
-      'Le guichet vous demande « Avez-vous rempli la rubrique sur votre adresse et signé la dernière page ? » Répondez oui en votre nom et répétez les deux verbes au passé composé.',
+      'Au guichet, on vous demande « Avez-vous rempli la rubrique sur votre adresse et signé la dernière page ? » Répondez oui en votre nom et répétez les deux verbes au passé composé.',
       'Oui, j’ai rempli la rubrique sur mon adresse et j’ai signé la dernière page.',
       '« Avez » devient « ai ». Employer « rempli » et « signé », et adapter « votre » en « mon ».',
     ],
@@ -46,7 +46,7 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'Un message à la mairie',
-      'Vous avez fait deux démarches avec votre colocataire, l’une avec un verbe en « ir », l’autre avec un verbe en « er ». Confirmez vos démarches par écrit avec « nous » et situez-les dans le temps.',
+      'Avec votre colocataire, vous avez fait deux démarches à la commune. Imaginez-les en choisissant un verbe en « ir » et un en « er ». Utilisez « nous » au passé composé et précisez le jour.',
       'Hier, nous avons rempli le formulaire et nous avons déposé la demande.',
       'Vérifier le moment et deux formes avec « nous avons ». Accepter des actions adaptées à la mairie.',
     ],
@@ -90,14 +90,14 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'Une convocation arrive',
-      'Vous venez de recevoir une convocation. Indiquez à un ami ce que vous avez reçu et ce que vous avez déjà fait pour préparer le rendez-vous. Utilisez « recevoir » et « faire » au passé composé.',
-      'J’ai reçu une convocation pour mon permis. J’ai fait deux photos.',
+      'Vous avez reçu une convocation pour renouveler votre permis de séjour. Indiquez à un ami ce que vous avez reçu et ce que vous avez fait pour préparer le rendez-vous. Employez « recevoir » et « faire » au passé composé.',
+      'J’ai reçu une convocation pour mon permis. J’ai fait une copie de mon passeport.',
       'Accepter toute démarche de préparation plausible avec « fait ». Vérifier « reçu » avec la cédille.',
     ],
     [
       'Demander une confirmation d’envoi',
-      'Votre dossier est prêt. Écrivez au service pour préciser ce que vous avez envoyé et demander s’il l’a reçu. Nommez une pièce du dossier dans chaque phrase.',
-      'J’ai envoyé mon passeport et ma photo. Avez-vous reçu la photo ?',
+      'Vous avez envoyé votre dossier. Confirmez l’envoi d’une pièce au service et demandez s’il l’a reçue. Nommez la même pièce dans les deux phrases.',
+      'J’ai envoyé ma photo d’identité. Avez-vous reçu ma photo ?',
       'Les deux phrases doivent permettre de vérifier la même pièce. Accorder les auxiliaires avec les sujets.',
     ],
   ],
@@ -116,7 +116,7 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'L’opération refusée',
-      'Le distributeur a rendu la carte sans donner de billets. Rectifiez « J’ai retiré cent francs et je n’ai pas repris ma carte. »',
+      'Vous avez demandé cent francs au distributeur. Vous avez repris votre carte, mais aucun billet n’est sorti. Rectifiez « J’ai retiré cent francs et je n’ai pas repris ma carte. »',
       'Je n’ai pas retiré cent francs et j’ai repris ma carte.',
       'Le premier verbe est nié et le second confirmé. La négation entoure l’auxiliaire.',
     ],
@@ -134,13 +134,13 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'Une précision de la cliente',
-      'Hier, elle a consulté son compte et elle a effectué un virement. Barrez le virement dans votre récit et gardez la consultation. Utilisez « elle » et deux fois le passé composé.',
+      'Elle a consulté son compte, mais le virement est prévu pour demain. Rectifiez ce bilan en deux phrases au passé composé. « Elle a consulté son compte et elle a effectué un virement. »',
       'Elle a consulté son compte. Elle n’a pas effectué de virement.',
       'Le deuxième verbe passe à la forme négative. Ici, « un virement » devient « de virement ».',
     ],
     [
       'Deux vérifications en ligne',
-      'Sur votre application, choisissez une opération que vous avez réalisée et une autre que vous n’avez pas réalisée. Rédigez les deux lignes de votre bilan de la journée.',
+      'Imaginez deux opérations sur une application bancaire. L’une est faite, l’autre reste à faire. Rédigez le bilan de la journée en deux phrases au passé composé.',
       'J’ai vérifié mon solde. Je n’ai pas payé la facture.',
       'Attendre deux opérations bancaires distinctes. Les deux auxiliaires sont au présent et suivis d’un participe.',
     ],
@@ -155,7 +155,7 @@ export const demarchesSorties: Variantes = {
     [
       'L’historique de la boutique',
       'Le journal du téléphone affiche « 16 h 20, premier appel. 16 h, activer la carte. 15 h, acheter le téléphone ». Quelle action a eu lieu en premier ? Et en dernier ? Répondez avec « j’ai ».',
-      'J’ai acheté le téléphone en premier. J’ai passé le premier appel en dernier.',
+      'J’ai d’abord acheté le téléphone. Enfin, j’ai passé mon premier appel.',
       'Classer les heures et choisir les participes « acheté » et « passé ».',
     ],
     [
@@ -178,7 +178,7 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'La première connexion',
-      'Reconstituez le récit du groupe. Le mot de passe est créé avant la connexion. [Enfin,] [nous avons créé le mot de passe.] [D’abord,] [nous avons ouvert l’application.] [Ensuite,] [nous avons lancé la connexion.]',
+      'Reformez le récit. Première étape, ouvrir l’application. Le mot de passe précède la connexion. [Enfin,] [nous avons créé le mot de passe.] [D’abord,] [nous avons ouvert l’application.] [Ensuite,] [nous avons lancé la connexion.]',
       'D’abord, nous avons ouvert l’application. Ensuite, nous avons créé le mot de passe. Enfin, nous avons lancé la connexion.',
       'Placer l’ouverture avant la création, puis la connexion en dernier. Chaque étape est au passé composé.',
     ],
@@ -186,7 +186,7 @@ export const demarchesSorties: Variantes = {
       'Le contrat sur papier',
       'Le client a signé le contrat après avoir choisi le forfait et avant de recevoir son numéro. Faites trois phrases brèves au passé composé. Commencez par « D’abord, il ».',
       'D’abord, il a choisi le forfait. Ensuite, il a signé le contrat. Enfin, il a reçu son numéro.',
-      'La signature doit être la deuxième action. Vérifier les participes irréguliers.',
+      'Placer la signature en deuxième position. Vérifier « a choisi », « a signé » et « a reçu ».',
     ],
     [
       'Changement d’abonnement',
@@ -216,7 +216,7 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'Le journaliste et sa collègue',
-      '« Le journaliste est entré dans le marché couvert. » Une collègue entre en même temps. Réécrivez l’information avec les deux personnes pour sujets.',
+      '« Le journaliste est entré dans le marché couvert. » Une collègue entre en même temps. Réécrivez la phrase au passé composé avec « Le journaliste et sa collègue ».',
       'Le journaliste et sa collègue sont entrés dans le marché couvert.',
       'Le groupe mixte demande « sont » et la terminaison « és ».',
     ],
@@ -234,9 +234,9 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'L’arrivée au studio',
-      'Composez la légende de la photo avec les mots qui conviennent. Deux femmes portent des micros. [arrivés] [au studio.] [sont] [Les deux journalistes] [arrivées]',
+      'Deux journalistes, Emma et Léa, ont rejoint le studio. Composez la légende du reportage. Écartez le participe qui ne convient pas. [arrivés] [au studio.] [sont] [Les deux journalistes] [arrivées]',
       'Les deux journalistes sont arrivées au studio.',
-      'La photo précise qu’il s’agit de deux femmes. Choisir « arrivées ».',
+      'La légende présente deux femmes. Avec « être », le participe « arrivées » s’accorde au féminin pluriel.',
     ],
     [
       'Deux images du marché',
@@ -260,7 +260,7 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'Deux groupes dans le musée',
-      '« Les élèves sont entrés. Les visiteuses sont sorties. » Relevez la forme féminine au pluriel. Quel mot vous permet de savoir que le groupe est composé de femmes ?',
+      '« Les élèves sont entrés. Les visiteuses sont sorties. » Relevez le verbe au féminin pluriel, puis le nom qui commande cet accord.',
       'Sont sorties. Visiteuses.',
       'La terminaison es du participe correspond au nom « visiteuses ».',
     ],
@@ -272,7 +272,7 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'Une seule personne en retard',
-      '« Les visiteurs sont arrivés en retard à l’exposition. » Seule la guide est arrivée après l’ouverture. Corrigez la légende avec « la guide ».',
+      '« Les visiteurs sont arrivés en retard à l’exposition. » Les visiteurs étaient à l’heure. Seule la guide était en retard. Rectifiez la légende au passé composé avec « la guide ».',
       'La guide est arrivée en retard à l’exposition.',
       'Le sujet féminin singulier entraîne « est arrivée ».',
     ],
@@ -296,7 +296,7 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'À la fermeture du musée',
-      'Deux amies font la visite ensemble. Racontez leur arrivée puis leur passage d’une salle à une autre avec deux verbes au passé composé. Indiquez ce qu’elles ont vu.',
+      'Deux amies visitent une exposition. Racontez leur arrivée puis leur passage dans une autre salle avec « être » au passé composé. Dans une troisième phrase, indiquez ce qu’elles ont vu.',
       'Elles sont arrivées à midi. Elles sont entrées dans la salle des statues. Elles ont vu un grand cheval en bronze.',
       '« Arrivées » et « entrées » désignent les deux amies. La dernière action se construit avec « avoir ».',
     ],
@@ -334,7 +334,7 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'Une demande plus soignée',
-      'Réparez la question d’une invitation officielle « Vous apporte-tu les boissons ? » Inversez le sujet et ajoutez une formule de politesse.',
+      'Dans le brouillon de votre invitation, vous avez écrit « Tu apportes les boissons ? » Reformulez la question en vouvoyant votre invité, avec inversion et une formule de politesse.',
       'Apportez-vous les boissons, s’il vous plaît ?',
       'Accorder « apportez » avec « vous ». Éviter le mélange du tutoiement et du vouvoiement.',
     ],
@@ -384,7 +384,7 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'La date de la fête du quartier',
-      'Une lettre au comité dit « Bonjour, tu peux nous confirmer la date de votre fête ? » Harmonisez la question avec « votre » et gardez « Bonjour ».',
+      'Une lettre au comité dit « Bonjour, tu peux nous confirmer la date de votre fête ? » Gardez « Bonjour » et « votre fête ». Vouvoyez le comité et placez le verbe avant « vous ».',
       'Bonjour, pouvez-vous nous confirmer la date de votre fête ?',
       'Le sujet « vous » et le déterminant « votre » conviennent au même destinataire.',
     ],
@@ -396,7 +396,7 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'Deux invitations à envoyer',
-      'Un camarade et une responsable de quartier sont invités à la fête. Rédigez deux questions sur leur disponibilité pour la même heure. Tutoyez le premier et vouvoyez la seconde.',
+      'Un camarade et une responsable de quartier sont invités à la fête. Demandez-leur s’ils sont disponibles à la même heure. Tutoyez le premier. Vouvoyez la seconde en plaçant le verbe avant le sujet.',
       'Tu es libre à 17 h pour la fête ? Êtes-vous disponible à 17 h pour la fête du quartier ?',
       'Le moment reste le même. Changer le pronom et la construction selon le destinataire.',
     ],
@@ -410,8 +410,8 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'Les chaussures du cours',
-      '« Tu laisses tes chaussures de danse au vestiaire ? Oui, je les y laisse. » Quel mot reprend le lieu et lequel reprend les chaussures ? Donnez les deux réponses.',
-      '« Y » reprend « au vestiaire ». « Les » reprend « tes chaussures de danse ».',
+      '« Tu laisses tes chaussures de salsa au vestiaire ? — Oui, je les y laisse. » Dans la réponse, quel mot désigne le lieu ? Quel autre mot désigne les chaussures ?',
+      '« Y » reprend « au vestiaire ». « Les » reprend « tes chaussures de salsa ».',
       'Le lieu est le vestiaire. Le pronom « les » désigne les objets laissés sur place.',
     ],
     [
@@ -460,9 +460,9 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'Le dernier chapitre',
-      'Deux amis parlent de la bibliothèque. L’un dit « J’y retourne à 16 h ». L’autre dit « Je vais y retourner demain ». Relevez la phrase au futur proche et l’expression qui annonce le retour.',
-      'Je vais y retourner demain. Vais y retourner.',
-      'Le futur proche se construit avec « aller » puis l’infinitif. Le lieu repris par « y » est lié au retour.',
+      'Deux amis parlent de la bibliothèque. L’un dit « J’y ai consulté le dictionnaire ». L’autre dit « Je vais y retourner demain ». Relevez le mot juste après « y » dans chaque phrase. Identifiez les deux temps.',
+      '« Ai », l’auxiliaire du passé composé. « Retourner », l’infinitif dans le futur proche.',
+      'Le pronom de lieu précède l’auxiliaire au passé composé et l’infinitif au futur proche.',
     ],
     [
       'Retourner au café',
@@ -496,7 +496,7 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'Le rendez-vous des amis',
-      'Un ami vous propose de rester au café après la lecture. Refusez pour ce soir et proposez une autre date pour y retourner. Utilisez « y » dans les deux phrases.',
+      'Un ami vous propose de rester au café après la lecture. Refusez pour ce soir et proposez un autre jour pour y retourner. Placez « y » dans chaque phrase au futur proche.',
       'Ce soir, je ne vais pas y rester. On va y retourner vendredi ?',
       'Accepter une autre date. Le premier « y » accompagne « rester » et le second « retourner ».',
     ],
@@ -504,7 +504,7 @@ export const demarchesSorties: Variantes = {
   G127: [
     [
       'La décoration des fenêtres',
-      '« Je décore la porte aujourd’hui. Demain, je décorerai les fenêtres. » Relevez la forme au futur simple et les deux dernières lettres qui l’accompagnent.',
+      '« Je décore la porte aujourd’hui. Demain, je décorerai les fenêtres. » Recopiez le sujet et le verbe au futur simple. Notez les deux dernières lettres du verbe.',
       'Je décorerai. Les lettres ai.',
       'Le verbe « décorer » garde son infinitif et reçoit la terminaison « ai » avec « je ».',
     ],
@@ -540,7 +540,7 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'Après le buffet',
-      'Répartissez deux tâches de rangement entre vous et un ami. Utilisez le futur simple avec « je », puis « tu ». Choisissez la porte, les fenêtres ou les décorations comme objets.',
+      'À la fin de la fête, vous rangez les décorations et un ami ferme les fenêtres. Répartissez ces deux tâches au futur simple avec « je », puis « tu ».',
       'Je rangerai les décorations. Tu fermeras les fenêtres.',
       'Accepter deux actions différentes avec leurs compléments. Vérifier les terminaisons du futur.',
     ],
@@ -560,7 +560,7 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'L’affiche et la conversation',
-      'Le comité veut uniquement le futur simple sur l’affiche. Choisissez « Les voisins vont ouvrir les portes » ou « Les voisins ouvriront les portes ». Donnez la forme de l’autre phrase.',
+      'Le comité veut le futur simple sur l’affiche. Choisissez « Les voisins vont ouvrir les portes » ou « Les voisins ouvriront les portes ». Nommez le temps de l’autre phrase.',
       'Les voisins ouvriront les portes. L’autre phrase est au futur proche.',
       'Les deux formulations expriment un projet. Le comité demande ici la forme en un seul verbe.',
     ],
@@ -616,7 +616,7 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'Le changement de responsable',
-      '« Je ferai la réservation et je prendrai les clés. » Confiez cette tâche à votre équipe. Réécrivez avec « nous » au futur simple.',
+      '« Je ferai la réservation et je prendrai les clés. » Confiez ces deux tâches à votre équipe. Réécrivez avec « nous » au futur simple.',
       'Nous ferons la réservation et nous prendrons les clés.',
       'Les bases « fer » et « prendr » reçoivent la terminaison « ons ».',
     ],
@@ -640,9 +640,9 @@ export const demarchesSorties: Variantes = {
     ],
     [
       'Ma demande de réservation',
-      'Vous demandez une salle pour une réunion. Expliquez au centre combien de participants il y aura et quel matériel vous apporterez. Utilisez le futur simple.',
+      'Écrivez au centre pour réserver une salle. Indiquez le nombre de participants et le matériel que vous apporterez au futur simple. Terminez par une question sur la disponibilité de la salle.',
       'Bonjour, nous serons douze. Nous apporterons notre projecteur. La salle sera-t-elle libre lundi ?',
-      'Vérifier un nombre de participants et une indication de matériel au futur simple. La demande de salle peut être explicite.',
+      'Vérifier le nombre de participants et le matériel. La question finale doit permettre de connaître la disponibilité de la salle.',
     ],
     [
       'Le courriel de l’organisateur',
