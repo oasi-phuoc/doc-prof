@@ -23,7 +23,7 @@ La leçon `fle-a1-l05` concerne trois situations successives. On explique ce qu�
 
 Les situations de `depannage.ts` ont servi de point de départ. La [banque du parcours](../../../../src/fle/grammaire/a1/interventionsDomicile.ts) réunit 50 couples panne et demande d’aide, 50 ordres de travail et 50 messages. Les changements de personne, l’ordre des répliques et les variantes d’heure ne créent aucun cas supplémentaire. Le premier atelier se limite à quatorze images d’appareils. Pour un tirage commun, chaque atelier commence après les situations déjà utilisées dans le même sous-thème.
 
-L’ancien ensemble de 74 accès, dont 16 accès individuels et les quatre objectifs G032 à G035, fait place à 15 entrées. Les 29 lignes d’archives conservent les références des anciennes fiches et formats. Pour G033, le premier atelier reprend la possibilité. Le contraste entre permission, obligation et souhait est prévu après A1.8.3, sur la buanderie.
+L’ancien ensemble de 74 accès, dont 16 accès individuels et les quatre objectifs G032 à G035, fait place à 15 entrées. Les 29 lignes d’archives conservent les références des anciennes fiches et formats. Pour G033, le premier atelier reprend la possibilité. Le [réemploi sur la buanderie](suivi-a1-08.md) distingue permission, obligation et souhait à la fin de A1.8.3.
 
 ## Contrôles et suite
 

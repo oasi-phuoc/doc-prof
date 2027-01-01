@@ -2,7 +2,7 @@
 
 [Programme](a1-06-14.md) · [Inventaire des accès](../Acces-grammaire.csv) · [A1.7, lot 0fc0811fa](suivi-a1-07.md)
 
-## L’immeuble et les qualités des voisins
+## L’immeuble et les qualités des voisins · bf17276a5
 
 Chaque sous-thème de la leçon `fle-a1-l06` commence par une fiche de cours illustrée. Le concierge donne une consigne à tous les habitants. Puis le locataire adapte ses conseils au nombre de personnes et à la relation entre voisins.
 
@@ -29,4 +29,23 @@ node scripts/audit-fle-grammaire-historique.cjs --check
 FLE_LEVEL=A1 FLE_LESSON=a1-l06 node scripts/audit-impression-fle.cjs --situations --parcours --pdf
 ```
 
-La nouvelle grammaire mobilise déjà « aimable », « discret » et « serviable ». Le tri des cartes de vocabulaire et la relecture en classe restent à faire. Les règles de voisinage, les animaux et les règles de la classe sont les étapes suivantes.
+La nouvelle grammaire mobilise déjà « aimable », « discret » et « serviable ». Le tri des cartes de vocabulaire et la relecture en classe restent à faire.
+
+## Les règles de voisinage
+
+Un seul choix ouvre la leçon sur la buanderie en deux feuilles. La première montre la négation à l’impératif. La seconde explique le règlement avec « il faut » ou « il ne faut pas » et un verbe à l’infinitif. Les anciens documents sans identifiant de notion gardent leur page de cours.
+
+| Atelier | Ce que l’élève doit regarder ou décider | Départ / maximum |
+|---|---|---:|
+| 281 · Repérer l’interdiction | Entourer les deux parties de la négation autour du verbe. | 5 / 50 |
+| 282 · Barrer la consigne inversée | Lire le panneau. Rayer la phrase qui demande de faire ce qui est interdit. | 3 / 50 |
+| 283 · Recomposer les affiches | Ranger les groupes colorés. « N’ouvrez » reste attaché, « de sacs » est fourni. | 3 / 50 |
+| 284 · Afficher la règle | Partir de l’objet illustré et des deux lieux indiqués. Écrire une interdiction et une solution recevable. | 2 / 8 |
+| 285 · Expliquer le règlement | Dire ce qu’il ne faut pas faire. L’infinitif est donné pour isoler la construction. | 4 / 50 |
+| 286 · Réserver le lave-linge | Comparer une permission, une obligation et un souhait dans trois situations différentes. | 3 / 51 |
+
+La [banque de la buanderie](../../../../src/fle/grammaire/a1/panneauBuanderie.ts) comporte 50 interdictions distinctes. Une même permutation les répartit entre les quatre ateliers qui s’en servent. Huit supports illustrés indiquent explicitement les emplacements, en toutes lettres. Le réemploi de G033 rassemble 17 permissions, 17 obligations et 17 souhaits. Chaque groupe de trois contient les trois intentions, dans un ordre variable.
+
+Les 19 accès précédents deviennent 7 entrées. Deux renvois d’archives gardent G038 et la banque précédente. L’inventaire rattache aussi le contraste de G033 à l’atelier 286. La nouvelle grammaire utilise « la buanderie », « déposer » et « laisser ». Les cartes de vocabulaire restent à vérifier séparément.
+
+Contrôle cumulé des trois premières unités de A1.8, 36 pages de cours et d’ateliers, correction comprise. Les tirages longs ont produit 398 pages, 143 coupures automatiques et 1 028 cas répartis, sans débordement.

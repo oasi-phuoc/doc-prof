@@ -1,11 +1,15 @@
-import { residence } from './residence'
+import { residence, reglementBuanderie } from './residence'
 import { depannage } from './depannage'
-import { logement } from './logement'
+import { logement, plurielPlan } from './logement'
 import { inviter } from './inviter'
 import { decrire } from './decrire'
 import { description } from './description'
 import { temps } from './temps'
 import type { Notion } from './model'
+export function secondeFeuille(notion?:string):Notion|undefined {
+  if (notion==='pieces-plan') return plurielPlan
+  if (notion==='buanderie-affiche') return reglementBuanderie
+}
 export function notions(unit:string, saved?:string):Notion[] {
   if (residence[unit]) return residence[unit]
   if (depannage[unit]) return depannage[unit]

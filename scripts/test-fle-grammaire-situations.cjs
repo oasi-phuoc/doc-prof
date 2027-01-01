@@ -103,7 +103,7 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
     const parcoursA1={'a1-l03':[171,172,173,174,175,176],buffet:[191,192,193,194,195],
       adresse:[201,202,203,204],logements:[211,212,213,214],'a1-l04':[221,222,223,224],
       'a1-l05':[231,232,233,234],reparateurs:[241,242,243,244],pannes:[251,252,253,254],
-      'a1-l06':[261,262,263,264],qualites:[271,272,273,274]}
+      'a1-l06':[261,262,263,264],qualites:[271,272,273,274],voisinage:[281,282,283,284,285,286]}
     if (parcoursA1[unit]) {
       assert.deepEqual(menu.items.filter(t=>t.options?.part==='grammaire').map(t=>t.options.training.ids[0]),
         parcoursA1[unit],unit)
@@ -923,7 +923,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,522)
+  assert.equal(count,524)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{

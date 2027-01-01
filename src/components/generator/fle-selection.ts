@@ -1,3 +1,4 @@
+import { secondeFeuille } from '@/fle/theorie'
 import { shareVocabularyPage } from '@/fle/entrainement/blocs'
 import { blockFromPage } from '@/math/page-model'
 import { fleActivity } from '@/fle/catalog'
@@ -199,7 +200,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     const options:Options = {...patch.fleDossier, group:randomSeed(),
       track:track ?? patch.fleDossier.track, advanced:advanced ?? patch.fleDossier.advanced}
     // Un onglet par activité, avec toutes ses feuilles et un tirage commun.
-    if (options.part==='theorie' && (menu.unit==='a1-l02' || menu.unit==='nationalites' || menu.unit==='metiers' || options.notion==='pieces-plan'))
+    if (options.part==='theorie' && (menu.unit==='a1-l02' || menu.unit==='nationalites' || menu.unit==='metiers' || secondeFeuille(options.notion)))
       return [{...config,fleDossier:options}]
     if (options.possessive || options.familyMode || options.pronoun || options.treeReading || options.clockReading || options.context || options.accordA1 || options.origin || options.etre || options.greeting || options.fide || training?.subject==='vocabulaire' || options.view==='explanation' || options.view==='lexique')
       return [{...config,fleDossier:options}]

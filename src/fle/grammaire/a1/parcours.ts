@@ -121,7 +121,15 @@ const voisins:Record<number,Etape>={
   273:['Adapter le conseil','Lisez le nouveau titre. Gardez « soyez » et écrivez l’adjectif qui convient.',4,24,'Le titre indique le genre et le nombre. « Madame » est au singulier et « Mesdames » est au pluriel.'],
   274:['Apaiser un échange','Deux personnes attendent. Donnez-leur ensemble un conseil avec « soyez » et une qualité utile.',3,12,'Réponse possible. Acceptez les conseils qui conviennent à la situation. Vérifiez « soyez » puis l’accord avec les deux personnes.'],
 }
-const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins}
+const buanderie:Record<number,Etape>={
+  281:['Repérer l’interdiction','Dans le règlement de la buanderie, entourez les deux parties de la négation.',5,50,'La négation entoure le verbe. Devant une voyelle, « ne » devient « n’ ».'],
+  282:['Barrer la consigne inversée','Lisez chaque panneau. Barrez la phrase qui dit le contraire.',3,50,'La phrase barrée demande de faire ce qui est interdit. Gardez la consigne négative.'],
+  283:['Recomposer les affiches','Remettez les groupes dans l’ordre pour écrire chaque interdiction.',3,50,'Gardez le groupe avec « n’ » en un seul mot. Placez « pas » juste après le verbe.'],
+  284:['Afficher la règle','Observez l’objet. Écrivez une interdiction avec « laisser », puis une solution avec « mettre ». Adressez-vous aux voisins.',2,8,'Réponse possible. Gardez les deux lieux et le même objet. Acceptez aussi une reprise par un pronom.'],
+  285:['Expliquer le règlement','Expliquez chaque interdiction à un voisin. Commencez par « Il ne faut pas » et utilisez l’infinitif indiqué.',4,50,'Placez « ne » et « pas » autour de « faut ». Le deuxième verbe reste à l’infinitif.'],
+  286:['Réserver le lave-linge','Permission, obligation ou souhait ? Complétez avec « peux », « dois » ou « veux ».',3,51,'Je peux quand on me donne la permission. Je dois quand c’est obligatoire. Je veux quand c’est mon souhait.'],
+}
+const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins,voisinage:buanderie}
 export const quantites = new Map(Object.values(collections).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))
 export function debutAtelier(unit:string,id:number) {

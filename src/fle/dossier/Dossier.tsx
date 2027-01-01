@@ -1,8 +1,7 @@
-import { plurielPlan } from '../theorie/logement'
 import { CadransHeure } from '../vocabulaire/CadransHeure'
 import { Possessifs } from '../grammaire/Possessifs'
 import { PossessiveReference } from './FamilyGrammar'
-import { notions } from '../theorie'
+import { notions, secondeFeuille } from '../theorie'
 import { NotionPage } from '../theorie/NotionPage'
 import { AnswerBox } from '@/fle/AnswerBox'
 import { AccordsA1 } from '../grammaire/AccordsA1'
@@ -107,7 +106,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   if(options.treeReading) return frame(<TreeExercise face={face} words={words} correction={correction}/>)
   if(part==='theorie' && face.notion) {
     const page=notions(unit,face.notion).find(n=>n.id===face.notion)
-    if(page) return frame(<NotionPage page={page.id==='pieces-plan' && index===1 ? plurielPlan : page}/>)
+    if(page) return frame(<NotionPage page={index===1 ? secondeFeuille(page.id) ?? page : page}/>)
   }
   const accord=options.accordA1 ?? face.accordA1
   if (accord) {

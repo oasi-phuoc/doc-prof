@@ -24,4 +24,27 @@ export const residence:Record<string,Notion[]>={
     pairs:[['Madame, soyez [discrète].','Mesdames, soyez [discrètes].'],['Monsieur, soyez [poli].','Messieurs, soyez [polis].']],
     remember:'Je peux dire « Soyez calme » à une seule personne. À deux personnes, j’écris « Soyez calmes ».',
   }],
+  voisinage:[{
+    id:'buanderie-affiche',title:'Les règles de la buanderie',
+    image:lexique.voisinage[0].image,alt:'Un couloir à garder libre.',
+    scene:['Je laisse mon panier ici ?','Non, [ne laissez pas] le panier dans le passage.','D’accord, je le range.'],
+    rule:'Pour interdire une action aux voisins, je mets [ne] avant le verbe et [pas] après. Devant une voyelle, j’écris [n’].',
+    head:['Je demande une action','J’interdis cette action'],
+    rows:[['Fermez le local.','[Ne] fermez [pas] le local.'],['Ouvrez la porte.','[N’]ouvrez [pas] la porte.'],['Entrez ici.','[N’]entrez [pas] ici.']],
+    change:'Quand l’article change',why:'Dans ces interdictions, « des » ou « du » devient [de]. Devant une voyelle, j’écris [d’].',
+    pairs:[['Laissez [des] sacs ici.','Ne laissez pas [de] sacs ici.'],['Collez [des] affiches.','Ne collez pas [d’]affiches.']],
+    remember:'J’écris « Ne fermez pas » ou « N’ouvrez pas ». Je garde « pas » après le verbe.',
+  }],
+}
+
+export const reglementBuanderie:Notion={
+  id:'buanderie-rappel',title:'Les règles de la buanderie',
+  image:lexique['a1-l05'][0].image,alt:'Le lave-linge de la buanderie.',
+  scene:['Je peux laver mes draps ce soir ?','Oui, mais [il faut réserver].','Et la nuit ?','[Il ne faut pas utiliser] la machine la nuit.'],
+  rule:'Pour expliquer le règlement, je dis [il faut] ou [il ne faut pas]. Je garde le verbe de l’action à l’infinitif.',
+  head:['Sur l’affiche','Je donne la règle'],
+  rows:[['Réservez votre tour.','[Il faut réserver] votre tour.'],['Lavez le sol.','[Il faut laver] le sol.'],['Ne courez pas ici.','[Il ne faut pas courir] ici.']],
+  change:'Je reconnais l’infinitif',why:'La négation entoure « faut ». L’action vient ensuite.',
+  pairs:[['N’ouvrez pas le local.','[Il ne faut pas ouvrir] le local.'],['Ne prenez pas la clé.','[Il ne faut pas prendre] la clé.']],
+  remember:'« Il faut réserver » est une obligation. « Il ne faut pas entrer » est une interdiction.',
 }

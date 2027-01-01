@@ -233,11 +233,11 @@ for (const [level,count,wordsCount] of [['a1',84,1304],['a2',55,830]]) test(leve
       assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)
       assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[191,192,193,194,195],unit)
       assert.ok(grammar.every(i=>i.options.grammarRevision===2),unit)
-    } else if (['adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites'].includes(unit)) {
+    } else if (['adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','voisinage'].includes(unit)) {
       assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)
       const codes={adresse:[201,202,203,204],logements:[211,212,213,214],'a1-l04':[221,222,223,224],
         'a1-l05':[231,232,233,234],reparateurs:[241,242,243,244],pannes:[251,252,253,254],
-        'a1-l06':[261,262,263,264],qualites:[271,272,273,274]}[unit]
+        'a1-l06':[261,262,263,264],qualites:[271,272,273,274],voisinage:[281,282,283,284,285,286]}[unit]
       assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),codes,unit)
       assert.ok(grammar.every(i=>i.options.grammarRevision===2),unit)
     } else if (unit==='saisons') {
@@ -596,7 +596,7 @@ test('A1 et A2 · le dossier proposé commence par les objectifs puis les cartes
     assert.ok(words.every(w=>w.image),unit)
     assert.ok(items.every(item=>item.category==='Communication' || unitFor(item.supplement ? dossierActivity(topic,item.id) : item.type)===unit),unit)
     const contexts = items.filter(item=>item.options?.context)
-    if(unit==='a1-l02'||unit==='parente'||['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites'].includes(unit)||situationBanks.get(unit)?.revision===3)assert.equal(contexts.length,0,unit)
+    if(unit==='a1-l02'||unit==='parente'||['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','voisinage'].includes(unit)||situationBanks.get(unit)?.revision===3)assert.equal(contexts.length,0,unit)
     else assert.ok(contexts.length && contexts.every(item=>!initial.has(item.id)),unit)
     const grammar = items.filter(item=>item.options?.part==='grammaire' && !item.options.context)
     assert.equal(initial.has('grammaire-17'),false)
@@ -614,12 +614,12 @@ test('A1 et A2 · le dossier proposé commence par les objectifs puis les cartes
     const face=buildWorksheets([theory],37)[0].items[0].flePage.dossier
     const rule=renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face,correction:false}))
     if (unit==='nationalites') assert.match(rule,/Je viens/); else if (unit==='metiers') assert.ok(rule.includes('Le verbe '),unit)
-    else if(unit==='a1-l04'){
+    else if(unit==='a1-l04'||unit==='voisinage'){
       const sheets=buildWorksheets([theory],37)
       assert.equal(sheets.length,2)
-      assert.match(rule,/data-notion="pieces-plan"/)
+      assert.match(rule,unit==='a1-l04'?/data-notion="pieces-plan"/:/data-notion="buanderie-affiche"/)
       const next=sheets[1].items[0].flePage.dossier
-      assert.match(renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face:next,correction:false})),/data-notion="pieces-nombre"/)
+      assert.match(renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face:next,correction:false})),unit==='a1-l04'?/data-notion="pieces-nombre"/:/data-notion="buanderie-rappel"/)
     }
     else if(face.notion) assert.ok(rule.includes('data-notion="'+face.notion+'"') && rule.includes('Je retiens'),unit)
     else assert.ok(rule.includes(renderToStaticMarkup(situationBanks.get(unit)?.rule ?? chapter(unit).rule)),unit)

@@ -18,6 +18,7 @@ const {adjectifs,gestes,accordVoisin,panneaux,pratiqueEntree}=get('grammaire/a1/
 const parcours=[
   ['a1-l06','immeuble-consigne',261,[50,7,50,12]],
   ['qualites','voisins-conseil',271,[50,50,24,12]],
+  ['voisinage','buanderie-affiche',281,[50,50,50,8,50,51]],
 ]
 for(const [unit,notion,first,capacites] of parcours) {
   const activity=fleTypes.find(t=>unitFor(t)===unit)
@@ -98,4 +99,34 @@ test('A1.8 · immeuble et voisins · appuis, gestes, degrés de politesse et acc
       }
     }
   }
+})
+
+test('A1.8 · buanderie · élision, groupes Gattegno, panneaux, permission, obligation et souhait',()=>{
+  const {reglement,pratiqueBuanderie,interdiction,obstacles}=get('grammaire/a1/panneauBuanderie')
+  const {groupesInterdits}=get('grammaire/a1/Buanderie')
+  assert.equal(new Set(reglement.map(r=>r.texte.slice(0,3).join(' '))).size,50)
+  assert.equal(interdiction('laissez','de sacs dans le couloir'),'Ne laissez pas de sacs dans le couloir.')
+  assert.equal(interdiction('ouvrez','la porte'),'N’ouvrez pas la porte.')
+  for(const {texte:[,verbe,,fin]} of reglement){
+    const mots=groupesInterdits(verbe,fin).map(t=>t.text)
+    assert.equal(mots.join(' '),interdiction(verbe,fin))
+    assert.equal(mots.at(-1),fin+'.')
+    assert.ok(!mots.includes('N’'))
+    assert.equal(mots.at(-2),'pas')
+  }
+  for(const [carte,,interdit,permis] of obstacles){
+    assert.notEqual(interdit,permis)
+    assert.ok(existsSync(root+'/public'+carte.image))
+  }
+  for(let draw=0;draw<25;draw++){
+    const {pool}=pratiqueBuanderie(286,draw)
+    assert.equal(new Set(pool.values.slice(0,3).map(r=>r[2])).size,3)
+    const refs=[281,282,283,285].flatMap(id=>{
+      const r=pratiqueBuanderie(id,draw)
+      return r.select().slice(0,r.pool.defaults.length).map(a=>a.ref)
+    })
+    assert.equal(new Set(refs).size,refs.length)
+  }
+  assert.ok(pratiqueBuanderie(281,3).pool.check(['ne courez pas','ici']))
+  assert.ok(pratiqueBuanderie(284,3).pool.check(['le seau','ici','ici']))
 })

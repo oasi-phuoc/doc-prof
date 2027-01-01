@@ -8,7 +8,7 @@ import { familyPractice, type FamilyMode } from '../grammaire/relations'
 import { pronounPractice } from '../grammaire/exercices-pronoms'
 import { treeQuestions } from './tree-reading'
 import { notionFor } from './notions'
-import { notions } from '../theorie'
+import { notions, secondeFeuille } from '../theorie'
 import { accordRange } from '../grammaire/accords-a1'
 import { originRange } from '../grammaire/origine'
 import { etreRange } from '../grammaire/etre'
@@ -140,7 +140,7 @@ export function dossierSteps(lesson: Course, unit: string, options: Options) {
   })
   // Un seul onglet et une seule sélection pour les deux feuilles de théorie,
   // y compris quand l’ancienne fiche mémorise seulement l’étape de départ.
-  const expanded = unit==='nationalites' || unit==='metiers' || unit==='a1-l02' || notion==='pieces-plan'
+  const expanded = unit==='nationalites' || unit==='metiers' || unit==='a1-l02' || secondeFeuille(notion)
     ? source.flatMap(step=>step.part==='theorie' ? [0,1].map(index=>({...step,index,count:2})) : [step])
     : source
   // L’arbre et les cartes explicatives suivent le premier lot de mots.

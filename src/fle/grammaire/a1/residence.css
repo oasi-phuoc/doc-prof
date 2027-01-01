@@ -14,3 +14,6 @@
 .fle-training .fgi-paire img { width:18mm; height:18mm; object-fit:contain; }
 .fle-training .ft-guichet.fgi-immeuble .fle-blank { min-width:34mm; }
 .fle-training .fgi-immeuble .fle-line { min-height:var(--fle-writing-space,10mm); }
+.fgi-immeuble .phrase-bubble-row { gap:1.5mm 2mm; }
+.fgi-immeuble .phrase-bubble { padding:1mm 2mm; font:inherit; }
+.fgi-immeuble .phrase-order-block { gap:2mm; }
