@@ -29,7 +29,8 @@ const {pronounModes}=get('fle/grammaire/pronoms-possessifs')
 const {pronounPractice}=get('fle/grammaire/exercices-pronoms')
 const {accordRange}=get('fle/grammaire/accords-a1')
 const formerDescriptions=get('fle/theorie/description').description
-const replacedContexts={
+const replacedContexts={salutations:['G001','G002'],identite:['G003','G004'],nationalites:['G005','G006','G007','G008'],
+    metiers:['G009','G010','G011'],etatCivil:['G014'],
     outilsBureau:['G052','G053'],'a1-l09':['G054'],entreprise:['G055'],
     'a1-l15':['G083'],itineraire:['G084'],lieuxVille:['G085'],
     'a1-l14':['G077','G078'],medicaments:['G079'],soins:['G080'],blessures:['G081'],garde:['G082'],
@@ -123,6 +124,9 @@ function review(item,unit,topic,objectives) {
     etreRange(d.etre).max,label)
   if(d?.part==='grammaire') {
     const code=d.training?.ids[0]??0
+    const modele=etape(unit,code)
+    if(modele && code>=1001 && code<=1070)
+      return note('parcours/'+unit+'/'+code,modele[0],modele[4],modele[3],modele[1])
     if(d.accordA1) return note('accord/'+unit+'/'+d.accordA1,label,
       'Contrôler le sujet, la terminaison et, selon le format, le lien avec le drapeau ou le métier.',
       '', 'Jusqu’à '+accordRange(d.accordA1).max+' questions par tirage')
@@ -224,7 +228,9 @@ for (const {id:topic,domain} of fleTopics) {
       const saved=selectionFor(domain,config).current
       assert.equal(saved.options?.context,archived,unit)
       const details=review(saved,unit,topic,objectives)
-      const next=archived==='G053'?'grammaire-413':archived==='G042'?'grammaire-313':archived==='G035'?'grammaire-251':archived==='G032'?'grammaire-232':archived==='G031'?'grammaire-223':archived==='G025'?'grammaire-173':unit==='parente'?'famille-observer':unit==='a1-l02'?'possessif-choix':'grammaire-'+(Object.keys(ateliers(unit)??{})[0]??4)
+      const next=archived==='G053'?'grammaire-413':archived==='G042'?'grammaire-313':archived==='G035'?'grammaire-251':archived==='G032'?'grammaire-232':archived==='G031'?'grammaire-223':archived==='G025'?'grammaire-173':['G001','G002','G003','G004','G005','G006','G007','G008','G009','G010','G011','G013','G014'].includes(archived)
+        ? 'grammaire-'+({G001:1001,G002:1007,G003:1010,G004:1014,G005:1016,G006:1019,G007:1021,G008:1023,G009:1024,G010:1027,G011:1029,G013:1061,G014:1052})[archived]
+        :unit==='a1-l02'?'possessif-choix':'grammaire-'+(Object.keys(ateliers(unit)??{})[0]??4)
       assert.ok(entries.some(e=>e.id===next),unit)
       rows.push([domain.slice(-2).toUpperCase(),topic,unit,title,saved.section,'contexte-'+archived,details[1],'Archive','','',
         ...details.slice(0,3),'Fiche enregistrée','Conserver',archived==='G033'?'Réemploi dans le parcours voisinage, atelier 286 sur le lave-linge.':'L’ancienne série reste accessible à la réouverture.',next])
@@ -284,6 +290,17 @@ for (const {id:topic,domain} of fleTopics) {
           ...note('archive/'+id,notion.title,'Pour une nouvelle fiche, choisir « '+rule+' ».','','Fiche enregistrée','Remplacer','theorie')])
       }
     }
+    if(native && ['identite','nationalites','metiers','salutations','etatCivil','parente'].includes(unit)){
+      const actuels=new Set(entries.map(e=>e.id))
+      for(const ancien of menu.archives){
+        if(actuels.has(ancien.id)||ancien.options?.context||!ancien.options)continue
+        const details=review(ancien,unit,topic,objectives)
+        const renvoi=entries.find(e=>e.section===ancien.section && e.options.part===ancien.options.part) ??
+          entries.find(e=>e.options.part===ancien.options.part)
+        rows.push([...path,ancien.section,ancien.id,ancien.label,'Archive','','',
+          ...details.slice(0,3),'Fiche enregistrée','Conserver','Le tirage et les champs de la fiche antérieure restent lisibles.',renvoi.id])
+      }
+    }
     if(native && unit==='parente'){
       // Le bouton « grammaire » concerne désormais les prépositions. Retrouver
       // le contenu d’origine via les options du dossier, sans utiliser cet id.
@@ -296,7 +313,7 @@ for (const {id:topic,domain} of fleTopics) {
         const label=mode?pronounModes[mode][0]:saved.label
         const details=review({...saved,label},unit,topic,objectives)
         rows.push([...path,saved.label,'archive-pronoms/'+(mode||'theorie'),label,'Archive','','',
-          ...details.slice(0,3),'Fiche enregistrée','Conserver',details[5],mode?'famille-choix':'theorie'])
+          ...details.slice(0,3),'Fiche enregistrée','Conserver',details[5],mode?'grammaire-1064':'theorie-cahier'])
       }
     }
     // Plusieurs exercices partagent l’activité de leur page de théorie.
@@ -520,7 +537,7 @@ for(const unit of ['nationalites','metiers','a1-l02','parente','etatCivil']){
   const bank=situationBanks.get(unit)
   if(usedCases.has(bank.cases[0].id)) continue
   const path=rows.find(r=>r[2]===unit).slice(0,4)
-  const next=rows.find(r=>r[2]===unit && /^(accord|determinants|famille|notions)\//.test(r[10]))
+  const next=rows.find(r=>r[2]===unit && /^(accord|determinants|famille|notions|parcours)\//.test(r[10]))
   assert.ok(next,unit)
   rows.push([...path,'Ancienne banque',unit+'/'+bank.revision,bank.rule,'Archive','','',...situation(bank,'Fiche enregistrée',
     'Les nouveaux exercices se choisissent par notion. L’ancienne banque reste lisible dans les dossiers enregistrés.',
@@ -529,7 +546,7 @@ for(const unit of ['nationalites','metiers','a1-l02','parente','etatCivil']){
 assert.equal(usedCases.size,8050+250)
 const visible=rows.filter(r=>!['Archive','Ressource','Série courte','Source associée'].includes(r[7]))
 assert.equal(new Set(visible.map(r=>[r[1],r[2],r[5]].join('/'))).size,visible.length)
-assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,132)
+assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,120)
 assert.equal(new Set(rows.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,191)
 assert.ok(rows.every(r=>r.length===17 && r.every(v=>v!=null) && r[15]),'Une décision est incomplète.')
 const table=[['Niveau','Leçon','Unité','Sous-thème','Notion du menu','Accès','Titre','Sélecteur','Théories associées','Extrait du lexique actif','Référence commune','Objectif ou règle','Cas de la source','Étape ou consigne','Décision éditoriale','Motif de relecture','Renvoi'],...rows]

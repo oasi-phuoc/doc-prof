@@ -1,3 +1,5 @@
+import { parcoursRencontres, leconsFamille } from './grammaire/a1/rencontres/menu'
+import { rencontres } from './grammaire/a1/rencontres/modeles'
 import { ateliers, indexTheorie } from './grammaire/a1/parcours'
 import { timeThemes } from './vocabulaire/temps'
 import { clockTitles } from './vocabulaire/cadrans'
@@ -407,7 +409,7 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
     original.push(archive)
   }
   const legacy = original.find(item=>item.id==='archive-pronoms') ?? activeChoice(original,block)
-  const items = original.filter(i=>i.category!==situationCategory)
+  let items = original.filter(i=>i.category!==situationCategory)
   if (!specific) {
     const anchor=firstInUnit(topic,unit,'Grammaire')!
     for (const objective of contextsFor(unit || topic)) {
@@ -420,6 +422,25 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
         id:'contexte-'+objective.id, type:anchor, category:'Grammaire', section:'Grammaire en contexte',
         label:objective.title, options:{part:'grammaire',context:objective.id},
       })
+    }
+  }
+  // L’ancien moteur est conservé pour les recettes enregistrées. À la création,
+  // seul le parcours du cahier apparaît, dans l’ordre de ses fiches de théorie.
+  let conserve:FleOption|undefined
+  let archives:FleOption[]=[]
+  if(!specific && (rencontres[unit] || unit==='a1-l02')){
+    archives=items.filter(i=>i.category==='Grammaire')
+    const ancien=activeChoice(items,block)
+    items=parcoursRencontres(unit,items)
+    const ancienCours=leconsFamille[unit] && saved?.part==='theorie' && saved.grammarRevision!==3
+    if((saved?.part==='grammaire'||saved?.part==='theorie') && (ancienCours||!activeChoice(items,block))) {
+      conserve={id:ancien?.id??'archive-grammaire',
+        type:activity,category:'Grammaire',section:'Fiche enregistrée',
+        label:ancien?.label ?? parts[saved.part],options:saved}
+      items.push(conserve)
+    } else if (!saved && ancien?.category==='Grammaire' && !activeChoice(items,block)) {
+      conserve={...ancien,section:'Fiche enregistrée'}
+      items.push(conserve)
     }
   }
   const published = ready[unit || topic] ?? []
@@ -437,11 +458,11 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
       label:label || parts[saved.part],type:activity,options:saved}
     items.push(archive)
   }
-  const current = activeChoice(items,block) ?? items.find(i=>i.id==='archive-grammaire') ?? items[0]!
+  const current = conserve ?? activeChoice(items,block) ?? items.find(i=>i.id==='archive-grammaire') ?? items[0]!
   const groups = categories.filter(name=>items.some(i=>i.category === name))
   const group = items.filter(i=>i.category === current.category)
   const sections = [...new Set(group.map(i=>i.section))]
-  return {topic,units,unit,items,pending,situations:ideas,current,groups,sections,types:group.filter(i=>i.section === current.section)}
+  return {topic,units,unit,items,archives,pending,situations:ideas,current,groups,sections,types:group.filter(i=>i.section === current.section)}
 }
 
 export type FleMenu = ReturnType<typeof fleMenu>

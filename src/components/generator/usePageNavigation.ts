@@ -1,5 +1,6 @@
+import { rencontres } from '@/fle/grammaire/a1/rencontres/modeles'
 import { banksFor, prepareDomains } from '@/banks/load'
-import { selectedFlePages, selectionFor, selectFleOption, type FlePick } from './fle-selection'
+import { fleExerciseChoices, selectedFlePages, selectionFor, selectFleOption, type FlePick } from './fle-selection'
 import { dossierB1 } from '@/fle/b1/dossier'
 import { lessonB1 } from '@/fle/b1/programme'
 import { dossierPages, selectedWords } from '@/fle/dossier/worksheet'
@@ -134,6 +135,13 @@ export function buildTopicWorksheetPages(
   domain: Domain, block: ExerciseBlock, spacingForType: UsePageNavigationParams['spacingForType'],
   selected?:readonly FlePick[],
 ): PageConfig[] {
+  if (!selected && (block.topic==='fle-a1-l01' || block.topic==='fle-a1-l02')) {
+    const menu=selectionFor(domain,block)
+    if(menu && (rencontres[menu.unit] || menu.unit==='a1-l02')){
+      const {items,initial}=fleExerciseChoices(menu)
+      selected=items.filter(item=>initial.has(item.id)).map(({id})=>({id}))
+    }
+  }
   if (selected) {
     const pages = selectedFlePages(domain,block,selected,spacingForType)
     if (pages) return pages

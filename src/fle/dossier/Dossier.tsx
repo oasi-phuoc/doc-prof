@@ -1,3 +1,7 @@
+import { Rencontres, GroupesPossessifs } from '../grammaire/a1/rencontres/Rencontres'
+import { FicheFamille } from '../grammaire/a1/rencontres/Famille'
+import { leconsFamille } from '../grammaire/a1/rencontres/menu'
+import { rencontres } from '../grammaire/a1/rencontres/modeles'
 import { CadransHeure } from '../vocabulaire/CadransHeure'
 import { Possessifs } from '../grammaire/Possessifs'
 import { PossessiveReference } from './FamilyGrammar'
@@ -98,6 +102,12 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
       {content}
     </article>
   }
+  if (unit==='a1-l02' && options.cahierA1 && face.session?.tasks[0]?.id===6)
+    return frame(<GroupesPossessifs face={face} correction={correction}/>)
+  if (part==='grammaire' && face.session && rencontres[unit]?.[face.session.tasks[0].id])
+    return <Rencontres face={face} correction={correction}/>
+  if (part==='theorie' && leconsFamille[unit] && options.grammarRevision===3)
+    return frame(<FicheFamille unit={unit}/>)
   if(options.familyMode)return frame(familyExercise(options.familyMode,face,correction))
   if(options.pronoun) return frame(<PronomsPossessifs mode={options.pronoun} face={face} correction={correction}/>)
   if(options.possessive)return frame(<Possessifs face={face} correction={correction}/>)

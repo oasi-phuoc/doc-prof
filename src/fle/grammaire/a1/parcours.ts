@@ -1,3 +1,4 @@
+import { rencontres } from './rencontres/modeles'
 import { parcoursCahier } from './cahier'
 
 // Les numéros 1 à 16 restent réservés aux fiches déjà composées.
@@ -211,10 +212,10 @@ const quotidien:Record<number,Etape>={
 }
 const collections:Record<string,Record<number,Etape>>={...parcoursCahier,descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins,voisinage:buanderie,animaux,vieClasse:classe,'a1-l07':planning,campus,materiel,devoirs,inscription,
   tempsJournee,rituels,'a1-l08':toilette,troisRepas,quotidien}
-export const quantites = new Map(Object.values(collections).flatMap(t=>
+export const quantites = new Map(Object.values({...collections,...rencontres}).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))
 export function debutAtelier(unit:string,id:number) {
   return Object.entries(collections[unit]).reduce((n,[code,e])=>Number(code)<id?n+e[2]:n,0)
 }
 export function ateliers(unit:string) { return collections[unit] }
-export function etape(unit:string,id:number):Etape|undefined { return collections[unit]?.[id] }
+export function etape(unit:string,id:number):Etape|undefined { return collections[unit]?.[id] ?? rencontres[unit]?.[id] }

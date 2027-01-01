@@ -44,7 +44,10 @@ export function IdentityTraining({id,correction,draw,batch,quantity,practice}:{
   const {offset,length} = batch ?? {offset:0,length:grammarRange('identite',id,quantity).value}
   const questions=identityPairs(id,draw).select(practice)
   const sentences = identityPhrases(id,draw).select(practice)
-  const gaps = id===5 ? ordered(identity.map(([,marked])=>marked),draw) : identityGaps(id,draw).select(practice)
+  // Les anciennes questions et les textes à trous partagent la clé identity-N.
+  // Un énoncé personnalisé sans « … » ne doit jamais être traité comme un texte à trous.
+  const gaps = id===5 ? ordered(identity.map(([,marked])=>marked),draw)
+    : id===4 || id===17 ? identityGaps(id,draw).select(practice) : []
   const answers = gaps.map(text=>text.match(/\[(.+?)\]/)![1])
   const proposals=answers
   const choices = mix([...new Set(proposals.slice(offset,offset+length))],draw+offset)

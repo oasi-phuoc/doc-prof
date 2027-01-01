@@ -111,6 +111,8 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
       'a1-l06':[261,262,263,264],qualites:[271,272,273,274],voisinage:[281,282,283,284,285,286],animaux:[291,292,293,294],vieClasse:[301,302,303,304],
       'a1-l07':[311,312,313,314],campus:[321,322,323,324],materiel:[331,332,333,334],devoirs:[341,342,343,344],inscription:[351,352,353,354],
       tempsJournee:[361,362,363,364],rituels:[371,372,373,374],'a1-l08':[381,382,383,384],troisRepas:[391,392,393,394],quotidien:[401,402,403,404]}
+    const fiche=get('grammaire/a1/rencontres/modeles').rencontres[unit]
+    if(fiche)parcoursA1[unit]=Object.keys(fiche).map(Number)
     if (parcoursA1[unit]) {
       assert.deepEqual(menu.items.filter(t=>t.options?.part==='grammaire').map(t=>t.options.training.ids[0]),
         parcoursA1[unit],unit)
@@ -118,7 +120,8 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
         const training=id ? {subject:'grammaire',ids:[id]} : undefined
         const fleDossier={part:'grammaire',training,grammarRevision:2}
         const saved=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id,fleDossier})
-        assert.equal(saved.current.id,'archive-grammaire',unit+'/'+id)
+        if(fiche)assert.equal(saved.current.section,'Fiche enregistrée',unit+'/'+id)
+        else assert.equal(saved.current.id,'archive-grammaire',unit+'/'+id)
         assert.deepEqual(saved.current.options,fleDossier)
       }
       continue
@@ -416,10 +419,16 @@ test('L’accord de nationalité reste dans « Les nationalités » et celui du 
   }
   const desk=open('outilsBureau')
   assert.ok(!desk.items.some(i=>i.id===id))
-  assert.ok(desk.items.some(i=>i.options?.context==='G053'))
+  assert.ok(!desk.items.some(i=>i.options?.context==='G053'))
+  assert.deepEqual(desk.items.filter(i=>i.options?.part==='grammaire').map(i=>i.id),
+    [411,412,413,414].map(n=>'grammaire-'+n))
+  const bureau=fleTypes.find(t=>unitFor(t)==='outilsBureau')
+  const archive={part:'grammaire',context:'G053'}
+  const saved=fleMenu(bureau,{topic:bureau.topic,exerciseType:bureau.id,fleDossier:archive})
+  assert.deepEqual(saved.current.options,archive)
   const national=open('nationalites').items
   assert.ok(!national.some(i=>i.id===id))
-  assert.ok(national.some(i=>i.options?.accordA1==='tableau'))
+  assert.ok(national.some(i=>i.options?.training?.ids?.[0]===1022))
   assert.equal(open('outilsBureau',id).current.id,id)
 })
 
@@ -448,7 +457,7 @@ test('Le travail · les cinquante portraits du catalogue ciblent les qualités p
   const national=fleTypes.find(t=>unitFor(t)==='nationalites')
   const accords=fleMenu(national,{topic:national.topic,exerciseType:national.id}).items
   assert.ok(!accords.some(x=>x.id===previous))
-  assert.ok(accords.some(x=>x.options?.accordA1==='genre'))
+  assert.ok(accords.some(x=>x.options?.training?.ids?.[0]===1021))
 })
 
 test('Une série de transformations ne peut pas fournir son propre exemple',()=>{
@@ -903,7 +912,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   const {stepTitle}=get('dossier/parcours')
   const {exerciseTitle}=get('entrainement/titles')
   let count=0
-  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','mois','saisons','heureInvitation','portrait','caractere','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2','reportageA2','a2-l05','piqueNiqueA2','a2-l06','preparatifsA2','a2-l08','venteLivresA2','a2-l09','collecteA2','a2-l10','menuVegetarienA2','a2-l11','poterieA2','a2-l12','saladeA2','a2-l13','sentierA2','a2-l14','gardeA2','a2-l15','parcoursSanteA2','a2-l16','coursesA2','a2-l17','pauseA2','a2-l19','boulangerieA2','a2-l21','candidatureA2','a2-l22','creationA2','a2-l23','depotA2','a2-l24','salsaA2','a2-l07','orientationA2','a2-l20','animaux','voisinage','a1-l06','vieClasse','itineraire','a1-l05','reparateurs','pannes','logements','a1-l04','adresse','outilsBureau','entreprise','a1-l09','qualites','a1-l07','campus','inscription','materiel','devoirs','tempsJournee','troisRepas','rituels','a1-l08','quotidien','a1-l03','buffet','descriptionLieu','monCorps','a1-l13','symptomes','consultation','a1-l14','medicaments','soins','blessures','garde','a1-l15','lieuxVille','a1-l16','billets','voiture','autocar','a1-l18','pension','chambre','paysages','a1-l20','musees','lieuxCulturels','artistes']) {
+  for (const unit of ['salutations','identite','nationalites','metiers','a1-l02','parente','etatCivil','dateInvitation','mois','saisons','heureInvitation','portrait','caractere','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2','reportageA2','a2-l05','piqueNiqueA2','a2-l06','preparatifsA2','a2-l08','venteLivresA2','a2-l09','collecteA2','a2-l10','menuVegetarienA2','a2-l11','poterieA2','a2-l12','saladeA2','a2-l13','sentierA2','a2-l14','gardeA2','a2-l15','parcoursSanteA2','a2-l16','coursesA2','a2-l17','pauseA2','a2-l19','boulangerieA2','a2-l21','candidatureA2','a2-l22','creationA2','a2-l23','depotA2','a2-l24','salsaA2','a2-l07','orientationA2','a2-l20','animaux','voisinage','a1-l06','vieClasse','itineraire','a1-l05','reparateurs','pannes','logements','a1-l04','adresse','outilsBureau','entreprise','a1-l09','qualites','a1-l07','campus','inscription','materiel','devoirs','tempsJournee','troisRepas','rituels','a1-l08','quotidien','a1-l03','buffet','descriptionLieu','monCorps','a1-l13','symptomes','consultation','a1-l14','medicaments','soins','blessures','garde','a1-l15','lieuxVille','a1-l16','billets','voiture','autocar','a1-l18','pension','chambre','paysages','a1-l20','musees','lieuxCulturels','artistes']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
     for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
@@ -930,7 +939,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,532)
+  assert.equal(count,581)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{

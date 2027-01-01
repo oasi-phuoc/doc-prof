@@ -1,3 +1,5 @@
+import { pratiqueRencontres } from '../grammaire/a1/rencontres/banque'
+import { rencontres } from '../grammaire/a1/rencontres/modeles'
 import { atelierJournee, pratiqueJournee } from '../grammaire/a1/programmeJournee'
 import { pratiqueCahier } from '../grammaire/a1/cahierEcole'
 import { pratiqueGuichet } from '../grammaire/a1/guichetEcole'
@@ -64,6 +66,7 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
     return vocabularyPractice(unit,cards,id,training,draw,options.practice?.initialCount)?.pool
   }
   if(face.part!=='grammaire' || options.accordA1 || face.accordA1)return
+  if(rencontres[unit]?.[id])return pratiqueRencontres(unit,id,draw,count).pool
   if(options.context)return contextPractice(options.context,count)?.pool
   if(options.greeting)return greetingPractice(options.greeting,draw,count)
   if(options.etre)return verbs(options.etre,draw,unit==='metiers',count).pool

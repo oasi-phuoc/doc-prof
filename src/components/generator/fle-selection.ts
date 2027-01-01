@@ -72,7 +72,7 @@ export function theoryFor(items:FleOption[], exercise:FleOption) {
   if (exercise.category==='Grammaire' && (exercise.options?.greeting && exercise.options.part==='grammaire' || exercise.options?.accordA1 || exercise.options?.origin || exercise.options?.etre || !exercise.options && !exercise.supplement))
     return items.find(i=>i.options?.part==='theorie' && i.section===exercise.section)
   if (exercise.options?.part==='grammaire' && exercise.options.training) {
-    const fiche=items.find(i=>i.options?.part==='theorie' && i.options.notion && i.section===exercise.section)
+    const fiche=items.find(i=>i.options?.part==='theorie' && i.section===exercise.section)
     if (fiche) return fiche
   }
   if (exercise.options?.part==='grammaire') return items.find(i=>i.options?.part==='theorie' && !i.options.origin &&
@@ -92,7 +92,7 @@ export function fleExerciseChoices(menu:FleMenu) {
   const available = objectives && menu.unit !== 'salutations'
     ? menu.items.filter(item=>item.options || item.category==='Grammaire' && ['nationalites','metiers'].includes(menu.unit) || item.category==='Communication' || item.category==='Mise en situation')
     : menu.items
-  const items = available.filter(item=>item.category!=='Mise en situation' || item.options?.fide)
+  const items = available.filter(item=>item.section!=='Fiche enregistrée' && (item.category!=='Mise en situation' || item.options?.fide))
   const review = items.find(item=>item.id==='vocabulaire-50')
   const vocabulary = items.filter(item=>item.options?.view==='lexique' || item.explanation || item.options?.treeReading || item.options?.clockReading ||
     (item.options?.training?.sequence && item!==review))
@@ -127,13 +127,17 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
   const menu = selectionFor(domain,block)
   if (!menu) return
   const base = defaultPage(domain)
-  const byId = new Map(menu.items.map(item=>[item.id,item]))
+  // Une sélection sauvegardée peut encore contenir un format retiré.
+  // En cas de clé commune, la version active garde la priorité.
+  const byId = new Map([...menu.archives,...menu.items].map(item=>[item.id,item]))
   const lexiconGroup = domain==='fle-a1' || domain==='fle-a2' ? randomSeed() : undefined
   // Toutes les présentations de la même banque se partagent un tirage sans remise.
   const grammarDraw = randomSeed()
   const activities = selected.flatMap<PageConfig>(({id,key,track,advanced,scenario,aid,format,quantity,secondQuantity,textIndex,reconstruction,proposals,syllableColumns})=>{
     const item = byId.get(id)
     if (!item) return []
+    if(item.section==='Fiche enregistrée' && block.fleDossier && item.options===block.fleDossier && quantity==null)
+      return [{...base,...block,exerciseType:item.type.id}]
     const patch = selectFleOption(domain,{...block,topic:menu.topic},item)
     if (lexiconGroup && item.category==='Vocabulaire' && !item.guide && item.options?.part!=='objectifs') {
       if (patch.fleDossier) patch.fleDossier.lexiconGroup = lexiconGroup

@@ -1,0 +1,67 @@
+import type { Etape } from '../parcours'
+
+// Les modèles 31 à 51 ont déjà leur moteur de déterminants et leurs tirages.
+// Conserver les numéros du cahier sans réaffecter les anciennes séances.
+export const rencontres:Record<string, Record<number,Etape>>={
+  salutations:{
+    1001:['Deux rencontres','Soulignez la question dans chaque échange.',1,12,'La question demande une réponse et se termine par un point d’interrogation.'],
+    1002:['Le bon registre','Vous parlez à une seule personne. Cochez une ou deux colonnes.',6,24,'« Au revoir » et « Merci » conviennent aux deux registres. Pour cette activité, chaque formule s’adresse à une seule personne.'],
+    1003:['Une formule par personne','Reliez la question à la bonne personne.',2,12,'À une seule personne, « tu » marque le tutoiement et « vous » le vouvoiement.'],
+    1004:['La phrase à remettre en ordre','Reconstituez la question de l’ami. Ajoutez le trait d’union.',4,14,'À l’écrit, reliez le verbe et le pronom inversé avec un trait d’union.'],
+    1005:['Le dialogue à terminer','Complétez avec toi ou vous.',3,20,'« Et toi ? » reprend le tutoiement et « Et vous ? » reprend le vouvoiement.'],
+    1006:['Tu ou vous ?','Écrivez « tu » ou « vous » dans le dialogue.',3,31,'« Vous » désigne une personne vouvoyée ou plusieurs personnes, même des amis.'],
+    1007:['Le sujet à choisir','Entourez le pronom.',6,50,'Le sujet indique qui parle, à qui ou de qui. Quand je fais partie du groupe, je dis « nous ».'],
+    1008:['Le sujet sans aide','Observez les deux portraits. Écrivez le pronom sujet.',4,50,'Pour reprendre deux prénoms, écrivez « elles » pour deux femmes et « ils » pour les autres groupes.'],
+    1009:['Une présentation plus courte','Remplacez les prénoms par un pronom.',5,50,'Gardez le verbe et la suite. Remplacez seulement le groupe sujet.'],
+  },
+  identite:{
+    1010:['Le bon renseignement','Choisissez la forme correcte. Recopiez la phrase.',4,50,'Avec un âge, on utilise « avoir ». Pour le nom, on peut employer « s’appeler ».'],
+    1011:['Le sujet et le verbe','Entourez le sujet. Soulignez le verbe.',8,50,'Le sujet indique qui fait l’action. Le verbe change avec le sujet.'],
+    1012:['Les réponses du formulaire','Complétez chaque formulaire. Utilisez les deux mots proposés une seule fois.',4,50,'Les deux renseignements sont différents. Utilisez chaque mot une seule fois.'],
+    1013:['Les mots dans l’ordre','Reconstituez la question. Ajoutez le trait d’union si nécessaire.',4,14,'Dans la question avec inversion, le pronom sujet se place après le verbe, avec un trait d’union.'],
+    1014:['Répondre à l’accueil','Répondez aux deux questions au nom de la personne indiquée.',3,50,'Exemples de réponses. Parlez à la première personne en respectant les deux informations.'],
+    1015:['Le champ manquant','Posez la question qui manque. Utilisez « vous ».',3,50,'Questions possibles. Acceptez toute question polie qui demande exactement l’information absente.'],
+  },
+  nationalites:{
+    1016:['La provenance à choisir','Entourez la préposition.',6,50,'On dit « de France », « du Portugal » et « d’Italie ». Les pays au pluriel ne figurent pas dans cette série.'],
+    1017:['La provenance sans aide','Complétez le trajet avec la préposition qui manque.',5,50,'Devant une voyelle, écrivez d’ sans espace avant le nom du pays.'],
+    1018:['La fiche à présenter','Écrivez la provenance à la troisième personne avec le prénom et le verbe venir.',4,50,'« Vient » est la forme de venir avec une seule personne.'],
+    1019:['Être au présent','Choisissez puis recopiez la phrase.',5,54,'Regardez le sujet pour choisir la forme d’être. Gardez toute la phrase.'],
+    1020:['Le groupe en photo','Cochez la bonne scène.',3,54,'Vérifiez la personne, le nombre et la situation montrée.'],
+    1021:['Changer le genre','Accordez l’adjectif de nationalité entre parenthèses.',5,50,'L’adjectif de nationalité s’accorde avec la personne. Écrivez-le avec une minuscule.'],
+    1022:['Le groupe au pluriel','Présentez les deux femmes ensemble. Gardez les deux prénoms.',3,50,'Les deux personnes forment un sujet pluriel. Le verbe devient « sont » et l’adjectif s’accorde.'],
+    1023:['Origine et nationalité','Écrivez deux phrases à la première personne. Précisez le pays de départ puis la nationalité.',3,50,'Réponses possibles. Le pays de départ et la nationalité sont deux informations différentes.'],
+  },
+  metiers:{
+    1024:['Le badge professionnel','Observez le badge. Entourez la bonne forme.',4,30,'Le mot du métier s’accorde avec « il » ou « elle ».'],
+    1025:['La présentation','Commencez par « C’est ».',5,30,'Ajoutez « un » ou « une » devant le nom de métier après « C’est ».'],
+    1026:['L’équipe du magasin','Mettez le métier au pluriel.',3,30,'Après « sont », le métier prend ici la marque du pluriel.'],
+    1027:['Le matériel à attribuer','Choisissez la forme d’avoir et recopiez toute la phrase.',5,54,'Le matériel est introduit par le verbe « avoir ». Vérifiez le sujet avant de recopier.'],
+    1028:['La fiche de service','Conjuguez avoir sans aide.',5,60,'Le verbe s’accorde avec la personne ou le groupe indiqué.'],
+    1029:['Le métier et l’outil','Complétez avec être ou avoir au présent.',3,60,'Être présente le métier. Avoir introduit le matériel.'],
+    1030:['Le portrait à deviner','Cachez la carte. Écrivez deux indices sans nommer le métier. Faites deviner le métier.',3,30,'Réponses possibles. Vérifiez l’activité et l’outil. Le nom du métier reste caché.'],
+  },
+  etatCivil:{
+    1052:['Les déclarations','Reliez chaque déclaration à sa reformulation.',2,50,'Une personne parle avec « je », deux avec « nous ». Pour parler de ces personnes, on change le sujet et le verbe.'],
+    1053:['Le mot qui suit','Entourez la préposition correcte.',7,50,'On dit « fiancé à » et « séparé de ». On peut aussi dire « marié avec » si le choix le permet.'],
+    1054:['Les couples','Complétez avec « à », « de » ou « avec ». Utilisez chaque mot une fois par groupe.',3,50,'Dans chaque groupe, « en couple » appelle « avec », « séparé » appelle « de » et il reste « à ».'],
+    1055:['Sans aide','Écrivez la préposition manquante.',4,50,'« En couple » se construit avec « avec ». « Séparé » se construit avec « de ».'],
+    1056:['Une erreur à retrouver','Cochez la phrase incorrecte.',3,50,'Chaque série contient une seule erreur. « Marié à » et « marié avec » sont tous deux possibles.'],
+    1057:['Le changement de statut','Corrigez la légende selon le message.',4,50,'Le message donne la nouvelle situation. Accordez le mot avec la personne concernée.'],
+    1058:['De deux personnes au couple','Réécrivez la phrase pour les deux personnes. Commencez par « Ils ».',4,50,'Avec « ils », employez « sont » et accordez l’adjectif au pluriel. « En couple » reste invariable.'],
+    1059:['L’album de mariage','Écrivez une phrase avec être et les trois indices. Commencez par le premier prénom.',5,50,'Exemples de réponses. « Marié à » et « marié avec » sont tous deux corrects.'],
+    1060:['La présentation du couple','Écrivez une légende par fiche. Utilisez être et les deux prénoms.',3,50,'Exemples possibles. Vérifiez les deux prénoms, la forme « sont » et l’accord.'],
+  },
+  parente:{
+    1061:['Le mini-arbre','Observez les liens. Complétez avec de ou d’.',3,50,'Devant une voyelle, écrivez d’ sans espace. Le lien de fratrie est différent du lien de couple.'],
+    1062:['La carte de Lina','Lisez la carte et nommez le lien.',4,50,'Suivez les deux liens de la carte pour trouver le lien entre la première et la dernière personne.'],
+    1063:['Les deux moitiés','Reliez les débuts et les fins selon les fiches.',2,50,'Un lien de parenté se construit avec « de », les fiançailles avec « à » et le couple avec « avec ».'],
+    1064:['Deux liens dans la phrase','Complétez les deux prépositions dans chaque phrase.',5,50,'Chaque préposition dépend du lien placé juste avant. Attention à d’ devant une voyelle. On accepte aussi « marié avec ».'],
+    1065:['La légende à corriger','Corrigez la préposition en français écrit standard.',5,50,'En français écrit standard, indiquez le lien avec « de » ou « d’ ».'],
+    1066:['Les groupes de l’album','Reconstituez la phrase d’après l’arbre.',3,50,'L’arbre indique qui est le parent et qui est l’enfant. Conservez le sens du lien.'],
+    1067:['Le lien inverse','Inversez le lien. Commencez par le prénom de l’enfant.',4,50,'Le lien change selon le point de vue et la personne qui devient sujet.'],
+    1068:['Les liens par mariage','Nommez le lien dans les deux sens.',3,50,'Le mariage indiqué permet de nommer le lien dans la belle-famille.'],
+    1069:['Le parrain et la marraine','Présentez les deux adultes avec de ou d’.',3,50,'Réponses possibles. Les deux adultes sont le parrain et la marraine de la même personne.'],
+    1070:['L’histoire familiale','Présentez le couple et deux liens de famille. Posez une question sur un autre lien et écrivez la réponse.',1,50,'Exemple possible. Vérifiez le couple, la fratrie, un troisième lien, la question et sa réponse.'],
+  },
+}

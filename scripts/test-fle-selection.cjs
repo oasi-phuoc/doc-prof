@@ -215,13 +215,10 @@ for (const [level,count,wordsCount] of [['a1',84,1304],['a2',55,830]]) test(leve
     for (const card of cards) assert.equal(groups(card).join('').replaceAll(' ',''),card.label.replaceAll(' ',''),card.label)
     const sequence=menu.items.filter(i=>i.options?.training?.sequence===level)
     const grammar=menu.items.filter(i=>i.options?.training?.subject==='grammaire')
-    if (unit==='nationalites'||unit==='metiers') {
-      assert.equal(grammar.length,0,unit)
-      assert.equal(menu.items.filter(i=>i.options?.accordA1).length,unit==='metiers'?9:7,unit)
-    } else if(unit==='parente'){
-      assert.deepEqual(grammar.map(i=>i.id),[10,11,15,16].map(id=>'grammaire-'+id))
-      assert.equal(menu.items.filter(i=>i.options?.pronoun).length,0)
-      assert.equal(menu.items.filter(i=>i.options?.familyMode).length,17)
+    const modeles=get('fle/grammaire/a1/rencontres/modeles').rencontres[unit]
+    if(modeles){
+      assert.deepEqual(grammar.map(i=>i.id),Object.keys(modeles).map(id=>'grammaire-'+id),unit)
+      assert.ok(menu.items.every(i=>!i.options?.pronoun&&!i.options?.accordA1&&!i.options?.familyMode))
     } else if(unit==='a1-l02'){
       assert.deepEqual(grammar.map(i=>i.id),['grammaire-6'])
       assert.equal(menu.items.filter(i=>i.options?.possessive).length,20)
@@ -603,7 +600,7 @@ test('A1 et A2 · le dossier proposé commence par les objectifs puis les cartes
     assert.ok(words.every(w=>w.image),unit)
     assert.ok(items.every(item=>item.category==='Communication' || unitFor(item.supplement ? dossierActivity(topic,item.id) : item.type)===unit),unit)
     const contexts = items.filter(item=>item.options?.context)
-    if(get('fle/grammaire/a1/cahier').parcoursCahier[unit]||unit==='a1-l02'||unit==='parente'||['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','voisinage','animaux','vieClasse','a1-l07','campus','materiel','devoirs','inscription','tempsJournee','rituels','a1-l08','troisRepas','quotidien'].includes(unit)||situationBanks.get(unit)?.revision===3)assert.equal(contexts.length,0,unit)
+    if(get('fle/grammaire/a1/cahier').parcoursCahier[unit]||unit==='a1-l02'||get('fle/grammaire/a1/rencontres/modeles').rencontres[unit]||['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','voisinage','animaux','vieClasse','a1-l07','campus','materiel','devoirs','inscription','tempsJournee','rituels','a1-l08','troisRepas','quotidien'].includes(unit)||situationBanks.get(unit)?.revision===3)assert.equal(contexts.length,0,unit)
     else assert.ok(contexts.length && contexts.every(item=>!initial.has(item.id)),unit)
     const grammar = items.filter(item=>item.options?.part==='grammaire' && !item.options.context)
     assert.equal(initial.has('grammaire-17'),false)
@@ -615,12 +612,12 @@ test('A1 et A2 · le dossier proposé commence par les objectifs puis les cartes
     const opening=pages.slice(0,5).map(p=>p.fleDossier.view ?? p.fleDossier.part)
     assert.deepEqual(opening.filter(part=>part!=='vocabulaire').slice(0,3),['objectifs','lexique','explanation'],unit)
     assert.equal(pages.filter(p=>p.fleDossier.part==='grammaire').length,grammar.length,unit)
-    assert.equal(pages.filter(p=>p.fleDossier.part==='theorie').length,unit==='nationalites'?3:unit==='metiers'?2:get('fle/dossier/notions').notionsFor(unit)?.length || get('fle/theorie/index').notions(unit).length || 1,unit)
+    assert.equal(pages.filter(p=>p.fleDossier.part==='theorie').length,unit==='nationalites'?3:unit==='metiers'||unit==='salutations'?2:unit==='etatCivil'||unit==='parente'?1:get('fle/dossier/notions').notionsFor(unit)?.length || get('fle/theorie/index').notions(unit).length || 1,unit)
     const theory=pages[pages.findIndex(p=>p.fleDossier.part==='grammaire')-1]
     assert.equal(theory.fleDossier.part,'theorie',unit)
     const face=buildWorksheets([theory],37)[0].items[0].flePage.dossier
     const rule=renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face,correction:false}))
-    if (unit==='nationalites') assert.match(rule,/Je viens/); else if (unit==='metiers') assert.ok(rule.includes('Le verbe '),unit)
+    if (unit==='nationalites') assert.match(rule,/Je viens/); else if (unit==='metiers') assert.ok(rule.includes('Les noms de métiers'),unit)
     else if(['a1-l04','voisinage','a1-l07'].includes(unit)){
       const sheets=buildWorksheets([theory],37)
       assert.equal(sheets.length,2)
@@ -971,7 +968,7 @@ test('Grammaire · les 16 formats dépassent leur quantité initiale et gardent 
 test('FLE · numérotation indépendante en vocabulaire et en grammaire',()=>{
   const {generate}=setup('fle-a1-l01','identite')
   const picks=[5,7,9,11,21,22,27,28,36,38,48,40].map(id=>({id:'vocabulaire-'+id,quantity:id===36?13:undefined}))
-  const pages=generate([...picks,{id:'grammaire-1'},{id:'grammaire-2'},{id:'grammaire-3'}])
+  const pages=generate([...picks,{id:'grammaire-1010'},{id:'grammaire-1011'},{id:'grammaire-1012'}])
   const sheets=buildWorksheets(JSON.parse(JSON.stringify(pages)),42)
   assert.deepEqual(sheets.map(p=>p.fleNumbering.exercises),[
     [1],[2],[3],[4],[5,6],[7,8],[9],[10],[11,12],[1],[2],[3],
@@ -1091,7 +1088,7 @@ test('Identité · formes regroupées, questions dans les deux sens et phrases s
   const {identityQuestions}=get('fle/grammaire/expressions-identite')
   const {identityCloze}=get('fle/grammaire/identite-pratique')
   const {generate,activity,menu}=setup('fle-a1-l01','identite')
-  const formats=menu.items.filter(i=>i.options?.training?.subject==='grammaire')
+  const formats=menu.archives.filter(i=>i.options?.training?.subject==='grammaire')
   assert.deepEqual(formats.map(i=>i.options.training.ids[0]),[2,4,1,3,7])
   assert.ok(formats.every(i=>i.label.length<32))
   const render=(p,correction=false)=>renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face:p.items[0].flePage.dossier,correction}))

@@ -15,7 +15,9 @@ const topic='fle-a1-l01'
 function lesson(unit) {
   const anchor=fleTypes.find(t=>t.topic===topic && unitFor(t)===unit)
   const base={...defaultPage('fle-a1'),topic,exerciseType:anchor.id}
-  const menu=fleMenu(anchor,base)
+  const active=fleMenu(anchor,base)
+  // Ces tests relisent les anciennes sélections avec le générateur courant.
+  const menu={...active,items:[...active.items.filter(i=>i.category!=='Grammaire'),...active.archives]}
   const select=(picks,block=base)=>selectedFlePages('fle-a1',block,picks,()=>({}))
   const render=(face,correction=false)=>renderToStaticMarkup(createElement(Dossier,{lesson:anchor.lesson,face,correction}))
   return {anchor,base,menu,select,render}

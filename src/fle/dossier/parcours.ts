@@ -1,3 +1,4 @@
+import { leconsFamille } from '../grammaire/a1/rencontres/menu'
 import { clockTitles, type ClockReading } from '../vocabulaire/cadrans'
 import { formats as possessiveFormats, type Possessive } from '../grammaire/possessifs'
 import { accordMenu, accordTitle, type AccordMode } from '../grammaire/accords-a1'
@@ -53,6 +54,7 @@ export type Options = {
   fide?: import('../fide/catalogue').Parcours
   fideTwist?:number
   fideSupport?:import('../fide/parcours').Accompagnement
+  cahierA1?: boolean
   grammarRevision?: 1|2|3
   greeting?: GreetingPage
   // Clé historique des quatre formats de conjugaison. Le sous-thème détermine le verbe.
@@ -97,6 +99,7 @@ export function stepTitle(step: Step & {options?:Options,unit?:string}) {
   }
   if (step.tree) return 'Vocabulaire · L’arbre généalogique'
   if (step.part === 'theorie' && step.unit) {
+    if (step.options?.grammarRevision===3 && leconsFamille[step.unit]) return leconsFamille[step.unit]
     const notion = notionFor(step.unit, step.notion)
     if (notion) return notion[1]
   }

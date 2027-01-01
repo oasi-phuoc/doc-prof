@@ -5,6 +5,7 @@
 .fp .fp-gap { display:inline-block; width:3.45em; vertical-align:baseline; text-align:center; line-height:1.15; }
 .fp .fp-gap:empty::before, .fp .fp-line:empty::before { content:'\00a0'; }
 .fp-line { display:block; width:100%; margin-top:6px; }
+.fp-carte { display:table; margin-bottom:1.5mm; padding:1.2mm 3mm; border:1px solid var(--fle-ink); border-radius:2mm; }
 .fp-rewrite { display:flex; gap:9px; align-items:baseline; }
 .fp .fp-choices { white-space:nowrap; word-spacing:.18em; }
 .fp-hint { padding-inline:6px; }

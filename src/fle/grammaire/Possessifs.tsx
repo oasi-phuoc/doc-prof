@@ -14,7 +14,15 @@ export function Possessifs({face,correction}:{face:Face,correction:boolean}) {
   const num=(i:number)=><b className="fle-num">{offset+i+1}.</b>
   const key=(answer:string)=>correction && <b className="fd-key">{answer}</b>
   const line=(answer:string,full=false)=><span className={full?'fp-line':'fp-gap'}>{key(answer)}</span>
-  const instruction=<Consigne text={formats[mode][1]}/>
+  const consignes:Partial<Record<typeof mode,string>>={
+    choix:'Entourez le déterminant qui correspond au sujet.',
+    repondre:'Répondez au nom de Sara avec un déterminant possessif.',
+    demander:'Interrogez un ami avec un déterminant possessif. Utilisez « tu ».',
+    images:'Complétez selon le pronom et la légende.',
+    personne:'Les personnes parlent de la même famille. Réécrivez avec le nouveau sujet.',
+    erreurs:'Chaque groupe parle de sa famille. Corrigez le déterminant incorrect.',
+  }
+  const instruction=<Consigne text={options.cahierA1&&consignes[mode] || formats[mode][1]}/>
   if(mode==='texte')return <div className="fp" data-kind={mode}>{instruction}
     {story(seed).map((paragraph,i)=><p key={i} className="fp-text">
       {paragraph.split(/(\{[^}]+\}\s+[^\s]+)/).map((part,k)=>{
@@ -44,7 +52,7 @@ export function Possessifs({face,correction}:{face:Face,correction:boolean}) {
       {r.columns!.map((det,k)=><td key={k}>{r.wrong===k?det:line(det)}</td>)}
     </>)
     if(mode==='genre')return table(['Nom','Masculin','Féminin','Singulier','Pluriel','Réponse'],r=><>
-      <td>{upper(r.prompt)}</td>
+      <td>{options.cahierA1&&(r.plural?'Des ':r.gender?'Une ':'Un ')}{options.cahierA1?r.prompt:upper(r.prompt)}</td>
       {[!r.gender,r.gender,!r.plural,r.plural].map((checked,k)=><td key={k}><AnswerBox checked={correction && checked}/></td>)}
       <td>{line(r.answer)} {r.prompt}</td>
     </>)
@@ -66,7 +74,7 @@ export function Possessifs({face,correction}:{face:Face,correction:boolean}) {
       </div>)}</div>
     }
     if(mode==='images'||mode==='proprietaire')return <div className="fp-images">
-      {rows.map((r,i)=><div key={i}>{num(i)}<img src={r.image} alt=""/><strong>{r.cue}</strong><span>{gap(r)}</span></div>)}
+      {rows.map((r,i)=><div key={i}>{num(i)}<img src={r.image} alt={r.legende??''}/>{r.legende&&<span>{r.legende}</span>}<strong>{r.cue}</strong><span>{gap(r)}</span></div>)}
     </div>
     function entry(r:PossessiveRow) {
       switch(mode){
@@ -80,7 +88,7 @@ export function Possessifs({face,correction}:{face:Face,correction:boolean}) {
         case 'voyelle':return <><strong className="fp-pronoun">({r.cue})</strong>{gap(r)}</>
         case 'intrus':return <>{r.choices!.map((part,k)=><span key={k}>{k>0?' – ':''}
           {correction && k===r.wrong?<s>{part}</s>:part}</span>)}{correction && <div>→ {key(r.answer)}</div>}</>
-        case 'demander':case 'repondre':return <>{r.prompt}{line(r.answer,true)}</>
+        case 'demander':case 'repondre':return <>{r.cue&&<div className="fp-carte">{r.cue}</div>}{r.prompt}{line(r.answer,true)}</>
         default:return gap(r)
       }
     }

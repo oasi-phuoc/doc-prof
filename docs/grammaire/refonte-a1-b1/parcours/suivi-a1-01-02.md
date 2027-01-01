@@ -2,6 +2,14 @@
 
 [Attendus](a1-01-02.md) · [Accès relevés](../Acces-grammaire.csv)
 
+## Exercices du cahier activés
+
+Les sept menus suivent les tableaux du [cahier A1](../../cahier-a1/Cahier-FLE-A1.pdf). Le dossier « Faire connaissance » propose 9 exercices de salutations, 6 d’identité, 8 de nationalités et 7 de métiers. Le dossier « Parler de sa famille » propose 21 exercices sur les déterminants, 9 sur la situation familiale et 10 sur la famille élargie. Les lectures d’arbre restent disponibles en vocabulaire.
+
+Les exercices retirés restent consultables quand on rouvre une fiche enregistrée. Le test `node --test scripts/test-fle-cahier-rencontres.cjs` vérifie les intitulés, l’ordre, les quantités, les sélections conservées et l’édition. Le contrôle avec le tirage de départ couvre 220 faces A4, corrigés inclus.
+
+## Comparaison avec l’ancien catalogue
+
 Relevé sur le catalogue après `7dab6e2f7`. Les accès individuels et les entrées du dossier sont comptés une seule fois chacun, hors archives et ressources annexes. Les 144 accès se répartissent entre les quatre sous-thèmes de présentation et les trois sous-thèmes de famille. Ce relevé laisse les exercices inchangés.
 
 | Sous-thème | Accès | Point contrôlé | Écart à vérifier ou décision à préserver |

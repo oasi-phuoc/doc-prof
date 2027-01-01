@@ -40,6 +40,8 @@ const seed = Number(process.env.FLE_SEED ?? 27)
 const temoin = process.argv.includes('--temoins')
 const parcours = process.argv.includes('--parcours')
 const { ateliers } = source('fle/grammaire/a1/parcours')
+const { rencontres } = source('fle/grammaire/a1/rencontres/modeles')
+const couverture=unit=>ateliers(unit) || rencontres[unit] || unit==='a1-l02'
 const { grammarRange } = source('fle/grammaire/questions')
 if (parcours) assert.ok(grammarOnly && !temoin,'Utiliser --parcours avec --situations, sans --temoins.')
 const destination = process.env.FLE_DOSSIER_PDF
@@ -47,9 +49,9 @@ const monochrome = process.argv.includes('--monochrome')
 if (temoin) assert.ok(grammarOnly && pdf, 'Utiliser --temoins avec --situations et --pdf.')
 if (monochrome || destination) assert.ok(pdf, 'Ajouter --pdf pour imprimer les épreuves.')
 const epreuves = new Map([
-  ['a1-l01',[['salutations','fle-a1-l01-salutations-completer'],['identite','grammaire-4'],
-    ['nationalites','origine-pays'],['nationalites','origine-portrait']]],
-  ['a1-l02',[['a1-l02','grammaire-7']]],
+  ['a1-l01',[['salutations','grammaire-1006'],['identite','grammaire-1012'],
+    ['nationalites','grammaire-1018'],['nationalites','grammaire-1023'],['metiers','grammaire-1029']]],
+  ['a1-l02',[['a1-l02','grammaire-6'],['etatCivil','grammaire-1054'],['parente','grammaire-1070']]],
   ['a1-l10',[['couleurs','grammaire-4'],['tenue','grammaire-7']]],
   ['a1-l11',[['boissons','grammaire-7']]],
   ['a1-l12',[['recette','grammaire-7']]],
@@ -74,14 +76,14 @@ function* grammarExercises(lesson) {
   // Sans PDF, pousser les quantités jusqu’à la capacité de la banque.
   if (parcours) {
     for (const [unit] of unitTitles(topic)) {
-      if (!ateliers(unit)) continue
+      if (!couverture(unit)) continue
       const page={...base,exerciseType:types.find(t=>unitFor(t)===unit).id}
       const picks=selectionFor(domain,page).items.filter(i=>i.category==='Grammaire')
       for(const {id,options} of picks){
         const code=options?.training?.ids?.[0]
-        if(!code && !pdf)continue
+        if(!code && !options?.possessive && !pdf)continue
         const max=code ? grammarRange(unit,code).max : 1
-        const essais=pdf ? [[undefined,25]] : [[1,0],[undefined,50],[max,50],[max,25]]
+        const essais=pdf ? [[undefined,25]] : !code ? [[undefined,50]] : [[1,0],[undefined,50],[max,50],[max,25]]
         for(const [quantity,questionPaddingPx] of essais) {
           const [config]=selectedFlePages(domain,page,[{id,quantity}],()=>({}))
           const fleDossier={...config.fleDossier,draw:seed}
@@ -365,7 +367,7 @@ function casSurFeuille(faces) {
 async function main() {
   const lessons = grammarOnly ? [...courses.filter(c => unitTitles('fle-' + c.id)?.some(([unit]) => situationBanks.has(unit))),
     ...Object.entries(programme).map(([topic,l],i)=>({id:topic.slice(4),level:'B1',n:i+1,title:l.title}))] : courses
-  const selected = lessons.filter(c => (!parcours || c.level==='A1' && unitTitles('fle-'+c.id)?.some(([u])=>ateliers(u))) &&
+  const selected = lessons.filter(c => (!parcours || c.level==='A1' && unitTitles('fle-'+c.id)?.some(([u])=>couverture(u))) &&
     (!temoin || epreuves.has(c.id)) && (!process.env.FLE_LEVEL || c.level === process.env.FLE_LEVEL) &&
     (!process.env.FLE_LESSON || c.id === process.env.FLE_LESSON))
   assert.ok(selected.length, 'Identifiant de leçon inconnu')
