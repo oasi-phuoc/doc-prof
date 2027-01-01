@@ -10,6 +10,30 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  chambre:{
+    4:['Observer la chambre de face','Situez l’objet en gras sur le plan. Choisissez les mots qui indiquent sa position.'],
+    7:['Retrouver les objets dans la chambre','Complétez selon le plan. Utilisez à gauche, à droite, sur, sous ou dans.'],
+    8:['Rectifier la description de la chambre','Regardez où se trouve l’objet en gras sur le plan. Corrigez la position et recopiez la phrase.'],
+    16:['Indiquer où se trouve un objet','Observez le plan de face et complétez sans liste. Situez chaque objet en gras par rapport à l’autre.'],
+  },
+  paysages:{
+    4:['Lire les légendes de la promenade','Choisissez la forme à placer après près ou au bord. Regardez l’article du lieu.'],
+    7:['Placer un repère sur le parcours','Complétez avec du, de la, de l’ ou des pour situer chaque point du parcours.'],
+    8:['Relire un itinéraire en Suisse','Corrigez les mots en gras après près ou au bord, puis recopiez la légende entière.'],
+    16:['Présenter les lieux de la balade','Écrivez les mots manquants sans modèle. Lisez ensuite les légendes à votre groupe.'],
+  },
+  'a1-l18':{
+    4:['S’adresser à la réception','Choisissez où est ou où sont selon le nombre de personnes ou de choses que vous cherchez.'],
+    7:['Retrouver ses affaires à l’hôtel','Commencez la question avec où et le verbe être. Vérifiez le singulier et le pluriel.'],
+    8:['Corriger les questions des clients','Le verbe en gras ne va pas avec le sujet. Corrigez-le et recopiez la question complète.'],
+    16:['Demander où se trouve un service','Écrivez le début des questions sans aide. Jouez la conversation entre le client et la réceptionniste.'],
+  },
+  pension:{
+    4:['Se renseigner sur le séjour','Lisez la réponse. Choisissez où pour un lieu et quand pour un moment.'],
+    7:['Demander le lieu ou le moment','Complétez avec où ou quand. Aidez-vous de la réponse du personnel.'],
+    8:['Vérifier une demande à l’accueil','Le mot en gras ne correspond pas à la réponse. Corrigez le début et recopiez la question.'],
+    16:['Questionner le personnel','Retrouvez le premier mot sans modèle. À deux, posez la question puis donnez le renseignement.'],
+  },
   voiture:{
     4:['Répondre au conducteur','Lisez le message. Choisissez quel ou quelle pour poser une question sur le trajet en voiture.'],
     7:['Préparer un covoiturage','Complétez chaque réponse avec quel ou quelle. Vérifiez le nom au singulier.'],

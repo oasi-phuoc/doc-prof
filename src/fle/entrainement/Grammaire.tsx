@@ -25,6 +25,8 @@ import { Chronologie } from '../grammaire/a2/Chronologie'
 import { Demarches } from '../grammaire/a2/Demarches'
 import { Guichet } from '../grammaire/a2/Guichet'
 import { Comparaisons } from '../grammaire/a2/Comparaisons'
+import { ReperesVoyage } from '../grammaire/a1/ReperesVoyage'
+import { ReceptionHotel } from '../grammaire/a1/ReceptionHotel'
 import { SurLaRoute } from '../grammaire/a1/SurLaRoute'
 import { EnGare } from '../grammaire/a1/EnGare'
 import { ReseauUrbain } from '../grammaire/a1/ReseauUrbain'
@@ -156,6 +158,8 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
     if ((unit==='loyersA2' || unit==='a2-l18') && [4,7,8,16].includes(id)) {
       return <Comparaisons {...atelier} trajet={unit==='a2-l18'}/>
     }
+    if (['chambre','paysages'].includes(unit) && [4,7,8,16].includes(id)) return <ReperesVoyage {...atelier} unit={unit}/>
+    if (['a1-l18','pension'].includes(unit) && [4,7,8,16].includes(id)) return <ReceptionHotel {...atelier} unit={unit}/>
     if (['voiture','autocar'].includes(unit) && [4,7,8,16].includes(id)) return <SurLaRoute {...atelier} unit={unit}/>
     if (['a1-l16','billets'].includes(unit) && [4,7,8,16].includes(id)) return <EnGare {...atelier} unit={unit}/>
     if (['a1-l15','lieuxVille'].includes(unit) && [4,7,8,16].includes(id)) return <ReseauUrbain {...atelier} unit={unit}/>

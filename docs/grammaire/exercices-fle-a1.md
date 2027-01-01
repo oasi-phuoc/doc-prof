@@ -552,10 +552,29 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| Réserver une chambre | Poser une question de lieu au pluriel | Où porte sur le lieu et sont reprend plusieurs objets. | J’écris à mes amis. Tu cherches les cartes postales. Que demandes-tu ?<br>→ J’écris à mes amis. Les cartes postales sont où ? |
-| Choisir une formule de séjour | Demander le lieu ou le moment | Où demande un lieu et quand demande un moment. | Tu veux imprimer les billets. Comment demander le moment ?<br>→ Quand peut-on imprimer les billets ? |
-| Décrire la chambre | Situer un objet par rapport à un autre | La position correspond au repère donné dans la chambre. | Tu vois les cartes postales près du miroir. Où sont ces objets ?<br>→ Les cartes postales sont près du miroir. |
-| Explorer les paysages suisses | Employer près de et au bord de | Le déterminant du lieu détermine du, de la ou des. | Tu promènes le chien • le canal de Sion. Comment préciser le lieu avec « au bord » ?<br>→ Tu promènes le chien au bord du canal de Sion. |
+| Réserver une chambre | Poser une question de lieu au pluriel | Où demande le lieu. Utilisez est pour une chose et sont pour plusieurs. | Votre sac est près du canapé. Vous cherchez « mon sac de voyage ». Quelle est votre question ?<br>→ Où est mon sac de voyage ? |
+| Choisir une formule de séjour | Demander le lieu ou le moment | Où demande un lieu et quand demande un moment. | Le vendredi soir. Comment commencer la question « … le restaurant propose-t-il du poisson » ?<br>→ Quand le restaurant propose-t-il du poisson ? |
+| Décrire la chambre | Situer un objet par rapport à un autre | La position correspond au repère donné dans la chambre. | le fauteuil • la bibliothèque • côté gauche. Comment compléter la phrase « Pour lire, on place le fauteuil … » ?<br>→ Pour lire, on place le fauteuil à gauche de la bibliothèque. |
+| Explorer les paysages suisses | Employer près de et au bord de | Dites « près du glacier », « près de la grotte », « au bord de l’eau » et « au bord des vignes ». | La promenade continue au bord • le Rhône. Comment compléter cette légende ?<br>→ La promenade continue au bord du Rhône. |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| Réserver une chambre | G04 · S’adresser à la réception | Choisissez où est ou où sont selon le nombre de personnes ou de choses que vous cherchez. |
+| Réserver une chambre | G07 · Retrouver ses affaires à l’hôtel | Commencez la question avec où et le verbe être. Vérifiez le singulier et le pluriel. |
+| Réserver une chambre | G08 · Corriger les questions des clients | Le verbe en gras ne va pas avec le sujet. Corrigez-le et recopiez la question complète. |
+| Réserver une chambre | G16 · Demander où se trouve un service | Écrivez le début des questions sans aide. Jouez la conversation entre le client et la réceptionniste. |
+| Choisir une formule de séjour | G04 · Se renseigner sur le séjour | Lisez la réponse. Choisissez où pour un lieu et quand pour un moment. |
+| Choisir une formule de séjour | G07 · Demander le lieu ou le moment | Complétez avec où ou quand. Aidez-vous de la réponse du personnel. |
+| Choisir une formule de séjour | G08 · Vérifier une demande à l’accueil | Le mot en gras ne correspond pas à la réponse. Corrigez le début et recopiez la question. |
+| Choisir une formule de séjour | G16 · Questionner le personnel | Retrouvez le premier mot sans modèle. À deux, posez la question puis donnez le renseignement. |
+| Décrire la chambre | G04 · Observer la chambre de face | Situez l’objet en gras sur le plan. Choisissez les mots qui indiquent sa position. |
+| Décrire la chambre | G07 · Retrouver les objets dans la chambre | Complétez selon le plan. Utilisez à gauche, à droite, sur, sous ou dans. |
+| Décrire la chambre | G08 · Rectifier la description de la chambre | Regardez où se trouve l’objet en gras sur le plan. Corrigez la position et recopiez la phrase. |
+| Décrire la chambre | G16 · Indiquer où se trouve un objet | Observez le plan de face et complétez sans liste. Situez chaque objet en gras par rapport à l’autre. |
+| Explorer les paysages suisses | G04 · Lire les légendes de la promenade | Choisissez la forme à placer après près ou au bord. Regardez l’article du lieu. |
+| Explorer les paysages suisses | G07 · Placer un repère sur le parcours | Complétez avec du, de la, de l’ ou des pour situer chaque point du parcours. |
+| Explorer les paysages suisses | G08 · Relire un itinéraire en Suisse | Corrigez les mots en gras après près ou au bord, puis recopiez la légende entière. |
+| Explorer les paysages suisses | G16 · Présenter les lieux de la balade | Écrivez les mots manquants sans modèle. Lisez ensuite les légendes à votre groupe. |
 
 ### [A1.22 · La météo](exercices-a1-par-sous-theme.md#a122)
 
