@@ -15,6 +15,9 @@ const {theoryFor}=get('../components/generator/fle-selection')
 const {dossierPages}=get('dossier/worksheet')
 const {parcoursCahier,pratiqueModeleA1}=get('grammaire/a1/cahier')
 const parcours=[
+  ['a1-l15','aller-bus',721,[20,16,20,20]],
+  ['itineraire','imperatif-pieton',731,[20,20,20,8]],
+  ['lieuxVille','destination-ville',741,[20,40,16,20]],
   ['a1-l14','obligation-pharmacie',671,[16,20,20,20]],
   ['medicaments','quel-medicament',681,[24,15,18,12]],
   ['soins','inventaire-trousse',691,[16,15,20,16,12]],
@@ -125,4 +128,16 @@ test('A1.17 · ordonnances, inventaire et chute',()=>{
   assert.match(corrige(693,'un pansement','3','1'),/Il manque deux pansements\./)
   assert.match(corrige(695,'une brosse','du dentifrice','complète'),/Il ne manque rien\./)
   assert.match(corrige(703,'Alba','Inès'),/Alba et Inès sont tombées\./)
+})
+
+test('A1.18 · suivre le plan et passer à l’impératif',()=>{
+  const {guider}=get('grammaire/a1/cahier/ville')
+  assert.equal(guider('aller tout droit','ami'),'va tout droit.')
+  assert.equal(guider('tourner au feu','vous'),'tournez au feu.')
+  assert.equal(guider('suivre le trottoir','tu'),'Tu suis le trottoir.')
+  const {Ville}=get('grammaire/a1/cahier/VilleFiche')
+  const corrige=(id,...texte)=>renderToStaticMarkup(createElement(Ville,{id,texte,correction:true}))
+  assert.match(corrige(731,'le pont','la place','la fontaine','à droite'),/La fontaine[.]/)
+  assert.match(corrige(723,'2','5','la piscine'),/Les lignes 2 et 5 vont à la piscine[.]/)
+  assert.match(corrige(743,'la boutique','le marché'),/Je vais au marché[.]/)
 })

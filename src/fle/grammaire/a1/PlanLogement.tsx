@@ -31,8 +31,10 @@ function Piece({id,texte,correction,numero,inverse}:{id:number,texte:string[],co
   if(id===221)return <div className="flg-duo"><Symbole mot={a} numero={String(numero)}/>
     <span>{trait(piece.det)}{correction&&piece.det==='l’'?'':' '}{a}</span></div>
   if(id===222)return <>
-    <div className="flg-plan">{(inverse?[b,a]:[a,b]).map((nom,i)=><Symbole key={i} mot={nom} numero={'AB'[i]}/>)}</div>
-    <div>Je visite {piece.texte}. Plan {trait(inverse?'B':'A')}</div>
+    <div className="flg-plan">{(inverse?[b,a]:[a,b]).map((nom,i)=><Symbole key={i} mot={nom} numero={String(i+1)}/>)}</div>
+    <div className="flg-duo">{[a,b].map((mot,i)=><span key={i}>
+      <b>{'AB'[i]}.</b> Voici {etiquette(mot).texte}. → {trait(inverse!==!!i?'2':'1')}
+    </span>)}</div>
   </>
   if(id===223){
     const avant=b==='1'?plurielDe(a):piece
@@ -44,7 +46,7 @@ function Piece({id,texte,correction,numero,inverse}:{id:number,texte:string[],co
   }
   const autre=etiquette(b)
   const rng=createRng(numero+(inverse?0:132))
-  const autres=shuffle(rng,lieux.filter(l=>l.n===1&&l.mot!==a&&l.mot!==b))
+  const autres=shuffle(rng,lieux.filter(l=>l.n===1&&l.nom!==piece.nom&&l.nom!==autre.nom))
   const plan=shuffle(rng,[a,b,autres[0].mot,autres[1].mot])
   return <>
     <div className="flg-plan">{plan.map((mot,i)=>

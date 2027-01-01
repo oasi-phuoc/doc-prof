@@ -38,7 +38,7 @@ function affiche(id:number,draw:number):Offre[]{
     // Une seule paire par combinaison de deux biens distincts. Les quantités
     // sont des indices de lecture et ne créent pas d’exemples supplémentaires.
     const paires=biens.flatMap(([nom],i)=>biens.slice(i+1).map(([autre])=>[nom,autre]))
-    return shuffle(rng,paires.map(([a,b],i)=>({ref:i+1,texte:[a,i%2?'1':'2',b,i%2?'3':'1']})))
+    return shuffle(rng,paires.map(([a,b],i)=>({ref:i+1,texte:[a,'1',b,'1']})))
   }
   // Chaque bien apparaît une fois au singulier et une fois au pluriel.
   const debut=id===211?0:6

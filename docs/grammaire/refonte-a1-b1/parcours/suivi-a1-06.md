@@ -6,24 +6,24 @@ La leçon technique `fle-a1-l04` propose trois fiches de théorie et douze ateli
 
 | Atelier | Indice et décision attendue | Départ / maximum |
 |---|---|---:|
-| 201 · Suivre le facteur | Le numéro identifie le même envoi. Indiquer A ou B puis reprendre le nom avec le bon article. | 3 / 6 |
-| 202 · Compléter le message | Le premier article est fourni. Répéter un nom déjà présenté avec le, la ou l’. | 5 / 50 |
-| 203 · Rectifier un avis | Comparer les références du dépôt et de la livraison. Réécrire le message pour le même objet ou le nouvel objet. | 3 / 12 |
+| 201 · Suivre la livraison | Relier chaque envoi illustré à la phrase qui reprend son nom. | 2 / 6 |
+| 202 · Lire le message | Le premier article est fourni. Répéter un nom déjà présenté avec le, la ou l’. | 5 / 50 |
+| 203 · Reconnaître le même lieu | Entourer le déterminant qui reprend un lieu déjà présenté. | 3 / 12 |
 | 204 · Laisser un mot | Annoncer ce que l’on a reçu puis dire où on l’a posé. Garder le même nom. | 3 / 50 |
-| 211 · Trier les annonces | Classer chaque groupe sous un, une ou des d’après le nom et le nombre. | 6 / 22 |
-| 212 · Reconstituer la vitrine | Compter les images puis entourer une légende complète parmi trois. | 4 / 22 |
-| 213 · Actualiser les annonces | L’une des deux offres est louée. Revenir au singulier pour écrire ce qui reste. | 4 / 11 |
-| 214 · Dicter une offre | Cacher les lettres, décrire deux offres sur quatre et faire retrouver les deux biens par un partenaire. | 2 / 55 |
+| 211 · Classer les offres | Classer chaque groupe sous un, une ou des d’après le nom et le nombre. | 6 / 22 |
+| 212 · Lire la vitrine | Compter les logements puis choisir la légende au singulier ou au pluriel. | 4 / 22 |
+| 213 · Mettre à jour une annonce | L’une des deux offres est louée. Revenir au singulier pour écrire ce qui reste. | 4 / 11 |
+| 214 · Dicter une offre | Décrire les deux cartes dans une seule phrase avec « Je propose ». | 2 / 55 |
 | 221 · Légender le plan | Écrire l’article de la pièce ou de l’espace numéroté. | 5 / 21 |
-| 222 · Suivre la visite | Retrouver le plan d’après le nombre de pièces dans la phrase. | 4 / 18 |
-| 223 · Comparer deux plans | Une cloison est créée ou retirée. Réécrire ensemble le nom et l’article. | 3 / 18 |
-| 224 · Décrire les travaux | Annoncer les deux pièces à repeindre d’après les croix. Accepter les deux ordres. | 2 / 36 |
+| 222 · Suivre la visite | Associer les deux annonces aux plans numérotés. | 4 / 18 |
+| 223 · Comparer deux plans | Observer une pièce puis deux. Écrire la légende au pluriel. | 3 / 9 |
+| 224 · Prévoir les travaux | Annoncer les deux pièces à repeindre d’après les croix. Accepter les deux ordres. | 2 / 36 |
 
 ## Étendue des tirages
 
-- **Adresse.** Six objets et deux situations par objet pour le contrôle des références. Les 50 messages de reprise comportent 15 repères d’adresse ou de distribution et 35 situations de courrier. Les 50 lieux des mots à rédiger s’appuient sur les mêmes envois. Les modifications de code de suivi ne créent aucune nouvelle entrée.
+- **Adresse.** Six paires d’envois illustrés et douze lieux à reprendre avec un article défini. Les 50 messages de reprise comportent 15 repères d’adresse ou de distribution et 35 situations de courrier. Les 50 lieux des mots à rédiger s’appuient sur les mêmes envois.
 - **Logements.** Onze types d’offres au singulier et au pluriel. Le tri et la lecture de vitrine utilisent cette même série avec un départ décalé. La disparition d’une annonce donne onze cas. La dictée propose les 55 paires possibles de deux biens distincts. Les variations du nombre de biens et de l’ordre des images ne gonflent pas le décompte.
-- **Pièces.** Douze légendes de base et neuf pluriels simples. Les deux comparaisons reprennent les neuf couples dans les deux sens. Les noms composés et les toilettes restent en dehors des transformations. La production combine les neuf pièces intérieures deux par deux, soit 36 choix. Le corrigé montre une réponse possible.
+- **Pièces.** Douze légendes de base et neuf pluriels simples. Les visites opposent les deux nombres. La transformation porte sur les neuf passages au pluriel. Les noms composés et les toilettes restent en dehors des transformations. La production combine les neuf pièces intérieures deux par deux, soit 36 choix. Le corrigé montre une réponse possible.
 - **Archives.** G027 rejoint les envois, G028 les offres, G029 et G030 le plan, G031 les travaux. Les anciennes fiches, leur sélection par identifiant et leurs corrections restent disponibles à la réouverture. Les 66 accès actifs de la leçon, dont sept accès individuels et cinq objectifs en contexte, ont laissé place à 15 entrées. Le relevé distingue 20 archives pour cette leçon.
 
 ## Vérification et suite

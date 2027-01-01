@@ -82,40 +82,40 @@ const buffet:Record<number,Etape>={
   195:['Le buffet à deux','Parlez à une amie. Posez la question avec « tu », puis proposez ce que votre groupe apporte avec « nous ».',2,50,'Réponse possible. Deux répliques suffisent. On écrit « tu apportes » et « nous apportons ».'],
 }
 const adresse:Record<number,Etape>={
-  201:['Suivre le facteur','Retrouvez le même envoi. Écrivez A ou B. Complétez avec « le », « la » ou « l’ ».',3,6,'Le numéro de suivi reste le même. On reprend le nom avec « le », « la » ou « l’ ».'],
-  202:['Compléter le message','Le même nom revient. Complétez avec « le », « la » ou « l’ ».',5,50,'Le nom est déjà connu. Devant une voyelle, « le » et « la » deviennent « l’ ».'],
-  203:['Rectifier un avis','Même numéro, même objet. Deux numéros différents, deux objets. Corrigez l’article du groupe en gras et réécrivez l’avis.',3,12,'Un nouvel objet demande « un » ou « une ». Pour reprendre le premier objet, utilisez « le », « la » ou « l’ ».'],
-  204:['Laisser un mot','Dites ce que vous avez reçu. Répétez le nom pour dire où se trouve l’objet.',3,50,'Réponse possible. Vérifiez le premier article, la reprise du même nom et le lieu. Acceptez une autre formulation qui garde ces trois éléments.'],
+  201:['Suivre la livraison','Reliez chaque objet à la bonne suite.',2,6,'Après « un » ou « une », retrouvez le même objet avec « le », « la » ou « l’ ».'],
+  202:['Lire le message','Ajoutez « le », « la » ou « l’ » devant le nom déjà présenté.',5,50,'Le nom est déjà connu. Devant une voyelle, « le » et « la » deviennent « l’ ».'],
+  203:['Reconnaître le même lieu','Entourez l’article qui reprend le même lieu dans la deuxième phrase.',3,12,'Le lieu est déjà connu. Utilisez « le » ou « la » pour le reprendre.'],
+  204:['Laisser un mot','Présentez l’objet reçu. Répétez son nom pour dire où il est.',3,50,'Réponse possible. Vérifiez le premier article, la reprise du même nom et le lieu. Acceptez une autre formulation qui garde ces trois éléments.'],
 }
 const logements:Record<number,Etape>={
-  211:['Trier les annonces','Cochez la colonne de l’article qui présente chaque offre.',6,22,'Avec une seule offre, utilisez « un » ou « une ». Avec plusieurs offres, choisissez « des ».'],
-  212:['Reconstituer la vitrine','Comptez les logements disponibles et entourez le groupe qui convient.',4,22,'Une image représente une offre. Comptez les offres et restez attentif au genre du nom.'],
-  213:['Actualiser les annonces','Une offre sur deux est louée. Écrivez le groupe qui reste avec « un » ou « une ».',4,11,'Le nom revient au singulier. Vérifiez son article.'],
-  214:['Dicter une offre','Dictez les deux offres indiquées avec « un », « une » ou « des ». Cachez les lettres de départ. Votre partenaire retrouve les images.',2,55,'Réponse possible. Vérifiez les deux types de biens et leur nombre. Les deux ordres sont acceptés.'],
+  211:['Classer les offres','Classez les offres en cochant la colonne « un », « une » ou « des ».',6,22,'Avec une seule offre, utilisez « un » ou « une ». Avec plusieurs offres, choisissez « des ».'],
+  212:['Lire la vitrine','Comptez les logements et entourez la bonne légende.',4,22,'Une image représente une offre. Comptez les offres et restez attentif au genre du nom.'],
+  213:['Mettre à jour une annonce','Retirez le logement déjà loué. Écrivez ce qui reste avec son article.',4,11,'Le nom revient au singulier. Vérifiez son article.'],
+  214:['Dicter une offre','Décrivez les deux biens à louer. Commencez par « Je propose ».',2,55,'Réponse possible. Vérifiez les deux types de biens et leur nombre. Les deux ordres sont acceptés.'],
 }
 const pieces:Record<number,Etape>={
-  221:['Légender le plan','Complétez chaque légende avec « le », « la », « l’ » ou « les ».',5,21,'Repérez les murs qui séparent les pièces. Pour les toilettes, on dit toujours « les ».'],
-  222:['Suivre la visite','Lisez la phrase. Notez la lettre du plan qui convient.',4,18,'Comptez les espaces séparés. « Les » désigne ici les deux pièces ou les deux espaces.'],
-  223:['Comparer deux plans','Observez les travaux. Écrivez la légende du nouveau plan avec son article.',3,18,'Une pièce peut devenir deux pièces, ou l’inverse. Vérifiez l’article et la fin du nom.'],
-  224:['Décrire les travaux','Nommez les deux pièces marquées d’une croix. Écrivez une phrase avec « Je repeins ».',2,36,'Réponse possible. Gardez les deux pièces marquées et leur article. Acceptez les deux ordres.'],
+  221:['Légender le plan','Ajoutez « le », « la », « l’ » ou « les » à chaque légende.',5,21,'Repérez les murs qui séparent les pièces. Pour les toilettes, on dit toujours « les ».'],
+  222:['Suivre la visite','Reliez chaque annonce à son plan. Écrivez 1 ou 2.',4,18,'Comptez les espaces séparés. « Les » désigne ici les deux pièces ou les deux espaces.'],
+  223:['Comparer deux plans','Mettez la légende au pluriel.',3,9,'Utilisez « les » et ajoutez un « s » au nom de ces pièces.'],
+  224:['Prévoir les travaux','Nommez les pièces marquées d’une croix. Commencez par « Je repeins ».',2,36,'Réponse possible. Gardez les deux pièces marquées et leur article. Acceptez les deux ordres.'],
 }
 const appareils:Record<number,Etape>={
-  231:['Tester les appareils','Lisez l’état de chaque appareil. Entourez la forme la plus précise.',3,14,'En service, je peux. Une panne après utilisation donne « je ne peux plus ». Si l’appareil n’a jamais marché, je ne peux pas.'],
-  232:['Repérer les deux verbes','Soulignez « pouvoir » conjugué. Entourez le verbe à l’infinitif.',5,50,'Le premier verbe change avec le sujet. Le deuxième verbe reste à l’infinitif.'],
-  233:['Comparer avant et après','La situation a changé. Réécrivez la phrase avec « ne … plus ».',3,50,'Placez « ne » avant « peux » et « plus » après. Gardez l’action à l’infinitif.'],
+  231:['Tester les appareils','Entourez la possibilité qui convient.',3,14,'Quand l’appareil fonctionne, je peux l’utiliser. En cas de panne, je ne peux pas l’utiliser.'],
+  232:['Repérer deux verbes','Soulignez « pouvoir » conjugué. Entourez le verbe à l’infinitif.',5,50,'Le premier verbe change avec le sujet. Le deuxième verbe reste à l’infinitif.'],
+  233:['Comparer avant et après','Réécrivez la phrase avec « ne … plus » après la panne.',3,50,'Placez « ne » avant « peux » et « plus » après. Gardez l’action à l’infinitif.'],
   234:['Demander de l’aide','Lisez le message de panne. Posez une question avec « Vous pouvez » et l’aide indiquée.',3,50,'Réponse possible. Vérifiez le sujet « vous », la forme « pouvez » et l’action à l’infinitif. Acceptez aussi une formule de politesse.'],
 }
 const reparateurs:Record<number,Etape>={
-  241:['Lire le planning','Qui est attendu ? Entourez « vient » ou « viennent ».',4,50,'Avec « l’équipe », écrivez « vient » même si elle comprend deux personnes. Avec « deux personnes », écrivez « viennent ».'],
-  242:['Compléter les appels','L’accueil parle à un artisan. Complétez les deux répliques avec « venir » au présent.',3,50,'L’accueil dit « vous venez ». L’artisan parle de lui et dit « je viens ». Le second verbe reste à l’infinitif.'],
-  243:['Expliquer le déplacement','Lisez le travail demandé. Entourez le groupe à l’infinitif qui explique la visite.',3,50,'Vérifiez que le travail annoncé résout le problème. Le nom du métier seul ne donne pas la réponse.'],
-  244:['Prévenir les locataires','Écrivez qui vient, à quelle heure et pour quel travail. Utilisez « venir » suivi d’un infinitif.',3,50,'Réponse possible. Accordez « venir » avec le sujet. Gardez le travail à l’infinitif. L’heure peut aussi commencer la phrase.'],
+  241:['Lire le planning','Entourez « vient » ou « viennent ».',4,50,'Avec « l’équipe », écrivez « vient » même si elle comprend deux personnes. Avec « deux personnes », écrivez « viennent ».'],
+  242:['Compléter l’appel','L’accueil parle à un artisan. Complétez les deux répliques avec « venir » au présent.',3,50,'L’accueil dit « vous venez ». L’artisan parle de lui et dit « je viens ». Le second verbe reste à l’infinitif.'],
+  243:['Préciser le travail','Reliez chaque début de phrase au travail qui convient.',3,50,'Vérifiez que le travail annoncé résout le problème. Le nom du métier seul ne donne pas la réponse.'],
+  244:['Annoncer la visite','Écrivez qui vient, à quelle heure et pour quel travail. Utilisez « venir » suivi d’un infinitif.',3,50,'Réponse possible. Accordez « venir » avec le sujet. Gardez le travail à l’infinitif. L’heure peut aussi commencer la phrase.'],
 }
 const pannes:Record<number,Etape>={
-  251:['Classer les messages','Que faites-vous après le message ? Entourez l’expression qui convient.',3,50,'Pour fixer une visite, je prends rendez-vous. Pour écrire, je prends note. Pour envoyer une image, je prends une photo.'],
-  252:['Compléter la conversation','Passez du concierge au locataire. Complétez avec « prendre » au présent.',3,50,'Le concierge dit « vous prenez ». Une personne répond « je prends ». Pour deux personnes, elle dit « nous prenons ».'],
-  253:['Corriger le journal des appels','Deux personnes font la même démarche. Avec le nouveau sujet, écrivez la suite de la phrase.',3,50,'Je → nous prenons. Tu → vous prenez. Il ou elle → ils ou elles prennent. Gardez la même démarche.'],
-  254:['Confirmer une démarche','Répondez oui au concierge. Reprenez la demande avec « je » ou « nous » selon le rôle indiqué.',3,50,'Réponse possible. « Je prends » pour moi et « nous prenons » pour deux. Acceptez une autre formulation qui garde le bon sujet et la démarche.'],
+  251:['Trier les messages','Reliez chaque demande du concierge à une action.',3,50,'Pour fixer une visite, je prends rendez-vous. Pour écrire, je prends note. Pour envoyer une image, je prends une photo.'],
+  252:['Reprendre la demande','Passez du concierge au locataire. Complétez avec « prendre » au présent.',3,50,'Le concierge dit « vous prenez ». Une personne répond « je prends ». Pour deux personnes, elle dit « nous prenons ».'],
+  253:['Corriger le journal','Remplacez le sujet par celui du groupe. Réécrivez la phrase complète.',3,50,'Je → nous prenons. Tu → vous prenez. Il ou elle → ils ou elles prennent. Gardez la même démarche.'],
+  254:['Confirmer au concierge','Répondez au concierge avec « nous » et « prendre ».',3,50,'Réponse possible. Un groupe répond « nous prenons » et précise ce qu’il fait.'],
 }
 const hall:Record<number,Etape>={
   261:['Reconnaître une consigne','Que demande le concierge aux habitants ? Entourez la consigne A ou B.',3,50,'Avec « vous », on décrit une action. La consigne à l’impératif commence par le verbe.'],

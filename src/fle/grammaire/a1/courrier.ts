@@ -4,7 +4,7 @@ import lexique from '../../dossier/banques.json'
 import {debutAtelier,etape} from './parcours'
 
 // Un avis présente un objet, puis le reprend. Le message à écrire demande
-// d’indiquer le lieu. Les cartes 201 et 203 portent sur des objets livrables.
+// d’indiquer le lieu. Les reprises de lieux ont leur propre série.
 export const supports=[
   ['colis','un','le'],['enveloppe','une','l’'],['lettre','une','la'],
   ['paquet','un','le'],['avis','un','l’'],['carte','une','la'],
@@ -95,10 +95,33 @@ const reperes=[
   ['Mon ami habite dans une commune suisse.','Nous traversons','commune','la'],
   ['Un immeuble se trouve au bout de la rue.','Je vois','immeuble','l’'],
 ]
+const lieux=[
+  ['rue','une','J’habite dans une rue calme.','est courte.'],
+  ['ville','une','On visite une ville au bord du lac.','a deux gares.'],
+  ['village','un','Nous habitons dans un village.','est près de Sion.'],
+  ['quartier','un','Je découvre un quartier de Lausanne.','est près du centre.'],
+  ['maison','une','La factrice arrive devant une maison.','a un portail vert.'],
+  ['hameau','un','Le facteur traverse un hameau.','a six maisons.'],
+  ['place','une','Au bout de la rue, il y a une place.','est très grande.'],
+  ['bureau de poste','un','Je cherche un bureau de poste.','est au coin de la rue.'],
+  ['gare','une','Derrière la poste, il y a une gare.','est petite.'],
+  ['bâtiment','un','Le livreur entre dans un bâtiment.','a dix étages.'],
+  ['commune','une','Lina habite dans une commune du Valais.','a deux écoles.'],
+  ['garage','un','Je vois un garage près du numéro cinq.','est ouvert.'],
+]
+const paires=[
+  ['colis','lettre'],['enveloppe','avis'],['carte','paquet'],
+  ['lettre','avis'],['colis','carte'],['paquet','enveloppe'],
+]
+export const suiteEnvoi:Record<string,string>={
+  colis:'Le colis est lourd.',lettre:'La lettre est pliée.',enveloppe:'L’enveloppe est fermée.',
+  avis:'L’avis est daté.',carte:'La carte est signée.',paquet:'Le paquet est fragile.',
+}
+const choixObjet={label:'Premier envoi',choices:objets.map(o=>o.nom)}
 const champs:Record<number,Field[]>={
-  201:['Lieu de livraison','Numéro de suivi','Autre numéro de suivi'],
+  201:['Lieu de livraison',choixObjet,{...choixObjet,label:'Deuxième envoi'}],
   202:['Première phrase','Début de la deuxième phrase','Nom',{label:'Article de reprise',choices:articles}],
-  203:[{label:'Objet',choices:supports.map(s=>s[0])},{label:'Première livraison',choices:['un','une']},'Première référence','Deuxième référence'],
+  203:[{label:'Lieu',choices:lieux.map(([nom])=>nom)},{label:'Première mention',choices:['un','une']},'Première phrase','Suite après le nom'],
   204:['Objet',{label:'Première mention',choices:['un','une']},{label:'Reprise',choices:articles},'Lieu'],
 }
 export type Avis={ref:number,texte:string[],inverse:boolean,objet?:typeof objets[number]}
@@ -107,19 +130,11 @@ function donnees(id:number,draw:number,start?:number):Avis[]{
   const rng=createRng(19+draw)
   const destinations=shuffle(rng,['à la réception','au premier étage','à l’accueil','à cette adresse','au bureau 12','chez le concierge'])
   const inverse=rng()<.5
-  if(id===201)return shuffle(rng,objets).map((objet,i)=>{
-    const {ref}=ordre.find(r=>r.nom===objet.nom)!
-    return {ref,objet,inverse:inverse===(i%2===1),texte:[destinations[i],'L'+(100+ref),'L'+(200+ref)]}
+  if(id===201)return shuffle(rng,paires).map(([a,b],i)=>{
+    const objet=objets.find(o=>o.nom===a)!
+    return {ref:i+1,objet,inverse:inverse===(i%2===1),texte:[destinations[i],a,b]}
   })
-  if(id===203){
-    // Domaine fermé. Pour chaque envoi, un avis concerne le premier exemplaire
-    // et un autre traite un nouvel exemplaire de la même catégorie.
-    const types=shuffle(rng,supports)
-    return types.concat(types).map(([nom,premier],i)=>{
-      const premierCode='P'+(100+i)
-      return {ref:i+1,texte:[nom,premier,premierCode,(i%2===0)===(i<types.length)?premierCode:'P'+(200+i)],inverse:false}
-    })
-  }
+  if(id===203)return shuffle(rng,lieux).map((texte,i)=>({ref:i+1,texte,inverse:inverse===(i%2===1)}))
   const debut=(start??(id===202?0:debutAtelier('adresse',id)-etape('adresse',201)![2]-etape('adresse',203)![2]))%ordre.length
   return ordre.slice(debut).concat(ordre.slice(0,debut)).map(({ref,nom,verbe,action,lieu,premier,article})=>{
     const texte=id===202 && ref<=reperes.length?reperes[ref-1]:id===202?[verbe+' '+premier+' '+nom+'.',action,nom,article]
@@ -130,15 +145,15 @@ function donnees(id:number,draw:number,start?:number):Avis[]{
 export function pratiqueAvis(id:number,draw:number,n?:number,start?:number){
   const resultat=series('adresse-g'+id,donnees(id,draw,start),n??etape('adresse',id)![2],champs[id],
     r=>r.texte,(r,texte)=>({...r,texte}),1,([a,b,c,d])=>{
-      if(id===201&&b===c)return 'Distinguez les deux numéros de suivi.'
+      if(id===201&&(b===c||!suiteEnvoi[b]||!suiteEnvoi[c]))return 'Choisissez deux envois différents.'
       const mot=id===202?c:a
       const support=supports.find(s=>s[0]===mot)
       if(id===202 && !a.toLowerCase().includes(' '+c.toLowerCase()))return 'Le nom à reprendre doit figurer dans la première phrase.'
       if(support&&id===202&&d!==support[2])return 'Vérifiez l’article de reprise.'
-      if(id===203&&!support)return 'Choisissez un objet de la liste de livraison.'
+      if(id===203&&!support&&(lieux.find(l=>l[0]===a)?.[1]!==b||!c.toLowerCase().includes(b+' '+a)))return 'Présentez le lieu avec son article dans la première phrase.'
       if(support&&(id===203||id===204)&&(support[1]!==b || id===204&&support[2]!==c))return 'Vérifiez le genre et l’élision devant le nom.'
     })
-  resultat.pool.preview=([a,b,c,d],index)=>id===201?resultat.select()[index].objet!.nom+' · '+a
-    :id===203?a+' · '+c+' / '+d:id===204?b+' '+a+' · '+d:a
+  resultat.pool.preview=([a,b,c,d])=>id===201?b+' et '+c+' · '+a
+    :id===203?c+' '+(b==='un'?'Le':'La')+' '+a+' '+d:id===204?b+' '+a+' · '+d:a
   return resultat
 }

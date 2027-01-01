@@ -6,18 +6,18 @@ La leçon `fle-a1-l05` concerne trois situations successives. On explique ce qu�
 
 | Atelier | Ce que l’élève doit regarder ou décider | Départ / maximum |
 |---|---|---:|
-| 231 · Tester les appareils | En service, jamais utilisable ou en panne depuis ce matin. Pour ce dernier cas, choisir la forme la plus précise, « je ne peux plus ». | 3 / 14 |
-| 232 · Repérer les deux verbes | Souligner seulement la forme de « pouvoir » et entourer l’infinitif. | 5 / 50 |
+| 231 · Tester les appareils | Relier la possibilité à l’état de l’appareil en entourant « peux » ou « ne peux pas ». | 3 / 14 |
+| 232 · Repérer deux verbes | Souligner seulement la forme de « pouvoir » et entourer l’infinitif. | 5 / 50 |
 | 233 · Comparer avant et après | Une action était possible, un incident l’empêche maintenant. Imposer « ne … plus » dans la transformation. | 3 / 50 |
 | 234 · Demander de l’aide | Poser une question avec « Vous pouvez » et l’aide indiquée. Accepter une formule de politesse. | 3 / 50 |
 | 241 · Lire le planning | S’appuyer sur le sujet de la phrase. « L’équipe de deux serruriers vient » et « Deux serruriers viennent ». | 4 / 50 |
-| 242 · Compléter les appels | Distinguer la personne qui accueille et celle qui se déplace. L’ordre des deux répliques change. | 3 / 50 |
-| 243 · Expliquer le déplacement | Écarter le travail étranger à l’intervention, par exemple poser un évier pour une lampe cassée. | 3 / 50 |
-| 244 · Prévenir les locataires | Annoncer qui vient, à quelle heure et pour quelle tâche. Garder l’infinitif, accepter les deux positions de l’heure. | 3 / 50 |
-| 251 · Classer les messages | Distinguer les consignes qui demandent de fixer une visite, d’écrire une information ou de montrer une image. | 3 / 50 |
-| 252 · Compléter la conversation | Le concierge vouvoie son interlocuteur. La réponse est au singulier ou au pluriel selon le rôle. | 3 / 50 |
-| 253 · Corriger le journal des appels | Réunir deux locataires pour la même démarche. Changer le sujet et accorder le verbe. | 3 / 50 |
-| 254 · Confirmer une démarche | Répondre au concierge pour soi ou pour deux personnes. Garder l’action précise. | 3 / 50 |
+| 242 · Compléter l’appel | Distinguer la personne qui accueille et celle qui se déplace. L’ordre des deux répliques change. | 3 / 50 |
+| 243 · Préciser le travail | Relier deux interventions et deux actions à l’infinitif en observant le problème et le métier. | 3 / 50 |
+| 244 · Annoncer la visite | Annoncer qui vient, à quelle heure et pour quelle tâche. Garder l’infinitif, accepter les deux positions de l’heure. | 3 / 50 |
+| 251 · Trier les messages | Associer deux demandes à deux actions distinctes, comme fixer une visite ou prendre une photo. | 3 / 50 |
+| 252 · Reprendre la demande | Le concierge vouvoie son interlocuteur. La réponse est au singulier ou au pluriel selon le rôle. | 3 / 50 |
+| 253 · Corriger le journal | Réécrire la phrase entière avec le sujet pluriel indiqué. | 3 / 50 |
+| 254 · Confirmer au concierge | Répondre au nom de deux personnes avec « nous prenons » et la suite adaptée. | 3 / 50 |
 
 ## Provenance et conservation
 

@@ -32,3 +32,12 @@
 .fgc-scene { width:54mm; margin:auto; }
 .fgc-porte { height:16mm; }
 .fgc-croisement { width:39mm; display:block; margin:auto; }
+.fgc-ligne-bus { display:flex; gap:2mm; margin:1mm; align-items:center; }
+.fgc-ligne-bus span { flex:auto; border-top:2px solid currentColor; }
+.fgc-ligne-bus b { text-align:center; border:1px solid currentColor; background:var(--fd-soft); padding:0 1mm; min-width:7mm; }
+.fgc-quai,.fgc-plan { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2mm; }
+.fgc-plan { align-items:center; }
+.fgc-plan > div:first-child { text-align:right; }
+.fgc-plan svg { display:block; width:100%; }
+.fgc-ruelle { width:53mm; display:block; }
+.fgc-boutique { border:1px solid currentColor; text-align:center; border-top:3mm dashed var(--fle-ink); margin-bottom:1.5mm; }

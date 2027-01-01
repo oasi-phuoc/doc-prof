@@ -33,25 +33,26 @@ const champs:Record<number,Field[]>={
   221:[bouton('Nom sur le plan')],
   222:[bouton('Pièce visitée'),bouton('Deuxième choix')],
   223:[bouton('Pièce',doubles.map(l=>l.nom)),bouton('Nombre après travaux',['1','2'])],
-  224:[bouton('Première pièce',lots.map(l=>l.mot)),bouton('Deuxième pièce',lots.map(l=>l.mot))],
+  224:[bouton('Première pièce',lots.map(l=>l.mot)),bouton('Deuxième pièce',lieux.map(l=>l.mot))],
 }
 function visites(id:number,draw:number) {
   const rng=createRng(draw+id)
   if(id===221)return shuffle(rng,legende.map(({mot},i)=>({ref:i+1,texte:[mot]})))
-  if(id===222||id===223){
+  if(id===223)return shuffle(rng,doubles).map(({nom},i)=>({ref:i+1,texte:[nom,'2']}))
+  if(id===222){
     const ordre=shuffle(rng,doubles)
     return ordre.concat(ordre).map(({mot,nom},i)=>{
       const pluriel=(i%2===0)===(i<ordre.length)
-      return {ref:i+1,texte:id===222?pluriel?[mot,nom]:[nom,mot]:[nom,pluriel?'2':'1']}
+      return {ref:i+1,texte:pluriel?[mot,nom]:[nom,mot]}
     })
   }
-  const paires=lots.flatMap((a,i)=>lots.slice(i+1).map(b=>[a.mot,b.mot]))
+  const paires=lots.flatMap((a,i)=>lots.slice(i+1).map(b=>[a.mot,lieux.find(l=>l.nom===b.nom&&l.n===2)?.mot??b.mot]))
   return shuffle(rng,paires.map((texte,i)=>({ref:i+1,texte})))
 }
 export function pratiquePiece(id:number,draw:number,n?:number){
   const resultat=series('a1-l04-g'+id,visites(id,draw),n??etape('a1-l04',id)![2],champs[id],
     r=>r.texte,(r,texte)=>({...r,texte}),1,([a,b])=>{
-      if((id===222||id===224)&&a===b)return 'Choisissez deux parties différentes du plan.'
+      if(a===b||id===224&&etiquette(a)?.nom===etiquette(b)?.nom)return 'Choisissez deux parties différentes du plan.'
       if(id===222 && etiquette(a)?.nom!==etiquette(b)?.nom)return 'Opposez une et deux pièces de même type.'
     })
   resultat.pool.preview=([a,b])=>id===221?a:id===223?a+' → '+b:a+' / '+b

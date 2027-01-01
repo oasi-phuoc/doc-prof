@@ -32,6 +32,7 @@
 .flg-logement[data-atelier="224"] .flg-cellule img { height:13mm; }
 .flg-petit .flg-cellule { height:15mm; }
 .flg-petit .flg-cellule img { width:15mm; height:12mm; }
-.fle-training .flg-paire.flg-choix { grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.5mm; }
-.fle-training .flg-choix > div { padding:1mm; }
-.fle-training .flg-choix .flg-lot img { width:10mm; height:10mm; }
+.flg-envois > div { align-items:center; }
+.fle-training .flg-envois img { display:block; margin:0 auto; width:18mm; height:12mm; object-fit:contain; }
+.flg-lot > div:has(>b) img { opacity:.55; }
+.flg-lot > div:has(>b)::after { content:''; position:absolute; inset:50% 0 auto; border-top:.5mm solid; transform:rotate(-35deg); }

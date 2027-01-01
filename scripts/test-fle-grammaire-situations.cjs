@@ -101,6 +101,7 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
     const menu = fleMenu(activity,{topic:activity.topic, exerciseType:activity.id})
     const archived=({'a1-l02':'G012',parente:'G013'})[unit]
     const parcoursA1={
+    'a1-l15':[721,722,723,724],itineraire:[731,732,733,734],lieuxVille:[741,742,743,744],
     'a1-l14':[671,672,673,674],medicaments:[681,682,683,684],soins:[691,692,693,694,695],blessures:[701,702,703,704],garde:[711,712,713,714],
     'a1-l13':[621,622,623,624],consultation:[631,632,633,634],symptomes:[641,642,643,644],soignants:[651,652,653,654],centres:[661,662,663,664],
     monCorps:[601,602,603,604],monVisage:[611,612,613,614],'a1-l03':[171,172,173,174,175,176,181,182,183,184,185],buffet:[191,192,193,194,195],

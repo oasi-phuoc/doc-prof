@@ -15,4 +15,5 @@
 .fgd-message { border-left:.6mm solid var(--fle-ink); }
 .fle-training .ft-guichet.fgd-depannage .fle-blank { min-width:26mm; }
 .fle-training .fgd-depannage .fle-line { min-height:var(--fle-writing-space,10mm); }
-.fgd-depannage[data-atelier="253"] .fgd-deux { grid-template-columns:34mm minmax(0,1fr); }
+.fgd-depannage .fa-relier { line-height:1.3; }
+.fgd-depannage .fa-relier > div { align-items:center; grid-template-columns:46% 10% 44%; }

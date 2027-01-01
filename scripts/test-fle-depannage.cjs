@@ -72,9 +72,13 @@ for(const [unit,notion,first] of parcours) {
         if(id===232)assert.equal(b.match(/fgd-rond/g).length,quantity)
         if(id===233)assert.equal(b.match(/class="fd-key">Je ne peux plus/g).length,quantity)
         if(id===234)assert.equal(b.match(/class="fd-key">Vous pouvez/g).length,quantity)
+        if(id===243||id===251){
+          assert.equal(a.match(/class="fa-relier"/g).length,quantity)
+          assert.equal(b.match(/class="fd-key">[AB]<\/b>/g).length,quantity*2)
+        }
         if(id===244)assert.doesNotMatch(b,/L’équipe[^<]+viennent/)
-        if(id===253&&quantity===max)for(const form of ['prenons','prenez','prennent'])assert.ok(b.includes('class="fd-key">'+form+' '))
-        if(id===254&&quantity===max)assert.ok(b.includes('Oui, je prends')&&b.includes('Oui, nous prenons'))
+        if(id===253&&quantity===max)for(const form of ['Nous prenons','Vous prenez','Ils prennent','Elles prennent'])assert.ok(b.includes('class="fd-key">'+form+' '))
+        if(id===254&&quantity===max)assert.equal(b.match(/class="fd-key">Oui, nous prenons/g).length,quantity)
       }
       const values=pool.values[1].slice()
       const changed=face({...options,practice:{key:pool.key,ids:[0],edits:{0:{values}}}})

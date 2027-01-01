@@ -21,7 +21,7 @@ const {pieces,pratiquePiece}=get('grammaire/a1/pieces')
 const parcours=[
   ['adresse','adresse-reprise',201,[6,50,12,50]],
   ['logements','offre-logement',211,[22,22,11,55]],
-  ['a1-l04','pieces-plan',221,[21,18,18,36]],
+  ['a1-l04','pieces-plan',221,[21,18,9,36]],
 ]
 for(const [unit,notion,first,counts] of parcours) {
   const activity=fleTypes.find(t=>unitFor(t)===unit)
@@ -82,7 +82,8 @@ for(const [unit,notion,first,counts] of parcours) {
         assert.notEqual(a,b)
         assert.equal(new Set(a.match(/data-case="[^"]+"/g)).size,quantity,id)
         assert.deepEqual(a.match(/data-case="[^"]+"/g),b.match(/data-case="[^"]+"/g))
-        if(id===214)assert.equal(a.match(/class="flg-lot"/g).length,quantity*4)
+        if(id===201)assert.equal(a.match(/<img /g).length,quantity*2)
+        if(id===214)assert.equal(a.match(/class="flg-lot"/g).length,quantity*2)
         if(id===224)assert.equal(a.match(/ ×<\/b>/g).length,quantity*2)
         if(quantity===max&&id===202)assert.match(b,/l’<\/b><\/span>étage/)
         if(quantity===max&&id===221)assert.match(b,/les<\/b><\/span> toilettes/)
@@ -100,7 +101,11 @@ test('A1.6 · images locales, trois opérations de lecture et accords sur le pla
   for(const draw of [0,7,42]){
     assert.ok(pratiqueAvis(201,draw).pool.values.every(([lieu])=>/^(à |au |chez )/.test(lieu)))
     const refs=pratiqueAvis(203,draw).pool.values
-    assert.equal(refs.filter(([, ,a,b])=>a===b).length,6)
+    assert.equal(new Set(refs.map(v=>v[0])).size,12)
+    for(const [nom,article,phrase] of refs)assert.ok(phrase.includes(article+' '+nom))
+    for(const [,a,b] of pratiqueAvis(201,draw).pool.values)assert.notEqual(a,b)
+    assert.ok(pratiquePiece(223,draw).pool.values.every(v=>v[1]==='2'))
+    assert.ok(pratiquePiece(224,draw).pool.values.some(v=>v[1]==='chambres'))
     assert.equal(new Set(pratiqueAvis(204,draw).pool.values.map(v=>v[3])).size,50)
     assert.ok(pratiqueAvis(201,draw).pool.check(['ici','A','A']))
     assert.ok(pratiqueAvis(202,draw).pool.check(['Il y a une lettre.','Je vois','enveloppe','l’']))
