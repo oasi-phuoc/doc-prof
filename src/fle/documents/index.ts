@@ -78,6 +78,7 @@ import { hotels } from './lectures/a1-l18'
 import { pension } from './lectures/pension'
 import { chambre } from './lectures/chambre'
 import { paysages } from './lectures/paysages'
+import { meteo } from './lectures/meteo'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -215,6 +216,7 @@ const supplements:Record<string,Support[]> = {
   pension,
   chambre,
   paysages,
+  meteo,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)

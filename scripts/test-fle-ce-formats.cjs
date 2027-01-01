@@ -73,8 +73,10 @@ const firstIndex = {
   pension:38,
   chambre:38,
   paysages:38,
+  meteo:38,
 }
 const topics = {
+  meteo:/pluie|pleuv|pleut|neig|vent|froid|givre|gel|grêl|nuage|orage|averse|chaleur|soleil|temps|couvert|température|degrés|chaud|météo|brouillard|tonnerre/iu,
   paysages:/lac|montagne|rivière|glac|sentier|chemin|forêt|bois|paysage|vallée|colline|cascade|étang|marais|prairie|sommet|ruisseau|vignes|Rhin|pâturage/iu,
   chambre:/chambre|dortoir|lit|fauteuil|bureau|lampe|oreiller|tiroir|miroir|armoire|couverture|rideau|matelas|table de nuit/iu,
   pension:/demi-pension|pension|formule|repas|restaura|déjeuner|cuisine|buffet|pique-nique|terrasse|menu|manger/iu,
