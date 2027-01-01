@@ -26,7 +26,11 @@ export const schoolCommunication = resource(() => import('../vie-scolaire/commun
 export const fleGrammar = resource(() => import('../fle/grammaire/banks.ts?complete') as Promise<typeof import('../fle/grammaire/banks')>)
 export const fleWritten = resource(() => import('../fle/ecrits.ts?complete') as Promise<typeof import('../fle/ecrits')>)
 export const fleAssignments = resource(() => import('../fle/documents/sujets.ts?complete') as Promise<typeof import('../fle/documents/sujets')>)
-export const fleReadings = resource(() => import('../fle/documents/lectures/catalogue.ts?complete') as Promise<typeof import('../fle/documents/lectures/catalogue')>)
+export const fleReadings = {
+  'fle-a1': resource(() => import('../fle/documents/lectures/catalogue-a1')),
+  'fle-a2': resource(() => import('../fle/documents/lectures/catalogue-a2')),
+  'fle-b1': resource(() => import('../fle/documents/lectures/catalogue-b1')),
+}
 export const fleListening = resource(() => import('../fle/co/banque.ts?complete') as Promise<typeof import('../fle/co/banque')>)
 export const logistics = resource(() => import('../logistique/approved-banks.ts?complete') as Promise<typeof import('../logistique/approved-banks')>)
 export const vocabulary = resource(() => import('../francais/vocab-registry.ts?complete') as Promise<typeof import('../francais/vocab-registry')>)
@@ -38,7 +42,7 @@ export const soutien = resource(() => import('../francais/soutien/phrases-data.t
 export function banksFor(domain: Domain): { prepare(): Promise<void>; ready(): boolean }[] {
   if (typeof window === 'undefined' || !import.meta.env.PROD) return []
   switch (domain) {
-    case 'fle-a1': case 'fle-a2': case 'fle-b1': return [grammar, tcf, schoolCommunication, fleGrammar, fleWritten, fleAssignments, fleReadings, fleListening]
+    case 'fle-a1': case 'fle-a2': case 'fle-b1': return [grammar, tcf, schoolCommunication, fleGrammar, fleWritten, fleAssignments, fleReadings[domain], fleListening]
     case 'grammaire': return [grammar, tcf]
     case 'vie-scolaire': return [grammar, tcf, schoolCommunication]
     case 'français': return [grammar, tcf, vocabulary]

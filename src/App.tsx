@@ -22,7 +22,7 @@ import { LoadingScreen } from '@/components/LoadingScreen'
 const ClassroomClient = lazy(() => import('@/interactive/InteractiveApp'))
 // An interactive worksheet can combine several domains.
 const InteractiveApp = lazy(() => Promise.all([
-  import('@/interactive/InteractiveApp'), prepareDomains(['soutien-fr', 'français', 'logistique-eva', 'acm', 'fle-a1']),
+  import('@/interactive/InteractiveApp'), prepareDomains(['soutien-fr', 'français', 'logistique-eva', 'acm', 'fle-a1', 'fle-a2', 'fle-b1']),
 ]).then(([module]) => module))
 
 const FigaroPage = lazy(() => import('@/interactive/figaro/FigaroPage'))

@@ -1,6 +1,13 @@
 import type { TcfQuestionQcmTexte } from '@/tcf/types'
 import type { Layout, Reading } from '..'
 
+// Les identifiants des sous-thèmes sont aussi ceux des anciennes fiches.
+export function readingLevel(unit:string) {
+  if (unit.startsWith('fle-b1-')) return 'fle-b1'
+  if (unit.startsWith('a2-') || unit.endsWith('A2') || unit.startsWith('fle-a2-')) return 'fle-a2'
+  return 'fle-a1'
+}
+
 type Format =
   | ['dialogue' | 'situation' | 'advert', dessin: string, description: string]
   | ['mail' | 'sent', de: string, à: string]

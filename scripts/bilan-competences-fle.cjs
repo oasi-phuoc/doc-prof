@@ -11,6 +11,7 @@ const { fleMenu } = get('activity-menu')
 const { defaultPage } = load(root + '/src/math/catalog')
 const { comprehensionPicks } = load(root + '/src/components/generator/fle-selection')
 const { labels, writtenChoices, dedicatedReplies } = get('documents')
+const { readingLevel } = get('documents/lectures/support')
 const { chapter } = get('dossier/parcours')
 const { lessonB1 } = get('b1/programme')
 const { documentsFor, listeningOrder } = get('co/media')
@@ -55,6 +56,7 @@ for (const type of fleTypes) {
   if (units.has(unit)) continue
   units.add(unit)
   const level = type.lesson === 'B1' ? 'B1' : type.lesson.level
+  assert.equal(readingLevel(unit), 'fle-' + level.toLowerCase(), unit)
   const picks = skill => comprehensionPicks(menu, block, skill)
   const read = writtenChoices(unit, 'CE'), write = writtenChoices(unit, 'PE')
   // Communication B1 propose aussi des activités transversales sans numéro de piste.

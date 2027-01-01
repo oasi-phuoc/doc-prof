@@ -168,6 +168,8 @@ try {
   assert.ok(scripts.slice(beforeFle).some(path => path.includes('/communication-')))
   for (const bank of ['registry','ecrits','banks','catalogue','sujets','banque'])
     assert.ok(scripts.some(path => path.includes('/'+bank+'-')), bank)
+  assert.ok(scripts.some(path => path.includes('/catalogue-a1-')))
+  assert.ok(!scripts.some(path => /\/catalogue-(a2|b1)-/.test(path)))
   const before = scripts.length
   await select('Algèbre')
   await select('FLE A1')
@@ -175,7 +177,12 @@ try {
   assert.deepEqual(scripts.slice(before).filter(path=>/\/(registry|ecrits|loader|phrases-data|approved-banks|vocab-registry|catalogue|sujets|banque)-/.test(path)),[])
   console.log('Chargement à la demande et réutilisation des banques validés')
 
-  for (const label of ['FLE A2', 'FLE B1', 'Géométrie', 'Grilles de cartes', 'Logique', 'Alicia',
+  await select('FLE A2')
+  assert.ok(scripts.some(path => path.includes('/catalogue-a2-')))
+  assert.ok(!scripts.some(path => path.includes('/catalogue-b1-')))
+  await select('FLE B1')
+  assert.ok(scripts.some(path => path.includes('/catalogue-b1-')))
+  for (const label of ['Géométrie', 'Grilles de cartes', 'Logique', 'Alicia',
     'Logistique CFC', 'Logistique Évaluation', 'Logistique PQ', 'TCF CFR', 'TCF B1', 'TCM CSC', 'TCM CFR', 'TPF', 'TPM']) {
     await select(label)
   }
@@ -192,14 +199,29 @@ try {
     recipe: {version:1, seed:42, institutional:{}, evalMode:false, pointsPerQuestion:1, libreMode:false, libreSnapshot:null,
       pages:[{domain:'fle-a1', topic:'sante-corps', exerciseType:'sante-corps-co-a1',
         count:2, columns:1, difficulty:'facile', santeListeningTrack:'phrases'}]} }
-  await library.route('**/__test_api/fiches', route => route.fulfill({json:{fiches:[example]}}))
+  const mixed = { ...example, id:'2', name:'Lectures A1 et A2', domains:['fle-a1','fle-a2'],
+    recipe:{...example.recipe, pages:[
+      {domain:'fle-a1',topic:'fle-a1-l01',exerciseType:'fle-a1-l01-salutations-lexique',
+        difficulty:'moyen', count:1, columns:1, fleDossier:{part:'CE',scenario:22,group:1,step:{part:'CE',index:0,count:1}}},
+      {domain:'fle-a2',topic:'fle-a2-l01',exerciseType:'fle-a2-l01-a2-l01Words',
+        difficulty:'moyen', count:1, columns:1, fleDossier:{part:'CE',scenario:43,group:2,step:{part:'CE',index:0,count:1}}},
+    ]} }
+  await library.route('**/__test_api/fiches', route => route.fulfill({json:{fiches:[example, mixed]}}))
   await library.goto(url+'/fiches')
   const row = library.locator('.fiches-row').filter({hasText:example.name})
   await row.waitFor()
   assert.ok(!traffic.some(src => /\/(registry|ecrits|catalogue|sujets|banque)-/.test(src)))
   await row.getByRole('button',{name:'Ouvrir',exact:true}).click()
   await generatorButton(library,'Domaine').filter({hasText:'FLE A1'}).waitFor({timeout:60000})
-  assert.ok(traffic.some(src => src.includes('/catalogue-')))
+  assert.ok(traffic.some(src => src.includes('/catalogue-a1-')))
+  assert.ok(!traffic.some(src => src.includes('/catalogue-a2-')))
+  await library.goto(url+'/fiches')
+  await library.locator('.fiches-row').filter({hasText:mixed.name}).getByRole('button',{name:'Ouvrir',exact:true}).click()
+  const sheets = library.locator('.worksheet-sheet')
+  await sheets.filter({hasText:'Le pain de la pause'}).first().waitFor({timeout:60000})
+  await sheets.filter({hasText:'Le coût des escaliers'}).first().waitFor({state:'attached'})
+  assert.ok(traffic.some(src => src.includes('/catalogue-a2-')))
+  assert.ok(!traffic.some(src => src.includes('/catalogue-b1-')))
   assert.deepEqual(errors,[])
   console.log('Chargement différé des fiches de la bibliothèque validé')
   await library.close()
