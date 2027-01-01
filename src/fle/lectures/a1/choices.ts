@@ -1,5 +1,6 @@
 import { coiffuresLecture } from '../../comprehension/coiffures'
-import { flePicture } from '../../vocabulaire/dessins'
+import archives from '../../vocabulaire/archives-famille.json'
+import { flePicture, illustratedCard } from '../../vocabulaire/dessins'
 import { courses } from '@/grammaire/theory/fle/course'
 import { wordBank, unitTitles } from '../../dossier/parcours'
 import type { Choice } from '../../comprehension/questions'
@@ -19,6 +20,8 @@ function picture(word:string) {
       ['un agenda','/lib/images/grammaire/fle/parcours/a2-mot-agenda.webp'],
       ['un portefeuille','/lib/images/grammaire/fle/parcours/a2-mot-portefeuille.webp'],
       ['un dossier','/lib/images/grammaire/fle/parcours/a2-mot-dossier.webp'],
+      ['un bisou','/lib/images/grammaire/fle/vocabulaire/bisou.webp'],
+      ['un livreur',flePicture('/lib/images/vocabulaire/metiers/livreur.webp')],
       ['les mariés','/lib/images/grammaire/fle/famille/maries.webp'],
       ['une aide-soignante',flePicture('/lib/images/vocabulaire/metiers/aide-soignante.webp')],
       ['une violoniste',flePicture('/lib/images/vocabulaire/metiers/violoniste.webp')],
@@ -32,6 +35,9 @@ function picture(word:string) {
       ['le piano','/lib/images/vocabulaire/musique/piano.webp'],
       ['le violon','/lib/images/vocabulaire/musique/violon.webp'],
     ])
+    // Les questions de lecture conservent les métiers et les libellés
+    // sans article de la série d’origine, même après le changement de lexique.
+    for (const card of archives.metiers) pictures.set(card.word,illustratedCard(card).image)
     for (const lesson of courses) {
       if (lesson.level !== 'A1') continue
       for (const [unit] of unitTitles('fle-'+lesson.id) ?? []) {
@@ -188,6 +194,8 @@ const routine:Record<string,string> = {
   'une boulangerie':'ville/boulangerie',
   'une épicerie':'ville/épicerie',
   'à l’hôpital':'ville/hopital',
+  'au foyer':'/lib/images/grammaire/fle/vocabulaire/foyer',
+  'à l’hôtel':'/lib/images/grammaire/fle/parcours/a2-mot-hotel',
   'chez elle':'maison/maison',
   'sur le bateau':'transports/bateau',
   'd’un bateau':'transports/bateau',

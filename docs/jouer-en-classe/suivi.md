@@ -472,3 +472,10 @@ Le test `tests/interactive/figaro-library-browser.mjs` simule la réponse du ser
 - Le [relevé interactif hors ligne](figaro/Essai-en-classe.html) et les [quatre pages A4 vierges](figaro/Essai-en-classe.pdf) séparent cinq essais enseignants, cinq essais apprenants, deux séries de vingt mesures et les contrôles matériels. La feuille distingue les réussites autonomes, l’apprentissage après correction et les résultats du combat.
 - Chromium vérifie le format A4 à vide et après saisie, le seuil strict de 60 secondes, le calcul de la 19ᵉ valeur, les relevés manquants et le refus d’un contrôle. La grille fonctionne à 360 px sans requête externe et ne modifie jamais le statut du pilote. Rejouer `node tests/interactive/figaro-observation-browser.mjs`.
 - **Décision en attente.** Les essais automatiques ne remplacent ni les personnes, ni le matériel de classe, ni une restauration sur le service de test. Laisser les deux accès du générateur désactivés jusqu’à la recette de terrain.
+
+### Synchronisation du FLE · lots 01, 03 et 12
+
+- Le menu de préparation et le contrôle des accès de l’API affichent **Le calendrier** en A1.4.1. Le changement de libellé conserve la clé des fiches enregistrées.
+- Les QCM des métiers retrouvent les cartes des anciennes lectures, y compris les noms sans article. Les choix illustrés pour « un bisou », « un livreur », le foyer et l’hôtel restent disponibles dans la fiche. Les 28 tests de `scripts/test-fle-ce-a1.cjs` et `tests/interactive/figaro-sources.test.cjs` passent, dont le contrôle des dessins après permutation des réponses.
+- Après les lectures A2.10 et les écoutes A1.20, `node scripts/figaro-fle-formats.cjs --csv` recense 36 694 supports dans 155 sous-thèmes, dont 23 964 pour le quiz et 12 730 pour les ateliers. Sur 3 565 lignes, 327 associations de format et de sous-thème restent sans support. Les 8 910 chemins de médias contrôlés existent et aucune entrée ne présente d’erreur de structure. Ce contrôle ne mesure ni la pertinence des questions ni la qualité du son.
+- L’ouverture au public reste suspendue aux essais du lot 12.
