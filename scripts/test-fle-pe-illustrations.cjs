@@ -44,7 +44,7 @@ const { extraWriting, writtenChoices, dedicatedReplies } = get('documents')
 const { initiatives } = get('documents/initiatives')
 const { writtenPractice } = get('scenarios/production-practice')
 const expressions = new Set()
-for (const [unit, start] of Object.entries({ 'a1-l11': 41, boissons: 41, marche: 40, 'a1-l12': 40, viennoiseries: 40, patisseries: 40, recette: 41, monCorps: 40, monVisage: 40, 'a1-l13': 40, consultation: 40, symptomes: 40, soignants: 40, centres: 40, 'a1-l14': 40, medicaments: 40, soins: 40, blessures: 40, garde: 40, 'a1-l15': 40, itineraire: 40, lieuxVille: 40, 'a1-l16': 40, billets: 40, voiture: 40, autocar: 40, 'a1-l17': 40, bagages: 40, formalites: 40, 'a1-l18': 40, pension: 40, chambre: 40, paysages: 40, 'a1-l19': 40, meteo: 40 })) {
+for (const [unit, start] of Object.entries({ 'a1-l11': 41, boissons: 41, marche: 40, 'a1-l12': 40, viennoiseries: 40, patisseries: 40, recette: 41, monCorps: 40, monVisage: 40, 'a1-l13': 40, consultation: 40, symptomes: 40, soignants: 40, centres: 40, 'a1-l14': 40, medicaments: 40, soins: 40, blessures: 40, garde: 40, 'a1-l15': 40, itineraire: 40, lieuxVille: 40, 'a1-l16': 40, billets: 40, voiture: 40, autocar: 40, 'a1-l17': 40, bagages: 40, formalites: 40, 'a1-l18': 40, pension: 40, chambre: 40, paysages: 40, 'a1-l19': 40, meteo: 40, 'a1-l20': 40, musees: 40, lieuxCulturels: 40, artistes: 40 })) {
   test('Situation illustrée et conservation des anciens indices · ' + unit, () => {
     const choices = writtenChoices(unit, 'PE')
     const replies = dedicatedReplies(unit)
