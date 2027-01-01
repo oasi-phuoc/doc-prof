@@ -3,9 +3,11 @@ import { series } from '../../../comprehension/practice'
 import type { Notion } from '../../../theorie/model'
 import type { Etape } from '../parcours'
 import type { Lecon } from './modele'
+import { cabinet, sante } from './cabinet'
+import { centres } from './centres'
 import { corps } from './corps'
 
-const lecons:Record<string,Lecon>={...corps}
+const lecons:Record<string,Lecon>={...corps,...cabinet,...sante,...centres}
 export const notionsCahier:Record<string,Notion[]>={}
 export const parcoursCahier:Record<string,Record<number,Etape>>={}
 for(const [unit,{notion,exercices}] of Object.entries(lecons)){

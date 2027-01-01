@@ -15,6 +15,11 @@ const {theoryFor}=get('../components/generator/fle-selection')
 const {dossierPages}=get('dossier/worksheet')
 const {parcoursCahier,pratiqueModeleA1}=get('grammaire/a1/cahier')
 const parcours=[
+  ['a1-l13','localiser-douleur',621,[20,15,14,30]],
+  ['consultation','proposer-rendez-vous',631,[12,20,14,12]],
+  ['symptomes','sensations',641,[16,12,14,16]],
+  ['soignants','chez-soignant',651,[28,14,14,15]],
+  ['centres','service-soins',661,[32,16,16,20]],
   ['monCorps','nombre-corps',601,[16,42,8,32]],
   ['monVisage','reprise-visage',611,[6,42,4,6]],
 ]
@@ -90,4 +95,15 @@ test('A1.15 · les bras, les épaules et les yeux',()=>{
   const pair=renderToStaticMarkup(createElement(Corps,{id:613,texte:['œil'],correction:true}))
   assert.match(pair,/L’œil\./)
   assert.match(pair,/Les yeux\./)
+})
+
+test('A1.16 · le cabinet, le service et les accords',()=>{
+  const {destination,pluriel}=get('grammaire/a1/cahier/cabinet')
+  assert.equal(destination(pluriel('le genou')),'aux genoux')
+  assert.equal(destination('l’épaule'),'à l’épaule')
+  assert.equal(destination('le laboratoire'),'au laboratoire')
+  const corrige=(module,nom,id,texte)=>renderToStaticMarkup(createElement(get('grammaire/a1/cahier/'+module)[nom],{id,texte,correction:true})).replace(/<[^>]+>/g,'')
+  assert.match(corrige('CabinetFiche','Cabinet',632,['lundi 4','mercredi 6']),/reporter/)
+  assert.match(corrige('SanteFiche','Sante',643,['Nous','en hiver']),/Nous sommes enrhumées en hiver/)
+  assert.match(corrige('CentresFiche','Centres',664,['l’accueil','le laboratoire','deuxième étage','en haut']),/On se retrouve au laboratoire, au deuxième étage/)
 })

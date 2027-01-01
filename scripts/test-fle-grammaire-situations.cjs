@@ -100,7 +100,9 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
     const activity = fleTypes.find(t => unitFor(t) === unit)
     const menu = fleMenu(activity,{topic:activity.topic, exerciseType:activity.id})
     const archived=({'a1-l02':'G012',parente:'G013'})[unit]
-    const parcoursA1={monCorps:[601,602,603,604],monVisage:[611,612,613,614],'a1-l03':[171,172,173,174,175,176,181,182,183,184,185],buffet:[191,192,193,194,195],
+    const parcoursA1={
+    'a1-l13':[621,622,623,624],consultation:[631,632,633,634],symptomes:[641,642,643,644],soignants:[651,652,653,654],centres:[661,662,663,664],
+    monCorps:[601,602,603,604],monVisage:[611,612,613,614],'a1-l03':[171,172,173,174,175,176,181,182,183,184,185],buffet:[191,192,193,194,195],
       adresse:[201,202,203,204],logements:[211,212,213,214],'a1-l04':[221,222,223,224],
       'a1-l05':[231,232,233,234],reparateurs:[241,242,243,244],pannes:[251,252,253,254],
       'a1-l06':[261,262,263,264],qualites:[271,272,273,274],voisinage:[281,282,283,284,285,286],animaux:[291,292,293,294],vieClasse:[301,302,303,304],
@@ -924,7 +926,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,529)
+  assert.equal(count,531)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{

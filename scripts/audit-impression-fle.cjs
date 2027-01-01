@@ -385,7 +385,7 @@ async function main() {
         body: '<!doctype html><html lang="fr"><meta charset="utf-8"><style>' + style +
           '</style><body><main id="root"><div class="sheet-stage print-only-sheets"></div></main></body></html>' })
       const file = decodeURIComponent(url.pathname)
-      if (!/^\/(fonts|lib\/images|src\/assets)\//.test(file) || file.includes('..')) return route.abort()
+      if (!/^\/(fonts|lib\/images|src\/assets|assets\/logistique\/pq)\//.test(file) || file.includes('..')) return route.abort()
       const target = path.join(root, file.startsWith('/src/') ? '' : 'public', file)
       return fs.existsSync(target) ? route.fulfill({ path: target }) : route.abort()
     })
