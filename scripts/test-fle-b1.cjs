@@ -232,11 +232,11 @@ test('B1 · 55 banques, un tirage par les deux accès, corrigés et révisions c
       const cases=situationBanks.get(topic.slice(4)+'-'+(index+1)).cases
       const previous=grammarBankFor(id,'B1',bank.revision.replace(/-situations-b1-[12]$/,''))
       assert.ok(previous && previous!==bank,id)
-      if (cases[0].id.startsWith('b1-l04-1/2/')) {
+      if (cases[0].id.includes('/2/')) {
         const legacy=grammarBankFor(id,'B1',previous.revision+'-situations-b1-1')
         assert.ok(legacy && legacy!==previous && legacy!==bank,id)
         const last=legacy.units.at(-1)
-        assert.equal(last.source.partition,'b1-l04-1/1/50')
+        assert.equal(last.source.partition,topic.slice(4)+'-'+(index+1)+'/1/50')
         assert.equal(selectedPracticeBank(bank,[legacy.units[0].id,last.id]),legacy)
         assert.equal(selectedPracticeBank(bank,[bank.units.at(-1).id]),bank)
       }
@@ -298,7 +298,7 @@ test('B1 · le dossier renouvelle chaque règle et les sauts manuels restent pri
     for(const {type,options} of points){
       const first=options.fleDossier
       const next=redrawDossier(first,17,0)
-      const expected=topic==='fle-b1-l04' && type.index===0 ? 2 : 1
+      const expected=['b1-l01-1','b1-l01-2','b1-l04-1'].includes(topic.slice(4)+'-'+(type.index+1)) ? 2 : 1
       assert.equal(first.grammarRevision,expected)
       assert.equal(next.grammarRevision,expected)
       assert.notEqual(first.draw,next.draw)

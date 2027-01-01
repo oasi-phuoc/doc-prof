@@ -1,4 +1,6 @@
 import { makeBank } from '../model'
+import { relatives } from './relatives'
+import { souvenirs } from './souvenirs'
 import { memories } from '../anteriorite'
 import { agreements } from '../accord'
 import { parcours, movement } from './parcours'
@@ -10,6 +12,9 @@ import { report, habit, regret } from './sante'
 import { meal, passive } from './repas'
 import { facts, neutral } from './medias'
 import { nature, concession } from './quartier'
+
+// La leçon et les exercices de la bibliothèque changent de série ensemble.
+export const updatedB1 = new Map([relatives, ...souvenirs].map(bank => [bank.unit, bank]))
 
 export const b1Banks = [
   makeBank(

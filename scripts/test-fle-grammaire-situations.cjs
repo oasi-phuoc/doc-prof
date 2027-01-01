@@ -2865,3 +2865,27 @@ test('Les quatre séries courtes de présentation, métier, repas et sport garde
     }
   }
 })
+
+test('Souvenirs · revenir sur un fait antérieur et situer le complément dans la phrase de l’album',()=>{
+  const {situationBank}=get('grammaire/banks')
+  const [events, album] = ['b1-l01-1','b1-l01-2'].map(unit=>{
+    const live=situationBanks.get(unit)
+    assert.equal(live.revision,2)
+    assert.equal(situationBank(unit,1).cases[0].id,unit+'/1/1')
+    return live.cases
+  })
+  const auxiliaries={ai:'avais',as:'avais',a:'avait',avons:'avions',avez:'aviez',ont:'avaient',est:'était',sont:'étaient'}
+  for(const c of events){
+    const [aux,part]=c.wrong.split(' ')
+    assert.equal(c.answer,auxiliaries[aux]+' '+part,c.id)
+    assert.equal(c.gap.replace('…',c.wrong),c.source,c.id)
+    assert.match(c.reason,/plus-que-parfait/)
+  }
+  const before=album.filter(c=>c.reason.includes('avant le verbe'))
+  assert.equal(before.length,25)
+  for(const c of before) {
+    const object=c.reason.split('« ')[1].split(' »')[0]
+    assert.ok(c.gap.split('…')[0].toLowerCase().includes(object),c.id)
+  }
+  for(const c of album)assert.equal(c.gap.replace('…','('+c.hint+')'),c.source,c.id)
+})

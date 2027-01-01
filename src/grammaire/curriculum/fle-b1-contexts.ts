@@ -1,8 +1,7 @@
 import { reprises } from '@/fle/grammaire/b1/reprises'
 import { programme } from '@/fle/b1/programme'
 import paths from '@/fle/grammar-paths.json'
-import { b1Banks } from '@/fle/grammaire/b1'
-import { relatives } from '@/fle/grammaire/b1/relatives'
+import { b1Banks, updatedB1 } from '@/fle/grammaire/b1'
 import type { Situation, SituationBank } from '@/fle/grammaire/model'
 import type { GrammarBank, GrammarUnit } from './types'
 
@@ -117,14 +116,13 @@ function practice(typeId: string, kind: GrammarUnit['kind'], c: Situation, posit
 export function contextualB1(bank: GrammarBank): GrammarBank {
   const original = bank.level === 'B1' && activities.get(bank.activityId)
   if (!original) return bank
-  return withStory(bank, original.unit === relatives.unit ? relatives : original)
+  return withStory(bank, updatedB1.get(original.unit) ?? original)
 }
 
-// Les trois exercices sur « dont » partagent le même jeu de données. Une
-// ancienne fiche enregistre la révision ou les identifiants des cas choisis.
+// Une ancienne fiche enregistre la révision ou les identifiants des cas choisis.
 export function archivedB1(bank: GrammarBank): GrammarBank[] {
   const original = bank.level === 'B1' && activities.get(bank.activityId)
-  return original && original.unit === relatives.unit ? [withStory(bank,original)] : []
+  return original && updatedB1.has(original.unit) ? [withStory(bank,original)] : []
 }
 
 function withStory(bank: GrammarBank, story: SituationBank): GrammarBank {

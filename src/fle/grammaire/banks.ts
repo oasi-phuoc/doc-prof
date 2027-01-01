@@ -38,8 +38,7 @@ import { cadeaux } from './a1/cadeaux'
 import { matieres } from './a1/matieres'
 import { meteo } from './a1/meteo'
 import { portraitsPhysiques } from './a1/portraits'
-import { b1Banks } from './b1'
-import { relatives } from './b1/relatives'
+import { b1Banks, updatedB1 } from './b1'
 import { a2Banks, a2Lesson, originalA2 } from './a2'
 import { a1Banks, a1Lesson } from './a1'
 import { descriptionsV3 } from './a1/descriptionsV3'
@@ -66,7 +65,7 @@ const banks = [
 // enregistrée. Seul un nouveau tirage adopte la révision courante.
 const originalBanks = new Map(banks.map(bank => [bank.unit, bank]))
 export const situationBanks = new Map(originalBanks)
-for (const current of [caractere, mois, lieuxCulturels, relatives, etatCivil, visage, saisons, jours, horaires, portraitsPhysiques, meteo, cadeaux, matieres, trouves, teintes, essayage, tenues, carte, boissons, marche, recette, sandwichs, viennoiseries, patisseries, soignants, centres, vol, formalites, valises, pratiqueSportive, ...consignes, ...ordres, ...depannage, ...adresses, ...bureau, ...attitudes, ...ecole, ...travailScolaire, ...tempsEtRepas, ...matinees, ...invitationsEtBuffet, reperes, gestes, ...cabinet, ...pharmacie, ...temoignages, ...busEtVille, ...trains, ...covoiturage, ...sejourHotel, ...positionsHotel, ...affiches, artistes, ...a2Banks]) situationBanks.set(current.unit,current)
+for (const current of [caractere, mois, lieuxCulturels, ...updatedB1.values(), etatCivil, visage, saisons, jours, horaires, portraitsPhysiques, meteo, cadeaux, matieres, trouves, teintes, essayage, tenues, carte, boissons, marche, recette, sandwichs, viennoiseries, patisseries, soignants, centres, vol, formalites, valises, pratiqueSportive, ...consignes, ...ordres, ...depannage, ...adresses, ...bureau, ...attitudes, ...ecole, ...travailScolaire, ...tempsEtRepas, ...matinees, ...invitationsEtBuffet, reperes, gestes, ...cabinet, ...pharmacie, ...temoignages, ...busEtVille, ...trains, ...covoiturage, ...sejourHotel, ...positionsHotel, ...affiches, artistes, ...a2Banks]) situationBanks.set(current.unit,current)
 
 // Les fiches mémorisent des positions, jamais migrées entre deux banques.
 const secondBanks = new Map(situationBanks)
