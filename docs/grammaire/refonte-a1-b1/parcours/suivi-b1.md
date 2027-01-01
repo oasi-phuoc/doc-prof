@@ -2,7 +2,7 @@
 
 [Objectifs et supports attendus](b1.md) · [Inventaire des accès](../Acces-grammaire.csv)
 
-Les seize premiers objectifs disposent d’un atelier d’ouverture, d’une série de phrases et d’un corrigé. Ce suivi distingue les vérifications techniques de la validation pédagogique, qui reste à faire.
+Les dix-huit premiers objectifs disposent d’un atelier d’ouverture, d’une série de phrases et d’un corrigé. Ce suivi distingue les vérifications techniques de la validation pédagogique, qui reste à faire.
 
 ## B1.1 · Les souvenirs et les récits
 
@@ -93,12 +93,24 @@ Deux séries de 50 cas remplacent la première révision, qui reste consultable 
 
 **À vérifier.** Tester la lecture des deux créneaux sur la fiche et l’acceptation de plusieurs gestes compatibles avec l’appel. Relire le vocabulaire des routines sur chaque variante et les choix de personnalisation du dossier.
 
+## B1.11 · Les repas et les choix alimentaires
+
+**G186 · `b1-l11-1/2` · `gram-ex-k2-*`.** Comparer les deux menus. Au Café du Port, la boisson porte le prix à 23 francs. À la Terrasse, le repas végétarien à 18 francs respecte le budget de 20 francs. Justifier le choix avec « parce que », puis repartir d’un prix avec « donc ». Les 25 causes et 25 conséquences s’appuient sur des décisions du groupe et du personnel. Les 120 anciens compléments restent consultables en archive.
+
+**À vérifier.** Faire verbaliser les deux calculs. Dans les autres tirages, vérifier que les élèves distinguent le prix de départ et le supplément. Le menu de la leçon et le vocabulaire illustré restent à harmoniser.
+
+## B1.12 · Les inventions et les objets techniques
+
+**G187 · `b1-l12-1/2` · `gram-ex-j6-*`.** Identifier sur le schéma les mouvements et le capteur. Transformer la phrase de détection au présent et laisser « la lampe s’allume » intact. Pour la caméra et la tablette, produire deux légendes en distinguant « filmés » et « affichées ». Les 50 légendes de la banque font varier le genre et le nombre du nouveau sujet. Les 180 anciens compléments restent accessibles en archive.
+
+**À vérifier.** Observer si les trois étapes du schéma suffisent à comprendre le rôle du capteur. Illustrer le lien par câble entre la caméra et la tablette sur le second support. Les deux phrases de la seconde invention figurent déjà dans la consigne.
+
 ## Contrôles et suites
 
 - L’entrée de chaque atelier est dans [la fiche de leçon](../../../../src/fle/b1/LessonPage.tsx). Les supports écrits, les consignes et les réponses sont dans [WorkshopPage](../../../../src/fle/grammaire/b1/WorkshopPage.tsx). La bibliothèque suit la révision des séries et conserve les identifiants historiques.
 - Le premier tirage de la fiche propose une réponse guidée, une transformation avec justification et un réemploi. Jusqu’à 48 réponses guidées peuvent être sélectionnées. Les deux autres cas sont réservés à la transformation et à la production. Chaque atelier a son propre support. G175 a deux variantes.
-- La relecture des 39 formats complémentaires, de leurs explications et des éventuels doublons entre exercices réunis sur un même dossier reste nécessaire. Les activités « Grammaire en contexte » conservent leur banque propre en attendant cette relecture. Vérifier aussi le panneau d’édition sur le poste enseignant et les essais en classe. Aucune validation en classe enregistrée.
-- G186 à G191 restent à contrôler selon le nouveau cahier.
+- La relecture des 44 formats complémentaires, de leurs explications et des éventuels doublons entre exercices réunis sur un même dossier reste nécessaire. Les activités « Grammaire en contexte » conservent leur banque propre en attendant cette relecture. Vérifier aussi le panneau d’édition sur le poste enseignant et les essais en classe. Aucune validation en classe enregistrée.
+- G188 à G191 restent à contrôler selon le nouveau cahier.
 
 ### Contrôles de la première intégration
 
@@ -131,3 +143,7 @@ Les deux tirages courants de ces cinq leçons ont produit 252 pages en couleur e
 ### Contrôles de B1.9 et B1.10 après `ce5833451`
 
 Les 110 tests B1 et situations passent, ainsi que les six fichiers TypeScript modifiés. L’inventaire recense 3 110 accès et 238 archives. Les deux tirages A4 ont produit 96 pages en couleur et en niveaux de gris. Les 408 pages supplémentaires avec 1, 2 et 48 questions, à 0, 25 et 50 px, passent le contrôle de pagination. Les épreuves de la note de Dany et du corrigé du carnet de Sofia ont été relues.
+
+### Contrôles de B1.11 et B1.12 après `a6357dc5e`
+
+Les 112 tests B1 et situations, les six fichiers TypeScript et les 3 110 accès dont 240 archives passent les contrôles. Les tirages couleur et monochrome des menus et du prototype couvrent 76 pages. Les deux fiches d’ouverture ont été relues en niveaux de gris. Les essais à 1, 2 et 48 questions et à 0, 25 et 50 px ont produit 294 pages sans anomalie de pagination.

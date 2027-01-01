@@ -3087,3 +3087,39 @@ test('Pauses · même personne pour les gestes simultanés, regret et possibilit
   assert.match(reuse(regrets[26]).criterion,/non réalisée/)
   assert.match(workshopFor(second,2).possible,/J’aurais dû.+Demain, je ferai/)
 })
+
+test('Menus · cause puis conséquence, deux prix boisson comprise',()=>{
+  const unit='b1-l11-1'
+  const {workshopFor}=get('grammaire/b1/WorkshopPage')
+  const f=workshopFor(unit,2)
+  assert.match(f.cards[0][1],/19 fr.+Boisson 4 fr/)
+  assert.match(f.cards[1][1],/18 fr.+Boisson comprise/)
+  assert.match(f.solution,/23 francs.+parce que.+18 francs/)
+  assert.match(f.possible,/donc.+notre budget.+végétarien/)
+  const meals=situationBanks.get(unit).cases
+  assert.equal(meals.filter(c=>c.answer==='parce que').length,25)
+  assert.equal(meals.filter(c=>c.answer==='donc').length,25)
+  for(const c of meals){
+    assert.equal(c.hint,c.answer==='donc'?'conséquence':'cause')
+    assert.match(c.full,/ parce que |, donc /)
+    assert.ok(c.change.includes(c.hint))
+  }
+})
+
+test('Notice · le capteur, les mouvements et les accords au passif',()=>{
+  const unit='b1-l12-1'
+  const {workshopFor}=get('grammaire/b1/WorkshopPage')
+  const f=workshopFor(unit,2)
+  assert.ok(f.lamp)
+  assert.match(f.solution,/B détecte A. Les mouvements sont détectés par un capteur/)
+  assert.match(f.possible,/essais sont filmés.+images sont affichées/)
+  const cases=situationBanks.get(unit).cases
+  assert.equal(new Set(cases.map(c=>c.reason.match(/(masculin|féminin) (singulier|pluriel)/)[0])).size,4)
+  for(const c of cases){
+    const [subject,object]=c.source.slice(0,-1).split(' '+c.hint+' ')
+    const lower=s=>s[0].toLowerCase()+s.slice(1)
+    assert.equal(lower(c.full),object+' '+c.answer+' par '+lower(subject)+'.')
+    assert.ok(c.answer.startsWith(object.startsWith('les ')?'sont ':'est '))
+    assert.doesNotMatch(c.source,/s’allume/)
+  }
+})

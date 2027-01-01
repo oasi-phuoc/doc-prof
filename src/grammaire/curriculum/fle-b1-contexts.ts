@@ -98,9 +98,11 @@ function practice(typeId: string, kind: GrammarUnit['kind'], c: Situation, posit
           (c.answer.startsWith('alors') ? 'alors' : 'tandis') +
           ' ».'
       } else if (typeId === 'gram-ex-k2-qcm-verbe') {
-        cue = 'Indique ' + c.hint + '. Le mot commence par « ' + c.answer[0] + ' ».'
+        cue = c.id.startsWith('b1-l11-1/2/')
+          ? 'Marquez la ' + c.hint + ' avec un connecteur.'
+          : 'Indique ' + c.hint + '. Le mot commence par « ' + c.answer[0] + ' ».'
       } else if (typeId === 'gram-ex-j6-qcm-verbe') {
-        cue = 'Utilise le passif au présent. ' + c.source
+        cue = c.id.startsWith('b1-l12-1/2/') ? c.source : 'Utilise le passif au présent. ' + c.source
       } else if (typeId === 'gram-ex-j10-qcm-conj') {
         cue = c.id.startsWith('b1-l10-2/2/')
           ? c.cue+' Employez « '+c.hint+' » au conditionnel passé.'
@@ -167,7 +169,7 @@ function withStory(bank: GrammarBank, story: SituationBank): GrammarBank {
       : story.cases.map((c, i) => practice(bank.activityId, kind, c, i))
   // Les trois séries « ce qui / ce que / ce dont » reprenaient les mêmes
   // amorces, avec plusieurs élisions fautives. Les anciens tirages restent lisibles.
-  const workshop = story.revision === 3 || ((/^b1-l(?:0[235-9]|10)-/.test(story.unit) || story.unit === 'b1-l04-2') && story.revision === 2)
+  const workshop = story.revision === 3 || ((/^b1-l(?:0[235-9]|1[0-2])-/.test(story.unit) || story.unit === 'b1-l04-2') && story.revision === 2)
   const replace = story.unit === 'b1-l13-2' || workshop
   const instructions = { ...bank.instructions }
   if (kind === 'transform' && !bank.activityId.includes('-progressive-'))
@@ -200,6 +202,14 @@ function withStory(bank: GrammarBank, story: SituationBank): GrammarBank {
       instructions.choice = 'Choisissez le conditionnel passé de devoir ou pouvoir selon la situation.'
       instructions.gap = 'Complétez le regret ou la possibilité non réalisée au conditionnel passé.'
     }
+    if (kind === 'completion' && story.unit === 'b1-l11-1') {
+      instructions.choice = 'Lisez les deux faits. Choisissez le lien qui explique leur relation.'
+      instructions.gap = 'Reliez les faits avec « parce que » ou « donc ».'
+    }
+    if (kind === 'completion' && story.unit === 'b1-l12-1') {
+      instructions.choice = 'Choisissez le groupe verbal qui convient au nouveau sujet de la notice.'
+      instructions.gap = 'Passez au passif au présent. Accordez le participe avec le nouveau sujet.'
+    }
     if (kind === 'completion' && story.unit === 'b1-l05-1') {
       instructions.choice = 'Choisissez la demande ou la proposition au conditionnel.'
       instructions.gap = 'Faites une demande avec « vous » ou une suggestion avec « on » au conditionnel.'
@@ -231,6 +241,8 @@ function withStory(bank: GrammarBank, story: SituationBank): GrammarBank {
     'b1-l03-2': 'Relier une condition possible au présent à une solution de voyage au futur.',
     'b1-l10-1': 'Réunir deux gestes simultanés de la même personne avec un gérondif.',
     'b1-l10-2': 'Exprimer un regret ou une possibilité non réalisée après une pause.',
+    'b1-l11-1': 'Justifier un choix au restaurant avec parce que ou en déduire une conséquence avec donc.',
+    'b1-l12-1': 'Passer de la phrase active à une légende au passif en conservant le présent et en accordant le participe.',
     'b1-l07-1': 'Opposer le même aspect de deux logements avec alors que ou tandis que.',
     'b1-l05-1': 'Formuler une demande polie ou proposer une solution au conditionnel de pouvoir.',
     'b1-l05-2': 'Remplacer la chose et le destinataire par le, la ou les puis lui ou leur, avant le verbe.',

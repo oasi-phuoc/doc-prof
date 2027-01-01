@@ -3,8 +3,10 @@ type Workshop = {
   support: string
   timeline?: boolean
   roleScene?: boolean
+  example?: string
   cards?: [string,string][]
   plan?: boolean
+  lamp?: boolean
   variant?: Workshop
   images?: readonly [string,string,string][]
   task: string
@@ -133,6 +135,30 @@ const workshops: Record<string,Workshop> = {
     possible: 'J’aurais dû sortir. Demain, je ferai le tour du parc.',
     criterion: 'L’action regrettée n’a pas eu lieu. La décision porte sur la prochaine pause.',
   },
+  'b1-l11-1': {
+    title: 'Choisir un menu pour le groupe',
+    roleScene: true,
+    example: 'Je prends le menu [parce que] le jus est compris. Le café est fermé, [donc] je rentre.',
+    support: 'Menus du jour',
+    cards: [['Café du Port','Plat végétarien 19 fr. Boisson 4 fr.'],['La Terrasse','Curry végétarien 18 fr. Boisson comprise.']],
+    task: '20 francs par personne, boisson incluse. Calculez les totaux. Justifiez le choix avec « parce que ».',
+    solution: 'Port · 23 francs. Je choisis la Terrasse parce que le repas coûte 18 francs.',
+    write: 'Repas végétarien. Conseillez le groupe avec « donc ».',
+    possible: 'Le repas coûte 18 francs, donc il respecte notre budget. Le curry est végétarien.',
+    criterion: 'Le choix respecte les deux critères. Le prix justifie la recommandation.',
+  },
+  'b1-l12-1': {
+    title: 'Légender une lampe automatique',
+    roleScene: true,
+    example: 'Un bouton commande la lampe. La lampe [est commandée] par un bouton.',
+    lamp: true,
+    support: 'Mouvements, capteur et éclairage du prototype',
+    task: 'Notez A ou B. Qui détecte ? Que détecte-t-il ? Passez au passif « Un capteur détecte les mouvements. »',
+    solution: 'B détecte A. Les mouvements sont détectés par un capteur.',
+    write: 'Autre prototype. Une caméra filme les essais. Une tablette affiche les images. Rédigez les deux légendes au passif.',
+    possible: 'Les essais sont filmés par une caméra. Les images sont affichées par une tablette.',
+    criterion: 'Gardez le présent. Accordez les participes avec « essais » et « images ».',
+  },
   'b1-l03-1': {
     title: 'Expliquer le trajet vers Brigue',
     timeline: true,
@@ -198,7 +224,11 @@ export function WorkshopPage({entry,correction}:{entry:Workshop,correction:boole
     Array.from({length:n},(_,i)=><div key={i} className="fle-line"/>)
   return <section className="b1-situation">
     <h3>{entry.title}</h3>
-    {entry.cards ? <div className="b1-docs" role="group" aria-label={entry.support}>
+    {entry.lamp ? <div className="b1-docs" role="group" aria-label={entry.support}>
+      <div><b>A</b> · Mouvements</div><b aria-hidden="true">→</b>
+      <div><b>B</b> · Capteur</div><b aria-hidden="true">→</b>
+      <div>La lampe s’allume<br/>pendant 2 min.</div>
+    </div> : entry.cards ? <div className="b1-docs" role="group" aria-label={entry.support}>
       {entry.cards.map(([label,text])=><div key={label}><b>{label}</b><br/>{text}</div>)}
     </div> : entry.plan ? <div className="b1-plan" role="group" aria-label={entry.support}>
       <div>Musée</div>

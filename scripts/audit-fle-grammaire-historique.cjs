@@ -278,6 +278,8 @@ for(const [unit,id,label,next,why] of [
   ['fle-b1-l09','b1-l09-1/1','Rapporter les paroles du cabinet','b1-l09-1/2','Distinguer une annonce, une question fermée et une consigne. Vérifier le nouvel horaire et les possessifs.'],
   ['fle-b1-l10','b1-l10-1/1','Décrire deux gestes simultanés','b1-l10-1/2','Réunir deux gestes au même moment quand les sujets sont identiques.'],
   ['fle-b1-l10','b1-l10-2/1','Raconter un choix regretté','b1-l10-2/2','Comparer le regret et la possibilité non réalisée dans le carnet de pause.'],
+  ['fle-b1-l11','b1-l11-1/1','Relier des choix au restaurant','b1-l11-1/2','Comparer les menus boisson comprise puis justifier une décision par sa cause ou sa conséquence.'],
+  ['fle-b1-l12','b1-l12-1/1','Décrire des objets au passif','b1-l12-1/2','Annoter le schéma de la lampe, puis passer au passif pour légender la caméra.'],
   ['fle-b1-l04','b1-l04-1/1','Relier deux informations avec dont','b1-l04-1/2','Dans la première version, la réponse était toujours « dont ». Contrôler aussi la suppression de « en » et des possessifs.'],
   ['depotA2','depotA2/1','Premier jour au dépôt','depotA2/2','Comparer les emplacements et les équipements ou signaler la limite d’une autorisation.'],
   ['a2-l24','a2-l24/1','Échanger un horaire','a2-l24/2','Expliquer un changement de planning ou une différence entre deux horaires en une ou deux phrases.'],

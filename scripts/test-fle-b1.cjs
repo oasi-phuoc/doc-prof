@@ -289,7 +289,7 @@ test('B1 · 55 banques, un tirage par les deux accès, corrigés et révisions c
       total+=bank.units.length
     }
   }
-  assert.equal(total,5720-330-250-240-250-360-50-120-180-180-230)
+  assert.equal(total,5720-330-250-240-250-360-50-120-180-180-230-120-180)
   assert.equal(modes,75)
 })
 
@@ -305,7 +305,7 @@ test('B1 · le dossier renouvelle chaque règle et les sauts manuels restent pri
       const next=redrawDossier(first,17,0)
       const point=topic.slice(4)+'-'+(type.index+1)
       const expected=topic==='fle-b1-l01' || point==='b1-l04-1' ? 3
-        : /^b1-l(?:0[2-9]|10)-/.test(point) ? 2 : 1
+        : /^b1-l(?:0[2-9]|1[0-2])-/.test(point) ? 2 : 1
       assert.equal(first.grammarRevision,expected)
       assert.equal(next.grammarRevision,expected)
       assert.notEqual(first.draw,next.draw)

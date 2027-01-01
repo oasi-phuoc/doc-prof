@@ -7,6 +7,8 @@ import { annonces } from './annonces'
 import { reunion } from './reunion'
 import { cabinet } from './cabinet'
 import { pauses } from './pauses'
+import { terrasse } from './terrasse'
+import { prototype } from './prototype'
 import { brigue } from './brigue'
 import { formation } from './formation'
 import { souvenirs } from './souvenirs'
@@ -23,7 +25,7 @@ import { facts, neutral } from './medias'
 import { nature, concession } from './quartier'
 
 // La leçon et les exercices de la bibliothèque changent de série ensemble.
-export const secondB1 = new Map([relatives, ...souvenirs, ...formation, ...brigue, patrimoine, ...reparation, emploi, annonces, reunion, cabinet, ...pauses].map(bank => [bank.unit, bank]))
+export const secondB1 = new Map([relatives, ...souvenirs, ...formation, ...brigue, patrimoine, ...reparation, emploi, annonces, reunion, cabinet, ...pauses, terrasse, prototype].map(bank => [bank.unit, bank]))
 
 // Les nouveaux supports accompagnent les mêmes 50 cas. Les anciens
 // tirages sans ce support gardent leur révision et leurs identifiants.
