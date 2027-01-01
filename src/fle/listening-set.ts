@@ -1,3 +1,4 @@
+import { catalogueScenes } from './co/scenes-sources'
 import { sceneRevisionFor } from './co/scene-revision'
 import { createRng, shuffle } from '@/math/rng'
 import { buildCoAssociationPlaylist } from '@/tcf/co-audio-playlist'
@@ -26,7 +27,7 @@ const originalScenes=[...scenes,...legacy.map(({art,src,label},i)=>({
 }))]
 // Les codes figurent sur des QR déjà imprimés. Les ajouts du catalogue manuel
 // ne changent jamais la permutation des fiches créées à partir d’une graine.
-export const listeningScenes=[...originalScenes,...missionScenes,...otherScenes]
+export const listeningScenes=[...originalScenes,...missionScenes,...otherScenes,...catalogueScenes]
 export type DialogueScene = typeof listeningScenes[number]
 export type SceneRow = {code:number,slot:number} // ordre d’impression A–F, pistes 1–4 puis leurres 5 et 6
 const byCode=new Map(listeningScenes.map(clip=>[clip.code,clip]))
@@ -83,7 +84,7 @@ export function listeningSet(seed=0,unit='salutations',revision:0|1|2=0, rows?:S
 }
 
 export function dialogueTracks(selection:string) {
-  if (/^scenes\.\d{1,3}(-\d{1,3}){3}$/.test(selection)) {
+  if (/^scenes\.\d{1,5}(-\d{1,5}){3}$/.test(selection)) {
     const clips=selection.slice(7).split('-').map(code=>byCode.get(Number(code)))
     if (new Set(clips).size!==4 || !clips.every(Boolean)) return
     return buildCoAssociationPlaylist(clips.map(c=>c!.src))

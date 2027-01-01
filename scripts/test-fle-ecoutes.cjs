@@ -134,6 +134,16 @@ for(const [unit,qr] of Object.entries({
   if(!sceneTopics[unit])assert.deepEqual(listeningSet(111,unit,1),listeningSet(111,unit))
 }
 assert.equal(new Set(listeningScenes.map(s=>s.code)).size,listeningScenes.length)
+const grammaireSources = new Map(['ecoutes-a1-scenes','mobile-a2-scenes'].flatMap(name=>
+  require('../docs/grammaire/implementation/'+name+'.json').sources.map(source=>[source.audio,source])))
+for (const {src,image,label} of require('../src/fle/co/scenes-grammaire.json')) {
+  const source=grammaireSources.get(src)
+  assert.equal(source?.image,image,src)
+  assert.equal(source?.label,label,src)
+}
+// Un QR peut mélanger des codes à un, deux, trois et quatre chiffres.
+const composite=[0,16,327,1200].map(id=>listeningScenes.find(s=>s.code===id).src)
+assert.deepEqual(audioGroup('scenes.0-16-327-1200').tracks.filter(t=>composite.includes(t)),composite.flatMap(t=>[t,t]))
 for(const clip of listeningScenes)for(const file of [clip.src,clip.image])assert.ok(existsSync(root+'/public'+file),file)
 for(const [unit,{focus}] of Object.entries(sceneTopics)){
   const ids=priorityScenes(unit), available=new Set(ids), heard=new Set()
@@ -169,7 +179,7 @@ for(const [unit,{focus}] of Object.entries(sceneTopics)){
 console.log('Tirages thématiques, images, anciens QR et corrigés vérifiés sur',Object.keys(sceneTopics).length,'sous-thèmes.')
 
 // Les nouveaux dialogues thématiques ne doivent pas remplacer le tirage figé en version 1.
-assert.equal(revisedSceneUnits.size,22)
+assert.equal(revisedSceneUnits.size,68)
 for (const unit of revisedSceneUnits) {
   assert.equal(sceneRevisionFor(unit),2)
   for (const draw of [0,1,17,111,375]) {

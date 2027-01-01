@@ -1,3 +1,4 @@
+import { parcoursScenes } from './scenes-catalogue'
 import { localMissions } from '../voix-provisoires'
 
 // Ces codes sont imprimés dans les QR. Ils restent indépendants de l’ordre
@@ -221,6 +222,7 @@ export const missionScenes=scenes.flatMap(([code,id,step,group])=>{
 // Deux dialogues au moins travaillent directement la notion. Les autres
 // permettent de la reconnaître dans des situations voisines.
 export const sceneTopics:Record<string,{focus:number[],related:number[]}>={
+  ...parcoursScenes,
   salutations:{focus:[200,201,202,338,339,340,343,344],related:[19,35,110,113,332]},
   identite:{focus:[324,325,326,341,342],related:[17,19,35,52,113,344,352]},
   nationalites:{focus:[331,332,333,334,335],related:[35,113,321,344,363]},
