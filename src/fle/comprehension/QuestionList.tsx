@@ -107,7 +107,7 @@ export function QuestionPicker({pool,value,change,title,practice,columns}:{
                 : edits?.[i]?.tcf?.enonce ?? edits?.[i]?.prompt ?? pool.questions[i].prompt}
             </span>
           </label>
-          {n>=0 && panel && <button type="button" className="fq-edit" aria-controls={detail?'activity-options-panel':'activity-content'} aria-expanded={active?.id===i}
+          {n>=0 && panel && (!practice || practice.fields.length>0) && <button type="button" className="fq-edit" aria-controls={detail?'activity-options-panel':'activity-content'} aria-expanded={active?.id===i}
             title="Modifier la question et la réponse" aria-label={'Modifier la question '+(n+1)+' et sa réponse'}
             onClick={event=>{
               setEditing({id:i,scope:panel.scope,key:pool.key,button:event.currentTarget})

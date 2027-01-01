@@ -129,8 +129,8 @@ function* grammarExercises(lesson) {
     for (const config of [...selected, ...sessions]) {
       const d = config.fleDossier
       if (d.part !== 'grammaire') continue
-      if (!d.context && !d.origin && !d.etre && !d.step?.verb) assert.equal(d.grammarRevision,situationBanks.get(unit).revision)
-      const ids = d.context ?? d.origin ?? d.etre ?? d.step?.session?.tasks.map(t => t.id).join('-') ?? 'fiche'
+      if (!d.context && !d.origin && !d.etre && !d.step?.verb && !d.familyMode && !d.possessive && !d.accordA1) assert.equal(d.grammarRevision,situationBanks.get(unit).revision)
+      const ids = d.context ?? d.origin ?? d.etre ?? d.familyMode ?? d.possessive ?? d.accordA1 ?? d.step?.session?.tasks.map(t => t.id).join('-') ?? 'fiche'
       yield [unit + '/' + ids, [{...config, fleDossier:{...d, draw:seed}}]]
     }
   }

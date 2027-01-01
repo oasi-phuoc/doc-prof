@@ -20,6 +20,7 @@ import { useContext, useRef, useState, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { ContentFields } from '../comprehension/ContentFields'
 import { QuestionEditorPanel } from '../comprehension/forms'
+import { familyPractice } from '../grammaire/relations'
 import { pronounPractice } from '../grammaire/exercices-pronoms'
 import { treeQuestions } from './tree-reading'
 import { families, ofName } from './tree-families'
@@ -369,9 +370,11 @@ export function Reglages({ lesson, unit, options, update, peer, picker }: {
   if (unit==='salutations' && part==='CO') return <ContentFields>
     <ListeningFields unit={unit} options={{...options,coMode:'scenes'}} update={update}/>
   </ContentFields>
-  if (options.pronoun) {
+  if (options.familyMode || options.pronoun) {
     if (picker) return null
-    const {pool}=pronounPractice(options.pronoun,options.draw,options.practiceQuantity)
+    const {draw,practiceQuantity}=options
+    const {pool}=options.familyMode ? familyPractice(options.familyMode,draw,practiceQuantity)
+      : pronounPractice(options.pronoun!,draw,practiceQuantity)
     return <ContentFields><div className="fd-editor">
       <SelectBox label={options.pronoun==='texte'?'Nombre de textes':'Nombre de questions'} value={String(pool.defaults!.length)}
         onChange={v=>update({...options,practiceQuantity:Number(v),practice:undefined})}>
@@ -417,7 +420,7 @@ export function Reglages({ lesson, unit, options, update, peer, picker }: {
   return <>
     {part==='grammaire' && options.grammarNotion && <SelectBox label="Notion travaillée" value={options.grammarNotion}
       onChange={v=>update({...options,grammarNotion:v as Notion,practice:undefined,grammarOffset:undefined})}>
-      {notionsFor(unit)?.filter(([key])=>key!=='possessifs').map(([key,label])=><option key={key} value={key}>{label}</option>)}
+      {notionsFor(unit)?.filter(([key])=>!['possessifs','temps','prepositions'].includes(key)).map(([key,label])=><option key={key} value={key}>{label}</option>)}
     </SelectBox>}
     {!training && part==='grammaire' && <PracticeSettings unit={unit} quantity={options.practiceQuantity}
       update={practiceQuantity=>update({...options,practiceQuantity,grammarRevision:options.grammarRevision ?? 1})}/>}

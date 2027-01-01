@@ -209,7 +209,57 @@ function Presentation() {
   </>
 }
 
+function Temps() {
+  const rows=[
+    ['Depuis','Situation qui continue','Je suis marié depuis 5 ans.'],
+    ['Il y a','Événement passé','J’ai divorcé il y a 2 ans.'],
+    ['Pendant','Durée d’une situation','J’ai été marié pendant 10 ans.'],
+    ['Dans','Événement futur','Je vais me marier dans 3 mois.'],
+    ['En','Année d’un événement','Je me suis marié en 2020.'],
+  ]
+  return <>
+    <Scene src={scenes.grandparents} alt="Rosa et Jean, les grands-parents de Mila.">
+      <p>– Depuis quand êtes-vous mariés ?</p>
+      <p>– Nous sommes mariés <b>depuis</b> 50 ans.</p>
+      <p>– La fête est <b>dans</b> deux semaines !</p>
+    </Scene>
+    <table className="fg-forms">
+      <thead><tr><th>Indicateur</th><th>Utilisation</th><th>Exemple</th></tr></thead>
+      <tbody>{rows.map(([word,use,example])=><tr key={word}>
+        <th scope="row"><b>{word}</b></th><td>{use}</td><td>{example}</td>
+      </tr>)}</tbody>
+    </table>
+    <Remember>Ma tante habite ici <b>depuis</b> trois ans. Elle habite encore ici.<br/>
+      Mon oncle a habité ici <b>pendant</b> trois ans. Il a déménagé.</Remember>
+  </>
+}
+function Prepositions() {
+  return <>
+    <Scene src={scenes.parents} alt="Nina et Marc, les parents de Mila.">
+      <p>Nina est mariée <b>à</b> Marc.</p>
+      <p>Marc est le père <b>de</b> Mila.</p>
+      <p>Mila est la nièce <b>de</b> Paul.</p>
+    </Scene>
+    <table className="fg-forms">
+      <thead><tr><th>Structure</th><th>Utilisation</th><th>Exemple</th></tr></thead>
+      <tbody>{[
+        ['être marié à','Le mariage','Je suis marié à Sophie.'],
+        ['être fiancé à','Les fiançailles','Paul est fiancé à Marie.'],
+        ['être séparé de','La séparation','Elle est séparée de son mari.'],
+        ['être en couple avec','La relation','Lucas est en couple avec Emma.'],
+        ['être le père de','Le lien de famille','Marc est le père de Paul.'],
+      ].map(([word,use,example])=><tr key={word}>
+        <th scope="row"><b>{word}</b></th><td>{use}</td><td>{example}</td>
+      </tr>)}</tbody>
+    </table>
+    <Remember>Je dis « la tante <b>de</b> Mila » et « la tante <b>d’</b>Ali ».<br/>
+      Avec qui ? En couple <b>avec</b> Ana. Depuis quand ? <b>Depuis</b> six mois.</Remember>
+  </>
+}
+
+
 const lessons = {
+  temps: Temps, prepositions: Prepositions,
   mon: Mon, ton: Ton, son: Son,
   situation: Situation, feminin: Feminin, pluriel: Pluriel,
   possessifs: Possessifs, lien: Lien, presentation: Presentation,

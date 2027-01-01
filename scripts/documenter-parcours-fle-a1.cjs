@@ -21,8 +21,8 @@ const specific = {
   nationalites:['Accorder la nationalité','L’adjectif s’accorde avec la personne ou le groupe.','Il est suisse. Parlez de ses deux sœurs.<br>→ Elles sont suisses.'],
   metiers:['Présenter un métier','Accorder le nom de métier et choisir son article.','Paul est boulanger. Et Léa ?<br>→ Léa est boulangère.'],
   'a1-l02':['Déterminants possessifs','Identifier la personne, puis le genre, le nombre et le premier son du nom.','Je regarde … photos avec … amie.<br>→ Je regarde mes photos avec mon amie.'],
-  etatCivil:['Parler de sa situation familiale','Accorder le verbe et l’adjectif avec la personne décrite.','Ma sœur et moi, nous … (être, marié). Deux femmes parlent.<br>→ Ma sœur et moi, nous sommes mariées.'],
-  parente:['Présenter sa famille élargie','Employer de ou d’ selon le premier son du prénom.','Le frère … Ali est ici.<br>→ Le frère d’Ali est ici.'],
+  etatCivil:['Parler de sa situation familiale et la situer dans le temps','Accorder le verbe et l’adjectif avec la personne décrite. Distinguer la date du mariage et la durée de la vie commune.','Elles se sont mariées … 2019. Elles sont mariées … plusieurs années.<br>→ Elles se sont mariées en 2019. Elles sont mariées depuis plusieurs années.'],
+  parente:['Présenter sa famille élargie','Choisir à, de ou avec selon le lien. Employer d’ devant une voyelle.','Le frère … Ali est marié … Léa. Sa sœur est en couple … Pablo.<br>→ Le frère d’Ali est marié à Léa. Sa sœur est en couple avec Pablo.'],
 }
 const docs = root + '/docs/grammaire/'
 const output = docs + 'exercices-a1-par-sous-theme.md'

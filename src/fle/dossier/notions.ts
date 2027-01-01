@@ -10,17 +10,18 @@ const lessons = {
     ['ton', 'Ton, ta et tes'],
     ['son', 'Son, sa et ses'],
     ['situation', 'Dire sa situation avec « être »'],
+    ['temps', 'Les indicateurs temporels'],
     ['feminin', 'L’accord au féminin'],
     ['pluriel', 'L’accord au pluriel'],
   ],
   parente: [
-    ['possessifs', 'Les pronoms possessifs'],
+    ['prepositions', 'Les prépositions et la famille'],
     ['lien', 'Les liens de famille avec « de » ou « d’ »'],
     ['presentation', 'C’est ou ce sont ?'],
   ],
 } as const satisfies Partial<Record<Intro, readonly (readonly [string,string])[]>>
 
-type Lesson = typeof lessons[keyof typeof lessons][number]
+type Lesson = typeof lessons[keyof typeof lessons][number] | readonly ['possessifs','Les pronoms possessifs']
 export type Notion = Lesson[0]
 
 export function notionsFor(unit: string): readonly Lesson[] | undefined {
@@ -29,9 +30,10 @@ export function notionsFor(unit: string): readonly Lesson[] | undefined {
 
 // Les anciens dossiers et les exercices reprennent la notion visée par
 // la banque de grammaire, même si des fiches préparatoires la précèdent.
-const mainNotions: Partial<Record<Intro, Notion>> = { etatCivil: 'situation', parente: 'possessifs' }
+const mainNotions: Partial<Record<Intro, Notion>> = { etatCivil: 'situation', parente: 'prepositions' }
 
 export function notionFor(unit: string, notion: string | undefined = mainNotions[unit as Intro]) {
+  if (unit==='parente' && notion==='possessifs') return ['possessifs','Les pronoms possessifs'] as const
   const pages = notionsFor(unit)
   return pages?.find(([key]) => key === notion) ?? pages?.[0]
 }

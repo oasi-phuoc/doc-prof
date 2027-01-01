@@ -8,6 +8,18 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  materiel:{
+    4:['Comprendre la demande de matériel','Regardez l’objet et lisez la réponse. Choisissez les mots qui manquent dans la question.'],
+    7:['Emprunter ou ranger le matériel','Complétez les demandes des élèves. Distinguez une personne, un objet, un outil, un lieu ou un nombre.'],
+    8:['Rectifier les demandes de la classe','Le groupe en gras ne convient pas. Réécrivez la question qui correspond à la réponse.'],
+    16:['Poser une question sur un objet','Complétez chaque échange sans aide. Relisez le dialogue à deux.'],
+  },
+  devoirs:{
+    4:['Vérifier les devoirs de la semaine','Lisez la réponse de votre camarade. Choisissez la bonne question.'],
+    7:['Préparer une révision à deux','Complétez la question. Pour un nombre de pages ou d’exemples, pensez à « de » ou « d’ ».'],
+    8:['Revoir les questions avant l’examen','Remplacez les mots en gras et recopiez la question. Vérifiez le renseignement demandé.'],
+    16:['S’informer après une absence','Retrouvez le mot ou le groupe manquant dans chaque échange sans consulter de liste.'],
+  },
   'a1-l07':{
     4:['Lire l’agenda du cours','Choisissez le début de la question. Repérez le jour, l’heure, la durée ou un autre moment.'],
     7:['Interroger un camarade sur son horaire','Lisez chaque note de l’agenda. Complétez la question avec le repère précis.'],

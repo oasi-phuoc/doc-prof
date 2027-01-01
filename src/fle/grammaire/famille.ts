@@ -1,3 +1,4 @@
+import { timeBank, relationBank } from './relations-bank'
 import { forms as determinants } from './possessifs'
 import { agreement as genders, examples, pronouns } from './pronoms-possessifs'
 import { makeBank, type ExerciseCase, type SituationBank } from './model'
@@ -120,6 +121,7 @@ function presentation() {
 }
 
 export const familyGrammarBanks:Record<Notion,SituationBank> = {
+  temps:timeBank, prepositions:relationBank,
   mon:possessive('mon'),ton:possessive('ton'),son:possessive('son'),
   possessifs:makeBank('famille-possessifs','Le pronom possessif remplace le nom. Il garde son genre et son nombre.',
     'Utilisez un pronom possessif.',possessivePronouns()),

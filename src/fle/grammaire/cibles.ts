@@ -109,6 +109,8 @@ const targets:[string,string,string][]=[
 const byUnit = new Map(targets.flatMap(([units,focus,criterion])=>
   units.split(' ').map(unit=>[unit,{focus,criterion}] as const)))
 export function grammarTarget(unit:string,revision=2) {
+  if (unit==='materiel' && revision===2) return {focus:'la question sur le matériel',criterion:'Distinguez la personne, la chose, l’outil utilisé, le nombre et le lieu de rangement.'}
+  if (unit==='devoirs' && revision===2) return {focus:'la question sur le travail à préparer',criterion:'La question permet de retrouver la réponse donnée. Distinguez la quantité, le délai et le temps nécessaire.'}
   if (unit==='a1-l07' && revision===2) return {focus:'la question sur l’horaire',criterion:'La question porte sur le jour, l’heure, la durée ou un autre moment.'}
   if (unit==='campus' && revision===2) return {focus:'la question pour trouver son chemin',criterion:'Distinguez le lieu du chemin à suivre. Pour une salle, dites « quelle ». Pour un étage, dites « quel ».'}
   if (unit==='inscription' && revision===2) return {focus:'la question à poser au guichet',criterion:'La question correspond au renseignement demandé. Pour un tarif en francs, utilisez combien.'}

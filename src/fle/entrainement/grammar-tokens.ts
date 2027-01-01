@@ -18,7 +18,7 @@ function familyClass(word:string,next?:string) {
   if (/^(?:le|la|les|l’|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs)$/.test(word)) return 'd'
   if (/^(?:célibataires?|(?:fiancé|marié|divorcé|séparé)e?s?|ancienne|meilleure)$/.test(word)) return 'a'
   if (/^(?:aujourd|hui|aujourd’|ici|voici)$/.test(word)) return 'r'
-  if (word==='devant') return 's'
+  if (word==='devant' || word==='en' && next==='couple') return 's'
   if (word==='et') return 'c'
   return 'n'
 }

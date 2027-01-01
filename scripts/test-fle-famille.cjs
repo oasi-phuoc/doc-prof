@@ -21,11 +21,12 @@ const expected = {
     ['ton', 'Ton, ta et tes', 'Tes parents sont mariés ?'],
     ['son', 'Son, sa et ses', 'Léo appelle sa mère.'],
     ['situation', 'Dire sa situation avec « être »', 'Je suis en couple avec Ana.'],
+    ['temps', 'Les indicateurs temporels', 'Je vais me marier dans 3 mois.'],
     ['feminin', 'L’accord au féminin', 'Elle est divorcée.'],
     ['pluriel', 'L’accord au pluriel', 'Elles sont célibataires.'],
   ],
   parente: [
-    ['possessifs', 'Les pronoms possessifs', 'le mien'],
+    ['prepositions', 'Les prépositions et la famille', 'Lucas est en couple avec Emma.'],
     ['lien', 'Les liens de famille avec « de » ou « d’ »', 'Nina est la tante d’Ali.'],
     ['presentation', 'C’est ou ce sont ?', 'Ce sont les cousins de Mila.'],
   ],
@@ -48,7 +49,7 @@ for (const [unit,lessons] of Object.entries(expected)) test('A1.2 · '+unit+' ·
   assert.ok(theories.every(item=>initial.has(item.id)))
   assert.ok(!menu.items.some(item=>item.id.endsWith('-theory')))
   const exercise = items.find(item=>item.id==='grammaire')
-  const main = { 'a1-l02':'mon', etatCivil:'situation', parente:'possessifs' }[unit]
+  const main = { 'a1-l02':'mon', etatCivil:'situation', parente:'prepositions' }[unit]
   assert.equal(theoryFor(items,exercise).options.step.notion,main)
 
   for (const [i,[name,title,phrase]] of lessons.entries()) {
@@ -427,13 +428,16 @@ for(const [unit,lessons] of Object.entries(expected)) {
       const {pronounModes,pronouns}=get('fle/grammaire/pronoms-possessifs')
       const {pronounPractice}=get('fle/grammaire/exercices-pronoms')
       const {practicePool}=get('fle/comprehension/practice-pool')
-      const pronounItems=exercises.filter(i=>i.options.pronoun)
+      assert.ok(!items.some(i=>i.options?.pronoun||/pronoms possessifs/i.test(i.label)))
+      const legacy={...block,fleDossier:{part:'theorie',step:{part:'theorie',index:0,count:1,notion:'possessifs'}}}
+      assert.match(render(faces([legacy])[0]),/le mien/)
+      const pronounItems=Object.keys(pronounModes).map(pronoun=>({id:'archive-pronoms',options:{part:'grammaire',pronoun,grammarNotion:'possessifs'}}))
       assert.deepEqual(pronounItems.map(i=>i.options.pronoun),Object.keys(pronounModes))
       assert.ok(items.findIndex(i=>i.id==='arbre-links')<items.findIndex(i=>i.id==='theorie'))
       assert.ok(!items.some(i=>/Notre et nos|Votre et vos|Leur et leurs|Choisir, transformer et écrire/.test(i.label)))
       for(const item of pronounItems){
         const mode=item.options.pronoun
-        const configs=generate([item])
+        const configs=[{...block,fleDossier:item.options}]
         const [face]=faces(configs)
         assert.equal(selectionFor('fle-a1',configs[0]).current.id,item.id)
         const pool=practicePool(activity.lesson,face)
@@ -464,7 +468,52 @@ for(const [unit,lessons] of Object.entries(expected)) {
       }
     }else{
       assert.equal(formats.length,16)
-      assert.equal(exercises.length,lessons.length+16)
+      assert.equal(exercises.filter(i=>!i.options.familyMode).length,lessons.length-1+16)
+    }
+    const {familyPractice,familyModes,relationModes}=get('fle/grammaire/relations')
+    const {practicePool}=get('fle/comprehension/practice-pool')
+    const modes=exercises.filter(i=>i.options.familyMode)
+    assert.deepEqual(modes.map(i=>i.options.familyMode),relationModes.filter(key=>familyModes[key][0]===(unit==='parente'?'prepositions':'temps')))
+    for(const item of modes){
+      const mode=item.options.familyMode
+      const [config]=generate([item])
+      assert.equal(selectionFor('fle-a1',config).current.id,item.id)
+      for(const draw of [0,11,791]){
+        config.fleDossier.draw=draw
+        const [face]=faces([config])
+        const pool=practicePool(activity.lesson,face)
+        const bank=familyPractice(mode,draw)
+        const rows=bank.select()
+        assert.equal(pool.questions.length,rows.length)
+        assert.equal(face.grammarBatch.length,familyModes[mode][3])
+        assert.deepEqual(bank.select({key:pool.key,ids:[rows.length-1]})[0],rows.at(-1))
+        for(const values of pool.values)assert.equal(pool.check(values),undefined,mode)
+        for(const row of rows){
+          assert.ok(row.prompt&&row.answer&&!/undefined|NaN|\[object Object\]/.test(JSON.stringify(row)),mode)
+          if(row.choices)assert.equal(row.choices.filter(v=>v===row.answer).length,1,mode)
+          if(row.profile)assert.ok(existsSync(root+'/public'+row.profile.photo),row.profile.photo)
+          if(row.prompt.includes('…'))assert.equal(row.prompt.split('…').length-1,row.answer.split(' / ').length,mode)
+        }
+        if(mode==='relier'){
+          assert.equal(new Set(rows.map(r=>r.answer.split(' ')[0])).size,3)
+          assert.equal(new Set(rows.map(r=>r.prompt.split(/ (?:suis|es|est|êtes|sommes) /)[0])).size,3)
+        }
+        if(mode==='choix'){
+          assert.deepEqual(new Set(rows.slice(0,3).map(r=>r.answer)),new Set(['à','de','avec']))
+          for(const row of rows)assert.deepEqual(new Set(row.choices),new Set(['à','de','avec']))
+        }
+        if(mode==='comparerDeux')for(const row of rows)assert.equal(row.choices.length,2)
+        if(mode==='seul')assert.notDeepEqual(rows.slice(0,6),familyPractice('aide',draw).select().slice(0,6))
+        if(mode==='calendrier')assert.equal(new Set(rows.slice(0,5).map(r=>r.answer)).size,5)
+        if(mode==='intrus')assert.equal(new Set(rows.slice(0,3).map(r=>r.prompt)).size,3)
+        const pupil=render(face),key=render(face,true)
+        assert.doesNotMatch(pupil,/fd-key|fd-circled|is-filled|undefined|NaN|\[object Object\]/)
+        assert.notEqual(key,pupil)
+        if(mode==='observer')assert.match(pupil,/fr-tree/)
+        if(mode==='carte')assert.doesNotMatch(pupil,/fr-tree/)
+        if(mode==='ordre')assert.match(pupil,/phrase-bubble/)
+        if(mode==='seul')assert.doesNotMatch(pupil,/fp-words/)
+      }
     }
     for(const item of exercises)assert.equal(theoryFor(items,item).options.step.notion,item.options.grammarNotion)
     for(const [notion,title] of lessons) {
@@ -477,7 +526,7 @@ for(const [unit,lessons] of Object.entries(expected)) {
         assert.ok(c.cue&&c.source&&c.reason&&c.change)
         checkProgression(c.full)
       }
-      if(notion==='possessifs')continue
+      if(notion==='temps'||notion==='prepositions')continue
       const short=exercises.find(t=>!t.options.training&&t.options.grammarNotion===notion)
       const [face]=faces(generate([short]))
       const matches=html=>Array.from(html.matchAll(/data-case="([^"]+)"/g),m=>m[1])

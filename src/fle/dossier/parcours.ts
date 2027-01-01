@@ -25,6 +25,7 @@ import { isInvitationUnit, type InvitationUnit } from './invitations'
 import { homeLessons, type HomeUnit } from './logement'
 import { intro, subthemes, type Intro } from './debut'
 import { treeTitles, type TreeReading } from './tree-reading'
+import { familyModes, type FamilyMode } from '../grammaire/relations'
 import { pronounModes, type PronounMode } from '../grammaire/pronoms-possessifs'
 import { notionFor, notionsFor, type Notion } from './notions'
 
@@ -39,6 +40,7 @@ export type Part = keyof typeof parts
 export type Options = {
   accordA1?: AccordMode
   grammarNotion?:Notion
+  familyMode?:FamilyMode
   pronoun?:PronounMode
   possessive?:Possessive
   treeReading?:TreeReading
@@ -81,6 +83,7 @@ export function stepTitle(step: Step & {options?:Options,unit?:string}) {
   if (step.familyRoles) return 'Vocabulaire · Les liens de famille'
   if (step.part==='lexique' && step.unit && !step.tree && step.options?.view!=='explanation' &&
       (hasFamilyTree(step.unit) || step.unit==='etatCivil')) return 'Vocabulaire · ' + chapter(step.unit)?.title
+  if (step.options?.familyMode) return familyModes[step.options.familyMode][1]
   if (step.options?.pronoun) return pronounModes[step.options.pronoun][0]
   if (step.options?.possessive) return possessiveFormats[step.options.possessive][0]
   if (step.options?.treeReading) return treeTitles[step.options.treeReading]
@@ -300,7 +303,7 @@ export function resizeWords(words: Word[], pool: Word[], count: number) {
 export function plan(lesson: Course, unit: string, options: Options): Step[] {
   const defaults = vocabulary(lesson, unit)
   const words = options.words?.length ? options.words : defaults
-  if (options.pronoun) return [{part:'grammaire',index:0,count:1}]
+  if (options.familyMode || options.pronoun) return [{part:'grammaire',index:0,count:1}]
   if (options.treeReading) return [{part:'vocabulaire',index:0,count:1}]
   if (options.training && (unit === greetingUnit || objectives.has(unit) || options.training.sequence)) return trainingPlan(words, options.training, unit)
   const pages = Math.ceil(words.length / (options.view==='explanation' ? definitionsPerPage : wordsPerPage))

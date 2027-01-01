@@ -67,8 +67,8 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
 | La famille | Déterminants possessifs | Identifier la personne, puis le genre, le nombre et le premier son du nom. | Je regarde … photos avec … amie.<br>→ Je regarde mes photos avec mon amie. |
-| La situation familiale | Parler de sa situation familiale | Accorder le verbe et l’adjectif avec la personne décrite. | Ma sœur et moi, nous … (être, marié). Deux femmes parlent.<br>→ Ma sœur et moi, nous sommes mariées. |
-| La famille élargie | Présenter sa famille élargie | Employer de ou d’ selon le premier son du prénom. | Le frère … Ali est ici.<br>→ Le frère d’Ali est ici. |
+| La situation familiale | Parler de sa situation familiale et la situer dans le temps | Accorder le verbe et l’adjectif avec la personne décrite. Distinguer la date du mariage et la durée de la vie commune. | Elles se sont mariées … 2019. Elles sont mariées … plusieurs années.<br>→ Elles se sont mariées en 2019. Elles sont mariées depuis plusieurs années. |
+| La famille élargie | Présenter sa famille élargie | Choisir à, de ou avec selon le lien. Employer d’ devant une voyelle. | Le frère … Ali est marié … Léa. Sa sœur est en couple … Pablo.<br>→ Le frère d’Ali est marié à Léa. Sa sœur est en couple avec Pablo. |
 
 ### [A1.3 · La description](exercices-a1-par-sous-theme.md#a13)
 
@@ -194,8 +194,8 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | --- | --- | --- | --- |
 | Les cours et les horaires | Interroger sur le moment | La question porte sur le jour, l’heure, la durée ou un autre moment. | On vous répond « Lundi. » Vous cherchez le jour de la semaine. Comment compléter « … commence la semaine de stage » ?<br>→ Quel jour commence la semaine de stage ? |
 | Se repérer dans l’école | Interroger sur une salle ou un étage | Distinguez le lieu du chemin à suivre. Pour une salle, dites « quelle ». Pour un étage, dites « quel ». | On vous répond « En salle deux. » Vous cherchez la salle. Comment compléter « … faut-il apporter les chaises » ?<br>→ Dans quelle salle faut-il apporter les chaises ? |
-| Le matériel et les consignes | Demander un objet ou une personne | Qui demande une personne et quoi demande une chose. | Tu dois utiliser le dictionnaire. Comment demander le nom de l’objet ?<br>→ Pour utiliser le dictionnaire, tu cherches quoi ? |
-| Les devoirs et les examens | Demander une date ou une quantité | Combien de temps demande une durée, pour quand une date limite. | Ce mot est nouveau. Tu dois chercher la définition. Comment demander la durée ?<br>→ Ce mot est nouveau. Combien de temps faut-il pour chercher la définition ? |
+| Le matériel et les consignes | Demander un objet ou une personne | Distinguez la personne, la chose, l’outil utilisé, le nombre et le lieu de rangement. | Un camarade répond « Dans la boîte en bois. » Comment compléter « … laisser les taille-crayons » pour demander le lieu ?<br>→ Où laisser les taille-crayons ? |
+| Les devoirs et les examens | Demander une date ou une quantité | La question permet de retrouver la réponse donnée. Distinguez la quantité, le délai et le temps nécessaire. | Un camarade répond « Pour mercredi soir. » Comment compléter « … tu dois envoyer ton premier brouillon » pour demander la date limite ?<br>→ Pour quand tu dois envoyer ton premier brouillon ? |
 | L’inscription et la carte d’étudiant | Choisir le mot interrogatif | La question correspond au renseignement demandé. Pour un tarif en francs, utilisez combien. | On vous répond « Le directeur. » Vous cherchez la personne. Comment compléter « … remplit la partie réservée à l’école » ?<br>→ Qui remplit la partie réservée à l’école ? |
 
 | Sous-thème | Activité spécifique | Consigne imprimée |
@@ -208,6 +208,14 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | Se repérer dans l’école | G07 · Chercher son chemin sur le campus | Complétez la question. S’il s’agit d’une salle ou d’un étage, employez ce nom dans votre question. |
 | Se repérer dans l’école | G08 · Corriger les questions des visiteurs | Remplacez le groupe en gras pour retrouver la question posée à l’accueil. Recopiez la question. |
 | Se repérer dans l’école | G16 · Interroger la réception sans modèle | Retrouvez la question à partir de la réponse. Utilisez « salle » ou « étage » quand le repère est indiqué. |
+| Le matériel et les consignes | G04 · Comprendre la demande de matériel | Regardez l’objet et lisez la réponse. Choisissez les mots qui manquent dans la question. |
+| Le matériel et les consignes | G07 · Emprunter ou ranger le matériel | Complétez les demandes des élèves. Distinguez une personne, un objet, un outil, un lieu ou un nombre. |
+| Le matériel et les consignes | G08 · Rectifier les demandes de la classe | Le groupe en gras ne convient pas. Réécrivez la question qui correspond à la réponse. |
+| Le matériel et les consignes | G16 · Poser une question sur un objet | Complétez chaque échange sans aide. Relisez le dialogue à deux. |
+| Les devoirs et les examens | G04 · Vérifier les devoirs de la semaine | Lisez la réponse de votre camarade. Choisissez la bonne question. |
+| Les devoirs et les examens | G07 · Préparer une révision à deux | Complétez la question. Pour un nombre de pages ou d’exemples, pensez à « de » ou « d’ ». |
+| Les devoirs et les examens | G08 · Revoir les questions avant l’examen | Remplacez les mots en gras et recopiez la question. Vérifiez le renseignement demandé. |
+| Les devoirs et les examens | G16 · S’informer après une absence | Retrouvez le mot ou le groupe manquant dans chaque échange sans consulter de liste. |
 | L’inscription et la carte d’étudiant | G04 · Associer les questions et les réponses du guichet | Lisez la réponse du secrétariat et choisissez le bon début de question. |
 | L’inscription et la carte d’étudiant | G07 · Préparer une inscription | Complétez chaque question selon la réponse donnée par le secrétariat. Pour une heure précise, utilisez le mot « heure ». |
 | L’inscription et la carte d’étudiant | G08 · Rectifier une demande au secrétariat | Le mot en gras ne correspond pas à la réponse du guichet. Corrigez toute la question. |

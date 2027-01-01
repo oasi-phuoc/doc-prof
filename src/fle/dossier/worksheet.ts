@@ -2,6 +2,7 @@ import { possessivePractice } from '../grammaire/possessifs'
 import { sceneRevisionFor } from '../co/scene-revision'
 import { renewContext } from '../grammaire/contextes'
 import { listeningOrder } from '../co/media'
+import { familyPractice, type FamilyMode } from '../grammaire/relations'
 import { pronounPractice } from '../grammaire/exercices-pronoms'
 import { treeQuestions } from './tree-reading'
 import { notionFor } from './notions'
@@ -23,13 +24,16 @@ import { lessonBank } from '../enchante/bank'
 import { oralArt } from './oral-art'
 import { babyOnTree, hasFamilyTree, plan, unitFor, vocabulary, wordBank, wordsPerPage, type Word, type Options, type Step } from './parcours'
 
+const familyDefaults:Partial<Record<string,FamilyMode>>={temps:'calendrier',prepositions:'aide'}
+
 /** Une configuration par page. Le lien entre pages survit à la sauvegarde de la fiche. */
 export function dossierPages(base: PageConfig, lesson: Course, unit: string, settings?: Options): PageConfig[] {
   const { words, advanced, track, training } = settings ?? {}
   const options = { words, advanced, track, training, group: randomSeed(), part: 'all' } as const
   return plan(lesson, unit, options).map(step => ({
     ...base, tcfFormModes:settings?.part===step.part ? base.tcfFormModes : undefined,
-    fleDossier: { ...options, part: step.part, step, ...(step.accordA1 && {accordA1:step.accordA1}), ...(step.part==='grammaire' && step.notion==='possessifs' && {pronoun:'choix' as const}), ...(step.part==='grammaire' && step.notion && {grammarNotion:notionFor(unit,step.notion)?.[0]}), ...((step.part === 'theorie' || step.part === 'grammaire') && grammarVersion(unit)),
+    fleDossier: { ...options, part: step.part, step, ...(step.accordA1 && {accordA1:step.accordA1}),
+      ...(step.part==='grammaire' && step.notion && {familyMode:familyDefaults[step.notion]}), ...(step.part==='grammaire' && step.notion && {grammarNotion:notionFor(unit,step.notion)?.[0]}), ...((step.part === 'theorie' || step.part === 'grammaire') && grammarVersion(unit)),
       questions:settings?.part===step.part ? settings.questions : undefined },
   }))
 }
@@ -60,8 +64,11 @@ export function withRoleCards(steps: Step[]) {
 }
 
 export function dossierSteps(lesson: Course, unit: string, options: Options) {
-  if (options.pronoun) {
-    const total=pronounPractice(options.pronoun,options.draw,options.practiceQuantity).pool.defaults!.length
+  if (options.familyMode || options.pronoun) {
+    const {draw,practiceQuantity}=options
+    const bank=options.familyMode ? familyPractice(options.familyMode,draw,practiceQuantity)
+      : pronounPractice(options.pronoun!,draw,practiceQuantity)
+    const total=bank.pool.defaults!.length
     return [{part:'grammaire',index:0,count:1,grammarBatch:{offset:0,length:total,total}} as Step]
   }
   if(options.possessive){
@@ -301,7 +308,7 @@ export function redrawDossier(options: Options, seed: number, trackCount: number
     return {...options,track,questions:undefined,draw:seed,draws:undefined}
   }
   if (options.coMode==='scenes') return {...options,sceneRows:undefined,sceneRevision:sceneRevisionFor(unit),draw:(options.draw ?? 0)+1}
-  if (options.pronoun || options.accordA1 || options.step?.accordA1 || options.origin || options.etre || options.greeting || unit==='salutations' && options.part==='CO') {
+  if (options.familyMode || options.pronoun || options.accordA1 || options.step?.accordA1 || options.origin || options.etre || options.greeting || unit==='salutations' && options.part==='CO') {
     return {...options,draw:(options.draw ?? 0)+1}
   }
   const previous = (single && options.draws?.[single]) || options.draw || 0

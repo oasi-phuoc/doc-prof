@@ -24,6 +24,7 @@ const {catalogue}=get('fle/entrainement/catalogue')
 const former=get('grammaire/theory/fle/anciens-entrainements.json')
 const {familyTrainingBank}=get('fle/grammaire/famille')
 const {formats,storyTitles,possessivePractice}=get('fle/grammaire/possessifs')
+const {familyModes,familyPractice,stages}=get('fle/grammaire/relations')
 const {pronounModes}=get('fle/grammaire/pronoms-possessifs')
 const {pronounPractice}=get('fle/grammaire/exercices-pronoms')
 const {accordRange}=get('fle/grammaire/accords-a1')
@@ -117,6 +118,12 @@ function review(item,unit,topic,objectives) {
     }
     if(d.pronoun) return note('pronoms/'+d.pronoun,label,pronounModes[d.pronoun][1],
       pronounPractice(d.pronoun).pool.values.length,section)
+    if(d.familyMode) {
+      const [notion,title,instruction,,level]=familyModes[d.familyMode]
+      assert.equal(notion,d.grammarNotion)
+      return note('famille/'+notion+'/'+d.familyMode,title,instruction,
+        familyPractice(d.familyMode).pool.values.length,stages[level-1])
+    }
     if(d.grammarNotion) {
       const bank=familyTrainingBank(d.grammarNotion,code)
       return note('notions/'+bank.unit,bank.rule,code?verdicts[code]:bank.action,bank.cases.length,label)
@@ -168,11 +175,26 @@ for (const {id:topic,domain} of fleTopics) {
       assert.equal(saved.options?.context,archived,unit)
       const details=review(saved,unit,topic,objectives)
       rows.push([domain.slice(-2).toUpperCase(),topic,unit,title,saved.section,saved.id,saved.label,'Archive','','',
-        ...details.slice(0,3),'Fiche enregistrée','Conserver','L’ancienne série reste accessible à la réouverture.',unit==='parente'?'pronom-phrases':'possessif-choix'])
+        ...details.slice(0,3),'Fiche enregistrée','Conserver','L’ancienne série reste accessible à la réouverture.',unit==='parente'?'famille-observer':'possessif-choix'])
     }
     const liveWords=!native ? [] : !unit ? lessonB1(topic)?.words??[] :
       vocabulary(fleTypes.find(t=>t.id===anchor).lesson,unit).map(word=>word.word)
     const path=[domain.slice(-2).toUpperCase(),topic,unit||topic,title]
+    if(native && unit==='parente'){
+      // Le bouton « grammaire » concerne désormais les prépositions. Retrouver
+      // le contenu d’origine via les options du dossier, sans utiliser cet id.
+      for(const mode of [null,...Object.keys(pronounModes)]){
+        const fleDossier=mode ? {part:'grammaire',grammarNotion:'possessifs',pronoun:mode}
+          : {part:'theorie',step:{part:'theorie',notion:'possessifs',index:0,count:1}}
+        const saved=selectionFor(domain,{...defaultPage(domain),topic,exerciseType:anchor,fleDossier}).current
+        assert.equal(saved.id,'archive-pronoms')
+        assert.deepEqual(saved.options,fleDossier)
+        const label=mode?pronounModes[mode][0]:saved.label
+        const details=review({...saved,label},unit,topic,objectives)
+        rows.push([...path,saved.label,'archive-pronoms/'+(mode||'theorie'),label,'Archive','','',
+          ...details.slice(0,3),'Fiche enregistrée','Conserver',details[5],mode?'famille-choix':'theorie'])
+      }
+    }
     // Plusieurs exercices partagent l’activité de leur page de théorie.
     // Seule l’entrée de la règle est une référence. En B1, le point de
     // grammaire présente aussi les exercices sur la même fiche.
@@ -259,6 +281,8 @@ for(const [unit,id,label,next,why] of [
   ['a2-l18','a2-l18/1','Comparer deux durées','a2-l18/2','Associer les minutes aux trajets et expliquer l’inversion entre temps et rapidité.'],
   ...['salsaA2','a2-l07'].map(unit=>[unit,unit+'/1','Ajouter y devant un verbe',unit+'/2','Récrire le groupe verbal en plaçant y au présent, à la forme négative, avant l’auxiliaire ou devant l’infinitif.']),
   ...['orientationA2','a2-l20'].map(unit=>[unit,unit+'/1','Ajouter en devant un verbe',unit+'/2','Reprendre le nom, placer en et restituer la quantité, y compris au singulier.']),
+  ['materiel','materiel/1','Le matériel et les consignes','materiel/2','S’appuyer sur l’objet de la classe et la réponse orale pour interroger sur une chose, un outil, une personne, un lieu ou un nombre.'],
+  ['devoirs','devoirs/1','Les devoirs et les examens','devoirs/2','Distinguer la date limite et la durée, demander un nombre de pages ou la manière de réviser.'],
   ['a1-l07','a1-l07/1','Les horaires des cours','a1-l07/2','Distinguer moment, heure précise, jour et durée dans les notes de l’agenda.'],
   ['campus','campus/1','Les lieux de l’école','campus/2','Demander une salle, un étage, le lieu ou le chemin selon la réponse du personnel.'],
   ['inscription','inscription/1','L’inscription et la carte d’étudiant','inscription/2','Retrouver le mot interrogatif à partir de la réponse du guichet, y compris pour le tarif et la personne.'],
@@ -335,7 +359,7 @@ for(const unit of ['nationalites','metiers','a1-l02','parente','etatCivil']){
   const bank=situationBanks.get(unit)
   if(usedCases.has(bank.cases[0].id)) continue
   const path=rows.find(r=>r[2]===unit).slice(0,4)
-  const next=rows.find(r=>r[2]===unit && /^(accord|determinants|pronoms|notions)\//.test(r[10]))
+  const next=rows.find(r=>r[2]===unit && /^(accord|determinants|famille|notions)\//.test(r[10]))
   assert.ok(next,unit)
   rows.push([...path,'Ancienne banque',unit+'/'+bank.revision,bank.rule,'Archive','','',...situation(bank,'Fiche enregistrée',
     'Les nouveaux exercices se choisissent par notion. L’ancienne banque reste lisible dans les dossiers enregistrés.',

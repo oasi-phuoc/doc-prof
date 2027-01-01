@@ -48,3 +48,7 @@
 .fle-dossier .fg-lesson .fg-pronouns { table-layout:fixed; width:100%; font-size:12pt; }
 .fle-dossier .fg-pronouns :is(th,td) { text-align:center; padding:1.2mm .5mm; }
 .fle-dossier .fg-pronouns th { background:var(--fd-soft); color:var(--fle-ink); }
+
+.fle-dossier .fg-lesson:is([data-notion="temps"],[data-notion="prepositions"]) .fg-forms :is(th,td) { width:auto; }
+.fle-dossier .fg-lesson:is([data-notion="temps"],[data-notion="prepositions"]) .fg-forms th:first-child { width:23%; }
+.fle-dossier .fg-lesson:is([data-notion="temps"],[data-notion="prepositions"]) .fg-forms :nth-child(2) { width:31%; }

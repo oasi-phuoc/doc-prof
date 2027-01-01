@@ -7,7 +7,7 @@ import { identityOrder } from './entrainement/plan'
 import { accordMenu } from './grammaire/accords-a1'
 import { originLabels } from './dossier/parcours'
 import { treeQuestions, treeTitles } from './dossier/tree-reading'
-import { pronounModes, type PronounMode } from './grammaire/pronoms-possessifs'
+import { familyModes, relationModes, stages } from './grammaire/relations'
 import { notionFor, notionsFor, practiceNotion } from './dossier/notions'
 import { etreFormats, verbLabel, type EtreFormat } from './grammaire/etre'
 import { ready, titles as fideTitles, situationsFor } from './fide/catalogue'
@@ -230,10 +230,13 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   }
   if (notions) {
     for (const [grammarNotion,section] of notions) {
-      if(grammarNotion==='possessifs'){
-        for(const pronoun of Object.keys(pronounModes) as PronounMode[]){
-          add(pronoun==='choix'?'grammaire':'pronom-'+pronoun,pronounModes[pronoun][0],
-            'Grammaire',section,{part:'grammaire',grammarNotion,pronoun})
+      if(grammarNotion==='prepositions'||grammarNotion==='temps'){
+        for(const familyMode of relationModes){
+          const [notion,title,,,level]=familyModes[familyMode]
+          if(notion!==grammarNotion)continue
+          const id=familyMode==='aide'?'grammaire':'famille-'+familyMode
+          items.push({id,type:anchor,category:'Grammaire',section,label:title,stage:stages[level-1],
+            options:{part:'grammaire',grammarNotion,familyMode}})
         }
         continue
       }
@@ -294,7 +297,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
 
 function activeChoice(items:FleOption[], block:ExerciseBlock) {
   const d = block.fleDossier
-  if (d?.pronoun) return items.find(item=>item.options?.pronoun===d.pronoun)
+  if (d?.familyMode) return items.find(item=>item.options?.familyMode===d.familyMode)
   if (d?.possessive) return items.find(item=>item.options?.possessive===d.possessive)
   if (d?.grammarNotion && !d.training) return items.find(item=>item.options?.grammarNotion===d.grammarNotion && !item.options?.training)
   if (d?.treeReading) return items.find(item=>item.options?.treeReading===d.treeReading)
@@ -367,7 +370,14 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
       item.label = item.label.replace(/^Mises? en situation · /i, '')
     }
   }
-  const legacy = activeChoice(original,block)
+  // Une fiche sauvegardée peut encore demander le support retiré du menu.
+  const saved=block.fleDossier
+  if(unit==='parente' && saved && (saved.pronoun || saved.grammarNotion==='possessifs' || saved.step?.notion==='possessifs')){
+    const archive:FleOption={id:'archive-pronoms',label:'Les pronoms possessifs',section:'Fiche enregistrée',
+      type:original[0].type,category:'Grammaire',options:saved}
+    original.push(archive)
+  }
+  const legacy = original.find(item=>item.id==='archive-pronoms') ?? activeChoice(original,block)
   const items = original.filter(i=>i.category!==situationCategory)
   if (!specific) {
     const anchor=firstInUnit(topic,unit,'Grammaire')!

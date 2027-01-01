@@ -220,7 +220,8 @@ for (const [level,count,wordsCount] of [['a1',84,1273],['a2',55,830]]) test(leve
       assert.equal(menu.items.filter(i=>i.options?.accordA1).length,unit==='metiers'?9:7,unit)
     } else if(unit==='parente'){
       assert.deepEqual(grammar.map(i=>i.id),[10,11,15,16].map(id=>'grammaire-'+id))
-      assert.equal(menu.items.filter(i=>i.options?.pronoun).length,Object.keys(get('fle/grammaire/pronoms-possessifs').pronounModes).length)
+      assert.equal(menu.items.filter(i=>i.options?.pronoun).length,0)
+      assert.equal(menu.items.filter(i=>i.options?.familyMode).length,17)
     } else if(unit==='a1-l02'){
       assert.deepEqual(grammar.map(i=>i.id),['grammaire-6'])
       assert.equal(menu.items.filter(i=>i.options?.possessive).length,20)

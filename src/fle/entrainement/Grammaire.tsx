@@ -25,6 +25,7 @@ import { Chronologie } from '../grammaire/a2/Chronologie'
 import { Demarches } from '../grammaire/a2/Demarches'
 import { Guichet } from '../grammaire/a2/Guichet'
 import { Comparaisons } from '../grammaire/a2/Comparaisons'
+import { EnClasse } from '../grammaire/a1/EnClasse'
 import { AccueilEcole } from '../grammaire/a1/AccueilEcole'
 import { Echanges } from '../grammaire/a1/Echanges'
 import { DemandesBureau } from '../grammaire/a1/DemandesBureau'
@@ -136,6 +137,7 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
     if ((unit==='loyersA2' || unit==='a2-l18') && [4,7,8,16].includes(id)) {
       return <Comparaisons {...atelier} trajet={unit==='a2-l18'}/>
     }
+    if (['materiel','devoirs'].includes(unit) && [4,7,8,16].includes(id)) return <EnClasse {...atelier} unit={unit}/>
     if (['a1-l07','campus','inscription'].includes(unit) && [4,7,8,16].includes(id)) return <AccueilEcole {...atelier} unit={unit}/>
     if (['a1-l09','qualites'].includes(unit) && [4,7,8,16].includes(id)) return <Echanges {...atelier} unit={unit}/>
     if (['outilsBureau','entreprise'].includes(unit) && [4,7,8,16].includes(id)) return <DemandesBureau {...atelier} unit={unit}/>

@@ -41,6 +41,7 @@ import { DossierScene } from '../a2/DossierScene'
 import { PersonalGrammar } from './PersonalGrammar'
 import { TreeExercise } from './TreeExercise'
 import { familyGrammarBanks } from '../grammaire/famille'
+import { familyExercise } from '../grammaire/relations-sheet'
 import { PronomsPossessifs } from '../grammaire/PronomsPossessifs'
 import { FamilyGrammar } from './FamilyGrammar'
 import { notionFor } from './notions'
@@ -96,6 +97,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
       {content}
     </article>
   }
+  if(options.familyMode)return frame(familyExercise(options.familyMode,face,correction))
   if(options.pronoun) return frame(<PronomsPossessifs mode={options.pronoun} face={face} correction={correction}/>)
   if(options.possessive)return frame(<Possessifs face={face} correction={correction}/>)
   if(unit==='a1-l02' && part==='theorie' && index===1)return frame(<PossessiveReference/>)
