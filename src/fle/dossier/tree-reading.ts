@@ -26,6 +26,6 @@ export function treePractice(unit:string,words:Word[],options:Options) {
     seen.add(key)
   }
   return series(['arbre',unit,index,kind,options.draw??0,words.map(w=>w.word).join('|')].join('/'),
-    first.concat(rest),options.practiceQuantity??5,[kind==='names'?'Question':'Phrase avec …','Réponse'],
+    first.concat(rest),Math.max(1,options.practiceQuantity??6),[kind==='names'?'Question':'Phrase avec …','Réponse'],
     r=>[r.prompt,r.answer],(r,[prompt,answer])=>({...r,prompt,answer}),1,kind==='links'?checkGap:undefined)
 }
