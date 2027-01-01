@@ -6,7 +6,13 @@ Ce cahier de conception réunit **24 thèmes, 86 sous-thèmes et 405 modèles d�
 
 Dans le PDF, choisissez une leçon dans le sommaire. Les signets donnent accès à chaque sous-thème. Le lien « Sommaire » en bas des pages permet de revenir à la liste.
 
-**Périmètre** · Le cahier reprend les 85 sous-thèmes du parcours A1 et propose d’insérer « La fête » en A1.5.2. Dans ce cas, « Le buffet » deviendrait A1.5.3. Le document décrit les exercices à préparer. Pour connaître leur disponibilité dans le générateur, consultez le [suivi de la refonte](../refonte-a1-b1/parcours/README.md).
+## Retrouver les exercices dans le générateur
+
+Choisissez **FLE A1**, puis la leçon, le sous-thème et **Grammaire**. Les 405 modèles reprennent les titres et l’ordre du cahier. Choisissez une fiche de théorie et les exercices à imprimer. Ouvrez **Contenu** pour adapter les questions quand le support le permet. Les anciens modèles restent accessibles depuis les fiches déjà enregistrées.
+
+Les 86 rubriques du cahier sont réparties entre les 85 sous-thèmes du catalogue. Dans la leçon 5, vous trouverez la théorie et les cinq exercices de **La fête** dans **Les invitations → Grammaire**. Le buffet conserve son entrée indépendante.
+
+Le [suivi de la refonte](../refonte-a1-b1/parcours/README.md) détaille les banques et les contrôles. Pour vérifier l’ordre du menu, l’association aux théories et la réouverture des exercices à partir des tableaux sources du PDF, lancez `node --test scripts/test-fle-cahier-a1.cjs`.
 
 ## Retrouver une leçon
 

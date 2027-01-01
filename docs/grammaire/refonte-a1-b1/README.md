@@ -1,6 +1,6 @@
 # Grammaire FLE A1 à B1
 
-**Grammaire FLE · Nouvelle refonte** — [Cahier des charges et progression par sous-thème](parcours/README.md). Les sept fiches de la description et du temps sont prioritaires. Les décisions de remplacement concernent les prochaines fiches. [Suivi des ateliers B1](parcours/suivi-b1.md).
+**FLE A1 · Les 405 exercices des 24 leçons sont disponibles.** [Cahier A1 et accès aux exercices](../cahier-a1/README.md) · [Progression par sous-thème](parcours/README.md) · [Suivi des ateliers B1](parcours/suivi-b1.md).
 
 Le [cahier avec références](Cahier-grammaire-references.pdf) et la [répartition par sous-thème](Repartition-grammaire-A1-B1.xlsx) décrivent la refonte. [Banques-grammaire.csv](Banques-grammaire.csv) réunit les deux exemples corrigés de chaque objectif. Les identifiants G001 à G191 servent de repères stables.
 
@@ -8,9 +8,13 @@ Les [fiches A1](Fiches-A1.pdf), leur [corrigé](Corrige-A1.pdf) et le [premier c
 
 ## Utiliser les exercices
 
-Dans le générateur, choisir le niveau FLE et le sous-thème, puis **Grammaire**. Pour les objectifs numérotés, ouvrir « Grammaire en contexte » et choisir l’objectif sous « Type d’exercice ». Ouvrir **Contenu** pour régler le nombre de questions et modifier les exercices. Vérifier la fiche élève et le corrigé avant l’impression. Cette option préserve les sélections par défaut des fiches existantes.
+Dans le générateur, choisir le niveau FLE et le sous-thème, puis **Grammaire**. En A2 et B1, pour les objectifs numérotés, ouvrir « Grammaire en contexte » et choisir l’objectif sous « Type d’exercice ». Ouvrir **Contenu** pour régler le nombre de questions et modifier les exercices. Vérifier la fiche élève et le corrigé avant l’impression. Cette option préserve les sélections par défaut des fiches existantes.
 
-Les 191 objectifs ont chacun dix exercices corrigés. Le menu « Grammaire en contexte » en propose 88. Les 1030 exercices de G001 à G103 restent lisibles dans les fiches enregistrées. Pour les leçons déjà reprises, choisissez la notion directement dans « Grammaire ». Le total comprend les deux exemples du cahier et huit situations supplémentaires par objectif. La relecture pédagogique et l’audit des banques de situations existantes restent distincts de ce décompte.
+Pour les nouvelles fiches A1, le sélecteur suit les 86 rubriques du cahier, dont « La fête » dans les invitations. Les anciens exercices restent lisibles dans les fiches enregistrées. Les réglages de quantité dépendent du support et de sa banque de questions.
+
+## Inventaire des banques historiques
+
+Les 191 objectifs de la première version comptent chacun dix exercices corrigés. Les 103 objectifs A1, de G001 à G103, ont été archivés. Les 88 objectifs A2 et B1 restent dans « Grammaire en contexte ».
 
 | Niveau | Objectifs | Nombre de banques | Exercices |
 | --- | --- | ---: | ---: |

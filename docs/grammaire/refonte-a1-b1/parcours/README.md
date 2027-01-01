@@ -1,10 +1,10 @@
 # Grammaire FLE · Cahier des charges de la refonte par sous-thème
 
-**État du projet · conception.** Ce cahier organise le remplacement des exercices de grammaire FLE et la révision de leurs mots d’appui. Il n’active aucune nouvelle fiche. La référence observée est le générateur de `main` au commit `edb1cd181`. Les décisions ci-dessous priment sur les anciennes propositions pour les nouvelles fiches.
+**FLE A1 · Les 405 exercices sont disponibles.** Dans « Composer la fiche », choisissez la leçon, le sous-thème, puis « Grammaire ». Les anciennes fiches enregistrées gardent l’accès à leurs banques. Les propositions A2 et B1 restent décrites séparément.
 
 [Suivi de la refonte et inventaire des cartes](Suivi-refonte.xlsx) · [Cahier imprimable](Cahier-refonte.pdf) · [Sources et références historiques](../README.md)
 
-**[Cahier séparé FLE A1](../../cahier-a1/README.md)** · [PDF A1 de 94 pages](../../cahier-a1/Cahier-FLE-A1.pdf) · 24 thèmes, 86 sous-thèmes dont « La fête » en proposition, 405 modèles avec corrigés.
+**[Cahier séparé FLE A1](../../cahier-a1/README.md)** · [PDF A1 de 94 pages](../../cahier-a1/Cahier-FLE-A1.pdf) · 24 thèmes, 86 rubriques dont « La fête » dans les invitations, 405 modèles avec corrigés.
 
 ## 1. Que doit apprendre l’élève ?
 
@@ -17,14 +17,16 @@ L’enseignant choisit **une notion**, consulte sa fiche, puis sélectionne les 
 | [A1.1 et A1.2](a1-01-02.md) | 7 | [Relecture des sept références](suivi-a1-01-02.md). Vérifier les points de vue et le partage des prépositions. |
 | [A1.3 et A1.4](a1-03-04.md) | 7 | Sept fiches uniques, des usages distincts et une vérification de chaque carte. [Bilan des 39 ateliers](suivi-a1-03-04.md). |
 | [A1.5](a1-05.md) | 2 | [Suivi des invitations, du buffet et des 27 cartes de La fête](suivi-a1-05.md). Les cinq ateliers de la fête sont accessibles en grammaire dans les invitations. Les 27 cartes restent en préparation. |
-| [A1.6 à A1.14](a1-06-14.md) | 37 | [Le logement](suivi-a1-06.md), [les interventions à domicile](suivi-a1-07.md), [le voisinage](suivi-a1-08.md), [les cours](suivi-a1-09.md), [la journée](suivi-a1-10.md), [le travail](suivi-a1-11.md), achats, alimentation et quantités. |
-| [A1.15 à A1.24](a1-15-24.md) | 32 | Corps, soins, trajets, séjour, météo, sport et culture. |
+| [A1.6 à A1.14](a1-06-14.md) | 37 | [Le logement](suivi-a1-06.md), [les interventions à domicile](suivi-a1-07.md), [le voisinage](suivi-a1-08.md), [les cours](suivi-a1-09.md), [la journée](suivi-a1-10.md), [le travail](suivi-a1-11.md), [les achats](suivi-a1-12.md), [l’alimentation](suivi-a1-13.md) et [les quantités](suivi-a1-14.md). |
+| [A1.15 à A1.24](a1-15-24.md) | 32 | [Le corps](suivi-a1-15.md), soins, trajets, séjour, météo, sport et culture. |
 | [A2.1 à A2.24](a2.md) | 55 | Renforcer le raisonnement à partir de documents, de changements d’état et de situations de communication. |
 | [B1.1 à B1.15](b1.md) | 15 | Répartir les 22 objectifs entre les 15 leçons. Garder une seule source par notion pour les accès transversaux. |
 
-**Périmètre vérifié.** 85 sous-thèmes A1 et 55 A2, auxquels s’ajoutent les 15 leçons B1. La bibliothèque transversale B1 et les passerelles santé et école ne constituent pas des leçons supplémentaires. Avec la proposition *La fête*, le total passerait de 155 à 156 parcours. Les autres domaines et les banques de compréhension, de production et de mise en situation conservent leurs fonctionnalités. Prévoir des renvois pour le réemploi des apprentissages.
+**Périmètre vérifié.** 85 sous-thèmes A1 et 55 A2, auxquels s’ajoutent les 15 leçons B1. La bibliothèque transversale B1 et les passerelles santé et école ne constituent pas des leçons supplémentaires. La rubrique *La fête* partage le sous-thème des invitations. Elle dispose de sa propre théorie et de ses exercices. Les autres domaines et les banques de compréhension, de production et de mise en situation conservent leurs fonctionnalités. Prévoir des renvois pour le réemploi des apprentissages.
 
-## 2. Ce que le relevé a montré
+## 2. Relevé avant la refonte
+
+Les observations de cette section portent sur le commit `edb1cd181`. Pour contrôler le menu actuel, lancez `node --test scripts/test-fle-cahier-a1.cjs` depuis la racine du dépôt.
 
 Le menu « Composer la fiche » donne 1 551 choix de grammaire en A1 et 1 056 en A2, théories comprises. Ce sont des entrées de menu. Parmi les 55 sous-thèmes A2, tous incluent « Choisir et réécrire la phrase », « Comparer deux phrases », « Transformer sans modèle » et « Réécrire de mémoire ». En A1, 73 sous-thèmes proposent « Comparer deux phrases ». Changer le titre ou permuter les mots d’une phrase ne résout pas cette répétition.
 

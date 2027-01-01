@@ -1,3 +1,6 @@
+import { ateliers } from '@/fle/grammaire/a1/parcours'
+import { atelierGrammaire } from '@/fle/grammaire/ateliers'
+import { grammarVersion } from '@/fle/grammaire/banks'
 import { secondeFeuille } from '@/fle/theorie'
 import { shareVocabularyPage } from '@/fle/entrainement/blocs'
 import { blockFromPage } from '@/math/page-model'
@@ -130,6 +133,23 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
   // Une sélection sauvegardée peut encore contenir un format retiré.
   // En cas de clé commune, la version active garde la priorité.
   const byId = new Map([...menu.archives,...menu.items].map(item=>[item.id,item]))
+  // Certaines sélections historiques ne contiennent que la clé et la quantité.
+  // Résoudre ces clés à l’import, sans les réintroduire dans le menu du cahier.
+  if (domain==='fle-a1' && ateliers(menu.unit)) {
+    const support=menu.items.find(i=>i.options?.training?.subject==='grammaire')
+    if (support) for (const {id} of selected) {
+      if (byId.has(id)) continue
+      const ancien=/^grammaire(?:-([1-9]|1[0-6]))?$/.exec(id)
+      if (!ancien) continue
+      const code=Number(ancien[1] ?? 0)
+      const revision=grammarVersion(menu.unit).grammarRevision
+      // Les premières versions de la description et du temps avaient 16 formats.
+      // Un numéro absent de la révision 3 doit retrouver sa banque de révision 2.
+      const grammarRevision=revision===3 && code && !atelierGrammaire(menu.unit,code,3) ? 2 : revision
+      byId.set(id,{...support,id,options:{part:'grammaire',grammarRevision,
+        ...(code>0 && {training:{subject:'grammaire',ids:[code]}})}})
+    }
+  }
   const lexiconGroup = domain==='fle-a1' || domain==='fle-a2' ? randomSeed() : undefined
   // Toutes les présentations de la même banque se partagent un tirage sans remise.
   const grammarDraw = randomSeed()

@@ -51,15 +51,15 @@ if (monochrome || destination) assert.ok(pdf, 'Ajouter --pdf pour imprimer les �
 const epreuves = new Map([
   ['a1-l01',[['salutations','grammaire-1006'],['identite','grammaire-1012'],
     ['nationalites','grammaire-1018'],['nationalites','grammaire-1023'],['metiers','grammaire-1029']]],
-  ['a1-l02',[['a1-l02','grammaire-6'],['etatCivil','grammaire-1054'],['parente','grammaire-1070']]],
-  ['a1-l10',[['couleurs','grammaire-4'],['tenue','grammaire-7']]],
-  ['a1-l11',[['boissons','grammaire-7']]],
-  ['a1-l12',[['recette','grammaire-7']]],
-  ['a1-l13',[['soignants','grammaire-4']]],
-  ['a1-l17',[['formalites','grammaire-7']]],
-  ['a1-l19',[['a1-l19','grammaire-4']]],
+  ['a1-l02',[['a1-l02','possessif-classer'],['etatCivil','grammaire-1054'],['parente','grammaire-1070']]],
+  ['a1-l10',[['couleurs','grammaire-461'],['tenue','grammaire-491']]],
+  ['a1-l11',[['boissons','grammaire-511']]],
+  ['a1-l12',[['recette','grammaire-561']]],
+  ['a1-l13',[['soignants','grammaire-652']]],
+  ['a1-l17',[['formalites','grammaire-813']]],
+  ['a1-l19',[['a1-l19','grammaire-872']]],
   ['a1-l22',[['heureInvitation','grammaire-161']]],
-  ['a1-l24',[['meteo','grammaire-7']]],
+  ['a1-l24',[['meteo','grammaire-861']]],
   ['a2-l07',[['a2-l07','grammaire-11']]],
   ['a2-l18',[['a2-l18','grammaire-4']]],
   ['a2-l20',[['a2-l20','grammaire-13']]],
@@ -100,6 +100,10 @@ function* grammarExercises(lesson) {
       const type=unit ? types.find(t=>unitFor(t)===unit) : types.find(t=>t.id===id)
       assert.ok(type,lesson.id+' · '+unit+' · '+id)
       const page={...base,exerciseType:type.id}
+      if (lesson.level==='A1') {
+        const active=selectionFor(domain,page).items.some(i=>i.id===id && i.category==='Grammaire' && i.section!=='Fiche enregistrée')
+        assert.ok(active,lesson.id+' · '+unit+' · témoin absent du menu · '+id)
+      }
       const configs=selectedFlePages(domain,page,[{id}],()=>({}))
       assert.ok(configs.length && configs.every(c=>c.fleDossier?.part==='grammaire'),id)
       for(const c of configs) c.fleDossier.draw=seed

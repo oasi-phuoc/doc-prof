@@ -64,7 +64,7 @@ La graine de tirage par défaut vaut 27. La variable `FLE_SEED` permet de la cha
 
 ## Constituer un dossier de fiches témoins
 
-Pour une relecture rapide des trois niveaux, l’option `--temoins` sélectionne 18 exercices dans les menus de 14 leçons. On trouve entre autres les dialogues des salutations, les deux exercices de provenance, la lecture de l’heure, les comparaisons et les relatives. Chaque page élève est suivie de son corrigé.
+Pour une relecture rapide des trois niveaux, l’option `--temoins` sélectionne 21 exercices dans les menus de 14 leçons. On trouve entre autres les dialogues des salutations, les deux exercices de provenance, la lecture de l’heure, les comparaisons et les relatives. Chaque page élève est suivie de son corrigé.
 
 ```sh
 # Conserver les épreuves dans un dossier neuf
