@@ -8,6 +8,24 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  'a1-l07':{
+    4:['Lire l’agenda du cours','Choisissez le début de la question. Repérez le jour, l’heure, la durée ou un autre moment.'],
+    7:['Interroger un camarade sur son horaire','Lisez chaque note de l’agenda. Complétez la question avec le repère précis.'],
+    8:['Vérifier les questions du délégué','Le début en gras ne correspond pas à l’agenda. Réécrivez la question.'],
+    16:['Demander une précision sur le cours','Retrouvez le début de chaque question sans liste de mots.'],
+  },
+  campus:{
+    4:['Repérer une salle ou un trajet','Lisez la réponse de l’accueil. Choisissez le début de la question.'],
+    7:['Chercher son chemin sur le campus','Complétez la question. S’il s’agit d’une salle ou d’un étage, employez ce nom dans votre question.'],
+    8:['Corriger les questions des visiteurs','Remplacez le groupe en gras pour retrouver la question posée à l’accueil. Recopiez la question.'],
+    16:['Interroger la réception sans modèle','Retrouvez la question à partir de la réponse. Utilisez « salle » ou « étage » quand le repère est indiqué.'],
+  },
+  inscription:{
+    4:['Associer les questions et les réponses du guichet','Lisez la réponse du secrétariat et choisissez le bon début de question.'],
+    7:['Préparer une inscription','Complétez chaque question selon la réponse donnée par le secrétariat. Pour une heure précise, utilisez le mot « heure ».'],
+    8:['Rectifier une demande au secrétariat','Le mot en gras ne correspond pas à la réponse du guichet. Corrigez toute la question.'],
+    16:['Demander un renseignement sans aide','Complétez la question sans liste de mots. Pour une heure précise, utilisez le mot « heure ».'],
+  },
   'a1-l09':{
     4:['Reconnaître les qualités au travail','Lisez le portrait. Choisissez le groupe qui convient au sujet.'],
     7:['Décrire l’équipe','Complétez avec le verbe être au présent et la qualité indiquée. Accordez les deux mots.'],

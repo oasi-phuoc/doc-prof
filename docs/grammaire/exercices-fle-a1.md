@@ -192,11 +192,26 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| Les cours et les horaires | Interroger sur le moment | La question demande le repère indiqué dans la situation. | Ce mot est nouveau. Tu dois utiliser le dictionnaire. Comment demander l’heure ?<br>→ Ce mot est nouveau. À quelle heure faut-il utiliser le dictionnaire ? |
-| Se repérer dans l’école | Interroger sur une salle ou un étage | On demande dans quelle salle ou à quel étage. | Ce mot est nouveau. Tu dois consulter les dictionnaires. Comment demander la salle ?<br>→ Ce mot est nouveau. Dans quelle salle faut-il consulter les dictionnaires ? |
+| Les cours et les horaires | Interroger sur le moment | La question porte sur le jour, l’heure, la durée ou un autre moment. | On vous répond « Lundi. » Vous cherchez le jour de la semaine. Comment compléter « … commence la semaine de stage » ?<br>→ Quel jour commence la semaine de stage ? |
+| Se repérer dans l’école | Interroger sur une salle ou un étage | Distinguez le lieu du chemin à suivre. Pour une salle, dites « quelle ». Pour un étage, dites « quel ». | On vous répond « En salle deux. » Vous cherchez la salle. Comment compléter « … faut-il apporter les chaises » ?<br>→ Dans quelle salle faut-il apporter les chaises ? |
 | Le matériel et les consignes | Demander un objet ou une personne | Qui demande une personne et quoi demande une chose. | Tu dois utiliser le dictionnaire. Comment demander le nom de l’objet ?<br>→ Pour utiliser le dictionnaire, tu cherches quoi ? |
 | Les devoirs et les examens | Demander une date ou une quantité | Combien de temps demande une durée, pour quand une date limite. | Ce mot est nouveau. Tu dois chercher la définition. Comment demander la durée ?<br>→ Ce mot est nouveau. Combien de temps faut-il pour chercher la définition ? |
-| L’inscription et la carte d’étudiant | Choisir le mot interrogatif | Le mot choisi demande le lieu, le moment ou la manière. | Tu dois demander le tarif. Comment demander le moment ?<br>→ Quand faut-il demander le tarif ? |
+| L’inscription et la carte d’étudiant | Choisir le mot interrogatif | La question correspond au renseignement demandé. Pour un tarif en francs, utilisez combien. | On vous répond « Le directeur. » Vous cherchez la personne. Comment compléter « … remplit la partie réservée à l’école » ?<br>→ Qui remplit la partie réservée à l’école ? |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| Les cours et les horaires | G04 · Lire l’agenda du cours | Choisissez le début de la question. Repérez le jour, l’heure, la durée ou un autre moment. |
+| Les cours et les horaires | G07 · Interroger un camarade sur son horaire | Lisez chaque note de l’agenda. Complétez la question avec le repère précis. |
+| Les cours et les horaires | G08 · Vérifier les questions du délégué | Le début en gras ne correspond pas à l’agenda. Réécrivez la question. |
+| Les cours et les horaires | G16 · Demander une précision sur le cours | Retrouvez le début de chaque question sans liste de mots. |
+| Se repérer dans l’école | G04 · Repérer une salle ou un trajet | Lisez la réponse de l’accueil. Choisissez le début de la question. |
+| Se repérer dans l’école | G07 · Chercher son chemin sur le campus | Complétez la question. S’il s’agit d’une salle ou d’un étage, employez ce nom dans votre question. |
+| Se repérer dans l’école | G08 · Corriger les questions des visiteurs | Remplacez le groupe en gras pour retrouver la question posée à l’accueil. Recopiez la question. |
+| Se repérer dans l’école | G16 · Interroger la réception sans modèle | Retrouvez la question à partir de la réponse. Utilisez « salle » ou « étage » quand le repère est indiqué. |
+| L’inscription et la carte d’étudiant | G04 · Associer les questions et les réponses du guichet | Lisez la réponse du secrétariat et choisissez le bon début de question. |
+| L’inscription et la carte d’étudiant | G07 · Préparer une inscription | Complétez chaque question selon la réponse donnée par le secrétariat. Pour une heure précise, utilisez le mot « heure ». |
+| L’inscription et la carte d’étudiant | G08 · Rectifier une demande au secrétariat | Le mot en gras ne correspond pas à la réponse du guichet. Corrigez toute la question. |
+| L’inscription et la carte d’étudiant | G16 · Demander un renseignement sans aide | Complétez la question sans liste de mots. Pour une heure précise, utilisez le mot « heure ». |
 
 ### [A1.10 · Je me couche tôt.](exercices-a1-par-sous-theme.md#a110)
 

@@ -109,6 +109,9 @@ const targets:[string,string,string][]=[
 const byUnit = new Map(targets.flatMap(([units,focus,criterion])=>
   units.split(' ').map(unit=>[unit,{focus,criterion}] as const)))
 export function grammarTarget(unit:string,revision=2) {
+  if (unit==='a1-l07' && revision===2) return {focus:'la question sur l’horaire',criterion:'La question porte sur le jour, l’heure, la durée ou un autre moment.'}
+  if (unit==='campus' && revision===2) return {focus:'la question pour trouver son chemin',criterion:'Distinguez le lieu du chemin à suivre. Pour une salle, dites « quelle ». Pour un étage, dites « quel ».'}
+  if (unit==='inscription' && revision===2) return {focus:'la question à poser au guichet',criterion:'La question correspond au renseignement demandé. Pour un tarif en francs, utilisez combien.'}
   if (unit==='a2-l04' && revision===2) return {
     focus:'le passé composé des démarches à la commune',
     criterion:'Le sujet des notes reste le même. La démarche terminée est au passé composé avec avoir.',
