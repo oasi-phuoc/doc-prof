@@ -120,6 +120,7 @@ import { lecturesA2l13 } from './a2-l13'
 import { lecturesSentiera2 } from './sentierA2'
 import { lecturesA2l14 } from './a2-l14'
 import { lecturesGardea2 } from './gardeA2'
+import { lecturesA2l15 } from './a2-l15'
 
 const supplements:Record<string,Support[]> = {
   salutations, identite, nationalites, metiers,
@@ -227,6 +228,7 @@ const supplements:Record<string,Support[]> = {
   'sentierA2': lecturesSentiera2,
   'a2-l14': lecturesA2l14,
   'gardeA2': lecturesGardea2,
+  'a2-l15': lecturesA2l15,
 }
 
 export function lecturesPour(unit:string) {
