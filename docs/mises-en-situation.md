@@ -296,10 +296,10 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 
 | Sous-thème | Grammaire à mobiliser | Situation | État |
 |---|---|---|---|
-| 1. Les moments de la journée | Ordonner les actions avec un connecteur | Choisir une heure pour un appel en famille | Texte prêt |
-| | | Établir le programme d’une journée d’accueil | Texte prêt |
-| | | Laisser un message indiquant ses disponibilités | Texte prêt |
-| | | Remettre les étapes d’une journée de stage dans le bon ordre | Texte prêt |
+| 1. Les moments de la journée | Ordonner les actions avec un connecteur | Choisir une heure pour un appel en famille | Disponible |
+| | | Établir le programme d’une journée d’accueil | Disponible |
+| | | Laisser un message indiquant ses disponibilités | Disponible |
+| | | Remettre les étapes d’une journée de stage dans le bon ordre | Disponible |
 | 2. Les habitudes du matin et du soir | Accorder le pronom et le verbe | Organiser son matin pour arriver à l’heure | Texte prêt |
 | | | Partager la salle de bains sans se retarder | Texte prêt |
 | | | Comparer deux routines pour choisir un horaire de réveil | Texte prêt |
