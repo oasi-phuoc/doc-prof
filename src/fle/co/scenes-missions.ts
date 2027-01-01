@@ -228,6 +228,7 @@ const scenes:[code:number,id:string,step:number,group:string][]=[
   [619,'atelier-cadeaux-1',3,'livre-cadeau'],
   [620,'atelier-cadeaux-2',2,'contributions'],
   [621,'atelier-cadeaux-3',2,'brochure-musee'],
+  [622,'atelier-cadeaux-4',2,'papier-cadeau'],
 ]
 
 export const missionScenes=scenes.flatMap(([code,id,step,group])=>{

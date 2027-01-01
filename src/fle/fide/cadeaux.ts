@@ -404,4 +404,138 @@ export const cadeaux: Partial<Record<MissionId,Atelier>> = {
     ],
     follow:'Inversez les rôles et choisissez un cadeau pour une amie qui aime la musique.'
   },
+  'atelier-cadeaux-4':{
+    start:'Leïla apporte une boîte de chocolats à sa voisine. Elle passe à la papeterie pour la faire emballer. Elle a trois francs pour l’emballage.',
+    goals:[
+      'Je peux demander un emballage.',
+      'Je peux décrire le papier que je veux.',
+      'Je peux demander le prix du service.',
+      'Je peux vérifier ce qui est gratuit.'
+    ],
+    priority:'Je veux faire emballer ma boîte et savoir si le ruban coûte quelque chose.',
+    titles:{
+      listening:'Je distingue ce qui est offert',
+      read:'Je lis le tarif des emballages',
+      dialogue:'Je choisis la couleur du ruban',
+      writing:'Je laisse un mot à la papeterie'
+    },
+    lexicon:[
+      ['une boîte de chocolats','vocabulaire/desserts/boite-de-chocolats','C’est le cadeau de Leïla.'],
+      ['une cerise','vocabulaire/fruits/cerise','Deux de ces fruits décorent la boîte.'],
+      ['un ruban','vocabulaire/objets/ruban','Ken fait un joli nœud avec.'],
+      ['un cadeau','vocabulaire/objets/cadeau','Leïla va l’offrir à sa voisine.']
+    ],
+    listen:{
+      scene:2,
+      questions:[
+        ['Que veut faire emballer Leïla ?','Une boîte de chocolats.'],
+        ['Quel dessin voit-on sur le papier bleu ?','Des étoiles.'],
+        ['Combien coûte le papier cadeau ?','Deux francs.'],
+        ['De quelle couleur est le ruban choisi ?','Il est doré.'],
+        ['Pourquoi Leïla paie-t-elle seulement le papier ?','Le ruban est offert.']
+      ],
+      sounds:[
+        ['cette boîte de chocolats / cette boîte de biscuits','cette boîte de chocolats'],
+        ['avec des fleurs / avec des étoiles','avec des étoiles'],
+        ['le ruban doré / le ruban argenté','le ruban doré']
+      ]
+    },
+    document:{
+      title:'Papeterie des Rives · Service des cadeaux',
+      text:'Nous emballons vos cadeaux au fond du magasin, à côté des cartes. Le papier coûte 2 francs pour une petite boîte et 4 francs pour une grande boîte. Le ruban est gratuit. Pour 1 franc de plus, choisissez une petite étiquette pour écrire un prénom. Dernier paquet à 17 h 30.',
+      questions:[
+        ['Où se trouve le service des cadeaux ?','Au fond du magasin, à côté des cartes.'],
+        ['Quel est le prix du papier pour une grande boîte ?','Quatre francs.'],
+        ['Que peut-on écrire sur la petite étiquette ?','Un prénom.'],
+        ['À quelle heure le personnel emballe-t-il le dernier paquet ?','À 17 h 30.']
+      ],
+      decision:['Leïla veut écrire le prénom de sa voisine. Avec trois francs, peut-elle prendre le papier, le ruban et une étiquette pour sa petite boîte ? Expliquez.','Oui. Le papier coûte deux francs, l’étiquette un franc et le ruban est gratuit. Cela fait trois francs.']
+    },
+    languageTitle:'Je demande un service',
+    language:{
+      title:'Vous pouvez… ?',
+      rule:'Pour demander un service, dites « Vous pouvez » puis le verbe à l’infinitif. Ajoutez « s’il vous plaît ». Par exemple, « Vous pouvez fermer le paquet, s’il vous plaît ? »',
+      practice:[
+        ['Vous pouvez … cette boîte ? (emballer)','Vous pouvez emballer cette boîte ?'],
+        ['Vous pouvez … le ruban bleu ? (montrer)','Vous pouvez montrer le ruban bleu ?'],
+        ['Vous pouvez … une étiquette ? (ajouter)','Vous pouvez ajouter une étiquette ?'],
+        ['Vous pouvez … le prix sur la boîte ? (cacher)','Vous pouvez cacher le prix sur la boîte ?']
+      ],
+      change:['Faites une demande polie avec « couper le ruban ».','Vous pouvez couper le ruban, s’il vous plaît ?'],
+      speak:['Vous voulez un nœud. Demandez ce service à la personne qui prépare le cadeau.','Vous pouvez faire un nœud, s’il vous plaît ?'],
+      tip:'Montrez le geste puis demandez le service avec le verbe qui correspond.'
+    },
+    writing:{
+      draft:['Vous pouvez ajoutez une carte ?','Vous pouvez ajouter une carte ?'],
+      fields:[
+        ['Objet à emballer','Petite boîte de chocolats'],
+        ['Papier','Bleu avec des étoiles'],
+        ['Ruban','Doré'],
+        ['Prix sans étiquette','2 francs']
+      ],
+      taskTitle:'Un paquet à préparer',
+      task:['Vous laissez votre petite boîte à la papeterie. Écrivez un mot pour la personne qui prépare le paquet. Décrivez la boîte pour la reconnaître. Précisez le papier, le ruban et votre heure de retour. Signez.','Bonjour, ma boîte de chocolats a deux cerises sur le couvercle. Vous pouvez l’emballer avec le papier bleu à étoiles et le ruban doré ? Je reviens à 16 h. Merci ! Leïla'],
+      review:'La personne peut-elle reconnaître votre boîte, préparer le paquet et savoir quand vous revenez ?'
+    },
+    dialogueFirst:true,
+    dialogue:{
+      speakers:['Ken','Leïla'],
+      order:[4,2,1,3],
+      lines:[
+        'Le papier est prêt. Vous voulez aussi un ruban ?',
+        'Oui. Quelles couleurs avez-vous ?',
+        'Il y a du rouge et du doré.',
+        'Le doré, s’il vous plaît. Il va bien avec les étoiles.'
+      ],
+      change:['Il reste seulement le ruban rouge. Vous préférez un paquet sans ruban. Que dites-vous ?','Merci, mais je préfère le paquet sans ruban.']
+    },
+    forms:[
+      ['Demandez un service.','Vous pouvez emballer ma boîte, s’il vous plaît ?'],
+      ['Montrez votre choix.','Je voudrais ce papier avec des étoiles.'],
+      ['Demandez le tarif.','Combien coûte l’emballage ?'],
+      ['Vérifiez le supplément.','Je dois payer le ruban en plus ?']
+    ],
+    help:'Vous pouvez… ? · Je voudrais ce papier. · Combien coûte… ? · C’est offert ?',
+    partner:'Je peux ajouter une étiquette pour un franc. Vous la voulez ?',
+    reply:'Oui, merci. Cela fait bien trois francs avec le papier ?',
+    cards:['Leïla','Ken','Observation'],
+    roles:[
+      'Vous êtes Leïla. Vous avez trois francs pour emballer une petite boîte. Demandez le papier à étoiles, puis le prix avec le ruban. Confirmez votre choix.',
+      'Vous êtes Ken. Proposez le papier bleu à étoiles. Il coûte deux francs. Le ruban est offert. Vérifiez ce que la cliente veut avant de commencer.'
+    ],
+    observation:'Leïla pose-t-elle une question sur le prix ? Ken indique-t-il ce qui est gratuit ?',
+    success:'Vous pouvez emballer ma boîte ? — Bien sûr, avec ce papier bleu ? — Oui. Combien coûte le papier ? — Deux francs. — Et le ruban ? — Il est offert. — Alors, je prends les deux !',
+    twistFor:'B',
+    twist:'Il ne reste plus de papier à étoiles. Proposez un papier à fleurs au même prix.',
+    outcome:'Je n’ai plus de papier à étoiles. Ce papier à fleurs coûte aussi deux francs. Il vous plaît ?',
+    events:[
+      'Un autre papier',
+      {label:'Le prix à cacher',twistFor:'A',twist:'Vous voyez encore le prix des chocolats sur la boîte. Demandez de le retirer avant d’emballer.',outcome:'Vous pouvez enlever le prix avant de fermer le paquet, s’il vous plaît ?'},
+      {label:'Un prénom à écrire',twistFor:'A',twist:'Vous voulez écrire « Sara » sur une étiquette. Demandez son prix et un stylo.',outcome:'Combien coûte une étiquette ? Vous pouvez me prêter un stylo pour écrire Sara ?'}
+    ],
+    transfer:['Pour votre livre, la libraire propose un sac en papier gratuit ou un sac en tissu à trois francs. Vous avez deux francs. Demandez le sac qui convient et vérifiez son prix.','Je voudrais le sac en papier, s’il vous plaît. Il est bien gratuit ?'],
+    field:'Observez les services proposés à une caisse ou sur la page d’une boutique. Cherchez le prix d’un sac ou d’un emballage.',
+    fieldQuestion:'Que pouvez-vous demander et combien cela coûte-t-il ?',
+    guide:{
+      first:'Repérer le cadeau et le matériel pour l’emballer.',
+      second:'Demander un service et vérifier le prix.',
+      spot:'Suivre la boîte aux cerises avant et après l’emballage.',
+      hear:'Distinguer les cinq francs proposés des deux francs à payer.',
+      read:'Repérer la taille de la boîte et les options.',
+      teach:'Associer un geste à chaque infinitif.',
+      check:'Demander si le ruban change le prix du paquet.',
+      props:'Une boîte, deux feuilles colorées et un ruban.',
+      support:'Montrer les objets à mesure que la cliente les nomme.',
+      game:'Changer de papier et de ruban après le premier échange.',
+      challenge:'Demander une étiquette en respectant le budget.',
+      result:'Leïla obtient l’emballage demandé et sait ce qu’elle va payer.'
+    },
+    criteria:[
+      'Demande le service.',
+      'Décrit le papier.',
+      'Vérifie le prix.',
+      'Confirme le choix.'
+    ],
+    follow:'Inversez les rôles et choisissez un sac pour un livre.'
+  },
 }

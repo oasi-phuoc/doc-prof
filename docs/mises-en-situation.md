@@ -353,7 +353,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | 2. Choisir un cadeau | Accorder coûter avec le cadeau | Trouver un cadeau avec un budget limité | Disponible |
 | | | Réunir les contributions pour un cadeau commun | Disponible |
 | | | Choisir entre un objet et une sortie | Disponible |
-| | | Demander un emballage cadeau et son prix | Texte prêt |
+| | | Demander un emballage cadeau et son prix | Disponible |
 | | | Vérifier le total de deux cadeaux sur le ticket | Texte prêt |
 | 3. Choisir une couleur | Accorder une couleur | Demander un pull dans une autre couleur | Texte prêt |
 | | | Identifier sa valise grâce à ses couleurs | Texte prêt |
