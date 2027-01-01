@@ -6,6 +6,7 @@ import { sorties } from './initiatives/sorties'
 import { rencontres } from './initiatives/rencontres'
 import { entraide } from './initiatives/entraide'
 import { repasAteliers } from './initiatives/repasAteliers'
+import { excursions } from './initiatives/excursions'
 import { transport } from './initiatives/transport'
 import { achats } from './initiatives/achats'
 
@@ -3615,4 +3616,5 @@ export const initiatives: Partial<Record<string, Assignment[]>> = {
   ...rencontres,
   ...entraide,
   ...repasAteliers,
+  ...excursions,
 }
