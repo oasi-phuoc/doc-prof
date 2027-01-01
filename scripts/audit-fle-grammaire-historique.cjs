@@ -281,6 +281,7 @@ for(const [unit,id,label,next,why] of [
   ['a2-l18','a2-l18/1','Comparer deux durées','a2-l18/2','Associer les minutes aux trajets et expliquer l’inversion entre temps et rapidité.'],
   ...['salsaA2','a2-l07'].map(unit=>[unit,unit+'/1','Ajouter y devant un verbe',unit+'/2','Récrire le groupe verbal en plaçant y au présent, à la forme négative, avant l’auxiliaire ou devant l’infinitif.']),
   ...['orientationA2','a2-l20'].map(unit=>[unit,unit+'/1','Ajouter en devant un verbe',unit+'/2','Reprendre le nom, placer en et restituer la quantité, y compris au singulier.']),
+  ['descriptionLieu','descriptionLieu/1','La description du lieu','descriptionLieu/2','Choisir le présentatif ou situer avec un pronom selon la question. Garder la position illustrée par le canari.'],
   ['a1-l03','a1-l03/1','Les invitations','a1-l03/2','Répondre non à la question avec le même verbe. Justifier le refus ou la rectification et respecter la place de la négation.'],
   ['buffet','buffet/1','Le buffet','buffet/2','Se répartir les tâches du buffet et accorder apporter et partager avec un groupe de plusieurs personnes.'],
   ['rituels','rituels/1','Les habitudes du matin et du soir','rituels/2','Retrouver le pronom et la terminaison du verbe avec les gestes illustrés du lever au coucher.'],

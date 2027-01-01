@@ -859,7 +859,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   const {stepTitle}=get('dossier/parcours')
   const {exerciseTitle}=get('entrainement/titles')
   let count=0
-  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2','reportageA2','a2-l05','piqueNiqueA2','a2-l06','preparatifsA2','a2-l08','venteLivresA2','a2-l09','collecteA2','a2-l10','menuVegetarienA2','a2-l11','poterieA2','a2-l12','saladeA2','a2-l13','sentierA2','a2-l14','gardeA2','a2-l15','parcoursSanteA2','a2-l16','coursesA2','a2-l17','pauseA2','a2-l19','boulangerieA2','a2-l21','candidatureA2','a2-l22','creationA2','a2-l23','depotA2','a2-l24','salsaA2','a2-l07','orientationA2','a2-l20','animaux','voisinage','a1-l06','vieClasse','itineraire','a1-l05','reparateurs','pannes','logements','a1-l04','adresse','outilsBureau','entreprise','a1-l09','qualites','a1-l07','campus','inscription','materiel','devoirs','tempsJournee','troisRepas','rituels','a1-l08','quotidien','a1-l03','buffet']) {
+  for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','heureInvitation','portrait','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2','reportageA2','a2-l05','piqueNiqueA2','a2-l06','preparatifsA2','a2-l08','venteLivresA2','a2-l09','collecteA2','a2-l10','menuVegetarienA2','a2-l11','poterieA2','a2-l12','saladeA2','a2-l13','sentierA2','a2-l14','gardeA2','a2-l15','parcoursSanteA2','a2-l16','coursesA2','a2-l17','pauseA2','a2-l19','boulangerieA2','a2-l21','candidatureA2','a2-l22','creationA2','a2-l23','depotA2','a2-l24','salsaA2','a2-l07','orientationA2','a2-l20','animaux','voisinage','a1-l06','vieClasse','itineraire','a1-l05','reparateurs','pannes','logements','a1-l04','adresse','outilsBureau','entreprise','a1-l09','qualites','a1-l07','campus','inscription','materiel','devoirs','tempsJournee','troisRepas','rituels','a1-l08','quotidien','a1-l03','buffet','descriptionLieu']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
     for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
@@ -886,7 +886,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,397)
+  assert.equal(count,401)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{
@@ -2443,6 +2443,32 @@ test('Invitations et buffet · refuser en expliquant sa réponse, conjuguer le v
         assert.equal(c.full.replace(c.answer,verbe).replace(/^Je ([aeioué])/,'J’$1'),c.source,c.id)
         assert.equal(tokens.filter(t=>t.category==='negation').length,2,c.id)
       }
+    }
+  })
+})
+
+test('Description du lieu · identifier, annoncer une présence ou reprendre le nom avec un pronom',()=>{
+  const {positions}=get('vocabulaire/description')
+  const {existsSync}=require('node:fs')
+  const {grammarTokens}=get('entrainement/grammar-tokens')
+  verifierAteliers('descriptionLieu',[2,23,47],(c,panel,id)=>{
+    const [repere,question]=c.hint.split(' • ')
+    const image=positions.find(v=>v.word===repere).image
+    assert.ok(existsSync(root+'/public'+image),image)
+    assert.ok(panel.includes(image) && panel.includes(question),c.id)
+    if(id===8)assert.ok(panel.includes('<b>'+c.wrong+'</b>'),c.id)
+  },cases=>{
+    assert.deepEqual(new Set(cases.map(c=>c.hint.split(' • ')[0])),new Set(positions.map(v=>v.word)))
+    assert.deepEqual(new Set(cases.map(c=>c.answer)),new Set(['C’est','Ce sont','Il y a','Il est','Elle est','Ils sont','Elles sont']))
+    for(const c of cases){
+      const [repere,question]=c.hint.split(' • ')
+      assert.ok(grammarTokens(c.full,c.id).some(t=>t.category==='verbe'),c.id)
+      assert.ok((question+' '+c.full).includes(repere.replace(/ de$/,'')),c.id)
+      if(question.startsWith('Où ')){
+        assert.ok(c.answer.endsWith(/^Où (sont|se trouvent)/.test(question)?' sont':' est'),c.id)
+        assert.match(c.answer,/^(Il|Elle)s? /)
+      }else if(/^Que |^Qu’est-ce que/.test(question))assert.equal(c.answer,'Il y a')
+      else assert.ok(['C’est','Ce sont'].includes(c.answer))
     }
   })
 })

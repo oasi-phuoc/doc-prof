@@ -8,6 +8,12 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  descriptionLieu:{
+    4:['Nommer, montrer ou situer ?','Lisez la question. Choisissez les premiers mots de la réponse. Le canari vous rappelle le mot de lieu.'],
+    7:['Où sont les objets ?','Complétez chaque dialogue. Pour répondre à une question avec « où », reprenez le nom avec il, elle, ils ou elles.'],
+    8:['Vérifier les réponses du guide','Le début de la réponse est incorrect. Corrigez les mots en gras. Recopiez la réponse complète.'],
+    16:['Guider un visiteur','Répondez sans modèle. Nommez ce que vous montrez, dites ce que vous voyez ou indiquez la position.'],
+  },
   buffet:{
     4:['Répartir les préparatifs du buffet','Regardez la carte et le sujet. Entourez la bonne forme du verbe.'],
     7:['Qui apporte quoi ?','Complétez les notes du buffet avec apporter ou partager au présent. Regardez le verbe de chaque carte.'],

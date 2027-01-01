@@ -74,12 +74,16 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| La description du lieu | Nommer, signaler une présence et situer | La réponse nomme un objet, indique sa présence ou le situe. | Que vois-tu au milieu de la place ?<br>→ Au milieu de la place, il y a une fontaine. |
+| La description du lieu | Nommer, signaler une présence et situer | La réponse nomme un objet, indique sa présence ou le situe. | Indication · à côté de l’entrée principale. Où est le guichet des billets ?<br>→ Il est à côté de l’entrée principale. |
 | La description physique | Choisir être ou avoir pour décrire | Vérifiez le sujet. Employez être avec grand ou jeune et avoir avec les cheveux, une barbe ou une moustache. | Deux frères essaient des costumes. Ils ont tous les deux une silhouette fine. Comment leur parler avec « très mince » ?<br>→ Vous êtes tous les deux très minces. |
 | Le caractère | Décrire le caractère avec être et un adjectif | L’adjectif s’accorde avec la personne ou le groupe décrit. | Ma fille se ronge les ongles avant le contrôle. Comment est ma fille avant le contrôle ?<br>→ Avant le contrôle, ma fille est nerveuse. |
 
 | Sous-thème | Activité spécifique | Consigne imprimée |
 | --- | --- | --- |
+| La description du lieu | G04 · Nommer, montrer ou situer ? | Lisez la question. Choisissez les premiers mots de la réponse. Le canari vous rappelle le mot de lieu. |
+| La description du lieu | G07 · Où sont les objets ? | Complétez chaque dialogue. Pour répondre à une question avec « où », reprenez le nom avec il, elle, ils ou elles. |
+| La description du lieu | G08 · Vérifier les réponses du guide | Le début de la réponse est incorrect. Corrigez les mots en gras. Recopiez la réponse complète. |
+| La description du lieu | G16 · Guider un visiteur | Répondez sans modèle. Nommez ce que vous montrez, dites ce que vous voyez ou indiquez la position. |
 | La description physique | G04 · Classer les détails du portrait | Écrivez le verbe conjugué dans la bonne colonne. |
 | La description physique | G07 · Écrire les légendes | Écrivez chaque légende avec être ou avoir au présent. |
 | La description physique | G16 · Décrire une personne sans aide | Écrivez chaque légende avec être ou avoir au présent. |
