@@ -1,0 +1,37 @@
+.fle-training .flg-logement {
+  display:grid;
+  gap:var(--fle-question-padding,25px);
+  font-size:var(--fle-body,14pt);
+  line-height:1.45;
+}
+.fle-training section:has(.flg-logement) > .fle-instruction { margin-bottom:var(--fle-question-padding,25px); }
+.flg-ligne { display:grid; grid-template-columns:7mm minmax(0,1fr); break-inside:avoid; }
+.flg-paire { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3mm; }
+.flg-paire > div,.flg-recu { padding:1.5mm 2mm; background:var(--fd-soft); display:grid; align-items:center; text-align:center; }
+.fle-training .flg-paire img { object-fit:contain; width:28mm; height:16mm; justify-self:center; }
+.flg-recu { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2mm; }
+.fle-training .ft-guichet.flg-logement .fle-blank { min-width:16mm; }
+.fle-training .flg-logement .fle-line { min-height:var(--fle-writing-space,10mm); }
+.flg-tri { display:grid; grid-template-columns:minmax(0,1fr) repeat(3,21mm); text-align:center; }
+.flg-tri > span { border-bottom:.3mm solid var(--fle-ink); }
+.flg-tri > span + span { border-left:.3mm solid var(--fle-ink); }
+.flg-tri > :first-child { text-align:left; }
+.flg-entete { margin-left:7mm; background:var(--fd-soft); }
+.fle-training .flg-paire .flg-lot { display:flex; justify-content:center; flex-wrap:wrap; }
+.flg-lot > span { width:100%; }
+.flg-lot > div { position:relative; }
+.flg-lot > div > b { position:absolute; top:2mm; left:0; right:0; border:.4mm solid; background:#fff; transform:rotate(-10deg); }
+.fle-training .flg-lot img { width:20mm; height:16mm; object-fit:contain; }
+.flg-duo,.flg-plan { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3mm; align-items:center; }
+.flg-plan { gap:0; border:.35mm solid var(--fle-ink); margin-bottom:1mm; }
+.flg-cellule { display:flex; gap:2mm; align-items:center; justify-content:center; border:.28mm solid var(--fle-ink); height:18mm; }
+.flg-cellule > span { display:flex; }
+.flg-cellule > span + span { border-left:.3mm solid var(--fle-ink); padding-left:2mm; }
+.flg-plan .flg-cellule img,.fle-training .flg-duo .flg-cellule img { width:18mm; height:15mm; object-fit:contain; }
+.flg-logement[data-atelier="224"] .flg-cellule { height:15mm; }
+.flg-logement[data-atelier="224"] .flg-cellule img { height:13mm; }
+.flg-petit .flg-cellule { height:15mm; }
+.flg-petit .flg-cellule img { width:15mm; height:12mm; }
+.fle-training .flg-paire.flg-choix { grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.5mm; }
+.fle-training .flg-choix > div { padding:1mm; }
+.fle-training .flg-choix .flg-lot img { width:10mm; height:10mm; }

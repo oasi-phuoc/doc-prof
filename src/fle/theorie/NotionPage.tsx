@@ -1,3 +1,4 @@
+import { PetitPlan } from '../grammaire/a1/PlanLogement'
 import { RoueSaisons } from '../grammaire/a1/ProgrammeAnnuel'
 import { VueLieu } from '../grammaire/a1/ScenesLieu'
 import { vues } from '../grammaire/a1/lieux'
@@ -10,7 +11,7 @@ function focus(value:string) {
 
 export function NotionPage({page}:{page:Notion}) {
   return <div className="fg-lesson fg-notion" data-page="1" data-notion={page.id}>
-    {page.id==='prepositions-temporelles' ? <RoueSaisons/> : page.id==='nommer-ou-decrire' ? <div className="fl-double">
+    {page.id==='pieces-plan'||page.id==='pieces-nombre' ? <PetitPlan/> : page.id==='prepositions-temporelles' ? <RoueSaisons/> : page.id==='nommer-ou-decrire' ? <div className="fl-double">
       <div><VueLieu vue={vues[0]} pointe="cible"/>Qu’est-ce que c’est ?<p><b>C’est</b> une banane.</p></div>
       <div><VueLieu vue={vues[0]}/>Qu’est-ce qu’il y a à gauche de la pomme ?
         <p><b>Il y a</b> une banane à gauche de la pomme.</p></div>

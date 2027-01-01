@@ -100,9 +100,11 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
     const activity = fleTypes.find(t => unitFor(t) === unit)
     const menu = fleMenu(activity,{topic:activity.topic, exerciseType:activity.id})
     const archived=({'a1-l02':'G012',parente:'G013'})[unit]
-    if (unit==='a1-l03'||unit==='buffet') {
+    const parcoursA1={'a1-l03':[171,172,173,174,175,176],buffet:[191,192,193,194,195],
+      adresse:[201,202,203,204],logements:[211,212,213,214],'a1-l04':[221,222,223,224]}
+    if (parcoursA1[unit]) {
       assert.deepEqual(menu.items.filter(t=>t.options?.part==='grammaire').map(t=>t.options.training.ids[0]),
-        unit==='buffet'?[191,192,193,194,195]:[171,172,173,174,175,176],unit)
+        parcoursA1[unit],unit)
       for(let id=0;id<=16;id++){
         const training=id ? {subject:'grammaire',ids:[id]} : undefined
         const fleDossier={part:'grammaire',training,grammarRevision:2}

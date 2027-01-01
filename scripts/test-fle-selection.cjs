@@ -233,6 +233,11 @@ for (const [level,count,wordsCount] of [['a1',84,1304],['a2',55,830]]) test(leve
       assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)
       assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[191,192,193,194,195],unit)
       assert.ok(grammar.every(i=>i.options.grammarRevision===2),unit)
+    } else if (['adresse','logements','a1-l04'].includes(unit)) {
+      assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)
+      const codes={adresse:[201,202,203,204],logements:[211,212,213,214],'a1-l04':[221,222,223,224]}[unit]
+      assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),codes,unit)
+      assert.ok(grammar.every(i=>i.options.grammarRevision===2),unit)
     } else if (unit==='saisons') {
       assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)
       assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[151,152,153,154,155],unit)
@@ -589,7 +594,7 @@ test('A1 et A2 · le dossier proposé commence par les objectifs puis les cartes
     assert.ok(words.every(w=>w.image),unit)
     assert.ok(items.every(item=>item.category==='Communication' || unitFor(item.supplement ? dossierActivity(topic,item.id) : item.type)===unit),unit)
     const contexts = items.filter(item=>item.options?.context)
-    if(unit==='a1-l02'||unit==='parente'||unit==='a1-l03'||unit==='buffet'||situationBanks.get(unit)?.revision===3)assert.equal(contexts.length,0,unit)
+    if(unit==='a1-l02'||unit==='parente'||['a1-l03','buffet','adresse','logements','a1-l04'].includes(unit)||situationBanks.get(unit)?.revision===3)assert.equal(contexts.length,0,unit)
     else assert.ok(contexts.length && contexts.every(item=>!initial.has(item.id)),unit)
     const grammar = items.filter(item=>item.options?.part==='grammaire' && !item.options.context)
     assert.equal(initial.has('grammaire-17'),false)
@@ -607,6 +612,13 @@ test('A1 et A2 · le dossier proposé commence par les objectifs puis les cartes
     const face=buildWorksheets([theory],37)[0].items[0].flePage.dossier
     const rule=renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face,correction:false}))
     if (unit==='nationalites') assert.match(rule,/Je viens/); else if (unit==='metiers') assert.ok(rule.includes('Le verbe '),unit)
+    else if(unit==='a1-l04'){
+      const sheets=buildWorksheets([theory],37)
+      assert.equal(sheets.length,2)
+      assert.match(rule,/data-notion="pieces-plan"/)
+      const next=sheets[1].items[0].flePage.dossier
+      assert.match(renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face:next,correction:false})),/data-notion="pieces-nombre"/)
+    }
     else if(face.notion) assert.ok(rule.includes('data-notion="'+face.notion+'"') && rule.includes('Je retiens'),unit)
     else assert.ok(rule.includes(renderToStaticMarkup(situationBanks.get(unit)?.rule ?? chapter(unit).rule)),unit)
     const [intro,lexicon] = buildWorksheets([pages[0],pages.find(p=>p.fleDossier.view==='lexique')],37).map(page=>page.items[0].flePage.dossier)
@@ -894,8 +906,8 @@ test('FLE · le titre du texte, les images et le corrigé suivent le choix du te
 test('Grammaire · les 16 formats dépassent leur quantité initiale et gardent le même tirage sur une feuille',()=>{
   const {grammarRange}=get('fle/grammaire/questions')
   const {trainingCases}=get('fle/entrainement/Grammaire')
-  const {activity,generate}=setup('fle-a1-l04','a1-l04')
-  const bank=situationBanks.get('a1-l04')
+  const {activity,generate}=setup('fle-a1-l24','meteo')
+  const bank=situationBanks.get('meteo')
   const units=Object.values(subthemes).flat()
   for(const unit of units) for(let id=1;id<=16;id++) {
     const {max,value}=grammarRange(unit,id)

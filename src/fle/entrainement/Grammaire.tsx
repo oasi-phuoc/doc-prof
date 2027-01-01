@@ -1,3 +1,6 @@
+import { Distribution } from '../grammaire/a1/Distribution'
+import { Vitrine as VitrineLogement } from '../grammaire/a1/Vitrine'
+import { PlanLogement } from '../grammaire/a1/PlanLogement'
 import { ServiceBuffet } from '../grammaire/a1/Service'
 import { CartesInvitation } from '../grammaire/a1/Invitations'
 import { Horaires } from '../grammaire/a1/Horaires'
@@ -117,6 +120,12 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
     return <CartesInvitation {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='buffet' && id>=191 && id<=195)
     return <ServiceBuffet {...{id,draw,correction,batch,quantity,practice,start}}/>
+  if (unit==='adresse' && id>=201 && id<=204)
+    return <Distribution {...{id,draw,correction,batch,quantity,practice,start}}/>
+  if (unit==='logements' && id>=211 && id<=214)
+    return <VitrineLogement {...{id,draw,correction,batch,quantity,practice}}/>
+  if (unit==='a1-l04' && id>=221 && id<=224)
+    return <PlanLogement {...{id,draw,correction,batch,quantity,practice}}/>
   if (unit==='mois' && id>=141 && id<=145)
     return <AnnoncesMois {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='portrait' && id>=111 && id<=117)

@@ -130,7 +130,7 @@ export function dossierSteps(lesson: Course, unit: string, options: Options) {
   }
   const notion=options.notion ?? options.step?.notion
   // La fiche ancienne sans identifiant conserve sa page de cours originale.
-  const pages=!notion && (unit==='a1-l03' || unit==='buffet') ? [] : notions(unit,notion)
+  const pages=!notion && ateliers(unit) && grammarVersion(unit).grammarRevision!==3 ? [] : notions(unit,notion)
   const source = (options.step ? [options.step] : plan(lesson, unit, options)).flatMap(step=>{
     if (step.part!=='theorie' || !pages.length) return [step]
     const id=options.notion ?? step.notion
@@ -140,7 +140,7 @@ export function dossierSteps(lesson: Course, unit: string, options: Options) {
   })
   // Un seul onglet et une seule sélection pour les deux feuilles de théorie,
   // y compris quand l’ancienne fiche mémorise seulement l’étape de départ.
-  const expanded = unit==='nationalites' || unit==='metiers' || unit==='a1-l02'
+  const expanded = unit==='nationalites' || unit==='metiers' || unit==='a1-l02' || notion==='pieces-plan'
     ? source.flatMap(step=>step.part==='theorie' ? [0,1].map(index=>({...step,index,count:2})) : [step])
     : source
   // L’arbre et les cartes explicatives suivent le premier lot de mots.

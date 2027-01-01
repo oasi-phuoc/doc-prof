@@ -73,7 +73,25 @@ const buffet:Record<number,Etape>={
   194:['La liste commune','Une personne se désiste. Écrivez la phrase avec les deux nouveaux responsables.',3,50,'Les deux prénoms forment un sujet pluriel. Le verbe se termine par « ent ».'],
   195:['Le buffet à deux','Cachez la carte de votre partenaire. Posez une question chacun. Notez ce que chacun apporte, puis ce que vous partagez.',1,50,'Réponse possible. Les deux objets ont chacun un responsable. Le plat est partagé. Vérifiez les trois verbes et les deux questions.'],
 }
-const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet}
+const adresse:Record<number,Etape>={
+  201:['Suivre le facteur','Retrouvez le même envoi. Écrivez A ou B. Complétez avec « le », « la » ou « l’ ».',3,6,'Le numéro de suivi reste le même. On reprend le nom avec « le », « la » ou « l’ ».'],
+  202:['Compléter le message','Le même nom revient. Complétez avec « le », « la » ou « l’ ».',5,50,'Le nom est déjà connu. Devant une voyelle, « le » et « la » deviennent « l’ ».'],
+  203:['Rectifier un avis','Même numéro, même objet. Deux numéros différents, deux objets. Corrigez l’article du groupe en gras et réécrivez l’avis.',3,12,'Un nouvel objet demande « un » ou « une ». Pour reprendre le premier objet, utilisez « le », « la » ou « l’ ».'],
+  204:['Laisser un mot','Dites ce que vous avez reçu. Répétez le nom pour dire où se trouve l’objet.',3,50,'Réponse possible. Vérifiez le premier article, la reprise du même nom et le lieu. Acceptez une autre formulation qui garde ces trois éléments.'],
+}
+const logements:Record<number,Etape>={
+  211:['Trier les annonces','Cochez la colonne de l’article qui présente chaque offre.',6,22,'Avec une seule offre, utilisez « un » ou « une ». Avec plusieurs offres, choisissez « des ».'],
+  212:['Reconstituer la vitrine','Comptez les logements disponibles et entourez le groupe qui convient.',4,22,'Une image représente une offre. Comptez les offres et restez attentif au genre du nom.'],
+  213:['Actualiser les annonces','Une offre sur deux est louée. Écrivez le groupe qui reste avec « un » ou « une ».',4,11,'Le nom revient au singulier. Vérifiez son article.'],
+  214:['Dicter une offre','Dictez les deux offres indiquées avec « un », « une » ou « des ». Cachez les lettres de départ. Votre partenaire retrouve les images.',2,55,'Réponse possible. Vérifiez les deux types de biens et leur nombre. Les deux ordres sont acceptés.'],
+}
+const pieces:Record<number,Etape>={
+  221:['Légender le plan','Complétez chaque légende avec « le », « la », « l’ » ou « les ».',5,21,'Repérez les murs qui séparent les pièces. Pour les toilettes, on dit toujours « les ».'],
+  222:['Suivre la visite','Lisez la phrase. Notez la lettre du plan qui convient.',4,18,'Comptez les espaces séparés. « Les » désigne ici les deux pièces ou les deux espaces.'],
+  223:['Comparer deux plans','Observez les travaux. Écrivez la légende du nouveau plan avec son article.',3,18,'Une pièce peut devenir deux pièces, ou l’inverse. Vérifiez l’article et la fin du nom.'],
+  224:['Décrire les travaux','Nommez les deux pièces marquées d’une croix. Écrivez une phrase avec « Je repeins ».',2,36,'Réponse possible. Gardez les deux pièces marquées et leur article. Acceptez les deux ordres.'],
+}
+const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces}
 export const quantites = new Map(Object.values(collections).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))
 export function debutAtelier(unit:string,id:number) {
