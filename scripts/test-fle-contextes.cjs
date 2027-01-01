@@ -34,8 +34,9 @@ const faceOf=page=>generateFle(page,0).items[0].flePage.dossier
 const render=(face,correction=false)=>renderToStaticMarkup(createElement(ContextSheet,{face,correction}))
 const cases=html=>Array.from(html.matchAll(/data-case="([^"]+)"/g),m=>m[1])
 
-test('A1 à B1 · 145 objectifs en contexte et 46 objectifs archivés avec leurs corrigés',()=>{
+test('A1 à B1 · 139 objectifs en contexte et 52 objectifs archivés avec leurs corrigés',()=>{
   const archives={
+    'a1-l14':['G077','G078'],medicaments:['G079'],soins:['G080'],blessures:['G081'],garde:['G082'],
     'a1-l13':['G072'],consultation:['G073'],symptomes:['G074'],soignants:['G075'],centres:['G076'],
     monCorps:['G070'],monVisage:['G071'],'a1-l02':['G012'],parente:['G013'],descriptionLieu:['G015','G016'],portrait:['G017'],
     caractere:['G018'],dateInvitation:['G019','G020'],mois:['G021'],saisons:['G022'],heureInvitation:['G023'],'a1-l03':['G024','G025'],buffet:['G026'],
@@ -99,7 +100,7 @@ test('A1 à B1 · 145 objectifs en contexte et 46 objectifs archivés avec leurs
       }
     }
   }
-  assert.deepEqual(totals,{'fle-a1':57,'fle-a2':66,'fle-b1':22})
+  assert.deepEqual(totals,{'fle-a1':51,'fle-a2':66,'fle-b1':22})
   assert.equal(seen.size,155)
   assert.equal(banks.size,191)
   assert.equal(prompts.size,382+Object.values(variantes).flat().length)

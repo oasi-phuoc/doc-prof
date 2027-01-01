@@ -3,7 +3,7 @@ import { destination, nom } from './cabinet'
 import { soignant, niveaux } from './centres'
 import { ligne, trou, type Cas } from './Elements'
 
-function Relier({gauche,droite,correction,inverse}:{gauche:string[],droite:string[],correction:boolean,inverse?:boolean}){
+export function Relier({gauche,droite,correction,inverse}:{gauche:string[],droite:string[],correction:boolean,inverse?:boolean}){
   return <div className="fgc-relier">
     {gauche.map((texte,i)=><div key={i} className="fgc-duo">
       <div><b>{i?'B':'A'}.</b> {texte}　●</div><div>●　<b>{i+1}.</b> {droite[inverse?1-i:i]}</div>

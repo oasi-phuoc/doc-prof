@@ -1,3 +1,6 @@
+import { pharmacie } from './pharmacie'
+import { trousse } from './trousse'
+import { garde } from './garde'
 import { createRng, shuffle } from '@/math/rng'
 import { series } from '../../../comprehension/practice'
 import type { Notion } from '../../../theorie/model'
@@ -7,7 +10,7 @@ import { cabinet, sante } from './cabinet'
 import { centres } from './centres'
 import { corps } from './corps'
 
-const lecons:Record<string,Lecon>={...corps,...cabinet,...sante,...centres}
+const lecons:Record<string,Lecon>={...corps,...cabinet,...sante,...centres,...pharmacie,...trousse,...garde}
 export const notionsCahier:Record<string,Notion[]>={}
 export const parcoursCahier:Record<string,Record<number,Etape>>={}
 for(const [unit,{notion,exercices}] of Object.entries(lecons)){

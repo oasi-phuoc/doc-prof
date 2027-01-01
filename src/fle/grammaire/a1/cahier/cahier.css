@@ -19,3 +19,16 @@
 .fgc-groupe { white-space:nowrap; }
 .fle-training .ft-guichet.fgc-cahier .fgc-correction .fle-blank { min-width:55mm; }
 .fgc-note { padding:2mm 3mm; background:var(--fd-soft); }
+.fgc-produit { width:23mm; height:21mm; display:inline-block; vertical-align:middle; }
+.fgc-mini .fgc-produit { width:14mm; }
+.fgc-entoure { border:2px solid currentColor; border-radius:50%; padding:1mm 2mm; }
+.fgc-etiquettes { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2mm; }
+.fgc-etiquettes > div { border:1px solid currentColor; padding:2mm 0; text-align:center; }
+.fle-training .ft-guichet.fgc-cahier[data-atelier="673"] .fle-blank { min-width:50mm; }
+.fgc-rangee { display:flex; justify-content:space-evenly; align-items:center; border:1px solid var(--fle-ink); padding:2mm; border-radius:4mm; margin:1mm auto; }
+.fgc-rangee > span { width:23mm; height:18mm; border:1px dashed currentColor; text-align:center; }
+.fgc-liste { border-left:1px dashed currentColor; padding-left:3mm; }
+.fgc-cas .fgc-objet { width:22mm; height:17mm; object-fit:contain; vertical-align:middle; }
+.fgc-scene { width:54mm; margin:auto; }
+.fgc-porte { height:16mm; }
+.fgc-croisement { width:39mm; display:block; margin:auto; }

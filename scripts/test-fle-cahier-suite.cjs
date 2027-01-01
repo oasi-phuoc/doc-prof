@@ -15,6 +15,11 @@ const {theoryFor}=get('../components/generator/fle-selection')
 const {dossierPages}=get('dossier/worksheet')
 const {parcoursCahier,pratiqueModeleA1}=get('grammaire/a1/cahier')
 const parcours=[
+  ['a1-l14','obligation-pharmacie',671,[16,20,20,20]],
+  ['medicaments','quel-medicament',681,[24,15,18,12]],
+  ['soins','inventaire-trousse',691,[16,15,20,16,12]],
+  ['blessures','tomber-passe-compose',701,[8,20,12,16]],
+  ['garde','devoir-itineraire',711,[16,20,20,12]],
   ['a1-l13','localiser-douleur',621,[20,15,14,30]],
   ['consultation','proposer-rendez-vous',631,[12,20,14,12]],
   ['symptomes','sensations',641,[16,12,14,16]],
@@ -106,4 +111,18 @@ test('A1.16 · le cabinet, le service et les accords',()=>{
   assert.match(corrige('CabinetFiche','Cabinet',632,['lundi 4','mercredi 6']),/reporter/)
   assert.match(corrige('SanteFiche','Sante',643,['Nous','en hiver']),/Nous sommes enrhumées en hiver/)
   assert.match(corrige('CentresFiche','Centres',664,['l’accueil','le laboratoire','deuxième étage','en haut']),/On se retrouve au laboratoire, au deuxième étage/)
+})
+test('A1.17 · ordonnances, inventaire et chute',()=>{
+  const {personnel,quel}=get('grammaire/a1/cahier/pharmacie')
+  assert.equal(personnel('donner son adresse','nous'),'donner notre adresse')
+  assert.deepEqual(['flacon','étiquette','tubes','gouttes'].map(quel),['Quel','Quelle','Quels','Quelles'])
+  const {chute,imageDe,objets,compte}=get('grammaire/a1/cahier/trousse')
+  assert.deepEqual(['Il','Elle','Ils','Elles'].map(chute),['est tombé','est tombée','sont tombés','sont tombées'])
+  for(const produit of objets)assert.ok(require('node:fs').existsSync(root+'/public'+imageDe(produit)),produit)
+  assert.equal(compte('un pansement',2),'deux pansements')
+  const {Trousse}=get('grammaire/a1/cahier/TrousseFiche')
+  const corrige=(id,...texte)=>renderToStaticMarkup(createElement(Trousse,{id,texte,correction:true}))
+  assert.match(corrige(693,'un pansement','3','1'),/Il manque deux pansements\./)
+  assert.match(corrige(695,'une brosse','du dentifrice','complète'),/Il ne manque rien\./)
+  assert.match(corrige(703,'Alba','Inès'),/Alba et Inès sont tombées\./)
 })
