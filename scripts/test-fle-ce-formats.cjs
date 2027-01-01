@@ -72,8 +72,10 @@ const firstIndex = {
   'a1-l18':38,
   pension:38,
   chambre:38,
+  paysages:38,
 }
 const topics = {
+  paysages:/lac|montagne|rivière|glac|sentier|chemin|forêt|bois|paysage|vallée|colline|cascade|étang|marais|prairie|sommet|ruisseau|vignes|Rhin|pâturage/iu,
   chambre:/chambre|dortoir|lit|fauteuil|bureau|lampe|oreiller|tiroir|miroir|armoire|couverture|rideau|matelas|table de nuit/iu,
   pension:/demi-pension|pension|formule|repas|restaura|déjeuner|cuisine|buffet|pique-nique|terrasse|menu|manger/iu,
   'a1-l18':/chambre|réserv|hôtel|auberge|nuit|refuge|dortoir|séjour|pension|accueil|logement|réception/iu,
