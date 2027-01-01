@@ -1022,7 +1022,12 @@
       "scenes": ["David montre Maria à Joëlle.","Joëlle donne le classeur à Maria.","Maria serre la main du stagiaire à l’entrée.","Elle lui montre un bureau dans le couloir."],
       "firstClue": "Joëlle tient le classeur. David lui montre la collègue au pull jaune.",
       "transferAlt": "Dans une boulangerie, une boulangère en tablier blanc présente un nouvel apprenti à sa collègue."},
-    {"id": "atelier-a1-l09-3", "title": "Présenter l’équipe à un client", "question": "Qui présenter au client en premier ?", "answer": "La responsable", "alternative": "Le stagiaire", "detail": "Elle dirige le projet"},
+    {"id": "atelier-a1-l09-3", "title": "Présenter l’équipe à un client", "question": "Qui présenter au client en premier ?", "answer": "La responsable", "alternative": "Le stagiaire", "detail": "Elle dirige le projet",
+      "speakers": ["Line","Hugo"],
+      "exchange": ["Hugo, le client arrive. Qui présenter au client en premier ?","La responsable, bien sûr. Elle dirige le projet.","La dame avec la veste verte ?","Oui, elle s’appelle Claire. Elle va présenter le parc.","Et toi, tu parles des arbres ?","Oui. Le stagiaire a préparé les dessins pour moi.","Les dessins sont dans le dossier rouge. Je te les montre ?","Après, merci. On frappe à la porte !"],
+      "scenes": ["Hugo parle à Line près de la maquette.","Line ouvre la porte au client.","Le client serre la main de la responsable.","Hugo montre les arbres et Line ouvre le dossier."],
+      "firstClue": "Hugo a une petite branche à la main. Le client n’est pas encore là.",
+      "transferAlt": "Dans un magasin de vélos, une vendeuse présente le mécanicien à un client qui tient un casque."},
     {"id": "atelier-a1-l09-4", "title": "Écrire un mot de départ pour une collègue", "question": "Que souhaiter à notre collègue ?", "answer": "Bonne retraite", "alternative": "Bon anniversaire", "detail": "Elle quitte son poste vendredi"},
     {"id": "atelier-a1-l09-5", "title": "Former des binômes aux qualités complémentaires", "question": "Qui peut travailler avec Lila ?", "answer": "Nils", "alternative": "Tom", "detail": "Lila écrit et Nils dessine"}
   ],

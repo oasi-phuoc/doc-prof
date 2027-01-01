@@ -332,7 +332,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Trouver un adaptateur pour une présentation | Disponible |
 | 2. Les collègues | Accorder l’adjectif avec le sujet | Accueillir un collègue le premier jour | Disponible |
 | | | Choisir un collègue pour accompagner un stagiaire | Disponible |
-| | | Présenter l’équipe à un client | Texte prêt |
+| | | Présenter l’équipe à un client | Disponible |
 | | | Écrire un mot de départ pour une collègue | Texte prêt |
 | | | Former des binômes aux qualités complémentaires | Texte prêt |
 | 3. Dans l’entreprise | Former le futur proche | Trouver son responsable sur le lieu de stage | Texte prêt |

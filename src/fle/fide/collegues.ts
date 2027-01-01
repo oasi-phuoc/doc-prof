@@ -24,6 +24,7 @@ export const collegues: Partial<Record<MissionId,Atelier>> = {
       ['l’ordinateur','grammaire/fle/parcours/a2-mot-ordinateur','On écrit un courriel avec cet appareil.']
     ],
     listen:{
+      scene:1,
       questions:[
         ['Qui demande conseil à Marc ?','Nora.'],
         ['Où doit-elle attendre le collègue ?','À la réception, à côté de la porte.'],
@@ -165,6 +166,7 @@ export const collegues: Partial<Record<MissionId,Atelier>> = {
       ['l’escalier','grammaire/fle/parcours/a2-mot-escalier','On le prend pour monter à l’étage.']
     ],
     listen:{
+      scene:1,
       questions:[
         ['Qui cherche un guide pour le stagiaire ?','Joëlle.'],
         ['Pourquoi David propose-t-il Maria ?','Elle connaît tout le service.'],
@@ -283,5 +285,147 @@ export const collegues: Partial<Record<MissionId,Atelier>> = {
       'Confirme la rencontre.'
     ],
     follow:'Préparez un plan de visite de deux salles pour une nouvelle personne.'
+  },
+  'atelier-a1-l09-3':{
+    start:'Le client vient voir le projet de parc. Line doit lui présenter deux collègues. Elle vérifie avec Hugo le rôle de chacun.',
+    goals:[
+      'Je peux accueillir un client.',
+      'Je peux présenter une collègue.',
+      'Je peux décrire une fonction.',
+      'Je peux orienter une question.'
+    ],
+    priority:'Je veux que le client sache à qui poser ses questions sur le parc.',
+    titles:{
+      listening:'Je repère qui fait quoi',
+      read:'Je trouve le bon contact',
+      dialogue:'Je présente mes collègues',
+      writing:'Je prépare le message de suivi'
+    },
+    lexicon:[
+      ['le dossier','grammaire/fle/parcours/a2-mot-dossier','Line y range les documents du projet.'],
+      ['le dessin','grammaire/fle/parcours/a2-mot-dessin','Il montre au client la forme d’un arbre.'],
+      ['le parc','grammaire/fle/parcours/a2-mot-parc','On peut s’y promener ou s’asseoir sur un banc.'],
+      ['la porte','grammaire/fle/parcours/a2-mot-porte','Le client frappe avant d’entrer.']
+    ],
+    listen:{
+      scene:1,
+      questions:[
+        ['Qui Line va-t-elle présenter en premier ?','La responsable, Claire.'],
+        ['Comment reconnaît-on Claire ?','Elle porte une veste verte.'],
+        ['De quoi Hugo va-t-il parler ?','Des arbres.'],
+        ['Qui a préparé les dessins ?','Le stagiaire.'],
+        ['Comment Hugo sait-il que le client est là ?','On frappe à la porte.']
+      ],
+      sounds:[
+        ['la veste verte / la veste grise','la veste verte'],
+        ['les voisins / les dessins','les dessins'],
+        ['le dossier rouge / le dossier bleu','le dossier rouge']
+      ]
+    },
+    document:{
+      title:'Le parc du Lac · Vos contacts',
+      text:'Pour visiter le terrain, appelez Line le matin. Le bureau est fermé le mercredi. Laissez votre numéro en cas d’absence.',
+      table:{
+        head:['Personne','Sujet','Poste'],
+        rows:[
+          ['Claire','Projet et budget','12'],
+          ['Hugo','Arbres et fleurs','14'],
+          ['Line','Visites du terrain','15']
+        ]
+      },
+      questions:[
+        ['Quel jour le bureau est-il fermé ?','Le mercredi.'],
+        ['Qui organise les visites ?','Line.'],
+        ['Quand faut-il appeler pour une visite ?','Le matin.'],
+        ['Que faut-il laisser si personne ne répond ?','Son numéro de téléphone.']
+      ],
+      decision:['Le client veut savoir combien coûte le parc. Qui appeler et à quel poste ?','Claire, au poste 12.']
+    },
+    languageTitle:'Je présente une personne et sa qualité',
+    language:{
+      title:'L’adjectif au masculin et au féminin',
+      rule:'Hugo est attentif. Line est attentive. Avec une collègue, actif devient active et sérieux devient sérieuse.',
+      practice:[
+        ['Claire est … (sérieux).','Claire est sérieuse.'],
+        ['Hugo est … (attentive).','Hugo est attentif.'],
+        ['Line est … (actif).','Line est active.'],
+        ['Le stagiaire est … (sérieuse).','Le stagiaire est sérieux.']
+      ],
+      change:['Parlez de Claire. Hugo est précis et attentif.','Claire est précise et attentive.'],
+      speak:['Présentez Hugo au client. Utilisez sérieux.','Voici Hugo. Il est très sérieux.'],
+      tip:'Vérifiez de quelle personne vous parlez avant de choisir la fin du mot.'
+    },
+    writing:{
+      draft:['Pour le budget, appelez Hugo au poste 14. Pour une visite, appelez Line le soir.','Pour le budget, appelez Claire au poste 12. Pour une visite, appelez Line le matin.'],
+      fields:[
+        ['Nom du parc','Le parc du Lac'],
+        ['Responsable','Claire'],
+        ['Contact pour les arbres','Hugo'],
+        ['Poste pour les visites','15']
+      ],
+      taskTitle:'Après la réunion',
+      task:['Vous êtes Line. Le client veut choisir des fleurs et visiter le terrain. Écrivez-lui un courriel. Donnez les deux contacts, leurs postes et le moment pour réserver la visite.','Bonjour Monsieur, pour les fleurs, appelez Hugo au poste 14. Pour la visite, appelez-moi le matin au poste 15. Bonne journée, Line'],
+      review:'Votre client sait-il qui appeler pour chaque demande ?'
+    },
+    dialogueFirst:true,
+    dialogue:{
+      speakers:['Line','Client'],
+      order:[4,1,3,2],
+      lines:[
+        'Bienvenue ! Voici Claire, la responsable du projet.',
+        'Bonjour Claire ! Et qui choisit les arbres ?',
+        'C’est Hugo. Il va vous montrer les dessins.',
+        'Merci, Hugo. Je peux voir celui du grand arbre ?'
+      ],
+      change:['Le client demande le prix du projet. Orientez-le vers la bonne personne.','Claire peut vous répondre. Elle connaît le budget.']
+    },
+    forms:[
+      ['Souhaitez la bienvenue.','Bonjour Monsieur, bienvenue !'],
+      ['Donnez un prénom.','Je vous présente Claire.'],
+      ['Expliquez son rôle.','Elle dirige le projet du parc.'],
+      ['Passez la parole.','Hugo, tu peux montrer les dessins ?']
+    ],
+    help:'Voici… · Je vous présente… · Elle dirige… · Il prépare…',
+    partner:'C’est le stagiaire qui dirige le projet ?',
+    reply:'Non, c’est Claire. Le stagiaire prépare les dessins.',
+    cards:['Line','Hugo','Observation'],
+    roles:[
+      'Vous êtes Line. Demandez à Hugo qui présenter en premier et pourquoi. Vérifiez qui parle des arbres. Puis accueillez le client.',
+      'Vous êtes Hugo. Claire dirige le projet. Vous expliquez le choix des arbres. Les dessins du stagiaire sont dans le dossier rouge. Aidez Line.'
+    ],
+    observation:'Le client comprend-il qui dirige le projet et qui explique les dessins ?',
+    success:'Hugo, qui est-ce que je présente en premier ? — Claire. Elle dirige le projet. — Et les arbres ? — Je les présente. — Bonjour Monsieur, voici Claire, notre responsable, et Hugo, notre spécialiste des arbres.',
+    twistFor:'B',
+    twist:'Claire a cinq minutes de retard. Proposez de commencer par les arbres.',
+    outcome:'Présente-moi en premier. Je vais parler des arbres en attendant Claire.',
+    events:[
+      'Petit retard',
+      {label:'Dossier fermé',twistFor:'A',twist:'Le client ne voit pas les dessins. Ouvrez le dossier et expliquez ce qu’il contient.',outcome:'Voici les dessins des arbres. Le stagiaire les a préparés.'},
+      {label:'Question sur les fleurs',twistFor:'B',twist:'Le client veut aussi des fleurs. Dites que vous pouvez le conseiller.',outcome:'Je m’occupe aussi des fleurs. Je peux vous aider.'}
+    ],
+    transfer:['Dans un magasin de vélos, un client cherche quelqu’un pour réparer sa roue. Présentez votre collègue et expliquez son rôle.','Bonjour Monsieur. Je vous présente Max. Il est mécanicien. Il peut réparer votre roue.'],
+    field:'Repérez dans votre école une personne à présenter à un visiteur.',
+    fieldQuestion:'Quel service peut-elle rendre au visiteur ?',
+    guide:{
+      first:'Associer les noms aux fonctions.',
+      second:'Présenter une équipe à un client.',
+      spot:'Suivre le dossier rouge fermé puis ouvert.',
+      hear:'Repérer le rôle du stagiaire.',
+      read:'Suivre les lignes du tableau de contacts.',
+      teach:'Faire entendre attentif et attentive.',
+      check:'Faire reformuler les contacts par le client.',
+      props:'Une chemise et des dessins d’arbres.',
+      support:'Montrer la branche et la veste verte.',
+      game:'Le troisième élève joue le client.',
+      challenge:'Modifier l’ordre des présentations.',
+      result:'Le client sait qui contacter.'
+    },
+    criteria:[
+      'Accueille le client avec vous.',
+      'Présente la responsable.',
+      'Explique le rôle du collègue.',
+      'Oriente une demande précise.'
+    ],
+    follow:'Préparez deux phrases pour présenter votre école à un visiteur.'
   },
 }

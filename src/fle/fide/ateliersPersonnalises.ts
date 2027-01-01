@@ -28,7 +28,7 @@ import type { Workshop } from './workshop'
 // Les scènes et la transcription sont communes au générateur et à la production des pistes.
 export type Atelier = Omit<Workshop, 'listen' | 'scenes' | 'firstClue' | 'reuse'> & {
   languageTitle:string
-  listen:Pick<Workshop['listen'], 'questions' | 'sounds'>
+  listen:Pick<Workshop['listen'], 'questions' | 'sounds'> & { scene?:Workshop['listen']['scene'] }
   transfer:[task:string,model:string]
   events:[label:string,second:Twist,third:Twist]
 }
