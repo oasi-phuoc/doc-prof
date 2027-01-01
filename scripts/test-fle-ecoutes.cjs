@@ -6,7 +6,11 @@ const { fleMenu } = load(root + '/src/fle/activity-menu')
 const { vocabulary, wordBank } = load(root + '/src/fle/dossier/parcours')
 const { documentsFor, listeningOrder, recordings } = load(root + '/src/fle/co/media')
 const { documentPool } = load(root + '/src/fle/co/document')
-const { scripts } = load(root + '/src/fle/co/banque')
+const { scripts, supports } = load(root + '/src/fle/co/banque')
+const { readingLevel } = load(root + '/src/fle/documents/lectures/support')
+const byLevel = Object.fromEntries(['a1','a2','b1'].map(level=>[
+  'fle-'+level, load(root + '/src/fle/co/banque-'+level).default,
+]))
 const bySource=new Map(Object.values(scripts).flat().filter(s=>s.src).map(s=>[s.src,s]))
 const { audioGroup } = load(root + '/src/fle/vocabulaire/groupe')
 const { listeningSet, priorityScenes, listeningScenes } = load(root + '/src/fle/listening-set')
@@ -51,6 +55,12 @@ for (const activity of fleTypes) {
   assert.deepEqual(sheets.map(p=>p.items[0].flePage.dossier.options.coMode),['document','scenes'],unit)
   assert.equal(sheets[1].items[0].flePage.dossier.options.sceneRevision,sceneRevisionFor(unit),unit)
   const bank=documentsFor(unit)
+  const levelBank=byLevel[readingLevel(unit)]
+  // Les pages chargées isolément conservent l’ordre et les QR des fiches mixtes.
+  assert.deepEqual(levelBank.supportsFor(unit)?.map(s=>s.id),supports[unit]?.map(s=>s.id),unit)
+  for (const doc of bank) {
+    assert.deepEqual(levelBank.recordedScript(doc.src),bySource.get(doc.src),unit+' · '+doc.title)
+  }
   assert.ok(bank.every(d=>d && formats.includes(d.genre)),unit)
   assert.equal(new Set(bank.map(d=>d.src)).size,bank.length,unit)
   const indices=listeningOrder(unit)

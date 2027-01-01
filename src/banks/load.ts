@@ -31,7 +31,11 @@ export const fleReadings = {
   'fle-a2': resource(() => import('../fle/documents/lectures/catalogue-a2')),
   'fle-b1': resource(() => import('../fle/documents/lectures/catalogue-b1')),
 }
-export const fleListening = resource(() => import('../fle/co/banque.ts?complete') as Promise<typeof import('../fle/co/banque')>)
+export const fleListening = {
+  'fle-a1': resource(() => import('../fle/co/banque-a1')),
+  'fle-a2': resource(() => import('../fle/co/banque-a2')),
+  'fle-b1': resource(() => import('../fle/co/banque-b1')),
+}
 export const logistics = resource(() => import('../logistique/approved-banks.ts?complete') as Promise<typeof import('../logistique/approved-banks')>)
 export const vocabulary = resource(() => import('../francais/vocab-registry.ts?complete') as Promise<typeof import('../francais/vocab-registry')>)
 export const grammar = resource(() => import('../grammaire/curriculum/registry.ts?complete') as Promise<typeof import('../grammaire/curriculum/registry')>)
@@ -42,7 +46,7 @@ export const soutien = resource(() => import('../francais/soutien/phrases-data.t
 export function banksFor(domain: Domain): { prepare(): Promise<void>; ready(): boolean }[] {
   if (typeof window === 'undefined' || !import.meta.env.PROD) return []
   switch (domain) {
-    case 'fle-a1': case 'fle-a2': case 'fle-b1': return [grammar, tcf, schoolCommunication, fleGrammar, fleWritten, fleAssignments, fleReadings[domain], fleListening]
+    case 'fle-a1': case 'fle-a2': case 'fle-b1': return [grammar, tcf, schoolCommunication, fleGrammar, fleWritten, fleAssignments, fleReadings[domain], fleListening[domain]]
     case 'grammaire': return [grammar, tcf]
     case 'vie-scolaire': return [grammar, tcf, schoolCommunication]
     case 'français': return [grammar, tcf, vocabulary]

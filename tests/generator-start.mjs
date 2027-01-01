@@ -169,7 +169,8 @@ try {
   for (const bank of ['registry','ecrits','banks','catalogue','sujets','banque'])
     assert.ok(scripts.some(path => path.includes('/'+bank+'-')), bank)
   assert.ok(scripts.some(path => path.includes('/catalogue-a1-')))
-  assert.ok(!scripts.some(path => /\/catalogue-(a2|b1)-/.test(path)))
+  assert.ok(scripts.some(path => path.includes('/banque-a1-')))
+  assert.ok(!scripts.some(path => /\/(catalogue|banque)-(a2|b1)-/.test(path)))
   const before = scripts.length
   await select('Algèbre')
   await select('FLE A1')
@@ -179,9 +180,11 @@ try {
 
   await select('FLE A2')
   assert.ok(scripts.some(path => path.includes('/catalogue-a2-')))
-  assert.ok(!scripts.some(path => path.includes('/catalogue-b1-')))
+  assert.ok(scripts.some(path => path.includes('/banque-a2-')))
+  assert.ok(!scripts.some(path => /\/(catalogue|banque)-b1-/.test(path)))
   await select('FLE B1')
   assert.ok(scripts.some(path => path.includes('/catalogue-b1-')))
+  assert.ok(scripts.some(path => path.includes('/banque-b1-')))
   for (const label of ['Géométrie', 'Grilles de cartes', 'Logique', 'Alicia',
     'Logistique CFC', 'Logistique Évaluation', 'Logistique PQ', 'TCF CFR', 'TCF B1', 'TCM CSC', 'TCM CFR', 'TPF', 'TPM']) {
     await select(label)
