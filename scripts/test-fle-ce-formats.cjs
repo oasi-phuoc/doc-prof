@@ -104,8 +104,12 @@ const firstIndex = {
   'a2-l08':44,
   'venteLivresA2':39,
   'a2-l09':39,
+  'collecteA2':39,
+  'a2-l10':39,
 }
 const topics = {
+  'a2-l10':/don|vélo|pneu|offr|propos|association|livr|foyer|vêtement|collecte|chaise|meuble|atelier|couverture|carton|répar|jouet|casserole|pain|village|pelle|recher|accepte|bibliothèque|outils/iu,
+  'collecteA2':/collecte|vêtement|habit|tri|carton|pull|pantalon|don|paire|gants?|manteau|veste|dépôt|boîte|bénévol|camion|vestiaire|linge|tissu|couture|lavage|chemise|chariot|chaussures/iu,
   'a2-l09':/devoir|soutien|école|maître|leçon|lecture|agenda|aide|calcul|inscription|professeur|révis|classe|élève|exercice|travail|cahier|groupe|atelier|français|consigne|cartable/iu,
   'venteLivresA2':/livre|kermesse|vente|roman|album|caisse|bibliothèque|journal|magazine|stand|carton|monnaie|sortie|lecteur|affiche|acheter|paier|paiement|histoire/iu,
   'a2-l08':/salle|réserv|contrat|location|lou[ée]|tarif|accueil|prix|habitants|budget|places|clé|groupe|théâtre|cuisine|calendrier|horaire|meubles|associations?|boîte|devis/iu,
