@@ -2,6 +2,8 @@
 
 Les 191 objectifs ont chacun dix exercices accompagnés d’un corrigé. **100 objectifs sont dans le menu**, dont 12 en A1, 66 en A2 et 22 en B1. Les 91 autres restent accessibles en rouvrant les fiches A1 enregistrées. Les renvois de la bibliothèque B1 mènent aux mêmes 22 banques.
 
+Pour les 910 exercices des fiches antérieures, le [guide de correction des archives A1](relecture-archives-a1.md) indique les variantes recevables et les précisions à apporter en classe, sans changer les tirages sauvegardés.
+
 ## Relecture du premier lot · Les 12 objectifs A1 du menu
 
 Les 120 exercices ont été relus en comparant la tâche demandée, les données fournies, la réponse et le critère de correction. Les modifications portent sur 38 cas, soit huit exemples A, six exemples B et vingt-quatre variantes. Les codes et les positions des questions sont conservés. Les lettres et chiffres de la deuxième colonne désignent les cas à retrouver dans l’onglet **Exercices** du [classeur de répartition](../Repartition-grammaire-A1-B1.xlsx).
