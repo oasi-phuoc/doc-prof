@@ -8,6 +8,24 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  'a1-l14':{
+    4:['De la caisse à l’affiche','Lisez le message. Choisissez la forme qui convient à la personne ou à l’affiche.'],
+    7:['Expliquer ce qu’il faut faire','Complétez avec il faut pour une affiche ou avec devoir au présent pour un client.'],
+    8:['Corriger les consignes de la caisse','Remplacez les mots en gras par la bonne forme. Recopiez la consigne sans changer l’action.'],
+    16:['Préparer les messages de la pharmacie','Reformulez chaque message sans aide. Respectez le verbe demandé et gardez le second verbe à l’infinitif.'],
+  },
+  medicaments:{
+    4:['Reconnaître les produits au comptoir','Regardez le produit. Choisissez la forme de quel qui va avec le nom dans la question.'],
+    7:['Demander la bonne boîte','Complétez avec quel, quelle, quels ou quelles. Le nombre de produits peut changer.'],
+    8:['Relire la liste des commandes','Corrigez le mot en gras. Recopiez la question avec le bon accord.'],
+    16:['Renseigner un client','Écrivez la forme de quel sans liste. Posez les questions à deux, à tour de rôle.'],
+  },
+  soins:{
+    4:['Vérifier les produits de la trousse','Comparez la liste et la quantité disponible. Choisissez le début de la phrase.'],
+    7:['Compter les produits manquants','Complétez avec il y a ou il manque. Vérifiez si le nombre indique le contenu ou ce qu’il faut ajouter.'],
+    8:['Corriger le relevé des produits','La personne a confondu les produits disponibles et les produits manquants. Corrigez les mots en gras et recopiez la phrase.'],
+    16:['Préparer une nouvelle sortie','Décrivez le stock sans liste de réponses. Écrivez il y a pour le contenu ou il manque pour ce qu’il faut ajouter.'],
+  },
   'a1-l13':{
     4:['Où avez-vous mal ?','Lisez la partie du corps. Choisissez les mots à écrire après « mal ».'],
     7:['Situer la douleur','Complétez avec au, à la, à l’ ou aux. Lisez le nom avant de choisir.'],

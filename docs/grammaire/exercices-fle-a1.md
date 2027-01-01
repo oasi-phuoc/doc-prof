@@ -417,11 +417,26 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
-| Les documents de la pharmacie | Reformuler avec devoir ou il faut | Devoir s’accorde avec le sujet. Il faut reste fixe. | « Il faut faire nettoyer les dents. » Comment dire cette obligation avec devoir et « Vous » ?<br>→ Vous devez faire nettoyer les dents. |
-| Les médicaments | Accorder quel avec le produit | Quel prend le genre et le nombre du nom qui suit. | Dentifrice • protéger les dents. Comment demander conseil avec quel et choisir ?<br>→ Quel dentifrice choisir pour protéger les dents ? |
-| Les produits de soin et d’hygiène | Dire ce qui est présent ou absent | Il y a annonce le produit. Il n’y a pas de indique son absence. | Protéger les dents • dentifrice en rupture. Comment signaler son absence ?<br>→ Protéger les dents • Il n’y a pas de dentifrice. |
+| Les documents de la pharmacie | Reformuler avec devoir ou il faut | Devoir s’accorde avec le sujet. Il faut reste fixe. | « Il faut montrer la confirmation sur le téléphone. » Utilisez devoir avec « Vous ». Que dites-vous à la caisse ?<br>→ Vous devez montrer la confirmation sur le téléphone. |
+| Les médicaments | Accorder quel avec le produit | Quel prend le genre et le nombre du nom qui suit. | Au comptoir · pastille • est emballée dans du papier vert. Comment poser la question ?<br>→ Quelle pastille est emballée dans du papier vert ? |
+| Les produits de soin et d’hygiène | Dire ce qui est présent ou absent | Pour la quantité disponible, dites « il y a ». Pour ce qu’il reste à ajouter, dites « il manque ». | la brosse • Liste · 3 • Disponible · 2. Comment parler de « une brosse de voyage dans mon sac » ?<br>→ Il manque une brosse de voyage dans mon sac. |
 | Les blessures | Accorder tombé avec le sujet | Avec être, le participe de tomber s’accorde avec le sujet. | Mon père • chute au réveil dans la chambre. Que s’est-il passé ?<br>→ Mon père est tombé au réveil dans la chambre. |
 | Trouver la pharmacie de garde | Conjuguer devoir suivi de l’infinitif | Devoir est conjugué et le second verbe reste à l’infinitif. | Action • devoir protéger les dents. Que dis-tu avec « vous » ?<br>→ Vous devez protéger les dents. |
+
+| Sous-thème | Activité spécifique | Consigne imprimée |
+| --- | --- | --- |
+| Les documents de la pharmacie | G04 · De la caisse à l’affiche | Lisez le message. Choisissez la forme qui convient à la personne ou à l’affiche. |
+| Les documents de la pharmacie | G07 · Expliquer ce qu’il faut faire | Complétez avec il faut pour une affiche ou avec devoir au présent pour un client. |
+| Les documents de la pharmacie | G08 · Corriger les consignes de la caisse | Remplacez les mots en gras par la bonne forme. Recopiez la consigne sans changer l’action. |
+| Les documents de la pharmacie | G16 · Préparer les messages de la pharmacie | Reformulez chaque message sans aide. Respectez le verbe demandé et gardez le second verbe à l’infinitif. |
+| Les médicaments | G04 · Reconnaître les produits au comptoir | Regardez le produit. Choisissez la forme de quel qui va avec le nom dans la question. |
+| Les médicaments | G07 · Demander la bonne boîte | Complétez avec quel, quelle, quels ou quelles. Le nombre de produits peut changer. |
+| Les médicaments | G08 · Relire la liste des commandes | Corrigez le mot en gras. Recopiez la question avec le bon accord. |
+| Les médicaments | G16 · Renseigner un client | Écrivez la forme de quel sans liste. Posez les questions à deux, à tour de rôle. |
+| Les produits de soin et d’hygiène | G04 · Vérifier les produits de la trousse | Comparez la liste et la quantité disponible. Choisissez le début de la phrase. |
+| Les produits de soin et d’hygiène | G07 · Compter les produits manquants | Complétez avec il y a ou il manque. Vérifiez si le nombre indique le contenu ou ce qu’il faut ajouter. |
+| Les produits de soin et d’hygiène | G08 · Corriger le relevé des produits | La personne a confondu les produits disponibles et les produits manquants. Corrigez les mots en gras et recopiez la phrase. |
+| Les produits de soin et d’hygiène | G16 · Préparer une nouvelle sortie | Décrivez le stock sans liste de réponses. Écrivez il y a pour le contenu ou il manque pour ce qu’il faut ajouter. |
 
 ### [A1.18 · Quel bus va à la mairie ?](exercices-a1-par-sous-theme.md#a118)
 
