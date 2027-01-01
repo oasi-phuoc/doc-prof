@@ -46,6 +46,7 @@ export type Options = {
   possessive?:Possessive
   treeReading?:TreeReading
   clockReading?:ClockReading
+  compareClocks?:boolean
   familyIndex?:number
   context?: string
   notion?: string

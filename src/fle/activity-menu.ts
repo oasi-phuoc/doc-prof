@@ -188,7 +188,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   add('explanation','Les mots en situation','Vocabulaire',pages,{part:'lexique',view:'explanation'})
   items[items.length-1].explanation = true
   if (unit==='heureInvitation') for (const clockReading of ['time','meeting'] as const) {
-    add('cadran-'+clockReading,clockTitles[clockReading],'Vocabulaire','Lire un cadran',{part:'vocabulaire',clockReading})
+    add('cadran-'+clockReading,clockTitles[clockReading],'Vocabulaire','Lire un cadran',{part:'vocabulaire',clockReading,...(clockReading==='meeting' && {compareClocks:true})})
   }
   for (const treeReading of ['names','links'] as const) {
     if (treeQuestions(unit,words,treeReading).length)

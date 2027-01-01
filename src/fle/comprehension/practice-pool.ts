@@ -1,3 +1,4 @@
+import { pratiqueHeure } from '../grammaire/a1/atelierHeure'
 import { pratiqueEquipe } from '../grammaire/a1/atelierEquipe'
 import { pratiqueAgenda } from '../grammaire/a1/atelierAgenda'
 import { pratiqueMois } from '../grammaire/a1/atelierMois'
@@ -56,6 +57,7 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
     if(id===4||id===17)return identityGaps(id,draw,count).pool
     if(!id)return identityChoices(draw,count).pool
   }
+  if(unit==='heureInvitation' && id>=161 && id<=165) return pratiqueHeure(id,draw,count,options.grammarOffset).pool
   if(unit==='caractere' && id>=121 && id<=126) return pratiqueEquipe(id,draw,count,options.grammarOffset).pool
   if(unit==='dateInvitation' && id>=131 && id<=135) return pratiqueAgenda(id,draw,count,options.grammarOffset).pool
   if(unit==='mois' && id>=141 && id<=145) return pratiqueMois(id,draw,count,options.grammarOffset).pool

@@ -71,12 +71,34 @@ for(const [mode,title] of Object.entries(clockTitles))test('A1.4.4 · '+title,()
     assert.match(row.answer,mode==='time'?/^Il est /:/ à /)
     assert.doesNotMatch(row.answer,/pile|douze heures|une heures|midi et demie|undefined/)
   }
+  const comparer=mode==='meeting'
+  if(comparer) {
+    const emplacements=new Set()
+    for(const {clock,slots} of rows) {
+      const [a,b]=slots
+      assert.equal(a.length,2)
+      assert.equal(b.length,2)
+      assert.equal(new Set([...a,...b]).size,3)
+      const match=a.filter(t=>b.includes(t))
+      assert.equal(match.length,1)
+      assert.ok(Number(match[0].slice(0,2))>=8)
+      assert.equal(Number(match[0].slice(0,2))%12,Number(clock.slice(0,2))%12)
+      assert.equal(match[0].slice(-2),clock.slice(-2))
+      emplacements.add(a.indexOf(match[0])+'/'+b.indexOf(match[0]))
+    }
+    assert.equal(emplacements.size,4)
+    const old=clockPractice({...face.options,compareClocks:undefined})
+    assert.deepEqual(old.select().map(r=>r.clock),rows.map(r=>r.clock))
+    assert.ok(old.select().every(r=>!r.slots))
+    assert.match(old.pool.key,/^cadrans\/meeting\//)
+  }
   const ids=['01:30','11:45','12:30','02:15','08:00'].map(c=>rows.findIndex(r=>r.clock===c))
   assert.ok(ids.every(i=>i!==-1))
   const options=withPractice(face.options,face,{key:pool.key,ids})
   const batch={...face,options,vocabularyBatch:{offset:0,length:3,total:5}}
   const student=render(batch),answer=render(batch,true)
-  assert.equal((student.match(/<svg /g)||[]).length,4)
+  assert.equal((student.match(/<svg /g)||[]).length,comparer?8:4)
+  assert.equal((student.match(/<time /g)||[]).length,comparer?8:0)
   assert.equal((student.match(/class="fle-line"/g)||[]).length,6)
   assert.match(student,/rotate\(45 60 60\)/)
   assert.doesNotMatch(student,/une heure et demie|midi moins le quart|midi et demi/)
@@ -84,7 +106,7 @@ for(const [mode,title] of Object.entries(clockTitles))test('A1.4.4 · '+title,()
   assert.match(answer,/midi moins le quart/)
   assert.match(answer,/midi et demi/)
   const next=render({...batch,vocabularyBatch:{offset:3,length:2,total:5}},true)
-  assert.equal((next.match(/<svg /g)||[]).length,2)
+  assert.equal((next.match(/<svg /g)||[]).length,comparer?4:2)
   assert.match(next,/deux heures et quart/)
   assert.match(next,/huit heures\./)
   assert.doesNotMatch(next,/Exemple|midi et demi/)
@@ -101,7 +123,7 @@ test('A1.4 · une théorie, les ateliers actifs et les cinquante situations arch
     const intro=pages.filter(p=>p.part==='grammaire')
     assert.equal(intro.length,1,unit)
     assert.equal(intro[0].grammarRevision,3)
-    const ids=unit==='dateInvitation'?[131,132,133,134,135]:unit==='mois'?[141,142,143,144,145]:[4,6,7,8,11,16]
+    const ids=unit==='heureInvitation'?[161,162,163,164,165]:unit==='dateInvitation'?[131,132,133,134,135]:unit==='mois'?[141,142,143,144,145]:[4,6,7,8,11,16]
     assert.equal(intro[0].step.session.tasks[0].id,ids[0])
     const exercises=plan(lesson,unit,{part:'grammaire',grammarRevision:3,training:{subject:'grammaire',ids}})
     assert.deepEqual(exercises.flatMap(s=>s.session.tasks.map(t=>t.id)).sort((a,b)=>a-b),ids)

@@ -40,7 +40,14 @@ const mois:Record<number,Etape>={
   144:['Annoncer le changement','Le jour reste à confirmer. Réécrivez chaque annonce avec le mois seul.',5,50,'Gardez le même événement et le même mois. Enlevez le jour et remplacez « le » par « en ».'],
   145:['Écrire les deux annonces','Écrivez une phrase par annonce. Donnez le mois, puis la date précise.',3,50,'Exemples de réponses. Acceptez une autre phrase qui garde la même information avec « en » puis « le ».'],
 }
-const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois}
+const heure:Record<number,Etape>={
+  161:['Quelle heure ou à quelle heure ?','Lisez la question. Écrivez la lettre de la bonne réponse.',4,50,'« Il est » donne l’heure. « À » indique l’horaire demandé.'],
+  162:['Les deux messages','Complétez chaque paire de messages avec « Il est » et « à ».',4,50,'Repérez l’action. Son horaire commence par « à ».'],
+  163:['De l’heure au programme','Écrivez l’horaire de chaque action. Gardez la même heure.',4,50,'Écrivez d’abord l’action, puis « à » et l’heure.'],
+  164:['Les panneaux à corriger','Corrigez chaque panneau. Réécrivez la phrase avec le bon horaire.',5,50,'Remplacez « il est » par « à » après l’action. Gardez midi et minuit sans ajouter « heures ».'],
+  165:['Un message à un collègue','Écrivez deux phrases. Donnez l’heure actuelle, puis indiquez l’heure de l’action.',3,50,'Réponses possibles. Acceptez aussi « huit heures quinze » pour « huit heures et quart », par exemple. Gardez « Il est » puis « à ».'],
+}
+const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,heureInvitation:heure}
 export const quantites = new Map(Object.values(collections).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))
 export function debutAtelier(unit:string,id:number) {

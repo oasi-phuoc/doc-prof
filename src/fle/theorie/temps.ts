@@ -47,7 +47,7 @@ export const temps:Record<string,Notion[]> = {
   heureInvitation:[{
     id:'instant-horaire',title:'Il est huit heures ou à huit heures ?',
     image:dessins+'pile',alt:'Il est quatre heures.',
-    scene:['[Il est] quatre heures.','Le cours commence [à] quatre heures et quart.'],
+    scene:['Quelle heure est-il ?','[Il est] quatre heures.','À quelle heure commence le cours ?','Le cours commence [à] quatre heures.'],
     rule:'Pour dire l’heure qu’il est maintenant, je commence par [il est]. Pour situer une action, je place [à] devant l’heure.',
     head:['L’heure maintenant','L’heure d’une action'],
     rows:[['[Il est] une heure.','Le bus part [à] une heure.'],

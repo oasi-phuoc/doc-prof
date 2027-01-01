@@ -44,6 +44,18 @@ const dialogues = {
   ],
 }
 
+// Pour chaque personne, deux créneaux. Un seul horaire est commun.
+// Une demi-heure d’écart au maximum, sans passer de midi à minuit.
+function disponibilites(clock:string,index:number) {
+  const [h,m]=clock.split(':').map(Number)
+  const minutes=(h<8?h+12:h)*60+m
+  const format=(t:number)=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')
+  const avant=format(minutes-15)
+  const apres=format(minutes+15)
+  const duo=(autre:string,first:boolean)=>first?[format(minutes),autre]:[autre,format(minutes)]
+  return [duo(avant,index%2===0),duo(apres,index%4<2)]
+}
+
 export function clockPractice(options:Options) {
   const {clockReading:mode='time',draw=0,practiceQuantity=5}=options
   const rng=createRng(draw)
@@ -60,10 +72,14 @@ export function clockPractice(options:Options) {
     return [{clock,context,question:h===0?'Quelle heure est-il ?':question,
       answer:mode==='time' ? 'Il est '+time+'.' : start+' à '+time+'.'}]
   })))
-  const rows=groups[0].flatMap((_,i)=>groups.map(group=>group[i]))
-  const bank=series('cadrans/'+mode+'/'+draw,rows,Math.max(1,practiceQuantity),
+  const comparer=mode==='meeting' && options.compareClocks
+  const ordre=shuffle(rng,[0,1,2,3])
+  const rows=groups[0].flatMap((_,i)=>groups.map(group=>group[i])).map((r,i)=>({
+    ...r,slots:comparer?disponibilites(r.clock,ordre[i%4]):undefined,
+  }))
+  const bank=series((comparer?'disponibilites/':'cadrans/')+mode+'/'+draw,rows,Math.max(1,practiceQuantity),
     ['Situation','Question','Réponse'],r=>[r.context,r.question,r.answer],
     (r,[context,question,answer])=>({...r,context,question,answer}))
-  bank.pool.preview=([context,question,answer],i)=>[rows[i].clock,context,question,answer].join(' · ')
+  bank.pool.preview=([context,question,answer],i)=>[rows[i].slots?.map(d=>d.join(' ou ')).join(' / ')??rows[i].clock,context,question,answer].join(' · ')
   return bank
 }

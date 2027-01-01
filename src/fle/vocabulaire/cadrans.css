@@ -3,3 +3,8 @@
 .fd-clock-row .fd-reading-clock { width:26mm; height:26mm; }
 .fd-clock-row.fd-clock-model { background:var(--fd-soft); border-radius:3mm; padding:2mm; }
 .fd-clock-exercise .fle-line { height:auto; min-height:var(--fle-writing-space,10mm); }
+.fd-clock-exercise[data-comparer] .fd-clock-row { grid-template-columns:53mm 1fr; gap:3mm; }
+.fd-creneaux > div { display:grid; grid-template-columns:6mm repeat(2,1fr); align-items:center; justify-items:center; }
+.fd-creneaux .fd-reading-clock { width:21mm; height:21mm; }
+.fd-creneaux time.fd-reading-clock { height:auto; font-variant-numeric:tabular-nums; text-align:center; font-weight:bold; }
+.fd-creneaux > div + div { margin-top:1mm; }

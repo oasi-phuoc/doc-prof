@@ -1,3 +1,4 @@
+import { Horaires } from '../grammaire/a1/Horaires'
 import { Equipe } from '../grammaire/a1/Equipe'
 import { AgendaSemaine } from '../grammaire/a1/AgendaSemaine'
 import { AnnoncesMois } from '../grammaire/a1/AnnoncesMois'
@@ -101,6 +102,8 @@ export function trainingCases(bank: SituationBank, draw: number, id: number, qua
 }
 
 export function Grammar({id, correction, draw, hints, chapter, unit, revision,quantity,batch,start,practice,notion}: ExerciseProps & {notion?:Notion,practice?:Picked,chapter:Lesson,unit:string,revision?:1|2|3,quantity?:number,batch?:GrammarBatch,start?:number}) {
+  if (unit==='heureInvitation' && id>=161 && id<=165)
+    return <Horaires {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='caractere' && id>=121 && id<=126)
     return <Equipe {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='dateInvitation' && id>=131 && id<=135)
