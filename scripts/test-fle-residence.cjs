@@ -20,6 +20,7 @@ const parcours=[
   ['qualites','voisins-conseil',271,[50,50,24,12]],
   ['voisinage','buanderie-affiche',281,[50,50,50,8,50,51]],
   ['animaux','animaux-permission',291,[50,50,50,50]],
+  ['vieClasse','classe-participer',301,[50,50,50,50]],
 ]
 for(const [unit,notion,first,capacites] of parcours) {
   const activity=fleTypes.find(t=>unitFor(t)===unit)
@@ -158,4 +159,28 @@ test('A1.8 · animaux · deux lieux, règles contraires et nouveau panneau expli
     assert.equal(new Set(refs).size,refs.length)
   }
   assert.ok(pratiqueAnimal(292,0).pool.check(['entrer avec un chat','ici','ici']))
+})
+
+test('A1.8 · classe · trois groupes, verbes irréguliers, mêmes compléments et deux actions distinctes',()=>{
+  const {actionsClasse,groupeClasse,pratiqueClasse}=get('grammaire/a1/duoClasse')
+  assert.equal(new Set(actionsClasse.map(c=>c.infinitif)).size,50)
+  for(const [,image] of groupeClasse) assert.ok(existsSync(root+'/public'+image))
+  for(const {formes,infinitif,action,solution} of actionsClasse){
+    assert.equal(new Set(formes).size,3)
+    assert.equal(new Set(formes.map(f=>f.slice(f.indexOf(' ')))).size,1)
+    assert.notEqual(action,infinitif)
+    assert.match(solution,/^[^ ]+ons /)
+    assert.ok(formes.every(f=>!/(votre|notre|ton|ta) /.test(f)))
+  }
+  assert.deepEqual(actionsClasse[20].formes,['Dis le mot lentement.','Dites le mot lentement.','Disons le mot lentement.'])
+  assert.equal(actionsClasse[41].formes[2],'Rangeons le téléphone portable dans le casier.')
+  for(const draw of [1,7,18]){
+    const refs=[]
+    for(const id of [301,302,303,304]){
+      const {select,pool}=pratiqueClasse(id,draw)
+      if(id===301)assert.equal(new Set(pool.values.slice(0,3).map(t=>t[1])).size,3)
+      refs.push(...select().slice(0,pool.defaults.length).map(t=>t.ref))
+    }
+    assert.equal(new Set(refs).size,refs.length)
+  }
 })

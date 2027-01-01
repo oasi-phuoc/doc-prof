@@ -135,7 +135,13 @@ const animaux:Record<number,Etape>={
   293:['Répondre au locataire','Lisez la règle indiquée. Répondez au locataire par une phrase avec « vous pouvez » ou « vous ne pouvez pas ».',3,50,'Acceptez la réponse avec ou sans « oui » ou « non ». Gardez l’infinitif, l’animal et le lieu.'],
   294:['Annoncer le changement','Le règlement a changé. Écrivez la nouvelle règle pour le même lieu. Commencez par « Vous ».',2,50,'La nouvelle règle change seulement la permission. Gardez l’action, le lieu et les conditions, par exemple « en laisse ».'],
 }
-const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins,voisinage:buanderie,animaux}
+const classe:Record<number,Etape>={
+  301:['Désigner le groupe','Qui agit ? Le professeur tutoie chaque élève. Écrivez la lettre de la scène A, B ou C.',3,50,'A pour une seule personne tutoyée. B pour plusieurs élèves. Avec C, la personne qui parle participe aussi.'],
+  302:['Passer le relais','Vous parlez à toute la classe. Réécrivez chaque consigne pour plusieurs élèves.',4,50,'Gardez la même action. La forme pour plusieurs élèves correspond à « vous », sans écrire ce pronom.'],
+  303:['Participer à l’action','Vous participez aussi. Proposez la même action avec la forme de « nous » à l’impératif.',4,50,'La personne qui parle fait partie du groupe. Écrivez le verbe sans « nous ».'],
+  304:['Organiser un binôme','Vous tutoyez votre partenaire. Écrivez une consigne pour cette personne, puis une proposition pour vous deux.',2,50,'Réponse possible. La première action concerne une seule personne. À la seconde, les deux personnes participent.'],
+}
+const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins,voisinage:buanderie,animaux,vieClasse:classe}
 export const quantites = new Map(Object.values(collections).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))
 export function debutAtelier(unit:string,id:number) {

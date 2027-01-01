@@ -1,3 +1,4 @@
+import { pratiqueClasse } from '../grammaire/a1/duoClasse'
 import { pratiqueAnimal } from '../grammaire/a1/zoneAnimaux'
 import { pratiqueBuanderie } from '../grammaire/a1/panneauBuanderie'
 import { pratiqueEntree } from '../grammaire/a1/entreeImmeuble'
@@ -82,6 +83,7 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
     return pratiqueEntree(unit,id,draw,count,options.grammarOffset).pool
   if(unit==='voisinage'&&id>=281&&id<=286) return pratiqueBuanderie(id,draw,count,options.grammarOffset).pool
   if(unit==='animaux'&&id>=291&&id<=294) return pratiqueAnimal(id,draw,count,options.grammarOffset).pool
+  if(unit==='vieClasse'&&id>=301&&id<=304) return pratiqueClasse(id,draw,count,options.grammarOffset).pool
   if(unit==='mois' && id>=141 && id<=145) return pratiqueMois(id,draw,count,options.grammarOffset).pool
   if(unit==='portrait' && id>=111 && id<=117) return pratiquePortrait(id,draw,count,options.grammarOffset).pool
   if(unit==='descriptionLieu' && id>=101 && id<=106) return pratiqueLieu(id,draw,count,options.grammarOffset).pool

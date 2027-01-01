@@ -50,7 +50,7 @@ Les 19 accès précédents deviennent 7 entrées. Deux renvois d’archives gard
 
 Contrôle cumulé des trois premières unités de A1.8, 36 pages de cours et d’ateliers, correction comprise. Les tirages longs ont produit 398 pages, 143 coupures automatiques et 1 028 cas répartis, sans débordement.
 
-## Les animaux domestiques
+## Les animaux domestiques · a007d7d04
 
 Le règlement présenté est fictif. L’action et le lieu sont toujours écrits. Un cercle barré interdit l’action. Le cercle libre l’autorise. Les dessins et les deux états restent distincts en noir et blanc.
 
@@ -66,3 +66,20 @@ Les quatre exercices partagent la [banque de 50 actions](../../../../src/fle/gra
 Les 19 accès deviennent 5 entrées. Deux archives conservent les anciennes fiches dont G039. Les supports exploitent notamment « un poisson », « une cage », « un panier » et « en laisse ». Le remplacement des cartes de ferme par les nouvelles cartes avec leurs médias reste à faire.
 
 Le contrôle cumulé porte sur 46 pages standard. Les séries longues des quatre ateliers de cette unité ajoutent 200 pages, avec 84 coupures automatiques et 403 cas répartis, sans débordement.
+
+## Les règles de la classe
+
+Une même action passe d’un élève qu’on tutoie à plusieurs élèves. Enfin, la personne qui donne la consigne participe à l’action. La théorie précise le rôle du locuteur et donne le changement de possessif dans « Partage ton livre → Partageons notre livre ».
+
+| Atelier | Ce que l’élève doit regarder ou décider | Départ / maximum |
+|---|---|---:|
+| 301 · Désigner le groupe | Repérer les trois rôles sur des scènes légendées. Les lettres et les images sont répétées sur la page suivante. | 3 / 50 |
+| 302 · Passer le relais | Transformer la consigne donnée à une personne en consigne pour plusieurs. | 4 / 50 |
+| 303 · Participer à l’action | Passer à l’impératif de la première personne du pluriel sans écrire le pronom. | 4 / 50 |
+| 304 · Organiser un binôme | Enchaîner une consigne pour le partenaire et une proposition pour le duo. | 2 / 50 |
+
+Les [50 actions et leur suite](../../../../src/fle/grammaire/a1/duoClasse.ts) reprennent les scènes de classe. Les transformations gardent le complément pour cibler le verbe, y compris « dites → disons », « faites → faisons », « rangez → rangeons » et « éteignez → éteignons ». Chaque action du binôme a une suite rédigée séparément. La grammaire associe déjà ranger et le téléphone portable, aider et un camarade. La révision des cartes de vocabulaire reste séparée.
+
+Les 19 accès deviennent cinq entrées. G040 et la banque antérieure restent dans les archives. Au total pour A1.8, les 100 accès antérieurs sont regroupés sous 27 entrées, soit cinq cours et 22 exercices. La théorie de la buanderie occupe deux feuilles.
+
+L’export du chapitre produit 56 pages quand chaque feuille est imprimée en version élève et corrigée. Une fois les six doublons de théorie écartés, le recueil comprend six pages de cours, 22 pages d’exercices et 22 pages de correction. Les tirages longs des ateliers 301 à 304 ont produit 146 pages, avec 57 coupures automatiques et 400 cas répartis, sans débordement.

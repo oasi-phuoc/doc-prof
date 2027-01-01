@@ -35,6 +35,17 @@ export const residence:Record<string,Notion[]>={
     pairs:[['Chien en laisse accepté','Vous [pouvez entrer] avec un chien en laisse.'],['Chien sans laisse interdit','Vous [ne pouvez pas entrer] avec un chien sans laisse.']],
     remember:'Un animal barré indique une interdiction. La règle peut changer selon le lieu.',
   }],
+  vieClasse:[{
+    id:'classe-participer',title:'Donner une consigne ou participer',
+    image:lexique.vieClasse[10].image,alt:'Deux élèves partagent un livre.',
+    scene:['Lina, [ouvre] le livre.','Et nous, les autres ?','[Ouvrez] aussi le livre. Maintenant, [lisons] ensemble !'],
+    rule:'À l’impératif, le verbe indique qui agit. Je n’écris pas « tu », « vous » ou « nous » devant le verbe.',
+    head:['Qui agit ?','La consigne'],
+    rows:[['Une amie','[Écoute] la question.'],['Plusieurs élèves','[Écoutez] la question.'],['Le groupe avec moi','[Écoutons] la question.']],
+    change:'Changer de groupe',why:'Avec une seule personne que je tutoie, « écoute » se termine par un « e ». Avec le groupe, « écoutez » se termine par « ez ».',
+    pairs:[['[Regarde] le tableau.','[Regardez] le tableau.'],['[Partage] ton livre.','[Partageons] notre livre.']],
+    remember:'Quand je participe, je dis « Écoutons ». Le groupe et moi, nous écoutons ensemble.',
+  }],
   voisinage:[{
     id:'buanderie-affiche',title:'Les règles de la buanderie',
     image:lexique.voisinage[0].image,alt:'Un couloir à garder libre.',

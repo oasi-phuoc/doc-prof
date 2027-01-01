@@ -34,12 +34,12 @@ const faceOf=page=>generateFle(page,0).items[0].flePage.dossier
 const render=(face,correction=false)=>renderToStaticMarkup(createElement(ContextSheet,{face,correction}))
 const cases=html=>Array.from(html.matchAll(/data-case="([^"]+)"/g),m=>m[1])
 
-test('A1 à B1 · 164 objectifs en contexte et 27 objectifs archivés avec leurs corrigés',()=>{
+test('A1 à B1 · 163 objectifs en contexte et 28 objectifs archivés avec leurs corrigés',()=>{
   const archives={'a1-l02':['G012'],parente:['G013'],descriptionLieu:['G015','G016'],portrait:['G017'],
     caractere:['G018'],dateInvitation:['G019','G020'],mois:['G021'],saisons:['G022'],heureInvitation:['G023'],'a1-l03':['G024','G025'],buffet:['G026'],
     adresse:['G027'],logements:['G028'],'a1-l04':['G029','G030','G031'],
     'a1-l05':['G032','G033'],reparateurs:['G034'],pannes:['G035'],
-    'a1-l06':['G036'],qualites:['G037'],voisinage:['G038'],animaux:['G039']}
+    'a1-l06':['G036'],qualites:['G037'],voisinage:['G038'],animaux:['G039'],vieClasse:['G040']}
   const seen=new Set(),banks=new Set(),prompts=new Set()
   const totals={}
   for(const {id:topic} of fleTopics) {
@@ -95,7 +95,7 @@ test('A1 à B1 · 164 objectifs en contexte et 27 objectifs archivés avec leurs
       }
     }
   }
-  assert.deepEqual(totals,{'fle-a1':76,'fle-a2':66,'fle-b1':22})
+  assert.deepEqual(totals,{'fle-a1':75,'fle-a2':66,'fle-b1':22})
   assert.equal(seen.size,155)
   assert.equal(banks.size,191)
   assert.equal(prompts.size,382+Object.values(variantes).flat().length)

@@ -22,3 +22,7 @@
 .fgi-signe[data-acces="Interdit"]::after { content:""; position:absolute; width:100%; border-top:1mm solid currentColor; transform:rotate(-45deg); }
 .fle-training .fgi-signe img {width:15mm;height:15mm;object-fit:contain;}
 .fgi-deux { display:grid; grid-template-columns:1fr 60mm; gap:3mm; align-items:baseline; margin-top:1mm; }
+.fgi-scenes { display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; text-align:center; }
+.fle-training .fgi-scenes img { display:block; width:100%; height:24mm; object-fit:contain; }
+.fgi-lettre { display:grid; grid-template-columns:1fr 20mm; align-items:baseline; gap:3mm; }
+.fle-training .ft-guichet.fgi-immeuble .fgi-lettre .fle-blank { min-width:14mm; }
