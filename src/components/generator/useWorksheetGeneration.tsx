@@ -1,3 +1,4 @@
+import { waitForProgressPaint } from './progress-paint'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { OperationProgressDialog, type OperationProgress } from '@/components/OperationProgressDialog'
 import { worksheetBuildSteps } from '@/math/generate'
@@ -52,21 +53,6 @@ function GenerationProgress({ store, cancel }: { store: ReturnType<typeof genera
   const progress = useSyncExternalStore(store.subscribe, store.getSnapshot)
   return <OperationProgressDialog title="Génération de la fiche" progressLabel="Progression de la génération"
     progress={progress} onCancel={cancel} />
-}
-
-function waitForProgressPaint(): Promise<void> {
-  return new Promise(resolve => {
-    if (document.hidden) {
-      setTimeout(resolve, 0)
-      return
-    }
-    // The fallback also runs if the tab goes into the background before the next frame.
-    const fallback = setTimeout(() => { cancelAnimationFrame(frame); resolve() }, 60)
-    const frame = requestAnimationFrame(() => {
-      clearTimeout(fallback)
-      setTimeout(resolve, 0)
-    })
-  })
 }
 
 export function useWorksheetGeneration(sheetFormat: SheetFormat, layout: Layout, currentPoints: number,

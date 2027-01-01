@@ -109,7 +109,9 @@ export function AccessPage({ onSuccess }: { onSuccess: (account: AccessAccount) 
             value={password} onChange={event => setPassword(event.target.value)} required maxLength={128} />
         </label>
         {error && <p className="access-error" role="alert">{error}</p>}
-        <button className="button full" type="submit" disabled={busy}>{busy ? 'Veuillez patienter…' : destination}</button>
+        <button className="button full" type="submit" disabled={busy}>{busy
+          ? <span role="status" className="access-verification"><span aria-hidden="true" className="cfl-loading-mini" />Vérification du compte…</span>
+          : destination}</button>
         <a className="text-link access-back" href="/">← Retour à l’accueil</a>
       </form>
     </main>

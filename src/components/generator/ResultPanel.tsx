@@ -5,6 +5,7 @@ import { isLogistiqueDomain, isLogistiqueReferenceType } from '@/logistique/cata
 import { Fragment, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefCallback, type RefObject } from 'react'
 import { createPortal, flushSync } from 'react-dom'
 import { OperationProgressDialog } from '@/components/OperationProgressDialog'
+import { waitForProgressPaint } from './progress-paint'
 import { waitForExport } from './abortable-export'
 import { useWorksheetImageSources } from '@/components/WorksheetImage'
 import { waitForGrammarPrintImages } from '@/components/grammar/print-media'
@@ -440,7 +441,11 @@ export function ResultPanel({
         if (!root) throw new Error('Les pages de la fiche sont indisponibles.')
         return root
       }
-      const pdf = await waitForExport(import('./worksheet-pdf').catch(() => undefined), task.signal)
+      // Le dialogue apparaît avant de construire les feuilles d’impression,
+      // même lorsque le module d’export est déjà en mémoire.
+      const [pdf] = await waitForExport(Promise.all([
+        import('./worksheet-pdf').catch(() => undefined), waitForProgressPaint(),
+      ]), task.signal)
       task.signal.throwIfAborted()
       if (!pdf) {
         const root = capture()

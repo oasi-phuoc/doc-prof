@@ -226,6 +226,12 @@ export function domainsForAccount(account: AccessAccount | null): Domain[] {
     : permitted.filter((domain) => !isLogistiquePqDomain(domain)))
 }
 
+// Le préchargement et l’éditeur doivent ouvrir le même domaine, y compris
+// pour un compte limité à une seule matière.
+export function initialGeneratorDomain(allowed:readonly Domain[]): Domain {
+  return allowed.includes('algèbre') ? 'algèbre' : allowed[0] ?? 'algèbre'
+}
+
 export function accountCanAccessDomain(account: AccessAccount | null, domain: Domain): boolean {
   return domainsForAccount(account).includes(domain)
 }

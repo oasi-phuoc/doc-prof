@@ -18,8 +18,13 @@ try {
         { domain: 'algèbre', topic: 'addition', exerciseType: 'addition-ligne', count: 3, columns: 2 }],
     },
     {
-      name: 'Écoute du corps', sheetFormat: 'a5-double-landscape', landscape: true, expected: [1, 3],
-      pages: [{ domain: 'santé', topic: 'sante-corps', exerciseType: 'sante-corps-co-a1',
+      name: 'Calcul en double A5', sheetFormat: 'a5-double-landscape', landscape: true, expected: [1, 1],
+      pages: [{ domain: 'algèbre', topic: 'addition', exerciseType: 'addition-ligne', count: 4, columns: 1 }],
+    },
+    {
+      // La Santé est rattachée au FLE. Le domaine historique seul ouvre le domaine de repli.
+      name: 'Écoute du corps', sheetFormat: 'a4-portrait', landscape: false, expected: [1, 3],
+      pages: [{ domain: 'fle-a1', topic: 'sante-corps', exerciseType: 'sante-corps-co-a1',
         count: 2, columns: 1, santeListeningTrack: 'phrases' }],
     },
     {
@@ -65,6 +70,13 @@ try {
       const box = await dialog.boundingBox()
       const { width, height } = page.viewportSize()
       assert(box && Math.abs(box.x * 2 + box.width - width) < 3 && Math.abs(box.y * 2 + box.height - height) < 3)
+    }
+    if (pages.length > 1) {
+      for (const n of [2,1]) {
+        const tab = page.getByRole('button', { name: 'Page ' + n, exact: true })
+        await tab.click()
+        await page.getByRole('button',{ name:'Page ' + n, exact:true, pressed:true }).waitFor()
+      }
     }
     await print.click({ timeout: 120000 })
     await centered(choice)

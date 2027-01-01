@@ -2,7 +2,7 @@ import { extraWriting } from '../documents'
 import { series } from '../comprehension/practice'
 import type { Face } from '../dossier/parcours'
 import { readingFocus } from '../lectures/a1/faire-connaissance'
-import { writingBank, type Ecrit } from '../ecriture/bank'
+import { writingBank, type Ecrit } from '../ecrits'
 import { production, scenarios } from './scenes'
 
 export function oralPractice({unit,options}:Face) {

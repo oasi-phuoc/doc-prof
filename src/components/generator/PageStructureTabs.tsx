@@ -1,5 +1,5 @@
 import { stepTitle } from '@/fle/dossier/parcours'
-import { memo, useCallback, useLayoutEffect, useMemo, useRef } from 'react'
+import { memo, startTransition, useCallback, useLayoutEffect, useMemo, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { isTheoryMenuType, typeMenuChoicesForBlock } from './generator-derived'
 import { worksheetSheetsAtConfig } from './sheet-items'
@@ -129,7 +129,7 @@ export function PageStructureTabs({
   const placement = pages[pageIndex]?.domain === 'tpf' && pages.some((page) => tpfPlacementTask(page.exerciseType))
   const fixedStructure = isTpmLike || placement || fixedAssessmentStructure
   const activeConfig = activeSheet?.configIndex ?? safeSheetIndex
-  const physicalSheets = worksheetSheetsAtConfig(worksheets, activeConfig)
+  const physicalSheets = useMemo(() => worksheetSheetsAtConfig(worksheets, activeConfig), [worksheets, activeConfig])
   const renderedBlocks = useMemo(() => {
     const firstBlocks = new Map<number, WorksheetPage['blocks'][number]>()
     for (const { sheet } of physicalSheets) {
@@ -140,10 +140,10 @@ export function PageStructureTabs({
     }
     return firstBlocks
   }, [physicalSheets])
-  const selectPage = useCallback((index: number) => {
+  const selectPage = useCallback((index: number) => startTransition(() => {
     setSheetIndex(index)
     setBlockIndex(0)
-  }, [setSheetIndex, setBlockIndex])
+  }), [setSheetIndex, setBlockIndex])
 
   const entries = worksheetPageEntries(worksheets)
   const exercises = pageExerciseBlocks.map((block, index) => {

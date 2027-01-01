@@ -22,6 +22,9 @@ function resource<T>(load: () => Promise<T>) {
 
 // The complete modules are loaded only here. Browser menus use the small
 // indexes emitted by Vite. Node audits continue to import the sources directly.
+export const fleWritten = resource(() => import('../fle/ecrits.ts?complete') as Promise<typeof import('../fle/ecrits')>)
+export const fleReadings = resource(() => import('../fle/documents/lectures/catalogue.ts?complete') as Promise<typeof import('../fle/documents/lectures/catalogue')>)
+export const fleListening = resource(() => import('../fle/co/banque.ts?complete') as Promise<typeof import('../fle/co/banque')>)
 export const logistics = resource(() => import('../logistique/approved-banks.ts?complete') as Promise<typeof import('../logistique/approved-banks')>)
 export const vocabulary = resource(() => import('../francais/vocab-registry.ts?complete') as Promise<typeof import('../francais/vocab-registry')>)
 export const grammar = resource(() => import('../grammaire/curriculum/registry.ts?complete') as Promise<typeof import('../grammaire/curriculum/registry')>)
@@ -30,9 +33,10 @@ export const acm = resource(() => import('../acm/catalog.ts?complete') as Promis
 export const soutien = resource(() => import('../francais/soutien/phrases-data.ts?complete') as Promise<typeof import('../francais/soutien/phrases-data')>)
 
 export function banksFor(domain: Domain): { prepare(): Promise<void>; ready(): boolean }[] {
-  if (typeof window === 'undefined' || import.meta.env.DEV) return []
+  if (typeof window === 'undefined' || !import.meta.env.PROD) return []
   switch (domain) {
-    case 'fle-a1': case 'fle-a2': case 'fle-b1': case 'grammaire':
+    case 'fle-a1': case 'fle-a2': case 'fle-b1': return [grammar, tcf, fleWritten, fleReadings, fleListening]
+    case 'grammaire':
     case 'vie-scolaire':
       return [grammar, tcf]
     case 'français': return [grammar, tcf, vocabulary]
@@ -58,9 +62,8 @@ export async function prepareDomains(domains: readonly Domain[], onProgress?: (f
   }))
 }
 
-export function prepareRecipe(value: unknown) {
+function collectDomains(value: unknown, domains: Set<Domain>) {
   const recipe = value as { pages?: unknown; libreSnapshot?: unknown } | null
-  const domains = new Set<Domain>()
   for (const section of [recipe?.pages, recipe?.libreSnapshot]) {
     if (!Array.isArray(section)) continue
     for (const page of section) {
@@ -73,5 +76,20 @@ export function prepareRecipe(value: unknown) {
       }
     }
   }
+}
+
+export function prepareRecipes(values: readonly unknown[], purpose: 'open' | 'list') {
+  const domains = new Set<Domain>()
+  for (const value of values) collectDomains(value, domains)
+  // Seule la validation des révisions logistiques consulte une banque complète.
+  // Les autres fiches sont vérifiées avec les index et les questions enregistrées.
+  if (purpose === 'list') {
+    return [...domains].some(domain => banksFor(domain).includes(logistics))
+      ? logistics.prepare() : Promise.resolve()
+  }
   return prepareDomains([...domains])
+}
+
+export function prepareRecipe(value: unknown) {
+  return prepareRecipes([value], 'open')
 }

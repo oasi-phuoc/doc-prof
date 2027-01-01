@@ -40,6 +40,13 @@ export function worksheetPdfBaseName(...titles: Array<string | undefined>) {
   return 'Ma fiche'
 }
 
+// Éviter l’encodage JPEG synchrone et la copie de chaque page en base64.
+async function jpegBytes(canvas: HTMLCanvasElement) {
+  const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.94))
+  if (!blob) throw new Error('La page n’a pas pu être convertie en image.')
+  return new Uint8Array(await blob.arrayBuffer())
+}
+
 export async function createWorksheetPdfs(
   root: HTMLElement,
   studentPageCount: number,
@@ -103,7 +110,9 @@ export async function createWorksheetPdfs(
         })
         const canvas = await waitForExport(drawing, signal)
         try {
-          pdf.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0,
+          const jpeg = await waitForExport(jpegBytes(canvas), signal)
+          signal.throwIfAborted()
+          pdf.addImage(jpeg, 'JPEG', 0, 0,
             pdf.internal.pageSize.getWidth(), pdf.internal.pageSize.getHeight())
           const w = pdf.internal.pageSize.getWidth()
           const h = pdf.internal.pageSize.getHeight()

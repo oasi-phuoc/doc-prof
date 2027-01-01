@@ -30,7 +30,7 @@ import type { Course } from '@/grammaire/theory/fle/course'
 import { NumberEntry } from '@/components/generator/NumberEntry'
 import { etreRange, type EtreFormat } from '../grammaire/etre'
 import { babyOnTree, hasFamilyTree, resizeWords, vocabulary, wordBank, wordsPerPage, type Options, type Word } from './parcours'
-import { supportCO, supports } from '../co/banque'
+import { supportCO, supportsFor } from '../co/banque'
 import type { GalleryImage } from '@/gallery/catalog'
 import './reglages.css'
 
@@ -430,9 +430,9 @@ export function Reglages({ lesson, unit, options, update, peer, picker }: {
     {(part==='all' || part==='PO' && !options.poMode) && (unit==='salutations' || oralArt(unit)) &&
       <CardOptions lesson={lesson} unit={unit} options={options}/>}
     {audio && <>
-      {supports[unit].length > 1 && <SelectBox label="Écoute" value={String(options.track ?? 0)}
+      {supportsFor(unit).length > 1 && <SelectBox label="Écoute" value={String(options.track ?? 0)}
         onChange={value => update({ ...options, track:Number(value), questions:undefined, scenario:part === 'CO' ? Number(value) : undefined })}>
-        {supports[unit].map(({id,title,script},i) => <option key={id} value={i}>
+        {supportsFor(unit).map(({id,title,script},i) => <option key={id} value={i}>
           {title}{script && !script.src ? ' · à enregistrer' : ''}
         </option>)}
       </SelectBox>}

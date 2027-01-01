@@ -24,7 +24,7 @@ import { linkedGrammarTheoryIds } from '@/grammaire/exercises/catalog-exercises'
 import { isGrammaireTheoryType } from '@/grammaire/types'
 import { WorksheetImageProvider } from '@/components/WorksheetImage'
 import {
-  lazy, Suspense,
+  lazy, startTransition, Suspense,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -35,7 +35,8 @@ import {
 } from 'react'
 import { flushSync } from 'react-dom'
 import {
-  accountCanAccessDomain,
+  ACCESS_DOMAIN_OPTIONS,
+  initialGeneratorDomain,
   domainsForAccount,
   readAccessAccount,
 } from '@/access'
@@ -144,12 +145,9 @@ export function GeneratorPage({
   const accessAccount = readAccessAccount()
   const draftOwner = readSessionUser()?.id
   const allowedDomains = useMemo(() => domainsForAccount(accessAccount), [accessAccount])
-  const firstAllowedDomain = allowedDomains[0] ?? 'algèbre'
   const [stagedFiche] = useState(readStagedFiche)
   const openedFiche = stagedFiche === 'unavailable-grammar' ? null : stagedFiche
-  const [initial] = useState(() => defaultPage(
-    accountCanAccessDomain(accessAccount, 'algèbre') ? 'algèbre' : firstAllowedDomain,
-  ))
+  const [initial] = useState(() => defaultPage(initialGeneratorDomain(allowedDomains)))
   const [initialSeries] = useState(() => openedFiche ? null : readingSeries(initial.domain))
   const [pages, setPages] = useState<PageConfig[]>(() => openedFiche?.recipe.pages ?? initialSeries?.pages ?? [{
     ...initial, ...readSpacingPreferences(spacingPreferenceKey(draftOwner, initial.domain, initial.exerciseType, 'a4-portrait')),
@@ -679,7 +677,7 @@ export function GeneratorPage({
     removeExerciseOnPage,
     addExerciseOnPage,
     addTheoryBeforeExercise,
-    changeDomain, domainLoading, domainError,
+    changeDomain, domainLoading, domainError, cancelDomain,
     changeTopic,
     changeSoutienLetter,
     changeSoutienSound,
@@ -1296,6 +1294,10 @@ export function GeneratorPage({
         } as CSSProperties
       }
     >
+      <OperationProgressDialog animated title="Changement de domaine" progressLabel="Ouverture du domaine"
+        progress={domainLoading ? {
+          label: (cancelDomain ? 'Chargement' : 'Affichage') + ' · ' + (ACCESS_DOMAIN_OPTIONS.find(d => d.id === domainLoading)?.label ?? domainLoading),
+        } : null} onCancel={cancelDomain} />
       <OperationProgressDialog title="Préparation audio" progressLabel="Progression audio"
         progress={audio.audioProgress} onCancel={audio.cancelAudio} />
       <Suspense fallback={<LoadingScreen variant="inline" title="Ouverture des exercices" />} >
@@ -1325,8 +1327,7 @@ export function GeneratorPage({
           </h1>
           <p className="hero-text">Chaque génération crée une nouvelle série d’exercices aléatoires.</p>
         </div>
-        {domainLoading && <p role="status" className="no-print">Chargement des exercices…</p>}
-        {domainError && <p role="alert" className="no-print access-error">Chargement impossible. Sélectionnez à nouveau le domaine.</p>}
+        {domainError && <p role="alert" className="no-print access-error">Chargement impossible. Votre fiche reste ouverte. Vérifiez la connexion et réessayez. Si le problème persiste, enregistrez votre fiche avant de recharger la page.</p>}
         {stagedFiche === 'unavailable-grammar' && <p role="alert" className="no-print access-error">{UNAVAILABLE_GRAMMAR_NOTICE}</p>}
         {openedFiche?.notice && <p role="status" className="no-print">{openedFiche.notice}</p>}
         {isLogistiqueDomain(activePage.domain) && logistiqueDrawUnavailable &&
@@ -1370,11 +1371,11 @@ export function GeneratorPage({
           }}
           toolbar={isMobile && <GeneratorMobileToolbar view={libreView} onView={changeLibreView}
             worksheets={worksheets} sheetIndex={safeSheetIndex} feedbackRef={setPdfFeedbackTarget}
-            onPage={(index) => {
+            onPage={(index) => startTransition(() => {
               setSheetIndex(index)
               setBlockIndex(0)
               setActivityOptionsMenu(null)
-            }}>
+            })}>
             {worksheetActions}
             {documentMode}
             <div ref={setMobileStructureTarget} />

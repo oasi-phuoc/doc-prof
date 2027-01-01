@@ -119,21 +119,22 @@ export function SavedFichesPage({
   useEffect(() => {
     if (!configured) return
     const reconnect = ficheLoginHref('fiches')
-    let cancelled = false
-    void listLibraryFiches()
+    const controller = new AbortController()
+    const { signal } = controller
+    void listLibraryFiches(signal)
       .then(rows => {
-        if (!cancelled) setFiches(rows)
+        if (!signal.aborted) setFiches(rows)
       })
       .catch(caught => {
-        if (cancelled) return
+        if (signal.aborted) return
         if (isFicheSessionError(caught)) {
           setFiches([])
           setLoginHref(reconnect)
         }
         setError(caught instanceof Error ? caught.message : 'La liste n’a pas pu être chargée.')
       })
-      .finally(() => { if (!cancelled) setLoading(false) })
-    return () => { cancelled = true }
+      .finally(() => { if (!signal.aborted) setLoading(false) })
+    return () => controller.abort()
   }, [configured, listRevision])
 
   const domainOptions = useMemo(() => {

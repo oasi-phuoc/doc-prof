@@ -1,4 +1,4 @@
-import { prepareRecipe } from '@/banks/load'
+import { prepareRecipes } from '@/banks/load'
 import { FICHE_BODY_MAX_CHARS } from '@/fiches/libre-metadata'
 import { clearAccessPassword, readAccessPassword, rememberAccessPassword } from '@/fiches/password'
 import { inspectFicheRecipe, migrateDomainToken, type FicheRecipe, type SavedFiche } from '@/fiches/recipe'
@@ -157,19 +157,32 @@ export async function request(path: string, init?: RequestInit): Promise<unknown
   return body
 }
 
-export async function listLibraryFiches(): Promise<LibraryFiche[]> {
+export async function listLibraryFiches(signal?: AbortSignal): Promise<LibraryFiche[]> {
   const personal = Boolean(readSessionUser())
-  const body = await request('/fiches')
+  const body = await request('/fiches', { signal })
   if (!isRecord(body) || !Array.isArray(body.fiches)) return []
-  // Validation resolves stored revisions, including archived logistics exercises.
-  await Promise.all(body.fiches.map(fiche => prepareRecipe(fiche?.recipe)))
-  return body.fiches.map(parseLibraryFiche)
+  signal?.throwIfAborted()
+  await prepareRecipes(body.fiches.map(fiche => fiche?.recipe), 'list')
+  signal?.throwIfAborted()
+  const rows: LibraryFiche[] = []
+  let start = performance.now()
+  for (const value of body.fiches) {
+    const fiche = parseLibraryFiche(value)
     // Les anciennes versions de l’API peuvent ajouter les fiches en lecture partagée à un compte individuel Full.
-    .filter((fiche): fiche is LibraryFiche => fiche !== null && (!personal || !fiche.readOnly))
+    if (fiche && (!personal || !fiche.readOnly)) rows.push(fiche)
+    if (performance.now() - start >= 10) {
+      await new Promise<void>(resolve => setTimeout(resolve, 0))
+      signal?.throwIfAborted()
+      start = performance.now()
+    }
+  }
+  return rows
 }
 
 export async function listFiches(): Promise<SavedFiche[]> {
-  return (await listLibraryFiches()).filter((fiche): fiche is SavedFiche => fiche.recipe !== null)
+  const saved = (await listLibraryFiches()).filter((fiche): fiche is SavedFiche => fiche.recipe !== null)
+  await prepareRecipes(saved.map(fiche => fiche.recipe), 'open')
+  return saved
 }
 
 export type FicheAccess = {

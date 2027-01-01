@@ -4,19 +4,17 @@ import { tcfAudioSrc } from '@/tcf/media'
 import { createRng, shuffle } from '@/math/rng'
 import { fromTcf, question, type Pool } from '../comprehension/questions'
 import { recording } from './media'
-import { scripts } from './banque'
+import { recordedScript } from './banque'
 import { portraitChoices } from './portrait'
 import { householdChoices } from './maison'
 import { timeChoices } from './temps'
-
-const recordedScripts=new Map(Object.values(scripts).flat().filter(s=>s.src).map(s=>[s.src,s]))
 
 // Une piste et toutes ses questions forment une seule unité, même sur plusieurs pages.
 export function documentPool(unit:string,index?:number,draw=0):Pool {
   const doc=recording(unit,index)
   const rng=createRng(draw+doc.code)
   const key='document.'+doc.code
-  const script=recordedScripts.get(doc.src)
+  const script=recordedScript(doc.src)
   if (script) {
     const questions=script.questions.map(row=>{
       // Les manuscrits à réponse ouverte sont imprimés avec une ligne et

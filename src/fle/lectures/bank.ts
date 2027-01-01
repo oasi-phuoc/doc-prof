@@ -1,3 +1,4 @@
+import { formats } from './formats'
 import { greetingReadings } from '../salutations-texts'
 import type { A2Unit } from '../dossier/a2'
 import { a1Readings, plannedIllustrations } from './a1/index'
@@ -45,7 +46,7 @@ export function readingBank(unit:string) {
   return lectures[unit as keyof typeof lectures]
 }
 
-export const formats = ['qcm_texte','qcm_image','lignes'] as const
+export { formats }
 export function readingFormats(unit:string) {
   return plannedIllustrations(unit) ? formats.filter(mode => mode !== 'qcm_image') : formats
 }

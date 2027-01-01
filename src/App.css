@@ -6007,6 +6007,8 @@ textarea.pill-input,
 .result-panel-status{min-width:0}
 .result-panel-status :is(p,h3),.worksheet-pdf-feedback p{margin:0;overflow-wrap:anywhere}
 .operation-progress-dialog{position:fixed;inset:0;margin:auto;max-height:92dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;padding:24px;width:min(420px,90vw);color:var(--ink);box-shadow:0 16px 80px #0003}
+@media screen{body:has(.operation-progress-dialog:modal){overflow:hidden}}
+.operation-progress-dialog:modal{overscroll-behavior:contain}
 .operation-progress-dialog::backdrop{background:#1b173b55}
 .operation-progress-dialog h2{margin:0;font-size:1.4rem}
 .operation-progress-dialog progress{display:block;width:100%;accent-color:var(--purple)}

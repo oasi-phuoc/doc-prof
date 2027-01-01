@@ -58,3 +58,12 @@ body:has(>#root>.cfl-loading--page){margin:0}
 .cfl-loading-scene:has(.cfl-loading-ring){margin-block:24px}
 .cfl-loading--page .cfl-loading-body:has(.cfl-loading-ring) p{min-height:3em;margin:0;text-wrap:balance}
 .cfl-loading--page [role="progressbar"]{color:#7132c9;font-variant-numeric:tabular-nums}
+.cfl-opening-step{font-size:.95rem;color:#584478}
+.cfl-opening-recovery{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px}
+.cfl-loading--page .cfl-opening-recovery p{font-size:1rem;line-height:1.45}
+.access-verification{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.access-verification .cfl-loading-mini{border-color:#ffffff60;border-top-color:currentColor}
+@media(prefers-reduced-motion:reduce){
+  .cfl-loading [data-ci-motion],.access-verification .cfl-loading-mini{animation:none}
+  .cfl-loading-ring circle:last-child{transition:none}
+}

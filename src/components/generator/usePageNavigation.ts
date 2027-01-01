@@ -1,3 +1,4 @@
+import { waitForProgressPaint } from './progress-paint'
 import { banksFor, prepareDomains } from '@/banks/load'
 import { selectedFlePages, selectionFor, selectFleOption, type FlePick } from './fle-selection'
 import { dossierB1 } from '@/fle/b1/dossier'
@@ -554,14 +555,12 @@ export function usePageNavigation({
 
   const [requested, setRequested] = useState<{ next: Domain; diploma?: LogistiqueDiploma; schoolTopic?: string }>()
   const [domainError, setDomainError] = useState(false)
+  const [displaying, setDisplaying] = useState<Domain>()
 
   function changeDomain(next: Domain, diploma?: LogistiqueDiploma) {
-    if (!accountCanAccessDomain(accessAccount, next)) return
+    if (requested || displaying || !accountCanAccessDomain(accessAccount, next)) return
     setDomainError(false)
-    if (banksFor(next).every(bank => bank.ready())) {
-      setRequested(undefined)
-      applyDomain(next, diploma)
-    } else setRequested({ next, diploma })
+    setRequested({ next, diploma })
   }
 
   const finishDomainChange = useEffectEvent((request: NonNullable<typeof requested>) => {
@@ -571,9 +570,11 @@ export function usePageNavigation({
   useEffect(() => {
     if (!requested) return
     let active = true
-    prepareDomains([requested.next]).then(() => {
+    // Le dialogue doit être peint avant les calculs, même si les banques sont en cache.
+    Promise.all([waitForProgressPaint(), prepareDomains([requested.next])]).then(() => {
       if (!active) return
       setRequested(undefined)
+      setDisplaying(requested.next)
       finishDomainChange(requested)
     }, () => {
       if (!active) return
@@ -582,6 +583,13 @@ export function usePageNavigation({
     })
     return () => { active = false }
   }, [requested])
+
+  useEffect(() => {
+    if (!displaying) return
+    let active = true
+    void waitForProgressPaint().then(() => { if (active) setDisplaying(undefined) })
+    return () => { active = false }
+  }, [displaying])
 
   function applyDomain(next: Domain, diploma?: LogistiqueDiploma) {
     if (!accountCanAccessDomain(accessAccount, next)) return
@@ -825,7 +833,8 @@ export function usePageNavigation({
     removeExerciseOnPage,
     addExerciseOnPage,
     addTheoryBeforeExercise,
-    changeDomain, domainLoading: Boolean(requested), domainError,
+    changeDomain, domainLoading: requested?.next ?? displaying, domainError,
+    cancelDomain: requested ? () => setRequested(undefined) : undefined,
     changeTopic,
     changeSoutienLetter,
     changeSoutienSound,

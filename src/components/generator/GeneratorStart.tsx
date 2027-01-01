@@ -1,6 +1,6 @@
 import { prepareDomains, prepareRecipe } from '@/banks/load'
 import { useEffect, useState } from 'react'
-import { domainsForAccount, readAccessAccount } from '@/access'
+import { domainsForAccount, initialGeneratorDomain, readAccessAccount } from '@/access'
 import { LoadingScreen } from '../LoadingScreen'
 import { shuffle } from '@/math/rng'
 
@@ -79,28 +79,48 @@ export function GeneratorStart({ onLogout }: { onLogout: () => void }) {
   const [percent, setPercent] = useState(progress)
   const [failed, setFailed] = useState(false)
   // App remonte ce composant si les droits de la session changent.
-  const [allowed] = useState(() => domainsForAccount(readAccessAccount()))
+  const [initial] = useState(() => initialGeneratorDomain(domainsForAccount(readAccessAccount())))
+  const [slow, setSlow] = useState(false)
+  const [waiting, setWaiting] = useState({editor: !editor, banks: true})
   const [ready, setReady] = useState(false)
   useEffect(() => {
     if (ready) return
     let active = true
     let frame = 0
+    const timer = window.setTimeout(() => setSlow(true), 12000)
     let banksProgress = 0
     const update = () => {
       if (active) setPercent(progress + banksProgress)
     }
     subscribers.add(update)
-    pending ??= openEditor()
-    Promise.all([pending, prepareDomains(allowed, fraction => {
-      banksProgress = Math.round(39 * fraction)
+    // Préparer seulement la première matière et, le cas échéant, tous les
+    // domaines de la fiche enregistrée. usePageNavigation gère les suivants.
+    pending ??= openEditor().catch(error => {
+      pending = undefined
+      throw error
+    })
+    const loadEditor = pending.then(() => {
+      if (active) setWaiting(current => ({ ...current, editor: false }))
+    })
+    const loadBanks = Promise.all([
+      prepareDomains([initial], fraction => {
+        banksProgress = Math.round(29 * fraction)
+        update()
+      }),
+      prepareRecipe(history.state?.clairfleFiche?.recipe),
+    ]).then(() => {
+      banksProgress = 39
       update()
-    }),
-      prepareRecipe(history.state?.clairfleFiche?.recipe)]).then(() => {
+      if (active) setWaiting(current => ({ ...current, banks: false }))
+    })
+    Promise.all([loadEditor, loadBanks]).then(() => {
+      window.clearTimeout(timer)
       if (active) setPercent(100)
       if (active) frame = requestAnimationFrame(() => {
         frame = requestAnimationFrame(() => setReady(true))
       })
     }, error => {
+      window.clearTimeout(timer)
       if (active) {
         console.error(error)
         setFailed(true)
@@ -108,17 +128,28 @@ export function GeneratorStart({ onLogout }: { onLogout: () => void }) {
     })
     return () => {
       active = false
+      window.clearTimeout(timer)
       cancelAnimationFrame(frame)
       subscribers.delete(update)
     }
-  }, [ready, allowed])
+  }, [ready, initial])
 
   const Page = editor
   if (ready && Page) return <Page onLogout={onLogout}/>
   if (failed) return <main className="access-main"><section className="access-card">
     <h1>Le créateur de fiches n’a pas pu s’ouvrir.</h1>
+    <p>Vérifiez votre connexion, puis relancez le chargement.</p>
     <button className="button" onClick={() => window.location.reload()}>Réessayer</button>
+    <button className="text-link" onClick={onLogout}>Se déconnecter</button>
   </section></main>
   return <LoadingScreen title="Ouverture du créateur de fiches" progress={percent}
-    description={<LoadingMessage/>} />
+    description={<LoadingMessage/>}>
+    <div className="cfl-opening-step">{waiting.editor ? 'Chargement de l’éditeur…'
+      : waiting.banks ? 'Préparation des exercices…' : 'Affichage de la fiche…'}</div>
+    {slow && percent < 100 && <div className="cfl-opening-recovery">
+      <p>Le chargement prend plus de temps que prévu. Vous pouvez patienter ou réessayer.</p>
+      <button className="button" onClick={() => window.location.reload()}>Réessayer</button>
+      <button className="text-link" onClick={onLogout}>Se déconnecter</button>
+    </div>}
+  </LoadingScreen>
 }

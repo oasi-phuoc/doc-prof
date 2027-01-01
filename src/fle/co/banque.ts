@@ -49,6 +49,14 @@ function catalogue(unit: string): Support[] {
 export const supports: Record<string, Support[]> = Object.fromEntries(
   Array.from(new Set([...Object.keys(tracks),...Object.keys(scripts)])).map(unit => [unit, catalogue(unit)]))
 
+const enregistrements = new Map(Object.values(scripts).flat().filter(s=>s.src).map(s=>[s.src,s]))
+export function recordedScript(src: string) {
+  return enregistrements.get(src)
+}
+export function supportsFor(unit:string) {
+  return supports[unit]
+}
+
 export function supportCO(unit: string, index = 0) {
   const item = supports[unit][index] ?? supports[unit][0]
   if (item.source != null) {

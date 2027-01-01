@@ -10,6 +10,9 @@ const menus = new Map([
   ['logistique/approved-banks', 'logistics'],
   ['tcf/loader', 'tcf'],
   ['acm/catalog', 'acm'],
+  ['fle/ecrits', 'fle-written'],
+  ['fle/documents/lectures/catalogue', 'fle-readings'],
+  ['fle/co/banque', 'fle-listening'],
   ['francais/soutien/phrases-data', 'soutien'],
 ])
 

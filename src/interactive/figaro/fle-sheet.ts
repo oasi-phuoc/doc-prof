@@ -14,7 +14,7 @@ import { greetingArt } from '@/fle/salutations-texts'
 import { readingFocus } from '@/fle/lectures/a1/faire-connaissance'
 import { heureInvitation } from '@/fle/lectures/a1/heureInvitation'
 import { readingScene } from '@/fle/lectures/a1/readingScene'
-import { readingBank } from '@/fle/lectures/bank'
+import { readingBank } from '@/fle/ecrits'
 import { picked, editedQuestion, type Pool, type Picked } from '@/fle/comprehension/questions'
 import { scenePool } from '@/fle/comprehension/scenarios'
 import { sceneRevisionFor } from '@/fle/co/scene-revision'
@@ -22,13 +22,13 @@ import { listeningSet, dialogueTracks } from '@/fle/listening-set'
 import { documentsFor } from '@/fle/co/media'
 import { documentPool } from '@/fle/co/document'
 import { listeningTopics } from '@/fle/co/selection'
-import { scripts } from '@/fle/co/banque'
+import { recordedScript } from '@/fle/co/banque'
 import { tcfImageSrc } from '@/tcf/media'
 import { invalidQuestion, type Question } from './catalog'
 import type { Task } from './tasks'
 import type { Issue } from '../domain/types'
 
-export const transcripts = new Map(Object.values(scripts).flat().filter(s => s.src).map(s => [s.src, s.texte]))
+export function transcriptFor(src: string) { return recordedScript(src)?.texte }
 type Contents = { tasks: Task[]; questions: Question[]; issues: Issue[] }
 type Source = NonNullable<Question['origin']>['source']
 type Media = (src: string) => string
@@ -173,7 +173,7 @@ export function fleSheet(block: WorksheetBlock, page: number, index: number, mod
         if (options.coMode === 'scenes') { result.tasks.push(scenes(face, image)); return }
         const doc = documentsFor(unit)[options.track ?? 0]
         if (!doc?.src) return skip('Piste d’origine indisponible.')
-        const support = { unit: doc.title, audio: doc.src, transcript: transcripts.get(doc.src) }
+        const support = { unit: doc.title, audio: doc.src, transcript: transcriptFor(doc.src) }
         comprehension(result, support, documentPool(unit, options.track, options.draw), source, face, modes, image)
       } else if (part === 'CE' && (options.scenario != null || unit === 'salutations')) {
         const { support, pool } = reading(face, image)
@@ -223,7 +223,7 @@ export function fleActivity({ id: unit, name }: Draw, activity: Activity | 'co',
         const docs = documentsFor(unit)
         const index = select(docs.flatMap((doc, i) => doc?.src && doc.genre === genre && !used.has(doc.src) ? [i] : []))
         const doc = docs[index]
-        const support = { unit: doc.title, audio: doc.src, transcript: transcripts.get(doc.src) }
+        const support = { unit: doc.title, audio: doc.src, transcript: transcriptFor(doc.src) }
         comprehension(result, support, documentPool(unit, index, draw), source, face, undefined, tcfImageSrc)
         used.add(doc.src)
       }

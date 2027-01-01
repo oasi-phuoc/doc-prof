@@ -2,11 +2,9 @@ import { extraReading, extraWriting, labels, writtenChoices } from '../documents
 import { SelectBox } from '@/components/generator/SelectBox'
 import { speakingStories } from './speakingStories'
 import type { Options } from '../dossier/parcours'
-import { writingBank } from '../ecriture/bank'
-import { plannedIllustrations } from '../lectures/a1/index'
-import { readingBank } from '../lectures/bank'
+import { writingBank, plannedIllustrations, readingBank } from '../ecrits'
 import { scenarios } from './scenes'
-import { supports } from '../co/banque'
+import { supportsFor } from '../co/banque'
 
 export function ScenarioFields({options,unit,level,update}:{
   options:Options,unit:string,level:string,update:(next:Options)=>void
@@ -32,7 +30,7 @@ export function ScenarioFields({options,unit,level,update}:{
   const task=options.part==='PE' ? extraWriting(unit,index)?.row : undefined
   const fixed=options.part==='CE' ? !!extraReading(unit,index) : !!task && task[3]===task[5]
   const choose=(scenario:number|undefined)=>update({...options,scenario,questions:undefined,practice:undefined,
-    track:scenario!=null && supports[unit]?.[scenario] ? scenario : undefined})
+    track:scenario!=null && supportsFor(unit)?.[scenario] ? scenario : undefined})
   const plan = readings && plannedIllustrations(unit)?.[options.scenario ?? 0]
   return <>
     {writings && !options.writingRevision && <button type="button"

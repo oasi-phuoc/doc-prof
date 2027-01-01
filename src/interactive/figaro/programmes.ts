@@ -2,16 +2,15 @@ import { prepareDomains } from '@/banks/load'
 import { documentsFor, listeningOrder } from '@/fle/co/media'
 import { listeningTopics } from '@/fle/co/selection'
 import { documentPool } from '@/fle/co/document'
-import { activities, genres, fleActivity, formatCounts, readingClock, transcripts, type Activity } from './fle-sheet'
+import { activities, genres, fleActivity, formatCounts, readingClock, transcriptFor, type Activity } from './fle-sheet'
 import { lessonB1 } from '@/fle/b1/programme'
 import { chapter, unitTitles } from '@/fle/dossier/parcours'
-import { questionsOf, readingBank } from '@/fle/lectures/bank'
+import { questionsOf, readingBank, writingBank } from '@/fle/ecrits'
 import { logistiqueModulesForKind, logistiqueTopics, logistiqueTypes } from '@/logistique/catalog'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
 import { writingWithPictures } from './tcf-tasks'
 import { practice } from './practice'
 import { practicalTask, type Task } from './tasks'
-import { writingBank } from '@/fle/ecriture/bank'
 import { writing } from '@/fle/dossier/ecrits'
 import { courses } from '@/grammaire/theory/fle/course'
 import { defaultPage, exerciseTypeById, topicsForDomain, typesForTopic } from '@/math/catalog'
@@ -105,7 +104,7 @@ function listeningDocument(unit: Unit, seed: number, used: Set<string>): Questio
     const questions: Question[] = pool.questions.map((q, item) => ({
       group, unit: unit.name, prompt: q.prompt, choices: q.choices.map(c => c.text),
       choiceImages: q.choices.some(c => c.image) ? q.choices.map(c => c.image) : undefined,
-      images: q.image ? [q.image] : undefined, audio: doc.src, maxListens: 2, transcript: transcripts.get(doc.src),
+      images: q.image ? [q.image] : undefined, audio: doc.src, maxListens: 2, transcript: transcriptFor(doc.src),
       correct: q.choices.findIndex(c => c.correct), explanation: '', hint: '',
       origin: { id: group + '/' + item, source: { page: 0, block: 0, item, part: 0, exerciseType: unit.id } },
     }))

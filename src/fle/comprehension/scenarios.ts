@@ -1,7 +1,7 @@
 import { conversationPool } from '../salutations-bank'
 import { firstDiscussion, firstMessage, greetingPictures } from '../salutations-texts'
-import { formats, questionsOf, readingBank } from '../lectures/bank'
-import { a1Readings, plannedIllustrations } from '../lectures/a1/index'
+import { formats } from '../lectures/formats'
+import { questionsOf, readingBank, hasA1Reading, plannedIllustrations } from '../ecrits'
 import { a1Choices } from '../lectures/a1/choices'
 import { illustrateReading } from '../lectures/reperes'
 import { lessonB1 } from '../b1/programme'
@@ -70,7 +70,7 @@ export function scenePool(unit:string,index:number,advanced:boolean):Pool {
         ...q, choices:q.choices.map(({text,correct})=>({text,correct})), images: undefined, answer: model.replace('~', choices[0]),
         initial: i % 2 ? 'lignes' as const : 'qcm_texte' as const,
       }
-      const a1 = Object.hasOwn(a1Readings,unit)
+      const a1 = hasA1Reading(unit)
       if (a1) return {...q, answer:model.replace('~',choices[0]), images:a1Choices(prompt,q.choices),
         initial:i===0?'qcm_image' as const:i===1?'lignes' as const:'qcm_texte' as const}
       const images = q.choices.map(c=>({...c,image:visual(c.text) ?? c.image}))
