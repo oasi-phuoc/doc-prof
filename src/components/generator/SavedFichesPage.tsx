@@ -121,6 +121,13 @@ export function SavedFichesPage({
     const reconnect = ficheLoginHref('fiches')
     const controller = new AbortController()
     const { signal } = controller
+    // La liste attend aussi les modules nécessaires à la lecture des anciennes fiches.
+    // En cas de blocage, ignorer leur résultat tardif, y compris après une nouvelle tentative.
+    const timer = window.setTimeout(() => {
+      controller.abort()
+      setLoading(false)
+      setError('Le chargement des fiches prend trop de temps. Vérifiez votre connexion.')
+    }, 30000)
     void listLibraryFiches(signal)
       .then(rows => {
         if (!signal.aborted) setFiches(rows)
@@ -133,8 +140,14 @@ export function SavedFichesPage({
         }
         setError(caught instanceof Error ? caught.message : 'La liste n’a pas pu être chargée.')
       })
-      .finally(() => { if (!signal.aborted) setLoading(false) })
-    return () => controller.abort()
+      .finally(() => {
+        window.clearTimeout(timer)
+        if (!signal.aborted) setLoading(false)
+      })
+    return () => {
+      window.clearTimeout(timer)
+      controller.abort()
+    }
   }, [configured, listRevision])
 
   const domainOptions = useMemo(() => {
@@ -332,7 +345,7 @@ export function SavedFichesPage({
               </p>
             ) : null}
             {loading ? <LoadingScreen variant="panel" title="Chargement des fiches" description="Votre bibliothèque arrive…" /> : null}
-            {!loading && visible.length === 0 ? (
+            {!loading && !error && visible.length === 0 ? (
               <p className="fiches-empty">
                 {emptyCopy(library, fiches, query)}
               </p>

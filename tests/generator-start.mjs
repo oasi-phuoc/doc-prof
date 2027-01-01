@@ -197,7 +197,10 @@ try {
   await attempt.clock.install()
   const moduleRequest = Promise.withResolvers()
   await attempt.route('**/SavedFichesPage-*.js', route => moduleRequest.resolve(route), {times:1})
-  await attempt.route('**/__test_api/fiches', route => route.fulfill({json:{fiches:[]}}))
+  let apiSlow = true
+  await attempt.route('**/__test_api/fiches', route => {
+    if (!apiSlow) return route.fulfill({json:{fiches:[]}})
+  })
   const path = url + '/fiches?test=reprise'
   await attempt.goto(path,{waitUntil:'domcontentloaded'})
   await attempt.getByRole('status',{name:'Ouverture des fiches'}).waitFor()
@@ -208,6 +211,13 @@ try {
   await attempt.getByRole('button',{name:'Réessayer'}).click()
   await attempt.locator('.fiches-page').waitFor()
   assert.equal(attempt.url(),path)
+  await attempt.getByRole('status',{name:'Chargement des fiches'}).waitFor()
+  await attempt.clock.fastForward(31000)
+  await attempt.getByRole('alert').filter({hasText:'Le chargement des fiches prend trop de temps'}).waitFor()
+  assert.equal(await attempt.locator('.fiches-empty').count(),0)
+  apiSlow = false
+  await attempt.getByRole('button',{name:'Réessayer'}).click()
+  await attempt.locator('.fiches-empty').waitFor()
   await attempt.close()
   console.log('Reprise de la page après interruption sur mobile validée')
 
