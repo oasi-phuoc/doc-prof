@@ -129,7 +129,13 @@ const buanderie:Record<number,Etape>={
   285:['Expliquer le règlement','Expliquez chaque interdiction à un voisin. Commencez par « Il ne faut pas » et utilisez l’infinitif indiqué.',4,50,'Placez « ne » et « pas » autour de « faut ». Le deuxième verbe reste à l’infinitif.'],
   286:['Réserver le lave-linge','Permission, obligation ou souhait ? Complétez avec « peux », « dois » ou « veux ».',3,51,'Je peux quand on me donne la permission. Je dois quand c’est obligatoire. Je veux quand c’est mon souhait.'],
 }
-const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins,voisinage:buanderie}
+const animaux:Record<number,Etape>={
+  291:['Lire les panneaux','Le dessin barré interdit l’action. Le dessin sans barre l’autorise. Entourez le début de la règle.',3,50,'La barre signifie « vous ne pouvez pas ». Ici, c’est une règle du lieu.'],
+  292:['Comparer deux lieux','Où cette action est-elle permise ? Pour chaque lieu, écrivez « Vous pouvez » ou « Vous ne pouvez pas ».',3,50,'L’action reste la même. Seule la règle du lieu change.'],
+  293:['Répondre au locataire','Lisez la règle indiquée. Répondez au locataire par une phrase avec « vous pouvez » ou « vous ne pouvez pas ».',3,50,'Acceptez la réponse avec ou sans « oui » ou « non ». Gardez l’infinitif, l’animal et le lieu.'],
+  294:['Annoncer le changement','Le règlement a changé. Écrivez la nouvelle règle pour le même lieu. Commencez par « Vous ».',2,50,'La nouvelle règle change seulement la permission. Gardez l’action, le lieu et les conditions, par exemple « en laisse ».'],
+}
+const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins,voisinage:buanderie,animaux}
 export const quantites = new Map(Object.values(collections).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))
 export function debutAtelier(unit:string,id:number) {

@@ -19,6 +19,7 @@ const parcours=[
   ['a1-l06','immeuble-consigne',261,[50,7,50,12]],
   ['qualites','voisins-conseil',271,[50,50,24,12]],
   ['voisinage','buanderie-affiche',281,[50,50,50,8,50,51]],
+  ['animaux','animaux-permission',291,[50,50,50,50]],
 ]
 for(const [unit,notion,first,capacites] of parcours) {
   const activity=fleTypes.find(t=>unitFor(t)===unit)
@@ -70,6 +71,7 @@ for(const [unit,notion,first,capacites] of parcours) {
         if(id===264)assert.equal(a.match(/class="fle-line"/g).length,quantity*2)
         if(id===273&&quantity===max)for(const mot of ['patientes','patient','discrètes','discret'])assert.ok(b.includes('class="fd-key">'+mot+'</b>'))
         if(id===274)assert.equal(b.match(/class="fd-key">Soyez/g).length,quantity)
+        if(id===291||id===294){assert.equal(a.match(/data-acces=/g).length,quantity);assert.equal(a.match(/<img /g).length,quantity)}
       }
       const values=pool.values[1].slice()
       const changed=face({...options,practice:{key:pool.key,ids:[0],edits:{0:{values}}}})
@@ -129,4 +131,31 @@ test('A1.8 · buanderie · élision, groupes Gattegno, panneaux, permission, obl
   }
   assert.ok(pratiqueBuanderie(281,3).pool.check(['ne courez pas','ici']))
   assert.ok(pratiqueBuanderie(284,3).pool.check(['le seau','ici','ici']))
+})
+
+test('A1.8 · animaux · deux lieux, règles contraires et nouveau panneau explicite',()=>{
+  const {animauxIllustres,jardins,permis,interdit,pratiqueAnimal}=get('grammaire/a1/zoneAnimaux')
+  assert.equal(new Set(jardins.map(c=>c.action)).size,50)
+  for(const c of jardins){
+    assert.ok(existsSync(root+'/public'+animauxIllustres[c.animal]),c.animal)
+    assert.notEqual(c.oui,c.non)
+  }
+  for(const draw of [0,1,37]){
+    const refs=[]
+    for(const id of [291,292,293,294]){
+      const {select,pool}=pratiqueAnimal(id,draw)
+      assert.equal(new Set(select().slice(0,pool.defaults.length).map(c=>c.animal)).size,pool.defaults.length)
+      refs.push(...select().slice(0,pool.defaults.length).map(c=>c.ref))
+      if(id===292)continue
+      assert.equal(pool.values.filter(([, ,s])=>s===permis).length,25)
+      for(const {ref,texte:[action,zone,permission]} of select()){
+        const c=jardins[ref-1]
+        assert.equal(c.action,action)
+        const attendu=(c.oui===zone)!==(id===294)
+        assert.equal(permission,attendu?permis:interdit)
+      }
+    }
+    assert.equal(new Set(refs).size,refs.length)
+  }
+  assert.ok(pratiqueAnimal(292,0).pool.check(['entrer avec un chat','ici','ici']))
 })

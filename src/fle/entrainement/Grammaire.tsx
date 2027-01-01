@@ -1,3 +1,4 @@
+import { ZoneAnimaux } from '../grammaire/a1/Zone'
 import { Buanderie } from '../grammaire/a1/Buanderie'
 import { EntreeImmeuble } from '../grammaire/a1/Entree'
 import { Depannage } from '../grammaire/a1/Depannage'
@@ -135,6 +136,8 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
     return <EntreeImmeuble {...{unit,id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='voisinage'&&id>=281&&id<=286)
     return <Buanderie {...{id,draw,correction,batch,quantity,practice,start}}/>
+  if (unit==='animaux'&&id>=291&&id<=294)
+    return <ZoneAnimaux {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='mois' && id>=141 && id<=145)
     return <AnnoncesMois {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='portrait' && id>=111 && id<=117)

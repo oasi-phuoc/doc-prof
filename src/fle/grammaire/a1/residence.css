@@ -17,3 +17,8 @@
 .fgi-immeuble .phrase-bubble-row { gap:1.5mm 2mm; }
 .fgi-immeuble .phrase-bubble { padding:1mm 2mm; font:inherit; }
 .fgi-immeuble .phrase-order-block { gap:2mm; }
+.fgi-regle { display:grid; grid-template-columns:22mm 1fr; gap:4mm; align-items:center; }
+.fgi-signe { position:relative; display:grid; place-items:center; width:21mm; height:21mm; border:.6mm solid currentColor; border-radius:50%; }
+.fgi-signe[data-acces="Interdit"]::after { content:""; position:absolute; width:100%; border-top:1mm solid currentColor; transform:rotate(-45deg); }
+.fle-training .fgi-signe img {width:15mm;height:15mm;object-fit:contain;}
+.fgi-deux { display:grid; grid-template-columns:1fr 60mm; gap:3mm; align-items:baseline; margin-top:1mm; }

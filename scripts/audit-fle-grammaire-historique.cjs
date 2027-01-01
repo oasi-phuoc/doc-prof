@@ -34,7 +34,7 @@ const replacedContexts={
   caractere:['G018'],dateInvitation:['G019','G020'],mois:['G021'],saisons:['G022'],heureInvitation:['G023'],'a1-l03':['G024','G025'],buffet:['G026'],
     adresse:['G027'],logements:['G028'],'a1-l04':['G029','G030','G031'],
     'a1-l05':['G032','G033'],reparateurs:['G034'],pannes:['G035'],
-    'a1-l06':['G036'],qualites:['G037'],voisinage:['G038'],
+    'a1-l06':['G036'],qualites:['G037'],voisinage:['G038'],animaux:['G039'],
 }
 const rows=[]
 const usedCases=new Set()
@@ -162,6 +162,7 @@ function review(item,unit,topic,objectives) {
       const cible=code===284?'obstacles':code===286?'lessives':'buanderie'
       return note('parcours/'+unit+'/'+cible,current[0],current[4],current[3],current[1])
     }
+    if(current && unit==='animaux')return note('parcours/animaux/zones',current[0],current[4],current[3],current[1])
     if(current && unit==='saisons') return note('parcours/saisons/'+(code===154?'voeux':'programmes'),current[0],current[4],current[3],current[1])
     if(current && unit==='mois') return note('parcours/mois/'+(code===141?'billets':'evenements'),current[0],current[4],current[3],current[1])
     if(current) return note('parcours/'+unit+(unit==='portrait' ? code===114?'/legendes':[111,117].includes(code)?'/photos':'/accords' : ''),current[0],current[4],current[3],current[1])
@@ -511,7 +512,7 @@ for(const unit of ['nationalites','metiers','a1-l02','parente','etatCivil']){
 assert.equal(usedCases.size,8050+250)
 const visible=rows.filter(r=>!['Archive','Ressource','Série courte','Source associée'].includes(r[7]))
 assert.equal(new Set(visible.map(r=>[r[1],r[2],r[5]].join('/'))).size,visible.length)
-assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,165)
+assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,164)
 assert.equal(new Set(rows.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,191)
 assert.ok(rows.every(r=>r.length===17 && r.every(v=>v!=null) && r[15]),'Une décision est incomplète.')
 const table=[['Niveau','Leçon','Unité','Sous-thème','Notion du menu','Accès','Titre','Sélecteur','Théories associées','Extrait du lexique actif','Référence commune','Objectif ou règle','Cas de la source','Étape ou consigne','Décision éditoriale','Motif de relecture','Renvoi'],...rows]

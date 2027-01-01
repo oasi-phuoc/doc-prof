@@ -31,7 +31,7 @@ FLE_LEVEL=A1 FLE_LESSON=a1-l06 node scripts/audit-impression-fle.cjs --situation
 
 La nouvelle grammaire mobilise déjà « aimable », « discret » et « serviable ». Le tri des cartes de vocabulaire et la relecture en classe restent à faire.
 
-## Les règles de voisinage
+## Les règles de voisinage · 4c68a2300
 
 Un seul choix ouvre la leçon sur la buanderie en deux feuilles. La première montre la négation à l’impératif. La seconde explique le règlement avec « il faut » ou « il ne faut pas » et un verbe à l’infinitif. Les anciens documents sans identifiant de notion gardent leur page de cours.
 
@@ -49,3 +49,20 @@ La [banque de la buanderie](../../../../src/fle/grammaire/a1/panneauBuanderie.ts
 Les 19 accès précédents deviennent 7 entrées. Deux renvois d’archives gardent G038 et la banque précédente. L’inventaire rattache aussi le contraste de G033 à l’atelier 286. La nouvelle grammaire utilise « la buanderie », « déposer » et « laisser ». Les cartes de vocabulaire restent à vérifier séparément.
 
 Contrôle cumulé des trois premières unités de A1.8, 36 pages de cours et d’ateliers, correction comprise. Les tirages longs ont produit 398 pages, 143 coupures automatiques et 1 028 cas répartis, sans débordement.
+
+## Les animaux domestiques
+
+Le règlement présenté est fictif. L’action et le lieu sont toujours écrits. Un cercle barré interdit l’action. Le cercle libre l’autorise. Les dessins et les deux états restent distincts en noir et blanc.
+
+| Atelier | Ce que l’élève doit regarder ou décider | Départ / maximum |
+|---|---|---:|
+| 291 · Lire les panneaux | Entourer la forme affirmative ou négative qui correspond au dessin. | 3 / 50 |
+| 292 · Comparer deux lieux | Garder la même action et le même animal, comparer deux règles écrites. | 3 / 50 |
+| 293 · Répondre au locataire | Passer de « Je peux » à une réponse complète avec « Vous pouvez » ou « Vous ne pouvez pas ». | 3 / 50 |
+| 294 · Annoncer le changement | Lire la règle antérieure et le nouveau panneau. Garder le lieu et la condition, par exemple « en laisse ». | 2 / 50 |
+
+Les quatre exercices partagent la [banque de 50 actions](../../../../src/fle/grammaire/a1/zoneAnimaux.ts) et dix supports illustrés. Le tirage par défaut répartit les actions entre les exercices et espace les images identiques. Chaque action a un lieu où elle est permise et un lieu où elle est interdite. L’atelier 294 inverse la règle de départ. La moitié des réponses attendues est négative.
+
+Les 19 accès deviennent 5 entrées. Deux archives conservent les anciennes fiches dont G039. Les supports exploitent notamment « un poisson », « une cage », « un panier » et « en laisse ». Le remplacement des cartes de ferme par les nouvelles cartes avec leurs médias reste à faire.
+
+Le contrôle cumulé porte sur 46 pages standard. Les séries longues des quatre ateliers de cette unité ajoutent 200 pages, avec 84 coupures automatiques et 403 cas répartis, sans débordement.

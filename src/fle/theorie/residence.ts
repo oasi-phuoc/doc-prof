@@ -24,6 +24,17 @@ export const residence:Record<string,Notion[]>={
     pairs:[['Madame, soyez [discrète].','Mesdames, soyez [discrètes].'],['Monsieur, soyez [poli].','Messieurs, soyez [polis].']],
     remember:'Je peux dire « Soyez calme » à une seule personne. À deux personnes, j’écris « Soyez calmes ».',
   }],
+  animaux:[{
+    id:'animaux-permission',title:'Les animaux et le règlement',
+    image:lexique.animaux[0].image,alt:'Un chien.',
+    scene:['Je peux entrer avec mon chien ?','Oui, [vous pouvez entrer] avec un chien en laisse.','Et dans la cour ?','Non, [vous ne pouvez pas entrer] avec un chien.'],
+    rule:'Le règlement dit ce que j’ai le droit de faire. Après [vous pouvez] ou [vous ne pouvez pas], le verbe reste à l’infinitif.',
+    head:['Panneau du jardin','Réponse au locataire'],
+    rows:[['Chiens autorisés','Vous [pouvez entrer] avec un chien.'],['Chiens interdits','Vous [ne pouvez pas entrer] avec un chien.']],
+    change:'Je vérifie la condition',why:'Si le panneau précise « en laisse », cette condition fait partie de la réponse.',
+    pairs:[['Chien en laisse accepté','Vous [pouvez entrer] avec un chien en laisse.'],['Chien sans laisse interdit','Vous [ne pouvez pas entrer] avec un chien sans laisse.']],
+    remember:'Un animal barré indique une interdiction. La règle peut changer selon le lieu.',
+  }],
   voisinage:[{
     id:'buanderie-affiche',title:'Les règles de la buanderie',
     image:lexique.voisinage[0].image,alt:'Un couloir à garder libre.',
