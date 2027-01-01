@@ -1,3 +1,5 @@
+import { VueLieu } from '../grammaire/a1/ScenesLieu'
+import { vues } from '../grammaire/a1/lieux'
 import { Change, Forms, Remember, Scene } from '../dossier/PersonalGrammar'
 import type { Notion } from './model'
 
@@ -7,9 +9,13 @@ function focus(value:string) {
 
 export function NotionPage({page}:{page:Notion}) {
   return <div className="fg-lesson fg-notion" data-page="1" data-notion={page.id}>
-    <Scene src={page.image} alt={page.alt}>
+    {page.id==='nommer-ou-decrire' ? <div className="fl-double">
+      <div><VueLieu vue={vues[0]} pointe="cible"/>Qu’est-ce que c’est ?<p><b>C’est</b> une banane.</p></div>
+      <div><VueLieu vue={vues[0]}/>Qu’est-ce qu’il y a à gauche de la pomme ?
+        <p><b>Il y a</b> une banane à gauche de la pomme.</p></div>
+    </div> : <Scene src={page.image} alt={page.alt}>
       {page.scene.map((line,i)=><p key={i}>– {focus(line)}</p>)}
-    </Scene>
+    </Scene>}
     <p>{focus(page.rule)}</p>
     <Forms head={page.head} rows={page.rows.map(([a,b])=>[focus(a),focus(b)])}/>
     <Change title={page.change} rule={focus(page.why)} rows={page.pairs.map(([a,b])=>[focus(a),focus(b)])}/>

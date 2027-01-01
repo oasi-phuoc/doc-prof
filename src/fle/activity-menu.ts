@@ -1,3 +1,4 @@
+import { ateliers } from './grammaire/a1/parcours'
 import { clockTitles } from './vocabulaire/cadrans'
 import { formats, modes } from './grammaire/possessifs'
 import { sceneRevisionFor } from './co/scene-revision'
@@ -278,6 +279,14 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
         if (lesson.level === 'A1') continue
       }
       // Conserver les exercices A2 supplémentaires après le parcours commun, sans doublons.
+      const parcours=grammar && atelier && ateliers(unit)
+      if (parcours) {
+        for(const [code,[label]] of Object.entries(parcours)) items.push({
+          id:'grammaire-'+code, label, category:'Grammaire',section:lessons[0].title,type:anchor,
+          options:{part:'grammaire',grammarRevision:revision,training:{subject,ids:[Number(code)]}},
+        })
+        continue
+      }
       const available = new Set(trainingPlan(words,{subject},unit,revision).flatMap(s => s.session!.tasks.map(t=>t.id)))
       const tasks=catalogue(subject).flatMap(stage=>stage.titles.map(({id})=>({stage,id})))
       if (grammar && unit==='identite') tasks.sort((a,b)=>identityOrder.indexOf(a.id)-identityOrder.indexOf(b.id))
@@ -412,7 +421,7 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
   // Les anciens dossiers restent consultables sans proposer leurs activités à la création.
   if (legacy?.category===situationCategory) items.push(legacy)
   if (saved && grammarVersion(unit).grammarRevision===3 && (saved.part==='theorie' || saved.part==='grammaire') &&
-      saved.grammarRevision!==3 && !activeChoice(items,block)) {
+      (saved.grammarRevision!==3 || saved.training?.subject==='grammaire' && ateliers(unit)) && !activeChoice(items,block)) {
     const notion=saved.notion ?? saved.step?.notion
     const label=notion && otherNotions(unit,notion).find(n=>n.id===notion)?.title
     const archive:FleOption={id:'archive-grammaire',category:'Grammaire',section:'Fiche enregistrée',

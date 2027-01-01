@@ -1,3 +1,4 @@
+import { ateliers } from '../grammaire/a1/parcours'
 import { clockPractice } from '../vocabulaire/cadrans'
 import { possessivePractice } from '../grammaire/possessifs'
 import { sceneRevisionFor } from '../co/scene-revision'
@@ -32,7 +33,8 @@ export function dossierPages(base: PageConfig, lesson: Course, unit: string, set
   const { words, advanced, track, training } = settings ?? {}
   const revision=grammarVersion(unit).grammarRevision
   const options = { words, advanced, track, training, group: randomSeed(), part: 'all' } as const
-  const introduction: Options['training'] = {subject:'grammaire',ids:[4]}
+  const firstId=Number(Object.keys(ateliers(unit) ?? {})[0] ?? 4)
+  const introduction: Options['training'] = {subject:'grammaire',ids:[firstId]}
   const firstExercise = revision===3 && !training
     ? plan(lesson,unit,{part:'grammaire',grammarRevision:revision,training:introduction})[0]
     : undefined

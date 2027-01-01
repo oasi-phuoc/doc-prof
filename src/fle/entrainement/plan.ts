@@ -1,3 +1,4 @@
+import { ateliers } from '../grammaire/a1/parcours'
 import { atelierGrammaire } from '../grammaire/ateliers'
 import { a1Plan } from './progression'
 import type { Step, Word } from '../dossier/parcours'
@@ -72,6 +73,12 @@ export function trainingPlan(words: Word[], training: Training, unit?:string, re
   const part = training.subject
   const cards = part === 'vocabulaire' ? words.filter(w => w.word.trim()).map(describe) : []
   const cible=part==='grammaire' && revision===3 && unit
+  // Une fiche enregistrée en révision 3 peut encore référencer les anciens formats.
+  const parcours=cible && ateliers(cible)
+  if (parcours && (!training.ids?.length || training.ids.some(id=>parcours[id]))) {
+    const ids=Object.keys(parcours).map(Number).filter(id=>!training.ids?.length || training.ids.includes(id))
+    return ids.map((id,index)=>({part,index,count:ids.length,session:{stage:0,tasks:[{id,batch:0}]}}))
+  }
   const stages = catalogue(part).map(({titles}) => titles.filter(({id}) =>
     cible ? atelierGrammaire(cible,id,3) : part!=='grammaire' || unit!=='identite' || identityOrder.includes(id)).map(({id}) => ({
     id, count: part === 'grammaire' ? 1 : Number(batches(cards,id,training.quantity).length>0),

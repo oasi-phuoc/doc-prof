@@ -102,7 +102,8 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
     const archived=({'a1-l02':'G012',parente:'G013'})[unit]
     if (bank.revision===3) {
       const grammaire=menu.items.filter(t=>t.category==='Grammaire')
-      assert.deepEqual(grammaire.map(t=>t.id),['theorie','grammaire-4','grammaire-6','grammaire-7','grammaire-8','grammaire-11','grammaire-16'],unit)
+      const parcours=unit==='descriptionLieu'?[101,102,103,104,105,106]:undefined
+      assert.deepEqual(grammaire.map(t=>t.id),parcours?['theorie',...parcours.map(n=>'grammaire-'+n)]:['theorie','grammaire-4','grammaire-6','grammaire-7','grammaire-8','grammaire-11','grammaire-16'],unit)
       assert.ok(grammaire.every(t=>t.options.grammarRevision===3),unit)
       for (const id of [4,6,7,8,11,16]) {
         const task={id,draw:42,unit,chapter:chapter(unit),hints:true,revision:3}

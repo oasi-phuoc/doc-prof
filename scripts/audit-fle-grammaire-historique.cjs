@@ -36,6 +36,7 @@ const replacedContexts={
 const rows=[]
 const usedCases=new Set()
 const contentSizes=new Map()
+const {ateliers,etape}=get('fle/grammaire/a1/parcours')
 const actions=new Map(catalogue('grammaire').flatMap(stage=>stage.titles.map(t=>[t.id,[stage.name,t.title]])))
 const three='Choisir → transformer → réemployer'
 const broad='Vérifier les mots et le niveau de chaque situation avant de la proposer.'
@@ -137,6 +138,8 @@ function review(item,unit,topic,objectives) {
     const bank=situationBanks.get(grammarUnit(type,unit))
     const target=grammarTarget(bank.unit,bank.revision)
     if(!code)return situation(bank,three,'La fiche associe choix, transformation et production. '+(target?.criterion ?? 'Vérifier les trois corrigés.'))
+    const current=etape(unit,code)
+    if(current) return note('parcours/'+unit,current[0],current[4],current[3],current[1])
     const [stage,title]=actions.get(code)
     const atelier=atelierGrammaire(unit,code,bank.revision)
     if (atelier) return situation(bank,stage+' · '+atelier[1],verdicts[code]+' '+target.criterion)
@@ -178,7 +181,7 @@ for (const {id:topic,domain} of fleTopics) {
       const saved=selectionFor(domain,config).current
       assert.equal(saved.options?.context,archived,unit)
       const details=review(saved,unit,topic,objectives)
-      const next=unit==='parente'?'famille-observer':unit==='a1-l02'?'possessif-choix':'grammaire-4'
+      const next=unit==='parente'?'famille-observer':unit==='a1-l02'?'possessif-choix':'grammaire-'+(Object.keys(ateliers(unit)??{})[0]??4)
       assert.ok(entries.some(e=>e.id===next),unit)
       rows.push([domain.slice(-2).toUpperCase(),topic,unit,title,saved.section,'contexte-'+archived,details[1],'Archive','','',
         ...details.slice(0,3),'Fiche enregistrée','Conserver','L’ancienne série reste accessible à la réouverture.',next])
@@ -189,7 +192,13 @@ for (const {id:topic,domain} of fleTopics) {
     if(native && situationBanks.get(unit)?.revision===3){
       const active=entries.filter(e=>e.options?.part==='theorie')
       assert.equal(active.length,1,unit)
-      assert.deepEqual(entries.filter(e=>e.options?.part==='grammaire').map(e=>e.options.training.ids[0]),[4,6,7,8,11,16],unit)
+      const expected=ateliers(unit)?Object.keys(ateliers(unit)).map(Number):[4,6,7,8,11,16]
+      assert.deepEqual(entries.filter(e=>e.options?.part==='grammaire').map(e=>e.options.training.ids[0]),expected,unit)
+      if(ateliers(unit)) {
+        const former=situationBank(unit,3)
+        rows.push([...path,'Ancienne banque',unit+'/3',former.rule,'Archive','','',
+          ...situation(former,'Fiche enregistrée','Six activités restent lisibles par leur ancien numéro.', 'Remplacer','grammaire-'+expected[0])])
+      }
       const old=situationBank(unit,2)
       assert.equal(old.revision,2,unit)
       assert.equal(old.cases.length,50,unit)

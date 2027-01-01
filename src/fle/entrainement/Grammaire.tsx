@@ -1,3 +1,4 @@
+import { ScenesLieu } from '../grammaire/a1/ScenesLieu'
 import { PronomReprise } from '../grammaire/a2/PronomReprise'
 import { LimitesPoste } from '../grammaire/a2/LimitesPoste'
 import { FilMetier } from '../grammaire/a2/FilMetier'
@@ -96,6 +97,8 @@ export function trainingCases(bank: SituationBank, draw: number, id: number, qua
 }
 
 export function Grammar({id, correction, draw, hints, chapter, unit, revision,quantity,batch,start,practice,notion}: ExerciseProps & {notion?:Notion,practice?:Picked,chapter:Lesson,unit:string,revision?:1|2|3,quantity?:number,batch?:GrammarBatch,start?:number}) {
+  if (unit==='descriptionLieu' && id>=101 && id<=106)
+    return <ScenesLieu {...{id,draw,correction,batch,quantity,practice,start}}/>
   const { changes: models } = objectives.get(unit)!
   const bank = notion ? familyTrainingBank(notionFor(unit,notion)?.[0] ?? notion,id) : revision && situationBank(unit,revision)
   const offset = batch?.offset ?? 0

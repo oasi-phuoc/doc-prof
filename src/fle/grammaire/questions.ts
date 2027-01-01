@@ -1,3 +1,4 @@
+import { etape, quantites } from './a1/parcours'
 import type { PageConfig } from '@/math/types'
 import type { FleActivity } from '../catalog'
 import type { Step } from '../dossier/parcours'
@@ -17,6 +18,11 @@ export function grammarUnit(activity:FleActivity|undefined,unit:string) {
 }
 
 export function grammarRange(unit:string,id:number,requested?:number,bank=situationBanks.get(unit)) {
+  const activity=etape(unit,id)
+  if (activity) {
+    const [,,initial,max]=activity
+    return {min:1,max,value:Math.max(1,Math.min(max,Math.round(requested || initial)))}
+  }
   if (unit==='identite' && [0,1,2,3,4,7,17].includes(id)) {
     const max = id===0 ? identityVerbs.length : id===4 ? identityForms.length : id===17 ? identityCloze.length
       : id===2 || id===7 ? identitySentences.length : identityQuestions.length
@@ -67,7 +73,7 @@ export function distributeGrammar(pages:PageConfig[]) {
       if (!id) continue
       if (result===pages) result=pages.slice()
       result[index]={...pages[index],fleDossier:{...d,grammarOffset:cursor}}
-      cursor+=d.training?.quantity || defaults[id]
+      cursor+=d.training?.quantity || defaults[id] || quantites.get(id) || 0
     }
   }
   return result
