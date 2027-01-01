@@ -65,6 +65,11 @@ for(const [unit,notion,first,capacites] of parcours) {
         assert.deepEqual(a.match(/data-case="[^"]+"/g),b.match(/data-case="[^"]+"/g))
         assert.ok(b.includes(parcoursCahier[unit][id][4]))
         if(blancs[id])assert.equal(a.match(/class="fle-line"/g)?.length,blancs[id]*quantity,id)
+        if(id===511||id===531)for(const html of [a,b]){
+          const texte=html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')
+          for(const repere of ['A','B'])assert.equal(texte.split(repere+'. ').length-1,quantity,id)
+          assert.doesNotMatch(texte,/\b([AB])\. (?:Ticket )?\1 ●/)
+        }
         if(illustrations[id])assert.equal(a.match(/<img /g)?.length,illustrations[id]*quantity,id)
         const {existsSync}=require('node:fs')
         for(const m of a.matchAll(/<img .*?src="([^"]+)"/g))assert.ok(existsSync(root+'/public'+m[1]),m[1])

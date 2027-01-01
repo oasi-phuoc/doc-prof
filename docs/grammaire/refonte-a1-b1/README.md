@@ -10,7 +10,7 @@ Les [fiches A1](Fiches-A1.pdf), leur [corrigé](Corrige-A1.pdf) et le [premier c
 
 Dans le générateur, choisir le niveau FLE et le sous-thème, puis **Grammaire**. Pour les objectifs numérotés, ouvrir « Grammaire en contexte » et choisir l’objectif sous « Type d’exercice ». Ouvrir **Contenu** pour régler le nombre de questions et modifier les exercices. Vérifier la fiche élève et le corrigé avant l’impression. Cette option préserve les sélections par défaut des fiches existantes.
 
-Les 191 objectifs ont chacun dix exercices corrigés. Le menu « Grammaire en contexte » en propose 93. Les 980 exercices de G001 à G064, G070 à G103 restent lisibles dans les fiches enregistrées. Pour les leçons déjà reprises, choisissez la notion directement dans « Grammaire ». Le total comprend les deux exemples du cahier et huit situations supplémentaires par objectif. La relecture pédagogique et l’audit des banques de situations existantes restent distincts de ce décompte.
+Les 191 objectifs ont chacun dix exercices corrigés. Le menu « Grammaire en contexte » en propose 88. Les 1030 exercices de G001 à G103 restent lisibles dans les fiches enregistrées. Pour les leçons déjà reprises, choisissez la notion directement dans « Grammaire ». Le total comprend les deux exemples du cahier et huit situations supplémentaires par objectif. La relecture pédagogique et l’audit des banques de situations existantes restent distincts de ce décompte.
 
 | Niveau | Objectifs | Nombre de banques | Exercices |
 | --- | --- | ---: | ---: |
@@ -61,8 +61,8 @@ Les compléments sont regroupés dans `src/fle/grammaire/contextes/variantes.ts`
 
 Dans [Acces-grammaire.csv](Acces-grammaire.csv), filtrer d’abord le niveau puis le sous-thème. « Sélecteur » indique si l’entrée est incluse par défaut, proposée dans le dossier ou uniquement dans l’éditeur individuel. La référence commune permet de retrouver les activités qui partagent les mêmes questions. Chaque ligne précise les théories associées, le lexique disponible, le point de contrôle, la décision proposée et, pour une archive, le renvoi utile.
 
-- Les 1 983 accès comprennent les 1 834 entrées hors contexte et compléments, les 93 objectifs en contexte, leurs 22 renvois dans la bibliothèque B1 et 34 compléments des parcours santé et école.
-- Les 37 ressources des sélecteurs, les 663 archives, deux séries courtes et la source associée à « Associer les formes » sont détaillées séparément.
+- Les 1 922 accès comprennent les 1 778 entrées hors contexte et compléments, les 88 objectifs en contexte, leurs 22 renvois dans la bibliothèque B1 et 34 compléments des parcours santé et école.
+- Les 35 ressources des sélecteurs, les 679 archives, deux séries courtes et la source associée à « Associer les formes » sont détaillées séparément.
 - Les 8 050 cas du registre et les 250 cas des cinq séries courtes sont des entrées sources. La fiche d’identité retient par exemple 28 phrases sur 50 après regroupement par forme et ajoute des phrases de sa propre série. Additionner les quantités ligne par ligne compterait plusieurs fois la même phrase. Les formats d’accord et les séries par notion de la famille apparaissent sur des lignes distinctes. Leurs effectifs indiquent les choix du tirage de départ. Un texte entier compte pour un choix.
 
 Le test des situations compare les formulations des 166 banques deux à deux. Il signale trois formulations communes ou plus entre les mêmes banques après retrait des mots de moins de quatre lettres. Les phrases, sources, consignes et questions sont contrôlées séparément. Un contrôle lexical ne suffit pas pour établir la diversité pédagogique.

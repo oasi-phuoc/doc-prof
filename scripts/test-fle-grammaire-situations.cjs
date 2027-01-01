@@ -101,6 +101,7 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
     const menu = fleMenu(activity,{topic:activity.topic, exerciseType:activity.id})
     const archived=({'a1-l02':'G012',parente:'G013'})[unit]
     const parcoursA1={
+    'a1-l12':[531,532,533,534,535],viennoiseries:[541,542,543,544],patisseries:[551,552,553,554],recette:[561,562,563,564],
     'a1-l11':[501,502,503,504],boissons:[511,512,513,514],marche:[521,522,523,524],
     'a1-l10':[441,442,443,444],cadeaux:[451,452,453,454],couleurs:[461,462,463,464],accessoires:[471,472,473,474],matieres:[481,482,483,484],tenue:[491,492,493,494],
     'a1-l20':[881,882,883,884],musees:[891,892,893,894],lieuxCulturels:[901,902,903,904],artistes:[911,912,913,914],
@@ -722,7 +723,14 @@ test('Les séances longues se séparent uniquement en cas de débordement. Les n
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const domain=unit==='meteo'?'fle-a1':'fle-a2'
     const base={...defaultPage(domain),domain,topic:activity.topic,exerciseType:activity.id}
-    const configs=dossierPages(base,activity.lesson,unit,{training:{subject:'grammaire'}})
+    if (unit==='meteo') {
+      const fiches=dossierPages(base,activity.lesson,unit,{training:{subject:'grammaire'}})
+      const exercices=fiches.flatMap(c=>c.fleDossier.step.session?.tasks.map(t=>t.id)??[])
+      assert.deepEqual(exercices,[861,862,863,864])
+    }
+    // L’ancien dossier de météo associe les exercices 3 et 4 sur une seule fiche.
+    const training=unit==='meteo'?{subject:'grammaire',ids:[3,4]}:{subject:'grammaire'}
+    const configs=dossierPages(base,activity.lesson,unit,{training})
     const session=configs.find(config=>config.fleDossier.step.session?.tasks.map(t=>t.id).join(',')==='3,4')
     assert.ok(session,unit)
     const [sheet]=buildWorksheets([session],35)
@@ -943,7 +951,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,595)
+  assert.equal(count,600)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{

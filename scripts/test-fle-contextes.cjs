@@ -34,8 +34,9 @@ const faceOf=page=>generateFle(page,0).items[0].flePage.dossier
 const render=(face,correction=false)=>renderToStaticMarkup(createElement(ContextSheet,{face,correction}))
 const cases=html=>Array.from(html.matchAll(/data-case="([^"]+)"/g),m=>m[1])
 
-test('A1 à B1 · 93 objectifs en contexte et 98 objectifs archivés avec leurs corrigés',()=>{
+test('A1 à B1 · 88 objectifs en contexte et 103 objectifs archivés avec leurs corrigés',()=>{
   const archives={
+    'a1-l12':['G065','G066'],viennoiseries:['G067'],patisseries:['G068'],recette:['G069'],
     'a1-l11':['G062'],boissons:['G063'],marche:['G064'],
     'a1-l10':['G056'],cadeaux:['G057'],couleurs:['G058'],accessoires:['G059'],matieres:['G060'],tenue:['G061'],
     'a1-l20':['G100'],musees:['G101'],lieuxCulturels:['G102'],artistes:['G103'],
@@ -108,7 +109,8 @@ test('A1 à B1 · 93 objectifs en contexte et 98 objectifs archivés avec leurs 
       }
     }
   }
-  assert.deepEqual(totals,{'fle-a1':5,'fle-a2':66,'fle-b1':22})
+  assert.equal(totals['fle-a1']??0,0)
+  assert.deepEqual(totals,{'fle-a2':66,'fle-b1':22})
   assert.equal(seen.size,155)
   assert.equal(banks.size,191)
   assert.equal(prompts.size,382+Object.values(variantes).flat().length)

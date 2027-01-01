@@ -1,0 +1,4 @@
+.fgp-dialogue {display:grid;grid-template-columns:22mm minmax(0,1fr);align-items:end;gap:2mm;}
+.fgp-sachet {border:1px solid currentColor;border-radius:1mm 1mm 4mm 4mm;padding:2mm;display:flex;align-items:center;justify-content:space-between;gap:2mm;}
+.fgp-sachet span {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2mm;}
+.fle-training .fgp-sachet img {width:16mm;height:16mm;object-fit:contain;}

@@ -1,6 +1,7 @@
 import {cap,vowel} from '../support'
 import {ligne,trou,type Cas} from '../cahier/Elements'
 import {Relier} from '../cahier/CentresFiche'
+import {RelierAchats} from './RelierAchats'
 import {de,imagePlat,part,quantite,sansViande} from './assiette'
 import {ajoute,commande} from './service'
 import {commandeMarche,double,illustrationFruit,lieu} from './etal'
@@ -30,13 +31,12 @@ export function Plat({id,texte:[a,b,c,d],correction,inverse}:Cas){
   </>
 }
 export function Boisson({id,texte:[a,b,c,d,e,f],correction,inverse}:Cas){
-  if(id===511)return <>
-    <div className="fgc-duo">
-      <div className="fgc-note"><b>A · {cap(a)}</b><br/><s>{b}</s> · non</div>
-      <div className="fgc-note"><b>B · {cap(a)}</b><br/>{b} · oui</div>
-    </div>
-    <Relier gauche={['Ticket A','Ticket B']} droite={['Sans '+b,'Avec '+ajoute(b)]} {...{correction,inverse}}/>
-  </>
+  if(id===511)return <RelierAchats
+    supports={[
+      <div className="fgc-note"><b>{cap(a)}</b><br/><s>{b}</s> · non</div>,
+      <div className="fgc-note"><b>{cap(a)}</b><br/>{b} · oui</div>,
+    ]}
+    etiquettes={['Sans '+b,'Avec '+ajoute(b)]} {...{correction,inverse}}/>
   if(id===512)return <>{[[a,b],[c,d],[e,f]].map(([n,m])=><div className="fgm-commande" key={n}>
     <div>{cap(n)} + {m}</div>{ligne(correction,cap(n)+' avec '+ajoute(m))}
   </div>)}</>
