@@ -84,6 +84,7 @@ import { spectacles } from './lectures/a1-l20'
 import { musees } from './lectures/musees'
 import { lieuxCulturels } from './lectures/lieuxCulturels'
 import { artistes } from './lectures/artistes'
+import { lecturesA2l01 } from './lectures/a2-l01'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -227,6 +228,7 @@ const supplements:Record<string,Support[]> = {
   musees,
   lieuxCulturels,
   artistes,
+  'a2-l01': lecturesA2l01,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)

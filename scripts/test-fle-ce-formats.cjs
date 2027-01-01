@@ -79,8 +79,10 @@ const firstIndex = {
   musees:44,
   lieuxCulturels:44,
   artistes:44,
+  'a2-l01':43,
 }
 const topics = {
+  'a2-l01':/appareil|bouilloire|aspirateur|écran|fer |machine|frigo|réfrigérateur|four|lave-|lavage|livraison|ventilateur|chauff|grille-pain|cafet|mixeur|sèche-linge|congél|télévision|transport|prix|achat|offre/iu,
   artistes:/artiste|musici|chante|piano|pianiste|violon|clown|danse|peint|dessin|spectacle|acteur|actrice|comédien|photo|réalisat|orchestre|chorale|guitar|cirque|théâtre|scène|jou[eé]/iu,
   lieuxCulturels:/spectacle|théâtre|film|scène|danse|orchestre|concert|cinéma|représentation|acteur|musicien|festival|bibliothèque|entrée|galerie|centre culturel|musée|médiathèque|salle|exposition|billet|guichet/iu,
   musees:/musée|visite|exposition|guide|portrait|tableau|sculpture|mosaïque|œuvre|aquarelle|salle des|dessin/iu,
