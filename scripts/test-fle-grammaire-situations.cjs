@@ -3054,3 +3054,36 @@ test('Projets · la capacité, le prix et le délai de la salle conviennent aux 
   assert.ok(render(LessonPage,props,true).includes(entry.possible))
   assert.ok(!render(LessonPage,props,false).includes(entry.possible))
 })
+
+test('Cabinet · distinguer question, consigne et annonce, puis rectifier la note de Dany',()=>{
+  const {workshopFor}=get('grammaire/b1/WorkshopPage')
+  const unit='b1-l09-1'
+  const {cases}=situationBanks.get(unit)
+  for(const [pattern,count] of [[/^qu(e |’)/,17],[/^s(i |’)/,17],[/^d(e |’)/,16]]){
+    assert.equal(cases.filter(c=>pattern.test(c.answer)).length,count)
+  }
+  for(const c of cases.filter(c=>c.source.includes('?'))) {
+    assert.match(c.answer,/^s(i |’)/)
+    assert.doesNotMatch(c.answer,/-vous |votre |vos /)
+  }
+  const entry=workshopFor(unit,2)
+  assert.match(entry.solution,/14 h.+si j’ai ma carte/)
+  assert.match(entry.possible,/14 h.+ma carte.+ma liste/)
+})
+
+test('Pauses · même personne pour les gestes simultanés, regret et possibilité au passé',()=>{
+  const {workshopFor}=get('grammaire/b1/WorkshopPage')
+  const {reuse}=get('grammaire/b1/reemploi')
+  const first='b1-l10-1',second='b1-l10-2'
+  assert.match(workshopFor(first,2).solution,/Sofia marche en écoutant la radio/)
+  for(const c of situationBanks.get(first).cases){
+    assert.match(c.answer,/^en .+ant$/)
+    assert.equal(c.wrong,'en '+c.hint)
+    assert.ok(c.source.includes(' et '+c.other.slice(3)+' '))
+  }
+  const regrets=situationBanks.get(second).cases
+  assert.equal(regrets.filter(c=>c.answer==='aurais dû').length,25)
+  assert.equal(regrets.filter(c=>c.answer==='aurais pu').length,25)
+  assert.match(reuse(regrets[26]).criterion,/non réalisée/)
+  assert.match(workshopFor(second,2).possible,/J’aurais dû.+Demain, je ferai/)
+})

@@ -73,6 +73,11 @@ const criteria: Record<string, string> = {
 
 export function reuse(item: Situation) {
   const [unit, revision, position] = item.id.split('/')
+  if (unit==='b1-l10-2' && revision==='2') return {
+    question: 'Que montre le choix entre devoir et pouvoir au conditionnel passé ?',
+    criterion: 'Le regret ou la possibilité non réalisée reste distinct du fait réel.',
+    support: supports['b1-l10'][(Number(position)-1)%3],
+  }
   const criterion = unit==='b1-l03-2' && revision==='2'
     ? 'La condition est au présent après si. La conséquence est au futur.'
     : criteria[unit]

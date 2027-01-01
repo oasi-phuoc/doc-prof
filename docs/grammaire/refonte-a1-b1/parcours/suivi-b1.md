@@ -2,7 +2,7 @@
 
 [Objectifs et supports attendus](b1.md) · [Inventaire des accès](../Acces-grammaire.csv)
 
-Les treize premiers objectifs disposent d’un atelier d’ouverture, d’une série de phrases et d’un corrigé. Ce suivi distingue les vérifications techniques de la validation pédagogique, qui reste à faire.
+Les seize premiers objectifs disposent d’un atelier d’ouverture, d’une série de phrases et d’un corrigé. Ce suivi distingue les vérifications techniques de la validation pédagogique, qui reste à faire.
 
 ## B1.1 · Les souvenirs et les récits
 
@@ -79,12 +79,26 @@ Deux séries de 50 cas remplacent la première révision, qui reste consultable 
 
 **À reprendre.** Revoir l’appui sur le plan de la salle pour la table et le tableau blanc. Contrôler la difficulté des verbes dont l’indicatif et le subjonctif ont la même forme.
 
+## B1.9 · La santé et les demandes d’aide
+
+**G183 · `b1-l09-1/2` · `gram-ex-j7-*`.** Dany a noté jeudi à 16 h au lieu de 14 h. Transmettre l’heure correcte, la carte d’assurance et la liste des médicaments à prendre avec soi. Rapporter la question ajoutée sans inverser le sujet et le verbe. La banque contient 17 annonces, 17 questions fermées et 16 consignes. Les verbes introducteurs restent au présent. Les 180 anciens compléments restent en archive.
+
+**À vérifier.** Faire distinguer en classe l’annonce du rendez-vous et la question sur la carte. Les répliques s’exercent dans le cadre d’un échange avec le cabinet et ne donnent aucun conseil de santé.
+
+## B1.10 · Le bien-être et les habitudes
+
+**G184 · `b1-l10-1/2` · `gram-ex-j3-curriculum-progressive-participe-present-gerondif`.** Comparer le même créneau sur deux jours. Lundi, Sofia lit et Amir marche. Mardi, Sofia marche en écoutant la radio. Les 50 situations travaillent deux actions simultanées d’une même personne. La nouvelle pause doit permettre à Sofia de rester joignable.
+
+**G185 · `b1-l10-2/2` · `gram-ex-j10-*`.** Distinguer le choix de lundi, le regret et l’occasion manquée. Les 25 regrets avec « j’aurais dû » et les 25 possibilités avec « j’aurais pu » s’expriment à la première personne. La note finale ajoute une décision au futur. Les deux séries conservent leurs 230 anciens compléments en archive.
+
+**À vérifier.** Tester la lecture des deux créneaux sur la fiche et l’acceptation de plusieurs gestes compatibles avec l’appel. Relire le vocabulaire des routines sur chaque variante et les choix de personnalisation du dossier.
+
 ## Contrôles et suites
 
 - L’entrée de chaque atelier est dans [la fiche de leçon](../../../../src/fle/b1/LessonPage.tsx). Les supports écrits, les consignes et les réponses sont dans [WorkshopPage](../../../../src/fle/grammaire/b1/WorkshopPage.tsx). La bibliothèque suit la révision des séries et conserve les identifiants historiques.
 - Le premier tirage de la fiche propose une réponse guidée, une transformation avec justification et un réemploi. Jusqu’à 48 réponses guidées peuvent être sélectionnées. Les deux autres cas sont réservés à la transformation et à la production. Chaque atelier a son propre support. G175 a deux variantes.
-- La relecture des 32 formats complémentaires, de leurs explications et des éventuels doublons entre exercices réunis sur un même dossier reste nécessaire. Les activités « Grammaire en contexte » conservent leur banque propre en attendant cette relecture. Vérifier aussi le panneau d’édition sur le poste enseignant et les essais en classe. Aucune validation en classe enregistrée.
-- G183 à G191 restent à contrôler selon le nouveau cahier.
+- La relecture des 39 formats complémentaires, de leurs explications et des éventuels doublons entre exercices réunis sur un même dossier reste nécessaire. Les activités « Grammaire en contexte » conservent leur banque propre en attendant cette relecture. Vérifier aussi le panneau d’édition sur le poste enseignant et les essais en classe. Aucune validation en classe enregistrée.
+- G186 à G191 restent à contrôler selon le nouveau cahier.
 
 ### Contrôles de la première intégration
 
@@ -113,3 +127,7 @@ Les 103 tests B1 et situations passent, ainsi que les six fichiers TypeScript mo
 Les sept ateliers utilisent six séries nouvelles de 50 situations et les 50 relatives avec « dont » déjà révisées. Les 108 tests B1 et situations passent, ainsi que les neuf fichiers TypeScript et la vérification des 3 110 accès et 235 archives. Les 1 034 pages supplémentaires des essais à 1, 2 et 48 questions, sur trois espacements de 0 à 50 px, passent le contrôle. Le plan de rendez-vous et le devis ont été relus sur les épreuves A4. Pour le devis, l’ouverture de la nouvelle fiche montre la cliente et son téléphone. L’exemple de réparation du vélo reste attaché à la fiche enregistrée en révision 1.
 
 Les deux tirages courants de ces cinq leçons ont produit 252 pages en couleur et en niveaux de gris. Un nouveau tirage de 42 pages vérifie le changement de scène du devis.
+
+### Contrôles de B1.9 et B1.10 après `ce5833451`
+
+Les 110 tests B1 et situations passent, ainsi que les six fichiers TypeScript modifiés. L’inventaire recense 3 110 accès et 238 archives. Les deux tirages A4 ont produit 96 pages en couleur et en niveaux de gris. Les 408 pages supplémentaires avec 1, 2 et 48 questions, à 0, 25 et 50 px, passent le contrôle de pagination. Les épreuves de la note de Dany et du corrigé du carnet de Sofia ont été relues.
