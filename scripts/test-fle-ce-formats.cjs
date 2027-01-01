@@ -108,8 +108,12 @@ const firstIndex = {
   'a2-l10':39,
   'menuVegetarienA2':37,
   'a2-l11':37,
+  'poterieA2':34,
+  'a2-l12':34,
 }
 const topics = {
+  'a2-l12':/peint|essai|matériel|pinceau|photo|dessin|couleur|tableau|prêt|feuille|crayon|cours|papier|gomme|palette|atelier/iu,
+  'poterieA2':/poterie|potière|vase|bol|four|cuisson|outil|assiette|pinceau|terre|inscri|tablier|tasse|peinture|atelier|cours|fiche|formulaire|retrait|pot |pots /iu,
   'a2-l11':/midi|déjeune|repas|déjeun|menu|attend|pause|service|plat|mang|salade|cantine|restaurant|comman|sandwich|pâtes|addition|poulet|café|pizz|cuisson|buffet|caisse|soupe|livraison/iu,
   'menuVegetarienA2':/menu|végétari|viande|repas|offre|soupe|légum|poisson|plat|cantine|restaurant|salade/iu,
   'a2-l10':/don|vélo|pneu|offr|propos|association|livr|foyer|vêtement|collecte|chaise|meuble|atelier|couverture|carton|répar|jouet|casserole|pain|village|pelle|recher|accepte|bibliothèque|outils/iu,
