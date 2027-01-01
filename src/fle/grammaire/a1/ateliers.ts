@@ -8,6 +8,18 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  'a1-l09':{
+    4:['Reconnaître les qualités au travail','Lisez le portrait. Choisissez le groupe qui convient au sujet.'],
+    7:['Décrire l’équipe','Complétez avec le verbe être au présent et la qualité indiquée. Accordez les deux mots.'],
+    8:['Corriger les portraits des collègues','Corrigez l’accord de la qualité en gras. Recopiez la phrase.'],
+    16:['Présenter ses collègues sans modèle','Conjuguez être au présent et accordez l’adjectif avec le sujet.'],
+  },
+  qualites:{
+    4:['Conseiller une personne dans l’immeuble','Tutoyez la personne indiquée. Choisissez le conseil qui lui convient.'],
+    7:['Compléter un conseil de voisinage','Utilisez « Sois » et accordez la qualité avec la personne indiquée.'],
+    8:['Relire les conseils aux voisins','Corrigez l’accord du mot en gras. Réécrivez le conseil en tutoyant la personne.'],
+    16:['Donner un conseil sans aide','Commencez par être à l’impératif. Tutoyez la personne et accordez la qualité.'],
+  },
   outilsBureau:{
     4:['Demander le matériel du bureau','Choisissez de, d’un ou d’une selon le matériel demandé.'],
     7:['Compléter une demande de fournitures','Lisez le besoin. Regardez le genre et le nombre du nom puis complétez.'],

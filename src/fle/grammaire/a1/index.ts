@@ -1,3 +1,4 @@
+import { collegues } from './attitudes'
 import { logement } from './adresses'
 import { depannage } from './depannage'
 import { batiment } from './ordres'
@@ -80,6 +81,7 @@ const units: Record<string, string> = {
 export function a1Lesson(sheet: string, revision?:1|2) {
   const unit=units[sheet] ?? units[sheet.replace(/-1$/, '')]
   // Les anciens tirages de boulangerie étaient associés au marché.
+  if (revision!==1 && unit==='a1-l09') return collegues
   if (revision!==1 && unit==='logements') return logement
   if (revision!==1 && unit==='marche') return byUnit.get('quantitesPain')
   if (revision!==1 && ['a1-l05','reparateurs','pannes'].includes(unit)) return depannage.find(bank=>bank.unit===unit)

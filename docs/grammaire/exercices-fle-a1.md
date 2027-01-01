@@ -160,7 +160,7 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
 | L’immeuble | Donner une consigne avec vous | La consigne commence par un impératif adapté au destinataire. | Le chantier commence bientôt. Protéger les fenêtres de la façade. Que dites-vous aux habitants ?<br>→ Protégez les fenêtres de la façade ! |
-| Les qualités des voisins | Accorder une qualité et donner un conseil | L’adjectif après sois s’accorde avec la personne à qui on parle. | Un ami règle le problème en cinq minutes. Quel conseil donnes-tu à une voisine ?<br>→ Ton amie règle le problème en cinq minutes. Sois efficace aussi ! |
+| Les qualités des voisins | Accorder une qualité et donner un conseil | L’adjectif après sois s’accorde avec la personne à qui on parle. | Le colis de votre amie arrive demain. à votre amie • patient encore une journée. Quel conseil donnez-vous ?<br>→ Sois patiente encore une journée ! |
 | Les règles de voisinage | Passer de la consigne à l’interdiction | Ne ou n’ et pas encadrent le verbe de l’interdiction. | La sortie est obligatoire en cas de feu. Cacher la sortie avec des cartons est interdit. Que dites-vous aux voisins ?<br>→ Ne cachez pas la sortie avec des cartons ! |
 | Les animaux domestiques | Adapter une consigne au destinataire | La consigne commence par un impératif adapté au destinataire. | La nuit sera froide. Poser une couverture dans la niche. Que dites-vous à un ami ?<br>→ Pose une couverture dans la niche ! |
 | Les règles de la classe | Passer de tu à vous à l’impératif | La consigne commence par un impératif adapté au destinataire. | La fiche va dans le cahier. Coller la fiche de lecture. Que dites-vous à la classe ?<br>→ Collez la fiche de lecture ! |
@@ -171,6 +171,10 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | L’immeuble | G07 · Compléter les affiches de l’immeuble | Mettez le verbe indiqué à l’impératif avec vous. |
 | L’immeuble | G08 · Rectifier une affiche pour les habitants | Le verbe en gras s’adresse à une seule personne. Réécrivez la consigne pour tous. |
 | L’immeuble | G16 · Donner une consigne à tous les voisins | Écrivez le verbe sans modèle. Commencez la consigne par une majuscule. |
+| Les qualités des voisins | G04 · Conseiller une personne dans l’immeuble | Tutoyez la personne indiquée. Choisissez le conseil qui lui convient. |
+| Les qualités des voisins | G07 · Compléter un conseil de voisinage | Utilisez « Sois » et accordez la qualité avec la personne indiquée. |
+| Les qualités des voisins | G08 · Relire les conseils aux voisins | Corrigez l’accord du mot en gras. Réécrivez le conseil en tutoyant la personne. |
+| Les qualités des voisins | G16 · Donner un conseil sans aide | Commencez par être à l’impératif. Tutoyez la personne et accordez la qualité. |
 | Les règles de voisinage | G04 · Reconnaître une interdiction | Choisissez la forme qui interdit une action à tous les voisins. |
 | Les règles de voisinage | G07 · Compléter le règlement de la laverie | Écrivez ne ou n’, le verbe à l’impératif et pas. |
 | Les règles de voisinage | G08 · Relire une affiche pour les voisins | Les mots en gras sont dans le désordre. Réécrivez toute l’interdiction. |
@@ -209,7 +213,7 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | Sous-thème | Objectif | Point à vérifier | Situation et réponse possible |
 | --- | --- | --- | --- |
 | Les outils du bureau | Dire avoir besoin de et élider | La demande indique le matériel avec d’un, d’une ou de. | Le vendeur montre un catalogue en ligne. « Il a » • besoin • tablette pour les clients. Comment demander le matériel ?<br>→ Il a besoin d’une tablette pour les clients. |
-| Les collègues | Accorder l’adjectif avec le sujet | L’adjectif décrit la personne qui fait le geste. | Elle règle le problème en cinq minutes. Mot • efficace. Quelle qualité vois-tu ?<br>→ Elle règle le problème en cinq minutes. Elle est efficace. |
+| Les collègues | Accorder l’adjectif avec le sujet | L’adjectif décrit la personne qui fait le geste. | Elle reçoit une réponse positive. La candidate • content de son entretien. Comment décrire cette personne ou ce groupe ?<br>→ La candidate est contente de son entretien. |
 | Dans l’entreprise | Former le futur proche | Le sujet commande la forme du verbe aller. L’action reste à l’infinitif. | Le stock est mal rangé. Vous • numéroter les étagères. Que va-t-il se passer ?<br>→ Vous allez numéroter les étagères. |
 
 | Sous-thème | Activité spécifique | Consigne imprimée |
@@ -218,6 +222,10 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | Les outils du bureau | G07 · Compléter une demande de fournitures | Lisez le besoin. Regardez le genre et le nombre du nom puis complétez. |
 | Les outils du bureau | G08 · Corriger les demandes de l’équipe | Remplacez le groupe en gras après besoin et recopiez la phrase. |
 | Les outils du bureau | G16 · Expliquer un besoin sans modèle | Ajoutez les mots manquants entre besoin et le nom du matériel. |
+| Les collègues | G04 · Reconnaître les qualités au travail | Lisez le portrait. Choisissez le groupe qui convient au sujet. |
+| Les collègues | G07 · Décrire l’équipe | Complétez avec le verbe être au présent et la qualité indiquée. Accordez les deux mots. |
+| Les collègues | G08 · Corriger les portraits des collègues | Corrigez l’accord de la qualité en gras. Recopiez la phrase. |
+| Les collègues | G16 · Présenter ses collègues sans modèle | Conjuguez être au présent et accordez l’adjectif avec le sujet. |
 | Dans l’entreprise | G04 · Annoncer la prochaine tâche | Choisissez la forme du verbe aller qui convient au sujet. Gardez le deuxième verbe à l’infinitif. |
 | Dans l’entreprise | G07 · Préparer la journée de travail | Conjuguez aller pour dire ce que chaque personne va faire. |
 | Dans l’entreprise | G08 · Corriger le programme de la journée | Corrigez le verbe en gras et réécrivez le projet au futur proche. |

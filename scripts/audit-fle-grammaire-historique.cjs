@@ -259,6 +259,8 @@ for(const [unit,id,label,next,why] of [
   ['a2-l18','a2-l18/1','Comparer deux durées','a2-l18/2','Associer les minutes aux trajets et expliquer l’inversion entre temps et rapidité.'],
   ...['salsaA2','a2-l07'].map(unit=>[unit,unit+'/1','Ajouter y devant un verbe',unit+'/2','Récrire le groupe verbal en plaçant y au présent, à la forme négative, avant l’auxiliaire ou devant l’infinitif.']),
   ...['orientationA2','a2-l20'].map(unit=>[unit,unit+'/1','Ajouter en devant un verbe',unit+'/2','Reprendre le nom, placer en et restituer la quantité, y compris au singulier.']),
+  ['a1-l09','a1-l09/1','Les collègues','a1-l09/2','Décrire une ou plusieurs personnes du service par un geste puis accorder être et la qualité.'],
+  ['qualites','qualites/1','Les qualités des voisins','qualites/2','Tutoyer un voisin ou une voisine et adapter le conseil à la vie dans l’immeuble.'],
   ['outilsBureau','outilsBureau/1','Les outils du bureau','outilsBureau/2','Choisir le groupe placé après besoin selon l’objet, le genre et le nombre.'],
   ['entreprise','entreprise/1','Dans l’entreprise','entreprise/2','Annoncer la prochaine tâche du service ou de l’équipe au futur proche.'],
   ['logements','logements/1','Les logements','logements/2','Présenter les quinze types de logements par des phrases illustrées au singulier et au pluriel.'],
