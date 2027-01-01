@@ -4,6 +4,8 @@
 
 [Suivi de la refonte et inventaire des cartes](Suivi-refonte.xlsx) · [Cahier imprimable](Cahier-refonte.pdf) · [Sources et références historiques](../README.md)
 
+**[Cahier séparé FLE A1](../../cahier-a1/README.md)** · [PDF A1 de 94 pages](../../cahier-a1/Cahier-FLE-A1.pdf) · 24 thèmes, 86 sous-thèmes dont « La fête » en proposition, 405 modèles avec corrigés.
+
 ## 1. Que doit apprendre l’élève ?
 
 À la fin d’un sous-thème, l’élève doit pouvoir produire une phrase nouvelle qui répond à un besoin précis. Dans une même scène, il sait nommer un objet avec « C’est une banane » et annoncer sa présence avec « Il y a une banane à gauche de la pomme ». Au guichet, il sait demander le prix d’un billet. Dans un agenda, il sait distinguer le jour du cours habituel de celui d’une séance déplacée.
