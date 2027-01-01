@@ -1042,7 +1042,12 @@
       "transferAlt": "Deux personnes préparent un buffet. L’une prépare les sandwichs et l’autre met la table."}
   ],
   "entreprise": [
-    {"id": "atelier-entreprise-1", "title": "Trouver son responsable sur le lieu de stage", "question": "Où trouver mon responsable ?", "answer": "Dans l’atelier", "alternative": "Dans le hall", "detail": "Il porte un casque blanc"},
+    {"id": "atelier-entreprise-1", "title": "Trouver son responsable sur le lieu de stage", "question": "Où trouver mon responsable ?", "answer": "Dans l’atelier", "alternative": "Dans le hall", "detail": "Il porte un casque blanc",
+      "speakers": ["Awa","Marc"],
+      "exchange": ["Bonjour, je commence mon stage ce matin. Où trouver mon responsable ?","Dans l’atelier. Vous cherchez bien monsieur Blanc ?","Oui. Dans le hall, il y a deux hommes. C’est l’un des deux ?","Non, votre responsable est près de la grande fenêtre. Il porte un casque blanc.","Je dois aussi mettre un casque ?","Oui, prenez le casque orange ici avant d’entrer.","Merci ! Et pour mon sac ?","Vous pouvez le laisser à l’accueil. Je le garde pour vous."],
+      "scenes": ["Awa demande son chemin à l’accueil.","Marc indique la porte de l’atelier à Awa.","Awa repère le responsable près de la fenêtre.","Awa salue son responsable."],
+      "firstClue": "Awa porte encore son sac.",
+      "transferAlt": "À l’entrée d’un hôtel, une stagiaire demande à la réception où trouver la responsable."},
     {"id": "atelier-entreprise-2", "title": "Annoncer les étapes d’une visite de l’entreprise", "question": "Quelle est la dernière étape de la visite ?", "answer": "Le dépôt", "alternative": "Le bureau", "detail": "On rend les casques à la fin"},
     {"id": "atelier-entreprise-3", "title": "Orienter un colis vers le bon service", "question": "À quel service va le colis ?", "answer": "À la comptabilité", "alternative": "À la sécurité", "detail": "Il contient des dossiers"},
     {"id": "atelier-entreprise-4", "title": "Préparer sa première journée avec le responsable", "question": "Que faut-il apporter le premier jour ?", "answer": "Des chaussures fermées", "alternative": "Des sandales", "detail": "On visite l’atelier"},

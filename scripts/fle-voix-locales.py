@@ -186,7 +186,7 @@ def dialogue(text, voice, second, inverse, mixed, cast=None):
             words = words.replace("HDMI", "ache, dé, èm, i")
             words = words.replace("Un ès", "Un, ès").replace("carton", "car ton")
             words = words.replace("En bas à", "En ba, à").replace("En haut à", "En haut, à")
-            words = words.replace("dans le hall", "dans le, hol").replace("Il y a", "Il ya")
+            words = words.replace("dans le hall", "dans le, hol").replace("Dans le hall", "Dans le, hol").replace("Il y a", "Il ya")
             words = words.replace("un pull bleu", "un pulle, bleu").replace("peux avoir", "peu avoir")
             words = words.replace("Jeudi ?", "Jeu-di ?").replace("ferment en août", "ferme en août")
         if model == "kokoro":
