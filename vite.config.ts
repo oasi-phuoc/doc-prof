@@ -38,7 +38,9 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: "grammar-data", test: /grammaire\/curriculum\/data\/.*\.json$/, maxSize: 3000000 },
-            { name: "tcf-data", test: /tcf\/content\/.*\.json$/, maxSize: 3000000 },
+            // Les index audio et le support oral A1 sont partagés. Leur import
+            // ne doit pas entraîner les sujets complets des trois niveaux.
+            { name: "tcf-data", test: /tcf\/content\/(?:a0-a1\/(?:co|ce|pe)|(?:a1-a2|a2-b1)\/(?:co|ce|pe|po))\.json$/, maxSize: 3000000 },
           ],
         },
       },
