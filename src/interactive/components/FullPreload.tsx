@@ -1,3 +1,4 @@
+import { LoadingMeter } from '@/components/LoadingScreen'
 import type { PreloadProgress } from '../media/full-preload'
 import './FullPreload.css'
 
@@ -12,7 +13,7 @@ export function FullPreload({phase,progress,error,disabled,onStart,onCancel,onRe
 }) {
   return <section className={`ci-full-preload${phase==='ready'?' ci-full-preload-ready':''}`} aria-label="Précharger la séance" aria-busy={phase==='loading'}>
     <h3>Jouer sans connexion</h3><p>Préchargez les médias pour jouer après une coupure de connexion dans cette page.</p>
-    {phase==='loading'?<><progress max={progress.total||1} value={progress.completed} aria-label="Avancement du préchargement complet"/><p role="status">{progress.completed} / {progress.total} médias chargés</p><p>Poids téléchargé : <output aria-live="off">{preloadSize(progress.bytes)}</output></p><button onClick={onCancel}>Annuler le préchargement</button></>:phase==='ready'?<><p role="status">Prêt à jouer sans connexion : {progress.total} médias chargés · {preloadSize(progress.bytes)}.</p><button onClick={onRelease}>Libérer les médias chargés</button></>:<>{error&&<p role="alert">{error}</p>}<button disabled={disabled} onClick={onStart}>{phase==='error'?'Réessayer le préchargement':'Précharger toute la séance'}</button></>}
+    {phase==='loading'?<><LoadingMeter max={progress.total} value={progress.completed} label="Avancement du préchargement complet"/><p role="status">{progress.completed} / {progress.total} médias chargés</p><p>Poids téléchargé : <output aria-live="off">{preloadSize(progress.bytes)}</output></p><button onClick={onCancel}>Annuler le préchargement</button></>:phase==='ready'?<><p role="status">Prêt à jouer sans connexion : {progress.total} médias chargés · {preloadSize(progress.bytes)}.</p><button onClick={onRelease}>Libérer les médias chargés</button></>:<>{error&&<p role="alert">{error}</p>}<button disabled={disabled} onClick={onStart}>{phase==='error'?'Réessayer le préchargement':'Précharger toute la séance'}</button></>}
     {phase === 'ready' && local.onKeep && <div>
       <p>Conservez les médias publics pendant sept jours. Ce lot remplace le lot précédent. L’ouverture du jeu peut nécessiter une connexion.</p>
       <button type="button" disabled={local.pending} onClick={local.onKeep}>Conserver les médias sur cet appareil</button>

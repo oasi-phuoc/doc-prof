@@ -13,18 +13,24 @@ export function LoadingScreen({ title = 'Ouverture de ClairFLE', description = '
         <span data-ci-motion className="cfl-loading-logo"><span className="cfl-loading-mark"><i /><i /><i /></span></span>
       </div>
       <span className="cfl-loading-brand">Clair<span>FLE</span></span>
-      <div className="cfl-loading-meter">
-        {progress !== undefined && <>
-          <strong aria-hidden="true">{progress} %</strong>
-          <progress aria-label={progressLabel} max={100} value={progress} />
-        </>}
-        <div className="cfl-loading-wave" data-ci-motion aria-hidden="true">
-          <span data-ci-motion style={progress === undefined ? undefined : { width: progress + '%' }} />
-        </div>
-      </div>
+      <LoadingMeter label={progressLabel} value={progress} />
       <Heading>{title}</Heading>
       <p>{description}</p>
       {children}
     </div>
   </Root>
+}
+
+export function LoadingMeter({ label, value, max = 100 }: { label: string; value?: number; max?: number }) {
+  const percent = value === undefined || max <= 0 ? undefined
+    : Math.max(0, Math.min(100, Math.round(100 * value / max)))
+  return <div className="cfl-loading-meter">
+    {percent !== undefined && <>
+      <strong aria-hidden="true">{percent} %</strong>
+      <progress aria-label={label} max={max} value={value} />
+    </>}
+    <div className="cfl-loading-wave" data-ci-motion aria-hidden="true">
+      <span data-ci-motion style={percent === undefined ? undefined : { width: percent + '%' }} />
+    </div>
+  </div>
 }

@@ -180,6 +180,11 @@ try {
   const pending = new Promise(resolve => { release = resolve })
   await page.route('**/extension573-cadeau-art-chocolats.png', async route => { await pending; await route.abort().catch(() => undefined) })
   await page.getByRole('button', { name: /Télécharger ce type/ }).click()
+  await page.locator('.gallery-progress .cfl-loading-wave').waitFor()
+  assert.ok(await page.locator('.gallery-progress').evaluate(el => {
+    const bar = el.querySelector('progress')
+    return el.querySelector('strong').textContent === Math.round(bar.value / bar.max * 100) + ' %'
+  }))
   await page.getByRole('button', { name: 'Annuler', exact: true }).click()
   await page.getByRole('status').filter({ hasText: 'Téléchargement annulé.' }).waitFor()
   release()

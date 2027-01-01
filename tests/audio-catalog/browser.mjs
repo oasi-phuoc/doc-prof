@@ -84,7 +84,10 @@ print(json.dumps(z.namelist()))`,output+'/selection.zip',JSON.stringify(zipSourc
  const firstImage=details[selected[0].id].blocks.flatMap(b=>b.questions).flatMap(q=>q.formats.flatMap(f=>(f.choices??[]).flatMap(c=>c.image?[c.image.src]:[])))[0];assert.ok(firstImage)
  await page.route('**'+firstImage,r=>r.fulfill({status:200,contentType:'text/html',body:'missing asset'}));await button(page,'Télécharger le Word').click();await page.getByRole('alert').waitFor();assert.match(await page.getByRole('alert').innerText(),/image/i);await page.unroute('**'+firstImage)
  let release;const pending=new Promise(resolve=>{release=resolve});await page.route('**'+firstImage,async route=>{await pending;await route.abort().catch(()=>undefined)})
- await button(page,'Télécharger le Word').click();await button(page,'Annuler').click();await page.getByRole('status').filter({hasText:'Téléchargement annulé.'}).waitFor();release();await page.unroute('**'+firstImage)
+ await button(page,'Télécharger le Word').click()
+ await page.locator('.gallery-progress .cfl-loading-wave').waitFor()
+ assert.equal(await page.locator('.gallery-progress strong').innerText(),'0 %')
+ await button(page,'Annuler').click();await page.getByRole('status').filter({hasText:'Téléchargement annulé.'}).waitFor();release();await page.unroute('**'+firstImage)
  for(const width of [1440,390]){
   await page.setViewportSize({width,height:950});await page.evaluate(()=>scrollTo(0,0));assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)
   assert.ok((await catalogueButton.boundingBox()).x<(await settingsButton.boundingBox()).x)

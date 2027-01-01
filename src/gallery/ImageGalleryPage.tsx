@@ -1,3 +1,4 @@
+import { LoadingMeter } from '@/components/LoadingScreen'
 import { catalogProgress } from '@/lib/catalog-download'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Header } from '@/components/generator/Header'
@@ -55,7 +56,10 @@ export function ImageGalleryPage({ onOpenGenerator }: { onOpenGenerator: () => v
         <button type="button" className="button small" disabled={!selected.size || !!progress} onClick={() => void runDownload(chosen, true)}>Télécharger la sélection (ZIP)</button>
         <button type="button" className="button small secondary" disabled={!filtered.length || !!progress} onClick={() => void runDownload(filtered, true)}>Télécharger {type ? 'ce type' : 'les résultats'} (ZIP) · {resultsSize}</button>
       </section>
-      {progress && <div className="gallery-progress" role="status"><label>Téléchargement : {progress.done} / {progress.total}<progress max={progress.total} value={progress.done} /></label><button type="button" className="gallery-text-button" onClick={() => controller.current?.abort()}>Annuler</button></div>}
+      {progress && <div className="gallery-progress" role="status"><div>
+        <span>Préparation du téléchargement · {progress.done} / {progress.total}</span>
+        <LoadingMeter label="Préparation du téléchargement" value={progress.done} max={progress.total} />
+      </div><button type="button" className="gallery-text-button" onClick={() => controller.current?.abort()}>Annuler</button></div>}
       {message && <p role="status">{message}</p>}{error && <p className="gallery-error" role="alert">{error}</p>}
       {filtered.length ? <><ul className="gallery-grid">{visible.map(image => <li key={image.id} className={`gallery-card${selected.has(image.id) ? ' is-selected' : ''}`}>
         <div className="gallery-thumbnail"><button type="button" className="gallery-preview-button" aria-label={`Agrandir : ${image.label}`} onClick={() => setPreview(image)}><img src={image.src} alt={image.label} loading="lazy" decoding="async" /></button><label className="gallery-select"><input type="checkbox" aria-label={`Sélectionner : ${image.label}`} checked={selected.has(image.id)} onChange={() => toggle(image.id)} /><span>Sélectionner</span></label></div>
