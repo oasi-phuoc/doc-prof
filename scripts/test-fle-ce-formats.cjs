@@ -135,8 +135,10 @@ const firstIndex = {
   'a2-l23':39,
   'fle-b1-l01':28,
   'a2-l24':39,
+  'fle-b1-l03':29,
 }
 const topics = {
+  'fle-b1-l03':/voyag|départ|retard|billet|train|bus|valise|quai|correspondance|trajet|gare|bagage|réservation|avion|hôtel|bateau|autocar/iu,
   'a2-l24':/horaire|service|planning|échang|remplac/iu,
   'fle-b1-l01':/souven|récit|photo|école|mémoire|fête|album|témoign|racon|ancien|veille/iu,
   'a2-l23':/salaire|paie|brut|prime/iu,
