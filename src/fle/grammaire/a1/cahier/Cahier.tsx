@@ -1,3 +1,4 @@
+import { rendus } from '../travail/registre'
 import { Pharmacie } from './PharmacieFiche'
 import { Trousse } from './TrousseFiche'
 import { Garde } from './GardeFiche'
@@ -13,7 +14,7 @@ import './cahier.css'
 export function Cahier({unit,id,draw,correction,batch,quantity,practice,start}:{
   unit:string,id:number,draw:number,correction:boolean,batch?:GrammarBatch,quantity?:number,practice?:Picked,start?:number
 }){
-  const Fiche=id<621?Corps:id<641?Cabinet:id<651?Sante:id<671?Centres:id<691?Pharmacie:id<711?Trousse:Garde
+  const Fiche=rendus[unit]??(id<621?Corps:id<641?Cabinet:id<651?Sante:id<671?Centres:id<691?Pharmacie:id<711?Trousse:Garde)
   const [,,initial,,critere]=parcoursCahier[unit][id]
   const {offset,length}=batch??{offset:0,length:quantity??initial}
   const cas=pratiqueModeleA1(unit,id,draw,quantity,start).select(practice).slice(offset,offset+length)
