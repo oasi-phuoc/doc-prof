@@ -111,6 +111,8 @@ import { lecturesVentelivresa2 } from './lectures/venteLivresA2'
 import { lecturesA2l09 } from './lectures/a2-l09'
 import { lecturesCollectea2 } from './lectures/collecteA2'
 import { lecturesA2l10 } from './lectures/a2-l10'
+import { lecturesMenuvegetariena2 } from './lectures/menuVegetarienA2'
+import { lecturesA2l11 } from './lectures/a2-l11'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -281,6 +283,8 @@ const supplements:Record<string,Support[]> = {
   'a2-l09': lecturesA2l09,
   'collecteA2': lecturesCollectea2,
   'a2-l10': lecturesA2l10,
+  'menuVegetarienA2': lecturesMenuvegetariena2,
+  'a2-l11': lecturesA2l11,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)
