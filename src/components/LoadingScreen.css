@@ -43,27 +43,6 @@ body:has(>#root>.cfl-loading--page){margin:0}
 @keyframes cfl-loading-progress{0%{transform:translateX(-110%)}100%{transform:translateX(220%)}}
 @media(max-width:400px){.cfl-loading--panel{min-height:290px;padding:24px 16px}.cfl-loading-scene{width:146px;height:146px}.cfl-loading-logo{width:90px;height:90px;border-radius:28px}}
 @media print{.cfl-loading,.cfl-loading-inline{display:none!important}}
-.operation-progress-dialog:not(.export-loading) progress[value]{
-  --bar-color:var(--purple,#7c3aed);
-  appearance:none;
-  border:0;
-  border-radius:999px;
-  overflow:hidden;
-  background:color-mix(in srgb,var(--bar-color) 15%,white);
-}
-.operation-progress-dialog:not(.export-loading) progress[value]::-webkit-progress-bar{
-  background:transparent;
-  border-radius:999px;
-}
-.operation-progress-dialog:not(.export-loading) progress[value]::-webkit-progress-value{
-  background:var(--bar-color);
-  border-radius:999px;
-}
-.operation-progress-dialog:not(.export-loading) progress[value]::-moz-progress-bar{
-  background:var(--bar-color);
-  border-radius:999px;
-}
-
 .cfl-loading--page .cfl-loading-body:has(progress) p{min-height:3em}
 .cfl-opening-step{font-size:.95rem;color:#584478}
 .access-verification{display:inline-flex;align-items:center;justify-content:center;gap:10px}

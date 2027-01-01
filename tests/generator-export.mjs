@@ -67,6 +67,8 @@ try {
   await exportDefaultPdf(page)
   await page.waitForFunction(() => !!window.finishPage)
   assert.equal(await modal.getByRole('progressbar').evaluate(el => el.value), 50)
+  assert.equal(await modal.locator('.cfl-loading-meter strong').innerText(), '50 %')
+  assert.equal(await modal.locator('.cfl-loading-wave span').evaluate(el => el.style.width), '50%')
   await modal.getByRole('button',{name:'Annuler'}).click()
   await modal.waitFor({state:'hidden'})
   assert.equal(await sheet.innerText(),before)
@@ -108,6 +110,8 @@ try {
   try {
     await sound.click()
     await Promise.all([loading,dialog.waitFor()])
+    await dialog.locator('.cfl-loading-wave').waitFor()
+    assert.equal(await dialog.getByRole('button',{name:'Annuler'}).count(),1)
     assert.equal(await dialog.evaluate(el => el.matches(':modal')),true)
     assert.equal(await domain.click({trial:true,timeout:400}).then(()=>true,()=>false),false)
     await page.keyboard.press('Escape')
@@ -118,6 +122,8 @@ try {
   }
   attempt = 2
   await sound.click()
+  await dialog.getByRole('button',{name:'Fermer'}).waitFor()
+  assert.equal(await dialog.locator('.cfl-loading-wave').count(),0)
   await dialog.getByRole('button',{name:'Fermer'}).click()
   assert.equal(downloads.length,2)
   assert.equal(await sheet.innerText(),cscSheet)
@@ -125,6 +131,8 @@ try {
   const archive = page.waitForEvent('download',{timeout:120000})
   await sound.click()
   assert.equal((await archive).suggestedFilename(),'TCM-CSC_AUDIOS.zip')
+  await dialog.getByRole('button',{name:'Fermer'}).waitFor()
+  assert.equal(await dialog.locator('.cfl-loading-wave').count(),0)
   await dialog.getByRole('button',{name:'Fermer'}).click()
   assert.equal(downloads.length,3)
   assert.equal(await sheet.innerText(),cscSheet)

@@ -529,7 +529,7 @@ export function ResultPanel({
               document.body,
             )}
             {createPortal(
-              <OperationProgress store={pdfProgress} animated title="Export PDF" progressLabel="Progression de l’export PDF"
+              <OperationProgress store={pdfProgress} title="Export PDF" progressLabel="Progression de l’export PDF"
                 onCancel={() => printTask.current?.abort()} />,
               document.body,
             )}

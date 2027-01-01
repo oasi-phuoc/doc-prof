@@ -6011,7 +6011,6 @@ textarea.pill-input,
 .operation-progress-dialog:modal{overscroll-behavior:contain}
 .operation-progress-dialog::backdrop{background:#1b173b55}
 .operation-progress-dialog h2{margin:0;font-size:1.4rem}
-.operation-progress-dialog progress{display:block;width:100%;accent-color:var(--purple)}
 .operation-progress-dialog .button{margin-top:20px}
 .operation-progress-dialog.export-loading{padding:0;border:0;background:transparent}
 .export-loading .cfl-loading--panel{margin:0;border:0}

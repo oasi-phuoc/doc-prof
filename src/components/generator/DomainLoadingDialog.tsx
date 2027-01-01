@@ -33,7 +33,7 @@ export function DomainLoadingDialog({ domain, onCancel, onReady, onError }: Prop
   }, [domain, loading])
 
   const name = ACCESS_DOMAIN_OPTIONS.find(option => option.id === domain)?.label ?? domain
-  return <OperationProgressDialog animated title="Changement de domaine" progressLabel="Ouverture du domaine"
+  return <OperationProgressDialog title="Changement de domaine" progressLabel="Ouverture du domaine"
     progress={{
       label: (loading ? 'Chargement' : 'Affichage') + ' · ' + name,
       value: percent === undefined ? undefined : loading ? percent : 100,

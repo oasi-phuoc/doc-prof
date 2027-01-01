@@ -105,6 +105,9 @@ try {
   // La dernière banque est retenue. Les autres font avancer la fenêtre.
   const domainProgress = open.getByRole('progressbar', {name:'Ouverture du domaine'})
   await domainProgress.waitFor()
+  await open.locator('.cfl-loading-wave').waitFor()
+  assert.ok(await open.locator('.cfl-loading-meter').evaluate(el =>
+    el.querySelector('strong')?.textContent === el.querySelector('progress')?.value + ' %'))
   const value = await domainProgress.evaluate(bar => bar.value)
   assert.ok(value > 0 && value < 100)
   assert.ok(await open.evaluate(dialog=>dialog.matches(':modal')))
