@@ -71,8 +71,10 @@ const firstIndex = {
   formalites:38,
   'a1-l18':38,
   pension:38,
+  chambre:38,
 }
 const topics = {
+  chambre:/chambre|dortoir|lit|fauteuil|bureau|lampe|oreiller|tiroir|miroir|armoire|couverture|rideau|matelas|table de nuit/iu,
   pension:/demi-pension|pension|formule|repas|restaura|déjeuner|cuisine|buffet|pique-nique|terrasse|menu|manger/iu,
   'a1-l18':/chambre|réserv|hôtel|auberge|nuit|refuge|dortoir|séjour|pension|accueil|logement|réception/iu,
   formalites:/passeport|identité|visa|formulaire|signature|guichet|embarquement|billet|réservation|document|papiers|carte|dossier|liste des passagers|train scolaire|lettre de stage/iu,
