@@ -82,6 +82,7 @@ import { meteo } from './lectures/meteo'
 import { sport } from './lectures/a1-l19'
 import { spectacles } from './lectures/a1-l20'
 import { musees } from './lectures/musees'
+import { lieuxCulturels } from './lectures/lieuxCulturels'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
@@ -223,6 +224,7 @@ const supplements:Record<string,Support[]> = {
   'a1-l19': sport,
   'a1-l20': spectacles,
   musees,
+  lieuxCulturels,
 }
 const readingList=linked(readings,reading,unit=>documents(unit,supplements[unit] ?? []))
 const writingList=linked(replies,reply)
