@@ -1,3 +1,4 @@
+import { residence } from './residence'
 import { depannage } from './depannage'
 import { logement } from './logement'
 import { inviter } from './inviter'
@@ -6,6 +7,7 @@ import { description } from './description'
 import { temps } from './temps'
 import type { Notion } from './model'
 export function notions(unit:string, saved?:string):Notion[] {
+  if (residence[unit]) return residence[unit]
   if (depannage[unit]) return depannage[unit]
   if (logement[unit]) return logement[unit]
   if (inviter[unit]) return inviter[unit]

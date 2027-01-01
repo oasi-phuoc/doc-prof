@@ -1,0 +1,16 @@
+.fle-training .fgi-immeuble {
+  display:grid;
+  gap:var(--fle-question-padding,25px);
+  font-size:var(--fle-body,14pt);
+  line-height:1.48;
+}
+.fle-training section:has(.fgi-immeuble) > .fle-instruction { margin-bottom:var(--fle-question-padding,25px); }
+.fgi-ligne { display:grid; grid-template-columns:7mm minmax(0,1fr); break-inside:avoid; }
+.fgi-paire, .fgi-illustration { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:2.5mm; }
+.fgi-illustration {grid-template-columns:35mm minmax(0,1fr);}
+.fgi-paire > div { display:flex; align-items:center; gap:2mm; }
+.fgi-paire > div,.fgi-fait { background:var(--fd-soft); padding:1mm 2mm; }
+.fle-training .fgi-illustration img { width:32mm; height:24mm; object-fit:contain; }
+.fle-training .fgi-paire img { width:18mm; height:18mm; object-fit:contain; }
+.fle-training .ft-guichet.fgi-immeuble .fle-blank { min-width:34mm; }
+.fle-training .fgi-immeuble .fle-line { min-height:var(--fle-writing-space,10mm); }

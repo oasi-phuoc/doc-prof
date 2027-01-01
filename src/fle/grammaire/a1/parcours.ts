@@ -109,7 +109,19 @@ const pannes:Record<number,Etape>={
   253:['Corriger le journal des appels','Deux personnes font la même démarche. Avec le nouveau sujet, écrivez la suite de la phrase.',3,50,'Je → nous prenons. Tu → vous prenez. Il ou elle → ils ou elles prennent. Gardez la même démarche.'],
   254:['Confirmer une démarche','Répondez oui au concierge. Reprenez la demande avec « je » ou « nous » selon le rôle indiqué.',3,50,'Réponse possible. « Je prends » pour moi et « nous prenons » pour deux. Acceptez une autre formulation qui garde le bon sujet et la démarche.'],
 }
-const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes}
+const hall:Record<number,Etape>={
+  261:['Reconnaître une consigne','Que demande le concierge aux habitants ? Entourez la consigne A ou B.',3,50,'Avec « vous », on décrit une action. La consigne à l’impératif commence par le verbe.'],
+  262:['Poser les affiches','Observez le lieu ou l’objet. Entourez la consigne qui convient.',3,7,'La consigne doit correspondre à ce que montre la photo. Les deux phrases sont à l’impératif.'],
+  263:['Raccourcir la note','Transformez la deuxième phrase en consigne pour les habitants. Gardez la même action.',4,50,'Retirez le sujet « vous ». Gardez le verbe et son complément. Acceptez le point ou le point d’exclamation.'],
+  264:['Rédiger deux affiches','Écrivez une affiche par problème. Utilisez le verbe proposé à l’impératif pour plusieurs personnes.',2,12,'Réponses possibles. Une consigne par problème, le verbe sans « vous » et le lieu ou l’objet utile. Acceptez les deux ponctuations.'],
+}
+const voisins:Record<number,Etape>={
+  271:['Choisir le conseil','Vous parlez à un ami. Lisez le geste demandé et entourez le conseil le plus précis.',3,50,'Le geste indique la qualité. Pour un ami, dites « sois » avec l’adjectif au masculin singulier.'],
+  272:['Repérer la personne','À qui parlez-vous ? Complétez avec « sois » ou « soyez ».',4,50,'Avec un ami que vous tutoyez, dites « sois ». Avec une personne que vous vouvoyez ou plusieurs personnes, dites « soyez ».'],
+  273:['Adapter le conseil','Lisez le nouveau titre. Gardez « soyez » et écrivez l’adjectif qui convient.',4,24,'Le titre indique le genre et le nombre. « Madame » est au singulier et « Mesdames » est au pluriel.'],
+  274:['Apaiser un échange','Deux personnes attendent. Donnez-leur ensemble un conseil avec « soyez » et une qualité utile.',3,12,'Réponse possible. Acceptez les conseils qui conviennent à la situation. Vérifiez « soyez » puis l’accord avec les deux personnes.'],
+}
+const collections:Record<string,Record<number,Etape>>={descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins}
 export const quantites = new Map(Object.values(collections).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))
 export function debutAtelier(unit:string,id:number) {
