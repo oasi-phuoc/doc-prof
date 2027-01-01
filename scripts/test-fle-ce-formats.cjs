@@ -139,8 +139,10 @@ const firstIndex = {
   'fle-b1-l02':30,
   'fle-b1-l05':28,
   'fle-b1-l04':29,
+  'fle-b1-l07':27,
 }
 const topics = {
+  'fle-b1-l07':/coloc|logement|appartement|immeuble|bail|locataire|propriétaire|loyer|chambre|voisin|régie|charges|studio/iu,
   'fle-b1-l04':/visite|expo|musée|château|patrimoine|sortie|guide|promenade|statue|monument/iu,
   'fle-b1-l05':/achet|achat|panne|devis|garantie|répar|reçu|ticket|magasin|facture|rembours|vend|prix|échang|défaut|atelier/iu,
   'fle-b1-l02':/formation|cours|diplôme|attestation|prérequis|inscri|parcours|études|examen|stage|apprenti|certificat/iu,
