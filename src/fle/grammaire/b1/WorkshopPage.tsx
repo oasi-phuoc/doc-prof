@@ -2,6 +2,9 @@ type Workshop = {
   title: string
   support: string
   timeline?: boolean
+  roleScene?: boolean
+  cards?: [string,string][]
+  plan?: boolean
   variant?: Workshop
   images?: readonly [string,string,string][]
   task: string
@@ -30,6 +33,75 @@ const workshops: Record<string,Workshop> = {
     write: 'Écrivez deux légendes avec avoir. Placez « le portrait » après le verbe. Reprenez ensuite « les photos » par « que ».',
     possible: 'Léa a accroché le portrait. Voici les photos que nous avons choisies.',
     criterion: 'Le second participe porte la marque du féminin pluriel.',
+  },
+  'b1-l04-1': {
+    title: 'Annoncer une visite à Neuchâtel',
+    support: 'Je vous ai parlé du musée. Ce musée ouvre à 9 h. Vous vous souvenez de la visite libre ? Elle dure une heure.',
+    task: 'Relevez les deux verbes suivis de « de ». Reliez les deux premières phrases avec « dont ».',
+    solution: 'Parler de et se souvenir de. Le musée dont je vous ai parlé ouvre à 9 h. « Dont » reprend « du musée ».',
+    write: 'Invitez le groupe avec « dont ». Prévoyez 20 min à pied après la visite pour être à la gare avant midi.',
+    possible: 'Faisons la visite libre dont vous vous souvenez à 9 h. Nous serons à la gare à 10 h 20.',
+    criterion: 'Un seul complément avec de. L’heure tient compte du trajet et de la visite.',
+  },
+  'b1-l04-2': {
+    title: 'Indiquer le point de rencontre',
+    support: 'Plan du musée et du château',
+    plan: true,
+    task: 'On se retrouve devant la statue. Elle est dans le jardin. Marquez le lieu. Reliez les faits avec une forme de « lequel ».',
+    solution: 'La statue devant laquelle on se retrouve est dans le jardin. « Statue » est féminin singulier.',
+    write: 'Dictez un autre lieu à votre binôme avec « dans » ou « près de » et une forme de « lequel ». Faites marquer le lieu.',
+    possible: 'Le musée près duquel on se retrouve est à gauche du jardin.',
+    criterion: 'Vérifiez le repère. Acceptez aussi « le musée où on se retrouve » si le rendez-vous est à l’intérieur.',
+  },
+  'b1-l05-1': {
+    title: 'Vérifier le devis du téléphone',
+    roleScene: true,
+    support: 'Atelier',
+    cards: [['Reçu','Diagnostic payé · 20 fr.'],['Devis','Écran et pose · 75 fr.']],
+    task: 'Le devis indique-t-il si les 20 fr. sont déduits ? Reformulez « Expliquez-moi le prix » avec pouvoir au conditionnel.',
+    solution: 'Le devis ne le dit pas. Pourriez-vous m’expliquer le prix ?',
+    write: 'À deux, vérifiez la déduction et le solde. Proposez une solution avec « on pourrait ».',
+    possible: 'Pourriez-vous confirmer la déduction des 20 fr. ? Il resterait 55 fr. Sinon, on pourrait comparer les devis.',
+    criterion: 'Accepter toute proposition claire. Déduire les 20 fr. une seule fois, si le magasin confirme.',
+  },
+  'b1-l05-2': {
+    title: 'Préparer les restitutions',
+    support: 'Bon de restitution',
+    cards: [['Facture','aux clientes'],['Chargeur','au vendeur'],['Écouteurs','à la cliente']],
+    task: 'Le réparateur rend la facture aux clientes. Remplacez la chose, le destinataire, puis les deux.',
+    solution: 'Le réparateur la rend aux clientes. Le réparateur leur rend la facture. Le réparateur la leur rend.',
+    write: 'Donnez les deux autres messages avec « rendre ». Remplacez chaque fois l’objet et son destinataire.',
+    possible: 'Le réparateur le lui rend. Le réparateur les lui rend.',
+    criterion: 'Le chargeur est au singulier et les écouteurs au pluriel. La chose précède le destinataire.',
+  },
+  'b1-l06-1': {
+    title: 'Postuler à la bibliothèque',
+    support: 'Offre · Accueil le samedi. Candidature · Je viens. Je veux aider les lecteurs. J’explique la démarche. Ils utilisent ensuite l’ordinateur.',
+    task: 'Soulignez les sujets. Reliez les deux premières phrases avec « pour », les deux autres avec « pour que » et « pouvoir ».',
+    solution: 'Je viens pour aider les lecteurs. J’explique la démarche pour qu’ils puissent utiliser l’ordinateur.',
+    write: 'Écrivez deux phrases de motivation. Dites ce que vous voulez faire et ce que les lecteurs pourront faire grâce à vous.',
+    possible: 'Je postule pour accueillir les familles. Je montre le site pour que les parents puissent réserver des livres.',
+    criterion: 'Un seul sujet appelle l’infinitif. Après pour que, le second sujet commande le subjonctif.',
+  },
+  'b1-l07-1': {
+    title: 'Comparer deux locations',
+    support: 'Annonces de colocation · trajet jusqu’au travail',
+    cards: [['Chambre à Lausanne','690 fr. + 90 fr. de charges · 5 min'],['Studio à Renens','760 fr. charges comprises · 25 min']],
+    task: 'Calculez les loyers avec les charges. Comparez les trajets avec « alors que ». Commencez par la chambre.',
+    solution: '780 fr. contre 760 fr. La chambre est à cinq minutes du travail alors que le studio est à vingt-cinq minutes.',
+    write: 'Inversez les deux lieux. Recommandez un logement à Sami. Expliquez votre choix.',
+    possible: 'Le studio est à 25 min du travail alors que la chambre est à 5 min. Pour économiser 20 fr., prends le studio.',
+    criterion: 'La chambre convient aussi si le trajet prime. Vérifiez les deux durées et les prix avec charges.',
+  },
+  'b1-l08-1': {
+    title: 'Répartir les tâches de la réunion',
+    support: 'Réunion de 15 bénévoles · 40 fr. disponibles',
+    cards: [['Petite salle','12 places · gratuite'],['Grande salle','20 places · 30 fr.']],
+    task: 'Choisissez la salle pour 15 bénévoles avec un budget de 40 fr. Réservez avant mardi. Commencez par « Il faut que nous ».',
+    solution: 'Il faut que nous réservions la grande salle avant mardi. La petite n’a que 12 places. Il reste 10 fr.',
+    write: 'Rédigez une note. Souhaitez que chacun prenne une chaise. Confiez la réservation à Milan et précisez le délai.',
+    possible: 'Je souhaite que chacun prenne une chaise. Il faut que Milan réserve la grande salle lundi.',
+    criterion: 'Vérifiez la capacité, le prix, le délai et le subjonctif après le souhait et l’obligation.',
   },
   'b1-l03-1': {
     title: 'Expliquer le trajet vers Brigue',
@@ -86,7 +158,7 @@ const workshops: Record<string,Workshop> = {
 }
 
 export function workshopFor(unit:string,revision:number,draw=0) {
-  if (revision < (unit.startsWith('b1-l01-') ? 3 : 2)) return undefined
+  if (revision < (unit.startsWith('b1-l01-') || unit==='b1-l04-1' ? 3 : 2)) return undefined
   const entry=workshops[unit]
   return draw%2 && entry?.variant ? entry.variant : entry
 }
@@ -96,7 +168,13 @@ export function WorkshopPage({entry,correction}:{entry:Workshop,correction:boole
     Array.from({length:n},(_,i)=><div key={i} className="fle-line"/>)
   return <section className="b1-situation">
     <h3>{entry.title}</h3>
-    {entry.images ? <div className="b1-nora" role="group" aria-label={entry.support}>
+    {entry.cards ? <div className="b1-docs" role="group" aria-label={entry.support}>
+      {entry.cards.map(([label,text])=><div key={label}><b>{label}</b><br/>{text}</div>)}
+    </div> : entry.plan ? <div className="b1-plan" role="group" aria-label={entry.support}>
+      <div>Musée</div>
+      <div>Jardin · Statue<br/>{correction && <b>× Rendez-vous</b>}</div>
+      <div>Château</div>
+    </div> : entry.images ? <div className="b1-nora" role="group" aria-label={entry.support}>
       {entry.images.map(([letter,time,alt])=><figure key={letter}>
         <img src={`/lib/images/grammaire/fle/parcours/b1-l02-nora-${letter.toLowerCase()}.webp`} alt={alt}/>
         <figcaption><b>{letter}</b> · {time}</figcaption>

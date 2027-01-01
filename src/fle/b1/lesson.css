@@ -27,3 +27,10 @@
 .fle-activity.fle-b1 .b1-nora figure { display:grid; justify-items:center; margin:0; }
 .fle-activity.fle-b1 .b1-nora img { width:29mm; height:29mm; object-fit:contain; }
 .fle-activity.fle-b1 .b1-nora figcaption { font-size:14pt; }
+
+.fle-activity.fle-b1 .b1-plan { display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; }
+.fle-activity.fle-b1 .b1-plan > div { text-align:center; min-height:17mm; border:.4mm solid var(--fle-ink); }
+.fle-activity.fle-b1 .b1-plan b { color:var(--fle-ink); }
+
+.fle-activity.fle-b1 .b1-docs { display:flex; gap:4mm; }
+.fle-activity.fle-b1 .b1-docs > div { flex:1; text-align:center; padding:1mm; border:.4mm solid var(--fle-ink); }

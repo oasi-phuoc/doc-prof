@@ -1,5 +1,10 @@
 import { makeBank } from '../model'
 import { relatives } from './relatives'
+import { patrimoine } from './patrimoine'
+import { reparation } from './reparation'
+import { emploi } from './emploi'
+import { annonces } from './annonces'
+import { reunion } from './reunion'
 import { brigue } from './brigue'
 import { formation } from './formation'
 import { souvenirs } from './souvenirs'
@@ -16,16 +21,16 @@ import { facts, neutral } from './medias'
 import { nature, concession } from './quartier'
 
 // La leçon et les exercices de la bibliothèque changent de série ensemble.
-export const secondB1 = new Map([relatives, ...souvenirs, ...formation, ...brigue].map(bank => [bank.unit, bank]))
+export const secondB1 = new Map([relatives, ...souvenirs, ...formation, ...brigue, patrimoine, ...reparation, emploi, annonces, reunion].map(bank => [bank.unit, bank]))
 
-// Les légendes et la frise accompagnent les mêmes 50 cas. Les anciens
+// Les nouveaux supports accompagnent les mêmes 50 cas. Les anciens
 // tirages sans ce support gardent leur révision et leurs identifiants.
-const albums = souvenirs.map(bank => ({
+const withSupports = [...souvenirs, relatives].map(bank => ({
   ...bank,
   revision: 3 as const,
   cases:bank.cases.map(c=>({...c,id:c.id.replace('/2/','/3/')})),
 }))
-export const updatedB1 = new Map([...secondB1.values(), ...albums].map(bank => [bank.unit, bank]))
+export const updatedB1 = new Map([...secondB1.values(), ...withSupports].map(bank => [bank.unit, bank]))
 
 export const b1Banks = [
   makeBank(

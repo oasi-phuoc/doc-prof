@@ -513,9 +513,9 @@ test('Sorties et patrimoine · vérifier tout le groupe avec dont et rouvrir la 
   const { practicePool } = get('comprehension/practice-pool')
   const activity=fleTypes.find(t=>t.topic==='fle-b1-l04' && t.part==='point' && t.index===0)
   const unit='b1-l04-1'
-  assert.deepEqual(grammarVersion(unit),{grammarRevision:2})
-  assert.equal(fleMenu(activity,{topic:activity.topic,exerciseType:activity.id}).current.options.grammarRevision,2)
-  const bank=situationBank(unit,2)
+  assert.deepEqual(grammarVersion(unit),{grammarRevision:3})
+  assert.equal(fleMenu(activity,{topic:activity.topic,exerciseType:activity.id}).current.options.grammarRevision,3)
+  const bank=situationBank(unit,3)
   assert.equal(new Set(bank.cases.map(c=>c.answer)).size,50)
   for(const c of bank.cases) {
     assert.match(c.answer,/^dont .+/)
@@ -524,7 +524,7 @@ test('Sorties et patrimoine · vérifier tout le groupe avec dont et rouvrir la 
     assert.match(c.other+' '+c.wrong,/dont|de |à qui/)
     assert.doesNotMatch(c.full,/dont (?:son|sa|ses|leur|leurs|en) /)
   }
-  for(const revision of [1,2]) {
+  for(const revision of [1,2,3]) {
     const options={part:'grammaire',grammarRevision:revision,draw:15}
     const saved=JSON.stringify({topic:activity.topic,exerciseType:activity.id,fleDossier:options})
     const face=generateFle(JSON.parse(saved),15).items[0].flePage.dossier
@@ -534,7 +534,7 @@ test('Sorties et patrimoine · vérifier tout le groupe avec dont et rouvrir la 
     assert.equal(exercise.values[0][1],first.answer)
     assert.ok(page.includes(first.id) && page.includes(first.full))
     assert.equal(first.answer==='dont',revision===1)
-    assert.equal(redrawDossier(options,88,0,undefined,unit).grammarRevision,2)
+    assert.equal(redrawDossier(options,88,0,undefined,unit).grammarRevision,3)
   }
 })
 
@@ -2948,4 +2948,109 @@ test('Voyage · inverser les deux étapes et choisir une solution compatible ave
     assert.ok(student.includes(entry.support) && !student.includes(entry.possible))
     assert.ok(render(LessonPage,props,true).includes(entry.possible))
   }
+})
+
+test('Patrimoine · situer le rendez-vous, accorder le pronom et distinguer les deux supports',()=>{
+  const {workshopFor}=get('grammaire/b1/WorkshopPage')
+  const {situationBank}=get('grammaire/banks')
+  assert.equal(workshopFor('b1-l04-1',2),undefined)
+  assert.match(workshopFor('b1-l04-1',3).solution,/parlé ouvre à 9 h/)
+  assert.equal(workshopFor('b1-l04-2',1),undefined)
+  const places=situationBank('b1-l04-2',2).cases
+  assert.equal(new Set(places.map(c=>c.answer)).size,12)
+  for (const [i,c] of places.entries()) {
+    assert.ok(c.full.includes(c.answer))
+    assert.equal(c.hint==='près de',i>=40)
+    assert.ok(c.change.includes(c.hint))
+    assert.match(c.reason,/(masculin|féminin) (singulier|pluriel)/)
+    assert.ok(c.reason.includes(c.answer))
+  }
+  const activity=fleTypes.find(t=>t.topic==='fle-b1-l04' && t.part==='point' && t.index===1)
+  const props={activity,revision:2,draw:15}
+  const html=render(LessonPage,props,false)
+  assert.match(html,/Jardin · Statue/)
+  assert.doesNotMatch(html,/× Rendez-vous/)
+  assert.match(render(LessonPage,props,true),/× Rendez-vous/)
+  assert.doesNotMatch(render(LessonPage,{...props,revision:1},true),/Jardin · Statue/)
+})
+
+test('Réparations · distinguer le devis et le reçu, puis identifier chaque destinataire',()=>{
+  const {workshopFor}=get('grammaire/b1/WorkshopPage')
+  const first='b1-l05-1',second='b1-l05-2'
+  const requests=situationBanks.get(first).cases
+  assert.equal(requests.filter(c=>c.answer==='Pourriez-vous').length,25)
+  assert.equal(requests.filter(c=>c.answer==='On pourrait').length,25)
+  const pronouns=situationBanks.get(second).cases
+  assert.equal(new Set(pronouns.map(c=>c.answer)).size,6)
+  for(const c of pronouns) {
+    const [object,person]=c.answer.split(' ')
+    assert.equal(c.wrong,person+' '+object)
+    assert.match(c.answer,/^(le|la|les) (lui|leur)$/)
+    assert.ok(c.reason.includes('« '+object+' »') && c.reason.includes('« '+person+' »'))
+  }
+  assert.equal(workshopFor(first,1),undefined)
+  assert.match(workshopFor(first,2).possible,/55 fr\./)
+  for(const [index,unit] of [first,second].entries()) {
+    const activity=fleTypes.find(t=>t.topic==='fle-b1-l05' && t.part==='point' && t.index===index)
+    const props={activity,revision:2,draw:9}
+    const html=render(LessonPage,props,false)
+    for(const [label,text] of workshopFor(unit,2).cards) {
+      assert.ok(html.includes(label) && html.includes(text))
+    }
+    if(unit===first) {
+      assert.match(html,/b1-l05-oral.webp/)
+      assert.match(render(LessonPage,{...props,revision:1},false),/b1-l05-grammaire-1.webp/)
+    }
+    assert.doesNotMatch(html,/55 fr\./)
+    assert.ok(render(LessonPage,props,true).includes(workshopFor(unit,2).possible))
+  }
+})
+
+test('Travail · relier les deux actions du candidat ou faire intervenir les lecteurs',()=>{
+  const {workshopFor}=get('grammaire/b1/WorkshopPage')
+  const unit='b1-l06-1'
+  const {cases}=situationBanks.get(unit)
+  assert.equal(cases.filter(c=>c.answer.startsWith('pour que ')).length,25)
+  assert.equal(cases.filter(c=>c.reason.includes('même sujet') || c.reason.includes('sujet ne change pas')).length,25)
+  assert.ok(cases.every(c=>c.production.includes(c.source)))
+  const entry=workshopFor(unit,2)
+  assert.match(entry.solution,/pour aider les lecteurs/)
+  assert.match(entry.solution,/pour qu’ils puissent/)
+  const activity=fleTypes.find(t=>t.topic==='fle-b1-l06' && t.part==='point')
+  const props={activity,revision:2,draw:6}
+  assert.ok(render(LessonPage,props,true).includes(entry.possible))
+  assert.ok(!render(LessonPage,props,false).includes(entry.possible))
+})
+
+test('Logement · comparer les charges sur une même base et inverser le point de vue',()=>{
+  const {workshopFor}=get('grammaire/b1/WorkshopPage')
+  const unit='b1-l07-1'
+  const {cases}=situationBanks.get(unit)
+  for (const link of ['alors que','tandis que']) {
+    assert.equal(cases.filter(c=>c.answer===link && c.hint===link.split(' ')[0]).length,25)
+  }
+  const entry=workshopFor(unit,2)
+  assert.match(entry.solution,/780 fr. contre 760 fr./)
+  assert.match(entry.solution,/La chambre.+alors que le studio/)
+  assert.match(entry.possible,/Le studio.+alors que la chambre/)
+  const activity=fleTypes.find(t=>t.topic==='fle-b1-l07' && t.part==='point')
+  const props={activity,revision:2,draw:23}
+  assert.ok(render(LessonPage,props,true).includes(entry.possible))
+  assert.ok(!render(LessonPage,props,false).includes(entry.possible))
+})
+
+test('Projets · la capacité, le prix et le délai de la salle conviennent aux quinze bénévoles',()=>{
+  const {workshopFor}=get('grammaire/b1/WorkshopPage')
+  const unit='b1-l08-1'
+  const {cases}=situationBanks.get(unit)
+  for (const stem of ['Il faut que','Je souhaite que']) {
+    assert.equal(cases.filter(c=>c.full.startsWith(stem) && c.change.includes(stem)).length,25)
+  }
+  const entry=workshopFor(unit,2)
+  assert.match(entry.solution,/réservions la grande salle avant mardi/)
+  assert.match(entry.possible,/prenne une chaise/)
+  const activity=fleTypes.find(t=>t.topic==='fle-b1-l08' && t.part==='point')
+  const props={activity,revision:2,draw:23}
+  assert.ok(render(LessonPage,props,true).includes(entry.possible))
+  assert.ok(!render(LessonPage,props,false).includes(entry.possible))
 })

@@ -79,7 +79,7 @@ export function LessonPage({ activity, correction, draw, batch,practice, support
           <h2>{name}</h2>
           {intro && <section>{!workshop && <h3>Observez</h3>}
             <div className={workshop?.images ? undefined : 'fle-dossier-scene'}>
-              {!workshop?.images && <Scene topic={activity.topic} kind={`grammaire-${activity.index+1}`}/>}
+              {!workshop?.images && <Scene topic={activity.topic} kind={workshop?.roleScene ? 'oral' : `grammaire-${activity.index+1}`}/>}
               <p className="fd-note">
                 {workshop && bank && <>{bank.rule}<br/></>}
                 {example.split(/\[([^\]]+)\]/).map((text,i) => i%2 ? <b key={i}>{text}</b> : text)}

@@ -23,6 +23,8 @@ function practice(typeId: string, kind: GrammarUnit['kind'], c: Situation, posit
   const base = { id, source, answers: [c.full], explanation: c.reason }
   const album = c.id.startsWith('b1-l01-') && c.id.includes('/3/')
   const formation = c.id.startsWith('b1-l02-1/2/')
+  const repair = c.id.startsWith('b1-l05-1/2/')
+  const visit = c.id.startsWith('b1-l04-2/2/')
   const travel = c.id.startsWith('b1-l03-') && c.id.includes('/2/')
   switch (kind) {
     case 'transform':
@@ -68,7 +70,9 @@ function practice(typeId: string, kind: GrammarUnit['kind'], c: Situation, posit
       } else if (typeId === 'gram-ex-accord-pp-qcm-verbe') {
         cue = c.cue + (album ? ' Écrivez' : ' Écris') + ' le participe de « ' + c.hint + ' ».'
       } else if (typeId === 'gram-ex-j8-qcm-conj') {
-        cue = c.source + ' Reformule avec « ' + c.hint + ' » au conditionnel présent.'
+        cue = repair
+          ? c.cue + ' Utilisez le conditionnel de pouvoir.'
+          : c.source + ' Reformule avec « ' + c.hint + ' » au conditionnel présent.'
       } else if (typeId === 'gram-ex-double-aux-qcm-verbe') {
         const direct = c.answer.startsWith('a ')
         prompt = 'Dans « ' + c.full + ' », la construction est ___.'
@@ -76,6 +80,8 @@ function practice(typeId: string, kind: GrammarUnit['kind'], c: Situation, posit
         choices = direct
           ? ['transitive directe', 'intransitive', 'pronominale']
           : ['intransitive', 'transitive directe', 'pronominale']
+      } else if (visit) {
+        cue = c.cue + ' Gardez « ' + c.hint + ' ».'
       } else if (typeId === 'gram-ex-i8-qcm-verbe') {
         // La réponse attendue dans cette banque est toute la proposition relative.
         if (c.id.startsWith('b1-l04-1/1/')) {
@@ -86,7 +92,9 @@ function practice(typeId: string, kind: GrammarUnit['kind'], c: Situation, posit
         cue = c.source
       } else if (typeId === 'gram-ex-k6-qcm-verbe') {
         cue =
-          'Oppose les deux faits. Commence le lien par « ' +
+          (c.id.startsWith('b1-l07-1/2/')
+            ? 'Opposez les faits. Commencez le lien par « '
+            : 'Oppose les deux faits. Commence le lien par « ') +
           (c.answer.startsWith('alors') ? 'alors' : 'tandis') +
           ' ».'
       } else if (typeId === 'gram-ex-k2-qcm-verbe') {
@@ -157,7 +165,7 @@ function withStory(bank: GrammarBank, story: SituationBank): GrammarBank {
       : story.cases.map((c, i) => practice(bank.activityId, kind, c, i))
   // Les trois séries « ce qui / ce que / ce dont » reprenaient les mêmes
   // amorces, avec plusieurs élisions fautives. Les anciens tirages restent lisibles.
-  const workshop = story.revision === 3 || (/^b1-l0[23]-/.test(story.unit) && story.revision === 2)
+  const workshop = story.revision === 3 || ((/^b1-l0[235678]-/.test(story.unit) || story.unit === 'b1-l04-2') && story.revision === 2)
   const replace = story.unit === 'b1-l13-2' || workshop
   const instructions = { ...bank.instructions }
   if (kind === 'transform' && !bank.activityId.includes('-progressive-'))
@@ -174,6 +182,32 @@ function withStory(bank: GrammarBank, story: SituationBank): GrammarBank {
   if (workshop) {
     if (kind === 'transform') instructions.transform = 'Lisez la consigne. Réécrivez la phrase en gardant les faits.'
     if (kind === 'correct') instructions.correct = 'Corrigez la partie indiquée. Réécrivez la phrase.'
+    if (kind === 'completion' && story.unit === 'b1-l07-1') {
+      instructions.choice = 'Choisissez le lien qui permet de comparer les deux logements.'
+      instructions.gap = 'Opposez les deux faits. Complétez avec le lien demandé.'
+    }
+    if (kind === 'completion' && story.unit === 'b1-l08-1') {
+      instructions.choice = 'Choisissez la forme du subjonctif qui convient au sujet.'
+      instructions.gap = 'Complétez la phrase avec le subjonctif présent.'
+    }
+    if (kind === 'completion' && story.unit === 'b1-l05-1') {
+      instructions.choice = 'Choisissez la demande ou la proposition au conditionnel.'
+      instructions.gap = 'Faites une demande avec « vous » ou une suggestion avec « on » au conditionnel.'
+    }
+    if (kind === 'completion' && story.unit === 'b1-l05-2') {
+      instructions.choice = 'Choisissez les deux pronoms qui reprennent la chose et le destinataire.'
+      instructions.gap = 'Remplacez la chose et le destinataire par deux pronoms.'
+    }
+    if (kind === 'order' && story.unit === 'b1-l05-2')
+      instructions.order = 'Reconstituez le message en plaçant les deux pronoms avant le verbe.'
+    if (kind === 'completion' && story.unit === 'b1-l04-1') {
+      instructions.choice = 'Choisissez la proposition qui relie les deux faits sans répéter le complément.'
+      instructions.gap = 'Reliez les faits avec « dont ». Complétez la phrase.'
+    }
+    if (kind === 'completion' && story.unit === 'b1-l04-2') {
+      instructions.choice = 'Choisissez le groupe qui convient au nom du lieu ou de l’objet.'
+      instructions.gap = 'Gardez la préposition et ajoutez la forme de « lequel » qui convient.'
+    }
     if (kind === 'completion' && story.unit === 'b1-l03-2') {
       instructions.choice = 'Choisissez le verbe pour une condition possible.'
       instructions.gap = 'Complétez la condition. Gardez la conséquence au futur.'
@@ -183,12 +217,16 @@ function withStory(bank: GrammarBank, story: SituationBank): GrammarBank {
       instructions.gap = 'Complétez avec la préposition et l’article nécessaires.'
     }
   }
+  const objectives: Record<string, string> = {
+    'b1-l03-2': 'Relier une condition possible au présent à une solution de voyage au futur.',
+    'b1-l07-1': 'Opposer le même aspect de deux logements avec alors que ou tandis que.',
+    'b1-l05-1': 'Formuler une demande polie ou proposer une solution au conditionnel de pouvoir.',
+    'b1-l05-2': 'Remplacer la chose et le destinataire par le, la ou les puis lui ou leur, avant le verbe.',
+  }
   return {
     ...bank,
     revision: bank.revision + '-situations-b1-' + story.revision,
-    objective: workshop && story.unit === 'b1-l03-2'
-      ? 'Relier une condition possible au présent à une solution de voyage au futur.'
-      : bank.objective,
+    objective: workshop ? objectives[story.unit] ?? bank.objective : bank.objective,
     instructions,
     units: replace ? additions : [...bank.units, ...additions],
   }

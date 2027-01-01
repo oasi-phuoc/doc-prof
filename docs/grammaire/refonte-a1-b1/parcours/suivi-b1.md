@@ -2,7 +2,7 @@
 
 [Objectifs et supports attendus](b1.md) · [Inventaire des accès](../Acces-grammaire.csv)
 
-Les six premiers objectifs disposent d’un atelier d’ouverture, d’une série de phrases et d’un corrigé. Ce suivi distingue les vérifications techniques de la validation pédagogique, qui reste à faire.
+Les treize premiers objectifs disposent d’un atelier d’ouverture, d’une série de phrases et d’un corrigé. Ce suivi distingue les vérifications techniques de la validation pédagogique, qui reste à faire.
 
 ## B1.1 · Les souvenirs et les récits
 
@@ -39,12 +39,52 @@ Les deux séries de 50 cas remplacent celles de la révision 1. Les quatre forma
 
 **À reprendre.** Vérifier le lien avec le vocabulaire du quai et de la correspondance. Certaines phrases supposent que les mots du voyage sont déjà connus. Garder la valise et le report pour les cas qui les utilisent.
 
+## B1.4 · Les sorties et le patrimoine
+
+Le parcours `eaac537bd` avait déjà une seconde série de 50 relatives avec « dont ». Ces cas gardent leur ordre en révision 3 avec l’atelier de Neuchâtel. Le nouveau plan et les 50 situations sur les relatives composées remplacent la première série du second objectif. Les cinq formats de ces deux notions partagent les données de la leçon. Les 250 anciens compléments restent dans les archives.
+
+| Objectif et accès | Indice et manipulation | Correction et transfert |
+|---|---|---|
+| G176 · `b1-l04-1/3` · `gram-ex-i8-*` | Repérer « parler du musée » et « se souvenir de la visite libre ». Supprimer la répétition du musée. | « Dont » remplace « du musée ». Les autres réponses doublent le complément, modifient la construction ou changent le relatif. Une invitation reste valable si la visite d’une heure et les vingt minutes à pied permettent d’arriver à la gare avant midi. |
+| G177 · `b1-l04-2/2` · `gram-ex-i9-*` | Identifier la statue sur le plan. Décrire un autre repère à un binôme. La banque distingue les quatre genres et nombres avec « dans », « devant » et « près de ». | Le repère impose le genre et le nombre. Une mauvaise proposition change le genre, l’autre le nombre. Dans une production ouverte, accepter « où » si le lieu et le sens sont conservés. |
+
+**À reprendre.** Vérifier la place de la visite guidée au passage vers la tâche finale. Les dix formes avec « près de » suivent les quarante autres dans la source. Le tirage libre peut encore les proposer en premier dans la série de phrases, après l’atelier guidé.
+
+## B1.5 · Les achats et les réparations
+
+Deux séries de 50 cas remplacent la première révision, qui reste consultable avec ses 360 anciens compléments. Les six formats complémentaires suivent la leçon.
+
+| Objectif et accès | Indice et manipulation | Correction et transfert |
+|---|---|---|
+| G178 · `b1-l05-1/2` · `gram-ex-j8-*` | Les 20 francs du reçu sont déjà payés. Le devis indique 75 francs pour l’écran et la pose. Demander ce qui est déduit et proposer une autre solution. | Le solde de 55 francs suppose une déduction confirmée. Les formes du présent et du futur sont écartées par la consigne du conditionnel. Distinguer les 25 demandes des 25 propositions. |
+| G179 · `b1-l05-2/2` · `gram-ex-k9-*` | Le bon de restitution associe trois objets aux personnes qui les reprennent. Remplacer l’objet seul, le destinataire seul, puis les deux. | Vérifier les six combinaisons de « le, la, les » avec « lui, leur ». Une proposition inverse les pronoms, l’autre change le nombre des destinataires. Accepter un sujet nominal ou un pronom si la personne reste identifiable. |
+
+**À reprendre.** Vérifier les cartes de l’écran, du devis et de la garantie avec le lexique du dossier. Réserver le chargeur au second cas de panne dans la progression du thème.
+
+## B1.6 · Le travail et la recherche d’emploi
+
+**G180 · `b1-l06-1/2` · `gram-ex-k5-curriculum-progressive-pour-et-pour-que`.** La candidate explique pourquoi elle vient et ce que les lecteurs doivent pouvoir faire. Le premier sujet reste le même, le second change. Les 25 situations avec « pour » et l’infinitif écartent « pour que » avec un infinitif et « de » sans verbe qui l’appelle. Les 25 situations avec « pour que » exigent un second sujet et un subjonctif. Pour la candidature, vérifier les deux actions et leur auteur dans les deux phrases proposées. Les cinquante compléments de la révision antérieure restent dans les archives.
+
+**À reprendre.** Vérifier les supports de vocabulaire de l’accueil et des lecteurs. Le badge et l’agenda restent liés à la prise de poste dans les phrases.
+
+## B1.7 · Le logement et la colocation
+
+**G181 · `b1-l07-1/2` · `gram-ex-k6-*`.** Comparer les prix avec charges et les temps de trajet. Inverser l’ordre des deux annonces, puis conseiller Sami. Les deux choix de logement sont possibles si l’argument respecte les chiffres. Les cinquante paires opposent une caractéristique à la fois. Les formes « malgré » et « contrairement à » n’introduisent pas une proposition conjuguée dans ces exemples. Le premier mot du lien est donné pour lever l’ambiguïté entre « alors que » et « tandis que » dans les questions fermées. Les 120 anciens compléments restent dans les archives.
+
+**À reprendre.** Développer une seconde paire d’annonces illustrant l’accès à l’immeuble et l’ascenseur. Garder ces deux mots pour la variante concernée.
+
+## B1.8 · Les projets en équipe
+
+**G182 · `b1-l08-1/2` · `gram-ex-k10-*`.** La capacité écarte la petite salle. Il reste dix francs après la réservation de la grande. Vérifier que le groupe choisit cette salle et réserve avant mardi. La note de réunion distingue une obligation et un souhait. Dans les 25 situations de chaque type, une forme est à l’indicatif et l’autre change la personne ou le nombre. Les 180 anciens compléments restent dans les archives.
+
+**À reprendre.** Revoir l’appui sur le plan de la salle pour la table et le tableau blanc. Contrôler la difficulté des verbes dont l’indicatif et le subjonctif ont la même forme.
+
 ## Contrôles et suites
 
 - L’entrée de chaque atelier est dans [la fiche de leçon](../../../../src/fle/b1/LessonPage.tsx). Les supports écrits, les consignes et les réponses sont dans [WorkshopPage](../../../../src/fle/grammaire/b1/WorkshopPage.tsx). La bibliothèque suit la révision des séries et conserve les identifiants historiques.
 - Le premier tirage de la fiche propose une réponse guidée, une transformation avec justification et un réemploi. Jusqu’à 48 réponses guidées peuvent être sélectionnées. Les deux autres cas sont réservés à la transformation et à la production. Chaque atelier a son propre support. G175 a deux variantes.
-- La relecture des quinze formats complémentaires, de leurs explications et des éventuels doublons entre exercices réunis sur un même dossier reste nécessaire. Les activités « Grammaire en contexte » conservent leur banque propre en attendant cette relecture. Vérifier aussi le panneau d’édition sur le poste enseignant et les essais en classe. Aucune validation en classe enregistrée.
-- G176 à G191 restent à contrôler selon le nouveau cahier. La série précédemment révisée sur « dont » doit encore être rapprochée du parcours de visite.
+- La relecture des 32 formats complémentaires, de leurs explications et des éventuels doublons entre exercices réunis sur un même dossier reste nécessaire. Les activités « Grammaire en contexte » conservent leur banque propre en attendant cette relecture. Vérifier aussi le panneau d’édition sur le poste enseignant et les essais en classe. Aucune validation en classe enregistrée.
+- G183 à G191 restent à contrôler selon le nouveau cahier.
 
 ### Contrôles de la première intégration
 
@@ -67,3 +107,9 @@ Les tirages de 1, 2 et 48 questions ont été contrôlés avec un espacement de 
 ### Contrôles de B1.3 après `8d227d95f`
 
 Les 103 tests B1 et situations passent, ainsi que les six fichiers TypeScript modifiés. L’inventaire relève 3 110 accès et 227 archives. Les deux tirages A4 de la leçon contiennent 32 pages chacun, en couleur et en niveaux de gris. Les 246 pages des tests supplémentaires de quantité et d’espacement passent le contrôle de pagination. Pour reproduire les tirages ordinaires, utiliser `FLE_LESSON=b1-l03`. Les graines 12 et 13 sont utilisées par le test des deux cartes de voyage.
+
+### Contrôles de B1.4 à B1.8 après `a4b6c6e52`
+
+Les sept ateliers utilisent six séries nouvelles de 50 situations et les 50 relatives avec « dont » déjà révisées. Les 108 tests B1 et situations passent, ainsi que les neuf fichiers TypeScript et la vérification des 3 110 accès et 235 archives. Les 1 034 pages supplémentaires des essais à 1, 2 et 48 questions, sur trois espacements de 0 à 50 px, passent le contrôle. Le plan de rendez-vous et le devis ont été relus sur les épreuves A4. Pour le devis, l’ouverture de la nouvelle fiche montre la cliente et son téléphone. L’exemple de réparation du vélo reste attaché à la fiche enregistrée en révision 1.
+
+Les deux tirages courants de ces cinq leçons ont produit 252 pages en couleur et en niveaux de gris. Un nouveau tirage de 42 pages vérifie le changement de scène du devis.
