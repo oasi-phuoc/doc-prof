@@ -150,7 +150,7 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
       const saved=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id,fleDossier:{part:'grammaire',context:archived}})
       assert.equal(saved.current.options?.context,archived)
     } else assert.ok(menu.items.some(t=>t.options?.context),unit)
-    const choices = menu.items.filter(t => t.options?.part === 'grammaire' && !t.options.context)
+    const choices = (activity.lesson.level==='A2'?menu.complements:menu.items).filter(t => t.options?.part === 'grammaire' && !t.options.context)
     const target = grammarTarget(unit,bank.revision)
     assert.ok(target?.focus && target.criterion,unit)
     if (unit==='identite') {
@@ -926,7 +926,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
   for (const unit of ['a1-l02','parente','etatCivil','dateInvitation','mois','saisons','heureInvitation','portrait','caractere','meteo','cadeaux','matieres','couleurs','accessoires','a1-l10','tenue','a1-l11','boissons','marche','recette','a1-l12','viennoiseries','patisseries','soignants','centres','a1-l17','bagages','formalites','a1-l19','loyersA2','a2-l18','banqueA2','sejourA2','forfaitA2','a2-l04','achatA2','paiementA2','livraisonA2','a2-l01','savA2','autoA2','a2-l02','locationAutoA2','a2-l03','visiteA2','demenagementA2','reportageA2','a2-l05','piqueNiqueA2','a2-l06','preparatifsA2','a2-l08','venteLivresA2','a2-l09','collecteA2','a2-l10','menuVegetarienA2','a2-l11','poterieA2','a2-l12','saladeA2','a2-l13','sentierA2','a2-l14','gardeA2','a2-l15','parcoursSanteA2','a2-l16','coursesA2','a2-l17','pauseA2','a2-l19','boulangerieA2','a2-l21','candidatureA2','a2-l22','creationA2','a2-l23','depotA2','a2-l24','salsaA2','a2-l07','orientationA2','a2-l20','animaux','voisinage','a1-l06','vieClasse','itineraire','a1-l05','reparateurs','pannes','logements','a1-l04','adresse','outilsBureau','entreprise','a1-l09','qualites','a1-l07','campus','inscription','materiel','devoirs','tempsJournee','troisRepas','rituels','a1-l08','quotidien','a1-l03','buffet','descriptionLieu','monCorps','a1-l13','symptomes','consultation','a1-l14','medicaments','soins','blessures','garde','a1-l15','lieuxVille','a1-l16','billets','voiture','autocar','a1-l18','pension','chambre','paysages','a1-l20','musees','lieuxCulturels','artistes']) {
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const menu=fleMenu(activity,{topic:activity.topic,exerciseType:activity.id})
-    for (const item of menu.items.filter(t=>t.options?.training?.subject==='grammaire')) {
+    for (const item of (activity.lesson.level==='A2'?menu.complements:menu.items).filter(t=>t.options?.training?.subject==='grammaire')) {
       const id=item.options.training.ids[0]
       const revision=item.options.grammarRevision
       if(item.options.grammarNotion) continue

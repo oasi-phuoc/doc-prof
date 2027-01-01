@@ -1,3 +1,4 @@
+import { parcoursA2 } from './a2/parcours'
 import { atelierA1 } from './a1/ateliers'
 
 type Atelier = [titre:string,consigne:string]
@@ -335,6 +336,8 @@ const ateliersA2:Record<string,Partial<Record<number,Atelier>>>={
 }
 
 export function atelierGrammaire(unit:string,id:number,revision=2,edite=false):Atelier|undefined {
+  const etape=parcoursA2[unit]?.[id]
+  if (etape) return [etape[0],etape[1]]
   if (ateliersA2[unit]) return revision===2 && !edite ? ateliersA2[unit][id] : undefined
   return atelierA1(unit,id,revision,edite)
 }

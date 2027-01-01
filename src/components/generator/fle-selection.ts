@@ -228,7 +228,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     // banque de possessifs dont la clé de menu est restée identique. Garder
     // le tirage avec ses indices et ses corrections, sans le propager aux voisins.
     const active=block.fleDossier
-    if (domain==='fle-a1' && item===menu.current && active?.part==='grammaire' && active.practice &&
+    if ((domain==='fle-a1' || domain==='fle-a2') && item===menu.current && active?.part==='grammaire' && active.practice &&
         (quantity==null || quantity===active.practice.ids.length) && (active.training?.ids?.length??1)===1 &&
         (active.step?.session?.tasks.length??1)===1) {
       return [{...config,fleDossier:{...active,group:randomSeed()}}]

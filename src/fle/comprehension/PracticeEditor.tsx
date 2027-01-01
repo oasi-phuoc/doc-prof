@@ -9,7 +9,7 @@ export function PracticeEditor({bank,id,selection,save,close}:{
   const {ids,edits}=selection
   const [draft,set]=useState(edits?.[id]?.values ?? bank.values[id])
   const values=draft.map(s=>s.trim())
-  const warning=values.some(s=>!s) ? 'Complétez tous les champs.' : bank.check?.(values)
+  const warning=values.some((s,i)=>!s && !bank.optionalFields?.includes(i)) ? 'Complétez tous les champs.' : bank.check?.(values)
   function commit(reset=false) {
     const next={...edits}
     if(reset) delete next[id]

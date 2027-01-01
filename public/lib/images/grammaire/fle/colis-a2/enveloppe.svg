@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 156">
+  <title>Enveloppe ouverte sans déchirure</title>
+  <g stroke="#513728" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#e4bb76" d="M14 65 88 11Q100 2 112 11L186 65 186 146 14 146Z"/>
+    <path fill="#875332" d="M14 65H186V146H14Z"/>
+    <path fill="#fff2d4" d="M14 65 100 118 186 65 186 146 14 146Z"/>
+    <path fill="#ffe4af" d="M14 146 89 100Q100 92 111 100L186 146Z"/>
+  </g>
+</svg>

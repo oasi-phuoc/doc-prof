@@ -4,6 +4,10 @@
 
 **A1.3 à A1.24** suivent les 335 exercices des 79 rubriques du cahier. Les 78 sous-thèmes du générateur proposent chacun un exercice supplémentaire choisi en fonction de la notion. La rubrique « La fête » est rattachée aux invitations. Les fiches enregistrées conservent leur banque et leur corrigé.
 
+**[A2.1 à A2.24](a2.md)** propose 229 ateliers dans les 55 sous-thèmes. Les 1 231 cas comportent des corrigés et utilisent 24 formats. Pour comparer des offres, on travaille notamment sur deux annonces, des étiquettes et une photo de lot. Pour travailler les horaires, l’élève lit un cadran. Les 66 activités « Grammaire en contexte » restent accessibles. Les formats antérieurs sont disponibles dans « Exercices complémentaires » et conservent leur identifiant.
+
+Pour vérifier les choix et leurs corrigés, lancez `node --test scripts/test-fle-cahier-a2.cjs`. La commande `node scripts/audit-impression-fle.cjs --situations --parcours-a2 --complet --pdf` contrôle la pagination de toutes les séries à leur capacité maximale.
+
 [Suivi de la refonte et inventaire des cartes](Suivi-refonte.xlsx) · [Cahier imprimable](Cahier-refonte.pdf) · [Sources et références historiques](../README.md)
 
 **[Cahier séparé FLE A1](../../cahier-a1/README.md)** · [PDF A1 de 94 pages](../../cahier-a1/Cahier-FLE-A1.pdf) · 24 thèmes, 86 rubriques dont « La fête » dans les invitations, 405 modèles avec corrigés.

@@ -1,3 +1,4 @@
+import { parcoursA2 } from '../grammaire/a2/parcours'
 import { rencontres } from '../grammaire/a1/rencontres/modeles'
 import { ateliers } from '../grammaire/a1/parcours'
 import { atelierGrammaire } from '../grammaire/ateliers'
@@ -76,7 +77,7 @@ export function trainingPlan(words: Word[], training: Training, unit?:string, re
   const cible=part==='grammaire' && revision===3 && unit
   // Une fiche enregistrée en révision 3 peut encore référencer les anciens formats.
   // Les dossiers antérieurs sans sélection explicite conservent le parcours de leur révision.
-  const parcours=part==='grammaire' && unit && (ateliers(unit) ?? (training.ids?.length ? rencontres[unit] : undefined))
+  const parcours=part==='grammaire' && unit && (ateliers(unit) ?? (training.ids?.length ? rencontres[unit] ?? parcoursA2[unit] : undefined))
   if (parcours && (cible && !training.ids?.length || training.ids?.some(id=>parcours[id]))) {
     const ids=Object.keys(parcours).map(Number).filter(id=>!training.ids?.length || training.ids.includes(id))
     return ids.map((id,index)=>({part,index,count:ids.length,session:{stage:0,tasks:[{id,batch:0}]}}))

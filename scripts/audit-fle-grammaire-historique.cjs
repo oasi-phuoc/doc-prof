@@ -10,6 +10,7 @@ const {defaultPage}=get('math/catalog')
 const {unitTitles,unitFor,vocabulary}=get('fle/dossier/parcours')
 const {lessonActivities}=get('fle/curriculum')
 const {lessonB1}=get('fle/b1/programme')
+const {parcoursA2}=get('fle/grammaire/a2/parcours')
 const {atelierGrammaire}=get('fle/grammaire/ateliers')
 const {grammarTarget}=get('fle/grammaire/cibles')
 const {grammarRange,grammarUnit}=get('fle/grammaire/questions')
@@ -128,8 +129,8 @@ function review(item,unit,topic,objectives) {
     etreRange(d.etre).max,label)
   if(d?.part==='grammaire') {
     const code=d.training?.ids[0]??0
-    const modele=etape(unit,code)
-    if(modele && code>=1001 && code<=1070)
+    const modele=etape(unit,code) ?? parcoursA2[unit]?.[code]
+    if(modele && (code>=1001 && code<=1070 || code>=2000))
       return note('parcours/'+unit+'/'+code,modele[0],modele[4],modele[3],modele[1])
     if(d.accordA1) return note('accord/'+unit+'/'+d.accordA1,label,
       'Contrôler le sujet, la terminaison et, selon le format, le lien avec le drapeau ou le métier.',

@@ -6,6 +6,7 @@ export type Practice = Pool & {
   fields: Field[]
   values:string[][]
   minimum:number
+  optionalFields?:number[]
   fixedOrder?:boolean
   check?:(values:string[])=>string|undefined
   preview?:(values:string[],index:number)=>string

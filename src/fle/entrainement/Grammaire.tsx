@@ -1,3 +1,5 @@
+import { parcoursA2 } from '../grammaire/a2/parcours'
+import { CahierA2 } from '../grammaire/a2/CahierA2'
 import { Journee } from '../grammaire/a1/ParcoursJournee'
 import { atelierJournee } from '../grammaire/a1/programmeJournee'
 import { NotesClasse } from '../grammaire/a1/NotesClasse'
@@ -123,6 +125,8 @@ export function trainingCases(bank: SituationBank, draw: number, id: number, qua
 }
 
 export function Grammar({id, correction, draw, hints, chapter, unit, revision,quantity,batch,start,practice,notion}: ExerciseProps & {notion?:Notion,practice?:Picked,chapter:Lesson,unit:string,revision?:1|2|3,quantity?:number,batch?:GrammarBatch,start?:number}) {
+  if (parcoursA2[unit]?.[id])
+    return <CahierA2 {...{unit,id,draw,correction,batch,quantity,practice}}/>
   if (parcoursCahier[unit]?.[id])
     return <Cahier {...{unit,id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='heureInvitation' && id>=161 && id<=165)

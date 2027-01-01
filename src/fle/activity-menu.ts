@@ -1,3 +1,4 @@
+import { parcoursA2 } from './grammaire/a2/parcours'
 import { complementA1 } from './grammaire/a1/complements'
 import { complementsRencontres, leconsFamille } from './grammaire/a1/rencontres/menu'
 import { ateliers, indexTheorie } from './grammaire/a1/parcours'
@@ -427,6 +428,21 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
   // Les exercices de référence restent dans leur ordre habituel. Une fiche
   // du cahier peut porter le même numéro qu’un exercice sur les possessifs.
   const complements=specific ? [] : ateliers(unit) ? complementA1(unit,items) : complementsRencontres(unit,items)
+  if (!specific && parcoursA2[unit]) {
+    // Seuls les ateliers du sous-thème sont proposés par défaut. Conserver
+    // toutes les anciennes clés, y compris celle de la fiche courte.
+    const anciens=items.filter(i=>i.options?.part==='grammaire' && !i.options.context)
+    const anchor=anciens[0]
+    if(anchor){
+      complements.push(...anciens)
+      for(const option of anciens) items.splice(items.indexOf(option),1)
+      const ateliers=Object.entries(parcoursA2[unit]).map<FleOption>(([code,[label]])=>({
+        id:'grammaire-'+code,label,category:'Grammaire',type:anchor.type,section:anchor.section,
+        options:{part:'grammaire',grammarRevision:2,training:{subject:'grammaire',ids:[Number(code)]}},
+      }))
+      items.splice(items.findIndex(i=>i.id==='theorie')+1,0,...ateliers)
+    }
+  }
   let conserve:FleOption|undefined
   if(complements.length && saved){
     if(saved.part==='theorie' && leconsFamille[unit] && saved.grammarRevision===3){

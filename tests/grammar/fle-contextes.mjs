@@ -101,6 +101,13 @@ try {
   for(const [level,id] of [['A2','G104'],['B1','G170']]) {
     await pick('Domaine','FLE '+level)
     await pick('Thématique','Grammaire')
+    if(level==='A2'){
+      await pick('Type d’exercice','Les deux annonces')
+      await verify(2001,2)
+      await pick('Type d’exercice','La photo du lot')
+      await verify(2003,2)
+      assert.equal(await cahier.locator('figure img').count(),2)
+    }
     await pick('Notion','Grammaire en contexte')
     await compare(id)
   }

@@ -1,3 +1,4 @@
+import { parcoursA2 } from './a2/parcours'
 import { etape, quantites } from './a1/parcours'
 import type { PageConfig } from '@/math/types'
 import type { FleActivity } from '../catalog'
@@ -18,7 +19,7 @@ export function grammarUnit(activity:FleActivity|undefined,unit:string) {
 }
 
 export function grammarRange(unit:string,id:number,requested?:number,bank=situationBanks.get(unit)) {
-  const activity=etape(unit,id)
+  const activity=etape(unit,id) ?? parcoursA2[unit]?.[id]
   if (activity) {
     const [,,initial,max]=activity
     return {min:1,max,value:Math.max(1,Math.min(max,Math.round(requested || initial)))}

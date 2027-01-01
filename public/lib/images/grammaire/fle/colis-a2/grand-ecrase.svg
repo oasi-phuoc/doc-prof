@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 156">
+  <title>Grand colis écrasé</title>
+  <g stroke="#513728" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+  <g>
+    <path fill="#c58446" d="M42 47 98 83 156 50 156 126 99 146 42 124Z"/>
+    <path fill="#f7cd8b" d="M42 47 70 50 106 70 132 48 156 50 137 71 115 78 99 98 82 75 61 72Z"/>
+    <path fill="#e3ab67" d="M42 47 61 72 82 75 99 98 99 146 42 124Z"/>
+    <path fill="none" d="M61 72 68 94 59 90 65 105 M137 71 120 88 131 88 122 100"/>
+  </g>
+  </g>
+</svg>

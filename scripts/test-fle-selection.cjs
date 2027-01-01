@@ -214,7 +214,7 @@ for (const [level,count,wordsCount] of [['a1',84,1304],['a2',55,830]]) test(leve
     const cards=words.map(describe)
     for (const card of cards) assert.equal(groups(card).join('').replaceAll(' ',''),card.label.replaceAll(' ',''),card.label)
     const sequence=menu.items.filter(i=>i.options?.training?.sequence===level)
-    const grammar=menu.items.filter(i=>i.options?.training?.subject==='grammaire')
+    const grammar=(level==='a2'?menu.complements:menu.items).filter(i=>i.options?.training?.subject==='grammaire')
     if (unit==='nationalites'||unit==='metiers') {
       assert.equal(grammar.length,0,unit)
       assert.equal(menu.items.filter(i=>i.options?.accordA1).length,unit==='metiers'?9:7,unit)

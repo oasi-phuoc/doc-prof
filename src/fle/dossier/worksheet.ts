@@ -1,3 +1,4 @@
+import { parcoursA2 } from '../grammaire/a2/parcours'
 import { ateliers } from '../grammaire/a1/parcours'
 import { clockPractice } from '../vocabulaire/cadrans'
 import { possessivePractice } from '../grammaire/possessifs'
@@ -31,18 +32,18 @@ const familyDefaults:Partial<Record<string,FamilyMode>>={temps:'calendrier',prep
 /** Une configuration par page. Le lien entre pages survit à la sauvegarde de la fiche. */
 export function dossierPages(base: PageConfig, lesson: Course, unit: string, settings?: Options): PageConfig[] {
   const { words, advanced, track } = settings ?? {}
-  const series=ateliers(unit)
+  const series=ateliers(unit) ?? (!settings?.training && parcoursA2[unit] || undefined)
   const training=series && settings?.training?.subject==='grammaire' && !settings.training.ids?.length
     ? {...settings.training,ids:Object.keys(series).map(Number)} : settings?.training
   const revision=grammarVersion(unit).grammarRevision
   const options = { words, advanced, track, training, group: randomSeed(), part: 'all' } as const
-  const firstId=Number(Object.keys(ateliers(unit) ?? {})[0] ?? 4)
+  const firstId=Number(Object.keys(series ?? {})[0] ?? 4)
   const introduction: Options['training'] = {subject:'grammaire',ids:[firstId]}
   const firstExercise = !!series && !training
     ? plan(lesson,unit,{part:'grammaire',grammarRevision:revision,training:introduction})[0]
     : undefined
   const steps=plan(lesson, unit, {...options,grammarRevision:revision}).flatMap(step=>
-    step.part==='theorie' && series ? notions(unit).map(page=>({...step,notion:page.id})) : [step])
+    step.part==='theorie' && ateliers(unit) ? notions(unit).map(page=>({...step,notion:page.id})) : [step])
   return steps.map(step => ({
     ...base, tcfFormModes:settings?.part===step.part ? base.tcfFormModes : undefined,
     fleDossier: { ...options, part: step.part, step, ...(step.accordA1 && {accordA1:step.accordA1}),

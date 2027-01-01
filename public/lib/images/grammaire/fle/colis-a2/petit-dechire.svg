@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 156">
+  <title>Petit colis déchiré</title>
+  <g stroke="#513728" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="translate(38 46) scale(.62)">
+    <path fill="#c58446" d="M42 47 106 30 156 50 156 126 99 146 42 124Z"/>
+    <path fill="#f7cd8b" d="M42 47 106 30 156 50 99 66Z"/>
+    <path fill="#fff0ca" d="M64 40 75 38 127 58 117 61Z"/>
+    <path fill="#e3ab67" d="M42 47 99 66 99 146 42 124Z"/>
+    <path fill="#fff0ca" d="M117 61 127 58 127 87 117 90Z"/>
+    <path fill="#593520" d="M56 68 65 82 57 89 73 95 67 102 84 127 79 104 87 98 70 87 74 80Z"/>
+  </g>
+  </g>
+</svg>

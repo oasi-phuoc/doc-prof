@@ -1,3 +1,7 @@
+.fle-training .rcg { display:grid; gap:var(--fle-question-padding,25px); align-content:start; }
+.rcg .rcg-question { display:grid; grid-template-columns:1.6em minmax(0,1fr); align-items:baseline; break-inside:avoid; }
+.rcg .rcg-question > div { display:grid; align-content:start; gap:1.8mm; min-width:0; }
+.rcg-question > div > * { min-width:0; }
 .rcg .rcg-carte { padding:2mm 3mm; border:1px solid var(--fle-ink); border-radius:2mm; overflow-wrap:anywhere; }
 .rcg .rcg-carte b { display:block; }
 .rcg .rcg-ligne,.rcg .rcg-trait { border-bottom:1.4px solid var(--fle-ink); min-height:1.35em; }

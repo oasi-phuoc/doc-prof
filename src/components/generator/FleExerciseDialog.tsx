@@ -194,7 +194,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
     <div className="exercise-picker-actions">
       {!!vocabulary.length && <button type="button" onClick={()=>{
         const suggested = new Set(initial)
-        for (const item of items) {
+        for (const item of principal) {
           if (['match','practice'].includes(item.options?.view ?? '') ||
             ['theorie','grammaire','bilan'].includes(item.id)) suggested.add(item.id)
         }
