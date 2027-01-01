@@ -1100,7 +1100,12 @@
       "transferAlt": "Une cliente avec un sac à dos demande à réserver des chaussures de marche."}
   ],
   "cadeaux": [
-    {"id": "atelier-cadeaux-1", "title": "Trouver un cadeau avec un budget limité", "question": "Quel cadeau coûte moins de vingt francs ?", "answer": "Le livre", "alternative": "Le foulard", "detail": "Le livre coûte quinze francs"},
+    {"id": "atelier-cadeaux-1", "title": "Trouver un cadeau avec un budget limité", "question": "Quel cadeau coûte moins de vingt francs ?", "answer": "Le livre", "alternative": "Le foulard", "detail": "Le livre coûte quinze francs",
+      "speakers": ["Linh","Hugo"],
+      "exchange": ["Bonjour, je cherche un cadeau pour une amie. Elle aime les montagnes.","J’ai ce livre de photos et ce foulard rouge.","Quel cadeau coûte moins de vingt francs ?","Le livre coûte quinze francs. Le foulard est à vingt-cinq francs.","Je prends le livre. Vous pouvez mettre un ruban ?","Bien sûr. Vous le voulez bleu ou doré ?","Doré, merci. Je paie en espèces.","Voici votre cadeau et votre monnaie. Bonne journée !"],
+      "scenes": ["Linh compte les pièces de son porte-monnaie.","Linh demande le prix des deux cadeaux à Hugo.","Hugo montre à Linh le livre de photos de montagne.","Linh sort de la boutique avec le livre et son ruban doré."],
+      "firstClue": "Linh compte son argent.",
+      "transferAlt": "Un client compte ses pièces devant une tasse et un vase décorés de fleurs."},
     {"id": "atelier-cadeaux-2", "title": "Réunir les contributions pour un cadeau commun", "question": "Combien donne chacun ?", "answer": "Dix francs", "alternative": "Vingt francs", "detail": "Nous sommes cinq"},
     {"id": "atelier-cadeaux-3", "title": "Choisir entre un objet et une sortie", "question": "Que préfère Jules ?", "answer": "Une sortie au musée", "alternative": "Une montre", "detail": "Il aime les expositions"},
     {"id": "atelier-cadeaux-4", "title": "Demander un emballage cadeau et son prix", "question": "Combien coûte le papier cadeau ?", "answer": "Deux francs", "alternative": "Cinq francs", "detail": "Le ruban est offert"},

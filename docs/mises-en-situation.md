@@ -350,7 +350,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Obtenir une retouche pour un pantalon trop long | Disponible |
 | | | Vérifier devant le miroir si la veste convient | Disponible |
 | | | Faire réserver une taille indisponible | Disponible |
-| 2. Choisir un cadeau | Accorder coûter avec le cadeau | Trouver un cadeau avec un budget limité | Texte prêt |
+| 2. Choisir un cadeau | Accorder coûter avec le cadeau | Trouver un cadeau avec un budget limité | Disponible |
 | | | Réunir les contributions pour un cadeau commun | Texte prêt |
 | | | Choisir entre un objet et une sortie | Texte prêt |
 | | | Demander un emballage cadeau et son prix | Texte prêt |
