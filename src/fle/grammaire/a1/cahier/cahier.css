@@ -52,3 +52,9 @@
 .fgc-cahier[data-atelier="751"] .fgc-panneaux > .fgc-duo > div:first-child { text-align:right; }
 .fgc-cahier[data-atelier="851"] .fgc-etiquettes { margin-bottom:9mm; }
 .fgc-cahier .fgc-bulle + .fgc-bulle { margin-top:1.5mm; }
+.fgc-affiche { display:grid; grid-template-columns:1fr 42mm 1fr; align-items:center; justify-items:end; gap:1mm; }
+.fgc-affiche > div { text-align:center; background:var(--fd-soft); border:2px solid currentColor; width:42mm; }
+.fgc-affiche > b:last-child { justify-self:start; transform:translate(-6mm,3mm); font-size:120%; }
+.fgc-cas img.fgc-art { width:15mm; height:15mm; object-fit:contain; vertical-align:middle; }
+.fgc-cahier[data-atelier="891"] .fgc-relier > .fgc-duo { grid-template-columns:36mm auto; gap:19mm; }
+.fgc-cahier[data-atelier="882"] .fgc-duo { margin-bottom:1.5mm; }

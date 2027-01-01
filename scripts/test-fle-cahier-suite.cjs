@@ -15,6 +15,10 @@ const {theoryFor}=get('../components/generator/fle-selection')
 const {dossierPages}=get('dossier/worksheet')
 const {parcoursCahier,pratiqueModeleA1}=get('grammaire/a1/cahier')
 const parcours=[
+  ['a1-l20','montrer-spectacle',881,[12,12,16,12]],
+  ['musees','nombre-oeuvres',891,[9,18,18,14]],
+  ['lieuxCulturels','montrer-lieu',901,[12,12,16,12]],
+  ['artistes','montrer-artistes',911,[12,12,12,12]],
   ['meteo','tournures-meteo',861,[16,12,12,16]],
   ['a1-l19','faire-sport',871,[12,16,16,16]],
   ['a1-l18','ou-chambre',821,[16,16,10,12]],
@@ -197,4 +201,16 @@ test('A1.22 · pluie et neige, A1.23 · accord de faire et du sport',()=>{
   const corrige=(id,...texte)=>renderToStaticMarkup(createElement(PleinAir,{id,texte,correction:true}))
   assert.match(corrige(873,'le judo','samedi'),/Oui, nous faisons du judo samedi[.]/)
   assert.match(corrige(874,'le ski','lundi','la natation','mardi','18 h'),/Tom et Lina font de la natation mardi à 18 h[.]/)
+})
+
+test('A1.24 · ce, cet, cette, ces et les pronoms de reprise',()=>{
+  const {montrer}=get('grammaire/a1/cahier/spectacles')
+  assert.deepEqual(['le concert','un orchestre','une affiche','les billets'].map(montrer),['ce concert','cet orchestre','cette affiche','ces billets'])
+  const {Spectacles}=get('grammaire/a1/cahier/SpectaclesFiche')
+  const {Sorties}=get('grammaire/a1/cahier/SortiesFiche')
+  const corrige=(component,id,...texte)=>renderToStaticMarkup(createElement(component,{id,texte,correction:true}))
+  assert.match(corrige(Spectacles,893,'une aquarelle','dans la salle 2'),/Cette aquarelle est dans la salle 2[.]/)
+  assert.match(corrige(Sorties,913,'Alba','Inès','violon'),/Elles jouent du violon[.]/)
+  assert.match(corrige(Sorties,913,'Marc','Inès','chant'),/Ils chantent[.]/)
+  assert.match(corrige(Sorties,904,'le stade','la gare','le parc','18 h'),/À 18 h, on se retrouve à cette entrée, côté parc[.]/)
 })

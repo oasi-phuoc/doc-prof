@@ -1,4 +1,6 @@
 import { programmes } from '../travail/registre'
+import { spectacles } from './spectacles'
+import { sorties } from './sorties'
 import { pleinair } from './pleinair'
 import { hotel } from './hotel'
 import { sejour } from './sejour'
@@ -18,7 +20,7 @@ import { cabinet, sante } from './cabinet'
 import { centres } from './centres'
 import { corps } from './corps'
 
-const lecons:Record<string,Lecon>={...programmes,...corps,...cabinet,...sante,...centres,...pharmacie,...trousse,...garde,...villeA1,...transport,...route,...avion,...hotel,...sejour,...pleinair}
+const lecons:Record<string,Lecon>={...programmes,...corps,...cabinet,...sante,...centres,...pharmacie,...trousse,...garde,...villeA1,...transport,...route,...avion,...hotel,...sejour,...pleinair,...spectacles,...sorties}
 export const notionsCahier:Record<string,Notion[]>={}
 export const parcoursCahier:Record<string,Record<number,Etape>>={}
 for(const [unit,{notion,exercices}] of Object.entries(lecons)){

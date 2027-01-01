@@ -1,4 +1,6 @@
 import { rendus } from '../travail/registre'
+import { Spectacles } from './SpectaclesFiche'
+import { Sorties } from './SortiesFiche'
 import { PleinAir } from './PleinAirFiche'
 import { Hotel } from './HotelFiche'
 import { Sejour } from './SejourFiche'
@@ -18,10 +20,24 @@ import { Centres } from './CentresFiche'
 import { Corps } from './CorpsFiche'
 import './cahier.css'
 
+// Un support par sous-thème, indépendant de l’ordre des numéros du cahier.
+const fiches:typeof rendus={
+  ...rendus,
+  monCorps:Corps, monVisage:Corps,
+  'a1-l13':Cabinet, consultation:Cabinet, symptomes:Sante, soignants:Centres, centres:Centres,
+  'a1-l14':Pharmacie, medicaments:Pharmacie, soins:Trousse, blessures:Trousse, garde:Garde,
+  'a1-l15':Ville, itineraire:Ville, lieuxVille:Ville,
+  'a1-l16':Train, billets:Train, voiture:Route, autocar:Route,
+  'a1-l17':Avion, bagages:Avion, formalites:Avion,
+  'a1-l18':Hotel, pension:Hotel, chambre:Sejour, paysages:Sejour,
+  meteo:PleinAir, 'a1-l19':PleinAir,
+  'a1-l20':Spectacles, musees:Spectacles, lieuxCulturels:Sorties, artistes:Sorties,
+}
+
 export function Cahier({unit,id,draw,correction,batch,quantity,practice,start}:{
   unit:string,id:number,draw:number,correction:boolean,batch?:GrammarBatch,quantity?:number,practice?:Picked,start?:number
 }){
-  const Fiche=rendus[unit]??(id<621?Corps:id<641?Cabinet:id<651?Sante:id<671?Centres:id<691?Pharmacie:id<711?Trousse:id<721?Garde:id<751?Ville:id<771?Train:id<791?Route:id<821?Avion:id<841?Hotel:id<861?Sejour:PleinAir)
+  const Fiche=fiches[unit]
   const [,,initial,,critere]=parcoursCahier[unit][id]
   const {offset,length}=batch??{offset:0,length:quantity??initial}
   const cas=pratiqueModeleA1(unit,id,draw,quantity,start).select(practice).slice(offset,offset+length)
