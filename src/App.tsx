@@ -1,5 +1,5 @@
 import { prepareDomains } from '@/banks/load'
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, useEffect, useState } from 'react'
 import './App.css'
 import { GeneratorStart } from './components/generator/GeneratorStart'
 import {
@@ -15,7 +15,7 @@ import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { AccessPage } from '@/components/generator/AccessPage'
 import { Landing } from '@/components/generator/Landing'
 import { navigateTo, resolveRoute } from '@/components/generator/routing'
-import { LoadingScreen } from '@/components/LoadingScreen'
+import { PageLoader } from '@/components/PageLoader'
 
 // A participant joins with a room code. Cards and public participants do
 // not need the generator's full course banks.
@@ -124,20 +124,20 @@ export default function App() {
 
   const path = window.location.pathname.replace(/\/+$/, '')
   const interactiveTitle = path === '/interactif/cartes' ? 'Préparation des cartes' : path === '/interactif/diagnostic' ? 'Ouverture du diagnostic' : path.startsWith('/interactif/rejoindre') ? 'Ouverture de la compétition' : path.startsWith('/interactif/salle/') ? 'Ouverture de la salle' : 'Préparation du jeu'
-  if (route === 'logistique-student') return <Suspense fallback={<LoadingScreen title="Mes évaluations" description="Chargement de l’espace élève…" />}><OnlineStudentPage /></Suspense>
-  if (route === 'logistique-online') return <Suspense fallback={<LoadingScreen title="Évaluations Logistique" description="Chargement des évaluations…" />}><OnlineTeacherPage onOpenGenerator={showGenerator} onLogout={logout} /></Suspense>
-  if (route === 'interactive' && (path === '/interactif/figaro' || path.startsWith('/interactif/figaro/'))) return <Suspense fallback={<LoadingScreen title="Ouverture de Figaro" />}><FigaroPage /></Suspense>
+  if (route === 'logistique-student') return <PageLoader key={route + navigationRevision} title="Mes évaluations" description="Chargement de l’espace élève…"><OnlineStudentPage /></PageLoader>
+  if (route === 'logistique-online') return <PageLoader key={route + navigationRevision} title="Évaluations Logistique" description="Chargement des évaluations…"><OnlineTeacherPage onOpenGenerator={showGenerator} onLogout={logout} /></PageLoader>
+  if (route === 'interactive' && (path === '/interactif/figaro' || path.startsWith('/interactif/figaro/'))) return <PageLoader key={route + navigationRevision} title="Ouverture de Figaro"><FigaroPage /></PageLoader>
   if (route === 'interactive' && (path === '/interactif/cartes' || /^\/interactif\/rejoindre(?:\/\d{6})?$/.test(path))) {
-    return <Suspense fallback={<LoadingScreen title={interactiveTitle} />}><ClassroomClient key={navigationRevision} /></Suspense>
+    return <PageLoader key={route + navigationRevision} title={interactiveTitle}><ClassroomClient /></PageLoader>
   }
-  if (route === 'interactive') return <Suspense fallback={<LoadingScreen title={interactiveTitle} description="Votre séance arrive…" />}><InteractiveApp key={navigationRevision} /></Suspense>
-  if (route === 'accounts') return <Suspense fallback={<LoadingScreen title="Comptes enseignants" description="Chargement des accès…"/>}><AccountsPage onOpenGenerator={showGenerator} onLogout={logout}/></Suspense>
+  if (route === 'interactive') return <PageLoader key={route + navigationRevision} title={interactiveTitle} description="Votre séance arrive…"><InteractiveApp /></PageLoader>
+  if (route === 'accounts') return <PageLoader key={route + navigationRevision} title="Comptes enseignants" description="Chargement des accès…"><AccountsPage onOpenGenerator={showGenerator} onLogout={logout}/></PageLoader>
   if (route === 'fiches') {
-    return <Suspense fallback={<LoadingScreen title="Ouverture des fiches" description="Votre bibliothèque se prépare." />}><SavedFichesPage onOpenGenerator={showGenerator} onLogout={logout} /></Suspense>
+    return <PageLoader key={route + navigationRevision} title="Ouverture des fiches" description="Votre bibliothèque se prépare."><SavedFichesPage onOpenGenerator={showGenerator} onLogout={logout} /></PageLoader>
   }
-  if (route === 'results') return <Suspense fallback={<LoadingScreen title="Résultats TCF et TCM" description="Chargement du dossier…" />}><ResultsPage onOpenGenerator={showGenerator} onLogout={logout} /></Suspense>
-  if (route === 'images') return <Suspense fallback={<LoadingScreen title="Ouverture de la galerie" description="Les images se préparent…" />}><ImageGalleryPage onOpenGenerator={showGenerator} /></Suspense>
-  if (route === 'audios') return <Suspense fallback={<LoadingScreen title="Ouverture du catalogue audio" description="Les pistes et leurs documents se préparent…" />}><AudioCatalogPage onOpenGenerator={showGenerator}/></Suspense>
+  if (route === 'results') return <PageLoader key={route + navigationRevision} title="Résultats TCF et TCM" description="Chargement du dossier…"><ResultsPage onOpenGenerator={showGenerator} onLogout={logout} /></PageLoader>
+  if (route === 'images') return <PageLoader key={route + navigationRevision} title="Ouverture de la galerie" description="Les images se préparent…"><ImageGalleryPage onOpenGenerator={showGenerator} /></PageLoader>
+  if (route === 'audios') return <PageLoader key={route + navigationRevision} title="Ouverture du catalogue audio" description="Les pistes et leurs documents se préparent…"><AudioCatalogPage onOpenGenerator={showGenerator}/></PageLoader>
   if (route === 'generator') {
     const user = sessionUser
     if (user?.createFiches === false) return <main className="access-main"><section className="access-card">

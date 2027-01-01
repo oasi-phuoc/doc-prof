@@ -189,6 +189,28 @@ try {
   console.log('Navigation entre les domaines validée')
 
   // La liste ne doit pas ouvrir toutes les banques. Seule la fiche choisie les déclenche.
+  // Connexion lente, puis interruption pendant l'import du module de la page.
+  const attempt = await browser.newPage({viewport:{width:390,height:844}})
+  attempt.on('pageerror', error => errors.push(error.message))
+  await attempt.context().addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url }])
+  await attempt.addInitScript(() => localStorage.setItem('clairfle-fiche-sync', 'test-local'))
+  await attempt.clock.install()
+  const moduleRequest = Promise.withResolvers()
+  await attempt.route('**/SavedFichesPage-*.js', route => moduleRequest.resolve(route), {times:1})
+  await attempt.route('**/__test_api/fiches', route => route.fulfill({json:{fiches:[]}}))
+  const path = url + '/fiches?test=reprise'
+  await attempt.goto(path,{waitUntil:'domcontentloaded'})
+  await attempt.getByRole('status',{name:'Ouverture des fiches'}).waitFor()
+  await attempt.clock.fastForward(13000)
+  await attempt.getByRole('button',{name:'Réessayer'}).waitFor()
+  await (await moduleRequest.promise).abort('failed')
+  await attempt.getByRole('alert').filter({hasText:'Impossible d’afficher cette page'}).waitFor()
+  await attempt.getByRole('button',{name:'Réessayer'}).click()
+  await attempt.locator('.fiches-page').waitFor()
+  assert.equal(attempt.url(),path)
+  await attempt.close()
+  console.log('Reprise de la page après interruption sur mobile validée')
+
   const library = await browser.newPage()
   const traffic = []
   library.on('request', request => traffic.push(request.url()))
