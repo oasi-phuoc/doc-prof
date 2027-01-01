@@ -123,8 +123,12 @@ const firstIndex = {
   'loyersA2':33,
   'a2-l18':34,
   'pauseA2':34,
+  'a2-l19':34,
+  'orientationA2':39,
 }
 const topics = {
+  'orientationA2':/métier|stage|formation|emploi|diplôme|orientation|apprenti|profession|travail|candidature/iu,
+  'a2-l19':/calme|répét|répèt|présent|exposé|entretien|tranquille|bibliothèque|parler|silence|bureau/iu,
   'pauseA2':/pause|parl|parole|calme|concentr|répét|exposé|oral|voix|présentation|silence|phrase|réunion/iu,
   'a2-l18':/trajet|train|tram|bus|marche|vélo|gare|sentier|chemin|téléphérique|voiture|voyage/iu,
   'loyersA2':/loyer|location|logement|appartement|studio|maison|immeuble|chambre|régie|bail|locataire/iu,
