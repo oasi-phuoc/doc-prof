@@ -5,7 +5,7 @@ import { de } from './sejour'
 import { duoPhoto } from './trousse'
 import { talents } from './sorties'
 import { ligne,trou,type Cas } from './Elements'
-import { Relier } from './CentresFiche'
+import { RelierDeux as Relier } from '../../supports/RelierDeux'
 import { illustration } from './SpectaclesFiche'
 
 const feminin=(n:string)=>duoPhoto(n)[1]==='f'

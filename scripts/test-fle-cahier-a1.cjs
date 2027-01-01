@@ -70,13 +70,14 @@ for(const [unit,{n,titres}] of programme){
     const page={...defaultPage(domain),topic:activity.topic,exerciseType:activity.id}
     const menu=selectionFor(domain,page)
     const {items,initial}=fleExerciseChoices(menu)
-    const exercices=items.filter(i=>i.category==='Grammaire'&&i.options?.part==='grammaire')
+    const horsSerie=n<=2 && unit!=='a1-l02'
+    const exercices=(horsSerie?menu.complements:items).filter(i=>i.category==='Grammaire'&&i.options?.part==='grammaire'&&!i.options.context)
     assert.deepEqual(exercices.map(i=>i.label),titres)
     const ids=exercices.map(i=>i.id)
     assert.equal(new Set(ids).size,titres.length)
     for(const ex of exercices){
-      assert.ok(initial.has(ex.id),ex.id)
-      assert.ok(theoryFor(items,ex),ex.id)
+      assert.equal(initial.has(ex.id),!horsSerie,ex.id)
+      assert.ok(theoryFor([...items,...menu.complements],ex),ex.id)
     }
     const fiches=selectedFlePages(domain,page,ids.map(id=>({id})),()=>({}))
     assert.deepEqual(fiches.map(f=>selectionFor(domain,f).current.id),ids)
@@ -98,4 +99,42 @@ test('Les sélections A1 par numéro gardent leur ancien format sans le réaffic
     assert.deepEqual(codes,[...anciens.map((_,i)=>[i+1]),nouveau.options.training.ids],unit)
     assert.ok(fiches.slice(0,16).every(p=>p.fleDossier.training.quantity===3),unit)
   }
+})
+
+test('Chaque sous-thème A1 garde ses supports spécifiques et ne tire aucun complément par défaut',()=>{
+  const {Dossier}=get('fle/dossier/Dossier')
+  const {buildWorksheets}=get('math/generate')
+  const {createElement}=require('react')
+  const {renderToStaticMarkup}=require('react-dom/server')
+  const formes=new Set()
+  let complements=0
+  for(const [unit,{n}] of programme){
+    const activity=fleTypes.find(t=>unitFor(t)===unit)
+    const page={...defaultPage('fle-a1'),topic:activity.topic,exerciseType:activity.id}
+    const menu=selectionFor('fle-a1',page)
+    const {initial,items}=fleExerciseChoices(menu)
+    const all=[...items,...menu.complements]
+    assert.equal(new Set(all.map(i=>i.id)).size,all.length,unit)
+    for(const item of menu.complements){
+      assert.ok(!initial.has(item.id),unit+'/'+item.id)
+      if(item.options.part!=='grammaire')continue
+      const cours=theoryFor(all,item)
+      assert.equal(cours?.section,item.section,item.id)
+      const [config]=selectedFlePages('fle-a1',page,[item],()=>({}))
+      const reopened=selectionFor('fle-a1',JSON.parse(JSON.stringify(config)))
+      assert.equal(reopened.current.id,item.id,unit)
+      assert.ok(fleExerciseChoices(reopened).initial.has(item.id))
+      if(n<=2)continue
+      complements++
+      formes.add(item.options.training.ids[0])
+      const [sheet]=buildWorksheets([config],37)
+      const face=sheet.items[0].flePage.dossier
+      const render=correction=>renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face,correction}))
+      const student=render(false),key=render(true)
+      assert.notEqual(student,key,unit)
+      assert.doesNotMatch(student+key,/undefined|NaN|\[object Object\]/,unit)
+    }
+  }
+  assert.equal(complements,78)
+  assert.deepEqual(formes,new Set([4,6,7,8,11,13,16]))
 })

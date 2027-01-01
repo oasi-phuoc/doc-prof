@@ -2,7 +2,7 @@ import { cap } from '../support'
 import { visage } from '../album'
 import { activite, chute, compte, duoPhoto, imageDe, objets, trajet } from './trousse'
 import { ligne, trou, type Cas } from './Elements'
-import { Relier } from './CentresFiche'
+import { RelierDeux as Relier } from '../../supports/RelierDeux'
 
 function Scene({apres,mode}:{apres?:boolean,mode:number}){
   return <svg className="fgc-scene" viewBox="0 0 168 92" role="img" aria-label="Scène du club">

@@ -34,15 +34,13 @@ const faceOf=page=>generateFle(page,0).items[0].flePage.dossier
 const render=(face,correction=false)=>renderToStaticMarkup(createElement(ContextSheet,{face,correction}))
 const cases=html=>Array.from(html.matchAll(/data-case="([^"]+)"/g),m=>m[1])
 
-test('A1 à B1 · 88 objectifs en contexte et 103 objectifs archivés avec leurs corrigés',()=>{
+test('A1 à B1 · 100 objectifs en contexte et 91 objectifs archivés avec leurs corrigés',()=>{
   const archives={
     'a1-l12':['G065','G066'],viennoiseries:['G067'],patisseries:['G068'],recette:['G069'],
     'a1-l11':['G062'],boissons:['G063'],marche:['G064'],
     'a1-l10':['G056'],cadeaux:['G057'],couleurs:['G058'],accessoires:['G059'],matieres:['G060'],tenue:['G061'],
     'a1-l20':['G100'],musees:['G101'],lieuxCulturels:['G102'],artistes:['G103'],
     'a1-l16':['G086'],billets:['G087'],voiture:['G088'],autocar:['G089'],'a1-l17':['G090'],bagages:['G091'],formalites:['G092'],'a1-l18':['G093'],pension:['G094'],chambre:['G095'],paysages:['G096'],meteo:['G097'],'a1-l19':['G098','G099'],
-    salutations:['G001','G002'],identite:['G003','G004'],nationalites:['G005','G006','G007','G008'],
-    metiers:['G009','G010','G011'],etatCivil:['G014'],
     outilsBureau:['G052','G053'],'a1-l09':['G054'],entreprise:['G055'],
     'a1-l15':['G083'],itineraire:['G084'],lieuxVille:['G085'],
     'a1-l14':['G077','G078'],medicaments:['G079'],soins:['G080'],blessures:['G081'],garde:['G082'],
@@ -109,8 +107,7 @@ test('A1 à B1 · 88 objectifs en contexte et 103 objectifs archivés avec leurs
       }
     }
   }
-  assert.equal(totals['fle-a1']??0,0)
-  assert.deepEqual(totals,{'fle-a2':66,'fle-b1':22})
+  assert.deepEqual(totals,{'fle-a1':12,'fle-a2':66,'fle-b1':22})
   assert.equal(seen.size,155)
   assert.equal(banks.size,191)
   assert.equal(prompts.size,382+Object.values(variantes).flat().length)

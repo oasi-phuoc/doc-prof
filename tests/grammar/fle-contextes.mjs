@@ -59,7 +59,7 @@ try {
   page.setDefaultTimeout(30000)
   await pick('Thématique','Grammaire')
   await generatorButton(page,'Notion').first().click()
-  assert.deepEqual(await page.getByRole('option').allTextContents(),['Tu et vous','Les pronoms sujets'])
+  assert.deepEqual(await page.getByRole('option').allTextContents(),['Tu et vous','Les pronoms sujets','Grammaire en contexte'])
   await page.keyboard.press('Escape')
   const cahier=page.locator('.worksheet-sheet:visible .rcg')
   async function verify(id,count) {
@@ -80,7 +80,7 @@ try {
     assert.deepEqual(await selection(),chosen)
     console.log(id,count,'questions du cahier sur la fiche et son corrigé')
   }
-  await pick('Type d’exercice','Deux rencontres')
+  await pick('Type d’exercice','En plus · Deux rencontres')
   await verify(1001,1)
   await page.getByRole('tab',{name:'Contenu',exact:true}).click()
   const quantity=page.getByRole('spinbutton',{name:'Nombre de questions',exact:true}).first()
@@ -91,11 +91,11 @@ try {
   await click('Valider les changements')
   await page.getByRole('tab',{name:'Exercice',exact:true}).click()
   await pick('Sous-thème',/Les nationalités/)
-  await pick('Type d’exercice','La provenance à choisir')
+  await pick('Type d’exercice','En plus · La provenance à choisir')
   await verify(1016,6)
   assert.equal(await cahier.locator('.rcg-face img').count(),6)
   await pick('Notion','Les adjectifs de nationalité')
-  await pick('Type d’exercice','Origine et nationalité')
+  await pick('Type d’exercice','En plus · Origine et nationalité')
   await verify(1023,3)
   assert.equal(await cahier.locator('.rcg-ligne').count(),6)
   for(const [level,id] of [['A2','G104'],['B1','G170']]) {

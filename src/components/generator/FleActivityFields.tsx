@@ -34,7 +34,8 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
   const { lesson } = activity
   const domain = lesson === 'B1' ? 'fle-b1' : lesson.level === 'A1' ? 'fle-a1' : 'fle-a2'
   const menu = fleMenu(activity,block)
-  const { unit, current:item, items:all, types, groups, sections, units } = menu
+  const { unit, current:item, types, groups, sections, units } = menu
+  const all=[...menu.items,...menu.complements]
   const { linked:selectedActivity, supplement:source, category, section } = item
   const settings = block.fleDossier ?? item.options
   const twists = settings?.fide ? twistsFor(settings.fide) : []
@@ -119,7 +120,7 @@ export function FleActivityFields({ activity, block, update, items = [] }: {
       {sections.map(name=><option key={name} value={name}>{name}</option>)}
     </SelectBox>
     <SelectBox label="Type d’exercice" value={item.id} onChange={id=>change(types.find(o=>o.id === id))}>
-      {types.map(o=><option key={o.id} value={o.id}>{o.label}</option>)}
+      {types.map(o=><option key={o.id} value={o.id}>{menu.complements.includes(o)?'En plus · ':''}{o.label}</option>)}
     </SelectBox>
     {settings?.fide &&
       <SelectBox label="Accompagnement" value={settings.fideSupport ?? 'standard'}

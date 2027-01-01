@@ -1,16 +1,9 @@
+import { RelierDeux as Relier } from '../../supports/RelierDeux'
 import { cap } from '../support'
 import { destination, nom } from './cabinet'
 import { soignant, niveaux } from './centres'
 import { ligne, trou, type Cas } from './Elements'
 
-export function Relier({gauche,droite,correction,inverse}:{gauche:string[],droite:string[],correction:boolean,inverse?:boolean}){
-  return <div className="fgc-relier">
-    {gauche.map((texte,i)=><div key={i} className="fgc-duo">
-      <div><b>{i?'B':'A'}.</b> {texte}　●</div><div>●　<b>{i+1}.</b> {droite[inverse?1-i:i]}</div>
-    </div>)}
-    {correction&&<b className="fd-key">{inverse?'A et 2, B et 1.':'A et 1, B et 2.'}</b>}
-  </div>
-}
 export function Centres({id,texte:[a,b,c,d],correction,inverse}:Cas){
   const reponse=(s:string)=>ligne(correction,s)
   const blanc=(s:string)=>trou(correction,s)

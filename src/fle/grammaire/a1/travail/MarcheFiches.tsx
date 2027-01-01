@@ -1,6 +1,6 @@
 import {cap,vowel} from '../support'
 import {ligne,trou,type Cas} from '../cahier/Elements'
-import {Relier} from '../cahier/CentresFiche'
+import { RelierDeux as Relier } from '../../supports/RelierDeux'
 import {RelierAchats} from './RelierAchats'
 import {de,imagePlat,part,quantite,sansViande} from './assiette'
 import {ajoute,commande} from './service'

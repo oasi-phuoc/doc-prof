@@ -3,7 +3,7 @@ import { nom } from './cabinet'
 import { depart } from './route'
 import { vol, arrivee, paysDe, provenance } from './avion'
 import { ligne, trou, type Cas } from './Elements'
-import { Relier } from './CentresFiche'
+import { RelierDeux as Relier } from '../../supports/RelierDeux'
 import lexique from '../../../dossier/banques.json'
 
 const final=(ville:string)=>'à '+ville+', '+arrivee(paysDe(ville))

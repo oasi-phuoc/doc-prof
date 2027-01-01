@@ -1,7 +1,7 @@
 import { cap } from '../support'
 import { actions, obligations, personnel, quel } from './pharmacie'
 import { ligne, trou, type Cas } from './Elements'
-import { Relier } from './CentresFiche'
+import { RelierDeux as Relier } from '../../supports/RelierDeux'
 
 function Produit({mot,teinte='#25766f'}:{mot:string,teinte?:string}){
   const piece=mot.replace(/s$/,'')

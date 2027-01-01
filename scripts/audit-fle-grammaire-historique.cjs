@@ -35,8 +35,6 @@ const replacedContexts={
     'a1-l10':['G056'],cadeaux:['G057'],couleurs:['G058'],accessoires:['G059'],matieres:['G060'],tenue:['G061'],
     'a1-l20':['G100'],musees:['G101'],lieuxCulturels:['G102'],artistes:['G103'],
     'a1-l16':['G086'],billets:['G087'],voiture:['G088'],autocar:['G089'],'a1-l17':['G090'],bagages:['G091'],formalites:['G092'],'a1-l18':['G093'],pension:['G094'],chambre:['G095'],paysages:['G096'],meteo:['G097'],'a1-l19':['G098','G099'],
-    salutations:['G001','G002'],identite:['G003','G004'],nationalites:['G005','G006','G007','G008'],
-    metiers:['G009','G010','G011'],etatCivil:['G014'],
     outilsBureau:['G052','G053'],'a1-l09':['G054'],entreprise:['G055'],
     'a1-l15':['G083'],itineraire:['G084'],lieuxVille:['G085'],
     'a1-l14':['G077','G078'],medicaments:['G079'],soins:['G080'],blessures:['G081'],garde:['G082'],
@@ -139,7 +137,7 @@ function review(item,unit,topic,objectives) {
     if(d.possessive) {
       const mode=d.possessive
       const n=mode==='texte'?storyTitles.length:possessivePractice(mode,d).pool.values.length
-      return note('determinants/'+mode,label,formats[mode][1],n,section)
+      return note('determinants/'+(d.cahierA1?'cahier/':'')+mode,label,formats[mode][1],n,section)
     }
     if(d.pronoun) return note('pronoms/'+d.pronoun,label,pronounModes[d.pronoun][1],
       pronounPractice(d.pronoun).pool.values.length,section)
@@ -234,8 +232,7 @@ for (const {id:topic,domain} of fleTopics) {
       const saved=selectionFor(domain,config).current
       assert.equal(saved.options?.context,archived,unit)
       const details=review(saved,unit,topic,objectives)
-      const next=archived==='G066'?'grammaire-534':archived==='G053'?'grammaire-413':archived==='G042'?'grammaire-313':archived==='G035'?'grammaire-251':archived==='G032'?'grammaire-232':archived==='G031'?'grammaire-223':archived==='G025'?'grammaire-173':['G001','G002','G003','G004','G005','G006','G007','G008','G009','G010','G011','G013','G014'].includes(archived)
-        ? 'grammaire-'+({G001:1001,G002:1007,G003:1010,G004:1014,G005:1016,G006:1019,G007:1021,G008:1023,G009:1024,G010:1027,G011:1029,G013:1061,G014:1052})[archived]
+      const next=archived==='G066'?'grammaire-534':archived==='G053'?'grammaire-413':archived==='G042'?'grammaire-313':archived==='G035'?'grammaire-251':archived==='G032'?'grammaire-232':archived==='G031'?'grammaire-223':archived==='G025'?'grammaire-173' :archived==='G013'?'grammaire'
         :unit==='a1-l02'?'possessif-choix':'grammaire-'+(Object.keys(ateliers(unit)??{})[0]??4)
       assert.ok(entries.some(e=>e.id===next),unit)
       rows.push([domain.slice(-2).toUpperCase(),topic,unit,title,saved.section,'contexte-'+archived,details[1],'Archive','','',
@@ -296,17 +293,6 @@ for (const {id:topic,domain} of fleTopics) {
           ...note('archive/'+id,notion.title,'Pour une nouvelle fiche, choisir « '+rule+' ».','','Fiche enregistrée','Remplacer','theorie')])
       }
     }
-    if(native && ['identite','nationalites','metiers','salutations','etatCivil','parente'].includes(unit)){
-      const actuels=new Set(entries.map(e=>e.id))
-      for(const ancien of menu.archives){
-        if(actuels.has(ancien.id)||ancien.options?.context||!ancien.options)continue
-        const details=review(ancien,unit,topic,objectives)
-        const renvoi=entries.find(e=>e.section===ancien.section && e.options.part===ancien.options.part) ??
-          entries.find(e=>e.options.part===ancien.options.part)
-        rows.push([...path,ancien.section,ancien.id,ancien.label,'Archive','','',
-          ...details.slice(0,3),'Fiche enregistrée','Conserver','Le tirage et les champs de la fiche antérieure restent lisibles.',renvoi.id])
-      }
-    }
     if(native && unit==='parente'){
       // Le bouton « grammaire » concerne désormais les prépositions. Retrouver
       // le contenu d’origine via les options du dossier, sans utiliser cet id.
@@ -319,17 +305,18 @@ for (const {id:topic,domain} of fleTopics) {
         const label=mode?pronounModes[mode][0]:saved.label
         const details=review({...saved,label},unit,topic,objectives)
         rows.push([...path,saved.label,'archive-pronoms/'+(mode||'theorie'),label,'Archive','','',
-          ...details.slice(0,3),'Fiche enregistrée','Conserver',details[5],mode?'grammaire-1064':'theorie-cahier'])
+          ...details.slice(0,3),'Fiche enregistrée','Conserver',details[5],mode?'grammaire':'theorie'])
       }
     }
     // Plusieurs exercices partagent l’activité de leur page de théorie.
     // Seule l’entrée de la règle est une référence. En B1, le point de
     // grammaire présente aussi les exercices sur la même fiche.
-    const theories=entries.filter(e=>e.options?.part==='theorie' ||
+    const all=[...entries,...menu.complements]
+    const theories=all.filter(e=>e.options?.part==='theorie' ||
       !e.options && (e.type.page==='theory'||e.id.endsWith('-theorie')) ||
       e.type.part==='point' && !e.options?.context)
-    for(const e of entries){
-      const location=[...path,e.section,e.id,e.label,items.includes(e)?initial.has(e.id)?'Dossier par défaut':'Dossier au choix':'Éditeur individuel']
+    for(const e of all){
+      const location=[...path,e.section,e.id,e.label,menu.complements.includes(e)?'Complément au choix':items.includes(e)?initial.has(e.id)?'Dossier par défaut':'Dossier au choix':'Éditeur individuel']
       const same=theories.filter(t=>t.section===e.section)
       const refs=(same.length?same:theories).map(t=>t.id)
       const links=[refs.join(' · '),liveWords.slice(0,5).join(' · ')]
@@ -552,7 +539,7 @@ for(const unit of ['nationalites','metiers','a1-l02','parente','etatCivil']){
 assert.equal(usedCases.size,8050+250)
 const visible=rows.filter(r=>!['Archive','Ressource','Série courte','Source associée'].includes(r[7]))
 assert.equal(new Set(visible.map(r=>[r[1],r[2],r[5]].join('/'))).size,visible.length)
-assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,88)
+assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,100)
 assert.equal(new Set(rows.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,191)
 assert.ok(rows.every(r=>r.length===17 && r.every(v=>v!=null) && r[15]),'Une décision est incomplète.')
 const table=[['Niveau','Leçon','Unité','Sous-thème','Notion du menu','Accès','Titre','Sélecteur','Théories associées','Extrait du lexique actif','Référence commune','Objectif ou règle','Cas de la source','Étape ou consigne','Décision éditoriale','Motif de relecture','Renvoi'],...rows]

@@ -36,8 +36,7 @@ for (const [unit,lessons] of Object.entries(expected)) test('A1.2 · '+unit+' ·
   const topic = 'fle-a1-l02'
   const activity = fleTypes.find(t=>t.topic===topic && unitFor(t)===unit)
   const block = {...defaultPage('fle-a1'),topic,exerciseType:activity.id}
-  const active = selectionFor('fle-a1',block)
-  const menu = {...active,items:[...active.items.filter(i=>i.category!=='Grammaire'),...active.archives]}
+  const menu = selectionFor('fle-a1',block)
   const { items, initial } = fleExerciseChoices(menu)
   const theories = items.filter(item=>item.options?.part==='theorie')
   const generate = picks=>selectedFlePages('fle-a1',block,picks,()=>({}))
@@ -366,8 +365,6 @@ for(const [unit,lessons] of Object.entries(expected)) {
 
   test('A1.2 · '+unit+' · une banque et un corrigé par notion',()=>{
     const {familyGrammarBanks}=get('fle/grammaire/famille')
-    // Exercer la réouverture des anciens formats avec les notions de leur version.
-    const items=unit==='a1-l02'?menu.items:[...menu.items.filter(i=>i.category!=='Grammaire'),...menu.archives]
     const exercises=items.filter(i=>i.options?.grammarNotion)
     const formats=exercises.filter(i=>i.options.training)
     if(unit==='a1-l02') {
@@ -411,11 +408,8 @@ for(const [unit,lessons] of Object.entries(expected)) {
         if(mode==='classer')assert.ok(new Set(rows.flatMap(r=>r.columns)).size>=50)
         if(mode==='choix'){
           assert.deepEqual(rows[0].choices,['mon','ma','mes'])
-          assert.match(rows[0].prompt,/^(Je |J’)/)
-          assert.equal(rows[0].answer,'mon')
-          const archive=possessivePractice(mode,{...face.options,cahierA1:undefined}).select()
-          assert.equal(archive[0].prompt,'Sur la photo, on voit … mère.')
-          assert.equal(archive[0].answer,'ma')
+          assert.equal(rows[0].prompt,'Sur la photo, on voit … mère.')
+          assert.equal(rows[0].answer,'ma')
         }
         const last=rows.length-1
         assert.equal(bank.select({key:bank.pool.key,ids:[last]})[0],rows[last])
@@ -423,7 +417,7 @@ for(const [unit,lessons] of Object.entries(expected)) {
           assert.ok(r.prompt && r.answer && !/filss|undefined/.test(JSON.stringify(r)),mode)
           if(r.image)assert.ok(existsSync(root+'/public'+r.image),r.image)
           if(mode==='choix'){
-            assert.equal(new Set(r.choices).size,/^(Nous|Vous|Ils|Elles) /.test(r.prompt)?2:3)
+            assert.equal(new Set(r.choices).size,3)
             assert.ok(r.choices.includes(r.answer))
           }
         }
@@ -543,7 +537,7 @@ for(const [unit,lessons] of Object.entries(expected)) {
       const pages=generate(formats)
       for(const page of pages)page.fleDossier.grammarNotion=notion
       const saved=selectionFor('fle-a1',pages[0])
-      assert.equal(theoryFor(saved.archives,saved.current).options.step.notion,notion)
+      assert.equal(theoryFor(saved.items,saved.current).options.step.notion,notion)
       for(const f of faces(pages)) {
         assert.ok(stepTitle(f).startsWith(title))
         for(const key of [false,true])assert.doesNotMatch(render(f,key),/undefined|NaN|\[object Object\]/)

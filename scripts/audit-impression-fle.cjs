@@ -49,9 +49,9 @@ const monochrome = process.argv.includes('--monochrome')
 if (temoin) assert.ok(grammarOnly && pdf, 'Utiliser --temoins avec --situations et --pdf.')
 if (monochrome || destination) assert.ok(pdf, 'Ajouter --pdf pour imprimer les épreuves.')
 const epreuves = new Map([
-  ['a1-l01',[['salutations','grammaire-1006'],['identite','grammaire-1012'],
-    ['nationalites','grammaire-1018'],['nationalites','grammaire-1023'],['metiers','grammaire-1029']]],
-  ['a1-l02',[['a1-l02','possessif-classer'],['etatCivil','grammaire-1054'],['parente','grammaire-1070']]],
+  ['a1-l01',[['salutations','fle-a1-l01-salutations-completer'],['identite','grammaire-4'],
+    ['nationalites','origine-pays'],['nationalites','origine-portrait'],['metiers','accord-image']]],
+  ['a1-l02',[['a1-l02','possessif-classer'],['etatCivil','famille-calendrier'],['parente','famille-observer']]],
   ['a1-l10',[['couleurs','grammaire-461'],['tenue','grammaire-491']]],
   ['a1-l11',[['boissons','grammaire-511']]],
   ['a1-l12',[['recette','grammaire-561']]],
@@ -78,18 +78,22 @@ function* grammarExercises(lesson) {
     for (const [unit] of unitTitles(topic)) {
       if (!couverture(unit)) continue
       const page={...base,exerciseType:types.find(t=>unitFor(t)===unit).id}
-      const picks=selectionFor(domain,page).items.filter(i=>i.category==='Grammaire')
+      const menu=selectionFor(domain,page)
+      const picks=[...menu.items,...menu.complements].filter(i=>i.category==='Grammaire')
       for(const {id,options} of picks){
         const code=options?.training?.ids?.[0]
         if(!code && !options?.possessive && !pdf)continue
         const max=code ? grammarRange(unit,code).max : 1
-        const essais=pdf ? [[undefined,25]] : !code ? [[undefined,50]] : [[1,0],[undefined,50],[max,50],[max,25]]
+        const essais=pdf ? [[undefined,undefined]] : !code ? [[undefined,50]] : [[1,0],[undefined,50],[max,50],[max,25]]
         for(const [quantity,questionPaddingPx] of essais) {
-          const [config]=selectedFlePages(domain,page,[{id,quantity}],()=>({}))
-          const fleDossier={...config.fleDossier,draw:seed}
-          if(quantity)assert.equal(fleDossier.training.quantity,quantity)
+          const configs=selectedFlePages(domain,page,[{id,quantity}],()=>({}))
+          assert.ok(configs.length,unit+'/'+id)
+          for(const {fleDossier} of configs) {
+            if(fleDossier)fleDossier.draw=seed
+            if(quantity)assert.equal(fleDossier.training.quantity,quantity)
+          }
           const support=[unit,id,quantity ?? 'initial',questionPaddingPx].join('/')
-          yield [support,[{...config,questionPaddingPx,fleDossier}]]
+          yield [support,configs.map(config=>({...config,questionPaddingPx}))]
         }
       }
     }
@@ -241,7 +245,7 @@ function* sheets(lesson) {
             src.startsWith(root + path.sep) ? 'src="/' + path.relative(root,src).split(path.sep).join('/') + '"' : attr)
         const media = candidate.items.flatMap(item => item.grammar?.unit?.imageSupports ?? [])
           .map(currentGrammarImageSupport).map(({ id, src }) => [id, src])
-        return { id: [lesson.id, name, pageNumber, offset, mode].join('/'), html, media }
+        return { id: [lesson.id, name, pageNumber, offset, mode].join('/'), html, media, padding:candidate.questionPaddingPx }
       })
       yield {page,faces}
     }
@@ -299,8 +303,9 @@ async function inspect(group) {
       if (article.dataset.greeting === 'ordre') {
         const list = article.querySelector('.gs-order')
         const intro = article.querySelector('.fle-instruction')
-        if (!list || !intro || parseFloat(getComputedStyle(intro).paddingBottom) !== 22 ||
-            parseFloat(getComputedStyle(list).rowGap) !== 22) fail('Espacement des phrases à ordonner')
+        const space=group[index].padding ?? 22
+        if (!list || !intro || parseFloat(getComputedStyle(intro).paddingBottom) !== space ||
+            parseFloat(getComputedStyle(list).rowGap) !== space) fail('Espacement des phrases à ordonner')
         if (list && [...list.querySelectorAll('.phrase-bubble')].some(t => /^[,;:.!?…]+$/.test(t.textContent.trim())))
           fail('Ponctuation séparée de son mot')
       }

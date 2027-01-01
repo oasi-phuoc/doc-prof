@@ -1,7 +1,7 @@
 import { cap } from '../support'
 import { montrer, oeuvre, photoCulture } from './spectacles'
 import { ligne,trou,type Cas } from './Elements'
-import { Relier } from './CentresFiche'
+import { RelierDeux as Relier } from '../../supports/RelierDeux'
 
 export function illustration(n:string,taille='fgc-objet'){
   return <img className={taille} src={photoCulture(n)} alt={n}/>

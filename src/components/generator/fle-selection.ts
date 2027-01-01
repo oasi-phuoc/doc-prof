@@ -119,6 +119,11 @@ export function fleExerciseChoices(menu:FleMenu) {
     if (theory) initial.add(theory.id)
     initial.add(current.id)
   }
+  if(menu.complements.includes(current)){
+    const theory=theoryFor([...items,...menu.complements],current)
+    if(theory)initial.add(theory.id)
+    initial.add(current.id)
+  }
   return {items,objectives,vocabulary,review,initial}
 }
 
@@ -130,9 +135,9 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
   const menu = selectionFor(domain,block)
   if (!menu) return
   const base = defaultPage(domain)
-  // Une sélection sauvegardée peut encore contenir un format retiré.
-  // En cas de clé commune, la version active garde la priorité.
-  const byId = new Map([...menu.archives,...menu.items].map(item=>[item.id,item]))
+  const byId = new Map([...menu.items,...menu.complements].map(item=>[item.id,item]))
+  // Une variante enregistrée sans entrée distincte conserve sa banque.
+  if (menu.current.options?.cahierA1) byId.set(menu.current.id,menu.current)
   // Certaines sélections historiques ne contiennent que la clé et la quantité.
   // Résoudre ces clés à l’import, sans les réintroduire dans le menu du cahier.
   if (domain==='fle-a1' && ateliers(menu.unit)) {

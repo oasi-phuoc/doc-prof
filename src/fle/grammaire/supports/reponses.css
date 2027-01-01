@@ -1,0 +1,12 @@
+.rcg .rcg-carte { padding:2mm 3mm; border:1px solid var(--fle-ink); border-radius:2mm; overflow-wrap:anywhere; }
+.rcg .rcg-carte b { display:block; }
+.rcg .rcg-ligne,.rcg .rcg-trait { border-bottom:1.4px solid var(--fle-ink); min-height:1.35em; }
+.rcg .rcg-ligne { margin-top:1.2mm; min-height:var(--fle-writing-space,10mm); }
+.rcg .rcg-trait { display:inline-block; min-width:3.6em; vertical-align:baseline; text-align:center; }
+.rcg .rcg-trait:empty::before { content:'\00a0'; }
+.rcg .rcg-large { min-width:9em; }
+.rcg .rcg-choix > span { white-space:nowrap; }
+.rcg .rcg-choix { word-spacing:.14em; line-height:1.75; }
+.rcg .rcg-relier { display:grid; gap:3mm; }
+.rcg .rcg-relier > div { display:grid; grid-template-columns:42% 2mm 1fr 2mm 36%; align-items:center; gap:2mm; }
+.rcg .rcg-relier i { background:var(--fle-ink); height:2mm; border-radius:50%; }

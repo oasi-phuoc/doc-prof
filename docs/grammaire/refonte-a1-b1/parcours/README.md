@@ -1,6 +1,8 @@
 # Grammaire FLE · Cahier des charges de la refonte par sous-thème
 
-**FLE A1 · Les 405 exercices sont disponibles.** Dans « Composer la fiche », choisissez la leçon, le sous-thème, puis « Grammaire ». Les anciennes fiches enregistrées gardent l’accès à leurs banques. Les propositions A2 et B1 restent décrites séparément.
+**A1.1 et A1.2** gardent les exercices et les fiches de théorie d’origine. Pour ajouter une variante, ouvrez **Composer la fiche → Grammaire → Exercices complémentaires**. Dans l’éditeur individuel, cherchez **En plus** sous la notion correspondante. Les compléments sont décochés sur une nouvelle fiche.
+
+**A1.3 à A1.24** suivent les 335 exercices des 79 rubriques du cahier. Les 78 sous-thèmes du générateur proposent chacun un exercice supplémentaire choisi en fonction de la notion. La rubrique « La fête » est rattachée aux invitations. Les fiches enregistrées conservent leur banque et leur corrigé.
 
 [Suivi de la refonte et inventaire des cartes](Suivi-refonte.xlsx) · [Cahier imprimable](Cahier-refonte.pdf) · [Sources et références historiques](../README.md)
 
@@ -97,14 +99,13 @@ Appliquer la [charte d’impression](../../impression-fle.md#charte-commune-des-
 - Si la page est pleine, reporter le groupe entier sur la suivante. Ni disparition de questions ni coupure entre support et réponse. Répéter l’indice indispensable à une page de suite. Respecter les sauts manuels et leur annulation. Même ordre et même identité de question sur l’élève et le corrigé.
 - « Composer la fiche » affiche les choix d’activités. Dans « Contenu », quantité, sélection, ordre, aperçu des dix premières questions et « Afficher plus ». Le crayon ouvre le panneau de droite. Modifier une question, ses choix et son corrigé, annuler, enregistrer, rouvrir puis régénérer l’exercice seul. Vérifier que les autres exercices restent identiques.
 
-## 7. Remplacer les anciens exercices sans doublons
+## 7. Conserver les exercices pertinents et compléter le parcours
 
-**Cible de publication.** Chaque ancien exercice de grammaire est retiré des nouveaux tirages et des sélecteurs dès que son parcours de remplacement est validé. Les banques donnent des matériaux à relire. Leur ancien statut « Conserver » ne reconduit aucun accès automatiquement. Une activité adaptée peut garder son composant, ses médias et ses cas corrects. Retirer toute seconde entrée donnant les mêmes consignes et la même banque.
+**La notion et le vocabulaire du sous-thème guident le choix des exercices.** Utiliser les sept sous-thèmes A1.1 et A1.2 comme références et préserver leurs sélections initiales. Pour chaque nouveau support, vérifier si une tâche existante convient déjà. Si elle couvre le même objectif et le même geste, conserver une seule entrée. Si elle apporte une activité distincte, lui donner un titre explicite et sa propre banque.
 
-1. Comparer le sous-thème actif à [l’inventaire des accès](../Acces-grammaire.csv). Affecter à chaque entrée son remplaçant, son regroupement ou son retrait motivé. Contrôler dossier par défaut, dossier au choix, éditeur individuel, Grammaire en contexte et compléments. Relier la bibliothèque B1 à la bonne leçon.
-2. Tester le nouveau parcours isolément. Une ancienne référence garde sa signification pour la lecture d’une recette enregistrée. Lorsqu’elle est inutilisable, indiquer clairement la nécessité de recréer la fiche. Ne jamais remplacer silencieusement une question enregistrée par un autre contenu.
-3. Basculer le menu et le générateur dans le même lot. Retirer du parcours actif tout appel aux ensembles génériques non retenus, y compris les entrées de repli, les assemblages automatiques et les anciennes présélections. Ne supprimer une ressource partagée qu’après vérification de ses autres usages.
-4. Relever une seconde fois les accès et comparer. Pour chaque ancienne entrée, démontrer sa disparition du menu ou son remplacement identifié. Aucun doublon entre choix individuel et dossier complet. Renseigner la preuve, le résultat et le commit dans le suivi.
+1. Relever le menu d’origine avec [l’inventaire des accès](../Acces-grammaire.csv). Vérifier le lien entre la consigne, le support et la théorie. Pour les invitations, une réponse à corriger appartient à « Accepter ou refuser ».
+2. Réutiliser les [composants de mise en page](../../../../src/fle/grammaire/supports) qui conviennent à la tâche. Un arbre, un cadran ou une carte de prix garde sa présentation spécifique. Garder les exercices complémentaires facultatifs et distinguer leurs identifiants des séries principales.
+3. Contrôler la fiche élève et le corrigé après choix des questions, changement de quantité, impression et réouverture. Maintenir le lien entre chaque ancienne référence et sa banque de données, y compris pour les exercices retirés.
 
 **Points d’intégration.** [Menu](../../../../src/fle/activity-menu.ts) et [composition](../../../../src/components/generator/fle-selection.ts) · [mots et sous-thèmes](../../../../src/fle/dossier/parcours.ts) · [théories](../../../../src/fle/theorie/index.ts) · [banques](../../../../src/fle/grammaire/banks.ts) · [rendu et correction](../../../../src/fle/dossier/Dossier.tsx) · [édition](../../../../src/fle/dossier/Reglages.tsx) · [espacements](../../../../src/fle/layout.ts) · [pagination](../../../../src/fle/pagination.ts). Respecter les identifiants techniques, notamment `fle-a1-l21` pour A1.3 et `fle-a1-l03` pour A1.5.
 

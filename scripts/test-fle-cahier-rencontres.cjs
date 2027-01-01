@@ -28,7 +28,8 @@ for(const [unit,first,last,n] of [
   const block={...defaultPage(domain),topic:activity.topic,exerciseType:activity.id}
   const menu=selectionFor(domain,block)
   const {items,initial}=fleExerciseChoices(menu)
-  const grammar=items.filter(i=>i.category==='Grammaire')
+  const grammar=unit==='a1-l02'?items.filter(i=>i.category==='Grammaire'):
+    [...(menu.complements.some(i=>i.options.part==='theorie')?[]:items.filter(i=>i.options?.part==='theorie')),...menu.complements]
   const exercises=grammar.filter(i=>i.options?.part==='grammaire')
   const generate=picks=>selectedFlePages(domain,block,picks,()=>({}))
   const render=(face,correction=false)=>renderToStaticMarkup(createElement(Dossier,{lesson,face,correction}))
@@ -36,8 +37,8 @@ for(const [unit,first,last,n] of [
     assert.deepEqual(exercises.map(i=>i.label),titres.slice(first-1,last))
     assert.equal(grammar.length,exercises.length+n)
     for(const exercise of exercises){
-      assert.ok(initial.has(exercise.id),exercise.id)
-      assert.equal(theoryFor(items,exercise)?.section,exercise.section,exercise.id)
+      assert.equal(initial.has(exercise.id),unit==='a1-l02',exercise.id)
+      assert.equal(theoryFor([...items,...menu.complements],exercise)?.section,exercise.section,exercise.id)
     }
     for(const picks of [grammar,[...grammar].reverse()]){
       const pages=generate(picks)
@@ -51,7 +52,7 @@ for(const [unit,first,last,n] of [
       }
     }
   })
-  for(const {id,options} of exercises)test(unit+' · '+id+' · lecture, quantité, corrigé et modification',()=>{
+  for(const {id,options} of [...exercises,...(unit==='a1-l02'?menu.complements:[])])test(unit+' · '+id+' · lecture, quantité, corrigé et modification',()=>{
     const [page]=generate([{id}])
     const [face]=faces([page])
     const code=face.session?.tasks[0].id
@@ -108,8 +109,7 @@ test('Une sélection enregistrée mêlant deux anciens formats et un exercice ac
   const page=saved({...pages[0],fleDossier:d})
   const current=selectionFor(domain,page)
   assert.equal(current.current.id,'grammaire-1')
-  assert.deepEqual(current.current.options,page.fleDossier)
-  assert.ok(!fleExerciseChoices(current).items.some(item=>item.id==='grammaire-1'))
+  assert.ok(fleExerciseChoices(current).items.some(item=>item.id==='grammaire-1'))
   const [personnalisee]=faces([page])
   const html=correction=>renderToStaticMarkup(createElement(Dossier,{lesson:anchor.lesson,face:personnalisee,correction}))
   assert.match(html(false),/Comment vous appelez-vous/)
@@ -127,7 +127,7 @@ test('État civil · les accords et les couples restent cohérents avec les port
 })
 
 test('Les correspondances de deux éléments ne se résolvent pas systématiquement en croix',()=>{
-  const {Relier}=get('fle/grammaire/a1/rencontres/Supports')
+  const {Relier}=get('fle/grammaire/supports/Reponses')
   const keys=new Set()
   for(let i=0;i<12;i++){
     const html=renderToStaticMarkup(createElement(Relier,{paires:[['A','a'],['B','b']],afficher:true,tirage:1003*17+i*3917}))
@@ -136,13 +136,23 @@ test('Les correspondances de deux éléments ne se résolvent pas systématiquem
   assert.deepEqual(keys,new Set(['1','2']))
 })
 
+const references={
+  'salutations':'fle-a1-l01-salutations-politesse fle-a1-l01-salutations-observer fle-a1-l01-salutations-relier fle-a1-l01-salutations-ordre fle-a1-l01-salutations-completer fle-a1-l01-salutations-pronom fle-a1-l01-salutations-sujets fle-a1-l01-salutations-choisirSujet fle-a1-l01-salutations-ecrireSujet fle-a1-l01-salutations-remplacerSujet contexte-G001 contexte-G002',
+  'identite':'theorie grammaire grammaire-2 grammaire-4 grammaire-1 grammaire-3 grammaire-7 contexte-G003 contexte-G004',
+  'nationalites':'map origine-choix origine-trou origine-pays origine-portrait fle-a1-l01-1-theory conjugaison etre-trou etre-images etre-phrase theorie accord-tableau accord-choix accord-fin accord-genre accord-image accord-portrait accord-ordre contexte-G005 contexte-G006 contexte-G007 contexte-G008',
+  'metiers':'fle-a1-l01-2-theory conjugaison avoir-trou avoir-images avoir-phrase fle-a1-l01-2-verbs theorie accord-articles accord-tableau accord-genre accord-nombre accord-choix accord-fin accord-image accord-portrait accord-ordre contexte-G009 contexte-G010 contexte-G011',
+  'a1-l02':'theorie grammaire possessif-choix possessif-indices possessif-images possessif-relier possessif-classer possessif-pluriel possessif-singulier possessif-personne possessif-remplacer possessif-proprietaire possessif-erreurs possessif-voyelle possessif-texte possessif-tableau possessif-intrus possessif-genre possessif-repondre possessif-demander possessif-possession grammaire-6',
+  'etatCivil':'theorie-ton theorie-son theorie theorie-temps theorie-feminin theorie-pluriel grammaire-ton grammaire-son grammaire famille-repere famille-calendrier famille-duree famille-chronologie famille-reformuler famille-raconter grammaire-feminin grammaire-pluriel grammaire-1 grammaire-2 grammaire-3 grammaire-4 grammaire-5 grammaire-6 grammaire-7 grammaire-8 grammaire-9 grammaire-10 grammaire-11 grammaire-12 grammaire-13 grammaire-14 grammaire-15 grammaire-16 contexte-G014',
+  'parente':'theorie theorie-lien theorie-presentation famille-observer famille-comparerDeux famille-choix grammaire famille-seul famille-relier famille-classer famille-comparer famille-intrus famille-doubles famille-carte famille-corriger famille-ordre famille-inverse famille-construire famille-demander famille-presenter grammaire-lien grammaire-presentation grammaire-10 grammaire-11 grammaire-15 grammaire-16',
+}
 test('Les anciennes fiches et leur copie libre retrouvent leurs entrées après export et import',()=>{
   const {buildFicheRecipe,parseFicheRecipe}=get('fiches/recipe')
   for (const unit of ['salutations','identite','nationalites','metiers','a1-l02','etatCivil','parente']){
     const activity=fleTypes.find(t=>unitFor(t)===unit)
     const source={...defaultPage(domain),topic:activity.topic,exerciseType:activity.id}
-    const {archives}=selectionFor(domain,source)
-    assert.ok(archives.length>0)
+    const archives=selectionFor(domain,source).items.filter(i=>i.category==='Grammaire')
+    assert.deepEqual(archives.map(i=>i.id),references[unit].split(' '))
+    assert.ok(archives.every(i=>!i.options?.cahierA1))
     const pages=selectedFlePages(domain,source,archives,()=>({}))
     // Les identifiants de la famille n’ont pas changé. Une fiche historique
     // ne possède pas le marqueur de la nouvelle banque.
@@ -172,10 +182,9 @@ test('Composer à partir de la fiche conserve les questions choisies et les corr
   const {buildFicheRecipe,parseFicheRecipe}=get('fiches/recipe')
   const activity=fleTypes.find(t=>unitFor(t)==='a1-l02')
   const block={...defaultPage(domain),topic:activity.topic,exerciseType:activity.id}
-  const pick={id:'possessif-choix'}
   for(const historique of [true,false]){
+    const pick={id:historique?'possessif-choix':'cahier-possessif-choix'}
     const [source]=selectedFlePages(domain,block,[pick],()=>({}))
-    if(historique)delete source.fleDossier.cahierA1
     const [face]=faces([source])
     const pool=practicePool(activity.lesson,face)
     const ids=[4,0,2]

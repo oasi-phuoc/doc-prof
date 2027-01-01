@@ -23,6 +23,7 @@
 .fle-pick-columns h3 span { font-size:.84em; color:var(--purple); border-radius:20px; padding:2px 9px; background:var(--lavender); }
 .fle-pick-columns :is(.fle-pick-group,.fle-pick-counts,p) { padding:10px 12px; border-bottom:1px solid #eeedf3; }
 .fle-pick-group > div { display:flex; align-items:center; justify-content:space-between; gap:4px; margin-bottom:4px; }
+.fle-pick-group summary { cursor:pointer; font-weight:650; }
 .fle-pick-group button { font-size:.85em; }
 .fle-pick-columns strong { font-size:.92em; color:#504967; }
 .fle-pick-columns label { display:flex; align-items:flex-start; gap:9px; padding:8px 6px; font-size:.94em; border-radius:7px; scroll-margin-top:60px; }

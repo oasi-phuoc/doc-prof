@@ -1,7 +1,7 @@
 import { nom } from './cabinet'
 import { questions, titres } from './train'
 import { ligne, trou, type Cas } from './Elements'
-import { Relier } from './CentresFiche'
+import { RelierDeux as Relier } from '../../supports/RelierDeux'
 
 const nombre=['zéro','un','deux','trois','quatre','cinq','six']
 const permutation=(i:number,inverse?:boolean)=>inverse?(i+2)%3:(i+1)%3

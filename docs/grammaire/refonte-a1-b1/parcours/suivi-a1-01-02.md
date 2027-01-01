@@ -2,11 +2,13 @@
 
 [Attendus](a1-01-02.md) · [Accès relevés](../Acces-grammaire.csv)
 
-## Exercices du cahier activés
+## Parcours de référence
 
-Les sept menus suivent les tableaux du [cahier A1](../../cahier-a1/Cahier-FLE-A1.pdf). Le dossier « Faire connaissance » propose 9 exercices de salutations, 6 d’identité, 8 de nationalités et 7 de métiers. Le dossier « Parler de sa famille » propose 21 exercices sur les déterminants, 9 sur la situation familiale et 10 sur la famille élargie. Les lectures d’arbre restent disponibles en vocabulaire.
+Les sept sous-thèmes retrouvent leurs 144 entrées de grammaire dans l’ordre d’origine, théories comprises. Les deux lectures de l’arbre restent avant la théorie. Les indicateurs temporels et les prépositions ont leurs propres exercices. Les pronoms possessifs retirés restent accessibles dans les anciennes fiches.
 
-Les exercices retirés restent consultables quand on rouvre une fiche enregistrée. Le test `node --test scripts/test-fle-cahier-rencontres.cjs` vérifie les intitulés, l’ordre, les quantités, les sélections conservées et l’édition. Le contrôle avec le tirage de départ couvre 220 faces A4, corrigés inclus.
+Parmi les 70 modèles du [cahier A1](../../cahier-a1/Cahier-FLE-A1.pdf), 21 reprennent les titres de la série sur les déterminants possessifs. Le menu garde les entrées originales. Six variantes de cette série ont leur propre accès, dont les portraits et les questions à poser à un ami. Les 49 exercices des six autres sous-thèmes et deux fiches de théorie supplémentaires apparaissent aussi dans **Exercices complémentaires**. Ces 57 accès restent facultatifs.
+
+Le test `node --test scripts/test-fle-cahier-rencontres.cjs` vérifie les clés d’origine, les nouveaux supports, la réouverture après export et la conservation des questions personnalisées. Le test `scripts/test-fle-cahier-a1.cjs` contrôle aussi les liens entre les 405 modèles du cahier et les exercices proposés.
 
 ## Comparaison avec l’ancien catalogue
 

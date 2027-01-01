@@ -1,6 +1,6 @@
 # Suivi des banques de compétences FLE
 
-**Grammaire FLE · Nouvelle refonte** — [Cahier des charges et progression par sous-thème](../grammaire/refonte-a1-b1/parcours/README.md). Les sept fiches de la description et du temps sont prioritaires. Les décisions de remplacement concernent les prochaines fiches.
+**Grammaire FLE · Nouvelle refonte** — [Cahier des charges et progression par sous-thème](../grammaire/refonte-a1-b1/parcours/README.md). Les exercices d’origine de « Faire connaissance » et « Parler de sa famille » servent de références. Les nouveaux ateliers et les variantes sont accessibles dans le générateur.
 
 Le [cahier des charges des quatre compétences](cahier-des-charges-quatre-competences.md) décrit les formats attendus en CE, CO, PE et PO, la progression de A1 à B1 et les contrôles à effectuer pour chaque lot.
 

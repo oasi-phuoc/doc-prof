@@ -3,7 +3,7 @@ import { album, visage } from '../album'
 import { destination, nom } from './cabinet'
 import { guider, raison } from './ville'
 import { ligne, trou, type Cas } from './Elements'
-import { Relier } from './CentresFiche'
+import { RelierDeux as Relier } from '../../supports/RelierDeux'
 
 function enseigne(lieu:string,etat:'Fermé'|'Ouvert'){
   if(lieu==='les toilettes publiques')return etat+'es'

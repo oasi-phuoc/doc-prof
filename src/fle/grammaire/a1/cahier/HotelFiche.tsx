@@ -1,7 +1,7 @@
 import { cap } from '../support'
 import { objetsHotel,formules } from './hotel'
 import { ligne, trou, caseChoix, type Cas } from './Elements'
-import { Relier } from './CentresFiche'
+import { RelierDeux as Relier } from '../../supports/RelierDeux'
 
 export function Hotel({id,texte:[a,b,c],correction,inverse}:Cas){
   const reponse=(s:string)=>ligne(correction,s)

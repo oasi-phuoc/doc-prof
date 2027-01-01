@@ -8,7 +8,9 @@ Dans le PDF, choisissez une leçon dans le sommaire. Les signets donnent accès 
 
 ## Retrouver les exercices dans le générateur
 
-Choisissez **FLE A1**, puis la leçon, le sous-thème et **Grammaire**. Les 405 modèles reprennent les titres et l’ordre du cahier. Choisissez une fiche de théorie et les exercices à imprimer. Ouvrez **Contenu** pour adapter les questions quand le support le permet. Les anciens modèles restent accessibles depuis les fiches déjà enregistrées.
+**A1.1 et A1.2** gardent les exercices et les fiches de théorie d’origine. Pour ajouter une variante, ouvrez **Composer la fiche → Grammaire → Exercices complémentaires**. Dans l’éditeur individuel, cherchez **En plus** sous la notion correspondante. Les compléments sont décochés sur une nouvelle fiche.
+
+**A1.3 à A1.24** suivent les 335 exercices des 79 rubriques du cahier. Les 78 sous-thèmes du générateur proposent chacun un exercice supplémentaire choisi en fonction de la notion. La rubrique « La fête » est rattachée aux invitations. Les fiches enregistrées conservent leur banque et leur corrigé.
 
 Les 86 rubriques du cahier sont réparties entre les 85 sous-thèmes du catalogue. Dans la leçon 5, vous trouverez la théorie et les cinq exercices de **La fête** dans **Les invitations → Grammaire**. Le buffet conserve son entrée indépendante.
 

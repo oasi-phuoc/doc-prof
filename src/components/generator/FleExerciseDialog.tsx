@@ -12,10 +12,11 @@ import { oralLabels } from '@/fle/co/media'
 
 const skills = ['CO','CO2','CE','PO','PO2','PE'] as const
 
-function groupItems(items:FleOption[]) {
+const supplements='Exercices complémentaires'
+function groupItems(items:FleOption[],complements:FleOption[]) {
   const groups = new Map<string,FleOption[]>()
   for (const item of items) {
-    const name = item.options?.grammarNotion ? item.section : item.stage ?? item.section
+    const name = complements.includes(item) ? supplements : item.options?.grammarNotion ? item.section : item.stage ?? item.section
     if (!groups.has(name)) groups.set(name,[])
     groups.get(name)!.push(item)
   }
@@ -39,7 +40,8 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
     ...source, fleDossier:source.fleDossier && {...source.fleDossier,words}, fleVocabulary:{unit,words},
   },[source,unit,words,lesson])
   const menu = useMemo(()=>activity && lesson ? fleMenu(activity,block) : original,[original,activity,block,lesson])
-  const {items,objectives,vocabulary,review,initial} = fleExerciseChoices(menu)
+  const {items:principal,objectives,vocabulary,review,initial} = fleExerciseChoices(menu)
+  const items=[...principal,...menu.complements]
   function changeWords(next?:Word[]) {
     if (!lesson || !activity) return
     const updated = next ?? defaultWords(lesson,unit)
@@ -67,7 +69,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
   const guide = items.find(i=>i.guide)
   const columns = categories.map(category=>({
     category,
-    groups:groupItems(items.filter(item=>item.category === category && item!==objectives && item!==review && !item.guide && !item.skill)),
+    groups:groupItems(items.filter(item=>item.category === category && item!==objectives && item!==review && !item.guide && !item.skill),menu.complements),
   }))
   const picks:FlePick[] = []
   if (guide && checked.has(guide.id)) picks.push({id:guide.id})
@@ -140,7 +142,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
     <div ref={ref} className="fle-pick-columns">
       {columns.map(({category,groups})=>{
         const visible = groups.map(([name,group])=>({name,group:group.filter(i=>
-          normalize([name,i.stage,i.label].join(' ')).includes(filter))})).filter(g=>g.group.length)
+          normalize([name,i.section,i.stage,i.label].join(' ')).includes(filter))})).filter(g=>g.group.length)
         const numbers = category === 'Communication' ? skills.filter(s=>banks[s].length && normalize(labels[s]).includes(filter)) : []
         const total = groups.flatMap(([,g])=>g).filter(i=>checked.has(i.id)).length +
           (category === 'Communication' ? Object.values(counts).reduce((n,count)=>n+count,0) : 0)
@@ -171,13 +173,15 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
             })}
           </div>}
           {visible.map(({name,group})=>{
-            return <div className="fle-pick-group" key={name}>
-              <strong>{name}</strong>
-              {group.map(item=><label key={item.id}>
+            const options=group.map(item=><label key={item.id}>
                   <input type="checkbox" checked={checked.has(item.id)} onChange={e=>toggle([item],e.target.checked)}/>
                   <span>{item.options?.step?.notion && item.label===item.section ? 'Fiche de théorie' : item.label}</span>
-              </label>)}
-            </div>
+              </label>)
+            if (name===supplements) return <details className="fle-pick-group" key={name}
+              open={!!filter || group.some(i=>checked.has(i.id))}>
+              <summary>{name}</summary>{options}
+            </details>
+            return <div className="fle-pick-group" key={name}><strong>{name}</strong>{options}</div>
           })}
           {!visible.length && !numbers.length && category!=='Mise en situation' && <p>{filter?'Aucun résultat.':'Aucun exercice pour ce sous-thème.'}</p>}
         </section>

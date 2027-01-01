@@ -1,7 +1,7 @@
 import {cap} from '../support'
 import {ligne,trou,type Cas} from '../cahier/Elements'
 import {RelierAchats} from './RelierAchats'
-import {Relier} from '../cahier/CentresFiche'
+import { RelierDeux as Relier } from '../../supports/RelierDeux'
 import {de} from './assiette'
 import {auComptoir,defini,garniture,imageGarniture,produit} from './sandwichs'
 import {compter,dessinViennoiserie,sansRepetition} from './viennoiseries'
