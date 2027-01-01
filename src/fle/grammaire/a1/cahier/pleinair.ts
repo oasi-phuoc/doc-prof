@@ -10,8 +10,14 @@ const bulletins=[
 const symboles=['du soleil','du vent','du brouillard','des nuages','un orage','des éclairs']
 const chutes=['pluie','neige']
 const symbolesCarte=[...symboles,...chutes]
-const indices=[1,2,4,6,5,14,0,3]
-export const picto=(symbole:string)=>lexique.meteo[indices[symbolesCarte.indexOf(symbole)]].image
+const pictogrammes:Record<string,string>={
+  'du soleil':lexique.meteo[1].image,'du vent':lexique.meteo[2].image,'du brouillard':lexique.meteo[4].image,
+  'des nuages':lexique.meteo[6].image,'un orage':lexique.meteo[5].image,'des éclairs':lexique.meteo[14].image,
+  pluie:lexique.meteo[0].image,
+  // Les flocons tombent. Un sapin déjà enneigé illustrerait « il y a de la neige ».
+  neige:'/lib/images/vocabulaire/meteo/neige.webp',
+}
+export const picto=(symbole:string)=>pictogrammes[symbole]
 export const temps=(s:string)=>s==='pluie'?'pleut':s==='neige'?'neige':'y a '+s
 const horaires=[
   ['8 h','14 h'],['7 h','midi'],['10 h','18 h'],['6 h','9 h'],['15 h','20 h'],['11 h','16 h'],['9 h','17 h'],['13 h','19 h'],
