@@ -87,8 +87,10 @@ const firstIndex = {
   'autoA2':39,
   'a2-l02':39,
   'locationAutoA2':39,
+  'a2-l03':38,
 }
 const topics = {
+  'a2-l03':/logement|studio|chambre|maison|appartement|loyer|charges|locat|formulaire|dossier|annonce|immeuble|régie|bail|gérance|visite|attestation|signature|propriétaire|lou[eé]|candidat/iu,
   'locationAutoA2':/location|lou[eé]|guichet|voiture|camion|véhicule|agence|contrat|réserv|permis|clés?|minibus|facture|conduct|prix|pneu|siège|parking|garag|carte de crédit|assurance/iu,
   'a2-l02':/train|tram|métro|bus|autocar|ferry|ticket|gare|billet|wagon|navette|quai|départ|conducteur|automate|arrêt|ligne|abonnement|bateau|voie/iu,
   'autoA2':/voiture|auto|parking|conduct|volant|condui|gare[rz]|ceinture|pneu|garage|péage|route|pont|tunnel|piste cyclable|passage piéton|rond-point|camion|carburant|moto|station|mécanicien|véhicule|carrosserie|trajet|détour|feu|siège|coffre/iu,
