@@ -420,8 +420,8 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | Les documents de la pharmacie | Reformuler avec devoir ou il faut | Devoir s’accorde avec le sujet. Il faut reste fixe. | « Il faut montrer la confirmation sur le téléphone. » Utilisez devoir avec « Vous ». Que dites-vous à la caisse ?<br>→ Vous devez montrer la confirmation sur le téléphone. |
 | Les médicaments | Accorder quel avec le produit | Quel prend le genre et le nombre du nom qui suit. | Au comptoir · pastille • est emballée dans du papier vert. Comment poser la question ?<br>→ Quelle pastille est emballée dans du papier vert ? |
 | Les produits de soin et d’hygiène | Dire ce qui est présent ou absent | Pour la quantité disponible, dites « il y a ». Pour ce qu’il reste à ajouter, dites « il manque ». | la brosse • Liste · 3 • Disponible · 2. Comment parler de « une brosse de voyage dans mon sac » ?<br>→ Il manque une brosse de voyage dans mon sac. |
-| Les blessures | Accorder tombé avec le sujet | Avec être, le participe de tomber s’accorde avec le sujet. | Mon père • chute au réveil dans la chambre. Que s’est-il passé ?<br>→ Mon père est tombé au réveil dans la chambre. |
-| Trouver la pharmacie de garde | Conjuguer devoir suivi de l’infinitif | Devoir est conjugué et le second verbe reste à l’infinitif. | Action • devoir protéger les dents. Que dis-tu avec « vous » ?<br>→ Vous devez protéger les dents. |
+| Les blessures | Accorder tombé avec le sujet | Avec être, le participe de tomber s’accorde avec le sujet. | Chute • un père de famille · Je (tomber) dans la rue en courant derrière le bus. Comment raconter la chute ?<br>→ Je suis tombé dans la rue en courant derrière le bus. |
+| Trouver la pharmacie de garde | Conjuguer devoir suivi de l’infinitif | Dites « je dois » ou « nous devons » pour demander le chemin. Pour guider une personne, dites « tu dois » ou « vous devez », puis un verbe à l’infinitif. | Le plan indique un autre quartier. Quel pont est-ce que je • traverser pour aller à la pharmacie ? Quel mot manque dans la réplique ?<br>→ Quel pont est-ce que je dois traverser pour aller à la pharmacie ? |
 
 | Sous-thème | Activité spécifique | Consigne imprimée |
 | --- | --- | --- |
@@ -437,6 +437,14 @@ Les liens ouvrent les exercices de la leçon et les exemples de transformation. 
 | Les produits de soin et d’hygiène | G07 · Compter les produits manquants | Complétez avec il y a ou il manque. Vérifiez si le nombre indique le contenu ou ce qu’il faut ajouter. |
 | Les produits de soin et d’hygiène | G08 · Corriger le relevé des produits | La personne a confondu les produits disponibles et les produits manquants. Corrigez les mots en gras et recopiez la phrase. |
 | Les produits de soin et d’hygiène | G16 · Préparer une nouvelle sortie | Décrivez le stock sans liste de réponses. Écrivez il y a pour le contenu ou il manque pour ce qu’il faut ajouter. |
+| Les blessures | G04 · Qui est tombé ? | Repérez la personne ou le groupe. Choisissez la forme de tomber qui convient au récit. |
+| Les blessures | G07 · Raconter une chute | Complétez avec tomber au passé composé. Pensez à accorder le participe passé. |
+| Les blessures | G08 · Vérifier les témoignages | Relisez le nom de la personne ou du groupe. Corrigez les mots en gras et recopiez le récit. |
+| Les blessures | G16 · Écrire le récit pour le club | Complétez sans modèle avec tomber au passé composé. Gardez le lieu et le moment de la chute. |
+| Trouver la pharmacie de garde | G04 · Trouver le chemin de la pharmacie | Qui pose la question ? Qui donne le chemin ? Choisissez la bonne forme de devoir. |
+| Trouver la pharmacie de garde | G07 · Questionner un passant | Complétez les questions et les indications avec devoir au présent. Observez le sujet. |
+| Trouver la pharmacie de garde | G08 · Rectifier les échanges dans la rue | Corrigez le verbe en gras et recopiez la réplique. Le verbe de déplacement reste à l’infinitif. |
+| Trouver la pharmacie de garde | G16 · Indiquer le chemin de nuit | Écrivez devoir au présent sans aide. Jouez les rôles du visiteur et du passant à deux. |
 
 ### [A1.18 · Quel bus va à la mairie ?](exercices-a1-par-sous-theme.md#a118)
 

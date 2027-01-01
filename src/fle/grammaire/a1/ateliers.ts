@@ -8,6 +8,18 @@ const heure='Lisez les aiguilles. Complétez avec à et l’heure en lettres.'
 const legende='Écrivez chaque légende avec être ou avoir au présent.'
 const meteo='Complétez le bulletin de chaque lieu ou moment. Utilisez une formule météo au présent.'
 const ateliers:Record<string,Partial<Record<number,Atelier>>>={
+  blessures:{
+    4:['Qui est tombé ?','Repérez la personne ou le groupe. Choisissez la forme de tomber qui convient au récit.'],
+    7:['Raconter une chute','Complétez avec tomber au passé composé. Pensez à accorder le participe passé.'],
+    8:['Vérifier les témoignages','Relisez le nom de la personne ou du groupe. Corrigez les mots en gras et recopiez le récit.'],
+    16:['Écrire le récit pour le club','Complétez sans modèle avec tomber au passé composé. Gardez le lieu et le moment de la chute.'],
+  },
+  garde:{
+    4:['Trouver le chemin de la pharmacie','Qui pose la question ? Qui donne le chemin ? Choisissez la bonne forme de devoir.'],
+    7:['Questionner un passant','Complétez les questions et les indications avec devoir au présent. Observez le sujet.'],
+    8:['Rectifier les échanges dans la rue','Corrigez le verbe en gras et recopiez la réplique. Le verbe de déplacement reste à l’infinitif.'],
+    16:['Indiquer le chemin de nuit','Écrivez devoir au présent sans aide. Jouez les rôles du visiteur et du passant à deux.'],
+  },
   'a1-l14':{
     4:['De la caisse à l’affiche','Lisez le message. Choisissez la forme qui convient à la personne ou à l’affiche.'],
     7:['Expliquer ce qu’il faut faire','Complétez avec il faut pour une affiche ou avec devoir au présent pour un client.'],

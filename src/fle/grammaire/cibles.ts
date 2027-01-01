@@ -109,6 +109,7 @@ const targets:[string,string,string][]=[
 const byUnit = new Map(targets.flatMap(([units,focus,criterion])=>
   units.split(' ').map(unit=>[unit,{focus,criterion}] as const)))
 export function grammarTarget(unit:string,revision=2) {
+  if (unit==='garde' && revision===2) return {focus:'devoir pour demander ou indiquer le chemin',criterion:'Dites « je dois » ou « nous devons » pour demander le chemin. Pour guider une personne, dites « tu dois » ou « vous devez », puis un verbe à l’infinitif.'}
   if (unit==='soins' && revision===2) return {focus:'il y a ou il manque',criterion:'Pour la quantité disponible, dites « il y a ». Pour ce qu’il reste à ajouter, dites « il manque ».'}
   if (unit==='consultation' && revision===2) return {focus:'les questions au cabinet',criterion:'Pour changer un rendez-vous, demandez un jour, une heure ou un service. Voici une demande polie. « Pouvez-vous avancer ma visite ? »'}
   if (unit==='symptomes' && revision===2) return {focus:'être ou avoir pour décrire un symptôme',criterion:'Accordez le verbe avec le sujet. On dit « je suis malade » et « j’ai mal ».'}
