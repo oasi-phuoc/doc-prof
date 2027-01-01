@@ -77,7 +77,7 @@ const firstQcm={
   'a1-l05':10, reparateurs:10, pannes:10,
   'a1-l06':10, qualites:10, voisinage:10, animaux:10, vieClasse:10,
   'a1-l07':10, campus:10, materiel:10, devoirs:10, inscription:10,
-  tempsJournee:10, rituels:10, 'a1-l08':10, troisRepas:10, quotidien:10, outilsBureau:10, entreprise:10, 'a1-l09':10, 'a1-l10':10,
+  tempsJournee:10, rituels:10, 'a1-l08':10, troisRepas:10, quotidien:10, outilsBureau:10, entreprise:10, 'a1-l09':10, 'a1-l10':10, cadeaux:10,
 }
 
 test('CO A1.1 à A1.11 et premiers cours A1.12 · dix écoutes par genre après dédoublonnage',()=>{
