@@ -75,10 +75,10 @@ const firstQcm={
   'a1-l03':10, buffet:10,
   adresse:10, logements:10, 'a1-l04':10,
   'a1-l05':10, reparateurs:10, pannes:10,
-  'a1-l06':10, qualites:10, voisinage:10, animaux:10,
+  'a1-l06':10, qualites:10, voisinage:10, animaux:10, vieClasse:10,
 }
 
-test('CO A1.1 à A1.7 et premières unités du voisinage · dix écoutes par genre après dédoublonnage',()=>{
+test('CO A1.1 à A1.8 · dix écoutes par genre après dédoublonnage',()=>{
   const {documentsFor,listeningOrder}=get('fle/co/media')
   for (const unit of [...Object.keys(firstQcm),'a1-l02','etatCivil','parente']) {
     const bank=documentsFor(unit)
