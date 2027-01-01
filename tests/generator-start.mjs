@@ -35,9 +35,9 @@ try {
   await page.addInitScript(() => {
     window.values = []
     new MutationObserver(() => {
-      const bar = document.querySelector('.cfl-loading [role="progressbar"]')
+      const bar = document.querySelector('.cfl-loading progress')
       if (!bar) return
-      const value = Number(bar.getAttribute('aria-valuenow'))
+      const value = bar.value
       if (value !== window.values.at(-1)) window.values.push(value)
     }).observe(document, { subtree: true, childList: true, attributes: true })
   })
@@ -60,8 +60,15 @@ try {
   for (let i = 1; i <= 25; i++) {
     await page.clock.fastForward(i === 1 ? 1 : 5000)
     await message.filter({hasNotText:phrases.at(-1)}).waitFor()
-    if (i===2) assert.equal(await page.getByRole('button',{name:'Réessayer'}).count(),0)
-    if (i===3) await page.getByRole('button',{name:'Réessayer'}).waitFor()
+    assert.equal(await page.locator('.cfl-loading button, .cfl-loading-ring').count(), 0)
+    assert.doesNotMatch(await page.locator('.cfl-loading').innerText(), /plus de temps que prévu/)
+    if (i === 3) {
+      const meter = page.locator('.cfl-loading-meter')
+      const value = await meter.locator('progress').evaluate(el => el.value)
+      assert.equal(await meter.locator('strong').innerText(), value + ' %')
+      assert.equal(await meter.locator('.cfl-loading-wave span').evaluate(el => el.style.width), value + '%')
+      assert.ok(await meter.locator('.cfl-loading-wave').evaluate(el => getComputedStyle(el).maskImage !== 'none'))
+    }
     phrases.push(await message.innerText())
   }
   assert.equal(new Set(phrases.slice(0,25)).size,25)
@@ -129,7 +136,7 @@ try {
   await domain.waitFor({ timeout: 60000 })
   assert.match(await domain.innerText(), /Algèbre/)
   // L’ouverture en algèbre ne dépend d’aucun autre domaine.
-  for (const bank of ['registry','ecrits','banks','grammar-data','tcf-data','phrases-data','approved-banks','vocab-registry','catalogue','sujets','banque']) {
+  for (const bank of ['registry','ecrits','ateliersPersonnalises','banks','grammar-data','tcf-data','phrases-data','approved-banks','vocab-registry','catalogue','sujets','banque']) {
     assert.ok(!scripts.some(path=>path.includes('/'+bank+'-')),bank)
   }
   const initialBytes = await maths.evaluate(() => performance.getEntriesByType('resource')
@@ -166,7 +173,7 @@ try {
   const beforeFle = scripts.length
   await select('FLE A1')
   assert.ok(scripts.slice(beforeFle).some(path => path.includes('/communication-')))
-  for (const bank of ['registry','ecrits','banks','catalogue','sujets','banque'])
+  for (const bank of ['registry','ecrits','ateliersPersonnalises','banks','catalogue','sujets','banque'])
     assert.ok(scripts.some(path => path.includes('/'+bank+'-')), bank)
   assert.ok(scripts.some(path => path.includes('/catalogue-a1-')))
   assert.ok(scripts.some(path => path.includes('/banque-a1-')))
@@ -208,7 +215,8 @@ try {
   await attempt.goto(path,{waitUntil:'domcontentloaded'})
   await attempt.getByRole('status',{name:'Ouverture des fiches'}).waitFor()
   await attempt.clock.fastForward(13000)
-  await attempt.getByRole('button',{name:'Réessayer'}).waitFor()
+  assert.equal(await attempt.getByRole('button',{name:'Réessayer'}).count(), 0)
+  await attempt.locator('.cfl-loading-wave').waitFor()
   await (await moduleRequest.promise).abort('failed')
   await attempt.getByRole('alert').filter({hasText:'Impossible d’afficher cette page'}).waitFor()
   await attempt.getByRole('button',{name:'Réessayer'}).click()

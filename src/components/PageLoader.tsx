@@ -1,4 +1,4 @@
-import { Component, Suspense, useEffect, useState, type ReactNode } from 'react'
+import { Component, Suspense, type ReactNode } from 'react'
 import { LoadingScreen } from './LoadingScreen'
 
 type Props = { title: string; description?: string; children: ReactNode }
@@ -7,20 +7,6 @@ type Props = { title: string; description?: string; children: ReactNode }
 // explicite reprend la même URL, y compris un code de séance ou un QR audio.
 function Retry() {
   return <button type="button" className="button" onClick={() => window.location.reload()}>Réessayer</button>
-}
-
-function Waiting({ title, description }: Omit<Props, 'children'>) {
-  const [slow, setSlow] = useState(false)
-  useEffect(() => {
-    const timer = window.setTimeout(() => setSlow(true), 12000)
-    return () => window.clearTimeout(timer)
-  }, [])
-  return <LoadingScreen title={title} description={description}>
-    {slow && <div className="cfl-opening-recovery">
-      <p>Le chargement prend plus de temps que prévu. Vous pouvez patienter ou réessayer.</p>
-      <Retry />
-    </div>}
-  </LoadingScreen>
 }
 
 export class PageLoader extends Component<Props, { failed: boolean }> {
@@ -39,6 +25,6 @@ export class PageLoader extends Component<Props, { failed: boolean }> {
         <Retry />
       </section>
     </main>
-    return <Suspense fallback={<Waiting title={title} description={description} />}>{children}</Suspense>
+    return <Suspense fallback={<LoadingScreen title={title} description={description} />}>{children}</Suspense>
   }
 }

@@ -1,7 +1,7 @@
 import { parenteTwists } from './parente'
 import { etatTwists } from './etat'
 import { familleTwists } from './famille'
-import { ateliersPersonnalises } from './ateliersPersonnalises'
+import { atelierPour } from './ateliersPersonnalises'
 import { missions, type MissionId, type Parcours } from './catalogue'
 import { alternatives, type Twist } from './imprevus'
 import { scenarios } from './parcours'
@@ -35,7 +35,7 @@ export function twistsFor(id:Parcours): Twist[] {
   if (isFamilyEvent(id)) return familyEvents[id]
   const {twist,twistFor='B',outcome}=scenarios[id]
   const mission=missions.get(id as MissionId)
-  const events=ateliersPersonnalises[id as MissionId]?.events
+  const events=atelierPour(id as MissionId)?.events
   if(events){
     const [label,second,third]=events
     return [{label,twist,twistFor,outcome},second,third]

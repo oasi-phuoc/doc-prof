@@ -81,13 +81,11 @@ export function GeneratorStart({ onLogout }: { onLogout: () => void }) {
   const [failed, setFailed] = useState(false)
   // App remonte ce composant si les droits de la session changent.
   const [initial] = useState(() => initialGeneratorDomain(domainsForAccount(readAccessAccount())))
-  const [slow, setSlow] = useState(false)
   const [waiting, setWaiting] = useState({editor: !editor, banks: true})
   const [ready, setReady] = useState(false)
   useEffect(() => {
     if (ready) return
     let active = true
-    const timer = window.setTimeout(() => setSlow(true), 12000)
     let banksProgress = 0
     const update = () => {
       if (active) setPercent(progress + banksProgress)
@@ -114,12 +112,10 @@ export function GeneratorStart({ onLogout }: { onLogout: () => void }) {
       if (active) setWaiting(current => ({ ...current, banks: false }))
     })
     Promise.all([loadEditor, loadBanks]).then(() => {
-      window.clearTimeout(timer)
       if (!active) return
       setPercent(100)
       void waitForProgressPaint().then(() => { if (active) setReady(true) })
     }, error => {
-      window.clearTimeout(timer)
       if (active) {
         console.error(error)
         setFailed(true)
@@ -127,7 +123,6 @@ export function GeneratorStart({ onLogout }: { onLogout: () => void }) {
     })
     return () => {
       active = false
-      window.clearTimeout(timer)
       subscribers.delete(update)
     }
   }, [ready, initial])
@@ -144,10 +139,5 @@ export function GeneratorStart({ onLogout }: { onLogout: () => void }) {
     description={<LoadingMessage/>}>
     <div className="cfl-opening-step">{waiting.editor ? 'Chargement de l’éditeur…'
       : waiting.banks ? 'Préparation des exercices…' : 'Affichage de la fiche…'}</div>
-    {slow && percent < 100 && <div className="cfl-opening-recovery">
-      <p>Le chargement prend plus de temps que prévu. Vous pouvez patienter ou réessayer.</p>
-      <button className="button" onClick={() => window.location.reload()}>Réessayer</button>
-      <button className="text-link" onClick={onLogout}>Se déconnecter</button>
-    </div>}
   </LoadingScreen>
 }

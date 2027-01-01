@@ -14,6 +14,7 @@ const menus = new Map([
   ['vie-scolaire/communication', 'school-communication'],
   ['fle/grammaire/banks', 'fle-grammar'],
   ['fle/ecrits', 'fle-written'],
+  ['fle/fide/ateliersPersonnalises', 'fle-workshops'],
   ['fle/documents/sujets', 'fle-assignments'],
   ['fle/documents/lectures/catalogue', 'fle-readings'],
   ['fle/co/banque', 'fle-listening'],

@@ -36,3 +36,7 @@ export type Atelier = Omit<Workshop, 'listen' | 'scenes' | 'firstClue' | 'reuse'
 }
 
 export const ateliersPersonnalises = { ...buffet, ...adresse, ...logements, ...pieces, ...appareils, ...reparateurs, ...pannes, ...immeuble, ...qualites, ...voisinage, ...animaux, ...vieClasse, ...horaires, ...campus, ...materiel, ...devoirs, ...inscription, ...tempsJournee, ...rituels, ...hygiene, ...troisRepas, ...quotidien, ...outilsBureau, ...collegues, ...entreprise, ...essayage }
+
+export function atelierPour(id: keyof typeof ateliersPersonnalises) {
+  return ateliersPersonnalises[id]
+}
