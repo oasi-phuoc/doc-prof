@@ -30,6 +30,7 @@ const {pronounPractice}=get('fle/grammaire/exercices-pronoms')
 const {accordRange}=get('fle/grammaire/accords-a1')
 const formerDescriptions=get('fle/theorie/description').description
 const replacedContexts={
+    'a1-l11':['G062'],boissons:['G063'],marche:['G064'],
     'a1-l10':['G056'],cadeaux:['G057'],couleurs:['G058'],accessoires:['G059'],matieres:['G060'],tenue:['G061'],
     'a1-l20':['G100'],musees:['G101'],lieuxCulturels:['G102'],artistes:['G103'],
     'a1-l16':['G086'],billets:['G087'],voiture:['G088'],autocar:['G089'],'a1-l17':['G090'],bagages:['G091'],formalites:['G092'],'a1-l18':['G093'],pension:['G094'],chambre:['G095'],paysages:['G096'],meteo:['G097'],'a1-l19':['G098','G099'],
@@ -550,7 +551,7 @@ for(const unit of ['nationalites','metiers','a1-l02','parente','etatCivil']){
 assert.equal(usedCases.size,8050+250)
 const visible=rows.filter(r=>!['Archive','Ressource','Série courte','Source associée'].includes(r[7]))
 assert.equal(new Set(visible.map(r=>[r[1],r[2],r[5]].join('/'))).size,visible.length)
-assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,96)
+assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,93)
 assert.equal(new Set(rows.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,191)
 assert.ok(rows.every(r=>r.length===17 && r.every(v=>v!=null) && r[15]),'Une décision est incomplète.')
 const table=[['Niveau','Leçon','Unité','Sous-thème','Notion du menu','Accès','Titre','Sélecteur','Théories associées','Extrait du lexique actif','Référence commune','Objectif ou règle','Cas de la source','Étape ou consigne','Décision éditoriale','Motif de relecture','Renvoi'],...rows]

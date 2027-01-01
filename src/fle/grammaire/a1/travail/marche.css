@@ -1,0 +1,4 @@
+.fgm-assiette {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm;}
+.fgm-assiette > div {display:flex;align-items:center;gap:1mm;background:var(--fd-soft);padding:1mm;}
+.fle-training .fgm-assiette img {width:14mm;height:14mm;object-fit:contain;}
+.fgm-commande {display:grid;grid-template-columns:2fr 3fr;align-items:end;gap:2mm;}
