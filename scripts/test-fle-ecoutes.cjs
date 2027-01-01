@@ -67,7 +67,8 @@ for (const activity of fleTypes) {
   const genres=indices.map(i=>bank[i].genre)
   assert.ok(indices.length>=10,unit)
   if (['a2-l01','achatA2','paiementA2','livraisonA2','savA2','a2-l02','autoA2','locationAutoA2',
-    'a2-l03','visiteA2','demenagementA2','a2-l04','sejourA2','banqueA2','forfaitA2'].includes(unit)) {
+    'a2-l03','visiteA2','demenagementA2','a2-l04','sejourA2','banqueA2','forfaitA2',
+    'reportageA2','a2-l05'].includes(unit)) {
     for (const format of formats) assert.equal(genres.filter(g=>g===format).length,10,unit+' · '+format)
     assert.equal(picks[0].track,indices[0],unit)
     assert.equal(sheets[0].items[0].flePage.dossier.options.track,indices[0],unit)

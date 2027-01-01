@@ -54,6 +54,8 @@ const sharedByUnit:Record<string, readonly number[]> = {
   sejourA2:[76],
   banqueA2:[469,769],
   forfaitA2:[900],
+  reportageA2:[],
+  'a2-l05':[22],
 }
 
 export function initialListeningTrack(unit:string) {
