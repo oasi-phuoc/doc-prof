@@ -122,7 +122,25 @@ Sur les 130 cas relus, 47 ont été ajustés. Pour l’ensemble des cinq lots A2
 | G168 · Dépôt | A, 8, 10 | Le droit d’entrée du chariot ne s’étend pas au camion. Dans la comparaison de postes, conserver un seul critère. |
 | G169 · Disponibilités | A, B, 4, 5 | Refuser un premier créneau, puis proposer une autre disponibilité dans une seconde phrase avec « en revanche ». |
 
-**Reste à relire dans cette passe** · 22 objectifs B1 du menu, puis 91 archives A1. Les 191 décisions « À relire » et les remarques du classeur sont conservées. Pour valider une banque en classe, relever le code du cas, les réponses également acceptables et les difficultés observées. Reporter la décision dans la feuille du niveau.
+## B1.1 à B1.6 · Du récit à la candidature
+
+Sur les 110 exercices relus, 40 ont été ajustés. Les horaires dans les corrigés correspondent aux options disponibles dans chaque situation. Les travaux qui demandent une justification en donnent aussi un exemple dans la correction.
+
+| Objectif | Cas modifiés | Point à observer en classe |
+|---|---|---|
+| G170 · Exposition | B, 3, 5 | Les portraits ont été retrouvés le jeudi. L’élève raconte l’ouverture du vendredi au passé composé, puis la découverte de la veille au plus-que-parfait. |
+| G171 · Album | A, 3, 7 | Faire préciser ce que reprend « les ». Le complément direct féminin pluriel placé avant « a prises » explique la terminaison. |
+| G172 · Inscription | B, 4, 6, 9 | Le courriel distingue « je m’intéresse au cours » et « participer à l’entretien ». Demander si le rendez-vous est obligatoire. |
+| G173 · Passage au secrétariat | 3, 4, 6 | « Inès est passée au secrétariat » décrit un trajet. Dans « elle a passé un entretien », faire relever le complément direct. |
+| G174 · Départ de Brigue | A, B, 7, 9, 10 | Identifier l’étape terminée avant la suivante. L’achat du billet à l’automate précède le départ vers le quai. |
+| G175 · Automate en panne | A, B, 4, 5, 9 | Le guichet ouvre à 8 h 15, entre les départs de 8 h 10 et de 9 h. Vérifier la solution proposée, le présent de la condition puis le futur de la décision. |
+| G176 · Visite du musée | A, B, 6, 8 | Annoncer la visite libre qui finit à 11 h pour un retour à midi. « Dont » reprend le complément de « parler de ». |
+| G177 · Plan du château | 4, 9, 10 | Après « devant lequel » et « devant laquelle », observer la contraction dans « le jardin près duquel nous passerons ». |
+| G178 · Devis | B, 7, 10 | Les deux prix ne permettent pas de savoir si le diagnostic est déduit. Poser la question poliment puis proposer une vérification. |
+| G179 · Au comptoir | A, 3, 6, 10 | Remplacer l’objet seul, puis la destinataire seule. Faire comparer ces deux étapes à « Le réparateur le lui rend ». |
+| G180 · Emploi à la bibliothèque | 3, 4, 9 | Le candidat agit « pour aider les lecteurs ». L’action suivante revient aux lecteurs dans « pour qu’ils puissent utiliser l’ordinateur ». |
+
+**Reste à relire dans cette passe** · 11 objectifs B1 du menu (G181 à G191). Les 91 archives A1 restent réservées aux sauvegardes. Les 191 décisions « À relire » et les remarques du classeur sont conservées. Pour valider une banque en classe, relever le code du cas, les réponses également acceptables et les difficultés observées. Reporter la décision dans la feuille du niveau.
 
 ## Contrôle des feuilles élève et des corrigés
 
@@ -132,8 +150,8 @@ Le passage en couleur avec le tirage 27 a porté sur les 63 leçons. Chaque banq
 |---|---:|---:|---:|---:|
 | A1 | 103 | 1 030 | 830 | 312 |
 | A2 | 66 | 660 | 542 | 205 |
-| B1 | 22 | 220 | 194 | 75 |
-| **Total** | **191** | **1 910** | **1 566** | **592** |
+| B1 | 22 | 220 | 198 | 77 |
+| **Total** | **191** | **1 910** | **1 570** | **594** |
 
 Aucune erreur de format, de débordement, de ressource ou d’ordre des cas n’a été signalée. Le contrôle visuel de G008-A a permis de remplacer l’âge par la nationalité sur les deux cartes de cet exercice. Les trois traits restent vides pour Luca sur la fiche élève. Le test des nationalités en contexte compare les trois phrases imprimées du corrigé à la réponse de la banque.
 

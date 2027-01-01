@@ -4,8 +4,8 @@ export const evenementsB1: Variantes = {
   G170: [
     [
       'L’image retrouvée après la fête',
-      '« À 16 h, les élèves ont retrouvé l’appareil que la directrice avait rangé à 9 h. » Quel geste a eu lieu en premier ? Recopiez le groupe au plus-que-parfait et donnez son auxiliaire.',
-      'La directrice avait rangé l’appareil à 9 h. L’auxiliaire est « avait ».',
+      '« À 16 h, les élèves ont retrouvé l’appareil que la directrice avait rangé à 9 h. » Quel geste a eu lieu en premier ? Racontez-le en une phrase au plus-que-parfait et donnez son auxiliaire.',
+      'La directrice avait rangé l’appareil à 9 h. L’auxiliaire est « avoir », conjugué à l’imparfait.',
       'L’imparfait de « avoir » et le participe « rangé » placent le rangement avant la découverte.',
     ],
     [
@@ -17,7 +17,7 @@ export const evenementsB1: Variantes = {
     [
       'Une invitée en avance',
       'À 17 h, la photographe entre dans la salle. À 17 h 15, le directeur ouvre la fête. Commencez par le directeur au passé composé. Rapportez ensuite l’entrée avec « déjà » au plus-que-parfait.',
-      'Le directeur a ouvert la fête à 17 h 15. La photographe était déjà entrée dans la salle à 17 h.',
+      'Le directeur a ouvert la fête à 17 h 15. La photographe était déjà entrée dans la salle un quart d’heure plus tôt.',
       '« Entrer » emploie « être ». Au plus-que-parfait, l’auxiliaire est à l’imparfait et « entrée » s’accorde avec la photographe.',
     ],
     [
@@ -54,8 +54,8 @@ export const evenementsB1: Variantes = {
   G171: [
     [
       'À côté des portraits',
-      'Comparez « J’ai gardé ces photos » et « Je les ai gardées ». Que reprend « les » ? Quelle terminaison du participe montre sa place avant le verbe ?',
-      '« Les » reprend « ces photos ». « Gardées » se termine par ées.',
+      'Comparez « J’ai gardé ces photos » et « Je les ai gardées ». Que reprend « les » ? Quelles lettres ajoute-t-on à « gardé » dans la deuxième phrase ?',
+      '« Les » reprend « ces photos ». On ajoute un e et un s à « gardé ».',
       'Avec « avoir », le participe s’accorde ici avec le complément direct féminin pluriel placé avant le verbe.',
     ],
     [
@@ -79,7 +79,7 @@ export const evenementsB1: Variantes = {
     [
       'Une légende à vérifier',
       'Corrigez les deux participes qui le demandent. « Le photographe a envoyées les images. Le comité les a publié. La directrice a remercié le photographe. » Justifiez l’accord de « publié ».',
-      'Le photographe a envoyé les images. Le comité les a publiées. La directrice a remercié le photographe. « Les » reprend « les images ».',
+      'Le photographe a envoyé les images. Le comité les a publiées. La directrice a remercié le photographe. « Les », complément direct féminin pluriel, précède « a publiées ».',
       'Le complément est après « envoyé » et « remercié ». Avant « a publiées », le pronom est féminin pluriel.',
     ],
     [
@@ -109,9 +109,9 @@ export const evenementsB1: Variantes = {
       'La préposition dépend du verbe choisi. La pause est ce dont on profite.',
     ],
     [
-      'L’attestation de présence',
+      'Le cours du soir',
       '« Elle participe au cours du soir. Elle profite du soutien du formateur. » Quels articles se cachent dans « au » et « du » ? Retrouvez les prépositions et le nom de chaque complément.',
-      'Au cours, à et le. Du soutien, de et le.',
+      '« Au cours » contient « à » et « le ». « Du soutien » contient « de » et « le ». Les noms sont « cours » et « soutien ».',
       '« Le cours » suit « participer à ». « Le soutien » suit « profiter de ». Les deux formes se contractent.',
     ],
     [
@@ -122,7 +122,7 @@ export const evenementsB1: Variantes = {
     ],
     [
       'Un atelier de préparation orale',
-      'Vous souhaitez vous inscrire à « l’atelier oral » et profiter de « une heure libre » pour remplir le formulaire. Faites une phrase avec « participer » puis « profiter ».',
+      'Une heure est libre avant le cours. Vous voulez suivre l’atelier oral et utiliser cette heure pour remplir le formulaire. Faites une phrase avec « participer », « l’atelier oral », « profiter » et « une heure libre ».',
       'Je souhaite participer à l’atelier oral et profiter d’une heure libre pour remplir le formulaire.',
       'La voyelle de « atelier » entraîne « l’ ». Devant « une », « de » devient « d’ ».',
     ],
@@ -139,10 +139,10 @@ export const evenementsB1: Variantes = {
       'La première préposition dépend de « participer ». La deuxième dépend de « profiter ». Le dernier complément précise ce qui est prêté.',
     ],
     [
-      'Une place à l’examen',
-      'Vous demandez à participer à une séance du calendrier. Précisez aussi de quel service vous souhaitez profiter pour préparer l’examen. Écrivez un court courriel avec les deux verbes.',
-      'Bonjour, puis-je participer à la séance de jeudi et profiter du cours de soutien avant l’examen ? Merci.',
-      'Le courriel doit contenir une séance identifiable et un service. Vérifier les prépositions, avec ou sans contraction.',
+      'Une question avant l’inscription',
+      'L’annonce du cours de français indique « Entretien le jeudi ». Dans un court courriel, dites quel cours vous intéresse avec « s’intéresser ». Demandez si vous devez participer à l’entretien pour vous inscrire.',
+      'Bonjour, je m’intéresse au cours de français. Dois-je participer à l’entretien du jeudi pour m’inscrire ? Merci de votre réponse.',
+      'Vérifier « s’intéresser à » et « participer à ». Le courriel demande si l’entretien est obligatoire. Accepter « Est-ce que je dois… ? ».',
     ],
     [
       'Le conseil d’une ancienne candidate',
@@ -154,14 +154,14 @@ export const evenementsB1: Variantes = {
   G173: [
     [
       'Un arrêt avant l’examen',
-      '« Inès est passée au secrétariat. Elle a passé son examen à 10 h. » Quel groupe indique un déplacement et lequel contient un complément direct ? Donnez le nom des deux auxiliaires.',
-      'Est passée au secrétariat, déplacement avec être. A passé son examen, complément direct « son examen » avec avoir.',
+      '« Inès est passée au secrétariat. Elle a passé un entretien à 10 h. » Quel groupe indique un déplacement et lequel contient un complément direct ? Donnez le nom des deux auxiliaires.',
+      '« Est passée au secrétariat » décrit un déplacement avec « être ». « A passé un entretien » se construit avec « avoir » et le complément direct « un entretien ».',
       'Le sens et la construction du verbe déterminent l’auxiliaire. Seul le premier participe s’accorde avec Inès.',
     ],
     [
       'Le sac de la candidate',
-      '« Elle a sorti le formulaire et elle est sortie de la salle. » Relevez ce qu’elle a sorti puis le lieu qu’elle a quitté. Dans quelle phrase le participe porte-t-il un e ?',
-      'Le formulaire, la salle. « Est sortie » porte un e.',
+      '« Elle a sorti le formulaire et elle est sortie de la salle. » Relevez ce qu’elle a sorti puis le lieu qu’elle a quitté. Dans quel groupe verbal le participe porte-t-il un e ?',
+      'Elle a sorti le formulaire et quitté la salle. Le participe porte un e dans « est sortie ».',
       'Le document est l’objet de « a sorti ». Dans « est sortie », la candidate se déplace elle-même.',
     ],
     [
@@ -171,9 +171,9 @@ export const evenementsB1: Variantes = {
       '« Retourner » au guichet décrit un trajet. « Retourner le formulaire » porte sur un objet.',
     ],
     [
-      'Les marches de l’école',
-      '« Les candidates montent au premier étage. Elles montent ensuite les boîtes de diplômes. » Mettez les deux phrases au passé composé.',
-      'Les candidates sont montées au premier étage. Elles ont ensuite monté les boîtes de diplômes.',
+      'Les préparatifs de la remise des diplômes',
+      '« Les candidates montent au premier étage pour repérer la salle. Après la pause, elles montent les boîtes de diplômes depuis la cour. » Mettez les deux phrases au passé composé.',
+      'Les candidates sont montées au premier étage pour repérer la salle. Après la pause, elles ont monté les boîtes de diplômes depuis la cour.',
       'Le déplacement demande « être » et l’accord au féminin pluriel. Avec l’objet « les boîtes », employer « avoir ».',
     ],
     [
@@ -227,9 +227,9 @@ export const evenementsB1: Variantes = {
       'Accorder « arrivées » avec les voyageuses. Avec « avoir » et l’objet après le verbe, garder « retrouvé ».',
     ],
     [
-      'Un changement de quai annoncé',
-      '« Dès que le train est parti, nous traverserons le quai. » Il s’agit du départ prévu demain. Corrigez le temps pour préciser que le départ sera terminé avant le déplacement.',
-      'Dès que le train sera parti, nous traverserons le quai.',
+      'Le départ du train',
+      '« Dès que le train est parti, nous quitterons le quai. » Il s’agit du départ prévu demain. Corrigez le temps pour préciser que le départ sera terminé avant le déplacement.',
+      'Dès que le train sera parti, nous quitterons le quai.',
       'Le départ est futur et antérieur au déplacement. Employer « sera parti ».',
     ],
     [
@@ -239,16 +239,16 @@ export const evenementsB1: Variantes = {
       'La subordonnée introduit la première action avec « aurons réservé ». La suite est au futur simple.',
     ],
     [
-      'Un message depuis le train',
+      'Un appel après le trajet',
       'Votre amie arrive seule en gare. Vous lui demandez de téléphoner après être descendue et avoir récupéré sa valise. Utilisez « tu » et deux futurs antérieurs avec des auxiliaires différents.',
       'Tu me téléphoneras quand tu seras descendue du train et que tu auras récupéré ta valise.',
       'Les deux actions précèdent le coup de téléphone. Vérifier « seras descendue » et « auras récupéré ».',
     ],
     [
       'Le prochain départ du groupe',
-      'Imaginez deux étapes à terminer en gare avant le départ. Rédigez une annonce qui commence par la décision au futur simple et qui contient deux actions au futur antérieur.',
+      'Imaginez deux étapes que votre groupe doit terminer en gare avant de monter dans le train. Commencez l’annonce par « Nous monterons » et exprimez les deux étapes au futur antérieur.',
       'Nous monterons dans le train dès que chacun aura acheté son billet et que le groupe sera arrivé sur le quai.',
-      'Les deux conditions doivent être réalisées avant la décision. Vérifier les auxiliaires au futur et les participes.',
+      'Les deux étapes précèdent la montée dans le train. Accepter toute proposition cohérente avec les deux futurs antérieurs.',
     ],
   ],
   G175: [
@@ -260,12 +260,12 @@ export const evenementsB1: Variantes = {
     ],
     [
       'Deux billets possibles',
-      'Le guichet précise « Si vous rentrez aujourd’hui, le billet reste valable. Sinon, il faudra en acheter un autre. » Une amie rentre demain. Reformulez son cas avec « si » et « elle » au futur pour la décision.',
+      'Le guichet précise « Si vous rentrez aujourd’hui, le billet reste valable. Sinon, il faudra en acheter un autre. » Une amie prévoit de rentrer demain. Commencez par « Si elle » au présent, puis indiquez la conséquence au futur.',
       'Si elle rentre demain, elle devra acheter un autre billet.',
       '« Si » conserve son i devant « elle ». Le verbe de la condition reste au présent.',
     ],
     [
-      'Un retard de dix minutes',
+      'Un retard de plus de dix minutes',
       '« Je changerai de quai. Le train de Berne aura plus de dix minutes de retard. » La première décision dépend de la seconde information. Placez la condition à la fin avec « si ».',
       'Je changerai de quai si le train de Berne a plus de dix minutes de retard.',
       'Après « si », « aura » devient « a ». Le seuil reste supérieur à dix minutes.',
@@ -290,7 +290,7 @@ export const evenementsB1: Variantes = {
     ],
     [
       'Une marge pour changer de train',
-      'Le premier train doit arriver à 14 h 20. L’autre part à 14 h 35. Il faut cinq minutes pour changer de quai. Choisissez un retard possible et expliquez avec « si » si vous aurez le temps de changer.',
+      'Le premier train doit arriver à 14 h 20. L’autre part à 14 h 35. Il faut cinq minutes pour changer de quai. Imaginez un retard et commencez par « Si le premier train… ». Précisez le temps qui restera et dites si vous pourrez changer.',
       'Si le premier train a huit minutes de retard, j’aurai sept minutes pour changer de quai. Ce sera suffisant.',
       'La marge initiale est de quinze minutes. Le changement est possible si le retard ne dépasse pas dix minutes.',
     ],
@@ -321,7 +321,7 @@ export const evenementsB1: Variantes = {
       '« Dont » reprend un complément du nom « couverture ». Utiliser « la » plutôt que « sa ».',
     ],
     [
-      'La conférence du guide',
+      'L’ouverture de l’exposition',
       'Une visiteuse dit « Le guide parle de cette exposition. Elle ouvre samedi. » Commencez par « L’exposition dont » et gardez l’information sur l’ouverture.',
       'L’exposition dont le guide parle ouvre samedi.',
       '« Parler de » appelle « dont ». Le sujet « le guide » reste dans la proposition relative.',
@@ -334,7 +334,7 @@ export const evenementsB1: Variantes = {
     ],
     [
       'La statue de la cour',
-      'Assemblez la légende en gardant le nom de l’artiste inconnu. [l’auteur] [La statue] [est inconnu] [dont] [se trouve dans la cour.]',
+      'Assemblez la légende de la statue. Le nom du sculpteur reste un mystère. [l’auteur] [La statue] [est inconnu] [dont] [se trouve dans la cour.]',
       'La statue dont l’auteur est inconnu se trouve dans la cour.',
       '« Inconnu » s’accorde avec « auteur ». La relative précise à quelle statue on fait référence.',
     ],
@@ -361,7 +361,7 @@ export const evenementsB1: Variantes = {
     [
       'Le circuit des jardins',
       '« Les jardins par lesquels nous passons appartiennent au château. » Remplacez la relative par une phrase indépendante avec « ces jardins ». Quel est le masculin singulier de « lesquels » ?',
-      'Nous passons par ces jardins. Lequel.',
+      'Nous passons par ces jardins. Le masculin singulier de « lesquels » est « lequel ».',
       'Conserver « par » avec le verbe « passer ». Le relatif reprend le genre et le nombre de « jardins ».',
     ],
     [
@@ -391,14 +391,14 @@ export const evenementsB1: Variantes = {
     [
       'Un plan commenté',
       'Choisissez un élément masculin du musée et un élément féminin du château. Écrivez deux légendes avec la même préposition « devant » et deux relatifs composés différents.',
-      'Voici le tableau devant lequel nous faisons une pause. Voici la porte devant laquelle le groupe attend.',
+      'Au musée, voici le tableau devant lequel nous faisons une pause. Au château, voici la porte devant laquelle le groupe attend.',
       'Les deux relatifs s’accordent avec les éléments choisis. Conserver « devant » dans les deux phrases.',
     ],
     [
       'Deux chemins pour la visite',
-      'Proposez un parcours qui passe par plusieurs jardins puis par plusieurs cours intérieures. Utilisez deux propositions relatives avec « par » et adaptez les accords aux lieux.',
-      'Les jardins par lesquels nous passerons sont en fleurs. Les cours par lesquelles nous sortirons donnent sur le parc.',
-      'Avec « jardins », écrire « lesquels ». Avec « cours » au féminin pluriel, écrire « lesquelles ». Accepter deux étapes réalistes.',
+      'Proposez une visite. On passe d’abord près du jardin du château, puis par les cours intérieures. Utilisez deux relatifs composés, avec « près de » puis « par ».',
+      'Le jardin près duquel nous passerons est en fleurs. Les cours par lesquelles nous sortirons donnent sur le parc.',
+      'Avec « jardin », « de » et « lequel » deviennent « duquel ». Avec « cours » au féminin pluriel, conserver « par lesquelles ».',
     ],
   ],
   G178: [
@@ -430,7 +430,7 @@ export const evenementsB1: Variantes = {
       'Le ton de la réponse',
       'Le vendeur a écrit « Si vous le souhaitez, je pourrai vous envoyer la facture ». Remplacez le futur par le conditionnel de politesse. Indiquez la lettre ajoutée.',
       'Si vous le souhaitez, je pourrais vous envoyer la facture. J’ajoute un s.',
-      'Le futur « pourrai » devient « pourrais » au conditionnel. Ici, la demande appelle une offre polie.',
+      'Le futur « pourrai » devient « pourrais » au conditionnel. Ici, le vendeur formule une offre polie.',
     ],
     [
       'Un conseil à mon frère',
@@ -445,17 +445,17 @@ export const evenementsB1: Variantes = {
       'Attendre un conseil pour la cliente et un service fourni par le magasin. Deux verbes au conditionnel sont nécessaires.',
     ],
     [
-      'Un échange au comptoir',
-      'Jouez la personne qui a perdu son reçu et la vendeuse. Faites demander une solution poliment puis proposez une autre preuve d’achat possible. Utilisez un conditionnel dans chaque réplique.',
-      'Pourriez-vous m’aider sans le reçu ? Vous pourriez me montrer la facture reçue par courriel.',
-      'Vérifier les deux personnes, le conditionnel et une alternative au reçu perdu. Accepter une autre preuve cohérente.',
+      'Le prix du diagnostic',
+      'Le devis indique « Diagnostic 20 francs. Écran 120 francs ». Le client demande poliment si le prix du diagnostic sera déduit. La vendeuse propose de vérifier avec le réparateur. Utilisez « pourriez-vous » puis « on pourrait ».',
+      'Pourriez-vous me dire si les 20 francs du diagnostic seront déduits ? On pourrait le vérifier avec le réparateur.',
+      'Le devis ne précise pas si le diagnostic sera déduit. Vérifier la demande polie et la suggestion au conditionnel. Ne pas calculer de total.',
     ],
   ],
   G179: [
     [
       'À qui revient la facture ?',
       '« Vous remettez la facture à la cliente. Vous la lui remettez. » À quel groupe correspond chaque pronom ? Dans quel ordre apparaissent-ils devant le verbe ?',
-      '« La » reprend la facture et « lui » reprend la cliente. On place « la » avant « lui ».',
+      '« La » reprend « la facture » et « lui » reprend « à la cliente ». On place « la » avant « lui ».',
       'Le complément direct précède ici le pronom indirect de troisième personne.',
     ],
     [
@@ -472,7 +472,7 @@ export const evenementsB1: Variantes = {
     ],
     [
       'La réparation terminée',
-      '« Nous avons donné la facture aux deux clientes. » Répondez par une phrase affirmative au passé composé avec deux pronoms. Justifiez la terminaison du participe.',
+      '« Nous avons donné la facture aux deux clientes. » Réécrivez la phrase au passé composé en remplaçant les deux compléments par des pronoms. Justifiez la terminaison du participe.',
       'Nous la leur avons donnée. « La » reprend « la facture », féminin singulier placé avant « avons ».',
       'Vérifier la place des pronoms avant l’auxiliaire et le e de « donnée ». « Leur » ne commande pas l’accord.',
     ],
@@ -496,7 +496,7 @@ export const evenementsB1: Variantes = {
     ],
     [
       'La question de la responsable',
-      'Choisissez un objet du magasin et plusieurs destinataires. Posez une question avec les noms au passé composé. Répondez négativement avec deux pronoms, puis annoncez une date d’envoi sans répéter les noms.',
+      'Choisissez un objet du magasin et plusieurs destinataires. En tant que responsable, demandez si l’objet a été envoyé. Votre collègue répond au passé composé avec « ne… pas », puis annonce une date. Remplacez les noms par deux pronoms.',
       'Avez-vous envoyé la facture aux clients ? Non, je ne la leur ai pas envoyée. Je la leur enverrai lundi.',
       'Le pronom indirect est « leur ». La forme du pronom direct et du participe dépend de l’objet choisi.',
     ],
@@ -505,13 +505,13 @@ export const evenementsB1: Variantes = {
     [
       'Un bureau prêt à temps',
       '« Je viens tôt pour installer mon ordinateur. J’ouvre le bureau pour que la stagiaire puisse entrer. » Relevez le but de chaque action et nommez la personne qui réalise ce but.',
-      'Pour installer mon ordinateur, moi. Pour que la stagiaire puisse entrer, la stagiaire.',
+      '« Pour installer mon ordinateur » concerne la personne qui parle. « Pour que la stagiaire puisse entrer » concerne la stagiaire.',
       'Le premier but a le même sujet que « viens ». Le second introduit un autre sujet et un subjonctif.',
     ],
     [
       'L’invitation dans l’agenda',
       '« La responsable écrit à Paul pour qu’il ajoute la réunion à son agenda. » Qui écrit ? Qui doit ajouter la réunion ? Recopiez le groupe qui exprime le but et donnez le mode verbal.',
-      'La responsable écrit. Paul ajoute la réunion. « Pour qu’il ajoute la réunion à son agenda » est au subjonctif.',
+      'La responsable écrit. Paul doit ajouter la réunion. Dans « pour qu’il ajoute la réunion à son agenda », le verbe « ajoute » est au subjonctif.',
       'L’emploi de « pour que » tient ici au changement de personne, malgré la forme identique à l’indicatif.',
     ],
     [
@@ -539,10 +539,10 @@ export const evenementsB1: Variantes = {
       'Le service prépare le poste, la collègue travaille. Le changement de sujet appelle « pour que » et le subjonctif.',
     ],
     [
-      'Une arrivée au bureau',
-      'Imaginez une démarche que vous faites pour votre propre arrivée au bureau, puis une aide offerte à une stagiaire. Exprimez les deux buts avec « pour » puis « pour que ».',
-      'Je passe à l’accueil pour prendre mon badge. Je réserve un bureau pour que la stagiaire ait une place.',
-      'Vérifier l’infinitif quand le sujet ne change pas et le subjonctif avec la nouvelle personne.',
+      'Ma candidature à la bibliothèque',
+      'Vous postulez à l’accueil de la bibliothèque. Écrivez pourquoi vous voulez travailler avec les lecteurs, puis ce que vous ferez pour les aider à utiliser l’ordinateur. Exprimez vos deux buts avec « pour » puis « pour que ».',
+      'Je souhaite travailler à la bibliothèque pour aider les lecteurs. Je leur expliquerai la démarche pour qu’ils puissent utiliser l’ordinateur.',
+      'Vérifier l’infinitif avec le même sujet, puis le subjonctif quand ce sont les lecteurs qui agissent. Accepter toute aide adaptée à l’accueil.',
     ],
     [
       'Préparer une réunion en ligne',

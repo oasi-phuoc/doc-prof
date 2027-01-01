@@ -294,6 +294,15 @@ test('A2 · quantités, place de la négation et actions successives en formatio
 })
 
 test('B1 · accords, relatifs et doubles pronoms au musée et au guichet', () => {
+  const [train] = contextItems({context:'G175'})
+  const horaires = texte => [...texte.matchAll(/\b(\d+) h(?: (\d+))?/gu)].map(([,h,m])=>60*Number(h)+Number(m??0))
+  const [premier,ouverture,second] = horaires(train.prompt)
+  assert.ok(premier < ouverture && ouverture < second,train.prompt)
+  assert.deepEqual(horaires(train.answer),[premier,second])
+  const [visite] = contextItems({context:'G176'})
+  assert.match(visite.answer,/dont .*visite libre.*11 h/iu)
+  const [réparation] = contextItems({context:'G179'})
+  assert.match(réparation.answer,/le rend à la cliente.*lui rend le téléphone.*le lui rend/iu)
   for (const [, , réponse] of variantesB1.G173.slice(2))
     assert.doesNotMatch(réponse, /(?:sont|est) (?:passée?s?|sortie?s?) (?:leur|son|les) /iu)
   for (const [, , réponse] of variantesB1.G176.slice(2))
