@@ -7,7 +7,7 @@ import { renewContext } from '../grammaire/contextes'
 import { listeningOrder } from '../co/media'
 import { familyPractice, type FamilyMode } from '../grammaire/relations'
 import { pronounPractice } from '../grammaire/exercices-pronoms'
-import { treeQuestions } from './tree-reading'
+import { treePractice, treeQuestions } from './tree-reading'
 import { notionFor } from './notions'
 import { notions, secondeFeuille } from '../theorie'
 import { accordRange } from '../grammaire/accords-a1'
@@ -96,8 +96,7 @@ export function dossierSteps(lesson: Course, unit: string, options: Options) {
   }
   if (options.treeReading) {
     const words=options.words ?? vocabulary(lesson,unit)
-    const available=treeQuestions(unit,words,options.treeReading,options.familyIndex).length
-    const total=Math.min(available,Math.max(1,options.practiceQuantity??5))
+    const total=treePractice(unit,words,options).pool.defaults!.length
     return [{part:'vocabulaire',index:0,count:1,vocabularyBatch:{offset:0,length:total,total}} as Step]
   }
   const accordA1=options.accordA1 ?? options.step?.accordA1
