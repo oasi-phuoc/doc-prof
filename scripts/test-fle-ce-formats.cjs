@@ -114,8 +114,10 @@ const firstIndex = {
   'a2-l13':38,
   'sentierA2':38,
   'a2-l14':38,
+  'gardeA2':34,
 }
 const topics = {
+  'gardeA2':/cabinet|médecin|pharmacie|hôpital|garde|rendez-vous|salle d’attente|consultation/iu,
   'a2-l14':/pluie|pluvieu|pleut|pleuv|soleil|nuages?|grêle|tempête|neige|brouillard|orage|vent|météo|averses?|vacances|plage|musée|ciel|séjour|temps|camping|billet|réserv/iu,
   'sentierA2':/bateau|barque|ponton|port\b|sentier|lac\b|pont\b|marche|rivière|pêcheur|camping|traversée|île\b|chemin|cascade|randonnée|canoë|plage|rive\b/iu,
   'a2-l13':/dessin|cinéma|film|théâtre|concert|musique|piano|calme|promen|tranquille|silence|parc|livre|lire|lecture|visite|musée|exposition|danse|atelier|yoga|billard|jeu|échecs|puzzle|jardin|pein|tricot|violon|flûte|pêch|spectacle|bibliothèque|balade|natation|cartes|marcher|club|conte|spectateur/iu,
