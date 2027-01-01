@@ -334,7 +334,7 @@ Pour la suite, conserver les identifiants et les situations distinctes. Tester e
 | | | Choisir un collègue pour accompagner un stagiaire | Disponible |
 | | | Présenter l’équipe à un client | Disponible |
 | | | Écrire un mot de départ pour une collègue | Disponible |
-| | | Former des binômes aux qualités complémentaires | Texte prêt |
+| | | Former des binômes aux qualités complémentaires | Disponible |
 | 3. Dans l’entreprise | Former le futur proche | Trouver son responsable sur le lieu de stage | Texte prêt |
 | | | Annoncer les étapes d’une visite de l’entreprise | Texte prêt |
 | | | Orienter un colis vers le bon service | Texte prêt |

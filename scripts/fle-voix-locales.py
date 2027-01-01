@@ -149,6 +149,7 @@ def dialogue(text, voice, second, inverse, mixed, cast=None):
             words = words.replace("deux N ?", "deux, enne ?").replace("un seul N.", "un seul, enne.")
             words = re.sub(r"\bAmir\b", "A mir", words)
             words = words.replace("Müller", "Mulère").replace("houmous", "houmousse")
+            words = re.sub(r"\bNils\b", "Nilsse", words)
             words = words.replace("Yasmin", "Yassmine")
             words = words.replace("Linh", "Line").replace("1950 Sion", "mille neuf cent cinquante, Sion")
             # À l’oreille, la différence entre les noms, les portes et les codes postaux résout la mission.

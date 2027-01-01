@@ -1034,7 +1034,12 @@
       "scenes": ["Karim sort une carte de son enveloppe.","Élisa écrit un mot pour Anne.","Karim arrive avec des tulipes.","Élisa donne l’enveloppe à Anne."],
       "firstClue": "La carte jaune est encore dans l’enveloppe. Le stylo est sur la table.",
       "transferAlt": "Deux élèves offrent une plante et une enveloppe à leur professeur qui s’en va."},
-    {"id": "atelier-a1-l09-5", "title": "Former des binômes aux qualités complémentaires", "question": "Qui peut travailler avec Lila ?", "answer": "Nils", "alternative": "Tom", "detail": "Lila écrit et Nils dessine"}
+    {"id": "atelier-a1-l09-5", "title": "Former des binômes aux qualités complémentaires", "question": "Qui peut travailler avec Lila ?", "answer": "Nils", "alternative": "Tom", "detail": "Lila écrit et Nils dessine",
+      "speakers": ["Lila","Sam"],
+      "exchange": ["Sam, je cherche un collègue pour faire une affiche avec moi.","Justement, on m’a demandé ce matin : « Qui peut travailler avec Lila ? »","Et Tom, il est libre ?","Tom est en vacances. Je propose Nils. Regarde son dessin !","Le bateau rouge sur le lac ? J’aime beaucoup !","Alors, je note sur la liste. Lila écrit et Nils dessine.","Parfait. On peut commencer à la pause ?","Oui, il arrive dans dix minutes avec ses crayons."],
+      "scenes": ["Sam montre un dessin de bateau à Lila.","Lila accueille Nils.","Nils dessine pendant que Lila écrit.","Lila et Nils présentent leur affiche."],
+      "firstClue": "Sam montre le dessin. Les feuilles devant Lila sont encore blanches.",
+      "transferAlt": "Deux personnes préparent un buffet. L’une prépare les sandwichs et l’autre met la table."}
   ],
   "entreprise": [
     {"id": "atelier-entreprise-1", "title": "Trouver son responsable sur le lieu de stage", "question": "Où trouver mon responsable ?", "answer": "Dans l’atelier", "alternative": "Dans le hall", "detail": "Il porte un casque blanc"},

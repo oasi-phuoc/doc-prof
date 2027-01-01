@@ -124,7 +124,7 @@ for (const format of formats) {
 // Les mêmes graines doivent rouvrir les mêmes pistes sur les fiches existantes.
 for(const [unit,qr] of Object.entries({
   salutations:'35-112-110-49',metiers:'110-43-202-138','a1-l03':'125-43-202-134',
-  'a1-l05':'61-105-138-110','fle-b1-l09':'42-108-0-133',
+  'a1-l05':'61-105-138-110','a1-l09':'110-43-202-138','fle-b1-l09':'42-108-0-133',
 })){
   const old={part:'CO',coMode:'scenes',draw:111}
   assert.equal(listeningCode(unit,old),'scenes.'+qr,unit)
@@ -133,6 +133,8 @@ for(const [unit,qr] of Object.entries({
   assert.equal(listeningCode(unit,next),listeningSet(112,unit,sceneRevisionFor(unit)).selection)
   if(!sceneTopics[unit])assert.deepEqual(listeningSet(111,unit,1),listeningSet(111,unit))
 }
+assert.equal(listeningCode('a1-l09',{part:'CO',coMode:'scenes',draw:111,sceneRevision:1}),'scenes.110-43-202-138')
+assert.deepEqual(sceneTopics['a1-l09'].focus,[605,606,607,608,609])
 assert.equal(new Set(listeningScenes.map(s=>s.code)).size,listeningScenes.length)
 const grammaireSources = new Map(['ecoutes-a1-scenes','mobile-a2-scenes'].flatMap(name=>
   require('../docs/grammaire/implementation/'+name+'.json').sources.map(source=>[source.audio,source])))
@@ -179,7 +181,7 @@ for(const [unit,{focus}] of Object.entries(sceneTopics)){
 console.log('Tirages thématiques, images, anciens QR et corrigés vérifiés sur',Object.keys(sceneTopics).length,'sous-thèmes.')
 
 // Les nouveaux dialogues thématiques ne doivent pas remplacer le tirage figé en version 1.
-assert.equal(revisedSceneUnits.size,68)
+assert.equal(revisedSceneUnits.size,69)
 for (const unit of revisedSceneUnits) {
   assert.equal(sceneRevisionFor(unit),2)
   for (const draw of [0,1,17,111,375]) {

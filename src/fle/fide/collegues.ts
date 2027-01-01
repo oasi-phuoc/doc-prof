@@ -562,4 +562,138 @@ export const collegues: Partial<Record<MissionId,Atelier>> = {
     ],
     follow:'Changez le mot de départ en carte d’anniversaire.'
   },
+  'atelier-a1-l09-5':{
+    start:'L’équipe prépare une affiche pour une sortie au bord du lac. Lila aime écrire. Elle cherche une personne qui sait dessiner. Sam connaît les collègues disponibles.',
+    goals:[
+      'Je peux dire ce que je sais faire.',
+      'Je peux nommer une qualité.',
+      'Je peux proposer un collègue.',
+      'Je peux répartir deux tâches.'
+    ],
+    priority:'Je veux choisir un collègue et me mettre d’accord avec lui sur le travail à faire.',
+    titles:{
+      listening:'Je repère qui est libre',
+      read:'Je prépare notre affiche',
+      dialogue:'Je répartis le travail',
+      writing:'J’invite un collègue à travailler avec moi'
+    },
+    lexicon:[
+      ['la feuille de papier','grammaire/fle/parcours/a2-mot-feuille-de-papier','On pose ce support blanc sur la table.'],
+      ['le stylo','grammaire/fle/parcours/a2-mot-stylo','Lila écrit le titre à l’encre.'],
+      ['le crayon','grammaire/fle/parcours/a2-mot-crayon','Nils le taille avant de dessiner.'],
+      ['le dessin','grammaire/fle/parcours/a2-mot-dessin','Sur cette image, on voit un bateau.']
+    ],
+    listen:{
+      scene:1,
+      questions:[
+        ['Que veut faire Lila ?','Une affiche.'],
+        ['Pourquoi Tom ne peut-il pas aider ?','Il est en vacances.'],
+        ['Qui peut travailler avec Lila ?','Nils.'],
+        ['Que voit-on sur le dessin ?','Un bateau rouge sur le lac.'],
+        ['Dans combien de temps le collègue arrive-t-il ?','Dans dix minutes.']
+      ],
+      sounds:[
+        ['une fiche / une affiche','une affiche'],
+        ['le bateau / le gâteau','le bateau'],
+        ['ses crayons / ses rayons','ses crayons']
+      ]
+    },
+    document:{
+      title:'Sortie au lac · Mot de Sam',
+      text:'Lila et Nils, prenez une grande feuille dans mon bureau. Gardez de la place en haut pour le titre. Ajoutez la date sous le dessin. À midi, montrez votre travail à Léa. Elle imprime les affiches à 13 h.',
+      questions:[
+        ['Où se trouve le papier ?','Dans le bureau de Sam.'],
+        ['Où va le titre ?','En haut de la feuille.'],
+        ['Que faut-il écrire sous le dessin ?','La date.'],
+        ['Qui imprime les affiches ?','Léa.']
+      ],
+      decision:['Vous avez fini à 11 h 50. Que faites-vous dans dix minutes ?','À midi, nous montrons notre affiche à Léa.']
+    },
+    languageTitle:'Je décris les qualités de chacun',
+    language:{
+      title:'Un collègue créatif, une collègue créative',
+      rule:'On dit Nils est créatif et Lila est créative. Avec organisé, on ajoute un e au féminin. Rapide garde la même forme.',
+      practice:[
+        ['Nils invente des dessins. Il est … (créatif / créative)','Il est créatif.'],
+        ['Lila classe les feuilles. Elle est … (organisé / organisée)','Elle est organisée.'],
+        ['Lila trouve un titre original. Elle est … (créatif / créative)','Elle est créative.'],
+        ['Sam prépare les listes. Il est … (organisé / organisée)','Il est organisé.']
+      ],
+      change:['Parlez de Léa à la place de Sam. Sam est rapide.','Léa est rapide.'],
+      speak:['Léa a toujours de nouvelles idées. Dites sa qualité.','Léa est créative.'],
+      tip:'Écoutez la fin des deux mots quand vous dites créatif et créative.'
+    },
+    writing:{
+      draft:['Nils, tu peux écrire le texte ? Je fais le dessin. Lila','Nils, tu peux faire le dessin ? J’écris le texte. Lila'],
+      fields:[
+        ['Collègue choisi','Nils'],
+        ['Travail de Lila','Écrire le texte'],
+        ['Travail de Nils','Dessiner le bateau'],
+        ['Moment proposé','À la pause']
+      ],
+      taskTitle:'Un message à votre binôme',
+      task:['Vous êtes Lila. Écrivez un message à Nils. Proposez de préparer l’affiche à la pause. Dites ce que vous faites et demandez-lui de dessiner le bateau.','Bonjour Nils, on fait l’affiche ensemble à la pause ? J’écris le texte. Tu peux dessiner le bateau ? Merci ! Lila'],
+      review:'Nils sait-il quand vous rejoindre et quoi dessiner ?'
+    },
+    dialogueFirst:true,
+    dialogue:{
+      speakers:['Lila','Sam'],
+      order:[3,1,4,2],
+      lines:[
+        'Sam, qui a des idées pour le dessin ?',
+        'Nils est très créatif. Tu veux travailler avec lui ?',
+        'Oui, je peux écrire le titre pendant qu’il dessine.',
+        'Parfait, je vous inscris ensemble.'
+      ],
+      change:['Lila veut écrire la date aussi. Complétez sa réponse.','Oui, je peux écrire le titre et la date pendant qu’il dessine.']
+    },
+    forms:[
+      ['Dites ce que vous savez faire.','Je sais écrire un texte court.'],
+      ['Demandez de l’aide.','Qui peut dessiner avec moi ?'],
+      ['Proposez une personne et dites pourquoi.','Je propose Nils. Il est créatif.'],
+      ['Vérifiez le partage des tâches.','Alors, j’écris et il dessine ?']
+    ],
+    help:'Je sais… · Qui peut… ? · Je propose… · Il est… · Et moi, je…',
+    partner:'Tu préfères travailler avec Tom ?',
+    reply:'Il est en vacances. Je préfère travailler avec Nils.',
+    cards:['Lila','Sam','Observation'],
+    roles:[
+      'Vous êtes Lila. Vous savez écrire un titre pour l’affiche. Demandez à Sam qui peut faire le dessin. Proposez de commencer à la pause.',
+      'Vous êtes Sam. Tom est absent. Vous connaissez un collègue créatif, Nils. Montrez son dessin et proposez son aide. Vérifiez qui fait quoi.'
+    ],
+    observation:'Les deux collègues ont-ils expliqué leur choix et attribué chaque tâche à une personne ?',
+    success:'Je peux écrire le titre. Qui peut dessiner ? — Nils est créatif. Regarde ce bateau ! — Très bien. On commence à la pause ? — Oui. Tu écris et Nils dessine ? — C’est ça.',
+    twistFor:'B',
+    twist:'Nils a oublié sa boîte de crayons. Demandez à Lila de lui en prêter.',
+    outcome:'Nils a oublié ses crayons. Tu peux lui prêter les tiens ?',
+    events:[
+      'Crayons oubliés',
+      {label:'Pause trop courte',twistFor:'A',twist:'Vous avez cinq minutes. Proposez de finir le travail plus tard.',outcome:'On écrit le titre maintenant et on finit après la pause ?'},
+      {label:'Nouvelle collègue',twistFor:'B',twist:'Léa veut aider. Proposez une troisième tâche.',outcome:'Léa peut imprimer les affiches.'}
+    ],
+    transfer:['Un buffet ouvre dans une heure. Proposez à votre collègue de préparer les sandwichs. Dites ce que vous faites de votre côté.','Tu peux préparer les sandwichs ? Moi, je mets les verres et les serviettes sur la table.'],
+    field:'Observez une affiche dans votre école. Repérez le titre et l’image.',
+    fieldQuestion:'Si vous préparez une affiche à deux, quelle tâche choisissez-vous ?',
+    guide:{
+      first:'Repérer une compétence utile.',
+      second:'Se mettre d’accord à deux.',
+      spot:'Suivre le bateau du modèle à l’affiche.',
+      hear:'Repérer le collègue en vacances.',
+      read:'Placer le titre et la date.',
+      teach:'Faire entendre créatif et créative.',
+      check:'Faire nommer les deux tâches.',
+      props:'Une feuille, un stylo et des crayons.',
+      support:'Mimer écrire puis dessiner.',
+      game:'Justifier le choix du binôme.',
+      challenge:'Trouver une tâche pour Léa.',
+      result:'Chacun sait quoi faire et quand.'
+    },
+    criteria:[
+      'Nomme une compétence.',
+      'Décrit une qualité.',
+      'Propose un collègue disponible.',
+      'Répartit les tâches.'
+    ],
+    follow:'En binôme, créez une petite affiche pour annoncer le buffet.'
+  },
 }
