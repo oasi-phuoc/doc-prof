@@ -244,7 +244,7 @@ for (const [level,count,wordsCount] of [['a1',84,1309],['a2',55,830]]) test(leve
       assert.ok(grammar.every(i=>i.options.grammarRevision===2),unit)
     } else if (unit==='saisons') {
       assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)
-      assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[151,152,153,154,155],unit)
+      assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[1351,1352,1353,1354,1355,1356,1357,1358,1359,1360],unit)
       assert.ok(grammar.every(i=>i.options.grammarRevision===3),unit)
     } else if (unit==='caractere') {
       assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)

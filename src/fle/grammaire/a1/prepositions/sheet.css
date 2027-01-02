@@ -30,3 +30,13 @@
 [data-unit="descriptionLieu"] .prep-practice[data-kind="aide"] .fp-list img { height:16mm; width:26mm; }
 [data-unit="descriptionLieu"] .prep-practice[data-kind="aide"] .fp-list { row-gap:2.8mm; }
 .fle-activity .prep-practice .prep-trio img { display:block; }
+[data-unit="saisons"] .prep-cards .fo-answers .fp-gap { width:11em; }
+[data-unit="saisons"] .prep-cards .prep-diagram img { width:38mm; height:28mm; }
+[data-unit="saisons"] .prep-cards .prep-data img { width:26mm; height:19mm; }
+[data-unit="saisons"] .prep-cards .prep-data { font-size:12pt; }
+[data-unit="saisons"] .prep-cards[data-kind="presenter"] .fr-header {
+  position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2mm 4mm;
+}
+[data-unit="saisons"] .prep-cards[data-kind="presenter"] .fr-header > .fle-num { position:absolute; inset:0 auto auto 0; }
+[data-unit="saisons"] .prep-cards[data-kind="presenter"] .fr-header > b:nth-child(2) { grid-column:1 / -1; padding-left:8mm; }
+[data-unit="saisons"] .prep-cards .fr-hint { text-align:center; font-size:12pt; }

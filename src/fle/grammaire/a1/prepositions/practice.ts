@@ -1,14 +1,15 @@
 import { createRng } from '@/math/rng'
 import { series } from '../../../comprehension/practice'
 import { placeRows } from './places'
-import { lieux } from './formats'
+import { seasonRows } from './seasons'
+import { lieux, saisons } from './formats'
 import type { Format } from './formats'
 import type { Entry } from './cards'
 
 export function prepositionPractice(id:number,format:Format,draw:number,quantity?:number){
   const rng=createRng(draw+id*991)
-  const [,,initial,max]=lieux[id]
-  const source=placeRows(format,rng)
+  const [,,initial,max]=lieux[id]??saisons[id]
+  const source=lieux[id]?placeRows(format,rng):seasonRows(format,rng)
   const rows=source.rows
   const minimum=format==='relier'?2:1
   const count=Math.max(minimum,Math.min(quantity||initial,max))

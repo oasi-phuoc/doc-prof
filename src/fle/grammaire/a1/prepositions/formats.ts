@@ -16,6 +16,20 @@ export const lieux:Record<number,Etape>={
   1310:['Décrire un lieu','Écrivez trois phrases pour décrire chaque plan. Utilisez les trois expressions proposées.',2,12,'Chaque phrase situe un objet par rapport au repère central.'],
 }
 
+export const saisons:Record<number,Etape>={
+  1351:['La bonne forme','Soulignez la bonne préposition et réécrivez la phrase.',6,100,'La préposition doit convenir à la saison ou à la fête.'],
+  1352:['Compléter avec une aide','Complétez les phrases avec les prépositions proposées. Vous pouvez les réutiliser.',10,100,'Les trois prépositions apparaissent dans la série de base.'],
+  1353:['Compléter sans aide','Complétez chaque phrase avec la préposition qui convient.',10,100,'Au printemps et au Nouvel An, en été, en automne et en hiver, à Noël et à Pâques.'],
+  1354:['Relier les deux parties','Reliez chaque dessin au groupe de mots qui indique le moment.',7,8,'Chaque image correspond à un seul groupe de temps.'],
+  1355:['Cocher l’intrus','Cochez la seule phrase incorrecte de chaque groupe.',6,33,'Une seule des trois phrases emploie une préposition incorrecte.'],
+  1356:['Observer un calendrier','Observez chaque calendrier. Complétez les trois phrases avec la préposition et le moment.',2,12,'Chaque phrase reprend un moment du calendrier avec sa préposition.'],
+  1357:['Lire une fiche d’activités','Écrivez trois phrases pour présenter le programme, comme dans l’exemple.',1,1,'Les trois activités sont associées au bon moment sur la fiche et le calendrier.'],
+  1358:['Remettre les mots dans l’ordre','Remettez les mots dans l’ordre et écrivez la phrase.',4,24,'La phrase doit contenir une activité et un groupe de temps.'],
+  1359:['Changer de saison','Réécrivez la phrase pour la saison entre parenthèses. Adaptez la préposition.',5,50,'Le printemps prend au. Les trois autres saisons prennent en.'],
+  1360:['Présenter un programme','Écrivez trois phrases avec « on » pour chaque calendrier. Utilisez les trois activités proposées, dans l’ordre.',2,12,'Les trois phrases indiquent quand ont lieu les activités proposées.'],
+}
+
 export function prepositionFormat(unit:string,id:number){
+  if(unit==='saisons' && saisons[id]) return formats[id-1351]
   if(unit==='descriptionLieu' && lieux[id]) return formats[id-1301]
 }

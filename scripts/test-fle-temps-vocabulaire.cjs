@@ -123,7 +123,7 @@ test('A1.4 · une théorie, les ateliers actifs et les cinquante situations arch
     const intro=pages.filter(p=>p.part==='grammaire')
     assert.equal(intro.length,1,unit)
     assert.equal(intro[0].grammarRevision,3)
-    const ids=unit==='heureInvitation'?[161,162,163,164,165]:unit==='dateInvitation'?[131,132,133,134,135]:unit==='saisons'?[151,152,153,154,155]:unit==='mois'?[141,142,143,144,145]:[4,6,7,8,11,16]
+    const ids=unit==='heureInvitation'?[161,162,163,164,165]:unit==='dateInvitation'?[131,132,133,134,135]:unit==='saisons'?[1351,1352,1353,1354,1355,1356,1357,1358,1359,1360]:unit==='mois'?[141,142,143,144,145]:[4,6,7,8,11,16]
     assert.equal(intro[0].step.session.tasks[0].id,ids[0])
     const exercises=plan(lesson,unit,{part:'grammaire',grammarRevision:3,training:{subject:'grammaire',ids}})
     assert.deepEqual(exercises.flatMap(s=>s.session.tasks.map(t=>t.id)).sort((a,b)=>a-b),ids)

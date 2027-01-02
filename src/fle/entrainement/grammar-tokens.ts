@@ -19,6 +19,7 @@ function familyClass(word:string,next?:string) {
   if (/^(?:célibataires?|veufs?|veuves?|seule?s?|(?:fiancé|marié|divorcé|séparé)e?s?|ancienne|meilleure)$/.test(word)) return 'a'
   if (/^(?:aujourd|hui|aujourd’|ici|voici)$/.test(word)) return 'r'
   if (['devant','derrière','sous','entre','au-dessus','au-dessous','en'].includes(word)) return 's'
+  if (/^(danse|joue|chante|voyage|marche|cuisine)$/.test(word)) return 'v'
   if (word==='et') return 'c'
   return 'n'
 }

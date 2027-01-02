@@ -87,10 +87,10 @@ test('A1.4.3 · 50 programmes, deux sens de déplacement et quatre cartes avec l
   }
 })
 
-test('A1.4.3 · ateliers illustrés, personnalisation et accès aux anciennes séances',()=>{
-  assert.deepEqual(menu.map(i=>i.id),['theorie',...[151,152,153,154,155].map(id=>'grammaire-'+id)])
-  for(const {options} of menu.slice(1)){
-    const id=options.training.ids[0]
+require('./check-fle-prepositions.cjs')(unit,1351)
+test('A1.4.3 · personnalisation et accès aux anciennes séances illustrées',()=>{
+  for(const id of [151,152,153,154,155]){
+    const options={part:'grammaire',grammarRevision:3,training:{subject:'grammaire',ids:[id]}}
     const {value,max}=grammarRange(unit,id)
     const pool=practicePool(activity.lesson,generate(options))
     assert.equal(pool.values.length,max)
