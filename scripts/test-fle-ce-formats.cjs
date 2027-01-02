@@ -4,7 +4,7 @@ const { createElement } = require('react')
 const { renderToStaticMarkup } = require('react-dom/server')
 const { root, load } = require('./gattegno-loader.cjs')
 const get = name => load(root + '/src/fle/' + name)
-const { extraReading, labels, writtenChoices } = get('documents')
+const { extraReading, labels, writtenChoices, readingIndices } = get('documents')
 const { readingBank } = get('lectures/bank')
 const { scenePool } = get('comprehension/scenarios')
 const { noticeArt } = get('documents/notice-art')
@@ -324,7 +324,8 @@ function checkOriginality(key, text) {
 // La première série conserve ses indices et précède les nouveaux supports.
 for (const [unit, first] of Object.entries(firstIndex)) {
   const rows = writtenChoices(unit, 'CE')
-  const counts = Object.keys(labels).map(genre => rows.filter(r => r.genre === genre).length)
+  const active = readingIndices(unit).map(i => rows[i])
+  const counts = Object.keys(labels).map(genre => active.filter(r => r.genre === genre).length)
   assert.ok(counts.every(n => n >= 10), unit + ' · ' + counts)
   assert.ok(!extraReading(unit, first - 1)?.source.id.startsWith('fle-ce/'))
   // Conserver toutes les situations originales des séries existantes.
@@ -411,6 +412,6 @@ for (const [unit, first] of Object.entries(firstIndex)) {
       assert.ok(student.includes(genre === 'sent' ? 'Messages envoyés' : 'Boîte de réception'), key)
     }
   }
-  console.log(unit, first, '→', rows.length, 'lectures ·', counts.join(' / '))
+  console.log(unit, first, '→', active.length, 'lectures ·', counts.join(' / '))
 }
 console.log(texts.size, 'textes inédits ·', 4 * texts.size, 'questions corrigées')

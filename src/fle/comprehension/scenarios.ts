@@ -11,7 +11,7 @@ import { scenarios } from '../scenarios/scenes'
 import { contextes } from '../scenarios/contextes'
 import { suites } from '../scenarios/ecoutes'
 import { createRng, shuffle } from '@/math/rng'
-import { extraReading } from '../documents'
+import { extraReading, readingIndex } from '../documents'
 import { fromTcf, objectQuestion, question, type Pool } from './questions'
 
 const shared:Record<string,string[]> = {
@@ -48,6 +48,7 @@ const contextKeys = ['@lieu','@projet','@objet','@incident','@solution']
 const objects=Object.values(contextes).map(entry=>entry[2])
 export function scenePool(unit:string,index:number,advanced:boolean):Pool {
   if (unit==='salutations' && index>=firstDiscussion && index<firstMessage) return conversationPool(index-firstDiscussion)
+  index=readingIndex(unit,index)
   const supplement=extraReading(unit,index)
   if (supplement) {
     const rng=createRng(index+unit.length)

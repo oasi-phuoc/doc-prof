@@ -1,6 +1,6 @@
 import { ImageField } from '@/tcf/fields'
 import { tcfImageSrc } from '@/tcf/media'
-import { extraReading, extraWriting, messagePicture, writingIndices, labels, writtenChoices, writingType } from '../documents'
+import { readingIndex, readingIndices, extraReading, extraWriting, messagePicture, writingIndices, labels, writtenChoices, writingType } from '../documents'
 import { SelectBox } from '@/components/generator/SelectBox'
 import { speakingStories } from './speakingStories'
 import type { Options } from '../dossier/parcours'
@@ -25,14 +25,14 @@ export function ScenarioFields({options,unit,level,update}:{
   const writings = options.part === 'PE' ? writingBank(unit) : undefined
   const current = readings ?? (options.writingRevision ? writings : undefined)
   const bank = current ?? scenarios(unit)
-  const index=options.scenario ?? 0
+  const index=options.part==='CE' ? readingIndex(unit,options.scenario ?? 0) : options.scenario ?? 0
   const entries=oral || (writings && !options.writingRevision) ? [] : writtenChoices(unit,options.part)
   const writing=options.part==='PE'
   const formats={...labels,prompt:'Type 1 · Consigne seule',sms:writing?'Type 2 · WhatsApp':labels.sms,email:'Type 3 · E-mail'}
   const keys=entries.map((item,i)=>writing ? writingType(unit,i) : item.genre)
-  const indices=writing && entries.length ? writingIndices(unit) : entries.map((_,i)=>i)
-  if (writing && entries[index] && !indices.includes(index)) indices.push(index)
-  const genres=writing ? (['prompt','sms','email'] as const).filter(key=>keys.includes(key)) : [...new Set(keys)]
+  const indices=writing && entries.length ? writingIndices(unit) : options.part==='CE' ? [...readingIndices(unit)] : entries.map((_,i)=>i)
+  if (entries[index] && !indices.includes(index)) indices.push(index)
+  const genres=writing ? (['prompt','sms','email'] as const).filter(key=>keys.includes(key)) : [...new Set(indices.map(i=>keys[i]))]
   const genre=keys[index]
   const assignment=writing ? extraWriting(unit,index) : undefined
   const task=assignment?.row
@@ -49,7 +49,7 @@ export function ScenarioFields({options,unit,level,update}:{
       onChange={value=>choose(indices.find(i=>keys[i]===value))}>
       {genres.map(key=><option key={key} value={key}>{formats[key]} ({indices.filter(i=>keys[i]===key).length})</option>)}
     </SelectBox>}
-    {(bank.length > 0 || entries.length > 0) && <SelectBox label="Situation" value={String(options.scenario ?? (oral ? 'original' : 0))}
+    {(bank.length > 0 || entries.length > 0) && <SelectBox label="Situation" value={String(oral ? options.scenario ?? 'original' : index)}
       onChange={value=>choose(value==='original' ? undefined : Number(value))}>
       {oral && unit!=='salutations' && <option value="original">Jeu de rôles du sous-thème</option>}
       {entries.length ? indices.filter(i=>keys[i]===genre).map((i,n)=><option key={i} value={i}>

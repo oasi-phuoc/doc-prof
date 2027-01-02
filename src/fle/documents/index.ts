@@ -1,9 +1,11 @@
+import { readingLevel } from './lectures/support'
+import a1Selection from './lectures/selection-a1.json'
 import { lecturesPour } from './lectures/catalogue'
 import { poster } from './affiches'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
 import { writingBank, type Ecrit, readingBank } from '../ecrits'
-import { scenarios } from '../scenarios/scenes'
+import { scenarios, sceneCount } from '../scenarios/scenes'
 import { dedicatedReplies, illustratedTasks, communicationTasks } from './sujets'
 import readings from './selection.json'
 import replies from './reponses.json'
@@ -73,8 +75,12 @@ const additions=(unit:string)=>[...priorTasks(unit),...communicationTasks(unit)]
 export function firstWriting(unit:string) {
   return communicationTasks(unit).length ? (writingBank(unit) ?? scenarios(unit)).length + priorTasks(unit).length : 0
 }
+// Les anciennes fiches réservaient les vingt premières places aux scénarios.
+function readingOffset(unit:string) {
+  return readingBank(unit)?.length ?? (readingLevel(unit)==='fle-a1' ? sceneCount : scenarios(unit).length)
+}
 export function extraReading(unit:string,index:number) {
-  const offset=index-(readingBank(unit) ?? scenarios(unit)).length
+  const offset=index-readingOffset(unit)
   return offset<0 ? undefined : readingList(unit)[offset]
 }
 export function extraWriting(unit:string,index:number) {
@@ -141,19 +147,55 @@ export function writingIndices(unit:string,mode?:WritingMode) {
   return ids.filter(i=>!mode || writingType(unit,i)===mode)
 }
 
+// Le numéro d’un support enregistré ne change pas lors d’une révision du
+// catalogue. En A1, seules les lectures rédigées pour le sous-thème et les
+// documents partagés retenus individuellement entrent dans les tirages.
+const sharedA1:Record<string,string[]> = a1Selection
+const readingIds = new Map<string,number[]>()
+export function readingIndices(unit:string):readonly number[] {
+  const saved=readingIds.get(unit)
+  if (saved) return saved
+  const bank=readingBank(unit)
+  const offset=readingOffset(unit)
+  const a1=readingLevel(unit)==='fle-a1'
+  const keep=sharedA1[unit] ?? []
+  const ids=Array.from({length:a1 && !bank ? 0 : offset},(_,i)=>i)
+  const situations:number[]=[]
+  const shared:number[]=[]
+  readingList(unit).forEach(({source,genre},i)=>{
+    if (a1 && !bank && genre==='situation' && source.id.startsWith('fle-ce/')) situations.push(offset+i)
+    else if (!a1 || source.id.startsWith('fle-ce/')) ids.push(offset+i)
+    else if (keep.includes(source.id)) shared.push(offset+i)
+  })
+  ids.unshift(...situations)
+  ids.push(...shared)
+  readingIds.set(unit,ids)
+  return ids
+}
+
+// Les anciennes positions des scénarios oraux n’avaient pas de support de
+// lecture. Leur substituer un document complet, questions et corrigé compris.
+// Un document partagé déjà enregistré, lui, reste accessible à son numéro.
+export function readingIndex(unit:string,index:number) {
+  if (readingLevel(unit)!=='fle-a1' || readingBank(unit) || index>=sceneCount) return index
+  return readingIndices(unit)[index]
+}
+
 // Intercaler les formats dans une série sans renuméroter les supports enregistrés.
 // Le premier exercice reste celui que l’enseignant a choisi.
 export function writtenOrder(unit:string,part:'CE'|'PE',start:number) {
   const rows=writtenChoices(unit,part)
+  const indices=part==='CE' ? readingIndices(unit) : rows.map((_,i)=>i)
+  const first=Math.max(0,indices.indexOf(part==='CE' ? readingIndex(unit,start) : start))
   const groups=new Map<Genre,number[]>()
-  for(let i=0;i<rows.length;i++) {
-    const index=(start+i)%rows.length
+  for(let i=0;i<indices.length;i++) {
+    const index=indices[(first+i)%indices.length]
     const genre=rows[index].genre
     if(!groups.has(genre)) groups.set(genre,[])
     groups.get(genre)!.push(index)
   }
   const order:number[]=[]
-  for(let round=0;order.length<rows.length;round++) {
+  for(let round=0;order.length<indices.length;round++) {
     for(const indices of groups.values()) if(round<indices.length) order.push(indices[round])
   }
   return order

@@ -6,7 +6,7 @@ const {a1Readings,illustratedReadings} = get('fle/lectures/a1/index')
 const {a1Choices} = get('fle/lectures/a1/choices')
 const {writingBank} = get('fle/ecriture/bank')
 const readings = Object.entries(a1Readings)
-const {writtenChoices}=get('fle/documents')
+const {writingIndices,readingIndices}=get('fle/documents')
 const {redrawDossier} = get('fle/dossier/worksheet')
 const {selectionFor,comprehensionPicks,selectedFlePages}=get('components/generator/fle-selection')
 const {fleTypes} = get('fle/catalog')
@@ -15,16 +15,16 @@ const {defaultPage} = get('math/catalog')
 const {buildWorksheets} = get('math/generate')
 const {subthemes} = get('fle/dossier/debut')
 const domain = 'fle-a1'
-test('CE A1 · 25 lectures et passage à la même situation écrite quand elle existe',()=>{
+test('CE A1 · 25 lectures, choix du support et passage à la production écrite',()=>{
   for(const [unit] of readings){
     const topic = Object.keys(subthemes).find(t=>subthemes[t].includes(unit))
     const exerciseType = fleTypes.find(t=>t.topic===topic && unitFor(t)===unit).id
     const block = {...defaultPage(domain),topic,exerciseType,fleDossier:{part:'CE',scenario:24,advanced:true}}
     const menu = selectionFor(domain,block)
     const all=comprehensionPicks(menu,block,'CE')
-    const total=writtenChoices(unit,'CE').length
+    const total=readingIndices(unit).length
     assert.equal(all.length,total,unit)
-    assert.deepEqual(all.map(p=>p.scenario).sort((a,b)=>a-b),Array.from({length:total},(_,i)=>i),unit)
+    assert.deepEqual(all.map(p=>p.scenario).sort((a,b)=>a-b),[...readingIndices(unit)].sort((a,b)=>a-b),unit)
     // Les 25 situations de départ gardent leurs deux versions et leurs sept questions.
     const picks=all.filter(p=>p.scenario<a1Readings[unit].length)
     assert.equal(picks.length,25)
@@ -40,12 +40,14 @@ test('CE A1 · 25 lectures et passage à la même situation écrite quand elle e
     assert.equal(generate([{id:'PO'}])[0].fleDossier.scenario,undefined,unit)
     assert.equal(generate([{id:'PO',scenario:4}])[0].fleDossier.scenario,4,unit)
     const pe = generate([{id:'PE'}])[0].fleDossier
-    assert.equal(pe.scenario,24 % writtenChoices(unit,'PE').length,unit)
+    // Sans choix explicite, la production écrite s’ouvre sur la première consigne disponible.
+    assert.equal(pe.scenario,writingIndices(unit,'prompt')[0],unit)
+    assert.equal(generate([{id:'PE',scenario:24}])[0].fleDossier.scenario,24,unit)
     assert.equal(pe.advanced,true)
     const seen = new Set()
     for(let seed=0;seed<total-1;seed++){
       const next=redrawDossier(pages[1].fleDossier,seed,2,undefined,unit)
-      assert.ok(next.scenario>0 && next.scenario<total,unit)
+      assert.ok(next.scenario>0 && readingIndices(unit).includes(next.scenario),unit)
       seen.add(next.scenario)
     }
     assert.equal(seen.size,total-1,unit)

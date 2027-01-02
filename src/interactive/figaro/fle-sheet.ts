@@ -7,7 +7,7 @@ import { scenarioPlay } from '@/fle/dossier/RoleCards'
 import { oralPractice, writtenPractice } from '@/fle/scenarios/production-practice'
 import { speakingStories } from '@/fle/scenarios/speakingStories'
 import { production, scenarios } from '@/fle/scenarios/scenes'
-import { extraReading, extraWriting, messagePicture, originalLayout, writtenChoices, type Layout } from '@/fle/documents'
+import { readingIndices, readingIndex, extraReading, extraWriting, messagePicture, originalLayout, writtenChoices, type Layout } from '@/fle/documents'
 import { writingImage } from '@/fle/ecriture/a1/illustrations'
 import { monthImages } from '@/fle/ecriture/a1/mois'
 import { greetingArt } from '@/fle/salutations-texts'
@@ -103,7 +103,8 @@ export function readingClock(unit: string, index: number) {
 }
 
 function reading(face: Face, image: Media) {
-  const { unit, options: { scenario = 0, advanced = false } } = face
+  const { unit, options: { advanced = false } } = face
+  const scenario = readingIndex(unit,face.options.scenario ?? 0)
   const other = extraReading(unit, scenario)
   const document = readingBank(unit)?.[scenario]
   const scene = document || other ? undefined : production(scenarios(unit)[scenario], advanced)
@@ -195,8 +196,9 @@ type Draw = { id: string; name: string }
  * A shared document may occur in more than one unit. */
 export function formatCounts(unit: string, activity: keyof typeof genres) {
   const counts = new Map<string, number>()
-  const entries = activity === 'co' ? documentsFor(unit).filter(doc => doc?.src) :
+  const rows = activity === 'co' ? documentsFor(unit).filter(doc => doc?.src) :
     writtenChoices(unit, activity === 'ce' ? 'CE' : 'PE')
+  const entries = activity === 'ce' ? readingIndices(unit).map(i => rows[i]) : rows
   for (const { genre } of entries) counts.set(genre, (counts.get(genre) ?? 0) + 1)
   return counts
 }
@@ -230,8 +232,8 @@ export function fleActivity({ id: unit, name }: Draw, activity: Activity | 'co',
       }
     } else if (activity === 'pe' || activity === 'ce') {
       const rows = writtenChoices(unit, part)
-      const selected = select(rows.flatMap((row, i) => (!genre || row.genre === genre) &&
-        !used.has(row.title) ? [i] : []))
+      const indices = activity === 'ce' ? readingIndices(unit) : rows.map((_, i) => i)
+      const selected = select(indices.filter(i => (!genre || rows[i].genre === genre) && !used.has(rows[i].title)))
       face.options.scenario = selected
       if (activity === 'pe') {
         face.options.writingRevision = 1

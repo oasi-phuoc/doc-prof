@@ -23,6 +23,55 @@ export function production(scene:Scene, advanced = false) {
   }
 }
 
+// Une pièce personnelle, un justificatif ou un médicament ne se donne pas.
+// L’annonce des anciennes activités utilise un objet choisi pour cet usage.
+const dons:Record<keyof typeof contextes,string> = {
+  nationalites:'un atlas', metiers:'une blouse de travail', 'a1-l02':'un cadre photo',
+  etatCivil:'un album de mariage neuf', parente:'un album photo vide',
+  descriptionLieu:'une lampe de bureau', caractere:'un livre de contes', portrait:'une écharpe rouge',
+  mois:'un calendrier en bois', dateInvitation:'un jeu de société', saisons:'un arrosoir', heureInvitation:'un réveil',
+  'a1-l03':'une guirlande', buffet:'un saladier', monCorps:'un tapis de sport', monVisage:'un miroir de poche',
+  adresse:'une boîte aux lettres', logements:'une lampe de salon', 'a1-l04':'une chaise pliante',
+  'a1-l05':'un mètre pliant', reparateurs:'une boîte à outils', pannes:'une lampe de poche',
+  'a1-l06':'un porte-clés', qualites:'un panier de courses', voisinage:'un jeu de cartes', animaux:'une laisse',
+  vieClasse:'un dictionnaire', 'a1-l07':'un cartable', campus:'une calculatrice', materiel:'une trousse',
+  devoirs:'un cahier neuf', inscription:'un classeur', tempsJournee:'une horloge', rituels:'un réveil',
+  'a1-l08':'un peignoir', troisRepas:'un plateau', quotidien:'un cabas', outilsBureau:'une agrafeuse',
+  'a1-l09':'une sacoche', entreprise:'un porte-documents', 'a1-l10':'une ceinture', cadeaux:'un jeu de construction',
+  couleurs:'un pull bleu', accessoires:'un foulard', matieres:'un coupon de coton', tenue:'un pantalon noir',
+  'a1-l11':'une carafe', boissons:'une gourde', marche:'un panier', 'a1-l12':'un sac à pain',
+  viennoiseries:'une corbeille à pain', patisseries:'un moule à gâteau', recette:'un verre doseur',
+  'a1-l13':'un livre sur le corps humain', consultation:'une pochette à documents', symptomes:'un thermomètre neuf',
+  soignants:'une blouse blanche', centres:'un guide de la ville', 'a1-l14':'une armoire à pharmacie vide',
+  medicaments:'un pilulier neuf', soins:'une trousse de toilette', blessures:'une paire de béquilles', garde:'un téléphone',
+  'a1-l15':'un guide de la ville', itineraire:'une boussole', lieuxVille:'un livre sur le quartier',
+  'a1-l16':'un sac de voyage', billets:'un portefeuille', voiture:'un siège pour enfant', autocar:'un coussin de voyage',
+  'a1-l17':'une petite valise', bagages:'un sac de voyage', formalites:'une pochette de voyage',
+  'a1-l18':'un guide des hôtels de Suisse', pension:'une cafetière', chambre:'une lampe de chevet',
+  paysages:'une paire de jumelles', meteo:'un parapluie', 'a1-l19':'une raquette', 'a1-l20':'un appareil photo',
+  musees:'un livre sur la peinture', lieuxCulturels:'un guide des musées', artistes:'une boîte de peinture',
+  'a2-l01':'un clavier', achatA2:'un pantalon neuf', paiementA2:'un porte-monnaie', livraisonA2:'un chariot pliant',
+  savA2:'un chargeur de téléphone', autoA2:'un grattoir à glace', 'a2-l02':'une valise à roulettes',
+  locationAutoA2:'un porte-vélos', 'a2-l03':'une étagère', visiteA2:'un rideau', demenagementA2:'un grand carton',
+  'a2-l04':'un classeur', sejourA2:'une pochette à documents', banqueA2:'une tirelire', forfaitA2:'un téléphone',
+  reportageA2:'un micro', 'a2-l05':'un livre sur les musées', piqueNiqueA2:'une couverture', 'a2-l06':'un jeu de cartes',
+  salsaA2:'une paire de chaussures de danse', 'a2-l07':'un dictionnaire', preparatifsA2:'une guirlande',
+  'a2-l08':'une table pliante', venteLivresA2:'une caisse de livres', 'a2-l09':'un cartable', collecteA2:'un manteau',
+  'a2-l10':'un livre de recettes', menuVegetarienA2:'un panier à légumes', 'a2-l11':'un tablier',
+  poterieA2:'un tour de potier', 'a2-l12':'une boîte de pinceaux', saladeA2:'un saladier', 'a2-l13':'un guide touristique',
+  sentierA2:'une paire de bâtons de marche', 'a2-l14':'une tente', gardeA2:'une trousse de secours vide',
+  'a2-l15':'une trousse de toilette', parcoursSanteA2:'un chronomètre', 'a2-l16':'un sac de sport',
+  coursesA2:'un panier', 'a2-l17':'une balance de cuisine', loyersA2:'une calculatrice', 'a2-l18':'un réveil',
+  pauseA2:'une cafetière', 'a2-l19':'un casque audio', orientationA2:'un guide des métiers', 'a2-l20':'une lampe de bureau',
+  boulangerieA2:'un moule à pain', 'a2-l21':'une sacoche', candidatureA2:'une imprimante', 'a2-l22':'une veste',
+  creationA2:'un chevalet', 'a2-l23':'une calculatrice', depotA2:'un gilet de sécurité', 'a2-l24':'un tableau blanc',
+  'fle-b1-l01':'un album photo vide', 'fle-b1-l02':'un classeur', 'fle-b1-l03':'un sac à dos',
+  'fle-b1-l04':'un livre sur les châteaux', 'fle-b1-l05':'un grille-pain', 'fle-b1-l06':'une veste de costume',
+  'fle-b1-l07':'un aspirateur', 'fle-b1-l08':'un tableau blanc', 'fle-b1-l09':'une canne de marche',
+  'fle-b1-l10':'un tapis de sport', 'fle-b1-l11':'un livre de cuisine', 'fle-b1-l12':'une lampe à piles',
+  'fle-b1-l13':'un appareil photo', 'fle-b1-l14':'une pince à déchets', 'fle-b1-l15':'un panier de vélo',
+}
+
 export const sceneCount = 20
 export function scenarios(unit:string):Scene[] {
   if (unit === 'salutations') return greetingGames.map(game=>game.scene)
@@ -30,6 +79,7 @@ export function scenarios(unit:string):Scene[] {
   const context = contextes[unit as keyof typeof contextes]
   if (!context) return []
   const [lieu,projet,objet,incident,solution] = context
+  const don = dons[unit as keyof typeof contextes]
   const lesson = chapter(unit)
   const b1 = lessonB1(unit)
   const capital = (word:string) => word.charAt(0).toUpperCase()+word.slice(1)
@@ -71,12 +121,12 @@ export function scenarios(unit:string):Scene[] {
       'Demande par écrit un entretien l’après-midi. Indique le jour et le but de ta visite.',
       'Bonjour, je voudrais '+projet+'. Puis-je venir mardi à 15 h pour un conseil ?',
       'Précise si tu souhaites un interprète et dans quelle langue.','Je souhaite aussi un interprète en ukrainien.'],
-    ['Une petite annonce','À donner : '+objet+'. Bon état. À retirer '+lieu+' samedi. Je ne fais pas d’envoi. Samira.',
-      'Merci de prévoir un sac. Si plusieurs personnes répondent, la priorité va à la première personne qui peut venir sur place.',
-      what,['Quel jour faut-il venir ?','Samedi.'],['Pourquoi faut-il se déplacer ?','Samira ne fait pas d’envoi.'],
+    ['Une petite annonce','Je déménage et je donne '+don+' en bon état. Vous pouvez venir samedi à la maison de quartier. Je ne fais pas d’envoi. Samira.',
+      'Je serai dans le hall de 9 h à midi. Écrivez-moi avant de venir pour réserver l’objet.',
+      ['Que donne Samira ?',capital(don)+'.'],['Quel jour faut-il venir ?','Samedi.'],['Pourquoi faut-il se déplacer ?','Samira ne fait pas d’envoi.'],
       'Écris à Samira pour réserver l’objet. Propose une heure pour le retrait.',
-      'Bonjour Samira, je cherche '+objet+'. Je peux venir samedi à 10 h. Est-ce possible ?',
-      'Confirme le lieu et indique ce que tu apporteras.','Je serai '+lieu+' avec un sac.'],
+      'Bonjour Samira, je cherche '+don+'. Je peux venir samedi à 10 h. Est-ce possible ?',
+      'Confirme le lieu et précise comment tu viendras.','Je viendrai en bus à la maison de quartier.'],
     ['Un message à traduire','Mila écrit à son voisin. « Je dois '+projet+'. '+incident+' Peux-tu téléphoner avec moi ? »',
       'Mila comprend bien le français écrit. Au téléphone, elle demande souvent de répéter car les gens parlent vite.',
       ['Qui reçoit la demande ?','Le voisin de Mila.'],goal,['Pourquoi Mila demande-t-elle de l’aide au téléphone ?','Les gens parlent trop vite pour elle.'],

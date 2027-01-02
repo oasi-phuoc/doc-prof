@@ -326,7 +326,7 @@ export const devoirs:Support[] = [
     ['Que doit écrire chaque élève ?','Ses propres phrases','Le texte de son voisin','Un numéro'],
     ['Quelle action est interdite ?','Rendre le même texte','Chercher un mot','Écrire dans son cahier']],
   [['notice'],'La salle d’attente des examens',
-    'Le centre d’examens demande aux candidats d’choisir leur étage selon la première lettre de leur nom de famille. Pour les noms de A à M, restez au rez-de-chaussée. Pour les noms de N à Z, montez au premier étage. Gardez votre convocation à la main.',
+    'Le centre d’examens demande aux candidats de choisir leur étage selon la première lettre de leur nom de famille. Pour les noms de A à M, restez au rez-de-chaussée. Pour les noms de N à Z, montez au premier étage. Gardez votre convocation à la main.',
     ['Qui reçoit cette consigne ?','Les candidats','Les voisins','Les chauffeurs'],
     ['Quelle partie du nom est importante ?','La première lettre','La dernière lettre','Toutes les lettres'],
     ['Où attend Madame Roy ?','Au premier étage','Au rez-de-chaussée','Au deuxième étage'],

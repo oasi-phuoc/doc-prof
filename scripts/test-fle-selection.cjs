@@ -7,7 +7,7 @@ const {subthemes} = get('fle/dossier/debut')
 const {unitFor,wordBank} = get('fle/dossier/parcours')
 const {supports} = get('fle/co/banque')
 const {listeningOrder,documentsFor} = get('fle/co/media')
-const {writtenChoices,writingIndices,writingType} = get('fle/documents')
+const {writtenChoices,writingIndices,writingType,readingIndices,readingIndex,extraReading} = get('fle/documents')
 const shortLists = {portrait:22,dateInvitation:13,mois:12,saisons:12,heureInvitation:12}
 const {programme} = get('fle/b1/programme')
 const {writingBank} = get('fle/ecriture/bank')
@@ -49,7 +49,7 @@ test('Le sélecteur couvre chaque sous-thème et les quatre compétences',()=>{
       if (unit) assert.equal(new Set(audio.map(a=>a.track)).size,audio.length,key)
       audios+=audio.length
       for(const list of skills.slice(1)) {
-        const total = list === skills[2] ? 21 : writtenChoices(key,list===skills[1]?'CE':'PE').length
+        const total = list === skills[2] ? 21 : list === skills[1] ? readingIndices(key).length : writtenChoices(key,'PE').length
         assert.equal(list.length,total,key)
         assert.equal(new Set(list.map(p=>p.scenario)).size,total,key)
       }
@@ -144,7 +144,7 @@ test('Le sélecteur couvre chaque sous-thème et les quatre compétences',()=>{
 // Les verbes et les nombres peuvent être balisés dans la consigne.
 const instructionText = page => page.replace(/<\/?strong>|<span class="worksheet-numeral">|<\/span>/g,'')
 
-test('Chaque scénario donne deux écrits et un corrigé cohérent',()=>{
+test('Chaque scénario donne un support et un corrigé cohérent',()=>{
   for(const unit of ['identite',...Object.keys(suites)]) {
     const level = unit.startsWith('fle-b1') ? 'B1' : unit.endsWith('A2') || unit.startsWith('a2-') ? 'A2' : 'A1'
     for (const [scenario,scene] of scenarios(unit).entries()) {
@@ -153,6 +153,15 @@ test('Chaque scénario donne deux écrits et un corrigé cohérent',()=>{
       }))
       for (const part of ['CE','PE']) {
         const standard=render(part,false,false), advanced=render(part,true,false)
+        if (part==='CE' && readingIndex(unit,scenario)!==scenario) {
+          const index=readingIndex(unit,scenario)
+          assert.ok(extraReading(unit,index).source.id.startsWith('fle-ce/'+unit+'/'))
+          assert.equal(standard,advanced)
+          assert.ok(standard.includes('data-scenario="'+index+'"'),unit)
+          assert.ok(!standard.includes('fd-key'))
+          assert.ok(render(part,true,true).includes('fd-key'))
+          continue
+        }
         assert.notEqual(standard,advanced,unit)
         assert.equal(standard.includes('fd-key'),false)
         const text = part==='CE' ? readingBank(unit)?.[scenario]?.[2] ?? scene[2] : ['identite','nationalites','metiers','salutations'].includes(unit) ? writingBank(unit)[scenario][5] : scene[8]
@@ -411,12 +420,13 @@ const {picked}=get('fle/comprehension/questions')
 const {bankPool}=get('fle/comprehension/resources')
 const {fleResources,generateFle}=get('fle/generate')
 
-test('CE · cinq questions choisies par défaut, des questions avancées et un corrigé par choix',()=>{
+test('CE · quatre ou cinq questions par défaut et un corrigé par choix',()=>{
   for(const unit of ['identite',...Object.keys(suites)]) {
     for(let i=0;i<sceneCount;i++) for(const advanced of [false,true]) {
       const pool=scenePool(unit,i,advanced)
-      assert.equal(pool.questions.length,advanced?(readingBank(unit)?7:6):5,pool.key)
-      assert.equal(picked(pool).length,5)
+      const replaced=readingIndex(unit,i)!==i
+      assert.equal(pool.questions.length,replaced?4:advanced?(readingBank(unit)?7:6):5,pool.key)
+      assert.equal(picked(pool).length,replaced?4:5)
       for(const q of pool.questions){
         assert.ok(q.prompt && q.answer && q.choices.length>=2,pool.key+' '+q.prompt)
         assert.equal(q.choices.filter(c=>c.correct).length,1)

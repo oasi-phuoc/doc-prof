@@ -214,9 +214,9 @@ for (let draw=0;draw<discussions.length;draw++) {
 const { comprehensionPicks } = load(root + '/src/components/generator/fle-selection')
 const { scenarioPlay } = load(root + '/src/fle/dossier/RoleCards')
 const skills = ['CO','CE','PO','PE'].map(skill=>comprehensionPicks(menu,block,skill))
-const { writtenChoices, extraReading }=load(root+'/src/fle/documents')
+const { writtenChoices, extraReading, readingIndices }=load(root+'/src/fle/documents')
 const { listeningOrder }=load(root+'/src/fle/co/media')
-assert.deepEqual(skills.map(picks=>picks.length), [listeningOrder('salutations').length,writtenChoices('salutations','CE').length,20,32])
+assert.deepEqual(skills.map(picks=>picks.length), [listeningOrder('salutations').length,readingIndices('salutations').length,20,32])
 assert.deepEqual(comprehensionPicks(menu,block,'PO2').length,10)
 assert.equal(comprehensionPicks(menu,block,'CO2').length,6)
 for (const seed of [12,13]) {

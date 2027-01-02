@@ -15,7 +15,7 @@ import { originRange } from '../grammaire/origine'
 import { etreRange } from '../grammaire/etre'
 import { splitVocabularyBlock } from '../entrainement/blocs'
 import { progression } from '../entrainement/progression'
-import { writingIndices, writingType } from '../documents'
+import { readingIndex, readingIndices, writingIndices, writingType } from '../documents'
 import { writingVersion } from '../ecrits'
 import { grammarVersion } from '../grammaire/banks'
 import { scenarioCount } from '../scenarios/count'
@@ -349,7 +349,10 @@ export function redrawDossier(options: Options, seed: number, trackCount: number
   const previous = (single && options.draws?.[single]) || options.draw || 0
   const draw = Math.abs(seed) % 2147483646 + 1
   const track = options.track ?? 0
-  const total = scenarioCount(unit, options.poMode==='scenes' ? 'PO2' : options.part)
+  const readings = options.part==='CE' && unit ? readingIndices(unit) : undefined
+  const total = readings?.length ?? scenarioCount(unit, options.poMode==='scenes' ? 'PO2' : options.part)
+  const current = readings ? readings.indexOf(readingIndex(unit,options.scenario ?? 0)) : options.scenario ?? 0
+  const next = (current+1+draw%Math.max(1,total-1))%total
   // Alterner la parité garantit un autre ordre, même avec deux cartes.
   const renewed = draw % 2 === previous % 2 ? draw + 1 : draw
   const listening = single ? single.startsWith('CO-') : options.part === 'CO' || options.part === 'all'
@@ -359,7 +362,8 @@ export function redrawDossier(options: Options, seed: number, trackCount: number
     ...(single ? { draws: { ...options.draws, [single]: renewed } } : { draw: renewed, draws: undefined }),
     ...(options.scenario != null && !listening && {
       ...(options.part === 'PE' && {...writingVersion(unit),writingPhoto:undefined}),
-      scenario:(options.scenario+1+draw%(total-1))%total,
+      ...(readings && {questions:undefined}),
+      scenario:readings ? readings[next] : next,
     }),
     ...(listening && trackCount > 1 &&
       { track: (track + 1 + draw % (trackCount - 1)) % trackCount,

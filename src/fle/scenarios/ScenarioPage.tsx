@@ -3,7 +3,7 @@ import { writingImage } from '../ecriture/a1/illustrations'
 import { monthImages } from '../ecriture/a1/mois'
 import { isPoster } from '../documents/Poster'
 import { Document } from '../documents/Document'
-import { extraReading, extraWriting, labels, messagePicture, originalLayout, writingIndices } from '../documents'
+import { readingIndex, extraReading, extraWriting, labels, messagePicture, originalLayout, writingIndices } from '../documents'
 import { greetingArt } from '../salutations-texts'
 import { imperativeVerbs } from '@/lib/activity-wording'
 import { renderActivityWords } from '@/components/sheet-copy'
@@ -46,7 +46,7 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
       <p className="fd-note"><b>Jouez</b> la scène à deux. <b>Prenez</b> chacun une carte, puis <b>échangez</b> les rôles.</p>
     </article>
   }
-  const index = options.scenario ?? 0
+  const index = part==='CE' ? readingIndex(unit,options.scenario ?? 0) : options.scenario ?? 0
   const other=part==='CE' ? extraReading(unit,index) : undefined
   const task=part==='PE' ? extraWriting(unit,index) : undefined
   const focus=readingFocus[unit]?.[index]

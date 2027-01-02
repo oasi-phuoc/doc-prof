@@ -541,4 +541,10 @@ export const essayage:Support[] = [
     ['Qui propose de changer de position ?','La sœur','Le vendeur','Le directeur'],
     ['Où la chemise serre-t-elle ?','Sur le ventre','Au cou','Aux mains'],
     ['Quel modèle demande la personne ensuite ?','Un modèle plus large','Un modèle plus court','Un modèle plus serré']],
+  [['mail','Samira Vidal','Boutique La Place'],'Le pantalon de mon fils',
+    'Bonjour,\nJ’ai acheté un pantalon pour mon fils samedi. À la maison, il a essayé le pantalon. La taille 38 est trop petite. Est-ce que je peux l’échanger contre le même modèle en 40 ? Je peux passer demain avec le pantalon et le ticket de caisse.\nSamira Vidal',
+    ['Pour qui Samira a-t-elle acheté le pantalon ?','Pour son fils','Pour son frère','Pour son père'],
+    ['Où a-t-il essayé le pantalon ?','À la maison','Dans la boutique','À l’école'],
+    ['Quelle taille Samira demande-t-elle ?','Du 40','Du 38','Du 36'],
+    ['Quel document va-t-elle apporter ?','Le ticket de caisse','Une carte d’identité','Un bon cadeau']],
 ]

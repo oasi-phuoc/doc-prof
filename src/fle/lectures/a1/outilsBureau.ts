@@ -276,7 +276,7 @@ export const outilsBureau: { description: string, lecture: Lecture }[] = [
     lecture: [
       "Un clavier pour deux langues",
       "À Bienne, Idris écrit en allemand et en français. Aujourd’hui, il doit taper « café ». Il cherche la lettre é sur son clavier. Sa voisine lui montre la touche à droite.",
-      "Idris travaille dans les deux langues à Bienne, en français et en allemand. Il écrit une invitation pour un café. Il trouve le e sans accent mais cherche le é. Sa voisine lui montre une touche sur la droite du clavier. Idris dessine la touche sur un papier et le colle sous l’écran pour la prochaine fois.",
+      "Idris travaille dans les deux langues à Bienne, en français et en allemand. Il écrit une invitation pour un café. Il trouve la lettre « e » sans accent mais cherche la touche « é ». Sa voisine lui montre une touche sur la droite du clavier. Idris dessine la touche sur un papier et le colle sous l’écran pour la prochaine fois.",
       ["Quelles langues Idris utilise-t-il à Bienne ?", "Le français et l’allemand.", "Le français et l’allemand", "Le français et l’italien", "L’allemand et l’anglais"],
       ["Quel mot Idris veut-il écrire avec un accent ?", "Café.", "Café", "Thé", "École"],
       ["Sur quel outil Idris cherche-t-il la lettre ?", "Le clavier.", "Le clavier", "La souris", "Le téléphone"],

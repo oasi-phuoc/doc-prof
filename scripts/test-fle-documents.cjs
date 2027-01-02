@@ -4,7 +4,7 @@ const {createElement}=require('react')
 const {renderToStaticMarkup}=require('react-dom/server')
 const {root,load}=require('./gattegno-loader.cjs')
 const get=path=>load(root+'/src/fle/'+path)
-const {extraWriting,extraReading,writtenChoices,writtenOrder}=get('documents')
+const {extraWriting,extraReading,readingIndices,writtenChoices,writtenOrder}=get('documents')
 const {scenarioCount}=get('scenarios/count')
 const {ScenarioPage}=get('scenarios/ScenarioPage')
 const {scenePool}=get('comprehension/scenarios')
@@ -21,11 +21,12 @@ for (const unit of units) {
   for (const part of ['CE','PE']) {
     const rows=writtenChoices(unit,part)
     assert.equal(scenarioCount(unit,part),rows.length)
-    for(const start of [0,rows.length-1]) {
+    const ids=part==='CE' ? [...readingIndices(unit)] : rows.map((_,i)=>i)
+    for(const start of [ids[0],ids.at(-1)]) {
       const order=writtenOrder(unit,part,start)
       assert.equal(order[0],start,unit)
-      assert.deepEqual([...order].sort((a,b)=>a-b),rows.map((_,i)=>i),unit)
-      const types=new Set(rows.map(r=>r.genre))
+      assert.deepEqual([...order].sort((a,b)=>a-b),[...ids].sort((a,b)=>a-b),unit)
+      const types=new Set(ids.map(i=>rows[i].genre))
       assert.equal(new Set(order.slice(0,types.size).map(i=>rows[i].genre)).size,types.size,unit)
     }
     const distinct=new Set()

@@ -1,5 +1,7 @@
 # FLE A1 · État des banques de questions
 
+Pour la compréhension écrite, voir [l’audit des lectures et des corrigés par sous-thème](audit-ce-fle-a1.md).
+
 ## Les 24 leçons dans le générateur
 
 Le [suivi des 24 leçons](taches-refonte-fle.md) indique les dossiers disponibles. Cet audit porte sur les 20 banques de parcours illustrés d’origine. A1.3, A1.4, A1.15 et A1.22 disposent de dossiers distincts et ne sont pas incluses dans les totaux de cet audit.

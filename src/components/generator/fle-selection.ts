@@ -7,7 +7,7 @@ import { blockFromPage } from '@/math/page-model'
 import { fleActivity } from '@/fle/catalog'
 import { fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
 import { readingBank, readingFormats, type formats } from '@/fle/ecrits'
-import { extraReading, firstWriting, writingIndices, writingType, writtenOrder } from '@/fle/documents'
+import { readingIndices, extraReading, firstWriting, writingIndices, writingType, writtenOrder } from '@/fle/documents'
 import { scenarioCount } from '@/fle/scenarios/count'
 import { fleResources } from '@/fle/generate'
 import { documentsFor, listeningOrder } from '@/fle/co/media'
@@ -44,6 +44,11 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
         {help:before.training.help,storyRevision:before.training.storyRevision,textIndex:before.training.textIndex,quantity:before.training.quantity,secondQuantity:before.training.secondQuantity,
           syllableColumns:before.training.syllableColumns,reconstruction:before.training.reconstruction,proposals:before.training.proposals}),
     }}),
+  }
+  if (fleDossier?.part==='CE' && fleDossier.scenario!=null && before?.part!=='CE') {
+    const activity=unit ?? fleActivity(item.type.id)
+    const indices=readingIndices(activity && unitFor(activity) || item.type.topic)
+    if (!indices.includes(fleDossier.scenario)) fleDossier.scenario=indices[0]
   }
   const native = fleActivity(item.id)
   const previous = fleActivity(block.exerciseType)
