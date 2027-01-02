@@ -96,3 +96,23 @@ test('Restaurant · refus avec de et d’ et commandes sans viande',()=>{
     assert.equal(new Set(tirage.map(([,r])=>r.split(',')[0])).size,2)
   }
 })
+test('Boulangerie · le produit change de nombre, la garniture reste identique',()=>{
+  const fiches=ateliersDeterminants['a1-l12']
+  for(const [s,p] of fiches[1146].lignes){
+    assert.equal(s.replace('un sandwich ','deux sandwichs ').replace('un wrap ','deux wraps '),p)
+    assert.ok(fiches[1147].lignes.some(([x,y])=>x===p&&y===s))
+  }
+  const exemples={'le thon':'au thon','la tomate':'à la tomate','l’œuf':'à l’œuf','les olives':'aux olives'}
+  for(const [indice,solution] of Object.entries(exemples)){
+    assert.ok(fiches[1143].lignes.some(([p,f,c])=>c===indice&&p.replace('…',f+(f.endsWith('’')?'':' ')).endsWith(solution+'.')))
+  }
+  for(let seed=0;seed<50;seed++){
+    const commandes=pratique(fiches[1152],'a1-l12',1152,seed).select().slice(0,7)
+    assert.ok(commandes.some(([,r])=>r.includes(' au ')))
+    assert.ok(commandes.some(([,r])=>r.includes(' aux ')))
+  }
+  const q=fiches[1152].lignes
+  assert.ok(q.some(([a,b])=>a==='deux tranches + les olives'&&b==='deux tranches de pain aux olives'))
+  assert.ok(q.some(([a,b])=>a==='une tranche + le fromage'&&b==='une tranche de pain au fromage'))
+  assert.ok(fiches[1151].lignes.every(([,solution])=>!solution.includes(' à le')))
+})

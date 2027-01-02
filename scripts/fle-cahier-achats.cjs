@@ -20,7 +20,8 @@ for(const [unit,notion,first,capacites] of parcours) {
   const page={exerciseType:activity.id,topic:activity.topic}
   const menu=fleMenu(activity,page).items.filter(i=>i.category==='Grammaire')
   const ids=capacites.map((_,i)=>first+i)
-  const actifs=unit==='a1-l11'?Array.from({length:15},(_,i)=>1121+i):ids
+  const debut={'a1-l11':1121,'a1-l12':1141}[unit]
+  const actifs=debut?Array.from({length:15},(_,i)=>debut+i):ids
   const face=options=>generateFle({...page,fleDossier:{...options,draw:33}},33).items[0].flePage.dossier
   function render(f,correction=false){
     const html=renderToStaticMarkup(createElement(Dossier,{face:f,lesson:activity.lesson,correction}))

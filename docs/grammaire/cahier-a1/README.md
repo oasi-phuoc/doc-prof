@@ -8,9 +8,9 @@ Dans le PDF, choisissez une leçon dans le sommaire. Les signets donnent accès 
 
 ## Retrouver les exercices dans le générateur
 
-**A1.1 et A1.2** · La [progression à jour](../refonte-a1-b1/parcours/a1-01-02.md) remplace les 21 exercices de « La famille » du PDF par 15 exercices. Le parcours actuel compte 426 modèles. Pour ajouter une variante, ouvrez **Composer la fiche → Grammaire → Exercices complémentaires**. Dans l’éditeur individuel, cherchez **En plus** sous la notion correspondante. Les compléments sont décochés sur une nouvelle fiche.
+**A1.1 et A1.2** · La [progression à jour](../refonte-a1-b1/parcours/a1-01-02.md) remplace les 21 exercices de « La famille » du PDF par 15 exercices. Le parcours actuel compte 436 modèles. Pour ajouter une variante, ouvrez **Composer la fiche → Grammaire → Exercices complémentaires**. Dans l’éditeur individuel, cherchez **En plus** sous la notion correspondante. Les compléments sont décochés sur une nouvelle fiche.
 
-**A1.3 à A1.24** suivent les 357 exercices des 79 rubriques du cahier. Sur 78 sous-thèmes du générateur, 76 proposent un exercice supplémentaire. A1.12.4 et A1.13.1 reprennent les quinze formats de « La famille » pour travailler les démonstratifs et les partitifs. La rubrique « La fête » est rattachée aux invitations. Les fiches enregistrées conservent leur banque et leur corrigé.
+**A1.3 à A1.24** suivent les 367 exercices des 79 rubriques du cahier. Sur 78 sous-thèmes du générateur, 75 proposent un exercice supplémentaire. A1.12.4, A1.13.1 et A1.14.1 reprennent les quinze formats de « La famille » pour travailler les démonstratifs, les partitifs et les garnitures avec « à ». La rubrique « La fête » est rattachée aux invitations. Les fiches enregistrées conservent leur banque et leur corrigé.
 
 Les 86 rubriques du cahier sont réparties entre les 85 sous-thèmes du catalogue. Dans la leçon 5, vous trouverez la théorie et les cinq exercices de **La fête** dans **Les invitations → Grammaire**. Le buffet conserve son entrée indépendante.
 

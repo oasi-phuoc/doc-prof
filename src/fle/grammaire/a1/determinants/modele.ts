@@ -35,7 +35,8 @@ export type Lecon = {
   transformations:string[][]
   changer:(mot:Nom,autre:Nom)=>string[]
   remplacer:(mot:Nom)=>string[][]
-  tableau:(mot:Nom)=>string[]
+  tableau:string[][]|((mot:Nom)=>string[])
+  erreur?:(mot:Nom)=>string
   dialogues:(mot:Nom)=>string[][]
 }
 type Format='relier'|'choix'|'indice'|'genre'|'classer'|'aller'|'retour'|'changer'|'remplacer'|'images'|'corriger'|'tableau'|'repondre'|'demander'|'ordre'
@@ -79,10 +80,10 @@ export function parcours(debut:number,lecon:Lecon){
     phrases.filter(([, ,nom])=>illustres.includes(nom)),regle)
   ajouter('corriger','Corriger les erreurs','Corrigez la forme incorrecte. Réécrivez la phrase.',6,['Phrase incorrecte','Correction'],
     phrases.map(([p,f,n],i)=>{
-      const faux=formes.filter(v=>v!==f)[i%(formes.length-1)]
+      const faux=lecon.erreur?.(mots.find(m=>m.nom===n)!)??formes.filter(v=>v!==f)[i%(formes.length-1)]
       return [p.replace('…'+n,join(faux,n)),p.replace('…'+n,join(f,n))]
     }),'Corrigez la forme sans changer le nom.')
-  ajouter('tableau','Compléter le tableau',c.tableau[0],7,c.tableau.slice(1),mots.map(lecon.tableau),regle,undefined,c.tableau.slice(1))
+  ajouter('tableau','Compléter le tableau',c.tableau[0],7,c.tableau.slice(1),Array.isArray(lecon.tableau)?lecon.tableau:mots.map(lecon.tableau),c.tableau[0],undefined,c.tableau.slice(1))
   ajouter('repondre','Répondre aux questions',c.repondre,6,['Question','Réponse possible'],dialogues,'Acceptez toute réponse cohérente avec la forme attendue.')
   ajouter('demander','Poser la question',c.demander,6,['Réponse','Question possible'],dialogues.map(([q,r])=>[r,q]),'Acceptez toute question cohérente avec la réponse.')
   ajouter('ordre','Remettre les groupes dans l’ordre','Remettez les groupes dans l’ordre. Écrivez la phrase.',7,['Phrase complète'],
@@ -123,6 +124,17 @@ export function pratique(atelier:Atelier,unit:string,id:number,draw=0,quantite?:
     // Faire apparaître les deux intentions même dans une courte série.
     const premier=type==='repondre'?1:0
     prioriser(l=>l[premier].split(',')[0])
+  }
+  if(type==='tableau'&&Array.isArray(lecon.tableau)){
+    prioriser(l=>l[0].split(' + ')[1])
+    prioriser(l=>l[1].includes(' aux ')?'aux':'au')
+  }
+  if(type==='ordre'||type==='corriger'){
+    const phrase=type==='ordre'?0:1
+    const mots=lecon.mots.slice().sort((a,b)=>b.nom.length-a.nom.length)
+    const cible=(l:string[])=>mots.find(m=>l[phrase].endsWith(m.nom+'.'))
+    prioriser(l=>cible(l)?.nom??l[phrase])
+    prioriser(l=>cible(l)?.forme??l[phrase])
   }
   if(type==='changer')prioriser(l=>l[2])
   if(type==='remplacer')prioriser(l=>l[0].split('…')[1])

@@ -6,3 +6,4 @@
 .det-a1 .fp-choices .fd-key { text-decoration:underline; text-underline-offset:3px; }
 .det-a1 .fp-hint::before { content:"[ "; }
 .det-a1 .fp-hint::after { content:" ]"; }
+.det-a1 .det-groupe { display:inline-block; max-width:100%; overflow-wrap:anywhere; }

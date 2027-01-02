@@ -38,7 +38,8 @@ export function Exercices({atelier,face,correction}:{atelier:Atelier,face:Face,c
   const trait=(s:string,long=false)=><span className={long?'fp-line':'fp-gap'}>{cle(s)}</span>
   const phrase=(texte:string,reponse:string,contenu:ReactNode=trait(reponse))=>{
     const [avant,apres]=texte.split('…')
-    return <>{avant}{contenu}{reponse.endsWith('’')?'':' '}{apres?.trimStart()}</>
+    const [nom,...suite]=(apres??'').trimStart().split(' ')
+    return <>{avant}<span className="det-groupe">{contenu}{reponse.endsWith('’')?'':' '}{nom}</span>{suite.length?' '+suite.join(' '):''}</>
   }
   if(type==='aller'||type==='retour')return <section data-format={type==='aller'?33:34}>
     {consigne}

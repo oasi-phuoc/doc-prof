@@ -57,11 +57,11 @@ for(const source of ['01-02','03-04','05','06-14','15-24']){
     if(ex)liste.push(ex[1])
   }
 }
-test('Le cahier A1 couvre les 24 leçons, les 86 rubriques et les 426 exercices',()=>{
+test('Le cahier A1 couvre les 24 leçons, les 86 rubriques et les 436 exercices',()=>{
   assert.equal(new Set([...programme.values()].map(t=>t.n)).size,24)
   assert.equal(rubriques.size,86)
   assert.equal(programme.size,85)
-  assert.equal([...programme.values()].flatMap(t=>t.titres).length,426)
+  assert.equal([...programme.values()].flatMap(t=>t.titres).length,436)
 })
 for(const [unit,{n,titres}] of programme){
   test('A1.'+n+' · '+unit+' · exercices du cahier dans le menu et dans le dossier',()=>{
@@ -135,6 +135,6 @@ test('Chaque sous-thème A1 garde ses supports spécifiques et ne tire aucun com
       assert.doesNotMatch(student+key,/undefined|NaN|\[object Object\]/,unit)
     }
   }
-  assert.equal(complements,76)
+  assert.equal(complements,75)
   assert.deepEqual(formes,new Set([4,6,7,8,11,13,16]))
 })
