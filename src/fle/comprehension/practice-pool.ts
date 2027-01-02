@@ -33,6 +33,7 @@ import { pratiquePortrait } from '../grammaire/a1/atelierPortrait'
 import { prepositionFormat } from '../grammaire/a1/prepositions/formats'
 import { prepositionPractice } from '../grammaire/a1/prepositions/practice'
 import { pratiqueScene } from '../grammaire/a1/objetsScene'
+import { pratiqueFormesLieu } from '../grammaire/a1/formesLieu'
 import { pratiqueLieu } from '../grammaire/a1/atelierLieux'
 import { clockPractice } from '../vocabulaire/cadrans'
 import { familyPractice } from '../grammaire/relations'
@@ -121,6 +122,7 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
   if(unit==='mois' && id>=141 && id<=145) return pratiqueMois(id,draw,count,options.grammarOffset).pool
   if(unit==='portrait' && id>=1401 && id<=1407) return pratiquePhysique(id,draw,count).pool
   if(unit==='portrait' && id>=111 && id<=117) return pratiquePortrait(id,draw,count,options.grammarOffset).pool
+  if(unit==='descriptionLieu' && id>=98 && id<=100) return pratiqueFormesLieu(id,draw,count,options.grammarOffset).pool
   if(unit==='descriptionLieu' && id>=107 && id<=110) return pratiqueScene(id,draw,count).pool
   if(unit==='descriptionLieu' && id>=101 && id<=106) return pratiqueLieu(id,draw,count,options.grammarOffset).pool
   const notion=options.grammarNotion && notionFor(unit,options.grammarNotion)

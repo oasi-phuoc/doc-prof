@@ -28,7 +28,7 @@ import { AnnoncesMois } from '../grammaire/a1/AnnoncesMois'
 import { AccordsPhysiques } from '../grammaire/a1/AccordsPhysiques'
 import { AlbumPortraits } from '../grammaire/a1/AlbumPortraits'
 import { ScenesObjets } from '../grammaire/a1/ScenesObjets'
-import { ScenesLieu } from '../grammaire/a1/ScenesLieu'
+import { FormesLieu, ScenesLieu } from '../grammaire/a1/ScenesLieu'
 import { PronomReprise } from '../grammaire/a2/PronomReprise'
 import { LimitesPoste } from '../grammaire/a2/LimitesPoste'
 import { FilMetier } from '../grammaire/a2/FilMetier'
@@ -183,6 +183,8 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
     return <AccordsPhysiques {...{id,draw,correction,batch,quantity,practice}}/>
   if (unit==='portrait' && id>=111 && id<=117)
     return <AlbumPortraits {...{id,draw,correction,batch,quantity,practice,start}}/>
+  if (unit==='descriptionLieu' && id>=98 && id<=100)
+    return <FormesLieu {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='descriptionLieu' && id>=107 && id<=110)
     return <ScenesObjets {...{id,draw,correction,batch,quantity,practice}}/>
   if (unit==='descriptionLieu' && id>=101 && id<=106)

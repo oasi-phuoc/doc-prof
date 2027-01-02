@@ -39,7 +39,7 @@ export function NotionPage({page}:{page:Notion}) {
     {page.id==='nommer-ou-decrire' && rule}
     {page.id==='pieces-plan'||page.id==='pieces-nombre' ? <PetitPlan/> : page.id==='prepositions-temporelles' ? <RoueSaisons/> : page.id==='nommer-ou-decrire' ? <div className="fl-double">
       {page.scene.map((line,i)=><div key={line}>
-        <VueLieu vue={vues[0]} pointe={i===0?'cible':undefined}/>
+        <VueLieu vue={i===1?{...vues[0],nombre:2}:vues[0]} pointe={i===0?'cible':i===1?'groupe':undefined}/>
         <p>{focus(line)}</p>
       </div>)}
     </div> : <Scene src={page.image} alt={page.alt}>

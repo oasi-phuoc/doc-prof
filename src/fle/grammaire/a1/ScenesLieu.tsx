@@ -1,14 +1,16 @@
 import type { Picked } from '../../comprehension/questions'
 import type { GrammarBatch } from '../questions'
+import { Choices } from '../Choices'
+import { formes, pratiqueFormesLieu } from './formesLieu'
 import { pratiqueLieu, type LigneLieu } from './atelierLieux'
 import { dessin, vues, type Vue } from './lieux'
 import { etape } from './parcours'
 import './lieux.css'
 
-type Pointage='cible'|'repere'
+type Pointage='cible'|'repere'|'groupe'
 export function VueLieu({vue,pointe,avant=false}:{vue:Vue,pointe?:Pointage,avant?:boolean}) {
   const cible=Array.from({length:vue.nombre},(_,i)=>
-    <span key={i} className={pointe==='cible' && !i?'fl-pointe':undefined}>
+    <span key={i} className={pointe==='groupe' || (pointe==='cible' && !i)?'fl-pointe':undefined}>
       {!avant && <img src={dessin(vue.cible)} alt={vue.cible[1]}/>}
     </span>)
   const repere=<span className={pointe==='repere'?'fl-pointe':undefined}>
@@ -67,9 +69,30 @@ function Ligne({r,id,correction}:{r:LigneLieu,id:number,correction:boolean}) {
   </>
 }
 
-export function ScenesLieu({id,draw,correction,batch,quantity,practice,start}:{
+type PropsLieu={
   id:number,draw:number,correction:boolean,batch?:GrammarBatch,quantity?:number,practice?:Picked,start?:number
-}) {
+}
+
+export function FormesLieu({id,draw,correction,batch,quantity,practice,start}:PropsLieu) {
+  const [,,initial]=etape('descriptionLieu',id)!
+  const {offset,length}=batch ?? {offset:0,length:quantity??initial}
+  const lignes=pratiqueFormesLieu(id,draw,quantity,start).select(practice).slice(offset,offset+length)
+  return <div className="ft-guichet fl-lieux fl-formes" data-atelier={id}>
+    {id===99 && <Choices words={formes}/>}
+    {lignes.map(({index,phrase,answer},i)=>{
+      const [avant,apres]=phrase.split('…')
+      const forme=(mot:string)=>!avant.trim() || /[.!?]\s*$/.test(avant) ? mot : mot.toLowerCase()
+      return <div className="fl-ligne" key={index} data-case={'formes/'+index}>
+        <b className="fle-num">{offset+i+1}.</b>
+        <div>{avant}{id===98
+          ? <span className="fd-verb-choices">{formes.map((mot,k)=><span key={mot}>{k>0 && ' / '}{correction && mot===answer ? <u>{forme(mot)}</u> : forme(mot)}</span>)}</span>
+          : <span className="fle-blank">{correction && <b className="fd-key">{forme(answer)}</b>}</span>}{apres}</div>
+      </div>
+    })}
+  </div>
+}
+
+export function ScenesLieu({id,draw,correction,batch,quantity,practice,start}:PropsLieu) {
   const [,,initial,,critere]=etape('descriptionLieu',id)!
   const {offset,length}=batch ?? {offset:0,length:quantity??initial}
   const serie=pratiqueLieu(id,draw,quantity,start).select(practice).slice(offset,offset+length)

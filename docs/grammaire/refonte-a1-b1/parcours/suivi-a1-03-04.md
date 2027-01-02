@@ -18,7 +18,8 @@ Les numéros permettent de retrouver les exercices dans [le registre](../../../.
 
 | Sous-thème et commit | Ateliers | Banque et vérification |
 |---|---|---|
-| A1.3.1 · Le lieu · `a4b6c6e52` | 101 à 106 | 50 scènes. Devant les mêmes objets, l’élève nomme la cible avec « c’est » ou décrit une présence avec « il y a ». Les prépositions servent de repères. |
+| A1.3.1 · Le lieu | 98 à 100 | 60 phrases, dont 20 avec « il y a ». Trois étapes avec les choix intégrés, les cartes, puis sans aide. Les 18 premières phrases sont distinctes. |
+| A1.3.1 · Le lieu en images | 103 à 110 | Les ateliers 103 à 106 gardent les 50 scènes. Les ateliers 107 à 110 exploitent les six illustrations de G7.1. Les anciens numéros 101 et 102 restent lisibles sur les fiches enregistrées. |
 | A1.3.2 · Le portrait · `d8b32ab9b` | 111 à 117 | 12 portraits, 20 légendes et 50 fiches d’accord. Deux indices identifient une seule personne. L’adjectif peut décrire la personne, ses cheveux ou ses yeux. |
 | A1.3.3 · Le caractère · `75d9c6c7b` | 121 à 126 | 50 situations de bénévolat. Une parole ou une action donne le sens de l’adjectif. Le sujet détermine l’accord. |
 | A1.4.1 · Le calendrier · `e5c9564d8` | 131 à 135 | 50 paires d’événements. Les jours des trois semaines et les dates uniques concordent avec février 2027. « Jeudi 4 » et « le jeudi 4 » conviennent. |

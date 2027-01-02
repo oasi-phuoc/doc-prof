@@ -48,3 +48,7 @@
 .fl-objets .fle-line { min-height:var(--fle-writing-space,11mm); height:auto; }
 .fl-verifier { display:grid; grid-template-columns:1fr auto auto; gap:3mm; }
 .fl-verifier > span + span { white-space:nowrap; }
+
+.fl-formes .fl-ligne { align-items:baseline; }
+.fl-formes .fd-verb-choices { white-space:nowrap; }
+.fl-formes .fl-ligne .fle-blank { display:inline-block; min-width:30mm; text-align:center; }

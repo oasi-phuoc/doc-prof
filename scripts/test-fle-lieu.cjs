@@ -23,7 +23,7 @@ function generate(options) {
 function render(face,correction=false) {
   const html=renderToStaticMarkup(createElement(Dossier,{face,lesson:activity.lesson,correction}))
   assert.doesNotMatch(html,/undefined|NaN/)
-  assert.doesNotMatch(html,/il est |elle est |ce sont /i)
+  assert.doesNotMatch(html,/il est |elle est /i)
   if(!correction)assert.doesNotMatch(html,/class="fd-key"/)
   return html
 }
@@ -48,17 +48,19 @@ test('A1.3.1 · deux activités du canari avant le texte et une seule notion en 
   const pos=vocab.findIndex(i=>i.id==='vocabulaire-49')
   assert.deepEqual(vocab.slice(pos-2,pos+1).map(i=>i.label),['La bonne forme','Relier les deux parties','Le texte à compléter'])
   assert.ok(![...items,...complements].some(i=>i.id==='vocabulaire-29'||i.id==='grammaire-11'))
-  assert.deepEqual(menu.map(i=>i.id),['theorie',...Array.from({length:10},(_,i)=>'grammaire-'+(101+i))])
+  assert.deepEqual(menu.map(i=>i.id),['theorie',...[98,99,100,103,104,105,106,107,108,109,110].map(id=>'grammaire-'+id)])
   for(const correction of [false,true]){
     const html=render(generate(menu[0].options),correction)
     const intro=html.split('data-notion="nommer-ou-decrire">')[1].split('<section')[0]
-    assert.ok(intro.startsWith('<p>Je dis <b>c’est</b> pour donner un nom. Je dis <b>il y a</b> pour dire ce que je vois dans un lieu.</p><div class="fl-double">'))
-    assert.equal((html.match(/pour donner un nom/g)??[]).length,1)
-    assert.equal((intro.match(/class="fl-vue"/g)??[]).length,2)
+    assert.match(intro,/Au pluriel, je dis <b>ce sont<\/b>/)
+    assert.match(html,/<b>Ce sont<\/b> mes parents\./)
+    assert.match(html,/ne change pas/)
+    assert.match(html,/magnifique/)
+    assert.equal((intro.match(/class="fl-vue"/g)??[]).length,3)
     const {designation,inventaire}=supports(vues[0])
     const captions=[...intro.matchAll(/<p>(.*?)<\/p>/g)].slice(1).map(m=>m[1].replace(/<[^>]+>/g,''))
-    assert.deepEqual(captions,[designation,inventaire])
-    assert.doesNotMatch(intro,/\?/)
+    assert.deepEqual(captions,[designation,'Ce sont des bananes.',inventaire])
+    assert.doesNotMatch(html,/Qui est-ce|Qu’est-ce que c’est|Que vois-tu/)
   }
   for(const item of vocab.slice(pos-2,pos)){
     const face=generate(item.options)
@@ -128,7 +130,7 @@ test('A1.3.1 · les anciennes fiches de prépositions restent lisibles',()=>{
   }
 })
 test('A1.3.1 · les six ateliers sur objets conservent les tirages et modifications enregistrés',()=>{
-  assert.equal((render(generate(menu[0].options)).match(/class="fl-vue"/g)??[]).length,2)
+  assert.equal((render(generate(menu[0].options)).match(/class="fl-vue"/g)??[]).length,3)
   const drawn=new Set()
   for(const id of [101,102,103,104,105,106]) {
     const options={part:'grammaire',grammarRevision:3,training:{subject:'grammaire',ids:[id]}}
@@ -162,4 +164,51 @@ test('A1.3.1 · les fiches sauvegardées de la révision 3 conservent leurs six 
     assert.doesNotMatch(render(face),/fl-lieux/)
     assert.notEqual(render(face,true).replace(/<[^>]*>/g,''),render(face).replace(/<[^>]*>/g,''),id)
   }
+})
+
+test('A1.3.1 · choisir, compléter avec trois cartes, puis compléter sans aide',()=>{
+  const {pratiqueFormesLieu,formes}=get('grammaire/a1/formesLieu')
+  const exercices=menu.slice(1,4)
+  assert.deepEqual(exercices.map(m=>m.label),['La bonne forme','Compléter avec aide','Compléter sans aide'])
+  assert.ok(!menu.some(m=>m.label.includes('Nommer ou décrire')))
+  assert.deepEqual(pratiqueFormesLieu(98,0).pool.values.slice(0,6).map(([p,a])=>p.replace('…',a).toLowerCase()),[
+    'c’est mon frère.', 'il y a trois élèves dans la classe.',
+    'c’est une voiture rouge.', 'dans le jardin, il y a un arbre.',
+    'ce sont mes grands-parents.', 'sur la table, il y a deux verres.',
+  ])
+  const vus=new Set()
+  for(const [i,item] of exercices.entries()){
+    const id=i+98
+    const face=generate(item.options)
+    const bank=practicePool(activity.lesson,face)
+    assert.deepEqual(grammarRange(unit,id),{min:1,max:60,value:6})
+    assert.equal(bank.defaults.length,6)
+    assert.equal(new Set(bank.values.map(v=>v[0])).size,60)
+    assert.notDeepEqual(bank.values,pratiqueFormesLieu(id,8).pool.values)
+    const lieux=bank.values.filter(([,a])=>a==='Il y a').map(([p])=>p)
+    assert.ok(lieux.includes('… une pomme sur la table.'))
+    assert.ok(lieux.includes('… des chaises dans la salle.'))
+    assert.equal(lieux.filter(p=>p.startsWith('…')).length,10)
+    assert.equal(lieux.filter(p=>p.includes(', …')).length,10)
+    for(const [phrase,answer] of bank.values){
+      assert.doesNotMatch(phrase,/[?—]/)
+      assert.ok(formes.includes(answer))
+      assert.equal(bank.check([phrase]),undefined)
+    }
+    assert.deepEqual(new Set(bank.values.slice(0,6).map(v=>v[1])),new Set(formes))
+    for(const [phrase] of bank.values.slice(0,6))vus.add(phrase)
+    const html=render(face),key=render(face,true)
+    assert.equal((html.match(/class="fl-ligne"/g)??[]).length,6)
+    assert.equal((html.match(/class="fd-verb-choices"/g)??[]).length,i===0?6:0)
+    assert.equal((html.match(/class="fle-blank"/g)??[]).length,i===0?0:6)
+    assert.equal((html.match(/class="fd-word-choices"/g)??[]).length,i===1?1:0)
+    if(i===1)assert.match(html,/<span>C’est<\/span><span>Ce sont<\/span><span>Il y a<\/span>/)
+    assert.equal((key.match(i===0?/<u>/g:/class="fd-key"/g)??[]).length,6)
+    const changed=generate({...item.options,practice:{key:bank.key,ids:[12],edits:{12:{values:['Dans le bus, … six élèves.','Il y a']}}}})
+    assert.match(render(changed,true),/Dans le bus, .*<b class="fd-key">il y a<\/b>|Dans le bus, .*<u>il y a<\/u>/)
+    const suite=render({...face,grammarBatch:{offset:3,length:2,total:6}})
+    assert.equal((suite.match(/class="fl-ligne"/g)??[]).length,2)
+    assert.match(suite,/class="fle-num">4\./)
+  }
+  assert.equal(vus.size,18)
 })

@@ -273,7 +273,7 @@ for (const [level,count,wordsCount] of [['a1',84,1306],['a2',55,830]]) test(leve
       assert.ok(grammar.every(i=>i.options.grammarRevision===3),unit)
     } else if (unit==='descriptionLieu') {
       assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)
-      assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[101,102,103,104,105,106,107,108,109,110],unit)
+      assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[98,99,100,103,104,105,106,107,108,109,110],unit)
       assert.ok(grammar.every(i=>i.options.grammarRevision===3),unit)
     } else if (get('fle/grammaire/a1/cahier').parcoursCahier[unit]) {
       const codes=Object.keys(get('fle/grammaire/a1/parcours').ateliers(unit)).map(Number)
@@ -752,7 +752,10 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
       const item = menu.items.find(i=>i.id===(skill==='PE' && reply ? 'PE2' : skill))
       const next = selectFleOption(block.domain,last,item).fleDossier
       const total = comprehensionPicks(menu,last,skill).filter(p=>p.scenario!=null).length
-      assert.equal(next.scenario,lastIndex%total,unit+' '+skill)
+      // Les lectures d’un sous-thème gardent leurs identifiants, parfois non consécutifs.
+      const lectures=skill==='CE' ? readingIndices(unit) : undefined
+      const expected=lectures && !lectures.includes(lastIndex) ? lectures[0] : lastIndex%total
+      assert.equal(next.scenario,expected,unit+' '+skill)
     }
     const first = generate([picks[0]])[0].fleDossier
     const variants=writingIndices(unit,first.writingMode).filter(i=>i!==0)
@@ -1231,7 +1234,10 @@ test('La description · une seule fiche par sous-thème et accès aux notions ar
     }
     const [notion]=notions(unit)
     const texte=JSON.stringify(notion)
-    if(unit==='descriptionLieu')assert.doesNotMatch(texte,/il est|elle est|ce sont|ils sont|elles sont/i)
+    if(unit==='descriptionLieu'){
+      assert.match(texte,/Ce sont mes parents|\[Ce sont\] mes parents/i)
+      assert.doesNotMatch(texte,/il est|elle est|ils sont|elles sont/i)
+    }
     if(unit==='portrait') {
       assert.match(texte,/Être \+ adjectif/)
       assert.match(texte,/avec \[avoir\]/i)
@@ -1283,4 +1289,28 @@ test('FLE · les sauts automatiques respectent la sélection et les sauts manuel
   assert.equal(document.blocks[0].fleSupport,'only')
   assert.equal(suite[0].blocks[0].fleSupport,'after')
   assert.deepEqual(suite.flatMap(ids),ids(sheets[0]))
+})
+
+test('A1.3.1 · les trois degrés d’aide partagent 60 phrases sans répétition, même sur plusieurs feuilles',()=>{
+  const {fitFleSheet}=get('fle/pagination')
+  const {generate,activity}=setup('fle-a1-l21','descriptionLieu')
+  const sheets=buildWorksheets(generate([98,99,100].map(id=>({id:'grammaire-'+id,quantity:20}))),17)
+  assert.equal(sheets.length,3)
+  const vus=new Set()
+  for(const [i,sheet] of sheets.entries()){
+    const face=p=>p.items[0].flePage.dossier
+    const pages=fitFleSheet(sheet,p=>face(p).grammarBatch.length<=7)
+    assert.deepEqual(pages.map(p=>face(p).grammarBatch.length),[7,7,6])
+    const ids=correction=>pages.flatMap(p=>{
+      const html=renderToStaticMarkup(createElement(Dossier,{lesson:activity.lesson,face:face(p),correction}))
+      assert.equal(html.includes('fd-word-choices'),i===1)
+      assert.doesNotMatch(html,/Qui est-ce|Qu’est-ce que c’est|Que vois-tu/)
+      return [...html.matchAll(/data-case="formes\/(\d+)"/g)].map(m=>m[1])
+    })
+    const eleve=ids(false)
+    assert.deepEqual(eleve,ids(true))
+    assert.equal(eleve.length,20)
+    eleve.forEach(id=>vus.add(id))
+  }
+  assert.equal(vus.size,60)
 })

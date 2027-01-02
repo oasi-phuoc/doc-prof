@@ -6,9 +6,11 @@ import { parcoursCahier } from './cahier'
 // Les numéros 1 à 16 restent réservés aux fiches déjà composées.
 // Chaque atelier possède un support, un objectif et une consigne propres.
 export type Etape = [titre:string, consigne:string, quantite:number, capacite:number, critere:string]
-const lieux:Record<number,Etape>={
+const anciensLieux:Record<number,Etape>={
   101:['Nommer ou décrire ?','Observez la flèche. Reliez chaque question à sa réponse.',3,50,'« C’est » nomme l’objet indiqué. « Il y a » indique ce qu’on voit à cet endroit.'],
   102:['Choisir entre « c’est » et « il y a »','Au marché, lisez la question du client et entourez le bon début de réponse.',4,50,'Pour nommer un objet, on dit « c’est ». Pour indiquer une présence, on dit « il y a ».'],
+}
+const scenesLieu:Record<number,Etape>={
   103:['Deux légendes pour une image','Complétez chaque légende avec « c’est » ou « il y a ». La flèche indique l’objet à nommer.',3,50,'La première lettre prend une majuscule en début de phrase.'],
   104:['Le détail disparu','Comparez A et B. Écrivez ce qu’il y a dans A et qui manque dans B. Utilisez le repère donné.',3,50,'La phrase commence par « Il y a » ou par le lieu.'],
   105:['Nommer l’objet indiqué','Lisez la légende et regardez la flèche. Répondez avec « c’est » et le nom de l’objet.',3,50,'La flèche montre un seul objet. On utilise « un » ou « une ».'],
@@ -17,6 +19,13 @@ const lieux:Record<number,Etape>={
   108:['Qu’est-ce que c’est ?','Trouvez l’objet à l’aide de chaque indice. Répondez par une phrase avec « c’est ».',5,7,'On nomme un seul objet à la fois.'],
   109:['Qu’est-ce qu’il y a ?','Observez l’image. Répondez à chaque question avec « il y a ».',5,7,'Acceptez toute réponse qui correspond à l’image.'],
   110:['Décrire la scène','Pour chaque paire, situez le premier élément par rapport au second. Écrivez une phrase avec « il y a ».',5,12,'Plusieurs réponses sont possibles si les deux éléments et leur position sont respectés.'],
+}
+const parcoursObjets:Record<number,Etape>={...anciensLieux,...scenesLieu}
+const lieux:Record<number,Etape>={
+  98:['La bonne forme','Soulignez la bonne forme dans chaque phrase.',6,60,'Pour présenter, utilisez « c’est » au singulier et « ce sont » au pluriel. Pour dire ce qui se trouve dans un lieu, utilisez « il y a ».'],
+  99:['Compléter avec aide','Complétez les phrases avec les formes proposées.',6,60,'Vous pouvez utiliser chaque forme plusieurs fois.'],
+  100:['Compléter sans aide','Complétez chaque phrase avec la bonne forme.',6,60,'« Il y a » ne change pas au pluriel.'],
+  ...scenesLieu,
 }
 const portrait:Record<number,Etape>={
   1401:['Quel mot est décrit ?','Soulignez le sujet ou le nom que décrit l’adjectif en gras.',8,48,'Avec être, repérez le sujet. Avec avoir, cherchez le nom qui porte la qualité.'],
@@ -227,15 +236,19 @@ const quotidien:Record<number,Etape>={
 }
 const collections:Record<string,Record<number,Etape>>={...parcoursCahier,...parcoursDeterminants,descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons:prepositionsSaisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins,voisinage:buanderie,animaux,vieClasse:classe,'a1-l07':planning,campus,materiel,devoirs,inscription,
   tempsJournee,rituels,'a1-l08':toilette,troisRepas,quotidien}
-const archives:Record<string,Record<number,Etape>>={descriptionLieu:prepositionsLieu,portrait:anciensPortraits,saisons}
+const archives:Record<string,Record<number,Etape>>={descriptionLieu:{...prepositionsLieu,...anciensLieux},portrait:anciensPortraits,saisons}
 export function anciensAteliers(unit:string){ return archives[unit] }
 export const quantites = new Map(Object.values({...collections,...rencontres}).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))
 export function debutAtelier(unit:string,id:number) {
-  return Object.entries(ateliers(unit,[id])).reduce((n,[code,e])=>Number(code)<id?n+e[2]:n,0)
+  // Les scènes illustrées gardent leur propre ordre, y compris pour les tirages enregistrés.
+  const parcours=unit==='descriptionLieu' && parcoursObjets[id] ? parcoursObjets : ateliers(unit,[id])
+  return Object.entries(parcours).reduce((n,[code,e])=>Number(code)<id?n+e[2]:n,0)
 }
 export function ateliers(unit:string,ids?:number[]) {
   // Les fiches enregistrées conservent leur ancien parcours et ses banques.
+  if(unit==='descriptionLieu' && ids?.some(id=>prepositionsLieu[id]))return prepositionsLieu
+  if(unit==='descriptionLieu' && ids?.some(id=>anciensLieux[id]))return parcoursObjets
   if(ids?.some(id=>archives[unit]?.[id]))return archives[unit]
   if(parcoursDeterminants[unit] && ids?.some(id=>parcoursCahier[unit]?.[id]))return parcoursCahier[unit]
   return collections[unit]

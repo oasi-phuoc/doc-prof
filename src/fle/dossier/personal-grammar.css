@@ -17,7 +17,12 @@
 .fg-lesson .fg-change h3 { margin:0 0 1mm; }
 .fg-lesson .fg-change > p,
 .fg-lesson h3 + p:has(+ table) { padding-bottom:15px; }
-.fg-lesson[data-notion="nommer-ou-decrire"] .fg-change > div { grid-template-columns:33% 7% 60%; }
+.fg-lesson[data-notion="nommer-ou-decrire"] b { white-space:nowrap; }
+.fg-lesson[data-notion="nommer-ou-decrire"] .fl-double {
+  grid-template-columns: 27fr 34fr 39fr;
+  gap: 2mm;
+}
+.fg-lesson[data-notion="nommer-ou-decrire"] .fl-double > div + div { border-left:.3mm solid #c8ced4; }
 .fg-change > p { margin-bottom:1.5mm; }
 .fg-change > div { display:grid; grid-template-columns:43% 8% 49%; align-items:baseline; padding:1mm 2mm; }
 .fg-change > div:nth-child(odd) { background:var(--fd-soft); }

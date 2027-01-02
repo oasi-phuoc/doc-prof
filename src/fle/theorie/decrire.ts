@@ -1,25 +1,28 @@
 import type { Notion } from './model'
 
-const exempleLieu:[string,string]=['[C’est] une banane.','[Il y a] une banane à gauche de la pomme.']
-
 // Une seule fiche par sous-thème. Les identifiants des anciennes fiches sont
 // résolus séparément pour les sélections enregistrées.
 export const decrire:Record<string,Notion>={
   descriptionLieu:{
-    id:'nommer-ou-decrire',title:'C’est ou il y a ?',
+    id:'nommer-ou-decrire',title:'C’est, ce sont ou il y a ?',
     image:'/lib/images/grammaire/fle/parcours/a2-mot-banane',alt:'Une banane.',
-    scene:exempleLieu,
-    rule:'Je dis [c’est] pour donner un nom. Je dis [il y a] pour dire ce que je vois dans un lieu.',
-    head:['La question','Ma réponse'],
+    scene:['[C’est] une banane.','[Ce sont] des bananes.','[Il y a] une banane à gauche de la pomme.'],
+    rule:'Je présente une personne ou une chose avec [c’est]. Au pluriel, je dis [ce sont]. Avec [il y a], je dis ce que je vois dans un lieu.',
+    head:['Je présente ou je décris','Mon exemple'],
     rows:[
-      ['Qu’est-ce que c’est ?','[C’est] une pomme.'],
-      ['Qui est-ce ?','[C’est] ma voisine.'],
-      ['Que vois-tu sur la table ?','[Il y a] une assiette.'],
-      ['Que vois-tu dans le panier ?','[Il y a] deux poires.'],
+      ['Je présente une personne.','[C’est] ma sœur.'],
+      ['Je présente deux personnes.','[Ce sont] mes parents.'],
+      ['Je nomme un objet.','[C’est] un téléphone.'],
+      ['Je nomme plusieurs objets.','[Ce sont] des clés.'],
+      ['Je décris un lieu.','[Il y a] une pomme sur la table.'],
     ],
-    change:'Je décris la même scène',why:'Pour montrer un objet, je le nomme. Pour décrire la scène, je précise le lieu.',
-    pairs:[exempleLieu,['[C’est] un sac.','[Il y a] un sac sous le banc.']],
-    remember:'Un ou plusieurs objets, [il y a] ne change pas. Dans la boîte, [il y a] trois clés.',
+    change:'Du singulier au pluriel',
+    why:'[C’est] devient [ce sont]. [Il y a] ne change pas.',
+    pairs:[
+      ['[C’est] une école.','[Ce sont] deux écoles.'],
+      ['[Il y a] une chaise ici.','[Il y a] deux chaises ici.'],
+    ],
+    remember:'Je présente avec [c’est] ou [ce sont]. Je dis ce que je vois avec [il y a]. Pour donner mon avis, je peux dire « [C’est] magnifique ! ».',
   },
   portrait:{
     id:'accord-physique',title:'L’accord de l’adjectif avec être et avoir',

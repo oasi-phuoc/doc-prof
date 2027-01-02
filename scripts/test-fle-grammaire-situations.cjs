@@ -132,7 +132,7 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
     }
     if (bank.revision===3) {
       const grammaire=menu.items.filter(t=>t.category==='Grammaire')
-      const parcours=unit==='heureInvitation'?[161,162,163,164,165]:unit==='dateInvitation'?[131,132,133,134,135]:unit==='saisons'?[1351,1352,1353,1354,1355,1356,1357,1358,1359,1360]:unit==='mois'?[141,142,143,144,145]:unit==='descriptionLieu'?[101,102,103,104,105,106,107,108,109,110]:unit==='portrait'?[1401,1402,1403,1404,1405,1406,1407]:unit==='caractere'?[121,122,123,124,125,126]:undefined
+      const parcours=unit==='heureInvitation'?[161,162,163,164,165]:unit==='dateInvitation'?[131,132,133,134,135]:unit==='saisons'?[1351,1352,1353,1354,1355,1356,1357,1358,1359,1360]:unit==='mois'?[141,142,143,144,145]:unit==='descriptionLieu'?[98,99,100,103,104,105,106,107,108,109,110]:unit==='portrait'?[1401,1402,1403,1404,1405,1406,1407]:unit==='caractere'?[121,122,123,124,125,126]:undefined
       assert.deepEqual(grammaire.map(t=>t.id),parcours?['theorie',...parcours.map(n=>'grammaire-'+n)]:['theorie','grammaire-4','grammaire-6','grammaire-7','grammaire-8','grammaire-11','grammaire-16'],unit)
       assert.ok(grammaire.every(t=>t.options.grammarRevision===3),unit)
       for (const id of [4,6,7,8,11,16]) {
@@ -950,7 +950,7 @@ test('Les ateliers spécialisés · même titre dans le menu et sur papier, cons
       assert.ok(!archived.replace(/<[^>]+>/g,'').includes(active[1]),unit)
     }
   }
-  assert.equal(count,583)
+  assert.equal(count,593)
 })
 
 test('Boutique · distinguer le prix des cadeaux et la composition des vêtements',()=>{

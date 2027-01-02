@@ -111,7 +111,7 @@ const byUnit = new Map(targets.flatMap(([units,focus,criterion])=>
 export function grammarTarget(unit:string,revision=2) {
   if (unit==='heureInvitation' && revision===3) return {focus:'il est ou à',criterion:'Il est indique l’heure actuelle. À précise l’heure d’une action.'}
   if (unit==='saisons' && revision===3) return {focus:'la préposition de temps',criterion:'Je dis au printemps, en été, en automne, en hiver et à Noël.'}
-  if (unit==='descriptionLieu' && revision===3) return {focus:'c’est ou il y a',criterion:'Nommez une personne ou un objet avec « c’est ». Annoncez une présence avec « il y a ».'}
+  if (unit==='descriptionLieu' && revision===3) return {focus:'c’est, ce sont ou il y a',criterion:'Présentez avec « c’est » au singulier et « ce sont » au pluriel. Indiquez une présence avec « il y a ».'}
   if (unit==='portrait' && revision===3) return {focus:'l’accord dans le portrait',criterion:'Avec être, accordez l’adjectif avec la personne. Avec avoir, regardez le nom décrit, par exemple les cheveux ou les yeux.'}
   if (unit==='caractere' && revision===3) return {focus:'l’accord de l’adjectif de caractère',criterion:'Repérez le genre et le nombre du sujet. Vérifiez la terminaison de l’adjectif.'}
   if (unit==='paysages' && revision===2) return {focus:'le mot après près ou au bord',criterion:'Dites « près du glacier », « près de la grotte », « au bord de l’eau » et « au bord des vignes ».'}
