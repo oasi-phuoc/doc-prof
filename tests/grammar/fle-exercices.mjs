@@ -29,7 +29,7 @@ try {
   assert.ok(instruction.y-heading.y-heading.height<10 && Math.abs(instruction.x-heading.x)<2)
   assert.equal(await sheet.locator('figure img[src$="gateau-24.webp"]').count(),1)
   assert.equal(await sheet.locator('figure img[src$="langue-parlee.webp"]').count(),1)
-  assert.equal(await page.getByRole('button',{name:'Jouer en classe'}).first().isDisabled(),true)
+  assert.ok(await page.getByRole('button',{name:'Jouer cette fiche',exact:true}).isEnabled())
   await click('Générer')
   const dialog=page.locator('dialog.fle-pick')
   await dialog.getByRole('button',{name:'Choisir les exercices'}).click()

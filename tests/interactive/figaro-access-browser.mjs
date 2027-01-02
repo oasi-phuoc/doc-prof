@@ -24,6 +24,10 @@ try {
     await page.getByRole('heading',{name:'Jouer en classe'}).waitFor()
     return (await profile()).gameProfile
   }
+  await page.goto(base+'/', { waitUntil:'domcontentloaded' })
+  await page.getByRole('link',{name:'Jouer en classe',exact:true}).click()
+  await page.waitForURL(base+'/acces?reconnexion=login&retour=figaro')
+  await page.getByRole('button',{name:'Continuer vers Figaro',exact:true}).waitFor()
   const first = await login()
   assert.match(first,/^[0-9a-f]{32}$/)
   await click('Par thème')

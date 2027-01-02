@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 
-// Launch Vite with VITE_FIGARO_PILOT=true for this opt-in integration suite.
 const base = process.env.INTERACTIVE_TEST_URL ?? 'http://127.0.0.1:5180'
 const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ?? '/usr/bin/chromium',
@@ -74,6 +73,13 @@ try {
   assert.equal(await page.evaluate(() => history.state.clairfleFiche.recipe.seed),13)
   assert.equal(await page.evaluate(() => history.state.clairfleFiche.recipe.pages.length),2)
   assert.equal(await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('clairfle.figaro.')).length),0)
+  await page.setViewportSize({width:390,height:844})
+  await click('Actions')
+  const compact = page.getByRole('dialog').getByRole('button',{name:'Jouer cette fiche',exact:true})
+  await compact.click()
+  await page.waitForURL(base + '/interactif/figaro')
+  await page.getByRole('heading',{name:'Comparaisons au tableau'}).waitFor()
+  await page.getByText('12 questions · Sans chrono').waitFor()
   assert.deepEqual(errors,[])
   console.log('Fiche courante, copie du tirage et retour sans reprise stockée vérifiés.')
 } finally {

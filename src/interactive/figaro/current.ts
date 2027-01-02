@@ -4,6 +4,10 @@ import { logisticsGameProfile, readSessionUser } from '@/fiches/session'
 import type { SavedFiche } from '@/fiches/recipe'
 import type { WorksheetCopy } from './worksheet'
 
+// Un même réglage pour les raccourcis du générateur et de la bibliothèque.
+// Les droits sur la fiche restent vérifiés au moment de préparer la copie.
+export const figaroShortcutsEnabled = import.meta.env.VITE_FIGARO_PILOT !== 'false'
+
 export const PlayCurrentContext = createContext<(() => void) | undefined>(undefined)
 
 export function access() {

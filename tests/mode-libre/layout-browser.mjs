@@ -114,7 +114,7 @@ async function checkLayout(page, width) {
   assert.equal(await page.locator('.settings-panel').count(), 0)
   assert.equal(await button(page, 'Mode libre').count(), 0)
   assert.equal(await button(page, 'Fermer le mode libre').count(), 0)
-  assert.equal(await button(page, 'Jouer cette fiche').count(), 0)
+  if (width >= 900) assert(await button(page, 'Jouer cette fiche').isEnabled())
   await assertNoHorizontalOverflow(page)
 
   if (width < 900) {
@@ -126,6 +126,7 @@ async function checkLayout(page, width) {
     assert(!(await panel.isVisible()))
     assert(await button(page, 'Actions').isVisible())
     const menu = await openMobileActions(page)
+    assert(await button(menu, 'Jouer cette fiche').isEnabled())
     assert(await menu.getByRole('group', { name: 'Mode de la fiche' }).isVisible())
     const saveControl = button(menu, 'Enregistrer')
     assert(await saveControl.isVisible())

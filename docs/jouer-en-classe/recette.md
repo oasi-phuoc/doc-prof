@@ -40,7 +40,7 @@ Télécharger la grille HTML et l’ouvrir dans le navigateur. Elle calcule les 
 
 La commande `node tests/interactive/figaro-observation-browser.mjs --pdf` produit la grille vierge. Les observations simulées servent uniquement à tester les calculs. Ne pas les inscrire au compte rendu du pilote.
 
-Utiliser une version de test réservée aux comptes pilotes. Pour les deux entrées du générateur, compiler cette version avec `VITE_FIGARO_PILOT=true`. Le pilote est aussi accessible à un compte autorisé sur `/interactif/figaro`. L’indicateur de compilation contrôle les raccourcis du générateur. Les droits du compte et les autorisations du serveur restent indispensables. Pour les téléphones, vérifier l’adresse de l’API Fiches, l’origine autorisée et la création d’une salle avec une clé enseignant de test.
+Utiliser une version de test réservée aux comptes pilotes. Tester les deux entrées du générateur avec les réglages par défaut. Le pilote est aussi accessible à un compte autorisé sur `/interactif/figaro`. L’indicateur de compilation contrôle les raccourcis du générateur et de la bibliothèque. Les droits du compte et les autorisations du serveur restent indispensables. Pour les téléphones, vérifier l’adresse de l’API Fiches, l’origine autorisée et la création d’une salle avec une clé enseignant de test.
 
 ### Contrôles bloquants
 
@@ -63,4 +63,4 @@ Pour chaque essai, renseigner une ligne. Laisser la décision en attente tant qu
 
 En cas de fuite, d’accès indu, de modification de fiche, de tirage inattendu, de perte de question, de score doublé ou de commande inaccessible, arrêter l’essai. Noter les étapes puis ajouter un test de régression. Ne diffuser aucune nouvelle entrée jusqu’à correction et nouvel essai.
 
-Pour retirer les raccourcis, reconstruire sans `VITE_FIGARO_PILOT`, puis vérifier les deux variantes du bouton et le parcours historique sur une fiche autorisée. Si le pilote direct ou le serveur est en cause, revenir aux versions applicatives et API validées avant l’essai. Conserver les données et les versions de sauvegardes. Vérifier l’ouverture d’une fiche et le refus d’une reprise incompatible sans écrasement. Consigner le résultat de ce retour avant toute ouverture progressive.
+Pour retirer les raccourcis, reconstruire avec `VITE_FIGARO_PILOT=false`, puis vérifier les deux variantes du bouton et le parcours historique sur une fiche autorisée. Si le pilote direct ou le serveur est en cause, revenir aux versions applicatives et API validées avant l’essai. Conserver les données et les versions de sauvegardes. Vérifier l’ouverture d’une fiche et le refus d’une reprise incompatible sans écrasement. Consigner le résultat de ce retour avant toute ouverture progressive.

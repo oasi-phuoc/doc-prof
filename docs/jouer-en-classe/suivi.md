@@ -4,7 +4,7 @@
 
 ## Pilote Figaro dans l’application
 
-Ouvrir **`/interactif/figaro`**. Une personne déconnectée est invitée à se connecter pour revenir au pilote. La route ouvre le programme, les fiches et les exemples de la maquette V2.1. Les deux boutons principaux restent désactivés en diffusion générale. Une version de test peut les activer avec `VITE_FIGARO_PILOT=true` pour la recette du lot 12. Le jeu historique, les fiches enregistrées et les salles suivent leur parcours habituel.
+Le bouton **Jouer cette fiche** ouvre Figaro depuis le générateur. Sur téléphone, il se trouve dans le menu **Actions**. Les fiches enregistrées compatibles suivent le même parcours. Le lien **Jouer en classe** ouvre directement **/interactif/figaro**. La connexion et les droits du compte restent nécessaires.
 
 - **Essai rapide.** Avec un compte ayant accès au FLE A1, choisir **En solo → Essayer Figaro**. Répondre A et attaquer, B et se protéger, puis C. Au troisième tour, vérifier les 90 et 70 PV, les deux énergies et le dragon au repos. Seule la silhouette de droite est retournée. En classe, l’enseignant saisit la réponse commune et l’action décidée à main levée.
 - **Par thème ou module.** Le programme courant s’ouvre avec les droits du compte. Les anciens exemples restent accessibles sous **Utiliser une fiche → Explorer les exemples par thème**. Les 87 questions thématiques de la maquette et les six questions de la réception EVA sont des données d’essai. Les modules 307 et 308 peuvent se jouer ensemble. Les deux missions PQ conservent le contexte et l’ordre de chaque décision. Lors de la révision, les étapes précédentes sont consultables. L’essai ne valide aucun geste en atelier.
@@ -234,7 +234,7 @@ Le test `tests/interactive/figaro-library-browser.mjs` simule la réponse du ser
 
 ### Fiche en cours et nouveau tirage · lots 02 et 03
 
-- Lancer le serveur de recette avec `VITE_FIGARO_PILOT=true` pour essayer les boutons standard et compact du générateur. Par défaut ils restent désactivés. La route du pilote reste disponible aux comptes autorisés. Pour revenir au comportement antérieur, retirer la variable puis reconstruire l’application.
+- Les raccourcis du générateur et de la bibliothèque sont activés par défaut. Pour rétablir le parcours historique, reconstruire l’application avec `VITE_FIGARO_PILOT=false`. La route de Figaro reste accessible aux comptes autorisés.
 - **Jouer cette fiche** passe une seule copie en mémoire au navigateur, après contrôle des droits et de la version. L’entrée de jeu dans l’historique ne contient aucune fiche. Le retour retrouve la fiche d’origine et le même tirage. Une copie issue du générateur n’est pas enregistrée dans la reprise locale. **Nouveau tirage** montre les questions et les activités guidées avant le remplacement. L’annulation conserve la préparation et les ajouts.
 - `tests/interactive/figaro-current-browser.mjs` passe sous Chromium avec le pilote activé. Douze questions, aperçu différent, annulation, lancement au tableau, retour au générateur avec la graine initiale et deux pages inchangées. Le test `figaro-browser.mjs` passe sur quatre largeurs avec le parcours EVA et le défilement intégral des étapes PQ. Le contrôle TypeScript ciblé passe sur 22 fichiers.
 
@@ -471,7 +471,7 @@ Le test `tests/interactive/figaro-library-browser.mjs` simule la réponse du ser
 
 - Le [relevé interactif hors ligne](figaro/Essai-en-classe.html) et les [quatre pages A4 vierges](figaro/Essai-en-classe.pdf) séparent cinq essais enseignants, cinq essais apprenants, deux séries de vingt mesures et les contrôles matériels. La feuille distingue les réussites autonomes, l’apprentissage après correction et les résultats du combat.
 - Chromium vérifie le format A4 à vide et après saisie, le seuil strict de 60 secondes, le calcul de la 19ᵉ valeur, les relevés manquants et le refus d’un contrôle. La grille fonctionne à 360 px sans requête externe et ne modifie jamais le statut du pilote. Rejouer `node tests/interactive/figaro-observation-browser.mjs`.
-- **Décision en attente.** Les essais automatiques ne remplacent ni les personnes, ni le matériel de classe, ni une restauration sur le service de test. Laisser les deux accès du générateur désactivés jusqu’à la recette de terrain.
+- **Essais de terrain en attente.** Les contrôles de l’interface ne couvrent pas les essais en classe avec les participants, le matériel réel et la restauration sur le service de test.
 
 ### Synchronisation du FLE · lots 01, 03 et 12
 

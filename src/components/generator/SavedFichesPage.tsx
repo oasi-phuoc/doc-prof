@@ -1,5 +1,5 @@
 import { openInteractive } from '@/interactive/navigation'
-import { openCurrent, sessionKey } from '@/interactive/figaro/current'
+import { figaroShortcutsEnabled, openCurrent, sessionKey } from '@/interactive/figaro/current'
 import { subject } from '@/interactive/figaro/policy'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ACCESS_DOMAIN_OPTIONS } from '@/access'
@@ -37,7 +37,6 @@ type LibraryView = {
 // Only an opaque history marker survives outside this component. Neither
 // the search text nor the source fiche belongs in the URL or game history.
 let lastView: LibraryView | undefined
-const pilot = import.meta.env.VITE_FIGARO_PILOT === 'true'
 
 const TPM_DOMAINS = new Set<Domain>(['tpm', 'tcm-csc', 'tcm-cfr'])
 
@@ -86,7 +85,7 @@ export function SavedFichesPage({
 }) {
   const [configured] = useState(fichesApiConfigured)
   const [fiches, setFiches] = useState<LibraryFiche[]>([])
-  const [view] = useState(() => pilot && lastView && history.state?.figaroLibrary === lastView.entry &&
+  const [view] = useState(() => figaroShortcutsEnabled && lastView && history.state?.figaroLibrary === lastView.entry &&
     sessionKey() === lastView.scope ? lastView : undefined)
   const [query, setQuery] = useState(view?.query ?? '')
   const [selectedDomain, setDomainFilter] = useState<LibraryView['domainFilter']>(view?.domainFilter ?? 'tous')
@@ -187,7 +186,7 @@ export function SavedFichesPage({
   }
 
   const play = async (fiche: SavedFiche) => {
-    if (!pilot || !(fiche.domains.some(subject) || fiche.recipe.pages.some(page => subject(page.domain)))) {
+    if (!figaroShortcutsEnabled || !(fiche.domains.some(subject) || fiche.recipe.pages.some(page => subject(page.domain)))) {
       return openInteractive(fiche.recipe, fiche.name, fiche.id)
     }
     if (opening) return

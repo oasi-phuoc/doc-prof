@@ -31,7 +31,8 @@ async function browsers(port, names, fiches = false, pilot = true) {
     // so the first navigation does not invalidate imports on a cold checkout.
     ...(fiches && { cacheDir:'node_modules/.vite-figaro-test', optimizeDeps: { include: ['jspdf','modern-screenshot'] } }),
     define: {
-      'import.meta.env.VITE_FIGARO_PILOT': JSON.stringify(String(pilot)),
+      // Vérifier le réglage par défaut, sauf pour le test du retour au jeu historique.
+      ...(!pilot && { 'import.meta.env.VITE_FIGARO_PILOT': JSON.stringify('false') }),
       'import.meta.env.VITE_FICHES_API_URL': JSON.stringify(fiches ? base : ''),
       'import.meta.env.VITE_COMPETITION_API_URL': JSON.stringify(''),
     },
