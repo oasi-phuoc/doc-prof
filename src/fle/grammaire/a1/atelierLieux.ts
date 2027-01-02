@@ -32,17 +32,17 @@ export function pratiqueLieu(id:number,draw:number,n?:number,start?:number) {
   const lignes=groupe.map((vue,i)=>{
     const {nom,groupe,designation,inventaire}=supports(vue)
     const inverse=inversions[i]
-    const nommer='Qu’est-ce que c’est, '+vue.lieu+' ?'
+    const nommer='Qu’est-ce que c’est ?'
     const voir=(i%3?'Que voyez-vous ':'Qu’est-ce qu’il y a ')+vue.lieu+' ?'
     const base={vue,inverse,lieu:vue.lieu,question:nommer,reponse:designation,
       suite:voir,solution:inventaire}
     if(id===102) return {...base,question:inverse?nommer:voir,reponse:inverse?'C’est':'Il y a',
-      suite:inverse?nom:groupe,solution:inverse?'Vous donnez un nom.':'Vous indiquez une présence.'}
+      suite:inverse?nom:groupe,solution:inverse?'On nomme l’objet indiqué.':'On décrit ce qu’on voit.'}
     if(id===103) return {...base,question:nom+'.',reponse:'C’est',suite:groupe+'.',solution:'il y a'}
     if(id===104) return {...base,question:vue.lieu,reponse:inventaire}
     if(id===105) return {...base,suite:'Il y a '+vue.repere[1]+' et '+groupe+'.'}
-    if(id===106) return {...base,question:'Objet marqué · '+vue.repere[1],reponse:'C’est '+vue.repere[1]+'.',
-      suite:'À côté · '+groupe}
+    if(id===106) return {...base,question:'L’objet indiqué',reponse:'C’est '+vue.repere[1]+'.',
+      suite:'À côté'}
     return base
   })
   const champs: Record<number,Parameters<typeof series>[3]>={

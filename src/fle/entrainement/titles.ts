@@ -23,6 +23,7 @@ const vocabulary:Record<number,string> = {
   29:nounTitle, 31:'Du masculin au féminin', 32:'Du féminin au masculin', 33:'Le pluriel des noms', 34:'Le singulier des noms',
   36:'Les phrases à compléter', 38:'Remettre les mots dans l’ordre', 40:'Mes propres phrases',
   48:'Dictée de mots', 49:'Le texte à compléter', 50:'Bilan du cours', 51:'Choisir la bonne situation',
+  52:'La bonne forme', 53:'Relier les deux parties',
 }
 
 const identityTitles:Record<number,string> = {

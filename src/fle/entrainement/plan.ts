@@ -72,7 +72,7 @@ export function trainingPlan(words: Word[], training: Training, unit?:string, re
     const ids = training.ids.filter(id=>id!==18)
     training = {...training,ids:ids.length ? ids : [17]}
   }
-  if (training.sequence) return a1Plan(words, training)
+  if (training.sequence) return a1Plan(words, training, unit)
   const part = training.subject
   const cards = part === 'vocabulaire' ? words.filter(w => w.word.trim()).map(describe) : []
   const cible=part==='grammaire' && revision===3 && unit

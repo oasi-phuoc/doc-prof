@@ -10,11 +10,13 @@
 }
 .fl-choix { display:grid; grid-template-columns:39% minmax(0,1fr); gap:4mm; align-items:center; }
 /* Dans les paires, laisser une place centrale pour les traits de liaison. */
-.fl-lieux[data-atelier="101"] .fl-vue > span,
-.fl-lieux[data-atelier="104"] .fl-vue > span { height:18mm; }
-.fle-dossier .fl-lieux[data-atelier="101"] .fl-vue img { height:12mm; }
+.fl-lieux .fl-vue > span { height:27mm; max-width:26mm; }
+.fle-dossier .fl-lieux .fl-vue img { height:21mm; }
+.fl-lieux[data-atelier="101"] .fl-vue > span { height:23mm; }
+.fl-lieux[data-atelier="104"] .fl-vue > span { height:21mm; }
+.fle-dossier .fl-lieux[data-atelier="101"] .fl-vue img { height:17mm; }
 .fle-dossier .fl-lieux[data-atelier="104"] .fl-vue img { margin-top:0; }
-.fl-lieux .fa-relier > div { grid-template-columns:44% 12% 44%; }
+.fl-lieux .fa-relier > div { grid-template-columns:41% 18% 41%; }
 .fl-lieux .fa-relier { line-height:1.2; }
 .fl-double > div { text-align:center; }
 .fl-vue {
@@ -37,3 +39,11 @@
   clip-path:polygon(40% 0,60% 0,60% 60%,100% 60%,50% 100%,0 60%,40% 60%);
   print-color-adjust:exact;
 }
+
+.fl-answer { display:grid; grid-template-columns:34mm 1fr; align-items:end; gap:2mm; }
+.fl-objets { display:grid; gap:4mm; font-size:var(--fle-body,14pt); line-height:1.3; }
+.fle-dossier .fl-objets > img { display:block; width:100%; height:100mm; object-fit:contain; }
+.fle-dossier .fl-objets[data-atelier="107"] > img { height:111mm; }
+.fl-objets .fle-line { min-height:var(--fle-writing-space,11mm); height:auto; }
+.fl-verifier { display:grid; grid-template-columns:1fr auto auto; gap:3mm; }
+.fl-verifier > span + span { white-space:nowrap; }

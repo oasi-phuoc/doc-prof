@@ -52,7 +52,7 @@ function series(block:WorksheetBlock) {
   const batch=face?.vocabularyBatch ?? face?.grammarBatch
   const id=face?.session?.tasks[0]?.id
   const min=face && id!==undefined && prepositionFormat(face.unit,id)==='relier'?2:face?.vocabularyBatch && id!==undefined
-    ? face.options.training?.sequence ? ([7,9].includes(id)?2:1) : minimumQuestions(id)
+    ? face.options.training?.sequence ? ([7,9,53].includes(id)?2:1) : minimumQuestions(id)
     : face?.options.greeting==='relier' || face?.options.possessive==='relier' || face?.options.familyMode==='relier' || face?.options.pronoun==='relier' ? 2 : 1
   const encounter=page?.encounter
   const skill=encounter?.skill

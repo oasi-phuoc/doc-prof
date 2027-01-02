@@ -1,3 +1,6 @@
+import { positionSentence, positionValues } from './positions'
+import { IllustratedChoices } from '../grammaire/a1/prepositions/Sheet'
+import { Matching } from '../grammaire/Matching'
 import { GenreNombre } from './GenreNombre'
 import { ReadingClock } from '@/components/ReadingClock'
 import { familyPicture, FamilyPicture } from '../dossier/FamilyPictures'
@@ -147,6 +150,14 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
   }
   const labelOf=(c:Card)=>familyWords.has(c.word) && c.word.includes(' / ') ? c.word : c.label
   if (id===50) return <Review unit={face.unit}/>
+  if (id===52) return <IllustratedChoices offset={offset} correction={correction} rows={rows.map(c=>{
+    const [prompt,answer,...choices]=c.custom??positionValues(c,draw)
+    return {image:c.image,prompt,answer,choices}
+  })}/>
+  if (id===53) return <div className="fp fr-relations prep-practice" data-kind="relier">
+    <Matching items={rows.map(c=>({image:c.image,prompt:c.word,answer:c.custom?.[0]??positionSentence(c)}))}
+      offset={offset} draw={draw} correction={correction}/>
+  </div>
   if (id===51) return <div className="va-situations">{rows.map(({word,custom},i)=>{
     const [line,x,y]=greetingSituations[word]
     const [prompt,answer,a,b]=custom??[line,word[0].toUpperCase()+word.slice(1),x,y]

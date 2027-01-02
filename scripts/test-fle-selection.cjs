@@ -264,7 +264,7 @@ for (const [level,count,wordsCount] of [['a1',84,1309],['a2',55,830]]) test(leve
       assert.ok(grammar.every(i=>i.options.grammarRevision===3),unit)
     } else if (unit==='descriptionLieu') {
       assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)
-      assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[1301,1302,1303,1304,1305,1306,1307,1308,1309,1310],unit)
+      assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[101,102,103,104,105,106,107,108,109,110],unit)
       assert.ok(grammar.every(i=>i.options.grammarRevision===3),unit)
     } else if (get('fle/grammaire/a1/cahier').parcoursCahier[unit]) {
       const codes=Object.keys(get('fle/grammaire/a1/parcours').ateliers(unit)).map(Number)
@@ -289,8 +289,8 @@ for (const [level,count,wordsCount] of [['a1',84,1309],['a2',55,830]]) test(leve
     assert.ok(sequence.every(item=>initial.has(item.id)),unit)
     const pages=generate(sequence)
     const ids=pages.flatMap(p=>[p,...p.extraBlocks??[]]).flatMap(p=>p.fleDossier.training.ids)
-    assert.deepEqual(ids,[5,3,17,7,9,11,21,22,27,28,29,33,34,31,32,49,36,38,48,40,50]
-      .filter(id=>a1Batches(cards,id).length && !(unit==='metiers'&&[27,28,31,32,33,34].includes(id))),unit)
+    assert.deepEqual(ids,[5,3,17,7,9,11,21,22,27,28,29,33,34,31,32,...(unit==='descriptionLieu'?[52,53]:[]),49,36,38,48,40,50]
+      .filter(id=>a1Batches(cards,id).length && !(unit==='descriptionLieu'&&id===29) && !(unit==='metiers'&&[27,28,31,32,33,34].includes(id))),unit)
     for(const [id,amount] of [[5,15],[3,15],[17,6],[7,10],[9,12],[11,10],[21,6],[22,6],[48,10],[36,10],[38,7],[40,4]]) {
       const available=unit==='portrait' && id===17 ? 4 : unit==='dateInvitation' && id===40 ? 3 : cards.length
       assert.equal(a1Batches(cards,id).flat().length,Math.min(amount,available),unit+' · '+id)

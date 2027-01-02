@@ -42,8 +42,84 @@ test('A1.3.1 · 50 scènes identifiables, un repère, un ou plusieurs objets et 
   }
   assert.equal(supports(vues[0]).inventaire,'Il y a une banane à gauche de la pomme.')
 })
-require('./check-fle-prepositions.cjs')(unit,1301)
-test('A1.3.1 · les six ateliers précédents conservent les tirages et modifications enregistrés',()=>{
+test('A1.3.1 · deux activités du canari avant le texte et une seule notion en grammaire',()=>{
+  const {items,complements}=fleMenu(activity,page)
+  const vocab=items.filter(i=>i.category==='Vocabulaire')
+  const pos=vocab.findIndex(i=>i.id==='vocabulaire-49')
+  assert.deepEqual(vocab.slice(pos-2,pos+1).map(i=>i.label),['La bonne forme','Relier les deux parties','Le texte à compléter'])
+  assert.ok(![...items,...complements].some(i=>i.id==='vocabulaire-29'||i.id==='grammaire-11'))
+  assert.deepEqual(menu.map(i=>i.id),['theorie',...Array.from({length:10},(_,i)=>'grammaire-'+(101+i))])
+  const html=render(generate(menu[0].options))
+  assert.ok(html.indexOf('Je dis')>=0 && html.indexOf('Je dis')<html.indexOf('class="fl-double"'))
+  assert.equal((html.match(/pour donner un nom/g)??[]).length,1)
+  for(const item of vocab.slice(pos-2,pos)){
+    const face=generate(item.options)
+    const bank=practicePool(activity.lesson,face)
+    const choix=item.id==='vocabulaire-52'
+    assert.equal(bank.minimum,choix?1:2)
+    assert.equal(bank.defaults.length,choix?6:7)
+    assert.equal(bank.values.length,choix?15:14)
+    const student=render(face),key=render(face,true)
+    assert.equal((student.match(/<img /g)??[]).length,bank.defaults.length)
+    assert.notEqual(student,key)
+    if(choix) {
+      for(const [,answer,...words] of bank.values) {
+        assert.equal(new Set(words).size,3)
+        assert.ok(words.includes(answer))
+      }
+      assert.equal((key.match(/<u>/g)??[]).length,6)
+    } else assert.equal((key.match(/<line /g)??[]).length,7)
+  }
+})
+test('A1.3.1 · les six scènes de G7.1 suivent le tirage et les modifications des questions',()=>{
+  const {pratiqueScene}=get('grammaire/a1/objetsScene')
+  const images=new Set()
+  for(let draw=0;draw<6;draw++){
+    const seen=new Set()
+    for(const id of [107,108,109,110]){
+      const {image,pool}=pratiqueScene(id,draw)
+      assert.ok(existsSync(root+'/public'+image))
+      images.add(image)
+      seen.add(image)
+      const {max,value}=grammarRange(unit,id)
+      assert.equal(pool.values.length,max)
+      assert.equal(pool.defaults.length,value)
+      if(id===107)assert.equal(pool.values.slice(0,value).filter(r=>r[1]==='Vrai').length,3)
+      for(const [prompt,answer,solution] of pool.values){
+        if(id===107){
+          assert.match(prompt,/^Il y a /)
+          assert.equal(prompt===solution,answer==='Vrai')
+        }else assert.match(answer,id===108?/^C’est /:/il y a /i)
+      }
+    }
+    assert.equal(seen.size,4)
+  }
+  assert.equal(images.size,6)
+  for(const item of menu.slice(-4)){
+    const face=generate(item.options)
+    const bank=practicePool(activity.lesson,face)
+    const student=render(face),key=render(face,true)
+    assert.notEqual(student,key)
+    assert.equal((student.match(/class="fl-ligne"/g)??[]).length,bank.defaults.length)
+    assert.equal(student.match(/<img [^>]+>/)[0],key.match(/<img [^>]+>/)[0])
+    const values=bank.values[1].slice()
+    values[0]='Question personnalisée'
+    const changed=generate({...item.options,practice:{key:bank.key,ids:[1],edits:{1:{values}}}})
+    assert.match(render(changed),/Question personnalisée/)
+    const suite=render({...face,grammarBatch:{offset:2,length:2,total:bank.defaults.length}})
+    assert.equal((suite.match(/class="fl-ligne"/g)??[]).length,2)
+    assert.match(suite,/description-[1-6].webp/)
+  }
+})
+test('A1.3.1 · les anciennes fiches de prépositions restent lisibles',()=>{
+  for(let id=1301;id<=1310;id++){
+    const face=generate({part:'grammaire',grammarRevision:3,training:{subject:'grammaire',ids:[id]}})
+    assert.equal(face.session.tasks[0].id,id)
+    const html=correction=>renderToStaticMarkup(createElement(Dossier,{face,lesson:activity.lesson,correction}))
+    assert.notEqual(html(false),html(true))
+  }
+})
+test('A1.3.1 · les six ateliers sur objets conservent les tirages et modifications enregistrés',()=>{
   assert.equal((render(generate(menu[0].options)).match(/class="fl-vue"/g)??[]).length,2)
   const drawn=new Set()
   for(const id of [101,102,103,104,105,106]) {

@@ -26,6 +26,7 @@ import { AgendaSemaine } from '../grammaire/a1/AgendaSemaine'
 import { ProgrammeAnnuel } from '../grammaire/a1/ProgrammeAnnuel'
 import { AnnoncesMois } from '../grammaire/a1/AnnoncesMois'
 import { AlbumPortraits } from '../grammaire/a1/AlbumPortraits'
+import { ScenesObjets } from '../grammaire/a1/ScenesObjets'
 import { ScenesLieu } from '../grammaire/a1/ScenesLieu'
 import { PronomReprise } from '../grammaire/a2/PronomReprise'
 import { LimitesPoste } from '../grammaire/a2/LimitesPoste'
@@ -179,6 +180,8 @@ export function Grammar({id, correction, draw, hints, chapter, unit, revision,qu
     return <AnnoncesMois {...{id,draw,correction,batch,quantity,practice,start}}/>
   if (unit==='portrait' && id>=111 && id<=117)
     return <AlbumPortraits {...{id,draw,correction,batch,quantity,practice,start}}/>
+  if (unit==='descriptionLieu' && id>=107 && id<=110)
+    return <ScenesObjets {...{id,draw,correction,batch,quantity,practice}}/>
   if (unit==='descriptionLieu' && id>=101 && id<=106)
     return <ScenesLieu {...{id,draw,correction,batch,quantity,practice,start}}/>
   const { changes: models } = objectives.get(unit)!

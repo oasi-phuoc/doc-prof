@@ -15,7 +15,9 @@
 .fg-lesson .fg-forms td { border-left:.3mm solid #c8ced4; }
 .fg-lesson .fg-remember h3 { color:#16533e; margin:0 0 1mm; }
 .fg-lesson .fg-change h3 { margin:0 0 1mm; }
-.fg-lesson[data-notion="determinants"] .fg-change > p { padding-bottom:15px; }
+.fg-lesson .fg-change > p,
+.fg-lesson h3 + p:has(+ table) { padding-bottom:15px; }
+.fg-lesson[data-notion="nommer-ou-decrire"] .fg-change > div { grid-template-columns:33% 7% 60%; }
 .fg-change > p { margin-bottom:1.5mm; }
 .fg-change > div { display:grid; grid-template-columns:43% 8% 49%; align-items:baseline; padding:1mm 2mm; }
 .fg-change > div:nth-child(odd) { background:var(--fd-soft); }
@@ -25,8 +27,7 @@
 .fg-lesson .fg-uses img { height:33mm; }
 .fg-lesson .fg-uses figure + figure { border-left:.3mm solid #c8ced4; }
 
-/* L’en-tête de l’établissement prend la place du premier quart de la feuille.
-   Récupérer cette hauteur dans les blancs du tableau, sans réduire le corps. */
+/* L’en-tête de l’établissement prend la place du premier quart de la feuille. */
 .is-fle-page:has(.doc-header) .fg-lesson[data-page="1"] { gap:2.5mm; }
 .is-fle-page:has(.doc-header) .fg-lesson .fg-forms :is(th,td) { padding-block:1.3mm; }
 .is-fle-page:has(.doc-header) .fg-lesson .fg-scene img { height:27mm; }
@@ -43,7 +44,7 @@
 .fle-dossier .fg-notion .fg-scene img { width:100%; object-fit:contain; }
 .fle-dossier .fg-notion .fg-forms :is(th,td) { padding-block:1.6mm; }
 .is-fle-page:has(.doc-header) .fle-dossier .fg-notion { gap:2mm; }
-.is-fle-page:has(.doc-header) .fle-dossier .fg-notion .fg-forms :is(th,td) { padding-block:.8mm; }
+.is-fle-page:has(.doc-header) .fle-dossier .fg-notion .fg-forms :is(th,td) { padding-block:.5mm; }
 
 .fle-dossier .fg-lesson[data-notion="possessifs"] { gap:3mm; font-size:13pt; line-height:1.3; }
 .fle-dossier .fg-lesson .fg-pronouns { table-layout:fixed; width:100%; font-size:12pt; }
@@ -55,3 +56,15 @@
 .fle-dossier .fg-lesson:is([data-notion="temps"],[data-notion="prepositions"]) .fg-forms :nth-child(2) { width:31%; }
 .fle-dossier .fg-lesson[data-notion="situation"] { gap:3mm; }
 .fle-dossier .fg-lesson[data-notion="situation"] .fg-forms :is(td,th) { width:25%; padding:1.7mm 2mm; }
+
+/* Préserver l’espace avant les exemples, y compris sur les fiches denses. */
+.is-fle-page:has(.doc-header) .fg-lesson:is(:has(.fg-change),[data-notion="situation"]) { line-height:1.27; }
+.is-fle-page:has(.doc-header) .fg-lesson .fg-change > div { padding-block:.5mm; }
+.fle-dossier .fg-lesson[data-page="2"]:has(.fg-change) { line-height:1.3; gap:4mm; }
+.is-fle-page:has(.doc-header) .fg-lesson[data-notion="situation"] { gap:2mm; }
+.is-fle-page:has(.doc-header) .fg-lesson[data-notion="situation"] .fg-scene img { height:19mm; }
+.is-fle-page:has(.doc-header) .fg-lesson[data-notion="situation"] .fg-forms :is(th,td) { padding-block:.5mm; }
+.is-fle-page:has(.doc-header) .fg-lesson[data-notion="prepositions-temporelles"] { font-size:13pt; }
+.is-fle-page:has(.doc-header) .fg-lesson .fs-roue img { width:16mm; height:16mm; }
+.fle-dossier .fg-lesson[data-notion="prepositions-temporelles"] .fg-forms th:first-child { width:32%; }
+.fle-dossier .fg-lesson[data-notion="prepositions-temporelles"] .fg-forms tr > :last-child { width:68%; }

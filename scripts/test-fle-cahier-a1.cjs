@@ -135,6 +135,6 @@ test('Chaque sous-thème A1 garde ses supports spécifiques et ne tire aucun com
       assert.doesNotMatch(student+key,/undefined|NaN|\[object Object\]/,unit)
     }
   }
-  assert.equal(complements,75)
+  assert.equal(complements,74)
   assert.deepEqual(formes,new Set([4,6,7,8,11,13,16]))
 })

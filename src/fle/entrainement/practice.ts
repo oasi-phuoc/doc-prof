@@ -1,3 +1,4 @@
+import { positionSentence, positionValues } from './positions'
 import { nounFields, nounValues } from './genre-nombre'
 import { greetingExamples, greetingSituations } from '../salutations'
 import { series,checkGap,type Field } from '../comprehension/practice'
@@ -25,6 +26,8 @@ export function vocabularyPractice(unit:string,cards:Card[],id:number,training:T
     27:['Avec un article défini','Avec un article indéfini'],28:['Avec un article indéfini','Avec un article défini'],
     31:['Masculin','Féminin'],32:['Féminin','Masculin'],33:['Singulier','Pluriel'],34:['Pluriel','Singulier'],
     36:['Phrase avec … à compléter','Réponse'],38:['Phrase dans le bon ordre'],40:['Mot proposé','Réponse modèle'],
+    52:['Phrase avec … à compléter','Réponse','Choix 1','Choix 2','Choix 3'],
+    53:['Phrase à relier'],
     51:['Situation','Réponse','Autre choix 1','Autre choix 2'],
   }
   return series(unit+'-v'+id,rows,value,fields[id]??['Mot'],(c,i)=>{
@@ -42,13 +45,19 @@ export function vocabularyPractice(unit:string,cards:Card[],id:number,training:T
       case 36:return [example(c,seed+i).replace('~','…'),c.bare]
       case 38:return [sentenceOf(unit,id,c,seed+i)]
       case 40:return [c.label,sentenceOf(unit,id,c,seed+i)]
+      case 52:return positionValues(c,seed)
+      case 53:return [positionSentence(c)]
       case 51:{
         const [prompt,a,b]=greetingSituations[c.word]
         return [prompt,c.word[0].toUpperCase()+c.word.slice(1),a,b]
       }
       default:return [id===21||id===22?c.bare:c.label]
     }
-  },(c,custom)=>({...c,custom,...(fields[id]?{}:{label:custom[0],bare:custom[0]})}),min,id===36?checkGap:undefined)
+  },(c,custom)=>({...c,custom,...(fields[id]?{}:{label:custom[0],bare:custom[0]})}),min,id===36?checkGap:id===52?values=>{
+    const [prompt,answer,...choices]=values
+    return checkGap([prompt]) ?? (new Set(choices).size!==3 || !choices.includes(answer)
+      ? 'Indiquez trois choix différents dont la réponse.' : undefined)
+  }:undefined)
 }
 
 export function storyPractice(unit:string,cards:Card[],seed:number,training:Training){

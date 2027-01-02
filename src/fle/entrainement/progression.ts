@@ -36,6 +36,8 @@ export const progression = [
   ]],
   ['J’utilise les mots', [
     [51,'Cochez la bonne réponse pour chaque situation.'],
+    [52,'Observez chaque dessin. Soulignez le bon mot ou groupe de mots et réécrivez la phrase.'],
+    [53,'Reliez chaque dessin à la phrase qui décrit la position du canari.'],
     [49,'Complétez le texte avec les mots manquants.'],
     [36,'Complétez chaque phrase avec le bon mot.'],
     [38,'Remettez les mots dans l’ordre pour faire une phrase.'],
@@ -56,6 +58,7 @@ export function groups(c:Card) {
 
 export function eligible(c:Card,id:number) {
   switch (id) {
+    case 52: case 53: return !!c.image && !!c.phrase?.includes('~') && (id===52 || c.word!=='à côté de')
     case 51: return !!c.literal && Object.hasOwn(greetingSituations,c.word)
     case 5: case 7: case 9: return !!c.image
     case 11: return !!c.gloss
@@ -72,7 +75,7 @@ export function eligible(c:Card,id:number) {
 }
 
 export const questionDefaults:Record<number,number> = {
-  3:15,5:15,7:10,9:12,11:10,17:6,21:6,22:6,27:6,28:6,29:15,31:6,32:6,33:6,34:6,36:10,38:7,40:4,48:10,49:8,51:5,
+  3:15,5:15,7:10,9:12,11:10,17:6,21:6,22:6,27:6,28:6,29:15,31:6,32:6,33:6,34:6,36:10,38:7,40:4,48:10,49:8,51:5,52:6,53:7,
 }
 function poolFor(cards:Card[],id:number,training:Training) {
   const {peer,ids} = training
@@ -87,7 +90,7 @@ function poolFor(cards:Card[],id:number,training:Training) {
     })
   }
   let pool = cards.filter(c=>pair ? pair.every(n=>eligible(c,n)) : eligible(c,id))
-  const min = id===7 || id===9 ? 2 : 1
+  const min = id===7 || id===9 || id===53 ? 2 : 1
   // Pour la parenté, chaque sens reprend toutes les paires sélectionnées.
   // Le tirage change l’ordre sans réserver la moitié des noms à l’autre sens.
   if ((id===31 || id===32) && cards.every(c=>kinshipWords.has(c.word))) {
@@ -149,10 +152,16 @@ export function a1Batches(cards:Card[],id:number,training:Training={subject:'voc
   return [selected]
 }
 
-export function a1Plan(words:Word[],training:Training):Step[] {
+export function a1Plan(words:Word[],training:Training,unit?:string):Step[] {
   const cards = words.filter(w=>w.word.trim()).map(describe)
   const sessions = progression.flatMap(([,tasks],stage)=>{
-    const active = tasks.flatMap(([id])=>training.ids && !training.ids.includes(id) ? [] : [{id,count:a1Batches(cards,id,training).length}]).filter(t=>t.count)
+    const active = tasks.flatMap(([id])=>{
+      if (training.ids && !training.ids.includes(id)) return []
+      if ((id===52 || id===53) && unit!=='descriptionLieu') return []
+      if (id===29 && unit==='descriptionLieu' && !training.ids) return []
+      const count=a1Batches(cards,id,training).length
+      return count ? [{id,count}] : []
+    })
     return active.flatMap(({id,count})=>{
       if (active.some(t=>pairedWith(t.id)===id)) return []
       const second = active.find(t=>t.id===pairedWith(id))

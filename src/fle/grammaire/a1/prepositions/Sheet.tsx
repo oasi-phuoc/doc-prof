@@ -45,6 +45,14 @@ function ActivityCard({card,format,correction,index}:{card:Card,format:Format,co
   </section>
 }
 
+export function IllustratedChoices({rows,offset,correction}:{rows:Entry[],offset:number,correction:boolean}){
+  return <div className="fd-good-forms prep-choices">{rows.map((row,i)=>
+    <div key={i} className={row.image?'prep-illustrated':undefined}>
+      {row.image&&<img src={row.image} alt=""/>}
+      <GoodForm number={offset+i+1} prompt={row.prompt} words={row.choices!} answer={row.answer} correction={correction}/>
+    </div>)}</div>
+}
+
 type Props={id:number,format:Format,draw:number,correction:boolean,batch?:GrammarBatch,quantity?:number,practice?:Picked}
 export function PrepositionSheet({id,format,draw,correction,batch,quantity,practice}:Props){
   const bank=prepositionPractice(id,format,draw,quantity)
@@ -57,11 +65,7 @@ export function PrepositionSheet({id,format,draw,correction,batch,quantity,pract
     </div>
     {format==='carte'&&<><Consigne text={bank.followup}/><Diagram card={rows[0].card!} blank correction={correction}/></>}
   </div>
-  if(format==='choix')return <div className="fd-good-forms prep-choices">{rows.map((row,i)=>
-    <div key={i} className={row.image?'prep-illustrated':undefined}>
-      {row.image&&<img src={row.image} alt=""/>}
-      <GoodForm number={offset+i+1} prompt={row.prompt} words={row.choices!} answer={row.answer} correction={correction}/>
-    </div>)}</div>
+  if(format==='choix')return <IllustratedChoices rows={rows} offset={offset} correction={correction}/>
   if(format==='ordre')return <div className="fa-items" data-mode="ordre">{rows.map(({prompt},i)=>
     <section key={i}>{number(offset+i)}<OrderedSentence sentence={prompt} tokens={grammarTokens(prompt,'prepositions')}
       seed={draw+offset+i+14} correction={correction}/></section>)}</div>

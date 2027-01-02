@@ -46,9 +46,9 @@ function Comparer({r,correction}:{r:LigneLieu,correction:boolean}) {
 function Ligne({r,id,correction}:{r:LigneLieu,id:number,correction:boolean}) {
   if(id===101) return <Consulter r={r} correction={correction}/>
   if(id===102) return <div className="fl-choix">
-    <VueLieu vue={r.vue} pointe={r.vue.nombre>1?'cible':undefined}/>
+    <VueLieu vue={r.vue} pointe={r.inverse?'cible':undefined}/>
     <div>{r.question}<p>
-      {correction?<b className="fd-key">{r.reponse}</b>:<b>{r.vue.cote==='droite'?'(C’est / Il y a)':'(Il y a / C’est)'}</b>} {r.suite}.
+      {correction?<b className="fd-key">{r.reponse}</b>:<span className="fd-verb-choices">{r.vue.cote==='droite'?'C’est / Il y a':'Il y a / C’est'}</span>} {r.suite}.
     </p>{correction && <p>{r.solution}</p>}</div>
   </div>
   if(id===103) return <Comparer r={r} correction={correction}/>
@@ -59,11 +59,11 @@ function Ligne({r,id,correction}:{r:LigneLieu,id:number,correction:boolean}) {
     </div>:<VueLieu vue={r.vue} pointe={id===106?'repere':'cible'}/>}
     {id===104?<p>Repère · {r.question}</p>:id===105?<>
       <p>Légende · {r.suite}</p>
-      <p>Visiteur · « {r.question} »</p>
-    </>:<p>{r.question}　{r.suite}</p>}
-    {correction?<div className="fd-key">Réponse possible · {r.reponse}{id===106 && ' '+r.solution}</div>:<>
-      <div className="fle-line"/>{id===106 && <div className="fle-line"/>}
-    </>}
+      <p>{r.question}</p>
+    </>:null}
+    {id===106 ? [[r.question,r.reponse],[r.suite,r.solution]].map(([label,answer],i)=>
+      <div className="fl-answer" key={i}><span>{label}</span><div className="fle-line">{correction && <b className="fd-key">{answer}</b>}</div></div>
+    ) : <div className="fle-line">{correction && <b className="fd-key">{r.reponse}</b>}</div>}
   </>
 }
 

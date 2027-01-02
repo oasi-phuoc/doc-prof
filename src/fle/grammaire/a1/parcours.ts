@@ -7,12 +7,16 @@ import { parcoursCahier } from './cahier'
 // Chaque atelier possède un support, un objectif et une consigne propres.
 export type Etape = [titre:string, consigne:string, quantite:number, capacite:number, critere:string]
 const lieux:Record<number,Etape>={
-  101:['Le détail ou l’ensemble','Reliez chaque question à sa réponse.',3,50,'Une réponse nomme l’objet pointé. L’autre indique ce qui se trouve à cet endroit.'],
-  102:['Le panier du marché','Lisez la question du client. Entourez le bon début de réponse.',4,50,'La question demande un nom ou signale un emplacement à observer.'],
-  103:['Deux regards sur la table','Observez les deux vues. Complétez les légendes avec « c’est » ou « il y a ».',3,50,'La flèche désigne un objet. Sans flèche, on indique ce qui se trouve là.'],
-  104:['Le détail disparu','Comparez les images A et B. Dites ce qui manque en B. Décrivez l’image A avec « il y a » et le repère indiqué.',3,50,'Décrivez les objets présents en A et absents en B. Le lieu peut précéder ou suivre le groupe.'],
-  105:['L’album mal légendé','Lisez la légende. Répondez à la question du visiteur en nommant seulement l’objet pointé.',3,50,'Nommer un seul objet avec « c’est ». Une liste ne répond pas à la question.'],
-  106:['Le poste de travail','Écrivez deux phrases pour votre collègue. Nommez l’objet marqué, puis dites ce qu’il y a à côté.',2,50,'Donner le nom de l’objet pointé et signaler le groupe voisin. Accepter un autre ordre du complément de lieu.'],
+  101:['Nommer ou décrire ?','Observez la flèche. Reliez chaque question à sa réponse.',3,50,'« C’est » nomme l’objet indiqué. « Il y a » indique ce qu’on voit à cet endroit.'],
+  102:['Choisir entre « c’est » et « il y a »','Au marché, lisez la question du client et entourez le bon début de réponse.',4,50,'Pour nommer un objet, on dit « c’est ». Pour indiquer une présence, on dit « il y a ».'],
+  103:['Deux légendes pour une image','Complétez chaque légende avec « c’est » ou « il y a ». La flèche indique l’objet à nommer.',3,50,'La première lettre prend une majuscule en début de phrase.'],
+  104:['Le détail disparu','Comparez A et B. Écrivez ce qu’il y a dans A et qui manque dans B. Utilisez le repère donné.',3,50,'La phrase commence par « Il y a » ou par le lieu.'],
+  105:['Nommer l’objet indiqué','Lisez la légende et regardez la flèche. Répondez avec « c’est » et le nom de l’objet.',3,50,'La flèche montre un seul objet. On utilise « un » ou « une ».'],
+  106:['Décrire le bureau','Écrivez deux phrases. Nommez l’objet indiqué avec « c’est ». Dites ensuite ce qu’il y a à côté.',2,50,'La première phrase nomme l’objet. La deuxième décrit ce qui se trouve à côté.'],
+  107:['Vrai ou faux ?','Observez la scène. Cochez « vrai » ou « faux » pour chaque phrase.',6,9,'Pour les phrases fausses, le corrigé donne la bonne position.'],
+  108:['Qu’est-ce que c’est ?','Trouvez l’objet à l’aide de chaque indice. Répondez par une phrase avec « c’est ».',5,7,'On nomme un seul objet à la fois.'],
+  109:['Qu’est-ce qu’il y a ?','Observez l’image. Répondez à chaque question avec « il y a ».',5,7,'Acceptez toute réponse qui correspond à l’image.'],
+  110:['Décrire la scène','Pour chaque paire, situez le premier élément par rapport au second. Écrivez une phrase avec « il y a ».',5,12,'Plusieurs réponses sont possibles si les deux éléments et leur position sont respectés.'],
 }
 const portrait:Record<number,Etape>={
   111:['Le portrait mystère','Lisez les deux indices. Écrivez la lettre du bon portrait.',3,12,'Vérifiez la taille et la longueur des cheveux. Un seul indice ne suffit pas.'],
@@ -212,9 +216,9 @@ const quotidien:Record<number,Etape>={
   403:['Rectifier une activité','Le relevé indique zéro. Corrigez la phrase avec « ne… jamais ».',3,50,'Placez « ne » ou « n’ » avant le verbe et « jamais » après. « Du vélo » devient « de vélo ».'],
   404:['Expliquer un changement','Comparez les deux semaines avec « parfois » et « toujours ». Écrivez une phrase par semaine.',1,50,'Réponse possible. Vérifiez l’activité et le nombre de jours de chaque semaine. L’adverbe se place après le verbe.'],
 }
-const collections:Record<string,Record<number,Etape>>={...parcoursCahier,...parcoursDeterminants,descriptionLieu:prepositionsLieu,portrait,caractere,dateInvitation:calendrier,mois,saisons:prepositionsSaisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins,voisinage:buanderie,animaux,vieClasse:classe,'a1-l07':planning,campus,materiel,devoirs,inscription,
+const collections:Record<string,Record<number,Etape>>={...parcoursCahier,...parcoursDeterminants,descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons:prepositionsSaisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins,voisinage:buanderie,animaux,vieClasse:classe,'a1-l07':planning,campus,materiel,devoirs,inscription,
   tempsJournee,rituels,'a1-l08':toilette,troisRepas,quotidien}
-const archives:Record<string,Record<number,Etape>>={descriptionLieu:lieux,saisons}
+const archives:Record<string,Record<number,Etape>>={descriptionLieu:prepositionsLieu,saisons}
 export function anciensAteliers(unit:string){ return archives[unit] }
 export const quantites = new Map(Object.values({...collections,...rencontres}).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))
