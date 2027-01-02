@@ -3,7 +3,7 @@ import { writingImage } from '../ecriture/a1/illustrations'
 import { monthImages } from '../ecriture/a1/mois'
 import { isPoster } from '../documents/Poster'
 import { Document } from '../documents/Document'
-import { extraReading, extraWriting, labels, originalLayout, writingIndices } from '../documents'
+import { extraReading, extraWriting, labels, messagePicture, originalLayout, writingIndices } from '../documents'
 import { greetingArt } from '../salutations-texts'
 import { imperativeVerbs } from '@/lib/activity-wording'
 import { renderActivityWords } from '@/components/sheet-copy'
@@ -68,8 +68,8 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
   const clock=writing?.[7] && <img className="fd-writing-clock"
     src={`/lib/images/grammaire/fle/supports/horloge-${writing[7]}.webp`}
     alt="Lisez la petite aiguille bleue pour les heures et la grande aiguille orange pour les minutes."/>
-  const attachment=task?.genre==='sms' && task.image
-    ? <img className="fd-attached-photo" src={task.image[0]} alt={task.image[1]}/> : clock
+  const photo=messagePicture(task,options.writingPhoto)
+  const attachment=photo ? <img className="fd-attached-photo" src={photo[0]} alt={photo[1]}/> : clock
   if ((task?.format || promptOnly || reply) && writing) {
     return <article className="fle-activity fle-dossier fle-scenario" data-step="PE" data-unit={unit} data-scenario={index} data-document={layout.genre} data-writing="compact" data-prompt={layout.genre==='situation' || undefined} lang="fr">
       <header><b>{parts.PE}</b>{correction && <span>Corrigé</span>}</header>

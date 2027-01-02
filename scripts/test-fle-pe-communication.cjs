@@ -102,6 +102,16 @@ for (const [topic,unit] of topics) {
     const student=render(face)
     assert.equal(student.includes('data-prompt="true"'),index===0,unit)
     assert.equal(student.includes('fd-bubble'),index===1,unit)
+    assert.equal(html.includes('Image du message WhatsApp'),index===1,unit)
+    if (mode==='sms') {
+      const custom={...face,options:{...face.options,writingPhoto:'/lib/images/vocabulaire/maison/table.webp'}}
+      const removed={...face,options:{...face.options,writingPhoto:''}}
+      for (const correction of [false,true]) {
+        assert.match(render(custom,correction),/class="fd-attached-photo" src="[^"]+table.webp"/,unit)
+        assert.doesNotMatch(render(removed,correction),/fd-attached-photo/,unit)
+      }
+      assert.equal(redrawDossier(custom.options,1,0,undefined,unit).writingPhoto,undefined,unit)
+    }
     assert.equal(student.includes('fd-mail-fields'),index===2,unit)
     assert.ok(render(face,true).includes('Exemple de réponse'))
   }

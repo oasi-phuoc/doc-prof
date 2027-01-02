@@ -1,4 +1,6 @@
-import { extraReading, extraWriting, writingIndices, labels, writtenChoices, writingType } from '../documents'
+import { ImageField } from '@/tcf/fields'
+import { tcfImageSrc } from '@/tcf/media'
+import { extraReading, extraWriting, messagePicture, writingIndices, labels, writtenChoices, writingType } from '../documents'
 import { SelectBox } from '@/components/generator/SelectBox'
 import { speakingStories } from './speakingStories'
 import type { Options } from '../dossier/parcours'
@@ -32,14 +34,15 @@ export function ScenarioFields({options,unit,level,update}:{
   if (writing && entries[index] && !indices.includes(index)) indices.push(index)
   const genres=writing ? (['prompt','sms','email'] as const).filter(key=>keys.includes(key)) : [...new Set(keys)]
   const genre=keys[index]
-  const task=options.part==='PE' ? extraWriting(unit,index)?.row : undefined
+  const assignment=writing ? extraWriting(unit,index) : undefined
+  const task=assignment?.row
   const fixed=options.part==='CE' ? !!extraReading(unit,index) : !!task && task[3]===task[5]
-  const choose=(scenario:number|undefined)=>update({...options,scenario,...(writing && scenario!=null && {writingMode:writingType(unit,scenario)}),questions:undefined,practice:undefined,
+  const choose=(scenario:number|undefined)=>update({...options,scenario,writingPhoto:undefined,...(writing && scenario!=null && {writingMode:writingType(unit,scenario)}),questions:undefined,practice:undefined,
     track:scenario!=null && supportsFor(unit)?.[scenario] ? scenario : undefined})
   const plan = readings && plannedIllustrations(unit)?.[options.scenario ?? 0]
   return <>
     {writings && !options.writingRevision && <button type="button"
-      onClick={()=>update({...options, writingRevision:1, writingMode:'prompt', scenario:writingIndices(unit,'prompt')[0], track:undefined, practice:undefined})}>
+      onClick={()=>update({...options, writingRevision:1, writingMode:'prompt', writingPhoto:undefined, scenario:writingIndices(unit,'prompt')[0], track:undefined, practice:undefined})}>
       Utiliser les nouvelles productions écrites
     </button>}
     {genres.length>1 && <SelectBox label={writing ? "Type de production écrite" : "Format du document"} value={genre}
@@ -50,9 +53,16 @@ export function ScenarioFields({options,unit,level,update}:{
       onChange={value=>choose(value==='original' ? undefined : Number(value))}>
       {oral && unit!=='salutations' && <option value="original">Jeu de rôles du sous-thème</option>}
       {entries.length ? indices.filter(i=>keys[i]===genre).map((i,n)=><option key={i} value={i}>
-        {writing ? n+1 : i+1}. {entries[i].title}
+        {writing ? n+1 : i+1}. {entries[i].title}{entries[i].photo ? ' · Avec image' : ''}
       </option>) : bank.map(([title],i)=><option key={i} value={i}>{i+1}. {title}</option>)}
     </SelectBox>}
+    {assignment?.genre==='sms' && <>
+      <ImageField key={unit+'-'+index} label="Image du message WhatsApp" durable removable
+        value={messagePicture(assignment,options.writingPhoto)?.[0] ?? ''}
+        onChange={src=>update({...options,writingPhoto:tcfImageSrc(src)})}/>
+      {assignment.image && options.writingPhoto!==undefined && <button type="button"
+        onClick={()=>update({...options,writingPhoto:undefined})}>Rétablir l’image du message</button>}
+    </>}
     {!fixed && (options.part === 'CE' || options.part === 'PE') && <SelectBox label="Niveau de l’écrit"
       value={options.advanced ? 'plus' : 'normal'} onChange={value=>update({...options,advanced:value === 'plus'})}>
       <option value="normal">{level} {current ? 'facile' : 'standard'}</option>

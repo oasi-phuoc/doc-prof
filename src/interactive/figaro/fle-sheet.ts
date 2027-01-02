@@ -7,7 +7,7 @@ import { scenarioPlay } from '@/fle/dossier/RoleCards'
 import { oralPractice, writtenPractice } from '@/fle/scenarios/production-practice'
 import { speakingStories } from '@/fle/scenarios/speakingStories'
 import { production, scenarios } from '@/fle/scenarios/scenes'
-import { extraReading, extraWriting, originalLayout, writtenChoices, type Layout } from '@/fle/documents'
+import { extraReading, extraWriting, messagePicture, originalLayout, writtenChoices, type Layout } from '@/fle/documents'
 import { writingImage } from '@/fle/ecriture/a1/illustrations'
 import { monthImages } from '@/fle/ecriture/a1/mois'
 import { greetingArt } from '@/fle/salutations-texts'
@@ -124,7 +124,8 @@ function writing(face: Face, image: Media): Task {
   const revised = task || writingRevision || practice || readingFocus[unit]?.[scenario]
   const linked = readingBank(unit)?.[scenario]?.[0] === row[0]
   const picture = revised && ((unit === 'mois' && monthImages[row[0]]) || writingImage(unit, row[0]))
-  const art = task ? task.image : picture || (unit === 'salutations' ? greetingArt(scenario) : revised && linked && readingScene(row[0]))
+  const art = task?.genre==='sms' ? messagePicture(task,face.options.writingPhoto)
+    : task ? task.image : picture || (unit === 'salutations' ? greetingArt(scenario) : revised && linked && readingScene(row[0]))
   const images = art ? [image(art[0])] : []
   if (row[7]) images.push(image('/lib/images/grammaire/fle/supports/horloge-' + row[7] + '.webp'))
   return { unit: row[0], skill: 'PE', context: task?.format==='prompt' ? undefined : content(task, row[advanced ? 2 : 1]), images,

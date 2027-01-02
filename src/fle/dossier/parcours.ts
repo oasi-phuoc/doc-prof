@@ -64,6 +64,8 @@ export type Options = {
   grammarOffset?: number
   writingRevision?: 1
   writingMode?: import('../documents').WritingMode
+  /** Absente : image proposée. Chaîne vide : retrait explicite. */
+  writingPhoto?: string
   practice?: import('../comprehension/questions').Picked
   questions?: import('../comprehension/questions').Picked
   coMode?:'document'|'scenes',

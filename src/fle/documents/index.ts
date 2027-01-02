@@ -90,14 +90,19 @@ export function originalLayout(title:string, text:string):Layout {
   if (/^Portrait · /u.test(title)) return {genre:'story'}
   return {genre:'situation'}
 }
-export type WrittenChoice = {title:string,genre:Genre,format?:Assignment['format']}
+export function messagePicture(task:Assignment | undefined,override?:string):[string,string] | undefined {
+  if (task?.genre!=='sms' || override==='') return undefined
+  return override ? [override,'Image jointe au message'] : task.image
+}
+
+export type WrittenChoice = {title:string,genre:Genre,format?:Assignment['format'],photo?:boolean}
 export function writtenChoices(unit:string,part:string):WrittenChoice[] {
   if(part!=='CE' && part!=='PE')return []
   const read=part==='CE'
   const base=(read?readingBank(unit):writingBank(unit)) ?? scenarios(unit)
   const entries:WrittenChoice[]=base.map(([title,text])=>({title,genre:read?originalLayout(title,text).genre:'situation' as const}))
   return entries.concat(read?readingList(unit).map(({title,genre})=>({title,genre})):
-    additions(unit).map(({row,genre,format})=>({title:row[0],genre,...(format && {format})})))
+    additions(unit).map(({row,genre,format,image})=>({title:row[0],genre,...(format && {format}),...(genre==='sms' && image && {photo:true})})))
 }
 
 export type WritingMode = 'prompt' | 'sms' | 'email'

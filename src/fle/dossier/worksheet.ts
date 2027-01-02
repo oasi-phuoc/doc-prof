@@ -335,7 +335,7 @@ export function redrawDossier(options: Options, seed: number, trackCount: number
     const writingMode=writingType(unit,options.scenario ?? 0) ?? options.writingMode
     const choices=writingIndices(unit,writingMode).filter(i=>i!==options.scenario)
     if (!choices.length) return options
-    return {...options,writingMode,scenario:choices[Math.abs(seed)%choices.length],practice:undefined,practiceQuantity:undefined}
+    return {...options,writingMode,writingPhoto:undefined,scenario:choices[Math.abs(seed)%choices.length],practice:undefined,practiceQuantity:undefined}
   }
   if(options.coMode==='document'){
     const available=listeningOrder(unit,options.track ?? 0)
@@ -358,7 +358,7 @@ export function redrawDossier(options: Options, seed: number, trackCount: number
     ...(options.practice && {practice:undefined,practiceQuantity:undefined}),
     ...(single ? { draws: { ...options.draws, [single]: renewed } } : { draw: renewed, draws: undefined }),
     ...(options.scenario != null && !listening && {
-      ...(options.part === 'PE' && writingVersion(unit)),
+      ...(options.part === 'PE' && {...writingVersion(unit),writingPhoto:undefined}),
       scenario:(options.scenario+1+draw%(total-1))%total,
     }),
     ...(listening && trackCount > 1 &&
