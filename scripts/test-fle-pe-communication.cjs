@@ -1,0 +1,51 @@
+const assert=require('node:assert/strict')
+const {createElement}=require('react')
+const {renderToStaticMarkup}=require('react-dom/server')
+const {root,load}=require('./gattegno-loader.cjs')
+const get=p=>load(root+'/src/fle/'+p)
+const {firstWriting,writtenChoices,extraWriting,writtenOrder}=get('documents')
+const {ScenarioPage}=get('scenarios/ScenarioPage')
+const {writtenPractice}=get('scenarios/production-practice')
+const {communicationTasks}=get('documents/communication')
+const units=Object.keys(get('fide/propositions.json')).filter(u=>communicationTasks(u).length)
+const render=(face,correction=false)=>renderToStaticMarkup(createElement(ScenarioPage,{face,correction}))
+const seen=new Set()
+for(const unit of units) {
+  const first=firstWriting(unit)
+  const choices=writtenChoices(unit,'PE')
+  assert.deepEqual(writtenOrder(unit,'PE',first).slice(0,2),[first,first+1],unit)
+  const tasks=communicationTasks(unit)
+  assert.equal(tasks.length%2,0)
+  tasks.forEach(({format,row,from},offset)=>{
+    const scenario=first+offset
+    assert.equal(choices[scenario].format,format,unit)
+    const face={unit,part:'PE',options:{part:'PE',scenario,writingRevision:1}}
+    const sheet=render(face)
+    const text=sheet.replace(/<[^>]+>/g,'')
+    assert.ok(!seen.has(row[3]),row[3])
+    seen.add(row[3])
+    assert.ok(text.includes(row[3]),unit+' '+text)
+    assert.ok(!text.includes(row[4]))
+    assert.ok(render(face,true).includes(row[4]))
+    assert.doesNotMatch(text,/Indice :|Autre information|\bundefined\b|À vous d’écrire|Situation \d/)
+    if (format==='prompt') {
+      assert.equal(text,'Production écrite'+row[3])
+    } else {
+      assert.ok(text.includes(from) && text.includes(row[0]) && text.includes(row[1]),unit)
+      assert.ok(text.indexOf(row[1])<text.indexOf(row[3]))
+    }
+    const {pool}=writtenPractice(face)
+    const values=pool.values[0].map(v=>v+' modifié')
+    face.options.practice={key:pool.key,ids:[0],edits:{0:{values}}}
+    face.options.advanced=true
+    const edited=render(face,true).replace(/<[^>]+>/g,'')
+    for(const value of values) assert.ok(edited.includes(value),value)
+    assert.deepEqual(extraWriting(unit,scenario).row,row)
+  })
+}
+const index=writtenChoices('descriptionLieu','PE').findIndex(r=>r.title==='Le coin de notre photo')
+assert.match(render({unit:'descriptionLieu',part:'PE',options:{scenario:index}}),/class="fd-bubble"><img[^>]+chalet-au-bord-d-un-lac/)
+const zoe=render({unit:'descriptionLieu',part:'PE',options:{scenario:7,writingRevision:1}})
+assert.match(zoe,/Zoé/)
+assert.doesNotMatch(zoe,/Indice :/)
+console.log(units.length,'sous-thèmes et',seen.size,'productions de Communication vérifiés')

@@ -127,7 +127,7 @@ function writing(face: Face, image: Media): Task {
   const art = task ? task.image : picture || (unit === 'salutations' ? greetingArt(scenario) : revised && linked && readingScene(row[0]))
   const images = art ? [image(art[0])] : []
   if (row[7]) images.push(image('/lib/images/grammaire/fle/supports/horloge-' + row[7] + '.webp'))
-  return { unit: row[0], skill: 'PE', context: content(task, row[advanced ? 2 : 1]), images,
+  return { unit: row[0], skill: 'PE', context: task?.format==='prompt' ? undefined : content(task, row[advanced ? 2 : 1]), images,
     prompt: row[advanced ? 5 : 3], model: row[advanced ? 6 : 4] }
 }
 

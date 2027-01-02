@@ -7,7 +7,7 @@ const {subthemes} = get('fle/dossier/debut')
 const {unitFor,wordBank} = get('fle/dossier/parcours')
 const {supports} = get('fle/co/banque')
 const {listeningOrder,documentsFor} = get('fle/co/media')
-const {writtenChoices} = get('fle/documents')
+const {writtenChoices,writingType} = get('fle/documents')
 const shortLists = {dateInvitation:13,mois:12,saisons:12,heureInvitation:12}
 const {programme} = get('fle/b1/programme')
 const {writingBank} = get('fle/ecriture/bank')
@@ -685,7 +685,7 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
         const source = readings[1][advanced ? 2 : 1]
         const target = originals[1][advanced ? 2 : 1]
         assert.ok(read.includes(source) && !read.includes(target),unit)
-        assert.ok(write.includes(target) && !write.includes(source),unit)
+        assert.ok(instructionText(write).includes(target) && !write.includes(source),unit)
       }
     } else if (linked) {
       assert.deepEqual(bank.map(w=>w.slice(0,3)),readings.map(r=>r.slice(0,3)),unit)
@@ -708,8 +708,14 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
         assert.ok(!tasks.has(instruction) && !answers.has(answer),note)
         tasks.add(instruction)
         answers.add(answer)
-        assert.ok(student.includes(advanced ? 'Avancé' : 'Facile'),note)
-        assert.ok(student.includes(advanced ? plus : easy),note)
+        const plain=writingType(unit,i,{genre:'situation',title})==='prompt'
+        if (plain) {
+          assert.equal(student.replace(/<[^>]*>/g,''),'Production écrite'+(advanced ? plus : easy)+' '+instruction,note)
+          assert.doesNotMatch(student,/<img|fd-note|fd-document-heading/u,note)
+        } else {
+          assert.ok(student.includes(advanced ? 'Avancé' : 'Facile'),note)
+          assert.ok(student.includes(advanced ? plus : easy),note)
+        }
         const clock = bank[i][7]
         assert.ok(bank[i].slice(0,7).every(value=>value.trim().length>0), note)
         if (clock !== undefined) {
@@ -721,7 +727,7 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
         for (const page of [student,key]) assert.ok(instructionText(page).includes(instruction),note)
         assert.doesNotMatch(student,/Exemple de réponse|fd-key|undefined/)
         assert.ok(key.includes(answer),note)
-        assert.equal((student.match(/class="fle-line"/g)??[]).length,advanced ? (unit==='mois'?8:10) : 7,note)
+        assert.equal((student.match(/class="fle-line"/g)??[]).length,plain ? 12 : advanced ? (unit==='mois'?8:10) : 7,note)
       }
     }
     const lastIndex=bank.length-1

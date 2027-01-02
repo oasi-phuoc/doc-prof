@@ -7,7 +7,7 @@ import { blockFromPage } from '@/math/page-model'
 import { fleActivity } from '@/fle/catalog'
 import { fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
 import { readingBank, readingFormats, type formats } from '@/fle/ecrits'
-import { extraReading, writtenOrder } from '@/fle/documents'
+import { extraReading, firstWriting, writtenOrder } from '@/fle/documents'
 import { scenarioCount } from '@/fle/scenarios/count'
 import { fleResources } from '@/fle/generate'
 import { documentsFor, listeningOrder } from '@/fle/co/media'
@@ -36,6 +36,7 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
     questions: before?.part === initial.part && before.coMode===initial.coMode ? before.questions : undefined,
     ...(initial.scenario != null && {scenario:initial.poMode==='scenes' ? (before?.poMode ? before.scenario ?? 0 : 0) :
       initial.part === 'CO' ? before?.track ?? 0 :
+      initial.part === 'PE' && before?.part!=='PE' ? firstWriting(unit ? unitFor(unit) || unit.topic : item.type.topic) :
       (before?.scenario ?? before?.track ?? 0) % scenarioCount(unit ? unitFor(unit) || unit.topic : item.type.topic, initial.part)}),
     ...(initial.training && {training:{...initial.training,
       ...(before?.training?.subject===initial.training.subject && before.training.ids?.includes(initial.training.ids![0]) &&
@@ -286,8 +287,9 @@ export function comprehensionPicks(menu:FleMenu, block:ExerciseBlock, skill:NonN
   for (const {id,options,type} of choices) {
     if (options) {
       if (skill !== 'CO') {
-        const start = block.fleDossier?.scenario ?? block.fleDossier?.track ?? 0
         const unit = menu.unit || menu.topic
+        const start = skill==='PE' && block.fleDossier?.part!=='PE' ? firstWriting(unit)
+          : block.fleDossier?.scenario ?? block.fleDossier?.track ?? 0
         if (skill==='PE' || skill==='CE') {
           for (const scenario of writtenOrder(unit,skill,start)) picks.push({id,scenario})
         } else {

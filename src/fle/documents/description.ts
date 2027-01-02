@@ -164,14 +164,14 @@ export const descriptionTasks:Record<string,Assignment[]>={
       'Guidez Eva jusqu’à l’autre porte. Dites-lui où vous l’attendez dans le café.',
       'Passe derrière le café. La porte est à droite. Je suis au fond, près du piano !',
     ]},
-    {genre:'sms',from:'Sam',row:[
+    {genre:'sms',from:'Sam',image:['/lib/images/tcf/co/qcm/mobile-a2/chalet-au-bord-d-un-lac.webp','Un chalet au bord d’un lac, devant les montagnes.'],row:[
       'Le coin de notre photo',
       'J’adore ta photo ! C’est où ?',
-      'Trop belle ta photo ! C’est où ? On voit quoi derrière toi ?',
-      'Nommez le lieu de la photo et un élément du paysage.',
-      'C’est à Montreux, au bord du lac !',
-      'Donnez le lieu. Décrivez deux éléments derrière vous et proposez une sortie à Sam.',
-      'C’est à Sion. Derrière moi, il y a un château et des vignes. On y va dimanche ?',
+      'Trop belle ta photo ! C’est où ? On voit quoi au loin ?',
+      'Répondez à Sam. Dites où vous avez pris la photo et nommez un élément du paysage.',
+      'C’est au bord d’un lac. On voit un chalet.',
+      'Dites où vous avez pris la photo. Décrivez deux éléments du paysage et proposez une sortie à Sam.',
+      'C’est au bord d’un lac. Il y a un chalet en bois et des montagnes avec de la neige. On y va dimanche ?',
     ]},
     {genre:'sms',from:'Inès',row:[
       'Les restes du repas',

@@ -4,7 +4,7 @@ import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise } from '@/tcf/types'
 import { writingBank, type Ecrit, readingBank } from '../ecrits'
 import { scenarios } from '../scenarios/scenes'
-import { dedicatedReplies, illustratedTasks } from './sujets'
+import { dedicatedReplies, illustratedTasks, communicationTasks } from './sujets'
 import readings from './selection.json'
 import replies from './reponses.json'
 
@@ -15,7 +15,7 @@ export const labels = {
 }
 export type Genre = keyof typeof labels
 export type Layout = { genre:Genre, from?:string, to?:string, thread?:boolean, image?:[string,string] }
-export type Assignment = Layout & { row:Ecrit }
+export type Assignment = Layout & { row:Ecrit, format?:'prompt'|'email' }
 export type Reading = Layout & { title:string, source:Pick<TcfCeExercise,'id'|'questions'> & {support:{texte:string}} }
 type Group = {units:string, ids:string[]}
 
@@ -68,7 +68,11 @@ const writingList=linked(replies,reply)
 export { dedicatedReplies }
 
 // Ajouter les situations après les réponses pour préserver les indices des fiches enregistrées.
-const additions=(unit:string)=>[...writingList(unit),...dedicatedReplies(unit),...illustratedTasks(unit)]
+const priorTasks=(unit:string)=>[...writingList(unit),...dedicatedReplies(unit),...illustratedTasks(unit)]
+const additions=(unit:string)=>[...priorTasks(unit),...communicationTasks(unit)]
+export function firstWriting(unit:string) {
+  return communicationTasks(unit).length ? (writingBank(unit) ?? scenarios(unit)).length + priorTasks(unit).length : 0
+}
 export function extraReading(unit:string,index:number) {
   const offset=index-(readingBank(unit) ?? scenarios(unit)).length
   return offset<0 ? undefined : readingList(unit)[offset]
@@ -86,13 +90,26 @@ export function originalLayout(title:string, text:string):Layout {
   if (/^Portrait · /u.test(title)) return {genre:'story'}
   return {genre:'situation'}
 }
-export function writtenChoices(unit:string,part:string) {
+export type WrittenChoice = {title:string,genre:Genre,format?:Assignment['format']}
+export function writtenChoices(unit:string,part:string):WrittenChoice[] {
   if(part!=='CE' && part!=='PE')return []
   const read=part==='CE'
   const base=(read?readingBank(unit):writingBank(unit)) ?? scenarios(unit)
-  const entries=base.map(([title,text])=>({title,genre:read?originalLayout(title,text).genre:'situation' as const}))
+  const entries:WrittenChoice[]=base.map(([title,text])=>({title,genre:read?originalLayout(title,text).genre:'situation' as const}))
   return entries.concat(read?readingList(unit).map(({title,genre})=>({title,genre})):
-    additions(unit).map(({row,genre})=>({title:row[0],genre})))
+    additions(unit).map(({row,genre,format})=>({title:row[0],genre,...(format && {format})})))
+}
+
+// Une consigne autonome peut intégrer son contexte. Un cadran, une photo à lire
+// ou un document reçu doivent en revanche rester visibles avec la consigne.
+export function writingType(unit:string,index:number,entry:WrittenChoice) {
+  if (entry.format) return entry.format==='prompt' ? 'prompt' : 'reply'
+  if (entry.genre!=='situation') return 'reply'
+  const bank=writingBank(unit)
+  if (!bank && index<scenarios(unit).length) return 'reply'
+  const row=bank?.[index] ?? extraWriting(unit,index)?.row
+  if (!row || row[7] || unit==='a1-l02' || /(?:sur (?:la|cette) photo|regardez (?:la|le|l’)|observez (?:la|le|l’)|lisez (?:la|le|l’))/iu.test(row[3]+' '+row[5])) return 'reply'
+  return 'prompt'
 }
 
 // Intercaler les formats dans une série sans renuméroter les supports enregistrés.

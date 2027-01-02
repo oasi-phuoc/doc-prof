@@ -3,39 +3,38 @@ import type { Ecrit } from '../bank'
 
 // Pour chaque lieu, une demande et une action utiles dans le même contexte.
 const errands = [
-  ['Le canari a faim.','Dites où trouver la cage.','Donne des graines au canari.'],
-  ['Après le match, Lina a oublié son sac.','Aidez Lina à retrouver ses affaires.','Vérifie aussi les vestiaires.'],
-  ['Un client demande une tasse.','Guidez le serveur près de la théière.','Apporte aussi du lait.'],
-  ['Votre sœur arrive en train.','Précisez où vous avez laissé le vélo.','Prends le casque dans le panier.'],
-  ['Il pleut et Amir va sortir.','Indiquez à Amir où prendre ses bottes.','Ferme bien les portes du placard.'],
-  ['Le canari est sorti de sa cage.','Prévenez votre voisin. Où se cache l’oiseau ?','Ferme la fenêtre du salon.'],
-  ['Une amie vient arroser les plantes.','Expliquez comment récupérer les clés.','Range les clés après ta visite.'],
-  ['Vous prêtez votre chambre à Zoé.','Indiquez la place de la photo de famille.','Laisse la photo à sa place.'],
-  ['Le taxi attend déjà votre frère.','Écrivez-lui où chercher sa valise.','Descends vite avec tes bagages.'],
-  ['La bibliothèque ferme bientôt.','Aidez un ami à récupérer les livres.','Rapporte les livres avant midi.'],
-  ['Le cours de sport commence.','Montrez par écrit où se trouve le ballon.','Apporte le ballon sur le terrain.'],
-  ['Votre colocataire veut lire ce soir.','Expliquez où vous avez installé la lampe.','Éteins la lumière avant de dormir.'],
-  ['Un invité veut se laver les mains.','Indiquez où vous gardez le savon.','Utilise la serviette blanche.'],
-  ['Le groupe prépare une affiche.','Aidez Sara à trouver les ciseaux.','Découpe les photos du journal.'],
-  ['La cuisine doit rester propre.','Précisez la position de la poubelle.','Change le sac ce soir.'],
-  ['Un voyageur manque son départ.','Envoyez le lieu où attend le bus.','Montre ton billet au chauffeur.'],
-  ['Votre ami doit acheter un médicament.','Situez la pharmacie par rapport à la poste.','Demande conseil au pharmacien.'],
-  ['Une nouvelle élève visite le centre.','Indiquez le chemin des toilettes.','Reviens ensuite dans la salle.'],
-  ['Un collègue termine ses achats.','Dites où payer avant de sortir.','Garde bien le ticket.'],
-  ['Le chat se cache pendant la visite.','Rassurez sa propriétaire et situez le chat.','Parle doucement pour ne pas lui faire peur.'],
-  ['Il fait froid dehors.','Écrivez à Paul où retrouver son manteau.','Prends aussi une écharpe.'],
-  ['Une amie prépare la table.','Donnez la position des verres pour le dîner.','Ajoute une carafe au milieu.'],
-  ['Un élève découvre son poste informatique.','Aidez-le à repérer la souris.','Clique sur le dossier bleu.'],
-  ['Vous emménagez dans un studio.','Expliquez où accrocher le miroir.','Vérifie la hauteur avant de percer.'],
-  ['Une amie dort chez vous.','Dites où prendre la couverture.','Referme la fenêtre cette nuit.'],
+  ['Un voisin nourrit votre canari pendant vos vacances.', 'Écrivez-lui où trouver la cage.', 'Donne des graines au canari.'],
+  ['Lina a oublié son sac après le match.', 'Écrivez à Lina pour lui dire où est son sac.', 'Vérifie aussi les vestiaires.'],
+  ['Un collègue prépare le café. Il cherche la tasse du client.', 'Indiquez à votre collègue où trouver la tasse.', 'Apporte aussi du lait.'],
+  ['Votre sœur arrive en train. Vous lui prêtez votre vélo.', 'Précisez où vous avez laissé le vélo.', 'Prends le casque dans le panier.'],
+  ['Il pleut. Amir cherche ses bottes chez vous.', 'Indiquez à Amir où prendre ses bottes.', 'Ferme bien les portes du placard.'],
+  ['Le canari de votre voisin est sorti de sa cage. Vous l’avez retrouvé.', 'Prévenez votre voisin. Dites où se cache l’oiseau.', 'Ferme la fenêtre du salon.'],
+  ['Une amie vient arroser vos plantes. Elle cherche les clés.', 'Expliquez où vous avez laissé les clés.', 'Range les clés après ta visite.'],
+  ['Zoé vous aide à décorer votre chambre. Elle veut accrocher la photo de famille.', 'Écrivez à Zoé. Dites où placer la photo par rapport au lit.', 'Vérifie que la photo est droite.'],
+  ['Le taxi attend votre frère. Il ne trouve plus sa valise.', 'Écrivez-lui où chercher sa valise.', 'Descends vite avec tes bagages.'],
+  ['Un ami rapporte vos livres à la bibliothèque. Il ne les trouve pas dans votre salon.', 'Dites à votre ami où sont les livres.', 'Rapporte les livres avant midi.'],
+  ['Votre équipe va commencer le match. Un joueur cherche le ballon.', 'Dites au joueur où se trouve le ballon.', 'Apporte le ballon sur le terrain.'],
+  ['Votre colocataire veut lire ce soir. Vous avez déplacé la lampe.', 'Expliquez où vous avez installé la lampe.', 'Éteins la lumière avant de dormir.'],
+  ['Votre frère cherche le savon dans votre salle de bains.', 'Indiquez à votre frère où est le savon.', 'Utilise la serviette blanche.'],
+  ['Sara prépare une affiche. Elle a besoin de vos ciseaux.', 'Aidez Sara à trouver les ciseaux.', 'Découpe les photos du journal.'],
+  ['Un ami vous aide à ranger la cuisine. Il cherche la poubelle.', 'Indiquez où se trouve la poubelle.', 'Change le sac ce soir.'],
+  ['Un ami arrive à la gare. Il cherche le bus pour le centre.', 'Écrivez à votre ami pour lui dire où le bus attend.', 'Montre ton billet au chauffeur.'],
+  ['Votre ami cherche une pharmacie. Il est devant la poste.', 'Situez la pharmacie par rapport à la poste.', 'Demande conseil au pharmacien.'],
+  ['Une nouvelle élève cherche les toilettes du centre.', 'Expliquez à cette élève où sont les toilettes.', 'Reviens ensuite dans la salle.'],
+  ['Un collègue fait les courses pour le bureau. Il ne trouve pas la caisse.', 'Dites à votre collègue où payer.', 'Garde bien le ticket.'],
+  ['Vous gardez le chat de votre sœur. Elle s’inquiète car elle ne le voit pas à son retour.', 'Rassurez votre sœur et dites où se cache le chat.', 'Parle doucement pour ne pas lui faire peur.'],
+  ['Paul va sortir. Il ne retrouve pas son manteau.', 'Écrivez à Paul où retrouver son manteau.', 'Prends aussi une écharpe.'],
+  ['Une amie prépare la table pour le dîner. Elle demande où mettre les verres.', 'Indiquez où placer les verres par rapport aux assiettes.', 'Ajoute une carafe au milieu.'],
+  ['Un élève découvre son poste informatique. Il cherche la souris.', 'Aidez-le à repérer la souris près du clavier.', 'Clique sur le dossier bleu.'],
+  ['Vous emménagez dans un studio. Un ami installe le miroir.', 'Expliquez à votre ami où accrocher le miroir.', 'Vérifie la hauteur avant de percer.'],
+  ['Une amie dort chez vous. Elle a froid et cherche une couverture.', 'Dites à votre amie où prendre la couverture.', 'Referme la fenêtre cette nuit.'],
 ]
 export const descriptionLieu:Ecrit[]=errands.map(([story,task,next],i)=>{
   const [noun,position]=places[i]
   const subject=noun[0].toUpperCase()+noun.slice(1)
   const reply=subject+(noun.startsWith('les ')?' sont ':' est ')+position+'.'
-  const easy=story+' Indice : '+position+'.'
-  return [subject+' '+position,easy,easy+' Autre information : « '+next+' »',
-    task,'Bonjour ! '+reply,task+' Ajoutez la consigne utile.',reply+' '+next]
+  return [subject+' '+position,story,story+' Vous souhaitez aussi donner un conseil.',
+    task,'Bonjour ! '+reply,task+' Ajoutez un conseil.',reply+' '+next]
 })
 
 const contexts = [

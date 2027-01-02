@@ -32,6 +32,7 @@
 .fle-scenario[data-document] { gap:3mm; }
 .fle-scenario[data-document] .fle-instruction { white-space:pre-line; }
 .fd-document .fd-bubble { display:flow-root; }
+.fd-bubble .fd-attached-photo { display:block; width:100%; height:40mm; object-fit:contain; margin-bottom:2mm; }
 .fd-document .fd-bubble .fd-writing-clock { width:22mm; height:22mm; float:right; margin-left:2mm; }
 
 /* Garder la zone de réponse et le document ensemble sous l’en-tête institutionnel. */
@@ -73,3 +74,4 @@
   width:35mm;
   height:29mm;
 }
+.fle-scenario[data-step="PE"] .fd-mail-fields b::after { content:" :"; }

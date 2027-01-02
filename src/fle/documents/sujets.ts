@@ -1,3 +1,4 @@
+export { communicationTasks } from './communication'
 import type { Assignment } from './index'
 import { correspondenceTasks } from './correspondance'
 import { initiatives } from './initiatives'

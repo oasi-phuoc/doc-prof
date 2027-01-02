@@ -114,7 +114,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     if (legacy) items.push({id:legacy.type.id,type:legacy.type,category:'Grammaire',section:'Les pronoms sujets',label:legacy.label,supplement:legacy})
     for (const skill of ['CO','CE','PO','PE'] as const) {
       items.push({id:skill,label:parts[skill],type:anchor,category:'Communication',section:skills,skill,
-        options:{part:skill,...(skill!=='CO' && {scenario:0}),...(skill==='PE' && writingVersion(unit))}})
+        options:{part:skill,...(skill!=='CO' && {scenario:0}),...(skill==='PE' && {...writingVersion(unit),writingTypes:true})}})
     }
     return items
   }
@@ -176,7 +176,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     for (const skill of ['CO','CE','PO','PE'] as const) {
       if (courseB1 && skill === 'CO') continue
       items.push({id:skill,label:parts[skill],type:anchor,category:'Communication',section:skills,
-        skill,options:{part:skill,scenario:0, ...(skill==='PE' && writingVersion(unit || topic))}})
+        skill,options:{part:skill,scenario:0, ...(skill==='PE' && {...writingVersion(unit || topic),writingTypes:!courseB1})}})
     }
     items.sort((a,b)=>Number(!!b.skill)-Number(!!a.skill))
   }

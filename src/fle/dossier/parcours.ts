@@ -63,6 +63,7 @@ export type Options = {
   practiceQuantity?: number
   grammarOffset?: number
   writingRevision?: 1
+  writingTypes?: boolean
   practice?: import('../comprehension/questions').Picked
   questions?: import('../comprehension/questions').Picked
   coMode?:'document'|'scenes',
