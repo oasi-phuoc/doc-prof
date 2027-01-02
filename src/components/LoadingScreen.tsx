@@ -1,3 +1,5 @@
+import { useId } from 'react'
+
 type Props = { progressLabel?: string; progress?: number; children?: React.ReactNode; title?: string; description?: React.ReactNode; variant?: 'page' | 'panel' | 'inline' }
 
 /** Shared route and data loading UI; no worksheet banks, images or timers to load. */
@@ -21,7 +23,12 @@ export function LoadingScreen({ title = 'Ouverture de ClairFLE', description = '
   </Root>
 }
 
+// Deux longueurs d’écran. La vague recule d’une longueur pendant que
+// le voilier parcourt les deux, sur la même courbe et à vitesse constante.
+const wavePath = 'M4 37' + 'c8 -8 16 -8 24 0s16 8 24 0'.repeat(10)
+
 export function LoadingMeter({ label, value, max = 100 }: { label: string; value?: number; max?: number }) {
+  const gradient = useId()
   const percent = value === undefined || max <= 0 ? undefined
     : Math.max(0, Math.min(100, Math.round(100 * value / max)))
   return <div className="cfl-loading-meter">
@@ -29,8 +36,22 @@ export function LoadingMeter({ label, value, max = 100 }: { label: string; value
       <strong aria-hidden="true">{percent} %</strong>
       <progress aria-label={label} max={max} value={value} />
     </>}
-    <div className="cfl-loading-wave" data-ci-motion aria-hidden="true">
-      <span data-ci-motion style={percent === undefined ? undefined : { width: percent + '%' }} />
-    </div>
+    <svg className="cfl-loading-wave" viewBox="0 0 248 50" aria-hidden="true">
+      <defs>
+        <linearGradient id={gradient}>
+          <stop stopColor="#6930c7" />
+          <stop offset="1" stopColor="#9049e9" />
+        </linearGradient>
+      </defs>
+      <g className="cfl-loading-sea" data-ci-motion>
+        <g fill="none" strokeWidth="6" strokeLinecap="round">
+          <path className="cfl-loading-track" d={wavePath} pathLength="200" strokeDasharray="100 200" />
+          <path className="cfl-loading-fill" d={wavePath} pathLength="200" data-ci-motion
+            stroke={`url(#${gradient})`} strokeDasharray={`${percent ?? 50} 200`} opacity={percent === 0 ? 0 : 1} />
+        </g>
+        <path className="cfl-loading-boat" data-ci-motion style={{ offsetPath: `path("${wavePath}")` }}
+          fill="currentColor" d="M-1 -26Q-10 -19 -11 -9H-1ZM1 -22L11 -9H1ZM-13 -6H13L9 -1Q8 0 6 0H-6Q-10 0 -13 -6Z" />
+      </g>
+    </svg>
   </div>
 }

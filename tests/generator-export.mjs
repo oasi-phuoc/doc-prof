@@ -68,7 +68,7 @@ try {
   await page.waitForFunction(() => !!window.finishPage)
   assert.equal(await modal.getByRole('progressbar').evaluate(el => el.value), 50)
   assert.equal(await modal.locator('.cfl-loading-meter strong').innerText(), '50 %')
-  assert.equal(await modal.locator('.cfl-loading-wave span').evaluate(el => el.style.width), '50%')
+  assert.equal(await modal.locator('.cfl-loading-fill').getAttribute('stroke-dasharray'), '50 200')
   await modal.getByRole('button',{name:'Annuler'}).click()
   await modal.waitFor({state:'hidden'})
   assert.equal(await sheet.innerText(),before)

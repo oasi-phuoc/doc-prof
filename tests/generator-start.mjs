@@ -64,10 +64,35 @@ try {
     assert.doesNotMatch(await page.locator('.cfl-loading').innerText(), /plus de temps que prévu/)
     if (i === 3) {
       const meter = page.locator('.cfl-loading-meter')
-      const value = await meter.locator('progress').evaluate(el => el.value)
-      assert.equal(await meter.locator('strong').innerText(), value + ' %')
-      assert.equal(await meter.locator('.cfl-loading-wave span').evaluate(el => el.style.width), value + '%')
-      assert.ok(await meter.locator('.cfl-loading-wave').evaluate(el => getComputedStyle(el).maskImage !== 'none'))
+      // Le chargement peut avancer entre deux appels Playwright.
+      const {value,label,fill} = await meter.evaluate(el => ({
+        value: el.querySelector('progress').value,
+        label: el.querySelector('strong').innerText,
+        fill: el.querySelector('.cfl-loading-fill').getAttribute('stroke-dasharray'),
+      }))
+      assert.equal(label, value + ' %')
+      assert.equal(fill, value + ' 200')
+      // Même valeur de chargement pendant toute la traversée simulée.
+      const positions = await meter.locator('.cfl-loading-wave').evaluate(svg => {
+        const boat = svg.querySelector('.cfl-loading-boat')
+        const animations = svg.getAnimations({subtree:true}).filter(a => a.animationName)
+        const positions = [0.1, 0.25].map(fraction => {
+          for (const animation of animations) {
+            animation.pause()
+            const {duration,delay} = animation.effect.getTiming()
+            animation.currentTime = duration * fraction + delay
+          }
+          const {e,b} = boat.getCTM()
+          return {x:e, slope:b}
+        })
+        for (const animation of animations) animation.play()
+        return positions
+      })
+      assert.ok(positions[1].x > positions[0].x)
+      assert.ok(positions[0].slope < 0 && positions[1].slope > 0)
+      for (const part of ['track','fill']) {
+        assert.equal(await meter.locator('.cfl-loading-' + part).evaluate(el => getComputedStyle(el).strokeLinecap), 'round')
+      }
     }
     phrases.push(await message.innerText())
   }
