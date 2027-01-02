@@ -49,9 +49,17 @@ test('A1.3.1 · deux activités du canari avant le texte et une seule notion en 
   assert.deepEqual(vocab.slice(pos-2,pos+1).map(i=>i.label),['La bonne forme','Relier les deux parties','Le texte à compléter'])
   assert.ok(![...items,...complements].some(i=>i.id==='vocabulaire-29'||i.id==='grammaire-11'))
   assert.deepEqual(menu.map(i=>i.id),['theorie',...Array.from({length:10},(_,i)=>'grammaire-'+(101+i))])
-  const html=render(generate(menu[0].options))
-  assert.ok(html.indexOf('Je dis')>=0 && html.indexOf('Je dis')<html.indexOf('class="fl-double"'))
-  assert.equal((html.match(/pour donner un nom/g)??[]).length,1)
+  for(const correction of [false,true]){
+    const html=render(generate(menu[0].options),correction)
+    const intro=html.split('data-notion="nommer-ou-decrire">')[1].split('<section')[0]
+    assert.ok(intro.startsWith('<p>Je dis <b>c’est</b> pour donner un nom. Je dis <b>il y a</b> pour dire ce que je vois dans un lieu.</p><div class="fl-double">'))
+    assert.equal((html.match(/pour donner un nom/g)??[]).length,1)
+    assert.equal((intro.match(/class="fl-vue"/g)??[]).length,2)
+    const {designation,inventaire}=supports(vues[0])
+    const captions=[...intro.matchAll(/<p>(.*?)<\/p>/g)].slice(1).map(m=>m[1].replace(/<[^>]+>/g,''))
+    assert.deepEqual(captions,[designation,inventaire])
+    assert.doesNotMatch(intro,/\?/)
+  }
   for(const item of vocab.slice(pos-2,pos)){
     const face=generate(item.options)
     const bank=practicePool(activity.lesson,face)

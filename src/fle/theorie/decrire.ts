@@ -1,12 +1,14 @@
 import type { Notion } from './model'
 
+const exempleLieu:[string,string]=['[C’est] une banane.','[Il y a] une banane à gauche de la pomme.']
+
 // Une seule fiche par sous-thème. Les identifiants des anciennes fiches sont
 // résolus séparément pour les sélections enregistrées.
 export const decrire:Record<string,Notion>={
   descriptionLieu:{
     id:'nommer-ou-decrire',title:'C’est ou il y a ?',
-    image:'/lib/images/maths/reperage/positions/gauche',alt:'Un canari à gauche de la cage.',
-    scene:['Qu’est-ce que c’est ?','[C’est] une cage.','Que vois-tu à gauche de la cage ?','[Il y a] un canari.'],
+    image:'/lib/images/grammaire/fle/parcours/a2-mot-banane',alt:'Une banane.',
+    scene:exempleLieu,
     rule:'Je dis [c’est] pour donner un nom. Je dis [il y a] pour dire ce que je vois dans un lieu.',
     head:['La question','Ma réponse'],
     rows:[
@@ -16,7 +18,7 @@ export const decrire:Record<string,Notion>={
       ['Que vois-tu dans le panier ?','[Il y a] deux poires.'],
     ],
     change:'Je décris la même scène',why:'Pour montrer un objet, je le nomme. Pour décrire la scène, je précise le lieu.',
-    pairs:[['[C’est] une banane.','[Il y a] une banane à gauche de la pomme.'],['[C’est] un sac.','[Il y a] un sac sous le banc.']],
+    pairs:[exempleLieu,['[C’est] un sac.','[Il y a] un sac sous le banc.']],
     remember:'Un ou plusieurs objets, [il y a] ne change pas. Dans la boîte, [il y a] trois clés.',
   },
   portrait:{
