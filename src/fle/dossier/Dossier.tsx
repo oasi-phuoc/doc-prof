@@ -1,3 +1,5 @@
+import { Exercices as ExercicesDeterminants } from '../grammaire/a1/determinants/Exercices'
+import { ateliersDeterminants } from '../grammaire/a1/determinants'
 import { Rencontres, GroupesPossessifs } from '../grammaire/a1/rencontres/Rencontres'
 import { FicheFamille } from '../grammaire/a1/rencontres/Famille'
 import { leconsFamille } from '../grammaire/a1/rencontres/menu'
@@ -102,6 +104,9 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
       {content}
     </article>
   }
+  const atelier=part==='grammaire' && face.session && ateliersDeterminants[unit]?.[face.session.tasks[0].id]
+  if(atelier)return frame(<ExercicesDeterminants atelier={atelier} face={face} correction={correction}/>,
+    atelier.type==='aller'||atelier.type==='retour')
   if (unit==='a1-l02' && options.cahierA1 && face.session?.tasks[0]?.id===6)
     return frame(<GroupesPossessifs face={face} correction={correction}/>)
   if (part==='grammaire' && face.session && rencontres[unit]?.[face.session.tasks[0].id])

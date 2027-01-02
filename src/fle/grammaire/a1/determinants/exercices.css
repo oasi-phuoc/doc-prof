@@ -1,0 +1,8 @@
+.fle-dossier .det-a1[data-kind="tableau"] :is(th,td):first-child { width:40%; }
+.fle-dossier .det-a1 .fp-images { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.fle-dossier .det-a1 .fp-images > div { grid-template-rows:auto 32mm auto; }
+.fle-dossier .det-a1 .fp-gap { width:3.5em; }
+.det-a1 .fp-list .fp-columns { grid-template-columns:46% minmax(0,1fr); }
+.det-a1 .fp-choices .fd-key { text-decoration:underline; text-underline-offset:3px; }
+.det-a1 .fp-hint::before { content:"[ "; }
+.det-a1 .fp-hint::after { content:" ]"; }

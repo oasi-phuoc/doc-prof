@@ -57,11 +57,11 @@ for(const source of ['01-02','03-04','05','06-14','15-24']){
     if(ex)liste.push(ex[1])
   }
 }
-test('Le cahier A1 couvre les 24 leçons, les 86 rubriques et les 399 exercices',()=>{
+test('Le cahier A1 couvre les 24 leçons, les 86 rubriques et les 415 exercices',()=>{
   assert.equal(new Set([...programme.values()].map(t=>t.n)).size,24)
   assert.equal(rubriques.size,86)
   assert.equal(programme.size,85)
-  assert.equal([...programme.values()].flatMap(t=>t.titres).length,399)
+  assert.equal([...programme.values()].flatMap(t=>t.titres).length,415)
 })
 for(const [unit,{n,titres}] of programme){
   test('A1.'+n+' · '+unit+' · exercices du cahier dans le menu et dans le dossier',()=>{
@@ -70,7 +70,7 @@ for(const [unit,{n,titres}] of programme){
     const page={...defaultPage(domain),topic:activity.topic,exerciseType:activity.id}
     const menu=selectionFor(domain,page)
     const {items,initial}=fleExerciseChoices(menu)
-    const horsSerie=n<=2 && unit!=='a1-l02'
+    const horsSerie=n==='1'
     const exercices=(horsSerie?menu.complements:items).filter(i=>i.category==='Grammaire'&&i.options?.part==='grammaire'&&!i.options.context)
     assert.deepEqual(exercices.map(i=>i.label),titres)
     const ids=exercices.map(i=>i.id)
@@ -135,6 +135,6 @@ test('Chaque sous-thème A1 garde ses supports spécifiques et ne tire aucun com
       assert.doesNotMatch(student+key,/undefined|NaN|\[object Object\]/,unit)
     }
   }
-  assert.equal(complements,78)
+  assert.equal(complements,77)
   assert.deepEqual(formes,new Set([4,6,7,8,11,13,16]))
 })

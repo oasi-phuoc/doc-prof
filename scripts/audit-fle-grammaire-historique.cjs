@@ -41,7 +41,7 @@ const replacedContexts={
     'a1-l14':['G077','G078'],medicaments:['G079'],soins:['G080'],blessures:['G081'],garde:['G082'],
     'a1-l13':['G072'],consultation:['G073'],symptomes:['G074'],soignants:['G075'],centres:['G076'],
     monCorps:['G070'],monVisage:['G071'],
-  'a1-l02':['G012'],parente:['G013'],descriptionLieu:['G015','G016'],portrait:['G017'],
+  'a1-l02':['G012'],parente:['G013'],etatCivil:['G014'],descriptionLieu:['G015','G016'],portrait:['G017'],
   caractere:['G018'],dateInvitation:['G019','G020'],mois:['G021'],saisons:['G022'],heureInvitation:['G023'],'a1-l03':['G024','G025'],buffet:['G026'],
     adresse:['G027'],logements:['G028'],'a1-l04':['G029','G030','G031'],
     'a1-l05':['G032','G033'],reparateurs:['G034'],pannes:['G035'],
@@ -130,7 +130,7 @@ function review(item,unit,topic,objectives) {
   if(d?.part==='grammaire') {
     const code=d.training?.ids[0]??0
     const modele=etape(unit,code) ?? parcoursA2[unit]?.[code]
-    if(modele && (code>=1001 && code<=1070 || code>=2000))
+    if(modele && code>=1001)
       return note('parcours/'+unit+'/'+code,modele[0],modele[4],modele[3],modele[1])
     if(d.accordA1) return note('accord/'+unit+'/'+d.accordA1,label,
       'Contrôler le sujet, la terminaison et, selon le format, le lien avec le drapeau ou le métier.',
@@ -233,7 +233,7 @@ for (const {id:topic,domain} of fleTopics) {
       const saved=selectionFor(domain,config).current
       assert.equal(saved.options?.context,archived,unit)
       const details=review(saved,unit,topic,objectives)
-      const next=archived==='G066'?'grammaire-534':archived==='G053'?'grammaire-413':archived==='G042'?'grammaire-313':archived==='G035'?'grammaire-251':archived==='G032'?'grammaire-232':archived==='G031'?'grammaire-223':archived==='G025'?'grammaire-173' :archived==='G013'?'grammaire'
+      const next=archived==='G066'?'grammaire-534':archived==='G053'?'grammaire-413':archived==='G042'?'grammaire-313':archived==='G035'?'grammaire-251':archived==='G032'?'grammaire-232':archived==='G031'?'grammaire-223':archived==='G025'?'grammaire-173' :archived==='G014'?entries.find(e=>e.options?.familyMode).id:archived==='G013'?'grammaire'
         :unit==='a1-l02'?'possessif-choix':'grammaire-'+(Object.keys(ateliers(unit)??{})[0]??4)
       assert.ok(entries.some(e=>e.id===next),unit)
       rows.push([domain.slice(-2).toUpperCase(),topic,unit,title,saved.section,'contexte-'+archived,details[1],'Archive','','',
@@ -540,7 +540,7 @@ for(const unit of ['nationalites','metiers','a1-l02','parente','etatCivil']){
 assert.equal(usedCases.size,8050+250)
 const visible=rows.filter(r=>!['Archive','Ressource','Série courte','Source associée'].includes(r[7]))
 assert.equal(new Set(visible.map(r=>[r[1],r[2],r[5]].join('/'))).size,visible.length)
-assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,100)
+assert.equal(new Set(visible.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,99)
 assert.equal(new Set(rows.filter(r=>r[10].startsWith('contextes/')).map(r=>r[10])).size,191)
 assert.ok(rows.every(r=>r.length===17 && r.every(v=>v!=null) && r[15]),'Une décision est incomplète.')
 const table=[['Niveau','Leçon','Unité','Sous-thème','Notion du menu','Accès','Titre','Sélecteur','Théories associées','Extrait du lexique actif','Référence commune','Objectif ou règle','Cas de la source','Étape ou consigne','Décision éditoriale','Motif de relecture','Renvoi'],...rows]

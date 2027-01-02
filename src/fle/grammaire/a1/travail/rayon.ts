@@ -10,7 +10,7 @@ const noms:Record<string,string>={
   montre:'f',bracelet:'m',collier:'m',bague:'f','boucles d’oreilles':'p','porte-monnaie':'m',cravate:'f',
   cadeau:'m',bouquet:'m',vase:'m',portefeuille:'m',jouet:'m',peluche:'f',poupée:'f',
   'sac à main':'m',parapluie:'m','lunettes de soleil':'p',ceinture:'f',foulard:'m',anneau:'m',chapeau:'m',
-  broche:'f','nœud papillon':'m',sacoche:'f','pochette de soirée':'f',sandales:'p',bottes:'p',barrette:'f',béret:'m',
+  broche:'f','nœud papillon':'m',sacoche:'f',valisette:'f','pochette de soirée':'f',sandales:'p',bottes:'p',barrette:'f',béret:'m',
   'tee-shirt':'m',écharpe:'f',sac:'m',
 }
 const pluriels:Record<string,string>={

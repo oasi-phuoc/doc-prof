@@ -267,8 +267,8 @@ for (const [level,count,wordsCount] of [['a1',84,1309],['a2',55,830]]) test(leve
       assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[101,102,103,104,105,106],unit)
       assert.ok(grammar.every(i=>i.options.grammarRevision===3),unit)
     } else if (get('fle/grammaire/a1/cahier').parcoursCahier[unit]) {
-      const codes=Object.keys(get('fle/grammaire/a1/cahier').parcoursCahier[unit]).map(Number)
-      assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),codes,unit)
+      const codes=Object.keys(get('fle/grammaire/a1/parcours').ateliers(unit)).map(Number)
+      assert.deepEqual(generate(grammar).flatMap(p=>[p,...p.extraBlocks??[]]).map(p=>p.fleDossier.step.session.tasks[0].id),codes,unit)
       assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)
       assert.ok(grammar.every(i=>i.options.grammarRevision===2),unit)
     } else if (situationBanks.get(unit)?.revision===3) {

@@ -2,14 +2,14 @@
 
 [Modèles du cahier A1, p. 50 à 55](../../cahier-a1/Cahier-FLE-A1.pdf) · [Accès et archives](../Acces-grammaire.csv)
 
-Chaque sous-thème propose une théorie suivie de quatre ateliers. Le nombre indiqué est le nombre de cas sélectionnables, y compris les activités comprenant plusieurs répliques ou réponses.
+La théorie précède quinze ateliers pour les accessoires et quatre pour chacun des autres sous-thèmes. Le nombre indiqué est le nombre de cas sélectionnables, y compris les activités comprenant plusieurs répliques ou réponses.
 
 | Sous-thème | Progression | Cas par atelier |
 |---|---|---|
 | Essayer un vêtement | 441 Distinguer permission et demande d’article · 442 Compléter en cabine · 443 Passer de « je » à « nous » · 444 Demander une autre taille | 50, 50, 50, 20 |
 | Choisir un cadeau | 451 Repérer le nom principal · 452 Comparer deux ventes · 453 Demander la couleur puis le prix · 454 Reconstituer un ticket | 50, 50, 50, 50 |
 | Choisir une couleur | 461 Relier les codes et les commandes · 462 Accorder la même couleur avec trois silhouettes · 463 Classer · 464 Corriger le bon | 50, 50, 50, 50 |
-| Accessoires | 471 Suivre la flèche · 472 Rendre les étiquettes · 473 Changer le nombre dans les deux sens · 474 Réclamer deux objets | 50, 50, 50, 50 |
+| Accessoires | 1101 à 1115 · Démonstratifs, nombre, changement d’objet et échanges en boutique. Les ateliers 471 à 474 restent lisibles sur les fiches enregistrées. | 4, 96, 96, 16, 16, 52, 52, 174, 96, 96, 96, 16, 64, 64, 96 |
 | Matières | 481 Relier deux étiquettes à leurs légendes · 482 Écrire deux descriptifs · 483 Répondre au client · 484 Contrôler la livraison | 50, 50, 50, 50 |
 | Vêtements et accessoires | 491 Reconnaître une silhouette ou un groupe · 492 Remplacer « je » par « elle » puis « elles » · 493 Échanger les vêtements et accorder la couleur · 494 Faire deviner une personne | 42, 50, 50, 50 |
 
@@ -23,4 +23,4 @@ Chaque sous-thème propose une théorie suivie de quatre ateliers. Le nombre ind
 
 ## Reprise et contrôles
 
-Les sélections historiques et leurs corrigés sont conservés. Les objectifs G056 à G061 renvoient au premier modèle de leur nouvelle progression. Le test `scripts/test-fle-boutique.cjs` contrôle les menus, les capacités, les modifications, les illustrations et les accords. Le guide A4 de contrôle rassemble six fiches de théorie, vingt-quatre ateliers et leurs corrigés sur 54 pages.
+Les sélections historiques et leurs corrigés sont conservés. Les objectifs G056 à G061 renvoient au premier modèle de leur nouvelle progression. Le test `scripts/test-fle-boutique.cjs` contrôle les menus, les capacités, les modifications, les illustrations et les accords. Le guide A4 de contrôle initial rassemble six fiches de théorie, vingt-quatre ateliers et leurs corrigés sur 54 pages.

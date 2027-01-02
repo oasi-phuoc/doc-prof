@@ -32,6 +32,10 @@ function complementary(a?:Training,b?:Training) {
 
 // Les deux sens de la transformation ont chacun leur consigne et leur banque.
 function pairedPossessives(first?:Options,second?:Options) {
+  const a=first?.training,b=second?.training
+  if(a?.subject==='grammaire' && b?.subject==='grammaire' && a.ids?.length===1 && b.ids?.length===1){
+    return [1106].includes(a.ids[0]) && b.ids[0]===a.ids[0]+1
+  }
   return first?.possessive==='pluriel' && second?.possessive==='singulier'
 }
 
@@ -52,7 +56,7 @@ export function vocabularyDraws(blocks:readonly ExerciseBlock[]) {
   for (let i=0;i+1<blocks.length;i++) {
     if (!shareVocabularyPage(blocks[i],blocks[i+1])) continue
     const left=blocks[i].fleDossier!, right=blocks[i+1].fleDossier!
-    if (!left.training || !right.training) continue
+    if (!left.training?.sequence || !right.training?.sequence) continue
     if (left.words!==right.words && JSON.stringify(left.words)!==JSON.stringify(right.words)) continue
     for (const j of [i,i+1]) {
       const block=blocks[j], options=block.fleDossier!, training=options.training!
