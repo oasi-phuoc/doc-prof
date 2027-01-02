@@ -1,4 +1,4 @@
-import { extraReading, extraWriting, labels, writtenChoices, writingType } from '../documents'
+import { extraReading, extraWriting, firstWriting, labels, writtenChoices, writingType } from '../documents'
 import { SelectBox } from '@/components/generator/SelectBox'
 import { speakingStories } from './speakingStories'
 import type { Options } from '../dossier/parcours'
@@ -27,19 +27,19 @@ export function ScenarioFields({options,unit,level,update}:{
   const entries=oral || (writings && !options.writingRevision) ? [] : writtenChoices(unit,options.part)
   const twoTypes=options.part==='PE' && !unit.startsWith('fle-b1-')
   const formats={...labels,prompt:'Type 1 · Consigne seule',reply:'Type 2 · Message et consigne'}
-  const keys=entries.map((item,i)=>twoTypes ? writingType(unit,i,item) : item.genre)
+  const keys=entries.map((item,i)=>twoTypes ? writingType(unit,i) : item.genre)
   const indices=entries.map((_,i)=>i)
   if (twoTypes) indices.sort((a,b)=>Number(!!entries[b].format)-Number(!!entries[a].format))
   const genres=[...new Set(indices.map(i=>keys[i]))]
   const genre=keys[index]
   const task=options.part==='PE' ? extraWriting(unit,index)?.row : undefined
   const fixed=options.part==='CE' ? !!extraReading(unit,index) : !!task && task[3]===task[5]
-  const choose=(scenario:number|undefined)=>update({...options,scenario,...(twoTypes && {writingTypes:true}),questions:undefined,practice:undefined,
+  const choose=(scenario:number|undefined)=>update({...options,scenario,...(twoTypes && scenario!=null && {writingMode:writingType(unit,scenario)}),questions:undefined,practice:undefined,
     track:scenario!=null && supportsFor(unit)?.[scenario] ? scenario : undefined})
   const plan = readings && plannedIllustrations(unit)?.[options.scenario ?? 0]
   return <>
     {writings && !options.writingRevision && <button type="button"
-      onClick={()=>update({...options, writingRevision:1, scenario:0, track:undefined})}>
+      onClick={()=>update({...options, writingRevision:1, writingMode:'prompt', scenario:firstWriting(unit), track:undefined, practice:undefined})}>
       Utiliser les nouvelles productions écrites
     </button>}
     {genres.length>1 && <SelectBox label={twoTypes ? "Type de production écrite" : "Format du document"} value={genre}

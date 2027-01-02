@@ -708,7 +708,7 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
         assert.ok(!tasks.has(instruction) && !answers.has(answer),note)
         tasks.add(instruction)
         answers.add(answer)
-        const plain=writingType(unit,i,{genre:'situation',title})==='prompt'
+        const plain=writingType(unit,i)==='prompt'
         if (plain) {
           assert.equal(student.replace(/<[^>]*>/g,''),'Production écrite'+(advanced ? plus : easy)+' '+instruction,note)
           assert.doesNotMatch(student,/<img|fd-note|fd-document-heading/u,note)
@@ -733,17 +733,21 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
     const lastIndex=bank.length-1
     const last = generate([{...picks[lastIndex],advanced:true}])[0]
     assert.equal(comprehensionPicks(menu,last,'PE')[0].scenario,lastIndex)
+    const reply=writingType(unit,lastIndex)==='reply'
+    assert.equal(last.fleDossier.writingMode,reply?'reply':'prompt',unit)
+    const other = menu.items.find(i=>i.id===(reply?'PE':'PE2'))
+    const switched = selectFleOption(block.domain,last,other).fleDossier
+    assert.equal(writingType(unit,switched.scenario),reply?'prompt':'reply',unit)
     for (const skill of ['CE','PO','PE']) {
-      const item = menu.items.find(i=>i.id===skill)
+      const item = menu.items.find(i=>i.id===(skill==='PE' && reply ? 'PE2' : skill))
       const next = selectFleOption(block.domain,last,item).fleDossier
       const total = comprehensionPicks(menu,last,skill).filter(p=>p.scenario!=null).length
       assert.equal(next.scenario,lastIndex%total,unit+' '+skill)
     }
     const first = generate([picks[0]])[0].fleDossier
-    const variants=writtenChoices(unit,'PE').length-1
-    const draws = Array.from({length:variants},(_,seed)=>redrawDossier(first,seed,0,undefined,unit).scenario)
-    assert.equal(new Set(draws).size,variants,unit)
-    assert.ok(!draws.includes(0) && draws.includes(variants),unit)
+    const variants=writtenChoices(unit,'PE').map((_,i)=>i).filter(i=>i!==0 && writingType(unit,i)===first.writingMode)
+    const draws = variants.map((_,seed)=>redrawDossier(first,seed,0,undefined,unit).scenario)
+    assert.deepEqual(new Set(draws),new Set(variants),unit)
   }
   const lessons = ['01','02','21','22','03','04','05','06','07','08','09','10']
   for (const lesson of lessons) {

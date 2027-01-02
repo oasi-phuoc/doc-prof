@@ -41,6 +41,10 @@ export type Category = FleActivity['category'] | typeof situationCategory
 export const categories: Category[] = ['Vocabulaire', 'Grammaire', 'Communication', situationCategory]
 const pages = 'Pages de vocabulaire'
 const skills = 'Les quatre compétences'
+export const writingLabels = {
+  PE:'Production écrite I · Consigne seule',
+  PE2:'Production écrite II · Répondre à un message',
+}
 export const speakingLabels = {
   PO:'Production orale I',
   PO2:'Production orale II',
@@ -60,6 +64,7 @@ export type FleOption = {
   stage?: string
   guide?: boolean
   explanation?: boolean
+  writingUnit?: string
   skill?: 'CO' | 'CE' | 'PO' | 'PE'
 }
 
@@ -114,7 +119,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     if (legacy) items.push({id:legacy.type.id,type:legacy.type,category:'Grammaire',section:'Les pronoms sujets',label:legacy.label,supplement:legacy})
     for (const skill of ['CO','CE','PO','PE'] as const) {
       items.push({id:skill,label:parts[skill],type:anchor,category:'Communication',section:skills,skill,
-        options:{part:skill,...(skill!=='CO' && {scenario:0}),...(skill==='PE' && {...writingVersion(unit),writingTypes:true})}})
+        options:{part:skill,...(skill!=='CO' && {scenario:0}),...(skill==='PE' && writingVersion(unit))}})
     }
     return items
   }
@@ -176,7 +181,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
     for (const skill of ['CO','CE','PO','PE'] as const) {
       if (courseB1 && skill === 'CO') continue
       items.push({id:skill,label:parts[skill],type:anchor,category:'Communication',section:skills,
-        skill,options:{part:skill,scenario:0, ...(skill==='PE' && {...writingVersion(unit || topic),writingTypes:!courseB1})}})
+        skill,options:{part:skill,scenario:0, ...(skill==='PE' && writingVersion(unit || topic))}})
     }
     items.sort((a,b)=>Number(!!b.skill)-Number(!!a.skill))
   }
@@ -343,6 +348,7 @@ function activeChoice(items:FleOption[], block:ExerciseBlock) {
   if (d?.treeReading) return items.find(item=>item.options?.treeReading===d.treeReading)
   if (d?.context) return items.find(item=>item.options?.context===d.context)
   if (d?.part==='CO' && d.coMode) return items.find(item=>item.options?.coMode===d.coMode)
+  if (d?.part==='PE' && d.writingMode==='reply') return items.find(item=>item.id==='PE2')
   if (d?.part==='PO' && d.poMode==='scenes') return items.find(item=>item.id==='PO2')
   if (d?.step?.notion && d.part==='theorie' && items.some(i=>i.options?.step?.notion===d.step?.notion))
     return items.find(i=>i.options?.step?.notion===d.step?.notion)
@@ -394,6 +400,15 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
       options:id==='CO' ? {part:'CO',coMode:'document',track:initialListeningTrack(unit || topic)} : {part:'CO',coMode:'scenes',sceneRevision:sceneRevisionFor(unit || topic)},
     }))
     original.splice(position<0 ? original.length : position,0,...oral)
+    const writing=original.findIndex(item=>item.id==='PE')
+    if (writing>=0 && activity.lesson!=='B1') {
+      const item=original[writing]
+      item.writingUnit=unit
+      item.label=writingLabels.PE
+      item.options={...item.options,part:'PE',writingMode:'prompt'}
+      original.splice(writing+1,0,{...item,id:'PE2',label:writingLabels.PE2,
+        options:{...item.options,writingMode:'reply'}})
+    }
     const speaking=original.findIndex(item=>item.id==='PO')
     if (speaking>=0 && activity.lesson!=='B1' && activity.lesson.level==='A1') {
       const cards=original[speaking]

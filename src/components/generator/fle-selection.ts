@@ -7,7 +7,7 @@ import { blockFromPage } from '@/math/page-model'
 import { fleActivity } from '@/fle/catalog'
 import { fleMenu, menuActivity, type FleMenu, type FleOption } from '@/fle/activity-menu'
 import { readingBank, readingFormats, type formats } from '@/fle/ecrits'
-import { extraReading, firstWriting, writtenOrder } from '@/fle/documents'
+import { extraReading, firstWriting, writingIndices, writingType, writtenOrder } from '@/fle/documents'
 import { scenarioCount } from '@/fle/scenarios/count'
 import { fleResources } from '@/fle/generate'
 import { documentsFor, listeningOrder } from '@/fle/co/media'
@@ -36,7 +36,8 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
     questions: before?.part === initial.part && before.coMode===initial.coMode ? before.questions : undefined,
     ...(initial.scenario != null && {scenario:initial.poMode==='scenes' ? (before?.poMode ? before.scenario ?? 0 : 0) :
       initial.part === 'CO' ? before?.track ?? 0 :
-      initial.part === 'PE' && before?.part!=='PE' ? firstWriting(unit ? unitFor(unit) || unit.topic : item.type.topic) :
+      initial.writingMode && (before?.writingMode!==initial.writingMode || before.scenario==null)
+        ? firstWriting(item.writingUnit ?? item.type.topic) + Number(initial.writingMode==='reply') :
       (before?.scenario ?? before?.track ?? 0) % scenarioCount(unit ? unitFor(unit) || unit.topic : item.type.topic, initial.part)}),
     ...(initial.training && {training:{...initial.training,
       ...(before?.training?.subject===initial.training.subject && before.training.ids?.includes(initial.training.ids![0]) &&
@@ -204,7 +205,9 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     }
     if (patch.fleDossier?.coMode==='document') patch.fleDossier.track=track ?? patch.fleDossier.track ?? 0
     if (patch.fleDossier && scenario != null) {
-      patch.fleDossier = {...patch.fleDossier,scenario,advanced:advanced ?? patch.fleDossier.advanced,track:track ?? patch.fleDossier.track}
+      patch.fleDossier = {...patch.fleDossier,scenario,
+        ...(patch.fleDossier.writingMode && {writingMode:writingType(menu.unit,scenario)}),
+        advanced:advanced ?? patch.fleDossier.advanced,track:track ?? patch.fleDossier.track}
     }
     const config:PageConfig = {
       ...base, ...patch, ...spacing(item.type.id,domain), difficulty:block.difficulty,
@@ -265,7 +268,18 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
 
 export type FlePick = {id:string, syllableColumns?:1|2, quantity?:number, secondQuantity?:number, textIndex?:number|null, proposals?:'colors'|'plain'|'none', reconstruction?:'puzzle'|'slashes', format?:typeof formats[number], aid?:boolean, key?:string, track?:number, advanced?:boolean, scenario?:number}
 
-// Une seule quantité par compétence, même si plusieurs banques alimentent la leçon.
+// Les deux compteurs partagent la banque PE. Les numéros des sujets restent absolus.
+export function writingPicks(menu:FleMenu,block:ExerciseBlock) {
+  if (!menu.items.some(o=>o.id==='PE2')) return {PE:comprehensionPicks(menu,block,'PE'),PE2:[] as FlePick[]}
+  const current=block.fleDossier?.part==='PE' ? block.fleDossier.scenario : undefined
+  function group(id:'PE'|'PE2') {
+    const ids=writingIndices(menu.unit,id==='PE' ? 'prompt' : 'reply')
+    if (current!=null && ids.includes(current)) ids.unshift(...ids.splice(ids.indexOf(current),1))
+    return ids.map(scenario=>({id,scenario}))
+  }
+  return {PE:group('PE'),PE2:group('PE2')}
+}
+
 // Commencer par le support affiché et ne jamais réutiliser une piste dans la fiche.
 export function comprehensionPicks(menu:FleMenu, block:ExerciseBlock, skill:NonNullable<FleOption['skill']>|'CO2'|'PO2'):FlePick[] {
   const seen = new Set<string>()
@@ -277,7 +291,7 @@ export function comprehensionPicks(menu:FleMenu, block:ExerciseBlock, skill:NonN
     const start=block.fleDossier?.poMode ? block.fleDossier.scenario ?? 0 : 0
     return Array.from({length:total},(_,i)=>({id:'PO2',scenario:(start+i)%total}))
   }
-  const choices = menu.items.filter(o=>o.skill === skill && o.id!=='CO2' && o.id!=='PO2')
+  const choices = menu.items.filter(o=>o.skill === skill && o.id!=='CO2' && o.id!=='PO2' && o.id!=='PE2')
     .sort((a,b)=>Number(b === menu.current)-Number(a === menu.current) || Number(!!b.options)-Number(!!a.options))
   function add(pick:FlePick, keys:string[]) {
     if (keys.some(key=>seen.has(key))) return

@@ -2,8 +2,9 @@ import { ReadingClock } from '@/components/ReadingClock'
 import { writingImage } from '../ecriture/a1/illustrations'
 import { monthImages } from '../ecriture/a1/mois'
 import { Document } from '../documents/Document'
-import { extraReading, extraWriting, labels, originalLayout, writingType } from '../documents'
+import { extraReading, extraWriting, labels, originalLayout } from '../documents'
 import { greetingArt } from '../salutations-texts'
+import { imperativeVerbs } from '@/lib/activity-wording'
 import { renderActivityWords } from '@/components/sheet-copy'
 import { scenePool } from '../comprehension/scenarios'
 import { FleQuestions } from '../comprehension/QuestionList'
@@ -61,14 +62,19 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
   const title = other?.title ?? source?.[0] ?? scene!.title
   const content = other?.source.support.texte ?? source?.[advanced ? 2 : 1] ?? scene!.content
   const layout=other ?? task ?? (part==='CE' ? originalLayout(title,content) : {genre:'situation' as const})
-  const promptOnly=options.writingTypes && writing && !task?.format &&
-    writingType(unit,index,{title,genre:layout.genre})==='prompt'
-  if ((task?.format || promptOnly) && writing) {
-    return <article className="fle-activity fle-dossier fle-scenario" data-step="PE" data-unit={unit} data-scenario={index} data-document={layout.genre} lang="fr">
+  const promptOnly=options.writingMode==='prompt' && writing && !task?.format
+  const reply=options.writingMode==='reply' && (task?.genre==='mail' || task?.genre==='sms')
+  const clock=writing?.[7] && <img className="fd-writing-clock"
+    src={`/lib/images/grammaire/fle/supports/horloge-${writing[7]}.webp`}
+    alt="Lisez la petite aiguille bleue pour les heures et la grande aiguille orange pour les minutes."/>
+  const attachment=task?.genre==='sms' && task.image
+    ? <img className="fd-attached-photo" src={task.image[0]} alt={task.image[1]}/> : clock
+  if ((task?.format || promptOnly || reply) && writing) {
+    return <article className="fle-activity fle-dossier fle-scenario" data-step="PE" data-unit={unit} data-scenario={index} data-document={layout.genre} data-writing="compact" lang="fr">
       <header><b>{parts.PE}</b>{correction && <span>Corrigé</span>}</header>
-      {task?.format==='email' && <Document layout={task} title={title} text={content}>{content}</Document>}
-      <Writing task={promptOnly ? content+' '+writing[advanced ? 5 : 3] : writing[3]}
-        response={writing[advanced ? 6 : 4]} lines={task?.format==='email' ? 9 : 12}
+      {(task?.format==='email' || reply) && <Document layout={layout} title={title} text={content} attachment={attachment}>{content}</Document>}
+      <Writing context={promptOnly ? content : undefined} task={writing[advanced ? 5 : 3]}
+        response={writing[advanced ? 6 : 4]} lines={task?.format==='email' ? 9 : reply ? 7 : 12}
         advanced={false} correction={correction} compact/>
     </article>
   }
@@ -76,9 +82,6 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
   const singleVersion=other || (task && task.row[3]===task.row[5])
   const levelLabel = singleVersion ? labels[layout.genre] : source ? (advanced ? 'Avancé' : 'Facile') : (advanced ? 'Écrit renforcé' : 'Écrit standard')
   const facsimile=task || monthImage || (layout.genre!=='situation' && layout.genre!=='dialogue')
-  const clock=writing?.[7] && <img className="fd-writing-clock"
-    src={`/lib/images/grammaire/fle/supports/horloge-${writing[7]}.webp`}
-    alt="Lisez la petite aiguille bleue pour les heures et la grande aiguille orange pour les minutes."/>
   return <article className="fle-activity fle-dossier fle-scenario" data-step={part} data-unit={unit} data-scenario={index} data-document={facsimile ? layout.genre : undefined} lang="fr">
     <header><b>{parts[part]}</b>{correction && <span>Corrigé</span>}</header>
     {facsimile ? <div className="fd-document-heading"><h2>{title}</h2>
@@ -86,8 +89,7 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
       <h2>{title}</h2>
       <b className="fd-level">Situation {index+1} · {levelLabel}</b>
     </>}
-    <Document layout={layout} title={title} text={content} attachment={task?.genre==='sms' && task.image
-      ? <img className="fd-attached-photo" src={task.image[0]} alt={task.image[1]}/> : clock}>
+    <Document layout={layout} title={title} text={content} attachment={attachment}>
       {illustration && <img className="fd-reading-scene" src={illustration[0]} alt={illustration[1]}/>}
       {document && unit === 'heureInvitation' && <ReadingClock {...heureInvitation[index]}/>}
       {clock}
@@ -156,11 +158,23 @@ function Production({scene,advanced,correction}:{
   return <Writing task={task} extra={extra} response={response} advanced={advanced} correction={correction}/>
 }
 
-function Writing({task,extra,response,advanced,correction,lines,compact}:{
-  task:string,extra?:string,response:string,advanced:boolean,correction:boolean,lines?:number,compact?:boolean
+// La situation et l’action à réaliser se lisent dans le même paragraphe.
+// Ne pas accentuer les infinitifs du contexte, par exemple « vous ne pouvez pas venir ».
+function writingInstruction(text:string) {
+  const action=Array.from(text.matchAll(/(?<!\S)\p{Lu}\p{L}+/gu)).find(match=>imperativeVerbs.has(match[0].toLowerCase()))
+  if (!action) return renderActivityWords(text)
+  return <>{text.slice(0,action.index)}{renderActivityWords(text.slice(action.index))}</>
+}
+
+function Writing({task,context,extra,response,advanced,correction,lines,compact}:{
+  task:string,context?:string,extra?:string,response:string,advanced:boolean,correction:boolean,lines?:number,compact?:boolean
 }) {
   return <>
-      <section>{!compact && <h3>À vous d’écrire</h3>}<p className="fle-instruction">{renderActivityWords(task)}</p>{advanced && extra && <p>{renderActivityWords(extra)}</p>}</section>
+      <section>
+        {!compact && <h3>À vous d’écrire</h3>}
+        <p className="fle-instruction">{context && context+' '}{compact ? writingInstruction(task) : renderActivityWords(task)}</p>
+        {advanced && extra && <p>{renderActivityWords(extra)}</p>}
+      </section>
       {correction ? <section><h3>Exemple de réponse</h3><p className="fd-key fd-text">{response}</p>
         <p>D’autres formulations sont possibles. Vérifier le destinataire et les informations demandées.</p>
       </section> : <section><Lines n={lines ?? (advanced ? 10 : 7)}/></section>}

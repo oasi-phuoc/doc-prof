@@ -55,7 +55,7 @@ for (const [unit,start] of Object.entries(premieresSituations)) {
     replies.forEach((r,i)=>assert.equal(extraWriting(unit,start-replies.length+i),r))
     const subjects=initiatives[unit]
     assert.ok(subjects.length>=10)
-    assert.equal(choix.length,start+subjects.length)
+    assert.equal(choix.length,start+subjects.length+get('documents/communication').communicationTasks(unit).length)
     assert.equal(new Set(subjects.map(s=>s.image[0])).size,subjects.length)
     for(const [i,s] of subjects.entries()){
       const scenario=start+i

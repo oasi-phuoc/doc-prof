@@ -9,7 +9,7 @@ const first = fleTypes.find(t => t.topic === topic)
 const block = {topic, exerciseType:first.id}
 const menu = fleMenu(first, block)
 assert.deepEqual([...menu.units.keys()].slice(0, 2), ["salutations", "identite"])
-assert.deepEqual(menu.items.filter(item => item.category === 'Communication').map(item=>item.id), ['CO','CO2','CE','PO','PO2','PE'])
+assert.deepEqual(menu.items.filter(item => item.category === 'Communication').map(item=>item.id), ['CO','CO2','CE','PO','PO2','PE','PE2'])
 assert.ok(menu.items.some(item=>item.guide))
 assert.ok(menu.items.some(item=>item.id==='objectifs'))
 const identity = fleTypes.find(t => t.topic === topic && unitFor(t) === "identite")
@@ -216,7 +216,7 @@ const { scenarioPlay } = load(root + '/src/fle/dossier/RoleCards')
 const skills = ['CO','CE','PO','PE'].map(skill=>comprehensionPicks(menu,block,skill))
 const { writtenChoices, extraReading }=load(root+'/src/fle/documents')
 const { listeningOrder }=load(root+'/src/fle/co/media')
-assert.deepEqual(skills.map(picks=>picks.length), [listeningOrder('salutations').length,writtenChoices('salutations','CE').length,20,30])
+assert.deepEqual(skills.map(picks=>picks.length), [listeningOrder('salutations').length,writtenChoices('salutations','CE').length,20,32])
 assert.deepEqual(comprehensionPicks(menu,block,'PO2').length,10)
 assert.equal(comprehensionPicks(menu,block,'CO2').length,6)
 for (const seed of [12,13]) {
@@ -237,7 +237,8 @@ for (const pick of [...skills[1],...skills[3]]) for (const advanced of [false,tr
   const { genre }=writtenChoices('salutations',face.part)[pick.scenario]
   const dialogue=face.part==='CE' && genre==='dialogue'
   assert.equal(student.includes('class="gs-speakers"'),dialogue)
-  if (dialogue || genre==='situation') assert.match(student,/class="fd-reading-scene"/)
+  if (face.options.writingMode==='prompt') assert.doesNotMatch(student,/<img|fd-document-heading/)
+  else if (dialogue || genre==='situation') assert.match(student,/class="fd-reading-scene"/)
   else assert.ok(student.includes('data-format="'+genre+'"'))
   if (dialogue) {
     // Les dialogues ajoutés gardent le nombre de répliques du document source.

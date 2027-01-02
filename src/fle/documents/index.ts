@@ -102,14 +102,29 @@ export function writtenChoices(unit:string,part:string):WrittenChoice[] {
 
 // Une consigne autonome peut intégrer son contexte. Un cadran, une photo à lire
 // ou un document reçu doivent en revanche rester visibles avec la consigne.
-export function writingType(unit:string,index:number,entry:WrittenChoice) {
-  if (entry.format) return entry.format==='prompt' ? 'prompt' : 'reply'
-  if (entry.genre!=='situation') return 'reply'
-  const bank=writingBank(unit)
-  if (!bank && index<scenarios(unit).length) return 'reply'
-  const row=bank?.[index] ?? extraWriting(unit,index)?.row
-  if (!row || row[7] || unit==='a1-l02' || /(?:sur (?:la|cette) photo|regardez (?:la|le|l’)|observez (?:la|le|l’)|lisez (?:la|le|l’))/iu.test(row[3]+' '+row[5])) return 'reply'
+type WritingMode = 'prompt' | 'reply'
+const modes = new Map<string,WritingMode[]>()
+function situationType(unit:string,row:Ecrit):WritingMode {
+  if (row[7] || unit==='a1-l02' || /(?:sur (?:la|cette) photo|regardez (?:la|le|l’)|observez (?:la|le|l’)|lisez (?:la|le|l’))/iu.test(row[3]+' '+row[5])) return 'reply'
   return 'prompt'
+}
+
+export function writingType(unit:string,index:number):WritingMode {
+  let types=modes.get(unit)
+  if (!types) {
+    types=writingBank(unit)?.map(row=>situationType(unit,row)) ?? scenarios(unit).map(()=>'reply' as const)
+    for (const entry of additions(unit)) {
+      types.push(entry.format==='prompt' ? 'prompt' : entry.genre==='situation' ? situationType(unit,entry.row) : 'reply')
+    }
+    modes.set(unit,types)
+  }
+  return types[index]
+}
+
+export function writingIndices(unit:string,mode:WritingMode) {
+  const first=firstWriting(unit)
+  const rows=writtenChoices(unit,'PE')
+  return rows.map((_,i)=>(first+i)%rows.length).filter(i=>writingType(unit,i)===mode)
 }
 
 // Intercaler les formats dans une série sans renuméroter les supports enregistrés.
