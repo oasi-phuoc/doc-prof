@@ -35,7 +35,7 @@ const unitSkills:Record<string,string[]> = {
   ],
   portrait: [
     'Je décris la taille, les cheveux et les yeux.',
-    'Je choisis « être » ou « avoir » et j’accorde l’adjectif.',
+    'J’accorde l’adjectif avec le sujet ou avec le nom qu’il décrit.',
     'Je reconnais un personnage à sa description.',
     'Je retrouve le portrait qui correspond au texte.',
     'Je décris un personnage sans dire son nom.',
@@ -269,7 +269,7 @@ export function VocabularyExercise({id,cards,correction,draw,face,offset}:{id:nu
         case 27: return <><span>{c.definite}{bare}</span><span className="va-write">{key(c.indefinite+bare)}</span></>
         case 31: case 32: {
           const male = id===31
-          if (face.unit==='a1-l02' || face.unit==='parente') {
+          if (face.unit==='a1-l02' || face.unit==='parente' || face.unit==='portrait') {
             const prompt=custom?.[0]??(male?pair!.masculine:pair!.feminine)
             const answer=custom?.[1]??(male?pair!.feminine:pair!.masculine)
             return <><span>{prompt}</span><span className="va-write">{key(answer)}</span></>

@@ -25,7 +25,7 @@ import { fleActivity, type FleActivity } from '../catalog'
 import { isThemePage, themeActivity } from '../vocabulaire/themes'
 import { lessonBank } from '../enchante/bank'
 import { oralArt } from './oral-art'
-import { babyOnTree, hasFamilyTree, plan, unitFor, vocabulary, wordBank, wordsPerPage, type Word, type Options, type Step } from './parcours'
+import { babyOnTree, hasFamilyTree, plan, unitFor, vocabulary, wordBank, lexiconSize, type Word, type Options, type Step } from './parcours'
 
 const familyDefaults:Partial<Record<string,FamilyMode>>={situation:'accordChoix',temps:'calendrier',prepositions:'aide'}
 
@@ -369,11 +369,12 @@ export function ordered<T>(values: readonly T[], draw = 0) {
 }
 
 // Le QR et le téléchargement suivent la pagination et les tirages de l’imagier.
-export function lexiconOrder(words: Word[], options: Options) {
+export function lexiconOrder(words: Word[], options: Options, unit = '') {
+  const size = lexiconSize(unit)
   const result: Word[] = []
-  for (let i = 0; i < words.length; i += wordsPerPage) {
-    const draw = options.draws?.['lexique-' + i / wordsPerPage] ?? options.draw
-    result.push(...ordered(words.slice(i,i+wordsPerPage),draw))
+  for (let i = 0; i < words.length; i += size) {
+    const draw = options.draws?.['lexique-' + i / size] ?? options.draw
+    result.push(...ordered(words.slice(i,i+size),draw))
   }
   return result
 }

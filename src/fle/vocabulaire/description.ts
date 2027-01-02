@@ -39,37 +39,31 @@ export const previousAppearance = cards('grammaire/fle/lexique',[
   ['brun','brun','Mon père est ~.','Avec des cheveux foncés.','presenter/brun'],
   ['roux','roux','Mon fils est ~.','Avec des cheveux de couleur orange.','presenter/roux'],
 ])
-// Une colonne par aspect (taille, âge, coupe, couleur des cheveux, yeux).
-export const appearance = cards('grammaire/fle/lexique',[
+// Les cartes gardent un seul libellé pour les deux genres quand la forme est identique.
+export const appearance = cards('grammaire/fle/physique',[
   ['grand','grand','Mon frère est ~.','De haute taille.','famille/grand'],
+  ['petit','petit','Mon voisin est ~.','De petite taille.','famille/petit'],
+  ['gros','gros','Le personnage du dessin est ~.','Qui a beaucoup de volume. Pour une personne, ce mot peut blesser.'],
+  ['mince','mince','Lucas est ~.','Qui a une silhouette fine.','presenter/mince'],
+  ['fort','fort','Ce sportif est ~.','Qui peut soulever un objet lourd.'],
+  ['faible','faible','Après sa maladie, Tom est encore ~.','Qui a peu de force.','presenter/faible'],
+  ['corpulent','corpulent','Le gardien est ~.','Qui a un corps large et massif.'],
+  ['svelte','svelte','Ce danseur est ~.','Qui a une silhouette fine et élancée.'],
   ['jeune','jeune','Mon voisin est ~.','Qui a peu d’années.','presenter/jeune'],
-  ['courts','court','Il a les cheveux ~.','Ils ne couvrent pas les oreilles.'],
-  ['blonds','blond','Il a les cheveux ~.','De couleur très claire.'],
-  ['bleus','adjectif-bleus','Sofia a les yeux ~.','Des yeux de la couleur du ciel sans nuages.'],
-  ['petit','adjectif-petit','Mon voisin est plus ~ que moi.','De petite taille.','famille/petit'],
-  ['âgé','age','Mon grand-père est ~.','Qui a beaucoup d’années.'],
-  ['longs','long','Elle a les cheveux ~.','Ils descendent sur les épaules.'],
-  ['bruns','brun','Il a les cheveux ~.','De couleur marron foncé.'],
-  ['verts','adjectif-verts','Karim a les yeux ~.','Des yeux de la couleur des feuilles au printemps.'],
-  ['mince','mince','Lucas est ~.','Avec une silhouette fine.','presenter/mince'],
-  ['musclé','fort','Ce nageur est ~.','Ses muscles sont bien visibles.'],
-  ['bouclés','boucle','Ses cheveux ~ forment des boucles.','Avec de grandes boucles.'],
-  ['roux','roux','Elle a les cheveux ~.','De couleur orange.','presenter/roux'],
-  ['noirs','adjectif-noirs','Ana a les yeux ~.','Des yeux de la couleur du charbon.'],
+  ['vieux','vieux','Le roi est très ~.','Qui a beaucoup d’années.'],
+  ['beau','beau','Le jeune homme est ~.','Qui plaît beaucoup quand on le regarde.','presenter/beau'],
+  ['laid','laid','Avec cette grimace, il se trouve ~.','Le contraire de beau. Ce jugement peut blesser.','presenter/laid'],
+  ['joli','joli','Ce bébé est très ~.','Agréable à regarder.'],
+  ['moche','moche','Sur cette photo, elle se trouve ~.','Mot familier pour dire « laid ». Ce mot peut blesser.'],
+  ['élégant','elegant','Le marié est ~.','Qui est habillé avec goût.'],
+  ['négligé','neglige','Ce comédien est ~.','Qui manque de soin dans sa tenue.'],
+  ['longs','longs','Elle a les cheveux ~.','Ils descendent sur les épaules ou dans le dos.'],
+  ['courts','courts','Il a les cheveux ~.','Ils ne couvrent pas les oreilles.'],
+  ['clairs','clairs','Elle a les yeux ~.','Des yeux qui paraissent lumineux, peu foncés.'],
+  ['foncés','fonces','Il a les yeux ~.','Des yeux très sombres.'],
+  ['lisses','lisses','Elle a les cheveux ~.','Des cheveux droits et sans boucles.'],
+  ['bouclés','boucles','Il a les cheveux ~.','Des cheveux qui forment des boucles.'],
 ])
-export const extraAppearance = cards('grammaire/fle',[
-  ['frisés','lexique/frise','Il a les cheveux ~.','Avec de très petites boucles serrées.'],
-  ['raides','lectures/a1/coiffure-01','Ses cheveux ~ ne font pas de vagues.','Des cheveux droits, sans boucles.'],
-  ['ondulés','lexique/adjectif-ondules','Emma a les cheveux ~.','Ses cheveux forment des vagues.'],
-  ['châtains','lexique/chatain','Ses cheveux ~ sont brun clair.','Des cheveux entre le brun et le blond.'],
-  ['blancs','famille/jean','Jean a les cheveux ~.','Des cheveux de la couleur de la neige.'],
-  ['gris','lexique/adjectif-gris','Paul a les cheveux ~.','Ses cheveux sont entre le blanc et le noir.'],
-  ['clairs','lexique/adjectif-clairs','Elle a les yeux ~.','La couleur de ses yeux est très proche du blanc.'],
-  ['foncés','lexique/adjectif-fonces','Il a les yeux ~.','La couleur de ses yeux est proche du noir.'],
-  ['chauve','lexique/adjectif-chauve','Mon oncle est ~.','Il n’a pas de cheveux.'],
-  ['fort','/lib/images/vocabulaire/corps/muscle.webp','Cet homme est ~. Il porte une lourde charge.','Il a de la force dans les bras.'],
-  ['sportif','vocabulaire/courir','Ce coureur est très ~.','Il fait souvent du sport.'],
-]).map(card=>({...card,optional:true}))
 
 export const character = cards('grammaire',[
   ['gentil','fle/lexique/gentil','Il est ~ avec ses voisins.','Il aide les autres avec plaisir.','lecture/gentil'],
@@ -104,6 +98,7 @@ export const extraCharacter = cards('grammaire',[
 ]).map(card=>({...card,optional:true}))
 
 export const feminine:Record<string,string>={
+  corpulent:'corpulente',vieux:'vieille',beau:'belle',laid:'laide',joli:'jolie',négligé:'négligée',
   musclé:'musclée',grand:'grande',petit:'petite',gros:'grosse',âgé:'âgée',fort:'forte',élégant:'élégante',sportif:'sportive',
   réservé:'réservée',discret:'discrète',sérieux:'sérieuse',courageux:'courageuse',organisé:'organisée',
   généreux:'généreuse',bavard:'bavarde',curieux:'curieuse',attentif:'attentive',

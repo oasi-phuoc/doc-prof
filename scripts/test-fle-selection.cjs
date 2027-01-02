@@ -8,7 +8,7 @@ const {unitFor,wordBank} = get('fle/dossier/parcours')
 const {supports} = get('fle/co/banque')
 const {listeningOrder,documentsFor} = get('fle/co/media')
 const {writtenChoices,writingType} = get('fle/documents')
-const shortLists = {dateInvitation:13,mois:12,saisons:12,heureInvitation:12}
+const shortLists = {portrait:22,dateInvitation:13,mois:12,saisons:12,heureInvitation:12}
 const {programme} = get('fle/b1/programme')
 const {writingBank} = get('fle/ecriture/bank')
 const {readingBank,readingFormats} = get('fle/lectures/bank')
@@ -205,7 +205,7 @@ const {vocabulary} = get('fle/dossier/parcours')
 const {identityStories} = get('fle/entrainement/textes-identite')
 const {editDossier} = get('fle/dossier/worksheet')
 
-for (const [level,count,wordsCount] of [['a1',84,1309],['a2',55,830]]) test(level.toUpperCase()+' · lexique, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
+for (const [level,count,wordsCount] of [['a1',84,1306],['a2',55,830]]) test(level.toUpperCase()+' · lexique, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
   let n=0
   const checked = new Set()
   for (const [topic,units] of Object.entries(subthemes)) if(topic.startsWith('fle-'+level+'-')) for (const unit of units) {
@@ -260,7 +260,7 @@ for (const [level,count,wordsCount] of [['a1',84,1309],['a2',55,830]]) test(leve
       assert.ok(grammar.every(i=>i.options.grammarRevision===3),unit)
     } else if (unit==='portrait') {
       assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)
-      assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[111,112,113,114,115,116,117],unit)
+      assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[1401,1402,1403,1404,1405,1406,1407],unit)
       assert.ok(grammar.every(i=>i.options.grammarRevision===3),unit)
     } else if (unit==='descriptionLieu') {
       assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)
@@ -292,7 +292,7 @@ for (const [level,count,wordsCount] of [['a1',84,1309],['a2',55,830]]) test(leve
     assert.deepEqual(ids,[5,3,17,7,9,11,21,22,27,28,29,33,34,31,32,...(unit==='descriptionLieu'?[52,53]:[]),49,36,38,48,40,50]
       .filter(id=>a1Batches(cards,id).length && !(unit==='descriptionLieu'&&id===29) && !(unit==='metiers'&&[27,28,31,32,33,34].includes(id))),unit)
     for(const [id,amount] of [[5,15],[3,15],[17,6],[7,10],[9,12],[11,10],[21,6],[22,6],[48,10],[36,10],[38,7],[40,4]]) {
-      const available=unit==='portrait' && id===17 ? 4 : unit==='dateInvitation' && id===40 ? 3 : cards.length
+      const available=unit==='dateInvitation' && id===40 ? 3 : cards.length
       assert.equal(a1Batches(cards,id).flat().length,Math.min(amount,available),unit+' · '+id)
     }
     for (const [left,right] of [[21,22],[27,28],[31,32],[33,34],[48,40]]) {
@@ -644,7 +644,7 @@ test('A1 et A2 · le dossier proposé commence par les objectifs puis les cartes
       if(unit==='heureInvitation') {
         assert.match(lexiconHtml,/class="fd-clock-guide"/)
         assert.equal((lexiconHtml.match(/<section>/g)??[]).length,12)
-      } else assert.equal((lexiconHtml.match(/<figure/g) ?? []).length,words.length,unit)
+      } else assert.equal((lexiconHtml.match(/<figure/g) ?? []).length,unit==='portrait'?12:words.length,unit)
     }
     assert.equal(generate([grammar[0]]).length,1,unit)
     count++
@@ -1220,7 +1220,7 @@ test('La description · une seule fiche par sous-thème et accès aux notions ar
     if(unit==='descriptionLieu')assert.doesNotMatch(texte,/il est|elle est|ce sont|ils sont|elles sont/i)
     if(unit==='portrait') {
       assert.match(texte,/Être \+ adjectif/)
-      assert.match(texte,/avoir \+ nom \+ adjectif/)
+      assert.match(texte,/avec \[avoir\]/i)
       assert.match(texte,/cheveux/)
       assert.match(texte,/yeux/)
     }

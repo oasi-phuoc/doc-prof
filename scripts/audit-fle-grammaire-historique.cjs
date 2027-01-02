@@ -158,7 +158,7 @@ function review(item,unit,topic,objectives) {
     const target=grammarTarget(bank.unit,bank.revision)
     if(!code)return situation(bank,three,'La fiche associe choix, transformation et production. '+(target?.criterion ?? 'Vérifier les trois corrigés.'))
     const current=etape(unit,code)
-    if(current && (code>=411 && code<=914 || unit==='descriptionLieu' && code>=107 && code<=110)) return note('parcours/'+unit+'/'+code,current[0],current[4],current[3],current[1])
+    if(current && (code>=411 && code<=914 || unit==='portrait' && code>=1401 && code<=1407 || unit==='descriptionLieu' && code>=107 && code<=110)) return note('parcours/'+unit+'/'+code,current[0],current[4],current[3],current[1])
     if(current && unit==='a1-l03' && code>=181)return note('parcours/fete/preparatifs',current[0],current[4],current[3],current[1])
     if(current && unit==='buffet') return note('parcours/buffet/'+(code===191?'gestes':'services'),current[0],current[4],current[3],current[1])
     if(current && ['adresse','logements','a1-l04'].includes(unit)) {

@@ -4,7 +4,7 @@ import { formats as possessiveFormats, type Possessive } from '../grammaire/poss
 import { accordMenu, accordTitle, type AccordMode } from '../grammaire/accords-a1'
 import { contextTitle } from '../grammaire/contextes'
 import { notions } from '../theorie'
-import { appearance, extraAppearance, character, extraCharacter, feminine, positions } from '../vocabulaire/description'
+import { appearance, character, extraCharacter, feminine, positions } from '../vocabulaire/description'
 import { verbLabel, type EtreFormat } from '../grammaire/etre'
 import { titles } from '../fide/catalogue'
 import { greetingExercise, greetingPages, type GreetingPage, greetingTopic, greetingUnit, greetingWords } from '../salutations'
@@ -263,6 +263,9 @@ function coreWords(lesson: Course, unit: string): Word[] {
 }
 
 export { wordsPerPage }
+export function lexiconSize(unit:string) {
+  return unit==='portrait' ? 12 : wordsPerPage
+}
 const banks: Readonly<Record<string, readonly Word[]>> = vocabularyBanks
 export const definitionsPerPage = 8
 
@@ -278,7 +281,7 @@ export function babyOnTree(unit:string, words?:Word[]) {
 // Toutes les cartes restent proposées dans l’éditeur, même celles qui sont facultatives.
 export function wordBank(lesson: Course, unit: string): Word[] {
   const cards = unit==='descriptionLieu' ? positions : unit==='caractere' || unit==='portrait' ?
-    (unit==='portrait' ? [...appearance,...extraAppearance] : [...character,...extraCharacter])
+    (unit==='portrait' ? appearance : [...character,...extraCharacter])
       .map(card=>({...card,feminine:feminine[card.word]})) :
     ['dateInvitation','mois','saisons','heureInvitation'].includes(unit) ? themeFor(unit)!.cards :
     banks[unit] ?? coreWords(lesson,unit)
@@ -291,7 +294,8 @@ export function wordBank(lesson: Course, unit: string): Word[] {
 
 export function vocabulary(lesson: Course, unit: string): Word[] {
   const bank = wordBank(lesson,unit)
-  return bank.filter(card=>!card.optional).slice(0,wordsPerPage)
+  const active=bank.filter(card=>!card.optional)
+  return unit==='portrait' ? active : active.slice(0,wordsPerPage)
 }
 
 export function resizeWords(words: Word[], pool: Word[], count: number) {
@@ -306,7 +310,7 @@ export function plan(lesson: Course, unit: string, options: Options): Step[] {
   if (options.familyMode || options.pronoun) return [{part:'grammaire',index:0,count:1}]
   if (options.treeReading || options.clockReading) return [{part:'vocabulaire',index:0,count:1}]
   if (options.training && (unit === greetingUnit || objectives.has(unit) || options.training.sequence)) return trainingPlan(words, options.training, unit, options.grammarRevision)
-  const pages = Math.ceil(words.length / (options.view==='explanation' ? definitionsPerPage : wordsPerPage))
+  const pages = Math.ceil(words.length / (options.view==='explanation' ? definitionsPerPage : lexiconSize(unit)))
   const complete = coreWords(lesson,unit).every(item => words.some(w => w.word === item.word))
   const practice = !!chapter(unit)
   // Les anciens documents en situation sont aussi proposés séparément.

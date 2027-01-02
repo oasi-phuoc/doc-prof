@@ -25,6 +25,18 @@ function render(face,correction=false) {
   if(!correction)assert.doesNotMatch(html,/class="fd-key"/)
   return html
 }
+test('A1.3.2 · deux pages de douze et dix portraits et QR dans le même ordre après mélange',()=>{
+  const {vocabulary,plan}=get('dossier/parcours')
+  const {lexiconOrder,ordered}=get('dossier/worksheet')
+  const {audioGroup,audioSelection}=get('vocabulaire/groupe')
+  const words=vocabulary(activity.lesson,unit)
+  const options={part:'lexique',view:'lexique',draws:{'lexique-0':4,'lexique-1':13}}
+  const pages=plan(activity.lesson,unit,options)
+  assert.deepEqual(pages.map(step=>(render({...step,unit,options}).match(/<figure/g)??[]).length),[12,10])
+  const order=lexiconOrder(words,options,unit)
+  assert.deepEqual(order,[...ordered(words.slice(0,12),4),...ordered(words.slice(12),13)])
+  assert.deepEqual(audioGroup(audioSelection(unit,order)).labels,order.filter(w=>w.audio).map(w=>w.word))
+})
 const {modeles,visage,planches,legendes}=get('grammaire/a1/album')
 const {fiches}=get('grammaire/a1/accordsPortrait')
 const {pratiquePortrait}=get('grammaire/a1/atelierPortrait')
@@ -68,11 +80,76 @@ test('A1.3.2 · accords de la personne, des cheveux et des yeux, une seule erreu
     assert.match(r.apres,/^(Il|Elle) est .+ (Il|Elle) a les |^(Ils|Elles) sont .+ (Ils|Elles) ont les /)
   }
 })
-test('A1.3.2 · une leçon, sept ateliers et leurs corrigés, choix manuel et conservation des fiches',()=>{
-  assert.deepEqual(menu.map(i=>i.id),['theorie',...[111,112,113,114,115,116,117].map(id=>'grammaire-'+id)])
-  assert.ok(render(generate(menu[0].options)).includes('modele-12.webp'))
+const {pratiquePhysique}=get('grammaire/a1/physique')
+test('A1.3.2 · sujet avec être, nom avec avoir et deux portraits après le modèle',()=>{
+  assert.deepEqual(menu.map(i=>i.id),['theorie',...[1401,1402,1403,1404,1405,1406,1407].map(id=>'grammaire-'+id)])
+  const lesson=render(generate(menu[0].options))
+  assert.match(lesson,/Avec être, je regarde le sujet/)
+  assert.match(lesson,/Avec avoir, je regarde le nom/)
+  assert.equal(lesson.match(/class="fg-forms"/g).length,2)
+  const colors=/\b(?:blonds?|bruns?|roux|bleus?|verts?|noirs?|gris|blancs?|châtains?)\b/i
+  assert.doesNotMatch(lesson,colors)
   for(const {options} of menu.slice(1)){
     const id=options.training.ids[0]
+    const {value,max}=grammarRange(unit,id)
+    const face=generate(options)
+    const pool=practicePool(activity.lesson,face)
+    assert.equal(pool.values.length,max)
+    assert.equal(pool.defaults.length,value)
+    for(const quantity of [1,value,max]){
+      const f=generate({...options,training:{...options.training,quantity}})
+      const a=render(f),b=render(f,true)
+      assert.notEqual(a,b)
+      assert.doesNotMatch(a+b,colors)
+      const numbers=html=>html.match(/class="fle-num">\d+\./g)??[]
+      assert.deepEqual(numbers(a),numbers(b))
+      assert.equal(numbers(a).length,id===1407?quantity*4+3:quantity,id)
+    }
+    const values=pool.values[7].slice()
+    values[0]='Texte personnalisé '+values[0]
+    const changed=generate({...options,practice:{key:pool.key,ids:[7],edits:{7:{values}}}})
+    assert.ok(render(changed).includes('Texte personnalisé'),id)
+    if(id===1407){
+      const first=render(face)
+      assert.equal((first.match(/class="fo-information"/g)??[]).length,3)
+      assert.equal((first.match(/data-model="true"/g)??[]).length,1)
+      assert.match(first,/Elle est élégante\./)
+      assert.doesNotMatch(render({...face,grammarBatch:{offset:1,length:1,total:2}}),/data-model/)
+    }
+  }
+})
+test('A1.3.2 · les tirages mêlent les genres et gardent le nom décrit après avoir',()=>{
+  for(const seed of [0,1,2,7,17,97,44321]){
+    const rows=id=>pratiquePhysique(id,seed).select()
+    for(const r of rows(1401))assert.ok(r.question.includes(r.reponse))
+    for(const r of rows(1402))assert.match(r.question,/ (est|sont) …/)
+    for(const r of rows(1403)){
+      assert.match(r.question,/ (a|ont) /)
+      if(/cheveux|yeux/.test(r.question))assert.ok(r.reponse.endsWith('s'))
+      if(/les jambes/.test(r.question))assert.match(r.reponse,/^(longues|courtes)$/)
+    }
+    for(const r of rows(1404)){
+      assert.equal(new Set(r.choix).size,3)
+      assert.ok(r.choix.includes(r.reponse))
+    }
+    for(const r of rows(1405)){
+      assert.ok(r.reponse.startsWith(r.indice+' '))
+      assert.equal(r.question.split(/ (?:a|ont) /)[1],r.reponse.split(/ (?:a|ont) /)[1])
+    }
+    for(const r of rows(1406))assert.notEqual(r.question,r.reponse)
+    const cards=rows(1407)
+    assert.equal(new Set(cards.map(r=>r.image)).size,10)
+    for(const r of cards){
+      assert.ok(existsSync(root+'/public'+r.image))
+      assert.ok(r.phrases[0].includes(r.question))
+      assert.match(r.phrases[1],/^(Elle|Il) est /)
+      assert.match(r.phrases[2],/ a les cheveux \p{L}+s et les yeux (clairs|foncés)\./u)
+    }
+  }
+})
+test('A1.3.2 · les sept anciennes fiches restent accessibles dans les dossiers enregistrés',()=>{
+  for(const id of [111,112,113,114,115,116,117]){
+    const options={part:'grammaire',grammarRevision:3,training:{subject:'grammaire',ids:[id]}}
     const {value,max}=grammarRange(unit,id)
     const pool=practicePool(activity.lesson,generate(options))
     assert.equal(pool.values.length,max)

@@ -23,9 +23,10 @@ const catalog = new Map(require('../src/audio-catalog/catalog.generated.json').e
 const current = new Set([...Object.values(voices.clips),...Object.values(announcements.clips)].map(clip => clip.src))
 const publicFile = src => root + '/public' + src
 
-// Seules ces nouvelles cartes A1.1 et A1.2 sont en attente d’une prise de voix.
+// Seules ces nouvelles cartes A1 sont en attente d’une prise de voix.
 // Toute autre piste manquante, y compris sur une ancienne carte, reste une erreur.
 const pendingWords = new Map([
+  ['portrait',['corpulent','svelte','vieux','joli','moche','négligé','lisses']],
   ['metiers', ['un vendeur','un chauffeur']],
   ['a1-l02', ['les petits-enfants']],
   ['etatCivil', ['le mari','l’épouse','le divorce','un petit ami / une petite amie',

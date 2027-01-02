@@ -1,0 +1,9 @@
+.fle-training .fp-accords { display:grid; gap:var(--fle-question-padding,25px); font-size:var(--fle-body,14pt); line-height:1.45; }
+.fp-accords > div { display:grid; grid-template-columns:8mm 1fr; break-inside:avoid; }
+.fle-training .fp-accords .fle-blank { min-width:39mm; }
+.fp-accords .fp-nouveau { color:var(--fle-ink); white-space:nowrap; }
+.fle-training .fp-accords .fle-line { height:auto; min-height:var(--fle-writing-space,11mm); }
+.fp-accords[data-atelier="1401"] u { text-underline-offset:1mm; }
+.fg-lesson[data-notion="accord-physique"] .fg-forms th[colspan] { text-align:center; }
+.is-fle-page:has(.doc-header) .fg-lesson[data-notion="accord-physique"] { line-height:1.27; }
+.is-fle-page:has(.doc-header) .fg-lesson[data-notion="accord-physique"] .fg-scene img { height:21mm; }

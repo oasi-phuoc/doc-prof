@@ -19,6 +19,7 @@ examples('masculin','singulier',{
   monsieur:'monsieur','le matin':'matin','le soir':'soir',bonjour:'un professeur',
   'l’enfant':'un enfant','l’élève':'un élève','l’urgentiste':'un urgentiste',
   'à gauche de':'oiseau à gauche',dans:'chat dans la cage',devant:'vélo devant la porte',ici:'bureau ici',
+  gros:'gros monsieur',fort:'homme fort',corpulent:'homme corpulent',beau:'beau garçon',vieux:'vieux monsieur',
   grand:'grand frère',jeune:'jeune homme',petit:'petit garçon',gentil:'voisin gentil',calme:'garçon calme',poli:'homme poli',
   'le cadran':'cadran','un quart d’heure':'quart d’heure',midi:'midi',minuit:'minuit',
   'faire du vélo':'vélo','lire dans un fauteuil':'fauteuil',boire:'verre',dormir:'lit',
@@ -27,6 +28,7 @@ examples('masculin','singulier',{
 examples('féminin','singulier',{
   madame:'madame',bonsoir:'voisine','au revoir':'salutation','l’artiste':'une artiste',
   'à droite de':'cage à droite',sur:'pomme sur la table',derrière:'chaise derrière la porte','en haut':'fenêtre en haut',
+  faible:'femme faible',svelte:'danseuse svelte',joli:'jolie femme',élégant:'femme élégante',
   mince:'femme mince',âgé:'dame âgée',musclé:'sportive musclée',timide:'fille timide',impatient:'cliente impatiente',serviable:'amie serviable',
   'la petite aiguille':'petite aiguille','la grande aiguille':'grande aiguille','l’heure':'heure','une demi-heure':'demi-heure',
   'aller à la bibliothèque':'bibliothèque','aller à la piscine':'piscine',cuisiner:'cuisine',marcher:'promenade',
@@ -34,6 +36,7 @@ examples('féminin','singulier',{
 })
 examples('masculin','pluriel',{
   salut:'amis',merci:'remerciements',sous:'livres sous la table','au-dessus de':'oiseaux au-dessus de la cage',entre:'ballons entre les chaises',
+  lisses:'cheveux lisses',clairs:'yeux clairs',foncés:'yeux foncés',négligé:'hommes négligés',
   courts:'cheveux courts',blonds:'cheveux blonds',bleus:'yeux bleus',longs:'cheveux longs',bruns:'cheveux bruns',verts:'yeux verts',
   bouclés:'cheveux bouclés',roux:'cheveux roux',noirs:'yeux noirs',patient:'amis patients',joyeux:'voisins joyeux',bavard:'frères bavards',
   'trois quarts d’heure':'trois quarts d’heure','faire ses devoirs':'devoirs','aller en cours':'des cours',téléphoner:'appels',

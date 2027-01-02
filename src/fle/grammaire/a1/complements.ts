@@ -6,7 +6,7 @@ import { grammarVersion } from '../banks'
 // 4 choix, 6 ordre, 7 complétion, 8 correction, 11 transformation,
 // 13 réponse en situation, 16 réemploi sans modèle.
 const exercices:Record<string,number>={
-  'portrait':7,'caractere':16,'dateInvitation':11,'mois':11,
+  'caractere':16,'dateInvitation':11,'mois':11,
   'saisons':8,'heureInvitation':7,'a1-l03':8,'buffet':4,'adresse':8,
   'logements':7,'a1-l04':16,'a1-l05':8,'reparateurs':7,'pannes':4,
   'a1-l06':8,'qualites':7,'voisinage':7,'animaux':8,'vieClasse':8,

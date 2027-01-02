@@ -10,22 +10,27 @@ const {libelleMot}=load(root+'/src/fle/vocabulaire/articles')
 
 test('Les anciens QR du portrait gardent leurs mots',()=>{
   assert.deepEqual(audioGroup('portrait.ACD').labels,['des cheveux','une barbe','une moustache'])
+  assert.deepEqual(audioGroup('portrait.ilg').labels,['bleus','verts','noirs'])
   assert.deepEqual(audioGroup('portrait.AKJ').labels,['des cheveux','petit','grand'])
 })
 const extra={
   descriptionLieu:[],
-  portrait:['frisés', 'raides', 'ondulés', 'châtains', 'blancs', 'gris', 'clairs', 'foncés', 'chauve', 'fort', 'sportif'],
+  portrait:[],
   caractere:['généreux', 'curieux', 'réservé', 'sociable', 'discret', 'sérieux', 'drôle', 'courageux', 'honnête', 'organisé', 'aimable', 'extraverti'],
 }
 for(const [unit,options] of Object.entries(extra)) {
-  test(unit+' · quinze mots, variantes, phrases illustrées et vingt récits',()=>{
+  test(unit+' · lexique, variantes, phrases illustrées et vingt récits',()=>{
     const lesson={id:'a1-l21'}
     const bank=wordBank(lesson,unit).map(describe)
     const defaults=vocabulary(lesson,unit).map(describe)
-    assert.equal(defaults.length,15)
+    assert.equal(defaults.length,unit==='portrait'?22:15)
     if(unit==='caractere') assert.deepEqual(defaults.map(w=>w.word),['gentil', 'calme', 'timide', 'patient', 'impatient', 'poli', 'impoli', 'doux', 'nerveux', 'joyeux', 'souriant', 'travailleur', 'serviable', 'bavard', 'attentif'])
-    if(unit==='portrait') assert.deepEqual(defaults.map(w=>w.word),['grand', 'jeune', 'courts', 'blonds', 'bleus', 'petit', 'âgé', 'longs', 'bruns', 'verts', 'mince', 'musclé', 'bouclés', 'roux', 'noirs'])
-    assert.equal(bank.length,15+options.length)
+    if(unit==='portrait'){
+      assert.deepEqual(defaults.map(w=>w.word),'grand petit gros mince fort faible corpulent svelte jeune vieux beau laid joli moche élégant négligé longs courts clairs foncés lisses bouclés'.split(' '))
+      assert.deepEqual(defaults.flatMap(w=>w.feminine??[]),'grande petite grosse forte corpulente vieille belle laide jolie élégante négligée'.split(' '))
+      assert.equal(new Set(defaults.map(w=>w.image)).size,22)
+    }
+    assert.equal(bank.length,defaults.length+options.length)
     assert.deepEqual(bank.filter(w=>w.optional).map(w=>w.word),options)
     for (const c of bank) {
       assert.ok(!/cheveux|barbe|moustache|patience/.test(c.word))
@@ -49,19 +54,18 @@ for(const [unit,options] of Object.entries(extra)) {
         assert.equal(g.image,defaults.find(c=>c.word===answer).image)
       })
     }
-    assert.equal(seen.size,15)
+    assert.equal(seen.size,defaults.length)
     const selected=bank.slice(-8)
     const personal=cloze(unit,selected,56,0)
     assert.equal(personal.title,clozeTitles(unit,selected)[0])
     assert.deepEqual([...personal.answers].sort(),selected.map(c=>c.word).sort())
   })
-  test(unit+' · QR complet ou aucun, sans modifier l’ordre des mots',()=>{
+  test(unit+' · QR dans l’ordre des pistes disponibles',()=>{
     const cards=wordBank({id:'a1-l21'},unit)
     const available=cards.filter(w=>w.audio)
-    assert.equal(available.length,cards.length)
-    for(const w of cards.filter(c=>!c.audio)) {
-      assert.equal(audioSelection(unit,[available[0],w]),undefined)
-    }
+    const waiting=unit==='portrait'?['corpulent','svelte','vieux','joli','moche','négligé','lisses']:[]
+    assert.deepEqual(cards.filter(w=>!w.audio).map(w=>w.word),waiting)
+    assert.deepEqual(audioGroup(audioSelection(unit,cards)).labels,available.map(w=>libelleMot(w.word)))
     const words=available.reverse()
     const group=audioGroup(audioSelection(unit,words))
     assert.deepEqual(group.labels,words.map(w=>libelleMot(w.word)))

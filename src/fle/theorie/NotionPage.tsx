@@ -10,6 +10,30 @@ function focus(value:string) {
 }
 
 export function NotionPage({page}:{page:Notion}) {
+  if(page.id==='accord-physique') return <div className="fg-lesson fg-notion" data-page="1" data-notion={page.id}>
+    <Scene src={page.image} alt={page.alt}>
+      {page.scene.map(line=><p key={line}>{focus(line)}</p>)}
+    </Scene>
+    <section>
+      <h3>Avec être, je regarde le sujet</h3>
+      <p>{focus(page.rule)}</p>
+      <table className="fg-forms">
+        <thead><tr>{page.head.map(s=><th scope="col" key={s}>{s}</th>)}</tr></thead>
+        <tbody>{page.rows.map(([sentence,gender])=><tr key={gender}>
+          <th scope="row">{focus(sentence)}</th><td>{gender}</td>
+        </tr>)}</tbody>
+      </table>
+    </section>
+    <section>
+      <h3>{page.change}</h3>
+      <p>{focus(page.why)}</p>
+      <table className="fg-forms">
+        <thead><tr><th scope="col" colSpan={2}>Avoir + nom + adjectif</th></tr></thead>
+        <tbody>{page.pairs.map(([a,b])=><tr key={a}><th scope="row">{focus(a)}</th><td>{focus(b)}</td></tr>)}</tbody>
+      </table>
+    </section>
+    <Remember>{focus(page.remember)}</Remember>
+  </div>
   const rule=<p>{focus(page.rule)}</p>
   return <div className="fg-lesson fg-notion" data-page="1" data-notion={page.id}>
     {page.id==='nommer-ou-decrire' && rule}

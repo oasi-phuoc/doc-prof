@@ -19,6 +19,15 @@ const lieux:Record<number,Etape>={
   110:['Décrire la scène','Pour chaque paire, situez le premier élément par rapport au second. Écrivez une phrase avec « il y a ».',5,12,'Plusieurs réponses sont possibles si les deux éléments et leur position sont respectés.'],
 }
 const portrait:Record<number,Etape>={
+  1401:['Quel mot est décrit ?','Soulignez le sujet ou le nom que décrit l’adjectif en gras.',8,48,'Avec être, repérez le sujet. Avec avoir, cherchez le nom qui porte la qualité.'],
+  1402:['L’accord avec le sujet','Avec « être », accordez l’adjectif entre parenthèses avec le sujet.',10,48,'Le sujet donne son genre et son nombre à l’adjectif.'],
+  1403:['L’accord avec le nom','Avec « avoir », accordez l’adjectif entre parenthèses avec le nom qu’il décrit.',10,48,'Regardez le nom après avoir. Cheveux et yeux sont masculins pluriels.'],
+  1404:['La bonne forme','Soulignez l’adjectif qui convient et réécrivez la phrase.',6,48,'Vérifiez qui ou ce que décrit chaque adjectif.'],
+  1405:['Changer de sujet','Réécrivez les deux phrases avec le nouveau sujet. Gardez les mêmes détails physiques.',4,48,'Avec être, l’adjectif suit le nouveau sujet. Avec avoir, il reste accordé avec le même nom.'],
+  1406:['Corriger l’accord','Chaque phrase contient une erreur d’accord. Corrigez-la et réécrivez la phrase.',5,48,'Modifiez seulement la forme de l’adjectif.'],
+  1407:['Décrire une personne','Présentez chaque personne en trois phrases. Accordez les adjectifs de la fiche comme dans l’exemple.',2,10,'Donnez le prénom, puis décrivez la personne avec être et ses cheveux et ses yeux avec avoir.'],
+}
+const anciensPortraits:Record<number,Etape>={
   111:['Le portrait mystère','Lisez les deux indices. Écrivez la lettre du bon portrait.',3,12,'Vérifiez la taille et la longueur des cheveux. Un seul indice ne suffit pas.'],
   112:['Être ou avoir ?','Reliez les deux moitiés de chaque phrase.',5,50,'Avec être, décrivez la personne. Avec avoir, précisez la partie du corps.'],
   113:['Qui est décrit ?','Soulignez le mot décrit par chaque adjectif en gras.',6,50,'L’adjectif décrit la personne, les cheveux ou les yeux.'],
@@ -218,7 +227,7 @@ const quotidien:Record<number,Etape>={
 }
 const collections:Record<string,Record<number,Etape>>={...parcoursCahier,...parcoursDeterminants,descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons:prepositionsSaisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins,voisinage:buanderie,animaux,vieClasse:classe,'a1-l07':planning,campus,materiel,devoirs,inscription,
   tempsJournee,rituels,'a1-l08':toilette,troisRepas,quotidien}
-const archives:Record<string,Record<number,Etape>>={descriptionLieu:prepositionsLieu,saisons}
+const archives:Record<string,Record<number,Etape>>={descriptionLieu:prepositionsLieu,portrait:anciensPortraits,saisons}
 export function anciensAteliers(unit:string){ return archives[unit] }
 export const quantites = new Map(Object.values({...collections,...rencontres}).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))

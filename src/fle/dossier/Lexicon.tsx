@@ -2,7 +2,7 @@ import { definition, describe } from '../entrainement/lexique'
 import { libelleMot } from '../vocabulaire/articles'
 import { CarteSuisse } from '../vocabulaire/CarteSuisse'
 import { GroupQr } from '../vocabulaire/AudioGroupe'
-import { definitionsPerPage, wordsPerPage, type Face, type Word } from './parcours'
+import { definitionsPerPage, lexiconSize, type Face, type Word } from './parcours'
 import { lexiconOrder, ordered } from './worksheet'
 import { babyPortrait, familyPicture, FamilyPicture } from './FamilyPictures'
 import { FamilyTree, FamilyRoles } from './FamilyTree'
@@ -14,7 +14,7 @@ export function Lexicon({face,words,lexiconHeading}:{face:Face; words:Word[]; le
   if (face.familyRoles) return <FamilyRoles extended={unit==='parente'} heading={lexiconHeading} baby={babyPortrait(words)}/>
   const recorded = words.filter(w => w.audio).length
   const {draw} = options
-  const size = options.view==='explanation' && !options.step ? definitionsPerPage : wordsPerPage
+  const size = options.view==='explanation' && !options.step ? definitionsPerPage : lexiconSize(unit)
   const list = words.slice(index * size, (index + 1) * size)
   if(unit==='heureInvitation' && options.view!=='explanation' && list.every(c=>c.definition)) return <>
     <div className="fd-lexicon-title">{lexiconHeading}</div>
@@ -44,7 +44,7 @@ export function Lexicon({face,words,lexiconHeading}:{face:Face; words:Word[]; le
       {lexiconHeading}
       <p><b>Apprenez</b> les mots.{index === 0 && recorded > 0 && recorded < words.length &&
         <small> · Audio pour {recorded} mots sur {words.length}</small>}</p>
-      {index === 0 && <GroupQr unit={unit} words={lexiconOrder(words,options)}/>}
+      {index === 0 && <GroupQr unit={unit} words={lexiconOrder(words,options,unit)}/>}
     </div>
     <WordCards unit={unit} list={list} words={words} draw={draw}/>
   </>

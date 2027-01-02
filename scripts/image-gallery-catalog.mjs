@@ -141,6 +141,16 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
       types: ['Compréhension écrite', 'Production écrite'],
     })
   }
+  for (const [file, label] of Object.entries({
+    grand:'grand / grande', petit:'petit / petite', gros:'gros / grosse', mince:'mince', fort:'fort / forte', faible:'faible',
+    corpulent:'corpulent / corpulente', svelte:'svelte', jeune:'jeune', vieux:'vieux / vieille',
+    beau:'beau / belle', laid:'laid / laide', joli:'joli / jolie', moche:'moche', elegant:'élégant / élégante', neglige:'négligé / négligée',
+    longs:'cheveux longs', courts:'cheveux courts', clairs:'œil clair, yeux clairs', fonces:'œil foncé, yeux foncés',
+    lisses:'cheveux lisses', boucles:'cheveux bouclés', odette:'Odette', nolan:'Nolan',
+  })) add('/lib/images/grammaire/fle/physique/' + file + '.webp', {
+    labels: [label], types: ['Vocabulaire'], themes: ['Grammaire', 'FLE A1', 'La description physique'],
+    keywords: ['Portrait', 'Adjectifs', label],
+  })
   for (const [source, drawing] of Object.entries(read(root, 'src/fle/vocabulaire/dessins.json', {}))) {
     if (!drawing.startsWith('vocabulaire/')) continue
     const word = source.split('/').pop().replaceAll('-', ' ')

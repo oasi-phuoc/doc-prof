@@ -36,7 +36,7 @@ import { GrammarTheory, LessonObjectives } from './LessonSections'
 import { Lexicon } from './Lexicon'
 import { GreetingSheet, Salutations } from '../Salutations'
 import { VocabulaireA1 } from '../entrainement/VocabulaireA1'
-import { definitionsPerPage, chapter, parts, vocabulary, wordsPerPage, type Face } from './parcours'
+import { definitionsPerPage, chapter, parts, vocabulary, lexiconSize, type Face } from './parcours'
 import { WordCards, SelectedPractice } from './WordCards'
 import { ordered } from './worksheet'
 import { rolePlay, PlaySituation, RoleCards } from './RoleCards'
@@ -147,7 +147,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
     return frame(<GreetingSheet face={face} words={words} lexiconHeading={lexiconHeading}/>)
   }
   if (face.session && options.training && first) return <TrainingPage exerciseNumbers={exerciseNumbers} face={face} correction={correction} chapter={first} words={words}/>
-  const size = options.view==='explanation' && !options.step ? definitionsPerPage : wordsPerPage
+  const size = options.view==='explanation' && !options.step ? definitionsPerPage : lexiconSize(unit)
   const list = words.slice(index * size, (index + 1) * size)
   const recap = words.map(w => libelleMot(w.word)).join('　·　')
   const goal = first?.goal ?? lesson.goal

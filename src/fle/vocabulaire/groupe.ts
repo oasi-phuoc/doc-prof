@@ -3,7 +3,7 @@ import { months, timeThemes } from './temps'
 import { localDocuments, localMissions } from '../voix-provisoires'
 import titles from '../dossier/titres-ecoutes.json'
 import banks from '../dossier/banques.json'
-import { appearance, extraAppearance, previousAppearance, character, extraCharacter, positions } from './description'
+import { appearance, previousAppearance, character, extraCharacter, positions } from './description'
 import { annonce, annoncesVocabulaire, blocsCO, consignesCO } from './annonces'
 import { greetingUnit, greetingWords } from '../salutations'
 import { audioMot, libelleAudio } from './voix'
@@ -32,11 +32,14 @@ addWords('descriptionLieu',positions,{
   'au-dessous de':'G', devant:'H', derrière:'I', entre:'J', 'à côté de':'K',
   'en haut':'L', 'en bas':'M', ici:'N', 'là-bas':'O',
 })
-addWords('portrait',[...appearance,...extraAppearance,{word:'gros'},{word:'élégant'}],{
+// Les anciens mots (dont les couleurs) restent lisibles sur les fiches déjà imprimées.
+const portraitCodes:Record<string,string>={
+  faible:'s',corpulent:'t',svelte:'u',vieux:'v',beau:'w',laid:'x',joli:'y',moche:'z',négligé:'0',lisses:'1',
   musclé:'k',verts:'l',raides:'m',ondulés:'n',gris:'o',clairs:'p',foncés:'q',chauve:'r',
   gros:'V',âgé:'W',courts:'X',longs:'Y',blonds:'Z',bruns:'a',
   bouclés:'b',frisés:'c',fort:'d',élégant:'e',châtains:'f',noirs:'g',blancs:'h',bleus:'i',sportif:'j',
-})
+}
+addWords('portrait',Object.keys(portraitCodes).map(word=>appearance.find(c=>c.word===word)??{word}),portraitCodes)
 addWords('portrait',previousAppearance,{
   mince:'P', 'les cheveux courts':'Q', 'les cheveux longs':'R', 'les cheveux bouclés':'S',
   'les cheveux frisés':'T', roux:'U',
