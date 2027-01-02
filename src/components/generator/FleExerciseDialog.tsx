@@ -10,7 +10,7 @@ import { normalizeSearch as normalize } from './worksheet-selection'
 
 import { oralLabels } from '@/fle/co/media'
 
-const skills = ['CO','CO2','CE','PO','PO2','PE','PE2'] as const
+const skills = ['CO','CO2','CE','PO','PO2','PE','PE2','PE3'] as const
 
 const supplements='Exercices complémentaires'
 function groupItems(items:FleOption[],complements:FleOption[]) {
@@ -61,7 +61,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
   const labels={...parts,...writingLabels,PE:banks.PE2.length?writingLabels.PE:parts.PE,...oralLabels,...speakingLabels,PO:banks.PO2.length?speakingLabels.PO:parts.PO}
   const defaultCounts = {
     CO:Math.min(1,banks.CO.length), CO2:Math.min(1,banks.CO2.length), CE:Math.min(1,banks.CE.length),
-    PO:Math.min(1,banks.PO.length), PO2:Math.min(1,banks.PO2.length), PE:Math.min(1,banks.PE.length), PE2:Math.min(1,banks.PE2.length),
+    PO:Math.min(1,banks.PO.length), PO2:Math.min(1,banks.PO2.length), PE:Math.min(1,banks.PE.length), PE2:Math.min(1,banks.PE2.length), PE3:Math.min(1,banks.PE3.length),
   }
   const [counts,setCounts] = useState(defaultCounts)
   const [search,setSearch] = useState('')
@@ -82,7 +82,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
         if (pick.id===current.id && current.skill!=='CO' && pick.scenario===block.fleDossier?.scenario) return -1
         return recorded.includes(pick.scenario) ? recorded.indexOf(pick.scenario) : recorded.length
       }
-      const ordered = skills.map(skill=>skill==='PE2' || skill==='PE' && banks.PE2.length ? banks[skill] : banks[skill].slice().sort((a,b)=>rank(a)-rank(b)))
+      const ordered = skills.map(skill=>skill.startsWith('PE') && banks.PE2.length ? banks[skill] : banks[skill].slice().sort((a,b)=>rank(a)-rank(b)))
       for (let i=0;i<Math.max(...Object.values(counts));i++) {
         skills.forEach((skill,index)=>{
           if (i>=counts[skill] || !ordered[index][i]) return
@@ -151,8 +151,8 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
         function selectCategory(value:boolean) {
           toggle(categoryItems,value)
           if (hasBanks) setCounts(value ? {
-            CO:banks.CO.length, CO2:banks.CO2.length, CE:banks.CE.length, PO:banks.PO.length, PO2:banks.PO2.length, PE:banks.PE.length, PE2:banks.PE2.length,
-          } : {CO:0,CO2:0,CE:0,PO:0,PO2:0,PE:0,PE2:0})
+            CO:banks.CO.length, CO2:banks.CO2.length, CE:banks.CE.length, PO:banks.PO.length, PO2:banks.PO2.length, PE:banks.PE.length, PE2:banks.PE2.length, PE3:banks.PE3.length,
+          } : {CO:0,CO2:0,CE:0,PO:0,PO2:0,PE:0,PE2:0,PE3:0})
         }
         return <section key={category} aria-label={category}>
           <h3>{category}<span>{total}</span>
@@ -202,7 +202,7 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
         setCounts(defaultCounts)
         setSearch('')
       }}>Proposer une fiche</button>}
-      <button type="button" onClick={()=>{setChecked(new Set());setCounts({CO:0,CO2:0,CE:0,PO:0,PO2:0,PE:0,PE2:0})}}>Tout décocher</button>
+      <button type="button" onClick={()=>{setChecked(new Set());setCounts({CO:0,CO2:0,CE:0,PO:0,PO2:0,PE:0,PE2:0,PE3:0})}}>Tout décocher</button>
       <button type="button" onClick={onClose}>Annuler</button>
       <button type="button" disabled={!picks.length} onClick={()=>onGenerate(picks,block)}>Générer la fiche</button>
     </div>

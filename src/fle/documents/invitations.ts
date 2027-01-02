@@ -656,7 +656,7 @@ export const invitationTasks:Record<string,Assignment[]>={
       'Votre pavillon est le dernier. Décrivez deux détails pour le reconnaître et proposez de sortir.',
       'C’est le dernier pavillon. Il a une porte bleue et un toit rouge. Je sors te chercher ?',
     ]},
-    {genre:'sms',from:'Nina',row:[
+    {genre:'sms',from:'Nina',image:['/lib/images/vocabulaire/maison/escalier.webp','Un escalier intérieur.'],row:[
       'L’appartement sur deux étages',
       'Ton nouveau logement, c’est une maison ? Je vois un escalier sur la photo !',
       'Tu habites vraiment dans un appartement sur deux étages ? Tu dors en haut ou en bas ?',

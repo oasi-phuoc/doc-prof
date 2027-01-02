@@ -15,7 +15,7 @@ import { originRange } from '../grammaire/origine'
 import { etreRange } from '../grammaire/etre'
 import { splitVocabularyBlock } from '../entrainement/blocs'
 import { progression } from '../entrainement/progression'
-import { writingIndices } from '../documents'
+import { writingIndices, writingType } from '../documents'
 import { writingVersion } from '../ecrits'
 import { grammarVersion } from '../grammaire/banks'
 import { scenarioCount } from '../scenarios/count'
@@ -332,9 +332,10 @@ export function redrawDossier(options: Options, seed: number, trackCount: number
   const single = options.training?.subject!=='vocabulaire' && !options.step && target?.startsWith('fle:') ? target.slice(4) : undefined
   if(options.possessive || options.treeReading || options.clockReading) return {...options,draw:(options.draw??0)+1,draws:undefined}
   if(options.part==='PE' && options.writingMode && unit) {
-    const choices=writingIndices(unit,options.writingMode).filter(i=>i!==options.scenario)
+    const writingMode=writingType(unit,options.scenario ?? 0) ?? options.writingMode
+    const choices=writingIndices(unit,writingMode).filter(i=>i!==options.scenario)
     if (!choices.length) return options
-    return {...options,scenario:choices[Math.abs(seed)%choices.length],practice:undefined,practiceQuantity:undefined}
+    return {...options,writingMode,scenario:choices[Math.abs(seed)%choices.length],practice:undefined,practiceQuantity:undefined}
   }
   if(options.coMode==='document'){
     const available=listeningOrder(unit,options.track ?? 0)

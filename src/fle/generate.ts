@@ -110,17 +110,19 @@ export function generateFle(page: PageConfig, seed: number): {
   }
   const settings = page.fleDossier
   const b1 = activity?.lesson === 'B1' && lessonB1(activity.topic)
-  if (b1 && settings && (settings.part === 'PO' ||
+  const writtenLibrary = activity?.topic==='fle-b1-communication' && settings?.part==='PE'
+  if ((b1 || writtenLibrary) && settings && (settings.part === 'PO' ||
       settings.scenario != null && (settings.part === 'CE' || settings.part === 'PE'))) {
+    const title=b1 ? b1.title : 'Production écrite'
     const steps = withRoleCards([{part:settings.part, index:0, count:1}])
     const items = steps.map<MathItem>(step => ({
-      layout:'theory', answer:'', noPoints:true, prompt:b1.title,
+      layout:'theory', answer:'', noPoints:true, prompt:title,
       flePage:{typeId:activity.id, variant:seed, dossier:{
         ...step, unit:activity.topic, options:settings.draws
           ? {...settings, draw:settings.draws[stepId(step)] ?? settings.draw} : settings,
       }},
     }))
-    return {title:b1.title, instruction:'', items}
+    return {title, instruction:'', items}
   }
   if (activity?.kind==='b1' && activity.part==='genre-nombre') {
     const draw=settings?.draw??Math.abs(seed)

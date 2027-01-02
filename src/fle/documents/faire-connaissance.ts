@@ -114,11 +114,11 @@ export const introductions:Record<string,Assignment[]>={
     ]},
     {genre:'sms',from:'Inès',row:[
       'Le bon profil',
-      'Sur la photo de groupe, c’est toi avec le vélo ou la guitare ?',
-      'Sur la photo, c’est toi avec le vélo ou la guitare ? Et la personne à côté de toi, c’est qui ?',
-      'Répondez à Inès. Indiquez où vous êtes sur la photo et donnez le prénom de l’autre personne.',
+      'Hier au parc, c’était toi avec le vélo ou avec la guitare ?',
+      'Tu étais au parc hier ? Qui avait le vélo ? Et qui jouait de la guitare ?',
+      'Dites à Inès qui avait le vélo. Donnez le prénom de la personne qui jouait de la guitare.',
       'Moi, je suis avec le vélo. Avec la guitare, c’est Kim.',
-      'Choisissez votre place sur la photo. Présentez l’autre personne à Inès avec son prénom, son âge et son lien avec vous.',
+      'Dites ce que vous aviez au parc. Présentez l’autre personne à Inès avec son prénom, son âge et son lien avec vous.',
       'C’est moi avec le vélo ! À côté, c’est ma copine Kim. Elle a 21 ans et elle joue de la guitare.',
     ]},
     {genre:'sms',from:'Rachid',row:[

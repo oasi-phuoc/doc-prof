@@ -9,7 +9,7 @@ const first = fleTypes.find(t => t.topic === topic)
 const block = {topic, exerciseType:first.id}
 const menu = fleMenu(first, block)
 assert.deepEqual([...menu.units.keys()].slice(0, 2), ["salutations", "identite"])
-assert.deepEqual(menu.items.filter(item => item.category === 'Communication').map(item=>item.id), ['CO','CO2','CE','PO','PO2','PE','PE2'])
+assert.deepEqual(menu.items.filter(item => item.category === 'Communication').map(item=>item.id), ['CO','CO2','CE','PO','PO2','PE','PE2','PE3'])
 assert.ok(menu.items.some(item=>item.guide))
 assert.ok(menu.items.some(item=>item.id==='objectifs'))
 const identity = fleTypes.find(t => t.topic === topic && unitFor(t) === "identite")

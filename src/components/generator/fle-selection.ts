@@ -37,7 +37,7 @@ export function selectFleOption(domain:Domain, block:ExerciseBlock, item:FleOpti
     ...(initial.scenario != null && {scenario:initial.poMode==='scenes' ? (before?.poMode ? before.scenario ?? 0 : 0) :
       initial.part === 'CO' ? before?.track ?? 0 :
       initial.writingMode && (before?.writingMode!==initial.writingMode || before.scenario==null)
-        ? firstWriting(item.writingUnit ?? item.type.topic) + Number(initial.writingMode==='reply') :
+        ? writingIndices(item.writingUnit ?? item.type.topic,initial.writingMode)[0] :
       (before?.scenario ?? before?.track ?? 0) % scenarioCount(unit ? unitFor(unit) || unit.topic : item.type.topic, initial.part)}),
     ...(initial.training && {training:{...initial.training,
       ...(before?.training?.subject===initial.training.subject && before.training.ids?.includes(initial.training.ids![0]) &&
@@ -206,7 +206,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     if (patch.fleDossier?.coMode==='document') patch.fleDossier.track=track ?? patch.fleDossier.track ?? 0
     if (patch.fleDossier && scenario != null) {
       patch.fleDossier = {...patch.fleDossier,scenario,
-        ...(patch.fleDossier.writingMode && {writingMode:writingType(menu.unit,scenario)}),
+        ...(patch.fleDossier.writingMode && {writingMode:writingType(menu.unit || menu.topic,scenario)}),
         advanced:advanced ?? patch.fleDossier.advanced,track:track ?? patch.fleDossier.track}
     }
     const config:PageConfig = {
@@ -268,16 +268,16 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
 
 export type FlePick = {id:string, syllableColumns?:1|2, quantity?:number, secondQuantity?:number, textIndex?:number|null, proposals?:'colors'|'plain'|'none', reconstruction?:'puzzle'|'slashes', format?:typeof formats[number], aid?:boolean, key?:string, track?:number, advanced?:boolean, scenario?:number}
 
-// Les deux compteurs partagent la banque PE. Les numéros des sujets restent absolus.
+// Les trois compteurs partagent la banque PE. Les numéros des sujets restent absolus.
 export function writingPicks(menu:FleMenu,block:ExerciseBlock) {
-  if (!menu.items.some(o=>o.id==='PE2')) return {PE:comprehensionPicks(menu,block,'PE'),PE2:[] as FlePick[]}
+  if (!menu.items.some(o=>o.id==='PE2')) return {PE:comprehensionPicks(menu,block,'PE'),PE2:[] as FlePick[],PE3:[] as FlePick[]}
   const current=block.fleDossier?.part==='PE' ? block.fleDossier.scenario : undefined
-  function group(id:'PE'|'PE2') {
-    const ids=writingIndices(menu.unit,id==='PE' ? 'prompt' : 'reply')
+  function group(id:'PE'|'PE2'|'PE3') {
+    const ids=writingIndices(menu.unit || menu.topic,menu.items.find(i=>i.id===id)!.options!.writingMode)
     if (current!=null && ids.includes(current)) ids.unshift(...ids.splice(ids.indexOf(current),1))
     return ids.map(scenario=>({id,scenario}))
   }
-  return {PE:group('PE'),PE2:group('PE2')}
+  return {PE:group('PE'),PE2:group('PE2'),PE3:group('PE3')}
 }
 
 // Commencer par le support affiché et ne jamais réutiliser une piste dans la fiche.
@@ -291,7 +291,7 @@ export function comprehensionPicks(menu:FleMenu, block:ExerciseBlock, skill:NonN
     const start=block.fleDossier?.poMode ? block.fleDossier.scenario ?? 0 : 0
     return Array.from({length:total},(_,i)=>({id:'PO2',scenario:(start+i)%total}))
   }
-  const choices = menu.items.filter(o=>o.skill === skill && o.id!=='CO2' && o.id!=='PO2' && o.id!=='PE2')
+  const choices = menu.items.filter(o=>o.skill === skill && o.id!=='CO2' && o.id!=='PO2' && o.id!=='PE2' && o.id!=='PE3')
     .sort((a,b)=>Number(b === menu.current)-Number(a === menu.current) || Number(!!b.options)-Number(!!a.options))
   function add(pick:FlePick, keys:string[]) {
     if (keys.some(key=>seen.has(key))) return

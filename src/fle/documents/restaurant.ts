@@ -164,14 +164,14 @@ export const restaurantTasks: Record<string, Assignment[]> = {
       'Vous avez 8 francs et vous ne mangez pas de viande. Proposez un lieu et un plat. Demandez à Amine de vérifier les ingrédients.',
       'Au café ! J’ai 8 francs pour la salade de riz. Tu peux vérifier qu’il n’y a pas de viande dedans ?',
     ]},
-    {genre:'sms',from:'Lina',row:[
+    {genre:'sms',from:'Lina',image:['/lib/images/vocabulaire/aliments/pizza.webp','Une pizza à la tomate, au fromage et au basilic.'],row:[
       'Le plat de la photo',
       'Ta photo me donne faim ! C’est quoi, ton plat ? Il y a de la viande ?',
-      'Sur ta photo, je vois des tomates et un truc blanc. C’est du poisson ? Je voudrais commander le même plat, mais je ne mange pas de poisson. Tu as demandé quoi ?',
-      'Décrivez votre salade de tomates et confirmez qu’elle est sans viande.',
-      'C’est une salade de tomates au fromage de chèvre. Il n’y a pas de viande !',
-      'Rassurez Lina, nommez l’ingrédient blanc et donnez-lui la phrase à dire au serveur.',
-      'Pas de poisson, c’est du fromage de chèvre ! Dis au serveur « Je voudrais une salade de tomates au chèvre, s’il vous plaît. »',
+      'Ta pizza a l’air bonne ! Je vois des tomates et du fromage. C’est quoi, les feuilles vertes ? Je voudrais commander la même chose.',
+      'Nommez votre plat. Dites à Lina s’il contient de la viande.',
+      'C’est une pizza à la tomate et au fromage. Il n’y a pas de viande !',
+      'Nommez les feuilles vertes. Dites à Lina comment commander cette pizza.',
+      'C’est du basilic. Tu peux dire au serveur « Je voudrais une pizza Margherita au basilic, s’il vous plaît. »',
     ]},
     {genre:'sms',from:'Chloé',row:[
       'Le menu des enfants',

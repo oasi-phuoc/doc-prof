@@ -7,7 +7,7 @@ const {subthemes} = get('fle/dossier/debut')
 const {unitFor,wordBank} = get('fle/dossier/parcours')
 const {supports} = get('fle/co/banque')
 const {listeningOrder,documentsFor} = get('fle/co/media')
-const {writtenChoices,writingType} = get('fle/documents')
+const {writtenChoices,writingIndices,writingType} = get('fle/documents')
 const shortLists = {portrait:22,dateInvitation:13,mois:12,saisons:12,heureInvitation:12}
 const {programme} = get('fle/b1/programme')
 const {writingBank} = get('fle/ecriture/bank')
@@ -708,7 +708,7 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
         assert.ok(!tasks.has(instruction) && !answers.has(answer),note)
         tasks.add(instruction)
         answers.add(answer)
-        const plain=writingType(unit,i)==='prompt'
+        const plain=writingIndices(unit,'prompt').includes(i)
         if (plain) {
           assert.equal(student.replace(/<[^>]*>/g,''),'Production écrite'+(advanced ? plus : easy)+' '+instruction,note)
           assert.doesNotMatch(student,/<img|fd-note|fd-document-heading/u,note)
@@ -733,11 +733,11 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
     const lastIndex=bank.length-1
     const last = generate([{...picks[lastIndex],advanced:true}])[0]
     assert.equal(comprehensionPicks(menu,last,'PE')[0].scenario,lastIndex)
-    const reply=writingType(unit,lastIndex)==='reply'
-    assert.equal(last.fleDossier.writingMode,reply?'reply':'prompt',unit)
+    const reply=writingType(unit,lastIndex)==='sms'
+    assert.equal(last.fleDossier.writingMode,reply?'sms':'prompt',unit)
     const other = menu.items.find(i=>i.id===(reply?'PE':'PE2'))
     const switched = selectFleOption(block.domain,last,other).fleDossier
-    assert.equal(writingType(unit,switched.scenario),reply?'prompt':'reply',unit)
+    assert.equal(writingType(unit,switched.scenario),reply?'prompt':'sms',unit)
     for (const skill of ['CE','PO','PE']) {
       const item = menu.items.find(i=>i.id===(skill==='PE' && reply ? 'PE2' : skill))
       const next = selectFleOption(block.domain,last,item).fleDossier
@@ -745,7 +745,7 @@ test('Productions écrites A1 · situations distinctes, corrigés et changement 
       assert.equal(next.scenario,lastIndex%total,unit+' '+skill)
     }
     const first = generate([picks[0]])[0].fleDossier
-    const variants=writtenChoices(unit,'PE').map((_,i)=>i).filter(i=>i!==0 && writingType(unit,i)===first.writingMode)
+    const variants=writingIndices(unit,first.writingMode).filter(i=>i!==0)
     const draws = variants.map((_,seed)=>redrawDossier(first,seed,0,undefined,unit).scenario)
     assert.deepEqual(new Set(draws),new Set(variants),unit)
   }

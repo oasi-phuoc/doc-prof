@@ -692,14 +692,14 @@ export const volunteerReplies: Record<string, Assignment[]> = {
       'Proposez une demande d’aide aux membres du club et précisez de quel véhicule ils ont besoin.',
       'Écris dans le groupe du club ! Demande si quelqu’un peut prêter un camion pour le piano.',
     ]},
-    {genre:'sms',from:'Nina',row:[
+    {genre:'sms',from:'Nina',image:['/lib/images/vocabulaire/maison/table.webp','Une petite table en bois avec un pied en métal.'],row:[
       'Une image à publier',
       'Je publie cette photo de la table à donner ?',
-      'Ton fils est sur la photo de la table. Tu es d’accord pour la mettre dans le groupe du quartier ?',
+      'Je publie cette photo de ta table dans le groupe du quartier ? On voit bien le plateau, tu trouves ?',
       'Acceptez et indiquez ce qu’il faut ajouter sous la photo.',
       'Oui, précise sous la photo que la table est gratuite !',
-      'Refusez cette photo et proposez d’en prendre une autre qui montre un détail utile du meuble.',
-      'Je préfère une photo sans mon fils. Je vais en prendre une autre avec la table ouverte pour montrer sa taille.',
+      'Demandez une deuxième photo et expliquez quel détail du meuble elle doit montrer.',
+      'Attends un peu. Je vais prendre une photo du dessus pour montrer la petite rayure sur le bois.',
     ]},
     {genre:'sms',from:'Ziad',row:[
       'Une caisse de livres refusée',

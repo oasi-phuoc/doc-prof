@@ -76,7 +76,7 @@
 }
 .fle-scenario[data-step="PE"] .fd-mail-fields b::after { content:" :"; }
 
-/* Les deux productions autonomes gardent le corps de texte du cours. */
+/* Les productions écrites gardent le corps de texte du cours. */
 .is-fle-page .fle-sheet-content .fle-scenario[data-writing="compact"] {
   --fle-body:14pt;
   line-height:1.35;
@@ -87,3 +87,17 @@
   line-height:1.3;
 }
 .fle-scenario[data-writing="compact"] .fd-document + section { margin-top:3mm; }
+
+.fle-scenario[data-prompt] > section:first-of-type {
+  border: .45mm solid var(--fle-ink, #594097);
+  border-radius: 2mm;
+  background: var(--fd-soft, #f7f4ff);
+  padding: 4mm;
+  margin-bottom: 3mm;
+  break-inside: avoid;
+  print-color-adjust: exact;
+}
+.is-fle-page .fle-sheet-content .fle-scenario[data-prompt] > section:first-of-type .fle-instruction {
+  margin: 0;
+  padding: 0;
+}

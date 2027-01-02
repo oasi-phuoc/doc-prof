@@ -140,11 +140,11 @@ export const clothingTasks: Record<string, Assignment[]> = {
     {genre:'sms',from:'Omar',row:[
       'Une photo pour choisir',
       'Tu préfères le pull avec le col rond ou celui avec le grand col ?',
-      'Je t’ai envoyé deux photos. Le pull à col rond est doux et le grand col me gratte. Sur la photo, le grand col est plus joli. Tu ferais quoi ?',
+      'Le pull à col rond est doux et le grand col me gratte. Mais je trouve le grand col plus joli. Tu ferais quoi ?',
       'Choisissez un des deux pulls et donnez une raison.',
       'J’aime bien le col rond. On voit mieux ta chemise avec ce pull !',
-      'Donnez votre avis sur les photos puis conseillez le pull le plus agréable à porter.',
-      'Le grand col est joli sur la photo, c’est vrai ! Mais prends le col rond. Il est doux et il ne te gratte pas.',
+      'Donnez votre avis sur les deux pulls. Conseillez le plus confortable.',
+      'Le grand col est joli, c’est vrai ! Mais prends le col rond. Il est doux et il ne te gratte pas.',
     ]},
     {genre:'sms',from:'Gabriela',row:[
       'Le temps d’essayer',

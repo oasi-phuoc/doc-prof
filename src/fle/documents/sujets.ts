@@ -17,5 +17,7 @@ export function dedicatedReplies(unit:string):readonly Assignment[] {
 }
 
 export function illustratedTasks(unit:string):readonly Assignment[] {
+  if (unit==='fle-b1-communication') return Object.keys(initiatives)
+    .filter(id=>id.startsWith('fle-b1-l')).sort().flatMap(id=>[...dedicatedReplies(id),...initiatives[id]!])
   return initiatives[unit] ?? []
 }

@@ -274,7 +274,7 @@ export const familyTasks: Record<string, Assignment[]> = {
       'Précisez le nombre d’années de mariage de vos parents et donnez un texte avec leurs prénoms et le nom de la fête.',
       'Bonjour, mes parents fêtent leurs 25 ans de mariage. Merci d’écrire « Bienvenue aux noces d’argent de Dan et Rosa » à l’entrée. Alice.',
     ]},
-    {genre:'sms',from:'Luc',row:[
+    {genre:'sms',from:'Luc',image:['/lib/images/vocabulaire/accessoires/bague.webp','Une bague dorée avec une pierre.'],row:[
       'La nouvelle bague',
       'J’ai vu ta bague sur la photo ! Tu es mariée maintenant ?',
       'Cette bague sur la photo, c’est une alliance ? Vous avez fait le mariage sans nous ?',

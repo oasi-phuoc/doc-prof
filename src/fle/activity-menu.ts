@@ -1,3 +1,4 @@
+import { writingType } from './documents'
 import { parcoursA2 } from './grammaire/a2/parcours'
 import { complementA1 } from './grammaire/a1/complements'
 import { complementsRencontres, leconsFamille } from './grammaire/a1/rencontres/menu'
@@ -43,7 +44,8 @@ const pages = 'Pages de vocabulaire'
 const skills = 'Les quatre compétences'
 export const writingLabels = {
   PE:'Production écrite I · Consigne seule',
-  PE2:'Production écrite II · Répondre à un message',
+  PE2:'Production écrite II · WhatsApp',
+  PE3:'Production écrite III · E-mail',
 }
 export const speakingLabels = {
   PO:'Production orale I',
@@ -348,7 +350,10 @@ function activeChoice(items:FleOption[], block:ExerciseBlock) {
   if (d?.treeReading) return items.find(item=>item.options?.treeReading===d.treeReading)
   if (d?.context) return items.find(item=>item.options?.context===d.context)
   if (d?.part==='CO' && d.coMode) return items.find(item=>item.options?.coMode===d.coMode)
-  if (d?.part==='PE' && d.writingMode==='reply') return items.find(item=>item.id==='PE2')
+  if (d?.part==='PE' && d.writingMode) {
+    const mode=writingType(items.find(i=>i.id==='PE')?.writingUnit ?? block.topic,d.scenario ?? 0)
+    return items.find(item=>item.options?.writingMode===mode)
+  }
   if (d?.part==='PO' && d.poMode==='scenes') return items.find(item=>item.id==='PO2')
   if (d?.step?.notion && d.part==='theorie' && items.some(i=>i.options?.step?.notion===d.step?.notion))
     return items.find(i=>i.options?.step?.notion===d.step?.notion)
@@ -400,14 +405,15 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
       options:id==='CO' ? {part:'CO',coMode:'document',track:initialListeningTrack(unit || topic)} : {part:'CO',coMode:'scenes',sceneRevision:sceneRevisionFor(unit || topic)},
     }))
     original.splice(position<0 ? original.length : position,0,...oral)
-    const writing=original.findIndex(item=>item.id==='PE')
-    if (writing>=0 && activity.lesson!=='B1') {
+    const writing=original.findIndex(item=>item.id==='PE' || topic==='fle-b1-communication' && item.skill==='PE')
+    if (writing>=0) {
       const item=original[writing]
-      item.writingUnit=unit
-      item.label=writingLabels.PE
-      item.options={...item.options,part:'PE',writingMode:'prompt'}
-      original.splice(writing+1,0,{...item,id:'PE2',label:writingLabels.PE2,
-        options:{...item.options,writingMode:'reply'}})
+      const formats={PE:'prompt',PE2:'sms',PE3:'email'} as const
+      const entries=(Object.keys(formats) as (keyof typeof formats)[]).map<FleOption>(id=>({
+        ...item,id,writingUnit:unit || topic,label:writingLabels[id],
+        options:{...item.options,part:'PE',scenario:0,writingMode:formats[id]},
+      }))
+      original.splice(writing,1,...entries)
     }
     const speaking=original.findIndex(item=>item.id==='PO')
     if (speaking>=0 && activity.lesson!=='B1' && activity.lesson.level==='A1') {

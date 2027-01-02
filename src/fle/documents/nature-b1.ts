@@ -110,10 +110,10 @@ export const environmentB1: Record<string, Assignment[]> = {
       'Les bottes sont restées dans le local fermé jusqu’à 8 h. Reconnaissez votre oubli et trouvez une solution pour la sortie.',
       'J’ai oublié tes bottes au local, je suis désolé ! Il n’ouvre qu’à 8 h. On fait la même pointure, je peux te prêter les miennes et te les apporter ce soir.',
     ]},
-    {genre:'sms',from:'Dina',row:[
+    {genre:'sms',from:'Dina',image:['/lib/images/vocabulaire/legumes/tomate.webp','Une tomate bien rouge.'],row:[
       'La première tomate',
-      'Les tomates qu’on a plantées ensemble ont enfin changé de couleur ?',
-      'J’aimerais faire une grande salade pour ce soir avec nos tomates. Sur la photo, j’en vois plein, elles sont toutes mûres ?',
+      'Quelle belle tomate ! Nos plants ont donné beaucoup de fruits ? On les goûte quand ?',
+      'J’aimerais faire une grande salade pour ce soir. Cette tomate est bien rouge. Les autres sont mûres aussi ?',
       'Annoncez le premier changement au potager et proposez à Dina de venir en profiter.',
       'Oui, la première tomate est toute rouge ! Je suis ravi qu’on ait réussi à faire pousser quelque chose sur ce petit balcon. Tu viens la goûter avec moi ?',
       'Expliquez ce que la photo ne montre pas et adaptez le repas aux tomates disponibles.',

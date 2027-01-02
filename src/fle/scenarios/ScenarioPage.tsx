@@ -2,7 +2,7 @@ import { ReadingClock } from '@/components/ReadingClock'
 import { writingImage } from '../ecriture/a1/illustrations'
 import { monthImages } from '../ecriture/a1/mois'
 import { Document } from '../documents/Document'
-import { extraReading, extraWriting, labels, originalLayout } from '../documents'
+import { extraReading, extraWriting, labels, originalLayout, writingIndices } from '../documents'
 import { greetingArt } from '../salutations-texts'
 import { imperativeVerbs } from '@/lib/activity-wording'
 import { renderActivityWords } from '@/components/sheet-copy'
@@ -50,7 +50,7 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
   const task=part==='PE' ? extraWriting(unit,index) : undefined
   const focus=readingFocus[unit]?.[index]
   const document = part === 'CE' ? readingBank(unit)?.[index] : undefined
-  const writing = part === 'PE' && (task || options.writingRevision || options.practice || focus) ? writtenPractice(face).select(options.practice)[0] : undefined
+  const writing = part === 'PE' && (task || options.writingMode || options.writingRevision || options.practice || focus) ? writtenPractice(face).select(options.practice)[0] : undefined
   const source = document ?? writing
   // Certaines PE ont un support indépendant de la lecture du même numéro.
   const linked = writing && readingBank(unit)?.[index]?.[0] === writing[0]
@@ -62,15 +62,15 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
   const title = other?.title ?? source?.[0] ?? scene!.title
   const content = other?.source.support.texte ?? source?.[advanced ? 2 : 1] ?? scene!.content
   const layout=other ?? task ?? (part==='CE' ? originalLayout(title,content) : {genre:'situation' as const})
-  const promptOnly=options.writingMode==='prompt' && writing && !task?.format
-  const reply=options.writingMode==='reply' && (task?.genre==='mail' || task?.genre==='sms')
+  const promptOnly=options.writingMode && writing && !task?.format && layout.genre==='situation' && writingIndices(unit,'prompt').includes(index)
+  const reply=options.writingMode && (task?.genre==='mail' || task?.genre==='sms')
   const clock=writing?.[7] && <img className="fd-writing-clock"
     src={`/lib/images/grammaire/fle/supports/horloge-${writing[7]}.webp`}
     alt="Lisez la petite aiguille bleue pour les heures et la grande aiguille orange pour les minutes."/>
   const attachment=task?.genre==='sms' && task.image
     ? <img className="fd-attached-photo" src={task.image[0]} alt={task.image[1]}/> : clock
   if ((task?.format || promptOnly || reply) && writing) {
-    return <article className="fle-activity fle-dossier fle-scenario" data-step="PE" data-unit={unit} data-scenario={index} data-document={layout.genre} data-writing="compact" lang="fr">
+    return <article className="fle-activity fle-dossier fle-scenario" data-step="PE" data-unit={unit} data-scenario={index} data-document={layout.genre} data-writing="compact" data-prompt={layout.genre==='situation' || undefined} lang="fr">
       <header><b>{parts.PE}</b>{correction && <span>Corrigé</span>}</header>
       {(task?.format==='email' || reply) && <Document layout={layout} title={title} text={content} attachment={attachment}>{content}</Document>}
       <Writing context={promptOnly ? content : undefined} task={writing[advanced ? 5 : 3]}

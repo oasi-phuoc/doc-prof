@@ -301,14 +301,14 @@ export const timeTasks:Record<string,Assignment[]>={
       'Refusez le billet et proposez une date en mars pour nager ensemble.',
       'En février, je suis en voyage. On nage le 9 mars ?',
     ]},
-    {genre:'sms',from:'Omar',row:[
+    {genre:'sms',from:'Omar',image:['/lib/images/vocabulaire/nature/lac.webp','Un lac entouré de grands arbres.'],row:[
       'Les photos du lac',
       'C’était quel mois, cette photo du lac ?',
-      'J’ai deux photos du lac. Celle avec la neige et celle avec les nageurs. Tu te rappelles les mois ?',
+      'Je retrouve cette photo du lac. Tu te rappelles le mois ? On peut y retourner quand ?',
       'Choisissez un mois et décrivez un détail de la photo.',
-      'C’était en janvier. Le lac était gelé !',
-      'Indiquez un mois différent pour chaque photo et dites laquelle vous préférez.',
-      'La neige, c’était en janvier. Les nageurs, en août. Je préfère celle d’août !',
+      'C’était en juin. Les arbres étaient tout verts !',
+      'Dites quand vous avez pris la photo. Proposez un autre mois pour y retourner et expliquez pourquoi.',
+      'C’était en juin. On y retourne en août ? Il fera assez chaud pour se baigner !',
     ]},
     {genre:'sms',from:'Pia',row:[
       'Mon premier salaire',

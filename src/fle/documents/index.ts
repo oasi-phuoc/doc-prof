@@ -100,31 +100,40 @@ export function writtenChoices(unit:string,part:string):WrittenChoice[] {
     additions(unit).map(({row,genre,format})=>({title:row[0],genre,...(format && {format})})))
 }
 
-// Une consigne autonome peut intégrer son contexte. Un cadran, une photo à lire
-// ou un document reçu doivent en revanche rester visibles avec la consigne.
-type WritingMode = 'prompt' | 'reply'
+export type WritingMode = 'prompt' | 'sms' | 'email'
 const modes = new Map<string,WritingMode[]>()
-function situationType(unit:string,row:Ecrit):WritingMode {
-  if (row[7] || unit==='a1-l02' || /(?:sur (?:la|cette) photo|regardez (?:la|le|l’)|observez (?:la|le|l’)|lisez (?:la|le|l’))/iu.test(row[3]+' '+row[5])) return 'reply'
-  return 'prompt'
-}
 
+// Conserver les indices absolus, y compris ceux des anciens scénarios oraux.
 export function writingType(unit:string,index:number):WritingMode {
   let types=modes.get(unit)
   if (!types) {
-    types=writingBank(unit)?.map(row=>situationType(unit,row)) ?? scenarios(unit).map(()=>'reply' as const)
+    types=(writingBank(unit) ?? scenarios(unit)).map(()=>'prompt')
     for (const entry of additions(unit)) {
-      types.push(entry.format==='prompt' ? 'prompt' : entry.genre==='situation' ? situationType(unit,entry.row) : 'reply')
+      types.push(entry.genre==='mail' ? 'email' : entry.genre==='sms' ? 'sms' : 'prompt')
     }
     modes.set(unit,types)
   }
   return types[index]
 }
 
-export function writingIndices(unit:string,mode:WritingMode) {
-  const first=firstWriting(unit)
-  const rows=writtenChoices(unit,'PE')
-  return rows.map((_,i)=>(first+i)%rows.length).filter(i=>writingType(unit,i)===mode)
+// La création propose les sujets rédigés pour l’écrit. Les jeux oraux et les
+// anciennes fiches nécessitant un support visuel restent lisibles par leur indice.
+const available = new Map<string,number[]>()
+export function writingIndices(unit:string,mode?:WritingMode) {
+  let ids=available.get(unit)
+  if (!ids) {
+    const bank=writingBank(unit)
+    const rows=[...(bank ?? scenarios(unit).map(()=>undefined)),...additions(unit).map(t=>t.row)]
+    const first=firstWriting(unit)
+    ids=rows.map((_,i)=>(first+i)%rows.length).filter(i=>{
+      const row=rows[i]
+      if (!row) return false
+      if (writingType(unit,i)!=='prompt') return true
+      return !row[7] && !/regardez la photo|(?:lisez|observez) (?:la photo|l’image|l’horloge|l’heure sur|le cadran)|sur le cadran|(?:indiquée?|affichée?) sur l’horloge/iu.test([row[1],row[2],row[3],row[5]].join(' '))
+    })
+    available.set(unit,ids)
+  }
+  return ids.filter(i=>!mode || writingType(unit,i)===mode)
 }
 
 // Intercaler les formats dans une série sans renuméroter les supports enregistrés.
