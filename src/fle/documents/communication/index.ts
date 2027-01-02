@@ -1,5 +1,6 @@
 import type { Assignment } from '../index'
 import { a1 } from './a1'
+import { a2 } from './a2'
 
 export type Pair = {
   unit:string
@@ -10,7 +11,7 @@ export type Pair = {
 
 // Les indices sont persistés dans les fiches. Ajouter les paires dans l’ordre de publication.
 const byUnit=new Map<string,Assignment[]>()
-for (const {unit,prompt,email} of a1) {
+for (const {unit,prompt,email} of [...a1,...a2]) {
   const [title,task,model]=prompt
   const [from,subject,message,reply,example]=email
   const tasks=byUnit.get(unit) ?? []

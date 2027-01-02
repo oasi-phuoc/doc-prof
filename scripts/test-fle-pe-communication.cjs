@@ -49,3 +49,34 @@ const zoe=render({unit:'descriptionLieu',part:'PE',options:{scenario:7,writingRe
 assert.match(zoe,/Zoé/)
 assert.doesNotMatch(zoe,/Indice :/)
 console.log(units.length,'sous-thèmes et',seen.size,'productions de Communication vérifiés')
+
+// Même parcours que le bouton « Composer la fiche », y compris les salutations.
+const {subthemes}=get('dossier/debut')
+const {fleTypes}=get('catalog')
+const {unitFor}=get('dossier/parcours')
+const {defaultPage}=load(root+'/src/math/catalog')
+const {buildWorksheets}=load(root+'/src/math/generate')
+const {selectionFor,selectedFlePages,comprehensionPicks,selectFleOption}=load(root+'/src/components/generator/fle-selection')
+const {ScenarioFields}=get('scenarios/ScenarioFields')
+const topics=Object.entries(subthemes).flatMap(([topic,ids])=>ids.map(unit=>[topic,unit]))
+topics.push(['fle-a1-l01','salutations'])
+assert.deepEqual(units.sort(),topics.map(([,u])=>u).sort())
+for (const [topic,unit] of topics) {
+  const domain=topic.slice(0,6)
+  const activity=fleTypes.find(t=>t.topic===topic && unitFor(t)===unit)
+  const block={...defaultPage(domain),topic,exerciseType:activity.id}
+  const menu=selectionFor(domain,block)
+  const picks=comprehensionPicks(menu,block,'PE').slice(0,2)
+  const first=firstWriting(unit)
+  assert.deepEqual(picks.map(p=>p.scenario),[first,first+1],unit)
+  assert.equal(selectFleOption(domain,block,menu.items.find(i=>i.id==='PE')).fleDossier.scenario,first,unit)
+  const pages=selectedFlePages(domain,block,picks,()=>({}))
+  const faces=buildWorksheets(pages,37).map(s=>s.items[0].flePage.dossier)
+  assert.deepEqual(faces.map(f=>f.unit),[unit,unit],unit)
+  assert.deepEqual(faces.map(f=>f.options.scenario),[first,first+1],unit)
+  for (const [index,face] of faces.entries()) {
+    const html=renderToStaticMarkup(createElement(ScenarioFields,{options:face.options,unit,level:domain.slice(-2),update:()=>{}}))
+    assert.ok(html.includes(index?'Type 2 · Message et consigne':'Type 1 · Consigne seule'),unit)
+    assert.equal(render(face).includes('fd-mail-fields'),index===1,unit)
+  }
+}
