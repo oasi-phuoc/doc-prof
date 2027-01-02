@@ -13,7 +13,7 @@ const exercices:Record<string,number>={
   'a1-l07':8,'campus':16,'materiel':4,'devoirs':16,'inscription':4,
   'tempsJournee':8,'rituels':4,'a1-l08':7,'troisRepas':7,'quotidien':8,
   'outilsBureau':16,'a1-l09':8,'entreprise':8,'a1-l10':13,'cadeaux':13,
-  'couleurs':7,'matieres':16,'tenue':7,'a1-l11':7,
+  'couleurs':7,'matieres':16,'tenue':7,
   'boissons':7,'marche':16,'a1-l12':13,'viennoiseries':7,'patisseries':16,
   'recette':7,'monCorps':8,'monVisage':6,'a1-l13':16,'consultation':8,
   'symptomes':8,'soignants':7,'centres':7,'a1-l14':8,'medicaments':4,

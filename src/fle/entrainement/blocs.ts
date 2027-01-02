@@ -34,7 +34,7 @@ function complementary(a?:Training,b?:Training) {
 function pairedPossessives(first?:Options,second?:Options) {
   const a=first?.training,b=second?.training
   if(a?.subject==='grammaire' && b?.subject==='grammaire' && a.ids?.length===1 && b.ids?.length===1){
-    return [1106].includes(a.ids[0]) && b.ids[0]===a.ids[0]+1
+    return [1106,1126].includes(a.ids[0]) && b.ids[0]===a.ids[0]+1
   }
   return first?.possessive==='pluriel' && second?.possessive==='singulier'
 }

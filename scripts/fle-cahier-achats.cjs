@@ -20,6 +20,7 @@ for(const [unit,notion,first,capacites] of parcours) {
   const page={exerciseType:activity.id,topic:activity.topic}
   const menu=fleMenu(activity,page).items.filter(i=>i.category==='Grammaire')
   const ids=capacites.map((_,i)=>first+i)
+  const actifs=unit==='a1-l11'?Array.from({length:15},(_,i)=>1121+i):ids
   const face=options=>generateFle({...page,fleDossier:{...options,draw:33}},33).items[0].flePage.dossier
   function render(f,correction=false){
     const html=renderToStaticMarkup(createElement(Dossier,{face:f,lesson:activity.lesson,correction}))
@@ -28,14 +29,14 @@ for(const [unit,notion,first,capacites] of parcours) {
     return html
   }
   test('A1.'+chapitre+' · '+unit+' · ordre, théorie et archives',()=>{
-    assert.deepEqual(menu.map(m=>m.id),['theorie',...ids.map(id=>'grammaire-'+id)])
+    assert.deepEqual(menu.map(m=>m.id),['theorie',...actifs.map(id=>'grammaire-'+id)])
     assert.equal(menu[0].options.notion,notion)
     assert.ok(render(face(menu[0].options)).includes('data-notion="'+notion+'"'))
     for(const m of menu.slice(1))assert.equal(theoryFor(menu,m),menu[0])
     const dossier=dossierPages(page,activity.lesson,unit)
     assert.deepEqual(dossier.filter(p=>p.fleDossier.part==='theorie').map(p=>p.fleDossier.step.notion),[notion])
     const complet=dossierPages(page,activity.lesson,unit,{training:{subject:'grammaire'}})
-    assert.deepEqual(complet.map(p=>p.fleDossier.step.session.tasks[0].id),ids)
+    assert.deepEqual(complet.map(p=>p.fleDossier.step.session.tasks[0].id),actifs)
     for(const id of [4,6,7,8,11,16]){
       const f=face({part:'grammaire',grammarRevision:2,training:{subject:'grammaire',ids:[id]}})
       assert.equal(f.session.tasks[0].id,id)
@@ -44,7 +45,9 @@ for(const [unit,notion,first,capacites] of parcours) {
     }
   })
   test('A1.'+chapitre+' · '+unit+' · banques, modifications et pagination',()=>{
-    for(const {options} of menu.slice(1)){
+    // Lire aussi les anciens identifiants, même après remplacement du menu.
+    for(const code of ids){
+      const options={...menu[1].options,training:{subject:'grammaire',ids:[code]}}
       const id=options.training.ids[0]
       const {value,max}=grammarRange(unit,id)
       const pool=practicePool(activity.lesson,face(options))

@@ -2,7 +2,7 @@
 
 **A1.1 et A1.2** gardent les exercices et les fiches de théorie d’origine. Pour ajouter une variante, ouvrez **Composer la fiche → Grammaire → Exercices complémentaires**. Dans l’éditeur individuel, cherchez **En plus** sous la notion correspondante. Les compléments sont décochés sur une nouvelle fiche.
 
-**A1.3 à A1.24** suivent les 346 exercices des 79 rubriques du cahier. Sur 78 sous-thèmes du générateur, 77 proposent un exercice supplémentaire. A1.12.4 reprend les quinze formats de « La famille » avec les démonstratifs. La rubrique « La fête » est rattachée aux invitations. Les fiches enregistrées conservent leur banque et leur corrigé.
+**A1.3 à A1.24** suivent les 357 exercices des 79 rubriques du cahier. Sur 78 sous-thèmes du générateur, 76 proposent un exercice supplémentaire. A1.12.4 et A1.13.1 reprennent les quinze formats de « La famille » pour travailler les démonstratifs et les partitifs. La rubrique « La fête » est rattachée aux invitations. Les fiches enregistrées conservent leur banque et leur corrigé.
 
 **[A2.1 à A2.24](a2.md)** propose 229 ateliers dans les 55 sous-thèmes. Les 1 231 cas comportent des corrigés et utilisent 24 formats. Pour comparer des offres, on travaille notamment sur deux annonces, des étiquettes et une photo de lot. Pour travailler les horaires, l’élève lit un cadran. Les 66 activités « Grammaire en contexte » restent accessibles. Les formats antérieurs sont disponibles dans « Exercices complémentaires » et conservent leur identifiant.
 

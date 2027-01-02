@@ -77,3 +77,22 @@ test('Démonstratifs · élision, nombre et noms composés',()=>{
     assert.ok(lecon.transformations.some(([a,b])=>a===s&&b===p))
   }
 })
+test('Restaurant · refus avec de et d’ et commandes sans viande',()=>{
+  const plats=ateliersDeterminants['a1-l11']
+  for(const [nom,indice] of [['olives','les olives'],['huile','l’huile'],['eau','l’eau'],['frites','les frites']]){
+    const lignes=plats[1123].lignes.filter(([texte])=>texte.endsWith('…'+nom+'.'))
+    assert.equal(lignes.length,6)
+    assert.ok(lignes.every(([, ,mot])=>mot===indice))
+  }
+  const paires=plats[1126].lignes
+  for(const [a,b] of [['du riz','de riz'],['de la salade','de salade'],['de l’huile','d’huile'],['des frites','de frites']]){
+    assert.ok(paires.some(([x,y])=>x==='Je prends '+a+'.'&&y==='Je ne prends pas '+b+'.'))
+  }
+  for(const [question,reponse] of plats[1133].lignes){
+    assert.equal(reponse.startsWith('Non, je ne '),/jambon|viande|saucisses/.test(question))
+  }
+  for(const seed of [0,1,37,502]){
+    const tirage=pratique(plats[1133],'a1-l11',1133,seed).select().slice(0,6)
+    assert.equal(new Set(tirage.map(([,r])=>r.split(',')[0])).size,2)
+  }
+})

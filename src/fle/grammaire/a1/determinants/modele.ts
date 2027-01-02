@@ -29,6 +29,8 @@ export type Lecon = {
   }
   // Le signe … marque la place du déterminant. Le nom reste visible.
   debuts:string[]
+  illustres?:string[]
+  refus?:string[][]
   indice:(mot:Nom)=>string
   transformations:string[][]
   changer:(mot:Nom,autre:Nom)=>string[]
@@ -55,7 +57,8 @@ export function parcours(debut:number,lecon:Lecon){
   }
   const choix={label:'Forme correcte',choices:formes}
   const phrases=mots.flatMap(m=>lecon.debuts.map(d=>[d+' …'+m.nom+'.',m.forme,m.nom]))
-  const dialogues=mots.flatMap(lecon.dialogues)
+  const dialogues=[...mots.flatMap(lecon.dialogues),...lecon.refus??[]]
+  const illustres=lecon.illustres??mots.map(m=>m.nom)
   const regle='Choisissez entre '+formes.join(' / ')+'.'
   ajouter('relier','Relier les éléments',c.relier,4,[choix,'Nom'],mots.map(m=>[m.forme,m.nom]),regle)
   ajouter('choix','Choisir la bonne forme','Entourez la bonne forme.',9,['Phrase avec …',choix],
@@ -72,7 +75,8 @@ export function parcours(debut:number,lecon:Lecon){
     mots.flatMap(m=>mots.filter(n=>n.forme!==m.forme).map(n=>lecon.changer(m,n))),regle,c.changer[2])
   ajouter('remplacer','Remplacer le déterminant',c.remplacer[0],7,
     ['Départ avec …','Forme de départ','Phrase avec …',choix],mots.flatMap(lecon.remplacer),regle,c.remplacer[1])
-  ajouter('images',...c.images,6,['Phrase avec …',choix,{label:'Illustration',choices:mots.map(m=>m.nom)}],phrases,regle)
+  ajouter('images',...c.images,6,['Phrase avec …',choix,{label:'Illustration',choices:illustres}],
+    phrases.filter(([, ,nom])=>illustres.includes(nom)),regle)
   ajouter('corriger','Corriger les erreurs','Corrigez la forme incorrecte. Réécrivez la phrase.',6,['Phrase incorrecte','Correction'],
     phrases.map(([p,f,n],i)=>{
       const faux=formes.filter(v=>v!==f)[i%(formes.length-1)]
@@ -112,6 +116,14 @@ export function pratique(atelier:Atelier,unit:string,id:number,draw=0,quantite?:
     prioriser(l=>l[1])
   }
   if(type==='aller'||type==='retour')prioriser(l=>l[0].split(' ').slice(-1)[0].replace(/[.]/g,''))
+  if(type==='repondre'||type==='demander'){
+    prioriser(l=>l[0].split(' ').slice(-2).join(' ').replace(/[.?]/g,'').trim())
+  }
+  if((type==='repondre'||type==='demander')&&lecon.refus){
+    // Faire apparaître les deux intentions même dans une courte série.
+    const premier=type==='repondre'?1:0
+    prioriser(l=>l[premier].split(',')[0])
+  }
   if(type==='changer')prioriser(l=>l[2])
   if(type==='remplacer')prioriser(l=>l[0].split('…')[1])
   function verifier(v:string[]){

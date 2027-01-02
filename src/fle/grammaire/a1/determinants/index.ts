@@ -1,9 +1,11 @@
 import type { Etape } from '../parcours'
 import type { Atelier } from './modele'
+import { plats } from './plats'
 import { accessoires } from './accessoires'
 
 export const ateliersDeterminants:Record<string,Record<number,Atelier>>={
   accessoires,
+  'a1-l11':plats,
 }
 export const parcoursDeterminants:Record<string,Record<number,Etape>>=Object.fromEntries(
   Object.entries(ateliersDeterminants).map(([unit,ateliers])=>

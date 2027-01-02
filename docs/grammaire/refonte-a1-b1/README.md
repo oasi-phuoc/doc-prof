@@ -1,6 +1,6 @@
 # Grammaire FLE A1 à B1
 
-**FLE A1 · Les 415 exercices des 24 leçons sont disponibles.** [Cahier A1 et accès aux exercices](../cahier-a1/README.md) · [Progression par sous-thème](parcours/README.md) · [Suivi des ateliers B1](parcours/suivi-b1.md).
+**FLE A1 · Les 426 exercices des 24 leçons sont disponibles.** [Cahier A1 et accès aux exercices](../cahier-a1/README.md) · [Progression par sous-thème](parcours/README.md) · [Suivi des ateliers B1](parcours/suivi-b1.md).
 
 Le [cahier avec références](Cahier-grammaire-references.pdf) et la [répartition par sous-thème](Repartition-grammaire-A1-B1.xlsx) décrivent la refonte. [Banques-grammaire.csv](Banques-grammaire.csv) réunit les deux exemples corrigés de chaque objectif. Les identifiants G001 à G191 servent de repères stables.
 
@@ -12,7 +12,7 @@ Dans le générateur, choisir le niveau FLE et le sous-thème, puis **Grammaire*
 
 **A1.1 et A1.2** gardent les exercices et les fiches de théorie d’origine. Pour ajouter une variante, ouvrez **Composer la fiche → Grammaire → Exercices complémentaires**. Dans l’éditeur individuel, cherchez **En plus** sous la notion correspondante. Les compléments sont décochés sur une nouvelle fiche.
 
-**A1.3 à A1.24** suivent les 346 exercices des 79 rubriques du cahier. Sur 78 sous-thèmes du générateur, 77 proposent un exercice supplémentaire. A1.12.4 reprend les quinze formats de « La famille » avec les démonstratifs. La rubrique « La fête » est rattachée aux invitations. Les fiches enregistrées conservent leur banque et leur corrigé.
+**A1.3 à A1.24** suivent les 357 exercices des 79 rubriques du cahier. Sur 78 sous-thèmes du générateur, 76 proposent un exercice supplémentaire. A1.12.4 et A1.13.1 reprennent les quinze formats de « La famille » pour travailler les démonstratifs et les partitifs. La rubrique « La fête » est rattachée aux invitations. Les fiches enregistrées conservent leur banque et leur corrigé.
 
 ## Inventaire des banques historiques
 
