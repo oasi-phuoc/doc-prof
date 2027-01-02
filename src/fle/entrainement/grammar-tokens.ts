@@ -18,7 +18,7 @@ function familyClass(word:string,next?:string) {
   if (/^(?:le|la|les|l’|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs)$/.test(word)) return 'd'
   if (/^(?:célibataires?|veufs?|veuves?|seule?s?|(?:fiancé|marié|divorcé|séparé)e?s?|ancienne|meilleure)$/.test(word)) return 'a'
   if (/^(?:aujourd|hui|aujourd’|ici|voici)$/.test(word)) return 'r'
-  if (word==='devant' || word==='en') return 's'
+  if (['devant','derrière','sous','entre','au-dessus','au-dessous','en'].includes(word)) return 's'
   if (word==='et') return 'c'
   return 'n'
 }
@@ -26,7 +26,7 @@ export function grammarTokens(sentence:string,id?:string):PhraseToken[] {
   const pattern=id ? byCase[id] : ''
   const words=sentence.replace(/[.!?…]+$/,'').match(/[^\s’']+[’']?/gu) ?? []
   // Le nom composé « rendez-vous » garde une seule couleur dans la phrase.
-  const family=id?.startsWith('famille-')
+  const family=id?.startsWith('famille-') || id==='prepositions'
   return words.flatMap(word=>/^rendez-vous$/i.test(word) ? [word] : word.split(/(?=-(?:t-)?(?:il|elle|on|ils|elles|tu|vous|nous|je|ce)$)/i))
     .filter(text=>/[\p{L}\p{N}]/u.test(text)).map((text,i)=>{
       const word=text.toLowerCase().replace(/[,.!?]+$/,'')

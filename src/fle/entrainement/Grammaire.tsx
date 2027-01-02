@@ -83,6 +83,8 @@ import { Refus, Supplements, ListeDuMarche, EtapesRecette, BonDeCommande, Vitrin
 import { Etiquettes, Prix, Nuancier, Tenues } from '../grammaire/a1/Boutique'
 import { BulletinMeteo } from '../grammaire/a1/BulletinMeteo'
 import { LegendesPhysiques } from '../grammaire/a1/PortraitsPhysiques'
+import { prepositionFormat } from '../grammaire/a1/prepositions/formats'
+import { PrepositionSheet } from '../grammaire/a1/prepositions/Sheet'
 import { GrammaireTemps } from '../grammaire/a1/GrammaireTemps'
 import { Cadrans } from '../grammaire/a1/Cadrans'
 import { ClasserProches, PresenterProches, CorrigerProches } from '../grammaire/a1/Album'
@@ -125,6 +127,8 @@ export function trainingCases(bank: SituationBank, draw: number, id: number, qua
 }
 
 export function Grammar({id, correction, draw, hints, chapter, unit, revision,quantity,batch,start,practice,notion}: ExerciseProps & {notion?:Notion,practice?:Picked,chapter:Lesson,unit:string,revision?:1|2|3,quantity?:number,batch?:GrammarBatch,start?:number}) {
+  const format=prepositionFormat(unit,id)
+  if(format)return <PrepositionSheet {...{id,format,draw,correction,batch,quantity,practice}}/>
   if (parcoursA2[unit]?.[id])
     return <CahierA2 {...{unit,id,draw,correction,batch,quantity,practice}}/>
   if (parcoursCahier[unit]?.[id])

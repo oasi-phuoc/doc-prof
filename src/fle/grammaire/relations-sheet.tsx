@@ -1,4 +1,4 @@
-import { createRng, shuffle } from '@/math/rng'
+import { Matching } from './Matching'
 import { AnswerBox } from '../AnswerBox'
 import type { Face } from '../dossier/parcours'
 import { Consigne } from '../entrainement/Consigne'
@@ -139,18 +139,7 @@ export function FamilyExercise({mode:requestedMode,face,correction}:{mode:Family
     return gaps(row)
   }
   function body(){
-    if(mode==='relier'){
-      let right=shuffle(createRng(draw+offset+41),rows)
-      if(right.length>1 && right.some((r,i)=>r===rows[i]))right=rows.slice(1).concat(rows[0])
-      return <div className="pp-match">{rows.map((row,i)=><div key={i}>
-        <span>{num(offset+i)} {row.prompt}</span><i/><span/><i/><span>{right[i].answer}</span>
-      </div>)}
-        {correction && <svg viewBox={'0 0 100 '+rows.length*10} preserveAspectRatio="none" aria-hidden="true">
-          {rows.map((row,i)=><line key={i} x1="0" x2="100" y1={5+i*10} y2={5+right.indexOf(row)*10}
-            stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>)}
-        </svg>}
-      </div>
-    }
+    if(mode==='relier')return <Matching items={rows} draw={draw} offset={offset} correction={correction}/>
     return <div className="fp-list">
       {rows.map((row,i)=><div key={i}>{num(offset+i)}<div>{item(row)}</div></div>)}
     </div>

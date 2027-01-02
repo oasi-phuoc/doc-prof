@@ -42,12 +42,12 @@ test('A1.3.1 · 50 scènes identifiables, un repère, un ou plusieurs objets et 
   }
   assert.equal(supports(vues[0]).inventaire,'Il y a une banane à gauche de la pomme.')
 })
-test('A1.3.1 · une seule notion et six ateliers modifiables, quantités et corrigés synchronisés',()=>{
-  assert.deepEqual(menu.map(i=>i.id),['theorie','grammaire-101','grammaire-102','grammaire-103','grammaire-104','grammaire-105','grammaire-106'])
+require('./check-fle-prepositions.cjs')(unit,1301)
+test('A1.3.1 · les six ateliers précédents conservent les tirages et modifications enregistrés',()=>{
   assert.equal((render(generate(menu[0].options)).match(/class="fl-vue"/g)??[]).length,2)
   const drawn=new Set()
-  for(const {options} of menu.slice(1)) {
-    const id=options.training.ids[0]
+  for(const id of [101,102,103,104,105,106]) {
+    const options={part:'grammaire',grammarRevision:3,training:{subject:'grammaire',ids:[id]}}
     const {value,min,max}=grammarRange(unit,id)
     assert.deepEqual([min,max],[1,50])
     const face=generate(options)

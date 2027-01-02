@@ -29,6 +29,8 @@ import { pratiqueAgenda } from '../grammaire/a1/atelierAgenda'
 import { pratiqueSaisons } from '../grammaire/a1/atelierSaisons'
 import { pratiqueMois } from '../grammaire/a1/atelierMois'
 import { pratiquePortrait } from '../grammaire/a1/atelierPortrait'
+import { prepositionFormat } from '../grammaire/a1/prepositions/formats'
+import { prepositionPractice } from '../grammaire/a1/prepositions/practice'
 import { pratiqueLieu } from '../grammaire/a1/atelierLieux'
 import { clockPractice } from '../vocabulaire/cadrans'
 import { familyPractice } from '../grammaire/relations'
@@ -88,6 +90,8 @@ export function practicePool(lesson:Course|'B1',face:Face):Practice|undefined {
   }
   const atelier=ateliersDeterminants[unit]?.[id]
   if(atelier)return pratique(atelier,unit,id,draw,count,options.grammarOffset).pool
+  const format=prepositionFormat(unit,id)
+  if(format)return prepositionPractice(id,format,draw,count).pool
   if(parcoursCahier[unit]?.[id])return pratiqueModeleA1(unit,id,draw,count,options.grammarOffset).pool
   if(unit==='heureInvitation' && id>=161 && id<=165) return pratiqueHeure(id,draw,count,options.grammarOffset).pool
   if(unit==='caractere' && id>=121 && id<=126) return pratiqueEquipe(id,draw,count,options.grammarOffset).pool

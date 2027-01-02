@@ -1,4 +1,4 @@
-import { ateliers } from '@/fle/grammaire/a1/parcours'
+import { anciensAteliers, ateliers } from '@/fle/grammaire/a1/parcours'
 import { atelierGrammaire } from '@/fle/grammaire/ateliers'
 import { grammarVersion } from '@/fle/grammaire/banks'
 import { secondeFeuille } from '@/fle/theorie'
@@ -144,6 +144,12 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     const support=menu.items.find(i=>i.options?.training?.subject==='grammaire')
     if (support) for (const {id} of selected) {
       if (byId.has(id)) continue
+      const previous=Number(id.replace(/^grammaire-/,''))
+      const archived=anciensAteliers(menu.unit)?.[previous]
+      if(archived && id==='grammaire-'+previous){
+        byId.set(id,{...support,id,label:archived[0],options:{part:'grammaire',grammarRevision:3,training:{subject:'grammaire',ids:[previous]}}})
+        continue
+      }
       const ancien=/^grammaire(?:-([1-9]|1[0-6]))?$/.exec(id)
       if (!ancien) continue
       const code=Number(ancien[1] ?? 0)

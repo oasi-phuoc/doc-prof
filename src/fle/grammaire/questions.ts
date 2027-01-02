@@ -1,4 +1,5 @@
 import { parcoursA2 } from './a2/parcours'
+import { prepositionFormat } from './a1/prepositions/formats'
 import { etape, quantites } from './a1/parcours'
 import type { PageConfig } from '@/math/types'
 import type { FleActivity } from '../catalog'
@@ -22,7 +23,8 @@ export function grammarRange(unit:string,id:number,requested?:number,bank=situat
   const activity=etape(unit,id) ?? parcoursA2[unit]?.[id]
   if (activity) {
     const [,,initial,max]=activity
-    return {min:1,max,value:Math.max(1,Math.min(max,Math.round(requested || initial)))}
+    const min=prepositionFormat(unit,id)==='relier'?2:1
+    return {min,max,value:Math.max(min,Math.min(max,Math.round(requested || initial)))}
   }
   if (unit==='identite' && [0,1,2,3,4,7,17].includes(id)) {
     const max = id===0 ? identityVerbs.length : id===4 ? identityForms.length : id===17 ? identityCloze.length

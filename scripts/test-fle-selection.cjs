@@ -264,7 +264,7 @@ for (const [level,count,wordsCount] of [['a1',84,1309],['a2',55,830]]) test(leve
       assert.ok(grammar.every(i=>i.options.grammarRevision===3),unit)
     } else if (unit==='descriptionLieu') {
       assert.equal(new Set(grammar.map(i=>i.section)).size,1,unit)
-      assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[101,102,103,104,105,106],unit)
+      assert.deepEqual(generate(grammar).map(p=>p.fleDossier.step.session.tasks[0].id),[1301,1302,1303,1304,1305,1306,1307,1308,1309,1310],unit)
       assert.ok(grammar.every(i=>i.options.grammarRevision===3),unit)
     } else if (get('fle/grammaire/a1/cahier').parcoursCahier[unit]) {
       const codes=Object.keys(get('fle/grammaire/a1/parcours').ateliers(unit)).map(Number)

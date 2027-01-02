@@ -4,7 +4,7 @@ export type Objet = [dessin:string, nom:string, pluriel?:string]
 export type Vue = { cible:Objet, repere:Objet, cote:'gauche'|'droite', nombre:number, lieu:string }
 export const dessin = (o:Objet) => '/lib/images/grammaire/fle/parcours/a2-mot-'+o[0]+'.webp'
 
-const objets:Record<string,Objet> = {}
+export const objets:Record<string,Objet> = {}
 for(const l of `
 banane|une banane|deux bananes
 pomme|une pomme|deux pommes

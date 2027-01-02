@@ -1,3 +1,4 @@
+import { lieux as prepositionsLieu } from './prepositions/formats'
 import { parcoursDeterminants } from './determinants'
 import { rencontres } from './rencontres/modeles'
 import { parcoursCahier } from './cahier'
@@ -211,16 +212,19 @@ const quotidien:Record<number,Etape>={
   403:['Rectifier une activité','Le relevé indique zéro. Corrigez la phrase avec « ne… jamais ».',3,50,'Placez « ne » ou « n’ » avant le verbe et « jamais » après. « Du vélo » devient « de vélo ».'],
   404:['Expliquer un changement','Comparez les deux semaines avec « parfois » et « toujours ». Écrivez une phrase par semaine.',1,50,'Réponse possible. Vérifiez l’activité et le nombre de jours de chaque semaine. L’adverbe se place après le verbe.'],
 }
-const collections:Record<string,Record<number,Etape>>={...parcoursCahier,...parcoursDeterminants,descriptionLieu:lieux,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins,voisinage:buanderie,animaux,vieClasse:classe,'a1-l07':planning,campus,materiel,devoirs,inscription,
+const collections:Record<string,Record<number,Etape>>={...parcoursCahier,...parcoursDeterminants,descriptionLieu:prepositionsLieu,portrait,caractere,dateInvitation:calendrier,mois,saisons,heureInvitation:heure,'a1-l03':invitations,buffet,adresse,logements,'a1-l04':pieces,'a1-l05':appareils,reparateurs,pannes,'a1-l06':hall,qualites:voisins,voisinage:buanderie,animaux,vieClasse:classe,'a1-l07':planning,campus,materiel,devoirs,inscription,
   tempsJournee,rituels,'a1-l08':toilette,troisRepas,quotidien}
+const archives:Record<string,Record<number,Etape>>={descriptionLieu:lieux}
+export function anciensAteliers(unit:string){ return archives[unit] }
 export const quantites = new Map(Object.values({...collections,...rencontres}).flatMap(t=>
   Object.entries(t).map(([code,e])=>[Number(code),e[2]] as const)))
 export function debutAtelier(unit:string,id:number) {
-  return Object.entries(collections[unit]).reduce((n,[code,e])=>Number(code)<id?n+e[2]:n,0)
+  return Object.entries(ateliers(unit,[id])).reduce((n,[code,e])=>Number(code)<id?n+e[2]:n,0)
 }
 export function ateliers(unit:string,ids?:number[]) {
   // Les fiches enregistrées conservent leur ancien parcours et ses banques.
+  if(ids?.some(id=>archives[unit]?.[id]))return archives[unit]
   if(parcoursDeterminants[unit] && ids?.some(id=>parcoursCahier[unit]?.[id]))return parcoursCahier[unit]
   return collections[unit]
 }
-export function etape(unit:string,id:number):Etape|undefined { return collections[unit]?.[id] ?? parcoursCahier[unit]?.[id] ?? rencontres[unit]?.[id] }
+export function etape(unit:string,id:number):Etape|undefined { return collections[unit]?.[id] ?? archives[unit]?.[id] ?? parcoursCahier[unit]?.[id] ?? rencontres[unit]?.[id] }

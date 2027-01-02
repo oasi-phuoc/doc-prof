@@ -1,3 +1,4 @@
+import { prepositionFormat } from './grammaire/a1/prepositions/formats'
 import { vocabularyLayout } from './entrainement/blocs'
 import type { MathItem, WorksheetBlock, WorksheetPage } from '@/math/types'
 import { isFleDomain } from './domains'
@@ -50,7 +51,7 @@ function series(block:WorksheetBlock) {
   const item=block.items[0], page=item?.flePage, face=page?.dossier
   const batch=face?.vocabularyBatch ?? face?.grammarBatch
   const id=face?.session?.tasks[0]?.id
-  const min=face?.vocabularyBatch && id!==undefined
+  const min=face && id!==undefined && prepositionFormat(face.unit,id)==='relier'?2:face?.vocabularyBatch && id!==undefined
     ? face.options.training?.sequence ? ([7,9].includes(id)?2:1) : minimumQuestions(id)
     : face?.options.greeting==='relier' || face?.options.possessive==='relier' || face?.options.familyMode==='relier' || face?.options.pronoun==='relier' ? 2 : 1
   const encounter=page?.encounter
