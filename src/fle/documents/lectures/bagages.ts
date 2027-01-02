@@ -422,7 +422,7 @@ export const bagages:Support[] = [
     ['À quel moment faut-il agir ?','Avant de sortir de la salle','Une fois à la maison','Après la réparation'],
     ['Que doit-on garder ?','Le reçu de la valise','La clé de l’hôtel','Le badge de l’agent']],
   [['news'],'Des photos pour retrouver plus vite sa valise',
-    'Selon le bureau des bagages de Genève, les passagers peuvent maintenant ajouter une photo à leur demande en ligne. Depuis lundi, les agents voient ainsi la couleur et la forme de la valise avant de commencer les recherches.',
+    'Selon le bureau des bagages de Genève, les passagers peuvent maintenant ajouter une photo à leur demande en ligne. Ce service existe depuis lundi. Les agents voient ainsi la couleur et la forme de la valise avant de commencer les recherches.',
     ['Quel service donne la nouvelle ?','Le bureau des bagages','Le magasin de photos','La police de la ville'],
     ['Depuis quand ce service existe-t-il ?','Depuis lundi','Depuis vendredi','Depuis un an'],
     ['Que peut ajouter un passager ?','Une photo de sa valise','Un deuxième nom','Le prix de son voyage'],

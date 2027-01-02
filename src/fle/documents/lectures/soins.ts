@@ -350,7 +350,7 @@ export const soins:Support[] = [
     ['Quand l’achat donne-t-il droit à un cadeau ?','Avant midi ce week-end','Lundi après-midi','Le soir toute la semaine'],
     ['Que reçoit-on avec la boîte ?','Une étiquette','Un téléphone','Un second thermomètre']],
   [['advert','/lib/images/vocabulaire/sante/pansement','Un pansement.'],'Des pansements pour la trousse de sport',
-    'La boutique du stade propose des pochettes de pansements de trois tailles pour les trousses des équipes. Les responsables de clubs qui achètent deux pochettes avec leur carte du stade reçoivent une liste pour vérifier le contenu de leur trousse de secours.',
+    'La boutique du stade propose des pochettes de pansements de trois tailles pour les trousses des équipes. Les responsables de clubs qui achètent deux pochettes avec leur carte du stade reçoivent une liste. Elle sert à vérifier le contenu de leur trousse de secours.',
     ['Quel produit vend la boutique ?','Des pansements','Du dentifrice','Du savon'],
     ['Combien de tailles sont proposées ?','Trois','Deux','Quatre'],
     ['Quel achat faut-il faire avec la carte du stade ?','Deux pochettes','Trois trousses','Une seule pochette'],

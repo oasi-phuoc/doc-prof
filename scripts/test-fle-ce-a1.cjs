@@ -25,7 +25,7 @@ test('CE A1 · 25 lectures, choix du support et passage à la production écrite
     const total=readingIndices(unit).length
     assert.equal(all.length,total,unit)
     assert.deepEqual(all.map(p=>p.scenario).sort((a,b)=>a-b),[...readingIndices(unit)].sort((a,b)=>a-b),unit)
-    // Les 25 situations de départ gardent leurs deux versions et leurs sept questions.
+    // Les 25 situations de départ gardent leurs deux versions et cinq puis dix questions.
     const picks=all.filter(p=>p.scenario<a1Readings[unit].length)
     assert.equal(picks.length,25)
     const generate = list=>selectedFlePages(domain,block,list,()=>({}))
@@ -33,7 +33,7 @@ test('CE A1 · 25 lectures, choix du support et passage à la production écrite
     assert.equal(pages[0].fleDossier.scenario,24)
     assert.equal(pages[1].fleDossier.scenario,0)
     assert.equal(pages[0].tcfFormModes[0],'qcm_texte')
-    assert.equal(pages[1].tcfFormModes.length,7)
+    assert.equal(pages[1].tcfFormModes.length,10)
     const sheets=buildWorksheets(JSON.parse(JSON.stringify(pages)),37)
     assert.equal(sheets.length,25)
     assert.equal(new Set(sheets.map(s=>s.items[0].flePage.dossier.options.scenario)).size,25)
@@ -160,7 +160,7 @@ test('CE A1 · les descriptions restent dans les réglages, même après un chan
         assert.ok(!sheet.includes(plan.description))
         assert.doesNotMatch(sheet,/<img |qcm_image/)
         assert.ok(sheet.includes(plan.lecture[0]))
-        assert.equal((sheet.match(/class="fq-question"/g)??[]).length,5)
+        assert.equal((sheet.match(/class="fq-question"/g)??[]).length,advanced?10:5)
       }
     }
   }

@@ -12,7 +12,7 @@ import { QuestionEditor as TcfQuestionEditor } from '@/tcf/QuestionEditor'
 import { switchQuestionForm } from '@/tcf/formes'
 import type { TcfQuestion, TcfTypeReponse } from '@/tcf/types'
 import { tcfImageSrc } from '@/tcf/media'
-import { asTcf, editedQuestion, picked, type Picked, type Pool, type Question } from './questions'
+import { questionPrompt, asTcf, editedQuestion, picked, type Picked, type Pool, type Question } from './questions'
 import { QuestionGrip } from './QuestionGrip'
 import './questions.css'
 
@@ -184,7 +184,7 @@ export function FleQuestion({q,slot,number,correction}:{q:Question,slot:number,n
         onClick={()=>controls.toggleBreak!(number)}/>}
     {controls?.change && !correction && <TcfFormMarginIcons active={active} filled={filled} imagePossible={!!q.images}
       layout="cadre" onSelect={form=>controls.change!(index,form)}/>}
-    <h3>{number!=null && number+'. '}{q.prompt}</h3>
+    <h3>{number!=null && number+'. '}{questionPrompt(q,active)}</h3>
     {q.image && <img className="fq-support-image" src={tcfImageSrc(q.image)} alt="" />}
     {active==='lignes' ? <div className={'fq-write'+(correction?' fd-key':'')}>{correction?q.answer:' '}</div>
       : active==='qcm_texte' ? <ul className="fq-options tcf-qcm-texte" aria-label="Propositions">

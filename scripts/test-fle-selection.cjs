@@ -69,7 +69,7 @@ test('Le sélecteur couvre chaque sous-thème et les quatre compétences',()=>{
         }
         assert.deepEqual(pages.map(p=>p.fleDossier.scenario),original.map(p=>p.scenario))
         if (readingFormats(key).some(f=>f==='qcm_image')) {
-          assert.ok(pages.every(p=>p.tcfFormModes?.length===7 && p.tcfFormModes.every(m=>m==='qcm_image')))
+          assert.ok(pages.every(p=>p.tcfFormModes?.length===(topic.startsWith('fle-a1')?10:7) && p.tcfFormModes.every(m=>m==='qcm_image')))
         } else {
           assert.ok(pages.every(p=>p.tcfFormModes===undefined),key)
         }
@@ -156,7 +156,9 @@ test('Chaque scénario donne un support et un corrigé cohérent',()=>{
         if (part==='CE' && readingIndex(unit,scenario)!==scenario) {
           const index=readingIndex(unit,scenario)
           assert.ok(extraReading(unit,index).source.id.startsWith('fle-ce/'+unit+'/'))
-          assert.equal(standard,advanced)
+          assert.notEqual(standard,advanced)
+          assert.match(standard,/Facile · A1.1/)
+          assert.match(advanced,/Difficile · A1.2/)
           assert.ok(standard.includes('data-scenario="'+index+'"'),unit)
           assert.ok(!standard.includes('fd-key'))
           assert.ok(render(part,true,true).includes('fd-key'))
@@ -420,13 +422,13 @@ const {picked}=get('fle/comprehension/questions')
 const {bankPool}=get('fle/comprehension/resources')
 const {fleResources,generateFle}=get('fle/generate')
 
-test('CE · quatre ou cinq questions par défaut et un corrigé par choix',()=>{
+test('CE · cinq questions communes et cinq de plus en A1 difficile',()=>{
   for(const unit of ['identite',...Object.keys(suites)]) {
     for(let i=0;i<sceneCount;i++) for(const advanced of [false,true]) {
       const pool=scenePool(unit,i,advanced)
-      const replaced=readingIndex(unit,i)!==i
-      assert.equal(pool.questions.length,replaced?4:advanced?(readingBank(unit)?7:6):5,pool.key)
-      assert.equal(picked(pool).length,replaced?4:5)
+      const graded=get('fle/documents/lectures/support').readingLevel(unit)==='fle-a1'
+      assert.equal(pool.questions.length,advanced?(graded?10:readingBank(unit)?7:6):5,pool.key)
+      assert.equal(picked(pool).length,graded && advanced ? 10 : 5)
       for(const q of pool.questions){
         assert.ok(q.prompt && q.answer && q.choices.length>=2,pool.key+' '+q.prompt)
         assert.equal(q.choices.filter(c=>c.correct).length,1)

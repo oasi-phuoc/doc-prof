@@ -1,3 +1,4 @@
+import { readingLevel } from '../documents/lectures/support'
 import { ImageField } from '@/tcf/fields'
 import { tcfImageSrc } from '@/tcf/media'
 import { readingIndex, readingIndices, extraReading, extraWriting, messagePicture, writingIndices, labels, writtenChoices, writingType } from '../documents'
@@ -36,7 +37,8 @@ export function ScenarioFields({options,unit,level,update}:{
   const genre=keys[index]
   const assignment=writing ? extraWriting(unit,index) : undefined
   const task=assignment?.row
-  const fixed=options.part==='CE' ? !!extraReading(unit,index) : !!task && task[3]===task[5]
+  const graded=options.part==='CE' && readingLevel(unit)==='fle-a1'
+  const fixed=options.part==='CE' ? !graded && !!extraReading(unit,index) : !!task && task[3]===task[5]
   const choose=(scenario:number|undefined)=>update({...options,scenario,writingPhoto:undefined,...(writing && scenario!=null && {writingMode:writingType(unit,scenario)}),questions:undefined,practice:undefined,
     track:scenario!=null && supportsFor(unit)?.[scenario] ? scenario : undefined})
   const plan = readings && plannedIllustrations(unit)?.[options.scenario ?? 0]
@@ -64,9 +66,9 @@ export function ScenarioFields({options,unit,level,update}:{
         onClick={()=>update({...options,writingPhoto:undefined})}>Rétablir l’image du message</button>}
     </>}
     {!fixed && (options.part === 'CE' || options.part === 'PE') && <SelectBox label="Niveau de l’écrit"
-      value={options.advanced ? 'plus' : 'normal'} onChange={value=>update({...options,advanced:value === 'plus'})}>
-      <option value="normal">{level} {current ? 'facile' : 'standard'}</option>
-      <option value="plus">{level} {current ? 'avancé' : 'renforcé'}</option>
+      value={options.advanced ? 'plus' : 'normal'} onChange={value=>update({...options,advanced:value === 'plus',questions:undefined})}>
+      <option value="normal">{graded ? 'Facile · A1.1 · 5 questions' : level+(current ? ' facile' : ' standard')}</option>
+      <option value="plus">{graded ? 'Difficile · A1.2 · 10 questions' : level+(current ? ' avancé' : ' renforcé')}</option>
     </SelectBox>}
     {plan && <details className="fq-illustration-plan">
       <summary>Image à créer · Voir la description</summary>

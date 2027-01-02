@@ -1,3 +1,5 @@
+import { a1Text, gradedPool } from '../lectures/niveaux'
+import { readingLevel } from '../documents/lectures/support'
 import { conversationPool } from '../salutations-bank'
 import { firstDiscussion, firstMessage, greetingPictures } from '../salutations-texts'
 import { formats } from '../lectures/formats'
@@ -46,9 +48,25 @@ const follow = [
 ]
 const contextKeys = ['@lieu','@projet','@objet','@incident','@solution']
 const objects=Object.values(contextes).map(entry=>entry[2])
-export function scenePool(unit:string,index:number,advanced:boolean):Pool {
-  if (unit==='salutations' && index>=firstDiscussion && index<firstMessage) return conversationPool(index-firstDiscussion)
+export function readingText(unit:string,index:number,advanced:boolean) {
   index=readingIndex(unit,index)
+  const doc=extraReading(unit,index)
+  const native=readingBank(unit)?.[index]
+  if(readingLevel(unit)==='fle-a1')return a1Text(doc,native,advanced)
+  return doc?.source.support.texte ?? native?.[advanced?2:1]
+}
+
+export function scenePool(unit:string,index:number,advanced:boolean):Pool {
+  index=readingIndex(unit,index)
+  const pool=originalPool(unit,index,advanced)
+  if(readingLevel(unit)!=='fle-a1')return pool
+  const doc=extraReading(unit,index)
+  const native=readingBank(unit)?.[index]
+  return doc || native ? gradedPool(pool,doc,native,advanced,index) : pool
+}
+
+function originalPool(unit:string,index:number,advanced:boolean):Pool {
+  if (unit==='salutations' && index>=firstDiscussion && index<firstMessage) return conversationPool(index-firstDiscussion)
   const supplement=extraReading(unit,index)
   if (supplement) {
     const rng=createRng(index+unit.length)

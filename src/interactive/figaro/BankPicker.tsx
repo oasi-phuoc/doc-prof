@@ -21,6 +21,8 @@ export default function BankPicker({ previous, done, cancel, append }: {
   const units = branch?.units ?? []
   const [decisions, play] = useState(!!previous?.decisions)
   const [skill, chooseSkill] = useState<Activity | 'co' | 'all'>(previous?.activity ?? (previous?.listening ? 'co' : 'all'))
+  const [advanced, setAdvanced] = useState(!!previous?.advanced)
+  const difficult = skill==='ce' && domain==='fle-a1' && advanced
   const [genre, setGenre] = useState(previous?.genre ?? '')
   const listening = skill === 'co'
   const activity = skill === 'co' || skill === 'all' ? undefined : skill
@@ -58,10 +60,10 @@ export default function BankPicker({ previous, done, cancel, append }: {
   useEffect(() => () => { attempt.current++ }, [])
   const [failed, warn] = useState(false)
   const [prepared, store] = useState<{ key: string; copy: BankCopy; limit?: number }>()
-  const key = JSON.stringify([domain, topic, ids, skill, genre, kinds, decisions])
+  const key = JSON.stringify([domain, topic, ids, skill, genre, kinds, decisions, difficult])
   const current = prepared?.key === key ? prepared : undefined
   const original = previous?.domain === domain && previous.topic === topic &&
-    previous.activity === activity && (previous.genre ?? '') === genre && !!previous.listening === listening && JSON.stringify(previous.evaKinds ?? ['verification']) === JSON.stringify(kinds) &&
+    !!previous.advanced === difficult && previous.activity === activity && (previous.genre ?? '') === genre && !!previous.listening === listening && JSON.stringify(previous.evaKinds ?? ['verification']) === JSON.stringify(kinds) &&
     previous.ids.length === ids.length && ids.every(id => previous.ids.includes(id))
   const limit = current ? current.limit : original ? previous?.limit : undefined
   const sizes = current && sizeOf(current.copy.distribution, current.limit)
@@ -83,6 +85,7 @@ export default function BankPicker({ previous, done, cancel, append }: {
     if (branch) remember({ ...selections, [selectionKey(domain, branch.topic)]: { ids, year } })
     if (domain !== d) {
       chooseSkill('all')
+      setAdvanced(false)
       setGenre('')
       play(false)
       setDiploma('')
@@ -111,7 +114,7 @@ export default function BankPicker({ previous, done, cancel, append }: {
       else {
         const seed = previous?.domain === domain && previous.topic === topic ? previous.seed : nextGameSeed(0)
         copy = await prepareSelection(access(), {
-          domain, topic, ids, seed, listening, activity, genre: genre || undefined, decisions: pq && decisions, evaKinds: eva ? kinds : undefined,
+          domain, topic, ids, seed, listening, activity, genre: genre || undefined, ...(difficult && {advanced:true}), decisions: pq && decisions, evaKinds: eva ? kinds : undefined,
         })
       }
       if (id !== attempt.current || sessionKey() !== scope) return
@@ -136,6 +139,11 @@ export default function BankPicker({ previous, done, cancel, append }: {
           <option value="all">Lecture, langue et atelier guidé</option>
           <option value="co">Compréhension orale · Document et questions</option>
           {Object.entries(activities).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+        </select></label>}
+        {domain==='fle-a1' && skill==='ce' && <label>Niveau de lecture<select disabled={busy}
+          value={advanced?'plus':'normal'} onChange={e=>setAdvanced(e.target.value==='plus')}>
+          <option value="normal">Facile · A1.1 · 5 questions</option>
+          <option value="plus">Difficile · A1.2 · 10 questions</option>
         </select></label>}
         {formats && <label>Format du support<select disabled={busy} value={genre} onChange={e => setGenre(e.target.value)}>
           <option value="">{listening ? 'Tous les formats à choix unique' : 'Tous les formats'}</option>

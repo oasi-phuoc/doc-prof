@@ -284,7 +284,7 @@ export const heureInvitation:Support[] = [
     ['Quelle couleur indique les minutes ?','Le rouge','Le bleu','Le vert'],
     ['Où essayer la montre ?','Dans la boutique','À l’école','À la maison']],
   [['advert','lectures/horloge-4h20','Une horloge indique 4 h 20.'],'Le goûter des pâtissiers',
-    'Tous les samedis à quatre heures vingt de l’après-midi, rejoignez notre atelier au salon de thé de la Poste. Pour dix francs, décorez trois biscuits et emportez vos créations dans une jolie boîte.',
+    'Tous les samedis à quatre heures vingt de l’après-midi, rejoignez notre atelier au salon de thé de la Poste. Pour dix francs, décorez trois biscuits. Emportez vos créations dans une jolie boîte.',
     ['Quel jour a lieu l’atelier ?','Samedi','Mardi','Dimanche'],
     ['À quelle heure commence-t-il ?','À 16 h 20','À 16 h 40','À 14 h 20'],
     ['Combien de biscuits peut-on décorer ?','Trois','Dix','Quatre'],

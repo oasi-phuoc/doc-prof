@@ -29,7 +29,7 @@ import type { FicheRecipe } from '@/fiches/recipe'
 export type EvaKind = 'verification' | 'situation' | 'maths'
 type Unit = { id: string; name: string; page?: PageConfig; task?: Task; year?: number }
 type Branch = { domain: Subject; topic: string; name: string; units: Unit[] }
-export type Selection = { domain: Subject; topic: string; ids: string[]; seed: number; decisions?: boolean; listening?: boolean; evaKinds?: EvaKind[]; limit?: number; activity?: Activity; genre?: string }
+export type Selection = { domain: Subject; topic: string; ids: string[]; seed: number; decisions?: boolean; listening?: boolean; evaKinds?: EvaKind[]; limit?: number; activity?: Activity; genre?: string; advanced?: boolean }
 export type BankCopy = {
   title: string; chapter: Chapter; questions: Question[]; tasks: Task[]; issues: Issue[]
   ids: string[]; origin: 'bank'; bank: Selection; distribution: Distribution
@@ -240,7 +240,7 @@ export async function prepareSelection(access: Access, selection: Selection, sup
     }
     if (!unit.page) {
       if (activity && (activity !== 'co' || selection.genre)) {
-        const content = fleActivity(unit, activity, selection.genre, seed, used)
+        const content = fleActivity(unit, activity, selection.genre, seed, used, domain==='fle-a1' && activity==='ce' && !!selection.advanced)
         questions.push(...content.questions)
         tasks.push(...content.tasks)
         issues.push(...content.issues)

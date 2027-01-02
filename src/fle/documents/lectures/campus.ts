@@ -416,7 +416,7 @@ export const campus:Support[] = [
     ['Qui guide les groupes ?','Des élèves de deuxième année','Des conducteurs','Des vendeurs'],
     ['Comment va-t-on au collège ?','À pied','En taxi','En train']],
   [['news'],'La salle de repos revient',
-    'D’après le conseil des élèves, la salle de repos ouvrira à nouveau jeudi après trois semaines de travaux. Elle se trouve toujours près de l’infirmerie, mais son entrée donne maintenant sur le jardin et non sur le couloir.',
+    'D’après le conseil des élèves, la salle de repos ouvrira à nouveau jeudi après trois semaines de travaux. Elle se trouve toujours près de l’infirmerie. Son entrée donne maintenant sur le jardin et non sur le couloir.',
     ['Quelle salle va rouvrir ?','La salle de repos','La salle de sport','La salle de musique'],
     ['Combien de temps ont duré les travaux ?','Trois semaines','Trois mois','Trois jours'],
     ['Quel service se trouve à côté ?','L’infirmerie','Le secrétariat','La bibliothèque'],

@@ -212,6 +212,7 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     if (patch.fleDossier && scenario != null) {
       patch.fleDossier = {...patch.fleDossier,scenario,
         ...(patch.fleDossier.writingMode && {writingMode:writingType(menu.unit || menu.topic,scenario)}),
+        ...(id==='CE' && (scenario!==block.fleDossier?.scenario || (advanced!=null && advanced!==!!block.fleDossier?.advanced)) && {questions:undefined}),
         advanced:advanced ?? patch.fleDossier.advanced,track:track ?? patch.fleDossier.track}
     }
     const config:PageConfig = {
@@ -231,12 +232,13 @@ export function selectedFlePages(domain:Domain, block:ExerciseBlock, selected:re
     if (id === 'CE' && scenario != null) {
       const lecture = readingBank(menu.unit)?.[scenario]
       const supplement = extraReading(menu.unit,scenario)
+      const count = domain==='fle-a1' ? (config.fleDossier?.advanced ? 10 : 5) : 0
       if (supplement) {
         const size = supplement.source.questions.filter(q=>q.type_reponse==='qcm_texte').length
-        config.tcfFormModes = format==='lignes' || format==='qcm_texte' ? Array(size).fill(format) : undefined
+        config.tcfFormModes = format==='lignes' || format==='qcm_texte' ? Array(count || size).fill(format) : undefined
       } else if (lecture) {
         const mode = readingFormats(menu.unit).find(f=>f===format)
-        config.tcfFormModes = mode ? Array(lecture.length-3).fill(mode) : undefined
+        config.tcfFormModes = mode ? Array(count || lecture.length-3).fill(mode) : undefined
       }
     }
     // Le dossier peut reprendre l’exercice ouvert, y compris une ancienne

@@ -350,7 +350,7 @@ export const cadeaux: { description: string, lecture: Lecture }[] = [
     description: "Alice place une photo d’adultes en classe dans un cadre en bois pendant que ses amis attendent avec un feutre.",
     lecture: [
       "Le tirage photo",
-      "Pour son amie qui quitte Sion, Alice veut un souvenir de leur classe. Elle choisit une photo de groupe à 3 francs et un cadre en bois à 10 francs.",
+      "Pour son amie qui quitte Sion, Alice veut un souvenir de leur classe. Elle choisit une photo de groupe à 3 francs. Elle prend aussi un cadre en bois à 10 francs.",
       "Au laboratoire photo de Sion, Alice commande un souvenir pour son amie qui déménage à Bâle. Elle fait imprimer leur photo de classe pour 3 francs. Un cadre en bois à 10 francs remplace l’album trop lourd pour les bagages. Chacun signe le dos du cadre.",
       ["Qui va quitter Sion ?", "L’amie d’Alice.", "L’amie d’Alice", "Alice", "Le photographe"],
       ["De quel groupe Alice veut-elle un souvenir ?", "Sa classe.", "Sa classe", "Sa famille", "Son club"],

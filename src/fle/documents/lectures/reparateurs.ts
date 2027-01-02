@@ -326,7 +326,7 @@ export const reparateurs:Support[] = [
     ['Quel jour vient le vitrier ?','Mardi','Jeudi','Vendredi'],
     ['Pourquoi laisser l’entrée libre ?','Pour le camion','Pour une fête','Pour des vélos']],
   [['notice'],'Le prix avant les travaux',
-    'Dans notre atelier, le mécanicien vous montre le prix des pièces et celui du travail avant de réparer votre vélo. Pour un montant de plus de cent francs, signez le devis avant de laisser le vélo.',
+    'Dans notre atelier, le mécanicien vous montre le prix des pièces et celui du travail. Il le fait avant de réparer votre vélo. Pour un montant de plus de cent francs, signez le devis avant de laisser le vélo.',
     ['Quel véhicule répare l’atelier ?','Un vélo','Un bus','Un scooter'],
     ['Qui montre les prix ?','Le mécanicien','Le voisin','Le client'],
     ['Quel autre prix voyez-vous avec les pièces ?','Le prix du travail','Le prix du magasin','Le prix du bus'],

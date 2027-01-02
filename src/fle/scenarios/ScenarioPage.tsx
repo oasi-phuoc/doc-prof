@@ -7,7 +7,8 @@ import { readingIndex, extraReading, extraWriting, labels, messagePicture, origi
 import { greetingArt } from '../salutations-texts'
 import { imperativeVerbs } from '@/lib/activity-wording'
 import { renderActivityWords } from '@/components/sheet-copy'
-import { scenePool } from '../comprehension/scenarios'
+import { readingLevel } from '../documents/lectures/support'
+import { readingText, scenePool } from '../comprehension/scenarios'
 import { FleQuestions } from '../comprehension/QuestionList'
 import type { Face } from '../dossier/parcours'
 import { parts } from '../dossier/parcours'
@@ -61,7 +62,7 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
   const advanced = options.advanced
   const scene = source || other ? undefined : production(scenarios(unit)[index],advanced)
   const title = other?.title ?? source?.[0] ?? scene!.title
-  const content = other?.source.support.texte ?? source?.[advanced ? 2 : 1] ?? scene!.content
+  const content = (part==='CE' && (document || other) ? readingText(unit,index,!!advanced) : source?.[advanced ? 2 : 1]) ?? scene!.content
   const layout=other ?? task ?? (part==='CE' ? originalLayout(title,content) : {genre:'situation' as const})
   const promptOnly=options.writingMode && writing && !task?.format && layout.genre==='situation' && writingIndices(unit,'prompt').includes(index)
   const reply=options.writingMode && (task?.genre==='mail' || task?.genre==='sms')
@@ -81,10 +82,11 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
   }
   const reading = part === 'CE'
   const singleVersion=other || (task && task.row[3]===task.row[5])
-  const levelLabel = singleVersion ? labels[layout.genre] : source ? (advanced ? 'Avancé' : 'Facile') : (advanced ? 'Écrit renforcé' : 'Écrit standard')
+  const graded = reading && readingLevel(unit)==='fle-a1'
+  const levelLabel = graded ? (advanced ? 'Difficile · A1.2' : 'Facile · A1.1') : singleVersion ? labels[layout.genre] : source ? (advanced ? 'Avancé' : 'Facile') : (advanced ? 'Écrit renforcé' : 'Écrit standard')
   const facsimile=task || monthImage || (layout.genre!=='situation' && layout.genre!=='dialogue')
-  return <article className="fle-activity fle-dossier fle-scenario" data-step={part} data-unit={unit} data-scenario={index} data-document={facsimile ? layout.genre : undefined} lang="fr">
-    <header><b>{parts[part]}</b>{correction && <span>Corrigé</span>}</header>
+  return <article className="fle-activity fle-dossier fle-scenario" data-step={part} data-unit={unit} data-scenario={index} data-reading={graded ? (advanced ? 'a1.2' : 'a1.1') : undefined} data-document={facsimile ? layout.genre : undefined} lang="fr">
+    <header><b>{parts[part]}{graded && isPoster(layout.genre) && ' · '+levelLabel}</b>{correction && <span>Corrigé</span>}</header>
     {isPoster(layout.genre) ? null : facsimile ? <div className="fd-document-heading"><h2>{title}</h2>
       <b className="fd-level">Situation {index+1} · {levelLabel}</b></div> : <>
       <h2>{title}</h2>
@@ -103,7 +105,7 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
       lines={task && task.row[3]===task.row[5] ? (unit.startsWith('fle-b1-') ? 12 : 8) : (task || monthImage) && advanced ? 8 : undefined}
       advanced={!!advanced} correction={correction}/> : other ? <>
       <p className="fle-instruction"><b>Lisez</b> le document. <b>Cochez</b> ou <b>écrivez</b> la bonne réponse.</p>
-      <FleQuestions pool={scenePool(unit,index,false)} selection={options.questions} correction={correction}/>
+      <FleQuestions pool={scenePool(unit,index,!!advanced)} selection={options.questions} correction={correction}/>
     </> : reading ? <>
       <p className="fle-instruction"><b>Lisez</b> le document.{' '}
         {unit === 'portrait' && 'Repérez les mots qui décrivent la personne. '}

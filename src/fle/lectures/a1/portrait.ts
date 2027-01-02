@@ -305,7 +305,7 @@ export const portrait: { description: string, lecture: Lecture }[] = [
     description: "Chez un marchand de jouets, Sami compare deux poupées à la peau brune et aux yeux marron. Une seule a les cheveux noirs. Un rouleau de papier cadeau est posé à côté.",
     lecture: [
       "Le choix de la poupée",
-      "Au magasin de jouets de Bulle, Sami cherche une poupée pour sa fille Noor. Elle veut une poupée comme elle, avec la peau brune, de grands yeux marron et des cheveux noirs.",
+      "Au magasin de jouets de Bulle, Sami cherche une poupée pour sa fille Noor. Elle veut une poupée qui lui ressemble. Noor a la peau brune, de grands yeux marron et des cheveux noirs.",
       "Sami compare deux poupées à Bulle. Noor, sa fille, veut une poupée qui lui ressemble. Toutes les deux ont la peau brune et de grands yeux marron. La première est blonde. La seconde a les cheveux noirs comme Noor. Sami choisit la seconde et demande un emballage cadeau.",
       ["Pour qui Sami cherche-t-il un jouet ?", "Il cherche un jouet pour sa fille.", "sa fille", "sa sœur", "sa mère"],
       ["Que souhaite Noor au magasin de jouets ?", "Elle souhaite une poupée.", "une poupée", "un ballon", "une voiture"],

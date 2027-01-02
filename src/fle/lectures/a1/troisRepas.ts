@@ -65,7 +65,7 @@ export const troisRepas: { description: string, lecture: Lecture }[] = [
     description: "Sur le quai de Viège, Aya prend son petit déjeuner sur un banc avec une tartine à la confiture et un verre de lait près de son sac.",
     lecture: [
       "La tartine du premier train",
-      "À la gare de Viège, Aya achète une tartine à la confiture et un verre de lait à 6 h. Elle prend son petit déjeuner sur le quai avant de partir à Brigue.",
+      "Il est 6 h à la gare de Viège. Aya achète une tartine à la confiture et un verre de lait. Elle prend son petit déjeuner sur le quai avant de partir à Brigue.",
       "« À six heures, à la gare de Viège, j’achète mon petit déjeuner. Une tartine avec de la confiture et un verre de lait. Je mange sur le quai avant mon train pour Brigue. » Ce matin, Aya trouve le kiosque fermé. Le café de la gare ouvre dans cinq minutes. Elle attend devant le café.",
       ["Qu’y a-t-il sur la tartine d’Aya ?", "De la confiture.", "De la confiture", "Du fromage", "Du miel"],
       ["Dans quelle gare Aya achète-t-elle son petit déjeuner ?", "Viège.", "Viège", "Brigue", "Monthey"],

@@ -356,7 +356,7 @@ export const itineraire:Support[] = [
     ['Combien de plans commander pour recevoir une affiche ?','Vingt','Dix','Deux'],
     ['À qui ce cadeau est-il destiné ?','Aux commerçants du quartier','Aux conducteurs','Aux enfants']],
   [['advert','roles/voiture','Deux personnes discutent devant une voiture.'],'Du parking à la vieille ville',
-    'Laissez votre voiture au parking du Nord et rejoignez la vieille ville à pied en suivant les flèches bleues. Pour trois heures de parking payées le samedi, le guichet donne un plan gratuit du parcours et un billet pour la tour.',
+    'Laissez votre voiture au parking du Nord. Pour rejoindre la vieille ville à pied, suivez les flèches bleues. Pour trois heures de parking payées le samedi, le guichet donne un plan gratuit du parcours et un billet pour la tour.',
     ['Où laisser sa voiture ?','Au parking du Nord','Au pied de la tour','À la mairie'],
     ['Quel signe indique le parcours à pied ?','Des flèches bleues','Des ronds jaunes','Des panneaux rouges'],
     ['Quelle durée de parking faut-il payer le samedi ?','Trois heures','Une heure','Une journée'],

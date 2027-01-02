@@ -350,7 +350,7 @@ export const tempsJournee: { description: string, lecture: Lecture }[] = [
     description: "Dans une rue de Renens devant une école, des enfants traversent avec un adulte. Un livreur arrive à pied avec son colis.",
     lecture: [
       "Le chemin des écoliers",
-      "À Renens, la rue devant l’école est sans voitures le matin de 8 h à 8 h 30 et l’après-midi de 15 h à 15 h 30. À midi, les voitures peuvent passer.",
+      "À Renens, la rue devant l’école est sans voitures le matin de 8 h à 8 h 30. L’après-midi, la rue est aussi sans voitures de 15 h à 15 h 30. À midi, les voitures peuvent passer.",
       "Un chauffeur de Renens lit le panneau près de l’école. « Pas de voitures entre 8 h et 8 h 30, ni entre 15 h et 15 h 30. Passage possible à midi. » Il est 15 h 10. Le chauffeur doit livrer un paquet avant 15 h 20. Il gare sa voiture plus loin et finit le trajet à pied.",
       ["Quand la rue de Renens rouvre-t-elle le matin ?", "À 8 h 30.", "À 8 h 30", "À 8 h", "À 9 h"],
       ["Quel bâtiment se trouve dans la rue de Renens ?", "Une école.", "Une école", "Un cinéma", "Une usine"],

@@ -171,7 +171,7 @@ export const appareils: Lecture[] = [
   ],
   [
     "Les services de la chambre six",
-    "Hôtel à Martigny, chambre 6\nVous pouvez faire du café avec la cafetière et garder votre lait au frais dans le petit réfrigérateur. Vous trouverez les deux appareils dans votre chambre.",
+    "Hôtel à Martigny, chambre 6\nVous pouvez faire du café avec la cafetière. Vous pouvez aussi garder votre lait au frais dans le petit réfrigérateur. Vous trouverez les deux appareils dans votre chambre.",
     "« Bienvenue dans notre hôtel à Martigny. Voici la clé de la chambre 6. Vous y trouverez une cafetière pour le café et un petit réfrigérateur pour garder le lait au frais. »\n« On peut aussi repasser et réchauffer un plat ? »\n« Passez à la réception pour emprunter un fer. Notre micro-ondes reste dans la cuisine commune au rez-de-chaussée. »",
     ["Dans quel logement les voyageurs arrivent-ils ?", "Ils arrivent dans un hôtel à Martigny.", "un hôtel", "un camping", "une maison"],
     ["Quel numéro porte leur chambre à Martigny ?", "C’est la chambre 6.", "6", "9", "16"],

@@ -1,0 +1,1102 @@
+[
+  [
+    "!Le pantalon de mon fils",
+    "",
+    "J’aimerais garder la même couleur parce que mon fils doit porter du bleu pour le concert de son école. Le concert a lieu jeudi soir. Si vous n’avez plus ce pantalon en magasin, pourriez-vous regarder dans votre autre boutique, près de la gare ?",
+    ["Pourquoi Samira tient-elle à la couleur ?", "Pour respecter la tenue du concert", "Pour cacher une tache", "Pour l’assortir à un sac"],
+    ["Quelle couleur faut-il garder ?", "Le bleu", "Le gris", "Le vert"],
+    ["Qui organise le concert ?", "L’école de son fils", "Une boutique", "La ville"],
+    ["Quand son fils va-t-il jouer ?", "Jeudi soir", "Samedi matin", "Lundi soir"],
+    ["Si la taille manque, quelle solution propose-t-elle ?", "Vérifier dans l’autre boutique", "Demander un remboursement", "Choisir un pantalon plus petit"]
+  ],
+  [
+    "!Un premier cours",
+    "",
+    "Sara — Si je viens à vélo demain, où est-ce que je peux le laisser ?\nPaul — Dans la cour, sous le toit bleu. Comme la grille ferme à midi, passez par la bibliothèque pour sortir après le cours.",
+    ["Comment Sara pense-t-elle venir demain ?", "À vélo", "En bus", "En voiture"],
+    ["Dans quel espace peut-elle laisser son vélo ?", "Dans la cour", "Dans le hall", "Dans la rue"],
+    ["Quel repère permet de trouver la place ?", "Un toit bleu", "Un banc vert", "Un mur jaune"],
+    ["Quand la grille ferme-t-elle ?", "À midi", "À onze heures", "À quinze heures"],
+    ["Par où Sara peut-elle repartir après la fermeture ?", "Par la bibliothèque", "Par la grille de la cour", "Par la salle des professeurs"]
+  ],
+  [
+    "!Deux amies au parc",
+    "",
+    "Nora — On peut se mettre près de la fontaine, à l’ombre des arbres. Comme les bancs sont souvent occupés, je prendrai ma couverture.\nLéa — Bonne idée, on pourra s’asseoir dans l’herbe.",
+    ["Où Nora propose-t-elle de s’installer ?", "Près de la fontaine", "Près du kiosque", "Devant le café"],
+    ["Que donnent les arbres aux deux amies ?", "De l’ombre", "Des pommes à cueillir", "Un abri pour les vélos"],
+    ["Pourquoi Nora prévoit-elle une autre solution ?", "Les bancs sont souvent pris", "Le parc est fermé", "La fontaine est en panne"],
+    ["Quel objet Nora va-t-elle apporter ?", "Une couverture", "Une chaise", "Un panier"],
+    ["Sur quoi les amies pourront-elles s’asseoir ?", "Sur l’herbe", "Sur une marche", "Sur le mur"]
+  ],
+  [
+    "!Une veste pour samedi",
+    "",
+    "Vendeur — C’est pour une fête ?\nCliente — Oui, pour un mariage. Et s’il pleut, est-ce que je peux la laver en machine ?\nVendeur — Non, ce tissu est fragile. Il faut la laver à la main, dans de l’eau froide.\nCliente — D’accord, je ferai attention.",
+    ["Pour quelle fête la cliente achète-t-elle la veste ?", "Un mariage", "Un anniversaire", "Une fête de quartier"],
+    ["Quel temps l’inquiète ?", "La pluie", "La chaleur", "Le vent"],
+    ["Pourquoi faut-il faire attention au lavage ?", "Le tissu est fragile", "La veste est trop longue", "Un bouton manque"],
+    ["Comment doit-elle laver son achat ?", "À la main", "En machine", "À sec uniquement"],
+    ["Quelle eau le vendeur conseille-t-il ?", "De l’eau froide", "De l’eau tiède", "De l’eau chaude"]
+  ],
+  [
+    "!La chaise de Nour",
+    "",
+    "Nour — Où est-ce que je peux poser mon sac ?\nLéo — Sous la table, du côté du mur. La professeure passe souvent entre les rangées avec un chariot et elle a besoin de place.",
+    ["Que veut ranger Nour ?", "Son sac", "Son manteau", "Son cahier"],
+    ["Sous quel meuble peut-elle le mettre ?", "La table", "Une armoire", "Un banc"],
+    ["De quel côté doit-elle le poser ?", "Du côté du mur", "Du côté du passage", "Du côté de la porte"],
+    ["Qui circule entre les rangées ?", "La professeure", "Le directeur", "La concierge"],
+    ["Pourquoi faut-il garder le passage libre ?", "Pour laisser passer un chariot", "Pour ouvrir un placard", "Pour jouer au ballon"]
+  ],
+  [
+    "!Le banc rouge",
+    "",
+    "Il y a beaucoup de monde à cause de la fête du quartier.\nSi on se perd encore, on se retrouve devant la fontaine, près du marchand de glaces. Mon téléphone n’a presque plus de batterie.",
+    ["Pourquoi le parc est-il si animé ?", "Il y a une fête de quartier", "Il y a un match", "Le marché vient de fermer"],
+    ["Dans quel cas faut-il changer de lieu ?", "Si les deux personnes se perdent", "Si le parc ferme", "Si la pluie commence"],
+    ["Quel est le nouveau point de rencontre en cas de problème ?", "La fontaine", "La sortie du parc", "Le terrain de sport"],
+    ["Que vend la personne près de ce point de rencontre ?", "Des glaces", "Des fleurs", "Des journaux"],
+    ["Pourquoi sera-t-il peut-être difficile de se téléphoner ?", "La batterie est presque vide", "Le téléphone est resté à la maison", "Le numéro a changé"]
+  ],
+  [
+    "a1-l10 tenue matieres accessoires couleurs cadeaux",
+    "échange|rembours|trop (?:petit|grand|long|court|larg|serr)|taille [SML]|pointure|essayage",
+    "En cas d’échange, la boutique garde les articles réservés pendant trois jours. Pour éviter un deuxième déplacement, il vaut mieux vérifier le stock par téléphone avant de partir. Le numéro du rayon se trouve au dos du ticket.",
+    ["Que fait la boutique avec les articles réservés ?", "Elle les garde de côté", "Elle les renvoie à l’usine", "Elle les vend tout de suite"],
+    ["Combien de temps dure la réservation ?", "Trois jours", "Une semaine", "Une journée"],
+    ["Quel renseignement vaut-il mieux demander ?", "Si l’article est disponible", "Si le parking est gratuit", "Si le magasin ferme à midi"],
+    ["Comment obtenir ce renseignement avant le trajet ?", "Par téléphone", "Par courrier postal", "En allant sur place"],
+    ["Où trouver le numéro du rayon ?", "Au dos du ticket", "Sur l’étiquette de taille", "Dans la vitrine"]
+  ],
+  [
+    "a1-l16 billets itineraire a1-l15",
+    "trains?(?! de | d’)|voie [0-9]|quai|correspondance",
+    "En ce moment, des travaux ferment le passage sous les voies. Pour changer de quai, il faut passer par la nouvelle passerelle. Avec une valise, mieux vaut prendre l’ascenseur à côté du kiosque et prévoir cinq minutes de plus.",
+    ["Pourquoi ne peut-on plus passer sous les voies ?", "À cause de travaux", "À cause de la neige", "À cause d’une grève"],
+    ["Quel chemin permet de rejoindre un autre quai ?", "La passerelle", "Un tunnel", "La rue commerçante"],
+    ["Pour qui l’ascenseur est-il particulièrement pratique ?", "Les voyageurs avec une valise", "Les vendeurs de billets", "Les chauffeurs de bus"],
+    ["Quel commerce permet de repérer l’ascenseur ?", "Le kiosque", "La pharmacie", "Le café"],
+    ["Combien de temps faut-il ajouter au trajet ?", "Cinq minutes", "Un quart d’heure", "Une demi-heure"]
+  ],
+  [
+    "a1-l17 formalites bagages",
+    "aéroport|embarquement|avion|vols?(?!et)|douane",
+    "À l’aéroport, les écrans indiquent les vols en deux langues. Quand l’heure prévue change, la nouvelle heure apparaît en orange. Pour recevoir les changements sur son téléphone, il suffit de scanner le code sous le numéro du vol.",
+    ["Où peut-on lire les horaires dans le bâtiment ?", "Sur les écrans", "Sur les portes des taxis", "Sur les valises"],
+    ["Dans combien de langues ces informations sont-elles disponibles ?", "Deux", "Trois", "Quatre"],
+    ["Dans quel cas une heure apparaît-elle en couleur ?", "Quand l’horaire change", "Quand le vol est complet", "Quand il n’y a plus de places assises"],
+    ["Quelle couleur faut-il surveiller ?", "Orange", "Bleue", "Verte"],
+    ["Que permet le code sous le numéro du vol ?", "Recevoir les changements sur son téléphone", "Choisir un siège", "Payer un supplément"]
+  ],
+  [
+    "a1-l15 itineraire billets autocar",
+    "bus|tram|autocar|arrêt de|ligne [0-9]",
+    "Sur cette ligne, un écran montre le prochain arrêt. Si l’écran ne fonctionne pas, on peut écouter les annonces ou demander au conducteur de prévenir les voyageurs. Le bouton rouge sert à demander l’arrêt, même quand le véhicule est presque vide.",
+    ["Quelle information donne l’écran pendant le trajet ?", "Le prochain arrêt", "Le prix du billet", "Le nom du conducteur"],
+    ["Que peut-on écouter en cas de panne de l’écran ?", "Les annonces", "Un concert", "Un cours de langue"],
+    ["À qui demander de signaler le bon endroit pour descendre ?", "Au conducteur", "Au mécanicien", "Au vendeur du kiosque"],
+    ["Comment demander l’arrêt ?", "En appuyant sur le bouton rouge", "En ouvrant la porte", "En levant son billet"],
+    ["Quand le véhicule est presque vide, que faut-il faire pour descendre ?", "Utiliser le même bouton", "Attendre le dernier arrêt", "Changer de véhicule"]
+  ],
+  [
+    "paysages meteo saisons a1-l19",
+    "montagne|sentier|randonnée|forêt|sommet|pâturage|promenade|chalet",
+    "Dans la région, les chemins faciles sont indiqués en jaune. Après une forte pluie, le petit pont en bois devient glissant. Pour traverser en sécurité, les marcheurs peuvent faire un détour de dix minutes par le village.",
+    ["Quelle couleur indique les chemins faciles ?", "Le jaune", "Le noir", "Le violet"],
+    ["Quel endroit peut devenir dangereux ?", "Le petit pont", "La place du village", "La route principale"],
+    ["De quoi le pont est-il fait ?", "De bois", "De métal", "De pierre"],
+    ["Quand faut-il être particulièrement prudent ?", "Après une forte pluie", "Avant le lever du soleil", "Pendant les vacances"],
+    ["Par où passe le chemin plus sûr ?", "Par le village", "Par le sommet", "Par une rivière"]
+  ],
+  [
+    "musees lieuxCulturels artistes a1-l20 lieuxVille",
+    "musée|exposition|galerie d’art|tableaux",
+    "Pour mieux comprendre les œuvres, les visiteurs peuvent écouter de courtes histoires sur leur téléphone. Il faut chercher le numéro sous chaque œuvre et le taper dans l’application gratuite. À l’accueil, on prête des écouteurs contre une pièce d’identité.",
+    ["Que peut-on écouter pendant la visite ?", "De courtes histoires", "Les nouvelles du jour", "Un cours de sport"],
+    ["Où faut-il chercher le numéro à taper ?", "Sous l’œuvre", "Sur le billet de train", "À la sortie"],
+    ["Combien coûte l’application ?", "Elle est gratuite", "Deux francs", "Cinq francs"],
+    ["Quel matériel peut-on emprunter ?", "Des écouteurs", "Un appareil photo", "Une tablette"],
+    ["Que doit-on laisser pour obtenir le matériel ?", "Une pièce d’identité", "Une carte de bus", "Une clé de voiture"]
+  ],
+  [
+    "a1-l20 artistes lieuxCulturels",
+    "théâtre|concert|cinéma|spectacle|billetterie|salle de concert",
+    "Quand la salle est pleine, les personnes sans billet peuvent laisser leur nom à la caisse. Si une place se libère, on les appelle dans l’ordre de la liste. Il faut rester près de l’entrée car la place est gardée cinq minutes seulement.",
+    ["Que peut faire une personne sans billet si la salle est pleine ?", "Donner son nom", "Entrer sans payer", "Choisir un siège"],
+    ["Où peut-on se mettre sur la liste ?", "À la caisse", "Au vestiaire", "Sur la scène"],
+    ["Dans quel ordre les personnes sont-elles appelées ?", "Dans l’ordre des inscriptions", "Par âge", "Par ordre alphabétique"],
+    ["Pourquoi rester près de l’entrée ?", "Pour répondre rapidement à l’appel", "Pour voir les artistes sortir", "Pour garder la porte ouverte"],
+    ["Combien de temps garde-t-on une place libre ?", "Cinq minutes", "Une demi-heure", "Une heure"]
+  ],
+  [
+    "a1-l18 chambre pension",
+    "hôtel|réception|chambre|pension complète|demi-pension|auberge",
+    "Le jour du départ, même après avoir rendu la clé, les clients peuvent laisser leurs bagages à la réception. Le service est gratuit jusqu’à dix-huit heures. Pour récupérer les sacs, il faut présenter le petit carton remis au dépôt.",
+    ["Quand les clients peuvent-ils encore laisser leurs affaires ?", "Après avoir rendu la clé", "Seulement avant de payer", "Uniquement la veille"],
+    ["Où les bagages sont-ils gardés ?", "À la réception", "Dans le jardin", "Dans la cuisine"],
+    ["Jusqu’à quelle heure le dépôt est-il gratuit ?", "18 h", "16 h", "20 h"],
+    ["Que reçoit-on en déposant les sacs ?", "Un petit carton", "Un cadenas", "Une enveloppe"],
+    ["À quoi sert le carton ?", "À reprendre les bagages", "À ouvrir la chambre", "À payer le repas"]
+  ],
+  [
+    "a1-l14 medicaments garde soins",
+    "pharmacie|pharmacien|ordonnance|médicament|gélule|comprimé",
+    "À la pharmacie, on peut demander une étiquette en gros caractères si les petites lettres sont difficiles à lire. La pharmacienne la prépare sur place, sans frais, et la colle sur la boîte pour éviter les erreurs à la maison.",
+    ["Qui peut profiter de la nouvelle étiquette ?", "Une personne qui lit mal les petites lettres", "Uniquement un médecin", "Uniquement un enfant"],
+    ["Qu’est-ce qui change sur cette étiquette ?", "La taille des lettres", "Le nom du produit", "La date du jour"],
+    ["Qui prépare l’étiquette ?", "La pharmacienne", "La secrétaire de mairie", "Le fabricant du téléphone"],
+    ["Quel supplément faut-il payer ?", "Aucun", "Trois francs", "Le prix d’une boîte"],
+    ["À quoi sert l’étiquette une fois à la maison ?", "À éviter les erreurs", "À demander une facture", "À prendre rendez-vous"]
+  ],
+  [
+    "a1-l13 consultation symptomes soignants centres blessures",
+    "cabinet|médecin|consultation|dentiste|hôpital|soins|infirmi|soignant|urgences|rendez-vous",
+    "Si la personne a du mal à expliquer son problème en français, elle peut demander un interprète. Il faut indiquer la langue souhaitée au secrétariat, de préférence la veille. L’interprète peut aussi participer par téléphone.",
+    ["Dans quel cas peut-on demander de l’aide pour parler ?", "Si on a du mal à expliquer son problème en français", "Si on a perdu sa carte de bus", "Si on veut changer de chambre"],
+    ["Quel professionnel peut faciliter la discussion ?", "Un interprète", "Un chauffeur", "Un comptable"],
+    ["Quel renseignement faut-il donner au secrétariat ?", "La langue souhaitée", "Le métier des parents", "Le numéro de l’école"],
+    ["Quand vaut-il mieux faire cette demande ?", "Le jour précédent", "Après la consultation", "Un mois après"],
+    ["Comment cette personne peut-elle aider à distance ?", "Par téléphone", "Par courrier postal", "Avec un plan de la ville"]
+  ],
+  [
+    "vieClasse devoirs a1-l07 materiel",
+    "absence|absent|manqué|manque (?:le|un)|malade|rattrap",
+    "Quand un élève manque une journée, un camarade note le travail dans un cahier vert. Le lendemain, ils le regardent ensemble avant le début du cours. Si une consigne reste difficile, le professeur prend le temps de l’expliquer à nouveau.",
+    ["Que fait un camarade en cas d’absence ?", "Il note le travail", "Il ferme la salle", "Il appelle la mairie"],
+    ["Quelle est la couleur du cahier utilisé pour les absences ?", "Verte", "Rouge", "Bleue"],
+    ["Quand les deux élèves regardent-ils le cahier ?", "Avant le cours du lendemain", "Pendant les vacances", "À la fin du mois"],
+    ["Comment les élèves consultent-ils les notes ?", "Ensemble", "Chacun chez soi", "Avec les parents"],
+    ["Que fait le professeur en cas de difficulté ?", "Il explique encore la consigne", "Il annule le travail", "Il change la date du cours"]
+  ],
+  [
+    "inscription formalites identite campus",
+    "inscription|s’inscrire|inscrire|formulaire|dossier|certificat",
+    "Une personne est disponible pour aider à remplir les papiers le mercredi matin. Comme il y a souvent une file d’attente, des numéros sont distribués à l’entrée. Il faut garder son numéro jusqu’à ce qu’il apparaisse sur l’écran.",
+    ["Quel service est proposé le mercredi ?", "Une aide pour remplir les papiers", "Un cours de sport", "Une visite guidée"],
+    ["À quel moment de la journée cette aide est-elle disponible ?", "Le matin", "À midi", "Le soir"],
+    ["Pourquoi distribue-t-on des numéros ?", "Pour organiser la file d’attente", "Pour faire gagner des cadeaux", "Pour compter les documents"],
+    ["Où reçoit-on son numéro ?", "À l’entrée", "À la sortie", "Par courrier"],
+    ["Comment sait-on que son tour est arrivé ?", "Le numéro apparaît sur l’écran", "Une cloche sonne dans la rue", "Un message arrive à la maison"]
+  ],
+  [
+    "campus vieClasse lieuxVille lieuxCulturels devoirs",
+    "bibliothèque|médiathèque",
+    "Pour les personnes qui préfèrent écouter une histoire, la bibliothèque du quartier prête aussi des livres audio. Il est possible de les garder trois semaines. En cas de retard, il suffit de téléphoner pour demander une semaine de plus.",
+    ["Que peut-on emprunter pour écouter une histoire ?", "Un livre audio", "Un album de photos", "Un journal"],
+    ["Où ce prêt est-il possible ?", "À la bibliothèque du quartier", "À la boulangerie", "À la gare"],
+    ["Combien de temps dure le prêt au départ ?", "Trois semaines", "Trois mois", "Dix jours"],
+    ["Comment demander un délai supplémentaire ?", "Par téléphone", "Par courrier uniquement", "En achetant le livre"],
+    ["Combien de temps peut durer le prêt avec le délai supplémentaire ?", "Quatre semaines", "Deux semaines", "Six semaines"]
+  ],
+  [
+    "voisinage logements a1-l06 a1-l04 adresse",
+    "immeuble|locataire|concierge|buanderie|ascenseur",
+    "Pour les questions de la vie de l’immeuble, une boîte en bois est fixée près des boîtes aux lettres. Le concierge la vide le vendredi. Il répond sur le panneau du hall, sans écrire le nom des personnes qui ont laissé un mot.",
+    ["À quoi sert la boîte en bois ?", "À déposer des questions sur l’immeuble", "À ranger des clés", "À recevoir des colis"],
+    ["Où est-elle installée ?", "Près des boîtes aux lettres", "Au garage", "Dans la cave"],
+    ["Qui relève les messages ?", "Le concierge", "Le facteur", "Le propriétaire du magasin"],
+    ["Quel jour les mots sont-ils ramassés ?", "Le vendredi", "Le lundi", "Le dimanche"],
+    ["Comment le concierge protège-t-il les habitants ?", "Il ne publie pas leurs noms", "Il ferme les fenêtres", "Il retire les boîtes aux lettres"]
+  ],
+  [
+    "viennoiseries a1-l12 patisseries a1-l11",
+    "boulangerie|viennoiserie|croissant|brioche|pâtisserie|boulanger",
+    "Pour les commandes à emporter, la boulangerie utilise maintenant des sacs en papier. Sur chaque sac, la vendeuse écrit le prénom du client et l’heure de passage. Ainsi, même quand deux clients portent le même prénom, elle retrouve la bonne commande.",
+    ["Qu’est-ce qui a changé pour les commandes à emporter ?", "L’emballage", "Le prix du pain", "Le jour de fermeture"],
+    ["En quelle matière sont les sacs ?", "En papier", "En tissu", "En plastique"],
+    ["Qui prépare les indications sur les sacs ?", "La vendeuse", "Un client", "Un livreur"],
+    ["Quelle information accompagne le prénom ?", "L’heure de passage", "La date de naissance", "La rue du client"],
+    ["Quel problème cette habitude permet-elle d’éviter ?", "Confondre deux commandes", "Oublier la monnaie", "Fermer trop tard"]
+  ],
+  [
+    "troisRepas buffet pension a1-l12 a1-l11 boissons",
+    "restaurant|cantine|menu|cafétéria|serveur|serveuse|buffet",
+    "Les personnes qui ne peuvent pas manger certains aliments peuvent consulter un petit classeur. Il se trouve près de la caisse et présente les ingrédients de chaque plat. Comme le menu change souvent, le personnel met les pages à jour chaque matin.",
+    ["À qui le classeur est-il particulièrement utile ?", "Aux personnes qui doivent éviter des aliments", "Aux livreurs", "Aux personnes qui cherchent un emploi"],
+    ["Où peut-on le consulter ?", "Près de la caisse", "Dans la réserve", "À la sortie du parking"],
+    ["Quelle information y trouve-t-on ?", "La composition des plats", "Les salaires", "Les horaires du bus"],
+    ["Pourquoi le personnel change-t-il les pages ?", "Le menu varie", "Le papier est trop épais", "La caisse est fermée"],
+    ["À quelle fréquence les pages sont-elles vérifiées ?", "Tous les matins", "Une fois par an", "Une fois par mois"]
+  ],
+  [
+    "a1-l10 cadeaux couleurs accessoires matieres tenue",
+    "magasin|boutique|rayon |cabine|vitrine|caisse",
+    "Depuis le mois dernier, le magasin propose une caisse plus calme le mercredi après-midi. La musique est coupée et les clients ont le temps de ranger leurs achats. Une petite tortue dessinée sur une pancarte permet de trouver cette caisse.",
+    ["Quelle nouveauté le magasin propose-t-il ?", "Une caisse plus calme", "Une deuxième entrée", "Une livraison en bus"],
+    ["Depuis quand existe cette possibilité ?", "Depuis le mois dernier", "Depuis hier matin", "Depuis trois ans"],
+    ["Quand peut-on profiter de ce service ?", "Le mercredi après-midi", "Le lundi matin", "Tous les soirs"],
+    ["Comment le magasin réduit-il le bruit ?", "Il coupe la musique", "Il ferme toutes les caisses", "Il ouvre les fenêtres"],
+    ["Quel dessin aide à trouver la bonne caisse ?", "Une tortue", "Un oiseau", "Un poisson"]
+  ],
+  [
+    "a1-l15 voiture itineraire a1-l19",
+    "vélo|cycliste",
+    "Depuis peu, la ville met des outils à la disposition des cyclistes près de la mairie. La pompe est gratuite. Pour ouvrir la boîte à outils, il faut demander une clé au café voisin et la rapporter avant la fermeture.",
+    ["Qui peut utiliser cette installation ?", "Les cyclistes", "Les skieurs", "Les passagers du bateau"],
+    ["Près de quel bâtiment se trouve le matériel ?", "La mairie", "La gare", "Le collège"],
+    ["Quel appareil peut-on utiliser gratuitement ?", "Une pompe", "Une machine à café", "Un téléphone"],
+    ["Où demander la clé de la boîte ?", "Au café voisin", "À la poste", "Chez le médecin"],
+    ["Que doit-on faire avant la fermeture ?", "Rendre la clé", "Acheter un vélo", "Payer le café"]
+  ],
+  [
+    "voiture a1-l15",
+    "covoiturage|passager|dépose|chercher|partage",
+    "Pour faciliter les trajets en voiture, la commune a réservé trois places près de la poste. Elles permettent de prendre ou de déposer des passagers. On peut y rester dix minutes gratuitement, à condition de mettre un disque derrière la vitre.",
+    ["Qui a réservé des places pour les voitures ?", "La commune", "Le club de sport", "La banque"],
+    ["Combien de places sont prévues ?", "Trois", "Cinq", "Dix"],
+    ["À quoi servent ces places ?", "À prendre ou déposer des passagers", "À laver les voitures", "À passer la nuit"],
+    ["Combien de temps peut-on y rester sans payer ?", "Dix minutes", "Une heure", "Une journée"],
+    ["À quelle condition le stationnement est-il gratuit ?", "Il faut mettre un disque", "Il faut acheter un timbre", "Il faut laisser une clé"]
+  ],
+  [
+    "patisseries viennoiseries",
+    "gâteau|tarte|dessert|chocolat|biscuits?",
+    "Pour transporter les desserts sans les abîmer, la pâtisserie du quartier prête des boîtes solides. Il faut laisser une pièce de cinq francs par boîte. On récupère son argent quand on rapporte la boîte propre, même plusieurs jours après.",
+    ["Pourquoi utiliser une boîte solide ?", "Pour protéger les desserts", "Pour payer moins de taxes", "Pour mesurer le sucre"],
+    ["Quel commerce prête les boîtes ?", "La pâtisserie", "La pharmacie", "La librairie"],
+    ["Quelle somme faut-il laisser pour une boîte ?", "Cinq francs", "Deux francs", "Dix francs"],
+    ["Dans quel état faut-il rapporter la boîte ?", "Propre", "Pleine", "Encore chaude"],
+    ["Que reçoit-on au retour de la boîte ?", "Son argent", "Une carte de fidélité", "Une nouvelle recette"]
+  ],
+  [
+    "marche",
+    "marché|fruits?|légumes?|pommes?|poires?|carottes?",
+    "Au marché du samedi, les fruits et les légumes qui ont une forme amusante coûtent moins cher. Ils ont pourtant le même goût que les autres. À partir de midi, les producteurs proposent aussi des paniers à partager entre deux familles.",
+    ["Quand le marché a-t-il lieu ?", "Le samedi", "Le jeudi", "Le mardi"],
+    ["Qu’est-ce qui explique le prix plus bas ?", "La forme des produits", "La taille du marché", "La fin de la saison"],
+    ["Quelle qualité reste la même ?", "Le goût", "Le prix", "La forme"],
+    ["À quel moment les paniers sont-ils proposés ?", "À partir de midi", "Avant six heures", "Le soir seulement"],
+    ["Pour combien de familles un panier est-il prévu ?", "Deux", "Trois", "Cinq"]
+  ],
+  [
+    "a1-l19",
+    "entraînement|club|essayer|séance|tennis|football|basket|badminton|gymnase",
+    "Pour les personnes qui viennent essayer un sport pour la première fois, le club prête du matériel. Il faut simplement prévenir la responsable deux jours avant la séance. Elle prépare un sac au nom de chaque personne et le laisse au vestiaire.",
+    ["À qui s’adresse le prêt du club ?", "Aux personnes qui essaient un sport", "Aux arbitres", "Aux spectateurs"],
+    ["Quel avantage offre le club ?", "On peut emprunter le matériel", "On gagne un voyage", "On peut changer de métier"],
+    ["Qui doit être prévenu à l’avance ?", "La responsable", "Le médecin", "Le gardien du parking"],
+    ["Quel délai faut-il respecter pour demander ce prêt ?", "Deux jours", "Trois semaines", "Une heure"],
+    ["Où peut-on trouver le sac à son nom ?", "Au vestiaire", "Au bureau de poste", "À la pharmacie"]
+  ],
+  [
+    "animaux voisinage",
+    "chien|chat(?!eau)|lapin|animal|animaux|chiot|oiseau|hamster|tortue",
+    "Dans le quartier, plusieurs voisins s’entraident pour les animaux. En cas d’absence, on peut laisser un message dans le groupe en indiquant les dates et les soins nécessaires. Avant de confier son animal, on rencontre la personne chez soi.",
+    ["Qui organise cette entraide ?", "Des voisins", "Des vétérinaires", "Des commerçants"],
+    ["Dans quelle situation ce groupe est-il utile ?", "Quand on doit s’absenter", "Quand on veut déménager seul", "Quand on cherche un travail"],
+    ["Comment signaler son besoin ?", "Par un message au groupe", "Par une affiche en gare", "Par une lettre au maire"],
+    ["Que faut-il préciser en plus des dates ?", "Les soins nécessaires", "Le prix du logement", "La couleur de la maison"],
+    ["Que fait-on avant de laisser l’animal ?", "On rencontre la personne à la maison", "On achète une cage", "On ferme le groupe"]
+  ],
+  [
+    "meteo saisons paysages",
+    "pluie|météo|orage|nuage|soleil|neige|brouillard|il pleut|il neige|vent fort",
+    "Depuis le début de la semaine, la radio locale donne la météo deux fois par heure. Juste avant les informations, une journaliste indique aussi les routes à éviter. Les personnes qui ont manqué le bulletin peuvent le réécouter sur le site de la radio.",
+    ["Quel média donne régulièrement la météo ?", "La radio locale", "Un journal sur papier", "Le cinéma"],
+    ["Depuis quand le rythme des bulletins a-t-il changé ?", "Depuis le début de la semaine", "Depuis deux mois", "Depuis l’année dernière"],
+    ["Combien de bulletins passent en une heure ?", "Deux", "Trois", "Quatre"],
+    ["Quelle autre information donne la journaliste ?", "Les routes à éviter", "Le prix des billets", "Les heures des repas"],
+    ["Où retrouver un bulletin déjà passé ?", "Sur le site de la radio", "Au guichet de la gare", "Sur une carte routière"]
+  ],
+  [
+    "bagages a1-l17 autocar a1-l16",
+    "valise|bagage|sac de voyage",
+    "Quand deux valises se ressemblent, un ruban de couleur autour de la poignée aide à reconnaître la bonne. À l’intérieur, une carte avec un numéro de téléphone permet de retrouver le propriétaire, même si l’étiquette extérieure tombe pendant le trajet.",
+    ["Quand un ruban est-il particulièrement utile ?", "Quand des valises sont semblables", "Quand le billet est trop cher", "Quand le train est plein"],
+    ["Où fixer le ruban ?", "Sur la poignée", "Dans une poche", "Sous une roue"],
+    ["Quelle information écrire sur la carte ?", "Un numéro de téléphone", "Le prix du voyage", "La date de naissance"],
+    ["Où garder la carte de contact ?", "Dans le bagage", "Sur le quai", "Dans la salle d’attente"],
+    ["Quel problème la carte permet-elle de résoudre ?", "Identifier le propriétaire malgré la perte de l’étiquette", "Ouvrir un cadenas", "Peser les affaires"]
+  ],
+  [
+    "formalites identite etatCivil inscription",
+    "passeport|pièce d’identité|carte d’identité|permis de séjour|acte de|document officiel",
+    "À la commune, il est possible de faire vérifier ses papiers avant de les envoyer. Ce service est gratuit le jeudi matin. En cas d’erreur dans un nom, il faut apporter le document original car une photo sur le téléphone ne suffit pas.",
+    ["Quelle aide propose la commune ?", "Vérifier les papiers", "Prendre une photo de classe", "Réparer un téléphone"],
+    ["À quel moment de la démarche cette aide est-elle utile ?", "Avant l’envoi", "Après la livraison", "Après le paiement du transport"],
+    ["Quand le contrôle est-il gratuit ?", "Le jeudi matin", "Le jeudi soir", "Le samedi midi"],
+    ["Que faut-il apporter si un nom est incorrect ?", "Le document original", "Une carte de magasin", "Un billet de bus"],
+    ["Quelle preuve ne suffit pas pour corriger un nom ?", "Une photo sur le téléphone", "Le document original", "Un document officiel sur papier"]
+  ],
+  [
+    "recette",
+    "grammes|farine|mesure|pèse|peser|kilo",
+    "Pour mesurer les ingrédients, on peut poser le bol vide sur la balance et appuyer sur le bouton de droite. Quand l’écran affiche zéro, on ajoute le premier ingrédient. De cette manière, le poids du bol ne compte pas.",
+    ["Quel appareil permet de mesurer les ingrédients ?", "Une balance", "Un four", "Un réveil"],
+    ["Que pose-t-on sur l’appareil au début ?", "Un bol vide", "Une assiette pleine", "Un verre de lait"],
+    ["Sur quel bouton faut-il appuyer ?", "Celui de droite", "Celui du milieu", "Celui de gauche"],
+    ["Quel nombre doit apparaître avant de commencer à remplir le bol ?", "Zéro", "Un", "Dix"],
+    ["Pourquoi remet-on la balance à zéro ?", "Pour ne pas compter le poids du bol", "Pour changer de recette", "Pour vérifier l’heure"]
+  ],
+  [
+    "a1-l13 consultation symptomes soignants centres monCorps blessures",
+    "douleur|mal (?:au|à|aux)|blessure|symptôme",
+    "Pour expliquer où on a mal, on peut utiliser le dessin du corps disponible à l’accueil du centre de santé. Sur le dessin, on entoure la partie qui fait mal. À côté, on note depuis quand la douleur est là et si elle revient la nuit.",
+    ["Quel support aide à expliquer une douleur ?", "Un dessin du corps", "Un plan de la ville", "Un calendrier scolaire"],
+    ["Où peut-on obtenir ce support ?", "Au centre de santé", "Au marché", "À l’école de conduite"],
+    ["Comment indiquer la partie douloureuse ?", "En l’entourant", "En la cachant", "En la découpant"],
+    ["Quelle indication de temps faut-il noter ?", "Le début de la douleur", "La fin du mois", "La prochaine fête"],
+    ["Que faut-il préciser pour la nuit ?", "Si la douleur revient", "Si on écoute la radio", "Si on travaille tôt"]
+  ],
+  [
+    "artistes lieuxCulturels",
+    "chanson|musicien|chanteur|chanteuse",
+    "Pour découvrir de nouvelles chansons, la bibliothèque propose une séance d’écoute le dernier vendredi du mois. Chacun apporte un morceau et raconte en quelques mots pourquoi il l’a choisi. À la fin, le groupe choisit un titre à apprendre ensemble.",
+    ["Quel lieu propose la séance d’écoute ?", "La bibliothèque", "La gare", "Le stade"],
+    ["Quand a-t-elle lieu ?", "Le dernier vendredi du mois", "Tous les dimanches", "Le premier lundi du mois"],
+    ["Que doit apporter chaque participant ?", "Un morceau de musique", "Un instrument neuf", "Une affiche"],
+    ["Que doit expliquer chaque personne ?", "La raison de son choix", "Son chemin pour venir", "Le prix de son billet"],
+    ["Que fait le groupe pour terminer ?", "Il choisit une chanson à apprendre", "Il vend des disques", "Il prépare un repas"]
+  ],
+  [
+    "parente a1-l02 etatCivil",
+    "photo|album|souvenir",
+    "Dans le quartier, les familles peuvent emprunter un grand album pour raconter leur histoire. On y glisse des copies de photos et on écrit sous chaque image le prénom des personnes et leur lien de famille. Les originaux restent à la maison.",
+    ["Qui peut emprunter l’album ?", "Les familles du quartier", "Les touristes de passage", "Les vendeurs du marché"],
+    ["À quoi sert cet album ?", "À raconter une histoire de famille", "À ranger des factures", "À préparer un voyage"],
+    ["Que place-t-on dans l’album ?", "Des copies de photos", "Des photos originales", "Des cartes bancaires"],
+    ["Quelle information ajoute-t-on au prénom ?", "Le lien de famille", "Le prix de la photo", "L’adresse du magasin"],
+    ["Où garde-t-on les photos originales ?", "À la maison", "À la mairie", "À la banque"]
+  ],
+  [
+    "entreprise outilsBureau a1-l09",
+    "absence|absent|appel|téléphone|répondeur",
+    "Quand une personne de l’équipe est absente, un collègue prend les messages dans un carnet bleu. Il note l’heure de l’appel et le numéro à rappeler. Pour que les informations restent privées, le carnet est rangé dans un tiroir fermé à clé.",
+    ["Dans quel cas utilise-t-on le carnet ?", "Quand quelqu’un est absent", "Quand tout le monde est en vacances", "Pendant le repas de midi uniquement"],
+    ["Qui prend les messages ?", "Un collègue", "Un client", "Un voisin"],
+    ["Quelle indication accompagne le numéro de téléphone ?", "L’heure de l’appel", "Le prix de l’appel", "Le nom de la rue"],
+    ["Où range-t-on le carnet ?", "Dans un tiroir", "Sur une étagère", "Dans un sac de voyage"],
+    ["Pourquoi ferme-t-on le tiroir à clé ?", "Pour protéger les informations", "Pour gagner du temps", "Pour éviter le bruit"]
+  ],
+  [
+    "!Les lacets de Sami",
+    "",
+    "La veille, son père avait dessiné les étapes sur un carton. Sami a posé le dessin près de ses chaussures et a commencé par faire une boucle avec le lacet rouge. Pour la deuxième boucle, il a regardé le dessin une dernière fois.",
+    ["Quand le père a-t-il préparé son aide ?", "La veille", "Le soir même", "Le lendemain"],
+    ["Comment le père a-t-il montré les étapes ?", "Avec un dessin", "Avec une chanson", "Avec une vidéo"],
+    ["Où Sami a-t-il posé le carton ?", "Près de ses chaussures", "Dans sa chambre sur le lit", "Au fond du sac"],
+    ["Quelle est la couleur du premier lacet ?", "Rouge", "Jaune", "Bleue"],
+    ["Quand Sami a-t-il encore eu besoin du dessin ?", "Pour la deuxième boucle", "Pour ouvrir la porte", "Pour ranger ses chaussures"]
+  ],
+  [
+    "!Un premier pas sur la piste",
+    "",
+    "La semaine suivante, je retrouve la même dame à l’entrée. Cette fois, c’est moi qui l’invite. Elle accepte, mais elle a mal au pied. Nous choisissons donc une danse lente, puis nous allons boire un jus de pomme au bar de la salle.",
+    ["Quand les deux personnes se revoient-elles ?", "La semaine suivante", "Deux mois plus tard", "Le lendemain matin"],
+    ["Qui propose de danser la deuxième fois ?", "La personne qui raconte", "La dame", "Le professeur"],
+    ["Quel problème a la dame ?", "Elle a mal au pied", "Elle a perdu sa veste", "Elle a oublié son sac"],
+    ["Comment les deux personnes adaptent-elles leur danse ?", "Elles dansent lentement", "Elles changent de salle", "Elles demandent un autre partenaire"],
+    ["Que font-elles ensuite ?", "Elles boivent un jus", "Elles rentrent tout de suite", "Elles achètent des chaussures"]
+  ],
+  [
+    "!Un signe sous l’horloge",
+    "",
+    "Le guide tient aussi une liste avec les noms des voyageurs. Il vérifie votre nom avant de vous donner un petit badge vert. Vous devez garder ce badge pendant la visite, car il permet d’entrer gratuitement au château.",
+    ["Quel document le guide utilise-t-il ?", "Une liste", "Une carte de la ville", "Un horaire"],
+    ["Que veut vérifier le guide ?", "Votre nom", "Votre âge", "Le prix du train"],
+    ["Que recevez-vous après la vérification ?", "Un badge", "Une montre", "Une clé"],
+    ["À quel endroit le badge sera-t-il utile ?", "Au château", "Chez le coiffeur", "Au cinéma"],
+    ["Quel avantage donne le badge ?", "On ne paie pas l’entrée", "On reçoit un repas", "On peut partir plus tôt"]
+  ],
+  [
+    "!La clé du local à vélos",
+    "",
+    "Quand la porte est ouverte, une petite lumière s’allume au-dessus de l’entrée. Si elle reste rouge après le départ du dernier cycliste, c’est que la porte est mal fermée. Il faut alors la tirer doucement vers soi.",
+    ["Quand la lumière s’allume-t-elle ?", "À l’ouverture de la porte", "Seulement la nuit", "Quand un vélo roule"],
+    ["Où voit-on cette lumière ?", "Au-dessus de l’entrée", "Sous la fenêtre", "Sur le vélo"],
+    ["Quelle couleur signale un problème ?", "Rouge", "Bleue", "Verte"],
+    ["Que signifie le signal après le départ du dernier cycliste ?", "La porte est mal fermée", "Le local est plein", "La clé est cassée"],
+    ["Quel geste permet de régler le problème ?", "Tirer doucement la porte", "Pousser le vélo", "Tourner la lampe"]
+  ],
+  [
+    "mail",
+    ".*",
+    "En cas de question, il suffit de répondre à ce courriel en gardant le même objet. Les réponses arrivent ainsi dans le bon dossier. Pendant la semaine, les messages sont lus chaque matin, mais ceux du week-end attendent le lundi.",
+    ["Comment poser une question à propos de ce message ?", "En répondant au courriel", "En envoyant une lettre", "En allant au guichet"],
+    ["Que doit-on garder dans sa réponse ?", "Le même objet", "La date de naissance", "Le prix du timbre"],
+    ["Pourquoi garder cette indication ?", "Pour classer la réponse au bon endroit", "Pour changer de mot de passe", "Pour imprimer une photo"],
+    ["Quand les messages sont-ils lus en semaine ?", "Chaque matin", "Après le repas du soir", "Le samedi seulement"],
+    ["Un message envoyé le dimanche sera lu quel jour ?", "Le lundi", "Le dimanche soir", "Le mercredi"]
+  ],
+  [
+    "mail sent",
+    ".*",
+    "Pour la réponse, merci de privilégier le courrier électronique. Pendant les travaux dans notre rue, la ligne de téléphone fonctionne mal. Le facteur, lui, passe encore, mais il dépose les lettres à la poste où il faut aller les chercher.",
+    ["Quel moyen de réponse est préférable ?", "Un courriel", "Un appel", "Une lettre sur papier"],
+    ["Pourquoi le téléphone fonctionne-t-il mal ?", "À cause de travaux", "À cause de la neige", "À cause d’une facture"],
+    ["Où se trouve le chantier ?", "Dans la rue", "Sur le toit", "Dans la cuisine"],
+    ["Qui continue à apporter le courrier ?", "Le facteur", "Un collègue", "Un voisin"],
+    ["Quelle démarche faut-il faire pour recevoir une lettre sur papier ?", "Aller la chercher à la poste", "Ouvrir un compte", "Acheter un téléphone"]
+  ],
+  [
+    "mail sent",
+    ".*",
+    "Si une réponse par téléphone est nécessaire, le meilleur moment pour appeler est entre midi et treize heures. En dehors de cette heure, merci de laisser un message avec un numéro de téléphone en répétant les deux derniers chiffres lentement.",
+    ["À partir de quelle heure vaut-il mieux appeler ?", "Midi", "Dix heures", "Seize heures"],
+    ["Combien de temps dure la période conseillée ?", "Une heure", "Deux heures", "Une demi-heure"],
+    ["Que faire si on appelle à un autre moment ?", "Laisser un message", "Raccrocher sans parler", "Envoyer un colis"],
+    ["Quel renseignement doit contenir le message vocal ?", "Un numéro de téléphone", "Une date de naissance", "Une adresse postale"],
+    ["Quelle partie faut-il répéter lentement ?", "Les deux derniers chiffres", "Les deux premiers chiffres", "Le nom de la rue"]
+  ],
+  [
+    "mail sent",
+    "copie|document|facture|papier|formulaire|certificat|carte d’identité|attestation",
+    "Si un document doit être envoyé en réponse, une photo suffit. Il faut poser la feuille sur une table près de la fenêtre et photographier les quatre coins. Avant l’envoi, merci de vérifier que les petites lettres sont bien lisibles.",
+    ["Comment envoyer un document sans scanner ?", "Prendre une photo", "Dicter le texte", "Envoyer une enveloppe vide"],
+    ["Sur quoi faut-il poser la feuille ?", "Une table", "Un mur", "Une chaise"],
+    ["Quel endroit donne de la lumière ?", "Près de la fenêtre", "Au fond du couloir", "Sous le bureau"],
+    ["Pourquoi faut-il voir les quatre coins ?", "Pour avoir toute la feuille", "Pour mesurer la pièce", "Pour montrer la table"],
+    ["Que faut-il contrôler avant l’envoi ?", "Si on peut lire les petites lettres", "Si la fenêtre est fermée", "Si la table est propre"]
+  ],
+  [
+    "sent",
+    ".*",
+    "Attention, mon adresse électronique a changé la semaine dernière. Les messages envoyés à mon ancienne adresse arrivent encore pendant un mois. Pour garder le contact, il suffit d’enregistrer la nouvelle adresse qui figure en haut de ce courriel.",
+    ["Quelle information a changé ?", "L’adresse électronique", "Le numéro de téléphone", "L’adresse du logement"],
+    ["Quand ce changement a-t-il eu lieu ?", "La semaine dernière", "Il y a un an", "Ce matin"],
+    ["Combien de temps l’ancienne adresse fonctionne-t-elle encore ?", "Un mois", "Un jour", "Six mois"],
+    ["Où trouver la nouvelle adresse ?", "En haut du courriel", "Sur une enveloppe", "Au bas d’une facture"],
+    ["Que faut-il faire pour les prochains échanges ?", "Enregistrer la nouvelle adresse", "Changer de téléphone", "Aller à la poste"]
+  ],
+  [
+    "sent",
+    ".*",
+    "J’utilise en ce moment l’ordinateur de la bibliothèque parce que le mien est en panne. Comme la bibliothèque ferme à dix-sept heures, je ne pourrai lire une réponse envoyée plus tard que demain matin, après l’ouverture.",
+    ["Quel appareil ne fonctionne plus ?", "L’ordinateur de la personne qui écrit", "Un téléphone de la bibliothèque", "Une imprimante du bureau"],
+    ["Où le courriel est-il rédigé ?", "À la bibliothèque", "Dans le train", "Dans un magasin"],
+    ["Pourquoi la personne utilise-t-elle un autre appareil ?", "Le sien est en panne", "Elle a oublié son mot de passe", "Elle veut faire une photo"],
+    ["À quelle heure le bâtiment ferme-t-il ?", "17 h", "18 h", "19 h"],
+    ["Quand la personne pourra-t-elle lire une réponse envoyée à 20 h ?", "Demain matin", "Ce soir à 21 h", "Dans trois jours"]
+  ],
+  [
+    "sent",
+    ".*",
+    "Pour éviter un malentendu, je préfère une réponse écrite, même très courte. Au téléphone, je comprends bien les mots mais j’ai parfois du mal avec les nombres. Quand je les vois sur l’écran, je peux les vérifier tranquillement.",
+    ["Quel type de réponse la personne préfère-t-elle ?", "Une réponse écrite", "Un appel vidéo", "Une discussion au guichet"],
+    ["Quelle longueur de réponse convient ?", "Même quelques mots", "Au moins une page", "Dix lignes obligatoires"],
+    ["Qu’est-ce qui est difficile à comprendre à l’oral ?", "Les nombres", "Les salutations", "Les noms des villes"],
+    ["Quel avantage offre l’écran ?", "On peut vérifier les informations", "Il traduit les phrases", "Il corrige les prix"],
+    ["Que veut éviter la personne ?", "Une erreur de compréhension", "Un déplacement en train", "Un retard de paiement"]
+  ],
+  [
+    "dialogue",
+    ".*",
+    "Je peux noter tout ça ? J’ai oublié mon carnet à la maison.\nBien sûr. Dans mon sac, il y a un petit bloc et un crayon. On peut garder la première feuille et me rendre le reste après.",
+    ["Pourquoi la personne n’a-t-elle pas son carnet ?", "Elle l’a laissé chez elle", "Elle l’a vendu", "Elle l’a prêté à un enfant"],
+    ["Que veut-elle faire des informations ?", "Les noter", "Les effacer", "Les traduire en anglais"],
+    ["Où se trouve le matériel proposé ?", "Dans un sac", "Sur une étagère", "Dans une voiture"],
+    ["Avec quoi peut-on écrire ?", "Avec un crayon", "Avec un feutre rouge", "Avec une craie"],
+    ["Que peut garder la personne après avoir écrit ?", "Une feuille", "Le bloc entier", "Le sac"]
+  ],
+  [
+    "dialogue",
+    ".*",
+    "Un instant, je n’ai pas bien entendu la fin. La fenêtre est ouverte et il y a beaucoup de bruit dans la rue.\nJe vais la fermer et répéter plus lentement. Les ouvriers réparent la route depuis lundi.",
+    ["Quelle partie de la conversation faut-il répéter ?", "La fin", "Le début seulement", "Toute la conversation"],
+    ["D’où vient le bruit ?", "De la rue", "Du téléphone", "De la cuisine"],
+    ["Que propose de fermer l’autre personne ?", "La fenêtre", "La porte du jardin", "Un livre"],
+    ["Comment va-t-elle parler ensuite ?", "Plus lentement", "En chantant", "Dans une autre langue"],
+    ["Que font les ouvriers depuis lundi ?", "Ils réparent la route", "Ils lavent les vitres", "Ils construisent une école"]
+  ],
+  [
+    "dialogue",
+    ".*",
+    "J’apprends le français depuis trois mois. Est-ce que je peux répéter avec mes mots pour vérifier si j’ai bien compris ?\nOui, c’est une bonne idée. Quand j’apprenais l’italien, je faisais la même chose avec ma voisine.",
+    ["Quelle langue une personne apprend-elle en ce moment ?", "Le français", "Le chinois", "L’espagnol"],
+    ["Depuis combien de temps l’apprend-elle ?", "Trois mois", "Deux ans", "Une semaine"],
+    ["Pourquoi veut-elle redire les choses avec ses mots ?", "Pour vérifier sa compréhension", "Pour changer de sujet", "Pour commencer une chanson"],
+    ["Quelle langue l’autre personne apprenait-elle ?", "L’italien", "Le portugais", "Le russe"],
+    ["Avec qui s’entraînait-elle ?", "Sa voisine", "Son professeur de sport", "Sa sœur"]
+  ],
+  [
+    "dialogue",
+    ".*",
+    "Je vais garder une petite note dans mon téléphone, sinon je risque d’oublier.\nBonne idée. Moi, je m’enregistre avec ma voix. C’est plus rapide que d’écrire et je peux réécouter la note dans le bus en rentrant.",
+    ["Où la première personne veut-elle garder une note ?", "Dans son téléphone", "Dans un classeur", "Sur la porte"],
+    ["Pourquoi veut-elle garder cette note ?", "Pour ne pas oublier", "Pour la vendre", "Pour changer de numéro"],
+    ["Quelle méthode propose son interlocuteur ?", "Enregistrer sa voix", "Prendre une photo", "Écrire une lettre"],
+    ["Quel avantage a cette méthode ?", "Elle prend moins de temps", "Elle coûte moins cher", "Elle traduit les mots"],
+    ["Où la note peut-elle être réécoutée au retour ?", "Dans le bus", "À la piscine", "Au cinéma"]
+  ],
+  [
+    "dialogue",
+    ".*",
+    "Est-ce que je peux poser une dernière question avant de partir ?\nBien sûr, mais il me reste seulement cinq minutes. Je dois aller chercher ma fille à la sortie de l’école parce que le bus scolaire ne passe pas aujourd’hui.",
+    ["Que souhaite faire la personne avant de partir ?", "Poser une question", "Acheter un billet", "Prendre un café"],
+    ["Combien de temps l’autre personne a-t-elle encore ?", "Cinq minutes", "Une demi-heure", "Une heure"],
+    ["Qui doit-elle aller chercher ?", "Sa fille", "Son père", "Son voisin"],
+    ["Où doit-elle se rendre ensuite ?", "À l’école", "Au bureau de poste", "Au supermarché"],
+    ["Pourquoi doit-elle faire ce trajet aujourd’hui ?", "Le bus scolaire ne passe pas", "La famille part en vacances", "Un cours est annulé"]
+  ],
+  [
+    "sms",
+    ".*",
+    "Je dois couper le son de mon téléphone parce que je vais entrer en cours.\nPas de problème. Je laisse les informations ici. Si quelque chose change, je mettrai une étoile devant le nouveau message pour le retrouver facilement.",
+    ["Quel réglage du téléphone va changer ?", "Le son", "La taille des lettres", "La langue"],
+    ["Pourquoi la personne fait-elle ce changement ?", "Elle va en cours", "Elle prend une photo", "Elle part en avion"],
+    ["Où restent les informations ?", "Dans la conversation", "Sur un panneau", "Dans une enveloppe"],
+    ["Quel signe sera utilisé en cas de changement ?", "Une étoile", "Un cœur", "Un cercle"],
+    ["À quoi servira ce signe ?", "À retrouver rapidement le nouveau message", "À cacher la réponse", "À appeler un professeur"]
+  ],
+  [
+    "sms",
+    ".*",
+    "Mon téléphone s’éteint parfois depuis qu’il est tombé dans l’eau.\nAlors je garde une copie de notre conversation. Si les messages disparaissent, je les enverrai de nouveau ce soir depuis l’ordinateur de la maison.",
+    ["Qu’est-il arrivé au téléphone ?", "Il est tombé dans l’eau", "Il est tombé d’une fenêtre", "Il a été volé"],
+    ["Que fait l’appareil de temps en temps ?", "Il s’éteint", "Il appelle tout seul", "Il fait une photo"],
+    ["Quelle précaution prend l’autre personne ?", "Elle garde une copie de la conversation", "Elle achète un téléphone", "Elle change son adresse"],
+    ["Quand les messages pourront-ils être envoyés de nouveau ?", "Ce soir", "La semaine prochaine", "Demain après-midi"],
+    ["Quel appareil servira au nouvel envoi ?", "Un ordinateur", "Une montre", "Une radio"]
+  ],
+  [
+    "sms",
+    ".*",
+    "Je viens de voir les messages. J’étais dans le métro et il n’y avait pas de réseau entre les deux dernières stations.\nJe comprends mieux ! J’ai essayé d’appeler deux fois avant de laisser un message.",
+    ["Où la personne se trouvait-elle quand les messages sont arrivés ?", "Dans le métro", "À la maison", "Sur un bateau"],
+    ["Pourquoi les messages ont-ils été lus tard ?", "Il n’y avait pas de réseau", "Le téléphone était perdu", "La personne dormait"],
+    ["À quel endroit la connexion manquait-elle ?", "Entre les deux dernières stations", "À la sortie de l’école", "Devant le magasin"],
+    ["Combien de fois l’autre personne a-t-elle essayé de téléphoner ?", "Deux fois", "Trois fois", "Une fois"],
+    ["Qu’a-t-elle fait après les appels sans réponse ?", "Elle a laissé un message", "Elle est partie à pied", "Elle a éteint son téléphone"]
+  ],
+  [
+    "sms",
+    ".*",
+    "Je garde ce message en haut de la liste parce que je reçois beaucoup de photos dans le groupe de la famille.\nBonne idée ! Moi, je fais une capture d’écran et je la mets dans un dossier spécial pour la retrouver sans Internet.",
+    ["Où une personne garde-t-elle le message ?", "En haut de la liste", "Dans la corbeille", "Sur une feuille"],
+    ["Que reçoit-elle souvent sur son téléphone ?", "Des photos", "Des factures", "Des horaires de cours"],
+    ["Qui envoie ces images ?", "La famille", "La direction de l’école", "La mairie"],
+    ["Comment l’autre personne conserve-t-elle la conversation ?", "Elle fait une capture d’écran", "Elle imprime dix pages", "Elle enregistre sa voix"],
+    ["Pourquoi garde-t-elle cette image dans un dossier ?", "Pour la retrouver sans connexion", "Pour vendre son téléphone", "Pour modifier le texte"]
+  ],
+  [
+    "notice announcement advert",
+    ".*",
+    "Une version en gros caractères est disponible sur demande. Il suffit de laisser un message vocal en précisant son nom et son adresse. L’envoi par la poste est gratuit et prend deux jours ouvrables.",
+    ["À qui la version spéciale peut-elle être utile ?", "Aux personnes qui lisent mal les petits caractères", "Aux personnes qui souhaitent payer en espèces", "Aux personnes qui veulent apprendre à conduire"],
+    ["Comment demander cette version ?", "En laissant un message vocal", "En achetant un billet", "En envoyant une photo"],
+    ["Quel renseignement donner en plus de son nom ?", "Son adresse", "Sa profession", "Sa taille"],
+    ["Que coûte l’envoi ?", "Rien", "Deux francs", "Cinq francs"],
+    ["Quel délai faut-il prévoir pour la livraison ?", "Deux jours ouvrables", "Une semaine", "Un mois"]
+  ],
+  [
+    "notice announcement advert",
+    ".*",
+    "Pour les personnes qui ne parlent pas encore bien français, ces informations existent aussi en italien et en espagnol. Il faut demander la traduction à l’accueil. Le mercredi matin, une bénévole est également disponible pour répondre aux questions.",
+    ["Quel service est prévu pour les personnes qui débutent en français ?", "Une traduction", "Un prêt de voiture", "Un examen"],
+    ["Combien de langues sont proposées en plus du français ?", "Deux", "Trois", "Quatre"],
+    ["Quelle langue peut-on demander avec l’italien ?", "L’espagnol", "Le russe", "Le chinois"],
+    ["Où faut-il demander la traduction ?", "À l’accueil", "Dans une librairie", "Au bureau de poste"],
+    ["Qui peut répondre aux questions le mercredi matin ?", "Une bénévole", "Un chauffeur", "Une dentiste"]
+  ],
+  [
+    "advert announcement notice",
+    ".*",
+    "Une question avant de venir ? Le point d’information est ouvert tous les matins sauf le lundi. Pour éviter la file, prenez un ticket à l’entrée et gardez-le jusqu’à l’appel de votre numéro. Le personnel peut aussi rappeler les personnes qui laissent leurs coordonnées.",
+    ["Où peut-on demander des précisions ?", "Au point d’information", "Dans le bus", "Au parking"],
+    ["Quel matin le service d’information est-il fermé ?", "Le lundi", "Le mercredi", "Le samedi"],
+    ["Que conseille-t-on de prendre à l’entrée ?", "Un ticket", "Un panier", "Une photo"],
+    ["Jusqu’à quel moment faut-il garder ce papier ?", "Jusqu’à l’appel de son numéro", "Jusqu’à la fin du mois", "Jusqu’au soir"],
+    ["Que laisser pour être rappelé ?", "Ses coordonnées", "Son billet de train", "Son passeport"]
+  ],
+  [
+    "advert announcement",
+    ".*",
+    "Pour partager cette annonce, des exemplaires sur papier sont disponibles à la maison de quartier. On peut en prendre deux par personne. S’il n’en reste plus, la personne qui tient l’accueil peut en imprimer sur place, sans frais.",
+    ["Pourquoi propose-t-on des exemplaires sur papier ?", "Pour faire connaître l’annonce", "Pour vérifier les prix", "Pour remplir un contrat"],
+    ["Où peut-on prendre les exemplaires ?", "À la maison de quartier", "À la pharmacie", "À l’hôtel"],
+    ["Combien d’exemplaires une personne peut-elle prendre ?", "Deux", "Trois", "Cinq"],
+    ["Que peut faire la personne à l’accueil si la boîte est vide ?", "Imprimer d’autres exemplaires", "Changer l’annonce", "Fermer le bâtiment"],
+    ["Quelle somme faut-il payer pour l’impression ?", "Aucune", "Un franc", "Trois francs"]
+  ],
+  [
+    "news",
+    ".*",
+    "Notre journaliste a recueilli les premières réactions sur le marché, mardi matin. Les personnes pressées ont pu donner leur avis plus tard par téléphone. Une sélection de témoignages sera publiée dans notre édition du samedi.",
+    ["Où la journaliste a-t-elle parlé aux premières personnes ?", "Sur le marché", "À la gare", "Au théâtre"],
+    ["Quel jour ces rencontres ont-elles eu lieu ?", "Mardi", "Mercredi", "Dimanche"],
+    ["Pourquoi certaines personnes ont-elles répondu plus tard ?", "Elles étaient pressées", "Elles dormaient", "Elles travaillaient à la radio"],
+    ["Par quel moyen pouvaient-elles encore donner leur avis ?", "Par téléphone", "Par une carte postale", "Par un dessin"],
+    ["Que contiendra l’édition de samedi ?", "Des témoignages choisis", "La liste des abonnés", "Les horaires de la mairie"]
+  ],
+  [
+    "news",
+    ".*",
+    "Cette nouvelle a fait réagir les lecteurs du journal local. En moins de deux heures, la rédaction a reçu vingt courriels. Pour répondre aux questions les plus fréquentes, elle prépare une page spéciale qui paraîtra dans le prochain numéro.",
+    ["Qui a réagi à la nouvelle ?", "Les lecteurs du journal", "Les voyageurs d’un train", "Les joueurs d’un club"],
+    ["Combien de messages la rédaction a-t-elle reçus ?", "Vingt", "Douze", "Cent"],
+    ["Quel détail montre que la réaction a été rapide ?", "Les messages sont arrivés en moins de deux heures", "Les lecteurs ont attendu un mois", "La poste était fermée"],
+    ["À quoi servira la page spéciale ?", "À répondre aux questions les plus fréquentes", "À acheter un abonnement", "À présenter une équipe de sport"],
+    ["Quand pourra-t-on lire les réponses ?", "Dans le prochain numéro", "Dans un an", "Dans le numéro du mois dernier"]
+  ],
+  [
+    "news",
+    ".*",
+    "Pour connaître l’avis des habitants, la radio locale organise une discussion en direct jeudi à 18 heures. Les auditeurs pourront poser leurs questions par téléphone. Ceux qui travaillent à cette heure-là pourront écouter l’émission le lendemain sur Internet.",
+    ["Quel média organise la discussion ?", "La radio locale", "Le journal de l’école", "Une chaîne de télévision"],
+    ["Pourquoi organise-t-on cette émission ?", "Pour connaître l’avis des habitants", "Pour vendre des billets", "Pour trouver un emploi"],
+    ["Quel soir la discussion a-t-elle lieu ?", "Jeudi", "Vendredi", "Lundi"],
+    ["Comment les auditeurs pourront-ils participer ?", "En téléphonant", "En envoyant une lettre par la poste", "En venant à la mairie"],
+    ["Quand pourra-t-on réécouter l’émission sur Internet ?", "Le vendredi", "Le mercredi précédent", "Un mois plus tard"]
+  ],
+  [
+    "story",
+    ".*",
+    "Je me souviens encore du moment où j’ai raconté cette histoire à ma meilleure amie. Nous étions dans le bus, juste avant son arrêt. Elle voulait connaître la fin et, sans faire attention, elle est descendue deux arrêts trop loin.",
+    ["À qui la personne a-t-elle raconté cette histoire ?", "À sa meilleure amie", "À son père", "À sa voisine"],
+    ["Où a eu lieu la conversation ?", "Dans le bus", "Dans la cuisine", "Au café"],
+    ["À quel moment le récit a-t-il commencé ?", "Juste avant l’arrêt de son amie", "Après la descente du bus", "À la fin du trajet à pied"],
+    ["Pourquoi l’amie a-t-elle oublié de descendre ?", "Elle voulait entendre la fin", "Elle avait perdu son sac", "Elle dormait"],
+    ["Quelle distance a-t-elle parcourue en trop ?", "Deux arrêts", "Quatre arrêts", "Un seul arrêt"]
+  ],
+  [
+    "story",
+    ".*",
+    "Le soir, j’ai noté ce souvenir dans mon carnet. Comme je ne trouvais pas tous les mots en français, j’ai aussi fait un petit dessin au crayon. C’est ce dessin que j’ai montré à mes camarades le lendemain pour commencer mon récit.",
+    ["Quand la personne a-t-elle noté son souvenir ?", "Le soir", "À midi", "Au lever du jour"],
+    ["Où a-t-elle écrit ?", "Dans un carnet", "Sur une affiche", "Dans un journal en ligne"],
+    ["Pourquoi a-t-elle ajouté un dessin ?", "Certains mots lui manquaient", "Elle avait perdu ses lunettes", "Le papier était mouillé"],
+    ["Qu’a-t-elle utilisé pour dessiner ?", "Un crayon", "De la peinture", "Un ordinateur"],
+    ["À qui le dessin a-t-il été montré le lendemain ?", "À ses camarades", "À ses voisins", "À ses parents"]
+  ],
+  [
+    "story",
+    ".*",
+    "Quand j’en parle à mes enfants, ils me demandent toujours de raconter cette histoire en entier. Le plus jeune aime surtout poser des questions. Sa sœur, elle, préfère fermer les yeux pour imaginer la scène comme dans un film.",
+    ["À qui la personne raconte-t-elle souvent cette histoire ?", "À ses enfants", "À ses clients", "À ses professeurs"],
+    ["Que demandent les enfants ?", "D’entendre toute l’histoire", "De regarder la télévision", "De sortir jouer"],
+    ["Que fait le plus jeune pendant le récit ?", "Il pose des questions", "Il dort", "Il écrit une lettre"],
+    ["Quel geste fait sa sœur ?", "Elle ferme les yeux", "Elle lève le bras", "Elle se bouche les oreilles"],
+    ["Pourquoi fait-elle ce geste ?", "Pour imaginer la scène", "Pour chercher un mot", "Pour apprendre une chanson"]
+  ],
+  [
+    "!Les bons cadeaux passent sur téléphone",
+    "",
+    "Une cliente a essayé le nouveau système dans une librairie. Son écran était trop sombre pour que la vendeuse puisse lire le code. Après avoir augmenté la lumière de son téléphone, elle a pu payer ses deux romans. Elle garde le reste du bon pour un prochain achat.",
+    ["Où une cliente a-t-elle testé le bon électronique ?", "Dans une librairie", "Au marché", "Dans un salon de coiffure"],
+    ["Pourquoi la vendeuse ne voyait-elle pas le code ?", "L’écran manquait de lumière", "Le téléphone était éteint", "Le code était déchiré"],
+    ["Comment la cliente a-t-elle résolu le problème ?", "En réglant son téléphone", "En imprimant le bon", "En appelant sa banque"],
+    ["Qu’a acheté la cliente ?", "Deux livres", "Deux téléphones", "Une lampe"],
+    ["La cliente a-t-elle dépensé toute la valeur du bon ?", "Non, il reste de l’argent pour une autre fois", "Oui, elle a même payé un supplément", "Oui, les livres coûtent exactement cette somme"]
+  ],
+  [
+    "!L’arrêt sur demande",
+    "",
+    "Une fois la demande enregistrée, un voyant s’allume près de la porte. S’il est déjà allumé, inutile d’appuyer une nouvelle fois. Restez assis jusqu’à l’arrêt complet du bus. Pour sortir avec une poussette, utilisez la porte du milieu, qui est plus large.",
+    ["Où se trouve le voyant ?", "Près de la porte", "Sur le toit du bus", "À l’extérieur de l’arrêt"],
+    ["Que signifie la lumière allumée ?", "Une personne a déjà demandé à descendre", "Il faut acheter un billet", "Le bus est en panne"],
+    ["Faut-il renouveler la demande si le voyant est allumé ?", "Non, une seule demande suffit", "Oui, deux fois", "Oui, à chaque virage"],
+    ["Quand peut-on se lever ?", "Quand le bus ne bouge plus", "Dès que le voyant s’allume", "Au début du trajet"],
+    ["Pourquoi conseille-t-on la porte du milieu aux parents avec une poussette ?", "Le passage est plus large", "Elle est près du chauffeur", "Elle reste toujours ouverte"]
+  ],
+  [
+    "dialogue sms",
+    "on se (?:voit|retrouve|rejoint)|on se donne rendez-vous|je t’attends|tu me rejoins|tu m’attends|on y va ensemble",
+    "Et si on ne se trouve pas ? Mon téléphone n’a presque plus de batterie.\nDans ce cas, ne bouge pas. J’ai un grand parapluie jaune dans mon sac. Je vais l’ouvrir, même s’il fait beau. Tu me verras de loin !",
+    ["Quelle difficulté les deux personnes veulent-elles éviter ?", "Se chercher longtemps", "Manquer de place", "Oublier leurs clés"],
+    ["Pourquoi un appel risque-t-il d’être impossible ?", "La batterie est presque vide", "Le numéro a changé", "La ligne est occupée"],
+    ["Qu’est-ce qui servira de signe ?", "Un parapluie ouvert", "Une main levée", "Une lumière"],
+    ["Quelle couleur faudra-t-il repérer ?", "Le jaune", "Le noir", "Le vert"],
+    ["Si les deux personnes ne se voient pas, qui doit attendre sur place ?", "La personne dont le téléphone risque de s’éteindre", "La personne avec le parapluie", "Un voisin"]
+  ],
+  [
+    "dialogue sms",
+    "je t’apporte|je te (?:rapporte|prête|donne)|tu (?:apportes|peux apporter|peux prendre|peux me prêter)|tu me prêtes|je peux t’emprunter",
+    "Pour le transport, j’ai un grand sac qui ferme bien. Tu en as besoin ?\nOui, merci. La dernière fois, j’ai perdu mes clés parce que mon sac avait un trou. Heureusement, une dame les a trouvées et les a déposées à la poste.",
+    ["Qu’est-ce qu’une personne propose pour le transport ?", "Un sac", "Un carton", "Une valise"],
+    ["Quel avantage a le sac proposé ?", "Il ferme bien", "Il a des roulettes", "Il ne pèse rien"],
+    ["Qu’est-ce qui est tombé de l’ancien sac ?", "Des clés", "Une carte", "Des pièces"],
+    ["Pourquoi l’ancien sac posait-il problème ?", "Il était troué", "Il était trop petit", "Il était mouillé"],
+    ["Où la dame a-t-elle laissé les objets trouvés ?", "À la poste", "Chez le boulanger", "À la gare"]
+  ],
+  [
+    "dialogue sms",
+    "photo|image|dessin|portrait|affiche|couleur|bleu|rouge|vert |blanc|violet|jaune",
+    "Est-ce qu’on peut prendre une photo pour garder une trace ?\nOui, mais sans flash. La lumière de la fenêtre suffit. La dernière fois, l’image était trop sombre. J’ai dû revenir le lendemain matin avec un autre appareil.",
+    ["Que propose une personne pour garder un souvenir ?", "Prendre une photo", "Faire un film", "Écrire une lettre"],
+    ["Quelle fonction faut-il laisser éteinte ?", "Le flash", "Le son", "Le chauffage"],
+    ["D’où vient la lumière proposée ?", "D’une fenêtre", "D’une lampe", "Du plafond"],
+    ["Quel était le problème de la première image ?", "Elle manquait de lumière", "Elle était trop claire", "Elle était à l’envers"],
+    ["Quand a-t-il fallu revenir ?", "Le matin suivant", "La même nuit", "Une semaine plus tard"]
+  ],
+  [
+    "dialogue sms",
+    "horaire|à [0-9]{1,2} h|rendez-vous|à quelle heure|retard|plus tôt|en avance",
+    "Je préfère mettre une alarme un peu avant. Hier, je n’ai pas vu l’heure et j’ai dû courir.\nMoi, je règle deux alarmes. La première sonne quand je dois me préparer et la deuxième, dix minutes après, quand il faut partir.",
+    ["Pourquoi une personne veut-elle programmer une alarme ?", "Pour éviter de se presser", "Pour retrouver un téléphone", "Pour écouter de la musique"],
+    ["Que lui est-il arrivé hier ?", "Elle a dû courir", "Elle a perdu son sac", "Elle a oublié son code"],
+    ["Combien d’alarmes l’autre personne utilise-t-elle ?", "Deux", "Trois", "Une seule"],
+    ["Que fait-elle à la première sonnerie ?", "Elle se prépare", "Elle sort", "Elle se recouche"],
+    ["Combien de temps a-t-elle pour se préparer ?", "Dix minutes", "Une demi-heure", "Cinq minutes"]
+  ],
+  [
+    "dialogue sms",
+    "francs?|payer|prix|monnaie|espèces|ça coûte|coûte|addition|gratuit",
+    "Comment faire pour se souvenir des dépenses ?\nChez moi, on garde les tickets dans une enveloppe. À la fin du mois, on écrit le total dans un cahier. Depuis janvier, on utilise une page différente pour chaque mois.",
+    ["Sur quoi porte la demande de conseil à la fin ?", "Le suivi des dépenses", "Une recette de cuisine", "Les horaires des magasins"],
+    ["Quels papiers la famille garde-t-elle ?", "Les tickets", "Les prospectus", "Les lettres"],
+    ["Où la famille range-t-elle ces papiers ?", "Dans une enveloppe", "Dans un sac", "Dans un tiroir"],
+    ["Quand la famille fait-elle les comptes ?", "À la fin du mois", "Chaque soir", "Une fois par an"],
+    ["Qu’est-ce qui a changé en janvier ?", "Chaque mois a sa page", "Le cahier a disparu", "La famille paie en ligne"]
+  ],
+  [
+    "dialogue sms",
+    "devoirs?|examen|exercice|leçon|consigne|apprendre|réviser",
+    "Pour ne rien oublier, je prépare des petites fiches. Devant, j’écris une question et derrière, la réponse.\nJe fais presque pareil ! Je garde dans une boîte les fiches difficiles pour les revoir le lendemain, juste avant le petit déjeuner.",
+    ["Quel matériel sert à réviser ?", "Des fiches", "Un dictionnaire", "Un ordinateur"],
+    ["Que lit-on sur le devant de chaque fiche ?", "Une question", "Un numéro de téléphone", "Un dessin"],
+    ["Que faut-il faire pour vérifier une réponse ?", "Retourner la fiche", "Ouvrir un livre", "Demander au professeur"],
+    ["Quelles fiches vont dans la boîte ?", "Les plus difficiles", "Les plus faciles", "Celles qui sont vides"],
+    ["À quel moment ces fiches sont-elles relues ?", "Avant le premier repas de la journée", "Après le déjeuner", "Avant de dormir"]
+  ],
+  [
+    "sms",
+    "gare|train|trajet|départ|arrivée|voyage|prendre le bus|arrêt de|avion",
+    "Je t’envoie aussi mon trajet. Regarde surtout la dernière ligne, l’adresse est écrite en petit.\nMerci, je vais l’enregistrer. Sur la route, je n’ai pas toujours de réseau, surtout dans le tunnel après le lac.",
+    ["Quelle information arrive dans les derniers messages ?", "Un itinéraire", "Un numéro de client", "Un tarif"],
+    ["Où faut-il chercher l’adresse ?", "Sur la dernière ligne", "Au dos d’une carte", "Sur la première ligne"],
+    ["Pourquoi faut-il regarder avec attention ?", "Les lettres sont petites", "L’adresse est incomplète", "La carte est ancienne"],
+    ["Pourquoi la personne garde-t-elle une copie du trajet ?", "La connexion peut disparaître", "Elle change de téléphone", "Elle veut envoyer un colis"],
+    ["Où la connexion est-elle particulièrement mauvaise ?", "Dans le tunnel", "Au bord de la mer", "Dans un parking"]
+  ],
+  [
+    "mail sent",
+    "rendez-vous|réserv|inscription|inscri[tr]|confirmer (?:le|la|ma|notre)|horaire",
+    "Pour la confirmation, un simple courriel suffit. Merci de rappeler la date dans le titre du message, avec le mois en toutes lettres. La dernière fois, deux chiffres ont été inversés et il a fallu plusieurs appels pour retrouver la bonne date.",
+    ["Comment envoyer la confirmation ?", "Par courriel", "Par courrier recommandé", "Par téléphone"],
+    ["Où doit figurer la date ?", "Dans le titre du message", "À côté de la signature", "Sur une enveloppe"],
+    ["Comment faut-il écrire le mois ?", "Avec des lettres", "Avec deux chiffres", "Avec un dessin"],
+    ["Quelle erreur a déjà eu lieu ?", "Deux chiffres ont changé de place", "Un nom a été oublié", "Un message a été perdu"],
+    ["Comment a-t-on corrigé cette erreur ?", "Par téléphone", "En se déplaçant", "En consultant un journal"]
+  ],
+  [
+    "notice announcement advert",
+    "inscription|inscrire|inscri[ts]|réserv|nombre de places|places? (?:libres?|disponibles?)|complet",
+    "En cas d’empêchement, merci de prévenir l’équipe dès que possible. Les places libres sont proposées aux personnes sur liste d’attente. Elles reçoivent un SMS et ont deux heures pour répondre avant que l’équipe appelle la personne suivante.",
+    ["Que faire si on ne peut plus venir ?", "Prévenir l’équipe", "Venir le lendemain", "Demander une autre adresse"],
+    ["Qui peut profiter d’une annulation ?", "Une personne sur liste d’attente", "Uniquement les organisateurs", "Le personnel de sécurité"],
+    ["Comment apprend-on qu’une place est libre ?", "Par SMS", "Par la radio", "Par une lettre"],
+    ["De combien de temps dispose-t-on pour donner sa réponse ?", "Deux heures", "Deux jours", "Vingt minutes"],
+    ["Que fait l’équipe en l’absence de réponse ?", "Elle contacte la personne suivante", "Elle garde la place une semaine", "Elle annule l’activité"]
+  ],
+  [
+    "advert announcement notice",
+    "commande|livraison|livré|livre à domicile|livrons|retrait|commander",
+    "Au moment de la commande, indiquez le prénom de la personne qui va la recevoir. Si un voisin vient à sa place, il doit montrer le message de confirmation. Une photo du message suffit, même sur un téléphone.",
+    ["Quel renseignement faut-il fournir sur la personne qui recevra la commande ?", "Son prénom", "Sa date de naissance", "Sa profession"],
+    ["Quand faut-il fournir ce renseignement ?", "Quand on passe la commande", "Une semaine après la livraison", "En fin d’année"],
+    ["Qui peut aussi recevoir la commande ?", "Un voisin", "Seulement le directeur", "Personne d’autre"],
+    ["Qu’est-ce que le voisin doit présenter ?", "La confirmation", "Un abonnement", "Une carte bancaire"],
+    ["Faut-il imprimer la confirmation ?", "Non, une photo suffit", "Oui, en double", "Oui, en couleur"]
+  ],
+  [
+    "advert announcement notice",
+    "bénévoles?|cherche (?:une|des|deux|trois)|aider à|besoin de votre aide|volontaires?",
+    "Les personnes qui viennent aider pour la première fois travailleront à deux avec un membre de l’équipe. À leur arrivée, elles recevront un badge vert. À la fin de la journée, elles devront le déposer dans la boîte à côté de la sortie.",
+    ["Qui sera accompagné pour commencer ?", "Les nouveaux bénévoles", "Les enfants du quartier", "Les clients"],
+    ["Combien de personnes travailleront ensemble dans chaque petit groupe ?", "Deux", "Trois", "Quatre"],
+    ["Que recevront les nouveaux à leur arrivée ?", "Un badge", "Un chapeau", "Une carte de visite"],
+    ["Comment reconnaîtra-t-on les nouveaux ?", "À la couleur verte", "À la couleur orange", "À la couleur blanche"],
+    ["Où devront-ils rendre ce qu’ils ont reçu ?", "Dans une boîte près de la sortie", "Au guichet de la gare", "Dans le bureau du directeur"]
+  ],
+  [
+    "salutations/situation",
+    ".*",
+    "Le soir, vous racontez cette rencontre à une amie qui apprend le français. Elle répète les mots qu’elle vient d’entendre, puis vous demande de parler plus lentement. Elle veut enregistrer votre voix pour s’entraîner dans le bus demain matin.",
+    ["À quel moment racontez-vous la rencontre ?", "Le soir", "À midi", "Au réveil"],
+    ["Qui veut connaître les mots de cet échange ?", "Une amie", "Une cousine", "Une voisine"],
+    ["Que fait cette personne juste avant de demander de ralentir ?", "Elle répète les mots", "Elle prend le bus", "Elle téléphone"],
+    ["Pourquoi veut-elle garder un enregistrement ?", "Pour s’exercer en français", "Pour préparer un concert", "Pour l’envoyer à la radio"],
+    ["Où veut-elle écouter votre voix ?", "Dans le bus", "À la bibliothèque", "Au bureau"]
+  ],
+  [
+    "caractere/situation",
+    ".*",
+    "Un garçon a vu toute la scène. Le lendemain, son enseignante lui demande de décrire le caractère d’une personne de son choix. Il raconte ce qu’il a vu, sans donner de nom. Ses camarades doivent trouver l’adjectif qui convient et expliquer leur réponse.",
+    ["Qui a assisté à la scène ?", "Un garçon", "La directrice de l’école", "Un journaliste"],
+    ["Quand l’enfant raconte-t-il la scène ?", "Le jour suivant", "Une semaine après", "Le soir même"],
+    ["De quoi doit-il parler en classe ?", "Du caractère", "Des vêtements", "Du lieu de naissance"],
+    ["Quel renseignement garde-t-il pour lui ?", "Le nom de la personne", "Le sujet de l’exercice", "La consigne de la maîtresse"],
+    ["Que doivent faire les élèves après avoir choisi un mot ?", "Justifier leur choix", "Écrire un autre récit", "Dessiner le lieu"]
+  ],
+  [
+    "mois/situation",
+    ".*",
+    "Pour garder cette date en mémoire, toute la famille utilise un calendrier dans la cuisine. Les mois sont écrits en rouge et les jours de la semaine en bleu. Le dimanche soir, on regarde ensemble la semaine suivante avant de préparer les sacs du lundi.",
+    ["Dans quelle pièce est accroché le calendrier familial ?", "La cuisine", "Le salon", "Le bureau"],
+    ["À quoi sert le calendrier de la famille ?", "À se souvenir des dates", "À noter les dépenses", "À choisir les menus"],
+    ["Comment reconnaît-on les noms des mois ?", "Ils sont en rouge", "Ils sont en vert", "Ils sont en bleu"],
+    ["Quand la famille prépare-t-elle la nouvelle semaine ?", "Le dimanche soir", "Le lundi soir", "Le samedi matin"],
+    ["Que fait la famille juste après avoir regardé les dates ?", "Elle prépare les sacs", "Elle fait les courses", "Elle part en vacances"]
+  ],
+  [
+    "descriptionLieu/situation itineraire/situation lieuxVille/situation",
+    ".*",
+    "Pour retrouver l’endroit plus facilement, un petit plan est dessiné à la main. Une croix indique la place exacte. Une flèche montre de quel côté il faut regarder. Comme le papier se déchire au milieu, on prend une photo du plan avant de le plier.",
+    ["Pourquoi a-t-on fait un plan ?", "Pour se rappeler le lieu", "Pour mesurer un meuble", "Pour vendre une maison"],
+    ["Comment a-t-on réalisé le plan ?", "À la main", "Avec une application", "Avec des autocollants"],
+    ["Quel signe indique la place exacte ?", "Une croix", "Un rond", "Un carré"],
+    ["Que permet de savoir la flèche ?", "Dans quelle direction regarder", "Quelle heure il est", "Combien de temps attendre"],
+    ["Pourquoi photographie-t-on le plan ?", "Le papier est abîmé", "Le plan est trop grand", "Le dessin manque de couleurs"]
+  ],
+  [
+    "recette/situation marche/situation viennoiseries/situation",
+    ".*",
+    "Pour refaire la recette à la maison, il faut aussi noter les quantités. Au dos de la fiche, un tableau donne les mesures pour deux ou quatre personnes. Pour six personnes, on peut additionner les nombres des deux colonnes.",
+    ["Pourquoi noter les quantités ?", "Pour préparer à nouveau le plat", "Pour comparer les magasins", "Pour compter les invités"],
+    ["Où se trouve le tableau ?", "Au dos de la fiche", "Sur le réfrigérateur", "Dans le journal"],
+    ["Pour combien de personnes la plus petite quantité est-elle donnée ?", "Deux", "Quatre", "Six"],
+    ["Qu’indiquent les deux colonnes ?", "Les mesures selon le nombre de personnes", "Les prix selon le jour", "Les noms des magasins"],
+    ["Comment adapter les mesures pour six ?", "Faire la somme des deux colonnes", "Recopier la première colonne", "Diviser par deux"]
+  ],
+  [
+    "monCorps/situation monVisage/situation",
+    ".*",
+    "Sur une photo prise à ce moment-là, on distingue très bien les détails. En classe, la professeure la montre pendant trente secondes. Puis elle la cache et demande à chaque groupe de dessiner de mémoire ce qu’il a vu. Le groupe le plus précis gagne un point.",
+    ["Qu’utilise la professeure pour faire travailler la mémoire ?", "Une photo de la scène", "Une courte chanson", "Un texte écrit"],
+    ["Combien de temps les élèves peuvent-ils regarder ?", "Une demi-minute", "Cinq minutes", "Une heure"],
+    ["Que fait la professeure avant le début du dessin ?", "Elle cache l’image", "Elle écrit les réponses", "Elle distribue des photos"],
+    ["Comment les élèves travaillent-ils ?", "En groupes", "Chacun de son côté", "Avec leurs parents"],
+    ["Qui reçoit le point ?", "Le groupe qui reproduit le mieux les détails", "Le groupe qui finit le premier", "Le groupe le plus grand"]
+  ],
+  [
+    "soins/situation",
+    ".*",
+    "Pour éviter de mélanger les affaires de toilette, chacun doit maintenant écrire ses initiales sur ses objets. Un feutre spécial est disponible près du miroir. L’encre résiste à l’eau, mais il faut la laisser sécher cinq minutes avant la première utilisation.",
+    ["Pourquoi faut-il marquer les objets ?", "Pour reconnaître ses affaires", "Pour connaître le prix", "Pour vérifier la date"],
+    ["Qu’écrit-on sur ses affaires ?", "Ses initiales", "Son adresse", "Sa date de naissance"],
+    ["Où trouver le feutre ?", "Près du miroir", "Dans la trousse verte", "Derrière la porte"],
+    ["Que se passe-t-il quand on mouille l’encre sèche ?", "Elle reste visible", "Elle disparaît", "Elle change de couleur"],
+    ["Combien de temps faut-il attendre après avoir écrit ?", "Cinq minutes", "Une heure", "Une journée"]
+  ],
+  [
+    "blessures/situation symptomes/situation soignants/situation",
+    ".*",
+    "Une personne qui a suivi un cours de premiers secours arrive avec une trousse rouge. Avant de l’ouvrir, elle se présente et demande ce qui s’est passé. Elle note l’heure sur un papier pour pouvoir donner cette information aux secours si nécessaire.",
+    ["Quelle formation la personne qui arrive a-t-elle suivie ?", "Un cours de premiers secours", "Un cours de langue", "Un cours de sport"],
+    ["De quelle couleur est sa trousse ?", "Rouge", "Blanche", "Orange"],
+    ["Que cherche-t-elle à savoir avant d’ouvrir la trousse ?", "Ce qui est arrivé", "Le prix de la trousse", "Le nom du professeur"],
+    ["Que note-t-elle ?", "L’heure", "La température de la salle", "Un numéro de bus"],
+    ["À qui la note pourrait-elle servir ?", "Aux secours", "Au chauffeur du car", "Au directeur de l’école"]
+  ],
+  [
+    "voiture/situation",
+    ".*",
+    "Avant de reprendre la route, il reste à vérifier le niveau d’essence. Sur le tableau de bord, une petite lumière orange vient de s’allumer. La station du village est fermée le dimanche, mais on peut encore y payer par carte à la pompe.",
+    ["Que reste-t-il à contrôler ?", "La quantité d’essence", "La couleur de la voiture", "Le nombre de clés"],
+    ["Où une lumière s’est-elle allumée ?", "Sur le tableau de bord", "Devant le garage", "À la fenêtre"],
+    ["Comment reconnaît-on le signal ?", "Il est orange", "Il est vert", "Il est bleu"],
+    ["Quel jour la station du village est-elle fermée ?", "Le dimanche", "Le lundi", "Le jeudi"],
+    ["Comment acheter de l’essence ce jour-là ?", "Avec une carte à la pompe", "En payant au guichet", "En envoyant une lettre"]
+  ],
+  [
+    "autocar/situation",
+    ".*",
+    "Pour la suite du trajet, le chauffeur annonce un changement de place. Les deux premiers sièges sont réservés à des voyageurs qui ont du mal à marcher. Les personnes installées devant peuvent choisir une place libre à l’arrière, du même côté du couloir.",
+    ["Que faut-il changer pour la suite du trajet ?", "La place de certains voyageurs", "Les billets de tout le groupe", "La destination"],
+    ["Qui annonce cette décision ?", "Le chauffeur", "Une passagère", "Le directeur"],
+    ["Combien de sièges faut-il laisser libres devant ?", "Deux", "Trois", "Quatre"],
+    ["Pour qui sont-ils réservés ?", "Des personnes qui marchent difficilement", "Un groupe de musiciens", "Des enfants seuls"],
+    ["Où peut-on se réinstaller ?", "Au fond, du même côté", "Devant le conducteur", "Dans un autre car"]
+  ],
+  [
+    "pension/situation",
+    ".*",
+    "Le personnel demande aussi de signaler les repas que les visiteurs ne prendront pas sur place. Il suffit de barrer la case du repas sur une feuille à l’entrée, la veille avant 18 heures. Ainsi, la cuisine prépare les bonnes quantités.",
+    ["Quels repas faut-il signaler ?", "Ceux qu’on va manquer", "Tous les petits déjeuners", "Ceux qu’on a déjà pris"],
+    ["Comment indiquer une absence ?", "Barrer une case", "Téléphoner au directeur", "Rendre sa clé"],
+    ["Où se trouve la feuille ?", "À l’entrée", "Dans chaque chambre", "Derrière le four"],
+    ["Quand faut-il faire cette démarche ?", "Avant 18 heures le jour précédent", "Le lendemain du repas", "À la fin du séjour"],
+    ["Pourquoi prévenir la cuisine ?", "Pour préparer assez sans gaspiller", "Pour changer les prix", "Pour ouvrir plus tôt"]
+  ],
+  [
+    "artistes/situation a1-l20/situation",
+    ".*",
+    "Après cette journée, une journaliste prépare un article sur les artistes de la région. Elle demande une photo et une courte phrase sur le travail de chacun. Les familles pourront lire l’article samedi dans le journal et écouter les voix des artistes sur son site.",
+    ["Qui prépare un article après cette journée ?", "Une journaliste", "Une directrice", "Un professeur"],
+    ["Qu’est-ce qui illustrera l’article ?", "Des photos", "Des cartes", "Des dessins d’enfants"],
+    ["De quoi doit parler chaque artiste ?", "De son travail", "De sa famille", "De ses vacances"],
+    ["Quand l’article va-t-il paraître ?", "Samedi", "Lundi", "Mercredi"],
+    ["Que propose le site en plus du texte ?", "Des enregistrements", "Des billets gratuits", "Des cours particuliers"]
+  ],
+  [
+    "billets/situation",
+    ".*",
+    "Il faut garder le billet jusqu’à la sortie. En cas de contrôle, le petit carré noir doit rester visible. Si le billet est sur un téléphone, mieux vaut augmenter la lumière de l’écran et ouvrir le billet avant de monter.",
+    ["Jusqu’à quel moment faut-il conserver le billet ?", "Jusqu’à la sortie", "Jusqu’au premier arrêt", "Jusqu’au paiement"],
+    ["Quelle partie du billet doit rester visible ?", "Un carré noir", "Une ligne verte", "Une étoile bleue"],
+    ["Dans quel cas en a-t-on besoin ?", "Pendant un contrôle", "Pour ouvrir une porte", "Pour chercher sa place"],
+    ["Que conseille-t-on de régler sur le téléphone ?", "La lumière de l’écran", "Le volume", "La langue"],
+    ["Quand faut-il ouvrir le billet sur son téléphone ?", "Avant de monter", "Au moment de sortir", "Le lendemain"]
+  ],
+  [
+    "!Le pain de la pause",
+    "",
+    "Boulanger — Voulez-vous que je le coupe en deux ?\nCliente — Oui, merci. Je le partage avec ma collègue. Nous avons seulement dix minutes de pause et nous n’avons pas de couteau au bureau.",
+    ["Quel service le boulanger propose-t-il ?", "Couper le pain", "Livrer le pain", "Réchauffer le pain"],
+    ["Pour combien de personnes la cliente achète-t-elle ce pain ?", "Deux", "Une seule", "Quatre"],
+    ["Avec qui la cliente va-t-elle manger ?", "Une collègue", "Sa mère", "Son fils"],
+    ["Combien de temps dure la pause ?", "Dix minutes", "Vingt minutes", "Une demi-heure"],
+    ["Quel objet manque au bureau ?", "Un couteau", "Une assiette", "Un verre"]
+  ],
+  [
+    "!Une roue à plat",
+    "",
+    "Lou — Tu habites loin ? J’ai un cours de musique dans vingt minutes.\nSam — Non, juste derrière la poste. Si le pneu est percé, prends mon vélo. Je vais au travail à pied aujourd’hui.",
+    ["Pourquoi Lou a-t-elle peu de temps ?", "Elle doit aller en cours", "Elle doit fermer la poste", "Elle doit acheter un billet"],
+    ["Dans combien de temps le cours commence-t-il ?", "Vingt minutes", "Dix minutes", "Une heure"],
+    ["Où habite Sam ?", "Derrière la poste", "Au-dessus du garage", "En face du parc"],
+    ["Que propose Sam si la roue reste à plat ?", "Prêter son vélo", "Appeler un taxi", "Changer la roue sur place"],
+    ["Pourquoi Sam peut-il se passer de son vélo ?", "Il va travailler à pied", "Il reste chez lui", "Il prend le train"]
+  ],
+  [
+    "!En route pour la nuit",
+    "",
+    "Eva — Est-ce que je peux mettre ma valise sous mon siège ?\nTom — Il n’y a pas assez de place. Posez-la plutôt au bout du wagon. Je vais vous aider à la porter parce qu’il y a deux marches.",
+    ["Qu’est-ce qu’Eva veut ranger ?", "Une valise", "Une veste", "Un parapluie"],
+    ["Où pense-t-elle d’abord mettre son bagage ?", "Sous son siège", "Près de la porte", "Sur ses genoux"],
+    ["Pourquoi Tom lui conseille-t-il un autre endroit ?", "Il manque de la place", "La fenêtre est ouverte", "Le siège est sale"],
+    ["Où Tom propose-t-il de ranger le bagage ?", "Au bout du wagon", "Dans un casier à la gare", "Sur le siège voisin"],
+    ["Quel obstacle explique l’aide proposée ?", "Deux marches", "Une porte fermée", "Un vélo dans le passage"]
+  ],
+  [
+    "!Après le contrôle de sécurité",
+    "",
+    "L’agent retrouve deux sacs de la même couleur. Pour vérifier que le sac est bien à elle, il demande à Mina ce qu’il contient. Elle nomme un carnet à fleurs et un chargeur. Avant de repartir, elle vérifie que son passeport est toujours dans sa poche.",
+    ["Combien de sacs l’agent retrouve-t-il ?", "Deux", "Un", "Trois"],
+    ["Pourquoi la couleur ne suffit-elle pas ?", "Les sacs ont la même couleur", "Il fait nuit", "Mina a oublié la couleur"],
+    ["Que faut-il décrire pour récupérer le sac ?", "Son contenu", "La porte d’embarquement", "Le bac en plastique"],
+    ["Quel motif y a-t-il sur le carnet ?", "Des fleurs", "Des rayures", "Des animaux"],
+    ["Quel document Mina vérifie-t-elle avant de partir ?", "Son passeport", "Son billet de train", "Son permis de conduire"]
+  ],
+  [
+    "!Un cadeau utile pour mamie",
+    "",
+    "Louis demande aussi si les lettres sont assez grandes pour être lues sans lunettes. La vendeuse sort un modèle de sa boîte pour lui montrer. Il choisit une boîte bleue, la couleur préférée de sa grand-mère, et demande un emballage cadeau.",
+    ["Quel détail Louis veut-il encore vérifier ?", "La taille des lettres", "La date de livraison", "Le poids du cadeau"],
+    ["Sans quel objet sa grand-mère doit-elle pouvoir lire ?", "Ses lunettes", "Sa lampe", "Son téléphone"],
+    ["Comment la vendeuse aide-t-elle Louis ?", "Elle sort un modèle", "Elle appelle sa grand-mère", "Elle traduit la notice"],
+    ["Pourquoi Louis choisit-il le bleu ?", "Sa grand-mère aime cette couleur", "C’est la seule couleur disponible", "Le modèle bleu coûte moins cher"],
+    ["Que demande Louis avant de partir ?", "Un emballage cadeau", "Une réduction", "Une carte de fidélité"]
+  ],
+  [
+    "!Deux cartes sur la table du séjour",
+    "",
+    "Pour éviter de refaire la même erreur au retour, Alina glisse sa carte dans un étui vert. Sa sœur préfère laisser la sienne dans son portefeuille. Elles décident aussi de photographier le dos des cartes, où se trouve le numéro à appeler en cas de perte.",
+    ["Quand Alina veut-elle éviter une nouvelle confusion ?", "Au retour", "Après le repas", "Dans un mois"],
+    ["Où Alina range-t-elle sa carte ?", "Dans un étui", "Dans un tiroir", "Dans une enveloppe"],
+    ["Qui range sa carte dans un portefeuille ?", "La sœur d’Alina", "Alina", "Leur mère"],
+    ["Quelle partie des cartes les sœurs veulent-elles photographier ?", "Le dos", "Le devant", "Le bord"],
+    ["Dans quel cas la photo sera-t-elle utile ?", "Si une carte est perdue", "Si le train a du retard", "Si la porte est fermée"]
+  ],
+  [
+    "!Les deux adresses de la lettre",
+    "",
+    "Le plan montre aussi deux entrées du centre. Celle qui donne sur la rue principale est réservée aux ambulances. Pour la radiologie, il faut passer par le jardin et suivre les flèches jaunes jusqu’au premier étage. Un ascenseur se trouve à droite de l’escalier.",
+    ["Combien d’entrées le plan indique-t-il ?", "Deux", "Trois", "Une seule"],
+    ["Qui utilise l’entrée de la rue principale ?", "Les ambulances", "Les visiteurs", "Les personnes qui viennent pour une radio"],
+    ["Par où passe-t-on pour une radio ?", "Par le jardin", "Par le parking", "Par la cuisine"],
+    ["Quel repère indique le chemin de la radiologie ?", "Des flèches jaunes", "Un trait vert", "Des portes rouges"],
+    ["Comment monter sans prendre l’escalier ?", "Par l’ascenseur à droite", "Par le portail de la rue", "En passant sous le bâtiment"]
+  ],
+  [
+    "a1-l12/situation",
+    ".*",
+    "Pour conserver le pain qui reste, la famille le met dans un sac en tissu. Si personne ne pense le manger le lendemain, on le coupe en tranches avant de le mettre au congélateur. De cette façon, on peut sortir juste la quantité nécessaire.",
+    ["Que veut-on éviter de perdre ?", "Le reste du pain", "Le reste de soupe", "Un morceau de fromage"],
+    ["En quoi est fait le sac pour le pain ?", "En tissu", "En papier", "En plastique"],
+    ["Quand choisit-on de congeler le pain ?", "Quand on ne prévoit pas de le manger le lendemain", "Dès le retour du magasin", "Seulement le dimanche"],
+    ["Que fait-on juste avant de le congeler ?", "On le coupe", "On le chauffe", "On le mouille"],
+    ["Quel avantage y a-t-il à préparer des tranches ?", "On prend seulement ce dont on a besoin", "Le sac devient plus grand", "Le pain change de goût"]
+  ],
+  [
+    "paysages/situation",
+    ".*",
+    "Sur place, un panneau montre le même paysage en hiver et en été. Les deux photos ont été prises du même point, à six mois d’intervalle. En soulevant un petit volet sous chaque image, on peut lire le nom des plantes que l’on voit à cette saison.",
+    ["Que peut-on comparer sur le panneau ?", "Deux saisons", "Deux villes", "Deux chemins"],
+    ["D’où les photos ont-elles été prises ?", "Du même endroit", "De deux avions", "De deux villages différents"],
+    ["Combien de temps sépare les deux photos ?", "Six mois", "Une semaine", "Deux ans"],
+    ["Que faut-il faire pour lire les explications ?", "Lever un volet", "Appuyer sur un bouton", "Allumer une lampe"],
+    ["Sur quoi portent les explications ?", "Les plantes", "Les animaux", "La météo du jour"]
+  ],
+  [
+    "a1-l19/situation",
+    ".*",
+    "Pour les séances du mois prochain, le club va ouvrir un deuxième vestiaire. Le premier restera réservé aux groupes scolaires. Pour fermer un casier, il faudra une pièce de deux francs. On la récupérera en tournant la clé au retour.",
+    ["Quel changement le club prépare-t-il ?", "Un vestiaire supplémentaire", "Un nouveau prix pour le cours", "Une autre activité"],
+    ["Quand aura lieu ce changement ?", "Le mois prochain", "Demain matin", "Dans un an"],
+    ["Qui utilisera le premier vestiaire ?", "Les classes", "Les parents", "Les entraîneurs"],
+    ["Que faudra-t-il pour fermer un casier ?", "Une pièce de deux francs", "Un code secret", "Une carte du club"],
+    ["Combien coûtera finalement le casier ?", "Rien, on récupère la pièce", "Deux francs", "Quatre francs"]
+  ],
+  [
+    "!Adresse personnelle et photos",
+    "",
+    "Si vous publiez une adresse par erreur, retirez aussitôt le message. Prévenez ensuite la responsable du groupe en privé. Elle peut vérifier si quelqu’un a déjà partagé la photo et demander à cette personne de supprimer sa copie.",
+    ["Que faut-il faire en premier après une erreur de publication ?", "Retirer le message", "Sortir du groupe", "Changer de téléphone"],
+    ["Qui doit être averti ?", "La responsable du groupe", "Toute l’école", "Les voisins"],
+    ["Les autres élèves doivent-ils voir le message envoyé à la responsable ?", "Non, le message est privé", "Oui, il faut l’envoyer au groupe", "Oui, mais le lendemain"],
+    ["Que peut vérifier la responsable ?", "Si la photo a été transmise", "La date de la prochaine sortie", "La couleur de la maison"],
+    ["Que devra faire une personne qui a reçu la photo par erreur ?", "Effacer sa copie", "La transmettre à une amie", "La publier sur Internet"]
+  ],
+  [
+    "!Une usine de crayons ouvre ses portes",
+    "",
+    "Les élèves devront porter des lunettes de protection dans l’atelier. Ils les recevront à l’entrée et les rendront avant de sortir. Comme les machines font beaucoup de bruit, la guide répondra aux questions dans une petite salle, après la visite.",
+    ["Quelle partie du corps les élèves devront-ils protéger ?", "Les yeux", "Les mains", "Les pieds"],
+    ["Où recevront-ils le matériel de protection ?", "À l’entrée", "À l’école", "Dans le bus"],
+    ["Les élèves garderont-ils les lunettes ?", "Non, ils devront les rendre", "Oui, elles sont offertes", "Oui, pendant une semaine"],
+    ["Pourquoi ne posera-t-on pas les questions dans l’atelier ?", "On y entend mal à cause des machines", "La guide sera absente", "La salle sera trop petite"],
+    ["Quand les élèves pourront-ils interroger la guide ?", "Après la visite", "Pendant le trajet", "Avant d’entrer dans l’usine"]
+  ],
+  [
+    "!Le bon pull avant le lever du jour",
+    "",
+    "Elsa met finalement le pull par-dessus le tee-shirt. Au retour, elle le rangera dans le panier de son vélo. Elle prend aussi des gants, car hier matin elle avait les mains si froides qu’elle n’arrivait pas à tourner la clé de l’antivol.",
+    ["Comment Elsa s’habille-t-elle finalement ?", "Elle met les deux vêtements", "Elle met seulement le tee-shirt", "Elle part sans pull"],
+    ["Où mettra-t-elle le pull en rentrant ?", "Dans un panier", "Dans une armoire au travail", "Dans le coffre d’une voiture"],
+    ["Comment Elsa se déplace-t-elle ?", "À vélo", "En bus", "À pied"],
+    ["Pourquoi prend-elle des gants ?", "Elle a eu froid aux mains la veille", "Ils sont obligatoires au travail", "Il va pleuvoir"],
+    ["Qu’a-t-elle eu du mal à faire la veille ?", "Ouvrir son antivol", "Boire son thé", "Fermer la porte du bureau"]
+  ],
+  [
+    "!Le réveil de Sacha",
+    "",
+    "Pour ne pas réveiller son petit frère, Sacha règle le réveil à un volume très bas. Il fait un essai pendant que son frère joue dans la chambre voisine. Le garçon ne réagit pas. Sacha peut maintenant fermer son sac et se coucher.",
+    ["Avec qui Sacha partage-t-il la maison ?", "Son petit frère", "Son cousin", "Un ami de sa classe"],
+    ["Que veut éviter Sacha ?", "Réveiller son frère", "Rater le dîner", "Perdre son réveil"],
+    ["Quel réglage fait Sacha ?", "Il baisse le son", "Il avance la date", "Il coupe la lumière"],
+    ["Où son frère joue-t-il pendant l’essai ?", "Dans la chambre à côté", "Au jardin", "Dans le train"],
+    ["Qu’est-ce qui rassure Sacha ?", "Son frère ne réagit pas au bruit", "Son ami téléphone", "Sa mère lui prête un autre réveil"]
+  ],
+  [
+    "!Le reflet de la lampe",
+    "",
+    "Léon tourne le miroir. Il fait enfin sombre de son côté. Son frère lui propose de lire à voix basse les dernières pages de son livre. Léon accepte, mais il s’endort avant de savoir si le héros retrouve son chien.",
+    ["Quel changement permet à Léon de rester au lit dans le noir ?", "Il tourne le miroir", "Il ouvre la porte", "Il retire la lampe"],
+    ["Que propose son frère ?", "De lui lire la fin du livre", "De sortir avec lui", "De changer de chambre"],
+    ["Comment le frère lit-il ?", "Tout doucement", "En criant", "En chantant"],
+    ["Quel animal le héros cherche-t-il ?", "Un chien", "Un oiseau", "Un cheval"],
+    ["Pourquoi Léon ne connaît-il pas la fin ?", "Il s’endort pendant la lecture", "Son frère a perdu le livre", "La dernière page manque"]
+  ],
+  [
+    "!La commode de la chambre des enfants",
+    "",
+    "Pour que la grand-mère trouve facilement les affaires du bébé quand elle vient le garder, Simon colle un dessin sur chaque tiroir. Il les fixe avec du ruban adhésif. Ainsi, il pourra les changer sans abîmer le bois quand le bébé sera plus grand.",
+    ["Qui vient parfois garder le bébé ?", "Sa grand-mère", "Sa voisine", "Sa tante"],
+    ["Que fait Simon pour faciliter le rangement ?", "Il ajoute des dessins", "Il achète un panier", "Il peint les murs"],
+    ["Où sont placées ces indications ?", "Sur les tiroirs", "Au-dessus de la porte", "Sous le lit"],
+    ["Avec quoi Simon les fixe-t-il ?", "Du ruban adhésif", "Des clous", "Des vis"],
+    ["Pourquoi Simon choisit-il cette solution ?", "Pour pouvoir les retirer sans laisser de marque", "Pour apprendre à lire au bébé", "Pour décorer la fenêtre"]
+  ],
+  [
+    "!Des vêtements pour le bal",
+    "",
+    "Devant la glace, sa sœur découvre qu’il manque un bouton à la veste noire. Elle en trouve un de la même taille dans la petite boîte à couture de sa mère. Il lui reste un quart d’heure pour le recoudre avant de partir au bal.",
+    ["Où la sœur s’aperçoit-elle du problème ?", "Devant le miroir", "Dans le bus", "Sur la piste de danse"],
+    ["Qu’est-ce qui manque à la veste noire ?", "Un bouton", "Une poche", "Une manche"],
+    ["À qui appartient la boîte à couture ?", "À sa mère", "À une amie", "À son professeur"],
+    ["Quelle caractéristique vérifie-t-elle avant de choisir le bouton ?", "Sa taille", "Son prix", "Son poids"],
+    ["Combien de minutes reste-t-il avant le départ ?", "Quinze", "Trente", "Cinq"]
+  ]
+]

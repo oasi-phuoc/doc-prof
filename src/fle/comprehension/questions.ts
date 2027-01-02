@@ -11,6 +11,14 @@ export type Question = {
   images?: Choice[]
   image?: string
   track?: number
+  reference?: boolean
+}
+
+// Conserver les passages à comparer quand la réponse doit être rédigée.
+export function questionPrompt(q:Question, mode:TcfTypeReponse) {
+  return q.reference && mode==='lignes'
+    ? q.prompt+' ('+q.choices.map(c=>c.text).join(' · ')+')'
+    : q.prompt
 }
 export type QuestionEdit = Partial<Pick<Question,'prompt'|'answer'>> & { tcf?: TcfQuestion, values?:string[] }
 export type QuestionEdits = Record<number, QuestionEdit>

@@ -12,6 +12,17 @@ Le générateur et Figaro proposent **9 218 textes distincts** dans **9 348 
 | Nouvelles lectures rédigées avec quatre questions chacune | +70 |
 | **Catalogue proposé après correction** | **9 348** |
 
+## Les deux niveaux de lecture
+
+| Niveau | Texte | Questions par défaut |
+| --- | --- | --- |
+| Facile · A1.1 | Le plus souvent trois à cinq phrases, parfois davantage pour les dialogues ou les informations nécessaires aux réponses | 5 |
+| Difficile · A1.2 | Un seul document plus développé sur la même situation, avec des détails, des causes et des conséquences | 10 |
+
+La sélection du niveau est disponible dans la composition de la fiche, les réglages de la lecture et la banque de compréhension écrite de Figaro. Les cinq premières questions et leurs réponses restent les mêmes. Les cinq suivantes exploitent les précisions du texte long, l’ordre des événements ou le sens d’une expression. Le niveau facile est proposé par défaut. Les fiches avec une sélection personnalisée conservent leurs questions quand le support et le niveau ne changent pas.
+
+Les lectures qui possédaient déjà deux versions conservent leur progression. Pour les 87 documents partagés, une version courte a été rédigée et le document complet sert de version difficile. Pour les autres lectures, le programme choisit des passages et des questions réutilisables selon le titre, le sous-thème, le format ou les indices du texte. Les [ressources de lecture](../../src/fle/lectures/niveaux) comprennent également des questions propres à certains titres et des reformulations de vocabulaire. Un même passage peut donc revenir dans plusieurs fiches.
+
 ## Ce qui change pour les élèves
 
 - Dans **Essayer un vêtement**, Samira demande si elle peut échanger le pantalon de son fils, trop petit, et propose de rapporter le ticket de caisse. L’élève identifie le destinataire du pantalon, le lieu de l’essayage, la taille demandée et le document à apporter.
@@ -23,13 +34,13 @@ Le générateur et Figaro proposent **9 218 textes distincts** dans **9 348 
 
 Dans 40 sous-thèmes, les vingt premières positions pouvaient fournir 723 textes construits à partir d’un modèle et 77 activités reprises de l’écoute. Le modèle d’annonce réutilisait l’objet de la leçon, y compris une carte d’assurance, des médicaments ou une carte d’embarquement. Le ticket de caisse apparaît dans le contexte d’achat A2 qui alimente ce même modèle. Le contrôle du catalogue A1 initial n’a pas retrouvé cette formulation exacte avec le ticket.
 
-Les nouvelles sélections A1 utilisent uniquement des lectures rédigées. Sur les 1 153 associations initiales de documents partagés, 217 ont été conservées [par sous-thème](../../src/fle/documents/lectures/selection-a1.json). Les documents partagés écartés restent lisibles depuis les fiches qui les utilisaient. Les 800 positions génériques renvoient à des lectures du même sous-thème, chacune avec une version et quatre questions. Les anciennes sélections de questions de ces scénarios ne sont pas transposées au nouveau texte. L’annonce commune aux autres activités utilise désormais un objet que l’on peut réellement donner.
+Les nouvelles sélections A1 utilisent uniquement des lectures rédigées. Sur les 1 153 associations initiales de documents partagés, 217 ont été conservées [par sous-thème](../../src/fle/documents/lectures/selection-a1.json). Les documents partagés écartés restent lisibles depuis les fiches qui les utilisaient. Les 800 positions génériques renvoient à des lectures du même sous-thème, chacune avec les deux niveaux de lecture. Les anciennes sélections de questions de ces scénarios ne sont pas transposées au nouveau texte. L’annonce commune aux autres activités utilise désormais un objet que l’on peut réellement donner.
 
 ## Contrôles et limites
 
 La recherche sur l’ensemble du corpus a porté sur les modèles répétés, les dons invraisemblables, les formulations suspectes et les indices des réponses. La relecture manuelle a ciblé les cas signalés, le classement des documents partagés et les nouvelles lectures. Elle ne couvre pas chaque phrase des 9 218 textes.
 
-- `node scripts/test-fle-ce-pertinence.cjs` contrôle la provenance et les tirages, les doublons dans un sous-thème, les formats et les questions. Il vérifie **39 582 questions** dans les versions de base et **7 774** dans les versions avancées, avec une seule réponse cochée comme correcte. Ces décomptes incluent les questions réutilisées.
+- `node scripts/test-fle-ce-pertinence.cjs` contrôle la provenance et les tirages, les doublons dans un sous-thème, les formats et les questions. Il vérifie **46 740 questions** au niveau facile et **93 480** au niveau difficile, dont **46 740 supplémentaires**. Il contrôle également la conservation des cinq premières questions, la longueur relative des versions, les énoncés distincts, la présence d’une seule réponse marquée correcte et le tirage dans Figaro. Ces décomptes incluent les questions réutilisées. Une relecture humaine reste nécessaire pour juger le naturel de chaque enchaînement et les nuances de sens.
 - `node scripts/test-fle-ce-formats.cjs` vérifie notamment les longueurs, les illustrations, les réponses et le rendu des nouveaux supports.
 - `node scripts/test-fle-documents.cjs` vérifie les liens entre supports, exercices et corrigés.
 

@@ -308,7 +308,7 @@ export const pain:Support[] = [
     ['Combien paie-t-on pour trois baguettes avec l’offre ?','Quatre francs','Six francs','Deux francs'],
     ['Quelle carte montrer ?','La carte du quartier','La carte de train','La carte de bibliothèque']],
   [['advert','parcours/a2-mot-sandwich','Un sandwich à la tomate et au fromage.'],'Votre sandwich sur mesure',
-    'Au Kiosque des Sports, composez votre sandwich avec le pain de votre choix, deux légumes et du poulet ou du fromage pour six francs. Lundi et mardi, les joueurs du club reçoivent un fruit en plus en montrant leur maillot à la caisse.',
+    'Au Kiosque des Sports, composez votre sandwich avec le pain de votre choix, deux légumes et du poulet ou du fromage. Le sandwich coûte six francs. Lundi et mardi, les joueurs du club reçoivent un fruit en plus en montrant leur maillot à la caisse.',
     ['Quel est le prix du sandwich ?','Six francs','Deux francs','Trois francs'],
     ['Combien de légumes peut-on choisir ?','Deux','Six','Un'],
     ['Quel aliment peut remplacer le poulet ?','Du fromage','Du jambon','Du poisson'],

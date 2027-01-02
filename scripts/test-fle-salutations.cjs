@@ -187,8 +187,8 @@ for (let draw=0;draw<discussions.length;draw++) {
   const [config]=selection([{id:'CE',scenario:4+draw}])
   const face=generateFle({...config,fleDossier:{...config.fleDossier,draw}},1).items[0].flePage.dossier
   const pool=dossierPool(first.lesson,face)
-  assert.equal(pool.questions.length,6)
-  assert.deepEqual(pool.questions.map(q=>q.initial),[...formats,...formats])
+  assert.equal(pool.questions.length,5)
+  assert.deepEqual(pool.questions.map(q=>q.initial),[...formats,...formats].slice(0,5))
   for(const q of pool.questions){
     assert.ok(q.answer && q.prompt)
     assert.equal(q.images.filter(c=>c.correct).length,1)
@@ -197,12 +197,12 @@ for (let draw=0;draw<discussions.length;draw++) {
     for(const c of q.images) assert.ok(existsSync(root+'/public'+c.image),c.image)
   }
   for (const mode of formats) {
-    const render=correction=>renderToStaticMarkup(createElement(FleForms.Provider,{value:{start:0,modes:Array(6).fill(mode)}},
+    const render=correction=>renderToStaticMarkup(createElement(FleForms.Provider,{value:{start:0,modes:Array(5).fill(mode)}},
       createElement(ScenarioPage,{lesson:first.lesson,face,correction})))
     const html=render(false)
-    assert.equal(html.split('data-format="'+mode+'"').length-1,6)
-    assert.equal(html.match(/<img /g).length,mode==='qcm_image'?19:1)
-    assert.equal((render(true).match(/fd-key/g)||[]).length,6)
+    assert.equal(html.split('data-format="'+mode+'"').length-1,5)
+    assert.equal(html.match(/<img /g).length,mode==='qcm_image'?16:1)
+    assert.equal((render(true).match(/fd-key/g)||[]).length,5)
   }
   const reordered=renderToStaticMarkup(createElement(ScenarioPage,{level:'A1',face:{...face,options:{...face.options,questions:{
     key:pool.key,ids:[4,0],edits:{4:{prompt:'Nouvelle question ?'}}
@@ -241,9 +241,8 @@ for (const pick of [...skills[1],...skills[3]]) for (const advanced of [false,tr
   else if (dialogue || genre==='situation') assert.match(student,/class="fd-reading-scene"/)
   else assert.ok(student.includes('data-format="'+genre+'"'))
   if (dialogue) {
-    // Les dialogues ajoutés gardent le nombre de répliques du document source.
-    const source=extraReading('salutations',pick.scenario)?.source.support.texte
-    const turns=source ? source.split('\n').length : pick.scenario>=4 ? 8 : advanced ? 7 : 4
+    const {readingText}=load(root+'/src/fle/comprehension/scenarios')
+    const turns=readingText('salutations',pick.scenario,advanced).split('\n').length
     assert.equal(student.match(/<span>–<\/span>/g).length,turns)
   }
   assert.notEqual(student,render(true))
@@ -363,7 +362,11 @@ assert.equal(audioGroup('dialogues.0000'),undefined)
 const [readingConfig]=selection([{id:'CE',scenario:4}])
 const split=buildWorksheets([{...readingConfig,tcfQuestionPageBreakBefore:[3,5]}],1)
 assert.deepEqual(split.map(s=>s.blocks[0].fleQuestionStart),[0,2,4])
-assert.deepEqual(split.flatMap(s=>s.items[0].flePage.dossier.options.questions.ids),[0,1,2,3,4,5])
+assert.deepEqual(split.flatMap(s=>s.items[0].flePage.dossier.options.questions.ids),[0,1,2,3,4])
+const [longConfig]=selection([{id:'CE',scenario:4,advanced:true}])
+const longSplit=buildWorksheets([{...longConfig,tcfQuestionPageBreakBefore:[6]}],1)
+assert.deepEqual(longSplit.map(s=>s.blocks[0].fleQuestionStart),[0,5])
+assert.deepEqual(longSplit.flatMap(s=>s.items[0].flePage.dossier.options.questions.ids),[0,1,2,3,4,5,6,7,8,9])
 assert.equal(buildWorksheets([readingConfig],1).length,1)
 
 const { productionAssessment, ProductionAssessment }=load(root+'/src/fle/ProductionAssessment')

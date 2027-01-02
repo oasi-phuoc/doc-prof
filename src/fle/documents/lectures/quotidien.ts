@@ -386,7 +386,7 @@ export const quotidien:Support[] = [
     ['Combien coûte la première carte ?','Elle est gratuite','Un franc','Dix francs'],
     ['Où la trouver ?','Au bureau du rez-de-chaussée','À la poste','Au supermarché']],
   [['news'],'Un repas chaud avant les cours du soir',
-    'Le site de l’école annonce que les adultes des cours du soir peuvent maintenant manger à la cantine avant leur leçon. Dès cette semaine, la cuisine sert un plat chaud de 17 h 30 à 18 h 30 du lundi au jeudi.',
+    'Le site de l’école annonce que les adultes des cours du soir peuvent maintenant manger à la cantine avant leur leçon. Dès cette semaine, la cuisine sert un plat chaud du lundi au jeudi. Le service commence à 17 h 30 et se termine à 18 h 30.',
     ['Qui peut profiter du nouveau service ?','Les adultes des cours du soir','Les enfants du quartier','Les voisins du restaurant'],
     ['Que sert la cantine ?','Un plat chaud','Une boisson seule','Un petit déjeuner'],
     ['Quand les élèves peuvent-ils manger ?','Avant leur leçon','Pendant leur leçon','Après leur cours du soir'],

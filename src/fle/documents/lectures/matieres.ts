@@ -374,7 +374,7 @@ export const matieres:Support[] = [
     ['De quoi sont faits les coussins ?','De laine','De bois','De plastique'],
     ['Où vont les coussins sous la pluie ?','Au café','À l’école','Au marché']],
   [['news'],'Une nouvelle machine au centre de tri',
-    'Selon le service de la propreté, le centre de tri a reçu hier une machine pour séparer les bouteilles en plastique des boîtes en métal. Avec cette aide, les employés peuvent trier les emballages de deux villages de plus chaque jour.',
+    'Selon le service de la propreté, le centre de tri a reçu hier une machine. Elle sépare les bouteilles en plastique des boîtes en métal. Avec cette aide, les employés peuvent trier les emballages de deux villages de plus chaque jour.',
     ['Quel lieu a reçu une machine ?','Le centre de tri','La poste','Un magasin'],
     ['Que sépare la machine ?','Le plastique et le métal','Le bois et le verre','Le papier et le carton'],
     ['Quand est-elle arrivée ?','Hier','Il y a un mois','L’an dernier'],

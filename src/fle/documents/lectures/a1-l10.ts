@@ -332,7 +332,7 @@ export const essayage:Support[] = [
     ['Quelle action est interdite au client ?','Remettre les articles en rayon','Essayer une taille plus grande','Parler aux bénévoles'],
     ['Qui s’occupe du rangement ?','Les bénévoles','Les clients','Les voisins']],
   [['notice'],'Un tissu fragile',
-    'Le magasin de robes de soirée rappelle aux clientes de retirer leurs bagues et leurs bracelets avant l’essayage pour protéger le tissu. Si vous avez besoin d’aide pour fermer la robe dans le dos, appelez la vendeuse avec le bouton près du miroir.',
+    'Le magasin de robes de soirée rappelle aux clientes de retirer leurs bagues et leurs bracelets avant l’essayage. Ce geste protège le tissu. Si vous avez besoin d’aide pour fermer la robe dans le dos, appelez la vendeuse avec le bouton près du miroir.',
     ['Quel vêtement essaie-t-on ?','Une robe de soirée','Un pantalon de travail','Une veste de pluie'],
     ['Que faut-il enlever avant l’essayage ?','Ses bagues et ses bracelets','Ses lunettes','Sa ceinture uniquement'],
     ['Pourquoi retirer ces objets ?','Pour protéger le tissu','Pour les vendre','Pour les laver'],

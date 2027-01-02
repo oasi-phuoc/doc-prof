@@ -15,8 +15,8 @@ import { readingFocus } from '@/fle/lectures/a1/faire-connaissance'
 import { heureInvitation } from '@/fle/lectures/a1/heureInvitation'
 import { readingScene } from '@/fle/lectures/a1/readingScene'
 import { readingBank } from '@/fle/ecrits'
-import { picked, editedQuestion, type Pool, type Picked } from '@/fle/comprehension/questions'
-import { scenePool } from '@/fle/comprehension/scenarios'
+import { questionPrompt, picked, editedQuestion, type Pool, type Picked } from '@/fle/comprehension/questions'
+import { readingText, scenePool } from '@/fle/comprehension/scenarios'
 import { sceneRevisionFor } from '@/fle/co/scene-revision'
 import { listeningSet, dialogueTracks } from '@/fle/listening-set'
 import { documentsFor } from '@/fle/co/media'
@@ -74,10 +74,11 @@ function comprehension(target: Contents, support: Support, pool: Pool, source: S
     if (q.image) { images.push(image(q.image)); labels.push('Question ' + (i + 1)) }
     const choiceImages = mode === 'qcm_image' ? choices.map(c => image(c.image!)) : undefined
     choiceImages?.forEach((src, j) => { images.push(src); labels.push(number + letter(j)) })
-    prompts.push(lines(number + q.prompt, !choiceImages ? choices.map((c, j) => letter(j) + '. ' + c.text).join('\n') : undefined))
+    const prompt = questionPrompt(q,mode)
+    prompts.push(lines(number + prompt, !choiceImages ? choices.map((c, j) => letter(j) + '. ' + c.text).join('\n') : undefined))
     models.push(number + (correct < 0 ? q.answer : letter(correct) + ' · ' + choices[correct].text))
     const item: Question = {
-      ...support, group, maxListens: support.audio ? 2 : undefined, prompt: q.prompt,
+      ...support, group, maxListens: support.audio ? 2 : undefined, prompt,
       origin: { id: group + '/' + id, source: { ...source, part: id } },
       choices: choices.map(c => c.text), correct, choiceImages,
       images: q.image ? [...support.images ?? [], image(q.image)] : support.images,
@@ -109,11 +110,11 @@ function reading(face: Face, image: Media) {
   const document = readingBank(unit)?.[scenario]
   const scene = document || other ? undefined : production(scenarios(unit)[scenario], advanced)
   const title = other?.title ?? document?.[0] ?? scene!.title
-  const text = other?.source.support.texte ?? document?.[advanced ? 2 : 1] ?? scene!.content
+  const text = readingText(unit,scenario,advanced) ?? scene!.content
   const layout = other ?? originalLayout(title, text)
   const art = other ? other.image : unit === 'salutations' ? greetingArt(scenario) : document && readingScene(title)
   const support = { unit: title, clock: document && readingClock(unit, scenario), context: lines(title, content(layout, text)), images: art ? [image(art[0])] : undefined }
-  return { support, pool: scenePool(unit, scenario, !other && advanced) }
+  return { support, pool: scenePool(unit, scenario, advanced) }
 }
 
 function writing(face: Face, image: Media): Task {
@@ -206,7 +207,7 @@ export function formatCounts(unit: string, activity: keyof typeof genres) {
 /** New CE and PE selections draw across the same formats and stable indices
  * as the worksheet editor, including the dedicated correspondence banks. */
 export function fleActivity({ id: unit, name }: Draw, activity: Activity | 'co', genre: string | undefined,
-  seed: number, used: Set<string>): Contents {
+  seed: number, used: Set<string>, advanced = false): Contents {
   const result: Contents = { tasks: [], questions: [], issues: [] }
   const part = activity === 'co' || activity === 'co-scenes' ? 'CO' : activity === 'ce' ? 'CE' : activity === 'pe' ? 'PE' : 'PO'
   const draw = (seed ^ hash(unit)) >>> 0
@@ -235,6 +236,7 @@ export function fleActivity({ id: unit, name }: Draw, activity: Activity | 'co',
       const indices = activity === 'ce' ? readingIndices(unit) : rows.map((_, i) => i)
       const selected = select(indices.filter(i => (!genre || rows[i].genre === genre) && !used.has(rows[i].title)))
       face.options.scenario = selected
+      if (activity==='ce') face.options.advanced=advanced
       if (activity === 'pe') {
         face.options.writingRevision = 1
         result.tasks.push(writing(face, tcfImageSrc))

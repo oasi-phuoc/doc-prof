@@ -64,6 +64,8 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
     PO:Math.min(1,banks.PO.length), PO2:Math.min(1,banks.PO2.length), PE:Math.min(1,banks.PE.length), PE2:Math.min(1,banks.PE2.length), PE3:Math.min(1,banks.PE3.length),
   }
   const [counts,setCounts] = useState(defaultCounts)
+  const graded=menu.topic.startsWith('fle-a1')
+  const [difficult,setDifficult]=useState(source.fleDossier?.part==='CE' && !!source.fleDossier.advanced)
   const [search,setSearch] = useState('')
   const filter = normalize(search.trim())
   const guide = items.find(i=>i.guide)
@@ -86,7 +88,8 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
       for (let i=0;i<Math.max(...Object.values(counts));i++) {
         skills.forEach((skill,index)=>{
           if (i>=counts[skill] || !ordered[index][i]) return
-          picks.push(ordered[index][i])
+          const pick=ordered[index][i]
+          picks.push(skill==='CE' && graded ? {...pick,advanced:difficult} : pick)
         })
       }
     }
@@ -163,6 +166,13 @@ export function FleExerciseDialog({menu:original,block:source,onClose,onGenerate
           </h3>
           {!!numbers.length && <div className="fle-pick-counts">
             <strong>Nombre sur la fiche</strong>
+            {graded && numbers.includes('CE') && counts.CE>0 && <label>
+              <span>Niveau de lecture</span>
+              <select value={difficult?'plus':'normal'} onChange={e=>setDifficult(e.target.value==='plus')}>
+                <option value="normal">Facile · A1.1 · 5 questions</option>
+                <option value="plus">Difficile · A1.2 · 10 questions</option>
+              </select>
+            </label>}
             {numbers.map(skill=>{
               const max = banks[skill].length
               return <label key={skill}>

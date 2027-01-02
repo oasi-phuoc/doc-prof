@@ -368,7 +368,7 @@ export const trains:Support[] = [
     ['Que font les trains rapides entre 8 et 9 heures ?','Ils passent sans s’arrêter','Ils attendent sur le quai','Ils restent au dépôt'],
     ['Quand peut-on avancer pour monter ?','Après l’arrêt de son train','Dès que le train est visible','Avant son arrivée en gare']],
   [['notice'],'Les groupes du matin',
-    'Pour les départs entre 7 et 9 heures, la compagnie des trains du Jura demande aux groupes de dix personnes ou plus de réserver la veille. Le jour du voyage, regroupez-vous au bout du quai près du panneau bleu quinze minutes avant le départ.',
+    'Pour les départs entre 7 et 9 heures, la compagnie des trains du Jura demande aux groupes de dix personnes ou plus de réserver la veille. Le jour du voyage, regroupez-vous quinze minutes avant le départ. Le rendez-vous est au bout du quai, près du panneau bleu.',
     ['À quels trains s’applique la règle ?','Aux départs du matin de 7 à 9 h','Aux départs entre 17 et 19 h','À tous les trains de nuit'],
     ['Quel groupe doit réserver ?','Douze personnes','Six personnes','Deux personnes'],
     ['Quand réserver ?','Le jour avant le voyage','À l’arrivée sur le quai','Après le départ'],

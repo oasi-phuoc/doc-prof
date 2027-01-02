@@ -272,7 +272,7 @@ export const famille:Support[] = [
     ['Quand peut-on essayer les vélos ?','Samedi','Mardi','Dimanche'],
     ['Où se fait l’essai ?','Derrière le magasin','Au parc','Dans la rue']],
   [['advert','parcours/a2-mot-livre','Un livre ouvert.'],'La nuit des histoires',
-    'Librairie de la Lune • Vendredi dès 19 h\nGrands-parents, venez lire une histoire à vos petits-enfants dans notre tente de lecture. Nous offrons une boisson chaude et dix pour cent de réduction sur les albums.',
+    'Librairie de la Lune • Vendredi dès 19 h\nGrands-parents, venez lire une histoire à vos petits-enfants dans notre tente de lecture. Nous offrons une boisson chaude. Profitez aussi de dix pour cent de réduction sur les albums.',
     ['Qui la librairie invite-t-elle ?','Les grands-parents et petits-enfants','Les professeurs seuls','Les parents seuls'],
     ['À quelle heure commence la soirée ?','À 19 h','À 17 h','À 10 h'],
     ['Où peut-on lire ?','Sous une tente','Dans une classe','Dans un café'],

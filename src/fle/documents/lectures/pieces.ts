@@ -392,7 +392,7 @@ export const pieces:Support[] = [
     ['À quelle fréquence envoient-elles une photo ?','Une fois par mois','Chaque matin','Chaque semaine'],
     ['Où voir les premières photos ?','À l’entrée du musée','À la poste','Dans une cuisine']],
   [['news'],'De l’eau dans les caves',
-    'Après les fortes pluies de mardi, les pompiers ont vidé les caves de deux maisons de la vieille ville. Le mercredi matin, les habitants ont mis les cartons mouillés dans la cour pour les faire sécher.',
+    'Après les fortes pluies de mardi, les pompiers ont vidé les caves de deux maisons de la vieille ville. Le mercredi matin, les habitants ont mis les cartons mouillés dans la cour. Ils veulent les faire sécher.',
     ['Pourquoi les pompiers sont-ils venus ?','À cause de la pluie','À cause du feu','À cause de la neige'],
     ['Quelle pièce ont-ils vidée ?','La cave','Le salon','Le garage'],
     ['Quand les habitants ont-ils sorti les cartons ?','Mercredi matin','Mardi matin','Mercredi soir'],

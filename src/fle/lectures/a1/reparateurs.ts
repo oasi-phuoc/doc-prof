@@ -111,7 +111,7 @@ export const reparateurs: Lecture[] = [
   ],
   [
     "Le passage doit rester libre",
-    "Lundi à 13 h, un technicien vient à la buanderie de Vernier pour le lave-linge. Il demande de laisser la place libre devant la machine et de préparer la facture d’achat.",
+    "Lundi à 13 h, un technicien vient à la buanderie de Vernier pour le lave-linge. Il demande de laisser la place libre devant la machine. Il faut aussi préparer la facture d’achat.",
     "Vernier, rappel de visite\nNous venons lundi à 13 h pour le lave-linge de la buanderie. Notre technicien a besoin de place devant la machine et de la facture d’achat.\nMot de Farah à son fils\nLe panier est encore devant le lave-linge. La facture est dans le tiroir de mon bureau. Tu peux préparer la visite pendant ma pause ?",
     ["Que vient voir le technicien de Vernier ?", "Il vient voir le lave-linge de la buanderie.", "le lave-linge", "le radiateur", "la télévision"],
     ["Quel jour la visite à la buanderie est-elle prévue ?", "La visite est prévue lundi.", "lundi", "jeudi", "vendredi"],

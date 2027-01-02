@@ -380,7 +380,7 @@ export const materiel:Support[] = [
     ['Combien écrivent encore ?','Vingt','Quarante','Dix'],
     ['Où en demander un ?','À l’accueil','Au parc','À la gare']],
   [['news'],'Le nouveau tableau est arrivé',
-    'Ce lundi, la directrice du centre a présenté le nouveau tableau de la salle 7. Le professeur peut écrire dessus avec un stylo spécial et envoyer une copie de ses notes aux élèves absents après le cours.',
+    'Ce lundi, la directrice du centre a présenté le nouveau tableau de la salle 7. Le professeur peut écrire dessus avec un stylo spécial. Il peut aussi envoyer une copie de ses notes aux élèves absents après le cours.',
     ['Quand le tableau est-il présenté ?','Lundi','Mardi','Samedi'],
     ['Dans quelle salle est-il ?','La salle 7','La salle 1','La salle 17'],
     ['Avec quoi écrit le professeur ?','Un stylo spécial','Un crayon rouge','Une règle'],

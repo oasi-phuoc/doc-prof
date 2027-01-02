@@ -452,7 +452,7 @@ export const formalites:Support[] = [
     ['Où se trouve la nouvelle borne ?','Devant la pharmacie','À côté du café','Au terminal sud'],
     ['Quand peut-on utiliser la première borne ?','Chaque jour','Seulement le vendredi','Seulement le dimanche']],
   [['news'],'Des délais plus courts pour la carte d’identité',
-    'Le bulletin communal de novembre indique que la fabrication des cartes d’identité prend maintenant cinq jours au lieu de dix. Les habitants qui ont fait leur demande cette semaine peuvent déjà choisir entre un envoi à la maison et un retrait à la commune.',
+    'Le bulletin communal de novembre indique que la fabrication des cartes d’identité prend maintenant cinq jours. Avant, il fallait dix jours. Les habitants qui ont fait leur demande cette semaine peuvent déjà choisir entre un envoi à la maison et un retrait à la commune.',
     ['Quel bulletin publie cette nouvelle ?','Celui de la commune','Celui de l’école','Celui du train'],
     ['Combien de jours fallait-il avant ?','Dix','Cinq','Deux'],
     ['Combien de jours faut-il maintenant ?','Cinq','Dix','Sept'],

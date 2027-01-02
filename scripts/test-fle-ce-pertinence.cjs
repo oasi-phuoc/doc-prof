@@ -5,7 +5,8 @@ const { labels, readingIndices, readingIndex, extraReading, writtenChoices, writ
 const { supplements } = get('documents/lectures/catalogue-a1')
 const selection = get('documents/lectures/selection-a1.json')
 const { sceneCount, scenarios } = get('scenarios/scenes')
-const { scenePool } = get('comprehension/scenarios')
+const { scenePool, readingText } = get('comprehension/scenarios')
+const { questionPrompt } = get('comprehension/questions')
 const { readingBank } = get('lectures/bank')
 const { redrawDossier } = get('dossier/worksheet')
 const { formatCounts, fleActivity } = load(root + '/src/interactive/figaro/fle-sheet')
@@ -29,6 +30,14 @@ for (const unit of units) {
     const used = new Set()
     const result = fleActivity({id:unit, name:unit}, 'ce', genre, 41, used)
     assert.deepEqual(result.issues, [], unit + '/' + genre)
+    const chosen = new Set()
+    const hard = fleActivity({id:unit, name:unit}, 'ce', genre, 41, chosen, true)
+    assert.deepEqual(hard.issues, [], unit + '/' + genre)
+    assert.deepEqual(chosen, used)
+    for (const [draw,n] of [[result,5],[hard,10]]) {
+      if (draw.tasks.length) assert.equal((draw.tasks[0].prompt.match(/^\d+\. /gm) ?? []).length,n,unit+'/'+genre)
+      else assert.equal(draw.questions.length,n,unit+'/'+genre)
+    }
     assert.equal(used.size, 1)
     assert.ok(indices.some(i => rows[i].genre === genre && used.has(rows[i].title)), unit + '/' + genre)
   }
@@ -39,7 +48,7 @@ for (const unit of units) {
       assert.ok(!active.has(i) && active.has(next), unit)
       assert.equal(writtenOrder(unit, 'CE', i)[0], next, unit)
       assert.ok(extraReading(unit, next).source.id.startsWith('fle-ce/' + unit + '/'), unit)
-      assert.deepEqual(scenePool(unit, i, true), scenePool(unit, next, false), unit)
+      assert.deepEqual(scenePool(unit, i, true), scenePool(unit, next, true), unit)
       replacements.add(next)
       replaced++
     }
@@ -58,19 +67,33 @@ for (const unit of units) {
       retained.add(extra.source.id)
       shared++
     }
-    const text = extra?.source.support.texte ?? original[1]
+    const text = readingText(unit,i,false)
     assert.ok(rows[i].title.trim() && text.trim() && !documents.has(text), key)
+    assert.ok((text.match(/[.?!…]+/g) ?? []).length >= 3,key)
     documents.add(text)
     texts.add(text)
     count++
-    for (const more of original ? [false, true] : [false]) {
-      const body = more ? original[2] : text
+    let common
+    for (const more of [false, true]) {
+      const body = readingText(unit,i,more)
+      if (more) assert.ok(body.length > text.length, key)
+      if (rows[i].genre==='dialogue') assert.ok(body.split('\n').every(line=>/^.+ — .+$/.test(line)),key)
       assert.doesNotMatch(body, /À donner\s*:\s*[^.]+\. Bon état\.|d’choisir|\b(?:undefined|null|NaN)\b/iu, key)
       const pool = scenePool(unit, i, more)
-      assert.ok(pool.questions.length > 0, key)
+      const n=more ? 10 : 5
+      assert.equal(pool.questions.length,n,key)
+      assert.deepEqual(pool.defaults,Array.from({length:n},(_,j)=>j),key)
+      assert.equal(new Set(pool.questions.map(q=>q.prompt.toLowerCase().trim())).size,n,key)
+      const firstFive=pool.questions.slice(0,5).map(q=>[q.prompt,q.answer,q.choices.map(c=>[c.text,c.correct])])
+      if(more) assert.deepEqual(firstFive,common,key)
+      else common=firstFive
       if (more) advanced += pool.questions.length
       else questions += pool.questions.length
       for (const q of pool.questions) {
+        if (q.reference) {
+          assert.equal(questionPrompt(q,'qcm_texte'),q.prompt)
+          for (const choice of q.choices) assert.ok(questionPrompt(q,'lignes').includes(choice.text),key)
+        }
         assert.ok(q.prompt.trim() && q.answer.trim(), key)
         assert.ok(q.choices.length >= 2 && q.choices.every(c => c.text.trim()), key)
         assert.equal(q.choices.filter(c => c.correct).length, 1, key)

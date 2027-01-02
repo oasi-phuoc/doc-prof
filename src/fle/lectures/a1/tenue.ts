@@ -95,7 +95,7 @@ export const tenue: { description: string, lecture: Lecture }[] = [
     description: "Un vendeur en veste en jean, écharpe à pois et chapeau gris tend un journal à Saïd au pied d’un escalier de gare.",
     lecture: [
       "Le vendeur de journaux",
-      "Chaque matin à la gare de Berne, Saïd achète son journal au même homme. Le vendeur porte un chapeau gris, une écharpe à pois et une veste en jean.",
+      "Chaque matin à la gare de Berne, Saïd achète son journal au même homme. Le vendeur porte un chapeau gris, une écharpe à pois. Il a aussi une veste en jean.",
       "« Comment repérer le vendeur de journaux à la gare de Berne ? » Saïd répond à son voisin. « Je lui achète le journal tous les matins. Il a un chapeau gris et une veste en jean. Cherche son écharpe à pois près de l’escalier. À 9 h, il part au marché. »",
       ["Qu’achète Saïd à la gare ?", "Un journal.", "Un journal", "Une écharpe", "Un billet"],
       ["Dans quelle gare Saïd connaît-il le vendeur ?", "Celle de Berne.", "Celle de Berne", "Celle de Zurich", "Celle de Bienne"],

@@ -332,7 +332,7 @@ export const cadeaux:Support[] = [
     ['Pourquoi garder le paquet ouvert ?','Pour contrôler les jouets','Pour regarder le prix','Pour enlever une carte'],
     ['Quel objet est refusé ?','Un jouet cassé','Un jeu complet','Une poupée neuve']],
   [['notice'],'Petits cadeaux après un voyage',
-    'La responsable du club de marche demande de ne pas offrir de cadeaux personnels aux guides pendant les sorties. Après le retour, le groupe peut préparer une carte de remerciement avec une photo du séjour et la remettre au bureau du club.',
+    'La responsable du club de marche demande de ne pas offrir de cadeaux personnels aux guides pendant les sorties. Après le retour, le groupe peut préparer une carte de remerciement avec une photo du séjour. Il peut la remettre au bureau du club.',
     ['Qui reçoit les remerciements ?','Les guides','Les visiteurs','Les chauffeurs'],
     ['Quel geste faut-il éviter pendant la sortie ?','Donner un cadeau personnel','Prendre une photo','Parler au guide'],
     ['Quelle surprise peut préparer le groupe après le voyage ?','Une carte avec une photo','Une montre','Une enveloppe d’argent'],

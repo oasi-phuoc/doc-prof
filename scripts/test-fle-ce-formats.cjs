@@ -9,6 +9,8 @@ const { readingBank } = get('lectures/bank')
 const { scenePool } = get('comprehension/scenarios')
 const { noticeArt } = get('documents/notice-art')
 const { ScenarioPage } = get('scenarios/ScenarioPage')
+const { readingLevel } = get('documents/lectures/support')
+let questionCount=0
 const texts = new Set()
 const firstIndex = {
   salutations:22, identite:34, nationalites:33, metiers:34,
@@ -361,8 +363,10 @@ for (const [unit, first] of Object.entries(firstIndex)) {
         assert.ok(pool.questions.some(q => topic.test(q.answer)), key)
       }
     }
-    assert.deepEqual(pool.defaults, [0, 1, 2, 3], key)
-    assert.equal(new Set(pool.questions.map(q => q.prompt)).size, 4, key)
+    const count=readingLevel(unit)==='fle-a1'?5:4
+    questionCount+=count
+    assert.deepEqual(pool.defaults, Array.from({length:count},(_,i)=>i), key)
+    assert.equal(new Set(pool.questions.map(q => q.prompt)).size, count, key)
     for (const q of pool.questions) {
       assert.equal(new Set(q.choices.map(c => c.text)).size, 3, key)
       assert.equal(q.choices.filter(c => c.correct).length, 1, key)
@@ -373,7 +377,7 @@ for (const [unit, first] of Object.entries(firstIndex)) {
     const student = render(false)
     assert.ok(student.includes('data-format="' + genre + '"'), key)
     assert.doesNotMatch(student, /fd-key|undefined|\[object Object\]/, key)
-    assert.equal((render(true).match(/fd-key/g) || []).length, 4, key)
+    assert.equal((render(true).match(/fd-key/g) || []).length, count, key)
     if (genre==='announcement') {
       assert.match(student,/fd-board/,key)
       assert.match(student,/fd-paper/,key)
@@ -414,4 +418,4 @@ for (const [unit, first] of Object.entries(firstIndex)) {
   }
   console.log(unit, first, '→', active.length, 'lectures ·', counts.join(' / '))
 }
-console.log(texts.size, 'textes inédits ·', 4 * texts.size, 'questions corrigées')
+console.log(texts.size, 'textes inédits ·', questionCount, 'questions corrigées')
