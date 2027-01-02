@@ -25,7 +25,7 @@ const variantes:Record<string,string>={
   'possessif-genre':'Repérer le genre et le nombre avec un article',
   'possessif-repondre':'Répondre au nom de Sara',
   'possessif-demander':'Poser une question à un ami',
-  'grammaire-6':'Reconstruire les liens de famille en couleurs',
+  'grammaire-6':'Remettre les mots dans l’ordre',
 }
 
 export function complementsRencontres(unit:string,items:FleOption[]):FleOption[] {

@@ -32,7 +32,7 @@ export const pronounModes={
   repondre:['Répondre aux questions','Répondez par oui avec un pronom possessif. La question s’adresse à vous.',5],
   question:['Poser la question','Posez la question à une autre personne. Utilisez « tu » ou « vous » selon la réponse.',5],
   possession:['Exprimer la possession','Remplacez « à moi », « à toi » ou les autres indications par un pronom possessif.',6],
-  ordre:['Remettre les groupes dans l’ordre','Remettez les groupes dans l’ordre et écrivez la phrase.',5],
+  ordre:['Remettre les mots dans l’ordre','Remettez les mots dans l’ordre et écrivez la phrase.',5],
 } as const
 export type PronounMode=keyof typeof pronounModes
 

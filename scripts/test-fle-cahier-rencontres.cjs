@@ -27,12 +27,14 @@ for(const [unit,first,last,n] of [
   const activity=fleTypes.find(t=>unitFor(t)===unit)
   const lesson=activity.lesson
   const block={...defaultPage(domain),topic:activity.topic,exerciseType:activity.id}
-  const menu=selectionFor(domain,block)
+  const archived=['etatCivil','parente'].includes(unit)
+  if(archived)assert.equal(selectionFor(domain,block).complements.length,0)
+  const menu=selectionFor(domain,archived?{...block,fleDossier:{grammarRevision:3,part:'theorie'}}:block)
   const {items,initial}=fleExerciseChoices(menu)
   const grammar=unit==='a1-l02'?items.filter(i=>i.category==='Grammaire'):
     [...(menu.complements.some(i=>i.options.part==='theorie')?[]:items.filter(i=>i.options?.part==='theorie')),...menu.complements]
   const exercises=grammar.filter(i=>i.options?.part==='grammaire')
-  const generate=picks=>selectedFlePages(domain,block,picks,()=>({}))
+  const generate=picks=>selectedFlePages(domain,archived?{...block,fleDossier:{grammarRevision:3,part:'theorie'}}:block,picks,()=>({}))
   const render=(face,correction=false)=>renderToStaticMarkup(createElement(Dossier,{lesson,face,correction}))
   test(unit+' · progression conforme au cahier, choix cumulés et ordre de sélection',()=>{
     assert.deepEqual(exercises.map(i=>i.label),titres.slice(first-1,last))
@@ -143,8 +145,8 @@ const references={
   'nationalites':'map origine-choix origine-trou origine-pays origine-portrait fle-a1-l01-1-theory conjugaison etre-trou etre-images etre-phrase theorie accord-tableau accord-choix accord-fin accord-genre accord-image accord-portrait accord-ordre contexte-G005 contexte-G006 contexte-G007 contexte-G008',
   'metiers':'fle-a1-l01-2-theory conjugaison avoir-trou avoir-images avoir-phrase fle-a1-l01-2-verbs theorie accord-articles accord-tableau accord-genre accord-nombre accord-choix accord-fin accord-image accord-portrait accord-ordre contexte-G009 contexte-G010 contexte-G011',
   'a1-l02':'theorie possessif-relier possessif-choix possessif-indices possessif-genre possessif-classer possessif-pluriel possessif-singulier possessif-personne possessif-remplacer possessif-proprietaire possessif-erreurs possessif-tableau possessif-repondre possessif-demander grammaire-6',
-  'etatCivil':'theorie-ton theorie-son theorie theorie-temps theorie-feminin theorie-pluriel grammaire-ton grammaire-son grammaire famille-repere famille-calendrier famille-duree famille-chronologie famille-reformuler famille-raconter grammaire-feminin grammaire-pluriel grammaire-1 grammaire-2 grammaire-3 grammaire-4 grammaire-5 grammaire-6 grammaire-7 grammaire-8 grammaire-9 grammaire-10 grammaire-11 grammaire-12 grammaire-13 grammaire-14 grammaire-15 grammaire-16 contexte-G014',
-  'parente':'theorie theorie-lien theorie-presentation famille-observer famille-comparerDeux famille-choix grammaire famille-seul famille-relier famille-classer famille-comparer famille-intrus famille-doubles famille-carte famille-corriger famille-ordre famille-inverse famille-construire famille-demander famille-presenter grammaire-lien grammaire-presentation grammaire-10 grammaire-11 grammaire-15 grammaire-16',
+  'etatCivil':'theorie grammaire famille-accordTable famille-accordChoix famille-accordFin famille-accordGenre famille-accordNombre famille-accordImage famille-accordProfil famille-accordOrdre theorie-temps famille-repere famille-calendrier famille-duree famille-chronologie famille-portraitTemps',
+  'parente':'theorie famille-choix grammaire famille-seul famille-relier famille-intrus famille-observer famille-carte famille-ordre famille-inverse famille-presenter',
 }
 test('Les anciennes fiches et leur copie libre retrouvent leurs entrées après export et import',()=>{
   const {buildFicheRecipe,parseFicheRecipe}=get('fiches/recipe')

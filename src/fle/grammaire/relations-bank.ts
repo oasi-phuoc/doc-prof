@@ -47,6 +47,14 @@ const relationCases=links.flatMap(group=>group.map((sentence,i):ExerciseCase=>{
     'Retrouvez la préposition.',frames[i],'Modèle à utiliser dans cette leçon : '+frames[i]+'.']
 }))
 
+for(const [situation,people] of [
+  ['divorcé de',['Marc est divorcé de Léa.', 'Ma tante est divorcée de Luc.', 'Paul est divorcé de Louise.', 'Ma sœur est divorcée de Samir.']],
+  ['veuf de',['Jean est veuf de Rose.', 'Ma tante est veuve de Louis.', 'Marc est veuf de Lina.', 'La grand-mère est veuve de Paul.']],
+] as const){
+  for(const sentence of people)relationCases.push(['Présentez ces personnes.',sentence.replace(' de ',' [de] '),
+    'à','avec',sentence,'Retrouvez la préposition.',situation,'On dit « '+situation+' ».'])
+}
+
 export const timeBank=makeBank('famille-temps','Je distingue une date, une durée et un événement.',
   'Situez un événement de famille dans le temps.',timeCases)
 export const relationBank=makeBank('famille-prepositions','Je choisis la préposition selon le lien entre les personnes.',

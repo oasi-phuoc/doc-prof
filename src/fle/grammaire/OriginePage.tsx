@@ -48,7 +48,8 @@ export function Origine({mode,seed,batch,correction,practice}:{
   }
   const choice=mode==='choix'
   return <>
-    <p className="fle-instruction">{choice?<><b>Soulignez</b> la bonne réponse.</>:<><b>Complétez</b> avec <b>de</b>, <b>du</b> ou <b>d’</b>.</>}</p>
+    <p className="fle-instruction">{choice?<><b>Soulignez</b> la bonne réponse.</>:<><b>Complétez</b> avec les prépositions proposées.</>}</p>
+    {!choice && <div className="fd-word-choices" style={{gridTemplateColumns:'repeat(3,1fr)'}}>{['de','du','d’'].map(word=><span key={word}>{word}</span>)}</div>}
     <div className="fd-etre">{origins(seed).select(practice).slice(offset,offset+length).map(({country,verb,answer},i)=>
       <section key={country}><b className="fle-num">{offset+i+1}.</b><p>{verb} {choice?
         <span className="fd-verb-choices">{['de','du','d’'].map((word,k)=><span key={word}>{k>0 && ' / '}{correction && word===answer?<u>{word}</u>:word}</span>)}</span>:
@@ -87,16 +88,16 @@ export function ProfileCard({person,number,correction,self=false,formal=false}:{
     details={[['Pays de provenance',card.country],self ? ['Registre',formal?'Formel':'Informel'] : ['Âge',age+(age===1?' an':' ans')]]}/>
 }
 
-export function WritingCard({image,name,surname,number,correction,answers,details}:{
-  image:string,name:string,surname:string,number?:number,correction:boolean,answers:string[],details:[string,string][]
+export function WritingCard({image,name,surname,flag,number,correction,answers,details}:{
+  image:string,name:string,surname?:string,flag?:string,number?:number,correction:boolean,answers:string[],details:[string,string][]
 }) {
   return <section data-model={!number || undefined}>
     <div className="fo-information">
       <img src={image} alt={'Portrait de '+name}/>
       <div>
         <b className="fle-num">{number ? number+'.' : 'Exemple'}</b>
-        <dl>{[['Prénom',name],['Nom de famille',surname],...details].map(([label,value])=>
-          <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        <dl>{[['Prénom',name],...(surname?[['Nom de famille',surname]]:[]),...details].map(([label,value])=>
+          <div key={label}><dt>{label}</dt><dd>{flag&&(label==='Pays'||label==='Nationalité')&&<img className="fr-flag" alt="" src={flag}/>}{value}</dd></div>)}</dl>
       </div>
     </div>
     <div className="fo-answers">

@@ -5,7 +5,7 @@ import { catalogue, type Session, type Training } from './catalogue'
 
 const grammar = [
   'La règle en exemples', 'Repérer les formes', 'Choisir la bonne forme', 'Associer les formes et les phrases',
-  'Vérifier le sens des phrases', 'Remettre les groupes dans l’ordre', 'Compléter les phrases',
+  'Vérifier le sens des phrases', 'Remettre les mots dans l’ordre', 'Compléter les phrases',
   'Corriger les erreurs', 'Dictée de phrases', 'Comparer deux phrases', 'Transformer une phrase',
   'Transformer sans modèle', 'Répondre en situation', 'Écrire avec la règle', 'Réécrire de mémoire',
   'Compléter de mémoire',
@@ -21,13 +21,13 @@ const vocabulary:Record<number,string> = {
   11:'Les mots à partir des définitions', 17:'Reconstruction des mots',
   21:'Les voyelles', 22:'Les consonnes', 26:'Les articles définis', 27:'Les articles indéfinis', 28:'Les articles définis',
   29:nounTitle, 31:'Du masculin au féminin', 32:'Du féminin au masculin', 33:'Le pluriel des noms', 34:'Le singulier des noms',
-  36:'Les phrases à compléter', 38:'Les mots dans l’ordre', 40:'Mes propres phrases',
+  36:'Les phrases à compléter', 38:'Remettre les mots dans l’ordre', 40:'Mes propres phrases',
   48:'Dictée de mots', 49:'Le texte à compléter', 50:'Bilan du cours', 51:'Choisir la bonne situation',
 }
 
 const identityTitles:Record<number,string> = {
   1:'Répondre aux questions', 2:'Le sujet et le verbe', 3:'Trouver la question', 4:'Associer les formes',
-  7:'Les mots dans l’ordre',
+  7:'Remettre les mots dans l’ordre',
 }
 
 export function exerciseTitle(subject:Training['subject'],id:number,unit?:string,revision=2,edite=false) {

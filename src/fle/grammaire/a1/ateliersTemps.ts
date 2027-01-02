@@ -2,7 +2,7 @@ type Atelier=[titre:string,consigne:string]
 export const ateliersTemps:Record<string,Partial<Record<number,Atelier>>>={
   dateInvitation:{
     4:['Un jour ou une habitude ?','Lisez chaque note. Entourez le groupe qui convient pour une seule fois, une habitude ou une date. Recopiez la phrase.'],
-    6:['Reconstituer une page d’agenda','Remettez les groupes dans l’ordre. Écrivez chaque phrase avec le jour à la fin.'],
+    6:['Remettre les mots dans l’ordre','Remettez les mots dans l’ordre. Écrivez chaque phrase avec le jour à la fin.'],
     7:['Ajouter le jour au calendrier','Complétez avec le jour indiqué. Ajoutez « le » pour une habitude. Pour une date, suivez le modèle « le jeudi 6 ».'],
     8:['Vérifier le calendrier','Comparez la note et la phrase. Corrigez le groupe en gras et réécrivez la phrase.'],
     11:['Changer la fréquence ou préciser la date','Transformez la phrase selon l’indication. Gardez le même jour de la semaine.'],
@@ -10,7 +10,7 @@ export const ateliersTemps:Record<string,Partial<Record<number,Atelier>>>={
   },
   mois:{
     4:['Un mois ou une date ?','Entourez « en » ou « le », puis recopiez la phrase. Regardez si le jour est indiqué.'],
-    6:['Remettre les annonces dans l’ordre','Remettez les groupes dans l’ordre. Terminez chaque annonce par le mois ou la date.'],
+    6:['Remettre les mots dans l’ordre','Remettez les mots dans l’ordre. Terminez chaque annonce par le mois ou la date.'],
     7:['Compléter les dates des annonces','Complétez les phrases avec « en » ou « le ».'],
     8:['Rectifier les dates','Corrigez le mot en gras devant le mois ou la date. Réécrivez chaque phrase.'],
     11:['Ajouter ou retirer le jour','Réécrivez l’annonce selon l’indication. Changez le mot devant le mois ou la date.'],
@@ -18,7 +18,7 @@ export const ateliersTemps:Record<string,Partial<Record<number,Atelier>>>={
   },
   saisons:{
     4:['Une saison ou une fête ?','Entourez la préposition qui convient pour situer chaque événement dans l’année. Recopiez la phrase.'],
-    6:['Retrouver les phrases des quatre saisons','Remettez les groupes dans l’ordre. Placez la saison ou la fête à la fin.'],
+    6:['Remettre les mots dans l’ordre','Remettez les mots dans l’ordre. Placez la saison ou la fête à la fin.'],
     7:['Compléter le calendrier des fêtes','Complétez les phrases avec « au », « en » ou « à ».'],
     8:['Relire le programme de l’année','Corrigez la préposition en gras. Réécrivez la phrase entière.'],
     11:['Changer de saison ou de fête','Remplacez le moment indiqué dans chaque phrase. Utilisez la bonne préposition.'],
@@ -26,7 +26,7 @@ export const ateliersTemps:Record<string,Partial<Record<number,Atelier>>>={
   },
   heureInvitation:{
     4:['Heure actuelle ou horaire ?','Entourez « il est » pour donner l’heure ou « à » pour indiquer l’horaire d’une activité. Recopiez la réponse.'],
-    6:['Reconstituer les horaires','Remettez les groupes dans l’ordre. S’il y a deux phrases, commencez par l’heure actuelle.'],
+    6:['Remettre les mots dans l’ordre','Remettez les mots dans l’ordre. S’il y a deux phrases, commencez par l’heure actuelle.'],
     7:['Il est ou à ?','Complétez avec « Il est » ou « à ». Observez la place de l’action.'],
     8:['Corriger les indications horaires','Remplacez le groupe en gras par « Il est » ou « à ». Recopiez le texte corrigé.'],
     11:['Passer de l’heure à l’horaire','Transformez chaque exemple. Gardez la même heure et la même action.'],

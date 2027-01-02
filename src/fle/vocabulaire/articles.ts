@@ -26,7 +26,7 @@ const fixed = new Set([
   'l’heure', 'l’heure pile', 'la fête nationale suisse', 'la désalpe', 'le carnaval',
   'le bricolage', 'la photographie', 'le bois', 'le miel', 'le cyclisme', 'le hockey',
   'la gymnastique', 'la boxe', 'la grêle', 'le givre', 'le basketball', 'le rugby',
-  'le karaté', 'le raisin', 'la colle', 'le papier', 'la poste',
+  'la séparation', 'le karaté', 'le raisin', 'la colle', 'le papier', 'la poste',
 ])
 
 export function libelleMot(source: string) {

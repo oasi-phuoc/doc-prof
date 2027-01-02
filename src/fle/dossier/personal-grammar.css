@@ -53,3 +53,5 @@
 .fle-dossier .fg-lesson:is([data-notion="temps"],[data-notion="prepositions"]) .fg-forms :is(th,td) { width:auto; }
 .fle-dossier .fg-lesson:is([data-notion="temps"],[data-notion="prepositions"]) .fg-forms th:first-child { width:23%; }
 .fle-dossier .fg-lesson:is([data-notion="temps"],[data-notion="prepositions"]) .fg-forms :nth-child(2) { width:31%; }
+.fle-dossier .fg-lesson[data-notion="situation"] { gap:3mm; }
+.fle-dossier .fg-lesson[data-notion="situation"] .fg-forms :is(td,th) { width:25%; padding:1.7mm 2mm; }

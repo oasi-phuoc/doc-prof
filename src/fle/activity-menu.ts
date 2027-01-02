@@ -248,11 +248,11 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   }
   if (notions) {
     for (const [grammarNotion,section] of notions) {
-      if(grammarNotion==='prepositions'||grammarNotion==='temps'){
+      if(grammarNotion==='situation'||grammarNotion==='prepositions'||grammarNotion==='temps'){
         for(const familyMode of relationModes){
           const [notion,title,,,level]=familyModes[familyMode]
           if(notion!==grammarNotion)continue
-          const id=familyMode==='aide'?'grammaire':'famille-'+familyMode
+          const id=familyMode==='aide'||familyMode==='rappelEtre'?'grammaire':'famille-'+familyMode
           items.push({id,type:anchor,category:'Grammaire',section,label:title,stage:stages[level-1],
             options:{part:'grammaire',grammarNotion,familyMode}})
         }
@@ -271,7 +271,7 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
   if (objectives.has(unit)) {
     for (const subject of ['vocabulaire','grammaire'] as Subject[]) {
       const grammar = subject === 'grammaire'
-      if (grammar && verb) continue
+      if (grammar && (verb || unit==='etatCivil' || unit==='parente')) continue
       const core = new Set<number>(grammar ? [] : [16,25,26])
       if (!grammar) {
         const training = {subject,sequence:lesson.level === 'A1' ? 'a1' : 'a2'} as const
@@ -314,6 +314,14 @@ function mainChoices(base: FleActivity, unit: string, block: ExerciseBlock) {
           options:{part:subject,training:{subject,ids:[id]},...(grammar && grammarVersion(unit)),...(target && {grammarNotion:target[0]})},
         })
       }
+    }
+  }
+  if(unit==='etatCivil'){
+    // Intercaler la deuxième théorie entre les deux séries, même en sélection complète.
+    const time=items.findIndex(i=>i.id==='theorie-temps')
+    if(time>=0){
+      const [page]=items.splice(time,1)
+      items.splice(items.findIndex(i=>i.options?.familyMode==='repere'),0,page)
     }
   }
   add('bilan',parts.bilan,'Communication',situations,{part:'bilan'})
@@ -416,6 +424,7 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
     for (const objective of contextsFor(unit || topic)) {
       if (ateliers(unit)) continue
       // G013 entraîne les déterminants. Garder la lecture des anciennes fiches.
+      if (unit==='etatCivil' && objective.id==='G014' && saved?.context!=='G014') continue
       if (unit==='parente' && objective.id==='G013' && block.fleDossier?.context!==objective.id) continue
       // La nouvelle progression remplace aussi l’ancienne série « Mon, ma et mes ».
       if (objective.id==='G012' && block.fleDossier?.context!=='G012') continue
@@ -427,7 +436,9 @@ export function fleMenu(activity:FleActivity, block:ExerciseBlock) {
   }
   // Les exercices de référence restent dans leur ordre habituel. Une fiche
   // du cahier peut porter le même numéro qu’un exercice sur les possessifs.
-  const complements=specific ? [] : ateliers(unit) ? complementA1(unit,items) : complementsRencontres(unit,items)
+  // Les deux anciennes séries restent consultables dans les fiches sauvegardées.
+  const archivedFamily=(unit==='parente'||unit==='etatCivil') && saved?.grammarRevision!==3
+  const complements=specific || archivedFamily ? [] : ateliers(unit) ? complementA1(unit,items) : complementsRencontres(unit,items)
   if (!specific && parcoursA2[unit]) {
     // Seuls les ateliers du sous-thème sont proposés par défaut. Conserver
     // toutes les anciennes clés, y compris celle de la fiche courte.

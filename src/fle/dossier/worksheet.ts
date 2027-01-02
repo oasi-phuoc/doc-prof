@@ -5,7 +5,7 @@ import { possessivePractice } from '../grammaire/possessifs'
 import { sceneRevisionFor } from '../co/scene-revision'
 import { renewContext } from '../grammaire/contextes'
 import { listeningOrder } from '../co/media'
-import { familyPractice, type FamilyMode } from '../grammaire/relations'
+import { familyPractice, familyModes, relationModes, type FamilyMode } from '../grammaire/relations'
 import { pronounPractice } from '../grammaire/exercices-pronoms'
 import { treePractice, treeQuestions } from './tree-reading'
 import { notionFor } from './notions'
@@ -27,7 +27,7 @@ import { lessonBank } from '../enchante/bank'
 import { oralArt } from './oral-art'
 import { babyOnTree, hasFamilyTree, plan, unitFor, vocabulary, wordBank, wordsPerPage, type Word, type Options, type Step } from './parcours'
 
-const familyDefaults:Partial<Record<string,FamilyMode>>={temps:'calendrier',prepositions:'aide'}
+const familyDefaults:Partial<Record<string,FamilyMode>>={situation:'accordChoix',temps:'calendrier',prepositions:'aide'}
 
 /** Une configuration par page. Le lien entre pages survit à la sauvegarde de la fiche. */
 export function dossierPages(base: PageConfig, lesson: Course, unit: string, settings?: Options): PageConfig[] {
@@ -44,11 +44,18 @@ export function dossierPages(base: PageConfig, lesson: Course, unit: string, set
     : undefined
   const steps=plan(lesson, unit, {...options,grammarRevision:revision}).flatMap(step=>
     step.part==='theorie' && ateliers(unit) ? notions(unit).map(page=>({...step,notion:page.id})) : [step])
-  return steps.map(step => ({
+  const ordered: {step:Step,familyMode?:FamilyMode}[] = unit==='etatCivil'||unit==='parente' ? steps.flatMap(step=>{
+    if(step.part==='grammaire')return []
+    if(step.part!=='theorie')return [{step}]
+    return [{step},...relationModes.filter(mode=>familyModes[mode][0]===step.notion)
+      .map(familyMode=>({step:{...step,part:'grammaire' as const},familyMode}))]
+  }) : steps.map(step=>({step}))
+  return ordered.map(({step,...extra}) => ({
     ...base, tcfFormModes:settings?.part===step.part ? base.tcfFormModes : undefined,
     fleDossier: { ...options, part: step.part, step, ...(step.accordA1 && {accordA1:step.accordA1}),
-      ...(step.part==='grammaire' && firstExercise && {step:firstExercise,training:introduction}),
+      ...(step.part==='grammaire' && !extra.familyMode && firstExercise && {step:firstExercise,training:introduction}),
       ...(step.part==='grammaire' && step.notion && {familyMode:familyDefaults[step.notion]}), ...(step.part==='grammaire' && step.notion && {grammarNotion:notionFor(unit,step.notion)?.[0]}), ...((step.part === 'theorie' || step.part === 'grammaire') && grammarVersion(unit)),
+      ...extra,
       questions:settings?.part===step.part ? settings.questions : undefined },
   }))
 }
@@ -140,7 +147,7 @@ export function dossierSteps(lesson: Course, unit: string, options: Options) {
   })
   // Un seul onglet et une seule sélection pour les deux feuilles de théorie,
   // y compris quand l’ancienne fiche mémorise seulement l’étape de départ.
-  const expanded = unit==='nationalites' || unit==='metiers' || unit==='a1-l02' || secondeFeuille(notion)
+  const expanded = (unit==='etatCivil' && notion==='temps') || unit==='nationalites' || unit==='metiers' || unit==='a1-l02' || secondeFeuille(notion)
     ? source.flatMap(step=>step.part==='theorie' ? [0,1].map(index=>({...step,index,count:2})) : [step])
     : source
   // L’arbre et les cartes explicatives suivent le premier lot de mots.

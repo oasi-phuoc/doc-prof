@@ -27,7 +27,7 @@ import { isInvitationUnit, type InvitationUnit } from './invitations'
 import { homeLessons, type HomeUnit } from './logement'
 import { intro, subthemes, type Intro } from './debut'
 import { treeTitles, type TreeReading } from './tree-reading'
-import { familyModes, type FamilyMode } from '../grammaire/relations'
+import { currentFamilyMode, familyModes, type FamilyMode } from '../grammaire/relations'
 import { pronounModes, type PronounMode } from '../grammaire/pronoms-possessifs'
 import { notionFor, notionsFor, type Notion } from './notions'
 
@@ -88,7 +88,7 @@ export function stepTitle(step: Step & {options?:Options,unit?:string}) {
   if (step.familyRoles) return 'Vocabulaire · Les liens de famille'
   if (step.part==='lexique' && step.unit && !step.tree && step.options?.view!=='explanation' &&
       (hasFamilyTree(step.unit) || step.unit==='etatCivil')) return 'Vocabulaire · ' + chapter(step.unit)?.title
-  if (step.options?.familyMode) return familyModes[step.options.familyMode][1]
+  if (step.options?.familyMode) return familyModes[currentFamilyMode(step.options.familyMode)][1]
   if (step.options?.pronoun) return pronounModes[step.options.pronoun][0]
   if (step.options?.possessive) return possessiveFormats[step.options.possessive][0]
   if (step.options?.clockReading) return clockTitles[step.options.clockReading]

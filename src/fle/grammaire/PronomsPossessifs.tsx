@@ -48,7 +48,7 @@ export function PronomsPossessifs({mode,face,correction}:{mode:PronounMode,face:
       const columns=headers.map(label=>rows.filter(r=>r.answer===label))
       const count=Math.max(...columns.map(c=>c.length))
       return <>
-        <p className="pp-bank">{rows.map(r=>r.prompt).join(' – ')}</p>
+        <div className="pp-bank fd-word-choices">{rows.map((r,i)=><span key={i}>{r.prompt}</span>)}</div>
         <table><thead><tr>{headers.map(h=><th key={h}>{upper(h)}</th>)}</tr></thead>
           <tbody>{Array.from({length:count},(_,i)=><tr key={i}>{columns.map((c,j)=>
             <td key={j}>{line(c[i]?.prompt??'',true)}</td>)}</tr>)}</tbody></table>

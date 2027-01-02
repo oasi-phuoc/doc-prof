@@ -34,7 +34,9 @@
     {"code": "O", "word": "le biberon", "image": "/lib/images/vocabulaire/objets/biberon.webp", "audio": "/lib/audio/vocabulaire/objets/biberon.mp3"}
   ],
   "etatCivil": [
-    {"code": "B", "word": "en couple", "image": "/lib/images/grammaire/fle/famille/couple.webp", "note": "Je suis en couple avec Ana depuis deux ans.", "clue": "Nous sommes ensemble, sans projet de mariage."},
+    {"code": "I", "word": "la femme", "image": "/lib/images/vocabulaire/famille-personnes/femme.webp"},
+    {"code": "J", "word": "l’homme", "image": "/lib/images/vocabulaire/famille-personnes/homme.webp"},
+    {"code": "F", "word": "le couple", "image": "/lib/images/grammaire/fle/famille/grands-parents.webp", "note": "Jean et moi, nous formons un couple.", "clue": "Deux personnes qui partagent leur vie."},
     {"code": "G", "word": "les alliances", "image": "/lib/images/grammaire/fle/famille/alliances.webp"},
     {"code": "K", "word": "le bisou", "image": "/lib/images/vocabulaire/actions/bisou.webp"},
     {"code": "L", "word": "le câlin", "image": "/lib/images/vocabulaire/actions/câlin.webp"},

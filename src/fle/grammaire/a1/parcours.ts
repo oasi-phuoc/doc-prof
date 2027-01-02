@@ -133,7 +133,7 @@ const voisins:Record<number,Etape>={
 const buanderie:Record<number,Etape>={
   281:['Lire le règlement','Soulignez les deux mots de l’interdiction.',5,50,'La négation entoure le verbe. Devant une voyelle, « ne » devient « n’ ».'],
   282:['Vérifier un panneau','Lisez chaque panneau. Barrez la phrase qui dit le contraire.',3,50,'La phrase barrée demande de faire ce qui est interdit. Gardez la consigne négative.'],
-  283:['Recomposer l’affiche','Remettez les groupes dans l’ordre pour écrire chaque interdiction.',3,50,'Gardez le groupe avec « n’ » en un seul mot. Placez « pas » juste après le verbe.'],
+  283:['Remettre les mots dans l’ordre','Remettez les mots dans l’ordre pour écrire chaque interdiction.',3,50,'Gardez le groupe avec « n’ » en un seul mot. Placez « pas » juste après le verbe.'],
   284:['Proposer une solution','Observez l’objet. Écrivez une interdiction avec « laisser », puis une solution avec « mettre ». Adressez-vous aux voisins.',2,8,'Réponse possible. Gardez les deux lieux et le même objet. Acceptez aussi une reprise par un pronom.'],
   285:['Expliquer la règle','Expliquez chaque interdiction à un voisin. Commencez par « Il ne faut pas » et utilisez l’infinitif indiqué.',4,50,'Placez « ne » et « pas » autour de « faut ». Le deuxième verbe reste à l’infinitif.'],
   286:['Vérifier les usages','Permission, obligation ou souhait ? Complétez avec « peux », « dois » ou « veux ».',3,51,'Je peux quand on me donne la permission. Je dois quand c’est obligatoire. Je veux quand c’est mon souhait.'],

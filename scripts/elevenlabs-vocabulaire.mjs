@@ -16,7 +16,7 @@ const digest = bytes => createHash('sha256').update(bytes).digest('hex')
 const options = { timeoutInSeconds: 45, maxRetries: 0 }
 const clean = word => word.trim().normalize('NFC').replaceAll("'", '’')
 // Ces doublets ont la même prononciation. Ne pas dire « barre oblique ».
-const homophones = new Set(['fiancé / fiancée', 'marié / mariée', 'divorcé / divorcée'])
+const homophones = new Set(['fiancé / fiancée', 'marié / mariée', 'divorcé / divorcée', 'séparé / séparée', 'seul / seule'])
 
 export function inventory(lessons = []) {
   const { courses } = load(root + '/src/grammaire/theory/fle/course')
@@ -30,7 +30,7 @@ export function inventory(lessons = []) {
     for (const [unit] of unitTitles('fle-' + lesson.id) ?? [[lesson.id]]) {
       for (const card of wordBank(lesson, unit)) {
         const word = clean(libelleAudio(card.word, unit))
-        const text = homophones.has(word) ? word.split(' / ')[0] : word
+        const text = homophones.has(word) ? word.split(' / ')[0] : word.replaceAll(' / ', ', ')
         const item = items.get(word) ?? { word, text, uses: [], missing: false }
         item.uses.push(lesson.id + '/' + unit)
         if ((!lessons.length || lessons.includes(lesson.id)) &&

@@ -24,7 +24,7 @@ const grammar = [
   ['Je découvre', 'Lisez les exemples à voix haute.', 'Dans chaque phrase, soulignez la forme de la liste.'],
   ['Je reconnais', 'Choisissez la bonne forme et réécrivez la phrase.', 'Complétez avec les formes proposées. Une forme peut servir plusieurs fois.'],
   ['Je comprends', 'La phrase convient-elle ? Écrivez oui ou non et expliquez votre choix.'],
-  ['Je construis', 'Remettez les groupes dans l’ordre.', 'Complétez chaque phrase.'],
+  ['Je construis', 'Remettez les mots dans l’ordre.', 'Complétez chaque phrase.'],
   ['J’écris', 'Corrigez la partie en gras et réécrivez la phrase.', 'Écrivez les phrases dictées. Vérifiez la forme indiquée.'],
   ['Je repère ce qui change', 'Comparez chaque paire. Soulignez les mots qui changent.'],
   ['Je transforme', 'Réécrivez la phrase en faisant le changement indiqué.', 'Transformez la phrase selon l’indication.'],

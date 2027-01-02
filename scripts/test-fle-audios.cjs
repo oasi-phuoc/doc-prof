@@ -28,7 +28,8 @@ const publicFile = src => root + '/public' + src
 const pendingWords = new Map([
   ['metiers', ['un vendeur','un chauffeur']],
   ['a1-l02', ['les petits-enfants']],
-  ['etatCivil', ['le mari','l’épouse','le divorce','un petit ami / une petite amie']],
+  ['etatCivil', ['le mari','l’épouse','le divorce','un petit ami / une petite amie',
+    'veuf / veuve','seul / seule','ensemble','se marier','se séparer','divorcer','la séparation']],
   ['parente', ['le beau-frère','la belle-sœur','le beau-père','le gendre',
     'la belle-fille','la belle-mère','la belle-famille','le parrain']],
 ])

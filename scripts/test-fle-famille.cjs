@@ -18,17 +18,11 @@ const expected = {
     ['mon', 'Déterminants possessifs', 'mon amie'],
   ],
   etatCivil: [
-    ['ton', 'Ton, ta et tes', 'Tes parents sont mariés ?'],
-    ['son', 'Son, sa et ses', 'Léo appelle sa mère.'],
-    ['situation', 'Dire sa situation avec « être »', 'Je suis en couple avec Ana.'],
+    ['situation', 'L’accord des adjectifs au féminin et au pluriel', 'Elles sont en couple.'],
     ['temps', 'Les indicateurs temporels', 'Je vais me marier dans 3 mois.'],
-    ['feminin', 'L’accord au féminin', 'Elle est divorcée.'],
-    ['pluriel', 'L’accord au pluriel', 'Elles sont célibataires.'],
   ],
   parente: [
     ['prepositions', 'Les prépositions et la famille', 'Lucas est en couple avec Emma.'],
-    ['lien', 'Les liens de famille avec « de » ou « d’ »', 'Nina est la tante d’Ali.'],
-    ['presentation', 'C’est ou ce sont ?', 'Ce sont les cousins de Mila.'],
   ],
 }
 
@@ -57,7 +51,18 @@ for (const [unit,lessons] of Object.entries(expected)) test('A1.2 · '+unit+' ·
     assert.equal(selection.length,1)
     assert.equal(selectionFor('fle-a1',JSON.parse(JSON.stringify(selection[0]))).current.id,theories[i].id)
     const sheets = faces(selection)
-    assert.equal(sheets.length,unit==='a1-l02'?2:1)
+    assert.equal(sheets.length,unit==='a1-l02'||name==='temps'?2:1)
+    if(name==='temps'){
+      const timeline=render(sheets[1])
+      assert.equal((timeline.match(/<svg/g)||[]).length,5)
+      assert.equal((timeline.match(/Maintenant/g)||[]).length,5)
+      assert.match(timeline,/toujours marié/)
+    }
+    if(name==='prepositions'){
+      const body=render(sheets[0]).split('<tbody>')[1].split('</tbody>')[0]
+      assert.doesNotMatch(body,/<th|<tr><td><b>|être /)
+      assert.equal((body.match(/<b>(à|de|avec)<\/b>/g)||[]).length,7)
+    }
     if(unit==='a1-l02'){
       const html=render(sheets[1])
       for(const det of get('fle/grammaire/possessifs').forms.flatMap(f=>f.slice(1)))
@@ -101,9 +106,10 @@ const familyLists = {
     ['un bébé'],
   ],
   etatCivil: [
-    ['une femme','un homme','un couple','célibataire','fiancé / fiancée','marié / mariée',
-      'un mari','une épouse','un mariage','séparé / séparée','divorcé / divorcée','un divorce'],
-    ['un copain / une copine','un ami / une amie','un petit ami / une petite amie'],
+    ['célibataire','fiancé / fiancée','marié / mariée',
+      'un mari','une épouse','un mariage','en couple','veuf / veuve','seul / seule','séparé / séparée','divorcé / divorcée','un divorce',
+      'un copain / une copine','un ami / une amie','un petit ami / une petite amie'],
+    ['ensemble','se marier','se séparer','divorcer','la séparation'],
   ],
   parente: [
     ['un cousin','une cousine','un oncle','un neveu','une nièce','une tante','un beau-frère','une belle-sœur',
@@ -229,7 +235,7 @@ for (const [unit,[labels,optional]] of Object.entries(familyLists)) test('A1.2 �
     }
   }
   const all = sheets('lexique',pool)
-  assert.equal(all.length,faces.length)
+  assert.equal(all.length,unit==='etatCivil'?2:faces.length)
   if(unit==='a1-l02') {
     assert.doesNotMatch(render(all[1]),/mila-bebe/)
     assert.match(render(all[2]),/mila-bebe\.webp.*un bébé/)
@@ -582,13 +588,13 @@ for(const [unit,lessons] of Object.entries(expected)) {
         for(const r of select())if(r.image)assert.ok(existsSync(root+'/public'+r.image),r.image)
       }
     }else{
-      assert.equal(formats.length,16)
-      assert.equal(exercises.filter(i=>!i.options.familyMode).length,lessons.length-1+16)
+      assert.equal(formats.length,0)
+      assert.equal(exercises.filter(i=>!i.options.familyMode).length,0)
     }
     const {familyPractice,familyModes,relationModes}=get('fle/grammaire/relations')
     const {practicePool}=get('fle/comprehension/practice-pool')
     const modes=exercises.filter(i=>i.options.familyMode)
-    assert.deepEqual(modes.map(i=>i.options.familyMode),relationModes.filter(key=>familyModes[key][0]===(unit==='parente'?'prepositions':'temps')))
+    assert.deepEqual(modes.map(i=>i.options.familyMode),relationModes.filter(key=>lessons.some(([name])=>familyModes[key][0]===name)))
     for(const item of modes){
       const mode=item.options.familyMode
       const [config]=generate([item])
@@ -606,26 +612,45 @@ for(const [unit,lessons] of Object.entries(expected)) {
         for(const row of rows){
           assert.ok(row.prompt&&row.answer&&!/undefined|NaN|\[object Object\]/.test(JSON.stringify(row)),mode)
           if(row.choices)assert.equal(row.choices.filter(v=>v===row.answer).length,1,mode)
-          if(row.profile)assert.ok(existsSync(root+'/public'+row.profile.photo),row.profile.photo)
-          if(row.prompt.includes('…'))assert.equal(row.prompt.split('…').length-1,row.answer.split(' / ').length,mode)
+          if(row.profile)assert.ok(existsSync(root+'/public'+row.profile.person.photo),row.profile.person.photo)
+          if(!row.choices && row.prompt.includes('…'))assert.equal(row.prompt.split('…').length-1,row.answer.split(' / ').length,mode)
         }
         if(mode==='relier'){
           assert.equal(new Set(rows.map(r=>r.answer.split(' ')[0])).size,3)
-          assert.equal(new Set(rows.map(r=>r.prompt.split(/ (?:suis|es|est|êtes|sommes) /)[0])).size,3)
+          assert.equal(new Set(rows.map(r=>r.prompt)).size,7)
         }
         if(mode==='choix'){
+          assert.equal(new Set(rows.map(row=>row.prompt)).size,78)
+          assert.ok(rows.some(row=>row.prompt==='Laura dit merci … sa mère.'))
+          assert.ok(rows.some(row=>row.prompt==='Je suis marié … Sophie.'))
           assert.deepEqual(new Set(rows.slice(0,3).map(r=>r.answer)),new Set(['à','de','avec']))
-          for(const row of rows)assert.deepEqual(new Set(row.choices),new Set(['à','de','avec']))
+          for(const row of rows)assert.equal(new Set(row.choices).size,3)
         }
-        if(mode==='comparerDeux')for(const row of rows)assert.equal(row.choices.length,2)
+        if(mode==='repere')for(const row of rows)assert.equal(new Set(row.choices).size,3)
         if(mode==='seul')assert.notDeepEqual(rows.slice(0,6),familyPractice('aide',draw).select().slice(0,6))
-        if(mode==='calendrier')assert.equal(new Set(rows.slice(0,5).map(r=>r.answer)).size,5)
+        if(['calendrier','duree'].includes(mode))assert.equal(new Set(rows.slice(0,5).map(r=>r.answer)).size,5)
+        if(['calendrier','duree','chronologie','aide','seul'].includes(mode)){
+          assert.equal(face.grammarBatch.length,10)
+          for(const n of [4,12])assert.equal(familyPractice(mode,draw,n).pool.defaults.length,n)
+        }
         if(mode==='intrus')assert.equal(new Set(rows.slice(0,3).map(r=>r.prompt)).size,3)
         const pupil=render(face),key=render(face,true)
         assert.doesNotMatch(pupil,/fd-key|fd-circled|is-filled|undefined|NaN|\[object Object\]/)
         assert.notEqual(key,pupil)
         if(mode==='observer')assert.match(pupil,/fr-tree/)
-        if(mode==='carte')assert.doesNotMatch(pupil,/fr-tree/)
+        if(mode==='carte'){
+          assert.match(pupil,/fr-tree/)
+          assert.equal((pupil.match(/class="fr-member"/g)||[]).length,4)
+          assert.ok(pupil.indexOf('fo-answers')<pupil.indexOf('l’arbre avec les prénoms'))
+        }
+        if(mode==='presenter'||mode==='observer'){
+          assert.equal((pupil.match(/class="fr-tree"/g)||[]).length,2)
+          assert.notEqual(rows[0].profile.person.name,rows[1].profile.person.name)
+        }
+        if(mode==='presenter')assert.equal((pupil.match(/fr-hint/g)||[]).length,6)
+        if(mode==='intrus')assert.equal(face.grammarBatch.length,6)
+        if(mode==='repere'||mode==='choix')assert.match(pupil,/fd-good-form/)
+        for(const [,src] of pupil.matchAll(/<img [^>]*src="([^"]+)"/g))assert.ok(existsSync(root+'/public'+src),src)
         if(mode==='ordre')assert.match(pupil,/phrase-bubble/)
         if(mode==='seul')assert.doesNotMatch(pupil,/fp-words/)
       }
@@ -633,30 +658,15 @@ for(const [unit,lessons] of Object.entries(expected)) {
     for(const item of exercises)assert.equal(theoryFor(items,item).options.step.notion,item.options.grammarNotion)
     for(const [notion,title] of lessons) {
       const bank=familyGrammarBanks[notion]
-      assert.equal(bank.cases.length,50)
-      assert.equal(new Set(bank.cases.map(c=>c.full)).size,50)
+      assert.equal(bank.cases.length,notion==='prepositions'?58:50)
+      assert.equal(new Set(bank.cases.map(c=>c.full)).size,bank.cases.length)
       for(const c of bank.cases) {
         assert.equal(c.gap.replace('…',c.answer),c.full)
         assert.equal(new Set([c.answer,c.wrong,c.other]).size,3)
         assert.ok(c.cue&&c.source&&c.reason&&c.change)
         checkProgression(c.full)
       }
-      if(notion==='temps'||notion==='prepositions')continue
-      const short=exercises.find(t=>!t.options.training&&t.options.grammarNotion===notion)
-      const [face]=faces(generate([short]))
-      const matches=html=>Array.from(html.matchAll(/data-case="([^"]+)"/g),m=>m[1])
-      const questions=matches(render(face))
-      assert.equal(questions.length,5)
-      assert.deepEqual(matches(render(face,true)),questions)
-      assert.ok(questions.every(id=>bank.cases.some(c=>c.id===id)))
-      const pages=generate(formats)
-      for(const page of pages)page.fleDossier.grammarNotion=notion
-      const saved=selectionFor('fle-a1',pages[0])
-      assert.equal(theoryFor(saved.items,saved.current).options.step.notion,notion)
-      for(const f of faces(pages)) {
-        assert.ok(stepTitle(f).startsWith(title))
-        for(const key of [false,true])assert.doesNotMatch(render(f,key),/undefined|NaN|\[object Object\]/)
-      }
+
     }
   })
 }

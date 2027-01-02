@@ -1,81 +1,141 @@
 import { createRng, shuffle } from '@/math/rng'
-import { PHRASE_COLORS } from '@/francais/phrase-banks'
 import { AnswerBox } from '../AnswerBox'
 import type { Face } from '../dossier/parcours'
-import { ofName } from '../dossier/tree-families'
 import { Consigne } from '../entrainement/Consigne'
+import { OrderedSentence } from '../entrainement/SentenceOrder'
 import { grammarTokens } from '../entrainement/grammar-tokens'
-import { punctuate } from '../entrainement/punctuation'
-import { familyModes, familyPractice, type FamilyMode } from './relations'
+import { currentFamilyMode, civilExample, familyModes, familyPractice, familyProfile, type FamilyMode, type Row } from './relations'
 import { markers, preps } from './relations-bank'
+import { GoodForm } from './GoodForm'
+import { WritingCard } from './OriginePage'
 import './relations.css'
 
-export function familyExercise(mode:FamilyMode,face:Face,correction:boolean){
+type Profile = ReturnType<typeof familyProfile>
+
+function MiniTree({profile,blank,correction}:{profile:Profile,blank?:boolean,correction:boolean}){
+  const {partner,person,relative,child,partnerRole,relativeRole}=profile
+  const member=(who:Profile['person'],role:string)=> <div className="fr-member">
+    <img src={who.photo} alt={blank?role:who.name}/>
+    {blank && <small>{role}</small>}
+    <span className={blank?'fle-line':undefined}>{(!blank||correction)&&<b className={blank?'fd-key':undefined}>{who.name}</b>}</span>
+  </div>
+  return <div className="fr-tree">
+    <svg viewBox="0 0 120 6" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M60 6V1H100V6 M80 1V0" />
+    </svg>
+    <div>{member(partner,partnerRole)}{member(person,'Personne présentée')}{member(relative,relativeRole)}</div>
+    <svg viewBox="0 0 120 9" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M20 0V4H60V0 M40 4V9" />
+    </svg>
+    <div>{member(child,'fils')}</div>
+  </div>
+}
+
+function FamilyCard({profile,number,correction}:{profile:Profile,number?:number,correction:boolean}){
+  const {person,partner,child,relative,partnerRole,relativeRole,lines}=profile
+  return <WritingCard image={person.photo} name={person.name} number={number} correction={correction}
+    details={[[partnerRole,partner.name],['Fils',child.name],[relativeRole,relative.name]]}
+    answers={lines.map(line=>line.full)}/>
+}
+
+function CivilCard({row,number,correction}:{row:Row,number?:number,correction:boolean}){
+  return <WritingCard image={row.image!} name={row.name!} number={number} correction={correction}
+    flag={row.flag} details={row.details!} answers={row.answer.split('\n')}/>
+}
+
+export function FamilyExercise({mode:requestedMode,face,correction}:{mode:FamilyMode,face:Face,correction:boolean}){
+  const mode=currentFamilyMode(requestedMode)
   const {draw=0,practice,practiceQuantity}=face.options
   const bank=familyPractice(mode,draw,practiceQuantity)
   const offset=face.grammarBatch?.offset??0
   const length=face.grammarBatch?.length??bank.pool.defaults!.length
   const rows=bank.select(practice).slice(offset,offset+length)
-  type Row=typeof rows[number]
   const num=(i:number)=><b className="fle-num">{i+1}.</b>
   const line=(answer:string,full=false)=><span className={full?'fp-line':'fp-gap'}>{correction&&<b className="fd-key">{answer}</b>}</span>
-  const choices=(row:Row)=><span className="fp-choices">({row.choices!.map((s,j)=>
-    <span key={j}>{j>0 && ' / '}<span className={correction&&s===row.answer?'fd-circled':undefined}>{s}</span></span>)})</span>
-  function gaps(row:Row){
-    const parts=row.prompt.replace(/ ([?!])/g,'\u00a0$1').split('…')
-    const answers=row.answer.split(' / ')
+  function gaps({prompt,answer}:Pick<Row,'prompt'|'answer'>){
+    const parts=prompt.replace(/ ([?!])/g,'\u00a0$1').split('…')
+    const answers=answer.split(' / ')
     return <>{parts[0]}{parts.slice(1).map((after,i)=>{
       const word=after.match(/^ *[^ \n]+/)?.[0]??''
-      return <span key={i}><span className="fr-attached">{row.choices?choices(row):line(answers[i])}
+      return <span key={i}><span className="fr-attached">{line(answers[i])}
         {answers[i]?.endsWith('’')?word.trimStart():word}</span>{after.slice(word.length)}</span>
     })}</>
   }
-  function order(sentence:string,i:number){
-    const tokens=punctuate(sentence,grammarTokens(sentence,'famille-relations'))
-    const groups:typeof tokens[]=[]
-    for(const token of tokens){
-      const previous=groups.at(-1)
-      if(previous && (previous[0].category==='determinant' && previous.length===1 ||
-        previous[0].text==='en' && (token.text==='couple'||token.text==='avec'))) previous.push(token)
-      else groups.push([token])
+  const instruction=<Consigne text={familyModes[mode][2]}/>
+  if(mode==='carte')return <div className="fr-family-card">
+    {instruction}
+    <div className="fo-profiles">
+      <FamilyCard profile={familyProfile(0)} correction/>
+      <FamilyCard profile={rows[0].profile!} number={offset+1} correction={correction}/>
+    </div>
+    <Consigne text="Complétez l’arbre avec les prénoms de la deuxième fiche."/>
+    <MiniTree profile={rows[0].profile!} blank correction={correction}/>
+  </div>
+  if(mode==='observer'||mode==='presenter')return <>
+    {instruction}
+    <div className="fo-profiles fr-profiles">{rows.map(({profile},i)=>{
+      const {person,keywords,lines}=profile!
+      return <section key={i}>
+        <div className="fr-header">{num(offset+i)} <b>{person.name}</b>
+          {mode==='observer'?<span>{keywords[0]}</span>:keywords.map(key=><b className="fr-hint" key={key}>{key}</b>)}
+        </div>
+        <MiniTree profile={profile!} correction={correction}/>
+        <div className="fo-answers">{lines.map((entry,k)=><div key={k}>{num(k)}
+          {mode==='observer'?<div>{gaps(entry)}</div>:<div className="fle-line">{correction&&<b className="fd-key">{entry.full}</b>}</div>}
+        </div>)}</div>
+      </section>
+    })}</div>
+  </>
+  if(mode==='portraitTemps'||mode==='accordProfil')return <>
+    {instruction}
+    <div className="fo-profiles fo-self fr-civil">
+      {!offset&&<CivilCard row={civilExample(mode)} correction/>}
+      {rows.map((row,i)=><CivilCard key={i} row={row} number={offset+i+1} correction={correction}/>)}
+    </div>
+  </>
+  if(mode==='repere'||mode==='choix')return <>
+    {instruction}
+    <div className="fd-good-forms">{rows.map((row,i)=><GoodForm key={i} number={offset+i+1}
+      prompt={row.prompt} words={row.choices!} answer={row.answer} correction={correction}/>)}</div>
+  </>
+  if(mode==='accordTable')return <>
+    {instruction}
+    <table className="fa-agreement">
+      <thead><tr>{['Adjectif','Masculin','Féminin','Singulier','Pluriel'].map(h=><th key={h} scope="col">{h}</th>)}</tr></thead>
+      <tbody>{rows.map(({prompt,form},i)=><tr key={i}>
+        <th scope="row">{num(offset+i)} {prompt}</th>
+        {[form!%2===0,form!%2===1,form!<2,form!>=2].map((correct,j)=>
+          <td key={j}><AnswerBox checked={correction&&correct}/></td>)}
+      </tr>)}</tbody>
+    </table>
+  </>
+  if(mode==='accordNombre'||mode==='accordGenre'){
+    const labels=mode==='accordGenre'?['au féminin','au masculin']:['au pluriel','au singulier']
+    return <div className="fa-paired">{labels.map((label,k)=><section key={label}>
+      <p className="fle-instruction"><b>{k?'B':'A'}.</b> Mettez la phrase {label}.</p>
+      {rows.map(({prompt,answer},i)=><div className="fa-transform" key={i}>{num(offset+i)}
+        <span>{prompt.split('\n')[k]}</span>
+        <span className="fle-line">{correction&&<b className="fd-key">{answer.split('\n')[k]}</b>}</span>
+      </div>)}
+    </section>)}</div>
+  }
+  if(mode==='ordre'||mode==='accordOrdre')return <>
+    {instruction}
+    <div className="fa-items" data-mode="ordre">{rows.map(({prompt},i)=><section key={i}>
+      {num(offset+i)}<OrderedSentence sentence={prompt} tokens={grammarTokens(prompt,'famille-relations')}
+        seed={draw+offset+i+14} correction={correction}/>
+    </section>)}</div>
+  </>
+  function item(row:Row){
+    if(mode==='accordImage')return <><img className="civil-icon" src={row.image} alt=""/> {gaps(row)}</>
+    if(mode==='accordChoix'){
+      const [before,after]=row.prompt.split('…')
+      return <>{before}<span className="fd-verb-choices">{row.choices!.map((word,j)=>
+        <span key={word}>{j>0 && ' / '}{correction&&word===row.answer?<u>{word}</u>:word}</span>)}</span>{after}</>
     }
-    const mix=shuffle(createRng(draw+i+14),groups)
-    if(mix.length>1 && mix.every((g,j)=>g===groups[j]))mix.push(mix.shift()!)
-    return <div className="phrase-bubble-row">{mix.map((group,j)=><span className="fr-group" key={j}>
-      {j>0 && ' / '}{group.map(({text,category},k)=><span className="phrase-bubble" key={k}
-        data-category={category} style={{backgroundColor:PHRASE_COLORS[category],color:'#202839'}}>{text}</span>)}
-    </span>)}</div>
-  }
-  function card(row:Row,i:number){
-    const {name,partner,child,relative,details,photo,link}=row.profile!
-    const answers=row.answer.split(' / ')
-    return <section key={i}>
-      <div className="fr-facts">
-        {mode==='observer'&&<img src={photo} alt={'Portrait de '+name}/>}
-        <div><b>Carte {ofName(name)}</b>{details.map(s=><p key={s}>{s}</p>)}</div>
-      </div>
-      {mode==='observer' && <div className="fr-tree">
-        <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M50 8 V2 H83 V8" stroke="currentColor" fill="none" strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>
-        </svg>
-        <div><b>{partner}</b><b>{name}</b><b>{relative}</b></div>
-        <svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M17 0 V4 H50 V0 M33 4 V14" stroke="currentColor" fill="none"
-            strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>
-        </svg>
-        <div><span>{child}</span><span>{link} {ofName(name)}</span></div>
-      </div>}
-      <div className="fp-list">{row.prompt.split('\n').map((prompt,j)=>
-        <div key={j}>{num((offset+i)*3+j)}<div>{gaps({prompt,answer:answers[j]})}</div></div>)}</div>
-    </section>
-  }
-  function item(row:Row,i:number){
-    if(mode==='classer')return <>{row.prompt} {line(row.answer)}</>
-    if(mode==='intrus')return <><b>{row.prompt.toUpperCase()}</b>{row.choices!.map(s=>
+    if(mode==='intrus')return <>{row.choices!.map(s=>
       <p key={s}><AnswerBox checked={correction&&s===row.answer}/> {s}</p>)}</>
-    if(['ordre','corriger','inverse','construire','demander','presenter','reformuler','raconter'].includes(mode))
-      return <>{mode==='ordre'?order(row.prompt,i):row.profile?<><b>{row.profile.name}</b> · {row.prompt}</>:row.prompt}
-        {row.answer.split('\n').map((part,index)=><div key={index}>{line(part,true)}</div>)}</>
+    if(mode==='inverse')return <>{row.prompt}<div>{line(row.answer,true)}</div></>
     return gaps(row)
   }
   function body(){
@@ -91,19 +151,16 @@ export function familyExercise(mode:FamilyMode,face:Face,correction:boolean){
         </svg>}
       </div>
     }
-    if(mode==='carte'||mode==='observer')return <div className="fr-cards">{rows.map(card)}</div>
-    const compact=['aide','seul'].includes(mode) && rows.length>1 && rows.every(row=>row.prompt.length<=40)
-    return <div className="fp-list" style={compact?{gridTemplateRows:'repeat('+Math.ceil(rows.length/2)+',auto)',
-      gridAutoFlow:'column',gridTemplateColumns:'repeat(2,minmax(0,1fr))'}:undefined}>
-      {rows.map((row,i)=><div key={i}>{num(offset+i)}<div>{item(row,offset+i)}</div></div>)}
+    return <div className="fp-list">
+      {rows.map((row,i)=><div key={i}>{num(offset+i)}<div>{item(row)}</div></div>)}
     </div>
   }
   return <div className="fp fr-relations" data-kind={mode}>
-    <Consigne text={familyModes[mode][2]}/>
-    {['aide','comparer','calendrier'].includes(mode)&&<p className="fp-words"><b>{(mode==='calendrier'?markers:preps).join('　–　')}</b></p>}
+    {instruction}
+    {['aide','calendrier'].includes(mode)&&<div className="fd-word-choices fr-words">
+      {(mode==='calendrier'?markers:preps).map(p=><span key={p}>{p}</span>)}
+    </div>}
     {mode==='inverse'&&<p className="fp-example"><b>Exemple</b>　Sophie est la mère de Paul. → Paul est le fils de Sophie.</p>}
-    {correction && ['construire','demander','presenter','reformuler','raconter'].includes(mode) &&
-      <p className="fp-example"><b>Exemples de réponses.</b> Acceptez toute autre phrase correcte qui respecte les informations.</p>}
     {body()}
   </div>
 }

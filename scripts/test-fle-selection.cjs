@@ -8,7 +8,7 @@ const {unitFor,wordBank} = get('fle/dossier/parcours')
 const {supports} = get('fle/co/banque')
 const {listeningOrder,documentsFor} = get('fle/co/media')
 const {writtenChoices} = get('fle/documents')
-const shortLists = {etatCivil:12,dateInvitation:13,mois:12,saisons:12,heureInvitation:12}
+const shortLists = {dateInvitation:13,mois:12,saisons:12,heureInvitation:12}
 const {programme} = get('fle/b1/programme')
 const {writingBank} = get('fle/ecriture/bank')
 const {readingBank,readingFormats} = get('fle/lectures/bank')
@@ -205,7 +205,7 @@ const {vocabulary} = get('fle/dossier/parcours')
 const {identityStories} = get('fle/entrainement/textes-identite')
 const {editDossier} = get('fle/dossier/worksheet')
 
-for (const [level,count,wordsCount] of [['a1',84,1304],['a2',55,830]]) test(level.toUpperCase()+' · lexique, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
+for (const [level,count,wordsCount] of [['a1',84,1309],['a2',55,830]]) test(level.toUpperCase()+' · lexique, activités adaptées, dictée sans modèle et 20 textes par sous-thème',()=>{
   let n=0
   const checked = new Set()
   for (const [topic,units] of Object.entries(subthemes)) if(topic.startsWith('fle-'+level+'-')) for (const unit of units) {
@@ -218,10 +218,10 @@ for (const [level,count,wordsCount] of [['a1',84,1304],['a2',55,830]]) test(leve
     if (unit==='nationalites'||unit==='metiers') {
       assert.equal(grammar.length,0,unit)
       assert.equal(menu.items.filter(i=>i.options?.accordA1).length,unit==='metiers'?9:7,unit)
-    } else if(unit==='parente'){
-      assert.deepEqual(grammar.map(i=>i.id),[10,11,15,16].map(id=>'grammaire-'+id))
+    } else if(unit==='parente'||unit==='etatCivil'){
+      assert.equal(grammar.length,0,unit)
       assert.equal(menu.items.filter(i=>i.options?.pronoun).length,0)
-      assert.equal(menu.items.filter(i=>i.options?.familyMode).length,17)
+      assert.equal(menu.items.filter(i=>i.options?.familyMode).length,unit==='parente'?10:14)
     } else if(unit==='a1-l02'){
       assert.deepEqual(grammar.map(i=>i.id),['grammaire-6'])
       assert.equal(menu.items.filter(i=>i.options?.possessive).length,14)
@@ -603,7 +603,7 @@ test('A1 et A2 · le dossier proposé commence par les objectifs puis les cartes
     assert.ok(words.every(w=>w.image),unit)
     assert.ok(items.every(item=>item.category==='Communication' || unitFor(item.supplement ? dossierActivity(topic,item.id) : item.type)===unit),unit)
     const contexts = items.filter(item=>item.options?.context)
-    if(get('fle/grammaire/a1/cahier').parcoursCahier[unit]||unit==='a1-l02'||unit==='parente'||['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','voisinage','animaux','vieClasse','a1-l07','campus','materiel','devoirs','inscription','tempsJournee','rituels','a1-l08','troisRepas','quotidien'].includes(unit)||situationBanks.get(unit)?.revision===3)assert.equal(contexts.length,0,unit)
+    if(get('fle/grammaire/a1/cahier').parcoursCahier[unit]||unit==='a1-l02'||unit==='parente'||unit==='etatCivil'||['a1-l03','buffet','adresse','logements','a1-l04','a1-l05','reparateurs','pannes','a1-l06','qualites','voisinage','animaux','vieClasse','a1-l07','campus','materiel','devoirs','inscription','tempsJournee','rituels','a1-l08','troisRepas','quotidien'].includes(unit)||situationBanks.get(unit)?.revision===3)assert.equal(contexts.length,0,unit)
     else assert.ok(contexts.length && contexts.every(item=>!initial.has(item.id)),unit)
     const grammar = items.filter(item=>item.options?.part==='grammaire' && !item.options.context)
     assert.equal(initial.has('grammaire-17'),false)

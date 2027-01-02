@@ -99,7 +99,7 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
     if (unit.startsWith('b1-')) continue
     const activity = fleTypes.find(t => unitFor(t) === unit)
     const menu = fleMenu(activity,{topic:activity.topic, exerciseType:activity.id})
-    const archived=({'a1-l02':'G012',parente:'G013'})[unit]
+    const archived=({'a1-l02':'G012',parente:'G013',etatCivil:'G014'})[unit]
     const parcoursA1={
     'a1-l12':[531,532,533,534,535],viennoiseries:[541,542,543,544],patisseries:[551,552,553,554],recette:[561,562,563,564],
     'a1-l11':[501,502,503,504],boissons:[511,512,513,514],marche:[521,522,523,524],
@@ -159,14 +159,14 @@ test('Les fiches et les 16 activités ne se donnent pas les réponses', () => {
     }
     // Les formats spécialisés ont leurs propres tests de tirage et de corrigé.
     if(['a1-l02','etatCivil','parente'].includes(unit)){
-      assert.equal(choices.length,{'a1-l02':21,etatCivil:27,parente:23}[unit])
+      assert.equal(choices.length,{'a1-l02':15,etatCivil:14,parente:10}[unit])
       assert.ok(choices.every(t=>t.options.grammarNotion),unit)
       const {familyModes,relationModes,stages}=get('grammaire/relations')
-      const notion={etatCivil:'temps',parente:'prepositions'}[unit]
+      const sections={etatCivil:['situation','temps'],parente:['prepositions']}[unit]??[]
       const relations=choices.filter(t=>t.options.familyMode)
-      assert.deepEqual(relations.map(t=>t.options.familyMode),relationModes.filter(m=>familyModes[m][0]===notion))
+      assert.deepEqual(relations.map(t=>t.options.familyMode),relationModes.filter(m=>sections.includes(familyModes[m][0])))
       for(const t of relations){
-        const [,title,,,level]=familyModes[t.options.familyMode]
+        const [notion,title,,,level]=familyModes[t.options.familyMode]
         assert.equal(t.options.grammarNotion,notion)
         assert.equal(t.label,title)
         assert.equal(t.stage,stages[level-1])

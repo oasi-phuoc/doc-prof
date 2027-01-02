@@ -19,6 +19,10 @@ test('Un seul libellé par mot, y compris les doublets homophones', () => {
   assert.equal(words.length, new Set(words.map(w => w.word)).size)
   assert.ok(words.every(i => !i.text.includes('/')))
   assert.equal(words.find(i => i.word === 'marié / mariée').text, 'marié')
+  assert.equal(words.find(i => i.word === 'séparé / séparée').text, 'séparé')
+  assert.equal(words.find(i => i.word === 'seul / seule').text, 'seul')
+  assert.equal(words.find(i => i.word === 'veuf / veuve').text, 'veuf, veuve')
+  assert.equal(words.find(i => i.word === 'un petit ami / une petite amie').text, 'un petit ami, une petite amie')
   assert.ok(words.find(i => i.word === 'des yeux').uses.length > 1)
   assert.throws(() => inventory(['a1-l99']), /inconnue/)
 })
@@ -69,7 +73,7 @@ test('Le SDK envoie seulement le mot au format MP3 et reprend sans appeler le se
   })
   const client = new ElevenLabsClient({apiKey:'local-test-only'})
   const profile = {voice:caroline,model:v4}
-  const pending = inventory(['a1-l01']).filter(i => i.word === 'une vendeuse')
+  const pending = [{word:'une vendeuse',text:'une vendeuse',uses:['a1-l01/metiers']}]
   const index = {clips:{},voiceName:'Caroline'}
   await assert.rejects(record({client, folder, profile:{voice:french,model:v4}, index, pending}), /incompatible/)
   assert.equal(fetch.mock.callCount(),0)

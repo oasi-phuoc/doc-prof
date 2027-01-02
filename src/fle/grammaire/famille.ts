@@ -145,7 +145,7 @@ const orderVerbs=[
   ['retrouve','retrouves','retrouve','retrouvons','retrouvez','retrouvent'],
 ]
 const orderBank=makeBank('famille-determinants','Le déterminant accompagne le nom.',
-  'Remettez les groupes dans l’ordre.',determinants.flatMap(([subject,m,f,p],i)=>
+  'Remettez les mots dans l’ordre.',determinants.flatMap(([subject,m,f,p],i)=>
     // Dix noms, cinq personnes différentes par nom, soit les 50 phrases du format.
     close.filter((_,j)=>j%determinants.length!==i).map((group,j):ExerciseCase=>{
       const [article,name]=group.split(' ')

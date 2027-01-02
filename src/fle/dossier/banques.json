@@ -108,21 +108,26 @@
     {"code": "K", "word": "le bébé", "image": "/lib/images/vocabulaire/famille-personnes/bébé.webp", "optional": true}
   ],
   "etatCivil": [
-    {"code": "I", "word": "la femme", "image": "/lib/images/vocabulaire/famille-personnes/femme.webp"},
-    {"code": "J", "word": "l’homme", "image": "/lib/images/vocabulaire/famille-personnes/homme.webp"},
-    {"code": "F", "word": "le couple", "image": "/lib/images/grammaire/fle/famille/grands-parents.webp", "note": "Jean et moi, nous formons un couple.", "clue": "Deux personnes qui partagent leur vie."},
     {"code": "A", "word": "célibataire", "image": "/lib/images/grammaire/fle/famille/ines.webp", "note": "Je suis célibataire. Je ne suis pas en couple.", "clue": "Je vis sans partenaire."},
     {"code": "C", "word": "fiancé / fiancée", "image": "/lib/images/grammaire/fle/famille/fiancee.webp", "note": "Je suis fiancée. On se marie en juin.", "clue": "Nous allons nous marier."},
     {"code": "D", "word": "marié / mariée", "image": "/lib/images/grammaire/fle/vocabulaire/mariee.webp", "note": "Je suis mariée avec Hugo.", "clue": "Nous nous sommes mariés et nous sommes toujours ensemble."},
     {"code": "P", "word": "le mari", "image": "/lib/images/grammaire/fle/vocabulaire/mari.webp"},
     {"code": "Q", "word": "l’épouse", "image": "/lib/images/grammaire/fle/vocabulaire/epouse.webp"},
     {"code": "H", "word": "le mariage", "image": "/lib/images/tcf/co/qcm/ecoutes-a1/suite/mariage.webp"},
+    {"code": "B", "word": "en couple", "image": "/lib/images/grammaire/fle/famille/parents.webp", "note": "Nina et Marc sont en couple."},
+    {"code": "Y", "word": "veuf / veuve", "image": "/lib/images/grammaire/fle/famille/jean.webp", "note": "Son épouse est décédée. Il est veuf."},
+    {"code": "Z", "word": "seul / seule", "image": "/lib/images/grammaire/fle/famille/leo.webp", "note": "Léo vit seul."},
     {"code": "R", "word": "séparé / séparée", "image": "/lib/images/grammaire/fle/vocabulaire/separation.webp", "clue": "Nous ne vivons plus ensemble. Nous ne sommes pas encore divorcés.", "audio": "/lib/audio/vocabulaire/famille/separe.mp3"},
     {"code": "E", "word": "divorcé / divorcée", "image": "/lib/images/grammaire/fle/vocabulaire/divorces.webp", "note": "Nina et moi, nous ne sommes plus mariés. Je suis divorcé.", "clue": "Notre mariage est terminé par un divorce."},
     {"code": "S", "word": "le divorce", "image": "/lib/images/grammaire/fle/vocabulaire/divorce.webp"},
-    {"code": "T", "word": "un copain / une copine", "image": "/lib/images/grammaire/fle/lectures/a1/scenes/famille-25.webp", "audio": "/lib/audio/vocabulaire/fle/a08f6ca727ee02ba.mp3", "optional": true},
-    {"code": "U", "word": "un ami / une amie", "image": "/lib/images/grammaire/fle/vocabulaire/amis.webp", "audio": "/lib/audio/vocabulaire/famille/ami.mp3", "optional": true},
-    {"code": "V", "word": "un petit ami / une petite amie", "image": "/lib/images/grammaire/fle/famille/couple.webp", "optional": true}
+    {"code": "T", "word": "un copain / une copine", "image": "/lib/images/grammaire/fle/lectures/a1/scenes/famille-25.webp", "audio": "/lib/audio/vocabulaire/fle/a08f6ca727ee02ba.mp3"},
+    {"code": "U", "word": "un ami / une amie", "image": "/lib/images/grammaire/fle/vocabulaire/amis.webp", "audio": "/lib/audio/vocabulaire/famille/ami.mp3"},
+    {"code": "V", "word": "un petit ami / une petite amie", "image": "/lib/images/grammaire/fle/famille/couple.webp"},
+    {"code": "a", "word": "ensemble", "image": "/lib/images/grammaire/fle/famille/grands-parents.webp", "note": "Ils vivent ensemble.", "optional": true},
+    {"code": "b", "word": "se marier", "image": "/lib/images/grammaire/fle/famille/maries.webp", "note": "Ils vont se marier en juin.", "optional": true},
+    {"code": "c", "word": "se séparer", "image": "/lib/images/grammaire/fle/vocabulaire/separation.webp", "note": "Ils ont décidé de se séparer.", "optional": true},
+    {"code": "W", "word": "divorcer", "image": "/lib/images/grammaire/fle/vocabulaire/divorces.webp", "note": "Ils vont divorcer.", "optional": true},
+    {"code": "X", "word": "la séparation", "image": "/lib/images/grammaire/fle/vocabulaire/separation.webp", "note": "Après la séparation, chacun a son logement.", "optional": true}
   ],
   "parente": [
     {"code": "P", "word": "le cousin", "image": "/lib/images/grammaire/fle/vocabulaire/cousin.webp", "audio": "/lib/audio/vocabulaire/famille/cousin.mp3"},

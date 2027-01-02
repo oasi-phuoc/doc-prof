@@ -46,9 +46,9 @@ import { DossierScene } from '../a2/DossierScene'
 import { PersonalGrammar } from './PersonalGrammar'
 import { TreeExercise } from './TreeExercise'
 import { familyGrammarBanks } from '../grammaire/famille'
-import { familyExercise } from '../grammaire/relations-sheet'
+import { FamilyExercise } from '../grammaire/relations-sheet'
 import { PronomsPossessifs } from '../grammaire/PronomsPossessifs'
-import { FamilyGrammar } from './FamilyGrammar'
+import { FamilyGrammar, Timeline } from './FamilyGrammar'
 import { notionFor } from './notions'
 import { lessonSituations, situationBank } from '../grammaire/banks'
 import { IdentityVerbs } from '../grammaire/ExercicesIdentite'
@@ -108,7 +108,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
     return <Rencontres face={face} correction={correction}/>
   if (part==='theorie' && leconsFamille[unit] && options.grammarRevision===3)
     return frame(<FicheFamille unit={unit}/>)
-  if(options.familyMode)return frame(familyExercise(options.familyMode,face,correction))
+  if(options.familyMode)return frame(<FamilyExercise mode={options.familyMode} face={face} correction={correction}/>)
   if(options.pronoun) return frame(<PronomsPossessifs mode={options.pronoun} face={face} correction={correction}/>)
   if(options.possessive)return frame(<Possessifs face={face} correction={correction}/>,
     options.possessive==='pluriel' || options.possessive==='singulier')
@@ -129,6 +129,7 @@ export function Dossier({ lesson, face, correction, exerciseNumbers, lexiconHead
   if (options.etre) return frame(<EtreExercise practice={options.practice} jobs={unit==='metiers'} batch={face.grammarBatch} format={options.etre} correction={correction}
     seed={draw ?? 0} quantity={options.practiceQuantity}/>)
   const notion = part === 'theorie' && notionFor(unit, face.notion)
+  if (notion && notion[0]==='temps' && face.index===1) return frame(<Timeline/>)
   if (notion) return frame(<FamilyGrammar notion={notion[0]} title={notion[1]}/>)
   if (part === 'theorie' && (unit === 'nationalites' || unit === 'metiers')) {
     return frame(<PersonalGrammar jobs={unit === 'metiers'} verb={face.verb} index={index}/>)
