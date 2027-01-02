@@ -1,0 +1,140 @@
+/* Affichage mural. L’affiche et le panneau restent d’un seul tenant à l’impression. */
+.fle-scenario .fd-document:is(.fd-board,.fd-poster) {
+  white-space: normal;
+  text-align: left;
+  line-height: 1.28;
+  font-weight: 400;
+  color: #162c34;
+  print-color-adjust: exact;
+  break-inside: avoid;
+}
+.fle-scenario .fd-document:is(.fd-board,.fd-poster) h2 {
+  font-size: 16pt;
+  line-height: 1.15;
+  text-align: left;
+  color: var(--accent);
+  margin: 0 0 2mm;
+}
+.fle-scenario .fd-board {
+  --accent: #163f60;
+  padding: 3.8mm 5.5mm;
+  border: .9mm solid #70543b;
+  border-radius: 1.3mm;
+  background-color: #cba57b;
+  background-image: radial-gradient(#b4875e .28mm, transparent .36mm), radial-gradient(#dfbf99 .28mm,transparent .36mm);
+  background-position: 0 0, 1.2mm .8mm;
+  background-size: 2.5mm 2.5mm;
+  box-shadow: inset 0 0 0 .45mm #f2cf9a;
+}
+.fd-board .fd-paper {
+  position: relative;
+  padding: 3mm 5mm;
+  background: #fffef7;
+  border: .2mm solid #a78961;
+  box-shadow: .6mm .7mm 0 #896748;
+  white-space: pre-line;
+}
+.fd-board .fd-paper::after {
+  content: "";
+  position: absolute;
+  right: 3mm;
+  top: -1.8mm;
+  width: 4.2mm;
+  height: 4.2mm;
+  border: .3mm solid #8b2a22;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 26%,#ffcdc0 5%,#c74234 29%,#99251a 90%);
+  box-shadow: .5mm .6mm 0 #52361357;
+}
+.fle-scenario .fd-board .fd-paper h2 {
+  font-size: 14pt;
+  border-bottom: .35mm solid #8b9da2;
+  padding: 0 4mm 1.5mm 0;
+}
+.fd-board strong { color: var(--accent); }
+.fle-scenario .fd-poster {
+  --accent: #005c55;
+  --mat: #d6f1e8;
+  --highlight: #983810;
+  display: grid;
+  grid-template-columns: 29% minmax(0, 1fr);
+  background: white;
+  border: .6mm solid var(--accent);
+  border-radius: 2.2mm;
+  overflow: hidden;
+  isolation: isolate;
+}
+.fle-scenario .fd-poster[data-format="notice"] {
+  --accent: #193d60;
+  --mat: #e2edf9;
+  --highlight: #9e3310;
+  grid-template-columns: 23% minmax(0, 1fr);
+  border-radius: 1mm;
+}
+.fd-poster .fd-visual {
+  position: relative;
+  display: grid;
+  align-items: center;
+  padding: 2.5mm;
+  background: radial-gradient(circle at 48% 50%, #fff 0 37%, transparent 37.5%), var(--mat);
+}
+.fd-poster .fd-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 44mm;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.fd-poster .fd-visual span {
+  position: absolute;
+  left: 2mm;
+  top: 2mm;
+  background: #ffda72;
+  border-radius: 50%;
+  width: 7mm;
+  height: 7mm;
+  display: grid;
+  place-items: center;
+  border: .5mm solid var(--accent);
+  color: var(--accent);
+  font: bold 15pt/1 Arial,sans-serif;
+}
+.fd-poster .fd-details { padding: 3mm 4mm; }
+.fd-poster[data-format="notice"] .fd-details h2 {
+  margin: -3mm -4mm 2mm;
+  padding: 2mm 4mm;
+  font-size: 14pt;
+  color: white;
+  background: var(--accent);
+}
+.fd-poster .fd-details ul { margin: 0; padding: 0; list-style: none; }
+.fd-poster .fd-details li { position: relative; margin: 0; padding: 0; }
+.fd-poster .fd-details li + li { margin-top: 1mm; }
+.fd-poster .fd-details strong { color: var(--highlight); font-weight: 750; }
+.fd-poster[data-format="advert"] li:first-child { font-weight: 650; }
+.fd-poster .fd-details li.fd-offer {
+  width: fit-content;
+  max-width: 100%;
+  padding: .7mm 3.2mm;
+  background: #ffe18c;
+  color: #432217;
+  border-radius: 1mm;
+}
+.fd-poster .fd-offer strong { font-size: 1.2em; color: #672d0f; }
+.fd-poster[data-format="notice"] li { padding-left: 4mm; }
+.fd-poster[data-format="notice"] li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .45em;
+  width: 1.6mm;
+  height: 1.6mm;
+  background: var(--accent);
+}
+.fle-scenario .fd-poster[data-long] { display: flow-root; }
+.fd-poster[data-long] .fd-visual { float: right; width: 30mm; height: 30mm; margin-left: 3mm; }
+.fd-poster[data-long] .fd-visual img { max-height: 25mm; }
+.fd-poster[data-long] .fd-details li { display:inline; margin:0; padding:0; }
+.fd-poster[data-long] .fd-details li + li::before { position: static; content: " "; background: none; }
+.fd-poster[data-long] .fd-details li:first-child::before { display:none; }

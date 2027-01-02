@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react'
 import { labels, type Layout } from './index'
 import './documents.css'
+import { isPoster, Poster } from './Poster'
 
 // Fac-similés imprimables. Le texte reste sélectionnable et les icônes sont décoratives.
 export function Document({layout,title,text,children,attachment}:{
   layout:Layout, title:string, text:string, children:ReactNode, attachment?:ReactNode
 }) {
   const {genre,from,to}=layout
+  if (isPoster(genre)) return <Poster layout={layout} title={title} text={text}/>
   if ((genre==='situation' || genre==='dialogue') && layout.image) {
     return <p className="fd-note fd-text" data-format={genre}>
       <img className="fd-reading-scene" src={layout.image[0]} alt={layout.image[1]}/>

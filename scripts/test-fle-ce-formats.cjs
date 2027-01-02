@@ -7,6 +7,7 @@ const get = name => load(root + '/src/fle/' + name)
 const { extraReading, labels, writtenChoices } = get('documents')
 const { readingBank } = get('lectures/bank')
 const { scenePool } = get('comprehension/scenarios')
+const { noticeArt } = get('documents/notice-art')
 const { ScenarioPage } = get('scenarios/ScenarioPage')
 const texts = new Set()
 const firstIndex = {
@@ -372,6 +373,19 @@ for (const [unit, first] of Object.entries(firstIndex)) {
     assert.ok(student.includes('data-format="' + genre + '"'), key)
     assert.doesNotMatch(student, /fd-key|undefined|\[object Object\]/, key)
     assert.equal((render(true).match(/fd-key/g) || []).length, 4, key)
+    if (genre==='announcement') {
+      assert.match(student,/fd-board/,key)
+      assert.match(student,/fd-paper/,key)
+    }
+    if (genre==='advert' || genre==='notice') {
+      assert.match(student,/fd-poster/,key)
+      const art=image ?? noticeArt(title,text)
+      assert.ok(art && fs.existsSync(root+'/public'+art[0]),key)
+      assert.ok(student.includes(art[0]),key)
+      // Le découpage en phrases conserve les données nécessaires aux réponses.
+      const plain=student.replace(/<[^>]+>/g,'').replaceAll('&#x27;',"'").replaceAll('&amp;','&').replaceAll('&quot;','"').replace(/\s/g,'')
+      assert.ok(plain.includes(text.replace(/\s/g,'')),key)
+    }
     if (['advert', 'dialogue', 'situation'].includes(genre)) {
       assert.ok(image && image[1] && fs.existsSync(root + '/public' + image[0]), key)
       assert.ok(student.includes(image[0]), key)

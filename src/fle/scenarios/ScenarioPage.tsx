@@ -1,6 +1,7 @@
 import { ReadingClock } from '@/components/ReadingClock'
 import { writingImage } from '../ecriture/a1/illustrations'
 import { monthImages } from '../ecriture/a1/mois'
+import { isPoster } from '../documents/Poster'
 import { Document } from '../documents/Document'
 import { extraReading, extraWriting, labels, originalLayout, writingIndices } from '../documents'
 import { greetingArt } from '../salutations-texts'
@@ -84,7 +85,7 @@ export function ScenarioPage({face,correction}:{face:Face,level:string,correctio
   const facsimile=task || monthImage || (layout.genre!=='situation' && layout.genre!=='dialogue')
   return <article className="fle-activity fle-dossier fle-scenario" data-step={part} data-unit={unit} data-scenario={index} data-document={facsimile ? layout.genre : undefined} lang="fr">
     <header><b>{parts[part]}</b>{correction && <span>Corrigé</span>}</header>
-    {facsimile ? <div className="fd-document-heading"><h2>{title}</h2>
+    {isPoster(layout.genre) ? null : facsimile ? <div className="fd-document-heading"><h2>{title}</h2>
       <b className="fd-level">Situation {index+1} · {levelLabel}</b></div> : <>
       <h2>{title}</h2>
       <b className="fd-level">Situation {index+1} · {levelLabel}</b>

@@ -21,13 +21,8 @@
 .fd-document .fd-bubble { margin:3mm 7mm 2mm 3mm; padding:2mm 3mm; background:white; border-radius:0 3mm 3mm 3mm; border:.2mm solid #b9cfc8; }
 .fd-document .fd-reply { border-radius:5mm; margin:2mm; background:white; padding:1mm 3mm; font-size:10pt; color:#426762; display:flex; justify-content:space-between; }
 .fd-document .fd-masthead { color:var(--accent); font-weight:bold; text-transform:uppercase; letter-spacing:.35mm; padding:2mm 3mm 0; font-size:10pt; }
-.fd-document[data-format="advert"] { background:#fff2cf; color:#252b45; border:.8mm solid #ba4b24; text-align:center; font-weight:600; }
-.fd-document[data-format="advert"] .fd-masthead { background:#a53d1c; color:white; padding:2mm; }
-.fd-document[data-format="notice"] { border:1mm double #394963; border-radius:0; }
-.fd-document[data-format="notice"] .fd-masthead { text-align:center; padding:2mm; border-bottom:.3mm solid; }
 .fd-document[data-format="news"] { font-family:Georgia,serif; border:none; border-block:.45mm solid #163d51; border-radius:0; }
 .fd-document[data-format="news"] .fd-masthead { border-bottom:.2mm solid; padding:1.5mm; font-size:12pt; }
-.fd-document[data-format="announcement"] { border:.5mm dashed #455e77; background:#f4f8fc; }
 .fd-document[data-format="story"] { border:none; border-left:1.4mm solid #846635; background:#fbf7ef; }
 .fle-scenario[data-document] { gap:3mm; }
 .fle-scenario[data-document] .fle-instruction { white-space:pre-line; }
